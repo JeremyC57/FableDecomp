@@ -219,6 +219,28 @@ private:
 public:
     long GetSize() const { return Size; }
 #endif
+#ifdef FABLE_RETAIL_CBANKFILE_COMPAREDATAOFFSET_ONE
+public:
+    // Opt-in (rows 0x009CC640, 0x009D2E40 .. 0x009D48C0): the comparator of the sort of the block order, both PDBs (constructor: FableWin.pdb).
+    class CompareDataOffset {
+    public:
+        CompareDataOffset(CBankFile& bank_file) : BankFile(&bank_file) { }
+        bool operator()(unsigned long a, unsigned long b);               // 0x009CC640
+        CBankFile* BankFile;
+    };
+#endif
+#ifdef FABLE_RETAIL_CBANKFILE_TOTALDATASIZE_ONE
+public:
+    unsigned long GetTotalDataSize() const;                              // opt-in (rows 0x009CC450, 0x009CC4C0): both PDBs, 0x009CC450. Declaration only.
+    unsigned long GetUnusedSpace() const;                                // both PDBs, 0x009CC4C0. Declaration only.
+#endif
+#ifdef FABLE_RETAIL_CBANKFILE_BLOCKORDER_ONE
+private:
+    void InitBlockOrder();                                               // opt-in (rows 0x009D0630, 0x009D0EF0, 0x009D0FC0): Ego_r.pdb, 0x009D0630. Declaration only.
+    unsigned long FindEmptyBlockOffset(unsigned long size);              // both PDBs, 0x009D0EF0. Declaration only.
+    unsigned long GetAllocatedBlockSize(unsigned long index);            // FableWin.pdb, 0x009D0FC0. Declaration only.
+public:
+#endif
     unsigned long               Size;                        // +0x04
 #ifdef FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
     CArray<CCharString>         Symbols;                     // +0x08

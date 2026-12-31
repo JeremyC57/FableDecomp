@@ -1,0 +1,6 @@
+??A?$CArray@UCBodyPartMesh@@@@QBEABUCBodyPartMesh@@I@Z
+??A?$CArray@UCSkeletalMorphEntry@@@@QBEABUCSkeletalMorphEntry@@I@Z
+??A?$CArray@UCTextureMorphMap@@@@QBEABUCTextureMorphMap@@I@Z
+??A?$CArray@V?$CArray@UCBodyPartMesh@@@@@@QBEABV?$CArray@UCBodyPartMesh@@@@I@Z
+?size@?$vector@UCBodyPartMesh@@V?$allocator@UCBodyPartMesh@@@std@@@std@@QBEIXZ
+?size@?$vector@UCSkeletalMorphEntry@@V?$allocator@UCSkeletalMorphEntry@@@std@@@std@@QBEIXZ

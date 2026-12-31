@@ -1,4 +1,5 @@
-// SGI sort<SElement12*, Compare>(12-byte elements) -- introsort loop @ 0x0086DA30 to depth 2*lg(n), then the final insertion sort @ 0x0086CFF0
+// std::sort over the texture morphs of a CVectorMap
+// Leaf: ??$sort@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@0V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0086DD20, oracle length 82 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -10,31 +11,13 @@
 // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
 // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
 // propagated; the body is SGI's `sort`. One of 15 bodies of this shape.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
-
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-template<class Size> inline Size Lg(Size n)
-{
-    Size k;
-    for (k = 0; n != 1; n >>= 1)
-        ++k;
-    return k;
-}
-
-void __fastcall IntrosortLoop_0086da30(SElement12* first, SElement12* last, SElement12* valueType, long depthLimit, SCompare comp);   // 0x0086DA30
-
-
-void __fastcall FinalInsertionSort_0086cff0(SElement12* first, SElement12* last, SCompare comp);   // 0x0086CFF0
-
-void __fastcall Sort_SElement12_0086dd20(SElement12* first, SElement12* last, SCompare comp)
-{
-    if (first != last) {
-        IntrosortLoop_0086da30(first, last, (SElement12*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort_0086cff0(first, last, comp);
-    }
-}
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#include "stlport/fable_containers.h"
+#include "engine/CRandomAppearanceMorph.h"
+typedef std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> TElem;
+typedef CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> TLess;
+template void __fastcall std::sort(TElem*, TElem*, TLess);

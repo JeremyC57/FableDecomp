@@ -1,0 +1,4 @@
+# leaf ??RCompareDataOffset@@QAE_NKK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?PackedDataOffsetOf@@YAAAUCPackedUIntArray@@PAVCBankFile@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?RuntimeDataOf@@YAAAUCRuntimeDataArray@@PAVCBankFile@@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?GetEntryDataOffset@@YAKPAVCBankFile@@K@Z

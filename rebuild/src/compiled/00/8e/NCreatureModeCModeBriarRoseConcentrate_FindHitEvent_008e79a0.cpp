@@ -10,6 +10,15 @@ class CTCBase;
 #include "engine/ETCInterfaceType.h"
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+namespace NEntityEvents {
+class CIsEventOfType { public:
+    long Type;
+    CIsEventOfType(long type) : Type(type) { }
+};
+}
+class CTCEntityEvents { public:
+    template <class F> bool HasEvent(const F& filter) const;   // 0x008E89D0
+};
 namespace NCreatureMode {
 struct CTCBase;
 struct CThing {
@@ -29,16 +38,6 @@ struct CThing {
         }
         return false;
     }
-};
-
-namespace NEntityEvents {
-struct CIsEventOfType {
-    long m_type;
-    CIsEventOfType(long type) : m_type(type) { }
-};
-}
-struct CTCEntityEvents {
-    bool HasEvent(NEntityEvents::CIsEventOfType& filter);   // 0x008E89D0
 };
 
 struct CModeBase {                                 // CTCCreatureModeManager::CModeBase, vtable 0x012673CC

@@ -1,27 +1,25 @@
 // Leaf: ?SetProjectileWeaponFired@CGameCameraManager@@QAEXXZ
-struct Inner;
-struct InnerVtbl {
-    int (__fastcall *slot0)(Inner*);
-    int (__fastcall *slot1)(Inner*);
-    int (__fastcall *slot2)(Inner*);
-};
-struct Inner {
-    InnerVtbl* vptr;
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
+#define FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
+#define FABLE_RETAIL_NCAMERAMODES_CPROJECTILEWEAPON_SETSHOTFIRED_ONE
+#include "engine/NCameraModes_CProjectileWeapon.h"
 class CGameCameraManager { public:
     char pad[0x98];
-    Inner* inner;
+    NCameraModes::CBase* inner;
     public: void SetProjectileWeaponFired();
 };
 
-extern void __fastcall Handle(Inner* p);
 
 void CGameCameraManager::SetProjectileWeaponFired()
 {
     CGameCameraManager* manager = this;
-    Inner* p = manager->inner;
-    int r = p->vptr->slot2(p);
+    NCameraModes::CBase* p = manager->inner;
+    int r = p->GetModeType();
     if (r == 0xf) {
-        Handle(manager->inner);
+        static_cast<NCameraModes::CProjectileWeapon*>(manager->inner)->SetShotFired();
     }
 }

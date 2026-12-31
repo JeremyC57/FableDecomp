@@ -69,7 +69,7 @@ extern "C" void __fastcall StubStringDtor(void*) { }
 #pragma comment(linker, "/alternatename:?PrepareRequest@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@W4HTTP_REQUEST_TYPE@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLHHttpHeaders@2@1K@Z=_StubNotReached")
 #pragma comment(linker, "/alternatename:?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z=_StubNotReached")
 #pragma comment(linker, "/alternatename:?Reset@LHHttpHeaders@LHNetworkLib@@QAEXXZ=_StubNotReached")
-#pragma comment(linker, "/alternatename:?SetConnectionDetails@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z=_StubNotReached")
+#pragma comment(linker, "/alternatename:?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z=_StubNotReached")
 #pragma comment(linker, "/alternatename:?SetLength@CDiskFileWin32@@UAEXJ@Z=_StubNotReached")
 #pragma comment(linker, "/alternatename:?SetPosition@CDiskFileWin32@@UAEXJ@Z=_StubNotReached")
 #pragma comment(linker, "/alternatename:?SetProxySettings@LHHttp2@LHNetworkLib@@QAEXABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z=_StubNotReached")

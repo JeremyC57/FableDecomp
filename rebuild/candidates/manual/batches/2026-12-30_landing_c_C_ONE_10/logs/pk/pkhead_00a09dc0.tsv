@@ -1,0 +1,12 @@
+# leaf ?CloseMeshBank@CMeshBankManager@@QAEXV?$CCountedPointer@VCMeshDataBank@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?SameText@?$CBasicString@D@@QBE_NABV1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCMeshDataBank@@@@QBEPAVCMeshDataBank@@XZ
+NEQ	NEQ	00429bf9	b	pickany	40	5	n	n	??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CListIterator@UCMeshDataBankInfo@@@@QAE@PAU?$SListNode@UCMeshDataBankInfo@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CListIterator@UCMeshDataBankInfo@@@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$CListIterator@UCMeshDataBankInfo@@@@QBEPAUCMeshDataBankInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$CListIterator@UCMeshDataBankInfo@@@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$CListIterator@UCMeshDataBankInfo@@@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CMeshDataBankInfoList@@QBE?AU?$CListIterator@UCMeshDataBankInfo@@@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CMeshDataBankInfoList@@QBE?AU?$CListIterator@UCMeshDataBankInfo@@@@XZ

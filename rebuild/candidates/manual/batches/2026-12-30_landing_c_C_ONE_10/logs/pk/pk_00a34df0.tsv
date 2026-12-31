@@ -1,0 +1,12 @@
+# leaf ?resize@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetIdentity@CMatrix3x4@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1C3DGeneratorObject@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEPAVC3DGeneratorObject@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEPAVC3DGeneratorObject@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEXPAVC3DGeneratorObject@@IABV3@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CMatrix3x4@@QAE@XZ
+EQ	EQ	00a2e4b0	b	pickany	45	45	n	n	??0C3DDummyObject@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?resize@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEXIABVC3DGeneratorObject@@@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??0C3DGeneratorObject@@QAE@XZ

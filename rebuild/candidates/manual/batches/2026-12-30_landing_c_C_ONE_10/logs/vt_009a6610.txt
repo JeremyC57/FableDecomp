@@ -1,0 +1,5 @@
+009a6610.obj ??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@ retail 0129afec slots 1 OK notes 0
+  0 OK 009a6b70 ??_E?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z ??_G bytes EQ (31)
+009a6610.obj ??_7CDriveManager@@6B@ retail 0129aff4 slots 1 OK notes 0
+  0 OK 009a6e80 ??_ECDriveManager@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

@@ -1,0 +1,10 @@
+??4?$CFrameDataPointer@VCFrameData@CGraphicInfoFrame@@@@QAEAAU0@PAVCFrameData@CGraphicInfoFrame@@@Z
+??A?$SVector@VCGraphicInfo@@@@QBEABVCGraphicInfo@@K@Z
+??B?$CFrameDataPointer@VCFrameData@CGraphicInfoFrame@@@@QBE_NXZ
+??C?$CFrameDataPointer@VCFrameData@CGraphicInfoFrame@@@@QBEPAVCFrameData@CGraphicInfoFrame@@XZ
+?DecRef@CFrameData@CGraphicInfoFrame@@QAEXXZ
+?GetGraphicInfo@CGraphicDataBankFull@@QBEPBVCGraphicInfo@@K@Z
+?GetTexture@CGraphicInfoFrame@@QAEPBVCTexture@@KK@Z
+?Touch@CManagedTexture@@QAEXXZ
+?Touch@CResource@@QAEXXZ
+?size@?$SVector@VCGraphicInfo@@@@QBEKXZ

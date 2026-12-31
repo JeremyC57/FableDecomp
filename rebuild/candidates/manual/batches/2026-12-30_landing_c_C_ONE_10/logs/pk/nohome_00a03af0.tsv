@@ -1,0 +1,5 @@
+??$_Construct@VCHandleInfo@CHandleBasedMemoryPool@@V12@@std@@YAXPAVCHandleInfo@CHandleBasedMemoryPool@@ABV12@@Z
+??0CHandleInfo@CHandleBasedMemoryPool@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+?push_back@?$CArray@VCHandleInfo@CHandleBasedMemoryPool@@@@QAEXABVCHandleInfo@CHandleBasedMemoryPool@@@Z
+?push_back@?$vector@VCHandleInfo@CHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@@std@@QAEXABVCHandleInfo@CHandleBasedMemoryPool@@@Z

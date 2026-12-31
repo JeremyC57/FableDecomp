@@ -1,9 +1,10 @@
-// CDataInputStream::ReadWithChunking(CDataOutputStream&, unsigned long) -- copy at most 64 KiB at a time through a zero-initialised byte vector
+// CDataInputStream::CopyTo(CDataOutputStream&, unsigned long) -- copy at most 64 KiB at a time through a zero-initialised byte vector
 // Retail 0x009964E0, 295 bytes. Read overflow 0x00993CA0; malloc 0x00BFEA0E, free 0x00BFEA14.
 // Production input layout supplies all state; output polymorphic slots follow CDataStream and 00994070 audit.
-// Leaf: ReadWithChunking
+// Leaf: ?CopyTo@CDataInputStream@@QAEXAAVCDataOutputStream@@K@Z
 #include "fable_compiler.h"
-#define FABLE_CDATAINPUTSTREAM_FRIEND struct CDataInputStreamReader   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
+#define FABLE_RETAIL_CDATAINPUTSTREAM_FLAT_COPYTO_ONE
+#define FABLE_CDATAINPUTSTREAM_FRIEND struct CDataInputStreamReader
 #include "engine/CDataInputStream.h"
 #define CDataOutputStream CDataOutputStreamLayout
 #include "engine/CDataOutputStream.h"
@@ -64,13 +65,12 @@ struct CDataInputStreamReader : CDataInputStream {
             } else ReadWithSrcChunkOverflow((unsigned char*)dest,n);
         }
     }
-    void ReadWithChunking(CDataOutputStream& output,unsigned long n);
 };
-void CDataInputStreamReader::ReadWithChunking(CDataOutputStream& output,unsigned long n) {
+void CDataInputStream::CopyTo(CDataOutputStream& output,unsigned long n) {
     ByteVector bytes(Min(n,65536UL));
     while(n) {
         unsigned long count=n<bytes.size() ? n : bytes.size();
-        Read(bytes.data(),count);
+        static_cast<CDataInputStreamReader*>(this)->Read(bytes.data(),count);
         output.Write(bytes.data(),count);
         n-=count;
     }

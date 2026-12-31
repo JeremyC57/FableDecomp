@@ -1,0 +1,7 @@
+# leaf ?SaveAnimFileCompressed@C3DAnimFileSaver@X_00a99840@@QAEKAAUC3DAnimFile@2@AAVCDataOutputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPosition@CDataOutputStreamMethods@X_00a99840@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Write@CDataOutputStreamMethods@X_00a99840@@QAEXPBXJ@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@D@X_00a99840@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetData@?$CArray@D@X_00a99840@@QAEPADXZ
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??$uninitialized_fill_n@D@X_00a99840@@YAPADPADIABD@Z
+NOADDR	NOADDR	-	-	pickany	77	-	n	n	??0?$CArray@D@X_00a99840@@QAE@I@Z

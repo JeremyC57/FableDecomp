@@ -1,14 +1,4 @@
-class CConsole { public:
-    void* vftable;
-};
-
-void __fastcall CConsole_dtor(CConsole* console);
-void operator delete(void*);
-
-void* __fastcall CConsole_scalar_deleting_destructor(CConsole* console, int edx_unused, unsigned int flags)
-{
-    CConsole_dtor(console);
-    if (flags & 1)
-        operator delete(console);
-    return console;
-}
+// CConsole::`scalar deleting destructor'(unsigned int) -- written out by the unit of 0x009ECF30
+// Leaf: ??_GCConsole@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F0040.
+#include "../src/compiled/00/9e/CConsole_CConsole_009ecf30.cpp"

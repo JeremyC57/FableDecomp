@@ -1,0 +1,4 @@
+??$_Destroy@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@YAXPAVCGraphicDataBankInfo@CGraphicBankManager@@@Z
+??0?$_List_iterator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@QAE@PAU?$_List_node@VCGraphicDataBankInfo@CGraphicBankManager@@@1@@Z
+??_GCGraphicDataBankInfo@CGraphicBankManager@@QAEPAXI@Z
+?deallocate@?$allocator@U?$_List_node@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAEXPAU?$_List_node@VCGraphicDataBankInfo@CGraphicBankManager@@@2@I@Z

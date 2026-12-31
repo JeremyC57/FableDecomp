@@ -1,0 +1,5 @@
+# leaf ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadFloat@CDataInputStreamReader@@QAEMXZ

@@ -1,5 +1,5 @@
 // CResource::SetAsLRU() -- move a listed resource to the least-recently-used end: unlink it, then relink it right after its list's head sentinel
-// Leaf: SetAsLRU
+// Leaf: ?SetAsLRU@CResource@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FC450, length 78 bytes (+2 int3 padding).
 // Retail bytes:  mov eax,[ecx+8] ; test eax,eax ; je R ; mov eax,[ecx+10h] ; test eax,eax ; je L ; mov edx,[ecx+0Ch] ;
 //                cmp [edx+10h],ecx ; jne Z ; cmp [eax+0Ch],ecx ; jne Z ; mov [edx+10h],eax ; mov eax,[ecx+10h] ; mov edx,[ecx+0Ch] ;
@@ -14,6 +14,7 @@
 // before the head (the MRU end); this body is named for what it does.
 // Shape: the landed ListRemove (0x009FBFB0) and ListInsert (0x009FBF90) bodies inlined; ResourceList is re-read after
 // the unlink.
+#define FABLE_RETAIL_CRESOURCE_FLAT_SETASLRU_ONE
 #include "engine/CResource.h"
 #include "engine/CResourceList.h"
 
@@ -37,14 +38,14 @@ struct CResource_Methods : CResource {
             this->NextResource = 0;
         }
     }
-    void SetAsLRU();
 };
 
-void CResource_Methods::SetAsLRU()
+void CResource::SetAsLRU()
 {
     if (this->ResourceList) {
-        ListRemove();
+        CResource_Methods* resource = static_cast<CResource_Methods*>(this);
+        resource->ListRemove();
         CResource* head = reinterpret_cast<CResource*>(this->ResourceList->Head);
-        ListInsert(head, head->NextResource);
+        resource->ListInsert(head, head->NextResource);
     }
 }

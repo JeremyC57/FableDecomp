@@ -1,0 +1,8 @@
+??0?$_List_iterator@PAVLSocket@@@@QAE@PAU_List_node_base@@@Z
+??8?$_List_iterator@PAVLSocket@@@@QBE_NABU0@@Z
+??D?$_List_iterator@PAVLSocket@@@@QBEAAPAVLSocket@@XZ
+?_M_create_node@?$list@PAVLSocket@@@@QAEPAU?$_List_node@PAVLSocket@@@@ABQAVLSocket@@@Z
+?begin@?$list@PAVLSocket@@@@QAE?AU?$_List_iterator@PAVLSocket@@@@XZ
+?end@?$list@PAVLSocket@@@@QAE?AU?$_List_iterator@PAVLSocket@@@@XZ
+?insert@?$list@PAVLSocket@@@@QAE?AU?$_List_iterator@PAVLSocket@@@@U2@ABQAVLSocket@@@Z
+?push_back@?$list@PAVLSocket@@@@QAEXABQAVLSocket@@@Z

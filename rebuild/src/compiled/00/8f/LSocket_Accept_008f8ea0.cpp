@@ -1,5 +1,5 @@
 // LSocket::Accept(LSocket& client) -- on a listening socket accept()s one pending connection into `client` (Attach with the peer and this socket's interface address); otherwise builds the "Winsock Error: " report (compiled-out debug output) and returns false
-// Leaf: Accept
+// Leaf: ?Accept@LSocket@LHNetworkLib@@QAE_NAAV12@@Z
 // Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008F8EA0, 176 bytes, `ret 4`, /GS (cookie 0x0139C8A8, __security_check_cookie 0x00BFE9F9).
 // Ego_r.pdb ?Accept@LSocket@LHNetworkLib@@QAE_NAAV12@@Z.
@@ -74,12 +74,14 @@ struct sockaddr_in {                               // winsock sockaddr_in, 16 by
     char           sin_zero[8];
 };
 
+extern "C" __declspec(dllimport) unsigned int __stdcall accept(unsigned int s, sockaddr_in* address, int* length);
 struct CCharVector {                               // STLport vector<char>, 12 bytes in retail
     char* _M_start;
     char* _M_finish;
     char* _M_end_of_storage;
 };
 
+namespace LHNetworkLib {
 class LSocketServer;
 
 class LSocket {                                    // retail 0x9C bytes (Ego_r.pdb 196 with its larger LAddress/vector)
@@ -105,8 +107,6 @@ public:
     bool Accept(LSocket& client);
 };
 
-extern "C" __declspec(dllimport) unsigned int __stdcall accept(unsigned int s, sockaddr_in* address, int* length);   // WSOCK32 #1
-
 bool LSocket::Accept(LSocket& client)
 {
     if (!ListeningSocket) {
@@ -122,4 +122,5 @@ bool LSocket::Accept(LSocket& client)
         return false;
     client.Attach(socket, remote, SocketInterfaceInformation);
     return true;
+}
 }

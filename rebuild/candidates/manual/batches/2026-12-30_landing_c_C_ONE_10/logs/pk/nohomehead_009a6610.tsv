@@ -1,0 +1,8 @@
+??0?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@QAE@XZ
+??0CDriveManager@@QAE@XZ
+??1?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAE@XZ
+??1CDisplayManagerInit@@QAE@XZ
+??D?$CCountedPointer@VCDriveManager@@@@QBEAAVCDriveManager@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIAAVCDriveManager@@XZ
+?IsEmpty@CCharString@@QBE_NXZ
+?Set@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIXPAVCDriveManager@@@Z

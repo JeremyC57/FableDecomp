@@ -1,12 +1,13 @@
 // LSocketServer::CheckForAcceptedConnectionsOnSocket() -- with a listener socket, runs one network Think(false) pass and reports whether accepted connections are waiting
-// Leaf: CheckForAcceptedConnectionsOnSocket
+// Leaf: ?CheckForAcceptedConnectionsOnSocket@LSocketServer@LHNetworkLib@@QAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0090B450, 35 bytes. Ego_r.pdb ?CheckForAcceptedConnectionsOnSocket@LSocketServer@LHNetworkLib@@QAE_NXZ.
 // Callee: LSocketServer::Think(bool) @ 0x0090B160 (static `__fastcall`, the bool in cl -- PDB ?Think@LSocketServer@LHNetworkLib@@SIX_N@Z;
 // manifest "LSocket_ProcessNetworkEvents").
 // Layout: retail LSocketServer: ListenerSocket +0, ListOfAcceptedConnections +0x0C (4-byte STLport list: the sentinel node
 // pointer; empty when sentinel->next == sentinel).
 // Shape: `!list.empty()` returned as a full-register setne (`xor ecx,ecx ; setne cl ; mov al,cl`).
-struct LSocket;
+namespace LHNetworkLib {
+class LSocket;
 struct LAddress {                                  // retail 0x1C bytes (12-byte STLport string)
     unsigned char _body[0x1C];
 };
@@ -41,4 +42,5 @@ bool LSocketServer::CheckForAcceptedConnectionsOnSocket()
         return false;
     Think(false);
     return !ListOfAcceptedConnections.empty();
+}
 }

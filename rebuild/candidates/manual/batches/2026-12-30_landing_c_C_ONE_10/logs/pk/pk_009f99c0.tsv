@@ -1,0 +1,14 @@
+# leaf ??1CProfileTreeEntry@CProfileManager@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CProfile@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@UCProfileTreeEntry@CProfileManager@@@std@@@std@@QAEXPAU?$_List_node@UCProfileTreeEntry@CProfileManager@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAUCProfileTreeEntry@CProfileManager@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAUCProfileTreeEntry@CProfileManager@@@std@@QAEXPAPAUCProfileTreeEntry@CProfileManager@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAUCProfileTreeEntry@CProfileManager@@@std@@YAXPAPAUCProfileTreeEntry@CProfileManager@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPAUCProfileTreeEntry@CProfileManager@@PAU12@V?$allocator@PAUCProfileTreeEntry@CProfileManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAUCProfileTreeEntry@CProfileManager@@PAU12@@std@@YAXPAPAUCProfileTreeEntry@CProfileManager@@00@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAUCProfileTreeEntry@CProfileManager@@V?$allocator@PAUCProfileTreeEntry@CProfileManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAUCProfileTreeEntry@CProfileManager@@@std@@YAXPAPAUCProfileTreeEntry@CProfileManager@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAUCProfileTreeEntry@CProfileManager@@V?$allocator@PAUCProfileTreeEntry@CProfileManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??_GCProfileTreeEntry@CProfileManager@@QAEPAXI@Z
+EQ	EQ	009f9b30	b,c	pickany	72	72	n	n	?clear@?$_List_base@UCProfileTreeEntry@CProfileManager@@V?$allocator@UCProfileTreeEntry@CProfileManager@@@std@@@std@@QAEXXZ

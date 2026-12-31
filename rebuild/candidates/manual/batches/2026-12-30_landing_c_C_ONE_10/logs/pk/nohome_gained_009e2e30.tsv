@@ -1,0 +1,16 @@
+??$_Destroy@PAPAVCVertexBufferWin32@@@std@@YAXPAPAVCVertexBufferWin32@@0@Z
+??$__destroy@PAPAVCVertexBufferWin32@@PAV1@@std@@YAXPAPAVCVertexBufferWin32@@00@Z
+??$__destroy_aux@PAPAVCVertexBufferWin32@@@std@@YAXPAPAVCVertexBufferWin32@@0ABU__true_type@0@@Z
+??0?$_STLP_alloc_proxy@PAPAVCVertexBufferWin32@@PAV1@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAE@ABV?$allocator@PAVCVertexBufferWin32@@@1@PAPAVCVertexBufferWin32@@@Z
+??0?$_Vector_base@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAE@ABV?$allocator@PAVCVertexBufferWin32@@@1@@Z
+??0?$allocator@PAVCVertexBufferWin32@@@std@@QAE@ABV01@@Z
+??0?$allocator@PAVCVertexBufferWin32@@@std@@QAE@XZ
+??0?$vector@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAE@ABV?$allocator@PAVCVertexBufferWin32@@@1@@Z
+??0__true_type@std@@QAE@XZ
+??1?$CArray@PAVCVertexBufferWin32@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCVertexBufferWin32@@PAV1@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCVertexBufferWin32@@@std@@QAE@XZ
+??1?$vector@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAE@XZ
+??A?$CArray@PAVCVertexBufferWin32@@@@QAEAAPAVCVertexBufferWin32@@I@Z
+?deallocate@?$allocator@PAVCVertexBufferWin32@@@std@@QAEXPAPAVCVertexBufferWin32@@I@Z

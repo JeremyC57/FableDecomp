@@ -1,14 +1,5 @@
-struct CModeSummonerLightningOrb {
-    void* vftable;
-};
-
-void __fastcall CModeSummonerLightningOrb_dtor(CModeSummonerLightningOrb* mode);
-void operator delete(void*);
-
-void* __fastcall CModeSummonerLightningOrb_scalar_deleting_destructor(CModeSummonerLightningOrb* mode, int edx_unused, unsigned int flags)
-{
-    CModeSummonerLightningOrb_dtor(mode);
-    if (flags & 1)
-        operator delete(mode);
-    return mode;
-}
+// NCreatureMode::CModeSummonerLightningOrb::`scalar deleting destructor'(unsigned int) -- written out by the unit of the constructor 0x008CC180
+// Leaf: ??_GCModeSummonerLightningOrb@NCreatureMode@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008CC260.
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "../src/compiled/00/8c/NCreatureModeCModeSummonerLightningOrb_CModeSummonerLightningOrb_008cc180.cpp"

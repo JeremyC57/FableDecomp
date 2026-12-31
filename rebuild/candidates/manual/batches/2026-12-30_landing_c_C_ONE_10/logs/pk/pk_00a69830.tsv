@@ -1,0 +1,2 @@
+# leaf ?Allocate@CPreallocTexturePool@@QAEPAVCManagedTextureData@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetReuseBusyTextures@CTextureManager@@SI_NXZ

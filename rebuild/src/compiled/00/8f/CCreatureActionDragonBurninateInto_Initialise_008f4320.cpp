@@ -44,20 +44,18 @@ struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligent
 };
 
 #include "engine/C3DVector.h"
-struct CVectorC3DVector {                       // std::vector<C3DVector> (retail 12 bytes)
-    C3DVector* _First;
-    C3DVector* _Last;
-    C3DVector* _End;
-};
+#include "stlport/fable_containers.h"
 
 #include "engine/CTCCreatureModeManager.h"
 #include "engine/CCountedPointer.h"
-struct CModeDragonStrafeBurninate : CTCCreatureModeManager::CModeBase {
+namespace NCreatureMode {
+class CModeDragonStrafeBurninate : public CTCCreatureModeManager::CModeBase { public:
     unsigned char _pad[0xc8 - 0x1c];
-    CModeDragonStrafeBurninate(CThing* owner, const CVectorC3DVector& points, const C3DVector& previous, float burnStart, float burnStop,
-                               const C3DVector& flameStart, const C3DVector& flameEnd);   // 0x008E1580
+    CModeDragonStrafeBurninate(CThing& owner, std::vector<C3DVector>& points, const C3DVector& previous, float burnStart, float burnStop,
+                               C3DVector& flameStart, C3DVector& flameEnd);   // 0x008E1580
     virtual unsigned long GetType() const;
 };
+}
 
 class CCombatActionBase {
 public:
@@ -71,7 +69,7 @@ public:
 class CCreatureAction_DragonBurninateInto : public CCombatActionBase {
 public:
     C3DVector        PreviousPoint;             // +0x114 (PDB +0x12c)
-    CVectorC3DVector MovementPoints;            // +0x120 (PDB +0x138)
+    std::vector<C3DVector> MovementPoints;            // +0x120 (PDB +0x138)
     float            BurnStart;                 // +0x12c (PDB +0x148)
     float            BurnStop;                  // +0x130 (PDB +0x14c)
     C3DVector        FlameStartPos;             // +0x134 (PDB +0x150)
@@ -88,6 +86,6 @@ void CCreatureAction_DragonBurninateInto::Initialise()
     CCombatActionBase::Initialise();
     CTCCreatureModeManager* modeManager;
     if (((CThing*)PCreature.GetPItem())->GetTC(TCI_ENTITY_MODE_MANAGER, &modeManager))
-        modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new CModeDragonStrafeBurninate(PCreature, MovementPoints, PreviousPoint,
+        modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new NCreatureMode::CModeDragonStrafeBurninate(*(CThing*)PCreature, MovementPoints, PreviousPoint,
                                                                                        BurnStart, BurnStop, FlameStartPos, FlameEndPos)));
 }

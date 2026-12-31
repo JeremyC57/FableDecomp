@@ -9,6 +9,9 @@
 #define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
 #define FABLE_RETAIL_CBANKFILE_ENTRY_VALIDITY_PASS33
 #define FABLE_RETAIL_CBANKFILE_GETMAXENTRYINDEX_ONE
+#define FABLE_RETAIL_CBANKFILE_PACKRUNTIMEDATA
+#define FABLE_RETAIL_CBANKFILE_ENTRYDATA_INLINE
+#define FABLE_RETAIL_CBANKFILE_TOTALDATASIZE_ONE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #include "engine/CBankFile.h"
@@ -31,4 +34,14 @@ long CBankFile::GetMaxEntryIndex() const
             break;
     }
     return index;
+}
+
+// 0x009CC450, its own row; same source file, EntryExists expanded.
+unsigned long CBankFile::GetTotalDataSize() const
+{
+    unsigned long total = 0;
+    for (unsigned long index = 0; index < Size; ++index)
+        if (EntryExists(index))
+            total += GetEntryDataSize(index);
+    return total;
 }

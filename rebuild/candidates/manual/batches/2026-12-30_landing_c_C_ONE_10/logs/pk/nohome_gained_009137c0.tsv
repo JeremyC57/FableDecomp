@@ -1,0 +1,7 @@
+??1?$_STLP_alloc_proxy@IVCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCBezierCurve@@PAV1@V?$allocator@PAVCBezierCurve@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCBezierCurve@@@std@@QAE@XZ
+??1?$allocator@VCBezierCurve@@@std@@QAE@XZ
+?buffer_size@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@SAIXZ
+?deallocate@?$allocator@PAVCBezierCurve@@@std@@QAEXPAPAVCBezierCurve@@I@Z
+?deallocate@?$allocator@VCBezierCurve@@@std@@QAEXPAVCBezierCurve@@I@Z

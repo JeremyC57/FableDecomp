@@ -1,5 +1,5 @@
 // CDataInputStream::Read3DVector() -- read X, Y then Z and return the 3D vector by value
-// Leaf: Read3DVector
+// Leaf: ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009950F0, 288 bytes (+ int3 padding), `ret 4` (thiscall on the stream, hidden result pointer).
 // Identity: Ego_r.pdb name set ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ. The manifest's
@@ -12,7 +12,8 @@
 //   locals, then the result is built from them (X via fld/fstp, Y and Z through GPRs) and its address returned.
 //   Speed-optimised (default) TU, the same as the other 0x0099xxxx readers.
 #include "fable_compiler.h"
-#define FABLE_CDATAINPUTSTREAM_FRIEND struct CDataInputStreamReader   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
+#define FABLE_RETAIL_CDATAINPUTSTREAM_FLAT_READ3DVECTOR_ONE
+#define FABLE_CDATAINPUTSTREAM_FRIEND struct CDataInputStreamReader
 #include "engine/CDataInputStream.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
@@ -36,13 +37,13 @@ struct CDataInputStreamReader : CDataInputStream {
             ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
     }
     FABLE_FORCEINLINE float ReadFloat() { float value; Read(&value, sizeof(value)); return value; }
-    C3DVector Read3DVector();
 };
 
-C3DVector CDataInputStreamReader::Read3DVector()
+C3DVector CDataInputStream::Read3DVector()
 {
-    float x = ReadFloat();
-    float y = ReadFloat();
-    float z = ReadFloat();
+    CDataInputStreamReader& reader = static_cast<CDataInputStreamReader&>(*this);
+    float x = reader.ReadFloat();
+    float y = reader.ReadFloat();
+    float z = reader.ReadFloat();
     return C3DVector(x, y, z);
 }

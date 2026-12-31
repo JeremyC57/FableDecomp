@@ -21,6 +21,9 @@ public:
 #ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_CTOR_ONE
     CRandomAppearanceMorph();   // opt-in (row 0x00675BE0): both PDBs, 0x0086C4D0. Declaration only.
 #endif
+#ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_TRANSFERBINARYOUT_ONE
+    void TransferBinaryOut(class CDataOutputStream& out) const;   // opt-in (row 0x0086B6D0): both PDBs, 0x0086B6D0. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_DTOR_DECL
  // NFB7 opt-in (row 0x00675B10): Ego_r.pdb 0x006A7B10 / FableWin.pdb 0x01FBFB20 ??1CRandomAppearanceMorph@@QAE@XZ, out of line in retail (callers:
  // the ??_G and CCountedPointer<CRandomAppearanceMorph>::DeleteData 0x00676720). Declaration only; not with ..._FULL_TYPES_PASS22.

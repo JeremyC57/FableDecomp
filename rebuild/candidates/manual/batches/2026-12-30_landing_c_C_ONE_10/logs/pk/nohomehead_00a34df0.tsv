@@ -1,0 +1,10 @@
+??0C3DGeneratorObject@@QAE@XZ
+??0C3DVector@@QAE@XZ
+??0CMatrix3x4@@QAE@XZ
+??1C3DGeneratorObject@@QAE@XZ
+?SetIdentity@CMatrix3x4@@QAEXXZ
+?begin@?$vector@VC3DGeneratorObject@@@std@@QAEPAVC3DGeneratorObject@@XZ
+?end@?$vector@VC3DGeneratorObject@@@std@@QAEPAVC3DGeneratorObject@@XZ
+?insert@?$vector@VC3DGeneratorObject@@@std@@QAEXPAVC3DGeneratorObject@@IABV3@@Z
+?resize@?$vector@VC3DGeneratorObject@@@std@@QAEXIABVC3DGeneratorObject@@@Z
+?size@?$vector@VC3DGeneratorObject@@@std@@QBEIXZ

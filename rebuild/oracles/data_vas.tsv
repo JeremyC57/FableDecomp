@@ -2247,7 +2247,7 @@ va	section	kind	evidence
 0x0129A7D8	.rdata	vftable	RTTI .?AVCBaseObject@@
 0x0129A8E0	.rdata	bound	?NullChar@CWideString@@1GB (witness 0099af00)
 0x0129AAF4	.rdata	bound	?NullChar@CCharString@@1DB (witness 00ae8d50)
-0x0129AB30	.rdata	bound	?g_RegisteredEntryCount@@3KA (witness 009a60d0)
+0x0129AB30	.rdata	bound	?g_MaxPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KB (witness 009a60d0)
 0x0129AB38	.rdata	vftable	RTTI .?AVCFontBank@@
 0x0129AB54	.rdata	vftable	RTTI .?AVCStreamingFontBank@@
 0x0129AFEC	.rdata	vftable	RTTI .?AV?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@
@@ -4814,7 +4814,7 @@ va	section	kind	evidence
 0x0138E068	.data	bound	?numTextureCacheGlyphDatasPerChunk@?A0x837960d0@@3KA (witness 009a3640)
 0x0138E06C	.data	bound	?glyphTextureCacheGlyphDataCacheChunk@?A0x837960d0@@3KA (witness 009a3640)
 0x0138E070	.data	bound	?GFontTextureBytesPerPixel@?A0x837960d0@@3JA (witness 009a3640)
-0x0138E074	.data	bound	?g_RegisteredEntries@@3PAUSRegisteredEntry@@A (witness 009a60d0)
+0x0138E074	.data	bound	?g_PendingLoadedGlyphsHead@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A (witness 009a60d0)
 0x0138E0B5	.data	bound	?g_FontQuadIndicesDirty@@3_NA (witness 009a25d0)
 0x0138E188	.data	bound	?g_bSaveBinaryDefinitions@@3_NA (witness 009b08c0)
 0x0138E189	.data	bound	?CreateChecksums@CDefinitionManager@@1_NA (witness 00402510)
@@ -5720,7 +5720,7 @@ va	section	kind	evidence
 0x013CA2F8	.data	bound	?AlphaMaskUVMul@CStreamingFontBank@@2VC2DVector@@A (witness 009a25d0)
 0x013CA300	.data	bound	?AlphaMaskUVAdd@CStreamingFontBank@@2VC2DVector@@A (witness 009a25d0)
 0x013CA308	.data	bound	?g_FontQuadIndices@@3PAGA (witness 009a25d0)
-0x013CA608	.data	bound	?g_SystemInitialiseCount@@3EA (witness 009a60d0)
+0x013CA608	.data	bound	?NoInstances@CSystemManager@@0EA (witness 009a60d0)
 0x013CA60C	.data	bound	?gInactiveVolume_013ca60c@@3MA (witness 009a5a50)
 0x013CA610	.data	bound	?gSoundSuspended_013ca610@@3_NA (witness 009a5a50)
 0x013CA618	.data	bound	?GSystemManager@@3VCSystemManager@@A (witness 01223ff0)
@@ -5743,7 +5743,7 @@ va	section	kind	evidence
 0x013CA814	.data	bound	?DirtyDisc@CFileInstaller@@1_NA (witness 009c3590)
 0x013CA818	.data	bound	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A (witness 00599e3f)
 0x013CA821	.data	bound	?g_BankCreationAborted@@3_NA (witness 009cec60)
-0x013CA824	.data	bound	?g_pDefStringTableData@@3PAEA (witness 009d4f90)
+0x013CA824	.data	bound	?GDefStringDebug@@3PBDB (witness 009d4ab0)
 0x013CA828	.data	bound	?GDefStringTable@@3VCDefStringTable@@A (witness 006d8bf0)
 0x013CA868	.data	bound	?PoolAllocFlags@CBankFileAsync@@0KA (witness 009d5240)
 0x013CA86C	.data	bound	?ProfilingInfo@NProfileTimer@@3V?$map@JVCProfilingInfo@NProfileTimer@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@4@@std@@A (witness 012240c0)

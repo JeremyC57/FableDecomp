@@ -1,0 +1,16 @@
+??$_Destroy@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@std@@YAXPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@0@Z
+??$_Destroy@PAVCThingMapCell@NThingMap@@@std@@YAXPAVCThingMapCell@NThingMap@@0@Z
+??$_Destroy@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@std@@YAXPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@@Z
+??$_Destroy@VCThingMapCell@NThingMap@@@std@@YAXPAVCThingMapCell@NThingMap@@@Z
+??$__destroy@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V12@@std@@YAXPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@00@Z
+??$__destroy@PAVCThingMapCell@NThingMap@@V12@@std@@YAXPAVCThingMapCell@NThingMap@@00@Z
+??$__destroy_aux@PAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@std@@YAXPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@0@0ABU__false_type@0@@Z
+??$__destroy_aux@PAVCThingMapCell@NThingMap@@@std@@YAXPAVCThingMapCell@NThingMap@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCThingMapCell@NThingMap@@V12@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAE@XZ
+??1?$allocator@VCThingMapCell@NThingMap@@@std@@QAE@XZ
+??1?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAE@XZ
+??_G?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEPAXI@Z
+?deallocate@?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@std@@QAEXPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@2@I@Z
+?deallocate@?$allocator@VCThingMapCell@NThingMap@@@std@@QAEXPAVCThingMapCell@NThingMap@@I@Z

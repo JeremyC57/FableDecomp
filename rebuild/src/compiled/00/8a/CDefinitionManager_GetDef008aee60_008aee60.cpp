@@ -1,3 +1,4 @@
+// Leaf: ??$GetDef@VCCombatDialogueDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCombatDialogueDef@@@@@Z
 // CDefinitionManager::GetDef<T>(const CCharString&, CDefPointer&) -- GetPDefFromInstantiationName @ 0x009ADA40 returns the def pointer through the hidden pointer homed in the dead key slot; on a hit the out pointer is reassigned (old def released, new one addref'd) and the temporary released; true, else false
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008AEE60, oracle length 104 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -44,6 +45,7 @@ struct CDefBase : CDefVirtual, CRefCounted {
 };
 
 class CDefClassBase;
+class CCombatDialogueDef;
 template <class T> class CDefPointer { public:   // CDefPointer<T> (Ego_r.pdb / FableWin.pdb class template)
     CDefBase* m_p;
     CDefPointer() { }
@@ -69,15 +71,16 @@ template <class T> class CDefPointer { public:   // CDefPointer<T> (Ego_r.pdb / 
 
 class CDefinitionManager { public:
     CDefPointer<const CDefClassBase> GetPDefFromInstantiationName(const CCharString& name) const;   // 0x009ADA40 (hidden result pointer)
-    bool GetDef_008aee60(const CCharString& name, CDefPointer<const CDefClassBase>& out);
+    template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const;
 };
 
-bool CDefinitionManager::GetDef_008aee60(const CCharString& name, CDefPointer<const CDefClassBase>& out)
+template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
 {
     CDefPointer<const CDefClassBase> def = GetPDefFromInstantiationName(name);
     if (def.m_p) {
-        out = def;
+        *out = reinterpret_cast<const CDefPointer<const T>&>(def);
         return true;
     }
     return false;
 }
+template bool CDefinitionManager::GetDef<CCombatDialogueDef>(const CCharString&, CDefPointer<const CCombatDialogueDef>*) const;

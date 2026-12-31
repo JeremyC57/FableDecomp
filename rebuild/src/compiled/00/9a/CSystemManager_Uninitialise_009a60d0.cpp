@@ -22,33 +22,33 @@
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_CDISPLAYMANAGER_REMOVEDEVICERESETCALLBACK
 #include "engine/CMeshBankManager.h"
+#define FABLE_RETAIL_CSYSTEMMANAGER_NOINSTANCES_ONE
 #include "engine/CSystemManager.h"
 #include "engine/Direct3D9Types.h"
 #include "engine/CDisplayManager.h"
 #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+#define FABLE_RETAIL_FONT_PENDING_PASS29
+#include "engine/PendingLoadedGlyph.h"
 
 class CDriveManager; class CBankFileAsyncData;
 class CScratchBuffer : public CInitBaseClass { public:
     void Uninitialise();                        // 0x009F4950
 };
 
-struct SRegisteredEntry {                      // 16-byte entries of the global table
-    CCountedPointer<CBankFileAsyncData> Object; // +0  FableWin.exe calls ?reset@?$CCountedPointer@VCBankFileAsyncData@@@@ here
-    long Key;                                   // +8
-    long Flags;                                 // +0xc
-};
 
 extern "C" __declspec(dllimport) int __stdcall DestroyWindow(HWND window);                        // [0x01440340]
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION* cs);  // [0x0143FDE4]
 
-extern SRegisteredEntry* g_RegisteredEntries;          // 0x0138E074
-extern unsigned long g_RegisteredEntryCount;           // 0x0129AB30
+namespace NStreamingFontBankGlobals {
+extern PendingLoadedGlyph* g_PendingLoadedGlyphsHead;          // 0x0138E074
+extern const unsigned long g_MaxPendingLoadedGlyphs;           // 0x0129AB30
+}
+using namespace NStreamingFontBankGlobals;
 namespace NStreamingFontBankGlobals {
 extern unsigned long g_HeadPendingLoadedGlyphs;        // 0x013C5A74
 extern unsigned long g_TailPendingLoadedGlyphs;        // 0x013C5A78
 }
 extern CScratchBuffer GScratchBuffer;                 // 0x013CB498
-extern unsigned char g_SystemInitialiseCount;          // 0x013CA608
 
 void CSystemManager::Uninitialise()
 {
@@ -57,11 +57,11 @@ void CSystemManager::Uninitialise()
         PInputManager.Reset(0);
         RetailSoundManager007C.Reset(0);
         CTBaseSingletonNoDefaultAlloc<CDriveManager>::Set(0);
-        for (unsigned long i = 0; i != g_RegisteredEntryCount; ++i)
+        for (unsigned long i = 0; i != g_MaxPendingLoadedGlyphs; ++i)
         {
-            SRegisteredEntry& entry = g_RegisteredEntries[i];
-            entry.Object.Reset(0);
-            entry.Flags = 0;
+            PendingLoadedGlyph& entry = g_PendingLoadedGlyphsHead[i];
+            entry.data.Reset(0);
+            entry.index = 0;
         }
         NStreamingFontBankGlobals::g_HeadPendingLoadedGlyphs = 0;
         NStreamingFontBankGlobals::g_TailPendingLoadedGlyphs = 0;
@@ -84,7 +84,7 @@ void CSystemManager::Uninitialise()
         }
         ProfileManager.Reset(0);
         DeleteCriticalSection(&CriticalSection);
-        --g_SystemInitialiseCount;
+        --NoInstances;
         CInitBaseClass::Uninitialise();
     }
 }

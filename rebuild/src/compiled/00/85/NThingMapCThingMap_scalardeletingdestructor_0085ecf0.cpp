@@ -1,8 +1,4 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-struct CThingMap { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CThingMap::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// NThingMap::CThingMap::`scalar deleting destructor'(unsigned int) -- written out by the unit of the destructor 0x0085D0A0
+// Leaf: ??_GCThingMap@NThingMap@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0085ECF0.
+#include "../src/compiled/00/85/NThingMapCThingMap_CThingMap_0085d0a0.cpp"

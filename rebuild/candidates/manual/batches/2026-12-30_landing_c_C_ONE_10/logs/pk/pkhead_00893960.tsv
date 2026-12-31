@@ -1,0 +1,8 @@
+# leaf ?MsgIsBoastMade@CGameScriptInterface@@UBE_NJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_HasExtraData@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CMessageEventFilter_OccuredBetween@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_HasExtraData@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@VCMessageEventFilter_OccuredBetween@@@@QAE@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@@@ABVCMessageEventFilter_OccuredBetween@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_HasExtraData@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@VCMessageEventFilter_OccuredBetween@@@@YA?AV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@VCMessageEventFilter_OccuredBetween@@@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@@@ABVCMessageEventFilter_OccuredBetween@@@Z

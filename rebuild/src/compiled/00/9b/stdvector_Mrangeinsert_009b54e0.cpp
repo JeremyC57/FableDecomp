@@ -136,7 +136,7 @@ public:
                 } else {
                     _ForwardIterator __mid = __first;
                     advance(__mid, __elems_after);
-                    __uninitialized_copy(__mid, __last, this->_M_finish, _IsPODType());
+                    __uninitialized_copy(const_cast<pointer>(__mid), const_cast<pointer>(__last), this->_M_finish, _IsPODType());
                     this->_M_finish += __n - __elems_after;
                     __uninitialized_copy(__position, __old_finish, this->_M_finish, _IsPODType());
                     this->_M_finish += __elems_after;
@@ -148,7 +148,7 @@ public:
                 pointer __new_start = this->_M_end_of_storage.allocate(__len);
                 pointer __new_finish = __new_start;
                 __new_finish = __uninitialized_copy(this->_M_start, __position, __new_start, _IsPODType());
-                __new_finish = __uninitialized_copy(__first, __last, __new_finish, _IsPODType());
+                __new_finish = __uninitialized_copy(const_cast<pointer>(__first), const_cast<pointer>(__last), __new_finish, _IsPODType());
                 __new_finish = __uninitialized_copy(__position, this->_M_finish, __new_finish, _IsPODType());
                 _Destroy(this->_M_start, this->_M_finish);
                 this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);

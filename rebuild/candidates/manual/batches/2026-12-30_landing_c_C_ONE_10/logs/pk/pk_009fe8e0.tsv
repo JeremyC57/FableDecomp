@@ -1,0 +1,6 @@
+# leaf ?UnloadFrame@CGraphicInfo@@QAEXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CountedNative@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?Reset@FramePointer@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?MinAge@@YAABKABK0@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?StopLoading@@YA_NPAUFrameData@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GetUnusedFrames@@YAKPBUFrameData@@@Z

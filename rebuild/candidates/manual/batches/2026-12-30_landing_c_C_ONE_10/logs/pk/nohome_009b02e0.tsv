@@ -1,0 +1,13 @@
+??0__false_type@std@@QAE@XZ
+??1?$CArray@E@@QAE@XZ
+??1?$CArray@UCInstantiatedDefInfo@@@@QAE@XZ
+??1?$CCountedPointer@VCSymbolMap@@@@QAE@XZ
+??1?$CRetailVector@K@@QAE@XZ
+??1?$CRetailVector@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@@QAE@XZ
+??1?$CRetailVector@VCWideString@@@@QAE@XZ
+??1?$CVectorMap@K@@QAE@XZ
+??1?$CVectorMap@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@@QAE@XZ
+??1?$_Rb_tree_base@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@I@Z

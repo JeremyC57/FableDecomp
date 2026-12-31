@@ -9,6 +9,9 @@ public:
 #ifdef FABLE_RETAIL_CTHINGBODYREORIENTER_SETSTILLCHECKINGFORREORIENTATIONANGLE_ONE
     void SetStillCheckingForReorientationAngle(bool checking);   // opt-in (row 0x00863260): both PDBs, 0x00863260. Declaration only.
 #endif
+#ifdef FABLE_RETAIL_CTHINGBODYREORIENTER_CTOR_ONE
+    CThingBodyReorienter(CThing& body);                                 // opt-in (rows 0x00663490, 0x00863750): both PDBs, 0x00863750. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_CTHINGBODYREORIENTER_DTOR_DECL
     // NFB7 opt-in (row 0x00668ED0 boost::checked_delete<CThingBodyReorienter>): Ego_r.pdb 0x00832BB0 / FableWin.pdb 0x02834080 ??1CThingBodyReorienter@@QAE@XZ, out of
     // line in retail at 0x00863790 (landed under that spelling). Declaration only.

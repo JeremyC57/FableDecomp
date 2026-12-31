@@ -68,8 +68,6 @@ struct CKeyboardDX {
     unsigned char               KeyStates[0x100];  // +0x341c
     unsigned short              KeyMap[0x7a];      // +0x351c
     bool                        Acquired;          // +0x3610
-    void EmptyEventStore();                        // 0x00A66760
-    void ProcessMaintainedEventsFromEvent(const CInputEvent* event);   // 0x00A669E0
     void UpdateAcquired()
     {
         if (GFGetSystemManager()->IsApplicationActive() && GFGetSystemManager()->IsApplicationInputFocus())
@@ -94,11 +92,11 @@ struct CKeyboardDX {
 //   0x00A66770 ?AddEventToStore@CKeyboard@@IAE_NPBVCInputEvent@@@Z (was ?AddEventToStore@CKeyboardDX@@QAE_NPBVCInputEvent@@@Z)
 //   0x00A66880 ?UpdateMaintainedEvents@CKeyboard@@IAEXXZ (was ?UpdateMaintainedEvents@CKeyboardDX@@QAEXXZ)
 struct CKeyboardDX;
-class CKeyboard { public: protected: bool AddEventToStore(CInputEvent const*); public: friend struct ::CKeyboardDX; protected: void UpdateMaintainedEvents(); public: friend struct ::CKeyboardDX; protected: void AddMaintainedEventsToEventStore(); public: friend struct ::CKeyboardDX; };
+class CKeyboard { public: protected: void EmptyEventStore(); void ProcessMaintainedEventsFromEvent(CInputEvent const*); bool AddEventToStore(CInputEvent const*); public: friend struct ::CKeyboardDX; protected: void UpdateMaintainedEvents(); public: friend struct ::CKeyboardDX; protected: void AddMaintainedEventsToEventStore(); public: friend struct ::CKeyboardDX; };
 bool CKeyboardDX::UpdateKeyEvents()
 {
     CInputEvent event;
-    EmptyEventStore();
+    reinterpret_cast<CKeyboard*>(this)->EmptyEventStore();
     UpdateAcquired();
     DIDEVICEOBJECTDATA_Retail data[0x100];
     unsigned long count = 0x100;
@@ -123,7 +121,7 @@ bool CKeyboardDX::UpdateKeyEvents()
                 event.SetAsKeyboardKeyReleased(key, startTime, (float)data[i].dwTimeStamp * 0.001f);
             }
             reinterpret_cast<CKeyboard*>(this)->AddEventToStore(&event);
-            ProcessMaintainedEventsFromEvent(&event);
+            reinterpret_cast<CKeyboard*>(this)->ProcessMaintainedEventsFromEvent(&event);
         }
     }
     reinterpret_cast<CKeyboard*>(this)->UpdateMaintainedEvents();

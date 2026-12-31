@@ -1,0 +1,13 @@
+??$Min@K@@YAKKK@Z
+??0ByteAllocProxy@@QAE@ABUByteAllocator@@PAE@Z
+??0ByteAllocator@@QAE@XZ
+??0ByteVector@@QAE@K@Z
+??0ByteVectorBase@@QAE@KABUByteAllocator@@@Z
+??1ByteVector@@QAE@XZ
+??1ByteVectorBase@@QAE@XZ
+?FillBytes@@YAPAEPAEK@Z
+?IsValidPosition@CDataInputStreamReader@@SA_N_J@Z
+?Read@CDataInputStreamReader@@QAEXPAXJ@Z
+?allocate@ByteAllocator@@QAEPAEK@Z
+?data@ByteVector@@QAEPAEXZ
+?size@ByteVector@@QBEKXZ

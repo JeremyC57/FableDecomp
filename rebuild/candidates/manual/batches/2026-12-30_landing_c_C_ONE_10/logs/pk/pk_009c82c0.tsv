@@ -1,0 +1,3 @@
+# leaf ?NotifyBankSize@CDataBank@NGameText@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@VCBankFileDataTypeCount@@@@QBEABVCBankFileDataTypeCount@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCBankFileDataTypeCount@@V?$allocator@VCBankFileDataTypeCount@@@std@@@std@@QBEIXZ

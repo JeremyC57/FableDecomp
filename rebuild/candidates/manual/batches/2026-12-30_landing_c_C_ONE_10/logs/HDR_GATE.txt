@@ -1,0 +1,15 @@
+NOTE	rebuild/src/compiled/00/84/std_foreach_0084f280.cpp: new local class CCallResetMFInSubComponent (no shared header)
+NOTE	rebuild/src/compiled/00/86/global_GFWriteVectorMapMemDump_0086b210.cpp: 1 declarations added to the local model of CDataOutputStream, which has a shared header
+NOTE	rebuild/src/compiled/00/88/NEnvironmentInternalCEnvironmentLookupTexture_CEnvironmentLookupTexture_00885f50.cpp: 1 declarations added to the local model of CSurface, which has a shared header
+NOTE	rebuild/src/compiled/00/8e/CAIStateGroupVersusScorpionKing_FindChargeEvent_008e8a10.cpp: new local class CIsImposterHit (no shared header)
+NOTE	rebuild/src/compiled/00/8f/CHeightMap_CHeightMap_008f63c0.cpp: new local class CHeightMapInit (no shared header)
+NOTE	rebuild/src/compiled/00/8f/LSocket_Attach_008f8c00.cpp: 1 declarations added to the local model of LSocket, which has a shared header
+NOTE	rebuild/tests/00/9a/CSystemManager_Uninitialise_009a60d0_test.cpp: gains SHARED_HEADER_AVAILABLE PendingLoadedGlyph (engine/PendingLoadedGlyph.h)
+NOTE	rebuild/tests/00/9a/CSystemManager_Uninitialise_009a60d0_test.cpp: 2 declarations added to the local model of CSystemManager, which has a shared header
+NOTE	rebuild/tests/00/9a/CSystemManager_Uninitialise_009a60d0_test.cpp: new local class CSystemManagerState (no shared header)
+NOTE	rebuild/src/compiled/00/9a/CSystemManager_Initialise_009a6610.cpp: 2 declarations added to the local model of CSystemManager, which has a shared header
+NOTE	rebuild/src/compiled/00/9f/CGraphicBankManager_CloseGraphicBank_009f8290.cpp: 1 declarations added to the local model of CGraphicBankManager, which has a shared header
+NOTE	rebuild/src/compiled/00/a0/CMeshBankManager_CloseMeshBank_00a09dc0.cpp: 1 declarations added to the local model of CMeshBankManager, which has a shared header
+NOTE	rebuild/src/compiled/00/a2/C3DMeshStats_LoadBinary_00a2f2d0.cpp: 1 declarations added to the local model of CDataInputStream, which has a shared header
+NOTE	rebuild/src/compiled/00/ab/CKeyboardDX_UpdateKeyEvents_00ab6240.cpp: 2 declarations added to the local model of CKeyboard, which has a shared header
+NOTE	rebuild/src/compiled/00/b3/CEngineResourceManager_AllocatePools_00b3b240.cpp: new local class CLoadingMemoryFailureHandler (no shared header)

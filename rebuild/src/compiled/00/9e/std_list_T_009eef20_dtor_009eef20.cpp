@@ -1,19 +1,12 @@
-// std::list<T_009eef20>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x009EE7B0) then free the sentinel node
-// Leaf: ??1list_T_009eef20@std@@
+// the destructor of the list of the console command lines -- the base destructor, expanded
+// Leaf: ??1?$list@VCConsoleCommandLine@@V?$allocator@VCConsoleCommandLine@@@std@@@std@@QAE@XZ
 // Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/9e/CActiveFile_OnReadFinished_009eef20.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x009EE7B0) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009EEF20, 25 bytes.
-
-extern "C" void __cdecl free(void*);
-namespace std {
-struct list_T_009eef20 {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x009EE7B0 (_List_base::clear, out of line)
-    ~list_T_009eef20();
-};
-}
-std::list_T_009eef20::~list_T_009eef20()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
-}
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CConsoleCommandLine.h"
+#include "stlport/fable_containers.h"
+typedef CConsoleCommandLine TElem;
+template std::list<TElem>::~list();

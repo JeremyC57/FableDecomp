@@ -86,6 +86,18 @@ public:
 #endif // FABLE_RETAIL_VT_CTCENTITYEVENTS
 };
 FABLE_STATIC_ASSERT_AT(50, sizeof(CTCEntityEvents)==0x10);
+#ifdef FABLE_RETAIL_CTCENTITYEVENTS_HASEVENT_BODY_ONE
+// Opt-in (rows 0x008D4F80, 0x008E89D0; needs _HASEVENT_DECL): the body of the member template, for the two units that write an instance out.
+template<class TFilter> bool CTCEntityEvents::HasEvent(const TFilter& filter) const
+{
+    for (std::list<CCountedPointer<NEntityEvents::CEventBase> >::const_reverse_iterator it = Events.rbegin(); it != Events.rend(); ++it)
+    {
+        if (filter((*it).Get()))
+            return true;
+    }
+    return false;
+}
+#endif
 #ifdef FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_BODY
 // NF67 opt-in (round 7, row 0x00915190 CAIStateGroup_KidHurtSelfRunToMother::Cleanup): the member template's body, as the instantiation
 // ??$GetEvent@VCEventChildHurtGoToMother@NEntityEvents@@VCIsEventOfType@2@@CTCEntityEvents@@QBE_NPAPAVCEventChildHurtGoToMother@NEntityEvents@@ABVCIsEventOfType@2@@Z
@@ -126,6 +138,11 @@ namespace NEntityEvents{class CEventBase;}
 #endif
 #pragma pack(push, 1)
 class CTCEntityEvents {
+#ifdef FABLE_RETAIL_CTCENTITYEVENTS_PLAIN_HASEVENT_ONE
+public:
+    // Opt-in (row 0x008D3CF0): the member template of both PDBs for this view of the class. Declaration only.
+    template<class F> bool HasEvent(const F& filter) const;
+#endif
 public:
 #ifdef FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
     // Opt-in (agentNF13, 2026-11-11, rows 0x008957C0 / 0x00859D80 on the flattened layout): Ego_r.pdb / FableWin.pdb

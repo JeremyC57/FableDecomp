@@ -1,7 +1,7 @@
 // CHeightMap::CHeightMap(CWorld* world, CMap* map, const SHeightMapSize& size) -- a landscape height map for one map: world, map and world-seed pointers, the cell counts (one extra row and column of cells), and when (SizeX+1)*(SizeY+1) fits a long, the cell array sized to it, no pending update areas and a cleared map
 // Copy constructor: the C2DBoxI model DECLARES its memberwise copy constructor (retail's header class has one); with the
 // implicit copy VC7.1 schedules the copies differently (found by the retry-10 copy-constructor sweep).
-// Leaf: ??0CHeightMap
+// Leaf: ??0CHeightMap@@QAE@AAVCWorld@@AAVCMap@@ABVCHeightMapInit@@@Z
 // Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008F63C0, 229 bytes, `ret 0Ch`; built by 0x0081ED90 (`push 214h`) from the owning
 //   CMap's size words (+0x1d14/+0x1d18) and its world-seed pointer (+0x24), passed by address.
@@ -16,8 +16,10 @@
 //   CHeightMapCell() whose user constructor is empty; NoMapUpdateAreas and Clear() run only inside the guard.
 // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+#include "fable_compiler.h"
 class CWorld;
 class CMap;
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 
 struct CBaseClassNonCopyable {
     protected:
@@ -26,7 +28,7 @@ struct CBaseClassNonCopyable {
     protected: CBaseClassNonCopyable(); public:                       // 0x0099A2F0
 };
 
-struct SHeightMapSize {                            // the map's cell counts and its world seed
+class CHeightMapInit { public:                            // the map's cell counts and its world seed
     long           SizeX;
     long           SizeY;
     unsigned long* WorldSeed;
@@ -44,22 +46,7 @@ class CHeightMapCell { public:                            // 12 bytes
     CHeightMapCell() { }
 };
 
-template <class T> struct allocator { allocator() { } };
-template <class T, class A> struct _STLP_alloc_proxy : A {
-    T _M_data;
-    _STLP_alloc_proxy(const A& a, T p) : A(a), _M_data(p) { }
-};
-template <class T> struct _Vector_base {
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T*, allocator<T> > _M_end_of_storage;
-    _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) { }
-};
-struct CHeightMapCellVector : _Vector_base<CHeightMapCell> {   // STLport vector<CHeightMapCell> (12 bytes in retail)
-    CHeightMapCellVector() : _Vector_base<CHeightMapCell>(allocator<CHeightMapCell>()) { }
-    void resize(unsigned int n, const CHeightMapCell& value);   // 0x008F6E30
-};
-
+#include "stlport/fable_containers.h"
 class C2DBoxI { public: long MinX, MinY, MaxX, MaxY;
     C2DBoxI() { } C2DBoxI(const C2DBoxI& o) : MinX(o.MinX), MinY(o.MinY), MaxX(o.MaxX), MaxY(o.MaxY) { }
 };
@@ -73,7 +60,7 @@ class CHeightMap : public CBaseClassNonCopyable { public:        // vtable 0x012
     CWorld*              World;                    // +0x004
     CMap*                Map;                      // +0x008
     unsigned long*       WorldSeed;                // +0x00c
-    CHeightMapCellVector Cells;                    // +0x010
+    std::vector<CHeightMapCell> Cells;                    // +0x010
     C2DBoxI              MapUpdateAreas[30];       // +0x01c
     long                 NoMapUpdateAreas;         // +0x1fc
     bool                 Changed;                  // +0x200
@@ -81,13 +68,15 @@ class CHeightMap : public CBaseClassNonCopyable { public:        // vtable 0x012
     long                 SizeY;                    // +0x208
     long                 SizeXIncludingExtraCells; // +0x20c
     long                 SizeYIncludingExtraCells; // +0x210
-    CHeightMap(CWorld* world, CMap* map, const SHeightMapSize& size);
+    CHeightMap(CWorld& world, CMap& map, const CHeightMapInit& size);
+    // Inline-budget: the deleting destructor 0x008F6DE0 of Fable.exe has this body in place (61 bytes); with a plain inline the copy here calls it (30 bytes).
+    virtual FABLE_FORCEINLINE ~CHeightMap() { WorldSeed = 0; }   // 0x008F6170
 private: void Clear();                             // 0x008F6050
 };
 
-CHeightMap::CHeightMap(CWorld* world, CMap* map, const SHeightMapSize& size)
-    : World(world)
-    , Map(map)
+CHeightMap::CHeightMap(CWorld& world, CMap& map, const CHeightMapInit& size)
+    : World(&world)
+    , Map(&map)
     , WorldSeed(size.WorldSeed)
     , SizeX(size.SizeX)
     , SizeY(size.SizeY)

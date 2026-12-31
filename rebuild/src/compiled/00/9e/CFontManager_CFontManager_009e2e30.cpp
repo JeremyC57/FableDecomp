@@ -50,14 +50,9 @@ class CStreamingFontDataBank : public CBankFile { public:
 #define FABLE_RETAIL_CVERTEXBUFFERWIN32_CTOR_INITIALISE
 #define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL   // the copy of the base constructor in this object equals its home 0x009E27E0
 #include "engine/CVertexBufferWin32.h"
-template <class T> class CArray { public:
-    T*   Data;
-    long Size;
-    long MaxSize;
-    CArray() : Data(0), Size(0), MaxSize(0) { }
-    void resize(long size, const T& value);             // 0x009E3580
-    T& operator[](long i) { return Data[i]; }
-};
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#include "engine/CArray.h"
 class CFontManager : public CBaseClassNonCopyable { public:                      // vtable 0x0129BA38
     CCountedPointer<CFontDataBank>          PFontDataBank;            // +0x04
     CCountedPointer<CStreamingFontDataBank> PStreamingFontDataBank;   // +0x0c

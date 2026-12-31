@@ -3,55 +3,43 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009C82C0, 122 bytes (+6 int3 padding), `ret 8`.
 // Name: FableWin.pdb ?NotifyBankSize@CDataBank@NGameText@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z (protected virtual,
 // catalog vfunc_10); same shape as the landed CMeshDataBank::NotifyBankSize 0x00A26660.
-// Callees: CArray<CDataBankEntry*>::resize(unsigned long, const T&) @ 0x009CAEB0 (fill value = a zero pointer in the frame),
-// CArray<CDataBankTextEntry>::reserve @ 0x009CB1F0 (8-byte elements), CArray<CDataBankGroupEntry>::reserve @ 0x009CB2A0.
+// Callees: std::vector<CDataBankEntry*>::resize(unsigned int, CDataBankEntry* const&) @ 0x009CAEB0 (fill value = a zero pointer in the frame),
+// std::vector<CDataBankTextEntry>::reserve @ 0x009CB1F0 (8-byte elements), std::vector<CDataBankGroupEntry>::reserve @ 0x009CB2A0.
 // Layout: ReadOnly +0x8D (CBankFile); Ego_r.pdb CDataBank members are 0x74 above retail with 16-byte CArrays: retail
 // Entries +0x1E0, TextEntryBuffer +0x1EC, GroupEntryBuffer +0x1F8 (12-byte retail CArrays; the ctor 0x009C85A0 zeroes them).
 // Shape: everything under the ReadOnly test; the count walk is an index loop over 8-byte {type, count} records strength-reduced
 // to a pointer and a down-counter; type 0 adds to the text total (ebp), type 1 to the group total (ebx, which is also the zero).
-namespace NGameText {
-class CDataBankEntry;
-class CDataBankTextEntry;
-class CDataBankGroupEntry;
-}
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+#define FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_CRESOURCELIST_MAKEFREESPACE
+#define FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT
+#define FABLE_RETAIL_NGAMETEXT_GETPGROUPENTRY
+#define FABLE_RETAIL_NGAMETEXT_CDATABANK_NOTIFYENTRYADDED
+#define FABLE_RETAIL_VT_NGAMETEXT_CDATABANK
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#include "fable_string.h"
+#include "engine/NGameText_CDataBank.h"
+#include "engine/CBankFileDataTypeCount.h"
 
-template<class T> class CArray { public:               // retail CArray: 12 bytes
-    T* First;
-    T* Last;
-    T* End;
-    unsigned long Size() const { return Last - First; }
-    const T& operator[](unsigned long i) const { return *(First + i); }
-    void resize(unsigned long size, const T& value);
-    void reserve(unsigned long size);
-};
-class CBankFileDataTypeCount { public:                 // 8 bytes
-    long          Type;
-    unsigned long Count;
-};
-
-namespace NGameText {
-class CDataBank {
-public:
-    // +0x000 vftable (CBankFile), from the virtual below
-    unsigned char _bankFile[0x88];              // +0x004 CBankFile
-    bool          RetailMode;                   // +0x08c
-    bool          ReadOnly;                     // +0x08d
-    unsigned char _pad08e[0x1e0 - 0x8e];
-    CArray<CDataBankEntry*>     Entries;            // +0x1e0
-    CArray<CDataBankTextEntry>  TextEntryBuffer;    // +0x1ec
-    CArray<CDataBankGroupEntry> GroupEntryBuffer;   // +0x1f8
-protected:
-    virtual void NotifyBankSize(unsigned long noEntries, const CArray<CBankFileDataTypeCount>& counts);
-};
-
-void CDataBank::NotifyBankSize(unsigned long noEntries, const CArray<CBankFileDataTypeCount>& counts)
+void NGameText::CDataBank::NotifyBankSize(unsigned long noEntries, const CArray<CBankFileDataTypeCount>& counts)
 {
     if (ReadOnly) {
         Entries.resize(noEntries, 0);
         unsigned long textCount = 0;
         unsigned long groupCount = 0;
-        for (unsigned long i = 0; i < counts.Size(); ++i) {
-            long type = counts[i].Type;
+        for (unsigned long i = 0; i < counts.size(); ++i) {
+            long type = counts[i].DataType;
             unsigned long count = counts[i].Count;
             if (type == 0)
                 textCount += count;
@@ -62,4 +50,3 @@ void CDataBank::NotifyBankSize(unsigned long noEntries, const CArray<CBankFileDa
         GroupEntryBuffer.reserve(groupCount);
     }
 }
-} // namespace NGameText

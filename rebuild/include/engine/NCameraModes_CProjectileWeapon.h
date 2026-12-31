@@ -17,6 +17,11 @@ public:
     virtual float GetDefaultFOV() const;                         // slot 18, 0x0087B630
     CProjectileWeapon(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, float max_zoom_in_fov, float min_zoom_in_fov);   // 0x00879620
 private:
+#ifdef FABLE_RETAIL_NCAMERAMODES_CPROJECTILEWEAPON_SETSHOTFIRED_ONE
+public:
+    void SetShotFired();                                         // opt-in (rows 0x00698470, 0x00878B00): both PDBs, 0x00878B00. Declaration only.
+private:
+#endif
     long ShotFiredTimer;                                         // +0xa4
     bool Finished;                                               // +0xa8
     C3DVector XAxis, YAxis, ZAxis;                               // +0xa9 (C3DVector is byte-packed)
@@ -27,7 +32,7 @@ private:
     float ZoomInFOV;                                             // +0x104
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NCameraModes::CProjectileWeapon) == 0x108);
+FABLE_STATIC_ASSERT_AT(30, sizeof(NCameraModes::CProjectileWeapon) == 0x108);
 #endif
 #else
 #ifndef FABLE_ENGINE_NCAMERAMODES_CPROJECTILEWEAPON_H

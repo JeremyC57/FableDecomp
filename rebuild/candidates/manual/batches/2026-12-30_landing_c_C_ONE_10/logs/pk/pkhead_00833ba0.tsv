@@ -1,0 +1,3 @@
+# leaf ?OnLevelUnload@CThingAICreature@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@CSuspenderSet@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?AddSuspender@CThingAICreature@@QAEXPAX@Z

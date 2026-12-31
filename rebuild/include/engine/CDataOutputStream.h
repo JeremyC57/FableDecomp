@@ -21,6 +21,9 @@ public:
     virtual ~CDataOutputStream();
 #endif
     virtual void Write(const void* data, long size) = 0;
+#ifdef FABLE_RETAIL_CDATAOUTPUTSTREAM_COPYFROM_ONE
+    void CopyFrom(class CDataInputStream& input, unsigned long size);   // opt-in (rows 0x00996970, 0x009D4AB0): FableWin.pdb, 0x00996970. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_CDATAOUTPUTSTREAM_WRITESTREAM
     // Retail opt-in (chunk Q2, row 0x004C84B0 CThing::SaveBinary): Ego_r.pdb ?Write@CDataOutputStream@@QAEXABVCMemoryDataOutputStream@@@Z
     // (retail 0x00995EB0: writes the memory stream's PeekData() / GetLength() through the virtual Write). Declaration only.

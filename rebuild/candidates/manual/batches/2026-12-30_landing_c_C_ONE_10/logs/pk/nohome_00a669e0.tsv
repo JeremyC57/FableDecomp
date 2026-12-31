@@ -1,0 +1,11 @@
+??$_Destroy@VCMaintainedEvent@@@std@@YAXPAVCMaintainedEvent@@@Z
+??0?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??C?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@std@@QBEPAVCMaintainedEvent@@XZ
+??D?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@std@@QBEAAVCMaintainedEvent@@XZ
+??E?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@std@@QAEAAU01@XZ
+??F?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@std@@QAEAAU01@XZ
+?back@?$list@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAEAAVCMaintainedEvent@@XZ
+?begin@?$list@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAE?AU?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@2@XZ
+?deallocate@?$allocator@U?$_List_node@VCMaintainedEvent@@@std@@@std@@QAEXPAU?$_List_node@VCMaintainedEvent@@@2@I@Z
+?end@?$list@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAE?AU?$_List_iterator@VCMaintainedEvent@@U?$_Nonconst_traits@VCMaintainedEvent@@@std@@@2@XZ

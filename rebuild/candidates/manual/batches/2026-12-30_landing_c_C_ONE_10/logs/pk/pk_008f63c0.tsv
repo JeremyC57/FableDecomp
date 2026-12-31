@@ -1,0 +1,21 @@
+# leaf ??0CHeightMap@@QAE@AAVCWorld@@AAVCMap@@ABVCHeightMapInit@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CHeightMapCell@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DBoxI@@QAE@XZ
+NOADDR	NOADDR	-	-	static	41	-	n	n	?IsSafeCount@@YA_N_J@Z
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCHeightMapCell@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCHeightMapCell@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCHeightMapCell@@V1@V?$allocator@VCHeightMapCell@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCHeightMapCell@@@std@@QAEXPAVCHeightMapCell@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCHeightMapCell@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCHeightMapCell@@@std@@YAXPAVCHeightMapCell@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCHeightMapCell@@V1@V?$allocator@VCHeightMapCell@@@std@@@std@@QAE@ABV?$allocator@VCHeightMapCell@@@1@PAVCHeightMapCell@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCHeightMapCell@@@std@@YAXPAVCHeightMapCell@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAE@ABV?$allocator@VCHeightMapCell@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCHeightMapCell@@V1@@std@@YAXPAVCHeightMapCell@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAE@ABV?$allocator@VCHeightMapCell@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCHeightMapCell@@@std@@YAXPAVCHeightMapCell@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCHeightMapCell@@V?$allocator@VCHeightMapCell@@@std@@@std@@QAE@XZ
+EQ	EQ	008f6de0	c	pickany	61	61	n	y	??_GCHeightMap@@UAEPAXI@Z

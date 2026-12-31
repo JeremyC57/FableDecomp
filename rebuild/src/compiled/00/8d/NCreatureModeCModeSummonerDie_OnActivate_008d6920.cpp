@@ -1,3 +1,4 @@
+// Leaf: ?OnActivate@CModeSummonerDie@NCreatureMode@@UAEXXZ
 // NCreatureMode::CModeSummonerDie::OnActivate() -- the CModeStandBase activation (0x008621A0), the animation suspended on a player creature (type byte +0x10 == 1: SuspendAI(true, 0) @ 0x00833A10), then the frame counter at +0x74 set to twice the global frame rate (0x01375550, a long converted through the FPU and back with __ftol2)
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -6,7 +7,6 @@
 class CThingAICreature { public:
     void SuspendAI(bool suspend, void* suspender);   // 0x00833A10 (Ego_r.pdb CThingAICreature::SuspendAI)
 };
-namespace NCreatureMode {
 struct CModeBase;
 struct CThing {
     unsigned char _pad00[0x10];
@@ -20,8 +20,9 @@ struct CModeBase {                                 // CTCCreatureModeManager::CM
 
 struct CModeStandBase : CModeBase {
     unsigned char _pad08[0x60];                    // +0x08 .. +0x68
-    void OnActivate();                             // 0x008621A0
+    virtual void OnActivate();                             // 0x008621A0
 };
+namespace NCreatureMode {
 }
 
 class CMainGameComponent {

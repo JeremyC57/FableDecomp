@@ -1,0 +1,4 @@
+??0?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@QAE@ABKABVTSpeechGroupInfo@CombatDialogueManager@@@Z
+?AddSpeechGroup@@YAXAAV?$map@KVTSpeechGroupInfo@CombatDialogueManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@4@@std@@K@Z
+?Get@?$CDefPointer@$$CBVCCombatDialogueDef@@@@QBEPBVCCombatDialogueDef@@XZ
+?insert@?$map@KVTSpeechGroupInfo@CombatDialogueManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@2@@Z

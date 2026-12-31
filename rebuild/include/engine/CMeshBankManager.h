@@ -43,6 +43,10 @@ public:
     };
     CMeshBankManager();                                          // 0x00A0A110
     virtual ~CMeshBankManager();                                 // 0x00A0A150
+#ifdef FABLE_RETAIL_CMESHBANKMANAGER_CLOSEMESHBANK_ONE
+    void CloseMeshBank(CCountedPointer<CMeshDataBank> bank);         // opt-in (rows 0x00A09DC0, 0x00A09E70): both PDBs. Declarations only.
+    void FlushUnusedBanks();                                         // 0x00A09E70
+#endif
     virtual void OnPreDeviceReset();                             // 0x00A09D90
     virtual bool OnPostDeviceReset();                            // 0x00A09D80
     std::list<CMeshDataBankInfo> MeshDataBanks;                  // +0x08

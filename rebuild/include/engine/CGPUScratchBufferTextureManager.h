@@ -85,6 +85,12 @@ public:
 #endif
 private:
 #ifdef FABLE_RETAIL_GPU_SCRATCH_RESOURCES_PASS29
+#ifdef FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_RESOURCEENTRY_ONE
+private:
+    long AllocResourceEntry(long page);                      // opt-in (row 0x00F37390): both PDBs. Declarations only.
+    void FreeResourceEntry(long handle);                     // 0x00F36F40
+public:
+#endif
     enum EResourceType { RESOURCE_TYPE_NOT_ALLOCATED, RESOURCE_TYPE_TEXTURE, RESOURCE_TYPE_DEPTH_BUFFER_SURFACE };
     struct CResourceEntry {
         EResourceType ResourceType;

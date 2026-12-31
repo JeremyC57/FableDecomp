@@ -1,0 +1,11 @@
+??ACMeshVolumeMap@@QAEAAUCMeshVolumeEntry@@K@Z
+?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+?ReadBool@CMemoryDataInputStream@@QAE_NXZ
+?ReadFloat@CMemoryDataInputStream@@QAEMXZ
+?ReadInline@CMemoryDataInputStream@@QAEXPAXJ@Z
+?ReadULong@CMemoryDataInputStream@@QAEKXZ
+?ReadUShort@CMemoryDataInputStream@@QAEGXZ
+?Set@C3DBoundingBox@@QAEXABVC3DVector@@0@Z
+?begin@CMeshVolumeMap@@QAEPAUCMeshVolumeEntry@@XZ
+?size@CGeneratorArray@@QBEKXZ
+?size@CMeshVolumeMap@@QBEKXZ

@@ -1,4 +1,5 @@
-// CAIStateGroup_VersusScorpionKing::FindChargeEvent(const CIntelligentPointer<CThing>&) -- false while the target is alive and in mode 0x3F
+// Leaf: ??RCIsImposterHit@?A0x1376c2e3@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z
+// CIsImposterHit::operator()(const CIntelligentPointer<CThing>&) const -- false while the target is alive and in mode 0x3F
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E8A10, length 113 bytes (+ int3 padding).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x3), CVectorMap::LowerBound @ 0x0040F020 (inlined
@@ -11,7 +12,6 @@
 // tail. The manifest name is kept; the body is a "target may be charged" predicate. `this` is the PDB header
 // layout (unused here).
 #include "fable_compiler.h"
-#include "engine/CAIStateGroup_VersusScorpionKing.h"
 
 class CTCBase;
 
@@ -85,11 +85,13 @@ public:
     bool IsModeActive(unsigned long) const;   // 0x0073A8A0
 };
 
-struct CAIStateGroup_VersusScorpionKing_Methods : CAIStateGroup_VersusScorpionKing {
-    bool FindChargeEvent(const CIntelligentPointer<CThing>& target);
+namespace {
+class CIsImposterHit { public:
+    bool operator()(const CIntelligentPointer<CThing>& target) const;
 };
+}
 
-bool CAIStateGroup_VersusScorpionKing_Methods::FindChargeEvent(const CIntelligentPointer<CThing>& target)
+bool CIsImposterHit::operator()(const CIntelligentPointer<CThing>& target) const
 {
     CTCCreatureModeManager* modes;
     if (IS_THING_ALIVE(target) && target.GetPItem()->GetInterface(&modes, 0x31) && modes->IsModeActive(0x3F))

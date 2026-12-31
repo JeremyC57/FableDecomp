@@ -1,19 +1,11 @@
-// std::list<T_00883320>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00882C00) then free the sentinel node
-// Leaf: ??1list_T_00883320@std@@
+// the base destructor of the list of displacement entries -- clear(), then the end node goes
+// Leaf: ??1?$_List_base@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAE@XZ
 // Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/88/CActiveFile_OnReadFinished_00883320.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00882C00) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00883320, 25 bytes.
-
-extern "C" void __cdecl free(void*);
-namespace std {
-struct list_T_00883320 {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x00882C00 (_List_base::clear, out of line)
-    ~list_T_00883320();
-};
-}
-std::list_T_00883320::~list_T_00883320()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
-}
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_FULL
+#include "engine/NScreenEffect_CScreenEffectPriorityStack.h"
+#include "stlport/fable_containers.h"
+typedef NScreenEffect::CScreenEffectPriorityStack::CDisplacementMonochromeEffectColourEntry TElem;
+template std::_List_base<TElem, std::allocator<TElem> >::~_List_base();

@@ -7,7 +7,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D4AB0, length 368 bytes (+ int3 padding), `ret 4`.
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow(unsigned char*, long) @ 0x00993CA0 (landed) for the four inlined 4-byte reads,
 // CMemoryDataOutputStream::ReserveSize(long) @ 0x00996BC0 (a thunk onto the +8 buffer, label unverified), CMemoryDataOutputStream::
-// ReadFromInputStream(CDataInputStream&, long) @ 0x00996970 (a thunk onto 0x009964E0, label unverified), CMemoryDataOutputStream::PeekData()
+// CDataOutputStream::CopyFrom(CDataInputStream&, unsigned long) @ 0x00996970 (it calls CDataInputStream::CopyTo 0x009964E0), CMemoryDataOutputStream::PeekData()
 // @ 0x00995E70. Global 0x013CA824: the string-table data pointer (blob + 4).
 // Layout: retail CDefStringTable as the landed WriteTable (0x009D4A50): StringStream +0x0c (24 bytes), StringCount +0x24, RandomID +0x2c.
 // CDataInputStream: engine/CDataInputStream.h (StreamPos +4, CurrentSourcePtr +0x0c, SourceChunkBytesRemaining +0x14).
@@ -15,7 +15,14 @@
 // argument slot (no frame of its own); the stream sub-object is addressed once (`add edi,0Ch`) through a named pointer.
 #include "fable_compiler.h"
 #define FABLE_CDATAINPUTSTREAM_FRIEND struct CDataInputStreamReader   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM_COPYFROM_ONE
+#define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM_RESERVESIZE
+#define FABLE_RETAIL_STLP_VECTOR
 #include "engine/CDataInputStream.h"
+#include "engine/CMemoryDataOutputStream.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
 
@@ -45,14 +52,7 @@ struct CDataInputStreamReader : CDataInputStream {         // the engine layout 
     }
 };
 
-class CMemoryDataOutputStream { public:                           // 24 bytes
-    unsigned char _body[0x18];
-    void ReadFromInputStream(CDataInputStreamReader& in, long size);   // 0x00996970
-    void const* PeekData() const;                                      // 0x00995E70
-public:
-    void ReserveSize(unsigned long);   // 0x00996BC0
-};
-extern void* g_pStringTableData;                           // 0x013CA824
+extern const char* GDefStringDebug;                        // 0x013CA824
 
 struct CDefStringTable {
     unsigned char           StringMap[0xc];                // +0x00 map<CCharString, long>
@@ -72,6 +72,6 @@ void CDefStringTable::ReadTable(CDataInputStream& stream)
     long size = in.ReadLong();
     CMemoryDataOutputStream* data = &StringStream;
     data->ReserveSize(size);
-    data->ReadFromInputStream(in, size);
-    g_pStringTableData = (unsigned char*)((void*)data->PeekData()) + 4;
+    data->CopyFrom(in, size);
+    GDefStringDebug = (const char*)data->PeekData() + 4;
 }

@@ -1,0 +1,5 @@
+# leaf ??$GFWriteVectorMapMemDump@VCTextureMorph@CRandomAppearanceMorph@@KV?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@YIXAAUCDataOutputStreamWriter@@ABV?$CVectorMap@VCTextureMorph@CRandomAppearanceMorph@@KV?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Write@CDataOutputStreamWriter@@QAEXPBXJ@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$CVectorMap@VCTextureMorph@CRandomAppearanceMorph@@KV?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?GetData@?$CVectorMap@VCTextureMorph@CRandomAppearanceMorph@@KV?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QBEPBXXZ

@@ -1,0 +1,3 @@
+??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@2@I@Z

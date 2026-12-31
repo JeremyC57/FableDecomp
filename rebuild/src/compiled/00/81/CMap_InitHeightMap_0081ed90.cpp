@@ -42,7 +42,7 @@ class CHeightMap { public:                                // retail layout (PDB 
     long                           SizeY;          // +0x208
     long                           SizeXIncludingExtraCells;   // +0x20c
     long                           SizeYIncludingExtraCells;   // +0x210
-    CHeightMap(CWorld* world, CMap* map, const CHeightMapInit& init);   // 0x008F63C0
+    CHeightMap(CWorld& world, CMap& map, const CHeightMapInit& init);   // 0x008F63C0
     FABLE_FORCEINLINE CHeightMapCell& GetCellIncludingExtraCells(long x, long y) { return Cells[(SizeY - y) * (SizeX + 1) + x]; }
 };
 template <class T> struct scoped_ptr {
@@ -69,5 +69,5 @@ void CMap::InitHeightMap()
     init.SizeX = HeightMapSizeX;
     init.SizeY = HeightMapSizeY;
     init.WorldSeed = WorldSeed;
-    HeightMap.reset(new CHeightMap(World, this, init));
+    HeightMap.reset(new CHeightMap(*World, *this, init));
 }

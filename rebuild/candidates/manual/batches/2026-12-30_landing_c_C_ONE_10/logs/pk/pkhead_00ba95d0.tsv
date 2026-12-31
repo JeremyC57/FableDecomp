@@ -1,0 +1,11 @@
+# leaf ?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?Touch@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?Touch@CManagedTexture@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?DecRef@CFrameData@CGraphicInfoFrame@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4?$CFrameDataPointer@VCFrameData@CGraphicInfoFrame@@@@QAEAAU0@PAVCFrameData@CGraphicInfoFrame@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CFrameDataPointer@VCFrameData@CGraphicInfoFrame@@@@QBEPAVCFrameData@CGraphicInfoFrame@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??B?$CFrameDataPointer@VCFrameData@CGraphicInfoFrame@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$SVector@VCGraphicInfo@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$SVector@VCGraphicInfo@@@@QBEABVCGraphicInfo@@K@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?GetGraphicInfo@CGraphicDataBankFull@@QBEPBVCGraphicInfo@@K@Z
+NOADDR	NOADDR	-	-	pickany	418	-	n	n	?GetTexture@CGraphicInfoFrame@@QAEPBVCTexture@@KK@Z

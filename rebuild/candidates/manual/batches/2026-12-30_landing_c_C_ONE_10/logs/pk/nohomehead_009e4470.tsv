@@ -1,0 +1,5 @@
+??0C2DVector@@QAE@XZ
+??0Iterator@@QAE@PAUEventNode@@@Z
+?Back@EventList@@QAEAAUMaintainedEvent@@XZ
+?Erase@EventList@@QAEXPAUEventNode@@@Z
+?PushBack@EventList@@QAEXXZ

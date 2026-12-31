@@ -1,31 +1,33 @@
 // CTCEntityEvents::HasEvent(const TFilter& filter) const [TFilter = CFilter_Bind3<NEntityEvents::CIsEventOfType, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn>] -- true when any event of the filter type created after the first frame and on or before the second is in the event list
-// Leaf: HasEvent
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+// Leaf: ??$HasEvent@V?$CFilter_Bind3@VCIsEventOfType@NEntityEvents@@VCIsEventCreatedAfter@2@VCIsEventCreatedBeforeOrOn@2@@@@CTCEntityEvents@@QBE_NABV?$CFilter_Bind3@VCIsEventOfType@NEntityEvents@@VCIsEventCreatedAfter@2@VCIsEventCreatedBeforeOrOn@2@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D4F80, 91 bytes (`ret 4`, bool in al).
 // Callees: GetType (vtable slot 1) only; every filter is inline.
 // Model: `this` is engine/CTCEntityEvents.h (Events +0x0c, opaque there: read through the local STLport list model);
 // the event base and the filters are local models (CEventBase from Ego_r.pdb; CFilter_Bind3 holds its filters by reference).
 // Shape: the same newest-first walk as the GetEvent siblings, but the event is read straight from the list
 // node (`(*it).Data`), no counted-pointer copy, so there is no release block; rend() is re-read through `this`.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_REVERSE
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_HASEVENT_DECL
+#define FABLE_RETAIL_CTCENTITYEVENTS_HASEVENT_BODY_ONE
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/NEntityEvents_EEventType.h"
+#include "engine/NEntityEvents_CEventCreatureCharging.h"
 #include "engine/CTCEntityEvents.h"
-
-void __cdecl operator delete(void* block);            // 0x00BFE9BC
-
-// CCountedPointer<T>: the object and its shared count block {RefCount, __fastcall DeleteFunc(Data), Data}.
-#include "engine/CCountedPointer.h"
+#include "engine/CFilter_Bind3.h"
 
 namespace NEntityEvents {
-// NEntityEvents::CEventBase (Ego_r.pdb: vptr +0, WorldFrame +4); GetType is vtable slot 1.
-class CEventBase { public:
-    virtual ~CEventBase();
-    virtual long GetType() const;                     // slot 1
-    virtual void OnAdd(const CTCEntityEvents& events);
-    virtual long GetLifeTime() const;
-    virtual bool IsReadyToDie() const;
-    long WorldFrame;                                  // +0x04
-};
 class CIsEventOfType { public:
-    long Type;
+    EEventType Type;
     bool operator()(const CEventBase* event) const { return event->GetType() == Type; }
 };
 class CIsEventCreatedAfter { public:
@@ -37,56 +39,6 @@ class CIsEventCreatedBeforeOrOn { public:
     bool operator()(const CEventBase* event) const { return event->WorldFrame <= WorldFrame; }
 };
 }
-template <class A, class B, class C> class CFilter_Bind3 { public:     // every filter, held by reference
-    const A& First;
-    const B& Second;
-    const C& Third;
-    template <class T> bool operator()(T event) const { return First(event) && Second(event) && Third(event); }
-};
-// CTCEntityEvents::Events (+0x0c): STLport list<CCountedPointer<CEventBase> > (the node pointer at +0),
-// walked newest first through STLport's reverse_iterator over the list iterator (`*rit` copies the base
-// iterator and decrements the copy: that STLport form, not a hand-folded `current->_M_prev`, gives retail's
-// register choice here; the hand-folded form is kept where it is the one that matches).
-struct CEventList {
-    struct SNode { SNode* _M_next; SNode* _M_prev; CCountedPointer<NEntityEvents::CEventBase> _M_data; };
-    SNode* _M_node;
-    struct const_iterator {                           // STLport _List_iterator
-        SNode* _M_node;
-        const_iterator(SNode* node) : _M_node(node) {}
-        const CCountedPointer<NEntityEvents::CEventBase>& operator*() const { return _M_node->_M_data; }
-        const_iterator& operator--() { _M_node = _M_node->_M_prev; return *this; }
-        bool operator!=(const const_iterator& o) const { return _M_node != o._M_node; }
-    };
-    struct reverse_iterator {                         // STLport reverse_iterator: *it is *--(copy of base)
-        const_iterator current;
-        reverse_iterator(const_iterator it) : current(it) {}
-        const CCountedPointer<NEntityEvents::CEventBase>& operator*() const { const_iterator tmp = current; return *--tmp; }
-        reverse_iterator& operator++() { --current; return *this; }
-        const_iterator base() const { return current; }
-        bool operator!=(const reverse_iterator& o) const { return base() != o.base(); }
-    };
-    const_iterator begin() const { return const_iterator(_M_node->_M_next); }
-    const_iterator end() const { return const_iterator(_M_node); }
-    reverse_iterator rbegin() const { return reverse_iterator(end()); }
-    reverse_iterator rend() const { return reverse_iterator(begin()); }
-};
 
-
-struct CTCEntityEventsMethods : CTCEntityEvents {
-    const CEventList& GetEvents() const { return *(const CEventList*)Events; }
-    template <class TFilter> bool HasEvent(const TFilter& filter) const;
-};
-
-// True when any event, newest first, passes the filter (the counted pointers are only read, not copied).
-template <class TFilter>
-bool CTCEntityEventsMethods::HasEvent(const TFilter& filter) const
-{
-    for (CEventList::reverse_iterator it = GetEvents().rbegin(); it != GetEvents().rend(); ++it)
-    {
-        if (filter((*it).Data))
-            return true;
-    }
-    return false;
-}
-
-template bool CTCEntityEventsMethods::HasEvent<CFilter_Bind3<NEntityEvents::CIsEventOfType, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn> >(const CFilter_Bind3<NEntityEvents::CIsEventOfType, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn>&) const;
+typedef CFilter_Bind3<NEntityEvents::CIsEventOfType, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn> TEventFilter;
+template bool CTCEntityEvents::HasEvent<TEventFilter>(const TEventFilter&) const;

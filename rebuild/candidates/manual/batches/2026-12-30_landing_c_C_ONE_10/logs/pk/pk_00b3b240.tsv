@@ -1,0 +1,4 @@
+# leaf ?AllocatePools@CEngineResourceManager@@AAEX_NABVCEngineMemoryInit@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCMovableResourceMemoryPool@@@@QBEPAVCMovableResourceMemoryPool@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QBEPAVCLoadingMemoryFailureHandler@@XZ

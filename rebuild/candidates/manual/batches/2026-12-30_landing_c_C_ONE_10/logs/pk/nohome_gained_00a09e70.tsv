@@ -1,0 +1,8 @@
+??0?$_List_iterator@VCMeshDataBankInfo@CMeshBankManager@@U?$_Nonconst_traits@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@VCMeshDataBankInfo@CMeshBankManager@@U?$_Nonconst_traits@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??C?$_List_iterator@VCMeshDataBankInfo@CMeshBankManager@@U?$_Nonconst_traits@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QBEPAVCMeshDataBankInfo@CMeshBankManager@@XZ
+??D?$_List_iterator@VCMeshDataBankInfo@CMeshBankManager@@U?$_Nonconst_traits@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QBEAAVCMeshDataBankInfo@CMeshBankManager@@XZ
+??E?$_List_iterator@VCMeshDataBankInfo@CMeshBankManager@@U?$_Nonconst_traits@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QAEAAU01@XZ
+?GetReferenceCount@?$CCountedPointer@VCMeshDataBank@@@@QBEKXZ
+?begin@?$list@VCMeshDataBankInfo@CMeshBankManager@@V?$allocator@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QAE?AU?$_List_iterator@VCMeshDataBankInfo@CMeshBankManager@@U?$_Nonconst_traits@VCMeshDataBankInfo@CMeshBankManager@@@std@@@2@XZ
+?end@?$list@VCMeshDataBankInfo@CMeshBankManager@@V?$allocator@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QAE?AU?$_List_iterator@VCMeshDataBankInfo@CMeshBankManager@@U?$_Nonconst_traits@VCMeshDataBankInfo@CMeshBankManager@@@std@@@2@XZ

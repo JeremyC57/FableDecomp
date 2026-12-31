@@ -1,0 +1,7 @@
+# leaf ?resize@?$vector@U?$pair@KVC3DMeshVolume@@@std@@V?$allocator@U?$pair@KVC3DMeshVolume@@@std@@@2@@std@@QAEXI@Z  source_a=yes  
+EQ	EQ	00824480	c	pickany	53	53	n	n	??1?$CCountedPointer@VCContainmentVolume@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCContainmentVolume@@@@QAE@XZ
+EQ	EQ	00a32690	c	pickany	60	60	n	n	??1C3DMeshVolume@@QAE@XZ
+EQ	EQ	00a0a3d0	c	pickany	20	20	n	n	??0C3DMeshVolume@@QAE@XZ
+EQ	EQ	00a326d0	b,c	pickany	61	61	n	n	??1?$pair@KVC3DMeshVolume@@@std@@QAE@XZ
+EQ	EQ	00a327e0	b,c	pickany	39	39	n	n	??0?$pair@KVC3DMeshVolume@@@std@@QAE@XZ

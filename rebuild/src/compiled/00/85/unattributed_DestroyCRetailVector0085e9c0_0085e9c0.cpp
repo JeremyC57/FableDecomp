@@ -1,4 +1,5 @@
-// CRetailVector_0085e9c0::Destroy() -- free each element's owned block (at +0x0 of the 12-byte element, free @ 0x00BFEA14) from first to last, then the buffer
+// std::vector<std::vector<NThingMap::CThingMapCell> >::_M_clear() -- destroys the lists of cells and gives the block back
+// Leaf: ?_M_clear@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@IAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0085E9C0, oracle length 57 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -7,27 +8,6 @@
 // Vector teardown for 12-byte elements that own one heap block each (at +0x0): the end
 // pointer is cached before the loop, every non-null block is freed, then the buffer itself.
 // Labels are propagated; names are descriptive. One of 6 bodies of this shape.
-extern "C" void __cdecl free(void* block);
-
-struct SElement {
-    void* m_pData;                         // +0x0 owned block
-    unsigned char _rest[0x8];
-};
-
-struct CRetailVector_0085e9c0 {
-    SElement* first;
-    SElement* last;
-    void Destroy_CRetailVector_0085e9c0();
-};
-
-void CRetailVector_0085e9c0::Destroy_CRetailVector_0085e9c0()
-{
-    SElement* p = first;
-    SElement* end = last;
-    for (; p != end; ++p) {
-        if (p->m_pData)
-            free(p->m_pData);
-    }
-    if (first)
-        free(first);
-}
+#include "stlport/fable_containers.h"
+#include "engine/NThingMap_CThingMap.h"
+template void std::vector<std::vector<NThingMap::CThingMapCell> >::_M_clear();

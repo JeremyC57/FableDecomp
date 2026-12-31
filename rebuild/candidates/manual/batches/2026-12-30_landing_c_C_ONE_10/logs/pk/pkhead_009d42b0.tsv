@@ -1,0 +1,5 @@
+# leaf ??$sort_heap@PAKUCompareDataOffset@@@std@@YIXPAK0UCompareDataOffset@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__value_type@K@std@@YAPAKABQAK@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__pop_heap@PAKKUCompareDataOffset@@H@std@@YAXPAK00KUCompareDataOffset@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__pop_heap_aux@PAKKUCompareDataOffset@@@std@@YAXPAK00UCompareDataOffset@@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$pop_heap@PAKUCompareDataOffset@@@std@@YAXPAK0UCompareDataOffset@@@Z

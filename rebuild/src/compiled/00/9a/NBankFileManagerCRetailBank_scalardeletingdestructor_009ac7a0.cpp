@@ -1,14 +1,4 @@
-struct CRetailBank {
-    void* vftable;
-};
-
-void __fastcall CRetailBank_dtor(CRetailBank* bank);
-void operator delete(void*);
-
-void* __fastcall CRetailBank_scalar_deleting_destructor(CRetailBank* bank, int edx_unused, unsigned int flags)
-{
-    CRetailBank_dtor(bank);
-    if (flags & 1)
-        operator delete(bank);
-    return bank;
-}
+// NBankFileManager::CRetailBank::`scalar deleting destructor'(unsigned int) -- written out by the unit of 0x009AC4D0
+// Leaf: ??_GCRetailBank@NBankFileManager@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009AC7A0.
+#include "../src/compiled/00/9a/NBankFileManagerCRetailBank_CRetailBank_009ac4d0.cpp"

@@ -1,22 +1,4 @@
-class CCreatureActionBase {
-public:
-    virtual ~CCreatureActionBase();   // 0x00693EF0
-};
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-struct Sub { char pad[4]; };
-// Leaf: ?DestVal_A8_D@@YIXPAUObj@@PAX@Z
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-struct Obj {
-    char pad[0xa8];
-    Sub sub_a8;
-};
-
-
-void __fastcall DestVal_A8_D(Obj* self, void* /*edx*/)
-{
-    ((CBaseIntelligentPointer*)(&self->sub_a8))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    ((CCreatureActionBase*)(self))->CCreatureActionBase::~CCreatureActionBase();
-}
+// CCreatureAction_ShopkeeperPutAway::~CCreatureAction_ShopkeeperPutAway() -- written out by the unit of 0x0084C240
+// Leaf: ??1CCreatureAction_ShopkeeperPutAway@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00927DD0.
+#include "../src/compiled/00/84/CCreatureActionShopkeeperPutAway_CCreatureActionShopkeeperPutAway_0084c240.cpp"

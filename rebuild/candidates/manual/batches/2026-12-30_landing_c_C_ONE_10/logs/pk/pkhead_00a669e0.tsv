@@ -1,0 +1,4 @@
+# leaf ?ProcessMaintainedEventsFromEvent@CKeyboard@@QAEXABVCInputEvent@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CMaintainedEventList@@QAE@PAUNode@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CMaintainedEventList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?last@CMaintainedEventList@@QAEPAUNode@1@XZ

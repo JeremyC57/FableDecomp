@@ -1,3 +1,4 @@
+// Leaf: ?SetAsMRU@CResource@@QAEXXZ
 // CResource::SetAsMRU() -- move a listed resource to the most-recently-used end: unlink it, then relink it right before its list's head sentinel
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FC4A0, length 80 bytes.
 // Retail bytes:  mov eax,[ecx+8] ; test eax,eax ; je R ; mov eax,[ecx+10h] ; test eax,eax ; je L ; (unlink as ListRemove) ;
@@ -11,6 +12,7 @@
 // (0x009FBFE0) order: PrevResource = head->PrevResource, NextResource = head, then PrevResource->NextResource and
 // NextResource->PrevResource through the members. The store-forwarded PrevResource gives retail's `mov eax,edx` copy.
 // Tried: ListInsert(prev, next) and a next-first ListInsertBefore helper (both 78 bytes), a prev local (78).
+#define FABLE_RETAIL_CRESOURCE_FLAT_SETASLRU_ONE
 #include "engine/CResource.h"
 #include "engine/CResourceList.h"
 
@@ -27,13 +29,13 @@ struct CResource_Methods : CResource {
             this->NextResource = 0;
         }
     }
-    void SetAsMRU();
 };
 
-void CResource_Methods::SetAsMRU()
+void CResource::SetAsMRU()
 {
     if (this->ResourceList) {
-        ListRemove();
+        CResource_Methods* resource = static_cast<CResource_Methods*>(this);
+        resource->ListRemove();
         CResource* head = reinterpret_cast<CResource*>(this->ResourceList->Head);
         this->PrevResource = head->PrevResource;
         this->NextResource = head;

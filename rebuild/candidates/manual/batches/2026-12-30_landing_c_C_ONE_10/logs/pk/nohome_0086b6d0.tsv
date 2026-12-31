@@ -1,0 +1,6 @@
+??A?$CArray@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@@QBEABU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@I@Z
+??A?$CArray@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@@QBEABV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@I@Z
+??A?$CArray@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@@QBEABV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@I@Z
+??A?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QBEABVCBodyPartMesh@CRandomAppearanceMorph@@I@Z
+?size@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QBEIXZ
+?size@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QBEIXZ

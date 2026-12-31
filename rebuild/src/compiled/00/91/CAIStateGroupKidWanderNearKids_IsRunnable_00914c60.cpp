@@ -17,7 +17,6 @@
 // Layout: engine/ headers for the state group, brain, world and search tools; the generated CThingAICreature header is
 //   opaque over the native CThing prefix, so the local CThing view records UsingComponents at +0x20 and the interface
 //   vector at +0x44 (as landed 0x00914AA0/0x0092E890). The filter types follow 0x00914AA0; its empty child object has a
-//   user-provided empty ctor so value-initialization does not zero an unused byte. CThingSearchTools_Methods is the lane's
 //   method carrier for the generated data-only header.
 // NF475 (r467b unit with ctor 0x008FD98C): self respelt to the PDB virtual ?IsRunnable@CAIStateGroup_KidWanderNearKids@@UAE_NXZ (RTTI
 //   .?AVCAIStateGroup_KidWanderNearKids@@ vtable 0x01289798 slot 11, its only retail reference; Ego_r.pdb + FableWin.pdb), on the header's retail
@@ -29,6 +28,7 @@
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
 #define FABLE_RETAIL_CAISTATEGROUP_KIDWANDERNEARKIDS_VIRTUAL_MODEL
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING_DECL
 #include "fable_compiler.h"
 #include "engine/CAIBrain.h"
 #include "engine/CAIStateGroupBase.h"
@@ -72,9 +72,6 @@ template<class A, class B> class CFilter_Bind2 { public:
 };
 inline CFilter_Bind2<CThingFilter_IsNot, CThingFilter_IsChild> operator&&(const CThingFilter_IsNot& a,const CThingFilter_IsChild& b)
 { return CFilter_Bind2<CThingFilter_IsNot, CThingFilter_IsChild>(a,b); }
-struct CThingSearchTools_Methods : CThingSearchTools {
-    template<class F, class T> bool GetPFirstThing(const F& filter, T** out);   // <Bind2<IsNot,IsChild>,CThingAICreature>: 0x00914AA0
-};
 long __fastcall GFROR13(unsigned long);          // 0x00497890
 
 bool CAIStateGroup_KidWanderNearKids::IsRunnable() {
@@ -93,7 +90,7 @@ bool CAIStateGroup_KidWanderNearKids::IsRunnable() {
         }
     }
     CThingAICreature* found;
-    return ((CThingSearchTools_Methods*)&PeekThingSearchTools())->GetPFirstThing(
+    return PeekThingSearchTools().GetPFirstThing(
         CThingFilter_IsNot((const CThing*)stateGroup->PBrain->Creature) && CThingFilter_IsChild(),
         &found);
 }

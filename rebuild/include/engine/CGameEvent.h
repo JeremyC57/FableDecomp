@@ -64,6 +64,9 @@ public:
     void GetDataPackage(class CGameEventDataPackage* package) const;    // 0x009F17A0
     signed char GetPlayerNumber() const { return Player; }
 #endif
+#ifdef FABLE_RETAIL_CGAMEEVENT_INITFROMCOMPRESSEDBUFFER_ONE
+    long InitFromCompressedBuffer(const unsigned char* buffer);   // opt-in (row 0x009F1870): both PDBs. Declaration only.
+#endif
     long          Type;                                      // +0x00
     signed char   Player;                                    // +0x04
     unsigned char Data[32];                                  // +0x05

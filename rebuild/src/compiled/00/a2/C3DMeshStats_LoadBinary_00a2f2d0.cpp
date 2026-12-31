@@ -26,13 +26,14 @@ class CCharString { public:
 
 class CDataInputStream { friend class CMemoryDataInputStream;
     void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
+public:
+    C3DVector Read3DVector();                             // 0x009950F0
 };
 class CMemoryDataInputStream { public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void Read(void* buffer, unsigned long size);  // slot 4 (+0x10)
     virtual void v5();
     virtual CCharString ReadNullTerminatedString();       // slot 6 (+0x18)
-    C3DVector Read3DVector();                             // 0x009950F0
     unsigned long m_position;              // +4
     long StreamSize;                       // +8
     const unsigned char* m_pData;          // +0xC
@@ -81,24 +82,13 @@ template <class T> struct CPreAllocVectorMap {
     bool Sorted;                           // +0xc
     unsigned char _pad[3];
 };
-struct CMeshVolumeEntry { unsigned long Key; C3DMeshVolume Value; };
-struct CMeshVolumeMap {
-    CMeshVolumeEntry* _M_start;            // +0
-    CMeshVolumeEntry* _M_finish;           // +4
-    CMeshVolumeEntry* _M_end_of_storage;   // +8
-    unsigned char _cmp;                    // +0xc
-    bool Sorted;                           // +0xd
-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
-    CMeshVolumeEntry* begin() { return _M_start; }
-    CMeshVolumeEntry& operator[](unsigned long n) { return *(begin() + n); }
-    void resize(unsigned long n);          // 0x00A35580
-};
-struct CGeneratorArray {
-    C3DGeneratorObject* _M_start;
-    C3DGeneratorObject* _M_finish;
-    C3DGeneratorObject* _M_end_of_storage;
-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
-    void resize(unsigned long n);          // 0x00A34DF0
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#include "stlport/fable_containers.h"
+typedef std::pair<unsigned long, C3DMeshVolume> CMeshVolumeEntry;
+struct CMeshVolumeMap : std::vector<CMeshVolumeEntry> {
+    unsigned char _cmp;
+    bool Sorted;
 };
 
 class C3DMeshStats { public:
@@ -111,7 +101,7 @@ class C3DMeshStats { public:
     CPreAllocVectorMap<C3DHelperPoint> HelperPoints;       // +0x38
     CPreAllocVectorMap<C3DDummyObject> DummyObjects;       // +0x48
     CMeshVolumeMap MeshVolumes;                            // +0x58
-    CGeneratorArray MeshGenerators;                        // +0x68
+    std::vector<C3DGeneratorObject> MeshGenerators;                        // +0x68
     char* PackedNames;                                     // +0x74
     unsigned short PackedNamesSize;                        // +0x78
     bool AnimatedFlag;                                     // +0x7a
@@ -134,10 +124,10 @@ bool C3DMeshStats::LoadBinary(CMemoryDataInputStream& in)
     float u7 = 0.0f;
     Name = in.ReadNullTerminatedString();
     AnimatedFlag = in.ReadBool();
-    BoundingSphere.Centre = in.Read3DVector();
+    BoundingSphere.Centre = ((CDataInputStream&)in).Read3DVector();
     BoundingSphere.Radius = in.ReadFloat();
-    C3DVector boxMin = in.Read3DVector();
-    C3DVector boxMax = in.Read3DVector();
+    C3DVector boxMin = ((CDataInputStream&)in).Read3DVector();
+    C3DVector boxMax = ((CDataInputStream&)in).Read3DVector();
     BoundingBox.Set(boxMin, boxMax);
     unsigned long numHelpers = in.ReadUShort();
     unsigned long numDummies = in.ReadUShort();
@@ -153,13 +143,13 @@ bool C3DMeshStats::LoadBinary(CMemoryDataInputStream& in)
     in.Read(PackedNames, PackedNamesSize);
     MeshVolumes.resize(numVolumes);
     for (unsigned long i = 0; i < MeshVolumes.size(); ++i) {
-        MeshVolumes[i].Key = in.ReadULong();
-        if (!MeshVolumes[i].Value.LoadBinary(in, MemoryPool))
+        MeshVolumes[i].first = in.ReadULong();
+        if (!MeshVolumes[i].second.LoadBinary(in, MemoryPool))
             return false;
     }
     MeshVolumes.Sorted = false;
     MeshGenerators.resize(numGenerators);
     for (unsigned long j = 0; j < MeshGenerators.size(); ++j)
-        MeshGenerators._M_start[j].LoadBinary((&in));
+        MeshGenerators.begin()[j].LoadBinary((&in));
     return true;
 }

@@ -11,26 +11,10 @@
 // Shape: the inline AddSuspender(0) keeps the key (0) and the unused pair result in a 12-byte frame; the
 // AISuspended bit (bit 1) is rewritten from `size != 0` with the setne/shl/xor/and/xor bitfield store;
 // the brain is the counted pointer's object word, null-tested before the call.
-struct SSuspenderNode;
-
-struct SSuspenderIterator {
-    SSuspenderNode* m_node;
-    SSuspenderIterator() { }
-};
-
-struct SSuspenderInsertResult {                     // pair<iterator, bool>
-    SSuspenderIterator first;
-    bool               second;
-    SSuspenderInsertResult() { }
-};
-
-struct CSuspenderSet {                              // STLport set<void*>: {header, size}
-    SSuspenderNode* m_header;                       // +0
-    unsigned long   m_size;                         // +4
-    SSuspenderInsertResult InsertUnique(void* const& value);   // 0x00835560
-    bool empty() const { return m_size == 0; }
-};
-
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_SET_EMPTY
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_DECL_ONLY
+#include "stlport/fable_map.h"
 class CAIBrain { public:
     void OnKill();                                  // 0x0088B6F0 (Ego_r + FableWin; NF292, was OnLevelUnload)
 };
@@ -47,10 +31,10 @@ class CThingAICreature : public CThing { public:
     unsigned char _pad1b0[0x1c8 - 0x1b0];
     bool          PerformingVillageTaskFlag : 1;    // +0x1c8 bit 0 (PDB +0x1f8)
     bool          AISuspended : 1;                  // +0x1c8 bit 1
-    CSuspenderSet Suspenders;                       // +0x1cc (PDB +0x1fc)
+    std::set<void*> Suspenders;                       // +0x1cc (PDB +0x1fc)
     void AddSuspender(void* suspender)
     {
-        Suspenders.InsertUnique(suspender);
+        Suspenders.insert(suspender);
         AISuspended = !Suspenders.empty();
     }
     virtual void OnLevelUnload();

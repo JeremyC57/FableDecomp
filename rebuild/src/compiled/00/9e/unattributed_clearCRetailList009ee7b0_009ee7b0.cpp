@@ -1,4 +1,5 @@
-// CRetailList_009ee7b0::clear() -- destroy every node's polymorphic value at +0x8 through its virtual destructor (slot 0, flag 0), free the node, re-link the head to itself
+// std::_List_base::clear of the list of console command lines -- every node's value destroyed through its virtual destructor, the node freed, the end node linked to itself
+// Leaf: ?clear@?$_List_base@VCConsoleCommandLine@@V?$allocator@VCConsoleCommandLine@@@std@@@std@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009EE7B0, oracle length 58 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -10,31 +11,9 @@
 // explicit destructor call) and the node freed (free @ 0x00BFEA14, no null test), then links
 // the head to itself. The manifest label (`CGuiControlTreePane::SortTreeRecursively`) is
 // propagated across 9 identical bodies; the list is named descriptively.
-extern "C" void __cdecl free(void* block);
-
-struct CNodeValue_009ee7b0 {
-    virtual ~CNodeValue_009ee7b0();                     // slot 0: scalar deleting destructor
-};
-
-struct CRetailList_009ee7b0 {
-    struct SNode {
-        SNode* m_next;                     // +0
-        SNode* m_prev;                     // +4
-        CNodeValue_009ee7b0 m_value;                    // +0x8
-    };
-    SNode* m_head;                         // +0 sentinel
-    void clear_CRetailList_009ee7b0();
-};
-
-void CRetailList_009ee7b0::clear_CRetailList_009ee7b0()
-{
-    SNode* cur = m_head->m_next;
-    while (cur != m_head) {
-        SNode* tmp = cur;
-        cur = cur->m_next;
-        tmp->m_value.~CNodeValue_009ee7b0();
-        free(tmp);
-    }
-    m_head->m_next = m_head;
-    m_head->m_prev = m_head;
-}
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CConsoleCommandLine.h"
+template void std::_List_base<CConsoleCommandLine, std::allocator<CConsoleCommandLine> >::clear();

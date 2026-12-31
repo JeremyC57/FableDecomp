@@ -15,14 +15,22 @@
 // built before the call, the extents a call temporary (built after the pushes); every element access re-reads the array.
 #include "fable_compiler.h"
 enum _D3DFORMAT { D3DFMT_UNKNOWN = 0, D3DFMT_A8R8G8B8 = 21, D3DFMT_D24S8 = 75, D3DFMT_DXT1 = 0x31545844, D3DFMT_DXT3 = 0x33545844, D3DFMT_DXT5 = 0x35545844, D3DFMT_FORCE_DWORD = 0x7fffffff };   // naming wave 25: the D3D format enum (Initialise takes it)
-#include "engine/CSurface.h"
+#include "engine/C2DExtentsI.h"
 #define CPixelFormat CPixelFormatLayout
 #include "engine/CPixelFormat.h"
 #undef CPixelFormat
+class CPixelFormat;
+#include "engine/ESurfaceMultisampleType.h"
+#define FABLE_RETAIL_CSURFACE
+#define FABLE_RETAIL_CSURFACE_COPYFROMMEMORY
+#define FABLE_RETAIL_SHADOW_BUFFERS_PASS27
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#include "engine/CSurface.h"
+#include "engine/CArray.h"
 #include "rebuild_abi.h"
 
 void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
-extern void* g_CSurfaceVtable[];                   // 0x0122F84C
 
 FABLE_FORCEINLINE long HighestSetBit(unsigned long value)
 {
@@ -39,31 +47,17 @@ FABLE_FORCEINLINE long HighestSetBit(unsigned long value)
     return r;
 }
 
-class C2DExtentsI { public:
-    long Width, Height;
-    C2DExtentsI(long w, long h) : Width(w), Height(h) { }
-};
 
 class CPixelFormat : public CPixelFormatLayout { public:   // was a CPixelFormatNative stand-in
     CPixelFormat(_D3DFORMAT d3dFormat) { Initialise(d3dFormat); }
     void Initialise(_D3DFORMAT d3dFormat);   // 0x009E3830
 };
 
-struct CSurfaceNative : CSurface {
-    CSurfaceNative() { __vftable = g_CSurfaceVtable; PD3DSurface = 0; AllocationSource = 0; }
-    bool InitialiseAsDepthBuffer(const C2DExtentsI& extents, const CPixelFormat& format, long multisample, bool lockable);   // 0x009F32A0
-};
 
-template <class T> struct CRetailArray {           // retail CArray: {first, last, end}
-    T* first; T* last; T* end_of_storage;
-    unsigned int size() const { return last - first; }
-    T& operator[](unsigned int n) { return first[n]; }
-    void resize(unsigned int count, const T& value);   // 0x00B2AAB0
-};
 
 class CEngine { public:
     unsigned char                  _pad[0x14c];
-    CRetailArray<CSurfaceNative*>  ScratchZBuffersD24S8;   // +0x14c
+    CArray<CSurface*>  ScratchZBuffersD24S8;   // +0x14c
     CSurface& GetScratchZBufferD24S8(long size);
 };
 
@@ -73,9 +67,9 @@ CSurface& CEngine::GetScratchZBufferD24S8(long size)
     if (level >= ScratchZBuffersD24S8.size())
         ScratchZBuffersD24S8.resize(level + 1, 0);
     if (ScratchZBuffersD24S8[level] == 0) {
-        ScratchZBuffersD24S8[level] = new CSurfaceNative;
+        ScratchZBuffersD24S8[level] = new CSurface;
         CPixelFormat format(D3DFMT_D24S8);           // D3DFMT_D24S8
-        ScratchZBuffersD24S8[level]->InitialiseAsDepthBuffer(C2DExtentsI(size, size), format, 0, false);
+        ScratchZBuffersD24S8[level]->InitialiseAsDepthBuffer(C2DExtentsI(size, size), format, (ESurfaceMultisampleType)0, false);
     }
     return *ScratchZBuffersD24S8[level];
 }

@@ -1,0 +1,10 @@
+??0?$CListIterator@UCGraphicDataBankInfo@@@@QAE@ABU0@@Z
+??0?$CListIterator@UCGraphicDataBankInfo@@@@QAE@PAU?$SListNode@UCGraphicDataBankInfo@@@@@Z
+??8CCharString@@QBE_NABV0@@Z
+??9?$CListIterator@UCGraphicDataBankInfo@@@@QBE_NABU0@@Z
+??C?$CCountedPointer@VCGraphicDataBank@@@@QBEPAVCGraphicDataBank@@XZ
+??C?$CListIterator@UCGraphicDataBankInfo@@@@QBEPAUCGraphicDataBankInfo@@XZ
+??E?$CListIterator@UCGraphicDataBankInfo@@@@QAEAAU0@XZ
+?SameText@?$CBasicString@D@@QBE_NABV1@@Z
+?begin@CGraphicDataBankInfoList@@QBE?AU?$CListIterator@UCGraphicDataBankInfo@@@@XZ
+?end@CGraphicDataBankInfoList@@QBE?AU?$CListIterator@UCGraphicDataBankInfo@@@@XZ

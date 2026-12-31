@@ -30,7 +30,7 @@ class CTCParamsBase;
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
 #include "engine/CSpecialEffectsDef.h"
 #include "engine/CDefinitionManager.h"
-namespace NCreatureMode { struct CModeBase; }
+struct CModeBase;
 class CThingAICreature { public:
     void SuspendAI(bool suspend, void* suspender);   // 0x00833A10 (Ego_r.pdb CThingAICreature::SuspendAI)
 };
@@ -95,7 +95,6 @@ public:
     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
 };
 
-namespace NCreatureMode {
 struct CModeBase {                                    // vtable 0x012673CC
     virtual ~CModeBase();
     CThing*       m_pThing;                           // +0x04
@@ -103,8 +102,9 @@ struct CModeBase {                                    // vtable 0x012673CC
 };
 struct CModeStandBase : CModeBase {
     unsigned char _pad1c[0x4c];                       // +0x1c .. +0x68
-    void OnActivate();                                // 0x008621A0
+    virtual void OnActivate();                                // 0x008621A0
 };
+namespace NCreatureMode {
 struct CModeSummonerLightningOrb : CModeStandBase {
     unsigned char            _filter[0xc];            // +0x68 CAnimFilterOfGroup Filter
     CIntelligentPointer<CThing> PTarget;                 // +0x74

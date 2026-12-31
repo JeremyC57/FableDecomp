@@ -91,6 +91,13 @@ public:
     CResource*     NextResource;                             // +0x10
     unsigned long  ResourceSize;                             // +0x14
     unsigned long  LastUsedFrame;                            // +0x18
+#ifdef FABLE_RETAIL_CRESOURCE_FLAT_SETASLRU_ONE
+    void SetAsLRU();                                         // opt-in (rows 0x009FC450, 0x009FC4A0) for the flattened view: both PDBs. Declarations only.
+    void SetAsMRU();                                         // 0x009FC4A0
+#endif
+#ifdef FABLE_RETAIL_CRESOURCE_FLAT_GETUNUSEDFRAMES_ONE
+    unsigned long GetUnusedFrames() const;                   // opt-in (rows 0x009FE8E0, 0x00A69ED0) for the flattened view: both PDBs. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_CRESOURCE_FLAT_SETRESOURCESIZE
     // Add-only opt-in (naming agent NF302, 2026-11-23, binder 0x009C8470 NGameText::CGroupEntry::ReadFromDataStream): Ego_r.pdb /
     // FableWin.pdb ?SetResourceSize@CResource@@QAEXK@Z (retail 0x009FBF20, landed), as the DEF_CLASS_BASE branch declares it. Declaration only.

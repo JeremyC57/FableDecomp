@@ -10,6 +10,7 @@
 // NF83 (round 7, q11018 binder): ported onto engine/CTCNoise.h (FABLE_RETAIL_HEARING); the local CResourceRoot / CDefClassBase /
 //   CTCNoiseDef / CTCNoise models are gone, so the def root ctor binds ??0CResource@@QAE@XZ. NF83 overlay opt-ins:
 //   FABLE_RETAIL_CTCNOISEDEF_CTOR_INLINE (engine/CTCNoiseDef.h) and FABLE_RETAIL_CDEFCLASSBASE_CTOR_SUBDEF_FRIEND (engine/CDefClassBase.h).
+#define FABLE_RETAIL_CTCNOISEDEF_IMPLICIT_DTOR
 #define FABLE_RETAIL_HEARING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -18,6 +19,15 @@
 #define FABLE_RETAIL_CSUBDEFCLASSBASE_CTOR_INLINE
 #define FABLE_RETAIL_CTCNOISEDEF_CTOR_INLINE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CDefClassBase.h"
+#include "engine/CSubDefClassBase.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+#include "engine/CTCNoiseDef.h"
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 #include "engine/CTCNoise.h"
 
 CTCNoise::CTCNoise(CThing& owner)

@@ -55,7 +55,7 @@ private: public:                   // 0x18 bytes, vtable 0x0129A788
 };
 
 
-extern unsigned char* g_pDefStringTableData;       // 0x013CA824
+extern const char* GDefStringDebug;       // 0x013CA824
 
 class CDefStringTable {
 public:
@@ -89,6 +89,6 @@ long CDefStringTable::AddString(const CCharString& text)
     StringStream.WriteNullTerminatedString(text);
     StringMap[text] = offset;
     ++StringCount;
-    g_pDefStringTableData = (unsigned char*)((void*)StringStream.PeekData()) + 4;
+    GDefStringDebug = (const char*)StringStream.PeekData() + 4;
     return offset;
 }

@@ -1,0 +1,12 @@
+??$_Destroy@PAPAUCProfileTreeEntry@CProfileManager@@@std@@YAXPAPAUCProfileTreeEntry@CProfileManager@@0@Z
+??$__destroy@PAPAUCProfileTreeEntry@CProfileManager@@PAU12@@std@@YAXPAPAUCProfileTreeEntry@CProfileManager@@00@Z
+??$__destroy_aux@PAPAUCProfileTreeEntry@CProfileManager@@@std@@YAXPAPAUCProfileTreeEntry@CProfileManager@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAUCProfileTreeEntry@CProfileManager@@PAU12@V?$allocator@PAUCProfileTreeEntry@CProfileManager@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAUCProfileTreeEntry@CProfileManager@@V?$allocator@PAUCProfileTreeEntry@CProfileManager@@@std@@@std@@QAE@XZ
+??1?$allocator@PAUCProfileTreeEntry@CProfileManager@@@std@@QAE@XZ
+??1?$vector@PAUCProfileTreeEntry@CProfileManager@@V?$allocator@PAUCProfileTreeEntry@CProfileManager@@@std@@@std@@QAE@XZ
+??1CProfile@@QAE@XZ
+??_GCProfileTreeEntry@CProfileManager@@QAEPAXI@Z
+?deallocate@?$allocator@PAUCProfileTreeEntry@CProfileManager@@@std@@QAEXPAPAUCProfileTreeEntry@CProfileManager@@I@Z
+?deallocate@?$allocator@U?$_List_node@UCProfileTreeEntry@CProfileManager@@@std@@@std@@QAEXPAU?$_List_node@UCProfileTreeEntry@CProfileManager@@@2@I@Z

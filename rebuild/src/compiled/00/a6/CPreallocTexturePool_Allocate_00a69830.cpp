@@ -20,6 +20,8 @@ struct CResourceNode {                                      // intrusive list no
 #include "fable_compiler.h"
 #include "rebuild_abi.h"
 #include "engine/CTexture.h"
+#define FABLE_RETAIL_CRESOURCE_FLAT_SETASLRU_ONE
+#include "engine/CResource.h"
 
 struct CTextureOwner {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
@@ -36,7 +38,6 @@ class CManagedTextureData : public CResourceNode { public:
     bool           m_bOwned;                                // +0x48
     bool           m_bReleasing;                            // +0x49
     bool           m_bLoadPending;                          // +0x4a
-    void SetAsMRU();                                        // 0x009FC4A0 (CResource::SetAsMRU)
 };
 
 #define FABLE_RETAIL_CTEXTUREMANAGER_REUSEBUSY
@@ -57,7 +58,7 @@ CManagedTextureData* CPreallocTexturePool::Allocate()
     for (unsigned long i = 0; i < Count; ++i) {
         CManagedTextureData* tex = (CManagedTextureData*)m_Head.m_pNext;
         if (tex != &m_Head && tex) {
-            tex->SetAsMRU();
+            reinterpret_cast<CResource*>(tex)->SetAsMRU();
             if (tex->m_bLoadPending) {
                 tex->m_bLoadPending = tex->m_pLoadRequest->IsBusy();
                 if (tex->m_bLoadPending && !CTextureManager::GetReuseBusyTextures())

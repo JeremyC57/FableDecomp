@@ -215,6 +215,12 @@ public:
     void*         CurrentSourcePtr;                          // +0x0c uchar *
     unsigned long SourceChunkStreamPos;                      // +0x10
     long          SourceChunkBytesRemaining;                 // +0x14
+#ifdef FABLE_RETAIL_CDATAINPUTSTREAM_FLAT_READ3DVECTOR_ONE
+    class C3DVector Read3DVector();                          // opt-in (row 0x009950F0) for the flattened view: FableWin.pdb. Declaration only.
+#endif
+#ifdef FABLE_RETAIL_CDATAINPUTSTREAM_FLAT_COPYTO_ONE
+    void CopyTo(class CDataOutputStream& out, unsigned long length);   // opt-in (rows 0x009964E0, 0x00996970) for the flattened view: both PDBs. Declaration only.
+#endif
 #ifdef FABLE_CDATAINPUTSTREAM_FRIEND
     friend FABLE_CDATAINPUTSTREAM_FRIEND;                   // the including row's inline-helper class
 #endif

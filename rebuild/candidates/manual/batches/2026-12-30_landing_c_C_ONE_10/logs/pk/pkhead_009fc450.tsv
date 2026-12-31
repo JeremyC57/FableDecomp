@@ -1,0 +1,3 @@
+# leaf ?SetAsLRU@CResource_Methods@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?ListInsert@CResource_Methods@@QAEXPAVCResource@@0@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?ListRemove@CResource_Methods@@QAEXXZ

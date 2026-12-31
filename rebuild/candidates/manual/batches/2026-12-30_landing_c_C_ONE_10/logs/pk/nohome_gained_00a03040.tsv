@@ -1,0 +1,17 @@
+??$_Construct@VCHandleInfo@CHandleBasedMemoryPool@@V12@@std@@YAXPAVCHandleInfo@CHandleBasedMemoryPool@@ABV12@@Z
+??$_Destroy@PAVCHandleInfo@CHandleBasedMemoryPool@@@std@@YAXPAVCHandleInfo@CHandleBasedMemoryPool@@0@Z
+??$_Destroy@VCHandleInfo@CHandleBasedMemoryPool@@@std@@YAXPAVCHandleInfo@CHandleBasedMemoryPool@@@Z
+??$__destroy@PAVCHandleInfo@CHandleBasedMemoryPool@@V12@@std@@YAXPAVCHandleInfo@CHandleBasedMemoryPool@@00@Z
+??$__destroy_aux@PAVCHandleInfo@CHandleBasedMemoryPool@@@std@@YAXPAVCHandleInfo@CHandleBasedMemoryPool@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCHandleInfo@CHandleBasedMemoryPool@@PAV12@@std@@YAPAVCHandleInfo@CHandleBasedMemoryPool@@PAV12@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCHandleInfo@CHandleBasedMemoryPool@@IV12@@std@@YAPAVCHandleInfo@CHandleBasedMemoryPool@@PAV12@IABV12@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0CHandleInfo@CHandleBasedMemoryPool@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??A?$CArray@VCHandleInfo@CHandleBasedMemoryPool@@@@QAEAAVCHandleInfo@CHandleBasedMemoryPool@@I@Z
+?_M_clear@?$vector@VCHandleInfo@CHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCHandleInfo@CHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@@std@@IAEXPAVCHandleInfo@CHandleBasedMemoryPool@@00@Z
+?allocate@?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@QAEPAVCHandleInfo@CHandleBasedMemoryPool@@IPBX@Z
+?deallocate@?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@QAEXPAVCHandleInfo@CHandleBasedMemoryPool@@I@Z
+?push_back@?$vector@VCHandleInfo@CHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@@std@@QAEXABVCHandleInfo@CHandleBasedMemoryPool@@@Z
+?size@?$vector@VCHandleInfo@CHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@@std@@QBEIXZ

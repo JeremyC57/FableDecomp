@@ -3,6 +3,7 @@
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CTCENTITYEVENTS_PLAIN_HASEVENT_ONE
 #include "engine/CTCEntityEvents.h"
 #include "engine/CQuestManager.h"
 #include "engine/CSpawnedFuncBase.h"
@@ -23,7 +24,6 @@ struct IntelligentInfo{CThingNative* Object;long References;};
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-struct PointerView{void*VTable;IntelligentInfo* Info;}; //00A01B50
 // Retail CQuestManager+88 PQuestCurrentlyRunning and CScriptBase+2c PActiveThread differ from donor STL container sizes.
 typedef CSpawnedFuncBase SpawnedFunc;
 struct ScriptBaseNative{unsigned char Containers[0x2c];SpawnedFunc* PActiveThread;};
@@ -33,11 +33,18 @@ struct QuestManagerNative{unsigned char State[0x88];ActiveQuest* PQuestCurrently
 // 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (private static; reached through the public inline Get())
 FABLE_FORCEINLINE long LastFrame(ActiveQuest* q){return q&&q->Script?q->Script->PActiveThread->LastScriptFrame:0;}
 FABLE_FORCEINLINE long CurrentFrame(ActiveQuest* q){return q&&q->Script?q->Script->PActiveThread->CurrentScriptFrame:0;}
-struct EventType{long Type;EventType(long t):Type(t){}};
-struct CreatedBeforeOrOn{long Frame;CreatedBeforeOrOn(long f):Frame(f){}};
-struct CreatedAfter{long Frame;CreatedAfter(long f):Frame(f){}};
-struct Bind3{const EventType*First;const CreatedAfter*Second;const CreatedBeforeOrOn*Third;Bind3(const EventType&a,const CreatedAfter&b,const CreatedBeforeOrOn&c):First(&a),Second(&b),Third(&c){}};
-struct EntityEventsMethods:CTCEntityEvents{bool HasEvent(const Bind3&);}; //008D4F80
+#define FABLE_RETAIL_VILLAGER_INTERACTION_EVENT
+#define FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS
+#define FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS_INLINE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/NEntityEvents_CEventCreatureCharging.h"
+#include "engine/NEntityEvents_EventFilters.h"
+#include "engine/CFilter_Bind3.h"
+typedef CFilter_Bind3<NEntityEvents::CIsEventOfType, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn> TFilter;
 // HP11 (RHP10-2): the stand-in CGameScriptThing (flat CGameScriptThing) replaced by engine/CGameScriptThing.h's retail branch with the override list.
 #define FABLE_RETAIL_CGAMESCRIPTTHING
 #define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
@@ -49,7 +56,7 @@ struct EntityEventsMethods:CTCEntityEvents{bool HasEvent(const Bind3&);}; //008D
 #include "engine/C3DVector.h"
 #include "engine/CGameScriptThing.h"
 bool CGameScriptThing::MsgIsKicked()const{
- const PointerView* p=reinterpret_cast<const PointerView*>(&PThing);if(((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem())&&!(((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem())->LifeFlags&1)){
+ const CBaseIntelligentPointer* p=&PThing;if(((CThingNative*)p->GetPItem())&&!(((CThingNative*)p->GetPItem())->LifeFlags&1)){
  long last=LastFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);long current=CurrentFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
- CThingNative* thing=((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem());if(thing->UsingComponents[2]&4){EntityEventsMethods* events;{ETCInterfaceType key=(ETCInterfaceType)66;const ComponentMap* map=&thing->Components;const ComponentMap::value_type* it=map->LowerBound(key);const ComponentMap::value_type* end=map->end();events=(EntityEventsMethods*)(it==end||it->first>66?end:it)->second;}if(events->HasEvent(Bind3(EventType(41),CreatedAfter(last),CreatedBeforeOrOn(current))))return true;}}return false;
+ CThingNative* thing=((CThingNative*)p->GetPItem());if(thing->UsingComponents[2]&4){CTCEntityEvents* events;{ETCInterfaceType key=(ETCInterfaceType)66;const ComponentMap* map=&thing->Components;const ComponentMap::value_type* it=map->LowerBound(key);const ComponentMap::value_type* end=map->end();events=(CTCEntityEvents*)(it==end||it->first>66?end:it)->second;}if(events->HasEvent(TFilter(NEntityEvents::CIsEventOfType((NEntityEvents::EEventType)41),NEntityEvents::CIsEventCreatedAfter(last),NEntityEvents::CIsEventCreatedBeforeOrOn(current))))return true;}}return false;
 }

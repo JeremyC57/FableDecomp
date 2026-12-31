@@ -1,5 +1,5 @@
-// CCreatureInteraction::RemoveCreature(CThingCreatureBase*) -- drops a creature from the interaction's participant list
-// Leaf: RemoveCreature
+// CCreatureInteraction::RemoveParticipant(CThingCreatureBase&) -- drops a creature from the interaction's participant list
+// Leaf: ?RemoveParticipant@CCreatureInteraction@@QAEXAAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008631B0, length 21 bytes (the 32-byte catalog row ends in int3 padding).
 // Callees: std::list<CThing*>::remove(CThing* const&) @ 0x00863130 (the list sits at +0 of `this`).
 // Callers: CThingCreatureBase::RemoveFromCreatureInteraction @ 0x006629B0 (`mov ecx,[esi+12Ch] ; push esi ;
@@ -10,22 +10,12 @@
 //        the conversion temporary in the argument's own slot (`mov eax,[esp+4] ; ... ; mov [esp+8],eax`) and
 //        passes its address.
 
-#include "engine/CThing.h"
+#define FABLE_RETAIL_STLP_LIST_REMOVE_DECL
+#define FABLE_RETAIL_CCREATUREINTERACTION_REMOVEPARTICIPANT_ONE
+#include "engine/CCreatureInteraction.h"
+class CThing;
 
-class CThingCreatureBase : public CThing { public:
-};
-
-struct CThingPointerList {                        // std::list<CThing*> (STLport, one node pointer)
-    void* m_pNode;
-    void remove(CThing* const& value);            // 0x00863130
-};
-
-class CCreatureInteraction { public:
-    CThingPointerList Participants;               // +0x00
-    void RemoveCreature(CThingCreatureBase* creature);
-};
-
-void CCreatureInteraction::RemoveCreature(CThingCreatureBase* creature)
+void CCreatureInteraction::RemoveParticipant(CThingCreatureBase& creature)
 {
-    Participants.remove(creature);
+    reinterpret_cast<std::list<CThing*>&>(Participants).remove(reinterpret_cast<CThing*>(&creature));          // 0x00863130 is the instance over CThing*
 }

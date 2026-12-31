@@ -1,0 +1,10 @@
+??$_Destroy@PAPAVCVertexBufferWin32@@@std@@YAXPAPAVCVertexBufferWin32@@0@Z
+??$__copy_ptrs@PAPAVCVertexBufferWin32@@PAPAV1@@std@@YAPAPAVCVertexBufferWin32@@PAPAV1@00ABU__true_type@0@@Z
+??$__destroy@PAPAVCVertexBufferWin32@@PAV1@@std@@YAXPAPAVCVertexBufferWin32@@00@Z
+??$__destroy_aux@PAPAVCVertexBufferWin32@@@std@@YAXPAPAVCVertexBufferWin32@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$vector@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAEPAPAVCVertexBufferWin32@@XZ
+?end@?$vector@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAEPAPAVCVertexBufferWin32@@XZ
+?erase@?$vector@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QAEPAPAVCVertexBufferWin32@@PAPAV3@0@Z
+?size@?$vector@PAVCVertexBufferWin32@@V?$allocator@PAVCVertexBufferWin32@@@std@@@std@@QBEIXZ

@@ -1,0 +1,12 @@
+??$_Construct@U?$pair@KK@std@@U12@@std@@YAXPAU?$pair@KK@0@ABU10@@Z
+??$_Destroy@PAU?$pair@KK@std@@@std@@YAXPAU?$pair@KK@0@0@Z
+??$_Destroy@U?$pair@KK@std@@@std@@YAXPAU?$pair@KK@0@@Z
+??$__destroy_aux@PAU?$pair@KK@std@@@std@@YAXPAU?$pair@KK@0@0ABU__false_type@0@@Z
+??$advance@PBU?$pair@KK@std@@I@std@@YAXAAPBU?$pair@KK@0@I@Z
+??$distance@PBU?$pair@KK@std@@I@std@@YAXABQBU?$pair@KK@0@0AAI@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$pair@KK@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+?allocate@?$allocator@U?$pair@KK@std@@@std@@QAEPAU?$pair@KK@2@IPBX@Z
+?deallocate@?$allocator@U?$pair@KK@std@@@std@@QAEXPAU?$pair@KK@2@I@Z
+?size@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QBEIXZ

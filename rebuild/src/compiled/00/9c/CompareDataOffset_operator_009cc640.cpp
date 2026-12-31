@@ -1,5 +1,5 @@
-// CompareDataOffset::operator()(unsigned long a, unsigned long b) -- sort predicate of CBankFile entry indices by their data offset in the bank (packed offsets when present, else the runtime-data array)
-// Leaf: ??RCompareDataOffset
+// CBankFile::CompareDataOffset::operator()(unsigned long a, unsigned long b) -- sort predicate of CBankFile entry indices by their data offset in the bank (packed offsets when present, else the runtime-data array)
+// Leaf: ??RCompareDataOffset@CBankFile@@QAE_NKK@Z
 // Retail: Fable.exe @ 0x009CC640, 94 bytes, `__fastcall`, `ret 8`. Ego_r.pdb ??RCompareDataOffset@CBankFile@@QAE_NKK@Z (the
 // nested CBankFile::CompareDataOffset { CBankFile* BankFile; }, used by std::sort over the entry indices; it is modelled at
 // namespace scope here because the shared header's CBankFile cannot take a nested class). Six callers in the sort helpers
@@ -10,43 +10,37 @@
 // Shape: the per-index offset is an inline helper whose array members come from inline reference accessors (a reference
 // local hoists the `lea ecx,[eax+38h]` above the test); packed offsets are indexed 1-based (`index - 1`); the unsigned
 // compare returns through `cmp ; sbb ; neg`.
-#define FABLE_RETAIL_BANK_FILE
+#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
+#define FABLE_RETAIL_CBANKFILE_PACKRUNTIMEDATA
+#define FABLE_RETAIL_CBANKFILE_ENTRYDATA_INLINE
+#define FABLE_RETAIL_CBANKFILE_COMPAREDATAOFFSET_ONE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
+#define FABLE_RETAIL_MINION_SORT_POINTER_TRAITS_PASS31
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
+#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
 #include "engine/CBankFile.h"
+#include "stlport/fable_containers.h"
 
-struct CRuntimeData {                       // CBankFile::CRuntimeData, Ego_r.pdb 12 bytes
-    unsigned long DataOffset;               // +0x00
-    unsigned long DataSize;                 // +0x04
-    unsigned char DataType;                 // +0x08
-    bool          Valid;                    // +0x09
-};
-struct CPackedUIntArray {                   // Ego_r.pdb 16 bytes
-    unsigned long* PackedInts;              // +0x00
-    unsigned long  Size;                    // +0x04
-    unsigned char  Bits;                    // +0x08
-    unsigned long  Bias;                    // +0x0C
-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0 (Ego_r / FableWin ??ACPackedUIntArray@@QBEKK@Z)
-};
-struct CRuntimeDataArray {                  // CArray<CBankFile::CRuntimeData>: first / last / end
-    CRuntimeData* First;
-    CRuntimeData* Last;
-    CRuntimeData* End;
-};
-
-inline CPackedUIntArray& PackedDataOffsetOf(CBankFile* bank) { return *(CPackedUIntArray*)bank->PackedDataOffset; }
-inline CRuntimeDataArray& RuntimeDataOf(CBankFile* bank) { return *(CRuntimeDataArray*)bank->RuntimeData; }
-inline unsigned long GetEntryDataOffset(CBankFile* bank, unsigned long index)
+// One source file, as in retail (lib_bank_file.cpp 2167-2169 in FableWin.pdb): the call operator, then the sort functions of InitBlockOrder that expand it.
+bool CBankFile::CompareDataOffset::operator()(unsigned long a, unsigned long b)
 {
-    if (PackedDataOffsetOf(bank).Size != 0)
-        return PackedDataOffsetOf(bank)[index - 1];
-    return RuntimeDataOf(bank).First[index].DataOffset;
+    return BankFile->GetEntryDataOffset(a) < BankFile->GetEntryDataOffset(b);
 }
 
-struct CompareDataOffset {                  // CBankFile::CompareDataOffset
-    CBankFile* BankFile;                    // +0x00
-    bool operator()(unsigned long a, unsigned long b);
-};
-
-bool CompareDataOffset::operator()(unsigned long a, unsigned long b)
-{
-    return GetEntryDataOffset(BankFile, a) < GetEntryDataOffset(BankFile, b);
-}
+typedef CBankFile::CompareDataOffset TComp;
+template unsigned long* FABLE_STLP_FASTCALL std::__unguarded_partition(unsigned long*, unsigned long*, unsigned long, TComp);            // 0x009D2ED0
+template void FABLE_STLP_FASTCALL std::__unguarded_linear_insert(unsigned long*, unsigned long, TComp);                                  // 0x009D2FC0
+template void std::__push_heap(unsigned long*, int, int, unsigned long, TComp);                                                          // 0x009D3040
+template void std::__adjust_heap(unsigned long*, int, int, unsigned long, TComp);                                                        // 0x009D3750
+template void __fastcall std::__insertion_sort(unsigned long*, unsigned long*, TComp);                                                   // 0x009D3B90
+template void __fastcall std::__partial_sort(unsigned long*, unsigned long*, unsigned long*, unsigned long*, TComp);                     // 0x009D4620

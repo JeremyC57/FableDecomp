@@ -1,13 +1,6 @@
-#pragma optimize("s",on)
-// vector deleting destructor that first re-seats the vptr (the compiler-generated
+// CTCNoiseDef::`scalar deleting destructor'(unsigned int) -- written out by the unit of 0x0045C5F6
+// Leaf: ??_GCTCNoiseDef@@UAEPAXI@Z
 // destructor prologue for a polymorphic class), then destroys and optionally frees.
 // __fastcall this=ecx, flags=stack (ret 4).
-extern void* g_vtable[];              // 0x01230BA0
-class CTCNoiseDef { public: void** vptr; void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void operator delete(void*);
-void* CTCNoiseDef::ScalarDeletingDestructor(unsigned flags) {
-    this->vptr = g_vtable;
-    this->Dtor();
-    if (flags & 1) operator delete(this);
-    return this;
-}
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0044F71B.
+#include "../src/compiled/00/45/CThingNoiseDef_CThingNoiseDef_0045c5f6.cpp"

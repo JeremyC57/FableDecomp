@@ -1,3 +1,4 @@
+// Leaf: ?InitFromCompressedBuffer@CGameEvent@@QAEJPBE@Z
 // CGameEvent::InitFromCompressedBuffer(const unsigned char* buffer) -- the inverse of CompressIntoBuffer: read the 16-bit type (bit 15 = Replacement), the player byte and the payload size, reset the event, append the payload into Data, and return the number of bytes consumed
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F1870, length 124 bytes (+ int3 padding). `ret 4`.
 // Callees: none (the payload copy is the inline memcpy: `rep movsd ; rep movsb`).
@@ -8,6 +9,7 @@
 // whose destination &Data[EndPos] folds to Data while EndPos is re-read after the copy; the size widened once into a long (`movzx eax`)
 // serves the copy, the EndPos add and the returned `size - buffer + cursor`.
 #include <string.h>
+#define FABLE_RETAIL_CGAMEEVENT_INITFROMCOMPRESSEDBUFFER_ONE
 #include "engine/CGameEvent.h"
 
 struct CGameEventReader : CGameEvent {
@@ -21,10 +23,9 @@ struct CGameEventReader : CGameEvent {
         memcpy(&Data[EndPos], data, size);
         EndPos = (unsigned char)(EndPos + size);
     }
-    long InitFromCompressedBuffer(const unsigned char* buffer);
 };
 
-long CGameEventReader::InitFromCompressedBuffer(const unsigned char* buffer)
+long CGameEvent::InitFromCompressedBuffer(const unsigned char* buffer)
 {
     bool replacement = false;
     const unsigned char* in = buffer;
@@ -39,9 +40,10 @@ long CGameEventReader::InitFromCompressedBuffer(const unsigned char* buffer)
     Type = type;
     Player = player;
     Replacement = replacement;
-    Reset();
+    CGameEventReader* event = static_cast<CGameEventReader*>(this);
+    event->Reset();
     long length = size;
-    AddData(in, length);
+    event->AddData(in, length);
     in += length;
     return in - buffer;
 }

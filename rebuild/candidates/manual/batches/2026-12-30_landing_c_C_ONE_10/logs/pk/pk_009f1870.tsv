@@ -1,0 +1,3 @@
+# leaf ?InitFromCompressedBuffer@CGameEvent@@QAEJPBE@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?Reset@CGameEventReader@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?AddData@CGameEventReader@@QAEXPBEJ@Z

@@ -130,6 +130,9 @@ public:
  void SetDefaultFOV(float p0);
  void SetDefaultRollAngle(float p0);
  void SetDefaultObservedPositionZOffset(float p0);
+#ifdef FABLE_RETAIL_NCAMERAMODES_CBASE_BASEINIT_FRIEND_ONE
+ friend class CBaseInit;   // opt-in (row 0x0084D270 CBaseInit::AllocMain, which stores the three defaults in place)
+#endif
  unsigned long * GetPWorldSeed() const;
  #ifdef FABLE_RETAIL_NCAMERAMODES_CBASE_VIEWOCCLUDED_INLINE
  // Opt-in (hand4a, row 0x0087BD70): FableWin.pdb ?IsCameraViewPosOccluded@CBase@NCameraModes@@QBE_NXZ (debug 0x021FE230 returns

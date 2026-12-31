@@ -1,4 +1,5 @@
-// CRetailVector_CInputEvent::push_back(const CInputEvent*) -- placement-copy at `last` when there is room (52-byte elements, copy ctor @ 0x009E4850), else InsertGrow @ 0x009F6AC0
+// std::vector<CInputEvent>::push_back(const CInputEvent&) -- placement copy at the end when there is room, else _M_insert_overflow
+// Leaf: ?push_back@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAEXABVCInputEvent@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F6D50, oracle length 59 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -11,29 +12,12 @@
 // const reference to an empty tag object (Dinkumware-style iterator category): the compiler homes
 // that 1-byte temporary in this function's dead argument slot, which is the address retail pushes.
 // The element type is named from the copy constructor's label when unique. One of 11 bodies.
-#include <new>
-
-class CInputEvent { public:
-    unsigned char _body[0x34];
-    CInputEvent(const CInputEvent& other);           // 0x009E4850
-};
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
-
-struct CRetailVector_CInputEvent {
-    CInputEvent* first;
-    CInputEvent* last;
-    CInputEvent* end;
-    void InsertGrow(CInputEvent* where, const CInputEvent& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x009F6AC0
-    void PushBack_CInputEvent_009f6d50(const CInputEvent& value);
-};
-
-void CRetailVector_CInputEvent::PushBack_CInputEvent_009f6d50(const CInputEvent& value)
-{
-    if (last != end) {
-        new (last) CInputEvent(value);
-        ++last;
-    }
-    else
-        InsertGrow(last, value, SScalarTag(), 1, true);
-}
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_CINPUTEVENT_COPY
+#include "stlport/fable_containers.h"
+#include "engine/C2DVector.h"
+#include "engine/C3DVector.h"
+#include "engine/CInputEvent.h"
+template void std::vector<CInputEvent>::push_back(const CInputEvent&);

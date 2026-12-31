@@ -47,6 +47,7 @@
 #define FABLE_RETAIL_STLP_VECTOR_SWAP
 #define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLOSE
 #define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLEARSCOREBOARD
+#define FABLE_RETAIL_LHHTTP2_OPEN_HOST_ONE
 #include "fable_compiler.h"
 #include "engine/CTCHeroOnlineScoreboard.h"
 #include "stlport/fable_string_bodies.h"
@@ -584,7 +585,7 @@ CTCHeroOnlineScoreboard::ENetworkSuccess CTCHeroOnlineScoreboard::ResetAndOpenHT
     PHttp.reset(new LHNetworkLib::LHHttp2);
     PHttp->SetProxySettings(CUserProfileManager::Get().GetScoreboardProxyIp().ToCharString().GetAsCharArray(),
                             (unsigned short)CUserProfileManager::Get().GetScoreboardProxyPort());
-    if (PHttp->SetConnectionDetails(ConsoleVarScoreboardServerIPAddress.GetAsCharArray(), (unsigned short)CUserProfileManager::Get().GetScoreboardServerPort()) != LHNetworkLib::LH_OK)
+    if (PHttp->Open(ConsoleVarScoreboardServerIPAddress.GetAsCharArray(), (unsigned short)CUserProfileManager::Get().GetScoreboardServerPort()) != LHNetworkLib::LH_OK)
     {
         return ENS_FAILURE;
     }

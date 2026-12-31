@@ -1,0 +1,9 @@
+??$_Destroy@PAVLSocket@@@std@@YAXPAPAVLSocket@@@Z
+??0?$_List_iterator@PAVLSocket@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@PAVLSocket@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@PAVLSocket@@@std@@QBEAAPAVLSocket@@XZ
+??E?$_List_iterator@PAVLSocket@@@std@@QAEAAU01@XZ
+?begin@?$list@PAVLSocket@@V?$allocator@PAVLSocket@@@std@@@std@@QAE?AU?$_List_iterator@PAVLSocket@@@2@XZ
+?deallocate@?$allocator@U?$_List_node@PAVLSocket@@@std@@@std@@QAEXPAU?$_List_node@PAVLSocket@@@2@I@Z
+?end@?$list@PAVLSocket@@V?$allocator@PAVLSocket@@@std@@@std@@QAE?AU?$_List_iterator@PAVLSocket@@@2@XZ
+?erase@?$list@PAVLSocket@@V?$allocator@PAVLSocket@@@std@@@std@@QAE?AU?$_List_iterator@PAVLSocket@@@2@U32@@Z

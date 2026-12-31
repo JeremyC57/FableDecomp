@@ -1,0 +1,12 @@
+??A?$vector@U?$pair@KVC3DMeshVolume@@@std@@V?$allocator@U?$pair@KVC3DMeshVolume@@@std@@@2@@std@@QAEAAU?$pair@KVC3DMeshVolume@@@1@I@Z
+?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+?ReadBool@CMemoryDataInputStream@@QAE_NXZ
+?ReadFloat@CMemoryDataInputStream@@QAEMXZ
+?ReadInline@CMemoryDataInputStream@@QAEXPAXJ@Z
+?ReadULong@CMemoryDataInputStream@@QAEKXZ
+?ReadUShort@CMemoryDataInputStream@@QAEGXZ
+?Set@C3DBoundingBox@@QAEXABVC3DVector@@0@Z
+?begin@?$vector@U?$pair@KVC3DMeshVolume@@@std@@V?$allocator@U?$pair@KVC3DMeshVolume@@@std@@@2@@std@@QAEPAU?$pair@KVC3DMeshVolume@@@2@XZ
+?begin@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEPAVC3DGeneratorObject@@XZ
+?size@?$vector@U?$pair@KVC3DMeshVolume@@@std@@V?$allocator@U?$pair@KVC3DMeshVolume@@@std@@@2@@std@@QBEIXZ
+?size@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QBEIXZ

@@ -21,44 +21,13 @@ public:
 
 #include "engine/CArray.h"
 
-class CTextureMorphEntry { public:                            // pair<unsigned long, CTextureMorph> (12 bytes)
-    unsigned long Key;
-    long          A;
-    long          B;
-};
-struct CTextureMorphMap {                              // CVectorMap<unsigned long, CTextureMorph, ...> (16 bytes)
-    CArray<CTextureMorphEntry> Entries;
-    long                       Compare;
-};
-void __fastcall GFWriteVectorMapMemDump(CDataOutputStream* out, const CTextureMorphMap* map);   // 0x0086B210
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_TRANSFERBINARYOUT_ONE
+#include "engine/CRandomAppearanceMorph.h"
 
-struct CBodyPartMesh {                                 // 24 bytes
-    long             MeshID;                           // +0x00
-    long             Weight;                           // +0x04
-    CTextureMorphMap TextureMorphs;                    // +0x08
-};
-struct CSkeletalMorph {
-    long Bone;                                         // +0x04 in the entry
-    long Amount;                                       // +0x08
-    bool Enabled;                                      // +0x0c
-};
-struct CSkeletalMorphEntry {                           // pair<long, CSkeletalMorph> (16 bytes)
-    long           Key;
-    CSkeletalMorph Morph;
-};
-struct CSkeletalMorphMap {                             // CVectorMap<long, CSkeletalMorph, ...> (16 bytes)
-    CArray<CSkeletalMorphEntry> Entries;
-    long                        Compare;
-};
-
-class CRandomAppearanceMorph { public:
-    CArray<CArray<CBodyPartMesh> > BodyParts;          // +0x00
-    CArray<CTextureMorphMap>       BodyPartTextureMorphs;   // +0x0c
-    CSkeletalMorphMap              SkeletalMorphs;     // +0x18
-    CTextureMorphMap               GeneralTextureMorphs;    // +0x28
-    unsigned long                  MaxTextureGroupID;  // +0x38
-    void TransferBinaryOut(CDataOutputStream& out) const;   // Ego_r / FableWin signature (plan 3 kit S2_03)
-};
+template <class V, class K, class C>
+void __fastcall GFWriteVectorMapMemDump(CDataOutputStream& stream, const CVectorMap<K, V, C>& map);   // 0x0086B210
 
 void CRandomAppearanceMorph::TransferBinaryOut(CDataOutputStream& out) const
 {
@@ -69,22 +38,22 @@ void CRandomAppearanceMorph::TransferBinaryOut(CDataOutputStream& out) const
         out.WriteULONG(count);
         for (unsigned long i = 0; i < count; ++i) {
             const CBodyPartMesh& mesh = meshes[i];
-            out.WriteSLONG(mesh.MeshID);
-            out.WriteSLONG(mesh.Weight);
-            GFWriteVectorMapMemDump(&out, &mesh.TextureMorphs);
+            out.WriteSLONG(mesh.MeshIndex);
+            out.WriteSLONG(mesh.Priority);
+            GFWriteVectorMapMemDump(out, mesh.TextureMorphs);
         }
     }
     for (unsigned long part = 0; part < 3; ++part)
-        GFWriteVectorMapMemDump(&out, &BodyPartTextureMorphs[part]);
-    unsigned long count = SkeletalMorphs.Entries.size();
+        GFWriteVectorMapMemDump(out, BodyPartTextureMorphs[part]);
+    unsigned long count = SkeletalMorphs.size();
     out.WriteULONG(count);
     for (unsigned long i = 0; i < count; ++i) {
-        out.WriteSLONG(SkeletalMorphs.Entries[i].Key);
-        const CSkeletalMorph& morph = SkeletalMorphs.Entries[i].Morph;
-        out.WriteSLONG(morph.Bone);
-        out.WriteSLONG(morph.Amount);
-        out.WriteEBOOL(morph.Enabled);
+        out.WriteSLONG(SkeletalMorphs[i].first);
+        const CSkeletalMorph& morph = SkeletalMorphs[i].second;
+        out.WriteSLONG(morph.GroupID);
+        out.WriteSLONG(reinterpret_cast<const long&>(morph.Name));
+        out.WriteEBOOL(morph.AllowVariation);
     }
-    GFWriteVectorMapMemDump(&out, &GeneralTextureMorphs);
+    GFWriteVectorMapMemDump(out, GeneralTextureMorphs);
     out.WriteULONG(MaxTextureGroupID);
 }

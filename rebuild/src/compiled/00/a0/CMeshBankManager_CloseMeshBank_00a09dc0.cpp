@@ -1,5 +1,5 @@
 // CMeshBankManager::CloseMeshBank(CCountedPointer<CMeshDataBank> bank) -- find the open mesh bank whose bank handle equals this bank's and erase its info record from the list; the by-value bank pointer is released on exit
-// Leaf: CloseMeshBank
+// Leaf: ?CloseMeshBank@CMeshBankManager@@QAEXV?$CCountedPointer@VCMeshDataBank@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A09DC0, 162 bytes, `ret 8`. The catalog label "CGraphicBankManager::CloseGraphicBank"
 //   is propagated from the byte-twin 0x009F8290: this body walks the list at +8 whose records hold the handle at +0
 //   (node+8), i.e. Ego_r.pdb CMeshBankManager::MeshDataBanks of CMeshDataBankInfo; its caller 0x0042DD94 runs it on the
@@ -64,42 +64,26 @@ template <class T> class CCountedPointer { public:        // {Data, Info}; Info 
     }
 };
 
-template <class T> struct SListNode {
-    SListNode* _M_next;
-    SListNode* _M_prev;
-    T          _M_data;
-};
-template <class T> struct CListIterator {          // list<T>::iterator: one node pointer, user copy ctor
-    SListNode<T>* _M_node;
-    CListIterator(SListNode<T>* node) : _M_node(node) { }
-    CListIterator(const CListIterator& other) : _M_node(other._M_node) { }
-    T* operator->() const { return &_M_node->_M_data; }
-    CListIterator& operator++() { _M_node = _M_node->_M_next; return *this; }
-    bool operator!=(const CListIterator& other) const { return _M_node != other._M_node; }
-};
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_ERASE_DECL
+#include "stlport/fable_containers.h"
 
-struct CMeshDataBankInfo {                         // CMeshBankManager::CMeshDataBankInfo (12 bytes)
-    CCharString   BankHandle;                      // +0x00
-    CCountedPointer<CMeshDataBank> MeshDataBank;   // +0x04
-};
 
-struct CMeshDataBankInfoList {                  // retail list<CMeshDataBankInfo>: the sentinel pointer only
-    SListNode<CMeshDataBankInfo>* _M_node;
-    CListIterator<CMeshDataBankInfo> begin() const { return CListIterator<CMeshDataBankInfo>(_M_node->_M_next); }
-    CListIterator<CMeshDataBankInfo> end() const { return CListIterator<CMeshDataBankInfo>(_M_node); }
-    CListIterator<CMeshDataBankInfo> erase(CListIterator<CMeshDataBankInfo> where);   // 0x00A0A650
-};
 
 class CMeshBankManager { public:
+    class CMeshDataBankInfo { public:
+        CCharString   BankHandle;                      // +0x00
+        CCountedPointer<CMeshDataBank> MeshDataBank;   // +0x04
+    };
     virtual void v00();
     unsigned char         _base04[4];              // +0x04 (unnamed in the PDB layout)
-    CMeshDataBankInfoList MeshDataBanks;           // +0x08
+    std::list<CMeshDataBankInfo> MeshDataBanks;           // +0x08
     void CloseMeshBank(CCountedPointer<CMeshDataBank> bank);
 };
 
 void CMeshBankManager::CloseMeshBank(CCountedPointer<CMeshDataBank> bank)
 {
-    for (CListIterator<CMeshDataBankInfo> it = MeshDataBanks.begin(); it != MeshDataBanks.end(); ++it) {
+    for (std::list<CMeshDataBankInfo>::iterator it = MeshDataBanks.begin(); it != MeshDataBanks.end(); ++it) {
         if (it->BankHandle == bank->GetBankHandle()) {
             MeshDataBanks.erase(it);
             break;

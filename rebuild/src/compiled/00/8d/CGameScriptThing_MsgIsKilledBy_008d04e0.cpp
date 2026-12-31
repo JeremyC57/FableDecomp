@@ -71,7 +71,7 @@ template <class A, class B> class CFilter_Bind2 { public:
 template <class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
 typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_IsTargettedAtThing> CKilledMeFilter;
 class CMessageEventManager { public:
-    CMessageEvent* FindMostRecentMessage(const CKilledMeFilter& filter);   // 0x008D46D0
+    template <class F> const CMessageEvent* FindMostRecentMessage(const F& filter) const;   // 0x008D46D0
 };
 
 // HP12 (RHP10-2, HP11 generator port_cgst12.py): the stand-in CGameScriptThing (flat CGameScriptThing) replaced by engine/CGameScriptThing.h's retail branch with the override list.
@@ -89,7 +89,7 @@ class CThing { public: CScriptThing GetScriptThing() const; };
 bool CGameScriptThing::MsgIsKilledBy(const CCharString& killer) const
 {
     CMessageEventManager* messages = World->PMessageEventManager_Data;
-    CMessageEvent* message = messages->FindMostRecentMessage(
+    const CMessageEvent* message = messages->FindMostRecentMessage(
         CMessageEventFilter_IsOfType(9) && CMessageEventFilter_IsTargettedAtThing(ThingUID));
     if (message) {
         if (killer == "")      // fable_string.h's forceinline text operator== (FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ): the null / non-null arms in place

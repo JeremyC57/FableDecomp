@@ -4,7 +4,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009B02E0, length 387 bytes (+ int3 padding), `ret`. Vtable 0x0129B28C (CDefinitionManager).
 // Label: the manifest calls this `CDefinitionManager::Cleanup`; the body stores the vtable first, destroys every member in reverse
 // declaration order and chains to the CResourceList destructor @ 0x009FC5C0, i.e. it is the (non-deleting) destructor.
-// Callees: CDefinitionManager::ClearInstantiatedDefs @ 0x009AD950, CRetailTree::Erase @ 0x009B40F0 (the recompiled-defs map),
+// Callees: CDefinitionManager::ClearInstantiatedDefs @ 0x009AD950, _Rb_tree::_M_erase @ 0x009B40F0 (the recompiled-defs map),
 // free @ 0x00BFEA14, ~CWideString @ 0x0099B510, ~CCharString @ 0x0099EAE0, STLport __destroy_range<CDefClassInfo> @ 0x009B8070
 // (`__fastcall` first/last + the __false_type tag by reference), operator delete @ 0x00BFE9BC (count blocks), ~CResourceList @ 0x009FC5C0.
 // Layout (retail = engine/CDefinitionManager.h minus 4 per 16-byte PDB vector): SymbolPathList +0x40, CompilePathList +0x4c, PSymbolMap
@@ -24,7 +24,7 @@ class CWideString { public:
     void* PStringData;
     ~CWideString();                                           // 0x0099B510
 };
-template <class T> struct CRetailVector {                     // STLport vector (12 bytes)
+template <class T> struct CRetailVector {
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;
@@ -73,32 +73,13 @@ template <class T> class CArray { public:                            // 12 bytes
             free(Data);
     }
 };
-struct CRecompiledDefNode {
-    unsigned char _M_color;
-    CRecompiledDefNode* _M_parent;
-    CRecompiledDefNode* _M_left;
-    CRecompiledDefNode* _M_right;
-    unsigned long _M_key;
-    void* _M_value;
-};
-template <class Node> struct CRetailMap {                     // STLport _Rb_tree (12 bytes: header, node count, compare)
-    Node* _M_header;
-    unsigned long _M_node_count;
-    unsigned char _M_compare[4];
-    void Erase(Node* root);                                   // 0x009B40F0
-    ~CRetailMap()
-    {
-        if (_M_node_count) {
-            Erase(_M_header->_M_parent);
-            _M_header->_M_left = _M_header;
-            _M_header->_M_parent = 0;
-            _M_header->_M_right = _M_header;
-            _M_node_count = 0;
-        }
-        if (_M_header)
-            free(_M_header);
-    }
-};
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "fable_compiler.h"
+#include "stlport/fable_map.h"
+#include "engine/CDefPointer.h"
+class CDefClassBase;
 class CSymbolMap;
 #include "engine/CCountedPointer.h"
 #include "engine/CFailedAllocationHandler.h"
@@ -129,7 +110,7 @@ public:
     CWideString                                CompiledFileName;      // +0xb8
     unsigned long                              DependencyCheckCRC;    // +0xbc
     bool                                       UseSafeBinaryFormat;   // +0xc0
-    CRetailMap<CRecompiledDefNode>             RecompiledDefs;        // +0xc4
+    std::map<unsigned long, CDefPointer<CDefClassBase> > RecompiledDefs;        // +0xc4
 protected:
     // NF386 (2026-11-24): ?ClearInstantiatedDefs@CDefinitionManager@@IAEXXZ (Ego_r.pdb + FableWin.pdb; landed self 0x009AD950): protected.
     void ClearInstantiatedDefs();                                     // 0x009AD950

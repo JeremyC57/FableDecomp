@@ -1,0 +1,8 @@
+# leaf ?erase@?$list@VCMeshDataBankInfo@CMeshBankManager@@V?$allocator@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QAE?AU?$_List_iterator@VCMeshDataBankInfo@CMeshBankManager@@@2@U32@@Z  source_a=yes  
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@U?$_List_node@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QAEXPAU?$_List_node@VCMeshDataBankInfo@CMeshBankManager@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCMeshDataBankInfo@CMeshBankManager@@@std@@QAE@PAU?$_List_node@VCMeshDataBankInfo@CMeshBankManager@@@1@@Z
+NEQ	NEQ	00429bf9	b	pickany	53	5	n	n	??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1CMeshDataBankInfo@CMeshBankManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	??_GCMeshDataBankInfo@CMeshBankManager@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??$_Destroy@VCMeshDataBankInfo@CMeshBankManager@@@std@@YAXPAVCMeshDataBankInfo@CMeshBankManager@@@Z

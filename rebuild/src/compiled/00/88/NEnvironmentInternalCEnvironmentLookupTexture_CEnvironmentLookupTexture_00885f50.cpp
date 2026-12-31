@@ -36,9 +36,7 @@ public:
     void Initialise(long r, long g, long b, long a, bool flag);   // 0x009E3790
     CPixelFormat(long r, long g, long b, long a, bool flag) { Initialise(r, g, b, a, flag); }
 };
-class C2DCoordI { public: long X, Y; C2DCoordI(long x, long y) : X(x), Y(y) { } };
-class C2DExtentsI { public: long X, Y; C2DExtentsI() { } };
-C2DExtentsI __fastcall GetSurfaceExtents(const C2DCoordI& size, const CPixelFormat& format);   // 0x009F3220
+class C2DExtentsI { public: long X, Y; C2DExtentsI() { } C2DExtentsI(long x, long y) : X(x), Y(y) { } };
 
 class CSurface {                                    // vtable 0x0122F84C, 0x10 bytes
 public:
@@ -49,7 +47,8 @@ public:
     virtual ~CSurface() { Uninitialise(); }   // slot 0, the only one
     void Uninitialise();                            // 0x009F2E20
     bool LoadFromBitmapFileToPreallocatedSurface(const CWideString& filename, unsigned long flags);   // 0x009F2DD0
-    void CopyToMemory(void* destination, long pitch);   // 0x009F3520
+    static C2DExtentsI __fastcall GetNextValidDimensions(const C2DExtentsI& extents, const CPixelFormat& format);   // 0x009F3220
+    void CopyToMemoryAutoUnswizzle(void* destination, long pitch);   // 0x009F3520
 public:
     bool InitialiseAsImage(const C2DExtentsI&, const CPixelFormat&, bool);   // 0x009F3230
 };
@@ -76,12 +75,12 @@ CEnvironmentLookupTexture::CEnvironmentLookupTexture(CWideString filename)
         Height = header[0xe] + (header[0xf] << 8);
         file.Close();
         CSurface surface;
-        C2DExtentsI extents = GetSurfaceExtents(C2DCoordI(Width, Height), CPixelFormat(8, 8, 8, 8, false));
+        C2DExtentsI extents = CSurface::GetNextValidDimensions(C2DExtentsI(Width, Height), CPixelFormat(8, 8, 8, 8, false));
         surface.InitialiseAsImage(extents, CPixelFormat(8, 8, 8, 8, false), false);
         surface.LoadFromBitmapFileToPreallocatedSurface(filename, 1);
         Pitch = extents.X * 4;
         Data = (unsigned char*)operator new[](Pitch * extents.Y);
-        surface.CopyToMemory(Data, Pitch);
+        surface.CopyToMemoryAutoUnswizzle(Data, Pitch);
     }
 }
 }

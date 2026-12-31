@@ -1,0 +1,6 @@
+# leaf ?Init@CombatDialogueManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?insert@?$map@KVTSpeechGroupInfo@CombatDialogueManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@QAE@ABKABVTSpeechGroupInfo@CombatDialogueManager@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCCombatDialogueDef@@@@QBEPBVCCombatDialogueDef@@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?AddSpeechGroup@@YAXAAV?$map@KVTSpeechGroupInfo@CombatDialogueManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@4@@std@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCCombatDialogueDef@@@@QBEPBVCCombatDialogueDef@@XZ

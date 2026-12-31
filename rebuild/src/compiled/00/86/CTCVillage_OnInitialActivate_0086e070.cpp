@@ -1,26 +1,10 @@
-// CTCVillage::OnInitialActivate @ 0x0086e070
-// Leaf: OnInitialActivate
-// __fastcall void(CTCVillage*)
-
-struct SomeTarget;
-
-// callee at 0x86dd20: takes ecx, edx, and one stack arg (int)
-// __fastcall passes arg1->ecx, arg2->edx, remaining on stack
-extern void __fastcall Callee_86dd20(void* ecxArg, void* edxArg, unsigned char stackArg);
-
-class CTCVillage { public:
-    void*        field_0;   // +0x00  -> ecx target
-    void*        ParentThing;   // +0x04  -> edx arg
-    // +0x08 padding
-    char         pad8[4];
-    unsigned char field_C;  // +0x0C
-    unsigned char field_D;  // +0x0D  flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->field_D) {
-        Callee_86dd20(self->field_0, self->ParentThing, self->field_C);
-        self->field_D = 0;
-    }
-}
+// CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph>::Update() -- sorts the entries when one was added
+// Leaf: ?Update@?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0086E070.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#include "stlport/fable_containers.h"
+#include "engine/CRandomAppearanceMorph.h"
+template void CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph>::Update();

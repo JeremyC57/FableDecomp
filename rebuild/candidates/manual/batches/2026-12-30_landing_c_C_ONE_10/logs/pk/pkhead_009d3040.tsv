@@ -1,0 +1,5 @@
+# leaf ??$_Push_heap@PAKHKUCompareDataOffset@N009d3040@@@N009d3040@@YIXPAKHHKUCompareDataOffset@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PackedDataOffsetOf@N009d3040@@YIAAUCPackedUIntArray@@PAVCBankFile@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?RuntimeDataOf@N009d3040@@YIAAUCRuntimeDataArray@1@PAVCBankFile@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?GetEntryDataOffset@N009d3040@@YIKPAVCBankFile@@K@Z
+NOADDR	NOADDR	-	-	pickany	94	-	n	n	??RCompareDataOffset@N009d3040@@QBE_NKK@Z

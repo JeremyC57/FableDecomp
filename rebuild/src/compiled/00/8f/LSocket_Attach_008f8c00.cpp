@@ -1,5 +1,5 @@
 // LSocket::Attach(unsigned int socket, const sockaddr_in& remote, const sockaddr_in& local) -- adopt an accepted socket handle and its two endpoint records, then decode both into the LAddress members
-// Leaf: Attach
+// Leaf: ?Attach@LSocket@LHNetworkLib@@QAE_NIABUsockaddr_in@@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F8C00, length 110 bytes (ret 0Ch).
 // Callee: ConvertSockaddr2LAddress(sockaddr_in*, LAddress*) @ 0x008F8BB0 (__fastcall: inet_ntoa into the name
 // string, the IP word at +0x0c, ntohs(port) at +0x10, returns true).
@@ -19,6 +19,7 @@ struct sockaddr_in {                          // winsock sockaddr_in, 16 bytes
     unsigned long  sin_addr;
     char           sin_zero[8];
 };
+namespace LHNetworkLib {
 struct LAddress {                             // retail 0x1c bytes
     unsigned char  ServerName[0x0c];          // +0x00 STLport string
     unsigned long  ServerIP;                  // +0x0c
@@ -26,7 +27,6 @@ struct LAddress {                             // retail 0x1c bytes
     long           TransportProtocol;         // +0x14
     long           TransportFlags;            // +0x18
 };
-bool __fastcall ConvertSockaddr2LAddress(sockaddr_in* record, LAddress* address);   // 0x008F8BB0
 
 class LSocket {
 public:
@@ -35,6 +35,9 @@ public:
     unsigned int Socket;                      // +0x38
     sockaddr_in SocketInformation;            // +0x3c
     sockaddr_in SocketInterfaceInformation;   // +0x4c
+private:
+    static bool __fastcall ConvertSockaddr2LAddress(const sockaddr_in& record, LAddress& address);   // 0x008F8BB0
+public:
     bool Attach(unsigned int socket, const sockaddr_in& remote, const sockaddr_in& local);
 };
 
@@ -45,7 +48,8 @@ bool LSocket::Attach(unsigned int socket, const sockaddr_in& remote, const socka
     Socket = socket;
     SocketInformation = remote;
     SocketInterfaceInformation = local;
-    ConvertSockaddr2LAddress(&SocketInformation, &RemoteAddress);
-    ConvertSockaddr2LAddress(&SocketInterfaceInformation, &LocalAddress);
+    ConvertSockaddr2LAddress(SocketInformation, RemoteAddress);
+    ConvertSockaddr2LAddress(SocketInterfaceInformation, LocalAddress);
     return true;
+}
 }

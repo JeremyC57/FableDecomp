@@ -1,0 +1,14 @@
+# leaf ?ReadWithChunking@CDataInputStreamReader@@QAEXAAVCDataOutputStream@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?FillBytes@@YAPAEPAEK@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0ByteAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@ByteAllocator@@QAEPAEK@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0ByteAllocProxy@@QAE@ABUByteAllocator@@PAE@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??0ByteVectorBase@@QAE@KABUByteAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1ByteVectorBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	77	-	n	n	??0ByteVector@@QAE@K@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@ByteVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?data@ByteVector@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1ByteVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$Min@K@@YAKKK@Z

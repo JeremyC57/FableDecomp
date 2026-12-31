@@ -1,0 +1,5 @@
+008d87c0 no-home debt copy changed: ?GetPString@CCharString@@QBEPBDXZ
+008d87c0 no-home debt copy changed: ?SetGroupInline@CAnimFilterOfGroup@@QAEXABVCCharString@@@Z
+009a6610 no-home debt copy changed: ?IsEmpty@CCharString@@QBE_NXZ
+009f8920 no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAEXPAU?$_List_node@VCGraphicDataBankInfo@CGraphicBankManager@@@2@I@Z
+00a0a650 no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QAEXPAU?$_List_node@VCMeshDataBankInfo@CMeshBankManager@@@2@I@Z

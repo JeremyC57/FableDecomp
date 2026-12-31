@@ -1,0 +1,8 @@
+selection	2	2	same
+size	36	36	same
+value	0	0	same
+bytes	b5c01e8c1b3c97f70e20ff40210bb120514b655c	b5c01e8c1b3c97f70e20ff40210bb120514b655c	same
+relocs	2	2	same
+  reloc	+a	type 20	??1CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ
+  reloc	+17	type 20	??3@YAXPAX@Z
+IDENTICAL

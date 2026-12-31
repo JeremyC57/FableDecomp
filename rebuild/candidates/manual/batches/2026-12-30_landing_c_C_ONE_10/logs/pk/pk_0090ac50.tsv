@@ -1,0 +1,10 @@
+# leaf ?GetAcceptedConnectionsOnSocket@LSocketServer@LHNetworkLib@@QAEPAVLSocket@2@XZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@PAVLSocket@LHNetworkLib@@@std@@QBEAAPAVLSocket@LHNetworkLib@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??8?$_List_iterator@PAVLSocket@LHNetworkLib@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@PAVLSocket@LHNetworkLib@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?_M_create_node@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAEPAU?$_List_node@PAVLSocket@LHNetworkLib@@@2@ABQAVLSocket@LHNetworkLib@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE?AU?$_List_iterator@PAVLSocket@LHNetworkLib@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE?AU?$_List_iterator@PAVLSocket@LHNetworkLib@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?insert@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE?AU?$_List_iterator@PAVLSocket@LHNetworkLib@@@2@U32@ABQAVLSocket@LHNetworkLib@@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?push_back@?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAEXABQAVLSocket@LHNetworkLib@@@Z

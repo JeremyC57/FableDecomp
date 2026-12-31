@@ -253,6 +253,10 @@ struct IDirect3DSurface9;
 #pragma pack(push, 1)
 class CSurface {
 public:
+#ifdef FABLE_RETAIL_CSURFACE_GETNEXTVALIDDIMENSIONS_ONE
+    // Opt-in (row 0x009F3220) for the flattened view: both PDBs. Declaration only.
+    static class C2DExtentsI __fastcall GetNextValidDimensions(const class C2DExtentsI& size, const class CPixelFormat& format);
+#endif
 #ifdef FABLE_RETAIL_CSURFACE_GETPITCH
     // NF378 add-only opt-in (flattened layout; row 0x009F3390): Ego_r.pdb / FableWin.pdb ?GetPitch@CSurface@@QBEKXZ (public const, out of
     // line). Declaration only: no layout change.

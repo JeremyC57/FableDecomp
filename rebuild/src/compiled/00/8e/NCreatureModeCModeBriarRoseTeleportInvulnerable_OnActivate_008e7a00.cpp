@@ -102,7 +102,7 @@ struct CModeBase {
 struct CModeStandBase : CModeBase {
     CThing* GetParent() const { return ParentThing; }
     unsigned char _body[0x4c];
-    void OnActivate();                          // 0x008621A0
+    virtual void OnActivate();                  // 0x008621A0
 };
 namespace NCreatureMode {
 struct CModeBriarRoseTeleportInvulnerable : CModeStandBase {

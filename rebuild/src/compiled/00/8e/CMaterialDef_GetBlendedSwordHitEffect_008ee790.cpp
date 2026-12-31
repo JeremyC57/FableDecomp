@@ -13,31 +13,12 @@
 //   landed 0x00839420 binds that spelling. The const this reaches the map through the const find, as retail 0x008EE890 is the
 //   STLport const _Rb_tree::find (its row leaf). In-place respell of the HEAD local models; bytes unchanged.
 #include <math.h>
-class CBlendedParticleEffectSet { public:
-    long  Particle1Index;
-    float Particle1Value;
-    long  Particle2Index;
-    float Particle2Value;
-};
-struct SMapNode {
-    long      _M_color;
-    SMapNode* _M_parent;
-    SMapNode* _M_left;
-    SMapNode* _M_right;
-    long      first;
-    CBlendedParticleEffectSet second;
-};
-struct SMapIterator {
-    SMapNode* _M_node;
-    SMapIterator() { }
-    SMapIterator(const SMapIterator& o) : _M_node(o._M_node) { }
-};
-struct CBlendedEffectMap {
-    SMapNode*     _M_header;
-    unsigned long _M_node_count;
-    SMapIterator find(const long& key) const;      // 0x008EE890
-    bool empty() const { return _M_node_count == 0; }
-};
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_NOINLINE
+#define FABLE_RETAIL_STLP_MAP_EMPTY
+#define FABLE_RETAIL_STLP_SET_EMPTY
+#include "engine/CBlendedParticleEffectSet.h"
+#include "stlport/fable_map.h"
 struct CCombatConstantsDef {
     unsigned char _pad[0x14c];
     float m_maxSwordHitSpeed;
@@ -49,38 +30,20 @@ class CGameDefinitionManager { public:
 };
 class CMaterialDef { public:
     unsigned char _pad[0x8c];
-    CBlendedEffectMap BlendedSwordHitEffects;
+    std::map<long, CBlendedParticleEffectSet> BlendedSwordHitEffects;
     bool GetBlendedSwordHitEffect(long material, float speed, long& particle1, long& particle2, float& blend) const;
 };
 // STLport _Rb_tree::find (0x008EE890), same TU: lower-bound walk from the root, end() when the key is absent.
-#pragma auto_inline(off)
-SMapIterator CBlendedEffectMap::find(const long& key) const
-{
-    SMapNode* y = _M_header;
-    SMapNode* x = _M_header->_M_parent;
-    while (x != 0) {
-        if (!(x->first < key)) {
-            y = x;
-            x = x->_M_left;
-        } else
-            x = x->_M_right;
-    }
-    if (y == _M_header || key < y->first)
-        y = _M_header;
-    SMapIterator r;
-    r._M_node = y;
-    return r;
-}
-#pragma auto_inline(on)
+typedef std::map<long, CBlendedParticleEffectSet> TEffectMap;
 
 bool CMaterialDef::GetBlendedSwordHitEffect(long material, float speed, long& particle1, long& particle2, float& blend) const
 {
     const CBlendedParticleEffectSet* set = 0;
-    SMapIterator it = BlendedSwordHitEffects.find(material);
-    if (it._M_node != BlendedSwordHitEffects._M_header)
-        set = &it._M_node->second;
+    TEffectMap::const_iterator it = BlendedSwordHitEffects.find(material);
+    if (it != BlendedSwordHitEffects.end())
+        set = &it->second;
     else if (!BlendedSwordHitEffects.empty())
-        set = &BlendedSwordHitEffects._M_header->_M_left->second;
+        set = &BlendedSwordHitEffects.begin()->second;
     if (set) {
         CGameDefinitionManager& mgr = CGameDefinitionManager::Get();
         double x = fabs(speed) * (1.83f / mgr.m_pCombatConstants->m_maxSwordHitSpeed);

@@ -1,5 +1,5 @@
 // CBankFile::InternalResizeEntryData(unsigned long index, unsigned long size) -- give an entry room for `size` bytes: a new entry of a solid bank goes at the end of the file; otherwise, when the aligned size outgrows the entry's block, move it to the first free block (and invalidate the block order); the record takes the new size
-// Leaf: InternalResizeEntryData
+// Leaf: ?InternalResizeEntryData@CBankFile@@QAEXKK@Z
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D1260, length 186 bytes (+6 int3), ret 8.
 // Callees: CBankFile::GetAllocatedBlockSize @ 0x009D0FC0, CBankFile::FindEmptyBlockOffset @ 0x009D0EF0, the disk file's
@@ -42,8 +42,8 @@ public:
     unsigned char             _pad9c[0x44];         // +0x9c .. +0xdf
     CArray<unsigned long>     BlockOrder;           // +0xe0
     unsigned long AlignOffset(unsigned long value) const { return (value + Alignment - 1) / Alignment * Alignment; }
-    unsigned long GetAllocatedBlockSize(unsigned long index);   // 0x009D0FC0
-    unsigned long FindEmptyBlockOffset(unsigned long size);     // 0x009D0EF0
+    private: unsigned long GetAllocatedBlockSize(unsigned long index); public:   // 0x009D0FC0
+    private: unsigned long FindEmptyBlockOffset(unsigned long size); public:     // 0x009D0EF0
     void InternalResizeEntryData(unsigned long index, unsigned long size);
 };
 

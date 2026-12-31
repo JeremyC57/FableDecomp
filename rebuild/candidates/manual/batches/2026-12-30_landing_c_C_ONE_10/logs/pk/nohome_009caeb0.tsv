@@ -1,0 +1,10 @@
+??$_Destroy@PAPAVCDataBankEntry@NGameText@@@std@@YAXPAPAVCDataBankEntry@NGameText@@0@Z
+??$__copy_ptrs@PAPAVCDataBankEntry@NGameText@@PAPAV12@@std@@YAPAPAVCDataBankEntry@NGameText@@PAPAV12@00ABU__true_type@0@@Z
+??$__destroy@PAPAVCDataBankEntry@NGameText@@PAV12@@std@@YAXPAPAVCDataBankEntry@NGameText@@00@Z
+??$__destroy_aux@PAPAVCDataBankEntry@NGameText@@@std@@YAXPAPAVCDataBankEntry@NGameText@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@QAEPAPAVCDataBankEntry@NGameText@@XZ
+?end@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@QAEPAPAVCDataBankEntry@NGameText@@XZ
+?erase@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@QAEPAPAVCDataBankEntry@NGameText@@PAPAV34@0@Z
+?size@?$vector@PAVCDataBankEntry@NGameText@@V?$allocator@PAVCDataBankEntry@NGameText@@@std@@@std@@QBEIXZ

@@ -1,0 +1,9 @@
+00a0a8a0.obj ??_7CDeviceResetCallback@@6B@ retail 0122de50 slots 2 OK notes 0
+00a0a8a0.obj ??_7CMeshBankManager@@6BCBaseClassNonCopyable@@@ retail 0129c98c slots 1 OK notes 0
+  BOUND 0129c98c from the landed bindings; stored by the instruction at 00a0a11f, 00a0a15c
+  BASE CBaseClassNonCopyable@@ at offset 0 by the type descriptor
+  0 OK 00a0a8a0 ??_ECMeshBankManager@@UAEPAXI@Z ??_G by name
+00a0a8a0.obj ??_7CMeshBankManager@@6BCDeviceResetCallback@@@ retail 0129c980 slots 2 OK notes 0
+  BOUND 0129c980 from the landed bindings; stored by the instruction at 00a0a125, 00a0a162
+  BASE CDeviceResetCallback@@ at offset 4 by the type descriptor
+GATE2 OK

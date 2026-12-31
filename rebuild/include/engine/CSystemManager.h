@@ -173,6 +173,11 @@ private:
  void SetAsActive(bool active);                                                                        // 0x009A5270
 public:
 #endif
+#ifdef FABLE_RETAIL_CSYSTEMMANAGER_NOINSTANCES_ONE
+private:
+ static unsigned char NoInstances;   // opt-in (row 0x009A60D0): FableWin.pdb, 0x013CA608. Declaration only.
+public:
+#endif
 #ifdef FABLE_RETAIL_CSYSTEMMANAGER_UNINITIALISE
 public:
  // Opt-in (row 0x009A60D0): Ego_r.pdb + FableWin.pdb ?Uninitialise@CSystemManager@@QAEXXZ (public, non-virtual). Declaration only.

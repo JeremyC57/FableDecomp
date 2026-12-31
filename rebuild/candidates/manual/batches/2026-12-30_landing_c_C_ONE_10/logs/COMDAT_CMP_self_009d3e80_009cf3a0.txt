@@ -1,0 +1,10 @@
+selection	2	2	same
+size	78	78	same
+value	0	0	same
+bytes	0fc9c840f1aaae2253e26809d14b95128f60b4e8	0fc9c840f1aaae2253e26809d14b95128f60b4e8	same
+relocs	4	4	same
+  reloc	+17	type 20	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@2@@Z
+  reloc	+2a	type 20	_free
+  reloc	+34	type 20	??1CCharString@@QAE@XZ
+  reloc	+3a	type 20	_free
+IDENTICAL

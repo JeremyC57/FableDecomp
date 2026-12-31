@@ -1,5 +1,5 @@
 // CGraphicBankManager::CloseGraphicBank(CCountedPointer<CGraphicDataBank> bank) -- find the open graphic bank whose bank handle equals this bank's and erase its info record from the list; the by-value bank pointer is released on exit
-// Leaf: CloseGraphicBank
+// Leaf: ?CloseGraphicBank@CGraphicBankManager@@QAEXV?$CCountedPointer@VCGraphicDataBank@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009F8290, 162 bytes, `ret 8`; called from 0x0042DD6B on the global manager.
 // Callees: CBankFile::GetBankHandle() @ 0x009CBA40 (CCharString by value), Compare @ 0x00411570 (`__fastcall`, inside the
 //   inlined CCharString ==), CCharString::~CCharString @ 0x0099EAE0, list<CGraphicDataBankInfo>::erase(iterator) @
@@ -65,42 +65,26 @@ template <class T> class CCountedPointer { public:        // {Data, Info}; Info 
     }
 };
 
-template <class T> struct SListNode {
-    SListNode* _M_next;
-    SListNode* _M_prev;
-    T          _M_data;
-};
-template <class T> struct CListIterator {          // list<T>::iterator: one node pointer, user copy ctor
-    SListNode<T>* _M_node;
-    CListIterator(SListNode<T>* node) : _M_node(node) { }
-    CListIterator(const CListIterator& other) : _M_node(other._M_node) { }
-    T* operator->() const { return &_M_node->_M_data; }
-    CListIterator& operator++() { _M_node = _M_node->_M_next; return *this; }
-    bool operator!=(const CListIterator& other) const { return _M_node != other._M_node; }
-};
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_ERASE_DECL
+#include "stlport/fable_containers.h"
 
-struct CGraphicDataBankInfo {                      // CGraphicBankManager::CGraphicDataBankInfo (0x38 bytes)
-    unsigned char Init[0x2c];                      // +0x00 CGraphicDataBankInit
-    CCharString   BankHandle;                      // +0x2c
-    CCountedPointer<CGraphicDataBank> GraphicDataBank;   // +0x30
-};
 
-struct CGraphicDataBankInfoList {                  // retail list<CGraphicDataBankInfo>: the sentinel pointer only
-    SListNode<CGraphicDataBankInfo>* _M_node;
-    CListIterator<CGraphicDataBankInfo> begin() const { return CListIterator<CGraphicDataBankInfo>(_M_node->_M_next); }
-    CListIterator<CGraphicDataBankInfo> end() const { return CListIterator<CGraphicDataBankInfo>(_M_node); }
-    CListIterator<CGraphicDataBankInfo> erase(CListIterator<CGraphicDataBankInfo> where);   // 0x009F8920
-};
 
 class CGraphicBankManager { public:
+    class CGraphicDataBankInfo { public:
+        unsigned char Init[0x2c];                      // +0x00 CGraphicDataBankInit
+        CCharString   BankHandle;                      // +0x2c
+        CCountedPointer<CGraphicDataBank> GraphicDataBank;   // +0x30
+    };
     virtual void v00();
-    CGraphicDataBankInfoList GraphicDataBanks;     // +0x04
+    std::list<CGraphicDataBankInfo> GraphicDataBanks;     // +0x04
     void CloseGraphicBank(CCountedPointer<CGraphicDataBank> bank);
 };
 
 void CGraphicBankManager::CloseGraphicBank(CCountedPointer<CGraphicDataBank> bank)
 {
-    for (CListIterator<CGraphicDataBankInfo> it = GraphicDataBanks.begin(); it != GraphicDataBanks.end(); ++it) {
+    for (std::list<CGraphicDataBankInfo>::iterator it = GraphicDataBanks.begin(); it != GraphicDataBanks.end(); ++it) {
         if (it->BankHandle == bank->GetBankHandle()) {
             GraphicDataBanks.erase(it);
             break;

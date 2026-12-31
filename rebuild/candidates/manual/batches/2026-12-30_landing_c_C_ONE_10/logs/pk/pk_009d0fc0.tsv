@@ -1,0 +1,7 @@
+# leaf ?GetAllocatedBlockSize@CBankFile@@AAEKK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSize@CPackedUIntArray@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@UCRuntimeData@CBankFile@@@@QBEABUCRuntimeData@CBankFile@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ
+EQ	EQ	009cc240	b	pickany	37	37	n	n	?GetEntryDataSize@CBankFile@@QBEKK@Z
+EQ	EQ	009cc270	b	pickany	36	36	n	n	?GetEntryDataOffset@CBankFile@@QBEKK@Z

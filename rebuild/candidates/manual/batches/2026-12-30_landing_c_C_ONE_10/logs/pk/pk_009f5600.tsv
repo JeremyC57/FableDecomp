@@ -1,0 +1,5 @@
+# leaf ?AddEventToStore@CInputManager@@IAE_NABVCInputEvent@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VCInputEvent@@V1@@std@@YAXPAVCInputEvent@@ABV1@@Z
+EQ	EQ	009f6d50	b,c	pickany	59	59	n	n	?push_back@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAEXABVCInputEvent@@@Z

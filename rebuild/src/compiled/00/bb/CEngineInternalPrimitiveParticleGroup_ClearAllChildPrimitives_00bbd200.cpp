@@ -13,11 +13,6 @@
 //   sentinel), its resize out of line with a zero long temporary in the same frame word.
 extern "C" void __cdecl free(void* block);             // 0x00BFEA14
 
-struct CHandleList {                                   // list<CEnginePrimitiveHandle> (4 bytes)
-    void* _M_node;
-    void clear();                                      // 0x00834F90
-    void resize(unsigned long count);                  // 0x00BBDCB0
-};
 
 namespace std {
 template <class _Tp> class allocator { };
@@ -57,27 +52,19 @@ public:
     }
 };
 }
-
-struct SLongListNode {
-    SLongListNode* _M_next;
-    SLongListNode* _M_prev;
-    long           _M_data;
-};
-struct CLongList {                                     // STLport list<long> (4 bytes: the sentinel node)
-    SLongListNode* _M_node;
-    void clear()
-    {
-        SLongListNode* cur = _M_node->_M_next;
-        while (cur != _M_node) {
-            SLongListNode* tmp = cur;
-            cur = cur->_M_next;
-            free(tmp);
-        }
-        _M_node->_M_next = _M_node;
-        _M_node->_M_prev = _M_node;
+#include "stlport/fable_list_resize_decl.h"
+class CEnginePrimitiveHandle;
+inline void Clear(std::list<long>& ids)
+{
+    std::_List_node<long>* cur = ids._M_node->_M_next;
+    while (cur != ids._M_node) {
+        std::_List_node<long>* tmp = cur;
+        cur = cur->_M_next;
+        free(tmp);
     }
-    void resize(unsigned long newSize, const long& x = long());   // 0x00BBDA70
-};
+    ids._M_node->_M_next = ids._M_node;
+    ids._M_node->_M_prev = ids._M_node;
+}
 
 struct CEngineInternalPrimitiveParticleGroup {
     class CPrimitiveIterator {                         // Ego_r.pdb, 8 bytes: in-use flag and the list node
@@ -87,9 +74,9 @@ struct CEngineInternalPrimitiveParticleGroup {
         CPrimitiveIterator() : Valid(false) { }
     };
     unsigned char _pad00[0x44];
-    CHandleList     Primitives;                        // +0x48
+    std::list<CEnginePrimitiveHandle> Primitives;                        // +0x48
     std::vector<CPrimitiveIterator> PrimitiveIDToIterator;   // +0x4c
-    CLongList       FreePrimitiveIDs;                  // +0x58
+    std::list<long> FreePrimitiveIDs;                  // +0x58
     virtual void ClearAllChildPrimitives();
 };
 
@@ -99,6 +86,6 @@ void CEngineInternalPrimitiveParticleGroup::ClearAllChildPrimitives()
     Primitives.resize(0);
     PrimitiveIDToIterator.clear();
     PrimitiveIDToIterator.resize(0);
-    FreePrimitiveIDs.clear();
-    FreePrimitiveIDs.resize(0);
+    Clear(FreePrimitiveIDs);
+    FreePrimitiveIDs.resize(0, long());
 }

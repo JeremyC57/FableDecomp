@@ -1,5 +1,5 @@
 // CSystemManager::Initialise(const CSystemManagerInit& init) -- bring the system layer up: copy the init settings, then (once) create the fibre, COM and critical section, the window, scratch buffer, display, input, drive, sound, font, graphic-bank and mesh-bank managers; always create the profile manager, maths tables, system colours and application name
-// Leaf: ?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z
+// Leaf: ?Initialise@CSystemManager@@QAE?AW4ESystemCode@@PBVCSystemManagerInit@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009A6610, 998 bytes, `ret 4`. Real C++ reconstruction of a row previously held only as an oracle.
 // Callees: CWideString::operator= 0x0099B7D0 / dtor 0x0099B510, CInitBaseClass::Initialise 0x0099A350 (manifest label CXMVPlaybackInfo ctor
 //   is propagated), ConvertThreadToFiber [0x0143FD68], CoInitialize [0x01440644], InitializeCriticalSection [0x0143FEE4], GetCurrentProcess
@@ -16,16 +16,11 @@
 //   IsErrorFailureFunc +0x9c, Identifier +0xa0, ScratchBufferSize +0xb4, TempPath +0xbc, +0xc0/+0xc4 the two retail-only callbacks.
 //   The manager class sizes are the operator new sizes; manager names past the PDB are descriptive.
 // Shape: the base Initialise() == true guard wraps the once-only setup; the profile manager onward always runs.
-class CWideString { public:
-    void* PStringData;
-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
-    ~CWideString();                                      // 0x0099B510
-};
-struct CStringDataC { long RefCount; long Length; };
-class CCharString { public:
-    CStringDataC* PStringData;
-    bool IsEmpty() const { return !PStringData || PStringData->Length == 0; }
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CSOUNDMANAGERLH_CLASS
+#include "fable_string.h"
+#include "engine/CSoundManagerLH.h"
 class CInputManagerInit { public: unsigned char _body[4]; };
 class CDisplayManagerInit { public:                       // retail 0x3c bytes
     long Width;                                    // +0x00
@@ -38,7 +33,8 @@ class CDisplayManagerInit { public:                       // retail 0x3c bytes
     CWideString ShaderResourcePath;                // +0x38
     CDisplayManagerInit(const CDisplayManagerInit& other);   // 0x009A6A00
 };
-typedef bool (__cdecl* TErrorFunc)(long code);
+enum ESystemCode { SYS_OK = 1, SYS_ERROR_INIT_WINDOW = 4 };
+typedef bool (__fastcall* TErrorFunc)(ESystemCode code);
 class CSystemManagerInit { public:                        // retail layout
     void* InstanceHandle;                          // +0x00
     char* CommandLine;                             // +0x04
@@ -93,7 +89,7 @@ class CDisplayManager { public:                       // 0x2c8 bytes
 //   passes up-cast), 0x009A73D0 (CDriveManager), 0x009A7340 (CFontManager), 0x009A71F0 (CGraphicBankManager), 0x009A7260 (CMeshBankManager),
 //   each storing its DeleteData (FAM10), declared only (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL); were the stand-in wrappers
 //   CPDisplay / CPInput / CPDrive / CPFont / CPGraphic / CPMesh and the global g_DriveManager. The sound and profile pointers keep
-//   their stand-in wrappers (CPSound 0x009A72D0, CPProfile 0x009A7510: T not proven, not in the FAM10 list).
+//   their stand-in wrappers (CPProfile 0x009A7510: T not proven, not in the FAM10 list).
 // NFB7 (2026-12-08): the profile pointer is the shared CCountedPointer<CProfileManager> too (Ego_r.pdb CSystemManager::ProfileManager): 0x009A7510
 //   stores DeleteData 0x009A73B0, whose callee 0x009F9020 is ??1CProfileManager@@QAE@XZ (Ego_r 0x00B4C2B0 + FableWin 0x030C0370; it destroys
 //   ProfileTree / both maps / ProfileList at the STLport offsets of Ego_r's member order), so 0x009A7510 is Ego_r 0x00AF4C90 + FableWin 0x02F8DEE0
@@ -116,12 +112,11 @@ class CDisplayManager { public:                       // 0x2c8 bytes
 #include "engine/CInputManager.h"
 class CDebugManager;
 class CInputManagerDX : public CInputManager { public: unsigned char _own[0x84 - 0x80]; CInputManagerDX(const CInputManagerInit& init, bool exclusive); };   // 0x00A60050
-struct CSoundManager { unsigned char _body[0x80]; CSoundManager(const void* init, bool exclusive); };                  // 0x00A3EF00
+
 class CFontManager { public: unsigned char _body[0x3c]; CFontManager(const CCharString& bank, const CCharString& streamingBank); };   // 0x009E2E30
 class CGraphicBankManager { public: unsigned char _body[8]; CGraphicBankManager(); };   // 0x009F8690
 class CMeshBankManager { public: void* Base0; CDeviceResetCallback ResetCallback; long Pad8; CMeshBankManager(); };   // 0x00A0A110
 class CProfileManager { public: unsigned char _body[0x78]; CProfileManager(); };   // 0x009F9160
-struct CPSound : CCountedPointer<CSoundManager> { void Reset(CSoundManager* p); };           // 0x009A72D0
 class CInitBaseClass { public:
     virtual void v00();
     bool Valid;                                    // +0x04
@@ -137,8 +132,6 @@ extern "C" __declspec(dllimport) long __stdcall CoInitialize(void* reserved);   
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(_RTL_CRITICAL_SECTION* cs); // [0x0143FEE4]
 extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess();                                // [0x0143FD6C]
 extern CScratchBuffer GScratchBuffer;             // 0x013CB498
-extern unsigned char g_SystemInitialiseCount;      // 0x013CA608
-bool __cdecl DefaultErrorFunc(long code);          // 0x009A5260
 void __fastcall GFInitMaths();                     // 0x00A0DB60 (NF334: Ego_r + FableWin ?GFInitMaths@@YIXXZ)
 namespace NVectorMath { void __cdecl GFInitVectorMath(); }   // 0x00A5B850 (NF334: Ego_r + FableWin)
 
@@ -156,7 +149,7 @@ class CSystemManager : public CInitBaseClass { public:
     void* DebugManager;                                 // +0x68
     CCountedPointer<CGraphicBankManager> PGraphicBankManager;   // +0x6c
     CCountedPointer<CMeshBankManager> PMeshBankManager; // +0x74
-    CPSound PSoundManager;                              // +0x7c
+    CCountedPointer<CASoundManager> PSoundManager;                              // +0x7c
     CCountedPointer<CFontManager> PFontManager;         // +0x84
     bool WindowInitialised;                             // +0x8c
     bool DDrawInitialised;                              // +0x8d
@@ -206,10 +199,13 @@ class CSystemManager : public CInitBaseClass { public:
     void InitApplicationName();
     public:
                          // 0x009A5340
-    long Initialise(const CSystemManagerInit& init);
+    ESystemCode Initialise(const CSystemManagerInit* init);
+private:
+    static bool __fastcall DefaultErrorFunc(ESystemCode code);          // 0x009A5260
+    static unsigned char NoInstances;                                   // 0x013CA608
 };
 
-long CSystemManager::Initialise(const CSystemManagerInit& init)
+ESystemCode CSystemManager::Initialise(const CSystemManagerInit* init)
 {
     WindowInitialised = false;
     DDrawInitialised = false;
@@ -217,68 +213,68 @@ long CSystemManager::Initialise(const CSystemManagerInit& init)
     RestoreExclusive = false;
     Restore = false;
     EverBeenActive = false;
-    WaitWhileInactive = init.WaitWhileInactive;
+    WaitWhileInactive = init->WaitWhileInactive;
     MouseZMove = 0;
     ForceMusicPlay = false;
     ForceMusicPlayOffset = 0.0f;
-    AttachedToExternalWindow = init.AttachToExternalWindow;
-    PreventExclusiveModeChanges = init.PreventExclusiveModeChanges;
-    ExclusiveMode = init.ExclusiveMode;
-    TempPath = init.TempPath;
-    IMEMessageFunc = init.IMEMessageFunc;
-    MessageFilter = init.MessageFilter;
+    AttachedToExternalWindow = init->AttachToExternalWindow;
+    PreventExclusiveModeChanges = init->PreventExclusiveModeChanges;
+    ExclusiveMode = init->ExclusiveMode;
+    TempPath = init->TempPath;
+    IMEMessageFunc = init->IMEMessageFunc;
+    MessageFilter = init->MessageFilter;
     if (CInitBaseClass::Initialise() == true) {
         MainFibre = ConvertThreadToFiber(this);
         CoInitialize(0);
         InitializeCriticalSection(&CriticalSection);
-        PreferPrimaryDevice = init.PreferPrimaryDisplayDevice;
-        WinInstanceHandle = init.InstanceHandle;
-        WinCommandLine = init.CommandLine;
-        WinShow = init.WindowsShow;
-        WinAppName = init.AppName;
-        InitGUIDFromName(init.Identifier);
-        if (init.IsErrorFailureFunc == 0)
+        PreferPrimaryDevice = init->PreferPrimaryDisplayDevice;
+        WinInstanceHandle = init->InstanceHandle;
+        WinCommandLine = init->CommandLine;
+        WinShow = init->WindowsShow;
+        WinAppName = init->AppName;
+        InitGUIDFromName(init->Identifier);
+        if (init->IsErrorFailureFunc == 0)
             ErrorFunc = DefaultErrorFunc;
         else
-            ErrorFunc = init.IsErrorFailureFunc;
+            ErrorFunc = init->IsErrorFailureFunc;
         ApplicationActive = false;
-        InitFlags = init.Flags;
-        AppReinitFunc = init.AppReinitFunc;
-        AppReinitContext = init.AppReinitContext;
-        UsingAccurateTimer = init.UseAccurateTimer;
-        if (init.Flags & 4) {
+        InitFlags = init->Flags;
+        AppReinitFunc = init->AppReinitFunc;
+        AppReinitContext = init->AppReinitContext;
+        UsingAccurateTimer = init->UseAccurateTimer;
+        if (init->Flags & 4) {
             if (!AttachedToExternalWindow) {
-                if (!InitWindow(init.DisplayManagerInit.Width, init.DisplayManagerInit.Height)) {
+                if (!InitWindow(init->DisplayManagerInit.Width, init->DisplayManagerInit.Height)) {
                     Uninitialise();
-                    return 4;
+                    return SYS_ERROR_INIT_WINDOW;
                 }
             } else {
-                ApplicationWinHandle = init.ApplicationWindowHandle;
+                ApplicationWinHandle = init->ApplicationWindowHandle;
             }
             WindowInitialised = true;
         }
         GetCurrentProcess();
-        if (init.ScratchBufferSize > 0)
-            GScratchBuffer.Initialise(init.ScratchBufferSize);
-        if (init.Flags & 4) {
-            CDisplayManagerInit displayInit(init.DisplayManagerInit);
+        if (init->ScratchBufferSize > 0)
+            GScratchBuffer.Initialise(init->ScratchBufferSize);
+        if (init->Flags & 4) {
+            CDisplayManagerInit displayInit(init->DisplayManagerInit);
             displayInit.WindowHandle = ApplicationWinHandle;
-            displayInit.SkipConfigDetection = init.SkipConfigDetection;
+            displayInit.SkipConfigDetection = init->SkipConfigDetection;
             PDisplayManager.Reset(new CDisplayManager(*this));
             PDisplayManager.Data->Init(displayInit, ExclusiveMode);
         }
-        if (init.Flags & 1)
-            PInputManager.Reset(new CInputManagerDX(init.InputManagerInit, ExclusiveMode));
+        if (init->Flags & 1)
+            PInputManager.Reset(new CInputManagerDX(init->InputManagerInit, ExclusiveMode));
         CTBaseSingletonNoDefaultAlloc<CDriveManager>::Set(new CDriveManager);
         long result = CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get().Initialise(this);
         if (result != 1) {
             Uninitialise();
-            return result;
+            return (ESystemCode)result;
         }
-        if (init.Flags & 0x10)
-            PSoundManager.Reset(new CSoundManager(init.SoundManagerInit, ExclusiveMode));
-        if (!init.FontBankHandle.IsEmpty() || !init.StreamingFontBankHandle.IsEmpty())
-            PFontManager.Reset(new CFontManager(init.FontBankHandle, init.StreamingFontBankHandle));
+        if (init->Flags & 0x10)
+            PSoundManager.Reset(reinterpret_cast<CASoundManager*>(new CSoundManagerLH(reinterpret_cast<const CSoundManagerInit&>(init->SoundManagerInit), ExclusiveMode)));
+        if (!init->FontBankHandle.IsEmpty() || !init->StreamingFontBankHandle.IsEmpty())
+            PFontManager.Reset(new CFontManager(init->FontBankHandle, init->StreamingFontBankHandle));
         PGraphicBankManager.Reset(new CGraphicBankManager);
         PMeshBankManager.Reset(new CMeshBankManager);
         if (PDisplayManager.Data)
@@ -288,11 +284,11 @@ long CSystemManager::Initialise(const CSystemManagerInit& init)
     GFInitMaths();
     NVectorMath::GFInitVectorMath();
     InitSystemColours();
-    ++g_SystemInitialiseCount;
+    ++NoInstances;
     InitApplicationName();
     if (!ApplicationActive && EverBeenActive == true)
         Restore = true;
     ApplicationActive = true;
     EverBeenActive = true;
-    return 1;
+    return SYS_OK;
 }

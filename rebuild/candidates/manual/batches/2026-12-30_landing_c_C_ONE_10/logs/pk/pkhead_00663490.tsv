@@ -1,0 +1,4 @@
+# leaf ?SetBodyReorienterActive@CThingCreatureBase@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?get@?$scoped_ptr@VCThingBodyReorienter@@@@QBEPAVCThingBodyReorienter@@XZ
+EQ	EQ	00668850	b,c	pickany	30	30	n	n	??_GCThingBodyReorienter@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?reset@?$scoped_ptr@VCThingBodyReorienter@@@@QAEXPAVCThingBodyReorienter@@@Z

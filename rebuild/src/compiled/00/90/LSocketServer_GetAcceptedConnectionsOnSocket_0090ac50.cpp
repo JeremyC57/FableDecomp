@@ -1,5 +1,5 @@
 // LSocketServer::GetAcceptedConnectionsOnSocket() -- pops the first accepted connection (null when none): removed from ListOfAcceptedConnections, appended to ListOfConnectedSockets, returned
-// Leaf: ?GetAcceptedConnectionsOnSocket@LSocketServer@@
+// Leaf: ?GetAcceptedConnectionsOnSocket@LSocketServer@LHNetworkLib@@QAEPAVLSocket@2@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0090AC50, 73 bytes, __fastcall, returns LSocket*.
 // Identity: Ego_r.pdb ?GetAcceptedConnectionsOnSocket@LSocketServer@LHNetworkLib@@QAEPAVLSocket@2@XZ (PDB order puts it right
 //   before the ctor, retail 0x0090AEC0 here); no call or absolute reference to it in retail (an unreferenced out-of-line copy). Global namespace,
@@ -58,6 +58,8 @@ struct LAddress {                               // Ego_r.pdb names; retail 0x1C 
     }
 };
 
+namespace std {
+template <class _Tp> class allocator;
 struct _List_node_base {
     _List_node_base* _M_next;
     _List_node_base* _M_prev;
@@ -80,7 +82,7 @@ template <class _Tp> struct SListAllocProxy {   // STLport _STLP_alloc_proxy<_Li
     SListAllocProxy(_List_node_base* p) : _M_data(p) { }
 };
 
-template <class _Tp> class list {               // STLport list: one sentinel pointer in retail
+template <class _Tp, class _Alloc = allocator<_Tp> > class list {               // STLport list: one sentinel pointer in retail
 public:
     typedef _List_node<_Tp>     _Node;
     typedef _List_iterator<_Tp> iterator;
@@ -117,6 +119,9 @@ public:
     void remove(const _Tp& __value);            // 0x0090B8E0 (list<LSocket*>)
 };
 
+}
+using std::list;
+namespace LHNetworkLib {
 class LSocket;
 struct DatagrammPacket;
 
@@ -143,4 +148,5 @@ LSocket* LSocketServer::GetAcceptedConnectionsOnSocket()
     ListOfAcceptedConnections.remove(*it);
     ListOfConnectedSockets.push_back(socket);
     return socket;
+}
 }

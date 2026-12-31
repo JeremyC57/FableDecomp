@@ -1,0 +1,4 @@
+# leaf ?AllocateDepthBufferSurface@CGPUScratchBufferTextureManager@@QAEJJABVC2DExtentsI@@ABVCPixelFormat@@W4ESurfaceMultisampleType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CSurface@@QAE@XZ
+EQ	EQ	0041c9c0	c	pickany	36	36	n	y	??_GCSurface@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@UCResourceEntry@CGPUScratchBufferTextureManager@@@@QAEAAUCResourceEntry@CGPUScratchBufferTextureManager@@I@Z

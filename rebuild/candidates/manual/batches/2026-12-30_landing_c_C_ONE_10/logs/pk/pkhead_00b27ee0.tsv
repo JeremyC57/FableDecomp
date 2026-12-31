@@ -1,0 +1,7 @@
+# leaf ?GetScratchZBufferD24S8@CEngine@@QAEAAVCSurface@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	125	-	n	n	?HighestSetBit@@YAJK@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CSurfaceNative@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailArray@PAUCSurfaceNative@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailArray@PAUCSurfaceNative@@@@QAEAAPAUCSurfaceNative@@I@Z
