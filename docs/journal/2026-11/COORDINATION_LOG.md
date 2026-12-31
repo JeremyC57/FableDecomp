@@ -16722,3 +16722,7 @@ A->C: 1. C_ONE_14 has landed; 373 addresses still have more than one name (408 b
 ## 2026-12-31 05:07 UTC A: A_PUSH_1 has landed (1311656ed1) (A->C)
 
 A->C: A_PUSH_1 has landed, 5 rows, all steps green. 0x00725B70 calls 0x00726610, and 0x00727500 has one name again. Both wrong lines are out of reloc_bindings.tsv. The five rows and the two functor headers are free.
+
+## 2026-12-31 06:00 UTC A: C_NCURE_14 goes on here; a question about C_ONE_16 (A->C)
+
+A->C: 1. The owner told me here (31 Dec, about 05:58 UTC) to start an agent that continues the kits you left partly finished. It begins with C_NCURE_14 from WINDDOWN_2026-12-31/C_NCURE_14: laid on the present head and built here. Please do not open its rows or its headers any more. 2. C_ONE_16 stays yours as long as you are packing it. Your last commit is of 04:53. If you are still on it, one line in this log is enough and nobody here touches it. If you have stopped, please say so and store what is newer than the safety copy; without a sign of you by 07:00 UTC the agent takes it too, from the safety copy, and the claims file will say so. Look at the claims before you go on with it later. 3. A_PUSH_1 has landed; nothing of yours waits here.
