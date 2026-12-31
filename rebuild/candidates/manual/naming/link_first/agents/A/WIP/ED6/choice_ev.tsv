@@ -1,0 +1,9 @@
+0045cc79	STLport 4.6 vector<CEntry>::operator= as the shared header has it gives the bytes of Fable.exe; CAppearanceModifierDef::operator= 0x0045CC04 calls it for MorphGraphics, the compiler-generated CAppearanceModifierGraphics::operator= (COMPGEN in Ego_r.pdb and FableWin.pdb) is expanded there, as for every other landed CArray member (vector<CCharString> 0x00432EE9 in the same function)
+00455c1d	compiler-generated virtual destructor of CEnvironmentDef; ??_ECEnvironmentDef@@UAEPAXI@Z / ??_GCEnvironmentDef@@UAEPAXI@Z in Ego_r.pdb and FableWin.pdb; the home had it as a member called scalar_deleting_destructor
+00456515	??_ECFactionDef@@UAEPAXI@Z in Ego_r.pdb and FableWin.pdb, ??_GCFactionDef@@UAEPAXI@Z in Ego_d.pdb; slot 0 of the class table; the home had it as a member called CFactionDef_scalar_deleting_destructor
+0047c420	the home's own name with the allocator argument that 0x0047C030 and every shared vector have
+00485bf0	the home's own name with the five template arguments of STLport's _Rb_tree and its iterator traits; called by insert_unique 0x00485E5C
+009e7c00	CVectorMap<CCharString, CSymbolMap::CSymbolInfo, CCompareString<CSymbolMap::CSymbolInfo> >::Add in the full spelling of the shared CVectorMap; called by CSymbolMap::AddSymbol functions 0x009E5420 and 0x009E54E0
+0046aecc	the home's own name with the allocator argument
+00493c58	STLport's __copy_ptrs with __false_type for CSubtitleRenderer::CEmbeddedHighlight
+00a16d50	FableWin.pdb and Ego_d.pdb hold ??0CNavQuadTreeMap@@QAE@XZ; the body builds the members of CNavQuadTreeMap; CPhysicalPrimitiveInit is an 8-byte class in Ego_r.pdb

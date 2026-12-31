@@ -1,0 +1,67 @@
+# C_ONE_06A: @@ADDR@@ addresses of the persistence, HUD, key redefiner and symbol map code keep one name each
+
+First part of C_ONE_06. 86 rows, of which 0x0045CC04 0x00557960 0x00558B10 0x00558B20 keep HEAD's text (they include, or are included by, a file of the kit); @@PROVEN@@ rows proven by the builder with the owners it adds. 3 shared headers. No own function changes a byte or a call target. No new row, no new flag for the compiler. No asm, no volatile.
+
+**On top: open work and what needs reading**
+
+- **OPEN WORK, 80 rows keep HEAD's test** (MODEL_TESTS.tsv). These tests still pass, but they hold their own copy of the function, so they are not evidence for the row. In 58 rows only symbol names change and the object is otherwise HEAD's byte for byte; in 22 rows local classes are replaced and the own function is equal.
+- **New tests on the row's own object, 6:** 0x00408820 0x0045228F 0x0045CC04 0x0046C2D2 0x006B94E0 0x006B9530. 17 wrong variants of the row texts, each compiled and linked to its test: all 17 fail.
+- **0x0045CC79 is the vector's assignment, not one of the two public names that would fit.** `??4CAppearanceModifierGraphics@@` and `??4?$CArray@UCEntry@..` are in the PDBs too. Both are implicit; VC7.1 expands them, and the call that stays is `std::vector<CAppearanceModifierGraphics::CEntry>::operator=`. Agreed by the coordinator.
+- **One home goes from strong to pick-any on the MAY list:** 0x00456531 `~CFactionDef`, compiler-generated (COMPGEN in Ego_r.pdb and FableWin.pdb). Its entry alignment goes from 16 to 1; 0x00456531 is not a multiple of 16.
+- **Homes that go to pick-any because they are template instances or deleting destructors now:** 0x0043F510 0x0043F560 0x00455C1D 0x00456515 0x0045CDE2 0x00463F3C 0x0046C2A4 0x0046CA94 0x00485A46 0x0049369B 0x004977D0 0x0066ECE6.
+- **OPEN WORK, a double definition that HEAD has too:** `CPersistContext::Transfer<CDefString>` is a strong definition in 0x0045228F and in 0x00675E20 (`CCreatureDef::Transfer`, not in the kit). Making only 0x0045228F pick-any does not end it; both rows have to change together.
+- **A double definition of HEAD that ends here:** 0x0066E985 needs the body of `GetAllRegisteredScreens` 0x0066E941 in its own unit (without it 104 bytes for 100). At HEAD both objects define it. Now 0x0066E941 is a thin row (Option S) over the unit of 0x0066E985; the two functions are neighbours in Fable.exe.
+- **Copies without a home: @@NOHOME@@** (logs/COPY_NOHOME.tsv). Same bytes found in Fable.exe: @@FOUND@@ (no proof of the name); not found: @@NOTFOUND@@; too short to search: @@SHORT@@. None is called by the row's own function where the row keeps HEAD's test.
+  - **@@OTHERB@@ of them stand with other bytes in at least one HEAD object:** `allocator<CCharString>::deallocate` in 0x004564EB 0x00456515 0x00456531 0x005F05E5; `_Construct` and `__uninitialized_copy` of `CEntry` in 0x0045CC79; `C2DVector(float, float)` in 0x00557960 0x00557EB0; `_STLP_alloc_proxy<CCharString*>` in 0x005F05E5; `max<unsigned>` in 0x0066E941 0x0066E985. No address in the tables has these names, so there is no home to compare with; which form retail had is not known.
+- **Names:** 26 lines in DESCRIPTIVE.tsv (25 new, 1 replaced: 0x009E7C00). All are instances of the STLport or CVectorMap / CPersistContext templates, no invented name.
+- **EXPECTED_MOVES.tsv is not the builder's file as it came out.** The builder's predictor does not read descriptive_names.tsv or the kit's DESCRIPTIVE.tsv, so it writes agree_std for addresses that the tracker counts as agree_descriptive. That value is changed for @@NDESC@@ addresses by script (every one has such a line); the pre-check then measured the same moves.
+
+## Data names
+
+`g_pSelectedKeyRedefiner` 0x013B8AC8 is `CKeyRedefiner::PActiveRedefiner` now, `g_KeyRedefinerFlag` 0x013B864F is `GDisableCapsLock`; both are names of Ego_d.pdb. Their lines in reloc_bindings.tsv change in this kit (TABLE_CHANGES.tsv). data_vas.tsv (0x013B864F and 0x013B8AC8) is written from the bindings by build_data_vas.py at the landing and is not in the kit. A comment in 0x00402510 (GFMain, not in the kit) still names `?g_KeyRedefinerFlag@@3EA`.
+
+## Hand-written text
+
+- 0x004977D0 calls the global `::__insertion_sort` and `::__introsort_loop`, as at HEAD.
+- Members declared without a body, so that the call stays a call: `push_back` in 0x005EEFB7 and 0x009E7C00, `~vector` in 0x005F05E5, `_M_clear` in 0x0045CC79.
+- Casts: 0x009E93C0 0x00AA48D0 0x00F3AFC0 call `resize` through a cast to `vector<unsigned char>`; 0x00446B40 0x00446B90 0x00644424 have casts too.
+- 0x00440EE0 0x00442310 0x0043FDC0 0x0043FE80 keep own names that are stand-ins at HEAD.
+
+## Controls
+
+- **New in a row, all switches that shared headers already have:**
+  Each was taken out once and the row compiled again:
+  - 0x0045CC79 STLP_COPY_SIZE_FORCEINLINE: the function 290 bytes, 219 without. STLP_VECTOR_ALLOCATE_COPY_DECL: no function changes, `_M_allocate_and_copy` and `allocate` are not emitted.
+  - 0x0045CC79 and 0x0045CD9B STLP_UNINIT_COPY_FORCEINLINE: without it the row does not compile, because the switch also brings in the macro FABLE_FORCEINLINE; its effect on the code was not measured apart.
+  - 0x0047C030 FABLE_STLP_OUTOFLINE_UNINIT_COPY and _FILL_N: 270 bytes, 276 and 271 without. STLP_DESTROY_AUX_FASTCALL: `__destroy_aux` 0x0047C800 gets its calling convention.
+  - 0x0066E985 STLP_COPY_TRIVIAL_OUTOFLINE and STLP_FILL_N_FASTCALL: the own function does not change; the copies of `erase` (30 bytes, 34 without) and `_M_insert_overflow` (137 bytes, 143 and 139 without) do. 0x0066ECE6 STLP_COPY_TRIVIAL_OUTOFLINE: 30 bytes, 34 without.
+  - 0x00BEC8D0 CCHARSTRING_FORCEINLINE_LESS: the copy of `less<CCharString>::operator()` 0x0042AAB3 41 bytes, 16 without. STLP_VECTOR_RESIZE_VALUE_DECL_ONLY: fewer copies, no function changes.
+  - 0x004564EB STLP_VECTOR_DTOR_OUTOFLINE, 0x00440EE0 and 0x00442310 STLP_LIST_CLEAR_OUTOFLINE: no function changes; the destructor and `clear` are not emitted, so they add no copy.
+  - Declarations that the row needs to compile: CSTATBAR_CHANGETEXT_CTOR_DECL in 0x00440EE0 0x00442310, CPLAYERGUI_DRAW2DTEXT_DECL and CPLAYERMANAGER_GETSPIRITSCORETEXT_DECL in 0x00644424.
+  - **Two change nothing in the object** and can go later: STLP_VECTOR_ALLOCATE_COPY_DECL in 0x0045CDE2, STLP_VECTOR_COPY_DECL_ONLY in 0x0047C030.
+- **`#pragma optimize("s", on)`** is new in 0x004558BF and 0x004564EB; it comes from their thin rows 0x00455C1D 0x00456515 0x00456531, which lose it.
+- **Gone:** `auto_inline`, `noinline` and `optimize("y", off)` in 0x0066E985; `auto_inline` and `noinline` in 0x00BEC8D0; `noinline` in 0x0047C030; the local FORCEINLINE helpers of 0x0045CC79 and 0x0045CD9B; `optimize("s", on)` in 0x0066E941 (thin row now).
+
+## Shared headers
+
+| header | change | includers |
+|---|---|---|
+| engine/CVectorMap.h | 4 lines more behind the new switch FABLE_RETAIL_CVECTORMAP_ADD, off by default | set by 0x009E7C00 |
+| engine/NUISystem_CKeyRedefiner.h | the global `g_pSelectedKeyRedefiner` becomes the private static member `CKeyRedefiner::PActiveRedefiner` (Ego_d.pdb; in the type records of all three PDBs); one declaration, no switch | the rows of CKeyRedefiner |
+| engine/CAppearanceModifierGraphics.h | the declaration of `operator=` behind FABLE_RETAIL_APPEARANCE_MODIFIER_ASSIGN goes out (0x0045CC79 is the vector's); the switch stays, engine/CAppearanceModifierDef.h uses it | 0x0045CC04 is the only row that sets it |
+
+Header proof over every includer, indirect ones too: @@HDR@@
+
+## Checks
+
+@@CHECKS@@
+
+## Not checked
+
+- The full gate was not run (no DATUM_WITNESSES.tsv in the kit).
+- No test on the own object of the 80 rows above. The game was not run.
+
+## Landing
+
+- Queue subject: `land: persistence, HUD, key redefiner and symbol map functions keep one name each`
+- Body: `Functions and two globals that had several names, or a stand-in, take the name of the PDBs or of the template that they are, and every caller uses it. Rows take more of their classes from the shared headers. No own function changes a byte.`

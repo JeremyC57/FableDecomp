@@ -1,0 +1,3 @@
+V=[('00d408b0','pushable set to true','SetIsPushableByHero(Me, false)','SetIsPushableByHero(Me, true)'),('00d408b0','other priority','(EScriptAIPriority)4)) {','(EScriptAIPriority)3)) {'),
+('00d408b0','resource released only when not valid','if (resource.IsValid())','if (!resource.IsValid())'),('00d408b0','no end check after the start','    if (IsActiveThreadTerminating()) return;\n    Game->SetIs','    Game->SetIs'),
+('00d408b0','no predicate','    { NScript::CIsThingConscious conscious(Me); SetPredicate(conscious); }\n',''),('00d408b0','no frame in the last loop','    do { Game->NewScriptFrame(); } while','    do { } while')]

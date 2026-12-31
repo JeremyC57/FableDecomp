@@ -1,0 +1,4 @@
+OPEN component 3 OPEN 00472e83:- 00472eda:1 00477169:1 | engine/CEnvironmentThemeDef.h
+seeds outside the components (joined as they are) set()
+67 rows; without a text set() headers ['engine/CDisplayEngine.h', 'engine/CEnvironmentThemeDef.h', 'engine/CGame.h', 'engine/CGamePlayerInterface.h', 'engine/CPlayer.h', 'engine/CRegion.h', 'engine/CSubtitleRenderer.h', 'engine/CTCInGameMenu.h', 'engine/CUserProfileManager.h', 'engine/CVillagePeople
+76 addresses

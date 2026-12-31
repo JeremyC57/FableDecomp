@@ -1,0 +1,34 @@
+OPEN component 2 OPEN 00408820:1 00557960:x | 
+seeds outside the components (joined as they are) {'0045cc04', '00558b10', '00558b20'}
+86 rows; without a text {'0045cc04', '00558b10', '00557960', '00558b20'} headers ['engine/CAppearanceModifierGraphics.h', 'engine/CHeroLogBook.h', 'engine/CSymbolMap.h', 'engine/CVectorMap.h', 'engine/NUISystem_CKeyRedefiner.h']
+59 addresses
+HEAD text kept 0045cc04
+HEAD text kept 00557960
+HEAD text kept 00558b10
+HEAD text kept 00558b20
+LEAF lines written 5
+new 86 86 13:04:36
+C_ONE_06A rows 86 hand lines 117 self 33 names only 43 other 0 bad 0
+TABLES ok
+86
+86
+CHK {1: 43, 2: 43}
+owner	old	new	target
+86 {'PASS with object': 25, 'PASS alone': 61}
+new 43 43 13:06:00
+COPYHOME rows 43 hold 43 copies without a home 249 {'too short': 109, 'found': 100, 'not found': 40} with other bytes at HEAD 13
+rc 1
+HOME_CHANGE.tsv: 00456531 goes from strong to pick-any and has no line
+CATALOG_EDITS 18
+ORACLE_EDITS 27
+MANIFEST_RELABEL 25
+LABELS 33
+ 
+ORACLE_EDITS 25
+MANIFEST_RELABEL 23
+CATALOG_EDITS 18
+DESCRIPTIVE 26
+patch files 113
+MODEL ['004558bf', '004564eb', '00557860', '00557880', '005586a0', '0055afd0']
+patch applies
+REDO END

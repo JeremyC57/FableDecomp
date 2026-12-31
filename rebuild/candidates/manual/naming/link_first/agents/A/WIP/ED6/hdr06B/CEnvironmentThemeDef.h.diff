@@ -1,0 +1,14 @@
+--- /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED2/snap/rebuild/include/engine/CEnvironmentThemeDef.h	2026-12-31 10:04:55.000000000 +0000
++++ w/lmB/rebuild/include/engine/CEnvironmentThemeDef.h	2026-12-31 12:34:40.800014984 +0000
+@@ -20,6 +20,11 @@
+     virtual void Transfer(CPersistContext&);                 // slot 18
+     virtual void Copy(const CDefClassBase*);                 // slot 19
+     virtual unsigned long GetSizeofClass();                  // slot 20
++#ifdef FABLE_RETAIL_CENVIRONMENTTHEMEDEF_COPY_DECL
++    // Opt-in (rows 0x00472EDA, 0x00477169 of vector<CEnvironmentThemeDef>): the implicit copy functions, called at their homes. Declarations only: no layout change.
++    CEnvironmentThemeDef(const CEnvironmentThemeDef&);              // 0x0047318D
++    CEnvironmentThemeDef& operator=(const CEnvironmentThemeDef&);   // 0x00473046
++#endif
+     float TimeOfDay;                                         // +0x3C
+     bool  MoonLit;                                           // +0x40
+     float FogStartZ;                                         // +0x44

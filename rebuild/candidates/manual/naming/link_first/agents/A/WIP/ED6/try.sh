@@ -1,0 +1,4 @@
+#!/bin/bash
+# try.sh STAGE ADDR SYMPART SWITCH.. : own size of the row with each switch (comma = several) defined at the top, and the functions whose size changes
+. /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/keep/ED6/e.sh; export ED6W=$S/lanes/ED2/snap W=$S/lanes/ED2/snap; cd $N; st=$1; a=$2; sy=$3; shift 3
+i=0; for s in "$@"; do i=$((i+1)); d=w/try$i; rm -rf $d; cp -r $st $d; f=$(find $d/rebuild/src -name "*_$a.cpp"); for q in ${s//,/ }; do case $q in y+) printf '\n#pragma optimize("y", on)\n' >> $f;; s+) printf '\n#pragma optimize("s", on)\n' >> $f;; *) sed -i "0,/^#include/s//#define FABLE_RETAIL_$q\n#include/" $f;; esac; done; echo $a > $d/rows; rm -rf $d/on; nice -n 10 python3 -B sample.py $d/rows $d $d/on > $d/log 2>&1; echo "$s: $(python3 /tmp/ed6_f.py $sy $d/on/obj/$a.obj 2>/dev/null | awk '{print $3}' | tr '\n' ' ') $(grep -o 'error C.*' $d/log | head -1 | cut -c1-120)"; done

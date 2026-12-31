@@ -1,0 +1,59 @@
+0046ad59	x read after the elements moved	FAIL with object
+0046c022	x read after the elements moved	FAIL with object
+0046ad59	end moved too far	FAIL with object
+0046c022	end moved too far	FAIL with object
+0046ad59	boundary of the two cases moved	FAIL with object
+0046c022	boundary of the two cases moved	FAIL with object
+0045bcf2	size taken from the range	FAIL with object
+0045bcf2	nothing copied	FAIL with object
+0045bcf2	end returned	FAIL with object
+0046aecc	grows by n only	FAIL with object
+00477169	grows by n only	FAIL with object
+0046aecc	one element not counted	FAIL with object
+00477169	one element not counted	FAIL with object
+00472eda	new block at equal size	FAIL with object
+00472eda	equal sizes take the third path	FAIL with object
+00472eda	cleared after the new block is set	FAIL with object
+00472eda	copies to itself	FAIL with object
+0046ad59	overflow told at the end	FAIL with object
+0046c022	overflow told at the end	FAIL with object
+0046aecc	end of storage at the last element	FAIL with object
+00477169	end of storage at the last element	FAIL with object
+0046aecc	old block kept	FAIL with object
+00477169	old block kept	FAIL with object
+0046aecc	tail copied the wrong way round	FAIL with object
+00477169	tail copied the wrong way round	FAIL with object
+0046ad59	room for exactly n not used	FAIL with object
+0046c022	room for exactly n not used	FAIL with object
+00472e83	base part not copied	FAIL with object
+00abcf10	two elements	FAIL with object
+00647357	other field	FAIL with object
+00647403	other field	FAIL with object
+00487cf0	the two pointers in the other order	FAIL with object
+005079c0	starts at region 0	FAIL with object
+00472e83	themes not copied	FAIL with object
+00abcf10	other fill value	FAIL with object
+00647357	all with the id	FAIL with object
+00647403	only the first	FAIL with object
+00487cf0	flag set	FAIL with object
+005079c0	region 0 loaded from text	FAIL with object
+00472e83	two fields swapped	FAIL with object
+00abcf10	index not stored	FAIL with object
+00647357	not cleared	FAIL with object
+00647403	skips one after a hit	FAIL with object
+00487cf0	no new view	FAIL with object
+005079c0	unknown block not skipped	FAIL with object
+00472e83	last field left out	FAIL with object
+00abcf10	stored in the next one	FAIL with object
+00647357	shown when not empty	FAIL with object
+00647403	not cleared	FAIL with object
+00487cf0	camera not reset	FAIL with object
+005079c0	other marker	FAIL with object
+00647357	handles kept	FAIL with object
+00647403	always hidden	FAIL with object
+00487cf0	flag cleared after the camera call	FAIL with object
+005079c0	state before the name	FAIL with object
+005079c0	defaults off	FAIL with object
+005079c0	block loaded from the outer context	FAIL with object
+005079c0	count written as 1	FAIL with object
+005079c0	saves when loading	FAIL with object

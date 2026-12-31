@@ -1,0 +1,9 @@
+import sys; sys.path.insert(0,'.')
+from hd import new,hd; from ed import ed
+S='w/06'
+ed(S,'009e9420',('struct CArrayUChar {                                // CArray<unsigned char> (STLport vector)\n','namespace std {\ntemplate <class T> class allocator { };\ntemplate <class T, class A = allocator<T> > class vector { public:   // STLport vector (12 bytes)\n'),
+('    unsigned char* m_start;\n    unsigned char* m_finish;\n    unsigned char* m_endOfStorage;\n    void resize(unsigned long newSize, const unsigned char& fill = (unsigned char)0);   // 0x00486189\n};\n','    T* _M_start;\n    T* _M_finish;\n    T* _M_end_of_storage;\n    void resize(unsigned int newSize, const T& fill);   // 0x00486189 for unsigned char\n};\n}\n'),
+('    CArrayUChar   DataBuffer; ','    std::vector<unsigned char> DataBuffer; '),('DataBuffer.resize((length + blockSize - 1) / blockSize * blockSize);','DataBuffer.resize((length + blockSize - 1) / blockSize * blockSize, (unsigned char)0);'),('DataBuffer.m_start','DataBuffer._M_start'))
+ed(S,'008942c0',('class CMessageEvent;\nclass CMessageEventManager { public:\n','class CMessageEvent;\nclass CMessageEventFilter_IsOfType { public:\n    long Type;\n    CMessageEventFilter_IsOfType(long type) : Type(type) { }\n};\nclass CMessageEventManager { public:\n    template <class TFilter> const CMessageEvent* FindMostRecentMessage(const TFilter& filter) const;   // 0x004AB8B0\n'),
+('struct CMgr { void* Find(int* pKey);  };\n',''),('CMgr* mgr=*(CMgr**)((char*)self->World+0x60);int key=0x48;void* obj=mgr->Find(&key);','CMessageEventManager* mgr=*(CMessageEventManager**)((char*)self->World+0x60);const CMessageEvent* obj=mgr->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x48));'),
+('((CMessageEventManager*)mgr)->RemoveMessage((CMessageEvent const*)obj);','mgr->RemoveMessage(obj);'))
