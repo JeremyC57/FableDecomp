@@ -1,0 +1,90 @@
+address	module	name	manifest_name_now	manifest_module_now
+00a0a840	std::_List_base<CMeshBankManager::CMeshDataBankInfo, std::allocator<CMeshBankManager::CMeshDataBankInfo>>	~_List_base	~list	std::list<T_00a0a840>
+00a0a880	std::list<CMeshBankManager::CMeshDataBankInfo, std::allocator<CMeshBankManager::CMeshDataBankInfo>>	~list	~list	std::list<T_00a0a880>
+00a16960	CNavQuadTreeMap	CNavQuadTreeMap	SNamedRecord_00a16960	SNamedRecord_00a16960
+00a17480	std::list<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap>>	insert	insert	std::list<CNavQuadTreeMap>
+00a17510	std::_List_base<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap>>	~_List_base	~list	std::list<T_00a17510>
+00a17570	std::list<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap>>	~list	~list	std::list<CNavQuadTreeMap,std::allocator<CNavQuadTreeMap>>
+00a314e0	std	__copy_backward	CopyBackward_PairULongDummyObject_00a314e0	_global
+00a37850	CClassTypeInfo	`scalar deleting dtor'	ScalarDeletingDtor_00a37850	_global
+00a54b50	std::_Rb_tree<CCharString, std::pair<CCharString const, float>, std::_Select1st<std::pair<CCharString const, float>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, float>>>	insert_equal	insert_equal	CTimingEventMap_00a54b50
+00a557e0	std	for_each	copy	std
+00a61d20	std::_List_base<CBusyResourceManager::CPendingQuery, std::allocator<CBusyResourceManager::CPendingQuery>>	~_List_base	StdList_Clear_00a61d20	_global
+00a72690	std::vector<std::pair<CCharString, C3DHelperPoint>, std::allocator<std::pair<CCharString, C3DHelperPoint>>>	push_back	push_back	CSkeletalMorphEntryVector
+00a72700	std::vector<std::pair<CCharString, C3DDummyObject>, std::allocator<std::pair<CCharString, C3DDummyObject>>>	push_back	push_back	std::vector<pair<CCharString,C3DDummyObject>>
+00a72b90	CVectorMap<CCharString, C3DHelperPoint, CCompareString<C3DHelperPoint>>	Insert	Add	CVectorMap_NamedRecord16
+00a74c60	CArray<C2DLineF>	DeallocateMemory	DeallocateMemory	CArray<SElement16>
+00a8e8a0	N3DPrimitive::CBaseBlock	LoadBinary	LoadBinary	CBaseBlock
+00a8ea70	N3DPrimitive::CStaticBlock	LoadBinary	LoadBinary	CStaticBlock
+00a8eb10	N3DPrimitive::CAnimatedBlock	LoadBinary	LoadBinary	CAnimatedBlock
+00a8ef50	N3DPrimitive::CDeviceIndependent	GetUsedBones	MarkGroups	CGroupFlagOwner_00a8ef50
+00a94c70	CCountedPointer<C3DMeshPartitionElement>	~CCountedPointer	Release	CCountedPointer<C3DMeshPartitionElement>
+00a98450	N3DPrimitive::CDeviceIndependent	`scalar deleting dtor'	`scalar_deleting_destructor'	N3DPrimitive::CDeviceIndependent
+00aa7370	C3DMeshFileXUVTangentChunk	`scalar deleting dtor'	`scalar deleting destructor'	C3DMeshFileXUVTangentChunk
+00aa7440	C3DMeshFileXLoader	`scalar deleting dtor'	`scalar_deleting_destructor'	C3DMeshFileXLoader
+00aacbb0	std::list<CCountedPointer<CSoundEmitterLH::CActiveSound>, std::allocator<CCountedPointer<CSoundEmitterLH::CActiveSound>>>	erase	list<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>::erase	_global
+00abeeb0	C3DMeshFilePrimitiveChunk	`scalar deleting dtor'	`scalar_deleting_destructor'	C3DMeshFilePrimitiveChunk
+00ac3960	C3DMeshFilePartitionChunk	`scalar deleting dtor'	`scalar_deleting_destructor'	C3DMeshFilePartitionChunk
+00ac69d0	C3DMeshFileClothChunk	`scalar deleting dtor'	`scalar_deleting_destructor'	C3DMeshFileClothChunk
+00acd900	QuadricOptimiserInternals::COptimisedPrimitive	DetectFoldOver	DetectFoldOver	COptimisedPrimitive
+00ad9720	CVertexGroupBlockList	AddBlock	push_back	CArray<CVertexGroupBlock>
+00adc0d0	std	__copy	Copy_SArrayTreePair18_00adc0d0	_global
+00adc830	std::_List_base<CVertexGroupBlock, std::allocator<CVertexGroupBlock>>	~_List_base	~list	std::list<T_00adc830>
+00adc950	std::list<CVertexGroupBlock, std::allocator<CVertexGroupBlock>>	~list	~list	std::list<T_00adc950>
+00adcb90	std::vector<CVertexGroupBlock, std::allocator<CVertexGroupBlock>>	reserve	reserve	std::vector<CVertexGroupBlock>
+00aea680	std	__final_insertion_sort	FinalInsertionSort_SElement12_00aea680	_global
+00aea880	std	sort	Sort_SElement12_00aea880	_global
+00aeef40	NParticleEngine::CParticleEmitter	AddParticleSystem	AddParticleSystem	CParticleEmitterManager
+00af0a60	std	__uninitialized_copy	_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>	std
+00af0aa0	std	__uninitialized_fill_n	__uninitialized_fill_n<CCountedPointer<CGuiVarTransferBase>*,unsigned int,CCountedPointer<CGuiVarTransferBase> >	std
+00af0fa0	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>, std::allocator<CCountedPointer<NParticleEngine::CParticleSystem>>>	_M_insert_overflow	_M_insert_overflow	std::vector
+00af2c50	CVectorMap<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>>	LowerBound	CVectorMap<unsigned_long::LowerBound	_global
+00af3b70	std	sort	Sort_SElement16_00af3b70	_global
+00af3bf0	CVectorMap<CCharString, NParticleEngine::CRegisteredPSCInfo, CKeyPairCompareLess<CCharString, NParticleEngine::CRegisteredPSCInfo>>	Sort	Sort	CVectorMap<T_16_00af3bf0>
+00af3c10	CVectorMap<CCharString, NParticleEngine::CRegisteredPSCInfo, CKeyPairCompareLess<CCharString, NParticleEngine::CRegisteredPSCInfo>>	Update	CVectorMap_SortIfDirty_00af3c10	_global
+00b05890	CVectorMap<unsigned long, C3DVector, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long>>	LowerBound	CVectorMap<unsigned_long::LowerBound	_global
+00b1ffa0	NParticleEngine::CPSCDecalRenderer	`scalar deleting dtor'	`scalar_deleting_destructor'	NParticleEngine::CPSCDecalRenderer
+00b21450	NParticleEngine::CPSCSplineBase::CSplinePosParamData	GetClosestParameterisedControlPoints	GetClosestParameterisedControlPoints	NParticleEngine::CSplinePosParamData
+00b214c0	NParticleEngine::CPSCSplineBase::CSplinePosParamData	GetClosestParameterisedControlPoints	GetClosestParameterisedControlPoints	NParticleEngine::CSplinePosParamData
+00b31b10	std::vector<CEngineCamera::CDebugScriptElement, std::allocator<CEngineCamera::CDebugScriptElement>>	_M_insert_overflow	_M_insert_overflow	std::vector
+00b31c10	std::vector<CEngineCamera::CDebugScriptElement, std::allocator<CEngineCamera::CDebugScriptElement>>	push_back	push_back	std::vector<CEngineCamera::CDebugScriptElement>
+00b37410	CEnginePrimitiveRendererSharedData	`scalar deleting dtor'	`scalar_deleting_destructor'	CEnginePrimitiveRendererSharedData
+00b44170	std::vector<CEngineMap *, std::allocator<CEngineMap *>>	resize	Resize_CRetailVector_00b44170	_global
+00b83520	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>	find	find	std::_Rb_tree<unsigned_long,_struct_std::pair<unsigned_long_const,_class_CArray<class_C3DVector>>,_struct_std::_Select1st<struct_std::pair<unsigned_long_const,_class_CArray<class_C3DVector>>>,_struct_std::less<unsigned_long>,_class_std::allocator<struct_std::pair<unsigned_long_const,_class_CArray<class_C3DVector>>>>
+00b836e0	std::_List_base<CIVCountedPointer<CEnginePrimitiveSimulationInfo>, std::allocator<CIVCountedPointer<CEnginePrimitiveSimulationInfo>>>	clear	Clear	CRetailList_00b836e0
+00b83820	std::_List_base<CIVCountedPointer<CEnginePrimitiveSimulationInfo>, std::allocator<CIVCountedPointer<CEnginePrimitiveSimulationInfo>>>	~_List_base	~list	std::list<T_00b83820>
+00b83950	std::list<CIVCountedPointer<CEnginePrimitiveSimulationInfo>, std::allocator<CIVCountedPointer<CEnginePrimitiveSimulationInfo>>>	~list	~list	std::list<T_00b83950>
+00b93df0	CEngineScene	ResetStats	UnloadBoneConfigs	CSkeletalMorphResourceManager
+00b97d90	std::_Rb_tree<long, std::pair<long const, CCountedPointer<CEngineSceneMap>>, std::_Select1st<std::pair<long const, CCountedPointer<CEngineSceneMap>>>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>	~_Rb_tree	~CRetailTree_erase00b97580	CRetailTree_erase00b97580
+00b98040	std::map<long, CCountedPointer<CEngineSceneMap>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>	~map	~CRetailTree_erase00b97580	CRetailTree_erase00b97580
+00b98230	std::pair<long const, std::map<long, CCountedPointer<CEngineSceneMap>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>>	`scalar deleting dtor'	`scalar deleting destructor'	CEntryListOwner_00b98230
+00bde680	CLocalDetailCacheMap::CObjectTypeCollection	Load	Load	CObjectTypeCollection
+00bf3290	CEngineDynamic3DResource<CIndexBuffer, 3>	CEngineDynamic3DResource	CEngineDynamic3DResource	CEngineDynamic3DResource
+00bf34b0	CEngineDynamic3DResource<CIndexBuffer, 3>	`scalar deleting dtor'	`scalar_deleting_destructor'	CEngineDynamic3DResource<CIndexBuffer, 3>
+00c10e50	CSoundEventManager	SetListenerSpatialData	SetLightingParameters	CEnginePrimitiveRenderer2D
+00c10f40	CSoundEventManager	SetListenerPos	CPhysicalPrimitiveMesh_OnTriangleUpdate	_global
+00c138f0	std::vector<PKCRequest *, std::allocator<PKCRequest *>>	_Xlen	_Xlen	std::vector
+00c17850	PKCAutoDelete<CBankData>	Release	Release	PKCAutoDelete<CUnprovenPKObject_00c17850>
+00c1b460	PKCStaticQueue<SFileRequest>	OldestIndex	GetNextCirclePoint	CAIStateGroup_HoverHornetQueen
+00c1bec0	CAudioResources	SetCaptureOutputCallback	AddChildPrimitive	CEngineInternalPrimitiveBase
+00c1c280	CAudioResources	SetListenerPosition	Update	CAudioListener
+00c1ebc0	CPtrArray<CSample *>	Add	Add	CPtrArray<CUIComponentBase*>
+00c1ee60	CEventTriggerRef	CEventTriggerRef	CItemAction	CItemAction
+00c1f320	CEventTriggerRef	SetTypeBits	SetTypeBits	CItemAction
+00c1f380	CEventTriggerRef	SetVariant2	SetVariant2	CItemAction
+00c1f3c0	CEventTriggerRef	SetFamily2	SetFamily2	CItemAction
+00c1f400	CEventTriggerRef	SetVariant1	SetVariant1	CItemAction
+00c1f440	CEventTriggerRef	SetFamily1	SetFamily1	CItemAction
+00c20370	_global	operator==	IsActive	CTCScriptedControl
+00c21e90	CSoundEventSet	AddPlayback	operator()	NScript::CIsThingAlive
+00c25a20	PKCTimerManager	PKCTimerManager	CVtable_012b3fa0	CVtable_012b3fa0
+00c29480	std::vector<PKCHandleBasedMemoryPool::CHeader *, std::allocator<PKCHandleBasedMemoryPool::CHeader *>>	_Ucopy	_Ucopy	CVector_ulong_00c29480
+00c338c0	_global	CODA_ListenerSetPosition	SetTargetPosition	CScriptRenderBinding_00c338c0
+00c33920	_global	CODA_ListenerSetOrientation	SetOrientationVectorsFromCopies	_global
+00c33f20	_global	CODA_3DSourceSetDistanceCallback	SetRangeOnAcceptingObject	_global
+00c35b10	_global	CODA_SourceSetPitch	New_c35b10	_global
+00c35f20	_global	CODA_2DSourceSetPan	Enable2DSceneRenderingOnRejectingObject	_global
+00c3b670	CEventRecord	CEventRecord	CShaderResourceList_00c3b670	CShaderResourceList_00c3b670
+00c404f0	CCodaListener	SetOrientation	SetOrientationVectors	COrientedEngineObject
+00c42fe0	CCodaSource	SetPitch	Enable2DSceneRendering	CEngine
+00c445c0	CCoda2DSource	SetPan	SetValue	CRenderSetting_00c445c0

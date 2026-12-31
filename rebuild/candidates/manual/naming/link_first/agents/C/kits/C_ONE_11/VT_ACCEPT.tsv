@@ -1,0 +1,2 @@
+address	verdict
+00c25a20	??_7PKCTimerManager@@6B@ 0x012B3FA0, 1 slot: no landed row binds the address as a class table, no type descriptor (libpk has no RTTI); the slot read and equal (logs/vtnortti_00c25a20.txt); accepted by A, 2026-12-31 00:33 UTC

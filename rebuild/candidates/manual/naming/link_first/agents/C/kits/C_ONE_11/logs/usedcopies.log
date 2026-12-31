@@ -1,0 +1,6 @@
+00a54b50	0042aab3	43	bytes	unused	DIFF at f CALL ??M?$CBasicString@D@@QBE_NABV0@@Z not 0905aada	??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+00ad94f0	004292c0	54	bytes	unused	DIFF at 1	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00ada240	004676bb	58	bytes	unused	DIFF at 0 CALL _memmove not 47d03ce8	?erase@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NPA_N0@Z
+00aed2f0	00aecd70	207	bytes	USED by ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMABVCEngin	DIFF at 0	?GetFadeAlpha@CParticleEmitter@NParticleEngine@@QBEMM@Z
+00c271f0	0057a2d0	20	bytes	unused	DIFF at a	?ceil@@YAMM@Z
+012133c0	0057a2d0	20	bytes	unused	DIFF at a	?ceil@@YAMM@Z
