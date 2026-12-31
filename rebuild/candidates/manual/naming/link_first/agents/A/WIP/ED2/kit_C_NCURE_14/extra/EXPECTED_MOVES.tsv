@@ -1,0 +1,8 @@
+address	from	to
+00401400	split_fixable	agree_pdb
+0099a300	split_fixable	agree_pdb
+00bb1760	rtti_identified	agree_pdb
+00beb550	split_fixable	agree_pdb
+00cdbdc0	split_unknown	agree_descriptive
+00f37570	split_fixable	agree_pdb
+00f388d0	rtti_identified	agree_pdb

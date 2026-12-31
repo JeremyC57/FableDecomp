@@ -1,0 +1,7 @@
+address	from	to	rule
+00401400	NODUPLICATES	ANY	the compiler's own vector destructor iterator (MAY list); landed rows write the same copy
+00bc9b80	NODUPLICATES	ANY	inline in engine_tree_filer.hpp 329-350 by the line table of FableWin.pdb (Engine_Primitive_Manager_Sprite_Trails.obj, function 105); MAY line wanted
+00bc9c30	NODUPLICATES	ANY	inline in engine_primitive_manager_sprite_trails.hpp 80 by the line table of FableWin.pdb (Engine_Primitive_Manager_Sprite_Trails.obj, function 30); MAY line wanted
+00f28ba0	NODUPLICATES	ANY	implicit copy constructor of CHeroSoulsWaveDef, compiler-generated in both PDBs, no source line (MAY list)
+00f34f80	NODUPLICATES	ANY	implicit copy constructor of CArenaRoundDef, compiler-generated in both PDBs, no source line (MAY list)
+00f35780	NODUPLICATES	ANY	implicit copy constructor of CHeroSoulsRoundDef, compiler-generated in both PDBs, no source line (MAY list)
