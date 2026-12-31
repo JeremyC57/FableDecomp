@@ -1,0 +1,80 @@
+OPEN component 14 OPEN 005c574e:x 005c5f11:x 005c69aa:x 005cacb9:x 0121ab5a:2 0121ab77:2 0121abb1:2 0121abce:2 0121abeb:2 01228fe3:x 01228fed:x 01229001:x 0122900b:x 01229015:
+OPEN component 11 OPEN 006c0f00:x 006c0f70:x 006c14d0:x 0121e0c0:2 0121e0e0:2 0121e100:2 0121e120:2 012293a0:x 012293b0:x 012293c0:x 012293d0:x | 
+OPEN component 8 OPEN 007306c0:x 00730c00:x 00730dd0:x 007310c0:x 0121ed00:2 0121ed20:2 012299e0:x 012299f0:x | 
+OPEN component 7 OPEN 005c3444:x 005c4f42:x 005c6b26:x 005c71aa:x 005c90fc:x 0121ab3f:2 01228fd9:x | 
+OPEN component 5 OPEN 00814260:x 0121f4b0:1 0121f4d0:1 01229f10:x 01229f20:x | 
+OPEN component 5 OPEN 008d7f10:x 008dec80:x 0121f780:1 0121f7a0:1 0121f7c0:1 | 
+OPEN component 2 OPEN 0121f530:2 01229f90:x | 
+OPEN component 2 OPEN 0121f550:2 01229fa0:x | 
+OPEN component 2 OPEN 0121f810:2 0122a1e0:x | 
+OPEN component 2 OPEN 0121f830:2 0122a1f0:x | 
+OPEN component 2 OPEN 01224680:2 0122acd0:x | 
+OPEN component 2 OPEN 012246a0:2 0122ace0:x | 
+OPEN component 2 OPEN 012246c0:2 0122acf0:x | 
+seeds outside the components (joined as they are) {'0122a870'}
+47 rows; without a text {'01229f90', '0122acd0', '01229015', '012293b0', '012293a0', '0122a870', '012293c0', '01229f10', '01228fe3', '0122a1f0', '01229fa0', '012293d0', '01228fed', '0122ace0', '0122900b', '0122acf0', '01228fd9', '01229001', '0122a1e0', '012299e0', '01229f20', '012299f0'} headers []
+24 addresses
+HEAD text kept 01228fd9
+HEAD text kept 01228fe3
+HEAD text kept 01228fed
+HEAD text kept 01229001
+HEAD text kept 0122900b
+HEAD text kept 01229015
+HEAD text kept 012293a0
+HEAD text kept 012293b0
+HEAD text kept 012293c0
+HEAD text kept 012293d0
+HEAD text kept 012299e0
+HEAD text kept 012299f0
+HEAD text kept 01229f10
+HEAD text kept 01229f20
+HEAD text kept 01229f90
+HEAD text kept 01229fa0
+HEAD text kept 0122a1e0
+HEAD text kept 0122a1f0
+HEAD text kept 0122a870
+HEAD text kept 0122acd0
+HEAD text kept 0122ace0
+HEAD text kept 0122acf0
+LEAF lines written 0
+new 47 47 22:23:14
+C_ONE_12B rows 47 hand lines 52 self 0 names only 7 other 0 bad 0
+TABLES ok
+47
+47
+CHK {2: 40, 1: 7}
+owner	old	new	target
+own-object tests 21
+47 {'PASS alone': 26, 'PASS with object': 21}
+new 40 40 22:23:50
+COPYHOME rows 40 hold 40 copies without a home 0 {} with other bytes at HEAD 0
+rc 0
+CATALOG_EDITS 0
+ORACLE_EDITS 0
+MANIFEST_RELABEL 0
+LABELS 0
+ 
+ORACLE_EDITS 0
+MANIFEST_RELABEL 0
+CATALOG_EDITS 0
+DESCRIPTIVE 40
+patch files 46
+MODEL []
+patch applies
+REDO END
+proven by a PDB set, no descriptive line: 01388a7c
+proven by a PDB set, no descriptive line: 01388a80
+own hash of the row: 013b8ba8 A0x2f1e324f
+own hash of the row: 013b8bac A0x96bb84ec
+own hash of the row: 013b8bb0 A0xa51db1c5
+own hash of the row: 013b8bb8 A0xa51db1c5
+own hash of the row: 013b8bbc A0xa51db1c5
+own hash of the row: 013b8bc0 A0xa51db1c5
+own hash of the row: 013baaf8 A0xb6f261e6
+own hash of the row: 013baafc A0x8eaca71d
+own hash of the row: 013bab00 A0xb6f261e6
+own hash of the row: 013bab04 A0xb6f261e6
+own hash of the row: 013bad34 A0x5e7525cf
+own hash of the row: 013bad38 A0x5e7525cf
+own hash of the row: 013baf24 A0xa774ebe1
+own hash of the row: 013baf28 A0xa774ebe1

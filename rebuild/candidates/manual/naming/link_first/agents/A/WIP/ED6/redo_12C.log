@@ -1,0 +1,34 @@
+OPEN component 3 OPEN 00c51a20:1 00c51eb0:0 00c52980:1 | engine/CCodaEAX.h
+OPEN component 1 OPEN 00c34010:0 | 
+OPEN component 1 OPEN 00c34140:0 | 
+OPEN component 1 OPEN 00c36650:0 | 
+OPEN component 1 OPEN 00c37e80:0 | 
+seeds outside the components (joined as they are) set()
+40 rows; without a text set() headers ['engine/CCoda2DSource.h', 'engine/CCoda3DSource.h', 'engine/CCodaEAX.h', 'engine/CSalBaseVoice.h', 'libpk/CAmbientEventItem.h', 'libpk/CBankProcessor.h', 'libpk/CGridCursorOwners.h', 'libpk/CRACBuffer.h']
+38 addresses
+LEAF lines written 1
+new 40 40 23:25:29
+C_ONE_12C rows 40 hand lines 67 self 28 names only 26 other 0 bad 0
+TABLES ok
+40
+40
+CHK {1: 26, 2: 14}
+owner	old	new	target
+tests 10
+40 {'PASS alone': 31, 'PASS with object': 9}
+new 14 14 23:26:06
+COPYHOME rows 14 hold 14 copies without a home 10 {'found': 7, 'not found': 3} with other bytes at HEAD 0
+rc 0
+CATALOG_EDITS 27
+ORACLE_EDITS 28
+MANIFEST_RELABEL 28
+LABELS 28
+ 
+ORACLE_EDITS 28
+MANIFEST_RELABEL 28
+CATALOG_EDITS 27
+DESCRIPTIVE 30
+patch files 62
+MODEL ['00c73af0']
+patch applies
+REDO END

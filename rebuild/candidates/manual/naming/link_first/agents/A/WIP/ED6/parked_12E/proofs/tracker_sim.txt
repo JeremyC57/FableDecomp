@@ -1,0 +1,19 @@
+table: respelt 0 deleted 21
+descriptive lines 22
+total 65562 {'agree_unverified': 1724, 'agree_std': 8238, 'agree_pdb': 44133, 'agree_descriptive': 7815, 'generated_linkonly': 805, 'standin': 2684, 'split_fixable': 35, 'split_unknown': 79, 'catalog_
+table: respelt 14 deleted 9
+descriptive lines 8
+P lines 14 thunk hashes 12
+total 65562 {'agree_unverified': 1724, 'agree_std': 8264, 'agree_pdb': 44133, 'agree_descriptive': 7803, 'generated_linkonly': 805, 'standin': 2658, 'split_fixable': 35, 'split_unknown': 77, 'catalog_
+plain {('standin', 'agree_std'): 2, ('agree_std', 'standin'): 30, ('split_unknown', 'agree_descriptive'): 19, ('split_fixable', 'agree_pdb'): 2}
+    ('standin', 'agree_std') 0121f780 0121f7c0
+    ('split_unknown', 'agree_descriptive') 013b8ba8 013b8bac 013b8bb0 013b8bb8 013b8bbc 013b8bc0 013baaf8 013baafc 013bab00 013bab04 013bad34 013bad38 013baf38 013baf3c 013baff4 013baff8 01436ec4 01436ec8 01436ecc
+    ('split_fixable', 'agree_pdb') 01388a7c 01388a80
+p {('standin', 'agree_std'): 4, ('split_unknown', 'agree_descriptive'): 7, ('split_unknown', 'agree_proc'): 14, ('split_fixable', 'agree_pdb'): 2, ('agree_std', 'standin'): 6}
+    ('standin', 'agree_std') 0121f4b0 0121f4d0 0121f780 0121f7c0
+    ('split_unknown', 'agree_descriptive') 013baf38 013baf3c 013baff4 013baff8 01436ec4 01436ec8 01436ecc
+    ('split_unknown', 'agree_proc') 013b8ba8 013b8bac 013b8bb0 013b8bb8 013b8bbc 013b8bc0 013baaf8 013baafc 013bab00 013bab04 013bad34 013bad38 013baf24 013baf28
+    ('split_fixable', 'agree_pdb') 01388a7c 01388a80
+    ('agree_std', 'standin') 01224680 012246a0 012246c0 0122acd0 0122ace0 0122acf0
+
+[exited with code 0]

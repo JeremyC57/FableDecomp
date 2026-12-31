@@ -1,0 +1,5 @@
+The accessor ?GetConstantFPS@CMainGameComponent@@SIJXZ over the landed objects: (symbol, size, bytes, selection), number of objects, examples
+full set of 4390cc42b0:
+('?GetConstantFPS@CMainGameComponent@@SIJXZ', 6, 'a100000000c3', False) 505 ['00415fc1.obj', '00415fd3.obj', '0041674a.obj', '004167a7.obj']
+objects compiled at 59a8f3bb27, 790 rows that refer to an address of C_ONE_12:
+('?GetConstantFPS@CMainGameComponent@@SIJXZ', 6, 'a100000000c3', False) 499 ['00974aa0.obj', '009756b0.obj', '00975bb0.obj', '00977e00.obj']

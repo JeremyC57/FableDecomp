@@ -1,0 +1,33 @@
+0121ab77	other text	LINK_FAIL with object
+0121abb1	other text	LINK_FAIL with object
+0121abce	other text	LINK_FAIL with object
+0121abeb	other text	LINK_FAIL with object
+0121e0e0	other text	LINK_FAIL with object
+0121e100	other text	LINK_FAIL with object
+0121e120	other text	LINK_FAIL with object
+0121e0c0	other text	LINK_FAIL with object
+0121ed20	other text	LINK_FAIL with object
+0121ed00	other text	LINK_FAIL with object
+0121ab5a	other text	LINK_FAIL with object
+0121ab77	a second object	FAIL with object
+0121abb1	a second object	FAIL with object
+0121abce	a second object	FAIL with object
+0121abeb	a second object	FAIL with object
+0121e0e0	a second object	FAIL with object
+0121e100	a second object	FAIL with object
+0121e120	a second object	FAIL with object
+0121e0c0	a second object	FAIL with object
+0121ed20	a second object	FAIL with object
+0121ed00	a second object	FAIL with object
+0121ab5a	a second object	FAIL with object
+0121ab77	length 1	FAIL with object
+0121abb1	length 1	FAIL with object
+0121abce	length 1	FAIL with object
+0121abeb	length 1	FAIL with object
+0121e0e0	length 1	FAIL with object
+0121e100	length 1	FAIL with object
+0121e120	length 1	FAIL with object
+0121e0c0	length 1	FAIL with object
+0121ed20	length 1	FAIL with object
+0121ed00	length 1	FAIL with object
+0121ab5a	length 1	FAIL with object

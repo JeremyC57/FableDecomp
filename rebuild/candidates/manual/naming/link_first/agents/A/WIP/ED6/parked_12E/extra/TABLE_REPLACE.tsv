@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+replace	_NEWLINE -> ?NEWLINE@?A0xcc507c1c@@3VCWideString@@B	013b8ba8	0121ab3f	the initializer keeps its own line
+replace	_WEAPON_DESCRIPTION_STRING -> ?WEAPON_DESCRIPTION_STRING@?A0x3a857f1f@@3VCCharString@@B	013b8bac	0121ab5a	the initializer keeps its own line
+replace	_AUG_DESCRIPTION_STRING -> ?AUG_DESCRIPTION_STRING@?A0x96427fe7@@3VCCharString@@B	013b8bb0	0121ab77	the initializer keeps its own line
+replace	_AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M -> ?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M@?A0x88d7c2b2@@3VCCharString@@B	013b8bb8	0121abb1	the initializer keeps its own line
+replace	_AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R -> ?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R@?A0xa955df35@@3VCCharString@@B	013b8bbc	0121abce	the initializer keeps its own line
+replace	_AUGMENTATIONS_MENU_ENTRY_NAME -> ?AUGMENTATIONS_MENU_ENTRY_NAME@?A0xb9854238@@3VCCharString@@B	013b8bc0	0121abeb	the initializer keeps its own line
+replace	_MAIN_SIGN_POST_DEF_NAME -> ?MAIN_SIGN_POST_DEF_NAME@?A0x7bab67c8@@3VCCharString@@B	013baaf8	0121e0c0	the initializer keeps its own line
+replace	_DRESSING_SIGN_POST_DEF_NAME -> ?DRESSING_SIGN_POST_DEF_NAME@?A0x10eb0b36@@3VCCharString@@B	013baafc	0121e0e0	the initializer keeps its own line
+replace	_MAIN_OWNED_SIGN_POST_DEF_NAME -> ?MAIN_OWNED_SIGN_POST_DEF_NAME@?A0x399fb228@@3VCCharString@@B	013bab00	0121e100	the initializer keeps its own line
+replace	_MAIN_RENT_SIGN_POST_DEF_NAME -> ?MAIN_RENT_SIGN_POST_DEF_NAME@?A0x5d64a9de@@3VCCharString@@B	013bab04	0121e120	the initializer keeps its own line
+replace	_SDoorOpenAnim -> ?SDoorOpenAnim@?A0x107cebc4@@3VCCharString@@B	013bad34	0121ed00	the initializer keeps its own line
+replace	_SDoorCloseAnim -> ?SDoorCloseAnim@?A0x3425bd68@@3VCCharString@@B	013bad38	0121ed20	the initializer keeps its own line

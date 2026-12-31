@@ -1,0 +1,48 @@
+row	source file	addresses in the function of Fable.exe	data names in the row's object
+0121ab3f	its own	013b8ba8	?NEWLINE@?A0x@@3VCWideString@@B
+0121ab5a	its own	013b8bac	?WEAPON_DESCRIPTION_STRING@?A0x@@3VCCharString@@B
+0121ab77	its own	013b8bb0	?AUG_DESCRIPTION_STRING@?A0x@@3VCCharString@@B
+0121abb1	its own	013b8bb8	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M@?A0x@@3VCCharString@@B
+0121abce	its own	013b8bbc	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R@?A0x@@3VCCharString@@B
+0121abeb	its own	013b8bc0	?AUGMENTATIONS_MENU_ENTRY_NAME@?A0x@@3VCCharString@@B
+0121e0c0	its own	013baaf8	?MAIN_SIGN_POST_DEF_NAME@?A0x@@3VCCharString@@B
+0121e0e0	its own	013baafc	?DRESSING_SIGN_POST_DEF_NAME@?A0x@@3VCCharString@@B
+0121e100	its own	013bab00	?MAIN_OWNED_SIGN_POST_DEF_NAME@?A0x@@3VCCharString@@B
+0121e120	its own	013bab04	?MAIN_RENT_SIGN_POST_DEF_NAME@?A0x@@3VCCharString@@B
+0121ed00	its own	013bad34	?SDoorOpenAnim@?A0x@@3VCCharString@@B
+0121ed20	its own	013bad38	?SDoorCloseAnim@?A0x@@3VCCharString@@B
+0121f4b0	its own	013baf24	?BOASTING_POSITION_NAME_PREFIX@?A0x@@3VCCharString@@B
+0121f4d0	its own	013baf28	?BOASTING_DRUM_DEF_NAME@?A0x@@3VCCharString@@B
+0121f530	its own	013baf38	?minimapFilePathArtist@@3VCWideString@@A
+0121f550	its own	013baf3c	?minimapFilePathProgmr@@3VCWideString@@A
+0121f780	source of 0121f7a0	01388a7c 01388a80 013bafd8	?JACK_FLASH_DURATION@?A0x@@3JA ?JACK_GLOW_START_FRAME@?A0x@@3JA ?JACK_POWERUP_DURATION@?A0x@@3JA ?JACK_TOTAL_DURATION@?A0x@@3JA
+0121f7a0	its own	01388a80 013bafd8 013bafdc	?JACK_FLASH_DURATION@?A0x@@3JA ?JACK_GLOW_START_FRAME@?A0x@@3JA ?JACK_POWERUP_DURATION@?A0x@@3JA ?JACK_TOTAL_DURATION@?A0x@@3JA
+0121f7c0	its own	01388a80 013bafe0	?JACK_FADE_DOWN_TIME@?A0x@@3JA ?JACK_POWERUP_DURATION@?A0x@@3JA
+0121f810	its own	013baff4	?WeaponPosLeftFootHelperName@NCombatActionHelpers@@3VCCharString@@A
+0121f830	its own	013baff8	?WeaponPosRightFootHelperName@NCombatActionHelpers@@3VCCharString@@A
+01224170	its own	013caa30	?GNullName@@3VCCharString@@A
+01224680	its own	01436ec4	?SeaStaticMapBankFileName@@3VCCharString@@A
+012246a0	its own	01436ec8	?WaterStaticMapBankFileName@@3VCCharString@@A
+012246c0	its own	01436ecc	?CommonStaticMapHeaderEntryName@@3VCCharString@@A
+01228fd9	source of 0121ab3f	013b8ba8	?NEWLINE@?A0x@@3VCWideString@@B
+01228fe3	source of 0121ab5a	013b8bac	?WEAPON_DESCRIPTION_STRING@?A0x@@3VCCharString@@B
+01228fed	source of 0121ab77	013b8bb0	?AUG_DESCRIPTION_STRING@?A0x@@3VCCharString@@B
+01229001	source of 0121abb1	013b8bb8	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M@?A0x@@3VCCharString@@B
+0122900b	source of 0121abce	013b8bbc	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R@?A0x@@3VCCharString@@B
+01229015	source of 0121abeb	013b8bc0	?AUGMENTATIONS_MENU_ENTRY_NAME@?A0x@@3VCCharString@@B
+012293a0	source of 0121e0c0	013baaf8	?MAIN_SIGN_POST_DEF_NAME@?A0x@@3VCCharString@@B
+012293b0	source of 0121e0e0	013baafc	?DRESSING_SIGN_POST_DEF_NAME@?A0x@@3VCCharString@@B
+012293c0	source of 0121e100	013bab00	?MAIN_OWNED_SIGN_POST_DEF_NAME@?A0x@@3VCCharString@@B
+012293d0	source of 0121e120	013bab04	?MAIN_RENT_SIGN_POST_DEF_NAME@?A0x@@3VCCharString@@B
+012299e0	source of 0121ed00	013bad34	?SDoorOpenAnim@?A0x@@3VCCharString@@B
+012299f0	source of 0121ed20	013bad38	?SDoorCloseAnim@?A0x@@3VCCharString@@B
+01229f10	source of 0121f4b0	013baf24	?BOASTING_POSITION_NAME_PREFIX@?A0x@@3VCCharString@@B
+01229f20	source of 0121f4d0	013baf28	?BOASTING_DRUM_DEF_NAME@?A0x@@3VCCharString@@B
+01229f90	source of 0121f530	013baf38	?minimapFilePathArtist@@3VCWideString@@A
+01229fa0	source of 0121f550	013baf3c	?minimapFilePathProgmr@@3VCWideString@@A
+0122a1e0	source of 0121f810	013baff4	?WeaponPosLeftFootHelperName@NCombatActionHelpers@@3VCCharString@@A
+0122a1f0	source of 0121f830	013baff8	?WeaponPosRightFootHelperName@NCombatActionHelpers@@3VCCharString@@A
+0122a870	source of 01224170	013caa30	?GNullName@@3VCCharString@@A
+0122acd0	source of 01224680	01436ec4	?SeaStaticMapBankFileName@@3VCCharString@@A
+0122ace0	source of 012246a0	01436ec8	?WaterStaticMapBankFileName@@3VCCharString@@A
+0122acf0	source of 012246c0	01436ecc	?CommonStaticMapHeaderEntryName@@3VCCharString@@A

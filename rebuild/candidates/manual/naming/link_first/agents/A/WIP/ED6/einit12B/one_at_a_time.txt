@@ -1,0 +1,12 @@
+0121ab3f PROVEN order_only+unique NEWLINE NEAR_R(0121a770|0121ab5a) anonymous release\tc_inventory_weapons.obj debug\tc_inventory_weapons.obj
+0121ab5a PROVEN order_only+unique WEAPON_DESCRIPTION_STRING BRACKET(0121ab3f|0121ab77) anonymous release\tc_inventory_weapons.obj debug\tc_inventory_weapons.obj
+0121ab77 PROVEN order_only+unique AUG_DESCRIPTION_STRING BRACKET(0121ab5a|0121abb1) anonymous release\tc_inventory_weapons.obj debug\tc_inventory_weapons.obj
+0121abb1 PROVEN order_only+unique AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M BRACKET(0121ab77|0121abce) anonymous release\tc_inventory_weapons.obj debug\tc_inventory_weapons.obj
+0121abce PROVEN order_only+unique AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R BRACKET(0121abb1|0121abeb) anonymous release\tc_inventory_weapons.obj debug\tc_inventory_weapons.obj
+0121abeb PROVEN order_only+unique AUGMENTATIONS_MENU_ENTRY_NAME NEAR_L(0121abce|0121af20) anonymous release\tc_inventory_weapons.obj debug\tc_inventory_weapons.obj
+0121e0c0 PROVEN order_only+unique MAIN_SIGN_POST_DEF_NAME NEAR_R(0121df1c|0121e0e0) anonymous release\tc_buyable_house.obj debug\tc_buyable_house.obj
+0121e0e0 PROVEN order_only+unique DRESSING_SIGN_POST_DEF_NAME BRACKET(0121e0c0|0121e100) anonymous release\tc_buyable_house.obj debug\tc_buyable_house.obj
+0121e100 PROVEN order_only+unique MAIN_OWNED_SIGN_POST_DEF_NAME BRACKET(0121e0e0|0121e120) anonymous release\tc_buyable_house.obj debug\tc_buyable_house.obj
+0121e120 PROVEN order_only+unique MAIN_RENT_SIGN_POST_DEF_NAME BRACKET(0121e100|0121e140) anonymous release\tc_buyable_house.obj debug\tc_buyable_house.obj
+0121ed00 PROVEN order_only+unique SDoorOpenAnim NEAR_R(0121ec60|0121ed20) anonymous release\tc_door.obj debug\tc_door.obj
+0121ed20 PROVEN order_only+unique SDoorCloseAnim BRACKET(0121ed00|0121ed60) anonymous release\tc_door.obj debug\tc_door.obj

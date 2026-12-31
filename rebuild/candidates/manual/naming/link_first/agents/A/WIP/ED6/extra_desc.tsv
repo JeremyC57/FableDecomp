@@ -1,0 +1,3 @@
+00c34010	_CODA_3DSourceSetVelocity@8	GameCODA SDK 2.10 CODAApi.lib has this symbol; the body gives the vector to CCoda3DSource::SetVelocity 0x00C41380, as the landed neighbour CODA_3DSourceSetPosition 0x00C33FD0 does with its setter
+00c34140	_CODA_3DSourceSetConeDirection@8	GameCODA SDK 2.10 CODAApi.lib has this symbol; the body gives the vector to CCoda3DSource::SetConeDirection 0x00C413E0, as the landed neighbour CODA_3DSourceSetPosition 0x00C33FD0 does with its setter
+00c359e0	_CODA_SourceCreateQueue@16	GameCODA SDK 2.10 CODAApi.lib has this symbol; the body calls CCodaSource::CreateQueue 0x00C43EC0; caller 0x00C49820

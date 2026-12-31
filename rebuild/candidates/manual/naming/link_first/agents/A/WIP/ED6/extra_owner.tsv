@@ -1,3 +1,7 @@
 00558540	?g_pSelectedKeyRedefiner@NUISystem@@3PAVCKeyRedefiner@1@A	?PActiveRedefiner@CKeyRedefiner@NUISystem@@0PAV12@A	013b8ac8
 00558b10	?g_pSelectedKeyRedefiner@NUISystem@@3PAVCKeyRedefiner@1@A	?PActiveRedefiner@CKeyRedefiner@NUISystem@@0PAV12@A	013b8ac8
 00558b20	?g_pSelectedKeyRedefiner@NUISystem@@3PAVCKeyRedefiner@1@A	?PActiveRedefiner@CKeyRedefiner@NUISystem@@0PAV12@A	013b8ac8
+00859040	?g_CCharStringInstanceCount_013BD800@@3HA	?NoStrings@CCharString@@1JA	013bd800
+006de080	?g_InvalidSoundHandle@@3KA	?INVALID_SAMPLE_ID@@3KB	0129d25c
+007a4090	?g_InvalidSoundHandle@@3KA	?INVALID_SAMPLE_ID@@3KB	0129d25c
+006de8c0	?g_InvalidSoundHandle@@3KA	?INVALID_SAMPLE_ID@@3KB	0129d25c

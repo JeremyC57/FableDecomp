@@ -26,11 +26,16 @@ for l in L(T+'DESCRIPTIVE.tsv'):
     q=l.replace('\tLOOK: ','\t').split('\t')
     if q[0]=='add':
         if q[1] in EV: q[4]=EV[q[1]]
+        if q[4].startswith('GameCODA SDK 2.10 CODAApi.lib has this symbol'): q[3]='one-source:gamecoda-sdk'
         if HL.get(q[1],q[2])!=q[2]: q[0]='replace'; q[4]+=' was:'+HL[q[1]]
         elif HL.get(q[1])==q[2]: continue
     o.append('\t'.join(q))
+XD=[l.rstrip('\n').split('\t') for l in open(S+'/keep/ED6/extra_desc.tsv')]
+for a,n,b in XD:
+    if a in rows and HL.get(a)!=n and not any(l.split('\t')[1]==a for l in o[1:]): o.append('\t'.join(('replace' if a in HL else 'add',a,n,'one-source:gamecoda-sdk',b+(' was:'+HL[a] if a in HL else ''))))
 W1('DESCRIPTIVE.tsv',o); print('DESCRIPTIVE',len(o)-1)
 hc=dict(l.rstrip('\n').split('\t') for l in open(S+'/keep/ED6/home_change.tsv')); W1('HOME_CHANGE.tsv',['address\tfrom\tto\trule']+['%s\tNODUPLICATES\tANY\t%s'%(a,v) for a,v in hc.items() if a in rows])
+os.path.isdir(S+'/keep/ED6/extra_files_'+part) and subprocess.check_call(['cp','-r',S+'/keep/ED6/extra_files_'+part+'/.',st])   # files of rows that are no part rows: unwind rows that take a Leaf line
 # patch: git diff of the stage against the worktree's head
 assert not os.popen('git -C %s status --porcelain -- rebuild'%W).read().strip(),'worktree not clean: restore first'
 P=[]
@@ -41,7 +46,8 @@ for d in ('src','tests','include'):
 open(D+'edits.patch','wb').write(b''.join(x for _,x in P)); print('patch files',len(P))
 ch={ent_src:1 for ent_src,_ in P}; hand={l.split('\t')[0] for l in L(T+'HAND.tsv')[1:]}
 XO=[l.rstrip('\n').split('\t') for l in open(S+'/keep/ED6/extra_owner.tsv')]; XO=[q for q in XO if q[0] in rows]; hand|={q[0] for q in XO}   # rows whose object holds the old name only in a copy (included file)
-open(D+'HAND.tsv','w').write(open(T+'HAND.tsv').read()+''.join('\t'.join(q)+'\n' for q in XO)); XT={}
+XH=[l.rstrip('\n').split('\t') for l in open(S+'/keep/ED6/extra_hand.tsv')]   # part owner old new target: lines for rows that join by an included file (EH funclet rows of a parent whose self changes)
+open(D+'HAND.tsv','w').write(open(T+'HAND.tsv').read()+''.join('\t'.join(q)+'\n' for q in XO)+''.join('\t'.join(q[1:])+'\n' for q in XH if q[0]==part)); XT={}
 for q in XO: XT.setdefault(q[3],[]).append(q[0])
 open(D+K+'.tsv','w').write(''.join('\t'.join(q[:6]+[','.join(sorted(set(q[6].split()+XT.get(q[0],[]))))]+q[7:]) for q in (l.split('\t') for l in open(T+'KIT.tsv'))))
 mod=[a for a in rows if 'rebuild/src/compiled/'+ent[a]['Source'] in ch and a not in hand]+(['005814c9'] if part=='06B' else []); open(D+'MODEL.tsv','w').write('row\tedit\n'+''.join('%s\tthe shared class in place of the local one; no name of the row changes\n'%a for a in mod)); print('MODEL',mod)

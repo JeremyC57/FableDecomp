@@ -12,13 +12,27 @@ def leaf(a):    # the row's own compiled name: the Leaf line of the stage, else 
         for q in glob.glob(b+'rebuild/src/compiled/*/*/*_'+a+'.cpp'):
             for l in open(q,encoding='latin1'):
                 if l.startswith('// Leaf:'): return l[8:].split()[0]
-drop=set(); out=[]; seen=set()
+LS={(q[0],q[1]) for q in (l.rstrip('\n').split('\t') for l in open(W+'rebuild/oracles/local_statics.tsv',encoding='latin1')) if len(q)>1}
+def loc(s):     # ?name@?N??proc@Class@@..: a static of a function that a PDB lists
+    m=re.match(r'\?(\w+)@\?\w+\?\?(\w+)@((?:\w+@)*)@',s); return bool(m) and (m[1],'::'.join([x for x in m[3].split('@') if x][::-1]+[m[2]])) in LS
+OLD={l.split('\t')[0]:l.split('\t')[1] for l in open(W+'rebuild/oracles/descriptive_names.tsv',encoding='latin1') if l.count('\t')>1}
+drop=set(); out=[]; seen=set(); BND={}
+for l in open(W+'rebuild/oracles/reloc_bindings.tsv',encoding='latin1'):
+    q=l.rstrip('\n').split('\t')
+    if len(q)>1 and '?A0x' in q[0]: BND.setdefault((q[1].lower(),A(q[0])),q[0])
+for i,l in enumerate(L):      # HEAD's descriptive line of a data address whose new name a PDB holds goes
+    q=l.split('\t')
+    if q[0]=='replace' and len(q)>4 and ('?A0x' in q[2] and A(q[2]) in P or loc(q[2])):
+        L[i]='\t'.join(('delete',q[1],OLD[q[1]],'proven-name','the name is '+q[2]+(' (static of the function in rebuild/oracles/local_statics.tsv)' if loc(q[2]) else ' (PDB name set, file hash apart)')+' was:'+OLD[q[1]])); print('delete, proven:',q[1])
 for l in L:
     q=l.split('\t')
     if q[0]!='add' or '?A0x' not in q[2]: out.append(l); continue
     a=q[1]
     if A(q[2]) in P: drop.add(l); print('proven by a PDB set, no descriptive line:',a) if a not in seen else None; seen.add(a); continue   # the tracker bridges the per-file hash itself
-    s=leaf(a); assert s and A(s)==A(q[2]) and '?A0x@' not in s,('own name',a,s)
+    s=leaf(a)
+    if s is None:      # a data address: the spelling that a landed row already binds (file hash apart), as descriptive_names.tsv has them; else the kit's own
+        s=BND.get((a,A(q[2]))) or q[2]
+    assert s and A(s)==A(q[2]) and '?A0x@' not in s,('own name',a,s)
     if a in seen: continue
     seen.add(a); q[2]=s; out.append('\t'.join(q)); print('own hash of the row:',a,re.search(r'A0x\w{8}',s).group())
 L=out; drop=set(); open(d+'DESCRIPTIVE.tsv','w',encoding='latin1').write('\n'.join(L))

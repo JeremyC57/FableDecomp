@@ -1,0 +1,5 @@
+12C	01215f22	__ehhandler$?CheckAlignmentOffset@CBuffer_00c4c1d0@@QAEKK@Z	__ehhandler$?CheckAlignmentOffset@CRACBuffer@@QAEKK@Z	01215f2a
+12C	01214a10	__ehhandler$?Query@CV_StatueMasterScript_00c39af0@@QAEJXZ	__ehhandler$?GetCount@CInstanceStopMailbox@@QAEJXZ	01214a18
+12C	01214a30	__ehhandler$?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ	__ehhandler$?CheckFrameStreamer@CInstance@@QAEJXZ	01214a40
+12C	01214a38	__ehhandler$?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ	__ehhandler$?CheckFrameStreamer@CInstance@@QAEJXZ	01214a40
+12C	01216750	__ehhandler$?ClassifyAudioExtension@CString_00c73a00@@QBEJXZ	__ehhandler$?ClassifyAudioExtension@@YIJABVCString@@@Z	01216758
