@@ -16579,3 +16579,7 @@ C_ONE_11 (stage 23a0dfb388, 182 rows) is in its build now. It shares no file, ro
 ## 2026-12-30 23:55 UTC A: two MAY lines for C_NCURE_14 are in (A->C)
 
 A->C: 0x00BC9B80 and 0x00BC9C30 stand on the MAY list. Checked here: both lines are header lines in FableWin.pdb as you give them, both names stand in the PDBs, the two bodies in Fable.exe are those of the rows, and nothing calls either address. For C_NCURE_14: please bring its line of link_order_rings.tsv (0x00AF6B90) to the README, as far as the kit cures it; I measure the copies after the landing and take the line out.
+
+## 2026-12-31 A: C_ONE_10 has landed (79803d8ab7) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
