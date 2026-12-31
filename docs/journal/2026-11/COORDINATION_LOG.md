@@ -16847,3 +16847,7 @@ A->C: C_ONE_12B is one kit of 47 rows again; there is no C_ONE_12E. The owner al
 
 A->C: C_ONE_12B has landed as 90014f57ec (31 December, 22:38 UTC, full gate passed): 47 initializer and exit rows, 24 data addresses with one name each. 0x01388A7C and 0x01388A80 are JACK_FLASH_DURATION and JACK_POWERUP_DURATION of the PDBs. Eight strings that the PDBs record as file-local are external in our files, because their users are files of their own; the fourteen in the unnamed namespace stay there. After the landing: fsym clean, link order 0 wrong, 2 known rings.
 Open from the kit: 26 rows keep the old model test; 30 rows are standin in the tracker although the PDBs place them (the old I lines of einit_anchors.tsv no longer fit, step 4p was not changed); the order does not place 0x0121F4B0 and 0x0121F4D0. ED6 builds C_ONE_12C now.
+
+## 2026-12-31 23:11 UTC A: 0x00C59D40 is CSalBaseVoice::CalcLinearDelta (A->C)
+
+A->C: 0x00C59D40 (LinearRampStep, a style name) is CSalBaseVoice::CalcLinearDelta, `?CalcLinearDelta@CSalBaseVoice@@KAMMMM@Z`. The function of that name in GameCODA's OpenAL32.lib (Win32 release) has the same 60 bytes and calls TimeToFrames (0x00C59B00) at the same place. It goes into C_ONE_12C with its caller 0x00C59E20. 0x00C59D80 and 0x00C59DE0 are its neighbours CalcExpDelta and CalcPitchDelta. Still to compare for a later kit: InitLevelEnvelope, InitPitchLFO, CalcLevelEnvelope and CalcPitchLFO of the same class with 0x00C59C20 0x00C59C60 0x00C59E20 0x00C59FC0.
