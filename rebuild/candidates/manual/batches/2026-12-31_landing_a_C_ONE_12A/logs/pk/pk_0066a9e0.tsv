@@ -1,0 +1,7 @@
+# leaf ?PlayCollisionSound@CTCSoundPlayer@@QAEXABVC3DVector@@ABV?$CDefPointer@$$CBVCMaterialDef@@@@1@Z  source_a=yes  
+EQ	EQ	00415d70	b,c	pickany	25	25	n	n	?GetString@CDefString@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCMaterialDef@@@@QBEPBVCMaterialDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCMaterialDef@@@@QBEPBVCMaterialDef@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CDefPointer@$$CBVCMaterialDef@@@@QBE_NXZ
+EQ	EQ	00415dd0	a,b,c	pickany	25	25	y	y	??BCDefString@@QBE?AVCCharString@@XZ

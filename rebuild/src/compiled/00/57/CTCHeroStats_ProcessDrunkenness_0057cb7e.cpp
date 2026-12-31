@@ -11,7 +11,7 @@
 //          @ 0x0057B783, CTCBase::PeekPlayerManager() const @ 0x00686D50, CPlayerManager::GetMainPlayer() const @ 0x00449960,
 //          CPlayer::GetPControlledCreature() @ 0x00487DC0, std::bitset::test @ 0x00410DE0, CVectorMap::LowerBound
 //          @ 0x0040F020, CTCHeroOpinionDeedLog::RemoveDeedStillSearchingForWitnesses(long) @ 0x006C5920.
-// Globals: g_DrunkennessSoberRate @ 0x0137CBD8 (a 1.0f data float), g_framesPerSecond @ 0x01375550, 24.0f @ 0x0123822C,
+// Globals: pints_per_hour @ 0x0137CBD8 (a 1.0f data float), CMainGameComponent::ConstantFPS @ 0x01375550, 24.0f @ 0x0123822C,
 //          0.0f @ 0x0122DEDC.
 // Shape: the frames-per-second global is read into a named local ahead of the vomit-frame call chain; the three
 // definition reads each call GetDefinitionManager(); interface 0x51 is the hero's opinion deed log (the handle is pushed
@@ -89,8 +89,8 @@ class CGameDefinitionManager { public:
 
 unsigned long __fastcall GFRandom(unsigned long range, unsigned long* seed);   // 0x004CDAE0
                  // 0x0049D870
-extern float g_DrunkennessSoberRate;                 // 0x0137CBD8
-extern long g_framesPerSecond;                       // 0x01375550
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#include "engine/CMainGameComponent.h"      // GetConstantFPS() reads ConstantFPS 0x01375550
 
 class CTCBase { protected:                           // Ego_r.pdb CTCBase protected accessors
     const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
@@ -121,11 +121,13 @@ class CTCHeroStats : public CTCBase { public:
 
 void CTCHeroStats::ProcessDrunkenness()
 {
+    static float pints_per_hour = 1.0f;              // 0x0137CBD8, a static of this function in Ego_r.pdb (oracles/local_statics.tsv)
     if (GetWorld().GetGameScriptInterface()->IsInMovieSequence())
         return;
-    Drunkenness -= g_DrunkennessSoberRate * GetConstWorld()->PGameTimeManager->TimeStep * 24.0f / g_framesPerSecond;
+    const CGameTimeManager& time_manager = *GetConstWorld()->PGameTimeManager;
+    Drunkenness -= pints_per_hour * time_manager.TimeStep * 24.0f / CMainGameComponent::GetConstantFPS();
     if (BeerReservoir > 0.0f) {
-        float drain = GetHeroStatsDef()->BeerReservoirDrainRate / g_framesPerSecond;
+        float drain = GetHeroStatsDef()->BeerReservoirDrainRate / CMainGameComponent::GetConstantFPS();
         if (drain > BeerReservoir) {
             Drunkenness += BeerReservoir;
             BeerReservoir = 0.0f;
@@ -135,7 +137,7 @@ void CTCHeroStats::ProcessDrunkenness()
         }
     }
     if (GetMaxDrunkenness() < Drunkenness && FrameToVomit == -1 && DeedHandle == -1) {
-        long fps = g_framesPerSecond;
+        long fps = CMainGameComponent::GetConstantFPS();
         FrameToVomit = (GetHeroStatsDef()->MinSecondsToVomit +
                         GFRandom(GetHeroStatsDef()->MaxSecondsToVomit - GetHeroStatsDef()->MinSecondsToVomit + 1,
                                  GetPWorldSeed())) * fps + CWorld::GetFrame();
@@ -143,7 +145,7 @@ void CTCHeroStats::ProcessDrunkenness()
     if (FrameToVomit != -1 && FrameToVomit < CWorld::GetFrame())
         Vomit();
     if (FrameEndVomit != 0)
-        Drunkenness -= GetHeroStatsDef()->VomitSoberAmount / g_framesPerSecond;
+        Drunkenness -= GetHeroStatsDef()->VomitSoberAmount / CMainGameComponent::GetConstantFPS();
     if (Drunkenness < 0.0f)
         Drunkenness = 0.0f;
     if (DeedHandle != -1 && CWorld::GetFrame() > FrameEndVomit) {

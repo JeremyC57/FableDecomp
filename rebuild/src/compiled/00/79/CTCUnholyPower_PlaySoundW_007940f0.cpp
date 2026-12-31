@@ -31,7 +31,7 @@
 #include "engine/CTCSoundPlayer.h"
 #include "engine/CTCUnholyPower.h"
 
-extern unsigned long g_InvalidSoundHandle;          // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;          // 0x0129D25C
 
 unsigned long CTCUnholyPower::PlaySoundW(const CCharString& name, bool loop)
 {
@@ -41,5 +41,5 @@ unsigned long CTCUnholyPower::PlaySoundW(const CCharString& name, bool loop)
         ((CThingCreatureBase*)thing)->MakeNoise("SIMPLE_NOISE");
         return sounds->PlayAttachedCriteria(name, false, loop, false, -1);
     }
-    return g_InvalidSoundHandle;
+    return INVALID_SAMPLE_ID;
 }

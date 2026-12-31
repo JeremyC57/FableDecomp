@@ -17,7 +17,7 @@
 #include "engine/Coin.h"
 
 // Descriptive: same-TU Coin::UpdateSound reads this unsigned sound sentinel.
-extern const unsigned long g_InvalidSoundHandle;
+extern const unsigned long INVALID_SAMPLE_ID;
 
 Mass::Mass()
 {
@@ -34,5 +34,5 @@ Coin::Coin(float radius, float idensity, CThing* thing, bool owned)
     Radius = radius;
     IMass = (float)(idensity / (6.283185307 * Radius * Radius));
     AIMass = (float)(2.5 * IMass / (Radius * Radius));
-    Sound = g_InvalidSoundHandle;
+    Sound = INVALID_SAMPLE_ID;
 }

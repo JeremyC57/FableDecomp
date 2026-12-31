@@ -28,6 +28,7 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
 #define FABLE_RETAIL_CTCSOUNDPLAYER_CRITERIA
+#define FABLE_RETAIL_CTCSOUNDPLAYER_ENABLECRITERIASOUNDS
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CThing.h"
@@ -41,8 +42,7 @@
 #include "engine/C3DVector.h"
 #include "engine/CTCSoundPlayer.h"
 #include "engine/CASoundManager.h"                  // PSoundManager 0x013B8394
-extern bool          g_bSoundEnabled;                  // 0x0137E974
-extern unsigned long g_InvalidSoundHandle;             // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;          // 0x0129D25C
 
 void CTCSoundPlayer::GetPotentialCriteriaStrings(const CCharString& criteria, std::vector<CCharString>& criteria_strings)
 {
@@ -57,7 +57,7 @@ void CTCSoundPlayer::GetPotentialCriteriaStrings(const CCharString& criteria, st
 
 unsigned long CTCSoundPlayer::PlayAttachedCriteria(const CCharString& criteria, bool a, bool b, bool c, long d)
 {
-    if (g_bSoundEnabled && PSoundManager) {
+    if (EnableCriteriaSounds && PSoundManager) {
         CASoundBank& bank = ParentThing->GetSampleBank();
         std::vector<CCharString> names;
         GetPotentialCriteriaStrings(criteria, names);
@@ -65,18 +65,18 @@ unsigned long CTCSoundPlayer::PlayAttachedCriteria(const CCharString& criteria, 
         if (it != names.end()) {
             for (; it != names.end(); ++it) {
                 unsigned long handle = InternalPlaySoundEvent(bank, *it, a, b, c, d);
-                if (handle != g_InvalidSoundHandle) {
+                if (handle != INVALID_SAMPLE_ID) {
                     return handle;
                 }
             }
         }
     }
-    return g_InvalidSoundHandle;
+    return INVALID_SAMPLE_ID;
 }
 
 unsigned long CTCSoundPlayer::PlayUnattachedCriteria(const CCharString& criteria, const C3DVector& pos, bool loop, bool attached)
 {
-    if (g_bSoundEnabled && PSoundManager) {
+    if (EnableCriteriaSounds && PSoundManager) {
         CASoundBank& bank = ParentThing->GetSampleBank();
         std::vector<CCharString> names;
         GetPotentialCriteriaStrings(criteria, names);
@@ -84,11 +84,11 @@ unsigned long CTCSoundPlayer::PlayUnattachedCriteria(const CCharString& criteria
         if (it != names.end()) {
             for (; it != names.end(); ++it) {
                 unsigned long handle = InternalPlaySoundEventAtPos(bank, ParentThing->GetPos(), *it, loop, attached);
-                if (handle != g_InvalidSoundHandle) {
+                if (handle != INVALID_SAMPLE_ID) {
                     return handle;
                 }
             }
         }
     }
-    return g_InvalidSoundHandle;
+    return INVALID_SAMPLE_ID;
 }

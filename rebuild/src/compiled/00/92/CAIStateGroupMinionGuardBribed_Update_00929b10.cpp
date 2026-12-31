@@ -10,7 +10,7 @@
 // (+0x2c, still valid), CThing::GetPos @ 0x004C73D0, AIAction_LookAtPos @ 0x0097D580, AIAction_DoNothing @ 0x0097E200,
 // CCharString(const char*, long) @ 0x0099EBF0 / ~CCharString @ 0x0099EAE0, the sound component's PlaySound @ 0x0066BD00 /
 // StopSample @ 0x0066ADD0, CVectorMap::LowerBound @ 0x0040F020, CTCVillageMember::GetPVillage @ 0x007EE540, Terminate @ 0x008FCF40.
-// Data: whistle delay ranges @ 0x0138CB98/0x0138CB9C (first) and 0x0138CBA0/0x0138CBA4 (repeat); g_InvalidSoundHandle @ 0x0129D25C;
+// Data: whistle delay ranges @ 0x0138CB98/0x0138CB9C (first) and 0x0138CBA0/0x0138CBA4 (repeat); INVALID_SAMPLE_ID @ 0x0129D25C;
 // "WHISTLE_GUARD_BRIBED" @ 0x01291A00; 0.0027777f turn speed (immediate).
 // Layout: local model (PBrain +4; brain PCreature +0x18; player +0x34 CIntelligentPointer to the character; presence bits +0x20,
 // interface map +0x44; interface 0x10 = sound component, 0x23 = CTCVillageMember; village bribe frame +0xA8).
@@ -128,11 +128,13 @@ class CWorld { public:
         return range ? *seed % range : 0;
     }
 };
-extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
-extern long g_BribedWhistleFirstMin;            // 0x0138CB98
-extern long g_BribedWhistleFirstMax;            // 0x0138CB9C
-extern long g_BribedWhistleRepeatMin;           // 0x0138CBA0
-extern long g_BribedWhistleRepeatMax;           // 0x0138CBA4
+extern const unsigned long INVALID_SAMPLE_ID;   // 0x0129D25C
+namespace {                                     // file-local in the PDBs
+extern long MIN_FRAMES_TILL_START;            // 0x0138CB98
+extern long MAX_FRAMES_TILL_START;            // 0x0138CB9C
+extern long MIN_FRAMES_TILL_REPEAT;           // 0x0138CBA0
+extern long MAX_FRAMES_TILL_REPEAT;           // 0x0138CBA4
+}
 class CAIBrain { public:
     unsigned char _pad[0x18];
     CThing* PCreature;                          // +0x18
@@ -165,9 +167,9 @@ struct CAIStateGroup_MinionGuardBribed : CAIStateGroupBase {
 void CAIStateGroup_MinionGuardBribed::Update()
 {
     CIntelligentPointer<CThingPlayerCreature> hero((CThingPlayerCreature*)(((CThing*)PeekPlayerManager().GetMainPlayer().GetPCharacter().GetPItem())));
-    unsigned long delay = GetWorld().Random(g_BribedWhistleFirstMax - g_BribedWhistleFirstMin, GetPWorldSeed());
-    long nextWhistle = CWorld::GetFrame() + g_BribedWhistleFirstMin + delay;
-    unsigned long sample = g_InvalidSoundHandle;
+    unsigned long delay = GetWorld().Random(MAX_FRAMES_TILL_START - MIN_FRAMES_TILL_START, GetPWorldSeed());
+    long nextWhistle = CWorld::GetFrame() + MIN_FRAMES_TILL_START + delay;
+    unsigned long sample = INVALID_SAMPLE_ID;
     while (IsStillValid() && IS_THING_ALIVE(hero)) {
         C3DVector heroPos = ((CThing*)hero.GetPItem())->GetPos();
         const C3DVector& here = GetCreature()->GetPos();
@@ -180,12 +182,12 @@ void CAIStateGroup_MinionGuardBribed::Update()
             CTCSoundPlayer* sound;
             if (GetCreature()->GetInterfaceInline(&sound, 0x10))
                 sample = sound->PlayAttachedCriteria("WHISTLE_GUARD_BRIBED", 0, 0, 0, -1);
-            delay = GetWorld().Random(g_BribedWhistleRepeatMax - g_BribedWhistleRepeatMin, GetPWorldSeed());
+            delay = GetWorld().Random(MAX_FRAMES_TILL_REPEAT - MIN_FRAMES_TILL_REPEAT, GetPWorldSeed());
             nextWhistle = CWorld::GetFrame() + delay;
-            nextWhistle += g_BribedWhistleRepeatMin;
+            nextWhistle += MIN_FRAMES_TILL_REPEAT;
         }
     }
-    if (sample != g_InvalidSoundHandle) {
+    if (sample != INVALID_SAMPLE_ID) {
         CTCSoundPlayer* sound;
         if (GetCreature()->GetInterface(&sound, 0x10))
             sound->StopAttachedSound(sample);

@@ -1,0 +1,6 @@
+includer	0066bd00	rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAttachedCriteria_0066bd00.cpp	../src/compiled/00/66/CTCSoundPlayer_GetPotentialCriteriaStrings_0066bc10.cpp	rebuild/src/compiled/00/66/CTCSoundPlayer_GetPotentialCriteriaStrings_0066bc10.cpp	carried
+includer	0066bdf0	rebuild/src/compiled/00/66/CTCSoundPlayer_PlayUnattachedCriteria_0066bdf0.cpp	../src/compiled/00/66/CTCSoundPlayer_GetPotentialCriteriaStrings_0066bc10.cpp	rebuild/src/compiled/00/66/CTCSoundPlayer_GetPotentialCriteriaStrings_0066bc10.cpp	carried
+includer	006de8c0	rebuild/src/compiled/00/6d/CTCTrophy_OnShowTrophyPerformAction_006de8c0.cpp	../src/compiled/00/6d/CTCTrophy_TerminateMinigame_006de280.cpp	rebuild/src/compiled/00/6d/CTCTrophy_TerminateMinigame_006de280.cpp	carried
+includer	006ddcd0	rebuild/src/compiled/00/6d/CTCTrophy_PlaySoundW_006ddcd0.cpp	../src/compiled/00/6d/CTCTrophy_TerminateMinigame_006de280.cpp	rebuild/src/compiled/00/6d/CTCTrophy_TerminateMinigame_006de280.cpp	carried
+includer	007a4090	rebuild/src/compiled/00/7a/CTCWillLightning_scalardeletingdestructor_007a4090.cpp	../src/compiled/00/7a/CTCWillLightning_CTCWillLightning_007a09b0.cpp	rebuild/src/compiled/00/7a/CTCWillLightning_CTCWillLightning_007a09b0.cpp	carried
+include_gate: 48 changed path(s), 5 includer line(s) (0 not carried, 0 flags_differ); 5 src/compiled include(s) checked in 89 file(s)

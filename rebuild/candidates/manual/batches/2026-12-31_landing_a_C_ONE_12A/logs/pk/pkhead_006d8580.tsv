@@ -1,0 +1,10 @@
+# leaf ?FrameUpdate@CTCHeroExperience@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?ClampToZero@@YAXAAM@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z
+EQ	EQ	006d6570	b,c	pickany	31	31	n	n	?GetExperiencePickUpMultiplier@CTCHeroExperience@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?begin@?$CRetailList@USPickup@@@@QBEPAU?$CListNode@USPickup@@@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@?$CRetailList@USPickup@@@@QBEPAU?$CListNode@USPickup@@@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?erase@?$CRetailList@USPickup@@@@QAEPAU?$CListNode@USPickup@@@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?begin@?$CRetailList@USAttack@@@@QBEPAU?$CListNode@USAttack@@@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@?$CRetailList@USAttack@@@@QBEPAU?$CListNode@USAttack@@@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@?$CRetailList@USAttack@@@@QBE_NXZ

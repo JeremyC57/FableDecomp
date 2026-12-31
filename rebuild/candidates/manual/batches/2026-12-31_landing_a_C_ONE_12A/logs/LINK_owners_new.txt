@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+006de080.obj : error LNK2005: "private: unsigned long __thiscall CTCTrophy::PlaySoundW(class CCharString const &)" (?PlaySoundW@CTCTrophy@@AAEKABVCCharString@@@Z) already defined in 006de280.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_ONE_12A\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

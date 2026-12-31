@@ -9,7 +9,7 @@
 //   CModeThunderLightningStorm; the name is inferred from the CTCPhysicalShieldSpell::ResumeForCutscene sibling (0x0079E520).
 // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (inlined GetInterface, interface 16 = sound),
 //   CDefStringTable::GetString(long) @ 0x009D49B0 on GDefStringTable 0x013CA828, the sound component's PlaySound @ 0x0066BD00,
-//   CCharString::~CCharString @ 0x0099EAE0. g_InvalidSoundHandle @ 0x0129D25C.
+//   CCharString::~CCharString @ 0x0099EAE0. INVALID_SAMPLE_ID @ 0x0129D25C.
 // Layout: PDB CModeThunderLightningStorm (0xd4) with 12-byte retail vectors: Owner thing +0x04, PLightningStormDef PDB +0xac ->
 //   retail +0xa4, LoopingSound PDB +0xd0 -> retail +0xc4. Def LoopingSound (CDefString id) at retail +0x64 (PDB +0x68).
 // Shape: as 0x007A0400 (named sound component in esi, string in its own block sharing the key's frame word).
@@ -21,7 +21,7 @@ public:
     CCharString GetString(long) const;   // 0x009D49B0
 };
 extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)        // 0x013CA828
-extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;      // 0x0129D25C
 class CTCBase;
 class CTCSoundPlayer { public:                               // the thing's interface-16 sound component
 public:
@@ -51,7 +51,7 @@ public:
 
 void NCreatureMode::CModeThunderLightningStorm::StartLoopingSound()
 {
-    if (LoopingSound == g_InvalidSoundHandle) {
+    if (LoopingSound == INVALID_SAMPLE_ID) {
         CTCSoundPlayer* sound;
         if (Owner->GetTC(TCI_SOUND_PLAYER, &sound)) {
             CCharString name = GDefStringTable.GetString(PLightningStormDef->LoopingSound);

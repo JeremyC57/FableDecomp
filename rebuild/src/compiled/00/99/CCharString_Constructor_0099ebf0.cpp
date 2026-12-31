@@ -1,15 +1,17 @@
+// Leaf: ??0CCharString@@QAE@PBDJ@Z
+#define FABLE_RETAIL_CCHARSTRING
 #include "fable_string.h"
 
 CCharString::CCharString(
     const char* text,
     long length)
-    : storage_(0)
+    : PStringData(0)
 {
-    ++g_CCharStringInstanceCount_013BD800;
+    ++NoStrings;
 
-    if (storage_ != 0)
+    if (PStringData != 0)
         UnassignString();
 
     if (text != 0 && text[0] != '\0')
-        storage_ = AllocStringData(text, length);
+        PStringData = AllocStringData(text, length);
 }

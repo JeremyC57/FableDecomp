@@ -12,7 +12,8 @@ namespace
     long g_observedLength = 0;
 }
 
-fable_i32 g_CCharStringInstanceCount_013BD800 = 0;
+long g_noStrings = 0;
+#pragma comment(linker, "/alternatename:?NoStrings@CCharString@@1JA=?g_noStrings@@3JA")
 
 CCharString::~CCharString()
 {
@@ -40,7 +41,7 @@ static CCharStringData* ReadStorage(const CCharString& value)
 
 static void ResetFixture()
 {
-    g_CCharStringInstanceCount_013BD800 = 0;
+    g_noStrings = 0;
     g_allocationCalls = 0;
     g_unassignCalls = 0;
     g_observedText = 0;
@@ -59,7 +60,7 @@ static int VerifyNullAndEmptyStringsStayUnallocated()
         return 2;
     if (g_unassignCalls != 0)
         return 9;
-    if (g_CCharStringInstanceCount_013BD800 != 2)
+    if (g_noStrings != 2)
         return 3;
     return 0;
 }
@@ -80,7 +81,7 @@ static int VerifyNonEmptyStringUsesAllocator()
         return 6;
     if (g_observedLength != -1)
         return 7;
-    if (g_CCharStringInstanceCount_013BD800 != 1)
+    if (g_noStrings != 1)
         return 8;
     return 0;
 }

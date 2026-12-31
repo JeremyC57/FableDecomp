@@ -109,7 +109,7 @@ class CDefStringTable : public CDefStringTablePdb { public:   // naming wave 21:
     CCharString GetString(long)const; //009d49b0
 };
 extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)
-extern unsigned long g_InvalidSoundHandle;
+extern const unsigned long INVALID_SAMPLE_ID;
 
 enum ETCInterfaceType {TC_SOUND_PLAYER=16};
 #include "engine/CVectorMap.h"
@@ -161,6 +161,6 @@ void CModeThunderLightningStorm::OnActivate(){
         CCharString initSound=GDefStringTable.GetString(def->InitSound.TablePos);
         sound->PlayAttachedCriteria(initSound,false,false,false,-1);
     }
-    LoopingSound=0;LoopingSound=g_InvalidSoundHandle;StartLoopingSound();
+    LoopingSound=0;LoopingSound=INVALID_SAMPLE_ID;StartLoopingSound();
 }
 }

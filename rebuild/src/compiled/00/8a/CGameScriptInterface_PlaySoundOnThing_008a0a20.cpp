@@ -34,7 +34,7 @@ struct CThingNative : public CThing { public: void* VTable; unsigned char Base[0
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_SAMPLEBANK_WORLDSEED
 #include "engine/CASoundBank.h"
 #include "engine/CMainGameComponent.h"
-extern unsigned long g_InvalidSoundHandle; //0129D25C
+extern const unsigned long INVALID_SAMPLE_ID; //0129D25C
 class CSoundPair{ public:long FirstSound,LastSound;CSoundPair(long n):FirstSound(n),LastSound(n){}};
 class CSoundInit{ public:float Volume,Pitch,Pan;long NoPlays,PlaybackType;unsigned long GainFaderBits,PitchFaderBits;long OverrideID;CSoundInit():Volume(1.0f),Pitch(1.0f),Pan(0.0f),NoPlays(1),PlaybackType(1),GainFaderBits(0),PitchFaderBits(0),OverrideID(-1){}};
 class CTCSoundPlayer{ public:public:
@@ -45,4 +45,4 @@ unsigned long CGameScriptInterface::PlaySoundOnThing(const CScriptThing& thing,c
  CASoundBank* bank=&CMainGameComponent::Get()->GetSampleBank();long sound=bank->GetSoundIndexFromSymbol(symbol);
  if(sound){CThingNative* owner=static_cast<CThingNative*>(thing.GetPThing());if(owner->UsingComponents[0]&0x10000){ComponentMap* map=&owner->Components;ComponentEntry* it=map->LowerBound((ETCInterfaceType)16);ComponentEntry* end=map->Finish;CTCSoundPlayer* player=static_cast<CTCSoundPlayer*>(((void*)(it==end||it->first>16?end:it)->second));
  CSoundInit init;init.GainFaderBits=0x8010;return player->PlayAttachedSample(CSoundPair(sound),init,true,false,false);
- }}}return g_InvalidSoundHandle;}
+ }}}return INVALID_SAMPLE_ID;}

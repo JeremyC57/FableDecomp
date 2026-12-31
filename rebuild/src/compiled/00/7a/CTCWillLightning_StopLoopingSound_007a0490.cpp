@@ -6,17 +6,17 @@
 //   the handle is invalid); Ego_r.pdb `?StopLoopingSound@CTCWillLightning@@QAEXXZ` / `?StartLoopingSound@...`. Callers
 //   0x007A099B (the ctor block) and 0x007A29B8. The catalog's "CThing_OnLevelUnload" is descriptive.
 // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (inline GetInterface: 0x10 = the sound player,
-//   bitset word +0x20 bit 16), CTCSoundPlayer::StopAttachedSound(unsigned long) 0x0066ADD0. g_InvalidSoundHandle 0x0129D25C.
+//   bitset word +0x20 bit 16), CTCSoundPlayer::StopAttachedSound(unsigned long) 0x0066ADD0. INVALID_SAMPLE_ID 0x0129D25C.
 // Layout: retail CTCWillLightning LoopingSound +0x98 (PDB +0xa4; the PDB list / intelligent pointers are 12 bytes larger).
-// Shape: `sound = LoopingSound; if (sound != g_InvalidSoundHandle) { if (has-0x10) player->StopSample(sound); LoopingSound =
-//   g_InvalidSoundHandle; }` -- the handle is a named local (edi from the compare to the call; reading the member twice
+// Shape: `sound = LoopingSound; if (sound != INVALID_SAMPLE_ID) { if (has-0x10) player->StopSample(sound); LoopingSound =
+//   INVALID_SAMPLE_ID; }` -- the handle is a named local (edi from the compare to the call; reading the member twice
 //   compares against memory); GetInterface stores through the ONE-ternary spelling (the landed CancelAimingWeapon
 //   0x00789FF0 form), which loads the component straight into ecx (`mov ecx,[eax+4]`; the if/assign form goes through
 //   eax); the global is read again for the store.
 // Label correction: catalogued as `CThing_OnLevelUnload`; the body is CTCWillLightning::StopLoopingSound.
 class CTCBase;
 
-extern unsigned long g_InvalidSoundHandle;               // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;               // 0x0129D25C
 
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
@@ -42,10 +42,10 @@ public:
 void CTCWillLightning::StopLoopingSound()
 {
     unsigned long sound = LoopingSound;
-    if (sound != g_InvalidSoundHandle) {
+    if (sound != INVALID_SAMPLE_ID) {
         CTCSoundPlayer* player;
         if (ParentThing->GetTC(TCI_SOUND_PLAYER, &player))
             player->StopAttachedSound(sound);
-        LoopingSound = g_InvalidSoundHandle;
+        LoopingSound = INVALID_SAMPLE_ID;
     }
 }

@@ -1,0 +1,52 @@
+addr       parity           behav  name
+0066a9e0   RELOCATION_MATCH PASS   PlayCollisionSound
+006de080   RELOCATION_MATCH PASS   StartMinigame
+006e3580   RELOCATION_MATCH PASS   PlaySpeech
+0079ce80   RELOCATION_MATCH PASS   PlaySoundW
+00836810   RELOCATION_MATCH PASS   PlaySample
+008ef200   RELOCATION_MATCH PASS   Coin
+0066bd00   RELOCATION_MATCH PASS   PlayAttachedCriteria
+
+WINS: 7
+  0066a9e0 RELOCATION_MATCH CTCSoundPlayer::?PlayCollisionSound@CTCSoundPlayer@@QAEXABVC3DVector@@ABV?$CDefPointer@$$CBVCMaterialDef@@@@1@Z
+  006de080 RELOCATION_MATCH CTCTrophy::?StartMinigame@CTCTrophy@@AAEXXZ
+  006e3580 RELOCATION_MATCH CTCTalk::?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@AAVCASoundBank@@J_NABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@11@Z
+  0079ce80 RELOCATION_MATCH CTCBulletTime::?PlaySoundW@CTCBulletTime@@AAEKABVCCharString@@_N@Z
+  00836810 RELOCATION_MATCH CThingSoundEmitter::?PlaySample@CThingSoundEmitter@@QAEKAAVCASoundBank@@J_NABVCSoundInit@@1@Z
+  008ef200 RELOCATION_MATCH Coin::??0Coin@@QAE@MMPAVCThing@@_N@Z
+  0066bd00 RELOCATION_MATCH CTCSoundPlayer::?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z
+addr       parity           behav  name
+0066bc10   RELOCATION_MATCH PASS   GetPotentialCriteriaStrings
+006de280   RELOCATION_MATCH PASS   TerminateMinigame
+0078ebf0   RELOCATION_MATCH PASS   PlaySoundW
+0079de00   RELOCATION_MATCH PASS   PlaySoundW
+00836840   RELOCATION_MATCH PASS   PlaySoundEvent
+0099ebf0   RELOCATION_MATCH PASS   CCharString
+0066bdf0   RELOCATION_MATCH PASS   PlayUnattachedCriteria
+
+WINS: 7
+  0066bc10 RELOCATION_MATCH CTCSoundPlayer::?GetPotentialCriteriaStrings@CTCSoundPlayer@@AAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+  006de280 RELOCATION_MATCH CTCTrophy::?TerminateMinigame@CTCTrophy@@AAEXXZ
+  0078ebf0 RELOCATION_MATCH CTCDivineWrath::?PlaySoundW@CTCDivineWrath@@AAEKABVCCharString@@_N@Z
+  0079de00 RELOCATION_MATCH CTCPhysicalShieldSpell::?PlaySoundW@CTCPhysicalShieldSpell@@IAEKABVCCharString@@_N@Z
+  00836840 RELOCATION_MATCH CThingSoundEmitter::?PlaySoundEvent@CThingSoundEmitter@@QAEKAAVCASoundBank@@ABVCCharString@@_NAAVCSoundInit@@2@Z
+  0099ebf0 RELOCATION_MATCH CCharString::??0CCharString@@QAE@PBDJ@Z
+  0066bdf0 RELOCATION_MATCH CTCSoundPlayer::?PlayUnattachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@ABVC3DVector@@_N2@Z
+addr       parity           behav  name
+006ddcd0   RELOCATION_MATCH PASS   PlaySoundW
+006de8c0   RELOCATION_MATCH PASS   OnShowTrophyPerformAction
+007940f0   RELOCATION_MATCH PASS   PlaySoundW
+007a09b0   RELOCATION_MATCH PASS   CTCWillLightning
+0088f620   RELOCATION_MATCH PASS   EnableSounds
+0099ed10   RELOCATION_MATCH PASS   GetAsLowerCase
+007a4090   WARN STANDIN_LEAF ??_GCTCWillLightning@@UAEPAXI@Z (catalog CTCWillLightning::`scalar_deleting_destructor'; names another function)
+007a4090   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 7
+  006ddcd0 RELOCATION_MATCH CTCTrophy::?PlaySoundW@CTCTrophy@@AAEKABVCCharString@@@Z
+  006de8c0 RELOCATION_MATCH CTCTrophy::?OnShowTrophyPerformAction@CTCTrophy@@QAEXAAVCThing@@@Z
+  007940f0 RELOCATION_MATCH CTCUnholyPower::?PlaySoundW@CTCUnholyPower@@AAEKABVCCharString@@_N@Z
+  007a09b0 RELOCATION_MATCH CTCWillLightning::??0CTCWillLightning@@QAE@AAVCThing@@@Z
+  0088f620 RELOCATION_MATCH CGameScriptInterface::?EnableSounds@CGameScriptInterface@@UBEX_N@Z
+  0099ed10 RELOCATION_MATCH CCharString::?GetAsLowerCase@CCharString@@QBE?AV1@XZ
+  007a4090 RELOCATION_MATCH CTCWillLightning::??_GCTCWillLightning@@UAEPAXI@Z

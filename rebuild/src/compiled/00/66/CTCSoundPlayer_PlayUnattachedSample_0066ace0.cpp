@@ -64,7 +64,7 @@ public:
     CASoundBank& GetSampleBank() const;         // 0x004C7A80
 };
 #include "engine/CASoundManager.h"                  // PSoundManager 0x013B8394
-extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;      // 0x0129D25C
 unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
 class CRandomGenerator {                        // the landed 0x0066B300 model
 public:
@@ -97,7 +97,7 @@ public:
 unsigned long CTCSoundPlayer::PlayUnattachedSample(long sample, const CSoundInit& init, bool loop, bool attached)
 {
     if (!sample)
-        return g_InvalidSoundHandle;
+        return INVALID_SAMPLE_ID;
     if (PSoundManager) {
         CThing* thing = ParentThing;
         CTCPhysicsBase* physics = thing->PhysicsTC;
@@ -112,5 +112,5 @@ unsigned long CTCSoundPlayer::PlayUnattachedSample(long sample, const CSoundInit
             return emitter->PlaySample(bank, sample, loop, init, attached);
         }
     }
-    return g_InvalidSoundHandle;
+    return INVALID_SAMPLE_ID;
 }

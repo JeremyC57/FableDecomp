@@ -121,7 +121,7 @@ extern "C" void* __fastcall GetWorld(const void* self) { CHECK(self == g_self); 
 #pragma comment(linker, "/alternatename:?GetWorld@CTCBase@@IBEAAVCWorld@@XZ=@GetWorld@4")
 #pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_g_gamePointer")
 #pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A=_g_guiPointer")
-#pragma comment(linker, "/alternatename:?g_InvalidSoundHandle@@3KA=_g_noSound")
+#pragma comment(linker, "/alternatename:?INVALID_SAMPLE_ID@@3KB=_g_noSound")
 static void Add(Part* p, int& n, long type, void* object, bool there) { if (there) { p[n].Type = type; p[n++].Object = object; } }
 int main()
 {

@@ -57,17 +57,17 @@
 #include "engine/CSpecialAbilitiesLightningSpellDef.h"
 #include "engine/CTCWillLightning.h"
 
-extern unsigned long g_InvalidSoundHandle;             // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;             // 0x0129D25C
 
 CTCWillLightning::CTCWillLightning(CThing& parent)
     : CTCBase(parent), WeaponState(0), LeftHandAnim(true), PItemRemoved(0), PrimaryHandEffect(0), SecondaryHandEffect(0),
-      m_tTimer(HERO_ABILITY_LIGHTNING_SPELL, GetParentThing()), StartCostingStamina(false), LoopingSound(g_InvalidSoundHandle),
+      m_tTimer(HERO_ABILITY_LIGHTNING_SPELL, GetParentThing()), StartCostingStamina(false), LoopingSound(INVALID_SAMPLE_ID),
       m_OnhitEveryFrame(0), m_CombatMultiplierTimer(0)
 {
     CTCSpecialAbilities* special_abilities;
     if (GetParentThing().GetTC(&special_abilities))
         special_abilities->LockAbilitiyMutex(HERO_ABILITY_LIGHTNING_SPELL);
-    InitSound = g_InvalidSoundHandle;
+    InitSound = INVALID_SAMPLE_ID;
     long def_index;
     {
         CCharString def_name("SPECIAL_ABILITIES_LIGHTNING_SPELL_DEF");

@@ -1,0 +1,8 @@
+# leaf ?Move@CTCPhysicsRigidBody@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+EQ	EQ	00487050	b,c	pickany	46	46	n	n	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?GetRowY@CMatrix3x4@@QBE?AVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?GetRowZ@CMatrix3x4@@QBE?AVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	79	-	n	n	?TransformVector@CMatrix3x4@@QBEXAAVC3DVector@@@Z

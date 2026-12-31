@@ -1,12 +1,12 @@
 // CTCHeroExperience::FrameUpdate() -- per-frame upkeep: unless the thing manager is paused, count down the multiplier attenuation timer or decay the experience multiplier param (clamped at 0) and fire OnComboMultiplierDecrease when the pickup multiplier drops; age out pickups; remember the param; clear the whole attack history once its last entry is more than three seconds old
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCHeroExperience@@UAEXXZ
 //
 // Retail 0x006D8580, 330 bytes (+6 int3 padding, plain `ret`). Vtable 0x0125F6C4 slot 9 (the catalog's "vfunc_9"; slot 9 of the
 // CTCBase vtable is FrameUpdate).
 // Callees: CTCBase::PeekWorld() const @ 0x00686A80 (twice) and CWorld's const GetThingManager (virtual slot 4, 0x0049E1C0: returns
 // +0x50), CTCHeroExperience::GetActiveComboMultiplierData() const @ 0x006D72D0, _ftol2 @ 0x00BFEA70, OnComboMultiplierDecrease
 // @ 0x006D7E70, free @ 0x00BFEA14 (the erased pickup node), CTCBase::GetWorld() const @ 0x00686A70 (result unused) and the static
-// `__fastcall` CWorld::GetWorldFrame @ 0x0049D870; g_FramesPerSecond @ 0x01375550; float pools 0.0f @ 0x0122DEDC, -3.0f
+// `__fastcall` CWorld::GetWorldFrame @ 0x0049D870; CMainGameComponent::ConstantFPS @ 0x01375550; float pools 0.0f @ 0x0122DEDC, -3.0f
 // @ 0x0125F734, double 1.0 @ 0x01237F00 (the inline GetExperiencePickupMultiplierForParam adds 1.0, not 0.5:
 // the landed 0x006D6570 / 0x006D64B0 models spell 0.5, which the relocation mask hides).
 // Shape: the landed CTCHeroExperience model (GetRoughExperienceLevel 0x006D64B0): the pickup multiplier is the inline
@@ -33,7 +33,8 @@ class CWorld { public:
     virtual CThingManager* GetThingManager();       // slot 3 (0x0049E1B0)
     static long __fastcall GetFrame();         // 0x0049D870
 };
-extern long g_FramesPerSecond;                      // 0x01375550
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#include "engine/CMainGameComponent.h"      // GetConstantFPS() reads ConstantFPS 0x01375550
 
 template <class T> struct CListNode {
     CListNode* _M_next;
@@ -123,7 +124,9 @@ void CTCHeroExperience::FrameUpdate()
         if (ExperienceAttenuationTimer > 0) {
             --ExperienceAttenuationTimer;
         } else {
-            ExperienceMultiplierParam -= GetActiveComboMultiplierData().ExperienceMultiplierParamDecayDeltaPerSecond / g_FramesPerSecond;
+            const CComboMultiplierData& data = GetActiveComboMultiplierData();
+            float decay = data.ExperienceMultiplierParamDecayDeltaPerSecond / CMainGameComponent::GetConstantFPS();
+            ExperienceMultiplierParam -= decay;
             ClampToZero(ExperienceMultiplierParam);
         }
         if (GetExperiencePickUpMultiplier() < oldMultiplier)
@@ -137,9 +140,10 @@ void CTCHeroExperience::FrameUpdate()
     }
     LastExperienceMultiplierParam = ExperienceMultiplierParam;
     long frame = GetWorld().GetFrame();
+    long cull = (long)(CMainGameComponent::GetConstantFPS() * 3.0f);
     if (!AttackHistory.empty()) {
         CListNode<SAttack>* last = AttackHistory.end()->_M_prev;
-        if (last->_M_data.Attribute != -1 && frame > last->_M_data.Frame - (long)(g_FramesPerSecond * -3.0f)) {
+        if (last->_M_data.Attribute != -1 && frame > last->_M_data.Frame + cull) {
             for (CListNode<SAttack>* node = AttackHistory.begin(); node != AttackHistory.end(); node = node->_M_next) {
                 node->_M_data.Attribute = -1;
                 node->_M_data.Frame = 0;

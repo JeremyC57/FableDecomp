@@ -58,7 +58,7 @@ extern "C" unsigned long __fastcall Function(void* self, void* edx, const void* 
 static char g_self[0x60], g_parent[0x80], g_sound[4], g_other[4], g_name[4]; extern "C" { unsigned long g_noSound; }
 extern "C" unsigned long __fastcall PlayCriteria(void* p, void*, const void* name, bool a, bool b, bool c, long d) { CHECK(p == g_sound && name == g_name && a && !b && !c && d == -1); Log("play"); return 0x12345678; }
 #pragma comment(linker, "/alternatename:?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z=@PlayCriteria@28")
-#pragma comment(linker, "/alternatename:?g_InvalidSoundHandle@@3KA=_g_noSound")
+#pragma comment(linker, "/alternatename:?INVALID_SAMPLE_ID@@3KB=_g_noSound")
 int main()
 {
     for (int k = 0; k < 8; ++k) {

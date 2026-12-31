@@ -9,7 +9,7 @@
 //   both are called from the lightning update code at 0x007A1B20.
 // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (inlined GetInterface, interface 16 = sound),
 //   CDefStringTable::GetString(long) @ 0x009D49B0 on GDefStringTable 0x013CA828, the sound component's PlaySound @ 0x0066BD00,
-//   CCharString::~CCharString @ 0x0099EAE0. g_InvalidSoundHandle @ 0x0129D25C.
+//   CCharString::~CCharString @ 0x0099EAE0. INVALID_SAMPLE_ID @ 0x0129D25C.
 // Layout: PDB CTCWillLightning (0xf0): m_lspDef +0x28 (CDefPointer<CSpecialAbilitiesLightningSpellDef>), LoopingSound PDB +0xa4,
 //   retail +0x98 (the PDB list/intelligent-pointer members are 12 bytes larger than retail's). Def LoopingSound (CDefString id)
 //   at retail +0x114 (PDB +0x158).
@@ -24,7 +24,7 @@ class CDefStringTable { public:
     CCharString GetString(long id) const;             // 0x009D49B0
 };
 extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)        // 0x013CA828
-extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;      // 0x0129D25C
 class CTCBase;
 class CTCSoundPlayer { public:
     unsigned long PlayAttachedCriteria(CCharString const&a0, bool a1, bool a2, bool a3, long a4);   // 0x0066BD00 (Ego_r.pdb ?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z)
@@ -76,7 +76,7 @@ class CTCWillLightning { public:
 
 void CTCWillLightning::StartLoopingSound()
 {
-    if (LoopingSound == g_InvalidSoundHandle) {
+    if (LoopingSound == INVALID_SAMPLE_ID) {
         CTCSound* sound;
         if (ParentThing->GetInterface(&sound, 16)) {
             CCharString name = GDefStringTable.GetString(m_lspDef->LoopingSound);

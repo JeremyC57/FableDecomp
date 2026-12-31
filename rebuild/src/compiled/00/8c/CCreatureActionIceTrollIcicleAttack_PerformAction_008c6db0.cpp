@@ -23,7 +23,7 @@
 //   <CSnowTrollDef> 0x008C7A70, CTCDExplosiveTrail::Create 0x008100D0 (Ego_r ?Create@CTCDExplosiveTrail@@SIPAVCThing@@JABVC3DVector@@0PBV2@@Z),
 //   CTCDExplosiveTrail::AddThingToIgnore(CThing&) 0x00810970 (Ego_r 0x0080B430; landed as the descriptive
 //   CUnprovenDriverOwner_00810970::AppendTrackedThing -> NAME_FIXES.tsv), __ftol2.
-// Globals: g_framesPerSecond 0x01375550 (long), DELTA_NOTIONAL_ZERO 0x0129BA3C (1e-4f; no PDB name).
+// Globals: CMainGameComponent::ConstantFPS 0x01375550 (long), DELTA_NOTIONAL_ZERO 0x0129BA3C (1e-4f; no PDB name).
 #include "fable_compiler.h"
 class CBaseObject { public: virtual void v00(); };
 #include "fable_string.h"
@@ -48,7 +48,8 @@ class C3DVector { public:
 inline float operator*(const C3DVector& a, const C3DVector& b) { return a.X * b.X + a.Y * b.Y + a.Z * b.Z; }
 class CRightHandedSet { public: C3DVector Up, Forward; };
 extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f; no PDB name)
-extern long g_framesPerSecond;                            // 0x01375550
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#include "engine/CMainGameComponent.h"      // GetConstantFPS() reads ConstantFPS 0x01375550
 
 class CTCPhysicsBase { public:
     virtual void v00();
@@ -203,7 +204,8 @@ void CCreatureAction_IceTrollIcicleAttack::PerformAction()
             pos = dummyPos;
         if (IS_THING_ALIVE(PTarget)) {
             C3DVector velocity = PTarget->GetPhysicsTC()->Position - PTarget->GetPhysicsTC()->OldPosition;
-            direction = velocity * (float)(long)(float)g_framesPerSecond + PTarget->GetPos() - pos;
+            long frames = (long)(CMainGameComponent::GetConstantFPS() * 1.0f);
+            direction = velocity * (float)frames + PTarget->GetPos() - pos;
         }
     }
     direction.Z = 0.0f;

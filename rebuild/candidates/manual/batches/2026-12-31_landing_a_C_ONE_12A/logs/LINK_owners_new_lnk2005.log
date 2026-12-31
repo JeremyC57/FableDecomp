@@ -1,0 +1,1 @@
+006de080.obj : error LNK2005: "private: unsigned long __thiscall CTCTrophy::PlaySoundW(class CCharString const &)" (?PlaySoundW@CTCTrophy@@AAEKABVCCharString@@@Z) already defined in 006de280.obj

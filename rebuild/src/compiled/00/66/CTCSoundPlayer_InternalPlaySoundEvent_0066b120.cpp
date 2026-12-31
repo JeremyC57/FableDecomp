@@ -57,7 +57,7 @@ public:
 };
 
 #include "engine/CASoundManager.h"                  // PSoundManager 0x013B8394
-extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;      // 0x0129D25C
 unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
 class CRandomGenerator {                        // the landed 0x0066B300 model
 public:
@@ -103,5 +103,5 @@ unsigned long CTCSoundPlayer::InternalPlaySoundEvent(CASoundBank& bank, const CC
             return emitter->PlaySoundEvent(bank, name, loop, init, attached);
         }
     }
-    return g_InvalidSoundHandle;
+    return INVALID_SAMPLE_ID;
 }

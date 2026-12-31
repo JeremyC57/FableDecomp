@@ -89,7 +89,7 @@
 #include "engine/CTCTrophy.h"
 #include "engine/ThingAlive.h"
 
-extern unsigned long g_InvalidSoundHandle;                               // 0x0129D25C (the established descriptive spelling)
+extern const unsigned long INVALID_SAMPLE_ID;                            // 0x0129D25C (descriptive name)
 
 // CTCTrophy::PlaySoundW 0x006DDCD0 (landed): the body of this TU, defined ahead of the row as in retail (the chunk 2007 rows' form),
 // where VC7.1 expands it at both score sites.

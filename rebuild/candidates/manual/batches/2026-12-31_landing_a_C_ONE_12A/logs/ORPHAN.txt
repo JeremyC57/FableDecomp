@@ -1,0 +1,20 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13109 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 33258 landed candidate objects
+orphan check: 1 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 36573 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33258 hits (3316 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?g_ArcCosTable@@3PAMA: 0 landed objects define or reference it, 0 not cleared
+  ?g_BribedWhistleFirstMax@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_BribedWhistleFirstMin@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_BribedWhistleRepeatMax@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_BribedWhistleRepeatMin@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CCharStringInstanceCount@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CCharStringInstanceCount_013BD800@@3HA: 0 landed objects define or reference it, 0 not cleared
+  ?g_DrunkennessSoberRate@@3MA: 0 landed objects define or reference it, 0 not cleared
+  ?g_FramesPerSecond@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_InvalidSoundHandle@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_InvalidSoundHandle@@3KB: 0 landed objects define or reference it, 0 not cleared
+  ?g_bSoundEnabled@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_framesPerSecond@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_soundsEnabledFlag@@3EA: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,8 @@
+?ClampToZero@@YAXAAM@Z
+?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z
+?begin@?$CRetailList@USAttack@@@@QBEPAU?$CListNode@USAttack@@@@XZ
+?begin@?$CRetailList@USPickup@@@@QBEPAU?$CListNode@USPickup@@@@XZ
+?empty@?$CRetailList@USAttack@@@@QBE_NXZ
+?end@?$CRetailList@USAttack@@@@QBEPAU?$CListNode@USAttack@@@@XZ
+?end@?$CRetailList@USPickup@@@@QBEPAU?$CListNode@USPickup@@@@XZ
+?erase@?$CRetailList@USPickup@@@@QAEPAU?$CListNode@USPickup@@@@PAU2@@Z

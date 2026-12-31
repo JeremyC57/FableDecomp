@@ -6,8 +6,9 @@
 // Flags: none
 // Retail: 0x0066A9E0, 626 bytes (ret 0Ch).
 // Names: Ego_r / FableWin ?PlayCollisionSound@CTCSoundPlayer@@...; Ego_d parameters pos / pmaterial1 / pmaterial2 and the block locals
-//        bank (CASoundBank&) and first_part (CCharString). Globals: the same-TU landed spellings g_bSoundEnabled 0x0137E974 and
-//        g_InvalidSoundHandle 0x0129D25C (descriptive; no PDB data name found).
+//        bank (CASoundBank&) and first_part (CCharString). Globals: the same-TU landed spellings EnableCriteriaSounds 0x0137E974 and
+//        INVALID_SAMPLE_ID 0x0129D25C (descriptive; no PDB data name found).
+#define FABLE_RETAIL_CTCSOUNDPLAYER_ENABLECRITERIASOUNDS
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -30,13 +31,12 @@
 #include "engine/CMaterialDef.h"
 #include "engine/CThing.h"
 #include "engine/CTCSoundPlayer.h"
-extern bool          g_bSoundEnabled;                  // 0x0137E974
-extern const unsigned long g_InvalidSoundHandle;             // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;             // 0x0129D25C
 
 void CTCSoundPlayer::PlayCollisionSound(const C3DVector& pos, const CDefPointer<const CMaterialDef>& pmaterial1,
                                         const CDefPointer<const CMaterialDef>& pmaterial2)
 {
-    if (g_bSoundEnabled)
+    if (EnableCriteriaSounds)
     {
         CASoundBank& bank = GetParentThing().GetSampleBank();
         CCharString first_part("SE_COLLISION;");
@@ -52,9 +52,9 @@ void CTCSoundPlayer::PlayCollisionSound(const C3DVector& pos, const CDefPointer<
             FABLE_RETAIL_ASSERT(pmaterial1.Get());
             InternalPlaySoundEventAtPos(bank, pos, first_part + pmaterial1->GetInstantiationName(), false, false);
         }
-        else if (InternalPlaySoundEventAtPos(bank, pos, first_part + pmaterial1->GetInstantiationName() + ";" + pmaterial2->GetInstantiationName(), false, false) == g_InvalidSoundHandle)
+        else if (InternalPlaySoundEventAtPos(bank, pos, first_part + pmaterial1->GetInstantiationName() + ";" + pmaterial2->GetInstantiationName(), false, false) == INVALID_SAMPLE_ID)
         {
-            if (InternalPlaySoundEventAtPos(bank, pos, first_part + pmaterial1->GetInstantiationName(), false, false) == g_InvalidSoundHandle)
+            if (InternalPlaySoundEventAtPos(bank, pos, first_part + pmaterial1->GetInstantiationName(), false, false) == INVALID_SAMPLE_ID)
                 InternalPlaySoundEventAtPos(bank, pos, first_part + pmaterial2->GetInstantiationName(), false, false);
         }
     }

@@ -6,7 +6,7 @@
 //   CBasicString<char>::Compare 0x00411570 (same-TU noinline body below, called from __find), CCharString::operator= 0x0099EFB0,
 //   CTCSoundPlayer::PlayAttachedSample(CASoundBank&,...) 0x0066B300, CTCBase::GetWorld 0x00686A70, NSpeechGainManager::OnDialogueStart 0x006E31E0,
 //   CDefClassBase::GetSubDef<CEntitySoundDef> 0x0065F604, CTCSoundPlayer::SetSpecificSamplePitch 0x0066AFA0, CTCTalk::PlayLipMovement 0x006E29A0,
-//   CTCTalk::GetSpeechDurationInFrames 0x006E2940. Data: g_InvalidSoundHandle 0x0129D25C.
+//   CTCTalk::GetSpeechDurationInFrames 0x006E2940. Data: INVALID_SAMPLE_ID 0x0129D25C.
 // Header overlay: hdr/ (FABLE_HDR_OVERLAY), see hdr/README.md.
 // Leaf: ?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@AAVCASoundBank@@J_NABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@11@Z
 #include "fable_compiler.h"
@@ -109,7 +109,7 @@ __declspec(noinline) _RandomAccessIter __fastcall __find(_RandomAccessIter __fir
 #pragma auto_inline(on)
 }
 
-extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;      // 0x0129D25C
 
 CTCTalk::ESpeechPlaybackResult CTCTalk::PlaySpeech(CASoundBank& bank, long sample, bool b, const CCharString& narrator,
                                                    NSpeechGainManager::EDialogueLayer layer, bool in2D, bool c)
@@ -124,7 +124,7 @@ CTCTalk::ESpeechPlaybackResult CTCTalk::PlaySpeech(CASoundBank& bank, long sampl
     CSoundInit init;
     init.GainFaderBits = 0x8040;
     SampleID = player->PlayAttachedSample(bank, CSoundPair(sample), init, true, b, in2D);
-    if (SampleID != g_InvalidSoundHandle)
+    if (SampleID != INVALID_SAMPLE_ID)
     {
         CThing& thing = *ParentThing;
         NSpeechGainManager::OnDialogueStart(GetWorld(), thing, SampleID, layer);

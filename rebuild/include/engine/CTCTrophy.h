@@ -104,7 +104,7 @@ public:
 #ifdef FABLE_RETAIL_CTCTROPHY_PLAYSOUND_BODY_PASS26
 #include "engine/CThing.h"
 #include "engine/CTCSoundPlayer.h"
-extern unsigned long g_InvalidSoundHandle;
+extern const unsigned long INVALID_SAMPLE_ID;
 // Original PlaySoundW0249ed50, native006ddcd0; names from original scoped locals.
 inline unsigned long CTCTrophy::PlaySoundW(const CCharString& sound) {
  if(ParentThing->HasTC(TCI_SOUND_PLAYER)) {
@@ -114,7 +114,7 @@ inline unsigned long CTCTrophy::PlaySoundW(const CCharString& sound) {
    return handle;
   }
  }
- return g_InvalidSoundHandle;
+ return INVALID_SAMPLE_ID;
 }
 #endif
 FABLE_STATIC_ASSERT_AT(77, offsetof(CTCTrophy, PDef) == 0x0c);

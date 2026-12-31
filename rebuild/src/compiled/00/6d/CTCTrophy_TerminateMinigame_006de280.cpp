@@ -144,7 +144,7 @@ bool __fastcall IsAwareOfThingIndirectly(const CThingAICreature* creature, const
 template <>
 void std::list<CIntelligentPointer<CThingAICreature> >::push_back(const CIntelligentPointer<CThingAICreature>& x);
 
-extern unsigned long g_InvalidSoundHandle;                               // 0x0129D25C (the established descriptive spelling)
+extern const unsigned long INVALID_SAMPLE_ID;                            // 0x0129D25C (descriptive name)
 
 // CTCTrophy::PlaySoundW 0x006DDCD0 (landed): the body of this TU, defined ahead of the row as in retail, where VC7.1 expands it at
 // the all-witnesses site below (0x006DED90..0x006DEDDE: the presence word tested twice, then PlayAttachedCriteria).
@@ -154,7 +154,7 @@ unsigned long CTCTrophy::PlaySoundW(const CCharString& name)
     CTCSoundPlayer* sound;
     if (ParentThing->HasTC(TCI_SOUND_PLAYER) && ParentThing->GetTC(TCI_SOUND_PLAYER, &sound))
         return sound->PlayAttachedCriteria(name, true, false, false, -1);
-    return g_InvalidSoundHandle;
+    return INVALID_SAMPLE_ID;
 }
 
 void CTCTrophy::TerminateMinigame()

@@ -1,5 +1,5 @@
 // CTCOracleMinigame::PlaySoundW(const CCharString& sound) -- play a sample-bank sound by symbol on the minigame thing's sound player (interface 0x10): the symbol's index as a one-sound pair with default play settings; the invalid handle when the thing has no player or the symbol is unknown
-// Leaf: PlaySoundW
+// Leaf: ?PlaySoundW@CTCOracleMinigame@@QAEKABVCCharString@@@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -8,7 +8,7 @@
 // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020, CASoundBank::GetSoundIndexFromSymbol(const CCharString&)
 //   const @ 0x00A01920 (CMainGameComponent::Get() @ 0x013B86A0 ->PSampleBank +0x10), CTCSoundPlayer::PlayAttachedSample(const CSoundPair&,
 //   const CSoundInit&, bool, bool, bool) @ 0x0066B280 (PDB QAEKABVCSoundPair@@ABVCSoundInit@@_N22@Z; three landed callers declare it
-//   `void PlaySound(...)`, but the result is this function's return value). g_InvalidSoundHandle @ 0x0129D25C.
+//   `void PlaySound(...)`, but the result is this function's return value). INVALID_SAMPLE_ID @ 0x0129D25C.
 // Layout: Ego_r.pdb CSoundPair {FirstSound, LastSound}, CSoundInit {Volume, Pitch, Pan, NoPlays, PlaybackType, GainFaderBits,
 //   PitchFaderBits, OverrideID} (defaults 1, 1, 0, 1, 1, 0, 0, -1, as the landed SetWhatsThatSound 0x0093C600 block).
 // Shape: the out-parameter GetInterface keeps the player in esi; the sample bank is read into a named local before the
@@ -18,7 +18,7 @@ class CTCBase;
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
-extern unsigned long g_InvalidSoundHandle;              // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;              // 0x0129D25C
 class CASoundBank { public:
     long GetSoundIndexFromSymbol(const CCharString& symbol) const;   // 0x00A01920
 };
@@ -72,5 +72,5 @@ unsigned long CTCOracleMinigame::PlaySoundW(const CCharString& sound)
             return player->PlayAttachedSample(CSoundPair(index, index), CSoundInit(), true, false, false);
         }
     }
-    return g_InvalidSoundHandle;
+    return INVALID_SAMPLE_ID;
 }

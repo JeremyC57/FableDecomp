@@ -1,0 +1,14 @@
+?g_ArcCosTable@@3PAMA	013cb530
+?g_BribedWhistleFirstMax@@3JA	0138cb9c
+?g_BribedWhistleFirstMin@@3JA	0138cb98
+?g_BribedWhistleRepeatMax@@3JA	0138cba4
+?g_BribedWhistleRepeatMin@@3JA	0138cba0
+?g_CCharStringInstanceCount@@3JA	013bd800
+?g_CCharStringInstanceCount_013BD800@@3HA	013bd800
+?g_DrunkennessSoberRate@@3MA	0137cbd8
+?g_FramesPerSecond@@3JA	01375550
+?g_InvalidSoundHandle@@3KA	0129d25c
+?g_InvalidSoundHandle@@3KB	0129d25c
+?g_bSoundEnabled@@3_NA	0137e974
+?g_framesPerSecond@@3JA	01375550
+?g_soundsEnabledFlag@@3EA	0137e974

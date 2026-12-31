@@ -21,7 +21,6 @@ void* __cdecl operator new(unsigned int size);         // 0x00BFEA1A
 void __cdecl operator delete(void* block);             // 0x00BFE9BC
 void __cdecl operator delete[](void* block);           // 0x00BFEB1C
 
-extern long g_CCharStringInstanceCount;                // 0x013BD800
 
 #pragma pack(push, 1)
 template <class> class CBasicString; template <> class CBasicString<char> { public:                              // CBasicString<char>, 13 bytes
@@ -48,11 +47,13 @@ class CCharStringData { public:                               // 17 bytes
 #pragma pack(pop)
 
 class CCharString {
+protected:
+    static long NoStrings;                             // 0x013BD800
 public:
     CCharStringData* PStringData;
     CCharString(const CCharString& other) : PStringData(0)
     {
-        ++g_CCharStringInstanceCount;
+        ++NoStrings;
         if (&other != this) {
             if (PStringData)
                 UnassignString();
@@ -68,7 +69,7 @@ public:
             if (--PStringData->NoRefs <= 0)
                 delete PStringData;
         }
-        --g_CCharStringInstanceCount;
+        --NoStrings;
     }
     protected: void UnassignString(); public:                             // 0x0099E9B0
     protected:

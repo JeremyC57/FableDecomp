@@ -29,6 +29,7 @@
 // Descriptive: g_bPlayAnimationSoundEvents 0x01375758 (a .data bool, read only at 0x0066B383; no name in either PDB);
 //   CThingSoundEmitter::StopAllCriteriaContainingString (see the header); CEngineThemeDef is a local model (no shared header; the
 //   same text as landed 0x007F0300).
+#define FABLE_RETAIL_CTCSOUNDPLAYER_ENABLECRITERIASOUNDS
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
@@ -85,9 +86,8 @@
 #include "engine/CTCSoundPlayer.h"
 
 class CASoundBank;
-extern bool g_bSoundEnabled;                       // 0x0137E974
 extern bool g_bPlayAnimationSoundEvents;           // 0x01375758 (descriptive)
-extern const unsigned long g_InvalidSoundHandle;   // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;   // 0x0129D25C
 bool __fastcall GFWorld3DDistanceSmallerThan(const C3DVector& a, const C3DVector& b, float distance);   // 0x006614F0
 class CEngineThemeDef : public CDefClassBase { public:            // Ego_r.pdb CEngineThemeDef (no shared header); retail offsets
     unsigned char _pad_0x25[0x8c - 0x25];
@@ -96,7 +96,7 @@ class CEngineThemeDef : public CDefClassBase { public:            // Ego_r.pdb C
 
 void CTCSoundPlayer::PlayAllSoundEvents()
 {
-    if (!g_bSoundEnabled || !g_bPlayAnimationSoundEvents ||
+    if (!EnableCriteriaSounds || !g_bPlayAnimationSoundEvents ||
         !GFWorld3DDistanceSmallerThan(CMainGameComponent::Get()->PeekWorld().GetGameLODCentre(), GetParentThing().GetPos(), AnimCriteriaClipDistance))
     {
         return;
@@ -187,24 +187,24 @@ void CTCSoundPlayer::PlayAllSoundEvents()
                                     if (extra_tag != "")
                                     {
                                         CCharString sound_name_and_voice = sound_name + ";" + voice_name + ";" + extra_tag;
-                                        if (InternalPlaySoundEvent(bank, sound_name_and_voice, false, false, false, -1) != g_InvalidSoundHandle)
+                                        if (InternalPlaySoundEvent(bank, sound_name_and_voice, false, false, false, -1) != INVALID_SAMPLE_ID)
                                             played_sound = true;
                                     }
                                     else
                                     {
                                         CCharString sound_name_and_voice = sound_name + ";" + voice_name;
-                                        if (InternalPlaySoundEvent(bank, sound_name_and_voice, false, false, false, -1) != g_InvalidSoundHandle)
+                                        if (InternalPlaySoundEvent(bank, sound_name_and_voice, false, false, false, -1) != INVALID_SAMPLE_ID)
                                             played_sound = true;
                                     }
                                 }
                                 if (!played_sound)
                                 {
                                     CCharString sound_name_and_tag_name_and_material = sound_name + ";" + material_name + ";" + extra_tag;
-                                    if (InternalPlaySoundEvent(bank, sound_name_and_tag_name_and_material, false, false, false, -1) == g_InvalidSoundHandle)
+                                    if (InternalPlaySoundEvent(bank, sound_name_and_tag_name_and_material, false, false, false, -1) == INVALID_SAMPLE_ID)
                                     {
                                         CCharString sound_name_and_material = sound_name + ";" + material_name;
-                                        if (InternalPlaySoundEvent(bank, sound_name_and_material, false, false, false, -1) == g_InvalidSoundHandle)
-                                            if (InternalPlaySoundEvent(bank, sound_name, false, false, false, -1) == g_InvalidSoundHandle)
+                                        if (InternalPlaySoundEvent(bank, sound_name_and_material, false, false, false, -1) == INVALID_SAMPLE_ID)
+                                            if (InternalPlaySoundEvent(bank, sound_name, false, false, false, -1) == INVALID_SAMPLE_ID)
                                                 InternalPlaySoundEvent(bank, loop_event_name, false, false, false, -1);
                                     }
                                 }

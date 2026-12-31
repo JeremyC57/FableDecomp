@@ -29,7 +29,7 @@
 //   gone, so the inline CCharString::operator== arm calls the Ego_r.pdb 0x0040C910 / FableWin.pdb 0x01899D90 ??8?$CBasicString@D@@QBE_NPBD@Z
 //   (was ??8CBasicStringChar@@QBE_NPBD@Z; declaration only, no copy defined, as at HEAD). The three same-TU bodies are now definitions of
 //   the header's members: ReleaseData -> the PDB protected ?UnassignString@CCharString@@IAEXXZ (0x0099E9B0), and the counter
-//   g_CCharStringLiveCount -> the header's g_CCharStringInstanceCount_013BD800 (0x013BD800, the 0x0099EAE0 owner's spelling). Each copy
+//   0x013BD800 is CCharString::NoStrings (public in the three PDBs). Each copy
 //   equals its owner (bytes and relocation targets: 87 / 12 / 61). UnassignString stays out of line in its two TU-mates as in retail
 //   through a guarded __declspec(noinline) on its definition (HEAD: the auto_inline(off) region; inside that region VC7.1 calls the
 //   header's ??_GCCharStringData instead of expanding delete data: 43 v 87).
@@ -67,14 +67,14 @@ inline void CCharString::UnassignString()                                       
 inline CCharString::~CCharString()                                                     // 0x0099EAE0
 {
     UnassignString();
-    --g_CCharStringInstanceCount_013BD800;
+    --NoStrings;
 }
 
 // Fidelity: same-TU strong definition of 0x0099EC30 (retail TU-mate)
 inline CCharString::CCharString(const CCharString& other)                              // 0x0099EC30
 {
     PStringData = 0;
-    ++g_CCharStringInstanceCount_013BD800;
+    ++NoStrings;
     if (&other != this) {
         if (PStringData != 0)
             UnassignString();

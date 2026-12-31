@@ -1,0 +1,7 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetRowY@CMatrix3x4@@QBE?AVC3DVector@@XZ
+?GetRowZ@CMatrix3x4@@QBE?AVC3DVector@@XZ
+?TransformVector@CMatrix3x4@@QBEXAAVC3DVector@@@Z

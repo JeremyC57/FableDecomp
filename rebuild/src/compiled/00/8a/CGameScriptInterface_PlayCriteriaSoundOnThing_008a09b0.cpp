@@ -1,7 +1,7 @@
 // CGameScriptInterface::PlayCriteriaSoundOnThing(const CScriptThing& thing, const CCharString& sound) const -- play a criteria sound through the valid thing's sound component (kind 0x10) and return its handle (the invalid handle otherwise)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008A09B0, length 108 bytes.
 // Callees: the script thing's slots 75 (+0x12c) and 11 (+0x2c), the component-map LowerBound @ 0x0040F020,
-//          the component's sound player @ 0x0066BD00 (manifest "CSoundInfo::PlaySound"); g_InvalidSoundHandle @ 0x0129D25C.
+//          the component's sound player @ 0x0066BD00 (manifest "CSoundInfo::PlaySound"); INVALID_SAMPLE_ID @ 0x0129D25C.
 // Shape: the out-parameter component lookup (`mov eax,[eax+4] ; pushes ; mov ecx,eax`).
 // Leaf: ?PlayCriteriaSoundOnThing@CGameScriptInterface@@UBEKABVCScriptThing@@ABVCCharString@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
@@ -100,7 +100,7 @@ FABLE_FORCEINLINE bool IsThingAlive(const CScriptThing& thing)   // the thing ex
     CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
     return t && !t->m_dead;
 }
-extern unsigned long g_InvalidSoundHandle;         // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;         // 0x0129D25C
 class CTCSoundPlayer { public:
 public:
     unsigned long PlayAttachedCriteria(const CCharString&, bool, bool, bool, long);   // 0x0066BD00
@@ -115,5 +115,5 @@ unsigned long CGameScriptInterface::PlayCriteriaSoundOnThing(const CScriptThing&
     CTCSoundPlayer* tc;
     if (thing.IsAlive() && GetTCOut(((CThing_Retail*)thing.GetPThing()), 0x10, &tc))
         return tc->PlayAttachedCriteria(sound, true, 0, 0, -1);
-    return g_InvalidSoundHandle;
+    return INVALID_SAMPLE_ID;
 }

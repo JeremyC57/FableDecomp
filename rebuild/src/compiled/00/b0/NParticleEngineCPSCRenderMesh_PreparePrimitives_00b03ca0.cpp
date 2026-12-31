@@ -92,7 +92,7 @@
 #include "engine/GFFastFloatToLong.h"
 #include "engine/GFFloatToLongCeil.h"
 #include "engine/GFPackFloat.h"
-extern float g_ArcCosTable[1026];       // 0x013CB530
+extern float GFastArcCosTable[1026];    // 0x013CB530 (the PDB name engine/GFFastArcCos.h binds)
 extern float GFastCosTable[1025];       // 0x013CD550 (the PDB name engine/GFFastCos.h binds; one address, one name)
 // GFFastArcCos / GFFastSin in the one-expression text of the landed rows 0x00AA3560 / 0x00AA3C50 / 0x00A4D920 / 0x00AA3390 (0x00AA0090 names a/b; that text keeps both table values in registers here, retail folds them); SetSlerpFromIdentity body as landed.
 FABLE_FORCEINLINE float __fastcall GFFastArcCos(float cosine)
@@ -100,7 +100,7 @@ FABLE_FORCEINLINE float __fastcall GFFastArcCos(float cosine)
     cosine = (cosine + 1.0f) * 512.5f;
     long i = GFFloatToLongNear(cosine - 0.5f);
     float frac = cosine - (float)i;
-    return ((1.0f - frac) * g_ArcCosTable[i] + frac * g_ArcCosTable[i + 1]) * 0.15915494f;
+    return ((1.0f - frac) * GFastArcCosTable[i] + frac * GFastArcCosTable[i + 1]) * 0.15915494f;
 }
 FABLE_FORCEINLINE float __fastcall GFFastSin(float angle)
 {

@@ -5,14 +5,14 @@
 // Identity (proven): Ego_r.pdb ?PlaySoundW@CTCFireheartMinigame@@QAEKABVCCharString@@@Z (public; PlaySoundW is windows.h's
 //   PlaySound); its caller is CTCFireheartMinigame::DelayedQuit 0x007E7AC0. The manifest's "CTCBetting::PlaySoundW" is propagated across byte-identical bodies.
 // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (inline CThing::GetInterface, interface 16),
-//   CTCSoundPlayer::PlayAttachedCriteria(const CCharString&, bool, bool, bool, long) 0x0066BD00; g_InvalidSoundHandle 0x0129D25C.
+//   CTCSoundPlayer::PlayAttachedCriteria(const CCharString&, bool, bool, bool, long) 0x0066BD00; INVALID_SAMPLE_ID 0x0129D25C.
 // Shape (family M163, representative 0x005EA950): `CTCSoundPlayer* sound; if (ParentThing->GetInterface(&sound, 16)) return
-//   sound->PlayAttachedCriteria(name, true, false, false, -1); return g_InvalidSoundHandle;` -- the landed
+//   sound->PlayAttachedCriteria(name, true, false, false, -1); return INVALID_SAMPLE_ID;` -- the landed
 //   CTCWillLightning::StartLoopingSound 0x007A0400 GetInterface; the interface key in the `push ecx` word. Speed TU.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
-extern unsigned long g_InvalidSoundHandle;                // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;                // 0x0129D25C
 class CTCBase;
 class CTCSoundPlayer {
 public:
@@ -34,5 +34,5 @@ unsigned long CTCFireheartMinigame::PlaySoundW(const CCharString& name)
     CTCSoundPlayer* sound;
     if (ParentThing->GetTC(TCI_SOUND_PLAYER, &sound))
         return sound->PlayAttachedCriteria(name, true, false, false, -1);
-    return g_InvalidSoundHandle;
+    return INVALID_SAMPLE_ID;
 }

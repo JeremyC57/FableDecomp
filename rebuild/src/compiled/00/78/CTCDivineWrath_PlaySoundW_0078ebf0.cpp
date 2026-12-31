@@ -5,7 +5,7 @@
 // TCI_SOUND_PLAYER on the thing's interface map at +0x44), CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("SIMPLE_NOISE"
 // @ 0x01268A5C), CThingCreatureBase::MakeNoise(const CCharString&) @ 0x00662110, ~CCharString @ 0x0099EAE0,
 // CTCSoundPlayer::PlayAttachedCriteria(const CCharString&, bool, bool, bool, long) @ 0x0066BD00 (name, false, loop, false, -1).
-// Global 0x0129D25C = the invalid sound handle (g_InvalidSoundHandle, as the landed CTCBulletTime::PlaySoundW 0x0079CE80).
+// Global 0x0129D25C = the invalid sound handle (INVALID_SAMPLE_ID, as the landed CTCBulletTime::PlaySoundW 0x0079CE80).
 // Shape: the landed CTCBulletTime::PlaySoundW (0x0079CE80) with a noise in between: the parent is a named local (edi), the player is
 // taken right after the lookup (esi) and the noise name is a CCharString in its own `{}` block, sharing the lookup key's `push ecx`
 // frame word. The name is the Unicode-renamed "PlaySound" (windows.h maps it to PlaySoundW).
@@ -33,7 +33,7 @@
 #include "engine/CTCSoundPlayer.h"
 #include "engine/CTCDivineWrath.h"
 
-extern unsigned long g_InvalidSoundHandle;          // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;          // 0x0129D25C
 
 unsigned long CTCDivineWrath::PlaySoundW(const CCharString& name, bool loop)
 {
@@ -46,5 +46,5 @@ unsigned long CTCDivineWrath::PlaySoundW(const CCharString& name, bool loop)
         }
         return sounds->PlayAttachedCriteria(name, false, loop, false, -1);
     }
-    return g_InvalidSoundHandle;
+    return INVALID_SAMPLE_ID;
 }

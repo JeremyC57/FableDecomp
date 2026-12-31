@@ -22,12 +22,12 @@
 #include "engine/CTCPhysicalShieldSpell.h"
 #include "engine/CTCSoundPlayer.h"
 
-extern unsigned long g_InvalidSoundHandle;          // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;          // 0x0129D25C
 
 unsigned long CTCPhysicalShieldSpell::PlaySoundW(const CCharString& name, bool loop)
 {
     CTCSoundPlayer* sounds;
     if (ParentThing->GetTC(TCI_SOUND_PLAYER, &sounds))
         return sounds->PlayAttachedCriteria(name, false, loop, false, -1);
-    return g_InvalidSoundHandle;
+    return INVALID_SAMPLE_ID;
 }

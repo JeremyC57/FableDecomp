@@ -9,11 +9,11 @@
 #define FABLE_RETAIL_CTHINGSOUNDEMITTER_SOUNDEMITTER
 #include "engine/CASoundManager.h"
 #include "engine/CThingSoundEmitter.h"
-extern unsigned long g_InvalidSoundHandle;                // 0x0129D25C (the landed spelling)
+extern const unsigned long INVALID_SAMPLE_ID;                // 0x0129D25C (the landed spelling)
 
 unsigned long CThingSoundEmitter::PlaySoundEvent(CASoundBank& bank, const CCharString& name, bool loop, CSoundInit& init, bool attached)
 {
     if (PSoundManager && !IsDead())
         return PSoundEmitter->PlaySoundEvent(bank, name, loop, init, attached);
-    return g_InvalidSoundHandle;
+    return INVALID_SAMPLE_ID;
 }

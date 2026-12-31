@@ -16,7 +16,6 @@
 // assigns PlaybackType and GainFaderBits in its body (retail stores PlaybackType after OverrideID); the caller then
 // sets GainFaderBits = 0x8010; the sample bank comes through an inline GetSampleBank() (global loaded before the
 // argument) and is re-read from the global for the PlaySample argument.
-
 class CCharString;
 #include "engine/C3DVector.h"
 class CThing;
@@ -56,7 +55,7 @@ private: public:
     CASoundBank* PSampleBank;             // +0x10
     CASoundBank& GetSampleBank() const { return *PSampleBank; }
 };
-extern unsigned long g_InvalidSoundHandle;          // 0x0129D25C
+extern const unsigned long INVALID_SAMPLE_ID;          // 0x0129D25C
 
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
@@ -74,5 +73,5 @@ unsigned long CGameScriptInterface::PlaySoundAtPos(const C3DVector& position, co
             return emitter->PlaySample(CMainGameComponent::Get()->GetSampleBank(), sample, false, init, false);
         }
     }
-    return g_InvalidSoundHandle;
+    return INVALID_SAMPLE_ID;
 }

@@ -682,7 +682,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ??_7CTCRegionDisplay@@6B@	0125a0ec	006398b0
 ?SetActive@CTCLight@@QAEX_N@Z	006412b0	00641480
 ?ClearPrimitiveHandles@CMiniMapDisplay@@QAEXXZ	0082a1d0	00643de5
-?g_framesPerSecond@@3JA	01375550	0057cb7e
 ?UpdateCounter@CDrawQuestInfo@NPlayerGui@@QAEXJJJ@Z	00644e3c	00644efd
 ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	00644627	00646567
 ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ	00440770	00646567
@@ -1327,7 +1326,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?EndFadeScreen@CGameScriptInterface@@IAEXXZ	006e7270	0088e520
 ?Rest@CGameScriptInterface@@IBEXM@Z	006e71f0	0088e520
 ?SetCreatureGenerationGroupAsEnabled@CWorld@@QAEXW4ECreatureGroup@@_N@Z	0049d930	0088f400
-?g_soundsEnabledFlag@@3EA	0137e974	0088f620
 ?AutoSaveCheckPoint@CWorld@@QAE_NXZ	004a0bb0	0088f910
 ?AutoSave@CWorld@@QAE_N_N@Z	004a0ae0	0088f930
 ?ResetToFrontEnd@CWorld@@QAEXXZ	0049dcc0	0088f970
@@ -1945,7 +1943,6 @@ __imp__RegDeleteValueW@8	0143fc04	0099d1e0
 _strchr	00bfeda0	0099e5a0
 __vsnprintf	00bfedac	0099f1f0
 ?Append@?$CBasicString@D@@QAEXDK@Z	009a0460	0099f3b0
-?g_CCharStringInstanceCount@@3JA	013bd800	0099ed10
 ??_7CFontBank@@6B@	0129ab38	009a0b30
 __imp__MessageBoxW@16	014402c8	009a4ed0
 __imp__GetForegroundWindow@0	01440378	009a57b0
@@ -3576,7 +3573,6 @@ __imp__GetSysColor@4	01440374	009a5490
 ?Copy@CTCBase@@UAEXABV1@@Z	006868d0	005fdad0
 ?GetMaxDrunkenness@CTCHeroStats@@QBEMXZ	0057a89d	0057cb7e
 ?Vomit@CTCHeroStats@@QAEXXZ	0057b783	0057cb7e
-?g_DrunkennessSoberRate@@3MA	0137cbd8	0057cb7e
 ?CancelMove@CTCBerserk@@QAEXXZ	0078c610	0072ba40
 ?CancelMove@CTCBulletTime@@QAEXXZ	0079c640	0072ba40
 ?CancelMove@CTCGhostSword@@QAEXXZ	007c5710	0072ba40
@@ -13266,7 +13262,6 @@ _GVertexShaderConstantLayoutEmpty	013ca8a8	009da9f0
 ?GetPotentialCriteriaStrings@CTCSoundPlayer@@AAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	0066bc10	0066bd00
 ?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ	004c7a80	0066bd00
 ?InternalPlaySoundEvent@CTCSoundPlayer@@AAEKAAVCASoundBank@@ABVCCharString@@_N22J@Z	0066b120	0066bd00
-?g_bSoundEnabled@@3_NA	0137e974	0066bd00
 ?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	00bc9b30	00bc9b80
 ??_I@YGXPAXIHP6EX0@Z@Z	00401400	00cf02a0
 ?TeleportAcolytes@CV_ChapelOfEvilScript@NScript@@QAEXABVCScriptThing@@@Z	00e6b900	00e6b750
@@ -16365,10 +16360,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?SetInternalAlpha@CAnimSet@@QAEXJM_N@Z	0070c280	008d70a0
 ?GetCombatAnimationSet@CThingCreatureBase@@QBEABVCAnimationSet@@XZ	00663260	008e7040
 ?PeekPlayerManager@CAIStateGroupBase@@IBEABVCPlayerManager@@XZ	008fcf80	00929b10
-?g_BribedWhistleFirstMax@@3JA	0138cb9c	00929b10
-?g_BribedWhistleFirstMin@@3JA	0138cb98	00929b10
-?g_BribedWhistleRepeatMax@@3JA	0138cba4	00929b10
-?g_BribedWhistleRepeatMin@@3JA	0138cba0	00929b10
 ?FindPlayerInteractionEvent@CAIStateGroup_MinionReactToPlayerInteraction@@ABEPBVCMessageEvent@@XZ	0092edc0	00930a70
 ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	00933250	00932990
 ?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharString@@JAA_NAAJ@Z	0065a075	00932990
@@ -27776,8 +27767,6 @@ _COS_45	013bad6c	0121ee10
 ?Append@CString@@QAEXK@Z	00c0de00	00c0def0
 ??$swap@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXAAU?$pair@VCCharString@@VCScriptInfo@@@0@0@Z	00cb6230	00cb67b0
 ?ArenaIntroduction@CQ_CinemaTestScript@NScript@@QAEXXZ	00f02210	00f02170
-?g_InvalidSoundHandle@@3KA	0129d25c	0078ebf0
-?g_InvalidSoundHandle@@3KB	0129d25c	0066b370
 ??$_Destroy@PAVCTargetPoint@NPlayerTargeting@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@0@Z	004dfbc6	008085c0
 ??$__copy_ptrs@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	006e1f40	006e22f0
 ??$__uninitialized_copy@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	006e1f80	006e22f0
@@ -30291,7 +30280,6 @@ __imp__CharNextExA@12	0144039c	00a10560
 ??$sort_heap@PAV?$CIntelligentPointer@$$CBVCThing@@@@P6I_NV1@0@Z@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@0P6I_NV1@1@Z@Z	00927810	00927910
 ?Append@?$CBasicString@D@@QAEXPBDK@Z	009a04e0	0099f0a0
 ?SetString@?$CBasicString@D@@IAEXPBDK@Z	009a0300	0099ea60
-?g_CCharStringInstanceCount_013BD800@@3HA	013bd800	0099ebf0
 ??$__uninitialized_copy@PAVCDegradableInfo@@PAV1@@std@@YIPAVCDegradableInfo@@PAV1@00ABU__false_type@0@@Z	0067e870	0067ef00
 ??$__copy_backward@PAVCDegradableInfo@@PAV1@H@std@@YIPAVCDegradableInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0067e5f0	0067ef00
 ??$fill@PAVCDegradableInfo@@V1@@std@@YIXPAVCDegradableInfo@@0ABV1@@Z	0067e4e0	0067ef00
@@ -34273,9 +34261,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?erase@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAEPAW4EOpinionAttitudeType@@PAW43@0@Z	004721f1	004721b3
 ?erase@?$vector@W4EVillageTaskType@@V?$allocator@W4EVillageTaskType@@@std@@@std@@QAEPAW4EVillageTaskType@@PAW43@0@Z	004e8743	004e8705
 ?erase@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEPAW4EWeaponClass@@PAW43@0@Z	004640d1	00464093
-?g_ArcCosTable@@3PAMA	013cb530	00b03ca0
 ?g_FloatOne@@3MA	0122ded8	008ca950
-?g_FramesPerSecond@@3JA	01375550	006d8580
 ?g_MouseMovementScale@@3MB	0125b24c	0066f8b0
 ?g_flag_013ca7ea@@3_NA	013ca7ea	009bc890
 ?g_flag_013ca7eb@@3_NA	013ca7eb	009bc8a0
@@ -47971,3 +47957,9 @@ _CODA_SourceReleaseQueue@4	00c35d50	00c35d50
 ??0CNavQuadTreeMap@@QAE@XZ	00a16d50	00a16d50
 ??1CNavQuadTreeMap@@QAE@XZ	00a16d70	00a16d70
 ??1CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ	00a2d090	00a2d090
+?pints_per_hour@?1??ProcessDrunkenness@CTCHeroStats@@QAEXXZ@4MA	0137cbd8	0057cb7e
+?EnableCriteriaSounds@CTCSoundPlayer@@0_NA	0137e974	0066a9e0
+?MAX_FRAMES_TILL_START@?A0x022b7114@@3JA	0138cb9c	00929b10
+?MIN_FRAMES_TILL_START@?A0x022b7114@@3JA	0138cb98	00929b10
+?MAX_FRAMES_TILL_REPEAT@?A0x022b7114@@3JA	0138cba4	00929b10
+?MIN_FRAMES_TILL_REPEAT@?A0x022b7114@@3JA	0138cba0	00929b10

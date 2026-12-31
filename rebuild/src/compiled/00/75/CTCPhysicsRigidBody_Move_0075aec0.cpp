@@ -7,7 +7,7 @@
 // Callees: CTCPhysicsRigidBody::Simulate(float) 0x0075AD50 (landed), virtual SetRHSet slot 75 (+0x12C, landed 0x00759A00),
 //   C3DMeshObject::GetPositionMatrixFromRHSet 0x00A358F0 (static __fastcall, CMatrix3x4 by value: hidden result in ecx, the
 //   set in edx; Ego_r + FableWin ?GetPositionMatrixFromRHSet@C3DMeshObject@@SI?AVCMatrix3x4@@ABVCRightHandedSet@@@Z), virtual
-//   SetPosition slot 30 (+0x78, CTCPhysicsBase::SetPosition 0x006B0C10). Globals: g_framesPerSecond 0x01375550 (long), 1.0f
+//   SetPosition slot 30 (+0x78, CTCPhysicsBase::SetPosition 0x006B0C10). Globals: CMainGameComponent::ConstantFPS 0x01375550 (long), 1.0f
 //   0x0122DED8.
 // Layout: Body (CRigidBody) +0xA0: CMPosition +0xD8, CurrentConfig +0xF0 (CMPosition +0xF0, Orientation +0xFC: GetRowY reads
 //   E21..E23 +0x108, GetRowZ E31..E33 +0x114) -- Ego_r CRigidBody / CRigidBodyConfig / CMatrix3x4 offsets, the PDB's 16-byte
@@ -17,7 +17,8 @@
 //   copies X and Y to locals and reads Z from the vector, hence retail's Z-first products and the [esp+4]/[esp+8] spills);
 //   C3DVector has its user copy ctor (Ego_r ??0C3DVector@@QAE@ABV0@@Z: fld X, fld Y, mov Z copies) and CMatrix3x4 its user
 //   default ctor (non-POD: the __fastcall hidden result pointer goes in ecx, the set in edx).
-extern long g_framesPerSecond;                              // 0x01375550
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#include "engine/CMainGameComponent.h"      // GetConstantFPS() reads ConstantFPS 0x01375550
 
 #include "engine/C3DVector.h"
 class CRightHandedSet { public:
@@ -88,7 +89,8 @@ private:
 
 void CTCPhysicsRigidBody::Move()
 {
-    Simulate(1.0f / (float)g_framesPerSecond);
+    float time = 1.0f / CMainGameComponent::GetConstantFPS();
+    Simulate(time);
     CRightHandedSet rhset(Body.CurrentConfig.Orientation.GetRowZ(), Body.CurrentConfig.Orientation.GetRowY());
     SetRHSet(rhset);
     CMatrix3x4 matrix = C3DMeshObject::GetPositionMatrixFromRHSet(rhset);
