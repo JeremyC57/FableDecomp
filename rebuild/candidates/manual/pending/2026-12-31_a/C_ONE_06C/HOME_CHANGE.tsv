@@ -1,0 +1,4 @@
+address	from	to	rule
+00a16d50	NODUPLICATES	ANY	compiler-generated default constructor of CNavQuadTreeMap (COMPGEN in the type records of Ego_r.pdb and FableWin.pdb), no source line (on the MAY list of home_change.py)
+00a2d090	NODUPLICATES	ANY	compiler-generated destructor of CMeshBankStateBlock::CAnimationStateBlock (COMPGEN in the type records of Ego_r.pdb and FableWin.pdb; FableWin.pdb 0x02DD42B0), no source line (on the MAY list of home_change.py)
+00a16d70	NODUPLICATES	ANY	compiler-generated destructor of CNavQuadTreeMap (COMPGEN in the type records of Ego_r.pdb and FableWin.pdb; FableWin.pdb 0x031C5BB0), no source line (on the MAY list of home_change.py)

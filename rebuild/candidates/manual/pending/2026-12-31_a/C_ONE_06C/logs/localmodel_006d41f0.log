@@ -1,0 +1,10 @@
+0x006D41F0 with CCharString of the shared fable_string.h (FABLE_RETAIL_CCHARSTRING) in place of its local class; chk.py, own function against Fable.exe.
+Fable.exe: comparison 1 (0x006D4233) calls CBasicString<char>::Compare 0x00411570, comparisons 2 and 3 (0x006D4296, 0x006D42F6) call CBasicString<char>::operator== 0x004115A0.
+Each switch with three ways to write the ifs (early return, nested, all early returns); the three give the same object.
+switch                                                    bytes  calls of operator==  calls of Compare
+the row of the kit (local class) = Fable.exe              295    2                   1
+none                                                      287    3                   0
+FABLE_RETAIL_CBASICSTRING_TEXT_EQ_NOINLINE_COMPARE_ZERO   287    3                   0
+FABLE_RETAIL_CBASICSTRING_TEXT_EQ_INLINE                  307    0                   3
+FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO            307    0                   3
+FABLE_RETAIL_ACTION_INPUT_STRING_COMPARISON_PASS32        307    0                   3

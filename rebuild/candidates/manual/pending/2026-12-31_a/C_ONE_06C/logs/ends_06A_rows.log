@@ -1,0 +1,63 @@
+== 0043f510
+  OWN 43 was 43 equal
+[as is] 3 | new forms [('?buffer_size@?$_Deque_base@VCSetTextInfo@CSubtitle', 6, {4: 2}), ('?deallocate@?$allocator@VCSetTextInfo@CSubtitleRen', 18, {20: 1})] | unlike home [] | other than as is []
+  OWN 33 was 43 CHANGED
+[#pragma optimize("s", on)] 3 | new forms [] | unlike home [] | other than as is [('?buffer_size@?$_Deque_base@VCSetTextInfo', 6, 4), ('?deallocate@?$allocator@VCSetTextInfo@CS', 18, 20), ('?_M_destroy_nodes@?$_Deque_base@VCSetTex', 43, 33)]
+  OWN 43 was 43 equal
+[#pragma optimize("y", on)] 3 | new forms [('?buffer_size@?$_Deque_base@VCSetTextInfo@CSubtitle', 6, {4: 2}), ('?deallocate@?$allocator@VCSetTextInfo@CSubtitleRen', 18, {20: 1})] | unlike home [] | other than as is []
+  OWN 44 was 43 CHANGED
+[#pragma optimize("y", off)] 3 | new forms [('?buffer_size@?$_Deque_base@VCSetTextInfo@CSubtitle', 6, {4: 2}), ('?deallocate@?$allocator@VCSetTextInfo@CSubtitleRen', 23, {20: 1})] | unlike home [] | other than as is [('?deallocate@?$allocator@VCSetTextInfo@CS', 18, 23), ('?_M_destroy_nodes@?$_Deque_base@VCSetTex', 43, 44)]
+== 0043f560
+  OWN 43 was 43 equal
+[as is] 3 | new forms [('?buffer_size@?$_Deque_base@U?$pair@VCCharString@@J', 6, {4: 2})] | unlike home [] | other than as is []
+  OWN 33 was 43 CHANGED
+[#pragma optimize("s", on)] 3 | new forms [] | unlike home [] | other than as is [('?buffer_size@?$_Deque_base@U?$pair@VCCha', 6, 4), ('?deallocate@?$allocator@U?$pair@VCCharSt', 18, 20), ('?_M_destroy_nodes@?$_Deque_base@U?$pair@', 43, 33)]
+  OWN 43 was 43 equal
+[#pragma optimize("y", on)] 3 | new forms [('?buffer_size@?$_Deque_base@U?$pair@VCCharString@@J', 6, {4: 2})] | unlike home [] | other than as is []
+  OWN 44 was 43 CHANGED
+[#pragma optimize("y", off)] 3 | new forms [('?buffer_size@?$_Deque_base@U?$pair@VCCharString@@J', 6, {4: 2}), ('?deallocate@?$allocator@U?$pair@VCCharString@@J@st', 23, {20: 1, 18: 4})] | unlike home [] | other than as is [('?deallocate@?$allocator@U?$pair@VCCharSt', 18, 23), ('?_M_destroy_nodes@?$_Deque_base@U?$pair@', 43, 44)]
+== 0043fdc0
+  OWN 46 was 46 equal
+[as is] 4 | new forms [('?buffer_size@?$_Deque_base@VCSetTextInfo@CSubtitle', 6, {4: 2}), ('?deallocate@?$allocator@VCSetTextInfo@CSubtitleRen', 18, {20: 1})] | unlike home [('?_M_destroy_nodes@?$_Deque_base@VCSetTextInfo@CSub', 43, '0043f510', [], 'USED')] | other than as is []
+  OWN 74 was 46 CHANGED
+[#pragma optimize("s", on)] 4 | new forms [] | unlike home [('?_M_destroy_nodes@?$_Deque_base@VCSetTextInfo@CSub', 33, '0043f510', [], 'unused')] | other than as is [('?buffer_size@?$_Deque_base@VCSetTextInfo', 6, 4), ('?deallocate@?$allocator@VCSetTextInfo@CS', 18, 20), ('?_M_destroy_nodes@?$_Deque_base@VCSetTex', 43, 33), ('?dtor_0043fdc0@T@@QAEXXZ', 46, 74)]
+  OWN 46 was 46 equal
+[#pragma optimize("y", on)] 4 | new forms [('?buffer_size@?$_Deque_base@VCSetTextInfo@CSubtitle', 6, {4: 2}), ('?deallocate@?$allocator@VCSetTextInfo@CSubtitleRen', 18, {20: 1})] | unlike home [('?_M_destroy_nodes@?$_Deque_base@VCSetTextInfo@CSub', 43, '0043f510', [], 'USED')] | other than as is []
+  OWN 46 was 46 equal
+[#pragma optimize("y", off)] 4 | new forms [('?buffer_size@?$_Deque_base@VCSetTextInfo@CSubtitle', 6, {4: 2}), ('?deallocate@?$allocator@VCSetTextInfo@CSubtitleRen', 23, {20: 1})] | unlike home [('?_M_destroy_nodes@?$_Deque_base@VCSetTextInfo@CSub', 44, '0043f510', [], 'USED')] | other than as is [('?deallocate@?$allocator@VCSetTextInfo@CS', 18, 23), ('?_M_destroy_nodes@?$_Deque_base@VCSetTex', 43, 44)]
+== 0043fe80
+  OWN 46 was 46 equal
+[as is] 4 | new forms [('?buffer_size@?$_Deque_base@U?$pair@VCCharString@@J', 6, {4: 2})] | unlike home [('?_M_destroy_nodes@?$_Deque_base@U?$pair@VCCharStri', 43, '0043f560', [], 'USED')] | other than as is []
+  OWN 74 was 46 CHANGED
+[#pragma optimize("s", on)] 4 | new forms [] | unlike home [('?_M_destroy_nodes@?$_Deque_base@U?$pair@VCCharStri', 33, '0043f560', [], 'unused')] | other than as is [('?buffer_size@?$_Deque_base@U?$pair@VCCha', 6, 4), ('?deallocate@?$allocator@U?$pair@VCCharSt', 18, 20), ('?_M_destroy_nodes@?$_Deque_base@U?$pair@', 43, 33), ('?dtor_0043fe80@T@@QAEXXZ', 46, 74)]
+  OWN 46 was 46 equal
+[#pragma optimize("y", on)] 4 | new forms [('?buffer_size@?$_Deque_base@U?$pair@VCCharString@@J', 6, {4: 2})] | unlike home [('?_M_destroy_nodes@?$_Deque_base@U?$pair@VCCharStri', 43, '0043f560', [], 'USED')] | other than as is []
+  OWN 46 was 46 equal
+[#pragma optimize("y", off)] 4 | new forms [('?buffer_size@?$_Deque_base@U?$pair@VCCharString@@J', 6, {4: 2}), ('?deallocate@?$allocator@U?$pair@VCCharString@@J@st', 23, {20: 1, 18: 4})] | unlike home [('?_M_destroy_nodes@?$_Deque_base@U?$pair@VCCharStri', 44, '0043f560', [], 'USED')] | other than as is [('?deallocate@?$allocator@U?$pair@VCCharSt', 18, 23), ('?_M_destroy_nodes@?$_Deque_base@U?$pair@', 43, 44)]
+== 0066e941
+  OWN 68 was 68 equal
+[as is] 34 | new forms [('?_M_set@?$vector@PBVCBase@NHeroInformationScreens@', 23, {24: 1}), ('??A?$vector@PBVCBase@NHeroInformationScreens@@V?$a', 12, {15: 1})] | unlike home [('?erase@?$vector@PBVCBase@NHeroInformationScreens@@', 30, '0066ece6', [], 'USED'), ('?push_back@?$vector@PBVCBase@NHeroInformationScree', 49, '0066eda6', [], 'USED'), ('?RemoveAllPlayerModes@CManager@NHeroInformationScr', 100, '0066e985', [100], 'unused')] | other than as is []
+  OWN 68 was 68 equal
+[#pragma optimize("s", on)] 34 | new forms [('?_M_set@?$vector@PBVCBase@NHeroInformationScreens@', 23, {24: 1}), ('??A?$vector@PBVCBase@NHeroInformationScreens@@V?$a', 12, {15: 1})] | unlike home [('?erase@?$vector@PBVCBase@NHeroInformationScreens@@', 30, '0066ece6', [], 'USED'), ('?push_back@?$vector@PBVCBase@NHeroInformationScree', 49, '0066eda6', [], 'USED'), ('?RemoveAllPlayerModes@CManager@NHeroInformationScr', 100, '0066e985', [100], 'unused')] | other than as is []
+  OWN 68 was 68 equal
+[#pragma optimize("y", on)] 34 | new forms [('?_M_set@?$vector@PBVCBase@NHeroInformationScreens@', 23, {24: 1}), ('??A?$vector@PBVCBase@NHeroInformationScreens@@V?$a', 12, {15: 1})] | unlike home [('?erase@?$vector@PBVCBase@NHeroInformationScreens@@', 30, '0066ece6', [], 'USED'), ('?push_back@?$vector@PBVCBase@NHeroInformationScree', 49, '0066eda6', [], 'USED'), ('?RemoveAllPlayerModes@CManager@NHeroInformationScr', 100, '0066e985', [100], 'unused')] | other than as is []
+  OWN 68 was 68 equal
+[#pragma optimize("y", off)] 34 | new forms [('?allocate@?$allocator@PBVCBase@NHeroInformationScr', 28, {25: 1}), ('??$fill_n@PAPBVCBase@NHeroInformationScreens@@IPBV', 26, {23: 2}), ('??0?$_STLP_alloc_proxy@PAPBVCBase@NHeroInformation', 14, {11: 1}), ('?_M_insert_overflow@?$vector@PBVCBase@NHeroInforma', 135, {137: 1})] | unlike home [('??$fill_n@PAPBVCBase@NHeroInformationScreens@@IPBV', 26, '0066ec31', [23], 'USED'), ('?erase@?$vector@PBVCBase@NHeroInformationScreens@@', 31, '0066ece6', [], 'USED'), ('?_M_insert_overflow@?$vector@PBVCBase@NHeroInforma', 135, '0066ed1d', [137], 'USED'), ('?push_back@?$vector@PBVCBase@NHeroInformationScree', 49, '0066eda6', [], 'USED'), ('?RemoveAllPlayerModes@CManager@NHeroInformationScr', 100, '0066e985', [100], 'unused')] | other than as is [('?deallocate@?$allocator@PBVCBase@NHeroIn', 20, 22), ('??$_Construct@PBVCBase@NHeroInformationS', 17, 19), ('??$__copy_ptrs@PAPBVCBase@NHeroInformati', 18, 19), ('?_M_set@?$vector@PBVCBase@NHeroInformati', 23, 24), ('?allocate@?$allocator@PBVCBase@NHeroInfo', 25, 28), ('??$max@I@std@@YAABIABI0@Z', 17, 19), ('??$fill_n@PAPBVCBase@NHeroInformationScr', 23, 26), ('??A?$vector@PBVCBase@NHeroInformationScr', 12, 15), ('??0?$_STLP_alloc_proxy@PAPBVCBase@NHeroI', 11, 14), ('?erase@?$vector@PBVCBase@NHeroInformatio', 30, 31), ('?_M_insert_overflow@?$vector@PBVCBase@NH', 137, 135)]
+== 0066e985
+  OWN 100 was 100 equal
+[as is] 34 | new forms [('?_M_set@?$vector@PBVCBase@NHeroInformationScreens@', 23, {24: 1}), ('??A?$vector@PBVCBase@NHeroInformationScreens@@V?$a', 12, {15: 1})] | unlike home [('?erase@?$vector@PBVCBase@NHeroInformationScreens@@', 30, '0066ece6', [], 'USED'), ('?push_back@?$vector@PBVCBase@NHeroInformationScree', 49, '0066eda6', [], 'USED'), ('?GetAllRegisteredScreens@CManager@NHeroInformation', 68, '0066e941', [], 'USED')] | other than as is []
+  OWN 100 was 100 equal
+[#pragma optimize("s", on)] 34 | new forms [('?_M_set@?$vector@PBVCBase@NHeroInformationScreens@', 23, {24: 1}), ('??A?$vector@PBVCBase@NHeroInformationScreens@@V?$a', 12, {15: 1})] | unlike home [('?erase@?$vector@PBVCBase@NHeroInformationScreens@@', 30, '0066ece6', [], 'USED'), ('?push_back@?$vector@PBVCBase@NHeroInformationScree', 49, '0066eda6', [], 'USED'), ('?GetAllRegisteredScreens@CManager@NHeroInformation', 68, '0066e941', [], 'USED')] | other than as is []
+  OWN 100 was 100 equal
+[#pragma optimize("y", on)] 34 | new forms [('?_M_set@?$vector@PBVCBase@NHeroInformationScreens@', 23, {24: 1}), ('??A?$vector@PBVCBase@NHeroInformationScreens@@V?$a', 12, {15: 1})] | unlike home [('?erase@?$vector@PBVCBase@NHeroInformationScreens@@', 30, '0066ece6', [], 'USED'), ('?push_back@?$vector@PBVCBase@NHeroInformationScree', 49, '0066eda6', [], 'USED'), ('?GetAllRegisteredScreens@CManager@NHeroInformation', 68, '0066e941', [], 'USED')] | other than as is []
+  OWN 100 was 100 equal
+[#pragma optimize("y", off)] 34 | new forms [('?allocate@?$allocator@PBVCBase@NHeroInformationScr', 28, {25: 1}), ('??$fill_n@PAPBVCBase@NHeroInformationScreens@@IPBV', 26, {23: 2}), ('??0?$_STLP_alloc_proxy@PAPBVCBase@NHeroInformation', 14, {11: 1}), ('?_M_insert_overflow@?$vector@PBVCBase@NHeroInforma', 135, {137: 1})] | unlike home [('??$fill_n@PAPBVCBase@NHeroInformationScreens@@IPBV', 26, '0066ec31', [23], 'USED'), ('?erase@?$vector@PBVCBase@NHeroInformationScreens@@', 31, '0066ece6', [], 'USED'), ('?_M_insert_overflow@?$vector@PBVCBase@NHeroInforma', 135, '0066ed1d', [137], 'USED'), ('?push_back@?$vector@PBVCBase@NHeroInformationScree', 49, '0066eda6', [], 'USED'), ('?GetAllRegisteredScreens@CManager@NHeroInformation', 68, '0066e941', [], 'USED')] | other than as is [('?deallocate@?$allocator@PBVCBase@NHeroIn', 20, 22), ('??$_Construct@PBVCBase@NHeroInformationS', 17, 19), ('??$__copy_ptrs@PAPBVCBase@NHeroInformati', 18, 19), ('?_M_set@?$vector@PBVCBase@NHeroInformati', 23, 24), ('?allocate@?$allocator@PBVCBase@NHeroInfo', 25, 28), ('??$max@I@std@@YAABIABI0@Z', 17, 19), ('??$fill_n@PAPBVCBase@NHeroInformationScr', 23, 26), ('??A?$vector@PBVCBase@NHeroInformationScr', 12, 15), ('??0?$_STLP_alloc_proxy@PAPBVCBase@NHeroI', 11, 14), ('?erase@?$vector@PBVCBase@NHeroInformatio', 30, 31), ('?_M_insert_overflow@?$vector@PBVCBase@NH', 137, 135)]
+== 005eefb7
+  OWN 59 was 59 equal
+[as is] 3 | new forms [('??A?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbil', 15, {12: 7})] | unlike home [] | other than as is []
+  OWN 59 was 59 equal
+[#pragma optimize("s", on)] 3 | new forms [('??A?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbil', 15, {12: 7})] | unlike home [] | other than as is []
+  OWN 59 was 59 equal
+[#pragma optimize("y", on)] 3 | new forms [] | unlike home [] | other than as is [('??A?$vector@U?$pair@JV?$CDefPointer@$$CB', 15, 12)]
+  OWN 59 was 59 equal
+[#pragma optimize("y", off)] 3 | new forms [('??A?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbil', 15, {12: 7})] | unlike home [] | other than as is []

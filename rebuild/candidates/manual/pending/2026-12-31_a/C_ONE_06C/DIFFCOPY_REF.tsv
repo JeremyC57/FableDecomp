@@ -1,0 +1,3 @@
+home	row	symbol	reason
+00ef7ab0	00d408b0	??1CIsThingConscious@NScript@@UAE@XZ	unused copy without the last store of the home, the table 0x012C2FF4 of CPredicateBase written into the object that is already destroyed
+00cddb10	00d408b0	??_GCIsThingConscious@NScript@@UAEPAXI@Z	unused copy without the last store of the home, the table 0x012C2FF4 of CPredicateBase written into the object that is already destroyed

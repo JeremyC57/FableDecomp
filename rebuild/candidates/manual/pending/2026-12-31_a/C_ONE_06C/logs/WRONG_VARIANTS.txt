@@ -1,0 +1,17 @@
+009f9a50	right link kept	FAIL with object
+009f9a50	count kept	FAIL with object
+009f9a50	root kept	FAIL with object
+00d408b0	pushable set to true	FAIL with object
+008942c0	other event	FAIL with object
+00d1e310	pushable	FAIL with object
+00d408b0	other priority	FAIL with object
+008942c0	message kept	FAIL with object
+00d1e310	other village	FAIL with object
+00d408b0	resource released only when not valid	FAIL with object
+008942c0	always true	FAIL with object
+00d1e310	village attached to itself	FAIL with object
+00d408b0	no end check after the start	FAIL with object
+008942c0	no lower bound asked	FAIL with object
+00d1e310	not attached	FAIL with object
+00d408b0	no predicate	FAIL with object
+00d408b0	no frame in the last loop	FAIL with object

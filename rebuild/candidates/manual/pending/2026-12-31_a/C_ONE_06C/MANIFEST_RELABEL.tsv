@@ -1,0 +1,9 @@
+address	module	name	manifest_name_now	manifest_module_now
+0048bc70	CThing	IsSameScriptName	_global::IsThingScriptNamed	_global
+0048cc60	std	__find_if	__find_if<CThing**, binder2nd<pointer_to_binary_function<CThing*, CCharString, bool> > >	std
+007fdb10	CThingSearchTools	GetAllThingsInRoughArea	GetAllThingsInRoughArea<CFilter_Bind3<IsNotList,IsWithinArea,IsAffectedByObstructions>>	CThingSearchTools
+009825f0	CAIFilter_NoOtherYellForHelp	operator()	Evaluate	CAIFilter_NoOtherYellForHelp
+009f9a50	std::map<long, CCharString, std::less<long>, std::allocator<std::pair<long const, CCharString>>>	clear	RbTree_Clear_009f9a50	_global
+00a16d50	CNavQuadTreeMap	CNavQuadTreeMap	GetDefaultVal<CPhysicalPrimitiveInit>	CPersistContext
+00a16d70	CNavQuadTreeMap	~CNavQuadTreeMap	~CCountedRecord_00a16d70	CCountedRecord_00a16d70
+00a2d090	CMeshBankStateBlock::CAnimationStateBlock	~CAnimationStateBlock	~CRetailTree_erase004aba70	CRetailTree_erase004aba70

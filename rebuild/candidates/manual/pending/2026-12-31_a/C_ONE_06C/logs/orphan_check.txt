@@ -1,0 +1,6 @@
+lines out 27 of 27
+orphan_check rc 0
+  ?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Init@SubInit@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReadAsString@Parser@N006d41f0@@QAE?AUCCharString@2@XZ: 0 landed objects define or reference it, 0 not cleared
+symbol	row	use	verdict

@@ -1,0 +1,36 @@
+action	symbol	target	witness	note
+delete	??$CopyHolySites@USThingListIterator@@U?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@@@YI?AU?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@USThingListIterator@@0U0@@Z	0048d5c0	00488b20	respell_batch C_ONE_06C: every binder of this spelling is respelt (00488b20)
+delete	??$CopyHolySites@USThingListIterator@@U?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@@@YI?AU?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@USThingListIterator@@0U0@@Z	004adcb0	004a0940	respell_batch C_ONE_06C: every binder of this spelling is respelt (004a0940)
+delete	??$GetAllThingsInRoughArea@VCThingCreatureBase@@U?$CRetailVector@PAVCThingCreatureBase@@@@V?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@UCThingFilter_IsAffectedByObstructions@@@@@CThingSearchTools@@QAEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@UCThingFilter_IsAffectedByObstructions@@@@AAU?$CRetailVector@PAVCThingCreatureBase@@@@@Z	007fdb10	007fd580	respell_batch C_ONE_06C: every binder of this spelling is respelt (007fd580)
+delete	??$__find_if@PAPAVCThing@@V?$binder2nd@V?$pointer_to_binary_function@PAVCThing@@VCCharString@@_N@std@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$binder2nd@V?$pointer_to_binary_function@PAVCThing@@VCCharString@@_N@std@@@0@ABUrandom_access_iterator_tag@0@@Z	0048cc60	004a0940	respell_batch C_ONE_06C: every binder of this spelling is respelt (00488b20,0048cc60,004a0940)
+delete	??0CCharString@N006d41f0@@QAE@XZ	0099e4b0	006d41f0	respell_batch C_ONE_06C: every binder of this spelling is respelt (006d41f0)
+delete	??0CScriptThing@@QAE@PAX@Z	004abe90	00ef2150	respell_batch C_ONE_06C: every binder of this spelling is respelt (00ef2150)
+delete	??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z	004abe90	00e82950	respell_batch C_ONE_06C: every binder of this spelling is respelt (00e82950)
+delete	??0CScriptThing_Calls@@QAE@ABU0@@Z	004abe90	00ead800	respell_batch C_ONE_06C: every binder of this spelling is respelt (00ead800)
+delete	??0ScriptThingCopy@@QAE@ABVCScriptThing@@@Z	004abe90	00d408b0	respell_batch C_ONE_06C: every binder of this spelling is respelt (00d408b0,00d864b0,00e4a060,00ec46b0,00ef29e0,00ef3000)
+delete	??1CCharString@N006d41f0@@QAE@XZ	0099eae0	006d41f0	respell_batch C_ONE_06C: every binder of this spelling is respelt (006d41f0)
+delete	??1ScriptThingCopy@@QAE@XZ	004aa840	00d408b0	respell_batch C_ONE_06C: every binder of this spelling is respelt (00d408b0,00d864b0)
+delete	??4CHeroAbilityStatWeight@@QAEAAV0@ABV0@@Z	0046230e	00675c00	respell_batch C_ONE_06C: every binder of this spelling is respelt (00675c00)
+delete	??_7CBaseClassNative@@6B@	01231710	00d408b0	respell_batch C_ONE_06C: every binder of this spelling is respelt (00d408b0)
+delete	??_7ScriptMethods@@6B@	01238c8c	00d408b0	respell_batch C_ONE_06C: every binder of this spelling is respelt (00d1e310,00d408b0,00d9c2b0,00f00ae0)
+delete	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	0049c700	007fdb10	respell_batch C_ONE_06C: every binder of this spelling is respelt (007fdb10)
+delete	?Compare@N006d41f0@@YIHPBD0@Z	00411570	006d41f0	respell_batch C_ONE_06C: every binder of this spelling is respelt (006d41f0)
+delete	?Detach_00451b4b@CTCCarryable@@QAEXI@Z	00451b4b	009f9a50	respell_batch C_ONE_06C: every binder of this spelling is respelt (009f9a50)
+delete	?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z	004115a0	006d41f0	respell_batch C_ONE_06C: every binder of this spelling is respelt (006d41f0)
+delete	?Erase@CRetailTree_erase004aba70@@QAEXPAUnode@1@@Z	004aba70	00a2d090	respell_batch C_ONE_06C: every binder of this spelling is respelt (00a2d090)
+delete	?Find@CMgr@@QAEPAXPAH@Z	004ab8b0	008942c0	respell_batch C_ONE_06C: every binder of this spelling is respelt (008942c0)
+delete	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z	004ab8b0	007173d0	respell_batch C_ONE_06C: every binder of this spelling is respelt (007173d0,0072ee30,00771de0,0093dfc0)
+delete	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@PAVCMessageEventFilter_IsOfType@@@Z	004ab8b0	009825f0	respell_batch C_ONE_06C: every binder of this spelling is respelt (0096eb40,009825f0)
+delete	?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z	0049c6f0	007fdb10	respell_batch C_ONE_06C: every binder of this spelling is respelt (007fdb10)
+delete	?Init@SubInit@@QAEXXZ	0099e4b0	00a16d50	respell_batch C_ONE_06C: every binder of this spelling is respelt (00a16d50)
+delete	?IsThingScriptNamed@@YI_NPAVCThing@@VCCharString@@@Z	0048bc70	004a0940	respell_batch C_ONE_06C: every binder of this spelling is respelt (00488b20,0048bc70,004a0940)
+delete	?ReadAsString@Parser@N006d41f0@@QAE?AUCCharString@2@XZ	009ba790	006d41f0	respell_batch C_ONE_06C: every binder of this spelling is respelt (006d41f0)
+delete	?clear_009f9a50@@YIXPAVCTCCarryable@@@Z	009f9a50	009f9a50	respell_batch C_ONE_06C: every binder of this spelling is respelt (009f9a50)
+add	?IsSameScriptName@CThing@@QBE_NVCCharString@@@Z	0048bc70	00488b20	respell_batch C_ONE_06C: the PDB spelling, bound by 00488b20
+add	??$__find_if@PAPAVCThingHolySite@@V?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@@std@@YIPAPAVCThingHolySite@@PAPAV1@0V?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@0@ABUrandom_access_iterator_tag@0@@Z	0048cc60	00488b20	respell_batch C_ONE_06C: the PDB spelling, bound by 00488b20
+add	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@VCThingFilter_IsAffectedByObstructions@?A0x01d59d1c@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@VCThingFilter_IsAffectedByObstructions@?A0x01d59d1c@@@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z	007fdb10	007fd580	respell_batch C_ONE_06C: the PDB spelling, bound by 007fd580
+add	??RCAIFilter_NoOtherYellForHelp@@UBE_NXZ	009825f0	009825f0	respell_batch C_ONE_06C: the PDB spelling, bound by 009825f0
+add	?clear@?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAEXXZ	009f9a50	009f9a50	respell_batch C_ONE_06C: the PDB spelling, bound by 009f9a50
+add	??0CNavQuadTreeMap@@QAE@XZ	00a16d50	00a16d50	respell_batch C_ONE_06C: the PDB spelling, bound by 00a16d50
+add	??1CNavQuadTreeMap@@QAE@XZ	00a16d70	00a16d70	respell_batch C_ONE_06C: the PDB spelling, bound by 00a16d70
+add	??1CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ	00a2d090	00a2d090	respell_batch C_ONE_06C: the PDB spelling, bound by 00a2d090

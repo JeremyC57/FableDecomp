@@ -1,0 +1,6 @@
+address	field	old	new
+0048bc70	Module	_global	CThing
+009f9a50	Module	_global	std::map<long, CCharString, std::less<long>, std::allocator<std::pair<long const, CCharString>>>
+00a16d50	Module	_global	CNavQuadTreeMap
+00a16d70	Module	CCountedRecord_00a16d70	CNavQuadTreeMap
+00a2d090	Module	CRetailTree_erase004aba70	CMeshBankStateBlock::CAnimationStateBlock

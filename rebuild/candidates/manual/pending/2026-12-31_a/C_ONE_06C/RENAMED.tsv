@@ -1,0 +1,9 @@
+old_symbol	target
+?IsThingScriptNamed@@YI_NPAVCThing@@VCCharString@@@Z	0048bc70
+??$__find_if@PAPAVCThing@@V?$binder2nd@V?$pointer_to_binary_function@PAVCThing@@VCCharString@@_N@std@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$binder2nd@V?$pointer_to_binary_function@PAVCThing@@VCCharString@@_N@std@@@0@ABUrandom_access_iterator_tag@0@@Z	0048cc60
+?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z	007fdb10
+?Evaluate@CAIFilter_NoOtherYellForHelp@@UAE_NXZ	009825f0
+?clear_009f9a50@@YIXPAVCTCCarryable@@@Z	009f9a50
+?GetDefaultVal@CPhysicalPrimitiveInit@@QAEPAV1@XZ	00a16d50
+??1CCountedRecord_00a16d70@@QAE@XZ	00a16d70
+??1CRetailTree_erase004aba70@@QAE@XZ	00a2d090

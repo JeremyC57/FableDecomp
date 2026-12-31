@@ -1,0 +1,9 @@
+address	field	old	new
+0048bc70	name	_global::IsThingScriptNamed	CThing::IsSameScriptName
+0048cc60	name	std::__find_if<CThing**, binder2nd<pointer_to_binary_function<CThing*, CCharString, bool> > >	std::__find_if
+007fdb10	name	CThingSearchTools::GetAllThingsInRoughArea<CFilter_Bind3<IsNotList,IsWithinArea,IsAffectedByObstructions>>	CThingSearchTools::GetAllThingsInRoughArea
+009825f0	name	CAIFilter_NoOtherYellForHelp::Evaluate	CAIFilter_NoOtherYellForHelp::operator()
+009f9a50	name	_global::RbTree_Clear_009f9a50	std::map<long, CCharString, std::less<long>, std::allocator<std::pair<long const, CCharString>>>::clear
+00a16d50	name	CPersistContext::GetDefaultVal<CPhysicalPrimitiveInit>	CNavQuadTreeMap::CNavQuadTreeMap
+00a16d70	name	CCountedRecord_00a16d70::~CCountedRecord_00a16d70	CNavQuadTreeMap::~CNavQuadTreeMap
+00a2d090	name	CRetailTree_erase004aba70::~CRetailTree_erase004aba70	CMeshBankStateBlock::CAnimationStateBlock::~CAnimationStateBlock

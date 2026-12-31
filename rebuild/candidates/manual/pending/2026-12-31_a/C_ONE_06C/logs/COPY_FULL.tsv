@@ -1,0 +1,247 @@
+row	symbol	size	refers	n_same	n_other	forms	same_examples	other_examples	kit_rows_at_HEAD
+004564eb	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	20	no	16	143	14x5 18x136 20x16 22x2	00455da3 00456d69 00457178 004578de	00414de0:18 00414ea0:18 00433040:18 00433080:18	004564eb:20
+0047ed0a	?insert@?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCWideString@@_N@2@@Z	20	no	0	0				0047ed0a:20 005957d9:20
+0047ed0a	??D?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@QBEAAU?$pair@$$CBVCWideString@@_N@1@XZ	6	no	0	0				0047ed0a:6 005957d9:6
+0047ed0a	??0?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@_N@std@@@1@@Z	11	no	2	0	11x2	00485bf0 00485e5c		0047ed0a:11 005957d9:11
+0047ed0a	?end@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@2@XZ	11	no	0	0				0047ed0a:11 005957d9:11
+0047ed0a	?find@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@2@ABVCWideString@@@Z	20	no	0	0				0047ed0a:20 005957d9:20
+0047ed0a	??$make_pair@VCWideString@@_N@std@@YA?AU?$pair@VCWideString@@_N@0@ABVCWideString@@AB_N@Z	22	no	0	0				0047ed0a:22 005957d9:22
+0047ed0a	?end@?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@2@XZ	11	no	0	0				0047ed0a:11 005957d9:11
+0047ed0a	?find@?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@2@ABVCWideString@@@Z	20	no	0	0				0047ed0a:20 005957d9:20
+00488b20	??0__true_type@std@@QAE@XZ	3	no	1529	0	3x1529	00409730 0040a740 0040f390 004110d0		0048d5c0:3 004adcb0:3 00771de0:3 007fdb10:3
+00488b20	??0forward_iterator_tag@std@@QAE@XZ	3	no	909	1	3x909 14x1	004085f0 00408820 004091c0 0040b790	009f73c0:14	
+00488b20	??0bidirectional_iterator_tag@std@@QAE@XZ	3	no	881	12	3x881 14x12	004085f0 00408820 004091c0 0040b790	009f7250:14 009f73c0:14 009f7830:14 009f79d0:14	
+00488b20	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	no	848	37	33x1 38x1 40x880 44x3	00409730 0040f390 0040f6b0 004110d0	00454886:40 0045493e:40 0045bc09:40 0045bcc1:40	0048d5c0:40 00771de0:40 007fdb10:40
+00488b20	??GC3DVector@@QBE?BV0@ABV0@@Z	35	no	718	27	35x718 37x27	00488620 004886f0 0048b160 0048b220	0065da97:37 007820e0:37 00785b40:37 007bbb3b:37	
+00488b20	?GetSquaredMagnitude@C3DVector@@QBEMXZ	31	no	451	1	31x452	00488620 004886f0 0048b160 0048b220	006b3030:31	
+00488b20	?IsPlayerStart@CThingHolySite@@QBE_NXZ	14	no	0	0				0048d5c0:14 004adcb0:14
+00488b20	??0CFillListIfPlayerStart@@QAE@AAV?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@@Z	11	no	0	0				
+00488b20	??1?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@QAE@XZ	8	no	0	0				
+00488b20	?begin@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAEPAPAVCThingHolySite@@XZ	3	no	0	0				
+00488b20	?end@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAEPAPAVCThingHolySite@@XZ	4	no	0	0				
+00488b20	??0?$allocator@PAVCThingHolySite@@@std@@QAE@XZ	3	no	0	0				
+00488b20	??1?$allocator@PAVCThingHolySite@@@std@@QAE@XZ	1	no	0	0				
+00488b20	??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	no	176	1	11x176 14x1	00488620 004886f0 004887c0 0048cb50	0065f744:14	
+00488b20	??1?$_STLP_alloc_proxy@PAPAVCThingHolySite@@PAV1@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAE@XZ	1	no	0	0				
+00488b20	?deallocate@?$allocator@PAVCThingHolySite@@@std@@QAEXPAPAVCThingHolySite@@I@Z	18	no	1	0	18x1	0048d0d0		0048d5c0:18 004adcb0:18
+00488b20	??0?$allocator@PAVCThingHolySite@@@std@@QAE@ABV01@@Z	5	no	0	0				
+00488b20	??$_Construct@PAVCThingHolySite@@PAV1@@std@@YAXPAPAVCThingHolySite@@ABQAV1@@Z	17	no	0	0				0048d5c0:17
+00488b20	??0?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@QAE@ABV01@@Z	29	no	0	0				
+00488b20	?size@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QBEIXZ	9	no	1	0	9x1	0048d0d0		0048d5c0:9 004adcb0:9
+00488b20	?_M_set@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@IAEXPAPAVCThingHolySite@@00@Z	23	no	1	0	23x1	0048d0d0		0048d5c0:23 004adcb0:23
+00488b20	?allocate@?$allocator@PAVCThingHolySite@@@std@@QAEPAPAVCThingHolySite@@IPBX@Z	28	no	1	0	28x1	0048d0d0		0048d5c0:28 004adcb0:28
+00488b20	??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ	6	no	179	0	6x179	00488620 004886f0 004887c0 0048cb50		0048d5c0:6 004adcb0:6
+00488b20	??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ	9	no	171	7	9x178	00488620 004886f0 004887c0 0048cb50	0057de57:9 0057df85:9 005800d6:9 005c0d9d:9	0048d5c0:9 004adcb0:9
+00488b20	??0?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@QAE@P8CThing@@BE_NVCCharString@@@Z@Z	11	no	1	0	11x1	0048b2f0		
+00488b20	??0?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@QAE@ABV?$const_mem_fun1_t@_NVCThing@@VCCharString@@@1@ABVCCharString@@@Z	30	no	0	0				
+00488b20	??$max@I@std@@YAABIABI0@Z	17	no	1062	127	17x1130 19x59	004091c0 0040cec0 0040f4a0 0040f6b0	00464226:19 00464ace:19 00465a72:19 00466f74:19	0048d5c0:17 007fdb10:17
+00488b20	??$fill_n@PAPAVCThingHolySite@@IPAV1@@std@@YAPAPAVCThingHolySite@@PAPAV1@IABQAV1@@Z	29	no	1	0	29x1	0048d0d0		0048d5c0:29
+00488b20	??$__destroy_aux@PAPAVCThingHolySite@@@std@@YAXPAPAVCThingHolySite@@0ABU__true_type@0@@Z	1	no	1	0	1x1	0048d0d0		0048d5c0:1
+00488b20	?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ	13	no	176	2	13x176 16x2	00488620 004886f0 004887c0 0048cb50	0057de57:16 0065f744:16	
+00488b20	?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ	11	no	176	2	11x176 14x2	00488620 004886f0 004887c0 0048cb50	0057de57:14 0065f744:14	
+00488b20	??1?$_Vector_base@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAE@XZ	14	no	0	0				
+00488b20	??0?$_STLP_alloc_proxy@PAPAVCThingHolySite@@PAV1@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAE@ABV?$allocator@PAVCThingHolySite@@@1@PAPAVCThingHolySite@@@Z	11	no	0	0				
+00488b20	??$mem_fun@_NVCThing@@VCCharString@@@std@@YA?AV?$const_mem_fun1_t@_NVCThing@@VCCharString@@@0@P8CThing@@BE_NVCCharString@@@Z@Z	11	no	0	0				
+00488b20	??$bind2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@VCCharString@@@std@@YA?AV?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@0@ABV?$const_mem_fun1_t@_NVCThing@@VCCharString@@@0@ABVCCharString@@@Z	51	no	0	0				
+00488b20	??$__destroy@PAPAVCThingHolySite@@PAV1@@std@@YAXPAPAVCThingHolySite@@00@Z	1	no	1	0	1x1	0048d0d0		0048d5c0:1
+00488b20	??R?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@QBE_NABQBVCThing@@@Z	62	no	0	0				
+00488b20	??0?$_Vector_base@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAE@ABV?$allocator@PAVCThingHolySite@@@1@@Z	15	no	0	0				
+00488b20	??$_Destroy@PAPAVCThingHolySite@@@std@@YAXPAPAVCThingHolySite@@0@Z	1	no	1	0	1x1	0048d0d0		0048d5c0:1
+00488b20	?_M_clear@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@IAEXXZ	14	no	1	0	14x1	0048d0d0		0048d5c0:14 004adcb0:14
+00488b20	??0?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAE@ABV?$allocator@PAVCThingHolySite@@@1@@Z	15	no	0	0				
+00488b20	??1?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAE@XZ	14	no	0	0				
+00488b20	??$find_if@PAPAVCThingHolySite@@V?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@@std@@YIPAPAVCThingHolySite@@PAPAV1@0V?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@0@@Z	62	no	0	0				
+00488b20	?push_back@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAEXABQAVCThingHolySite@@@Z	50	no	0	0				0048d5c0:50 004adcb0:50
+00488b20	??RCFillListIfPlayerStart@@QAEXPAVCClass@@@Z	64	no	0	0				0048d5c0:64
+0048cc60	??1?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@QAE@XZ	8	no	0	0				
+0048cc60	??R?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@QBE_NABQBVCThing@@@Z	62	no	0	0				
+004a0940	??0__true_type@std@@QAE@XZ	3	no	1529	0	3x1529	00409730 0040a740 0040f390 004110d0		0048d5c0:3 004adcb0:3 00771de0:3 007fdb10:3
+004a0940	??0forward_iterator_tag@std@@QAE@XZ	3	no	909	1	3x909 14x1	004085f0 00408820 004091c0 0040b790	009f73c0:14	
+004a0940	??0bidirectional_iterator_tag@std@@QAE@XZ	3	no	881	12	3x881 14x12	004085f0 00408820 004091c0 0040b790	009f7250:14 009f73c0:14 009f7830:14 009f79d0:14	
+004a0940	?IsPlayerStart@CThingHolySite@@QBE_NXZ	14	no	0	0				0048d5c0:14 004adcb0:14
+004a0940	??1?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@QAE@XZ	8	no	0	0				
+004a0940	?begin@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAEPAPAVCThingHolySite@@XZ	3	no	0	0				
+004a0940	?end@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAEPAPAVCThingHolySite@@XZ	4	no	0	0				
+004a0940	??0?$allocator@PAVCThingHolySite@@@std@@QAE@XZ	3	no	0	0				
+004a0940	??1?$allocator@PAVCThingHolySite@@@std@@QAE@XZ	1	no	0	0				
+004a0940	??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	no	176	1	11x176 14x1	00488620 004886f0 004887c0 0048cb50	0065f744:14	
+004a0940	??1?$_STLP_alloc_proxy@PAPAVCThingHolySite@@PAV1@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAE@XZ	1	no	0	0				
+004a0940	?deallocate@?$allocator@PAVCThingHolySite@@@std@@QAEXPAPAVCThingHolySite@@I@Z	18	no	1	0	18x1	0048d0d0		0048d5c0:18 004adcb0:18
+004a0940	??0?$allocator@PAVCThingHolySite@@@std@@QAE@ABV01@@Z	5	no	0	0				
+004a0940	??$_Construct@PAVCThingHolySite@@PAV1@@std@@YIXPAPAVCThingHolySite@@ABQAV1@@Z	9	no	0	0				004adcb0:9
+004a0940	??0?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@QAE@ABV01@@Z	29	no	0	0				
+004a0940	?size@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QBEIXZ	9	no	1	0	9x1	0048d0d0		0048d5c0:9 004adcb0:9
+004a0940	?_M_set@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@IAEXPAPAVCThingHolySite@@00@Z	23	no	1	0	23x1	0048d0d0		0048d5c0:23 004adcb0:23
+004a0940	?allocate@?$allocator@PAVCThingHolySite@@@std@@QAEPAPAVCThingHolySite@@IPBX@Z	28	no	1	0	28x1	0048d0d0		0048d5c0:28 004adcb0:28
+004a0940	??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ	6	no	179	0	6x179	00488620 004886f0 004887c0 0048cb50		0048d5c0:6 004adcb0:6
+004a0940	??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ	9	no	171	7	9x178	00488620 004886f0 004887c0 0048cb50	0057de57:9 0057df85:9 005800d6:9 005c0d9d:9	0048d5c0:9 004adcb0:9
+004a0940	??0?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@QAE@P8CThing@@BE_NVCCharString@@@Z@Z	11	no	1	0	11x1	0048b2f0		
+004a0940	??0?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@QAE@ABV?$const_mem_fun1_t@_NVCThing@@VCCharString@@@1@ABVCCharString@@@Z	30	no	0	0				
+004a0940	??$max@I@std@@YIABIABI0@Z	15	no	263	11	11x11 15x263	0040b790 004117c0 00441020 00446d10	00485b6c:11 00485f3a:11 004941f2:11 0053cef6:11	004adcb0:15
+004a0940	??$fill_n@PAPAVCThingHolySite@@IPAV1@@std@@YIPAPAVCThingHolySite@@PAPAV1@IABQAV1@@Z	30	no	0	0				004adcb0:30
+004a0940	??$__destroy_aux@PAPAVCThingHolySite@@@std@@YIXPAPAVCThingHolySite@@0ABU__true_type@0@@Z	3	no	0	0				004adcb0:3
+004a0940	?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ	13	no	176	2	13x176 16x2	00488620 004886f0 004887c0 0048cb50	0057de57:16 0065f744:16	
+004a0940	?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ	11	no	176	2	11x176 14x2	00488620 004886f0 004887c0 0048cb50	0057de57:14 0065f744:14	
+004a0940	??1?$_Vector_base@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAE@XZ	14	no	0	0				
+004a0940	??0?$_STLP_alloc_proxy@PAPAVCThingHolySite@@PAV1@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAE@ABV?$allocator@PAVCThingHolySite@@@1@PAPAVCThingHolySite@@@Z	11	no	0	0				
+004a0940	??$mem_fun@_NVCThing@@VCCharString@@@std@@YI?AV?$const_mem_fun1_t@_NVCThing@@VCCharString@@@0@P8CThing@@BE_NVCCharString@@@Z@Z	5	no	0	0				
+004a0940	??$bind2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@VCCharString@@@std@@YI?AV?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@0@ABV?$const_mem_fun1_t@_NVCThing@@VCCharString@@@0@ABVCCharString@@@Z	49	no	0	0				
+004a0940	??$__destroy@PAPAVCThingHolySite@@PAV1@@std@@YIXPAPAVCThingHolySite@@00@Z	3	no	0	0				004adcb0:3
+004a0940	??R?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@QBE_NABQBVCThing@@@Z	62	no	0	0				
+004a0940	??0?$_Vector_base@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAE@ABV?$allocator@PAVCThingHolySite@@@1@@Z	15	no	0	0				
+004a0940	??$_Destroy@PAPAVCThingHolySite@@@std@@YIXPAPAVCThingHolySite@@0@Z	1	no	0	0				004adcb0:1
+004a0940	?_M_clear@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@IAEXXZ	14	no	1	0	14x1	0048d0d0		0048d5c0:14 004adcb0:14
+004a0940	??0?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAE@ABV?$allocator@PAVCThingHolySite@@@1@@Z	15	no	0	0				
+004a0940	??1?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAE@XZ	14	no	0	0				
+004a0940	??$find_if@PAPAVCThingHolySite@@V?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@@std@@YIPAPAVCThingHolySite@@PAPAV1@0V?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@0@@Z	62	no	0	0				
+004a0940	?push_back@?$vector@PAVCThingHolySite@@V?$allocator@PAVCThingHolySite@@@std@@@std@@QAEXABQAVCThingHolySite@@@Z	50	no	0	0				0048d5c0:50 004adcb0:50
+005957d9	?insert@?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCWideString@@_N@2@@Z	20	no	0	0				0047ed0a:20 005957d9:20
+005957d9	??D?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@QBEAAU?$pair@$$CBVCWideString@@_N@1@XZ	6	no	0	0				0047ed0a:6 005957d9:6
+005957d9	??0?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@_N@std@@@1@@Z	11	no	2	0	11x2	00485bf0 00485e5c		0047ed0a:11 005957d9:11
+005957d9	?end@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@2@XZ	11	no	0	0				0047ed0a:11 005957d9:11
+005957d9	?find@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@2@ABVCWideString@@@Z	20	no	0	0				0047ed0a:20 005957d9:20
+005957d9	??$make_pair@VCWideString@@_N@std@@YA?AU?$pair@VCWideString@@_N@0@ABVCWideString@@AB_N@Z	22	no	0	0				0047ed0a:22 005957d9:22
+005957d9	?end@?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@2@XZ	11	no	0	0				0047ed0a:11 005957d9:11
+005957d9	?find@?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@2@ABVCWideString@@@Z	20	no	0	0				0047ed0a:20 005957d9:20
+005eefb7	?begin@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QBEPBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@2@XZ	3	no	10	0	3x10	005ede7f 005ede93 005edea3 005edeeb		005eefb7:3
+005eefb7	??A?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QBEABU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@I@Z	12	no	9	0	12x9	005ede7f 005ede93 005edea3 005edeeb		005eefb7:15
+00675c00	??4?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@QAEAAV01@ABV01@@Z	19	no	0	0				00461f7c:18
+00675c00	??4CHeroAbilityStatWeight@@QAEAAV0@ABV0@@Z	19	no	0	0				00461f7c:18
+007fd580	??0__true_type@std@@QAE@XZ	3	no	1529	0	3x1529	00409730 0040a740 0040f390 004110d0		0048d5c0:3 004adcb0:3 00771de0:3 007fdb10:3
+007fd580	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	no	848	37	33x1 38x1 40x880 44x3	00409730 0040f390 0040f6b0 004110d0	00454886:40 0045493e:40 0045bc09:40 0045bcc1:40	0048d5c0:40 00771de0:40 007fdb10:40
+007fd580	?__stl_throw_out_of_range@std@@YAXPBD@Z	18	no	2152	28	15x22 17x6 18x2152	0040a7f0 004118c0 00435000 00435070	00570332:15 00571280:15 005729d8:15 00573792:15	0096eb40:18
+007fd580	?GetTypeFlags@CThing@@QBEKXZ	4	no	448	0	4x448	00435530 004887c0 0048d400 0049be90		
+007fd580	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ	4	no	556	0	4x556	00435530 0047d60d 0049be90 0049c490		
+007fd580	?GetSearchID@CTCMapwho@@QBEKXZ	4	no	168	0	4x168	00435530 0049be90 0049c490 0050a650		
+007fd580	?SetSearchID@CTCMapwho@@QAEXK@Z	10	no	168	0	10x168	00435530 0049be90 0049c490 0050a650		
+007fd580	??0C2DBoxI@@QAE@XZ	3	no	181	1	3x181 16x1	0042ea8f 00435530 00436500 0049be90	0050af10:16	007fdb10:3
+007fd580	?GetHeight@C2DBoxI@@QBEJXZ	7	no	95	0	7x95	0049be90 0049c490 005066e0 00509a20		
+007fd580	?GetWidth@C2DBoxI@@QBEJXZ	6	no	96	0	6x96	0049be90 0049c490 005066e0 00509a20		
+007fd580	??0C2DBoxI@@QAE@ABV0@@Z	31	no	123	8	31x123 34x8	00436500 00499880 0049be90 0049c490	0050ef30:34 00511710:34 00511810:34 00511910:34	007fdb10:31
+007fd580	?StatGetTypeFlags@CThingCreatureBase@@SIKXZ	6	no	51	1	4x1 6x51	005faba0 00617b20 00617bb0 006ce300	0078954d:4	
+007fd580	??0CThingFilter_IsNotList@@QAE@ABV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z	18	no	0	0				
+007fd580	?StatGetInterfaceType@CTCCreatureModeManager@@SI?AW4ETCInterfaceType@@XZ	6	no	89	4	4x4 6x89	0065ac83 00666310 006668a0 00667310	005ca68e:4 0078891d:4 007892ea:4 0078971d:4	
+007fd580	?begin@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAEPAPAVCThingCreatureBase@@XZ	3	no	8	0	3x8	006ed030 00715a70 00725b70 00726be0		
+007fd580	?end@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAEPAPAVCThingCreatureBase@@XZ	4	no	7	0	4x7	006ed030 00715a70 00725b70 00726be0		
+007fd580	??0?$allocator@PAVCThingCreatureBase@@@std@@QAE@XZ	3	no	17	0	3x17	006ec850 006ed030 00715a70 00725b70		
+007fd580	??1?$allocator@PAVCThingCreatureBase@@@std@@QAE@XZ	1	no	16	0	1x16	006ec850 00715a70 00725b70 00726be0		
+007fd580	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4	no	1005	0	4x1005	0040f020 00435000 004365b0 00439070		0093dfc0:4 0096eb40:4
+007fd580	?begin@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QBEPBVCMapwhoLevelInfo@NThingMap@@XZ	3	no	168	0	3x168	00435530 00436830 0049be90 0049c490		
+007fd580	?begin@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QBEPBV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@2@XZ	3	no	168	0	3x168	00435530 00436830 0049be90 0049c490		
+007fd580	?begin@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QBEPBVCThingMapCell@NThingMap@@XZ	3	no	168	0	3x168	00435530 00436830 0049be90 0049c490		
+007fd580	??1?$_STLP_alloc_proxy@PAPAVCThingCreatureBase@@PAV1@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@XZ	1	no	7	0	1x7	00715a70 00725b70 00726be0 007c04a0		
+007fd580	?deallocate@?$allocator@PAVCThingCreatureBase@@@std@@QAEXPAPAVCThingCreatureBase@@I@Z	18	no	13	0	18x13	006ed030 006f2680 00715a70 007197c0		007fdb10:18
+007fd580	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8	no	2132	17	8x2132 11x17	0040a7f0 004118c0 00435000 00435070	0057d23b:11 0057dc22:11 0058400a:11 0059fc17:11	0096eb40:8
+007fd580	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8	no	2131	18	8x2131 11x18	0040a7f0 004118c0 00435000 00435070	0057d23b:11 0057dc22:11 0058400a:11 0059fc17:11	0096eb40:8
+007fd580	??0?$allocator@PAVCThingCreatureBase@@@std@@QAE@ABV01@@Z	5	no	7	0	5x7	00715a70 00725b70 00726be0 007c04a0		
+007fd580	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3	no	1000	0	3x1000	0040f020 00435000 004365b0 00439070		0093dfc0:3 0096eb40:3
+007fd580	?begin@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPBQAVCThingMap@NThingMap@@XZ	3	no	89	0	3x89	0049be90 0049c490 00518130 00518340		
+007fd580	?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPBQAVCThingMap@NThingMap@@XZ	4	no	152	0	4x152	0049be90 0049c490 00518130 00518340		
+007fd580	?begin@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@XZ	3	no	182	0	3x182	00435530 00436d60 0049be90 0049c490		
+007fd580	?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@XZ	4	no	182	0	4x182	00435530 00436d60 0049be90 0049c490		
+007fd580	??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCCreatureModeManager@@@@YIPBVCTCCreatureModeManager@@PBVCTCBase@@PBV0@@Z	3	no	13	0	3x13	006668a0 00667450 00667d30 00683770		
+007fd580	??$_Construct@PAVCThingCreatureBase@@PAV1@@std@@YAXPAPAVCThingCreatureBase@@ABQAV1@@Z	17	no	11	0	17x11	006ed030 00715a70 007197c0 00725b70		007fdb10:17
+007fd580	??$__copy_ptrs@PAPAVCThingMap@NThingMap@@PAPAV12@@std@@YAPAPAVCThingMap@NThingMap@@PAPAV12@00ABU__true_type@0@@Z	40	no	153	0	40x153	00435530 0049be90 0049c490 0050a650		
+007fd580	?size@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QBEIXZ	9	no	11	0	9x11	006ed030 006f2680 00715a70 007197c0		007fdb10:9
+007fd580	?_M_set@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@IAEXPAPAVCThingCreatureBase@@00@Z	23	no	11	0	23x11	006ed030 006f2680 00715a70 007197c0		007fdb10:23
+007fd580	?allocate@?$allocator@PAVCThingCreatureBase@@@std@@QAEPAPAVCThingCreatureBase@@IPBX@Z	28	no	10	0	28x10	006ed030 00715a70 007197c0 00725b70		007fdb10:28
+007fd580	??$max@I@std@@YAABIABI0@Z	17	no	1062	127	17x1130 19x59	004091c0 0040cec0 0040f4a0 0040f6b0	00464226:19 00464ace:19 00465a72:19 00466f74:19	0048d5c0:17 007fdb10:17
+007fd580	??$fill_n@PAPAVCThingCreatureBase@@IPAV1@@std@@YAPAPAVCThingCreatureBase@@PAPAV1@IABQAV1@@Z	29	no	11	0	29x11	006ed030 006f2680 00715a70 007197c0		007fdb10:29
+007fd580	??$__destroy_aux@PAPAVCThingCreatureBase@@@std@@YAXPAPAVCThingCreatureBase@@0ABU__true_type@0@@Z	1	no	10	0	1x10	00715a70 007197c0 00725b70 00725f10		007fdb10:1
+007fd580	??$__destroy_aux@PAPAVCThingMap@NThingMap@@@std@@YAXPAPAVCThingMap@NThingMap@@0ABU__true_type@0@@Z	1	no	156	0	1x156	00435530 00436a80 0049be90 0049c490		
+007fd580	??A?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QBEABVCMapwhoLevelInfo@NThingMap@@I@Z	15	no	113	0	15x113	00435530 00436830 0049be90 0049c490		
+007fd580	??A?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QBEABV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@1@I@Z	15	no	113	0	15x113	00435530 00436830 0049be90 0049c490		
+007fd580	??A?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QBEABVCThingMapCell@NThingMap@@I@Z	12	no	113	0	12x113	00435530 00436830 0049be90 0049c490		
+007fd580	??1?$_Vector_base@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@XZ	14	no	7	0	14x7	00715a70 00725b70 00726be0 007c04a0		
+007fd580	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15	no	2101	50	13x32 15x2101 16x18	0040a7f0 004118c0 00435000 00435070	00570332:13 00571280:13 005729d8:13 00573792:13	0096eb40:15
+007fd580	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13	no	2168	17	13x2168 16x17	0040a7f0 004118c0 00435000 00435070	0057d23b:16 0057dc22:16 0058400a:16 0059fc17:16	0096eb40:13
+007fd580	??0?$_STLP_alloc_proxy@PAPAVCThingCreatureBase@@PAV1@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@ABV?$allocator@PAVCThingCreatureBase@@@1@PAPAVCThingCreatureBase@@@Z	11	no	7	0	11x7	00715a70 00725b70 00726be0 007c04a0		
+007fd580	??$__destroy@PAPAVCThingCreatureBase@@PAV1@@std@@YAXPAPAVCThingCreatureBase@@00@Z	1	no	10	0	1x10	00715a70 007197c0 00725b70 00725f10		007fdb10:1
+007fd580	??$__destroy@PAPAVCThingMap@NThingMap@@PAV12@@std@@YAXPAPAVCThingMap@NThingMap@@00@Z	1	no	156	0	1x156	00435530 00436a80 0049be90 0049c490		
+007fd580	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	34	no	168	2	34x168 37x2	0040f020 004365b0 004886f0 004b0b90	005a6769:37 0064d92a:37	
+007fd580	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37	no	2142	52	33x35 36x17 37x2142	0040a7f0 00410de0 004118c0 00435000	00570332:33 00571280:33 005729d8:33 00573792:33	0096eb40:37
+007fd580	??0?$_Vector_base@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@ABV?$allocator@PAVCThingCreatureBase@@@1@@Z	15	no	7	0	15x7	00715a70 00725b70 00726be0 007c04a0		
+007fd580	??$_Destroy@PAPAVCThingCreatureBase@@@std@@YAXPAPAVCThingCreatureBase@@0@Z	1	no	10	0	1x10	00715a70 007197c0 00725b70 00725f10		007fdb10:1
+007fd580	??$_Destroy@PAPAVCThingMap@NThingMap@@@std@@YAXPAPAVCThingMap@NThingMap@@0@Z	1	no	156	0	1x156	00435530 00436a80 0049be90 0049c490		
+007fd580	?_M_clear@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@IAEXXZ	14	no	11	0	14x11	006ed030 006f2680 00715a70 007197c0		007fdb10:14
+007fd580	??0?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@ABV?$allocator@PAVCThingCreatureBase@@@1@@Z	15	no	7	0	15x7	00715a70 00725b70 00726be0 007c04a0		
+007fd580	??1?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@XZ	14	no	8	0	14x8	006ed030 00715a70 00725b70 00726be0		
+007fd580	??$PeekTC@$$CBVCTCCreatureModeManager@@@CThing@@QBE_NPAPBVCTCCreatureModeManager@@@Z	70	no	25	4	56x1 70x25 75x3	006668a0 00667310 00667450 00667d30	0078891d:75 007892ea:75 0078971d:75 00981410:56	
+007fd580	?clear@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEXXZ	41	no	179	3	11x3 41x179	00435530 00436d60 0049be90 0049c490	0078891d:11 0078954d:11 0078971d:11	
+007fd580	?push_back@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAEXABQAVCThingCreatureBase@@@Z	50	no	10	0	50x10	006ed030 00715a70 007197c0 00725b70		007fdb10:50
+007fdb10	?__stl_throw_out_of_range@std@@YAXPBD@Z	18	no	2152	28	15x22 17x6 18x2152	0040a7f0 004118c0 00435000 00435070	00570332:15 00571280:15 005729d8:15 00573792:15	0096eb40:18
+007fdb10	?GetTypeFlags@CThing@@QBEKXZ	4	no	448	0	4x448	00435530 004887c0 0048d400 0049be90		
+007fdb10	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ	4	no	556	0	4x556	00435530 0047d60d 0049be90 0049c490		
+007fdb10	?GetSearchID@CTCMapwho@@QBEKXZ	4	no	168	0	4x168	00435530 0049be90 0049c490 0050a650		
+007fdb10	?SetSearchID@CTCMapwho@@QAEXK@Z	10	no	168	0	10x168	00435530 0049be90 0049c490 0050a650		
+007fdb10	?GetHeight@C2DBoxI@@QBEJXZ	7	no	95	0	7x95	0049be90 0049c490 005066e0 00509a20		
+007fdb10	?GetWidth@C2DBoxI@@QBEJXZ	6	no	96	0	6x96	0049be90 0049c490 005066e0 00509a20		
+007fdb10	?StatGetTypeFlags@CThingCreatureBase@@SIKXZ	6	no	51	1	4x1 6x51	005faba0 00617b20 00617bb0 006ce300	0078954d:4	
+007fdb10	?StatGetInterfaceType@CTCCreatureModeManager@@SI?AW4ETCInterfaceType@@XZ	6	no	89	4	4x4 6x89	0065ac83 00666310 006668a0 00667310	005ca68e:4 0078891d:4 007892ea:4 0078971d:4	
+007fdb10	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4	no	1005	0	4x1005	0040f020 00435000 004365b0 00439070		0093dfc0:4 0096eb40:4
+007fdb10	?begin@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QBEPBVCMapwhoLevelInfo@NThingMap@@XZ	3	no	168	0	3x168	00435530 00436830 0049be90 0049c490		
+007fdb10	?begin@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QBEPBV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@2@XZ	3	no	168	0	3x168	00435530 00436830 0049be90 0049c490		
+007fdb10	?begin@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QBEPBVCThingMapCell@NThingMap@@XZ	3	no	168	0	3x168	00435530 00436830 0049be90 0049c490		
+007fdb10	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8	no	2132	17	8x2132 11x17	0040a7f0 004118c0 00435000 00435070	0057d23b:11 0057dc22:11 0058400a:11 0059fc17:11	0096eb40:8
+007fdb10	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8	no	2131	18	8x2131 11x18	0040a7f0 004118c0 00435000 00435070	0057d23b:11 0057dc22:11 0058400a:11 0059fc17:11	0096eb40:8
+007fdb10	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3	no	1000	0	3x1000	0040f020 00435000 004365b0 00439070		0093dfc0:3 0096eb40:3
+007fdb10	?begin@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPBQAVCThingMap@NThingMap@@XZ	3	no	89	0	3x89	0049be90 0049c490 00518130 00518340		
+007fdb10	?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPBQAVCThingMap@NThingMap@@XZ	4	no	152	0	4x152	0049be90 0049c490 00518130 00518340		
+007fdb10	?begin@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@XZ	3	no	182	0	3x182	00435530 00436d60 0049be90 0049c490		
+007fdb10	?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@XZ	4	no	182	0	4x182	00435530 00436d60 0049be90 0049c490		
+007fdb10	??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCCreatureModeManager@@@@YIPBVCTCCreatureModeManager@@PBVCTCBase@@PBV0@@Z	3	no	13	0	3x13	006668a0 00667450 00667d30 00683770		
+007fdb10	??$__copy_ptrs@PAPAVCThingMap@NThingMap@@PAPAV12@@std@@YAPAPAVCThingMap@NThingMap@@PAPAV12@00ABU__true_type@0@@Z	40	no	153	0	40x153	00435530 0049be90 0049c490 0050a650		
+007fdb10	??$__destroy_aux@PAPAVCThingMap@NThingMap@@@std@@YAXPAPAVCThingMap@NThingMap@@0ABU__true_type@0@@Z	1	no	156	0	1x156	00435530 00436a80 0049be90 0049c490		
+007fdb10	??A?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QBEABVCMapwhoLevelInfo@NThingMap@@I@Z	15	no	113	0	15x113	00435530 00436830 0049be90 0049c490		
+007fdb10	??A?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QBEABV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@1@I@Z	15	no	113	0	15x113	00435530 00436830 0049be90 0049c490		
+007fdb10	??A?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QBEABVCThingMapCell@NThingMap@@I@Z	12	no	113	0	12x113	00435530 00436830 0049be90 0049c490		
+007fdb10	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15	no	2101	50	13x32 15x2101 16x18	0040a7f0 004118c0 00435000 00435070	00570332:13 00571280:13 005729d8:13 00573792:13	0096eb40:15
+007fdb10	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13	no	2168	17	13x2168 16x17	0040a7f0 004118c0 00435000 00435070	0057d23b:16 0057dc22:16 0058400a:16 0059fc17:16	0096eb40:13
+007fdb10	??$__destroy@PAPAVCThingMap@NThingMap@@PAV12@@std@@YAXPAPAVCThingMap@NThingMap@@00@Z	1	no	156	0	1x156	00435530 00436a80 0049be90 0049c490		
+007fdb10	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	34	no	168	2	34x168 37x2	0040f020 004365b0 004886f0 004b0b90	005a6769:37 0064d92a:37	
+007fdb10	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37	no	2142	52	33x35 36x17 37x2142	0040a7f0 00410de0 004118c0 00435000	00570332:33 00571280:33 005729d8:33 00573792:33	0096eb40:37
+007fdb10	??$_Destroy@PAPAVCThingMap@NThingMap@@@std@@YAXPAPAVCThingMap@NThingMap@@0@Z	1	no	156	0	1x156	00435530 00436a80 0049be90 0049c490		
+007fdb10	??$PeekTC@$$CBVCTCCreatureModeManager@@@CThing@@QBE_NPAPBVCTCCreatureModeManager@@@Z	70	no	25	4	56x1 70x25 75x3	006668a0 00667310 00667450 00667d30	0078891d:75 007892ea:75 0078971d:75 00981410:56	
+007fdb10	?clear@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEXXZ	41	no	179	3	11x3 41x179	00435530 00436d60 0049be90 0049c490	0078891d:11 0078954d:11 0078971d:11	
+008942c0	??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z	11	no	76	1	11x76 14x1	004a3740 005fc0c0 00605ce0 006d0830	00492973:14	
+009e5420	??0__false_type@std@@QAE@XZ	3	no	3423	0	3x3423	004085f0 00408820 00408900 00408990		009e5420:3 009e54e0:3
+009e5420	??0CSymbolInfo@CSymbolMap@@QAE@ABVCCharString@@0J@Z	39	no	0	0				009e5420:39 009e54e0:39
+009e5420	??0?$pair@U?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@1@AB_N@Z	22	no	21	1	22x22	004ac860 004ad3d0 004b2ca0 004b3060	00cbfb7d:22	009e5420:22 009e54e0:22
+009e5420	??0?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@std@@QAE@ABU?$_Rb_tree_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@1@@Z	13	no	21	1	13x22	004ac860 004ad3d0 004b2ca0 004b3060	00cbfb7d:13	009e5420:13 009e54e0:13
+009e5420	??0CSymbolInfo@CSymbolMap@@QAE@ABV01@@Z	39	no	24	0	39x24	009e5290 009e5f60 009e5fa0 009e5fe0		009e5420:39 009e54e0:39
+009e5420	??0?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@ABVCCharString@@ABVCSymbolInfo@CSymbolMap@@@Z	56	no	1	0	56x1	009e7c00		009e5420:56 009e54e0:56
+009e5420	??$_Construct@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@@std@@YAXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@ABU10@@Z	57	no	6	0	57x6	009e62e0 009e72c0 009e73f0 009e77e0		009e5420:57 009e54e0:57
+009e54e0	??0__false_type@std@@QAE@XZ	3	no	3423	0	3x3423	004085f0 00408820 00408900 00408990		009e5420:3 009e54e0:3
+009e54e0	??0CSymbolInfo@CSymbolMap@@QAE@ABVCCharString@@0J@Z	39	no	0	0				009e5420:39 009e54e0:39
+009e54e0	??0?$pair@U?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@1@AB_N@Z	22	no	21	1	22x22	004ac860 004ad3d0 004b2ca0 004b3060	00cbfb7d:22	009e5420:22 009e54e0:22
+009e54e0	??0?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@std@@QAE@ABU?$_Rb_tree_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@1@@Z	13	no	21	1	13x22	004ac860 004ad3d0 004b2ca0 004b3060	00cbfb7d:13	009e5420:13 009e54e0:13
+009e54e0	??0CSymbolInfo@CSymbolMap@@QAE@ABV01@@Z	39	no	24	0	39x24	009e5290 009e5f60 009e5fa0 009e5fe0		009e5420:39 009e54e0:39
+009e54e0	??0?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@ABVCCharString@@ABVCSymbolInfo@CSymbolMap@@@Z	56	no	1	0	56x1	009e7c00		009e5420:56 009e54e0:56
+009e54e0	??$_Construct@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@@std@@YAXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@ABU10@@Z	57	no	6	0	57x6	009e62e0 009e72c0 009e73f0 009e77e0		009e5420:57 009e54e0:57
+00a16d50	??0C2DBoxI@@QAE@XZ	3	no	181	1	3x181 16x1	0042ea8f 00435530 00436500 0049be90	0050af10:16	007fdb10:3
+00a16d50	??0C2DBoxI@@QAE@ABV0@@Z	31	no	123	8	31x123 34x8	00436500 00499880 0049be90 0049c490	0050ef30:34 00511710:34 00511810:34 00511910:34	007fdb10:31
+00a16d50	??0?$CCountedPointer@VCNavQuadTree@@@@QAE@XZ	16	no	1	0	16x1	00a17480		
+00a16d50	??1?$CCountedPointer@VCNavQuadTree@@@@QAE@XZ	53	no	4	0	53x4	00a155d0 00a17110 00a17390 00a17480		
+00a16d50	??0?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@std@@QAE@ABU01@@Z	13	no	2	0	13x2	00a157c0 00a17480		
+00a16d50	??0?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	no	5	0	11x5	00a156d0 00a157c0 00a16050 00a17110		
+00a16d50	??0?$CCountedPointer@VCNavQuadTree@@@@QAE@ABV0@@Z	25	no	1	0	25x1	00a17480		
+00a16d50	?allocate@?$allocator@U?$_List_node@VCNavQuadTreeMap@@@std@@@std@@QAEPAU?$_List_node@VCNavQuadTreeMap@@@2@IPBX@Z	31	no	2	0	31x2	00a15670 00a17480		
+00a16d50	?_M_create_node@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@IAEPAU?$_List_node@VCNavQuadTreeMap@@@2@ABVCNavQuadTreeMap@@@Z	36	no	1	0	36x1	00a17480		
+00a16d50	?insert@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE?AU?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@2@U32@ABVCNavQuadTreeMap@@@Z	57	no	1	0	57x1	00a17480		
+00a16d70	??0C2DBoxI@@QAE@XZ	3	no	181	1	3x181 16x1	0042ea8f 00435530 00436500 0049be90	0050af10:16	007fdb10:3
+00a16d70	??0C2DBoxI@@QAE@ABV0@@Z	31	no	123	8	31x123 34x8	00436500 00499880 0049be90 0049c490	0050ef30:34 00511710:34 00511810:34 00511910:34	007fdb10:31
+00a16d70	??0?$CCountedPointer@VCNavQuadTree@@@@QAE@XZ	16	no	1	0	16x1	00a17480		
+00a16d70	??1?$CCountedPointer@VCNavQuadTree@@@@QAE@XZ	53	no	4	0	53x4	00a155d0 00a17110 00a17390 00a17480		
+00a16d70	??0?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@std@@QAE@ABU01@@Z	13	no	2	0	13x2	00a157c0 00a17480		
+00a16d70	??0?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	no	5	0	11x5	00a156d0 00a157c0 00a16050 00a17110		
+00a16d70	??0?$CCountedPointer@VCNavQuadTree@@@@QAE@ABV0@@Z	25	no	1	0	25x1	00a17480		
+00a16d70	?allocate@?$allocator@U?$_List_node@VCNavQuadTreeMap@@@std@@@std@@QAEPAU?$_List_node@VCNavQuadTreeMap@@@2@IPBX@Z	31	no	2	0	31x2	00a15670 00a17480		
+00a16d70	?_M_create_node@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@IAEPAU?$_List_node@VCNavQuadTreeMap@@@2@ABVCNavQuadTreeMap@@@Z	36	no	1	0	36x1	00a17480		
+00a16d70	?insert@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE?AU?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@2@U32@ABVCNavQuadTreeMap@@@Z	57	no	1	0	57x1	00a17480		
+00a2d090	??1?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAE@XZ	1	no	41	0	1x41	004ad460 004b3060 004b3260 004b33e0		
+00a2d090	?deallocate@?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAEXPAU?$_Rb_tree_node@VCCharString@@@2@I@Z	18	no	48	2	18x48 20x2	004aba70 004ad460 004b3060 004b3260	005b9641:20 00cbfb7d:20	
+00a2d090	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@VCCharString@@@std@@U12@V?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@2@@std@@QAE@XZ	1	no	41	0	1x41	004ad460 004b3060 004b3260 004b33e0		
+00a2d090	??1?$_Rb_tree_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	14	no	44	0	14x44	004ad460 004b3060 004b3260 004b33e0		
+00a2d090	??_GCAnimationStateBlock@CMeshBankStateBlock@@QAEPAXI@Z	86	no	0	0				
+00d9c2b0	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	53	no	1013	1	44x1 53x1013	004aa840 004ab170 004abe90 004abec0	006e7740:44	004a0940:53
+00f00ae0	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	53	no	1013	1	44x1 53x1013	004aa840 004ab170 004abe90 004abec0	006e7740:44	004a0940:53
