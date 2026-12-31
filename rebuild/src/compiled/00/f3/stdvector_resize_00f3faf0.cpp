@@ -11,6 +11,7 @@
 // Shape: STLport 4.6 `if (__new_size < size()) erase(begin() + __new_size, end()); else insert(end(), __new_size - size(),
 //   __x);` with `insert(pos, n, x)` forwarding to _M_fill_insert (the landed resize 0x00BBDD40 model); size() is recomputed
 //   on the insert branch.
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
 #include "engine/CArray.h"
 typedef CArray<unsigned short> TElem;
 template void std::vector<TElem>::resize(unsigned int, const TElem&);

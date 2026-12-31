@@ -1,6 +1,7 @@
 // NScript::CQ_RansomVictimChiefsHouseScript::Main() -- original script entry logic.
 // Leaf: ?Main@CQ_RansomVictimChiefsHouseScript@NScript@@UAEXXZ
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
@@ -9,11 +10,6 @@
 #include "engine/CEntityScriptBinding.h"
 
 inline CScriptThing::~CScriptThing() {}
-inline bool CScriptThing::IsAlive() const
-{
-    if (!PImp.Data) return false;
-    return PImp.Data->IsAlive();
-}
 
 void NScript::CQ_RansomVictimChiefsHouseScript::Main()
 {

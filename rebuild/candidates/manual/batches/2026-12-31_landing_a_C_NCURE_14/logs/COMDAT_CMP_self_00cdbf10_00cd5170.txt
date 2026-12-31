@@ -1,0 +1,9 @@
+selection	2	2	same
+size	84	84	same
+value	0	0	same
+bytes	18bdc7228b634752b723df47f683ebf62076cf77	18bdc7228b634752b723df47f683ebf62076cf77	same
+relocs	3	3	same
+  reloc	+19	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+25	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+4b	type 20	?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@IAEXPAVCElement@CDataMarkerOutput@@ABV34@ABU__false_type@2@I_N@Z
+IDENTICAL

@@ -19,6 +19,12 @@
 //   early-return spelling (FABLE_RETAIL_CCHARSTRING_GETASCHARARRAY_NULLRETURN): the expanded Calc then indexes the text as
 //   [ecx+edi] (0x00B21BF1); the ternary gives [edi+ecx]. The names go through the two-argument Transfer (GetDefaultVal<CCharString>
 //   builds a local and copies it out, 0x00B21B7D..0x00B21B94).
+// Inline-budget: noinline by switch (FABLE_RETAIL_CTHREADEDFILE_ULONG_OVERFLOW_PASS30: auto_inline(off) round the size body) -- vector<unsigned long>::_M_insert_overflow
+//   is called, never expanded (home 0x00464ACE, size code); its body must stay in sight: only declared, the bytes of this row differ.
+#define FABLE_RETAIL_CTHREADEDFILE_ULONG_OVERFLOW_PASS30   // 0x00464ACE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27        // 0x00464ACE expands allocate (180 bytes, not 188, without it)
+#define FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27     // 0x0046496F
+#define FABLE_RETAIL_STLP_VECTOR_ULONG_RESIZE_ERASE_SIZE_OWNERS   // 0x00464931, 0x0046496F
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
 #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
@@ -29,39 +35,20 @@
 #define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
-#include "fable_compiler.h"
 #include "fable_string.h"
 #include "engine/CPersistContext.h"
 #include "engine/CArray.h"
-#include "engine/C3DVector.h"
 
 CCharString FABLE_FASTCALL GFIntToCharString(long value);                            // 0x0099F830
 
 // GetDefaultVal<CCharString> (Ego_r.pdb ??$GetDefaultVal@VCCharString@@@CPersistContext@@KI?AVCCharString@@XZ), inline in retail.
 template <> inline CCharString FABLE_FASTCALL CPersistContext::GetDefaultVal<CCharString>() { CCharString value; return value; }
 
-class CCardinalSpline {
-public:
-    CArray<C3DVector> ControlPoints;                // +0x00
-    float             Tension;                      // +0x0C
-    bool              EndPointsConnected;           // +0x10
-};
-class CParticleSystem;
+#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
+#define FABLE_RETAIL_CPSCSPLINEBASE_SERIAL_PASS29
+#include "engine/CPSCSplineBase.h"
 
 namespace NParticleEngine {
-class CEmitterDatabaseSerialiseInfo;
-class CPSCSplineBase {
-public:
-    class CSplinePosParamData {
-    public:
-        CParticleSystem*      PParentParticleSystem;    // +0x00
-        CCardinalSpline*      Spline;                   // +0x04
-        bool                  MaintainSplineShape;      // +0x08
-        CArray<unsigned long> SplinePosParam;           // +0x0C
-        void DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo& info);
-    };
-};
-
 void CPSCSplineBase::CSplinePosParamData::DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo&)
 {
     context.Transfer("MaintainSplineShape", MaintainSplineShape, false);
@@ -69,7 +56,7 @@ void CPSCSplineBase::CSplinePosParamData::DatabaseSerialise(CPersistContext& con
         return;
     long count;
     context.Transfer("SplinePosParamSize", count, 0L);
-    SplinePosParam.resize(count > (long)Spline->ControlPoints.size() ? count : Spline->ControlPoints.size(),
+    SplinePosParam.resize(count > (long)Spline.GetControlPointCount() ? count : Spline.GetControlPointCount(),
         CCharString().GetCRC());
     bool anySet = false;
     for (long i = 0; i < count; ++i) {

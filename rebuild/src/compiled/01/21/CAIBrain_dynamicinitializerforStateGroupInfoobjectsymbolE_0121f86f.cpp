@@ -14,17 +14,16 @@
 // Shape: CAIStateGroupInfo's constructor takes the name by value, so each GetName() result is built straight into the argument
 //   slot; VC7.1 copies each temporary into the array element through the implicit copy constructor. The TU is size-optimised (the
 //   landed same-TU `_$E2` 0x0122A20A carries the same pragma; under /O2 this initializer is 10723 bytes).
-// Headers: the 131 state groups that have engine/<Class>.h are included (they compose in one TU once the CAIStateGroupBase
+// Headers: 150 of the 202 state groups come from engine/<Class>.h (they compose in one TU once the CAIStateGroupBase
 //   retail model is on: FABLE_RETAIL_CAISTATEGROUPBASE + _MEMBERS give the 0x14-byte base the derived headers' size asserts need
-//   and declare EScriptAIPriority, FABLE_RETAIL_CINTELLIGENTPOINTER gives CIntelligentPointer<T>); their static GetName / Alloc
-//   come from the additive overlay opt-in FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC (hdr/README.md; 5 headers already declare
-//   both). The 71 state groups with no shared header are declared below with their two static members only (no layout).
+//   and declare EScriptAIPriority, FABLE_RETAIL_CINTELLIGENTPOINTER gives CIntelligentPointer<T>); GetName / Alloc are declared behind
+//   FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. The other 52 are declared below with these two static members only (no layout): 21 have no
+//   shared header; 31 have one that lacks GetName or Alloc, or that does not compile in this file (each was tried).
 // Devices (not chosen by grading; none changes the bytes, the grade was RELOCATION_MATCH before and after):
 //   - `class CThingCreatureBase;` forward declaration: CAIStateGroup_KidReactToBlockage.h / _SellToBuyer.h name
 //     CIntelligentPointer<CThingCreatureBase> without declaring the class (header gap, not a steering declaration).
 //   - the three base opt-in #defines (CAISTATEGROUPBASE, _MEMBERS, CINTELLIGENTPOINTER) exist only to make the included headers
 //     compile. FITTED spellings: none.
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
@@ -174,57 +173,57 @@ class CAIStateGroup_BanditSitRoundCampfire { public: static CCharString FABLE_FA
 class CAIStateGroup_MinionFaceHero { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_MinionPutOutFires { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_MinionReactToAlert { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_MinionReactToEnemy { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
+#include "engine/CAIStateGroup_MinionReactToEnemy.h"
 class CAIStateGroup_MinionReactToCorpse { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_MinionReactToUnconsciousPerson { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
+#include "engine/CAIStateGroup_MinionReactToUnconsciousPerson.h"
 class CAIStateGroup_MinionSitAtWork { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_MinionSitAtHome { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_MinionSitAtSchool { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_MinionCuriosity { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_MinionMotherProtectFamily { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_ChickenPanic { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_FireflyWander { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_ButterflyWander { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_SmallBirdWander { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_BirdFlyToFood { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
+#include "engine/CAIStateGroup_FireflyWander.h"
+#include "engine/CAIStateGroup_ButterflyWander.h"
+#include "engine/CAIStateGroup_SmallBirdWander.h"
+#include "engine/CAIStateGroup_BirdFlyToFood.h"
 class CAIStateGroup_BirdStartled { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_Guard { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_Wander { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_ChickenWander { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_WanderAroundInitialPos { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_NonVillageGuardPatrol { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_VillageTaskPatrol { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
+#include "engine/CAIStateGroup_VillageTaskPatrol.h"
 class CAIStateGroup_VillageTaskSecuritySweep { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_KidWatchHopscotch { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_KidPlayHopscotch { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
+#include "engine/CAIStateGroup_KidWatchHopscotch.h"
+#include "engine/CAIStateGroup_KidPlayHopscotch.h"
 class CAIStateGroup_TellStory { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_WorkInWarehouse { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_StayNearSchool { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_CleanWork { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
+#include "engine/CAIStateGroup_StayNearSchool.h"
+#include "engine/CAIStateGroup_CleanWork.h"
 class CAIStateGroup_SitForMeal { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_StayNearFoodHall { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_MinionHawkingFromStall { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_GameMaster { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_BalverineWander { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_NymphFloatAround { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
+#include "engine/CAIStateGroup_NymphFloatAround.h"
 class CAIStateGroup_NymphAttack { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_HoverAllAroundTest { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_JackOfBladesStage3 { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_VersusRockTroll { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_CreatureGoUnderground { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_CreatureIdleUnderground { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
+#include "engine/CAIStateGroup_CreatureGoUnderground.h"
+#include "engine/CAIStateGroup_CreatureIdleUnderground.h"
 class CAIStateGroup_CreatureSeekEnemyUnderground { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_MinionBehaviourGreetCreature { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
+#include "engine/CAIStateGroup_MinionBehaviourGreetCreature.h"
 class CAIStateGroup_MinionBehaviourSad { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_MinionBehaviourPodiumEmoteNeutral { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_MinionMotherConsoleChild { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_MinionReactToBurglary { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
+#include "engine/CAIStateGroup_MinionReactToBurglary.h"
 class CAIStateGroup_MinionReactToApology { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_MinionReactToCrimeFromSleep { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_BoastingCrowdMember { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
+#include "engine/CAIStateGroup_BoastingCrowdMember.h"
 class CAIStateGroup_DeedReactionRootFromSleep { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_MinionWalkToMarker { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_SleepOnFloor { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
+#include "engine/CAIStateGroup_SleepOnFloor.h"
 class CAIStateGroup_Freeze { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_EatAtTavern { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_ScreamerPursueTarget { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
@@ -234,11 +233,20 @@ class CAIStateGroup_KrakenTentacleRise { public: static CCharString FABLE_FASTCA
 class CAIStateGroup_KrakenTentacleAttack { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_OpenAndCloseShop { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_ShopkeeperWatchPlayer { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
-class CAIStateGroup_SetupWares { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
+#include "engine/CAIStateGroup_SetupWares.h"
 class CAIStateGroup_MinionGuardFollowPlayer { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_MinionGuardBribed { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 class CAIStateGroup_SkillPractice { public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); };
 
+namespace {
+    // Fidelity: scaffolding, not retail. The compiler builds its `vector destructor iterator' in the mode of the first place that needs it:
+    // here for speed, as its home 0x00401400 is; the initializer and the atexit destructor below are built for size.
+void ReferenceDestructorIterator() { CAIStateGroupInfo pair[2] = { CAIStateGroupInfo("", 0), CAIStateGroupInfo("", 0) }; }
+void (*const s_reference)() = ReferenceDestructorIterator;
+}
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 const CAIStateGroupInfo CAIBrain::StateGroupInfo[203] = {
     CAIStateGroupInfo(CAIStateGroup_MinionWander::GetName(), CAIStateGroup_MinionWander::Alloc),
     CAIStateGroupInfo(CAIStateGroup_MinionSleep::GetName(), CAIStateGroup_MinionSleep::Alloc),

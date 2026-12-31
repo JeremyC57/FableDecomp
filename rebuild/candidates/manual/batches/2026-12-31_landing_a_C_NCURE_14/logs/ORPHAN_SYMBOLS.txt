@@ -1,0 +1,7 @@
+?Dtor@CGPUScratchBufferTextureManager@@QAEXXZ	00f37570
+?ScalarDeletingDestructor@CGPUScratchBufferTextureManager@@QAEPAXI@Z	00f388d0
+?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z	00401400
+?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@QAEXPAVCElement@CDataMarkerOutput@@ABV34@ABU__false_type@2@I_N@Z	00cdbdc0
+?scalar_deleting_destructor@CEngineSubPrimitiveGameMesh@@QAEPAXI@Z	00bb1760
+@SubPrim_dtor@4	0099a300
+@SubPrim_opdelete@4	00beb550

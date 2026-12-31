@@ -8,7 +8,7 @@
 // Callees: CCharString() 0x0099E4B0 / CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0 / operator=
 //   0x0099EFB0, ~CBaseClass 0x0099A2E0, operator delete 0x00BFE9BC, rand 0x00BFEB16, CScriptThing::IsAlive 0x004AB130 /
 //   ~CScriptThing 0x004AA840, IsDistanceBetweenThingsUnder 0x00CBE2FF (__fastcall), CScriptBase::IsActiveThreadTerminating
-//   0x00CB7940; pDSTGame 0x0143E8F8 slot 89 SetTimer (the inline CTimer::SetTime); the game script interface
+//   0x00CB7940; pDSTGame 0x0143E8F8 slot 89 SetTimer (the inline CTimer::operator=); the game script interface
 //   (+0x40) slots 7, 70, 77, 364, 365, 366. Data: pGlobalScriptDef 0x0143E90C (+0xA40 .. +0xA58 spy speech distances/delays).
 // Strings: "M_AT_EntitySpeech" 0x012F8080.
 // Layout (retail = Ego_r.pdb - 0x14, -4 per preceding vector): SpySeenBySentry +0x5a, SpyHeroProximity +0x5d, SpyContactMade
@@ -21,6 +21,7 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (struct->class; already NScript). Same bytes.
+#define FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_CONVOYSPY
 #include "fable_compiler.h"
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 #define FABLE_RETAIL_CCHARSTRING
@@ -28,39 +29,14 @@ extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 extern "C" int __cdecl rand();                          // 0x00BFEB16
 void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
 #include "engine/CCountedPointer.h"
-#define SLOTS_2_74 \
-    virtual void t002(); virtual void t003(); virtual void t004(); virtual void t005(); virtual void t006(); virtual void t007(); \
-    virtual void t008(); virtual void t009(); virtual void t010(); virtual void t011(); virtual void t012(); virtual void t013(); virtual void t014(); virtual void t015(); \
-    virtual void t016(); virtual void t017(); virtual void t018(); virtual void t019(); virtual void t020(); virtual void t021(); virtual void t022(); virtual void t023(); \
-    virtual void t024(); virtual void t025(); virtual void t026(); virtual void t027(); virtual void t028(); virtual void t029(); virtual void t030(); virtual void t031(); \
-    virtual void t032(); virtual void t033(); virtual void t034(); virtual void t035(); virtual void t036(); virtual void t037(); virtual void t038(); virtual void t039(); \
-    virtual void t040(); virtual void t041(); virtual void t042(); virtual void t043(); virtual void t044(); virtual void t045(); virtual void t046(); virtual void t047(); \
-    virtual void t048(); virtual void t049(); virtual void t050(); virtual void t051(); virtual void t052(); virtual void t053(); virtual void t054(); virtual void t055(); \
-    virtual void t056(); virtual void t057(); virtual void t058(); virtual void t059(); virtual void t060(); virtual void t061(); virtual void t062(); virtual void t063(); \
-    virtual void t064(); virtual void t065(); virtual void t066(); virtual void t067(); virtual void t068(); virtual void t069(); virtual void t070(); virtual void t071(); \
-    virtual void t072(); virtual void t073(); virtual void t074();
-struct CScriptThingImpl {                               // the game-side object behind a CScriptThing (PImp)
-    virtual void t000(); virtual void t001(); SLOTS_2_74
-    virtual bool IsAlive() const;                       // slot 75 (+0x12c)
-};
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-#include "engine/fable_slot_types.h"
-class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 74
-#include "engine/CScriptThingSlots.h"
-    virtual bool IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }   // slot 75 (+0x12c), out of line 0x004AB130
-#define FABLE_SLOT_FIRST 76
-#define FABLE_SLOT_LAST 78
-#include "engine/CScriptThingSlots.h"
-
-    CCountedPointer<CScriptThingImpl> PImp;             // +0x04
-    CScriptThing() {}
-    FABLE_FORCEINLINE ~CScriptThing() {}                    // out-of-line copy 0x004AA840
-};
+#define FABLE_RETAIL_NSCRIPT
+// Inline-budget: FABLE_FORCEINLINE ~CScriptThing (the switch below; the row had it on its local class before) -- the row expands the destructor at its exits, a plain inline one is called there.
+#define FABLE_RETAIL_STLP_THING_FILL_EXIT_PASS33
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE        // 0x004AB130
+#include "engine/CScriptThing.h"
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
 // agentNF60: the local CScriptDef model named these members descriptively; engine/CScriptDef.h (Ego_r / FableWin names at the
@@ -69,45 +45,14 @@ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameS
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
 bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
-namespace NScript {
-struct CTimer {
-    long TimerIndex;
-    void SetTime(long time) { pDSTGame->SetTimer(TimerIndex, time); }
-};
-}   // namespace NScript (CScriptBase is global in retail)
+#define FABLE_RETAIL_HANGING_TIMER_INLINES_PASS30
+#include "engine/CTimer.h"
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #include "engine/CScriptBase.h"
+#include "engine/CQ_AmbushTradersScript.h"
 namespace NScript {
-class CQ_AmbushTradersScript : public CScriptBase {
-public:
-    CGameScriptInterface* Game;                         // +0x40
-    void*                 Data;                         // +0x44
-    unsigned char         _pad48[0x5a - 0x48];
-    bool                  SpySeenBySentry;              // +0x5a
-    bool                  SpyFollowing;                 // +0x5b
-    bool                  SpyFollowingHero;             // +0x5c
-    bool                  SpyHeroProximity;             // +0x5d
-    unsigned char         _pad5e;
-    bool                  SpyContactMade;               // +0x5f
-    unsigned char         _pad60[0x69 - 0x60];
-    bool                  EnableSpeechSpy;              // +0x69
-    unsigned char         _pad6a[0x78 - 0x6a];
-    long                  SpeechSpyCount;               // +0x78
-    long                  SpeechSpyProximityCount;      // +0x7c
-    long                  SpeechSpySentryCount;         // +0x80
-    unsigned char         _pad84[0xa0 - 0x84];
-    CTimer                SpeechSpyTimer;               // +0xa0
-    long                  lastRandomSpySpeechIdx;       // +0xa4
-    unsigned char         _pada8[0x140 - 0xa8];
-    CCharString           SpySpeechNormal[5];           // +0x140
-    CCharString           SpySpeechRandom[5];           // +0x154
-    CCharString           SpySpeechProximityNormal[5];  // +0x168
-    CCharString           SpySpeechProximityRandom[5];  // +0x17c
-    CCharString           SpySpeechSentryNormal[5];     // +0x190
-    CCharString           SpySpeechSentryRandom[5];     // +0x1a4
-    void WatchForSpySpeechMarkers(CScriptThing spy);
-};
+
 void CQ_AmbushTradersScript::WatchForSpySpeechMarkers(CScriptThing spy)
 {
     CCharString speech;
@@ -139,7 +84,7 @@ void CQ_AmbushTradersScript::WatchForSpySpeechMarkers(CScriptThing spy)
                     return;
 #pragma inline_depth()
                 }
-            SpeechSpyTimer.SetTime(pGlobalScriptDef->AmbushTradersSpySpeechTimerSentry);
+            SpeechSpyTimer = pGlobalScriptDef->AmbushTradersSpySpeechTimerSentry;
             if (SpeechSpySentryCount < 5) {
                 if (IsActiveThreadTerminating())
                     {
@@ -191,7 +136,7 @@ void CQ_AmbushTradersScript::WatchForSpySpeechMarkers(CScriptThing spy)
                     return;
 #pragma inline_depth()
                 }
-            SpeechSpyTimer.SetTime(pGlobalScriptDef->AmbushTradersSpySpeechTimerProximity);
+            SpeechSpyTimer = pGlobalScriptDef->AmbushTradersSpySpeechTimerProximity;
             if (SpeechSpyProximityCount < 5) {
                 if (IsActiveThreadTerminating())
                     {
@@ -346,7 +291,7 @@ void CQ_AmbushTradersScript::WatchForSpySpeechMarkers(CScriptThing spy)
                         Game->AddLineToConversation(conversation, speech, false, spy, Game->GetHero());
                     }
                 }
-                SpeechSpyTimer.SetTime(pGlobalScriptDef->AmbushTradersSpySpeechTimerLong);
+                SpeechSpyTimer = pGlobalScriptDef->AmbushTradersSpySpeechTimerLong;
             } else {
                 if (IsActiveThreadTerminating())
                     {
@@ -354,7 +299,7 @@ void CQ_AmbushTradersScript::WatchForSpySpeechMarkers(CScriptThing spy)
                         return;
 #pragma inline_depth()
                     }
-                SpeechSpyTimer.SetTime(pGlobalScriptDef->AmbushTradersSpySpeechTimerShort);
+                SpeechSpyTimer = pGlobalScriptDef->AmbushTradersSpySpeechTimerShort;
             }
         }
         EnableSpeechSpy = false;

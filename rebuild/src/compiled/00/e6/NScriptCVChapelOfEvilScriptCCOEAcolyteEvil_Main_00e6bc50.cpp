@@ -23,6 +23,8 @@
 //   landed owner row 0x00CD3D2E defines under the same four-argument STLport spelling (NF350 respell).
 //   It also keeps map<CCharString,CCharString>::operator[] (its HEAD copy NEQ to retail 0x009AC700, 159 v 149; the landed owner row 0x009AC700 defines the same four-argument symbol) declaration-only.
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+// _M_erase 0x00CD344A stays declared only, as operator[]: its home and ~pair 0x00CD27B4 below it are size-optimized code of the owner rows (NF178b).
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #include <stdlib.h>
 #include "fable_compiler.h"
 #include "fable_string.h"

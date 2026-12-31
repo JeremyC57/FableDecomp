@@ -1,0 +1,9 @@
+selection	2	2	same
+size	45	45	same
+value	0	0	same
+bytes	3746817603c1ea13e7247daf2e1111662e1608be	3746817603c1ea13e7247daf2e1111662e1608be	same
+relocs	3	3	same
+  reloc	+a	type 20	??0CDefClassBase@@QAE@ABV0@@Z
+  reloc	+10	type 6	??_7CHeroSoulsRoundDef@@6B@
+  reloc	+22	type 20	??0?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@ABV01@@Z
+IDENTICAL

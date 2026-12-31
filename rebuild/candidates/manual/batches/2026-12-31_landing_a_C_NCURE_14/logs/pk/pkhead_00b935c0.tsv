@@ -1,0 +1,13 @@
+# leaf ??0CEngineSceneGridCell@@AAE@PAV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?Rand@CRandomSeed@@QAEKK@Z
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b,c	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEAAV0@PAVCEnginePersistentPrimitiveBase@@@Z
+EQ	EQ	0041be50	b,c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+EQ	EQ	0041c4a0	b,c	pickany	93	93	n	y	??1CEnginePrimitiveHandle@@UAE@XZ
+NEQ	NEQ	0041c500	b,c	pickany	30	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z

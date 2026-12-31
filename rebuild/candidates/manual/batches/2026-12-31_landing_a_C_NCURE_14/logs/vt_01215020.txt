@@ -1,0 +1,5 @@
+01215020.obj ??_7CCodaListener@@6B@ retail 012b5a80 slots 1 OK notes 0
+  BOUND 012b5a80 from the landed bindings; stored by the instruction at 00c3ce58, 00c3d7b0, 00c3dd3e
+  0 OK 00c3d9a0 ??_ECCodaListener@@UAEPAXI@Z ??_G by name
+  END next table 012b5a84 starts here, stored by the instruction at 00c3cea8
+GATE2 OK

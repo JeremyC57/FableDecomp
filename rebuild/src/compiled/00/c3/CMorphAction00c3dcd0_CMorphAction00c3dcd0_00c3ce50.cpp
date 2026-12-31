@@ -8,6 +8,7 @@
 // Shape: the body stands in the class (engine/CCodaListener.h), as in the SDK, so CreateListener 0x00C3DCD0 has it in line. This is the copy that the array form calls.
 #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
 #define FABLE_RETAIL_CCODALISTENER_LIFETIME
+#define FABLE_RETAIL_CCODAOBJECTBASE_ARRAY_NEW   // 0x00C3D9A0 frees the array with CodaFree 0x00C3C370
 #define FABLE_RETAIL_CCODAOBJECT_CTOR
 #include "engine/CCodaObject.h"
 #include "engine/CCodaListener.h"

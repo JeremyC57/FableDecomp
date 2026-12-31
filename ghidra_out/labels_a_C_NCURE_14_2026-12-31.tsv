@@ -1,0 +1,2 @@
+address	name	evidence
+00401400	`vector_destructor_iterator'	the compiler helper `vector destructor iterator' (reverse walk, stdcall ret 10h, element destructor called with ecx), spelt as the landed `vector_constructor_iterator' 0x004038C0; landed rows with array deletes emit exactly this name; the compiled name of the row is ??_I@YGXPAXIHP6EX0@Z@Z

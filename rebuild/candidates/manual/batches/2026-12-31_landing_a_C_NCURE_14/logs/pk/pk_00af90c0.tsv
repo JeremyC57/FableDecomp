@@ -1,0 +1,4 @@
+# leaf ?GetComponentCost@CPSCRenderSprite@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z  source_a=yes  
+EQ	EQ	00af8f80	a,b	pickany	93	93	y	y	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+NOADDR	NOADDR	-	-	static	55	-	n	n	?RoundToDecimals@NParticleEngine@@YAMMJ@Z

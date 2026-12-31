@@ -1,0 +1,5 @@
+# leaf ??0CArenaRoundDef@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	n	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NEQ	NEQ	00f25b40	c	pickany	30	46	n	y	??_GCArenaRoundDef@@UAEPAXI@Z

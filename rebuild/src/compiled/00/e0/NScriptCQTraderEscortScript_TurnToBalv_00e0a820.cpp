@@ -3,6 +3,7 @@
 // Flags: /Gr
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY   // 0x00CD344A
 // TU prelude (Codex pass 12 "fable_hanging_tree.h" context, inlined here: the header-contract inline bodies and the
 // same-TU CCountedPointer<CScriptGameResourceObjectMovieBase> destructor stand-in this quest TU defines)
 #define FABLE_RETAIL_NSCRIPT

@@ -1,0 +1,13 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13126 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 39344 landed candidate objects
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: @SubPrim_dtor@4 @SubPrim_opdelete@4
+orphan check: preprocessor cache 43265 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39344 hits (3922 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?Dtor@CGPUScratchBufferTextureManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CGPUScratchBufferTextureManager@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@QAEXPAVCElement@CDataMarkerOutput@@ABV34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?scalar_deleting_destructor@CEngineSubPrimitiveGameMesh@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  @SubPrim_dtor@4: 0 landed objects define or reference it, 0 not cleared
+  @SubPrim_opdelete@4: 0 landed objects define or reference it, 0 not cleared

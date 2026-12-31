@@ -1,47 +1,54 @@
-#include "fable_compiler.h"
-#include <stdio.h>
-// std::vector::_M_insert_overflow(...) -- Grow storage and insert string-bearing records.
-// Leaf: ?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@QAEXPAVCElement@CDataMarkerOutput@@ABV34@ABU__false_type@2@I_N@Z
-// Identity: Own parser00cd5170 and GetStringFromDataMarker00cd4ff0 prove CDataMarkerOutput::CElement, PDB original VariableName/DataAsString/DataAsULONG and class V. Replaces old descriptive CMarkerDataEntry with original name. Helpers00cd4e60/00cd4ea0/_M_clear00cdbcc0.
-// Layout: original element12 with two CCharString pointers then one word; outer class used only as nested type scope; real STLport vector12.
-#include <new>
-#include <stdlib.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __forceinline inline
-#define __declspec(x)
-#endif
-namespace std {
-struct __false_type {__false_type(){}};
-template<class T>class allocator{};
-template<class V,class T,class A>class _STLP_alloc_proxy:public A {public:V _M_data;};
-template<class T,class A>class _Vector_base {public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};
-template<class T,class U>FABLE_FORCEINLINE void _Construct(T* p,const U& value){new(p)T(value);}
-template<class Input,class Output>__declspec(noinline) Output __fastcall __uninitialized_copy(Input first,Input last,Output result,const __false_type&){for(;first!=last;++first,++result)_Construct(result,*first);return result;}
-template<class Iter,class Size,class T>__declspec(noinline) Iter __fastcall __uninitialized_fill_n(Iter first,Size count,const T& value,const __false_type&){for(;count>0;--count,++first)_Construct(first,value);return first;}
-template<class T>FABLE_FORCEINLINE const T& max(const T& a,const T& b){return a<b?b:a;}
-template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A> {public:
-__declspec(noinline) void _M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd){
-const unsigned int oldSize=this->_M_finish-this->_M_start;const unsigned int length=oldSize+max(oldSize,count);
-T* start=length?(T*)malloc(length*sizeof(T)):0;
-T* finish=__uninitialized_copy(this->_M_start,position,start,__false_type());
-if(count==1){new(finish)T(value);++finish;}else finish=__uninitialized_fill_n(finish,count,value,__false_type());
-if(!atEnd)finish=__uninitialized_copy(position,this->_M_finish,finish,__false_type());
-_M_clear();
-this->_M_finish=finish;this->_M_start=start;this->_M_end_of_storage._M_data=start+length;
+// Links the row's object: std::vector<CDataMarkerOutput::CElement>::_M_insert_overflow. The new block has room for size + max(size, n) elements: the ones before the place, n copies of the value,
+// the ones behind it (none at the end of the vector); the old strings are destroyed. The members of CCharString and _M_clear are bound here.
+// malloc and free of this program: every block is written down, a wrong free is counted
+#include <cstdio>
+#include <cstring>
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[8192]; static int g_count = 0, g_wrong = 0; static double g_room[65536], g_first[65536]; static size_t g_used = 0, g_first_used = 0; static bool g_on = false;
+extern "C" void* __cdecl malloc(size_t size)
+{
+    if (!g_on) { char* p = (char*)g_first + g_first_used; g_first_used += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-void push_back(const T& value){if(this->_M_finish!=this->_M_end_of_storage._M_data){new(this->_M_finish)T(value);++this->_M_finish;}else _M_insert_overflow(this->_M_finish,value,__false_type(),1,true);}
-protected:__declspec(noinline) void _M_clear(){T* last=this->_M_finish;for(T* p=this->_M_start;p!=last;++p)p->~T();if(this->_M_start)free(this->_M_start);}
-};
+extern "C" void __cdecl free(void* p)
+{
+    int i; if (!p || !g_on) return; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; std::memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
 }
-class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString();CCharString(const CCharString&);~CCharString();};
-class CDataMarkerOutput{public:class CElement{public:CCharString VariableName,DataAsString;unsigned long DataAsULONG;};};
-typedef CDataMarkerOutput::CElement Element;
-template void std::vector<Element>::_M_insert_overflow(Element*,const Element&,const std::__false_type&,unsigned int,bool);
-
-class CCharStringData{public:int Refs;};static CCharStringData names[32];static int copies,destroyed;
-CCharString::CCharString():PStringData(0){}CCharString::CCharString(const CCharString& other):PStringData(other.PStringData){++copies;if(PStringData)++PStringData->Refs;}CCharString::~CCharString(){++destroyed;if(PStringData)--PStringData->Refs;}
-static void init(Element& x,int n){x.VariableName.PStringData=&names[n];++names[n].Refs;x.DataAsString.PStringData=&names[n+12];++names[n+12].Refs;x.DataAsULONG=n;}
-static bool same(const Element& x,const Element& y){return x.VariableName.PStringData==y.VariableName.PStringData&&x.DataAsString.PStringData==y.DataAsString.PStringData&&x.DataAsULONG==y.DataAsULONG;}
-static bool run(unsigned int count,bool atEnd){std::vector<Element> v;v._M_start=(Element*)malloc(3*sizeof(Element));v._M_finish=v._M_start+3;v._M_end_of_storage._M_data=v._M_finish;Element originals[3],input;for(int i=0;i<3;++i){init(originals[i],i+1);new(v._M_start+i)Element(originals[i]);}init(input,9);unsigned int pos=atEnd?3:1;int before=copies;v._M_insert_overflow(v._M_start+pos,input,std::__false_type(),count,atEnd);bool ok=(unsigned int)(v._M_finish-v._M_start)==3+count&&(unsigned int)(v._M_end_of_storage._M_data-v._M_start)==3+(3<count?count:3)&&copies-before==(int)(3+count)*2;for(unsigned int i=0;i<pos;++i)ok=ok&&same(v._M_start[i],originals[i]);for(unsigned int j=0;j<count;++j)ok=ok&&same(v._M_start[pos+j],input);if(!atEnd)for(unsigned int k=pos;k<3;++k)ok=ok&&same(v._M_start[count+k],originals[k]);for(Element* p=v._M_start;p!=v._M_finish;++p)p->~Element();free(v._M_start);return ok;}
-int main(){bool ok=run(1,false)&&run(4,false)&&run(1,true)&&run(0,false)&&run(5,true);for(int n=0;n<32;++n)ok=ok&&names[n].Refs==0;puts(ok?"00cdbdc0_TEST PASS":"00cdbdc0_TEST FAIL");return ok?0:1;}
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static size_t SizeOf(const void* p) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size; return 0; }
+static void NewHeap() { if (!g_on) std::setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+struct Element { unsigned long Name, Value; unsigned long Size; };                   // two CCharString (one word each) and a word
+struct Vector { Element *first, *last, *end; };
+static int g_strings = 0, g_copies = 0;                                             // living strings
+extern "C" unsigned long* __fastcall StringCopy(unsigned long* self, int, const unsigned long* other) { ++g_strings; ++g_copies; CHECK((*other & 0xFF000000) == 0x77000000); *self = *other; return self; }
+extern "C" void __fastcall StringGone(unsigned long* self, int) { --g_strings; CHECK((*self & 0xFF000000) == 0x77000000); *self = 0xDEAD; }
+static Element E(int i) { Element e; e.Name = 0x77000000 + i; e.Value = 0x77100000 + i; e.Size = i * 3; return e; }
+static bool Is(const Element& e, int i) { Element x = E(i); return std::memcmp(&e, &x, 12) == 0; }
+static Vector Fill(int n, int cap) { Vector v; int i; v.first = cap ? (Element*)malloc(cap * 12) : 0; for (i = 0; i < n; ++i) v.first[i] = E(i); v.last = v.first + n; v.end = v.first + cap; g_strings = 2 * n; return v; }
+extern "C" void __fastcall Clear(Vector* self, int) { Element* e; for (e = self->first; e != self->last; ++e) { StringGone(&e->Value, 0); StringGone(&e->Name, 0); } free(self->first); }   // _M_clear: the elements end, the block is given back
+#pragma comment(linker, "/alternatename:?_M_clear@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@IAEXXZ=@Clear@8")
+extern "C" void __fastcall Row(Vector* self, int, Element* place, const Element* value, const void* tag, unsigned int n, int at_end);
+#pragma comment(linker, "/alternatename:@Row@28=?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@IAEXPAVCElement@CDataMarkerOutput@@ABV34@ABU__false_type@2@I_N@Z")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@StringCopy@12")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringGone@8")
+int main()
+{
+    int n, at, add, end, i;
+    for (n = 0; n <= 5; ++n) for (at = 0; at <= n; ++at) for (add = 1; add < 8; ++add) for (end = 0; end < 2; ++end) {
+        if (end && at != n) continue;
+        NewHeap(); Vector v = Fill(n, n + 1), was = v; Element x = E(50); char tag = 0; Row(&v, 0, v.first + at, &x, &tag, add, 0x7A00 + end);
+        CHECK(v.last - v.first == n + add && v.end - v.first == n + (n > add ? n : add) && SizeOf(v.first) == (size_t)((char*)v.end - (char*)v.first));
+        for (i = 0; i < n + add; ++i) CHECK(Is(v.first[i], i < at ? i : i < at + add ? 50 : i - add));
+        CHECK(g_strings == 2 * (n + add) && Live() == 1 && g_wrong == 0 && Is(x, 50) && SizeOf(was.first) == 0);
+    }
+    NewHeap(); { Vector v = Fill(3, 3); Element x = E(50); char tag = 0; Row(&v, 0, v.first + 1, &x, &tag, 1, 1); CHECK(v.last - v.first == 2 && Is(v.first[1], 50)); }   // at_end: nothing behind the place is copied
+    NewHeap(); { Vector v = { 0, 0, 0 }; Element x = E(50); char tag = 0; Row(&v, 0, 0, &x, &tag, 0, 1); CHECK(v.first == 0 && v.last == 0 && v.end == 0 && Live() == 0); }   // nothing to make: no block
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("00cdbdc0_TEST PASS\n");
+    return 0;
+}

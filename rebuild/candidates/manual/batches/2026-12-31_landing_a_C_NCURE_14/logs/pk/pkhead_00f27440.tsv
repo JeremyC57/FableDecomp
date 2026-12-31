@@ -1,0 +1,4 @@
+# leaf ??$_M_allocate_and_copy@PBVCHeroSoulsRoundDef@@@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEPAVCHeroSoulsRoundDef@@IPBV2@0@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NEQ	NEQ	00f26db0	a,b,c	pickany	11	43	y	y	??$_Construct@VCHeroSoulsRoundDef@@V1@@std@@YIXPAVCHeroSoulsRoundDef@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__uninitialized_copy@PBVCHeroSoulsRoundDef@@PAV1@@std@@YAPAVCHeroSoulsRoundDef@@PBV1@0PAV1@ABU__false_type@0@@Z

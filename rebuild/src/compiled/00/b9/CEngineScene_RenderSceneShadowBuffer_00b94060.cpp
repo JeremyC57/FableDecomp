@@ -4,93 +4,36 @@
 // Callees: map<long, CEngineSceneRenderStats>::operator[](const long&) @ 0x00B97B60 (on +0x2c), CEngineSceneGrid::
 // RenderCellClippedShadowBuffer(unsigned long, unsigned long, EEngineRenderLayer, const CShadowClipVolume&, bool,
 // CEngineSceneRenderStats&) @ 0x00B92660 (landed), the shadow overload of CEngineScene::RenderPrimitiveList @ 0x00B917E0 (landed).
-// Layout: as the landed CEngineScene::ForEachUpdate 0x00B948E0 (MapList tree header at +0x04; outer node value = an inner
-// tree whose nodes hold the CEngineSceneMap at +0x14; VC6-era node colour/parent/left/right/key/value) and the landed
-// CEngineSceneMap models (GridLevels.first at +0x18, counted pointer object first). Scene fields (descriptive): the layer
-// mask of grid-held primitives +0x1c, the two loose primitive lists +0x20/+0x24, the per-layer stats map +0x2c, the
-// current-cell marker +0x44 (reset to -1).
-// Shape: the map operator[] is a same-TU stand-in under auto_inline(off) (see below; without it `layer` is re-read from its slot
-// after every call instead of living in ebp, and the volume is not cached in edi). The stats reference is taken first (the key's address = the `layer` argument slot), the marker reset follows the
+// Layout: engine/CEngineScene.h (MapList, MapsRenderLayerMask, the two primitive lists, RenderStats, CurrentOcclusionMask reset to -1)
+// and engine/CEngineSceneMap.h (GridLevels). Ego_r.pdb / FableWin.pdb classes; the trees are walked with the map iterators.
+// Shape: the map operator[] is visible as an instance of the shared header (without a body `layer` is re-read from its slot
+// after every call instead of living in ebp, and the volume is not cached in edi); VC7.1 keeps the call. The stats reference is taken first (the key's address = the `layer` argument slot), the marker reset follows the
 // call; `this` is parked in the `push ecx` frame slot while esi walks the inner trees; both ends are re-read every step.
-class CShadowClipVolume;
-class CEngineSceneRenderStats;
-enum EEngineRenderLayer { };
-enum EEngineOcclusionLayer { };
-class CEngineInternalPrimitiveBase;
-
-class CEngineSceneGrid { public:
-    void RenderCellClippedShadowBuffer(unsigned long x, unsigned long y, EEngineRenderLayer layer, const CShadowClipVolume& volume,
-                                       bool clipped, CEngineSceneRenderStats& stats);   // 0x00B92660
-};
-struct CGridPointer { CEngineSceneGrid* m_pObject; long* m_pCount; };
-class CEngineSceneMap { public:
-    unsigned char  _pad[0x18];
-    CGridPointer*  GridLevelsFirst;               // +0x18 (GridLevels.first)
-};
-
-struct CMapNode { unsigned long Colour; CMapNode *Parent, *Left, *Right; long Key; CEngineSceneMap* Data; void* Info; };
-struct CMapTree { CMapNode* Head; unsigned long Count; };
-struct COuterNode { unsigned long Colour; COuterNode *Parent, *Left, *Right; long Key; CMapTree Maps; };
-template <class T> static T* Next(T* node)
-{
-    if (node->Right) { node = node->Right; while (node->Left) node = node->Left; }
-    else { T* parent = node->Parent; while (node == parent->Right) { node = parent; parent = parent->Parent; } if (node->Right != parent) node = parent; }
-    return node;
-}
-
-namespace std {
-template <class T> struct less;
-template <class T> class allocator;
-template <class T1, class T2> struct pair;
-template <class Key, class T, class Compare = less<Key>, class Alloc = allocator<pair<const Key, T> > > class map {
-public:
-    void* m_header; unsigned long m_count;
-    T& operator[](const Key& key);              // 0x00B97B60 (stand-in body below)
-    T& FindOrInsert(Key key);                   // descriptive: the tree lookup/insert the real body performs
-};
-}
-typedef std::map<EEngineRenderLayer, CEngineSceneRenderStats> CRenderStatsMap;
-
-// Stand-in for the out-of-line map operator[] @ 0x00B97B60, compiled above the graded function under auto_inline(off) so
-// VC7.1 sees (as retail's whole-program build did) that the key reference is only read: the `layer` argument then stays
-// in ebp across the calls although its address is passed. Only RenderLayerCells is graded.
-#pragma auto_inline(off)
-namespace std {
-template <> CEngineSceneRenderStats& map<EEngineRenderLayer, CEngineSceneRenderStats>::operator[](const EEngineRenderLayer& key)
-{
-    return FindOrInsert(key);
-}
-}
-#pragma auto_inline(on)
-
-class CEngineScene { public:
-    unsigned long                 Base;           // +0x00
-    COuterNode*                   MapListHead;    // +0x04
-    unsigned long                 MapListCount;   // +0x08
-    unsigned char                 _pad0c[0x10];
-    unsigned long                 GridLayerMask;  // +0x1c
-    CEngineInternalPrimitiveBase* PrimitiveListA; // +0x20
-    CEngineInternalPrimitiveBase* PrimitiveListB; // +0x24
-    unsigned char                 _pad28[4];
-    CRenderStatsMap               LayerStats;     // +0x2c
-    unsigned char                 _pad34[0x10];
-    long                          CurrentCell;    // +0x44
-private:
-    void RenderPrimitiveListToShadowBuffer(CEngineInternalPrimitiveBase* list, EEngineRenderLayer layer, const CShadowClipVolume& volume,
-                             CEngineSceneRenderStats& stats);   // 0x00B917E0
-public:
-    void RenderSceneShadowBuffer(EEngineRenderLayer layer, const CShadowClipVolume& volume);
-};
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CENGINESCENERENDERSTATS_CTOR
+#define FABLE_RETAIL_CENGINESCENE_GETMAPAT
+#define FABLE_RETAIL_CENGINESCENE_RENDERSCENE
+#define FABLE_RETAIL_CENGINESCENE_RENDERSTATS
+#define FABLE_RETAIL_CARRAY_ORIGINAL_AT_VECTOR_INDEX_PASS22
+#define FABLE_RETAIL_CENGINESCENEMAP_SCENE_RENDER
+#include "engine/CEngineScene.h"
+#include "engine/CEngineSceneMap.h"
+typedef std::map<long, CCountedPointer<CEngineSceneMap> > CMapRow;
+typedef std::map<long, CMapRow> CMapList;
 
 void CEngineScene::RenderSceneShadowBuffer(EEngineRenderLayer layer, const CShadowClipVolume& volume)
 {
-    CEngineSceneRenderStats& stats = LayerStats[layer];
-    CurrentCell = -1;
-    if (GridLayerMask & layer) {
-        for (COuterNode* outer = MapListHead->Left; outer != MapListHead; outer = Next(outer))
-            for (CMapNode* inner = outer->Maps.Head->Left; inner != outer->Maps.Head; inner = Next(inner))
-                inner->Data->GridLevelsFirst->m_pObject->RenderCellClippedShadowBuffer(0, 0, layer, volume, false, stats);
+    CEngineSceneRenderStats& stats = RenderStats[layer];
+    CurrentOcclusionMask = -1;
+    if (MapsRenderLayerMask & layer) {
+        for (CMapList::iterator outer = MapList.begin(); outer != MapList.end(); ++outer)
+            for (CMapRow::iterator inner = outer->second.begin(); inner != outer->second.end(); ++inner)
+                inner->second->GetGridLevel(0)->RenderCellClippedShadowBuffer(0, 0, layer, volume, false, stats);
     }
-    RenderPrimitiveListToShadowBuffer(PrimitiveListA, layer, volume, stats);
-    RenderPrimitiveListToShadowBuffer(PrimitiveListB, layer, volume, stats);
+    RenderPrimitiveListToShadowBuffer(FirstMovingPrimitive, layer, volume, stats);
+    RenderPrimitiveListToShadowBuffer(FirstNonPersistentPrimitive, layer, volume, stats);
 }

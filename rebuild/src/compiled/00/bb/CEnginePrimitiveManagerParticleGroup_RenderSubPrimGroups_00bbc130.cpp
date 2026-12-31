@@ -4,7 +4,7 @@
 //   the inline ?Get@CShaderRenderManager@@SIAAV1@XZ, the current layout through the inline PeekVertexShaderConstantLayout (+0x08).
 // Naming (NF172, 2026-11-20, q4810 / q4811): RenderSingleSprite 0x00BC04F0 / RenderSingleSpriteTrail 0x00BBE090 take the sub-primitive by
 //   reference (Ego_r.pdb 0x00A759A0 / 0x00A73690 + FableWin.pdb 0x02EB58B0 / 0x02EB27E0 ...QAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z);
-//   respelled in place in the row's existing local manager models (were the pointer forms PAV).
+//   were the pointer forms PAV; both managers come from their shared headers.
 // Leaf: ?RenderSubPrimGroups@CEnginePrimitiveManagerParticleGroup@@IAEXAAVCEngineInternalPrimitiveBase@@W4ERenderPassType@@ABVCMatrix3x4@@@Z
 // NF95 (part 2, q11381): 0x01436EB0 is NEngineInternal::GPVideoOptions (FableWin.pdb public ?GPVideoOptions@NEngineInternal@@3PBVCEngineVideoOptions@@B,
 //   FableWin 0x04AC8094; Ego_r.pdb data order GPLightingManager / GPEngine / GPVideoOptions; CEngine::SetVideoOptions 0x00B24690 stores
@@ -23,97 +23,48 @@
 //   CEngineSubPrimitiveBase(primitive) with the implicit destructor (no vtable re-store, just ~CBase) at the end of each
 //   case; VC7.1's per-function inline budget leaves the fourth constructor (type 30) out of line, as retail.
 class CMatrix3x4;
-enum ERenderPassType { RENDER_PASS_DEFAULT = 0 };
+#include "engine/CEngineRenderEnums.h"
 
-#include "engine/CBaseClassNonCopyable.h"
+#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS   // the ??_G 0x00B9C110 stores no own vtable and frees through the class operator delete 0x00BEB550
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#include "engine/CEngineSubPrimitiveBase.h"
 
-class CEngineInternalPrimitiveBase;
-class CEnginePrimitiveManager;
-
-class CEngineSubPrimitiveBase : public CBaseClassNonCopyable {     // vtable 0x012A3E7C
-public:
-    unsigned long                 RenderFlags;      // +0x04
-    unsigned char                 Alpha;            // +0x08
-    CEngineInternalPrimitiveBase* Parent;           // +0x0c
-    CEngineSubPrimitiveBase*      NextSubPrimitive; // +0x10
-    CEnginePrimitiveManager*      Manager;          // +0x14
-    CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase* parent) : Parent(parent), NextSubPrimitive(0) { }
-};
 
 // NF46 (round 7): the 0x01436E84 global is NEngineInternal::GPPrimitiveTypeInfo (Ego_r.pdb / FableWin.pdb
 // ?GPPrimitiveTypeInfo@NEngineInternal@@3PAVCEnginePrimitiveTypeInfo@@A); the manager is its FableWin.pdb inline GetPrimitiveManager(type)
-// (PrimitiveManagers +0x10, engine/CEnginePrimitiveTypeInfo.h, overlay opt-in _GETPRIMITIVEMANAGER), a CEnginePrimitiveManager
+// (PrimitiveManagers +0x10, engine/CEnginePrimitiveTypeInfo.h), a CEnginePrimitiveManager
 // (engine/CEnginePrimitiveManager.h: the Ego_r.pdb virtuals in retail slot order, RenderSubPrimitive slot 5). Were the
 // CEnginePrimitiveManagerTable / g_pPrimitiveManagers and local CEnginePrimitiveManager slot-view stand-ins.
 #define FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO
-#define FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO_GETPRIMITIVEMANAGER
 #include "engine/CEnginePrimitiveTypeInfo.h"
-#include "engine/CEnginePrimitiveManager.h"
 namespace NEngineInternal { extern CEnginePrimitiveTypeInfo* GPPrimitiveTypeInfo; }   // 0x01436E84
-class CEnginePrimitiveManagerParticleSpriteGroup : public CEnginePrimitiveManager {
-public:
-    void RenderSingleSprite(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType pass);           // 0x00BC04F0
-};
-class CEnginePrimitiveManagerParticleSpriteTrailGroup : public CEnginePrimitiveManager {
-public:
-    void RenderSingleSpriteTrail(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType pass);      // 0x00BBE090
-};
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITEGROUP
+#include "engine/CEnginePrimitiveManagerParticleSpriteGroup.h"
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLESPRITETRAILGROUP_CLASS
+#define FABLE_RETAIL_SPRITETRAILGROUP_RENDER_SINGLE_DECL
+#include "engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h"
 
 
-#include "engine/C2DExtentsI.h"
-#include "engine/C2DExtentsF.h"
-#include "engine/EEngineVideoOptionQuality.h"
-#include "engine/ESurfaceMultisampleType.h"
-class CEngineVideoOptions { public:                  // Ego_r.pdb, 0x34 bytes
-    C2DExtentsI               ScreenResolution;   // +0x00
-    C2DExtentsF               ScreenAspectRatio;  // +0x08
-    long                      BitsPerPixel;       // +0x10
-    long                      RefreshRate;        // +0x14
-    bool                      VerticalSync;       // +0x18
-    EEngineVideoOptionQuality LandscapeDetail;    // +0x1c
-    EEngineVideoOptionQuality MeshDetail;         // +0x20
-    EEngineVideoOptionQuality TextureDetail;      // +0x24
-    EEngineVideoOptionQuality ShadowQuality;      // +0x28
-    EEngineVideoOptionQuality EffectsQuality;     // +0x2c
-    ESurfaceMultisampleType   Antialiasing;       // +0x30
-};
+#define FABLE_RETAIL_CENGINEVIDEOOPTIONS_CTOR
+#include "engine/CEngineVideoOptions.h"
 namespace NEngineInternal { extern const CEngineVideoOptions* GPVideoOptions; }   // 0x01436EB0 (NF95 q11381: FableWin.pdb ?GPVideoOptions@NEngineInternal@@3PBVCEngineVideoOptions@@B)
 
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT
 #include "engine/CShaderRenderManager.h"
 
-struct SGroupMember {
-    long                          Key;              // +0x08 of the node
-    CEngineInternalPrimitiveBase* Primitive;        // +0x0c of the node
-};
-struct SGroupNode {
-    SGroupNode*  Next;
-    SGroupNode*  Prev;
-    SGroupMember Value;
-};
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP
+#include "engine/CEngineInternalPrimitiveParticleGroup.h"
 
-class CEngineInternalPrimitiveBase {
-public:
-    unsigned char _pad00[8];
-    long          Type;                             // +0x08
-    unsigned char _pad0c[0x3c];
-    SGroupNode*   Members;                          // +0x48 (sentinel)
-};
-
-class CEnginePrimitiveManagerParticleGroup {
-protected:
-    void RenderSubPrimGroups(CEngineInternalPrimitiveBase& primitive, ERenderPassType pass, const CMatrix3x4& transform);
-};
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEGROUP_RENDER
+#include "engine/CEnginePrimitiveManagerParticleGroup.h"
 
 void CEnginePrimitiveManagerParticleGroup::RenderSubPrimGroups(CEngineInternalPrimitiveBase& primitive, ERenderPassType pass,
                                                                const CMatrix3x4& transform)
 {
-    switch (primitive.Type) {
+    switch (primitive.GetType()) {
     case 24: {
-        for (SGroupNode* node = primitive.Members->Next; node != primitive.Members; node = node->Next)
-            RenderSubPrimGroups(*node->Value.Primitive, pass, transform);
+        CEngineInternalPrimitiveParticleGroup& group = static_cast<CEngineInternalPrimitiveParticleGroup&>(primitive);
+        for (std::list<CEnginePrimitiveHandle>::iterator it = group.Primitives.begin(); it != group.Primitives.end(); ++it)
+            RenderSubPrimGroups(static_cast<CEngineInternalPrimitiveBase&>((*it).GetData()), pass, transform);
         break;
     }
     case 7: {
@@ -133,14 +84,14 @@ void CEnginePrimitiveManagerParticleGroup::RenderSubPrimGroups(CEngineInternalPr
     }
     case 30: {
         if (NEngineInternal::GPVideoOptions && NEngineInternal::GPVideoOptions->EffectsQuality >= ENGINE_VIDEO_OPTION_QUALITY_HIGH) {
-            CEnginePrimitiveManager* manager = NEngineInternal::GPPrimitiveTypeInfo->GetPrimitiveManager(primitive.Type);
+            CEnginePrimitiveManager* manager = NEngineInternal::GPPrimitiveTypeInfo->GetPrimitiveManager(primitive.GetType());
             CEngineSubPrimitiveBase subPrimitive(&primitive);
             manager->RenderSubPrimitive(subPrimitive, pass);
         }
         break;
     }
     default: {
-        CEnginePrimitiveManager* manager = NEngineInternal::GPPrimitiveTypeInfo->GetPrimitiveManager(primitive.Type);
+        CEnginePrimitiveManager* manager = NEngineInternal::GPPrimitiveTypeInfo->GetPrimitiveManager(primitive.GetType());
         CEngineSubPrimitiveBase subPrimitive(&primitive);
         manager->RenderSubPrimitive(subPrimitive, pass);
         break;

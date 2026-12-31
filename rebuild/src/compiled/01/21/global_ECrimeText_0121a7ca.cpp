@@ -1,4 +1,6 @@
 // $E_CrimeText() -- `anonymous namespace'::`dynamic initializer for 'CrimeText'': construct the ten crime-name CCharStrings of the anonymous-namespace array CrimeText[10] ("" then TEXT_GUI_CRIME_WEAPON_OUT .. TEXT_GUI_CRIME_MURDER), then register the array's atexit destructor
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 #pragma optimize("s", on)
 // Leaf: _$E1
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A7CA, 177 bytes, in `.text$yc`, reached only from the .CRT$XCU table entry
@@ -19,16 +21,9 @@
 // Shape: an aggregate-initialised static array; each element is built in place by the converting constructor
 //   (`push -1 ; push lit ; mov ecx,&CrimeText[i] ; call`), -1 kept in esi. Size-optimised TU (packed address and the
 //   vector-destructor-iterator teardown; GOTCHAS 0x0122A20A).
-class CCharString {
-public:
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-private:
-    void* PStringData;
-};
 
 namespace {
-CCharString CrimeText[10] = {                          // 0x013B8B10, indexed by crime type
+extern const CCharString CrimeText[10] = {                          // 0x013B8B10, indexed by crime type
     "",
     "TEXT_GUI_CRIME_WEAPON_OUT",
     "TEXT_GUI_CRIME_TRESPASS",
@@ -40,4 +35,7 @@ CCharString CrimeText[10] = {                          // 0x013B8B10, indexed by
     "TEXT_GUI_CRIME_GBH",
     "TEXT_GUI_CRIME_MURDER",
 };
+#ifdef _MSC_VER
+#pragma optimize("", on)       // behind the array: the end of this file is SPEED, as `vector destructor iterator' 0x00401400 is; _$E1 and _$E2 are size code
+#endif
 }

@@ -1,0 +1,12 @@
+??0?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??1CEngineSubPrimitiveBase@@UAE@XZ
+??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+??D?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QBEAAVCEnginePrimitiveHandle@@XZ
+??E?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAU01@XZ
+?Get@CShaderRenderManager@@SIAAV1@XZ
+?GetData@CEnginePrimitiveHandle@@QBEAAVCEnginePersistentPrimitiveBase@@XZ
+?GetPrimitiveManager@CEnginePrimitiveTypeInfo@@QBEPAVCEnginePrimitiveManager@@J@Z
+?GetType@CEnginePersistentPrimitiveBase@@QBEJXZ
+?PeekVertexShaderConstantLayout@CShaderRenderManager@@QAEJXZ
+?begin@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@XZ
+?end@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@XZ

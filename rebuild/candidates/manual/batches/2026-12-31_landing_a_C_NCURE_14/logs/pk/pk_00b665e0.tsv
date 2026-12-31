@@ -1,0 +1,25 @@
+# leaf ?GetEnvironmentMap@CEngineSkyRenderer@@QAEXPAVCTexture@@ABVCEngineComponentRenderParams@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	_tanf
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?tan@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C2DBoxF@@QAE@MMMM@Z
+EQ	EQ	0041a7c0	b,c	pickany	31	31	n	n	??0C2DBoxF@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekCameraState@CEngineCamera@@QAEABUCEngineCameraDesc@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CSurface@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSurface@@UAE@XZ
+EQ	EQ	00415bd0	b	pickany	18	18	n	n	?GetWidth@CSurface@@QBEKXZ
+EQ	EQ	00415bf0	b	pickany	19	19	n	n	?GetHeight@CSurface@@QBEKXZ
+EQ	EQ	0041c9c0	c	pickany	36	36	n	y	??_GCSurface@@UAEPAXI@Z
+EQ	EQ	009f9cd0	c	pickany	43	43	n	n	??0CRenderTarget@@QAE@XZ
+EQ	EQ	004979a0	c	pickany	39	39	n	n	??1CRenderTarget@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CRenderStateScopedCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CRenderStateScopedCaptureBlock@@QAE@XZ
+EQ	EQ	00b4af50	a,b,c	pickany	114	114	y	y	??0CEngineCameraDesc@@QAE@ABU0@@Z
+EQ	EQ	009fbd00	c	pickany	60	60	n	y	??_GCRenderTarget@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	102	-	n	n	?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	113	-	n	n	?SetZBufferEnable@CRenderStateManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	113	-	n	n	?SetFogEnable@CRenderStateManager@@QAEX_N@Z

@@ -1,222 +1,65 @@
-// Behaviour test for CRangeCompressor::CalcBestCompressionForBlock (0x00F3A890): the row's body and its same-TU callees over a
-// std::vector-based CArray model; checks the chosen transform, its script entry and the returned size on two hand-worked blocks.
+// Links the row's object: CRangeCompressor::CalcBestCompressionForBlock(values, bytes, entry). Five ways are tried: as it is, redundant bits stripped, the same and then the smallest value taken off, the smallest value taken off, the same and then the
+// redundant bits stripped; the smallest one by header and packed words wins, the first of equals. The answer is its size, the entry its flags with the numbers they name and the bits per value. The test does the five ways by itself.
+// The vector functions the object calls are bound here.
+// malloc and free of this program: every block is written down, a wrong free is counted
 #include <cstdio>
-#include <vector>
-
-template<class T> class CArray : public std::vector<T> { };
-
-class CRangeCompressor {
-public:
-    struct CScriptEntry {
-        CScriptEntry() : Flags(0) { }
-        unsigned long Flags;
-        long BitCount;
-        unsigned long RangeBias;
-        long RangeShift;
-        unsigned long ShuffleMask;
-        unsigned long OrMask;
-    };
-    long GetBlockSizeFromFlags(unsigned long flags);
-    long CalcHeaderSizeNeeded(const CScriptEntry& entry);
-    long CalcBitsNeeded(const CArray<unsigned long>& values);
-    long CalcMemoryNeededBitCompressed(const CArray<unsigned long>& values);
-    void TestRangeBias(const CArray<unsigned long>& values, CArray<unsigned long>& work, CScriptEntry& entry, long bytes);
-    void TestRedundantBitStrip(const CArray<unsigned long>& values, CArray<unsigned long>& work, CScriptEntry& entry, long bytes);
-    long CalcBestCompressionForBlock(const CArray<unsigned long>& values, long bytes, CScriptEntry& entry);
-};
-
-inline long CRangeCompressor::GetBlockSizeFromFlags(unsigned long flags)
+#include <cstring>
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[8192]; static int g_count = 0, g_wrong = 0; static double g_room[65536], g_first[65536]; static size_t g_used = 0, g_first_used = 0; static bool g_on = false;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    if (flags & 0x40)
-        return 4;
-    return (flags & 0x20) ? 2 : 1;
+    if (!g_on) { char* p = (char*)g_first + g_first_used; g_first_used += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-inline long CRangeCompressor::CalcHeaderSizeNeeded(const CScriptEntry& entry)
+extern "C" void __cdecl free(void* p)
 {
-    long size = 2;
-    long blockSize = GetBlockSizeFromFlags(entry.Flags);
-    if (entry.Flags & 0x11)
-        size += blockSize;
-    if (entry.Flags & 2)
-        size += 1;
-    if (entry.Flags & 4)
-        size += blockSize;
-    if (entry.Flags & 8)
-        size += blockSize;
-    return size;
+    int i; if (!p || !g_on) return; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; std::memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
 }
-inline long CRangeCompressor::CalcBitsNeeded(const CArray<unsigned long>& values)
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static size_t SizeOf(const void* p) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size; return 0; }
+static void NewHeap() { if (!g_on) std::setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+struct Vec { unsigned long *first, *last, *end; };
+struct Entry { unsigned long Flags; long Bits; unsigned long Bias; long Shift; unsigned long Shuffle, Or; };
+extern "C" Vec* __fastcall Assign(Vec* self, int, const Vec* other) { int i, n = (int)(other->last - other->first); if (self == other) return self; unsigned long* p = n ? (unsigned long*)malloc(n * 4) : 0; for (i = 0; i < n; ++i) p[i] = other->first[i]; free(self->first); self->first = p; self->last = self->end = p + n; return self; }
+extern "C" void __fastcall Fill(Vec* self, int, unsigned long* at, unsigned int n, const unsigned long* value) { unsigned int i, had = self->last - self->first; CHECK(at == self->last && n > 0); unsigned long* p = (unsigned long*)malloc((had + n) * 4); for (i = 0; i < had + n; ++i) p[i] = i < had ? self->first[i] : *value; free(self->first); self->first = p; self->last = self->end = p + had + n; }
+extern "C" unsigned long Masks[5] = { 0, 0xFF, 0xFFFF, 0xFFFFFF, 0xFFFFFFFF };
+extern "C" long __fastcall Row(void* self, int, const Vec* values, long bytes, Entry* entry);
+#pragma comment(linker, "/alternatename:@Row@20=?CalcBestCompressionForBlock@CRangeCompressor@@AAEJABV?$CArray@K@@JAAUCScriptEntry@1@@Z")
+#pragma comment(linker, "/alternatename:??4?$vector@KV?$allocator@K@std@@@std@@QAEAAV01@ABV01@@Z=@Assign@12")
+#pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@KV?$allocator@K@std@@@std@@QAEXPAKIABK@Z=@Fill@20")
+#pragma comment(linker, "/alternatename:?BlockSizeMasks@CRangeCompressor@@0PAKA=_Masks")
+enum { MOST = 40 }; static int g_n = 0; static long g_bytes = 0;
+static int Bits(const unsigned long* v) { unsigned long all = 0; int i, b = 0; for (i = 0; i < g_n; ++i) all |= v[i]; while (all) { ++b; all >>= 1; } return b; }
+static long Size(const unsigned long* v, const Entry& e) { long s = 2; if (e.Flags & 0x11) s += g_bytes; if (e.Flags & 2) ++s; if (e.Flags & 4) s += g_bytes; if (e.Flags & 8) s += g_bytes; return s + (g_n * Bits(v) + 31) / 32 * 4; }
+static void Strip(const unsigned long* v, unsigned long* to, Entry* e)
 {
-    unsigned long mask = values[0];
-    long bits = 0;
-    for (unsigned long i = 0; i < values.size(); ++i)
-        mask |= values[i];
-    for (long bit = 31; bit >= 0; --bit) {
-        if (mask & (1 << bit)) {
-            bits = bit + 1;
-            break;
-        }
-    }
-    return bits;
+    unsigned long mask = Masks[g_bytes], set = mask, clear = mask, used; int i, b, low = -1, high = -1; for (i = 0; i < g_n; ++i) { set &= v[i]; clear &= ~v[i]; } used = mask & ~(set | clear);
+    for (i = 0; i < g_n; ++i) { int out = 0; to[i] = 0; for (b = 0; b < 32; ++b) if (used >> b & 1) to[i] |= (v[i] >> b & 1) << out++; }
+    if (set) { e->Flags |= 8; e->Or = set; } for (b = 0; b < 32; ++b) if (used >> b & 1) { if (low < 0) low = b; high = b; } if (low < 0) return; if (used >> low != (2ul << (high - low)) - 1) { e->Flags |= 4; e->Shuffle = used; e->Flags &= ~2; } else if (low > 0) { e->Flags |= 2; e->Shift = low; }
 }
-
-const unsigned long g_RangeCompressorByteMasks[] = {0, 0xff, 0xffff, 0xffffff, 0xffffffff};   // 0x013AC944
-
-long CRangeCompressor::CalcMemoryNeededBitCompressed(const CArray<unsigned long>& values)   // 0x00F3A270 (landed)
+static void TakeOff(const unsigned long* v, unsigned long* to, Entry* e)
 {
-    unsigned long mask = values[0];
-    unsigned long bits = 0;
-    for (unsigned long i = 0; i < values.size(); ++i)
-        mask |= values[i];
-    for (long bit = 31; bit >= 0; --bit) {
-        if (mask & (1 << bit)) {
-            bits = bit + 1;
-            break;
-        }
-    }
-    return (values.size() * bits + 31) / 32 * 4;
+    unsigned long low = v[0], high = v[0], bias; long slow = (long)v[0], shigh = slow; int i; for (i = 0; i < g_n; ++i) { if (v[i] < low) low = v[i]; if (v[i] > high) high = v[i]; if ((long)v[i] < slow) slow = (long)v[i]; if ((long)v[i] > shigh) shigh = (long)v[i]; }
+    bias = high - low > (unsigned long)shigh - (unsigned long)slow ? (unsigned long)slow & Masks[g_bytes] : low; for (i = 0; i < g_n; ++i) to[i] = (v[i] - bias) & Masks[g_bytes]; e->Bias = bias; if (!(e->Flags & 0x10)) e->Flags |= 1;
 }
-
-void CRangeCompressor::TestRangeBias(const CArray<unsigned long>& values, CArray<unsigned long>& work, CScriptEntry& entry, long bytes)   // 0x00F3A5D0 (landed)
-{
-    long minS = values[0];
-    long maxS = minS;
-    unsigned long minU = minS;
-    unsigned long maxU = minS;
-    for (unsigned long i = 0; i < values.size(); ++i) {
-        unsigned long value = values[i];
-        long extended = (value << ((4 - bytes) * 8)) >> ((4 - bytes) * 8);
-        if (minU > value)
-            minU = value;
-        if (maxU < value)
-            maxU = value;
-        if (minS > extended)
-            minS = extended;
-        if (maxS < extended)
-            maxS = extended;
-    }
-    unsigned long bias = minU;
-    if (maxU - minU > (unsigned long)(maxS - minS))
-        bias = minS & g_RangeCompressorByteMasks[bytes];
-    work.resize(values.size());
-    for (unsigned long j = 0; j < values.size(); ++j)
-        work[j] = (values[j] - bias) & g_RangeCompressorByteMasks[bytes];
-    if (!(entry.Flags & 0x10)) {
-        entry.RangeBias = bias;
-        entry.Flags |= 1;
-    }
-    else
-        entry.RangeBias = bias;
-}
-
-void CRangeCompressor::TestRedundantBitStrip(const CArray<unsigned long>& values, CArray<unsigned long>& work, CScriptEntry& entry, long bytes)   // 0x00F3A710 (landed)
-{
-    unsigned long allClear = g_RangeCompressorByteMasks[bytes];
-    unsigned long allSet = allClear;
-    work.resize(values.size(), 0);
-    for (unsigned long i = 0; i < values.size(); ++i) {
-        allClear &= ~values[i];
-        allSet &= values[i];
-    }
-    unsigned long redundant = allSet | allClear;
-    for (unsigned long j = 0; j < values.size(); ++j) {
-        unsigned long value = values[j];
-        unsigned long packed = 0;
-        unsigned long outBit = 1;
-        unsigned long inBit = 1;
-        for (long b = 0; b < bytes * 8; ++b) {
-            if (!(redundant & inBit)) {
-                if (value & inBit)
-                    packed += outBit;
-                outBit *= 2;
-            }
-            inBit *= 2;
-        }
-        work[j] = packed;
-    }
-    if (allSet) {
-        entry.Flags |= 8;
-        entry.OrMask = allSet;
-    }
-    bool seenClear = false;
-    bool setAfterClear = false;
-    bool gapRecorded = false;
-    bool seenSet = false;
-    for (long bit = 0; bit < bytes * 8; ++bit) {
-        if (redundant & (1 << bit)) {
-            seenSet = true;
-            if (seenClear)
-                setAfterClear = true;
-        } else {
-            if (seenSet && !gapRecorded) {
-                entry.Flags |= 2;
-                entry.RangeShift = bit;
-                gapRecorded = true;
-            }
-            if (setAfterClear) {
-                entry.Flags |= 4;
-                entry.ShuffleMask = ~redundant & g_RangeCompressorByteMasks[bytes];
-                entry.Flags &= ~2;
-                return;
-            }
-            seenClear = true;
-        }
-    }
-}
-
-long CRangeCompressor::CalcBestCompressionForBlock(const CArray<unsigned long>& values, long bytes, CScriptEntry& entry)
-{
-    CScriptEntry entries[5];
-    if (bytes == 2)
-        entries[0].Flags = 0x20;
-    else if (bytes == 4)
-        entries[0].Flags = 0x40;
-    CArray<unsigned long> arrays[5];
-    arrays[0] = values;
-    entries[1] = entries[0];
-    TestRedundantBitStrip(values, arrays[1], entries[1], bytes);
-    entries[2] = entries[1];
-    TestRangeBias(arrays[1], arrays[2], entries[2], bytes);
-    entries[3] = entries[0];
-    entries[3].Flags &= ~1;
-    entries[3].Flags |= 0x10;
-    TestRangeBias(values, arrays[3], entries[3], bytes);
-    entries[4] = entries[3];
-    TestRedundantBitStrip(arrays[3], arrays[4], entries[4], bytes);
-    long best = 0x7fffffff;
-    long bestIndex = 0;
-    for (long i = 0; i < 5; ++i) {
-        long size = CalcHeaderSizeNeeded(entries[i]) + CalcMemoryNeededBitCompressed(arrays[i]);
-        if (size < best) {
-            bestIndex = i;
-            best = size;
-        }
-    }
-    entry = entries[bestIndex];
-    entry.BitCount = CalcBitsNeeded(arrays[bestIndex]);
-    return best;
-}
-
+static unsigned long g_random = 1; static unsigned long Any() { g_random = g_random * 1103515245 + 12345; unsigned long a = g_random >> 16; g_random = g_random * 1103515245 + 12345; return a << 16 ^ g_random >> 8; }
 int main()
 {
-    CRangeCompressor rc;
-    CArray<unsigned long> a;
-    for (int i = 0; i < 4; ++i) a.push_back(5);
-    CRangeCompressor::CScriptEntry e;
-    long size = rc.CalcBestCompressionForBlock(a, 1, e);
-    // constant block: the bit strip wins (header 3, no payload); OrMask records the constant
-    if (size != 3 || e.Flags != 8 || e.OrMask != 5 || e.BitCount != 0) { std::printf("00f3a890_TEST FAIL\n"); return 1; }
-    CArray<unsigned long> b;
-    b.push_back(1); b.push_back(2); b.push_back(3);
-    CRangeCompressor::CScriptEntry f;
-    size = rc.CalcBestCompressionForBlock(b, 1, f);
-    // {1,2,3}: untransformed wins (2 + 4 bytes); width 2 bits
-    if (size != 6 || f.Flags != 0 || f.BitCount != 2) { std::printf("00f3a890_TEST FAIL\n"); return 1; }
-    CArray<unsigned long> c;
-    c.push_back(0x1234); c.push_back(0x1235);
-    CRangeCompressor::CScriptEntry g;
-    size = rc.CalcBestCompressionForBlock(c, 2, g);
-    if ((g.Flags & 0x20) == 0 || size != rc.CalcHeaderSizeNeeded(g) + 4) { std::printf("00f3a890_TEST FAIL\n"); return 1; }
+    int round, i, won[5] = { 0, 0, 0, 0, 0 }; long bytes;
+    for (round = 0; round < 6000; ++round) for (bytes = 1; bytes <= 4; bytes *= 2) {
+        NewHeap(); g_bytes = bytes; g_n = 1 + round % MOST; unsigned long mask = Masks[bytes], a[5][MOST], keep = Any() & (round % 3 ? Any() : 0xFFFFFFFF) & (round % 7 < 3 ? 0xFFFFFFFF : 0x3FFFul << round % 20), base = Any(); Entry e[5], got; int kind = round % 5; Vec v; v.first = (unsigned long*)malloc(g_n * 4); v.last = v.end = v.first + g_n;
+        for (i = 0; i < g_n; ++i) { unsigned long x = Any(); a[0][i] = v.first[i] = mask & (kind == 0 ? x : kind == 1 ? (x & keep) | (base & ~keep) : kind == 2 ? base + (x & 15) : kind == 3 ? (base & ~keep) | (keep & x & 0xF0F0F0) : (unsigned long)((long)(x & 63) - 20)); }
+        e[0].Flags = bytes == 2 ? 0x20 : bytes == 4 ? 0x40 : 0; e[1] = e[0]; Strip(a[0], a[1], &e[1]); e[2] = e[1]; TakeOff(a[1], a[2], &e[2]); e[3] = e[0]; e[3].Flags |= 0x10; TakeOff(a[0], a[3], &e[3]); e[4] = e[3]; Strip(a[3], a[4], &e[4]);
+        long best = Size(a[0], e[0]); int at = 0; for (i = 1; i < 5; ++i) if (Size(a[i], e[i]) < best) { best = Size(a[i], e[i]); at = i; } ++won[at]; const Entry& w = e[at]; int live = Live();
+        long r = Row(&g_n, 0, &v, bytes, &got); CHECK(r == best && got.Flags == w.Flags && got.Bits == Bits(a[at])); CHECK((!(w.Flags & 0x11) || got.Bias == w.Bias) && (!(w.Flags & 2) || got.Shift == w.Shift) && (!(w.Flags & 4) || got.Shuffle == w.Shuffle) && (!(w.Flags & 8) || got.Or == w.Or));
+        CHECK(Live() == live && g_wrong == 0); for (i = 0; i < g_n; ++i) CHECK(v.first[i] == a[0][i]);
+    }
+    for (i = 0; i < 5; ++i) CHECK(won[i] > 20); if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00f3a890_TEST PASS\n");
     return 0;
 }

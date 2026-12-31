@@ -27,7 +27,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004013e4	_controlfp	MSVCR71.DLL	__cdecl	uint	2	uint,uint	1	yes	accepted									
 004013ea	GetModuleHandleA	KERNEL32.DLL	unknown	undefined	0		0			discovered	boundary							
 004013f0	GetStartupInfoA	KERNEL32.DLL	unknown	undefined	0		0			discovered	boundary							
-00401400	VectorDestructorIterator	_global	__stdcall	void	4	void *,uint,int,_func_void_ptr_void_ptr *	1	yes	accepted									
+00401400	`vector_destructor_iterator'	_global	__stdcall	void	4	void *,uint,int,_func_void_ptr_void_ptr *	1	yes	accepted									
 00401490	GFStringsAreEqual	_global	__thiscall	bool	4	CEngineMap *,long,long,EWaterType	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CEngineMap_PeekWaterHasType_00401490.cpp
 004014a0	Calc	CCRC	__fastcall	ulong	3	ulong,void *,ulong	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\Global_CCRC_Calc_004014a0.cpp
 00401630	~CDiskFileWin32	CDiskFileWin32	__thiscall	void	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CAIStateGroupCreatureUseCoverBase_CAIStateGroupCreatureUseCoverBase_00401630.cpp

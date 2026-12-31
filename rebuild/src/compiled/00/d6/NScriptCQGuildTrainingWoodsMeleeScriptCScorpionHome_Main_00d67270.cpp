@@ -23,131 +23,59 @@ namespace NScript { class CPredicateBase; }
 #include "fable_string.h"                              // CCharString (agentNF60: was a local stand-in)
 extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
 void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
-class CCPPointerInfo { public:                                 // CCountedPointer's shared block
-    long RefCount;
-    void (__fastcall* DeleteFunc)(void* data);          // destroys the pointee
-    void* Data;
-};
-template <class T> class CCountedPointer { public:
-    T*              Data;
-    CCPPointerInfo* Info;
-    CCountedPointer() : Data(0), Info(0) {}
-    CCountedPointer& operator=(const CCountedPointer& other);   // 0x00704580 (CScriptThing instance)
-    CCountedPointer(const CCountedPointer& o) : Data(o.Data), Info(o.Info) { if (Info) ++Info->RefCount; }
-    ~CCountedPointer()
-    {
-        if (Info) {
-            --Info->RefCount;
-            if (Info->RefCount == 0) {
-                Info->DeleteFunc(Info->Data);
-                delete Info;
-            }
-        }
-        Data = 0;
-        Info = 0;
-    }
-};
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+// CCountedPointer and CScriptThing are the shared classes; operator= 0x00704580 is called. This row expands two of the virtual functions of CScriptThing.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_ASSIGN_DECL_ONLY
+#include "engine/CCountedPointer.h"
 #include "engine/C3DVector.h"
-#include "engine/fable_slot_types.h"
-class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C
-protected:
-    static C3DVector NullCoord;                        // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r.pdb; engine/CScriptThing.h)
-public:
-    
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 5
-#include "engine/CScriptThingSlots.h"
-    // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
-    virtual const C3DVector& GetPos() const             // slot 6 (+0x18) 0x004AA980
-    { CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }
-#define FABLE_SLOT_FIRST 7
-#define FABLE_SLOT_LAST 69
-#include "engine/CScriptThingSlots.h"
-virtual void SetToKillOnLevelUnload(bool kill)      // slot 70 (+0x118) 0x004AB0C0
-    {
-        if (PImp.Data)
-            PImp.Data->SetToKillOnLevelUnload(kill);
-    }
-#define FABLE_SLOT_FIRST 71
-#define FABLE_SLOT_LAST 78
-#include "engine/CScriptThingSlots.h"
-    // NF122 (2026-11-20, q6278 / q6417 / q6471): CScriptThing::PImp is CCountedPointer<CScriptThing> (engine/CScriptThing.h; FableWin.pdb
-    //   ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z = 0x00704580); the pointee's virtual slots are CScriptThing's own (GetPos 6,
-    //   SetToKillOnLevelUnload 70). Was CCountedPointer<CScriptThingImpl> on a local pimpl stand-in with the same slots.
-    CCountedPointer<CScriptThing> PImp;                 // +0x04 Data, +0x08 Info
-#ifdef THING_INLINE_COPY
-    CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) {}
-#else
-    CScriptThing(const CScriptThing& other);            // 0x004ABE90
-#endif
-    CScriptThing() {}
-    CScriptThing& operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-    ~CScriptThing() {}
-};
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+#include "engine/CScriptThing.h"
+inline const C3DVector& CScriptThing::GetPos() const             // text of 0x004AA980
+{
+    const CScriptThing* imp = PImp.Data;
+    if (imp == 0)
+        return NullCoord;
+    return imp->GetPos();
+}
+inline void CScriptThing::SetToKillOnLevelUnload(bool kill)      // text of 0x004AB0C0
+{
+    CScriptThing* imp = PImp.Data;
+    if (imp)
+        imp->SetToKillOnLevelUnload(kill);
+}
 // agentNF60: std::vector is the shared STLport 4.6 vector (stlport/fable_containers.h; was a local namespace-std stand-in).
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #include "stlport/fable_containers.h"
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
-class CTimer { public:
-    long Index;
-    CTimer(long time) { Index = pDSTGame->RegisterTimer(); pDSTGame->SetTimer(Index, time); }
-    FABLE_FORCEINLINE ~CTimer() { pDSTGame->DeregisterTimer(Index); }   // 0x00CD4470
-    void Set(long time) { pDSTGame->SetTimer(Index, time); }
-    long Get() const { return pDSTGame->GetTimer(Index); }
-};
+#define FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
+#include "engine/CTimer.h"
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
-namespace NScript {
-class CQ_GuildTrainingWoodsMeleeScript {
-public:
-    unsigned char _pad[0x4b];
-    bool ScorpionsAlive;                                // +0x4b
-    class CScorpionHome;                                // nested entity script (Ego_r ...@CScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@)
-};
-} // namespace NScript
-using NScript::CQ_GuildTrainingWoodsMeleeScript;
-struct CQ_SunnyvaleMasterData {
-    unsigned char _pad[0x9c];
-    bool ScorpionsDestroyed;                            // +0x9c
-};
-class CEntityScriptBase { public:
-    virtual void Main() = 0;
-    CGameScriptInterface* Game;                         // +0x04
-    CScriptThing          Me;                           // +0x08
-public:
-    bool IsActiveThreadTerminating() const;   // 0x00F35B30
-};
-class NScript::CQ_GuildTrainingWoodsMeleeScript::CScorpionHome : public CEntityScriptBase {
-public:
-    CQ_GuildTrainingWoodsMeleeScript*     ParentClass;  // +0x14
-    CQ_SunnyvaleMasterData*               PMasterData;  // +0x18
-    long                                  ScorpionsLeft;    // +0x1c
-    bool                                  FlourishHint; // +0x20
-private:
-    virtual void Main();                                // private virtual (Ego_r `EAEXXZ`)
-};
+#include "engine/CQ_SunnyvaleMasterData.h"
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_CQ_GUILDTRAININGWOODSMELEESCRIPT_SCORPIONHOME
+#include "engine/CQ_GuildTrainingWoodsMeleeScript.h"
 
 void NScript::CQ_GuildTrainingWoodsMeleeScript::CScorpionHome::Main()
 {
     long counter = Game->AddQuestInfoCounter("HUD_BEETLE_ICON", (long)pGlobalScriptDef->GUI_MeleeBeetles, 1.0f);
     Game->DisplayQuestInfo(true);
-    CTimer nagTimer(5);
+    CTimer nagTimer;
+    nagTimer = 5;
     while (ParentClass->ScorpionsAlive) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
-        if (!Game->IsPlayerCarryingItemOfType("OBJECT_HERO_STICK") && nagTimer.Get() <= 0) {
+        if (!Game->IsPlayerCarryingItemOfType("OBJECT_HERO_STICK") && nagTimer.GetTime() <= 0) {
             if (IsActiveThreadTerminating())
                 return;
             long conversation = Game->AddNewConversation(Game->GetHero(), false, false);
             Game->AddLineToConversation(conversation, "TEXT_QST_028_GUILDMASTER_PREMELEE_STICK_REPEAT", false, Game->GetHero(), Game->GetHero());
-            nagTimer.Set(8);
+            nagTimer = 8;
         }
         std::vector<CScriptThing> scorpions;
         Game->GetAllThingsWithScriptName("GuildScorpions", scorpions);

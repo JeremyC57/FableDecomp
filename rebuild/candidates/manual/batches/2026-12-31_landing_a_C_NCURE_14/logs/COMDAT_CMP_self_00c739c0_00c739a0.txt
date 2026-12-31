@@ -1,0 +1,9 @@
+selection	2	2	same
+size	52	52	same
+value	0	0	same
+bytes	54a6bcea49bc17203b44900a6d4f64c9dfba1390	54a6bcea49bc17203b44900a6d4f64c9dfba1390	same
+relocs	3	3	same
+  reloc	+a	type 6	??_7CRegistryKey@@6B@
+  reloc	+13	type 6	__imp__RegCloseKey@4
+  reloc	+27	type 20	??3@YAXPAX@Z
+IDENTICAL

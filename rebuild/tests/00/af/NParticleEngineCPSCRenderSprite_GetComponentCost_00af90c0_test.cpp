@@ -1,50 +1,36 @@
-// Behaviour test for CPSCRenderSprite::GetComponentCost (0x00AF90C0): the sprite part quantises the start/end render sizes
-// (bits * 20/2047, rounded to two decimals), scales the larger one by the system and adds crossed-sprite polygons
-// (2, or 2 * NoCrossedSprites when flag 0x40 is set) and size^2 per particle; the trail part adds 2 polygons per particle
-// and width (TrailWidth * 10/1023, two decimals) x min(length * 0.001, 2) / 2, both scaled.
+// Links the row's object: CPSCRenderSprite::GetComponentCost. With a sprite bank: two polygons per particle (or twice the number of crossed sprites when flag 0x40 is set) and the square of the larger of the start and end sizes
+// (11 bits for 0 to 20, two decimals), scaled by the largest scale of the system. With a trail bank: two polygons and the area width * length (at most 2, half of it). Compared with the same sums in double.
 #include <cstdio>
-#include <cmath>
-
-struct Cost { float PolyCount, PixelCount, LightCount, RenderCost, SetupCost, LightCost; };
-
-static float Round2(float v) { float s = 100.0f; float x = v * s; long r = (long)floor(x + 0.5f); return r / s; }
-
-static void GetComponentCost(Cost& cost, float scale, long spriteBank, long trailBank, unsigned flags, unsigned noCrossed,
-                             unsigned startSize, unsigned endSize, unsigned trailWidth, unsigned trailLength, float n)
+#include <cstring>
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Cost { float Polys, Pixels, Two, Render; };
+struct System { unsigned char a[0x50]; unsigned long Flags; unsigned char b[0xC]; float Scale[3]; unsigned long After; };         // bit 7 of the flags: particles are scaled
+static unsigned long g_self[0x20]; static System g_system;
+static double Near(double a, double b) { double d = a - b; if (d < 0) d = -d; double m = b < 0 ? -b : b; return d <= m * 1e-5 + 1e-5; }
+static double Rounded(double value) { double v = value * 100; long n = (long)(v + 0.5); return n / 100.0; }              // two decimals
+static double Largest(double s) { return s * (g_system.Flags & 0x80 ? (g_system.Scale[0] > g_system.Scale[1] ? (g_system.Scale[0] > g_system.Scale[2] ? g_system.Scale[0] : g_system.Scale[2]) : (g_system.Scale[1] > g_system.Scale[2] ? g_system.Scale[1] : g_system.Scale[2])) : 1.0); }
+static void Field(int offset, int shift, int bits, unsigned long value) { unsigned long& w = g_self[offset / 4]; unsigned long mask = ((1u << bits) - 1) << shift; w = (w & ~mask) | (value << shift & mask); }
+extern "C" void __fastcall Row(void* self, int, Cost* cost, const System* system, float particles, float);
+#pragma comment(linker, "/alternatename:@Row@24=?GetComponentCost@CPSCRenderSprite@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z")
+static const float g_scales[4][3] = { { 1, 1, 1 }, { 2, 0.5f, 0.25f }, { 0.5f, 3, 1.5f }, { 0.5f, 0.75f, 4 } };
+static void Trail(double* want, double particles, unsigned long width, unsigned long length)
 {
-    if (spriteBank) {
-        float a = Round2((float)startSize * (1.0f / 2047.0f) * 20.0f);
-        float b = Round2((float)endSize * (1.0f / 2047.0f) * 20.0f);
-        float size = a > b ? a : b;
-        size *= scale;
-        float polys = (flags & 0x40) ? (float)(noCrossed * 2) : 2.0f;
-        polys *= n;
-        cost.PolyCount += polys;
-        cost.RenderCost += size * size * n + polys;
-    }
-    if (trailBank) {
-        float width = Round2((float)trailWidth * (1.0f / 1023.0f) * 10.0f);
-        float polys = n + n;
-        float length = (float)trailLength * 0.001f;
-        if (length > 2.0f) length = 2.0f;
-        length *= 0.5f;
-        width *= scale; length *= scale;
-        float area = length * width * n;
-        cost.PolyCount += polys; cost.PixelCount += area; cost.RenderCost += area + polys;
-    }
+    double w = Largest(Rounded(width * 10.0 / 1023)), l = length * 0.001; if (l > 2) l = 2; l = Largest(l * 0.5); double area = w * l * particles; want[0] += 2 * particles; want[1] += area; want[3] += area + 2 * particles;
 }
-
 int main()
 {
-    int ok = 1;
-    Cost c = { 0, 0, 0, 0, 0, 0 };
-    GetComponentCost(c, 1.0f, 1, 0, 0, 3, 2047, 1023, 0, 0, 10.0f);   // start 20.00, end 9.99 -> 20
-    ok &= c.PolyCount == 20.0f && fabs(c.RenderCost - (400.0f * 10.0f + 20.0f)) < 1e-2f;
-    Cost d = { 0, 0, 0, 0, 0, 0 };
-    GetComponentCost(d, 2.0f, 1, 1, 0x40, 3, 0, 2047, 1023, 4000, 1.0f);
-    ok &= d.PolyCount == 6.0f + 2.0f;                                   // 3 crossed sprites * 2 + trail 2
-    ok &= fabs(d.PixelCount - (1.0f * 2.0f) * (10.0f * 2.0f)) < 1e-3f;  // length clamped to 2 then halved, both scaled
-    if (!ok) { std::printf("00af90c0_TEST FAIL\n"); return 1; }
+    static const unsigned long sizes[6] = { 0, 3, 700, 1234, 2046, 2047 }; int bank, i, j, k, f;
+    for (bank = 0; bank < 4; ++bank) for (i = 0; i < 6; ++i) for (j = 0; j < 6; ++j) for (k = 0; k < 4; ++k) for (f = 0; f < 4; ++f) {
+        std::memset(g_self, f & 1 ? 0xFF : 0, sizeof(g_self)); std::memset(&g_system, 0x5A, sizeof(g_system)); g_system.Flags = f & 2 ? 0x80 : 0xFFFFFF7F; std::memcpy(g_system.Scale, g_scales[k], 12);
+        unsigned long crossed = (unsigned long)(5 * k + j + 1) & 31, length = (unsigned long)(j == 0 ? 4095 : 511 * j), width = sizes[i] / 2; bool flag = (i + j + k) % 2 == 0;
+        g_self[3] = bank & 1 ? 7 : 0; g_self[4] = bank & 2 ? 9 : 0; Field(0x28, 15, 11, sizes[i]); Field(0x2C, 7, 11, sizes[j]); Field(0x20, 18, 1, flag); Field(0x28, 10, 5, crossed); Field(0x30, 21, 10, width); Field(0x24, 10, 12, length);
+        Cost c = { 10, 20, 30, 40 }; double want[4] = { 10, 20, 30, 40 }, particles = 1.5 + 3 * k, a = Rounded(sizes[i] * 20.0 / 2047), b = Rounded(sizes[j] * 20.0 / 2047), size = Largest(a > b ? a : b), polys = (flag ? 2.0 * crossed : 2.0) * particles;
+        if (bank & 1) { want[0] += polys; want[3] += size * size * particles + polys; } if (bank & 2) Trail(want, particles, width, length);
+        Row(g_self, 0, &c, &g_system, (float)particles, 77.0f); CHECK(Near(c.Polys, want[0]) && Near(c.Pixels, want[1]) && c.Two == 30 && Near(c.Render, want[3]));
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00af90c0_TEST PASS\n");
     return 0;
 }

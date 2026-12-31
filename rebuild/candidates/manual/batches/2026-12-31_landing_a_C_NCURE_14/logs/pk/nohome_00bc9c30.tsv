@@ -1,0 +1,14 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??A?$CArray@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@@@QAEAAVCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@I@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?AddSubPrimitive@CEnginePrimitiveManager@@IAEXPAVCEngineSubPrimitiveBase@@MEK@Z
+?CalcDistanceFromCamera@CEnginePrimitiveRenderUtil@@SIMABVC3DVector@@@Z
+?GetCurrentCamera@CEnginePrimitiveRenderUtil@@SIAAVCEngineCamera@@XZ
+?GetEnable@CEnginePrimitiveManager@@QBE_NXZ
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?PeekCameraPos@CEngineCamera@@QBEABVC3DVector@@XZ
+?begin@?$vector@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@@std@@@std@@QAEPAVCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@XZ
+?empty@?$vector@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@@std@@@std@@QBE_NXZ
+?sqrt@@YAMM@Z
+_sqrtf

@@ -1,0 +1,11 @@
+# leaf ?Init@CV_BookCollectingScript@NScript@@UAEXXZ  source_a=yes  
+NEQ	NEQ	0049b760	b	pickany	40	101	n	n	?resize@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?resize@?$vector@_NV?$allocator@_N@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEPBVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+EQ	EQ	00429a79	b,c	pickany	12	12	n	n	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@I@Z
+EQ	EQ	0040f110	b,c	pickany	12	12	n	n	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$vector@_NV?$allocator@_N@std@@@std@@QAEAA_NI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ

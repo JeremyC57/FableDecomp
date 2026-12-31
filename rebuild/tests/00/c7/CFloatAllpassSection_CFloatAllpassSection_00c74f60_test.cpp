@@ -1,37 +1,20 @@
+// Links the row's object: CFloatAllpassSection::CFloatAllpassSection(). Its vtable and no buffer, length 0; the index at +0xC stays as it is.
 #include <cstdio>
 #include <cstring>
-#ifndef _MSC_VER
-#define __cdecl
-#define __stdcall
-#define __fastcall
-#define __declspec(x)
-typedef long long __int64;
-#endif
-struct CDelayLine {
-    virtual ~CDelayLine();                 // 0x00C75400
-    float* m_data;                         // +0x04
-    unsigned int m_size;                   // +0x08
-    unsigned int m_pos;                    // +0x0C
-    CDelayLine();
-};
-
-CDelayLine::CDelayLine()
-    : m_data(0), m_size(0)
-{
-}
-static int fail() { std::printf("00c74f60_TEST FAIL\n"); return 1; }
-static bool nearly(float a, float b) { float d = a - b; if (d < 0) d = -d; return d < 1e-3f; }
-#include <new>
-CDelayLine::~CDelayLine() { }
-static union { double align; unsigned char bytes[sizeof(CDelayLine)]; } g_storage;
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" void* const OwnTable[];                                                     // in the row's object
+extern "C" void* __fastcall Row(void* self, int);
+#pragma comment(linker, "/alternatename:@Row@8=??0CFloatAllpassSection@@QAE@XZ")
+#pragma comment(linker, "/alternatename:_OwnTable=??_7CFloatAllpassSection@@6B@")
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
 int main()
 {
-    std::memset(g_storage.bytes, 0xab, sizeof(g_storage.bytes));
-    CDelayLine* line = new (g_storage.bytes) CDelayLine;
-    if (line->m_data != 0 || line->m_size != 0) return fail();
-    if (line->m_pos != 0xababababu) return fail();       // the position is left for Allocate / Clear
-    CDelayLine local;
-    if (local.m_data != 0 || local.m_size != 0) return fail();
+    unsigned long mem[8]; int i; for (i = 0; i < 8; ++i) mem[i] = 0x5A5A5A5A;
+    CHECK(Row(mem + 2, 0) == mem + 2); for (i = 0; i < 8; ++i) CHECK(mem[i] == (i == 2 ? (unsigned long)OwnTable : i > 2 && i <= 2 + 2 ? 0 : 0x5A5A5A5A));
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00c74f60_TEST PASS\n");
     return 0;
 }

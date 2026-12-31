@@ -1,0 +1,5 @@
+# leaf @_vp_quantize_couple_memo@20  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	@sqrtf@4
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+EQ	EQ	00c94310	a,b,c	strong	213	213	y	y	@dipole_hypot@8
+NEQ	NEQ	00c943f0	a,b,c	strong	146	146	y	y	@round_hypot@8

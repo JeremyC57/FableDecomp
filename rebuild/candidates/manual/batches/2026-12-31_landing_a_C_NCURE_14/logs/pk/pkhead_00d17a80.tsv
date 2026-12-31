@@ -1,0 +1,6 @@
+# leaf ?WatchForBoasts@CQ_BountyHuntScript@NScript@@QAEXXZ  source_a=yes  
+EQ	EQ	00d13100	c	pickany	15	15	n	y	?SuspendableProcess@?$CSpawnedFunc@VCQ_BountyHuntScript@NScript@@@@UAEXXZ
+NEQ	NEQ	00d13110	c	pickany	97	30	n	y	??_G?$CSpawnedFunc@VCQ_BountyHuntScript@NScript@@@@UAEPAXI@Z
+EQ	EQ	0074f680	a,b	pickany	15	15	y	y	??0?$_Vector_base@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JVCCharString@@@std@@@1@@Z
+EQ	EQ	004d9c5d	a,b	pickany	14	14	y	y	??1?$_Vector_base@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QAE@XZ
+NEQ	NEQ	004da68a	a,b	pickany	33	31	y	y	??_G?$pair@JVCCharString@@@std@@QAEPAXI@Z

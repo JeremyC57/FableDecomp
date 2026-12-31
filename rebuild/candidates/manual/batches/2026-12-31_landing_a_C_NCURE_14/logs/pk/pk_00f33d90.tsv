@@ -1,0 +1,5 @@
+# leaf ?resize@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QAEPAVCFireHeartPatternDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QAEPAVCFireHeartPatternDef@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QBEIXZ
+EQ	EQ	00f33de0	a,b	pickany	99	99	y	y	?resize@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QAEXIABVCFireHeartPatternDef@@@Z

@@ -1,0 +1,9 @@
+??0CListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@QAE@XZ
+?AddKey@CEngineTreeFilerBase@@QAEKPAK@Z
+?AddNewResource@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@IAEXPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAK@Z
+?GetEntry@?$CEngineTreeFiler@VCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@@@QAEPAVCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@K@Z
+?GetGenericObject@CEngineTreeFilerBase@@IAEPAXK@Z
+?GetKey@CEngineVertexBufferPool@@QAEXPAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z
+?GetResource@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@IAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAK@Z
+?SetEntry@?$CEngineTreeFiler@VCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@@@QAEXKPAVCListHeader@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@@Z
+?SetGenericObject@CEngineTreeFilerBase@@IAEXKPAX@Z

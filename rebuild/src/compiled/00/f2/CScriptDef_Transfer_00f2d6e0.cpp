@@ -39,6 +39,7 @@
 #define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
 #define FABLE_RETAIL_CPERSISTCONTEXT_GETDEFAULTVAL_BODY
 #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOR_NAMED_BODY
+#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOR_NAMED_LONG_SIZE   // the copy of TransferVector<long> 0x005815D6
 #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 #define FABLE_RETAIL_CFEATDEF_IMPLICIT_DTOR
@@ -67,6 +68,8 @@ template <> void std::vector<CFireHeartPatternDef>::resize(std::vector<CFireHear
 template <> void std::vector<CArenaRoundDef>::resize(std::vector<CArenaRoundDef>::size_type newSize);
 template <> void std::vector<CHeroSoulsRoundDef>::resize(std::vector<CHeroSoulsRoundDef>::size_type newSize);
 template <> std::vector<CDefString>::iterator std::vector<CDefString>::erase(std::vector<CDefString>::iterator first, std::vector<CDefString>::iterator last);
+
+template <> std::vector<CCharString>::iterator std::vector<CCharString>::erase(std::vector<CCharString>::iterator first, std::vector<CCharString>::iterator last);   // 0x0043336A
 
 // Compiled ahead of the row (retail 0x0049B8D0, landed): see the header comment.
 template void CPersistContext::TransferVector<CCharString>(const char*, std::vector<CCharString,std::allocator<CCharString> >&);

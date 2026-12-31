@@ -1,0 +1,9 @@
+selection	2	2	same
+size	282	282	same
+value	0	0	same
+bytes	3738be193fc86ecbf9f4adb1fe16004012564253	3738be193fc86ecbf9f4adb1fe16004012564253	same
+relocs	3	3	same
+  reloc	+4e	type 20	?resize@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXIABV?$CArray@J@@@Z
+  reloc	+80	type 20	?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z
+  reloc	+ad	type 20	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z
+IDENTICAL

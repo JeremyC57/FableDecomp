@@ -7,6 +7,8 @@
 //   0x00AE91D0 and binder 0x00AE8C30 spell ?DeleteData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@SIXPAX@Z; the paired dtor
 //   0x00AE94A0 is landed as ~CCountedPointer<NParticleEngine::CParticleEmitter>; FableWin.pdb has this ctor name.
 // Member: the in-class (T*) constructor of engine/CCountedPointer.h, emitted out of line as its own COMDAT.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CPARTICLEEMITTER
+#include "engine/CParticleEmitter.h"
 #include "engine/CCountedPointer.h"
-namespace NParticleEngine { class CParticleEmitter; }
 template CCountedPointer<NParticleEngine::CParticleEmitter>::CCountedPointer(NParticleEngine::CParticleEmitter*);

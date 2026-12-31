@@ -1,0 +1,4 @@
+??1CEngineSubPrimitiveBase@@UAE@XZ
+?Get@CShaderRenderManager@@SIAAV1@XZ
+?GetPrimitiveManager@CEnginePrimitiveTypeInfo@@QBEPAVCEnginePrimitiveManager@@J@Z
+?PeekVertexShaderConstantLayout@CShaderRenderManager@@QAEJXZ

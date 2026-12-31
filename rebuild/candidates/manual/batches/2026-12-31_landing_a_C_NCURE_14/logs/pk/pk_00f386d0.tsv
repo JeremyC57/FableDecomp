@@ -1,0 +1,22 @@
+# leaf ??1?$vector@UCResourcePage@CGPUScratchBufferTextureManager@@V?$allocator@UCResourcePage@CGPUScratchBufferTextureManager@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@UCResourcePage@CGPUScratchBufferTextureManager@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@UCResourcePage@CGPUScratchBufferTextureManager@@@std@@QAEXPAUCResourcePage@CGPUScratchBufferTextureManager@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@J@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAUCResourcePage@CGPUScratchBufferTextureManager@@U12@V?$allocator@UCResourcePage@CGPUScratchBufferTextureManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAJJ@std@@YAXPAJ00@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@UCResourcePage@CGPUScratchBufferTextureManager@@V?$allocator@UCResourcePage@CGPUScratchBufferTextureManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAJ@std@@YAXPAJ0@Z
+EQ	EQ	00cd2d0b	b,c	pickany	14	14	n	n	??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??1CResourcePage@CGPUScratchBufferTextureManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??_GCResourcePage@CGPUScratchBufferTextureManager@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@UCResourcePage@CGPUScratchBufferTextureManager@@@std@@YAXPAUCResourcePage@CGPUScratchBufferTextureManager@@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__destroy_aux@PAUCResourcePage@CGPUScratchBufferTextureManager@@@std@@YAXPAUCResourcePage@CGPUScratchBufferTextureManager@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??$__destroy@PAUCResourcePage@CGPUScratchBufferTextureManager@@U12@@std@@YAXPAUCResourcePage@CGPUScratchBufferTextureManager@@00@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??$_Destroy@PAUCResourcePage@CGPUScratchBufferTextureManager@@@std@@YAXPAUCResourcePage@CGPUScratchBufferTextureManager@@0@Z

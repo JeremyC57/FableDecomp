@@ -1,0 +1,9 @@
+00cd4b80.obj ??_7CDanyalTestScriptsData@NScript@@6B@ retail 012c273c slots 3 OK notes 0
+  BOUND 012c273c from the landed bindings; stored by the instruction at 00cd46e8, 00cd4b98
+  0 OK 00cd4bb0 ??_ECDanyalTestScriptsData@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c2748 starts here, stored by the instruction at 00cdb9eb
+00cd4b80.obj ??_7CScriptDataBase@@6B@ retail 012c270c slots 3 OK notes 0
+  BOUND 012c270c from the landed bindings; stored by the instruction at 00cd4508
+  0 OK 00cd4530 ??_ECScriptDataBase@@UAEPAXI@Z ??_G by name
+  END next table 012c2718 starts here, stored by the instruction at 00cd4628
+GATE2 OK

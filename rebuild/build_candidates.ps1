@@ -36369,6 +36369,7 @@ $catalog = @(
         Module = 'CCodaListener'
         Source = '00/c3/CRenderStateManager_CRenderStateManager_00c3d7b0.cpp'
         TestSource = '00/c3/CRenderStateManager_CRenderStateManager_00c3d7b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3d7b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -82994,6 +82995,7 @@ $catalog = @(
         Module = 'CFloatDiffuser'
         Source = '00/c7/CFloatDiffuser_scalardeletingdestructor_00c754a0.cpp'
         TestSource = '00/c7/CFloatDiffuser_scalardeletingdestructor_00c754a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c754a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -240228,6 +240230,7 @@ $catalog = @(
         Module = 'NParticleEngine::CParticle'
         Source = '00/af/NParticleEngineCParticle_SetPrimitiveInfo_00afe9b0.cpp'
         TestSource = '00/af/NParticleEngineCParticle_SetPrimitiveInfo_00afe9b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00afe9b0_TEST PASS'
     }
     [pscustomobject]@{

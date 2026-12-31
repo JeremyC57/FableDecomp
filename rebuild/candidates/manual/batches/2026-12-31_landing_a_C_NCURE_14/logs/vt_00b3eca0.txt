@@ -1,0 +1,11 @@
+00b3eca0.obj ??_7CAsyncLoadingProcessCallback@@6B@ retail 012a1af8 slots 1 OK notes 0
+00b3eca0.obj ??_7CEngineComponent@@6B@ retail 012a2544 slots 13 BAD notes 1
+  0 BAD 00b59780 ??_ECEngineComponent@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00b3eca0.obj ??_7CEngineResourceManager@@6BCAsyncLoadingProcessCallback@@@ retail 012a1b34 slots 1 OK notes 0
+  BOUND 012a1b34 from the landed bindings; stored by the instruction at 00b3b8ed, 00b3cb51
+  BASE CAsyncLoadingProcessCallback@@ at offset 12 by the type descriptor
+00b3eca0.obj ??_7CEngineResourceManager@@6BCEngineComponent@@@ retail 012a1b3c slots 13 OK notes 0
+  BOUND 012a1b3c from the landed bindings; stored by the instruction at 00b3b8e7, 00b3cb4b
+  BASE CEngineComponent@@ at offset 0 by the type descriptor
+  0 OK 00b3eca0 ??_ECEngineResourceManager@@UAEPAXI@Z ??_G by name
+GATE2 BAD

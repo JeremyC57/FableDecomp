@@ -13,12 +13,18 @@
 // (Ego_r order 0xBDC090..0xBDD210 == TLC 0xF39E50..0xF3AFC0) and called out of line; their REAL landed bodies sit here under
 // #pragma auto_inline(off). Seeing them, VC7.1 knows they do not capture the CScriptEntry references, so the local entries[]
 // is not globally exposed: entries[0].Flags stays in ebp across the vector::operator= call, entries[1]'s ctor zero-store dies,
-// and `this` is spilled (declaration-only Test* callees: Flags reloaded, this in ebp, 844v857). STLport's _vector.c operator=
-// body is visible (FABLE_RETAIL_STLP_VECTOR_C) as in retail. CalcBitsNeeded uses CalcMemoryNeededBitCompressed's
+// and `this` is spilled (declaration-only Test* callees: Flags reloaded, this in ebp, 844v857). STLport's _vector.c members
+// are visible (FABLE_RETAIL_STLP_VECTOR_C); operator= is declared only (its size-optimized home is another unit's). CalcBitsNeeded uses CalcMemoryNeededBitCompressed's
 // `bits = bit + 1; break;` form (xor esi,esi preset, lea esi,[ecx+1]); that also gives bestIndex edi and i a frame slot.
+// Inline-budget: #pragma inline_depth(0) round the one resize call of TestRedundantBitStrip -- retail calls 0x00464931 there and expands
+//   the same resize in TestRangeBias 0x00F3A5D0 (row 0x00F3A710 alone uses FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE for it).
 #define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_CRANGECOMPRESSOR_BLOCKSIZEMASKS   // BlockSizeMasks 0x013AC944, ?BlockSizeMasks@CRangeCompressor@@0PAKA
+#define FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27          // as row 0x00F3A5D0: the copies of vector<unsigned long>::erase 0x0046496F and
+#define FABLE_RETAIL_STLP_VECTOR_ULONG_RESIZE_ERASE_SIZE_OWNERS   // resize 0x00464931 as retail has them (size-optimized)
 #include "engine/CRangeCompressor.h"
+// vector<unsigned long>::operator= 0x0045BC09 is size-optimized in retail (its own row): this speed unit only calls it.
+namespace std { template<> vector<unsigned long>& vector<unsigned long>::operator=(const vector<unsigned long>&); }
 
 inline long CRangeCompressor::GetBlockSizeFromFlags(unsigned long flags)
 {
@@ -108,7 +114,14 @@ void CRangeCompressor::TestRedundantBitStrip(const CArray<unsigned long>& values
 {
     unsigned long allClear = BlockSizeMasks[bytes];
     unsigned long allSet = allClear;
-    work.resize(values.size(), 0);
+    unsigned long count = values.size();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+    work.resize(count, 0);                                  // called: 0x00464931
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
     for (unsigned long i = 0; i < values.size(); ++i) {
         allClear &= ~values[i];
         allSet &= values[i];

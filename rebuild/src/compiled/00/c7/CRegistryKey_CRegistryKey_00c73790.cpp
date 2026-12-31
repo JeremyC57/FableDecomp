@@ -11,11 +11,18 @@
 //   The landed CBaseIntelligentPointer / CLandscapeBackgroundPatch::ClearTextures names are propagated; descriptive names
 //   (libpk: no PDB/RTTI), agent444's class.
 typedef struct HKEY__* HKEY;
+extern "C" __declspec(dllimport) long __stdcall RegCloseKey(HKEY key);   // IAT 0x0143FBFC
 
 class CRegistryKey {                                    // vtable 0x012BEFB0
 public:
     CRegistryKey();
-    virtual ~CRegistryKey();                            // 0x00C739A0
+    virtual ~CRegistryKey()                             // 0x00C739A0; expanded in the deleting destructor 0x00C739C0
+    {
+        if (m_hKey) {
+            RegCloseKey(m_hKey);
+            m_hKey = 0;
+        }
+    }
     HKEY m_hKey;                                        // +0x04
 };
 

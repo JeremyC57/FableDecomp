@@ -1,0 +1,5 @@
+0043332c	?resize@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXIABVCCharString@@@Z
+0043336a	?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@0@Z
+00467686	?resize@?$vector@_NV?$allocator@_N@std@@@std@@QAEXIAB_N@Z
+004676bb	?erase@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NPA_N0@Z
+0049b760	?resize@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXI@Z

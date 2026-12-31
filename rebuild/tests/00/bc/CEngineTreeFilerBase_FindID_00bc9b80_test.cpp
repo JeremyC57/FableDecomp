@@ -1,80 +1,37 @@
-// Behaviour test for 0x00BC9B80 CEngineTreeFilerBase::FindID: descend the bit-sliced key tree (child slot =
-// (key[KeyOffset] >> KeyBitStart) & ((1 << KeyBitCount) - 1)) to a leaf and return the leaf's address as its ID when
-// all KeySize stored key words match, else 0 (a null child or a key mismatch).
+// Links the row's object: CEngineTreeFilerBase::FindID(key). A tree over keys of three words: a branch takes a few bits of one word (which word, shift, width) for the next node, a leaf holds the whole key.
+// The leaf's address comes back when all words of its key are the asked ones, else 0.
 #include <cstdio>
 #include <cstring>
-
-struct CNodeHeader {
-    unsigned char IsLeaf, KeyOffset, KeyBitStart, KeyBitCount;
-    void* Entry;
-    CNodeHeader *PrevSibling, *NextSibling, *ChildListHead, *ChildListTail, *Parent;
-};
-
-struct CTree {
-    CNodeHeader* BaseNode;
-    long KeySize;
-    CNodeHeader* FindNode(CNodeHeader* node, unsigned long* key)
-    {
-        if (node->IsLeaf)
-            return node;
-        CNodeHeader* child = ((CNodeHeader**)(node + 1))[(key[node->KeyOffset] >> node->KeyBitStart) & ((1 << node->KeyBitCount) - 1)];
-        if (child)
-            return FindNode(child, key);
-        return 0;
-    }
-    CNodeHeader* FindID(unsigned long* key)
-    {
-        CNodeHeader* node = FindNode(BaseNode, key);
-        if (!node)
-            return 0;
-        unsigned long* nodeKey = (unsigned long*)(node + 1);
-        for (long i = 0; i < KeySize; ++i)
-            if (key[i] != nodeKey[i])
-                return 0;
-        return node;
-    }
-};
-
-static CNodeHeader* MakeBranch(void* mem, unsigned char offset, unsigned char start, unsigned char count)
-{
-    std::memset(mem, 0, sizeof(CNodeHeader) + 4 * sizeof(CNodeHeader*));
-    CNodeHeader* n = (CNodeHeader*)mem;
-    n->IsLeaf = 0; n->KeyOffset = offset; n->KeyBitStart = start; n->KeyBitCount = count;
-    return n;
-}
-static CNodeHeader* MakeLeaf(void* mem, unsigned long k0, unsigned long k1)
-{
-    std::memset(mem, 0, sizeof(CNodeHeader) + 2 * sizeof(unsigned long));
-    CNodeHeader* n = (CNodeHeader*)mem;
-    n->IsLeaf = 1;
-    ((unsigned long*)(n + 1))[0] = k0;
-    ((unsigned long*)(n + 1))[1] = k1;
-    return n;
-}
-
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Node { unsigned char Leaf, Word, Shift, Bits; unsigned long Rest[6]; void* Link[8]; };          // the links of a branch, the key of a leaf from +0x1C on
+struct Filer { Node* Root; long KeySize; unsigned long Rest[2]; };
+extern "C" void* __fastcall Row(const Filer* self, int, const unsigned long* key);
+#pragma comment(linker, "/alternatename:@Row@12=?FindID@CEngineTreeFilerBase@@QAEKPAK@Z")
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+#pragma comment(linker, "/alternatename:?Sizeof@CVertexBufferBase@@QBEKXZ=_Never")
+#pragma comment(linker, "/alternatename:?AddNewKey@CEngineTreeFilerBase@@AAEKPAK@Z=_Never")
+#pragma comment(linker, "/alternatename:?IsBusy@CVertexBufferBase@@QBE_NXZ=_Never")
+#pragma comment(linker, "/alternatename:?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z=_Never")
+static Node g_nodes[16]; static int g_count = 0;
+static Node* Branch(int word, int shift, int bits) { Node* n = &g_nodes[g_count++]; std::memset(n, 0, sizeof(*n)); n->Word = (unsigned char)word; n->Shift = (unsigned char)shift; n->Bits = (unsigned char)bits; return n; }
+static Node* Leaf(unsigned long a, unsigned long b, unsigned long c) { Node* n = &g_nodes[g_count++]; std::memset(n, 0, sizeof(*n)); n->Leaf = 1; n->Word = 2; n->Bits = 3; n->Link[0] = (void*)a; n->Link[1] = (void*)b; n->Link[2] = (void*)c; return n; }
 int main()
 {
-    static double rootMem[32], innerMem[32], leafA[32], leafB[32];
-    CNodeHeader* root = MakeBranch(rootMem, 0, 4, 2);       // slot = (key[0] >> 4) & 3
-    CNodeHeader* inner = MakeBranch(innerMem, 1, 0, 1);     // slot = key[1] & 1
-    CNodeHeader* a = MakeLeaf(leafA, 0x10, 0x7);
-    CNodeHeader* b = MakeLeaf(leafB, 0x30, 0x2);
-    ((CNodeHeader**)(root + 1))[1] = inner;
-    ((CNodeHeader**)(root + 1))[3] = b;
-    ((CNodeHeader**)(inner + 1))[1] = a;
-    CTree tree; tree.BaseNode = root; tree.KeySize = 2;
-    int ok = 1;
-    unsigned long k1[2] = { 0x10, 0x7 };
-    unsigned long k2[2] = { 0x30, 0x2 };
-    unsigned long k3[2] = { 0x10, 0x5 };                     // reaches leaf a, second word differs
-    unsigned long k4[2] = { 0x10, 0x6 };                     // inner slot 0 is empty
-    unsigned long k5[2] = { 0x20, 0x0 };                     // root slot 2 is empty
-    if (tree.FindID(k1) != a || tree.FindID(k2) != b) ok = 0;
-    if (tree.FindID(k3) != 0 || tree.FindID(k4) != 0 || tree.FindID(k5) != 0) ok = 0;
-    tree.KeySize = 1;                                        // only the first word compared
-    if (tree.FindID(k3) != a) ok = 0;
-    tree.BaseNode = a;                                       // a leaf root
-    if (tree.FindID(k1) != a) ok = 0;
-    std::printf(ok ? "00bc9b80_TEST PASS\n" : "00bc9b80_TEST FAIL\n");
-    return ok ? 0 : 1;
+    int size, i, k; Filer f = { 0, 3, { 0, 0 } };
+    Node* root = Branch(1, 4, 2); Node* low = Branch(0, 29, 3); Node* deep = Branch(2, 0, 1); Node* leaves[6];
+    leaves[0] = Leaf(0xE0000005, 0x00, 7); leaves[1] = Leaf(0x20000005, 0x40, 8); leaves[2] = Leaf(1, 0x15, 2); leaves[3] = Leaf(1, 0x15, 3); leaves[4] = Leaf(9, 0x3F, 9); leaves[5] = Leaf(4, 5, 6);
+    root->Link[0] = low; root->Link[1] = deep; root->Link[3] = leaves[4]; low->Link[7] = leaves[0]; low->Link[1] = leaves[1]; deep->Link[0] = leaves[2]; deep->Link[1] = leaves[3];
+    for (size = 0; size <= 3; ++size) for (i = 0; i < 6; ++i) for (k = -1; k < 3; ++k) {
+        unsigned long key[3]; f.Root = i == 5 ? leaves[5] : root; f.KeySize = size; std::memcpy(key, leaves[i]->Link, 12);                      // i == 5: the root is a leaf
+        if (k >= 0) key[k] += k == 0 ? 0x100 : k == 1 ? 0x1000 : 0x100;                                                                         // the same way down, one other word
+        CHECK(Row(&f, 0, key) == (k < size ? (k < 0 ? (void*)leaves[i] : 0) : (void*)leaves[i]));
+    }
+    f.Root = root; f.KeySize = 3; { unsigned long none[3] = { 1, 0x25, 2 }, none2[3] = { 0, 0, 0 }; CHECK(Row(&f, 0, none) == 0 && Row(&f, 0, none2) == 0); }      // no node on the way
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("00bc9b80_TEST PASS\n");
+    return 0;
 }

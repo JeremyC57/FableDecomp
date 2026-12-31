@@ -1,7 +1,11 @@
 // 00b39fb0 CEnginePrimitiveAttachmentManager::UpdatePrimitives -- update visible attached primitives and remove expired records.
+// Inline-budget: FABLE_RETAIL_CENGINECAMERA_CLIPSPHERE (FABLE_FORCEINLINE ClipSphere) -- IsVisible 0x00B38ED0 has it in place; as a function of its own IsVisible has 119 bytes for 420.
 // Leaf: ?UpdatePrimitives@CEnginePrimitiveAttachmentManager@@QAEXABV?$CArray@PAVCEngineCamera@@@@M@Z
 // Retail:00b39fb0,284 bytes,__fastcall.
 // Flags: none
+#define FABLE_RETAIL_VT_CENGINEINTERNALPRIMITIVEANIMATEDMESH   // slot 28 ResetOcclusionInfo in place: CalcInterpolatedObjectTransform is slot 33 (call [eax+84h], 0x00B39622)
+#define FABLE_RETAIL_CENGINECAMERA_CLIPSPHERE
+#define FABLE_RETAIL_C3DMESHINFO_SAFEBOUNDINGRADIUS
 #define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER
 #define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_LIST
 #define FABLE_RETAIL_CENGINEPRIMITIVEATTACHMENTMANAGER_UPDATE
@@ -29,9 +33,6 @@
 #include "engine/CEngineCamera.h"
 #include "engine/CEngineInternalPrimitiveAnimatedMesh.h"
 #include "engine/C3DMeshInfo.h"
-#ifdef _MSC_VER
-#pragma auto_inline(off)
-#endif
 bool CEngineInternalAttachedPrimitive::GetParentWorldSpaceBoundingSphereAnimatedMesh(C3DBoundingSphere& dest,float interp)
 {
  CEnginePersistentPrimitiveBase* prim_base=GetParentPrimitive();
@@ -41,12 +42,9 @@ bool CEngineInternalAttachedPrimitive::GetParentWorldSpaceBoundingSphereAnimated
  parent_prim.CalcInterpolatedObjectTransform(transform,interp,true);
  dest.Center=parent_prim.MeshInfo->GetBoundingSphere().GetCenter();
  transform.TransformPoint(dest.Center);
- dest.Radius=parent_prim.GetBoundingSphereRadiusWorldSpace();
+ dest.Radius=parent_prim.MeshInfo->GetSafeBoundingRadius()*parent_prim.Scale;
  return true;
 }
-#ifdef _MSC_VER
-#pragma auto_inline(on)
-#endif
 bool CEngineInternalAttachedPrimitiveInfo::GetOuterBoundingSphere(C3DBoundingSphere& dest,float interp){
   CEngineInternalAttachedPrimitive& attach_prim=GetPrimitive();
   CEngineInternalPrimitiveBase& output_prim=attach_prim.GetOutputPrimitive();
@@ -64,21 +62,6 @@ bool CEngineInternalAttachedPrimitive::GetParentWorldSpaceBoundingSphere(C3DBoun
  switch(ParentType){case PARENT_TYPE_ANIMATED_MESH:return GetParentWorldSpaceBoundingSphereAnimatedMesh(dest,interp);}
  return false;
 }
-#ifdef _MSC_VER
-#pragma auto_inline(off)
-#endif
-// Original same-TU no-capture body (FableWin02c9df20, module968).
-bool CEngineCamera::ClipSphere(const C3DVector& center,float radius)const
-{
- C3DVector vec=center-CameraDesc.WorldPosition;
- float zdist=vec.Dot(LookVector);
- if(zdist+radius<CameraDesc.NearZPlane||zdist-radius>CameraDesc.FarZPlane)return false;
- if(vec.Dot(FrustrumPlanes[2].GetNormal())>radius)return false;
- if(vec.Dot(FrustrumPlanes[3].GetNormal())>radius)return false;
- if(vec.Dot(FrustrumPlanes[0].GetNormal())>radius)return false;
- if(vec.Dot(FrustrumPlanes[1].GetNormal())>radius)return false;
- return true;
-}
 bool CEnginePrimitiveAttachmentManager::IsVisible(const C3DBoundingSphere& bsphere,float max_dist,const CArray<CEngineCamera*>& cameras)const
 {
  CArray<CEngineCamera*>::const_iterator camera_itr;
@@ -88,9 +71,6 @@ bool CEnginePrimitiveAttachmentManager::IsVisible(const C3DBoundingSphere& bsphe
  }
  return false;
 }
-#ifdef _MSC_VER
-#pragma auto_inline(on)
-#endif
 void CEnginePrimitiveAttachmentManager::UpdatePrimitives(const CArray<CEngineCamera*>& cameras,float interp)
 {
  TAttachedPrimitiveList::iterator itr;

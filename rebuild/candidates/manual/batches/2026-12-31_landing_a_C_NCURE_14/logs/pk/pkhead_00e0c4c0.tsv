@@ -1,0 +1,3 @@
+# leaf ?LampChecker@CQ_UndeadRisingScript@NScript@@QAEXXZ  source_a=yes  
+NEQ	NEQ	004ab130	a,b,c	pickany	21	28	y	y	?IsAlive@CScriptThing@@UBE_NXZ
+EQ	EQ	00cd1fb1	b,c	pickany	15	15	n	n	??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z

@@ -1,0 +1,5 @@
+# leaf ??_GCFloatDiffuser@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c75410	b	pickany	36	36	n	n	??0CFloatDiffuser@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?NewFloatDiffuser@@YAPAVCFloatDiffuser@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L348
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?NewFloatDiffuser@@YAPAVCFloatDiffuser@@XZ

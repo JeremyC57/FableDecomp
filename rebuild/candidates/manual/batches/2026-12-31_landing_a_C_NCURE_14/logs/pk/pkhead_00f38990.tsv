@@ -1,0 +1,14 @@
+# leaf ??0CSurfaceCompositor@@QAE@AAVCSurface@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DBoxF@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CSurface@@QAE@XZ
+NEQ	NEQ	0041c9c0	c	pickany	30	36	n	y	??_GCSurface@@UAEPAXI@Z
+EQ	EQ	009f9cd0	c	pickany	43	43	n	n	??0CRenderTarget@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CRenderStateCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCRenderTarget@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	y	??1?$CCountedPointer@VCRenderTarget@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCRenderTarget@@@@QAEXXZ
+EQ	EQ	00f38920	a2,b,c	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VCRenderTarget@@@@SIXPAX@Z
+NEQ	NEQ	009fbd00	c	pickany	48	60	n	y	??_GCRenderTarget@@UAEPAXI@Z
+EQ	EQ	00f39ca0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCRenderTarget@@@@QAEXPAVCRenderTarget@@@Z
+NEQ	NEQ	00f39d10	t	pickany	48	30	n	y	??_GCSurfaceCompositor@@UAEPAXI@Z

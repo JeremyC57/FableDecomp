@@ -1,0 +1,172 @@
+addr       parity           behav  name
+00aea6f0   RELOCATION_MATCH PASS   Insert
+00af6920   RELOCATION_MATCH PASS   __uninitialized_copy
+00af90c0   RELOCATION_MATCH PASS   GetComponentCost
+00b21a50   RELOCATION_MATCH PASS   DatabaseSerialise
+00b935c0   RELOCATION_MATCH PASS   CEngineSceneGridCell
+00b94060   RELOCATION_MATCH PASS   RenderSceneShadowBuffer
+00bace50   RELOCATION_MATCH PASS   CEngineSubPrimitive2DSprite
+00bc9c30   RELOCATION_MATCH PASS   CEngineSubPrimitiveSpriteTrail
+00cb66e0   RELOCATION_MATCH PASS   pair<CCharString, CScriptInfo>, CKeyPairCompareLess<CCharString, CScriptInfo>>
+00cd4b20   RELOCATION_MATCH PASS   Alloc
+00cdbf10   RELOCATION_MATCH PASS   push_back
+00de3f90   RELOCATION_MATCH PASS   MakeNPCComment
+00e87030   WARN SHARED_HEADER_AVAILABLE CIsVariableFalse (engine/CIsVariableFalse.h)
+00e87030   RELOCATION_MATCH PASS   Main
+00f25b00   RELOCATION_MATCH PASS   _Construct<CArenaRoundDef, CArenaRoundDef>
+00f26f00   RELOCATION_MATCH PASS   _Construct<CHeroSoulsWaveDef, CHeroSoulsWaveDef>
+00f28bd0   RELOCATION_MATCH PASS   _M_insert_overflow
+00f34fb0   RELOCATION_MATCH PASS   _M_insert_overflow
+00f36f40   RELOCATION_MATCH PASS   FreeResourceEntry
+00f388d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0122adb0   RELOCATION_MATCH PASS   _$E2
+012171e8   RELOCATION_MATCH PASS   Unwind@012171e8
+
+WINS: 21
+  00aea6f0 RELOCATION_MATCH CVectorMap::?Insert@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QAEXABJABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z
+  00af6920 RELOCATION_MATCH std::??$__uninitialized_copy@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@PAU12@@std@@YIPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@PAU10@00ABU__false_type@0@@Z
+  00af90c0 RELOCATION_MATCH NParticleEngine::CPSCRenderSprite::?GetComponentCost@CPSCRenderSprite@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+  00b21a50 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplinePosParamData::?DatabaseSerialise@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@3@@Z
+  00b935c0 RELOCATION_MATCH CEngineSceneGridCell::??0CEngineSceneGridCell@@AAE@PAV0@@Z
+  00b94060 RELOCATION_MATCH CEngineScene::?RenderSceneShadowBuffer@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCShadowClipVolume@@@Z
+  00bace50 RELOCATION_MATCH CEngineSubPrimitive2DSprite::??0CEngineSubPrimitive2DSprite@@QAE@PAVCEngineInternalPrimitive2DSprite@@@Z
+  00bc9c30 RELOCATION_MATCH CEngineSubPrimitiveSpriteTrail::??0CEngineSubPrimitiveSpriteTrail@@QAE@PAVCEngineInternalPrimitiveSpriteTrail@@@Z
+  00cb66e0 RELOCATION_MATCH std::??$__median@U?$pair@VCCharString@@VCScriptInfo@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@std@@YIABU?$pair@VCCharString@@VCScriptInfo@@@0@ABU10@00V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@Z
+  00cd4b20 RELOCATION_MATCH NScript::Cjoss_test_scriptsData::?Alloc@Cjoss_test_scriptsData@NScript@@SIPAVCScriptDataBase@@XZ
+  00cdbf10 RELOCATION_MATCH std::vector::?push_back@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@QAEXABVCElement@CDataMarkerOutput@@@Z
+  00de3f90 RELOCATION_MATCH NScript::CQ_RansomVictimScript::?MakeNPCComment@CQ_RansomVictimScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@W4ENPCComment@@@Z
+  00e87030 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::CTyler::?Main@CTyler@CV_FisticuffsClubScript@NScript@@EAEXXZ
+  00f25b00 RELOCATION_MATCH std::??$_Construct@VCArenaRoundDef@@V1@@std@@YIXPAVCArenaRoundDef@@ABV1@@Z
+  00f26f00 RELOCATION_MATCH std::??$_Construct@VCHeroSoulsWaveDef@@V1@@std@@YIXPAVCHeroSoulsWaveDef@@ABV1@@Z
+  00f28bd0 RELOCATION_MATCH std::vector<CHeroSoulsWaveDef>::?_M_insert_overflow@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEXPAVCHeroSoulsWaveDef@@ABV3@ABU__false_type@2@I_N@Z
+  00f34fb0 RELOCATION_MATCH std::vector<CArenaRoundDef>::?_M_insert_overflow@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@IAEXPAVCArenaRoundDef@@ABV3@ABU__false_type@2@I_N@Z
+  00f36f40 RELOCATION_MATCH CGPUScratchBufferTextureManager::?FreeResourceEntry@CGPUScratchBufferTextureManager@@AAEXJ@Z
+  00f388d0 RELOCATION_MATCH CGPUScratchBufferTextureManager::??_GCGPUScratchBufferTextureManager@@UAEPAXI@Z
+  0122adb0 RELOCATION_MATCH _global::_$E2
+  012171e8 RELOCATION_MATCH _global::Unwind@012171e8
+addr       parity           behav  name
+00af28c0   RELOCATION_MATCH PASS   AllocatePSC
+00af6980   RELOCATION_MATCH PASS   CComponentInstance> >
+00afe980   RELOCATION_MATCH PASS   resize
+00b2f240   WARN STANDIN_LEAF ?insert_unique@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@U?$_Nonconst_traits@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@2@U32@ABU?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@@Z (catalog std::_Rb_tree<std::pair<long, long>, std::pair<std::pair<long, long> const, CEngineTextureMorph>, std::_Select1st<std::pair<std::pair<long, long> const, CEngineTextureMorph>>, std::less<std::pair<long, long>>, std::allocator<std::pair<std::pair<long, long> const, CEngineTextureMorph>>>::insert_unique; names another function)
+00b2f240   RELOCATION_MATCH PASS   insert_unique
+00b93660   RELOCATION_MATCH PASS   ~CEngineSceneGridCell
+00b942a0   RELOCATION_MATCH PASS   RenderSceneAndCheckVisibility
+00bbc130   RELOCATION_MATCH PASS   RenderSubPrimGroups
+00bd8dc0   RELOCATION_MATCH PASS   insert_unique
+00cb8170   RELOCATION_MATCH PASS   RunEntityThreads
+00cd4b80   RELOCATION_MATCH PASS   Alloc
+00d643a0   RELOCATION_MATCH PASS   Main
+00e0c4c0   RELOCATION_MATCH PASS   LampChecker
+00f09cd0   RELOCATION_MATCH PASS   WatchForRegionClear
+00f261a0   RELOCATION_MATCH PASS   _M_allocate_and_copy<CArenaRoundDef const *>
+00f27440   RELOCATION_MATCH PASS   _M_allocate_and_copy<CHeroSoulsRoundDef const *>
+00f34160   RELOCATION_MATCH PASS   _M_insert_overflow
+00f35780   RELOCATION_MATCH PASS   CHeroSoulsRoundDef
+00f37520   RELOCATION_MATCH PASS   CGPUScratchBufferTextureManager
+00f3fb60   RELOCATION_MATCH PASS   resize
+00bb1760   WARN STANDIN_LEAF ??_GCEngineSubPrimitive2DSprite@@UAEPAXI@Z (catalog CEngineSubPrimitive2DSprite::`scalar_deleting_destructor'; names another function)
+00bb1760   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+012171f3   RELOCATION_MATCH PASS   Unwind@012171f3
+
+WINS: 21
+  00af28c0 RELOCATION_MATCH NParticleEngine::CPSCManager::?AllocatePSC@CPSCManager@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@@@Z
+  00af6980 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@IU12@@std@@YIPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  00afe980 RELOCATION_MATCH std::vector<CArray<long>>::?resize@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXI@Z
+  00b2f240 RELOCATION_MATCH std::_Rb_tree::?insert_unique@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@U?$_Nonconst_traits@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@2@U32@ABU?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@@Z
+  00b93660 RELOCATION_MATCH CEngineSceneGridCell::??1CEngineSceneGridCell@@QAE@XZ
+  00b942a0 RELOCATION_MATCH CEngineScene::?RenderSceneAndCheckVisibility@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@W4EEngineOcclusionLayer@@_N@Z
+  00bbc130 RELOCATION_MATCH CEnginePrimitiveManagerParticleGroup::?RenderSubPrimGroups@CEnginePrimitiveManagerParticleGroup@@IAEXAAVCEngineInternalPrimitiveBase@@W4ERenderPassType@@ABVCMatrix3x4@@@Z
+  00bd8dc0 RELOCATION_MATCH std::_Rb_tree::?insert_unique@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@2@U32@ABU?$pair@$$CBKV?$CArray@VC3DVector@@@@@2@@Z
+  00cb8170 RELOCATION_MATCH CScriptBase::?RunEntityThreads@CScriptBase@@IAEXXZ
+  00cd4b80 RELOCATION_MATCH NScript::CDanyalTestScriptsData::?Alloc@CDanyalTestScriptsData@NScript@@SIPAVCScriptDataBase@@XZ
+  00d643a0 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::CScorpionHome::?Main@CScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@EAEXXZ
+  00e0c4c0 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::?LampChecker@CQ_UndeadRisingScript@NScript@@QAEXXZ
+  00f09cd0 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?WatchForRegionClear@CQ_AmbushTradersScript@NScript@@QAEXXZ
+  00f261a0 RELOCATION_MATCH std::vector<CArenaRoundDef>::??$_M_allocate_and_copy@PBVCArenaRoundDef@@@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@IAEPAVCArenaRoundDef@@IPBV2@0@Z
+  00f27440 RELOCATION_MATCH std::vector<CHeroSoulsRoundDef>::??$_M_allocate_and_copy@PBVCHeroSoulsRoundDef@@@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEPAVCHeroSoulsRoundDef@@IPBV2@0@Z
+  00f34160 RELOCATION_MATCH std::vector<CFireHeartPatternDef>::?_M_insert_overflow@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@IAEXPAVCFireHeartPatternDef@@ABV3@ABU__false_type@2@I_N@Z
+  00f35780 RELOCATION_MATCH CHeroSoulsRoundDef::??0CHeroSoulsRoundDef@@QAE@ABV0@@Z
+  00f37520 RELOCATION_MATCH CGPUScratchBufferTextureManager::??0CGPUScratchBufferTextureManager@@QAE@XZ
+  00f3fb60 RELOCATION_MATCH std::vector<CArray<unsigned short> >::?resize@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXI@Z
+  00bb1760 RELOCATION_MATCH CEngineSubPrimitive2DSprite::??_GCEngineSubPrimitive2DSprite@@UAEPAXI@Z
+  012171f3 RELOCATION_MATCH _global::Unwind@012171f3
+addr       parity           behav  name
+00af6550   RELOCATION_MATCH PASS   CComponentInstance
+00af6b90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b00db0   RELOCATION_MATCH PASS   GetComponentCost
+00b6c050   RELOCATION_MATCH PASS   erase
+00b93f40   RELOCATION_MATCH PASS   RenderScene
+00b943f0   RELOCATION_MATCH PASS   RenderEntireScene
+00bbdad0   RELOCATION_MATCH PASS   _M_fill_insert
+00caf230   WARN SHARED_HEADER_AVAILABLE CBaseList (engine/CBaseList.h)
+00caf230   RELOCATION_MATCH PASS   CDeferredCommand
+00cd4ac0   RELOCATION_MATCH PASS   Alloc
+00cdbdc0   WARN RELOC_NAME: ?_M_clear@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@IAEXXZ -> 00cdbcc0 labelled 'CRetailVector_SPairCMember_0099eae012::~CRetailVector_SPairCMember_0099eae012'
+00cdbdc0   RELOCATION_MATCH PASS   _M_insert_overflow
+00d67270   RELOCATION_MATCH PASS   Main
+00e32310   RELOCATION_MATCH PASS   ~CV_AmbushScamScript
+00f0ef60   RELOCATION_MATCH PASS   WatchForSpySpeechMarkers
+00f26db0   RELOCATION_MATCH PASS   _Construct<CHeroSoulsRoundDef, CHeroSoulsRoundDef>
+00f28ba0   RELOCATION_MATCH PASS   CHeroSoulsWaveDef
+00f34f80   RELOCATION_MATCH PASS   CArenaRoundDef
+00f357b0   RELOCATION_MATCH PASS   _M_insert_overflow
+00f386d0   RELOCATION_MATCH PASS   ~vector
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionFindPersonalSpace (engine/CAIStateGroup_MinionFindPersonalSpace.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardReactToPlayerWithWeapon (engine/CAIStateGroup_MinionGuardReactToPlayerWithWeapon.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardReactToBodyFoundMessage (engine/CAIStateGroup_MinionGuardReactToBodyFoundMessage.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BanditSitRoundCampfire (engine/CAIStateGroup_BanditSitRoundCampfire.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionFaceHero (engine/CAIStateGroup_MinionFaceHero.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionPutOutFires (engine/CAIStateGroup_MinionPutOutFires.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToCorpse (engine/CAIStateGroup_MinionReactToCorpse.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitAtWork (engine/CAIStateGroup_MinionSitAtWork.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitAtHome (engine/CAIStateGroup_MinionSitAtHome.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitAtSchool (engine/CAIStateGroup_MinionSitAtSchool.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionMotherProtectFamily (engine/CAIStateGroup_MinionMotherProtectFamily.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ChickenPanic (engine/CAIStateGroup_ChickenPanic.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BirdStartled (engine/CAIStateGroup_BirdStartled.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_NonVillageGuardPatrol (engine/CAIStateGroup_NonVillageGuardPatrol.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_VillageTaskSecuritySweep (engine/CAIStateGroup_VillageTaskSecuritySweep.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TellStory (engine/CAIStateGroup_TellStory.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_WorkInWarehouse (engine/CAIStateGroup_WorkInWarehouse.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_SitForMeal (engine/CAIStateGroup_SitForMeal.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_StayNearFoodHall (engine/CAIStateGroup_StayNearFoodHall.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionHawkingFromStall (engine/CAIStateGroup_MinionHawkingFromStall.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_GameMaster (engine/CAIStateGroup_GameMaster.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_NymphAttack (engine/CAIStateGroup_NymphAttack.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_JackOfBladesStage3 (engine/CAIStateGroup_JackOfBladesStage3.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_VersusRockTroll (engine/CAIStateGroup_VersusRockTroll.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_CreatureSeekEnemyUnderground (engine/CAIStateGroup_CreatureSeekEnemyUnderground.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionBehaviourSad (engine/CAIStateGroup_MinionBehaviourSad.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionBehaviourPodiumEmoteNeutral (engine/CAIStateGroup_MinionBehaviourPodiumEmoteNeutral.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ScreamerPursueTarget (engine/CAIStateGroup_ScreamerPursueTarget.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_OpenAndCloseShop (engine/CAIStateGroup_OpenAndCloseShop.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ShopkeeperWatchPlayer (engine/CAIStateGroup_ShopkeeperWatchPlayer.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardFollowPlayer (engine/CAIStateGroup_MinionGuardFollowPlayer.h)
+0121f86f   WARN RELOC_NAME: _$E2 -> 0122a20a labelled '`dynamic atexit destructor for 'CAIBrain::StateGroupInfo'''
+0121f86f   RELOCATION_MATCH PASS   `dynamic initializer for 'StateGroupInfo'' (object symbol _$E1 of its TU)
+012171e0   RELOCATION_MATCH PASS   Unwind@012171e0
+0122a20a   RELOCATION_MATCH PASS   StateGroupInfo''
+
+WINS: 21
+  00af6550 RELOCATION_MATCH NParticleEngine::CComponentInstance::??0CComponentInstance@NParticleEngine@@QAE@XZ
+  00af6b90 RELOCATION_MATCH NParticleEngine::CComponentInstance::??_GCComponentInstance@NParticleEngine@@UAEPAXI@Z
+  00b00db0 RELOCATION_MATCH NParticleEngine::CPSCRenderMesh::?GetComponentCost@CPSCRenderMesh@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+  00b6c050 RELOCATION_MATCH std::vector::?erase@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEPAVCVertexShader@@PAV3@0@Z
+  00b93f40 RELOCATION_MATCH CEngineScene::?RenderScene@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@@Z
+  00b943f0 RELOCATION_MATCH CEngineScene::?RenderEntireScene@CEngineScene@@QAEXW4EEngineRenderLayer@@@Z
+  00bbdad0 RELOCATION_MATCH std::list<CEnginePrimitiveHandle>::?_M_fill_insert@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@IABVCEnginePrimitiveHandle@@@Z
+  00caf230 RELOCATION_MATCH CDeferredCommand::??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z
+  00cd4ac0 RELOCATION_MATCH NScript::CEmptyData::?Alloc@CEmptyData@NScript@@SIPAVCScriptDataBase@@XZ
+  00cdbdc0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@IAEXPAVCElement@CDataMarkerOutput@@ABV34@ABU__false_type@2@I_N@Z
+  00d67270 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsMeleeScript::CScorpionHome::?Main@CScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@EAEXXZ
+  00e32310 RELOCATION_MATCH NScript::CV_AmbushScamScript::??1CV_AmbushScamScript@NScript@@UAE@XZ
+  00f0ef60 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?WatchForSpySpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
+  00f26db0 RELOCATION_MATCH std::??$_Construct@VCHeroSoulsRoundDef@@V1@@std@@YIXPAVCHeroSoulsRoundDef@@ABV1@@Z
+  00f28ba0 RELOCATION_MATCH CHeroSoulsWaveDef::??0CHeroSoulsWaveDef@@QAE@ABV0@@Z
+  00f34f80 RELOCATION_MATCH CArenaRoundDef::??0CArenaRoundDef@@QAE@ABV0@@Z
+  00f357b0 RELOCATION_MATCH std::vector<CHeroSoulsRoundDef>::?_M_insert_overflow@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEXPAVCHeroSoulsRoundDef@@ABV3@ABU__false_type@2@I_N@Z
+  00f386d0 RELOCATION_MATCH std::vector::??1?$vector@UCResourcePage@CGPUScratchBufferTextureManager@@V?$allocator@UCResourcePage@CGPUScratchBufferTextureManager@@@std@@@std@@QAE@XZ
+  0121f86f RELOCATION_MATCH CAIBrain::_$E1
+  012171e0 RELOCATION_MATCH _global::Unwind@012171e0
+  0122a20a RELOCATION_MATCH CAIBrain::_$E2

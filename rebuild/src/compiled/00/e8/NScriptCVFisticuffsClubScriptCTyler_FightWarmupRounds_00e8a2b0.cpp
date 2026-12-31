@@ -1,6 +1,7 @@
 // NScript::CV_FisticuffsClubScript::CTyler::FightWarmupRounds() -- stage the club opponents and count scored hits.
 // Leaf: ?FightWarmupRounds@CTyler@CV_FisticuffsClubScript@NScript@@AAEXXZ
 // Flags: /Gr
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY   // 0x00CD344A
 #define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE

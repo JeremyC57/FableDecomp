@@ -1,0 +1,7 @@
+# leaf ?RenderSubPrimGroups@CEnginePrimitiveManagerParticleGroup@@IAEXAAVCEngineInternalPrimitiveBase@@W4ERenderPassType@@ABVCMatrix3x4@@@Z  source_a=yes  
+EQ	EQ	00b98a50	a,b,c	pickany	34	34	y	y	??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSubPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetPrimitiveManager@CEnginePrimitiveTypeInfo@@QBEPAVCEnginePrimitiveManager@@J@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CShaderRenderManager@@SIAAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekVertexShaderConstantLayout@CShaderRenderManager@@QAEJXZ
+NEQ	NEQ	00b9c110	c	pickany	30	28	n	y	??_GCEngineSubPrimitiveBase@@UAEPAXI@Z

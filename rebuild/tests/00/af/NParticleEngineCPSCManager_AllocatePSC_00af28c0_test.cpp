@@ -1,43 +1,24 @@
-// behaviour test for 0x00AF28C0 NParticleEngine::CPSCManager::AllocatePSC(const CCharString&): look the name up in the
-// sorted registered-PSC map and call its allocator; 0 for an unknown name
+// Links the row's object: CPSCManager::AllocatePSC(name). The registered class whose name is not above the asked one at its place (LowerBound, in the row's object too) makes the component: its function is called and the result comes back; no
+// class of that name gives 0. Names are string objects or empty; two objects of equal text are equal.
 #include <cstdio>
 #include <cstring>
-struct CPSCBase { int Kind; };
-static CPSCBase gWind = { 1 }, gSpin = { 2 }, gAlpha = { 3 };
-static CPSCBase* AllocWind() { return &gWind; }
-static CPSCBase* AllocSpin() { return &gSpin; }
-static CPSCBase* AllocAlpha() { return &gAlpha; }
-struct SInfo { CPSCBase* (*AllocFunc)(); int ComponentType; };
-struct SEntry { const char* first; SInfo second; };
-static bool Less(const char* a, const char* b) { return std::strcmp(a, b) < 0; }
-struct SManager {
-    SEntry* First; SEntry* Last;
-    SEntry* LowerBound(const char* key)
-    {
-        SEntry* f = First; long n = (long)(Last - First);
-        while (n > 0) { long h = n / 2; SEntry* m = f + h; if (Less(m->first, key)) { f = m + 1; n -= h + 1; } else n = h; }
-        return f;
-    }
-    SEntry* Find(const char* key) { SEntry* it = LowerBound(key); if (it == Last || Less(key, it->first)) return Last; return it; }
-    CPSCBase* AllocatePSC(const char* name)
-    {
-        SEntry* it = Find(name);
-        if (it != Last)
-            return it->second.AllocFunc();
-        return 0;
-    }
-};
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Text { const char* Chars; };
+struct Pair { const Text* Name; void* (__cdecl* Make)(); long Type; const Text* Gui; };   // the name, then the 12 bytes of the registered class
+struct Map { Pair *first, *last, *end; };
+static Pair g_pairs[5]; static Map g_map = { g_pairs, g_pairs + 4, g_pairs + 5 };     // the fifth place is reserved, not in use
+static int g_calls = 0; static char g_made[4];
+static void* __cdecl Make0() { ++g_calls; return &g_made[0]; } static void* __cdecl Make1() { ++g_calls; return &g_made[1]; } static void* __cdecl Make2() { ++g_calls; return &g_made[2]; } static void* __cdecl Make3() { ++g_calls; return 0; }
+extern "C" void* __fastcall Row(Map* self, int, const Text** name);
+#pragma comment(linker, "/alternatename:@Row@12=?AllocatePSC@CPSCManager@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@@@Z")
 int main()
 {
-    SEntry e[3];
-    e[0].first = "Alpha"; e[0].second.AllocFunc = &AllocAlpha;
-    e[1].first = "Spin"; e[1].second.AllocFunc = &AllocSpin;
-    e[2].first = "Wind"; e[2].second.AllocFunc = &AllocWind;
-    SManager m; m.First = e; m.Last = e + 3;
-    if (m.AllocatePSC("Spin") != &gSpin || m.AllocatePSC("Wind") != &gWind || m.AllocatePSC("Alpha") != &gAlpha) { std::printf("00af28c0_TEST FAIL\n"); return 1; }
-    if (m.AllocatePSC("Size") != 0 || m.AllocatePSC("Zoom") != 0 || m.AllocatePSC("A") != 0) { std::printf("00af28c0_TEST FAIL\n"); return 1; }
-    m.Last = e;                                             // empty map
-    if (m.AllocatePSC("Spin") != 0) { std::printf("00af28c0_TEST FAIL\n"); return 1; }
+    static const Text names[8] = { { "b" }, { "bb" }, { "d" }, { "a" }, { "b" }, { "c" }, { "d" }, { "e" } }; static const int found[9] = { 1, 2, 3, -1, 1, -1, 3, -1, 0 }; int i; Text empty;
+    g_pairs[0].Name = 0; g_pairs[0].Make = Make0; g_pairs[1].Name = &names[0]; g_pairs[1].Make = Make1; g_pairs[2].Name = &names[1]; g_pairs[2].Make = Make2; g_pairs[3].Name = &names[2]; g_pairs[3].Make = Make3; g_pairs[4].Name = &names[7]; g_pairs[4].Make = Make0;
+    for (i = 0; i < 9; ++i) { const Text* name = i < 8 ? &names[i] : 0; g_calls = 0; void* r = Row(&g_map, 0, &name); CHECK(g_calls == (found[i] >= 0)); CHECK(r == (found[i] < 0 || found[i] == 3 ? 0 : (void*)&g_made[found[i]])); } (void)empty;
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00af28c0_TEST PASS\n");
     return 0;
 }

@@ -1,0 +1,16 @@
+??$__copy_ptrs@PBU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@PAU12@@std@@YAPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+??0?$CArray@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@@QAE@ABV0@@Z
+??0?$_STLP_alloc_proxy@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@U12@V?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@1@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@1@@Z
+??0?$_Vector_base@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@2@@std@@QAE@IABV?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@1@@Z
+??0?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@QAE@ABV01@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??1?$CArray@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@U12@V?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@QAE@XZ
+?EraseFromKey@?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAEXAB_K@Z
+?allocate@?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@QAEPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@2@IPBX@Z
+?deallocate@?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@std@@QAEXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@2@I@Z
+?get_allocator@?$vector@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@2@@std@@QBE?AV?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@2@XZ
+?size@?$vector@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$allocator@U?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@@2@@std@@QBEIXZ

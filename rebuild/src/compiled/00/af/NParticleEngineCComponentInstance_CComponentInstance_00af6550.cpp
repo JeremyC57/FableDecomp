@@ -1,4 +1,5 @@
 // NParticleEngine::CComponentInstance::CComponentInstance() -- CBase(), this class's vtable, an empty CCountedPointer and an `active` flag
+// Leaf: ??0CComponentInstance@NParticleEngine@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF6550, oracle length 30 bytes.
 // Callees: CBaseClass::CBaseClass @ 0x0099A2D0 (landed). Vtable 0x0129F478 = NParticleEngine::CComponentInstance
 // (rebuild/manifest/rtti-vtables.tsv); the manifest label "C3DMeshObject::C3DMeshObject" is a propagated
@@ -9,26 +10,20 @@
 // Shape: the vtable store sits BEFORE the two zero stores at +4/+8. Two plain pointer members
 // initialised in the mem-init list schedule after the vtable store (tried: DIFFER), so the pair is a
 // sub-object with its own inline zeroing constructor -- the engine's CCountedPointer {object, count
-// block}. Member names are descriptive (no PDB layout for this class in struct_layouts_egor.tsv).
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-struct CCountedPointer {
-    void* m_pObject;                       // +0
-    void* m_pCount;                        // +4
-    CCountedPointer() : m_pObject(0), m_pCount(0) { }
-};
+// block}. Members from Ego_r.pdb, as in the row of ??_G 0x00AF6B90.
+#define FABLE_RETAIL_CCOMPONENTINSTANCE_CTOR_DECL
+#include "engine/CComponentInstance.h"                 // Ego_r.pdb, 20 bytes
 
 namespace NParticleEngine {
 
-class CComponentInstance : public CBaseClass { public:
-    CCountedPointer m_pDefinition;         // +0x4 .. +0x8
-    bool            m_active;              // +0xC
-    CComponentInstance();
-};
-
 CComponentInstance::CComponentInstance()
-    : CBaseClass(), m_pDefinition(), m_active(true)
+    : CBaseClass(), Component(), Enabled(true)
 {
 }
 
+}
+// Fidelity: scaffolding, not retail; VC7.1 expands the implicit destructor in ??_G (0x00AF6B90) only when the unit also uses it directly.
+namespace {
+template <class T> void DestroyDirectly(T* object) { object->T::~T(); }
+template void DestroyDirectly<NParticleEngine::CComponentInstance>(NParticleEngine::CComponentInstance*);
 }

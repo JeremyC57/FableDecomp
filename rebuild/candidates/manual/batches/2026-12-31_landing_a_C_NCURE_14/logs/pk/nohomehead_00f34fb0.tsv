@@ -1,0 +1,10 @@
+??$_Destroy@VCArenaRoundDef@@@std@@YAXPAVCArenaRoundDef@@@Z
+??$__destroy_aux@PAVCArenaRoundDef@@@std@@YIXPAVCArenaRoundDef@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCArenaRoundDef@@PAV1@@std@@YIPAVCArenaRoundDef@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCArenaRoundDef@@IV1@@std@@YIPAVCArenaRoundDef@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+??1CDefClassBase@@UAE@XZ
+??1CDefPointeeBase@@UAE@XZ
+?allocate@?$allocator@VCArenaRoundDef@@@std@@QAEPAVCArenaRoundDef@@IPBX@Z
+?deallocate@?$allocator@VCArenaRoundDef@@@std@@QAEXPAVCArenaRoundDef@@I@Z

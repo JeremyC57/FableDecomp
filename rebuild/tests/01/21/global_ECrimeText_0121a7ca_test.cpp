@@ -1,27 +1,27 @@
-// Test for $E_CrimeText (0x0121A7CA): the anonymous-namespace CCharString CrimeText[10] is built in index order --
-// "" for crime 0, then the nine TEXT_GUI_CRIME_* text keys -- and one atexit destructor tears the array down in reverse.
+// Links the row's object: the start and the end of the ten texts CrimeText[] of this file (this row is the start). Before main the initializer makes the ten strings in order ("" for no crime, then the nine text keys, length -1: up to the end); at the
+// program's end the registered function destroys them in turned order. The members of CCharString are bound here; the result is told by a function that is registered before the initializer runs and thus called after it.
 #include <cstdio>
 #include <cstring>
-static int g_order[10]; static int g_built = 0; static int g_destroyed[10]; static int g_dead = 0;
-class CCharString { public:
-    char text[40]; int index;
-    void Init(const char* s, int i) { std::strcpy(text, s); index = i; g_order[g_built++] = i; }
-    void Destroy() { g_destroyed[g_dead++] = index; }
-};
-static CCharString CrimeText[10];
-static const char* const kKeys[10] = {
-    "", "TEXT_GUI_CRIME_WEAPON_OUT", "TEXT_GUI_CRIME_TRESPASS", "TEXT_GUI_CRIME_VANDALISM", "TEXT_GUI_CRIME_LOCKPICKING",
-    "TEXT_GUI_CRIME_PICK_POCKETS", "TEXT_GUI_CRIME_THEFT", "TEXT_GUI_CRIME_ASSAULT", "TEXT_GUI_CRIME_GBH", "TEXT_GUI_CRIME_MURDER" };
-static void DynamicInitializer() { for (int i = 0; i < 10; ++i) CrimeText[i].Init(kKeys[i], i); }
-static void DynamicAtexitDestructor() { for (int i = 10; i-- != 0; ) CrimeText[i].Destroy(); }
-int main()
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static int g_made = 0, g_gone = 0; static void* g_first = 0; static bool g_in_main = false;
+// each key stands behind one "*": so this file has no string of the row, and the reference below brings the row's object in
+static const char* const g_keys[10] = { "*", "*TEXT_GUI_CRIME_WEAPON_OUT", "*TEXT_GUI_CRIME_TRESPASS", "*TEXT_GUI_CRIME_VANDALISM", "*TEXT_GUI_CRIME_LOCKPICKING", "*TEXT_GUI_CRIME_PICK_POCKETS", "*TEXT_GUI_CRIME_THEFT",
+    "*TEXT_GUI_CRIME_ASSAULT", "*TEXT_GUI_CRIME_GBH", "*TEXT_GUI_CRIME_MURDER" };
+extern "C" void* __fastcall StringMake(void** self, int, const char* text, long length)
 {
-    DynamicInitializer();
-    if (g_built != 10 || CrimeText[0].text[0] != 0) { std::printf("0121a7ca_TEST FAIL\n"); return 1; }
-    for (int i = 0; i < 10; ++i) if (g_order[i] != i || std::strcmp(CrimeText[i].text, kKeys[i]) != 0) { std::printf("0121a7ca_TEST FAIL\n"); return 1; }
-    if (std::strcmp(CrimeText[9].text, "TEXT_GUI_CRIME_MURDER") != 0 || std::strcmp(CrimeText[1].text, "TEXT_GUI_CRIME_WEAPON_OUT") != 0) { std::printf("0121a7ca_TEST FAIL\n"); return 1; }
-    DynamicAtexitDestructor();
-    for (int i = 0; i < 10; ++i) if (g_destroyed[i] != 9 - i) { std::printf("0121a7ca_TEST FAIL\n"); return 1; }
-    std::printf("0121a7ca_TEST PASS\n");
-    return 0;
+    if (g_made == 0) g_first = self; CHECK(!g_in_main && g_made < 10 && self == (void**)g_first + g_made && length == -1 && std::strcmp(text, g_keys[g_made] + 1) == 0); ++g_made; return self;
 }
+extern "C" void __fastcall StringGone(void** self, int) { CHECK(g_in_main && g_gone < 10 && self == (void**)g_first + 9 - g_gone); ++g_gone; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringMake@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringGone@8")
+extern "C" const char MurderKey[];                                                       // the last key of the row's object
+#pragma comment(linker, "/alternatename:_MurderKey=??_C@_0BG@FBPLHFMH@TEXT_GUI_CRIME_MURDER?$AA@")
+extern "C" void __cdecl _exit(int);
+static void __cdecl Report() { CHECK(g_made == 10 && g_gone == 10); std::printf(g_bad ? "FAIL\n" : "0121a7ca_TEST PASS\n"); std::fflush(stdout); _exit(g_bad ? 1 : 0); }
+static void __cdecl Early() { std::atexit(Report); }
+#pragma data_seg(".CRT$XCB")
+static void (__cdecl* g_early)() = Early;                                              // before the .CRT$XCU of the row's object
+#pragma data_seg()
+int main() { CHECK(std::strcmp(MurderKey, g_keys[9] + 1) == 0); CHECK(g_early == Early && g_made == 10 && g_gone == 0); g_in_main = true; return 2; }

@@ -16,12 +16,22 @@
 #define FABLE_RETAIL_CSURFACE
 #define FABLE_RETAIL_C2DBOXF
 #define FABLE_RETAIL_CRENDERSTATECAPTUREBLOCK_INLINE_CTOR
+#define FABLE_RETAIL_CRENDERSTATECAPTUREBLOCK_INLINE_DTOR   // the implicit ~CSurfaceCompositor 0x00B2E6C0 expands it
+#define FABLE_RETAIL_CSURFACE_COPYFROMMEMORY   // 0x0041C9C0 as in Fable.exe
 #include "engine/Direct3D9Types.h"
 #include "engine/C2DBoxF.h"
 #include "engine/C3DVector.h"
 #include "engine/CSurface.h"
 #include "engine/CRenderTarget.h"
 #include "engine/CSurfaceCompositor.h"
+
+namespace {
+// Fidelity: scaffolding, not retail (never called). VC7.1 expands an implicit destructor in the deleting destructor only when the destructor is named outside the class table first. With these two uses
+//   the copies here are those of Fable.exe: CRenderTarget's 0x009FBD00 expands its destructor, CSurfaceCompositor's 0x00F39D10 calls ~CSurfaceCompositor 0x00B2E6C0.
+template <class T> void ReferenceDestructor(T& object) { object.T::~T(); }
+template void ReferenceDestructor<CSurfaceCompositor>(CSurfaceCompositor&);
+template void ReferenceDestructor<CRenderTarget>(CRenderTarget&);
+}
 
 CSurfaceCompositor::CSurfaceCompositor(CSurface& dest_surface)
     : DestSurface(&dest_surface)

@@ -1,58 +1,32 @@
-// behaviour test for 0x00B6C050 vector<CVertexShader >::erase(first, last): the tail is assigned down onto first in order, every vacated slot past the new finish is destroyed once through the virtual destructor, finish moves back by last - first, first is returned; an empty range only self-assigns the tail and erase(begin, end) empties the vector
+// Links the row's object: std::vector<CVertexShader>::erase(first, last). The elements behind last are assigned to the places from first on (the shader of a place loses a user and is deleted by its table entry 0 when that was the last
+// one, the assigned one gets a user), the places left over are ended by their own table entry 0, and first comes back.
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
-#include <new>
-static int gDestroyed = 0;
-static int gAssigned = 0;
-class Elem {                                   // polymorphic like CVertexShader (virtual destructor in slot 0)
-public:
-    explicit Elem(int v) : Id(v) { }
-    virtual ~Elem() { ++gDestroyed; Id = -1; }
-    Elem& operator=(const Elem& other) { Id = other.Id; ++gAssigned; return *this; }
-    int Id;
-};
-struct Vec { Elem* s; Elem* f; Elem* e; };
-static Elem* Copy(Elem* first, Elem* last, Elem* result)
-{
-    for (int n = (int)(last - first); n > 0; --n) { *result = *first; ++first; ++result; }
-    return result;
-}
-static Elem* Erase(Vec& v, Elem* first, Elem* last)
-{
-    Elem* i = Copy(last, v.f, first);
-    for (Elem* p = i; p != v.f; ++p) p->~Elem();
-    v.f = i;
-    return first;
-}
-static Elem* Make(Vec& v, int n)
-{
-    Elem* p = (Elem*)std::malloc(sizeof(Elem) * 8);
-    for (int k = 0; k < n; ++k) new (p + k) Elem(k * 10);
-    v.s = p; v.f = p + n; v.e = p + 8;
-    return p;
-}
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Shader { void* const* Table; unsigned long a[3]; long Refs; };
+struct Element { void* const* Table; Shader* Item; };
+struct Vector { Element *first, *last, *end; };
+static int g_ended = 0, g_deleted = 0; static Shader g_shaders[6]; static Element g_row[7];
+static void __fastcall Release(Shader* item) { if (item && --item->Refs == 0) ++g_deleted; }
+static void* __fastcall DeleteShader(Shader* self, int, unsigned int flags) { CHECK(flags == 1 && self->Refs == 0); ++g_deleted; return self; }
+static void* __fastcall EndElement(Element* self, int, unsigned int flags) { CHECK(flags == 0); ++g_ended; Release(self->Item); self->Item = 0; self->Table = 0; return self; }
+static void* const g_shader_table[1] = { (void*)DeleteShader }; static void* const g_table[1] = { (void*)EndElement };
+extern "C" Element* __fastcall Row(Vector* self, int, Element* first, Element* last);
+#pragma comment(linker, "/alternatename:@Row@16=?erase@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEPAVCVertexShader@@PAV3@0@Z")
 int main()
 {
-    int fails = 0;
-    Vec v;
-    Elem* p = Make(v, 6);
-    Elem* r = Erase(v, p + 1, p + 3);                  // drop ids 10, 20
-    if (r != p + 1) fails |= 1;
-    if (v.f != p + 4 || v.s != p || v.e != p + 8) fails |= 2;
-    if (p[0].Id != 0 || p[1].Id != 30 || p[2].Id != 40 || p[3].Id != 50) fails |= 4;
-    if (gAssigned != 3 || gDestroyed != 2) fails |= 8;
-    if (p[4].Id != -1 || p[5].Id != -1) fails |= 16;   // the two vacated slots were destroyed
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 2, p + 2);                        // empty range: no early-out, the tail self-assigns
-    if (r != p + 2 || v.f != p + 4 || gAssigned != 2 || gDestroyed != 0 || p[2].Id != 40 || p[3].Id != 50) fails |= 32;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 3, v.f);                          // erase the last element: no copy, one destroy
-    if (r != p + 3 || v.f != p + 3 || gAssigned != 0 || gDestroyed != 1) fails |= 64;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, v.s, v.f);                            // clear()
-    if (r != p || v.f != p || gAssigned != 0 || gDestroyed != 3) fails |= 128;
-    std::free(p);
-    if (fails) { std::printf("00b6c050_TEST FAIL %d\n", fails); return 1; }
+    int n, a, b, extra, i, k;
+    for (n = 0; n < 7; ++n) for (a = 0; a <= n; ++a) for (b = a; b <= n; ++b) for (extra = 0; extra < 2; ++extra) {
+        if (a == b && b < n && !extra) continue;                                       // an element assigned to itself lets its shader go before it takes it
+        Vector v = { g_row, g_row + n, g_row + 7 }; g_ended = g_deleted = 0;
+        for (i = 0; i < 6; ++i) { g_shaders[i].Table = g_shader_table; g_shaders[i].Refs = 1 + extra; }                 // extra: one user outside of the vector
+        for (i = 0; i < 7; ++i) { g_row[i].Table = g_table; g_row[i].Item = i < n ? &g_shaders[i] : 0; }
+        CHECK(Row(&v, 0, g_row + a, g_row + b) == g_row + a); CHECK(v.first == g_row && v.last == g_row + n - (b - a) && v.end == g_row + 7 && g_ended == b - a && g_deleted == (extra ? 0 : b - a));
+        for (i = k = 0; i < n; ++i) { bool gone = i >= a && i < b; if (!gone) CHECK(g_row[k++].Item == &g_shaders[i]); CHECK(g_shaders[i].Refs == extra + !gone); }
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00b6c050_TEST PASS\n");
     return 0;
 }

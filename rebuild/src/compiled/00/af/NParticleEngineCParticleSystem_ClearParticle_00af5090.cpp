@@ -11,6 +11,8 @@
 //   destructor (slot 0, flag 0) in the inline vector<CEnginePrimitiveHandle>::erase, std::__copy<CEnginePrimitiveHandle*,..,int>
 //   0x00440260 (__fastcall, out of line), memmove 0x00BFEAE6 (vector<long>::clear), vector<CArray<long> >::erase 0x00AF7910.
 // Shape: twin of ClearDecal 0x00AF5430 (landed). The 8-byte local handle gives retail's `and esp,-8` frame.
+// Inline-budget: the handle's operator= forced (_ASSIGN_FORCEINLINE) -- __copy 0x00440260 expands it in Fable.exe; GetParentHandle forced -- ClearParticle 0x00AF5090
+//   expands it at both reads, which the larger operator= otherwise turns into calls. The destructor forced (_DTOR) -- the deleting destructor 0x0041C500 expands it.
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CMATRIX3X4
@@ -27,7 +29,9 @@
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
 #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_DTOR
+#define FABLE_RETAIL_CPARTICLE_PARENT_INLINE_PASS33
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_ASSIGN_FORCEINLINE   // __copy 0x00440260 expands it
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR   // the deleting destructor 0x0041C500 expands it
 #define FABLE_RETAIL_CIENGINE
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_CRIGHTHANDEDSET
@@ -37,13 +41,10 @@
 #define FABLE_RETAIL_CPARTICLE_CLEARPARTICLE
 #define FABLE_RETAIL_CPARTICLESYSTEM
 #define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // 0x00AF72D0 as in Fable.exe
 #include "engine/CParticleSystem.h"
 #include "engine/CParticle.h"
 #include "engine/CIEngine.h"
-namespace std {
-// STLport __copy for the handle vector: out of line in retail (0x00440260, landed), declaration only.
-template<> CEnginePrimitiveHandle* __fastcall __copy<CEnginePrimitiveHandle*, CEnginePrimitiveHandle*, int>(CEnginePrimitiveHandle*, CEnginePrimitiveHandle*, CEnginePrimitiveHandle*, const random_access_iterator_tag&, int*);
-}
 namespace NParticleEngine {
 void CParticleSystem::ClearParticle(std::list<CParticle*>::iterator& it)
 {

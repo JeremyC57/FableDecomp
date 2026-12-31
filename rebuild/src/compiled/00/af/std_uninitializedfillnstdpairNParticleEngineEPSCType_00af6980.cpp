@@ -14,52 +14,11 @@
 //   InstanceName ulong +0x10. Its implicit copy constructor is inlined under the placement-new null test (vtable,
 //   counted-pointer copy with the addref, then the bool and the name); `&x.second + 4` is strength-reduced into esi.
 // Shape: STLport `for (; __n > 0; --__n, ++__cur) _Construct(&*__cur, __x);` with an unsigned count (`jbe`, `dec ecx`).
-#include <new>
-
-namespace NParticleEngine {
-
-enum EPSCType { PSC_TYPE_FIRST = 0 };
-
-class CPSCBase;
-
-}
-
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
 #include "engine/CCountedPointer.h"
+#include "engine/CPSCBase.h"
+#include "engine/CComponentInstance.h"
+#include "stlport/fable_containers.h"
 
-
-namespace NParticleEngine {
-
-class CComponentInstance {                        // vtable 0x0129F478
-public:
-    virtual ~CComponentInstance();
-    CCountedPointer<CPSCBase> Component;          // +4
-    bool                      Enabled;            // +0xc
-    unsigned long             InstanceName;       // +0x10
-};
-
-}
-
-namespace std {
-
-struct __false_type { __false_type() { } };
-
-template <class _T1, class _T2> struct pair {
-    _T1 first;
-    _T2 second;
-};
-
-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-
-template <class _ForwardIter, class _Size, class _Tp>
-_ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
-{
-    _ForwardIter __cur = __first;
-    for (; __n > 0; --__n, ++__cur)
-        _Construct(&*__cur, __x);
-    return __cur;
-}
-
-typedef pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance> _PSCComponentPair;
-template _PSCComponentPair* __fastcall __uninitialized_fill_n<_PSCComponentPair*, unsigned int, _PSCComponentPair>(_PSCComponentPair*, unsigned int, const _PSCComponentPair&, const __false_type&);
-
-}
+typedef std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance> CComponentPair;
+template CComponentPair* __fastcall std::__uninitialized_fill_n<CComponentPair*, unsigned int, CComponentPair>(CComponentPair*, unsigned int, const CComponentPair&, const std::__false_type&);

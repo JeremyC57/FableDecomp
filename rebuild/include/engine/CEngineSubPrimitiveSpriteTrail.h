@@ -8,7 +8,11 @@
 #include "engine/CEngineInternalPrimitiveSpriteTrail.h"
 class CEngineSubPrimitiveSpriteTrail:public CEngineSubPrimitiveBase {
 public:
+#ifdef FABLE_RETAIL_CENGINESUBPRIMITIVESPRITETRAIL_CTOR_DECL   // opt-in (row 0x00BC9C30, this constructor): declaration only, no layout change
+ CEngineSubPrimitiveSpriteTrail(CEngineInternalPrimitiveSpriteTrail* parent);
+#else
  CEngineSubPrimitiveSpriteTrail(CEngineInternalPrimitiveSpriteTrail* parent):CEngineSubPrimitiveBase(parent){}
+#endif
 #ifndef FABLE_RETAIL_CENGINESUBPRIMITIVESPRITETRAIL_IMPLICIT_DTOR
  virtual ~CEngineSubPrimitiveSpriteTrail();
 #endif

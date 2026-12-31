@@ -96,7 +96,7 @@ typedef struct vorbis_info_mapping0{
 } vorbis_info_mapping0;
 struct vorbis_block;
 extern "C" void* __fastcall _vorbis_block_alloc(vorbis_block*,long);
-#include <math.h>
+extern "C" double __cdecl sqrt(double x);   // as in C: the float overload of <math.h> is C++ only and stores the sum before the root
 #ifdef _MSC_VER
 #pragma intrinsic(sqrt)
 #pragma auto_inline(off)

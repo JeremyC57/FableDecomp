@@ -9,10 +9,12 @@
 //   GetHeroMorality (157), AddQuestRegion (271), GetActiveQuestName (655).
 // NF87: moved off the row-local CQ_FireHeartScript (CScriptBase-derived view), CCutsceneFlagMap / CCutsceneArgMap and
 //   CScriptGameResourceObjectScriptedThingBase models onto engine/CQ_FireHeartScript.h (CLevelScriptBase, Game +0x40), so 0x008ADF10 binds
-//   the STLport map<CCharString, bool>::operator[] spelling. The rest as NF48 (VECTOR_ASSIGN, VECTOR_RESIZE_OUTOFLINE).
+//   the STLport map<CCharString, bool>::operator[] spelling. The rest as NF48 (VECTOR_ASSIGN; the resize(n, x) instances 0x00467686, 0x00D34AC0, 0x00CD3CCB are only declared).
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
@@ -21,6 +23,10 @@
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_CTOR
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE   // 0x008ADF10 as in Fable.exe
+// Inline-budget: FABLE_RETAIL_CCHARSTRING_LESS_INLINE (shared header) -- the copy of 0x008ADF10 has the bytes of its home with it
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE   // 0x008ADF10 as in Fable.exe
+// Inline-budget: FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE (shared header) -- the copy of 0x008ADF10 has the bytes of its home with it
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"

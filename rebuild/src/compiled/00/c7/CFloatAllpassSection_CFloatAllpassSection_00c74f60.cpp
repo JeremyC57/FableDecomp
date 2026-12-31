@@ -10,7 +10,13 @@
 // Body: the CODAApiDbg.lib ctor stores 0 to m_pBuffer (+4) and m_length (+8); the landed initialiser-list shape is kept.
 #define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
 #define FABLE_RETAIL_CFLOATALLPASSSECTION_CTOR
+#define FABLE_RETAIL_CFLOATALLPASSSECTION_RELEASE
 #include "engine/CFloatAllpassSection.h"
+
+inline CFloatAllpassSection::~CFloatAllpassSection()   // expanded in the deleting destructor 0x00C75470
+{
+    Release();
+}
 
 CFloatAllpassSection::CFloatAllpassSection()
     : m_pBuffer(0), m_length(0)

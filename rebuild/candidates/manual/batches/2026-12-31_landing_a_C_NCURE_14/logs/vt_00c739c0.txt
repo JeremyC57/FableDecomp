@@ -1,0 +1,4 @@
+00c739c0.obj ??_7CRegistryKey@@6B@ retail 012befb0 slots 1 OK notes 0
+  BOUND 012befb0 from the landed bindings; stored by the instruction at 00c73792, 00c739a8, 00c739c8
+  0 OK 00c739c0 ??_ECRegistryKey@@UAEPAXI@Z ??_G by name
+GATE2 OK

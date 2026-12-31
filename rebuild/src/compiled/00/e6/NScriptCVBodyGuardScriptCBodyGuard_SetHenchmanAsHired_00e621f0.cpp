@@ -28,6 +28,7 @@
 //   - the effect position is `Me.GetPos() + C3DVector(0, 0, 1)` inside the call: GetPos runs after both string temporaries
 //     (0x00E62662), X and Y are copied (the +0.0f adds fold) and only Z is added; a named GetPos reference calls it first.
 //   - the level-loaded arm holds only the terminate check, so its call has no test (0x00E6254D).
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
 #define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
@@ -52,7 +53,12 @@
 #include "engine/CScriptDef.h"
 #include "engine/CDefPointer.h"
 #include "engine/fable_script_fade.h"
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
+#include "engine/EScriptAIPriority.h"
+
+namespace std {
+template <> void vector<CScriptThing>::_M_insert_overflow(CScriptThing* position, const CScriptThing& x, const __false_type&,
+                                                          size_type fillLength, bool atEnd);       // 0x008AD5F0, called by push_back
+}
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8
 extern CDefPointer<const CScriptDef> pGlobalScriptDef;   // 0x0143E90C
 FABLE_FORCEINLINE bool CScriptThing::operator==(const CScriptThing& other) const { return PImp->IsEqualTo(*other.PImp); }

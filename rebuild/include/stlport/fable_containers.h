@@ -1655,7 +1655,13 @@ template<class _Tp,class _Alloc> FABLE_STLP_OVERFLOW_OUTOFLINE void vector<_Tp,_
     const size_type oldSize=size();const size_type len=oldSize+(max)(oldSize,fillLength);
     _Tp* newStart=this->_M_end_of_storage.allocate(len);_Tp* newFinish=newStart;
     newFinish=__uninitialized_copy(this->_M_start,position,newStart,__false_type());
+#ifdef FABLE_RETAIL_STLP_OVERFLOW_ONE_EXPANDED
+    // Opt-in (rows 0x00F28BD0, 0x00F34FB0, 0x00F357B0: vectors of script definition records): retail expands _Construct here only
+    // (0x00F28C5C to 0x00F28C84) and calls it from the three loops. With FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL; its text written out.
+    if(fillLength==1) {new(newFinish) _Tp(x);++newFinish;}
+#else
     if(fillLength==1) {_Construct(newFinish,x);++newFinish;}
+#endif
     else newFinish=__uninitialized_fill_n(newFinish,fillLength,x,__false_type());
     if(!atEnd) newFinish=__uninitialized_copy(position,this->_M_finish,newFinish,__false_type());
     _M_clear();_M_set(newStart,newFinish,newStart+len);
@@ -2378,6 +2384,10 @@ public:
         tmp->_M_next=n;tmp->_M_prev=p;p->_M_next=tmp;n->_M_prev=tmp;
         return iterator(tmp);
     }
+#ifdef FABLE_RETAIL_STLP_LIST_FILL_INSERT
+    // Per-TU opt-in (row 0x00BBDAD0): STLport 4.6 _list.h _M_fill_insert(iterator, size_type, const T&), n copies of x before the position.
+    void _M_fill_insert(iterator position,size_t n,const _Tp& x) { for(;n>0;--n) insert(position,x); }
+#endif
 #ifdef FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
     // Quest completion 0x004B1EE4 calls the existing STLport owner at 0x004BA4E0.
     void push_back(const _Tp& x);

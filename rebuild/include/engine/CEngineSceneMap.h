@@ -17,6 +17,15 @@ class CEngineInternalPrimitiveBase;
 #include "engine/CBaseClassNonCopyable.h"
 #endif
 class C2DVector;
+#ifdef FABLE_RETAIL_CENGINESCENEMAP_SCENE_RENDER
+// Opt-in (rows 0x00B94060 / 0x00B942A0 / 0x00B943F0, which render the top grid level of every map): the three grid renderers and the
+// scene as friend of the map. Declarations only: no layout change.
+#include "engine/CEnginePrimitiveEnums.h"
+#include "engine/EEngineOcclusionLayer.h"
+class CEngineCamera;
+class CShadowClipVolume;
+class CEngineSceneRenderStats;
+#endif
 #ifdef FABLE_RETAIL_SCENEGRID_VISIBILITY_PASS27
 class CEngineCamera;
 enum EEngineRenderLayer;
@@ -100,6 +109,20 @@ public:
         class CEngineSceneRenderStats& stats, EEngineOcclusionLayer occ_layer, bool occ_disable, bool& cell_visible);
 private:
 #endif
+#ifdef FABLE_RETAIL_CENGINESCENEMAP_SCENE_RENDER
+public:
+    void RenderCellAll(unsigned long x, unsigned long y, EEngineRenderLayer layer, CEngineSceneRenderStats& stats);   // 0x00B92C20
+    void RenderCellClipped(unsigned long x, unsigned long y, EEngineRenderLayer layer, const CEngineCamera& frustum, bool pre_clipped,
+        CEngineSceneRenderStats& stats);                                                         // 0x00B92500
+    void RenderCellClippedShadowBuffer(unsigned long x, unsigned long y, EEngineRenderLayer layer, const CShadowClipVolume& volume, bool clipped,
+        CEngineSceneRenderStats& stats);                                                         // 0x00B92660
+#ifndef FABLE_RETAIL_SCENEGRID_VISIBILITY_PASS27
+    bool RenderCellClippedAndCheckVisibility(unsigned long x, unsigned long y, EEngineRenderLayer layer, unsigned long occlusion_mask,
+        const CEngineCamera& frustum, bool pre_clipped, CEngineSceneRenderStats& stats, EEngineOcclusionLayer occ_layer, bool occ_disable,
+        bool& cell_visible);                                                                     // 0x00B92950
+#endif
+private:
+#endif
 #ifdef FABLE_RETAIL_CENGINESCENEMAP_ADDPRIMITIVE
     void AddPrimitive(unsigned long x, unsigned long y, CEngineInternalPrimitiveBase& prim) { GetCellCreate(x, y)->AddPrimitive(prim); }
 #endif
@@ -126,7 +149,7 @@ public:
 #endif
     void Update();                                                                               // 0x00B947E0 ?Update@CEngineSceneMap@@QAEXXZ
     unsigned long GetCurrentLevels() const { return GridLevels.size(); }                        // FableWin ?GetCurrentLevels@CEngineSceneMap@@QBEKXZ (inline)
-#ifdef FABLE_RETAIL_CENGINESCENEMAP_ADDPRIMITIVE
+#if defined(FABLE_RETAIL_CENGINESCENEMAP_ADDPRIMITIVE) || defined(FABLE_RETAIL_CENGINESCENEMAP_SCENE_RENDER)
     CEngineSceneGrid* GetGridLevel(unsigned long level) { return GridLevels.At(level).Get(); }  // FableWin ?GetGridLevel@CEngineSceneMap@@QAEPAVCEngineSceneGrid@@K@Z (inline)
 #endif
 private:
@@ -139,6 +162,9 @@ private:
     // Opt-in (row 0x00B94D30 CEngineScene::AddPrimitive, which calls the private member at 0x00B94E04): the declaration alone, and the scene as friend.
     friend class CEngineScene;
     void AddPrimitive(CEngineInternalPrimitiveBase& prim, const C2DVector& world_pos, float size);   // 0x00B93B30
+#endif
+#ifdef FABLE_RETAIL_CENGINESCENEMAP_SCENE_RENDER
+    friend class CEngineScene;
 #endif
     C2DBoxF Area;                                                                                // +0x04
     unsigned long MaxLevels;                                                                     // +0x14

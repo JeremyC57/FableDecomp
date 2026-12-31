@@ -20,6 +20,10 @@ private:
  // Both donor publics and native 0x00B92450.
  void DeleteOcclusionGroup(EEngineOcclusionLayer layer, bool reset);
 #endif
+#ifdef FABLE_RETAIL_CENGINESCENEGRIDCELL_PARENT_CTOR
+ // Opt-in (row 0x00B935C0, this constructor): Ego_r.pdb, FableWin.pdb ??0CEngineSceneGridCell@@AAE@PAV0@@Z (private). Declaration only.
+ CEngineSceneGridCell(CEngineSceneGridCell* parent);                  // 0x00B935C0
+#endif
 #ifdef FABLE_RETAIL_CENGINESCENEGRIDCELL_CHECKVISIBILITYRESULTS
  // Retail opt-in (chunk F2, row 0x00B939E0 CEngineSceneGrid::CheckVisibilityResults): Ego_r.pdb
  // ?CheckVisibilityResults@CEngineSceneGridCell@@AAE_NW4EEngineOcclusionLayer@@KK_N@Z (private; retail 0x00B936E0, landed). The grid

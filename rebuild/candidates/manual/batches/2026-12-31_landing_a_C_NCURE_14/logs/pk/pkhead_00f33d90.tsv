@@ -1,0 +1,16 @@
+# leaf ?resize@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QAEPAVCFireHeartPatternDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QAEPAVCFireHeartPatternDef@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	y	??$__copy@PAVCFireHeartPatternDef@@PAV1@H@std@@YIPAVCFireHeartPatternDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCFireHeartPatternDef@@@std@@YAXPAVCFireHeartPatternDef@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAVCFireHeartPatternDef@@PAV1@@std@@YAPAVCFireHeartPatternDef@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCFireHeartPatternDef@@@std@@YAXPAVCFireHeartPatternDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCFireHeartPatternDef@@V1@@std@@YAXPAVCFireHeartPatternDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCFireHeartPatternDef@@@std@@YAXPAVCFireHeartPatternDef@@0@Z
+NEQ	NEQ	00f33e50	a2,b	pickany	77	78	n	y	?erase@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QAEPAVCFireHeartPatternDef@@PAV3@0@Z
+EQ	EQ	00f33de0	a,b	pickany	99	99	y	y	?resize@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QAEXIABVCFireHeartPatternDef@@@Z

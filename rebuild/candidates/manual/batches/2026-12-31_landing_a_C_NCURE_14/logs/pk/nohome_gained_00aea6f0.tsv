@@ -1,0 +1,5 @@
+??$_Destroy@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@YAXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0@Z
+??$__destroy@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@U12@@std@@YAXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@00@Z
+??$max@I@std@@YAABIABI0@Z
+?allocate@?$allocator@U?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@2@IPBX@Z
+?deallocate@?$allocator@U?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@2@I@Z

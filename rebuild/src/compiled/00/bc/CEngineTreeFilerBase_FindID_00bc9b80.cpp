@@ -13,48 +13,5 @@
 //   key compare walks key and the leaf's words with one index register and a fixed difference. The child table and the
 //   leaf words are direct `(node + 1)` casts: a helper member (Children()/Key()) would be left as a call. The
 //   leaf words go through a named `nodeKey` local: indexing the cast in the loop keeps key[i] indexed and walks the leaf.
-#include "fable_compiler.h"
-class CEngineTreeFilerBase {
-public:
-    struct CNodeHeader {                           // Ego_r.pdb, 28 bytes
-        unsigned char IsLeaf;                      // +0x00
-        unsigned char KeyOffset;                   // +0x01
-        unsigned char KeyBitStart;                 // +0x02
-        unsigned char KeyBitCount;                 // +0x03
-        void*         Entry;                       // +0x04
-        CNodeHeader*  PrevSibling;                 // +0x08
-        CNodeHeader*  NextSibling;                 // +0x0c
-        CNodeHeader*  ChildListHead;               // +0x10
-        CNodeHeader*  ChildListTail;               // +0x14
-        CNodeHeader*  Parent;                      // +0x18
-    };
-
-    CNodeHeader* BaseNode;                         // +0x00
-    long         KeySize;                          // +0x04
-
-    unsigned long FindID(unsigned long* key);
-private:
-    CNodeHeader* FindNode(CNodeHeader* node, unsigned long* key);
-};
-
-FABLE_FORCEINLINE CEngineTreeFilerBase::CNodeHeader* CEngineTreeFilerBase::FindNode(CNodeHeader* node, unsigned long* key)
-{
-    if (node->IsLeaf)
-        return node;
-    CNodeHeader* child = ((CNodeHeader**)(node + 1))[(key[node->KeyOffset] >> node->KeyBitStart) & ((1 << node->KeyBitCount) - 1)];
-    if (child)
-        return FindNode(child, key);
-    return 0;
-}
-
-unsigned long CEngineTreeFilerBase::FindID(unsigned long* key)
-{
-    CNodeHeader* node = FindNode(BaseNode, key);
-    if (!node)
-        return 0;
-    unsigned long* nodeKey = (unsigned long*)(node + 1);
-    for (long i = 0; i < KeySize; ++i)
-        if (key[i] != nodeKey[i])
-            return 0;
-    return (unsigned long)node;
-}
+// TU: an inline function of engine_tree_filer's header (FableWin.pdb takes it from Engine_Primitive_Manager_Sprite_Trails.obj, not from Engine_Tree_Filer.obj). CEngineVertexBufferPool::GetBuffer 0x00BCA510 stands in the same object of the original and calls it through GetResource (thin row).
+#include "../src/compiled/00/bc/CEngineVertexBufferPool_GetBuffer_00bca510.cpp"

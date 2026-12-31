@@ -13,6 +13,7 @@
 #define FABLE_RETAIL_CCODAOBJECTLIST_API
 #define FABLE_RETAIL_CCODALISTENER_LIFETIME
 #define FABLE_RETAIL_CCODAOBJECT_CTOR
+#define FABLE_RETAIL_CCODAOBJECTBASE_ARRAY_NEW   // 0x00C3D9A0 frees the array with CodaFree 0x00C3C370
 #include "engine/CCodaContext.h"
 #include "engine/CCodaObject.h"
 #include "engine/CCodaListener.h"

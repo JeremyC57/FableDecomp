@@ -1,0 +1,7 @@
+# leaf ??$_Construct@VCArenaRoundDef@@V1@@std@@YIXPAVCArenaRoundDef@@ABV1@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	n	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+EQ	EQ	00f34f80	b,c	strong	45	45	n	n	??0CArenaRoundDef@@QAE@ABV0@@Z
+NEQ	NEQ	00f25b40	c	pickany	30	46	n	y	??_GCArenaRoundDef@@UAEPAXI@Z

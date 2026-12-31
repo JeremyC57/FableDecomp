@@ -1,0 +1,9 @@
+# leaf ?Alloc@CDanyalTestScriptsData@NScript@@SIPAVCScriptDataBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CBaseClassNonCopyable@@UAE@XZ
+EQ	EQ	00cd4500	c	pickany	18	18	n	n	??0CScriptDataBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptDataBase@@UAE@XZ
+EQ	EQ	00cd4530	c	pickany	30	30	n	n	??_GCScriptDataBase@@UAEPAXI@Z
+EQ	EQ	00cd46e0	c	pickany	18	18	n	n	??0CDanyalTestScriptsData@NScript@@QAE@XZ
+EQ	EQ	00cd4700	c	pickany	3	3	n	y	?OnPersist@CDanyalTestScriptsData@NScript@@UAEXAAVCPersistContext@@@Z
+EQ	EQ	00cd4710	c	pickany	1	1	n	y	?Init@CDanyalTestScriptsData@NScript@@UAEXXZ
+EQ	EQ	00cd4bb0	c	pickany	30	30	n	y	??_GCDanyalTestScriptsData@NScript@@UAEPAXI@Z

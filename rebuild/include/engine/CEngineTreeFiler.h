@@ -57,6 +57,10 @@ private:
  void DeleteTree(CNodeHeader* node);                                    // 0x00BF29E0, both PDBs AAEXPAUCNodeHeader@1@@Z
 public:
 #endif
+#ifdef FABLE_RETAIL_CENGINETREEFILER_FINDID_DECL
+ // Opt-in (row 0x00BC9B80, this function): declaration only; the row writes the body out of line. Name and access: ?FindID@CEngineTreeFilerBase@@QAEKPAK@Z, FableWin.pdb.
+ unsigned long FindID(unsigned long* key);
+#else
  FABLE_FORCEINLINE unsigned long FindID(unsigned long* key)
  {
   CNodeHeader* node = FindNode(BaseNode, key);
@@ -68,6 +72,7 @@ public:
     return 0;
   return (unsigned long)node;
  }
+#endif
  FABLE_FORCEINLINE unsigned long AddKey(unsigned long* key)
  {
   unsigned long id = FindID(key);

@@ -1,0 +1,10 @@
+??$_Destroy@VCHeroSoulsRoundDef@@@std@@YAXPAVCHeroSoulsRoundDef@@@Z
+??$__destroy_aux@PAVCHeroSoulsRoundDef@@@std@@YIXPAVCHeroSoulsRoundDef@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCHeroSoulsRoundDef@@PAV1@@std@@YIPAVCHeroSoulsRoundDef@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCHeroSoulsRoundDef@@IV1@@std@@YIPAVCHeroSoulsRoundDef@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+??1CDefClassBase@@UAE@XZ
+??1CDefPointeeBase@@UAE@XZ
+?allocate@?$allocator@VCHeroSoulsRoundDef@@@std@@QAEPAVCHeroSoulsRoundDef@@IPBX@Z
+?deallocate@?$allocator@VCHeroSoulsRoundDef@@@std@@QAEXPAVCHeroSoulsRoundDef@@I@Z

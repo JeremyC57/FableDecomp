@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00401400	split_fixable	->	agree_pdb	1	??_I@YGXPAXIHP6EX0@Z@Z
+MOVE	0099a300	split_fixable	->	agree_pdb	1	??1CBaseClassNonCopyable@@MAE@XZ
+MOVE	00bb1760	rtti_identified	->	agree_pdb	1	??_GCEngineSubPrimitive2DSprite@@UAEPAXI@Z
+MOVE	00beb550	split_fixable	->	agree_pdb	1	??3CEngineSubPrimitiveBase@@SIXPAX@Z
+MOVE	00cdbdc0	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@IAEXPAVCElement@CDataMarkerOutput@@ABV34@ABU__false_type@2@I_N@Z
+MOVE	00f37570	split_fixable	->	agree_pdb	1	??1CGPUScratchBufferTextureManager@@UAE@XZ
+MOVE	00f388d0	rtti_identified	->	agree_pdb	1	??_GCGPUScratchBufferTextureManager@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -11,6 +11,9 @@
 #ifdef FABLE_RETAIL_NSCRIPT   // the retail NScript model only; no #error branch (VC7.1 under Wine spins on #error)
 #include "rebuild_abi.h"
 #include "engine/CLevelScriptBase.h"
+#ifdef FABLE_RETAIL_CQ_GUILDTRAININGWOODSMELEESCRIPT_SCORPIONHOME
+#include "engine/CEntityScriptBase.h"
+#endif
 class CScriptDataBase;
 class CGameScriptInterfaceBase;
 class CPersistContext;
@@ -26,9 +29,27 @@ public:
     bool MissionFailed;                           // +0x49 (Ego_r.pdb +0x5d; FableWin.pdb bool)
     bool MissionOver;                             // +0x4a (Ego_r.pdb +0x5e; FableWin.pdb bool)
     bool ScorpionsAlive;                          // +0x4b (Ego_r.pdb +0x5f; FableWin.pdb bool)
+#ifdef FABLE_RETAIL_CQ_GUILDTRAININGWOODSMELEESCRIPT_SCORPIONHOME
+    // Opt-in (row 0x00D67270 Main): the nested entity script. Ego_r.pdb: 36 bytes, the size the landed Alloc 0x00D66BA0 news; members, names and
+    // access of the functions as in Ego_r.pdb and FableWin.pdb. Class table 0x012D1DA0: 1 Main, 2 Init, 3 GetParentScript, 5 OnPredicateFail.
+    class CScorpionHome : public CEntityScriptBase {
+    public:
+        CScorpionHome(CQ_GuildTrainingWoodsMeleeScript&, CScriptDataBase*, const CScriptThing&);
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_GuildTrainingWoodsMeleeScript&, CScriptDataBase*, const CScriptThing&); // 0x00D66BA0
+        virtual CScriptBase* GetParentScript() const;                    // 0x00D66C40
+        CQ_GuildTrainingWoodsMeleeScript* ParentClass;                   // +0x14
+        CQ_SunnyvaleMasterData* PMasterData;                             // +0x18
+        long ScorpionsLeft;                                              // +0x1c
+        bool FlourishHint;                                               // +0x20
+    private:
+        virtual void Init();                                             // 0x00D66C60
+        virtual void OnPredicateFail();                                  // 0x00D66C50
+        virtual void Main();                                             // 0x00D67270
+    };
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingWoodsMeleeScript) == 0x4C);
+FABLE_STATIC_ASSERT_AT(31, sizeof(NScript::CQ_GuildTrainingWoodsMeleeScript) == 0x4C);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_GUILDTRAININGWOODSMELEESCRIPT_H

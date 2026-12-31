@@ -1,15 +1,28 @@
-#include <stdio.h>
-// NScript::Cjoss_test_scriptsData::Alloc() -- Allocate an empty master-script data object.
-// Leaf: ?Alloc@Cjoss_test_scriptsData@NScript@@SIPAVCScriptDataBase@@XZ
-// Identity: original NScript class and static fastcall Alloc name in both PDB name sets; own script-info registration 00cda705/00cda73f pairs literal joss_test_scripts with this data allocator. Own vtable012c2730 has dtor/OnPersist/Init; own base constructor0099a2f0 is original CBaseClassNonCopyable. The propagated animation-util label is wrong.
-// Layout: no owner engine header. Genuine CBaseClass/CBaseClassNonCopyable/CScriptDataBase hierarchy, original pure OnPersist/Init interface; size4 and no own fields proven by allocation and constructor.
-#include <new>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-class CBaseClass{public:virtual ~CBaseClass(){}};
-class CBaseClassNonCopyable:public CBaseClass{public:CBaseClassNonCopyable();};
-class CPersistContext;
-class CScriptDataBase:public CBaseClassNonCopyable{public:virtual void OnPersist(CPersistContext&)=0;virtual void Init()=0;};
-namespace NScript{class Cjoss_test_scriptsData:public CScriptDataBase{public:virtual void OnPersist(CPersistContext&){}virtual void Init(){}static CScriptDataBase* __fastcall Alloc();};CScriptDataBase* __fastcall Cjoss_test_scriptsData::Alloc(){return new Cjoss_test_scriptsData;}}
-static int baseConstructed;CBaseClassNonCopyable::CBaseClassNonCopyable(){++baseConstructed;}class CPersistContext{};int main(){CScriptDataBase* first=NScript::Cjoss_test_scriptsData::Alloc();CScriptDataBase* second=NScript::Cjoss_test_scriptsData::Alloc();bool ok=first&&second&&first!=second&&baseConstructed==2;CPersistContext context;first->OnPersist(context);second->Init();delete first;delete second;puts(ok?"00cd4b20_TEST PASS":"00cd4b20_TEST FAIL");return ok?0:1;}
+// Links the row's object: NScript::Cjoss_test_scriptsData::Alloc(). Four bytes from operator new, the non-copyable base made there (bound here), then the class's vtable; no memory gives 0.
+#include <cstdio>
+#include <cstring>
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" void* const OwnTable[];                                                     // in the row's object
+static unsigned long g_mem[4]; static bool g_full = false; static size_t g_size = 0; static int g_news = 0, g_bases = 0;
+void* __cdecl operator new(size_t size) { ++g_news; g_size = size; return g_full ? 0 : &g_mem[1]; }
+extern "C" void* __fastcall BaseMake(void* self, int) { ++g_bases; CHECK(self == &g_mem[1]); *(unsigned long*)self = 0x33333333; return self; }
+extern "C" void* __cdecl Row();
+#pragma comment(linker, "/alternatename:_Row=?Alloc@Cjoss_test_scriptsData@NScript@@SIPAVCScriptDataBase@@XZ")
+#pragma comment(linker, "/alternatename:_OwnTable=??_7Cjoss_test_scriptsData@NScript@@6B@")
+#pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=@BaseMake@8")
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+#pragma comment(linker, "/alternatename:?Init@Cjoss_test_scriptsData@NScript@@UAEXXZ=_Never")
+#pragma comment(linker, "/alternatename:?OnPersist@Cjoss_test_scriptsData@NScript@@UAEXAAVCPersistContext@@@Z=_Never")
+#pragma comment(linker, "/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=_Never")
+int main()
+{
+    int i; for (i = 0; i < 4; ++i) g_mem[i] = 0x5A5A5A5A;
+    CHECK(Row() == &g_mem[1] && g_news == 1 && g_size == 4 && g_bases == 1); CHECK(g_mem[0] == 0x5A5A5A5A && g_mem[1] == (unsigned long)OwnTable && g_mem[2] == 0x5A5A5A5A);
+    g_full = true; CHECK(Row() == 0 && g_news == 2 && g_size == 4 && g_bases == 1);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("00cd4b20_TEST PASS\n");
+    return 0;
+}

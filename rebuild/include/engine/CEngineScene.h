@@ -25,6 +25,14 @@ class CShadowClipVolume;
 class CEngineSceneMap;
 class C2DVector;
 #endif
+#ifdef FABLE_RETAIL_CENGINESCENE_RENDERSTATS
+// Opt-in (rows 0x00B94060 / 0x00B942A0 / 0x00B943F0): RenderStats typed as in the comment of the member, and the two private list
+// renderers that the three rows call. No layout change.
+#include "stlport/fable_map.h"
+#include "engine/CEngineSceneRenderStats.h"
+class CEngineCamera;
+class CShadowClipVolume;
+#endif
 #ifdef FABLE_RETAIL_CENGINESCENE_UPDATESTATS
 // Opt-in (row 0x00B94D30): Ego_r.pdb record, 12 bytes, public members; the member UpdateStats below with its type. No layout change.
 class CEngineSceneUpdateStats {
@@ -103,10 +111,13 @@ private:
     CEngineInternalPrimitiveBase* FirstMovingPrimitive; // +20
     CEngineInternalPrimitiveBase* FirstNonPersistentPrimitive; // +24
     CCharString Name; // +28
-#ifdef FABLE_RETAIL_CENGINESCENE_RESETSTATS_ONE
-    std::map<EEngineRenderLayer, CEngineSceneRenderStats> RenderStats;
+#ifdef FABLE_RETAIL_CENGINESCENE_RENDERSTATS
+    void RenderPrimitiveList(CEngineInternalPrimitiveBase* first, EEngineRenderLayer layer, const CEngineCamera& camera, CEngineSceneRenderStats& stats);   // 0x00B91760
+    void RenderPrimitiveListToShadowBuffer(CEngineInternalPrimitiveBase* first, EEngineRenderLayer layer, const CShadowClipVolume& volume, CEngineSceneRenderStats& stats);   // 0x00B917E0
 #endif
-#ifndef FABLE_RETAIL_CENGINESCENE_RESETSTATS_ONE
+#if defined(FABLE_RETAIL_CENGINESCENE_RESETSTATS_ONE) || defined(FABLE_RETAIL_CENGINESCENE_RENDERSTATS)
+    std::map<EEngineRenderLayer, CEngineSceneRenderStats> RenderStats; // +2C
+#else
     unsigned char RenderStats[12]; // +2C map<EEngineRenderLayer,CEngineSceneRenderStats>
 #endif
 #ifdef FABLE_RETAIL_CENGINESCENE_UPDATESTATS

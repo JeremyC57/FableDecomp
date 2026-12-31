@@ -1,0 +1,4 @@
+0041c500	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+00440d70	?erase@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@PAV3@0@Z
+00485d1a	?clear@?$vector@JV?$allocator@J@std@@@std@@QAEXXZ
+00af72d0	??$__copy@PAV?$CArray@J@@PAV1@H@std@@YIPAV?$CArray@J@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z

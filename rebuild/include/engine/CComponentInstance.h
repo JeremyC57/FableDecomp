@@ -11,6 +11,11 @@ public:
  // Opt-in (row 0x00AF4530): the default constructor, inline in retail. No layout change.
  CComponentInstance() : Enabled(true) {}
 #endif
+#if defined(FABLE_RETAIL_CCOMPONENTINSTANCE_CTOR_DECL) && !defined(FABLE_RETAIL_CCOMPONENTINSTANCE_CTOR)
+public:
+ // Opt-in (row 0x00AF6550, this constructor): Ego_d.pdb, FableWin.pdb ??0CComponentInstance@NParticleEngine@@QAE@XZ. Declaration only.
+ CComponentInstance();                                                // 0x00AF6550
+#endif
 #ifdef FABLE_RETAIL_CCOMPONENTINSTANCE_ASSIGN_BODY
 public:
  // Opt-in (row 0x00AF6690): the memberwise assignment written out, inline. No layout change.

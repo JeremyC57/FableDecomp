@@ -35,6 +35,8 @@
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CCS_OakValeRevisitedScript.h"
 
+namespace std { template <> bool& map<CCharString, bool>::operator[](const CCharString& key); }   // 0x008ADF10, called
+
 void NScript::CCS_OakValeRevisitedScript::OakValeFire()
 {
     while (OakValeFlag["fire"] != true) {

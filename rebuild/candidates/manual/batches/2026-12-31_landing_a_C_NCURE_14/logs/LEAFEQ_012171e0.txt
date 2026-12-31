@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L1086 in HEAD, $L1086 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z -> ??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z
+LEAFEQ_EH map line used: __ehhandler$??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z -> __ehhandler$??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z
+LEAFEQ_EH other functions in the objects, not compared: 16 in HEAD, 16 in new
+LEAFEQ PASS (--eh: leaf 501 bytes, 2 tied and 0 named sections, 92 bytes, 26 relocations, 2 map lines used)

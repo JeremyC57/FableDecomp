@@ -58,6 +58,9 @@ static const float INV_TWO_PI = 0.15915494f;
 inline CScriptThing::~CScriptThing() { }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 FABLE_FORCEINLINE const C3DVector& CScriptThing::GetPos() const { const CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }
+namespace std {
+template <> void vector<CScriptThing>::push_back(const CScriptThing& x);                       // 0x008ADF90, called
+}
 template <> std::vector<CScriptThing, std::allocator<CScriptThing> >::~vector();   // 0x008AC970
 
 namespace NScript {

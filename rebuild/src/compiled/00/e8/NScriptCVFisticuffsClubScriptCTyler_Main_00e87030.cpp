@@ -8,6 +8,8 @@
 //   expand around the 0x006E7AB0 call, the rest call 0x006E7B80, as retail); CDefPointer<const CScriptDef> pGlobalScriptDef (the def
 //   pointer is loaded into esi before the GetHealth / GetHeroGold calls); the ring-cleared start arm written first as
 //   `if (!TimeOut)`: VC7.1 moves that no-return arm out of line and the lost arm's exit pads follow it, as retail.
+// The map's tree is only called here: Fable.exe calls _Rb_tree::clear 0x00CD3699 / ~map 0x00CDBFB0, whose _M_erase 0x00CD344A and ~pair 0x00CD27B4 are size-optimized code of another unit.
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_ASSIGNMENT
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_NSCRIPT

@@ -35,16 +35,16 @@ struct __declspec(novtable) INonDelegatingUnknown {
     virtual ULONG __stdcall NonDelegatingAddRef() = 0;
     virtual ULONG __stdcall NonDelegatingRelease() = 0;
 };
-class CBaseObject {                               // release build: only the static live-object count
-    CBaseObject(const CBaseObject&);
-    void operator=(const CBaseObject&);
+class CMyBaseObject {                             // combase.h CBaseObject; retail spells it CMyBaseObject (~CMyBaseObject 0x00CACAF0); only the static live-object count
+    CMyBaseObject(const CMyBaseObject&);
+    void operator=(const CMyBaseObject&);
     static LONG m_cObjects;
 public:
-    CBaseObject(const WCHAR* pName);
-    CBaseObject(const char* pName);
-    ~CBaseObject();
+    CMyBaseObject(const WCHAR* pName);
+    CMyBaseObject(const char* pName);
+    ~CMyBaseObject();                             // 0x00CACAF0
 };
-class __declspec(novtable) CUnknown : public INonDelegatingUnknown, public CBaseObject {
+class __declspec(novtable) CUnknown : public INonDelegatingUnknown, public CMyBaseObject {
     IUnknown* const m_pUnknown;                   // +0x04
 protected:
     LONG m_cRef;                                  // +0x08
@@ -94,7 +94,7 @@ public:
     CRefTime& operator=(const LONGLONG ll) { m_time = ll; return *this; }
     CRefTime& operator+=(const CRefTime& rt) { return (*this = *this + rt); }
 };
-class CBaseList {                                 // wxlist.h (release build: no CBaseObject base), 0x18 bytes
+class CBaseList {                                 // wxlist.h (release build: no CMyBaseObject base), 0x18 bytes
 public:
     class CNode {
         CNode* m_pPrev;
@@ -181,7 +181,7 @@ class CBaseDispatch {                             // ctlutil.h
     ITypeInfo* m_pti;                             // +0x00
 public:
     CBaseDispatch() : m_pti(0) {}
-    ~CBaseDispatch();
+    ~CBaseDispatch();                             // 0x00CACD60, a strong function of ctlutil.cpp; ~CDeferredCommand 0x00CAF480 has it expanded, the copy here calls it
     HRESULT __stdcall GetTypeInfoCount(UINT* pctinfo);
     HRESULT __stdcall GetTypeInfo(const IID& riid, UINT itinfo, LCID lcid, ITypeInfo** pptinfo);
     HRESULT __stdcall GetIDsOfNames(const IID& riid, LPOLESTR* rgszNames, UINT cNames, LCID lcid, DISPID* rgdispid);

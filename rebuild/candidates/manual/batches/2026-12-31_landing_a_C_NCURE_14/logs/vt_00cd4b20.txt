@@ -1,0 +1,9 @@
+00cd4b20.obj ??_7CScriptDataBase@@6B@ retail 012c270c slots 3 OK notes 0
+  BOUND 012c270c from the landed bindings; stored by the instruction at 00cd4508
+  0 OK 00cd4530 ??_ECScriptDataBase@@UAEPAXI@Z ??_G by name
+  END next table 012c2718 starts here, stored by the instruction at 00cd4628
+00cd4b20.obj ??_7Cjoss_test_scriptsData@NScript@@6B@ retail 012c2730 slots 3 OK notes 0
+  BOUND 012c2730 from the landed bindings; stored by the instruction at 00cd46a8, 00cd4b38
+  0 OK 00cd4b50 ??_ECjoss_test_scriptsData@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012c273c starts here, stored by the instruction at 00cd46e8
+GATE2 OK

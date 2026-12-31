@@ -61,6 +61,18 @@ public:
  // Both original PDB public const getter; private original field at38.
  CEngineInternalPrimitiveBase* GetNextPrimitive() const {return NextPrimitive;}
 #endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_RENDERLIST
+ // Opt-in (row 0x00B943F0): FableWin.pdb, Ego_d.pdb ?GetNextLayerMask@CEngineInternalPrimitiveBase@@QBEPAV1@XZ, expanded in the row, and
+ // two methods of the switch above without its other members. No layout change.
+ CEngineInternalPrimitiveBase* GetNextLayerMask() const { return NextLayerMask; }
+#ifndef FABLE_RETAIL_SCENEGRID_VISIBILITY_PASS27
+ unsigned long GetRenderLayerMask() const { return RenderLayerMask; }
+ void SetAsRendered() { LastFrameRendered = CurrentRenderFrame; }
+private:
+ static unsigned short CurrentRenderFrame;                                     // 0x0143B8D8
+public:
+#endif
+#endif
  #ifdef FABLE_RETAIL_PARTICLE_GROUP_DESTRUCTOR_PASS29
     virtual ~CEngineInternalPrimitiveBase() { }
 #else
@@ -239,6 +251,10 @@ public:
     // retail (0x00B93C25..0x00B93C35 `lea edx,[edi+24h] ; mov word ptr [edx],ax ; mov byte ptr [edx+2],al`). No layout change.
     void SetGridPos(const CEngineSceneGridPos& pos){GridPos=pos;}
 #endif
+#endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CLEARPRIMITIVELIST
+    // Opt-in (row 0x00B93660), as in the last branch of this file: ?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z. No layout change.
+    static void FABLE_FASTCALL ClearPrimitiveList(CEngineInternalPrimitiveBase* first);   // 0x00B8FEE0
 #endif
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATIONINFO
     // Nested opt-in (chunk 899, row 0x01224900): the static data member Ego_r.pdb / FableWin.pdb name through

@@ -1,0 +1,17 @@
+??$_Destroy@PAVCHeroSoulsCreatureDef@@@std@@YAXPAVCHeroSoulsCreatureDef@@0@Z
+??$_Destroy@PAVCHeroSoulsWaveDef@@@std@@YAXPAVCHeroSoulsWaveDef@@0@Z
+??$_Destroy@VCHeroSoulsCreatureDef@@@std@@YAXPAVCHeroSoulsCreatureDef@@@Z
+??$__destroy@PAVCHeroSoulsCreatureDef@@V1@@std@@YAXPAVCHeroSoulsCreatureDef@@00@Z
+??$__destroy@PAVCHeroSoulsWaveDef@@V1@@std@@YAXPAVCHeroSoulsWaveDef@@00@Z
+??$__destroy_aux@PAVCHeroSoulsCreatureDef@@@std@@YAXPAVCHeroSoulsCreatureDef@@0ABU__false_type@0@@Z
+??$__destroy_aux@PAVCHeroSoulsWaveDef@@@std@@YAXPAVCHeroSoulsWaveDef@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCHeroSoulsWaveDef@@PAV1@@std@@YAPAVCHeroSoulsWaveDef@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCHeroSoulsWaveDef@@IV1@@std@@YAPAVCHeroSoulsWaveDef@@PAV1@IABV1@ABU__false_type@0@@Z
+??0CSubDefClassBase@@QAE@ABV0@@Z
+??1?$_STLP_alloc_proxy@PAVCHeroSoulsCreatureDef@@V1@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCHeroSoulsCreatureDef@@@std@@QAE@XZ
+??1CSubDefClassBase@@UAE@XZ
+?_M_set@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEXPAVCHeroSoulsWaveDef@@00@Z
+?deallocate@?$allocator@VCHeroSoulsCreatureDef@@@std@@QAEXPAVCHeroSoulsCreatureDef@@I@Z
+?size@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QBEIXZ

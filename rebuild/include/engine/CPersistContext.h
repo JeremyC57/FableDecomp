@@ -368,6 +368,46 @@ template<class T> void CPersistContext::TransferVector(const char* name,std::vec
         break;
     }
 }
+#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOR_NAMED_LONG_SIZE
+// Opt-in (row 0x00F2D6E0): the long instance 0x005815D6 is size code with a frame in Fable.exe, the other three are speed code. VC7.1 gives a template
+// instance the mode of the end of the file and a specialization the mode at its definition, so the text above stands here once more for long.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> inline void CPersistContext::TransferVector<long>(const char* name, std::vector<long, std::allocator<long> >& value)
+{
+    CheckCRC(name);
+    switch (Mode) {
+    case MODE_CLEAR:
+        value.clear();
+        break;
+    case MODE_SAVE_BINARY:
+        GFSerialiseVectorBinaryOut(*PSaveStream, value);
+        break;
+    case MODE_LOAD_BINARY:
+        GFSerialiseVectorBinaryIn(*PLoadStream, value);
+        break;
+    case MODE_SAVE_TEXT: {
+        CPersistContext_TransferableVector<long> item(value);
+        TransferVectorSaveText(name, item);
+        break;
+    }
+    case MODE_LOAD_TEXT: {
+        CPersistContext_TransferableVector<long> item(value);
+        TransferVectorLoadText(name, item);
+        break;
+    }
+    default:
+#ifdef _MSC_VER
+        __assume(0);
+#endif
+        break;
+    }
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
 #endif
 #ifdef FABLE_RETAIL_CPERSISTCONTEXT_GETDEFAULTVAL_BODY
 // Retail opt-in (chunk 4004, row 0x00F2D6E0 CScriptDef::Transfer): the inline body of the protected static member template

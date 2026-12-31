@@ -30,11 +30,20 @@
 #include "engine/CV_MurderTwistFinalScript.h"
 #include "engine/CGameScriptInterfaceBase.h"
 
+// Inline-budget: __declspec(noinline) on CScriptGameResourceObjectScriptedThingBase::IsValid -- retail calls 0x00CD23B9 at both sites; without it
+//   VC7.1 expands the body and AttackHero comes out as 175 bytes for 187.
 // Real body of the retail COMDAT 0x00CD23B9 (PImp.Data != 0); inline, emitted out of line in this TU.
-inline __declspec(noinline) bool CScriptGameResourceObjectScriptedThingBase::IsValid() const
+#ifdef _MSC_VER
+#pragma optimize("s", on)      // 0x00CD23B9 is a size-optimised copy (9 bytes)
+__declspec(noinline)
+#endif
+inline bool CScriptGameResourceObjectScriptedThingBase::IsValid() const
 {
     return PImp.Data != 0;
 }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 
 void NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard::AttackHero()
 {

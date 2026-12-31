@@ -33,6 +33,7 @@
 #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_NEXT_PASS23
 #define FABLE_RETAIL_CMATRIX3X4_SETIDENTITY
 #define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_C2DBOXF_COPY   // the copy constructor of CEngineCameraDesc 0x00B4AF50 copies Window member by member
 #define FABLE_RETAIL_C2DEXTENTSI_ORIGINAL_CTOR_BODIES_PASS22
 #include "engine/Win32Types.h"
 #include "engine/Direct3D9Types.h"

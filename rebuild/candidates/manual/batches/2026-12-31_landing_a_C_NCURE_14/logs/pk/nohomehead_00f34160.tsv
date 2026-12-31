@@ -1,0 +1,13 @@
+??$_Destroy@PAVCFireHeartPatternDef@@@std@@YAXPAVCFireHeartPatternDef@@0@Z
+??$_Destroy@VCFireHeartPatternDef@@@std@@YAXPAVCFireHeartPatternDef@@@Z
+??$__destroy_aux@PAVCFireHeartPatternDef@@@std@@YAXPAVCFireHeartPatternDef@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCFireHeartPatternDef@@PAV1@@std@@YAPAVCFireHeartPatternDef@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCFireHeartPatternDef@@IV1@@std@@YAPAVCFireHeartPatternDef@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0CFireHeartPatternDef@@QAE@ABV0@@Z
+??1CDefClassBase@@UAE@XZ
+??1CDefPointeeBase@@UAE@XZ
+?_M_set@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@IAEXPAVCFireHeartPatternDef@@00@Z
+?allocate@?$allocator@VCFireHeartPatternDef@@@std@@QAEPAVCFireHeartPatternDef@@I@Z
+?deallocate@?$allocator@VCFireHeartPatternDef@@@std@@QAEXPAVCFireHeartPatternDef@@I@Z
+?size@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QBEIXZ

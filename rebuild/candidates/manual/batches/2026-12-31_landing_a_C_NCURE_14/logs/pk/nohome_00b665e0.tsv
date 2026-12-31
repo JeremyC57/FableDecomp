@@ -1,0 +1,16 @@
+??0C2DBoxF@@QAE@MMMM@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0CRGBColour@@QAE@EEEE@Z
+??0CRenderStateScopedCaptureBlock@@QAE@XZ
+??0CSurface@@QAE@XZ
+??1CRenderStateScopedCaptureBlock@@QAE@XZ
+??1CSurface@@UAE@XZ
+?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+?PeekCameraState@CEngineCamera@@QAEABUCEngineCameraDesc@@XZ
+?SetFogEnable@CRenderStateManager@@QAEX_N@Z
+?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+?SetZBufferEnable@CRenderStateManager@@QAEX_N@Z
+?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z
+?tan@@YAMM@Z
+_tanf

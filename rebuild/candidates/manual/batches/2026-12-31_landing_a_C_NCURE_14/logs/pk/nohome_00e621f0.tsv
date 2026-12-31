@@ -1,0 +1,17 @@
+??$_Construct@VCScriptThing@@V1@@std@@YAXPAVCScriptThing@@ABV1@@Z
+??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??0C3DVector@@QAE@MMM@Z
+??0CBaseClass@@QAE@ABV0@@Z
+??0CRGBColour@@QAE@EEEE@Z
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1CScriptGameResourceObjectBase@@UAE@XZ
+??4CTimer@@QAEAAV0@J@Z
+??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+??D?$CCountedPointer@VCScriptThing@@@@QBEAAVCScriptThing@@XZ
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+?end@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ

@@ -37,8 +37,15 @@
 #define FABLE_RETAIL_CSALSW2D_INITPARAMS
 #define FABLE_RETAIL_CSALSW2D_SLOT_OVERRIDES
 #define FABLE_RETAIL_CSALSWVOICE_INLINE_CTOR
+#define FABLE_RETAIL_CCODAOBJECTBASE_ARRAY_NEW   // CCodaObjectBase::operator new[] / delete[]
 #include "engine/CSalSw2DVoice.h"
 
 CSalSw2DVoice::CSalSw2DVoice()
 {
+}
+
+namespace {
+// Fidelity: scaffolding, not retail. Slot 0 of the 2D voice's class table is the vector deleting destructor 0x00C3F6B0 (CSalPlatform::CreateSwVoices
+// 0x00C3F800 has `new CSalSw2DVoice[n]`); VC7.1 emits that form only in a unit with an array new of the class, else the scalar form. Never called, and static: it leaves no function in the object.
+static CSalSw2DVoice* CreateVoices(unsigned int count) { return new CSalSw2DVoice[count]; }
 }

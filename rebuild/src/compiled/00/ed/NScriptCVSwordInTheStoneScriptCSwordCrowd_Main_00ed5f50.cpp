@@ -3,6 +3,8 @@
 // Inline-budget: explicit spawned-thread constructor specialization keeps nested argument cleanup called at 0x00ED6AA1 while the final Sword cleanup expands at 0x00ED71C8; prior hand826 plain and budget forms failed.
 // Leaf: ?Main@CSwordCrowd@CV_SwordInTheStoneScript@NScript@@EAEXXZ
 // Retail: 0x00ED5F50, 5024 bytes, thiscall.
+// The map's tree is only called here: Fable.exe calls _Rb_tree::clear 0x00CD3699 / ~map 0x00CDBFB0, whose _M_erase 0x00CD344A and ~pair 0x00CD27B4 are size-optimized code of another unit.
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS

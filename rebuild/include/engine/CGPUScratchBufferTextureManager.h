@@ -41,6 +41,10 @@ public:
 #endif
     long AddScratchPool(long size);                                      // 0x00F370C0
 #endif
+#ifdef FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_PAGES
+    // Opt-in (rows 0x00F36F40, 0x00F37520, 0x00F386D0): Ego_r.pdb, Ego_d.pdb, FableWin.pdb ??1CGPUScratchBufferTextureManager@@UAE@XZ. Declaration only.
+    virtual ~CGPUScratchBufferTextureManager();                          // 0x00F37570
+#endif
     bool BeginShutdown();                                    // 0x00F37170
 #ifdef FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_ENDSHUTDOWN
     // NF172 opt-in (row 0x00B3AFF0): Ego_r.pdb 0x00B3C1D0 / FableWin.pdb 0x0316CC20 ?EndShutdown@CGPUScratchBufferTextureManager@@QAE_NXZ
@@ -84,6 +88,11 @@ public:
     void EndSurfaceUse(long handle);                                     // 0x00F36F30
 #endif
 private:
+#ifdef FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_PAGES
+    // Opt-in (the same three rows): Ego_r.pdb, Ego_d.pdb, FableWin.pdb ?FreeResourceEntry@CGPUScratchBufferTextureManager@@AAEXJ@Z, private.
+    // Declaration only.
+    void FreeResourceEntry(long index);                                  // 0x00F36F40
+#endif
 #ifdef FABLE_RETAIL_GPU_SCRATCH_RESOURCES_PASS29
 #ifdef FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_RESOURCEENTRY_ONE
 private:
@@ -104,8 +113,24 @@ public:
         unsigned long UseageFlags;
         ESurfacePool MemoryPool;
     };
+#ifdef FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_PAGES
+    // Opt-in (the same three rows): the two nested records written out. Members as in Ego_r.pdb; sizes 0x1C and 8 in
+    // Fable.exe, whose CArray has 12 bytes.
+    struct CResourcePage {
+        long ScratchPool;                                                // +0x00
+        CArray<long> ResourceList;                                       // +0x04
+        unsigned char* NextFreeBufferAddress;                            // +0x10
+        long FreeSpaceSize;                                              // +0x14
+        bool EnableAutoRestore;                                          // +0x18
+    };
+    struct CScratchPool {
+        unsigned char* Buffer;                                           // +0x00
+        long BufferSize;                                                 // +0x04
+    };
+#else
     struct CResourcePage;
     struct CScratchPool;
+#endif
     CArray<CResourceEntry> Resources;
     CArray<CResourcePage> MemoryPages;
     CArray<CScratchPool> ScratchPools;

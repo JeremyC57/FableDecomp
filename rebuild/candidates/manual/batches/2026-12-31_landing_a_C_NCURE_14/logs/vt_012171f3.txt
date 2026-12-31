@@ -1,0 +1,8 @@
+012171f3.obj ??_7CDeferredCommand@@6BCUnknown@@@ retail 012bf8d4 slots 4 OK notes 0
+  BOUND 012bf8d4 from the landed bindings; stored by the instruction at 00caf2ab
+  3 OK 00caf460 ??_ECDeferredCommand@@UAEPAXI@Z ??_G by name
+  END next table 012bf8e4 starts here, stored by the instruction at 00cafc22
+012171f3.obj ??_7CDeferredCommand@@6BIDeferredCommand@@@ retail 012bf8b8 slots 7 OK notes 0
+  BOUND 012bf8b8 from the landed bindings; stored by the instruction at 00caf2b1
+  END next table 012bf8d4 starts here, stored by the instruction at 00caf2ab
+GATE2 OK

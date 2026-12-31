@@ -1,0 +1,7 @@
+??A?$vector@_NV?$allocator@_N@std@@@std@@QAEAA_NI@Z
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ
+?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEPBVCCharString@@XZ
+?begin@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ
+?resize@?$vector@_NV?$allocator@_N@std@@@std@@QAEXI@Z

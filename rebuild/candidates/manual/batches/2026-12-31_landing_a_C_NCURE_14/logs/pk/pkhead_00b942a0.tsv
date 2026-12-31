@@ -1,0 +1,5 @@
+# leaf ?RenderSceneAndCheckVisibility@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@W4EEngineOcclusionLayer@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	?RenderCellAndCheck@CEngineSceneGrid@@QAEXW4EEngineRenderLayer@@KABVCEngineCamera@@AAVCEngineSceneRenderStats@@W4EEngineOcclusionLayer@@_N@Z
+NEQ	NEQ	00b97b60	a,b,c	strong	15	163	y	y	??A?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@std@@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@4@@std@@QAEAAVCEngineSceneRenderStats@@ABW4EEngineRenderLayer@@@Z
+NOADDR	NOADDR	-	-	static	52	-	n	n	??$Next@UCOuterNode@@@@YAPAUCOuterNode@@PAU0@@Z
+NOADDR	NOADDR	-	-	static	52	-	n	n	??$Next@UCMapNode@@@@YAPAUCMapNode@@PAU0@@Z

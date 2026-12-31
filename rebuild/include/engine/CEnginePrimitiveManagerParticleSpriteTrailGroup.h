@@ -42,6 +42,10 @@ public:
     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
+#if defined(FABLE_RETAIL_SPRITETRAILGROUP_RENDER_SINGLE_DECL) && !defined(FABLE_RETAIL_SPRITETRAILGROUP_RENDER_SINGLE_PASS28)
+    // Opt-in (row 0x00BBC130, which calls it): the declaration of the switch below without the shader members. No layout change.
+    void RenderSingleSpriteTrail(class CEngineSubPrimitiveBase& subprim, ERenderPassType render_pass);   // 0x00BBE090
+#endif
 private:
 #ifdef FABLE_RETAIL_SPRITETRAILGROUP_RENDER_SINGLE_PASS28
 public:

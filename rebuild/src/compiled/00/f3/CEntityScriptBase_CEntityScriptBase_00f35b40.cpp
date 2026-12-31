@@ -11,6 +11,8 @@
 // vptr, PImp CCountedPointer<CScriptThing> +4/+8 -- engine/CScriptThing.h flattens the vptr into a data member, so the
 // polymorphic classes are declared here).
 // Shape: /O2.
+// Inline-budget: auto_inline(off) round ~CEntityScriptBase -- the deleting destructor 0x00CDEBF0 calls it in retail; without the pragma
+//   VC7.1 expands it there (98 bytes v 30).
 #include "engine/CCountedPointer.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
@@ -21,6 +23,12 @@ inline CScriptThing::~CScriptThing() { }
 class CGameScriptInterfaceBase;
 // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
 #include "engine/CEntityScriptBase.h"
+#ifdef _MSC_VER
+#pragma auto_inline(off)
+#endif
 CEntityScriptBase::~CEntityScriptBase()
 {
 }
+#ifdef _MSC_VER
+#pragma auto_inline(on)
+#endif

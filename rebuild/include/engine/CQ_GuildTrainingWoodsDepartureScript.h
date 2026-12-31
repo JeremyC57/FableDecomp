@@ -50,7 +50,26 @@ public:
         virtual void OnPredicateFail();                                  // 0x00D62330
         virtual void Main();                                             // 0x00D647F0
     };
+#ifdef FABLE_RETAIL_CQ_GUILDTRAININGWOODSDEPARTURESCRIPT_SCORPIONHOME
+    // Opt-in (row 0x00D643A0 Main): the nested entity script written out. Ego_r.pdb: 36 bytes, the size the landed Alloc 0x00D63CC0 news; members,
+    // names and access of the functions as in Ego_r.pdb and FableWin.pdb.
+    class CScorpionHome : public CEntityScriptBase {
+    public:
+        CScorpionHome(CQ_GuildTrainingWoodsDepartureScript&, CScriptDataBase*, const CScriptThing&);
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_GuildTrainingWoodsDepartureScript&, CScriptDataBase*, const CScriptThing&); // 0x00D63CC0
+        virtual CScriptBase* GetParentScript() const;                    // 0x00D63D60
+        CQ_GuildTrainingWoodsDepartureScript* ParentClass;               // +0x14
+        CQ_SunnyvaleMasterData* PMasterData;                             // +0x18
+        long ScorpionsLeft;                                              // +0x1c
+        bool FlourishHint;                                               // +0x20
+    private:
+        virtual void Init();                                             // 0x00D63D80
+        virtual void OnPredicateFail();                                  // 0x00D63D70
+        virtual void Main();                                             // 0x00D643A0
+    };
+#else
     class CScorpionHome;                                                 // Main 0x00D643A0
+#endif
     class CArtifactThief : public CEntityScriptBase {
     public:
         CArtifactThief(CQ_GuildTrainingWoodsDepartureScript&, CScriptDataBase*, const CScriptThing&);

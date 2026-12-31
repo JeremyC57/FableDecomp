@@ -1,16 +1,54 @@
+// Links the row's object: CCodaContext::CreateListener() and its unwind row 0x01215020. The place count at +0x74 decides: above 0 a free listener of the list at +0x44, -1 a new one, anything else error -9 (kept only when there is none yet, and
+// reported). The listener is created (released again when that fails), a used place leaves the free chain, and the listener goes into the list. When the constructor breaks off, the memory is given back.
+// The members of the list, of the listener and of the context are bound here.
 #include <cstdio>
-#include <new>
+#include <cstring>
 #include <cstdlib>
-static long g_err = 0; static int g_rep = 0; static long g_repv = 0; static void Rep(long e) { ++g_rep; g_repv = e; } typedef void (*PFN)(long); static PFN g_pfn = Rep;
-static int g_take = 0, g_touch = 0, g_reg = 0, g_disc = 0, g_new = 0; static bool g_fail = false; static bool g_init = true; static long g_initv = 0;
-struct Ac { virtual void v0() {} unsigned char p[0x44]; long m48; bool Init() { return g_init; } }; static Ac g_pool_a; struct Ab { virtual void v0() {} unsigned char p[0x44]; Ab() { ++g_new; } }; struct Ma : Ab { long m48; Ma() : Ab(), m48(0x80000000) {} static void* operator new(size_t n) throw() { return g_fail ? 0 : std::malloc(n); } static void operator delete(void* p) { std::free(p); } };
-struct Pl { unsigned char b[0x30]; Ac* Take() { ++g_take; return g_take == 2 ? 0 : &g_pool_a; } void Touch() { ++g_touch; } void Reg(Ac* a) { ++g_reg; } };
-struct X { unsigned char p[0x44]; Pl pool; long budget; void Disc(Ac* a) { ++g_disc; } Ac* Create() { Ac* a = 0; if (budget > 0) a = pool.Take(); else if (budget == -1) a = (Ac*)new Ma; else if (g_err == 0) { g_err = -9; if (g_pfn) g_pfn(-9); } if (!a) return 0; if (!a->Init()) { Disc(a); a = 0; } if (budget > 0) pool.Touch(); pool.Reg(a); return a; } };
-static bool Check() { X* x = new X; x->budget = 1; if (x->Create() != &g_pool_a || g_take != 1 || g_touch != 1 || g_reg != 1) return false; if (x->Create() != 0 || g_take != 2 || g_reg != 1) return false; g_init = false; g_initv = 5; if (x->Create() != 0 || g_disc != 1 || g_reg != 2) return false; g_init = true; g_initv = 0; x->budget = -1; Ac* m = x->Create(); if (!m || g_new != 1 || g_reg != 3) return false; std::free(m); x->budget = 0; if (x->Create() != 0 || g_err != -9 || g_rep != 1 || g_repv != -9) return false; delete x; return true; }
-
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" void* const ListenerTable[];                                                // in the row's object
+static char g_log[16]; static int g_logs = 0; static void Log(char c) { if (g_logs < 15) g_log[g_logs++] = c; g_log[g_logs] = 0; }
+static int* g_nowhere = 0; static int Break() { *g_nowhere = 1; return 0; }                 // an exception, as a hardware fault
+static unsigned long g_context[0x40], g_new[24]; static void* g_free = 0; static void* g_added = 0; static bool g_made = true, g_full = false, g_break = false; static long g_told = 0;
+extern "C" long g_error; long g_error = 0; extern "C" unsigned long g_coda[0x40]; unsigned long g_coda[0x40];
+extern "C" void* __cdecl CodaMake(size_t size) { Log('N'); CHECK(size == 0x4C); return g_full ? 0 : &g_new[2]; }
+extern "C" void __cdecl CodaGive(void* p) { Log('F'); CHECK(p == &g_new[2]); }
+extern "C" void* __fastcall ObjectMake(void* self, int) { Log('O'); CHECK(self == &g_new[2]); if (g_break) Break(); std::memset(self, 0x33, 0x4C); return self; }
+extern "C" void* __fastcall GetFree(void* list, int) { Log('G'); CHECK(list == (char*)g_context + 0x44); return g_free; }
+extern "C" void __fastcall RemoveFree(void* list, int) { Log('R'); CHECK(list == (char*)g_context + 0x44); }
+extern "C" void __fastcall AddTo(void* list, int, void* what) { Log('A'); CHECK(list == (char*)g_context + 0x44); g_added = what; }
+extern "C" bool __fastcall CreateIt(void* self, int) { Log('C'); CHECK(self == g_free || self == &g_new[2]); return g_made; }
+extern "C" void __fastcall ReleaseIt(void* context, int, void* what) { Log('X'); CHECK(context == g_context && (what == g_free || what == &g_new[2])); }
+static void __stdcall Tell(long error) { Log('T'); g_told = error; }
+extern "C" void* __fastcall Row(void* self, int);
+#pragma comment(linker, "/alternatename:@Row@8=?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ")
+#pragma comment(linker, "/alternatename:_ListenerTable=??_7CCodaListener@@6B@")
+#pragma comment(linker, "/alternatename:_CodaMalloc=_CodaMake")
+#pragma comment(linker, "/alternatename:_CodaFree=_CodaGive")
+#pragma comment(linker, "/alternatename:?CODA_Error@@3HA=_g_error")
+#pragma comment(linker, "/alternatename:?CODA@@3VCCodaContext@@A=_g_coda")
+#pragma comment(linker, "/alternatename:??0CCodaObject@@QAE@XZ=@ObjectMake@8")
+#pragma comment(linker, "/alternatename:?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ=@GetFree@8")
+#pragma comment(linker, "/alternatename:?RemoveFree@CCodaObjectList@@QAEXXZ=@RemoveFree@8")
+#pragma comment(linker, "/alternatename:?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z=@AddTo@12")
+#pragma comment(linker, "/alternatename:?Create@CCodaListener@@QAE_NXZ=@CreateIt@8")
+#pragma comment(linker, "/alternatename:?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z=@ReleaseIt@12")
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+#pragma comment(linker, "/alternatename:??1CCodaListener@@UAE@XZ=_Never")
+static void* Run(long places) { g_logs = 0; g_log[0] = 0; g_added = &g_logs; g_context[0x74 / 4] = (unsigned long)places; return Row(g_context, 0); }
 int main()
 {
-    if (!Check()) { std::printf("00c3dcd0_TEST FAIL\n"); return 1; }
+    int item[4], i, caught = 0; void* a = &item[1];
+    g_free = a; CHECK(Run(1) == a && std::strcmp(g_log, "GCRA") == 0 && g_added == a); CHECK(Run(0x7FFFFFFF) == a && std::strcmp(g_log, "GCRA") == 0);
+    g_made = false; CHECK(Run(3) == 0 && std::strcmp(g_log, "GCXRA") == 0 && g_added == 0); g_made = true; g_free = 0; CHECK(Run(1) == 0 && std::strcmp(g_log, "G") == 0);
+    for (i = 0; i < 24; ++i) g_new[i] = 0x5A5A5A5A;
+    CHECK(Run(-1) == &g_new[2] && std::strcmp(g_log, "NOCA") == 0 && g_added == &g_new[2]); for (i = 0; i < 24; ++i) CHECK(g_new[i] == (i < 2 || i > 20 ? 0x5A5A5A5A : i == 2 ? (unsigned long)ListenerTable : i == 20 ? 0x80000000 : 0x33333333));
+    g_made = false; CHECK(Run(-1) == 0 && std::strcmp(g_log, "NOCXA") == 0 && g_added == 0); g_made = true; g_full = true; CHECK(Run(-1) == 0 && std::strcmp(g_log, "N") == 0); g_full = false;
+    g_error = 0; g_coda[0x7C / 4] = 0; CHECK(Run(0) == 0 && g_log[0] == 0 && g_error == -9);
+    g_error = 0; g_coda[0x7C / 4] = (unsigned long)Tell; CHECK(Run(-2) == 0 && std::strcmp(g_log, "T") == 0 && g_told == -9 && g_error == -9); g_error = 5; CHECK(Run(0) == 0 && g_log[0] == 0 && g_error == 5);
+    g_break = true; __try { Run(-1); } __except (1) { ++caught; } CHECK(caught == 1 && std::strcmp(g_log, "NOF") == 0);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("01215020_TEST PASS\n");
     return 0;
 }

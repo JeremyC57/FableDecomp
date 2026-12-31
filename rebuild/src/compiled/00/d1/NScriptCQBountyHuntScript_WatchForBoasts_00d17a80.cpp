@@ -36,6 +36,7 @@
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY   // ~CSpawnedFuncBase 0x00CDD4C0 is called by the deleting destructor 0x00D13110
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_CQ_BOUNTYHUNTSCRIPT_BOASTS
 #include "fable_string.h"
@@ -46,6 +47,15 @@
 #include "engine/CQ_BountyHuntScript.h"
 #include "engine/CSpawnedFuncBase.h"
 #include "engine/CSpawnedFunc.h"
+
+// The deleting destructor of CSpawnedFunc<CQ_BountyHuntScript> 0x00D13110 is a speed copy, the one of pair<long, CCharString> 0x004DA68A a
+// size-optimised one. VC7.1 gives ??_G of a class template the mode at the end of the file, but with a specialized constructor the mode at the
+// declaration after it: the constructor (text of engine/CSpawnedFunc.h) is specialized here and the file ends in optimize("s").
+template <> inline CSpawnedFunc<NScript::CQ_BountyHuntScript>::CSpawnedFunc(const CCharString& name, unsigned long id,
+    NScript::CQ_BountyHuntScript* pclass, void (NScript::CQ_BountyHuntScript::*func)())
+    : CSpawnedFuncBase(name, id), Func(func), PClass(pclass)
+{
+}
 
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
 inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
@@ -90,3 +100,6 @@ void NScript::CQ_BountyHuntScript::WatchForBoasts()
         ScriptGameInterface(Game)->NewScriptFrame();
     }
 }
+#ifdef _MSC_VER
+#pragma optimize("s", on)      // for the deleting destructor of pair<long, CCharString> 0x004DA68A, see above
+#endif

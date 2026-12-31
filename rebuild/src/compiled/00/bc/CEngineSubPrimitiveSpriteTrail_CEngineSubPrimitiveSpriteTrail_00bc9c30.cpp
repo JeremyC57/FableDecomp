@@ -11,26 +11,5 @@
 //   NextSubPrimitive +0x10 cleared; RenderFlags / Alpha / Manager left for the renderer); the base's own vptr store is dead and
 //   dropped, leaving only the derived one. Both destructors are compiler-generated (the ??_G at slot 0 calls
 //   ~CBaseClassNonCopyable 0x0099A300 directly).
-#include "engine/CBaseClassNonCopyable.h"
-// RTTI: CEngineInternalPrimitiveSpriteTrail : CEngineInternalPrimitiveBase at offset 0 (members not touched here;
-// engine/CEngineInternalPrimitiveBase.h includes <stddef.h>, which hangs cl in this lane -- header debt).
-class CEngineInternalPrimitiveBase { };
-class CEngineInternalPrimitiveSpriteTrail : public CEngineInternalPrimitiveBase { };
-class CEnginePrimitiveManager;
-class CEngineSubPrimitiveBase : public CBaseClassNonCopyable {   // Ego_r.pdb, 0x18 bytes
-public:
-    CEngineSubPrimitiveBase(CEngineInternalPrimitiveBase* parent) : Parent(parent), NextSubPrimitive(0) { }
-    unsigned long RenderFlags;                           // +0x04
-    unsigned char Alpha;                                 // +0x08
-    CEngineInternalPrimitiveBase* Parent;                // +0x0C
-    CEngineSubPrimitiveBase* NextSubPrimitive;           // +0x10
-    CEnginePrimitiveManager* Manager;                    // +0x14
-};
-class CEngineSubPrimitiveSpriteTrail : public CEngineSubPrimitiveBase {
-public:
-    CEngineSubPrimitiveSpriteTrail(CEngineInternalPrimitiveSpriteTrail* parent);
-};
-CEngineSubPrimitiveSpriteTrail::CEngineSubPrimitiveSpriteTrail(CEngineInternalPrimitiveSpriteTrail* parent)
-    : CEngineSubPrimitiveBase(parent)
-{
-}
+// TU: an inline constructor (FableWin.pdb lists it in Engine_Primitive_Manager_Sprite_Trails.obj right behind RenderPrimitive 0x00BCA6B0, which calls it). The file of that function writes this copy (thin row).
+#include "../src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_RenderPrimitive_00bca6b0.cpp"

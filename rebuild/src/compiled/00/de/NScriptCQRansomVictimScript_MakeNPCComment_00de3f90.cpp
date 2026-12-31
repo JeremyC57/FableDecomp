@@ -21,62 +21,14 @@
 extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
 void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
 #include "engine/CCountedPointer.h"
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 #include "engine/C3DVector.h"
-struct CScriptThingImpl {
-    virtual void i000();
-    virtual void i001();
-    virtual void i002();
-    virtual void i003();
-    virtual void i004();
-    virtual void i005();
-    virtual const C3DVector& GetPos() const;            // imp slot 6 (+0x18)
-    virtual void i007(); virtual void i008(); virtual void i009(); virtual void i010(); virtual void i011(); virtual void i012(); virtual void i013(); virtual void i014(); virtual void i015(); virtual void i016(); virtual void i017(); virtual void i018(); virtual void i019(); virtual void i020(); virtual void i021(); virtual void i022(); virtual void i023(); virtual void i024(); virtual void i025(); virtual void i026(); virtual void i027(); virtual void i028(); virtual void i029(); virtual void i030(); virtual void i031(); virtual void i032(); virtual void i033(); virtual void i034(); virtual void i035(); virtual void i036(); virtual void i037(); virtual void i038(); virtual void i039(); virtual void i040(); virtual void i041(); virtual void i042(); virtual void i043(); virtual void i044(); virtual void i045(); virtual void i046(); virtual void i047(); virtual void i048(); virtual void i049(); virtual void i050(); virtual void i051(); virtual void i052(); virtual void i053(); virtual void i054(); virtual void i055(); virtual void i056(); virtual void i057(); virtual void i058(); virtual void i059(); virtual void i060(); virtual void i061(); virtual void i062(); virtual void i063(); virtual void i064(); virtual void i065(); virtual void i066(); virtual void i067(); virtual void i068(); virtual void i069();
-    virtual void SetToKillOnLevelUnload(bool kill);     // imp slot 70 (+0x118)
-    virtual void i071(); virtual void i072(); virtual void i073(); virtual void i074(); virtual void i075(); virtual void i076(); virtual void i077();
-    virtual bool IsEqualTo(const CScriptThingImpl* other) const;   // imp slot 78 (+0x138)
-};
-#include "engine/fable_slot_types.h"
-class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C
-protected:
-    static C3DVector NullCoord;                          // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A
-public:
-    
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 5
-#include "engine/CScriptThingSlots.h"
-    virtual const C3DVector& GetPos() const             // slot 6 (+0x18) 0x004AA980
-    {
-        // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
-        const CScriptThingImpl* imp = PImp.Data;
-        if (imp == 0)
-            return NullCoord;
-        return imp->GetPos();
-    }
-#define FABLE_SLOT_FIRST 7
-#define FABLE_SLOT_LAST 69
-#include "engine/CScriptThingSlots.h"
-virtual void SetToKillOnLevelUnload(bool kill)      // slot 70 (+0x118) 0x004AB0C0
-    {
-        if (PImp.Data)
-            PImp.Data->SetToKillOnLevelUnload(kill);
-    }
-#define FABLE_SLOT_FIRST 71
-#define FABLE_SLOT_LAST 78
-#include "engine/CScriptThingSlots.h"
-    CCountedPointer<CScriptThingImpl> PImp;             // +0x04 Data, +0x08 Info
-#ifdef THING_INLINE_COPY
-    CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) {}
-#else
-    CScriptThing(const CScriptThing& other);            // 0x004ABE90
-#endif
-    CScriptThing() {}
-    FABLE_FORCEINLINE bool operator==(const CScriptThing& other) const { return PImp.Data->IsEqualTo(other.PImp.Data); }
-    FABLE_FORCEINLINE bool operator!=(const CScriptThing& other) const { return !PImp.Data->IsEqualTo(other.PImp.Data); }
-    FABLE_FORCEINLINE CScriptThing& operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-    ~CScriptThing() {}
-};
-// agentNF60: std::vector is the shared STLport 4.6 vector (stlport/fable_containers.h; was a local namespace-std stand-in).
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_EQUAL
+#include "engine/CScriptThing.h"
+inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+FABLE_FORCEINLINE CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+inline CScriptThing::~CScriptThing() { }
+FABLE_FORCEINLINE bool CScriptThing::operator!=(const CScriptThing& other) const { return !PImp->IsEqualTo(*other.PImp); }
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #include "stlport/fable_containers.h"
 CCharString __fastcall operator+(const char* left, const CCharString& right);          // 0x0099F690
@@ -84,15 +36,10 @@ CCharString __fastcall operator+(const CCharString& left, const char* right);   
 CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
-class CTimer { public:
-    long Index;
-    FABLE_FORCEINLINE ~CTimer() { pDSTGame->DeregisterTimer(Index); }   // 0x00CD4470
-    void Set(long time) { pDSTGame->SetTimer(Index, time); }
-    long Get() const { return pDSTGame->GetTimer(Index); }
-};
+#define FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
+#include "engine/CTimer.h"
 // agentNF60: the local CScriptDef model named these members descriptively; engine/CScriptDef.h (Ego_r / FableWin names at the
 //   retail offsets) names them: NPCCommentInterval -> NPC_COMMENT_FREQUENCY (+0x50).
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -100,23 +47,9 @@ class CTimer { public:
 #include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
-enum ENPCComment { NPC_COMMENT_VICTIM, NPC_COMMENT_GUARD };
-namespace NScript {
-class CQ_RansomVictimScript : public CScriptBase {
-public:
-    CGameScriptInterface* Game;                         // +0x40
-    void*                 PMasterData;                  // +0x44
-    bool QuestStartScreened;                            // +0x48
-    bool MissionSucceeded;                              // +0x49
-    bool MissionFailed;                                 // +0x4a
-    bool RescuedVictim;                                 // +0x4b
-    unsigned char _pad4c[0x68 - 0x4c];
-    CTimer NPCCommentTimer;                             // +0x68
-    bool MakeNPCComment(const CCharString& name, const CScriptThing& npc, ENPCComment comment);
-};
-} // namespace NScript
-using NScript::CQ_RansomVictimScript;
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_CQ_RANSOMVICTIMSCRIPT_NPCCOMMENT
+#include "engine/CQ_RansomVictimScript.h"
 
 bool NScript::CQ_RansomVictimScript::MakeNPCComment(const CCharString& name, const CScriptThing& npc, ENPCComment comment)
 {
@@ -127,7 +60,7 @@ bool NScript::CQ_RansomVictimScript::MakeNPCComment(const CCharString& name, con
             return false;
         return false;
     }
-    if (NPCCommentTimer.Get() > 0) {
+    if (NPCCommentTimer.GetTime() > 0) {
         if (IsActiveThreadTerminating())
             return false;
         return false;
@@ -155,6 +88,6 @@ bool NScript::CQ_RansomVictimScript::MakeNPCComment(const CCharString& name, con
             Game->AddLineToConversation(conversation, "TEXT_QST_B06_PRE_RESC_" + other.GetDataString() + "_" + name + "_RESPONSE", false, other, Game->GetHero());
         }
     }
-    NPCCommentTimer.Set(pGlobalScriptDef->NPC_COMMENT_FREQUENCY);
+    NPCCommentTimer = pGlobalScriptDef->NPC_COMMENT_FREQUENCY;
     return true;
 }

@@ -8,84 +8,13 @@
 //   the manifest label "_Med3<pair<CCharString,CCharString>*, CKeyPairCompareLess<...> >" is a propagated Dinkumware spelling.
 // Shape: STLport 4.6 _algo.c __median verbatim (nested if/else returning a, b or c); CKeyPairCompareLess::operator() and
 //   CCharString::operator< inline (equal data -> false, null left -> true, null right -> false, else the data compare).
-class CCharString;
-template <class T> class CBasicString {
-public:
-    T* m_pData;
-#pragma auto_inline(off)
-    // 0x00429950 (landed): the real body as a same-TU noinline function, as the STLport-over-CCharString rule asks.
-    __declspec(noinline) bool operator<(const CBasicString& other) const
-    {
-        const T* b = other.m_pData;
-        const T* a = m_pData;
-        for (;;) {
-            if (*a == 0 && *b == 0)
-                return false;
-            if (*a < *b)
-                return true;
-            if (*a > *b)
-                return false;
-            ++a;
-            ++b;
-        }
-    }
-#pragma auto_inline(on)
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+#define FABLE_RETAIL_STLP_INTROSORT_LOOP
+#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
+#include "engine/CVectorMap.h"
+#include "engine/CScriptInfo.h"
 
-class CCharString {
-public:
-    CBasicString<char>* PStringData;
-    bool operator<(const CCharString& other) const
-    {
-        if (other.PStringData == PStringData)
-            return false;
-        if (PStringData == 0)
-            return true;
-        if (other.PStringData == 0)
-            return false;
-        return *PStringData < *other.PStringData;
-    }
-};
-
-class CScriptInfo {                                     // Ego_r: 20 bytes
-public:
-    void* AllocFunc;
-    void* MasterScriptDataAlloc;
-    CCharString Name;
-    long ID;
-    bool MasterScript;
-};
-namespace std {
-template <class _T1, class _T2> struct pair {
-    _T1 first;
-    _T2 second;
-};
-}
-
-template <class K, class V> class CKeyPairCompareLess {
-public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
-};
-
-namespace std {
-template <class _Tp, class _Compare>
-const _Tp& __fastcall __median(const _Tp& __a, const _Tp& __b, const _Tp& __c, _Compare __comp)
-{
-    if (__comp(__a, __b))
-        if (__comp(__b, __c))
-            return __b;
-        else if (__comp(__a, __c))
-            return __c;
-        else
-            return __a;
-    else if (__comp(__a, __c))
-        return __a;
-    else if (__comp(__b, __c))
-        return __c;
-    else
-        return __b;
-}
-}
-
-template const std::pair<CCharString, CScriptInfo >& __fastcall std::__median<std::pair<CCharString, CScriptInfo >, CKeyPairCompareLess<CCharString, CScriptInfo > >(
-    const std::pair<CCharString, CScriptInfo >&, const std::pair<CCharString, CScriptInfo >&, const std::pair<CCharString, CScriptInfo >&, CKeyPairCompareLess<CCharString, CScriptInfo >);
+typedef std::pair<CCharString, CScriptInfo> CScriptInfoEntry;
+template const CScriptInfoEntry& __fastcall std::__median(const CScriptInfoEntry&, const CScriptInfoEntry&, const CScriptInfoEntry&, CKeyPairCompareLess<CCharString, CScriptInfo>);

@@ -27,6 +27,8 @@
 //   (NEQ to retail 0x00CD3D2E: retail's is size-compiled, 118 bytes); the leaf is unchanged and calls the external symbol, which the
 //   landed owner row 0x00CD3D2E defines under the same four-argument STLport spelling (NF350 respell).
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+// _M_erase 0x00CD344A stays declared only, as operator[]: its home and ~pair 0x00CD27B4 below it are size-optimized code of the owner rows (NF178b).
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"

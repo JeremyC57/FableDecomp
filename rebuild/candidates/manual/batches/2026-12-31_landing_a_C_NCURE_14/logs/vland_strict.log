@@ -1,0 +1,170 @@
+addr       parity           behav  name
+00401400   WARN STANDIN_LEAF ??_I@YGXPAXIHP6EX0@Z@Z (catalog _global::`vector_destructor_iterator'; names another function)
+00401400   MATCH            PASS   `vector_destructor_iterator'
+00afe9b0   RELOCATION_MATCH PASS   SetPrimitiveInfo
+00b4a700   RELOCATION_MATCH PASS   Render
+00b8ec90   WARN STANDIN_LEAF ??4?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@QAEAAU01@ABU01@@Z (catalog SCountedRecord_00b8ec90::operator=; names another function)
+00b8ec90   RELOCATION_MATCH PASS   operator=
+00b985d0   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@QAEAAU01@XZ -> 00b95b20 labelled 'CRetailTreeIterator::Increment'
+00b985d0   RELOCATION_MATCH PASS   insert_unique
+00bdf100   RELOCATION_MATCH PASS   CalcBoundingSphereAndFadeDistanceFromChildren
+00c3dcd0   WARN RELOC_NAME: ?Create@CCodaListener@@QAE_NXZ -> 00c40410 labelled 'CVtable_012B5A80::Init'
+00c3dcd0   WARN RELOC_NAME: ?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z -> 00c3d660 labelled 'CAudioEventManager_00c3d660::DiscardMorphEvent'
+00c3dcd0   WARN STANDIN_LEAF ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ (catalog CTCHeroStats::CTCHeroStats::CreateCharacterMorphAction; names another function)
+00c3dcd0   RELOCATION_MATCH PASS   CreateCharacterMorphAction
+00c3f760   RELOCATION_MATCH PASS   CSalSw2DVoice
+00c74f60   RELOCATION_MATCH PASS   CFloatAllpassSection
+00cd34c5   RELOCATION_MATCH PASS   insert_unique
+00d17a80   WARN RELOC_NAME: ??_G?$pair@JVCCharString@@@std@@QAEPAXI@Z -> 004da68a labelled 'std::pair<long,CCharString>::`scalardeletingdestructor''
+00d17a80   RELOCATION_MATCH PASS   WatchForBoasts
+00d347b0   RELOCATION_MATCH PASS   Init
+00d4c720   RELOCATION_MATCH PASS   Main
+00de6730   RELOCATION_MATCH PASS   PlayCutscene
+00e137b0   RELOCATION_MATCH PASS   Outro
+00e54990   RELOCATION_MATCH PASS   Init
+00e6bc50   RELOCATION_MATCH PASS   Main
+00e8a2b0   RELOCATION_MATCH PASS   FightWarmupRounds
+00e9be60   RELOCATION_MATCH PASS   Duel
+00ed5f50   RELOCATION_MATCH PASS   Main
+00f33d90   RELOCATION_MATCH PASS   resize
+00f3a890   RELOCATION_MATCH PASS   CalcBestCompressionForBlock
+01228ed8   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'CrimeText''
+01215220   RELOCATION_MATCH PASS   Unwind@01215220
+012171f3   RELOCATION_MATCH PASS   Unwind@012171f3
+
+WINS: 25
+  00401400 MATCH _global::??_I@YGXPAXIHP6EX0@Z@Z
+  00afe9b0 RELOCATION_MATCH NParticleEngine::CParticle::?SetPrimitiveInfo@CParticle@NParticleEngine@@QAEXJJABVCEnginePrimitiveHandle@@J@Z
+  00b4a700 RELOCATION_MATCH CEnginePrimitiveRenderer2D::?Render@CEnginePrimitiveRenderer2D@@UAEXABVCEngineComponentRenderParams@@@Z
+  00b8ec90 RELOCATION_MATCH SCountedRecord_00b8ec90::??4?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@QAEAAU01@ABU01@@Z
+  00b985d0 RELOCATION_MATCH std::_Rb_tree::?insert_unique@?$_Rb_tree@JU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@2@U32@ABU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@2@@Z
+  00bdf100 RELOCATION_MATCH CLocalDetailCacheMap::CQuadTreeElement::?CalcBoundingSphereAndFadeDistanceFromChildren@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ
+  00c3dcd0 RELOCATION_MATCH CTCHeroStats::?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+  00c3f760 RELOCATION_MATCH CSalSw2DVoice::??0CSalSw2DVoice@@QAE@XZ
+  00c74f60 RELOCATION_MATCH CFloatAllpassSection::??0CFloatAllpassSection@@QAE@XZ
+  00cd34c5 RELOCATION_MATCH std::_Rb_tree<int, std::pair<int const, CCharString>, std::_Select1st<std::pair<int const, CCharString> >, std::less<int >, std::allocator<std::pair<int const, CCharString> > >::?insert_unique@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHVCCharString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBHVCCharString@@@std@@@2@@2@U32@ABU?$pair@$$CBHVCCharString@@@2@@Z
+  00d17a80 RELOCATION_MATCH NScript::CQ_BountyHuntScript::?WatchForBoasts@CQ_BountyHuntScript@NScript@@QAEXXZ
+  00d347b0 RELOCATION_MATCH NScript::CQ_FireHeartScript::?Init@CQ_FireHeartScript@NScript@@UAEXXZ
+  00d4c720 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CSkillApprentice::?Main@CSkillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ
+  00de6730 RELOCATION_MATCH NScript::CQ_RansomVictimScript::?PlayCutscene@CQ_RansomVictimScript@NScript@@QAEXVCCharString@@0@Z
+  00e137b0 RELOCATION_MATCH NScript::CQ_WaspBossScript::?Outro@CQ_WaspBossScript@NScript@@QAEXXZ
+  00e54990 RELOCATION_MATCH NScript::CV_BookCollectingScript::?Init@CV_BookCollectingScript@NScript@@UAEXXZ
+  00e6bc50 RELOCATION_MATCH NScript::CV_ChapelOfEvilScript::CCOE_AcolyteEvil::?Main@CCOE_AcolyteEvil@CV_ChapelOfEvilScript@NScript@@EAEXXZ
+  00e8a2b0 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::CTyler::?FightWarmupRounds@CTyler@CV_FisticuffsClubScript@NScript@@AAEXXZ
+  00e9be60 RELOCATION_MATCH NScript::CV_HeroDuelScript::?Duel@CV_HeroDuelScript@NScript@@QAEXXZ
+  00ed5f50 RELOCATION_MATCH NScript::CV_SwordInTheStoneScript::CSwordCrowd::?Main@CSwordCrowd@CV_SwordInTheStoneScript@NScript@@EAEXXZ
+  00f33d90 RELOCATION_MATCH std::vector<CFireHeartPatternDef, std::allocator<CFireHeartPatternDef>>::?resize@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QAEXI@Z
+  00f3a890 RELOCATION_MATCH CRangeCompressor::?CalcBestCompressionForBlock@CRangeCompressor@@AAEJABV?$CArray@K@@JAAUCScriptEntry@1@@Z
+  01228ed8 RELOCATION_MATCH _global::_$E2
+  01215220 RELOCATION_MATCH _global::Unwind@01215220
+  012171f3 RELOCATION_MATCH _global::Unwind@012171f3
+addr       parity           behav  name
+00ae9450   RELOCATION_MATCH PASS   CCountedPointer
+00b39fb0   RELOCATION_MATCH PASS   UpdatePrimitives
+00b665e0   RELOCATION_MATCH PASS   GetEnvironmentMap
+00b8f950   RELOCATION_MATCH PASS   insert
+00bb1760   WARN STANDIN_LEAF ??_GCEngineSubPrimitive2DSprite@@UAEPAXI@Z (catalog CEngineSubPrimitive2DSprite::`scalar_deleting_destructor'; names another function)
+00bb1760   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c3ce50   WARN STANDIN_LEAF ??0CCodaListener@@QAE@XZ (catalog CMorphAction_00c3dcd0::CMorphAction_00c3dcd0; names another function)
+00c3ce50   RELOCATION_MATCH PASS   CMorphAction_00c3dcd0
+00c3f600   RELOCATION_MATCH PASS   CSalSwVoice
+00c73790   RELOCATION_MATCH PASS   CRegistryKey
+00c754a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cdedb0   RELOCATION_MATCH PASS   CCountedPointer
+00d2ed20   RELOCATION_MATCH PASS   Main
+00d39330   RELOCATION_MATCH PASS   PlayCutscene
+00d4efe0   RELOCATION_MATCH PASS   Main
+00debef0   RELOCATION_MATCH PASS   Main
+00e2ab60   RELOCATION_MATCH PASS   CV_AmbushScamScript
+00e621f0   RELOCATION_MATCH PASS   SetHenchmanAsHired
+00e6da80   RELOCATION_MATCH PASS   TortureVictim
+00e9a970   RELOCATION_MATCH PASS   FirstFleeCutscene
+00eb3ba0   RELOCATION_MATCH PASS   AttackHero
+00ee8870   RELOCATION_MATCH PASS   OakValeFire
+00f35b40   RELOCATION_MATCH PASS   ~CEntityScriptBase
+00f3faf0   RELOCATION_MATCH PASS   resize
+0122a20a   RELOCATION_MATCH PASS   StateGroupInfo''
+012171e0   RELOCATION_MATCH PASS   Unwind@012171e0
+00e32310   RELOCATION_MATCH PASS   ~CV_AmbushScamScript
+
+WINS: 25
+  00ae9450 RELOCATION_MATCH CCountedPointer<NParticleEngine::CParticleEmitter>::??0?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z
+  00b39fb0 RELOCATION_MATCH CEnginePrimitiveAttachmentManager::?UpdatePrimitives@CEnginePrimitiveAttachmentManager@@QAEXABV?$CArray@PAVCEngineCamera@@@@M@Z
+  00b665e0 RELOCATION_MATCH CEngineSkyRenderer::?GetEnvironmentMap@CEngineSkyRenderer@@QAEXPAVCTexture@@ABVCEngineComponentRenderParams@@@Z
+  00b8f950 RELOCATION_MATCH std::vector::?insert@?$vector@U?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@V?$allocator@U?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@@2@@std@@QAEPAU?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@2@PAU32@ABU32@@Z
+  00bb1760 RELOCATION_MATCH CEngineSubPrimitive2DSprite::??_GCEngineSubPrimitive2DSprite@@UAEPAXI@Z
+  00c3ce50 RELOCATION_MATCH CMorphAction_00c3dcd0::??0CCodaListener@@QAE@XZ
+  00c3f600 RELOCATION_MATCH CSalSwVoice::??0CSalSwVoice@@QAE@XZ
+  00c73790 RELOCATION_MATCH CRegistryKey::??0CRegistryKey@@QAE@XZ
+  00c754a0 RELOCATION_MATCH CFloatDiffuser::??_GCFloatDiffuser@@UAEPAXI@Z
+  00cdedb0 RELOCATION_MATCH CCountedPointer<CEntityScriptBase>::??0?$CCountedPointer@VCEntityScriptBase@@@@QAE@PAVCEntityScriptBase@@@Z
+  00d2ed20 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameScythe::?Main@CEndGameScythe@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ
+  00d39330 RELOCATION_MATCH NScript::CQ_FireHeartScript::?PlayCutscene@CQ_FireHeartScript@NScript@@QAEXVCCharString@@@Z
+  00d4efe0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CWillApprentice::?Main@CWillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ
+  00debef0 RELOCATION_MATCH NScript::CQ_RansomVictimChiefsHouseScript::?Main@CQ_RansomVictimChiefsHouseScript@NScript@@UAEXXZ
+  00e2ab60 RELOCATION_MATCH NScript::CV_AmbushScamScript::??0CV_AmbushScamScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e621f0 RELOCATION_MATCH NScript::CV_BodyGuardScript::CBodyGuard::?SetHenchmanAsHired@CBodyGuard@CV_BodyGuardScript@NScript@@AAEX_N@Z
+  00e6da80 RELOCATION_MATCH NScript::CV_ChapelOfEvilScript::?TortureVictim@CV_ChapelOfEvilScript@NScript@@QAEXAAVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@1@Z
+  00e9a970 RELOCATION_MATCH NScript::CV_HeroDuelScript::?FirstFleeCutscene@CV_HeroDuelScript@NScript@@QAEXXZ
+  00eb3ba0 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistSheriffGuard::?AttackHero@CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+  00ee8870 RELOCATION_MATCH NScript::CCS_OakValeRevisitedScript::?OakValeFire@CCS_OakValeRevisitedScript@NScript@@QAEXXZ
+  00f35b40 RELOCATION_MATCH _global::??1CEntityScriptBase@@UAE@XZ
+  00f3faf0 RELOCATION_MATCH std::vector::?resize@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXIABV?$CArray@G@@@Z
+  0122a20a RELOCATION_MATCH CAIBrain::_$E2
+  012171e0 RELOCATION_MATCH _global::Unwind@012171e0
+  00e32310 RELOCATION_MATCH NScript::CV_AmbushScamScript::??1CV_AmbushScamScript@NScript@@UAE@XZ
+addr       parity           behav  name
+00af5090   RELOCATION_MATCH PASS   ClearParticle
+00b3eca0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b73760   RELOCATION_MATCH PASS   CEngineWaterRenderer
+00b975e0   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAEAAU01@XZ -> 00b95b70 labelled 'CRetailTreeIterator::Increment'
+00b975e0   RELOCATION_MATCH PASS   insert_unique
+00bc9b80   RELOCATION_MATCH PASS   FindID
+00c3d7b0   RELOCATION_MATCH PASS   ~CCodaListener
+00c3f640   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c739c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c94490   RELOCATION_MATCH PASS   vp_quantize_couple_memo
+00ce10b0   RELOCATION_MATCH PASS   CCountedPointer
+00d321c0   RELOCATION_MATCH PASS   JackOfBladesBossFightCutscene
+00d4a270   RELOCATION_MATCH PASS   Main
+00d51520   RELOCATION_MATCH PASS   Main
+00e0a820   RELOCATION_MATCH PASS   TurnToBalv
+00e322f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e64210   RELOCATION_MATCH PASS   Main
+00e78100   RELOCATION_MATCH PASS   PlayCutscene
+00e9b240   RELOCATION_MATCH PASS   DuelLost
+00ed0b10   RELOCATION_MATCH PASS   DoLeavingCutscene
+00f2d6e0   RELOCATION_MATCH PASS   Transfer
+00f38990   RELOCATION_MATCH PASS   CSurfaceCompositor
+0121a7ca   WARN RELOC_NAME: _$E2 -> 01228ed8 labelled '`anonymous namespace'::`dynamic atexit destructor for 'CrimeText'''
+0121a7ca   RELOCATION_MATCH PASS   `dynamic initializer for 'CrimeText''
+01215020   RELOCATION_MATCH PASS   Unwind@01215020
+012171e8   RELOCATION_MATCH PASS   Unwind@012171e8
+0122adb0   RELOCATION_MATCH PASS   _$E2
+
+WINS: 25
+  00af5090 RELOCATION_MATCH NParticleEngine::CParticleSystem::?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z
+  00b3eca0 RELOCATION_MATCH CEngineResourceManager::??_GCEngineResourceManager@@UAEPAXI@Z
+  00b73760 RELOCATION_MATCH CEngineWaterRenderer::??0CEngineWaterRenderer@@QAE@ABVCEngineInit@@@Z
+  00b975e0 RELOCATION_MATCH std::_Rb_tree::?insert_unique@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@2@U32@ABU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@2@@Z
+  00bc9b80 RELOCATION_MATCH CEngineTreeFilerBase::?FindID@CEngineTreeFilerBase@@QAEKPAK@Z
+  00c3d7b0 RELOCATION_MATCH CCodaListener::??1CCodaListener@@UAE@XZ
+  00c3f640 RELOCATION_MATCH CSalSwVoice::??_GCSalSwVoice@@UAEPAXI@Z
+  00c739c0 RELOCATION_MATCH CRegistryKey::??_GCRegistryKey@@UAEPAXI@Z
+  00c94490 RELOCATION_MATCH _global::@_vp_quantize_couple_memo@20
+  00ce10b0 RELOCATION_MATCH CCountedPointer<CActiveEntityScriptBase>::??0?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@PAVCActiveEntityScriptBase@@@Z
+  00d321c0 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::?JackOfBladesBossFightCutscene@CQ_EndGameBossBattleScript@NScript@@QAEXXZ
+  00d4a270 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CCombatApprentice::?Main@CCombatApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ
+  00d51520 RELOCATION_MATCH NScript::CQ_GuildTrainingPreMeleeScript::?Main@CQ_GuildTrainingPreMeleeScript@NScript@@UAEXXZ
+  00e0a820 RELOCATION_MATCH NScript::CQ_TraderEscortScript::?TurnToBalv@CQ_TraderEscortScript@NScript@@QAEXVCScriptThing@@@Z
+  00e322f0 RELOCATION_MATCH NScript::CV_AmbushScamScript::??_GCV_AmbushScamScript@NScript@@UAEPAXI@Z
+  00e64210 RELOCATION_MATCH NScript::CV_ChickenKickingScript::CKickedChicken::?Main@CKickedChicken@CV_ChickenKickingScript@NScript@@EAEXXZ
+  00e78100 RELOCATION_MATCH NScript::CV_ExposeMayorScript::?PlayCutscene@CV_ExposeMayorScript@NScript@@QAEXVCCharString@@_N0@Z
+  00e9b240 RELOCATION_MATCH NScript::CV_HeroDuelScript::?DuelLost@CV_HeroDuelScript@NScript@@QAEXXZ
+  00ed0b10 RELOCATION_MATCH NScript::CV_SickChildScript::CWomanToAttract::?DoLeavingCutscene@CWomanToAttract@CV_SickChildScript@NScript@@AAEXXZ
+  00f2d6e0 RELOCATION_MATCH CScriptDef::?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z
+  00f38990 RELOCATION_MATCH CSurfaceCompositor::??0CSurfaceCompositor@@QAE@AAVCSurface@@@Z
+  0121a7ca RELOCATION_MATCH _global::_$E1
+  01215020 RELOCATION_MATCH _global::Unwind@01215020
+  012171e8 RELOCATION_MATCH _global::Unwind@012171e8
+  0122adb0 RELOCATION_MATCH _global::_$E2

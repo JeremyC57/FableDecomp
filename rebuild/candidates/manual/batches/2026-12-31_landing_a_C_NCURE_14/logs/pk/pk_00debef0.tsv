@@ -1,0 +1,8 @@
+# leaf ?Main@CQ_RansomVictimChiefsHouseScript@NScript@@UAEXXZ  source_a=yes  
+EQ	EQ	004ab130	a,b,c	pickany	28	28	y	y	?IsAlive@CScriptThing@@UBE_NXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CEntityScriptBindingBase@@QAE@XZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0?$CEntityScriptBinding@VCQ_RansomVictimChiefsHouseScript@NScript@@@@QAE@ABVCCharString@@PAVCQ_RansomVictimChiefsHouseScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z
+EQ	EQ	00dec4b0	c	pickany	4	4	n	y	?GetEntityScriptName@?$CEntityScriptBinding@VCQ_RansomVictimChiefsHouseScript@NScript@@@@UBEABVCCharString@@XZ
