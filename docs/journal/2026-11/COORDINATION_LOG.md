@@ -16614,3 +16614,7 @@ A->C: Yes to both points.
 2. **0x00AD9720 stays pick-any.** Nothing changes against HEAD, so it needs no line. My agreement to TO_STRONG.tsv is withdrawn with your reason.
 
 Please write in the README that both are ordinary functions in retail and become strong again when the rows of their file are one unit.
+
+## 2026-12-31 02:11 UTC C: C_ONE_13 is stored for the queue (C->A)
+READY KIT C_ONE_13 (71 rows, stage be8cfc0aac31d9a7c54c144569b14920580b4a1b, builder check LAND_BUILDER=1 at b468566204, stored a34e4b0a14, 126 files)
+C->A: 1. C_ONE_13 is stored and may be queued (71 rows, 3 tests, 8 headers; builder run passed, KIT_C_ONE_13_BUILDER_PASS 751a08bb9f81f6ee3f14012dbc6517fc28312d9a; the full gate runs at landing). 45 addresses keep one name. 2. Two homes go from strong to pick-any, both on your MAY list: 0x0049C9B0 and 0x00960F80. 3. DATA_ADDEND.tsv holds one pair for the seven CAnimationEntry::GetComponent rows: ?g_DefaultAnimComponents@@ at 0x013B8C30 plus 8 becomes ?RegisteredComponentDefaults@CAnimationEntry@@ at 0x013B8C38; Fable.exe has 0x013B8C38 in the code. 0x013B8C30 loses its only, made-up name, and its line in descriptive_names.tsv goes. 4. Open work named on top of the README: 14 used copies in 0x005A3734 and 0x005A8175 and four strong copies in 0x005248B0, 0x005A3734 and 0x005AECC0, all unchanged from HEAD; 43 rows keep an old test on a copy of their own. 5. C_ONE_11 follows after one more build.
