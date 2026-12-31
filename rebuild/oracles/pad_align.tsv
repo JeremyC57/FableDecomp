@@ -203,7 +203,7 @@ address	symbol	previous	previous_end	end	next_16
 00b6d250	?_M_clear@?$vector@VCTVertexLandscapeBackground@@V?$allocator@VCTVertexLandscapeBackground@@@std@@@std@@IAEXXZ	00b6d0b0	00b6d244	00b6d25e	00b6d260
 00b800f0	?_M_clear@?$vector@VCTVertexWaterBackground@@V?$allocator@VCTVertexWaterBackground@@@std@@@std@@IAEXXZ	00b7ffc0	00b800ee	00b800fe	00b80100
 00b80550	?_M_clear@?$vector@VCTVertexSeaBackground@@V?$allocator@VCTVertexSeaBackground@@@std@@@std@@IAEXXZ	00b80400	00b8054d	00b8055e	00b80560
-00bb1760	?scalar_deleting_destructor@CEngineSubPrimitiveGameMesh@@QAEPAXI@Z	00bb1740	00bb175c	00bb177c	00bb1780
+00bb1760	??_GCEngineSubPrimitive2DSprite@@UAEPAXI@Z	00bb1740	00bb175c	00bb177c	00bb1780
 00bbceb0	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	00bbce10	00bbceaa	00bbcf25	00bbcf30
 00c38380	??M@YI_NABVCEmitterKey@@0@Z	00c38360	00c3837a	00c38395	00c383a0
 00d67890	?Main@CQ_GuildTrainingWoodsWillScript@NScript@@UAEXXZ	00d67870	00d6788e	00d685f2	00d68600
