@@ -1,0 +1,11 @@
+address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_in_objects_at_HEAD	note
+00c31560	?Init@CString@@QAEXXZ	8	found (few fixed bytes: 4)	00c0b8f0	8	0	-
+00c34010	??0CCodaVector@@QAE@ABU_CVECTOR@@@Z	25	found	004346b0 00487000 004c6370 0050dd90 and 22 more	0	0	-
+00c34010	?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ	16	found	00c33cd0	0	0	-
+00c34140	??0CCodaVector@@QAE@ABU_CVECTOR@@@Z	25	found	004346b0 00487000 004c6370 0050dd90 and 22 more	0	0	-
+00c34140	?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ	16	found	00c33cd0	0	0	-
+00c36650	?Delete@?A0x3c3ff1c6@@YAXPAVCAmbientEmitter@@@Z	27	not found	-	0	0	-
+00c37e80	?Delete@?A0x913a7060@@YAXPAVCAmbientSource@@@Z	27	not found	-	0	0	-
+00c388a0	?Init@CString@@QAEXXZ	8	found (few fixed bytes: 4)	00c0b8f0	8	0	-
+00c3baa0	?Init@CString@@QAEXXZ	8	found (few fixed bytes: 4)	00c0b8f0	8	0	-
+00c45030	?Delete@?A0x643cafdb@@YAXPAVCPKVoiceHandle@@@Z	27	not found	-	0	0	-

@@ -1,0 +1,113 @@
+00c313c0   WARN RELOC_NAME: ?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z -> 00c31560 labelled '_global::CEngineWaterBackgroundSubPatch_Constructor'
+00c313c0   RELOCATION_MATCH PASS   OnRecord
+00c359e0   WARN STANDIN_LEAF _CODA_SourceCreateQueue@16 (catalog _global::AudioObject_Play; names another function)
+00c359e0   RELOCATION_MATCH PASS   AudioObject_Play
+00c39af0   WARN STANDIN_LEAF ?GetCount@CInstanceStopMailbox@@QAEJXZ (catalog CMailboxPort_00c39af0::HasMessage; names another function)
+00c39af0   RELOCATION_MATCH PASS   HasMessage
+00c44460   WARN STANDIN_LEAF ?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z (catalog CircularQueue::Enqueue; names another function)
+00c44460   RELOCATION_MATCH PASS   Enqueue
+00c466f0   WARN RELOC_NAME: ?ToC2DVectorF@C2DVectorI@@QAE?AUC2DVectorF@@XZ -> 00c620b0 labelled 'ToC2DBoxF'
+00c466f0   WARN RELOC_NAME: ?ScaleCellOffset@@YIPAVC2DVector@@PAV1@PBV1@M@Z -> 00c46f20 labelled 'C2DVector::operator*='
+00c466f0   RELOCATION_MATCH PASS   Visit
+00c4c020   MATCH            PASS   GetMember_dword0x4_00c4c020
+00c4ea30   WARN RELOC_NAME: ?SetDirect@CCoda3DSource@@QAEXH@Z -> 00c415a0 labelled 'CTCLook::SetHeadTurnState'
+00c4ea30   WARN RELOC_NAME: ?SetDirectHF@CCoda3DSource@@QAEXH@Z -> 00c415c0 labelled 'CLibpkObject1D8::SetWord1A0'
+00c4ea30   WARN RELOC_NAME: ?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z -> 00c41e40 labelled 'CCombatant::SetCombatParameters'
+00c4ea30   WARN RELOC_NAME: ?SetReverbLevel@CCoda2DSource@@QAEXH@Z -> 00c44880 labelled 'CRenderSetting_00c44880::SetValue'
+00c4ea30   RELOCATION_MATCH PASS   ApplyVoiceBufferProperties
+00c59c20   RELOCATION_MATCH PASS   StartEnvelope
+00c59d80   WARN STANDIN_LEAF ?CalcExpDelta@CSalBaseVoice@@KAMMM@Z (catalog _global::ExponentialDecayStep; names another function)
+00c59d80   RELOCATION_MATCH PASS   ExponentialDecayStep
+00c59fc0   WARN RELOC_NAME: ?UpdatePitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z -> 00c59c60 labelled 'CCodaVoice::SetVibrato'
+00c59fc0   RELOCATION_MATCH PASS   StartVibrato
+00c5a700   WARN RELOC_NAME: ?CalcPitchDelta@CSalBaseVoice@@KAMMMM@Z -> 00c59de0 labelled '_global::OctaveRampStep'
+00c5a700   WARN STANDIN_LEAF ?CalcMultiFuncEnvelope@CSalSwBaseVoice@@AAE_NPBU_CMULTIFUNCENVELOPE@@_N@Z (catalog _global::CAudioSource_UpdateScaleTransform; names another function)
+00c5a700   RELOCATION_MATCH PASS   CAudioSource_UpdateScaleTransform
+012140b0   RELOCATION_MATCH PASS   Unwind@012140b0
+01214a30   RELOCATION_MATCH PASS   Unwind@01214a30
+01216750   RELOCATION_MATCH PASS   Unwind@01216750
+01215bf0   RELOCATION_MATCH PASS   Unwind@01215bf0
+01215c0e   RELOCATION_MATCH PASS   Unwind@01215c0e
+0121676d   RELOCATION_MATCH PASS   Unwind@0121676d
+01216794   RELOCATION_MATCH PASS   Unwind@01216794
+00c34010   WARN STANDIN_LEAF _CODA_3DSourceSetVelocity@8 (catalog SetVectorB; names another function)
+00c34010   RELOCATION_MATCH PASS   SetVectorB
+00c36650   RELOCATION_MATCH PASS   ScalarDeletingDtor_00c36650
+00c3baa0   WARN STANDIN_LEAF ??0SDriverRecord@@QAE@K@Z (catalog CAutoMapEntry_00c3baa0::CAutoMapEntry_00c3baa0; names another function)
+00c3baa0   RELOCATION_MATCH PASS   CAutoMapEntry_00c3baa0
+00c44880   WARN STANDIN_LEAF ?SetReverbLevel@CCoda2DSource@@QAEXH@Z (catalog CRenderSetting_00c44880::SetValue; names another function)
+00c44880   MATCH            PASS   SetValue
+00c49820   WARN RELOC_NAME: _CODA_2DSourceCreate@4 -> 00c35ec0 labelled '_global::AudioSystem_SetOutputFlags'
+00c49820   WARN RELOC_NAME: _CODA_SourceCreateQueue@16 -> 00c359e0 labelled '_global::AudioObject_Play'
+00c49820   RELOCATION_MATCH PASS   CCodaFrameStreamer
+00c4c2c0   WARN STANDIN_LEAF ?GetFirstBlock@CRACBuffer@@QAEKXZ (catalog CCreatureActionBase::GetFramesRemaining; names another function)
+00c4c2c0   RELOCATION_MATCH PASS   GetFramesRemaining
+00c51a20   WARN STANDIN_LEAF ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z (catalog CEAXManager::QueueCommit; names another function)
+00c51a20   RELOCATION_MATCH PASS   QueueCommit
+00c59c60   WARN STANDIN_LEAF ?UpdatePitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z (catalog CCodaVoice::SetVibrato; names another function)
+00c59c60   RELOCATION_MATCH PASS   SetVibrato
+00c59de0   WARN STANDIN_LEAF ?CalcPitchDelta@CSalBaseVoice@@KAMMMM@Z (catalog _global::OctaveRampStep; names another function)
+00c59de0   RELOCATION_MATCH PASS   OctaveRampStep
+00c5a480   WARN RELOC_NAME: ?CalcExpDelta@CSalBaseVoice@@KAMMM@Z -> 00c59d80 labelled '_global::ExponentialDecayStep'
+00c5a480   WARN STANDIN_LEAF ?CalcLevelEnvelope@CSalSwBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z (catalog CCodaVoice::UpdateEnvelope; names another function)
+00c5a480   RELOCATION_MATCH PASS   UpdateEnvelope
+00c5b300   RELOCATION_MATCH PASS   SetNextPlayBuffer
+012140bb   RELOCATION_MATCH PASS   Unwind@012140bb
+01214a38   RELOCATION_MATCH PASS   Unwind@01214a38
+01215bdd   RELOCATION_MATCH PASS   Unwind@01215bdd
+01215bfb   RELOCATION_MATCH PASS   Unwind@01215bfb
+01215c19   RELOCATION_MATCH PASS   Unwind@01215c19
+0121677b   RELOCATION_MATCH PASS   Unwind@0121677b
+0121679f   RELOCATION_MATCH PASS   Unwind@0121679f
+00c34140   WARN STANDIN_LEAF _CODA_3DSourceSetConeDirection@8 (catalog SetVectorC; names another function)
+00c34140   RELOCATION_MATCH PASS   SetVectorC
+00c37e80   RELOCATION_MATCH PASS   ScalarDeletingDtor_00c37e80
+00c41e40   WARN STANDIN_LEAF ?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z (catalog CCombatant::SetCombatParameters; names another function)
+00c41e40   MATCH            PASS   SetCombatParameters
+00c45030   RELOCATION_MATCH PASS   ScalarDeletingDtor_00c45030
+00c4c010   MATCH            PASS   GetMember_dword0x10_00c4c010
+00c4c2d0   WARN STANDIN_LEAF ?GetBlockCount@CRACBuffer@@QAEKXZ (catalog std::_Pop_heap_0<std::pair<unsigned_long,CSoundPair>*,std::pair<unsigned_long,class_CSoundPair>,CKeyPairCompareLess<unsigned_long,CSoundPair>_>; names another function)
+00c4c2d0   RELOCATION_MATCH PASS   pair<unsigned_long,class_CSoundPair>,CKeyPairCompareLess<unsigned_long,CSoundPair>_>
+00c51eb0   WARN RELOC_NAME: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+00c51eb0   WARN STANDIN_LEAF ?SetEAX4FXSlot@CCodaEAX@@AAEHIIPAXIPAUEAXSOURCE_tag@@@Z (catalog CEAXManager::SetFXSlotProperty; names another function)
+00c51eb0   RELOCATION_MATCH PASS   SetFXSlotProperty
+00c59d40   WARN STANDIN_LEAF ?CalcLinearDelta@CSalBaseVoice@@KAMMMM@Z (catalog _global::LinearRampStep; names another function)
+00c59d40   RELOCATION_MATCH PASS   LinearRampStep
+00c59e20   WARN RELOC_NAME: ?CalcLinearDelta@CSalBaseVoice@@KAMMMM@Z -> 00c59d40 labelled '_global::LinearRampStep'
+00c59e20   WARN RELOC_NAME: ?CalcExpDelta@CSalBaseVoice@@KAMMM@Z -> 00c59d80 labelled '_global::ExponentialDecayStep'
+00c59e20   RELOCATION_MATCH PASS   UpdateEnvelopeStages
+00c5a5b0   RELOCATION_MATCH PASS   ConvertFormat
+00c73af0   RELOCATION_MATCH PASS   CreateDecoderStream
+01214a10   RELOCATION_MATCH PASS   Unwind@01214a10
+01215f22   RELOCATION_MATCH PASS   Unwind@01215f22
+01215be5   RELOCATION_MATCH PASS   Unwind@01215be5
+01215c06   RELOCATION_MATCH PASS   Unwind@01215c06
+01216762   RELOCATION_MATCH PASS   Unwind@01216762
+01216786   RELOCATION_MATCH PASS   Unwind@01216786
+00c31560   WARN RELOC_NAME: ??0SDriverRecord@@QAE@K@Z -> 00c3baa0 labelled 'CAutoMapEntry_00c3baa0::CAutoMapEntry_00c3baa0'
+00c31560   WARN STANDIN_LEAF ?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z (catalog _global::CEngineWaterBackgroundSubPatch_Constructor; names another function)
+00c31560   RELOCATION_MATCH PASS   CEngineWaterBackgroundSubPatch_Constructor
+00c46f20   WARN STANDIN_LEAF ?ScaleCellOffset@@YIPAVC2DVector@@PAV1@PBV1@M@Z (catalog C2DVector::operator*=; names another function)
+00c46f20   MATCH            PASS   operator*=
+00c73a00   WARN STANDIN_LEAF ?ClassifyAudioExtension@@YIJABVCString@@@Z (catalog CString_00c73a00::ClassifyAudioExtension; free function lacks its class)
+00c73a00   RELOCATION_MATCH PASS   ClassifyAudioExtension
+012140d0   RELOCATION_MATCH PASS   Unwind@012140d0
+01215f22   RELOCATION_MATCH PASS   Unwind@01215f22
+00c31660   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c31660   WARN RELOC_NAME: ?CreateEntry@CAutoMapOwner_00c31710@@QAEPAUCEntry_00c31710@@PAX@Z -> 00c31710 labelled '_global::CControllerDisconnect_Constructor'
+00c31660   RELOCATION_MATCH PASS   OnRecord
+00c4c1d0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c4c1d0   WARN STANDIN_LEAF ?CheckAlignmentOffset@CRACBuffer@@QAEKK@Z (catalog _global::Buffer_CheckAlignmentOffset; names another function)
+00c4c1d0   RELOCATION_MATCH PASS   Buffer_CheckAlignmentOffset
+012140b0   RELOCATION_MATCH PASS   Unwind@012140b0
+01214a30   RELOCATION_MATCH PASS   Unwind@01214a30
+01216750   RELOCATION_MATCH PASS   Unwind@01216750
+00c388a0   RELOCATION_MATCH PASS   CheckFrameStreamer
+00c52980   WARN RELOC_NAME: ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ -> 00c3dde0 labelled 'CAudioSystem::CreateListenerState'
+00c52980   WARN RELOC_NAME: ?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z -> 00c40830 labelled 'CProjectionOwner_00c40830::SetProjection'
+00c52980   WARN RELOC_NAME: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+00c52980   WARN STANDIN_LEAF ?SetEAXParams@CCodaEAX@@QAEHPBU_GUID@@HPAXH@Z (catalog CEAXManager::SetListenerProperty; names another function)
+00c52980   RELOCATION_MATCH PASS   SetListenerProperty
+012140bb   RELOCATION_MATCH PASS   Unwind@012140bb
+01214a38   RELOCATION_MATCH PASS   Unwind@01214a38
+strict leaf + headers: 67 / 67 MATCH or RELOCATION_MATCH with PASS

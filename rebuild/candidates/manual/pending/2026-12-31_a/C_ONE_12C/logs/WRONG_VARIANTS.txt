@@ -1,0 +1,42 @@
+00c31560	next number	FAIL with object
+00c31660	always made	FAIL with object
+00c388a0	missing streamer not reported	FAIL with object
+00c39af0	no lock	FAIL with object
+00c3baa0	number dropped	FAIL with object
+00c49820	one frame less	FAIL alone
+00c4c1d0	never reported	FAIL with object
+00c73a00	no test tone	FAIL with object
+00c59d40	seconds not converted	FAIL with object
+00c59e20	hold of another time	FAIL with object
+00c31560	not added	FAIL with object
+00c31660	never made	FAIL with object
+00c388a0	other state	FAIL with object
+00c39af0	one more	FAIL with object
+00c3baa0	sample not cleared	FAIL with object
+00c49820	not started	FAIL alone
+00c4c1d0	remainder returned	FAIL with object
+00c73a00	five letters	FAIL with object
+00c59d40	direction turned	FAIL with object
+00c59e20	full level later	FAIL with object
+00c31560	not reported	FAIL with object
+00c31660	no resize	FAIL with object
+00c388a0	frame without a free one	FAIL with object
+00c39af0	lock of no section	FAIL with object
+00c3baa0	flags not cleared	FAIL with object
+00c49820	no gain	FAIL alone
+00c4c1d0	numbers swapped	FAIL with object
+00c73a00	kinds swapped	FAIL with object
+00c59d40	zero frames not told apart	FAIL with object
+00c59e20	no nearness	FAIL with object
+00c31560	other line	FAIL with object
+00c31660	one value less	FAIL with object
+00c388a0	count returned	FAIL with object
+00c3baa0	last field not cleared	FAIL with object
+00c4c1d0	other line	FAIL with object
+00c73a00	wma unknown	FAIL with object
+00c59d40	target returned	FAIL with object
+00c59e20	other status bits lost	FAIL with object
+00c31560	returns nothing	FAIL with object
+00c31660	first value only	FAIL with object
+00c388a0	other text	FAIL with object
+00c59e20	sustain always taken	FAIL with object

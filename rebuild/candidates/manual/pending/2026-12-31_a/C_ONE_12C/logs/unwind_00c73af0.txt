@@ -1,0 +1,14 @@
+Object of 0x00C73AF0 at HEAD and in this kit (compiled with the row's own flags). The six funclet rows 01216762 0121676d 0121677b 01216786 01216794 0121679f compile the same file;
+their code is the block of 85 bytes (.text$x) at 0x01216762. 'equal' = bytes, relocation places, types and target names; the compiler's own label numbers ($L, $T) are left out.
+head .text 8 ['?Init@CString@@QAEXXZ'] 1
+head .text 225 ['?ClassifyAudioExtension@@YIJABVCString@@@Z'] 17
+head .text$x 18 ['$L880', '__ehhandler$?ClassifyAudioExtension@@YIJABVCString@@@Z'] 3
+head .text 11 ['??0CString@@QAE@XZ'] 1
+head .text 672 ['?CreateDecoderStream@@YIPAVIAudioStream@@PAXPBGABUPKCBufferedReaderParams@@@Z'] 49
+head .text$x 85 ['$L919', '$L918', '$L917'] 8
+new .text 8 ['?Init@CString@@QAEXXZ'] 1
+new .text 11 ['??0CString@@QAE@XZ'] 1
+new .text 672 ['?CreateDecoderStream@@YIPAVIAudioStream@@PAXPBGABUPKCBufferedReaderParams@@@Z'] 49
+new .text$x 85 ['$L884', '$L883', '$L882'] 8
+new block 85 equal to a head block: True
+CreateDecoderStream: 672 and 672 bytes, equal: True; 49 and 49 relocations, equal: True

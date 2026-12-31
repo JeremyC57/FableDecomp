@@ -1,0 +1,13 @@
+symbol	address	reason
+?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z	012140b0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C31560.
+?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z	00c31560	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C31560.
+?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z	012140bb	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C31560.
+?GetCount@CInstanceStopMailbox@@QAEJXZ	01214a10	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C39AF0.
+?GetCount@CInstanceStopMailbox@@QAEJXZ	00c39af0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C39AF0.
+?CheckFrameStreamer@CInstance@@QAEJXZ	01214a30	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C388A0.
+?CheckFrameStreamer@CInstance@@QAEJXZ	00c388a0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C388A0.
+?CheckFrameStreamer@CInstance@@QAEJXZ	01214a38	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C388A0.
+?CheckAlignmentOffset@CRACBuffer@@QAEKK@Z	01215f22	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C4C1D0.
+?CheckAlignmentOffset@CRACBuffer@@QAEKK@Z	00c4c1d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C4C1D0.
+?ClassifyAudioExtension@@YIJABVCString@@@Z	01216750	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C73A00.
+?ClassifyAudioExtension@@YIJABVCString@@@Z	00c73a00	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C73A00.

@@ -1,0 +1,48 @@
+action	symbol	target	witness	note
+delete	??0CEntry_00c31560@@QAE@PAX@Z	00c3baa0	00c31560	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c31560)
+delete	??ACAutoDeleteArray_00c3b7a0@@QAEAAKK@Z	00c2ebc0	00c31660	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c31660)
+delete	?AddGridVector@@YIPAUCGridVector@@PAU1@PBU1@1@Z	00c46e70	00c466f0	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c466f0)
+delete	?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCAutoMapEntry_00c3baa0@@PBQAX@Z	00c31560	00c313c0	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c313c0)
+delete	?Dtor_00c44f80@T@@QAEXXZ	00c44f80	00c36650	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c36650)
+delete	?Dtor_00c473f0@T@@QAEXXZ	00c473f0	00c37e80	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c37e80)
+delete	?Dtor_00c61c90@T@@QAEXXZ	00c61c90	00c45030	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c45030)
+delete	?ExponentialDecayStep@@YAMMM@Z	00c59d80	00c5a480	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c59d80,00c59e20,00c5a480)
+delete	?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ	00c3c4a0	00c44460	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c44460,00c5a5b0,00c5b300)
+delete	?GetIntMember_00c4c010@@YIHPBE@Z	00c4c010	00c4c010	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c4c010)
+delete	?GetIntMember_00c4c020@@YIHPBE@Z	00c4c020	00c4c020	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c4c020)
+delete	?LinearRampStep@@YAMMMM@Z	00c59d40	00c59e20	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c59d40,00c59e20)
+delete	?OctaveRampStep@@YAMMMM@Z	00c59de0	00c5a700	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c59de0,00c5a700)
+delete	?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z	00c51a20	00c51eb0	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c51a20,00c51eb0,00c52980)
+delete	?Resize@CAutoDeleteArray_00c3b7a0@@QAEXK@Z	00c31810	00c31660	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c31660)
+delete	?ScalarDeletingDestructor_00c36650@T@@QAEPAXI@Z	00c36650	00c36650	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c36650)
+delete	?ScalarDeletingDestructor_00c37e80@T@@QAEPAXI@Z	00c37e80	00c37e80	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c37e80)
+delete	?ScalarDeletingDestructor_00c45030@T@@QAEPAXI@Z	00c45030	00c45030	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c45030)
+delete	?ScaleGridVector@@YIPAUCGridVector@@PAU1@PBU1@M@Z	00c46f20	00c466f0	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c466f0)
+delete	?SecondsToMixBlocks@@YAJM@Z	00c59b00	00c59c20	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c59c20,00c59c60,00c59d40,00c59d80,00c59de0,00c59e20,00c59fc0,00c5a700)
+delete	?SetB@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z	00c41380	00c34010	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c34010)
+delete	?SetC@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z	00c413e0	00c34140	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c34140)
+delete	?SetEAXParameters@CLibpkObject1D8@@QAEXABUSAudioEAXParameters@@@Z	00c41e40	00c4ea30	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c4ea30)
+delete	?SetRoom@C2DAudioObject@@QAEXJ@Z	00c44880	00c4ea30	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c4ea30)
+delete	?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	00c59c60	00c59fc0	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c59c60,00c59fc0)
+delete	?gfr_conv@@YGHH@Z	00c4c1d0	00c4c2c0	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c4c2c0)
+delete	?h@PH@@QAEHH@Z	00c4c1d0	00c4c2d0	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c4c2d0)
+delete	_AudioObject_Play@16	00c359e0	00c49820	respell_batch C_ONE_12C: every binder of this spelling is respelt (00c49820)
+add	?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z	00c31560	00c313c0	respell_batch C_ONE_12C: the PDB spelling, bound by 00c313c0
+add	??0SDriverRecord@@QAE@K@Z	00c3baa0	00c31560	respell_batch C_ONE_12C: the PDB spelling, bound by 00c31560
+add	__ehhandler$?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z	012140c3	00c31560	respell_batch C_ONE_12C: the PDB spelling, bound by 00c31560
+add	_CODA_3DSourceSetVelocity@8	00c34010	00c34010	respell_batch C_ONE_12C: the PDB spelling, bound by 00c34010
+add	_CODA_3DSourceSetConeDirection@8	00c34140	00c34140	respell_batch C_ONE_12C: the PDB spelling, bound by 00c34140
+add	_CODA_SourceCreateQueue@16	00c359e0	00c359e0	respell_batch C_ONE_12C: the PDB spelling, bound by 00c359e0
+add	??_GCAmbientEmitter@@QAEPAXI@Z	00c36650	00c36650	respell_batch C_ONE_12C: the PDB spelling, bound by 00c36650
+add	??_GCAmbientSource@@QAEPAXI@Z	00c37e80	00c37e80	respell_batch C_ONE_12C: the PDB spelling, bound by 00c37e80
+add	__ehhandler$?CheckFrameStreamer@CInstance@@QAEJXZ	01214a40	00c388a0	respell_batch C_ONE_12C: the PDB spelling, bound by 00c388a0
+add	__ehhandler$?GetCount@CInstanceStopMailbox@@QAEJXZ	01214a18	00c39af0	respell_batch C_ONE_12C: the PDB spelling, bound by 00c39af0
+add	?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z	00c41e40	00c41e40	respell_batch C_ONE_12C: the PDB spelling, bound by 00c41e40
+add	?SetReverbLevel@CCoda2DSource@@QAEXH@Z	00c44880	00c44880	respell_batch C_ONE_12C: the PDB spelling, bound by 00c44880
+add	??_GCPKVoiceHandle@@QAEPAXI@Z	00c45030	00c45030	respell_batch C_ONE_12C: the PDB spelling, bound by 00c45030
+add	?ScaleCellOffset@@YIPAVC2DVector@@PAV1@PBV1@M@Z	00c46f20	00c466f0	respell_batch C_ONE_12C: the PDB spelling, bound by 00c466f0
+add	__ehhandler$?CheckAlignmentOffset@CRACBuffer@@QAEKK@Z	01215f2a	00c4c1d0	respell_batch C_ONE_12C: the PDB spelling, bound by 00c4c1d0
+add	?SetEAX4FXSlot@CCodaEAX@@AAEHIIPAXIPAUEAXSOURCE_tag@@@Z	00c51eb0	00c51eb0	respell_batch C_ONE_12C: the PDB spelling, bound by 00c51eb0
+add	?SetEAXParams@CCodaEAX@@QAEHPBU_GUID@@HPAXH@Z	00c52980	00c52980	respell_batch C_ONE_12C: the PDB spelling, bound by 00c52980
+add	?CalcLinearDelta@CSalBaseVoice@@KAMMMM@Z	00c59d40	00c59d40	respell_batch C_ONE_12C: the PDB spelling, bound by 00c59d40
+add	__ehhandler$?ClassifyAudioExtension@@YIJABVCString@@@Z	01216758	00c73a00	respell_batch C_ONE_12C: the PDB spelling, bound by 00c73a00

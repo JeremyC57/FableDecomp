@@ -1,0 +1,48 @@
+00c313c0	.rdata:012b4d34	
+00c31560	00c312c0	?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCAutoMapEntry_00c3baa0@@PBQAX@Z
+00c31660	.rdata:012b4d40	
+00c31710	00c31560	?CreateEntry@CAutoMapOwner_00c31710@@QAEPAUCEntry_00c31710@@PAX@Z
+00c34010		
+00c34140		
+00c359e0	00c49820	_AudioObject_Play@16
+00c36650		?ScalarDeletingDestructor_00c36650@T@@QAEPAXI@Z
+00c37e80		?ScalarDeletingDestructor_00c37e80@T@@QAEPAXI@Z
+00c388a0	00c38d60	?CheckFrameStreamer@CInstance@@QAEJXZ
+00c39af0	00c38d60	?GetCount@CInstanceStopMailbox@@QAEJXZ
+00c3baa0	00c31560	??0CEntry_00c31560@@QAE@PAX@Z
+00c3c4a0	00c35d50 00c36090 00c3c750 00c3f510 00c43390 00c43810 00c43b30 00c43d30 00c44460 00c5a2e0 00c5a5b0 00c5ab50 00c5b300 00c5b480	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ | ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ
+00c41e40	00c4e2f0	?SetEAXParameters@CLibpkObject1D8@@QAEXABUSAudioEAXParameters@@@Z
+00c44460	00c43f80	?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z
+00c44860	00c35f20 00c4e2f0	?SetDirect@C2DAudioObject@@QAEXJ@Z
+00c44880	00c35f20 00c4e2f0	?SetRoom@C2DAudioObject@@QAEXJ@Z
+00c44f80	00c36290 00c36650	??1CAmbientEmitter@@QAE@XZ | ?Dtor_00c44f80@T@@QAEXXZ
+00c45030		?ScalarDeletingDestructor_00c45030@T@@QAEPAXI@Z
+00c466f0	.rdata:012b7d64	?Visit@CRegionCollector@@UAEXAAUC2DVectorI@@@Z
+00c46f20	00c466f0	?ScaleGridVector@@YIPAUCGridVector@@PAU1@PBU1@M@Z
+00c473f0	00c37b90 00c37e80	??1CAmbientSource@@QAE@XZ | ?Dtor_00c473f0@T@@QAEXXZ
+00c49820	00c38d60	??0CCodaFrameStreamer@@QAE@KJKKM@Z
+00c4c010	00c3bf30	?GetHeadPadding@CRACBuffer@@QAEKXZ | ?GetIntMember_00c4c010@@YIHPBE@Z
+00c4c020	00c3bf30	?GetIntMember_00c4c020@@YIHPBE@Z | ?GetSize@CRACBuffer@@QAEKXZ
+00c4c1d0	00c3bf30 00c4c2c0 00c4c2d0	?CheckAlignmentOffset@CRACBuffer@@QAEKK@Z | ?gfr_conv@@YGHH@Z | ?h@PH@@QAEHH@Z
+00c4c2c0	00c3bf30	?GetFirstBlock@CRACBuffer@@QAEKXZ
+00c4c2d0	00c3bf30	?GetBlockCount@CRACBuffer@@QAEKXZ
+00c4ea30	00c4f220	?ApplyVoiceBufferProperties@CEAXManager@@QAEJPAUCEAXVoice@@KKPAXK@Z
+00c4f600	00c4f220	?SetEAXProperty@CEAXManager@@QAEJPBU_GUID@@KPAUCEAXVoice@@PAXK@Z
+00c51a20	00c4f220 00c51f00 00c51f50 00c52840	?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z | ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z
+00c51eb0		
+00c52980		
+00c59b00	00c59c20 00c59c60 00c5a6b0 00c5b300 00c5bd00	?SecondsToMixBlocks@@YAJM@Z | ?TimeToFrames@CSalBaseVoice@@KAHM@Z
+00c59c20	00c5bd00	?StartEnvelope@CCodaVoice@@QAEXPBUSEnvelopeParams@@@Z
+00c59c60	00c59c60 00c5ab50	?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z | ?UpdatePitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z
+00c59d40	00c59c60	?LinearRampStep@@YAMMMM@Z
+00c59d80	00c59c60 00c5a480 00c5ab50	?CalcExpDelta@CSalBaseVoice@@KAMMM@Z | ?ExponentialDecayStep@@YAMMM@Z
+00c59de0	00c5a6b0 00c5ab50	?CalcPitchDelta@CSalBaseVoice@@KAMMMM@Z | ?OctaveRampStep@@YAMMMM@Z
+00c59e20	00c5a480	?UpdateEnvelopeStages@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z
+00c59fc0	00c5bd00	?StartVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z
+00c5a480	00c5ab50	?CalcLevelEnvelope@CSalSwBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z
+00c5a5b0	.rdata:012b5cbc .rdata:012b5d2c .rdata:012b5dcc .rdata:012b8b3c	
+00c5a700	00c5ab50	?CalcMultiFuncEnvelope@CSalSwBaseVoice@@AAE_NPBU_CMULTIFUNCENVELOPE@@_N@Z
+00c5b300	00c5b480	?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z
+00c61c90	00c44c40 00c45030	??1CPKVoiceHandle@@QAE@XZ | ?Dtor_00c61c90@T@@QAEXXZ
+00c73a00	00c73a00	?ClassifyAudioExtension@@YIJABVCString@@@Z
+00c73af0	00c628f0	?CreateDecoderStream@@YIPAVIAudioStream@@PAXPBGABUPKCBufferedReaderParams@@@Z

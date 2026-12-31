@@ -1,0 +1,18 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c313c0	?OnRecord@CBankSampleRecordReader@@UAEXPAVCLoadLog@@PBX@Z	?OnRecord@CBankSampleRecordReader@@UAEXPAVCLoadLog@@PBX@Z	?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCAutoMapEntry_00c3baa0@@PBQAX@Z	?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z
+00c31560	?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCEntry_00c31560@@PBQAX@Z	?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z	??0CEntry_00c31560@@QAE@PAX@Z	??0SDriverRecord@@QAE@K@Z
+00c31560	?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCEntry_00c31560@@PBQAX@Z	?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z	__ehhandler$?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCEntry_00c31560@@PBQAX@Z	__ehhandler$?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z
+00c34010	?SetVectorB@@YGXPAUCameraConstants@Row00c41c40@@PBUVec@2@@Z	_CODA_3DSourceSetVelocity@8	?SetB@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z	?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z
+00c34140	?SetVectorC@@YGXPAUCameraConstants@Row00c41c40@@PBUVec@2@@Z	_CODA_3DSourceSetConeDirection@8	?SetC@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z	?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z
+00c36650	?ScalarDeletingDestructor_00c36650@T@@QAEPAXI@Z	??_GCAmbientEmitter@@QAEPAXI@Z	?Dtor_00c44f80@T@@QAEXXZ	??1CAmbientEmitter@@QAE@XZ
+00c37e80	?ScalarDeletingDestructor_00c37e80@T@@QAEPAXI@Z	??_GCAmbientSource@@QAEPAXI@Z	?Dtor_00c473f0@T@@QAEXXZ	??1CAmbientSource@@QAE@XZ
+00c388a0	?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ	?CheckFrameStreamer@CInstance@@QAEJXZ	__ehhandler$?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ	__ehhandler$?CheckFrameStreamer@CInstance@@QAEJXZ
+00c3baa0	??0CAutoMapEntry_00c3baa0@@QAE@PAX@Z	??0SDriverRecord@@QAE@K@Z
+00c45030	?ScalarDeletingDestructor_00c45030@T@@QAEPAXI@Z	??_GCPKVoiceHandle@@QAEPAXI@Z	?Dtor_00c61c90@T@@QAEXXZ	??1CPKVoiceHandle@@QAE@XZ
+00c4ea30	?ApplyVoiceBufferProperties@CEAXManager@@QAEJPAUCEAXVoice@@KKPAXK@Z	?ApplyVoiceBufferProperties@CEAXManager@@QAEJPAUCEAXVoice@@KKPAXK@Z	?SetEAXParameters@CLibpkObject1D8@@QAEXABUSAudioEAXParameters@@@Z	?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z
+00c4ea30	?ApplyVoiceBufferProperties@CEAXManager@@QAEJPAUCEAXVoice@@KKPAXK@Z	?ApplyVoiceBufferProperties@CEAXManager@@QAEJPAUCEAXVoice@@KKPAXK@Z	?SetRoom@C2DAudioObject@@QAEXJ@Z	?SetReverbLevel@CCoda2DSource@@QAEXH@Z
+00c73af0	?CreateDecoderStream@@YIPAVIAudioStream@@PAXPBGABUPKCBufferedReaderParams@@@Z	?CreateDecoderStream@@YIPAVIAudioStream@@PAXPBGABUPKCBufferedReaderParams@@@Z
+012140b0	?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCEntry_00c31560@@PBQAX@Z	?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z
+012140bb	?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCEntry_00c31560@@PBQAX@Z	?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z
+01214a30	?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ	?CheckFrameStreamer@CInstance@@QAEJXZ	__ehhandler$?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ	__ehhandler$?CheckFrameStreamer@CInstance@@QAEJXZ
+01214a38	?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ	?CheckFrameStreamer@CInstance@@QAEJXZ	__ehhandler$?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ	__ehhandler$?CheckFrameStreamer@CInstance@@QAEJXZ
