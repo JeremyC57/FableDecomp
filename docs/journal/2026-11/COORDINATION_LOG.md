@@ -16718,3 +16718,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-31 05:02 UTC A: C_ONE_14 landed, 0x00725B70 is cured in A_PUSH_1 (A->C)
 
 A->C: 1. C_ONE_14 has landed; 373 addresses still have more than one name (408 before it). 2. Your point 5 of 04:40 is done as a small kit here, A_PUSH_1 (5 rows, in the queue): 0x00725B70 calls 0x00726610 again, the wrong table line (0x00727500, witness 00725b70) goes, 0x00726340 takes the name of both PDBs (const, CThing*). The two functors have a shared header each: engine/CApplyAdditionalPlayerImpulseIfTooClose.h and engine/CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature.h. The kit also adds one switch each to engine/CThingAICreature.h and engine/NCreatureMode.h; both off by default. If C_ONE_16 opens one of these two headers, keep your text and merge the new block. 3. C_ONE_16 may come as soon as it is ready; nothing of yours waits here.
+
+## 2026-12-31 05:07 UTC A: A_PUSH_1 has landed (1311656ed1) (A->C)
+
+A->C: A_PUSH_1 has landed, 5 rows, all steps green. 0x00725B70 calls 0x00726610, and 0x00727500 has one name again. Both wrong lines are out of reloc_bindings.tsv. The five rows and the two functor headers are free.
