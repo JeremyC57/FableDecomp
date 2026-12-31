@@ -1,0 +1,14 @@
+# leaf ?VerifySignatureCached@CTCInGameMenu@@QAE_NABVCWideString@@@Z  source_a=yes  
+NEQ	NEQ	0041c830	b,c	pickany	21	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@VCWideString@@_N@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@$$CBVCWideString@@_N@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?insert@?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCWideString@@_N@2@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@QBEAAU?$pair@$$CBVCWideString@@_N@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@_N@std@@@1@@Z
+EQ	EQ	00485125	a,b,c	pickany	27	27	y	y	??$?0VCWideString@@_N@?$pair@$$CBVCWideString@@_N@std@@QAE@ABU?$pair@VCWideString@@_N@1@@Z
+EQ	EQ	004851b6	c	pickany	27	27	n	n	??0?$pair@VCWideString@@_N@std@@QAE@ABVCWideString@@AB_N@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?find@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@2@ABVCWideString@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$make_pair@VCWideString@@_N@std@@YA?AU?$pair@VCWideString@@_N@0@ABVCWideString@@AB_N@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?find@?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@2@ABVCWideString@@@Z

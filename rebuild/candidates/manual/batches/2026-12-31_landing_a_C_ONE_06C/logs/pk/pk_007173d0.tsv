@@ -1,0 +1,7 @@
+# leaf ?Update@CActionTalkToThing@NTCScriptedControl@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NEQ	NEQ	0048db35	b	pickany	18	17	n	n	?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?SkipCurrentLine@CActionTalkBase@NTCScriptedControl@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ

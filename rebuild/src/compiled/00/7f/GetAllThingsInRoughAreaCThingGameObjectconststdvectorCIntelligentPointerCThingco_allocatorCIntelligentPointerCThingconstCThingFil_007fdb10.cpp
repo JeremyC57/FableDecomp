@@ -1,161 +1,62 @@
-// 007fdb10 CThingSearchTools::GetAllThingsInRoughArea, 688 retail bytes.
-// Leaf: ?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z
-// Layout: shared CThingSearchTools donor has a 16-byte debug vector at +0xc;
-// retail uses the first three words (12-byte STLport vector). No trailing
-// donor member is accessed. CThing's retail type flags are +0x6c (PDB +0x7c).
-// Local helper/global names carrying addresses remain descriptive pending PDB proof.
-#include "fable_compiler.h"
-// Name fix (NF103, round 10): the rough-area search statics are CThingSearchTools members (Ego_d.pdb ?NoLookups@CThingSearchTools@@2KA
-//   0x013B89A8, ?NoThingsScanned@CThingSearchTools@@2KA 0x013B89AC, ?SearchID@CThingSearchTools@@2KA 0x013B89B0), declared by the shared
-//   header (opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_STATICS). They were the globals ?CThingSearchTools::NoLookups@@3JA / ?CThingSearchTools::NoThingsScanned@@3JA /
-//   ?CThingSearchTools::SearchID@@3KA.
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_STATICS
-#define FABLE_RETAIL_STLP_VECTOR
+// CThingSearchTools::GetAllThingsInRoughArea<CThingCreatureBase, vector<CThingCreatureBase*>, CFilter_Bind3<CThingFilter_IsNotList, CThingFilter_IsWithinArea,
+//   (unnamed)::CThingFilter_IsAffectedByObstructions> >(const C2DBoxI&, const Filter&, Container&) const -- every creature of the maps under the area that passes the three filters
+// Leaf: ??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@VCThingFilter_IsAffectedByObstructions@?A0xf7efc95b@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@VCThingFilter_IsAffectedByObstructions@?A0xf7efc95b@@@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007FDB10, 688 bytes; its one caller is CTCDPhysicalObstruction::UpdateAdditionalImpulse 0x007FD580.
+// Name: Ego_r.pdb and FableWin.pdb, unit of CTCDPhysicalObstruction (the last filter is of an unnamed namespace).
+// Callees: GetAllThingMapsInArea 0x0049C6F0, ClipAndConvertWorldMapAreaToLocalArea 0x0049C700, CThingFilter_IsNotList 0x006A7EB0, CThingFilter_IsWithinArea 0x007FD830,
+//   CVectorMap LowerBound 0x004365B0, CTCCreatureModeManager::GetCurrentMode 0x0073A6E0, vector<CThing*>::_M_insert_overflow 0x0049C370.
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
-#include "stlport/fable_containers.h"
-#include "engine/CThingSearchTools.h"
-#include "engine/CTCMapwho.h"
-#include "engine/CTCBase.h"
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_NAVIGATION_FILTERS_PASS33
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_EXPLOSION_HITS_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE_COMPONENT
+#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_C2DBOXI_COPY
+#define FABLE_RETAIL_C2DBOXI_GETWIDTH
+#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
 #include <stddef.h>
-#include <new>
-struct FalseType {FalseType(){}};
-FABLE_FORCEINLINE void* CopyTrivial(const void* first,const void* last,void* result) {
- return last==first ? result : (char*)memmove(result,first,(const char*)last-(const char*)first)+((const char*)last-(const char*)first);
-}
-template<class T> struct RetailVector {
- T* Start;T* Finish;T* End;
- struct iterator {
-  T* Ptr;
-  explicit iterator(T* p):Ptr(p){}
-  iterator(const iterator& other):Ptr(other.Ptr){}
-  FABLE_FORCEINLINE T& operator*()const{return *Ptr;}
-  FABLE_FORCEINLINE iterator& operator++(){++Ptr;return *this;}
-  FABLE_FORCEINLINE bool operator!=(const iterator& other)const{return Ptr!=other.Ptr;}
-  FABLE_FORCEINLINE iterator& operator+=(int n){Ptr+=n;return *this;}
-  FABLE_FORCEINLINE iterator operator+(int n)const{iterator r(*this);r+=n;return r;}
- };
- FABLE_FORCEINLINE iterator begin()const{return iterator(Start);}
- FABLE_FORCEINLINE iterator end()const{return iterator(Finish);}
- FABLE_FORCEINLINE T& operator[](unsigned int n)const{return Start[n];}
- void _M_insert_overflow(T*,const T&,const FalseType&,unsigned int,bool); // 0x0049c370 for CThing*
- FABLE_FORCEINLINE void push_back(const T& value){if(Finish!=End){new(Finish)T(value);++Finish;}else _M_insert_overflow(Finish,value,FalseType(),1,true);}
- FABLE_FORCEINLINE void clear(){Finish=(T*)CopyTrivial(Finish,Finish,Start);}
-};
-class CTCCreatureModeManager { public:
- class CModeBase { public:virtual ~CModeBase();virtual unsigned long GetType()const=0;};
- CModeBase& GetCurrentMode()const; // 0x0073a6e0
-};
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-template <class K, class V> class CKeyPairCompareLess;
-template <class K, class V, class TCompare> class CVectorMap;
-typedef std::pair<ETCInterfaceType, CTCBase*> InterfaceEntry;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
- InterfaceEntry* Start;InterfaceEntry* Finish;
- const InterfaceEntry* LowerBound(const ETCInterfaceType& key) const; // 0x004365b0
-};
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > InterfaceMap;
-class CThing { public:
- unsigned char BeforeComponents[0x20];unsigned long UsingComponents[9];InterfaceMap Components;unsigned char BeforeType[0x6c-0x4c];unsigned long ThingTypeFlags;
- enum {ThingTypeMask=0};
-};
-template<class T> FABLE_FORCEINLINE bool IsThingOfType(const CThing* thing){unsigned long mask=T::ThingTypeMask;return (thing->ThingTypeFlags&mask)==mask;}
-class CThingCreatureBase;
-// The result vector is the shared STLport one; its _M_insert_overflow 0x006F2680 stays out of line.
-struct ThingVector:std::vector<CThingCreatureBase*> {};
-class CThingCreatureBase:public CThing { public:enum {ThingTypeMask=15};};
-class CThingAICreature:public CThingCreatureBase { public:};
-class C2DBoxI { public:
- long TLX,TLY,BRX,BRY;
- C2DBoxI(){}
- C2DBoxI(const C2DBoxI& v):TLX(v.TLX),TLY(v.TLY),BRX(v.BRX),BRY(v.BRY){}
- FABLE_FORCEINLINE long Width()const{return BRX-TLX;}
- FABLE_FORCEINLINE long Height()const{return BRY-TLY;}
-};
-struct CMapwhoNode {CTCMapwho* PMapwho;CMapwhoNode* PNext;CMapwhoNode* PPrevious;CThingMapCell* PCell;};
-struct CThingMapCell {CMapwhoNode* PFirstNode;};
-namespace NThingMap {
-struct C2DExtentsI {long X,Y;};
-class CMapwhoLevelInfo { public:long Size;C2DExtentsI Extents;long ScaleShift;long NoThings;};
-class CThingMap { public:
- long Padding;RetailVector<CMapwhoLevelInfo> MapwhoLevelInfo;
- CThingMapManager* Manager;RetailVector<RetailVector<CThingMapCell> > Cells;
- C2DBoxI Area;long NoThings;
- FABLE_FORCEINLINE CThingMapCell& GetCell(unsigned char layer,unsigned long x,unsigned long y) {
-  const CMapwhoLevelInfo& info=MapwhoLevelInfo[layer];
-  return Cells[layer][y*info.Extents.X+x];
- }
-};
-}
-// Name fix (NF100, round 9, q11463 / q11282): the layer table is NThingMap::LayerInfo (Ego_d.pdb data symbol ?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B, retail 0x0137DAD8;
-//   element NThingMap::CLayerInfo, Ego_r.pdb 16 bytes, ScaleShift +4), declared by engine/NThingMap_CThingMap.h (opt-in FABLE_RETAIL_NTHINGMAP_LAYERINFO_ONLY:
-//   the table alone, beside this row's local NThingMap model). It was the global stand-in ?LayerInfo_0137dad8@@3PAUCLayerInfo@@A.
-#define FABLE_RETAIL_NTHINGMAP_LAYERINFO_ONLY
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+class CTCMapwho;
+#include "engine/CTCMapwho.h"
 #include "engine/NThingMap_CThingMap.h"
-namespace NThingMap {extern long MaxLayers;} // 0x013ba848 // agentNF16: NThingMap::MaxLayers 0x013BA848 (?MaxLayers@NThingMap@@3JA; shared engine/NThingMap_CThingMap.h)
-class C3DVector;
-class CThingFilter_IsNotList { public:void* NotList;void* NotList2;bool operator()(const CThing&)const;}; // 0x006a7eb0
-class CThingFilter_IsWithinArea { public:C3DVector* StartPos;C3DVector* EndPos;float Radius;bool IncludeThingRad;bool operator()(const CThing&)const;}; // 0x007fd830
-struct CThingFilter_IsAffectedByObstructions {
- FABLE_FORCEINLINE bool operator()(const CThing& thing)const{
-  if(!(thing.UsingComponents[1]&(1UL<<17)))return true;
-  const ETCInterfaceType type = (ETCInterfaceType)(0x31);const InterfaceMap& map=thing.Components;
-  const InterfaceEntry* entry=map.LowerBound(type);
-  if(entry==map.Finish || type<entry->first)entry=map.Finish;
-  if(((CTCCreatureModeManager*)entry->second)->GetCurrentMode().GetType()==0x5f)return false;
-  return true;
- }
-};
-struct Filters {CThingFilter_IsNotList* F1;CThingFilter_IsWithinArea* F2;CThingFilter_IsAffectedByObstructions* F3;
- FABLE_FORCEINLINE bool operator()(const CThingCreatureBase& p)const{return (*F1)(p)&&(*F2)(p)&&(*F3)(p);}
-};
-struct CThingSearchTools_Calls {
- CWorldMap* WorldMap;
- CThingMapManager* PThingMapManager;
- CThingManager* ThingManager;
- mutable RetailVector<NThingMap::CThingMap*> AreaMaps;
- void GetAllThingMapsInArea(const C2DBoxI&,RetailVector<NThingMap::CThingMap*>&)const;
- C2DBoxI ClipAndConvertWorldMapAreaToLocalArea(const NThingMap::CThingMap&,const C2DBoxI&)const;
- FABLE_FORCEINLINE C2DBoxI GetMapwhoArea(const NThingMap::CThingMap&,long layer,const C2DBoxI& box)const {
-  long shift=NThingMap::LayerInfo[layer].ScaleShift;
-  C2DBoxI out;out.TLX=box.TLX>>shift;out.TLY=box.TLY>>shift;
-  out.BRX=((box.BRX-1)>>shift)+1;out.BRY=((box.BRY-1)>>shift)+1;return out;
- }
- void GetAllThingsInRoughArea(const C2DBoxI&,const Filters&,ThingVector&)const;
-};
-void CThingSearchTools_Calls::GetAllThingsInRoughArea(const C2DBoxI& area,const Filters& filter,ThingVector& result)const {
- GetAllThingMapsInArea(area,AreaMaps);
- ++CThingSearchTools::NoLookups;CThingSearchTools::NoThingsScanned=0;++CThingSearchTools::SearchID;
- for(RetailVector<NThingMap::CThingMap*>::iterator m=AreaMaps.begin();m!=AreaMaps.end();++m) {
-  NThingMap::CThingMap* map=*m;C2DBoxI bounds=ClipAndConvertWorldMapAreaToLocalArea(*map,area);
-  for(long layer=0;layer<NThingMap::MaxLayers;++layer) {
-   C2DBoxI scaled=GetMapwhoArea(*map,layer,bounds);
-   if(scaled.Width()!=0 && scaled.Height()!=0) {
-    long y=scaled.TLY;
-    if(y<scaled.BRY) {
-     long offset=(unsigned char)layer*sizeof(NThingMap::CMapwhoLevelInfo);
-     long cellsOffset=(unsigned char)layer*sizeof(RetailVector<CThingMapCell>);
-     for(;y<scaled.BRY;++y) {
-     long rowWidth=((NThingMap::CMapwhoLevelInfo*)((char*)map->MapwhoLevelInfo.Start+offset))->Extents.X;
-     RetailVector<CThingMapCell>& rowCells=*(RetailVector<CThingMapCell>*)((char*)map->Cells.Start+cellsOffset);
-     CThingMapCell* cell=&rowCells[y*rowWidth+scaled.TLX];
-     for(long x=scaled.TLX;x<scaled.BRX;++x,++cell) {
-      for(CMapwhoNode* node=cell->PFirstNode;node;node=node->PNext) {
-       CTCMapwho* who=node->PMapwho;
-       if(who->SearchID<CThingSearchTools::SearchID) {
-        who->SearchID=CThingSearchTools::SearchID;
-        CThing* thing=((CTCBase*)who)->ParentThing;
-        if(IsThingOfType<CThingCreatureBase>(thing)){
-         CThingCreatureBase* typed=static_cast<CThingCreatureBase*>(thing);
-         if(filter(*typed))result.push_back(typed);
-        }
-       }
-      }
-     }
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/C2DBoxI.h"
+#include "engine/CFilter_Bind3.h"
+#include "engine/CThingFilter_IsNotList.h"
+#include "engine/CThingFilter_IsWithinArea.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/NCreatureMode.h"
+namespace {
+class CThingFilter_IsAffectedByObstructions {               // operator() 0x007FDA20, expanded in the search 0x007FDB10
+public:
+    bool operator()(const CThing& thing) const
+    {
+        const CTCCreatureModeManager* mode_manager;
+        if (thing.PeekTC(&mode_manager) && mode_manager->GetCurrentMode().GetType() == NCreatureMode::MODE_HIT_BY_EPIC_SPELL)
+            return false;
+        return true;
     }
-   }
-   }
-  }
- }
- AreaMaps.clear();
+};
 }
+template void CThingSearchTools::GetAllThingsInRoughArea<CThingCreatureBase, std::vector<CThingCreatureBase*>,
+    CFilter_Bind3<CThingFilter_IsNotList, CThingFilter_IsWithinArea, CThingFilter_IsAffectedByObstructions> >(const C2DBoxI&,
+    const CFilter_Bind3<CThingFilter_IsNotList, CThingFilter_IsWithinArea, CThingFilter_IsAffectedByObstructions>&, std::vector<CThingCreatureBase*>&) const;

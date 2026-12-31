@@ -1,0 +1,40 @@
+addr       parity           behav  name
+00461f7c   RELOCATION_MATCH PASS   operator=
+0048bc70   RELOCATION_MATCH PASS   IsSameScriptName
+005957d9   WARN RELOC_NAME: ??$?0VCWideString@@_N@?$pair@$$CBVCWideString@@_N@std@@QAE@ABU?$pair@VCWideString@@_N@1@@Z -> 00485125 labelled 'std::pair<const CWideString,bool>::pair'
+005957d9   RELOCATION_MATCH PASS   VerifySignatureCached
+009e54e0   RELOCATION_MATCH PASS   AddSymbolDirty
+00456515   WARN STANDIN_LEAF ??_GCFactionDef@@UAEPAXI@Z (catalog CFactionDef::`scalar_deleting_destructor'; names another function)
+00456515   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  00461f7c RELOCATION_MATCH CHeroCombatDef::??4CHeroCombatDef@@QAEAAV0@ABV0@@Z
+  0048bc70 RELOCATION_MATCH CThing::?IsSameScriptName@CThing@@QBE_NVCCharString@@@Z
+  005957d9 RELOCATION_MATCH NUISystem::CFrontEndManager::?VerifySignatureCached@CFrontEndManager@NUISystem@@QAE_NABVCWideString@@@Z
+  009e54e0 RELOCATION_MATCH CSymbolMap::?AddSymbolDirty@CSymbolMap@@QAEXABVCCharString@@0J@Z
+  00456515 RELOCATION_MATCH CFactionDef::??_GCFactionDef@@UAEPAXI@Z
+addr       parity           behav  name
+0046c3b9   RELOCATION_MATCH PASS   TransferBinaryIn
+0048cc60   RELOCATION_MATCH PASS   __find_if
+005eefb7   RELOCATION_MATCH PASS   AddAbilityToCorrectList
+00a16d70   RELOCATION_MATCH PASS   ~CNavQuadTreeMap
+00456531   RELOCATION_MATCH PASS   ~CFactionDef
+
+WINS: 5
+  0046c3b9 RELOCATION_MATCH CPersistTraits<CObjectFamilyEntry>::?TransferBinaryIn@?$CPersistTraits@VCObjectFamilyEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCObjectFamilyEntry@@@Z
+  0048cc60 RELOCATION_MATCH std::??$__find_if@PAPAVCThingHolySite@@V?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@@std@@YIPAPAVCThingHolySite@@PAPAV1@0V?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@0@ABUrandom_access_iterator_tag@0@@Z
+  005eefb7 RELOCATION_MATCH CTCInventoryAbilities::?AddAbilityToCorrectList@CTCInventoryAbilities@@ABEXW4EHeroAbility@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@1@Z
+  00a16d70 RELOCATION_MATCH CNavQuadTreeMap::??1CNavQuadTreeMap@@QAE@XZ
+  00456531 RELOCATION_MATCH CFactionDef::??1CFactionDef@@UAE@XZ
+addr       parity           behav  name
+0047ed0a   WARN RELOC_NAME: ??$?0VCWideString@@_N@?$pair@$$CBVCWideString@@_N@std@@QAE@ABU?$pair@VCWideString@@_N@1@@Z -> 00485125 labelled 'std::pair<const CWideString,bool>::pair'
+0047ed0a   RELOCATION_MATCH PASS   VerifySignatureCached
+00557d20   RELOCATION_MATCH PASS   Redefine
+009e5420   RELOCATION_MATCH PASS   AddSymbolDirty
+00a2d090   RELOCATION_MATCH PASS   ~CAnimationStateBlock
+
+WINS: 4
+  0047ed0a RELOCATION_MATCH CTCInGameMenu::?VerifySignatureCached@CTCInGameMenu@@QAE_NABVCWideString@@@Z
+  00557d20 RELOCATION_MATCH NUISystem::CKeyRedefiner::?Redefine@CKeyRedefiner@NUISystem@@AAEXABVCActionInputControl@@_N@Z
+  009e5420 RELOCATION_MATCH CSymbolMap::?AddSymbolDirty@CSymbolMap@@QAEXABVCCharString@@J@Z
+  00a2d090 RELOCATION_MATCH CMeshBankStateBlock::CAnimationStateBlock::??1CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ

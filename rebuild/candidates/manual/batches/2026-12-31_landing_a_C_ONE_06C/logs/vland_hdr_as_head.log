@@ -1,0 +1,138 @@
+addr       parity           behav  name
+004564eb   WARN SHARED_HEADER_AVAILABLE CFactionDef (engine/CFactionDef.h)
+004564eb   RELOCATION_MATCH PASS   CFactionDef
+00675c00   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+00675c00   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00675c00   WARN SHARED_HEADER_AVAILABLE CCreatureStatsDef (engine/CCreatureStatsDef.h)
+00675c00   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00675c00   WARN SHARED_HEADER_AVAILABLE CFloatRange (engine/CFloatRange.h)
+00675c00   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00675c00   RELOCATION_MATCH PASS   operator=
+0072ee30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CTCOwnedEntity (engine/CTCOwnedEntity.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CTCBuyableHouse (engine/CTCBuyableHouse.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CTCActionUseBase (engine/CTCActionUseBase.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CTCActionUseBuyHouse (engine/CTCActionUseBuyHouse.h)
+0072ee30   RELOCATION_MATCH PASS   GlobalUpdate
+007fdb10   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+0096eb40   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0096eb40   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0096eb40   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+0096eb40   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+0096eb40   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0096eb40   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0096eb40   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0096eb40   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearbyBase (engine/CAIStateGroup_MeleeCombatNearbyBase.h)
+0096eb40   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearby (engine/CAIStateGroup_MeleeCombatNearby.h)
+0096eb40   RELOCATION_MATCH PASS   AlertAlliesInVicinity
+00a16d50   RELOCATION_MATCH PASS   CNavQuadTreeMap
+00d864b0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d864b0   RELOCATION_MATCH PASS   Main
+00e82950   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00e82950   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00e82950   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e82950   WARN SHARED_HEADER_AVAILABLE CV_FisticuffsClubScript (engine/CV_FisticuffsClubScript.h)
+00e82950   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e82950   RELOCATION_MATCH PASS   Main
+00ef2150   RELOCATION_MATCH PASS   Main
+00f00ae0   RELOCATION_MATCH PASS   Main
+
+WINS: 10
+  004564eb RELOCATION_MATCH CFactionDef::??0CFactionDef@@QAE@XZ
+  00675c00 RELOCATION_MATCH CCreatureDef::??4CCreatureDef@@QAEAAV0@ABV0@@Z
+  0072ee30 RELOCATION_MATCH CTCActionUseBuyHouse::?GlobalUpdate@CTCActionUseBuyHouse@@UAEX_N@Z
+  007fdb10 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@VCThingFilter_IsAffectedByObstructions@?A0xf7efc95b@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@VCThingFilter_IsAffectedByObstructions@?A0xf7efc95b@@@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z
+  0096eb40 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearby::?AlertAlliesInVicinity@CAIStateGroup_MeleeCombatNearby@@AAE_NXZ
+  00a16d50 RELOCATION_MATCH CNavQuadTreeMap::??0CNavQuadTreeMap@@QAE@XZ
+  00d864b0 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::CGuardInWoods::?Main@CGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@EAEXXZ
+  00e82950 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::CFisticuffsClubRing::?Main@CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@EAEXXZ
+  00ef2150 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CKillMan::?Main@CKillMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00f00ae0 RELOCATION_MATCH NScript::COracleMinigameTestScript::CGamesmasterOracleMarker::?Main@CGamesmasterOracleMarker@COracleMinigameTestScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00488b20   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+00488b20   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00488b20   RELOCATION_MATCH PASS   LocateCharacterStartHolySite
+006d41f0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+006d41f0   RELOCATION_MATCH PASS   TransferIn
+00771de0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00771de0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00771de0   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+00771de0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00771de0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00771de0   WARN SHARED_HEADER_AVAILABLE CTCHeroPodium (engine/CTCHeroPodium.h)
+00771de0   RELOCATION_MATCH PASS   FrameUpdate
+008942c0   RELOCATION_MATCH PASS   MsgOnChestOpeningCancelled
+009825f0   RELOCATION_MATCH PASS   operator()
+00d1e310   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1e310   RELOCATION_MATCH PASS   Init
+00d9c2b0   RELOCATION_MATCH PASS   Main
+00ead800   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ead800   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00ead800   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistScript (engine/CV_MurderTwistScript.h)
+00ead800   RELOCATION_MATCH PASS   Main
+00ef29e0   RELOCATION_MATCH PASS   Main
+00456515   WARN STANDIN_LEAF ??_GCFactionDef@@UAEPAXI@Z (catalog CFactionDef::`scalar_deleting_destructor'; names another function)
+00456515   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 10
+  00488b20 RELOCATION_MATCH CPlayer::?LocateCharacterStartHolySite@CPlayer@@ABE_NPAPBVCThingHolySite@@@Z
+  006d41f0 RELOCATION_MATCH CPersistTraits<CSimVoice>::?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z
+  00771de0 RELOCATION_MATCH CTCHeroPodium::?FrameUpdate@CTCHeroPodium@@UAEXXZ
+  008942c0 RELOCATION_MATCH CGameScriptInterface::?MsgOnChestOpeningCancelled@CGameScriptInterface@@UBE_NXZ
+  009825f0 RELOCATION_MATCH CAIFilter_NoOtherYellForHelp::??RCAIFilter_NoOtherYellForHelp@@UBE_NXZ
+  00d1e310 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CGuardHoldingBandit::?Init@CGuardHoldingBandit@CQ_BreakSiegeScript@NScript@@EAEXXZ
+  00d9c2b0 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::CDrinkersReactMarker::?Main@CDrinkersReactMarker@CQ_HobbeToothContestScript@NScript@@EAEXXZ
+  00ead800 RELOCATION_MATCH NScript::CV_MurderTwistScript::CMurderTwistBuriedGem::?Main@CMurderTwistBuriedGem@CV_MurderTwistScript@NScript@@EAEXXZ
+  00ef29e0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CGoalChest::?Main@CGoalChest@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00456515 RELOCATION_MATCH CFactionDef::??_GCFactionDef@@UAEPAXI@Z
+addr       parity           behav  name
+004a0940   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+004a0940   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004a0940   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004a0940   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004a0940   RELOCATION_MATCH PASS   TeleportHeroToHSP
+007173d0   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+007173d0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007173d0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007173d0   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+007173d0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+007173d0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+007173d0   RELOCATION_MATCH PASS   Update
+007fd580   RELOCATION_MATCH PASS   UpdateAdditionalImpulse
+0093dfc0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0093dfc0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0093dfc0   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+0093dfc0   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+0093dfc0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0093dfc0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0093dfc0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0093dfc0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearbyBase (engine/CAIStateGroup_MeleeCombatNearbyBase.h)
+0093dfc0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearby2 (engine/CAIStateGroup_MeleeCombatNearby2.h)
+0093dfc0   RELOCATION_MATCH PASS   AlertAlliesInVicinity
+009f9a50   RELOCATION_MATCH PASS   clear
+00d408b0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d408b0   RELOCATION_MATCH PASS   Main
+00e4a060   WARN SHARED_HEADER_AVAILABLE CV_BanditTollScript (engine/CV_BanditTollScript.h)
+00e4a060   RELOCATION_MATCH PASS   Main
+00ec46b0   WARN SHARED_HEADER_AVAILABLE CV_RockTrollFirstEncounterScript (engine/CV_RockTrollFirstEncounterScript.h)
+00ec46b0   RELOCATION_MATCH PASS   Main
+00ef3000   RELOCATION_MATCH PASS   Main
+00456531   RELOCATION_MATCH PASS   ~CFactionDef
+
+WINS: 10
+  004a0940 RELOCATION_MATCH CWorld::?TeleportHeroToHSP@CWorld@@QAE_NABVCCharString@@@Z
+  007173d0 RELOCATION_MATCH NTCScriptedControl::CActionTalkToThing::?Update@CActionTalkToThing@NTCScriptedControl@@UAEXXZ
+  007fd580 RELOCATION_MATCH CTCDPhysicalObstruction::?UpdateAdditionalImpulse@CTCDPhysicalObstruction@@AAEXXZ
+  0093dfc0 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearby2::?AlertAlliesInVicinity@CAIStateGroup_MeleeCombatNearby2@@AAE_NXZ
+  009f9a50 RELOCATION_MATCH std::map<long, CCharString, std::less<long>, std::allocator<std::pair<long const, CCharString>>>::?clear@?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAEXXZ
+  00d408b0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CSpeedFriend::?Main@CSpeedFriend@CQ_GuildTrainingScript@NScript@@EAEXXZ
+  00e4a060 RELOCATION_MATCH NScript::CV_BanditTollScript::CReluctantTrader::?Main@CReluctantTrader@CV_BanditTollScript@NScript@@EAEXXZ
+  00ec46b0 RELOCATION_MATCH NScript::CV_RockTrollFirstEncounterScript::CRTFE_Sparrow::?Main@CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ
+  00ef3000 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CDoor::?Main@CDoor@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00456531 RELOCATION_MATCH CFactionDef::??1CFactionDef@@UAE@XZ

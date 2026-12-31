@@ -5,6 +5,7 @@
 // Callees: CParentDefClassBase::operator= 0x00431ED0, the tree assignments of map<EHeroTrainableStatType, float> 0x0046230E (seven times) and of
 //   map<EHeroTrainableStatType, long> 0x004621E9, vector<long>::operator= 0x00454886 and vector<float>::operator= 0x0045EC52. The assignments of the two stat
 //   classes around their maps are expanded.
+// Copies: the assignment of CHeroAbilityStatWeight also stays in this object, 18 bytes, and nothing refers to it. It calls the tree's assignment 0x0046230E and is not that function.
 // The class records of Ego_r.pdb and FableWin.pdb mark the assignment compiler-generated: it is not declared, and VC7.1 makes the whole body.
 // Model: the shared engine/CHeroCombatDef.h, compiled for size.
 #define FABLE_RETAIL_DEF_CLASS_BASE

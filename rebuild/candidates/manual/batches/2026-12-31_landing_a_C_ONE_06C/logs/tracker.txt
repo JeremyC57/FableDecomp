@@ -1,0 +1,27 @@
+moves 24 expected 24
+
+MOVE	004115a0	split_fixable	->	agree_pdb	1	??8?$CBasicString@D@@QBE_NPBD@Z
+MOVE	00451b4b	split_unknown	->	agree_descriptive	1	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCCharString@@@std@@@2@@Z
+MOVE	0046230e	split_fixable	->	agree_descriptive	1	??4?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@QAEAAV01@ABV01@@Z
+MOVE	0048bc70	agree_descriptive	->	agree_pdb	1	?IsSameScriptName@CThing@@QBE_NVCCharString@@@Z
+MOVE	0048cc60	agree_std	->	agree_descriptive	1	??$__find_if@PAPAVCThingHolySite@@V?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@@std@@YIPAPAVCThingHolySite@@PAPAV1@0V?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@0@ABUrandom_access_iterator_tag@0@@Z
+MOVE	0048d5c0	split_unknown	->	agree_descriptive	1	??$for_each@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@VCFillListIfPlayerStart@@@std@@YI?AVCFillListIfPlayerStart@@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@0@0V1@@Z
+MOVE	0049c6f0	split_fixable	->	agree_pdb	1	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z
+MOVE	0049c700	split_fixable	->	agree_pdb	1	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z
+MOVE	004aa840	split_fixable	->	agree_pdb	1	??1CScriptThing@@UAE@XZ
+MOVE	004ab8b0	split_fixable	->	agree_pdb	1	??$FindMostRecentMessage@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z
+MOVE	004aba70	split_unknown	->	agree_descriptive	1	?_M_erase@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCCharString@@@2@@Z
+MOVE	004abe90	split_fixable	->	agree_pdb	1	??0CScriptThing@@QAE@ABV0@@Z
+MOVE	004adcb0	split_unknown	->	agree_descriptive	1	??$for_each@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@VCFillListIfPlayerStart@?A0x72298f75@@@std@@YI?AVCFillListIfPlayerStart@?A0x72298f75@@U?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@0@0V12@@Z
+MOVE	007fdb10	split_unknown	->	agree_pdb	1	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@VCThingFilter_IsAffectedByObstructions@?A0xf7efc95b@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@VCThingFilter_IsAffectedByObstructions@?A0xf7efc95b@@@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z
+MOVE	009825f0	agree_descriptive	->	agree_pdb	1	??RCAIFilter_NoOtherYellForHelp@@UBE_NXZ
+MOVE	0099e4b0	split_fixable	->	agree_pdb	1	??0CCharString@@QAE@XZ
+MOVE	0099eae0	split_fixable	->	agree_pdb	1	??1CCharString@@QAE@XZ
+MOVE	009ba790	split_fixable	->	agree_pdb	1	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+MOVE	009f9a50	generated_linkonly	->	agree_descriptive	1	?clear@?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAEXXZ
+MOVE	00a16d50	agree_descriptive	->	agree_pdb	1	??0CNavQuadTreeMap@@QAE@XZ
+MOVE	00a16d70	standin	->	agree_pdb	1	??1CNavQuadTreeMap@@QAE@XZ
+MOVE	00a2d090	agree_unverified	->	agree_pdb	1	??1CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ
+MOVE	01231710	split_fixable	->	agree_pdb	1	
+MOVE	01238c8c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,14 @@
+??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??0CBaseClassNative@@QAE@XZ
+??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??0CountedScriptImp@@QAE@ABU0@@Z
+??0ScriptMethods@@QAE@ABU0@@Z
+??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??1CPredicateBase@NScript@@UAE@XZ
+??1CScriptGameResourceObjectBase@@UAE@XZ
+??1CountedScriptImp@@QAE@XZ
+??_GCBaseClassNative@@UAEPAXI@Z
+??_GScriptMethods@@UAEPAXI@Z
+?NewScriptFrame@GameCalls@@QBEXXZ
+?StartScriptingEntity@GameCalls@@QAE_NABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@H@Z

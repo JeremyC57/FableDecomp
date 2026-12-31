@@ -9,7 +9,7 @@
 //   (slot 46: groups 0x10 / 0x80 / 0x40 to gain 0 over 0 ms).
 // Layout: Ego_r.pdb NUISystem::CKeyRedefiner with the retail 4-byte list sentinel: Actions (list<EGameAction> node) +0x19C,
 //   SubType +0x1A0, Definition (CActionInputControl, 28 bytes: GameAction, ControllerType, KeyboardKey, XboxButton,
-//   MouseButton, ControlDirection) +0x1A4. No engine header for the class; modelled locally.
+//   MouseButton, ControlDirection) +0x1A4. engine/NUISystem_CKeyRedefiner.h has the class too; this row still models it.
 // Shape: the definition is reached through a `CActionInputControl& current` (its address hoisted into ebx); the
 //   "unchanged" test is a switch on the controller type whose cases are `if (differs) break; return;` (separate return
 //   epilogues); C2DVector's user copy constructor makes the copy-out memberwise while the assignment stays a `rep movsd`;

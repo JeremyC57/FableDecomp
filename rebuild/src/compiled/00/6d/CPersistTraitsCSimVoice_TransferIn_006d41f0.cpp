@@ -12,37 +12,52 @@
 //   Ego_r.pdb / FableWin.pdb static __fastcall ?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z (the landed
 //   self spelling), the context through the reference cast the string reader already uses, the long by reference.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CSTRINGPARSER_READASSYMBOL_DECL
 #include "engine/CStringParser.h"
 #define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
 #include "engine/CPersistTraits.h"
+extern "C" int __cdecl strcmp(const char*,const char*);
+#pragma intrinsic(strcmp)
+class CCharString;
+template<class T> class CBasicString {
+ friend class CCharString;
+ const T* PData;
+public:
+ bool operator==(const T*) const;                      // 0x004115A0
+protected:
+ static long __fastcall Compare(const T*,const T*);    // 0x00411570
+};
+class CCharString {
+ CBasicString<char>* PStringData;
+public:
+ CCharString();CCharString(const CCharString&);~CCharString();
+ bool Equal(const char* s) const {if(!PStringData)return strcmp(s,"")==0;return *PStringData==s;}
+ bool CompareEqual(const char* s)const{if(!PStringData)return strcmp(s,"")==0;return CBasicString<char>::Compare(PStringData->PData,s)==0;}   // operator== expanded
+};
 namespace N006d41f0 {
 
 extern "C" int __cdecl strcmp(const char*,const char*);
 #pragma intrinsic(strcmp)
-int __fastcall Compare(const char*,const char*);
-struct CBasicString {const char* Data;bool Equal(const char*) const;};
-struct CCharString {CBasicString* Data;CCharString();CCharString(const CCharString&);~CCharString(); FABLE_FORCEINLINE bool Equal(const char* s) const {if(!Data)return strcmp(s,"")==0;return Data->Equal(s);} FABLE_FORCEINLINE bool CompareEqual(const char* s)const{if(!Data)return strcmp(s,"")==0;return Compare(Data->Data,s)==0;}};
-struct Parser:CStringParser {::N006d41f0::CCharString ReadAsString();};
 struct CPersistContext {unsigned int State;};
 }
 class CCharString;
 class CPersistContext;
 template<class T> struct CPersistTraits;
-template<> struct CPersistTraits<CCharString> {N006d41f0::CCharString Default;void TransferIn(CPersistContext& context,CStringParser& parser,CCharString& value);};   // 0x0040E510
+template<> struct CPersistTraits<CCharString> {CCharString Default;void TransferIn(CPersistContext& context,CStringParser& parser,CCharString& value);};   // 0x0040E510
 namespace std { template <class T1, class T2> struct pair; }
 namespace N006d41f0 {
 typedef ::CPersistTraits< ::CCharString> StringTraits;
-struct Element {CCharString first;unsigned int second;};   // the std::pair<CCharString,long> element (8 bytes) as the row's string model sees it
+struct Element { ::CCharString first;unsigned int second;};   // the std::pair<CCharString,long> element (8 bytes) as the row's string model sees it
 }
 template<> struct CPersistTraits<std::pair< ::CCharString,long> > {void TransferIn(::CPersistContext& context,CStringParser& parser,std::pair< ::CCharString,long>& value);};
 void CPersistTraits<std::pair< ::CCharString,long> >::TransferIn(::CPersistContext& context,CStringParser& parser,std::pair< ::CCharString,long>& value) {
- N006d41f0::Parser& p=static_cast<N006d41f0::Parser&>(parser);
+ CStringParser& p=parser;
  N006d41f0::Element& out=reinterpret_cast<N006d41f0::Element&>(value);
  N006d41f0::StringTraits tag;
- if(!p.ReadAsString().CompareEqual("(")) return;
+ if(!p.ReadAsSymbol().CompareEqual("(")) return;
  tag.TransferIn(context,p,reinterpret_cast< ::CCharString&>(out.first));
- if(p.ReadAsString().Equal(",")) {
+ if(p.ReadAsSymbol().Equal(",")) {
   { long second;CPersistTraitsSLONG::TransferIn(context,p,second);out.second=second; }
-  if(p.ReadAsString().Equal(")")) return;
+  if(p.ReadAsSymbol().Equal(")")) return;
  }
 }

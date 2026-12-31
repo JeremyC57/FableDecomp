@@ -1,0 +1,29 @@
+selection	2	2	same
+size	490	490	same
+value	0	0	same
+bytes	477d0a68635773ef1424182f2e6247887b83bb22	477d0a68635773ef1424182f2e6247887b83bb22	same
+relocs	23	23	same
+  reloc	+2c	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+39	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+4a	type 20	??1CCharString@@QAE@XZ
+  reloc	+66	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+73	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+84	type 20	??1CCharString@@QAE@XZ
+  reloc	+a0	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+ad	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+be	type 20	??1CCharString@@QAE@XZ
+  reloc	+da	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+e7	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+f8	type 20	??1CCharString@@QAE@XZ
+  reloc	+130	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+13d	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+14e	type 20	??1CCharString@@QAE@XZ
+  reloc	+165	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+172	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+183	type 20	??1CCharString@@QAE@XZ
+  reloc	+19a	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+1a7	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+1b8	type 20	??1CCharString@@QAE@XZ
+  reloc	+1c5	type 20	??1CCharString@@QAE@XZ
+  reloc	+1da	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

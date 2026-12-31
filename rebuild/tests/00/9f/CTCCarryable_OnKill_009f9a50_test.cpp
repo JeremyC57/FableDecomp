@@ -1,74 +1,24 @@
-#include <cstdio>
+// Behaviour test for 0x009F9A50 std::map<long, CCharString>::clear(): links the row's object; the row and its callees are bound by their linker names.
+#pragma comment(linker, "/alternatename:?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCCharString@@@std@@@2@@Z=@erase@12")
+#pragma comment(linker, "/alternatename:@row@8=?clear@?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAEXXZ")
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
+static int g_case;
+struct Node { unsigned char colour; unsigned char pad[3]; Node* parent; Node* left; Node* right; }; struct Map { Node* header; unsigned count; unsigned after; };
+static Map g_map; static Node g_header, g_n[3]; static int g_erased, g_bad;
+extern "C" void __fastcall erase(void* t, void*, Node* x) { ++g_erased; if (t != &g_map || x != &g_n[0] || g_header.parent != &g_n[0] || g_header.left != &g_n[1] || g_header.right != &g_n[2] || !g_map.count) ++g_bad; }   // the root goes in before the header is reset
+extern "C" void __fastcall row(void* t, void*);
 
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_00451b4b(unsigned int a);
-};
-
-static int   g_detach_called = 0;
-static unsigned int g_detach_arg = 0;
-
-void CTCCarryable::Detach_00451b4b(unsigned int a) {
-    g_detach_called++;
-    g_detach_arg = a;
-}
-
-void __fastcall clear_009f9a50(CTCCarryable* self)
+int main()
 {
-    if (self->ParentThing != 0) {
-        self->Detach_00451b4b(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
+    static const unsigned counts[] = { 0, 1, 2, 77, 0x80000000 };
+    for (int c = 0; c < 5; ++c) {
+        ++g_case; g_map.header = &g_header; g_map.count = counts[c]; g_map.after = 0x5a5a5a5a; memset(g_n, 0x33, sizeof g_n); g_header.colour = 7; g_header.parent = &g_n[0]; g_header.left = &g_n[1]; g_header.right = &g_n[2]; g_erased = g_bad = 0;
+        Node kept = g_header; row(&g_map, 0); CHECK(g_map.header == &g_header && g_map.count == 0 && g_map.after == 0x5a5a5a5a && g_bad == 0 && g_header.colour == 7);
+        if (!counts[c]) { CHECK(g_erased == 0 && memcmp(&kept, &g_header, sizeof kept) == 0); } else { CHECK(g_erased == 1 && g_header.parent == 0 && g_header.left == &g_header && g_header.right == &g_header); }
     }
-}
-
-int main() {
-    CTCCarryableNode node;
-    CTCCarryable o;
-
-    /* active path: m4 != 0 */
-    node.f0 = (void*)0xAAAA;
-    node.f4 = 77;
-    node.f8 = (void*)0xBBBB;
-    node.fc = (void*)0xCCCC;
-    o.m0 = &node;
-    o.ParentThing = 5;
-
-    clear_009f9a50(&o);
-
-    if (g_detach_called != 1) { std::printf("FAIL detach_called\n"); return 1; }
-    if (g_detach_arg != 77)   { std::printf("FAIL detach_arg\n"); return 1; }
-    if (node.f8 != (void*)&node) { std::printf("FAIL f8\n"); return 1; }
-    if (node.f4 != 0)            { std::printf("FAIL f4\n"); return 1; }
-    if (node.fc != (void*)&node) { std::printf("FAIL fc\n"); return 1; }
-    if (o.ParentThing != 0)              { std::printf("FAIL m4\n"); return 1; }
-
-    /* null path: m4 == 0 -> no-op */
-    g_detach_called = 0;
-    node.f4 = 123;
-    node.f8 = (void*)0x1;
-    node.fc = (void*)0x2;
-    o.m0 = &node;
-    o.ParentThing = 0;
-
-    clear_009f9a50(&o);
-
-    if (g_detach_called != 0)   { std::printf("FAIL null detach\n"); return 1; }
-    if (node.f4 != 123)         { std::printf("FAIL null f4\n"); return 1; }
-    if (node.f8 != (void*)0x1)  { std::printf("FAIL null f8\n"); return 1; }
-    if (node.fc != (void*)0x2)  { std::printf("FAIL null fc\n"); return 1; }
-    if (o.ParentThing != 0)              { std::printf("FAIL null m4\n"); return 1; }
-
-    std::printf("CTCCARRYABLE_ONKILL_009F9A50_TEST PASS\n");
+    puts("CTCCARRYABLE_ONKILL_009F9A50_TEST PASS");
     return 0;
 }

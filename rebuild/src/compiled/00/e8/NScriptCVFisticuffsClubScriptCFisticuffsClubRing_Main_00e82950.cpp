@@ -49,16 +49,10 @@ enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
-struct CScriptThingCopy : CBase {                       // CScriptThing as the filter holds it: out-of-line copy and destructor
-    virtual void s001();
-    CCountedPointer<CScriptThingImpl> PImp;             // +0x04
-    CScriptThingCopy(const CScriptThing& other);        // 0x004ABE90
-    ~CScriptThingCopy();                                // 0x004AA840
-};
 #include "engine/CPredicateBase.h"
 namespace NScript {
 class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
-    CScriptThingCopy m_thing;                           // +0x04
+    CScriptThing m_thing;                               // +0x04, built and destroyed out of line
     CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
     virtual bool operator()() const;
     virtual CPredicateBase* Clone() const;

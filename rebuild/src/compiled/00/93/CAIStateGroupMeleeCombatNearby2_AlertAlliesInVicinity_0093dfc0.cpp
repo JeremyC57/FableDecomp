@@ -68,7 +68,7 @@ class CMessageEventFilter_IsOfType { public:
     CMessageEventFilter_IsOfType(long type) : m_type(type) { }
 };
 class CMessageEventManager { public:
-    CMessageEvent* FindMostRecentMessage(const CMessageEventFilter_IsOfType& filter);   // 0x004AB8B0
+    template <class TFilter> const CMessageEvent* FindMostRecentMessage(const TFilter& filter) const;   // 0x004AB8B0
     CMessageEvent* AddMessage(EMessageEventType type, unsigned long lifespan, const C3DVector& pos, CThing* originator, CThing* target, float sightRadius, float hearingRadius, long extraData);   // 0x00687540
 };
 class CWorld {

@@ -1677,6 +1677,26 @@ template<> inline _Rb_tree<CCharString,pair<const CCharString,long>,_Select1st<p
 #pragma optimize("", on)
 #endif
 
+#if defined(FABLE_RETAIL_STLP_TREE_LONG_CCHARSTRING_CLEAR_SIZE_OWNER) && defined(_MSC_VER)
+// Opt-in (kit C_ONE_06C, row 0x009F9A50 map<long, CCharString>::clear): the tree's clear under the size state, as in the CCharString/long block above, so that its copy is the 41 bytes of
+// the owner 0x00453607. _M_erase 0x00451B4B is declared only.
+#pragma optimize("s", on)
+namespace std {
+template<> void _Rb_tree<long,pair<const long,CCharString>,_Select1st<pair<const long,CCharString> >,less<long>,allocator<pair<const long,CCharString> > >::_M_erase(_Rb_tree_node<pair<const long,CCharString> >* x);
+template<> inline void _Rb_tree<long,pair<const long,CCharString>,_Select1st<pair<const long,CCharString> >,less<long>,allocator<pair<const long,CCharString> > >::clear()
+{
+    if(_M_node_count!=0) {
+        _M_erase(static_cast<_Rb_tree_node<pair<const long,CCharString> >*>(this->_M_header._M_data->_M_parent));
+        this->_M_header._M_data->_M_left=this->_M_header._M_data;
+        this->_M_header._M_data->_M_parent=0;
+        this->_M_header._M_data->_M_right=this->_M_header._M_data;
+        _M_node_count=0;
+    }
+}
+}
+#pragma optimize("", on)
+#endif
+
 #if defined(FABLE_RETAIL_STLP_CUISTATE_MAP_OWNERS_PASS28) && defined(_MSC_VER)
 // ScrollBar::ProcessEvent 0x00559A90 uses a visible map index body so the const
 // key does not escape. Its distinct retail owners are the 0x0042D5B1 map index,

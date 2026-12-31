@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00456515.obj : error LNK2005: "public: __thiscall CFactionDef::CFactionDef(void)" (??0CFactionDef@@QAE@XZ) already defined in 004564eb.obj
+00456531.obj : error LNK2005: "public: __thiscall CFactionDef::CFactionDef(void)" (??0CFactionDef@@QAE@XZ) already defined in 004564eb.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_ONE_06C\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

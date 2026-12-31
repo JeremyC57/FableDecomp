@@ -1,5 +1,5 @@
 // CTCHeroPodium::FrameUpdate() -- when the hero steps onto the podium post the podium message event (and reset the crowd), when he leaves remove it
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCHeroPodium@@UAEXXZ
 // NF64 (round 7, q10639): CrowdOccupation (Ego_r.pdb vector<long>) moved from the local CLongVector to stlport/fable_containers.h
 //   std::vector<long>; resize and clear kept out of line (FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE / _CLEAR_OUTOFLINE) bind
 //   ?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z (0x004428F0) and ?clear@?$vector@JV?$allocator@J@std@@@std@@QAEXXZ (0x00485D1A).
@@ -24,6 +24,8 @@ enum EMessageEventType;                            // MS forward enum (CMessageE
 extern const float g_podiumRadiusSquared_0126a88c;   // 0x0126A88C (1.0f)
 
 #include "engine/CThing.h"
+class CMessageEvent;
+class CMessageEventFilter_IsOfType;
 class CThingPlayerCreature : public CThing { };
 class CPlayer { public:
     const CThingPlayerCreature* PeekPControlledCreature() const;                 // 0x00487DD0
@@ -34,10 +36,10 @@ class CMessageEventFilter_IsOfType { public:
     CMessageEventFilter_IsOfType(long type) : Type(type) {}
 };
 class CMessageEventManager { public:
-    CMessageEvent* FindMostRecentMessage(const CMessageEventFilter_IsOfType& filter);   // 0x004AB8B0
+       // 0x004AB8B0
     CMessageEvent* AddMessage(EMessageEventType type, unsigned long delay, const C3DVector& position, CThing* from, CThing* to, float value1, float value2, long data);   // 0x00687540
     void RemoveMessage(const CMessageEvent* message);   // 0x00493B5B
-};
+ public: template <class T0> CMessageEvent const* FindMostRecentMessage(CMessageEventFilter_IsOfType const&) const; public: };
 class CWorld {
 public:
     CPlayer const* PeekMyPlayer() const;   // 0x0049D9D0 (Ego_r.pdb ?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ)
@@ -76,7 +78,7 @@ void CTCHeroPodium::FrameUpdate()
         float dy = podiumPos.Y - heroPos.Y;
         bool onPodium = dx * dx + dy * dy < g_podiumRadiusSquared_0126a88c ? true : false;
         CMessageEventManager* messages = GetWorld().PMessageEventManager;
-        CMessageEvent* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x23));
+        CMessageEvent* message = ((CMessageEvent*)((CMessageEventManager*)messages)->FindMostRecentMessage<CMessageEventFilter_IsOfType>(CMessageEventFilter_IsOfType(0x23)));
         if (onPodium) {
             if (message == 0) {
                 CrowdOccupation.resize(8, 0);

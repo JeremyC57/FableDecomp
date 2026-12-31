@@ -25,3 +25,4 @@ void CTCInventoryAbilities::AddAbilityToCorrectList(EHeroAbility ability, std::v
     else
         notOwned.push_back(GetAbilityInventoryThingName(ability));
 }
+#pragma optimize("y", on)   // the state at the end of the unit is the one VC7.1 compiles the template instances with

@@ -736,6 +736,11 @@ public:
     const CMainGameComponent& PeekComponent() const;             // 0x004C7A70
     // Chunk 732 (row 0x006AABE0): Ego_r.pdb ?GetPlayer@CThing@@QAEAAVCPlayer@@XZ, out of line in retail (0x004C7A30).
     CPlayer& GetPlayer();                                        // 0x004C7A30
+#ifdef FABLE_RETAIL_CTHING_ISSAMESCRIPTNAME
+    // Off by default (rows 0x0048BC70, 0x00488B20, 0x004A0940, 0x0048CC60): Ego_r.pdb 0x004961D0 / FableWin.pdb 0x01ACFBC0
+    // ?IsSameScriptName@CThing@@QBE_NVCCharString@@@Z. Declaration only.
+    bool IsSameScriptName(CCharString name) const;               // 0x0048BC70
+#endif
 #ifdef FABLE_RETAIL_CTHING_STATEACCESS
     // Nested opt-in (plan phase 6, 2026-11-05, the CThing header wave): the public members the migrated rows called out of line.
     // Evidence per line: Ego_r.pdb + FableWin.pdb spelling, the catalog row at the retail address, and the rows' local

@@ -12,8 +12,8 @@
 // Layout: NUISystem::CFrontEndManager::Signatures, map<CWideString,bool>. Ego_r.pdb puts it at +0xd8; retail has it at +0xc4.
 // STLport _Rb_tree: header, node count, comparator; node value at +0x10.
 // Opt: size TU with frame pointer (`push ebp / mov ebp,esp`, `leave`, unaligned entry). Retail inlines make_pair and the
-// pair ctor (copy ctor straight into the frame pair, `valid` kept in bl). Under the size pragma VC7.1 calls both out of line,
-// so they are __forceinline here. Plain inline gives 109v108, and the speed TU gives 116v108.
+// pair ctor (copy ctor straight into the frame pair, `valid` kept in bl). Both come from the shared header;
+// the `y` pragma after the function gives the template copies no frame, as their homes have none.
 #pragma optimize("s", on)
 #pragma optimize("y", off)
 #define FABLE_RETAIL_CCHARSTRING

@@ -1,0 +1,37 @@
+orphan check: 31 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13109 live self addresses added)
+orphan check: 31 symbols lose their last address
+orphan check: 41394 landed candidate objects
+orphan check: 4 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 45350 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 41394 hits (3957 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$CopyHolySites@USThingListIterator@@U?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@@@YI?AU?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@USThingListIterator@@0U0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetAllThingsInRoughArea@VCThingCreatureBase@@U?$CRetailVector@PAVCThingCreatureBase@@@@V?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@UCThingFilter_IsAffectedByObstructions@@@@@CThingSearchTools@@QAEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@UCThingFilter_IsAffectedByObstructions@@@@AAU?$CRetailVector@PAVCThingCreatureBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__find_if@PAPAVCThing@@V?$binder2nd@V?$pointer_to_binary_function@PAVCThing@@VCCharString@@_N@std@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$binder2nd@V?$pointer_to_binary_function@PAVCThing@@VCCharString@@_N@std@@@0@ABUrandom_access_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCharString@N006d41f0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CScriptThing@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CScriptThing_Calls@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0ScriptThingCopy@@QAE@ABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CCharString@N006d41f0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCountedRecord_00a16d70@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase004aba70@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1ScriptThingCopy@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CHeroAbilityStatWeight@@QAEAAV0@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CBaseClassNative@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7ScriptMethods@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Compare@N006d41f0@@YIHPBD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00451b4b@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase004aba70@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Evaluate@CAIFilter_NoOtherYellForHelp@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CMgr@@QAEPAXPAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@PAVCMessageEventFilter_IsOfType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDefaultVal@CPhysicalPrimitiveInit@@QAEPAV1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@SubInit@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsThingScriptNamed@@YI_NPAVCThing@@VCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadAsString@Parser@N006d41f0@@QAE?AUCCharString@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear_009f9a50@@YIXPAVCTCCarryable@@@Z: 0 landed objects define or reference it, 0 not cleared

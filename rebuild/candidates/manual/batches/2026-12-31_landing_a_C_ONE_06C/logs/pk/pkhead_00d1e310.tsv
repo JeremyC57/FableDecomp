@@ -1,0 +1,8 @@
+# leaf ?Init@CGuardHoldingBandit@CQ_BreakSiegeScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CountedScriptImp@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CountedScriptImp@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1ScriptMethods@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	87	-	n	y	??_GScriptMethods@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ	EQ	004371f0	c	pickany	30	30	n	y	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0ScriptMethods@@QAE@ABU0@@Z

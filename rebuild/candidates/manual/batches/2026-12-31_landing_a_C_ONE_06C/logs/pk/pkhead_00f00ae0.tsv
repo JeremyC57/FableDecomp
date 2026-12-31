@@ -1,0 +1,5 @@
+# leaf ?Main@CGamesmasterOracleMarker@COracleMinigameTestScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CountedScriptImp@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1ScriptMethods@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	87	-	n	y	??_GScriptMethods@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	110	-	n	n	?CreateOracle@CGamesmasterOracleMarker@COracleMinigameTestScript@NScript@@QAE?AUScriptMethods@@XZ

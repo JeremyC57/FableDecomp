@@ -10,63 +10,41 @@
 // Retail 00EF29E0 length221. Predicate VT012C32F0; copy4ABE90, SetPredicateF35B10, predicate dtorE241B0, terminatingF35B30.
 // Actual CScriptThing and CGameScriptInterface headers retained; native field-free method projections.
 // String125D1C8 is SCRIPT_NAME_HERO. Slot20 CScriptThing::MsgIsUsedBy=004AAB10; game slot7 NewScriptFrame=006E7410.
-#include "fable_compiler.h"
-#include "engine/CScriptThing.h"
-#include "engine/CGameScriptInterface.h"
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
 #include "fable_string.h"
-struct ScriptThingCopy:CScriptThing { ScriptThingCopy(const CScriptThing&); ~ScriptThingCopy(); };
-namespace NScript {
-class CPredicateBase { public: virtual bool operator()() const=0; virtual CPredicateBase* Clone() const=0; virtual ~CPredicateBase(){} };
-class CIsThingAlive:public CPredicateBase { public:
- ScriptThingCopy Thing;
- FABLE_FORCEINLINE CIsThingAlive(const CScriptThing& t):Thing(t){}
- virtual bool operator()()const; virtual CPredicateBase* Clone()const;
- ~CIsThingAlive(); //00E241B0 out of line
-};
-}
-struct GameCalls; struct ThingCalls;
-#pragma pointers_to_members(full_generality,single_inheritance)
-union GameSlot { void* Address; void(GameCalls::*NewScriptFrame)(); };
-union ThingSlot { void* Address; unsigned char(ThingCalls::*MsgIsUsedBy)(const CCharString&)const; };
-#ifdef _MSC_VER
-FABLE_STATIC_ASSERT(sizeof(GameSlot)==4); FABLE_STATIC_ASSERT(sizeof(ThingSlot)==4);
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/C3DVector.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CIsThingAlive.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/EScriptAIPriority.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#define FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES
+#include "engine/CEmptyData.h"
+#if defined(_MSC_VER) && _MSC_VER < 1400
+#define for if(0){}else for
 #endif
-struct GameCalls:CGameScriptInterface {
- FABLE_FORCEINLINE void NewScriptFrame(){(this->*reinterpret_cast<GameSlot*>(__vftable)[7].NewScriptFrame)();}
-};
-struct ThingCalls:CScriptThing {
- FABLE_FORCEINLINE bool NotUsedByHero() const { CCharString name("SCRIPT_NAME_HERO",-1); return MsgIsUsedBy(name) ? false : true; }
- FABLE_FORCEINLINE unsigned char MsgIsUsedBy(const CCharString& name)const {return(this->*reinterpret_cast<const ThingSlot*>(__vftable)[20].MsgIsUsedBy)(name);}
-};
-namespace NScript {
-class CPersonalScript_EmptyScript { public: unsigned char Unknown[0x48]; bool GoalChestFinished; struct CGoalChest; };   // Ego_r.pdb NScript::
-}
-using NScript::CPersonalScript_EmptyScript;
-class CScriptBase; class CPersistContext;
-class CEntityScriptBase { public:   // global PDB class (Game / Me are declared on the entity in this row's model)
-    virtual ~CEntityScriptBase();                       // slot 0  0x00F35B40
-    virtual void Main() = 0;                            // slot 1 (vtable 0x012C3224, engine/CEntityScriptBase.h)
-    virtual void Init();                                // slot 2  0x00CDEBB0
-    virtual CScriptBase* GetParentScript() const = 0;   // slot 3
-    virtual void OnPersist(CPersistContext&);           // slot 4  0x00CDEBC0
-    virtual void OnPredicateFail();                     // slot 5  0x00CDEBD0
-    virtual void OnInterrupted();                       // slot 6  0x00CDEBE0
-    bool IsActiveThreadTerminating() const;   // 0x00F35B30 (Ego_r.pdb ?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ)
-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10 (Ego_r.pdb CEntityScriptBase)
-};
-struct CPersonalScript_EmptyScript::CGoalChest : CEntityScriptBase {   // the PDB base (its vptr at +0x00)
- GameCalls* Game; ThingCalls Me; CPersonalScript_EmptyScript* ParentClass; void* PMasterData;
-private:
- virtual void Main();   // private virtual (Ego_r / FableWin EAEXXZ)
-};
-void CPersonalScript_EmptyScript::CGoalChest::Main() {
- { NScript::CIsThingAlive filter(Me); SetPredicate(filter); }
- Game->NewScriptFrame();
- if(!IsActiveThreadTerminating()) {
-  while(Me.NotUsedByHero()) {
-   Game->NewScriptFrame();
-   if(IsActiveThreadTerminating()) return;
-  }
-  if(!IsActiveThreadTerminating()) ParentClass->GoalChestFinished=true;
- }
+#include "engine/CPersonalScript_EmptyScript.h"
+#if defined(_MSC_VER) && _MSC_VER < 1400
+#undef for
+#endif
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+void NScript::CPersonalScript_EmptyScript::CGoalChest::Main()
+{
+    { NScript::CIsThingAlive alive(Me); SetPredicate(alive); }
+    Game.NewScriptFrame();
+    if (!IsActiveThreadTerminating()) {
+        while (!Me.MsgIsUsedBy("SCRIPT_NAME_HERO")) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return;
+        }
+        if (!IsActiveThreadTerminating()) ParentClass.ReachedGoalInStealthMission = true;
+    }
 }

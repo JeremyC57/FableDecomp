@@ -48906,7 +48906,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a16d50'
-        Module = '_global'
+        Module = 'CNavQuadTreeMap'
         Source = '00/a1/global_GetDefaultValCPhysicalPrimitiveInit_00a16d50.cpp'
         TestSource = '00/a1/global_GetDefaultValCPhysicalPrimitiveInit_00a16d50_test.cpp'
         PassPattern = 'GETDEFAULTVAL_OK'
@@ -62099,7 +62099,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009f9a50'
-        Module = '_global'
+        Module = 'std::map<long, CCharString, std::less<long>, std::allocator<std::pair<long const, CCharString>>>'
         Source = '00/9f/CTCCarryable_OnKill_009f9a50.cpp'
         TestSource = '00/9f/CTCCarryable_OnKill_009f9a50_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_009F9A50_TEST PASS'
@@ -151978,7 +151978,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a2d090'
-        Module = 'CRetailTree_erase004aba70'
+        Module = 'CMeshBankStateBlock::CAnimationStateBlock'
         Source = '00/a2/CRetailTreeerase004aba70_CRetailTreeerase004aba70_00a2d090.cpp'
         TestSource = '00/a2/CRetailTreeerase004aba70_CRetailTreeerase004aba70_00a2d090_test.cpp'
         PassPattern = '00a2d090_TEST PASS'
@@ -193642,7 +193642,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a16d70'
-        Module = 'CCountedRecord_00a16d70'
+        Module = 'CNavQuadTreeMap'
         Source = '00/a1/CCountedRecord00a16d70_CCountedRecord00a16d70_00a16d70.cpp'
         TestSource = '00/a1/CCountedRecord00a16d70_CCountedRecord00a16d70_00a16d70_test.cpp'
         PassPattern = '00a16d70_TEST PASS'
@@ -417001,7 +417001,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0048bc70'
-        Module = '_global'
+        Module = 'CThing'
         Source = '00/48/global_IsThingScriptNamed_0048bc70.cpp'
         TestSource = '00/48/global_IsThingScriptNamed_0048bc70_test.cpp'
         PassPattern = '0048bc70_TEST PASS'

@@ -5,7 +5,7 @@
 // Callees: vector<CWoundMorphs::CEntry>::operator= @ 0x00674520, CRandomAppearanceMorph::operator=
 //          @ 0x00675B60, vector<CExpressionSet::CEntry>::operator= @ 0x00674400, CDefClassBase::operator=
 //          @ 0x00431F10, vector<long>::operator= @ 0x00454886 (x2), map<CCharString,long>::operator=
-//          @ 0x00432B38, vector<CDefString>::operator= @ 0x0046078C, CHeroAbilityStatWeight::operator=
+//          @ 0x00432B38, vector<CDefString>::operator= @ 0x0046078C, _Rb_tree<EHeroTrainableStatType, ..>::operator=
 //          @ 0x0046230E.
 // Identity: reached through the jmp thunk 0x00676A50 in slot 19 of vtable 0x0125B43C = CCreatureDef
 // (rtti-vtables.tsv); the manifest label "CThingBuildingDef::operator=" is propagated.
@@ -20,6 +20,8 @@
 // other bools.
 
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER            // CHeroAbilityStatWeight with its map member
 #include "stlport/fable_containers.h"
 #include "engine/CWoundMorphs.h"                 // Morphs: vector operator= 0x00674520, then the sorted flag
 #include "engine/CExpressionSet.h"               // Expressions: vector operator= 0x00674400, then the sorted flag
@@ -54,10 +56,7 @@ class CCreatureStatsDef : public CDefClassBase { public:
 class CCharString;
 #include "stlport/fable_map.h"
 class CDefString { public: long Index; };
-class CHeroAbilityStatWeight { public:             // map<EHeroTrainableStatType,float> StatWeights (12 bytes)
-    void* m_head; unsigned long m_size; unsigned long m_compare;
-    CHeroAbilityStatWeight& operator=(const CHeroAbilityStatWeight& other);   // 0x0046230E
-};
+#include "engine/CHeroAbilityStatWeight.h"          // its compiler-made assignment is expanded: the tree's operator= 0x0046230E
 class CFloatRange { public: float Min; float Max; };
 
 class CCreatureDef : public CDefClassBase { public:                                // vtable 0x0125B43C

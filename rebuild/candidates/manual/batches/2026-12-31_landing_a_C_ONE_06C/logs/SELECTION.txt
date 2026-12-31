@@ -1,0 +1,6 @@
+SELECTION_CHANGE 007fdb10 NODUPLICATES -> ANY NOT STATED (template) ??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@VCThingFilter_IsAffectedByObstructions@?A0xf7efc95b@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@VCThingFilter_IsAffectedByObstructions@?A0xf7efc95b@@@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z
+SELECTION_CHANGE 009f9a50 NODUPLICATES -> ANY NOT STATED (template) ?clear@?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAEXXZ
+SELECTION_CHANGE 00a16d50 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CNavQuadTreeMap@@QAE@XZ
+SELECTION_CHANGE 00a16d70 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CNavQuadTreeMap@@QAE@XZ
+SELECTION_CHANGE 00a2d090 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ
+SELECTION_CHANGE summary: 42 rows measured, 37 unchanged, 5 changed, 0 not measured

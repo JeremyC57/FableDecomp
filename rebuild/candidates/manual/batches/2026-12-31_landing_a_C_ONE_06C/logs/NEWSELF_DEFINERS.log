@@ -1,0 +1,13 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: operator ??RCAIFilter_NoOtherYellForHelp@@UBE_NXZ: 2 class-token rows, 2 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 42637 landed candidate objects
+orphan check: preprocessor cache 46931 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 42637 hits (4295 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@VCThingFilter_IsAffectedByObstructions@?A0x@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@VCThingFilter_IsAffectedByObstructions@?A0x@@@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__find_if@PAPAVCThingHolySite@@V?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@@std@@YIPAPAVCThingHolySite@@PAPAV1@0V?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@0@ABUrandom_access_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CNavQuadTreeMap@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ: 5 landed objects define or reference it, 5 not cleared
+  ??1CNavQuadTreeMap@@QAE@XZ: 5 landed objects define or reference it, 5 not cleared
+  ??RCAIFilter_NoOtherYellForHelp@@UBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsSameScriptName@CThing@@QBE_NVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared

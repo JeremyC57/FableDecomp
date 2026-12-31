@@ -8,8 +8,8 @@
 // Callees: CPersistTraits<long>::TransferBinaryIn @ 0x0040FE60 (manifest "CPersistTraits<float>": it moves 4 raw bytes,
 //   the member is a long), CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (the inline Read's slow path),
 //   _ftol @ 0x00BFEA70 (the float -> long conversion).
-// Layout: engine/CDataInputStream.h; PDB CObjectFamilyEntry (8 bytes): Object +0, Probability +4 (longs). No engine
-//   header for the entry; local model.
+// Layout: engine/CDataInputStream.h; PDB CObjectFamilyEntry (8 bytes): Object +0, Probability +4 (longs). The entry
+//   is in engine/CObjectFamilyDef.h too; this row still declares its own.
 // Shape: the long traits is a temporary (4 bytes: its DefaultVal long, left unset by the empty user ctor) that VC7.1
 //   homes in the value-argument slot (`lea ecx,[ebp+0Ch]`; a 1-byte empty class lands at [ebp+0Bh]); the float read lands in the dead stream-argument slot. Size-optimised TU:
 //   #pragma optimize("s", on) (ebp frame).

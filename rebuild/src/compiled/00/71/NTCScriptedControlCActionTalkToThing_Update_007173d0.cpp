@@ -29,7 +29,7 @@ class CMessageEventFilter_IsOfType { public:
     CMessageEventFilter_IsOfType(long type) : m_type(type) {}
 };
 class CMessageEventManager { public:
-    CMessageEvent* FindMostRecentMessage(const CMessageEventFilter_IsOfType& filter);   // 0x004AB8B0
+    template <class TFilter> const CMessageEvent* FindMostRecentMessage(const TFilter& filter) const;   // 0x004AB8B0
 };
 #include "engine/CCountedPointer.h"
 class CWorld { public:

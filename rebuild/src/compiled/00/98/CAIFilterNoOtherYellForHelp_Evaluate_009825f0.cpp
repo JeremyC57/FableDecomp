@@ -1,36 +1,25 @@
-// CAIFilter_NoOtherYellForHelp::Evaluate() -- slot-0 virtual: true when the creature's message manager holds no recent message of type 11 (another yell for help)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009825F0, length 30 bytes.
-// Callees: CMessageEventManager::FindMostRecentMessage<CMessageEventFilter_IsOfType> @ 0x004AB8B0
-// (manifest: thiscall on the manager, one pointer argument -- the filter functor, built in the
-// `push ecx` frame slot as a one-dword object holding the message type 11).
-// The filter's +4 is the creature whose message manager sits at +0x60; the manager is reached
-// through an inline accessor (the creature rides in eax and the filter address in edx -- a
-// direct member chain allocates them the other way round). Result `neg eax ; sbb eax,eax ;
-// inc eax` is the full-register `== 0` of the returned pointer; no arguments (`ret`).
-class CMessageEvent;
-
+// bool CAIFilter_NoOtherYellForHelp::operator()() const -- true when the world has no recent message of type 11 (another yell for help)
+// Leaf: ??RCAIFilter_NoOtherYellForHelp@@UBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009825F0, 30 bytes, slot 0 of the class table.
+// Name: Ego_d.pdb; the member +0x4 is `const CWorld& World` (Ego_r.pdb), whose PMessageEventManager stands at +0x60.
+// Callees: CMessageEventManager::FindMostRecentMessage<CMessageEventFilter_IsOfType> 0x004AB8B0.
+#define FABLE_RETAIL_YELL_FILTER_PASS32
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_FILTER
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER_CONST
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
+#include "engine/CAIFilter_NoOtherYellForHelp.h"
+#include "engine/CWorld.h"
+#include "engine/CMessageEventManager.h"
 class CMessageEventFilter_IsOfType { public:
-    long m_type;
-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+    long Type;
+    CMessageEventFilter_IsOfType(long type) : Type(type) { }
 };
-
-class CMessageEventManager { public:
-    CMessageEvent* FindMostRecentMessage(CMessageEventFilter_IsOfType* filter);   // 0x004AB8B0
-};
-
-struct CThingCreature {
-    unsigned char         _pad[0x60];
-    CMessageEventManager* m_pMessageManager; // +0x60
-    CMessageEventManager* GetMessageManager() { return m_pMessageManager; }
-};
-
-struct CAIFilter_NoOtherYellForHelp {       // vptr at +0x00
-    CThingCreature* m_pCreature;            // +0x04
-    virtual bool Evaluate();
-};
-
-bool CAIFilter_NoOtherYellForHelp::Evaluate()
+bool CAIFilter_NoOtherYellForHelp::operator()() const
 {
-    CMessageEventFilter_IsOfType filter(11);
-    return m_pCreature->GetMessageManager()->FindMostRecentMessage(&filter) == 0;
+    return World.GetMessageEventManager().FindMostRecentMessage(CMessageEventFilter_IsOfType(11)) == 0;
 }

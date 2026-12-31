@@ -1,41 +1,13 @@
-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: ?clear_009f9a50@@YIXPAVCTCCarryable@@@Z
-// Name: clear_009f9a50 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (clear) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Rb_tree::clear; later evidence replaces it.
-//   The body is an instance of _Rb_tree<T>::clear (masked bytes equal to its named rows); T not determinable.
-// __fastcall, void, modeled as __fastcall(this in ecx).
-//
-// Retail idiom:
-//   esi = this
-//   if (this->m4 != 0) {
-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
-//       this->m0->f4 = 0;
-//       this->m0->fc = this->m0;
-//       this->m4 = 0;
-//   }
-
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_00451b4b(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall clear_009f9a50(CTCCarryable* self)
-{
-    if (self->ParentThing != 0) {
-        self->Detach_00451b4b(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
+// std::map<long, CCharString>::clear() -- STLport 4.6 _map.h clear(): _M_t.clear() inline (when the tree holds nodes, _M_erase 0x00451B4B on the root,
+//   then the header's left / parent / right reset and the count zeroed)
+// Leaf: ?clear@?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F9A50, 51 bytes, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+// Name: the callee 0x00451B4B is _M_erase of map<long, CCharString>; the address stands among the functions of CProfileManager, whose member IDToProfileName is
+//   that map (Ego_r.pdb +0x58). The tree's own clear is 0x00453607, so this is the clear of the container (the pair 0x004AC190 / 0x00708DD0 of set<CCharString> is the same case).
+// Form: explicit instantiation of the shared stlport/fable_map.h template (its clear is _M_t.clear(), expanded here). The switch gives the tree's own clear the size state of its home 0x00453607,
+//   so that the unused copy in this unit has the home's 41 bytes.
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#define FABLE_RETAIL_STLP_TREE_LONG_CCHARSTRING_CLEAR_SIZE_OWNER
+#include "stlport/fable_map.h"
+template void std::map<long, CCharString>::clear();

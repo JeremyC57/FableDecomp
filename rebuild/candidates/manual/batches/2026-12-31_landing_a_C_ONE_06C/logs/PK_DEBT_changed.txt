@@ -1,0 +1,5 @@
+005eefb7 no-home debt copy changed: ??A?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QBEABU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@I@Z
+00d408b0 debt copy changed: ??1CIsThingConscious@NScript@@UAE@XZ (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_a_C_ONE_06C/pk/debtcmp)
+00d408b0 no-home debt copy changed: ??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z
+00d408b0 no-home debt copy changed: ??0CPredicateBase@NScript@@QAE@XZ
+00d408b0 no-home debt copy changed: ??1CPredicateBase@NScript@@UAE@XZ

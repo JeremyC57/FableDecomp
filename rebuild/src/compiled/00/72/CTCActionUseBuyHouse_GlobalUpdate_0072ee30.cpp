@@ -88,7 +88,7 @@ class CMessageEventFilter_IsOfType { public:
     CMessageEventFilter_IsOfType(long type) : Type(type) {}
 };
 class CMessageEventManager { public:
-    CMessageEvent* FindMostRecentMessage(const CMessageEventFilter_IsOfType& filter);   // 0x004AB8B0
+    template <class TFilter> const CMessageEvent* FindMostRecentMessage(const TFilter& filter) const;   // 0x004AB8B0
     void RemoveMessage(const CMessageEvent* message);   // 0x00493B5B
 };
 class CWorld { public:
@@ -136,7 +136,7 @@ void CTCActionUseBuyHouse::GlobalUpdate(bool)
 {
     if (WaitingForConfirmation) {
         CMessageEventManager* messages = GetWorld().PMessageEventManager;
-        CMessageEvent* answer = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x10));
+        const CMessageEvent* answer = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x10));
         if (answer) {
             CTCOwnedEntity* owned;
             if (ParentThing->GetInterface(&owned, 0x33)) {

@@ -233,6 +233,11 @@ struct _func___cdecl_void_CCharString_ptr;
 
 #pragma pack(push, 1)
 class CStringParser {
+#ifdef FABLE_RETAIL_CSTRINGPARSER_READASSYMBOL_DECL
+    // Opt-in (row 0x006D41F0, which has its own CCharString): ?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ in all three PDB name sets. Declaration only.
+public:
+    class CCharString ReadAsSymbol();                                    // 0x009BA790
+#endif
 public:
     void*                               __vftable;           // +0x00 vptr, or first dword of a flattened base subobject
     void*                               String;              // +0x04 char *

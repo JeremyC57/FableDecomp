@@ -1,5 +1,5 @@
 // CAIStateGroup_MeleeCombatNearby::AlertAlliesInVicinity() -- when the creature still perceives its enemy (line of sight or smell) and no type-0xC message is pending, post message 0xC from the creature to the enemy at the creature's position (the global alert delay, value2 36.0) so nearby allies join in; always true
-// Leaf: ?AlertAlliesInVicinity@
+// Leaf: ?AlertAlliesInVicinity@CAIStateGroup_MeleeCombatNearby@@AAE_NXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 004365b0: ?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Grade: RELOCATION_MATCH (was DIFFER 208v203 nd=4) -- levers: every condition as its own early `return true` (the no-
@@ -51,7 +51,7 @@ class CMessageEventFilter_IsOfType { public:
     CMessageEventFilter_IsOfType(long type) : m_type(type) { }
 };
 class CMessageEventManager { public:
-    CMessageEvent* FindMostRecentMessage(CMessageEventFilter_IsOfType* filter);   // 0x004AB8B0
+    template <class TFilter> const CMessageEvent* FindMostRecentMessage(const TFilter& filter) const;   // 0x004AB8B0
     CMessageEvent* AddMessage(EMessageEventType type, unsigned long delay, const C3DVector& position, CThing* from, CThing* to, float value1, float value2, long data);   // 0x00687540
 };
 class CWorld {
@@ -96,7 +96,7 @@ bool CAIStateGroup_MeleeCombatNearby::AlertAlliesInVicinity()
     {
         CMessageEventFilter_IsOfType filter(0xc);
         CMessageEventManager* recent = PeekWorld().MessageEventManager;
-        if (recent->FindMostRecentMessage(&filter) != 0)
+        if (recent->FindMostRecentMessage(filter) != 0)
             return true;
     }
     CThingCreatureBase* creature = GetCreature();

@@ -1,0 +1,2 @@
+00456515.obj : error LNK2005: "public: __thiscall CFactionDef::CFactionDef(void)" (??0CFactionDef@@QAE@XZ) already defined in 004564eb.obj
+00456531.obj : error LNK2005: "public: __thiscall CFactionDef::CFactionDef(void)" (??0CFactionDef@@QAE@XZ) already defined in 004564eb.obj

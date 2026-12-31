@@ -10,59 +10,42 @@
 //   ?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z 0x00F35B10 and the const
 //   ?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ 0x00F35B30; the predicate parameter is an NScript::CPredicateBase.
 //   Was: SetPredicate declared on CDoor (?SetPredicate@CDoor@@...), which cast `this` to CEntityScriptBase for the accessor.
-#include "fable_compiler.h"
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-#include "engine/CGameScriptInterface.h"
-struct ScriptThingCopy:CScriptThing {ScriptThingCopy(const CScriptThing&);~ScriptThingCopy();};
-namespace NScript {
-class CPredicateBase { public:virtual bool operator()()const=0;virtual CPredicateBase* Clone()const=0;virtual ~CPredicateBase(){}};
-class CIsThingAlive:public CPredicateBase { public:
- ScriptThingCopy Thing;
- FABLE_FORCEINLINE CIsThingAlive(const CScriptThing& t):Thing(t){}
- virtual bool operator()()const;virtual CPredicateBase* Clone()const;
- ~CIsThingAlive(); //00E241B0
-};
-}
-struct GameCalls;
-#pragma pointers_to_members(full_generality,single_inheritance)
-union GameSlot {void* Address;void(GameCalls::*NewScriptFrame)()const;bool(GameCalls::*IsHeroHandLampLit)()const;void(GameCalls::*Door)(const CScriptThing&)const;};
-#ifdef _MSC_VER
-FABLE_STATIC_ASSERT(sizeof(GameSlot)==4);
+#include "engine/C3DVector.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CIsThingAlive.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/EScriptAIPriority.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#define FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES
+#include "engine/CEmptyData.h"
+#if defined(_MSC_VER) && _MSC_VER < 1400
+#define for if(0){}else for
 #endif
-struct GameCalls:CGameScriptInterface {
- void NewScriptFrame()const{(this->*reinterpret_cast<const GameSlot*>(__vftable)[7].NewScriptFrame)();}
- bool IsHeroHandLampLit()const{return(this->*reinterpret_cast<const GameSlot*>(__vftable)[185].IsHeroHandLampLit)();}
- void OpenDoor(const CScriptThing& t)const{(this->*reinterpret_cast<const GameSlot*>(__vftable)[425].Door)(t);}
- void CloseDoor(const CScriptThing& t)const{(this->*reinterpret_cast<const GameSlot*>(__vftable)[426].Door)(t);}
-};
-class CScriptBase; class CPersistContext;
-class CEntityScriptBase { public:   // global PDB class (Game / Me are declared on the entity in this row's model)
-    virtual ~CEntityScriptBase();                       // slot 0  0x00F35B40
-    virtual void Main() = 0;                            // slot 1 (vtable 0x012C3224, engine/CEntityScriptBase.h)
-    virtual void Init();                                // slot 2  0x00CDEBB0
-    virtual CScriptBase* GetParentScript() const = 0;   // slot 3
-    virtual void OnPersist(CPersistContext&);           // slot 4  0x00CDEBC0
-    virtual void OnPredicateFail();                     // slot 5  0x00CDEBD0
-    virtual void OnInterrupted();                       // slot 6  0x00CDEBE0
-    bool IsActiveThreadTerminating() const;   // 0x00F35B30 (Ego_r.pdb ?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ)
-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10 (Ego_r.pdb CEntityScriptBase)
-};
-namespace NScript {
-class CPersonalScript_EmptyScript { public: struct CDoor; };   // Ego_r.pdb / FableWin.pdb NScript::CPersonalScript_EmptyScript
-}
-struct NScript::CPersonalScript_EmptyScript::CDoor : CEntityScriptBase {GameCalls* Game;CScriptThing Me;   // the PDB base (its vptr at +0x00)
-private:
- virtual void Main();   // private virtual (Ego_r / FableWin EAEXXZ)
-};
-void NScript::CPersonalScript_EmptyScript::CDoor::Main(){
- {NScript::CIsThingAlive p(Me);SetPredicate(p);}
- Game->NewScriptFrame();if(IsActiveThreadTerminating())return;
- while(!IsActiveThreadTerminating()){
-  while(!Game->IsHeroHandLampLit()){Game->NewScriptFrame();if(IsActiveThreadTerminating())return;}
-  if(IsActiveThreadTerminating())return;
-  Game->OpenDoor(Me);
-  while(Game->IsHeroHandLampLit()){Game->NewScriptFrame();if(IsActiveThreadTerminating())return;}
-  if(IsActiveThreadTerminating())return;
-  Game->CloseDoor(Me);Game->NewScriptFrame();
- }
+#include "engine/CPersonalScript_EmptyScript.h"
+#if defined(_MSC_VER) && _MSC_VER < 1400
+#undef for
+#endif
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+void NScript::CPersonalScript_EmptyScript::CDoor::Main()
+{
+    { NScript::CIsThingAlive alive(Me); SetPredicate(alive); }
+    Game.NewScriptFrame(); if (IsActiveThreadTerminating()) return;
+    while (!IsActiveThreadTerminating()) {
+        while (!Game.IsHeroHandLampLit()) { Game.NewScriptFrame(); if (IsActiveThreadTerminating()) return; }
+        if (IsActiveThreadTerminating()) return;
+        Game.OpenDoor(Me);
+        while (Game.IsHeroHandLampLit()) { Game.NewScriptFrame(); if (IsActiveThreadTerminating()) return; }
+        if (IsActiveThreadTerminating()) return;
+        Game.CloseDoor(Me); Game.NewScriptFrame();
+    }
 }

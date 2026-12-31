@@ -4050,7 +4050,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0048cb20	IsThingDead_0048cb20	_global	__fastcall	bool	1	CIntelligentPointer<CThingPhysical_const_> *	1	yes	accepted									
 0048cb50	GetPBestLeafThing	CThingSearchTools	__thiscall	bool	4	CThingSearchTools *,binder2nd<std::const_mem_fun1_ref_t<bool,CThing,ETCInterfaceType>_> *,CThingCompare_Nearest *,CThingVillage * *	1	yes	accepted									
 0048cbd0	GetPBestLeafThing	CThingSearchTools	__thiscall	bool	4	CThingSearchTools *,binder2nd<std::const_mem_fun1_ref_t<bool,CThing,ETCInterfaceType>_> *,CThingCompare_Nearest *,CThingVillage * *	1	yes	accepted									
-0048cc60	__find_if<CThing**, binder2nd<pointer_to_binary_function<CThing*, CCharString, bool> > >	std	unknown	undefined	0		0	yes	accepted									
+0048cc60	__find_if	std	unknown	undefined	0		0	yes	accepted									
 0048cea0	`scalar deleting destructor'	CInputProcessZTarget	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CLandscapeBackgroundPatch_vectordeletingdestructor_0048cea0.cpp
 0048cec0	~CInputProcessZTarget	CInputProcessZTarget	__thiscall	void	1	CHitParameters *	1	yes	accepted									
 0048cf30	list	std::list<T_0xc_0048cf30>	unknown	undefined	0		0	yes	accepted									
@@ -23702,7 +23702,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007fd8d0	operator()	CKeepOutOffSmearedOutLine	unknown	undefined	0		0	yes	accepted									
 007fda20	operator()	CThingFilter_IsAffectedByObstructions	unknown	undefined	0		0			discovered	gapscan							
 007fda80	_For_each<CThingCreatureBase**,CKeepOutOffSmearedOutLine>	std	__fastcall	CApplyAdditionalImpulseIfInCombatAndTooClose	3	CThingCreatureBase * *,CThingCreatureBase * *,CApplyAdditionalImpulseIfInCombatAndTooClose	1	yes	accepted									
-007fdb10	GetAllThingsInRoughArea<CFilter_Bind3<IsNotList,IsWithinArea,IsAffectedByObstructions>>	CThingSearchTools	__thiscall	void	4	CThingSearchTools *,C2DBoxI *,CThingFilter_None *,vector<CIntelligentPointer<CThing_const_>,std::allocator<CIntelligentPointer<CThing_const_>_>_> *	1	yes	accepted									
+007fdb10	GetAllThingsInRoughArea	CThingSearchTools	__thiscall	void	4	CThingSearchTools *,C2DBoxI *,CThingFilter_None *,vector<CIntelligentPointer<CThing_const_>,std::allocator<CIntelligentPointer<CThing_const_>_>_> *	1	yes	accepted									
 007fde00	IsTimeToSummon	CTCAISummon	__thiscall	bool	1	CTCAISummon *	1	yes	accepted									
 007fde60	GetNumberMySummonLimit	CTCAISummon	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7f\CountReferences_CountReferences_007fde60.cpp
 007fde70	OnInitialActivate	CTCAISummon	__thiscall	void	1	CTCAISummon *	1	yes	accepted									
@@ -33019,7 +33019,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00982550	`scalar deleting destructor'	CCreatureAction_SendMessage	__thiscall	void *	2	CThingHolySite *,uint	1	yes	accepted									
 009825a0	`scalar_deleting_destructor'	NEntityEvents::CEventVillagerInteraction	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\98\CLandscapeBackgroundPatch_vectordeletingdestructor_009825a0.cpp
 009825c0	~CEvent_009825c0	CEvent_009825c0	__thiscall	void	1	C3DAnimationBlendState *	1	yes	accepted									
-009825f0	Evaluate	CAIFilter_NoOtherYellForHelp	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+009825f0	operator()	CAIFilter_NoOtherYellForHelp	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00982610	GetEvent<NEntityEvents::CEventVillagerInteraction, NEntityEvents::CIsEventOfType>	CTCEntityEvents	__thiscall	bool	3	const CTCEntityEvents *,NEntityEvents::CEventVillagerInteraction **,const NEntityEvents::CIsEventOfType &	1	yes	accepted									
 009826a0	Clone	CCreatureAction_MagicBlast	__thiscall	CCreatureActionBase *	1	CCreatureAction_MagicBlast *	1	yes	accepted									
 009826d0	CCreatureAction_MagicBlast	CCreatureAction_MagicBlast	__thiscall	undefined	2	CCreatureAction_PickUpJug *,CCreatureAction_PickUpJug *	0	yes	accepted									
@@ -35443,7 +35443,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009f9990	CProfileTreeEntry	CProfileManager::CProfileTreeEntry	__thiscall	undefined	1	pair<unsigned_long,C3DMeshVolume> *	0	yes	accepted									
 009f99c0	~CProfileTreeEntry	CProfileManager::CProfileTreeEntry	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
 009f9a10	`scalar deleting destructor'	CWideStringBufferRecord_009f9a10	__thiscall	void *	2	CParticleEffect *,uint	1	yes	accepted									
-009f9a50	RbTree_Clear_009f9a50	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CTCCarryable_OnKill_009f9a50.cpp
+009f9a50	clear	std::map<long, CCharString, std::less<long>, std::allocator<std::pair<long const, CCharString>>>	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CTCCarryable_OnKill_009f9a50.cpp
 009f9a90	_Construct	std	__fastcall	void	3	allocator<CProfileManager::CProfileTreeEntry> *,CProfileTreeEntry *,CProfileTreeEntry *	1	yes	accepted									
 009f9ac0	_Destroy<CProfileManager::CProfileTreeEntry>	std	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
 009f9b30	clear	std::_List_base<CProfileManager::CProfileTreeEntry, std::allocator<CProfileManager::CProfileTreeEntry>>	__thiscall	void	1	CNavigatorQueueManager *	1	yes	accepted									
@@ -36059,8 +36059,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a16c90	list	std::list<T_0x8_00a16c90>	unknown	undefined	0		0	yes	accepted									
 00a16cb0	~list	std::list<std::pair<long,CNavigatorBase const*>,std::allocator<std::pair<long,CNavigatorBase const*>>>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a1\CGuiControlTreePane_SortTreeRecursively_00a16cb0.cpp
 00a16cf0	list	std::list<T_0x20_00a16cf0>	unknown	undefined	0		0	yes	accepted									
-00a16d50	GetDefaultVal<CPhysicalPrimitiveInit>	CPersistContext	__fastcall	CPhysicalPrimitiveInit	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a1\global_GetDefaultValCPhysicalPrimitiveInit_00a16d50.cpp
-00a16d70	~CCountedRecord_00a16d70	CCountedRecord_00a16d70	__thiscall	void	1	CBrainOutput *	1	yes	accepted									
+00a16d50	CNavQuadTreeMap	CNavQuadTreeMap	__fastcall	CPhysicalPrimitiveInit	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a1\global_GetDefaultValCPhysicalPrimitiveInit_00a16d50.cpp
+00a16d70	~CNavQuadTreeMap	CNavQuadTreeMap	__thiscall	void	1	CBrainOutput *	1	yes	accepted									
 00a16e50	ScalarDeletingDestructor	CCountedRecord_00a16e50	__thiscall	void	1	CBrainOutput *	1	yes	accepted									
 00a16eb0	remove_if	std::list	__thiscall	void	2	list<std::pair<long,CNavigatorBase_const*>,std::allocator<std::pair<long,CNavigatorBase_const*>_>_> *,CIsNavigator	1	yes	accepted									
 00a16ef0	list	std::list<T_0x8_00a16ef0>	unknown	undefined	0		0	yes	accepted									
@@ -36479,7 +36479,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a2cfa0	CLODStateBlock	CMeshBankStateBlock::CLODStateBlock	unknown	undefined	0		0	yes	accepted									
 00a2cfe0	~CLODStateBlock	CMeshBankStateBlock::CLODStateBlock	__fastcall	void	2	allocator<std::pair<unsigned_long,CCountedPointer<CFaction>_>_> *,pair<unsigned_long,CCountedPointer<CFaction>_> *	1	yes	accepted									
 00a2d050	set	std::set<CCharString,std::less<CCharString>,std::allocator<CCharString> >	unknown	undefined	0		0	yes	accepted									
-00a2d090	~CRetailTree_erase004aba70	CRetailTree_erase004aba70	unknown	undefined	0		0	yes	accepted									
+00a2d090	~CAnimationStateBlock	CMeshBankStateBlock::CAnimationStateBlock	unknown	undefined	0		0	yes	accepted									
 00a2d0e0	resize	std::vector<CMeshDataBankEntry *, std::allocator<CMeshDataBankEntry *>>	__thiscall	void	2	unsigned int,CMeshDataBankEntry *const &	1	yes	accepted									
 00a2d140	push_back	std::vector<C3DMeshInfo, std::allocator<C3DMeshInfo>>	__thiscall	void	1	C3DMeshInfo const &	1	yes	accepted									
 00a2d190	push_back	std::vector<CPhysicsMeshInfo, std::allocator<CPhysicsMeshInfo>>	__thiscall	void	1	CPhysicsMeshInfo const &	1	yes	accepted									
@@ -58811,7 +58811,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cb25f0	_global::SendCompString	_global	unknown	undefined	0		0			discovered	function_partition							
 00cb2230	_global::SendCompString_Ansi	_global	unknown	undefined	0		0			discovered	function_partition							
 007a2640	CTCWillLightning::FrameUpdate	CTCWillLightning	unknown	undefined	0		0			discovered	function_partition							
-0048bc70	_global::IsThingScriptNamed	_global	unknown	undefined	0		0			discovered	function_partition							
+0048bc70	IsSameScriptName	CThing	unknown	undefined	0		0			discovered	function_partition							
 005bc68d	NInventory::CTCInventoryBase::ProcessButtonXPressed	NInventory::CTCInventoryBase	unknown	undefined	0		0			discovered	function_partition							
 00dca590	NScript::CQ_OpeningGraveyardSecretPassageScript::FadeObjectUp	NScript::CQ_OpeningGraveyardSecretPassageScript	unknown	undefined	0		0			discovered	function_partition							
 009a5260	CSystemManager::DefaultErrorFunc	CSystemManager	unknown	undefined	0		0			discovered	function_partition							
