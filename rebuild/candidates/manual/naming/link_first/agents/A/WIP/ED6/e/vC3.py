@@ -21,7 +21,4 @@ V=[
 ('009f9a50','count kept',TC,TC.replace('        _M_node_count=0;\n',''),FM),
 ('009f9a50','right link kept',TC,TC.replace('        this->_M_header._M_data->_M_right=this->_M_header._M_data;\n',''),FM),
 ('009f9a50','root kept',TC,TC.replace('        this->_M_header._M_data->_M_parent=0;\n',''),FM),
-('0045228f','no key check','    CheckCRC("");\n',''),
-('0045228f','other key','    CheckCRC("");\n    switch','    CheckCRC("D");\n    switch'),
-('0045228f','load and save swapped','case MODE_LOAD_BINARY:\n        value.TransferBinaryIn(*PLoadStream);\n        break;\n    case MODE_SAVE_BINARY:','case MODE_SAVE_BINARY:\n        value.TransferBinaryIn(*PLoadStream);\n        break;\n    case MODE_LOAD_BINARY:'),
 ]

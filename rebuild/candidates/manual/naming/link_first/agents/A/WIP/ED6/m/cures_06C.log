@@ -1,0 +1,13 @@
+00d408b0 | without CPREDICATEBASE_NOVTABLE | own 292 CHANGED | {'??1CIsThingConscious@NScri': 84, '??_GCIsThingConscious@NScr': 30}
+00d408b0 | without INLINE_DTOR | own 292 equal | {'??1CIsThingConscious@NScri': 14, '??_GCIsThingConscious@NScr': 39}
+00d408b0 | without inline_depth(1) | own 356 CHANGED | {'??1CIsThingConscious@NScri': 73, '??_GCIsThingConscious@NScr': 98}
+00d408b0 | inline_depth(0) for the destructor only | own 292 equal | {'??1CIsThingConscious@NScri': 14, '??_GCIsThingConscious@NScr': 39}
+00d408b0 | size state round both members | own 292 equal | {'??1CIsThingConscious@NScri': 14, '??_GCIsThingConscious@NScr': 37}
+00d408b0 | end: s on | own 292 equal | {'??1CIsThingConscious@NScri': 73, '??_GCIsThingConscious@NScr': 39}
+00d408b0 | end: y on | own 292 equal | {'??1CIsThingConscious@NScri': 73, '??_GCIsThingConscious@NScr': 39}
+00675e20 | no visible reader body | own 2012 CHANGED | {'??$Transfer@J@CPersistCont': 65, '??$Transfer@K@CPersistCont': 65, '??$Transfer@_N@CPersistCon': 62}
+00675e20 | bool without the constructor switch | own 1912 equal | {'??$Transfer@J@CPersistCont': 60, '??$Transfer@K@CPersistCont': 60, '??$Transfer@_N@CPersistCon': 62}
+00675e20 | bool without BINARYIN_NOINLINE | own 1950 CHANGED | {'??$Transfer@_N@CPersistCon': 67, '??$Transfer@J@CPersistCont': 60, '??$Transfer@K@CPersistCont': 60}
+00675e20 | end: s on | own 1912 equal | {'??$Transfer@J@CPersistCont': 60, '??$Transfer@K@CPersistCont': 60, '??$Transfer@_N@CPersistCon': 62}
+00675e20 | end: y on | own 1912 equal | {'??$Transfer@J@CPersistCont': 60, '??$Transfer@K@CPersistCont': 60, '??$Transfer@_N@CPersistCon': 62}
+00675e20 | end: y off | own 1912 equal | {'??$Transfer@J@CPersistCont': 60, '??$Transfer@K@CPersistCont': 60, '??$Transfer@_N@CPersistCon': 62}

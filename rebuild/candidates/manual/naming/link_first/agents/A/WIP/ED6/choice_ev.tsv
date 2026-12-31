@@ -7,3 +7,7 @@
 0046aecc	the home's own name with the allocator argument
 00493c58	STLport's __copy_ptrs with __false_type for CSubtitleRenderer::CEmbeddedHighlight
 00a16d50	FableWin.pdb and Ego_d.pdb hold ??0CNavQuadTreeMap@@QAE@XZ; the body builds the members of CNavQuadTreeMap; CPhysicalPrimitiveInit is an 8-byte class in Ego_r.pdb
+009825f0	Ego_r.pdb and FableWin.pdb hold ??RCAIFilter_NoOtherYellForHelp@@UBE_NXZ; Fable.exe has the address in slot 0 of the class table 0x01299350, whose type record names CAIFilter_NoOtherYellForHelp
+009f9a50	the body calls 0x00451B4B, _M_erase of the tree of map<long, CCharString>, on the root and resets the header and the count; the tree's own clear is 0x00453607; it stands among the functions of CProfileManager, whose member IDToProfileName (Ego_r.pdb +0x58) is that map
+00a16d70	FableWin.pdb 0x031C5BB0 holds ??1CNavQuadTreeMap@@QAE@XZ (one PDB name set)
+00a2d090	FableWin.pdb 0x02DD42B0 holds ??1CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ (one PDB name set)

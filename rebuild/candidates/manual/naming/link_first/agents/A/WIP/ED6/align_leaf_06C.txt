@@ -1,0 +1,7 @@
+0048cc60 not found None (490, '0x5', 2) ['??$__find_if@'] ['??$__find_if@PAPAVCThingHolySite@@V?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@std@@@std@@YIPAPAVCThingHolySite@@PAPAV1@0V?$binder2nd@V?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@@0@ABUrandom_access_iterator_tag@0@@Z']
+007fdb10 size, alignment, selection (688, '0x5', 1) -> (688, '0x5', 2)
+009f9a50 size, alignment, selection (51, '0x5', 1) -> (51, '0x5', 2)
+00a16d50 size, alignment, selection (28, '0x5', 1) -> (28, '0x5', 2)
+00a16d70 size, alignment, selection (61, '0x5', 1) -> (61, '0x5', 2)
+00a2d090 size, alignment, selection (66, '0x5', 1) -> (66, '0x5', 2)
+41 compared; 0 with another size or alignment

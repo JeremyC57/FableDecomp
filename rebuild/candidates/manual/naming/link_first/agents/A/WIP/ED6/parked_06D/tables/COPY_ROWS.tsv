@@ -1,0 +1,6 @@
+address	conditions	copies_with_home	copies_without_home	found	not_found	too_short	test	reason
+00431020	holds	0	2	0	1	1	PASS with object	-
+00431102	holds	0	2	0	1	1	PASS with object	-
+0043314a	holds	0	1	0	0	1	PASS with object	-
+0045228f	holds	0	2	1	0	1	PASS with object	-
+004fde80	holds	1	2	1	1	0	PASS alone	-

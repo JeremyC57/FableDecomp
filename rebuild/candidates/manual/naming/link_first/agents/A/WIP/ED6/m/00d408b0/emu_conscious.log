@@ -1,0 +1,33 @@
+copy 73 home 84 bytes: same, 50 runs, blocks run in home and copy 4/4 4/4
+  word +0 at the end, 50 runs: retail 0x12c2ff4 copy 0x12c2fe8
+  constant +01 lea esi, [ecx + 4]                       found: count None flags 0: ok [('0x99a2e0', '0x8000204')] | ok [('0x99a2e0', '0x8000200')]
+  table    +04 mov dword ptr [ecx], 0                   found: count None flags 0: ok [('0x99a2e0', '0x8000204')] | ok [('0x99a2e0', '0x8000204')]
+  table    +0a mov dword ptr [esi], 0                   found: count None flags 0: ok [('0x99a2e0', '0x8000204')] | ok [('0x99a2e0', '0x8000204')]
+  constant +10 mov eax, dword ptr [esi + 8]             found: count None flags 0: ok [('0x99a2e0', '0x8000204')] | fault []
+  branch   +15 je 0x33                                  found: count None flags 0: ok [('0x99a2e0', '0x8000204')] | fault []
+  constant +19 mov eax, dword ptr [esi + 8]             found: count 1 flags 0: ok [('0x401400', '0x8000300'), ('0xbfe9bc', '0x8000400'), ('0x99a2e0', '0x8000204')] | fault []
+  constant +1c cmp dword ptr [eax], 0                   found: count 1 flags 0: ok [('0x401400', '0x8000300'), ('0xbfe9bc', '0x8000400'), ('0x99a2e0', '0x8000204')] | ok [('0x99a2e0', '0x8000204')]
+  branch   +1f jne 0x33                                 found: count 1 flags 0: ok [('0x401400', '0x8000300'), ('0xbfe9bc', '0x8000400'), ('0x99a2e0', '0x8000204')] | ok [('0x99a2e0', '0x8000204')]
+  constant +21 mov ecx, dword ptr [eax + 8]             found: count 1 flags 0: ok [('0x401400', '0x8000300'), ('0xbfe9bc', '0x8000400'), ('0x99a2e0', '0x8000204')] | ok [('0x401400', '0x6919f88'), ('0xbfe9bc', '0
+  constant +24 call dword ptr [eax + 4]                 found: count 1 flags 0: ok [('0x401400', '0x8000300'), ('0xbfe9bc', '0x8000400'), ('0x99a2e0', '0x8000204')] | fault []
+  constant +27 mov eax, dword ptr [esi + 8]             found: count 1 flags 0: ok [('0x401400', '0x8000300'), ('0xbfe9bc', '0x8000400'), ('0x99a2e0', '0x8000204')] | ok [('0x401400', '0x8000300'), ('0xbfe9bc', '0
+  call     +2b call 0x30                                found: count 1 flags 0: ok [('0x401400', '0x8000300'), ('0xbfe9bc', '0x8000400'), ('0x99a2e0', '0x8000204')] | fault [('0x401400', '0x8000300')]
+  constant +30 add esp, 4                               found: count 1 flags 0: ok [('0x401400', '0x8000300'), ('0xbfe9bc', '0x8000400'), ('0x99a2e0', '0x8000204')] | fault [('0x401400', '0x8000300'), ('0xbfe9bc',
+  constant +33 mov dword ptr [esi + 4], 0               found: count None flags 0: ok [('0x99a2e0', '0x8000204')] | ok [('0x99a2e0', '0x8000204')]
+  value    +33 mov dword ptr [esi + 4], 0               found: count None flags 0: ok [('0x99a2e0', '0x8000204')] | ok [('0x99a2e0', '0x8000204')]
+  constant +3a mov dword ptr [esi + 8], 0               found: count None flags 0: ok [('0x99a2e0', '0x8000204')] | ok [('0x99a2e0', '0x8000204')]
+  value    +3a mov dword ptr [esi + 8], 0               found: count None flags 0: ok [('0x99a2e0', '0x8000204')] | ok [('0x99a2e0', '0x8000204')]
+  call     +44 jmp 0x49                                 found: count None flags 0: ok [('0x99a2e0', '0x8000204')] | ok []
+mistakes found 18 of 18
+copy 39 home 45 bytes: same, 350 runs, blocks run in home and copy 3/3 3/3
+  word +0 at the end and at each call of operator delete, 250 runs: retail 0x12c2ff4 copy 0x12c2fe8
+  word +0 at the end and at each call of operator delete, 100 runs: retail 0x12c2ff4 0x12c2ff4 copy 0x12c2fe8 0x12c2fe8
+  constant +03 lea ecx, [esi + 4]                       found: count None flags 0: ok [('0x4aa840', '0x8000204')] | ok [('0x4aa840', '0x8000200')]
+  table    +06 mov dword ptr [esi], 0                   found: count None flags 0: ok [('0x4aa840', '0x8000204')] | ok [('0x4aa840', '0x8000204')]
+  call     +0c call 0x11                                found: count None flags 0: ok [('0x4aa840', '0x8000204')] | ok []
+  constant +11 test byte ptr [esp + 8], 1               found: count None flags 4: ok [('0x4aa840', '0x8000204')] | ok [('0x4aa840', '0x8000204'), ('0xbfe9bc', '0x8000200')]
+  branch   +16 je 0x21                                  found: count None flags 0: ok [('0x4aa840', '0x8000204')] | ok [('0x4aa840', '0x8000204'), ('0xbfe9bc', '0x8000200')]
+  call     +19 call 0x1e                                found: count None flags 1: ok [('0x4aa840', '0x8000204'), ('0xbfe9bc', '0x8000200')] | fault [('0x4aa840', '0x8000204')]
+  constant +1e add esp, 4                               found: count None flags 1: ok [('0x4aa840', '0x8000204'), ('0xbfe9bc', '0x8000200')] | fault [('0x4aa840', '0x8000204'), ('0xbfe9bc', '0x8000200')]
+  constant +24 ret 4                                    found: count None flags 0: ok [('0x4aa840', '0x8000204')] | ok [('0x4aa840', '0x8000204')]
+mistakes found 8 of 8

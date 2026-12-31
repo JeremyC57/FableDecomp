@@ -1,0 +1,17 @@
+D=lambda n: lambda t: t.replace('#define '+n+'\n','')
+def E(x): return lambda t: t.rstrip('\n')+'\n'+x+'\n'
+go('00d408b0',[
+ ('without CPREDICATEBASE_NOVTABLE',D('FABLE_RETAIL_CPREDICATEBASE_NOVTABLE')),
+ ('without INLINE_DTOR',D('FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR')),
+ ('without inline_depth(1)',lambda t:t.replace('#pragma inline_depth(1)\n','')),
+ ('inline_depth(0) for the destructor only',lambda t:t.replace('inline NScript::CIsThingConscious::~','#ifdef _MSC_VER\n#pragma inline_depth(0)\n#endif\ninline NScript::CIsThingConscious::~')),
+ ('size state round both members',lambda t:t.replace('#pragma inline_depth(1)\n','#pragma inline_depth(1)\n#pragma optimize("s", on)\n').replace('#pragma inline_depth()\n','#pragma inline_depth()\n#pragma optimize("", on)\n')),
+ ('end: s on',E('#pragma optimize("s", on)')),('end: y on',E('#pragma optimize("y", on)')),
+],('??1CIsThing','??_GCIsThing'))
+T=('??$Transfer@K@','??$Transfer@J@','??$Transfer@_N@')
+go('00675e20',[
+ ('no visible reader body',lambda t:D('FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY')(t)),
+ ('bool without the constructor switch',D('FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS_CTOR')),
+ ('bool without BINARYIN_NOINLINE',D('FABLE_RETAIL_CPERSISTTRAITS_BOOL_BINARYIN_NOINLINE')),
+ ('end: s on',E('#pragma optimize("s", on)')),('end: y on',E('#pragma optimize("y", on)')),('end: y off',E('#pragma optimize("y", off)')),
+],T)

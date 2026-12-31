@@ -13,6 +13,8 @@ for l in b.split('\n'):
     q=l.rstrip('\r').split('\t')
     if len(q)>2 and q[0] in D and q[2]=='agree_std': l='\t'.join((q[0],q[1],'agree_descriptive')); n.append(q[0])
     elif len(q)>2 and q[2]=='agree_std': o.append(q[0])
+    if len(l.split('\t'))>2 and l.split('\t')[1]==l.split('\t')[2].strip(): print('no move, line left out:',l.split('\t')[0]); continue
+    if any(x.split(':')[0]==q[0] for x in sys.argv[2:]): continue
     out.append(l)
 # further arguments ADDR:FROM = an address that is consistent at HEAD and gains a descriptive line in this kit
 for q in sys.argv[2:]:

@@ -1,0 +1,5 @@
+home	row	symbol	reason
+00431020	00675e20	??$Transfer@K@CPersistContext@@QAEXAAK@Z	unused copy; the body of TransferBinaryIn has to be visible in this unit, so the store of DefaultVal goes
+00431102	00675e20	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	unused copy; the body of TransferBinaryIn has to be visible in this unit, so the store of DefaultVal goes
+0043314a	00675e20	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	unused copy; the body of TransferBinaryIn has to be visible in this unit, so the store of DefaultVal goes
+00431020	005079c0	??$Transfer@K@CPersistContext@@QAEXAAK@Z	unused copy; the body of TransferBinaryIn has to be visible in this unit, so the store of DefaultVal goes

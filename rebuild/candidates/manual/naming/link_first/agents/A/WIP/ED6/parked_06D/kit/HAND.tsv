@@ -1,0 +1,6 @@
+owner	old	new	target
+0045228f	?PrepShadow@@YGXH@Z	?CheckCRC@CPersistContext@@IAEXPBD@Z	00404500
+0045228f	?Put@CShadowSceneB@@QAEXH@Z	?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z	0044fc00
+004fde80	?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z	0040f8a0
+005079c0	?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z	0040f8a0
+005079c0	?resize@?$CRetailVector@VCRegion@@@@QAEXKABVCRegion@@@Z	?resize@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXIABVCRegion@@@Z	0051d350

@@ -1,0 +1,1408 @@
+diff --git a/rebuild/src/compiled/00/43/CPersistContext_Transferbool_0043314a.cpp b/rebuild/src/compiled/00/43/CPersistContext_Transferbool_0043314a.cpp
+index cb8d3707bf0db19e3aa9eaa8684a2baacdc94b58..533784a1ce7e1bab2e0f3613d458fc01ba171685 100644
+--- a/rebuild/src/compiled/00/43/CPersistContext_Transferbool_0043314a.cpp
++++ b/rebuild/src/compiled/00/43/CPersistContext_Transferbool_0043314a.cpp
+@@ -21,7 +21,7 @@
+ #include "engine/CPersistContext.h"
+ #include "engine/CPersistTraits.h"
+ 
+-template <> void CPersistContext::Transfer<bool>(bool& value)
++template <> inline void CPersistContext::Transfer<bool>(bool& value)
+ {
+     CheckCRC("");
+     CPersistTraits<bool> traits;
+@@ -34,3 +34,9 @@ template <> void CPersistContext::Transfer<bool>(bool& value)
+         break;
+     }
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef void (CPersistContext::*FunctionPtr)(bool&);
++FunctionPtr AddressOfFunction() { return &CPersistContext::Transfer<bool>; }
++}
+diff --git a/rebuild/src/compiled/00/43/CPersistContext_Transferlong_00431102.cpp b/rebuild/src/compiled/00/43/CPersistContext_Transferlong_00431102.cpp
+index daffe14c03c0edb5bd6eb2014f6a9a9037c81c78..958bdf33ce0a8691e3ac696e0b73eeca8c3bf39a 100644
+--- a/rebuild/src/compiled/00/43/CPersistContext_Transferlong_00431102.cpp
++++ b/rebuild/src/compiled/00/43/CPersistContext_Transferlong_00431102.cpp
+@@ -10,44 +10,33 @@
+ // 0x00993EB0 = WriteSLONG, and both the long and the unsigned long instantiation call 0x00993EB0).
+ // Replaces a pack(1) `struct T::UpdateShadowScene` model with fake profiler names (FINDINGS chunk 382).
+ // Layout: Ego_r.pdb CPersistContext -- Mode +0x18, PLoadStream +0x24, PSaveStream +0x28.
++// The classes come from the shared headers.
+ // Shape: size TU with frame pointers (`push ebp / mov ebp,esp`, `leave`).
++#include "fable_compiler.h"
+ #pragma optimize("s", on)
+-#pragma optimize("y", off)
+-class CMemoryDataInputStream;
+-class CDataOutputStream {
+-public:
+-    void WriteSLONG(long value);                         // 0x00993EB0 (the 4-byte writer both the long and unsigned long transfers call)
+-};
+-template <class T> class CPersistTraits {
+-public:
+-    T Value;
+-    CPersistTraits() : Value() {}
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x0040FE60 for long
+-};
+-class CPersistContext {
+-public:
+-    enum EMode { MODE_0, MODE_1, MODE_BINARY_LOAD, MODE_BINARY_SAVE };
+-    unsigned char           _pad00[0x18];
+-    EMode                   Mode;                        // +0x18
+-    bool                    Binary;                      // +0x1c
+-    unsigned char           _pad1d[3];
+-    void*                   PStringToSaveTo;             // +0x20
+-    CMemoryDataInputStream* PLoadStream;                 // +0x24
+-    CDataOutputStream*      PSaveStream;                 // +0x28
+-    protected: void CheckCRC(const char* name); public:                     // 0x00404500
+-    template <class T> void Transfer(T& value);
+-};
+-template <> void CPersistContext::Transfer<long>(long& value)
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistContext.h"
++#include "engine/CPersistTraits.h"
++
++template <> inline void CPersistContext::Transfer<long>(long& value)
+ {
+     CheckCRC("");
+     CPersistTraits<long> traits;
+-    switch (Mode)
+-    {
+-    case MODE_BINARY_LOAD:
++    switch (Mode) {
++    case MODE_LOAD_BINARY:
+         traits.TransferBinaryIn(*PLoadStream, value);
+         break;
+-    case MODE_BINARY_SAVE:
+-        PSaveStream->WriteSLONG(value);
++    case MODE_SAVE_BINARY:
++        traits.TransferBinaryOut(*PSaveStream, value);
+         break;
+     }
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef void (CPersistContext::*FunctionPtr)(long&);
++FunctionPtr AddressOfFunction() { return &CPersistContext::Transfer<long>; }
++}
+diff --git a/rebuild/src/compiled/00/43/CPersistContext_Transferunsignedlong_00431020.cpp b/rebuild/src/compiled/00/43/CPersistContext_Transferunsignedlong_00431020.cpp
+index 8601c57dfd332935577d70b4b7e03c561c52a85a..c728e2ebe087d82c497a5d4c362e4dc883ea1aee 100644
+--- a/rebuild/src/compiled/00/43/CPersistContext_Transferunsignedlong_00431020.cpp
++++ b/rebuild/src/compiled/00/43/CPersistContext_Transferunsignedlong_00431020.cpp
+@@ -10,44 +10,33 @@
+ // 0x00993EB0 = WriteSLONG, and both the long and the unsigned long instantiation call 0x00993EB0).
+ // Replaces a pack(1) `struct T::UpdateShadowScene` model with fake profiler names (FINDINGS chunk 382).
+ // Layout: Ego_r.pdb CPersistContext -- Mode +0x18, PLoadStream +0x24, PSaveStream +0x28.
++// The classes come from the shared headers.
+ // Shape: size TU with frame pointers (`push ebp / mov ebp,esp`, `leave`).
++#include "fable_compiler.h"
+ #pragma optimize("s", on)
+-#pragma optimize("y", off)
+-class CMemoryDataInputStream;
+-class CDataOutputStream {
+-public:
+-    void WriteSLONG(long value);                         // 0x00993EB0 (the 4-byte writer both the long and unsigned long transfers call)
+-};
+-template <class T> class CPersistTraits {
+-public:
+-    T Value;
+-    CPersistTraits() : Value() {}
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x0040F8A0 for unsigned long
+-};
+-class CPersistContext {
+-public:
+-    enum EMode { MODE_0, MODE_1, MODE_BINARY_LOAD, MODE_BINARY_SAVE };
+-    unsigned char           _pad00[0x18];
+-    EMode                   Mode;                        // +0x18
+-    bool                    Binary;                      // +0x1c
+-    unsigned char           _pad1d[3];
+-    void*                   PStringToSaveTo;             // +0x20
+-    CMemoryDataInputStream* PLoadStream;                 // +0x24
+-    CDataOutputStream*      PSaveStream;                 // +0x28
+-    protected: void CheckCRC(const char* name); public:                     // 0x00404500
+-    template <class T> void Transfer(T& value);
+-};
+-template <> void CPersistContext::Transfer<unsigned long>(unsigned long& value)
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CPersistContext.h"
++#include "engine/CPersistTraits.h"
++
++template <> inline void CPersistContext::Transfer<unsigned long>(unsigned long& value)
+ {
+     CheckCRC("");
+     CPersistTraits<unsigned long> traits;
+-    switch (Mode)
+-    {
+-    case MODE_BINARY_LOAD:
++    switch (Mode) {
++    case MODE_LOAD_BINARY:
+         traits.TransferBinaryIn(*PLoadStream, value);
+         break;
+-    case MODE_BINARY_SAVE:
+-        PSaveStream->WriteSLONG(value);
++    case MODE_SAVE_BINARY:
++        traits.TransferBinaryOut(*PSaveStream, value);
+         break;
+     }
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
++typedef void (CPersistContext::*FunctionPtr)(unsigned long&);
++FunctionPtr AddressOfFunction() { return &CPersistContext::Transfer<unsigned long>; }
++}
+diff --git a/rebuild/src/compiled/00/45/CPersistContext_TransferCDefString_0045228f.cpp b/rebuild/src/compiled/00/45/CPersistContext_TransferCDefString_0045228f.cpp
+index 99147c1bcb0dd90109f8df07e93a16621a046acd..fdf6e7d8aafc2578e3b99243182fb1faef38c85f 100644
+--- a/rebuild/src/compiled/00/45/CPersistContext_TransferCDefString_0045228f.cpp
++++ b/rebuild/src/compiled/00/45/CPersistContext_TransferCDefString_0045228f.cpp
+@@ -18,7 +18,7 @@
+ #include "engine/CPersistContext.h"
+ #pragma optimize("s", on)
+ 
+-template <> void CPersistContext::Transfer<CDefString>(CDefString& value)
++template <> inline void CPersistContext::Transfer<CDefString>(CDefString& value)
+ {
+     CheckCRC("");
+     switch (Mode) {
+@@ -30,3 +30,9 @@ template <> void CPersistContext::Transfer<CDefString>(CDefString& value)
+         break;
+     }
+ }
++
++namespace {
++// Inline-budget: scaffolding, not retail: makes this object emit the member template's instance as the pick-any copy that its callers have. Internal to this unit; never called.
++typedef void (CPersistContext::*FunctionPtr)(CDefString&);
++FunctionPtr AddressOfFunction() { return &CPersistContext::Transfer<CDefString>; }
++}
+diff --git a/rebuild/src/compiled/00/4f/CWorldMap_SaveGameState_004fde80.cpp b/rebuild/src/compiled/00/4f/CWorldMap_SaveGameState_004fde80.cpp
+index ffab6493d6426f9b113f9441dd31d038c56c23ee..7c0ddd82580fbd48354da62198514644bbc73097 100644
+--- a/rebuild/src/compiled/00/4f/CWorldMap_SaveGameState_004fde80.cpp
++++ b/rebuild/src/compiled/00/4f/CWorldMap_SaveGameState_004fde80.cpp
+@@ -1,8 +1,8 @@
+ // CWorldMap::SaveGameState(CPersistContext& context) -- persists the region game state: in the binary modes it transfers the region count and, for every region after the first, its name and region state; in the text modes it writes each region (from the second) between a `REGION "name"` header and an END_REGION line; each region ticks the loading-progress display
+-// Leaf: SaveGameState
++// Leaf: ?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004FDE80, 429 bytes (+ int3 padding), `ret 4`. PDB ?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z.
+ // Callees: CPersistContext::CheckCRC 0x00404500, CPersistTraits<unsigned long>::TransferBinaryIn 0x0040F8A0 (label
+-//   <float> is a byte twin), CDataOutputStream::WriteSLONG 0x00993EB0, CCharString copy ctor 0x0099EC30,
++//   <float> is a byte twin; ?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z), CDataOutputStream::WriteSLONG 0x00993EB0, CCharString copy ctor 0x0099EC30,
+ //   CPersistContext::Transfer(CCharString&) 0x00431143, CRegion game-state transfer 0x006BC290, CCharString(const
+ //   char*, long) 0x0099EBF0, DisplayProgress 0x009E9F40 (`__fastcall`), ~CCharString 0x0099EAE0, operator+(const
+ //   char*, const CCharString&) 0x0099F690 and operator+(const CCharString&, const char*) 0x0099F600 (`__fastcall`),
+@@ -15,36 +15,28 @@
+ //   0x02FEA160 ?WriteString@CPersistContext@@QAEXABVCCharString@@@Z; engine/CPersistContext.h); respelled in place in the local
+ //   CPersistContext model (was the stand-in WriteText).
+ #include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-CCharString __fastcall operator+(const char* left, const CCharString& right);   // 0x0099F690
+-CCharString __fastcall operator+(const CCharString& left, const char* right);   // 0x0099F600
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION   // the text of Read in 0x0040F8A0
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#include "fable_string.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CDataOutputStream.h"
+ namespace NProgressDisplay { void __fastcall DisplayProgress(const CCharString&, float, bool, bool); }   // 0x009E9F40   // 0x009E9F40
+ 
+-class CDataOutputStream { public:
+-public:
+-    void WriteSLONG(long);   // 0x00993EB0
+-};
+-class CMemoryDataInputStream;
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
++template <class T> class CPersistTraits { public:
++    T DefaultVal;                                      // Ego_r.pdb (not touched here)
+     CPersistTraits() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x0040F8A0
++    // Called at 0x0040F8A0 (the text of that row); VC7.1 must see it: the traits object shares the frame word of the argument.
++    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value)
++    {
++        T number;
++        stream.Read(&number, sizeof(number));
++        value = number;
++    }
+ };
+ 
+-template <class T> struct CPersistTraits;
+-class CMemoryDataInputStream;
+-extern "C" int StandInSink(int, int);
+-#pragma auto_inline(off)
+-template <> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream* stream, unsigned long* value)
+-{
+-    *value = (unsigned long)StandInSink((int)stream, (int)DefaultVal);
+-}
+-#pragma auto_inline(on)
+ class CPersistContext { public:
+     unsigned char           _pad00[0x18];
+     long                    Mode;                        // +0x18
+@@ -64,7 +56,7 @@ class CPersistContext { public:
+             PSaveStream->WriteSLONG(value);
+             break;
+         case 2:
+-            traits.TransferBinaryIn(PLoadStream, &value);
++            traits.TransferBinaryIn(*PLoadStream, value);
+             break;
+         }
+     }
+diff --git a/rebuild/src/compiled/00/50/CWorldMap_LoadGameState_005079c0.cpp b/rebuild/src/compiled/00/50/CWorldMap_LoadGameState_005079c0.cpp
+index 86ce18644495987872663127f1ac173fdbdccdf2..f41f5ce40a2705f1a62d547d12100d8e0bf29a41 100644
+--- a/rebuild/src/compiled/00/50/CWorldMap_LoadGameState_005079c0.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_LoadGameState_005079c0.cpp
+@@ -20,166 +20,80 @@
+ // Naming (NF129, 2026-11-20, q6340): ReadNextItemAsQuotedString returns bool (Ego_r.pdb 0x00B0ECB0 + FableWin.pdb 0x03056EF0
+ //   ?ReadNextItemAsQuotedString@CStringParser@@QAE_NAAVCCharString@@@Z, the landed 0x009BA1D0 definition); respelled in place in the local model.
+ #include "fable_compiler.h"
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CAFILE
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CSTRINGPARSER_READQUOTED
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTCONTEXT_ISBINARY
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLDMAP_LOADGAMESTATE
++#define FABLE_RETAIL_CREGION
++#define FABLE_RETAIL_CREGION_LOADBINARY
++#define FABLE_RETAIL_CREGION_TRANSFERGAMESTATE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CPersistTraits.h"
++#include "engine/CRegion.h"
++#include "engine/CWorldMap.h"
+ 
+-class CCharString {
+-public:
+-    void* PStringData;
+-    CCharString();                                      // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-namespace std {
+-struct _List_node_base {
+-    _List_node_base* _M_next;
+-    _List_node_base* _M_prev;
+-};
+-template <class T> struct _List_node : public _List_node_base {
+-    T _M_data;
+-};
+-template <class T> class list {
+-public:
+-    _List_node<T>* _M_node;
+-    void clear()
+-    {
+-        _List_node<T>* cur = (_List_node<T>*)_M_node->_M_next;
+-        while (cur != _M_node) {
+-            _List_node<T>* tmp = cur;
+-            cur = (_List_node<T>*)cur->_M_next;
+-            free(tmp);
+-        }
+-        _M_node->_M_next = _M_node;
+-        _M_node->_M_prev = _M_node;
+-    }
+-    ~list()
+-    {
+-        clear();
+-        if (_M_node)
+-            free(_M_node);
+-    }
+-};
++template<> inline void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream, unsigned long& value)
++{
++    value = stream.ReadULONG();                    // 0x0040F8A0, called: the body has to be visible, else the count stays in memory
+ }
+-class CStringParser : public CBaseClass {            // retail 0x28 bytes
+-public:
+-    char*                    String;                    // +0x04
+-    unsigned long            BaseLineOffset;            // +0x08
+-    CCharString              Filename;                  // +0x0c
+-    CCharString              TempCharString;            // +0x10
+-    std::list<long>         Comments;                  // +0x14
+-    void (*ErrorCallback)(CCharString*);                // +0x18
+-    long                     CursorPos[3];              // +0x1c (Pos +0x20)
+-    CStringParser(const CCharString& text, void (__fastcall* errorCallback)(const CCharString&), const CCharString& filename,
+-                  long baseLineOffset);                 // 0x00404720
+-    bool SkipPastString(const CCharString& text);      // 0x009B9BA0 (label NextItemIs)
+-    long SkipWhitespace();                              // 0x009B9C60
+-    bool ReadNextItemAsQuotedString(CCharString& text);   // 0x009BA1D0 (Ego_r / FableWin _N: returns bool; the result is unused here)
+-    CCharString ReadAsStringUntilPastString(const CCharString& end);   // 0x009BA3E0
+-    CCharString ReadAsStringUntilWhitespace();         // 0x009BA4A0
+-    bool IsAtEnd() const { return String[CursorPos[1]] == 0; }
+-    bool SkipPastText(const char* text)
+-    {
+-        CCharString item(text);
+-        return SkipPastString(item);
+-    }
+-    CCharString ReadUntilPastText(const char* text)
+-    {
+-        CCharString item(text);
+-        return ReadAsStringUntilPastString(item);
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#pragma optimize("y", off)
++#endif
++template<> inline void CPersistContext::Transfer<unsigned long>(unsigned long& value)
++{
++    CheckCRC("");
++    CPersistTraits<unsigned long> traits;
++    switch (Mode) {
++    case MODE_LOAD_BINARY:
++        traits.TransferBinaryIn(*PLoadStream, value);
++        break;
++    case MODE_SAVE_BINARY:
++        traits.TransferBinaryOut(*PSaveStream, value);
++        break;
+     }
+-};
++}
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
+ 
+-class CDataOutputStream {
+-public:
+-public:
+-    void WriteSLONG(long);   // 0x00993EB0
+-};
+-class CMemoryDataInputStream;
+-template <class T> struct CPersistTraits {
+-    T DefaultVal;
+-    CPersistTraits() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x0040F8A0
+-};
+-extern "C" int StandInSink(int, int);
+-#pragma auto_inline(off)
+-// Same-TU stand-in for 0x0040F8A0 (as the landed SaveGameState): with the body visible VC7.1 keeps the count in a
+-// register and only homes it around this call.
+-template <> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream* stream, unsigned long* value)
++static inline bool SkipPastText(CStringParser* parser, const char* text)
+ {
+-    *value = (unsigned long)StandInSink((int)stream, (int)DefaultVal);
++    CCharString item(text);
++    return parser->SkipPastString(item);
++}
++static inline CCharString ReadUntilPastText(CStringParser* parser, const char* text)
++{
++    CCharString item(text);
++    return parser->ReadAsStringUntilPastString(item);
+ }
+-#pragma auto_inline(on)
+-class CDefinitionManager;
+-class CSymbolMap;
+-class CPersistContext {
+-public:
+-    CDefinitionManager*     PDefinitionManager;         // +0x00
+-    CSymbolMap*             PSymbolMap;                 // +0x04
+-    CStringParser*          PParser;                    // +0x08
+-    void (*ErrorCallback)(CCharString*);                // +0x0c
+-    CCharString*            PStringToClean;             // +0x10
+-    bool                    UseDefaults;                // +0x14
+-    bool                    UseCRCCheck;                // +0x15
+-    bool                    SingleTransfer;             // +0x16
+-    bool                    Finished;                   // +0x17
+-    long                    Mode;                       // +0x18
+-    bool                    Binary;                     // +0x1c
+-    CCharString*            PStringToSaveTo;            // +0x20
+-    CMemoryDataInputStream* PLoadStream;                // +0x24
+-    CDataOutputStream*      PSaveStream;                // +0x28
+-    CPersistContext(CStringParser& parser, void (__fastcall* errorCallback)(const CCharString&), bool useDefaults,
+-                    const CDefinitionManager* definitionManager, const CSymbolMap* symbolMap, CCharString* stringToClean);   // 0x009BADD0
+-    protected: void CheckCRC(const char* name); public:                    // 0x00404500
+-    template <class T> void Transfer(T& value);                  // 0x00431143
+-    bool IsBinary() const { return Mode == 2 || Mode == 3; }
+-    FABLE_FORCEINLINE void TransferBinary(unsigned long& value)
+-    {
+-        CheckCRC("");
+-        CPersistTraits<unsigned long> traits;
+-        switch (Mode) {
+-        case 3:
+-            PSaveStream->WriteSLONG(value);
+-            break;
+-        case 2:
+-            traits.TransferBinaryIn(PLoadStream, &value);
+-            break;
+-        }
+-    }
+-};
+-
+-class CRegion {                                         // 0x58 bytes
+-public:
+-    unsigned char _pad00[0x18];
+-    CCharString   Name;                                  // +0x18
+-    unsigned char _rest[0x58 - 0x1c];
+-    CRegion();                                           // 0x006BC410
+-    ~CRegion();                                          // 0x0051A110
+-    void TransferGameState(CPersistContext& context);    // 0x006BC290
+-};
+-template <class T> struct CRetailVector {
+-    T* Start;                                   // +0x00
+-    T* Finish;                                  // +0x04
+-    T* EndOfStorage;                            // +0x08
+-    void resize(unsigned long n, const T& x);   // 0x0051D350
+-    T* begin() { return Start; }
+-    T& operator[](unsigned long i) { return *(begin() + i); }
+-};
+-
+-class CWorldMap {
+-public:
+-    unsigned char          _pad[0x2c];
+-    CRetailVector<CRegion> Regions;             // +0x2C
+-    long GetRegionNumberFromName(const CCharString& name) const;   // 0x004FC210
+-    void LoadGameState(CPersistContext& context);
+-};
+ 
+ void CWorldMap::LoadGameState(CPersistContext& context)
+ {
+     if (context.IsBinary()) {
+         unsigned long count = 0;
+-        context.TransferBinary(count);
++        context.Transfer(count);
+         Regions.resize(count, CRegion());
+         for (unsigned long i = 1; i < count; ++i) {
+             CCharString name;
+@@ -189,22 +103,22 @@ void CWorldMap::LoadGameState(CPersistContext& context)
+         }
+         return;
+     }
+-    CStringParser* parser = context.PParser;
++    CStringParser* parser = context.GetPParser();
+     parser->SkipWhitespace();
+-    while (!parser->IsAtEnd()) {
++    while (!parser->AtEnd()) {
+         CCharString keyword = parser->ReadAsStringUntilWhitespace();
+         parser->SkipWhitespace();
+         CCharString name;
+         parser->ReadNextItemAsQuotedString(name);
+         long index = GetRegionNumberFromName(name);
+         if (index > 0) {
+-            CCharString body = parser->ReadUntilPastText("END_REGION");
++            CCharString body = ReadUntilPastText(parser, "END_REGION");
+             CStringParser regionParser(body, 0, CCharString(""), 0);
+             CPersistContext regionContext(regionParser, 0, true, 0, 0, 0);
+             Regions[index].TransferGameState(regionContext);
+         }
+         else
+-            parser->SkipPastText("END_REGION");
++            SkipPastText(parser, "END_REGION");
+         parser->SkipWhitespace();
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/67/CCreatureDef_Transfer_00675e20.cpp b/rebuild/src/compiled/00/67/CCreatureDef_Transfer_00675e20.cpp
+index f89cabec01b6948bd5e8bea69e78c72155171cb0..d73bd1223088419c7361b16617a48ed8b847aa4c 100644
+--- a/rebuild/src/compiled/00/67/CCreatureDef_Transfer_00675e20.cpp
++++ b/rebuild/src/compiled/00/67/CCreatureDef_Transfer_00675e20.cpp
+@@ -19,6 +19,11 @@
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERMAP_BINARY_BODY
+ #define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY
++#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS_CTOR
++#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_BINARYIN_NOINLINE
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
+ #include "engine/CDataOutputStream.h"
+ #include "engine/CCreatureDef.h"
+ #include "engine/CCreatureStatsDef.h"
+@@ -28,7 +33,8 @@
+ #include "engine/CPersistContext.h"
+ #include "engine/CMemoryDataInputStream.h"
+ 
+-template<> void CPersistContext::Transfer<CWoundMorphs>(CWoundMorphs& value) {
++#pragma optimize("s", on)
++template<> inline void CPersistContext::Transfer<CWoundMorphs>(CWoundMorphs& value) {
+     CheckCRC("");
+     CPersistTraits<CWoundMorphs> traits;
+     switch (Mode) {
+@@ -36,7 +42,7 @@ template<> void CPersistContext::Transfer<CWoundMorphs>(CWoundMorphs& value) {
+     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+     }
+ }
+-template<> void CPersistContext::Transfer<CExpressionSet>(CExpressionSet& value) {
++template<> inline void CPersistContext::Transfer<CExpressionSet>(CExpressionSet& value) {
+     CheckCRC("");
+     CPersistTraits<CExpressionSet> traits;
+     switch (Mode) {
+@@ -44,7 +50,7 @@ template<> void CPersistContext::Transfer<CExpressionSet>(CExpressionSet& value)
+     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+     }
+ }
+-template<> void CPersistContext::Transfer<long>(long& value) {
++template<> inline void CPersistContext::Transfer<long>(long& value) {
+     CheckCRC("");
+     CPersistTraits<long> traits;
+     switch (Mode) {
+@@ -52,7 +58,7 @@ template<> void CPersistContext::Transfer<long>(long& value) {
+     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+     }
+ }
+-template<> void CPersistContext::Transfer<unsigned long>(unsigned long& value) {
++template<> inline void CPersistContext::Transfer<unsigned long>(unsigned long& value) {
+     CheckCRC("");
+     CPersistTraits<unsigned long> traits;
+     switch (Mode) {
+@@ -60,7 +66,7 @@ template<> void CPersistContext::Transfer<unsigned long>(unsigned long& value) {
+     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+     }
+ }
+-template<> void CPersistContext::Transfer<bool>(bool& value) {
++template<> inline void CPersistContext::Transfer<bool>(bool& value) {
+     CheckCRC("");
+     CPersistTraits<bool> traits;
+     switch (Mode) {
+@@ -68,7 +74,7 @@ template<> void CPersistContext::Transfer<bool>(bool& value) {
+     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+     }
+ }
+-template<> void CPersistContext::Transfer<CDefString>(CDefString& value) {
++template<> inline void CPersistContext::Transfer<CDefString>(CDefString& value) {
+     CheckCRC("");
+     CPersistTraits<CDefString> traits;
+     switch (Mode) {
+@@ -77,6 +83,8 @@ template<> void CPersistContext::Transfer<CDefString>(CDefString& value) {
+     }
+ }
+ 
++#pragma optimize("", on)
++
+ void CCreatureDef::Transfer(CPersistContext& persist)
+ {
+     persist.Transfer(*PWoundMorphs);
+diff --git a/rebuild/tests/00/43/CPersistContext_Transferbool_0043314a_test.cpp b/rebuild/tests/00/43/CPersistContext_Transferbool_0043314a_test.cpp
+index 5fbac0f5592bc7951289b9856120a9d0e6a6b680..758b8b1304fd0c5a4f47736e8e406af3aaf54b8d 100644
+--- a/rebuild/tests/00/43/CPersistContext_Transferbool_0043314a_test.cpp
++++ b/rebuild/tests/00/43/CPersistContext_Transferbool_0043314a_test.cpp
+@@ -1,2 +1,27 @@
++// Behaviour test for 0x0043314A CPersistContext::Transfer<bool>(bool&): links the row's object; the row and its callees are bound by their linker names.
++#pragma comment(linker, "/alternatename:?WriteEBOOL@CDataOutputStream@@QAEX_N@Z=@write_value@12")
++#pragma comment(linker, "/alternatename:?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z=@value_in@16")
++#pragma comment(linker, "/alternatename:?CheckCRC@CPersistContext@@IAEXPBD@Z=@check_crc@12")
+ #include <stdio.h>
+-int main(void){ printf("PASS_0043314a\n"); return 0; }
+\ No newline at end of file
++#include <stdlib.h>
++#include <string.h>
++#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
++static int g_case;
++static char g_log[16]; static int g_l, g_bad; static void Log(char c) { if (g_l < 15) g_log[g_l++] = c; g_log[g_l] = 0; }
++typedef bool Value; class CPersistContext { public: template<class T> void Transfer(T& value); };
++static unsigned long g_context[16]; static struct { Value before, value, after; } g_v; static int g_load, g_save; static Value g_out;
++extern "C" void __fastcall check_crc(void* t, void*, const char* name) { Log('c'); if (t != g_context || *name) ++g_bad; }
++extern "C" void __fastcall value_in(const Value* traits, void*, void* stream, Value* v) { Log('i'); if (stream != &g_load || v != &g_v.value || *traits != 0) ++g_bad; *v = true; }   // the default value in the traits object is zero
++extern "C" void __fastcall write_value(void* t, void*, int v) { Log('o'); if (t != &g_save) ++g_bad; g_out = (v & 0xff) == 1; }
++
++int main()
++{
++    static const Value values[] = { false, true };
++    for (int k = 0; k < (int)(sizeof values / sizeof values[0]); ++k) for (int mode = 0; mode < 6; ++mode) {
++        ++g_case; for (int i = 0; i < 16; ++i) g_context[i] = 0x33330000 + i; g_context[0x18 / 4] = mode; g_context[0x24 / 4] = (unsigned long)&g_load; g_context[0x28 / 4] = (unsigned long)&g_save; g_v.before = g_v.after = (Value)1; g_v.value = values[k]; g_l = g_bad = 0; g_out = (Value)!values[k];
++        ((CPersistContext*)g_context)->Transfer(g_v.value);
++        CHECK(strcmp(g_log, mode == 2 ? "ci" : mode == 3 ? "co" : "c") == 0 && g_bad == 0 && g_v.value == (mode == 2 ? (Value)true : values[k]) && g_out == (mode == 3 ? values[k] : (Value)!values[k]) && g_v.before == (Value)1 && g_v.after == (Value)1);
++    }
++    puts("PASS_0043314a");
++    return 0;
++}
+diff --git a/rebuild/tests/00/43/CPersistContext_Transferlong_00431102_test.cpp b/rebuild/tests/00/43/CPersistContext_Transferlong_00431102_test.cpp
+index a6333287744d9a90d83a35cd86856f458df1a4e0..6ebdb91ca553883a33eefad99fcb4673d5c9d6a4 100644
+--- a/rebuild/tests/00/43/CPersistContext_Transferlong_00431102_test.cpp
++++ b/rebuild/tests/00/43/CPersistContext_Transferlong_00431102_test.cpp
+@@ -1,63 +1,27 @@
+-// Test for 0x00431102 CPersistContext::Transfer<long>: load through the traits (fresh zeroed traits), save
+-// through the 4-byte writer, any other mode does nothing.
+-#include <cstdio>
+-#include <cstring>
+-class CMemoryDataInputStream;
+-class CDataOutputStream {
+-public:
+-    void WriteSLONG(long value);                         // 0x00993EB0 (the 4-byte writer both the long and unsigned long transfers call)
+-};
+-template <class T> class CPersistTraits {
+-public:
+-    T Value;
+-    CPersistTraits() : Value() {}
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x0040FE60 for long
+-};
+-class CPersistContext {
+-public:
+-    enum EMode { MODE_0, MODE_1, MODE_BINARY_LOAD, MODE_BINARY_SAVE };
+-    unsigned char           _pad00[0x18];
+-    EMode                   Mode;                        // +0x18
+-    bool                    Binary;                      // +0x1c
+-    unsigned char           _pad1d[3];
+-    void*                   PStringToSaveTo;             // +0x20
+-    CMemoryDataInputStream* PLoadStream;                 // +0x24
+-    CDataOutputStream*      PSaveStream;                 // +0x28
+-    protected: void CheckCRC(const char* name); public:                     // 0x00404500
+-    template <class T> void Transfer(T& value);
+-};
+-template <> void CPersistContext::Transfer<long>(long& value)
+-{
+-    CheckCRC("");
+-    CPersistTraits<long> traits;
+-    switch (Mode)
+-    {
+-    case MODE_BINARY_LOAD:
+-        traits.TransferBinaryIn(*PLoadStream, value);
+-        break;
+-    case MODE_BINARY_SAVE:
+-        PSaveStream->WriteSLONG(value);
+-        break;
+-    }
+-}
++// Behaviour test for 0x00431102 CPersistContext::Transfer<long>(long&): links the row's object; the row and its callees are bound by their linker names.
++#pragma comment(linker, "/alternatename:?WriteSLONG@CDataOutputStream@@QAEXJ@Z=@write_value@12")
++#pragma comment(linker, "/alternatename:?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z=@value_in@16")
++#pragma comment(linker, "/alternatename:?CheckCRC@CPersistContext@@IAEXPBD@Z=@check_crc@12")
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
++static int g_case;
++static char g_log[16]; static int g_l, g_bad; static void Log(char c) { if (g_l < 15) g_log[g_l++] = c; g_log[g_l] = 0; }
++typedef long Value; class CPersistContext { public: template<class T> void Transfer(T& value); };
++static unsigned long g_context[16]; static struct { Value before, value, after; } g_v; static int g_load, g_save; static Value g_out;
++extern "C" void __fastcall check_crc(void* t, void*, const char* name) { Log('c'); if (t != g_context || *name) ++g_bad; }
++extern "C" void __fastcall value_in(const Value* traits, void*, void* stream, Value* v) { Log('i'); if (stream != &g_load || v != &g_v.value || *traits != 0) ++g_bad; *v = 4321; }   // the default value in the traits object is zero
++extern "C" void __fastcall write_value(void* t, void*, int v) { Log('o'); if (t != &g_save) ++g_bad; g_out = (Value)v; }
+ 
+-class CMemoryDataInputStream { public: long Next; };
+-static const char* g_crc; static long g_written = 99; static int g_wrote = 0; static long g_trait_seen = 77;
+-void CPersistContext::CheckCRC(const char* name) { g_crc = name; }
+-void CDataOutputStream::WriteSLONG(long value) { g_written = (long)value; ++g_wrote; }
+-template <> void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& stream, long& value) { g_trait_seen = Value; value = stream.Next; }
+ int main()
+ {
+-    static CPersistContext c; std::memset(&c, 0, sizeof c);
+-    CMemoryDataInputStream in; in.Next = (long)0x80000005u; CDataOutputStream out;
+-    c.PLoadStream = &in; c.PSaveStream = &out;
+-    long v = 1;
+-    c.Mode = CPersistContext::MODE_BINARY_LOAD; c.Transfer(v);
+-    bool ok = v == (long)0x80000005u && g_trait_seen == 0 && g_crc && g_crc[0] == 0 && g_wrote == 0;
+-    v = (long)0xFFFFFFF0u; c.Mode = CPersistContext::MODE_BINARY_SAVE; c.Transfer(v);
+-    ok = ok && g_wrote == 1 && g_written == (long)0xFFFFFFF0u && v == (long)0xFFFFFFF0u;
+-    c.Mode = CPersistContext::MODE_0; c.Transfer(v);
+-    ok = ok && g_wrote == 1 && v == (long)0xFFFFFFF0u;
+-    if (ok) std::printf("00431102_TEST PASS\n");
+-    return ok ? 0 : 1;
++    static const Value values[] = { 0, 1, 1234, (Value)0x80000001 };
++    for (int k = 0; k < (int)(sizeof values / sizeof values[0]); ++k) for (int mode = 0; mode < 6; ++mode) {
++        ++g_case; for (int i = 0; i < 16; ++i) g_context[i] = 0x33330000 + i; g_context[0x18 / 4] = mode; g_context[0x24 / 4] = (unsigned long)&g_load; g_context[0x28 / 4] = (unsigned long)&g_save; g_v.before = g_v.after = (Value)1; g_v.value = values[k]; g_l = g_bad = 0; g_out = (Value)!values[k];
++        ((CPersistContext*)g_context)->Transfer(g_v.value);
++        CHECK(strcmp(g_log, mode == 2 ? "ci" : mode == 3 ? "co" : "c") == 0 && g_bad == 0 && g_v.value == (mode == 2 ? (Value)4321 : values[k]) && g_out == (mode == 3 ? values[k] : (Value)!values[k]) && g_v.before == (Value)1 && g_v.after == (Value)1);
++    }
++    puts("00431102_TEST PASS");
++    return 0;
+ }
+diff --git a/rebuild/tests/00/43/CPersistContext_Transferunsignedlong_00431020_test.cpp b/rebuild/tests/00/43/CPersistContext_Transferunsignedlong_00431020_test.cpp
+index d8fe3ebe5c2ecd635b811ffacdad10180d9d67ca..2e4c777a6db952369ecca7b29ee87808ce7d2125 100644
+--- a/rebuild/tests/00/43/CPersistContext_Transferunsignedlong_00431020_test.cpp
++++ b/rebuild/tests/00/43/CPersistContext_Transferunsignedlong_00431020_test.cpp
+@@ -1,63 +1,27 @@
+-// Test for 0x00431020 CPersistContext::Transfer<unsigned long>: load through the traits (fresh zeroed traits), save
+-// through the 4-byte writer, any other mode does nothing.
+-#include <cstdio>
+-#include <cstring>
+-class CMemoryDataInputStream;
+-class CDataOutputStream {
+-public:
+-    void WriteSLONG(long value);                         // 0x00993EB0 (the 4-byte writer both the long and unsigned long transfers call)
+-};
+-template <class T> class CPersistTraits {
+-public:
+-    T Value;
+-    CPersistTraits() : Value() {}
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x0040F8A0 for unsigned long
+-};
+-class CPersistContext {
+-public:
+-    enum EMode { MODE_0, MODE_1, MODE_BINARY_LOAD, MODE_BINARY_SAVE };
+-    unsigned char           _pad00[0x18];
+-    EMode                   Mode;                        // +0x18
+-    bool                    Binary;                      // +0x1c
+-    unsigned char           _pad1d[3];
+-    void*                   PStringToSaveTo;             // +0x20
+-    CMemoryDataInputStream* PLoadStream;                 // +0x24
+-    CDataOutputStream*      PSaveStream;                 // +0x28
+-    protected: void CheckCRC(const char* name); public:                     // 0x00404500
+-    template <class T> void Transfer(T& value);
+-};
+-template <> void CPersistContext::Transfer<unsigned long>(unsigned long& value)
+-{
+-    CheckCRC("");
+-    CPersistTraits<unsigned long> traits;
+-    switch (Mode)
+-    {
+-    case MODE_BINARY_LOAD:
+-        traits.TransferBinaryIn(*PLoadStream, value);
+-        break;
+-    case MODE_BINARY_SAVE:
+-        PSaveStream->WriteSLONG(value);
+-        break;
+-    }
+-}
++// Behaviour test for 0x00431020 CPersistContext::Transfer<unsigned long>(unsigned long&): links the row's object; the row and its callees are bound by their linker names.
++#pragma comment(linker, "/alternatename:?WriteSLONG@CDataOutputStream@@QAEXJ@Z=@write_value@12")
++#pragma comment(linker, "/alternatename:?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z=@value_in@16")
++#pragma comment(linker, "/alternatename:?CheckCRC@CPersistContext@@IAEXPBD@Z=@check_crc@12")
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
++static int g_case;
++static char g_log[16]; static int g_l, g_bad; static void Log(char c) { if (g_l < 15) g_log[g_l++] = c; g_log[g_l] = 0; }
++typedef unsigned long Value; class CPersistContext { public: template<class T> void Transfer(T& value); };
++static unsigned long g_context[16]; static struct { Value before, value, after; } g_v; static int g_load, g_save; static Value g_out;
++extern "C" void __fastcall check_crc(void* t, void*, const char* name) { Log('c'); if (t != g_context || *name) ++g_bad; }
++extern "C" void __fastcall value_in(const Value* traits, void*, void* stream, Value* v) { Log('i'); if (stream != &g_load || v != &g_v.value || *traits != 0) ++g_bad; *v = 4321UL; }   // the default value in the traits object is zero
++extern "C" void __fastcall write_value(void* t, void*, int v) { Log('o'); if (t != &g_save) ++g_bad; g_out = (Value)v; }
+ 
+-class CMemoryDataInputStream { public: unsigned long Next; };
+-static const char* g_crc; static unsigned long g_written = 99; static int g_wrote = 0; static unsigned long g_trait_seen = 77;
+-void CPersistContext::CheckCRC(const char* name) { g_crc = name; }
+-void CDataOutputStream::WriteSLONG(long value) { g_written = (unsigned long)value; ++g_wrote; }
+-template <> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream, unsigned long& value) { g_trait_seen = Value; value = stream.Next; }
+ int main()
+ {
+-    static CPersistContext c; std::memset(&c, 0, sizeof c);
+-    CMemoryDataInputStream in; in.Next = (unsigned long)0x80000005u; CDataOutputStream out;
+-    c.PLoadStream = &in; c.PSaveStream = &out;
+-    unsigned long v = 1;
+-    c.Mode = CPersistContext::MODE_BINARY_LOAD; c.Transfer(v);
+-    bool ok = v == (unsigned long)0x80000005u && g_trait_seen == 0 && g_crc && g_crc[0] == 0 && g_wrote == 0;
+-    v = (unsigned long)0xFFFFFFF0u; c.Mode = CPersistContext::MODE_BINARY_SAVE; c.Transfer(v);
+-    ok = ok && g_wrote == 1 && g_written == (unsigned long)0xFFFFFFF0u && v == (unsigned long)0xFFFFFFF0u;
+-    c.Mode = CPersistContext::MODE_0; c.Transfer(v);
+-    ok = ok && g_wrote == 1 && v == (unsigned long)0xFFFFFFF0u;
+-    if (ok) std::printf("00431020_TEST PASS\n");
+-    return ok ? 0 : 1;
++    static const Value values[] = { 0, 1, 1234, (Value)0x80000001 };
++    for (int k = 0; k < (int)(sizeof values / sizeof values[0]); ++k) for (int mode = 0; mode < 6; ++mode) {
++        ++g_case; for (int i = 0; i < 16; ++i) g_context[i] = 0x33330000 + i; g_context[0x18 / 4] = mode; g_context[0x24 / 4] = (unsigned long)&g_load; g_context[0x28 / 4] = (unsigned long)&g_save; g_v.before = g_v.after = (Value)1; g_v.value = values[k]; g_l = g_bad = 0; g_out = (Value)!values[k];
++        ((CPersistContext*)g_context)->Transfer(g_v.value);
++        CHECK(strcmp(g_log, mode == 2 ? "ci" : mode == 3 ? "co" : "c") == 0 && g_bad == 0 && g_v.value == (mode == 2 ? (Value)4321UL : values[k]) && g_out == (mode == 3 ? values[k] : (Value)!values[k]) && g_v.before == (Value)1 && g_v.after == (Value)1);
++    }
++    puts("00431020_TEST PASS");
++    return 0;
+ }
+diff --git a/rebuild/tests/00/45/CPersistContext_TransferCDefString_0045228f_test.cpp b/rebuild/tests/00/45/CPersistContext_TransferCDefString_0045228f_test.cpp
+index 89a72bb4bcc85975940855be60fc436d2f0a2708..38d86f2bac3f4a91f5f913c526b3fe78a6b629dc 100644
+--- a/rebuild/tests/00/45/CPersistContext_TransferCDefString_0045228f_test.cpp
++++ b/rebuild/tests/00/45/CPersistContext_TransferCDefString_0045228f_test.cpp
+@@ -1,33 +1,25 @@
+-// Behaviour test for 0x0045228F CPersistContext::Transfer<CDefString>(CDefString&): links the row's object; its three callees are defined here.
+-// CheckCRC("") comes first in every mode; mode 2 reads the value from PLoadStream (+0x24), mode 3 writes TablePos to PSaveStream (+0x28), any other mode does nothing more.
++// Behaviour test for 0x0045228F CPersistContext::Transfer<CDefString>(CDefString&): links the row's object; the row and its callees are bound by their linker names.
++#pragma comment(linker, "/alternatename:?WriteSLONG@CDataOutputStream@@QAEXJ@Z=@write_long@12")
++#pragma comment(linker, "/alternatename:?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z=@string_in@12")
++#pragma comment(linker, "/alternatename:?CheckCRC@CPersistContext@@IAEXPBD@Z=@check_crc@12")
+ #include <stdio.h>
++#include <stdlib.h>
+ #include <string.h>
+-class CDataInputStream; class CDataOutputStream { public: void WriteSLONG(long); };
+-class CDefString { public: long TablePos; void TransferBinaryIn(CDataInputStream&); };
+-class CPersistContext { public: unsigned char Bytes[0x40]; template <class T> void Transfer(T& value); protected: void CheckCRC(const char*); };
+-
+-static char g_log[8]; static int g_n; static const void* g_this[8]; static const void* g_arg[8]; static long g_value;
+-static void Note(char c, const void* t, const void* a) { if (g_n < 7) { g_log[g_n] = c; g_this[g_n] = t; g_arg[g_n] = a; } ++g_n; }
+-void CPersistContext::CheckCRC(const char* name) { Note(name && !strcmp(name, "") ? 'c' : '?', this, 0); }
+-void CDefString::TransferBinaryIn(CDataInputStream& stream) { Note('i', this, &stream); TablePos = 4711; }
+-void CDataOutputStream::WriteSLONG(long v) { Note('o', this, 0); g_value = v; }
+-#define CHECK(x) if (!(x)) { printf("FAIL mode %ld line %d\n", mode, __LINE__); return 1; }
++#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
++static int g_case;
++static char g_log[16]; static int g_l, g_bad; static void Log(char c) { if (g_l < 15) g_log[g_l++] = c; g_log[g_l] = 0; }
++class CDefString { public: long position; long after; }; class CPersistContext { public: template<class T> void Transfer(T& value); };
++static unsigned long g_context[16]; static CDefString g_value; static int g_load, g_save;
++extern "C" void __fastcall check_crc(void* t, void*, const char* name) { Log('c'); if (t != g_context || *name) ++g_bad; }
++extern "C" void __fastcall string_in(void* t, void*, void* stream) { Log('i'); if (t != &g_value || stream != &g_load) ++g_bad; g_value.position = 4321; }
++extern "C" void __fastcall write_long(void* t, void*, long v) { Log('o'); if (t != &g_save || v != 1234) ++g_bad; }
+ 
+ int main()
+ {
+-    char in[4], out[4];
+-    for (long mode = -2; mode <= 12; ++mode) {
+-        CPersistContext m, before; for (int i = 0; i < (int)sizeof m.Bytes; ++i) m.Bytes[i] = (unsigned char)(i * 7 + mode);
+-        *(long*)(m.Bytes + 0x18) = mode; *(void**)(m.Bytes + 0x24) = in; *(void**)(m.Bytes + 0x28) = out; before = m;
+-        CDefString value; value.TablePos = 1000 + mode; g_n = 0; memset(g_log, 0, sizeof g_log); g_value = -1;
+-        m.Transfer<CDefString>(value);
+-        CHECK(g_log[0] == 'c' && g_this[0] == &m && memcmp(&m, &before, sizeof m) == 0);
+-        if (mode == 2) { CHECK(g_n == 2 && g_log[1] == 'i' && g_this[1] == &value && g_arg[1] == in && value.TablePos == 4711); }
+-        else {
+-            CHECK(value.TablePos == 1000 + mode);
+-            if (mode == 3) { CHECK(g_n == 2 && g_log[1] == 'o' && g_this[1] == out && g_value == 1003); }
+-            else CHECK(g_n == 1);
+-        }
++    for (int mode = 0; mode < 6; ++mode) {
++        ++g_case; for (int i = 0; i < 16; ++i) g_context[i] = 0x33330000 + i; g_context[0x18 / 4] = mode; g_context[0x24 / 4] = (unsigned long)&g_load; g_context[0x28 / 4] = (unsigned long)&g_save; g_value.position = 1234; g_value.after = 99; g_l = g_bad = 0;
++        ((CPersistContext*)g_context)->Transfer(g_value);
++        CHECK(strcmp(g_log, mode == 2 ? "ci" : mode == 3 ? "co" : "c") == 0 && g_bad == 0 && g_value.position == (mode == 2 ? 4321 : 1234) && g_value.after == 99);
+     }
+     puts("CEngineLightingManager_0045228f_TEST PASS");
+     return 0;
+diff --git a/rebuild/tests/00/50/CWorldMap_LoadGameState_005079c0_test.cpp b/rebuild/tests/00/50/CWorldMap_LoadGameState_005079c0_test.cpp
+index ebdf8ea7f6f1ae5919ff06dcc38b03dfd4866d5f..a4b17aae20b1be9a1b15ecdd55f319bd1166eabc 100644
+--- a/rebuild/tests/00/50/CWorldMap_LoadGameState_005079c0_test.cpp
++++ b/rebuild/tests/00/50/CWorldMap_LoadGameState_005079c0_test.cpp
+@@ -1,79 +1,94 @@
+-// Behaviour test for 0x005079C0 CWorldMap::LoadGameState(CPersistContext&): binary contexts read the region count,
+-// resize Regions to it and load each region from the second on (name then state); text contexts parse
+-// `REGION "name" <state> END_REGION` blocks, loading the state of known regions (index > 0) and skipping unknown ones.
+-#include <cstdio>
+-#include <cstring>
++// Behaviour test for 0x005079C0 CWorldMap::LoadGameState(CPersistContext&): links the row's object; the row and its callees are bound by their linker names.
++#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=@overflow@16")
++#pragma comment(linker, "/alternatename:?CheckCRC@CPersistContext@@IAEXPBD@Z=@crc@12")
++#pragma comment(linker, "/alternatename:?WriteSLONG@CDataOutputStream@@QAEXJ@Z=@write@12")
++#pragma comment(linker, "/alternatename:??0CRegion@@QAE@XZ=@region_ctor@4")
++#pragma comment(linker, "/alternatename:??1CRegion@@QAE@XZ=@region_dtor@4")
++#pragma comment(linker, "/alternatename:?resize@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXIABVCRegion@@@Z=@resize@16")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=@str_ctor@4")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@str_text@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@str_dtor@4")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=@str_assign@12")
++#pragma comment(linker, "/alternatename:?TransferGameState@CRegion@@QAEXAAVCPersistContext@@@Z=@transfer@12")
++#pragma comment(linker, "/alternatename:?SkipWhitespace@CStringParser@@QAEJXZ=@skip_space@4")
++#pragma comment(linker, "/alternatename:?ReadAsStringUntilWhitespace@CStringParser@@QAE?AVCCharString@@XZ=@read_word@12")
++#pragma comment(linker, "/alternatename:?ReadNextItemAsQuotedString@CStringParser@@QAE_NAAVCCharString@@@Z=@read_quoted@12")
++#pragma comment(linker, "/alternatename:?GetRegionNumberFromName@CWorldMap@@QBEJABVCCharString@@@Z=@find_region@12")
++#pragma comment(linker, "/alternatename:?ReadAsStringUntilPastString@CStringParser@@QAE?AVCCharString@@ABV2@@Z=@read_past@16")
++#pragma comment(linker, "/alternatename:?SkipPastString@CStringParser@@QAE_NABVCCharString@@@Z=@skip_past@12")
++#pragma comment(linker, "/alternatename:??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z=@parser_ctor@24")
++#pragma comment(linker, "/alternatename:??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z=@context_ctor@32")
++#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@base_dtor@4")
++#pragma comment(linker, "/alternatename:@row@12=?LoadGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z")
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
++static int g_case;
++static void* g_freed[64]; static int g_frees;
++extern "C" void __cdecl free(void* p) { if (g_frees < 64) g_freed[g_frees] = p; ++g_frees; }   // the program's only free: it records and keeps the block
++static int Freed(const void* p) { int n = 0; for (int i = 0; i < g_frees && i < 64; ++i) if (g_freed[i] == p) ++n; return n; }
+ 
+-class CRegion { public:
+-    char Name[32];
+-    int  State;
+-};
+-class CWorldMap { public:
+-    CRegion Regions[8];
+-    int     RegionCount;
+-    int GetRegionNumberFromName(const char* name) const
+-    {
+-        for (int i = 0; i < RegionCount; ++i)
+-            if (std::strcmp(Regions[i].Name, name) == 0)
+-                return i;
+-        return -1;
+-    }
+-};
++// strings: the object holds a number; the texts are kept here, and every one made must be destroyed once
++class CCharString { public: int n; };
++static char g_text[256][64]; static bool g_alive[256]; static int g_strings, g_live, g_bad; static char g_log[1024];
++static void Log(const char* what, const char* text, int v) { char b[128]; sprintf(b, "%s%s%d;", what, text, v); if (strlen(g_log) + strlen(b) < sizeof g_log) strcat(g_log, b); else ++g_bad; }
++static void New(CCharString* s, const char* t, int len) { if (g_strings >= 255 || len > 60) { ++g_bad; len = 0; } s->n = ++g_strings; memcpy(g_text[s->n], t, len); g_text[s->n][len] = 0; g_alive[s->n] = true; ++g_live; }
++static const char* Text(const CCharString* s) { if (s->n <= 0 || s->n > 255 || !g_alive[s->n]) { ++g_bad; return ""; } return g_text[s->n]; }
++struct Parser { void* vptr; char* string; int base; CCharString file; CCharString temp; void** comments; void* callback; int cursor[3]; };   // 0x28 bytes, the position at +0x20
++struct Region { unsigned char a[0x18]; CCharString name; unsigned char b[0x58 - 0x1c]; };
++struct Stream { void* vptr; long position, length; const unsigned char* chunk; long chunkPosition, chunkLength; void* source; };
++class CPersistContext { public: void* p0; void* p1; Parser* parser; void* p3; void* p4; unsigned char f[4]; long mode; long binary; void* p8; Stream* in; void* out; template<class T> void Transfer(T& value); };
++static unsigned char g_map[0x60]; static Region g_regions[8]; static CPersistContext g_context; static Region* g_default; static Parser* g_parser; static CPersistContext* g_inner; static char g_body[64]; static void* g_nodes[4]; static int g_comments, g_names; static const unsigned char* g_out = (const unsigned char*)0x7770;
++extern "C" void __fastcall overflow(void*, void*, void*, long) { ++g_bad; }
++extern "C" void __fastcall crc(void* t, void*, const char* key) { if (t != &g_context || *key) ++g_bad; Log("crc", "", 0); }
++extern "C" void __fastcall write(void* t, void*, long v) { if (t != g_out) ++g_bad; Log("write", "", v); }
++extern "C" void* __fastcall region_ctor(void* t) { if (g_default) ++g_bad; g_default = (Region*)t; return t; }
++extern "C" void __fastcall region_dtor(void* t) { if (t != g_default) ++g_bad; g_default = 0; Log("~default", "", 0); }
++extern "C" void __fastcall resize(Region** t, void*, unsigned n, const Region* x) { if ((unsigned char*)t != g_map + 0x2c || x != g_default || !x) ++g_bad; Log("resize", "", n); t[0] = g_regions; t[1] = g_regions + n; t[2] = g_regions + 8; }
++template<> void CPersistContext::Transfer<CCharString>(CCharString& s) { if (this != &g_context) ++g_bad; if (*Text(&s)) ++g_bad; sprintf(g_text[s.n], "name%d", ++g_names); Log("name", "", g_names); }
++extern "C" void* __fastcall str_ctor(CCharString* t) { New(t, "", 0); return t; }
++extern "C" void* __fastcall str_text(CCharString* t, void*, const char* s, long len) { if (len != -1) ++g_bad; New(t, s, (int)strlen(s)); return t; }
++extern "C" void __fastcall str_dtor(CCharString* t) { Text(t); if (t->n > 0 && t->n < 256) { g_alive[t->n] = false; --g_live; } t->n = -1; }
++extern "C" void* __fastcall str_assign(CCharString* t, void*, const CCharString* s) { int i = (int)((Region*)((char*)t - 0x18) - g_regions); if (i < 0 || i > 7 || t != &g_regions[i].name) ++g_bad; Log("assign ", Text(s), i); return t; }
++extern "C" void __fastcall transfer(Region* t, void*, CPersistContext* c) { int i = (int)(t - g_regions); if (i < 0 || i > 7 || t != &g_regions[i]) ++g_bad; if (c == &g_context) Log("load", "", i); else { if (c != g_inner || c->parser != g_parser) ++g_bad; Log("load ", g_body, i); } }
++static char* At(Parser* p) { return p->string + p->cursor[1]; }
++extern "C" long __fastcall skip_space(Parser* p) { while (*At(p) == ' ') ++p->cursor[1]; return 0; }
++extern "C" void* __fastcall read_word(Parser* p, void*, CCharString* r) { char* a = At(p); while (*At(p) && *At(p) != ' ') ++p->cursor[1]; New(r, a, (int)(At(p) - a)); Log("word ", Text(r), 0); return r; }
++extern "C" bool __fastcall read_quoted(Parser* p, void*, CCharString* s) { Text(s); if (*At(p) != '"') { ++g_bad; return false; } ++p->cursor[1]; char* a = At(p); while (*At(p) && *At(p) != '"') ++p->cursor[1]; int n = (int)(At(p) - a); memcpy(g_text[s->n], a, n); g_text[s->n][n] = 0; if (*At(p)) ++p->cursor[1]; return true; }
++extern "C" long __fastcall find_region(void* t, void*, const CCharString* s) { if (t != g_map) ++g_bad; const char* x = Text(s); return *x == 'r' ? x[1] - '0' : *x == 'z' ? 0 : -1; }       // "r3" is region 3, "z" region 0, others unknown
++extern "C" void* __fastcall read_past(Parser* p, void*, CCharString* r, const CCharString* end) { char* a = At(p); char* e = strstr(a, Text(end)); if (!e) { ++g_bad; e = a; } New(r, a, (int)(e - a)); p->cursor[1] += (int)(e - a + strlen(Text(end))); Log("past ", Text(end), 0); return r; }
++extern "C" bool __fastcall skip_past(Parser* p, void*, const CCharString* end) { char* a = At(p); char* e = strstr(a, Text(end)); if (!e) { ++g_bad; e = a; } p->cursor[1] += (int)(e - a + strlen(Text(end))); Log("skip ", Text(end), 0); return true; }
++extern "C" void* __fastcall parser_ctor(Parser* t, void*, const CCharString* text, void* callback, const CCharString* file, long offset) { if (g_parser || callback || *Text(file) || offset) ++g_bad; g_parser = t; strcpy(g_body, Text(text)); New(&t->file, "f", 1); New(&t->temp, "t", 1);
++    void** ring = 0; for (int i = 0; i <= g_comments; ++i) { void** q = (void**)malloc(16); g_nodes[i] = q; if (!ring) { ring = q; q[0] = q[1] = q; } else { q[0] = ring; q[1] = ring[1]; ((void**)ring[1])[0] = q; ring[1] = q; } } t->comments = ring; g_frees = 0; return t; }
++extern "C" void* __fastcall context_ctor(CPersistContext* t, void*, Parser* p, void* callback, unsigned defaults, void* definitions, void* symbols, void* clean) { if (p != g_parser || callback || (defaults & 0xff) != 1 || definitions || symbols || clean) ++g_bad; g_inner = t; t->parser = p; return t; }
++extern "C" void __fastcall base_dtor(Parser* t) { if (t != g_parser || t->file.n != -1 || t->temp.n != -1 || g_frees != g_comments + 1) ++g_bad; for (int i = 0; i <= g_comments; ++i) if (Freed(g_nodes[i]) != 1) ++g_bad; g_parser = 0; Log("~parser", "", 0); }
++extern "C" void __fastcall row(void* t, void*, CPersistContext* c);
++static void Reset() { memset(g_map, 0, sizeof g_map); *(Region**)(g_map + 0x2c) = g_regions; memset(g_alive, 0, sizeof g_alive); g_strings = g_live = g_bad = g_names = 0; g_default = 0; g_parser = 0; g_inner = 0; g_log[0] = 0; memset(&g_context, 0, sizeof g_context); g_context.out = (void*)g_out; }
+ 
+-// binary stream: count, then (name, state) per region from index 1
+-struct CBinaryIn {
+-    unsigned int count;
+-    const char* names[8];
+-    int states[8];
+-    int pos;
+-};
+-static void LoadBinary(CWorldMap& map, CBinaryIn& in)
++int main()
+ {
+-    unsigned int count = 0;
+-    count = in.count;
+-    map.RegionCount = (int)count;
+-    for (unsigned int r = 0; r < count; ++r) { map.Regions[r].Name[0] = 0; map.Regions[r].State = 0; }
+-    for (unsigned int i = 1; i < count; ++i) {
+-        std::strcpy(map.Regions[i].Name, in.names[in.pos]);
+-        map.Regions[i].State = in.states[in.pos];
+-        ++in.pos;
++    char want[1024], b[64];
++    for (int count = 0; count <= 6; ++count) {                                  // load from a binary stream
++        ++g_case; Reset(); unsigned char data[4]; memcpy(data, &count, 4); Stream s = { 0, 40, 900, data, 0, 4, 0 }; g_context.mode = 2; g_context.in = &s;
++        row(g_map, 0, &g_context);
++        sprintf(want, "crc0;resize%d;~default0;", count); for (int i = 1; i < count; ++i) { sprintf(b, "name%d;assign name%d%d;load%d;", i, i, i, i); strcat(want, b); }
++        CHECK(g_bad == 0 && g_live == 0 && g_default == 0 && strcmp(want, g_log) == 0 && s.position == 44 && s.chunk == data + 4 && s.chunkLength == 0);
+     }
+-}
+-static void LoadText(CWorldMap& map, const char* text)
+-{
+-    const char* p = text;
+-    while (*p == ' ') ++p;
+-    while (*p) {
+-        char keyword[32], name[32];
+-        int n = 0;
+-        std::sscanf(p, "%31s \"%31[^\"]\"%n", keyword, name, &n);
+-        p += n;
+-        int index = map.GetRegionNumberFromName(name);
+-        const char* end = std::strstr(p, "END_REGION");
+-        if (index > 0) {
+-            int state = 0;
+-            std::sscanf(p, "%d", &state);
+-            map.Regions[index].State = state;
++    ++g_case; Reset(); g_context.mode = 3; row(g_map, 0, &g_context);           // the saving mode writes the count, 0
++    CHECK(g_bad == 0 && g_live == 0 && strcmp("crc0;write0;resize0;~default0;", g_log) == 0);
++    static const struct { const char* name; int index; } names[4] = { { "r3", 3 }, { "z", 0 }, { "none", -1 }, { "r1", 1 } };
++    const int modes[3] = { 0, 1, 4 };
++    for (int m = 0; m < 3; ++m) for (int c = 0; c < 85; ++c) {                  // from a text: up to three blocks, each of four names
++        ++g_case; Reset(); g_comments = c % 3; int n = c < 1 ? 0 : c < 5 ? 1 : c < 21 ? 2 : 3, k = c - (n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 5 : 21); char text[256] = "  "; want[0] = 0;
++        for (int i = 0; i < n; ++i, k /= 4) {
++            const char* name = names[k % 4].name; int index = names[k % 4].index; sprintf(b, "REGION \"%s\" s%d END_REGION  ", name, i); strcat(text, b); strcat(want, "word REGION0;");
++            if (index > 0) sprintf(b, "past END_REGION0;load  s%d %d;~parser0;", i, index); else sprintf(b, "skip END_REGION0;"); strcat(want, b);
+         }
+-        p = end ? end + 10 : p + std::strlen(p);
+-        while (*p == ' ') ++p;
++        Parser p; memset(&p, 0, sizeof p); p.string = text; g_context.mode = modes[m]; g_context.parser = &p;
++        row(g_map, 0, &g_context);
++        CHECK(g_bad == 0 && g_live == 0 && g_parser == 0 && strcmp(want, g_log) == 0 && p.cursor[1] == (int)strlen(text));
+     }
+-}
+-
+-int main()
+-{
+-    int ok = 1;
+-    CWorldMap map;
+-    CBinaryIn in = { 3, { "Bowerstone", "Oakvale" }, { 7, 9 }, 0 };
+-    LoadBinary(map, in);
+-    if (map.RegionCount != 3 || std::strcmp(map.Regions[1].Name, "Bowerstone") != 0 || map.Regions[2].State != 9) ok = 0;
+-    if (map.Regions[0].State != 0 || in.pos != 2) ok = 0;
+-    LoadText(map, "REGION \"Oakvale\" 42 END_REGION REGION \"Nowhere\" 5 END_REGION REGION \"Bowerstone\" 11 END_REGION");
+-    if (map.Regions[2].State != 42 || map.Regions[1].State != 11) ok = 0;
+-    std::strcpy(map.Regions[0].Name, "Base");
+-    LoadText(map, "REGION \"Base\" 99 END_REGION");          // index 0 is never loaded from text
+-    if (map.Regions[0].State != 0) ok = 0;
+-    if (!ok) { std::printf("005079c0_TEST FAIL\n"); return 1; }
+-    std::printf("005079c0_TEST PASS\n");
++    puts("005079c0_TEST PASS");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/67/CCreatureDef_Transfer_00675e20_test.cpp b/rebuild/tests/00/67/CCreatureDef_Transfer_00675e20_test.cpp
+index d6735864863799c7fff76d411caa2834ea848663..5afe28bc7a3eb281f60eb89ffe913bf6ab44d3d0 100644
+--- a/rebuild/tests/00/67/CCreatureDef_Transfer_00675e20_test.cpp
++++ b/rebuild/tests/00/67/CCreatureDef_Transfer_00675e20_test.cpp
+@@ -1,236 +1,92 @@
++// Behaviour test for 0x00675E20 CCreatureDef::Transfer: links the row's object; the row and its callees are bound by their linker names.
++#pragma comment(linker, "/alternatename:?CheckCRC@CPersistContext@@IAEXPBD@Z=@check@12")
++#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=@refill@16")
++#pragma comment(linker, "/alternatename:?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z=@name_in@12")
++#pragma comment(linker, "/alternatename:?TransferBinaryIn@CExpressionSet@@QAEXAAVCMemoryDataInputStream@@@Z=@expressions_in@12")
++#pragma comment(linker, "/alternatename:?TransferBinaryIn@CWoundMorphs@@QAEXAAVCMemoryDataInputStream@@@Z=@wounds_in@12")
++#pragma comment(linker, "/alternatename:?TransferBinaryOut@CExpressionSet@@QBEXAAVCDataOutputStream@@@Z=@expressions_out@12")
++#pragma comment(linker, "/alternatename:?TransferBinaryOut@CWoundMorphs@@QBEXAAVCDataOutputStream@@@Z=@wounds_out@12")
++#pragma comment(linker, "/alternatename:?WriteEBOOL@CDataOutputStream@@QAEX_N@Z=@bool_out@12")
++#pragma comment(linker, "/alternatename:?WriteSLONG@CDataOutputStream@@QAEXJ@Z=@long_out@12")
++#pragma comment(linker, "/alternatename:@row@12=?Transfer@CCreatureDef@@UAEXAAVCPersistContext@@@Z")
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+-#if !defined(_MSC_VER)
+-#include <strings.h>
+-#define _stricmp strcasecmp
+-#define __declspec(x)
+-#define __cdecl
+-#define __fastcall
+-#define __int64 long long
+-#endif
+-#define FABLE_RETAIL_DEF_CLASS_BASE_CTOR_DECL
+-// Fixture-only access for initializing the four proven protected owning pointers.
+-#define protected public
+-// CCreatureDef::Transfer(CPersistContext&) -- persist the creature definition and its pointed-to definitions.
+-// Row grade: RELOCATION_MATCH (agentP6F, with FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOR_NODEFAULT).
+-// Leaf: ?Transfer@CCreatureDef@@UAEXAAVCPersistContext@@@Z
+-// Retail: 0x00675e20, 1912 bytes, virtual thiscall, ret 4.
+-#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOR_NODEFAULT
+-#define FABLE_RETAIL_CPERSIST_ORIGINAL_CLASS_TYPES_PASS22
+-#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CDEFSTRINGTABLE
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CDEFSTRING_TRANSFER
+-#define FABLE_RETAIL_CPERSISTCONTEXT
+-#define FABLE_RETAIL_CVECTORMAP_CTOR
+-#define FABLE_RETAIL_CDATAINPUTSTREAM
+-#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+-#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY
+-#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERMAP_BINARY_BODY
+-#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
+-#include "engine/CDataOutputStream.h"
+-#include "engine/CCreatureDef.h"
+-#include "engine/CCreatureStatsDef.h"
+-#include "engine/CRandomAppearanceMorph.h"
+-#include "engine/CWoundMorphs.h"
+-#include "engine/CExpressionSet.h"
+-#include "engine/CPersistContext.h"
+-#include "engine/CMemoryDataInputStream.h"
++#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
++static int g_case;
++// Every member goes once, in this order, through the one context: the empty key check first, then in mode 2 the member's reader on the input stream, in mode 3 its writer on the
++// output stream, in any other mode nothing; the vectors are written in every mode but 2; the morph and the float range hand the whole step to their own Transfer, the stats to their virtual one.
++struct Call { char kind; const void* stream; const void* what; long value; };
++static Call g_calls[128]; static int g_n;
++static void Note(char kind, const void* stream, const void* what, long value) { if (g_n < 128) { Call& c = g_calls[g_n]; c.kind = kind; c.stream = stream; c.what = what; c.value = value; } ++g_n; }
++extern "C" void __fastcall check(const void* t, void*, const char* name) { Note(*name ? '?' : 'c', t, 0, 0); }
++// the readers of long, unsigned long and bool are in the row's object; they read the stream itself
++struct Stream { long a, position, b; const unsigned char* at; long c, left; }; static unsigned char g_data[256]; static int g_read;
++extern "C" void __fastcall refill(const void* s, void*, unsigned char* buffer, long size) { Note('r', s, 0, size); memcpy(buffer, g_data + g_read, size); g_read += size; }   // CDataInputStream::ReadWithSrcChunkOverflow
++extern "C" void __fastcall name_in(void* t, void*, const void* s) { Note('d', s, t, 1); }
++extern "C" void __fastcall expressions_in(void* t, void*, const void* s) { Note('X', s, t, 1); }
++extern "C" void __fastcall wounds_in(void* t, void*, const void* s) { Note('W', s, t, 1); }
++extern "C" void __fastcall expressions_out(const void* t, void*, const void* s) { Note('X', s, t, 2); }
++extern "C" void __fastcall wounds_out(const void* t, void*, const void* s) { Note('W', s, t, 2); }
++extern "C" void __fastcall long_out(const void* s, void*, long v) { Note('o', s, 0, v); }
++extern "C" void __fastcall bool_out(const void* s, void*, int v) { Note('p', s, 0, v & 0xff); }
++static void __fastcall Stats(void* t, void*, const void* context) { Note('S', context, t, 0); }
++// the function templates among the callees, by their linker names
++class CMemoryDataInputStream; class CDataOutputStream; class CCharString; class CDefString; class CFloatRange; class CRandomAppearanceMorph; enum EHeroTrainableStatType { };
++namespace std { template <class T> class allocator; template <class T, class A> class vector; template <class T> struct less; template <class A, class B> struct pair; template <class K, class V, class C, class A> class map; }
++template <class T> void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& s, std::vector<T, std::allocator<T> >& v);
++template <class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& s, std::vector<T, std::allocator<T> >& v);
++template <class V, class K, class C> void __fastcall GFSerialiseMapBinaryIn(CMemoryDataInputStream& s, std::map<K, V, C, std::allocator<std::pair<const K, V> > >& m);
++template <class V, class K, class C> void __fastcall GFSerialiseMapBinaryOut(CDataOutputStream& s, const std::map<K, V, C, std::allocator<std::pair<const K, V> > >& m);
++template <> void __fastcall GFSerialiseVectorBinaryIn<long>(CMemoryDataInputStream& s, std::vector<long, std::allocator<long> >& v) { Note('V', &s, &v, 1); }
++template <> void __fastcall GFSerialiseVectorBinaryOut<long>(CDataOutputStream& s, std::vector<long, std::allocator<long> >& v) { Note('V', &s, &v, 2); }
++template <> void __fastcall GFSerialiseVectorBinaryIn<CDefString>(CMemoryDataInputStream& s, std::vector<CDefString, std::allocator<CDefString> >& v) { Note('D', &s, &v, 1); }
++template <> void __fastcall GFSerialiseVectorBinaryOut<CDefString>(CDataOutputStream& s, std::vector<CDefString, std::allocator<CDefString> >& v) { Note('D', &s, &v, 2); }
++template <> void __fastcall GFSerialiseMapBinaryIn<long, CCharString, std::less<CCharString> >(CMemoryDataInputStream& s, std::map<CCharString, long, std::less<CCharString>, std::allocator<std::pair<const CCharString, long> > >& m) { Note('M', &s, &m, 1); }
++template <> void __fastcall GFSerialiseMapBinaryOut<long, CCharString, std::less<CCharString> >(CDataOutputStream& s, const std::map<CCharString, long, std::less<CCharString>, std::allocator<std::pair<const CCharString, long> > >& m) { Note('M', &s, &m, 2); }
++template <> void __fastcall GFSerialiseMapBinaryIn<float, EHeroTrainableStatType, std::less<EHeroTrainableStatType> >(CMemoryDataInputStream& s, std::map<EHeroTrainableStatType, float, std::less<EHeroTrainableStatType>, std::allocator<std::pair<const EHeroTrainableStatType, float> > >& m) { Note('N', &s, &m, 1); }
++template <> void __fastcall GFSerialiseMapBinaryOut<float, EHeroTrainableStatType, std::less<EHeroTrainableStatType> >(CDataOutputStream& s, const std::map<EHeroTrainableStatType, float, std::less<EHeroTrainableStatType>, std::allocator<std::pair<const EHeroTrainableStatType, float> > >& m) { Note('N', &s, &m, 2); }
++class CPersistContext { public: template <class T> void Transfer(T& value); };
++template <> void CPersistContext::Transfer<CRandomAppearanceMorph>(CRandomAppearanceMorph& value) { Note('R', this, &value, 0); }
++template <> void CPersistContext::Transfer<CFloatRange>(CFloatRange& value) { Note('F', this, &value, 0); }
++struct Entry { char kind; int offset; bool pointer; };
++static const Entry g_entries[] = { { 'W', 0x28, true }, { 'R', 0x30, true }, { 'X', 0x38, true }, { 'S', 0x40, true }, { 'V', 0x48, false }, { 'V', 0x54, false }, { 'M', 0x60, false }, { 'D', 0x6C, false }, { 'l', 0x78, false }, { 'l', 0x7C, false }, { 'l', 0x80, false }, { 'l', 0x84, false }, { 'l', 0x88, false }, { 'l', 0x8C, false }, { 'l', 0x94, false }, { 'l', 0x90, false }, { 'l', 0x98, false }, { 'l', 0x9C, false }, { 'l', 0xA0, false }, { 'l', 0xA4, false }, { 'l', 0xA8, false }, { 'u', 0xAC, false }, { 'd', 0xB0, false }, { 'l', 0xB4, false }, { 'l', 0xB8, false }, { 'l', 0xBC, false }, { 'l', 0xC0, false }, { 'l', 0xC4, false }, { 'b', 0xCD, false }, { 'b', 0xC8, false }, { 'b', 0xC9, false }, { 'b', 0xCA, false }, { 'b', 0xCB, false }, { 'b', 0xCC, false }, { 'N', 0xD0, false }, { 'F', 0xDC, false }, { 'b', 0xE4, false } };
++extern "C" void __fastcall row(void* t, void*, void* context);
+ 
+-template<> void CPersistContext::Transfer<CWoundMorphs>(CWoundMorphs& value) {
+-    CheckCRC("");
+-    CPersistTraits<CWoundMorphs> traits;
+-    switch (Mode) {
+-    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream,value); break;
+-    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+-    }
+-}
+-template<> void CPersistContext::Transfer<CExpressionSet>(CExpressionSet& value) {
+-    CheckCRC("");
+-    CPersistTraits<CExpressionSet> traits;
+-    switch (Mode) {
+-    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream,value); break;
+-    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+-    }
+-}
+-template<> void CPersistContext::Transfer<long>(long& value) {
+-    CheckCRC("");
+-    CPersistTraits<long> traits;
+-    switch (Mode) {
+-    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream,value); break;
+-    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+-    }
+-}
+-template<> void CPersistContext::Transfer<unsigned long>(unsigned long& value) {
+-    CheckCRC("");
+-    CPersistTraits<unsigned long> traits;
+-    switch (Mode) {
+-    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream,value); break;
+-    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+-    }
+-}
+-template<> void CPersistContext::Transfer<bool>(bool& value) {
+-    CheckCRC("");
+-    CPersistTraits<bool> traits;
+-    switch (Mode) {
+-    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream,value); break;
+-    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+-    }
+-}
+-template<> void CPersistContext::Transfer<CDefString>(CDefString& value) {
+-    CheckCRC("");
+-    CPersistTraits<CDefString> traits;
+-    switch (Mode) {
+-    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream,value); break;
+-    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
+-    }
+-}
+-
+-void CCreatureDef::Transfer(CPersistContext& persist)
++int main()
+ {
+-    persist.Transfer(*PWoundMorphs);
+-    persist.Transfer(*PRandomAppearanceMorph);
+-    persist.Transfer(*PExpressions);
+-    persist.TransferSubComponent(*PStats);
+-    persist.TransferVector(InitialActions);
+-    persist.TransferVector(InitialAppearanceModifiers);
+-    persist.TransferMap(PhonemeAnim);
+-    persist.TransferVector(DialogueVoices);
+-    persist.Transfer(Inventory);
+-    persist.Transfer(ClothingInventory);
+-    persist.Transfer(WeaponsInventory);
+-    persist.Transfer(HeroAbilitiesScreenInventory);
+-    persist.Transfer(QuestCardScreenInventory);
+-    persist.Transfer(MapScreenInventory);
+-    persist.Transfer(MagicScreenInventory);
+-    persist.Transfer(StatsScreenInventory);
+-    persist.Transfer(ExperienceScreenInventory);
+-    persist.Transfer(TradeScreenInventory);
+-    persist.Transfer(AugmentScreenInventory);
+-    persist.Transfer(QuestsScreenInventory);
+-    persist.Transfer(InGameMenuScreen);
+-    persist.Transfer(CreatureGroup);
+-    persist.Transfer(BattleCrySound);
+-    persist.Transfer(OpinionSourceDef);
+-    persist.Transfer(RespawnWaitInDaysMin);
+-    persist.Transfer(RespawnWaitInDaysMax);
+-    persist.Transfer(RespawnWaitInFramesMin);
+-    persist.Transfer(RespawnWaitInFramesMax);
+-    persist.Transfer(UseActualHitPosForHitEffects);
+-    persist.Transfer(Short);
+-    persist.Transfer(FlashOnHit);
+-    persist.Transfer(PickPocketable);
+-    persist.Transfer(ChildThatCanRegionFollow);
+-    persist.Transfer(AllowedInProtectedTowns);
+-    persist.TransferMap(RadiusWeight.StatWeights);
+-    persist.Transfer(RadiusSpread);
+-    persist.Transfer(AGhostIsWhatIBe);
+-}
+-
+-#undef protected
+-
+-#include "fable_string.h"
+-static const void* seen[64];
+-static int events,crc,seed;
+-static long saved[64];
+-static void record(const void* value) { if(events>=64)abort(); seen[events++]=value; }
+-void CPersistContext::CheckCRC(const char* key) { if(!key||*key)abort();++crc; }
+-CCharString::~CCharString(){}
+-CBaseClass::CBaseClass() {} CBaseClass::~CBaseClass() {}
+-CBaseClassNonCopyable::CBaseClassNonCopyable() {} CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
+-CDataStream::~CDataStream() {}
+-CResource::CResource() {} CResource::~CResource() {}
+-void CIVCountedPointeeBase::Delete() const {}
+-bool CResource::UnloadResource(){return false;}
+-unsigned long CResource::GetUnloadableMemory()const{return 0;}
+-bool CResource::IsResourceLoaded()const{return true;}
+-void CResource::OnResourceLoaded(){}
+-bool CResource::CanAbortResourceLoad(long)const{return false;}
+-void CResource::OnResourceLoadAborted(){}
+-unsigned long CResource::GetDebugMemoryInUse()const{return 0;}
+-void CResource::ResetDebugMemoryInUse(){}
+-CDefClassBase::CDefClassBase(){}
+-CSubDefClassBase::CSubDefClassBase(){}
+-bool CDefClassBase::UnloadResource(){return false;}
+-CDefString CDefClassBase::GetInstantiationName()const{return CDefString();}
+-void CDefClassBase::SetInstantiationName(CDefString){}
+-void CDefClassBase::AddSubDef(const CCharString&,long,long){}
+-void CDefClassBase::RemoveSubDef(const CCharString&){}
+-CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&){return 0;}
+-const CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&)const{return 0;}
+-bool CDefClassBase::IsParentDef()const{return false;}
+-void CDefClassBase::PostTransfer(){}
+-void CDefClassBase::InternalSaveBinary(CDataOutputStream&){}
+-void CDefClassBase::InternalLoadBinary(CDataInputStream&){}
+-void CDefClassBase::Validate(const CValidateDefinitionInitBase&,const CCharString&)const{}
+-CVectorMap<unsigned long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> >* CDefClassBase::GetPSubDefInfoMap(){return 0;}
+-void CCreatureStatsDef::Transfer(CPersistContext&){record(this);}
+-class StatsFixture:public CCreatureStatsDef {public:void Copy(const CDefClassBase*){}unsigned long GetSizeofClass(){return sizeof(*this);}};
+-class CreatureFixture:public CCreatureDef {public:void Copy(const CDefClassBase*){}unsigned long GetSizeofClass(){return sizeof(*this);}};
+-CDataInputStream::CDataInputStream(){}
+-void CDataInputStream::Close(){} void CDataInputStream::SetPosition(unsigned long){}
+-void CDataInputStream::ReadCompressed(void*,long){} void CDataInputStream::ReadZlibCompressed(void*,long){}
+-CCharString CDataInputStream::ReadNullTerminatedString(){abort();}
+-CWideString CDataInputStream::ReadNullTerminatedWString(){abort();}
+-void CDataInputStream::InternalReadNextSourceChunk(const unsigned char*&,long&){}
+-bool CDataInputStream::NeedsBufferedRead(long){return false;}
+-void CDataInputStream::InternalReadUnbuffered(unsigned char*,long){}
+-void CMemoryDataInputStream::ReadCompressed(void*,long){}
+-CCharString CMemoryDataInputStream::ReadNullTerminatedString(){abort();}
+-CWideString CMemoryDataInputStream::ReadNullTerminatedWString(){abort();}
+-class ContextFixture:public CPersistContext {public:ContextFixture(int mode,CMemoryDataInputStream& input,CDataOutputStream& output){Mode=(EMode)mode;PLoadStream=&input;PSaveStream=&output;}};
+-void CWoundMorphs::TransferBinaryIn(CMemoryDataInputStream&){record(this);}
+-void CWoundMorphs::TransferBinaryOut(CDataOutputStream&)const{record(this);}
+-void CExpressionSet::TransferBinaryIn(CMemoryDataInputStream&){record(this);}
+-void CExpressionSet::TransferBinaryOut(CDataOutputStream&)const{record(this);}
+-void CDataOutputStream::WriteSLONG(long v){saved[events]=v;record(0);}
+-void CDataOutputStream::WriteEBOOL(bool v){saved[events]=v?1:0;record(0);}
+-static void loadValue(long& v){v=123+seed;}
+-static void loadValue(unsigned long& v){v=456+seed;}
+-static void loadValue(bool& v){v=(seed&1)!=0;}
+-void CPersistTraits<bool>::TransferBinaryIn(CMemoryDataInputStream&,bool& v){record(&v);loadValue(v);}
+-template<class T> void CPersistTraits<T>::TransferBinaryIn(CMemoryDataInputStream&,T& v){record(&v);loadValue(v);}
+-void CDefString::TransferBinaryIn(CDataInputStream&){record(this);}
+-template<class T> void CPersistContext::Transfer(T& v){CheckCRC("");record(&v);}
+-template<class T>void FABLE_FASTCALL GFSerialiseVectorBinaryIn(CMemoryDataInputStream&,std::vector<T>& v){record(&v);}
+-template<class T>void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream&,std::vector<T>& v){record(&v);}
+-template<class V,class K,class C>void FABLE_FASTCALL GFSerialiseMapBinaryIn(CMemoryDataInputStream&,std::map<K,V,C,std::allocator<std::pair<const K,V> > >& v){record(&v);}
+-template<class V,class K,class C>void FABLE_FASTCALL GFSerialiseMapBinaryOut(CDataOutputStream&,const std::map<K,V,C,std::allocator<std::pair<const K,V> > >& v){record(&v);}
+-int main(){
+-    CreatureFixture creature;CWoundMorphs wounds;CExpressionSet expressions;StatsFixture stats;CRandomAppearanceMorph morph;
+-    creature.PWoundMorphs.Data=&wounds;creature.PRandomAppearanceMorph.Data=&morph;creature.PExpressions.Data=&expressions;creature.PStats.Data=&stats;
+-    const void* expected[]={&wounds,&morph,&expressions,&stats,&creature.InitialActions,&creature.InitialAppearanceModifiers,&creature.PhonemeAnim,&creature.DialogueVoices,
+-    &creature.Inventory,&creature.ClothingInventory,&creature.WeaponsInventory,&creature.HeroAbilitiesScreenInventory,&creature.QuestCardScreenInventory,&creature.MapScreenInventory,
+-    &creature.MagicScreenInventory,&creature.StatsScreenInventory,&creature.ExperienceScreenInventory,&creature.TradeScreenInventory,&creature.AugmentScreenInventory,&creature.QuestsScreenInventory,&creature.InGameMenuScreen,
+-    &creature.CreatureGroup,&creature.BattleCrySound,&creature.OpinionSourceDef,&creature.RespawnWaitInDaysMin,&creature.RespawnWaitInDaysMax,&creature.RespawnWaitInFramesMin,&creature.RespawnWaitInFramesMax,
+-    &creature.UseActualHitPosForHitEffects,&creature.Short,&creature.FlashOnHit,&creature.PickPocketable,&creature.ChildThatCanRegionFollow,&creature.AllowedInProtectedTowns,&creature.RadiusWeight.StatWeights,&creature.RadiusSpread,&creature.AGhostIsWhatIBe};
+-    long* longs[]={&creature.Inventory,&creature.ClothingInventory,&creature.WeaponsInventory,&creature.HeroAbilitiesScreenInventory,&creature.QuestCardScreenInventory,&creature.MapScreenInventory,&creature.MagicScreenInventory,&creature.StatsScreenInventory,&creature.ExperienceScreenInventory,&creature.TradeScreenInventory,&creature.AugmentScreenInventory,&creature.QuestsScreenInventory,&creature.InGameMenuScreen,&creature.OpinionSourceDef,&creature.RespawnWaitInDaysMin,&creature.RespawnWaitInDaysMax,&creature.RespawnWaitInFramesMin,&creature.RespawnWaitInFramesMax};
+-    bool* flags[]={&creature.UseActualHitPosForHitEffects,&creature.Short,&creature.FlashOnHit,&creature.PickPocketable,&creature.ChildThatCanRegionFollow,&creature.AllowedInProtectedTowns,&creature.AGhostIsWhatIBe};
+-    CMemoryDataInputStream input;CDataOutputStream output;
+-    for(seed=0;seed<64;++seed)for(int mode=0;mode<5;++mode){
+-        long want[37];memset(want,0,sizeof(want));
+-        for(int k=0;k<18;++k){*longs[k]=seed*101+k-3000;want[k<13?k+8:k+10]=*longs[k];}
+-        creature.CreatureGroup=0x7f000000UL+seed;want[21]=(long)creature.CreatureGroup;want[22]=-1;
+-        for(int k=0;k<7;++k){*flags[k]=(seed&(1<<(k%6)))!=0;want[k<6?k+28:36]=*flags[k]?1:0;}
+-        ContextFixture context(mode,input,output);events=crc=0;memset(saved,0,sizeof(saved));
+-        creature.CCreatureDef::Transfer(context);if(crc!=37)return 1;
+-        if(mode==2){
+-            if(events!=37)return 2;for(int i=0;i<37;++i)if(seen[i]!=expected[i])return 3;
+-            for(int k=0;k<18;++k)if(*longs[k]!=123+seed)return 4;
+-            if(creature.CreatureGroup!=(unsigned long)(456+seed))return 9;
+-            for(int k=0;k<7;++k)if(*flags[k]!=((seed&1)!=0))return 10;
+-        }else if(mode==3){
+-            if(events!=37)return 5;for(int i=0;i<37;++i)if(seen[i]&&seen[i]!=expected[i])return 6;
+-            for(int i=8;i<34;++i)if(saved[i]!=want[i])return 11;
+-            if(saved[36]!=want[36])return 12;
+-        }else{
+-            const void* other[]={&morph,&stats,&creature.InitialActions,&creature.InitialAppearanceModifiers,&creature.DialogueVoices,&creature.RadiusSpread};
+-            if(events!=6)return 7;for(int i=0;i<6;++i)if(seen[i]!=other[i])return 8;
++    void* table[32]; memset(table, 0, sizeof table); table[18] = (void*)Stats;
++    for (int d = 0; d < 256; ++d) g_data[d] = (unsigned char)(d * 7 % 5 ? d * 7 + 1 : 0);       // some zero bytes, so that both bools come
++    for (int mode = -1; mode <= 7; ++mode) for (int chunk = 0; chunk < (mode == 2 ? 2 : 1); ++chunk) {      // chunk 0: nothing left in the source chunk; 1: all in it
++        ++g_case;
++        unsigned char def[0x100], context[0x40], was[0x100], context_was[0x40], out; Stream in; memset(&in, 0x77, sizeof in); in.position = 1000; in.at = g_data; in.left = chunk ? 200 : 0; g_read = 0; void* stats[2] = { table, 0 }; static char blocks[3];
++        for (int i = 0; i < 0x100; ++i) def[i] = (unsigned char)(i * 5 + 3); memset(context, 0x66, sizeof context);
++        *(void**)(def + 0x28) = &blocks[0]; *(void**)(def + 0x30) = &blocks[1]; *(void**)(def + 0x38) = &blocks[2]; *(void**)(def + 0x40) = stats;
++        *(int*)(context + 0x18) = mode; *(void**)(context + 0x24) = &in; *(void**)(context + 0x28) = &out; memcpy(was, def, sizeof was); memcpy(context_was, context, sizeof context_was); g_n = 0;
++        row(def, 0, context);
++        if (mode == 2) {      // the image that the readers must leave: the values one after the other, in the order of the members
++            int at = 0; for (int e = 0; e < (int)(sizeof g_entries / sizeof g_entries[0]); ++e) { int o = g_entries[e].offset; if (strchr("lu", g_entries[e].kind)) { memcpy(was + o, g_data + at, 4); at += 4; } else if (g_entries[e].kind == 'b') was[o] = g_data[at++] != 0; }
++            CHECK(in.position == 1000 + (chunk ? at : 0) && in.at == g_data + (chunk ? at : 0) && in.left == (chunk ? 200 - at : 0) && g_read == (chunk ? 0 : at));
+         }
+-        if(mode!=2){for(int k=0;k<18;++k)if(*longs[k]!=want[k<13?k+8:k+10])return 13;for(int k=0;k<7;++k)if((*flags[k]?1:0)!=want[k<6?k+28:36])return 14;}
++        CHECK(memcmp(was, def, sizeof was) == 0 && memcmp(context_was, context, sizeof context_was) == 0);
++        int n = 0;
++        for (int e = 0; e < (int)(sizeof g_entries / sizeof g_entries[0]); ++e) {
++            const Entry& x = g_entries[e]; const void* what = x.pointer ? *(void**)(def + x.offset) : (void*)(def + x.offset); const Call* c = &g_calls[n];
++            if (x.kind == 'R' || x.kind == 'F') { CHECK(c->kind == x.kind && c->stream == context && c->what == what); ++n; continue; }
++            CHECK(c->kind == 'c' && c->stream == context); ++n; ++c;
++            if (x.kind == 'S') { CHECK(c->kind == 'S' && c->stream == context && c->what == what); ++n; continue; }
++            bool vector = x.kind == 'V' || x.kind == 'D';
++            if (mode == 2 && strchr("lub", x.kind)) { if (!chunk) { CHECK(c->kind == 'r' && c->stream == &in && c->value == (x.kind == 'b' ? 1 : 4)); ++n; } }
++            else if (mode == 2) { CHECK(c->kind == x.kind && c->stream == &in && c->what == what && c->value == 1); ++n; }
++            else if (mode == 3 || vector) {
++                CHECK(c->stream == &out); ++n;
++                if (strchr("lud", x.kind)) { CHECK(c->kind == 'o' && c->value == *(long*)what); }
++                else if (x.kind == 'b') { CHECK(c->kind == 'p' && c->value == *(unsigned char*)what); }
++                else CHECK(c->kind == x.kind && c->what == what && c->value == 2);
++            }
++        }
++        CHECK(n == g_n);
+     }
+-    creature.PWoundMorphs.Data=0;creature.PRandomAppearanceMorph.Data=0;creature.PExpressions.Data=0;creature.PStats.Data=0;
+-    puts("00675e20_TEST PASS");return 0;
+-}
+\ No newline at end of file
++    puts("00675e20_TEST PASS");
++    return 0;
++}
+diff --git a/rebuild/include/engine/CPersistTraits.h b/rebuild/include/engine/CPersistTraits.h
+index 01fc81df74abff0122a6420f1d1d6de58a065a92..210facda588e03edd779c6bdd36769725acf9a51 100644
+--- a/rebuild/include/engine/CPersistTraits.h
++++ b/rebuild/include/engine/CPersistTraits.h
+@@ -433,6 +433,10 @@ template<> inline void CPersistTraits<long>::TransferIn(CPersistContext& context
+ template<> class CPersistTraits<bool> {
+ public:
+     bool DefaultVal;
++#ifdef FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS_CTOR
++    // Opt-in (kit C_ONE_06D, row 0x00675E20 CCreatureDef::Transfer): the constructor of the primary template (FABLE_RETAIL_CPERSISTTRAITS); 0x0043314A Transfer<bool> sets the value to zero with it.
++    CPersistTraits() : DefaultVal() {}
++#endif
+ #ifdef FABLE_RETAIL_CPERSISTTRAITS_BOOL_BINARYIN_NOINLINE
+     // NF78 opt-in (round 7, row 0x007ADBF0 GFSerialiseMapBinaryIn<bool, CCharString>): the reader's body (the landed 0x00403EB0 text:
+     // the inline 1-byte CMemoryDataInputStream::ReadEBOOL into the value) visible to the TU but kept out of line, as retail calls the
+diff --git a/rebuild/include/engine/CRegion.h b/rebuild/include/engine/CRegion.h
+index 8df204ba728b331f968fe3b717d1c6ccf321a156..0cf68853d575dfd04570cadb76cc1d6e650653ac 100644
+--- a/rebuild/include/engine/CRegion.h
++++ b/rebuild/include/engine/CRegion.h
+@@ -74,6 +74,13 @@ public:
+ public:
+     void SaveBinary(class CDataOutputStream& stream);        // 0x006BBFD0
+ #endif
++#ifdef FABLE_RETAIL_CREGION_TRANSFERGAMESTATE
++    // Opt-in (row 0x005079C0 CWorldMap::LoadGameState, which assigns Name in place): Ego_r.pdb / FableWin.pdb
++    // ?TransferGameState@CRegion@@QAEXAAVCPersistContext@@@Z, out of line in retail (0x006BC290). Declaration only.
++    friend class CWorldMap;
++public:
++    void TransferGameState(class CPersistContext& context);  // 0x006BC290
++#endif
+ public: const CCharString& GetName() const { return Name; }
+     // Codex pass 13 (rows 0x004FD040 / 0x00501450): Ego_r / FableWin accessors; GetDisplayName, GetWorldMapOffset and
+     // GetNameGraphicOffset out of line, the rest inline in retail.

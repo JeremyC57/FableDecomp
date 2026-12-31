@@ -1,0 +1,37 @@
+row | what was taken out | own function: bytes with, bytes without, equal or CHANGED (bytes or call targets) | helper copies that change (name, bytes with, bytes without)
+006d41f0 | Equal plain inline | own 295 without 295 equal | copies that change 0 []
+006d41f0 | CompareEqual plain inline | own 295 without 295 equal | copies that change 0 []
+00d1e310 | ~CScriptThing plain inline | own 196 without 196 equal | copies that change 0 []
+00d9c2b0 | CSCRIPTTHING_INLINE_DTOR | own 269 without 211 CHANGED | copies that change 3 [('??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ', 53, 0), ('??1CScriptThing@@UAE@XZ', 66, 0), ('??_GCScriptThing@@UAEPAXI@Z', 87, 0)]
+00f00ae0 | CSCRIPTTHING_INLINE_DTOR | own 194 without 132 CHANGED | copies that change 3 [('??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ', 53, 0), ('??1CScriptThing@@UAE@XZ', 66, 0), ('??_GCScriptThing@@UAEPAXI@Z', 87, 0)]
+00d408b0 | CSCRIPTTHING_IMPLICIT_COPY | own 292 without 292 equal | copies that change 0 []
+009f9a50 | header block without size | own 51 without 51 equal | copies that change 6 [('??$_Destroy@U?$pair@$$CBJVCCharString@@@std@', 0, 12), ('??1?$pair@$$CBJVCCharString@@@std@@QAE@XZ', 0, 8), ('??_G?$pair@$$CBJVCCharString@@@std@@QAEPAXI@', 0, 33), ('?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCCharStr', 0, 59), ('?clear@?$_Rb_tree@JU?$pair@$$CBJVCCharString', 41, 51)]
+00675c00 | STLP_TREE_DTOR_DECL_ONLY | own 543 without 543 equal | copies that change 0 []
+00a2d090 | STLP_TREE_MERASE_DECL_ONLY | own 68 without 0 CHANGED | copies that change 4 [('??$_Destroy@VCCharString@@@std@@YAXPAVCCharS', 0, 9), ('??_GCCharString@@QAEPAXI@Z', 0, 30), ('?DestroyBlock@?A0x92403440@@YAXPAVCAnimation', 0, 68), ('?_M_erase@?$_Rb_tree@VCCharString@@V1@U?$_Id', 0, 59)]
+00488b20 | STLP_VECTOR_OVERFLOW_OUTOFLINE | own 494 without 494 equal | copies that change 0 []
+00488b20 | STLP_FOR_EACH_BODY | own 494 without 494 equal | copies that change 18 [('??$_Construct@PAVCThingHolySite@@PAV1@@std@@', 17, 0), ('??$fill_n@PAPAVCThingHolySite@@IPAV1@@std@@Y', 29, 0), ('??$for_each@U?$_List_iterator@PAVCClass@@U?$', 122, 0), ('??$max@I@std@@YAABIABI0@Z', 17, 0), ('??2@YAPAXIPAX@Z', 5, 0)]
+00488b20 | STLP_FIND_IF_RANDOM_ACCESS_BODY | own 494 without 494 CHANGED | copies that change 4 [('??$__find_if@PAPAVCThingHolySite@@V?$binder2', 490, 0), ('??$find_if@PAPAVCThingHolySite@@V?$binder2nd', 62, 64), ('??R?$binder2nd@V?$const_mem_fun1_t@_NVCThing', 62, 0), ('??R?$const_mem_fun1_t@_NVCThing@@VCCharStrin', 41, 0)]
+004a0940 | STLP_VECTOR_OVERFLOW_OUTOFLINE | own 413 without 413 CHANGED | copies that change 6 [('??$for_each@U?$_List_iterator@PAVCClass@@U?$', 122, 0), ('??$for_each@U?$_List_iterator@PAVCClass@@U?$', 0, 122), ('??0CFillListIfPlayerStart@?A0xd1165215@@QAE@', 11, 0), ('??0CFillListIfPlayerStart@?A0xf52c5ec7@@QAE@', 0, 11), ('??RCFillListIfPlayerStart@?A0xd1165215@@QAEX', 64, 0)]
+004a0940 | STLP_FOR_EACH_BODY | own 413 without 413 CHANGED | copies that change 20 [('??$_Construct@PAVCThingHolySite@@PAV1@@std@@', 9, 0), ('??$fill_n@PAPAVCThingHolySite@@IPAV1@@std@@Y', 30, 0), ('??$for_each@U?$_List_iterator@PAVCClass@@U?$', 122, 0), ('??$max@I@std@@YIABIABI0@Z', 15, 0), ('??0CFillListIfPlayerStart@?A0xd1165215@@QAE@', 11, 0)]
+004a0940 | STLP_FIND_IF_RANDOM_ACCESS_BODY | own 413 without 413 CHANGED | copies that change 10 [('??$__find_if@PAPAVCThingHolySite@@V?$binder2', 490, 0), ('??$find_if@PAPAVCThingHolySite@@V?$binder2nd', 62, 64), ('??$for_each@U?$_List_iterator@PAVCClass@@U?$', 122, 0), ('??$for_each@U?$_List_iterator@PAVCClass@@U?$', 0, 122), ('??0CFillListIfPlayerStart@?A0xd1165215@@QAE@', 11, 0)]
+0048cc60 | STLP_FIND_IF_RANDOM_ACCESS_BODY | own 490 without 0 CHANGED | copies that change 3 [('??1?$binder2nd@V?$const_mem_fun1_t@_NVCThing', 8, 0), ('??R?$binder2nd@V?$const_mem_fun1_t@_NVCThing', 62, 0), ('??R?$const_mem_fun1_t@_NVCThing@@VCCharStrin', 41, 0)]
+007fd580 | STLP_VECTOR_OVERFLOW_OUTOFLINE | own 194 without 194 CHANGED | copies that change 8 [('??$?RVCThingCreatureBase@@@?$CFilter_Bind3@V', 0, 63), ('??$?RVCThingCreatureBase@@@?$CFilter_Bind3@V', 63, 0), ('??$GetAllThingsInRoughArea@VCThingCreatureBa', 0, 822), ('??$GetAllThingsInRoughArea@VCThingCreatureBa', 688, 0), ('??0?$CFilter_Bind3@VCThingFilter_IsNotList@@', 0, 25)]
+007fd580 | THINGFILTER_ISNOTLIST_INLINE_POINTER_LIST_CTOR | own 194 without 192 CHANGED | copies that change 9 [('??$?RVCThingCreatureBase@@@?$CFilter_Bind3@V', 0, 63), ('??$?RVCThingCreatureBase@@@?$CFilter_Bind3@V', 63, 0), ('??$GetAllThingsInRoughArea@VCThingCreatureBa', 0, 688), ('??$GetAllThingsInRoughArea@VCThingCreatureBa', 688, 0), ('??0?$CFilter_Bind3@VCThingFilter_IsNotList@@', 0, 25)]
+00d408b0 | without CPREDICATEBASE_NOVTABLE | own 292 CHANGED | {'??1CIsThingConscious@NScri': 84, '??_GCIsThingConscious@NScr': 30}
+00d408b0 | without INLINE_DTOR | own 292 equal | {'??1CIsThingConscious@NScri': 14, '??_GCIsThingConscious@NScr': 39}
+00d408b0 | without inline_depth(1) | own 356 CHANGED | {'??1CIsThingConscious@NScri': 73, '??_GCIsThingConscious@NScr': 98}
+00d408b0 | inline_depth(0) for the destructor only | own 292 equal | {'??1CIsThingConscious@NScri': 14, '??_GCIsThingConscious@NScr': 39}
+00d408b0 | size state round both members | own 292 equal | {'??1CIsThingConscious@NScri': 14, '??_GCIsThingConscious@NScr': 37}
+00d408b0 | end: s on | own 292 equal | {'??1CIsThingConscious@NScri': 73, '??_GCIsThingConscious@NScr': 39}
+00d408b0 | end: y on | own 292 equal | {'??1CIsThingConscious@NScri': 73, '??_GCIsThingConscious@NScr': 39}
+
+second run, with the hash of unnamed namespaces left out of the comparison:
+006d41f0 | both plain | own 295 without 295 equal | copies that change 0 []
+00675c00 | STLP_TREE_DTOR_DECL_ONLY | own 543 without 543 equal | copies that change 0 []
+00488b20 | STLP_VECTOR_OVERFLOW_OUTOFLINE | own 494 without 494 equal | copies that change 0 []
+004a0940 | STLP_VECTOR_OVERFLOW_OUTOFLINE | own 413 without 413 equal | copies that change 0 []
+004a0940 | STLP_FOR_EACH_BODY | own 413 without 413 equal | copies that change 18 [('??$_Construct@PAVCThingHolySite@@PAV1@@std@@', 9, 0), ('??$fill_n@PAPAVCThingHolySite@@IPAV1@@std@@Y', 30, 0), ('??$for_each@U?$_List_iterator@PAVCClass@@U?$', 122, 0), ('??$max@I@std@@YIABIABI0@Z', 15, 0), ('??2@YAPAXIPAX@Z', 5, 0)]
+004a0940 | STLP_FIND_IF_RANDOM_ACCESS_BODY | own 413 without 413 CHANGED | copies that change 4 [('??$__find_if@PAPAVCThingHolySite@@V?$binder2', 490, 0), ('??$find_if@PAPAVCThingHolySite@@V?$binder2nd', 62, 64), ('??R?$binder2nd@V?$const_mem_fun1_t@_NVCThing', 62, 0), ('??R?$const_mem_fun1_t@_NVCThing@@VCCharStrin', 41, 0)]
+007fd580 | STLP_VECTOR_OVERFLOW_OUTOFLINE | own 194 without 194 equal | copies that change 1 [('??$GetAllThingsInRoughArea@VCThingCreatureBa', 688, 822)]
+007fd580 | THINGFILTER_ISNOTLIST_INLINE_POINTER_LIST_CTOR | own 194 without 192 CHANGED | copies that change 1 [('??0CThingFilter_IsNotList@@QAE@ABV?$vector@V', 18, 0)]
+007fd580 | CTHINGSEARCHTOOLS_ROUGHAREA_EGOD | own 194 without 194 equal | copies that change 7 [('??$GetAllThingsInRoughArea@VCThingCreatureBa', 688, 687), ('??0C2DBoxI@@QAE@ABV0@@Z', 31, 0), ('?GetHeight@C2DBoxI@@QBEJXZ', 7, 0), ('?GetMapwhoArea@CThingSearchTools@@IBE?AVC2DB', 66, 0), ('?GetWidth@C2DBoxI@@QBEJXZ', 6, 0)]

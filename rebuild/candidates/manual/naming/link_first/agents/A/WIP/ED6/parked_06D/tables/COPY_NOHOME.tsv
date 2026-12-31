@@ -1,0 +1,10 @@
+address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_in_objects_at_HEAD	note
+00431020	?TransferBinaryOut@?$CPersistTraits@K@@QAEXAAVCDataOutputStream@@K@Z	16	not found	-	0	1	other bytes at HEAD: 1 object(s), e.g. 00675e20: not found 
+00431020	?AddressOfFunction@?A0x3528ded3@@YAP8CPersistContext@@AEXAAK@ZXZ	6	too short	-	0	0	-
+00431102	?TransferBinaryOut@?$CPersistTraits@J@@QAEXAAVCDataOutputStream@@J@Z	16	not found	-	0	1	other bytes at HEAD: 1 object(s), e.g. 00675e20: not found 
+00431102	?AddressOfFunction@?A0x855b5577@@YAP8CPersistContext@@AEXAAJ@ZXZ	6	too short	-	0	0	-
+0043314a	?AddressOfFunction@?A0xbc49065d@@YAP8CPersistContext@@AEXAA_N@ZXZ	6	too short	-	0	0	-
+0045228f	?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z	15	found	005df560	1	0	-
+0045228f	?AddressOfFunction@?A0x7f9f6036@@YAP8CPersistContext@@AEXAAVCDefString@@@ZXZ	6	too short	-	0	0	-
+004fde80	?IsValidPosition@CDataInputStream@@SA_N_J@Z	41	not found	-	0	0	-
+004fde80	?Read@CDataInputStream@@QAEXPAXJ@Z	112	found	00401570	2	0	-

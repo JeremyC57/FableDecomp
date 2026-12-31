@@ -1,0 +1,36 @@
+OPEN component 121 OPEN 004022b0:1 00406880:1 00407360:2 00407370:2 00408360:1 00408820:1 0040d870:1 00413120:1 00416365:1 0041674a:1 00416c8a:1 0041799b:1 004179ee:1 00434dd0
+OPEN component 1 OPEN 00431020:- | 
+OPEN component 1 OPEN 00431102:- | 
+OPEN component 1 OPEN 0043314a:- | 
+OPEN component 1 OPEN 00675e20:- | engine/CPersistTraits.h
+seeds outside the components (joined as they are) set()
+7 rows; without a text set() headers ['engine/CAppearanceModifierGraphics.h', 'engine/CDisplayEngine.h', 'engine/CEnvironmentThemeDef.h', 'engine/CGame.h', 'engine/CGamePlayerInterface.h', 'engine/CHeroLogBook.h', 'engine/CPersistTraits.h', 'engine/CPlayer.h', 'engine/CRegion.h', 'engine/CTCInGameMe
+4 addresses
+LEAF lines written 0
+new 7 7 19:33:06
+C_ONE_06D rows 7 hand lines 5 self 0 names only 0 other 0 bad 2
+  BAD 005079c0 copy differs from its home: unused new ??$Transfer@K@CPersistContext@@QAEXAAK@Z
+  BAD 00675e20 copy differs from its home: unused changed ??$Transfer@J@CPersistContext@@QAEXAAJ@Z | unused changed ??$Transfer@K@CPersistContext@@QAEXAAK@Z | unused changed ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+TABLES NOT CLEAN
+7
+7
+CHK {2: 5, 0: 2}
+owner	old	new	target
+7 {'PASS with object': 6, 'PASS alone': 1}
+new 5 5 19:33:23
+COPYHOME rows 5 hold 5 copies without a home 9 {'not found': 3, 'too short': 4, 'found': 2} with other bytes at HEAD 2
+rc 0
+CATALOG_EDITS 0
+ORACLE_EDITS 0
+MANIFEST_RELABEL 0
+LABELS 0
+ 
+ORACLE_EDITS 0
+MANIFEST_RELABEL 0
+CATALOG_EDITS 0
+DESCRIPTIVE 1
+patch files 15
+MODEL ['00431020', '00431102', '0043314a', '00675e20']
+OLD NAME LEFT 0044fc00 ?TransferBinaryIn@CDefString@@QAEXAAUCMemoryDataInputStreamReader@@@Z ['00465852']
+patch applies
+REDO END

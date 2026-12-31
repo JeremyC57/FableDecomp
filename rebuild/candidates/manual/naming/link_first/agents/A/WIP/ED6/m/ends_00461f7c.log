@@ -1,0 +1,19 @@
+0x00461F7C with other pragma lines at the end of the file; listed under each: every function whose bytes differ from the row as it is (AssignOne only because its name holds a per-file hash)
+== as is | own 621 equal
+     ??4?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTr 18 -> 18 56ff7424088bf1e8000000008bc65ec20400
+     ??4?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTr 18 -> 18 56ff7424088bf1e8000000008bc65ec20400
+     ??4CHeroAbilityStatPackage@@QAEAAV0@ABV0@@Z 18 -> 18 56ff7424088bf1e8000000008bc65ec20400
+     ??4CHeroAbilityStatWeight@@QAEAAV0@ABV0@@Z 18 -> 18 56ff7424088bf1e8000000008bc65ec20400
+     ?AssignOne@?A0x@@YAXAAVCHeroCombatDef@@ABV2@@Z 14 -> 14 ff7424088b4c2408e800000000c3
+== #pragma optimize("y", on) | own 621 equal
+     ?AssignOne@?A0x@@YAXAAVCHeroCombatDef@@ABV2@@Z 0 -> 14 ff7424088b4c2408e800000000c3
+== #pragma optimize("y", off) | own 621 equal
+     ?AssignOne@?A0x@@YAXAAVCHeroCombatDef@@ABV2@@Z 0 -> 14 ff7424088b4c2408e800000000c3
+== #pragma optimize("s", off) | own 621 equal
+     ?AssignOne@?A0x@@YAXAAVCHeroCombatDef@@ABV2@@Z 0 -> 14 ff7424088b4c2408e800000000c3
+== #pragma optimize("", on) | own 621 equal
+     ?AssignOne@?A0x@@YAXAAVCHeroCombatDef@@ABV2@@Z 0 -> 14 ff7424088b4c2408e800000000c3
+== #pragma optimize("t", on) | own 621 equal
+     ?AssignOne@?A0x@@YAXAAVCHeroCombatDef@@ABV2@@Z 0 -> 14 ff7424088b4c2408e800000000c3
+== #pragma optimize("", on) + #pragma optimize("s", on) | own 621 equal
+     ?AssignOne@?A0x@@YAXAAVCHeroCombatDef@@ABV2@@Z 0 -> 14 ff7424088b4c2408e800000000c3

@@ -1,0 +1,3 @@
+Cures tried for 0x00D408B0 0x00EF7AB0: `#pragma optimize` "s" and "y" at the end of the file: 73 bytes; without FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR, with inline_depth(0) for the destructor, or with the size state round both members: 14 bytes; without FABLE_RETAIL_CPREDICATEBASE_NOVTABLE it has 84 bytes as the home, and then Main differs from Fable.exe.
+
+Cures tried for 0x00D408B0 0x00CDDB10: `#pragma optimize` "s" and "y" at the end of the file, without FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR, or with inline_depth(0) for the destructor: 39 bytes; size state round both members: 37 bytes; without inline_depth(1): 98 bytes and Main has 356 for 292; without FABLE_RETAIL_CPREDICATEBASE_NOVTABLE: 30 bytes, and Main differs from Fable.exe.

@@ -59,16 +59,3 @@ extern "C" void __fastcall row(void* t, void*);
         if (!counts[c]) { CHECK(g_erased == 0 && memcmp(&kept, &g_header, sizeof kept) == 0); } else { CHECK(g_erased == 1 && g_header.parent == 0 && g_header.left == &g_header && g_header.right == &g_header); }
     }
 ''')
-T2('0045228f','CPersistContext::Transfer<CDefString>(CDefString&)',None,{'?WriteSLONG@':'@write_long@12','?TransferBinaryIn@':'@string_in@12','?CheckCRC@':'@check_crc@12'},
-'''static char g_log[16]; static int g_l, g_bad; static void Log(char c) { if (g_l < 15) g_log[g_l++] = c; g_log[g_l] = 0; }
-class CDefString { public: long position; long after; }; class CPersistContext { public: template<class T> void Transfer(T& value); };
-static unsigned long g_context[16]; static CDefString g_value; static int g_load, g_save;
-extern "C" void __fastcall check_crc(void* t, void*, const char* name) { Log('c'); if (t != g_context || *name) ++g_bad; }
-extern "C" void __fastcall string_in(void* t, void*, void* stream) { Log('i'); if (t != &g_value || stream != &g_load) ++g_bad; g_value.position = 4321; }
-extern "C" void __fastcall write_long(void* t, void*, long v) { Log('o'); if (t != &g_save || v != 1234) ++g_bad; }
-''','''    for (int mode = 0; mode < 6; ++mode) {
-        ++g_case; for (int i = 0; i < 16; ++i) g_context[i] = 0x33330000 + i; g_context[0x18 / 4] = mode; g_context[0x24 / 4] = (unsigned long)&g_load; g_context[0x28 / 4] = (unsigned long)&g_save; g_value.position = 1234; g_value.after = 99; g_l = g_bad = 0;
-        ((CPersistContext*)g_context)->Transfer(g_value);
-        CHECK(strcmp(g_log, mode == 2 ? "ci" : mode == 3 ? "co" : "c") == 0 && g_bad == 0 && g_value.position == (mode == 2 ? 4321 : 1234) && g_value.after == 99);
-    }
-''')

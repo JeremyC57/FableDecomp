@@ -1,0 +1,3 @@
+symbol	target	address
+?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z	0040f8a0	004fde80
+?resize@?$CRetailVector@VCRegion@@@@QAEXKABVCRegion@@@Z	0051d350	005079c0

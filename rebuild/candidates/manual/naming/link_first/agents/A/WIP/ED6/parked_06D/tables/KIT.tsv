@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00404500	C_ONE_06D	binder	binder	hand_port	?CheckCRC@CPersistContext@@IAEXPBD@Z	0045228f	
+0040f8a0	C_ONE_06D	binder	binder	hand_port	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z	004fde80 005079c0	
+0044fc00	C_ONE_06D	binder	binder	hand_port	?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z	0045228f	
+0051d350	C_ONE_06D	binder	binder	hand_port	?resize@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXIABVCRegion@@@Z	005079c0	

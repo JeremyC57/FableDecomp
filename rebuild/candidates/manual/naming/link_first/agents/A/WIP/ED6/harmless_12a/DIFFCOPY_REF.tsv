@@ -1,0 +1,6 @@
+home	row	symbol	reason
+00431020	00675e20	??$Transfer@K@CPersistContext@@QAEXAAK@Z	unused copy; the body of TransferBinaryIn has to be visible in this unit, so the store of DefaultVal goes
+00431102	00675e20	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	unused copy; the body of TransferBinaryIn has to be visible in this unit, so the store of DefaultVal goes
+0043314a	00675e20	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	unused copy; the body of TransferBinaryIn has to be visible in this unit, so the store of DefaultVal goes
+00ef7ab0	00d408b0	??1CIsThingConscious@NScript@@UAE@XZ	unused copy without the last store of the home, the table 0x012C2FF4 of CPredicateBase written into the object that is already destroyed
+00cddb10	00d408b0	??_GCIsThingConscious@NScript@@UAEPAXI@Z	unused copy without the last store of the home, the table 0x012C2FF4 of CPredicateBase written into the object that is already destroyed

@@ -1,0 +1,6 @@
+00431020 size, alignment, selection (65, '0x1', 1) -> (65, '0x1', 2)
+00431102 size, alignment, selection (65, '0x1', 1) -> (65, '0x1', 2)
+0043314a size, alignment, selection (67, '0x1', 1) -> (67, '0x1', 2)
+0045228f size, alignment, selection (55, '0x1', 1) -> (55, '0x1', 2)
+004fde80 not found None (431, '0x5', 1) ['SaveGameState'] ['?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z']
+6 compared; 0 with another size or alignment

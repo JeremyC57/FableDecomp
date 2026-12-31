@@ -1,0 +1,42 @@
+# what was taken out in each run of controls.py
+D=lambda n: (n,lambda t: t.replace('#define FABLE_RETAIL_'+n+'\n',''))
+def L(n,s,r): return (n,lambda t: t.replace(s,r))
+go('006d41f0',[L('Equal plain inline','FABLE_FORCEINLINE bool Equal','inline bool Equal'),L('CompareEqual plain inline','FABLE_FORCEINLINE bool CompareEqual','inline bool CompareEqual')],())
+go('00d1e310',[L('~CScriptThing plain inline','FABLE_FORCEINLINE CScriptThing::~','inline CScriptThing::~')],())
+go('00d9c2b0',[D('CSCRIPTTHING_INLINE_DTOR')],())
+go('00f00ae0',[D('CSCRIPTTHING_INLINE_DTOR')],())
+go('00d408b0',[D('CSCRIPTTHING_IMPLICIT_COPY')],())
+go('009f9a50',[L('header block without size','#include "stlport/fable_map.h"','#undef FABLE_RETAIL_STLP_TREE_LONG_CCHARSTRING_CLEAR_SIZE_OWNER\n#include "stlport/fable_map.h"')],())
+go('008942c0',[D('CMESSAGEEVENTMANAGER_FINDRECENT_DECL')],())
+go('009825f0',[D('CMESSAGEEVENTMANAGER_FINDRECENT_DECL')],())
+go('00675c00',[D('STLP_TREE_DTOR_DECL_ONLY')],())
+go('00a2d090',[D('STLP_TREE_MERASE_DECL_ONLY')],())
+go('00488b20',[D('STLP_VECTOR_OVERFLOW_OUTOFLINE'),D('STLP_FOR_EACH_BODY'),D('STLP_FIND_IF_RANDOM_ACCESS_BODY')],())
+go('004a0940',[D('STLP_VECTOR_OVERFLOW_OUTOFLINE'),D('STLP_FOR_EACH_BODY'),D('STLP_FIND_IF_RANDOM_ACCESS_BODY')],())
+go('0048cc60',[D('STLP_FIND_IF_RANDOM_ACCESS_BODY')],())
+go('007fd580',[D('STLP_VECTOR_OVERFLOW_OUTOFLINE'),D('CTHINGMAP_PEEKCELL_INLINE'),D('THINGFILTER_ISNOTLIST_INLINE_POINTER_LIST_CTOR')],())
+go('007fdb10',[D('CTHINGMAP_PEEKCELL_INLINE')],())
+
+D=lambda n: lambda t: t.replace('#define '+n+'\n','')
+def E(x): return lambda t: t.rstrip('\n')+'\n'+x+'\n'
+go('00d408b0',[
+ ('without CPREDICATEBASE_NOVTABLE',D('FABLE_RETAIL_CPREDICATEBASE_NOVTABLE')),
+ ('without INLINE_DTOR',D('FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR')),
+ ('without inline_depth(1)',lambda t:t.replace('#pragma inline_depth(1)\n','')),
+ ('inline_depth(0) for the destructor only',lambda t:t.replace('inline NScript::CIsThingConscious::~','#ifdef _MSC_VER\n#pragma inline_depth(0)\n#endif\ninline NScript::CIsThingConscious::~')),
+ ('size state round both members',lambda t:t.replace('#pragma inline_depth(1)\n','#pragma inline_depth(1)\n#pragma optimize("s", on)\n').replace('#pragma inline_depth()\n','#pragma inline_depth()\n#pragma optimize("", on)\n')),
+ ('end: s on',E('#pragma optimize("s", on)')),('end: y on',E('#pragma optimize("y", on)')),
+],('??1CIsThing','??_GCIsThing'))
+
+def X(*n):
+    def f(t):
+        for q in n:
+            assert '#define FABLE_RETAIL_'+q+'\n' in t or '#define FABLE_RETAIL_'+q+' ' in t,q
+            t=''.join(l for l in t.splitlines(True) if l.split()[:2]!=['#define','FABLE_RETAIL_'+q])
+        return t
+    return (' '.join(n),f)
+go('006d41f0',[('both plain',lambda t:t.replace(' FABLE_FORCEINLINE bool',' bool'))],())
+go('00675c00',[X('STLP_TREE_DTOR_DECL_ONLY')],())
+go('00488b20',[X('STLP_VECTOR_OVERFLOW_OUTOFLINE')],())
+go('004a0940',[X('STLP_VECTOR_OVERFLOW_OUTOFLINE'),X('STLP_FOR_EACH_BODY'),X('STLP_FIND_IF_RANDOM_ACCESS_BODY')],())
+go('007fd580',[X('STLP_VECTOR_OVERFLOW_OUTOFLINE'),X('THINGFILTER_ISNOTLIST_INLINE_POINTER_LIST_CTOR'),X('CTHINGSEARCHTOOLS_ROUGHAREA_EGOD')],())
