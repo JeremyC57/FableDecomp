@@ -1,0 +1,6 @@
+lines out 22 of 22
+orphan_check rc 0
+  _WeaponPosRightFootHelperName: 0 landed objects define or reference it, 0 not cleared
+  _minimapFilePathArtist: 0 landed objects define or reference it, 0 not cleared
+  _minimapFilePathProgmr: 0 landed objects define or reference it, 0 not cleared
+symbol	row	use	verdict

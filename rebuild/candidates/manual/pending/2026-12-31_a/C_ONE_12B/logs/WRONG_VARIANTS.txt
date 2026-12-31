@@ -1,0 +1,69 @@
+0121ab77	other text	LINK_FAIL with object
+0121abb1	other text	LINK_FAIL with object
+0121abce	other text	LINK_FAIL with object
+0121abeb	other text	LINK_FAIL with object
+0121f4d0	other text	LINK_FAIL with object
+0121f4b0	other text	LINK_FAIL with object
+0121e0e0	other text	LINK_FAIL with object
+0121e100	other text	LINK_FAIL with object
+0121e120	other text	LINK_FAIL with object
+0121e0c0	other text	LINK_FAIL with object
+0121f810	other text	LINK_FAIL with object
+0121f830	other text	LINK_FAIL with object
+0121ed20	other text	LINK_FAIL with object
+0121ed00	other text	LINK_FAIL with object
+0121ab5a	other text	LINK_FAIL with object
+0121f530	other text	LINK_FAIL with object
+0121f550	other text	LINK_FAIL with object
+012246c0	other text	LINK_FAIL with object
+01224170	other text	FAIL with object
+01224680	other text	LINK_FAIL with object
+012246a0	other text	LINK_FAIL with object
+0121ab77	a second object	FAIL with object
+0121abb1	a second object	FAIL with object
+0121abce	a second object	FAIL with object
+0121abeb	a second object	FAIL with object
+0121f4d0	a second object	FAIL with object
+0121f4b0	a second object	FAIL with object
+0121e0e0	a second object	FAIL with object
+0121e100	a second object	FAIL with object
+0121e120	a second object	FAIL with object
+0121e0c0	a second object	FAIL with object
+0121f810	a second object	FAIL with object
+0121f830	a second object	FAIL with object
+0121ed20	a second object	FAIL with object
+0121ed00	a second object	FAIL with object
+0121ab5a	a second object	FAIL with object
+0121f530	a second object	FAIL with object
+0121f550	a second object	FAIL with object
+012246c0	a second object	FAIL with object
+01224170	a second object	FAIL with object
+01224680	a second object	FAIL with object
+012246a0	a second object	FAIL with object
+0121ab77	length 1	FAIL with object
+0121abb1	length 1	FAIL with object
+0121abce	length 1	FAIL with object
+0121abeb	length 1	FAIL with object
+0121f4d0	length 1	FAIL with object
+0121f4b0	length 1	FAIL with object
+0121e0e0	length 1	FAIL with object
+0121e100	length 1	FAIL with object
+0121e120	length 1	FAIL with object
+0121e0c0	length 1	FAIL with object
+0121f810	length 1	FAIL with object
+0121f830	length 1	FAIL with object
+0121ed20	length 1	FAIL with object
+0121ed00	length 1	FAIL with object
+0121ab5a	length 1	FAIL with object
+0121f530	static	LINK_FAIL with object
+0121f550	static	LINK_FAIL with object
+012246c0	length 1	FAIL with object
+01224170	length 1	FAIL with object
+01224680	length 1	FAIL with object
+012246a0	length 1	FAIL with object
+0121f810	static	LINK_FAIL with object
+0121f830	static	LINK_FAIL with object
+012246c0	static	LINK_FAIL with object
+01224170	static	LINK_FAIL with object
+01224680	static	LINK_FAIL with object
+012246a0	static	LINK_FAIL with object

@@ -1,0 +1,40 @@
+== strict
+strict leaf + headers: 47 / 47 MATCH or RELOCATION_MATCH with PASS
+CATALOG_EDITS.tsv
+DESCRIPTIVE.tsv
+EXPECTED_MOVES.tsv
+HOME_CHANGE.tsv
+LABELS.tsv
+MANIFEST_RELABEL.tsv
+MODEL_TESTS.tsv
+ORACLE_EDITS.tsv
+TABLE_CHANGES.tsv
+== tests
+KIT_TESTS C_ONE_12B 47 rows, 0 not PASS
+== owner link (7b)
+NOTE: OPTION_S rows, each links as its own object here
+OWNLINK C_ONE_12B: 47 owner objects: new rc=145 LNK2005/LNK1169 lines=9; HEAD rc=0 LNK2005/LNK1169 lines=0; gained 8
+?CommonStaticMapHeaderEntryName@@3VCCharString@@A
+?GNullName@@3VCCharString@@A
+?SeaStaticMapBankFileName@@3VCCharString@@A
+?WaterStaticMapBankFileName@@3VCCharString@@A
+?WeaponPosLeftFootHelperName@NCombatActionHelpers@@3VCCharString@@A
+?WeaponPosRightFootHelperName@NCombatActionHelpers@@3VCCharString@@A
+?minimapFilePathArtist@@3VCWideString@@A
+?minimapFilePathProgmr@@3VCWideString@@A
+== handover
+rc 0
+strong-definition pre-check: 47 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (O
+CALLTARGETS C_ONE_12B: 0 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 47 funclet rows left out
+SLOT_CHECK OK: 0 generated rows, 0 in class-table slots, 0 with a real or possible name
+class tables with the kit's name tables: 0 objects, 0 bad
+== pk
+PKGATE C_ONE_12B PASS
+vthead C_ONE_12B: 0 objects, 0 refused
+23 names lose their address, 0 of them live on as a Leaf line
+56778 rows read; orphans: 0
+== pre-check
+[step end] 22:32:17 +47s
+KIT_C_ONE_12B_PRECHECK_PASS
+FINISH C_ONE_12B END

@@ -1,0 +1,27 @@
+# address TAB test TAB why
+0121ab3f	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+0121f780	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+0121f7a0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+0121f7c0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+01228fd9	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+01228fe3	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+01228fed	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+01229001	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+0122900b	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+01229015	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+012293a0	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+012293b0	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+012293c0	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+012293d0	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+012299e0	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+012299f0	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+01229f10	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+01229f20	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+01229f90	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+01229fa0	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+0122a1e0	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+0122a1f0	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+0122a870	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+0122acd0	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+0122ace0	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function
+0122acf0	HEAD	names and linkage only: every code and data section of the object is HEAD's byte for byte; the test holds its own copy of the function

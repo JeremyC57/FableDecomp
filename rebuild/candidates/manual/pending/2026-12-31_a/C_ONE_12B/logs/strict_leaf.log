@@ -1,0 +1,74 @@
+0121ab3f   WARN RELOC_NAME: _$E2 -> 01228fd9 labelled '`anonymous namespace'::`dynamic atexit destructor for 'NEWLINE'''
+0121ab3f   RELOCATION_MATCH PASS   `dynamic initializer for 'NEWLINE''
+0121abb1   WARN RELOC_NAME: _$E2 -> 01229001 labelled '`anonymous namespace'::`dynamic atexit destructor for 'AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M'''
+0121abb1   RELOCATION_MATCH PASS   `dynamic initializer for 'AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M''
+0121e0c0   WARN RELOC_NAME: _$E2 -> 012293a0 labelled '`anonymous namespace'::`dynamic atexit destructor for 'MAIN_SIGN_POST_DEF_NAME'''
+0121e0c0   RELOCATION_MATCH PASS   `dynamic initializer for 'MAIN_SIGN_POST_DEF_NAME''
+0121e120   WARN RELOC_NAME: _$E2 -> 012293d0 labelled '`anonymous namespace'::`dynamic atexit destructor for 'MAIN_RENT_SIGN_POST_DEF_NAME'''
+0121e120   RELOCATION_MATCH PASS   `dynamic initializer for 'MAIN_RENT_SIGN_POST_DEF_NAME''
+0121f4b0   WARN RELOC_NAME: _$E2 -> 01229f10 labelled '_global::AtexitDtor_CCharString_at_013baf24_01229f10'
+0121f4b0   RELOCATION_MATCH PASS   BOASTING_POSITION_NAME_PREFIX
+0121f550   WARN RELOC_NAME: _$E2 -> 01229fa0 labelled '_global::AtexitDtor_CCharString_at_013baf3c_01229fa0'
+0121f550   RELOCATION_MATCH PASS   minimapFilePathProgmr
+0121f7c0   RELOCATION_MATCH PASS   `dynamic initializer for 'JACK_FADE_DOWN_TIME''
+01224170   WARN RELOC_NAME: _$E2 -> 0122a870 labelled '_global::AtexitDtor_CCharString_at_013caa30_0122a870'
+01224170   RELOCATION_MATCH PASS   GNullName
+012246c0   WARN RELOC_NAME: _$E2 -> 0122acf0 labelled '`dynamic atexit destructor for 'CommonStaticMapHeaderEntryName'''
+012246c0   RELOCATION_MATCH PASS   `dynamic initializer for 'CommonStaticMapHeaderEntryName''
+01228fed   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'AUG_DESCRIPTION_STRING''
+01229015   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'AUGMENTATIONS_MENU_ENTRY_NAME''
+012293c0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'MAIN_OWNED_SIGN_POST_DEF_NAME''
+012299f0   WARN RELOC_NAME: ?SDoorCloseAnim@?A0x9038d227@@3VCCharString@@B -> 013bad38 labelled 'g_DoorCloseAnimName'
+012299f0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'SDoorCloseAnim''
+01229f90   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013baf38_01229f90
+0122a1f0   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013baff8_0122a1f0
+0122ace0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'WaterStaticMapBankFileName''
+0121ab5a   WARN RELOC_NAME: _$E2 -> 01228fe3 labelled '`anonymous namespace'::`dynamic atexit destructor for 'WEAPON_DESCRIPTION_STRING'''
+0121ab5a   RELOCATION_MATCH PASS   `dynamic initializer for 'WEAPON_DESCRIPTION_STRING''
+0121abce   WARN RELOC_NAME: _$E2 -> 0122900b labelled '`anonymous namespace'::`dynamic atexit destructor for 'AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R'''
+0121abce   RELOCATION_MATCH PASS   `dynamic initializer for 'AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R''
+0121e0e0   WARN RELOC_NAME: _$E2 -> 012293b0 labelled '`anonymous namespace'::`dynamic atexit destructor for 'DRESSING_SIGN_POST_DEF_NAME'''
+0121e0e0   RELOCATION_MATCH PASS   `dynamic initializer for 'DRESSING_SIGN_POST_DEF_NAME''
+0121ed00   WARN RELOC_NAME: ?SDoorOpenAnim@?A0xd1b16534@@3VCCharString@@B -> 013bad34 labelled 'g_DoorOpenAnimName'
+0121ed00   WARN RELOC_NAME: _$E2 -> 012299e0 labelled '`anonymous namespace'::`dynamic atexit destructor for 'SDoorOpenAnim'''
+0121ed00   RELOCATION_MATCH PASS   `dynamic initializer for 'SDoorOpenAnim''
+0121f4d0   WARN RELOC_NAME: _$E2 -> 01229f20 labelled '_global::AtexitDtor_CCharString_at_013baf28_01229f20'
+0121f4d0   RELOCATION_MATCH PASS   BOASTING_DRUM_DEF_NAME
+0121f780   RELOCATION_MATCH PASS   $E_JACK_TOTAL_DURATION
+0121f810   WARN RELOC_NAME: _$E2 -> 0122a1e0 labelled '_global::AtexitDtor_CCharString_at_013baff4_0122a1e0'
+0121f810   RELOCATION_MATCH PASS   WeaponPosLeftFootHelperName
+01224680   WARN RELOC_NAME: _$E2 -> 0122acd0 labelled '`dynamic atexit destructor for 'SeaStaticMapBankFileName'''
+01224680   RELOCATION_MATCH PASS   `dynamic initializer for 'SeaStaticMapBankFileName''
+01228fd9   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'NEWLINE''
+01229001   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M''
+012293a0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'MAIN_SIGN_POST_DEF_NAME''
+012293d0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'MAIN_RENT_SIGN_POST_DEF_NAME''
+01229f10   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013baf24_01229f10
+01229fa0   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013baf3c_01229fa0
+0122a870   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013caa30_0122a870
+0122acf0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'CommonStaticMapHeaderEntryName''
+0121ab77   WARN RELOC_NAME: _$E2 -> 01228fed labelled '`anonymous namespace'::`dynamic atexit destructor for 'AUG_DESCRIPTION_STRING'''
+0121ab77   RELOCATION_MATCH PASS   `dynamic initializer for 'AUG_DESCRIPTION_STRING''
+0121abeb   WARN RELOC_NAME: _$E2 -> 01229015 labelled '`anonymous namespace'::`dynamic atexit destructor for 'AUGMENTATIONS_MENU_ENTRY_NAME'''
+0121abeb   RELOCATION_MATCH PASS   `dynamic initializer for 'AUGMENTATIONS_MENU_ENTRY_NAME''
+0121e100   WARN RELOC_NAME: _$E2 -> 012293c0 labelled '`anonymous namespace'::`dynamic atexit destructor for 'MAIN_OWNED_SIGN_POST_DEF_NAME'''
+0121e100   RELOCATION_MATCH PASS   `dynamic initializer for 'MAIN_OWNED_SIGN_POST_DEF_NAME''
+0121ed20   WARN RELOC_NAME: ?SDoorCloseAnim@?A0xc18e517e@@3VCCharString@@B -> 013bad38 labelled 'g_DoorCloseAnimName'
+0121ed20   WARN RELOC_NAME: _$E2 -> 012299f0 labelled '`anonymous namespace'::`dynamic atexit destructor for 'SDoorCloseAnim'''
+0121ed20   RELOCATION_MATCH PASS   `dynamic initializer for 'SDoorCloseAnim''
+0121f530   WARN RELOC_NAME: _$E2 -> 01229f90 labelled '_global::AtexitDtor_CCharString_at_013baf38_01229f90'
+0121f530   RELOCATION_MATCH PASS   minimapFilePathArtist
+0121f7a0   RELOCATION_MATCH PASS   $E_JACK_GLOW_START_FRAME
+0121f830   WARN RELOC_NAME: _$E2 -> 0122a1f0 labelled '_global::AtexitDtor_CCharString_at_013baff8_0122a1f0'
+0121f830   RELOCATION_MATCH PASS   WeaponPosRightFootHelperName
+012246a0   WARN RELOC_NAME: _$E2 -> 0122ace0 labelled '`dynamic atexit destructor for 'WaterStaticMapBankFileName'''
+012246a0   RELOCATION_MATCH PASS   `dynamic initializer for 'WaterStaticMapBankFileName''
+01228fe3   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'WEAPON_DESCRIPTION_STRING''
+0122900b   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R''
+012293b0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'DRESSING_SIGN_POST_DEF_NAME''
+012299e0   WARN RELOC_NAME: ?SDoorOpenAnim@?A0x88187c48@@3VCCharString@@B -> 013bad34 labelled 'g_DoorOpenAnimName'
+012299e0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'SDoorOpenAnim''
+01229f20   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013baf28_01229f20
+0122a1e0   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013baff4_0122a1e0
+0122acd0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'SeaStaticMapBankFileName''
+strict leaf + headers: 47 / 47 MATCH or RELOCATION_MATCH with PASS

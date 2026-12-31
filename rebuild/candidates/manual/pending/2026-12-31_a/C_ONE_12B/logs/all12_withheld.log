@@ -1,0 +1,33 @@
+pass 1: PROVEN 30 (anchors 186 run rows 489 egor I procs 714)
+pass 2: PROVEN 30 (anchors 216 run rows 489 egor I procs 714)
+lines 15, proven rows dropped by the filter 15
+LINE 0121a330 GUI_FONT_NAME ?GUI_FONT_NAME@?A0x@@3VCCharString@@A
+LINE 0121a790 EASY_KEY ?EASY_KEY@?A0x@@3VCCharString@@A
+LINE 0121ed90 CLOCKWISE_90 ?CLOCKWISE_90@?A0x@@3VCCharString@@A
+LINE 0121edb0 ANTI_CLOCKWISE_90 ?ANTI_CLOCKWISE_90@?A0x@@3VCCharString@@A
+LINE 0121edd0 CLOCKWISE_180 ?CLOCKWISE_180@?A0x@@3VCCharString@@A
+LINE 0121edf0 ANTI_CLOCKWISE_180 ?ANTI_CLOCKWISE_180@?A0x@@3VCCharString@@A
+LINE 0121f760 DEFAULT_SLEEP_ANIM_NAME ?DEFAULT_SLEEP_ANIM_NAME@?A0x@@3VCCharString@@A
+LINE 01221c20 PICK_UP_ANIM_NAME_LEVEL1 ?PICK_UP_ANIM_NAME_LEVEL1@?A0x@@3VCCharString@@A
+LINE 01221c40 PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1 ?PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1@?A0x@@3VCCharString@@A
+LINE 01221c60 PICK_UP_ANIM_NAME_LEVEL2 ?PICK_UP_ANIM_NAME_LEVEL2@?A0x@@3VCCharString@@A
+LINE 01221c80 PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2 ?PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2@?A0x@@3VCCharString@@A
+LINE 01221ca0 NAME_OF_BITCHIN_BOWL ?NAME_OF_BITCHIN_BOWL@?A0x@@3VCCharString@@A
+LINE 012241d0 OPEN_BRACKET ?OPEN_BRACKET@?A0x@@3VCCharString@@A
+LINE 012241f0 CLOSE_BRACKET ?CLOSE_BRACKET@?A0x@@3VCCharString@@A
+LINE 01224210 SEPARATOR ?SEPARATOR@?A0x@@3VCCharString@@A
+DROP 0121a050 REACTION_MANAGER_DEF_INSTANTIATION_NAME X not unique in both PDB lists
+DROP 0121a36c REACTION_MANAGER_DEF_INSTANTIATION_NAME X not unique in both PDB lists
+DROP 0121a3c0 REACTION_MANAGER_DEF_INSTANTIATION_NAME X not unique in both PDB lists
+DROP 0121a630 AttitudeSymbols the initializer binds 0 spellings at the datum 013b8a54
+DROP 0121e260 CTCWife::WifeAppearanceDialogueGroupStemNames scope class_static; the initializer binds 0 spellings at the datum 013bab40
+DROP 0121e380 REACTION_MANAGER_DEF_INSTANTIATION_NAME X not unique in both PDB lists
+DROP 0121e3a0 CTCTrophy::InstructionsText scope class_static
+DROP 0121f240 REACTION_MANAGER_DEF_INSTANTIATION_NAME X not unique in both PDB lists
+DROP 01221bb0 SIT_ON_FLOOR_ANIM_NAME X not unique in both PDB lists
+DROP 01221bd0 GET_UP_FROM_FLOOR_ANIM_NAME X not unique in both PDB lists
+DROP 01223c60 REACTION_MANAGER_DEF_INSTANTIATION_NAME X not unique in both PDB lists
+DROP 01223cc0 CShaderStats::NoneStr scope class_static; the initializer binds 0 spellings at the datum 013bc440
+DROP 01223ce0 ShaderStats the initializer binds 0 spellings at the datum 013bc444
+DROP 01224140 GVertexShaderConstantLayoutEmpty scope global; the initializer binds 0 spellings at the datum 013ca8a8
+DROP 01224c83 HACK_GameInfoString scope global
