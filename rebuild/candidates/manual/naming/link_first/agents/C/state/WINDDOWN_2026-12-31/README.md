@@ -4,14 +4,17 @@ The owner asked on 31 December, 02:41 UTC: no new kits; build and send the kits 
 
 **State when this was written** (updated at the end of the session)
 
-- C_ONE_16/ is a safety copy of that kit before its pack (134 texts, begin with NOTES.md).
-- Goal: one name per address. 538 addresses still have more than one name after account A took 18 outdated table lines out (601 before C_ONE_13; the list is of 561): lists/SPLIT_561_after_C_ONE_13.tsv.
-- Landed: C_ONE_01 to 05, 07, 08, 09, 10, 13, 15.
-- To be built and sent: C_ONE_11 (its one build runs), then C_ONE_14 (the owner asked at 02:48 to finish it after all) and C_ONE_16 (both on the head that holds C_ONE_11).
+- Goal: one name per address. After C_ONE_11 landed (04:13 UTC) 413 addresses still have more than one name: 141 split_fixable, 267 split_unknown, 5 split_pdb_multi (538 before it).
+- Landed: C_ONE_01 to 05, 07, 08, 09, 10, 11, 13, 15.
+- Queued with account A: C_ONE_14 (stored f2a99d8c9e, 04:40 UTC).
+- Last kit of this session: C_ONE_16 (148 rows), being packed; C_ONE_16/ here is a safety copy from before its pack (134 texts, begin with NOTES.md).
 - Saved, not built: C_NCURE_14/ (131 rows, texts and tests done; begin with its NOTES.md). lane1_tools/ holds the scripts of that lane, INDEX.md first.
-- C_ONE_14/ is its state of 02:45, before the last dry pass (48 rows, all texts written and equal to Fable.exe; begin with its NOTES.md; the rows and 6 headers are claimed for C). lane2_tools/ holds the scripts of that lane, INDEX.md first.
+- C_ONE_14/ here is an old state (02:45), only for reading; the kit itself is in ../../kits/C_ONE_14.
+- lane1_tools/ and lane2_tools/ hold the scripts of the lanes, INDEX.md first.
 - Not begun: C_ONE_06, C_ONE_12, C_ONE_17; the two LATER lists; the 14 copy kits and the clean-up round at the very end. The lists stand in ../RESUME.md.
-- With account A: ../STALE_BINDINGS_2026-12-31.tsv, 22 table lines to delete, which settles 16 addresses without a source change.
+- Table lines that are outdated: 19 of the lines of ../STALE_BINDINGS_2026-12-31.tsv and later are out. Four stayed: 0049c770 (C_ONE_16), 00bd8a10 (C_ONE_14), 00c3d090 and 00d9fd80 (later).
+- Account A takes 0x00725B70 (it calls 0x00726610 in Fable.exe, our text the wrong functor of 0x00727500): leave that row out of kits.
+- C_NCURE_14 was written before C_ONE_11, C_ONE_14 and C_ONE_16: check its shared headers and rows against the head before anything else.
 - The second machine has ended its work; everything of it is on branch FullDecomp-B.
 
 **Read in this order:** ../RESUME.md (the last 60 lines first), ../REFERENCE.md (rules and commands), lists/ANSWERS.md (settled names), lists/LATER_NOTES.txt, lists/LATER_ROWS.tsv.
