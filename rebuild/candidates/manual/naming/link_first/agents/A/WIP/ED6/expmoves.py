@@ -16,5 +16,5 @@ for l in b.split('\n'):
     out.append(l)
 # further arguments ADDR:FROM = an address that is consistent at HEAD and gains a descriptive line in this kit
 for q in sys.argv[2:]:
-    a,f=q.split(':'); assert a in D and not any(l.startswith(a) for l in out); out.insert(len(out)-(out[-1]==''),'\t'.join((a,f,'agree_descriptive')))
+    a,f,to=(q.split(':')+['agree_descriptive'])[:3]; assert (a in D or to!='agree_descriptive') and not any(l.startswith(a) for l in out); out.insert(len(out)-(out[-1]==''),'\t'.join((a,f,to)))
 open(ex+'EXPECTED_MOVES.tsv','w',newline='').write('\n'.join(out)); print(len(out)-2,'moves;',len(n),'to agree_descriptive; left agree_std',o)

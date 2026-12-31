@@ -1,3 +1,7 @@
 00456531	compiler-generated destructor of CFactionDef (COMPGEN in the type records of Ego_r.pdb and FableWin.pdb), no source line; written by the unit of the constructor 0x004564EB (on the MAY list of home_change.py)
 00a16d50	compiler-generated default constructor of CNavQuadTreeMap (COMPGEN in the type records of Ego_r.pdb and FableWin.pdb), no source line (on the MAY list of home_change.py)
 00a2d090	compiler-generated destructor of CMeshBankStateBlock::CAnimationStateBlock (COMPGEN in the type records of Ego_r.pdb and FableWin.pdb; FableWin.pdb 0x02DD42B0), no source line (on the MAY list of home_change.py)
+0043f450	compiler-generated copy constructor of CEnginePrimitiveHandle (COMPGEN in the type records of Ego_r.pdb, Ego_d.pdb and FableWin.pdb), no source line (on the MAY list of home_change.py)
+004364c0	inline function of display_engine.hpp (line 119 in FableWin.pdb), expanded at 0x004393A0..0x004393B0; landed 0x00435530 has the same copy (on the MAY list of home_change.py)
+00493617	compiler-generated copy constructor of CSubtitleRenderer::CEmbeddedHighlight (COMPGEN in the type records of Ego_r.pdb, Ego_d.pdb and FableWin.pdb), no source line (on the MAY list of home_change.py)
+00a16d70	compiler-generated destructor of CNavQuadTreeMap (COMPGEN in the type records of Ego_r.pdb and FableWin.pdb; FableWin.pdb 0x031C5BB0), no source line (on the MAY list of home_change.py)

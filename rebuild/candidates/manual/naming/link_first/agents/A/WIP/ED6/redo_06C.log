@@ -1,39 +1,23 @@
+OPEN component 121 OPEN 004022b0:1 00406880:1 00407360:2 00407370:2 00408360:1 00408820:1 0040d870:1 00413120:1 00416365:1 0041674a:1 00416c8a:1 0041799b:1 004179ee:1 00434dd0
 OPEN component 12 OPEN 00d1e310:1 00d408b0:0 00d864b0:1 00d9c2b0:2 00e4a060:2 00e82950:1 00ead800:1 00ec46b0:2 00ef2150:1 00ef29e0:2 00ef3000:2 00f00ae0:2 | 
 OPEN component 5 OPEN 00488b20:2 0048bc70:1 0048cc60:2 004a0940:2 004adcb0:x | engine/CThing.h stlport/member_binders.h
+OPEN component 1 OPEN 00675e20:- | engine/CPersistTraits.h
 seeds outside the components (joined as they are) {'0048d5c0'}
-32 rows; without a text {'0048d5c0', '004adcb0'} headers ['engine/CStringParser.h', 'engine/CThing.h', 'stlport/member_binders.h']
-24 addresses
+102 rows; without a text {'00557960', '0048d5c0', '004adcb0'} headers ['engine/CAppearanceModifierGraphics.h', 'engine/CDisplayEngine.h', 'engine/CEnvironmentThemeDef.h', 'engine/CGame.h', 'engine/CGamePlayerInterface.h', 'engine/CHeroLogBook.h', 'engine/CPersistTraits.h', 'engine/CPlayer.h', 'engin
+100 addresses
 HEAD text kept 0048d5c0
 HEAD text kept 004adcb0
-LEAF lines written 1
-new 32 32 10:57:28
-C_ONE_06C rows 32 hand lines 50 self 7 names only 16 other 0 bad 1
+HEAD text kept 00557960
+LEAF lines written 6
+new 102 102 17:57:26
+C_ONE_06C rows 102 hand lines 169 self 41 names only 52 other 0 bad 3
+  BAD 005079c0 copy differs from its home: unused new ??$Transfer@K@CPersistContext@@QAEXAAK@Z
+  BAD 00675e20 copy differs from its home: unused changed ??$Transfer@J@CPersistContext@@QAEXAAJ@Z | unused changed ??$Transfer@K@CPersistContext@@QAEXAAK@Z | unused changed ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
   BAD 00d408b0 copy differs from its home: unused changed ??1CIsThingConscious@NScript@@UAE@XZ | unused changed ??_GCIsThingConscious@NScript@@UAEPAXI@Z
 TABLES NOT CLEAN
-32
-32
-CHK {2: 15, 1: 16, 0: 1}
+102
+102
+CHK {1: 52, 2: 47, 0: 3}
 owner	old	new	target
-32 {'PASS alone': 32}
-new 15 15 10:58:12
-COPYHOME rows 15 hold 15 copies without a home 210 {'too short': 81, 'not found': 17, 'found': 112} with other bytes at HEAD 2
-rc 1
-HOME_CHANGE.tsv: 00a16d50 goes from strong to pick-any and has no line
-HOME_CHANGE.tsv: 00a2d090 goes from strong to pick-any and has no line
-CATALOG_EDITS 4
-ORACLE_EDITS 7
-MANIFEST_RELABEL 7
-LABELS 7
- 
-ORACLE_EDITS 7
-MANIFEST_RELABEL 7
-CATALOG_EDITS 4
-DESCRIPTIVE 9
-patch files 33
-MODEL []
-patch applies
-REDO END
-
-real	0m58.814s
-user	0m27.084s
-sys	0m28.858s
+00d408b0_TEST PASS 122
+00d408b0_TEST PASS 122

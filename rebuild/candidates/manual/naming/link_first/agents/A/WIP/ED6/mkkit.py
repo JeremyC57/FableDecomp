@@ -44,7 +44,7 @@ XO=[l.rstrip('\n').split('\t') for l in open(S+'/keep/ED6/extra_owner.tsv')]; XO
 open(D+'HAND.tsv','w').write(open(T+'HAND.tsv').read()+''.join('\t'.join(q)+'\n' for q in XO)); XT={}
 for q in XO: XT.setdefault(q[3],[]).append(q[0])
 open(D+K+'.tsv','w').write(''.join('\t'.join(q[:6]+[','.join(sorted(set(q[6].split()+XT.get(q[0],[]))))]+q[7:]) for q in (l.split('\t') for l in open(T+'KIT.tsv'))))
-mod=[a for a in rows if 'rebuild/src/compiled/'+ent[a]['Source'] in ch and a not in hand]; open(D+'MODEL.tsv','w').write('row\tedit\n'+''.join('%s\tthe shared class in place of the local one; no name of the row changes\n'%a for a in mod)); print('MODEL',mod)
+mod=[a for a in rows if 'rebuild/src/compiled/'+ent[a]['Source'] in ch and a not in hand]+(['005814c9'] if part=='06B' else []); open(D+'MODEL.tsv','w').write('row\tedit\n'+''.join('%s\tthe shared class in place of the local one; no name of the row changes\n'%a for a in mod)); print('MODEL',mod)
 tp=dict(l.split('\t')[:2] for l in open(st+'tests.tsv')); g2=set(open(st+'g2').read().split()); two={l.split('\t')[0]:l.rstrip('\n').split('\t')[2] for l in open(T+'MODEL_TESTS_2.tsv') if l.count('\t')>1}
 W1('MODEL_TESTS.tsv',['# address TAB test TAB why']+['%s\tHEAD\t%s'%(a,two.get(a,'own function unchanged, classes replaced') if a in g2 else "names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function") for a in rows if tp[a]=='PASS alone'])
 # every other landed binder of a target of HAND must already say the new name

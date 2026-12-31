@@ -8,6 +8,7 @@ for l in o.splitlines():
     if r&seeds:
         if ' OPEN' in l: print('OPEN component',l[:160]); 
         rows|=r; hd|=set(re.findall(r'(\S+\.h)\b',l.split('|')[1]))
+ex=S+'/keep/ED6/excl_'+part; rows-=set(open(ex).read().split()) if os.path.exists(ex) else set()
 print('seeds outside the components (joined as they are)',seeds-rows); rows|=seeds
 
 d='w/'+part; shutil.rmtree(d+'/rebuild',ignore_errors=True); os.makedirs(d,exist_ok=True)

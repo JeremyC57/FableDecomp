@@ -11,15 +11,15 @@ def body():
         for d,s,n,q in(('In','CMemoryDataInputStream',1,''),('Out','CDataOutputStream',2,'const ')):
             L.append('template <> void __fastcall GFSerialiseMapBinary%s<%s, %s, std::less<%s> >(%s& s, %sstd::map<%s, %s, std::less<%s>, std::allocator<std::pair<const %s, %s> > >& m) { Note(\'%s\', &s, &m, %d); }'%(d,v,k,k,s,q,k,v,k,k,v,c,n))
     return '\n'.join(L)
-T('00675e20','CCreatureDef::Transfer','@row@12',{'?CheckCRC@':'@check@12','?TransferBinaryIn@?$CPersistTraits@J@':'@long_in@16','?TransferBinaryIn@?$CPersistTraits@K@':'@ulong_in@16','?TransferBinaryIn@?$CPersistTraits@_N@':'@bool_in@16','?TransferBinaryIn@CDefString':'@name_in@12','?TransferBinaryIn@CExpressionSet':'@expressions_in@12','?TransferBinaryIn@CWoundMorphs':'@wounds_in@12','?TransferBinaryOut@CExpressionSet':'@expressions_out@12','?TransferBinaryOut@CWoundMorphs':'@wounds_out@12','?WriteEBOOL@':'@bool_out@12','?WriteSLONG@':'@long_out@12','??$':None},'''// Every member goes once, in this order, through the one context: the empty key check first, then in mode 2 the member's reader on the input stream, in mode 3 its writer on the
+T('00675e20','CCreatureDef::Transfer','@row@12',{'?CheckCRC@':'@check@12','?ReadWithSrcChunkOverflow@':'@refill@16','?TransferBinaryIn@CDefString':'@name_in@12','?TransferBinaryIn@CExpressionSet':'@expressions_in@12','?TransferBinaryIn@CWoundMorphs':'@wounds_in@12','?TransferBinaryOut@CExpressionSet':'@expressions_out@12','?TransferBinaryOut@CWoundMorphs':'@wounds_out@12','?WriteEBOOL@':'@bool_out@12','?WriteSLONG@':'@long_out@12','??$':None},'''// Every member goes once, in this order, through the one context: the empty key check first, then in mode 2 the member's reader on the input stream, in mode 3 its writer on the
 // output stream, in any other mode nothing; the vectors are written in every mode but 2; the morph and the float range hand the whole step to their own Transfer, the stats to their virtual one.
 struct Call { char kind; const void* stream; const void* what; long value; };
 static Call g_calls[128]; static int g_n;
 static void Note(char kind, const void* stream, const void* what, long value) { if (g_n < 128) { Call& c = g_calls[g_n]; c.kind = kind; c.stream = stream; c.what = what; c.value = value; } ++g_n; }
 extern "C" void __fastcall check(const void* t, void*, const char* name) { Note(*name ? '?' : 'c', t, 0, 0); }
-extern "C" void __fastcall long_in(void*, void*, const void* s, long* v) { Note('l', s, v, 1); }
-extern "C" void __fastcall ulong_in(void*, void*, const void* s, long* v) { Note('u', s, v, 1); }
-extern "C" void __fastcall bool_in(void*, void*, const void* s, bool* v) { Note('b', s, v, 1); }
+// the readers of long, unsigned long and bool are in the row's object; they read the stream itself
+struct Stream { long a, position, b; const unsigned char* at; long c, left; }; static unsigned char g_data[256]; static int g_read;
+extern "C" void __fastcall refill(const void* s, void*, unsigned char* buffer, long size) { Note('r', s, 0, size); memcpy(buffer, g_data + g_read, size); g_read += size; }   // CDataInputStream::ReadWithSrcChunkOverflow
 extern "C" void __fastcall name_in(void* t, void*, const void* s) { Note('d', s, t, 1); }
 extern "C" void __fastcall expressions_in(void* t, void*, const void* s) { Note('X', s, t, 1); }
 extern "C" void __fastcall wounds_in(void* t, void*, const void* s) { Note('W', s, t, 1); }
@@ -43,13 +43,18 @@ struct Entry { char kind; int offset; bool pointer; };
 static const Entry g_entries[] = { '''+', '.join("{ '%s', 0x%X, %s }"%(k,o,'true' if p else 'false') for k,o,p in E)+''' };
 extern "C" void __fastcall row(void* t, void*, void* context);
 ''','''    void* table[32]; memset(table, 0, sizeof table); table[18] = (void*)Stats;
-    for (int mode = -1; mode <= 7; ++mode) {
+    for (int d = 0; d < 256; ++d) g_data[d] = (unsigned char)(d * 7 % 5 ? d * 7 + 1 : 0);       // some zero bytes, so that both bools come
+    for (int mode = -1; mode <= 7; ++mode) for (int chunk = 0; chunk < (mode == 2 ? 2 : 1); ++chunk) {      // chunk 0: nothing left in the source chunk; 1: all in it
         ++g_case;
-        unsigned char def[0x100], context[0x40], was[0x100], context_was[0x40], in, out; void* stats[2] = { table, 0 }; static char blocks[3];
+        unsigned char def[0x100], context[0x40], was[0x100], context_was[0x40], out; Stream in; memset(&in, 0x77, sizeof in); in.position = 1000; in.at = g_data; in.left = chunk ? 200 : 0; g_read = 0; void* stats[2] = { table, 0 }; static char blocks[3];
         for (int i = 0; i < 0x100; ++i) def[i] = (unsigned char)(i * 5 + 3); memset(context, 0x66, sizeof context);
         *(void**)(def + 0x28) = &blocks[0]; *(void**)(def + 0x30) = &blocks[1]; *(void**)(def + 0x38) = &blocks[2]; *(void**)(def + 0x40) = stats;
         *(int*)(context + 0x18) = mode; *(void**)(context + 0x24) = &in; *(void**)(context + 0x28) = &out; memcpy(was, def, sizeof was); memcpy(context_was, context, sizeof context_was); g_n = 0;
         row(def, 0, context);
+        if (mode == 2) {      // the image that the readers must leave: the values one after the other, in the order of the members
+            int at = 0; for (int e = 0; e < (int)(sizeof g_entries / sizeof g_entries[0]); ++e) { int o = g_entries[e].offset; if (strchr("lu", g_entries[e].kind)) { memcpy(was + o, g_data + at, 4); at += 4; } else if (g_entries[e].kind == 'b') was[o] = g_data[at++] != 0; }
+            CHECK(in.position == 1000 + (chunk ? at : 0) && in.at == g_data + (chunk ? at : 0) && in.left == (chunk ? 200 - at : 0) && g_read == (chunk ? 0 : at));
+        }
         CHECK(memcmp(was, def, sizeof was) == 0 && memcmp(context_was, context, sizeof context_was) == 0);
         int n = 0;
         for (int e = 0; e < (int)(sizeof g_entries / sizeof g_entries[0]); ++e) {
@@ -58,7 +63,8 @@ extern "C" void __fastcall row(void* t, void*, void* context);
             CHECK(c->kind == 'c' && c->stream == context); ++n; ++c;
             if (x.kind == 'S') { CHECK(c->kind == 'S' && c->stream == context && c->what == what); ++n; continue; }
             bool vector = x.kind == 'V' || x.kind == 'D';
-            if (mode == 2) { CHECK(c->kind == x.kind && c->stream == &in && c->what == what && c->value == 1); ++n; }
+            if (mode == 2 && strchr("lub", x.kind)) { if (!chunk) { CHECK(c->kind == 'r' && c->stream == &in && c->value == (x.kind == 'b' ? 1 : 4)); ++n; } }
+            else if (mode == 2) { CHECK(c->kind == x.kind && c->stream == &in && c->what == what && c->value == 1); ++n; }
             else if (mode == 3 || vector) {
                 CHECK(c->stream == &out); ++n;
                 if (strchr("lud", x.kind)) { CHECK(c->kind == 'o' && c->value == *(long*)what); }

@@ -25,35 +25,54 @@
 00477169	tail copied the wrong way round	FAIL with object
 0046ad59	room for exactly n not used	FAIL with object
 0046c022	room for exactly n not used	FAIL with object
+004022b0	height off by one	FAIL with object
+00435530	throttle test inverted	FAIL with object
+0057cdb5	array sizes	FAIL alone
 00472e83	base part not copied	FAIL with object
 00abcf10	two elements	FAIL with object
 00647357	other field	FAIL with object
 00647403	other field	FAIL with object
 00487cf0	the two pointers in the other order	FAIL with object
-005079c0	starts at region 0	FAIL with object
+004022b0	loading screen result inverted	FAIL with object
+00435530	record flag inverted in the frame test	FAIL with object
+0057cdb5	order of two arrays	FAIL alone
 00472e83	themes not copied	FAIL with object
 00abcf10	other fill value	FAIL with object
 00647357	all with the id	FAIL with object
 00647403	only the first	FAIL with object
 00487cf0	flag set	FAIL with object
-005079c0	region 0 loaded from text	FAIL with object
 00472e83	two fields swapped	FAIL with object
 00abcf10	index not stored	FAIL with object
 00647357	not cleared	FAIL with object
 00647403	skips one after a hit	FAIL with object
 00487cf0	no new view	FAIL with object
-005079c0	unknown block not skipped	FAIL with object
 00472e83	last field left out	FAIL with object
 00abcf10	stored in the next one	FAIL with object
 00647357	shown when not empty	FAIL with object
 00647403	not cleared	FAIL with object
 00487cf0	camera not reset	FAIL with object
-005079c0	other marker	FAIL with object
 00647357	handles kept	FAIL with object
 00647403	always hidden	FAIL with object
 00487cf0	flag cleared after the camera call	FAIL with object
-005079c0	state before the name	FAIL with object
-005079c0	defaults off	FAIL with object
-005079c0	block loaded from the outer context	FAIL with object
-005079c0	count written as 1	FAIL with object
-005079c0	saves when loading	FAIL with object
+00493617	text of the wrong object	FAIL with object
+00493617	split flag not copied	FAIL with object
+00493617	offset swapped	FAIL with object
+00493617	index not copied	FAIL with object
+0043f450	pointer not copied	FAIL with object
+0043f450	two references counted	FAIL with object
+0043f450	no reference counted	FAIL with object
+004364c0	inverted	FAIL with object
+004364c0	rounded	FAIL with object
+004364c0	scaled by 256	FAIL with object
+0064a3ed	lowest id	FAIL with object
+00655eea	reference not given back	FAIL with object
+0064a3ed	id not advanced	FAIL with object
+00655eea	released one too early	FAIL with object
+0064a3ed	other scale	FAIL with object
+00655eea	count block kept	FAIL with object
+0064a3ed	reference of the parameter kept	FAIL with object
+00655eea	object not destroyed	FAIL with object
+0064a3ed	script id always kept	FAIL with object
+00655eea	pointer left in the node	FAIL with object
+00655eea	returns the node before	FAIL with object
+00655eea	node not freed	FAIL with object

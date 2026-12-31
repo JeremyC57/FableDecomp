@@ -1,4 +1,49 @@
 OPEN component 3 OPEN 00472e83:- 00472eda:1 00477169:1 | engine/CEnvironmentThemeDef.h
 seeds outside the components (joined as they are) set()
-67 rows; without a text set() headers ['engine/CDisplayEngine.h', 'engine/CEnvironmentThemeDef.h', 'engine/CGame.h', 'engine/CGamePlayerInterface.h', 'engine/CPlayer.h', 'engine/CRegion.h', 'engine/CSubtitleRenderer.h', 'engine/CTCInGameMenu.h', 'engine/CUserProfileManager.h', 'engine/CVillagePeople
-76 addresses
+64 rows; without a text set() headers ['engine/CDisplayEngine.h', 'engine/CEnvironmentThemeDef.h', 'engine/CGame.h', 'engine/CGamePlayerInterface.h', 'engine/CPlayer.h', 'engine/CTCInGameMenu.h', 'engine/CUserProfileManager.h', 'engine/CVillagePeopleDef.h', 'engine/CWorld.h', 'stlport/fable_containe
+73 addresses
+LEAF lines written 7
+new 64 64 16:52:43
+C_ONE_06B rows 64 hand lines 114 self 35 names only 37 other 0 bad 0
+TABLES ok
+64
+64
+CHK {1: 37, 2: 27}
+owner	old	new	target
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/keep/ED6/e/tB2.py", line 216, in <module>
+    T('005079c0','CWorldMap::LoadGameState(CPersistContext&)','@row@12',{'?ReadWithSrc':'@overflow@16','?CheckCRC@':'@crc@12','?WriteSLONG@':'@write@12','??0CRegion@@QAE@XZ':'@region_ctor@4','??1CRegion@@QAE@XZ':'@region_dtor@4','?resize@':'@resize@16','??$Transfer@VCCharString':None,
+    ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     '??0CCharString@@QAE@XZ':'@str_ctor@4','??0CCharString@@QAE@PBDJ@Z':'@str_text@16','??1CCharString@@QAE@XZ':'@str_dtor@4','??4CCharString@@QAEABV0@ABV0':'@str_assign@12','?TransferGameState@CRegion':'@transfer@12','?SkipWhitespace@':'@skip_space@4','?ReadAsStringUntilWhitespace@':'@read_word@12',
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<57 lines>...
+        }
+        ^
+    ''')
+    ^^^^
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/keep/ED6/e/tB2.py", line 6, in T
+    _T(a,what,own or '@row@0',stubs,body,main,inc)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 19, in T
+  File "<string>", line 5, in ext
+FileNotFoundError: [Errno 2] No such file or directory: 'w/06B/on/obj/005079c0.obj'
+64 {'PASS with object': 18, 'PASS alone': 46}
+new 27 27 16:54:00
+COPYHOME rows 27 hold 27 copies without a home 155 {'too short': 57, 'found': 54, 'not found': 44} with other bytes at HEAD 14
+rc 1
+HOME_CHANGE.tsv: 004364c0 goes from strong to pick-any and has no line
+HOME_CHANGE.tsv: 0043f450 goes from strong to pick-any and has no line
+HOME_CHANGE.tsv: 00493617 goes from strong to pick-any and has no line
+CATALOG_EDITS 24
+ORACLE_EDITS 26
+MANIFEST_RELABEL 26
+LABELS 35
+ 
+ORACLE_EDITS 25
+MANIFEST_RELABEL 25
+CATALOG_EDITS 24
+DESCRIPTIVE 26
+patch files 95
+MODEL ['005814c9']
+patch applies
+REDO END
