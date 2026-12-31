@@ -1,0 +1,21 @@
+action	symbol	target	witness	note
+delete	?g_ArcCosTable@@3PAMA	013cb530	00b03ca0	respell_batch C_ONE_12A: every binder of this spelling is respelt (00b03ca0)
+delete	?g_BribedWhistleFirstMax@@3JA	0138cb9c	00929b10	respell_batch C_ONE_12A: every binder of this spelling is respelt (00929b10)
+delete	?g_BribedWhistleFirstMin@@3JA	0138cb98	00929b10	respell_batch C_ONE_12A: every binder of this spelling is respelt (00929b10)
+delete	?g_BribedWhistleRepeatMax@@3JA	0138cba4	00929b10	respell_batch C_ONE_12A: every binder of this spelling is respelt (00929b10)
+delete	?g_BribedWhistleRepeatMin@@3JA	0138cba0	00929b10	respell_batch C_ONE_12A: every binder of this spelling is respelt (00929b10)
+delete	?g_CCharStringInstanceCount@@3JA	013bd800	0099ed10	respell_batch C_ONE_12A: every binder of this spelling is respelt (0099ed10)
+delete	?g_CCharStringInstanceCount_013BD800@@3HA	013bd800	0099ebf0	respell_batch C_ONE_12A: every binder of this spelling is respelt (00859040,0099ebf0)
+delete	?g_DrunkennessSoberRate@@3MA	0137cbd8	0057cb7e	respell_batch C_ONE_12A: every binder of this spelling is respelt (0057cb7e)
+delete	?g_FramesPerSecond@@3JA	01375550	006d8580	respell_batch C_ONE_12A: every binder of this spelling is respelt (006d8580)
+delete	?g_InvalidSoundHandle@@3KA	0129d25c	0078ebf0	respell_batch C_ONE_12A: every binder of this spelling is respelt (005ea950,0066a920,0066ace0,0066b080,0066b120,0066bd00,0066bdf0,006ddcd0,006de080,006de8c0,006e3580,0078ebf0,007940f0,0079ce80,0079de00,007a0400,007a0490,007a09b0,007a4090,007e51d0,007e60f0,007e7880,00836810,00836840,00891170,008a09b0,008a0a20,008da990,008dd6e0,00929b10)
+delete	?g_InvalidSoundHandle@@3KB	0129d25c	0066b370	respell_batch C_ONE_12A: every binder of this spelling is respelt (0066a9e0,0066b370,008ef200)
+delete	?g_bSoundEnabled@@3_NA	0137e974	0066bd00	respell_batch C_ONE_12A: every binder of this spelling is respelt (0066a9e0,0066b370,0066bd00,0066bdf0)
+delete	?g_framesPerSecond@@3JA	01375550	0057cb7e	respell_batch C_ONE_12A: every binder of this spelling is respelt (0057cb7e,0075aec0,008c6db0)
+delete	?g_soundsEnabledFlag@@3EA	0137e974	0088f620	respell_batch C_ONE_12A: every binder of this spelling is respelt (0088f620)
+add	?pints_per_hour@?1??ProcessDrunkenness@CTCHeroStats@@QAEXXZ@4MA	0137cbd8	0057cb7e	respell_batch C_ONE_12A: the PDB spelling, bound by 0057cb7e
+add	?EnableCriteriaSounds@CTCSoundPlayer@@0_NA	0137e974	0066a9e0	respell_batch C_ONE_12A: the PDB spelling, bound by 0066a9e0
+add	?MAX_FRAMES_TILL_START@?A0x022b7114@@3JA	0138cb9c	00929b10	respell_batch C_ONE_12A: the PDB spelling, bound by 00929b10
+add	?MIN_FRAMES_TILL_START@?A0x022b7114@@3JA	0138cb98	00929b10	respell_batch C_ONE_12A: the PDB spelling, bound by 00929b10
+add	?MAX_FRAMES_TILL_REPEAT@?A0x022b7114@@3JA	0138cba4	00929b10	respell_batch C_ONE_12A: the PDB spelling, bound by 00929b10
+add	?MIN_FRAMES_TILL_REPEAT@?A0x022b7114@@3JA	0138cba0	00929b10	respell_batch C_ONE_12A: the PDB spelling, bound by 00929b10

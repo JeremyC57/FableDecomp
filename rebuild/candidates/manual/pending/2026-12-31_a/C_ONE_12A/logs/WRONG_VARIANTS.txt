@@ -1,0 +1,29 @@
+0075aec0	time not divided	FAIL with object
+006d8580	decay per second	FAIL with object
+0057cb7e	day speed left out	FAIL with object
+008c6db0	lead of one frame	FAIL with object
+0075aec0	time of half a frame	FAIL with object
+006d8580	decay added	FAIL with object
+0057cb7e	12 hours	FAIL with object
+008c6db0	lead without frame rate	FAIL with object
+0075aec0	position without offset	FAIL with object
+006d8580	two seconds	FAIL with object
+0057cb7e	static 2	FAIL with object
+008c6db0	lead backwards	FAIL with object
+0075aec0	rows exchanged	FAIL with object
+006d8580	limit without frame rate	FAIL with object
+0057cb7e	drain per second	FAIL with object
+008c6db0	aim not flattened	FAIL with object
+0075aec0	offset not turned	FAIL with object
+006d8580	limit subtracted	FAIL with object
+0057cb7e	vomit wait in frames	FAIL with object
+008c6db0	90 degrees allowed	FAIL with object
+006d8580	at the limit	FAIL with object
+0057cb7e	vomit sobering per second	FAIL with object
+008c6db0	turn the other way	FAIL with object
+006d8580	no lower limit	FAIL with object
+0057cb7e	handle reset later	FAIL with object
+008c6db0	troll not ignored	FAIL with object
+006d8580	decrease on equal	FAIL with object
+0057cb7e	at the vomit frame	FAIL with object
+006d8580	last value not kept	FAIL with object

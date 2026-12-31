@@ -1,0 +1,6 @@
+lines out 14 of 14
+orphan_check rc 0
+  ?g_bSoundEnabled@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_framesPerSecond@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_soundsEnabledFlag@@3EA: 0 landed objects define or reference it, 0 not cleared
+symbol	row	use	verdict

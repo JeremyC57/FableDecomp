@@ -1,0 +1,7 @@
+action	address	symbol	basis	note
+add	0129d25c	?INVALID_SAMPLE_ID@@3KB	best-evidence	.rdata, value 0xFFFFFFFF, read-only; CTCWife::CurrentSexCutsceneSampleID (unsigned long, Ego_r type records) is set from it and compared with it; the functions of CTCSoundPlayer that return a sample return it when nothing plays. In none of Ego_r.pdb, FableWin.pdb, Ego_d.pdb, the GameCODA SDK and refs/: descriptive
+delete	0137cbd8	?g_DrunkennessSoberRate@@3MA	proven-name	the name is ?pints_per_hour@?1??ProcessDrunkenness@CTCHeroStats@@QAEXXZ@4MA (static of the function in rebuild/oracles/local_statics.tsv) was:?g_DrunkennessSoberRate@@3MA
+delete	0138cb98	?g_BribedWhistleFirstMin@@3JA	proven-name	the name is ?MIN_FRAMES_TILL_START@?A0x022b7114@@3JA (PDB name set, file hash apart) was:?g_BribedWhistleFirstMin@@3JA
+delete	0138cb9c	?g_BribedWhistleFirstMax@@3JA	proven-name	the name is ?MAX_FRAMES_TILL_START@?A0x022b7114@@3JA (PDB name set, file hash apart) was:?g_BribedWhistleFirstMax@@3JA
+delete	0138cba0	?g_BribedWhistleRepeatMin@@3JA	proven-name	the name is ?MIN_FRAMES_TILL_REPEAT@?A0x022b7114@@3JA (PDB name set, file hash apart) was:?g_BribedWhistleRepeatMin@@3JA
+delete	0138cba4	?g_BribedWhistleRepeatMax@@3JA	proven-name	the name is ?MAX_FRAMES_TILL_REPEAT@?A0x022b7114@@3JA (PDB name set, file hash apart) was:?g_BribedWhistleRepeatMax@@3JA

@@ -1,0 +1,5 @@
+row	symbol	size	refers	n_same	n_other	forms	same_examples	other_examples	kit_rows_at_HEAD
+0057cb7e	?GetConstantFPS@CMainGameComponent@@SIJXZ	6	no	504	0	6x504	00415fc1 00415fd3 0041674a 004167a7		006de280:6 007a09b0:6
+006d8580	?GetConstantFPS@CMainGameComponent@@SIJXZ	6	no	504	0	6x504	00415fc1 00415fd3 0041674a 004167a7		006de280:6 007a09b0:6
+0075aec0	?GetConstantFPS@CMainGameComponent@@SIJXZ	6	no	504	0	6x504	00415fc1 00415fd3 0041674a 004167a7		006de280:6 007a09b0:6
+008c6db0	?GetConstantFPS@CMainGameComponent@@SIJXZ	6	no	504	0	6x504	00415fc1 00415fd3 0041674a 004167a7		006de280:6 007a09b0:6

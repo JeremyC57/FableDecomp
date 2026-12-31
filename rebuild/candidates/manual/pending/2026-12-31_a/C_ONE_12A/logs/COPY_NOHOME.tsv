@@ -1,0 +1,5 @@
+address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_in_objects_at_HEAD	note
+0057cb7e	?GetConstantFPS@CMainGameComponent@@SIJXZ	6	too short	-	7	0	-
+006d8580	?GetConstantFPS@CMainGameComponent@@SIJXZ	6	too short	-	7	0	-
+0075aec0	?GetConstantFPS@CMainGameComponent@@SIJXZ	6	too short	-	7	0	-
+008c6db0	?GetConstantFPS@CMainGameComponent@@SIJXZ	6	too short	-	7	0	-

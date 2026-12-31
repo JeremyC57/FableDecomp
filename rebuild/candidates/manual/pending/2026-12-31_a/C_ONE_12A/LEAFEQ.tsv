@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+0057cb7e	?ProcessDrunkenness@CTCHeroStats@@QAEXXZ	?ProcessDrunkenness@CTCHeroStats@@QAEXXZ	?g_framesPerSecond@@3JA	?ConstantFPS@CMainGameComponent@@1JA
+0057cb7e	?ProcessDrunkenness@CTCHeroStats@@QAEXXZ	?ProcessDrunkenness@CTCHeroStats@@QAEXXZ	?g_DrunkennessSoberRate@@3MA	?pints_per_hour@?1??ProcessDrunkenness@CTCHeroStats@@QAEXXZ@4MA
+0066bc10	?GetPotentialCriteriaStrings@CTCSoundPlayer@@AAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	?GetPotentialCriteriaStrings@CTCSoundPlayer@@AAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+006d8580	?FrameUpdate@CTCHeroExperience@@UAEXXZ	?FrameUpdate@CTCHeroExperience@@UAEXXZ	?g_FramesPerSecond@@3JA	?ConstantFPS@CMainGameComponent@@1JA
+006de280	?TerminateMinigame@CTCTrophy@@AAEXXZ	?TerminateMinigame@CTCTrophy@@AAEXXZ
+0075aec0	?Move@CTCPhysicsRigidBody@@UAEXXZ	?Move@CTCPhysicsRigidBody@@UAEXXZ	?g_framesPerSecond@@3JA	?ConstantFPS@CMainGameComponent@@1JA
+008c6db0	?PerformAction@CCreatureAction_IceTrollIcicleAttack@@UAEXXZ	?PerformAction@CCreatureAction_IceTrollIcicleAttack@@UAEXXZ	?g_framesPerSecond@@3JA	?ConstantFPS@CMainGameComponent@@1JA
