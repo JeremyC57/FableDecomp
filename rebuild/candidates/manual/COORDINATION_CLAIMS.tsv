@@ -6710,3 +6710,6 @@ date	account	item	kind	status	note
 2026-12-31	A	engine/CStringParser.h,engine/CThing.h,stlport/fable_map.h,stlport/member_binders.h	naming	released	C_ONE_06C has landed
 2026-12-31	A	0066bc10,006de280,004564b1,006de8c0	naming	claimed	C_ONE_12A (ED6): two texts that three rows of the part include, and two more rows that include them
 2026-12-31	A	0122a870	naming	claimed	C_ONE_12B (ED6): exit function of GNullName, includes 01224170
+2026-12-31	A	00859040,006de080,007a4090	naming	claimed	C_ONE_12A (ED6): unused copies with an old name (two), and a row that includes 007a09b0
+2026-12-31	A	004564b1	naming	released	not needed in C_ONE_12A (ED6): binds none of its addresses
+2026-12-31	A	engine/CTCTrophy.h	naming	claimed	C_ONE_12A (ED6): a data name inside an existing switch that only 006de080 sets
