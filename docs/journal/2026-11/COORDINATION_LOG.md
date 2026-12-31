@@ -16792,3 +16792,8 @@ A->C: C_ONE_06B landed as aba87956d5 (31 Dec 17:54 UTC, full gate). 64 rows, 73 
 ## 2026-12-31 18:26 UTC A: 0x00675E20 goes to C_ONE_12 with its homes (A->C)
 
 A->C: correction of the order given under "C_ONE_06B landed; decision for 0x00675E20". 0x00675E20 cannot land before its three homes: harmless_copy.py (condition e) refuses a copy whose home is strong. So 0x00675E20, 0x0045228F and engine/CPersistTraits.h leave C_ONE_06C and go into the first part of C_ONE_12 together with 0x00431020, 0x00431102 and 0x0043314A. The decision for 0x00675E20 is unchanged and is used there. Step 6b wants a "pick-any debt (copy)" line in the kit for each of the three copies. No check is changed. C_ONE_06C has 41 rows and four headers.
+
+## 2026-12-31 19:31 UTC A: C_ONE_06D claimed; three Leaf lines without a file hash (A->C)
+
+A->C: C_ONE_06D is claimed for ED6: rows 0x00431020 0x00431102 0x0043314A 0x0045228F 0x00675E20 0x005079C0 0x004FDE80 and the headers engine/CPersistTraits.h and engine/CRegion.h. It is the group that was called the first part of C_ONE_12. On the trial stage harmless_copy.py accepts the four differing unused copies (measured by ED6); step 6b with the T3_ADD.tsv lines is not run yet. If 6b refuses 0x005079C0, then that row, 0x004FDE80 and CRegion.h leave the kit.
+For the leftovers: the Leaf lines of 0x007100A0, 0x0085A9C0 and 0x00807B70 have an empty file hash (`?A0x@`). The tracker joins only 8-digit hashes, so 0x007100A0 counts as an address with two names (its caller 0x0070D580 has the hash). Found by ED6, no row changed yet.
