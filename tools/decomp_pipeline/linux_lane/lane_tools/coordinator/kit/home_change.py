@@ -394,6 +394,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00a16960',   # compiler-generated copy constructor of CNavQuadTreeMap in Ego_r.pdb and FableWin.pdb, no source line (C_ONE_11)
        '0049c9b0', '00960f80',   # inline: CWorld::SetGuildSealRecallPos world.hpp 596 (FableWin.pdb), the constructor of CThingFilter_IsOpinionSourceWithFreshDeed written in its class body, line 52 but behind the file's last ordinary function (C_ONE_13)
        '00bc9b80', '00bc9c30',   # inline in their headers (FableWin.pdb): CEngineTreeFilerBase::FindID engine_tree_filer.hpp 329-350, the constructor of CEngineSubPrimitiveSpriteTrail engine_primitive_manager_sprite_trails.hpp 80 (C_NCURE_14)
+       '00aeb2d0',   # NOT inline in retail: CParticleEmitterList::FindVisible is particle_engine.cpp 316-366; pick-any only because PreparePrimitives (0x00AEB990, same .cpp file) is equal to Fable.exe only with this body in its unit (244 bytes, 259 when it is only declared), so its object holds an identical copy; strong again when the two are one unit (C_ONE_11)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
