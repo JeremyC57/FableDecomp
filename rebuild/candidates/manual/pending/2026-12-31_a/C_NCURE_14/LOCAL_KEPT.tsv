@@ -1,0 +1,65 @@
+# C_NCURE_14
+00caf230	CBaseList	the shared header's CGenericList and this file's are the same template: C2953; the whole DirectShow base group would have to move at once
+00d2ed20	ETextGroupSelectionMethod	engine/ETextGroupSelectionMethod.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d2ed20	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d2ed20	EHeroAbility	engine/EHeroAbility.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d321c0	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d39330	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d4a270	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d4a270	ETextGroupSelectionMethod	engine/ETextGroupSelectionMethod.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d4a270	EScriptEntityMoveType	engine/EScriptEntityMoveType.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d4a270	EHeroAbility	engine/EHeroAbility.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d4c720	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d4c720	ETextGroupSelectionMethod	engine/ETextGroupSelectionMethod.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d4c720	EScriptEntityMoveType	engine/EScriptEntityMoveType.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d4efe0	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d4efe0	ETextGroupSelectionMethod	engine/ETextGroupSelectionMethod.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d4efe0	EScriptEntityMoveType	engine/EScriptEntityMoveType.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d4efe0	EHeroAbility	engine/EHeroAbility.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00d51520	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00de6730	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00e0a820	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00e137b0	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00e6bc50	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00e6bc50	ETextGroupSelectionMethod	engine/ETextGroupSelectionMethod.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00e78100	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00e87030	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00e87030	ETextGroupSelectionMethod	engine/ETextGroupSelectionMethod.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00e87030	EScriptEntityMoveType	engine/EScriptEntityMoveType.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00e87030	EHeroAbility	engine/EHeroAbility.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00e87030	CIsVariableFalse	engine/CIsVariableFalse.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00e8a2b0	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00ed5f50	EScriptAIPriority	engine/EScriptAIPriority.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+00ed5f50	EScriptEntityMoveType	engine/EScriptEntityMoveType.h gives the same own bytes and the same copies (tried); a changed source text would ask for a test of the whole cutscene function, so HEAD's text stays until that test is written (adopted text: var/enum)
+0121f86f	CAIStateGroup_MinionFindPersonalSpace	the shared class has no GetName and no Alloc, the only members this row uses
+0121f86f	CAIStateGroup_MinionGuardReactToPlayerWithWeapon	the shared header does not compile in this file: C2653 C2065
+0121f86f	CAIStateGroup_MinionGuardReactToBodyFoundMessage	the shared class has no GetName, the only members this row uses
+0121f86f	CAIStateGroup_BanditSitRoundCampfire	the shared class has no GetName and no Alloc, the only members this row uses
+0121f86f	CAIStateGroup_MinionFaceHero	the shared header does not compile in this file: C2653 C2065
+0121f86f	CAIStateGroup_MinionPutOutFires	the shared header does not compile in this file: C2653 C2065
+0121f86f	CAIStateGroup_MinionReactToCorpse	the shared class has no GetName and no Alloc, the only members this row uses
+0121f86f	CAIStateGroup_MinionSitAtWork	the shared class has no GetName, the only members this row uses
+0121f86f	CAIStateGroup_MinionSitAtHome	the shared class has no GetName, the only members this row uses
+0121f86f	CAIStateGroup_MinionSitAtSchool	the shared header does not compile in this file: C2118
+0121f86f	CAIStateGroup_MinionMotherProtectFamily	the shared header does not compile in this file: C2653 C2065
+0121f86f	CAIStateGroup_ChickenPanic	the shared class has no GetName and no Alloc, the only members this row uses
+0121f86f	CAIStateGroup_BirdStartled	the shared class has no GetName and no Alloc, the only members this row uses
+0121f86f	CAIStateGroup_NonVillageGuardPatrol	the shared header does not compile in this file: C2653 C2065
+0121f86f	CAIStateGroup_VillageTaskSecuritySweep	the shared header does not compile in this file: C2653 C2065
+0121f86f	CAIStateGroup_TellStory	the shared header does not compile in this file: C2118
+0121f86f	CAIStateGroup_WorkInWarehouse	the shared class has no GetName, the only members this row uses
+0121f86f	CAIStateGroup_SitForMeal	the shared class has no GetName and no Alloc, the only members this row uses
+0121f86f	CAIStateGroup_StayNearFoodHall	the shared class has no GetName, the only members this row uses
+0121f86f	CAIStateGroup_MinionHawkingFromStall	the shared class has no GetName, the only members this row uses
+0121f86f	CAIStateGroup_GameMaster	the shared header does not compile in this file: C2118
+0121f86f	CAIStateGroup_NymphAttack	the shared class has no GetName and no Alloc, the only members this row uses
+0121f86f	CAIStateGroup_JackOfBladesStage3	the shared class has no GetName and no Alloc, the only members this row uses
+0121f86f	CAIStateGroup_VersusRockTroll	the shared class has no GetName and no Alloc, the only members this row uses
+0121f86f	CAIStateGroup_CreatureSeekEnemyUnderground	the shared class has no GetName and no Alloc, the only members this row uses
+0121f86f	CAIStateGroup_MinionBehaviourSad	the shared header does not compile in this file: C2146 C2433 C2501
+0121f86f	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral	the shared class has no GetName, the only members this row uses
+0121f86f	CAIStateGroup_ScreamerPursueTarget	the shared class has no GetName and no Alloc, the only members this row uses
+0121f86f	CAIStateGroup_OpenAndCloseShop	the shared header does not compile in this file: C2653 C2065
+0121f86f	CAIStateGroup_ShopkeeperWatchPlayer	the shared header does not compile in this file: C2118
+0121f86f	CAIStateGroup_MinionGuardFollowPlayer	the shared class has no GetName and no Alloc, the only members this row uses
+00caf230	CCmdQueue	the shared header brings its own _GUID and IDispatch models: C2011, C2061; the whole DirectShow base group would have to move at once

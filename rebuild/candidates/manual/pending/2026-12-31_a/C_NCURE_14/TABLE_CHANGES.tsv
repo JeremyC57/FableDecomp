@@ -1,0 +1,38 @@
+action	symbol	target	witness	note
+delete	?Dtor@CGPUScratchBufferTextureManager@@QAEXXZ	00f37570	00f388d0	respell_batch C_NCURE_14: every binder of this spelling is respelt (00f388d0)
+delete	?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@QAEXPAVCElement@CDataMarkerOutput@@ABV34@ABU__false_type@2@I_N@Z	00cdbdc0	00cdbf10	respell_batch C_NCURE_14: every binder of this spelling is respelt (00cdbdc0,00cdbf10)
+delete	@SubPrim_dtor@4	0099a300	00bb1760	respell_batch C_NCURE_14: every binder of this spelling is respelt (00bb1760)
+delete	@SubPrim_opdelete@4	00beb550	00bb1760	respell_batch C_NCURE_14: every binder of this spelling is respelt (00bb1760)
+add	?Insert@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QAEXABJABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z	00aea6f0	00aea6f0	respell_batch C_NCURE_14: the PDB spelling, bound by 00aea6f0
+add	??0CComponentInstance@NParticleEngine@@QAE@XZ	00af6550	00af6550	respell_batch C_NCURE_14: the PDB spelling, bound by 00af6550
+add	??_GCComponentInstance@NParticleEngine@@UAEPAXI@Z	00af6b90	00af6b90	respell_batch C_NCURE_14: the PDB spelling, bound by 00af6b90
+add	?GetComponentCost@CPSCRenderSprite@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00af90c0	00af90c0	respell_batch C_NCURE_14: the PDB spelling, bound by 00af90c0
+add	?resize@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXI@Z	00afe980	00afe980	respell_batch C_NCURE_14: the PDB spelling, bound by 00afe980
+add	?SetPrimitiveInfo@CParticle@NParticleEngine@@QAEXJJABVCEnginePrimitiveHandle@@J@Z	00afe9b0	00afe9b0	respell_batch C_NCURE_14: the PDB spelling, bound by 00afe9b0
+add	?GetComponentCost@CPSCRenderMesh@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b00db0	00b00db0	respell_batch C_NCURE_14: the PDB spelling, bound by 00b00db0
+add	?Render@CEnginePrimitiveRenderer2D@@UAEXABVCEngineComponentRenderParams@@@Z	00b4a700	00b4a700	respell_batch C_NCURE_14: the PDB spelling, bound by 00b4a700
+add	??_GCEngineSubPrimitive2DSprite@@UAEPAXI@Z	00bb1760	00bb1760	respell_batch C_NCURE_14: the PDB spelling, bound by 00bb1760
+add	?FindID@CEngineTreeFilerBase@@QAEKPAK@Z	00bc9b80	00bc9b80	respell_batch C_NCURE_14: the PDB spelling, bound by 00bc9b80
+add	??0CEngineSubPrimitiveSpriteTrail@@QAE@PAVCEngineInternalPrimitiveSpriteTrail@@@Z	00bc9c30	00bc9c30	respell_batch C_NCURE_14: the PDB spelling, bound by 00bc9c30
+add	?CalcBoundingSphereAndFadeDistanceFromChildren@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ	00bdf100	00bdf100	respell_batch C_NCURE_14: the PDB spelling, bound by 00bdf100
+add	??_GCSalSwVoice@@UAEPAXI@Z	00c3f640	00c3f640	respell_batch C_NCURE_14: the PDB spelling, bound by 00c3f640
+add	??_GCRegistryKey@@UAEPAXI@Z	00c739c0	00c739c0	respell_batch C_NCURE_14: the PDB spelling, bound by 00c739c0
+add	??_GCFloatDiffuser@@UAEPAXI@Z	00c754a0	00c754a0	respell_batch C_NCURE_14: the PDB spelling, bound by 00c754a0
+add	?push_back@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@QAEXABVCElement@CDataMarkerOutput@@@Z	00cdbf10	00cdbf10	respell_batch C_NCURE_14: the PDB spelling, bound by 00cdbf10
+add	?Main@CEndGameScythe@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ	00d2ed20	00d2ed20	respell_batch C_NCURE_14: the PDB spelling, bound by 00d2ed20
+add	?Init@CQ_FireHeartScript@NScript@@UAEXXZ	00d347b0	00d347b0	respell_batch C_NCURE_14: the PDB spelling, bound by 00d347b0
+add	?Main@CCombatApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ	00d4a270	00d4a270	respell_batch C_NCURE_14: the PDB spelling, bound by 00d4a270
+add	?Main@CSkillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ	00d4c720	00d4c720	respell_batch C_NCURE_14: the PDB spelling, bound by 00d4c720
+add	?Main@CWillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ	00d4efe0	00d4efe0	respell_batch C_NCURE_14: the PDB spelling, bound by 00d4efe0
+add	?Main@CQ_GuildTrainingPreMeleeScript@NScript@@UAEXXZ	00d51520	00d51520	respell_batch C_NCURE_14: the PDB spelling, bound by 00d51520
+add	?Main@CScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@EAEXXZ	00d643a0	00d643a0	respell_batch C_NCURE_14: the PDB spelling, bound by 00d643a0
+add	?Main@CScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@EAEXXZ	00d67270	00d67270	respell_batch C_NCURE_14: the PDB spelling, bound by 00d67270
+add	?Main@CQ_RansomVictimChiefsHouseScript@NScript@@UAEXXZ	00debef0	00debef0	respell_batch C_NCURE_14: the PDB spelling, bound by 00debef0
+add	??_GCV_AmbushScamScript@NScript@@UAEPAXI@Z	00e322f0	00e322f0	respell_batch C_NCURE_14: the PDB spelling, bound by 00e322f0
+add	?Main@CKickedChicken@CV_ChickenKickingScript@NScript@@EAEXXZ	00e64210	00e64210	respell_batch C_NCURE_14: the PDB spelling, bound by 00e64210
+add	?Main@CCOE_AcolyteEvil@CV_ChapelOfEvilScript@NScript@@EAEXXZ	00e6bc50	00e6bc50	respell_batch C_NCURE_14: the PDB spelling, bound by 00e6bc50
+add	?Main@CTyler@CV_FisticuffsClubScript@NScript@@EAEXXZ	00e87030	00e87030	respell_batch C_NCURE_14: the PDB spelling, bound by 00e87030
+add	?Main@CSwordCrowd@CV_SwordInTheStoneScript@NScript@@EAEXXZ	00ed5f50	00ed5f50	respell_batch C_NCURE_14: the PDB spelling, bound by 00ed5f50
+add	??1?$vector@UCResourcePage@CGPUScratchBufferTextureManager@@V?$allocator@UCResourcePage@CGPUScratchBufferTextureManager@@@std@@@std@@QAE@XZ	00f386d0	00f386d0	respell_batch C_NCURE_14: the PDB spelling, bound by 00f386d0
+add	??_GCGPUScratchBufferTextureManager@@UAEPAXI@Z	00f388d0	00f388d0	respell_batch C_NCURE_14: the PDB spelling, bound by 00f388d0
+add	?resize@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXI@Z	00f3fb60	00f3fb60	respell_batch C_NCURE_14: the PDB spelling, bound by 00f3fb60

@@ -1,0 +1,51 @@
+[gate_slot] slot 1 08:00:00 nice -n 10 bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh $S/codex_review/kits/C_NCURE_14 $S/lanes/ED2/out_C_NCURE_14
+fatal: not a git repository (or any of the parent directories): .git
+[step 0] 08:00:02 +1s
+[step 0b] 08:00:12 +11s
+[step 0e] 08:00:18 +17s
+header snapshot: 227 staged sources / tests (0 new); HDR_AS_HEAD 58 rows
+[step 1] 08:00:23 +22s
+include_gate: 227 changed path(s), 19 includer line(s) (0 not carried, 0 flags_differ); 21 src/compiled include(s) checked in 277 file(s)
+placeholder_gate: 242 staged files, 0 new placeholder identifiers
+[step 1e] 08:00:47 +46s
+header policy: 227 staged sources / tests, 0 gained warnings, 265 notes (HDR_GATE.txt)
+[step 1b] 08:00:48 +47s
+catalog edits 3
+oracle edits 1
+rows: 0; owners: 131
+[step 2] 08:00:48 +47s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 1 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 08:00:53 +52s
+strict headers: 131 rows, 58 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 131 owners, 0 the regrade refuses
+[step 3] 08:00:56 +55s
+table lines 37 to apply; 0 adds already in the table
+{'delete': 4, 'add': 33} misses 0
+multi-target before 11 after 11 new []
+self_symbols lines added 87 replaced (in-place rows) 39
+descriptive lines added/replaced 1 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 745, now 745; widened or new 0
+respelt selves 90; descriptive lines left on an old spelling 0
+names with several addresses: 11 (HEAD 11)
+[step 3b] 08:00:57 +56s
+# residual binders: 0
+[step 8] 08:00:58 +57s
+moves 8 expected 7
+UNEXPECTED 0122a20a ('agree_std', 'standin')
+UNEXPECTED 00cdbdc0 ('split_unknown', 'agree_descriptive')
+MOVE	00401400	split_fixable	->	agree_pdb	1	??_I@YGXPAXIHP6EX0@Z@Z
+MOVE	0099a300	split_fixable	->	agree_pdb	1	??1CBaseClassNonCopyable@@MAE@XZ
+MOVE	00bb1760	rtti_identified	->	agree_pdb	1	??_GCEngineSubPrimitive2DSprite@@UAEPAXI@Z
+MOVE	00beb550	split_fixable	->	agree_pdb	1	??3CEngineSubPrimitiveBase@@SIXPAX@Z
+MOVE	00cdbdc0	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@IAEXPAVCElement@CDataMarkerOutput@@ABV34@ABU__false_type@2@I_N@Z
+MOVE	00f37570	split_fixable	->	agree_pdb	1	??1CGPUScratchBufferTextureManager@@UAE@XZ
+MOVE	00f388d0	rtti_identified	->	agree_pdb	1	??_GCGPUScratchBufferTextureManager@@UAEPAXI@Z
+MOVE	0122a20a	agree_std	->	standin	1	_$E2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step stop] 08:01:10 +69s
+CHAIN_STOP tracker

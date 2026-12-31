@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00cdbdc0	?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@IAEXPAVCElement@CDataMarkerOutput@@ABV34@ABU__false_type@2@I_N@Z	one-source:caller-binding	STLport 4.6 std::vector::_M_insert_overflow for CDataMarkerOutput::CElement; push_back 0x00CDBF10, in this kit, calls it; protected in STLport and in the instances that the PDB files have, HEAD had it public; in none of the three PDB files (raw search)

@@ -1,0 +1,131 @@
+00401400	ALONE	
+00ae9450	NEEDS	LNK2019: unresolved external symbol @GoneOfT@4 referenced in function _main ; LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 2 unresolved externals
+00aea6f0	NEEDS	LNK2019: unresolved external symbol @Row@16 referenced in function _main ; LNK1120: 1 unresolved externals
+00af28c0	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00af5090	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00af6550	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 2 unresolved externals
+00af6920	NEEDS	LNK2019: unresolved external symbol @Row@16 referenced in function _main ; LNK2019: unresolved external symbol _OwnTable referenced in function "bool __cdecl Is(struct Pair const &,int)" (?Is@@YA_NABUPair@@H@Z) ; LNK1120: 2 unresolved externals
+00af6980	NEEDS	LNK2019: unresolved external symbol @Row@16 referenced in function _main ; LNK2019: unresolved external symbol _OwnTable referenced in function "bool __cdecl Is(struct Pair const &,int)" (?Is@@YA_NABUPair@@H@Z) ; LNK1120: 2 unresolved externals
+00af6b90	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00af90c0	NEEDS	LNK2019: unresolved external symbol @Row@24 referenced in function _main ; LNK1120: 1 unresolved externals
+00afe980	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00afe9b0	NEEDS	LNK2019: unresolved external symbol @Row@24 referenced in function _main ; LNK1120: 1 unresolved externals
+00b00db0	NEEDS	LNK2019: unresolved external symbol @Row@24 referenced in function _main ; LNK1120: 1 unresolved externals
+00b21a50	NEEDS	LNK2019: unresolved external symbol @Row@16 referenced in function "void __cdecl Run(int,int,int,int,int,int)" (?Run@@YAXHHHHHH@Z) ; LNK1120: 1 unresolved externals
+00b2f240	NEEDS	LNK2019: unresolved external symbol @Row@20 referenced in function _main ; LNK1120: 1 unresolved externals
+00b39fb0	NEEDS	LNK2019: unresolved external symbol @Row@16 referenced in function _main ; LNK1120: 1 unresolved externals
+00b3eca0	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00b4a700	ALONE	
+00b665e0	ALONE	
+00b6c050	NEEDS	LNK2019: unresolved external symbol @Row@16 referenced in function _main ; LNK1120: 1 unresolved externals
+00b73760	ALONE	
+00b8ec90	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00b8f950	NEEDS	LNK2019: unresolved external symbol @Row@16 referenced in function _main ; LNK1120: 1 unresolved externals
+00b935c0	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK2019: unresolved external symbol _HandleTable referenced in function _main ; LNK1120: 2 unresolved externals
+00b93660	NEEDS	LNK2019: unresolved external symbol _HandleTable referenced in function "void __fastcall Going(struct Primitive *,int,struct Handle *)" (?Go ; LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 2 unresolved externals
+00b93f40	NEEDS	LNK2019: unresolved external symbol @Row@16 referenced in function _main ; LNK1120: 1 unresolved externals
+00b94060	NEEDS	LNK2019: unresolved external symbol @Row@16 referenced in function _main ; LNK1120: 1 unresolved externals
+00b942a0	NEEDS	LNK2019: unresolved external symbol @Row@24 referenced in function _main ; LNK1120: 1 unresolved externals
+00b943f0	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00b975e0	NEEDS	LNK2019: unresolved external symbol @Row@20 referenced in function _main ; LNK1120: 1 unresolved externals
+00b985d0	NEEDS	LNK2019: unresolved external symbol @Row@20 referenced in function _main ; LNK1120: 1 unresolved externals
+00bace50	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 2 unresolved externals
+00bb1760	NEEDS	LNK2019: unresolved external symbol @Destroy@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00bbc130	NEEDS	LNK2019: unresolved external symbol _SubTable referenced in function "void __cdecl Drawn(char,struct Manager *,struct Sub *,int)" (?Drawn@@Y ; LNK2019: unresolved external symbol @Row@20 referenced in function _main ; LNK1120: 2 unresolved externals
+00bbdad0	NEEDS	LNK2019: unresolved external symbol _HandleTable referenced in function _main ; LNK2019: unresolved external symbol @Row@20 referenced in function _main ; LNK1120: 2 unresolved externals
+00bc9b80	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00bc9c30	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 2 unresolved externals
+00bd8dc0	NEEDS	LNK2019: unresolved external symbol @Row@20 referenced in function _main ; LNK1120: 1 unresolved externals
+00bdf100	ALONE	
+00c3ce50	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 2 unresolved externals
+00c3d7b0	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function @BaseGone@8 ; LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 2 unresolved externals
+00c3dcd0	NEEDS	LNK2019: unresolved external symbol _ListenerTable referenced in function _main ; LNK2019: unresolved external symbol @Row@8 referenced in function "void * __cdecl Run(long)" (?Run@@YAPAXJ@Z) ; LNK1120: 2 unresolved externals
+00c3f600	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 2 unresolved externals
+00c3f640	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00c3f760	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function @BufferMake@8 ; LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 2 unresolved externals
+00c73790	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 2 unresolved externals
+00c739c0	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 2 unresolved externals
+00c74f60	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 2 unresolved externals
+00c754a0	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00c94490	NEEDS	LNK2019: unresolved external symbol @Row@20 referenced in function _main ; LNK1120: 1 unresolved externals
+00caf230	NEEDS	LNK2019: unresolved external symbol _TableB referenced in function $L2125 ; LNK2019: unresolved external symbol _TableA referenced in function $L2125 ; LNK2019: unresolved external symbol @Row@64 referenced in function "void __cdecl Run(short,double,char const *,long)" (?Run@@YAXFNPBDJ@Z) ; LNK1120: 3 unresolved externals
+00cb66e0	NEEDS	LNK2019: unresolved external symbol @Row@16 referenced in function _main ; LNK1120: 1 unresolved externals
+00cb8170	NEEDS	LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 1 unresolved externals
+00cd34c5	NEEDS	LNK2019: unresolved external symbol @Row@20 referenced in function _main ; LNK1120: 1 unresolved externals
+00cd4ac0	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol _Row referenced in function _main ; LNK1120: 2 unresolved externals
+00cd4b20	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol _Row referenced in function _main ; LNK1120: 2 unresolved externals
+00cd4b80	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol _Row referenced in function _main ; LNK1120: 2 unresolved externals
+00cdbdc0	NEEDS	LNK2019: unresolved external symbol @Row@28 referenced in function _main ; LNK1120: 1 unresolved externals
+00cdbf10	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00cdedb0	NEEDS	LNK2019: unresolved external symbol @GoneOfT@4 referenced in function _main ; LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 2 unresolved externals
+00ce10b0	NEEDS	LNK2019: unresolved external symbol @GoneOfT@4 referenced in function _main ; LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 2 unresolved externals
+00d17a80	NEEDS	LNK2019: unresolved external symbol _FuncTable referenced in function @AddFunc@16 ; LNK2019: unresolved external symbol @Row@8 referenced in function "void __cdecl Real(void)" (?Real@@YAXXZ) ; LNK1120: 2 unresolved externals
+00d2ed20	ALONE	
+00d321c0	ALONE	
+00d347b0	NEEDS	LNK2019: unresolved external symbol @Row@8 referenced in function "void __cdecl Real(void)" (?Real@@YAXXZ) ; LNK1120: 1 unresolved externals
+00d39330	ALONE	
+00d4a270	ALONE	
+00d4c720	ALONE	
+00d4efe0	ALONE	
+00d51520	ALONE	
+00d643a0	NEEDS	LNK2019: unresolved external symbol @Row@8 referenced in function "void __cdecl Real(void)" (?Real@@YAXXZ) ; LNK1120: 1 unresolved externals
+00d67270	NEEDS	LNK2019: unresolved external symbol @Row@8 referenced in function "void __cdecl Real(void)" (?Real@@YAXXZ) ; LNK1120: 1 unresolved externals
+00de3f90	NEEDS	LNK2019: unresolved external symbol @Row@20 referenced in function "void __cdecl Real(void)" (?Real@@YAXXZ) ; LNK1120: 1 unresolved externals
+00de6730	ALONE	
+00debef0	NEEDS	LNK2019: unresolved external symbol _BindingTable referenced in function @AddBinding@12 ; LNK2019: unresolved external symbol @Row@8 referenced in function "void __cdecl Real(void)" (?Real@@YAXXZ) ; LNK1120: 2 unresolved externals
+00e0a820	ALONE	
+00e0c4c0	NEEDS	LNK2019: unresolved external symbol @Row@8 referenced in function "void __cdecl Real(void)" (?Real@@YAXXZ) ; LNK1120: 1 unresolved externals
+00e137b0	ALONE	
+00e2ab60	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@16 referenced in function _main ; LNK1120: 2 unresolved externals
+00e322f0	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00e32310	NEEDS	LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 1 unresolved externals
+00e54990	ALONE	
+00e621f0	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function "void __cdecl Real(void)" (?Real@@YAXXZ) ; LNK1120: 1 unresolved externals
+00e64210	NEEDS	LNK2019: unresolved external symbol @Row@8 referenced in function "void __cdecl Real(void)" (?Real@@YAXXZ) ; LNK1120: 1 unresolved externals
+00e6bc50	ALONE	
+00e6da80	ALONE	
+00e78100	ALONE	
+00e87030	ALONE	
+00e8a2b0	ALONE	
+00e9a970	ALONE	
+00e9b240	ALONE	
+00e9be60	ALONE	
+00eb3ba0	NEEDS	LNK2019: unresolved external symbol @Row@8 referenced in function "void __cdecl Real(void)" (?Real@@YAXXZ) ; LNK1120: 1 unresolved externals
+00ed0b10	ALONE	
+00ed5f50	ALONE	
+00ee8870	NEEDS	LNK2019: unresolved external symbol @Row@8 referenced in function "void __cdecl Real(void)" (?Real@@YAXXZ) ; LNK1120: 1 unresolved externals
+00f09cd0	NEEDS	LNK2019: unresolved external symbol @Row@8 referenced in function "void __cdecl Real(void)" (?Real@@YAXXZ) ; LNK1120: 1 unresolved externals
+00f0ef60	NEEDS	LNK2019: unresolved external symbol @Row@20 referenced in function "void __cdecl Real(void)" (?Real@@YAXXZ) ; LNK1120: 1 unresolved externals
+00f25b00	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 2 unresolved externals
+00f261a0	NEEDS	LNK2019: unresolved external symbol @Row@20 referenced in function _main ; LNK1120: 1 unresolved externals
+00f26db0	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 2 unresolved externals
+00f26f00	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 2 unresolved externals
+00f27440	NEEDS	LNK2019: unresolved external symbol @Row@20 referenced in function _main ; LNK1120: 1 unresolved externals
+00f28ba0	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 2 unresolved externals
+00f28bd0	NEEDS	LNK2019: unresolved external symbol @Row@28 referenced in function _main ; LNK2019: unresolved external symbol _OwnTable referenced in function "bool __cdecl Is(struct E const *,int,bool)" (?Is@@YA_NPBUE@@H_N@Z) ; LNK1120: 2 unresolved externals
+00f2d6e0	NEEDS	LNK2019: unresolved external symbol @run_transfer@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00f33d90	ALONE	
+00f34160	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@28 referenced in function _main ; LNK1120: 2 unresolved externals
+00f34f80	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 2 unresolved externals
+00f34fb0	NEEDS	LNK2019: unresolved external symbol @Row@28 referenced in function _main ; LNK2019: unresolved external symbol _OwnTable referenced in function "bool __cdecl Is(struct E const *,int,bool)" (?Is@@YA_NPBUE@@H_N@Z) ; LNK1120: 2 unresolved externals
+00f35780	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 2 unresolved externals
+00f357b0	NEEDS	LNK2019: unresolved external symbol @Row@28 referenced in function _main ; LNK2019: unresolved external symbol _OwnTable referenced in function "bool __cdecl Is(struct E const *,int,bool)" (?Is@@YA_NPBUE@@H_N@Z) ; LNK1120: 2 unresolved externals
+00f35b40	ALONE	
+00f36f40	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00f37520	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 2 unresolved externals
+00f386d0	NEEDS	LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 1 unresolved externals
+00f388d0	NEEDS	LNK2019: unresolved external symbol @Destroy@12 referenced in function _main ; LNK1120: 1 unresolved externals
+00f38990	NEEDS	LNK2019: unresolved external symbol _SurfaceTable referenced in function _main ; LNK2019: unresolved external symbol _TargetTable referenced in function _main ; LNK2019: unresolved external symbol _OwnTable referenced in function _main ; LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 4 unresolved externals
+00f3a890	NEEDS	LNK2019: unresolved external symbol @Row@20 referenced in function _main ; LNK1120: 1 unresolved externals
+00f3faf0	NEEDS	LNK2019: unresolved external symbol @Row@16 referenced in function _main ; LNK1120: 1 unresolved externals
+00f3fb60	NEEDS	LNK2019: unresolved external symbol @Row@12 referenced in function _main ; LNK1120: 1 unresolved externals
+0121a7ca	NEEDS	LNK2019: unresolved external symbol _MurderKey referenced in function _main ; LNK1120: 1 unresolved externals
+0121f86f	NEEDS	LNK2019: unresolved external symbol _Table referenced in function @NameCopy@12 ; LNK1120: 1 unresolved externals
+01228ed8	NEEDS	LNK2019: unresolved external symbol _MurderKey referenced in function _main ; LNK1120: 1 unresolved externals
+0122a20a	NEEDS	LNK2019: unresolved external symbol _Table referenced in function @NameCopy@12 ; LNK1120: 1 unresolved externals
+0122adb0	NEEDS	LNK2019: unresolved external symbol @Calc@8 referenced in function _main ; LNK1120: 1 unresolved externals
+01215020	NEEDS	LNK2019: unresolved external symbol _ListenerTable referenced in function _main ; LNK2019: unresolved external symbol @Row@8 referenced in function "void * __cdecl Run(long)" (?Run@@YAPAXJ@Z) ; LNK1120: 2 unresolved externals
+01215220	NEEDS	LNK2019: unresolved external symbol _OwnTable referenced in function @BufferMake@8 ; LNK2019: unresolved external symbol @Row@8 referenced in function _main ; LNK1120: 2 unresolved externals
+012171e0	NEEDS	LNK2019: unresolved external symbol _TableB referenced in function $L2125 ; LNK2019: unresolved external symbol _TableA referenced in function $L2125 ; LNK2019: unresolved external symbol @Row@64 referenced in function "void __cdecl Run(short,double,char const *,long)" (?Run@@YAXFNPBDJ@Z) ; LNK1120: 3 unresolved externals
+012171e8	NEEDS	LNK2019: unresolved external symbol _TableB referenced in function $L2125 ; LNK2019: unresolved external symbol _TableA referenced in function $L2125 ; LNK2019: unresolved external symbol @Row@64 referenced in function "void __cdecl Run(short,double,char const *,long)" (?Run@@YAXFNPBDJ@Z) ; LNK1120: 3 unresolved externals
+012171f3	NEEDS	LNK2019: unresolved external symbol _TableB referenced in function $L2125 ; LNK2019: unresolved external symbol _TableA referenced in function $L2125 ; LNK2019: unresolved external symbol @Row@64 referenced in function "void __cdecl Run(short,double,char const *,long)" (?Run@@YAXFNPBDJ@Z) ; LNK1120: 3 unresolved externals

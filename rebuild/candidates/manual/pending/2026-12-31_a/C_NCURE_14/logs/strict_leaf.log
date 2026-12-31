@@ -1,0 +1,187 @@
+00401400   WARN STANDIN_LEAF ??_I@YGXPAXIHP6EX0@Z@Z (catalog _global::VectorDestructorIterator; names another function)
+00401400   MATCH            PASS   VectorDestructorIterator
+00afe9b0   RELOCATION_MATCH PASS   SetPrimitiveInfo
+00b4a700   RELOCATION_MATCH PASS   Render
+00b8ec90   WARN STANDIN_LEAF ??4?$pair@KV?$CCountedPointer@VCVertexBufferWin32@@@@@std@@QAEAAU01@ABU01@@Z (catalog SCountedRecord_00b8ec90::operator=; names another function)
+00b8ec90   RELOCATION_MATCH PASS   operator=
+00b985d0   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@QAEAAU01@XZ -> 00b95b20 labelled 'CRetailTreeIterator::Increment'
+00b985d0   RELOCATION_MATCH PASS   insert_unique
+00bdf100   RELOCATION_MATCH PASS   CalcBoundingSphereAndFadeDistanceFromChildren
+00c3dcd0   WARN RELOC_NAME: ?Create@CCodaListener@@QAE_NXZ -> 00c40410 labelled 'CVtable_012B5A80::Init'
+00c3dcd0   WARN RELOC_NAME: ?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z -> 00c3d660 labelled 'CAudioEventManager_00c3d660::DiscardMorphEvent'
+00c3dcd0   WARN STANDIN_LEAF ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ (catalog CTCHeroStats::CTCHeroStats::CreateCharacterMorphAction; names another function)
+00c3dcd0   RELOCATION_MATCH PASS   CreateCharacterMorphAction
+00c3f760   RELOCATION_MATCH PASS   CSalSw2DVoice
+00c74f60   RELOCATION_MATCH PASS   CFloatAllpassSection
+00cd34c5   RELOCATION_MATCH PASS   insert_unique
+00d17a80   WARN RELOC_NAME: ??_G?$pair@JVCCharString@@@std@@QAEPAXI@Z -> 004da68a labelled 'std::pair<long,CCharString>::`scalardeletingdestructor''
+00d17a80   RELOCATION_MATCH PASS   WatchForBoasts
+00d347b0   RELOCATION_MATCH PASS   Init
+00d4c720   RELOCATION_MATCH PASS   Main
+00de6730   RELOCATION_MATCH PASS   PlayCutscene
+00e137b0   RELOCATION_MATCH PASS   Outro
+00e54990   RELOCATION_MATCH PASS   Init
+00e6bc50   RELOCATION_MATCH PASS   Main
+00e8a2b0   RELOCATION_MATCH PASS   FightWarmupRounds
+00e9be60   RELOCATION_MATCH PASS   Duel
+00ed5f50   RELOCATION_MATCH PASS   Main
+00f33d90   RELOCATION_MATCH PASS   resize
+00f3a890   RELOCATION_MATCH PASS   CalcBestCompressionForBlock
+01228ed8   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'CrimeText''
+01215220   RELOCATION_MATCH PASS   Unwind@01215220
+012171f3   RELOCATION_MATCH PASS   Unwind@012171f3
+00ae9450   RELOCATION_MATCH PASS   CCountedPointer
+00b39fb0   RELOCATION_MATCH PASS   UpdatePrimitives
+00b665e0   RELOCATION_MATCH PASS   GetEnvironmentMap
+00b8f950   RELOCATION_MATCH PASS   insert
+00bb1760   WARN STANDIN_LEAF ??_GCEngineSubPrimitive2DSprite@@UAEPAXI@Z (catalog CEngineSubPrimitive2DSprite::`scalar_deleting_destructor'; names another function)
+00bb1760   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c3ce50   WARN STANDIN_LEAF ??0CCodaListener@@QAE@XZ (catalog CMorphAction_00c3dcd0::CMorphAction_00c3dcd0; names another function)
+00c3ce50   RELOCATION_MATCH PASS   CMorphAction_00c3dcd0
+00c3f600   RELOCATION_MATCH PASS   CSalSwVoice
+00c73790   RELOCATION_MATCH PASS   CRegistryKey
+00c754a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cdedb0   RELOCATION_MATCH PASS   CCountedPointer
+00d2ed20   RELOCATION_MATCH PASS   Main
+00d39330   RELOCATION_MATCH PASS   PlayCutscene
+00d4efe0   RELOCATION_MATCH PASS   Main
+00debef0   RELOCATION_MATCH PASS   Main
+00e2ab60   RELOCATION_MATCH PASS   CV_AmbushScamScript
+00e621f0   RELOCATION_MATCH PASS   SetHenchmanAsHired
+00e6da80   RELOCATION_MATCH PASS   TortureVictim
+00e9a970   RELOCATION_MATCH PASS   FirstFleeCutscene
+00eb3ba0   RELOCATION_MATCH PASS   AttackHero
+00ee8870   RELOCATION_MATCH PASS   OakValeFire
+00f35b40   RELOCATION_MATCH PASS   ~CEntityScriptBase
+00f3faf0   RELOCATION_MATCH PASS   resize
+0122a20a   RELOCATION_MATCH PASS   StateGroupInfo''
+012171e0   RELOCATION_MATCH PASS   Unwind@012171e0
+00e32310   RELOCATION_MATCH PASS   ~CV_AmbushScamScript
+00af5090   RELOCATION_MATCH PASS   ClearParticle
+00b3eca0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b73760   RELOCATION_MATCH PASS   CEngineWaterRenderer
+00b975e0   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAEAAU01@XZ -> 00b95b70 labelled 'CRetailTreeIterator::Increment'
+00b975e0   RELOCATION_MATCH PASS   insert_unique
+00bc9b80   RELOCATION_MATCH PASS   FindID
+00c3d7b0   RELOCATION_MATCH PASS   ~CCodaListener
+00c3f640   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c739c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c94490   RELOCATION_MATCH PASS   vp_quantize_couple_memo
+00ce10b0   RELOCATION_MATCH PASS   CCountedPointer
+00d321c0   RELOCATION_MATCH PASS   JackOfBladesBossFightCutscene
+00d4a270   RELOCATION_MATCH PASS   Main
+00d51520   RELOCATION_MATCH PASS   Main
+00e0a820   RELOCATION_MATCH PASS   TurnToBalv
+00e322f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e64210   RELOCATION_MATCH PASS   Main
+00e78100   RELOCATION_MATCH PASS   PlayCutscene
+00e9b240   RELOCATION_MATCH PASS   DuelLost
+00ed0b10   RELOCATION_MATCH PASS   DoLeavingCutscene
+00f2d6e0   RELOCATION_MATCH PASS   Transfer
+00f38990   RELOCATION_MATCH PASS   CSurfaceCompositor
+0121a7ca   WARN RELOC_NAME: _$E2 -> 01228ed8 labelled '`anonymous namespace'::`dynamic atexit destructor for 'CrimeText'''
+0121a7ca   RELOCATION_MATCH PASS   `dynamic initializer for 'CrimeText''
+01215020   RELOCATION_MATCH PASS   Unwind@01215020
+012171e8   RELOCATION_MATCH PASS   Unwind@012171e8
+0122adb0   RELOCATION_MATCH PASS   _$E2
+00aea6f0   RELOCATION_MATCH PASS   Insert
+00af6920   RELOCATION_MATCH PASS   __uninitialized_copy
+00af90c0   RELOCATION_MATCH PASS   GetComponentCost
+00b21a50   RELOCATION_MATCH PASS   DatabaseSerialise
+00b935c0   RELOCATION_MATCH PASS   CEngineSceneGridCell
+00b94060   RELOCATION_MATCH PASS   RenderSceneShadowBuffer
+00bace50   RELOCATION_MATCH PASS   CEngineSubPrimitive2DSprite
+00bc9c30   RELOCATION_MATCH PASS   CEngineSubPrimitiveSpriteTrail
+00cb66e0   RELOCATION_MATCH PASS   pair<CCharString, CScriptInfo>, CKeyPairCompareLess<CCharString, CScriptInfo>>
+00cd4b20   RELOCATION_MATCH PASS   Alloc
+00cdbf10   RELOCATION_MATCH PASS   push_back
+00de3f90   RELOCATION_MATCH PASS   MakeNPCComment
+00e87030   WARN SHARED_HEADER_AVAILABLE CIsVariableFalse (engine/CIsVariableFalse.h)
+00e87030   RELOCATION_MATCH PASS   Main
+00f25b00   RELOCATION_MATCH PASS   _Construct<CArenaRoundDef, CArenaRoundDef>
+00f26f00   RELOCATION_MATCH PASS   _Construct<CHeroSoulsWaveDef, CHeroSoulsWaveDef>
+00f28bd0   RELOCATION_MATCH PASS   _M_insert_overflow
+00f34fb0   RELOCATION_MATCH PASS   _M_insert_overflow
+00f36f40   RELOCATION_MATCH PASS   FreeResourceEntry
+00f388d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0122adb0   RELOCATION_MATCH PASS   _$E2
+012171e8   RELOCATION_MATCH PASS   Unwind@012171e8
+00af28c0   RELOCATION_MATCH PASS   AllocatePSC
+00af6980   RELOCATION_MATCH PASS   CComponentInstance> >
+00afe980   RELOCATION_MATCH PASS   resize
+00b2f240   WARN STANDIN_LEAF ?insert_unique@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@U?$_Nonconst_traits@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@2@U32@ABU?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@@Z (catalog std::_Rb_tree<std::pair<long, long>, std::pair<std::pair<long, long> const, CEngineTextureMorph>, std::_Select1st<std::pair<std::pair<long, long> const, CEngineTextureMorph>>, std::less<std::pair<long, long>>, std::allocator<std::pair<std::pair<long, long> const, CEngineTextureMorph>>>::insert_unique; names another function)
+00b2f240   RELOCATION_MATCH PASS   insert_unique
+00b93660   RELOCATION_MATCH PASS   ~CEngineSceneGridCell
+00b942a0   RELOCATION_MATCH PASS   RenderSceneAndCheckVisibility
+00bbc130   RELOCATION_MATCH PASS   RenderSubPrimGroups
+00bd8dc0   RELOCATION_MATCH PASS   insert_unique
+00cb8170   RELOCATION_MATCH PASS   RunEntityThreads
+00cd4b80   RELOCATION_MATCH PASS   Alloc
+00d643a0   RELOCATION_MATCH PASS   Main
+00e0c4c0   RELOCATION_MATCH PASS   LampChecker
+00f09cd0   RELOCATION_MATCH PASS   WatchForRegionClear
+00f261a0   RELOCATION_MATCH PASS   _M_allocate_and_copy<CArenaRoundDef const *>
+00f27440   RELOCATION_MATCH PASS   _M_allocate_and_copy<CHeroSoulsRoundDef const *>
+00f34160   RELOCATION_MATCH PASS   _M_insert_overflow
+00f35780   RELOCATION_MATCH PASS   CHeroSoulsRoundDef
+00f37520   RELOCATION_MATCH PASS   CGPUScratchBufferTextureManager
+00f3fb60   RELOCATION_MATCH PASS   resize
+00bb1760   WARN STANDIN_LEAF ??_GCEngineSubPrimitive2DSprite@@UAEPAXI@Z (catalog CEngineSubPrimitive2DSprite::`scalar_deleting_destructor'; names another function)
+00bb1760   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+012171f3   RELOCATION_MATCH PASS   Unwind@012171f3
+00af6550   RELOCATION_MATCH PASS   CComponentInstance
+00af6b90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b00db0   RELOCATION_MATCH PASS   GetComponentCost
+00b6c050   RELOCATION_MATCH PASS   erase
+00b93f40   RELOCATION_MATCH PASS   RenderScene
+00b943f0   RELOCATION_MATCH PASS   RenderEntireScene
+00bbdad0   RELOCATION_MATCH PASS   _M_fill_insert
+00caf230   WARN SHARED_HEADER_AVAILABLE CBaseList (engine/CBaseList.h)
+00caf230   RELOCATION_MATCH PASS   CDeferredCommand
+00cd4ac0   RELOCATION_MATCH PASS   Alloc
+00cdbdc0   WARN RELOC_NAME: ?_M_clear@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@IAEXXZ -> 00cdbcc0 labelled 'CRetailVector_SPairCMember_0099eae012::~CRetailVector_SPairCMember_0099eae012'
+00cdbdc0   RELOCATION_MATCH PASS   _M_insert_overflow
+00d67270   RELOCATION_MATCH PASS   Main
+00e32310   RELOCATION_MATCH PASS   ~CV_AmbushScamScript
+00f0ef60   RELOCATION_MATCH PASS   WatchForSpySpeechMarkers
+00f26db0   RELOCATION_MATCH PASS   _Construct<CHeroSoulsRoundDef, CHeroSoulsRoundDef>
+00f28ba0   RELOCATION_MATCH PASS   CHeroSoulsWaveDef
+00f34f80   RELOCATION_MATCH PASS   CArenaRoundDef
+00f357b0   RELOCATION_MATCH PASS   _M_insert_overflow
+00f386d0   RELOCATION_MATCH PASS   ~vector
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionFindPersonalSpace (engine/CAIStateGroup_MinionFindPersonalSpace.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardReactToPlayerWithWeapon (engine/CAIStateGroup_MinionGuardReactToPlayerWithWeapon.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardReactToBodyFoundMessage (engine/CAIStateGroup_MinionGuardReactToBodyFoundMessage.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BanditSitRoundCampfire (engine/CAIStateGroup_BanditSitRoundCampfire.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionFaceHero (engine/CAIStateGroup_MinionFaceHero.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionPutOutFires (engine/CAIStateGroup_MinionPutOutFires.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToCorpse (engine/CAIStateGroup_MinionReactToCorpse.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitAtWork (engine/CAIStateGroup_MinionSitAtWork.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitAtHome (engine/CAIStateGroup_MinionSitAtHome.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitAtSchool (engine/CAIStateGroup_MinionSitAtSchool.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionMotherProtectFamily (engine/CAIStateGroup_MinionMotherProtectFamily.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ChickenPanic (engine/CAIStateGroup_ChickenPanic.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BirdStartled (engine/CAIStateGroup_BirdStartled.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_NonVillageGuardPatrol (engine/CAIStateGroup_NonVillageGuardPatrol.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_VillageTaskSecuritySweep (engine/CAIStateGroup_VillageTaskSecuritySweep.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TellStory (engine/CAIStateGroup_TellStory.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_WorkInWarehouse (engine/CAIStateGroup_WorkInWarehouse.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_SitForMeal (engine/CAIStateGroup_SitForMeal.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_StayNearFoodHall (engine/CAIStateGroup_StayNearFoodHall.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionHawkingFromStall (engine/CAIStateGroup_MinionHawkingFromStall.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_GameMaster (engine/CAIStateGroup_GameMaster.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_NymphAttack (engine/CAIStateGroup_NymphAttack.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_JackOfBladesStage3 (engine/CAIStateGroup_JackOfBladesStage3.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_VersusRockTroll (engine/CAIStateGroup_VersusRockTroll.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_CreatureSeekEnemyUnderground (engine/CAIStateGroup_CreatureSeekEnemyUnderground.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionBehaviourSad (engine/CAIStateGroup_MinionBehaviourSad.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionBehaviourPodiumEmoteNeutral (engine/CAIStateGroup_MinionBehaviourPodiumEmoteNeutral.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ScreamerPursueTarget (engine/CAIStateGroup_ScreamerPursueTarget.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_OpenAndCloseShop (engine/CAIStateGroup_OpenAndCloseShop.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ShopkeeperWatchPlayer (engine/CAIStateGroup_ShopkeeperWatchPlayer.h)
+0121f86f   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardFollowPlayer (engine/CAIStateGroup_MinionGuardFollowPlayer.h)
+0121f86f   WARN RELOC_NAME: _$E2 -> 0122a20a labelled '`dynamic atexit destructor for 'CAIBrain::StateGroupInfo'''
+0121f86f   RELOCATION_MATCH PASS   `dynamic initializer for 'StateGroupInfo'' (object symbol _$E1 of its TU)
+012171e0   RELOCATION_MATCH PASS   Unwind@012171e0
+0122a20a   RELOCATION_MATCH PASS   StateGroupInfo''
+strict leaf + headers: 138 / 138 MATCH or RELOCATION_MATCH with PASS

@@ -1,0 +1,59 @@
+OUTSIDE	0 pre-existing outside copies listed in OUTSIDE_COPIES.txt
+SAME	2221 identical pick-any copies listed in SAME_COPIES.txt
+NOCOPY	0x0121A7CA: the home object defines no copy of its new self
+NOCOPY	0x0121F86F: the home object defines no copy of its new self
+NOCOPY	0x01228ED8: the home object defines no copy of its new self
+NOCOPY	0x0122A20A: the home object defines no copy of its new self
+NOCOPY	0x0122ADB0: the home object defines no copy of its new self
+HEAD	00af5090 (pickany) v 0x00AF7B00 (strong): ?ClearAll@CParticle@NParticleEngine@@QAEXXZ
+HEAD	00af90c0 (pickany) v 0x00AF8F80 (strong): ?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z
+HEAD	00b00db0 (pickany) v 0x00AF8F80 (strong): ?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z
+HEAD	00b39fb0 (strong) v 0x00B395E0 (strong): ?GetParentWorldSpaceBoundingSphereAnimatedMesh@CEngineInternalAttachedPrimitive@@QAE_NAAVC3DBoundingSphere@@M@
+HEAD	00b39fb0 (strong) v 0x00B38ED0 (strong): ?IsVisible@CEnginePrimitiveAttachmentManager@@ABE_NABVC3DBoundingSphere@@MABV?$CArray@PAVCEngineCamera@@@@@Z
+HEAD	00b4a700 (pickany) v 0x00B4AF50 (strong): ??0CEngineCameraDesc@@QAE@ABU0@@Z
+HEAD	00b4a700 (pickany) v 0x009D8AD0 (strong): ??0CScopedShadersEnable@@QAE@_N0@Z
+HEAD	00b4a700 (pickany) v 0x009D8B40 (strong): ??1CScopedShadersEnable@@QAE@XZ
+HEAD	00b665e0 (pickany) v 0x00B4AF50 (strong): ??0CEngineCameraDesc@@QAE@ABU0@@Z
+HEAD	00b665e0 (pickany) v 0x009F9CD0 (strong): ??0CRenderTarget@@QAE@XZ
+HEAD	00b665e0 (pickany) v 0x00415BD0 (strong): ?GetWidth@CSurface@@QBEKXZ
+HEAD	00bc9b80 (pickany) v 0x00BC9B30 (strong): ?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z
+HEAD	00c3f600 (pickany) v 0x00C3E4C0 (strong): ??1CSalSwBuffer@@UAE@XZ
+HEAD	00c3f640 (pickany) v 0x00C3E4C0 (strong): ??1CSalSwBuffer@@UAE@XZ
+HEAD	00c3f760 (pickany) v 0x00C3E4C0 (strong): ??1CSalSwBuffer@@UAE@XZ
+HEAD	00c754a0 (pickany) v 0x00C75410 (strong): ??0CFloatDiffuser@@QAE@XZ
+HEAD	00c94490 (strong) v 0x00C94310 (strong): @dipole_hypot@8
+HEAD	00c94490 (strong) v 0x00C943F0 (strong): @round_hypot@8
+HEAD	00caf230 (pickany) v 0x00CAF480 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	00caf230 (pickany) v 0x01217210 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	00caf230 (pickany) v 0x01217218 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	00caf230 (strong) v 0x00CACD90 (strong): ?GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z
+HEAD	00caf230 (pickany) v 0x00CAF430 (strong): ?QueryInterface@CDeferredCommand@@UAGJABU_GUID@@PAPAX@Z
+HEAD	00cd4ac0 (pickany) v 0x00CD4660 (strong): ??0CEmptyData@NScript@@QAE@XZ
+HEAD	00cd4ac0 (pickany) v 0x00CD4500 (strong): ??0CScriptDataBase@@QAE@XZ
+HEAD	00cd4b20 (pickany) v 0x00CD4500 (strong): ??0CScriptDataBase@@QAE@XZ
+HEAD	00cd4b20 (pickany) v 0x00CD46A0 (strong): ??0Cjoss_test_scriptsData@NScript@@QAE@XZ
+HEAD	00cd4b80 (pickany) v 0x00CD46E0 (strong): ??0CDanyalTestScriptsData@NScript@@QAE@XZ
+HEAD	00cd4b80 (pickany) v 0x00CD4500 (strong): ??0CScriptDataBase@@QAE@XZ
+HEAD	00e621f0 (pickany) v 0x00E5FC70 (strong): ?GetGoldCost@CBodyGuard@CV_BodyGuardScript@NScript@@AAEJXZ
+HEAD	00f2d6e0 (strong) v 0x00F28F90 (strong): ??0CScriptDef@@QAE@XZ
+HEAD	00f38990 (pickany) v 0x009F9CD0 (strong): ??0CRenderTarget@@QAE@XZ
+HEAD	00f38990 (pickany) v 0x00F38920 (strong): ?DeleteData@?$CCountedPointer@VCRenderTarget@@@@SIXPAX@Z
+HEAD	00f3a890 (strong) v 0x00F3A270 (strong): ?CalcMemoryNeededBitCompressed@CRangeCompressor@@AAEJABV?$CArray@K@@@Z
+HEAD	00f3a890 (strong) v 0x00F3A5D0 (strong): ?TestRangeBias@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z
+HEAD	00f3a890 (strong) v 0x00F3A710 (strong): ?TestRedundantBitStrip@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z
+HEAD	01215220 (pickany) v 0x00C3E4C0 (strong): ??1CSalSwBuffer@@UAE@XZ
+HEAD	012171e0 (pickany) v 0x00CAF480 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	012171e0 (pickany) v 0x01217210 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	012171e0 (pickany) v 0x01217218 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	012171e0 (strong) v 0x00CACD90 (strong): ?GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z
+HEAD	012171e0 (pickany) v 0x00CAF430 (strong): ?QueryInterface@CDeferredCommand@@UAGJABU_GUID@@PAPAX@Z
+HEAD	012171e8 (pickany) v 0x00CAF480 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	012171e8 (pickany) v 0x01217210 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	012171e8 (pickany) v 0x01217218 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	012171e8 (strong) v 0x00CACD90 (strong): ?GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z
+HEAD	012171e8 (pickany) v 0x00CAF430 (strong): ?QueryInterface@CDeferredCommand@@UAGJABU_GUID@@PAPAX@Z
+HEAD	012171f3 (pickany) v 0x00CAF480 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	012171f3 (pickany) v 0x01217210 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	012171f3 (pickany) v 0x01217218 (strong): ??1CDeferredCommand@@UAE@XZ
+HEAD	012171f3 (strong) v 0x00CACD90 (strong): ?GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z
+HEAD	012171f3 (pickany) v 0x00CAF430 (strong): ?QueryInterface@CDeferredCommand@@UAGJABU_GUID@@PAPAX@Z

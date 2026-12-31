@@ -1,0 +1,23 @@
+row	piece	with	without	copies that change
+00af6550	helper DestroyDirectly	RELOCATION_MATCH	RELOCATION_MATCH	0x00AF6B90 40 bytes; 0x00AF6570 gone
+00bbdad0	helper UseObject	RELOCATION_MATCH	RELOCATION_MATCH	0x0041C500 51 bytes; 0x0041BE70 40 bytes; 0x0041BE50 gone; 0x0041C4A0 gone
+00c3d7b0	helper CreateListeners	RELOCATION_MATCH	RELOCATION_MATCH	0x00C33100 gone; 0x00C3D9A0 gone; 0x00C33110 gone
+00c3f760	helper CreateVoices	RELOCATION_MATCH	RELOCATION_MATCH	0x00C33100 gone; 0x00C3F6B0 gone; 0x00C33110 gone
+00f38990	helper ReferenceDestructor<CSurfaceCompositor>	RELOCATION_MATCH	RELOCATION_MATCH	0x00B2E6C0 gone
+00f38990	helper ReferenceDestructor<CRenderTarget>	RELOCATION_MATCH	RELOCATION_MATCH	0x009FBD00 30 bytes
+00eb3ba0	noinline on IsValid	RELOCATION_MATCH	DIFFER(175v187)	
+00eb3ba0	size mode round IsValid	RELOCATION_MATCH	RELOCATION_MATCH	0x00CD23B9 11 bytes
+00f35b40	auto_inline(off) round ~CEntityScriptBase	RELOCATION_MATCH	RELOCATION_MATCH	0x00CDEBF0 98 bytes
+00f3a890	inline_depth(0) round the resize call	RELOCATION_MATCH	RELOCATION_MATCH	0x00F3A710 426 bytes
+00f3a890	declared specialization vector<unsigned long>::operator=	RELOCATION_MATCH	RELOCATION_MATCH	0x0045BC09 243 bytes; 0x0045BCE4 written
+00d17a80	size mode at the end of the file	RELOCATION_MATCH	RELOCATION_MATCH	0x004DA68A 33 bytes
+00d17a80	specialized constructor of CSpawnedFunc	RELOCATION_MATCH	RELOCATION_MATCH	0x00D13110 28 bytes
+00cd34c5	frame pointer left out again behind the row	RELOCATION_MATCH	RELOCATION_MATCH	0x004294E2 61 bytes; 0x004292C0 48 bytes
+0121a7ca	speed mode at the end of the file	RELOCATION_MATCH	RELOCATION_MATCH	0x00401400 42 bytes
+01228ed8	speed mode at the end of the file	RELOCATION_MATCH	RELOCATION_MATCH	0x00401400 42 bytes
+0121f86f	helper ReferenceDestructorIterator	RELOCATION_MATCH	RELOCATION_MATCH	0x00401400 42 bytes
+00e621f0	declared specialization vector<CScriptThing>::_M_insert_overflow	RELOCATION_MATCH	RELOCATION_MATCH	0x008AD5F0 284 bytes; 0x008ACA50 written
+00e64210	declared specialization vector<CScriptThing>::push_back	RELOCATION_MATCH	RELOCATION_MATCH	0x008AD5F0 287 bytes; 0x008ADF90 59 bytes; 0x00405C10 written; 0x008ACA50 written
+00e64210	declared specialization ~vector<CScriptThing>	RELOCATION_MATCH	RELOCATION_MATCH	0x008AC970 written
+00ee8870	declared specialization map<CCharString, bool>::operator[]	RELOCATION_MATCH	RELOCATION_MATCH	0x008ADF10 122 bytes; 0x0042AAB3 17 bytes; 0x0041C820 written
+00f2d6e0	declared specialization vector<CCharString>::erase	RELOCATION_MATCH	RELOCATION_MATCH	0x0043336A 104 bytes; 0x008AAC10 written
