@@ -1,0 +1,2 @@
+S=/tmp/claude-0/s/912842151751/scratchpad; N1=$S/swarm/names1; N=$N1/p11; . $S/lanes/CB1/v12/one11/envr.sh; S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB1; export S L PP_CACHE=$S/pp_cache_links_n1 ORPHAN_CACHE=$N1/orph/cache W=$S/wt_coord; renice -n 19 $$ >/dev/null
+python3 $L/v12/one11/t/trial6b.py C_ONE_16 $N/t/o16all.rows $N/t/so16/src $N/t/so16/obj $N/t/ho16/obj > $N1/k16/6b.out 2>&1; echo "rc $?" >> $N1/k16/6b.out; echo SIXEND >> $N1/k16/6b.out

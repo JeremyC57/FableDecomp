@@ -1,0 +1,5 @@
+symbol	address	reason
+_$E1	0121a7ca	the initializer of a file-static object: the compiler numbers these functions within one source file, so many files have a function called _$E1; it is static, no other object can refer to it.
+_$E1	0121f86f	the initializer of a file-static object: the compiler numbers these functions within one source file, so many files have a function called _$E1; it is static, no other object can refer to it.
+_$E2	01228ed8	the exit destructor of a static variable: the compiler numbers these functions within one source file, so many files have a function called _$E2; it is static, no other object can refer to it.
+_$E2	0122a20a	the exit destructor of a static variable: the compiler numbers these functions within one source file, so many files have a function called _$E2; it is static, no other object can refer to it.

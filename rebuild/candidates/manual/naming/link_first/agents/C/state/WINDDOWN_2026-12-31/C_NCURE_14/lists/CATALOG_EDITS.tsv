@@ -1,0 +1,4 @@
+address	field	old	new
+00afe9b0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00c3d7b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c754a0	CompilerFlags	-	/O2 /Oy /W3 /EHsc

@@ -1,0 +1,4 @@
+00cdbdc0	std::vector	_M_insert_overflow	STLport 4.6 std::vector::_M_insert_overflow for CDataMarkerOutput::CElement; push_back 0x00CDBF10, in this kit, calls it; protected in STLport and in the instances that the PDB files have, HEAD had it public; in none of the three PDB files (raw search)
+00afe9b0	=flags	-	/O2 /Oy /W3 /Gr
+00c3d7b0	=flags	-	/O2 /Oy /W3 /EHsc
+00c754a0	=flags	-	/O2 /Oy /W3 /EHsc

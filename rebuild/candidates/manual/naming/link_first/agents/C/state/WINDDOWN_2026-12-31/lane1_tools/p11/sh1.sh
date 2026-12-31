@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/912842151751/scratchpad; N=$S/swarm/names1/p11; W=$S/wt_coord; export S N W; cd $N; source env1.sh; export S N W NAMES1_JOBS=1 NAMES1_T=t11 PP_CACHE=$S/pp_cache_links_n1; cd $N; I=$W/rebuild/include

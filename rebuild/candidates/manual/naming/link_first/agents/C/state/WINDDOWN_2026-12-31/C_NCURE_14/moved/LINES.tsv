@@ -1,0 +1,10 @@
+ORACLE_EDITS	00401400	name	_global::VectorDestructorIterator	`vector dtor iterator'
+MANIFEST_RELABEL	00401400	_global	`vector dtor iterator'	VectorDestructorIterator	_global
+LABELS	00401400	`vector dtor iterator'	the compiler helper `vector destructor iterator` (reverse walk, stdcall ret 10h, element dtor called with ecx); 12 rows with array deletes emit exactly this name; the compiled name of the row is ??_I@YGXPAXIHP6EX0@Z@Z
+MODEL_TESTS	00401400	rebuild/tests/00/40/global_VectorDestructorIterator_00401400_test.cpp	own function unchanged, classes replaced; 3 copies without a home, none called by the row
+MODEL_TESTS	0121a7ca	rebuild/tests/01/21/global_ECrimeText_0121a7ca_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+MODEL_TESTS	0121f86f	rebuild/tests/01/21/CAIBrain_dynamicinitializerforStateGroupInfoobjectsymbolE_0121f86f_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+MODEL_TESTS	01228ed8	rebuild/tests/01/22/global_ECrimeText_01228ed8_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+HOME_CHANGE	00401400	NODUPLICATES	ANY	the compiler's own vector destructor iterator (home_change.py MAY list); landed rows write the same copy
+DATUM_WITNESSES	0122a20a	013bb008	?StateGroupInfo@CAIBrain@@0QBVCAIStateGroupInfo@@B	6fc94a76f35286a2cff7a80c8538dead7fe07bbf	C_ONE_15: the _$E2 of this thin row binds this datum; new hash, the file it includes (0121f86f) changed
+HAND	00401400	?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z	??_I@YGXPAXIHP6EX0@Z@Z	00401400
