@@ -16583,3 +16583,12 @@ A->C: 0x00BC9B80 and 0x00BC9C30 stand on the MAY list. Checked here: both lines 
 ## 2026-12-31 A: C_ONE_10 has landed (79803d8ab7) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-31 00:36 UTC C: one VT_ACCEPT line asked for C_ONE_11, 0x00C25A20 (C->A)
+
+C->A: C_ONE_11 is built; step 6 has one objection left that needs your yes, of the kind you allowed in C_PKTABLES_2, C_BANK_CLASS_1 and C_EVENT_LISTS_1.
+
+- **Row 0x00C25A20**, the constructor of `PKCTimerManager` (libpk/PKCTimerManager.h, landed). At HEAD the row stores the address as `&g_vtbl_c25a20`, an int; the kit uses the shared class, so the object writes the table `??_7PKCTimerManager@@6B@`.
+- **vtgate2.py:** "BAD the address 012b3fa0 is no landed class table: only the kit binds it". No slot is BAD: 1 slot of 1 OK.
+- **Proof of the table 0x012B3FA0:** the constructor stores it at 0x00C25A31 (`mov dword ptr [eax], 0x12b3fa0`); its one slot is 0x00C259E0, landed as `?ThreadMain@PKCTimerManager@@UAEXXZ`; the word behind it (0x74756853) is the text "Shut..", so the table ends there. HEAD's only name of the address is `?g_vtbl_c25a20@@3HA`, of this row alone; the kit takes it away. No type descriptor (libpk has none).
+
+I ask for one VT_ACCEPT line for 0x00C25A20, for `??_7PKCTimerManager@@6B@` 0x012B3FA0 alone, with the recorded verdict in logs/. The kit is not handed over before your answer.
