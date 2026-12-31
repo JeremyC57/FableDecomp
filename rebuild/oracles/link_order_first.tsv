@@ -507,12 +507,10 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a97be0	00a90900	?_M_insert_overflow@?$vector@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@V?$allocator@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@@std@@@std@@IAEXPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@ABV3@ABU__false_type@2@I_N@Z	same	True
 00a94f70	00a90ae0	?Reset@?$CIVCountedPointer@VCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@@QAEXPAVCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@Z	same	False
 00a97ce0	00a91640	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@ABV3@ABU__false_type@2@I_N@Z	same	True
-00a987b0	00a910e0	??_GCVertexShaderInputAnimated@N3DPrimitive@@UAEPAXI@Z	same	False
-00a987b0	00a91180	??_GCVertexShaderInputAnimated@N3DPrimitive@@UAEPAXI@Z	same	False
-00a987b0	00a914b0	??_GCVertexShaderInputAnimated@N3DPrimitive@@UAEPAXI@Z	same	False
-00a98760	00a910e0	??_GCVertexShaderInputStatic@N3DPrimitive@@UAEPAXI@Z	same	False
-00a98760	00a92740	??_GCVertexShaderInputStatic@N3DPrimitive@@UAEPAXI@Z	same	False
-00a98760	00a931f0	??_GCVertexShaderInputStatic@N3DPrimitive@@UAEPAXI@Z	same	False
+00a98640	00a910e0	??_GCVertexShaderInputAnimated@N3DPrimitive@@UAEPAXI@Z	same	False
+00a98640	00a91180	??_GCVertexShaderInputAnimated@N3DPrimitive@@UAEPAXI@Z	same	False
+00a98640	00a910e0	??_GCVertexShaderInputStatic@N3DPrimitive@@UAEPAXI@Z	same	False
+00a98640	00a92740	??_GCVertexShaderInputStatic@N3DPrimitive@@UAEPAXI@Z	same	False
 00a96a90	00a91640	?erase@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEPAVC3DVertex2@@PAV3@0@Z	differs	True
 00a97ab0	00a91640	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DClothPrimitive@@@@ABV3@ABU__false_type@2@I_N@Z	same	True
 00aa8d10	00a9bbe0	??_GCChunkedFileLoader@@UAEPAXI@Z	same	False
@@ -7838,8 +7836,8 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a96f00	00ae3c30	?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z	differs	True
 00a96f00	00f3e120	?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z	differs	True
 00a96da0	00adcb90	??1CVertexGroupBlock@@QAE@XZ	same	True
-00a987b0	00b3cb30	??_GCVertexShaderInputAnimated@N3DPrimitive@@UAEPAXI@Z	same	False
-00a98760	00b3cb30	??_GCVertexShaderInputStatic@N3DPrimitive@@UAEPAXI@Z	same	False
+00a98640	00b3cb30	??_GCVertexShaderInputAnimated@N3DPrimitive@@UAEPAXI@Z	same	False
+00a98640	00b3cb30	??_GCVertexShaderInputStatic@N3DPrimitive@@UAEPAXI@Z	same	False
 00a96000	00ac3b80	??_GC3DClothPrimitive@@UAEPAXI@Z	same	False
 00a96c20	00aa65a0	?_M_insert_overflow@?$vector@VC3DIndexedBoneWeight@@V?$allocator@VC3DIndexedBoneWeight@@@std@@@std@@IAEXPAVC3DIndexedBoneWeight@@ABV3@ABU__false_type@2@I_N@Z	same	True
 00a96e40	00ad94f0	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z	same	True
@@ -8447,8 +8445,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 009c6de0	009c53a0	??1CActiveFile@CFileInstaller@@QAE@XZ	not decided	False
 009de6f0	009d9c80	??4CQuickDrawTriInfo@@QAEAAV0@ABV0@@Z	not decided	True
 009de6f0	009da9f0	??4CQuickDrawTriInfo@@QAEAAV0@ABV0@@Z	not decided	True
-00ab3b10	00a98760	??0CVertexShaderInput@@QAE@XZ	not decided	False
-00ab3b10	00a987b0	??0CVertexShaderInput@@QAE@XZ	not decided	False
+00ab3b10	00a98640	??0CVertexShaderInput@@QAE@XZ	not decided	False
 00af6550	00af6b90	??0CComponentInstance@NParticleEngine@@QAE@XZ	not decided	False
 00b443b0	00b429e0	??1CEngineStaticMapFileBlockManager@@QAE@XZ	not decided	False
 00b49810	00b46280	?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z	not decided	False
@@ -8915,7 +8912,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a56530	00b814b0	??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z	not decided	False
 00a56530	00b81640	??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z	not decided	False
 00a5eb70	00a91180	??1CVertexShaderInput@@UAE@XZ	not decided	False
-00a986d0	00a91180	??1CVertexShaderInputAnimated@N3DPrimitive@@UAE@XZ	not decided	False
+00a98640	00a91180	??1CVertexShaderInputAnimated@N3DPrimitive@@UAE@XZ	not decided	False
 00ab1660	00ce7670	??1?$CArray@VCCharString@@@@QAE@XZ	not decided	False
 00ac40c0	00ae7ef0	??0C3DGroup2@@QAE@XZ	not decided	False
 00ac40c0	00ae7fa0	??0C3DGroup2@@QAE@XZ	not decided	False
