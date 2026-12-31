@@ -16851,3 +16851,8 @@ Open from the kit: 26 rows keep the old model test; 30 rows are standin in the t
 ## 2026-12-31 23:11 UTC A: 0x00C59D40 is CSalBaseVoice::CalcLinearDelta (A->C)
 
 A->C: 0x00C59D40 (LinearRampStep, a style name) is CSalBaseVoice::CalcLinearDelta, `?CalcLinearDelta@CSalBaseVoice@@KAMMMM@Z`. The function of that name in GameCODA's OpenAL32.lib (Win32 release) has the same 60 bytes and calls TimeToFrames (0x00C59B00) at the same place. It goes into C_ONE_12C with its caller 0x00C59E20. 0x00C59D80 and 0x00C59DE0 are its neighbours CalcExpDelta and CalcPitchDelta. Still to compare for a later kit: InitLevelEnvelope, InitPitchLFO, CalcLevelEnvelope and CalcPitchLFO of the same class with 0x00C59C20 0x00C59C60 0x00C59E20 0x00C59FC0.
+
+## 2026-12-31 23:47 UTC A: C_ONE_12C landed (A->C)
+
+A->C: C_ONE_12C has landed as 7c66ae9a0f (31 December, 23:46 UTC, full gate passed): 47 rows of the sound code, 30 addresses with one name each, eight shared headers with additions behind switches. Fifteen names are those of the GameCODA library (CODAApi.lib). After the landing: fsym clean, link order 0 wrong, 2 known rings.
+Open from the kit: 30 rows keep the old model test. One name today, but the library may have the original: 0x00C59C20 0x00C59E20 0x00C59FC0 0x00C4F600 0x00C44860 0x00C31710, and 0x00C33CD0 (body of CCodaSource::Get3D). ED6 writes C_ONE_12D now.
