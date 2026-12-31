@@ -1,0 +1,49 @@
+address	conditions	copies_with_home	copies_without_home	found	not_found	too_short	test	reason
+0042d201	holds	1	9	4	2	3	PASS alone	-
+00487b80	holds	3	2	0	0	2	PASS alone	-
+0049c9b0	holds	0	1	0	1	0	PASS alone	-
+004a21f0	holds	8	4	4	0	0	PASS with object	-
+004a3740	holds	5	2	0	2	0	PASS alone	-
+005248b0	holds	6	13	6	5	2	PASS alone	-
+0052b270	holds	6	21	10	4	7	PASS alone	-
+0052bd10	holds	1	14	5	3	6	PASS alone	-
+0052c630	holds	5	25	9	5	11	PASS alone	-
+0057adf7	holds	2	8	0	1	7	PASS alone	-
+0057f70f	holds	1	0	0	0	0	PASS alone	-
+0057f78f	holds	1	1	0	1	0	PASS with object	-
+0059d1b1	holds	1	7	3	3	1	PASS alone	-
+005a3734	holds	1	0	0	0	0	PASS alone	-
+005a8175	holds	1	0	0	0	0	PASS alone	-
+005b1a43	holds	0	5	0	0	5	PASS alone	-
+005b1a8d	holds	0	5	0	0	5	PASS alone	-
+005c0e81	holds	1	0	0	0	0	PASS alone	-
+005e0300	holds	1	8	3	0	5	PASS alone	-
+005ede7f	holds	0	4	1	0	3	PASS alone	-
+0063e950	holds	12	54	22	3	29	PASS alone	-
+006412b0	holds	1	6	0	2	4	PASS alone	-
+00669cb0	holds	1	8	3	0	5	PASS alone	-
+006dd580	holds	0	8	4	1	3	PASS alone	-
+006e9450	holds	0	9	3	0	6	PASS alone	-
+00738980	holds	1	8	3	0	5	PASS alone	-
+00854dd0	holds	3	0	0	0	0	PASS alone	-
+0085ad30	holds	1	8	3	0	5	PASS alone	-
+00867f60	holds	1	8	3	0	5	PASS alone	-
+00867fe0	holds	1	8	3	0	5	PASS alone	-
+008a89d0	holds	7	31	14	4	13	PASS alone	-
+008c7b30	holds	1	8	3	0	5	PASS alone	-
+00902233	holds	3	2	0	0	2	PASS alone	-
+0093dcd0	holds	0	4	1	0	3	PASS alone	-
+0093fa30	holds	0	1	0	0	1	PASS with object	-
+0093fbc0	holds	3	2	0	0	2	PASS alone	-
+00940180	holds	3	2	0	0	2	PASS alone	-
+00940530	holds	0	1	0	0	1	PASS with object	-
+00940750	holds	0	1	0	0	1	PASS with object	-
+00940820	holds	3	2	0	0	2	PASS alone	-
+0094ca80	holds	0	3	3	0	0	PASS alone	-
+0094d480	holds	3	2	0	0	2	PASS alone	-
+0094ef90	holds	3	2	0	0	2	PASS alone	-
+00960f80	holds	3	3	0	1	2	PASS alone	-
+009612f0	holds	2	3	0	0	3	PASS alone	-
+009614a0	holds	2	2	0	0	2	PASS alone	-
+00968bc0	holds	3	2	0	0	2	PASS alone	-
+00968e00	holds	3	2	0	0	2	PASS alone	-

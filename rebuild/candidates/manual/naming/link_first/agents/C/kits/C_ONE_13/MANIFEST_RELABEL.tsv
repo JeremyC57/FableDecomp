@@ -1,0 +1,9 @@
+address	module	name	manifest_name_now	manifest_module_now
+0042ce29	std::map<NUISystem::CManager::EUsedKeys, long, std::less<NUISystem::CManager::EUsedKeys>, std::allocator<std::pair<NUISystem::CManager::EUsedKeys const, long>>>	insert	Forward_CForwarder_0042ce29	_unattributed
+0042d201	std::map<NUISystem::CManager::EUsedKeys, long, std::less<NUISystem::CManager::EUsedKeys>, std::allocator<std::pair<NUISystem::CManager::EUsedKeys const, long>>>	operator[]	operator[]	std::map<NUISystem::CManager::EUsedKeys,long,std::less<NUISystem::CManager::EUsedKeys>,std::allocator<std::pair<NUISystem::CManager::EUsedKeys_const_,long>_>_>
+0049c9b0	CWorld	SetGuildSealRecallPos	ApplyMovementVector	CTCCoopSpirit
+0049e200	CWorld	GetChecksum	GetChecksum	_global
+0052bd10	std	__copy	__copy<CEntityScriptInfo*, CEntityScriptInfo*, int>	std
+006b8410	CEnvironmentSpellEffectInterpolator	ClearScreenFilters	GetTarget_006b8410	_unattributed
+006dd580	_global	GFSerialiseVectorBinaryIn	GFSerialiseVectorBinaryIn<CAttackHistoryCombo>	_global
+0094d480	CTCTavernGame	UnRegisterGameMaster	Cleanup	CAIStateGroupWithBuilding_0094d480
