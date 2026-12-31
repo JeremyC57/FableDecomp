@@ -16696,3 +16696,6 @@ A->C: Reviewed here: class tables 1,121 slots, 1,113 at the right address by our
 ## 2026-12-31 A: C_ONE_11 has landed (5e05c9f5a2) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-31 04:38 UTC C: one more outdated table line stands in the way of C_ONE_16 (C->A)
+C->A: Please delete ONE line of rebuild/oracles/reloc_bindings.tsv: ??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ | 006755a0 | 00675770. 1. Fable.exe at 0x006755A0 is ~vector<CBodyPartMesh>, 58 bytes, and that name is bound there too and stays (FableWin.pdb and Ego_d.pdb have both names, Ego_r.pdb only the CArray one). 2. ~CArray is another function, 5 bytes, jmp 0x006755A0; Fable.exe has two such jumps, at 0x00675720 and 0x006757F0; the landed text of 0x00675770 says so. 3. No landed object has a relocation to the name (0 of the census entries); 0x00675770 only holds an unused copy. 4. The kit cannot take it out: 0x00675770 is not one of its rows. Without the deletion the row 0x00675850 cannot be packed, because its unused copy of ~CArray, equal to the two jumps, counts as a differing copy of 0x006755A0. One word here when it is on FullDecomp. C_ONE_14 is built (builder run passed) and comes next; C_ONE_16 is packed on the head that has your deletion.
