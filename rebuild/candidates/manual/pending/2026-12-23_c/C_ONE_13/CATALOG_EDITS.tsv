@@ -1,0 +1,9 @@
+address	field	old	new
+0042ce29	Module	_unattributed	std::map<NUISystem::CManager::EUsedKeys, long, std::less<NUISystem::CManager::EUsedKeys>, std::allocator<std::pair<NUISystem::CManager::EUsedKeys const, long>>>
+0042d201	Module	std::map<NUISystem::CManager::EUsedKeys, long>	std::map<NUISystem::CManager::EUsedKeys, long, std::less<NUISystem::CManager::EUsedKeys>, std::allocator<std::pair<NUISystem::CManager::EUsedKeys const, long>>>
+00487b80	Module	_unattributed	CPlayer
+0049c9b0	Module	CTCCoopSpirit	CWorld
+005b1a43	Module	std::_Rb_tree	std::_Rb_tree<NUISystem::CComponent *, std::pair<NUISystem::CComponent *const, NUISystem::CList *>, std::_Select1st<std::pair<NUISystem::CComponent *const, NUISystem::CList *>>, std::less<NUISystem::CComponent *>, std::allocator<std::pair<NUISystem::CComponent *const, NUISystem::CList *>>>
+005b1a8d	Module	std::_Rb_tree	std::_Rb_tree<NUISystem::CComponent *, std::pair<NUISystem::CComponent *const, std::pair<CWideString, long>>, std::_Select1st<std::pair<NUISystem::CComponent *const, std::pair<CWideString, long>>>, std::less<NUISystem::CComponent *>, std::allocator<std::pair<NUISystem::CComponent *const, std::pair<CWideString, long>>>>
+006b8410	Module	_unattributed	CEnvironmentSpellEffectInterpolator
+0094d480	Module	CAIStateGroupWithBuilding_0094d480	CTCTavernGame

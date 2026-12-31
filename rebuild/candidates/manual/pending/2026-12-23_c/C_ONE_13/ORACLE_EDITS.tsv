@@ -1,0 +1,9 @@
+address	field	old	new
+0042ce29	name	_unattributed::Forward_CForwarder_0042ce29	std::map<NUISystem::CManager::EUsedKeys, long, std::less<NUISystem::CManager::EUsedKeys>, std::allocator<std::pair<NUISystem::CManager::EUsedKeys const, long>>>::insert
+0042d201	name	std::map<NUISystem::CManager::EUsedKeys,long,std::less<NUISystem::CManager::EUsedKeys>,std::allocator<std::pair<NUISystem::CManager::EUsedKeys_const_,long>_>_>::operator[]	std::map<NUISystem::CManager::EUsedKeys, long, std::less<NUISystem::CManager::EUsedKeys>, std::allocator<std::pair<NUISystem::CManager::EUsedKeys const, long>>>::operator[]
+0049c9b0	name	CTCCoopSpirit::ApplyMovementVector	CWorld::SetGuildSealRecallPos
+0049e200	name	GetChecksum	CWorld::GetChecksum
+0052bd10	name	std::__copy<CEntityScriptInfo*, CEntityScriptInfo*, int>	std::__copy
+006b8410	name	_unattributed::GetTarget_006b8410	CEnvironmentSpellEffectInterpolator::ClearScreenFilters
+006dd580	name	_global::GFSerialiseVectorBinaryIn<CAttackHistoryCombo>	GFSerialiseVectorBinaryIn
+0094d480	name	CAIStateGroupWithBuilding_0094d480::Cleanup	CTCTavernGame::UnRegisterGameMaster
