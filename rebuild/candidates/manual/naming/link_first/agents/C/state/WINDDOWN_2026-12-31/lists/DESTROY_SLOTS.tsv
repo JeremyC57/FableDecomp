@@ -1,0 +1,44 @@
+# A, 30 Dec 06:30: class table slots under made-up names. 0x00A3D330: slot 0 of 0x012354D0 = 0x004664E0 ??_GCIVCountedPointeeBase@@UAEPAXI@Z, slot 1 = 0x0042D930 ?Delete@CIVCountedPointeeBase@@UBEXXZ (const), slot 0 of 0x0129D1F8 = 0x00A3D440 ??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z. Below: landed files with 'virtual void Destroy(int'; which of them write a class table is not measured. -> name kit after C_ONE_17
+rebuild/src/compiled/00/40/global_GetWindowTitle_004023f0.cpp:31:    virtual void Destroy(int flags) const;                    // slot 0
+rebuild/src/compiled/00/44/gapscan_sub00447660_00447660.cpp:20:struct Obj { virtual void Destroy(int flags); };
+rebuild/src/compiled/00/44/gapscan_sub0044ac20_0044ac20.cpp:3:struct Obj { virtual void Destroy(int flags); };
+rebuild/src/compiled/00/5b/CItem_GetMaximumNumberOfItems_005bd931.cpp:13:    virtual void Destroy(int flags);               // slot 0
+rebuild/src/compiled/00/5b/CTCInventoryBase_GetInventoryText_005bd273.cpp:33:    virtual void Destroy(int flags) const;               // slot 0
+rebuild/src/compiled/00/5d/CTCInventoryItem_GetDescription_005d9070.cpp:40:    virtual void Destroy(int flags) const;               // slot 0
+rebuild/src/compiled/00/5d/CTCInventoryItem_GetDetails_005d9630.cpp:27:    virtual void Destroy(int flags) const;                    // slot 0
+rebuild/src/compiled/00/5e/CTCTavernGame_GetText_005e9e70.cpp:30:    virtual void Destroy(int flags) const;                // slot 0
+rebuild/src/compiled/00/5e/global_CopyBackwardPairAnimComponent005e0a00_005e0a00.cpp:15:    virtual void Destroy(int flags);         // slot 0
+rebuild/src/compiled/00/5e/global_InsertSortedEntry005e26e0_005e26e0.cpp:15:    virtual void Destroy(int flags);               // slot 0
+rebuild/src/compiled/00/5e/global_Pushheap_005e0940.cpp:18:    virtual void Destroy(int flags);         // slot 0
+rebuild/src/compiled/00/5e/global_UnguardedLinearInsertPairAnimComponent005e07f0_005e07f0.cpp:19:    virtual void Destroy(int flags);         // slot 0
+rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAttachedDialogue_0066ba80.cpp:96:    virtual void Destroy(int flags);                   // slot 0
+rebuild/src/compiled/00/6c/CIVCountedPointer_operator_006ca680.cpp:12:    virtual void Destroy(int flags);              // slot 0
+rebuild/src/compiled/00/70/CAnimateThing_PreloadAnims_0070c590.cpp:27:    virtual void Destroy(int flags);
+rebuild/src/compiled/00/70/CTCQuestCard_GetQuestName_00702310.cpp:32:    virtual void Destroy(int flags) const;                    // slot 0
+rebuild/src/compiled/00/70/CTCQuestCard_GetQuestObjective_00702470.cpp:34:    virtual void Destroy(int flags) const;                    // slot 0
+rebuild/src/compiled/00/71/stdvector_Minsertoverflow_00711a50.cpp:16:    virtual void Destroy(int flags);                      // slot 0
+rebuild/src/compiled/00/76/STL_fill_007691a0.cpp:18:    virtual void Destroy(int flags);              // slot 0
+rebuild/src/compiled/00/7b/vectorCConversationstd_allocatorCConversation_007b9830.cpp:15:    virtual void Destroy(int flags);
+rebuild/src/compiled/00/7e/CTCBetting_GetText_007e4d70.cpp:33:    virtual void Destroy(int flags) const;                // slot 0
+rebuild/src/compiled/00/7e/CTCFireheartMinigame_GetText_007e7580.cpp:33:    virtual void Destroy(int flags) const;                // slot 0
+rebuild/src/compiled/00/81/CTCBoastingPodium_OnHeroEnterBoastArea_008139c0.cpp:47:    virtual void Destroy(int flags) const;
+rebuild/src/compiled/00/83/CIVCountedPointer_CIVCountedPointer_0083ce60.cpp:11:    virtual void Destroy(int flags);              // slot 0
+rebuild/src/compiled/00/99/gapscan_sub00991e10_00991e10.cpp:3:struct Obj { virtual void Destroy(int flags); };
+rebuild/src/compiled/00/a0/gapscan_sub00a0bb40_00a0bb40.cpp:10:struct Obj { virtual void Destroy(int flags); };
+rebuild/src/compiled/00/a2/C3DAnimationInfo_Reset_00a24d40.cpp:13:    virtual void Destroy(int flags);       // slot 0
+rebuild/src/compiled/00/a2/C3DAnimationInfo_operator_00a2b4e0.cpp:23:    virtual void Destroy(int flags);
+rebuild/src/compiled/00/a2/C3DMeshInfo_IsLoadedStats_00a23e80.cpp:11:    virtual void Destroy(int flags);
+rebuild/src/compiled/00/a2/C3DMeshInfo_IsLoaded_00a23e40.cpp:14:    virtual void Destroy(int flags);
+rebuild/src/compiled/00/a2/gapscan_sub00a281e0_00a281e0.cpp:20:struct Obj { virtual void Destroy(int flags); };
+rebuild/src/compiled/00/a2/global_copy_00a2bc00.cpp:23:    virtual void Destroy(int flags);
+rebuild/src/compiled/00/a3/C3DAnimationBlendStateCSharedData_CSharedData_00a3d330.cpp:13:    virtual void Destroy(int flags);
+rebuild/src/compiled/00/a3/C3DAnimationBlendStateCSharedData_CSharedData_00a3d330.cpp:64:        virtual void Destroy(int flags);
+rebuild/src/compiled/00/a3/C3DAnimationBlendState_Validate_00a3c0c0.cpp:42:    virtual void Destroy(int flags);
+rebuild/src/compiled/00/a4/STLvector_resize_00a43ff0.cpp:19:    virtual void Destroy(int flags);                                // slot 0
+rebuild/src/compiled/00/a6/stdvector_Minsertoverflow_00a6ba60.cpp:16:    virtual void Destroy(int flags);                      // slot 0
+rebuild/src/compiled/00/aa/gapscan_sub00aa4310_00aa4310.cpp:20:struct Obj { virtual void Destroy(int flags); };
+rebuild/src/compiled/00/af/STL_destroyaux_00af1d90.cpp:20:    virtual void Destroy(int flags);                 // slot 0
+rebuild/src/compiled/00/b3/gapscan_sub00b3e080_00b3e080.cpp:20:struct Obj { virtual void Destroy(int flags); };
+rebuild/src/compiled/00/bd/C3DAnimationInterpolator_operator_00bd85f0.cpp:11:    virtual void Destroy(int flags);       // slot 0
+rebuild/src/compiled/00/cd/gapscan_sub00cd42e0_00cd42e0.cpp:28:struct Obj { virtual void Destroy(int flags); };
+rebuild/src/compiled/00/f3/gapscan_sub00f38920_00f38920.cpp:21:struct Obj { virtual void Destroy(int flags); };

@@ -1,0 +1,120 @@
+C_WHDR_ENG 3feef59e7cf79fa4ebf73691e3f177d6e54dd775 accepted 12-28_19:41 (0 rows, 108 headers = ord/hdr)
+C_WHDR_STL 5634b6de11e04227b42a7609ee18b10fd51745f4 accepted 12-28_19:45 (0 rows, 17 headers = ord/hdr)
+C_HOMENAME_4 7fe31331944b6c810469727e39a04fd81322f1b8 accepted 12-28_20:01
+C_WHDR_ENG 187929e65346c48a43df7c4ecaf3ea6746c613bc accepted 12-28_20:10 (140 asserts in 10 headers pinned, pins.py bad 0)
+C_GETSUBDEF_1 695d0175de8c70328718477bb5a01cd4f406855c accepted
+C_WEATHER_1 81c96833136aadf7850ef486baa790d176430c1b accepted 12-28_20:41 (comments only against 485d6ac7)
+C_SHARED_3 37de71de02f6289dcfe61d3b07bc0afbd72ee080 accepted 12-28_20:45
+C_PERSISTCTX_2 a5b62460c0a65361b72bfb959c333793f5d6e7ff accepted
+C_GETSUBDEF_1 3e24ce360bc5ebd69d57dd0c89c18ecf412d9b46 accepted (21:55; = 695d0175 minus CTCBed.h; USED 0 of the five after the gate)
+C_NR401_1 fca500a83a61aecfef79e2e37aa01040858a1790 accepted (22:35, all read; unused outside copy 00a12ee0 as at HEAD)
+C_NR407_2 38c3ea3ddbc254ef134f1d0f8229b1060c9faac9 accepted (main, 29 Dec: 28 rows read, exe 28/28, retail 28/28)
+C_GETSUBDEF_2 4ac6fd0b75aeb41beb81a40aeb332ddb79edb54f accepted
+C_NSOUND_1 f775cec635954fbef4ccd219a324f150734ea434 accepted
+C_NR407_3 1c2f43fd479e4d53b8d737d673ce1b52eaf6273d accepted
+C_NMIX_1 21af457225b8071101b3d00ad8b5f973ce0413d1 accepted (57 rows, B2, read 01:12 29 Dec)
+C_NR403_1 2836db0a34369053c57e38fcb99078aef6750bd6 accepted (29 rows, read 01:35 29 Dec)
+C_NR407_4 03d791e79cfbf2785ac0cb8a8107830260e7fac8 accepted (9 rows, read 01:46 29 Dec)
+C_ONEFILE_2 c420c2be7a941691844f6b138faa2964fbe8fb43 accepted (28 rows, read 01:58 29 Dec)
+C_GETSUBDEF_3 d86974175207435beddcc50742ca39681695383c accepted (16 rows, B2, read 02:06 29 Dec)
+C_ONEFILE_3 1f8e07c74c7723fd63ee272cdcfa9883d7b130fa accepted
+C_NR402_2 20475cccf6192527f4c4ff1cb0dff918bbffd1c5 accepted
+C_WSCRIPT_2 2c2be53a1f621669c1414efbb15a3d7ef9090bae accepted
+C_NSTL_1 63143ff52d4d35ae3015f51bbd41215beed29fa3 accepted
+C_NR3P3_2 6d4d59b13004c556975f011ff0235d755342cab7 accepted
+C_NR408_1 454baf3cc70ec09ce6956ebd0f1fdf651f54f036 accepted
+C_WCURE_16 b30ae91c3b7d4dc6459d3dbaf4d69628697177c6 accepted
+C_MESHCHUNK_1 30db6d8b69582deb41e5e7c7bc87fea10df66054 accepted
+C_NTEXT_9 52473ab225782b188f969318bfbcfe4097757937 accepted
+C_NR3P3_1 36f77e45dfef96e998a024aa779420fedc77f2e3 accepted
+C_COMPDELETE_1 df9900d4a652cdbb7c525b71b723bc62138ea5d2 accepted
+C_NR3P3_1 32e447e07fa7a3e76915308448e13636f3e2d910 accepted
+C_NR407_1 670607eb35ff3c379daeb5aa1fdea8d2263c37b5 accepted
+# C_NSOUND_2 (76) and C_NSOUND_3 (64): texts, headers and READMEs read and accepted 29 Dec 15:40, copies in draftread/; the sha line comes with the built stage
+C_NFAULT_1 7adbe9aa80dedf8688a9729b345c0ace12786387 accepted
+C_NCURE_17 4ff94db59ea8e48c8637e0e90925992f48b321ce accepted
+C_NHEAD_3 c557f5ab90b9fbf33d35adc3843f388d99ad5b35 accepted
+C_NIPT2_1 f5f80ae67bfcb49d8c06da26397bd9a95edbda30 accepted
+C_NHEAD_5 911753b9abd49013cfdb212fe29ad1aee5562001 accepted
+C_NMIX_11 236329904edc02bf814ac4fb9b73d8f933c2bbce accepted
+C_WSCRIPT_1 1db3b5cdc53e19294a465578bcaafa34af2aad60 accepted
+C_NTEXT_7 dc768b791469ca9d7ca849712a5ae2a200cc0bdb accepted
+C_NR402_3 c252c46968d1a2334c6ea167496776ef8dc756df accepted
+C_NTEXT_10 56d79030cbd583dd39849057d7ad4cf05bb3c30a accepted (main 20:19: 113 texts same, 4+2 lines known, 21 headers same as read, 2 new texts read)
+C_NTEXT_10 7e58a0b7ce2b9e8373ff53a23cf3d7f7ae9de2f8 accepted (main 20:19, only CEngineLandscapeMap.h out)
+C_NCURE_8 da1ef7a8e626c3f82b6a69e2651074a4ef398df4 accepted (main 20:55: 75 texts same, 5 changes read; calltgt 7 yes)
+C_NMIX_17 db090a4216de19c575ef069f3a16383e6054b541 accepted (main 21:30: 7f9fc25ea2 read: 114 texts same, 5 known lines, 9 headers read; CTCVillage.h = both kits' text; exekit rc 0 62/62)
+C_STRPARSER_1 e54e5a226433ac14e6cd23b5156ea9baeec9b05e accepted (main 22:05: texts same as read, textdiff empty, exekit rc 0 16/16, kitcheck/inlctl/msvcguard clean; gate alone: flock -x, headcmp+hdrnew again first)
+C_NTEXT_8 9af5c4a6a1f81fabeb08af17f4d1c6c9653d623f accepted (main 22:57: 116 rows + 0051cdf0 same as read, two only with _MSC_VER guards, 108 tests same, 28 header diffs same; exesrc rc 0 119/119; DIFFCOPY_OK 2 lines; FORCE_NEWDIFF as listed)
+C_WCURE_16 9c85d8abe7ec86a41c3b8f6c4df3a2bbbb5c74f7 accepted
+C_NCURE_18 eb675813a63bae46fc0b4225d99ac9130aaa8fe1 accepted
+C_NTEXT_2 a508f1daa97e3daa14e9ec6490975915a5111092 accepted (main 01:13: 92 texts same as read, 005f7dd4 only /Gr, 0094c900 only the signature, 24 header diffs read, exesrc rc 0 94/94, kitcheck/inlctl/msvcguard clean; DIFFCOPY_OK 2 old copies)
+C_NCURE_2 f26b2dbc0f73b8904389aa311cfd6787151a46bf accepted (main 01:23: textdiff 19+5 read, exekit rc 0 85/85, 37 old unused copies accepted, kitcheck/inlctl/msvcguard clean; SHIP_UNUSED_OK=1 at the store)
+C_NR407_5 905ebfd3cd2e740d6c5fa20be4443318301f3c3a accepted (main 01:31: texts as read, two tests lose a dead line only, exekit rc 0, kitcheck/inlctl/msvcguard clean, 25 moves, two new functions of the owner's yes 0075f6a0 00b15bb0)
+C_NCURE_2 ef17420756767c94c58eab72de20cf454d0585f4 accepted (main 30 Dec: = f26b2dbc0f + the two joint headers after C_NTEXT_2, proved by the sha with the old texts put back; gate 02:10; SHIP_UNUSED_OK=1)
+C_NCURE_6 971e7666c51e568de8badfe2b91354871afcd35e WITHDRAWN 30 Dec 02:36 (gate step 5: two unused copies changed and still differ; rows 0063fd40 0066a1e0 leave), was accepted (main 30 Dec: 77 sources = texts read, 11 header diffs read, exekit+retail 78/78 here, 40 old unused copies, two unused copies with other bytes accepted 29 Dec; SHIP_UNUSED_OK=1; order_link.py for A)
+C_ONE_01 7d6c3ffcbfa6eed41839e87c595bc7422d099781 accepted (main 30 Dec: 355ea25f + 4 joint headers + access letters of 00856ac0 (IAE) and 00bc5ae0 (private); 243 moves; USED_OK 8 rows; gate by after2.sh after the landings of C_NCURE_2 and C_NCURE_6; TELL A about the grade 2 test rule)
+C_ONE_01 45639b6d5ad710d054e70859f66c1fe1c593817e accepted (main 30 Dec 02:40: 7d6c3ffc with CTCInventoryAbilities.h back to the file of 715ad974 on HEAD's base 958fc1b1; 243 moves; USED_OK 9 rows incl. 00621a20; gate by after2.sh after C_NCURE_2 only; TELL A about the grade 2 test rule)
+C_NSOUND_2 20b68465b98e7bd2f6024e3489dcdbc05f7dd363 accepted (main 30 Dec 02:46: 65 texts = read 29 Dec, 11 with a Flags comment line, 00c259c0 and 12 headers read, tables and README read; exekit+retail 180/180 here; no differing copies)
+C_ONE_05 0d09ff5f83c20454671fcdd25d66db53691a133f accepted (main 30 Dec 03:31: 53 sources, 7 headers, README, lists read; exekit+retail 57/57)
+C_ONE_01 832b1dac15289605c2686c7aec9abfb4e5dc464e accepted (main 30 Dec 03:50: = 45639b6d without the 4 lines after line 26 of CCategory.h, proven by the stage sha; replaces it)
+C_NCURE_6 f90e7bb8c973c32954868592f48761ce9c83ab89 read (main 30 Dec 03:50: = 971e7666 without 0063fd40 and 0066a1e0; final sha = this + JOINT CTCInventoryAbilities.h after C_ONE_01's landing, then exesrc here)
+C_ONE_03 5302c38a45e9901e318540dd08a68744b83a4c0b accepted (main 30 Dec 04:03: whole stage compared with the texts read at 02:29; new since: 00a3b330, 00a03780, 00aee560, 00b21160, 00b21c90 switch lines, CEnginePrimitive.h; 4b text 0 of 3884 differ)
+C_ONE_01 c7e4ccf491be5d83619074d5aeeec9898d0c9318 accepted (main 30 Dec 04:59: = 832b1dac with 14 texts on the shared STLport headers, read; only these 14 stage files differ; replaces it)
+C_ONE_02 prepared texts accepted (main 30 Dec 05:08: 184 texts, 20 headers, 5 texts new since 04:41 read; final sha to be compared at handover, READDIR swarm/from_b2/C_ONE_02_v3)
+C_NCURE_6 145ddcccb89b5420fa8f3619d9960c5889663705 accepted (main 30 Dec 05:22: = f90e7bb8 read 03:50, only CTCInventoryAbilities.h = JOINT 2128816b, proven by building the same sha here)
+C_ONE_03 87473f8a45f557466c1184b965d7a8ef6284ce6e accepted (main 30 Dec 05:26: = 5302c38a + the 15 texts and 1 header of lm03.diff, proven by undoing the diff: same old sha; LEAFEQ line 00a3b330 = user's permission, Decision 24)
+C_ONE_03 20af79895e89392fc7a666a24a5eba46d1db0cf8 accepted (main 30 Dec: = 87473f8a + lm12.diff (4 sources, 3 headers) + comments of 00a547c0 and 00b6bba0, compared by applying the diff)
+C_ONE_01 lm12.diff read, YES (main 30 Dec: 8 sources, 2 switches)
+C_ONE_01 94d3c79c386c5574c62ef3042eb40d8770e6508a accepted (main 30 Dec: = c7e4ccf4 + lm12.diff + 2 comments, CTCInventoryAbilities.h out (landed with C_NCURE_6), 146 rows without text out)
+C_ONE_02 TEXTS_SINCE_YES2.diff (88be617842, 14 rows) read, YES (main 30 Dec 07:00)
+C_ONE_07 DATA_ADDEND.tsv: main YES 30 Dec for rows 00581bde 00581bfe only (013b8b44 = ContextSensitivePreferredItems+4), 4 lines
+C_ONE_07 e092f5a8: headers (14), 158 texts, 590_test, README read and YES (main 30 Dec 07:30); open: 11 new full specialisations, one try each, then new sha
+C_NSOUND_3: SELF_SYMBOLS line 01211e82 Unwind@01211e82 YES (main 30 Dec 07:25), stage 4eef0ff5 unchanged
+C_ONE_07 042ae29fd2866b37b300aa8a261c90b1f0636ee3 accepted (main 30 Dec: = e092f5a8 + 11 rows on shared headers, headers same; 009d38d0 one-member ~_Rb_tree in size mode ok)
+C_NSOUND_3 4eef0ff5bd5b90b2c1490065265c3f52ae8b6502 accepted (main 30 Dec: 64 code texts same as read 29 Dec, headers 16 + README read again, 01211e82 lines ok)
+C_NHARD_4 2563527c WITHDRAWN 30 Dec 08:15 (used wrong copy of clear in 00770350 00770790; cure clear_step.diff yes)
+C_NHARD_4 c200b6d9a049365a11e217973f0ba1a9d0d9f0fb accepted (main 30 Dec 08:36: = 2563527c + clear_step.diff)
+C_ONE_02 09de9a58beb9765ea9a2d38a81e64899af5755d1 accepted
+C_NR402_1 672a3c3861f6a9b48f35af9cdd5ce3eff1f5f460 accepted
+C_ONE_09 237be577aec7fb954cbb8d674606474116f4ac78 accepted (stopped 12:12 in step 5, 008650e0: replaced)
+C_NGDEL_1 ed66f4d2d6f634dd5b9482af309b783705e0c163 accepted
+C_ONE_04 2547d87d935939108e0450c8db829b7e3d7ae029 accepted
+C_CPPFORM_1 9ffc729f01b684f10c7f0315e0e8d472ec7a5a84 accepted
+C_ONE_09 17108986896c0052724df9024d06e0e2785d9965 accepted
+C_WCURE_13 59b5ae14ef7d41ae9ece7e4322849f2b4a78afd8 accepted
+30 Dec 14:0x C_ONE_09 FORCE_NEWDIFF_READ=1: the two NEWDIFF lines are 0059422b (67 bytes) and 005c155b (69 bytes) in thin row 00733750. Measured by main: HEAD's object of the unit 00734c60 has both with the same bytes and relocations, 0 references in both objects (tmp1/pk/c.py). Accepted 08:28, 10:20, 13:16; named on top of the README.
+30 Dec 13:59 C_ONE_09 FORCE_STOP_READ=1: two STOP lines (007c2b30 _Rb_tree::find<..>, 00800380 vector::_M_allocate_and_copy<..>): member templates; llvm-undname gives exactly the catalog class of the kit
+C_NIPT2_2 bb7e28af44a9241f2de6e0debf5ccee23ee19c00 accepted 30 Dec 14:3x: all added code, 12 headers, tables, README read by main; moves 49, RESIDUAL_OK 377e2f54, three local classes -> two in the README
+C_ONE_08 ff7b25bbc8b0493d5dc0ec48fd513b413937264c accepted 30 Dec 14:50: 193 of 201 files = the read input, 8 read anew (005bf414 005e3920 005e3170, three headers declarations only), 173/173 equal here
+C_NENGINE_1 02ab258527d8bd55baf5a458e1dcd53bfa42877c accepted 30 Dec 15:07: 207 of 212 files = the read input, five read anew, 108/108 equal here
+C_NENGINE_1 FORCE_NEWDIFF_READ=1 (30 Dec 15:13): 39 NEWDIFF lines, three names only (~CCountedPointer of Patrol 5, PickCrops 5, Base 29), 5 bytes jmp ReleaseData = Fable.exe 0065e1d6 0065e219 0065e684; the check reads HEAD's four wrong reloc_bindings lines (0065d507 0065d533 0065d5a0 0065da6b), which the kit deletes
+C_NENGINE_1 SHIP_UNUSED_OK=1 (one outside copy 00becde0, equal to HEAD's, only its .debug$F record names it, order_link pair in README) FORCE_STOP_READ=1 (three member templates 005f83d7 007092b0 0070a860: class names verified by llvm-undname) 30 Dec 15:20
+C_NIPT2_2 dc468b4f1df89d4415a997b3814931fdc493fdb1 accepted 30 Dec 15:12: against bb7e28af44 only the test of 00961e80, CInputProcessZTarget.h = C_ONE_08's file, one define in 00688eb0
+C_NIPT2_2 SHIP_LOCALMODEL_OK=1: CTCCreatureItemLevitationNymph and CDoNotUseBinaryPredicate, no shared header has them, README; 30 Dec 15:31
+C_NHARD_2 8801d59bf9210d9f9ed45f65f009e08b613c3cb2 accepted 30 Dec 15:58: 69 rows; texts = drafts read, 8 headers = drafts, CTCHeroExperience.h and CCombatManager.h = joint files
+C_NHARD_2 CATALOG_EDITS.tsv: 006eba60 Module - -> _global (tool refuses an empty Module; 34 landed free functions in unnamed namespaces have _global)
+C_NTEXT_1 e68a806d6ffc6a26e20dd9d13e3a916245dafca0 accepted 30 Dec 16:36: 111 rows + 111 tests same as read at 777d4d42f3, 29 headers same added lines, CCombatManager.h joint 57442a212b1d
+C_NTEXT_1 SHIP_UNUSED_OK=1: 80 outside copies as at HEAD, unreferenced, all behind their homes in link order; 30 Dec 16:38
+C_NHARD_2 9525cbe81aa9c9b29c168ca66c170c3fbf751620 accepted 30 Dec 16:38: 8801d59b + row 009913d0 (only operator[] instantiated, shared class, new linked test); 009902d0 gets one name
+C_NTEXT_1 FORCE_STOP_READ=1: 0040e1e0 GetDefaultVal<CCharString> is a static member template of CPersistContext, the kit's catalog class is right
+C_ONE_08 22cc8530f130023e1ba151e21ad2bc7d49a751a4 accepted 30 Dec 17:07: ff7b25bb + 006afd30 006b0170 on the shared class, 2 new tests, joint CTCPhysicsBase.h, CTCVillage.h; 2 headers out; 2 thin rows; 175 of 175 here
+C_NMIX_24 b1bb8141e30acfbbf5b1f8c0277b4623f4dcff83 accepted 30 Dec 17:52: 77 texts same as 4597c012da, 0088bcb0 + one switch line, CAIBrain.h on C_ONE_09, CTCSoundAtmosphere.h out, 009b4a20 booked (14 copies)
+C_NMIX_24 FORCE_STOP_READ=1: 0056d130 catalog class old and new are the same _Rb_tree<long, vector<CMenuEntry*>>, only the spaces differ (undname form); 30 Dec 17:56
+C_NMIX_24 SHIP_LOCALMODEL_OK=1: CGetMatchingStrikeEndEventName is a class of one source file's unnamed namespace (FableWin.pdb), no shared header has it; README names it; 30 Dec 18:00
+C_NHARD_2 a7771fa19376557bf2ef56456202ac44188d5a50 accepted 30 Dec 17:58: 9525cbe8 + 00733f70 007340b0 on the shared classes (2 switches, 2 linked tests)
+C_NHARD_2 FORCE_STOP_READ=1: four catalog class STOP lines read 30 Dec: 006e7c40 0098fe70 009902d0 are member templates of std::_Rb_tree (llvm-undname gives the kit's class), 006eba60 is a free function of an unnamed namespace = _global
+C_ONE_15 fd5998b3c2e147a03b9a296f8f63b236d1b56df4 accepted 30 Dec 20:25: 121 stage files, all as read (r/C_ONE_15/read) but 0041c7b0, which is written by the member's address now without inline_depth(0); group 00401400 0121a7ca 0121f86f 01228ed8 (0122a20a) moved to C_NCURE_14; 5 HOME_CHANGE homes on the MAY list; 78 outside unused copies as at HEAD
+C_ONE_10 f52d17af8af86b592bcf0469b784bed4aa8c7c93 accepted 30 Dec 21:38: 177 texts as read at 3e4e41dd26 but 008d87c0 (NullChar) and 00ba95d0 (shared headers, no local class); exesrc here 198 of 198 both readers; 1 outside copy 00749810 ??_GCTCNoiseDef as at HEAD, behind its home 0044f71b in link order
+C_ONE_10 FORCE_STOP_READ=1: STOP OUTSIDE DIFFER read 30 Dec 21:50: one copy, 00749810 ??_GCTCNoiseDef, HEAD's own, reached by the class table (used); home 0044f71b first in link order; named in README and announcement, A decides; SHIP_UNUSED_OK not set
+C_ONE_10 SHIP_DIFFCOPY_OK=1: the one USED outside copy 00749810 (see line above). SHIP_LOCALMODEL_OK=1: CCallResetMFInSubComponent CIsImposterHit CLoadingMemoryFailureHandler CHeightMapInit, no header has them (2 headers at HEAD)
+C_ONE_10 local models, checked 30 Dec 21:47: the 2 headers are CBankFileAsync.h and CEngineResourceManager.h, forward declarations of CLoadingMemoryFailureHandler only; no header DEFINES any of the four
+C_ONE_15 1ace616608f27a01fcc78053b9fd7de2aa3c4d31 accepted 30 Dec 21:50: fd5998b3 + 009b0ac0 on the shared CCharString of fable_string.h (NullChar); 90 outside unused copies (12 more, all behind the home), 7 used copies as at HEAD in USED_OK.txt; foreignsel's 11 strong read: 9 scaffolding helpers, 00491ad2 operator== (home 0040f0a0) and 00498490 GetPTextBank (home 00497b30) stand strong at HEAD too
+C_ONE_10 30 Dec 22:04: yes to taking FABLE_RETAIL_STLP_MAP_FORCEINLINE_DTOR out of 009b02e0 (no effect, whole disassembly + relocations identical, measured by B2 and here). TELL A in the announcement: this replaces its point 3 of 21:52 (README line).
+C_ONE_15 store: FORCE_STOP_READ=1 catmod lines 0047197a 00515020 00519cd0 are member templates, class in the leaf is the catalog class (read); SHIP_UNUSED_OK=1: 90 outside copies, all 'unreferenced', behind their homes
+C_ONE_10 18a5dd94790310eb84bdd46bcedfca5b8b452e49 accepted 30 Dec 23:36: f52d17af8a + 00749810 (A's patch word for word) + 009b02e0 without STLP_MAP_FORCEINLINE_DTOR; 6b 135/135 identical, no outside copy; tables and README diff read
+C_ONE_11 23a0dfb388ee6279aeb38512898f6f5403bdda8e accepted 30 Dec 23:53: all 182 row texts and 32 headers compared with the ones read; 17 unwind texts read (comments); 00c1df70 + Flags line by the packer; orph 0/0, step3b ok, unbound 0 cure
+C_ONE_11 970bda66e4f75ce071ee8a303192041f46babd11 accepted 31 Dec 00:12: stage 23a0dfb3 + one test (01/21/global_Unwind012133c0_012133c0_test.cpp: the copy of 00c271f0's test, four stand-in callees respelled as there; run on the build's object: old LINK_FAIL, new PASS); nothing else changed
+C_ONE_11 985f33f1c7d72d6bd697ff4c8042e49daed39762 accepted 31 Dec 00:32: stage 970bda66 + one #define in 00c1df70 (landed switch FABLE_RETAIL_IUSERCALLBACK_NOVTABLE; own function the same bytes and targets, tests of 00c1df70 and 012125b0 PASS, vtbetter 0 stopping); VT_GONE +1 line 012125b0; WAITS for A's yes to VT_ACCEPT 00c25a20
+C_ONE_13 be8cfc0aac31d9a7c54c144569b14920580b4a1b accepted 31 Dec 01:53: all 71 row texts, 3 tests and 8 headers equal to the read ones; 0057f78f/00755a30 read; USED_OK 14, four strong copies, DATA_ADDEND one pair, 43 moves: yes
+C_ONE_13 overrides 31 Dec 02:08: FORCE_STOP_READ for 2 catmod STOP lines (005b1a43 005b1a8d, member templates of _Rb_tree, names in the README table)

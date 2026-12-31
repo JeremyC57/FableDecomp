@@ -132,3 +132,4 @@ Count now: **tables 2000, done 1591, part 22, rows 2130 of 2661** (531 rows left
 
 ## Trap: cl under Wine and a missing source
 cl.exe does not end with an error when the source file does not exist: it runs until cc.py's limit (150 s, rc=124, "TIMEOUT"). A row that always takes exactly 150 s has no source file. Check that the file is there before the compile.
+- RULE (A, 30 Dec 21:52): an OUTSIDE copy that differs from its home is accepted only when it is UNUSED. "reached by alias"/"referenced" (class table through ??_E, call) = no exception exists (SHIP_DIFFCOPY_OK does not cover a BUILDER_PASS kit): the row that holds it JOINS the kit and is cured before the build. First case 00749810 in C_ONE_10. Every line of the outside list must end "unreferenced]".
