@@ -33,7 +33,12 @@ no caller of the address (the 8 Maze parents' `??1CAIStateGroup_MazeBase@@UAE@XZ
 (2026-12-22) DIFFCOPY_REF.tsv of the kit (home row symbol reason; after the coordinator's review): a DIFFERENT pick-any copy that the code of an
 outside landed row refers to. It is not excused by the line: the copy goes through the HEAD check below and passes only if the row's object has the
 identical copy under this same name at HEAD, so the kit adds none; a new or changed one still stops. Origin: 0x0041E6D3 and the homes 0x0042B636,
-0x0042B677 (list<T>::size): a landed home lets the cut link (link_first/gen/gen_cut.py) drop the differing copy."""
+0x0042B677 (list<T>::size): a landed home lets the cut link (link_first/gen/gen_cut.py) drop the differing copy.
+
+(coordinator, 2026-12-31, C_ONE_06D) A selection change is often in a row that is not the symbol's home: 0x00675E20 held strong copies of three
+CPersistContext::Transfer instances, whose homes are 0x00431020, 0x00431102 and 0x0043314A. The pair of such a row and the symbol's real home is read
+with the real home as the home (true_homes): the row's copy must be unreferenced in the row's object, booked as debt of that home, and the home first in
+the catalog's order. Before, the home was read as the copy of the row and stopped on its own reference to itself. Every other pair is read as before."""
 import csv, os, re, struct, subprocess, sys
 CO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, CO); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -195,6 +200,16 @@ if not selves_file:
         hd0, nd0 = defs(h_), defs(o_)
         for s_, k_ in sorted(nd0.items()):
             if k_ == 'pickany' and hd0.get(s_) == 'strong' and (a, s_) not in newself: newself.append((a, s_)); selchg.add((a, s_))
+kitself = {}
+p = os.path.join(kit, 'SELF_SYMBOLS.tsv')
+if os.path.exists(p):
+    for l in open(p, encoding='utf-8', errors='replace').read().splitlines():
+        q = l.split('\t')
+        if len(q) > 1 and q[1] and re.fullmatch(r'[0-9a-fA-F]{8}', q[0]): kitself.setdefault(q[1], set()).add(q[0].lower())
+def true_homes(a, sym):
+    """the rows of other units whose self `sym` is, when no row of a's own unit has it as self; empty when a is the home or nobody is"""
+    hs = selfof.get(sym, set()) | kitself.get(sym, set())
+    return set() if any(U(h) == U(a) for h in hs) else hs
 def tokens(sym):
     """the identifiers a translation unit must name to define sym: the class for ??0 / ??1 / ??4 / ??_G / ??_E / ??_7, else the function's
     own name and its innermost class (a template class by its template name); [] when the spelling is not read (no filter)"""
@@ -329,6 +344,12 @@ for a, sym in newself:
         if order is None:
             from shared_gates import catalog_order
             order = {y: i for i, y in enumerate(catalog_order())}
+        if (a, sym) in selchg and x in true_homes(a, sym):   # (2026-12-31) x is the real home and a holds the copy: the three conditions of the caller-copy rule, with the roles so
+            rf = refs(ho, sym); line = '0x%s home (%s) v 0x%s selection 1 -> 2 (%s): %s' % (x.upper(), k2, a.upper(), hk, sym[:110])
+            if rf: stops.append(line + ' [comdat_cmp DIFFERENT and referenced in 0x%s (%s section %d): fix it now, an Option S thin row of the caller unit or a shared header body]' % (a.upper(), rf[0][0], rf[0][1]))
+            elif a in t3emit.get(x, set()) and order.get(x, 1 << 30) < order.get(a, -1): sdebt.append(line + ' [comdat_cmp DIFFERENT, unreferenced; T3 pick-any debt, the home links first]')
+            else: stops.append(line + ' [comdat_cmp DIFFERENT, no T3 pick-any debt line with the home first]')
+            continue
         rf = refs(o, sym)   # EXTRA_RULES caller-copy rule (2026-12-15): only an unreferenced copy may stay as debt
         if (a, x, sym) in refok and x not in rows: pre.append((a, sym, x, o, line, rf)); continue
         if x in measured and not (x in t3emit.get(a, set()) and order.get(a, 1 << 30) < order.get(x, -1)):
