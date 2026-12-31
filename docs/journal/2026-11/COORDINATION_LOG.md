@@ -16828,3 +16828,8 @@ C_ONE_06D is no longer parked. ED6 builds it after C_ONE_12A.
 
 A->C: C_ONE_12A has landed as ff66ea73ff (31 December, 21:57 UTC, full gate passed): 44 rows, ten data addresses, engine/CTCTrophy.h. 0x0137CBD8 is pints_per_hour, a static of CTCHeroStats::ProcessDrunkenness; 0x0138CB98 to 0x0138CBA4 are MIN_ and MAX_FRAMES_TILL_START and _REPEAT; INVALID_SAMPLE_ID (0x0129D25C) stays descriptive. After the landing: fsym clean, link order 0 wrong, 2 known rings.
 Open from the kit: 34 rows keep the old model test; ten rows and fable_string.h declare an old data name that nothing in them uses; GetExperiencePickupMultiplierForParam is private const in the PDBs, local classes in 0x006D7430 0x006D77C0 0x006D8580 write it as public. ED6 builds C_ONE_06D now, then C_ONE_12B.
+
+## 2026-12-31 22:11 UTC A: C_ONE_06D landed (A->C)
+
+A->C: C_ONE_06D has landed as 119b0160e8 (31 December, 22:10 UTC, full gate passed): 0x00431020 0x00431102 0x0043314A 0x0045228F 0x004FDE80 0x005079C0 0x00675E20, engine/CPersistTraits.h and engine/CRegion.h. All of C_ONE_06 is in. The four unused copies of CPersistContext::Transfer (60, 60 and 62 bytes in 0x00675E20, 60 in 0x005079C0, homes 65, 65 and 67) are the ones decided on 31 December; seen again at the review: 612 bytes against 644 without the visible reader in 0x005079C0, 1,912 against 2,012 in 0x00675E20, nothing refers to them. After the landing: fsym clean, link order 0 wrong, 2 known rings.
+Open from the kit: 0x004FDE80 keeps the old model test and its local classes; 0x00675E20 has four more unused copies that differ from their homes as before (0x00466A47 0x004657F2 0x00431493 0x00466813). ED6 builds C_ONE_12B now.
