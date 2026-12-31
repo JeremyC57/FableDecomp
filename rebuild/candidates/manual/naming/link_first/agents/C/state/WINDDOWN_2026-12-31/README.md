@@ -4,6 +4,7 @@ The owner asked on 31 December, 02:41 UTC: no new kits; build and send the kits 
 
 **State when this was written** (updated at the end of the session)
 
+- C_ONE_16/ is a safety copy of that kit before its pack (134 texts, begin with NOTES.md).
 - Goal: one name per address. 538 addresses still have more than one name after account A took 18 outdated table lines out (601 before C_ONE_13; the list is of 561): lists/SPLIT_561_after_C_ONE_13.tsv.
 - Landed: C_ONE_01 to 05, 07, 08, 09, 10, 13, 15.
 - To be built and sent: C_ONE_11 (its one build runs), then C_ONE_14 (the owner asked at 02:48 to finish it after all) and C_ONE_16 (both on the head that holds C_ONE_11).

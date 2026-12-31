@@ -1,0 +1,55 @@
+address	field	old	new
+005156d0	Module	std::vector<unsigned long,std::allocator<unsigned long>>	std::vector<unsigned long, std::allocator<unsigned long>>
+005355c0	Module	std::list<CCountedPointer<CSpawnedFuncBase> >	std::list<CCountedPointer<NUISystem::CAction>, std::allocator<CCountedPointer<NUISystem::CAction>>>
+00567a40	Module	CTCCameraPointScripted	std
+0059339a	Module	std::_Rb_tree<CDateAndTime, CDateWideStringPair, less<CDateAndTime>>	std::_Rb_tree<CDateAndTime, std::pair<CDateAndTime const, CWideString>, std::_Select1st<std::pair<CDateAndTime const, CWideString>>, std::less<CDateAndTime>, std::allocator<std::pair<CDateAndTime const, CWideString>>>
+00594a08	Module	map	std::map<CDateAndTime, CWideString, std::less<CDateAndTime>, std::allocator<std::pair<CDateAndTime const, CWideString>>>
+005f8c1f	Module	std::_Rb_tree<CUnprovenKey_005f8c1f,CUnprovenValue_005f8c1f,CUnprovenKeyOfValue_005f8c1f,std::less<CUnprovenKey_005f8c1f>,std::allocator<CUnprovenValue_005f8c1f> >	std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory, std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent *>, std::_Select1st<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent *>>, std::less<CTCInventoryAbilities::EUISpellCategory>, std::allocator<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent *>>>
+005f9495	Module	std::vector<EHeroAbility>	std::vector<EHeroAbility, std::allocator<EHeroAbility>>
+005f9633	Module	std::vector<EHeroAbility>	std::vector<EHeroAbility, std::allocator<EHeroAbility>>
+005f9f14	Module	std::vector<CDefPointer<CHeroAbilityDef const>,std::allocator<CDefPointer<CHeroAbilityDef const>>>	std::vector<CDefPointer<CHeroAbilityDef const>, std::allocator<CDefPointer<CHeroAbilityDef const>>>
+00655ad8	Module	_global	std::_List_base<CIntelligentPointer<CThing const>, std::allocator<CIntelligentPointer<CThing const>>>
+0065d806	Module	_global	CCountedPointer<CVillageTaskPatrol>
+0065d822	Module	_global	CCountedPointer<CVillageTaskPickCrops>
+0065d8d0	Module	_global	CCountedPointer<CVillageTaskSecuritySweep>
+0065f338	Module	_global	std::list<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>
+0065f39b	Module	_global	std::list<CCountedPointer<CVillageTaskPatrol>, std::allocator<CCountedPointer<CVillageTaskPatrol>>>
+0065f3bc	Module	_global	std::list<CCountedPointer<CVillageTaskPickCrops>, std::allocator<CCountedPointer<CVillageTaskPickCrops>>>
+0065f3dd	Module	_global	std::list<CCountedPointer<CVillageTaskSecuritySweep>, std::allocator<CCountedPointer<CVillageTaskSecuritySweep>>>
+0065f41f	Module	_global	std::list<CIntelligentPointer<CThingMarker>, std::allocator<CIntelligentPointer<CThingMarker>>>
+0065fcef	Module	_global	std::list<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>
+0065fd5e	Module	_global	std::list<CCountedPointer<CVillageTaskPatrol>, std::allocator<CCountedPointer<CVillageTaskPatrol>>>
+0065fd83	Module	_global	std::list<CCountedPointer<CVillageTaskPickCrops>, std::allocator<CCountedPointer<CVillageTaskPickCrops>>>
+0065fda8	Module	_global	std::list<CCountedPointer<CVillageTaskSecuritySweep>, std::allocator<CCountedPointer<CVillageTaskSecuritySweep>>>
+0065fdf2	Module	_global	std::list<CIntelligentPointer<CThingMarker>, std::allocator<CIntelligentPointer<CThingMarker>>>
+0065fe17	Module	_global	std::list<CIntelligentPointer<CThingTrackNode>, std::allocator<CIntelligentPointer<CThingTrackNode>>>
+00660505	Module	_global	std::list<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>
+00660553	Module	_global	std::list<CCountedPointer<CVillageTaskPatrol>, std::allocator<CCountedPointer<CVillageTaskPatrol>>>
+0066056d	Module	_global	std::list<CCountedPointer<CVillageTaskPickCrops>, std::allocator<CCountedPointer<CVillageTaskPickCrops>>>
+006605bb	Module	_global	std::list<CIntelligentPointer<CThingMarker>, std::allocator<CIntelligentPointer<CThingMarker>>>
+006605d5	Module	_global	std::list<CIntelligentPointer<CThingTrackNode>, std::allocator<CIntelligentPointer<CThingTrackNode>>>
+00660fc9	Module	_global	std::list<CIntelligentPointer<CThingTrackNode>, std::allocator<CIntelligentPointer<CThingTrackNode>>>
+006c3a70	Module	_unattributed	CCountedPointer<C3DSkeletalMorphTarget>
+006cade0	Module	std::vector<CCompositeBlendDesc>	std::vector<CCompositeBlendDesc, std::allocator<CCompositeBlendDesc>>
+00722130	Module	_global	std
+00749420	Module	std::vector	std::vector<std::pair<CIntelligentPointer<CThing const>, NStealth::CDangerStatus>, std::allocator<std::pair<CIntelligentPointer<CThing const>, NStealth::CDangerStatus>>>
+007a3910	Module	CRetailList_CountedPointer	std::_List_base<CCountedPointer<CTCWillLightning::CLightningBeam>, std::allocator<CCountedPointer<CTCWillLightning::CLightningBeam>>>
+007a3a50	Module	std	std::_List_base<CCountedPointer<CTCWillLightning::CLightningBeam>, std::allocator<CCountedPointer<CTCWillLightning::CLightningBeam>>>
+007a3c80	Module	_global	std::list<CCountedPointer<CTCWillLightning::CLightningBeam>, std::allocator<CCountedPointer<CTCWillLightning::CLightningBeam>>>
+007ab8a0	Module	CRetailTreeIterator	std::_Rb_tree_iterator<std::pair<CCharString const, bool>, std::_Nonconst_traits<std::pair<CCharString const, bool>>>
+007b7e70	Module	_global	std::list<std::pair<long, float>, std::allocator<std::pair<long, float>>>
+007c5080	Module	std::list	std::list<CIntelligentPointer<CThingCreatureBase>, std::allocator<CIntelligentPointer<CThingCreatureBase>>>
+0088cc20	Module	std::vector	std::vector<std::pair<long, CAIStateGroupBase *>, std::allocator<std::pair<long, CAIStateGroupBase *>>>
+009ca4c0	Module	_global	std
+00a5e7f0	Module	_global	std
+00a90fc0	Module	_global	C3DPrimitive2
+00a91390	Module	_global	C3DPrimitive2
+00ab4450	Module	_global	std
+00ab4540	Module	std::vector<CVertexShaderInput::CStreamInfo>	std::vector<CVertexShaderInput::CStreamInfo, std::allocator<CVertexShaderInput::CStreamInfo>>
+00ac44c0	Module	CFourierAnalysis	CVertexStreamConverter
+00b1b4d0	Module	SDecalRequest	CEnginePrimitiveParticleDecalGroup
+00b2ec80	Module	CSTLportVector<SHandle>	std::vector<CGraphicFrame, std::allocator<CGraphicFrame>>
+00bee4e0	Module	_global	std
+00bee7b0	Module	_global	std
+00cd2b1c	Module	std::_Rb_tree<CCharString, pair<const CCharString, CUnprovenValue_00cd2b1c>, ...>	std::_Rb_tree<CCharString, std::pair<CCharString const, EScriptActiveStatus>, std::_Select1st<std::pair<CCharString const, EScriptActiveStatus>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>
+00a92740	CompilerFlags	/O2 /Oy /W3 /d2inlS100 /d2inlT200	/O2 /Oy /W3

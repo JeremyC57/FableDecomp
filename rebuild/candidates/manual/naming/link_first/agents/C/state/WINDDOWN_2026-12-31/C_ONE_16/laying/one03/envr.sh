@@ -1,0 +1,1 @@
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; export BT=wt_coord BASEREF=7b5c5be4d2544d5ad312eb23d192120766693e31; source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; export S L W; cd $S/wt_coord; export FABLE_ROOT=$PWD FABLE_REPO=$PWD
