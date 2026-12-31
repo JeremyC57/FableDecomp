@@ -41,3 +41,4 @@ They come from lanes/CB2/tools of the scratch folder and still hold its path (S=
 - `wgate_g.sh`: wgate.sh KIT : full gate in the build gate worktree wt_cb2_g; run THROUGH gate_slot.sh, so the kit is installed on the newest origin/FullDecomp only when the slot is held
 - `names1/recheck.py`: ADDR.tsv of the naming plan against the head, run by setup.py. 31 Dec: an address is done only when all its binders have the one name (tracker status not split_*); an address without a line in names0.tsv is done when no row binds or defines another name for it (control: 140 such addresses, none split in NAMES.tsv).
 - `SWARM_HOWTO.md`: how a kit of lane 2 is made, step by step.
+- `step3d.sh`: step3d.sh KIT [STAGEFILE] : gate step 3d on the packed kit before the build, in wt_cb2 (run gate6.sh first); with STAGEFILE that one file is not laid (counter-test)
