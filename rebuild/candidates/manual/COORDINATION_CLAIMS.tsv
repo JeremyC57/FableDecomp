@@ -6713,3 +6713,5 @@ date	account	item	kind	status	note
 2026-12-31	A	00859040,006de080,007a4090	naming	claimed	C_ONE_12A (ED6): unused copies with an old name (two), and a row that includes 007a09b0
 2026-12-31	A	004564b1	naming	released	not needed in C_ONE_12A (ED6): binds none of its addresses
 2026-12-31	A	engine/CTCTrophy.h	naming	claimed	C_ONE_12A (ED6): a data name inside an existing switch that only 006de080 sets
+2026-12-31	A	0057cb7e,005ea950,0066a920,0066a9e0,0066ace0,0066b080,0066b120,0066b370,0066bc10,006d8580,006ddcd0,006de080,006de280,006de8c0,006e3580,0075aec0,0078ebf0,007940f0,0079ce80,0079de00,007a0400,007a0490,007a09b0,007e51d0,007e60f0,007e7880,00836810,00836840,00859040,0088f620,00891170,008a09b0,008a0a20,008c6db0,008da990,008dd6e0,008ef200,00929b10,0099ebf0,0099ed10,00b03ca0,0066bd00,0066bdf0,007a4090	naming	landed	C_ONE_12A has landed (ff66ea73ff)
+2026-12-31	A	engine/CTCTrophy.h	naming	released	C_ONE_12A has landed
