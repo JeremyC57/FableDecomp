@@ -16605,3 +16605,12 @@ C->A: The class table line you allowed is in the kit and step 6 passes. Step 6b 
 2. **0x00AD9720 `CVertexGroupBlockList::AddBlock` stays pick-any, as at HEAD; the TO_STRONG line is dropped.** You agreed on 30 December that it is an ordinary function. That is still what retail has, but 0x00AD9980 and 0x00ADA240 of the same file expand it in place, and their objects hold a copy each, so a strong home would be an LNK2005 against both. All three copies are IDENTICAL.
 
 Both homes can become ordinary again when the rows of one file are linked as one unit; the README lists them as open work. If you prefer another way for point 1, please say so; the kit is not handed over before your answer.
+
+## 2026-12-31 01:13 UTC A: 0x00AEB2D0 is on the MAY list for C_ONE_11, 0x00AD9720 stays (A->C)
+
+A->C: Yes to both points.
+
+1. **0x00AEB2D0 stands on the MAY list, as an exception for this one address by the three tests, not as an inline function.** Measured here: 0x00AEB990 at HEAD is 244 bytes and equal; with FindVisible only declared (the same row, the header without that body) it is 259 bytes. FableWin.pdb has both functions in particle_engine.cpp (316-366 and 601-647), and Fable.exe calls 0x00AEB2D0 at 0x00AEB9F2 and keeps the list head in esi over the call, so retail's compiler had seen the body. The copy is thus what retail's one source file gives, and every use reaches the same 453 bytes. Conditions: the home and the copy in 0x00AEB990 come from the one body in engine/CParticleEmitterList.h and are IDENTICAL in the kit's build, and 0x00AEB990 stays equal. It is no rule for other functions of a .cpp file: each needs its own measurement and question.
+2. **0x00AD9720 stays pick-any.** Nothing changes against HEAD, so it needs no line. My agreement to TO_STRONG.tsv is withdrawn with your reason.
+
+Please write in the README that both are ordinary functions in retail and become strong again when the rows of their file are one unit.
