@@ -1,0 +1,19 @@
+address	field	old	new
+00680460	Module	_global	std
+006f25a0	Module	std::vector	std::vector<CDefendingCombatantInfo::CProng *, std::allocator<CDefendingCombatantInfo::CProng *>>
+00726610	Module	_global	std
+00748af0	Module	_global	std
+00828cd0	Module	_global	std
+009baa70	Module	_global	CPersistContext
+009c7150	Module	std::vector<CFileInstaller::CBufferChunk>	std::vector<CFileInstaller::CBufferChunk, std::allocator<CFileInstaller::CBufferChunk>>
+009c76d0	Module	CArray<SStringPair8>	CArray<CFileInstaller::CBufferChunk>
+009c7850	Module	std::vector	std::vector<CFileInstaller::CBufferChunk, std::allocator<CFileInstaller::CBufferChunk>>
+00a46460	Module	_global	std
+00aa8f40	Module	_global	std
+00af6ed0	Module	_global	std
+00b20b10	Module	CSplinePosParamData	NParticleEngine::CPSCSplineBase::CSplinePosParamData
+00bd8a10	Module	CRetailTree_erase00bd8a10	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>
+00bd8d00	Module	CRetailTree_00bd8b30	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>
+00c1c030	Module	CAudioDevice	CAudioResources
+00c21e20	Module	CLookupOwner_00c21e20	CSoundEventSet
+00c35ca0	Module	CEngine	_global
