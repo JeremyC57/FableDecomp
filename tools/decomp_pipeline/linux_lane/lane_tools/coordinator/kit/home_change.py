@@ -402,6 +402,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00a2d090',   # ~CMeshBankStateBlock::CAnimationStateBlock: COMPGEN in Ego_r and FableWin (C_ONE_06)
        '0043f450', '004364c0',   # C_ONE_06B (2026-12-31): 0043f450 is CEnginePrimitiveHandle's copy constructor, compiler-generated (COMPGEN) in the type records of the PDBs, no source line; 004364c0 is CDisplayEngine::GetScreenFadeOutAlpha, inline in display_engine.hpp:119 (FableWin.pdb), expanded in Fable.exe at 004393a0
        '00493617',   # ??0CSubtitleRenderer::CEmbeddedHighlight(const &): COMPGEN in the type records of the PDBs, no source line (C_ONE_06B)
+       '00a16d70',   # compiler-generated destructor of CNavQuadTreeMap (COMPGEN in Ego_r.pdb and FableWin.pdb), no source line; identical 61-byte copies in 00a155d0 00a17110 00a17390
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
