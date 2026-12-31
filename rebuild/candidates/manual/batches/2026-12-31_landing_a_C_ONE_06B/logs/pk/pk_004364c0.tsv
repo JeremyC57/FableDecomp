@@ -1,0 +1,3 @@
+# leaf ?GetScreenFadeOutAlpha@CDisplayEngine@@QBEEXZ  source_a=yes  
+EQ	EQ	004348d0	a,b,c	pickany	79	79	y	y	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?AddressOfFunction@?A0x7a1d6b49@@YAP8CDisplayEngine@@BEEXZXZ

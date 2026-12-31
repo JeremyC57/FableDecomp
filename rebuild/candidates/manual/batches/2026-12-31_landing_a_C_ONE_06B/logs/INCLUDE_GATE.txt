@@ -1,0 +1,3 @@
+includer	005814c9	rebuild/src/compiled/00/58/CTCHeroStats_scalardeletingdestructor_005814c9.cpp	../src/compiled/00/57/CTCHeroStats_CTCHeroStats_0057cdb5.cpp	rebuild/src/compiled/00/57/CTCHeroStats_CTCHeroStats_0057cdb5.cpp	carried
+includer	00413120	rebuild/tests/00/41/CGameInitialiser_SetupProgressDisplay_00413120_test.cpp	../src/compiled/00/41/CGameInitialiser_SetupProgressDisplay_00413120.cpp	rebuild/src/compiled/00/41/CGameInitialiser_SetupProgressDisplay_00413120.cpp	carried
+include_gate: 85 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 6 src/compiled include(s) checked in 218 file(s)

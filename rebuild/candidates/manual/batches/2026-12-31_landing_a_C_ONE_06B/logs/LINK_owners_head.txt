@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00455c64.obj : error LNK2005: "public: static class CDefClassBase * __fastcall CEnvironmentThemeDaySetDef::Alloc(void)" (?Alloc@CEnvironmentThemeDaySetDef@@SIPAVCDefClassBase@@XZ) already defined in 00455c43.obj
+0045c0e1.obj : error LNK2005: "public: static class CDefClassBase * __fastcall CEnvironmentThemeDaySetDef::Alloc(void)" (?Alloc@CEnvironmentThemeDaySetDef@@SIPAVCDefClassBase@@XZ) already defined in 00455c43.obj
+005814c9.obj : error LNK2005: "public: __thiscall CTCHeroStats::CTCHeroStats(class CThing &)" (??0CTCHeroStats@@QAE@AAVCThing@@@Z) already defined in 0057cdb5.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_ONE_06B\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

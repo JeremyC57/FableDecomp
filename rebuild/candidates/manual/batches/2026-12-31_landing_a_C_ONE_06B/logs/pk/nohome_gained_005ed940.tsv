@@ -1,0 +1,4 @@
+??$_Construct@VCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@ABV1@@Z
+??0__false_type@std@@QAE@XZ
+?push_back@?$CArray@VCEnginePrimitiveHandle@@@@QAEXABVCEnginePrimitiveHandle@@@Z
+?push_back@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXABVCEnginePrimitiveHandle@@@Z

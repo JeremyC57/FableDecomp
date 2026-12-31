@@ -25,7 +25,7 @@
 // Names: 0x013B85E0 is GVersionString (Ego_r.pdb dynamic initializer; landed spelling since agentNF26; was FableFullBuildVersion).
 // Ego_d names (one PDB, PLAN5 C12 pins): NGlobalConsole::GDrawThingMapLevel 0x01375720, NGlobalConsole::ShowBuildNumber 0x013B86E7.
 // Descriptive names: the globals g_013B8A0C / g_013B8A10 / g_DrawStatsText / g_ScreenshotMode /
-//   g_ScreenshotCount (no PDB / FSE name found); g_LightsDrawnThisFrame / g_RenderThrottle*_013b86xx are landed spellings; GWorldFrame 0x013B7D70 is the PDB name (RN74-1).
+//   g_ScreenshotCount (no PDB / FSE name found); g_LightsDrawnThisFrame is the landed spelling; GWorldFrame 0x013B7D70 is the PDB name (RN74-1).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -139,8 +139,8 @@ extern long g_LightsDrawnThisFrame;                                      // 0x01
 namespace NGlobalConsole { extern long GDrawThingMapLevel; }   // 0x01375720 (Ego_d)
 extern long g_013B8A0C;                                                  // 0x013B8A0C
 extern long g_013B8A10;                                                  // 0x013B8A10
-extern unsigned char g_RenderThrottleEnabled_013b860c;                   // 0x013B860C (landed spelling)
-extern unsigned char g_RenderThrottlePaused_013b8629;                    // 0x013B8629 (landed spelling)
+extern bool GRenderOnlyWhenRecordingMovie;                               // 0x013B860C ?GRenderOnlyWhenRecordingMovie@@3_NA (Ego_d.pdb)
+extern bool GRecordMovie;                                                // 0x013B8629 ?GRecordMovie@@3_NA (Ego_d.pdb)
 extern unsigned long GWorldFrame;                             // 0x013B7D70 ?GWorldFrame@@3KA (Ego_r.pdb + FableWin.pdb; both builds' DoRender read it: RN74-1)
 extern bool g_DrawStatsText;                                             // 0x013B86EB (descriptive)
 namespace NGlobalConsole { extern bool ShowBuildNumber; }   // 0x013B86E7 (Ego_d)
@@ -207,7 +207,7 @@ void CDisplayEngine::DoRender(const CInterpolationInfo* info, bool world_updated
         CTBaseSingleton<CEngineManager>::Get().OnRender();
         if (NUISystem::CManager::GetInstance()->HasErrorMessage())
             NUISystem::CManager::GetInstance()->RenderErrorMessage(*Engine3D);
-        if (!g_RenderThrottleEnabled_013b860c || g_RenderThrottlePaused_013b8629 || !GPInputManager->IsLoadingEvents() || GWorldFrame % 15 == 0) {
+        if (!GRenderOnlyWhenRecordingMovie || GRecordMovie || !GPInputManager->IsLoadingEvents() || GWorldFrame % 15 == 0) {
             if (GetViewManager().GetCurrentView()) {
                 GetViewManager().GetCurrentView()->SetVWindow(window);
                 GetViewManager().GetCurrentView()->Render(*info, world_updated);
@@ -250,12 +250,12 @@ void CDisplayEngine::DoRender(const CInterpolationInfo* info, bool world_updated
                                                  thing->PeekBaseDef().GetInstantiationName().ToWideString(), PeekDebugFont(), CRGBColour(white, white, white, white), 0);
         }
     }
-    if (g_RenderThrottlePaused_013b8629 && !GPInputManager->IsLoadingEvents())
+    if (GRecordMovie && !GPInputManager->IsLoadingEvents())
         GPRenderManager->Draw2DText(C2DVector(VIRTUAL_SCREEN_WIDTH * 0.5, VIRTUAL_SCREEN_HEIGHT * 0.5), L"Recording!", PeekMainFont(), CRGBColour(white, white, white, white), 0);
     if (g_DrawStatsText && Component->DebugNoFramesUnableToRender) {
         GPRenderManager->Draw2DText(C2DVector(VIRTUAL_SCREEN_WIDTH * 0.5, VIRTUAL_SCREEN_HEIGHT * 0.5), L"Frames behind " + GFIntToWideString(Component->DebugNoFramesUnableToRender), PeekMainFont(), CRGBColour(white, white, white, white), 0);
     }
-    if (g_RenderThrottleEnabled_013b860c && !g_RenderThrottlePaused_013b8629 && GPInputManager->IsLoadingEvents())
+    if (GRenderOnlyWhenRecordingMovie && !GRecordMovie && GPInputManager->IsLoadingEvents())
         GPRenderManager->Draw2DText(C2DVector(VIRTUAL_SCREEN_WIDTH * 0.5, VIRTUAL_SCREEN_HEIGHT * 0.5), L"Skipping unrecorded frames!", PeekMainFont(), CRGBColour(white, white, white, white), 0);
     if (CConsole::Get().IsActive())
         CConsole::Get().Draw(C2DBoxF(0.0f, 0.0f, VIRTUAL_SCREEN_WIDTH, (VIRTUAL_SCREEN_HEIGHT * 5.0) / 12.0));
@@ -268,7 +268,7 @@ void CDisplayEngine::DoRender(const CInterpolationInfo* info, bool world_updated
     GPRenderManager->Render2DDrawList(true);
     GPDisplayManager->EndRender();
     if (g_ScreenshotMode) {
-        if (g_RenderThrottlePaused_013b8629 && GPInputManager->IsLoadingEvents()) {
+        if (GRecordMovie && GPInputManager->IsLoadingEvents()) {
             CWideString filename(L"data\\movies\\shot");
             CWideString number = GFIntToWideString(Frame);
             for (long i = 0; i < 6 - number.GetLength(); ++i)

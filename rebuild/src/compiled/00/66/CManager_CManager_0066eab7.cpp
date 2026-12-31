@@ -18,17 +18,15 @@
 #include "fable_compiler.h"
 #include "rebuild_abi.h"
 #include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_HP26_CTOR
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_NATURAL_PADDING
+#include "engine/CFadeInFadeOutBase.h"               // the constructor 0x00436560
 namespace NHeroInformationScreens { class CBase; }
 class CWorld;
 #pragma optimize("s", on)
 #pragma optimize("y", off)
 namespace NHeroInformationScreens {
 class CBase;
-class CFadeInFadeOutBase {
-public:
-    CFadeInFadeOutBase();                                // 0x00436560
-    long _data[10];
-};
 class CManager {
 public:
     CManager(CWorld& world);

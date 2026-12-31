@@ -8,7 +8,7 @@
 // Sound manager (agentSND2, 2026-11-10): PSoundManager is the shared engine/CASoundManager.h one; the local CSoundSystem model is gone and its slots carry the header names (SetUsingHeadPhones -> SetOutputConfigurationToHeadphones slot 7, RefreshCategory -> SetGainFader slot 46).
 // Callees: CDisplayManager::SetGamma 0x009BEAA0; the sound system's slot 46 SetGainFader (+0xb8) and slot 7 (+0x1c,
 //   descriptive SetOutputConfigurationToHeadphones); CPlayerManager::GetMainPlayerNumber 0x00449700 / IsPlayer 0x00449880 / GetMainPlayer
-//   0x00449970; the main player's +0x0c object's 0x00447390 (descriptive Refresh). The renderer pointer's safe-bool member
+//   0x00449970; CGamePlayerInterface::ReapplyControlScheme 0x00447390. The display engine pointer's get()
 //   0x0040D870. Globals: vibration flag 0x013966F0, CMainGameComponent::Get() 0x013B86A0 (+0x1c player manager, +0x28 renderer),
 //   g_pDisplayManager 0x013B8390, g_pSoundSystem 0x013B8394.
 // Layout: CUserProfileManager (Ego_r.pdb; fields after the first vectors are retail = PDB - 4): UseNewProfileValues +0x0c,
@@ -17,23 +17,16 @@
 //   MusicVolumeNewProfile +0xe8, DialogueVolumeNewProfile +0xec, UsingHeadPhonesNewProfile +0xf0. The renderer's gamma at
 //   +0xb4.
 // Shape: every profile read is an inline Get* accessor choosing the new-profile copy.
-struct CRenderer {
-    unsigned char _pad00[0xb4];
-    float         Gamma;                                    // +0xb4
-};
-struct CRendererPtr {                                       // a counted pointer with the safe-bool conversion
-    CRenderer* Data;
-    typedef void (CRendererPtr::*bool_type)() const;
-    void true_value() const;                                // 0x0040D870
-    operator bool_type() const { return Data ? &CRendererPtr::true_value : 0; }
-    CRenderer* operator->() const { return Data; }
-};
-struct CPlayerObject {
-    void Refresh();                                         // 0x00447390
-};
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_SCOPED_PTR_BOOL                       // the safe-bool member is get() 0x0040D870
+#include "boost/scoped_ptr.h"
+#define FABLE_RETAIL_CDISPLAYENGINE_SETGAMMARAMP
+#include "engine/CDisplayEngine.h"
+#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_REAPPLYCONTROLSCHEME_DECL
+#include "engine/CGamePlayerInterface.h"                   // ReapplyControlScheme 0x00447390
 class CPlayer { public:
     unsigned char  _pad00[0x0c];
-    CPlayerObject* Object;                                  // +0x0c
+    CGamePlayerInterface* PlayerInterface;                                  // +0x0c
 };
 class CPlayerManager { public:
     long GetMainPlayerNumber() const;                             // 0x00449700
@@ -50,7 +43,7 @@ private: public:
     unsigned char   _pad00[0x1c];
     CPlayerManager* PlayerManager;                          // +0x1c
     unsigned char   _pad20[0x28 - 0x20];
-    CRendererPtr    Renderer;                               // +0x28
+    boost::scoped_ptr<CDisplayEngine> PDisplayEngine;                               // +0x28
 };
 class CDisplayManager { public:
     void SetGamma(float gamma, bool b);                     // 0x009BEAA0
@@ -94,11 +87,11 @@ void CUserProfileManager::ApplyValues()
 {
     g_bVibrationEnabled = UseNewProfileValues ? VibrationEnabledNewProfile : VibrationEnabled;
     if (CMainGameComponent::Get()) {
-        if (CMainGameComponent::Get()->Renderer) {
+        if (CMainGameComponent::Get()->PDisplayEngine) {
             if (UseNewProfileValues)
-                CMainGameComponent::Get()->Renderer->Gamma = GammaNewProfile;
+                CMainGameComponent::Get()->PDisplayEngine->SetGammaRamp(GammaNewProfile);
             else
-                CMainGameComponent::Get()->Renderer->Gamma = Gamma;
+                CMainGameComponent::Get()->PDisplayEngine->SetGammaRamp(Gamma);
         }
     } else if (GPDisplayManager) {
         if (UseNewProfileValues)
@@ -134,6 +127,6 @@ void CUserProfileManager::ApplyValues()
     if (CMainGameComponent::Get()) {
         CPlayerManager* players = CMainGameComponent::Get()->PlayerManager;
         if (players->IsPlayer(players->GetMainPlayerNumber()))
-            players->GetMainPlayer().Object->Refresh();
+            players->GetMainPlayer().PlayerInterface->ReapplyControlScheme();
     }
 }

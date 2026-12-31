@@ -128,8 +128,8 @@ extern long g_LightsDrawnThisFrame;                                      // 0x01
 namespace NGlobalConsole { extern long GDrawThingMapLevel; }   // 0x01375720 (Ego_d)
 extern long g_013B8A0C;                                                  // 0x013B8A0C
 extern long g_013B8A10;                                                  // 0x013B8A10
-extern unsigned char g_RenderThrottleEnabled_013b860c;                   // 0x013B860C (landed spelling)
-extern unsigned char g_RenderThrottlePaused_013b8629;                    // 0x013B8629 (landed spelling)
+extern bool GRenderOnlyWhenRecordingMovie;                               // 0x013B860C ?GRenderOnlyWhenRecordingMovie@@3_NA (Ego_d.pdb)
+extern bool GRecordMovie;                                                // 0x013B8629 ?GRecordMovie@@3_NA (Ego_d.pdb)
 extern unsigned long GWorldFrame;                             // 0x013B7D70 ?GWorldFrame@@3KA (RN74-1)
 extern bool g_DrawStatsText;                                             // 0x013B86EB (descriptive)
 namespace NGlobalConsole { extern bool ShowBuildNumber; }   // 0x013B86E7 (Ego_d)
@@ -214,7 +214,7 @@ CCharString GVersionString;
 CDefStringTable GDefStringTable;
 namespace NGlobalConsole { long GDrawThingMapLevel = -1; bool ShowBuildNumber; }
 long g_LightsDrawnThisFrame = 99, g_013B8A0C = 5, g_013B8A10 = 6, g_ScreenshotCount;
-unsigned char g_RenderThrottleEnabled_013b860c, g_RenderThrottlePaused_013b8629;
+bool GRenderOnlyWhenRecordingMovie, GRecordMovie;
 unsigned long GWorldFrame;
 bool g_DrawStatsText, g_ScreenshotMode, GInitialFadeAllowedToBeActive;
 unsigned long CRenderStateManager::D3DTextureMipMapModeTable[3] = { 0, 1, 2 };
@@ -345,7 +345,7 @@ int main()
     // (paused, not loading) + stats text; console; no build version; not loading -> the last wish-world shot; no gamma, no swap
     E()->InitialFadeReadynessCount = 0; E()->DrawGame = true; NGlobalConsole::ShowBuildNumber = false;
     E()->ScreenFadeOutInfo.Active = true; E()->TimeSinceFadeStarted = 0.9f; E()->ScreenFadeDuration = 1.0f;
-    g_RenderThrottleEnabled_013b860c = 0; g_RenderThrottlePaused_013b8629 = 1; SET(g_im, 0x38, false);
+    GRenderOnlyWhenRecordingMovie = false; GRecordMovie = true; SET(g_im, 0x38, false);
     g_DrawStatsText = true; SET(g_comp, 0x161e4, (long)3); SET(g_con, 0x78, true); GInitialFadeAllowedToBeActive = true;
     Frame(false, false);
     Check(g_aboutToRun == 1 && !E()->InitialFadeActive, "frame 2: initial fade ended by alpha");
@@ -359,7 +359,7 @@ int main()
     Check(!Has("SetGamma") && !Has("SwapScreens") && E()->Frame == 9, "frame 2: no gamma change, no swap, frame");
 
     // frame 3: throttled (enabled, not paused, loading, frame % 15 != 0) -> no view; skipping text; gamma changed again
-    g_RenderThrottleEnabled_013b860c = 1; g_RenderThrottlePaused_013b8629 = 0; SET(g_im, 0x38, true); GWorldFrame = 4;
+    GRenderOnlyWhenRecordingMovie = true; GRecordMovie = false; SET(g_im, 0x38, true); GWorldFrame = 4;
     g_DrawStatsText = false; SET(g_con, 0x78, false); E()->GammaRamp = 3.0f;
     Frame(true, true);
     Check(Has("EngineManager:OnRender") && !Has("View:"), "frame 3: throttled view skipped");
@@ -367,7 +367,7 @@ int main()
     Check(Has("SetGamma") && g_gamma == 3.0f && Has("SwapScreens") && !Has("SaveAsTGA") && g_ScreenshotCount == 0, "frame 3: tail (no shots left)");
 
     // frame 4: recording (paused) while loading -> movie shot "data\movies\shot000010.tga" at 640x480; view drawn again
-    g_RenderThrottlePaused_013b8629 = 1; E()->Frame = 10;
+    GRecordMovie = true; E()->Frame = 10;
     Frame(true, true);
     Check(Has("View:Render") && g_worldUpdatedSeen && g_ntext == 0, "frame 4: view, no texts");
     Check(strcmp(g_shot, "data\\movies\\shot000010.tga") == 0 && g_shotW == 640 && g_shotH == 480 && g_ScreenshotCount == 0, "frame 4: movie shot");

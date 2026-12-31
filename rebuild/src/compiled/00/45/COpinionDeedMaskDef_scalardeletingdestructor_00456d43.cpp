@@ -1,20 +1,7 @@
-#pragma optimize("s",on)
-// scalar deleting destructor for CEngineSubPrimitiveText @ 00456d43
-// idiom: push esi; mov esi,ecx; lea ecx,[esi+0x3c]; call member-dtor;
-//        mov ecx,esi; call base/self dtor; test [esp+8],1; je; delete this; ret 4
-
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-extern void __fastcall MemberAt3C_dtor(void* p);   // dtor of member subobject at +0x3c
-
-void* __fastcall COpinionDeedMaskDef_scalar_deleting_destructor(char* def, int /*edx*/, unsigned int flags)
-{
-    MemberAt3C_dtor(def + 0x3c);
-    ((CParentDefClassBase*)(def))->CParentDefClassBase::~CParentDefClassBase();
-    if (flags & 1)
-        operator delete(def);
-    return def;
-}
+// COpinionDeedMaskDef::`scalar deleting destructor'(unsigned int flags) -- destroy the map of enabled deeds and the parent definition, then free the object when bit 0 is set
+// Leaf: ??_GCOpinionDeedMaskDef@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00456D43, `ret 4`. Slot 0 of the class table that the constructor 0x00456D25 stores.
+// Name: the compiler's own name for the function in slot 0 of the class table; COpinionDeedMaskDef::~COpinionDeedMaskDef is virtual in the PDB name sets.
+// TU: VC7.1 emits the deleting destructor beside the class table, in a TU whose code stores it. The constructor stores it, so this function comes from
+//   that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/45/COpinionDeedMaskDef_COpinionDeedMaskDef_00456d25.cpp"

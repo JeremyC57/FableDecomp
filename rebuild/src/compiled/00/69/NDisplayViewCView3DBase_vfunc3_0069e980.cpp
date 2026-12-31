@@ -183,28 +183,31 @@ protected:
 struct CView3DBase : CViewBase {
     virtual CCamera GetCamera(const CInterpolationInfo&); // vslot 4
     CIEngine* PEngine; C2DBoxF Window; CCameraMovementInfo CameraMovementInfo;
-    void UpdateCameraMovementInfo(const CCamera&);
+protected:
+    void UpdateCameraMovementInfo(const CCamera&);   // 0x0069E870
+public:
     virtual void Render(const CInterpolationInfo&,bool);
 };
 struct CView3DThirdPerson : CView3DBase { CCamera GetCamera(const CInterpolationInfo&); };
 }
 
 // Descriptive views of global state whose original symbols remain unverified.
-extern unsigned char g_RenderThrottleEnabled_013b860c;
-extern unsigned char g_RenderThrottlePaused_013b8629;
+extern bool GRenderOnlyWhenRecordingMovie;   // 0x013B860C ?GRenderOnlyWhenRecordingMovie@@3_NA (Ego_d.pdb)
+extern bool GRecordMovie;                    // 0x013B8629 ?GRecordMovie@@3_NA (Ego_d.pdb)
 extern unsigned long GWorldFrame;   // 0x013B7D70 ?GWorldFrame@@3KA (Ego_r.pdb + FableWin.pdb; RN74-1)
 // Original CInputManager.Loading is debug+44, retail+38: three preceding
 // vector headers each lose4 bytes in the retail STLport layout. The global
 // input-manager role is independently established by native input consumers.
 class CInputManager { public: unsigned char StateBeforeLoading[0x38]; bool Loading; };
 extern CInputManager* GPInputManager;                   // 0x013B8388 ?GPInputManager@@3PAVCInputManager@@A
-extern CRenderManagerCore* g_RenderManagerCore_013b8384;
+class CRenderManager;
+extern CRenderManager* GPRenderManager;      // 0x013B8384 ?GPRenderManager@@3PAVCRenderManager@@A
 extern double VIRTUAL_SCREEN_WIDTH;
 extern double VIRTUAL_SCREEN_HEIGHT;
 
 void NDisplayView::CView3DBase::Render(const CInterpolationInfo& interpolation,bool finalPass)
 {
-    if(g_RenderThrottleEnabled_013b860c && !g_RenderThrottlePaused_013b8629 &&
+    if(GRenderOnlyWhenRecordingMovie && !GRecordMovie &&
        GPInputManager->Loading && GWorldFrame%15!=0)
         return;
 
@@ -212,7 +215,7 @@ void NDisplayView::CView3DBase::Render(const CInterpolationInfo& interpolation,b
     CCamera camera=GetCamera(interpolation);
     PEngine->SetCamera(&camera);
     CTBaseSingleton<CEngineManager>::Get().OnRender();
-    g_RenderManagerCore_013b8384->SetVWindow(Window);
+    ((CRenderManagerCore*)GPRenderManager)->SetVWindow(Window);
     UpdateCameraMovementInfo(camera);
     PEngine->SetWindow(&Window);
     PEngine->SetCamera(&camera);

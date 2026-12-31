@@ -1,5 +1,10 @@
-#pragma optimize("s",on)
-// Leaf: ?ListNode_InsertBefore_005f891f@@YGPAPAUInsertNode_005f891f@@PAPAU1@PAU1@K@Z
-struct InsertNode_005f891f{InsertNode_005f891f* next;InsertNode_005f891f* prev;unsigned long value;};
-InsertNode_005f891f* __stdcall AllocateInsertNode_005f891f(unsigned long value);
-InsertNode_005f891f** __stdcall ListNode_InsertBefore_005f891f(InsertNode_005f891f** output,InsertNode_005f891f* before,unsigned long value){InsertNode_005f891f* inserted=AllocateInsertNode_005f891f(value);InsertNode_005f891f* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+// std::list<CWideString>::insert(iterator position, const CWideString& x) -- STLport 4.6: create the node and link it in front of the position
+// Leaf: ?insert@?$list@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE?AU?$_List_iterator@VCWideString@@U?$_Nonconst_traits@VCWideString@@@std@@@2@U32@ABVCWideString@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005F891F, thiscall (this is not used), `ret 0Ch`. Callee: _M_create_node 0x005F80A1.
+// Name: PDB name.
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CWIDESTRING
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#pragma optimize("s", on)
+template std::list<CWideString>::iterator std::list<CWideString>::insert(std::list<CWideString>::iterator, const CWideString&);

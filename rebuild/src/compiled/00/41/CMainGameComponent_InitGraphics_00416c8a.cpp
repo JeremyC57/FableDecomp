@@ -83,9 +83,9 @@ class CTCGraphicAppearance { public:
 extern CDisplayManager* GPDisplayManager;         // 0x013B8390
 class CGraphicBankManager;
 extern CGraphicBankManager* PGraphicBankManager;   // 0x013B837C
-extern unsigned long g_TextureBitDepth;            // 0x013B7D68
-extern unsigned long g_MaxGraphicWidth;            // 0x013B7D64
-extern unsigned long g_MaxGraphicHeight;           // 0x013B7D60
+extern unsigned long GTextureBitDepth;            // 0x013B7D68
+extern unsigned long GMaxTextureWidth;            // 0x013B7D64
+extern unsigned long GMaxTextureHeight;           // 0x013B7D60
 extern bool g_AllowCompressedTextures;             // 0x01375453
 extern bool g_AllowDither;                         // 0x01375452
 
@@ -103,20 +103,20 @@ bool CMainGameComponent::InitGraphics()
     }
     CGraphicDataBankInit init;
     if (GPDisplayManager->IsSupportingCompressedTextures() && g_AllowCompressedTextures) {
-        GPDisplayManager->GetBestCompressedOpaqueTextureFormat(g_TextureBitDepth, init.NonAlphaFormat);
-        GPDisplayManager->GetBestCompressedAlphaTextureFormat(g_TextureBitDepth, init.AlphaFormat);
-        GPDisplayManager->GetBestCompressedBooleanAlphaTextureFormat(g_TextureBitDepth, init.BooleanAlphaFormat);
+        GPDisplayManager->GetBestCompressedOpaqueTextureFormat(GTextureBitDepth, init.NonAlphaFormat);
+        GPDisplayManager->GetBestCompressedAlphaTextureFormat(GTextureBitDepth, init.AlphaFormat);
+        GPDisplayManager->GetBestCompressedBooleanAlphaTextureFormat(GTextureBitDepth, init.BooleanAlphaFormat);
         init.InterpolatedAlphaFormat.Initialise(D3DFMT_DXT5);   // D3DFMT_DXT5
     } else {
-        GPDisplayManager->GetBestOpaqueTextureFormat(g_TextureBitDepth, init.NonAlphaFormat, false);
-        GPDisplayManager->GetBestAlphaTextureFormat(g_TextureBitDepth, init.AlphaFormat);
-        GPDisplayManager->GetBestBooleanAlphaTextureFormat(g_TextureBitDepth, init.BooleanAlphaFormat);
+        GPDisplayManager->GetBestOpaqueTextureFormat(GTextureBitDepth, init.NonAlphaFormat, false);
+        GPDisplayManager->GetBestAlphaTextureFormat(GTextureBitDepth, init.AlphaFormat);
+        GPDisplayManager->GetBestBooleanAlphaTextureFormat(GTextureBitDepth, init.BooleanAlphaFormat);
     }
-    GPDisplayManager->GetBestAlphaTextureFormat(g_TextureBitDepth, init.UncompressedAlphaFormat);
-    GPDisplayManager->GetBestOpaqueTextureFormat(g_TextureBitDepth, init.UncompressedNonAlphaFormat, false);
-    GPDisplayManager->GetBestSignedTextureFormat(g_TextureBitDepth, init.SignedFormat);
-    init.MaxGraphicWidth = g_MaxGraphicWidth;
-    init.MaxGraphicHeight = g_MaxGraphicHeight;
+    GPDisplayManager->GetBestAlphaTextureFormat(GTextureBitDepth, init.UncompressedAlphaFormat);
+    GPDisplayManager->GetBestOpaqueTextureFormat(GTextureBitDepth, init.UncompressedNonAlphaFormat, false);
+    GPDisplayManager->GetBestSignedTextureFormat(GTextureBitDepth, init.SignedFormat);
+    init.MaxGraphicWidth = GMaxTextureWidth;
+    init.MaxGraphicHeight = GMaxTextureHeight;
     init.GenerateMipmaps = true;
     init.AllowDither = g_AllowDither;
     {

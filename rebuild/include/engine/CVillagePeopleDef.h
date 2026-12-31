@@ -53,6 +53,11 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CVILLAGEPEOPLEDEF_ASSIGN_DECL
+    // Opt-in (row 0x0045473A): ??4CVillagePeopleDef@@QAEAAV0@ABV0@@Z (all three PDBs), called out of line by Copy. Declaration only.
+public:
+    CVillagePeopleDef& operator=(const CVillagePeopleDef& other);        // 0x0045473F
+#endif
 };
 FABLE_STATIC_ASSERT_AT(46, offsetof(CVillagePeopleDef,ProbabilityOfHomsexualityPerDialogueEnabledMan)==0x34);
 FABLE_STATIC_ASSERT_AT(47, sizeof(CVillagePeopleDef)==0xc4);

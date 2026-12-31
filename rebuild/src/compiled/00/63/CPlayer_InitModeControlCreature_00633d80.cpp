@@ -75,15 +75,15 @@ public:
     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
 };
 
-struct CViewBase { };
 namespace NDisplayView {
-struct CView3DThirdPerson : CViewBase {                 // 0x9c bytes, vtable 0x0125C7F8
+class CViewBase { };
+class CView3DThirdPerson : public CViewBase { public:                 // 0x9c bytes, vtable 0x0125C7F8
     unsigned char _body[0x9c];
     CView3DThirdPerson();                               // 0x0069E940
 };
 }
 class CDisplayViewManager { public:
-    void SetView(CViewBase* view);                      // 0x00640050
+    void SetView(NDisplayView::CViewBase* view);                      // 0x00640050
 };
 class CDisplayEngine { public:
     unsigned char        _pad00[0xe0];

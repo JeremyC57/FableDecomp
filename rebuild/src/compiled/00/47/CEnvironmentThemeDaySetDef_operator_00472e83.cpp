@@ -3,7 +3,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00472E83, length 87 bytes.
 // Pragma: #pragma optimize("s", on) (one register, eax, for every copy pair).
 // Callees: CParentDefClassBase::operator= @ 0x00431ED0,
-//          CArray<CEnvironmentThemeDef>::operator= @ 0x00472EDA.
+//          std::vector<CEnvironmentThemeDef>::operator= @ 0x00472EDA (the implicit assignment of the CArray is expanded).
 // Identity: the manifest label "CParentDefClassBase::operator=" is propagated. The body is reached
 // through a `jmp` thunk at 0x00472E7E in slot 19 of vtable 0x0123360C = CEnvironmentThemeDaySetDef
 // (rtti-vtables.tsv). The members are the PDB ones 4 bytes lower (retail CParentDefClassBase 0x3c,
@@ -19,21 +19,20 @@
 //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
 //   operator= 0x00431ED0).
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENVIRONMENTTHEMEDEF_COPY_DECL
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
 #include "engine/CParentDefClassBase.h"
 
-struct CEnvironmentThemeDefVector {                                        // retail CArray<CEnvironmentThemeDef> (12 bytes)
-    void* m_pData;
-    long  m_size;
-    long  m_capacity;
-    CEnvironmentThemeDefVector& operator=(const CEnvironmentThemeDefVector& other);   // 0x00472EDA
-};
+#include "rebuild_abi.h"
+#include "engine/CEnvironmentThemeDef.h"
+#include "engine/CArray.h"
 
 class CRGBColour { public:
     unsigned char B, G, R, A;
 };
 
 class CEnvironmentThemeDaySetDef : public CParentDefClassBase { public:                 // vtable 0x0123360C
-    CEnvironmentThemeDefVector TimeTheme;                                  // +0x3c
+    CArray<CEnvironmentThemeDef> TimeTheme;                                // +0x3c
     float                     SunTilt;                                    // +0x48
     float                     SunRotate;                                  // +0x4c
     float                     SunHeight;                                  // +0x50

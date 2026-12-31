@@ -2,7 +2,7 @@
 // Leaf: ?PostChangeResolution@CMainGameComponent@@QAEXKKK@Z
 // Retail: Fable.exe @ 0x00416365, 45 bytes, `ret 0Ch`; Ego_r.pdb / FableWin.pdb ?PostChangeResolution@CMainGameComponent@@QAEXKKK@Z.
 // Forwards its three arguments to CDisplayEngine::PostChangeResolution (0x00434A20; Ego_r.pdb ...@CDisplayEngine@@QAEXKKK@Z)
-// on PDisplayEngine (+0x28), then to the world's handler (0x0049D820, an empty `ret 0Ch`; name descriptive) on PWorld (+0x24).
+// on PDisplayEngine (+0x28), then to CWorld::ChangeResolution (0x0049D820, an empty `ret 0Ch`; Ego_r.pdb / FableWin.pdb) on PWorld (+0x24).
 // Layout: retail CMainGameComponent PWorld +0x24, PDisplayEngine +0x28 (as 0x00416392 / 0x004160A6).
 // Opt: size TU with frame pointers (`optimize("y", off)`: push ebp / mov ebp,esp; `push dword ptr [ebp+x]` re-reads).
 #pragma optimize("s", on)
@@ -13,7 +13,7 @@ public:
 };
 class CWorld {
 public:
-    void PostChangeResolution(unsigned long width, unsigned long height, unsigned long depth);   // 0x0049D820
+    void ChangeResolution(unsigned long width, unsigned long height, unsigned long depth);   // 0x0049D820
 };
 class CMainGameComponent {
 public:
@@ -25,5 +25,5 @@ public:
 void CMainGameComponent::PostChangeResolution(unsigned long width, unsigned long height, unsigned long depth)
 {
     PDisplayEngine->PostChangeResolution(width, height, depth);
-    PWorld->PostChangeResolution(width, height, depth);
+    PWorld->ChangeResolution(width, height, depth);
 }

@@ -1,3 +1,4 @@
+// Leaf: ?InitCharacterAs@CPlayer@@QAEXABVCCharString@@@Z
 // CPlayer::InitCharacterAs(const CCharString& defName) -- refresh the world's thing manager and map pointers, (re)create the player character when missing or dead, report progress, take control of the character, then point the camera at it (main player) or register it with the main player's character (co-op player)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0048A070, length 297 bytes, `ret 4`.
 // Callees: the world's virtual slots 3 (+0xc, the thing manager) and 12 (+0x30, the world map), CBaseIntelligentPointer::
@@ -9,11 +10,13 @@
 // 0x0040F020 (TC 0x7a, word 3 bit 26), the TC's 0x006AEDC0 (propagated label "InsertIntelligentPointerInList").
 // Literal "CPlayer::InitCharacterAs" 0x012380F4.
 // Layout: engine/CPlayer.h (PlayerManager +0x10, World +0x1C, ThingManager +0x20, PWorldMap +0x24, Number +0x28,
-// ControlledCreature +0x2c, PlayerCharacter +0x34) through the CPlayer_Methods carrier.
+// ControlledCreature +0x2c, PlayerCharacter +0x34) with typed views of the two intelligent pointers.
 // Shape: the progress text is a temporary; the player number is a named local read before the GetMainPlayerID call
 // (ebx, pushed/popped around its short live range); the camera out pointer reuses the dead argument slot; GetMainPlayer is called twice.
 // Name fix (agentNF6 2026-11-10): NProgressDisplay::DisplayProgress 0x009E9F40 is ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z (Ego_r.pdb / FableWin.pdb; namespace NProgressDisplay, (text, float, bool, bool)); the float takes the stack slot either way under __fastcall, so the call bytes are unchanged.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CPLAYER_SETCONTROLLEDCREATURE
+#define FABLE_RETAIL_CPLAYER_INITCHARACTERAS
 #include "engine/CPlayer.h"
 
 class CCharString { public:
@@ -104,34 +107,34 @@ struct CWorld_Retail {
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
 
+class CThingPlayerCreature;
+// Typed views of the header's opaque members, for the function below.
 struct CPlayer_Methods : CPlayer {
     CIntelligentPointer<CThing>& ControlledCreaturePtr() { return *(CIntelligentPointer<CThing>*)ControlledCreature; }
     CIntelligentPointer<CThing>& PlayerCharacterPtr() { return *(CIntelligentPointer<CThing>*)PlayerCharacter; }
-    bool CreateCharacter(const CCharString& defName);  // 0x00489D40
-    void SetControlledCreature(CThing* creature);      // 0x00487CF0
-    void InitCharacterAs(const CCharString& defName);
 };
 
-void CPlayer_Methods::InitCharacterAs(const CCharString& defName)
+void CPlayer::InitCharacterAs(const CCharString& defName)
 {
+    CPlayer_Methods* self = static_cast<CPlayer_Methods*>(this);
     CWorld_Retail* world = (CWorld_Retail*)World;
     ThingManager = world->GetThingManager();
     PWorldMap = ((CWorld_Retail*)World)->GetWorldMap();
-    if (PlayerCharacterPtr().GetPItem() == 0 || PlayerCharacterPtr().GetPItem()->Dead)
+    if (self->PlayerCharacterPtr().GetPItem() == 0 || self->PlayerCharacterPtr().GetPItem()->Dead)
         CreateCharacter(defName);
     NProgressDisplay::DisplayProgress("CPlayer::InitCharacterAs", -1.0f, false, false);
-    SetControlledCreature(PlayerCharacterPtr().GetPItem());
+    SetControlledCreature(reinterpret_cast<CThingPlayerCreature*>(self->PlayerCharacterPtr().GetPItem()));
     long number = Number;
     if (number == ((CPlayerManager*)PlayerManager)->GetMainPlayerNumber()) {
         CGameCameraManager* camera;
         ((CWorld_Retail*)World)->CameraSource->GetCameraManager(&camera);
-        camera->SetFollowedThing(PlayerCharacterPtr().GetPItem());
+        camera->SetFollowedThing(self->PlayerCharacterPtr().GetPItem());
         camera->ResetCamera();
         return;
     }
     if (static_cast<CPlayer_Methods&>(((CPlayerManager*)PlayerManager)->GetMainPlayer()).ControlledCreaturePtr().GetPItem() != 0) {
         CThing* creature = static_cast<CPlayer_Methods&>(((CPlayerManager*)PlayerManager)->GetMainPlayer()).ControlledCreaturePtr().GetPItem();
         if (creature->HasTC(0x7a))
-            ((CTCRegionFollower*)creature->GetTC(0x7a))->AddFollower(*PlayerCharacterPtr().GetPItem());
+            ((CTCRegionFollower*)creature->GetTC(0x7a))->AddFollower(*self->PlayerCharacterPtr().GetPItem());
     }
 }

@@ -1,0 +1,6 @@
+# leaf ?ApplyValues@CUserProfileManager@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?SetGammaRamp@CDisplayEngine@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCDisplayEngine@@@boost@@QBEPAVCDisplayEngine@@XZ
+EQ	EQ	0040d870	a,b,c	pickany	3	3	y	y	?get@?$scoped_ptr@VCDisplayEngine@@@boost@@QBEPAVCDisplayEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??B?$scoped_ptr@VCDisplayEngine@@@boost@@QBEP801@BEPAVCDisplayEngine@@XZXZ

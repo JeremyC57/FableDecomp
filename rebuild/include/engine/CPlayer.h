@@ -126,6 +126,9 @@ class C2DBoxF; class CFontBank;                               // chunk 718: Draw
 #include "engine/CIntelligentPointer.h"                         // chunk 718: the two pointer members' real type (below)
 #endif
 #endif
+#ifdef FABLE_RETAIL_CPLAYER_LOADPLAYERCHARACTERFROMGAMESTATE
+namespace NPlayerManager { class CPlayerSave; }
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_PLAYER
 class CPlayer : public CInitBaseClass {
@@ -133,6 +136,28 @@ class CPlayer : public CInitBaseClass {
 class CPlayer {
 #endif
 public:
+#ifdef FABLE_RETAIL_CPLAYER_GETFREECAMERA
+    // Opt-in (row 0x00487180): ?GetFreeCamera@CPlayer@@QBE?AVCCamera@@M@Z (Ego_r.pdb, FableWin.pdb, Ego_d.pdb). Declaration only.
+    class CCamera GetFreeCamera(float t) const;                  // 0x00487180
+#endif
+#ifdef FABLE_RETAIL_CPLAYER_SETCONTROLLEDCREATURE
+    // Opt-in (rows 0x00487CF0 and 0x0048A070): ?SetControlledCreature@CPlayer@@QAEXPAVCThingPlayerCreature@@@Z (all three PDBs). Declaration only.
+    void SetControlledCreature(class CThingPlayerCreature* creature);   // 0x00487CF0
+#endif
+#ifdef FABLE_RETAIL_CPLAYER_INITCHARACTERAS
+    // Opt-in (row 0x0048A070): ?InitCharacterAs@CPlayer@@QAEXABVCCharString@@@Z and the private ?CreateCharacter@CPlayer@@AAE_NABVCCharString@@@Z
+    // (all three PDBs). Declarations only.
+    void InitCharacterAs(const class CCharString& characterDefName);    // 0x0048A070
+private:
+    bool CreateCharacter(const class CCharString& characterDefName);    // 0x00489D40
+public:
+#endif
+#ifdef FABLE_RETAIL_CPLAYER_LOADPLAYERCHARACTERFROMGAMESTATE
+    // Opt-in (row 0x00487C20): ?LoadPlayerCharacterFromGameState@CPlayer@@AAE_NABVCPlayerSave@NPlayerManager@@@Z (all three PDBs; private).
+private:
+    bool LoadPlayerCharacterFromGameState(const NPlayerManager::CPlayerSave& save);   // 0x00487C20
+public:
+#endif
 #ifdef FABLE_RETAIL_CPLAYER_LIFETIME
     // Opt-in (rows 0x0044BC10 and 0x00488020): the destructor, and the types of RespawnInfo and PHeroLogBook by Ego_r.pdb. Needs FABLE_RETAIL_PLAYER.
     // The default constructor 0x0044BC10 is the compiler's own (Ego_r.pdb and FableWin.pdb), so it is not declared.

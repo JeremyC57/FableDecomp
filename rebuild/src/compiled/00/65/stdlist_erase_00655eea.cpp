@@ -15,7 +15,31 @@
 extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
 
 namespace NPlayerGui { class CDrawQuestInfo { public: class CQuestInfoElement; }; }
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // ~CCountedPointer calls ReleaseData 0x0043E1C0
+#include "fable_compiler.h"
 #include "engine/CCountedPointer.h"
+// ReleaseData 0x0043E1C0 is speed code: the FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA text of engine/CCountedPointer.h in that mode, as in 0x0064A3ED.
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+template<> inline void CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::ReleaseData()
+{
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
+    }
+    Data = 0;
+    Info = 0;
+}
+// The unused copy of the destructor is speed code too, with ReleaseData expanded: the 53 bytes at 0x0043E1C0. The row itself calls ReleaseData,
+// as Fable.exe does; with a plain inline destructor it would call the destructor (same size).
+template<> FABLE_FORCEINLINE CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::~CCountedPointer() { ReleaseData(); }
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 
 namespace std {
 

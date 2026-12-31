@@ -1,0 +1,12 @@
+??$mem_fun_ref@XVCEnginePrimitiveHandle@@@std@@YA?AV?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@0@P8CEnginePrimitiveHandle@@AEXXZ@Z
+??0?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@std@@QAE@P8CEnginePrimitiveHandle@@AEXXZ@Z
+??0iterator@CRetailElementList@NPlayerGui@@QAE@ABU012@@Z
+??0iterator@CRetailElementList@NPlayerGui@@QAE@PAUnode@12@@Z
+??9iterator@CRetailElementList@NPlayerGui@@QBE_NABU012@@Z
+??Diterator@CRetailElementList@NPlayerGui@@QBEAAUCCountedElementPointer@2@XZ
+??Eiterator@CRetailElementList@NPlayerGui@@QAEAAU012@XZ
+?begin@CRetailElementList@NPlayerGui@@QAE?AUiterator@12@XZ
+?begin@CRetailHandleVector@NPlayerGui@@QAEPAVCEnginePrimitiveHandle@@XZ
+?empty@CRetailElementList@NPlayerGui@@QBE_NXZ
+?end@CRetailElementList@NPlayerGui@@QAE?AUiterator@12@XZ
+?end@CRetailHandleVector@NPlayerGui@@QAEPAVCEnginePrimitiveHandle@@XZ

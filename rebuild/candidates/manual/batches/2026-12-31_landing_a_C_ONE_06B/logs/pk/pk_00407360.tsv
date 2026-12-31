@@ -1,0 +1,3 @@
+# leaf ?GetSaveSlotFileName@CUserProfileManager@@QBEABVCWideString@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEABVCWideString@@I@Z

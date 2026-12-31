@@ -15,11 +15,15 @@
 #define FABLE_RETAIL_STLP_DEQUE_COPY_CTOR
 #define FABLE_RETAIL_STLP_QUEUE
 #define FABLE_RETAIL_STLP_QUEUE_CTOR_DECL
+#define FABLE_RETAIL_STLP_VECTOR_N_OUTOFLINE   // vector<CEnginePrimitiveHandle>(size_type) 0x00485D30
 #include "stlport/fable_deque.h"
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_HP26_CTOR
+#include "engine/CFadeInFadeOutBase.h"        // the constructor 0x00436560
 #pragma optimize("s", on)
 class CGraphicDataBank;
 class CFontBank;
 class CEnginePrimitiveHandle;
+namespace std { template<> vector<CEnginePrimitiveHandle>::~vector(); }   // out of line; the constructor does not call it
 struct CEmbeddedGraphic;
 struct CEmbeddedHighlight;
 class CWideStringData;
@@ -32,10 +36,6 @@ protected:
 class CWideString { public:
     CWideStringData* PStringData;
     CWideString();                                            // 0x0099AED0
-};
-struct CEnginePrimitiveHandleVector {
-    void* m_first; void* m_last; void* m_end;
-    CEnginePrimitiveHandleVector(unsigned long count);        // 0x00485D30
 };
 template <class T> struct CAllocator {                         // STLport allocator<T>: empty
     CAllocator() { }
@@ -52,10 +52,6 @@ template <class T> struct CVectorBase {                         // STLport _Vect
 };
 template <class T> struct CRetailVector : CVectorBase<T> {      // STLport vector<T> (12 bytes)
     CRetailVector() : CVectorBase<T>(CAllocator<T>()) { }
-};
-struct CFadeTimer {
-    unsigned char _body[0x1c];
-    CFadeTimer();                                             // 0x00436560
 };
 
 class CSubtitleRenderer : public CBaseClassNonCopyable { public:
@@ -88,8 +84,8 @@ class CSubtitleRenderer : public CBaseClassNonCopyable { public:
     float                                 MaxDisplayTime;                   // +0x88
     float                                 TextTimer;                        // +0x8c
     long                                  PlayerModeAdded;                  // +0x90
-    CEnginePrimitiveHandleVector          PrimitiveHandles;                 // +0x94
-    CEnginePrimitiveHandleVector          ButtonPrimitiveHandles;           // +0xa0
+    std::vector<CEnginePrimitiveHandle>   PrimitiveHandles;                 // +0x94
+    std::vector<CEnginePrimitiveHandle>   ButtonPrimitiveHandles;           // +0xa0
     CRetailVector<CEnginePrimitiveHandle> EmbeddedPrimitiveHandles;         // +0xac
     CRetailVector<CEmbeddedGraphic>       EmbeddedGraphics;                 // +0xb8
     CRetailVector<CEmbeddedHighlight>     EmbeddedHighlights;               // +0xc4
@@ -106,8 +102,8 @@ class CSubtitleRenderer : public CBaseClassNonCopyable { public:
     bool                                  DisplayingText;                   // +0xe5
     bool                                  UpdateWhilePaused;                // +0xe6
     bool                                  UpdateTimer;                      // +0xe7
-    CFadeTimer                            SkipCutsceneTimer;                // +0xe8
-    CFadeTimer                            ButtonPulseTimer;                 // +0x104
+    CFadeInFadeOutBase                    SkipCutsceneTimer;                // +0xe8
+    CFadeInFadeOutBase                    ButtonPulseTimer;                 // +0x104
     CSubtitleRenderer(const CGraphicDataBank& graphics);
     virtual ~CSubtitleRenderer();                                             // 0x00443E20
 };

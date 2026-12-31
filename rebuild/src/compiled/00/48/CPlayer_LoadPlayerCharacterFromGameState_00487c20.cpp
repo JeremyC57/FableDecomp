@@ -1,5 +1,5 @@
 // CPlayer::LoadPlayerCharacterFromGameState(const CPlayerSave& save) -- after a load: bring in the saved character's region, find the character by UID, move the player's map position onto it and adopt it as the player character
-// Leaf: ?LoadPlayerCharacterFromGameState@CPlayer_Methods@@QAE_NABUCPlayerSave@@@Z
+// Leaf: ?LoadPlayerCharacterFromGameState@CPlayer@@AAE_NABVCPlayerSave@NPlayerManager@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00487C20, 192 bytes (+ int3 padding), `ret 4`.
 // Callees: the world's GetWorldMap (vtable slot 12, +0x30, three times) and GetThingManager (slot 3, +0xC),
 //   CWorldMap::GetRegionNumberFromName(const CCharString&) 0x004FC210, CWorldMap::LoadRegion 0x00500540,
@@ -23,15 +23,19 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGPLAYERCREATURE
 #define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CPLAYER_LOADPLAYERCHARACTERFROMGAMESTATE
 #include "engine/CPlayer.h"
 
 class CCharStringData;
 #define FABLE_RETAIL_CCHARSTRING
 #include "engine/CThing.h"
-struct CPlayerSave {
+namespace NPlayerManager {
+class CPlayerSave {                                         // Ego_r.pdb NPlayerManager::CPlayerSave
+public:
     unsigned __int64 CharacterUID;                          // +0x00
     CCharString      RegionName;                            // +0x08
 };
+}
 
 class C3DVector;
 class CBaseObject;
@@ -64,21 +68,22 @@ struct CWorldCalls {
 #include "engine/CIntelligentPointer.h"
 #include "engine/CThingPlayerCreature.h"
 
+// Typed views of the header's opaque members, for the function below.
 struct CPlayer_Methods : CPlayer {
     CWorldCalls* GetWorld() { return reinterpret_cast<CWorldCalls*>(World); }
     CIntelligentPointer<CThingPlayerCreature>& PlayerCharacterPointer() { return *reinterpret_cast<CIntelligentPointer<CThingPlayerCreature>*>(this->PlayerCharacter); }
-    bool LoadPlayerCharacterFromGameState(const CPlayerSave& save);
 };
 
-bool CPlayer_Methods::LoadPlayerCharacterFromGameState(const CPlayerSave& save)
+bool CPlayer::LoadPlayerCharacterFromGameState(const NPlayerManager::CPlayerSave& save)
 {
-    long region = GetWorld()->GetWorldMap()->GetRegionNumberFromName(save.RegionName);
+    CPlayer_Methods* self = static_cast<CPlayer_Methods*>(this);
+    long region = self->GetWorld()->GetWorldMap()->GetRegionNumberFromName(save.RegionName);
     if (region != 0) {
-        GetWorld()->GetWorldMap()->LoadRegion(region, CWorldMap::WAIT_FOR_LOAD, true);
-        CThing* thing = GetWorld()->GetThingManager()->GetPThingWithUID(save.CharacterUID);
+        self->GetWorld()->GetWorldMap()->LoadRegion(region, CWorldMap::WAIT_FOR_LOAD, true);
+        CThing* thing = self->GetWorld()->GetThingManager()->GetPThingWithUID(save.CharacterUID);
         if (thing != 0) {
-            GetWorld()->GetWorldMap()->SetPlayerPos(Number, thing->GetPos(), CWorldMap::WAIT_FOR_LOAD);
-            PlayerCharacterPointer() = CIntelligentPointer<CThingPlayerCreature>((CThingPlayerCreature*)thing);
+            self->GetWorld()->GetWorldMap()->SetPlayerPos(Number, thing->GetPos(), CWorldMap::WAIT_FOR_LOAD);
+            self->PlayerCharacterPointer() = CIntelligentPointer<CThingPlayerCreature>((CThingPlayerCreature*)thing);
             return true;
         }
     }

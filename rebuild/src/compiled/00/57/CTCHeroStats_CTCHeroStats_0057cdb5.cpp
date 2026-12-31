@@ -41,13 +41,11 @@ class CCharString { public:
 };
 namespace { extern CCharString DEFAULT_DEATH_RECOVERY_MARKER_NAME; }        // 0x013B8B0C ("HERO_GUILD_RECOVERY_MARKER")
 
-struct CLongVector {                                 // STLport vector<long> (retail 12 bytes)
-    long* _M_start;
-    long* _M_finish;
-    long* _M_end_of_storage;
-    CLongVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    void resize(unsigned long size, const long& value);   // 0x004428F0
-};
+namespace std {
+template<> void vector<long>::resize(unsigned int size, const long& value);   // 0x004428F0, out of line
+template<> vector<long>::~vector();
+}
+typedef std::vector<long> CLongVector;
 struct SHousePosition;
 struct CHousePositionVector {
     SHousePosition* _M_start;

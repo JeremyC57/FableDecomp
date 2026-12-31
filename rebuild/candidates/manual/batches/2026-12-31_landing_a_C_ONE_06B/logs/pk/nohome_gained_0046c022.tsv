@@ -1,0 +1,7 @@
+??$__copy_backward@PAVCReverbEnvironmentEntry@@PAV1@H@std@@YAPAVCReverbEnvironmentEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_backward_ptrs@PAVCReverbEnvironmentEntry@@PAV1@@std@@YAPAVCReverbEnvironmentEntry@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCReverbEnvironmentEntry@@PAV1@@std@@YAPAVCReverbEnvironmentEntry@@PAV1@00ABU__false_type@0@@Z
+??$fill@PAVCReverbEnvironmentEntry@@V1@@std@@YAXPAVCReverbEnvironmentEntry@@0ABV1@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

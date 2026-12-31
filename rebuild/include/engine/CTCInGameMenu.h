@@ -298,6 +298,11 @@ struct CYesNo;
 #pragma pack(push, 1)
 class CTCInGameMenu {
 public:
+#ifdef FABLE_RETAIL_CTCINGAMEMENU_GETFILENAMELIST_ONE
+    // Opt-in (row 0x0047E186 and its caller 0x0062CE60): ?GetFileNameList@CTCInGameMenu@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+    // (all three PDBs; public). The includer has std::vector and CWideString. Declaration only: no layout change.
+    void GetFileNameList(std::vector<CWideString>& names);   // 0x0047E186
+#endif
     void*            __vftable;                              // +0x00 vptr, or first dword of a flattened base subobject
     long             field4;                                 // +0x04 retail-only long (previous header)
     unsigned char    _pad_0x08[0x4];                         // +0x08

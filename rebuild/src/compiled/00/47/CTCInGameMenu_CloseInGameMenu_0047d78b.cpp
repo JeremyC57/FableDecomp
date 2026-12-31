@@ -30,6 +30,7 @@
 #include "fable_compiler.h"
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #include "stlport/fable_containers.h"                // std::list: _List_base::clear 0x004855A3 stays out of line
 #pragma optimize("y", off)
 #pragma optimize("s", on)
@@ -177,6 +178,7 @@ public:
 };
 class CPlayerGui { public: void Open(); };                  // 0x004374B0 (Ego_r.pdb CPlayerGui::Open)
 
+struct CComponentVector;
 struct CComponentVector {                            // retail 12-byte STLport vector<NUISystem::CComponent*>
     NUISystem::CComponent** _M_start;
     NUISystem::CComponent** _M_finish;
@@ -185,8 +187,7 @@ struct CComponentVector {                            // retail 12-byte STLport v
     NUISystem::CComponent** end() { return _M_finish; }
     unsigned long size() const { return _M_finish - _M_start; }
     NUISystem::CComponent*& operator[](unsigned long n) { return *(begin() + n); }
-    NUISystem::CComponent** erase(NUISystem::CComponent** first, NUISystem::CComponent** last);   // 0x00485AA7
-    void clear() { erase(begin(), end()); }
+    void clear() { ((std::vector<NUISystem::CComponent*>*)this)->erase(begin(), end()); }   // 0x00485AA7
 };
 struct CYesNo;
 enum { GAME_EVENT_OPEN_INVENTORY = 0x1A };

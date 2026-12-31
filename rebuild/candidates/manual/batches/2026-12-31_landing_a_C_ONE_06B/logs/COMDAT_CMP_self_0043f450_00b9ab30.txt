@@ -1,0 +1,7 @@
+selection	2	2	same
+size	28	28	same
+value	0	0	same
+bytes	7bdfa3900c124b710d7ef6baa96d931a8591bab5	7bdfa3900c124b710d7ef6baa96d931a8591bab5	same
+relocs	1	1	same
+  reloc	+8	type 6	??_7CEnginePrimitiveHandle@@6B@
+IDENTICAL

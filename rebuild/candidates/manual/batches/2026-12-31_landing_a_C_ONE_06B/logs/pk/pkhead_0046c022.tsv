@@ -1,0 +1,7 @@
+# leaf ?_M_fill_insert@?$vector@VCReverbEnvironmentEntry@@@std@@QAEXPAVCReverbEnvironmentEntry@@IABV3@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$fill@VCReverbEnvironmentEntry@@@std@@YAXPAVCReverbEnvironmentEntry@@0ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$_Construct@VCReverbEnvironmentEntry@@V1@@std@@YAXPAVCReverbEnvironmentEntry@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$__copy_backward@VCReverbEnvironmentEntry@@@std@@YAPAVCReverbEnvironmentEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__uninitialized_copy@VCReverbEnvironmentEntry@@@std@@YAPAVCReverbEnvironmentEntry@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??$__copy_backward_ptrs@VCReverbEnvironmentEntry@@@std@@YAPAVCReverbEnvironmentEntry@@PAV1@00ABU__false_type@0@@Z

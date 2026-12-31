@@ -1,0 +1,10 @@
+# leaf ?_M_insert_overflow@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@IAEXPAVCEnvironmentThemeDef@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?size@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?_M_set@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@IAEXPAVCEnvironmentThemeDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@VCEnvironmentThemeDef@@@std@@QAEPAVCEnvironmentThemeDef@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCEnvironmentThemeDef@@V1@@std@@YAXPAVCEnvironmentThemeDef@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__uninitialized_fill_n@PAVCEnvironmentThemeDef@@IV1@@std@@YAPAVCEnvironmentThemeDef@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$__uninitialized_copy@PAVCEnvironmentThemeDef@@PAV1@@std@@YAPAVCEnvironmentThemeDef@@PAV1@00ABU__false_type@0@@Z

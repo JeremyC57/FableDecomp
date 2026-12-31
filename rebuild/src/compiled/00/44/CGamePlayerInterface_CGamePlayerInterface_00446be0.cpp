@@ -26,6 +26,7 @@ extern "C" void __cdecl free(void* block);          // 0x00BFEA14
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL   // std::__destroy_aux 0x00448860 (the pointers), 0x004488B0 (the pairs)
 #include "fable_string.h"
 #include "engine/CDiskFileWin32.h"
 
@@ -58,12 +59,9 @@ template <class T> class CDefPointer { public:
 };
 
 class CInputTypeBase;
+#include "engine/EGameAction.h"
 #include "engine/CCountedPointer.h"
-struct SControlEntry { long Action; CCountedPointer<CInputTypeBase> Input; };   // pair<EGameAction, CCountedPointer<const CInputTypeBase>>
-
-struct SNonscalarPtrIteratorTag { SNonscalarPtrIteratorTag() { } };
-void __fastcall DestroyRange(CCountedPointer<CInputTypeBase>* first, CCountedPointer<CInputTypeBase>* last, const SNonscalarPtrIteratorTag& tag);   // 0x00448860
-void __fastcall DestroyRange(SControlEntry* first, SControlEntry* last, const SNonscalarPtrIteratorTag& tag);                                     // 0x004488B0
+typedef std::pair<EGameAction, CCountedPointer<const CInputTypeBase> > CControlsEntry;   // pair<EGameAction, CCountedPointer<const CInputTypeBase>>
 
 template <class T> struct CRetailVector {            // STLport vector (12 bytes)
     T* _M_start;
@@ -71,13 +69,13 @@ template <class T> struct CRetailVector {            // STLport vector (12 bytes
     T* _M_end_of_storage;
     ~CRetailVector()
     {
-        DestroyRange(_M_start, _M_finish, SNonscalarPtrIteratorTag());
+        std::__destroy_aux(_M_start, _M_finish, std::__false_type());
         if (_M_start)
             free(_M_start);
     }
 };
 struct CControlsMap {                                // CVectorMap<EGameAction, CCountedPointer<const CInputTypeBase>, ...>
-    CRetailVector<SControlEntry> Entries;            // +0x00
+    CRetailVector<CControlsEntry> Entries;            // +0x00
     bool                         Dirty;              // +0x0c
 };
 
@@ -101,9 +99,9 @@ class CGamePlayerInterface : public CInputProcessManager { public: // vtable 0x0
     CDefPointer<CControlsDef> PControlsDef;          // +0x7a0
     long                ControlsDefIndex;            // +0x7a4
     CControlsMap        Controls;                    // +0x7a8
-    CRetailVector<CCountedPointer<CInputTypeBase> > AssignableSpecialMoveButtons;   // +0x7b8
-    CRetailVector<CCountedPointer<CInputTypeBase> > QuickAccessItemButtons;         // +0x7c4
-    CRetailVector<CCountedPointer<CInputTypeBase> > ContextSensitiveItemButtons;    // +0x7d0
+    CRetailVector<CCountedPointer<const CInputTypeBase> > AssignableSpecialMoveButtons;   // +0x7b8
+    CRetailVector<CCountedPointer<const CInputTypeBase> > QuickAccessItemButtons;         // +0x7c4
+    CRetailVector<CCountedPointer<const CInputTypeBase> > ContextSensitiveItemButtons;    // +0x7d0
     long                CurrentQueuedProcessedInputNo;   // +0x7dc
     virtual ~CGamePlayerInterface();                 // both PDBs: ??1CGamePlayerInterface@@UAE@XZ (public virtual)
     virtual bool GetGameEvent(CGameEvent& event) const;   // slot 1, 0x00446A30

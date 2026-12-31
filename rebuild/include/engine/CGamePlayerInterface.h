@@ -166,6 +166,10 @@ class C2DVector;
 #include "stlport/fable_containers.h"
 #endif
 class CGamePlayerInterface {
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_REAPPLYCONTROLSCHEME_DECL
+    // Opt-in (row 0x00407370 CUserProfileManager::ApplyValues): ?ReapplyControlScheme@CGamePlayerInterface@@QAEXXZ in all three PDB name sets. Declaration only.
+public: void ReapplyControlScheme();                                     // 0x00447390
+#endif
 #ifdef FABLE_RETAIL_COMBAT_INPUT_PASS26
 public:
     bool IsControlInputSharedBetweenGameActions(const std::vector<EGameAction>& gas) const;

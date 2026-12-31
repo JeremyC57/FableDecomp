@@ -1,46 +1,24 @@
-// Behaviour test for 00abcf10 C3DMeshFilePrimitiveChunk::SetMaterialIndex (copy of the model; the array Resize is a
-// working stand-in over a fixed buffer).
-#include <cstdio>
-static int g_resizes = 0;
-template<class T> class CArray { public:
-    T* Begin; T* End; T* EndOfStorage;
-    void Resize(unsigned long n, const T& x)
-    {
-        ++g_resizes;
-        unsigned long size = End - Begin;
-        for (unsigned long i = size; i < n; ++i) Begin[i] = x;
-        End = Begin + n;
-    }
-    T& operator[](long i) { return Begin[i]; }
-};
-class CChunkedFileChunk { public: void* vt; long Type; };
-struct CCountedChunk { void* Object; void* Count; };
-class CChunkedFileSuperChunk : public CChunkedFileChunk { public:
-    CArray<CCountedChunk> SubChunks;
-    CArray<CCountedChunk> RegisteredSubChunkTypes;
-    unsigned long CurrentChunkIndex;
-};
-class C3DMeshFilePrimitiveChunk : public CChunkedFileSuperChunk { public:
-    CArray<int> MaterialIndices;
-    void SetMaterialIndex(long materialIndex);
-};
-void C3DMeshFilePrimitiveChunk::SetMaterialIndex(long materialIndex)
-{
-    MaterialIndices.Resize(1, 0);
-    MaterialIndices[0] = materialIndex;
-}
+// Behaviour test for 0x00ABCF10 C3DMeshFilePrimitiveChunk::SetMaterialIndex(long): links the row's object; the row and its callees are bound by their linker names.
+#pragma comment(linker, "/alternatename:?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z=@resize@16")
+#pragma comment(linker, "/alternatename:@row@12=?SetMaterialIndex@C3DMeshFilePrimitiveChunk@@QAEXJ@Z")
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
+static int g_case;
+static unsigned char g_chunk[0x50]; static long g_store[4]; static int g_resizes, g_bad;
+extern "C" void __fastcall resize(long** t, void*, unsigned n, const long* x) { ++g_resizes; if ((unsigned char*)t != g_chunk + 0x2c || n != 1 || *x != 0) ++g_bad; t[0] = g_store + 1; t[1] = g_store + 2; t[2] = g_store + 3; }
+extern "C" void __fastcall row(void* t, void*, long index);
+
 int main()
 {
-    int buffer[8] = { 5, 6, 7, 8, 9, 9, 9, 9 };
-    C3DMeshFilePrimitiveChunk c;
-    c.MaterialIndices.Begin = buffer; c.MaterialIndices.End = buffer + 4; c.MaterialIndices.EndOfStorage = buffer + 8;
-    c.SetMaterialIndex(42);                                           // shrink to one
-    int ok = 1;
-    if (c.MaterialIndices.End - c.MaterialIndices.Begin != 1 || buffer[0] != 42 || g_resizes != 1) ok = 0;
-    c.MaterialIndices.End = buffer;                                   // empty: grow to one
-    c.SetMaterialIndex(-3);
-    if (c.MaterialIndices.End - c.MaterialIndices.Begin != 1 || buffer[0] != -3 || g_resizes != 2) ok = 0;
-    if (!ok) { std::printf("00abcf10_TEST FAIL\n"); return 1; }
-    std::printf("00abcf10_TEST PASS\n");
+    const long values[6] = { 0, 1, -1, 77, 0x7fffffff, 0x12345678 };
+    for (g_case = 0; g_case < 6; ++g_case) {
+        memset(g_chunk, 0x5A, sizeof g_chunk); for (int i = 0; i < 4; ++i) g_store[i] = -5; g_resizes = g_bad = 0;
+        row(g_chunk, 0, values[g_case]);
+        CHECK(g_resizes == 1 && g_bad == 0 && g_store[0] == -5 && g_store[1] == values[g_case] && g_store[2] == -5 && g_store[3] == -5);
+        for (int k = 0; k < 0x50; ++k) CHECK(k >= 0x2c && k < 0x38 || g_chunk[k] == 0x5A);
+    }
+    puts("00abcf10_TEST PASS");
     return 0;
 }

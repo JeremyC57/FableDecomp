@@ -7,8 +7,8 @@
 //   retail neighbour 0x0062CF90 has the block shape (HasMode 0x2F, weapon interfaces 0x30/0x46/0x48/0x84). The static
 //   event table stores it at 0x013BA188 (initialiser 0x0121D36B). Catalog label "CWorld_LoadGameState_Handler" is descriptive.
 // Callees: CWorld::GetPlayer(long) 0x0049D850, CPlayer::GetPControlledCreature 0x00487DC0, CVectorMap LowerBound 0x0040F020
-//   (interface 0xC6), the interface's name-list getter 0x0047E186 (`*names = list at +0x28` through vector::operator=
-//   0x00433DF0; label "AddLearnedExpression" is propagated and wrong), CGameEvent::GetData 0x009F17A0,
+//   (interface 0xC6), CTCInGameMenu::GetFileNameList 0x0047E186 (`*names = list at +0x28` through vector::operator=
+//   0x00433DF0), CGameEvent::GetData 0x009F17A0,
 //   CMemoryBuffer::Read 0x009F18F0, CWideString copy ctor 0x0099B720 / ~CWideString 0x0099B510,
 //   CWorld::LoadGameState(const CWideString&, bool) 0x004A3200, free 0x00BFEA14.
 // Shape: the interface fetch is the one-ternary out-parameter store with no null default, so the absent path loads
@@ -104,10 +104,8 @@ template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETC
 };
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-class CTCHeroSaveGames {                               // interface 0xC6 (descriptive name)
-public:
-    void GetSaveGameNames(std::vector<CWideString>* names);   // 0x0047E186
-};
+#define FABLE_RETAIL_CTCINGAMEMENU_GETFILENAMELIST_ONE
+#include "engine/CTCInGameMenu.h"                      // interface 0xC6, TCI_IN_GAME_MENU
 
 class CThingCreatureBase {
 public:
@@ -154,10 +152,10 @@ void CWorld::EALoadGameFromInGameMenu(const CGameEvent* event)
     CThingCreatureBase* hero = GetPlayer(event->Player)->GetPControlledCreature();
     if (!hero || hero->Dead)
         return;
-    CTCHeroSaveGames* saveGames;
+    CTCInGameMenu* saveGames;
     hero->GetInterface(&saveGames, 0xC6);
     std::vector<CWideString> names;
-    saveGames->GetSaveGameNames(&names);
+    saveGames->GetFileNameList(names);
     CGameEventDataPackage buffer;
     event->GetDataPackage(&buffer);
     long index = buffer.GetSLONG();

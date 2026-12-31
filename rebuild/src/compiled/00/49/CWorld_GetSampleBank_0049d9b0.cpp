@@ -1,11 +1,11 @@
-struct RefTarget {
-    char pad0[0x10];
-    unsigned long refs; // +0x10
-};
-class CPixelShader { public:
-    char pad0[8];
-    RefTarget* inner; // +0x08
-};
-unsigned long __fastcall CountReferences(CPixelShader* self) {
-    return self->inner->refs;
+// CWorld::GetSampleBank() const: the sample bank of the main game component
+// Leaf: ?GetSampleBank@CWorld@@QBEAAVCASoundBank@@XZ
+#define FABLE_RETAIL_CWORLD_GETSAMPLEBANK
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_SAMPLEBANK_WORLDSEED
+#include "engine/CMainGameComponent.h"
+#include "engine/CWorld.h"
+CASoundBank& CWorld::GetSampleBank() const
+{
+    return Component->GetSampleBank();
 }

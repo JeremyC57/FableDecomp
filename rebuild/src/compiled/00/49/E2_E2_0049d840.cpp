@@ -1,3 +1,6 @@
-struct C0049d840 { int x; void M(int p0); };
-// Leaf: ?M@C0049d840@@QAEXH@Z
-void C0049d840::M(int p0){ }
+// CWorld::ChangeMaxTextureSize(long): empty in retail
+// Leaf: ?ChangeMaxTextureSize@CWorld@@QAEXJ@Z
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_DISPLAYCHANGES
+#include "engine/CWorld.h"
+void CWorld::ChangeMaxTextureSize(long) { }

@@ -47,7 +47,7 @@ extern bool FABLE_FASTCALL GFInitialise();
 
 class CASoundManager; CASoundManager* PSoundManager;          // 0x013B8394 (naming wave 13)
 CDisplayManager* GPDisplayManager;                               // 0x013B8390
-FableDisplayPrimitive* g_FableDisplayPrimitive_013B8384;
+class CRenderManager; CRenderManager* GPRenderManager;
 void* g_FableRenderState_013B8380;
 // NF52 (round 7): the row stores &CShaderRenderManager::SingletonInstance (?SingletonInstance@CShaderRenderManager@@0V1@A, 0x013BC470,
 // through the header's public Get()); the fixture defines that static with empty constructor / destructor bodies (the row never
@@ -77,13 +77,13 @@ CShaderRenderManager CShaderRenderManager::SingletonInstance;
 class CInputManager; CInputManager* GPInputManager;             // 0x013B8388
 class CFontManager; CFontManager* PFontManager;                 // 0x013B838C
 class CGraphicBankManager; CGraphicBankManager* PGraphicBankManager;   // 0x013B837C
-fable_u32 g_FableTextureBitDepth_013B7D68;
+unsigned long GTextureBitDepth;
 fable_u32 g_FableRequestedTextureBitDepth_01375470;
 fable_u32 g_FableMaximumDisplayDimension_0137546C;
-fable_u32 g_FableDisplayWidth_013B7D64;
-fable_u32 g_FableDisplayHeight_013B7D60;
+unsigned long GMaxTextureWidth;
+unsigned long GMaxTextureHeight;
 fable_i32 g_FableHalfDisplayWidth_0137544C;
-class CGame { public: GFInitialiseState State; };   // GGame 0x013B83D0 (naming wave 13)
+class CGame { public: GFInitialiseState State; bool Initialise(); };   // GGame 0x013B83D0 (naming wave 13)
 CGame GGame;
 
 namespace
@@ -126,9 +126,9 @@ void FABLE_CDECL GFGetBuildNumber2()
     ++g_buildNumberCalls;
 }
 
-fable_u8 FABLE_FASTCALL GFInitialise_SetupProgressDisplay(
-    GFInitialiseState* state)
+bool CGame::Initialise()
 {
+    GFInitialiseState* state = &State;
     ++g_progressSetupCalls;
     g_progressState = state;
     return g_progressSetupResult ? 1 : 0;
@@ -179,7 +179,7 @@ static int VerifySuccessfulProgressSetup()
         return 3;
     if (
         GPDisplayManager != &g_displayManager ||
-        g_FableDisplayPrimitive_013B8384 != &g_displayPrimitive ||
+        (void*)GPRenderManager != (void*)&g_displayPrimitive ||
         g_FableRenderState_013B8380 != &CShaderRenderManager::Get())
         return 4;
     if (
@@ -187,11 +187,11 @@ static int VerifySuccessfulProgressSetup()
         g_bitDepthArguments[0] != 8 ||
         g_bitDepthArguments[1] != 16 ||
         g_bitDepthArguments[2] != 24 ||
-        g_FableTextureBitDepth_013B7D68 != 24)
+        GTextureBitDepth != 24)
         return 5;
     if (
-        g_FableDisplayWidth_013B7D64 != 1280 ||
-        g_FableDisplayHeight_013B7D60 != 720)
+        GMaxTextureWidth != 1280 ||
+        GMaxTextureHeight != 720)
         return 6;
     if (
         g_xmvCalls != 1 ||

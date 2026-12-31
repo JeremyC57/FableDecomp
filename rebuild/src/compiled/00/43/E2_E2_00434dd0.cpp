@@ -1,3 +1,5 @@
-struct C00434dd0 { int x; void M(int p0); };
-// Leaf: ?M@C00434dd0@@QAEXH@Z
-void C00434dd0::M(int p0){ }
+// CDisplayEngine::ChangeMaxTextureSize(long): empty in retail
+// Leaf: ?ChangeMaxTextureSize@CDisplayEngine@@QAEXJ@Z
+#define FABLE_RETAIL_CDISPLAYENGINE_DISPLAYCHANGES
+#include "engine/CDisplayEngine.h"
+void CDisplayEngine::ChangeMaxTextureSize(long) { }

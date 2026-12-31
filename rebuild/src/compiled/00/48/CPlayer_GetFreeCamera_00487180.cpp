@@ -3,7 +3,7 @@
 // form) adds two later-folded IR instructions and `X * X + (Y * Y + Z * Z)` one more, which moves the window edge from
 // after the Y store up to retail's fld Y. Emitted bytes are identical for every spelling; only the edge moves.
 // CPlayer::GetFreeCamera(float t) const -- the free camera interpolated between last frame's and this frame's: position lerped, the right-handed set's forward and up vectors lerped and renormalised, with the current camera's horizontal FOV
-// Leaf: ?GetFreeCamera@CPlayer_Methods@@QBE?AVCCamera@@M@Z
+// Leaf: ?GetFreeCamera@CPlayer@@QBE?AVCCamera@@M@Z
 // Naming wave 18: g_InvSqrtMantissaTable is GFastOneOverSqrtTable (?GFastOneOverSqrtTable@@3PAKA); ChatGPT pass 10 audit, raw Ego_r public.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00487180, length 612 bytes, `ret 8` (hidden CCamera result + t).
 // Callees: CCamera::GetFOV() const 0x00A0BEB0 (FableWin's GetFreeCamera calls GetFOV; byte-identical to GetHorizontalFOV
@@ -14,6 +14,7 @@
 // Shape: C3DVector inline operators `(cur - old) * t + old`, the landed inline fast Normalise (as the landed
 // CTCAssassinRush::SetupFacingDirection 0x007A6E20), the camera built straight into the hidden result.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CPLAYER_GETFREECAMERA
 #include "engine/CPlayer.h"
 extern unsigned long GFastOneOverSqrtTable[128];   // 0x013CE558
 
@@ -49,18 +50,19 @@ class CCamera { public:                                        // 0x38 bytes
     float GetFOV() const;                               // 0x00A0BEB0
 };
 
+// Typed views of the header's opaque members, for the function below.
 struct CPlayer_Methods : CPlayer {
     const CCamera& FreeCam() const { return *reinterpret_cast<const CCamera*>(FreeCamera); }
     const CCamera& OldCam() const { return *reinterpret_cast<const CCamera*>(OldFreeCamera); }
-    CCamera GetFreeCamera(float t) const;
 };
 
-CCamera CPlayer_Methods::GetFreeCamera(float t) const
+CCamera CPlayer::GetFreeCamera(float t) const
 {
-    C3DVector position = (FreeCam().WorldPosition - OldCam().WorldPosition) * t + OldCam().WorldPosition;
-    C3DVector forward = (FreeCam().RHSet.Forward - OldCam().RHSet.Forward) * t + OldCam().RHSet.Forward;
+    const CPlayer_Methods* self = static_cast<const CPlayer_Methods*>(this);
+    C3DVector position = (self->FreeCam().WorldPosition - self->OldCam().WorldPosition) * t + self->OldCam().WorldPosition;
+    C3DVector forward = (self->FreeCam().RHSet.Forward - self->OldCam().RHSet.Forward) * t + self->OldCam().RHSet.Forward;
     forward.Normalise();
-    C3DVector up = (FreeCam().RHSet.Up - OldCam().RHSet.Up) * t + OldCam().RHSet.Up;
+    C3DVector up = (self->FreeCam().RHSet.Up - self->OldCam().RHSet.Up) * t + self->OldCam().RHSet.Up;
     up.Normalise();
-    return CCamera(position, forward, up, FreeCam().GetFOV(), 0.0f);
+    return CCamera(position, forward, up, self->FreeCam().GetFOV(), 0.0f);
 }

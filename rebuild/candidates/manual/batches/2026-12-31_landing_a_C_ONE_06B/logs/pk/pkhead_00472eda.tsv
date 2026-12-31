@@ -1,0 +1,7 @@
+# leaf ??4CEnvironmentThemeDefVector@@QAEAAU0@ABU0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?_Destroy@@YAXPAVCEnvironmentThemeDef@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?size@CEnvironmentThemeDefVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?capacity@CEnvironmentThemeDefVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??$__copy@PBVCEnvironmentThemeDef@@PAV1@H@@YAPAVCEnvironmentThemeDef@@PBV0@0PAV0@ABUrandom_access_iterator_tag@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$__uninitialized_copy@PBVCEnvironmentThemeDef@@PAV1@@@YAPAVCEnvironmentThemeDef@@PBV0@0PAV0@@Z

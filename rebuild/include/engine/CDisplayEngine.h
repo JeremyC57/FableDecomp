@@ -176,6 +176,10 @@ public:
     // line at 0x00434C90 (reloc_bindings; landed row); called at 0x006D0BD5 / 0x006D0F3B. Declaration only, no layout change.
     void EndScreenFadeOut();                                             // 0x00434C90
 #endif
+#ifdef FABLE_RETAIL_CDISPLAYENGINE_DISPLAYCHANGES
+    // Opt-in (row 0x00434DD0 and its caller 0x004179EE): Ego_r.pdb / FableWin.pdb. Declaration only: no layout change.
+    void ChangeMaxTextureSize(long size);                                // 0x00434DD0
+#endif
 #ifdef FABLE_RETAIL_CDISPLAYENGINE_SETGAMMARAMP
     // Retail opt-in (wfA2, row 0x00439070 CPlayerGui::DrawPreparePrimitivesForEngine): FableWin.pdb ?SetGammaRamp@CDisplayEngine@@QAEXM@Z,
     // inline in retail (the caller stores GammaRamp +0xB4 in place through GetDisplayEngine: `mov ecx,[013B86A0h] ; mov edx,[ecx+28h] ;

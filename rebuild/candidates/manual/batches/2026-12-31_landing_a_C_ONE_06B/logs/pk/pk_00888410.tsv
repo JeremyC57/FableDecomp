@@ -1,0 +1,6 @@
+# leaf ?Build@CEnvironmentThemeSetDay@NEnvironmentInternal@@QAEXABVCGameDefinitionManager@@ABVCEnvironmentDef@@ABUCEnvironmentLookupTexture@2@ABVCEnvironmentThemeDaySetDef@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QBEPBVCEnvironmentThemeDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAEPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??A?$CArray@VCEnvironmentThemeDef@@@@QBEABVCEnvironmentThemeDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??A?$CArray@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@@QAEAAVCBlendedEnvironmentTheme@NEnvironmentInternal@@I@Z

@@ -1,0 +1,4 @@
+# leaf ?ApplyValues@CUserProfileManager@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??BCRendererPtr@@QBEP80@BEXXZXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCRendererPtr@@QBEPAUCRenderer@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ

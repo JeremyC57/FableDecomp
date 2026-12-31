@@ -1,0 +1,9 @@
+selection	2	2	same
+size	22	22	same
+value	0	0	same
+bytes	e685e07b8aea6c493615f6c1d6d3530779aa2cec	e685e07b8aea6c493615f6c1d6d3530779aa2cec	same
+relocs	3	3	same
+  reloc	+7	type 20	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ
+  reloc	+d	type 6	__real@437f0000
+  reloc	+12	type 20	__ftol2
+IDENTICAL

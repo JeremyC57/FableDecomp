@@ -1,0 +1,3 @@
+# leaf ?InitGraphics@CMainGameComponent@@IAE_NXZ  source_a=yes  
+EQ	EQ	004194b5	b	pickany	5	5	n	n	??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCGraphicDataBank@@@@QBEAAVCGraphicDataBank@@XZ

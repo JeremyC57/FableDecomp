@@ -1,0 +1,5 @@
+005814c9.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+005814c9.obj ??_7CTCHeroStats@@6B@ retail 0124f70c slots 28 OK notes 0
+  0 OK 005814c9 ??_ECTCHeroStats@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

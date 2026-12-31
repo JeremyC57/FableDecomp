@@ -1,0 +1,13 @@
+SELECTION_CHANGE 0040d870 NODUPLICATES -> ANY NOT STATED (template) ?get@?$scoped_ptr@VCDisplayEngine@@@boost@@QBEPAVCDisplayEngine@@XZ
+SELECTION_CHANGE 004364c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetScreenFadeOutAlpha@CDisplayEngine@@QBEEXZ
+SELECTION_CHANGE 0043f450 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEnginePrimitiveHandle@@QAE@ABV0@@Z
+SELECTION_CHANGE 00456d43 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCOpinionDeedMaskDef@@UAEPAXI@Z
+SELECTION_CHANGE 0045bcf2 NODUPLICATES -> ANY NOT STATED (template) ??$_M_allocate_and_copy@PBK@?$vector@KV?$allocator@K@std@@@std@@IAEPAKIPBK0@Z
+SELECTION_CHANGE 00472eda NODUPLICATES -> ANY NOT STATED (template) ??4?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+SELECTION_CHANGE 00493617 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEmbeddedHighlight@CSubtitleRenderer@@QAE@ABV01@@Z
+SELECTION_CHANGE 00493c58 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_ptrs@PAVCEmbeddedHighlight@CSubtitleRenderer@@PAV12@@std@@YIPAVCEmbeddedHighlight@CSubtitleRenderer@@PAV12@00ABU__false_type@0@@Z
+SELECTION_CHANGE 004ed2f1 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_backward_ptrs@PAVCShopItemDef@@PAV1@@std@@YIPAVCShopItemDef@@PAV1@00ABU__false_type@0@@Z
+SELECTION_CHANGE 005ed940 NODUPLICATES -> ANY NOT STATED (template) ?push_back@?$CArray@VCEnginePrimitiveHandle@@@@QAEXXZ
+SELECTION_CHANGE 005f80a1 NODUPLICATES -> ANY NOT STATED (template) ?_M_create_node@?$list@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEPAU?$_List_node@VCWideString@@@2@ABVCWideString@@@Z
+SELECTION_CHANGE 005f891f NODUPLICATES -> ANY NOT STATED (template) ?insert@?$list@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE?AU?$_List_iterator@VCWideString@@U?$_Nonconst_traits@VCWideString@@@std@@@2@U32@ABVCWideString@@@Z
+SELECTION_CHANGE summary: 104 rows measured, 92 unchanged, 12 changed, 0 not measured

@@ -1,59 +1,37 @@
-// Isolated fixture: selected AddElement body, actual reference-sharing semantics with live external owners.
-#include <cstdio>
-#include <cassert>
-#include <list>
-class CCPPointerInfo {public:unsigned long RefCount;};
-template<class T>class CCountedPointer {public:T* Data;CCPPointerInfo* Info;
- CCountedPointer(T* data,CCPPointerInfo* info):Data(data),Info(info){++Info->RefCount;}
- CCountedPointer(const CCountedPointer& other):Data(other.Data),Info(other.Info){if(Info)++Info->RefCount;}
- ~CCountedPointer(){if(Info){assert(Info->RefCount>1);--Info->RefCount;}Data=0;Info=0;}
- T* operator->()const{return Data;}T* Get()const{return Data;}
-};
-class CQuestManager {public:
- class CActiveQuest {public:long ID;long GetID()const{return ID;}};
- CActiveQuest* PQuestCurrentlyRunning;static CQuestManager* current;
- static CQuestManager& Get(){return *current;}CActiveQuest* GetPActiveQuest()const{return PQuestCurrentlyRunning;}
-};
-CQuestManager* CQuestManager::current=0;
-namespace NPlayerGui {class CDrawQuestInfo {public:
- class CQuestInfoElement {public:long ID,ScriptID;float Scale;};
- std::list<CCountedPointer<CQuestInfoElement> > Elements;
- void AddElement(CCountedPointer<CQuestInfoElement> pelement);
-};}
-namespace NPlayerGui {
-void CDrawQuestInfo::AddElement(CCountedPointer<CQuestInfoElement> pelement)
-{
-    CQuestManager::CActiveQuest* pactive_quest=CQuestManager::Get().GetPActiveQuest();
-    if(pactive_quest)pelement->ScriptID=pactive_quest->GetID();
-    long highest_id=0;
-    for(std::list<CCountedPointer<CQuestInfoElement> >::iterator it=Elements.begin();it!=Elements.end();++it){
-        CQuestInfoElement* ploop_element=it->Get();
-        if(ploop_element->ID>highest_id)highest_id=ploop_element->ID;
-    }
-    pelement->ID=highest_id+1;
-    pelement->Scale*=0.7f;
-    Elements.push_back(pelement);
-}
-}
+// Behaviour test for 0x0064A3ED NPlayerGui::CDrawQuestInfo::AddElement(CCountedPointer<CQuestInfoElement>): links the row's object; the row and its callees are bound by their linker names.
+#pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A=_g_manager")
+#pragma comment(linker, "/alternatename:@row@16=?AddElement@CDrawQuestInfo@NPlayerGui@@AAEXV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z")
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
+static int g_case;
+struct Element { void* table; long id, script; float scale; long rest[3]; };
+struct Info { unsigned long count; void (__fastcall* destroy)(void*); void* data; };
+struct Node { Node* next; Node* prev; Element* data; Info* info; };
+extern "C" { void* g_manager[2]; }   // CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass
+static int g_deletes, g_destroys; void operator delete(void*) { ++g_deletes; } static void __fastcall Destroy(void*) { ++g_destroys; }
+static unsigned char g_draw[0x80], g_quests[0x100]; static Node g_head, g_nodes[4]; static Element g_e[5]; static Info g_i[5];
+extern "C" void __fastcall row(void* t, void*, Element* data, Info* info);   // the pointer comes by value
 
-int main(){
- typedef NPlayerGui::CDrawQuestInfo Draw;
- CQuestManager manager;CQuestManager::current=&manager;CQuestManager::CActiveQuest quest;quest.ID=73;
- const long ids[]={-4,0,3,11};const float scales[]={0.0f,10.0f,20.0f,40.0f,-10.0f};const float scaled[]={0.0f,7.0f,14.0f,28.0f,-7.0f};
- for(int active=0;active<2;++active)for(int count=0;count<4;++count)for(int pattern=0;pattern<4;++pattern)for(int scale=0;scale<5;++scale){
-  Draw::CQuestInfoElement objects[4];CCPPointerInfo infos[4];for(int i=0;i<4;++i)infos[i].RefCount=1;
-  manager.PQuestCurrentlyRunning=active?&quest:0;
-  {Draw display;long highest=0;
-   for(int i=0;i<count;++i){objects[i].ID=ids[(i+pattern)%4];objects[i].ScriptID=17;objects[i].Scale=1.0f;CCountedPointer<Draw::CQuestInfoElement> p(&objects[i],&infos[i]);display.Elements.push_back(p);if(objects[i].ID>highest)highest=objects[i].ID;}
-   objects[3].ID=999;objects[3].ScriptID=-28;objects[3].Scale=scales[scale];
-   {CCountedPointer<Draw::CQuestInfoElement> p(&objects[3],&infos[3]);unsigned long before=infos[3].RefCount;display.AddElement(p);
-    assert(infos[3].RefCount==before+1);assert(p.Get()==&objects[3]);assert(display.Elements.size()==(unsigned int)(count+1));assert(display.Elements.back().Get()==&objects[3]);
-    assert(objects[3].ID==highest+1&&objects[3].ScriptID==(active?73:-28)&&objects[3].Scale==scaled[scale]);
-    for(int i=0;i<count;++i)assert(objects[i].ID==ids[(i+pattern)%4]&&objects[i].ScriptID==17&&objects[i].Scale==1.0f);
-   }
-   assert(infos[3].RefCount==2);
-  }
-  for(int i=0;i<4;++i)assert(infos[i].RefCount==1);
- }
- std::puts("0064a3ed_TEST PASS");return 0;
+int main()
+{
+    static const long ids[] = { -4, 0, 3, 11 }; static const float scales[] = { 0.0f, 10.0f, -10.0f, 40.0f }, scaled[] = { 0.0f, 7.0f, -7.0f, 28.0f };
+    long quest[4] = { 73, 1, 2, 3 };
+    for (int active = 0; active < 2; ++active) for (int n = 0; n <= 4; ++n) for (int r = 0; r < 4; ++r) for (int s = 0; s < 4; ++s) for (int counted = 0; counted < 3; ++counted) {
+        ++g_case; memset(g_draw, 0x33, sizeof g_draw); memset(g_quests, 0x33, sizeof g_quests); g_manager[0] = g_quests; g_manager[1] = 0; *(long**)(g_quests + 0x88) = active ? quest : 0;
+        *(Node**)(g_draw + 0x58) = &g_head; g_head.next = g_head.prev = &g_head; g_deletes = g_destroys = 0; long highest = 0;
+        for (int i = 0; i < 5; ++i) { g_e[i].table = 0; g_e[i].id = i < 4 ? ids[(i + r) % 4] : 999; g_e[i].script = 500 + i; g_e[i].scale = i < 4 ? 1.0f : scales[s]; g_i[i].count = counted == 2 ? 6 : 1; g_i[i].destroy = Destroy; g_i[i].data = &g_e[i]; }
+        for (int k = 0; k < n; ++k) { Node* q = &g_nodes[k]; q->data = &g_e[k]; q->info = &g_i[k]; q->next = &g_head; q->prev = g_head.prev; g_head.prev->next = q; g_head.prev = q; if (g_e[k].id > highest) highest = g_e[k].id; }
+        Node* last = g_head.prev; row(g_draw, 0, &g_e[4], counted ? &g_i[4] : 0);
+        Node* added = g_head.prev; CHECK(added != last && added != &g_head && added->next == &g_head && added->prev == last && last->next == added);
+        CHECK(added->data == &g_e[4] && added->info == (counted ? &g_i[4] : 0));
+        CHECK(g_i[4].count == (unsigned long)(counted == 2 ? 6 : 1));       // one reference more in the list, the parameter's own one given back
+        CHECK(g_deletes == 0 && g_destroys == 0);
+        CHECK(g_e[4].id == highest + 1 && g_e[4].script == (active ? 73 : 504) && g_e[4].scale == scaled[s]);
+        for (int m = 0; m < 4; ++m) CHECK(g_e[m].id == ids[(m + r) % 4] && g_e[m].script == 500 + m && g_e[m].scale == 1.0f && g_i[m].count == (unsigned long)(counted == 2 ? 6 : 1));
+        free(added);
+    }
+    puts("0064a3ed_TEST PASS");
+    return 0;
 }

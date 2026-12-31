@@ -1,0 +1,10 @@
+# leaf ??$_M_range_initialize@U?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@std@@@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEXU?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@1@0ABUforward_iterator_tag@1@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@W4EWeaponClass@@@std@@QAEPAW4EWeaponClass@@I@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@std@@QBEABW4EWeaponClass@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??E?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??9?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$__distance@U?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@0@0ABUinput_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@W4EWeaponClass@@W41@@std@@YAXPAW4EWeaponClass@@ABW41@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$distance@U?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@std@@@std@@YAHU?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$__uninitialized_copy@U?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@std@@PAW4EWeaponClass@@@std@@YAPAW4EWeaponClass@@U?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@0@0PAW41@ABU__false_type@0@@Z

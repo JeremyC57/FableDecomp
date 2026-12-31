@@ -1,25 +1,19 @@
-#pragma optimize("s",on)
-// CForwarder_00493c58::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x00493A5A with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00493C58, oracle length 21 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
-// A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
-// are passed to the __fastcall helper @ 0x00493A5A together with a 1-byte empty tag
-// temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
-// result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
-// One of 46 bodies of this shape.
-#pragma optimize("y", off)              // frame pointer kept in this TU
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CForwarder_00493c58 {
-    void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x00493A5A
-    void* Forward_CForwarder_00493c58(void* first, void* unused);
-};
-
-void* CForwarder_00493c58::Forward_CForwarder_00493c58(void* first, void* unused)
-{
-    return Helper(first, SScalarTag(), 0);
-}
+// std::__copy_ptrs<CSubtitleRenderer::CEmbeddedHighlight*, CSubtitleRenderer::CEmbeddedHighlight*>(first, last, result, const __false_type&) -- STLport 4.6 _algobase.h: hand the range to __copy with the random-access tag
+// Leaf: ??$__copy_ptrs@PAVCEmbeddedHighlight@CSubtitleRenderer@@PAV12@@std@@YIPAVCEmbeddedHighlight@CSubtitleRenderer@@PAV12@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00493C58, 21 bytes, __fastcall, `ret 8`; frame-pointer size TU, the tag temporary is homed at `[ebp+0Bh]`.
+// Name: same body and forwarding as the landed __copy_ptrs instances (0x00433D75, 0x005C1474); it calls __copy<CEmbeddedHighlight*, CEmbeddedHighlight*, int> 0x00493A5A.
+//   Unreferenced in retail. Was the forwarder of a made-up class; bytes unchanged.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDED
+#define FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDEDHIGHLIGHT_NATURAL_PACK
+#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C2DVector.h"
+#include "engine/CSubtitleRenderer.h"
+typedef CSubtitleRenderer::CEmbeddedHighlight CHighlight;
+template CHighlight* __fastcall std::__copy_ptrs<CHighlight*, CHighlight*>(CHighlight*, CHighlight*, CHighlight*, const std::__false_type&);

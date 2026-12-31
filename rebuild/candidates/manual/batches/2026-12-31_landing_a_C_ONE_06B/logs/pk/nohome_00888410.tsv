@@ -1,0 +1,5 @@
+??A?$CArray@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@@QAEAAVCBlendedEnvironmentTheme@NEnvironmentInternal@@I@Z
+??A?$CArray@VCEnvironmentThemeDef@@@@QBEABVCEnvironmentThemeDef@@I@Z
+?begin@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAEPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@XZ
+?begin@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QBEPBVCEnvironmentThemeDef@@XZ
+?size@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QBEIXZ

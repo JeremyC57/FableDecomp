@@ -1,0 +1,133 @@
+addr       parity           behav  name
+0040d870   MATCH            PASS   get
+00434dd0   MATCH            PASS   ChangeMaxTextureSize
+00450b1b   MATCH            PASS   __destroy_aux<CEnvironmentThemeDef*>
+00454dc5   MATCH            PASS   GetSizeofClass
+00455c64   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045c0e1   RELOCATION_MATCH PASS   Alloc
+0046c022   RELOCATION_MATCH PASS   _M_fill_insert
+004732da   MATCH            PASS   GetSizeofClass
+00476e3e   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CEnvironmentThemeDef>
+0047b5c0   WARN STANDIN_LEAF ?_Construct@N0047b5c0@@YIXPAUCHeroLogBookEntry@1@ABU21@@Z (catalog std::_Construct; names another function)
+0047b5c0   RELOCATION_MATCH PASS   _Construct
+0049d820   MATCH            PASS   ChangeResolution
+005661c0   WARN STANDIN_LEAF ?_Construct@N005661c0@@YIXPAUCClanMember@1@ABU21@@Z (catalog std::_Construct; names another function)
+005661c0   RELOCATION_MATCH PASS   _Construct
+005f80a1   RELOCATION_MATCH PASS   _M_create_node
+006b67a0   RELOCATION_MATCH PASS   CBlendedEnvironmentTheme*>
+008865c0   RELOCATION_MATCH PASS   BuildFromSource
+00889950   RELOCATION_MATCH PASS   CBlendedEnvironmentTheme*, int>
+0088a070   RELOCATION_MATCH PASS   _M_insert_overflow
+0088a440   RELOCATION_MATCH PASS   CEnvironmentThemeSetDay>
+0088a5e0   RELOCATION_MATCH PASS   CEnvironmentThemeSetDay*, int>
+0088a9c0   RELOCATION_MATCH PASS   resize
+
+WINS: 20
+  0040d870 MATCH boost::scoped_ptr<CDisplayEngine>::?get@?$scoped_ptr@VCDisplayEngine@@@boost@@QBEPAVCDisplayEngine@@XZ
+  00434dd0 MATCH CDisplayEngine::?ChangeMaxTextureSize@CDisplayEngine@@QAEXJ@Z
+  00450b1b MATCH std::??$__destroy_aux@PAVCEnvironmentThemeDef@@@std@@YIXPAVCEnvironmentThemeDef@@0ABU__false_type@0@@Z
+  00454dc5 MATCH CThingHolySiteDef::?GetSizeofClass@CThingHolySiteDef@@UAEKXZ
+  00455c64 RELOCATION_MATCH CEnvironmentThemeDaySetDef::??_GCEnvironmentThemeDaySetDef@@UAEPAXI@Z
+  0045c0e1 RELOCATION_MATCH CEnvironmentThemeDaySetDef::?Alloc@CEnvironmentThemeDaySetDef@@SIPAVCDefClassBase@@XZ
+  0046c022 RELOCATION_MATCH std::vector<CReverbEnvironmentEntry, std::allocator<CReverbEnvironmentEntry>>::?_M_fill_insert@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEXPAVCReverbEnvironmentEntry@@IABV3@@Z
+  004732da MATCH CEnvironmentThemeDef::?GetSizeofClass@CEnvironmentThemeDef@@UAEKXZ
+  00476e3e RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCEnvironmentThemeDef@@@CPersistContext@@QAEXAAV?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@@Z
+  0047b5c0 RELOCATION_MATCH std::?_Construct@N0047b5c0@@YIXPAUCHeroLogBookEntry@1@ABU21@@Z
+  0049d820 MATCH CWorld::?ChangeResolution@CWorld@@QAEXKKK@Z
+  005661c0 RELOCATION_MATCH std::?_Construct@N005661c0@@YIXPAUCClanMember@1@ABU21@@Z
+  005f80a1 RELOCATION_MATCH std::list<CWideString, std::allocator<CWideString>>::?_M_create_node@?$list@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEPAU?$_List_node@VCWideString@@@2@ABVCWideString@@@Z
+  006b67a0 RELOCATION_MATCH std::??$__destroy_aux@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@0@@Z
+  008865c0 RELOCATION_MATCH NEnvironmentInternal::CBlendedEnvironmentTheme::?BuildFromSource@CBlendedEnvironmentTheme@NEnvironmentInternal@@QAEXABVCEnvironmentDef@@ABUCEnvironmentLookupTexture@2@ABVCEnvironmentThemeDaySetDef@@ABVCEnvironmentThemeDef@@J@Z
+  00889950 RELOCATION_MATCH std::??$__copy@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@H@std@@YIPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0088a070 RELOCATION_MATCH std::vector<NEnvironmentInternal::CBlendedEnvironmentTheme, std::allocator<NEnvironmentInternal::CBlendedEnvironmentTheme>>::?_M_insert_overflow@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@IAEXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@ABV34@ABU__false_type@2@I_N@Z
+  0088a440 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@IV12@@std@@YIPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@IABV12@@Z
+  0088a5e0 RELOCATION_MATCH std::??$__copy@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@H@std@@YIPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0088a9c0 RELOCATION_MATCH std::vector<NEnvironmentInternal::CEnvironmentThemeSetDay, std::allocator<NEnvironmentInternal::CEnvironmentThemeSetDay>>::?resize@?$vector@VCEnvironmentThemeSetDay@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemeSetDay@NEnvironmentInternal@@@std@@@std@@QAEXIABVCEnvironmentThemeSetDay@NEnvironmentInternal@@@Z
+addr       parity           behav  name
+00413120   RELOCATION_MATCH PASS   Initialise
+004364c0   RELOCATION_MATCH PASS   GetScreenFadeOutAlpha
+0045359e   RELOCATION_MATCH PASS   ~vector
+00455c43   RELOCATION_MATCH PASS   CEnvironmentThemeDaySetDef
+00456d43   WARN STANDIN_LEAF ??_GCOpinionDeedMaskDef@@UAEPAXI@Z (catalog COpinionDeedMaskDef::`scalar_deleting_destructor'; names another function)
+00456d43   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00461ac8   MATCH            PASS   Copy
+00473023   RELOCATION_MATCH PASS   _M_clear
+00473496   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00476f4f   RELOCATION_MATCH PASS   resize
+00493617   RELOCATION_MATCH PASS   CEmbeddedHighlight
+0049d840   MATCH            PASS   ChangeMaxTextureSize
+005814c9   WARN STANDIN_LEAF ??_GCTCHeroStats@@UAEPAXI@Z (catalog CTCHeroStats::`scalar_deleting_destructor'; names another function)
+005814c9   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005f891f   RELOCATION_MATCH PASS   insert
+006b6f10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00888410   RELOCATION_MATCH PASS   Build
+00889cb0   RELOCATION_MATCH PASS   reserve
+0088a350   RELOCATION_MATCH PASS   push_back
+0088a490   RELOCATION_MATCH PASS   CEnvironmentThemeSetDay*, int>
+0088a700   RELOCATION_MATCH PASS   _M_insert_overflow
+0088aa30   RELOCATION_MATCH PASS   resize
+
+WINS: 20
+  00413120 RELOCATION_MATCH CGame::?Initialise@CGame@@QAE_NXZ
+  004364c0 RELOCATION_MATCH CDisplayEngine::?GetScreenFadeOutAlpha@CDisplayEngine@@QBEEXZ
+  0045359e RELOCATION_MATCH std::vector<CEnvironmentThemeDef,std::allocator<CEnvironmentThemeDef>>::??1?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ
+  00455c43 RELOCATION_MATCH CEnvironmentThemeDaySetDef::??0CEnvironmentThemeDaySetDef@@QAE@XZ
+  00456d43 RELOCATION_MATCH COpinionDeedMaskDef::??_GCOpinionDeedMaskDef@@UAEPAXI@Z
+  00461ac8 MATCH CHitLocationDef::?Copy@CHitLocationDef@@UAEXPBVCDefClassBase@@@Z
+  00473023 RELOCATION_MATCH std::?_M_clear@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@IAEXXZ
+  00473496 RELOCATION_MATCH CEnvironmentThemeDef::??_GCEnvironmentThemeDef@@UAEPAXI@Z
+  00476f4f RELOCATION_MATCH std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef>>::?resize@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAEXIABVCEnvironmentThemeDef@@@Z
+  00493617 RELOCATION_MATCH CSubtitleRenderer::CEmbeddedHighlight::??0CEmbeddedHighlight@CSubtitleRenderer@@QAE@ABV01@@Z
+  0049d840 MATCH CWorld::?ChangeMaxTextureSize@CWorld@@QAEXJ@Z
+  005814c9 RELOCATION_MATCH CTCHeroStats::??_GCTCHeroStats@@UAEPAXI@Z
+  005f891f RELOCATION_MATCH std::list<CWideString, std::allocator<CWideString>>::?insert@?$list@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE?AU?$_List_iterator@VCWideString@@U?$_Nonconst_traits@VCWideString@@@std@@@2@U32@ABVCWideString@@@Z
+  006b6f10 RELOCATION_MATCH NEnvironmentInternal::CEnvironmentThemeSetDay::??_GCEnvironmentThemeSetDay@NEnvironmentInternal@@QAEPAXI@Z
+  00888410 RELOCATION_MATCH NEnvironmentInternal::CEnvironmentThemeSetDay::?Build@CEnvironmentThemeSetDay@NEnvironmentInternal@@QAEXABVCGameDefinitionManager@@ABVCEnvironmentDef@@ABUCEnvironmentLookupTexture@2@ABVCEnvironmentThemeDaySetDef@@@Z
+  00889cb0 RELOCATION_MATCH std::vector::?reserve@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAEXI@Z
+  0088a350 RELOCATION_MATCH std::vector<NEnvironmentInternal::CBlendedEnvironmentTheme, std::allocator<NEnvironmentInternal::CBlendedEnvironmentTheme>>::?push_back@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAEXABVCBlendedEnvironmentTheme@NEnvironmentInternal@@@Z
+  0088a490 RELOCATION_MATCH std::??$__copy_backward@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@H@std@@YIPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0088a700 RELOCATION_MATCH std::vector<NEnvironmentInternal::CEnvironmentThemeSetDay, std::allocator<NEnvironmentInternal::CEnvironmentThemeSetDay>>::?_M_insert_overflow@?$vector@VCEnvironmentThemeSetDay@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemeSetDay@NEnvironmentInternal@@@std@@@std@@IAEXPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@ABV34@ABU__false_type@2@I_N@Z
+  0088aa30 RELOCATION_MATCH std::vector<NEnvironmentInternal::CEnvironmentThemeSetDay, std::allocator<NEnvironmentInternal::CEnvironmentThemeSetDay>>::?resize@?$vector@VCEnvironmentThemeSetDay@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemeSetDay@NEnvironmentInternal@@@std@@@std@@QAEXI@Z
+addr       parity           behav  name
+0042d45d   WARN STANDIN_LEAF ??A?$map@VCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z (catalog std::map<CCharString, CCountedPointer<NUISystem::CComponent>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCountedPointer<NUISystem::CComponent>>>>::operator[]; names another function)
+0042d45d   RELOCATION_MATCH PASS   operator[]
+0043f450   RELOCATION_MATCH PASS   CEnginePrimitiveHandle
+0045473a   MATCH            PASS   Copy
+00455c60   MATCH            PASS   GetSizeofClass
+0045bcf2   RELOCATION_MATCH PASS   _M_allocate_and_copy
+00465e44   RELOCATION_MATCH PASS   _M_range_initialize
+0047318d   RELOCATION_MATCH PASS   CEnvironmentThemeDef
+00476dc3   RELOCATION_MATCH PASS   Transfer
+0047725f   RELOCATION_MATCH PASS   uninitialized_fill_n<CEnvironmentThemeDef*,unsigned int,CEnvironmentThemeDef>
+00493c58   RELOCATION_MATCH PASS   __copy_ptrs
+004ed2f1   RELOCATION_MATCH PASS   __copy_backward_ptrs
+005ed940   RELOCATION_MATCH PASS   push_back
+0064a3ed   WARN RELOC_NAME: ?push_back@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z -> 00656197 labelled 'CLuaTable_AddElement_Thunk'
+0064a3ed   RELOCATION_MATCH PASS   AddElement
+006b6ff0   RELOCATION_MATCH PASS   CEnvironmentThemeSetDay*>
+00888a60   RELOCATION_MATCH PASS   Build
+00889f00   RELOCATION_MATCH PASS   operator=
+0088a410   RELOCATION_MATCH PASS   CEnvironmentThemeSetDay*>
+0088a5b0   RELOCATION_MATCH PASS   CEnvironmentThemeSetDay>
+0088a860   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 19
+  0042d45d RELOCATION_MATCH std::map<CCharString, CCountedPointer<NUISystem::CComponent>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCountedPointer<NUISystem::CComponent>>>>::??A?$map@VCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z
+  0043f450 RELOCATION_MATCH CEnginePrimitiveHandle::??0CEnginePrimitiveHandle@@QAE@ABV0@@Z
+  0045473a MATCH CVillagePeopleDef::?Copy@CVillagePeopleDef@@UAEXPBVCDefClassBase@@@Z
+  00455c60 MATCH CEnvironmentThemeDaySetDef::?GetSizeofClass@CEnvironmentThemeDaySetDef@@UAEKXZ
+  0045bcf2 RELOCATION_MATCH std::vector<unsigned long, std::allocator<unsigned long>>::??$_M_allocate_and_copy@PBK@?$vector@KV?$allocator@K@std@@@std@@IAEPAKIPBK0@Z
+  00465e44 RELOCATION_MATCH std::vector<EWeaponClass, std::allocator<EWeaponClass>>::??$_M_range_initialize@U?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@std@@@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEXU?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@1@0ABUforward_iterator_tag@1@@Z
+  0047318d RELOCATION_MATCH CEnvironmentThemeDef::??0CEnvironmentThemeDef@@QAE@ABV0@@Z
+  00476dc3 RELOCATION_MATCH CEnvironmentThemeDaySetDef::?Transfer@CEnvironmentThemeDaySetDef@@UAEXAAVCPersistContext@@@Z
+  0047725f RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCEnvironmentThemeDef@@IV1@@std@@YIPAVCEnvironmentThemeDef@@PAV1@IABV1@@Z
+  00493c58 RELOCATION_MATCH std::??$__copy_ptrs@PAVCEmbeddedHighlight@CSubtitleRenderer@@PAV12@@std@@YIPAVCEmbeddedHighlight@CSubtitleRenderer@@PAV12@00ABU__false_type@0@@Z
+  004ed2f1 RELOCATION_MATCH std::??$__copy_backward_ptrs@PAVCShopItemDef@@PAV1@@std@@YIPAVCShopItemDef@@PAV1@00ABU__false_type@0@@Z
+  005ed940 RELOCATION_MATCH CArray<CEnginePrimitiveHandle>::?push_back@?$CArray@VCEnginePrimitiveHandle@@@@QAEXXZ
+  0064a3ed RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::?AddElement@CDrawQuestInfo@NPlayerGui@@AAEXV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z
+  006b6ff0 RELOCATION_MATCH std::??$__destroy_aux@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@@std@@YIXPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@0ABU__false_type@0@@Z
+  00888a60 RELOCATION_MATCH NEnvironmentInternal::CEnvironmentThemeResourcePallette::?Build@CEnvironmentThemeResourcePallette@NEnvironmentInternal@@QAEXABVCGameDefinitionManager@@ABVCEnvironmentDef@@ABUCEnvironmentLookupTexture@2@@Z
+  00889f00 RELOCATION_MATCH std::vector<NEnvironmentInternal::CBlendedEnvironmentTheme, std::allocator<NEnvironmentInternal::CBlendedEnvironmentTheme>>::??4?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAEAAV01@ABV01@@Z
+  0088a410 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z
+  0088a5b0 RELOCATION_MATCH std::??$fill@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@V12@@std@@YIXPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@0ABV12@@Z
+  0088a860 RELOCATION_MATCH std::vector<NEnvironmentInternal::CEnvironmentThemeSetDay, std::allocator<NEnvironmentInternal::CEnvironmentThemeSetDay>>::?_M_fill_insert@?$vector@VCEnvironmentThemeSetDay@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemeSetDay@NEnvironmentInternal@@@std@@@std@@QAEXPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@IABV34@@Z

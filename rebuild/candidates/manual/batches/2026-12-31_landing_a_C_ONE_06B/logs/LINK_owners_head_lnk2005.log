@@ -1,0 +1,3 @@
+00455c64.obj : error LNK2005: "public: static class CDefClassBase * __fastcall CEnvironmentThemeDaySetDef::Alloc(void)" (?Alloc@CEnvironmentThemeDaySetDef@@SIPAVCDefClassBase@@XZ) already defined in 00455c43.obj
+0045c0e1.obj : error LNK2005: "public: static class CDefClassBase * __fastcall CEnvironmentThemeDaySetDef::Alloc(void)" (?Alloc@CEnvironmentThemeDaySetDef@@SIPAVCDefClassBase@@XZ) already defined in 00455c43.obj
+005814c9.obj : error LNK2005: "public: __thiscall CTCHeroStats::CTCHeroStats(class CThing &)" (??0CTCHeroStats@@QAE@AAVCThing@@@Z) already defined in 0057cdb5.obj

@@ -1,11 +1,15 @@
+// Leaf: ?GFInitialise@@YI_NXZ
 // NF52 (round 7): the 0x013BC470 store is &CShaderRenderManager::SingletonInstance (?SingletonInstance@CShaderRenderManager@@0V1@A,
 // engine/CShaderRenderManager.h Get()); was the made-up g_FableRenderStateStorage_013BC470 byte.
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
 #include "fable_boot.h"
+#define FABLE_RETAIL_CGAME_CORE_PASS23
+#define FABLE_RETAIL_CGAME_INITIALISE
+#include "engine/CGame.h"
 
 // GFInitialise() -- cache the engine's core manager pointers, pick the texture bit depth and display size, and start the loading screen
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004022B0, 311 bytes. Callees: engine root accessor 0x00404A80, CDisplayManager::IsTextureBitDepthSupported,
-//   CXMVPlayer::GlobalRegisterPlayer, GFGetBuildNumber2 0x00401F30, GFInitialise_SetupProgressDisplay.
+//   CXMVPlayer::GlobalRegisterPlayer, GFGetBuildNumber2 0x00401F30, CGame::Initialise 0x00413120.
 // Sound manager (agentSND2, 2026-11-10): PSoundManager is engine/CASoundManager.h's (was a local forward declaration).
 //
 // Runs from GFMain after the system manager has created the window and the D3D device. It is the point
@@ -76,7 +80,8 @@ extern void FABLE_CDECL GFGetBuildNumber2();
 // Game-side caches of the engine managers, filled in here.
 #include "engine/CASoundManager.h"                  // PSoundManager 0x013B8394
 extern CDisplayManager* GPDisplayManager;
-extern FableDisplayPrimitive* g_FableDisplayPrimitive_013B8384;
+class CRenderManager;
+extern CRenderManager* GPRenderManager;                 // 0x013B8384 (its D3DCAPS9 through the view FableDisplayPrimitive)
 extern void* g_FableRenderState_013B8380;
 #include "engine/CShaderRenderManager.h"            // CShaderRenderManager::SingletonInstance 0x013BC470 (through Get())
 class CInputManager;
@@ -86,16 +91,14 @@ extern CFontManager* PFontManager;
 class CGraphicBankManager;
 extern CGraphicBankManager* PGraphicBankManager;
 // Chosen texture bit depth, and the depth the configuration asked for.
-extern fable_u32 g_FableTextureBitDepth_013B7D68;
+extern unsigned long GTextureBitDepth;                  // 0x013B7D68
 extern fable_u32 g_FableRequestedTextureBitDepth_01375470;
 // Upper bound on either display dimension, and the resulting working size.
 extern fable_u32 g_FableMaximumDisplayDimension_0137546C;
-extern fable_u32 g_FableDisplayWidth_013B7D64;
-extern fable_u32 g_FableDisplayHeight_013B7D60;
+extern unsigned long GMaxTextureWidth;                  // 0x013B7D64
+extern unsigned long GMaxTextureHeight;                 // 0x013B7D60
 extern fable_i32 g_FableHalfDisplayWidth_0137544C;
-// The CGame object (Ego_r / FableWin dynamic initializer 'GGame'); the fable_boot.h callee view of 0x00413120 takes it as
-// GFInitialiseState (its identity, probably CGame::Initialise, is not settled: naming wave 13 DEFERRED).
-class CGame;
+// The CGame object (Ego_r / FableWin dynamic initializer 'GGame'); CGame::Initialise 0x00413120 sets the loading progress display up.
 extern CGame GGame;                                     // 0x013B83D0
 
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
@@ -110,8 +113,8 @@ bool FABLE_FASTCALL GFInitialise()
 
     GPDisplayManager =
         reinterpret_cast<FableEngineRoot*>(GFGetSystemManager())->displayManager60;
-    g_FableDisplayPrimitive_013B8384 =
-        GPDisplayManager->displayPrimitive08;
+    GPRenderManager =
+        (CRenderManager*)GPDisplayManager->displayPrimitive08;
     g_FableRenderState_013B8380 = &CShaderRenderManager::Get();
 
     GPInputManager = (CInputManager*)(reinterpret_cast<FableEngineRoot*>(GFGetSystemManager())->renderDevice58);
@@ -119,33 +122,33 @@ bool FABLE_FASTCALL GFInitialise()
     PGraphicBankManager = (CGraphicBankManager*)(reinterpret_cast<FableEngineRoot*>(GFGetSystemManager())->textureManager6C);
 
     // Texture bit depth: the requested depth if the card can do it, else the first supported of 16/24/32.
-    g_FableTextureBitDepth_013B7D68 =
+    GTextureBitDepth =
         g_FableRequestedTextureBitDepth_01375470;
     if (GPDisplayManager->IsTextureBitDepthSupported(
             g_FableRequestedTextureBitDepth_01375470))
     {
-        g_FableTextureBitDepth_013B7D68 =
+        GTextureBitDepth =
             g_FableRequestedTextureBitDepth_01375470;
     }
     else if (
         GPDisplayManager->IsTextureBitDepthSupported(16))
     {
-        g_FableTextureBitDepth_013B7D68 = 16;
+        GTextureBitDepth = 16;
     }
     else if (
         GPDisplayManager->IsTextureBitDepthSupported(24))
     {
-        g_FableTextureBitDepth_013B7D68 = 24;
+        GTextureBitDepth = 24;
     }
     else if (
         GPDisplayManager->IsTextureBitDepthSupported(32))
     {
-        g_FableTextureBitDepth_013B7D68 = 32;
+        GTextureBitDepth = 32;
     }
 
     // Working display size: the primitive's maximum, clamped to the configured ceiling.
     FableDisplayPrimitive* const displayPrimitive =
-        g_FableDisplayPrimitive_013B8384;
+        (FableDisplayPrimitive*)GPRenderManager;
     fable_u32 displayDimension =
         displayPrimitive->maximumWidth3AB0;
     if (
@@ -155,7 +158,7 @@ bool FABLE_FASTCALL GFInitialise()
         displayDimension =
             g_FableMaximumDisplayDimension_0137546C;
     }
-    g_FableDisplayWidth_013B7D64 = displayDimension;
+    GMaxTextureWidth = displayDimension;
 
     displayDimension =
         displayPrimitive->maximumHeight3AB4;
@@ -166,14 +169,13 @@ bool FABLE_FASTCALL GFInitialise()
         displayDimension =
             g_FableMaximumDisplayDimension_0137546C;
     }
-    g_FableDisplayHeight_013B7D60 = displayDimension;
+    GMaxTextureHeight = displayDimension;
 
     // Video playback hook, optional on-disk build number, then the loading screen.
     CXMVPlayer::GlobalRegisterPlayer();
     GFGetBuildNumber2();
 
-    if (GFInitialise_SetupProgressDisplay(
-            (GFInitialiseState*)&GGame) == 1)
+    if (GGame.Initialise() == 1)
     {
         g_FableHalfDisplayWidth_0137544C =
             GPDisplayManager->displayWidth1C8 / 2;

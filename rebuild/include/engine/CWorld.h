@@ -927,6 +927,17 @@ public:
 public:
     unsigned long GetChecksum() const;
 #endif
+#ifdef FABLE_RETAIL_CWORLD_GETSAMPLEBANK
+    // Opt-in (row 0x0049D9B0): Ego_r.pdb / FableWin.pdb. Declaration only: no layout change.
+public:
+    class CASoundBank& GetSampleBank() const;   // 0x0049D9B0
+#endif
+#ifdef FABLE_RETAIL_CWORLD_DISPLAYCHANGES
+    // Opt-in (rows 0x0049D820 0x0049D840 and their callers 0x00416365 0x004179EE): Ego_r.pdb / FableWin.pdb. Declarations only: no layout change.
+public:
+    void ChangeResolution(unsigned long width, unsigned long height, unsigned long colour_depth);   // 0x0049D820
+    void ChangeMaxTextureSize(long size);                                // 0x0049D840
+#endif
 };
 FABLE_STATIC_ASSERT_AT(536, sizeof(CWorld) == 0x198);
 #else // flattened Ego_r layout (the landed default, unchanged)

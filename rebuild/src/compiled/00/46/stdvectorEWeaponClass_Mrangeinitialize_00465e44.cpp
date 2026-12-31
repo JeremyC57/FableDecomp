@@ -1,5 +1,5 @@
 // std::vector<EWeaponClass>::_M_range_initialize(set<EWeaponClass>::const_iterator first, const_iterator last, const forward_iterator_tag&) -- STLport range init from a set: count the nodes, malloc that many words, copy-construct every node value in order
-// Leaf: _M_range_initialize
+// Leaf: ??$_M_range_initialize@U?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@std@@@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEXU?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@1@0ABUforward_iterator_tag@1@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00465E44, length 106 bytes, `ret 0Ch` (thiscall: first, last, tag).
 // Callees: _Rb_global<bool>::_M_increment(node) @ 0x004292C0 (`__cdecl` static; catalog "CMemoryAllocatorVariableSize::
 // GetNoAllocatedAreas" is propagated), malloc @ 0x00BFEA0E.
@@ -41,7 +41,8 @@ template <class Dummy> struct _Rb_global {
     static _Rb_tree_node_base* __cdecl _M_increment(_Rb_tree_node_base* node);   // 0x004292C0
 };
 
-template <class V> struct _Rb_tree_iterator {
+template <class V> struct _Const_traits;
+template <class V, class Traits> struct _Rb_tree_iterator {
     _Rb_tree_node_base* _M_node;
     const V& operator*() const { return static_cast<_Rb_tree_node<V>*>(_M_node)->_M_value_field; }
     _Rb_tree_iterator& operator++() { _M_node = _Rb_global<bool>::_M_increment(_M_node); return *this; }
@@ -76,7 +77,7 @@ FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter la
     return cur;
 }
 
-template <class T> struct allocator {
+template <class T> class allocator { public:
     FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? static_cast<T*>(malloc(n * sizeof(T))) : 0; }
 };
 
@@ -98,6 +99,6 @@ void vector<T, A>::_M_range_initialize(ForwardIter first, ForwardIter last, cons
     this->_M_finish = __uninitialized_copy(first, last, this->_M_start, _IsPODType());
 }
 
-template void vector<EWeaponClass>::_M_range_initialize<_Rb_tree_iterator<EWeaponClass> >(
-    _Rb_tree_iterator<EWeaponClass> first, _Rb_tree_iterator<EWeaponClass> last, const forward_iterator_tag&);
+template void vector<EWeaponClass>::_M_range_initialize<_Rb_tree_iterator<EWeaponClass, _Const_traits<EWeaponClass> > >(
+    _Rb_tree_iterator<EWeaponClass, _Const_traits<EWeaponClass> > first, _Rb_tree_iterator<EWeaponClass, _Const_traits<EWeaponClass> > last, const forward_iterator_tag&);
 }

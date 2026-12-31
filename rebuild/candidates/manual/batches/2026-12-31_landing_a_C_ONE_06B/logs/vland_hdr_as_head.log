@@ -1,0 +1,301 @@
+addr       parity           behav  name
+004022b0   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+004022b0   WARN SHARED_HEADER_AVAILABLE CXMVPlayer (engine/CXMVPlayer.h)
+004022b0   RELOCATION_MATCH PASS   GFInitialise
+00408360   RELOCATION_MATCH PASS   SetDefaultValuesGameplay
+00416c8a   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+00416c8a   WARN SHARED_HEADER_AVAILABLE CGraphicDataBankInit (engine/CGraphicDataBankInit.h)
+00416c8a   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00416c8a   WARN SHARED_HEADER_AVAILABLE CGraphicBankManager (engine/CGraphicBankManager.h)
+00416c8a   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00416c8a   RELOCATION_MATCH PASS   InitGraphics
+00435530   WARN SHARED_HEADER_AVAILABLE CProfileManager (engine/CProfileManager.h)
+00435530   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+00435530   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_OverlappingCircle@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_OverlappingCircle@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 00436d60 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThing,std::vector<CThing*>,CThingFilter_OverlappingCircle>'
+00435530   RELOCATION_MATCH PASS   DoRender
+0044c72b   WARN SHARED_HEADER_AVAILABLE CTextureReplacementDef (engine/CTextureReplacementDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CPlayerDef (engine/CPlayerDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CThingGroupDef (engine/CThingGroupDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CEngineThemeDef (engine/CEngineThemeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CBrainDef (engine/CBrainDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CPlayerInventoryDef (engine/CPlayerInventoryDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSoundThemeDef (engine/CSoundThemeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CThingNoiseDef (engine/CThingNoiseDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CObjectFamilyDef (engine/CObjectFamilyDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CFactionDef (engine/CFactionDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CControlsDef (engine/CControlsDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CCameraManagerDef (engine/CCameraManagerDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE COpinionPersonalityDef (engine/COpinionPersonalityDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE COpinionReactionManagerDef (engine/COpinionReactionManagerDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE COpinionReactionMaskDef (engine/COpinionReactionMaskDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE COpinionSourceDef (engine/COpinionSourceDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesAssassinRushDef (engine/CSpecialAbilitiesAssassinRushDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesBattleChargeDef (engine/CSpecialAbilitiesBattleChargeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesSummonSpellDef (engine/CSpecialAbilitiesSummonSpellDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesDrainLifeDef (engine/CSpecialAbilitiesDrainLifeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesHealLifeDef (engine/CSpecialAbilitiesHealLifeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesGhostSwordDef (engine/CSpecialAbilitiesGhostSwordDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesLightningSpellDef (engine/CSpecialAbilitiesLightningSpellDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesElectrocutedEffectDef (engine/CSpecialAbilitiesElectrocutedEffectDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CVillagePeopleDef (engine/CVillagePeopleDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CVillagerInteractionsDef (engine/CVillagerInteractionsDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CMeleeCombatAbilityDef (engine/CMeleeCombatAbilityDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CAttackPatternDef (engine/CAttackPatternDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CHitLocationsDef (engine/CHitLocationsDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CCoopSpiritDef (engine/CCoopSpiritDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CMeleeCombatKnockdownEffects (engine/CMeleeCombatKnockdownEffects.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CAbilityDef (engine/CAbilityDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CDragonActionHoverDef (engine/CDragonActionHoverDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesDrainLifeDataDef (engine/CSpecialAbilitiesDrainLifeDataDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesForcePushDataDef (engine/CSpecialAbilitiesForcePushDataDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CConfigOptionsDefaultsDef (engine/CConfigOptionsDefaultsDef.h)
+0044c72b   RELOCATION_MATCH PASS   InitAndCompile
+00472e83   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00472e83   WARN SHARED_HEADER_AVAILABLE CEnvironmentThemeDaySetDef (engine/CEnvironmentThemeDaySetDef.h)
+00472e83   RELOCATION_MATCH PASS   operator=
+00477169   RELOCATION_MATCH PASS   _M_insert_overflow
+00487180   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00487180   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00487180   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+00487180   RELOCATION_MATCH PASS   GetFreeCamera
+0048a070   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0048a070   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0048a070   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+0048a070   RELOCATION_MATCH PASS   InitCharacterAs
+0049d9b0   MATCH            PASS   GetSampleBank
+005ec7c0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+005ec7c0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+005ec7c0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+005ec7c0   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+005ec7c0   WARN SHARED_HEADER_AVAILABLE CFontBank (engine/CFontBank.h)
+005ec7c0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+005ec7c0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+005ec7c0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive2DText (engine/CEnginePrimitive2DText.h)
+005ec7c0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+005ec7c0   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+005ec7c0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+005ec7c0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005ec7c0   RELOCATION_MATCH PASS   RenderText
+00633f10   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CDisplayViewManager (engine/CDisplayViewManager.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00633f10   RELOCATION_MATCH PASS   InitModeBoastUI
+00647357   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00647357   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00647357   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+00647357   RELOCATION_MATCH PASS   RemoveElement
+0066eab7   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0066eab7   RELOCATION_MATCH PASS   CManager
+00a86ea0   WARN SHARED_HEADER_AVAILABLE CPhysicsMesh (engine/CPhysicsMesh.h)
+00a86ea0   RELOCATION_MATCH PASS   GetCollidedWithTriangles
+005814c9   WARN STANDIN_LEAF ??_GCTCHeroStats@@UAEPAXI@Z (catalog CTCHeroStats::`scalar_deleting_destructor'; names another function)
+005814c9   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 16
+  004022b0 RELOCATION_MATCH _global::?GFInitialise@@YI_NXZ
+  00408360 RELOCATION_MATCH CUserProfileManager::?SetDefaultValuesGameplay@CUserProfileManager@@QAEXXZ
+  00416c8a RELOCATION_MATCH CMainGameComponent::?InitGraphics@CMainGameComponent@@IAE_NXZ
+  00435530 RELOCATION_MATCH CDisplayEngine::?DoRender@CDisplayEngine@@IAEXPBVCInterpolationInfo@@_N1@Z
+  0044c72b RELOCATION_MATCH CGameDefinitionManager::?InitAndCompile@CGameDefinitionManager@@UAEXXZ
+  00472e83 RELOCATION_MATCH CEnvironmentThemeDaySetDef::??4CEnvironmentThemeDaySetDef@@QAEAAV0@ABV0@@Z
+  00477169 RELOCATION_MATCH std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef>>::?_M_insert_overflow@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@IAEXPAVCEnvironmentThemeDef@@ABV3@ABU__false_type@2@I_N@Z
+  00487180 RELOCATION_MATCH CPlayer::?GetFreeCamera@CPlayer@@QBE?AVCCamera@@M@Z
+  0048a070 RELOCATION_MATCH CPlayer::?InitCharacterAs@CPlayer@@QAEXABVCCharString@@@Z
+  0049d9b0 MATCH CWorld::?GetSampleBank@CWorld@@QBEAAVCASoundBank@@XZ
+  005ec7c0 RELOCATION_MATCH CTCTavernGame::?RenderText@CTCTavernGame@@IAEXABVCEnginePrimitivePrepareInfo@@MMVCWideString@@ABVCFontBank@@VCRGBColour@@@Z
+  00633f10 RELOCATION_MATCH CPlayer::?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00647357 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::?RemoveElement@CDrawQuestInfo@NPlayerGui@@QAEXJ@Z
+  0066eab7 RELOCATION_MATCH NHeroInformationScreens::CManager::??0CManager@NHeroInformationScreens@@QAE@AAVCWorld@@@Z
+  00a86ea0 RELOCATION_MATCH CIPhysicsFacesSegmentBase::?GetCollidedWithTriangles@CIPhysicsFacesSegmentBase@@QBEXPBVCPhysicsMesh@@MABVC3DVector@@1AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+  005814c9 RELOCATION_MATCH CTCHeroStats::??_GCTCHeroStats@@UAEPAXI@Z
+addr       parity           behav  name
+00407360   MATCH            PASS   GetSaveSlotFileName
+00416365   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+00416365   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00416365   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00416365   RELOCATION_MATCH PASS   PostChangeResolution
+0041799b   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+0041799b   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0041799b   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+0041799b   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0041799b   RELOCATION_MATCH PASS   ChangeTextureColourDepth
+00446be0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CSavedInputEvent (engine/CSavedInputEvent.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CControlsDef (engine/CControlsDef.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CInputProcessManager (engine/CInputProcessManager.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CGamePlayerInterface (engine/CGamePlayerInterface.h)
+00446be0   WARN RELOC_NAME: ??$__destroy_aux@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIXPAV?$CCountedPointer@$$CBVCInputTypeBase@@@@0ABU__false_type@0@@Z -> 00448860 labelled 'std::_Destroy_range<std::allocator<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>_>_>'
+00446be0   RELOCATION_MATCH PASS   ~CGamePlayerInterface
+0046ad59   RELOCATION_MATCH PASS   _M_fill_insert
+00472eda   RELOCATION_MATCH PASS   operator=
+0047d78b   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0047d78b   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0047d78b   RELOCATION_MATCH PASS   CloseInGameMenu
+00487c20   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+00487c20   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00487c20   RELOCATION_MATCH PASS   LoadPlayerCharacterFromGameState
+0049166e   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0049166e   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0049166e   WARN RELOC_NAME: ??0?$queue@VCSetTextInfo@CSubtitleRenderer@@V?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@@std@@QAE@XZ -> 00494168 labelled 'CGameEvent::AddUBYTE'
+0049166e   RELOCATION_MATCH PASS   CSubtitleRenderer
+0049f2d0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0049f2d0   WARN SHARED_HEADER_AVAILABLE CEnvironment (engine/CEnvironment.h)
+0049f2d0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0049f2d0   RELOCATION_MATCH PASS   GetEnvironmentFishWeightMult
+0062ce60   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+0062ce60   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0062ce60   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0062ce60   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0062ce60   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0062ce60   RELOCATION_MATCH PASS   EALoadGameFromInGameMenu
+00633ff0   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CDisplayViewManager (engine/CDisplayViewManager.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00633ff0   RELOCATION_MATCH PASS   InitModeQuickAccessMenu
+00647403   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00647403   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+00647403   RELOCATION_MATCH PASS   RemoveElementsFromScript
+0069e980   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInterpolationInfo (engine/CInterpolationInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEngineInterpolationInfo (engine/CEngineInterpolationInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CRenderManagerCore (engine/CRenderManagerCore.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCGamePlayer (engine/CTCGamePlayer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+0069e980   RELOCATION_MATCH PASS   vfunc_3
+00abcf10   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00abcf10   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00abcf10   WARN SHARED_HEADER_AVAILABLE C3DMeshFilePrimitiveChunk (engine/C3DMeshFilePrimitiveChunk.h)
+00abcf10   RELOCATION_MATCH PASS   SetMaterialIndex
+
+WINS: 15
+  00407360 MATCH CUserProfileManager::?GetSaveSlotFileName@CUserProfileManager@@QBEABVCWideString@@J@Z
+  00416365 RELOCATION_MATCH CMainGameComponent::?PostChangeResolution@CMainGameComponent@@QAEXKKK@Z
+  0041799b RELOCATION_MATCH CMainGameComponent::?ChangeTextureColourDepth@CMainGameComponent@@UAEXJ@Z
+  00446be0 RELOCATION_MATCH CGamePlayerInterface::??1CGamePlayerInterface@@UAE@XZ
+  0046ad59 RELOCATION_MATCH std::vector<CSoundBankEntry, std::allocator<CSoundBankEntry>>::?_M_fill_insert@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXPAVCSoundBankEntry@@IABV3@@Z
+  00472eda RELOCATION_MATCH std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef>>::??4?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  0047d78b RELOCATION_MATCH CTCInGameMenu::?CloseInGameMenu@CTCInGameMenu@@QAEXXZ
+  00487c20 RELOCATION_MATCH CPlayer::?LoadPlayerCharacterFromGameState@CPlayer@@AAE_NABVCPlayerSave@NPlayerManager@@@Z
+  0049166e RELOCATION_MATCH CSubtitleRenderer::??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z
+  0049f2d0 RELOCATION_MATCH CWorld::?GetEnvironmentFishWeightMult@CWorld@@QAEMABVC3DVector@@@Z
+  0062ce60 RELOCATION_MATCH CWorld::?EALoadGameFromInGameMenu@CWorld@@QAEXPBVCGameEvent@@@Z
+  00633ff0 RELOCATION_MATCH CPlayer::?InitModeQuickAccessMenu@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00647403 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::?RemoveElementsFromScript@CDrawQuestInfo@NPlayerGui@@QAEXJ@Z
+  0069e980 RELOCATION_MATCH NDisplayView::CView3DBase::?Render@CView3DBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z
+  00abcf10 RELOCATION_MATCH C3DMeshFilePrimitiveChunk::?SetMaterialIndex@C3DMeshFilePrimitiveChunk@@QAEXJ@Z
+addr       parity           behav  name
+00407370   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00407370   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+00407370   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00407370   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00407370   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00407370   RELOCATION_MATCH PASS   ApplyValues
+0041674a   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+0041674a   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0041674a   RELOCATION_MATCH PASS   IsTimeForServerUpdate
+004179ee   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004179ee   RELOCATION_MATCH PASS   ChangeMaxTextureSize
+00447390   WARN SHARED_HEADER_AVAILABLE CGamePlayerInterface (engine/CGamePlayerInterface.h)
+00447390   RELOCATION_MATCH PASS   ReapplyControlScheme
+0046aecc   RELOCATION_MATCH PASS   _M_insert_overflow
+004734b2   WARN SHARED_HEADER_AVAILABLE CEnvironmentThemeDef (engine/CEnvironmentThemeDef.h)
+004734b2   RELOCATION_MATCH PASS   Copy
+0047e186   RELOCATION_MATCH PASS   GetFileNameList
+00487cf0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+00487cf0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00487cf0   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00487cf0   WARN SHARED_HEADER_AVAILABLE CAIGameCameraBase (engine/CAIGameCameraBase.h)
+00487cf0   RELOCATION_MATCH PASS   SetControlledCreature
+0049d4b0   RELOCATION_MATCH PASS   IsDiskSpaceForSaveGame
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0057cdb5   WARN RELOC_NAME: ??0?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAE@XZ -> 00581114 labelled 'CDisplayManager::CopyBackBufferToTexture'
+0057cdb5   WARN RELOC_NAME: ??0?$_List_base@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE@ABV?$allocator@VCHeroMarriageInfo@@@1@@Z -> 0057fda2 labelled 'CTCHeroStats_Constructor'
+0057cdb5   RELOCATION_MATCH PASS   CTCHeroStats
+00633d80   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CDisplayViewManager (engine/CDisplayViewManager.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00633d80   RELOCATION_MATCH PASS   InitModeControlCreature
+00640050   RELOCATION_MATCH PASS   SetView
+00655eea   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+00655eea   RELOCATION_MATCH PASS   erase
+00a86e20   RELOCATION_MATCH PASS   GetPossibleCollisionSet
+00b094b0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+00b094b0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveSprite (engine/CEnginePrimitiveSprite.h)
+00b094b0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveSpriteTrail (engine/CEnginePrimitiveSpriteTrail.h)
+00b094b0   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+00b094b0   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00b094b0   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00b094b0   WARN SHARED_HEADER_AVAILABLE CPSCSplineBase (engine/CPSCSplineBase.h)
+00b094b0   WARN SHARED_HEADER_AVAILABLE CPSCSingleSprite (engine/CPSCSingleSprite.h)
+00b094b0   RELOCATION_MATCH PASS   Initialise
+
+WINS: 15
+  00407370 RELOCATION_MATCH CUserProfileManager::?ApplyValues@CUserProfileManager@@IAEXXZ
+  0041674a RELOCATION_MATCH CMainGameComponent::?IsTimeForServerUpdate@CMainGameComponent@@QBE_NJ@Z
+  004179ee RELOCATION_MATCH CMainGameComponent::?ChangeMaxTextureSize@CMainGameComponent@@QAEXJ@Z
+  00447390 RELOCATION_MATCH CGamePlayerInterface::?ReapplyControlScheme@CGamePlayerInterface@@QAEXXZ
+  0046aecc RELOCATION_MATCH std::vector<CSoundBankEntry, std::allocator<CSoundBankEntry>>::?_M_insert_overflow@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@IAEXPAVCSoundBankEntry@@ABV3@ABU__false_type@2@I_N@Z
+  004734b2 RELOCATION_MATCH CEnvironmentThemeDef::?Copy@CEnvironmentThemeDef@@UAEXPBVCDefClassBase@@@Z
+  0047e186 RELOCATION_MATCH CTCInGameMenu::?GetFileNameList@CTCInGameMenu@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+  00487cf0 RELOCATION_MATCH CPlayer::?SetControlledCreature@CPlayer@@QAEXPAVCThingPlayerCreature@@@Z
+  0049d4b0 RELOCATION_MATCH CWorld::?IsDiskSpaceForSaveGame@CWorld@@QBE_NXZ
+  0057cdb5 RELOCATION_MATCH CTCHeroStats::??0CTCHeroStats@@QAE@AAVCThing@@@Z
+  00633d80 RELOCATION_MATCH CPlayer::?InitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00640050 RELOCATION_MATCH CDisplayViewManager::?SetView@CDisplayViewManager@@QAEXPAVCViewBase@NDisplayView@@@Z
+  00655eea RELOCATION_MATCH std::list::?erase@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@2@U32@@Z
+  00a86e20 RELOCATION_MATCH CPhysicsFacesSegmentLeaf::?GetPossibleCollisionSet@CPhysicsFacesSegmentLeaf@@MBEXMABVC3DVector@@0AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+  00b094b0 RELOCATION_MATCH NParticleEngine::CPSCSingleSprite::?Initialise@CPSCSingleSprite@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z

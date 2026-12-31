@@ -1,4 +1,4 @@
-// Leaf: ?SetControlledCreature@CPlayer_Methods@@QAEXPAVCThingPlayerCreature@@@Z
+// Leaf: ?SetControlledCreature@CPlayer@@QAEXPAVCThingPlayerCreature@@@Z
 // CPlayer::SetControlledCreature(CThingPlayerCreature* creature) -- make the creature both the player character and the controlled creature, switch the display to a fresh third-person view, re-arm the initial player mode and reset the game camera
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -29,6 +29,7 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGPLAYERCREATURE
 #define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CPLAYER_SETCONTROLLEDCREATURE
 #include "engine/CPlayer.h"
 
 void* operator new(unsigned int size);                      // 0x00BFEA1A
@@ -41,15 +42,9 @@ class CThingPlayerCreature;
 #include "engine/CIntelligentPointer.h"
 #include "engine/CThingPlayerCreature.h"
 
-class CView3D;
-class CView3DThirdPerson {                                  // 0x9C bytes
-public:
-    CView3DThirdPerson();                                   // 0x0069E940
-    unsigned char _data[0x9C];
-};
-class CDisplayViewManager { public:
-    void SetView(CView3DThirdPerson* view);                 // 0x00640050
-};
+#include "engine/NDisplayView_CView3DThirdPerson.h"
+#define FABLE_RETAIL_CDISPLAYVIEWMANAGER_SETVIEW
+#include "engine/CDisplayViewManager.h"                     // SetView 0x00640050
 class CDisplayEngine { public:
     unsigned char        _pad00[0xE0];
     CDisplayViewManager* PViewManager;                      // +0xE0 (CCountedPointer<CDisplayViewManager>::Data)
@@ -81,17 +76,18 @@ struct CPlayerRetailFlags {                                 // retail view: Init
     unsigned char _pad00[0x216];
     bool          InitialPlayerModeSet;
 };
+// Typed views of the header's opaque members, for the function below.
 struct CPlayer_Methods : CPlayer {
     CIntelligentPointer<CThingPlayerCreature>& PlayerCharacterPointer() { return *reinterpret_cast<CIntelligentPointer<CThingPlayerCreature>*>(this->PlayerCharacter); }
     CIntelligentPointer<CThingPlayerCreature>& ControlledCreaturePointer() { return *reinterpret_cast<CIntelligentPointer<CThingPlayerCreature>*>(this->ControlledCreature); }
-    void SetControlledCreature(CThingPlayerCreature* creature);
 };
 
-void CPlayer_Methods::SetControlledCreature(CThingPlayerCreature* creature)
+void CPlayer::SetControlledCreature(CThingPlayerCreature* creature)
 {
-    PlayerCharacterPointer() = CIntelligentPointer<CThingPlayerCreature>(creature);
-    ControlledCreaturePointer() = CIntelligentPointer<CThingPlayerCreature>(creature);
-    CMainGameComponent::Get()->PDisplayEngine->PViewManager->SetView(new CView3DThirdPerson);
+    CPlayer_Methods* self = static_cast<CPlayer_Methods*>(this);
+    self->PlayerCharacterPointer() = CIntelligentPointer<CThingPlayerCreature>(creature);
+    self->ControlledCreaturePointer() = CIntelligentPointer<CThingPlayerCreature>(creature);
+    CMainGameComponent::Get()->PDisplayEngine->PViewManager->SetView(new NDisplayView::CView3DThirdPerson);
     CGameCameraManager* manager;
     reinterpret_cast<CPlayerRetailFlags*>(this)->InitialPlayerModeSet = false;   // +0x216 (PDB +0x21E)
     CAIGameCameraBase* camera = reinterpret_cast<CWorldCameraView*>(World)->PCurrentGameCamera;

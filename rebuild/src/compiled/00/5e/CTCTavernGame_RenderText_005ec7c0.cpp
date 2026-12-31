@@ -81,14 +81,8 @@ class CEnginePrimitiveHandle { public:                 // 8 bytes
     void* _vtable;
     void* Data;
 };
-struct CHandleVector {                          // STLport vector<CEnginePrimitiveHandle> (12 bytes)
-    CEnginePrimitiveHandle* _M_start;
-    CEnginePrimitiveHandle* _M_finish;
-    CEnginePrimitiveHandle* _M_end_of_storage;
-    CEnginePrimitiveHandle* end() { return _M_finish; }
-    CEnginePrimitiveHandle& back() { return *(end() - 1); }
-    void AddDefaultHandle_005ed940();           // 0x005ED940
-};
+#define FABLE_RETAIL_CARRAY_PUSHBACK_DEFAULT_DECL   // CArray<CEnginePrimitiveHandle>::push_back() 0x005ED940
+#include "engine/CArray.h"
 
 class CIEngine { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
@@ -106,7 +100,7 @@ class CTCTavernGame { public:
     void*         __vfptr;                      // +0x00 (CTCBase)
     void*         ParentThing;                  // +0x04
     unsigned char _pad08[0x44 - 0x08];
-    CHandleVector Handles;                      // +0x44
+    CArray<CEnginePrimitiveHandle> Handles;                      // +0x44
     protected:
     void RenderText(const CEnginePrimitivePrepareInfo& info, float x, float y, CWideString text, const CFontBank& font,
                     CRGBColour colour);
@@ -117,7 +111,7 @@ void CTCTavernGame::RenderText(const CEnginePrimitivePrepareInfo& info, float x,
                                const CFontBank& font, CRGBColour colour)
 {
     font.Preload(text, false);
-    Handles.AddDefaultHandle_005ed940();
+    Handles.push_back();
     C2DExtentsI size = GPDisplayManager->GetRenderTargetDimensions();
     CEnginePrimitive2DText primitive(0, C2DVector(size.X * x, size.Y * y), 0x45, 1.0f, text, font, colour, 0);
     info.Engine->AddPrimitive(&Handles.back(), &primitive, 0xc0);

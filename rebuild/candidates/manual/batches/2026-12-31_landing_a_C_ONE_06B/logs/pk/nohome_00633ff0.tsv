@@ -1,0 +1,5 @@
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetPItem@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+?GetPhysicsTC@CThing@@QBEPAVCTCPhysicsBase@@XZ
+?IsThingAlive@@YA_NPBVCThing@@@Z
+?PlayerCharacterPointer@CPlayer@@QAEAAV?$CIntelligentPointer@VCThingPlayerCreature@@@@XZ

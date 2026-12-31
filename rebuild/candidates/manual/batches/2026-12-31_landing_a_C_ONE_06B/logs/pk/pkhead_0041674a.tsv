@@ -1,0 +1,3 @@
+# leaf ?IsTimeForServerUpdate@CMainGameComponent@@QBE_NJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ConvertGTToWF@CMainGameComponent@@IBENN@Z

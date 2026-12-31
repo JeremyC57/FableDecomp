@@ -1,0 +1,6 @@
+# leaf ?Initialise@CPSCSingleSprite@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CLongVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACLongVector@@QAEAAJI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?resize@CLongVector@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?NeedsPrim@CPSCSingleSprite@NParticleEngine@@QAE_NI@Z

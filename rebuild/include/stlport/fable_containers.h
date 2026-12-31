@@ -683,7 +683,11 @@ template<class I,class O> inline O __uninitialized_copy(I first,I last,O result,
     O cur=result;for(;first!=last;++first,++cur) _Construct(&*cur,*first);return cur;
 }
 #endif
-#ifdef FABLE_RETAIL_STLP_ORIGINAL_TRUE_UNINIT_COPY_PASS22
+#ifdef FABLE_RETAIL_STLP_TRUE_UNINIT_COPY_FASTCALL_DECL
+// Opt-in (row 0x0045BCF2 vector<unsigned long>::_M_allocate_and_copy): _uninitialized.h's two-iterator true-tag form as a __fastcall COMDAT that the
+// row calls at its home 0x0045BCC1. Declaration only.
+template<class I,class O> O FABLE_FASTCALL __uninitialized_copy(I first,I last,O result,const __true_type&);
+#elif defined(FABLE_RETAIL_STLP_ORIGINAL_TRUE_UNINIT_COPY_PASS22)
 // Original _uninitialized.h's two-iterator true-tag signature and pointer dispatch.
 template<class I,class O> inline O __uninitialized_copy(I first,I last,O result,const __true_type&) {
 #ifdef FABLE_RETAIL_STLP_ORIGINAL_COPY_DISPATCH_PASS22

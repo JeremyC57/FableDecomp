@@ -77,10 +77,11 @@ template<> std::_List_base<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo> 
     : _M_node(std::allocator<std::_List_node<CHeroMarriageInfo> >(), 0) { Log("marriages+", this); }
 template<> std::_List_base<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo> >::~_List_base() { Log("marriages-", this); }
 template<> void std::_List_base<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo> >::clear() { Log("clear", this); }
-void CLongVector::resize(unsigned long size, const long& value)
+template<> std::vector<long>::~vector() { free(((void**)this)[0]); }
+template<> void std::vector<long>::resize(unsigned int size, const long& value)
 {
-    CHECK(value == 0 && _M_start == 0 && _M_finish == 0 && _M_end_of_storage == 0);
-    Log("resize", this); sprintf(g_log + strlen(g_log) - 1, "=%lu ", size);
+    CHECK(value == 0 && ((long**)this)[0] == 0 && ((long**)this)[1] == 0 && ((long**)this)[2] == 0);
+    Log("resize", this); sprintf(g_log + strlen(g_log) - 1, "=%u ", size);
 }
 CWorldMap& CTCBase::GetWorldMap() { CHECK((void*)this == (void*)g_obj); return *(CWorldMap*)g_mapBytes; }
 long CWorldMap::GetRegionCount() const { CHECK((void*)this == (void*)g_mapBytes); return 9; }

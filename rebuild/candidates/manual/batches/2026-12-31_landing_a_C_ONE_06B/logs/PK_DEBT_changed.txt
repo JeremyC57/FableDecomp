@@ -1,0 +1,4 @@
+0046aecc no-home debt copy changed: ??$_Construct@VCSoundBankEntry@@V1@@std@@YAXPAVCSoundBankEntry@@ABV1@@Z
+0046aecc no-home debt copy changed: ??$max@I@std@@YAABIABI0@Z
+00647357 no-home debt copy changed: ??$mem_fun_ref@XVCEnginePrimitiveHandle@@@std@@YA?AV?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@0@P8CEnginePrimitiveHandle@@AEXXZ@Z
+00647357 no-home debt copy changed: ??0?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@std@@QAE@P8CEnginePrimitiveHandle@@AEXXZ@Z

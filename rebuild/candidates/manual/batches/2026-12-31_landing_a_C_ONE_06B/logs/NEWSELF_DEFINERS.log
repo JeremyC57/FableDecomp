@@ -1,0 +1,40 @@
+orphan check: 35 symbols to census (--symbols)
+orphan check: operator ??A?$map@VCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z: 45807 class-token rows, 3352 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 45380 landed candidate objects
+orphan check: preprocessor cache 95332 hits, 2 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 45380 hits (4753 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$_M_allocate_and_copy@PBK@?$vector@KV?$allocator@K@std@@@std@@IAEPAKIPBK0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$_M_range_initialize@U?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@std@@@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEXU?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@1@0ABUforward_iterator_tag@1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__copy_backward_ptrs@PAVCShopItemDef@@PAV1@@std@@YIPAVCShopItemDef@@PAV1@00ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__copy_ptrs@PAVCEmbeddedHighlight@CSubtitleRenderer@@PAV12@@std@@YIPAVCEmbeddedHighlight@CSubtitleRenderer@@PAV12@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEmbeddedHighlight@CSubtitleRenderer@@QAE@ABV01@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??0CEnginePrimitiveHandle@@QAE@ABV0@@Z: 24 landed objects define or reference it, 24 not cleared
+  ??4?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAEAAV01@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??A?$map@VCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@ABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCOpinionDeedMaskDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ChangeMaxTextureSize@CDisplayEngine@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ChangeMaxTextureSize@CWorld@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ChangeResolution@CWorld@@QAEXKKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CVillagePeopleDef@@UAEXPBVCDefClassBase@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetCollidedWithTriangles@CIPhysicsFacesSegmentBase@@QBEXPBVCPhysicsMesh@@MABVC3DVector@@1AAV?$vector@JV?$allocator@J@std@@@std@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetFileNameList@CTCInGameMenu@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFreeCamera@CPlayer@@QBE?AVCCamera@@M@Z: 3 landed objects define or reference it, 3 not cleared
+  ?GetSampleBank@CWorld@@QBEAAVCASoundBank@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetSaveSlotFileName@CUserProfileManager@@QBEABVCWideString@@J@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetScreenFadeOutAlpha@CDisplayEngine@@QBEEXZ: 2 landed objects define or reference it, 2 not cleared
+  ?InitCharacterAs@CPlayer@@QAEXABVCCharString@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Initialise@CGame@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsDiskSpaceForSaveGame@CWorld@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?LoadPlayerCharacterFromGameState@CPlayer@@AAE_NABVCPlayerSave@NPlayerManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ReapplyControlScheme@CGamePlayerInterface@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetControlledCreature@CPlayer@@QAEXPAVCThingPlayerCreature@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SetDefaultValuesGameplay@CUserProfileManager@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?SetView@CDisplayViewManager@@QAEXPAVCViewBase@NDisplayView@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_create_node@?$list@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEPAU?$_List_node@VCWideString@@@2@ABVCWideString@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?_M_fill_insert@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@QAEXPAVCReverbEnvironmentEntry@@IABV3@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_fill_insert@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXPAVCSoundBankEntry@@IABV3@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@IAEXPAVCEnvironmentThemeDef@@ABV3@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@IAEXPAVCSoundBankEntry@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?get@?$scoped_ptr@VCDisplayEngine@@@boost@@QBEPAVCDisplayEngine@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$list@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE?AU?$_List_iterator@VCWideString@@U?$_Nonconst_traits@VCWideString@@@std@@@2@U32@ABVCWideString@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?push_back@?$CArray@VCEnginePrimitiveHandle@@@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared

@@ -1,0 +1,7 @@
+??$__copy_backward@PAVCSoundBankEntry@@PAV1@H@std@@YAPAVCSoundBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_backward_ptrs@PAVCSoundBankEntry@@PAV1@@std@@YAPAVCSoundBankEntry@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCSoundBankEntry@@PAV1@@std@@YAPAVCSoundBankEntry@@PAV1@00ABU__false_type@0@@Z
+??$fill@PAVCSoundBankEntry@@V1@@std@@YAXPAVCSoundBankEntry@@0ABV1@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

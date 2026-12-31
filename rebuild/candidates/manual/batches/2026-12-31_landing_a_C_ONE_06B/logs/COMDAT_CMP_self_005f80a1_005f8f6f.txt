@@ -1,0 +1,8 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	c7dc0002c34bb5306c18578ed2bc951b732a3992	c7dc0002c34bb5306c18578ed2bc951b732a3992	same
+relocs	2	2	same
+  reloc	+4	type 20	_malloc
+  reloc	+17	type 20	??0CWideString@@QAE@ABV0@@Z
+IDENTICAL

@@ -16,7 +16,7 @@ public:
     bool IsTextureBitDepthSupported(unsigned long depth);   // 0x009BE530
 };
 extern CDisplayManager* GPDisplayManager;                  // 0x013B8390
-extern long g_TextureColourDepth;                           // 0x013B7D68
+extern unsigned long GTextureBitDepth;                           // 0x013B7D68
 class CWorld {
 public:
     void ChangeTextureColourDepth(long depth);              // 0x0049D830
@@ -38,9 +38,9 @@ void CMainGameComponent::ChangeTextureColourDepth(long depth)
 {
     if (depth == 16 || depth == 24 || depth == 32)
     {
-        if (GPDisplayManager->IsTextureBitDepthSupported(depth) && depth != g_TextureColourDepth)
+        if (GPDisplayManager->IsTextureBitDepthSupported(depth) && depth != GTextureBitDepth)
         {
-            g_TextureColourDepth = depth;
+            GTextureBitDepth = depth;
             InitGraphics();
             PDisplayEngine->ChangeTextureColourDepth(depth);
             PWorld->ChangeTextureColourDepth(depth);

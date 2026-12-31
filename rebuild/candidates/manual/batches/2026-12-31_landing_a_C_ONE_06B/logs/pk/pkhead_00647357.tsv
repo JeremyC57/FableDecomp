@@ -1,0 +1,13 @@
+# leaf ?RemoveElement@CDrawQuestInfo@NPlayerGui@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CRetailHandleVector@NPlayerGui@@QAEPAVCEnginePrimitiveHandle@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CRetailHandleVector@NPlayerGui@@QAEPAVCEnginePrimitiveHandle@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0iterator@CRetailElementList@NPlayerGui@@QAE@PAUnode@12@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0iterator@CRetailElementList@NPlayerGui@@QAE@ABU012@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@CRetailElementList@NPlayerGui@@QBEAAUCCountedElementPointer@2@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@CRetailElementList@NPlayerGui@@QAEAAU012@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??9iterator@CRetailElementList@NPlayerGui@@QBE_NABU012@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?begin@CRetailElementList@NPlayerGui@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@CRetailElementList@NPlayerGui@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?empty@CRetailElementList@NPlayerGui@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@std@@QAE@P8CEnginePrimitiveHandle@@AEXXZ@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$mem_fun_ref@XVCEnginePrimitiveHandle@@@std@@YA?AV?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@0@P8CEnginePrimitiveHandle@@AEXXZ@Z

@@ -1,0 +1,13 @@
+??$GetInterface@VCTCHeroSaveGames@@@CThingCreatureBase@@QAE_NPAPAVCTCHeroSaveGames@@J@Z
+??$_Destroy@PAVCWideString@@@std@@YAXPAVCWideString@@0@Z
+??$_Destroy@VCWideString@@@std@@YAXPAVCWideString@@@Z
+??$__destroy_aux@PAVCWideString@@@std@@YAXPAVCWideString@@0ABU__false_type@0@@Z
+??0?$_STLP_alloc_proxy@PAVCWideString@@V1@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@PAVCWideString@@@Z
+??0?$allocator@VCWideString@@@std@@QAE@XZ
+??0?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@@Z
+??0CGameEventDataPackage@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??A?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEAAVCWideString@@I@Z
+?GetSLONG@CGameEventDataPackage@@QAEJXZ
+?HasTC@CThingCreatureBase@@QBE_NJ@Z
+?deallocate@?$allocator@VCWideString@@@std@@QAEXPAVCWideString@@I@Z

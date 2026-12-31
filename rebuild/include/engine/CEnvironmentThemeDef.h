@@ -20,6 +20,11 @@ public:
     virtual void Transfer(CPersistContext&);                 // slot 18
     virtual void Copy(const CDefClassBase*);                 // slot 19
     virtual unsigned long GetSizeofClass();                  // slot 20
+#ifdef FABLE_RETAIL_CENVIRONMENTTHEMEDEF_COPY_DECL
+    // Opt-in (rows 0x00472EDA, 0x00477169 of vector<CEnvironmentThemeDef>): the implicit copy functions, called at their homes. Declarations only: no layout change.
+    CEnvironmentThemeDef(const CEnvironmentThemeDef&);              // 0x0047318D
+    CEnvironmentThemeDef& operator=(const CEnvironmentThemeDef&);   // 0x00473046
+#endif
     float TimeOfDay;                                         // +0x3C
     bool  MoonLit;                                           // +0x40
     float FogStartZ;                                         // +0x44
