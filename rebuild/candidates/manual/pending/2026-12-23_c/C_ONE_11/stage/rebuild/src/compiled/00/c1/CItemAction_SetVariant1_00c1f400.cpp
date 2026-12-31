@@ -1,0 +1,21 @@
+// CItemAction::SetVariant1() -- set byte 1 of the item target's packed type to 1 and apply it when it changed
+// Leaf: ?SetVariant1@CEventTriggerRef@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00c1f400, 61 bytes, thiscall, plain `ret`.
+// Identity (descriptive): unbound, no direct callers; it sets type byte 1 to 1 -- the value-1 sibling of SetVariant2 0x00C1F380, named in that descriptive scheme. libpk: no PDB, no RTTI; the names are the landed Handle's descriptive ones.
+// Callees: the item's GetTarget (slot 5, +0x14) and the target's packed-type getter (slot 0), CItemAction::SetTypeBits
+//   0x00C1F320 (thiscall, the new type).
+// Shape (family L124): the type is fetched twice (once to build the new value, once to compare); VC7.1 folds the
+//   byte replacement `(type & 0xffff00ff) | 0x100` into `and` with the value's bits kept, then `or`.
+// The item and its table are those of libpk/CItem.h, the reference that of libpk/CBankProcessor.h.
+#define FABLE_RETAIL_BANK_SAMPLE_TRIGGERS_PASS23
+#define FABLE_RETAIL_CEVENTTRIGGERREF_TYPESETTERS
+#define FABLE_RETAIL_CEVENTTRIGGERREF_TYPEBITS_ONE
+#include "libpk/CItem.h"
+#include "libpk/CBankProcessor.h"
+
+void CEventTriggerRef::SetVariant1()
+{
+    unsigned long type = (m_pTrigger->GetTable()->GetType() & 0xffff00ff) | 0x100;
+    if (m_pTrigger->GetTable()->GetType() != type)
+        SetTypeBits(type);
+}

@@ -1,0 +1,3 @@
+??_7PKCTimerManager@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b3fa0
+00c25a20.obj ??_7PKCTimerManager@@6B@ retail 012b3fa0 slots 1 OK notes 0
+GATE2 OK

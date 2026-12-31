@@ -1,0 +1,75 @@
+address	field	old	new
+00a0a840	Module	std	std::_List_base<CMeshBankManager::CMeshDataBankInfo, std::allocator<CMeshBankManager::CMeshDataBankInfo>>
+00a0a880	Module	std	std::list<CMeshBankManager::CMeshDataBankInfo, std::allocator<CMeshBankManager::CMeshDataBankInfo>>
+00a16960	Module	SNamedRecord_00a16960	CNavQuadTreeMap
+00a17480	Module	std::list<CNavQuadTreeMap>	std::list<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap>>
+00a17510	Module	std	std::_List_base<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap>>
+00a17570	Module	std	std::list<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap>>
+00a314e0	Module	_global	std
+00a37850	Module	_global	CClassTypeInfo
+00a54b50	Module	CTimingEventMap_00a54b50	std::_Rb_tree<CCharString, std::pair<CCharString const, float>, std::_Select1st<std::pair<CCharString const, float>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, float>>>
+00a61d20	Module	_global	std::_List_base<CBusyResourceManager::CPendingQuery, std::allocator<CBusyResourceManager::CPendingQuery>>
+00a72690	Module	CSkeletalMorphEntryVector	std::vector<std::pair<CCharString, C3DHelperPoint>, std::allocator<std::pair<CCharString, C3DHelperPoint>>>
+00a72700	Module	std::vector<pair<CCharString,C3DDummyObject>>	std::vector<std::pair<CCharString, C3DDummyObject>, std::allocator<std::pair<CCharString, C3DDummyObject>>>
+00a72b90	Module	CVectorMap_NamedRecord16	CVectorMap<CCharString, C3DHelperPoint, CCompareString<C3DHelperPoint>>
+00a74c60	Module	CArray<SElement16>	CArray<C2DLineF>
+00a8e8a0	Module	CBaseBlock	N3DPrimitive::CBaseBlock
+00a8ea70	Module	CStaticBlock	N3DPrimitive::CStaticBlock
+00a8eb10	Module	CAnimatedBlock	N3DPrimitive::CAnimatedBlock
+00a8ef50	Module	CGroupFlagOwner_00a8ef50	N3DPrimitive::CDeviceIndependent
+00aacbb0	Module	std::list<CCountedPointer<CUnprovenPointee_00aacbb0> >	std::list<CCountedPointer<CSoundEmitterLH::CActiveSound>, std::allocator<CCountedPointer<CSoundEmitterLH::CActiveSound>>>
+00acd900	Module	COptimisedPrimitive	QuadricOptimiserInternals::COptimisedPrimitive
+00ad9720	Module	CArray<CVertexGroupBlock>	CVertexGroupBlockList
+00adc0d0	Module	_global	std
+00adc830	Module	std	std::_List_base<CVertexGroupBlock, std::allocator<CVertexGroupBlock>>
+00adc950	Module	std	std::list<CVertexGroupBlock, std::allocator<CVertexGroupBlock>>
+00adcb90	Module	std::vector<CVertexGroupBlock>	std::vector<CVertexGroupBlock, std::allocator<CVertexGroupBlock>>
+00adf460	Module	CMovableResource	CParticleProgram
+00aea680	Module	_global	std
+00aea880	Module	_global	std
+00aeef40	Module	CParticleEmitterManager	NParticleEngine::CParticleEmitter
+00af0fa0	Module	std::vector	std::vector<CCountedPointer<NParticleEngine::CParticleSystem>, std::allocator<CCountedPointer<NParticleEngine::CParticleSystem>>>
+00af2c50	Module	CVectorMap<unsigned_long	CVectorMap<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>>
+00af3b70	Module	_global	std
+00af3bf0	Module	CVectorMap<T_16_00af3bf0>	CVectorMap<CCharString, NParticleEngine::CRegisteredPSCInfo, CKeyPairCompareLess<CCharString, NParticleEngine::CRegisteredPSCInfo>>
+00af3c10	Module	_global	CVectorMap<CCharString, NParticleEngine::CRegisteredPSCInfo, CKeyPairCompareLess<CCharString, NParticleEngine::CRegisteredPSCInfo>>
+00b05890	Module	CVectorMap<unsigned_long	CVectorMap<unsigned long, C3DVector, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long>>
+00b21450	Module	NParticleEngine::CSplinePosParamData	NParticleEngine::CPSCSplineBase::CSplinePosParamData
+00b214c0	Module	NParticleEngine::CSplinePosParamData	NParticleEngine::CPSCSplineBase::CSplinePosParamData
+00b31b10	Module	std::vector	std::vector<CEngineCamera::CDebugScriptElement, std::allocator<CEngineCamera::CDebugScriptElement>>
+00b31c10	Module	std::vector<CEngineCamera::CDebugScriptElement>	std::vector<CEngineCamera::CDebugScriptElement, std::allocator<CEngineCamera::CDebugScriptElement>>
+00b44170	Module	_global	std::vector<CEngineMap *, std::allocator<CEngineMap *>>
+00b83520	Module	std::_Rb_tree<unsigned_long,_struct_std::pair<unsigned_long_const,_class_CArray<class_C3DVector>>,_struct_std::_Select1st<struct_std::pair<unsigned_long_const,_class_CArray<class_C3DVector>>>,_struct_std::less<unsigned_long>,_class_std::allocator<struct_std::pair<unsigned_long_const,_class_CArray<class_C3DVector>>>>	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>
+00b836e0	Module	CRetailList_00b836e0	std::_List_base<CIVCountedPointer<CEnginePrimitiveSimulationInfo>, std::allocator<CIVCountedPointer<CEnginePrimitiveSimulationInfo>>>
+00b83820	Module	std	std::_List_base<CIVCountedPointer<CEnginePrimitiveSimulationInfo>, std::allocator<CIVCountedPointer<CEnginePrimitiveSimulationInfo>>>
+00b83950	Module	std	std::list<CIVCountedPointer<CEnginePrimitiveSimulationInfo>, std::allocator<CIVCountedPointer<CEnginePrimitiveSimulationInfo>>>
+00b93df0	Module	CSkeletalMorphResourceManager	CEngineScene
+00b97d90	Module	CRetailTree_erase00b97580	std::_Rb_tree<long, std::pair<long const, CCountedPointer<CEngineSceneMap>>, std::_Select1st<std::pair<long const, CCountedPointer<CEngineSceneMap>>>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>
+00b98040	Module	CRetailTree_erase00b97580	std::map<long, CCountedPointer<CEngineSceneMap>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>
+00b98230	Module	CEntryListOwner_00b98230	std::pair<long const, std::map<long, CCountedPointer<CEngineSceneMap>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>>
+00bde680	Module	CObjectTypeCollection	CLocalDetailCacheMap::CObjectTypeCollection
+00bf3290	Module	CEngineDynamic3DResource	CEngineDynamic3DResource<CIndexBuffer, 3>
+00c10e50	Module	CEnginePrimitiveRenderer2D	CSoundEventManager
+00c10f40	Module	_unattributed	CSoundEventManager
+00c138f0	Module	std::vector	std::vector<PKCRequest *, std::allocator<PKCRequest *>>
+00c17850	Module	PKCAutoDelete<CUnprovenPKObject_00c17850>	PKCAutoDelete<CBankData>
+00c1b460	Module	CAIStateGroup_HoverHornetQueen	PKCStaticQueue<SFileRequest>
+00c1bec0	Module	CEngineInternalPrimitiveBase	CAudioResources
+00c1c280	Module	CAudioListener	CAudioResources
+00c1ebc0	Module	CPtrArray<CUIComponentBase*>	CPtrArray<CSample *>
+00c1ee60	Module	CItemAction	CEventTriggerRef
+00c1f320	Module	CItemAction	CEventTriggerRef
+00c1f380	Module	CItemAction	CEventTriggerRef
+00c1f3c0	Module	CItemAction	CEventTriggerRef
+00c1f400	Module	CItemAction	CEventTriggerRef
+00c1f440	Module	CItemAction	CEventTriggerRef
+00c20370	Module	CTCScriptedControl	_global
+00c21e90	Module	CIsThingAlive	CSoundEventSet
+00c25a20	Module	CVtable_012b3fa0	PKCTimerManager
+00c29480	Module	CVector_ulong_00c29480	std::vector<PKCHandleBasedMemoryPool::CHeader *, std::allocator<PKCHandleBasedMemoryPool::CHeader *>>
+00c338c0	Module	CScriptRenderBinding_00c338c0	_global
+00c3b670	Module	CShaderResourceList_00c3b670	CEventRecord
+00c404f0	Module	COrientedEngineObject	CCodaListener
+00c42fe0	Module	CEngine	CCodaSource
+00c445c0	Module	CRenderSetting_00c445c0	CCoda2DSource
+00c29480	CompilerFlags	-	/O2 /Oy /W3 /Gr

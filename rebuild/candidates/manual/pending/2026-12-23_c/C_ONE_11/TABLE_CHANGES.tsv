@@ -1,0 +1,270 @@
+action	symbol	target	witness	note
+delete	??$__destroy_aux@PAV?$CCountedPointer@VCGuiVarTransferBase@@@@@std@@YIXPAV?$CCountedPointer@VCGuiVarTransferBase@@@@0ABU__false_type@0@@Z	00af0d80	00af0fa0	respell_batch C_ONE_11: every binder of this spelling is respelt (00af0fa0)
+delete	??$__uninitialized_copy@PAV?$CCountedPointer@VCGuiVarTransferBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCGuiVarTransferBase@@@@PAV1@00ABU__false_type@0@@Z	00af0a60	00af0fa0	respell_batch C_ONE_11: every binder of this spelling is respelt (00af0a60,00af0fa0)
+delete	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCGuiVarTransferBase@@@@IV1@@std@@YIPAV?$CCountedPointer@VCGuiVarTransferBase@@@@PAV1@IABV1@ABU__false_type@0@@Z	00af0aa0	00af0fa0	respell_batch C_ONE_11: every binder of this spelling is respelt (00af0aa0,00af0fa0)
+delete	??$copy@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@std@@V?$back_insert_iterator@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@0@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@0@0V10@@Z	00a557e0	00a4ef90	respell_batch C_ONE_11: every binder of this spelling is respelt (00a4ef90)
+rewitness	??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z	00a96e40	00a96e40	respell_batch: 0x00A96E40 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$less@K@2@@std@@QAE@ABV01@@Z	00a96e40	00adc330	respell_batch C_ONE_11: every binder of this spelling is respelt (00adc330,00adc3b0,00adc440)
+delete	??0CEngineScenePrimitiveStatsEnumerator@@QAE@PAUCPrimitiveStatMap@@ABVC2DBoxF@@JK@Z	00baca20	00b321b0	respell_batch C_ONE_11: every binder of this spelling is respelt (00b321b0)
+delete	??0CEntry_00c31710@@QAE@PAX@Z	00c3b670	00c31710	respell_batch C_ONE_11: every binder of this spelling is respelt (00c31710)
+delete	??0CGroupToIndexMap@@QAE@ABU0@@Z	00a96e40	00ad9b20	respell_batch C_ONE_11: every binder of this spelling is respelt (00ad9b20,00ada240)
+delete	??0CHead_00c1df70@@QAE@XZ	00c1dd50	00c1df70	respell_batch C_ONE_11: every binder of this spelling is respelt (00c1df70)
+delete	??0CPart_00c1df70@@QAE@PAUCHead_00c1df70@@J@Z	00c1d9d0	00c1df70	respell_batch C_ONE_11: every binder of this spelling is respelt (00c1df70)
+delete	??0CReplyHandler@@QAE@XZ	00c1dd50	00c32060	respell_batch C_ONE_11: every binder of this spelling is respelt (00c32060)
+delete	??0CShaderResourceBase_00c3b710@@QAE@ABU0@@Z	00c0dab0	00c3b670	respell_batch C_ONE_11: every binder of this spelling is respelt (00c3b670)
+delete	??0SEntry@@QAE@ABU0@@Z	00a16960	00a17480	respell_batch C_ONE_11: every binder of this spelling is respelt (00a17480)
+delete	??0SEventRecord@@QAE@XZ	00c20390	00c108a0	respell_batch C_ONE_11: every binder of this spelling is respelt (00c108a0,00c621b0,00c62530)
+delete	??1?$_List_base@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ	00a17570	00a17570	respell_batch C_ONE_11: every binder of this spelling is respelt (00a17570,00a175a0)
+delete	??1CChunkedFileChunk@@QAE@XZ	00aa75c0	00aa7370	respell_batch C_ONE_11: every binder of this spelling is respelt (00aa7370)
+delete	??1CInterfaceList@@QAE@XZ	00a61d20	00a61b10	respell_batch C_ONE_11: every binder of this spelling is respelt (00a61b10)
+delete	??4?$CArray@USStreamInput@@@@QAEAAV0@ABV0@@Z	00a5e9c0	00a5d8b0	respell_batch C_ONE_11: every binder of this spelling is respelt (00a5d8b0)
+delete	??4?$CArray@U_D3DVERTEXELEMENT9@@@@QAEAAV0@ABV0@@Z	00a5e2e0	00a5d8b0	respell_batch C_ONE_11: every binder of this spelling is respelt (00a5d8b0)
+delete	??4?$CArray@VC3DSkeletalBoneMorph@@@@QAEAAV0@ABV0@@Z	00a46790	00a455a0	respell_batch C_ONE_11: every binder of this spelling is respelt (00a455a0)
+delete	??4CBoneMorphArray@@QAEAAU0@ABU0@@Z	00a46790	00a454f0	respell_batch C_ONE_11: every binder of this spelling is respelt (00a454f0)
+delete	??_7CDispatch_00c1df70@@6B@	012b32cc	00c1df70	respell_batch C_ONE_11: every binder of this spelling is respelt (00c1df70)
+delete	??_7CEngineDynamic3DResource@@6B@	012a81b8	00bf3290	respell_batch C_ONE_11: every binder of this spelling is respelt (00bf3290)
+delete	?Add@CGuiVarTransferStruct@@QAEXPAVCGuiVarTransferBase@@@Z	00aeef40	00aeef40	respell_batch C_ONE_11: every binder of this spelling is respelt (00aeef40)
+delete	?Add@CPlayerList@@QAEXPAUCPhysicalPlayer@@@Z	00c21e90	00c271f0	respell_batch C_ONE_11: every binder of this spelling is respelt (00c271f0)
+delete	?AddRepeatedZSprite@CLocalDetailRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@@@Z	00b32ff0	00bfacc0	respell_batch C_ONE_11: every binder of this spelling is respelt (00bfacc0)
+delete	?AllocateParticles@CParticleArrayOwner@@QAE_NKPAVCMovableResourceMemoryPool@@@Z	00adf460	00ae1150	respell_batch C_ONE_11: every binder of this spelling is respelt (00adf460,00ae1150)
+delete	?AutoTinyCompositeDestructor_00a376a0@@YIXPAX@Z	00a376a0	00a37850	respell_batch C_ONE_11: every binder of this spelling is respelt (00a37850)
+delete	?C3DMeshFileXLoader_dtor@@YIXPAVC3DMeshFileXLoader@@@Z	00a9a900	00aa7440	respell_batch C_ONE_11: every binder of this spelling is respelt (00aa7440)
+delete	?CDeviceIndependent_dtor_00a98470@@YIXPAUCDeviceIndependent@@@Z	00a98470	00a98450	respell_batch C_ONE_11: every binder of this spelling is respelt (00a98450)
+delete	?CEngineDynamic3DResourceManagerNativeVTable@@3PADA	012a69dc	00bca770	respell_batch C_ONE_11: every binder of this spelling is respelt (00bca770,00bcc5f0)
+delete	?CEnginePrimitiveRendererSharedData_dtor@@YIXPAUCEnginePrimitiveRendererSharedData@@@Z	00b36ec0	00b37410	respell_batch C_ONE_11: every binder of this spelling is respelt (00b37410)
+delete	?CEngineVertexBufferPoolNativeVTable@@3PADA	012a69ec	00bca770	respell_batch C_ONE_11: every binder of this spelling is respelt (00bca770,00bcc5f0)
+delete	?CLandscapeLayerMesh_vtbl@@3PAXA	012a835c	00bfddd0	respell_batch C_ONE_11: every binder of this spelling is respelt (00bfddd0)
+delete	?CPSCDecalRenderer_dtor@@YIXPAUCPSCDecalRenderer@@@Z	00b1ffc0	00b1ffa0	respell_batch C_ONE_11: every binder of this spelling is respelt (00b1ffa0)
+delete	?CTCScriptedControl_Compare@@YI_NPAVCTCScriptedControl@@0@Z	00c256f0	00c20370	respell_batch C_ONE_11: every binder of this spelling is respelt (00c20370)
+delete	?CheckVisibilityResults@CEngineSceneGrid@@QAE_NJKKKK_N@Z	00b939e0	00b93cc0	respell_batch C_ONE_11: every binder of this spelling is respelt (00b93cc0)
+delete	?CopyBlocks@@YIPAVCVertexGroupBlock@@PAV1@00ABU__false_type@@PAH@Z	00adc0d0	00ad9b20	respell_batch C_ONE_11: every binder of this spelling is respelt (00ad9b20)
+delete	?CreatePrimitiveOfType@CObjectTypeCollection@@QAEPAVCLocalDetailPrimitiveBase@@J@Z	00bde600	00bde680	respell_batch C_ONE_11: every binder of this spelling is respelt (00bde680)
+delete	?DeleteData@?$CCountedPointer@VCGuiVarTransferBase@@@@SIXPAX@Z	00af0710	00aeef40	respell_batch C_ONE_11: every binder of this spelling is respelt (00aeef40)
+delete	?DestroyAnimatedBlocks@@YIXPAUCAnimatedBlock@@K@Z	00a96810	00a901e0	respell_batch C_ONE_11: every binder of this spelling is respelt (00a901e0)
+delete	?DestroyRange@@YIXPAUSMeshVolumePair@@0ABUSNonscalarPtrIteratorTag@@@Z	00a33720	00a2f190	respell_batch C_ONE_11: every binder of this spelling is respelt (00a2f190)
+delete	?DestructMember_00a94c70@@YIXPAX@Z	00a94c70	00ac3960	respell_batch C_ONE_11: every binder of this spelling is respelt (00ac3960)
+delete	?DetectFoldOver@COptimisedPrimitive@@QAE_NPAVCSubContraction@QuadricOptimiserInternals@@PAUC3DVector@3@@Z	00acd0e0	00acd900	respell_batch C_ONE_11: every binder of this spelling is respelt (00acd900)
+delete	?Dtor@C3DMeshFileClothChunk@@QAEXXZ	00a9d3c0	00ac69d0	respell_batch C_ONE_11: every binder of this spelling is respelt (00ac69d0)
+delete	?Dtor@C3DMeshFilePrimitiveChunk@@QAEXXZ	00a9d3a0	00abeeb0	respell_batch C_ONE_11: every binder of this spelling is respelt (00abeeb0)
+delete	?Dtor@CEngineDynamic3DResource@@QAEXXZ	00b564e0	00bf34b0	respell_batch C_ONE_11: every binder of this spelling is respelt (00bf34b0)
+delete	?Enable2DSceneRendering_00c445c0@CRenderTarget@@QAEX_N@Z	00c445c0	00c35f20	respell_batch C_ONE_11: every binder of this spelling is respelt (00c35f20)
+delete	?Enumerate@CEngineScene@@QAEXAAVCBaseClassNonCopyable@@@Z	00b93290	00b321b0	respell_batch C_ONE_11: every binder of this spelling is respelt (00b321b0)
+delete	?Equals@C3DVector_00c10e50@@QBI_NABU1@@Z	00c256f0	00c10e50	respell_batch C_ONE_11: every binder of this spelling is respelt (00c10e50)
+delete	?Erase@?$CArray@USElement16@@@@QAEXPAUSElement16@@0@Z	00a748e0	00a74c60	respell_batch C_ONE_11: every binder of this spelling is respelt (00a74c60)
+delete	?Erase@CAnimationMap@@QAEXPAUSRbTreeNode@@@Z	00a2b9d0	00a26860	respell_batch C_ONE_11: every binder of this spelling is respelt (00a26860)
+delete	?Erase@CBoneConfigTree@@QAEXPAUSRbTreeNodeBase@@@Z	00b95ee0	00b93df0	respell_batch C_ONE_11: every binder of this spelling is respelt (00b93df0)
+delete	?Erase@CRetailTree_erase00b97580@@QAEXPAUnode@1@@Z	00b97580	00b97d90	respell_batch C_ONE_11: every binder of this spelling is respelt (00b97d90,00b98040)
+delete	?EraseFrom@CRetailEntryList_00b98230@@QAEXPAUSEntryNode_00b98230@@@Z	00b97580	00b98230	respell_batch C_ONE_11: every binder of this spelling is respelt (00b98230)
+delete	?EraseOutOfLine@CEmitterList@NParticleEngine@@QAE?AUCEmitterIterator@2@U32@@Z	00aec7c0	00aeb2d0	respell_batch C_ONE_11: every binder of this spelling is respelt (00aeb2d0)
+delete	?FinalInsertionSort_00aea680@@YIXPAUSElement12@@0USCompare@@@Z	00aea680	00aea880	respell_batch C_ONE_11: every binder of this spelling is respelt (00aea880)
+delete	?Find@CNamedSet@@QAEPAVCItem@@ABVCString@@PAJ@Z	00c101d0	00c2e610	respell_batch C_ONE_11: every binder of this spelling is respelt (00c2e610)
+delete	?Find@CTarget_00c10c10@@QAEPAXPAX@Z	00c1bec0	00c10c10	respell_batch C_ONE_11: every binder of this spelling is respelt (00c10c10)
+delete	?ForwardToMemberVirtual_00c21e90@C@@QAEXXZ	00c21e90	00c21e90	respell_batch C_ONE_11: every binder of this spelling is respelt (00c21e90)
+delete	?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QAEPAVC3DVector@@PAVC3DMesh2@@@Z	00b83750	00b83750	respell_batch C_ONE_11: every binder of this spelling is respelt (00b83750)
+delete	?GetClosestParameterisedControlPoints@CSplinePosParamData@NParticleEngine@@QAE_NPAUCParticleUpdateParameters@2@JJPAUC3DVector@2@111@Z	00b20d30	00b21450	respell_batch C_ONE_11: every binder of this spelling is respelt (00b21450,00b214c0)
+delete	?GetMatrixFromRHSet@@YIABVC3DMatrix@@AAV1@ABVCRightHandedSet@@@Z	00a358f0	0075a530	respell_batch C_ONE_11: every binder of this spelling is respelt (0075a530)
+delete	?GetResult@CPart_00c1df70@@QAEXPAUSResult_00c1df70@@@Z	00c1da30	00c1df70	respell_batch C_ONE_11: every binder of this spelling is respelt (00c1df70)
+delete	?GetTailIndex@?$PKCStaticQueue@USFileRequest@@@@QAEJXZ	00c1b460	00c1b370	respell_batch C_ONE_11: every binder of this spelling is respelt (00c1b370)
+delete	?GetUsedBones@C3DPrimitive2@@QAEXAAUCBoolArray@@@Z	00a8fcf0	00a8b5f0	respell_batch C_ONE_11: every binder of this spelling is respelt (00a8b5f0,00a8fcf0)
+delete	?GetUsedBones@CDeviceIndependent@@QAEXAAUCBoolArray@@@Z	00a8ef50	00a8fcf0	respell_batch C_ONE_11: every binder of this spelling is respelt (00a8fcf0)
+delete	?GetVertexShader@CShaderResource@@QBEPAVCVertexShader@@PAV2@ABVCCharString@@@Z	00a5d5f0	00bca770	respell_batch C_ONE_11: every binder of this spelling is respelt (00bca770,00bcc5f0)
+delete	?Grow@?$CPtrArray@PAUCUIComponentBase@@@@QAEXK@Z	00c1eb30	00c1ebc0	respell_batch C_ONE_11: every binder of this spelling is respelt (00c1ebc0)
+delete	?GuiBoolStore@@YIXPAUGuiTarget@@H_N@Z	00af3b70	00af3bf0	respell_batch C_ONE_11: every binder of this spelling is respelt (00af3bf0)
+delete	?Helper_00c42fe0@C@@QAEXPAX@Z	00c42fe0	00c35b10	respell_batch C_ONE_11: every binder of this spelling is respelt (00c35b10)
+delete	?InnerActivate_00af3b70@@YIXPAUCInner@@PAXE@Z	00af3b70	00af3c10	respell_batch C_ONE_11: every binder of this spelling is respelt (00af3c10)
+delete	?InsertN@?$CArray@PAVCEngineMap@@@@QAEXPAPAVCEngineMap@@KABQAV2@@Z	00b43f80	00b42c70	respell_batch C_ONE_11: every binder of this spelling is respelt (00b42c70)
+delete	?InsertN@CRetailVector_00b44170@@QAEXPAJKABJ@Z	00b43f80	00b44170	respell_batch C_ONE_11: every binder of this spelling is respelt (00b44170)
+delete	?InsertSorted@CParticleEmitterList@NParticleEngine@@QAE_NAAUCEmitterList@2@ABUCEmitterPointer@2@J@Z	00aeb190	00aeb2d0	respell_batch C_ONE_11: every binder of this spelling is respelt (00aeb2d0)
+delete	?InsertionSort_00aea530@@YIXPAUSElement12@@0USCompare@@@Z	00aea530	00aea680	respell_batch C_ONE_11: every binder of this spelling is respelt (00aea680)
+delete	?InsertionSort_00af3700@@YIXPAUSElement16@@0USCompare@@@Z	00af3700	00af3b70	respell_batch C_ONE_11: every binder of this spelling is respelt (00af3b70)
+delete	?IntrosortLoop_00aea780@@YIXPAUSElement12@@00JUSCompare@@@Z	00aea780	00aea880	respell_batch C_ONE_11: every binder of this spelling is respelt (00aea880)
+delete	?IntrosortLoop_00af3aa0@@YIXPAUSElement16@@00JUSCompare@@@Z	00af3aa0	00af3b70	respell_batch C_ONE_11: every binder of this spelling is respelt (00af3b70)
+delete	?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMPBVCEnginePrimitivePrepareInfo@@@Z	00aed2f0	00aeb2d0	respell_batch C_ONE_11: every binder of this spelling is respelt (00aeb2d0,00aed2f0)
+delete	?LoadBinary@CBaseBlock@@QAEXPAVCMemoryDataInputStream@@@Z	00a8e8a0	00a8ea70	respell_batch C_ONE_11: every binder of this spelling is respelt (00a8e8a0,00a8ea70,00a8eb10)
+delete	?LowerBound@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QBEPBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@ABK@Z	00af2c50	00b15b50	respell_batch C_ONE_11: every binder of this spelling is respelt (00af2c50,00af3080,00b15b50)
+delete	?LowerBound@?$CVectorMap@KVC3DVector@@U?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@ABK@Z	00b05890	00b059f0	respell_batch C_ONE_11: every binder of this spelling is respelt (00b05890,00b059f0,00b179a0)
+delete	?OnModeActivityUpdate@CPlayer@@QAEXXZ	00c37840	00c2a460	respell_batch C_ONE_11: every binder of this spelling is respelt (00c2a460)
+delete	?PushBack@SNamedRecord16PairVector@@QAEXABUSNamedRecord16Pair@@@Z	00a72690	00a72b90	respell_batch C_ONE_11: every binder of this spelling is respelt (00a72b90)
+delete	?Release@CEngineStaticMapFileBlockManager@@QAEXPAX@Z	00be0400	00bdda30	respell_batch C_ONE_11: every binder of this spelling is respelt (00bdda30)
+delete	?ReleaseBlock@CEngineStaticMapFileBlockManager@@QAEXPAX@Z	00be0400	00bdd980	respell_batch C_ONE_11: every binder of this spelling is respelt (00bdd980)
+delete	?ReleaseHandle@CHandleOwner_00c62180@@QAEXPAUSContext_00c62500@@@Z	00c62180	00c621b0	respell_batch C_ONE_11: every binder of this spelling is respelt (00c621b0)
+delete	?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXPAX@Z	00be0400	00bf63e0	respell_batch C_ONE_11: every binder of this spelling is respelt (00bf63e0,00bf6410,00bf8c10)
+delete	?ResetRenderLists@CEngineScene@@QAEXXZ	00b93df0	00b32820	respell_batch C_ONE_11: every binder of this spelling is respelt (00b32820,00b93df0)
+delete	?ResetWorldTransform@CEnginePrimitiveRenderer_Methods@@QAEXXZ	00b32100	00b32230	respell_batch C_ONE_11: every binder of this spelling is respelt (00b32100,00b32230)
+delete	?ReturnConstant_00c1bec0@T@@QAEHH@Z	00c1bec0	00c1bec0	respell_batch C_ONE_11: every binder of this spelling is respelt (00c1bec0)
+delete	?ScalarDeletingDestructor@CLandscapeBackgroundLoadTask@@QAEPAXI@Z	00bf8c10	00bf8030	respell_batch C_ONE_11: every binder of this spelling is respelt (00bf8030,00bf84c0)
+delete	?ScalarDeletingDestructor_00a37850@@YIPAXPAXHI@Z	00a37850	00a37850	respell_batch C_ONE_11: every binder of this spelling is respelt (00a37850)
+delete	?SetFilter_00c20440@CPKVoiceParams@@QAEXJ@Z	00c20440	00c621b0	respell_batch C_ONE_11: every binder of this spelling is respelt (00c621b0)
+delete	?SetListenerOrientation@@YGXPAXPBVC3DVector@@1@Z	00c33920	00c1c280	respell_batch C_ONE_11: every binder of this spelling is respelt (00c1c280)
+delete	?SetListenerPosition@@YGXPAXPBVC3DVector@@@Z	00c338c0	00c1c280	respell_batch C_ONE_11: every binder of this spelling is respelt (00c1c280)
+delete	?SetOrientationVectors@COrientedEngineObject@@QAEXABVC3DVector@@0@Z	00c404f0	00c40650	respell_batch C_ONE_11: every binder of this spelling is respelt (00c404f0,00c40650)
+delete	?SetOrientationVectors@CRightHandedSet@@QAEXABVC3DVector@@0@Z	00c404f0	00c33920	respell_batch C_ONE_11: every binder of this spelling is respelt (00c33920)
+delete	?SetTypeBits@CItemAction@@QAEXK@Z	00c1f320	00c1f380	respell_batch C_ONE_11: every binder of this spelling is respelt (00c1f320,00c1f380,00c1f3c0,00c1f400,00c1f440)
+delete	?SetupPrimitiveDesc@CLocalDetailPrimitiveMeshZSpriteBatch@@QAE?AUCAddPrimitiveDesc@@XZ	00bf9fa0	00bfacc0	respell_batch C_ONE_11: every binder of this spelling is respelt (00bfacc0)
+delete	?SortRegisteredPSCs@NParticleEngine@@YIXPAUSRegisteredPSCEntry@1@0UCKeyPairCompareLess@1@@Z	00af3b70	00af2970	respell_batch C_ONE_11: every binder of this spelling is respelt (00af2970)
+delete	?UnguardedInsertionSortAux_00ae9db0@@YIXPAUSElement12@@00USCompare@@@Z	00ae9db0	00aea680	respell_batch C_ONE_11: every binder of this spelling is respelt (00aea680)
+delete	?UnguardedInsertionSortAux_00af3240@@YIXPAUSElement16@@00USCompare@@@Z	00af3240	00af3b70	respell_batch C_ONE_11: every binder of this spelling is respelt (00af3b70)
+delete	?Update@COwner_00c10e50@@QAEXABUC3DVector_00c10e50@@00@Z	00c1c280	00c10e50	respell_batch C_ONE_11: every binder of this spelling is respelt (00c10e50)
+delete	?Update@COwner_00c10f40@@QAEXPBUC3DVector_00c10f40@@00@Z	00c1c280	00c10f40	respell_batch C_ONE_11: every binder of this spelling is respelt (00c10f40)
+delete	?Update@CPhysicalPrimitiveMesh_00c10fe0@@QAEXABUC3DVector_00c10fe0@@00@Z	00c10e50	00c10fe0	respell_batch C_ONE_11: every binder of this spelling is respelt (00c10fe0)
+delete	?Update@CPhysicalPrimitiveMesh_00c110a0@@QAEXABUC3DVector_00c110a0@@@Z	00c10f40	00c110a0	respell_batch C_ONE_11: every binder of this spelling is respelt (00c110a0)
+delete	?VectorsEqual_00c256f0@@YI_NPBUC3DVector_00c10f40@@0@Z	00c256f0	00c10f40	respell_batch C_ONE_11: every binder of this spelling is respelt (00c10f40)
+delete	?_Erase@CResourceTree@@QAEXPAUSResourceNode@@@Z	00b441f0	00b443b0	respell_batch C_ONE_11: every binder of this spelling is respelt (00b443b0)
+delete	?_M_erase@CRetailEntryMap@@QAEXPAUSEntryNode@@@Z	00a60a00	00a60c30	respell_batch C_ONE_11: every binder of this spelling is respelt (00a60c30)
+delete	?_M_fill_insert@?$CArray@PAVCEngineMap@@@@QAEXPAPAVCEngineMap@@KABQAV2@@Z	00b43f80	00b42b10	respell_batch C_ONE_11: every binder of this spelling is respelt (00b42b10)
+delete	?_M_insert@CTimingEventMap_00a54b50@@QAE?AUiterator@1@PAU_Rb_tree_node_base@@0ABU?$pair@$$CBVCCharString@@M@std@@0@Z	00a546d0	00a54b50	respell_batch C_ONE_11: every binder of this spelling is respelt (00a54b50)
+delete	?_M_insert_overflow@?$CRetailVector@UCPaletteEntry@CEngineTexturePalette@@@@QAEXPAUCPaletteEntry@CEngineTexturePalette@@ABU23@ABU__false_type@@K_N@Z	00bf94d0	00bf9150	respell_batch C_ONE_11: every binder of this spelling is respelt (00bf90a0,00bf9150)
+delete	?_M_insert_overflow@?$vector@UCDebugScriptElement@CEngineCamera@@@std@@IAEXPAUCDebugScriptElement@CEngineCamera@@ABU34@ABU__false_type@2@I_N@Z	00b31b10	00b31c10	respell_batch C_ONE_11: every binder of this spelling is respelt (00b31b10,00b31c10)
+delete	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCGuiVarTransferBase@@@@V?$allocator@V?$CCountedPointer@VCGuiVarTransferBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCGuiVarTransferBase@@@@ABV3@ABU__false_type@2@I_N@Z	00af0fa0	00aeef40	respell_batch C_ONE_11: every binder of this spelling is respelt (00aeef40,00af0fa0)
+delete	?_M_insert_overflow@?$vector@V?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$allocator@V?$pair@VCCharString@@VC3DDummyObject@@@std@@@2@@std@@IAEXPAV?$pair@VCCharString@@VC3DDummyObject@@@2@ABV32@ABV__false_type@2@I_N@Z	00a720e0	00a72700	respell_batch C_ONE_11: every binder of this spelling is respelt (00a72700)
+delete	?_M_insert_overflow@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEXPAVCVertexGroupBlock@@ABV3@ABU__false_type@2@I_N@Z	00adce60	00ad9720	respell_batch C_ONE_11: every binder of this spelling is respelt (00ad9720,00adcfd0)
+delete	?_M_insert_overflow@CBlockArray@@QAEXPAVCVertexGroupBlock@@ABV2@ABU__false_type@@K_N@Z	00adce60	00ad9b20	respell_batch C_ONE_11: every binder of this spelling is respelt (00ad9b20,00ada240)
+delete	?_M_insert_overflow@CSkeletalMorphEntryVector@@QAEXPAUSSkeletalMorphEntry@@ABU2@ABU__false_type@@K_N@Z	00a71fc0	00a72690	respell_batch C_ONE_11: every binder of this spelling is respelt (00a72690)
+delete	?_Xlen@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEXXZ	00c138f0	00c14270	respell_batch C_ONE_11: every binder of this spelling is respelt (00c14270)
+delete	?__copy_backward@std@@YIPAU?$pair@KUC3DDummyObject@std@@@1@PAU21@00ABUrandom_access_iterator_tag@1@PAH@Z	00a314e0	00a33800	respell_batch C_ONE_11: every binder of this spelling is respelt (00a33800)
+delete	?__linear_insert@@YIXPAUSNamedPairRecord@@0U1@UCKeyPairCompareLess@@@Z	00af35a0	00af3700	respell_batch C_ONE_11: every binder of this spelling is respelt (00af3700)
+delete	?__unguarded_linear_insert@std@@YIXPAU?$pair@KUC3DDummyObject@std@@@1@U21@UCKeyPairCompareLess@1@@Z	00a31320	00a33800	respell_batch C_ONE_11: every binder of this spelling is respelt (00a31320,00a33800)
+rewitness	?clear@?$CRetailList@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@@QAEXXZ	00b836e0	00b83d20	respell_batch: 0x00B83D20 still references this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	?clear@CBlockList@@QAEXXZ	00adc250	00ada240	respell_batch C_ONE_11: every binder of this spelling is respelt (00ada240)
+delete	?clear@list_T_00a0a840@std@@QAEXXZ	00a0a720	00a0a840	respell_batch C_ONE_11: every binder of this spelling is respelt (00a0a840)
+delete	?clear@list_T_00a0a880@std@@QAEXXZ	00a0a720	00a0a880	respell_batch C_ONE_11: every binder of this spelling is respelt (00a0a880)
+delete	?clear@list_T_00a17510@std@@QAEXXZ	00a17390	00a17510	respell_batch C_ONE_11: every binder of this spelling is respelt (00a17510)
+delete	?clear@list_T_00adc830@std@@QAEXXZ	00adc250	00adc830	respell_batch C_ONE_11: every binder of this spelling is respelt (00adc830)
+delete	?clear@list_T_00adc950@std@@QAEXXZ	00adc250	00adc950	respell_batch C_ONE_11: every binder of this spelling is respelt (00adc950)
+delete	?clear@list_T_00b83820@std@@QAEXXZ	00b836e0	00b83820	respell_batch C_ONE_11: every binder of this spelling is respelt (00b83820)
+delete	?clear@list_T_00b83950@std@@QAEXXZ	00b836e0	00b83950	respell_batch C_ONE_11: every binder of this spelling is respelt (00b83950)
+delete	?dtor_00a61d20@@YIXPAUTreeList@@@Z	00a61d20	00a61d20	respell_batch C_ONE_11: every binder of this spelling is respelt (00a61d20)
+delete	?erase@?$list@VCNavQuadTreeMap@@@@QAE?AU?$_List_iterator@VCNavQuadTreeMap@@@@U2@@Z	00a17110	00a157c0	respell_batch C_ONE_11: every binder of this spelling is respelt (00a157c0)
+delete	?erase@CSoundList@@QAE?AUiterator@1@U21@@Z	00aacbb0	00aabca0	respell_batch C_ONE_11: every binder of this spelling is respelt (00aabca0)
+delete	?find@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@2@ABK@Z	00b83520	00b83750	respell_batch C_ONE_11: every binder of this spelling is respelt (00b83520,00b83750)
+delete	?g_pEngine@@3PAUCEngineGlobal@@A	01436ea8	00bf84c0	respell_batch C_ONE_11: every binder of this spelling is respelt (00be79d0,00bf84c0)
+delete	?g_vtbl_c25a20@@3HA	012b3fa0	00c25a20	respell_batch C_ONE_11: every binder of this spelling is respelt (00c25a20)
+delete	?insert@?$list@VCNavQuadTreeMap@@@@QAE?AU?$_List_iterator@VCNavQuadTreeMap@@@@U2@@Z	00a17480	00a156d0	respell_batch C_ONE_11: every binder of this spelling is respelt (00a156d0,00a157c0)
+delete	?insert@CEventMap@@QAE?AUiterator@1@ABU?$pair@VCCharString@@M@std@@@Z	00a54b50	00a4ebb0	respell_batch C_ONE_11: every binder of this spelling is respelt (00a4ebb0)
+delete	?reserve@CBlockArray@@QAEXK@Z	00adcb90	00ad9b20	respell_batch C_ONE_11: every binder of this spelling is respelt (00ad9b20)
+delete	?resize@?$CArray@PAVCEngineMap@@@@QAEXKABQAVCEngineMap@@@Z	00b44170	00b42ed0	respell_batch C_ONE_11: every binder of this spelling is respelt (00b42d10,00b42ed0)
+delete	_CODA_SetSourcePitch@8	00c35b10	00c271f0	respell_batch C_ONE_11: every binder of this spelling is respelt (00c271f0)
+delete	_CODA_SetSourcePropertyFCUnlessAccepted@8	00c35f20	00c271f0	respell_batch C_ONE_11: every binder of this spelling is respelt (00c271f0)
+delete	_CODA_SetSourceRangeCallback@12	00c33f20	00c271f0	respell_batch C_ONE_11: every binder of this spelling is respelt (00c271f0)
+delete	_CodaSource_SetPropertyFCUnlessAccepted@8	00c35f20	00c27670	respell_batch C_ONE_11: every binder of this spelling is respelt (00c27670)
+delete	_New_c35b10@8	00c35b10	00c275e0	respell_batch C_ONE_11: every binder of this spelling is respelt (00c275e0,00c35b10)
+add	?SetPhysicsMeshBankIndex@CTCPhysicsRigidBody@@MAEXJ@Z	0075a530	0075a530	respell_batch C_ONE_11: the PDB spelling, bound by 0075a530
+add	??1?$_List_base@VCMeshDataBankInfo@CMeshBankManager@@V?$allocator@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QAE@XZ	00a0a840	00a0a840	respell_batch C_ONE_11: the PDB spelling, bound by 00a0a840
+add	??1?$list@VCMeshDataBankInfo@CMeshBankManager@@V?$allocator@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QAE@XZ	00a0a880	00a0a880	respell_batch C_ONE_11: the PDB spelling, bound by 00a0a880
+add	?insert@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE?AU?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@2@U32@@Z	00a17480	00a156d0	respell_batch C_ONE_11: the PDB spelling, bound by 00a156d0
+add	?erase@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE?AU?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@2@U32@@Z	00a17110	00a157c0	respell_batch C_ONE_11: the PDB spelling, bound by 00a157c0
+add	??0CNavQuadTreeMap@@QAE@ABV0@@Z	00a16960	00a16960	respell_batch C_ONE_11: the PDB spelling, bound by 00a16960
+add	??1?$_List_base@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ	00a17510	00a17510	respell_batch C_ONE_11: the PDB spelling, bound by 00a17510
+add	??1?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ	00a17570	00a17570	respell_batch C_ONE_11: the PDB spelling, bound by 00a17570
+add	??$__unguarded_linear_insert@PAU?$pair@KVC3DDummyObject@@@std@@U12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@U10@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z	00a31320	00a31320	respell_batch C_ONE_11: the PDB spelling, bound by 00a31320
+add	??$__copy_backward@PAU?$pair@KVC3DDummyObject@@@std@@PAU12@H@std@@YIPAU?$pair@KVC3DDummyObject@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a314e0	00a314e0	respell_batch C_ONE_11: the PDB spelling, bound by 00a314e0
+add	??$__linear_insert@PAU?$pair@KVC3DDummyObject@@@std@@U12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@0U10@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z	00a33800	00a33800	respell_batch C_ONE_11: the PDB spelling, bound by 00a33800
+add	??_GCClassTypeInfo@@QAEPAXI@Z	00a37850	00a37850	respell_batch C_ONE_11: the PDB spelling, bound by 00a37850
+add	??4?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAEAAV01@ABV01@@Z	00a46790	00a454f0	respell_batch C_ONE_11: the PDB spelling, bound by 00a454f0
+add	?insert_equal@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@M@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@M@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@2@ABU?$pair@$$CBVCCharString@@M@2@@Z	00a54b50	00a4ebb0	respell_batch C_ONE_11: the PDB spelling, bound by 00a4ebb0
+add	??$for_each@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@std@@VCFillTimingEventNames@@@std@@YI?AVCFillTimingEventNames@@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@0@0V1@@Z	00a557e0	00a4ef90	respell_batch C_ONE_11: the PDB spelling, bound by 00a4ef90
+add	?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@M@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@M@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@M@2@0@Z	00a546d0	00a54b50	respell_batch C_ONE_11: the PDB spelling, bound by 00a54b50
+add	??4?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEAAV01@ABV01@@Z	00a5e2e0	00a5d8b0	respell_batch C_ONE_11: the PDB spelling, bound by 00a5d8b0
+add	??4?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAEAAV01@ABV01@@Z	00a5e9c0	00a5d8b0	respell_batch C_ONE_11: the PDB spelling, bound by 00a5d8b0
+add	??1?$_List_base@UCPendingQuery@CBusyResourceManager@@V?$allocator@UCPendingQuery@CBusyResourceManager@@@std@@@std@@QAE@XZ	00a61d20	00a61b10	respell_batch C_ONE_11: the PDB spelling, bound by 00a61b10
+add	?push_back@?$vector@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VC3DHelperPoint@@@2@@Z	00a72690	00a72690	respell_batch C_ONE_11: the PDB spelling, bound by 00a72690
+add	?push_back@?$vector@U?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VC3DDummyObject@@@2@@Z	00a72700	00a72700	respell_batch C_ONE_11: the PDB spelling, bound by 00a72700
+add	?Insert@?$CVectorMap@VCCharString@@VC3DHelperPoint@@V?$CCompareString@VC3DHelperPoint@@@@@@QAEXABVCCharString@@ABVC3DHelperPoint@@@Z	00a72b90	00a72b90	respell_batch C_ONE_11: the PDB spelling, bound by 00a72b90
+add	?DeallocateMemory@?$CArray@VC2DLineF@@@@QAEXXZ	00a74c60	00a74c60	respell_batch C_ONE_11: the PDB spelling, bound by 00a74c60
+add	?GetUsedBones@C3DPrimitive2@@QBEXAAV?$CArray@_N@@@Z	00a8fcf0	00a8b5f0	respell_batch C_ONE_11: the PDB spelling, bound by 00a8b5f0
+add	?LoadBinary@CBaseBlock@N3DPrimitive@@QAEXAAVCMemoryDataInputStream@@@Z	00a8e8a0	00a8e8a0	respell_batch C_ONE_11: the PDB spelling, bound by 00a8e8a0
+add	?GetUsedBones@CDeviceIndependent@N3DPrimitive@@ABEXAAV?$CArray@_N@@@Z	00a8ef50	00a8ef50	respell_batch C_ONE_11: the PDB spelling, bound by 00a8ef50
+add	??$DestructArray@VCAnimatedBlock@N3DPrimitive@@@@YIXPAVCAnimatedBlock@N3DPrimitive@@K@Z	00a96810	00a901e0	respell_batch C_ONE_11: the PDB spelling, bound by 00a901e0
+add	??1?$CCountedPointer@VC3DMeshPartitionElement@@@@QAE@XZ	00a94c70	00a94c70	respell_batch C_ONE_11: the PDB spelling, bound by 00a94c70
+add	??_GCDeviceIndependent@N3DPrimitive@@UAEPAXI@Z	00a98450	00a98450	respell_batch C_ONE_11: the PDB spelling, bound by 00a98450
+add	??1CDeviceIndependent@N3DPrimitive@@UAE@XZ	00a98470	00a98450	respell_batch C_ONE_11: the PDB spelling, bound by 00a98450
+add	??_GC3DMeshFileXUVTangentChunk@@UAEPAXI@Z	00aa7370	00aa7370	respell_batch C_ONE_11: the PDB spelling, bound by 00aa7370
+add	??_GC3DMeshFileXLoader@@UAEPAXI@Z	00aa7440	00aa7440	respell_batch C_ONE_11: the PDB spelling, bound by 00aa7440
+add	?erase@?$list@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@2@U32@@Z	00aacbb0	00aabca0	respell_batch C_ONE_11: the PDB spelling, bound by 00aabca0
+add	??_GC3DMeshFilePrimitiveChunk@@UAEPAXI@Z	00abeeb0	00abeeb0	respell_batch C_ONE_11: the PDB spelling, bound by 00abeeb0
+add	??1C3DMeshFilePrimitiveChunk@@UAE@XZ	00a9d3a0	00abeeb0	respell_batch C_ONE_11: the PDB spelling, bound by 00abeeb0
+add	??_GC3DMeshFilePartitionChunk@@UAEPAXI@Z	00ac3960	00ac3960	respell_batch C_ONE_11: the PDB spelling, bound by 00ac3960
+add	??_GC3DMeshFileClothChunk@@UAEPAXI@Z	00ac69d0	00ac69d0	respell_batch C_ONE_11: the PDB spelling, bound by 00ac69d0
+add	??1C3DMeshFileClothChunk@@UAE@XZ	00a9d3c0	00ac69d0	respell_batch C_ONE_11: the PDB spelling, bound by 00ac69d0
+add	?DetectFoldOver@COptimisedPrimitive@QuadricOptimiserInternals@@AAE_NABVCSubContraction@2@ABVC3DVector@@@Z	00acd0e0	00acd900	respell_batch C_ONE_11: the PDB spelling, bound by 00acd900
+add	?AddBlock@CVertexGroupBlockList@@QAEXABVCVertexGroupBlock@@@Z	00ad9720	00ad9720	respell_batch C_ONE_11: the PDB spelling, bound by 00ad9720
+add	??$__copy@PAVCVertexGroupBlock@@PAV1@H@std@@YIPAVCVertexGroupBlock@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00adc0d0	00ad9b20	respell_batch C_ONE_11: the PDB spelling, bound by 00ad9b20
+add	?reserve@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEXI@Z	00adcb90	00ad9b20	respell_batch C_ONE_11: the PDB spelling, bound by 00ad9b20
+add	?Process@CVertexGroupBlockOptimiser@@QAEXAAVCVertexGroupBlockList@@_N@Z	00ada240	00ada240	respell_batch C_ONE_11: the PDB spelling, bound by 00ada240
+add	??1?$_List_base@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAE@XZ	00adc830	00adc830	respell_batch C_ONE_11: the PDB spelling, bound by 00adc830
+add	??1?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAE@XZ	00adc950	00adc950	respell_batch C_ONE_11: the PDB spelling, bound by 00adc950
+add	?push_back@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEXABVCVertexGroupBlock@@@Z	00adcfd0	00adcfd0	respell_batch C_ONE_11: the PDB spelling, bound by 00adcfd0
+add	?SetParticles@CParticleProgram@@QAE_NABU?$CRetailVector@VC3DVector@@@@PAVCMovableResourceMemoryPool@@@Z	00ae1150	00ae1150	respell_batch C_ONE_11: the PDB spelling, bound by 00ae1150
+add	??$__final_insertion_sort@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z	00aea680	00aea680	respell_batch C_ONE_11: the PDB spelling, bound by 00aea680
+add	??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@00V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z	00ae9db0	00aea680	respell_batch C_ONE_11: the PDB spelling, bound by 00aea680
+add	??$__insertion_sort@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z	00aea530	00aea680	respell_batch C_ONE_11: the PDB spelling, bound by 00aea680
+add	?Insert@CParticleEmitterList@NParticleEngine@@AAE_NAAV?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@ABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@J@Z	00aeb190	00aeb2d0	respell_batch C_ONE_11: the PDB spelling, bound by 00aeb2d0
+add	?erase@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@U32@@Z	00aec7c0	00aeb2d0	respell_batch C_ONE_11: the PDB spelling, bound by 00aeb2d0
+add	?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@@Z	00aed2f0	00aeb2d0	respell_batch C_ONE_11: the PDB spelling, bound by 00aeb2d0
+add	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@IV1@@std@@YIPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@IABV1@ABU__false_type@0@@Z	00af0aa0	00af0aa0	respell_batch C_ONE_11: the PDB spelling, bound by 00af0aa0
+add	??$sort@PAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@0V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@Z	00af3b70	00af2970	respell_batch C_ONE_11: the PDB spelling, bound by 00af2970
+add	??$__insertion_sort@PAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@0V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@Z	00af3700	00af3700	respell_batch C_ONE_11: the PDB spelling, bound by 00af3700
+add	??$__linear_insert@PAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@0U10@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@Z	00af35a0	00af3700	respell_batch C_ONE_11: the PDB spelling, bound by 00af3700
+add	??$__unguarded_insertion_sort_aux@PAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@00V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@Z	00af3240	00af3b70	respell_batch C_ONE_11: the PDB spelling, bound by 00af3b70
+add	?Sort@?$CVectorMap@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@@QAEXXZ	00af3bf0	00af3bf0	respell_batch C_ONE_11: the PDB spelling, bound by 00af3bf0
+add	?Update@?$CVectorMap@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@@QAEXXZ	00af3c10	00af3c10	respell_batch C_ONE_11: the PDB spelling, bound by 00af3c10
+add	?GetUpdateParamDesc@?$CParticleUpdateParameters@KK@NParticleEngine@@QBE_NAAV?$CParticleUpdateParamDesc@KK@2@ABK@Z	00b15b50	00b15b50	respell_batch C_ONE_11: the PDB spelling, bound by 00b15b50
+add	?Update@CPSCAttractor@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z	00b179a0	00b179a0	respell_batch C_ONE_11: the PDB spelling, bound by 00b179a0
+add	??_GCPSCDecalRenderer@NParticleEngine@@UAEPAXI@Z	00b1ffa0	00b1ffa0	respell_batch C_ONE_11: the PDB spelling, bound by 00b1ffa0
+add	?GetClosestParameterisedControlPoints@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@AAE_NABV?$CParticleUpdateParameters@KK@3@JJAAVC3DVector@@111@Z	00b20d30	00b21450	respell_batch C_ONE_11: the PDB spelling, bound by 00b21450
+add	?_M_insert_overflow@?$vector@UCDebugScriptElement@CEngineCamera@@V?$allocator@UCDebugScriptElement@CEngineCamera@@@std@@@std@@IAEXPAUCDebugScriptElement@CEngineCamera@@ABU34@ABU__false_type@2@I_N@Z	00b31b10	00b31b10	respell_batch C_ONE_11: the PDB spelling, bound by 00b31b10
+add	?ResetWorldTransform@CEnginePrimitiveRenderer@@AAEXXZ	00b32100	00b32100	respell_batch C_ONE_11: the PDB spelling, bound by 00b32100
+add	??0CEngineScenePrimitiveStatsEnumerator@@QAE@AAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@ABVC2DBoxF@@W4EEnginePrimitiveStatIndex@@K@Z	00baca20	00b321b0	respell_batch C_ONE_11: the PDB spelling, bound by 00b321b0
+add	?ResetStats@CEngineScene@@QAEXXZ	00b93df0	00b32820	respell_batch C_ONE_11: the PDB spelling, bound by 00b32820
+add	?FrameEnd@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentParams@@@Z	00b32820	00b32820	respell_batch C_ONE_11: the PDB spelling, bound by 00b32820
+add	??_GCEnginePrimitiveRendererSharedData@@UAEPAXI@Z	00b37410	00b37410	respell_batch C_ONE_11: the PDB spelling, bound by 00b37410
+add	?_M_fill_insert@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAEXPAPAVCEngineMap@@IABQAV3@@Z	00b43f80	00b42b10	respell_batch C_ONE_11: the PDB spelling, bound by 00b42b10
+add	?resize@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAEXIABQAVCEngineMap@@@Z	00b44170	00b42d10	respell_batch C_ONE_11: the PDB spelling, bound by 00b42d10
+add	?clear@?$_List_base@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAEXXZ	00b836e0	00b81cf0	respell_batch C_ONE_11: the PDB spelling, bound by 00b81cf0
+add	??$find@K@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@1@ABK@Z	00b83520	00b83520	respell_batch C_ONE_11: the PDB spelling, bound by 00b83520
+add	??1?$_List_base@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE@XZ	00b83820	00b83820	respell_batch C_ONE_11: the PDB spelling, bound by 00b83820
+add	??1?$list@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE@XZ	00b83950	00b83950	respell_batch C_ONE_11: the PDB spelling, bound by 00b83950
+add	?CheckVisibility@CEngineScene@@QAEXW4EEngineOcclusionLayer@@_N@Z	00b93cc0	00b93cc0	respell_batch C_ONE_11: the PDB spelling, bound by 00b93cc0
+add	??1?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAE@XZ	00b97d90	00b97d90	respell_batch C_ONE_11: the PDB spelling, bound by 00b97d90
+add	??1?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@QAE@XZ	00b98040	00b98040	respell_batch C_ONE_11: the PDB spelling, bound by 00b98040
+add	??_G?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@QAEPAXI@Z	00b98230	00b98230	respell_batch C_ONE_11: the PDB spelling, bound by 00b98230
+add	?CObjectCacheGroupCollection_ClearLoadRequest@@YIXPAUCObjectCacheGroupCollection@@HPAVCEngineStaticMapFileBlockManager@@@Z	00bdd980	00bdd980	respell_batch C_ONE_11: the PDB spelling, bound by 00bdd980
+add	?CObjectCacheGroupCollection_ClearLoadRequest@@YIXPAUCObjectCacheGroupCollection@@PAXPAVCEngineStaticMapFileBlockManager@@@Z	00bdda30	00bdda30	respell_batch C_ONE_11: the PDB spelling, bound by 00bdda30
+add	?CreatePrimitiveOfType@CObjectTypeCollection@CLocalDetailCacheMap@@QAEPAVCLocalDetailPrimitiveBase@@W4LOCAL_DETAIL_PRIMITIVE_TYPE@@@Z	00bde600	00bde680	respell_batch C_ONE_11: the PDB spelling, bound by 00bde680
+add	??0?$CEngineDynamic3DResource@VCIndexBuffer@@$02@@QAE@XZ	00bf3290	00bf3290	respell_batch C_ONE_11: the PDB spelling, bound by 00bf3290
+add	??_7?$CEngineDynamic3DResource@VCIndexBuffer@@$02@@6B@	012a81b8	00bf3290	respell_batch C_ONE_11: the PDB spelling, bound by 00bf3290
+add	??_G?$CEngineDynamic3DResource@VCIndexBuffer@@$02@@UAEPAXI@Z	00bf34b0	00bf34b0	respell_batch C_ONE_11: the PDB spelling, bound by 00bf34b0
+add	??1CLandscapeBackgroundLoadTask@@QAE@XZ	00bf63e0	00bf63e0	respell_batch C_ONE_11: the PDB spelling, bound by 00bf63e0
+add	?FreeableResourceFreeBlock@CLandscapeBackgroundTreeNode@@EAE_NXZ	00bf7f70	00bf7f70	respell_batch C_ONE_11: the PDB spelling, bound by 00bf7f70
+add	?GetTexturePaletteIndex@CEngineTexturePalette@@QAEJK@Z	00bf9150	00bf9150	respell_batch C_ONE_11: the PDB spelling, bound by 00bf9150
+add	?AddObjectsToPrimitiveRenderer@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXXZ	00bfacc0	00bfacc0	respell_batch C_ONE_11: the PDB spelling, bound by 00bfacc0
+add	?SetCaptureOutputCallback@CAudioResources@@QAEHPAVCCaptureOutput@LHA@@@Z	00c1bec0	00c10c10	respell_batch C_ONE_11: the PDB spelling, bound by 00c10c10
+add	?SetCaptureOutputCallback@CSoundEventManager@@UAEHPAVCCaptureOutput@LHA@@@Z	00c10c10	00c10c10	respell_batch C_ONE_11: the PDB spelling, bound by 00c10c10
+add	?SetListenerSpatialData@CSoundEventManager@@QAEXABVC3DVector@@00@Z	00c10e50	00c10e50	respell_batch C_ONE_11: the PDB spelling, bound by 00c10e50
+add	?SetListenerPosition@CAudioResources@@QAEXABVC3DVector@@00@Z	00c1c280	00c10e50	respell_batch C_ONE_11: the PDB spelling, bound by 00c10e50
+add	??8C3DVector@@QBI_NABV0@@Z	00c256f0	00c10e50	respell_batch C_ONE_11: the PDB spelling, bound by 00c10e50
+add	?SetListenerPos@CSoundEventManager@@QAEXABVC3DVector@@@Z	00c10f40	00c10f40	respell_batch C_ONE_11: the PDB spelling, bound by 00c10f40
+add	?SetListenerSpatialData@CSoundEventManager@@UAEXABVCVector@LHA@@00@Z	00c10fe0	00c10fe0	respell_batch C_ONE_11: the PDB spelling, bound by 00c10fe0
+add	?SetListenerPos@CSoundEventManager@@UAEXABVCVector@LHA@@@Z	00c110a0	00c110a0	respell_batch C_ONE_11: the PDB spelling, bound by 00c110a0
+add	?_Xlen@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@IBEXXZ	00c138f0	00c138f0	respell_batch C_ONE_11: the PDB spelling, bound by 00c138f0
+add	?Pop@?$PKCStaticQueue@USFileRequest@@@@UAE?AUSFileRequest@@XZ	00c1b370	00c1b370	respell_batch C_ONE_11: the PDB spelling, bound by 00c1b370
+add	?OldestIndex@?$PKCStaticQueue@USFileRequest@@@@QAEHXZ	00c1b460	00c1b370	respell_batch C_ONE_11: the PDB spelling, bound by 00c1b370
+add	_CODA_ListenerSetPosition@8	00c338c0	00c1c280	respell_batch C_ONE_11: the PDB spelling, bound by 00c1c280
+add	_CODA_ListenerSetOrientation@12	00c33920	00c1c280	respell_batch C_ONE_11: the PDB spelling, bound by 00c1c280
+add	?Add@?$CPtrArray@PAUCSample@@@@QAEXPAUCSample@@@Z	00c1ebc0	00c1ebc0	respell_batch C_ONE_11: the PDB spelling, bound by 00c1ebc0
+add	?SetTypeBits@CEventTriggerRef@@QAEXK@Z	00c1f320	00c1f320	respell_batch C_ONE_11: the PDB spelling, bound by 00c1f320
+add	?SetVariant1@CEventTriggerRef@@QAEXXZ	00c1f400	00c1f400	respell_batch C_ONE_11: the PDB spelling, bound by 00c1f400
+add	?SetFamily1@CEventTriggerRef@@QAEXXZ	00c1f440	00c1f440	respell_batch C_ONE_11: the PDB spelling, bound by 00c1f440
+add	?AddPlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z	00c21e90	00c21e90	respell_batch C_ONE_11: the PDB spelling, bound by 00c21e90
+add	??_7PKCTimerManager@@6B@	012b3fa0	00c25a20	respell_batch C_ONE_11: the PDB spelling, bound by 00c25a20
+add	_CODA_3DSourceSetDistanceCallback@12	00c33f20	00c271f0	respell_batch C_ONE_11: the PDB spelling, bound by 00c271f0
+add	_CODA_SourceSetPitch@8	00c35b10	00c271f0	respell_batch C_ONE_11: the PDB spelling, bound by 00c271f0
+add	_CODA_2DSourceSetPan@8	00c35f20	00c271f0	respell_batch C_ONE_11: the PDB spelling, bound by 00c271f0
+add	?SetSourceProperty20@CCodaPlayback@@UAEXM@Z	00c275e0	00c275e0	respell_batch C_ONE_11: the PDB spelling, bound by 00c275e0
+add	?SetSourcePropertyFC@CCodaPlayback@@UAEXM@Z	00c27670	00c27670	respell_batch C_ONE_11: the PDB spelling, bound by 00c27670
+add	?Visit@CSoundResourceUpdateVisitor@@UAEXPAUCSoundResource@@@Z	00c2a460	00c2a460	respell_batch C_ONE_11: the PDB spelling, bound by 00c2a460
+add	??0CEventRecord@@QAE@ABVCString@@@Z	00c3b670	00c31710	respell_batch C_ONE_11: the PDB spelling, bound by 00c31710
+add	?SetOrientation@CCodaListener@@QAEXABVCCodaVector@@0@Z	00c404f0	00c33920	respell_batch C_ONE_11: the PDB spelling, bound by 00c33920
+add	?SetPitch@CCodaSource@@QAEXM@Z	00c42fe0	00c35b10	respell_batch C_ONE_11: the PDB spelling, bound by 00c35b10
+add	?SetPan@CCoda2DSource@@QAEXM@Z	00c445c0	00c35f20	respell_batch C_ONE_11: the PDB spelling, bound by 00c35f20
+add	?SetTransform@CTrackedTransform_00c40450@@QAEXABUSTrackedTransform_00c40650@@@Z	00c40650	00c40650	respell_batch C_ONE_11: the PDB spelling, bound by 00c40650

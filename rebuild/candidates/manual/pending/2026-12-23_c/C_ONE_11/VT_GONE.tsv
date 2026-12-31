@@ -1,0 +1,4 @@
+address	head_table	emitter	emitter_table
+00bf3290	??_7CEngineDynamic3DResource@@6B@	00bf3290	??_7?$CEngineDynamic3DResource@VCIndexBuffer@@$02@@6B@
+00c1df70	??_7CDispatch_00c1df70@@6B@	00c1df70	??_7CUserMailboxCallback@@6B@
+012125b0	??_7CDispatch_00c1df70@@6B@	012125b0	??_7CUserMailboxCallback@@6B@
