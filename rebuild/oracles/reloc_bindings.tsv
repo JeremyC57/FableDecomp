@@ -7705,7 +7705,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?IsCreatureMoreAppropriateForTask@CVillageTaskCarryCrate@@QBE_NABVCThing@@@Z	00861530	00861670
 ?AppliesToWitness@CTCOpinionSource@@ABE_NPBVCThingAICreature@@@Z	00771540	008640c0
 ??0CCombatAction_GenericStrikeResponseKnockdown@@QAE@ABV0@@Z	00868430	00868400
-??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ	006755a0	00675770
 ?Construct@CTCDInternalMarker@@AAEXABVC3DVector@@@Z	00870b30	00870bb0
 ??0CStringAndCage@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM_NMM@Z	0069de30	00873160
 ??0CSACCombat@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM_NMM@Z	008733d0	008731b0
