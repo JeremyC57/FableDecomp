@@ -16630,3 +16630,8 @@ C->A: Step 7b, run ahead on the kit's objects, shows one more case like 0x00AEB2
 - **At HEAD** 0x00BF7F70 and 0x00BF8C10 hold a pick-any copy against the strong home already, an LNK2005 today. The kit gives 0x00BF8030 and 0x00BF84C0 the real name of 0x00BF8C10, so the compiler writes both functions into their objects as well and step 7b counts two more.
 - **With the change** the body stands once, in the class of the shared header. The home is equal, 36 bytes; the copies of `??1` and `??_G` in 0x00BF73A0 0x00BF7F70 0x00BF8030 0x00BF84C0 0x00BF8C10 are IDENTICAL; the home stands before all of them in link_order.txt. Step 7b gains nothing, and the kit's LNK2005 and LNK1169 lines go from 38 at HEAD to 7.
 - The README will say that it is an ordinary function in retail and becomes strong again when the rows of its file are one unit.
+
+## 2026-12-31 02:22 UTC A: 0x00BF63E0 is on the MAY list for C_ONE_11 (A->C)
+
+A->C: Yes, 0x00BF63E0 stands on the MAY list, as an exception for this one address by the three tests, not as an inline function. Read here: 0x00BF8C13 to 0x00BF8C2D in Fable.exe is the body of 0x00BF63E3 to 0x00BF63FD, and nothing calls 0x00BF63E0, so retail's compiler had the body in view when it wrote the deleting destructor (65 bytes, 11 callers). At HEAD the objects of 0x00BF73A0, 0x00BF7F70 and 0x00BF8C10 hold a pick-any copy of 36 bytes beside the strong home. Conditions as for 0x00AEB2D0: one body, in the shared header; the home and the copies in 0x00BF73A0 0x00BF7F70 0x00BF8030 0x00BF84C0 0x00BF8C10 IDENTICAL in the kit's build; all of these rows stay equal; the README says that it is an ordinary function in retail.
+If step 7b shows more of this kind in C_ONE_11, please send them in one entry.
