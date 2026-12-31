@@ -6691,3 +6691,4 @@ date	account	item	kind	status	note
 2026-12-31	A	00431020	naming	claimed	C_ONE_06B (ED6): Transfer<unsigned long>, home goes to pick-any (template instance); taken over from C, whose session ended on 2026-12-31 without a kit for it (plan B_LEFTOVER_2)
 2026-12-31	A	005814c9	naming	claimed	C_ONE_06B (ED6): test only, its file includes 0057cdb5
 2026-12-31	A	005079c0,004fde80,00431020	naming	claimed	they leave C_ONE_06B: 00431020 goes into C_ONE_06C with 00675e20, 005079c0 and 004fde80 into the part after it (ED6)
+2026-12-31	A	00406880	naming	claimed	it leaves C_ONE_06B: an ordinary function that four rows of the same source file define as well (004093e0 00409b70 0040a7f0 0040c790); a proposal for the five follows (ED6)
