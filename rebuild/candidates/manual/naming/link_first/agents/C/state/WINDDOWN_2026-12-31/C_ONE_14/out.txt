@@ -1,0 +1,68 @@
+# rows that are NOT in C_ONE_14, with the reason
+0072da40	already right at the head: all binders of its address have the one name
+0072dd30	already right at the head: all binders of its address have the one name
+00739d20	already right at the head: all binders of its address have the one name
+00743880	already right at the head: all binders of its address have the one name
+007b00c0	already right at the head: all binders of its address have the one name
+007b9ec0	already right at the head: all binders of its address have the one name
+007d2200	already right at the head: all binders of its address have the one name
+007d2240	already right at the head: all binders of its address have the one name
+007d4d90	already right at the head: all binders of its address have the one name
+00816410	its text is already right at the head; its address 0124f2b8 is still split through 005e1420 (NOTES.md, open point 5)
+0094c900	already right at the head: all binders of its address have the one name
+0121a7ca	coordinator: address 013b8b10 comes with C_NCURE_14
+01228ed8	coordinator: address 013b8b10 comes with C_NCURE_14
+00749a50	coordinator: address 00749a70 comes with C_ONE_16
+006fb9c0	landed with C_ONE_09 (12a66c59a9), has one name now
+006fbd60	landed with C_ONE_09 (12a66c59a9), has one name now
+006fbfd0	landed with C_ONE_09 (12a66c59a9), has one name now
+006fc070	landed with C_ONE_09 (12a66c59a9), has one name now
+006fcb90	landed with C_ONE_09 (12a66c59a9), has one name now
+# landed with other kits before C_ONE_14 was begun:
+# 006eba60
+# 006ed510
+# 006f1410
+# 00706d10
+# 00706e00
+# 00706ec0
+# 00709030
+# 00709090
+# 007092b0
+# 007093c0
+# 007094d0
+# 00709510
+# 00709580
+# 00709660
+# 0070d390
+# 0071fac0
+# 007203a0
+# 007204b0
+# 00720960
+# 00733910
+# 00733950
+# 00734570
+# 00738d10
+# 00805fe0
+# 00806910
+# 00807320
+# 00809650
+# 00809f30
+# 0080af70
+# 0080b4f0
+# 00857520
+# 0098e7d0
+# 0098eb20
+# 0098eff0
+# 0098f0e0
+# 0098f1e0
+# 0098f370
+# 009902d0
+# 009d5630
+# 009d5b60
+# 00ab78d0
+# 00bd8b30
+# 00c11330
+# 00c259c0
+# 00c25c20
+# 00c354a0
+# 00c48290

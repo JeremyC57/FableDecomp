@@ -1,0 +1,43 @@
+# Scripts of lane 2 changed since 30 December 2026 (text files, copies as they stand)
+
+They come from lanes/CB2/tools of the scratch folder and still hold its path (S=..., L=$S/lanes/CB2): set it anew before use. SWARM_HOWTO.md tells the order of the steps.
+
+- `aheadto.sh`: aheadto.sh FULLSHA : moves the ahead tree to a head and measures it anew (lanes/ahead/README.md "Once for each head"); the caller holds two.lock
+- `bk.sh`: bk.sh KIT ROWS REN PAIRS PATCH [PKDEBT] : whole kit in the tree of CB2_ENV on the newest origin/FullDecomp: mktab build, install in KITS/KIT (extras from $L/extra/KIT: README.md, VT_ACCEPT.tsv,
+- `build6.sh`: build6.sh KIT WORKDIR : the one build of a kit (owner and main, 2026-12-30), in place of pre6.sh: the kit's own land_check.sh first with LAND_PRE=1 (logs/precheck.log, ends PRECHECK_PASS), then,
+- `cenfull.sh`: cenfull.sh TREE : CB1's t/censusfull.py on TREE's HEAD: exit 1 when a row's present text has no entry in census/cache (main, 2026-12-27)
+- `dryin.py`: dryin.py KIT : the input of swarm/names1/dry.sh out of a lane 2 folder: dry/KIT/in (src tests hdr rows.txt HAND.tsv KIT.tsv HDRPATH.tsv NEW BASE.tsv and the tables of extra/KIT) and dry/KIT/obj/obj (trial objects of copychk.sh).
+- `drypass.sh`: drypass.sh KIT : every list check of a lane 2 kit before its GO, in one run that never stops at a finding (main, 2026-12-30). No build. Result dry/KIT.txt; its end lists all questions and faults together (dryq.py).
+- `dryq.py`: dryq.py KIT : the findings of drypass.sh KIT in one list. LINE = an exact line for a list that needs a yes of the coordinator; FAULT = to cure in the kit; NOT RUN = a check without a result (counts as open). Last line DRYQ KIT ope
+- `expdesc.py`: expdesc.py KITDIR : EXPECTED_MOVES.tsv: an address whose final name stands on a descriptive_names line ends as agree_descriptive. respell_batch.py does not read DESCRIPTIVE.tsv and predicts agree_std. A predicted agree_pdb is neve
+- `fin.sh`: fin.sh KIT : everything between PRE6 OK and the sha to main (after.sh, lcl, mkchecks, mktabs, mkreadme, rkreadme, fillchk, edits.patch out, hashes) -> r/KIT/fin.out
+- `finu_ok.py`: finu_ok.py KIT [line] : yes (rc 0) only if the pre-check of KIT ends with PRE6 STOP, its one stop is "6b: outside copies that differ are listed", and the listed pairs are exactly those of DIFFCOPY_OK.txt. With `line` it puts the t
+- `finx_ok.py`: finx_ok.py KIT : may fin.sh go on although build6.sh ended with PRE6 STOP? Only when exekit was its one stop and exekit has been repeated without a stop on the SAME objects and the SAME stage
+- `gate6.sh`: gate6.sh KIT [KITFOLDER] : gate step 6 (class tables) before a build, for every row whose object holds a ??_7 (thin and unwind rows too), on the packed kit (main, 2026-12-31, after C_ONE_11 stopped there in its build).
+- `gated.sh`: gated.sh KIT : after GATES_PASS: the gate's line into the README (stage unchanged), selreadme.py, sha
+- `go.sh`: go.sh KIT RDIR [build] : rk1 (compile, names, pairs), rk2 (name agreement), hp (header policy), rkfix (comments), lmod (local models), outclash (6b ahead), rk3 (class tables, used copies); with 'build' the kit build follows (bk.sh
+- `lay.py`: lay.py KIT SRC : lays the input SRC/{e,et,inc} into r/KIT. A file whose text is the same keeps its time stamp, so the trial objects stay fresh; a new or changed text is written (new time) and its objects are stale for copychk.sh.
+- `linepin.py`: linepin.py KIT (cwd-free): names1/linenum.py's rule on r/KIT/inc against HEAD: a line with FABLE_STATIC_ASSERT( or __LINE__ keeps its number and text; FABLE_STATIC_ASSERT_AT(N, ..) counts as line N.
+- `mkchecks.py`: mkchecks.py KIT : the [checks] lines of a README from the logs of the last build (kit tests, step 6, pre6, after.sh). Every number is read from a log; what a log does not say is printed as MISSING and stops.
+- `mktab.sh`: mktab.sh KIT WORKDIR ROWFILE RENAMES(addr=new) PAIRS PATCH [PKDEBT] : class table kit (renames, callee pairs, shared headers)
+- `nameshere6.py`: nameshere6.py KIT OUT : r/KIT/NAMES_HERE.want (row TAB name with ?A0x* in place of the number TAB address; only lines main has approved) -> the number read from the new object of the row, then
+- `outclash.py`: outclash.py KIT [MAXOBJ] : gate step 6b ahead of the build, on rk1's objects (r/KIT/cmp/ROW.new.obj, ren.txt): landed objects outside the kit that define a new own name -> compiled into sdcache/KIT_<base> (pre6 takes them),
+- `outok6.py`: outok6.py KIT RUNDIR : the outside copies that step 6b of the builder's run lists (RUNDIR/OUTSIDE_COPIES.txt) against the lines main has read (extra/KIT/DIFFCOPY_OK.txt, `- home 0xHOME SYMBOL: 0xCOPY, ..`).
+- `own7b.sh`: own7b.sh KITDIR OUT : gate step 7b (owner ports) ahead of the full gate, with the text of land_check.sh itself (functions and the block are cut out of it at run time).
+- `ownread.sh`: ownread.sh KIT : the two reads of the BUILT objects that the dry pass did not do (C_ONE_15 stopped on both after its build, 2026-12-30), on the trial objects r/KIT/e/ROW.obj (thin rows through copychk's cc/new):
+- `patchtext.py`: patchtext.py KIT rows|packed : is what the build packs the text that lies in the kit's folder? (main, 29 Dec 2026; C_NCURE_18: two tests changed after rehd.sh, two new tests had no patch)
+- `pinassert.py`: pinassert.py KIT (cwd: the tree at HEAD) : FABLE_STATIC_ASSERT lines of r/KIT/inc that stand on another line than at HEAD keep HEAD's number (FABLE_STATIC_ASSERT_AT). The work is done by the
+- `prekitok.sh`: prekitok.sh DIR : the "<-" lines of DIR/prekit.txt against DIR/prekit.ok (line 1: their number; then one line each, "HOME text"): same number and same lines, or exit 1. (main, 2026-12-27: a number alone would let another line pass
+- `rdme.sh`: rdme.sh KIT : README again after a change of rd.py, then the hash list
+- `rkfix.py`: rkfix.py KIT [BASEREF] : comments of the renamed rows. Base texts into r/KIT/txt/a, patched into txt/b; Leaf line = new name, the 'generated link-only stand-in' comment block goes;
+- `rkreadme.py`: rkreadme.py KIT : README of a plain renaming kit from r/KIT (ren, pairs, rk2, rk3, used_*), extra/KIT (DESCRIPTIVE, CATALOG_EDITS), r/KIT/readme.txt (hand text: sections '[title]', '[subject]', '[body]', '[intro]', '[more]', '[ope
+- `selins.py`: selins.py KIT : r/KIT/selchange.txt into the Checks of the README (stage and extra), once
+- `strongnew.py`: strongnew.py KIT [ROW..] : NEW strong copies (no pick-any COMDAT) of names that have a home elsewhere, in the kit's trial objects against HEAD's objects of the same rows (main, 2026-12-30).
+- `testsall.py`: testsall.py KIT : main, 2026-12-31 (C_ONE_11: an unwind row's own copy of its parent's test was not respelled, LINK_FAIL in the build). Every row of r/KIT/in.txt that has a test (r/KIT/et/ROW.cpp or a test file at the head,
+- `trialok.py`: trialok.py KIT ROW.. : main, 2026-12-28 22:20 (C_NR3P3_2). try1.py compares a row with HEAD's raw object; two rows name a table where HEAD's text names a cursor 8 bytes into it, and only the addend inside
+- `try1.py`: try1.py KIT ROW... : r/KIT/e/ROW.cpp compiled in the HEAD tree wt_cb2_g; own function against r/KIT/cmp/ROW.head.obj; symbols new/gone/changed; header policy
+- `unw.py`: unw.py KIT ROW.. : unwind rows (cleanup code of a function; the row's text only includes the parent's source, "funclet @ 0xROW of .. parent @ 0xPARENT"). main, 2026-12-29 (C_NTEXT_10).
+- `usedok.py`: usedok.py KIT USEDCOPIES.txt OUT : the used copies that differ (usedcopies.py on the built objects), against r/KIT/USED_OK.txt (row TAB home TAB byte count; only lines main has approved for this kit; '#' = comment).
+- `wgate_g.sh`: wgate.sh KIT : full gate in the build gate worktree wt_cb2_g; run THROUGH gate_slot.sh, so the kit is installed on the newest origin/FullDecomp only when the slot is held
+- `names1/recheck.py`: ADDR.tsv of the naming plan against the head, run by setup.py. 31 Dec: an address is done only when all its binders have the one name (tracker status not split_*); an address without a line in names0.tsv is done when no row binds or defines another name for it (control: 140 such addresses, none split in NAMES.tsv).
+- `SWARM_HOWTO.md`: how a kit of lane 2 is made, step by step.

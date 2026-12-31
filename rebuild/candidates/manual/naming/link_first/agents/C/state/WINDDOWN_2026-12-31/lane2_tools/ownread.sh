@@ -1,0 +1,10 @@
+# ownread.sh KIT : the two reads of the BUILT objects that the dry pass did not do (C_ONE_15 stopped on both after its build, 2026-12-30), on the trial objects r/KIT/e/ROW.obj (thin rows through copychk's cc/new):
+# retail.sh = every row against Fable.exe alone, strings included; usedcopies.py = used copies that differ, each needs a line in r/KIT/USED_OK.txt and must be HEAD's copy (usedok.py reads that on the built objects). Prints FAULT lines only, plus one end line.
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; K=$1; R=$L/r/$K; D=$L/dry/$K.own; rm -rf "${D:?}"; mkdir -p $D
+[ -d $R/cc/new ] || { echo "FAULT ownread: no cc/new (copychk.sh first)"; exit 1; }; cp $R/in.txt $D/rows.txt; mkdir $D/src
+for a in $(cat $R/in.txt); do cp $R/e/$a.cpp $D/src/ || echo "FAULT ownread: no text $a"; [ -f $R/cc/new/$a.obj ] || echo "FAULT ownread: no object $a"; done
+printf '' > $D/NAMES.tsv; for a in $(cat $R/in.txt); do n=$(sed -n "s/^$a=//p" $R/ren.txt | head -1); [ -z "$n" ] || printf '%s\t%s\n' "$a" "$n"; done > $D/NAMES.tsv; T=$S/codex_review/kits/$K/TABLE_CHANGES.tsv; [ -f $T ] || T=$R/TABLE_CHANGES.tsv; [ -f $T ] || T=
+bash $S/swarm/tool/retail.sh $K $D/src $R/cc/new $D/rows.txt $D/NAMES.tsv $T > $D/retail.txt 2>&1; grep -vP "\tEQUAL\t|^RETAIL rows|^\s*$" $D/retail.txt | sed 's/^/FAULT retail /' | cut -c1-300; grep "^RETAIL rows" $D/retail.txt || echo "FAULT retail: no end line"
+(. $L/e_g.sh; cd $S/wt_cb2_g; PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$S/lanes/CB1/t W=$S/wt_cb2_g FABLE_EXE="$S/dl/game/Fable The Lost Chapters/Fable.exe" python3 $S/lanes/CB1/t/usedcopies.py --all $R/cc/new $D/rows.txt) > $D/used.txt 2>&1; grep -q "^Traceback" $D/used.txt && echo "FAULT usedcopies stopped"
+awk -F'\t' '$5 ~ /^USED/ {print $1"\t"$2"\t"$3"\t"$7}' $D/used.txt | while IFS=$'\t' read -r a h n s; do grep -qxF "$a"$'\t'"$h"$'\t'"$n" $R/USED_OK.txt 2>/dev/null || echo "FAULT USED_OK.txt has no line: $a $h $n $s"; done | cut -c1-260
+echo "OWNREAD $K rows $(grep -c . $D/rows.txt) used differing $(awk -F'\t' '$5 ~ /^USED/' $D/used.txt | wc -l)"

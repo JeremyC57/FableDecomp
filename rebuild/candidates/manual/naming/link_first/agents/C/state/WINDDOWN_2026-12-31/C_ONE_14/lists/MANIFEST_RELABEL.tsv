@@ -1,0 +1,21 @@
+address	module	name	manifest_name_now	manifest_module_now
+00680460	std	__push_heap	_Push_heap	_global
+006dba50	_global	GFSerialiseMapBinaryIn	GFSerialiseMapBinaryIn<CDefString,long,std::less<long>>	_global
+006f25a0	std::vector<CDefendingCombatantInfo::CProng *, std::allocator<CDefendingCombatantInfo::CProng *>>	_M_insert_overflow	_M_insert_overflow	std::vector
+00726610	std	for_each	for_each	_global
+00748af0	std	__copy	Copy_SThingPointerRecord10_00748af0	_global
+008077b0	CThingFilter_ViableProjectileAimingTarget	operator()	operator	CThingFilter_ViableProjectileAimingTarget
+00828cd0	std	__copy	Copy_PairLongCountedPointer_00828cd0	_global
+009c7150	std::vector<CFileInstaller::CBufferChunk, std::allocator<CFileInstaller::CBufferChunk>>	erase	erase	std::vector<CFileInstaller::CBufferChunk>
+009c76d0	CArray<CFileInstaller::CBufferChunk>	DeallocateMemory	DeallocateMemory	CArray<SStringPair8>
+009c7850	std::vector<CFileInstaller::CBufferChunk, std::allocator<CFileInstaller::CBufferChunk>>	resize	resize	std::vector<CFileInstaller::CBufferChunk>
+00a46460	std	__copy	Move_CountedPointer_00a46460	_global
+00aa8f40	std	__copy	Move_CountedPointer_00aa8f40	_global
+00af6ed0	std	__copy	Copy_PairPSCTypeComponentInstance_00af6ed0	_global
+00b20b10	NParticleEngine::CPSCSplineBase::CSplinePosParamData	WriteBinary	WriteToFile	CSplinePosParamData
+00bd8a10	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>	_M_erase	Erase	CRetailTree_erase00bd8a10
+00bd8d00	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>	operator=	operator=	CRetailTree_00bd8b30
+00c1c030	CAudioResources	GetSampleRate	GetDefaultRate	CAudioDevice
+00c21e20	CSoundEventSet	FindInChildThenSelf	FindInChildThenSelf	CLookupOwner_00c21e20
+00c35ca0	_global	CODA_SourceIsPlaying	CODA_IsSourcePlaying	_global
+00c35d50	_global	CODA_SourceReleaseQueue	Uninitialise	_global

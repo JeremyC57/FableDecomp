@@ -1,0 +1,3 @@
+owner	old	new	target
+00c1c030	?GetDefaultSettings@@YGXPAUCDefaultSettings@@@Z	_CODA_GetCaps@4	00c33400
+00c35d50	?SetTarget@CMarkedBufferOwner_00c43810@@QAE_NPAUCTarget_00c43e20@@@Z	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	00c43e20
