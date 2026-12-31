@@ -1,4 +1,12 @@
-extern int g_vtbl_c25a20;
-// Leaf: ?OnPost@C@@QAEPAU1@HHH@Z
-struct C { void* vptr; unsigned char f4; char pad[3]; int f8,fc,f10; C* OnPost(int a, int b, int c); };
-C* C::OnPost(int a, int b, int c){ this->f8=c; this->vptr=&g_vtbl_c25a20; this->f4=0; this->fc=a; this->f10=b; return this; }
+// Leaf: ??0PKCTimerManager@@QAE@MJPAUPKCTimerTarget@@@Z
+// PKCTimerManager::PKCTimerManager(float rate, long arg, PKCTimerTarget* target) -- keeps the target, the rate and the argument; the shutdown flag starts false
+// Descriptive name (libpk/PKCTimerManager.h; the class name comes from the trace string ".\PKCTimerManager.cpp"). The constructor of CTimerHost 0x00C25B10 calls it.
+#include "libpk/PKCTimerManager.h"
+
+PKCTimerManager::PKCTimerManager(float rate, long arg, PKCTimerTarget* target)
+    : m_pTarget(target)
+{
+    m_bShutdown = false;
+    m_rate = rate;
+    m_10 = arg;
+}

@@ -125,6 +125,10 @@ public:
         unsigned long Key;                      // +0x00
         void*         Primitive;                // +0x04
         CSortElement() { }
+#ifdef FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_SORTELEMENT_LESS_ONE
+        // Opt-in (row 0x00B85510, std::merge with std::less<CSortElement>): the comparison std::less calls; retail reads the first word of both.
+        bool operator<(const CSortElement& other) const { return Key < other.Key; }
+#endif
     };
 private:
     void RadixSort(CArray<CSortElement>& elements);   // 0x00B847D0 ?RadixSort@CEngineSubPrimitiveRenderer@@AAEXAAV?$CArray@VCSortElement@CEngineSubPrimitiveRenderer@@@@@Z

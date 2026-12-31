@@ -16,6 +16,9 @@ public:CCoda2DSource();
 // Retail opt-in (Codex pass22): original SDK CodeView plus native00C3DA60 virtual Create.
 virtual bool Create(unsigned int);
 #endif
+#ifdef FABLE_RETAIL_CCODA2DSOURCE_SETPAN_ONE
+ void SetPan(float fPan);                                              // opt-in (row 0x00C445C0): SDK 2.10 Coda2DSource.obj, public. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_CCODA2DSOURCE_EFFECTIVEGAIN
  virtual float GetEffectiveGain() const;   // GameCODA SDK 2.10 Coda2DSource.obj; row 0x00C445B0
 #endif

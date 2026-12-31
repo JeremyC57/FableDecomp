@@ -18,6 +18,11 @@
 #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL_FREERESOURCE
 #include "fable_compiler.h"
 #include "engine/CMovableResourceMemoryPool.h"   // FreeResource 0x00A62ED0 (Ego_r.pdb / FableWin.pdb ?FreeResource@CMovableResourceMemoryPool@@QAEXJ@Z)
+namespace std { template <class T0, class T1> struct pair; }
+class C3DMeshVolume;
+namespace std { struct __false_type; }
+// The callee with its own name, declared without a layout; the calls below go to it through casts.
+namespace std { template <class T0> void __fastcall __destroy_aux(std::pair<unsigned long, C3DMeshVolume>*, std::pair<unsigned long, C3DMeshVolume>*, std::__false_type const&); }
 extern "C" void __cdecl free(void* block);         // 0x00BFEA14
 
 // CCharString (fable_string.h, via the pool header): ~CCharString 0x0099EAE0.
@@ -38,7 +43,7 @@ class CMovableResource { public:                          // vtable 0x0129B860
 
 struct SNonscalarPtrIteratorTag { SNonscalarPtrIteratorTag() { } };
 struct SMeshVolumePair;                            // pair<unsigned long, C3DMeshVolume>
-void __fastcall DestroyRange(SMeshVolumePair* first, SMeshVolumePair* last, const SNonscalarPtrIteratorTag& tag);   // 0x00A33720
+   // 0x00A33720
 
 class C3DGeneratorObject { public:                        // 0x40 bytes
     unsigned char _pad[0x34];
@@ -68,7 +73,7 @@ struct CMeshVolumeVector {
     SMeshVolumePair* _M_end_of_storage;
     ~CMeshVolumeVector()
     {
-        DestroyRange(_M_start, _M_finish, SNonscalarPtrIteratorTag());
+        std::__destroy_aux<std::pair<unsigned long, C3DMeshVolume>*>((std::pair<unsigned long, C3DMeshVolume>*)_M_start, (std::pair<unsigned long, C3DMeshVolume>*)_M_finish, (std::__false_type const&)SNonscalarPtrIteratorTag());
         if (_M_start)
             free(_M_start);
     }

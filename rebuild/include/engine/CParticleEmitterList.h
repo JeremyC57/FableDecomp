@@ -31,6 +31,7 @@ public:
 private:std::list<CCountedPointer<CParticleEmitter> > Active;long MaxActiveEmitters;
 };
 #ifdef FABLE_RETAIL_EMITTER_MANAGER_PREPARE_PASS32
+#ifndef FABLE_RETAIL_EMITTER_LIST_INSERT_DECL_ONLY
 inline bool CParticleEmitterList::Insert(std::list<CCountedPointer<CParticleEmitter> >& visible,
                                   const CCountedPointer<CParticleEmitter>& emitter, long maxCount)
 {
@@ -56,6 +57,7 @@ inline bool CParticleEmitterList::Insert(std::list<CCountedPointer<CParticleEmit
     }
     return false;
 }
+#endif
 #ifndef FABLE_RETAIL_EMITTER_LIST_FIND_VISIBLE_OWNER_PASS32
 inline
 #endif

@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L395 in HEAD, $L2032 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Find@CNamedSet@@QAEPAUCNamedEntry@@ABUCString@@PAJ@Z -> ?Find@CNamedSet@@QAEPAUCItem@@ABVCString@@PAJ@Z
+LEAFEQ_EH map line used: __ehhandler$?Find@CNamedSet@@QAEPAUCNamedEntry@@ABUCString@@PAJ@Z -> __ehhandler$?Find@CNamedSet@@QAEPAUCItem@@ABVCString@@PAJ@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 214 bytes, 2 tied and 0 named sections, 71 bytes, 15 relocations, 2 map lines used)

@@ -1,48 +1,32 @@
-class CLandscapeLayerMesh { public:
-    void* vtbl;        // +0x00
-    int ForegroundTextureIndex;           // +0x04
-    int BackgroundTextureIndex;           // +0x08
-    int BumpMapTextureIndex;           // +0x0c
-    int f10;           // +0x10
-    int ForegroundTexture;           // +0x14
-    int BackgroundTexture;           // +0x18
-    int BumpMap;           // +0x1c
-    int MinTextureMipMap;           // +0x20
-    int MinBumpMapMipMap;           // +0x24
-    int f28;           // +0x28
-    int ForegroundTextureMipmapLevel;           // +0x2c
-    int ForegroundBumpmapTextureMipmapLevel;           // +0x30
-    int IndexBuffer;           // +0x34
-    int ForegroundVertexBuffer;           // +0x38
-    int Next;           // +0x3c
-    int Map;           // +0x40
-    short VertexCount;         // +0x44
-    short PolyCountIncDegenerates;         // +0x46
-    char UsesSharedIndexBuffer;          // +0x48
-    CLandscapeLayerMesh* CLandscapeLayerMesh_ctor(int arg);
-};
+// Leaf: ??0CLandscapeLayerMesh@@QAE@PBVCEngineLandscapeMap@@@Z
 
-extern void* CLandscapeLayerMesh_vtbl;
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
+#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_DELETEINDEXBUFFER
+#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_DELETEVERTEXBUFFER
+#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER
+#define FABLE_RETAIL_CENGINELANDSCAPEMESHBUILDER_MAPPINGBLEND
+#define FABLE_RETAIL_CLANDSCAPELAYERMESH_MOVABLERESOURCE_ONE
+#include "engine/CLandscapeLayerMesh.h"
 
-CLandscapeLayerMesh* CLandscapeLayerMesh::CLandscapeLayerMesh_ctor(int arg) {
-    this->Map = arg;
-    this->vtbl = &CLandscapeLayerMesh_vtbl;
-    this->Next = 0;
-    this->VertexCount = 0;
-    this->PolyCountIncDegenerates = 0;
-    this->ForegroundTextureIndex = 0;
-    this->BackgroundTextureIndex = 0;
-    this->BumpMapTextureIndex = 0;
-    this->ForegroundTexture = 0;
-    this->BackgroundTexture = 0;
-    this->BumpMap = 0;
-    this->f28 = 0;
-    this->IndexBuffer = 0;
-    this->ForegroundVertexBuffer = 0;
-    this->UsesSharedIndexBuffer = 0;
-    this->ForegroundBumpmapTextureMipmapLevel = 0;
-    this->ForegroundTextureMipmapLevel = 0;
-    this->MinTextureMipMap = 0;
-    this->MinBumpMapMipMap = 0;
-    return this;
+CLandscapeLayerMesh::CLandscapeLayerMesh(const CEngineLandscapeMap* map)
+    : Map(map)
+{
+    Next = 0;
+    VertexCount = 0;
+    PolyCountIncDegenerates = 0;
+    ForegroundTextureIndex = 0;
+    BackgroundTextureIndex = 0;
+    BumpMapTextureIndex = 0;
+    ForegroundTexture = 0;
+    BackgroundTexture = 0;
+    BumpMap = 0;
+    MappingDirection = (LANDSCAPE_TEXTURE_MAPPING_DIRECTION)0;
+    IndexBuffer = 0;
+    ForegroundVertexBuffer = 0;
+    UsesSharedIndexBuffer = false;
+    ForegroundBumpmapTextureMipmapLevel = 0;
+    ForegroundTextureMipmapLevel = 0;
+    MinTextureMipMap = 0;
+    MinBumpMapMipMap = 0;
 }

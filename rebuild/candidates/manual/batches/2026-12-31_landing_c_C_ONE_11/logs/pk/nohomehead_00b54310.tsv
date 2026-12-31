@@ -1,0 +1,13 @@
+??0CRenderStateScopedCaptureBlock@@QAE@XZ
+??1CRenderStateScopedCaptureBlock@@QAE@XZ
+?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z
+?AttachVolumeTextureToStage@CRenderManagerCore@@QAEXJPBVCVolumeTexture@@@Z
+?GetData@?$CArray@VC4DVector@@@@QBEPBVC4DVector@@XZ
+?GetSettings@CEngineWeatherRendererMethods@@QAEAAUCEngineWeatherSettingsView@@XZ
+?SelectIndexBuffer@CRenderManagerCore@@QAEXPAVCIndexBuffer@@K@Z
+?SelectVertexBuffer@CRenderManagerCore@@QAEXKPAVCVertexBufferWin32@@@Z
+?SetPolyCullMode@CRenderStateManager@@QAEXW4POLY_CULL_MODE@@@Z
+?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+?Size@?$CArray@VC4DVector@@@@QBEKXZ
+?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z

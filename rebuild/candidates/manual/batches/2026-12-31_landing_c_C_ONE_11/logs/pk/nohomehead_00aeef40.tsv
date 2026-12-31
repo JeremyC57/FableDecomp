@@ -1,0 +1,17 @@
+??$_Construct@V?$CCountedPointer@VCGuiVarTransferBase@@@@V1@@std@@YAXPAV?$CCountedPointer@VCGuiVarTransferBase@@@@ABV1@@Z
+??$_Destroy@PAV?$CCountedPointer@VCGuiVarTransferBase@@@@@std@@YAXPAV?$CCountedPointer@VCGuiVarTransferBase@@@@0@Z
+??$_Destroy@V?$CCountedPointer@VCGuiVarTransferBase@@@@@std@@YAXPAV?$CCountedPointer@VCGuiVarTransferBase@@@@@Z
+??$__destroy@PAV?$CCountedPointer@VCGuiVarTransferBase@@@@V1@@std@@YAXPAV?$CCountedPointer@VCGuiVarTransferBase@@@@00@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$CCountedPointer@VCGuiVarTransferBase@@@@QAE@ABV0@@Z
+??0?$CCountedPointer@VCGuiVarTransferBase@@@@QAE@PAVCGuiVarTransferBase@@@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VCGuiVarTransferBase@@@@QAE@XZ
+??_G?$CCountedPointer@VCGuiVarTransferBase@@@@QAEPAXI@Z
+?_M_clear@?$vector@V?$CCountedPointer@VCGuiVarTransferBase@@@@V?$allocator@V?$CCountedPointer@VCGuiVarTransferBase@@@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@V?$CCountedPointer@VCGuiVarTransferBase@@@@V?$allocator@V?$CCountedPointer@VCGuiVarTransferBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCGuiVarTransferBase@@@@00@Z
+?allocate@?$allocator@V?$CCountedPointer@VCGuiVarTransferBase@@@@@std@@QAEPAV?$CCountedPointer@VCGuiVarTransferBase@@@@IPBX@Z
+?deallocate@?$allocator@V?$CCountedPointer@VCGuiVarTransferBase@@@@@std@@QAEXPAV?$CCountedPointer@VCGuiVarTransferBase@@@@I@Z
+?push_back@?$vector@V?$CCountedPointer@VCGuiVarTransferBase@@@@V?$allocator@V?$CCountedPointer@VCGuiVarTransferBase@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCGuiVarTransferBase@@@@@Z
+?size@?$vector@V?$CCountedPointer@VCGuiVarTransferBase@@@@V?$allocator@V?$CCountedPointer@VCGuiVarTransferBase@@@@@std@@@std@@QBEIXZ

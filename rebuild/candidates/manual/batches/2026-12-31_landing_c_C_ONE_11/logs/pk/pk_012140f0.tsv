@@ -1,0 +1,6 @@
+# leaf ?CreateEntry@CAutoMapOwner_00c31710@@QAEPAUCEntry_00c31710@@PAX@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1961
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1962
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateEntry@CAutoMapOwner_00c31710@@QAEPAUCEntry_00c31710@@PAX@Z

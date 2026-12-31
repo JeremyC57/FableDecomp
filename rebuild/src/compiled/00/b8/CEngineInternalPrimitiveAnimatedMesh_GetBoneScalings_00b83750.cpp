@@ -1,5 +1,5 @@
 // CEngineInternalPrimitiveAnimatedMesh::GetBoneScalings(C3DMesh2* mesh) -- the cached per-bone scaling array for `mesh` (initialised on the first request), or null while the primitive has no animated skeleton
-// Leaf: ?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QAEPAVC3DVector@@PAVC3DMesh2@@@Z
+// Leaf: ?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEPBVC3DVector@@ABVC3DMesh2@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Grade: RELOCATION_MATCH (retry helper C) -- STLport layering: the inline map::find forwards to the out-of-line _Rb_tree::find 0x00B83520, given its same-TU noinline body (landed 0x006699C0 shape). Both results then land in the iterator's one frame word and are re-read from it, as retail (was DIFFER(167v155)). The Tried/Next notes below are from the earlier extern-callee attempts.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B83750, length 155 bytes (`ret 4`).
@@ -12,52 +12,66 @@
 // (c) user copy/assignment on the iterator (same as a); (d) a long key converted at the call (same temporaries).
 // Next: lane gap candidate (RTM coalescing of the call-result temporary with the dead iterator); try a `CBoneScalingArray*` result
 // helper or a `goto`-shaped single lookup if Fable 5.1 has another idea.
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
 #define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE_RESETOCCLUSIONINFO
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_GETANIMATIONMANAGER
+#define FABLE_RETAIL_C3DMESHINFO_GETMESHSTATS
+#define FABLE_RETAIL_C3DMESHINFO_LOADSTATS
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_C3DMESHSTATS_DUMMYOBJECTS
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ORIGINAL_CACHE
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SHAREDDATA
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SKELETALMORPH
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_BONESCALINGS
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_C3DMESH2_BONES
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_C3DBONE2_GETNAMECRC
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_GETBONETRANSFORMATIONS
 #define FABLE_RETAIL_STLP_LIST_INSERT_DEFAULT_NOINLINE   // only for its FABLE_STLP_NOINLINE definition
-#define FABLE_RETAIL_STLP_TREE_ASTAR_FIND_CALL_PASS23   // the tree find 0x00B83520 stays a call, its body visible
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_NOINLINE   // the tree find 0x00B83520 stays a call, its body visible
+class CMatrix4x4;
+#include "rebuild_abi.h"
+#include "engine/CIVCountedPointeeBase.h"
+#include "engine/CIVCountedPointer.h"
+#include "engine/CCountedPointer.h"
 #include "engine/C3DVector.h"
-#include "engine/CArray.h"
-#include "stlport/fable_map.h"
+#include "engine/C3DAnimationBlendState.h"
+#include "engine/CEngineInternalPrimitiveAnimatedMesh.h"
+#include "engine/C3DBone2.h"
+#include "engine/C3DMesh2.h"
 
-class C3DMesh2 { public:
-    unsigned char _pad[0xe8];
-    unsigned long m_meshID;                        // +0xe8 (the bone-scaling cache key)
-};
-
-typedef std::map<unsigned long, CArray<C3DVector> > CBoneScalingMap;   // Ego_r.pdb CCache::BoneScalings
-
-struct SAnimationState {
-    unsigned char _pad[0x18];
-    void*         m_pSkeleton;                     // +0x18
-};
-
-class CEngineInternalPrimitiveAnimatedMesh {
-public:
-    virtual void v000();
-    unsigned char    _pad04[0x74];
-    SAnimationState* m_pAnimationState;            // +0x78 (inside the PDB C3DAnimationInterpolator Anim at +0x70)
-    unsigned char    _pad7c[0x58];
-    CBoneScalingMap  Cache;                        // +0xd4
-    void InitialiseBoneScalings(const C3DMesh2& mesh) const;   // 0x00BD2A90 (Ego_r + FableWin QBE ... ABV)
-    C3DVector* GetBoneScalings(C3DMesh2* mesh);
-};
-
-static inline C3DVector* GetData(CArray<C3DVector>& scalings)
+static inline const C3DVector* GetData(const CArray<C3DVector>& scalings)
 {
-    return (long)scalings.size() ? scalings.begin() : (C3DVector*)&scalings;
+    return (long)scalings.size() ? scalings.begin() : (const C3DVector*)&scalings;
 }
 
-C3DVector* CEngineInternalPrimitiveAnimatedMesh::GetBoneScalings(C3DMesh2* mesh)
+const C3DVector* CEngineInternalPrimitiveAnimatedMesh::GetBoneScalings(const C3DMesh2& mesh) const
 {
-    if (m_pAnimationState == 0 || m_pAnimationState->m_pSkeleton == 0)
-        return 0;
-    unsigned long key = mesh->m_meshID;
-    CBoneScalingMap::iterator it = Cache.find(key);
-    if (it == Cache.end()) {
-        InitialiseBoneScalings(*mesh);
-        key = mesh->m_meshID;
-        it = Cache.find(key);
+    if (Anim.StartState.HasSkeletalMorph()) {
+        unsigned long meshID = mesh.GetMeshID();
+        std::map<unsigned long, CArray<C3DVector> >::iterator it = Cache.BoneScalings.find(meshID);
+        if (it == Cache.BoneScalings.end()) {
+            InitialiseBoneScalings(mesh);
+            meshID = mesh.GetMeshID();
+            it = Cache.BoneScalings.find(meshID);
+        }
+        return GetData((*it).second);
     }
-    return GetData((*it).second);
+    return 0;
 }

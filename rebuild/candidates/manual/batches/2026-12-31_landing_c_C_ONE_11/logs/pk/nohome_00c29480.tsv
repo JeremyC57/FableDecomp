@@ -1,0 +1,9 @@
+??$_Ptr_cat@VCHeader@PKCHandleBasedMemoryPool@@@std@@YI?AU_Scalar_ptr_iterator_tag@0@PAPAVCHeader@PKCHandleBasedMemoryPool@@0@Z
+??$_Uninit_copy@PAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV12@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@YIPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV12@00AAV?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@0@U_Scalar_ptr_iterator_tag@0@@Z
+??$_Uninitialized_copy@PAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV12@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@YIPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV12@00AAV?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@0@@Z
+?allocate@?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QAEPAPAVCHeader@PKCHandleBasedMemoryPool@@I@Z
+?capacity@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QBEIXZ
+?deallocate@?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QAEXPAPAVCHeader@PKCHandleBasedMemoryPool@@I@Z
+?max_size@?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QBEIXZ
+?max_size@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QBEIXZ
+?size@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QBEIXZ

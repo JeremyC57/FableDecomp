@@ -1,0 +1,4 @@
+# leaf ?DeleteMap@CEngineWorldMap@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?Size@?$CArray@PAVCEngineMap@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?CopyDown@?$CArray@PAVCEngineMap@@@@SAPAPAVCEngineMap@@PAPAV2@00@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	?Resize@?$CArray@PAVCEngineMap@@@@QAEXKABQAVCEngineMap@@@Z

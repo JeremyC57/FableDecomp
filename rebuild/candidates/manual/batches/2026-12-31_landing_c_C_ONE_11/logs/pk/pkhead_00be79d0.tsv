@@ -1,0 +1,5 @@
+# leaf ?RenderWithOcclusion@CLandscapeBackgroundPatch@@AAEXAAJAA_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0SOcclusionQuery@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?AddQuery@CEngineOcclusionManager@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMatrix3x4@@QAE@XZ

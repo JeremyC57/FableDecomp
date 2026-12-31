@@ -1,0 +1,3 @@
+?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+?SetNormalizeNormals@CRenderStateManager@@QAEX_N@Z
+?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z

@@ -1,5 +1,5 @@
 // C3DPrimitive2::FreeData() -- release the primitive's device data: empty the partitioned-mesh index buffer, delete the device-independent data, vertex buffer and index buffer (zeroing their statuses), destroy the animated blocks and forget the block arrays
-// Leaf: FreeData
+// Leaf: ?FreeData@C3DPrimitive2@@QAEXXZ
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A901E0, length 126 bytes.
 // Label correction: catalogued as CInputManagerDX::~CInputManagerDX; it stores no vtable, and its callers are
@@ -13,6 +13,9 @@
 // test; one zero register (edi) for every store.
 #include <string.h>
 #include "engine/CArray.h"
+namespace N3DPrimitive { class CAnimatedBlock; }
+// The callee with its own name, declared without a layout; the calls below go to it through casts.
+template <class T0> void __fastcall DestructArray(N3DPrimitive::CAnimatedBlock*, unsigned long);
 template <class T> struct scoped_ptr {
     T* m_p;
     void reset()
@@ -30,7 +33,7 @@ class CIndexBuffer : public CPolymorphicResource { public:};
 struct CStaticBlock;
 struct CAnimatedBlock;
 struct CCountedPointerAny { void* m_object; void* m_block; };
-void __fastcall DestroyAnimatedBlocks(CAnimatedBlock* blocks, unsigned long count);   // 0x00A96810
+   // 0x00A96810
 
 class C3DPrimitive2 { public:
     virtual void v00();
@@ -62,7 +65,7 @@ void C3DPrimitive2::FreeData()
     VertexBufferStatus = 0;
     IndexBuffer.reset();
     IndexBufferStatus = 0;
-    DestroyAnimatedBlocks(AnimatedBlocks, AnimatedBlockCount);
+    DestructArray<N3DPrimitive::CAnimatedBlock>((N3DPrimitive::CAnimatedBlock*)AnimatedBlocks, AnimatedBlockCount);
     StaticBlocks = 0;
     AnimatedBlocks = 0;
     AnimatedBlocksStatus = 0;

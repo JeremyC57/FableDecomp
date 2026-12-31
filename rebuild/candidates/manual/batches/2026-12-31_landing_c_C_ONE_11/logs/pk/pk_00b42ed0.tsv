@@ -1,0 +1,7 @@
+# leaf ?SetWorld@CEngineWorldMap@@QAEXPBVCIDrawWorld@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekGameWorldMap@CEngineWorldMap@@QBEPBVCIDrawWorldMap@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CDrawMapInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAEPAPAVCEngineMap@@XZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	?OnGameMapLoaded@CEngineMap@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCEngineMap@@@@QAEAAPAVCEngineMap@@I@Z
+EQ	EQ	00b401e0	b	pickany	67	67	n	n	?OnGameMapLoaded@CEngineWorldMap@@QAEXJ@Z

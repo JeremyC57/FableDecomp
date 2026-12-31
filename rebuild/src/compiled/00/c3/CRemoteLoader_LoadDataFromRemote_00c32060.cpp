@@ -15,17 +15,11 @@
 #define FABLE_RETAIL_CAUDIOFILE_READREMOTE
 #include "libpk/CAudioFile.h"
 #include "libpk/CUserMailboxCallback.h"
-
-struct CReplyHandler {                      // vtable 0x012B332C, 0x10 bytes
-    virtual void Handle(void* message);     // slot 0  0x00C1DD70
-    bool m_pending;                         // +0x04
-    unsigned long m_field08;                // +0x08
-    unsigned long m_field0C;                // +0x0C
-    CReplyHandler();                        // 0x00C1DD50
-};
+#include "libpk/PKCOneShotQueue.h"
+struct SFileReply;
 
 struct CReplyMailbox {                          // 0x30 bytes
-    CReplyHandler m_handler;                // +0x00
+    PKCOneShotQueue<SFileReply> m_handler;                // +0x00
     PKCMailbox<SFileReply> m_mailbox;       // +0x10
     CReplyMailbox() : m_mailbox((PKCQueue<SFileReply>*)&m_handler, 1) { }
     ~CReplyMailbox();                           // 0x00C1DCE0

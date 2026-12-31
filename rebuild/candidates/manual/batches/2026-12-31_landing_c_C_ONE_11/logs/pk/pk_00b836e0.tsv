@@ -1,0 +1,6 @@
+# leaf ?clear@?$_List_base@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??_G?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAEPAXI@Z

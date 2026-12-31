@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L416 in HEAD, $L748 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?GetTailIndex@?$PKCStaticQueue@USFileRequest@@@@QAEJXZ -> ?OldestIndex@?$PKCStaticQueue@USFileRequest@@@@QAEHXZ
+LEAFEQ_EH map line used: ?Pop@?$PKCStaticQueue@USFileRequest@@@@UAEPAUSFileRequest@@PAU2@@Z -> ?Pop@?$PKCStaticQueue@USFileRequest@@@@UAE?AUSFileRequest@@XZ
+LEAFEQ_EH map line used: __ehhandler$?Pop@?$PKCStaticQueue@USFileRequest@@@@UAEPAUSFileRequest@@PAU2@@Z -> __ehhandler$?Pop@?$PKCStaticQueue@USFileRequest@@@@UAE?AUSFileRequest@@XZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 3 in new
+LEAFEQ PASS (--eh: leaf 227 bytes, 2 tied and 0 named sections, 54 bytes, 25 relocations, 3 map lines used)

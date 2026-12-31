@@ -5,16 +5,21 @@
 //   reference too (Ego_r.pdb 0x00BC1A80 + FableWin.pdb 0x03290030 ?Initialise@CNavQuadTree@@QAEXABVCNavigationAreaInit@@@Z, retail 0x00A7A8D0,
 //   no landed row; this row was its only binder). In-place respell of the row-local models.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A156D0, 237 bytes (+ int3 padding; `ret 8`).
-// Callees: list<CNavQuadTreeMap>::insert(iterator) 0x00A17480 (STLport insert(pos, T()), landed under the propagated label
+// Callees: std::list<CNavQuadTreeMap>::insert(iterator) 0x00A17480 (STLport insert(pos, T()), landed under the propagated label
 //   "CCombatSequence_WillForcePush::OnCreate"), operator new 0x00BFEA1A, CNavQuadTree::CNavQuadTree 0x00A7A760 (manifest label
 //   "CPSCOrbit::CPSCOrbit" is propagated), CCountedPointer<CNavQuadTree>::Reset(T*) 0x00A16640, CNavQuadTree::SetUpMapStructure
 //   (const C2DVector&, float, float, long) 0x00A762F0, CNavQuadTree::Initialise(CNavigationAreaInit&) 0x00A7A8D0.
-// Layout: Ego_r.pdb CNavigatorManager with STLport containers: QuadTrees (list<CNavQuadTreeMap>) at retail +0x24;
+// Layout: Ego_r.pdb CNavigatorManager with STLport containers: QuadTrees (std::list<CNavQuadTreeMap>) at retail +0x24;
 //   CNavQuadTreeMap {PQuadTree +0, Index +8, MapArea +0xc, SectionName +0x1c}; CNavigationAreaInit WorldArea at retail +0x30
 //   (PDB +0x40).
 // Shape: the duplicate scan returns straight to the epilogue; the inserted iterator lands in the dead index-argument slot and
 //   the entry is re-read as back(); the area is the implicit C2DBoxI copy; the origin is a named C2DVector local built before
 //   the width/height arguments (each `(float)long` goes through a frame slot and fild).
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_INSERT_DEFAULT
+#define FABLE_RETAIL_STLP_LIST_ERASE_DECL
+#include "stlport/fable_containers.h"
+
 class C2DVector { public:
     float X, Y;
     C2DVector(float x, float y) : X(x), Y(y) { }
@@ -58,30 +63,6 @@ class CNavQuadTreeMap { public:                           // 32 bytes
     C2DBoxI                       MapArea;         // +0x0c
     CCharString                   SectionName;     // +0x1c
 };
-template <class T> struct _List_node {
-    _List_node* _M_next;
-    _List_node* _M_prev;
-    T           _M_data;                           // +0x08
-};
-template <class T> struct _List_iterator {
-    _List_node<T>* _M_node;
-    _List_iterator(_List_node<T>* n) : _M_node(n) { }
-    _List_iterator(const _List_iterator& it) : _M_node(it._M_node) { }
-    T& operator*() const { return _M_node->_M_data; }
-    T* operator->() const { return &_M_node->_M_data; }
-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
-    bool operator!=(const _List_iterator& o) const { return _M_node != o._M_node; }
-};
-template <class T> class list {                    // STLport list, 4 bytes
-public:
-    typedef _List_iterator<T> iterator;
-    _List_node<T>* _M_node;
-    iterator begin() const { return iterator(_M_node->_M_next); }
-    iterator end() const { return iterator(_M_node); }
-    T& back() { return _M_node->_M_prev->_M_data; }
-    iterator insert(iterator pos);                 // 0x00A17480: insert(pos, T())
-    iterator erase(iterator pos);                  // 0x00A17110
-};
 class CNavigationAreaInit { public:
     unsigned char _pad0[0x30];
     C2DBoxI       WorldArea;                       // +0x30
@@ -90,15 +71,15 @@ class CNavigatorManager {
 public:
     void*                 __vftable;               // +0x00
     unsigned char         _pad04[0x20];
-    list<CNavQuadTreeMap> QuadTrees;               // +0x24
+    std::list<CNavQuadTreeMap> QuadTrees;               // +0x24
     void AddNavigationMap(long mapIndex, const CNavigationAreaInit& init);
 };
 
 void CNavigatorManager::AddNavigationMap(long mapIndex, const CNavigationAreaInit& init)
 {
     {
-        const list<CNavQuadTreeMap>& maps = QuadTrees;
-        for (list<CNavQuadTreeMap>::iterator it = maps.begin(); it != maps.end(); ++it) {
+        const std::list<CNavQuadTreeMap>& maps = QuadTrees;
+        for (std::list<CNavQuadTreeMap>::const_iterator it = maps.begin(); it != maps.end(); ++it) {
             if (it->Index == mapIndex)
                 return;
         }

@@ -1,8 +1,5 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-class C3DMeshFilePrimitiveChunk { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* C3DMeshFilePrimitiveChunk::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// C3DMeshFilePrimitiveChunk::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GC3DMeshFilePrimitiveChunk@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00ABEEB0.
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00ABD080, whose file writes the class table and with it this function; it has no code of its own.
+#include "../src/compiled/00/ab/C3DMeshFilePrimitiveChunk_C3DMeshFilePrimitiveChunk_00abd080.cpp"

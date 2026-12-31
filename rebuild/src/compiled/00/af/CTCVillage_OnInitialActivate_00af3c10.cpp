@@ -1,29 +1,12 @@
-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
-// Leaf: OnInitialActivate
+// Leaf: ?Update@?$CVectorMap@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@@QAEXXZ
+// CVectorMap<CCharString, NParticleEngine::CRegisteredPSCInfo, CKeyPairCompareLess<...> >::Update() -- when Dirty, sort the entries and clear Dirty.
+// Identity: FableWin.pdb has the name; it stands directly behind Sort 0x00AF3BF0, and its callee 0x00AF3B70 is the std::sort of the same map. The body is Update of engine/CVectorMap.h with Sort expanded.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_CCHARSTRING
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+#include "engine/NParticleEngine_CRegisteredPSCInfo.h"
 
-struct CInner;
-
-// __fastcall/__fastcall member on the inner object:
-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
-extern void __fastcall InnerActivate_00af3b70(CInner* self, void* p, unsigned char flag);
-
-class CTCVillage
-{ public:
-    CInner* m0;        // +0x00  -> ecx for the call
-    void*   ParentThing;        // +0x04  -> edx for the call
-    unsigned char ToBeRemoved;  // +0x08
-    unsigned char IsInGlobalUpdateTCs;  // +0x09
-    unsigned char ma;  // +0x0a
-    unsigned char mb;  // +0x0b
-    unsigned char mc;  // +0x0c  pushed byte arg
-    unsigned char md;  // +0x0d  guard flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->md)
-    {
-        InnerActivate_00af3b70(self->m0, self->ParentThing, self->mc);
-        self->md = 0;
-    }
-}
+template void CVectorMap<CCharString, NParticleEngine::CRegisteredPSCInfo, CKeyPairCompareLess<CCharString, NParticleEngine::CRegisteredPSCInfo> >::Update();

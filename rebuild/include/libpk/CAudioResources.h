@@ -32,6 +32,11 @@ struct CAudioResources {
 #ifdef FABLE_RETAIL_CAUDIORESOURCES_SETREVERBPARAMETERS
     void SetReverbParameters(const LHA::CReverbParameters& parameters);   // 00C1C210
 #endif
+#ifdef FABLE_RETAIL_CAUDIORESOURCES_LISTENER_ONE
+    // Opt-in (rows 0x00C10C10, 0x00C10E50, 0x00C10F40, 0x00C1BEC0, 0x00C1C280): the capture callback and the listener step. Declarations only.
+    int SetCaptureOutputCallback(LHA::CCaptureOutput* callback);                                            // 00C1BEC0
+    void SetListenerPosition(const C3DVector& position, const C3DVector& front, const C3DVector& top);    // 00C1C280
+#endif
 #ifdef FABLE_RETAIL_CAUDIORESOURCES_SETHEADROOMBITS
     // R-NFB20-2 (b) opt-in (run ares, rows 0x00C1BED0 / 0x00C10B30; F-NFB20-1): the headroom forwarder that
     // CSoundEventManager::SetHeadroomBits 0x00C10B30 (LHA::CEngine slot 0) calls on the +0x7BC resources; `this` is dead, the bits

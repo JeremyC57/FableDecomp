@@ -1,5 +1,5 @@
 // CEngineScene::CheckVisibility(EEngineOcclusionLayer layer, bool force) -- for every scene map, collect the occlusion results of its top grid level (cell 0,0) with the scene's group delay and minimum group size
-// Leaf: CheckVisibility
+// Leaf: ?CheckVisibility@CEngineScene@@QAEXW4EEngineOcclusionLayer@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B93CC0, 198 bytes, thiscall, `ret 8`.
 // Identity: Ego_r.pdb ?CheckVisibility@CEngineScene@@QAEXW4EEngineOcclusionLayer@@_N@Z; no direct callers in retail
 //   (kept by the linker). Catalog "CEngineScene_CheckVisibilityAllCells" is descriptive.
@@ -11,13 +11,14 @@
 //   No engine header exists for CEngineScene, so `this` is a local model.
 // Shape: two nested in-order tree walks with the STLport `_M_increment` inlined (the landed `Next` template); both
 //   ends are re-read every step; the grid is the map's first (finest-level) counted grid pointer.
+#include "engine/EEngineOcclusionLayer.h"
 class CEngineInternalPrimitiveBase;
 class CEngineSceneEnumerator;
 
 class CEngineSceneGrid { public:
     void EnumeratePrimitives(unsigned long x, unsigned long y, CEngineSceneEnumerator& enumerator);   // 0x00B92250
     void InvalidateBoundingBoxAndDrawDistance(unsigned long x, unsigned long y, bool all);           // 0x00B91CA0
-    bool CheckVisibilityResults(long layer, unsigned long x, unsigned long y, unsigned long groupDelay,
+    bool CheckVisibilityResults(EEngineOcclusionLayer layer, unsigned long x, unsigned long y, unsigned long groupDelay,
                                 unsigned long minGroupSize, bool force);                           // 0x00B939E0
 };
 struct CGridPointer { CEngineSceneGrid* m_pObject; long* m_pCount; };   // CCountedPointer<CEngineSceneGrid>
@@ -43,13 +44,12 @@ class CEngineScene { public:
     unsigned char _pad0c[0x3c];
     unsigned long OcclusionGroupDelay;            // +0x48
     unsigned long OcclusionMinGroupSize;          // +0x4c
-    void CheckVisibility(long layer, bool force);
+    void CheckVisibility(EEngineOcclusionLayer layer, bool force);
 };
 
-void CEngineScene::CheckVisibility(long layer, bool force)
+void CEngineScene::CheckVisibility(EEngineOcclusionLayer layer, bool force)
 {
     for (COuterNode* outer = MapListHead->Left; outer != MapListHead; outer = Next(outer))
         for (CMapNode* inner = outer->Maps.Head->Left; inner != outer->Maps.Head; inner = Next(inner))
-            inner->Data->GridLevelsFirst->m_pObject->CheckVisibilityResults(layer, 0, 0, OcclusionGroupDelay,
-                                                                            OcclusionMinGroupSize, force);
+            inner->Data->GridLevelsFirst->m_pObject->CheckVisibilityResults(layer, 0, 0, OcclusionGroupDelay, OcclusionMinGroupSize, force);
 }

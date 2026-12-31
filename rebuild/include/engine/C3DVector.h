@@ -471,7 +471,10 @@ public:
 #endif
 #endif
 #endif
-#ifdef FABLE_RETAIL_LIBPK_TRACKED_POSITION_PASS33
+#if defined(FABLE_RETAIL_C3DVECTOR_OPERATOR_EQ_BOOL_ONE)
+    // Opt-in (row 0x00C256F0 and its callers 0x00C10E50, 0x00C10F40, 0x00C20370): Ego_r.pdb and FableWin.pdb ??8C3DVector@@QBE_NABV0@@Z give bool; retail takes both references in registers.
+    bool FABLE_FASTCALL operator==(const C3DVector&) const;             // 0x00C256F0
+#elif defined(FABLE_RETAIL_LIBPK_TRACKED_POSITION_PASS33)
     // The existing 00C256F0 operator takes both vector references in registers.
     int FABLE_FASTCALL operator==(const C3DVector&) const;
 #elif defined(FABLE_RETAIL_CREATURE_NAV_NEXT_POS_PASS30)

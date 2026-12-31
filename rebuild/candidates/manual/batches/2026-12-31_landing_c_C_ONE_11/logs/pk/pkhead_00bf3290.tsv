@@ -1,0 +1,7 @@
+# leaf ??0CEngineDynamic3DResource@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	009d5110	b,c	pickany	31	31	n	y	??_GCMovableResource@@UAEPAXI@Z
+EQ	EQ	00b564e0	b,c	pickany	22	22	n	y	??1CIndexBuffer@@UAE@XZ
+EQ	EQ	00ac2070	b,c	pickany	42	42	n	y	??_GCIndexBuffer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0SZeroed@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCEngineDynamic3DResource@@UAEPAXI@Z

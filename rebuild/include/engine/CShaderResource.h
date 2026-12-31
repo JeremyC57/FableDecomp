@@ -9,6 +9,10 @@
 #include "fable_string.h"
 #include "engine/CVertexShader.h"
 #include "engine/CPixelShader.h"
+#ifdef FABLE_RETAIL_CSHADERRESOURCE_LAYOUT_ONE
+#include "engine/CVertexShaderInput.h"
+class CShaderBase;
+#endif
 class CShaderDataBank;
 class CShaderRenderManager;
 class CVertexShaderInput;
@@ -32,6 +36,15 @@ private:
     CShaderResource();                                                   // ??0CShaderResource@@AAE@XZ
 public:
     const CShaderDataBank* ShaderBank;                                   // +0x04
+#ifdef FABLE_RETAIL_CSHADERRESOURCE_LAYOUT_ONE
+// Opt-in (row 0x00A5D8B0): the members after ShaderBank, private and in the order of all PDBs; retail CArray has 12 bytes.
+private:
+    CArray<CShaderBase*>      Shaders;                                   // +0x08
+    CShaderRenderManager*     ShaderRenderManager;                       // +0x14
+    CVertexShaderInput        VertexShaderInput;                         // +0x18
+    const _D3DVERTEXELEMENT9* VertexShaderDeclaration;                   // +0x34
+    EVertexType               VertexFormat;                              // +0x38
+#endif
 #ifdef FABLE_RETAIL_CSHADERRESOURCE_MANAGER_MEMBER   // opt-in (row 0x00A5D4D0): the member at its retail offset; the bytes before it stay opaque
 private:
     unsigned char         _pad_0x08[0xC];                                // +0x08 CArray<CShaderBase*> Shaders

@@ -1,14 +1,5 @@
-struct CEnginePrimitiveRendererSharedData {
-    void* vftable;
-};
-
-void __fastcall CEnginePrimitiveRendererSharedData_dtor(CEnginePrimitiveRendererSharedData* shared);
-void operator delete(void*);
-
-void* __fastcall CEnginePrimitiveRendererSharedData_scalar_deleting_destructor(CEnginePrimitiveRendererSharedData* shared, int edx_unused, unsigned int flags)
-{
-    CEnginePrimitiveRendererSharedData_dtor(shared);
-    if (flags & 1)
-        operator delete(shared);
-    return shared;
-}
+// CEnginePrimitiveRendererSharedData::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCEnginePrimitiveRendererSharedData@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00B37410.
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00B36CE0, whose file writes the class table and with it this function; it has no code of its own.
+#include "../src/compiled/00/b3/CEnginePrimitiveRendererSharedData_CEnginePrimitiveRendererSharedData_00b36ce0.cpp"

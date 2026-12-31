@@ -10,6 +10,9 @@
 //   in st0, y and z go through frame words); the orientation vectors are named frame copies (forward copied first).
 //   C3DVector needs a user member-wise copy constructor: with the implicit one the temporary's x goes through an
 //   integer frame word and esi (273v249).
+#define FABLE_RETAIL_CCODALISTENER_SETORIENTATION_ONE
+#include "engine/CCodaListener.h"
+class CCodaVector;
 class C3DVector { public:
     float X;
     float Y;
@@ -31,7 +34,7 @@ struct STrackedTransform_00c40650 {            // 0x30 bytes
 };
 
 struct COrientedEngineObject {
-    void SetOrientationVectors(const C3DVector& up, const C3DVector& forward);   // 0x00C404F0
+       // 0x00C404F0
 };
 
 struct CTrackedTransform_00c40450 {
@@ -64,5 +67,5 @@ void CTrackedTransform_00c40450::SetTransform(const STrackedTransform_00c40650& 
     SetDirection(transform.Direction);
     C3DVector forward = transform.Forward;
     C3DVector up = transform.Up;
-    ((COrientedEngineObject*)this)->SetOrientationVectors(up, forward);
+    ((CCodaListener*)(((COrientedEngineObject*)this)))->SetOrientation((CCodaVector const&)up, (CCodaVector const&)forward);
 }

@@ -1,0 +1,9 @@
+NOTE	rebuild/src/compiled/00/a4/C3DAnimationStats_GetAllEventNames_00a4ef90.cpp: new local class CFillTimingEventNames (no shared header)
+NOTE	rebuild/src/compiled/00/ae/CParticleProgram_SetParticles_00ae1150.cpp: 1 declarations added to the local model of CParticleProgram, which has a shared header
+NOTE	rebuild/src/compiled/00/b4/CEngineMap_CEngineMap_00b429e0.cpp: 1 declarations added to the local model of CEngineStaticMapFileBlockManager, which has a shared header
+NOTE	rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_AddObjectsToPrimitiveRenderer_00bfacc0.cpp: new local class NEnginePrimitiveManagerRepeatedZSprites (no shared header)
+NOTE	rebuild/tests/00/c2/CPhysicalPlayer_Play_00c271f0_test.cpp: gains SHARED_HEADER_AVAILABLE CSoundEventSet (libpk/CSoundEventSet.h)
+NOTE	rebuild/tests/00/c2/CVectorulong00c29480_Ucopy_00c29480_test.cpp: gains SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+NOTE	rebuild/tests/00/c2/CVectorulong00c29480_Ucopy_00c29480_test.cpp: new local class Vector (no shared header)
+NOTE	rebuild/tests/00/c2/CVectorulong00c29480_Ucopy_00c29480_test.cpp: new local class vector (no shared header)
+NOTE	rebuild/tests/01/21/global_Unwind012133c0_012133c0_test.cpp: gains SHARED_HEADER_AVAILABLE CSoundEventSet (libpk/CSoundEventSet.h)

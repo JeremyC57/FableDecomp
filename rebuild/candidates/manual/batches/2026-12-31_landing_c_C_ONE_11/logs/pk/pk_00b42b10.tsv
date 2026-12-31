@@ -1,0 +1,23 @@
+# leaf ?DeleteMap@CEngineWorldMap@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?ReleaseGameMap@CEngineMap@@QAEXXZ
+EQ	EQ	00b44420	c	pickany	30	30	n	n	??_GCEngineMap@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCEngineMap@@@@QAEAAPAVCEngineMap@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@PAVCEngineMap@@U?$_Nonconst_traits@PAVCEngineMap@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVCEngineMap@@@std@@@std@@QAEXPAU?$_List_node@PAVCEngineMap@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@PAVCEngineMap@@U?$_Nonconst_traits@PAVCEngineMap@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAEPAPAVCEngineMap@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAEPAPAVCEngineMap@@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCEngineMap@@@std@@YAXPAPAVCEngineMap@@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PAPAVCEngineMap@@PAPAV1@@std@@YAPAPAVCEngineMap@@PAPAV1@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCEngineMap@@@std@@YAXPAPAVCEngineMap@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAE?AU?$_List_iterator@PAVCEngineMap@@U?$_Nonconst_traits@PAVCEngineMap@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?erase@?$list@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAE?AU?$_List_iterator@PAVCEngineMap@@U?$_Nonconst_traits@PAVCEngineMap@@@std@@@2@U32@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCEngineMap@@PAV1@@std@@YAXPAPAVCEngineMap@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCEngineMap@@@std@@YAXPAPAVCEngineMap@@0@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?erase@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAEPAPAVCEngineMap@@PAPAV3@0@Z
+EQ	EQ	00b44170	b,c	pickany	87	87	n	n	?resize@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAEXIABQAVCEngineMap@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?resize@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAEXI@Z

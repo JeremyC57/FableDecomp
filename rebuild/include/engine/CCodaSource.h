@@ -148,6 +148,9 @@ public:
 #ifdef FABLE_RETAIL_CCODASOURCE_SETPLAYCURSOR_ONE
     void SetPlayCursor(unsigned int cbPlayCursor);                       // opt-in (row 0x00C438F0): SDK 2.10 name, 0x00C438F0. Declaration only.
 #endif
+#ifdef FABLE_RETAIL_CCODASOURCE_SETPITCH_ONE
+ void SetPitch(float fPitch);                                          // opt-in (row 0x00C42FE0): SDK 2.10 CodaSource.obj, public. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_CCODASOURCE_QUEUE_API
  // Retail opt-in (CX1_CODASRCQ_1, rows 0x00C437C0 / 0x00C43810 / 0x00C43EC0 / 0x00C43F80): the GameCODA SDK 2.10 CodaSource.obj
  // public queue members ?FlushQueue@CCodaSource@@QAEXXZ, ?ReleaseQueue@CCodaSource@@QAEXXZ,

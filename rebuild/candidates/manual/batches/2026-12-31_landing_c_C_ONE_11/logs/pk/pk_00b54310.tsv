@@ -1,0 +1,16 @@
+# leaf ?RenderMist@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	?SelectVertexBuffer@CRenderManagerCore@@QAEXKPAVCVertexBufferWin32@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?SelectIndexBuffer@CRenderManagerCore@@QAEXPAVCIndexBuffer@@K@Z
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CRenderStateScopedCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CRenderStateScopedCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetZeroSizeArray@?$CArray@VCVertexShaderConstant@@@@AAEPAVCVertexShaderConstant@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QAEAAVCVertexShaderConstant@@XZ
+NOADDR	NOADDR	-	-	pickany	102	-	n	n	?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	?AttachVolumeTextureToStage@CRenderManagerCore@@QAEXJPBVCVolumeTexture@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetAsCArray@?$CArray@VCVertexShaderConstant@@@@QAEPAVCVertexShaderConstant@@XZ
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?SetPolyCullMode@CRenderStateManager@@QAEXW4POLY_CULL_MODE@@@Z
+EQ	EQ	009e1280	c	pickany	411	411	n	n	?PrepareForRender@CShaderRenderManager@@QAEXK@Z

@@ -1,0 +1,39 @@
+rc=145 LNK2005/LNK1169 lines=38
+00a175a0.obj : error LNK2005: "public: __thiscall CNavigatorManager::CNavigatorManager(unsigned long,unsigned long *,class CNavigatorManagerExternalInterface const &)" (??0CNavigatorManager@@QAE@KPAKABVCNavigatorManagerExternalInterface@@@Z) already defined in 00a15670.obj
+00aa7030.obj : error LNK2005: "public: __thiscall C3DMeshFileXLoader::C3DMeshFileXLoader(void)" (??0C3DMeshFileXLoader@@QAE@XZ) already defined in 00aa5c80.obj
+00aa7070.obj : error LNK2005: "public: __thiscall C3DMeshFileXLoader::C3DMeshFileXLoader(void)" (??0C3DMeshFileXLoader@@QAE@XZ) already defined in 00aa5c80.obj
+00aa70b0.obj : error LNK2005: "public: __thiscall C3DMeshFileXLoader::C3DMeshFileXLoader(void)" (??0C3DMeshFileXLoader@@QAE@XZ) already defined in 00aa5c80.obj
+00aa7120.obj : error LNK2005: "public: __thiscall C3DMeshFileXLoader::C3DMeshFileXLoader(void)" (??0C3DMeshFileXLoader@@QAE@XZ) already defined in 00aa5c80.obj
+00aa7160.obj : error LNK2005: "public: __thiscall C3DMeshFileXLoader::C3DMeshFileXLoader(void)" (??0C3DMeshFileXLoader@@QAE@XZ) already defined in 00aa5c80.obj
+00aa7460.obj : error LNK2005: "public: __thiscall C3DMeshFileXLoader::C3DMeshFileXLoader(void)" (??0C3DMeshFileXLoader@@QAE@XZ) already defined in 00aa5c80.obj
+00ad9b20.obj : error LNK2005: "public: __thiscall CVertexGroupBlock::CVertexGroupBlock(void)" (??0CVertexGroupBlock@@QAE@XZ) already defined in 00ad9030.obj
+00ada240.obj : error LNK2005: "public: __thiscall CVertexGroupBlock::CVertexGroupBlock(void)" (??0CVertexGroupBlock@@QAE@XZ) already defined in 00ad9030.obj
+00b443b0.obj : error LNK2005: "public: __thiscall CEngineStaticMapFileBlockManager::~CEngineStaticMapFileBlockManager(void)" (??1CEngineStaticMapFileBlockManager@@QAE@XZ) already defined in 00b429e0.obj
+00b98040.obj : error LNK2005: "public: __thiscall CRetailTree_erase00b97580::~CRetailTree_erase00b97580(void)" (??1CRetailTree_erase00b97580@@QAE@XZ) already defined in 00b97d90.obj
+00bcbe80.obj : error LNK2005: "public: __thiscall CEnginePrimitiveManagerSpriteTrails::CEnginePrimitiveManagerSpriteTrails(class CArray<class CEngineScene *> &)" (??0CEnginePrimitiveManagerSpriteTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) already defined in 00bca770.obj
+00bcd7a0.obj : error LNK2005: "public: __thiscall CEnginePrimitiveManagerWeaponTrails::CEnginePrimitiveManagerWeaponTrails(class CArray<class CEngineScene *> &)" (??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) already defined in 00bcc5f0.obj
+00bf7f70.obj : error LNK2005: "public: __thiscall CLandscapeBackgroundLoadTask::~CLandscapeBackgroundLoadTask(void)" (??1CLandscapeBackgroundLoadTask@@QAE@XZ) already defined in 00bf63e0.obj
+00bf8c10.obj : error LNK2005: "public: __thiscall CLandscapeBackgroundLoadTask::~CLandscapeBackgroundLoadTask(void)" (??1CLandscapeBackgroundLoadTask@@QAE@XZ) already defined in 00bf63e0.obj
+00a2db10.obj : error LNK2005: "public: virtual __thiscall C3DAnimationInfo::CAnimationData::~CAnimationData(void)" (??1CAnimationData@C3DAnimationInfo@@UAE@XZ) already defined in 00a26860.obj
+00a353f0.obj : error LNK2005: "public: virtual __thiscall C3DMeshStats::~C3DMeshStats(void)" (??1C3DMeshStats@@UAE@XZ) already defined in 00a2f190.obj
+00b83fa0.obj : error LNK2005: "public: virtual __thiscall CEngineSimulationManager::~CEngineSimulationManager(void)" (??1CEngineSimulationManager@@UAE@XZ) already defined in 00b81cf0.obj
+01211320.obj : error LNK2005: "public: struct CNamedEntry * __thiscall CNamedSet::Find(struct CString const &,long *)" (?Find@CNamedSet@@QAEPAUCNamedEntry@@ABUCString@@PAJ@Z) already defined in 00c101d0.obj
+01211476.obj : error LNK2005: "public: virtual int __thiscall CSoundEventManager::SetCaptureOutputCallback(class LHA::CCaptureOutput *)" (?SetCaptureOutputCallback@CSoundEventManager@@UAEHPAVCCaptureOutput@LHA@@@Z) already defined in 00c10c10.obj
+012114ac.obj : error LNK2005: "public: void __thiscall CEnginePrimitiveRenderer2D_00c10e50::SetLightingParameters(struct C3DVector_00c10e50 const &,struct C3DVector_00c10e50 const &,struct C3DVector_00c10e50 const &)" (?SetLightingParameters@CEnginePrimitiveRenderer2D_00c10e50@@QAEXABUC3DVector_00c10e50@@00@Z) already defined in 00c10e50.obj
+012114be.obj : error LNK2005: "public: void __thiscall CPhysicalPrimitiveMesh_00c10f40::Update(struct C3DVector_00c10f40 const &)" (?Update@CPhysicalPrimitiveMesh_00c10f40@@QAEXABUC3DVector_00c10f40@@@Z) already defined in 00c10f40.obj
+012114d0.obj : error LNK2005: "public: virtual void __thiscall CSoundEventManager::SetListenerSpatialData(class LHA::CVector const &,class LHA::CVector const &,class LHA::CVector const &)" (?SetListenerSpatialData@CSoundEventManager@@UAEXABVCVector@LHA@@00@Z) already defined in 00c10fe0.obj
+012114e2.obj : error LNK2005: "public: virtual void __thiscall CSoundEventManager::SetListenerPos(class LHA::CVector const &)" (?SetListenerPos@CSoundEventManager@@UAEXABVCVector@LHA@@@Z) already defined in 00c110a0.obj
+012125b0.obj : error LNK2005: "public: bool __thiscall CAIStateGroup_00c1df70::InitializeAndDispatch(void *,void *,void *,void *)" (?InitializeAndDispatch@CAIStateGroup_00c1df70@@QAE_NPAX000@Z) already defined in 00c1df70.obj
+01212900.obj : error LNK2005: "public: __thiscall CItemAction::CItemAction(struct CItemDispatcher *,long)" (??0CItemAction@@QAE@PAUCItemDispatcher@@J@Z) already defined in 00c1ee60.obj
+012133c0.obj : error LNK2005: "public: void __thiscall CPhysicalPlayer::Play(struct CSoundEventManager *,struct SPlayDesc *,struct CSoundEvent *,struct SSamplePlaybackPosition *,float,float)" (?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSSamplePlaybackPosition@@MM@Z) already defined in 00c271f0.obj
+01213c1a.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddSampleNameTriggers(void)" (?AddSampleNameTriggers@CBankProcessor@@QAEXXZ) already defined in 00c2e610.obj
+012140f0.obj : error LNK2005: "public: struct CEntry_00c31710 * __thiscall CAutoMapOwner_00c31710::CreateEntry(void *)" (?CreateEntry@CAutoMapOwner_00c31710@@QAEPAUCEntry_00c31710@@PAX@Z) already defined in 00c31710.obj
+012140fb.obj : error LNK2005: "public: struct CEntry_00c31710 * __thiscall CAutoMapOwner_00c31710::CreateEntry(void *)" (?CreateEntry@CAutoMapOwner_00c31710@@QAEPAUCEntry_00c31710@@PAX@Z) already defined in 00c31710.obj
+012141c0.obj : error LNK2005: "public: bool __thiscall CRemoteLoader::LoadDataFromRemote(unsigned long,unsigned long,void *)" (?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z) already defined in 00c32060.obj
+MSVCRT.lib(msvcrt.dll) : error LNK2005: "public: virtual __thiscall exception::~exception(void)" (??1exception@@UAE@XZ) already defined in LIBC.lib(stdexcpt.obj)
+MSVCRT.lib(msvcrt.dll) : error LNK2005: "public: __thiscall exception::exception(void)" (??0exception@@QAE@XZ) already defined in LIBC.lib(stdexcpt.obj)
+MSVCRT.lib(msvcrt.dll) : error LNK2005: "public: __thiscall exception::exception(class exception const &)" (??0exception@@QAE@ABV0@@Z) already defined in LIBC.lib(stdexcpt.obj)
+MSVCRT.lib(msvcrt.dll) : error LNK2005: _memmove already defined in LIBC.lib(memmove.obj)
+MSVCRT.lib(ti_inst.obj) : error LNK2005: "private: __thiscall type_info::type_info(class type_info const &)" (??0type_info@@AAE@ABV0@@Z) already defined in LIBC.lib(typinfo.obj)
+MSVCRT.lib(ti_inst.obj) : error LNK2005: "private: class type_info & __thiscall type_info::operator=(class type_info const &)" (??4type_info@@AAEAAV0@ABV0@@Z) already defined in LIBC.lib(typinfo.obj)
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ONE_11\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -33,6 +33,10 @@ public:
         CActiveSound(long sampleID, CASoundBank& bank, long sample, float startTime, bool started, bool stopping);   // 0x00AAB850
 #endif
     };
+#ifdef FABLE_RETAIL_CSOUNDEMITTERLH_REMOVEINACTIVESOUNDS_ONE
+    // Opt-in (row 0x00AABCA0). No PDB covers the module: descriptive name. Declaration only.
+    void RemoveInactiveSounds();                                                  // 0x00AABCA0
+#endif
     CSoundManagerLH*                           PManager;      // +0x04
     C3DVector                                  Position;      // +0x08
     std::list<CCountedPointer<CActiveSound> >  ActiveSounds;  // +0x14

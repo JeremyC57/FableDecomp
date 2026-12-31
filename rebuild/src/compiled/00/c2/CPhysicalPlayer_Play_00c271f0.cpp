@@ -14,7 +14,9 @@
 #include "engine/C3DVector.h"
 #define FABLE_RETAIL_CODA_API
 #define FABLE_RETAIL_CODA_SOURCE_API
+#define FABLE_RETAIL_CODA_LISTENER_API_ONE
 #include "engine/CodaPositionApi.h"
+#define FABLE_RETAIL_CSOUNDEVENTSET_ADDPLAYBACK_ONE
 #define FABLE_RETAIL_CAUDIOFORMAT_LOOP
 #define FABLE_RETAIL_CPHYSICALPLAYER_LAYOUT
 #define FABLE_RETAIL_CPHYSICALPLAYER_UPDATEMANAGERTIME
@@ -50,17 +52,13 @@ struct SCodaSampleDesc {                        // 28-byte sample description (f
     unsigned long m_loopEnd;
     long m_data;
 };
-typedef float (__stdcall* CODARangeCallback)(long, long, long, long);
 extern "C" {                                    // the CODA C API (__stdcall; nothrow under /EHsc)
 CHANDLE __stdcall CODA_BufferCreate(const SCodaSampleDesc* desc);                // 0x00C36080 (landed self row _CODA_BufferCreate@4)
-void __stdcall CODA_SetSourceRangeCallback(CHANDLE source, CODARangeCallback callback, long user);   // 0x00C33F20
-void __stdcall CODA_SetSourcePropertyFCUnlessAccepted(CHANDLE source, float value);  // 0x00C35F20
-void __stdcall CODA_SetSourcePitch(CHANDLE source, float pitch);                // 0x00C35B10
 void __stdcall CODA_SourceSetPlayCursor(CHANDLE source, unsigned long cursor);  // 0x00C35E30
 long __stdcall CODA_SourcePlay(CHANDLE source, long looping);                   // 0x00C35DD0
 }
 
-struct CPlayerList { void Add(CPhysicalPlayer* player); };   // 0x00C21E90, on the event set
+struct CCodaPlayback;                           // the other name of the player's class (libpk/CCodaPlayback.h)
 float __stdcall FullRange(long, long, long, long);    // 0x00C271B0
 
 void CPhysicalPlayer::Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundEvent* event, SSamplePlaybackPosition* start, float pitch, float gain)
@@ -125,7 +123,7 @@ void CPhysicalPlayer::Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundE
     m_length = buffer->m_format.m_length;
     m_bStarted = false;
     m_bEndTimerRunning = false;
-    reinterpret_cast<CPlayerList*>(&manager->m_events)->Add(this);
+    manager->m_events.AddPlayback(reinterpret_cast<CCodaPlayback*>(this));
     if (offset < m_length) {
         if (desc->Mode != 0) {
             if (m_b3D) {
@@ -135,14 +133,14 @@ void CPhysicalPlayer::Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundE
                 CVECTOR location;
                 memcpy(&location,&position,sizeof(location));
                 CODA_3DSourceSetPosition(m_pSource,&location);
-                CODA_SetSourceRangeCallback(m_pSource, FullRange, 0);
+                CODA_3DSourceSetDistanceCallback(m_pSource, reinterpret_cast<float (__stdcall*)(void*, void*, float, unsigned int)>(FullRange), 0);
             }
         } else {
-            CODA_SetSourcePropertyFCUnlessAccepted(m_pSource, desc->Pan);
+            CODA_2DSourceSetPan(m_pSource, desc->Pan);
         }
         UpdateManagerTime(manager);
         CODA_SourceSetGain(m_pSource, 0.0f);
-        CODA_SetSourcePitch(m_pSource, pitch);
+        CODA_SourceSetPitch(m_pSource, pitch);
         CODA_SourceSetBuffer(m_pSource, m_pSample);
         CODA_SourceSetPlayCursor(m_pSource, offset);
         manager->Resources->UpdateSourcePositions();

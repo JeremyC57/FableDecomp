@@ -1,0 +1,4 @@
+# leaf ?SetListenerSpatialData@CSoundEventManager@@UAEXABVCVector@LHA@@00@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1493
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetListenerSpatialData@CSoundEventManager@@UAEXABVCVector@LHA@@00@Z

@@ -1,0 +1,13 @@
+??0?$pair@VCCharString@@M@std@@QAE@ABVCCharString@@ABM@Z
+??0C3DVector@@QAE@ABV0@@Z
+??1?$CCountedPointer@$$CBVC3DAnimFileHelpersChunk@@@@QAE@XZ
+??1?$CCountedPointer@$$CBVC3DAnimFileMovementVectorChunk@@@@QAE@XZ
+??1?$CCountedPointer@$$CBVC3DAnimFileRootChunk@@@@QAE@XZ
+??1?$CCountedPointer@$$CBVC3DAnimFileTimingEventChunk@@@@QAE@XZ
+??1?$pair@VCCharString@@M@std@@QAE@XZ
+??4?$CCountedPointer@$$CBVC3DAnimFileTimingEventChunk@@@@QAEAAV0@ABV0@@Z
+??C?$CCountedPointer@$$CBVC3DAnimFileHelpersChunk@@@@QBEPBVC3DAnimFileHelpersChunk@@XZ
+??C?$CCountedPointer@$$CBVC3DAnimFileMovementVectorChunk@@@@QBEPBVC3DAnimFileMovementVectorChunk@@XZ
+??C?$CCountedPointer@$$CBVC3DAnimFileTimingEventChunk@@@@QBEPBVC3DAnimFileTimingEventChunk@@XZ
+?AddTimingEvent@C3DAnimationStats@@QAEXVCCharString@@M@Z
+?ReleaseData@?$CCountedPointer@$$CBVC3DAnimFileTimingEventChunk@@@@QAEXXZ

@@ -1,5 +1,5 @@
 // C3DAnimationStats::InitialiseStats(const C3DAnimFile&, EAnimationType) -- type, loop flag and duration from the root chunk, the movement vector and every timing event from its helpers chunk
-// Leaf: InitialiseStats
+// Leaf: ?InitialiseStats@C3DAnimationStats@@QAEXABVC3DAnimFile@@W4EAnimationType@@@Z
 // NF166 (round 10, q4205 / q4206 / q4207-family / q4208): the root / helpers / movement / timing-event accessors respelled in place to the
 //   const overloads retail calls (Ego_r.pdb + FableWin.pdb QBE spellings returning CCountedPointer<const T>; the landed self rows 0x00A537F0,
 //   0x00A99390, 0x00AAE5B0, 0x00AAE7B0, 0x00AAE840 carry them; the non-const overloads are the separate retail bodies 0x00AAE520 /
@@ -20,6 +20,8 @@
 //          copy (`mov ecx,edi`) after that store. Two CCharString copies: the parameter and the pair handed to insert.
 void operator delete(void* p);
 #include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
 class CCharString {
 public:
     void* Data;
@@ -57,24 +59,6 @@ class C3DAnimFile {
 public:
     CCountedPointer<const C3DAnimFileRootChunk> GetRoot() const;    // 0x00A537F0
 };
-namespace std {
-template <class A, class B> struct pair {
-    A first;
-    B second;
-    pair(const A& a, const B& b) : first(a), second(b) {}
-    template <class C, class D> pair(const pair<C, D>& p) : first(p.first), second(p.second) {}
-};
-template <class A, class B> inline pair<A, B> make_pair(const A& a, const B& b) { return pair<A, B>(a, b); }
-}
-class CEventMap {
-public:
-    typedef std::pair<CCharString, float> value_type;
-    struct iterator { void* _M_node; };
-    void* _M_header;
-    unsigned long _M_node_count;
-    long _M_key_compare;
-    iterator insert(const value_type& value);   // 0x00A54B50
-};
 enum EAnimationType { ANIMATION_TYPE_NONE };
 #pragma pack(push, 2)
 class C3DAnimationStats {
@@ -87,9 +71,9 @@ public:
     bool MovementFlag;           // +0x11
     C3DVector MovementVector;    // +0x12
     short _pad1e;
-    CEventMap TimingEvents;      // +0x20
+    std::multimap<CCharString, float> TimingEvents;      // +0x20
     void InitialiseStats(const C3DAnimFile& file, EAnimationType type);
-    void AddTimingEvent(CCharString name, float time) { TimingEvents.insert(std::pair<CCharString, float>(name, time)); }
+    void AddTimingEvent(CCharString name, float time) { TimingEvents.insert(std::pair<const CCharString, float>(name, time)); }
 };
 #pragma pack(pop)
 

@@ -1,5 +1,5 @@
-// CCountedPointer<CUnprovenPointee_00a94c70>::~CCountedPointer() -- release one counted pointer
-// Leaf: ??1?$CCountedPointer@VCUnprovenPointee_00a94c70@@@@QAE@XZ
+// CCountedPointer<C3DMeshPartitionElement>::~CCountedPointer() -- release one counted pointer
+// Leaf: ??1?$CCountedPointer@VC3DMeshPartitionElement@@@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A94C70, 53 bytes. Callees: the count block's DeleteFunc (indirect), operator delete 0x00BFE9BC.
 //
 // The shared count block's RefCount drops by one; at zero its DeleteFunc runs on the block's Data and the block is
@@ -9,5 +9,5 @@
 // T unresolved: no typed caller with PDB evidence names the pointee, so a stand-in pointee class carries it (CUnproven<Kind>_<addr>, EXTRA_RULES 2026-10-28).
 // Matching: `this` in ecx; DeleteFunc is __fastcall (Data in ecx); the block goes back through operator delete.
 #include "engine/CCountedPointer.h"
-class CUnprovenPointee_00a94c70;
-template CCountedPointer<CUnprovenPointee_00a94c70>::~CCountedPointer();
+class C3DMeshPartitionElement;
+template CCountedPointer<C3DMeshPartitionElement>::~CCountedPointer();

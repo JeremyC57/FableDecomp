@@ -1,0 +1,8 @@
+selection	2	2	same
+size	86	86	same
+value	0	0	same
+bytes	a076334d99f427f5bf63bd6ffeb0ad75c216af29	a076334d99f427f5bf63bd6ffeb0ad75c216af29	same
+relocs	2	2	same
+  reloc	+1b	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+4d	type 20	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VC3DDummyObject@@@2@ABU32@ABU__false_type@2@I_N@Z
+IDENTICAL

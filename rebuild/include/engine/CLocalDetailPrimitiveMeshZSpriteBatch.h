@@ -114,6 +114,10 @@ private:
 #ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_COBJECT_DTOR_DECL
 private:
 #endif
+#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_SETUPPRIMITIVEDESC_ONE
+    // Opt-in (row 0x00BFACC0): the private member of Ego_r.pdb and FableWin.pdb, retail 0x00BF9FA0. Declaration only; the row defines the description.
+    struct NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc SetupPrimitiveDesc();
+#endif
     CObject* Objects;
     NEnginePrimitiveManagerRepeatedZSprites::CObjectEntry* ZSpriteEntries;
     long ObjectCount;

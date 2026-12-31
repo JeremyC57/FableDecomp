@@ -22696,7 +22696,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a37850'
-        Module = '_global'
+        Module = 'CClassTypeInfo'
         Source = '00/a3/CEngineSubPrimitiveText_scalardeletingdestructor_00a37850.cpp'
         TestSource = '00/a3/CEngineSubPrimitiveText_scalardeletingdestructor_00a37850_test.cpp'
         PassPattern = 'AUTO_TINY_00a37850_TEST PASS'
@@ -32866,7 +32866,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1b460'
-        Module = 'CAIStateGroup_HoverHornetQueen'
+        Module = 'PKCStaticQueue<SFileRequest>'
         Source = '00/c1/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointa_00c1b460.cpp'
         TestSource = '00/c1/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointa_00c1b460_test.cpp'
         PassPattern = 'HHQNEXTPT_OK'
@@ -41548,7 +41548,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c21e90'
-        Module = 'CIsThingAlive'
+        Module = 'CSoundEventSet'
         Source = '00/c2/CIsThingAlive_operator_00c21e90.cpp'
         TestSource = '00/c2/CIsThingAlive_operator_00c21e90_test.cpp'
         PassPattern = 'RB_c21e90_OK'
@@ -46420,28 +46420,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a0a840'
-        Module = 'std'
+        Module = 'std::_List_base<CMeshBankManager::CMeshDataBankInfo, std::allocator<CMeshBankManager::CMeshDataBankInfo>>'
         Source = '00/a0/std_list_T_00a0a840_dtor_00a0a840.cpp'
         TestSource = '00/a0/std_list_T_00a0a840_dtor_00a0a840_test.cpp'
         PassPattern = '00a0a840_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a0a880'
-        Module = 'std'
+        Module = 'std::list<CMeshBankManager::CMeshDataBankInfo, std::allocator<CMeshBankManager::CMeshDataBankInfo>>'
         Source = '00/a0/std_list_T_00a0a880_dtor_00a0a880.cpp'
         TestSource = '00/a0/std_list_T_00a0a880_dtor_00a0a880_test.cpp'
         PassPattern = '00a0a880_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a17510'
-        Module = 'std'
+        Module = 'std::_List_base<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap>>'
         Source = '00/a1/std_list_T_00a17510_dtor_00a17510.cpp'
         TestSource = '00/a1/std_list_T_00a17510_dtor_00a17510_test.cpp'
         PassPattern = '00a17510_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a17570'
-        Module = 'std'
+        Module = 'std::list<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap>>'
         Source = '00/a1/stdlistCNavQuadTreeMapstdallocatorCNavQuadTreeMap_list_00a17570.cpp'
         TestSource = '00/a1/stdlistCNavQuadTreeMapstdallocatorCNavQuadTreeMap_list_00a17570_test.cpp'
         PassPattern = '00a17570_TEST PASS'
@@ -46861,7 +46861,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af3bf0'
-        Module = 'CVectorMap<T_16_00af3bf0>'
+        Module = 'CVectorMap<CCharString, NParticleEngine::CRegisteredPSCInfo, CKeyPairCompareLess<CCharString, NParticleEngine::CRegisteredPSCInfo>>'
         Source = '00/af/CVectorMap_T_16_00af3bf0_Sort_00af3bf0.cpp'
         TestSource = '00/af/CVectorMap_T_16_00af3bf0_Sort_00af3bf0_test.cpp'
         PassPattern = '00af3bf0_TEST PASS'
@@ -46959,7 +46959,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b83950'
-        Module = 'std'
+        Module = 'std::list<CIVCountedPointer<CEnginePrimitiveSimulationInfo>, std::allocator<CIVCountedPointer<CEnginePrimitiveSimulationInfo>>>'
         Source = '00/b8/std_list_T_00b83950_dtor_00b83950.cpp'
         TestSource = '00/b8/std_list_T_00b83950_dtor_00b83950_test.cpp'
         PassPattern = '00b83950_TEST PASS'
@@ -47654,7 +47654,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c20370'
-        Module = 'CTCScriptedControl'
+        Module = '_global'
         Source = '00/c2/CTCScriptedControl_IsActive_00c20370.cpp'
         TestSource = '00/c2/CTCScriptedControl_IsActive_00c20370_test.cpp'
         PassPattern = 'ISACTIVE_OK'
@@ -62714,7 +62714,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c42fe0'
-        Module = 'CEngine'
+        Module = 'CCodaSource'
         Source = '00/c4/CEngine_Enable2DSceneRendering_00c42fe0.cpp'
         TestSource = '00/c4/CEngine_Enable2DSceneRendering_00c42fe0_test.cpp'
         PassPattern = 'BEHAVIOR_OK'
@@ -67954,7 +67954,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c25a20'
-        Module = 'CVtable_012b3fa0'
+        Module = 'PKCTimerManager'
         Source = '00/c2/OnPostParentRelocation_OnPostParentRelocation_00c25a20.cpp'
         TestSource = '00/c2/OnPostParentRelocation_OnPostParentRelocation_00c25a20_test.cpp'
         PassPattern = 'OK_00c25a20'
@@ -87764,14 +87764,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00adc830'
-        Module = 'std'
+        Module = 'std::_List_base<CVertexGroupBlock, std::allocator<CVertexGroupBlock>>'
         Source = '00/ad/std_list_T_00adc830_dtor_00adc830.cpp'
         TestSource = '00/ad/std_list_T_00adc830_dtor_00adc830_test.cpp'
         PassPattern = '00adc830_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00adc950'
-        Module = 'std'
+        Module = 'std::list<CVertexGroupBlock, std::allocator<CVertexGroupBlock>>'
         Source = '00/ad/std_list_T_00adc950_dtor_00adc950.cpp'
         TestSource = '00/ad/std_list_T_00adc950_dtor_00adc950_test.cpp'
         PassPattern = '00adc950_TEST PASS'
@@ -87834,7 +87834,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b83820'
-        Module = 'std'
+        Module = 'std::_List_base<CIVCountedPointer<CEnginePrimitiveSimulationInfo>, std::allocator<CIVCountedPointer<CEnginePrimitiveSimulationInfo>>>'
         Source = '00/b8/std_list_T_00b83820_dtor_00b83820.cpp'
         TestSource = '00/b8/std_list_T_00b83820_dtor_00b83820_test.cpp'
         PassPattern = '00b83820_TEST PASS'
@@ -88326,7 +88326,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a61d20'
-        Module = '_global'
+        Module = 'std::_List_base<CBusyResourceManager::CPendingQuery, std::allocator<CBusyResourceManager::CPendingQuery>>'
         Source = '00/a6/CGuiControlTreePane_SortTreeRecursively_00a61d20.cpp'
         TestSource = '00/a6/CGuiControlTreePane_SortTreeRecursively_00a61d20_test.cpp'
         PassPattern = 'PASS_00a61d20'
@@ -90163,7 +90163,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af3c10'
-        Module = '_global'
+        Module = 'CVectorMap<CCharString, NParticleEngine::CRegisteredPSCInfo, CKeyPairCompareLess<CCharString, NParticleEngine::CRegisteredPSCInfo>>'
         Source = '00/af/CTCVillage_OnInitialActivate_00af3c10.cpp'
         TestSource = '00/af/CTCVillage_OnInitialActivate_00af3c10_test.cpp'
         PassPattern = 'PASS_00af3c10'
@@ -116478,7 +116478,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1bec0'
-        Module = 'CEngineInternalPrimitiveBase'
+        Module = 'CAudioResources'
         Source = '00/c1/CEngineInternalPrimitiveBase_AddChildPrimitive_00c1bec0.cpp'
         TestSource = '00/c1/CEngineInternalPrimitiveBase_AddChildPrimitive_00c1bec0_test.cpp'
         PassPattern = 'PASS_00c1bec0'
@@ -152081,7 +152081,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b97d90'
-        Module = 'CRetailTree_erase00b97580'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CCountedPointer<CEngineSceneMap>>, std::_Select1st<std::pair<long const, CCountedPointer<CEngineSceneMap>>>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>'
         Source = '00/b9/CRetailTreeerase00b97580_CRetailTreeerase00b97580_00b97d90.cpp'
         TestSource = '00/b9/CRetailTreeerase00b97580_CRetailTreeerase00b97580_00b97d90_test.cpp'
         PassPattern = '00b97d90_TEST PASS'
@@ -152866,7 +152866,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b98040'
-        Module = 'CRetailTree_erase00b97580'
+        Module = 'std::map<long, CCountedPointer<CEngineSceneMap>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>'
         Source = '00/b9/CRetailTreeerase00b97580_CRetailTreeerase00b97580_00b98040.cpp'
         TestSource = '00/b9/CRetailTreeerase00b97580_CRetailTreeerase00b97580_00b98040_test.cpp'
         PassPattern = '00b98040_TEST PASS'
@@ -168782,7 +168782,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bf3290'
-        Module = 'CEngineDynamic3DResource'
+        Module = 'CEngineDynamic3DResource<CIndexBuffer, 3>'
         Source = '00/bf/CEngineDynamic3DResource_CEngineDynamic3DResource_00bf3290.cpp'
         TestSource = '00/bf/CEngineDynamic3DResource_CEngineDynamic3DResource_00bf3290_test.cpp'
         PassPattern = '00bf3290_TEST PASS'
@@ -168993,7 +168993,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b83520'
-        Module = 'std::_Rb_tree<unsigned_long,_struct_std::pair<unsigned_long_const,_class_CArray<class_C3DVector>>,_struct_std::_Select1st<struct_std::pair<unsigned_long_const,_class_CArray<class_C3DVector>>>,_struct_std::less<unsigned_long>,_class_std::allocator<struct_std::pair<unsigned_long_const,_class_CArray<class_C3DVector>>>>'
+        Module = 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>'
         Source = '00/b8/CRetailTreeulongkey_find_00b83520.cpp'
         TestSource = '00/b8/CRetailTreeulongkey_find_00b83520_test.cpp'
         PassPattern = '00b83520_TEST PASS'
@@ -171078,7 +171078,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af3b70'
-        Module = '_global'
+        Module = 'std'
         Source = '00/af/global_SortSElement1600af3b70_00af3b70.cpp'
         TestSource = '00/af/global_SortSElement1600af3b70_00af3b70_test.cpp'
         PassPattern = '00af3b70_TEST PASS'
@@ -171276,7 +171276,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aea880'
-        Module = '_global'
+        Module = 'std'
         Source = '00/ae/global_SortSElement1200aea880_00aea880.cpp'
         TestSource = '00/ae/global_SortSElement1200aea880_00aea880_test.cpp'
         PassPattern = '00aea880_TEST PASS'
@@ -171517,7 +171517,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aea680'
-        Module = '_global'
+        Module = 'std'
         Source = '00/ae/global_FinalInsertionSortSElement1200aea680_00aea680.cpp'
         TestSource = '00/ae/global_FinalInsertionSortSElement1200aea680_00aea680_test.cpp'
         PassPattern = '00aea680_TEST PASS'
@@ -177065,7 +177065,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b44170'
-        Module = '_global'
+        Module = 'std::vector<CEngineMap *, std::allocator<CEngineMap *>>'
         Source = '00/b4/global_ResizeCRetailVector00b44170_00b44170.cpp'
         TestSource = '00/b4/global_ResizeCRetailVector00b44170_00b44170_test.cpp'
         PassPattern = '00b44170_TEST PASS'
@@ -191591,7 +191591,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10f40'
-        Module = '_unattributed'
+        Module = 'CSoundEventManager'
         Source = '00/c1/unattributed_Update00c10f40_00c10f40.cpp'
         TestSource = '00/c1/unattributed_Update00c10f40_00c10f40_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -192471,7 +192471,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a74c60'
-        Module = 'CArray<SElement16>'
+        Module = 'CArray<C2DLineF>'
         Source = '00/a7/CArraySElement16_DeallocateMemory_00a74c60.cpp'
         TestSource = '00/a7/CArraySElement16_DeallocateMemory_00a74c60_test.cpp'
         PassPattern = '00a74c60_TEST PASS'
@@ -194867,7 +194867,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10e50'
-        Module = 'CEnginePrimitiveRenderer2D'
+        Module = 'CSoundEventManager'
         Source = '00/c1/CEnginePrimitiveRenderer2D_SetLightingParameters00c10e50_00c10e50.cpp'
         TestSource = '00/c1/CEnginePrimitiveRenderer2D_SetLightingParameters00c10e50_00c10e50_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -196313,7 +196313,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c338c0'
-        Module = 'CScriptRenderBinding_00c338c0'
+        Module = '_global'
         Source = '00/c3/CScriptRenderBinding00c338c0_SetTargetPosition_00c338c0.cpp'
         TestSource = '00/c3/CScriptRenderBinding00c338c0_SetTargetPosition_00c338c0_test.cpp'
         PassPattern = '00c338c0_TEST PASS'
@@ -196355,7 +196355,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b670'
-        Module = 'CShaderResourceList_00c3b670'
+        Module = 'CEventRecord'
         Source = '00/c3/CShaderResourceList00c3b670_CShaderResourceList00c3b670_00c3b670.cpp'
         TestSource = '00/c3/CShaderResourceList00c3b670_CShaderResourceList00c3b670_00c3b670_test.cpp'
         PassPattern = '00c3b670_TEST PASS'
@@ -200268,7 +200268,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c445c0'
-        Module = 'CRenderSetting_00c445c0'
+        Module = 'CCoda2DSource'
         Source = '00/c4/CRenderSetting00c445c0_SetValue_00c445c0.cpp'
         TestSource = '00/c4/CRenderSetting00c445c0_SetValue_00c445c0_test.cpp'
         PassPattern = '00c445c0_TEST PASS'
@@ -201636,7 +201636,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b98230'
-        Module = 'CEntryListOwner_00b98230'
+        Module = 'std::pair<long const, std::map<long, CCountedPointer<CEngineSceneMap>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>>'
         Source = '00/b9/CEntryListOwner00b98230_scalardeletingdestructor_00b98230.cpp'
         TestSource = '00/b9/CEntryListOwner00b98230_scalardeletingdestructor_00b98230_test.cpp'
         PassPattern = '00b98230_TEST PASS'
@@ -204799,7 +204799,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a16960'
-        Module = 'SNamedRecord_00a16960'
+        Module = 'CNavQuadTreeMap'
         Source = '00/a1/SNamedRecord00a16960_SNamedRecord00a16960_00a16960.cpp'
         TestSource = '00/a1/SNamedRecord00a16960_SNamedRecord00a16960_00a16960_test.cpp'
         PassPattern = '00a16960_TEST PASS'
@@ -206566,7 +206566,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a8ef50'
-        Module = 'CGroupFlagOwner_00a8ef50'
+        Module = 'N3DPrimitive::CDeviceIndependent'
         Source = '00/a8/CGroupFlagOwner00a8ef50_MarkGroups_00a8ef50.cpp'
         TestSource = '00/a8/CGroupFlagOwner00a8ef50_MarkGroups_00a8ef50_test.cpp'
         PassPattern = '00a8ef50_TEST PASS'
@@ -207471,7 +207471,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b836e0'
-        Module = 'CRetailList_00b836e0'
+        Module = 'std::_List_base<CIVCountedPointer<CEnginePrimitiveSimulationInfo>, std::allocator<CIVCountedPointer<CEnginePrimitiveSimulationInfo>>>'
         Source = '00/b8/CRetailList00b836e0_Clear_00b836e0.cpp'
         TestSource = '00/b8/CRetailList00b836e0_Clear_00b836e0_test.cpp'
         PassPattern = '00b836e0_TEST PASS'
@@ -210587,7 +210587,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b31c10'
-        Module = 'std::vector<CEngineCamera::CDebugScriptElement>'
+        Module = 'std::vector<CEngineCamera::CDebugScriptElement, std::allocator<CEngineCamera::CDebugScriptElement>>'
         Source = '00/b3/STLvectorCEngineCameraCDebugScriptElement_pushback_00b31c10.cpp'
         TestSource = '00/b3/STLvectorCEngineCameraCDebugScriptElement_pushback_00b31c10_test.cpp'
         PassPattern = '00b31c10_TEST PASS'
@@ -211106,7 +211106,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b93df0'
-        Module = 'CSkeletalMorphResourceManager'
+        Module = 'CEngineScene'
         Source = '00/b9/CSkeletalMorphResourceManager_UnloadBoneConfigs_00b93df0.cpp'
         TestSource = '00/b9/CSkeletalMorphResourceManager_UnloadBoneConfigs_00b93df0_test.cpp'
         PassPattern = '00b93df0_TEST PASS'
@@ -217900,7 +217900,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a72b90'
-        Module = 'CVectorMap_NamedRecord16'
+        Module = 'CVectorMap<CCharString, C3DHelperPoint, CCompareString<C3DHelperPoint>>'
         Source = '00/a7/CVectorMapNamedRecord16_Add_00a72b90.cpp'
         TestSource = '00/a7/CVectorMapNamedRecord16_Add_00a72b90_test.cpp'
         PassPattern = '00a72b90_TEST PASS'
@@ -224072,7 +224072,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a17480'
-        Module = 'std::list<CNavQuadTreeMap>'
+        Module = 'std::list<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap>>'
         Source = '00/a1/stdlistCNavQuadTreeMap_insert_00a17480.cpp'
         TestSource = '00/a1/stdlistCNavQuadTreeMap_insert_00a17480_test.cpp'
         PassPattern = '00a17480_TEST PASS'
@@ -229454,7 +229454,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00adf460'
-        Module = 'CMovableResource'
+        Module = 'CParticleProgram'
         Source = '00/ad/CMovableResource_AllocateParticles_00adf460.cpp'
         TestSource = '00/ad/CMovableResource_AllocateParticles_00adf460_test.cpp'
         PassPattern = '00adf460_TEST PASS'
@@ -231322,7 +231322,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a72690'
-        Module = 'CSkeletalMorphEntryVector'
+        Module = 'std::vector<std::pair<CCharString, C3DHelperPoint>, std::allocator<std::pair<CCharString, C3DHelperPoint>>>'
         Source = '00/a7/CSkeletalMorphEntryVector_pushback_00a72690.cpp'
         TestSource = '00/a7/CSkeletalMorphEntryVector_pushback_00a72690_test.cpp'
         PassPattern = '00a72690_TEST PASS'
@@ -231554,14 +231554,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b21450'
-        Module = 'NParticleEngine::CSplinePosParamData'
+        Module = 'NParticleEngine::CPSCSplineBase::CSplinePosParamData'
         Source = '00/b2/NParticleEngineCSplinePosParamData_GetClosestParameterisedControlPoints_00b21450.cpp'
         TestSource = '00/b2/NParticleEngineCSplinePosParamData_GetClosestParameterisedControlPoints_00b21450_test.cpp'
         PassPattern = '00b21450_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00b214c0'
-        Module = 'NParticleEngine::CSplinePosParamData'
+        Module = 'NParticleEngine::CPSCSplineBase::CSplinePosParamData'
         Source = '00/b2/NParticleEngineCSplinePosParamData_GetClosestParameterisedControlPoints_00b214c0.cpp'
         TestSource = '00/b2/NParticleEngineCSplinePosParamData_GetClosestParameterisedControlPoints_00b214c0_test.cpp'
         PassPattern = '00b214c0_TEST PASS'
@@ -231736,7 +231736,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a8ea70'
-        Module = 'CStaticBlock'
+        Module = 'N3DPrimitive::CStaticBlock'
         Source = '00/a8/CStaticBlock_LoadBinary_00a8ea70.cpp'
         TestSource = '00/a8/CStaticBlock_LoadBinary_00a8ea70_test.cpp'
         PassPattern = '00a8ea70_TEST PASS'
@@ -248547,7 +248547,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00acd900'
-        Module = 'COptimisedPrimitive'
+        Module = 'QuadricOptimiserInternals::COptimisedPrimitive'
         Source = '00/ac/COptimisedPrimitive_DetectFoldOver_00acd900.cpp'
         TestSource = '00/ac/COptimisedPrimitive_DetectFoldOver_00acd900_test.cpp'
         PassPattern = '00acd900_TEST PASS'
@@ -251742,7 +251742,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aeef40'
-        Module = 'CParticleEmitterManager'
+        Module = 'NParticleEngine::CParticleEmitter'
         Source = '00/ae/CGuiVarTransferStruct_Add_00aeef40.cpp'
         TestSource = '00/ae/CGuiVarTransferStruct_Add_00aeef40_test.cpp'
         PassPattern = '00aeef40_TEST PASS'
@@ -254320,7 +254320,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c404f0'
-        Module = 'COrientedEngineObject'
+        Module = 'CCodaListener'
         Source = '00/c4/COrientedEngineObject_SetOrientationVectors_00c404f0.cpp'
         TestSource = '00/c4/COrientedEngineObject_SetOrientationVectors_00c404f0_test.cpp'
         PassPattern = '00c404f0_TEST PASS'
@@ -258485,14 +258485,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a8e8a0'
-        Module = 'CBaseBlock'
+        Module = 'N3DPrimitive::CBaseBlock'
         Source = '00/a8/CBaseBlock_LoadBinary_00a8e8a0.cpp'
         TestSource = '00/a8/CBaseBlock_LoadBinary_00a8e8a0_test.cpp'
         PassPattern = '00a8e8a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a8eb10'
-        Module = 'CAnimatedBlock'
+        Module = 'N3DPrimitive::CAnimatedBlock'
         Source = '00/a8/CAnimatedBlock_LoadBinary_00a8eb10.cpp'
         TestSource = '00/a8/CAnimatedBlock_LoadBinary_00a8eb10_test.cpp'
         PassPattern = '00a8eb10_TEST PASS'
@@ -263916,7 +263916,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bde680'
-        Module = 'CObjectTypeCollection'
+        Module = 'CLocalDetailCacheMap::CObjectTypeCollection'
         Source = '00/bd/CObjectTypeCollection_Load_00bde680.cpp'
         TestSource = '00/bd/CObjectTypeCollection_Load_00bde680_test.cpp'
         PassPattern = '00bde680_TEST PASS'
@@ -280124,14 +280124,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af2c50'
-        Module = 'CVectorMap<unsigned_long'
+        Module = 'CVectorMap<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long>>'
         Source = '00/af/CVectorMapunsignedlong_LowerBound_00af2c50.cpp'
         TestSource = '00/af/CVectorMapunsignedlong_LowerBound_00af2c50_test.cpp'
         PassPattern = '00af2c50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00b05890'
-        Module = 'CVectorMap<unsigned_long'
+        Module = 'CVectorMap<unsigned long, C3DVector, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long>>'
         Source = '00/b0/CVectorMapunsignedlong_LowerBound_00b05890.cpp'
         TestSource = '00/b0/CVectorMapunsignedlong_LowerBound_00b05890_test.cpp'
         PassPattern = '00b05890_TEST PASS'
@@ -283902,7 +283902,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a314e0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a3/global_CopyBackwardPairULongDummyObject00a314e0_00a314e0.cpp'
         TestSource = '00/a3/global_CopyBackwardPairULongDummyObject00a314e0_00a314e0_test.cpp'
         PassPattern = '00a314e0_TEST PASS'
@@ -284334,7 +284334,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00adc0d0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/ad/global_CopySArrayTreePair1800adc0d0_00adc0d0.cpp'
         TestSource = '00/ad/global_CopySArrayTreePair1800adc0d0_00adc0d0_test.cpp'
         PassPattern = '00adc0d0_TEST PASS'
@@ -287942,7 +287942,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a54b50'
-        Module = 'CTimingEventMap_00a54b50'
+        Module = 'std::_Rb_tree<CCharString, std::pair<CCharString const, float>, std::_Select1st<std::pair<CCharString const, float>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, float>>>'
         Source = '00/a5/CTimingEventMap00a54b50_insertequal_00a54b50.cpp'
         TestSource = '00/a5/CTimingEventMap00a54b50_insertequal_00a54b50_test.cpp'
         PassPattern = '00a54b50_TEST PASS'
@@ -288022,9 +288022,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c29480'
-        Module = 'CVector_ulong_00c29480'
+        Module = 'std::vector<PKCHandleBasedMemoryPool::CHeader *, std::allocator<PKCHandleBasedMemoryPool::CHeader *>>'
         Source = '00/c2/CVectorulong00c29480_Ucopy_00c29480.cpp'
         TestSource = '00/c2/CVectorulong00c29480_Ucopy_00c29480_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00c29480_TEST PASS'
     }
     [pscustomobject]@{
@@ -302915,7 +302916,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a72700'
-        Module = 'std::vector<pair<CCharString,C3DDummyObject>>'
+        Module = 'std::vector<std::pair<CCharString, C3DDummyObject>, std::allocator<std::pair<CCharString, C3DDummyObject>>>'
         Source = '00/a7/STLvectorpairCCharStringC3DDummyObject_pushback_00a72700.cpp'
         TestSource = '00/a7/STLvectorpairCCharStringC3DDummyObject_pushback_00a72700_test.cpp'
         PassPattern = '00a72700_TEST PASS'
@@ -303954,7 +303955,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00adcb90'
-        Module = 'std::vector<CVertexGroupBlock>'
+        Module = 'std::vector<CVertexGroupBlock, std::allocator<CVertexGroupBlock>>'
         Source = '00/ad/STLvectorCVertexGroupBlock_reserve_00adcb90.cpp'
         TestSource = '00/ad/STLvectorCVertexGroupBlock_reserve_00adcb90_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -304816,7 +304817,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b31b10'
-        Module = 'std::vector'
+        Module = 'std::vector<CEngineCamera::CDebugScriptElement, std::allocator<CEngineCamera::CDebugScriptElement>>'
         Source = '00/b3/STLvector_Minsertoverflow_00b31b10.cpp'
         TestSource = '00/b3/STLvector_Minsertoverflow_00b31b10_test.cpp'
         PassPattern = '00b31b10_TEST PASS'
@@ -306085,7 +306086,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c138f0'
-        Module = 'std::vector'
+        Module = 'std::vector<PKCRequest *, std::allocator<PKCRequest *>>'
         Source = '00/c1/stdvector_Xlen_00c138f0.cpp'
         TestSource = '00/c1/stdvector_Xlen_00c138f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc /MD'
@@ -306108,7 +306109,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1c280'
-        Module = 'CAudioListener'
+        Module = 'CAudioResources'
         Source = '00/c1/CAudioListener_Update_00c1c280.cpp'
         TestSource = '00/c1/CAudioListener_Update_00c1c280_test.cpp'
         PassPattern = '00c1c280_TEST PASS'
@@ -306220,7 +306221,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1ee60'
-        Module = 'CItemAction'
+        Module = 'CEventTriggerRef'
         Source = '00/c1/CItemAction_CItemAction_00c1ee60.cpp'
         TestSource = '00/c1/CItemAction_CItemAction_00c1ee60_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -306236,7 +306237,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1f320'
-        Module = 'CItemAction'
+        Module = 'CEventTriggerRef'
         Source = '00/c1/CItemAction_SetTypeBits_00c1f320.cpp'
         TestSource = '00/c1/CItemAction_SetTypeBits_00c1f320_test.cpp'
         PassPattern = '00c1f320_TEST PASS'
@@ -325977,7 +325978,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af0fa0'
-        Module = 'std::vector'
+        Module = 'std::vector<CCountedPointer<NParticleEngine::CParticleSystem>, std::allocator<CCountedPointer<NParticleEngine::CParticleSystem>>>'
         Source = '00/af/stdvector_Minsertoverflow_00af0fa0.cpp'
         TestSource = '00/af/stdvector_Minsertoverflow_00af0fa0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -338345,7 +338346,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aacbb0'
-        Module = 'std::list<CCountedPointer<CUnprovenPointee_00aacbb0> >'
+        Module = 'std::list<CCountedPointer<CSoundEmitterLH::CActiveSound>, std::allocator<CCountedPointer<CSoundEmitterLH::CActiveSound>>>'
         Source = '00/aa/stdlistCCountedPointerCUnprovenPointee00aacbb0_erase_00aacbb0.cpp'
         TestSource = '00/aa/stdlistCCountedPointerCUnprovenPointee00aacbb0_erase_00aacbb0_test.cpp'
         PassPattern = '00aacbb0_TEST PASS'
@@ -338818,7 +338819,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c17850'
-        Module = 'PKCAutoDelete<CUnprovenPKObject_00c17850>'
+        Module = 'PKCAutoDelete<CBankData>'
         Source = '00/c1/PKCAutoDeleteCUnprovenPKObject00c17850_Release_00c17850.cpp'
         TestSource = '00/c1/PKCAutoDeleteCUnprovenPKObject00c17850_Release_00c17850_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -342024,7 +342025,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad9720'
-        Module = 'CArray<CVertexGroupBlock>'
+        Module = 'CVertexGroupBlockList'
         Source = '00/ad/CArrayCVertexGroupBlock_pushback_00ad9720.cpp'
         TestSource = '00/ad/CArrayCVertexGroupBlock_pushback_00ad9720_test.cpp'
         PassPattern = '00ad9720_TEST PASS'
@@ -342537,35 +342538,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1ebc0'
-        Module = 'CPtrArray<CUIComponentBase*>'
+        Module = 'CPtrArray<CSample *>'
         Source = '00/c1/CPtrArrayCUIComponentBase_Add_00c1ebc0.cpp'
         TestSource = '00/c1/CPtrArrayCUIComponentBase_Add_00c1ebc0_test.cpp'
         PassPattern = '00c1ebc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1f380'
-        Module = 'CItemAction'
+        Module = 'CEventTriggerRef'
         Source = '00/c1/CItemAction_SetVariant2_00c1f380.cpp'
         TestSource = '00/c1/CItemAction_SetVariant2_00c1f380_test.cpp'
         PassPattern = '00c1f380_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1f3c0'
-        Module = 'CItemAction'
+        Module = 'CEventTriggerRef'
         Source = '00/c1/CItemAction_SetFamily2_00c1f3c0.cpp'
         TestSource = '00/c1/CItemAction_SetFamily2_00c1f3c0_test.cpp'
         PassPattern = '00c1f3c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1f400'
-        Module = 'CItemAction'
+        Module = 'CEventTriggerRef'
         Source = '00/c1/CItemAction_SetVariant1_00c1f400.cpp'
         TestSource = '00/c1/CItemAction_SetVariant1_00c1f400_test.cpp'
         PassPattern = '00c1f400_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1f440'
-        Module = 'CItemAction'
+        Module = 'CEventTriggerRef'
         Source = '00/c1/CItemAction_SetFamily1_00c1f440.cpp'
         TestSource = '00/c1/CItemAction_SetFamily1_00c1f440_test.cpp'
         PassPattern = '00c1f440_TEST PASS'

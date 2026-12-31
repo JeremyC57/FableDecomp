@@ -24,12 +24,22 @@
 //   spelling, CSoundEventManager in Play's), hence the cast.
 #include <math.h>
 #pragma intrinsic(sin, cos, acos)
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() { }
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
-    float GetMagnitude() const;                         // 0x00C25970
-};
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_AMBIENT_DISTANCE_PASS33
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50
+#include "libpk/CPKVoiceParams.h"
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAY_ONE
+#include "libpk/CSoundEventManager.h"
+#include "libpk/CAmbientSource.h"
+#define FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME
+#define FABLE_RETAIL_CAMBIENTTRIGGER_PLAY_ONE
+#include "libpk/CAmbientTrigger.h"
+
 C3DVector __fastcall operator+(const C3DVector& a, const C3DVector& b);   // 0x00C257E0
 extern "C" __declspec(dllimport) int __cdecl rand();   // IAT __imp__rand 0x01440124
 extern float g_scale_0129c81c;
@@ -38,55 +48,12 @@ __declspec(noinline) float SetLungedThisFrame()         // 0x00C62350 (same TU)
     return (float)rand() * g_scale_0129c81c;
 }
 
-#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
-#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
-#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
-#include "libpk/CSoundPlayParameterOverride.h"   // CSoundPlayParameterOverride (0x1c bytes, constructor 0x00C203A0; best-guess name)
 struct CAmbientSoundDef_00c62530 {
     unsigned char _pad[8];
     CSoundPlayParameters Params;                        // +0x08
 };
-struct SEventRecord {
-    C3DVector     m_position;
-    unsigned char m_flag;
-    SEventRecord();                                     // 0x00C20390
-};
-struct CPKVoiceParams {
-    CSoundPlayParameterOverride m_filter;               // +0x00 .. +0x1c (constructor 0x00C203A0)
-    long  m_loopCount;
-    long  m_delay;
-    float m_volume;
-    float m_pitch;
-    long  m_priority;
-    SEventRecord m_links;
-    long  m_flags;
-    short m_group;
-    long  m_owner;
-    long  m_user;
-    CPKVoiceParams()
-        : m_loopCount(0), m_delay(0), m_volume(1.0f), m_pitch(1.0f), m_priority(0),
-          m_flags(0), m_group(0), m_owner(0), m_user(0) {}
-    void SetMinDistance(float value);                    // 0x00C20480
-    void SetMaxDistance(float value);                    // 0x00C204A0
-    void SetScale(float value);                    // 0x00C20420
-};
-struct CSoundEventManager {
-    long Play(long soundID, long flags, const CPKVoiceParams* params);   // 0x00C13140
-};
 struct CAmbientDef {
     CPKVoiceParams& ApplyTo(CPKVoiceParams& params, bool alternate, bool withRange);   // 0x00C383D0 (descriptive, pass 33 kit g65)
-};
-#include "libpk/CAmbientSource.h"
-class CHandleTable;
-class CAmbientTrigger {
-public:
-    CAmbientSoundDef_00c62530* m_pSound;                // +0x00
-    unsigned long m_time;                               // +0x04
-    long          m_handle;                             // +0x08
-    C3DVector     m_offset;                             // +0x0c
-    CHandleTable* GetHandleTable(CAmbientSource* source);   // 0x00C62440
-    void RemoveHandle(CAmbientSource* source);          // 0x00C62500
-    void Play(CAmbientSource* source);
 };
 
 static __declspec(noinline) C3DVector __stdcall GetRandomPointInSphere(float radius)
@@ -104,16 +71,16 @@ void CAmbientTrigger::Play(CAmbientSource* source)
     if (source->GetVolume() <= 0.0f)
         return;
     CPKVoiceParams params;
-    m_offset = GetRandomPointInSphere(m_pSound->Params.GetMinDist());
-    float distance = m_offset.GetMagnitude();
-    params.m_links.m_position = m_offset + *reinterpret_cast<const C3DVector*>(source->m_pOwner->m_position);
-    params.m_links.m_flag = 0;
-    params.m_volume = source->GetVolume();
-    params.m_loopCount = source->m_pOwner->m_emitterId;
-    params.m_priority = 1;
-    params.SetMinDistance(m_pSound->Params.GetMinDist() - distance);
-    params.SetMaxDistance(m_pSound->Params.GetMaxDist() - distance);
+    *reinterpret_cast<C3DVector*>(m_offset) = GetRandomPointInSphere(reinterpret_cast<CAmbientSoundDef_00c62530*>(m_soundId)->Params.GetMinDist());
+    float distance = reinterpret_cast<const C3DVector*>(m_offset)->GetMagnitude();
+    params.Position.Position = ::operator+(*reinterpret_cast<const C3DVector*>(m_offset), *reinterpret_cast<const C3DVector*>(source->m_pOwner->m_position));
+    params.Position.Relative = false;
+    params.Gain = source->GetVolume();
+    params.EmitterId = source->m_pOwner->m_emitterId;
+    params.Is3D = 1;
+    params.SetMinDistance(reinterpret_cast<CAmbientSoundDef_00c62530*>(m_soundId)->Params.GetMinDist() - distance);
+    params.SetMaxDistance(reinterpret_cast<CAmbientSoundDef_00c62530*>(m_soundId)->Params.GetMaxDist() - distance);
     params.SetScale(1.0f);
     static_cast<CAmbientDef*>(source->m_pDefinition)->ApplyTo(params, true, true);
-    m_handle = ((CSoundEventManager*)GetHandleTable(source))->Play((long)m_pSound, 0, &params);
+    m_handle = reinterpret_cast<CSoundEventManager*>(GetHandleTable(source))->Play(m_soundId, 0, &params);
 }

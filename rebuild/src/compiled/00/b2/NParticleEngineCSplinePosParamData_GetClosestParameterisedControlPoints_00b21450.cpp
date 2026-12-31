@@ -4,46 +4,24 @@
 // Layout: Ego_r.pdb NParticleEngine::CSplinePosParamData (Spline +4, MaintainSplineShape +8, SplinePosParam +0xc) with the landed
 // retail model of 0x00B20B10 / 0x00B21940 (CCardinalSpline = 12-byte CArray<C3DVector> + tension + flag).
 // Shape: `index - 1 > 0 ? index - 1 : 0` is VC's branchless `setle ; dec ; and`; the upper clamp a signed compare and branch.
-// Leaf: GetClosestParameterisedControlPoints
-namespace NParticleEngine {
-class CParticleSystem;
-struct CParticleUpdateParameters;           // CParticleUpdateParameters<unsigned long, unsigned long>
+// Leaf: ?GetClosestParameterisedControlPoints@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@AAE_NABV?$CParticleUpdateParameters@KK@3@JAAVC3DVector@@111@Z
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+#define FABLE_RETAIL_CPSCSPLINEBASE_CLOSEST_PASS29
+#define FABLE_RETAIL_CPSCSPLINEBASE_CLOSEST_BY_INDEX_OR_POS_ONE
+#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
+#define FABLE_RETAIL_CPSCSPLINEBASE_UPDATE_PASS26
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#include "fable_string.h"
+#include "engine/CPSCSplineBase.h"
+#include "engine/CParticleUpdateParameters.h"
 
-struct C3DVector {
-    float X, Y, Z;
-};
-
-template<class T> struct CArray {           // retail CArray<T>: three pointers
-    T* m_pData;
-    T* m_pLast;
-    T* m_pEnd;
-    unsigned long Size() const { return (unsigned long)(m_pLast - m_pData); }
-};
-
-struct CCardinalSpline {                    // 0x14 bytes in retail
-    CArray<C3DVector> ControlPoints;        // +0x00
-    float             Tension;              // +0x0c
-    bool              EndPointsConnected;   // +0x10
-};
-
-struct CSplinePosParamData {
-    CParticleSystem*      PParentParticleSystem;    // +0x00
-    CCardinalSpline*      Spline;                   // +0x04
-    bool                  MaintainSplineShape;      // +0x08
-    CArray<unsigned long> SplinePosParam;           // +0x0c
-    bool GetClosestParameterisedControlPoints(CParticleUpdateParameters* params, long first, long last,
-        C3DVector* p0, C3DVector* p1, C3DVector* p2, C3DVector* p3);    // 0x00B20D30
-    bool GetClosestParameterisedControlPoints(CParticleUpdateParameters* params, long index,
-        C3DVector* p0, C3DVector* p1, C3DVector* p2, C3DVector* p3);
-};
-
-bool CSplinePosParamData::GetClosestParameterisedControlPoints(CParticleUpdateParameters* params, long index,
-    C3DVector* p0, C3DVector* p1, C3DVector* p2, C3DVector* p3)
+bool NParticleEngine::CPSCSplineBase::CSplinePosParamData::GetClosestParameterisedControlPoints(
+    const CParticleUpdateParameters<unsigned long, unsigned long>& params, long index, C3DVector& start_control_point,
+    C3DVector& start_param_point, C3DVector& end_control_point, C3DVector& end_param_point)
 {
-    long lastIndex = Spline->ControlPoints.Size() - 1;
-    long first = index - 1 > 0 ? index - 1 : 0;
-    long last = index + 1 < lastIndex ? index + 1 : lastIndex;
-    return GetClosestParameterisedControlPoints(params, first, last, p0, p1, p2, p3);
-}
-
+    long last_index = Spline.GetControlPointCount() - 1;
+    long start_pos_id = index - 1 > 0 ? index - 1 : 0;
+    long end_pos_id = index + 1 < last_index ? index + 1 : last_index;
+    return GetClosestParameterisedControlPoints(params, start_pos_id, end_pos_id, start_control_point, start_param_point, end_control_point, end_param_point);
 }

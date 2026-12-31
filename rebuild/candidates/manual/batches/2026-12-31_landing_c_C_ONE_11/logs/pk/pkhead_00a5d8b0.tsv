@@ -1,0 +1,5 @@
+# leaf ?SetVertexShaderInput@CShaderResource@@QAEXABVCVertexShaderInput@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??4CBaseClass@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?Size@?$CArray@U_D3DVERTEXELEMENT9@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??4CVertexShaderInput@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetData@?$CArray@U_D3DVERTEXELEMENT9@@@@QAEPAU_D3DVERTEXELEMENT9@@XZ

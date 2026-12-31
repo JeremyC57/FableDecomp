@@ -1,0 +1,5 @@
+??$_Destroy@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@@std@@YAXPAV?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@@Z
+??0?$_List_iterator@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@@std@@@std@@QAE@PAU?$_List_node@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@@1@@Z
+??1?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@QAE@XZ
+??_G?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@QAEPAXI@Z
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@@2@I@Z

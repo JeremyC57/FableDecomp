@@ -1,0 +1,21 @@
+00aa7120.obj ??_7C3DMeshFileXAnimatedPrimitiveBlockChunk@@6B@ retail 0129e404 slots 11 OK notes 0
+  0 OK 00aa7460 ??_EC3DMeshFileXAnimatedPrimitiveBlockChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+00aa7120.obj ??_7C3DMeshFileXAnimatedPrimitiveChunk@@6B@ retail 0129e278 slots 11 OK notes 0
+  0 OK 00aa70b0 ??_EC3DMeshFileXAnimatedPrimitiveChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+00aa7120.obj ??_7C3DMeshFileXBoundingBoxChunk@@6B@ retail 0129e2fc slots 11 OK notes 0
+  0 OK 00aa7160 ??_EC3DMeshFileXBoundingBoxChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+00aa7120.obj ??_7C3DMeshFileXBoundingSphereChunk@@6B@ retail 0129e2bc slots 11 OK notes 0
+  0 OK 00aa7120 ??_EC3DMeshFileXBoundingSphereChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+00aa7120.obj ??_7C3DMeshFileXLoader@@6B@ retail 0129e450 slots 1 OK notes 0
+  0 OK 00aa7440 ??_EC3DMeshFileXLoader@@UAEPAXI@Z ??_G bytes EQ (30)
+00aa7120.obj ??_7C3DMeshFileXMappingInfoChunk@@6B@ retail 0129e238 slots 11 OK notes 0
+  0 OK 00aa7070 ??_EC3DMeshFileXMappingInfoChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+00aa7120.obj ??_7C3DMeshFileXTextureIndexChunk@@6B@ retail 0129e1f8 slots 11 OK notes 0
+  0 OK 00aa7030 ??_EC3DMeshFileXTextureIndexChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+00aa7120.obj ??_7C3DMeshFileXTriangleStripChunk@@6B@ retail 0129e380 slots 11 OK notes 0
+  0 OK 00aa72a0 ??_EC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z ??_G bytes EQ (48)
+00aa7120.obj ??_7C3DMeshFileXUVTangentChunk@@6B@ retail 0129e3c0 slots 11 OK notes 0
+  0 OK 00aa7370 ??_EC3DMeshFileXUVTangentChunk@@UAEPAXI@Z ??_G bytes EQ (64)
+00aa7120.obj ??_7C3DMeshFileXVertexDataChunk@@6B@ retail 0129e33c slots 11 OK notes 0
+  0 OK 00aa7250 ??_EC3DMeshFileXVertexDataChunk@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

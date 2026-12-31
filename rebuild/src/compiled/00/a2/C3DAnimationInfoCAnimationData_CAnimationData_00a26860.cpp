@@ -17,36 +17,8 @@ extern "C" void __cdecl free(void* block);   // 0x00BFEA14
 
 #include "engine/CCountedPointer.h"
 
-struct SRbTreeNode {                         // STLport _Rb_tree_node_base (+ value)
-    unsigned char colour;
-    SRbTreeNode*  parent;
-    SRbTreeNode*  left;
-    SRbTreeNode*  right;
-};
-
-struct CAnimationMap {                       // STLport map<unsigned long, CCountedPointer<C3DAnimation2>>: header, count, comparator
-    SRbTreeNode*  m_header;                  // +0x00
-    unsigned long m_nodeCount;               // +0x04
-    unsigned char m_keyCompare;              // +0x08
-    void Erase(SRbTreeNode* node);           // 0x00A2B9D0 (_M_erase)
-    void clear()
-    {
-        if (m_nodeCount != 0) {
-            Erase(m_header->parent);
-            m_header->left = m_header;
-            m_header->parent = 0;
-            m_header->right = m_header;
-            m_nodeCount = 0;
-        }
-    }
-    ~CAnimationMap()
-    {
-        clear();
-        if (m_header)
-            free(m_header);
-    }
-};
-
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#include "stlport/fable_map.h"
 class C3DAnimation2;
 class CBankFileAsyncData;
 class C3DAnimationInfo;
@@ -77,7 +49,7 @@ public:
     virtual bool IsResourceLoaded() const;
     virtual void OnResourceLoaded();
 
-        CAnimationMap                       Animations;        // +0x1c
+        std::map<unsigned long, CCountedPointer<C3DAnimation2> > Animations;        // +0x1c
         CCountedPointer<C3DAnimation2>      SharedAnimation;   // +0x28
         CCountedPointer<CBankFileAsyncData> FileData;          // +0x30
         C3DAnimationInfo*                   AnimInfo;          // +0x38

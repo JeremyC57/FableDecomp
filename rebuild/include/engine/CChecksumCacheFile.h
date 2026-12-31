@@ -17,6 +17,10 @@ private:
 #ifdef FABLE_RETAIL_CHECKSUM_ENTRY_PASS33
     friend struct CChecksumEntryAccess;
 #endif
+#ifdef FABLE_RETAIL_CCHECKSUMCACHEFILE_SAVE_ONE
+    bool IsOpen() const { return Filename.GetLength() != 0; }
+    void Save();                                                         // 0x00A60A60
+#endif
     struct CEntry {
 #ifdef FABLE_RETAIL_CHECKSUM_ENTRY_CTOR_DECL_PASS33
         CEntry();

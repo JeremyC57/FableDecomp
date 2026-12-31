@@ -1,0 +1,5 @@
+# leaf ?UnlinkMapFromWorld@CEngineWorldMap@@AAEXPAVCEngineMap@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWidth@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekHeight@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldX@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldY@CEngineMap@@QBEJXZ

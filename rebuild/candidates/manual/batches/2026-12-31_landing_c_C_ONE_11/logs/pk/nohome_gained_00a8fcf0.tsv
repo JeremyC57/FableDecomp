@@ -1,0 +1,5 @@
+??A?$CArray@V?$CCountedPointer@VC3DClothPrimitive@@@@@@QBEABV?$CCountedPointer@VC3DClothPrimitive@@@@I@Z
+??C?$CCountedPointer@VC3DClothPrimitive@@@@QBEPAVC3DClothPrimitive@@XZ
+??C?$scoped_ptr@VCDeviceIndependent@N3DPrimitive@@@boost@@QBEPAVCDeviceIndependent@N3DPrimitive@@XZ
+?begin@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QBEPBV?$CCountedPointer@VC3DClothPrimitive@@@@XZ
+?size@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QBEIXZ

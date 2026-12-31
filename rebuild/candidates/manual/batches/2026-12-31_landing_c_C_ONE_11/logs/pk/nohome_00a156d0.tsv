@@ -1,0 +1,17 @@
+??0?$_List_iterator@VCNavQuadTreeMap@@U?$_Const_traits@VCNavQuadTreeMap@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0C2DCoordI@@QAE@JJ@Z
+??0C2DVector@@QAE@ABVC2DCoordI@@@Z
+??C?$CCountedPointer@VCNavQuadTree@@@@QBEPAVCNavQuadTree@@XZ
+??C?$_List_iterator@VCNavQuadTreeMap@@U?$_Const_traits@VCNavQuadTreeMap@@@std@@@std@@QBEPBVCNavQuadTreeMap@@XZ
+??D?$_List_iterator@VCNavQuadTreeMap@@U?$_Const_traits@VCNavQuadTreeMap@@@std@@@std@@QBEABVCNavQuadTreeMap@@XZ
+??D?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@std@@QBEAAVCNavQuadTreeMap@@XZ
+??E?$_List_iterator@VCNavQuadTreeMap@@U?$_Const_traits@VCNavQuadTreeMap@@@std@@@std@@QAEAAU01@XZ
+??F?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@std@@QAEAAU01@XZ
+?GetHeight@C2DBoxI@@QBEJXZ
+?GetTopLeft@C2DBoxI@@QBE?AVC2DCoordI@@XZ
+?GetWidth@C2DBoxI@@QBEJXZ
+?back@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAEAAVCNavQuadTreeMap@@XZ
+?begin@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QBE?AU?$_List_iterator@VCNavQuadTreeMap@@U?$_Const_traits@VCNavQuadTreeMap@@@std@@@2@XZ
+?end@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE?AU?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@2@XZ
+?end@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QBE?AU?$_List_iterator@VCNavQuadTreeMap@@U?$_Const_traits@VCNavQuadTreeMap@@@std@@@2@XZ

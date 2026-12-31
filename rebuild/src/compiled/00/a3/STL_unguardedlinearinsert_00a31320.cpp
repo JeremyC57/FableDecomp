@@ -1,5 +1,5 @@
 // std::__unguarded_linear_insert(pair<unsigned long, C3DDummyObject>* last, pair<unsigned long, C3DDummyObject> val, CKeyPairCompareLess comp) -- insertion-sort inner step without a lower bound check for the dummy-object table: shift every larger entry up one slot and drop the value into the gap
-// Leaf: __unguarded_linear_insert
+// Leaf: ??$__unguarded_linear_insert@PAU?$pair@KVC3DDummyObject@@@std@@U12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@U10@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A31320, 55 bytes, `ret 3Ch` (__fastcall: last in ecx, the 0x38-byte value
 //   and the empty comparator on the stack).
 // Identity: called from the landed std::__linear_insert 0x00A33800 (which names it); the catalog's
@@ -8,36 +8,10 @@
 // Shape: SGI `next = last; --next; while (comp(val, *next)) { *last = *next; last = next; --next; } *last = val;` -- the
 //   key of val stays in edx, every assignment is the implicit 14-dword `rep movsd` (last kept in edi, the source in esi),
 //   the final one copies from val's argument slot (`lea esi,[esp+0Ch]`).
-namespace std {
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#include "engine/C3DDummyObject.h"
+#include "engine/CVectorMap.h"
 
-struct CMatrix3x4 { float M[12]; };
-struct C3DDummyObject {                                // 0x34 bytes
-    CMatrix3x4 Transform;                              // +0x00
-    long       BoneIndex;                              // +0x30
-};
-
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair(const pair& p) : first(p.first), second(p.second) { }
-};
-
-typedef pair<unsigned long, C3DDummyObject> TEntry;    // 0x38 bytes
-
-struct CKeyPairCompareLess {                           // CKeyPairCompareLess<unsigned long, C3DDummyObject>
-    bool operator()(const TEntry& a, const TEntry& b) const { return a.first < b.first; }
-};
-
-void __fastcall __unguarded_linear_insert(TEntry* last, TEntry val, CKeyPairCompareLess comp)
-{
-    TEntry* next = last;
-    --next;
-    while (comp(val, *next)) {
-        *last = *next;
-        last = next;
-        --next;
-    }
-    *last = val;
-}
-
-}
+template void FABLE_STLP_FASTCALL std::__unguarded_linear_insert(
+    std::pair<unsigned long, C3DDummyObject>*, std::pair<unsigned long, C3DDummyObject>, CKeyPairCompareLess<unsigned long, C3DDummyObject>);

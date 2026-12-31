@@ -1,0 +1,216 @@
+addr       parity           behav  name
+00a0a840   RELOCATION_MATCH PASS   ~_List_base
+00a16960   RELOCATION_MATCH PASS   CNavQuadTreeMap
+00a175a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a54b50   RELOCATION_MATCH PASS   insert_equal
+00a72690   RELOCATION_MATCH PASS   push_back
+00a94c70   RELOCATION_MATCH PASS   ~CCountedPointer
+00aa7030   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aa7120   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aacbb0   RELOCATION_MATCH PASS   erase
+00adc950   RELOCATION_MATCH PASS   ~list
+00aeef40   RELOCATION_MATCH PASS   AddParticleSystem
+00af0fa0   RELOCATION_MATCH PASS   _M_insert_overflow
+00af3b70   RELOCATION_MATCH PASS   sort
+00b3ee80   MATCH            PASS   UnlinkMapFromWorld
+00b836e0   RELOCATION_MATCH PASS   clear
+00b85510   MATCH            PASS   merge
+00b98230   WARN STANDIN_LEAF ??_G?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@QAEPAXI@Z (catalog std::pair<long const, std::map<long, CCountedPointer<CEngineSceneMap>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>>::`scalar deleting dtor'; names another function)
+00b98230   RELOCATION_MATCH PASS   `scalar deleting dtor'
+00bf3290   RELOCATION_MATCH PASS   CEngineDynamic3DResource
+00c10c10   RELOCATION_MATCH PASS   SetCaptureOutputCallback
+00c10fe0   RELOCATION_MATCH PASS   SetListenerSpatialData
+00c14270   RELOCATION_MATCH PASS   _Insert_n
+00c25a20   RELOCATION_MATCH PASS   PKCTimerManager
+00c27670   RELOCATION_MATCH PASS   SetSourcePropertyFC
+00c32060   RELOCATION_MATCH PASS   LoadDataFromRemote
+00c35b10   RELOCATION_MATCH PASS   CODA_SourceSetPitch
+00a2db10   WARN STANDIN_LEAF ??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z (catalog C3DAnimationInfo::CAnimationData::`scalar_deleting_destructor'; names another function)
+00a2db10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b83fa0   WARN STANDIN_LEAF ??_GCEngineSimulationManager@@UAEPAXI@Z (catalog CEngineSimulationManager::`scalar_deleting_destructor'; names another function)
+00b83fa0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+012114ac   RELOCATION_MATCH PASS   Unwind@012114ac
+012114e2   RELOCATION_MATCH PASS   Unwind@012114e2
+01211ec0   RELOCATION_MATCH PASS   Unwind@01211ec0
+01212900   RELOCATION_MATCH PASS   Unwind@01212900
+012140f0   RELOCATION_MATCH PASS   Unwind@012140f0
+00aa7440   RELOCATION_MATCH PASS   `scalar deleting dtor'
+
+WINS: 33
+  00a0a840 RELOCATION_MATCH std::_List_base<CMeshBankManager::CMeshDataBankInfo, std::allocator<CMeshBankManager::CMeshDataBankInfo>>::??1?$_List_base@VCMeshDataBankInfo@CMeshBankManager@@V?$allocator@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QAE@XZ
+  00a16960 RELOCATION_MATCH CNavQuadTreeMap::??0CNavQuadTreeMap@@QAE@ABV0@@Z
+  00a175a0 RELOCATION_MATCH CNavigatorManager::??_GCNavigatorManager@@UAEPAXI@Z
+  00a54b50 RELOCATION_MATCH std::_Rb_tree<CCharString, std::pair<CCharString const, float>, std::_Select1st<std::pair<CCharString const, float>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, float>>>::?insert_equal@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@M@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@M@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@2@ABU?$pair@$$CBVCCharString@@M@2@@Z
+  00a72690 RELOCATION_MATCH std::vector<std::pair<CCharString, C3DHelperPoint>, std::allocator<std::pair<CCharString, C3DHelperPoint>>>::?push_back@?$vector@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DHelperPoint@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VC3DHelperPoint@@@2@@Z
+  00a94c70 RELOCATION_MATCH CCountedPointer<C3DMeshPartitionElement>::??1?$CCountedPointer@VC3DMeshPartitionElement@@@@QAE@XZ
+  00aa7030 RELOCATION_MATCH C3DMeshFileXTextureIndexChunk::??_GC3DMeshFileXTextureIndexChunk@@UAEPAXI@Z
+  00aa7120 RELOCATION_MATCH C3DMeshFileXBoundingSphereChunk::??_GC3DMeshFileXBoundingSphereChunk@@UAEPAXI@Z
+  00aacbb0 RELOCATION_MATCH std::list<CCountedPointer<CSoundEmitterLH::CActiveSound>, std::allocator<CCountedPointer<CSoundEmitterLH::CActiveSound>>>::?erase@?$list@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@2@U32@@Z
+  00adc950 RELOCATION_MATCH std::list<CVertexGroupBlock, std::allocator<CVertexGroupBlock>>::??1?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAE@XZ
+  00aeef40 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?AddParticleSystem@CParticleEmitter@NParticleEngine@@QAEXPAVCParticleSystem@2@@Z
+  00af0fa0 RELOCATION_MATCH std::vector<CCountedPointer<NParticleEngine::CParticleSystem>, std::allocator<CCountedPointer<NParticleEngine::CParticleSystem>>>::?_M_insert_overflow@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@ABV3@ABU__false_type@2@I_N@Z
+  00af3b70 RELOCATION_MATCH std::??$sort@PAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@0V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@Z
+  00b3ee80 MATCH CEngineWorldMap::?UnlinkMapFromWorld@CEngineWorldMap@@AAEXPAVCEngineMap@@J@Z
+  00b836e0 RELOCATION_MATCH std::_List_base<CIVCountedPointer<CEnginePrimitiveSimulationInfo>, std::allocator<CIVCountedPointer<CEnginePrimitiveSimulationInfo>>>::?clear@?$_List_base@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAEXXZ
+  00b85510 MATCH std::??$merge@PAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@PAV12@U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@YIPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@0000U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@0@@Z
+  00b98230 RELOCATION_MATCH std::pair<long const, std::map<long, CCountedPointer<CEngineSceneMap>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>>::??_G?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@QAEPAXI@Z
+  00bf3290 RELOCATION_MATCH CEngineDynamic3DResource<CIndexBuffer, 3>::??0?$CEngineDynamic3DResource@VCIndexBuffer@@$02@@QAE@XZ
+  00c10c10 RELOCATION_MATCH CSoundEventManager::?SetCaptureOutputCallback@CSoundEventManager@@UAEHPAVCCaptureOutput@LHA@@@Z
+  00c10fe0 RELOCATION_MATCH CSoundEventManager::?SetListenerSpatialData@CSoundEventManager@@UAEXABVCVector@LHA@@00@Z
+  00c14270 RELOCATION_MATCH std::vector<PKCRequest *, std::allocator<PKCRequest *>>::?_Insert_n@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEXPAPAUPKCRequest@@IABQAU3@@Z
+  00c25a20 RELOCATION_MATCH PKCTimerManager::??0PKCTimerManager@@QAE@MJPAUPKCTimerTarget@@@Z
+  00c27670 RELOCATION_MATCH CCodaPlayback::?SetSourcePropertyFC@CCodaPlayback@@UAEXM@Z
+  00c32060 RELOCATION_MATCH CRemoteLoader::?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z
+  00c35b10 RELOCATION_MATCH _global::_CODA_SourceSetPitch@8
+  00a2db10 RELOCATION_MATCH C3DAnimationInfo::CAnimationData::??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z
+  00b83fa0 RELOCATION_MATCH CEngineSimulationManager::??_GCEngineSimulationManager@@UAEPAXI@Z
+  012114ac RELOCATION_MATCH _global::Unwind@012114ac
+  012114e2 RELOCATION_MATCH _global::Unwind@012114e2
+  01211ec0 RELOCATION_MATCH _global::Unwind@01211ec0
+  01212900 RELOCATION_MATCH _global::Unwind@01212900
+  012140f0 RELOCATION_MATCH _global::Unwind@012140f0
+  00aa7440 RELOCATION_MATCH C3DMeshFileXLoader::??_GC3DMeshFileXLoader@@UAEPAXI@Z
+addr       parity           behav  name
+00a0a880   RELOCATION_MATCH PASS   ~list
+00a17510   RELOCATION_MATCH PASS   ~_List_base
+00a37160   RELOCATION_MATCH PASS   Unregister
+00a557e0   RELOCATION_MATCH PASS   for_each
+00a72b90   RELOCATION_MATCH PASS   Insert
+00a98450   RELOCATION_MATCH PASS   `scalar deleting dtor'
+00aa7070   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aa7160   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00adc0d0   RELOCATION_MATCH PASS   __copy
+00aea680   WARN RELOC_NAME: ??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@00V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z -> 00ae9db0 labelled '_global::_Copy_impl<CNavigationPosition*,CNavigationPosition*>'
+00aea680   RELOCATION_MATCH PASS   __final_insertion_sort
+00af0a60   MATCH            PASS   __uninitialized_copy
+00af2970   RELOCATION_MATCH PASS   CPSCManager
+00af3bf0   RELOCATION_MATCH PASS   Sort
+00b44170   RELOCATION_MATCH PASS   resize
+00b83820   RELOCATION_MATCH PASS   ~_List_base
+00b97d90   WARN STANDIN_LEAF ??1?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAE@XZ (catalog std::_Rb_tree<long, std::pair<long const, CCountedPointer<CEngineSceneMap>>, std::_Select1st<std::pair<long const, CCountedPointer<CEngineSceneMap>>>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>::~_Rb_tree; names another function)
+00b97d90   RELOCATION_MATCH PASS   ~_Rb_tree
+00bcbe80   WARN STANDIN_LEAF ??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z (catalog CEnginePrimitiveManagerSpriteTrails::`scalar_deleting_destructor'; names another function)
+00bcbe80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bf34b0   RELOCATION_MATCH PASS   `scalar deleting dtor'
+00c10e50   RELOCATION_MATCH PASS   SetListenerSpatialData
+00c110a0   RELOCATION_MATCH PASS   SetListenerPos
+00c1df70   WARN STANDIN_LEAF ?InitializeAndDispatch@CAIStateGroup_00c1df70@@QAE_NPAX000@Z (catalog _global::AIStateGroup_InitializeAndDispatch; address-only name)
+00c1df70   RELOCATION_MATCH PASS   AIStateGroup_InitializeAndDispatch
+00c271f0   WARN RELOC_NAME: _CODA_3DSourceCreate@4 -> 00c33dc0 labelled '_global::AudioSystem_SetModeFlags'
+00c271f0   WARN RELOC_NAME: _CODA_2DSourceCreate@4 -> 00c35ec0 labelled '_global::AudioSystem_SetOutputFlags'
+00c271f0   WARN RELOC_NAME: _CODA_SourceSetBuffer@8 -> 00c35990 labelled '_global::AudioObject_SetSource'
+00c271f0   RELOCATION_MATCH PASS   Play
+00c29480   RELOCATION_MATCH PASS   _Ucopy
+00c338c0   RELOCATION_MATCH PASS   CODA_ListenerSetPosition
+00c3b670   RELOCATION_MATCH PASS   CEventRecord
+00a353f0   WARN STANDIN_LEAF ??_GC3DMeshStats@@UAEPAXI@Z (catalog C3DMeshStats::`scalar_deleting_destructor'; names another function)
+00a353f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+01211320   RELOCATION_MATCH PASS   Unwind@01211320
+012114be   RELOCATION_MATCH PASS   Unwind@012114be
+012118a0   RELOCATION_MATCH PASS   Unwind@012118a0
+01212400   RELOCATION_MATCH PASS   Unwind@01212400
+012133c0   RELOCATION_MATCH PASS   Unwind@012133c0
+012140fb   RELOCATION_MATCH PASS   Unwind@012140fb
+
+WINS: 32
+  00a0a880 RELOCATION_MATCH std::list<CMeshBankManager::CMeshDataBankInfo, std::allocator<CMeshBankManager::CMeshDataBankInfo>>::??1?$list@VCMeshDataBankInfo@CMeshBankManager@@V?$allocator@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QAE@XZ
+  00a17510 RELOCATION_MATCH std::_List_base<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap>>::??1?$_List_base@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ
+  00a37160 RELOCATION_MATCH CClass::?Unregister@CClass@@QAEXAAVCClassFactory@@@Z
+  00a557e0 RELOCATION_MATCH std::??$for_each@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@std@@VCFillTimingEventNames@@@std@@YI?AVCFillTimingEventNames@@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@0@0V1@@Z
+  00a72b90 RELOCATION_MATCH CVectorMap<CCharString, C3DHelperPoint, CCompareString<C3DHelperPoint>>::?Insert@?$CVectorMap@VCCharString@@VC3DHelperPoint@@V?$CCompareString@VC3DHelperPoint@@@@@@QAEXABVCCharString@@ABVC3DHelperPoint@@@Z
+  00a98450 RELOCATION_MATCH N3DPrimitive::CDeviceIndependent::??_GCDeviceIndependent@N3DPrimitive@@UAEPAXI@Z
+  00aa7070 RELOCATION_MATCH C3DMeshFileXMappingInfoChunk::??_GC3DMeshFileXMappingInfoChunk@@UAEPAXI@Z
+  00aa7160 RELOCATION_MATCH C3DMeshFileXBoundingBoxChunk::??_GC3DMeshFileXBoundingBoxChunk@@UAEPAXI@Z
+  00adc0d0 RELOCATION_MATCH std::??$__copy@PAVCVertexGroupBlock@@PAV1@H@std@@YIPAVCVertexGroupBlock@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00aea680 RELOCATION_MATCH std::??$__final_insertion_sort@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z
+  00af0a60 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@00ABU__false_type@0@@Z
+  00af2970 RELOCATION_MATCH CPSCManager::??0CPSCManager@NParticleEngine@@QAE@XZ
+  00af3bf0 RELOCATION_MATCH CVectorMap<CCharString, NParticleEngine::CRegisteredPSCInfo, CKeyPairCompareLess<CCharString, NParticleEngine::CRegisteredPSCInfo>>::?Sort@?$CVectorMap@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@@QAEXXZ
+  00b44170 RELOCATION_MATCH std::vector<CEngineMap *, std::allocator<CEngineMap *>>::?resize@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAEXIABQAVCEngineMap@@@Z
+  00b83820 RELOCATION_MATCH std::_List_base<CIVCountedPointer<CEnginePrimitiveSimulationInfo>, std::allocator<CIVCountedPointer<CEnginePrimitiveSimulationInfo>>>::??1?$_List_base@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE@XZ
+  00b97d90 RELOCATION_MATCH std::_Rb_tree<long, std::pair<long const, CCountedPointer<CEngineSceneMap>>, std::_Select1st<std::pair<long const, CCountedPointer<CEngineSceneMap>>>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>::??1?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAE@XZ
+  00bcbe80 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::??_GCEnginePrimitiveManagerSpriteTrails@@UAEPAXI@Z
+  00bf34b0 RELOCATION_MATCH CEngineDynamic3DResource<CIndexBuffer, 3>::??_G?$CEngineDynamic3DResource@VCIndexBuffer@@$02@@UAEPAXI@Z
+  00c10e50 RELOCATION_MATCH CSoundEventManager::?SetListenerSpatialData@CSoundEventManager@@QAEXABVC3DVector@@00@Z
+  00c110a0 RELOCATION_MATCH CSoundEventManager::?SetListenerPos@CSoundEventManager@@UAEXABVCVector@LHA@@@Z
+  00c1df70 RELOCATION_MATCH _unattributed::?InitializeAndDispatch@CAIStateGroup_00c1df70@@QAE_NPAX000@Z
+  00c271f0 RELOCATION_MATCH CPhysicalPlayer::?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSSamplePlaybackPosition@@MM@Z
+  00c29480 RELOCATION_MATCH std::vector<PKCHandleBasedMemoryPool::CHeader *, std::allocator<PKCHandleBasedMemoryPool::CHeader *>>::??$_Ucopy@PAPAVCHeader@PKCHandleBasedMemoryPool@@@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV23@00@Z
+  00c338c0 RELOCATION_MATCH _global::_CODA_ListenerSetPosition@8
+  00c3b670 RELOCATION_MATCH CEventRecord::??0CEventRecord@@QAE@ABVCString@@@Z
+  00a353f0 RELOCATION_MATCH C3DMeshStats::??_GC3DMeshStats@@UAEPAXI@Z
+  01211320 RELOCATION_MATCH _global::Unwind@01211320
+  012114be RELOCATION_MATCH _global::Unwind@012114be
+  012118a0 RELOCATION_MATCH _global::Unwind@012118a0
+  01212400 RELOCATION_MATCH _global::Unwind@01212400
+  012133c0 RELOCATION_MATCH _global::?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSSamplePlaybackPosition@@MM@Z
+  012140fb RELOCATION_MATCH _global::Unwind@012140fb
+addr       parity           behav  name
+00a15670   RELOCATION_MATCH PASS   CNavigatorManager
+00a17570   RELOCATION_MATCH PASS   ~list
+00a37850   RELOCATION_MATCH PASS   `scalar deleting dtor'
+00a61d20   RELOCATION_MATCH PASS   ~_List_base
+00a8ef50   MATCH            PASS   GetUsedBones
+00aa5c80   RELOCATION_MATCH PASS   C3DMeshFileXLoader
+00aa70b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aa7460   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00adc830   RELOCATION_MATCH PASS   ~_List_base
+00aea880   RELOCATION_MATCH PASS   sort
+00af0aa0   MATCH            PASS   __uninitialized_fill_n
+00af3700   RELOCATION_MATCH PASS   __insertion_sort
+00b3edf0   MATCH            PASS   LinkMapToWorld
+00b83520   MATCH            PASS   find
+00b83950   RELOCATION_MATCH PASS   ~list
+00b98040   WARN STANDIN_LEAF ??1?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@QAE@XZ (catalog std::map<long, CCountedPointer<CEngineSceneMap>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>::~map; names another function)
+00b98040   RELOCATION_MATCH PASS   ~map
+00bcd7a0   WARN STANDIN_LEAF ??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z (catalog CEnginePrimitiveManagerWeaponTrails::`scalar_deleting_destructor'; names another function)
+00bcd7a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c108a0   RELOCATION_MATCH PASS   SPKPlaybackRequest
+00c10f40   RELOCATION_MATCH PASS   SetListenerPos
+00c138f0   RELOCATION_MATCH PASS   _Xlen
+00c21e90   MATCH            PASS   AddPlayback
+00c275e0   RELOCATION_MATCH PASS   SetSourceProperty20
+00c2e610   RELOCATION_MATCH PASS   AddSampleNameTriggers
+00c33f20   RELOCATION_MATCH PASS   CODA_3DSourceSetDistanceCallback
+00c445c0   MATCH            PASS   SetPan
+00b31a30   MATCH            PASS   UninitCopy_Record32_00b31a30
+01211476   RELOCATION_MATCH PASS   Unwind@01211476
+012114d0   RELOCATION_MATCH PASS   Unwind@012114d0
+012118a9   RELOCATION_MATCH PASS   Unwind@012118a9
+012125b0   RELOCATION_MATCH PASS   Unwind@012125b0
+01213c1a   RELOCATION_MATCH PASS   Unwind@01213c1a
+012141c0   RELOCATION_MATCH PASS   Unwind@012141c0
+
+WINS: 32
+  00a15670 RELOCATION_MATCH CNavigatorManager::??0CNavigatorManager@@QAE@KPAKABVCNavigatorManagerExternalInterface@@@Z
+  00a17570 RELOCATION_MATCH std::list<CNavQuadTreeMap, std::allocator<CNavQuadTreeMap>>::??1?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@XZ
+  00a37850 RELOCATION_MATCH CClassTypeInfo::??_GCClassTypeInfo@@QAEPAXI@Z
+  00a61d20 RELOCATION_MATCH std::_List_base<CBusyResourceManager::CPendingQuery, std::allocator<CBusyResourceManager::CPendingQuery>>::??1?$_List_base@UCPendingQuery@CBusyResourceManager@@V?$allocator@UCPendingQuery@CBusyResourceManager@@@std@@@std@@QAE@XZ
+  00a8ef50 MATCH N3DPrimitive::CDeviceIndependent::?GetUsedBones@CDeviceIndependent@N3DPrimitive@@ABEXAAV?$CArray@_N@@@Z
+  00aa5c80 RELOCATION_MATCH C3DMeshFileXLoader::??0C3DMeshFileXLoader@@QAE@XZ
+  00aa70b0 RELOCATION_MATCH C3DMeshFileXAnimatedPrimitiveChunk::??_GC3DMeshFileXAnimatedPrimitiveChunk@@UAEPAXI@Z
+  00aa7460 RELOCATION_MATCH C3DMeshFileXAnimatedPrimitiveBlockChunk::??_GC3DMeshFileXAnimatedPrimitiveBlockChunk@@UAEPAXI@Z
+  00adc830 RELOCATION_MATCH std::_List_base<CVertexGroupBlock, std::allocator<CVertexGroupBlock>>::??1?$_List_base@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAE@XZ
+  00aea880 RELOCATION_MATCH std::??$sort@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z
+  00af0aa0 MATCH std::??$__uninitialized_fill_n@PAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@IV1@@std@@YIPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@PAV1@IABV1@ABU__false_type@0@@Z
+  00af3700 RELOCATION_MATCH std::??$__insertion_sort@PAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@0V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@Z
+  00b3edf0 MATCH CEngineWorldMap::?LinkMapToWorld@CEngineWorldMap@@AAEXPAVCEngineMap@@J@Z
+  00b83520 MATCH std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>::??$find@K@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@1@ABK@Z
+  00b83950 RELOCATION_MATCH std::list<CIVCountedPointer<CEnginePrimitiveSimulationInfo>, std::allocator<CIVCountedPointer<CEnginePrimitiveSimulationInfo>>>::??1?$list@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE@XZ
+  00b98040 RELOCATION_MATCH std::map<long, CCountedPointer<CEngineSceneMap>, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CEngineSceneMap>>>>::??1?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@QAE@XZ
+  00bcd7a0 RELOCATION_MATCH CEnginePrimitiveManagerWeaponTrails::??_GCEnginePrimitiveManagerWeaponTrails@@UAEPAXI@Z
+  00c108a0 RELOCATION_MATCH SPKPlaybackRequest::??0SPKPlaybackRequest@@QAE@XZ
+  00c10f40 RELOCATION_MATCH CSoundEventManager::?SetListenerPos@CSoundEventManager@@QAEXABVC3DVector@@@Z
+  00c138f0 RELOCATION_MATCH std::vector<PKCRequest *, std::allocator<PKCRequest *>>::?_Xlen@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@IBEXXZ
+  00c21e90 MATCH CSoundEventSet::?AddPlayback@CSoundEventSet@@QAEXPAUCCodaPlayback@@@Z
+  00c275e0 RELOCATION_MATCH CCodaPlayback::?SetSourceProperty20@CCodaPlayback@@UAEXM@Z
+  00c2e610 RELOCATION_MATCH CBankProcessor::?AddSampleNameTriggers@CBankProcessor@@QAEXXZ
+  00c33f20 RELOCATION_MATCH _global::_CODA_3DSourceSetDistanceCallback@12
+  00c445c0 MATCH CCoda2DSource::?SetPan@CCoda2DSource@@QAEXM@Z
+  00b31a30 MATCH _global::??$__uninitialized_copy@PAUCDebugScriptElement@CEngineCamera@@PAU12@@std@@YIPAUCDebugScriptElement@CEngineCamera@@PAU12@00ABU__false_type@0@@Z
+  01211476 RELOCATION_MATCH _global::Unwind@01211476
+  012114d0 RELOCATION_MATCH _global::Unwind@012114d0
+  012118a9 RELOCATION_MATCH _global::Unwind@012118a9
+  012125b0 RELOCATION_MATCH _global::Unwind@012125b0
+  01213c1a RELOCATION_MATCH _global::?AddSampleNameTriggers@CBankProcessor@@QAEXXZ
+  012141c0 RELOCATION_MATCH _global::Unwind@012141c0

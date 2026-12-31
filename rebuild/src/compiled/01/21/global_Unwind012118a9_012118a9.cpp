@@ -1,4 +1,4 @@
-// EH unwind funclet @ 0x012118A9 of std::vector::_Xlen (parent @ 0x00C138F0): VC7.1 emits the
+// EH unwind funclet @ 0x012118A9 of std::vector<PKCRequest *, std::allocator<PKCRequest *>>::_Xlen (parent @ 0x00C138F0): VC7.1 emits the
 // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
 // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 9 bytes at +0x9 of the parent's
 // block and is produced by the parent's translation unit, included below (no code of its own).

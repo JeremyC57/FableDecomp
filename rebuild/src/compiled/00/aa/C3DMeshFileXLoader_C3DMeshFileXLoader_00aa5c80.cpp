@@ -26,6 +26,7 @@
 #define FABLE_RETAIL_C3DMESHFILEXTEXTUREINDEXCHUNK
 #define FABLE_RETAIL_C3DMESHFILEXANIMATEDPRIMITIVECHUNK
 #define FABLE_RETAIL_C3DMESHFILETRIANGLESCHUNK
+#define FABLE_RETAIL_C3DMESHFILEXLOADER_IMPLICIT_DTOR_ONE   // no written destructor: the deleting destructor 0x00AA7440, which the class table makes the compiler write here, calls ~C3DMeshFileLoader 0x00A9A900 directly
 #include "engine/C3DMeshFileXLoader.h"
 #include "engine/C3DMeshFileXBoundingSphereChunk.h"
 #include "engine/C3DMeshFileXBoundingBoxChunk.h"

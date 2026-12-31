@@ -1,0 +1,16 @@
+# leaf ?InitialiseStats@C3DAnimationStats@@QAEXABVC3DAnimFile@@W4EAnimationType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@$$CBVCCharString@@M@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?insert@?$multimap@VCCharString@@MU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@M@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@M@std@@@2@@2@ABU?$pair@$$CBVCCharString@@M@2@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0?$pair@$$CBVCCharString@@M@std@@QAE@ABVCCharString@@ABM@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVC3DAnimFileRootChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVC3DAnimFileHelpersChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DAnimFileHelpersChunk@@@@QBEPBVC3DAnimFileHelpersChunk@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVC3DAnimFileMovementVectorChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DAnimFileMovementVectorChunk@@@@QBEPBVC3DAnimFileMovementVectorChunk@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVC3DAnimFileTimingEventChunk@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DAnimFileTimingEventChunk@@@@QBEPBVC3DAnimFileTimingEventChunk@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@$$CBVC3DAnimFileTimingEventChunk@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	71	-	n	n	?AddTimingEvent@C3DAnimationStats@@QAEXVCCharString@@M@Z
+EQ	EQ	00a517c0	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@$$CBVC3DAnimFileTimingEventChunk@@@@QAEXPBVC3DAnimFileTimingEventChunk@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@$$CBVC3DAnimFileTimingEventChunk@@@@QAEAAV0@ABV0@@Z

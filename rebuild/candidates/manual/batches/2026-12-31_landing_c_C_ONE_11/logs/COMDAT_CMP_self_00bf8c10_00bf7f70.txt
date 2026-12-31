@@ -1,0 +1,9 @@
+selection	2	2	same
+size	65	65	same
+value	0	0	same
+bytes	8bad778e34b2790416f2d507f2196181d2310a57	8bad778e34b2790416f2d507f2196181d2310a57	same
+relocs	3	3	same
+  reloc	+1e	type 20	?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXJ@Z
+  reloc	+2b	type 6	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A
+  reloc	+37	type 20	?FreeVirtual@CEngineLandscapeMemoryManager@@QAEXPAX@Z
+IDENTICAL

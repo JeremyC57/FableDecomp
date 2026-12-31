@@ -1,0 +1,12 @@
+# leaf ?GetUsedBones@CDeviceIndependent@N3DPrimitive@@ABEXAAV?$CArray@_N@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetBoneIndex@C3DGroup2@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VC3DGroup2@@@@QBEAAVC3DGroup2@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QBEPBV?$CCountedPointer@VC3DGroup2@@@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?GetGroupCount@CDeviceIndependent@N3DPrimitive@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?GetVertexBlendCount@C3DGroup2@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@V?$CCountedPointer@VC3DGroup2@@@@@@QBEABV?$CCountedPointer@VC3DGroup2@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$CArray@_N@@QAEAA_NI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?PeekGroup@CDeviceIndependent@N3DPrimitive@@QBEABVC3DGroup2@@K@Z

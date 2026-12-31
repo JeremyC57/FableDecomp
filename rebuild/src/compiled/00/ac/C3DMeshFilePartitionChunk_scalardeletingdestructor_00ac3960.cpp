@@ -1,14 +1,5 @@
-#pragma optimize("t", on)
-class CChunkedFileChunk {
-public:
-    virtual ~CChunkedFileChunk();   // 0x00AA75C0
-};
-extern void __fastcall DestructMember_00a94c70(void* member);
-void* __fastcall C3DMeshFilePartitionChunk_CompositeScalarDeletingDestructor(void* chunk, int, unsigned int flags)
-{
-    DestructMember_00a94c70(static_cast<unsigned char*>(chunk) + 16);
-    ((CChunkedFileChunk*)(chunk))->CChunkedFileChunk::~CChunkedFileChunk();
-    if (flags & 1)
-        operator delete(chunk);
-    return chunk;
-}
+// C3DMeshFilePartitionChunk::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GC3DMeshFilePartitionChunk@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00AC3960.
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00AC29C0, whose file writes the class table and with it this function; it has no code of its own.
+#include "../src/compiled/00/ac/C3DMeshFilePartitionChunk_CreateNewInstance_00ac29c0.cpp"

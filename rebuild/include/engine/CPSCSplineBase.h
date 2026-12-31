@@ -99,6 +99,12 @@ public:
 #ifdef FABLE_RETAIL_CPSCSPLINEBASE_CLOSEST_PASS29
   bool GetClosestParameterisedControlPoints(const CParticleUpdateParameters<unsigned long,unsigned long>& params, long start_pos_id, long end_pos_id, C3DVector& start_control_point, C3DVector& start_param_point, C3DVector& end_control_point, C3DVector& end_param_point);
 #endif
+#ifdef FABLE_RETAIL_CPSCSPLINEBASE_CLOSEST_BY_INDEX_OR_POS_ONE
+  // Opt-in (rows 0x00B21450 / 0x00B214C0): the two private overloads of Ego_r.pdb and FableWin.pdb that find the first and last index and
+  // call the one above. Declarations only.
+  bool GetClosestParameterisedControlPoints(const CParticleUpdateParameters<unsigned long,unsigned long>& params, long index, C3DVector& start_control_point, C3DVector& start_param_point, C3DVector& end_control_point, C3DVector& end_param_point);
+  bool GetClosestParameterisedControlPoints(const CParticleUpdateParameters<unsigned long,unsigned long>& params, float pos, C3DVector& start_control_point, C3DVector& start_param_point, C3DVector& end_control_point, C3DVector& end_param_point);
+#endif
   void TransformPosToMaintainShape(C3DVector&,const C3DVector&,const C3DVector&,const C3DVector&,const C3DVector&);
   const CParticleSystem* PParentParticleSystem;
   const CCardinalSpline& Spline;

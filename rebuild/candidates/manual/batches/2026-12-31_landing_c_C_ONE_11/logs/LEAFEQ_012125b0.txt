@@ -1,0 +1,9 @@
+LEAFEQ_EH funclet: label $L391 in HEAD, $L874 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CHead_00c1df70@@QAE@XZ -> ??0?$PKCOneShotQueue@USFileReply@@@@QAE@XZ
+LEAFEQ_EH map line used: ??0CPart_00c1df70@@QAE@PAUCHead_00c1df70@@J@Z -> ??0?$PKCMailbox@USFileReply@@@@QAE@PAV?$PKCQueue@USFileReply@@@@J@Z
+LEAFEQ_EH map line used: ??_7CDispatch_00c1df70@@6B@ -> ??_7CUserMailboxCallback@@6B@
+LEAFEQ_EH map line used: ?GetResult@CPart_00c1df70@@QAEXPAUSResult_00c1df70@@@Z -> ?Receive@?$PKCMailbox@USFileReply@@@@QAE?AUSFileReply@@XZ
+LEAFEQ_EH map line used: ?InitializeAndDispatch@CAIStateGroup_00c1df70@@QAE_NPAX000@Z -> ?InitializeAndDispatch@CAIStateGroup_00c1df70@@QAE_NPAX000@Z
+LEAFEQ_EH map line used: __ehhandler$?InitializeAndDispatch@CAIStateGroup_00c1df70@@QAE_NPAX000@Z -> __ehhandler$?InitializeAndDispatch@CAIStateGroup_00c1df70@@QAE_NPAX000@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 5 in new
+LEAFEQ PASS (--eh: leaf 211 bytes, 2 tied and 0 named sections, 54 bytes, 16 relocations, 6 map lines used)

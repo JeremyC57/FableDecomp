@@ -1,0 +1,11 @@
+# leaf ??$_Ucopy@PAPAVCHeader@PKCHandleBasedMemoryPool@@@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV23@00@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?capacity@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?size@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?allocate@?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QAEPAPAVCHeader@PKCHandleBasedMemoryPool@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QAEXPAPAVCHeader@PKCHandleBasedMemoryPool@@I@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?max_size@?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??$_Ptr_cat@VCHeader@PKCHandleBasedMemoryPool@@@std@@YI?AU_Scalar_ptr_iterator_tag@0@PAPAVCHeader@PKCHandleBasedMemoryPool@@0@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Uninit_copy@PAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV12@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@YIPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV12@00AAV?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@0@U_Scalar_ptr_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?max_size@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Uninitialized_copy@PAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV12@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@YIPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV12@00AAV?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@0@@Z
+EQ	EQ	00c295b0	b,c	pickany	481	481	n	n	?_Insert_n@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IAEXViterator@12@IABQAVCHeader@PKCHandleBasedMemoryPool@@@Z

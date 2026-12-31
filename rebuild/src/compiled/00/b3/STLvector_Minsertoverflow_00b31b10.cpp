@@ -1,5 +1,5 @@
 // std::vector::_M_insert_overflow(CDebugScriptElement* position, const CDebugScriptElement& x, const __false_type&, unsigned int fill_len, bool atend) -- STLport non-POD growth of the camera's debug-script element vector: allocate old + max(old, n), copy the head, place the n copies, copy the tail, free the old block
-// Leaf: ?_M_insert_overflow@?$vector@UCDebugScriptElement@CEngineCamera@@
+// Leaf: ?_M_insert_overflow@?$vector@UCDebugScriptElement@CEngineCamera@@V?$allocator@UCDebugScriptElement@CEngineCamera@@@std@@@std@@IAEXPAUCDebugScriptElement@CEngineCamera@@ABU34@ABU__false_type@2@I_N@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B31B10, length 233 bytes, thiscall `ret 14h`.
 // Callees: malloc @ 0x00BFEA0E (the inline allocate, `len ? malloc(len * 32) : 0`), __uninitialized_copy @ 0x00B31A30
@@ -77,7 +77,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter
 }
 #pragma auto_inline(on)
 
-template <class T> class vector : public _Vector_base<T> {
+template <class T, class A = allocator<T> > class vector : public _Vector_base<T> {
 public:
     unsigned int size() const { return unsigned int(this->_M_finish - this->_M_start); }
     protected:
@@ -100,8 +100,8 @@ public:
     public:
 };
 
-template <class T>
-void vector<T>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend)
+template <class T, class A>
+void vector<T, A>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend)
 {
     const unsigned int old_size = size();
     const unsigned int len = old_size + (max)(old_size, fill_len);

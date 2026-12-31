@@ -1,0 +1,5 @@
+# leaf ?GetUpdateParam@?$CParticleUpdateParameters@KK@NParticleEngine@@QBE_NAAVC3DVector@@ABKM_NK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QBEPBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?GetUpdateParam@?$CParticleUpdateParamDesc@KK@NParticleEngine@@QBE_NAAVC3DVector@@M_NABV?$CParticleUpdateParameters@KK@2@K@Z
+EQ	EQ	00af2c50	a	pickany	70	70	y	y	?LowerBound@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QBEPBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@ABK@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?find@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QBEPBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@ABK@Z

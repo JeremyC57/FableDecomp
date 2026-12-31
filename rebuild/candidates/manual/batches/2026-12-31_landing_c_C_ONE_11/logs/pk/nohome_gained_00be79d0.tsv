@@ -1,0 +1,4 @@
+?AllocateOccluderHandle@CEngineOcclusionManager@@QAEKXZ
+?GetSettings@CEngineLandscapeRenderer@@QAEABUCLandscapeSettings@1@XZ
+?PeekWorldX@CEngineMap@@QBEJXZ
+?PeekWorldY@CEngineMap@@QBEJXZ

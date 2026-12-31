@@ -1,0 +1,14 @@
+??0CEmitterIterator@NParticleEngine@@QAE@ABU01@@Z
+??0CEmitterIterator@NParticleEngine@@QAE@PAUSEmitterNode@1@@Z
+??1CEmitterPointer@NParticleEngine@@QAE@XZ
+??4CEmitterIterator@NParticleEngine@@QAEAAU01@ABU01@@Z
+??9CEmitterIterator@NParticleEngine@@QBE_NABU01@@Z
+??DCEmitterIterator@NParticleEngine@@QBEAAUCEmitterPointer@1@XZ
+??ECEmitterIterator@NParticleEngine@@QAEAAU01@XZ
+??_GCEmitterPointer@NParticleEngine@@QAEPAXI@Z
+?back@CEmitterList@NParticleEngine@@QBEAAUCEmitterPointer@2@XZ
+?begin@CEmitterList@NParticleEngine@@QBE?AUCEmitterIterator@2@XZ
+?end@CEmitterList@NParticleEngine@@QBE?AUCEmitterIterator@2@XZ
+?erase@CEmitterList@NParticleEngine@@QAE?AUCEmitterIterator@2@U32@@Z
+?pop_back@CEmitterList@NParticleEngine@@QAEXXZ
+?size@CEmitterList@NParticleEngine@@QBEKXZ

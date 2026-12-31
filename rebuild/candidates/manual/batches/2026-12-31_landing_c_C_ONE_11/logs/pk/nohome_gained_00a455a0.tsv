@@ -1,0 +1,12 @@
+??0?$_STLP_alloc_proxy@PAVC3DSkeletalBoneMorph@@V1@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAE@ABV?$allocator@VC3DSkeletalBoneMorph@@@1@PAVC3DSkeletalBoneMorph@@@Z
+??0?$_Vector_base@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAE@ABV?$allocator@VC3DSkeletalBoneMorph@@@1@@Z
+??0?$allocator@VC3DSkeletalBoneMorph@@@std@@QAE@ABV01@@Z
+??0?$allocator@VC3DSkeletalBoneMorph@@@std@@QAE@XZ
+??0?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAE@ABV?$allocator@VC3DSkeletalBoneMorph@@@1@@Z
+??1?$CArray@VC3DSkeletalBoneMorph@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVC3DSkeletalBoneMorph@@V1@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAE@XZ
+??1?$allocator@VC3DSkeletalBoneMorph@@@std@@QAE@XZ
+??1C3DSkeletalMorphTarget@@QAE@XZ
+??4?$CArray@VC3DSkeletalBoneMorph@@@@QAEAAV0@ABV0@@Z
+?deallocate@?$allocator@VC3DSkeletalBoneMorph@@@std@@QAEXPAVC3DSkeletalBoneMorph@@I@Z

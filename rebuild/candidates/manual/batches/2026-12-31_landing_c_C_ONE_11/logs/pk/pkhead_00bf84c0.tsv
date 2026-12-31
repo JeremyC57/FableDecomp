@@ -1,0 +1,5 @@
+# leaf ?ProcessLoadTask@CLandscapeBackgroundTreeNode@@AAE?AW4LS_LOADING_STATUS@@JN_NPAVCEngineStaticMapFileBlockManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CMemoryDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekMinZ@CLandscapeBackgroundTreeNode@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekMaxZ@CLandscapeBackgroundTreeNode@@QBEMXZ

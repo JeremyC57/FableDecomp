@@ -1,0 +1,13 @@
+??0?$_List_iterator@VCNavQuadTreeMap@@@@QAE@PAU?$_List_node@VCNavQuadTreeMap@@@@@Z
+??0C2DCoordI@@QAE@JJ@Z
+??0C2DVector@@QAE@ABVC2DCoordI@@@Z
+??9?$_List_iterator@VCNavQuadTreeMap@@@@QBE_NABU0@@Z
+??C?$CCountedPointer@VCNavQuadTree@@@@QBEPAVCNavQuadTree@@XZ
+??C?$_List_iterator@VCNavQuadTreeMap@@@@QBEPAVCNavQuadTreeMap@@XZ
+??E?$_List_iterator@VCNavQuadTreeMap@@@@QAEAAU0@XZ
+?GetHeight@C2DBoxI@@QBEJXZ
+?GetTopLeft@C2DBoxI@@QBE?AVC2DCoordI@@XZ
+?GetWidth@C2DBoxI@@QBEJXZ
+?back@?$list@VCNavQuadTreeMap@@@@QAEAAVCNavQuadTreeMap@@XZ
+?begin@?$list@VCNavQuadTreeMap@@@@QBE?AU?$_List_iterator@VCNavQuadTreeMap@@@@XZ
+?end@?$list@VCNavQuadTreeMap@@@@QBE?AU?$_List_iterator@VCNavQuadTreeMap@@@@XZ

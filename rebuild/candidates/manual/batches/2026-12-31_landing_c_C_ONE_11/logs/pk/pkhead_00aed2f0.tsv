@@ -1,0 +1,8 @@
+# leaf ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMPBVCEnginePrimitivePrepareInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C3DBoundingSphere@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Set@C3DBoundingSphere@@QAEXABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	?UpdateSystemsVisibility@CParticleEmitter@NParticleEngine@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	274	-	n	n	?BuildBoundingSphere@CParticleEmitter@NParticleEngine@@QAE_NMPBVCEnginePrimitivePrepareInfo@@M@Z
+NEQ	NEQ	00aecd70	a,b	strong	207	142	y	y	?GetFadeAlpha@CParticleEmitter@NParticleEngine@@QBEMM@Z

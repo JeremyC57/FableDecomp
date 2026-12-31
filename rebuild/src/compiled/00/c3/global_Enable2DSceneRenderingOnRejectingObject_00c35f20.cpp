@@ -1,16 +1,17 @@
-// Enable2DSceneRenderingOnRejectingObject(CRenderTarget*, bool) -- asks the object (virtual slot 1) whether it accepts, then calls the setter @ 0x00C445C0 on the object when it does NOT, else on null
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C35F20, length 36 bytes. The chunk label "CDisplayViewManager::SetView" is propagated: the body is a
+// Leaf: _CODA_2DSourceSetPan@8
 // free two-argument `__stdcall` function (`ret 8`, ecx never read) in the 0x00C3xxxx module, the negated twin of 0x00C34050.
-// Callees: the object's virtual slot 1 (bool), the setter @ 0x00C445C0 (manifest "CEngine::Enable2DSceneRendering(bool)").
 // Shape: the bool is widened to a mask and INVERTED (`neg al ; sbb eax,eax ; not eax ; and eax,esi`): the conditional is `accepts ? 0 : object`.
-class CRenderTarget { public:
-    virtual void v00();
-    virtual bool Accepts();                        // slot 1
-    void Enable2DSceneRendering_00c445c0(bool enable);      // 0x00C445C0
-};
+// CODA_2DSourceSetPan(CHANDLE hSource, float fPan) -- C API of the sound library: sets the pan of a 2D source
+// Name (one source: GameCODA SDK 2.10, CODA/include/CODA.h). Callee: CCoda2DSource::SetPan 0x00C445C0. Virtual slot 1 is CCodaSource::Is3D, asked by the inline Get2D.
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODACONTEXT_CREATE2D
+#define FABLE_RETAIL_CCODA2DSOURCE_SETPAN_ONE
+#define FABLE_RETAIL_CODA_LISTENER_API_ONE
+#include "engine/CCoda2DSource.h"
+#include "engine/CodaPositionApi.h"
 
-void __stdcall Enable2DSceneRenderingOnRejectingObject(CRenderTarget* object, bool enable)
+extern "C" void FABLE_STDCALL CODA_2DSourceSetPan(CHANDLE hSource, float fPan)
 {
-    CRenderTarget* target = object->Accepts() ? 0 : object;
-    target->Enable2DSceneRendering_00c445c0(enable);
+    CCoda2DSource* flat = static_cast<CCodaSource*>(hSource)->Get2D();
+    flat->SetPan(fPan);
 }

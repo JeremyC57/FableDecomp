@@ -1,0 +1,4 @@
+# leaf ?SetListenerPos@CSoundEventManager@@UAEXABVCVector@LHA@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector_00c110a0@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L703
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetListenerPos@CSoundEventManager@@UAEXABVCVector@LHA@@@Z

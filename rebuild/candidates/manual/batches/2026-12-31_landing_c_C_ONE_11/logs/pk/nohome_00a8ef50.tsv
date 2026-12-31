@@ -1,0 +1,11 @@
+??A?$CArray@V?$CCountedPointer@VC3DGroup2@@@@@@QBEABV?$CCountedPointer@VC3DGroup2@@@@I@Z
+??A?$CArray@_N@@QAEAA_NI@Z
+??D?$CCountedPointer@VC3DGroup2@@@@QBEAAVC3DGroup2@@XZ
+?GetBoneIndex@C3DGroup2@@QBEJXZ
+?GetGroupCount@CDeviceIndependent@N3DPrimitive@@QBEKXZ
+?GetVertexBlendCount@C3DGroup2@@QBEJXZ
+?PeekGroup@CDeviceIndependent@N3DPrimitive@@QBEABVC3DGroup2@@K@Z
+?begin@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QBEPBV?$CCountedPointer@VC3DGroup2@@@@XZ
+?begin@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ
+?size@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QBEIXZ
+?size@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QBEIXZ

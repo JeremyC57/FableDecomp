@@ -28,7 +28,7 @@ template<class T>NOINLINE void __fastcall fill(T* first,T* last,const T& value){
 struct _Scalar_ptr_iterator_tag{};template<class _BidIt1,class _BidIt2>inline _BidIt2 _Copy_backward(_BidIt1 _First,_BidIt1 _Last,_BidIt2 _Dest,_Scalar_ptr_iterator_tag){int _Off=_Last-_First;return ((_BidIt2)memmove(&*_Dest-_Off,&*_First,_Off*sizeof(*_First)));}template<class _BidIt1,class _BidIt2>NOINLINE _BidIt2 __fastcall copy_backward(_BidIt1 _First,_BidIt1 _Last,_BidIt2 _Dest){return (_Copy_backward(_First,_Last,_Dest,_Scalar_ptr_iterator_tag()));}
 template<class T,class A=allocator<T> >class vector{public:typedef T* iterator;typedef unsigned int size_type;A _Alval;T* _Myfirst;T* _Mylast;T* _Myend;
 size_type size()const{return _Myfirst==0?0:(size_type)(_Mylast-_Myfirst);}size_type capacity()const{return _Myfirst==0?0:(size_type)(_Myend-_Myfirst);}size_type max_size()const{return _Alval.max_size();}
-NORETURN void _Xlen();
+protected: NORETURN void _Xlen() const; public:
 NOINLINE T* _Ucopy(T* first,T* last,T* result){return copy(first,last,result);}
 NOINLINE T* _Ufill(T* first,size_type n,const T& value){T* out=first;for(size_type i=n;i>0;--i,++out)*out=value;return first+n;}
 void _Insert_n(iterator where,size_type count,const T& value);

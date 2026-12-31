@@ -18,6 +18,7 @@
 //   GetItemByIndex / 15 GetCount / 17 FindByKey, CEventTriggerRef 0x00C1EEE0 / GetDriverCount 0x00C1EE30 / InsertDriver 0x00C1F4E0),
 //   libpk/CLoadLog.h CLoadLog::AddMessage 0x00C307E0 and engine/CString.h (BANK_TRIGGER / MAKEUPPER members). Was local stand-ins.
 #define FABLE_RETAIL_BANK_SAMPLE_TRIGGERS_PASS23
+struct CItem;
 #include "libpk/CBankProcessor.h"
 
 void CBankProcessor::AddSampleNameTriggers()

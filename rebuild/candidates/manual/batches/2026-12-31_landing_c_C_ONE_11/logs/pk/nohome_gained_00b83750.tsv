@@ -1,0 +1,6 @@
+??C?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QBEPAVCSharedData@C3DAnimationBlendState@@XZ
+?GetMeshID@C3DMesh2@@QBEKXZ
+?HasSkeletalMorph@C3DAnimationBlendState@@QBE_NXZ
+?IsNull@?$CCountedPointer@$$CBVC3DSkeletalMorph@@@@QBE_NXZ
+?IsNull@?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QBE_NXZ
+?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEPBVC3DVector@@XZ

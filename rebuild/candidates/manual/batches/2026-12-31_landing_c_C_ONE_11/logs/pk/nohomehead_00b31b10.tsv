@@ -1,0 +1,12 @@
+??$_Construct@UCDebugScriptElement@CEngineCamera@@U12@@std@@YAXPAUCDebugScriptElement@CEngineCamera@@ABU12@@Z
+??$_Destroy@PAUCDebugScriptElement@CEngineCamera@@@std@@YAXPAUCDebugScriptElement@CEngineCamera@@0@Z
+??$_Destroy@UCDebugScriptElement@CEngineCamera@@@std@@YAXPAUCDebugScriptElement@CEngineCamera@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CDebugScriptElement@CEngineCamera@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@UCDebugScriptElement@CEngineCamera@@@std@@IAEXXZ
+?_M_set@?$vector@UCDebugScriptElement@CEngineCamera@@@std@@IAEXPAUCDebugScriptElement@CEngineCamera@@00@Z
+?allocate@?$allocator@UCDebugScriptElement@CEngineCamera@@@std@@QAEPAUCDebugScriptElement@CEngineCamera@@I@Z
+?deallocate@?$allocator@UCDebugScriptElement@CEngineCamera@@@std@@QAEXPAUCDebugScriptElement@CEngineCamera@@I@Z
+?size@?$vector@UCDebugScriptElement@CEngineCamera@@@std@@QBEIXZ

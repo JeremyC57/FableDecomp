@@ -1,0 +1,5 @@
+# leaf ??_GC3DMeshFilePartitionChunk@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VC3DMeshPartitionElement@@@@QAE@XZ
+EQ	EQ	00a94c70	a,b,c	pickany	53	53	y	y	??1?$CCountedPointer@VC3DMeshPartitionElement@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C3DMeshFilePartitionChunk@@QAE@XZ
+EQ	EQ	00ac29c0	b,c	strong	76	76	n	n	?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ

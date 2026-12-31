@@ -1,0 +1,5 @@
+# leaf ?CollectPrimitiveStats@CEnginePrimitiveRenderer@@QAEXPAUCPrimitiveStatMap@@ABVC2DBoxF@@JK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineScenePrimitiveStatsEnumerator@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@PAVCEngineScene@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@PAVCEngineScene@@@@QBEPAPAVCEngineScene@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@PAVCEngineScene@@@@QAEAAPAVCEngineScene@@K@Z

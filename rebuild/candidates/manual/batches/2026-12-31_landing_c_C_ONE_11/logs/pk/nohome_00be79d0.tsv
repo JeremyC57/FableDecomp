@@ -1,0 +1,5 @@
+??0CMatrix3x4@@QAE@XZ
+?AllocateOccluderHandle@CEngineOcclusionManager@@QAEKXZ
+?GetSettings@CEngineLandscapeRenderer@@QAEABUCLandscapeSettings@1@XZ
+?PeekWorldX@CEngineMap@@QBEJXZ
+?PeekWorldY@CEngineMap@@QBEJXZ

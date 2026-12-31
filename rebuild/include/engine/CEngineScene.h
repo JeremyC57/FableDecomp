@@ -11,6 +11,10 @@ class CEngineInternalPrimitiveBase;
 class CEngineCamera;
 class CShadowClipVolume;
 #endif
+#ifdef FABLE_RETAIL_CENGINESCENE_RESETSTATS_ONE
+#include "stlport/fable_map.h"
+#include "engine/CEngineSceneRenderStats.h"
+#endif
 #ifdef FABLE_RETAIL_CENGINESCENE_GETMAPAT
 // Opt-in (hand3c, row 0x00B94BF0 CEngineScene::GetMapAt): MapList typed as Ego_r.pdb's map<long, map<long, CCountedPointer<CEngineSceneMap> > >
 // (12 bytes in retail STLport: the landed outer / inner map rows 0x00B98850 / 0x00B981F0, and the out-of-line subscripts 0x00B988E0 /
@@ -25,6 +29,9 @@ class C2DVector;
 // Opt-in (row 0x00B94D30): Ego_r.pdb record, 12 bytes, public members; the member UpdateStats below with its type. No layout change.
 class CEngineSceneUpdateStats {
 public:
+#ifdef FABLE_RETAIL_CENGINESCENE_RESETSTATS_ONE
+    CEngineSceneUpdateStats() : StaticPrimitivesAdded(0), MovingPrimitivesAdded(0), NonPersistentPrimitives(0) {}   // FableWin.pdb ??0CEngineSceneUpdateStats@@QAE@XZ
+#endif
     unsigned long StaticPrimitivesAdded, MovingPrimitivesAdded, NonPersistentPrimitives;   // +00,+04,+08
 };
 #endif
@@ -32,6 +39,10 @@ class CEngineScene : public CBaseClassNonCopyable {
 public:
     void RenderEntireScene(EEngineRenderLayer layer);
     void InvalidateBoundingBoxesAndDrawDistances(); // Ego_r00A46C40/FableWin02E21B80; native00B93500
+#ifdef FABLE_RETAIL_CENGINESCENE_RESETSTATS_ONE
+    // Opt-in (row 0x00B93DF0): Ego_r.pdb and FableWin.pdb ?ResetStats@CEngineScene@@QAEXXZ. Declaration only.
+    void ResetStats();
+#endif
 #ifdef FABLE_RETAIL_CENGINESCENE_CTOR
     // Opt-in (row 0x00B33B50): ??0CEngineScene@@QAE@MKMMABVCCharString@@@Z (all three PDBs). Declaration only: no layout change.
     CEngineScene(float map_size, unsigned long max_map_levels, float max_primitive_cell_size_ratio, float max_average_primitives_per_cell,
@@ -92,7 +103,12 @@ private:
     CEngineInternalPrimitiveBase* FirstMovingPrimitive; // +20
     CEngineInternalPrimitiveBase* FirstNonPersistentPrimitive; // +24
     CCharString Name; // +28
+#ifdef FABLE_RETAIL_CENGINESCENE_RESETSTATS_ONE
+    std::map<EEngineRenderLayer, CEngineSceneRenderStats> RenderStats;
+#endif
+#ifndef FABLE_RETAIL_CENGINESCENE_RESETSTATS_ONE
     unsigned char RenderStats[12]; // +2C map<EEngineRenderLayer,CEngineSceneRenderStats>
+#endif
 #ifdef FABLE_RETAIL_CENGINESCENE_UPDATESTATS
     CEngineSceneUpdateStats UpdateStats; // +38
 #else

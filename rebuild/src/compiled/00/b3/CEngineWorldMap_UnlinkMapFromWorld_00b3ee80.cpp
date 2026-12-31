@@ -1,3 +1,4 @@
+// Leaf: ?UnlinkMapFromWorld@CEngineWorldMap@@AAEXPAVCEngineMap@@J@Z
 // CEngineWorldMap::UnlinkMapFromWorld(CEngineMap* map, long unused) -- clear (to -1) every world-grid cell (32-unit cells) the map's world rectangle covers
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B3EE80, 119 bytes.
 // Callees: none.
@@ -8,27 +9,20 @@
 // Shape: the four cell bounds are signed shifts (`sar 5`) of long differences of zero-extended words; the row index is
 //   spilled to the dead argument slot across the inner loop, the row base `MapArrayWidth * y` is re-multiplied for every
 //   cell (both members re-read after each store through `short*`).
+#define FABLE_RETAIL_CENGINEWORLDMAP
+#define FABLE_RETAIL_CENGINEWORLDMAP_LINKMAPS_ONE
+#define FABLE_RETAIL_CENGINEMAP
+#define FABLE_RETAIL_CENGINEMAP_PEEK
 #include "engine/CEngineWorldMap.h"
+#include "engine/CEngineMap.h"
 
-struct CEngineMap_00b3ee80 {
-    unsigned char  _pad0[0x5c];
-    unsigned short MapWidth;                     // +0x5c
-    unsigned short MapHeight;                    // +0x5e
-    unsigned short WorldPosX;                    // +0x60
-    unsigned short WorldPosY;                    // +0x62
-};
-
-struct CEngineWorldMapUnlink : CEngineWorldMap {
-    void UnlinkMapFromWorld(CEngineMap_00b3ee80* map, long unused);
-};
-
-void CEngineWorldMapUnlink::UnlinkMapFromWorld(CEngineMap_00b3ee80* map, long unused)
+void CEngineWorldMap::UnlinkMapFromWorld(CEngineMap* map, long index)
 {
-    long startX = (map->WorldPosX - MapOffsetX) >> 5;
-    long startY = (map->WorldPosY - MapOffsetY) >> 5;
-    long endX = (map->WorldPosX + map->MapWidth - MapOffsetX) >> 5;
-    long endY = (map->WorldPosY + map->MapHeight - MapOffsetY) >> 5;
+    long startX = (map->PeekWorldX() - MapOffsetX) >> 5;
+    long startY = (map->PeekWorldY() - MapOffsetY) >> 5;
+    long endX = (map->PeekWorldX() + map->PeekWidth() - MapOffsetX) >> 5;
+    long endY = (map->PeekWorldY() + map->PeekHeight() - MapOffsetY) >> 5;
     for (long y = startY; y < endY; ++y)
         for (long x = startX; x < endX; ++x)
-            static_cast<short*>(Map)[MapArrayWidth * y + x] = -1;
+            Map[MapArrayWidth * y + x] = -1;
 }

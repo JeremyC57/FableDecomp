@@ -39,6 +39,10 @@ private:
 namespace N3DPrimitive {
 // PDB complete base12/derived32 fields; native indexed stride32 and flags+a.
 class CBaseBlock {public:unsigned long PrimitiveCount,StartIndex;bool IsStrip,DegenerateTriangles;unsigned char ChangeFlags;
+#ifdef FABLE_RETAIL_CBASEBLOCK_LOADBINARY_ONE
+    // Opt-in (rows 0x00A8EA70 / 0x00A8EB10): both PDBs ?LoadBinary@CBaseBlock@N3DPrimitive@@QAEXAAVCMemoryDataInputStream@@@Z. Declaration only.
+    void LoadBinary(class CMemoryDataInputStream& is);                     // 0x00A8E8A0
+#endif
 #ifdef FABLE_RETAIL_C3DPRIMITIVE2_LOADBINARY_PASS27
     // FableWin 032FEE40, also in both constructors at native 00A94150 and 00A96270.
     CBaseBlock() : PrimitiveCount(0), StartIndex(0), IsStrip(false), DegenerateTriangles(false), ChangeFlags(0) { }

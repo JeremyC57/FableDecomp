@@ -1,0 +1,4 @@
+# leaf ??_GCLandscapeBackgroundLoadTask@@QAEPAXI@Z  source_a=yes  
+EQ	EQ	00bf63e0	b,c	pickany	36	36	n	n	??1CLandscapeBackgroundLoadTask@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??3CLandscapeBackgroundLoadTask@@SAXPAX@Z
+NOADDR	NOADDR	-	-	strong	60	-	n	n	?KillLoadTask_00bf8c10@@YAXPAUCLandscapeBackgroundLoadTask@@@Z

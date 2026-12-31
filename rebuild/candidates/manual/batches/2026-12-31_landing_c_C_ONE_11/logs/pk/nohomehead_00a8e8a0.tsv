@@ -1,0 +1,5 @@
+?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+?ReadBool@CMemoryDataInputStream@@QAE_NXZ
+?ReadUChar@CMemoryDataInputStream@@QAEEXZ
+?ReadULong@CMemoryDataInputStream@@QAEKXZ

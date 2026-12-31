@@ -1,0 +1,10 @@
+# leaf ?GetUsedBones@C3DMesh2@@ABEXAAV?$CArray@_N@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBoneIndex@C3DDummyObject@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?begin@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?end@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?begin@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?end@?$CPreAllocVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QBEPBU?$pair@KVC3DDummyObject@@@std@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@_NV?$allocator@_N@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?At@?$CArray@_N@@QAEAA_NI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$CArray@_N@@QAEAA_NI@Z

@@ -1,0 +1,4 @@
+# leaf ?PostRenderLayer@CEnginePrimitiveRenderer_Methods@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	102	-	n	n	?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	113	-	n	n	?SetNormalizeNormals@CRenderStateManager@@QAEX_N@Z

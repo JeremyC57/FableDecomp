@@ -1,0 +1,9 @@
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??DC3DVector@@QBE?BV0@M@Z
+??R?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@QBE_NABKABU?$pair@KVC3DVector@@@std@@@Z
+??XC3DVector@@QAEABV0@M@Z
+??YC3DVector@@QAEABV0@ABV0@@Z
+?Find@?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@ABK@Z
+?end@?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@XZ
+?end@?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@@@2@@std@@QBEPBU?$pair@KVC3DVector@@@2@XZ

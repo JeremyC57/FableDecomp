@@ -218,6 +218,14 @@ private:
     void InitialiseGlobalLights();                                       // 0x00B32300
 public:
 #endif
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_POSTRENDERLAYER_ONE
+    // Opt-in (rows 0x00B32100, 0x00B32230): Ego_r.pdb and FableWin.pdb ?PostRenderLayer@CEnginePrimitiveRenderer@@QAEXXZ and the private
+    // ?ResetWorldTransform@CEnginePrimitiveRenderer@@AAEXXZ. Declarations only.
+    void PostRenderLayer();                                              // 0x00B32230
+private:
+    void ResetWorldTransform();                                          // 0x00B32100
+public:
+#endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_RENDER
     // WH3A opt-in (F-WH1D-1, row 0x00B33010): the CEngineComponent override ?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
     // (Ego_r.pdb 0x009D3980 / FableWin.pdb 0x02DA80D0; `this` arrives as the +0x268 component) and the two layer helpers it calls,
@@ -277,6 +285,11 @@ private:
  CCountedPointer<CEngineClothRenderer> ClothRenderer;
  unsigned char _pad_0x2f8[0x350-0x2f8];
 #elif defined(FABLE_RETAIL_CENGINEPRIMITIVERENDERER_SCENELIST)
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_COLLECTPRIMITIVESTATSFORAREA_ONE
+    // Opt-in (row 0x00B321B0): Ego_r.pdb and FableWin.pdb ?CollectPrimitiveStatsForArea@CEnginePrimitiveRenderer@@QBEXAAV?$map@KK...@std@@
+    // ABVC2DBoxF@@W4EEnginePrimitiveStatIndex@@K@Z. Declaration only.
+    void CollectPrimitiveStatsForArea(std::map<unsigned long, unsigned long>& stats, const class C2DBoxF& area, enum EEnginePrimitiveStatIndex index, unsigned long flags) const;
+#endif
     // Nested opt-in (chunk 892, row 0x00B482A0 CEngineLightingManager ctor): Ego_r.pdb SceneList (CArray<CEngineScene*>) at the
     // retail +0x338 (the generated Ego_r model below, retail STLport sizes); every primitive manager's constructor is handed it
     // (0x00B482AC `add eax,338h ; push eax` before CEnginePrimitiveManager::CEnginePrimitiveManager 0x00BACDB0).

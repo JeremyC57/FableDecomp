@@ -1,0 +1,8 @@
+selection	2	2	same
+size	56	56	same
+value	0	0	same
+bytes	574aff9c44bbe53cb62d468a80299763c34f45e4	574aff9c44bbe53cb62d468a80299763c34f45e4	same
+relocs	2	2	same
+  reloc	+19	type 20	?erase@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEPAVC2DLineF@@PAV3@0@Z
+  reloc	+2f	type 20	_free
+IDENTICAL

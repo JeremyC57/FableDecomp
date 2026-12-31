@@ -1,19 +1,10 @@
-class CAIStateGroup_HoverHornetQueen
-{
-public:
-    int field_0;
-    int m_numCirclePoints;
-    int ScriptAIPriority;
-    int m_curCircleIndex;
-    int m_nextCircleIndex;
+// Leaf: ?OldestIndex@?$PKCStaticQueue@USFileRequest@@@@QAEHXZ
 
-    long GetNextCirclePoint_a();
-};
+#define FABLE_RETAIL_PKCSTATICQUEUE_BODIES
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_VIRTUALS
+#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_MEMBERS
+#include "libpk/PKCStaticQueue.h"
+#include "libpk/PKCDefaultFileManager.h"
 
-long CAIStateGroup_HoverHornetQueen::GetNextCirclePoint_a()
-{
-    long next = m_nextCircleIndex - m_curCircleIndex;
-    if (next < 0)
-        next += m_numCirclePoints;
-    return next;
-}
+template int PKCStaticQueue<SFileRequest>::OldestIndex();

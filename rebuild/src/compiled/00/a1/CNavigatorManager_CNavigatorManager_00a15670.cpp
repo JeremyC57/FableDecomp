@@ -8,6 +8,7 @@
 #define FABLE_RETAIL_VT_CNAVIGATORMANAGER
 #define FABLE_RETAIL_VT_CNAVIGATORMANAGER_MEMBERS
 #define FABLE_RETAIL_CNAVIGATORQUEUEMANAGER_REMOVE_DECL
+#define FABLE_RETAIL_CNAVQUADTREEMAP_LIST_DTOR_ONE
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CNavQuadTreeMap.h"

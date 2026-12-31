@@ -1,0 +1,6 @@
+# leaf ??_GCAnimationData@C3DAnimationInfo@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@CAnimationMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CAnimationMap@@QAE@XZ
+EQ	EQ	00a29bc0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VC3DAnimation2@@@@QAE@XZ
+EQ	EQ	009a4400	b	pickany	53	53	n	n	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+EQ	EQ	00a26860	a,b,c	strong	160	160	y	y	??1CAnimationData@C3DAnimationInfo@@UAE@XZ

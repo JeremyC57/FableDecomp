@@ -1,0 +1,7 @@
+??0CCountedPointer@@QAE@XZ
+??0SEntry@@QAE@XZ
+??0SListIterator@@QAE@PAUSListNode@@@Z
+??1CCountedPointer@@QAE@XZ
+??1SEntry@@QAE@XZ
+?CreateNode@CCombatSequence_WillForcePush@@QAEPAUSListNode@@ABUSEntry@@@Z
+?insert@CCombatSequence_WillForcePush@@QAE?AUSListIterator@@U2@ABUSEntry@@@Z

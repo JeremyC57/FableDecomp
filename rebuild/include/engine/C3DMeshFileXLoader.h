@@ -8,7 +8,9 @@
 class C3DMeshFileXLoader : public C3DMeshFileLoader {
 public:
     C3DMeshFileXLoader();
+#ifndef FABLE_RETAIL_C3DMESHFILEXLOADER_IMPLICIT_DTOR_ONE   // Opt-in (rows 0x00AA5C80, 0x00AA7440): the destructor is the implicit one (retail 0x00AA7443 calls ~C3DMeshFileLoader 0x00A9A900 directly)
     virtual ~C3DMeshFileXLoader();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(C3DMeshFileXLoader) == 0xC0);
+FABLE_STATIC_ASSERT_AT(13, sizeof(C3DMeshFileXLoader) == 0xC0);
 #endif

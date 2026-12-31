@@ -1,15 +1,12 @@
-// Leaf: ?CEngine_Enable2DSceneRendering@@YIXPAVCEngine@@M@Z
-class CEngine { public:
-    char pad0[0x14];
-    unsigned int flags;   // +0x14
-    char pad1[0x08];
-    float value;          // +0x20
-};
+// Leaf: ?SetPitch@CCodaSource@@QAEXM@Z
+// CCodaSource::SetPitch(float fPitch) -- sets the pitch and marks it changed (GameCODA SDK 2.10, CodaSource.obj)
+#define FABLE_RETAIL_CCODASOURCE_SETPITCH_ONE
+#include "engine/CCodaSource.h"
 
-void __fastcall CEngine_Enable2DSceneRendering(CEngine *self, float v)
+void CCodaSource::SetPitch(float fPitch)
 {
-    if (self->value != v) {
-        self->value = v;
-        self->flags |= 4;
+    if (m_Params.fPitch != fPitch) {
+        m_Params.fPitch = fPitch;
+        m_Params.ffUpdate |= 4;
     }
 }

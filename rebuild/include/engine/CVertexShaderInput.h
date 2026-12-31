@@ -24,6 +24,10 @@ public:
     // Opt-in (row 0x00A914B0): FableWin.pdb ?PeekStream@CVertexShaderInput@@QBEABVCVertexStreamFormat@@K@Z, inline in retail (0x00A914D9).
     const CVertexStreamFormat& PeekStream(unsigned long index) const { return DataStreams[index].StreamFormat; }
 #endif
+#ifdef FABLE_RETAIL_CVERTEXSHADERINPUT_PEEKD3DDECLARATION_ONE
+    // Opt-in (row 0x00A5D8B0): FableWin.pdb ?PeekD3DDeclaration@CVertexShaderInput@@QBEPBU_D3DVERTEXELEMENT9@@XZ, inline in retail (0x00A5D8D5).
+    const _D3DVERTEXELEMENT9* PeekD3DDeclaration() const { return D3DDeclaration.GetAsCArray(); }
+#endif
 private:
     void GenerateD3DDeclaration();                                       // 0x00AB3870
     CArray<CStreamInfo>        DataStreams;                              // +0x04

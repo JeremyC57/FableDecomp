@@ -15,6 +15,9 @@ public:
 #endif
     CHandleTable* GetHandleTable(CAmbientSource* source);   // 0x00C62440
     void PlaceAt(CAmbientSource* source);                   // 0x00C62460
+#ifdef FABLE_RETAIL_CAMBIENTTRIGGER_PLAY_ONE
+    void Play(CAmbientSource* source);                      // opt-in (row 0x00C62530): 0x00C62530. Declaration only.
+#endif
     void UpdateVolume(CAmbientSource* source);              // 0x00C624C0
 #ifdef FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME                // opt-in (kit C_PKLISTS_3): what the owner of the lists calls on an item
     ~CAmbientTrigger();                                     // 0x00C62340: empty, but called in Fable.exe

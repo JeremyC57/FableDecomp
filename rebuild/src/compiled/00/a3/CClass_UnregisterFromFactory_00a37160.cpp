@@ -1,4 +1,5 @@
 // CClass::UnregisterFromFactory(CClassFactory*) -- factory->OnDeleteClass(this), then the inlined CClassFactory::UnregisterAllocatedClass(this): counts dropped, both list nodes unlinked and freed
+// Leaf: ?Unregister@CClass@@QAEXAAVCClassFactory@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A37160, length 81 bytes.
 // Callees: CClassFactory vtable slot 3 OnDeleteClass(CClass*) (+0xc, @ 0x0051DA30), free @ 0x00BFEA14 (twice;
 // both cdecl cleanups are deferred to one `add esp,8`).
@@ -9,6 +10,8 @@
 // MaxClassTypeID +0x10, NoAllocatedClasses +0x14, list<CClass*> head +0x18} (the engine header has
 // the Ego_r 16-byte vector / 12-byte list, hence `_Retail`); the type-info stride is 20 bytes and its
 // NoAllocated count sits at +4. Retail lists carry no size, so erase is unlink + free.
+#define FABLE_RETAIL_CCLASS
+#include "engine/CClass.h"
 #include <stdlib.h>
 
 struct CClassFactory_Retail;
@@ -32,7 +35,7 @@ struct CClass_Retail {                                      // engine/CClass.h l
     CRetailList<CClass_Retail*>::node* ClassListPos;        // +0x08
     CRetailList<CClass_Retail*>::node* TypeListPos;         // +0x0c
     unsigned char Type;                                     // +0x10
-    void UnregisterFromFactory(CClassFactory_Retail* factory);   // 0x00A37160
+       // 0x00A37160
 };
 
 struct CClassTypeInfo_Retail {                              // 20-byte element (retail list is 4 bytes)
@@ -69,8 +72,11 @@ struct CClassFactory_Retail {                               // retail 0x1c bytes
     }
 };
 
-void CClass_Retail::UnregisterFromFactory(CClassFactory_Retail* factory)
+class CClassFactory;
+void CClass::Unregister(CClassFactory& factory_)
 {
-    factory->OnDeleteClass(this);
-    factory->UnregisterAllocatedClass(this);
+    CClass_Retail* self_ = (CClass_Retail*)this;
+    CClassFactory_Retail* factory = (CClassFactory_Retail*)&factory_;
+    factory->OnDeleteClass(self_);
+    factory->UnregisterAllocatedClass(self_);
 }

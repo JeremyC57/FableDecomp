@@ -1,0 +1,7 @@
+selection	2	2	same
+size	36	36	same
+value	0	0	same
+bytes	0d4381cbbf78dbbb405e8f386abba3b45f851303	0d4381cbbf78dbbb405e8f386abba3b45f851303	same
+relocs	1	1	same
+  reloc	+1e	type 20	?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXJ@Z
+IDENTICAL

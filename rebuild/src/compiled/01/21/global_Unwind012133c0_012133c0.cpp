@@ -5,7 +5,7 @@
 // ebp-60h); the parent's `__ehhandler$` thunk at 0x012133C8 (`mov eax, offset FuncInfo 0x0136CCB4 ;
 // jmp ___CxxFrameHandler`) is a manifest gap, as for the other 666 funclets (landing acctB_b24). Proof: the parent's prologue pushes 0x012133C8
 // (0x00C271F2); FuncInfo 0x0136CCB4 (magic 0x19930520) has its unwind-map action 0x012133C0 at 0x0136CCB0.
-// It is produced by the parent's translation unit, included below (no code of its own).
+// It is produced by the parent's translation unit, included below (no code of its own). It destroys the local PKCProtectionInstance at ebp-60h (0x00C0FFE0).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x012133C0, oracle length 8 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0).
 // Leaf: ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSSamplePlaybackPosition@@MM@Z

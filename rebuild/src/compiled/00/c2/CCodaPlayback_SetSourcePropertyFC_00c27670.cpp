@@ -23,9 +23,9 @@
 #include "libpk/CCodaPlayback.h"
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_soundLock;
-extern "C" void __stdcall CodaSource_SetPropertyFCUnlessAccepted(CHANDLE, float);
+extern "C" void __stdcall CODA_2DSourceSetPan(CHANDLE, float);
 void CCodaPlayback::SetSourcePropertyFC(float value)
 {
     PKCProtectionInstance lock(&g_soundLock);
-    CodaSource_SetPropertyFCUnlessAccepted(m_pSource, value);
+    CODA_2DSourceSetPan(m_pSource, value);
 }

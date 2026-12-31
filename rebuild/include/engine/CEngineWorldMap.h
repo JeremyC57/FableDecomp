@@ -38,6 +38,21 @@ public:
 #endif
     long GetMapCount() const { return MapList.size(); }
     CEngineMap* GetMap(long index) const { return MapList[index]; }
+#ifdef FABLE_RETAIL_CENGINEWORLDMAP_LINKMAPS_ONE
+    // Opt-in (rows 0x00B3EDF0 / 0x00B3EE80): Ego_r.pdb and FableWin.pdb ?LinkMapToWorld@CEngineWorldMap@@AAEXPAVCEngineMap@@J@Z and
+    // ?UnlinkMapFromWorld@CEngineWorldMap@@AAEXPAVCEngineMap@@J@Z. Declarations only.
+private:
+    void LinkMapToWorld(CEngineMap* map, long index);                      // 0x00B3EDF0
+    void UnlinkMapFromWorld(CEngineMap* map, long index);                  // 0x00B3EE80
+public:
+#endif
+#ifdef FABLE_RETAIL_CENGINEWORLDMAP_DELETEMAP_ONE
+    // Opt-in (row 0x00B42C70): FableWin.pdb ?DeleteMap@CEngineWorldMap@@QAEXJ@Z (0x00B42B10) and ?DeleteMap@CEngineWorldMap@@AAEXXZ. Declarations only.
+    void DeleteMap(long index);                                            // 0x00B42B10
+private:
+    void DeleteMap();                                                      // 0x00B42C70
+public:
+#endif
 #ifdef FABLE_RETAIL_CENGINEWORLDMAP_ONGAMEMAPLOADED
     // NF56 opt-in (row 0x00B401E0): Ego_r.pdb 0x009E0560 / FableWin.pdb 0x02D615D0 ?OnGameMapLoaded@CEngineWorldMap@@QAEXJ@Z (public), out of
     // line at 0x00B401E0 (the CEngine::SetMapAsLoaded 0x00B23E30 tail-jump target). Declaration only.

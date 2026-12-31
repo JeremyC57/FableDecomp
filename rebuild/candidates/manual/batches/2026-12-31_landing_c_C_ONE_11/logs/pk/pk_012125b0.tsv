@@ -1,0 +1,9 @@
+# leaf ?InitializeAndDispatch@CAIStateGroup_00c1df70@@QAE_NPAX000@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IUserCallback@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	??1?$PKCMailbox@USFileReply@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L850
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1?$PKCMailbox@USFileReply@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CUserMailboxCallback@@QAE@PAV?$PKCMailbox@USFileReply@@@@PAVCAudioFile@@@Z
+EQ	EQ	00c1df50	c	pickany	23	23	n	n	??0CReplyMailbox@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L874
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?InitializeAndDispatch@CAIStateGroup_00c1df70@@QAE_NPAX000@Z

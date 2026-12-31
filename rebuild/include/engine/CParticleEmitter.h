@@ -171,6 +171,11 @@ public:
  // (public non-virtual; called by CParticleEmitterManager::CreateInterpolatedEmitter 0x00AEB674). Declaration only.
  void InterpolateTo(const CParticleEmitter& other, float t);
 #endif
+#ifdef FABLE_RETAIL_CPARTICLEEMITTER_ADDPARTICLESYSTEM_ONE
+public:
+ // Opt-in (row 0x00AEEF40): all three PDBs, public. Declaration only.
+ void AddParticleSystem(CParticleSystem* system);                      // 0x00AEEF40
+#endif
 #ifdef FABLE_RETAIL_CPARTICLEEMITTER_SPLINELENGTH
  // Opt-in (row 0x00AED050): public in Ego_r.pdb and FableWin.pdb. Declaration only.
 public:

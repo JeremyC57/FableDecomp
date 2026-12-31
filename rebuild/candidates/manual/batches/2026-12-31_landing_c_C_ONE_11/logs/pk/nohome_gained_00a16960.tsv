@@ -1,0 +1,12 @@
+??0?$CCountedPointer@VCNavQuadTree@@@@QAE@ABV0@@Z
+??0?$CCountedPointer@VCNavQuadTree@@@@QAE@XZ
+??0?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0C2DBoxI@@QAE@ABV0@@Z
+??0C2DBoxI@@QAE@XZ
+??0CNavQuadTreeMap@@QAE@XZ
+??1?$CCountedPointer@VCNavQuadTree@@@@QAE@XZ
+??1CNavQuadTreeMap@@QAE@XZ
+?_M_create_node@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@IAEPAU?$_List_node@VCNavQuadTreeMap@@@2@ABVCNavQuadTreeMap@@@Z
+?allocate@?$allocator@U?$_List_node@VCNavQuadTreeMap@@@std@@@std@@QAEPAU?$_List_node@VCNavQuadTreeMap@@@2@IPBX@Z
+?insert@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE?AU?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@2@U32@ABVCNavQuadTreeMap@@@Z

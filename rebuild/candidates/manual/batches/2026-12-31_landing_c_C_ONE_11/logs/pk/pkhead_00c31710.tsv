@@ -1,0 +1,5 @@
+# leaf ?CreateEntry@CAutoMapOwner_00c31710@@QAEPAUCEntry_00c31710@@PAX@Z  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L371
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L372
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateEntry@CAutoMapOwner_00c31710@@QAEPAUCEntry_00c31710@@PAX@Z

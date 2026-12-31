@@ -1,5 +1,5 @@
 // std::__linear_insert(pair<unsigned long,C3DDummyObject>* first, pair<unsigned long,C3DDummyObject>* last, pair<unsigned long,C3DDummyObject> val, CKeyPairCompareLess comp) -- insertion-sort step: a value smaller than the first element shifts the run up one slot and goes first, anything else goes through the unguarded insert
-// Leaf: __linear_insert
+// Leaf: ??$__linear_insert@PAU?$pair@KVC3DDummyObject@@@std@@U12@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@std@@YIXPAU?$pair@KVC3DDummyObject@@@0@0U10@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A33800, 84 bytes, `ret 3Ch` (__fastcall: first in ecx, last in edx, the
 // 0x38-byte value and the empty comparator on the stack).
 // Callees: 0x00A314E0 std::__copy_backward(first, last, result, const random_access_iterator_tag&, ptrdiff_t*)
@@ -14,44 +14,10 @@
 // is a 14-dword `rep movsd` (implicit operator=); in the else arm the by-value argument copy of `val` is memberwise --
 // the key already loaded for the compare (`mov [eax],ecx`) then 13 dwords -- so pair has STLport's user copy
 // constructor `first(p.first), second(p.second)` (the implicit one block-copies 14 dwords and loads the key in eax).
-namespace std {
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#include "engine/C3DDummyObject.h"
+#include "engine/CVectorMap.h"
 
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-
-struct CMatrix3x4 { float M[12]; };
-struct C3DDummyObject {                                // 0x34 bytes
-    CMatrix3x4 Transform;                              // +0x00
-    long       BoneIndex;                              // +0x30
-};
-
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair(const pair& p) : first(p.first), second(p.second) { }
-};
-
-typedef pair<unsigned long, C3DDummyObject> TEntry;    // 0x38 bytes
-
-struct CKeyPairCompareLess {                           // CKeyPairCompareLess<unsigned long, C3DDummyObject>
-    bool operator()(const TEntry& a, const TEntry& b) const { return a.first < b.first; }
-};
-
-TEntry* __fastcall __copy_backward(TEntry* first, TEntry* last, TEntry* result, const random_access_iterator_tag& tag, int* distance);   // 0x00A314E0
-void __fastcall __unguarded_linear_insert(TEntry* last, TEntry val, CKeyPairCompareLess comp);                                           // 0x00A31320
-
-inline TEntry* copy_backward(TEntry* first, TEntry* last, TEntry* result)
-{
-    return __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
-}
-
-void __fastcall __linear_insert(TEntry* first, TEntry* last, TEntry val, CKeyPairCompareLess comp)
-{
-    if (comp(val, *first)) {
-        copy_backward(first, last, last + 1);
-        *first = val;
-    }
-    else
-        __unguarded_linear_insert(last, val, comp);
-}
-
-}
+template void FABLE_STLP_FASTCALL std::__linear_insert(
+    std::pair<unsigned long, C3DDummyObject>*, std::pair<unsigned long, C3DDummyObject>*, std::pair<unsigned long, C3DDummyObject>,
+    CKeyPairCompareLess<unsigned long, C3DDummyObject>);

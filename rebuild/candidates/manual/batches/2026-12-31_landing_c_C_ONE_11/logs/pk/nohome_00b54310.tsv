@@ -1,0 +1,14 @@
+??0CRenderStateScopedCaptureBlock@@QAE@XZ
+??1CRenderStateScopedCaptureBlock@@QAE@XZ
+?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z
+?AttachVolumeTextureToStage@CRenderManagerCore@@QAEXJPBVCVolumeTexture@@@Z
+?GetAsCArray@?$CArray@VCVertexShaderConstant@@@@QAEPAVCVertexShaderConstant@@XZ
+?GetZeroSizeArray@?$CArray@VCVertexShaderConstant@@@@AAEPAVCVertexShaderConstant@@XZ
+?SelectIndexBuffer@CRenderManagerCore@@QAEXPAVCIndexBuffer@@K@Z
+?SelectVertexBuffer@CRenderManagerCore@@QAEXKPAVCVertexBufferWin32@@@Z
+?SetPolyCullMode@CRenderStateManager@@QAEXW4POLY_CULL_MODE@@@Z
+?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z
+?front@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QAEAAVCVertexShaderConstant@@XZ
+?size@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QBEIXZ

@@ -1,0 +1,9 @@
+# leaf ?GetTexturePaletteIndex@CEngineTexturePalette@@QAEJK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CPaletteEntry@CEngineTexturePalette@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CPaletteEntry@CEngineTexturePalette@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@UCPaletteEntry@CEngineTexturePalette@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@UCPaletteEntry@CEngineTexturePalette@@@@QAEAAUCPaletteEntry@CEngineTexturePalette@@K@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CPaletteEntry@CEngineTexturePalette@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?push_back@?$CRetailVector@UCPaletteEntry@CEngineTexturePalette@@@@QAEXABUCPaletteEntry@CEngineTexturePalette@@@Z

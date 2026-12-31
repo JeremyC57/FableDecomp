@@ -2,6 +2,10 @@
 #define FABLE_ENGINE_C3DPRIMITIVE2_H
 #include "engine/C3DTextureStages.h"
 #include "engine/N3DPrimitive_CStaticBlock.h"
+#ifdef FABLE_RETAIL_C3DPRIMITIVE2_GETUSEDBONES_ONE
+#include "engine/CArray.h"
+class C3DPrimitive2;
+#endif
 #include <stddef.h>
 #ifdef FABLE_RETAIL_C3DPRIMITIVE2_LOADER
 // Opt-in (bwf1, row 0x00A91640 C3DPrimitive2::InitialiseFromMeshFileData): types BoundingSphere, ClothPrimitives, Data, VertexBuffer
@@ -56,6 +60,16 @@ public:
     // Overlay opt-in (hand4d, row 0x00A8F1B0 ConvertToVBFormatStaticBump): FableWin.pdb ?GetVertexCount@CDeviceIndependent@N3DPrimitive@@QBEKXZ
     // (0x032F8CB0 debug; inline in retail: the row reads the Vertices words in place).
     unsigned long GetVertexCount() const { return Vertices.size(); }
+#endif
+#ifdef FABLE_RETAIL_C3DPRIMITIVE2_GETUSEDBONES_ONE
+    // Opt-in (rows 0x00A8EF50 / 0x00A8FCF0): GetUsedBones as both PDBs have it (private, called by C3DPrimitive2); GetGroupCount and
+    // PeekGroup are FableWin.pdb's, inline in retail.
+    unsigned long GetGroupCount() const { return Groups.size(); }
+    const C3DGroup2& PeekGroup(unsigned long index) const { return *Groups[index]; }
+    friend class ::C3DPrimitive2;
+private:
+    void GetUsedBones(CArray<bool>& used) const;                         // 0x00A8EF50
+public:
 #endif
     CArray<C3DVertex2> Vertices;                                         // +0x04
     CArray<CIVCountedPointer<CTriangleList> > TriangleLists;             // +0x10
@@ -270,6 +284,10 @@ public:
 #endif
     N3DPrimitive::CStaticBlock* GetStaticBlock(unsigned long index){return &StaticBlocks[index];}
     unsigned long GetStaticBlockCount()const{return StaticBlockCount;}
+#ifdef FABLE_RETAIL_C3DPRIMITIVE2_GETUSEDBONES_ONE
+    // Opt-in (rows 0x00A8B5F0 / 0x00A8FCF0): both PDBs ?GetUsedBones@C3DPrimitive2@@QBEXAAV?$CArray@_N@@@Z. Declaration only.
+    void GetUsedBones(CArray<bool>& used) const;                         // 0x00A8FCF0
+#endif
 #ifdef FABLE_RETAIL_C3DPRIMITIVE2_INDEXBUFFER
 private:
     bool CreateDegenerateTriangleIndexBuffer();                          // 0x00A90260 ?CreateDegenerateTriangleIndexBuffer@C3DPrimitive2@@AAE_NXZ

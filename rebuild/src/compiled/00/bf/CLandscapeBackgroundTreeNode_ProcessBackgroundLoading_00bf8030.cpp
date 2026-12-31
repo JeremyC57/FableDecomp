@@ -13,8 +13,8 @@
 // Layout: as ProcessLoadTask 0x00BF84C0 (Ego_r.pdb CLandscapeBackgroundTreeNode shifted -8 from LODLoadInfo on; FileBlockPos
 //   +0x8c, FirstNonSplitBand +0xe1).
 // Shape: the GetPatch / GetSplitBranch accessors are inline (the first GetPatch result is dropped but its virtual call stays);
-//   the split branch is placement-constructed in the pool block (the new-expression keeps its null test); the load task's
-//   delete is the named scalar-deleting-destructor stand-in, as in ProcessLoadTask.
+//   the split branch is placement-constructed in the pool block (the new-expression keeps its null test); every delete
+//   of the load task calls the copy of its scalar deleting destructor, 0x00BF8C10.
 // NF188 (2026-11-20, q4251): the row-local CMemoryDataInputStream stand-in (a user-declared destructor that bound a
 //   CMemoryDataInputStream dtor spelling at 0x00993B10) is replaced by the shared engine/CMemoryDataInputStream.h class, whose
 //   compiler-generated destructor calls ~CDataStream 0x00993B10 directly (??1CDataStream@@UAE@XZ, Ego_r.pdb 0x00AFBBB0 +
@@ -34,12 +34,11 @@ class CDataInputStream;
 #include "engine/CMemoryDataInputStream.h"
 // Callee respelled (NF177, PRIORITY q12088): 0x00BE0480 was ?IsBlockLoaded@CEngineStaticMapFileBlockManager@@QAE_NJ@Z; now the Ego_r.pdb
 //   0x00A41DE0 / FableWin.pdb 0x02DF7220 const ?IsBlockLoaded@CEngineStaticMapFileBlockManager@@QBE_NJ@Z (the self row's spelling).
-class CEngineStaticMapFileBlockManager { public:
-    void UnlockBlock(long pos);                     // 0x00BE0400
-    void SetBlockToHighPriority(long pos);          // 0x00BE0420 ?SetBlockToHighPriority@CEngineStaticMapFileBlockManager@@QAEXJ@Z (Ego_r / FableWin; donor ProcessBackgroundLoading calls it)
-    bool IsBlockLoaded(long pos) const;             // 0x00BE0480
-    const unsigned char* GetBlockData(long pos) const;   // 0x00BE04C0 Ego_r.pdb 0x00A41E20 + FableWin.pdb 0x02DF74B0 (NF131)
-};
+#define FABLE_RETAIL_STATIC_MAP_PRIORITY_PASS33
+#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_RELEASEREQUEST
+#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_GETBLOCKDATA_CONST
+#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_ISBLOCKLOADED
+#include "engine/CEngineStaticMapFileBlockManager.h"
 #define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
 #define FABLE_RETAIL_CENGINELANDSCAPERENDERER
 #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER
@@ -67,16 +66,8 @@ class CLandscapeBackgroundPatch : public CLandscapeBackgroundSubNodeBase { publi
     bool LoadCompressed(CMemoryDataInputStream& stream, float minz, float maxz);   // 0x00BE8920 (FIX3: was the made-up Load(CDataInputStream&, float, float))
     unsigned char _body[0x11c - 4];
 };
-struct CLandscapeBackgroundLoadTask {               // 16 bytes
-    CLandscapeBackgroundSubNodeSplitBranch* LoadingTree;   // +0x00
-    CEngineStaticMapFileBlockManager*       FileBlockManager;   // +0x04
-    long                                    FileBlockPos;  // +0x08
-    unsigned char                           LOD;           // +0x0c
-    bool                                    IsPatchLoadTask;   // +0x0d
-    bool                                    BlockLoading;  // +0x0e
-    void* ScalarDeletingDestructor(unsigned int flags);   // 0x00BF8C10 (delete: release LoadingTree, unlock the block, pool free)
-    void StartLoading();                            // 0x00BF6410
-};
+#define FABLE_RETAIL_CLANDSCAPEBACKGROUNDLOADTASK_SPLIT_BRANCH_IN_UNIT   // the class above
+#include "engine/CLandscapeBackgroundLoadTask.h"
 struct CLODLoadInfo { long FileBlockPos, FileBlockSize, OffsetIntoFileBlock; unsigned char OptimizedBandRemap; };
 class CLandscapeBackgroundTreeNode { public:
     void*                            vptr;
@@ -124,19 +115,19 @@ LS_LOADING_STATUS CLandscapeBackgroundTreeNode::ProcessBackgroundLoading(double 
         if (VisibleLastFrame) {
             if (band >= FirstNonSplitBand && FirstNonSplitBand < 8) {
                 if (AsyncLoadTask && AsyncLoadTask->IsPatchLoadTask && LODLoadInfo[band].OptimizedBandRemap < AsyncLoadTask->LOD) {
-                    AsyncLoadTask->ScalarDeletingDestructor(1);
+                    delete AsyncLoadTask;
                     AsyncLoadTask = 0;
                 }
             } else if (band < FirstNonSplitBand) {
                 if (AsyncLoadTask && AsyncLoadTask->IsPatchLoadTask) {
-                    AsyncLoadTask->ScalarDeletingDestructor(1);
+                    delete AsyncLoadTask;
                     AsyncLoadTask = 0;
                 }
             }
         } else if (!wasUpdated) {
             if (band >= FirstNonSplitBand && FirstNonSplitBand < 8 && AsyncLoadTask
                 && (!AsyncLoadTask->IsPatchLoadTask || LODLoadInfo[band].OptimizedBandRemap > AsyncLoadTask->LOD)) {
-                AsyncLoadTask->ScalarDeletingDestructor(1);
+                delete AsyncLoadTask;
                 AsyncLoadTask = 0;
             }
         }
@@ -165,31 +156,31 @@ LS_LOADING_STATUS CLandscapeBackgroundTreeNode::ProcessBackgroundLoading(double 
             CMemoryDataInputStream stream(manager->GetBlockData(AsyncLoadTask->FileBlockPos) + info.OffsetIntoFileBlock, info.FileBlockSize - info.OffsetIntoFileBlock);
             CLandscapeBackgroundPatch* patch = new ((CMovableResource*)this) CLandscapeBackgroundPatch(this);
             if (!patch) {
-                if (AsyncLoadTask) AsyncLoadTask->ScalarDeletingDestructor(1);
+                delete AsyncLoadTask;
                 AsyncLoadTask = 0;
                 return LS_FAILED;
             }
             if (!patch->LoadCompressed(stream, PeekMinZ(), PeekMaxZ())) {
-                if (AsyncLoadTask) AsyncLoadTask->ScalarDeletingDestructor(1);
+                delete AsyncLoadTask;
                 AsyncLoadTask = 0;
                 delete patch;
                 return LS_FAILED;
             }
             SubNode = patch;
-            if (AsyncLoadTask) AsyncLoadTask->ScalarDeletingDestructor(1);
+            delete AsyncLoadTask;
             AsyncLoadTask = 0;
             return LS_LOADED;
         } else {
             CMemoryDataInputStream stream(manager->GetBlockData(AsyncLoadTask->FileBlockPos) + OffsetIntoFileBlock, FileBlockSize - OffsetIntoFileBlock);
             CLandscapeBackgroundSubNodeSplitBranch* branch = new (NEngineInternal::GPLandscapeRenderer->MemoryManager->AllocVirtual(0x1d4, (CMovableResource*)this)) CLandscapeBackgroundSubNodeSplitBranch(Map, this, CreationFlags);
             if (!branch) {
-                if (AsyncLoadTask) AsyncLoadTask->ScalarDeletingDestructor(1);
+                delete AsyncLoadTask;
                 AsyncLoadTask = 0;
                 return LS_FAILED;
             }
             branch->Load(stream);
             SubNode = branch;
-            if (AsyncLoadTask) AsyncLoadTask->ScalarDeletingDestructor(1);
+            delete AsyncLoadTask;
             AsyncLoadTask = 0;
         }
     }

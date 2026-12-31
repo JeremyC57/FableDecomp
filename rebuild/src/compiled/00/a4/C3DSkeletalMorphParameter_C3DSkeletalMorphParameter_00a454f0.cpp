@@ -13,70 +13,21 @@
 // second target before its last zero store); one `xor ebp,ebp` zero for every zero store; the counted pointer zeroes inline before the allocation; the
 // target assignment is an inline memberwise operator= (Name, then BoneMorphs); CurrentValue/SkeletalMorph are body
 // assignments after the copies.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (C3DSkeletalMorphParameter::CShared 0x00A47040): only declared here
-#include "fable_compiler.h"
-class CCharString
-{ public:
-    void* PStringData;
-    CCharString();                                  // 0x0099E4B0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30
+#define FABLE_RETAIL_C3DSKELETALMORPH_PARAMETER_CALLS
+#define FABLE_RETAIL_C3DSKELETALMORPHPARAMETER_IMPLICIT_DTOR_ONE
+#define FABLE_RETAIL_C3DSKELETALMORPHPARAMETER_POSITIVE_NEGATIVE_CTOR_ONE
+#include "fable_string.h"
+#include "engine/C3DSkeletalMorph.h"
 
-class C3DSkeletalBoneMorph;
-
-template <class T> struct _STLP_alloc_proxy        // STLport allocator proxy holding end_of_storage
-{
-    T* _M_data;
-    _STLP_alloc_proxy(T* p) : _M_data(p) { }
-};
-
-template <class T> struct _Vector_base
-{
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T> _M_end_of_storage;
-    _Vector_base() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-};
-
-struct CBoneMorphArray : _Vector_base<C3DSkeletalBoneMorph>   // CArray<C3DSkeletalBoneMorph>
-{
-    CBoneMorphArray& operator=(const CBoneMorphArray& other);   // 0x00A46790
-};
-
-class C3DSkeletalMorphTarget                       // retail 0x10 bytes
-{ public:
-    CCharString Name;                               // +0x00
-    CBoneMorphArray BoneMorphs;                     // +0x04
-    FABLE_FORCEINLINE C3DSkeletalMorphTarget& operator=(const C3DSkeletalMorphTarget& other)
-    {
-        Name = other.Name;
-        BoneMorphs = other.BoneMorphs;
-        return *this;
-    }
-};
-
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
-    CBaseClassNonCopyable();                                        // 0x0099A2F0
-};
-
-#include "engine/CCountedPointer.h"
-
-class C3DSkeletalMorph;
-
-class C3DSkeletalMorphParameter : public CBaseClassNonCopyable            // vtable 0x0129D490
-{ public:
-    class CShared                                  // retail 0x24 bytes
-    { public:
-        C3DSkeletalMorphTarget PositiveTarget;      // +0x00
-        C3DSkeletalMorphTarget NegativeTarget;      // +0x10
-        bool Valid;                                 // +0x20
-    };
-    float CurrentValue;                             // +0x04
-    C3DSkeletalMorph* SkeletalMorph;                // +0x08
-    CCountedPointer<CShared> SharedData;            // +0x0c
-    C3DSkeletalMorphParameter(const C3DSkeletalMorphTarget& positive, const C3DSkeletalMorphTarget& negative);
+class C3DSkeletalMorphParameter::CShared {   // 36 bytes
+public:
+    C3DSkeletalMorphTarget PositiveTarget;   // +0x00
+    C3DSkeletalMorphTarget NegativeTarget;   // +0x10
+    bool SignedFlag;                         // +0x20
 };
 
 C3DSkeletalMorphParameter::C3DSkeletalMorphParameter(const C3DSkeletalMorphTarget& positive,
@@ -85,7 +36,7 @@ C3DSkeletalMorphParameter::C3DSkeletalMorphParameter(const C3DSkeletalMorphTarge
     SharedData.Reset(new CShared);
     SharedData->PositiveTarget = positive;
     SharedData->NegativeTarget = negative;
-    SharedData->Valid = true;
+    SharedData->SignedFlag = true;
     CurrentValue = 0;
     SkeletalMorph = 0;
 }

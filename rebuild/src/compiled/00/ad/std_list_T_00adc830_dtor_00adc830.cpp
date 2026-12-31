@@ -1,19 +1,15 @@
-// std::list<T_00adc830>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00ADC250) then free the sentinel node
-// Leaf: ??1list_T_00adc830@std@@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/ad/CActiveFile_OnReadFinished_00adc830.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00ADC250) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00ADC830, 25 bytes.
+// Leaf: ??1?$_List_base@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAE@XZ
+// std::_List_base<CVertexGroupBlock>::~_List_base() -- STLport list base destructor: clear the nodes (_List_base::clear 0x00ADC250), then free the sentinel node
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00ADC830, 25 bytes. The same code stands at 0x00ADC950 (~list).
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CVERTEXGROUPBLOCK_MEMBERS
+#define FABLE_RETAIL_CVERTEXGROUPBLOCK_DTOR_INLINE
+#include "engine/CArray.h"
+#include "stlport/fable_map.h"
+#include "stlport/fable_containers.h"
+#include "engine/CVertexGroupBlock.h"
 
-extern "C" void __cdecl free(void*);
-namespace std {
-struct list_T_00adc830 {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x00ADC250 (_List_base::clear, out of line)
-    ~list_T_00adc830();
-};
-}
-std::list_T_00adc830::~list_T_00adc830()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
-}
+template std::_List_base<CVertexGroupBlock, std::allocator<CVertexGroupBlock> >::~_List_base();

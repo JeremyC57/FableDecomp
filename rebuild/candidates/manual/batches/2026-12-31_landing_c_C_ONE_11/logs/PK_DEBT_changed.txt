@@ -1,0 +1,7 @@
+00adc330 no-home debt copy changed: ??0CVertexGroupBlock@@QAE@ABV0@@Z
+00adc3b0 no-home debt copy changed: ??0CVertexGroupBlock@@QAE@ABV0@@Z
+00adc440 no-home debt copy changed: ??0CVertexGroupBlock@@QAE@ABV0@@Z
+00adcb90 no-home debt copy changed: ??0CVertexGroupBlock@@QAE@ABV0@@Z
+00b32100 no-home debt copy changed: ??0CMatrix3x4@@QAE@XZ
+00a353f0 no-home debt copy changed: ??1CMeshVolumeMap@@QAE@XZ
+00a353f0 no-home debt copy changed: ??1CMeshVolumeVector@@QAE@XZ

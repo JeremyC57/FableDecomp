@@ -18,7 +18,7 @@
 class CEngineComponentParams;
 class CEngineScene { public:
     void FrameEnd();                                      // 0x00B94A30
-    void ResetRenderLists();                              // 0x00B93DF0
+    void ResetStats();                                    // 0x00B93DF0
 };
 struct CRenderable {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -66,6 +66,6 @@ void CEnginePrimitiveRenderer::FrameEnd(const CEngineComponentParams& params)
     for (unsigned long i = 0; i < m_nonsortedPrimitives.GetCount(); ++i)
         m_nonsortedPrimitives.m_pFirst[i].m_pObject->EndFrame();
     for (unsigned long j = 0; j < SceneList.GetCount(); ++j)
-        SceneList.m_pFirst[j]->ResetRenderLists();
+        SceneList.m_pFirst[j]->ResetStats();
     m_frameFlag = false;
 }

@@ -10,35 +10,14 @@
 // Shape: the vector's inline constructor nulls its three pointers first, then the scalars are assigned in the body
 // (flag, default index, bank); the default entry is a local whose index is zeroed after its name is constructed,
 // pushed back through the inline STLport push_back (the copy's index constant-folds to 0).
-class CCharString {
-public:
-    void* PStringData;
-    CCharString();                                  // 0x0099E4B0
-    CCharString(const CCharString& other);          // 0x0099EC30
-    ~CCharString();                                 // 0x0099EAE0
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 
 class CBankFile { };
 class CGraphicDataBank : public CBankFile {};
-
-struct __false_type { __false_type() {} };
-inline void* operator new(unsigned int, void* where) { return where; }
-
-template <class T> struct CRetailVector {
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned long fillLength, bool atEnd);   // 0x00BF94D0
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
-    }
-};
 
 class CEngineTexturePalette {
 public:
@@ -47,7 +26,7 @@ public:
         CCharString Name;
     };
     const CGraphicDataBank* Bank;                         // +0x00
-    CRetailVector<CPaletteEntry> Palette;           // +0x04
+    std::vector<CPaletteEntry> Palette;          // +0x04
     unsigned long DefaultIndex;                     // +0x10
     bool RetailVersion;                             // +0x14
     CEngineTexturePalette(const CGraphicDataBank* bank, bool retailVersion, unsigned long defaultIndex);

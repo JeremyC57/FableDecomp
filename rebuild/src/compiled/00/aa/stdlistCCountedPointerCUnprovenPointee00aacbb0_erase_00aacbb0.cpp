@@ -1,84 +1,13 @@
 // std::list<CCountedPointer<CUnprovenPointee_00aacbb0> >::erase(iterator position) -- STLport single-node erase: unlink the node, release its counted pointer (deleter + count block freed at zero) and clear it, free the node, return the iterator to the following node
-// Leaf: ?erase@?$list@
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+// Leaf: ?erase@?$list@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@2@U32@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AACBB0, 85 bytes, thiscall, `ret 8` (hidden iterator result + the iterator by value).
-// Identity (descriptive): only caller the landed CSoundEmitterLH::RemoveInactiveSounds 0x00AABCA0 (its active-sound list at this+0x14); no PDB names the sound emitter or its element, so the pointee is descriptive.
 // Callees: the count block's __fastcall DeleteFunc (`call [Info+4]`, Data in ecx), operator delete 0x00BFE9BC (the block),
 //   free 0x00BFEA14 (the node allocator's deallocate).
-// Shape (family K018, representative 0x00719210): agent952 H020's STLport erase (next/prev read from the node,
-//   prev->_M_next = next, next->_M_prev = prev, `_Destroy(&n->_M_data)`, deallocate, `return iterator(next)`), in a speed
-//   TU so CCountedPointer's destructor is inline: the release re-reads Info after the decrement, then both words are zeroed.
-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
-#include "engine/CCountedPointer.h"
-class CUnprovenPointee_00aacbb0;
-namespace std {
+// The element is the active sound of CSoundEmitterLH: the only caller is CSoundEmitterLH::RemoveInactiveSounds 0x00AABCA0, on its list at +0x14.
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+#include "engine/C3DVector.h"
+#include "engine/CSoundEmitterLH.h"
 
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    void deallocate(_Tp* __p, unsigned int) { free(__p); }
-};
-
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-};
-
-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
-
-struct _List_node_base {
-    _List_node_base* _M_next;                              // +0x0
-    _List_node_base* _M_prev;                              // +0x4
-};
-template <class _Tp> struct _List_node : public _List_node_base {
-    _Tp _M_data;                                           // +0x8
-};
-
-struct _List_iterator_base {
-    _List_node_base* _M_node;
-    _List_iterator_base(_List_node_base* __x) : _M_node(__x) { }
-    _List_iterator_base() { }
-};
-
-template <class _Tp> struct _Nonconst_traits { typedef _Tp value_type; typedef _Tp* pointer; typedef _Tp& reference; };
-
-template <class _Tp, class _Traits>
-struct _List_iterator : public _List_iterator_base {
-    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
-    typedef _List_node<_Tp> _Node;
-    _List_iterator(_Node* __x) : _List_iterator_base(__x) { }
-    _List_iterator() { }
-    _List_iterator(const iterator& __x) : _List_iterator_base(__x._M_node) { }
-};
-
-template <class _Tp, class _Alloc>
-class _List_base {
-public:
-    typedef _List_node<_Tp> _Node;
-    typedef _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _AllocProxy;
-    _AllocProxy _M_node;                                   // +0x0: the sentinel node
-};
-
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class list : public _List_base<_Tp, _Alloc> {
-public:
-    typedef _List_node<_Tp> _Node;
-    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
-
-    iterator erase(iterator __position)
-    {
-        _List_node_base* __next_node = __position._M_node->_M_next;
-        _List_node_base* __prev_node = __position._M_node->_M_prev;
-        _Node* __n = (_Node*)__position._M_node;
-        __prev_node->_M_next = __next_node;
-        __next_node->_M_prev = __prev_node;
-        _Destroy(&__n->_M_data);
-        this->_M_node.deallocate(__n, 1);
-        return iterator((_Node*)__next_node);
-    }
-};
-
-template list<CCountedPointer<CUnprovenPointee_00aacbb0 > >::iterator list<CCountedPointer<CUnprovenPointee_00aacbb0 > >::erase(iterator);
-
-} // namespace std
+typedef std::list<CCountedPointer<CSoundEmitterLH::CActiveSound> > TActiveSoundList;
+template TActiveSoundList::iterator TActiveSoundList::erase(TActiveSoundList::iterator);

@@ -1,0 +1,15 @@
+# leaf ?RenderMist@CEngineWeatherRendererMethods@@QAEXABVCEngineComponentRenderParams@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	?SelectVertexBuffer@CRenderManagerCore@@QAEXKPAVCVertexBufferWin32@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?SelectIndexBuffer@CRenderManagerCore@@QAEXPAVCIndexBuffer@@K@Z
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CRenderStateScopedCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CRenderStateScopedCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetSettings@CEngineWeatherRendererMethods@@QAEAAUCEngineWeatherSettingsView@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?Size@?$CArray@VC4DVector@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetData@?$CArray@VC4DVector@@@@QBEPBVC4DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	102	-	n	n	?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	?AttachVolumeTextureToStage@CRenderManagerCore@@QAEXJPBVCVolumeTexture@@@Z
+EQ	EQ	009e1280	c	pickany	411	411	n	n	?PrepareForRender@CShaderRenderManager@@QAEXK@Z
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?SetPolyCullMode@CRenderStateManager@@QAEXW4POLY_CULL_MODE@@@Z

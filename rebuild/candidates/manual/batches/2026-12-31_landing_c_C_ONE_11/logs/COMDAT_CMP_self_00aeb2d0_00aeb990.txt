@@ -1,0 +1,19 @@
+selection	2	2	same
+size	453	453	same
+value	0	0	same
+bytes	334912099fcc35da239d898001e8c20277e71da2	334912099fcc35da239d898001e8c20277e71da2	same
+relocs	13	13	same
+  reloc	+6b	type 20	??3@YAXPAX@Z
+  reloc	+81	type 20	_free
+  reloc	+ac	type 20	?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@@Z
+  reloc	+c8	type 20	?Insert@CParticleEmitterList@NParticleEngine@@AAE_NAAV?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@ABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@J@Z
+  reloc	+104	type 20	?ClearAllParticles@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
+  reloc	+10c	type 20	?ClearAllDecals@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
+  reloc	+140	type 20	??3@YAXPAX@Z
+  reloc	+14f	type 20	_free
+  reloc	+171	type 20	?Kill@CParticleEmitter@NParticleEngine@@QAEXXZ
+  reloc	+184	type 20	?erase@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@U32@@Z
+  reloc	+195	type 20	?ClearAllParticles@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
+  reloc	+19d	type 20	?ClearAllDecals@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
+  reloc	+1a8	type 20	?Initialise@CParticleEmitter@NParticleEngine@@QAE_NPAVCIEngine@@@Z
+IDENTICAL

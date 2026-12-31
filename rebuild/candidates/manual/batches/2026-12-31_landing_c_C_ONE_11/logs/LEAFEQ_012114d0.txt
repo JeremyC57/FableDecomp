@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L710 in HEAD, $L1493 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?SetListenerSpatialData@CSoundEventManager@@UAEXABVCVector@LHA@@00@Z -> ?SetListenerSpatialData@CSoundEventManager@@UAEXABVCVector@LHA@@00@Z
+LEAFEQ_EH map line used: ?Update@CPhysicalPrimitiveMesh_00c10fe0@@QAEXABUC3DVector_00c10fe0@@00@Z -> ?SetListenerSpatialData@CSoundEventManager@@QAEXABVC3DVector@@00@Z
+LEAFEQ_EH map line used: __ehhandler$?SetListenerSpatialData@CSoundEventManager@@UAEXABVCVector@LHA@@00@Z -> __ehhandler$?SetListenerSpatialData@CSoundEventManager@@UAEXABVCVector@LHA@@00@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 1 in new
+LEAFEQ PASS (--eh: leaf 178 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 3 map lines used)

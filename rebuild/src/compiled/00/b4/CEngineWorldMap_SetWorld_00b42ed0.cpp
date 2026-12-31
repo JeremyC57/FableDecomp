@@ -1,3 +1,4 @@
+// Leaf: ?SetWorld@CEngineWorldMap@@QAEXPBVCIDrawWorld@@@Z
 // CEngineWorldMap::SetWorld(const CIDrawWorld* world) -- attach the engine world map to a game world: rebuild the map list from the world's map infos, add every valid map, link the ones that already have a game map, then rebuild the grid
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B42ED0, length 276 bytes, `ret 4`.
 // Signature from Ego_r.pdb: ?SetWorld@CEngineWorldMap@@QAEXPBVCIDrawWorld@@@Z.
@@ -13,6 +14,11 @@
 // Shape: the second loop calls CEngineWorldMap::OnGameMapLoaded(i) inline, which forwards to the inline
 // CEngineMap::OnGameMapLoaded(i): the map pointer is read from the list before the global world map, the map info is a
 // named local of that inline member, destroyed after the landscape-map call; the resize value 0 is a temporary homed in the dead `world` slot.
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#include "engine/CArray.h"
+class CEngineMap;
 class CCharString { public:
     void* PStringData;
     ~CCharString();                                     // 0x0099EAE0
@@ -51,14 +57,6 @@ class CEngineMap { public:
     void OnGameMapLoaded(long mapIndex);
 };
 
-template <class T> class CArray { public:
-    T* First;
-    T* Last;
-    T* End;
-    void resize(unsigned long count, const T& value);   // 0x00B44170
-    T& operator[](long index) { return First[index]; }
-};
-
 class CEngineWorldMap { public:
     void* _vptr;                                        // +0x000
     unsigned char _pad004[0x1c];                        // +0x004
@@ -92,7 +90,7 @@ void CEngineWorldMap::SetWorld(const CIDrawWorld* world)
     GameWorldMap = world->GetWorldMap();
     DeleteMap();
     long count = GameWorldMap->GetMapCount();
-    MapList.resize(count, 0);
+    MapList.resize((unsigned int)count, 0);
     long i;
     for (i = 1; i < count; ++i) {
         CDrawMapInfo info = GameWorldMap->GetMapInfo(i);

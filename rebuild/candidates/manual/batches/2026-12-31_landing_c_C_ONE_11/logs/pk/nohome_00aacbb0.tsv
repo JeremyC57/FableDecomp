@@ -1,0 +1,4 @@
+??$_Destroy@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@YAXPAV?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@Z
+??0?$_List_iterator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??_G?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@QAEPAXI@Z
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@2@I@Z

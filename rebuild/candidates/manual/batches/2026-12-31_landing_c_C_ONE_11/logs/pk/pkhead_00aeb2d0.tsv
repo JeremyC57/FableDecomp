@@ -1,0 +1,15 @@
+# leaf ?FindVisible@CParticleEmitterList@NParticleEngine@@QAEXAAUCEmitterList@2@JABVCEnginePrimitivePrepareInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CEmitterPointer@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CEmitterIterator@NParticleEngine@@QAE@PAUSEmitterNode@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEmitterIterator@NParticleEngine@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??4CEmitterIterator@NParticleEngine@@QAEAAU01@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??DCEmitterIterator@NParticleEngine@@QBEAAUCEmitterPointer@1@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??ECEmitterIterator@NParticleEngine@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9CEmitterIterator@NParticleEngine@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CEmitterList@NParticleEngine@@QBE?AUCEmitterIterator@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CEmitterList@NParticleEngine@@QBE?AUCEmitterIterator@2@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@CEmitterList@NParticleEngine@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?back@CEmitterList@NParticleEngine@@QBEAAUCEmitterPointer@2@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_GCEmitterPointer@NParticleEngine@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	85	-	n	n	?erase@CEmitterList@NParticleEngine@@QAE?AUCEmitterIterator@2@U32@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?pop_back@CEmitterList@NParticleEngine@@QAEXXZ

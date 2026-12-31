@@ -70,6 +70,10 @@ public:
     void ReorderInput(const CVertexGroupBlockList& solution);            // 0x00AD9980
 private:
 #endif
+#ifdef FABLE_RETAIL_CVERTEXGROUPBLOCKOPTIMISER_ADDBLOCKS_ONE
+    // Opt-in (row 0x00ADA240): both PDBs ?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z. Declaration only.
+    void AddBlocks(unsigned long start);                                 // 0x00AD9F10
+#endif
     void CalcCurrentBlockSegments();
     unsigned long CalcMinimumBlocks(const CArray<unsigned long>&, unsigned long&, CArray<bool>&,
                                     unsigned long, unsigned long);

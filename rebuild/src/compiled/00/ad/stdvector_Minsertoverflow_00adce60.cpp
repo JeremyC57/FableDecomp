@@ -12,10 +12,11 @@
 //   19-byte pick-any copy of that symbol (calls to the out-of-line ~map / ~vector) that differed from its owner's 84 bytes; the copy is gone
 //   and the three helper references bind 0x00A96DA0's body. The leaf's bytes and relocations are unchanged (RELOCATION_MATCH).
 // Shape: byte twin of vector<QuadricOptimiserInternals::COptimisedSubMesh>::_M_insert_overflow 0x00AD83D0 (this
-//   chunk): STLport 4.6 verbatim with the copy/fill/destroy helpers as same-TU noinline bodies (each `__false_type()`
+//   chunk): STLport 4.6 verbatim with the copy/fill/destroy helpers as same-TU bodies (each `__false_type()`
 //   tag homed on the `atend` slot), CVertexGroupBlock's implicit copy constructor inline (vector copy constructor, then
-//   map's inline copy constructor forwarding to the out-of-line _Rb_tree copy constructor).
+//   map's out-of-line copy constructor 0x00A96E40).
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
 extern "C" void __cdecl free(void* p);                // 0x00BFEA14
 
 inline void* operator new(unsigned int, void* p) { return p; }
@@ -30,11 +31,11 @@ template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __va
 
 template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
 
-// The helpers' real bodies (landed 0x00ADC330 / 0x00ADC3B0 / 0x00ADC190) sit in this TU as in retail; out of line
-// (auto_inline off + noinline) they let VC7.1 home each __false_type() tag on the dead `atend` slot. Not graded here.
-#pragma auto_inline(off)
+// The helpers' real bodies (landed 0x00ADC330 / 0x00ADC3B0 / 0x00ADC190) sit in this TU as in retail; VC7.1
+// keeps the calls and, seeing the bodies, homes each __false_type() tag on the dead `atend` slot. They expand the block's copy
+// constructor (vector copy with malloc / memmove), the single x copy calls 0x00535470.
 template <class _InputIter, class _ForwardIter>
-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
+_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
 {                                                                                              // 0x00ADC330
     _ForwardIter __cur = __result;
     for (; __first != __last; ++__first, ++__cur)
@@ -42,7 +43,7 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __f
     return __cur;
 }
 template <class _ForwardIter, class _Size, class _Tp>
-__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
+_ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
 {                                                                                              // 0x00ADC3B0
     _ForwardIter __cur = __first;
     for (; __n > 0; --__n, ++__cur)
@@ -51,11 +52,16 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter
 }
 template <class _ForwardIterator>
 void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // landed row 0x00ADC190
-#pragma auto_inline(on)
 
 template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
 {
     __destroy_aux(__first, __last, __false_type());
+}
+
+inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+{
+    return (__last == __first) ? __result
+        : ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) + ((const char*)__last - (const char*)__first);
 }
 
 template <class _Tp> class allocator {
@@ -70,6 +76,7 @@ template <class _Value, class _Tp, class _MaybeReboundAlloc>
 class _STLP_alloc_proxy : public _MaybeReboundAlloc {
 public:
     _Value _M_data;
+    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
 };
 
 template <class _Tp, class _Alloc> class _Vector_base {
@@ -77,6 +84,12 @@ public:
     _Tp* _M_start;
     _Tp* _M_finish;
     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+    _Vector_base(unsigned int __n, const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0)
+    {
+        _M_start = _M_end_of_storage.allocate(__n);
+        _M_finish = _M_start;
+        _M_end_of_storage._M_data = _M_start + __n;
+    }
 };
 
 template <class _Tp, class _Alloc = allocator<_Tp> >
@@ -84,7 +97,12 @@ class vector : protected _Vector_base<_Tp, _Alloc> {
 public:
     typedef unsigned int size_type;
     typedef _Tp* pointer;
-    vector(const vector<_Tp, _Alloc>& __x);               // out of line (0x00535470)
+    _Alloc get_allocator() const { return _Alloc(); }
+    vector(const vector<_Tp, _Alloc>& __x)                 // 0x00535470 (used here for the POD groups only: __true_type copy)
+        : _Vector_base<_Tp, _Alloc>(__x.size(), __x.get_allocator())
+    {
+        this->_M_finish = (_Tp*)__copy_trivial(__x._M_start, __x._M_finish, this->_M_start);
+    }
     ~vector();                                            // out of line
     size_type size() const { return size_type(this->_M_finish - this->_M_start); }
     protected:
@@ -149,7 +167,7 @@ public:
     _STLP_alloc_proxy<_Rb_tree_node_base*, _Rb_tree_node_base, _Alloc> _M_header;   // +0x00
     unsigned int _M_node_count;                                                      // +0x04
     _Compare     _M_key_compare;                                                     // +0x08
-    _Rb_tree(const _Rb_tree& __x);                                                   // 0x00A96E40
+    _Rb_tree(const _Rb_tree& __x);
     ~_Rb_tree();
 };
 
@@ -159,7 +177,7 @@ public:
     typedef pair<const _Key, _Tp> value_type;
     typedef _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
     _Rep_type _M_t;
-    map(const map& __x) : _M_t(__x._M_t) { }
+    map(const map& __x);                                    // 0x00A96E40
 };
 
 }   // namespace std

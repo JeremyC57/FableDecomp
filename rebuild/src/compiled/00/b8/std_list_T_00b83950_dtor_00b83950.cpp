@@ -1,19 +1,12 @@
-// std::list<T_00b83950>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00B836E0) then free the sentinel node
-// Leaf: ??1list_T_00b83950@std@@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/b8/CActiveFile_OnReadFinished_00b83950.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00B836E0) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B83950, 25 bytes.
+// Leaf: ??1?$list@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE@XZ
+// std::list<CIVCountedPointer<CEnginePrimitiveSimulationInfo> >::~list() -- STLport list destructor: clear the nodes (_List_base::clear 0x00B836E0), then free the sentinel node
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00B83950, 25 bytes. The same code stands at 0x00B83820 (~_List_base).
+// Element type: the three lists of CEngineSimulationManager (Ego_r.pdb: FullUpdateOnlySimulationInfoList, AlwaysUpdateSimulationInfoList, PausedSimulationInfoList); its
+// destructor 0x00B81CF0 calls the same clear.
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "stlport/fable_containers.h"
+#include "engine/CIVCountedPointer.h"
+class CEnginePrimitiveSimulationInfo;
 
-extern "C" void __cdecl free(void*);
-namespace std {
-struct list_T_00b83950 {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x00B836E0 (_List_base::clear, out of line)
-    ~list_T_00b83950();
-};
-}
-std::list_T_00b83950::~list_T_00b83950()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
-}
+template std::list<CIVCountedPointer<CEnginePrimitiveSimulationInfo>, std::allocator<CIVCountedPointer<CEnginePrimitiveSimulationInfo> > >::~list();

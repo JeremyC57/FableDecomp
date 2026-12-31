@@ -1,0 +1,13 @@
+??$_Destroy@PAG@std@@YAXPAG0@Z
+??$__copy_ptrs@PAGPAG@std@@YAPAGPAG00ABU__true_type@0@@Z
+??$__destroy@PAGG@std@@YAXPAG00@Z
+??$__destroy_aux@PAG@std@@YAXPAG0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$vector@GV?$allocator@G@std@@@std@@QAEPAGXZ
+?clear@?$vector@GV?$allocator@G@std@@@std@@QAEXXZ
+?end@?$vector@GV?$allocator@G@std@@@std@@QAEPAGXZ
+?erase@?$vector@GV?$allocator@G@std@@@std@@QAEPAGPAG0@Z
+?reset@?$scoped_ptr@UCDeviceIndependent@@@@QAEXXZ
+?reset@?$scoped_ptr@VCIndexBuffer@@@@QAEXXZ
+?reset@?$scoped_ptr@VCVertexBufferWin32@@@@QAEXXZ

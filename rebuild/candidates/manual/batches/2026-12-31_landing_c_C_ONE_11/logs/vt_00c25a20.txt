@@ -1,0 +1,5 @@
+00c25a20.obj ??_7PKCTimerManager@@6B@ retail 012b3fa0 slots 1 BAD notes 0
+  BINDING_BY_KIT 012b3fa0: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3fa0 from the landed bindings; stored by the instruction at 00c25a31
+  BAD the address 012b3fa0 is no landed class table: only the kit binds it
+GATE2 BAD

@@ -207,6 +207,11 @@ public:
     class CObjectTypeCollectionPalette {
     public:
         // Ego_r.pdb / FableWin.pdb ?Load@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z (0x00BDEDD0).
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_GETTYPEFROMINDEX_ONE
+    // Opt-in (row 0x00BDE680): FableWin.pdb ?GetTypeFromIndex@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QBEPBVCLocalDetailObjectCollectionType@@K@Z,
+    // expanded in retail.
+    const CLocalDetailObjectCollectionType* GetTypeFromIndex(unsigned long index) const { return Entries[index]; }
+#endif
         void Load(CDataInputStream& stream);
     private:
         CArray<const CLocalDetailObjectCollectionType*> Entries;
@@ -358,6 +363,12 @@ public:
 #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_RENDERUPDATE
     // Both PDBs ?RenderUpdate@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@MMKM@Z.
     void RenderUpdate(const CEngineCamera& camera, float near_distance, float far_distance, unsigned long clip_flags, float lod_distance);   // 0x00BDD860
+#endif
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_OBJECTTYPECOLLECTION_LOAD_ONE
+    // Opt-in (row 0x00BDE680): Ego_r.pdb and FableWin.pdb ?CreatePrimitiveOfType@CObjectTypeCollection@CLocalDetailCacheMap@@QAEPAVCLocalDetailPrimitiveBase@@
+    // W4LOCAL_DETAIL_PRIMITIVE_TYPE@@@Z and ?Load@CObjectTypeCollection@CLocalDetailCacheMap@@QAE_NAAVCDataInputStream@@ABVCObjectTypeCollectionPalette@2@@Z.
+    CLocalDetailPrimitiveBase* CreatePrimitiveOfType(LOCAL_DETAIL_PRIMITIVE_TYPE type);   // 0x00BDE600
+    bool Load(CDataInputStream& stream, const CObjectTypeCollectionPalette& palette);     // 0x00BDE680
 #endif
     CLocalDetailObjectCollectionType* Type;
     CLocalDetailPrimitiveBase* Primitives;

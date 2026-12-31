@@ -11,13 +11,13 @@ template<class T> static T& At(void* object, int offset) { return *(T*)((char*)o
 extern "C" bool __fastcall Function(void* loader, void*, unsigned long offset, unsigned long size, void* dest);
 #pragma comment(linker, "/alternatename:@Function@20=?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z")
 static char g_reader[4]; static char* g_wait; static bool g_starts, g_answer;
-extern "C" void* __fastcall Handler(void* p) { g_wait = (char*)p; Log("handler"); return p; }
+extern "C" void* __fastcall Queue(void* p) { g_wait = (char*)p; Log("queue"); return p; }
 extern "C" void* __fastcall Mailbox(void* p, void*, void* queue, long count) { CHECK(p == g_wait + 0x10 && queue == g_wait && count == 1); Log("mailbox"); return p; }
 extern "C" void __fastcall ReplyToUser(void*, void*, bool, void*) { CHECK(false); }
 extern "C" bool __fastcall ReadRemote(void* reader, void*, unsigned long offset, unsigned long size, void* dest, unsigned long context, void** callback) { CHECK(reader == g_reader && offset == 0x123 && size == 0x45 && dest == g_want && context == 0); CHECK(*(void**)callback[0] == (void*)ReplyToUser && callback[1] == g_wait + 0x10 && callback[2] == g_reader); Log("read"); return g_starts; }
 extern "C" void* __fastcall Receive(void* p, void*, void* reply) { CHECK(p == g_wait + 0x10); Log("receive"); At<bool>(reply, 0) = g_answer; At<long>(reply, 4) = 0x55; return reply; }
 extern "C" void __fastcall EndWait(void* p) { CHECK(p == g_wait); Log("end"); }
-#pragma comment(linker, "/alternatename:??0CReplyHandler@@QAE@XZ=@Handler@4")
+#pragma comment(linker, "/alternatename:??0?$PKCOneShotQueue@USFileReply@@@@QAE@XZ=@Queue@4")
 #pragma comment(linker, "/alternatename:??0?$PKCMailbox@USFileReply@@@@QAE@PAV?$PKCQueue@USFileReply@@@@J@Z=@Mailbox@16")
 #pragma comment(linker, "/alternatename:?ReplyToUser@CUserMailboxCallback@@UAEX_NPAX@Z=@ReplyToUser@16")
 #pragma comment(linker, "/alternatename:?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUIUserCallback@@@Z=@ReadRemote@28")
@@ -29,7 +29,7 @@ extern "C" void __cdecl Unused() { CHECK(false); }                              
 int main()
 {
     void* loader = g_reader;
-    for (int i = 0; i < 4; ++i) { g_starts = (i & 1) != 0; g_answer = (i & 2) != 0; CHECK(Function(&loader, 0, 0x123, 0x45, g_want) == (i == 3)); Want("handler"); Want("mailbox"); Want("read"); if (g_starts) Want("receive"); Want("end"); Expect(__LINE__); }
+    for (int i = 0; i < 4; ++i) { g_starts = (i & 1) != 0; g_answer = (i & 2) != 0; CHECK(Function(&loader, 0, 0x123, 0x45, g_want) == (i == 3)); Want("queue"); Want("mailbox"); Want("read"); if (g_starts) Want("receive"); Want("end"); Expect(__LINE__); }
     printf(g_fails ? "00c32060_TEST FAIL\n" : "00c32060_TEST PASS\n");
     return g_fails ? 1 : 0;
 }

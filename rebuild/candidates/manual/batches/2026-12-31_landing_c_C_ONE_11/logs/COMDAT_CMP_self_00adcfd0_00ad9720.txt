@@ -1,0 +1,9 @@
+selection	2	2	same
+size	78	78	same
+value	0	0	same
+bytes	464278909d6c3c893855054e1693781505bf667a	464278909d6c3c893855054e1693781505bf667a	same
+relocs	3	3	same
+  reloc	+19	type 20	??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV01@@Z
+  reloc	+25	type 20	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z
+  reloc	+45	type 20	?_M_insert_overflow@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@IAEXPAVCVertexGroupBlock@@ABV3@ABU__false_type@2@I_N@Z
+IDENTICAL

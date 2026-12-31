@@ -1,0 +1,6 @@
+# leaf ?GetUsedBones@C3DPrimitive2@@QBEXAAV?$CArray@_N@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCDeviceIndependent@N3DPrimitive@@@boost@@QBEPAVCDeviceIndependent@N3DPrimitive@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VC3DClothPrimitive@@@@QBEPAVC3DClothPrimitive@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QBEPBV?$CCountedPointer@VC3DClothPrimitive@@@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@V?$CCountedPointer@VC3DClothPrimitive@@@@@@QBEABV?$CCountedPointer@VC3DClothPrimitive@@@@I@Z

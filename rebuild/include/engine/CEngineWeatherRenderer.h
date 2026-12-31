@@ -96,6 +96,10 @@ private:
     void RenderSnowBox(const C3DVector& pos);                                        // 0x00B54210
     void RenderSnow(const CEngineComponentRenderParams& params);                     // 0x00B54E30
 #endif
+#ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERMIST_ONE
+    // Opt-in (row 0x00B54310): Ego_r.pdb and FableWin.pdb ?RenderMist@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z. Declaration only.
+    void RenderMist(const CEngineComponentRenderParams& params);
+#endif
     CVertexShader      RainParticleVertexShader;                     // +0xd0
     CVertexShader      RainParticleClippingVertexShader;             // +0xd8
     CPixelShader       RainParticlePixelShader;                      // +0xe0
@@ -191,6 +195,12 @@ public:
     // +0x12f0) and RainOverriden / SnowOverriden (+0x12ec / +0x12f4), the members above at their retail offsets. Declarations only.
     void OverrideRain(float strength);                       // 0x00B50EE0
     void OverrideSnow(float strength);                       // 0x00B50F40
+#endif
+#ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDERMIST_ONE
+private:
+    // Opt-in (row 0x00B54310): Ego_r.pdb and FableWin.pdb ?RenderMist@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z. Declaration only.
+    void RenderMist(const class CEngineComponentRenderParams& params);
+public:
 #endif
 #ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_SETEFFECTQUALITY
     // Opt-in (rows 0x00B50C60, 0x00B24690): ?SetEffectQuality@CEngineWeatherRenderer@@QAEXABVCEngineVideoOptionsDef@@@Z (PDB, public). Declaration only.

@@ -1,4 +1,4 @@
-// Leaf: ?GetUsedBones@C3DPrimitive2@@QAEXAAUCBoolArray@@@Z
+// Leaf: ?GetUsedBones@C3DPrimitive2@@QBEXAAV?$CArray@_N@@@Z
 // C3DPrimitive2::GetUsedBones(CArray<bool>& used) -- collect the bones used by the device-independent data and by every cloth primitive
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A8FCF0, oracle length 63 bytes.
 // Callees: N3DPrimitive::CDeviceIndependent::GetUsedBones(CArray<bool>&) @ 0x00A8EF50 (manifest label
@@ -14,44 +14,22 @@
 // CArray<CCountedPointer<C3DClothPrimitive>> {first, last, end}, 8-byte elements {object, count block};
 // +0x2C Data (scoped_ptr<N3DPrimitive::CDeviceIndependent>). The loop re-evaluates Size() = (last - first) / 8
 // every iteration with an unsigned index.
-struct CBoolArray;                         // CArray<bool>
-
-struct CDeviceIndependent {
-    void GetUsedBones(CBoolArray& used);   // 0x00A8EF50
-};
-
-// Link-first (LF6, 2026-12-20, lead from LF5_CLOTHBONES_1): the cloth callee 0x00AC3AE0 is engine/C3DClothPrimitive.h's Ego_r.pdb +
-//   FableWin.pdb ?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z (guarded opt-in, the row 0x00AC3AE0 defines it); this row bound
-//   the made-up ?GetUsedBones@C3DClothPrimitive@@QAEXAAUCBoolArray@@@Z of a local class model. The local CBoolArray view passes by reference.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_C3DPRIMITIVE2_LOADER
+#define FABLE_RETAIL_C3DPRIMITIVE2_GETUSEDBONES_ONE
 #define FABLE_RETAIL_C3DCLOTHPRIMITIVE_GETUSEDBONES
-#include "engine/CArray.h"
+#include "engine/EVertexType.h"
+#include "engine/C3DPrimitive2.h"
 #include "engine/C3DClothPrimitive.h"
 
-struct CCountedClothPointer {              // CCountedPointer<C3DClothPrimitive>
-    C3DClothPrimitive* m_pObject;
-    void*              m_pCount;
-};
-
-struct CClothArray {                       // retail CArray<CCountedPointer<C3DClothPrimitive>>
-    CCountedClothPointer* m_pFirst;
-    CCountedClothPointer* m_pLast;
-    CCountedClothPointer* m_pEnd;
-    unsigned long Size() const { return m_pLast - m_pFirst; }
-    CCountedClothPointer& operator[](unsigned long i) { return m_pFirst[i]; }
-};
-
-class C3DPrimitive2 { public:
-    virtual void v00();
-    unsigned char       _pad_0x04[0x20 - 0x04];
-    CClothArray         ClothPrimitives;   // +0x20
-    CDeviceIndependent* Data;              // +0x2C
-
-    void GetUsedBones(CBoolArray& used);
-};
-
-void C3DPrimitive2::GetUsedBones(CBoolArray& used)
+void C3DPrimitive2::GetUsedBones(CArray<bool>& used) const
 {
     Data->GetUsedBones(used);
-    for (unsigned long i = 0; i < ClothPrimitives.Size(); ++i)
-        ClothPrimitives[i].m_pObject->GetUsedBones(reinterpret_cast<CArray<bool>&>(used));   // 0x00AC3AE0
+    for (unsigned long i = 0; i < ClothPrimitives.size(); ++i)
+        ClothPrimitives[i]->GetUsedBones(used);
 }

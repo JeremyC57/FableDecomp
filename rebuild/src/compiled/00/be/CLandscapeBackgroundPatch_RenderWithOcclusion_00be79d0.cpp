@@ -7,90 +7,55 @@
 //   0x00B8D0B0 (manifest label "CEngineInternalPrimitiveBase::AddChildPrimitive" is propagated), RenderOcclusionBox(const
 //   CMatrix3x4&) 0x00B8D420; CLandscapeBackgroundTreeNode::SetVisibilityFlagAndUpdateParentChain(bool) 0x00BF7370; the engine
 //   global 0x01436EA8 (+0x63E occlusion-enabled flag).
-// Layout: CLandscapeBackgroundPatch as engine/CLandscapeBackgroundPatch.h (MinZ +0xf8, MaxZ +0xfc, MapX/MapY/Width/Height
-//   +0x10c..+0x112, Parent +0x04); that header is a flattened view without methods, so the patch is modelled locally with the
-//   same offsets. The parent tree node's +0xA4 pointer reaches the landscape map whose +0x14 header holds the world-map origin
-//   (+0x60 X, +0x62 Y) -- descriptive, the PDB node view differs from retail here. The occlusion manager keeps a fixed
-//   0x2000-entry query array (+0x4014) and its count (+0x401C); the query allocation is inline.
+// Classes: engine/CLandscapeBackgroundPatch.h, engine/CLandscapeBackgroundTreeNode.h (Map +0xA4), engine/CEngineMap.h (WorldPosX / WorldPosY), engine/CEngineOcclusionManager.h (AllocateOccluderHandle)
+//   and engine/CEngineLandscapeRenderer.h (Settings.StaticMapOcclusionEnable +0x63E).
+#define FABLE_RETAIL_CENGINELANDSCAPERENDERER
+#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER
+#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GETSETTINGS
+#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_GETRESULT
+#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_RENDEROCCLUSIONBOX
+#define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_ALLOCATE
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CENGINEMAP_PEEK
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH_RENDER
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_VISIBILITY
+#define FABLE_RETAIL_BACKGROUND_VERTEX_HELPERS_PASS28
 #include "fable_compiler.h"
 #include "engine/C3DVector.h"
-class CMatrix3x4 { public:
-    C3DVector Right, Up, Forward, Position;
-};
-struct SOcclusionQuery {
-    long Query;
-    long Result;
-    SOcclusionQuery() : Query(0), Result(0) { }
-};
-class CEngineOcclusionManager { public:
-    unsigned char    _pad0000[0x4014];
-    SOcclusionQuery* Queries;                       // +0x4014
-    unsigned char    _pad4018[4];
-    unsigned long    QueryCount;                    // +0x401C
-    void StartOcclusionTest();                     // 0x00B8D090 (NF34: Ego_r + FableWin)
-    void EndOcclusionTest(unsigned long handle);         // 0x00B8D0A0 (NF34: Ego_r + FableWin)
-    unsigned long GetResult(unsigned long handle, bool wait);   // 0x00B8D0B0
-    unsigned long RenderOcclusionBox(const CMatrix3x4& box); // 0x00B8D420 (Ego_r + FableWin QAEK)
-    FABLE_FORCEINLINE long AddQuery()
-    {
-        unsigned long index = QueryCount;
-        if (index < 0x2000) {
-            Queries[index] = SOcclusionQuery();
-            ++QueryCount;
-            return index;
-        }
-        return -1;
-    }
-};
-namespace NEngineInternal { extern CEngineOcclusionManager* GPOcclusionManager; }   // 0x01436E5C
-struct CEngineGlobal {
-    unsigned char _pad[0x63e];
-    bool          OcclusionEnabled;                 // +0x63E (descriptive)
-};
-extern CEngineGlobal* g_pEngine;                    // 0x01436EA8
-struct CLandscapeMapHeader { unsigned char _pad[0x60]; unsigned short OriginX, OriginY; };   // +0x60 / +0x62
-struct CLandscapeMapView { unsigned char _pad[0x14]; CLandscapeMapHeader* Header; };          // +0x14
-class CLandscapeBackgroundTreeNode { public:
-    unsigned char      _pad[0xa4];
-    CLandscapeMapView* Map;                         // +0xA4 (descriptive)
-    void SetVisibilityFlagAndUpdateParentChain(bool visible);   // 0x00BF7370
-};
-class CLandscapeBackgroundPatch { public:
-    void*                         __vftable;        // +0x00
-    CLandscapeBackgroundTreeNode* Parent;           // +0x04
-    unsigned char                 _pad08[0xf8 - 0x08];
-    float                         MinZ;             // +0xf8
-    float                         MaxZ;             // +0xfc
-    unsigned char                 _pad100[0x10c - 0x100];
-    unsigned short                MapX;             // +0x10c
-    unsigned short                MapY;             // +0x10e
-    unsigned short                Width;            // +0x110
-    unsigned short                Height;           // +0x112
-    private:
-    bool Render(bool full);
-    public:
-                         // 0x00BE6F70
-    private:
-    void RenderWithOcclusion(long& queryHandle, bool& occluded);
-    public:
-};
+#include "engine/CDataInputStream.h"
+#include "engine/CMatrix3x4.h"
+#include "engine/C4DVector.h"
+#include "engine/CEngineLandscapeRenderer.h"
+#include "engine/CEngineOcclusionManager.h"
+#include "engine/CLandscapeBackgroundTreeNode.h"
+#include "engine/CLandscapeBackgroundPatch.h"
+#include "engine/_quarantine/CEngineLandscapeMap.h"
+#include "engine/CEngineMap.h"
+namespace NEngineInternal {
+extern CEngineOcclusionManager* GPOcclusionManager;    // 0x01436E5C
+extern CEngineLandscapeRenderer* GPLandscapeRenderer;  // 0x01436EA8
+}
 
 void CLandscapeBackgroundPatch::RenderWithOcclusion(long& queryHandle, bool& occluded)
 {
-    if (g_pEngine->OcclusionEnabled) {
+    if (NEngineInternal::GPLandscapeRenderer->GetSettings().StaticMapOcclusionEnable) {
         if (queryHandle >= 0) {
             if (NEngineInternal::GPOcclusionManager->GetResult(queryHandle, true) == 0) {
-                float y = (float)((Parent->Map->Header)->OriginY + MapY);
-                float x = (float)((Parent->Map->Header)->OriginX + MapX);
+                float y = (float)(Parent->Map->Map->PeekWorldY() + MapY);
+                float x = (float)(Parent->Map->Map->PeekWorldX() + MapX);
                 CMatrix3x4 box;
                 float width = (float)Width;
                 float height = (float)Height;
-                box.Right.X = width;    box.Right.Y = 0.0f;   box.Right.Z = 0.0f;
-                box.Up.X = 0.0f;        box.Up.Y = height;    box.Up.Z = 0.0f;
-                box.Forward.X = 0.0f;   box.Forward.Y = 0.0f; box.Forward.Z = MaxZ - MinZ;
-                box.Position.X = x;
-                box.Position.Z = MinZ;
-                box.Position.Y = y;
+                box.E11 = width; box.E12 = 0.0f;   box.E13 = 0.0f;
+                box.E21 = 0.0f;  box.E22 = height; box.E23 = 0.0f;
+                box.E31 = 0.0f;  box.E32 = 0.0f;   box.E33 = MaxZ - MinZ;
+                box.E41 = x;
+                box.E43 = MinZ;
+                box.E42 = y;
                 queryHandle = NEngineInternal::GPOcclusionManager->RenderOcclusionBox(box);
                 if (occluded)
                     Parent->SetVisibilityFlagAndUpdateParentChain(false);
@@ -98,14 +63,14 @@ void CLandscapeBackgroundPatch::RenderWithOcclusion(long& queryHandle, bool& occ
             } else {
                 NEngineInternal::GPOcclusionManager->StartOcclusionTest();
                 Render(true);
-                queryHandle = NEngineInternal::GPOcclusionManager->AddQuery();
+                queryHandle = NEngineInternal::GPOcclusionManager->AllocateOccluderHandle();
                 occluded = false;
                 NEngineInternal::GPOcclusionManager->EndOcclusionTest(queryHandle);
             }
         } else {
             NEngineInternal::GPOcclusionManager->StartOcclusionTest();
             Render(false);
-            queryHandle = NEngineInternal::GPOcclusionManager->AddQuery();
+            queryHandle = NEngineInternal::GPOcclusionManager->AllocateOccluderHandle();
             occluded = true;
             NEngineInternal::GPOcclusionManager->EndOcclusionTest(queryHandle);
         }

@@ -1,3 +1,4 @@
+// Leaf: ??$__final_insertion_sort@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z
 // SGI __final_insertion_sort<SElement12*, Compare>(12-byte elements) -- insertion sort of the first 16, unguarded insertion sort of the rest
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AEA680, oracle length 80 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -10,23 +11,14 @@
 // ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
 // (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
 // is propagated; the body is SGI's. One of 25 bodies of this shape.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_FASTCALL_BODY
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+#include "engine/CCountedPointer.h"
+namespace NParticleEngine { class CParticleEmitter; }
 
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-void __fastcall InsertionSort_00aea530(SElement12* first, SElement12* last, SCompare comp);   // 0x00AEA530
-void __fastcall UnguardedInsertionSortAux_00ae9db0(SElement12* first, SElement12* last, SElement12* valueType, SCompare comp);   // 0x00AE9DB0
-
-void __fastcall FinalInsertionSort_SElement12_00aea680(SElement12* first, SElement12* last, SCompare comp)
-{
-    if (last - first > 16) {
-        InsertionSort_00aea530(first, first + 16, comp);
-        UnguardedInsertionSortAux_00ae9db0(first + 16, last, (SElement12*)0, comp);
-    }
-    else
-        InsertionSort_00aea530(first, last, comp);
-}
+typedef std::pair<long, CCountedPointer<NParticleEngine::CParticleEmitter> > TEmitterPair;
+typedef CKeyPairCompareLess<long, CCountedPointer<NParticleEngine::CParticleEmitter> > TEmitterLess;
+template void __fastcall std::__final_insertion_sort<TEmitterPair*, TEmitterLess>(TEmitterPair*, TEmitterPair*, TEmitterLess);

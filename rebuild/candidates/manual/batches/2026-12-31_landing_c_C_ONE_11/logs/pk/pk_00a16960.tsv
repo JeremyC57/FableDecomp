@@ -1,0 +1,16 @@
+# leaf ??0CNavQuadTreeMap@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DBoxI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C2DBoxI@@QAE@ABV0@@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCNavQuadTree@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCNavQuadTree@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCNavQuadTree@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_List_node@VCNavQuadTreeMap@@@std@@@std@@QAEPAU?$_List_node@VCNavQuadTreeMap@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CNavQuadTreeMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??1CNavQuadTreeMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?_M_create_node@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@IAEPAU?$_List_node@VCNavQuadTreeMap@@@2@ABVCNavQuadTreeMap@@@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?insert@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE?AU?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@2@U32@ABVCNavQuadTreeMap@@@Z
+EQ	EQ	00a17480	b,c	pickany	139	139	n	n	?insert@?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE?AU?$_List_iterator@VCNavQuadTreeMap@@U?$_Nonconst_traits@VCNavQuadTreeMap@@@std@@@2@U32@@Z

@@ -1,0 +1,9 @@
+# leaf ?DeleteMap@CEngineWorldMap@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?ReleaseGameMap@CEngineMap@@QAEXXZ
+EQ	EQ	00b44420	c	pickany	30	30	n	n	??_GCEngineMap@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CArray@PAVCEngineMap@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@?$CArray@PAVCEngineMap@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCEngineMap@@@@QAEAAPAVCEngineMap@@K@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?__copy_trivial@?$CArray@PAVCEngineMap@@@@SAPAPAVCEngineMap@@PBQAV2@0PAPAV2@@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?erase@?$CArray@PAVCEngineMap@@@@QAEXPAPAVCEngineMap@@0@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	?resize@?$CArray@PAVCEngineMap@@@@QAEXKPAVCEngineMap@@@Z

@@ -1,6 +1,6 @@
 // EH funclet @ 0x01213C1A of CBankProcessor::AddSampleNameTriggers (parent @ 0x00C2E610): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
 // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
-// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
+// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It destroys the local CString `name` at ebp-20h (0x00C0BA40).
 // Leaf: ?AddSampleNameTriggers@CBankProcessor@@QAEXXZ
 // Flags: /EHsc
 // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x0 of the parent's 18-byte `$L` block. Proof

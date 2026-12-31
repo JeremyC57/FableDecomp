@@ -1,0 +1,4 @@
+# leaf ?DetectFoldOver@COptimisedPrimitive@QuadricOptimiserInternals@@AAE_NABVCVertexPairContraction@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCSubContraction@QuadricOptimiserInternals@@V?$allocator@VCSubContraction@QuadricOptimiserInternals@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCSubContraction@QuadricOptimiserInternals@@V?$allocator@VCSubContraction@QuadricOptimiserInternals@@@std@@@std@@QBEPBVCSubContraction@QuadricOptimiserInternals@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@VCSubContraction@QuadricOptimiserInternals@@@@QBEABVCSubContraction@QuadricOptimiserInternals@@I@Z

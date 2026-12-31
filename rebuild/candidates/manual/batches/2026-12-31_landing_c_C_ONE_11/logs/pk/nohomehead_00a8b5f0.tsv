@@ -1,0 +1,16 @@
+??0iterator@?$CPreAllocVectorMap@UC3DDummyObjectEntry@@@@QAE@PAUC3DDummyObjectEntry@@@Z
+??0iterator@?$CPreAllocVectorMap@UC3DHelperPointEntry@@@@QAE@PAUC3DHelperPointEntry@@@Z
+??9iterator@?$CPreAllocVectorMap@UC3DDummyObjectEntry@@@@QBE_NABU01@@Z
+??9iterator@?$CPreAllocVectorMap@UC3DHelperPointEntry@@@@QBE_NABU01@@Z
+??ACBoolArray@@QAEAAEK@Z
+??Citerator@?$CPreAllocVectorMap@UC3DDummyObjectEntry@@@@QBEPAUC3DDummyObjectEntry@@XZ
+??Citerator@?$CPreAllocVectorMap@UC3DHelperPointEntry@@@@QBEPAUC3DHelperPointEntry@@XZ
+??Eiterator@?$CPreAllocVectorMap@UC3DDummyObjectEntry@@@@QAEAAU01@XZ
+??Eiterator@?$CPreAllocVectorMap@UC3DHelperPointEntry@@@@QAEAAU01@XZ
+?GetUsedBones@C3DDummyObject@@QBEXAAUCBoolArray@@@Z
+?GetUsedBones@C3DHelperPoint@@QBEXAAUCBoolArray@@@Z
+?begin@?$CPreAllocVectorMap@UC3DDummyObjectEntry@@@@QAE?AUiterator@1@XZ
+?begin@?$CPreAllocVectorMap@UC3DHelperPointEntry@@@@QAE?AUiterator@1@XZ
+?end@?$CPreAllocVectorMap@UC3DDummyObjectEntry@@@@QAE?AUiterator@1@XZ
+?end@?$CPreAllocVectorMap@UC3DHelperPointEntry@@@@QAE?AUiterator@1@XZ
+?size@CBoolArray@@QBEKXZ

@@ -1,5 +1,5 @@
 // CEngineWorldMap::AddMap(long mapIndex, long flags) -- (re)create the engine map for one game map: drop the grid, grow MapList, fetch the game map's info and, unless the slot already holds the same map UID, delete the old map, build a new CEngineMap, register it with the landscape renderer (and the local-detail generator unless bit 0 is set), put it at the front of the visible-map list and tell its landscape/local-detail maps it is visible
-// Leaf: AddMap
+// Leaf: ?AddMap@CEngineWorldMap@@QAEXJJ@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B42D10, length 352 bytes (with int3 padding; body 0x15d), `ret 8`.
 // PDB: ?AddMap@CEngineWorldMap@@QAEXJJ@Z; CEngineMap ctor ??0CEngineMap@@QAE@PBVCIDrawMap@@JJJJJVCCharString@@_N@Z.
 // Callees: operator delete[] @ 0x00BFEB1C, the MapList resize(n, const T&) @ 0x00B44170, CIDrawWorldMap slot 1
@@ -17,6 +17,11 @@
 //   the info's name; the visible-list insert is the inlined STLport `insert(begin(), map)` (malloc'd node, placement
 //   construction behind a null test) and the iterator is re-read as begin().
 #include <new>
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#include "engine/CArray.h"
+class CEngineMap;
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
 void __cdecl operator delete[](void* block);          // 0x00BFEB1C
 
@@ -81,15 +86,6 @@ class CEngineMap { public:                                 // retail 0x68 bytes
     CEngineMap(const CIDrawMap* gameMap, long posX, long posY, long width, long height, long uid, CCharString staticMapName, bool rebuild);   // 0x00B429E0
 };
 
-template <class T> class CArray { public:                  // retail CArray (STLport vector): begin, end, capacity
-    T* First;
-    T* Last;
-    T* End;
-    unsigned long size() const { return Last - First; }
-    void resize(unsigned long count, const T& value);   // 0x00B44170
-    T& operator[](long index) { return First[index]; }
-};
-
 struct CEngineMapList {                             // STLport list<CEngineMap*> (the node pointer)
     _List_node* _M_node;
     _List_node* begin() { return _M_node->_M_next; }
@@ -128,7 +124,7 @@ void CEngineWorldMap::AddMap(long mapIndex, long flags)
         Map = 0;
     }
     if ((unsigned long)mapIndex >= MapList.size())
-        MapList.resize(mapIndex + 1, 0);
+        MapList.resize((unsigned int)(mapIndex + 1), 0);
     CDrawMapInfo info = GameWorldMap->GetMapInfo(mapIndex);
     if (MapList[mapIndex] && MapList[mapIndex]->MapUID == info.UID)
         return;

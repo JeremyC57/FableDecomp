@@ -1,0 +1,5 @@
+# leaf ??0CLandscapeLayerMesh@@QAE@PBVCEngineLandscapeMap@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMovableResource@@UAE@XZ
+EQ	EQ	009d5110	b,c	pickany	31	31	n	n	??_GCMovableResource@@UAEPAXI@Z
+EQ	EQ	00bfe900	c	pickany	38	38	n	y	??_GCLandscapeLayerMesh@@UAEPAXI@Z

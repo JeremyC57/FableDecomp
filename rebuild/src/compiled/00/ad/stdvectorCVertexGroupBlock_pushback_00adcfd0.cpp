@@ -17,8 +17,8 @@ public:
     _Tp* _M_finish;                                        // +0x04
     _Tp* _M_end_of_storage;                                // +0x08
     vector(const vector<_Tp, _Alloc>& __x);                // out of line per element type
-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
-                            bool __atend);                 // 0x00ADCE60
+    protected: void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
+                            bool __atend); public:                 // 0x00ADCE60
     void push_back(const _Tp& __x)
     {
         if (this->_M_finish != this->_M_end_of_storage) {

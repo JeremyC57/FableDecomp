@@ -1,5 +1,5 @@
 // DestructArray(CAnimatedBlock* blocks, unsigned long count) -- run the destructor of each of a primitive's `count` animated blocks in place (the block memory is not freed)
-// Leaf: DestructArray
+// Leaf: ??$DestructArray@VCAnimatedBlock@N3DPrimitive@@@@YIXPAVCAnimatedBlock@N3DPrimitive@@K@Z
 // Retail: Fable.exe @ 0x00A96810, 47 bytes, plain `ret`: __fastcall (blocks ecx, count edx). Only call site
 // 0x00A9024D in C3DPrimitive2::FreeData (landed 0x00A901E0, which declares it `DestroyAnimatedBlocks`), passing
 // AnimatedBlocks (+0x4C) and AnimatedBlockCount (+0x48); FreeData then just nulls the pointer.
@@ -13,50 +13,19 @@
 // destructor is the implicit ~CAnimatedBlock = the CIVCountedPointer release (local copy, `dec [ecx+4] ; jne`, the
 // member zeroed only when it was set); VC7.1 rewrites the index loop into a `dec edi ; jne` countdown over the Data
 // member's address (`lea esi,[ecx+2Ch]`).
-// Local base model, not engine/CIVCountedPointeeBase.h: the generated header flattens the vptr into a plain
-// `void* __vftable`, which cannot make the slot-1 virtual destroy call the release runs.
 #include "fable_compiler.h"
-class CIVCountedPointeeBase { public:
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long m_count;                               // +0x04
-};
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CANIMATEDBLOCK_DATA
+#define FABLE_RETAIL_C3DPRIMITIVE2_ANIMATEDBLOCKS
+#include "engine/C3DPrimitive2.h"
 
-template <class T>
-class CIVCountedPointer { public:
-    T* Object;                                  // +0x00
-    FABLE_FORCEINLINE ~CIVCountedPointer()
-    {
-        T* object = Object;
-        if (object) {
-            if (--object->m_count == 0)
-                object->Destroy();
-            Object = 0;
-        }
-    }
-};
-
-namespace N3DPrimitive {
-struct CAnimatedBlockDeviceIndependent : CIVCountedPointeeBase { };   // N3DPrimitive::CAnimatedBlock::CDeviceIndependent
-}
-
-struct CAnimatedBlock {                         // 48 bytes
-    unsigned long  _unnamed00[3];               // +0x00 (unnamed in the PDB)
-    unsigned long  BoneConstantsFixupOffset;    // +0x0C
-    unsigned long  VertexCount;                 // +0x10
-    unsigned short BonesPerVertex;              // +0x14
-    bool           PalettedFlag;                // +0x16
-    unsigned char  GroupCount;                  // +0x17
-    unsigned char  Groups[18];                  // +0x18
-    CIVCountedPointer<N3DPrimitive::CAnimatedBlockDeviceIndependent> Data;   // +0x2C
-};
-
-template <class T>
-void __fastcall DestructArray(T* p, unsigned long n)
+template <class T> void __fastcall DestructArray(T* p, unsigned long n)
 {
     if (p) {
         for (unsigned long i = 0; i < n; ++i)
             p[i].~T();
     }
 }
-template void __fastcall DestructArray(CAnimatedBlock*, unsigned long);
+template void __fastcall DestructArray(N3DPrimitive::CAnimatedBlock*, unsigned long);

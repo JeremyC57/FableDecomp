@@ -1,0 +1,5 @@
+# leaf ?merge@@YIPAUCSortElement@@PAU1@0000UCSortLess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??RCSortLess@@QBE_NABUCSortElement@@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?__copy@@YAPAUCSortElement@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?copy@@YAPAUCSortElement@@PAU1@00@Z

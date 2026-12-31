@@ -26,6 +26,17 @@ public:
 #else
  class CListHeader { public:T* Head;T* Tail; };
 #endif
+#ifdef FABLE_RETAIL_CENGINEVERTEXBUFFERPOOL_CTOR_ONE
+ // Opt-in (rows 0x00BCA770 / 0x00BCC5F0): FableWin.pdb ??0?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@QAE@XZ;
+ // retail expands it: table 0x012A69DC, the tree filer's constructor, the three counters, Initialise(3).
+ FABLE_FORCEINLINE CEngineDynamic3DResourceManager()
+ {
+  AllocCount = 0;
+  FreePoolMem = 0;
+  TotalMemAllocated = 0;
+  ResourceMappingTree.Initialise(3);
+ }
+#endif
  virtual long GetTotalBytesAllocated()const;
  virtual long GetTotalBytesFree()const;
 #ifdef FABLE_RETAIL_CENGINEVERTEXBUFFERPOOL_DTOR
@@ -92,6 +103,11 @@ private:
 };
 class CEngineVertexBufferPool:public CEngineDynamic3DResourceManager<CEngineDynamic3DResource<CVertexBufferWin32,3> > {
  long SizeGranularity;
+#ifdef FABLE_RETAIL_CENGINEVERTEXBUFFERPOOL_CTOR_ONE
+public:
+ // Opt-in (rows 0x00BCA770 / 0x00BCC5F0): FableWin.pdb ??0CEngineVertexBufferPool; retail expands it: table 0x012A69EC, then SizeGranularity.
+ FABLE_FORCEINLINE CEngineVertexBufferPool() { SizeGranularity = 0x400; }
+#endif
 #ifdef FABLE_RETAIL_CENGINEVERTEXBUFFERPOOL_INLINES
 public:
  // FableWin.pdb GetKey / GetBuffer QAE (W4EVertexType@@JJKW4EVertexBufferPool@@); BuildNewBuffer 0x00BF3380 out of line;

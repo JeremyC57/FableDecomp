@@ -1,5 +1,5 @@
 // PKCAutoDelete<CUnprovenPKObject_00c17850>::Release() -- libpk auto-delete pointer: warn when it is empty ("Shouls have checked first..."), then give the owned pointer away and clear it
-// Leaf: ?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c17850@@@@QAEPAVCUnprovenPKObject_00c17850@@XZ
+// Leaf: ?Release@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C17850, 192 bytes, thiscall, plain `ret`, EH frame (state 0 = the message string).
 // Identity (descriptive): the assertion text names d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDelete.h line 42 and the
@@ -43,5 +43,5 @@ public:
     }
     T* m_pObject;                                        // +0x00
 };
-class CUnprovenPKObject_00c17850;
-template class PKCAutoDelete<CUnprovenPKObject_00c17850>;
+struct CBankData;
+template class PKCAutoDelete<CBankData>;

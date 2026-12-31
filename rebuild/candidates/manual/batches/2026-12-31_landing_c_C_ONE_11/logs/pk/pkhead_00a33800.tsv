@@ -1,0 +1,5 @@
+# leaf ?__linear_insert@std@@YIXPAU?$pair@KUC3DDummyObject@std@@@1@0U21@UCKeyPairCompareLess@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??RCKeyPairCompareLess@std@@QBE_NABU?$pair@KUC3DDummyObject@std@@@1@0@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?copy_backward@std@@YAPAU?$pair@KUC3DDummyObject@std@@@1@PAU21@00@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$pair@KUC3DDummyObject@std@@@std@@QAE@ABU01@@Z

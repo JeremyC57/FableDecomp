@@ -59,7 +59,12 @@ class C3DSkeletalMorphParameter : public CBaseClassNonCopyable {
 public:
     class CShared;
     C3DSkeletalMorphParameter(const C3DSkeletalMorphTarget& target);                   // 0x00A455A0
+#ifdef FABLE_RETAIL_C3DSKELETALMORPHPARAMETER_POSITIVE_NEGATIVE_CTOR_ONE
+    C3DSkeletalMorphParameter(const C3DSkeletalMorphTarget& positive, const C3DSkeletalMorphTarget& negative);   // 0x00A454F0; Ego_r.pdb and FableWin.pdb
+#endif
+#ifndef FABLE_RETAIL_C3DSKELETALMORPHPARAMETER_IMPLICIT_DTOR_ONE   // off: declared; on: the compiler writes it, as in the constructors 0x00A454F0 / 0x00A455A0 (home of the deleting form 0x00A46420)
     virtual ~C3DSkeletalMorphParameter();
+#endif
     void SetCurrentValue(float value);                                                // 0x00A45370
 private:
     float CurrentValue;                                                               // +0x04

@@ -232,6 +232,9 @@ struct CSoundEventSet {
     PKCHandleBasedMemoryPool Pool;        // +0x334
     CSoundEventSet(long eventCount, long playbackCount, long poolSize);
     ~CSoundEventSet();
+#ifdef FABLE_RETAIL_CSOUNDEVENTSET_ADDPLAYBACK_ONE
+    void AddPlayback(CCodaPlayback* playback);      // opt-in (row 0x00C21E90): onto the list at +0x228. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_CSOUNDEVENTSET_PLAYBACK_CALLS
     void RemovePlayback(CCodaPlayback* playback);   // 0x00C21EA0, off the list at +0x228
 #endif
@@ -358,6 +361,9 @@ struct CSoundEventSet:public PKCTRList<CPooledResource> {
 #endif
 #endif // FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
  PKCHandleBasedMemoryPool Pool;
+#ifdef FABLE_RETAIL_CSOUNDEVENTSET_ADDPLAYBACK_ONE
+ void AddPlayback(struct CCodaPlayback*);                            // opt-in (row 0x00C271F0): 0x00C21E90. Declaration only.
+#endif
  long AllocateHandle(CSoundEventManager*,long,long);
 #ifdef FABLE_RETAIL_CSOUNDEVENTSET_PLAYER_POOL
  // Opt-in, declarations only (row 0x00C10C90 CSoundEventManager::GetPhysicalPlayer): a free physical player from the pool at +0x1F8, and the busy one below a priority from the list at +0x228.

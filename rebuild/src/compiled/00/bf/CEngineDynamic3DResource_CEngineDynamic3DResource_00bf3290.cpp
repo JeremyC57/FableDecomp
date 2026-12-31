@@ -1,35 +1,26 @@
+// Leaf: ??0?$CEngineDynamic3DResource@VCIndexBuffer@@$02@@QAE@XZ
 // CEngineDynamic3DResource::CEngineDynamic3DResource() -- base CIndexBuffer(), this vtable, then 1 members zeroed
-// Leaf: ??0CEngineDynamic3DResource@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF3290, oracle length 25 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 //
 // Retail bytes:  push esi ; mov esi,ecx ; call CIndexBuffer::CIndexBuffer ; mov dword ptr [esi],offset CEngineDynamic3DResource::`vftable' ; mov [esi+0x20],0 ; mov eax,esi ; pop esi ; ret
-// Default constructor: base CIndexBuffer() @ 0x00AC1EC0, this class's vtable (0x012A81B8, named
-// through rtti-vtables.tsv), then the 1 consecutive dword members at +0x20..+0x20
-// are zeroed. The vtable store comes BEFORE the stores only when the zeroed
-// members belong to an embedded member object whose inline constructor is inlined here (a plain
-// init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
-// body (any 4-byte scalar or pointer); `long` models them. One of 10 bodies.
-// agentNF182 (2026-11-20, q4554): the base is the shared engine/CIndexBuffer.h class (RTTI .?AV?$CEngineDynamic3DResource@VCIndexBuffer@@$02@@
-//   : CIndexBuffer : CMovableResource, ghidra_out/rtti_bases.tsv); its out-of-line default ctor 0x00AC1EC0 binds ??0CIndexBuffer@@QAE@XZ
-//   (Ego_r.pdb + FableWin.pdb). Was the local stand-in CBase_00ac1ec0. The derived class keeps its local (header-less) stand-in name.
+// Identity: slot 0 of the class table 0x012A81B8, whose type descriptor names CEngineDynamic3DResource<CIndexBuffer, 3>; the constructor's name is in
+//   FableWin.pdb. It clears PoolNext at +0x20 behind Key[3]; the twin for CVertexBufferWin32 is 0x00BF3250.
+#define FABLE_RETAIL_VERTEX_BUFFER_POOL_BUILD_OWNER_PASS32
 #define FABLE_RETAIL_CINDEXBUFFER
-#include "engine/CIndexBuffer.h"                // CIndexBuffer : CMovableResource, sizeof 0x14
+#define FABLE_RETAIL_CVERTEXBUFFERWIN32
+#define FABLE_RETAIL_CVERTEXBUFFERBASE_ISBUSY_SIZEOF
+#define FABLE_RETAIL_CENGINETREEFILER_NODEHEADER_STRUCT
+#define FABLE_RETAIL_CENGINETREEFILER_INLINES
+#define FABLE_RETAIL_CENGINETREEFILER_FINDNODE_INDEX
+#define FABLE_RETAIL_CENGINEVERTEXBUFFERPOOL_INLINES
+#define FABLE_RETAIL_VERTEX_BUFFER_POOL_GETBUFFER_OWNER_PASS32
+#include "engine/CIndexBuffer.h"
+#include "engine/CVertexBufferWin32.h"
+#include "engine/EVertexType.h"
+#include "engine/CEngineVertexBufferPool.h"
 
-struct SZeroed {                        // the zeroed block is one embedded member object
-    long m_00;                          // +0x20
-    SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
-};
-
-struct CEngineDynamic3DResource : CIndexBuffer {
-    unsigned char _pad[0x0c];
-    SZeroed m_data;                        // +0x20
-    CEngineDynamic3DResource();
-};
-
-CEngineDynamic3DResource::CEngineDynamic3DResource()
-    : CIndexBuffer()
-    , m_data()
-{
+namespace {
+void* MakeOne() { return new CEngineDynamic3DResource<CIndexBuffer,3>; }   // Fidelity: scaffolding, not retail: makes the unit write the constructor
 }

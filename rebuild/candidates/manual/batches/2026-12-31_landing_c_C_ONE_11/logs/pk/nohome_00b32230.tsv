@@ -1,0 +1,5 @@
+?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+?SetNormalizeNormals@CRenderStateManager@@QAEX_N@Z
+?SetPixelShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z
+?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+?SetVertexShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z

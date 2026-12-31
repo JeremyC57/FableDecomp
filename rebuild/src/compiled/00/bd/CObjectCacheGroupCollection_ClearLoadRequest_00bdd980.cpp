@@ -5,12 +5,12 @@
 // Model as a real (non-virtual) member method so the compiler emits ecx=this,
 // arg pushed, edx untouched — matching retail's `mov ecx,[esp+8]; push eax; call`.
 class CEngineStaticMapFileBlockManager { public:
-    void ReleaseBlock(void* arg);
+    void ReleaseRequest(long position);
 };
 
 struct CObjectCacheGroupCollection {
     char pad0[0x28];
-    void* field_28;     // +0x28
+    long field_28;     // +0x28
     char pad2c[0x36 - 0x2c];
     unsigned char flags; // +0x36
 };
@@ -24,7 +24,7 @@ void __fastcall CObjectCacheGroupCollection_ClearLoadRequest(CObjectCacheGroupCo
 {
     (void)edx_dummy;
     if (self->flags & 2) {
-        mgr->ReleaseBlock(self->field_28);
+        mgr->ReleaseRequest(self->field_28);
         self->flags &= (unsigned char)0xfd;
     }
 }

@@ -1,31 +1,37 @@
-// CEnginePrimitiveRenderer::PostRenderLayer -- reset current layer, normalize-normals tracked state, lights/world transform, then saved shader enable flags. Retail00b32230 complete207bytes+1int3. Shared renderer/state/lighting headers; donor leaves renderer saved layer+78 and shaderflags+260/+261 opaque. DeviceState NormalizeNormals at+230 (manager2a48), nativeCStateInfo20bytes and statecapture8bytes. CalleesB44D50/B32100/988110/988190/987FE0/9880E0.
-#include "fable_compiler.h"
-// NF45 (round 7): the render-state manager is NEngineInternal::GPRenderManager 0x01436E18 (Ego_r.pdb / FableWin.pdb
-//   ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A, engine/CRenderManager.h; CRenderStateManager at offset 0), and the inline
-//   NormalizeNormals clear (DeviceState +0x230, core +0x2A48) is the shared CRenderStateManager::SetNormalizeNormals(false) (overlay
-//   inline opt-in). Was g_pRenderStateManager_01436e18 with local CStateInfo / CStateStackElement / CDeviceStateNormalizeView models,
-//   a ClearNormalizeNormals helper and a non-MSVC fallback branch.
-#define FABLE_RETAIL_CRENDERSTATEMANAGER_SETNORMALIZENORMALS_INLINE
-#include "engine/CRenderManager.h"
-#include "engine/CEnginePrimitiveRenderer.h"
+// Leaf: ?PostRenderLayer@CEnginePrimitiveRenderer@@QAEXXZ
+// CEnginePrimitiveRenderer::PostRenderLayer -- after a render layer: no occlusion layer, normalise-normals off, point lights off, world transform reset, then the shader enables that PreRenderLayer kept
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B32230, length 208 bytes. Ego_r.pdb / FableWin.pdb names; the classes are those of PreRenderLayer 0x00B32AD0.
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_PRERENDERLAYER
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_POSTRENDERLAYER_ONE
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_RENDERSETTINGS
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_SILHOUETTES
+#define FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CSHADERRENDERMANAGER_GETSHADERSENABLED_INLINE
 #define FABLE_RETAIL_CENGINELIGHTINGMANAGER
+#define FABLE_RETAIL_CENGINELIGHTINGMANAGER_MEMBERS
+#define FABLE_RETAIL_CENGINELIGHTINGMANAGER_ENABLEFOG
+#define FABLE_RETAIL_CRENDERSTATEMANAGER_OUTLINE_INLINE
+#define FABLE_RETAIL_CRENDERMANAGERCORE_FORCEINLINE_HELPERS
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CSURFACE
+#define FABLE_RETAIL_C4DVECTOR
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_CRENDERSTATEMANAGER_SETNORMALIZENORMALS_INLINE
 #include "engine/CEngineLightingManager.h"
-namespace NEngineInternal { extern CRenderManager* GPRenderManager; }   // 0x01436E18
-class CShaderRenderManager { public:unsigned char EarlierMembers[0x390];bool VertexShadersEnabled,PixelShadersEnabled;
- void EnablePixelShaders(); //00988110
- void DisablePixelShaders(); //00988190
- void EnableVertexShaders(); //00987fe0
- void DisableVertexShaders(); //009880e0
-};
-namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; } //01436e14
-namespace NEngineInternal { extern CEngineLightingManager* GPLightingManager; } //01436e9c (CEngineLightingManager::DisablePointLights 00b44d50)
-struct CEnginePrimitiveRenderer_Methods:CEnginePrimitiveRenderer {void ResetWorldTransform();void PostRenderLayer();};
-void CEnginePrimitiveRenderer_Methods::PostRenderLayer()
+#include "engine/CRenderManager.h"
+#include "engine/CShaderRenderManager.h"
+#include "engine/CEnginePrimitiveRenderer.h"
+namespace NEngineInternal { extern CRenderManager* GPRenderManager; }              // 0x01436E18
+namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }  // 0x01436E14
+namespace NEngineInternal { extern CEngineLightingManager* GPLightingManager; }    // 0x01436E9C
+
+void CEnginePrimitiveRenderer::PostRenderLayer()
 {
- reinterpret_cast<long&>(_pad_0x78)=-1;
- NEngineInternal::GPRenderManager->SetNormalizeNormals(false);
- NEngineInternal::GPLightingManager->DisablePointLights();
- ResetWorldTransform();
- if(_pad_0x260[0]!=NEngineInternal::GPShaderRenderManager->PixelShadersEnabled){if(_pad_0x260[0])NEngineInternal::GPShaderRenderManager->EnablePixelShaders();else NEngineInternal::GPShaderRenderManager->DisablePixelShaders();}
- if(_pad_0x260[1]!=NEngineInternal::GPShaderRenderManager->VertexShadersEnabled){if(_pad_0x260[1])NEngineInternal::GPShaderRenderManager->EnableVertexShaders();else NEngineInternal::GPShaderRenderManager->DisableVertexShaders();}
+    CurrentOcclusionLayer = OCCLUSION_LAYER_NONE;
+    NEngineInternal::GPRenderManager->SetNormalizeNormals(false);
+    NEngineInternal::GPLightingManager->DisablePointLights();
+    ResetWorldTransform();
+    NEngineInternal::GPShaderRenderManager->SetPixelShadersEnable(OldPixelShadersEnable, 0);
+    NEngineInternal::GPShaderRenderManager->SetVertexShadersEnable(OldVertexShadersEnable, 0);
 }

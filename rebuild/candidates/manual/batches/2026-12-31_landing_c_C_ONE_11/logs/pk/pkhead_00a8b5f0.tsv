@@ -1,0 +1,17 @@
+# leaf ?GetUsedBones@C3DMesh2@@QAEXAAUCBoolArray@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@CBoolArray@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??ACBoolArray@@QAEAAEK@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?GetUsedBones@C3DHelperPoint@@QBEXAAUCBoolArray@@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?GetUsedBones@C3DDummyObject@@QBEXAAUCBoolArray@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Citerator@?$CPreAllocVectorMap@UC3DHelperPointEntry@@@@QBEPAUC3DHelperPointEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Eiterator@?$CPreAllocVectorMap@UC3DHelperPointEntry@@@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$CPreAllocVectorMap@UC3DHelperPointEntry@@@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Citerator@?$CPreAllocVectorMap@UC3DDummyObjectEntry@@@@QBEPAUC3DDummyObjectEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Eiterator@?$CPreAllocVectorMap@UC3DDummyObjectEntry@@@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$CPreAllocVectorMap@UC3DDummyObjectEntry@@@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CPreAllocVectorMap@UC3DHelperPointEntry@@@@QAE@PAUC3DHelperPointEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CPreAllocVectorMap@UC3DDummyObjectEntry@@@@QAE@PAUC3DDummyObjectEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?begin@?$CPreAllocVectorMap@UC3DHelperPointEntry@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?end@?$CPreAllocVectorMap@UC3DHelperPointEntry@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?begin@?$CPreAllocVectorMap@UC3DDummyObjectEntry@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?end@?$CPreAllocVectorMap@UC3DDummyObjectEntry@@@@QAE?AUiterator@1@XZ

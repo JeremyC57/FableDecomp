@@ -1,39 +1,32 @@
 // CTCPhysicsRigidBody::SetPhysicsMeshBankIndex(long index) -- (re)fill the physics mesh info from the bank's physics mesh: the render scale, the bounding-box centre rotated into the body's orientation and scaled, the bounding sphere and circle radii, then the XY offset from the mesh info's centre and the radius; finally re-place the thing in its mapwho if it is in one
-// Grade: RELOCATION_MATCH under /EHsc (retry wave 2 sec2: the lander's flag sweep; at plain /O2 the BoundingRadius product loaded the mesh radius first, 611v611). Respelled: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound (bound 0x0040F020), the PDB class keys (class, not struct), CTCBase::PeekWorld / CTCPhysicsBase::CalculateRadius / GetMapwhoPosition on their own classes, the protected virtual leaf (Ego_r MAE), CMeshDataBank::PeekPhysicsMeshInfo and NGraphicAppearance::CTCGraphicAppearance::GetScale (both PDBs; the bound GetWorld / CMeshBank::GetPhysicsMeshInfo / CTCGraphicAppearance::GetScale spellings were wrong, NAME_FIXES.tsv), CIVCountedPointer<const CPhysicsMesh> (Ego_r GetMesh). GetMatrixFromRHSet 0x00A358F0 keeps its descriptive name (no PDB entry).
-// Leaf: SetPhysicsMeshBankIndex
+// Grade: RELOCATION_MATCH under /EHsc (611 bytes). Respelled: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound (bound 0x0040F020), the PDB class keys (class, not struct), CTCBase::PeekWorld / CTCPhysicsBase::CalculateRadius / GetMapwhoPosition on their own classes, the protected virtual leaf (Ego_r MAE), CMeshDataBank::PeekPhysicsMeshInfo and NGraphicAppearance::CTCGraphicAppearance::GetScale (both PDBs; the bound GetWorld / CMeshBank::GetPhysicsMeshInfo / CTCGraphicAppearance::GetScale spellings were wrong, NAME_FIXES.tsv), CIVCountedPointer<const CPhysicsMesh> (Ego_r GetMesh). GetMatrixFromRHSet 0x00A358F0 keeps its descriptive name (no PDB entry).
+// Leaf: ?SetPhysicsMeshBankIndex@CTCPhysicsRigidBody@@MAEXJ@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0075A530, 610 bytes, `ret 4`.
 // Callees: operator new 0x00BFEA1A, CTCBase::PeekWorld 0x00686A80, NGraphicAppearance::CTCGraphicAppearance::GetFullScale 0x004BBFF0,
 //   CMeshDataBank::PeekPhysicsMeshInfo 0x00A24250, CPhysicsMeshInfo::GetMesh 0x00A262B0 (CIVCountedPointer<CPhysicsMesh const> by value,
-//   x3), the orientation matrix builder 0x00A358F0 (__fastcall), virtual slot 93 GetPhysicsMeshInfo (+0x174),
+//   x3), C3DMeshObject::GetPositionMatrixFromRHSet 0x00A358F0 (static, __fastcall, by value), virtual slot 93 GetPhysicsMeshInfo (+0x174),
 //   CTCPhysicsBase::CalculateRadius 0x006AFE20, GetMapwhoPosition 0x006AFCB0, CVectorMap LowerBound 0x0040F020,
 //   CTCMapwho::RemoveFromMapwho 0x0071A730 / PlaceInMapwho 0x0071A710. 0.5f 0x0122F59C, 0.01f 0x01230A5C.
 // Layout: as the landed ctor 0x0075AA80 / OnCreate 0x0075B2D0: PPhysicsMeshInfo +0x64, RHSet +0x68, OffsetVector +0x98
 //   (C2DVector); retail CPhysicsMesh = PDB - 0x1c (bounding sphere radius +0x80, bounding box +0x84, circle radius +0xa4).
 //   Same shape as the sibling CTCPhysicsStandard::SetPhysicsMeshBankIndex 0x00724630.
+#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
+#define FABLE_RETAIL_C3DMESHOBJECT_POSITIONMATRIXFROMRHSET
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_C3DVECTOR
 #include "fable_compiler.h"
 extern void operator delete(void* p);
 #include "engine/C3DVector.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CMatrix3x4.h"
+#include "engine/C3DMeshObject.h"
 class C3DBoundingBox { public:
     C3DVector Min;
     C3DVector Max;
     C3DVector GetCentre() const { return (Min + Max) * 0.5f; }
 };
-class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
-class C3DMatrix { public:
-    float M[3][3];
-    C3DVector Translation;
-    void Transform(C3DVector& v) const
-    {
-        float x = v.X;
-        float y = v.Y;
-        v.X = x * M[0][0] + y * M[1][0] + v.Z * M[2][0];
-        v.Y = x * M[0][1] + y * M[1][1] + v.Z * M[2][1];
-        v.Z = x * M[0][2] + y * M[1][2] + v.Z * M[2][2];
-    }
-};
-const C3DMatrix& __fastcall GetMatrixFromRHSet(C3DMatrix& out, const CRightHandedSet& set);   // 0x00A358F0
 
 struct CPtrRange {
     void* first;
@@ -83,6 +76,7 @@ class CMeshDataBank { public:
 class CWorld { public:
     unsigned char _pad00[0x3c];
     CMeshDataBank* PMainMeshBank;               // +0x3c CCountedPointer<CMeshDataBank>::Data (Ego_r)
+    const CMeshDataBank* PeekMeshBank() const { return PMainMeshBank; }   // FableWin ?PeekMeshBank@CWorld@@QBEPBVCMeshDataBank@@XZ, called by this function there; inline in retail (engine/CWorld.h)
 };
 class CThingPhysicsMeshInfo { public:                  // 0x1c bytes
     unsigned short BankIndex;                   // +0x00
@@ -169,13 +163,12 @@ void CTCPhysicsRigidBody::SetPhysicsMeshBankIndex(long index)
         PPhysicsMeshInfo = new CThingPhysicsMeshInfo;
     PPhysicsMeshInfo->BankIndex = (unsigned short)index;
     PPhysicsMeshInfo->RenderSizeX = ParentThing->PGraphicAppearance->GetFullScale();
-    CMeshDataBank* bank = PeekWorld().PMainMeshBank;
+    const CMeshDataBank* bank = PeekWorld().PeekMeshBank();
     const CPhysicsMeshInfo* meshInfo = bank->PeekPhysicsMeshInfo(index);
     C3DVector centre = meshInfo->GetMesh()->GetBoundingBoxCentre();
-    C3DMatrix matrix;
-    GetMatrixFromRHSet(matrix, RHSet).Transform(centre);
+    C3DMeshObject::GetPositionMatrixFromRHSet(RHSet).TransformVector(centre);
     PPhysicsMeshInfo->ToCentre = centre *= PPhysicsMeshInfo->RenderSizeX * 0.01f;
-    PPhysicsMeshInfo->BoundingRadius = PPhysicsMeshInfo->RenderSizeX * meshInfo->GetMesh()->GetBoundingSphereRadius() * 0.01f;
+    PPhysicsMeshInfo->BoundingRadius = meshInfo->GetMesh()->GetBoundingSphereRadius() * PPhysicsMeshInfo->RenderSizeX * 0.01f;
     PPhysicsMeshInfo->BoundingCircleRadius = PPhysicsMeshInfo->RenderSizeX * meshInfo->GetMesh()->GetBoundingCircleRadius() * 0.01f;
     const C3DVector& toCentre = GetPhysicsMeshInfo()->ToCentre;
     OffsetVector.X = toCentre.X;

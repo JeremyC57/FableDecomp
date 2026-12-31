@@ -84,6 +84,9 @@ struct CEventRecord {CString m_name;unsigned long* m_pValues;unsigned long m_val
 #ifdef FABLE_RETAIL_CBANKPROCESSOR_ADDEVENT
  CEventRecord(const CEventRecord& other);                            // 0x00C3B710
 #endif
+#ifdef FABLE_RETAIL_CEVENTRECORD_NAME_CTOR_ONE
+ CEventRecord(const CString& name);                                  // opt-in (rows 0x00C31710 and 0x00C3B670). Declaration only.
+#endif
  CEventRecord();~CEventRecord();bool Serialise(PKSerialiseCParser& parser);};  // 0x00C3B690, 0x00C3B6B0, 0x00C3B7A0
 #else
 struct CEventRecord;
@@ -186,6 +189,12 @@ struct CEventTriggerRef{
  // class is this one (CItemAction 0x00C1EEE0 = this header's CEventTriggerRef ctor; NAME_FIXES.tsv). Declarations only.
  void SetVariant2();                                                 // 0x00C1F380
  void SetFamily2();                                                  // 0x00C1F3C0
+#endif
+#ifdef FABLE_RETAIL_CEVENTTRIGGERREF_TYPEBITS_ONE
+ // Opt-in (rows 0x00C1F320, 0x00C1F380, 0x00C1F3C0, 0x00C1F400, 0x00C1F440): the setter of the item's type code and its two other users. Descriptive names (libpk has no PDB). Declarations only.
+ void SetTypeBits(unsigned long);                                    // 0x00C1F320
+ void SetVariant1();                                                 // 0x00C1F400
+ void SetFamily1();                                                  // 0x00C1F440
 #endif
  CNamedSet*m_pRegistry;CItem*m_pTrigger;
 };

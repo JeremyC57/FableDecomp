@@ -1,0 +1,6 @@
+# leaf ?RenderWithOcclusion@CLandscapeBackgroundPatch@@AAEXAAJAA_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMatrix3x4@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetSettings@CEngineLandscapeRenderer@@QAEABUCLandscapeSettings@1@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?AllocateOccluderHandle@CEngineOcclusionManager@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldX@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldY@CEngineMap@@QBEJXZ

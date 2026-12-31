@@ -1,0 +1,9 @@
+# leaf ?AddNavigationMap@CNavigatorManager@@QAEXJABVC2DBoxI@@ABVCCharString@@AAVCAFile@@AAVCASuspendableProcess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCNavQuadTree@@@@QBEPAVCNavQuadTree@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?back@?$list@VCNavQuadTreeMap@@@@QAEAAVCNavQuadTreeMap@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCNavQuadTreeMap@@@@QAE@PAU?$_List_node@VCNavQuadTreeMap@@@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$_List_iterator@VCNavQuadTreeMap@@@@QBEPAVCNavQuadTreeMap@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@VCNavQuadTreeMap@@@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_List_iterator@VCNavQuadTreeMap@@@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@VCNavQuadTreeMap@@@@QBE?AU?$_List_iterator@VCNavQuadTreeMap@@@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@VCNavQuadTreeMap@@@@QBE?AU?$_List_iterator@VCNavQuadTreeMap@@@@XZ

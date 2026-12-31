@@ -1,0 +1,9 @@
+# leaf ?insert@CCombatSequence_WillForcePush@@QAE?AUSListIterator@@U2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0SEntry@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0SListIterator@@QAE@PAUSListNode@@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?CreateNode@CCombatSequence_WillForcePush@@QAEPAUSListNode@@ABUSEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?insert@CCombatSequence_WillForcePush@@QAE?AUSListIterator@@U2@ABUSEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??1SEntry@@QAE@XZ

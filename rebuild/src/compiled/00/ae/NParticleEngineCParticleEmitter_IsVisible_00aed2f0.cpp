@@ -1,5 +1,5 @@
-// NParticleEngine::CParticleEmitter::IsVisible(float distance, const CEnginePrimitivePrepareInfo* info) -- decide whether the emitter draws this frame: work out the distance fade (2D emitters use distance 0), clear Visible, and unless sleeping either show a 2D emitter outright, or (within the draw range, past the fade-in start, with some alpha left) test the cached bounding sphere against the engine when it is valid, else rebuild it from every active system's world-space sphere (the emitter position with radius 0.1 when a system has none), test each one, and keep the new sphere when every system supplied one; each system gets the fade alpha and its own Visible flag
-// Leaf: ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMPBVCEnginePrimitivePrepareInfo@@@Z
+// NParticleEngine::CParticleEmitter::IsVisible(float distance, const CEnginePrimitivePrepareInfo& info) -- decide whether the emitter draws this frame: work out the distance fade (2D emitters use distance 0), clear Visible, and unless sleeping either show a 2D emitter outright, or (within the draw range, past the fade-in start, with some alpha left) test the cached bounding sphere against the engine when it is valid, else rebuild it from every active system's world-space sphere (the emitter position with radius 0.1 when a system has none), test each one, and keep the new sphere when every system supplied one; each system gets the fade alpha and its own Visible flag
+// Leaf: ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Register plan: the 2D flag lives in bl (ebx pushed in the prologue) across the GetFadeAlpha call. The same-TU stand-in
 //   must keep its MEMORY knowledge (writes no emitter flag, so the flag word stays in edi across the call) without being
@@ -122,7 +122,7 @@ public:
             system->Visible = system->Enabled && !system->Dead && system->GlobalAlpha > 0.0f;
         }
     }
-    FABLE_FORCEINLINE bool BuildBoundingSphere(float distance, const CEnginePrimitivePrepareInfo* info, float alpha)
+    FABLE_FORCEINLINE bool BuildBoundingSphere(float distance, const CEnginePrimitivePrepareInfo& info, float alpha)
     {
         bool allValid = true;
         C3DBoundingSphere sphere;
@@ -135,7 +135,7 @@ public:
                     sphere.Radius = 0.1f;
                     allValid = false;
                 }
-                visible = info->Engine->IsSphereVisible(sphere);
+                visible = info.Engine->IsSphereVisible(sphere);
             }
             Visible |= visible;
             system->Visible = visible;
@@ -145,7 +145,7 @@ public:
         return allValid;
     }
     C3DVector GetCurrentPos() const;                     // 0x006E1B10
-    bool IsVisible(float distance, const CEnginePrimitivePrepareInfo* info);
+    bool IsVisible(float distance, const CEnginePrimitivePrepareInfo& info);
 };
 
 #pragma auto_inline(off)
@@ -167,7 +167,7 @@ __declspec(noinline) float CParticleEmitter::GetFadeAlpha(float distance) const
 }
 #pragma auto_inline(on)
 
-bool CParticleEmitter::IsVisible(float distance, const CEnginePrimitivePrepareInfo* info)
+bool CParticleEmitter::IsVisible(float distance, const CEnginePrimitivePrepareInfo& info)
 {
     bool is2D = Emitter2D;
     float alpha = GetFadeAlpha(is2D ? 0.0f : DistanceToCam);
@@ -181,7 +181,7 @@ bool CParticleEmitter::IsVisible(float distance, const CEnginePrimitivePrepareIn
     }
     if (DistanceToCam <= MaxDrawDistance && DistanceToCam >= FadeInStart && alpha > 0.0f) {
         if (CalcBoundingSphereOnceOnly && BoundingSphereValid) {
-            Visible = info->Engine->IsSphereVisible(BSphere);
+            Visible = info.Engine->IsSphereVisible(BSphere);
             UpdateSystemsVisibility(alpha);
             return Visible;
         }

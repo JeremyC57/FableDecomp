@@ -1,0 +1,4 @@
+# leaf ??_GCClassTypeInfo@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CClassTypeInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	35	-	n	n	?DeleteClassTypeInfo@?A0x0514be91@@YAXPAVCClassTypeInfo@@@Z

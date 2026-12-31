@@ -14,6 +14,14 @@ extern "C" void FABLE_STDCALL CODA_3DSourceSetMaxDistance(CHANDLE source, float 
 extern "C" void FABLE_STDCALL CODA_3DSourceSetConeAngles(CHANDLE source, unsigned int inner, unsigned int outer);   // 0x00C34180
 #endif
 extern "C" void FABLE_STDCALL CODA_Commit();
+#ifdef FABLE_RETAIL_CODA_LISTENER_API_ONE
+// Opt-in (rows 0x00C1C280, 0x00C271F0 and the functions themselves): more functions of the SDK 2.10 C API (CODA.h).
+extern "C" void FABLE_STDCALL CODA_ListenerSetPosition(CHANDLE hListener, const CVECTOR* pvPosition);                         // 0x00C338C0
+extern "C" void FABLE_STDCALL CODA_ListenerSetOrientation(CHANDLE hListener, const CVECTOR* pvFront, const CVECTOR* pvTop);   // 0x00C33920
+extern "C" void FABLE_STDCALL CODA_3DSourceSetDistanceCallback(CHANDLE hSource, float (FABLE_STDCALL *pfnCallback)(void*, void*, float, unsigned int), unsigned int nData);   // 0x00C33F20
+extern "C" void FABLE_STDCALL CODA_SourceSetPitch(CHANDLE hSource, float fPitch);                                            // 0x00C35B10
+extern "C" void FABLE_STDCALL CODA_2DSourceSetPan(CHANDLE hSource, float fPan);                                              // 0x00C35F20
+#endif
 #ifdef FABLE_RETAIL_CODA_SOURCE_API
 // Retail opt-in (rows 0x00C35AF0, 0x00C35B30, 0x00C35C30, 0x00C35C50 and their callers; default off): functions of the same C API that work on a source.
 extern "C" void FABLE_STDCALL CODA_SourceSetGain(CHANDLE hSource, float fGain);                                  // 0x00C35AF0

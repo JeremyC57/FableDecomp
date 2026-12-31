@@ -1,0 +1,4 @@
+# leaf ?ResetWorldTransform@CEnginePrimitiveRenderer@@AAEXXZ  source_a=yes  
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMatrix3x4@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetIdentity@CMatrix3x4@@QAEXXZ

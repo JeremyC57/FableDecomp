@@ -1,0 +1,6 @@
+??0C3DBoundingSphere@@QAE@XZ
+??0C3DVector@@QAE@MMM@Z
+?BuildBoundingSphere@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@M@Z
+?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ
+?Set@C3DBoundingSphere@@QAEXABVC3DVector@@M@Z
+?UpdateSystemsVisibility@CParticleEmitter@NParticleEngine@@QAEXM@Z

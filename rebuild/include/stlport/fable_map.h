@@ -2049,6 +2049,13 @@ template<> inline CLongLongMapSizeOwner::~map() {}
 namespace std {
 typedef _Rb_tree<unsigned long, pair<const unsigned long, long>, _Select1st<pair<const unsigned long, long> >, less<unsigned long>,
                  allocator<pair<const unsigned long, long> > > CULongLongTreeSizeOwner;
+#ifdef FABLE_RETAIL_STLP_TREE_ULONG_LONG_CTORS_SIZE_ONE   // the constructors too (rows 0x00AD9030, 0x00AD9B20, 0x00ADA240)
+template<> inline _Rb_tree_base<pair<const unsigned long, long>, allocator<pair<const unsigned long, long> > >::_Rb_tree_base(const allocator<pair<const unsigned long, long> >&)
+  : _M_header(allocator<_Rb_tree_node<pair<const unsigned long, long> > >(), (_Rb_tree_node<pair<const unsigned long, long> >*)0) { _M_header._M_data = _M_header.allocate(1); }
+template<> inline CULongLongTreeSizeOwner::_Rb_tree(const less<unsigned long>& compare, const allocator<pair<const unsigned long, long> >& alloc)
+  : _Rb_tree_base<pair<const unsigned long, long>, allocator<pair<const unsigned long, long> > >(alloc), _M_node_count(0), _M_key_compare(compare) { _M_empty_initialize(); }
+#endif
+#ifndef FABLE_RETAIL_STLP_TREE_ULONG_LONG_MERASE_DECL_ONLY_ONE   // that switch: 0x004507A1 stays a call (rows 0x00AD9030, 0x00AD9B20, 0x00ADA240)
 template<> inline void CULongLongTreeSizeOwner::_M_erase(_Rb_tree_node<pair<const unsigned long, long> >* x)
 {
     while(x!=0) {
@@ -2059,6 +2066,7 @@ template<> inline void CULongLongTreeSizeOwner::_M_erase(_Rb_tree_node<pair<cons
         x=y;
     }
 }
+#endif
 template<> inline void CULongLongTreeSizeOwner::clear()
 {
     if(_M_node_count!=0) {

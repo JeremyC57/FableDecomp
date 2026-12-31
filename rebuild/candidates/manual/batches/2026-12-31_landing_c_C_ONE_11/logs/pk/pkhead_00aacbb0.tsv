@@ -1,0 +1,7 @@
+# leaf ?erase@?$list@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@@std@@@2@U32@@Z  source_a=yes  
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@@std@@@std@@QAE@PAU?$_List_node@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Destroy@V?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@@std@@YAXPAV?$CCountedPointer@VCUnprovenPointee_00aacbb0@@@@@Z

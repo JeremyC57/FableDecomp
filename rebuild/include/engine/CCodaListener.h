@@ -15,6 +15,9 @@ public:
  bool Create();
  void Release(){m_ffUpdate=0x80000000;}
 #endif
+#ifdef FABLE_RETAIL_CCODALISTENER_SETORIENTATION_ONE
+ void SetOrientation(const CCodaVector& vFront, const CCodaVector& vTop);   // opt-in (row 0x00C404F0): SDK 2.10 CodaListener.obj, public. Declaration only.
+#endif
  void Commit();
  static unsigned int GetCommit(){return m_ffCommit;}
  static void ClearCommit(){m_ffCommit=0;}

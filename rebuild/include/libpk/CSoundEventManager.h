@@ -70,11 +70,24 @@ struct CSoundEventManager {                              // vtable 0x012B2748
  virtual void SetReverbFadeDownTimeMS(float);                                         // +136 0x00C117F0
  virtual bool SetReverbParameters(const LHA::CReverbParameters&);                     // +140 0x00C11860
  virtual void SetReverbLevel(float,float);                                            // +144 0x00C118E0
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_SETLISTENERPOS_ONE
+ // Opt-in (rows 0x00C10E50, 0x00C10F40, 0x00C10FE0, 0x00C110A0): the two overloads that slots 12 and 13 hand on to. Declarations only.
+ void SetListenerSpatialData(const C3DVector& position, const C3DVector& front, const C3DVector& top);   // 0x00C10E50
+ void SetListenerPos(const C3DVector& position);                                                       // 0x00C10F40
+#endif
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAY_ONE
+ long Play(long soundID, long flags, const struct CPKVoiceParams* params);                               // opt-in (rows 0x00C621B0 and 0x00C62530): 0x00C13140. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_ASSIGN_PENDING   // opt-in: the pending-item pass (row 0x00C11330)
  void AssignPendingItems();                                                          // 0x00C10CD0
 #endif
  CSoundSystem* Owner;                                    // +0x004
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_LISTENER_ONE
+ C3DVector ListenerPosition, ListenerFront, ListenerTop; // +0x008 (opt-in: needs engine/C3DVector.h first)
+#endif
+#ifndef FABLE_RETAIL_CSOUNDEVENTMANAGER_LISTENER_ONE
  unsigned char Listener[0x24];                           // +0x008 position, front, top
+#endif
  unsigned char EventSetStorage[0x784];                   // +0x02C the event set (libpk/CSoundEventSet.h)
  unsigned char Unrecovered7b0[0xC];                      // +0x7B0, the two helper pointers at +0x7B4 / +0x7B8
  CAudioResources* Resources;                             // +0x7BC

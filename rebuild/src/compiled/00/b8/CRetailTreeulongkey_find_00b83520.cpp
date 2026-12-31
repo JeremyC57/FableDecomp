@@ -1,3 +1,4 @@
+// Leaf: ??$find@K@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@1@ABK@Z
 // CRetailTree_ulongkey::find(const unsigned long&) -- lower-bound walk, then end() unless the key matches
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B83520, oracle length 71 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,10 +12,10 @@
 //
 // Body ported onto the shared headers from the Codex pass 33 unit respell/00b83520 (naming pass, 2026-12-14). The comments above are the landed
 // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
-// Leaf: ?find@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@2@ABK@Z
 // Flags: /O2 /Oy /W3
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE
 #include "engine/C3DVector.h"
 #include "engine/CArray.h"
 #include "stlport/fable_map.h"
@@ -23,4 +24,4 @@ typedef std::pair<const unsigned long, CArray<C3DVector> > BoneEntry;
 typedef std::_Rb_tree<unsigned long, BoneEntry, std::_Select1st<BoneEntry>,
                      std::less<unsigned long>, std::allocator<BoneEntry> > BoneTree;
 
-template BoneTree::iterator BoneTree::find(const unsigned long&);
+template BoneTree::iterator BoneTree::find<unsigned long>(const unsigned long&);

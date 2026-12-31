@@ -42,10 +42,10 @@ public:
 
 template <class A, class B> class CParticleUpdateParameters {
 public:
-    template <class K> struct CParticleUpdateCCompareVector {
+    template <class K> class CParticleUpdateCCompareVector { public:
         bool operator()(const K& key, const std::pair<K, C3DVector>& entry) const { return key < entry.first; }
     };
-    template <class K> struct CParticleUpdateCCompareParamDesc {
+    template <class K> class CParticleUpdateCCompareParamDesc { public:
         bool operator()(const K& key, const std::pair<K, CParticleUpdateParamDesc<A, B> >& entry) const { return key < entry.first; }
     };
     typedef CVectorMap<A, C3DVector, CParticleUpdateCCompareVector<A> >                         CVectorParamMap;

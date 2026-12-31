@@ -1,0 +1,5 @@
+??1CDrawMapInfo@@QAE@XZ
+??A?$CArray@PAVCEngineMap@@@@QAEAAPAVCEngineMap@@I@Z
+?OnGameMapLoaded@CEngineMap@@QAEXJ@Z
+?PeekGameWorldMap@CEngineWorldMap@@QBEPBVCIDrawWorldMap@@XZ
+?begin@?$vector@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAEPAPAVCEngineMap@@XZ

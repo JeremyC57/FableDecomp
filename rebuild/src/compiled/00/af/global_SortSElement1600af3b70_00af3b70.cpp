@@ -1,3 +1,4 @@
+// Leaf: ??$sort@PAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@0@0V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@Z
 // SGI sort<SElement16*, Compare>(16-byte elements) -- introsort loop @ 0x00AF3AA0 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF3B70, oracle length 115 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -10,39 +11,13 @@
 // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
 // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
 // propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
-#include "fable_compiler.h"
-struct SElement16 {
-    unsigned char _body[0x10];
-};
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_CCHARSTRING
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+#include "engine/NParticleEngine_CRegisteredPSCInfo.h"
 
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-template<class Size> inline Size Lg(Size n)
-{
-    Size k;
-    for (k = 0; n != 1; n >>= 1)
-        ++k;
-    return k;
-}
-
-void __fastcall IntrosortLoop_00af3aa0(SElement16* first, SElement16* last, SElement16* valueType, long depthLimit, SCompare comp);   // 0x00AF3AA0
-void __fastcall InsertionSort_00af3700(SElement16* first, SElement16* last, SCompare comp);   // 0x00AF3700
-void __fastcall UnguardedInsertionSortAux_00af3240(SElement16* first, SElement16* last, SElement16* valueType, SCompare comp);   // 0x00AF3240
-FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, SCompare comp)
-{
-    if (last - first > 16) {
-        InsertionSort_00af3700(first, first + 16, comp);
-        UnguardedInsertionSortAux_00af3240(first + 16, last, (SElement16*)0, comp);
-    }
-    else
-        InsertionSort_00af3700(first, last, comp);
-}
-void __fastcall Sort_SElement16_00af3b70(SElement16* first, SElement16* last, SCompare comp)
-{
-    if (first != last) {
-        IntrosortLoop_00af3aa0(first, last, (SElement16*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort(first, last, comp);
-    }
-}
+typedef std::pair<CCharString, NParticleEngine::CRegisteredPSCInfo> TPSCPair;
+typedef CKeyPairCompareLess<CCharString, NParticleEngine::CRegisteredPSCInfo> TPSCLess;
+template void __fastcall std::sort<TPSCPair*, TPSCLess>(TPSCPair*, TPSCPair*, TPSCLess);
