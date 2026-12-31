@@ -1,0 +1,5 @@
+00a5ebe0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0098b860   RELOCATION_MATCH PASS   CreateResource
+00a5d870   RELOCATION_MATCH PASS   CShaderResource
+00a5ebe0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+strict leaf + headers: 4 / 4 MATCH or RELOCATION_MATCH with PASS

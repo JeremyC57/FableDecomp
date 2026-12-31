@@ -1,0 +1,10 @@
+# A_SHADERCTOR_1: the constructor of CShaderResource is private, as in the PDBs
+
+Account A link-first kit, 3 rows (0x00A5D870, its only caller 0x0098B860, and the thin row 0x00A5EBE0). Queue subject: the constructor of CShaderResource is private, as in the PDBs, and its caller says so too.
+
+- **What was wrong.** 0x00A5D870 and its caller 0x0098B860 spelt the constructor public (`??0CShaderResource@@QAE@XZ`). Ego_r.pdb, Ego_d.pdb and FableWin.pdb have it private only (`??0CShaderResource@@AAE@XZ`). Fable.exe calls it from one place, 0x0098B878 in `CShaderRenderManager::CreateResource`, and that class is a friend. Found by account C in C_ONE_16; the owner asked for the cure right after it.
+- **Both rows use the shared headers.** engine/CShaderResource.h had the private constructor and the friend already; the rows had local classes. The local classes go: CBaseClassNonCopyable, four STLport stand-ins, CVertexShaderInput and CShaderResource in 0x00A5D870; CShaderResource and CShaderRenderManager in 0x0098B860. No header changes.
+- **0x00A5D870** takes the landed switch FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL: its object now holds a copy of `~CVertexShaderInput` 0x00A5EB70, and with the switch the copy equals the home (62 bytes).
+- **0x00A5EBE0**, the deleting destructor, includes the file of 0x00A5D870. Only the constructor's name in its comment changes.
+- **Tests.** Both are new and run on the object of the row, not on a copy. 0x00A5D870: the order (base class, class table, input), every member, nothing behind the 60 bytes, three fill patterns, slot 0 of the class table with and without delete. 0x0098B860: seven resources with none, one or two free places in the array, both sizes given to operator new, the counts, the growth of the array, no other byte of the manager, the deleter in the count block. Four wrong versions (render manager not cleared, vertex format 1, no push_back, no Initialise) are rejected.
+- **No device.** No asm, no `volatile`, no new inline control, no new name of our own.

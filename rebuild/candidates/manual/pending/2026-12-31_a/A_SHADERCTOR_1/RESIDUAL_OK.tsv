@@ -1,0 +1,3 @@
+symbol	reason
+??0CShaderResource@@QAE@XZ	respell_batch: the text census greps `CShaderResource::CShaderResource`, which also matches 3 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A5D870
+??0CShaderResource@@QAE@XZ	respell_batch: the text census greps `CShaderResource::CShaderResource`, which also matches 3 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A5D870

@@ -1,0 +1,3 @@
+old	new	address	note
+??0CShaderResource@@QAE@XZ	??0CShaderResource@@AAE@XZ	0098b860	the call / reference to 0x00A5D870 (respell_batch)
+??0CShaderResource@@QAE@XZ	??0CShaderResource@@AAE@XZ	00a5d870	the self (respell_batch)
