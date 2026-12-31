@@ -1401,3 +1401,10 @@ C_ONE_14 shares CPSCSplineBase.h with C_ONE_11: merged text, built after C_ONE_1
 - 04:19 real: C_ONE_11 LANDED 5e05c9f5a2, compared, claims done, census filled (landed.sh)
 04:20 follow-up of C_ONE_11 done; count 413 (141 fixable, 5 pdb_multi, 267 unknown), was 538.
 04:42 C_ONE_14 stored f2a99d8c9e + announced (count expected -37). Asked A 04:36 to delete the line ??1?$CArray@VCBodyPartMesh 006755a0/00675770; then sync, tell a622 the head -> pack C_ONE_16. Later: 00725b70 has the wrong functor.
+- 04:53 real: C_ONE_14 LANDED 81070d71ed, compared, claims done, census filled (landed.sh)
+04:55 C_ONE_14 LANDED 81070d71ed, follow-up done.
+04:55 count 377 (129 fixable, 4 pdb_multi, 244 unknown).
+05:2x C_ONE_16 packed 02a0f8bd, accepted, gateb started (wt_cb1).
+- 06:05 real: A_PUSH_1 LANDED 1311656ed1, compared, claims done, census filled (refill.sh)
+06:37 C_ONE_16 stored dbc848964c + announced = LAST kit. After landing: landed.sh, tally, final save (WINDDOWN README, RESUME.md), WrapUp. Open: 00a5d870/0098b860 access letter. A has C_NCURE_14 and continues the rest.
+2026-12-31 06:50 OWNER: "end work here completely for now". Session ended: no agent, no build, no watcher runs. C_ONE_16 queued with A (d418017060), not landed yet: its follow-up (compare, claims done, count) is open. Count 376 without it. Start page: WINDDOWN_2026-12-31/README.md.
