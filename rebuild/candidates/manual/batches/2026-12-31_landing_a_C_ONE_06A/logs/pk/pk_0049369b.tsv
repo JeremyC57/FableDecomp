@@ -1,0 +1,3 @@
+# leaf ?_M_create_nodes@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXPAPAVCSetTextInfo@CSubtitleRenderer@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?buffer_size@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@QAEPAVCSetTextInfo@CSubtitleRenderer@@IPBX@Z

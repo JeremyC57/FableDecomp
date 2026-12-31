@@ -1,0 +1,8 @@
+# leaf ?OpenHeroInformationScreen@CWorld@@QAEXW4EPlayerMode@@@Z  source_a=yes  
+EQ	EQ	0049d8f0	b,c	pickany	21	21	n	n	?SetAsPaused@CWorld@@IAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@PBVCBase@NHeroInformationScreens@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailVector@PBVCBase@NHeroInformationScreens@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@PBVCBase@NHeroInformationScreens@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@PBVCBase@NHeroInformationScreens@@@@QAEAAPBVCBase@NHeroInformationScreens@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ

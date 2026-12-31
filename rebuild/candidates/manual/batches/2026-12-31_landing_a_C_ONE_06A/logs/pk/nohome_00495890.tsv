@@ -1,0 +1,5 @@
+??$_Construct@VCWideString@@V1@@std@@YAXPAVCWideString@@ABV1@@Z
+??0__false_type@std@@QAE@XZ
+?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@XZ
+?clear@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXXZ
+?end@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@XZ

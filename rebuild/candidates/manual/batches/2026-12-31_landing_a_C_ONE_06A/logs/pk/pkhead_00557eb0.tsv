@@ -1,0 +1,5 @@
+# leaf ?ProcessEvent@CKeyRedefiner@NUISystem@@UAEXW4EEvent@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C2DVector@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CActionInputControl@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?EndSelection@CKeyRedefiner@NUISystem@@QAEXXZ
+EQ	EQ	00557960	a,b,c	strong	175	175	y	y	?IsRedefinableKey@CKeyRedefiner@NUISystem@@ABE_NW4EInputKey@@@Z

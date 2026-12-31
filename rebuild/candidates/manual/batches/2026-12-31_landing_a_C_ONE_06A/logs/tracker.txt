@@ -1,0 +1,61 @@
+moves 58 expected 58
+
+MOVE	00404500	split_fixable	->	agree_pdb	1	?CheckCRC@CPersistContext@@IAEXPBD@Z
+MOVE	00405ba0	split_unknown	->	agree_descriptive	1	?__copy_trivial@std@@YIPAXPBX0PAX@Z
+MOVE	00407cd0	split_fixable	->	agree_pdb	1	?RedefineControlPassive@CUserProfileManager@@QAEXABVCActionInputControl@@0J@Z
+MOVE	00414ea0	split_fixable	->	agree_pdb	1	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+MOVE	00430300	split_fixable	->	agree_pdb	1	??1CParentDefClassBase@@UAE@XZ
+MOVE	0043f510	split_unknown	->	agree_descriptive	1	?_M_destroy_nodes@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXPAPAVCSetTextInfo@CSubtitleRenderer@@0@Z
+MOVE	0043f560	split_unknown	->	agree_descriptive	1	?_M_destroy_nodes@?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXPAPAU?$pair@VCCharString@@J@2@0@Z
+MOVE	004407b0	split_unknown	->	agree_descriptive	1	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
+MOVE	00447c80	split_unknown	->	agree_descriptive	1	?LowerBound@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QBEPBU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@ABW4EGameAction@@@Z
+MOVE	00447ce0	split_unknown	->	agree_descriptive	1	?UpperBound@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QBEPBU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@ABW4EGameAction@@@Z
+MOVE	0044a2a0	split_unknown	->	agree_pdb	1	?GetSpiritScoreText@CPlayerManager@@QBE_NJAAVCWideString@@@Z
+MOVE	0044fc00	split_fixable	->	agree_pdb	1	?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z
+MOVE	00455c1d	rtti_identified	->	agree_pdb	1	??_GCEnvironmentDef@@UAEPAXI@Z
+MOVE	00456515	rtti_identified	->	agree_pdb	1	??_GCFactionDef@@UAEPAXI@Z
+MOVE	00456531	split_unknown	->	agree_pdb	1	??1CFactionDef@@UAE@XZ
+MOVE	0045cc79	split_fixable	->	agree_pdb	1	??4?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	0045cd9b	split_unknown	->	agree_descriptive	1	??$_M_allocate_and_copy@PBUCEntry@CAppearanceModifierGraphics@@@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@IAEPAUCEntry@CAppearanceModifierGraphics@@IPBU23@0@Z
+MOVE	0045cde2	split_unknown	->	agree_descriptive	1	?_M_clear@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@IAEXXZ
+MOVE	00463ca6	split_unknown	->	agree_descriptive	1	??$TransferMap@JW4EHeroTrainableStatType@@@CPersistContext@@QAEXAAV?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@@Z
+MOVE	00463f3c	split_unknown	->	agree_descriptive	1	??$TransferVector@W4EWeaponClass@@@CPersistContext@@QAEXAAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z
+MOVE	00463f9c	split_fixable	->	agree_pdb	1	??$GFSerialiseVectorBinaryIn@W4EWeaponClass@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z
+MOVE	00465852	split_fixable	->	agree_pdb	1	??$GFSerialiseVectorBinaryIn@VCDefString@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z
+MOVE	004658df	split_unknown	->	agree_descriptive	1	?resize@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAEXIABVCDefString@@@Z
+MOVE	00468f15	split_fixable	->	agree_pdb	1	??$GFSerialiseVectorBinaryIn@VCRGBColour@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@@Z
+MOVE	00468fa5	split_unknown	->	agree_descriptive	1	?resize@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEXIABVCRGBColour@@@Z
+MOVE	0046c2a4	split_unknown	->	agree_descriptive	1	??$TransferVector@VCObjectFamilyEntry@@@CPersistContext@@QAEXAAV?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@@Z
+MOVE	0046c2d2	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@VCObjectFamilyEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@@Z
+MOVE	0046c31c	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryIn@VCObjectFamilyEntry@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@@Z
+MOVE	0046c3b9	split_unknown	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@VCObjectFamilyEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCObjectFamilyEntry@@@Z
+MOVE	0046c430	split_unknown	->	agree_descriptive	1	?resize@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAEXIABVCObjectFamilyEntry@@@Z
+MOVE	0046ca94	split_unknown	->	agree_descriptive	1	??$TransferVector@W4EActionRegisteredType@@@CPersistContext@@QAEXAAV?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@@Z
+MOVE	0046caf4	split_fixable	->	agree_pdb	1	??$GFSerialiseVectorBinaryIn@W4EActionRegisteredType@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@@Z
+MOVE	0047c030	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@IAEXPAVCQuestObjectiveDesc@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z
+MOVE	0047c420	agree_std	->	agree_pdb	1	?push_back@?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAEXABVCQuestObjectiveDesc@CHeroLogBook@@@Z
+MOVE	004853bd	split_unknown	->	agree_descriptive	1	??0?$pair@$$CBVCWideString@@_N@std@@QAE@ABU01@@Z
+MOVE	00485a46	split_unknown	->	agree_descriptive	1	?_M_create_node@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@_N@std@@@2@ABU?$pair@$$CBVCWideString@@_N@2@@Z
+MOVE	00485bf0	agree_std	->	agree_descriptive	1	?_M_insert@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCWideString@@_N@2@0@Z
+MOVE	00485e5c	split_unknown	->	agree_descriptive	1	?insert_unique@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCWideString@@_N@2@@Z
+MOVE	00486189	split_unknown	->	agree_descriptive	1	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z
+MOVE	0049369b	split_unknown	->	agree_descriptive	1	?_M_create_nodes@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXPAPAVCSetTextInfo@CSubtitleRenderer@@0@Z
+MOVE	00493875	split_unknown	->	agree_descriptive	1	?_M_initialize_map@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXI@Z
+MOVE	004972e0	split_unknown	->	agree_descriptive	1	??$__unguarded_insertion_sort@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+MOVE	004977d0	split_unknown	->	agree_descriptive	1	??$sort@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+MOVE	004ac380	split_unknown	->	agree_descriptive	1	?insert_unique@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@_N@2@ABVCCharString@@@Z
+MOVE	00556980	split_fixable	->	agree_pdb	1	?NotifyOfRedefinition@CRedefinerList@NUISystem@@QAEXABVCActionInputControl@@PBVCKeyRedefiner@2@@Z
+MOVE	00557d20	split_unknown	->	agree_pdb	1	?Redefine@CKeyRedefiner@NUISystem@@AAEXABVCActionInputControl@@_N@Z
+MOVE	005edd04	split_fixable	->	agree_pdb	1	?GetAbilityInventoryThingName@CTCInventoryAbilities@@ABE?AVCCharString@@W4EHeroAbility@@@Z
+MOVE	005eefb7	split_unknown	->	agree_pdb	1	?AddAbilityToCorrectList@CTCInventoryAbilities@@ABEXW4EHeroAbility@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@1@Z
+MOVE	00644424	split_fixable	->	agree_pdb	1	?Draw@CDrawSpiritScores@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	0066e941	split_unknown	->	agree_pdb	1	?GetAllRegisteredScreens@CManager@NHeroInformationScreens@@QBEXAAV?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@@Z
+MOVE	0066ece6	split_unknown	->	agree_descriptive	1	?erase@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAEPAPBVCBase@NHeroInformationScreens@@PAPBV34@0@Z
+MOVE	0066ed1d	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@IAEXPAPBVCBase@NHeroInformationScreens@@ABQBV34@ABU__true_type@2@I_N@Z
+MOVE	0066eda6	split_fixable	->	agree_pdb	1	?push_back@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAEXABQBVCBase@NHeroInformationScreens@@@Z
+MOVE	009e77e0	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@ABU32@ABU__false_type@2@I_N@Z
+MOVE	009e7ab0	split_unknown	->	agree_descriptive	1	?push_back@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@@Z
+MOVE	009f1760	split_fixable	->	agree_pdb	1	?AddData@CGameEvent@@QAEXJPBX@Z
+MOVE	013b864f	split_fixable	->	agree_pdb	1	
+MOVE	013b8ac8	split_unknown	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

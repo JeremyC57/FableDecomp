@@ -1,0 +1,8 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	da37811f7f2c703de1ee10f1bf91482925fad8f3	da37811f7f2c703de1ee10f1bf91482925fad8f3	same
+relocs	2	2	same
+  reloc	+4	type 20	_malloc
+  reloc	+17	type 20	??0?$pair@$$CBVCWideString@@_N@std@@QAE@ABU01@@Z
+IDENTICAL

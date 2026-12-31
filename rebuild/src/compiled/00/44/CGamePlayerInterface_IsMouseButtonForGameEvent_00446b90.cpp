@@ -12,11 +12,21 @@
 // pair<EGameAction, CCountedPointer<const CInputTypeBase> > = 12 bytes, the input type object at +4.
 // Shape: the map's inline Find (lower bound, then end() when it hit end or key < entry key -- the signed `jge`), compared
 // against the re-read end(); hit -> the virtual call's bool is returned; miss -> `xor al,al`.
-enum EGameAction { GAME_ACTION_FORCE_DWORD = 0x7fffffff };
+#define FABLE_RETAIL_ATMOS_MAP_CONST_FIND
+#include "engine/CVectorMap.h"
+#include "engine/EGameAction.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CInputTypeBase.h"
+#include "engine/EGameAction.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CInputTypeBase.h"
 enum EXboxControllerButton { XBOX_CONTROLLER_BUTTON_FORCE_DWORD = 0x7fffffff };
 enum EMouseButtonControl { MOUSE_BUTTON_CONTROL_FORCE_DWORD = 0x7fffffff };
 #define FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27
 #include "engine/CGamePlayerInterface.h"
+enum EGameAction;
+class CInputTypeBase;
+template <> std::pair<EGameAction, CCountedPointer<CInputTypeBase const> > const * CVectorMap<EGameAction, CCountedPointer<CInputTypeBase const>, CKeyPairCompareLess<EGameAction, CCountedPointer<CInputTypeBase const> > >::LowerBound(EGameAction const &) const;   // 0x00447C80
 
 class CInputTypeBase { public:
     virtual ~CInputTypeBase();                                                      // slot 0
@@ -47,11 +57,10 @@ struct CControlsMap {                           // CVectorMap<EGameAction, CCoun
     bool           Compare;                     // +0x0c CKeyPairCompareLess (empty)
     bool           Dirty;                       // +0x0d
 
-    const SControlEntry* LowerBound(const EGameAction& key) const;                  // 0x00447C80
     const SControlEntry* end() const { return _M_finish; }
     const SControlEntry* Find(const EGameAction& key) const
     {
-        const SControlEntry* it = LowerBound(key);
+        const SControlEntry* it = (const SControlEntry*)reinterpret_cast<const CVectorMap<EGameAction, CCountedPointer<CInputTypeBase const>, CKeyPairCompareLess<EGameAction, CCountedPointer<CInputTypeBase const> > >*>(this)->LowerBound((EGameAction const &)(key));
         const SControlEntry* last = end();
         return (it == last || key < it->first) ? last : it;
     }

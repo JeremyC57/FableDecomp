@@ -19,9 +19,6 @@ public:
     // Opt-in (row 0x0046FECE): the default constructor, compiler-generated in Ego_r.pdb and FableWin.pdb. Its inline body stands in the unit of 0x004546AF.
     CAppearanceModifierGraphics();                                       // 0x0046FECE
 #endif
-#ifdef FABLE_RETAIL_APPEARANCE_MODIFIER_ASSIGN
-    CAppearanceModifierGraphics& operator=(const CAppearanceModifierGraphics&);
-#endif
     struct CEntry {
         EEngineGraphicType Type;
         EHeroMorphType MorphType;

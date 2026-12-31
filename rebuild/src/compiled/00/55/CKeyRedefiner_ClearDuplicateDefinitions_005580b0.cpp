@@ -37,7 +37,7 @@ class CKeyRedefiner { public:
     CActionList Actions;                        // +0x19c
     long SubType;                               // +0x1a0
     CActionInputControl Definition;             // +0x1a4
-    void Redefine(CActionInputControl* control, bool notify);   // 0x00557D20
+    private: void Redefine(const CActionInputControl& control, bool notify); public:   // 0x00557D20
     private:
     void UpdateKeyText();
     public:
@@ -68,7 +68,7 @@ void CKeyRedefiner::ClearDuplicateDefinitions(const CActionInputControl& other)
     CActionInputControl cleared = Definition;
     cleared.ControllerType = 2;
     cleared.KeyboardKey = 0;
-    Redefine(&cleared, false);
+    Redefine(*(&cleared), false);
     UpdateKeyText();
 }
 }

@@ -1,0 +1,4 @@
+?clear@CGameActionList@NUISystem@@QAEXXZ
+?create_node@CGameActionList@NUISystem@@QAEPAUnode@12@ABJ@Z
+?insert@CGameActionList@NUISystem@@QAEXPAUnode@12@ABJ@Z
+?push_back@CGameActionList@NUISystem@@QAEXABJ@Z

@@ -1,0 +1,8 @@
+# leaf ?IsGameActionEventInQueue@CGamePlayerInterface@@QBE_NW4EGameAction@@W4EInputButtonEventType@@JAAM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0SControlRange@@QAE@PBU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CInputPointerVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACInputPointerVector@@QBEABV?$CCountedPointer@$$CBVCInputTypeBase@@@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@2@@std@@QBEPBU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@V?$allocator@U?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@2@@std@@QBEPBU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@2@XZ
+EQ	EQ	00447c80	a,b,c	pickany	82	82	y	y	?LowerBound@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@@QBEPBU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@ABW4EGameAction@@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?EqualRange@CControlMap@@QBE?AUSControlRange@@ABW4EGameAction@@@Z

@@ -33,7 +33,7 @@ class CManager : public CObservable { public:                  // vtable 0x01230
 struct CKeyRedefinerRoot_00557bd0 {               // the first base (vptr at +0)
     virtual void v00();
 };
-class CKeyRedefiner : public CKeyRedefinerRoot_00557bd0, public CClickableBase_00557bd0 { public:
+class CKeyRedefiner : public CKeyRedefinerRoot_00557bd0, public CClickableBase_00557bd0 { static CKeyRedefiner* PActiveRedefiner; public:
     private:
     void UpdateKeyText();
     public:
@@ -42,12 +42,11 @@ class CKeyRedefiner : public CKeyRedefinerRoot_00557bd0, public CClickableBase_0
     void CancelSelection();
     public:
 };
-extern CKeyRedefiner* g_pSelectedKeyRedefiner;     // 0x013B8AC8
 
 void CKeyRedefiner::CancelSelection()
 {
-    if (g_pSelectedKeyRedefiner == this) {
-        g_pSelectedKeyRedefiner = 0;
+    if (PActiveRedefiner == this) {
+        PActiveRedefiner = 0;
         UpdateKeyText();
         SetState(0x21);
         SetMode(0x19);

@@ -11,8 +11,10 @@
 // (frame stores reloaded, `lea eax,[esi+3Ch]`: implicit operator= on a class with a user copy constructor); the
 // resize takes an empty-constructed colour temporary; the copy loop indexes both vectors through `*(begin() + i)`
 // and re-reads the count each iteration.
-// Leaf: Initialise@CRegionMinimap
+// Leaf: ?Initialise@CRegionMinimap@@QAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // resize(n, value) is called
+#include "stlport/fable_containers.h"
 struct IDirect3DSurface9;
 struct IDirect3DTexture9;
 
@@ -30,14 +32,6 @@ class CTexture { public:
     void Uninitialise();                                // 0x009F9F70
 };
 
-template<class T> struct CRetailVector {                // retail std::vector: three pointers
-    T* m_first; T* m_last; T* m_end;
-    T* begin() { return m_first; }
-    const T* begin() const { return m_first; }
-    T& operator[](unsigned long n) { return *(begin() + n); }
-    const T& operator[](unsigned long n) const { return *(begin() + n); }
-    void resize(unsigned long n, const T& value);       // 0x00468FA5 (vector<CRGBColour>)
-};
 
 class C2DBoxI { public: long TLX, TLY, BRX, BRY; };
 #include "engine/C3DVector.h"
@@ -51,7 +45,7 @@ class CPlayerGuiDef { public:
     unsigned char             _pad[0x99c];
     unsigned long             NoRegionMinimapThemeColours;   // +0x99c
     unsigned char             _pad9a0[0xc];
-    CRetailVector<CRGBColour> RegionMinimapThemeColours;     // +0x9ac
+    std::vector<CRGBColour>   RegionMinimapThemeColours;     // +0x9ac
 };
 class CPlayerGui { public: static const CPlayerGuiDef& __fastcall PeekGuiDef(); };                 // 0x00438570
 
@@ -62,9 +56,9 @@ struct CRegionMinimap {
     CSurface                             RegionMinimapSurface;           // +0x24
     CTexture                             RegionMinimapTexture;           // +0x34
     C3DVector                            IlluminationDirection;          // +0x3c
-    CRetailVector<RegionMinimapCellData> RegionMinimapCellList;          // +0x48
+    std::vector<RegionMinimapCellData>   RegionMinimapCellList;          // +0x48
     unsigned long                        MaxRegionMinimapThemeColours;   // +0x54
-    CRetailVector<CRGBColour>            RegionMinimapThemeColour;       // +0x58
+    std::vector<CRGBColour>              RegionMinimapThemeColour;       // +0x58
     void Initialise();
 };
 

@@ -1,45 +1,28 @@
-#include <cstdio>
-#include <new>
-namespace NHeroInformationScreens { class CBase; }
-namespace std {
-struct __true_type {};
-template <class T> class vector {
-public:
-    T* _M_start;                                         // +0x00
-    T* _M_finish;                                        // +0x04
-    T* _M_end_of_storage;                                // +0x08
-    void _M_insert_overflow(T* pos, const T& x, const __true_type&, unsigned int fill_len, bool atend);  // 0x0066ED1D
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        }
-        else {
-            __true_type is_pod;
-            _M_insert_overflow(_M_finish, x, is_pod, 1, true);
-        }
-    }
-};
-}
-template class std::vector<const NHeroInformationScreens::CBase*>;
+// Behaviour test for 0x0066EDA6 vector<const NHeroInformationScreens::CBase*>::push_back: links the row's object; the row and its callees are bound by their linker names.
+#pragma comment(linker, "/alternatename:?_M_insert_overflow@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@IAEXPAPBVCBase@NHeroInformationScreens@@ABQBV34@ABU__true_type@2@I_N@Z=@overflow@28")
+#pragma comment(linker, "/alternatename:@row@12=?push_back@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAEXABQBVCBase@NHeroInformationScreens@@@Z")
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
+static int g_case;
+struct Vec { unsigned char* first; unsigned char* last; unsigned char* end; };
+static Vec* g_vec; static const void* g_x; static int g_over, g_bad, g_copies;
+extern "C" void __fastcall row(Vec* t, void*, const void* x);
+extern "C" void __fastcall overflow(Vec* t, void*, void* pos, const void* x, const void* tag, unsigned n, unsigned char at_end) { ++g_over; if (t != g_vec || pos != t->last || x != g_x || !tag || n != 1 || at_end != 1) ++g_bad; }
 
-namespace NHeroInformationScreens { class CBase { public: int v; }; }
-typedef const NHeroInformationScreens::CBase* P;
-static int g_over; static P* g_pos; static P g_x; static unsigned g_fill; static bool g_atend;
-template <> void std::vector<P>::_M_insert_overflow(P* pos, const P& x, const std::__true_type&, unsigned int fill_len, bool atend)
-{ ++g_over; g_pos = pos; g_x = x; g_fill = fill_len; g_atend = atend; }
 int main()
 {
-    NHeroInformationScreens::CBase a, b;
-    P buf[2] = { 0, 0 };
-    std::vector<P> v; v._M_start = buf; v._M_finish = buf; v._M_end_of_storage = buf + 2;
-    v.push_back(&a);
-    bool ok = v._M_finish == buf + 1 && buf[0] == &a && g_over == 0;
-    v.push_back(&b);
-    ok = ok && v._M_finish == buf + 2 && buf[1] == &b && g_over == 0;
-    v.push_back(&a);
-    ok = ok && g_over == 1 && g_pos == buf + 2 && g_x == &a && g_fill == 1 && g_atend && v._M_finish == buf + 2;
-    std::printf(ok ? "0066eda6_TEST PASS\n" : "FAIL\n");
+    unsigned char buf[4 * 5]; long x[4] = { 0x12345678, 0, 0, 0 };
+    for (int room = 0; room < 5; ++room) for (int used = 0; used <= room; ++used) {
+        ++g_case; memset(buf, 0xEE, sizeof buf);
+        Vec v = { buf, buf + used * 4, buf + room * 4 }; g_vec = &v; g_x = x; g_over = g_bad = g_copies = 0;
+        row(&v, 0, x);
+        CHECK(g_bad == 0 && g_over == (used == room) && v.first == buf && v.end == buf + room * 4 && v.last == buf + (used + (used != room)) * 4);
+        for (int i = 0; i < 5; ++i) { const long* e = (const long*)(buf + i * 4); if (i == used && used != room) { CHECK(e[0] == 0x12345678); } else for (int b = 0; b < 4; ++b) CHECK(((const unsigned char*)e)[b] == 0xEE); }
+    }
+    Vec z = { 0, 0, buf }; g_vec = &z; g_over = g_bad = 0; memset(buf, 0xEE, sizeof buf); row(&z, 0, x);   // a null end pointer: nothing is built, the end still moves
+    CHECK(g_over == 0 && z.first == 0 && z.last == (unsigned char*)4 && z.end == buf && buf[0] == 0xEE);
+    puts("0066eda6_TEST PASS");
     return 0;
 }

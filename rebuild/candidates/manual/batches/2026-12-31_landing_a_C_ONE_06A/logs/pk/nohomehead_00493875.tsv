@@ -1,0 +1,6 @@
+??$max@I@std@@YAABIABI0@Z
+?_M_set_node@?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@@std@@QAEXPAPAVCSetTextInfo@CSubtitleRenderer@@@Z
+?_S_buffer_size@?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@@std@@SAIXZ
+?__deque_buf_size@std@@YAII@Z
+?allocate@?$allocator@PAVCSetTextInfo@CSubtitleRenderer@@@std@@QAEPAPAVCSetTextInfo@CSubtitleRenderer@@I@Z
+?buffer_size@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@@std@@SAIXZ

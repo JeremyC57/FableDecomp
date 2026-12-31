@@ -1,3 +1,4 @@
+// Leaf: ?OnRightClicked@CClickable@NUISystem@@UAEXXZ
 // NUISystem::CClickable::OnRightClicked() -- remember the target state, switch to the definition's right-click state, run the right-click actions, observe the right-release event
 // Retail 0x0055AFD0, 107 bytes (CKeyRedefiner vtable 0x0124ADBC slot 148 inherits it; it sits in the CClickable TU between
 // OnLeftClicked 0x0055AF60 and the next TU, matching Ego_r.pdb source order ... OnDeactivate, OnLeftClicked, OnRightClicked).
@@ -187,7 +188,6 @@ class CKeyRedefiner : public CClickable { public:   // vtables 0x0124ADBC / 0x01
  void ChangeState(unsigned long);
  void SetAction(const CActionInputControl&, const CCharString&);
 };
-extern CKeyRedefiner* g_pSelectedKeyRedefiner;   // 0x013B8AC8
 void CClickable::OnRightClicked()
 {
  StateBeforeRightClick = TargetState;

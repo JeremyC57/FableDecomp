@@ -1,0 +1,4 @@
+# leaf ?GetAllRegisteredScreens@CManager@NHeroInformationScreens@@QBEXAAV?$CVector@PBVCBase@NHeroInformationScreens@@@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?clear@?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QBEABQBVCBase@1@I@Z

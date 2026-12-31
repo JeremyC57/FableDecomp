@@ -1,5 +1,5 @@
 // GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, vector<CObjectFamilyEntry>& out) -- read the element count, resize the object-family vector, then read every entry in place through its traits
-// Leaf: GFSerialiseVectorBinaryIn
+// Leaf: ??$GFSerialiseVectorBinaryIn@VCObjectFamilyEntry@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0046C31C, 157 bytes, `ret` (__fastcall: the stream in ecx, the vector in edx).
 // Identity: the catalog's <CRGBColour> is propagated. The stride-8 loop calls CPersistTraits<CObjectFamilyEntry>::TransferBinaryIn
 //   @ 0x0046C3B9 (landed under that name); Ego_r.pdb CObjectFamilyEntry (8 bytes) = {long Object, long Probability}
@@ -44,23 +44,14 @@ class CObjectFamilyEntry { public:
     long Object;                                            // +0x00 object def index
     long Probability;                                       // +0x04 relative weight
 };
-namespace std {
-template <class T> class vector {
-public:
-    T* _M_start;                                            // +0x00
-    T* _M_finish;                                           // +0x04
-    T* _M_end_of_storage;                                   // +0x08
-    void resize(unsigned int newSize, const T& x);         // 0x0046C430
-    FABLE_FORCEINLINE void resize(unsigned int newSize) { resize(newSize, T()); }
-    T* begin() { return _M_start; }
-    T& operator[](unsigned int n) { return *(begin() + n); }
-};
-}
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // resize(n, value) is called
+#define FABLE_RETAIL_PALETTE_BUILD_PASS30
+#include "stlport/fable_containers.h"
 template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<CObjectFamilyEntry> {
     CObjectFamilyEntry DefaultVal;
     CPersistTraits() { DefaultVal.Object = 0; DefaultVal.Probability = 0; }
-    void TransferBinaryIn(CMemoryDataInputStreamReader& stream, CObjectFamilyEntry* out) const;   // 0x0046C3B9
+    void TransferBinaryIn(CMemoryDataInputStream& stream, CObjectFamilyEntry& out);   // 0x0046C3B9
 };
 FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
 {
@@ -69,13 +60,14 @@ FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out
     *out = value;
 }
 template <class T>
-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, std::vector<T>& out)
+void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& input, std::vector<T>& out)
 {
+    CMemoryDataInputStreamReader& stream = static_cast<CMemoryDataInputStreamReader&>(input);
     CPersistTraits<T> traits;
     long count;
     ReadCount(stream, &count);
     out.resize(count);
     for (long i = 0; i < count; ++i)
-        traits.TransferBinaryIn(stream, &out[i]);
+        traits.TransferBinaryIn(stream, out[i]);
 }
-template void __fastcall GFSerialiseVectorBinaryIn<CObjectFamilyEntry>(CMemoryDataInputStreamReader& stream, std::vector<CObjectFamilyEntry>& out);
+template void __fastcall GFSerialiseVectorBinaryIn<CObjectFamilyEntry>(CMemoryDataInputStream& input, std::vector<CObjectFamilyEntry>& out);

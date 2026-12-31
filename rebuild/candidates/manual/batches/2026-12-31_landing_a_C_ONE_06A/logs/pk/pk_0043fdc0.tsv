@@ -1,0 +1,4 @@
+# leaf ?dtor_0043fdc0@T@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?buffer_size@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@QAEXPAVCSetTextInfo@CSubtitleRenderer@@I@Z
+EQ	EQ	0043f510	a,b,c	pickany	43	43	y	y	?_M_destroy_nodes@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXPAPAVCSetTextInfo@CSubtitleRenderer@@0@Z

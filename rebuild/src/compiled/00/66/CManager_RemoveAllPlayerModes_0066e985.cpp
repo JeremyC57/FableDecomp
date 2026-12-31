@@ -10,12 +10,13 @@
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Shape: retail keeps the local vector's _M_start in ebx across the loop calls into the destructor (`test ebx,ebx ; push ebx`),
-// which VC7.1 does only when the filler GetAllRegisteredScreens is a same-TU body that never stores the vector's address
+// which VC7.1 does only when the filler GetAllRegisteredScreens is the visible body with the visible vector members, none of which stores the vector's address
 // (declared only, &screens escapes and the destructor re-reads [ebp-10h], 104v100).
-#pragma optimize("y", off)
+#include "rebuild_abi.h"
 #pragma optimize("s", on)
-#include <stddef.h>
-extern "C" void __cdecl free(void* p);                  // 0x00BFEA14 (import thunk)
+#define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
+#define FABLE_RETAIL_STLP_FILL_N_FASTCALL
+#include "stlport/fable_containers.h"
 class CWorld;
 enum EPlayerMode { PLAYER_MODE_NONE };
 class CPlayer {
@@ -41,45 +42,32 @@ public:
     virtual ~CBase();
     virtual EPlayerMode GetPlayerMode() const;           // slot 1 (+0x04)
 };
-template <class T> class CVector {
-public:
-    T* _M_start;                                         // +0x00
-    T* _M_finish;                                        // +0x04
-    T* _M_end_of_storage;                                // +0x08
-    CVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CVector() { if (_M_start) free(_M_start); }
-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
-    T& operator[](unsigned int n) { return _M_start[n]; }
-};
 class CManager {
 public:
     CWorld*               World;                         // +0x00
-    CVector<const CBase*> Screens;                       // +0x04
-    CVector<const CBase*> InventoryScreens;              // +0x10
-    CVector<long>         ScrollBarIndices;              // +0x1c
-    void GetAllRegisteredScreens(CVector<const CBase*>& screens) const;   // 0x0066E941
+    std::vector<const CBase*> Screens;                       // +0x04
+    std::vector<const CBase*> InventoryScreens;              // +0x10
+    std::vector<long>         ScrollBarIndices;              // +0x1c
+    void GetAllRegisteredScreens(std::vector<const CBase*>& screens) const;   // 0x0066E941
     void RemoveAllPlayerModes() const;
 };
-// Same-TU stand-in for GetAllRegisteredScreens 0x0066E941 (body is not the retail one): it never stores the vector's
-// address, so the local vector stays unaliased across the loop's calls and its _M_start stays in ebx for the destructor.
-const CBase* const* RegisteredScreens_0066E941(const CManager* manager, unsigned int* count);
-#pragma auto_inline(off)
-__declspec(noinline) void CManager::GetAllRegisteredScreens(CVector<const CBase*>& screens) const
+// 0x0066E941, the function in front of this one in Fable.exe; its row file is a thin row over this unit.
+void CManager::GetAllRegisteredScreens(std::vector<const CBase*>& screens) const
 {
-    unsigned int count;
-    const CBase* const* source = RegisteredScreens_0066E941(this, &count);
-    screens._M_finish = screens._M_start + count;
-    screens._M_end_of_storage = (const CBase**)source;
+    screens.clear();
+    const long count = Screens.size();
+    for (long i = 0; i < count; ++i)
+        if (Screens[i])
+            screens.push_back(Screens[i]);
 }
-#pragma auto_inline(on)
 void CManager::RemoveAllPlayerModes() const
 {
     CPlayer* player = &CMainGameComponent::Get()->PPlayerManager->GetMainPlayer();
     unsigned int i = 0;
-    CVector<const CBase*> screens;
+    std::vector<const CBase*> screens;
     GetAllRegisteredScreens(screens);
     const unsigned int count = screens.size();
-    const CBase** first = screens._M_start;
+    std::vector<const CBase*>::iterator first = screens.begin();
     for (; i < count; ++i)
         player->RemoveMode(first[i]->GetPlayerMode());
 }

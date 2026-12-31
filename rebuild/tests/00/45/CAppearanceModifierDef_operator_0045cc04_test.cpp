@@ -1,5 +1,5 @@
 #pragma comment(linker, "/alternatename:??4?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAV01@ABV01@@Z=@member_vector@12")
-#pragma comment(linker, "/alternatename:??4CAppearanceModifierGraphics@@QAEAAV0@ABV0@@Z=@copy_graphics@12")
+#pragma comment(linker, "/alternatename:??4?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAEAAV01@ABV01@@Z=@copy_graphics@12")
 #pragma comment(linker, "/alternatename:??4CDefClassBase@@QAEAAV0@ABV0@@Z=@copy_base@12")
 #pragma comment(linker, "/alternatename:@appearance@12=??4CAppearanceModifierDef@@QAEAAV0@ABV0@@Z")
 #include <stdio.h>

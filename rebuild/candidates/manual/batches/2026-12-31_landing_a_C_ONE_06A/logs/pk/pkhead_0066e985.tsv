@@ -1,0 +1,6 @@
+# leaf ?RemoveAllPlayerModes@CManager@NHeroInformationScreens@@QBEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NEQ	NEQ	0066e941	a	strong	39	68	y	y	?GetAllRegisteredScreens@CManager@NHeroInformationScreens@@QBEXAAV?$CVector@PBVCBase@NHeroInformationScreens@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QBEIXZ

@@ -16,7 +16,6 @@
 // Name fix (HP2, 2026-11-29; unit 0x0049D8F0): the local SetAsPaused is protected, as both PDB sets spell it (?SetAsPaused@CWorld@@IAEX_N@Z),
 //   so any copy this TU emits carries the self's name, not ?SetAsPaused@CWorld@@QAEX_N@Z (the landed libpk row 0x00C1C620's placeholder),
 //   and compares in the retail operand order, so that unreferenced copy is EQ to 0x0049D8F0 (the leaf expands it against a constant).
-extern "C" void __cdecl free(void* p);             // 0x00BFEA14
 enum EPlayerMode { PLAYER_MODE_DUMMY = 0 };
 namespace NHeroInformationScreens {
 class CBase { public:
@@ -24,22 +23,10 @@ class CBase { public:
     virtual EPlayerMode GetPlayerMode() const;     // slot 1 (+4)
 };
 }
-template <class T> struct CRetailVector {          // STLport vector (12 bytes in retail)
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CRetailVector()
-    {
-        if (_M_start)
-            free(_M_start);
-    }
-    unsigned long size() const { return _M_finish - _M_start; }
-    T& operator[](unsigned long n) { return *(_M_start + n); }
-};
+#include "stlport/fable_containers.h"
 namespace NHeroInformationScreens {
 class CManager { public:
-    void GetAllRegisteredScreens(CRetailVector<const CBase*>* screens);   // 0x0066E941
+    void GetAllRegisteredScreens(std::vector<const CBase*>& screens) const;   // 0x0066E941
     void Open();                                   // 0x0066EA46
 };
 }
@@ -81,11 +68,12 @@ void CWorld::OpenHeroInformationScreen(EPlayerMode mode)
 {
     CPlayer* player = &PlayerManager->GetMainPlayer();
     NHeroInformationScreens::CManager* manager = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetPHeroInfoScreensManager();
-    CRetailVector<const NHeroInformationScreens::CBase*> screens;
-    manager->GetAllRegisteredScreens(&screens);
+    std::vector<const NHeroInformationScreens::CBase*> screens;
+    manager->GetAllRegisteredScreens(screens);
     for (unsigned long i = 0; i < screens.size(); ++i)
         player->RemoveMode(screens[i]->GetPlayerMode());
     player->AddMode(mode, false);
     CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetPHeroInfoScreensManager()->Open();
     SetAsPaused(true);
 }
+#pragma optimize("s", on)   // the state at the end of the unit is the one VC7.1 compiles the template instances with

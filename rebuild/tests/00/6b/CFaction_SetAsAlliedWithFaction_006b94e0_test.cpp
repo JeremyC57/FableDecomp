@@ -17,14 +17,15 @@ template <class T1, class T2> struct pair {
     pair(const T1& a, const T2& b) : first(a), second(b) { }
 };
 struct _Rb_tree_node_base;
-template <class V> struct _Rb_tree_iterator {
+template <class T> struct _Nonconst_traits;
+template <class V, class Traits> struct _Rb_tree_iterator {
     _Rb_tree_node_base* _M_node;
     _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
 };
 template <class K, class V, class KoV, class Cmp, class A>
 class _Rb_tree {
 public:
-    typedef _Rb_tree_iterator<V> iterator;
+    typedef _Rb_tree_iterator<V, _Nonconst_traits<V> > iterator;
     typedef unsigned int size_type;
     _Rb_tree_node_base* _M_header;                // +0x0
     size_type           _M_node_count;            // +0x4

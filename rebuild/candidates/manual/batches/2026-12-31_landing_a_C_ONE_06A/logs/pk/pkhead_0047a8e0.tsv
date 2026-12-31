@@ -1,0 +1,6 @@
+# leaf ?AddObjectiveToQuest@CHeroLogBook@@QAE_NKKABVCCharString@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0Objective@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0Objective@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1Objective@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	?push_back@ObjectiveVector@@QAEXABUObjective@@@Z

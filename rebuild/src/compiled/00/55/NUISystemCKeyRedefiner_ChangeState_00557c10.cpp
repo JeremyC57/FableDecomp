@@ -1,3 +1,4 @@
+// Leaf: ?ChangeState@CKeyRedefiner@NUISystem@@UAEXK@Z
 // NUISystem::CKeyRedefiner::ChangeState(unsigned long) -- base state change; on 1/5 register as a manager observer unless selected, on 0/6 cancel the selection and ignore event 0x19
 // Retail 0x00557C10, 131 bytes incl. the embedded jump table (vtable 0x0124ADBC slot 48). Callees: CChangingStateComponent::ChangeState
 // 0x0052CF40, CManager::GetInstance 0x0041E5F2 + CObservable::AddObserver (slot 2, +8; the this->CObserver* conversion keeps its
@@ -172,7 +173,7 @@ struct CGameActionList {
  }
  FABLE_FORCEINLINE void push_back(const long& value) { insert(head, value); }
 };
-class CKeyRedefiner : public CClickable { public:   // vtables 0x0124ADBC / 0x0124AD98 / 0x0124AD90
+class CKeyRedefiner : public CClickable { static CKeyRedefiner* PActiveRedefiner; public:   // vtables 0x0124ADBC / 0x0124AD98 / 0x0124AD90
  CText* PActionText;                  // +0x194
  CText* PKeyText;                     // +0x198
  CGameActionList Actions;             // +0x19c
@@ -191,14 +192,13 @@ class CKeyRedefiner : public CClickable { public:   // vtables 0x0124ADBC / 0x01
  void ChangeState(unsigned long);
  void SetAction(const CActionInputControl&, const CCharString&);
 };
-extern CKeyRedefiner* g_pSelectedKeyRedefiner;   // 0x013B8AC8
 void CKeyRedefiner::ChangeState(unsigned long state)
 {
  CChangingStateComponent::ChangeState(state);
  switch (state) {
  case 1:
  case 5:
-  if (g_pSelectedKeyRedefiner != this)
+  if (PActiveRedefiner != this)
    CManager::GetInstance()->AddObserver(this);
   break;
  case 0:

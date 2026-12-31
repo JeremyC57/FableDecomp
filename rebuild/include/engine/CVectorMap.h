@@ -75,6 +75,14 @@ public:
     // retail (0x0086D240 for <long, CRandomAppearanceMorph::CSkeletalMorph>). Declaration only.
     void GetKeyList(std::vector<K>& keys) const;
 #endif
+#ifdef FABLE_RETAIL_CVECTORMAP_ADD
+    // Opt-in (row 0x009E7C00): ?Add@?$CVectorMap@..@@QAEXABK@V@Z (both PDBs name instances): append at the end, the map is no longer sorted.
+#ifdef FABLE_RETAIL_CVECTORMAP_ADD_FORCEINLINE
+    // Inline-budget: 0x009E5420 and 0x009E54E0 expand it (FABLE_FORCEINLINE at HEAD in both rows).
+    FABLE_FORCEINLINE
+#endif
+    void Add(const K& key,const V& value) { this->push_back(value_type(key,value)); Dirty=true; }
+#endif
 #ifdef FABLE_RETAIL_CVECTORMAP_VALFIND
     // Retail opt-in (wf15, row 0x005F6BD6 CTCInventoryAbilities::SetAbilityAsAvailable): FableWin.pdb
     // ??$ValFind@W4EHeroAbility@@@?$CVectorMap@JW4EHeroAbility@@..@@QAE?AV?$_Vector_iterator.. (0x018580E0): the linear search by

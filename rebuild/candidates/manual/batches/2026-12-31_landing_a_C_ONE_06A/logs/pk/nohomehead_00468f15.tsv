@@ -1,0 +1,7 @@
+??A?$vector@VCRGBColour@@@std@@QAEAAVCRGBColour@@I@Z
+?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+?TransferBinaryIn@?$CPersistTraits@VCRGBColour@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCRGBColour@@@Z
+?begin@?$vector@VCRGBColour@@@std@@QAEPAVCRGBColour@@XZ
+?resize@?$vector@VCRGBColour@@@std@@QAEXI@Z

@@ -41,7 +41,7 @@ extern "C" void __fastcall Defaults(void* self) { CHECK(self == g_self); Log("de
 #pragma comment(linker, "/alternatename:?Get@CStartupDefinitionManager@@SIAAV1@XZ=@StartManager@0")
 #pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@GameManager@0")
 #pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
-#pragma comment(linker, "/alternatename:?g_KeyRedefinerFlag@@3EA=_g_noCapsLock")
+#pragma comment(linker, "/alternatename:?GDisableCapsLock@@3_NA=_g_noCapsLock")
 #pragma comment(linker, "/alternatename:?ResetAssignedInputs@CUserProfileManager@@QAEXXZ=@Defaults@4")
 #pragma comment(linker, "/alternatename:?g_bAggressiveModeAvailable@@3EA=_g_aggressive")
 #pragma comment(linker, "/alternatename:@Function@4=?ResetAssignedInputsWASD@CUserProfileManager@@QAEXXZ")

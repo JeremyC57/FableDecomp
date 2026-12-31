@@ -1,0 +1,7 @@
+# leaf ?Initialise@CRegionMinimap@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+EQ	EQ	004048e0	b,c	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEPAVCRGBColour@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QBEPBVCRGBColour@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEAAVCRGBColour@@I@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QBEABVCRGBColour@@I@Z

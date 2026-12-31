@@ -1,5 +1,5 @@
 // CGamePlayerInterface::IsGameActionEventInQueue(EGameAction action, EInputButtonEventType type, long player, float& value) const -- whether any input bound to the action (the Controls map's equal range) has a queued event; the special-move (0x36), quick-access (0x37) and context-sensitive (0x38) actions also check their button lists
-// Leaf: IsGameActionEventInQueue
+// Leaf: ?IsGameActionEventInQueue@CGamePlayerInterface@@QBE_NW4EGameAction@@W4EInputButtonEventType@@JAAM@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00445CB0, length 368 bytes (`ret 10h`, bool in al).
 // Callees: CVectorMap<EGameAction, CCountedPointer<CInputTypeBase const>>::UpperBound @ 0x00447CE0 and LowerBound @ 0x00447C80
 //   (manifest owner labels propagated), CInputTypeBase virtual slot 5 (+0x14) IsEventOfThisTypeInQueue(EInputButtonEventType, long, float&).
@@ -15,24 +15,13 @@ class CInputTypeBase { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual bool IsEventOfThisTypeInQueue(EInputButtonEventType type, long player, float& value) const;   // slot 5 (+0x14)
 };
-struct CInputPointer {                                  // CCountedPointer<CInputTypeBase const>
-    const CInputTypeBase* Data;
-    void*                 Info;
-};
-struct SControlEntry {                                  // pair<EGameAction, CCountedPointer<CInputTypeBase const>>
-    EGameAction   first;
-    CInputPointer second;
-};
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
+#include "engine/CVectorMap.h"
+typedef CCountedPointer<const CInputTypeBase> CInputPointer;
+typedef std::pair<EGameAction, CInputPointer> SControlEntry;
 struct SControlRange { const SControlEntry* first; const SControlEntry* second; SControlRange(const SControlEntry* a, const SControlEntry* b) : first(a), second(b) {} };
-struct CControlMap {                                    // CVectorMap<EGameAction, CCountedPointer<...>, CKeyPairCompareLess<...>>
-    SControlEntry* _M_start;
-    SControlEntry* _M_finish;
-    SControlEntry* _M_end_of_storage;
-    unsigned char  Compare;
-    bool           Dirty;
-    unsigned char  _pad[2];
-    const SControlEntry* LowerBound(const EGameAction& key) const;   // 0x00447C80
-    const SControlEntry* UpperBound(const EGameAction& key) const;   // 0x00447CE0
+struct CControlMap : CVectorMap<EGameAction, CInputPointer> {                 // the lookups are the map's own; EqualRange is expanded in the caller
     SControlRange EqualRange(const EGameAction& key) const { return SControlRange(LowerBound(key), UpperBound(key)); }
 };
 struct CInputPointerVector {

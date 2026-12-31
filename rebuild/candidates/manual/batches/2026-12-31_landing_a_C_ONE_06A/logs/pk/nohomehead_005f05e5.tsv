@@ -1,0 +1,12 @@
+??$FindTC@VCTCInventoryItem@@@CThing@@QAEPAVCTCInventoryItem@@J@Z
+??0?$CDefPointer@VCInventoryDef@@@@QAE@ABV0@@Z
+??0C2DVector@@QAE@ABV0@@Z
+??0CCharStringVector@@QAE@XZ
+??1?$CDefPointer@VCInventoryDef@@@@QAE@XZ
+??C?$CDefPointer@VCInventoryDef@@@@QBEPAVCInventoryDef@@XZ
+?GetPDef@CTCInventoryBase@NInventory@@QBE?AV?$CDefPointer@VCInventoryDef@@@@XZ
+?HasTC@CThing@@QAE_NJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@CCharStringVector@@QAEPAVCCharString@@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@CCharStringVector@@QAEPAVCCharString@@XZ

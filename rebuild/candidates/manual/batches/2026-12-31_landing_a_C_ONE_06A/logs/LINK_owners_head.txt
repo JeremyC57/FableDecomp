@@ -1,0 +1,13 @@
+rc=145 LNK2005/LNK1169 lines=12
+00558660.obj : error LNK2005: "public: virtual __thiscall NUISystem::CKeyRedefiner::~CKeyRedefiner(void)" (??1CKeyRedefiner@NUISystem@@UAE@XZ) already defined in 00558540.obj
+00558660.obj : error LNK2005: "public: __thiscall NUISystem::CKeyRedefiner::CKeyRedefiner(long)" (??0CKeyRedefiner@NUISystem@@QAE@J@Z) already defined in 00558540.obj
+00558b10.obj : error LNK2005: "public: virtual __thiscall NUISystem::CKeyRedefiner::~CKeyRedefiner(void)" (??1CKeyRedefiner@NUISystem@@UAE@XZ) already defined in 00558540.obj
+00558b10.obj : error LNK2005: "public: __thiscall NUISystem::CKeyRedefiner::CKeyRedefiner(long)" (??0CKeyRedefiner@NUISystem@@QAE@J@Z) already defined in 00558540.obj
+00558b20.obj : error LNK2005: "public: virtual __thiscall NUISystem::CKeyRedefiner::~CKeyRedefiner(void)" (??1CKeyRedefiner@NUISystem@@UAE@XZ) already defined in 00558540.obj
+00558b20.obj : error LNK2005: "public: __thiscall NUISystem::CKeyRedefiner::CKeyRedefiner(long)" (??0CKeyRedefiner@NUISystem@@QAE@J@Z) already defined in 00558540.obj
+00558b30.obj : error LNK2005: "public: virtual __thiscall NUISystem::CKeyRedefiner::~CKeyRedefiner(void)" (??1CKeyRedefiner@NUISystem@@UAE@XZ) already defined in 00558540.obj
+00558b30.obj : error LNK2005: "public: __thiscall NUISystem::CKeyRedefiner::CKeyRedefiner(long)" (??0CKeyRedefiner@NUISystem@@QAE@J@Z) already defined in 00558540.obj
+0066e985.obj : error LNK2005: "public: void __thiscall NHeroInformationScreens::CManager::GetAllRegisteredScreens(class NHeroInformationScreens::CVector<class NHeroInformationScreens::CBase const *> &)const " (?GetAllRegisteredScreens@CManager@NHeroInformationScreens@@QBEXAAV?$CVector@PBVCBase@NHeroInformationScreens@@@2@@Z) already defined in 0066e941.obj
+00557960.obj : error LNK2005: "private: bool __thiscall NUISystem::CKeyRedefiner::IsRedefinableKey(enum EInputKey)const " (?IsRedefinableKey@CKeyRedefiner@NUISystem@@ABE_NW4EInputKey@@@Z) already defined in 00557eb0.obj
+00557960.obj : error LNK2005: "public: virtual void __thiscall NUISystem::CKeyRedefiner::ProcessEvent(enum NUISystem::EEvent)" (?ProcessEvent@CKeyRedefiner@NUISystem@@UAEXW4EEvent@2@@Z) already defined in 00557eb0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_ONE_06A\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -190,7 +190,6 @@ class CKeyRedefiner : public CClickable { public:   // vtables 0x0124ADBC / 0x01
  void ChangeState(unsigned long);
  void SetAction(const CActionInputControl&, const CCharString&);
 };
-extern CKeyRedefiner* g_pSelectedKeyRedefiner;   // 0x013B8AC8
 void CKeyRedefiner::OnUnhovered()
 {
  CClickable::OnHovered();

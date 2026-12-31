@@ -1,0 +1,7 @@
+selection	2	2	same
+size	30	30	same
+value	0	0	same
+bytes	9cb92eb284e9b78ac3fe9fdae87baf59ddc9c834	9cb92eb284e9b78ac3fe9fdae87baf59ddc9c834	same
+relocs	1	1	same
+  reloc	+f	type 20	?__copy_trivial@std@@YIPAXPBX0PAX@Z
+IDENTICAL

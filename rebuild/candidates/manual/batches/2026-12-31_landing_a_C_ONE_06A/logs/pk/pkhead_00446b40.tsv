@@ -1,0 +1,4 @@
+# leaf ?IsButtonForGameEvent@CGamePlayerInterface@@QBE_NW4EXboxControllerButton@@W4EGameAction@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CControlsMap@@QBEPBUSControlEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Find@CControlsMap@@QBEPBUSControlEntry@@ABW4EGameAction@@@Z
+NOADDR	NOADDR	-	-	static	1	-	n	n	?ControlsMapOf@@YAABUCControlsMap@@PBE@Z

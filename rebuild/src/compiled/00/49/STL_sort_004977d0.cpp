@@ -1,6 +1,6 @@
 // std::sort(CWideString*, CWideString*, NGameComponentHelpers::CCaseInsensitiveStringCompare) -- STLport sort of wide strings ordered case-insensitively: introsort loop to depth 2*lg(n), then the inline final insertion sort (guarded over the first 16, unguarded over the rest)
 // Flags: /Gr
-// Leaf: ?sort@@
+// Leaf: ??$sort@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004977D0, 110 bytes, `ret 4` (__fastcall: first in ecx -> edi, last in edx ->
 //   ebx, the empty comparator's slot on the stack -> ebp).
 // Callees: 0x00497740 __introsort_loop (value-type tag 0, depth `lea eax,[ecx+ecx]`), 0x004975E0 __insertion_sort,
@@ -21,18 +21,15 @@ class CWideString { public:
     operator const wchar_t*() const;                    // 0x0099AF10
 };
 
-namespace NGameComponentHelpers {
-class CCaseInsensitiveStringCompare { public:
-    char m_tag;
-    bool operator()(const CWideString& a, const CWideString& b) const { return _wcsicmp(a, b) < 0; }
-};
-}
+#include "engine/NGameComponentHelpers_CCaseInsensitiveStringCompare.h"
 
 typedef NGameComponentHelpers::CCaseInsensitiveStringCompare TCompare;
 
 void __fastcall __introsort_loop(CWideString* first, CWideString* last, CWideString*, int depth_limit, TCompare comp);   // 0x00497740
 void __fastcall __insertion_sort(CWideString* first, CWideString* last, TCompare comp);                                  // 0x004975E0
-void __fastcall __unguarded_insertion_sort(CWideString* first, CWideString* last, TCompare comp);                        // 0x004972E0
+namespace std {
+template <class RandomAccessIter, class Compare> void __fastcall __unguarded_insertion_sort(RandomAccessIter first, RandomAccessIter last, Compare comp);                        // 0x004972E0
+
 
 template <class _Size>
 inline _Size __lg(_Size __n)
@@ -45,17 +42,20 @@ inline _Size __lg(_Size __n)
 inline void __final_insertion_sort(CWideString* first, CWideString* last, TCompare comp)
 {
     if (last - first > 16) {
-        __insertion_sort(first, first + 16, comp);
+        ::__insertion_sort(first, first + 16, comp);
         __unguarded_insertion_sort(first + 16, last, comp);
     }
     else
-        __insertion_sort(first, last, comp);
+        ::__insertion_sort(first, last, comp);
 }
 
-void __fastcall sort(CWideString* first, CWideString* last, TCompare comp)
+template <class RandomAccessIter, class Compare>
+void __fastcall sort(RandomAccessIter first, RandomAccessIter last, Compare comp)
 {
     if (first != last) {
-        __introsort_loop(first, last, (CWideString*)0, __lg(last - first) * 2, comp);
+        ::__introsort_loop(first, last, (CWideString*)0, __lg(last - first) * 2, comp);
         __final_insertion_sort(first, last, comp);
     }
+}
+template void __fastcall sort<CWideString*, TCompare>(CWideString* first, CWideString* last, TCompare comp);
 }

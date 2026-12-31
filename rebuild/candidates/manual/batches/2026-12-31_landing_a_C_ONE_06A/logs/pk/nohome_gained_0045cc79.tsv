@@ -1,0 +1,14 @@
+??$_Construct@UCEntry@CAppearanceModifierGraphics@@U12@@std@@YAXPAUCEntry@CAppearanceModifierGraphics@@ABU12@@Z
+??$_Destroy@PAUCEntry@CAppearanceModifierGraphics@@@std@@YAXPAUCEntry@CAppearanceModifierGraphics@@0@Z
+??$_Destroy@UCEntry@CAppearanceModifierGraphics@@@std@@YAXPAUCEntry@CAppearanceModifierGraphics@@@Z
+??$__copy@PBUCEntry@CAppearanceModifierGraphics@@PAU12@H@std@@YAPAUCEntry@CAppearanceModifierGraphics@@PBU12@0PAU12@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PBUCEntry@CAppearanceModifierGraphics@@PAU12@@std@@YAPAUCEntry@CAppearanceModifierGraphics@@PBU12@0PAU12@ABU__false_type@0@@Z
+??$__destroy@PAUCEntry@CAppearanceModifierGraphics@@U12@@std@@YAXPAUCEntry@CAppearanceModifierGraphics@@00@Z
+??$__destroy_aux@PAUCEntry@CAppearanceModifierGraphics@@@std@@YAXPAUCEntry@CAppearanceModifierGraphics@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PBUCEntry@CAppearanceModifierGraphics@@PAU12@@std@@YAPAUCEntry@CAppearanceModifierGraphics@@PBU12@0PAU12@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?capacity@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QBEIXZ
+?size@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QBEIXZ

@@ -1,36 +1,22 @@
-#pragma optimize("s",on)
-#include "rebuild_abi.h"
+// GFSerialiseVectorBinaryOut<CObjectFamilyEntry>(CDataOutputStream& stream, std::vector<CObjectFamilyEntry>& entries) -- write the count, then the object index and the probability (as a float) of every entry
+// Leaf: ??$GFSerialiseVectorBinaryOut@VCObjectFamilyEntry@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0046C2D2, __fastcall.
+// Name: all three PDB name sets. Its only caller is the save branch of CPersistContext::TransferVector<CObjectFamilyEntry> 0x0046C2A4.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_REWARD_PICKUP_PASS27
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#include "stlport/fable_containers.h"
+#include "engine/CObjectFamilyDef.h"
+#include "engine/CDataOutputStream.h"
 
-// GFSerialiseVectorBinaryOut<CAtmosBankEntry>  @ 0x0046c2d2
-// Serialiser 'this' has two __fastcall sinks (args pushed on stack, this in ecx):
-//   0x527bde : Serialise(int)    -- push [ebx]; call
-//   0x527c0e : Serialise(float)  -- fild [ebx+4]; fstp [esp]; call
-
-class CAtmosBankEntry { public:
-    int a;   // +0x0
-    int b;   // +0x4  (serialised as float via fild)
-};
-
-struct GFVector {
-    CAtmosBankEntry* begin; // +0x0
-    CAtmosBankEntry* end;   // +0x4
-};
-
-struct Serialiser {
-};
-
-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x00993EB0 ?WriteSLONG@CDataOutputStream@@QAEXJ@Z (was ?Serialise@Serialiser@@QAEXH@Z)
-//   0x00993EE0 ?WriteFloat@CDataOutputStream@@QAEXM@Z (was ?Serialise@Serialiser@@QAEXM@Z)
-class CDataOutputStream { public: void WriteSLONG(long); void WriteFloat(float); };
-void __fastcall GFSerialiseVectorBinaryOut_CAtmosBankEntry(Serialiser* thisptr, GFVector* vec)
+template <class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T>& entries);
+template <> void __fastcall GFSerialiseVectorBinaryOut<CObjectFamilyEntry>(CDataOutputStream& stream, std::vector<CObjectFamilyEntry>& entries)
 {
-    int count = (int)(vec->end - vec->begin);
-    reinterpret_cast<CDataOutputStream*>(thisptr)->WriteSLONG(count);
-    for (int i = 0; i < count; ++i) {
-        CAtmosBankEntry* e = vec->begin + i;
-        reinterpret_cast<CDataOutputStream*>(thisptr)->WriteSLONG(e->a);
-        reinterpret_cast<CDataOutputStream*>(thisptr)->WriteFloat((float)e->b);
+    const long count = entries.size();
+    stream.WriteSLONG(count);
+    for (long i = 0; i < count; ++i) {
+        const CObjectFamilyEntry& entry = entries[i];
+        stream.WriteSLONG(entry.Object);
+        stream.WriteFloat((float)entry.Probability);
     }
 }

@@ -1,11 +1,10 @@
 // NUISystem::CKeyRedefiner::Redefine(const CActionInputControl& control, bool notify) -- unless the new control is the same key/button for the same controller type, make it this redefiner's definition, optionally tell the parent redefiner list (type 0x28) about it, hand every action of this redefiner to the user profile as a passive redefinition (old control, sub-type index), play the three confirmation sounds and leave the definition on the first action
-// Leaf: ?Redefine@CKeyRedefiner@NUISystem@@QAEXABUCActionInputControl@2@_N@Z
-// Leaf: Redefine
+// Leaf: ?Redefine@CKeyRedefiner@NUISystem@@AAEXABVCActionInputControl@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00557D20, length 390 bytes, `ret 8`.
 // Sound manager (agentSND2, 2026-11-10): PSoundManager is the shared engine/CASoundManager.h one; the local CGameState model is gone and its slots carry the header names (PlaySound -> SetGainFader slot 46).
 // Callees: the component's virtual slots 52 (parent) and 65 (type), CRedefinerList::NotifyOfRedefinition(const
 //   CActionInputControl&, const CKeyRedefiner*) @ 0x00556980 (landed name), CTBaseSingleton<CUserProfileManager>::Get
-//   @ 0x0040D2A0 (`__fastcall`), CUserProfileManager::RedefineControlPassive(CActionInputControl*, CActionInputControl*,
+//   @ 0x0040D2A0 (`__fastcall`), CUserProfileManager::RedefineControlPassive(const CActionInputControl&, const CActionInputControl&,
 //   long) @ 0x00407CD0, PSoundManager @ 0x013B8394 CASoundManager::SetGainFader
 //   (slot 46: groups 0x10 / 0x80 / 0x40 to gain 0 over 0 ms).
 // Layout: Ego_r.pdb NUISystem::CKeyRedefiner with the retail 4-byte list sentinel: Actions (list<EGameAction> node) +0x19C,
@@ -17,23 +16,10 @@
 //   `long index = 0` sits between them so it lives in a frame word; the parent list is named before the notify call;
 //   in the action walk `previous.GameAction = current.GameAction = action` stores the member first.
 #include "engine/CASoundManager.h"                  // PSoundManager 0x013B8394 (global, outside NUISystem)
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_PASSIVEINPUTS
+#define FABLE_RETAIL_ACTION_NAME_PASS33             // the enumerators of EControllerType
+#include "engine/CUserProfileManager.h"
 namespace NUISystem {
-struct C2DVector {
-    float X, Y;
-    C2DVector(const C2DVector& v) : X(v.X), Y(v.Y) { }
-};
-struct CActionInputControl {
-    long      GameAction;                          // +0x00
-    long      ControllerType;                      // +0x04
-    long      KeyboardKey;                         // +0x08
-    long      XboxButton;                          // +0x0c
-    long      MouseButton;                         // +0x10
-    C2DVector ControlDirection;                    // +0x14
-};
-struct CUserProfileManager {
-    void RedefineControlPassive(CActionInputControl* control, CActionInputControl* previous, long subType);   // 0x00407CD0
-};
-} class CUserProfileManager : public NUISystem::CUserProfileManager { public: static CUserProfileManager& __fastcall Get(); }; namespace NUISystem {   // 0x0040D2A0 ?Get@CUserProfileManager@@SIAAV1@XZ
 struct ActionNode {
     ActionNode* _M_next;
     ActionNode* _M_prev;
@@ -62,6 +48,7 @@ public:
     ActionNode*         Actions;                   // +0x19c
     long                SubType;                   // +0x1a0
     CActionInputControl Definition;                // +0x1a4
+private:
     void Redefine(const CActionInputControl& control, bool notify);
 };
 
@@ -70,15 +57,15 @@ void CKeyRedefiner::Redefine(const CActionInputControl& control, bool notify)
     CActionInputControl& current = Definition;
     if (Definition.ControllerType == control.ControllerType) {
         switch (Definition.ControllerType) {
-        case 1:
+        case CONTROLLER_XBOX_PAD:
             if (current.XboxButton != control.XboxButton)
                 break;
             return;
-        case 2:
+        case CONTROLLER_KEYBOARD:
             if (current.KeyboardKey != control.KeyboardKey)
                 break;
             return;
-        case 3:
+        case CONTROLLER_MOUSE:
             if (current.MouseButton != control.MouseButton)
                 break;
             return;
@@ -96,14 +83,14 @@ void CKeyRedefiner::Redefine(const CActionInputControl& control, bool notify)
     if (SubType >= 1 && SubType <= 9)
         index = SubType - 1;
     for (ActionNode* node = Actions->_M_next; node != Actions; node = node->_M_next) {
-        previous.GameAction = current.GameAction = node->_M_data;
-        ::CUserProfileManager::Get().RedefineControlPassive(&current, &previous, index);
+        previous.GameAction = current.GameAction = (EGameAction)node->_M_data;
+        ::CUserProfileManager::Get().RedefineControlPassive(current, previous, index);
     }
     if (PSoundManager) {
         PSoundManager->SetGainFader(0x10, 0.0f, 0.0f);
         PSoundManager->SetGainFader(0x80, 0.0f, 0.0f);
         PSoundManager->SetGainFader(0x40, 0.0f, 0.0f);
     }
-    current.GameAction = Actions->_M_next->_M_data;
+    current.GameAction = (EGameAction)Actions->_M_next->_M_data;
 }
 }

@@ -1,0 +1,12 @@
+# leaf ?AddObjectiveToQuest@CHeroLogBook@@QAE_NKKABVCCharString@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CQuestObjectiveDesc@CHeroLogBook@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CQuestObjectiveDesc@CHeroLogBook@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCQuestDesc@CHeroLogBook@@V?$allocator@VCQuestDesc@CHeroLogBook@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCQuestDesc@CHeroLogBook@@V?$allocator@VCQuestDesc@CHeroLogBook@@@std@@@std@@QAEPAVCQuestDesc@CHeroLogBook@@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CQuestObjectiveDesc@CHeroLogBook@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCQuestDesc@CHeroLogBook@@V?$allocator@VCQuestDesc@CHeroLogBook@@@std@@@std@@QAEAAVCQuestDesc@CHeroLogBook@@I@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$_Construct@VCQuestObjectiveDesc@CHeroLogBook@@V12@@std@@YAXPAVCQuestObjectiveDesc@CHeroLogBook@@ABV12@@Z
+EQ	EQ	0047c420	b,c	pickany	80	80	n	n	?push_back@?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogBook@@@std@@@std@@QAEXABVCQuestObjectiveDesc@CHeroLogBook@@@Z

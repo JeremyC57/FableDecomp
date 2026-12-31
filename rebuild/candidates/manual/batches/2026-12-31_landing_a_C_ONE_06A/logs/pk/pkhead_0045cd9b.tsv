@@ -1,0 +1,5 @@
+# leaf ?_M_allocate_and_copy@?$vector@UCEntry@CAppearanceModifierGraphics@@U?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAEPAUCEntry@CAppearanceModifierGraphics@@IPBU34@0@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@QAEPAUCEntry@CAppearanceModifierGraphics@@I@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$_Construct@UCEntry@CAppearanceModifierGraphics@@U12@@std@@YAXPAUCEntry@CAppearanceModifierGraphics@@ABU12@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__uninitialized_copy@PBUCEntry@CAppearanceModifierGraphics@@PAU12@@std@@YAPAUCEntry@CAppearanceModifierGraphics@@PBU12@0PAU12@ABU__false_type@0@@Z

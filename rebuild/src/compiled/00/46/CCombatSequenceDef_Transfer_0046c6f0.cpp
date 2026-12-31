@@ -17,7 +17,8 @@
 #include "engine/CCombatSequenceDef.h"
 class CPersistContext {
 public:
-    template <class T> void Transfer(T& value);            // enum / container instances in this TU
+    template <class T> void Transfer(T& value);            // enum instances in this TU
+    template <class T> void TransferVector(std::vector<T>& value);   // 0x0046CA94 for EActionRegisteredType
 };
 void CCombatSequenceDef::Transfer(CPersistContext& context)
 {
@@ -27,7 +28,7 @@ void CCombatSequenceDef::Transfer(CPersistContext& context)
     context.Transfer(IsValidType);
     context.Transfer(OnStartType);
     context.Transfer(OnStopType);
-    context.Transfer(ActionList);
+    context.TransferVector(ActionList);
     context.Transfer(SecondsToPredictTargetPosition);
     context.Transfer(PreferIfValid);
 }

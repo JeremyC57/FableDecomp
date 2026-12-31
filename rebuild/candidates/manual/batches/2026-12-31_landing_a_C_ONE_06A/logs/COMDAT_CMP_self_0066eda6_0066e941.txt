@@ -1,0 +1,7 @@
+selection	2	2	same
+size	49	49	same
+value	0	0	same
+bytes	6c53c84b33f5f2a45ae5c0900551f2651ca0a599	6c53c84b33f5f2a45ae5c0900551f2651ca0a599	same
+relocs	1	1	same
+  reloc	+29	type 20	?_M_insert_overflow@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@IAEXPAPBVCBase@NHeroInformationScreens@@ABQBV34@ABU__true_type@2@I_N@Z
+IDENTICAL

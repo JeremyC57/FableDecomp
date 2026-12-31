@@ -1,0 +1,6 @@
+004564eb no-home debt copy changed: ?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z
+0047ed0a no-home debt copy changed: ??$make_pair@VCWideString@@_N@std@@YA?AU?$pair@VCWideString@@_N@0@ABVCWideString@@AB_N@Z
+00485bf0 no-home debt copy changed: ??R?$less@VCWideString@@@std@@QBE_NABVCWideString@@0@Z
+00485e5c no-home debt copy changed: ??R?$less@VCWideString@@@std@@QBE_NABVCWideString@@0@Z
+005957d9 no-home debt copy changed: ??$make_pair@VCWideString@@_N@std@@YA?AU?$pair@VCWideString@@_N@0@ABVCWideString@@AB_N@Z
+00557960 no-home debt copy changed: ?EndSelection@CKeyRedefiner@NUISystem@@QAEXXZ

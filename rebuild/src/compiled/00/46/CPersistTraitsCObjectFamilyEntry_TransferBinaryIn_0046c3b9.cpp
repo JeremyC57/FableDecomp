@@ -2,8 +2,8 @@
 //   (`__declspec(noinline)`, no auto_inline pragma -- the pragma also pushes the in-class traits constructor out of line);
 //   VC7.1 then forms the empty traits `this` on the live value-argument slot ([ebp+0Ch]) exactly as retail. Previous grade:
 //   DIFFER(126v119) -- ours homed the traits at [ebp+8] / its own slot.
-// Leaf: ?TransferBinaryIn@?$CPersistTraits@VCObjectFamilyEntry@@@@QAEXPAVCDataInputStream@@PAVCObjectFamilyEntry@@@Z
-// CPersistTraits<CObjectFamilyEntry>::TransferBinaryIn(CDataInputStream*, CObjectFamilyEntry*) -- read the Object index through the long traits, then the Probability (stored as a float, truncated to long)
+// Leaf: ?TransferBinaryIn@?$CPersistTraits@VCObjectFamilyEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCObjectFamilyEntry@@@Z
+// CPersistTraits<CObjectFamilyEntry>::TransferBinaryIn(CMemoryDataInputStream&, CObjectFamilyEntry&) -- read the Object index through the long traits, then the Probability (stored as a float, truncated to long)
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0046C3B9, 119 bytes, `ret 8` (__fastcall, the empty traits `this` is unused).
 // Callees: CPersistTraits<long>::TransferBinaryIn @ 0x0040FE60 (manifest "CPersistTraits<float>": it moves 4 raw bytes,
 //   the member is a long), CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (the inline Read's slow path),
@@ -62,11 +62,11 @@ inline __declspec(noinline) void CPersistTraits<long>::TransferBinaryIn(CMemoryD
 #pragma optimize("", on)
 #pragma optimize("s", on)
 template<> struct CPersistTraits<CObjectFamilyEntry> {
-    void TransferBinaryIn(CDataInputStream* stream, CObjectFamilyEntry* value);
+    void TransferBinaryIn(CMemoryDataInputStream& stream, CObjectFamilyEntry& value);
 };
 
-void CPersistTraits<CObjectFamilyEntry>::TransferBinaryIn(CDataInputStream* stream, CObjectFamilyEntry* value)
+void CPersistTraits<CObjectFamilyEntry>::TransferBinaryIn(CMemoryDataInputStream& stream, CObjectFamilyEntry& value)
 {
-    CPersistTraits<long>().TransferBinaryIn(*(CMemoryDataInputStream*)stream, value->Object);
-    value->Probability = (long)((CDataInputStreamReader*)stream)->ReadFloat();
+    CPersistTraits<long>().TransferBinaryIn(stream, value.Object);
+    value.Probability = (long)((CDataInputStreamReader*)(CDataInputStream*)&stream)->ReadFloat();
 }

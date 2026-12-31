@@ -60,8 +60,8 @@ public:
 class CPersistContext {
 public:
     template <class T> void Transfer(T& value);              // ??$Transfer@J@CPersistContext@@QAEXAAJ@Z 0x00431102, @K@ 0x00431020, @M@ 0x00431061, @_N@ 0x0043314A (Ego_r.pdb member template instantiations)
-    void Transfer(std::vector<EWeaponClass >& value);            // 0x00463F3C
-    void Transfer(CHeroAbilityStatPackage& value);               // 0x00463CA6
+    template <class T> void TransferVector(std::vector<T>& value);            // 0x00463F3C for EWeaponClass
+    template <class T, class K> void TransferMap(std::map<K, T>& value);      // 0x00463CA6 for <long, EHeroTrainableStatType>
 };
 class CMeleeCombatAbilityDef : public CParentDefClassBase {    // vtable 0x01234D5C
 public:
@@ -90,12 +90,12 @@ void CMeleeCombatAbilityDef::Transfer(CPersistContext& context)
     context.Transfer(Flourish);
     context.Transfer(BlockCounter);
     context.Transfer(AbilityButtonGraphicOverride);
-    context.Transfer(ValidWeaponClasses);
+    context.TransferVector(ValidWeaponClasses);
     context.Transfer(Decapitate);
     context.Transfer(KnockDownEffects);
     context.Transfer(EvadeAllHits);
     context.Transfer(CauseRecoil);
-    context.Transfer(StatsNeeded);
+    context.TransferMap(StatsNeeded.StatThresholds);
     context.Transfer(ComboMultiplierLowerBound);
     context.Transfer(ComboMultiplierUpperBound);
 }

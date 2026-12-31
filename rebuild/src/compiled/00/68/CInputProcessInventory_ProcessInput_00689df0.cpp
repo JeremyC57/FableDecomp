@@ -50,7 +50,9 @@ enum EEvent { };
 class CObserver;
 class CKeyRedefiner {
 public:
-    static CKeyRedefiner* s_pSelected;             // 0x013B8AC8 ?s_pSelected@CKeyRedefiner@NUISystem@@2PAV12@A
+    static bool __fastcall IsRedefinerActive() { return PActiveRedefiner != 0; }   // FableWin.pdb ?IsRedefinerActive@CKeyRedefiner@NUISystem@@SI_NXZ, inline in retail
+private:
+    static CKeyRedefiner* PActiveRedefiner;        // 0x013B8AC8 (Ego_d.pdb: private)
 };
 class CRedefinerList {
 public:
@@ -85,10 +87,8 @@ public:
     static CManager* __fastcall GetInstance();     // 0x0041E5F2 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
 };
 }
-struct CMemoryBuffer {
-    void Copy(unsigned long length, const void* data);   // 0x009F1760
-};
-class CGameEvent : public CMemoryBuffer { public:
+class CGameEvent { public:
+    void AddData(long length, const void* data);   // 0x009F1760
     long          Type;                           // +0x00
     signed char   Player;                         // +0x04
     unsigned char Data[32];                       // +0x05
@@ -96,7 +96,7 @@ class CGameEvent : public CMemoryBuffer { public:
     bool          Valid;                          // +0x26
     bool          Replacement;                    // +0x27
     CGameEvent(long type) : Type(type), Player(-1), EndPos(0), Valid(true), Replacement(false) { }
-    void AddLong(long value) { Copy(sizeof(value), &value); }
+    void AddLong(long value) { AddData(sizeof(value), &value); }
 };
 class CPlayer;
 #include "engine/CPlayerManager.h"
@@ -193,7 +193,7 @@ void CInputProcessInventory::ProcessInput(const CInputEvent& event, CProcessedIn
     CTCInventoryMap* map = 0;
     MyPlayer->GetPControlledCreature()->GetTC(TCI_INVENTORY_MAP, &map);
     NInventory::CTCInventoryBase* inventory = GetPInventory();
-    bool typing = NUISystem::CEditBox::IsAnEditBoxActive || NUISystem::CKeyRedefiner::s_pSelected;
+    bool typing = NUISystem::CEditBox::IsAnEditBoxActive || NUISystem::CKeyRedefiner::IsRedefinerActive();
     if (event.GetType() == 1 && typing) {
         NUISystem::CManager::GetInstance()->SetKeyPressed(event.GetChar());
         NUISystem::CManager::GetInstance()->SetEvent((NUISystem::EEvent)0x21);
@@ -207,7 +207,7 @@ void CInputProcessInventory::ProcessInput(const CInputEvent& event, CProcessedIn
         return;
     }
     if (NUISystem::CRedefinerList::IsRedefinerListActive()) {
-        if (NUISystem::CKeyRedefiner::s_pSelected) {
+        if (NUISystem::CKeyRedefiner::IsRedefinerActive()) {
             NUISystem::EEvent uiEvent;
             switch (event.GetType()) {
             case 4:    uiEvent = (NUISystem::EEvent)0x1a; break;

@@ -1,0 +1,14 @@
+SELECTION_CHANGE 0043f510 NODUPLICATES -> ANY NOT STATED (template) ?_M_destroy_nodes@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXPAPAVCSetTextInfo@CSubtitleRenderer@@0@Z
+SELECTION_CHANGE 0043f560 NODUPLICATES -> ANY NOT STATED (template) ?_M_destroy_nodes@?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXPAPAU?$pair@VCCharString@@J@2@0@Z
+SELECTION_CHANGE 00455c1d NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEnvironmentDef@@UAEPAXI@Z
+SELECTION_CHANGE 00456515 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCFactionDef@@UAEPAXI@Z
+SELECTION_CHANGE 00456531 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CFactionDef@@UAE@XZ
+SELECTION_CHANGE 0045cde2 NODUPLICATES -> ANY NOT STATED (template) ?_M_clear@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@IAEXXZ
+SELECTION_CHANGE 00463f3c NODUPLICATES -> ANY NOT STATED (template) ??$TransferVector@W4EWeaponClass@@@CPersistContext@@QAEXAAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z
+SELECTION_CHANGE 0046c2a4 NODUPLICATES -> ANY NOT STATED (template) ??$TransferVector@VCObjectFamilyEntry@@@CPersistContext@@QAEXAAV?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@@Z
+SELECTION_CHANGE 0046ca94 NODUPLICATES -> ANY NOT STATED (template) ??$TransferVector@W4EActionRegisteredType@@@CPersistContext@@QAEXAAV?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@@Z
+SELECTION_CHANGE 00485a46 NODUPLICATES -> ANY NOT STATED (template) ?_M_create_node@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@_N@std@@@2@ABU?$pair@$$CBVCWideString@@_N@2@@Z
+SELECTION_CHANGE 0049369b NODUPLICATES -> ANY NOT STATED (template) ?_M_create_nodes@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXPAPAVCSetTextInfo@CSubtitleRenderer@@0@Z
+SELECTION_CHANGE 004977d0 NODUPLICATES -> ANY NOT STATED (template) ??$sort@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+SELECTION_CHANGE 0066ece6 NODUPLICATES -> ANY NOT STATED (template) ?erase@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAEPAPBVCBase@NHeroInformationScreens@@PAPBV34@0@Z
+SELECTION_CHANGE summary: 96 rows measured, 83 unchanged, 13 changed, 0 not measured

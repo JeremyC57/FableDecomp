@@ -1,0 +1,5 @@
+# leaf ?IsGameActionEventInQueue@CGamePlayerInterface@@QBE_NW4EGameAction@@W4EInputButtonEventType@@JAAM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0SControlRange@@QAE@PBUSControlEntry@@0@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?EqualRange@CControlMap@@QBE?AUSControlRange@@ABW4EGameAction@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CInputPointerVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACInputPointerVector@@QBEABUCInputPointer@@K@Z

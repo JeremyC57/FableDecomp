@@ -6,6 +6,8 @@
 //   CCharString::CCharString 0x0099E4B0 (??0CCharString@@QAE@XZ, bound by landed callers).
 // Model: the shared engine/CEnvironmentDef.h (hdr overlay opt-in FABLE_RETAIL_CENVIRONMENTDEF_PARENT, the retail def class) over
 //   engine/CParentDefClassBase.h.
+// Size mode: 0x004558BF is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CENVIRONMENTDEF_PARENT

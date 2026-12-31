@@ -1,164 +1,60 @@
-#include <cstdio>
-#include <stddef.h>
-#include <new>
-class CWideStringData;
-class CWideString { public:
-    CWideStringData* PStringData;
-    CWideString();                              // 0x0099AED0
-    CWideString(const wchar_t* text);           // 0x0099B6B0
-    CWideString(const CWideString& other);      // 0x0099B720
-    ~CWideString();                             // 0x0099B510
-    const CWideString& operator=(const wchar_t* text);   // 0x0099B800
-};
-CWideString __fastcall operator+(const CWideString& a, const wchar_t* b);       // 0x0099BF30
-void __fastcall SplitPath(const CWideString& path, CWideString* drive, CWideString* directory, CWideString* name, CWideString* extension);   // 0x00997620
-struct CFindFileData {
-    wchar_t       FileName[260];
-    unsigned long Attributes;
-};
-struct CFindFileHandle {
-    long _body[2];
-};
-bool __fastcall FindFirstFile(const CWideString& pattern, CFindFileHandle& handle, CFindFileData& data);   // 0x00999760
-bool __fastcall FindNextFile(const CWideString& pattern, CFindFileHandle& handle, CFindFileData& data);    // 0x00999850
-CWideString __fastcall GetLevelsDirectory();    // 0x0041A060 (L"Data\\Levels\\")
-
-namespace std {
-struct __false_type { __false_type() {} };
-template <class T> struct less { less() {} };
-template <class It, class Cmp> void __fastcall sort(It first, It last, Cmp comp);   // 0x004977D0 for CWideString*
-template <class T> class vector {
-public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    T* begin() { return _M_start; }
-    T* end() { return _M_finish; }
-    T* erase(T* first, T* last);                         // 0x00412450 for CWideString
-    void _M_insert_overflow(T* pos, const T& x, const __false_type&, unsigned int fillLen, bool atEnd);   // 0x00412330
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
-    }
-    void clear() { erase(begin(), end()); }
-};
-}
-
-class CFrontendGameComponent {
-public:
-    unsigned char             _pad0000[0x1e30];
-    std::vector<CWideString>  WorldNames;               // +0x1e30
-    long                      WorldNamesOffset;         // +0x1e3c
-    CWideString               WorldToLoad;              // +0x1e40
-    void GetWorldNames();
-};
-
-void CFrontendGameComponent::GetWorldNames()
-{
-    WorldToLoad = L"";
-    WorldNames.clear();
-    CWideString pattern = GetLevelsDirectory() + L"*.wld";
-    CFindFileHandle handle;
-    CFindFileData data;
-    if (FindFirstFile(pattern, handle, data)) {
-        do {
-            CWideString fileName(data.FileName);
-            CWideString name;
-            SplitPath(fileName, 0, 0, &name, 0);
-            WorldNames.push_back(name);
-        } while (FindNextFile(pattern, handle, data));
-    }
-    std::sort(WorldNames.begin(), WorldNames.end(), std::less<CWideString>());
-    WorldNamesOffset = 0;
-}
-
-#include <string.h>
+// Behaviour test for 0x00495890 CFrontendGameComponent::GetWorldNames: links the row's object; the row and its callees are bound by their linker names.
+#pragma comment(linker, "/alternatename:?erase@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@PAV3@0@Z=@erase@16")
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=@wide_copy@12")
+#pragma comment(linker, "/alternatename:?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_type@2@I_N@Z=@overflow@28")
+#pragma comment(linker, "/alternatename:?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z=@next_file@12")
+#pragma comment(linker, "/alternatename:?SplitPath@CAFile@@SIXABVCWideString@@PAV2@111@Z=@split@20")
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=@wide_new@4")
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@PBG@Z=@wide_text@12")
+#pragma comment(linker, "/alternatename:?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z=@first_file@12")
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@wide_delete@4")
+#pragma comment(linker, "/alternatename:??H@YI?AVCWideString@@ABV0@PBG@Z=@plus@12")
+#pragma comment(linker, "/alternatename:?GetLevelDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ=@level_dir@4")
+#pragma comment(linker, "/alternatename:??4CWideString@@QAEABV0@PBG@Z=@assign@12")
+#pragma comment(linker, "/alternatename:@row@4=?GetWorldNames@CFrontendGameComponent@@AAEXXZ")
+#include <stdio.h>
 #include <stdlib.h>
-static int g_fail = 0;
-static void check(bool c, const char* w) { if (!c) { printf("FAIL %s\n", w); g_fail = 1; } }
-// CWideString stub: PStringData points at a malloc'd NUL-terminated wide buffer (no sharing; copies duplicate)
-static wchar_t* Dup(const wchar_t* s) { size_t n = wcslen(s); wchar_t* d = (wchar_t*)malloc((n + 1) * 2); memcpy(d, s, (n + 1) * 2); return d; }
-static const wchar_t* W(const CWideString& s) { return s.PStringData ? (const wchar_t*)s.PStringData : L""; }
-static int g_live = 0;
-CWideString::CWideString() : PStringData(0) { ++g_live; }
-CWideString::CWideString(const wchar_t* text) : PStringData((CWideStringData*)Dup(text)) { ++g_live; }
-CWideString::CWideString(const CWideString& other) : PStringData((CWideStringData*)Dup(W(other))) { ++g_live; }
-CWideString::~CWideString() { free(PStringData); PStringData = 0; --g_live; }
-const CWideString& CWideString::operator=(const wchar_t* text) { free(PStringData); PStringData = (CWideStringData*)Dup(text); return *this; }
-CWideString __fastcall operator+(const CWideString& a, const wchar_t* b)
-{
-    wchar_t buf[300]; wcscpy(buf, W(a)); wcscat(buf, b); return CWideString(buf);
+#include <string.h>
+#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
+static int g_case;
+typedef unsigned short W; enum { DIR = 1000, PATTERN = 2000 };   // a string is a number here
+static long g_object[0x1E60 / 4]; static long** const g_names = (long**)((char*)g_object + 0x1E30); static long* const g_world = (long*)((char*)g_object + 0x1E40);
+static int g_live, g_bad, g_files, g_scans, g_splits, g_sorts, g_erases, g_over, g_assigns; static void* g_info; static long g_store[2][16];
+static bool Same(const W* a, const wchar_t* b) { while (*a && *a == *b) { ++a; ++b; } return *a == *b; }
+extern "C" long* __fastcall wide_new(long* t) { ++g_live; *t = 0; return t; }
+extern "C" long* __fastcall wide_text(long* t, void*, const W* s) { ++g_live; if (g_info == 0) ++g_bad; *t = s[0]; return t; }
+extern "C" long* __fastcall wide_copy(long* t, void*, const long* from) { ++g_live; *t = *from; return t; }
+extern "C" void __fastcall wide_delete(long*) { --g_live; }
+extern "C" long* __fastcall assign(long* t, void*, const W* s) { ++g_assigns; if (t != g_world || *s) ++g_bad; *t = 0; return t; }
+extern "C" long* __fastcall level_dir(long* result) { ++g_live; *result = DIR; return result; }
+extern "C" long* __fastcall plus(long* result, const long* a, const W* b) { ++g_live; if (*a != DIR || !Same(b, L"*.wld")) ++g_bad; *result = PATTERN; return result; }
+extern "C" long* __fastcall erase(long** t, void*, long* first, long* last) { ++g_erases; if (t != g_names || first != t[0] || last != t[1] || g_scans) ++g_bad; t[1] = first; return first; }
+extern "C" int __fastcall first_file(const long* pattern, void* info, W* name) { if (g_scans++ || *pattern != PATTERN || g_erases != 1) ++g_bad; g_info = info; name[0] = 1; name[1] = 0; return g_files > 0; }
+extern "C" int __fastcall next_file(const long* pattern, void* info, W* name) { if (*pattern != PATTERN || info != g_info || g_splits != g_scans) ++g_bad; name[0] = (W)++g_scans; return g_scans <= g_files; }
+extern "C" void __fastcall split(const long* path, long* drive, long* dir, long* name, long* extension) { ++g_splits; if (*path != g_scans || drive || dir || extension || !name || *name) ++g_bad; else *name = 300 + *path; }
+extern "C" void __fastcall overflow(long** t, void*, long* pos, const long* x, const void* tag, unsigned n, unsigned char at_end)
+{ if (t != g_names || pos != t[1] || t[1] != t[2] || !tag || n != 1 || at_end != 1 || g_over++) ++g_bad; int k = (int)(t[1] - t[0]); memcpy(g_store[1], t[0], k * 4); g_store[1][k] = *x; ++g_live; t[0] = g_store[1]; t[1] = t[0] + k + 1; t[2] = t[0] + 16; }
+static void Sort(long* first, long* last) { ++g_sorts; if (first != g_names[0] || last != g_names[1] || last - first != g_files || g_scans != (g_files ? g_files + 1 : 1)) ++g_bad; }
+class CWideString { public: long text; };
+namespace NGameComponentHelpers { class CCaseInsensitiveStringCompare { }; }
+namespace std {   // the sort template, by its linker name
+template <class I, class C> void __fastcall sort(I first, I last, C) { Sort(&first->text, &last->text); }
+template void __fastcall sort<CWideString*, NGameComponentHelpers::CCaseInsensitiveStringCompare>(CWideString*, CWideString*, NGameComponentHelpers::CCaseInsensitiveStringCompare);
 }
-static wchar_t g_pattern[300];
-CWideString __fastcall GetLevelsDirectory() { return CWideString(L"Data\\Levels\\"); }
-void __fastcall SplitPath(const CWideString& path, CWideString* drive, CWideString* directory, CWideString* name, CWideString* extension)
-{
-    if (drive || directory || extension || !name) { printf("FAIL SplitPath args\n"); g_fail = 1; }
-    wchar_t buf[300]; wcscpy(buf, W(path)); wchar_t* dot = wcsrchr(buf, L'.'); if (dot) *dot = 0;
-    *name = buf;
-}
-static const wchar_t* g_files[8]; static int g_fileCount = 0, g_fileIndex = 0, g_findFirst = 0, g_findNext = 0;
-bool __fastcall FindFirstFile(const CWideString& pattern, CFindFileHandle& handle, CFindFileData& data)
-{
-    ++g_findFirst; wcscpy(g_pattern, W(pattern)); g_fileIndex = 0;
-    if (g_fileCount == 0) return false;
-    wcscpy(data.FileName, g_files[g_fileIndex++]); return true;
-}
-bool __fastcall FindNextFile(const CWideString& pattern, CFindFileHandle& handle, CFindFileData& data)
-{
-    ++g_findNext;
-    if (g_fileIndex >= g_fileCount) return false;
-    wcscpy(data.FileName, g_files[g_fileIndex++]); return true;
-}
-static int g_sorts = 0;
-namespace std {
-template <class T> T* vector<T>::erase(T* first, T* last)
-{
-    for (T* p = first; p != last; ++p) p->~T();
-    T* d = first; for (T* s = last; s != _M_finish; ++s, ++d) { d->PStringData = s->PStringData; }
-    _M_finish = d; return first;
-}
-template <class T> void vector<T>::_M_insert_overflow(T* pos, const T& x, const __false_type&, unsigned int fillLen, bool atEnd)
-{
-    size_t n = _M_finish - _M_start, cap = n * 2 + 1;
-    T* nb = (T*)malloc(cap * sizeof(T));
-    for (size_t i = 0; i < n; ++i) nb[i].PStringData = _M_start[i].PStringData;   // move ownership
-    new (nb + n) T(x);
-    free(_M_start); _M_start = nb; _M_finish = nb + n + 1; _M_end_of_storage = nb + cap;
-}
-template <class It, class Cmp> void __fastcall sort(It first, It last, Cmp comp)
-{
-    ++g_sorts;
-    for (It i = first; i != last; ++i)
-        for (It j = i + 1; j != last; ++j)
-            if (wcscmp(W(*j), W(*i)) < 0) { CWideStringData* t = i->PStringData; i->PStringData = j->PStringData; j->PStringData = t; }
-}
-}
+extern "C" void __fastcall row(void* t);
+
 int main()
 {
-    static CFrontendGameComponent c;
-    c.WorldToLoad.PStringData = (CWideStringData*)Dup(L"Old");
-    c.WorldNamesOffset = 7;
-    // no files: list cleared, sorted (empty), offset reset
-    check((c.GetWorldNames(), true), "run");
-    check(wcscmp(W(c.WorldToLoad), L"") == 0, "selection cleared");
-    check(wcscmp(g_pattern, L"Data\\Levels\\*.wld") == 0, "pattern");
-    check(c.WorldNames._M_finish == c.WorldNames._M_start && g_findNext == 0 && g_sorts == 1 && c.WorldNamesOffset == 0, "empty");
-    // three files, unsorted; second run clears the previous list first
-    g_files[0] = L"Zeta.wld"; g_files[1] = L"Alpha.wld"; g_files[2] = L"Mid.wld"; g_fileCount = 3;
-    c.WorldNamesOffset = 5;
-    c.GetWorldNames();
-    c.GetWorldNames();
-    check(c.WorldNames._M_finish - c.WorldNames._M_start == 3, "three names after rerun");
-    check(wcscmp(W(c.WorldNames._M_start[0]), L"Alpha") == 0 && wcscmp(W(c.WorldNames._M_start[1]), L"Mid") == 0
-          && wcscmp(W(c.WorldNames._M_start[2]), L"Zeta") == 0, "sorted, extensions stripped");
-    check(g_findFirst == 3 && g_findNext == 6 && g_sorts == 3 && c.WorldNamesOffset == 0, "find calls");
-    check(g_live == 4, "no leaked temporaries (WorldToLoad + three names)");
-    if (!g_fail) printf("00495890_TEST PASS\n");
-    return g_fail;
+    for (int files = 0; files <= 6; ++files) for (int room = 0; room <= 6; ++room) {
+        ++g_case;
+        for (int i = 0; i < (int)(sizeof g_object / 4); ++i) g_object[i] = 5; g_names[0] = g_store[0]; g_names[1] = g_store[0] + room / 2; g_names[2] = g_store[0] + room; memset(g_store, 0xEE, sizeof g_store);
+        g_files = files; g_live = g_bad = g_scans = g_splits = g_sorts = g_erases = g_over = g_assigns = 0; g_info = 0;
+        row(g_object);
+        CHECK(g_bad == 0 && g_live == files && g_splits == files && g_sorts == 1 && g_erases == 1 && g_assigns == 1 && g_over == (files > room));
+        CHECK(g_names[1] - g_names[0] == files); for (int k = 0; k < files; ++k) CHECK(g_names[0][k] == 301 + k);
+        for (int j = 0; j < (int)(sizeof g_object / 4); ++j) if (j < 0x1E30 / 4 || j > 0x1E40 / 4) CHECK(g_object[j] == 5);
+        CHECK(g_object[0x1E3C / 4] == 0 && *g_world == 0);
+    }
+    puts("00495890_TEST PASS");
+    return 0;
 }

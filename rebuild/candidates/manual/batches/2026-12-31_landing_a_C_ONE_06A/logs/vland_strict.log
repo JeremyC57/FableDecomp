@@ -1,0 +1,90 @@
+addr       parity           behav  name
+00408820   RELOCATION_MATCH PASS   ResetAssignedInputsWASD
+0043f560   RELOCATION_MATCH PASS   _M_destroy_nodes
+004558bf   RELOCATION_MATCH PASS   CEnvironmentDef
+0045cde2   RELOCATION_MATCH PASS   _M_clear
+00485bf0   RELOCATION_MATCH PASS   _M_insert
+004959e0   RELOCATION_MATCH PASS   GetProfileNames
+00556a40   RELOCATION_MATCH PASS   GenerateListItems
+00557840   RELOCATION_MATCH PASS   ResetButtonCounts
+00558540   RELOCATION_MATCH PASS   CKeyRedefiner
+00558aa0   RELOCATION_MATCH PASS   StdList_Clear_00558aa0
+00558b30   WARN RELOC_NAME: ??1?$_List_base@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ -> 00558aa0 labelled '_global::StdList_Clear_00558aa0'
+00558b30   WARN STANDIN_LEAF ??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z (catalog NUISystem::CKeyRedefiner::`scalar_deleting_destructor'; names another function)
+00558b30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0066eda6   WARN RELOC_NAME: ?_M_insert_overflow@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@IAEXPAPBVCBase@NHeroInformationScreens@@ABQBV34@ABU__true_type@2@I_N@Z -> 0066ed1d labelled '_global::Vector_InsertValue'
+0066eda6   RELOCATION_MATCH PASS   push_back
+
+WINS: 12
+  00408820 RELOCATION_MATCH CUserProfileManager::?ResetAssignedInputsWASD@CUserProfileManager@@QAEXXZ
+  0043f560 RELOCATION_MATCH std::_Deque_base<std::pair<CCharString, long>, std::allocator<std::pair<CCharString, long>>>::?_M_destroy_nodes@?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXPAPAU?$pair@VCCharString@@J@2@0@Z
+  004558bf RELOCATION_MATCH CEnvironmentDef::??0CEnvironmentDef@@QAE@XZ
+  0045cde2 RELOCATION_MATCH std::vector<CAppearanceModifierGraphics::CEntry, std::allocator<CAppearanceModifierGraphics::CEntry>>::?_M_clear@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@IAEXXZ
+  00485bf0 RELOCATION_MATCH std::_Rb_tree<CWideString, std::pair<CWideString const, bool>, std::_Select1st<std::pair<CWideString const, bool>>, std::less<CWideString>, std::allocator<std::pair<CWideString const, bool>>>::?_M_insert@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCWideString@@_N@2@0@Z
+  004959e0 RELOCATION_MATCH CFrontendGameComponent::?GetProfileNames@CFrontendGameComponent@@SIXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+  00556a40 RELOCATION_MATCH NUISystem::CRedefinerList::?GenerateListItems@CRedefinerList@NUISystem@@IAEXABV?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@@Z
+  00557840 RELOCATION_MATCH NUISystem::CKeyRedefiner::?ResetButtonCounts@CKeyRedefiner@NUISystem@@SIXXZ
+  00558540 RELOCATION_MATCH NUISystem::CKeyRedefiner::??0CKeyRedefiner@NUISystem@@QAE@J@Z
+  00558aa0 RELOCATION_MATCH _global::??1?$_List_base@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ
+  00558b30 RELOCATION_MATCH NUISystem::CKeyRedefiner::??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z
+  0066eda6 RELOCATION_MATCH std::vector<NHeroInformationScreens::CBase const *, std::allocator<NHeroInformationScreens::CBase const *>>::?push_back@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAEXABQBVCBase@NHeroInformationScreens@@@Z
+addr       parity           behav  name
+0041d21b   RELOCATION_MATCH PASS   CreateComponent
+00440ee0   WARN STANDIN_LEAF ??1list_T_00440ee0@std@@QAE@XZ (catalog std::list<T_00440ee0>::~list; address-only name)
+00440ee0   RELOCATION_MATCH PASS   ~list
+0045cc04   RELOCATION_MATCH PASS   operator=
+0046c3b9   RELOCATION_MATCH PASS   TransferBinaryIn
+00485e5c   RELOCATION_MATCH PASS   insert_unique
+004977d0   RELOCATION_MATCH PASS   sort
+00557000   RELOCATION_MATCH PASS   BuildKeyList
+00557850   RELOCATION_MATCH PASS   OnLeftClicked
+00558660   WARN RELOC_NAME: ??1?$_List_base@W4EGameAction@@V?$allocator@W4EGameAction@@@std@@@std@@QAE@XZ -> 00558aa0 labelled '_global::StdList_Clear_00558aa0'
+00558660   RELOCATION_MATCH PASS   ~CKeyRedefiner
+00558b10   WARN RELOC_NAME: ??_ECKeyRedefiner@NUISystem@@UAEPAXI@Z -> 00558b30 labelled 'NUISystem::CKeyRedefiner::`scalar_deleting_destructor''
+00558b10   RELOCATION_MATCH PASS   `vector deleting destructor'
+005eefb7   RELOCATION_MATCH PASS   AddAbilityToCorrectList
+00557960   RELOCATION_MATCH PASS   IsRedefinableKey
+
+WINS: 12
+  0041d21b RELOCATION_MATCH NUISystem::CManager::?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@J@Z
+  00440ee0 RELOCATION_MATCH std::??1list_T_00440ee0@std@@QAE@XZ
+  0045cc04 RELOCATION_MATCH CAppearanceModifierDef::??4CAppearanceModifierDef@@QAEAAV0@ABV0@@Z
+  0046c3b9 RELOCATION_MATCH CPersistTraits<CObjectFamilyEntry>::?TransferBinaryIn@?$CPersistTraits@VCObjectFamilyEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCObjectFamilyEntry@@@Z
+  00485e5c RELOCATION_MATCH std::_Rb_tree<CWideString, std::pair<CWideString const, bool>, std::_Select1st<std::pair<CWideString const, bool>>, std::less<CWideString>, std::allocator<std::pair<CWideString const, bool>>>::?insert_unique@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCWideString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCWideString@@_N@2@@Z
+  004977d0 RELOCATION_MATCH std::??$sort@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  00557000 RELOCATION_MATCH NUISystem::CRedefinerList::?BuildKeyList@CRedefinerList@NUISystem@@IAEXXZ
+  00557850 RELOCATION_MATCH NUISystem::CKeyRedefiner::?OnLeftClicked@CKeyRedefiner@NUISystem@@MAEXXZ
+  00558660 RELOCATION_MATCH NUISystem::CKeyRedefiner::??1CKeyRedefiner@NUISystem@@UAE@XZ
+  00558b10 RELOCATION_MATCH NUISystem::CKeyRedefiner::??_ECKeyRedefiner@NUISystem@@W3AEPAXI@Z
+  005eefb7 RELOCATION_MATCH CTCInventoryAbilities::?AddAbilityToCorrectList@CTCInventoryAbilities@@ABEXW4EHeroAbility@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@1@Z
+  00557960 RELOCATION_MATCH NUISystem::CKeyRedefiner::?IsRedefinableKey@CKeyRedefiner@NUISystem@@ABE_NW4EInputKey@@@Z
+addr       parity           behav  name
+0043f510   RELOCATION_MATCH PASS   _M_destroy_nodes
+00442310   WARN STANDIN_LEAF ??1list_T_00442310@std@@QAE@XZ (catalog std::list<T_00442310>::~list; address-only name)
+00442310   RELOCATION_MATCH PASS   ~list
+0045cc79   RELOCATION_MATCH PASS   operator=
+00485a46   RELOCATION_MATCH PASS   _M_create_node
+0049369b   RELOCATION_MATCH PASS   _M_create_nodes
+00556930   MATCH            PASS   FindRedefinerForAlias
+005577a0   MATCH            PASS   find
+00557940   MATCH            PASS   IsUndefined
+00558770   RELOCATION_MATCH PASS   Initialise
+00558b20   WARN RELOC_NAME: ??_ECKeyRedefiner@NUISystem@@UAEPAXI@Z -> 00558b30 labelled 'NUISystem::CKeyRedefiner::`scalar_deleting_destructor''
+00558b20   RELOCATION_MATCH PASS   `vector deleting destructor'
+0066ece6   RELOCATION_MATCH PASS   erase
+00455c1d   WARN STANDIN_LEAF ??_GCEnvironmentDef@@UAEPAXI@Z (catalog CEnvironmentDef::`scalar_deleting_destructor'; names another function)
+00455c1d   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 12
+  0043f510 RELOCATION_MATCH std::_Deque_base<CSubtitleRenderer::CSetTextInfo, std::allocator<CSubtitleRenderer::CSetTextInfo>>::?_M_destroy_nodes@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXPAPAVCSetTextInfo@CSubtitleRenderer@@0@Z
+  00442310 RELOCATION_MATCH std::??1list_T_00442310@std@@QAE@XZ
+  0045cc79 RELOCATION_MATCH std::vector<CAppearanceModifierGraphics::CEntry, std::allocator<CAppearanceModifierGraphics::CEntry>>::??4?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAEAAV01@ABV01@@Z
+  00485a46 RELOCATION_MATCH std::_Rb_tree<CWideString, std::pair<CWideString const, bool>, std::_Select1st<std::pair<CWideString const, bool>>, std::less<CWideString>, std::allocator<std::pair<CWideString const, bool>>>::?_M_create_node@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@_N@std@@@2@ABU?$pair@$$CBVCWideString@@_N@2@@Z
+  0049369b RELOCATION_MATCH std::_Deque_base<CSubtitleRenderer::CSetTextInfo, std::allocator<CSubtitleRenderer::CSetTextInfo>>::?_M_create_nodes@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXPAPAVCSetTextInfo@CSubtitleRenderer@@0@Z
+  00556930 MATCH _global::?FindRedefinerForAlias@CRedefinerList@NUISystem@@IBEPAVCKeyRedefiner@2@W4EGameAction@@AAV?$list@PAVCKeyRedefiner@NUISystem@@V?$allocator@PAVCKeyRedefiner@NUISystem@@@std@@@std@@W4EGameActionSubType@32@@Z
+  005577a0 MATCH std::_Rb_tree<CUnprovenKey_005577a0,CUnprovenValue_005577a0,CUnprovenKeyOfValue_005577a0,std::less<CUnprovenKey_005577a0>,std::allocator<CUnprovenValue_005577a0> >::??$find@K@?$_Rb_tree@KU?$pair@$$CBKVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBKVCCharString@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCCharString@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCCharString@@@std@@U?$_Const_traits@U?$pair@$$CBKVCCharString@@@std@@@2@@1@ABK@Z
+  00557940 MATCH NUISystem::CKeyRedefiner::?IsUndefined@CKeyRedefiner@NUISystem@@QBE_NXZ
+  00558770 RELOCATION_MATCH NUISystem::CKeyRedefiner::?Initialise@CKeyRedefiner@NUISystem@@UAEXXZ
+  00558b20 RELOCATION_MATCH NUISystem::CKeyRedefiner::??_ECKeyRedefiner@NUISystem@@WBI@AEPAXI@Z
+  0066ece6 RELOCATION_MATCH std::vector<NHeroInformationScreens::CBase const *, std::allocator<NHeroInformationScreens::CBase const *>>::?erase@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAEPAPBVCBase@NHeroInformationScreens@@PAPBV34@0@Z
+  00455c1d RELOCATION_MATCH CEnvironmentDef::??_GCEnvironmentDef@@UAEPAXI@Z

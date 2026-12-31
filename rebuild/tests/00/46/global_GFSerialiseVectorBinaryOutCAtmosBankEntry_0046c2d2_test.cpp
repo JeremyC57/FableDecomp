@@ -1,41 +1,43 @@
-#include "rebuild_abi.h"
+// Behaviour test for 0x0046C2D2 GFSerialiseVectorBinaryOut<CObjectFamilyEntry>(CDataOutputStream&, vector<CObjectFamilyEntry>&): links the row's object.
+// Checks the count, then Object as a long and Probability converted to a float for every entry, all on the one stream, in this order; the vector stays as it was.
 #include <stdio.h>
+#include <string.h>
+class CObjectFamilyEntry { public: long Object; long Probability; };
+namespace std {
+template <class T> class allocator { };
+template <class T, class A = allocator<T> > class vector { public: T* _M_start; T* _M_finish; T* _M_end_of_storage; };
+}
+class CDataOutputStream { public: void WriteSLONG(long); void WriteFloat(float); };
+template <class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T>& entries);
+template <> void __fastcall GFSerialiseVectorBinaryOut<CObjectFamilyEntry>(CDataOutputStream& stream, std::vector<CObjectFamilyEntry>& entries);
 
-class CAtmosBankEntry { public: int a; int b; };
-struct GFVector { CAtmosBankEntry* begin; CAtmosBankEntry* end; };
+struct SCall { const void* stream; char kind; long l; float f; };
+static SCall g_calls[64]; static int g_n;
+static void Note(const void* s, char kind, long l, float f) { if (g_n < 64) { g_calls[g_n].stream = s; g_calls[g_n].kind = kind; g_calls[g_n].l = l; g_calls[g_n].f = f; } ++g_n; }
+void CDataOutputStream::WriteSLONG(long v) { Note(this, 'l', v, 0.0f); }
+void CDataOutputStream::WriteFloat(float v) { Note(this, 'f', 0, v); }
+#define CHECK(x) if (!(x)) { printf("FAIL count %d line %d\n", count, __LINE__); return 1; }
 
-struct Serialiser {
-    int  intBuf[16];  int  intCnt;
-    float fltBuf[16]; int  fltCnt;
-};
-// Naming (NF443, 2026-11-25; NF438 q2): the callee stubs follow the row's rebind to the PDB spellings
-// ?WriteSLONG@CDataOutputStream@@QAEXJ@Z / ?WriteFloat@CDataOutputStream@@QAEXM@Z (were Serialiser::Serialise(int / float)).
-class CDataOutputStream { public: void WriteSLONG(long v); void WriteFloat(float v); };
-void CDataOutputStream::WriteSLONG(long v) { Serialiser* s = reinterpret_cast<Serialiser*>(this); s->intBuf[s->intCnt++] = (int)v; }
-void CDataOutputStream::WriteFloat(float v) { Serialiser* s = reinterpret_cast<Serialiser*>(this); s->fltBuf[s->fltCnt++] = v; }
-
-void __fastcall GFSerialiseVectorBinaryOut_CAtmosBankEntry(Serialiser* thisptr, GFVector* vec);
-
-int main(void)
+int main()
 {
-    CAtmosBankEntry data[3];
-    data[0].a = 10; data[0].b = 1;
-    data[1].a = 20; data[1].b = 2;
-    data[2].a = 30; data[2].b = 3;
-
-    GFVector v; v.begin = &data[0]; v.end = &data[3];
-
-    Serialiser s; s.intCnt = 0; s.fltCnt = 0;
-    GFSerialiseVectorBinaryOut_CAtmosBankEntry(&s, &v);
-
-    int ok = 1;
-    if (s.intCnt != 4) ok = 0;              // count + 3 element ints
-    if (s.intBuf[0] != 3) ok = 0;
-    if (s.intBuf[1] != 10 || s.intBuf[2] != 20 || s.intBuf[3] != 30) ok = 0;
-    if (s.fltCnt != 3) ok = 0;
-    if (s.fltBuf[0] != 1.0f || s.fltBuf[1] != 2.0f || s.fltBuf[2] != 3.0f) ok = 0;
-
-    if (ok) printf("PASS_0046c2d2_OK\n");
-    else    printf("FAIL_0046c2d2\n");
+    static const long numbers[] = { 0, 1, -1, 7, 100, -2147483647L - 1, 16777217L, 2147483647L };
+    CObjectFamilyEntry data[10], before[10]; char stream[4];
+    for (int count = 0; count <= 9; ++count) {
+        for (int i = 0; i < 10; ++i) { data[i].Object = 1000 + i * 37 + count; data[i].Probability = numbers[(i + count) & 7]; }
+        memcpy(before, data, sizeof data);
+        std::vector<CObjectFamilyEntry> v; v._M_start = data; v._M_finish = data + count; v._M_end_of_storage = data + 10;
+        CDataOutputStream& s = *(CDataOutputStream*)stream; g_n = 0;
+        GFSerialiseVectorBinaryOut<CObjectFamilyEntry>(s, v);
+        CHECK(g_n == 1 + 2 * count);
+        CHECK(g_calls[0].kind == 'l' && g_calls[0].l == count && g_calls[0].stream == stream);
+        for (int k = 0; k < count; ++k) {
+            const SCall& a = g_calls[1 + 2 * k]; const SCall& b = g_calls[2 + 2 * k];
+            CHECK(a.stream == stream && a.kind == 'l' && a.l == before[k].Object);
+            float want = (float)before[k].Probability;
+            CHECK(b.stream == stream && b.kind == 'f' && memcmp(&b.f, &want, 4) == 0);
+        }
+        CHECK(memcmp(before, data, sizeof data) == 0 && v._M_start == data && v._M_finish == data + count && v._M_end_of_storage == data + 10);
+    }
+    puts("PASS_0046c2d2_OK");
     return 0;
 }

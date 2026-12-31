@@ -11,9 +11,8 @@
 //   0x0099EAE0, CGameDefinitionManager::Get 0x0044C6B0 / CStartupDefinitionManager::Get 0x0043368D, CDefinitionManager::GetDef
 //   <CControlsDef>(const CCharString&, CDefPointer<const CControlsDef>*) const 0x00410820 (same-TU body, as the landed twin),
 //   vector<CActionInputControl>::operator= 0x00411B90, the def's Delete (slot 1), CUserProfileManager::ApplyValues 0x00407370.
-// Data: g_bAggressiveModeAvailable 0x013B85F3 (bound), 0x013B864F g_KeyRedefinerFlag (the disable-caps-lock option; DESCRIPTIVE,
-//   the spelling of the landed NUISystem::CKeyRedefiner::ProcessEvent 0x00557EB0; no PDB data name), CMainGameComponent
-//   0x013B86A0 / CStartupDefinitionManager::PClass 0x013B8760 through the inline Get / IsAllocated.
+// Data: g_bAggressiveModeAvailable 0x013B85F3 (bound), 0x013B864F GDisableCapsLock (the disable-caps-lock option;
+//   Ego_d.pdb ?GDisableCapsLock@@3_NA), CMainGameComponent 0x013B86A0 / CStartupDefinitionManager::PClass 0x013B8760 through the inline Get / IsAllocated.
 // Shape: the landed twin ResetAssignedInputs (0x004085F0) with one scheme name chosen by the caps-lock option: VC7.1 merges the two
 //   identical manager arms into one GetDef call + one copy tail (0x00408892).
 // Layout: engine/CUserProfileManager.h PASSIVEINPUTS + RESETASSIGNEDINPUTS (+ overlay RESETASSIGNEDINPUTSWASD, declaration only);
@@ -29,6 +28,8 @@
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER   // hides the non-retail CGameDefinitionManager::GetDef(long, CDefPointer<T>&)
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY   // same-TU body of GetDef<T>(const CCharString&, ...) (0x00410820)
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26   // FableWin 0x017F2709: Get(), then SetDynamicCast
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // the copy of 0x00410820 re-reads the handle after the release (retail 0x00410850)
 #define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER
 #define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_ISALLOCATED
 #define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_PCLASS
@@ -50,7 +51,7 @@
 #include "engine/CCountedPointer.h"
 
 extern unsigned char g_bAggressiveModeAvailable;                     // 0x013B85F3
-extern unsigned char g_KeyRedefinerFlag;                             // 0x013B864F (descriptive)
+extern bool GDisableCapsLock;                             // 0x013B864F ?GDisableCapsLock@@3_NA (Ego_d.pdb)
 
 void CUserProfileManager::ResetAssignedInputsWASD()
 {
@@ -60,7 +61,7 @@ void CUserProfileManager::ResetAssignedInputsWASD()
     }
     {
         CDefPointer<const CControlsDef> pdef;
-        CCharString controlDefName(g_KeyRedefinerFlag ? "FABLE_PC_CONTROL_SCHEME_GDD_WASD_NO_CAPSLOCK" : "FABLE_PC_CONTROL_SCHEME_GDD_WASD");
+        CCharString controlDefName(GDisableCapsLock ? "FABLE_PC_CONTROL_SCHEME_GDD_WASD_NO_CAPSLOCK" : "FABLE_PC_CONTROL_SCHEME_GDD_WASD");
         if (CMainGameComponent::Get()) {
             CGameDefinitionManager::Get().GetDef(controlDefName, &pdef);
             AssignedInputsPassive = pdef->Controls;

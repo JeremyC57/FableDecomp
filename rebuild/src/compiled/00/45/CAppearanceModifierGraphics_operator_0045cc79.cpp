@@ -1,42 +1,21 @@
-// 0045cc79 Vector<Record24_0045cc79>::Assign
+// std::vector<CAppearanceModifierGraphics::CEntry>::operator=(const vector& __x) -- assign the array of graphic entries
+// Leaf: ??4?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAEAAV01@ABV01@@Z
 // Flags: /O1 /Oy-
-// Leaf: Assign
-// Layout: retail 0045cc79 reads vector pointers at +0,+4,+8; signed pointer differences divide by 24. Element identity remains uncertain.
-#include "fable_compiler.h"
-#include <stddef.h>
-#include <new>
-struct Record24_0045cc79 {
- unsigned first; unsigned rest[5];
- Record24_0045cc79() {}
-};
-template<class T> class Vector {
-public:
- T *begin_, *end_, *limit_;
- T* AllocateCopy(unsigned n,const T* first,const T* last);
- void Dispose();
- static FABLE_FORCEINLINE T* Copy(const T* first,const T* last,T* result) {
-  for(ptrdiff_t n=last-first;n>0;--n,++first,++result) *result=*first;
-  return result;
- }
- static FABLE_FORCEINLINE T* Construct(const T* first,const T* last,T* result) {
-  T* current=result;
-  for(;first!=last;++first,++current) if(current) new(current) T(*first);
-  return current;
- }
- Vector& Assign(const Vector& other) {
-  if(&other!=this) {
-   const unsigned n=other.end_-other.begin_;
-   if(n>unsigned(limit_-begin_)) {
-    T* fresh=AllocateCopy(n,other.begin_,other.end_); Dispose(); begin_=fresh;limit_=begin_+n;
-   } else if(unsigned(end_-begin_)>=n) {
-    Copy(other.begin_,other.end_,begin_);
-   } else {
-    Copy(other.begin_,other.begin_+(end_-begin_),begin_);
-    Construct(other.begin_+(end_-begin_),other.end_,end_);
-   }
-   end_=begin_+n;
-  }
-  return *this;
- }
-};
-template Vector<Record24_0045cc79>& Vector<Record24_0045cc79>::Assign(const Vector<Record24_0045cc79>&);
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045CC79.
+// Name: STLport 4.6 _vector.c operator=. CAppearanceModifierDef::operator= 0x0045CC04 calls it for `MorphGraphics = other.MorphGraphics`; the
+//   compiler-generated CAppearanceModifierGraphics::operator= around it is expanded there (as every other CArray member of a definition class).
+// Callees: vector<CEntry>::_M_allocate_and_copy 0x0045CD9B, vector<CEntry>::_M_clear 0x0045CDE2.
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#include "stlport/fable_containers.h"
+#include "engine/CAppearanceModifierGraphics.h"
+typedef CAppearanceModifierGraphics::CEntry CGraphicEntry;
+namespace std {
+template<> void vector<CGraphicEntry>::_M_clear();           // 0x0045CDE2, called out of line
+template vector<CGraphicEntry>& vector<CGraphicEntry>::operator=(const vector<CGraphicEntry>&);
+}
+#pragma optimize("y", on)   // the state at the end of the unit is the one VC7.1 compiles the template instances with

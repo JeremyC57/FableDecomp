@@ -1,59 +1,35 @@
-// Behaviour test for 0x00468F15 GFSerialiseVectorBinaryIn<CRGBColour>: count, resize, then one colour per element
-#include <cstdio>
-#include <cstring>
-class CRGBColour { public: unsigned char B, G, R, A; };
-struct ColourVector {                             // stand-in for the out-of-line resize(n, x) @ 0x00468FA5
-    CRGBColour data[16];
-    unsigned int count;
-    int resizeCalls;
-    void resize(unsigned int n, const CRGBColour& x) { ++resizeCalls; for (unsigned int i = count; i < n; ++i) data[i] = x; count = n; }
-    CRGBColour& operator[](unsigned int i) { return data[i]; }
-};
-struct Stream {                                   // CDataInputStream fields used by the inlined Read
-    unsigned int StreamPos;
-    const unsigned char* CurrentSourcePtr;
-    int SourceChunkBytesRemaining;
-    int overflowCalls;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, int size) { ++overflowCalls; std::memset(buffer, 0, size); }
-    void Read(void* buffer, int size)
-    {
-        long long newPosition = (long long)(unsigned int)(StreamPos + size);
-        if (!(newPosition >= 0 && newPosition <= 0x7fffffff)) return;
-        if (SourceChunkBytesRemaining >= size) {
-            std::memcpy(buffer, CurrentSourcePtr, size);
-            CurrentSourcePtr += size; SourceChunkBytesRemaining -= size; StreamPos += size;
-        }
-        else ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-    CRGBColour ReadColour() { CRGBColour c; c.B = c.G = c.R = c.A = 0; Read(&c, 4); return c; }
-};
-static void SerialiseIn(Stream& stream, ColourVector& out)
-{
-    int count;
-    stream.Read(&count, 4);
-    CRGBColour unset;                                 // the never-written resize temporary
-    out.resize(count, unset);
-    for (int i = 0; i < count; ++i)
-        out[i] = stream.ReadColour();
-}
+// Behaviour test for 0x00468F15 GFSerialiseVectorBinaryIn<CRGBColour>: links the row's object; the row and its callees are bound by their linker names.
+#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=@overflow@16")
+#pragma comment(linker, "/alternatename:?resize@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEXIABVCRGBColour@@@Z=@resize@16")
+#pragma comment(linker, "/alternatename:?ReadColour@CDataInputStream@@QAE?AVCRGBColour@@XZ=@element@12")
+#pragma comment(linker, "/alternatename:@row@8=??$GFSerialiseVectorBinaryIn@VCRGBColour@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@@Z")
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
+static int g_case;
+struct Stream { void* vptr; long position, sourceLength; const unsigned char* chunk; long chunkPosition, chunkLength; void* source; };
+struct Vec { unsigned char* first; unsigned char* last; unsigned char* end; };
+static unsigned char g_buf[64]; static Vec* g_vec; static Stream* g_stream; static int g_resizes, g_over, g_elems, g_bad; static unsigned g_n; static long g_overcount;
+extern "C" void __fastcall row(Stream* stream, Vec* out);
+extern "C" void __fastcall overflow(Stream* t, void*, unsigned char* to, long size) { ++g_over; if (t != g_stream || size != 4 || g_resizes) ++g_bad; else memcpy(to, &g_overcount, 4); }
+extern "C" void __fastcall resize(Vec* t, void*, unsigned n, const long* x) { ++g_resizes; g_n = n; if (t != g_vec) ++g_bad;  t->first = g_buf; t->last = g_buf + n * 4; t->end = g_buf + sizeof g_buf; }
+extern "C" long* __fastcall element(Stream* t, void*, long* result) { if (t != g_stream || g_resizes != 1) ++g_bad; *result = 0x01020300 + g_elems++; return result; }
+
 int main()
 {
-    unsigned char data[4 + 3 * 4] = { 3, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
-    Stream s = { 0, data, (int)sizeof(data), 0 };
-    ColourVector v; v.count = 0; v.resizeCalls = 0;
-    SerialiseIn(s, v);
-    if (v.count != 3 || v.resizeCalls != 1 || v[0].B != 1 || v[0].A != 4 || v[2].R != 11 || s.StreamPos != 16
-        || s.SourceChunkBytesRemaining != 0 || s.overflowCalls != 0) {
-        std::printf("00468f15_TEST FAIL\n"); return 1;
+    for (int over = 0; over < 2; ++over) for (int n = 0; n <= 6; ++n) for (int base = 0; base < 2; ++base) {
+        ++g_case;
+        unsigned char data[8]; memset(data, 0x77, sizeof data); long count = n; memcpy(data, &count, 4); g_overcount = n;
+        Stream s = { (void*)1, base ? 0x7ffffffb : 100, 900, data, 55, over ? 3 : base ? 4 : 8, (void*)2 }, was = s; Vec v = { 0, 0, 0 };
+        g_vec = &v; g_stream = &s; g_resizes = g_over = g_elems = g_bad = 0; memset(g_buf, 0xEE, sizeof g_buf);
+        row(&s, &v);
+        CHECK(g_bad == 0 && g_resizes == 1 && g_n == (unsigned)n && g_over == over && g_elems == n);
+        if (!over) { was.position += 4; was.chunk += 4; was.chunkLength -= 4; }
+        CHECK(memcmp(&s, &was, sizeof s) == 0);
+        CHECK(v.first == g_buf && v.last == g_buf + n * 4);
+        for (int i = 0; i < 64 / 4; ++i) { const long* e = (const long*)(g_buf + i * 4); if (i < n) { CHECK(e[0] == 0x01020300 + i); } else CHECK(e[0] == (long)0xEEEEEEEE); }
     }
-    unsigned char zero[4] = { 0, 0, 0, 0 };
-    Stream e = { 0, zero, 4, 0 };
-    SerialiseIn(e, v);
-    if (v.count != 0 || e.StreamPos != 4) { std::printf("00468f15_TEST FAIL\n"); return 1; }
-    unsigned char shortChunk[2] = { 1, 1 };
-    Stream o = { 0, shortChunk, 2, 0 };               // chunk too short: the overflow reader supplies the count (0)
-    SerialiseIn(o, v);
-    if (o.overflowCalls != 1 || v.count != 0) { std::printf("00468f15_TEST FAIL\n"); return 1; }
-    std::printf("00468f15_TEST PASS\n");
+    puts("00468f15_TEST PASS");
     return 0;
 }

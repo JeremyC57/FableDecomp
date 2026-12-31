@@ -1,0 +1,9 @@
+# leaf ??$GFSerialiseVectorBinaryIn@VCRGBColour@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCRGBColour@@@std@@@Z  source_a=yes  
+EQ	EQ	004048e0	b,c	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	96	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	97	-	n	n	?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?TransferBinaryIn@?$CPersistTraits@VCRGBColour@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCRGBColour@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?resize@?$vector@VCRGBColour@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCRGBColour@@@std@@QAEPAVCRGBColour@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCRGBColour@@@std@@QAEAAVCRGBColour@@I@Z

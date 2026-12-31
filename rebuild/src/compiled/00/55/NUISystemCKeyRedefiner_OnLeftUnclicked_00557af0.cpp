@@ -174,7 +174,7 @@ struct CGameActionList {
  }
  FABLE_FORCEINLINE void push_back(const long& value) { insert(head, value); }
 };
-class CKeyRedefiner : public CClickable { public:   // vtables 0x0124ADBC / 0x0124AD98 / 0x0124AD90
+class CKeyRedefiner : public CClickable { static CKeyRedefiner* PActiveRedefiner; public:   // vtables 0x0124ADBC / 0x0124AD98 / 0x0124AD90
  CText* PActionText;                  // +0x194
  CText* PKeyText;                     // +0x198
  CGameActionList Actions;             // +0x19c
@@ -192,13 +192,12 @@ class CKeyRedefiner : public CClickable { public:   // vtables 0x0124ADBC / 0x01
  void ChangeState(unsigned long);
  void SetAction(const CActionInputControl&, const CCharString&);
 };
-extern CKeyRedefiner* g_pSelectedKeyRedefiner;   // 0x013B8AC8
 void CKeyRedefiner::OnLeftUnclicked()
 {
  CClickable::OnLeftUnclicked();
- if (g_pSelectedKeyRedefiner)
+ if (PActiveRedefiner)
   return;
- g_pSelectedKeyRedefiner = this;
+ PActiveRedefiner = this;
  if (PKeyText) {
   {
    CCharString tag("TEXT_GUI_PRESS_CONTROL", -1);

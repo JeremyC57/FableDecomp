@@ -2,7 +2,7 @@
 // Leaf: ??1CKeyRedefiner@NUISystem@@UAE@XZ
 // 
 // Retail 0x00558660, 60 bytes (catalog label "CScrollingViewport::~CScrollingViewport" was wrong: the vtables it
-// stores are CKeyRedefiner's 0x0124ADBC / +4 0x0124AD98 / +0x18 0x0124AD90). Body: if g_pSelectedKeyRedefiner
+// stores are CKeyRedefiner's 0x0124ADBC / +4 0x0124AD98 / +0x18 0x0124AD90). Body: if PActiveRedefiner
 // (0x013B8AC8) is this, clear it; the compiler then destroys the member `std::list<EGameAction> Actions` (+0x19C,
 // ??1?$_List_base@W4EGameAction@@...@std@@QAE@XZ 0x00558AA0) and tail-jumps to ~CClickable 0x0055B760.
 // Shape: three vtable stores, compare-and-clear of the global, member list dtor, base dtor jump.

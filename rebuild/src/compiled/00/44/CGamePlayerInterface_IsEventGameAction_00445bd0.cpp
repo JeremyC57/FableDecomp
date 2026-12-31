@@ -24,18 +24,10 @@ public:
     virtual bool IsEventOfThisType(const CInputEvent& event) const;   // slot 3 (+0xc)
 };
 #include "engine/CCountedPointer.h"
-struct CControlsEntry {                                  // std::pair<EGameAction, CCountedPointer<const CInputTypeBase> >
-    EGameAction                             first;
-    CCountedPointer<const CInputTypeBase>   second;
-};
-class CControlsMap {                                     // CVectorMap<EGameAction, CCountedPointer<const CInputTypeBase>, ...>
-public:
-    CControlsEntry* First;
-    CControlsEntry* Last;
-    CControlsEntry* EndOfStorage;
-    const CControlsEntry* LowerBound(const EGameAction& key) const;   // 0x00447C80
-    const CControlsEntry* UpperBound(const EGameAction& key) const;   // 0x00447CE0
-};
+#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
+#include "engine/CVectorMap.h"
+typedef CVectorMap<EGameAction, CCountedPointer<const CInputTypeBase> > CControlsMap;      // LowerBound 0x00447C80, UpperBound 0x00447CE0
+typedef std::pair<EGameAction, CCountedPointer<const CInputTypeBase> > CControlsEntry;
 static inline const CControlsMap& GetControls(const CGamePlayerInterface* gpi) { return *reinterpret_cast<const CControlsMap*>(gpi->Controls); }
 bool CGamePlayerInterface::IsEventGameAction(EGameAction action, const CInputEvent& event) const
 {

@@ -1,0 +1,1 @@
+HOME_CHANGE 00456531 NODUPLICATES -> ANY, as measured (compiler-generated destructor of CFactionDef (COMPGEN in the type records of Ego_r.pdb and FableWin.pdb), no source line; written by the unit of the constructor 0x004564EB (on the MAY list of home_change.py))

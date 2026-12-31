@@ -40,6 +40,10 @@ public:
         CWideString Name,AbbreviatedName,Content;
     };
     void AddEntry(const CWideString&,const CWideString&,const CWideString&,CHeroLogBookEntry::ECategory,bool);
+#ifdef FABLE_RETAIL_CHEROLOGBOOK_ADDOBJECTIVETOQUEST
+    // Opt-in (row 0x0047A8E0): ?AddObjectiveToQuest@CHeroLogBook@@QAE_NKKABVCCharString@@@Z of the PDB name sets. Declaration only: no layout change.
+    bool AddObjectiveToQuest(unsigned long quest_id,unsigned long objective_id,const CCharString& description);   // 0x0047A8E0
+#endif
 #ifdef FABLE_RETAIL_CHEROLOGBOOK_DTOR_DECL
     // NFB9 opt-in (rows 0x0048D890 / 0x0048D8B0): Ego_r.pdb 0x00496A20 / FableWin.pdb 0x01AD5F30 ??1CHeroLogBook@@QAE@XZ, out of line in retail at
     // 0x0048D7C0 (called by DeleteData<CHeroLogBook> 0x0048D890 and the ??_G 0x0048D870). Declaration only.

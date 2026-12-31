@@ -1,3 +1,4 @@
+// Leaf: ?OpenFromFile@CMemoryFile@@QAEXAAVCAFile@@JPAVCASuspendableProcess@@@Z
 // CMemoryFile::OpenFromFile(CAFile*, long, CASuspendableProcess*) -- load `length` bytes of a file into the memory buffer (rounded up to the file's block size) and adopt its pathname
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E9420, 128 bytes (padding included).
 // Shape: the file's pathname (CAFile vtable slot 11, a CWideString returned through a temporary built
@@ -31,19 +32,15 @@ class CAFile { public:
     virtual unsigned long GetBlockSize();           // slot 13
 };
 
-struct CArrayUChar {                                // CArray<unsigned char> (STLport vector)
-    unsigned char* m_start;
-    unsigned char* m_finish;
-    unsigned char* m_endOfStorage;
-    void resize(unsigned long newSize, const unsigned char& fill = (unsigned char)0);   // 0x00486189
-};
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // resize(n, value) is called
+#include "stlport/fable_containers.h"
 
 class CMemoryFile { public:
     virtual void v00();
     long          AccessType;                       // +0x04
     long          Position;                         // +0x08
     long          Length;                           // +0x0c
-    CArrayUChar   DataBuffer;                       // +0x10
+    std::vector<unsigned char> DataBuffer;                       // +0x10
     bool          Opened;                           // +0x1c
     CWideString   Pathname;                         // +0x20
     void OpenFromFile(CAFile& file, long length, CASuspendableProcess* process);
@@ -56,6 +53,6 @@ void CMemoryFile::OpenFromFile(CAFile& file, long length, CASuspendableProcess* 
     Length = length;
     Opened = true;
     unsigned long blockSize = file.GetBlockSize();
-    DataBuffer.resize((length + blockSize - 1) / blockSize * blockSize);
-    file.Read(DataBuffer.m_start, length, process);
+    DataBuffer.resize((length + blockSize - 1) / blockSize * blockSize, (unsigned char)0);
+    file.Read(DataBuffer.begin(), length, process);
 }

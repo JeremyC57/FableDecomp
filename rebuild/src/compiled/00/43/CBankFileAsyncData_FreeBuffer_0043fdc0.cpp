@@ -7,19 +7,23 @@
 // FreeBuffer — hand the buffer back to the owner, then release it through the engine
 // free helper (0xbfea14). __fastcall this=ecx, no args. The second `this->m20` read is
 // faithful: the member call may clear it.
-struct T {
-    char pad00[0x0c];
-    void* mC;
-    char pad10[0x0c];
-    char* m1C;
-    void* m20;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#include "fable_string.h"
+#define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXTINFO
+#include "engine/CSubtitleRenderer.h"
+#include "stlport/fable_deque.h"
+
+struct T : std::_Deque_base<CSubtitleRenderer::CSetTextInfo, std::allocator<CSubtitleRenderer::CSetTextInfo > > {
     void dtor_0043fdc0();
-    void Release(void* a, void* b);
 };
+
 extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-void T::dtor_0043fdc0() {
-    if (this->m20) {
-        this->Release(this->mC, this->m1C + 4);
-        if (this->m20) free(this->m20);
+
+void T::dtor_0043fdc0()
+{
+    if (_M_map._M_data) {
+        _M_destroy_nodes(_M_start._M_node, _M_finish._M_node + 1);
+        if (_M_map._M_data) free(_M_map._M_data);
     }
 }

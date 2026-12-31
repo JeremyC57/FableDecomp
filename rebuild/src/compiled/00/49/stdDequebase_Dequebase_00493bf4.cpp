@@ -42,7 +42,8 @@ public:
     {
         _M_initialize_map(__num_elements);
     }
-    void _M_initialize_map(unsigned int);                 // 0x00493875
+    protected: void _M_initialize_map(unsigned int);                 // 0x00493875
+public:
     iterator _M_start;                                    // +0x00
     iterator _M_finish;                                   // +0x10
     _STLP_alloc_proxy<_Tp**, _Tp*, allocator<_Tp*> > _M_map;            // +0x20

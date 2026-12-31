@@ -20,21 +20,13 @@
 //   EInputKey is engine/CInputEvent.h's Ego_r.pdb enum (the call casts the key code; the object is unchanged).
 #include "fable_compiler.h"
 #include "engine/CInputEvent.h"                    // enum EInputKey (Ego_r.pdb)
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CACTIONINPUTCONTROL_DEFAULT_CTOR
+#define FABLE_RETAIL_ACTION_NAME_PASS33            // the enumerators of EControllerType and EMouseButtonControl
+#include "engine/CActionInputControl.h"
+extern bool GDisableCapsLock;                      // 0x013B864F ?GDisableCapsLock@@3_NA (Ego_d.pdb)
 namespace NUISystem {
 enum EEvent { EVENT_KEY = 0x21 };
-struct C2DVector {
-    float X, Y;
-    C2DVector() : X(0), Y(0) {}
-};
-struct CActionInputControl {
-    long      GameAction;                          // +0x00
-    long      ControllerType;                      // +0x04
-    long      KeyboardKey;                         // +0x08
-    long      XboxButton;                          // +0x0c
-    long      MouseButton;                         // +0x10
-    C2DVector ControlDirection;                    // +0x14
-    CActionInputControl() : GameAction(0), ControllerType(0), KeyboardKey(0), XboxButton(0), MouseButton(0) {}
-};
 struct ActionNode {
     ActionNode* _M_next;
     ActionNode* _M_prev;
@@ -68,7 +60,8 @@ public:
     ActionNode*         Actions;                   // +0x19c
     long                SubType;                   // +0x1a0
     CActionInputControl Definition;                // +0x1a4
-    static CKeyRedefiner* s_pSelected;             // 0x013B8AC8
+    private:
+    static CKeyRedefiner* PActiveRedefiner;        // 0x013B8AC8
     protected:
     void CancelSelection();
     public:
@@ -76,16 +69,16 @@ public:
     private:
     bool IsRedefinableKey(EInputKey key) const;    // 0x00557960
     public:
-    void Redefine(const CActionInputControl& control, bool notify);   // 0x00557D20
     private:
+    void Redefine(const CActionInputControl& control, bool notify);   // 0x00557D20
     void UpdateKeyText();
     public:
                           // 0x00557A10
     virtual void ProcessEvent(EEvent event);
     FABLE_FORCEINLINE void EndSelection()              // the body of CancelSelection, inlined at the end of a redefinition
     {
-        if (s_pSelected == this) {
-            s_pSelected = 0;
+        if (PActiveRedefiner == this) {
+            PActiveRedefiner = 0;
             UpdateKeyText();
             SetState(0x21);
             SetMode(0x19);
@@ -94,7 +87,6 @@ public:
     }
 };
 
-extern unsigned char g_KeyRedefinerFlag;           // 0x013B864F
 #pragma auto_inline(off)
 bool CKeyRedefiner::IsRedefinableKey(EInputKey key) const   // 0x00557960 (the landed body)
 {
@@ -102,7 +94,7 @@ bool CKeyRedefiner::IsRedefinableKey(EInputKey key) const   // 0x00557960 (the l
     case 1: case 89: case 90: case 91: case 98: case 118: case 119:
         return false;
     case 58:
-        if (g_KeyRedefinerFlag == 0)
+        if (!GDisableCapsLock)
             break;
         return false;
     default:
@@ -115,10 +107,10 @@ bool CKeyRedefiner::IsRedefinableKey(EInputKey key) const   // 0x00557960 (the l
 void CKeyRedefiner::ProcessEvent(EEvent event)
 {
     CActionInputControl control;
-    control.GameAction = Actions->_M_next->_M_data;
-    control.ControllerType = 0;
+    control.GameAction = (EGameAction)Actions->_M_next->_M_data;
+    control.ControllerType = CONTROLLER_NONE;
     control.ControlDirection = Definition.ControlDirection;
-    if (s_pSelected == this) {
+    if (PActiveRedefiner == this) {
         switch (event) {
         case EVENT_KEY:
             {
@@ -128,19 +120,19 @@ void CKeyRedefiner::ProcessEvent(EEvent event)
                     return;
                 }
                 if (IsRedefinableKey((EInputKey)key)) {
-                    control.ControllerType = 2;
-                    control.KeyboardKey = key;
+                    control.ControllerType = CONTROLLER_KEYBOARD;
+                    control.KeyboardKey = (EInputKey)key;
                 }
             }
             break;
-        case 0x1a: control.ControllerType = 3; control.MouseButton = 1; break;
-        case 0x1b: control.ControllerType = 3; control.MouseButton = 2; break;
-        case 0x23: control.ControllerType = 3; control.MouseButton = 3; break;
-        case 0x26: control.ControllerType = 3; control.MouseButton = 8; break;
-        case 0x27: control.ControllerType = 3; control.MouseButton = 9; break;
-        case 0x28: control.ControllerType = 3; control.MouseButton = 0xa; break;
-        case 0x29: control.ControllerType = 3; control.MouseButton = 0xb; break;
-        case 0x2a: control.ControllerType = 3; control.MouseButton = 0xc; break;
+        case 0x1a: control.ControllerType = CONTROLLER_MOUSE; control.MouseButton = MOUSE_BUTTON_LEFT_CONTROL; break;
+        case 0x1b: control.ControllerType = CONTROLLER_MOUSE; control.MouseButton = MOUSE_BUTTON_RIGHT_CONTROL; break;
+        case 0x23: control.ControllerType = CONTROLLER_MOUSE; control.MouseButton = MOUSE_BUTTON_MIDDLE_CONTROL; break;
+        case 0x26: control.ControllerType = CONTROLLER_MOUSE; control.MouseButton = MOUSE_BUTTON_4_CONTROL; break;
+        case 0x27: control.ControllerType = CONTROLLER_MOUSE; control.MouseButton = MOUSE_BUTTON_5_CONTROL; break;
+        case 0x28: control.ControllerType = CONTROLLER_MOUSE; control.MouseButton = MOUSE_BUTTON_6_CONTROL; break;
+        case 0x29: control.ControllerType = CONTROLLER_MOUSE; control.MouseButton = MOUSE_BUTTON_7_CONTROL; break;
+        case 0x2a: control.ControllerType = CONTROLLER_MOUSE; control.MouseButton = MOUSE_BUTTON_8_CONTROL; break;
         }
         if (control.ControllerType != 0) {
             Redefine(control, true);

@@ -1,5 +1,5 @@
-// Leaf: ?DrawGetEnvironmentInfo@CPlayerManager@@QAE_NJAAVCWideString@@@Z
-// CPlayerManager::DrawGetEnvironmentInfo(long playerNumber, CWideString& text) -- debug HUD text for a co-op (non-main) player: "P<joystick device + 1>:<spirit score>  "; false for the main player or a player without a hero
+// Leaf: ?GetSpiritScoreText@CPlayerManager@@QBE_NJAAVCWideString@@@Z
+// CPlayerManager::GetSpiritScoreText(long playerNumber, CWideString& text) const -- debug HUD text for a co-op (non-main) player: "P<joystick device + 1>:<spirit score>  "; false for the main player or a player without a hero
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0044A2A0, length 256 bytes, `ret 8`.
 // Label: 0x00487510 returns CPlayer +0x228 = JoystickDeviceNumber (PDB +0x230 less the 8 bytes of the 4-byte retail
 // PlayerModes list); its manifest label "CWorld::DrawGetEnvironment" and the landed "GetPlayerNumber" are wrong.
@@ -65,10 +65,10 @@ class CPlayer { public:
 };
 
 class CPlayerManager { public: CPlayer const& GetPlayer(long) const; public:
-    bool DrawGetEnvironmentInfo(long playerNumber, CWideString& text);
+    bool GetSpiritScoreText(long playerNumber, CWideString& text) const;
 };
 
-bool CPlayerManager::DrawGetEnvironmentInfo(long playerNumber, CWideString& text)
+bool CPlayerManager::GetSpiritScoreText(long playerNumber, CWideString& text) const
 {
     text = L"";
     CPlayer* player = ((CPlayer*)&this->GetPlayer(playerNumber));

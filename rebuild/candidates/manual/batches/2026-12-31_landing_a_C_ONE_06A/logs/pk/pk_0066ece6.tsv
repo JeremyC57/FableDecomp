@@ -1,0 +1,6 @@
+# leaf ?erase@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAEPAPBVCBase@NHeroInformationScreens@@PAPBV34@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$__copy_ptrs@PAPBVCBase@NHeroInformationScreens@@PAPBV12@@std@@YAPAPBVCBase@NHeroInformationScreens@@PAPBV12@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPBVCBase@NHeroInformationScreens@@@std@@YAXPAPBVCBase@NHeroInformationScreens@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPBVCBase@NHeroInformationScreens@@PBV12@@std@@YAXPAPBVCBase@NHeroInformationScreens@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPBVCBase@NHeroInformationScreens@@@std@@YAXPAPBVCBase@NHeroInformationScreens@@0@Z

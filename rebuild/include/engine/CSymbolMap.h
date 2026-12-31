@@ -85,6 +85,10 @@ public:
     // (?SymbolExists@CSymbolMap@@QBE_NABVCCharString@@@Z), GetSymbolSLONG 0x009E5120 (?GetSymbolSLONG@CSymbolMap@@QBEJABVCCharString@@@Z).
     class CSymbolInfo {
     public:
+#ifdef FABLE_RETAIL_CSYMBOLMAP_SYMBOLINFO_CTOR
+        // Opt-in (rows 0x009E5420 / 0x009E54E0): FableWin.pdb ??0CSymbolInfo@CSymbolMap@@QAE@ABVCCharString@@0J@Z (0x03093640), expanded in both rows of Fable.exe.
+        CSymbolInfo(const CCharString& group, const CCharString& entry, long value) : GroupName(group), EntryName(entry), Val(value) {}
+#endif
         CCharString GroupName;       // +0x00
         CCharString EntryName;       // +0x04
         long        Val;             // +0x08

@@ -1,0 +1,21 @@
+# leaf ?OpenHeroInformationScreen@CWorld@@QAEXW4EPlayerMode@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+EQ	EQ	0049d8f0	b,c	pickany	21	21	n	n	?SetAsPaused@CWorld@@IAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PBVCBase@NHeroInformationScreens@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PBVCBase@NHeroInformationScreens@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAEPAPBVCBase@NHeroInformationScreens@@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPBVCBase@NHeroInformationScreens@@PBV12@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@PBVCBase@NHeroInformationScreens@@@std@@QAEXPAPBVCBase@NHeroInformationScreens@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@PBVCBase@NHeroInformationScreens@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPBVCBase@NHeroInformationScreens@@@std@@YAXPAPBVCBase@NHeroInformationScreens@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAEAAPBVCBase@NHeroInformationScreens@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPBVCBase@NHeroInformationScreens@@PBV12@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@ABV?$allocator@PBVCBase@NHeroInformationScreens@@@1@PAPBVCBase@NHeroInformationScreens@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPBVCBase@NHeroInformationScreens@@PBV12@@std@@YAXPAPBVCBase@NHeroInformationScreens@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@ABV?$allocator@PBVCBase@NHeroInformationScreens@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPBVCBase@NHeroInformationScreens@@@std@@YAXPAPBVCBase@NHeroInformationScreens@@0@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@ABV?$allocator@PBVCBase@NHeroInformationScreens@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@XZ

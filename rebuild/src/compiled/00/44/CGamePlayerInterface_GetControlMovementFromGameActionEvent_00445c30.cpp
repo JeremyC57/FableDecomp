@@ -23,27 +23,15 @@ class CInputTypeBase { public:
     virtual void v00();
     virtual void v01();
     virtual void v02();
-    virtual bool RecognisesEvent(const CInputEvent& event);         // slot 3 (+0x0c)
-    virtual C2DVector GetMovement(const CInputEvent& event);        // slot 4 (+0x10)
+    virtual bool RecognisesEvent(const CInputEvent& event) const;         // slot 3 (+0x0c)
+    virtual C2DVector GetMovement(const CInputEvent& event) const;        // slot 4 (+0x10)
 };
 
-struct SCountBlock;
-struct CCountedPointer_InputType {
-    CInputTypeBase* m_pObject;              // +0
-    SCountBlock*    m_pCount;               // +4
-    CInputTypeBase* operator->() const { return m_pObject; }
-};
-
-struct SControlEntry {                      // pair<EGameAction, CCountedPointer<const CInputTypeBase> >
-    long                      first;        // +0x00
-    CCountedPointer_InputType second;       // +0x04
-};
-
-struct CControlsMap {                       // CVectorMap<EGameAction, CCountedPointer<const CInputTypeBase>, ...>
-    unsigned char _body[0x14];
-    SControlEntry* UpperBound(const long* key);   // 0x00447CE0
-    SControlEntry* LowerBound(const long* key);   // 0x00447C80
-};
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
+#include "engine/CVectorMap.h"
+typedef CVectorMap<EGameAction, CCountedPointer<const CInputTypeBase> > CControlsMap;      // LowerBound 0x00447C80, UpperBound 0x00447CE0
+typedef std::pair<EGameAction, CCountedPointer<const CInputTypeBase> > CControlsEntry;
 
 class CGamePlayerInterface { public:
     unsigned char _pad[0x7a8];
@@ -53,10 +41,9 @@ class CGamePlayerInterface { public:
 
 bool CGamePlayerInterface::GetControlMovementFromGameActionEvent(EGameAction action, const CInputEvent& event, C2DVector& movement) const
 {
-    CControlsMap& controls = const_cast<CControlsMap&>(Controls);
-    SControlEntry* end = controls.UpperBound((const long*)&action);
-    for (SControlEntry* it = controls.LowerBound((const long*)&action); it != end; ++it) {
-        CInputTypeBase* inputType = it->second.m_pObject;
+    const CControlsEntry* end = Controls.UpperBound(action);
+    for (const CControlsEntry* it = Controls.LowerBound(action); it != end; ++it) {
+        const CInputTypeBase* inputType = it->second.Data;
         if (inputType->RecognisesEvent(event)) {
             movement = inputType->GetMovement(event);
             return true;

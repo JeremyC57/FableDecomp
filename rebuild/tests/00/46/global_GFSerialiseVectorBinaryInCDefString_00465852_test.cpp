@@ -1,43 +1,35 @@
-// Behaviour test for 0x00465852 GFSerialiseVectorBinaryIn<CDefString>: read the count (4 bytes), resize the vector to it with default
-// elements, then let the traits read every element in place (32-bit fields modelled as int on the 64-bit test host)
-#include <cstdio>
-#include <cstring>
-struct Reader {
-    int position; const unsigned char* chunkBase; int chunkLength;
-    void Read(void* buffer, int size)
-    {
-        if (chunkLength >= size) { std::memcpy(buffer, chunkBase, size); chunkBase += size; chunkLength -= size; position += size; }
-    }
-};
-class CDefString { public: int TablePos; CDefString() : TablePos(-1) { } void TransferBinaryIn(Reader& s) { s.Read(&TablePos, 4); } };
-struct Traits { CDefString DefaultVal; void TransferBinaryIn(Reader* s, CDefString* v) { v->TransferBinaryIn(*s); } };
-struct Vec {
-    CDefString _M_data[8]; unsigned int n;
-    Vec() : n(0) { }
-    void resize(unsigned int count, const CDefString& x) { for (unsigned int i = n; i < count; ++i) _M_data[i] = x; n = count; }
-    void resize(unsigned int count) { resize(count, CDefString()); }
-    unsigned int size() const { return n; }
-    CDefString& operator[](unsigned int i) { return _M_data[i]; }
-};
-static void ReadCount(Reader& stream, int* out) { int value; stream.Read(&value, sizeof(value)); *out = value; }
-static void GFSerialiseVectorBinaryIn(Reader& stream, Vec& out)
-{
-    Traits traits;
-    int count;
-    ReadCount(stream, &count);
-    out.resize(count);
-    for (int i = 0; i < count; ++i)
-        traits.TransferBinaryIn(&stream, &out[i]);
-}
+// Behaviour test for 0x00465852 GFSerialiseVectorBinaryIn<CDefString>: links the row's object; the row and its callees are bound by their linker names.
+#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=@overflow@16")
+#pragma comment(linker, "/alternatename:?resize@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAEXIABVCDefString@@@Z=@resize@16")
+#pragma comment(linker, "/alternatename:?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z=@element@12")
+#pragma comment(linker, "/alternatename:@row@8=??$GFSerialiseVectorBinaryIn@VCDefString@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z")
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
+static int g_case;
+struct Stream { void* vptr; long position, sourceLength; const unsigned char* chunk; long chunkPosition, chunkLength; void* source; };
+struct Vec { unsigned char* first; unsigned char* last; unsigned char* end; };
+static unsigned char g_buf[64]; static Vec* g_vec; static Stream* g_stream; static int g_resizes, g_over, g_elems, g_bad; static unsigned g_n; static long g_overcount;
+extern "C" void __fastcall row(Stream* stream, Vec* out);
+extern "C" void __fastcall overflow(Stream* t, void*, unsigned char* to, long size) { ++g_over; if (t != g_stream || size != 4 || g_resizes) ++g_bad; else memcpy(to, &g_overcount, 4); }
+extern "C" void __fastcall resize(Vec* t, void*, unsigned n, const long* x) { ++g_resizes; g_n = n; if (t != g_vec) ++g_bad; if (*x != -1) ++g_bad; t->first = g_buf; t->last = g_buf + n * 4; t->end = g_buf + sizeof g_buf; }
+extern "C" void __fastcall element(long* t, void*, Stream* s) { if (s != g_stream || (unsigned char*)t != g_buf + 4 * g_elems || g_resizes != 1) ++g_bad; *t = 500 + g_elems++; }
+
 int main()
 {
-    int src[] = { 4, 40, 41, 42, 43 };
-    Reader r; r.position = 0; r.chunkBase = (const unsigned char*)src; r.chunkLength = (int)sizeof(src);
-    Vec out;
-    GFSerialiseVectorBinaryIn(r, out);
-    bool ok = r.chunkLength == 0 && r.position == (int)sizeof(src);
-    ok = ok && out.size() == 4 && out[0].TablePos == 40 && out[3].TablePos == 43 && out._M_data[4].TablePos == -1;
-    if (!ok) { std::printf("00465852_TEST FAIL\n"); return 1; }
-    std::printf("00465852_TEST PASS\n");
+    for (int over = 0; over < 2; ++over) for (int n = 0; n <= 6; ++n) for (int base = 0; base < 2; ++base) {
+        ++g_case;
+        unsigned char data[8]; memset(data, 0x77, sizeof data); long count = n; memcpy(data, &count, 4); g_overcount = n;
+        Stream s = { (void*)1, base ? 0x7ffffffb : 100, 900, data, 55, over ? 3 : base ? 4 : 8, (void*)2 }, was = s; Vec v = { 0, 0, 0 };
+        g_vec = &v; g_stream = &s; g_resizes = g_over = g_elems = g_bad = 0; memset(g_buf, 0xEE, sizeof g_buf);
+        row(&s, &v);
+        CHECK(g_bad == 0 && g_resizes == 1 && g_n == (unsigned)n && g_over == over && g_elems == n);
+        if (!over) { was.position += 4; was.chunk += 4; was.chunkLength -= 4; }
+        CHECK(memcmp(&s, &was, sizeof s) == 0);
+        CHECK(v.first == g_buf && v.last == g_buf + n * 4);
+        for (int i = 0; i < 64 / 4; ++i) { const long* e = (const long*)(g_buf + i * 4); if (i < n) { CHECK(e[0] == 500 + i); } else CHECK(e[0] == (long)0xEEEEEEEE); }
+    }
+    puts("00465852_TEST PASS");
     return 0;
 }

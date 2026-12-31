@@ -14,7 +14,7 @@
 // num_nodes + 2 in the dead `n` slot); nstart/nfinish centred; `_M_set_node` for both ends, then the two cursors.
 // Frame-pointer size TU (`optimize("y",off)` + `("s",on)`); `(max)` and the allocator are `__forceinline`.
 // Label correction: catalog "CEngineInterpolationInfo_Initialize" is propagated.
-// Leaf: _M_initialize_map
+// Leaf: ?_M_initialize_map@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXI@Z
 #include "fable_compiler.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
@@ -67,7 +67,7 @@ template <class _Tp> struct _Deque_iterator {
     }
 };
 
-template <class _Tp> class _Deque_base {
+template <class _Tp, class _Alloc = allocator<_Tp> > class _Deque_base {
 public:
     enum { _S_initial_map_size = 8 };
     static unsigned int buffer_size() { return __deque_buf_size(sizeof(_Tp)); }
@@ -77,11 +77,12 @@ public:
     _STLP_alloc_proxy<_Tp**, _Tp*> _M_map;                  // +0x20
     _STLP_alloc_proxy<unsigned int, _Tp> _M_map_size;       // +0x24
 
+protected:
     void _M_create_nodes(_Tp** __nstart, _Tp** __nfinish);  // 0x0049369B
     void _M_initialize_map(unsigned int __num_elements);
 };
 
-template <class _Tp> void _Deque_base<_Tp>::_M_initialize_map(unsigned int __num_elements)
+template <class _Tp, class _Alloc> void _Deque_base<_Tp, _Alloc>::_M_initialize_map(unsigned int __num_elements)
 {
     unsigned int __num_nodes = __num_elements / buffer_size() + 1;
 

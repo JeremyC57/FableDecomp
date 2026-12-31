@@ -1,0 +1,6 @@
+??$_Destroy@PAUCEntry@CAppearanceModifierGraphics@@@std@@YAXPAUCEntry@CAppearanceModifierGraphics@@0@Z
+??$_Destroy@UCEntry@CAppearanceModifierGraphics@@@std@@YAXPAUCEntry@CAppearanceModifierGraphics@@@Z
+??$__destroy@PAUCEntry@CAppearanceModifierGraphics@@U12@@std@@YAXPAUCEntry@CAppearanceModifierGraphics@@00@Z
+??$__destroy_aux@PAUCEntry@CAppearanceModifierGraphics@@@std@@YAXPAUCEntry@CAppearanceModifierGraphics@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@QAEXPAUCEntry@CAppearanceModifierGraphics@@I@Z

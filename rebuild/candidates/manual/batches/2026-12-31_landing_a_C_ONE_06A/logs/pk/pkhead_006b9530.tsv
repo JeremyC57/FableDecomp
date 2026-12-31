@@ -1,0 +1,3 @@
+# leaf ?SetAsEnemyOfFaction@CFaction@@QAEXABV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?insert@?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCCharString@@@std@@_N@2@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?erase@?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAEIABVCCharString@@@Z

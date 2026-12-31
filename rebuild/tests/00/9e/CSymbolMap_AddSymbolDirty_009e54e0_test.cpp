@@ -1,63 +1,39 @@
-// Behaviour test for CSymbolMap::AddSymbolDirty (009e54e0): optional NamesUsed insert, then append (name, {group, name, val}) and mark the map dirty.
-#include <cstdio>
-#include <cstring>
-static int g_live = 0;
-class CCharString { public:
-    const char* m_pData;
-    CCharString(const char* s) : m_pData(s) { ++g_live; }
-    CCharString(const CCharString& other) : m_pData(other.m_pData) { ++g_live; }
-    ~CCharString() { --g_live; }
-};
+// Behaviour test for 0x009E54E0 CSymbolMap::AddSymbolDirty (group, entry, value): links the row's object; the row and its callees are bound by their linker names.
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@string_copy@12")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@string_delete@4")
+#pragma comment(linker, "/alternatename:?insert_unique@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@_N@2@ABVCCharString@@@Z=@insert@16")
+#pragma comment(linker, "/alternatename:?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@ABU32@ABU__false_type@2@I_N@Z=@overflow@28")
+#pragma comment(linker, "/alternatename:@row@20=?AddSymbolDirty@CSymbolMap@@QAEXABVCCharString@@0J@Z")
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
+static int g_case;
+static int g_live, g_bad;
+extern "C" char** __fastcall string_new(char** t) { ++g_live; *t = 0; return t; }
+extern "C" char** __fastcall string_copy(char** t, void*, char* const* from) { ++g_live; *t = *from ? _strdup(*from) : 0; return t; }
+extern "C" void __fastcall string_delete(char** t) { --g_live; free(*t); *t = (char*)1; }
+static const char* Text(char* const& s) { return s ? s : ""; }
+struct Entry { char* name; char* group; char* entry; long value; };
+struct Map { long head; Entry* first; Entry* last; Entry* end; unsigned char f10; unsigned char sorted; unsigned char pad[2]; long names[3]; unsigned char check; unsigned char tail[7]; };
+static Map* g_map; static char* const* g_name; static int g_inserts, g_over; static const char *g_n, *g_g; static long g_value;
+extern "C" void* __fastcall insert(void* t, void*, long* result, char* const* v) { ++g_inserts; if (t != g_map->names || v != g_name || g_map->last != g_map->first + 1) ++g_bad; result[0] = result[1] = 0; return result; }
+extern "C" void __fastcall overflow(Entry** t, void*, Entry* pos, const Entry* x, const void* tag, unsigned n, unsigned char at_end)
+{ ++g_over; if (t != &g_map->first || pos != g_map->last || !tag || n != 1 || at_end != 1 || strcmp(Text(x->name), g_n) || strcmp(Text(x->group), g_g) || strcmp(Text(x->entry), g_n) || x->value != g_value) ++g_bad; }
+extern "C" void __fastcall row(Map* t, void*, char* const* group, char* const* name, long value);
 
-struct SSetIterator { void* m_pNode; };
-struct SSetInsertResult { SSetIterator first; bool second; SSetInsertResult() { } };
-struct CCharStringSet {
-    const char* m_last; int m_count;
-    SSetInsertResult insert(const CCharString& value) { m_last = value.m_pData; ++m_count; SSetInsertResult r; r.second = true; return r; }
-};
-struct CSymbolInfo {
-    CCharString GroupName; CCharString EntryName; long Val;
-    CSymbolInfo(const CCharString& group, const CCharString& entry, long val) : GroupName(group), EntryName(entry), Val(val) {}
-    CSymbolInfo(const CSymbolInfo& other) : GroupName(other.GroupName), EntryName(other.EntryName), Val(other.Val) {}
-};
-template <class T1, class T2> struct pair { T1 first; T2 second; pair(const T1& a, const T2& b) : first(a), second(b) {} };
-struct SRecord { const char* key; const char* group; const char* entry; long val; int liveAtPush; };
-static SRecord g_pushed[4]; static int g_pushes = 0; static bool* g_dirtyAtPush = 0; static bool g_dirtyBefore = true;
-template <class T> struct vector {
-    void* _M_start; void* _M_finish; void* _M_end_of_storage;
-    void push_back(const T& v)
-    {
-        SRecord r = { v.first.m_pData, v.second.GroupName.m_pData, v.second.EntryName.m_pData, v.second.Val, g_live };
-        g_pushed[g_pushes++] = r; if (g_dirtyAtPush) g_dirtyBefore = *g_dirtyAtPush;
-    }
-};
-struct CCompareString { };
-template <class K, class V, class C> class CVectorMap { public:
-    vector< pair<K, V> > Data; C Compare; bool Dirty;
-    void Add(const K& key, const V& value) { Data.push_back(pair<K, V>(key, value)); Dirty = true; }
-};
-class CSymbolMap { public:
-    long _padding_; CVectorMap<CCharString, CSymbolInfo, CCompareString> SLONGMap; CCharStringSet NamesUsed; bool CheckForDuplicateSymbols;
-    void AddSymbolDirty(const CCharString& group, const CCharString& name, long val);
-};
-void CSymbolMap::AddSymbolDirty(const CCharString& group, const CCharString& name, long val)
-{
-    if (CheckForDuplicateSymbols)
-        NamesUsed.insert(name);
-    SLONGMap.Add(name, CSymbolInfo(group, name, val));
-}
 int main()
 {
-    CCharString n("Sword"); CCharString g("Weapons"); (void)g;
-    int base = g_live;
-    CSymbolMap m; std::memset(&m, 0, sizeof(m)); g_dirtyAtPush = &m.SLONGMap.Dirty;
-    m.CheckForDuplicateSymbols = false; m.AddSymbolDirty(g, n, 7);
-    if (m.NamesUsed.m_count != 0 || g_pushes != 1 || !m.SLONGMap.Dirty || g_dirtyBefore || g_live != base) { std::printf("009e54e0_TEST FAIL\n"); return 1; }
-    const char* wantGroup = g.m_pData;
-    if (g_pushed[0].key != n.m_pData || g_pushed[0].entry != n.m_pData || g_pushed[0].group != wantGroup || g_pushed[0].val != 7
-        || g_pushed[0].liveAtPush != base + 5) { std::printf("009e54e0_TEST FAIL\n"); return 1; }
-    m.SLONGMap.Dirty = false; m.CheckForDuplicateSymbols = true; m.AddSymbolDirty(g, n, 7);
-    if (m.NamesUsed.m_count != 1 || m.NamesUsed.m_last != n.m_pData || g_pushes != 2 || !m.SLONGMap.Dirty || g_live != base) { std::printf("009e54e0_TEST FAIL\n"); return 1; }
-    std::printf("009e54e0_TEST PASS\n");
+    static const char* const names[] = { "", "OBJECT_APPLE", "X" };
+    for (int n = 0; n < 3; ++n) for (int check = 0; check < 2; ++check) for (int room = 0; room < 3; ++room) for (int k = -1; k < 2; ++k) {
+        ++g_case;
+        Entry e[4]; memset(e, 0xEE, sizeof e); Map m, was; memset(&m, 0x44, sizeof m); m.first = e; m.last = e + 1; m.end = e + 1 + room; m.sorted = 0; m.check = (unsigned char)check; was = m;
+        char* name = (char*)names[n]; char* group = (char*)"SOME_GROUP"; g_map = &m; g_name = &name; g_n = names[n]; g_g = group; g_value = k * 70000; g_inserts = g_over = g_live = g_bad = 0;
+        row(&m, 0, &group, &name, g_value);
+        CHECK(g_bad == 0 && g_inserts == check && g_over == (room == 0) && g_live == (room ? 3 : 0) && name == names[n]);
+        if (room) { CHECK(!strcmp(Text(e[1].name), g_n) && !strcmp(Text(e[1].group), g_g) && !strcmp(Text(e[1].entry), g_n) && e[1].value == g_value); free(e[1].name); free(e[1].group); free(e[1].entry); memset(&e[1], 0xEE, sizeof e[1]); was.last = e + 2; }
+        was.sorted = 1; CHECK(memcmp(&m, &was, sizeof m) == 0); for (int b = 0; b < (int)sizeof e; ++b) CHECK(((unsigned char*)e)[b] == 0xEE);
+    }
+    puts("009e54e0_TEST PASS");
     return 0;
 }

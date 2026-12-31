@@ -1,0 +1,7 @@
+# leaf ?AddSymbolDirty@CSymbolMap@@QAEXABVCCharString@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CSymbolInfo@@QAE@ABVCCharString@@0J@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CSymbolInfo@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CSymbolInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??1?$pair@VCCharString@@UCSymbolInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0?$pair@VCCharString@@UCSymbolInfo@@@@QAE@ABVCCharString@@ABUCSymbolInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	106	-	n	n	?Add@?$CVectorMap@VCCharString@@UCSymbolInfo@@UCCompareString@@@@QAEXABVCCharString@@ABUCSymbolInfo@@@Z

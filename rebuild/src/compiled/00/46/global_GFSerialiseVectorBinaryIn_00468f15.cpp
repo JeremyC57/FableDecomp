@@ -1,5 +1,5 @@
 // GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, vector<CRGBColour>& out) -- read the element count, resize the colour vector, then read every colour in place
-// Leaf: GFSerialiseVectorBinaryIn
+// Leaf: ??$GFSerialiseVectorBinaryIn@VCRGBColour@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00468F15, 144 bytes, `ret` (__fastcall: the stream in ecx, the vector in edx).
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (slow path of the inlined count Read),
 //   vector<CRGBColour>::resize(n, const CRGBColour&) @ 0x00468FA5, CDataInputStream::ReadColour() @ 0x009945E0 (hidden result).
@@ -58,18 +58,8 @@ struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
             ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
     }
 };
-namespace std {
-template <class T> class vector {
-public:
-    T* _M_start;                    // +0x00
-    T* _M_finish;                   // +0x04
-    T* _M_end_of_storage;           // +0x08
-    void resize(unsigned int newSize, const T& x);                     // 0x00468FA5
-    void resize(unsigned int newSize) { resize(newSize, T()); }
-    T* begin() { return _M_start; }
-    T& operator[](unsigned int n) { return *(begin() + n); }
-};
-}
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // resize(n, value) is called
+#include "stlport/fable_containers.h"
 template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<CRGBColour> {
     FABLE_FORCEINLINE void TransferBinaryIn(CMemoryDataInputStreamReader& stream, CRGBColour* value) const { *value = stream.ReadColour(); }
@@ -81,8 +71,9 @@ FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out
     *out = value;
 }
 template <class T>
-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, std::vector<T>& out)
+void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& input, std::vector<T>& out)
 {
+    CMemoryDataInputStreamReader& stream = static_cast<CMemoryDataInputStreamReader&>(input);
     CPersistTraits<T> traits;
     long count;
     ReadCount(stream, &count);
@@ -90,4 +81,4 @@ void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, 
     for (long i = 0; i < count; ++i)
         traits.TransferBinaryIn(stream, &out[i]);
 }
-template void __fastcall GFSerialiseVectorBinaryIn<CRGBColour>(CMemoryDataInputStreamReader& stream, std::vector<CRGBColour>& out);
+template void __fastcall GFSerialiseVectorBinaryIn<CRGBColour>(CMemoryDataInputStream& input, std::vector<CRGBColour>& out);

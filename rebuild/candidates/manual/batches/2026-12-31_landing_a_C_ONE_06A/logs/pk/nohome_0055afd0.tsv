@@ -1,0 +1,5 @@
+??1CUIDefPointer@@QAE@XZ
+??CCUIDefPointer@@QBEPAUCUIDef@@XZ
+?DecRef@CIVRefCount@@QAEXXZ
+?GetRefCount@CIVRefCount@@QBEJXZ
+?Release@CUIDef@@QAEXXZ

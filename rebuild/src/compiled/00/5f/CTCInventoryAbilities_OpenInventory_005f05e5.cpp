@@ -51,15 +51,9 @@ class CCharStringData;
 class CCharString { public:
     CCharStringData* PStringData;
 };
-struct CCharStringVector {                                  // STLport vector<CCharString>
-    CCharString* _M_start;
-    CCharString* _M_finish;
-    CCharString* _M_end_of_storage;
-    CCharStringVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CCharStringVector();                                   // 0x00414EA0
-    CCharString* begin() { return _M_start; }
-    CCharString* end() { return _M_finish; }
-};
+namespace std { template<> vector<CCharString>::~vector(); }   // 0x00414EA0, out of line
+typedef std::vector<CCharString> CCharStringVector;
+enum EHeroAbility;
 class CDefinitionManager
 {
 public:
@@ -124,8 +118,8 @@ public:
 }
 
 class CTCInventoryAbilities : public NInventory::CTCInventoryBase {
+    void AddAbilityToCorrectList(EHeroAbility ability, CCharStringVector& toGive, CCharStringVector& toTake) const;   // 0x005EEFB7 (private, const: both PDBs)
 public:
-    void AddAbilityToCorrectList(long ability, CCharStringVector* toGive, CCharStringVector* toTake);   // 0x005EEFB7
     virtual void OpenInventory();                           // slot 30: RTTI CTCInventoryAbilities 0x01256AD4 slot 30 = 0x005F05E5
 };
 
@@ -134,7 +128,7 @@ void CTCInventoryAbilities::OpenInventory()
     CCharStringVector toGive;
     CCharStringVector toTake;
     for (long ability = 1; ability < 20; ++ability)
-        AddAbilityToCorrectList(ability, &toGive, &toTake);
+        AddAbilityToCorrectList((EHeroAbility)ability, toGive, toTake);
     CGameDefinitionManager& defs = CGameDefinitionManager::Get();
     for (CCharString* it = toGive.begin(); it != toGive.end(); ++it) {
         long defIndex = defs.GetDefGlobalIndexFromName(*it);

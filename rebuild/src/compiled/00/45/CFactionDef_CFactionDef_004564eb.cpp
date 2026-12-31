@@ -6,6 +6,9 @@
 //   engine/CParentDefClassBase.h retail model.
 // Layout: Ego_r.pdb CFactionDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
 //   are smaller than the Ego_r Dinkumware ones). No engine header models CFactionDef, so it is declared here.
+// Size mode: 0x004564EB is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE   // ~vector<CCharString> is called at 0x00414EA0
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #include "engine/CParentDefClassBase.h"

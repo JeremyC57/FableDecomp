@@ -1,0 +1,6 @@
+# leaf ?OnRightClicked@CClickable@NUISystem@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CIVRefCount@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CIVRefCount@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Release@CUIDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CUIDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCUIDefPointer@@QBEPAUCUIDef@@XZ

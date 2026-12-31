@@ -17,7 +17,7 @@
 //   CDataInputStream::ReadString 0x00996BE0, CCharString::LoadFromFile 0x0099F2E0, the inline CStringParser(const CCharString&, ...)
 //   (Init 0x009B9530) and its implicit destructor, CPersistContext(CStringParser&, ...) 0x009BADD0, Transfer<CCharString> 0x004109A0
 //   (through the inline two-argument Transfer + GetDefaultVal<CCharString>()), CCharString::ToWideString 0x0099E480, the expanded
-//   push_back (copy 0x0099B720, _M_insert_overflow 0x00412330), sort<CWideString*, less<CWideString> > 0x004977D0 (__fastcall).
+//   push_back (copy 0x0099B720, _M_insert_overflow 0x00412330), sort<CWideString*, NGameComponentHelpers::CCaseInsensitiveStringCompare> 0x004977D0 (__fastcall).
 // Shape (chunk 2010): shared headers only (hdr/ overlay opt-ins CAFILE_SCANNEXTFILE, CDISKFILEWIN32_ISOPEN_INLINE; INLINE_CTOR from
 //   chunk 2001). The "." test is a named bool of its own statement (its two string temporaries die before the IsPathFile test,
 //   0x00495AFB..0x00495B0F); one `!a && !b` condition keeps conditional-destruction flags instead. The profile file is opened with
@@ -50,6 +50,7 @@
 #include "engine/CPersistContext.h"
 #include <string.h>
 
+#include "engine/NGameComponentHelpers_CCaseInsensitiveStringCompare.h"
 #define FABLE_RETAIL_CFRONTENDGAMECOMPONENT_GETPROFILENAMES
 #include "engine/CFrontendGameComponent.h"
 
@@ -99,5 +100,5 @@ void CFrontendGameComponent::GetProfileNames(std::vector<CWideString>& names)
         }
         found = CAFile::ScanNextFile(pattern, handle, fileName);
     }
-    std::sort(names.begin(), names.end(), std::less<CWideString>());
+    std::sort(names.begin(), names.end(), NGameComponentHelpers::CCaseInsensitiveStringCompare());
 }

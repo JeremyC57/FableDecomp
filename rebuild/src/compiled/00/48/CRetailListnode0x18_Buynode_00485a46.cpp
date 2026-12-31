@@ -1,28 +1,15 @@
-#pragma optimize("s",on)
-// Leaf: Buynode
-// CRetailList_node0x18::Buynode(const T&) -- malloc a 0x18-byte node and copy-construct the 8-byte value at +0x10 in place
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00485A46, oracle length 33 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push 0x18 ; call malloc ; mov esi,eax ; pop ecx ; lea ecx,[esi+0x10] ; test ecx,ecx ; je S ; push [esp+8] ; call T::T(const T&) ; S: mov eax,esi ; pop esi ; ret 4
-// Retail std::list node factory: one malloc'd node (malloc @ 0x00BFEA0E) whose value is
-// copy-constructed in place with placement new (hence the null test on the value address) by the
-// out-of-line copy constructor @ 0x004853BD; the node is returned. `this` (the list) is unused.
-// The element type is not recoverable beyond its 8-byte size. One of 28 bodies.
-#include <new>
-extern "C" void* __cdecl malloc(unsigned int size);
+// std::_Rb_tree<CWideString, pair<const CWideString, bool>, ...>::_M_create_node(const value_type& x) -- a new tree node with a copy of the value
+// Leaf: ?_M_create_node@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@_N@std@@@2@ABU?$pair@$$CBVCWideString@@_N@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00485A46, 33 bytes, `ret 4`. Its caller is _M_insert 0x00485BF0 of the same tree (CTCInGameMenu::Signatures).
+// Callees: malloc 0x00BFEA0E, the pair's copy constructor 0x004853BD.
+// Name: the STLport 4.6 form (_tree.h: protected, _Construct inlined); no PDB name set lists the instance.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_MAP
+#include "fable_string.h"
+#include "stlport/fable_map.h"
 
-struct CRetailList_node0x18 {
-    struct value_type { unsigned char _body[0x8]; value_type(const value_type& other); };   // copy ctor 0x004853BD
-    struct node { node* next; node* prev; unsigned char _gap[0x8]; value_type value; };
-    node* head;
-    node* Buynode(const value_type& value);
-};
-
-CRetailList_node0x18::node* CRetailList_node0x18::Buynode(const value_type& value)
-{
-    node* n = (node*)malloc(sizeof(node));
-    new (&n->value) value_type(value);
-    return n;
-}
+typedef std::pair<const CWideString, bool> CSignature;
+typedef std::_Rb_tree<CWideString, CSignature, std::_Select1st<CSignature>, std::less<CWideString>, std::allocator<CSignature> > CSignatureTree;
+template std::_Rb_tree_node<CSignature>* CSignatureTree::_M_create_node(const CSignature&);
