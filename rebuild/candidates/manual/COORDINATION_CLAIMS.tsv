@@ -6717,3 +6717,5 @@ date	account	item	kind	status	note
 2026-12-31	A	engine/CTCTrophy.h	naming	released	C_ONE_12A has landed
 2026-12-31	A	00431020,00431102,0043314a,0045228f,004fde80,005079c0,00675e20	naming	landed	C_ONE_06D has landed (119b0160e8)
 2026-12-31	A	engine/CPersistTraits.h,engine/CRegion.h	naming	released	C_ONE_06D has landed
+2026-12-31	A	libpk/CAmbientEventItem.h	naming	claimed	C_ONE_12C (ED6): one declaration behind a new switch that is off by default
+2026-12-31	A	engine/CSalBaseVoice.h,engine/CSalSwBaseVoice.h	naming	released	not changed by C_ONE_12C
