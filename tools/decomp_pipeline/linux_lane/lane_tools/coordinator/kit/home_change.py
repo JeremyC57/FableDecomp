@@ -400,6 +400,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00b93eb0',   # NOT inline in retail: the constructor of CEngineSceneGrid is engine_scene_grid.cpp 208-211; pick-any only because CEngineSceneMap::ResizeLevels (0x00B94540, same .cpp file) has it in place in Fable.exe (0x00B94593-0x00B94602), so its object holds an identical copy; strong again when the two are one unit (C_ONE_16)
        '00456531', '00a16d50',   # ??1CFactionDef and ??0CNavQuadTreeMap: COMPGEN in the type records of Ego_r and FableWin (C_ONE_06)
        '00a2d090',   # ~CMeshBankStateBlock::CAnimationStateBlock: COMPGEN in Ego_r and FableWin (C_ONE_06)
+       '0043f450', '004364c0',   # C_ONE_06B (2026-12-31): 0043f450 is CEnginePrimitiveHandle's copy constructor, compiler-generated (COMPGEN) in the type records of the PDBs, no source line; 004364c0 is CDisplayEngine::GetScreenFadeOutAlpha, inline in display_engine.hpp:119 (FableWin.pdb), expanded in Fable.exe at 004393a0
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
