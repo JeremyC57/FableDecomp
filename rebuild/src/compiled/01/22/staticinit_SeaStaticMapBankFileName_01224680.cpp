@@ -17,4 +17,5 @@
 //   both PDBs run SeaStaticMapBankFileName, WaterStaticMapBankFileName, CommonStaticMapHeaderEntryName = retail 0x01224680 ..
 //   0x012246C0 (__ENGINE_SEA_STATIC_MAP_BANK_FILE__ ..); Anniv360 Test PDB (third source): S_LDATA32 CCharString (internal
 //   linkage: file statics). Was g_CCharString_01436ec4.
-static CCharString SeaStaticMapBankFileName("__ENGINE_SEA_STATIC_MAP_BANK_FILE__", -1);    // 0x01436EC4 (internal linkage)
+// Linkage: the PDBs record this object as file-local (S_LDATA32, no public symbol); it is external here because the rows that use it are files of their own.
+CCharString SeaStaticMapBankFileName("__ENGINE_SEA_STATIC_MAP_BANK_FILE__", -1);    // 0x01436EC4

@@ -18,5 +18,6 @@
 //   = retail 0x0121F810 ("weapon_pos_left_foot"), 0x0121F830 ("weapon_pos_right_foot"); Anniv360 Test PDB (third source):
 //   S_LDATA32 CCharString (internal linkage). Was g_CCharString_013baff8.
 namespace NCombatActionHelpers {
-static CCharString WeaponPosRightFootHelperName("weapon_pos_right_foot", -1);    // 0x013BAFF8 (internal linkage)
+// Linkage: the PDBs record this object as file-local (S_LDATA32, no public symbol); it is external here because the rows that use it are files of their own.
+CCharString WeaponPosRightFootHelperName("weapon_pos_right_foot", -1);    // 0x013BAFF8
 }

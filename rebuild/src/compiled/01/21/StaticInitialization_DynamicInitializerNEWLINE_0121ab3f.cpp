@@ -20,5 +20,5 @@
 #include "fable_string.h"      // CWideString: CWideString(const wchar_t*) @ 0x0099B6B0, ~CWideString @ 0x0099B510
 
 namespace {
-const CWideString NEWLINE(L"\n");                          // 0x013B8BA8
+extern const CWideString NEWLINE(L"\n");                          // 0x013B8BA8
 }

@@ -11,11 +11,11 @@
 // Model: JACK_TOTAL_DURATION is an anonymous-namespace object of the same retail TU (its own row is 0x0121F780), so it is
 //   defined here, in retail order, before this one: VC7.1 then numbers the two initializers `_$E1` and `_$E3` (the even numbers
 //   are reserved for atexit thunks), so this row's leaf is `_$E3`. Both objects are written at run time (above): not const.
-// Data: 0x01388A7C / 0x01388A80 -- see 0x0121F780 (descriptive g_01388a7c / g_01388a80, the latter as the landed 0x0121F7C0 binds it).
-extern long g_01388a7c;                                  // 0x01388A7C (descriptive; .data, initial 60)
-extern long g_01388a80;                                  // 0x01388A80 (descriptive, as bound by the landed 0x0121F7C0; .data, initial 40)
-
+// Data: 0x01388A7C / 0x01388A80 are `anonymous namespace'::JACK_FLASH_DURATION and JACK_POWERUP_DURATION (publics ?JACK_FLASH_DURATION@?A0xcee9a82c@@3JA and
+//   ?JACK_POWERUP_DURATION@?A0xcee9a82c@@3JA in the PDBs); ego_r.exe and FableWin.exe hold 60 and 40 there, as Fable.exe does.
 namespace {
-long JACK_TOTAL_DURATION = g_01388a7c + g_01388a80;      // 0x013BAFD8 (row 0x0121F780)
-long JACK_GLOW_START_FRAME = JACK_TOTAL_DURATION - g_01388a80;   // 0x013BAFDC
+extern long JACK_FLASH_DURATION;                         // 0x01388A7C (.data, initial 60)
+extern long JACK_POWERUP_DURATION;                       // 0x01388A80 (.data, initial 40)
+long JACK_TOTAL_DURATION = JACK_FLASH_DURATION + JACK_POWERUP_DURATION;      // 0x013BAFD8 (row 0x0121F780)
+long JACK_GLOW_START_FRAME = JACK_TOTAL_DURATION - JACK_POWERUP_DURATION;   // 0x013BAFDC
 }

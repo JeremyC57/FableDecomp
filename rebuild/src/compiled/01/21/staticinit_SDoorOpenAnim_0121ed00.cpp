@@ -18,5 +18,5 @@
 //   (DOOR_OPEN), 0x0121ED20 (DOOR_CLOSE), 0x0121ED40 (CLOCKHAND_TURN). Anniv360 Test PDB (third source): S_LDATA32 CCharString
 //   SDoorOpenAnim (internal linkage). Was g_DoorOpenAnimName.
 namespace {
-const CCharString SDoorOpenAnim("DOOR_OPEN", -1);    // 0x013BAD34
+extern const CCharString SDoorOpenAnim("DOOR_OPEN", -1);    // 0x013BAD34
 }

@@ -20,5 +20,5 @@
 //   const. Anniv360 Test PDB (third source): S_LDATA32 CCharString AUGMENTATIONS_MENU_ENTRY_NAME (internal linkage). Was
 //   g_CCharString_013b8bc0.
 namespace {
-const CCharString AUGMENTATIONS_MENU_ENTRY_NAME("Augmentations_Menu_Entry_Name", -1);    // 0x013B8BC0
+extern const CCharString AUGMENTATIONS_MENU_ENTRY_NAME("Augmentations_Menu_Entry_Name", -1);    // 0x013B8BC0
 }

@@ -20,5 +20,5 @@
 //   const. Anniv360 Test PDB (third source): S_LDATA32 CCharString AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M (internal linkage).
 //   Was g_CCharString_013b8bb8.
 namespace {
-const CCharString AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M("Augmentations_Left_Description_M", -1);    // 0x013B8BB8
+extern const CCharString AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M("Augmentations_Left_Description_M", -1);    // 0x013B8BB8
 }

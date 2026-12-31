@@ -17,4 +17,6 @@
 //   (0x0400AF10/0x0400B510); both PDBs list GNullName twice (Ego_r: before CSymbolMap::CurrentFilename and before
 //   CCRCSymbolMap::CurrentFilename); retail 0x01224170 -> 0x01224190 and 0x012242D0 -> 0x012242F0 run the same pairs; literal
 //   "NULL"; Anniv360 Test PDB (third source): two S_LDATA32 CCharString (internal linkage). Was g_CCharString_013caa30.
-static CCharString GNullName("NULL", -1);    // 0x013CAA30 (internal linkage)
+// Linkage: the PDBs record this object as file-local (S_LDATA32, no public symbol); it is external here because the rows that use it are files of their own.
+// The PDBs list a second file-local GNullName: 0x013D27E4 (row 0x012242D0), which stays static.
+CCharString GNullName("NULL", -1);    // 0x013CAA30

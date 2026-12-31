@@ -20,5 +20,5 @@
 //   const. Anniv360 Test PDB (third source): S_LDATA32 CCharString AUG_DESCRIPTION_STRING (internal linkage). Was
 //   g_CCharString_013b8bb0.
 namespace {
-const CCharString AUG_DESCRIPTION_STRING("Augmentation_Descriptions", -1);    // 0x013B8BB0
+extern const CCharString AUG_DESCRIPTION_STRING("Augmentation_Descriptions", -1);    // 0x013B8BB0
 }

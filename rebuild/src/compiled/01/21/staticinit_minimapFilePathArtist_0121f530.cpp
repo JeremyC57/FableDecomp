@@ -17,4 +17,5 @@
 //   both PDBs name minimapFilePathArtist, minimapFilePathProgmr (no namespace) = retail 0x0121F530 / 0x0121F550, the Artist /
 //   Progmr map paths; Anniv360 Test PDB (third source) has them as S_LDATA32 CWideString (internal linkage: file statics). Was
 //   g_CWideString_013baf38.
-static CWideString minimapFilePathArtist(L"Data\\Levels\\Maps\\Artist\\");    // 0x013BAF38 (internal linkage)
+// Linkage: the PDBs record this object as file-local (S_LDATA32, no public symbol); it is external here because the rows that use it are files of their own.
+CWideString minimapFilePathArtist(L"Data\\Levels\\Maps\\Artist\\");    // 0x013BAF38

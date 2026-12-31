@@ -1,0 +1,29 @@
+orphan check: 23 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13109 live self addresses added)
+orphan check: 23 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: 19 names no text rule can read, candidates from the symbol cache only: _AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M _AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R _AUGMENTATIONS_MENU_ENTRY_NAME _AUG_DESCRIPTION_STRING _CommonStaticMapHeaderEntryName
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?BOASTING_DRUM_DEF_NAME@?A0x@@3VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?BOASTING_POSITION_NAME_PREFIX@?A0x@@3VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_01388a7c@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_01388a80@@3JA: 0 landed objects define or reference it, 0 not cleared
+  _AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M: 0 landed objects define or reference it, 0 not cleared
+  _AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R: 0 landed objects define or reference it, 0 not cleared
+  _AUGMENTATIONS_MENU_ENTRY_NAME: 0 landed objects define or reference it, 0 not cleared
+  _AUG_DESCRIPTION_STRING: 0 landed objects define or reference it, 0 not cleared
+  _CommonStaticMapHeaderEntryName: 0 landed objects define or reference it, 0 not cleared
+  _DRESSING_SIGN_POST_DEF_NAME: 0 landed objects define or reference it, 0 not cleared
+  _MAIN_OWNED_SIGN_POST_DEF_NAME: 0 landed objects define or reference it, 0 not cleared
+  _MAIN_RENT_SIGN_POST_DEF_NAME: 0 landed objects define or reference it, 0 not cleared
+  _MAIN_SIGN_POST_DEF_NAME: 0 landed objects define or reference it, 0 not cleared
+  _NEWLINE: 0 landed objects define or reference it, 0 not cleared
+  _SDoorCloseAnim: 0 landed objects define or reference it, 0 not cleared
+  _SDoorOpenAnim: 0 landed objects define or reference it, 0 not cleared
+  _SeaStaticMapBankFileName: 0 landed objects define or reference it, 0 not cleared
+  _WEAPON_DESCRIPTION_STRING: 0 landed objects define or reference it, 0 not cleared
+  _WaterStaticMapBankFileName: 0 landed objects define or reference it, 0 not cleared
+  _WeaponPosLeftFootHelperName: 0 landed objects define or reference it, 0 not cleared
+  _WeaponPosRightFootHelperName: 0 landed objects define or reference it, 0 not cleared
+  _minimapFilePathArtist: 0 landed objects define or reference it, 0 not cleared
+  _minimapFilePathProgmr: 0 landed objects define or reference it, 0 not cleared

@@ -13,8 +13,6 @@
 //   [0x013BAFD8],ecx ; sub ecx,eax ; mov [0x013BAFDC],ecx ; mov [0x013BAFE0],eax`), the same three relations -- so the objects
 //   are not const, and the anonymous namespace makes that activation code part of this TU.
 //   Catalog row "_gapscan::sub_0121f780" carried no name.
-// Data: 0x01388A7C / 0x01388A80 are two statically initialised longs of the same mode code (.data, 60 and 40; 0x01388A84 = 10
-//   is their third neighbour), rewritten by the activation above. No PDB names them (no dynamic initializer): descriptive
-//   g_01388a7c (new) and g_01388a80 (the spelling the landed 0x0121F7C0 already binds: one address, one name). Declared
-//   extern because their real (possibly anonymous-namespace) spelling is unproven.
+// Data: 0x01388A7C / 0x01388A80 are two statically initialised longs of the same mode code (.data, 60 and 40), rewritten by the activation above:
+//   `anonymous namespace'::JACK_FLASH_DURATION and JACK_POWERUP_DURATION (publics in the PDBs; the same values in ego_r.exe and FableWin.exe).
 #include "../src/compiled/01/21/global_EJACKGLOWSTARTFRAME_0121f7a0.cpp"

@@ -20,5 +20,5 @@
 //   const. Anniv360 Test PDB (third source): S_LDATA32 CCharString WEAPON_DESCRIPTION_STRING (internal linkage). Was
 //   g_CCharString_013b8bac.
 namespace {
-const CCharString WEAPON_DESCRIPTION_STRING("Weapon_Descriptions", -1);    // 0x013B8BAC
+extern const CCharString WEAPON_DESCRIPTION_STRING("Weapon_Descriptions", -1);    // 0x013B8BAC
 }

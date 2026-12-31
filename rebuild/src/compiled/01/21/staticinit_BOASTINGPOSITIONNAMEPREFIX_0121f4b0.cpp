@@ -19,5 +19,5 @@
 //   ("OBJECT_HERO_BOASTING_PODIUM_DRUM_01"), 0x0121F4F0 (tree). Anniv360 Test PDB (third source): S_LDATA32 CCharString
 //   BOASTING_POSITION_NAME_PREFIX (internal linkage). Was g_CCharString_013baf24.
 namespace {
-CCharString BOASTING_POSITION_NAME_PREFIX("BOASTING_DRUM_POINT_", -1);    // 0x013BAF24
+extern const CCharString BOASTING_POSITION_NAME_PREFIX("BOASTING_DRUM_POINT_", -1);    // 0x013BAF24
 }

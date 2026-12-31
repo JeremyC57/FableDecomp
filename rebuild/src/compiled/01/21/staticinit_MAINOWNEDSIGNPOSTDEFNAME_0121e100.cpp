@@ -19,5 +19,5 @@
 //   (OBJECT_BUYABLE_HOUSE_{MAIN,DRESSING,OWNED,RENT}_SIGNPOST); landed binders spell them const. Anniv360 Test PDB (third
 //   source): S_LDATA32 CCharString MAIN_OWNED_SIGN_POST_DEF_NAME (internal linkage). Was g_CCharString_013bab00.
 namespace {
-const CCharString MAIN_OWNED_SIGN_POST_DEF_NAME("OBJECT_BUYABLE_HOUSE_OWNED_SIGNPOST", -1);    // 0x013BAB00
+extern const CCharString MAIN_OWNED_SIGN_POST_DEF_NAME("OBJECT_BUYABLE_HOUSE_OWNED_SIGNPOST", -1);    // 0x013BAB00
 }

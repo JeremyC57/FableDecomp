@@ -19,5 +19,5 @@
 //   ("OBJECT_HERO_BOASTING_PODIUM_DRUM_01"), 0x0121F4F0 (tree). Anniv360 Test PDB (third source): S_LDATA32 CCharString
 //   BOASTING_DRUM_DEF_NAME (internal linkage). Was g_CCharString_013baf28.
 namespace {
-CCharString BOASTING_DRUM_DEF_NAME("OBJECT_HERO_BOASTING_PODIUM_DRUM_01", -1);    // 0x013BAF28
+extern const CCharString BOASTING_DRUM_DEF_NAME("OBJECT_HERO_BOASTING_PODIUM_DRUM_01", -1);    // 0x013BAF28
 }
