@@ -1,0 +1,309 @@
+address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_in_objects_at_HEAD	note
+006dba50	?IsValidPosition@CDataInputStream@@SA_N_J@Z	41	not found	-	15	1	other bytes at HEAD: 1 object(s), e.g. 004eb2b8: not found 
+006dba50	?Read@CDataInputStream@@QAEXPAXJ@Z	112	found	00401570	16	15	other bytes at HEAD: 13 object(s), e.g. 00a98af0: not found  | 1 object(s), e.g. 004eb2b8: not found  | 1 object(s), e.g. 00476e3e: not found 
+006dba50	??$ReadType@J@CDataInputStream@@QAEJXZ	92	found	00403980 00403aa0 00405740 004058a0	3	1	other bytes at HEAD: 1 object(s), e.g. 00476e3e: not found 
+006dba50	??0?$CPersistTraits@VCDefString@@@@QAE@XZ	9	found	00415b30 0042d9d0 006733e0 007e37c0 and 2 more	0	1	other bytes at HEAD: 1 object(s), e.g. 00465852: too short 
+006dba50	??0?$CPersistTraits@J@@QAE@XZ	9	found	00406120 00406150 0040e010 0040e0b0 and 92 more	3	3	other bytes at HEAD: 3 object(s), e.g. 0046c3b9: too short  ; HEAD's object of this row has it with other bytes
+006dba50	?insert@?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJVCDefString@@@2@@Z	22	found	006db710	0	0	-
+006dba50	??$?0JVCDefString@@@?$pair@$$CBJVCDefString@@@std@@QAE@ABU?$pair@JVCDefString@@@1@@Z	19	found	00405c90 00405cd0 0042d760 00437140 and 90 more	0	0	-
+006dba50	?ReadSLONG@CDataInputStream@@QAEJXZ	92	found	00403980 00403aa0 00405740 004058a0	3	1	other bytes at HEAD: 1 object(s), e.g. 00476e3e: not found 
+006eab00	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	not found	-	105	7	other bytes at HEAD: 7 object(s), e.g. 0047fe83: not found 
+006eab00	??$_Construct@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YAXPAPAVCProng@CDefendingCombatantInfo@@ABQAV12@@Z	17	not found	-	0	0	-
+006eab00	?size@?$vector@PAVCProng@CDefendingCombatantInfo@@V?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@@std@@QBEIXZ	9	found	0040d450 0040d460 0040da50 0042f790 and 98 more	0	0	-
+006eab00	?_M_set@?$vector@PAVCProng@CDefendingCombatantInfo@@V?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAPAVCProng@CDefendingCombatantInfo@@00@Z	23	found	0040d970 0040d9d0 0040da60 0040daf0 and 401 more	0	0	-
+006eab00	?allocate@?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@QAEPAPAVCProng@CDefendingCombatantInfo@@IPBX@Z	28	found	0040d990 0040da80 0040dfb0 00419e90 and 103 more	0	0	-
+006eab00	?deallocate@?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@QAEXPAPAVCProng@CDefendingCombatantInfo@@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	0	0	-
+006eab00	??$max@I@std@@YAABIABI0@Z	17	not found	-	135	21	other bytes at HEAD: 13 object(s), e.g. 0047fe83: not found  | 8 object(s), e.g. 00467465: not found 
+006eab00	??$fill_n@PAPAVCProng@CDefendingCombatantInfo@@IPAV12@@std@@YAPAPAVCProng@CDefendingCombatantInfo@@PAPAV12@IABQAV12@@Z	29	not found	-	0	0	-
+006eab00	??$__destroy_aux@PAPAVCProng@CDefendingCombatantInfo@@@std@@YAXPAPAVCProng@CDefendingCombatantInfo@@0ABU__true_type@0@@Z	1	too short	-	0	0	-
+006eab00	??$__destroy@PAPAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YAXPAPAVCProng@CDefendingCombatantInfo@@00@Z	1	too short	-	0	0	-
+006eab00	??$_Destroy@PAPAVCProng@CDefendingCombatantInfo@@@std@@YAXPAPAVCProng@CDefendingCombatantInfo@@0@Z	1	too short	-	0	0	-
+006eab00	?_M_clear@?$vector@PAVCProng@CDefendingCombatantInfo@@V?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXXZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	0	0	-
+006f25a0	??0__true_type@std@@QAE@XZ	3	too short	-	183	0	-
+006f25a0	?size@?$vector@PAVCProng@CDefendingCombatantInfo@@V?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@@std@@QBEIXZ	9	found	0040d450 0040d460 0040da50 0042f790 and 98 more	0	0	-
+006f25a0	?_M_set@?$vector@PAVCProng@CDefendingCombatantInfo@@V?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAPAVCProng@CDefendingCombatantInfo@@00@Z	23	found	0040d970 0040d9d0 0040da60 0040daf0 and 401 more	0	0	-
+006f25a0	?allocate@?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@QAEPAPAVCProng@CDefendingCombatantInfo@@IPBX@Z	28	found	0040d990 0040da80 0040dfb0 00419e90 and 103 more	0	0	-
+006f25a0	?deallocate@?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@QAEXPAPAVCProng@CDefendingCombatantInfo@@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	0	0	-
+006f25a0	??$fill_n@PAPAVCProng@CDefendingCombatantInfo@@IPAV12@@std@@YAPAPAVCProng@CDefendingCombatantInfo@@PAPAV12@IABQAV12@@Z	29	not found	-	0	0	-
+006f25a0	??$__destroy_aux@PAPAVCProng@CDefendingCombatantInfo@@@std@@YAXPAPAVCProng@CDefendingCombatantInfo@@0ABU__true_type@0@@Z	1	too short	-	0	0	-
+006f25a0	??$__destroy@PAPAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YAXPAPAVCProng@CDefendingCombatantInfo@@00@Z	1	too short	-	0	0	-
+006f25a0	??$_Destroy@PAPAVCProng@CDefendingCombatantInfo@@@std@@YAXPAPAVCProng@CDefendingCombatantInfo@@0@Z	1	too short	-	0	0	-
+006f25a0	?_M_clear@?$vector@PAVCProng@CDefendingCombatantInfo@@V?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXXZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	0	0	-
+00749280	??0forward_iterator_tag@std@@QAE@XZ	3	too short	-	121	0	-
+00749280	??0bidirectional_iterator_tag@std@@QAE@XZ	3	too short	-	120	0	-
+00749280	??4?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAEAAU01@ABU01@@Z	42	found	00748730	0	1	other bytes at HEAD: 1 object(s), e.g. 00749280: found 00a3cb30 ; HEAD's object of this row has it with other bytes
+00749280	??$__copy_ptrs@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@PAU12@@std@@YAPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@00ABU__false_type@0@@Z	28	not found	-	0	0	-
+00749280	??$__destroy@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@U12@@std@@YAXPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@00@Z	33	not found	-	1	0	-
+00749280	??$_Destroy@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@std@@YAXPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@0@Z	33	not found	-	1	0	-
+008077b0	?GetType@CClass@@QBEKXZ	5	too short	-	17	0	-
+008077b0	??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z	20	found	0040d680 0043dd90 004478f0 004a7b60 and 66 more	16	1	other bytes at HEAD: 1 object(s), e.g. 0065ad37: not found 
+008077b0	?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	3	too short	-	47	0	-
+008077b0	?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ	27	found	00403e20 004044d0 0040d850 0040d8b0 and 418 more	19	10	other bytes at HEAD: 10 object(s), e.g. 0041e6d3: found 00419047 0041906e 00419518
+008077b0	??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ	27	found	00403e20 004044d0 0040d850 0040d8b0 and 418 more	19	10	other bytes at HEAD: 10 object(s), e.g. 0041e6d3: found 00419047 0041906e 00419518
+008077b0	??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	3	too short	-	28	0	-
+008077b0	?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ	19	found	004c32c0	17	0	-
+00811380	??0forward_iterator_tag@std@@QAE@XZ	3	too short	-	121	0	-
+00811380	??0bidirectional_iterator_tag@std@@QAE@XZ	3	too short	-	120	0	-
+00811380	??0?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	found	004035a0 0041c780 0043ca80 0043ccd0 and 733 more	26	0	-
+00811380	??D?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QBEABV?$CCountedPointer@VCEventBase@NEntityEvents@@@@XZ	6	too short	-	26	0	-
+00811380	??E?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAEAAU01@XZ	9	found	0043cb00 0043cb30 0048b0c0 004a7c40 and 188 more	1	0	-
+00811380	?begin@?$list@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@2@XZ	13	found	00429a85 0043eff0 0043f010 0048bce0 and 214 more	26	0	-
+00811380	?end@?$list@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@2@XZ	11	found	0043f000 0043f020 0047b440 0047b940 and 568 more	26	0	-
+00811380	??$find_if@U?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@VCIsEventOfTypeAfterFrame@NEntityEvents@@@std@@YA?AU?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@0@U10@0VCIsEventOfTypeAfterFrame@NEntityEvents@@@Z	40	not found	-	0	0	-
+00828cd0	?ShareData@?$CCountedPointer@VCRegionConnectionNode@@@@QAEXPAVCRegionConnectionNode@@PAVCCPPointerInfo@@@Z	67	found	00447920 004a88a0 004c1b60 0050d340 and 145 more	1	0	-
+00828cd0	??4?$CCountedPointer@VCRegionConnectionNode@@@@QAEAAV0@ABV0@@Z	72	found	00447ff0 004a9870 004c2500 0050f500 and 102 more	1	0	-
+00953bc0	??0__false_type@std@@QAE@XZ	3	too short	-	446	0	-
+00953bc0	?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ	24	found	00447610 0047b0c0 0047b170 004b6890 and 55 more	19	0	-
+00953bc0	??1?$allocator@VC3DVector@@@std@@QAE@XZ	1	too short	-	16	0	-
+00953bc0	??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	1	too short	-	12	0	-
+00953bc0	??0?$allocator@VC3DVector@@@std@@QAE@ABV01@@Z	5	too short	-	12	0	-
+00953bc0	?allocate@?$allocator@VC3DVector@@@std@@QAEPAVC3DVector@@IPBX@Z	31	found	00436230 00447ec0 0044b6e0 0047b450 and 104 more	5	0	-
+00953bc0	?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	14	1	other bytes at HEAD: 1 object(s), e.g. 00cbfb7d: found 0044ebe4 004d6ed0 0059a9f9
+00953bc0	??$_Construct@VC3DVector@@V1@@std@@YAXPAVC3DVector@@ABV1@@Z	29	not found	-	4	0	-
+00953bc0	??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z	1	too short	-	16	0	-
+00953bc0	?get_allocator@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBE?AV?$allocator@VC3DVector@@@2@XZ	7	too short	-	3	0	-
+00953bc0	??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	12	0	-
+00953bc0	??0?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@PAVC3DVector@@@Z	11	found	00404230 0040da40 0040dc30 0040f3f0 and 652 more	12	0	-
+00953bc0	??$__uninitialized_copy@PBVC3DVector@@PAV1@@std@@YAPAVC3DVector@@PBV1@0PAV1@ABU__false_type@0@@Z	49	not found	-	0	0	-
+00953bc0	??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z	1	too short	-	10	0	-
+00953bc0	??0?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@IABV?$allocator@VC3DVector@@@1@@Z	58	found	0047b7b0 0047b990 00673a50 006b56a0 and 6 more	3	0	-
+00953bc0	??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z	1	too short	-	10	0	-
+00953bc0	??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z	1	too short	-	9	0	-
+009ae6b0	??0CPersistContext@@QAE@XZ	3	too short	-	2	0	-
+009ae6b0	??1CPersistContext@@QAE@XZ	1	too short	-	6	0	-
+009ae6b0	?AddRef@CIVCountedPointeeBase@@QBEXXZ	4	too short	-	155	0	-
+009ae6b0	?PeekData@?$CBasicString@D@@QBEPBDXZ	3	too short	-	32	0	-
+009ae6b0	?GetLength@?$CBasicString@D@@QBEKXZ	4	too short	-	30	0	-
+009ae6b0	??0?$CDefPointer@VCDefClassBase@@@@QAE@ABV0@@Z	20	found	0040d680 0043dd90 004478f0 004a7b60 and 66 more	3	0	-
+009ae6b0	??A?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEAAPAVCInstantiatedDefInfo@CDefinitionManager@@I@Z	12	found	0040d710 0040e080 0040f110 0040f120 and 155 more	0	0	-
+009ae6b0	?size@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QBEIXZ	9	found	0040d450 0040d460 0040da50 0042f790 and 98 more	0	0	-
+009ae6b0	?Get@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ	3	too short	-	2	0	-
+009ae6b0	?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ	27	found	00403e20 004044d0 0040d850 0040d8b0 and 418 more	72	18	other bytes at HEAD: 18 object(s), e.g. 0041e6d3: found 00419047 0041906e 00419518
+009ae6b0	?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3	too short	-	56	0	-
+009ae6b0	?Assign@?$CDefPointer@VCDefClassBase@@@@AAEXPAVCDefPointeeBase@@@Z	48	not found	-	0	0	-
+009ae6b0	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	3	too short	-	89	0	-
+009ae6b0	?IsEmpty@CCharString@@QBE_NXZ	29	found	005281b0	1	4	other bytes at HEAD: 4 object(s), e.g. 009a6610: not found  ; HEAD's object of this row has it with other bytes
+009ae6b0	??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ	3	too short	-	1	0	-
+009ae6b0	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ	27	found	00403e20 004044d0 0040d850 0040d8b0 and 418 more	72	22	other bytes at HEAD: 18 object(s), e.g. 0041e6d3: found 00419047 0041906e 00419518 | 4 object(s), e.g. 007719c0: not found 
+009ae6b0	??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z	20	found	0040d680 0043dd90 004478f0 004a7b60 and 66 more	56	0	-
+009ae6b0	??$?4$$CBVCDefClassBase@@@?$CDefPointer@VCDefClassBase@@@@QAEAAV0@ABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	52	not found	-	0	0	-
+009c5310	?begin@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEPAVCBufferChunk@CFileInstaller@@XZ	3	too short	-	0	0	-
+009c7150	??0__false_type@std@@QAE@XZ	3	too short	-	446	0	-
+009c7150	??0forward_iterator_tag@std@@QAE@XZ	3	too short	-	121	0	-
+009c7150	??0bidirectional_iterator_tag@std@@QAE@XZ	3	too short	-	120	0	-
+009c7150	??$__copy@PAVCBufferChunk@CFileInstaller@@PAV12@H@std@@YIPAVCBufferChunk@CFileInstaller@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	39	found	0043e030 004cb4a0 0050e6e0 00526df0 and 32 more	0	0	-
+009c7150	??$__destroy@PAVCBufferChunk@CFileInstaller@@V12@@std@@YAXPAVCBufferChunk@CFileInstaller@@00@Z	21	not found	-	0	0	-
+009c7150	??0random_access_iterator_tag@std@@QAE@XZ	3	too short	-	154	0	-
+009c7150	??$__copy_ptrs@PAVCBufferChunk@CFileInstaller@@PAV12@@std@@YAPAVCBufferChunk@CFileInstaller@@PAV12@00ABU__false_type@0@@Z	52	not found	-	0	0	-
+009c7150	??$_Destroy@PAVCBufferChunk@CFileInstaller@@@std@@YAXPAVCBufferChunk@CFileInstaller@@0@Z	21	not found	-	0	0	-
+009c76d0	??0__false_type@std@@QAE@XZ	3	too short	-	446	0	-
+009c76d0	??0forward_iterator_tag@std@@QAE@XZ	3	too short	-	121	0	-
+009c76d0	??0bidirectional_iterator_tag@std@@QAE@XZ	3	too short	-	120	0	-
+009c76d0	?capacity@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QBEIXZ	9	found	004cb470 00565670 005df290 006c4a70 and 24 more	0	0	-
+009c76d0	?begin@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEPAVCBufferChunk@CFileInstaller@@XZ	3	too short	-	0	0	-
+009c76d0	?end@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEPAVCBufferChunk@CFileInstaller@@XZ	4	too short	-	0	0	-
+009c76d0	??0?$allocator@VCBufferChunk@CFileInstaller@@@std@@QAE@XZ	3	too short	-	0	0	-
+009c76d0	??1?$allocator@VCBufferChunk@CFileInstaller@@@std@@QAE@XZ	1	too short	-	0	0	-
+009c76d0	??1?$_STLP_alloc_proxy@PAVCBufferChunk@CFileInstaller@@V12@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAE@XZ	1	too short	-	0	0	-
+009c76d0	?deallocate@?$allocator@VCBufferChunk@CFileInstaller@@@std@@QAEXPAVCBufferChunk@CFileInstaller@@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	0	0	-
+009c76d0	??0?$allocator@VCBufferChunk@CFileInstaller@@@std@@QAE@ABV01@@Z	5	too short	-	0	0	-
+009c76d0	??$swap@PAVCBufferChunk@CFileInstaller@@@std@@YAXAAPAVCBufferChunk@CFileInstaller@@0@Z	19	not found	-	0	0	-
+009c76d0	??0?$_STLP_alloc_proxy@PAVCBufferChunk@CFileInstaller@@V12@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAE@ABV01@@Z	13	found	0043caf0 0043cb10 0047b080 004a8c60 and 283 more	0	0	-
+009c76d0	??$__destroy@PAVCBufferChunk@CFileInstaller@@V12@@std@@YAXPAVCBufferChunk@CFileInstaller@@00@Z	21	not found	-	0	0	-
+009c76d0	??$__copy@PAVCBufferChunk@CFileInstaller@@PAV12@H@std@@YIPAVCBufferChunk@CFileInstaller@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	39	found	0043e030 004cb4a0 0050e6e0 00526df0 and 32 more	0	0	-
+009c76d0	??0random_access_iterator_tag@std@@QAE@XZ	3	too short	-	154	0	-
+009c76d0	??1?$_Vector_base@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	0	0	-
+009c76d0	??0?$_STLP_alloc_proxy@PAVCBufferChunk@CFileInstaller@@V12@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAE@ABV?$allocator@VCBufferChunk@CFileInstaller@@@1@PAVCBufferChunk@CFileInstaller@@@Z	11	found	00404230 0040da40 0040dc30 0040f3f0 and 652 more	0	0	-
+009c76d0	??$swap@V?$_STLP_alloc_proxy@PAVCBufferChunk@CFileInstaller@@V12@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@@std@@YAXAAV?$_STLP_alloc_proxy@PAVCBufferChunk@CFileInstaller@@V12@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@0@0@Z	19	not found	-	0	0	-
+009c76d0	??$_Destroy@PAVCBufferChunk@CFileInstaller@@@std@@YAXPAVCBufferChunk@CFileInstaller@@0@Z	21	not found	-	0	0	-
+009c76d0	??$__copy_ptrs@PAVCBufferChunk@CFileInstaller@@PAV12@@std@@YAPAVCBufferChunk@CFileInstaller@@PAV12@00ABU__false_type@0@@Z	52	not found	-	0	0	-
+009c76d0	?swap@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEXAAV12@@Z	41	found	00512690 005126c0 005282d0 005e0180 and 24 more	0	0	-
+009c76d0	??1?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAE@XZ	37	found	009c70c0 009c70f0 009c7510	0	0	-
+009c76d0	??0?$_Vector_base@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAE@ABV?$allocator@VCBufferChunk@CFileInstaller@@@1@@Z	15	found	0040f2f0 00410450 00410530 00410540 and 752 more	0	0	-
+009c76d0	??1?$CArray@VCBufferChunk@CFileInstaller@@@@QAE@XZ	37	found	009c70c0 009c70f0 009c7510	0	0	-
+009c76d0	?clear@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEXXZ	13	found	009c7570	0	0	-
+009c76d0	??0?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAE@ABV?$allocator@VCBufferChunk@CFileInstaller@@@1@@Z	15	found	0040f2f0 00410450 00410530 00410540 and 752 more	0	0	-
+009c76d0	??0?$CArray@VCBufferChunk@CFileInstaller@@@@QAE@XZ	13	found	004119b0 00412110 00414ee0 0042d740 and 245 more	0	0	-
+009c7850	?begin@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEPAVCBufferChunk@CFileInstaller@@XZ	3	too short	-	0	0	-
+009c7850	?end@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEPAVCBufferChunk@CFileInstaller@@XZ	4	too short	-	0	0	-
+009c7850	?size@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QBEIXZ	9	found	004061b0 0043c450 0043ce80 00447540 and 99 more	0	0	-
+009c7850	?resize@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEXIABVCBufferChunk@CFileInstaller@@@Z	66	found	009c77c0	0	0	-
+00a45410	??0forward_iterator_tag@std@@QAE@XZ	3	too short	-	121	0	-
+00a45410	??0bidirectional_iterator_tag@std@@QAE@XZ	3	too short	-	120	0	-
+00a45410	?ReleaseData@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAEXXZ	53	not found	-	3	0	-
+00a45410	?begin@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAEPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@XZ	3	too short	-	0	0	-
+00a45410	?end@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAEPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@XZ	4	too short	-	0	0	-
+00a45410	??$__destroy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V1@@std@@YAXPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@00@Z	21	not found	-	0	0	-
+00a45410	?ShareData@?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QAEXPAVC3DSkeletalMorphParameter@@PAVCCPPointerInfo@@@Z	67	found	00447920 004a88a0 004c1b60 0050d340 and 145 more	0	0	-
+00a45410	??0random_access_iterator_tag@std@@QAE@XZ	3	too short	-	154	0	-
+00a45410	??$_Destroy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@YAXPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@0@Z	21	not found	-	0	0	-
+00a45410	??4?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QAEAAV0@ABV0@@Z	72	found	00447ff0 004a9870 004c2500 0050f500 and 102 more	0	0	-
+00a45410	??$__copy_ptrs@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@@std@@YAPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@00ABU__false_type@0@@Z	28	not found	-	0	0	-
+00a45410	?erase@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAEPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV3@0@Z	57	found	00a46a10	0	0	-
+00a45410	?clear@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAEXXZ	49	found	00a46b10	0	0	-
+00a46460	?ShareData@?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QAEXPAVC3DSkeletalMorphParameter@@PAVCCPPointerInfo@@@Z	67	found	00447920 004a88a0 004c1b60 0050d340 and 145 more	0	0	-
+00a46460	??4?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QAEAAV0@ABV0@@Z	72	found	00447ff0 004a9870 004c2500 0050f500 and 102 more	0	0	-
+00a85740	??4?$CArray@PAVCANavQuadTreeNode@@@@QAEAAV0@ABV0@@Z	19	not found	-	0	0	-
+00a85740	??4?$CArray@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@@QAEAAV0@ABV0@@Z	19	found	00a84dc0	0	0	-
+00a85740	??4?$CVectorMap@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@@QAEAAV0@ABV0@@Z	27	found	00a85190	0	0	-
+00a85870	??4?$CArray@PAVCANavQuadTreeNode@@@@QAEAAV0@ABV0@@Z	19	not found	-	0	0	-
+00a85870	??4?$CArray@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@@QAEAAV0@ABV0@@Z	19	found	00a84dc0	0	0	-
+00a85870	??4?$CVectorMap@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@@QAEAAV0@ABV0@@Z	27	found	00a85190	0	0	-
+00aa8f40	?ReleaseData@?$CCountedPointer@VCChunkedFileChunk@@@@QAEXXZ	53	not found	-	0	0	-
+00aa8f40	?ShareData@?$CCountedPointer@VCChunkedFileChunk@@@@QAEXPAVCChunkedFileChunk@@PAVCCPPointerInfo@@@Z	67	found	00447920 004a88a0 004c1b60 0050d340 and 145 more	0	0	-
+00aa8f40	??4?$CCountedPointer@VCChunkedFileChunk@@@@QAEAAV0@ABV0@@Z	72	found	00447ff0 004a9870 004c2500 0050f500 and 102 more	0	0	-
+00ad84d0	??0__true_type@std@@QAE@XZ	3	too short	-	183	0	-
+00ad84d0	??1?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@QAE@XZ	53	found	00403700 00403750 00403790 00403cb0 and 728 more	0	0	-
+00ad84d0	??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@std@@@std@@QAE@XZ	1	too short	-	0	0	-
+00ad84d0	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	0	0	-
+00ad84d0	??1?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@QAE@XZ	1	too short	-	0	0	-
+00ad84d0	?deallocate@?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@QAEXPAVCUniqueVertex@QuadricOptimiserInternals@@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	0	0	-
+00ad84d0	??1?$allocator@VCOptimisedVertex@QuadricOptimiserInternals@@@std@@QAE@XZ	1	too short	-	0	0	-
+00ad84d0	?deallocate@?$allocator@VCOptimisedVertex@QuadricOptimiserInternals@@@std@@QAEXPAVCOptimisedVertex@QuadricOptimiserInternals@@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	0	0	-
+00ad84d0	??1?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@QAE@XZ	1	too short	-	0	0	-
+00ad84d0	?deallocate@?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@QAEXPAVCOptimisedFace@QuadricOptimiserInternals@@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	0	0	-
+00ad84d0	??1?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@QAE@XZ	1	too short	-	0	0	-
+00ad84d0	?deallocate@?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@QAEXPAVCOptimisedEdge@QuadricOptimiserInternals@@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	0	0	-
+00ad84d0	??1?$allocator@M@std@@QAE@XZ	1	too short	-	34	0	-
+00ad84d0	?deallocate@?$allocator@M@std@@QAEXPAMI@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	36	3	other bytes at HEAD: 2 object(s), e.g. 00477460: found 0044ebe4 004d6ed0 0059a9f9 | 1 object(s), e.g. 00d782e0: found 00c138c0 00c13970 00c28d90
+00ad84d0	??1?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@QAE@XZ	1	too short	-	0	0	-
+00ad84d0	?deallocate@?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@QAEXPAV?$CCountedPointer@VCChunkedFileChunk@@@@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	0	0	-
+00ad84d0	??1?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@QAE@XZ	49	found	00447e00 00448410 004abe10 004ad310 and 33 more	0	0	-
+00ad84d0	??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z	1	too short	-	29	0	-
+00ad84d0	??$_Destroy@VCOptimisedFace@QuadricOptimiserInternals@@@std@@YAXPAVCOptimisedFace@QuadricOptimiserInternals@@@Z	1	too short	-	0	0	-
+00ad84d0	??$_Destroy@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@YAXPAVCOptimisedEdge@QuadricOptimiserInternals@@@Z	1	too short	-	0	0	-
+00ad84d0	??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ	53	found	00403700 00403750 00403790 00403cb0 and 728 more	0	0	-
+00ad84d0	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@std@@@2@@std@@QAE@XZ	1	too short	-	0	0	-
+00ad84d0	??1?$_STLP_alloc_proxy@PAVCUniqueVertex@QuadricOptimiserInternals@@V12@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ	1	too short	-	0	0	-
+00ad84d0	??1?$_STLP_alloc_proxy@PAVCOptimisedVertex@QuadricOptimiserInternals@@V12@V?$allocator@VCOptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ	1	too short	-	0	0	-
+00ad84d0	??1?$_STLP_alloc_proxy@PAVCOptimisedFace@QuadricOptimiserInternals@@V12@V?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ	1	too short	-	0	0	-
+00ad84d0	??1?$_STLP_alloc_proxy@PAVCOptimisedEdge@QuadricOptimiserInternals@@V12@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ	1	too short	-	0	0	-
+00ad84d0	??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ	1	too short	-	34	0	-
+00ad84d0	??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@V1@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAE@XZ	1	too short	-	0	0	-
+00ad84d0	??$__destroy@PAMM@std@@YAXPAM00@Z	1	too short	-	29	0	-
+00ad84d0	??_G?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@QAEPAXI@Z	74	found	004480d0 004ac780 00515520 005533d0 and 13 more	0	0	-
+00ad84d0	??$__destroy_aux@PAVCOptimisedFace@QuadricOptimiserInternals@@@std@@YIXPAVCOptimisedFace@QuadricOptimiserInternals@@0ABU__false_type@0@@Z	3	too short	-	0	0	-
+00ad84d0	??$__destroy_aux@PAVCOptimisedEdge@QuadricOptimiserInternals@@@std@@YIXPAVCOptimisedEdge@QuadricOptimiserInternals@@0ABU__false_type@0@@Z	3	too short	-	0	0	-
+00ad84d0	??$_Destroy@VCUniqueVertex@QuadricOptimiserInternals@@@std@@YAXPAVCUniqueVertex@QuadricOptimiserInternals@@@Z	9	not found (few fixed bytes: 5)	-	0	0	-
+00ad84d0	??$_Destroy@VCOptimisedVertex@QuadricOptimiserInternals@@@std@@YAXPAVCOptimisedVertex@QuadricOptimiserInternals@@@Z	9	not found (few fixed bytes: 5)	-	0	0	-
+00ad84d0	??_G?$CCountedPointer@VCChunkedFileChunk@@@@QAEPAXI@Z	73	found	00436a20 00440340 00448080 004b8350 and 42 more	0	0	-
+00ad84d0	??1?$_Rb_tree_base@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@V?$allocator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	0	0	-
+00ad84d0	??1?$_Vector_base@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	0	0	-
+00ad84d0	??1?$_Vector_base@VCOptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCOptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	0	0	-
+00ad84d0	??1?$_Vector_base@VCOptimisedFace@QuadricOptimiserInternals@@V?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	0	0	-
+00ad84d0	??1?$_Vector_base@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	0	0	-
+00ad84d0	??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	38	0	-
+00ad84d0	??1?$_Vector_base@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	0	0	-
+00ad84d0	??$_Destroy@PAM@std@@YAXPAM0@Z	1	too short	-	29	0	-
+00ad84d0	??$_Destroy@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@std@@YAXPAU?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@0@@Z	51	not found	-	0	0	-
+00ad84d0	??$__destroy@PAVCOptimisedFace@QuadricOptimiserInternals@@V12@@std@@YAXPAVCOptimisedFace@QuadricOptimiserInternals@@00@Z	1	too short	-	0	0	-
+00ad84d0	??$__destroy@PAVCOptimisedEdge@QuadricOptimiserInternals@@V12@@std@@YAXPAVCOptimisedEdge@QuadricOptimiserInternals@@00@Z	1	too short	-	0	0	-
+00ad84d0	??$__destroy_aux@PAVCUniqueVertex@QuadricOptimiserInternals@@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternals@@0ABU__false_type@0@@Z	35	found	00ad7180 00ad7900	0	0	-
+00ad84d0	??$__destroy_aux@PAVCOptimisedVertex@QuadricOptimiserInternals@@@std@@YIXPAVCOptimisedVertex@QuadricOptimiserInternals@@0ABU__false_type@0@@Z	38	found	00ad7d90	0	0	-
+00ad84d0	??$_Destroy@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@@Z	55	not found	-	0	0	-
+00ad84d0	??$_Destroy@PAVCOptimisedFace@QuadricOptimiserInternals@@@std@@YAXPAVCOptimisedFace@QuadricOptimiserInternals@@0@Z	1	too short	-	0	0	-
+00ad84d0	??$_Destroy@PAVCOptimisedEdge@QuadricOptimiserInternals@@@std@@YAXPAVCOptimisedEdge@QuadricOptimiserInternals@@0@Z	1	too short	-	0	0	-
+00ad84d0	??$__destroy@PAVCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YAXPAVCUniqueVertex@QuadricOptimiserInternals@@00@Z	33	not found	-	0	0	-
+00ad84d0	??$__destroy@PAVCOptimisedVertex@QuadricOptimiserInternals@@V12@@std@@YAXPAVCOptimisedVertex@QuadricOptimiserInternals@@00@Z	36	not found	-	0	0	-
+00ad84d0	??1?$CArray@M@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	30	0	-
+00ad84d0	??1?$vector@VCOptimisedFace@QuadricOptimiserInternals@@V?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	0	0	-
+00ad84d0	??1?$vector@VCOptimisedEdge@QuadricOptimiserInternals@@V?$allocator@VCOptimisedEdge@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	0	0	-
+00ad84d0	??$_Destroy@PAVCUniqueVertex@QuadricOptimiserInternals@@@std@@YAXPAVCUniqueVertex@QuadricOptimiserInternals@@0@Z	33	not found	-	0	0	-
+00ad84d0	??$_Destroy@PAVCOptimisedVertex@QuadricOptimiserInternals@@@std@@YAXPAVCOptimisedVertex@QuadricOptimiserInternals@@0@Z	36	not found	-	0	0	-
+00ad84d0	??$__destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@V1@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@00@Z	21	not found	-	0	0	-
+00ad84d0	??1?$CArray@VCOptimisedFace@QuadricOptimiserInternals@@@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	0	0	-
+00ad84d0	??1?$CArray@VCOptimisedEdge@QuadricOptimiserInternals@@@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	0	0	-
+00ad84d0	??1?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ	49	found	00ad7b10 00ad7be0 00ad7e40	0	0	-
+00ad84d0	??1?$vector@VCOptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCOptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ	52	found	00ad8050 00ad8100 00ad8350	0	0	-
+00ad84d0	??$_Destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@0@Z	21	not found	-	0	0	-
+00ad84d0	??1?$CArray@VCUniqueVertex@QuadricOptimiserInternals@@@@QAE@XZ	49	found	00ad7b10 00ad7be0 00ad7e40	0	0	-
+00ad84d0	??1?$CArray@VCOptimisedVertex@QuadricOptimiserInternals@@@@QAE@XZ	52	found	00ad8050 00ad8100 00ad8350	0	0	-
+00ad84d0	??1?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAE@XZ	37	found	00aa9290 00aa9300 00aa9470	0	0	-
+00ad84d0	??1?$CArray@V?$CCountedPointer@VCChunkedFileChunk@@@@@@QAE@XZ	37	found	00aa9290 00aa9300 00aa9470	0	0	-
+00af5330	??0?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@ABU01@@Z	13	found	0043caf0 0043cb10 0047b080 004a8c60 and 283 more	0	0	-
+00af5330	??D?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@QBEAAPAVCParticle@NParticleEngine@@XZ	6	too short	-	2	0	-
+00af5330	?deallocate@?$allocator@U?$_List_node@PAVCParticle@NParticleEngine@@@std@@@std@@QAEXPAU?$_List_node@PAVCParticle@NParticleEngine@@@2@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	0	0	-
+00af5330	??0?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	found	004035a0 0041c780 0043ca80 0043ccd0 and 733 more	2	0	-
+00af5330	??$_Destroy@PAVCParticle@NParticleEngine@@@std@@YAXPAPAVCParticle@NParticleEngine@@@Z	1	too short	-	0	0	-
+00af5330	?erase@?$list@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@2@U32@@Z	34	found	004c26d0 004cb8f0 0050ed70 0052d570 and 46 more	0	0	-
+00af6ed0	??4CBaseClass@@QAEAAV0@ABV0@@Z	5	too short	-	30	0	-
+00af6ed0	??4?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEAAV0@ABV0@@Z	72	found	00447ff0 004a9870 004c2500 0050f500 and 102 more	0	0	-
+00af6ed0	??4?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@QAEAAU01@ABU01@@Z	29	found	00af6c90	0	0	-
+00b20b10	?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ	9	found	0040d450 0040d460 0040da50 0042f790 and 98 more	21	0	-
+00b20b10	?begin@?$vector@KV?$allocator@K@std@@@std@@QBEPBKXZ	3	too short	-	3	0	-
+00b20b10	??A?$CArray@K@@QBEABKI@Z	12	found	0040d710 0040e080 0040f110 0040f120 and 155 more	5	0	-
+00b21630	??0C3DVector@@QAE@ABV0@@Z	25	found	004346b0 00487000 004c6370 0050dd90 and 22 more	165	3	other bytes at HEAD: 3 object(s), e.g. 0057cb4b: not found 
+00b21630	??0__false_type@std@@QAE@XZ	3	too short	-	446	0	-
+00b21630	?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ	3	too short	-	14	0	-
+00b21630	?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ	24	found	00447610 0047b0c0 0047b170 004b6890 and 55 more	19	0	-
+00b21630	??C?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QBEPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@XZ	3	too short	-	0	0	-
+00b21630	??C?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QBEPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@XZ	3	too short	-	0	0	-
+00b21630	??1?$allocator@VC3DVector@@@std@@QAE@XZ	1	too short	-	16	0	-
+00b21630	??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	1	too short	-	12	0	-
+00b21630	??0?$allocator@VC3DVector@@@std@@QAE@ABV01@@Z	5	too short	-	12	0	-
+00b21630	?allocate@?$allocator@VC3DVector@@@std@@QAEPAVC3DVector@@IPBX@Z	31	found	00436230 00447ec0 0044b6e0 0047b450 and 104 more	5	0	-
+00b21630	?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	14	1	other bytes at HEAD: 1 object(s), e.g. 00cbfb7d: found 0044ebe4 004d6ed0 0059a9f9
+00b21630	??$_Construct@VC3DVector@@V1@@std@@YAXPAVC3DVector@@ABV1@@Z	29	not found	-	4	0	-
+00b21630	??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z	1	too short	-	16	0	-
+00b21630	?GetControlPointCount@CCardinalSpline@@QBEJXZ	24	found	00447610 0047b0c0 0047b170 004b6890 and 55 more	6	0	-
+00b21630	?get_allocator@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBE?AV?$allocator@VC3DVector@@@2@XZ	7	too short	-	3	0	-
+00b21630	??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	12	0	-
+00b21630	??0?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@PAVC3DVector@@@Z	11	found	00404230 0040da40 0040dc30 0040f3f0 and 652 more	12	0	-
+00b21630	??$__uninitialized_copy@PBVC3DVector@@PAV1@@std@@YAPAVC3DVector@@PBV1@0PAV1@ABU__false_type@0@@Z	49	not found	-	0	0	-
+00b21630	??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z	1	too short	-	10	0	-
+00b21630	??0?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@IABV?$allocator@VC3DVector@@@1@@Z	58	found	0047b7b0 0047b990 00673a50 006b56a0 and 6 more	3	0	-
+00b21630	??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z	1	too short	-	10	0	-
+00b21630	??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z	1	too short	-	9	0	-
+00b21630	?GetControlPoints@CCardinalSpline@@QBE?AV?$CArray@VC3DVector@@@@XZ	19	found	00b16130	0	0	-
+00b2f8e0	??0__true_type@std@@QAE@XZ	3	too short	-	183	0	-
+00b2f8e0	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	not found	-	105	7	other bytes at HEAD: 7 object(s), e.g. 0047fe83: not found 
+00b2f8e0	?begin@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ	3	too short	-	25	0	-
+00b2f8e0	?end@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ	4	too short	-	20	0	-
+00b2f8e0	?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ	9	found	0040d450 0040d460 0040da50 0042f790 and 98 more	21	0	-
+00b2f8e0	?empty@?$vector@KV?$allocator@K@std@@@std@@QBE_NXZ	11	found	0040d490 0040d510 0049ac20 0049ac40 and 85 more	2	0	-
+00b2f8e0	??A?$CArray@K@@QAEAAKI@Z	12	found	0040d710 0040e080 0040f110 0040f120 and 155 more	10	0	-
+00b2f8e0	??$__copy_ptrs@PAKPAK@std@@YAPAKPAK00ABU__true_type@0@@Z	40	not found	-	16	0	-
+00b2f8e0	??$__destroy_aux@PAK@std@@YAXPAK0ABU__true_type@0@@Z	1	too short	-	40	0	-
+00b2f8e0	??$__destroy@PAKK@std@@YAXPAK00@Z	1	too short	-	39	0	-
+00b2f8e0	??$_Destroy@PAK@std@@YAXPAK0@Z	1	too short	-	40	0	-
+00bd8a10	??0__false_type@std@@QAE@XZ	3	too short	-	446	0	-
+00bd8a10	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	1	0	-
+00bd8a10	??1?$allocator@VC3DVector@@@std@@QAE@XZ	1	too short	-	16	0	-
+00bd8a10	?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	14	1	other bytes at HEAD: 1 object(s), e.g. 00cbfb7d: found 0044ebe4 004d6ed0 0059a9f9
+00bd8a10	??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z	1	too short	-	16	0	-
+00bd8a10	??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	1	too short	-	12	0	-
+00bd8a10	??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z	1	too short	-	10	0	-
+00bd8a10	??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	12	0	-
+00bd8a10	??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z	1	too short	-	10	0	-
+00bd8a10	??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z	1	too short	-	9	0	-
+00bd8a10	??1?$CArray@VC3DVector@@@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	4	0	-
+00bd8a10	??1?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@QAE@XZ	15	found	0056d700 0056d710 0056dd70 00728600 and 10 more	0	0	-
+00bd8a10	??_G?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@QAEPAXI@Z	41	found	0056dbc0 00728650 00828f10 00a97e10 and 3 more	0	0	-
+00bd8a10	??$_Destroy@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@std@@YAXPAU?$pair@$$CBKV?$CArray@VC3DVector@@@@@0@@Z	21	not found	-	0	0	-
+00bd8d00	??0__false_type@std@@QAE@XZ	3	too short	-	446	0	-
+00bd8d00	?_M_leftmost@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@XZ	6	too short	-	0	0	-
+00bd8d00	?_M_rightmost@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@XZ	6	too short	-	0	0	-
+00bd8d00	?_M_root@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@XZ	6	too short	-	1	0	-
+00bd8d00	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	1	0	-
+00bd8d00	??1?$allocator@VC3DVector@@@std@@QAE@XZ	1	too short	-	16	0	-
+00bd8d00	?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	14	1	other bytes at HEAD: 1 object(s), e.g. 00cbfb7d: found 0044ebe4 004d6ed0 0059a9f9
+00bd8d00	??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z	1	too short	-	16	0	-
+00bd8d00	??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	1	too short	-	12	0	-
+00bd8d00	??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z	1	too short	-	10	0	-
+00bd8d00	??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	12	0	-
+00bd8d00	??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z	1	too short	-	10	0	-
+00bd8d00	??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z	1	too short	-	9	0	-
+00bd8d00	??1?$CArray@VC3DVector@@@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	4	0	-
+00bd8d00	??1?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@QAE@XZ	15	found	0056d700 0056d710 0056dd70 00728600 and 10 more	0	0	-
+00bd8d00	??_G?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@QAEPAXI@Z	41	found	0056dbc0 00728650 00828f10 00a97e10 and 3 more	0	0	-
+00bd8d00	??$_Destroy@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@std@@YAXPAU?$pair@$$CBKV?$CArray@VC3DVector@@@@@0@@Z	21	not found	-	0	0	-
+00c27760	?Init@CString@@QAEXXZ	8	found (few fixed bytes: 4)	00c0b8f0	4	0	-
+00c35ca0	?IsPlaying@CCodaSource@@QBE_NXZ	15	found	00c358e0	0	0	-
+00c35d50	?GetSize@CCodaBufferQueue@@QBEIXZ	4	too short	-	0	0	-
+00c35d50	?IsCreated@CCodaBufferQueue@@QBE_NXZ	11	found	004b7950 006bd7b0 00a39de0 00c34270 and 2 more	0	0	-
+00c35d50	?GetBuffer@CCodaSource@@QBEPAVCSalBuffer@@XZ	4	too short	-	0	0	-
+00c35d50	?Queue@CCodaSource@@QAEAAVCCodaBufferQueue@@XZ	4	too short	-	0	0	-
+00cfd6c0	?BothGone@?A0xe4419415@@YA_NABVCScriptThing@@0@Z	41	not found	-	0	0	-
+00d6aea0	??1CScriptGameResourceObjectBase@@UAE@XZ	11	found (few fixed bytes: 3)	006e7090	54	0	-
+00d6aea0	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	16	found	00403580 0040d5a0 00415a30 00415a50 and 294 more	50	0	-
+00d6aea0	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	53	found	00403700 00403750 00403790 00403cb0 and 728 more	50	0	-

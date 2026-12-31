@@ -1,0 +1,45 @@
+address	test	why
+00680460	rebuild/tests/00/68/global_Pushheap_00680460_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+006dba50	rebuild/tests/00/6d/global_GFSerialiseMapBinaryInCDefStringlongstdlesslong_006dba50_test.cpp	own function unchanged, classes replaced; 8 copies without a home, none called by the row
+006eab00	rebuild/tests/00/6e/CDefendingCombatantInfoCCombatRing_GetAllProngs_006eab00_test.cpp	own function unchanged, classes replaced; 12 copies without a home, none called by the row
+006f25a0	rebuild/tests/00/6f/stdvector_Minsertoverflow_006f25a0_test.cpp	own function unchanged, classes replaced; 10 copies without a home, none called by the row
+00726610	rebuild/tests/00/72/global_foreach_00726610_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00748af0	rebuild/tests/00/74/global_CopySThingPointerRecord1000748af0_00748af0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00749280	rebuild/tests/00/74/stdvector_erase_00749280_test.cpp	own function unchanged, classes replaced; 6 copies without a home, none called by the row
+00811380	rebuild/tests/00/81/CTCEntityEvents_HasEventOfTypeCreatedAfterFrame_00811380_test.cpp	own function unchanged, classes replaced; 8 copies without a home, none called by the row
+00828cd0	rebuild/tests/00/82/global_CopyPairLongCountedPointer00828cd0_00828cd0_test.cpp	own function unchanged, classes replaced; 2 copies without a home, none called by the row
+008f2ae0	rebuild/tests/00/8f/CCreatureActionDragonFlight_Initialise_008f2ae0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00953bc0	rebuild/tests/00/95/CCreatureActionDragonTakeOffIntoFlying_CCreatureActionDragonTakeOffIntoFlying_00953bc0_test.cpp	own function unchanged, classes replaced; 17 copies without a home, none called by the row
+009ae6b0	rebuild/tests/00/9a/CDefinitionManager_ClearDefsForRecompile_009ae6b0_test.cpp	own function unchanged, classes replaced; 18 copies without a home, none called by the row
+009baa70	rebuild/tests/00/9b/global_InitClearMode_009baa70_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+009c5110	rebuild/tests/00/9c/CFileInstaller_FreeBuffers_009c5110_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+009c5310	rebuild/tests/00/9c/CFileInstaller_InitBuffers_009c5310_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+009c6d60	rebuild/tests/00/9c/std_destroyaux_009c6d60_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+009c7150	rebuild/tests/00/9c/stdvectorCFileInstallerCBufferChunk_erase_009c7150_test.cpp	own function unchanged, classes replaced; 8 copies without a home, none called by the row
+009c76d0	rebuild/tests/00/9c/CArraySStringPair8_DeallocateMemory_009c76d0_test.cpp	own function unchanged, classes replaced; 28 copies without a home, none called by the row
+009c7850	rebuild/tests/00/9c/STLvector_resize_009c7850_test.cpp	own function unchanged, classes replaced; 4 copies without a home, none called by the row
+00a45410	rebuild/tests/00/a4/C3DSkeletalMorph_Reset_00a45410_test.cpp	own function unchanged, classes replaced; 13 copies without a home, none called by the row
+00a46460	rebuild/tests/00/a4/global_MoveCountedPointer00a46460_00a46460_test.cpp	own function unchanged, classes replaced; 2 copies without a home, none called by the row
+00a85740	rebuild/tests/00/a8/std_copybackwardCNavQuadTreeCNavigationLayerCNavQuadTreeCNavigationLayerint_00a85740_test.cpp	own function unchanged, classes replaced; 3 copies without a home, none called by the row
+00a85870	rebuild/tests/00/a8/std_copyCNavQuadTreeCNavigationLayerCNavQuadTreeCNavigationLayerint_00a85870_test.cpp	own function unchanged, classes replaced; 3 copies without a home, none called by the row
+00aa8f40	rebuild/tests/00/aa/global_MoveCountedPointer00aa8f40_00aa8f40_test.cpp	own function unchanged, classes replaced; 3 copies without a home, none called by the row
+00ad84d0	rebuild/tests/00/ad/QuadricOptimiserInternalsCOptimisedPrimitive_COptimisedPrimitive_00ad84d0_test.cpp	own function unchanged, classes replaced; 68 copies without a home, none called by the row
+00af5330	rebuild/tests/00/af/NParticleEngineCParticleSystem_DeleteParticle_00af5330_test.cpp	own function unchanged, classes replaced; 6 copies without a home, none called by the row
+00af6ed0	rebuild/tests/00/af/global_CopyPairPSCTypeComponentInstance00af6ed0_00af6ed0_test.cpp	own function unchanged, classes replaced; 3 copies without a home, none called by the row
+00b20b10	rebuild/tests/00/b2/CSplinePosParamData_WriteToFile_00b20b10_test.cpp	own function unchanged, classes replaced; 3 copies without a home, none called by the row
+00b2f8e0	rebuild/tests/00/b2/CEnginePrimitiveOcclusionManager_CheckVisibilityResult_00b2f8e0_test.cpp	own function unchanged, classes replaced; 11 copies without a home, none called by the row
+00bd8a10	rebuild/tests/00/bd/CRetailTreeerase00bd8a10_Erase_00bd8a10_test.cpp	own function unchanged, classes replaced; 14 copies without a home, none called by the row
+00bd8d00	rebuild/tests/00/bd/CRetailTree00bd8b30_operator_00bd8d00_test.cpp	own function unchanged, classes replaced; 17 copies without a home, none called by the row
+00c10ba0	rebuild/tests/00/c1/unattributed_GetSelected00c10ba0_00c10ba0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c113b0	rebuild/tests/00/c1/unattributed_InventoryProcessWeaponSelection00c113b0_00c113b0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c11430	rebuild/tests/00/c1/unattributed_InventoryProcessSecondaryAction00c11430_00c11430_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c114b0	rebuild/tests/00/c1/unattributed_NotifyObserver00c114b0_00c114b0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c115d0	rebuild/tests/00/c1/CSoundEventManager_DispatchToEntry_00c115d0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c11650	rebuild/tests/00/c1/unattributed_GetItemValue00c11650_00c11650_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c11c00	rebuild/tests/00/c1/unattributed_QueryBinding00c11c00_00c11c00_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c21e20	rebuild/tests/00/c2/CLookupOwner00c21e20_FindInChildThenSelf_00c21e20_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c27760	rebuild/tests/00/c2/unattributed_CPlaybackLogStatus00c27760_00c27760_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+00c27890	rebuild/tests/00/c2/CCodaPlayback_GetPlayProgress_00c27890_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c35ca0	rebuild/tests/00/c3/global_CODA_IsSourcePlaying_00c35ca0_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+00cfd6c0	rebuild/tests/00/cf/NScriptCQAwakeningTheOracleScriptCATOMagicBarrier_Main_00cfd6c0_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+00d6aea0	rebuild/tests/00/d6/NScriptCQHangingTreeEvilScriptCHTEAssaultGuard_Main_00d6aea0_test.cpp	own function unchanged, classes replaced; 3 copies without a home, none called by the row

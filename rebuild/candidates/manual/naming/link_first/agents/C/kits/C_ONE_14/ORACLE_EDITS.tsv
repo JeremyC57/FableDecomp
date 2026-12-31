@@ -1,0 +1,21 @@
+address	field	old	new
+00680460	name	_global::_Push_heap	std::__push_heap
+006dba50	name	_global::GFSerialiseMapBinaryIn<CDefString,long,std::less<long>>	GFSerialiseMapBinaryIn
+006f25a0	name	std::vector::_M_insert_overflow	std::vector<CDefendingCombatantInfo::CProng *, std::allocator<CDefendingCombatantInfo::CProng *>>::_M_insert_overflow
+00726610	name	_global::for_each	std::for_each
+00748af0	name	_global::Copy_SThingPointerRecord10_00748af0	std::__copy
+008077b0	name	CThingFilter_ViableProjectileAimingTarget::operator	CThingFilter_ViableProjectileAimingTarget::operator()
+00828cd0	name	_global::Copy_PairLongCountedPointer_00828cd0	std::__copy
+009c7150	name	std::vector<CFileInstaller::CBufferChunk>::erase	std::vector<CFileInstaller::CBufferChunk, std::allocator<CFileInstaller::CBufferChunk>>::erase
+009c76d0	name	CArray<SStringPair8>::DeallocateMemory	CArray<CFileInstaller::CBufferChunk>::DeallocateMemory
+009c7850	name	std::vector<CFileInstaller::CBufferChunk>::resize	std::vector<CFileInstaller::CBufferChunk, std::allocator<CFileInstaller::CBufferChunk>>::resize
+00a46460	name	_global::Move_CountedPointer_00a46460	std::__copy
+00aa8f40	name	_global::Move_CountedPointer_00aa8f40	std::__copy
+00af6ed0	name	_global::Copy_PairPSCTypeComponentInstance_00af6ed0	std::__copy
+00b20b10	name	CSplinePosParamData::WriteToFile	NParticleEngine::CPSCSplineBase::CSplinePosParamData::WriteBinary
+00bd8a10	name	CRetailTree_erase00bd8a10::Erase	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>::_M_erase
+00bd8d00	name	CRetailTree_00bd8b30::operator=	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>::operator=
+00c1c030	name	CAudioDevice::GetDefaultRate	CAudioResources::GetSampleRate
+00c21e20	name	CLookupOwner_00c21e20::FindInChildThenSelf	CSoundEventSet::FindInChildThenSelf
+00c35ca0	name	CODA_IsSourcePlaying	CODA_SourceIsPlaying
+00c35d50	name	_global::Uninitialise	CODA_SourceReleaseQueue
