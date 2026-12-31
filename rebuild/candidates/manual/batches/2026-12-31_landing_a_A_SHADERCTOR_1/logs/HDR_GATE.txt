@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/98/CShaderRenderManager_CreateResource_0098b860_test.cpp: new local class Array (no shared header)
+NOTE	rebuild/tests/00/98/CShaderRenderManager_CreateResource_0098b860_test.cpp: new local class Info (no shared header)
+NOTE	rebuild/tests/00/98/CShaderRenderManager_CreateResource_0098b860_test.cpp: new local class Pointer (no shared header)

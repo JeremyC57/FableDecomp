@@ -5,6 +5,6 @@
 // Identity (NF424, S2 G2): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
 //   Was ?CShaderResource_scalar_deleting_destructor@@YIPAXPAVCShaderResource@@HI@Z.
 // TU: VC7.1 emits ??_GCShaderResource@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00A5D870
-//   ??0CShaderResource@@QAE@XZ stores vftable 0x0129D580, so this function is produced by that translation unit, included below with no code of its own
+//   ??0CShaderResource@@AAE@XZ stores vftable 0x0129D580, so this function is produced by that translation unit, included below with no code of its own
 //   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
 #include "../src/compiled/00/a5/CShaderResource_CShaderResource_00a5d870.cpp"

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0098b860   RELOCATION_MATCH PASS   CreateResource
+
+WINS: 1
+  0098b860 RELOCATION_MATCH CShaderRenderManager::?CreateResource@CShaderRenderManager@@QAE?AV?$CCountedPointer@VCShaderResource@@@@XZ
+addr       parity           behav  name
+00a5d870   RELOCATION_MATCH PASS   CShaderResource
+
+WINS: 1
+  00a5d870 RELOCATION_MATCH CShaderResource::??0CShaderResource@@AAE@XZ
+addr       parity           behav  name
+00a5ebe0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00a5ebe0 RELOCATION_MATCH CShaderResource::??_GCShaderResource@@UAEPAXI@Z

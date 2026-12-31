@@ -3004,7 +3004,6 @@ _wcscmp	00bfe94c	004fdab0
 ?IsWallMountTargeted@CTCCarriedActionUseFish@@IBE_NABVCThing@@@Z	007edb80	007edbe0
 ?OnInitialActivate@CTCSoundAtmosphere@@UAEXXZ	007f53a0	007f50b0
 ?IsForSale@CTCBuyableHouse@@QBE_NXZ	006bf960	0082acd0
-??0CShaderResource@@QAE@XZ	00a5d870	0098b860
 ??_7CSpecialAbilitiesBerserkDef@@6B@	012341fc	004572ce
 ??_7CSpecialAbilitiesLightningSpellDef@@6B@	0123460c	00457b8b
 ?IsUndefined@CKeyRedefiner@NUISystem@@QBE_NXZ	00557940	00556810
@@ -48047,3 +48046,4 @@ _CODA_SourceReleaseQueue@4	00c35d50	00c35d50
 ?SetLibraryMode@@YIXHHH@Z	00c1be00	00c094a0
 ?SetLibraryOption@@YIXH_N@Z	00c1be20	00c094a0
 ?GetScriptActiveStatus@@YI?AW4EScriptActiveStatus@@ABVCCharString@@@Z	00cbf9cf	00cbf9cf
+??0CShaderResource@@AAE@XZ	00a5d870	0098b860

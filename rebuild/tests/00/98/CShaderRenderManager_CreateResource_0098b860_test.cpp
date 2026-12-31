@@ -1,81 +1,41 @@
-// Behaviour test for 0098b860: body copied from src/0098b860.cpp (CShaderRenderManager::CreateResource), callees stubbed.
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-struct SCountBlock {
-    long m_references; void (__fastcall* m_pfnDestroy)(void*); void* m_pObject;
-    SCountBlock(void (__fastcall* destroy)(void*), void* object) : m_references(1), m_pfnDestroy(destroy), m_pObject(object) {}
-};
-static int g_deleteData = 0; static void* g_deleted = 0;
-template<class T> class CCountedPointer { public:
-    T* Object; SCountBlock* Count;
-    static void __fastcall DeleteData(void* object) { ++g_deleteData; g_deleted = object; }
-    CCountedPointer(T* object) : Object(object), Count(object ? new SCountBlock(DeleteData, object) : 0) {}
-    CCountedPointer(const CCountedPointer& other) : Object(other.Object), Count(other.Count) { if (Count) ++Count->m_references; }
-    ~CCountedPointer()
-    {
-        if (Count) {
-            if (--Count->m_references == 0) {
-                Count->m_pfnDestroy(Count->m_pObject);
-                delete Count;
-            }
-        }
-    }
-    T* operator->() const { return Object; }
-};
-class CShaderRenderManager;
-static int g_ctor = 0, g_init = 0; static CShaderRenderManager* g_initManager = 0;
-class CShaderResource { public:
-    CShaderResource() { ++g_ctor; memset(_body, 0, sizeof _body); }
-    void Initialise(CShaderRenderManager& manager) { ++g_init; g_initManager = &manager; }
-    unsigned char _body[0x3c];
-};
-struct __false_type { __false_type() {} };
-inline void* operator new(unsigned int, void* where) { return where; }
-static int g_overflow = 0;
-struct CShaderResourceArray {
-    CCountedPointer<CShaderResource>* m_start; CCountedPointer<CShaderResource>* m_finish; CCountedPointer<CShaderResource>* m_end_of_storage;
-    void _M_insert_overflow(CCountedPointer<CShaderResource>* position, const CCountedPointer<CShaderResource>& x, const __false_type&, unsigned long fill_len, bool atend)
-    { ++g_overflow; CHECK(position == m_finish && fill_len == 1 && atend); new (m_finish) CCountedPointer<CShaderResource>(x); ++m_finish; ++m_end_of_storage; }
-    void push_back(const CCountedPointer<CShaderResource>& x)
-    {
-        if (m_finish != m_end_of_storage) {
-            new (m_finish) CCountedPointer<CShaderResource>(x);
-            ++m_finish;
-        }
-        else
-            _M_insert_overflow(m_finish, x, __false_type(), 1, true);
-    }
-};
-class CShaderRenderManager { public:
-    void* __vftable; unsigned char _pad004[0x3a4]; CShaderResourceArray ResourceManagers;
-    CCountedPointer<CShaderResource> CreateResource();
-};
-CCountedPointer<CShaderResource> CShaderRenderManager::CreateResource()
-{
-    CCountedPointer<CShaderResource> resource(new CShaderResource);
-    resource->Initialise(*this);
-    ResourceManagers.push_back(resource);
-    return resource;
-}
+// Behaviour test for 0x0098B860, run on the object of the row: CShaderRenderManager::CreateResource() -- 60 bytes for the resource, its constructor, 12 bytes for the count block,
+// Initialise with this manager; ResourceManagers (+0x3A8) and the returned pointer hold one reference each. Room in the array or not (the array's own growth runs, from the same object).
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[256]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran %s expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+struct Info { unsigned long RefCount; void (__fastcall *Delete)(void*); void* Data; };
+struct Pointer { void* Data; Info* Count; };
+struct Array { Pointer* Start; Pointer* Finish; Pointer* End; };
+static unsigned char g_manager[0x3E8]; static void* g_resource; static void* g_deleted;
+void* operator new(unsigned int size) { Log(size == 60 ? "new60" : size == 12 ? "new12" : "new?"); void* p = malloc(size); memset(p, 0xCD, size); if (size == 60) g_resource = p; return p; }
+void operator delete(void* block) { Log("delete"); free(block); }
+extern "C" void* __fastcall Constructor(void* self) { CHECK(self == g_resource); Log("constructor"); return self; }
+extern "C" void __fastcall Initialise(void* self, void*, void* manager) { CHECK(self == g_resource && manager == g_manager); Log("initialise"); }
+extern "C" void __fastcall DeleteData(void* data) { g_deleted = data; Log("deletedata"); }
+#pragma comment(linker, "/alternatename:??0CShaderResource@@AAE@XZ=@Constructor@4")
+#pragma comment(linker, "/alternatename:?Initialise@CShaderResource@@AAEXAAVCShaderRenderManager@@@Z=@Initialise@12")
+#pragma comment(linker, "/alternatename:?DeleteData@?$CCountedPointer@VCShaderResource@@@@SIXPAX@Z=@DeleteData@4")
+extern "C" Pointer* __fastcall Function(void* self, void*, Pointer* result);
+#pragma comment(linker, "/alternatename:@Function@12=?CreateResource@CShaderRenderManager@@QAE?AV?$CCountedPointer@VCShaderResource@@@@XZ")
 int main()
 {
-    unsigned char storage[sizeof(CCountedPointer<CShaderResource>) * 4]; memset(storage, 0, sizeof storage);
-    CShaderRenderManager mgr; mgr.ResourceManagers.m_start = (CCountedPointer<CShaderResource>*)storage; mgr.ResourceManagers.m_finish = mgr.ResourceManagers.m_start; mgr.ResourceManagers.m_end_of_storage = mgr.ResourceManagers.m_start + 1;
-    {
-        CCountedPointer<CShaderResource> r = mgr.CreateResource();
-        CHECK(g_ctor == 1 && g_init == 1 && g_initManager == &mgr && g_overflow == 0);
-        CHECK(mgr.ResourceManagers.m_finish - mgr.ResourceManagers.m_start == 1 && mgr.ResourceManagers.m_start[0].Object == r.Object);
-        CHECK(r.Count->m_references == 2 && g_deleteData == 0);        // the array's copy + the returned one
+    for (int room = 0; room < 3; ++room) {                                             // free places in the array at the start
+        memset(g_manager, 0x5A, sizeof g_manager); Array& array = *(Array*)(g_manager + 0x3A8); array.Start = array.Finish = array.End = 0;
+        if (room) { array.Start = array.Finish = (Pointer*)malloc(room * sizeof(Pointer)); array.End = array.Start + room; }
+        Pointer all[7];
+        for (int n = 0; n < 7; ++n) {
+            Pointer result = { 0, 0 }; CHECK(Function(g_manager, 0, &result) == &result); EXPECT("new60 constructor new12 initialise ");
+            all[n] = result; CHECK(result.Data == g_resource && result.Count && result.Count->Data == g_resource && result.Count->RefCount == 2);
+            CHECK(array.Finish - array.Start == n + 1 && array.End >= array.Finish);
+            for (int i = 0; i <= n; ++i) CHECK(array.Start[i].Data == all[i].Data && array.Start[i].Count == all[i].Count && all[i].Count->RefCount == 2);   // the growth keeps the counts
+        }
+        for (int b = 0; b < 0x3E8; ++b) if (b < 0x3A8 || b >= 0x3B4) CHECK(g_manager[b] == 0x5A);   // nothing else of the manager changes
+        all[3].Count->Delete(all[3].Data); CHECK(g_deleted == all[3].Data); EXPECT("deletedata ");  // the count block holds DeleteData of this pointer type
     }
-    CHECK(mgr.ResourceManagers.m_start[0].Count->m_references == 1 && g_deleteData == 0);
-    {
-        CCountedPointer<CShaderResource> r2 = mgr.CreateResource();   // array full: overflow path
-        CHECK(g_ctor == 2 && g_overflow == 1 && r2.Count->m_references == 2 && mgr.ResourceManagers.m_start[1].Object == r2.Object);
-    }
-    mgr.ResourceManagers.m_start[1].~CCountedPointer<CShaderResource>();   // dropping the last reference destroys the resource
-    CHECK(g_deleteData == 1 && g_deleted == mgr.ResourceManagers.m_start[1].Object);
-    if (fails == 0) printf("0098b860_TEST PASS\n"); else printf("0098b860_TEST FAIL (%d)\n", fails);
-    return fails;
+    printf(g_fails ? "0098b860_TEST FAIL\n" : "0098b860_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

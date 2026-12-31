@@ -19036,7 +19036,7 @@ address	symbol	status	leaf_given
 00a5d750	?CloseShaderBank@CShaderResource@@QAEXXZ	MATCH	CloseShaderBank
 00a5d7a0	?Uninitialise@CShaderResource@@AAEXXZ	RELOCATION_MATCH	?Uninitialise@CShaderResource@@AAEXXZ
 00a5d800	??1CShaderResource@@UAE@XZ	RELOCATION_MATCH	??1CShaderResource@@UAE@XZ
-00a5d870	??0CShaderResource@@QAE@XZ	RELOCATION_MATCH	??0CShaderResource
+00a5d870	??0CShaderResource@@AAE@XZ	RELOCATION_MATCH	??0CShaderResource@@AAE@XZ
 00a5d8b0	?SetVertexShaderInput@CShaderResource@@QAEXABVCVertexShaderInput@@@Z	RELOCATION_MATCH	?SetVertexShaderInput@CShaderResource@@QAEXABVCVertexShaderInput@@@Z
 00a5dde0	??$__uninitialized_copy@PBVCDataElement@CVertexStreamFormat@@PAV12@@std@@YIPAVCDataElement@CVertexStreamFormat@@PBV12@0PAV12@ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PBVCDataElement@CVertexStreamFormat@@PAV12@@std@@YIPAVCDataElement@CVertexStreamFormat@@PBV12@0PAV12@ABU__false_type@0@@Z
 00a5dff0	??$_M_allocate_and_copy@PBU_D3DVERTEXELEMENT9@@@?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@IAEPAU_D3DVERTEXELEMENT9@@IPBU2@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@

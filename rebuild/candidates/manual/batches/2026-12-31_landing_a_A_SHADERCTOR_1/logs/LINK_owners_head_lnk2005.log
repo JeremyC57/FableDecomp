@@ -1,0 +1,1 @@
+00a5ebe0.obj : error LNK2005: "public: __thiscall CShaderResource::CShaderResource(void)" (??0CShaderResource@@QAE@XZ) already defined in 00a5d870.obj

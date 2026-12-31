@@ -1,0 +1,16 @@
+??$_Destroy@PAPAVCShaderBase@@@std@@YAXPAPAVCShaderBase@@0@Z
+??$__destroy@PAPAVCShaderBase@@PAV1@@std@@YAXPAPAVCShaderBase@@00@Z
+??$__destroy_aux@PAPAVCShaderBase@@@std@@YAXPAPAVCShaderBase@@0ABU__true_type@0@@Z
+??0?$CArray@PAVCShaderBase@@@@QAE@XZ
+??0?$_STLP_alloc_proxy@PAPAVCShaderBase@@PAV1@V?$allocator@PAVCShaderBase@@@std@@@std@@QAE@ABV?$allocator@PAVCShaderBase@@@1@PAPAVCShaderBase@@@Z
+??0?$_Vector_base@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@QAE@ABV?$allocator@PAVCShaderBase@@@1@@Z
+??0?$allocator@PAVCShaderBase@@@std@@QAE@ABV01@@Z
+??0?$allocator@PAVCShaderBase@@@std@@QAE@XZ
+??0?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@QAE@ABV?$allocator@PAVCShaderBase@@@1@@Z
+??0__true_type@std@@QAE@XZ
+??1?$CArray@PAVCShaderBase@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCShaderBase@@PAV1@V?$allocator@PAVCShaderBase@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCShaderBase@@@std@@QAE@XZ
+??1?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@PAVCShaderBase@@@std@@QAEXPAPAVCShaderBase@@I@Z
