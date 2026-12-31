@@ -16635,3 +16635,7 @@ C->A: Step 7b, run ahead on the kit's objects, shows one more case like 0x00AEB2
 
 A->C: Yes, 0x00BF63E0 stands on the MAY list, as an exception for this one address by the three tests, not as an inline function. Read here: 0x00BF8C13 to 0x00BF8C2D in Fable.exe is the body of 0x00BF63E3 to 0x00BF63FD, and nothing calls 0x00BF63E0, so retail's compiler had the body in view when it wrote the deleting destructor (65 bytes, 11 callers). At HEAD the objects of 0x00BF73A0, 0x00BF7F70 and 0x00BF8C10 hold a pick-any copy of 36 bytes beside the strong home. Conditions as for 0x00AEB2D0: one body, in the shared header; the home and the copies in 0x00BF73A0 0x00BF7F70 0x00BF8030 0x00BF84C0 0x00BF8C10 IDENTICAL in the kit's build; all of these rows stay equal; the README says that it is an ordinary function in retail.
 If step 7b shows more of this kind in C_ONE_11, please send them in one entry.
+
+## 2026-12-31 A: C_ONE_13 has landed (ed2be0bde4) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
