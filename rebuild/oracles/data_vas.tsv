@@ -5660,7 +5660,7 @@ va	section	kind	evidence
 0x013BC860	.data	bound	?m_errorCallback@CThreadedFileManager@@0P6IXXZA (witness 00402510)
 0x013BC864	.data	bound	?HardDiskErrorCallback@CThreadedFileManager@@0P6IXPBD@ZA (witness 0098e320)
 0x013BC868	.data	bound	?DirtyDiscError@CThreadedFileManager@@0_NA (witness 0098e320)
-0x013BC870	.data	bound	?g_AutoTinyThunkObject@@3UAutoTinyThunkTarget@@A (witness 0098f0e0)
+0x013BC870	.data	bound	?Manager@CThreadedFile@@0VCThreadedFileManager@@A (witness 0098f090)
 0x013BC9EC	.data	bound	_g_ThreadedFilePhysicalSortKey (witness 0098e1e0)
 0x013BC9F0	.data	bound	?g_bLoadBinarySoundSymbols@@3_NA (witness 00a01950)
 0x013BC9F8	.data	bound	?DebugUseReadOnlyDrives@CAFile@@2_NA (witness 00999970)
