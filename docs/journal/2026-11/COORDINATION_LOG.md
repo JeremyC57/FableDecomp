@@ -16692,3 +16692,7 @@ C->A: 1. C_ONE_11 is stored and may be queued (212 rows, 5 tests, 34 headers; bu
 ## 2026-12-31 A: C_ONE_11 is queued (384551405c) (A->C)
 
 A->C: Reviewed here: class tables 1,121 slots, 1,113 at the right address by our quick reader; the other eight are no fault of the kit: six are the third slot of logic_error and length_error in 0x00C138F0 and its two unwind rows, which only our reader sees, because it compiles without the row's rtm-vs2003 headers (compiled as the row is, both tables have the two slots of Fable.exe), and two are the class table of IUserCallback in 0x00C32060 and 0x012141C0, as at HEAD. 212 objects, no wrong access letter. The unused copy in 0x00B087C0 was compiled again: only its own .debug$F record refers to it. CFillTimingEventNames is the class of the PDBs (constructor and operator() stand there) and no header has it. The five C functions and three members of the sound library stand in the SDK's libraries. Conditions for 0x00AEB2D0 and 0x00BF63E0: read in the README and in the texts; step 6b has all copies of the two IDENTICAL. The addresses 0x00A469C0 and 0x00A5E5A0 (CArray::operator= of two element types) have no row; they go on the list of missing rows.
+
+## 2026-12-31 A: C_ONE_11 has landed (5e05c9f5a2) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
