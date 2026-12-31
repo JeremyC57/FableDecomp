@@ -1,0 +1,65 @@
+00485e5c	no leftmost case	FAIL with object
+00485bf0	rightmost not kept	FAIL with object
+0047c420	end not moved	FAIL with object
+0066eda6	end not moved	FAIL with object
+00485bf0	left and right swapped	FAIL with object
+00485a46	value not built	FAIL with object
+00485e5c	equal keys inserted	FAIL with object
+0047c420	two copies asked for	FAIL with object
+0066eda6	two copies asked for	FAIL with object
+0045228f	other key	FAIL with object
+0046c2d2	count + 1	FAIL with object
+00408820	names swapped	FAIL with object
+0045cc04	graphics not copied	FAIL with object
+006b94e0	insert into the wrong set	FAIL with object
+006b9530	insert into the wrong set	FAIL with object
+00465852	default element 0	FAIL with object
+00468f15	one element too few	FAIL with object
+0046c31c	limit one byte lower	FAIL with object
+0047a8e0	completed from the start	FAIL with object
+0047ed0a	result not stored	FAIL with object
+005957d9	result not stored	FAIL with object
+00495890	list not sorted	FAIL with object
+0049f3f0	flag true	FAIL with object
+0066dbb0	box corner 0	FAIL with object
+009e9420	block size not rounded up	FAIL with object
+009e5420	names always recorded	FAIL with object
+009e54e0	names always recorded	FAIL with object
+0043fdc0	map block kept	FAIL with object
+0043fe80	map block kept	FAIL with object
+0045228f	no key	FAIL with object
+0046c2d2	fields swapped	FAIL with object
+00408820	flag negated	FAIL with object
+0045cc04	graphics from itself	FAIL with object
+006b94e0	no erase	FAIL with object
+006b9530	no erase	FAIL with object
+00465852	first element missing	FAIL with object
+00468f15	limit one byte lower	FAIL with object
+0046c31c	always the first element	FAIL with object
+0047a8e0	goes on after the first quest	FAIL with object
+0047ed0a	stored negated	FAIL with object
+005957d9	stored negated	FAIL with object
+00495890	old names kept	FAIL with object
+0049f3f0	not paused	FAIL with object
+0066dbb0	light from the side	FAIL with object
+009e9420	read before the resize	FAIL with object
+009e5420	group is the name	FAIL with object
+009e54e0	group and entry swapped	FAIL with object
+0043fdc0	last node kept	FAIL with object
+0043fe80	last node kept	FAIL with object
+0045228f	load falls through	FAIL with object
+0046c2d2	last entry missing	FAIL with object
+00465852	position moves one less	FAIL with object
+0047a8e0	number without the dash	FAIL with object
+0047ed0a	cached value negated	FAIL with object
+005957d9	cached value negated	FAIL with object
+00495890	other file pattern	FAIL with object
+0049f3f0	first screen left out	FAIL with object
+0066dbb0	always the first colour	FAIL with object
+009e9420	not opened	FAIL with object
+0045228f	reads twice	FAIL with object
+0046c2d2	Probability through short	FAIL with object
+0047a8e0	last quest not searched	FAIL with object
+00495890	offset not reset	FAIL with object
+0046c2d2	count written as float too	FAIL with object
+00495890	whole path stored	FAIL with object

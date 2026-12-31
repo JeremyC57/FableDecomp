@@ -1,0 +1,19 @@
+address	field	old	new
+0043f510	Module	_global	std::_Deque_base<CSubtitleRenderer::CSetTextInfo, std::allocator<CSubtitleRenderer::CSetTextInfo>>
+0043f560	Module	_global	std::_Deque_base<std::pair<CCharString, long>, std::allocator<std::pair<CCharString, long>>>
+0045cc79	Module	CAppearanceModifierGraphics	std::vector<CAppearanceModifierGraphics::CEntry, std::allocator<CAppearanceModifierGraphics::CEntry>>
+0045cd9b	Module	std::vector<CAppearanceModifierGraphics::CEntry>	std::vector<CAppearanceModifierGraphics::CEntry, std::allocator<CAppearanceModifierGraphics::CEntry>>
+0045cde2	Module	_unattributed	std::vector<CAppearanceModifierGraphics::CEntry, std::allocator<CAppearanceModifierGraphics::CEntry>>
+0046c2d2	Module		_global
+0047c030	Module	std::vector	std::vector<CHeroLogBook::CQuestObjectiveDesc, std::allocator<CHeroLogBook::CQuestObjectiveDesc>>
+0047c420	Module	std::vector<CHeroLogBook::CQuestObjectiveDesc>	std::vector<CHeroLogBook::CQuestObjectiveDesc, std::allocator<CHeroLogBook::CQuestObjectiveDesc>>
+00485a46	Module	_global	std::_Rb_tree<CWideString, std::pair<CWideString const, bool>, std::_Select1st<std::pair<CWideString const, bool>>, std::less<CWideString>, std::allocator<std::pair<CWideString const, bool>>>
+00485bf0	Module	std::_Rb_tree<CWideString, pair<const CWideString, bool>, _Select1st, less<CWideString> >	std::_Rb_tree<CWideString, std::pair<CWideString const, bool>, std::_Select1st<std::pair<CWideString const, bool>>, std::less<CWideString>, std::allocator<std::pair<CWideString const, bool>>>
+00485e5c	Module	std::_Rb_tree<CWideString, pair<const CWideString, bool>, _Select1st, less<CWideString> >	std::_Rb_tree<CWideString, std::pair<CWideString const, bool>, std::_Select1st<std::pair<CWideString const, bool>>, std::less<CWideString>, std::allocator<std::pair<CWideString const, bool>>>
+0049369b	Module	_global	std::_Deque_base<CSubtitleRenderer::CSetTextInfo, std::allocator<CSubtitleRenderer::CSetTextInfo>>
+00493875	Module	std::_Deque_base<CSubtitleRenderer::CSetTextInfo>	std::_Deque_base<CSubtitleRenderer::CSetTextInfo, std::allocator<CSubtitleRenderer::CSetTextInfo>>
+00644424	Module	NPlayerGui_CDrawSpiritScores	NPlayerGui::CDrawSpiritScores
+0066ece6	Module	CGuiControlListBox	std::vector<NHeroInformationScreens::CBase const *, std::allocator<NHeroInformationScreens::CBase const *>>
+0066eda6	Module	std::vector<const NHeroInformationScreens::CBase*>	std::vector<NHeroInformationScreens::CBase const *, std::allocator<NHeroInformationScreens::CBase const *>>
+009e7ab0	Module	std::vector<pair<CCharString,CSymbolInfo>>	std::vector<std::pair<CCharString, CSymbolMap::CSymbolInfo>, std::allocator<std::pair<CCharString, CSymbolMap::CSymbolInfo>>>
+009e7c00	Module	CVectorMap<CCharString,CSymbolInfo,CCompareString>	CVectorMap<CCharString, CSymbolMap::CSymbolInfo, CCompareString<CSymbolMap::CSymbolInfo>>

@@ -1,0 +1,26 @@
+address	field	old	new
+0043f510	name	FreePointerArray	std::_Deque_base<CSubtitleRenderer::CSetTextInfo, std::allocator<CSubtitleRenderer::CSetTextInfo>>::_M_destroy_nodes
+0043f560	name	Vector_FreeElementPointers	std::_Deque_base<std::pair<CCharString, long>, std::allocator<std::pair<CCharString, long>>>::_M_destroy_nodes
+0044a2a0	name	CPlayerManager::DrawGetEnvironmentInfo	CPlayerManager::GetSpiritScoreText
+0045cc79	name	CAppearanceModifierGraphics::operator=	std::vector<CAppearanceModifierGraphics::CEntry, std::allocator<CAppearanceModifierGraphics::CEntry>>::operator=
+0045cd9b	name	std::vector<CAppearanceModifierGraphics::CEntry>::_M_allocate_and_copy	std::vector<CAppearanceModifierGraphics::CEntry, std::allocator<CAppearanceModifierGraphics::CEntry>>::_M_allocate_and_copy
+0045cde2	name	_unattributed::ReleaseFirstMember_0045cde2	std::vector<CAppearanceModifierGraphics::CEntry, std::allocator<CAppearanceModifierGraphics::CEntry>>::_M_clear
+00463f3c	name	CPersistContext::TransferBinary_00463f3c	CPersistContext::TransferVector
+00465852	name	_global::GFSerialiseVectorBinaryIn<CDefString>	GFSerialiseVectorBinaryIn
+00468f15	name	_global::GFSerialiseVectorBinaryIn	GFSerialiseVectorBinaryIn
+0046c2a4	name	CPersistContext::TransferBinary_0046c2a4	CPersistContext::TransferVector
+0046c2d2	name	GFSerialiseVectorBinaryOut<CAtmosBankEntry>	GFSerialiseVectorBinaryOut
+0046c31c	name	_global::GFSerialiseVectorBinaryIn	GFSerialiseVectorBinaryIn
+0046ca94	name	CPersistContext::TransferBinary_0046ca94	CPersistContext::TransferVector
+0047c030	name	std::vector::_M_insert_overflow	std::vector<CHeroLogBook::CQuestObjectiveDesc, std::allocator<CHeroLogBook::CQuestObjectiveDesc>>::_M_insert_overflow
+0047c420	name	std::vector<CHeroLogBook::CQuestObjectiveDesc>::push_back	std::vector<CHeroLogBook::CQuestObjectiveDesc, std::allocator<CHeroLogBook::CQuestObjectiveDesc>>::push_back
+00485a46	name	_global::RbTree_CreateNode_sz0x18_00485a46	std::_Rb_tree<CWideString, std::pair<CWideString const, bool>, std::_Select1st<std::pair<CWideString const, bool>>, std::less<CWideString>, std::allocator<std::pair<CWideString const, bool>>>::_M_create_node
+00485bf0	name	std::_Rb_tree<CWideString, std::pair<CWideString const, bool>, std::less<CWideString>>::_M_insert	std::_Rb_tree<CWideString, std::pair<CWideString const, bool>, std::_Select1st<std::pair<CWideString const, bool>>, std::less<CWideString>, std::allocator<std::pair<CWideString const, bool>>>::_M_insert
+00485e5c	name	std::_Rb_tree<CWideString, std::pair<CWideString const, bool>, std::less<CWideString>>::insert_unique	std::_Rb_tree<CWideString, std::pair<CWideString const, bool>, std::_Select1st<std::pair<CWideString const, bool>>, std::less<CWideString>, std::allocator<std::pair<CWideString const, bool>>>::insert_unique
+0049369b	name	CBasicString<char>::Fill	std::_Deque_base<CSubtitleRenderer::CSetTextInfo, std::allocator<CSubtitleRenderer::CSetTextInfo>>::_M_create_nodes
+00493875	name	std::_Deque_base<CSubtitleRenderer::CSetTextInfo>::_M_initialize_map	std::_Deque_base<CSubtitleRenderer::CSetTextInfo, std::allocator<CSubtitleRenderer::CSetTextInfo>>::_M_initialize_map
+00644424	name	Draw	NPlayerGui::CDrawSpiritScores::Draw
+0066ece6	name	CGuiControlListBox::SelectEntryFromData	std::vector<NHeroInformationScreens::CBase const *, std::allocator<NHeroInformationScreens::CBase const *>>::erase
+0066eda6	name	std::vector::InsertValue	std::vector<NHeroInformationScreens::CBase const *, std::allocator<NHeroInformationScreens::CBase const *>>::push_back
+009e7ab0	name	std::vector<pair<CCharString,CSymbolInfo>>::push_back	std::vector<std::pair<CCharString, CSymbolMap::CSymbolInfo>, std::allocator<std::pair<CCharString, CSymbolMap::CSymbolInfo>>>::push_back
+009e7c00	name	CVectorMap<CCharString,CSymbolInfo,CCompareString>::Add	CVectorMap<CCharString, CSymbolMap::CSymbolInfo, CCompareString<CSymbolMap::CSymbolInfo>>::Add

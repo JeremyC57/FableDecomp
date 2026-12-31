@@ -1,0 +1,36 @@
+== strict
+strict leaf + headers: 98 / 98 MATCH or RELOCATION_MATCH with PASS
+CATALOG_EDITS.tsv
+DESCRIPTIVE.tsv
+EXPECTED_MOVES.tsv
+HOME_CHANGE.tsv
+LABELS.tsv
+MANIFEST_RELABEL.tsv
+MODEL_TESTS.tsv
+ORACLE_EDITS.tsv
+== tests
+KIT_TESTS C_ONE_06A 96 rows, 0 not PASS
+== owner link (7b)
+NOTE: OPTION_S rows, each links as its own object here
+OWNLINK C_ONE_06A: 96 owner objects: new rc=145 LNK2005/LNK1169 lines=16; HEAD rc=145 LNK2005/LNK1169 lines=12; gained 4
+??0CEnvironmentDef@@QAE@XZ
+??0CFactionDef@@QAE@XZ
+?GetAllRegisteredScreens@CManager@NHeroInformationScreens@@QBEXAAV?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@@Z
+?RemoveAllPlayerModes@CManager@NHeroInformationScreens@@QBEXXZ
+== handover
+rc 0
+strong-definition pre-check: 96 row objects, 126 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+new-self check (S2_CST-2): 33 new selves (0 homes define no copy, 0 anonymous-namespace), 3155 candidate objects read (26 landed compiled, 0 not compilable), 13 define the self: 13 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies li
+CALLTARGETS C_ONE_06A: 911 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+SLOT_CHECK OK: 0 generated rows, 0 in class-table slots, 0 with a real or possible name
+class tables with the kit's name tables: 11 objects, 0 bad
+== pk
+PKGATE C_ONE_06A PASS
+vthead C_ONE_06A: 11 objects, 0 refused
+97 names lose their address, 0 of them live on as a Leaf line
+56778 rows read; orphans: 0
+== pre-check
+[step end] 13:28:59 +55s
+KIT_C_ONE_06A_PRECHECK_PASS
+?? ghidra_out/labels_kits_C_ONE_06A_2026-12-31.tsv
+FINISH C_ONE_06A END
