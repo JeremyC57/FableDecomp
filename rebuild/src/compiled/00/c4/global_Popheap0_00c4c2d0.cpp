@@ -1,2 +1,11 @@
-struct PH { char pad[4]; int f4; char pad2[0x10-0x8]; int f10; int f14; int h(int s); };
-int __fastcall fn_00c4c2d0(PH* self){ return self->h(self->f10 + self->f14 + self->f4); }
+// CRACBuffer::GetBlockCount() -- the number of blocks that the padded range covers
+// Leaf: ?GetBlockCount@CRACBuffer@@QAEKXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C4C2D0.
+// Descriptive name: libpk is in no PDB, RTTI or string by this name; 0x00C3BF30 (CAudioFile::ReadRemote) calls it so.
+#define FABLE_RETAIL_CRACBUFFER_BLOCKS
+#include "libpk/CRACBuffer.h"
+
+unsigned long CRACBuffer::GetBlockCount()
+{
+    return CheckAlignmentOffset(m_headPadding + m_tailPadding + m_size);
+}

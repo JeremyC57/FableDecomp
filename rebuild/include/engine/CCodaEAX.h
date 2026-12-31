@@ -50,6 +50,9 @@ public:
 #if defined(FABLE_RETAIL_CCODAEAX_SOURCE_BINDERS) || defined(FABLE_RETAIL_CCODAEAX_LIFETIME)
     int Create();
 #endif
+#ifdef FABLE_RETAIL_CCODAEAX_SETEAXPARAMS
+    int SetEAXParams(const GUID* pGuid, int id, void* pData, int size);   // 0x00C52980; opt-in (that row): SDK 2.10 CodaEAX.obj, public. Declaration only.
+#endif
  enum EAX_MODE { EAX_SW, EAX_HW };
 #ifdef FABLE_RETAIL_CSALSW3D_CALCPARAMS
  // SDK public ?IsHardwareEAX@CCodaEAX@@QAE_NXZ; release 0x00C54CC9 `cmp dword ptr [eax+0E8h],1`.

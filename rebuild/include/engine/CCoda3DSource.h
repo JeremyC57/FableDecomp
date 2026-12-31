@@ -72,6 +72,9 @@ public:
  void SetDirectHF(int value);                              // 0x00C415C0
  void SetMacroFx(float value);                             // 0x00C415E0
 #endif
+#ifdef FABLE_RETAIL_CCODA3DSOURCE_SETENVFXPARAMS
+ void SetEnvFxParams(const _C3DSOURCEENVFX& params);       // 0x00C41E40; opt-in (rows 0x00C41E40, 0x00C4EA30): GameCODA SDK 2.10 Coda3DSource.obj. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_SOUND_POSITION_WRAPPERS
  void SetPosition(const CCodaVector&);
  void SetVelocity(const CCodaVector&);

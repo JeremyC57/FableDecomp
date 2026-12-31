@@ -45698,7 +45698,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c31230	OnRecord	CWaveDataReader	unknown	undefined	0		0	yes	accepted									
 00c312c0	CreateEntry	CWaveEntryMap	unknown	undefined	0		0	yes	accepted									
 00c313c0	OnRecord	CBankSampleRecordReader	unknown	undefined	0		0			discovered	gapscan							
-00c31560	CEngineWaterBackgroundSubPatch_Constructor	_global	unknown	undefined	0		0	yes	accepted									
+00c31560	CreateEntry	CDriverRecordMap	unknown	undefined	0		0	yes	accepted									
 00c31660	OnRecord	CSampleTableReader_012b4d40	unknown	undefined	0		0			discovered	gapscan							
 00c31710	CControllerDisconnect_Constructor	_global	unknown	undefined	0		0	yes	accepted									
 00c31810	Resize	PKCAutoDeleteArray<unsigned long>	unknown	undefined	0		0	yes	accepted									
@@ -45789,9 +45789,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c33dc0	AudioSystem_SetModeFlags	_global	unknown	undefined	0		0	yes	accepted									
 00c33f20	CODA_3DSourceSetDistanceCallback	_global	__thiscall	void	1	CCreatureAction_TrollWhackGroundBase *	1	yes	accepted									
 00c33fd0	SetVectorA	_global	__thiscall	CChunkedFileChunk *	2	CChunkedFileSuperChunk *,CChunkedFileChunk *	1	yes	accepted									
-00c34010	SetVectorB	_global	__thiscall	CChunkedFileChunk *	2	CChunkedFileSuperChunk *,CChunkedFileChunk *	1	yes	accepted									
+00c34010	CODA_3DSourceSetVelocity	_global	__thiscall	CChunkedFileChunk *	2	CChunkedFileSuperChunk *,CChunkedFileChunk *	1	yes	accepted									
 00c34050	Enable2DSceneRenderingOnAcceptingObject	_global	__thiscall	void	2	CDisplayViewManager *,CViewBase *	1	yes	accepted									
-00c34140	SetVectorC	_global	__thiscall	CChunkedFileChunk *	2	CChunkedFileSuperChunk *,CChunkedFileChunk *	1	yes	accepted									
+00c34140	CODA_3DSourceSetConeDirection	_global	__thiscall	CChunkedFileChunk *	2	CChunkedFileSuperChunk *,CChunkedFileChunk *	1	yes	accepted									
 00c34180	SetHeadTurnStatesOnAcceptingObject	_global	__thiscall	void	2	CDisplayViewManager *,CViewBase *	1	yes	accepted									
 00c34320	CQuadHolder	CQuadHolder	__thiscall	undefined	1	CEnginePrimitiveOcclusionManager *	0	yes	accepted									
 00c34370	Set	CQuadHolder	__thiscall	void	2	CScriptModuleBase *,CRightHandedSet *	1	yes	accepted									
@@ -45869,7 +45869,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c35770	FillPlayParameters	CSampleHeader	unknown	undefined	0		0	yes	accepted									
 00c35980	Static_RecycleAction_on_0143bb58_00c35980	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_GlobalMethodTailThunk00c35980_00c35980.cpp
 00c35990	AudioObject_SetSource	_global	unknown	undefined	0		0	yes	accepted									
-00c359e0	AudioObject_Play	_global	unknown	undefined	0		0	yes	review-low									
+00c359e0	CODA_SourceCreateQueue	_global	unknown	undefined	0		0	yes	review-low									
 00c35a10	CODA_SourceQueueBuffer	_global	unknown	undefined	0		0	yes	accepted									
 00c35af0	CODA_SourceSetGain	_global	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_operatornew_00c35af0.cpp
 00c35b10	CODA_SourceSetPitch	_global	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_operatornew_00c35b10.cpp
@@ -45912,7 +45912,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c36490	SteeringAgentList_Constructor	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_SteeringAgentListConstructor_00c36490.cpp
 00c364a0	CResourceWorld	CResourceWorld	unknown	undefined	0		0	yes	accepted									
 00c36590	~CResourceWorld	CResourceWorld	unknown	undefined	0		0	yes	accepted									
-00c36650	ScalarDeletingDtor_00c36650	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c36650.cpp
+00c36650	`scalar_deleting_destructor'	CAmbientEmitter	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c36650.cpp
 00c36690	SetMemberConst_00c36690	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c36690.cpp
 00c366a0	`scalar deleting destructor'	CVtable_012b50cc	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c366a0.cpp
 00c366d0	~CAmbientEmitterUpdateVisitor	CAmbientEmitterUpdateVisitor	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c366d0.cpp
@@ -46019,7 +46019,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c37c40	CreateEntriesForSource	CSoundEmitter	unknown	undefined	0		0	yes	review-low									
 00c37c90	CSoundEmitter	CSoundEmitter	unknown	undefined	0		0	yes	accepted									
 00c37da0	~CSoundEmitter	CSoundEmitter	unknown	undefined	0		0	yes	accepted									
-00c37e80	ScalarDeletingDtor_00c37e80	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c37e80.cpp
+00c37e80	`scalar_deleting_destructor'	CAmbientSource	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c37e80.cpp
 00c37ec0	~CAmbientSourceUpdateVisitor	CAmbientSourceUpdateVisitor	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CBase_CBase_00c37ec0.cpp
 00c37ed0	`scalar deleting destructor'	CAmbientSourceUpdateVisitor	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c37ed0.cpp
 00c37ef0	`scalar deleting destructor'	CAmbientSourceVisitor	unknown	undefined	0		0			discovered	gapscan							
@@ -46080,7 +46080,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c38870	GetLoopCount	CInstance	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_DrawGetEnvironment_00c38870.cpp
 00c38880	GetPosition	CInstance	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_DrawGetEnvironment_00c38880.cpp
 00c38890	GetLength	CInstance	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_DrawGetEnvironment_00c38890.cpp
-00c388a0	CheckFrameStreamer	CInstance_00c388a0	unknown	undefined	0		0	yes	accepted									
+00c388a0	CheckFrameStreamer	CInstance	unknown	undefined	0		0	yes	accepted									
 00c38a20	Start	CInstance	__thiscall	void	2	CTCActivationReceptorBase *,CTCActivationTrigger *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CTCActivationReceptorBase_AddTrigger_00c38a20.cpp
 00c38a40	Query	CInstance	unknown	undefined	0		0	yes	accepted									
 00c38ac0	Current	CInstance	__thiscall	void	2	CTCActivationReceptorBase *,CTCActivationTrigger *	1	yes	accepted									
@@ -46104,7 +46104,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c39930	HasMessage	CMailboxPort_00c39930	__thiscall	float	1	CV_StatueMasterScript *	1	yes	accepted									
 00c39990	CInstanceStopMailbox	CInstanceStopMailbox	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
 00c399f0	DispatchMessage_CMailboxQueue_00c399f0	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c39af0	HasMessage	CMailboxPort_00c39af0	__thiscall	float	1	CV_StatueMasterScript *	1	yes	accepted									
+00c39af0	GetCount	CInstanceStopMailbox	__thiscall	float	1	CV_StatueMasterScript *	1	yes	accepted									
 00c39ba0	~CPair_00c39ba0	_unattributed	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
 00c39bf0	~CPair_00c39bf0	_unattributed	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
 00c39c40	~CPair_00c39c40	_unattributed	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
@@ -46230,7 +46230,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3b930	SSampleHeader	SSampleHeader	__thiscall	undefined	1	CVsyncCallbackTimerInfo *	0	yes	accepted									
 00c3b960	~SDriverRecord	SDriverRecord	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
 00c3b970	Serialise	SDriverRecord	unknown	undefined	0		0	yes	accepted									
-00c3baa0	CAutoMapEntry_00c3baa0	CAutoMapEntry_00c3baa0	__thiscall	undefined	2	CEngineWaterBackgroundSubPatch *,CEngineLandscapeMap *	0	yes	accepted									
+00c3baa0	SDriverRecord	SDriverRecord	__thiscall	undefined	2	CEngineWaterBackgroundSubPatch *,CEngineLandscapeMap *	0	yes	accepted									
 00c3baf0	SDriverRecord	SDriverRecord	__thiscall	undefined	2	CEngineWaterBackgroundSubPatch *,CEngineLandscapeMap *	0	yes	accepted									
 00c3bb40	CAudioBankTableReader	CAudioBankTableReader	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_EHepilog3_00c3bb40.cpp
 00c3bb50	Load	CAudioBankTableReader	unknown	undefined	0		0	yes	accepted									
@@ -46473,7 +46473,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c41a70	ComputeEffectiveRange	CCombatant	unknown	undefined	0		0	yes	accepted									
 00c41bb0	ComputeSpellPower	CCombatant	unknown	undefined	0		0	yes	accepted									
 00c41c40	CShaderRenderManager_SetCameraAndLights	_global	unknown	undefined	0		0	yes	accepted									
-00c41e40	SetCombatParameters	CCombatant	unknown	undefined	0		0	yes	accepted									
+00c41e40	SetEnvFxParams	CCoda3DSource	unknown	undefined	0		0	yes	accepted									
 00c41fb0	CCombatant::ComputeDerivedCombatStats	CCombatant	unknown	undefined	0		0	yes	accepted									
 00c425e0	DecodeXboxAdpcm	_global	unknown	undefined	0		0	yes	accepted									
 00c426c0	Open	StreamReader	__thiscall	void	3	CCompressorZlib *,void *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CCompressorZlib_SetStreamInput_00c426c0.cpp
@@ -46551,7 +46551,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c447a0	SetLoopPointPair	CLibpkObject1D8	unknown	undefined	0		0			discovered	gapscan							
 00c44800	SetVolumeParamPair	CLibpkObject1D8	unknown	undefined	0		0			discovered	gapscan							
 00c44860	SetDirect	C2DAudioObject	__thiscall	void	2	CTCLook *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CTCLook_SetHeadTurnState_00c44860.cpp
-00c44880	SetValue	CRenderSetting_00c44880	__thiscall	void	2	CTCLook *,long	1	yes	accepted									
+00c44880	SetReverbLevel	CCoda2DSource	__thiscall	void	2	CTCLook *,long	1	yes	accepted									
 00c448a0	AllocateVoice	CCoda2DSource	unknown	undefined	0		0			discovered	gapscan							
 00c448d0	CreateParams	CCoda2DSource	unknown	undefined	0		0	yes	accepted									
 00c449a0	`scalar deleting destructor'	CCoda2DSource	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c449a0.cpp
@@ -46574,7 +46574,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c44e80	Update	CAmbientEmitter	__thiscall	void	1	CTCShotDefinitionFireballSpell *	1	yes	accepted									
 00c44eb0	CAmbientEmitter	CAmbientEmitter	unknown	undefined	0		0	yes	accepted									
 00c44f80	~CAmbientEmitter	CAmbientEmitter	__thiscall	void	1	_Pair_base<CCharString_const_,CScriptGameResourceObjectScriptedThingBase> *	1	yes	accepted									
-00c45030	ScalarDeletingDtor_00c45030	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c45030.cpp
+00c45030	`scalar_deleting_destructor'	CPKVoiceHandle	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c45030.cpp
 00c45070	~CAmbientVolumeVisitor	CAmbientVolumeVisitor	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CBase_CBase_00c45070.cpp
 00c45080	`scalar_deleting_destructor'	CAmbientVolumeVisitor	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c45080.cpp
 00c450a0	SetMemberConst_00c450a0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CBase_CBase_00c450a0.cpp
@@ -46682,7 +46682,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c46e90	GetLength	C2DVector	unknown	undefined	0		0	yes	accepted									
 00c46eb0	GetPositionImpl	CGridCellKey	__thiscall	void	1	CTCGatherPointBuilding *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CTCGatherPointBuilding_Init_00c46eb0.cpp
 00c46ed0	ToC2DCoordI	C2DVector	__thiscall	C2DCoordI *	2	C2DCoordI *,C2DVector *	1	yes	accepted									
-00c46f20	operator*=	C2DVector	__thiscall	C2DVector *	2	C2DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\C2DVector_operator_00c46f20.cpp
+00c46f20	ScaleCellOffset	_global	__thiscall	C2DVector *	2	C2DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\C2DVector_operator_00c46f20.cpp
 00c46f40	GetVolume	CAmbientSource	__thiscall	void	1	CMouseCursor *	1	yes	accepted									
 00c46f60	ForwardMember_00c46f60	_unattributed	unknown	undefined	0		0			discovered	gapscan							
 00c46f70	ForwardMember_00c46f70	_unattributed	unknown	undefined	0		0			discovered	gapscan							
@@ -46871,14 +46871,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c4bfc0	GetAlignment	CRACBuffer	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\DrawGetEnvironment_DrawGetEnvironment_00c4bfc0.cpp
 00c4bff0	GetAlignedSize	CRACBuffer	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted									
 00c4c000	GetPointer	CRACBuffer	__thiscall	char *	2	CBasicString<char> *,ulong	1	yes	accepted									
-00c4c010	GetMember_dword0x10_00c4c010	_global	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\global_DrawGetEnvironment_00c4c010.cpp
-00c4c020	GetMember_dword0x4_00c4c020	_global	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\global_DrawGetEnvironment_00c4c020.cpp
+00c4c010	GetHeadPadding	CRACBuffer	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\global_DrawGetEnvironment_00c4c010.cpp
+00c4c020	GetSize	CRACBuffer	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\global_DrawGetEnvironment_00c4c020.cpp
 00c4c030	IsAligned	CRACBuffer	unknown	undefined	0		0	yes	accepted									
 00c4c050	IsRangeAligned	CRACBuffer	unknown	undefined	0		0	yes	accepted									
 00c4c080	CRACBuffer	CRACBuffer	unknown	undefined	0		0	yes	accepted									
-00c4c1d0	Buffer_CheckAlignmentOffset	_global	unknown	undefined	0		0	yes	accepted									
-00c4c2c0	GetFramesRemaining	CCreatureActionBase	__thiscall	long	1	CCreatureActionBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CAnimationPlayer_GetFramesRemaining_00c4c2c0.cpp
-00c4c2d0	_Pop_heap_0<std::pair<unsigned_long,CSoundPair>*,std::pair<unsigned_long,class_CSoundPair>,CKeyPairCompareLess<unsigned_long,CSoundPair>_>	std	__fastcall	void	4	pair<unsigned_long,CSoundPair> *,pair<unsigned_long,CSoundPair> *,CKeyPairCompareLess<unsigned_long,CSoundPair>,pair<unsigned_long,CSoundPair> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\global_Popheap0_00c4c2d0.cpp
+00c4c1d0	CheckAlignmentOffset	CRACBuffer	unknown	undefined	0		0	yes	accepted									
+00c4c2c0	GetFirstBlock	CRACBuffer	__thiscall	long	1	CCreatureActionBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CAnimationPlayer_GetFramesRemaining_00c4c2c0.cpp
+00c4c2d0	GetBlockCount	CRACBuffer	__fastcall	void	4	pair<unsigned_long,CSoundPair> *,pair<unsigned_long,CSoundPair> *,CKeyPairCompareLess<unsigned_long,CSoundPair>,pair<unsigned_long,CSoundPair> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\global_Popheap0_00c4c2d0.cpp
 00c4c2f0	PKRACMasterObject	PKRACMasterObject	__thiscall	undefined	3	CConsoleVariable *,CCharString *,long *	0	yes	accepted									
 00c4c330	AddFailure	PKRACMasterObject	__thiscall	void	2	CDebugString *,CWideString	1	yes	accepted									
 00c4c370	~PKRACMasterObject	PKRACMasterObject	unknown	undefined	0		0	yes	accepted									
@@ -46930,12 +46930,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c4f220	~CBankFile	CBankFile	__thiscall	void	3	CBankFile *,ulong,ulong	1	yes	accepted									
 00c4f600	PropertySerializer_GetPropertyTypeCode	_global	unknown	undefined	0		0	yes	accepted									
 00c51a00	GetEAXProperty	CEAXManager	unknown	undefined	0		0			discovered	boundary							
-00c51a20	PropertySerializer_WriteProperty	_global	unknown	undefined	0		0	yes	accepted									
-00c51eb0	SetFXSlotProperty	CEAXManager	unknown	undefined	0		0			discovered	boundary							
+00c51a20	ProcessChanges	CCodaEAX	unknown	undefined	0		0	yes	accepted									
+00c51eb0	SetEAX4FXSlot	CCodaEAX	unknown	undefined	0		0			discovered	boundary							
 00c51f00	SetEAX4Source	CCodaEAX	unknown	undefined	0		0	yes	accepted									
 00c51f50	CDrawGuildSeal_SetProperty	_global	unknown	undefined	0		0	yes	accepted									
 00c52840	Create	CCodaEAX	__thiscall	void	2	CPersistContext_TransferableVector<CSoundBankEntry> *,long	1	yes	accepted									
-00c52980	SetListenerProperty	CEAXManager	unknown	undefined	0		0	yes	accepted									
+00c52980	SetEAXParams	CCodaEAX	unknown	undefined	0		0	yes	accepted									
 00c52a80	CPUAheadCounterCallback	CEngineDebug	__cdecl	void	1	ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\global_CPUAheadCounterCallback_00c52a80.cpp
 00c52aa0	IsCpuidSupported	_global	unknown	undefined	0		0	yes	accepted									
 00c52ad0	GetIntelModelName	CCpuInfo	unknown	undefined	0		0	yes	accepted									
@@ -47169,10 +47169,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c59ba0	CSalBaseVoice	CSalBaseVoice	__thiscall	undefined	1	C3DAnimationBlendState *	0	yes	accepted									
 00c59bc0	InitQueue	CSalBaseVoice	__thiscall	CBase *	1	CManager *	1	yes	accepted									
 00c59c20	StartEnvelope	CCodaVoice	unknown	undefined	0		0	yes	accepted									
-00c59c60	SetVibrato	CCodaVoice	unknown	undefined	0		0	yes	accepted									
-00c59d40	LinearRampStep	_global	unknown	undefined	0		0	yes	accepted									
-00c59d80	ExponentialDecayStep	_global	unknown	undefined	0		0	yes	accepted									
-00c59de0	OctaveRampStep	_global	unknown	undefined	0		0	yes	accepted									
+00c59c60	UpdatePitchLFO	CSalBaseVoice	unknown	undefined	0		0	yes	accepted									
+00c59d40	CalcLinearDelta	CSalBaseVoice	unknown	undefined	0		0	yes	accepted									
+00c59d80	CalcExpDelta	CSalBaseVoice	unknown	undefined	0		0	yes	accepted									
+00c59de0	CalcPitchDelta	CSalBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c59e20	UpdateEnvelopeStages	CCodaVoice	unknown	undefined	0		0	yes	accepted									
 00c59fc0	StartVibrato	CCodaVoice	__thiscall	void	2	CTCTavernGameCoinGolf *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
 00c5a1d0	Create	CSalSwBaseVoice	__thiscall	void	1	CTCStealth *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CTCStealth_OnCreate_00c5a1d0.cpp
@@ -47182,11 +47182,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5a2a0	InitPlay	CSalSwBaseVoice	__thiscall	void	1	CMap *	1	yes	accepted									
 00c5a2e0	SetPlayBuffer	CSalSwBaseVoice	unknown	undefined	0		0			discovered	gapscan							
 00c5a3c0	UpdatePlayBuffer	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
-00c5a480	UpdateEnvelope	CCodaVoice	unknown	undefined	0		0	yes	accepted									
+00c5a480	CalcLevelEnvelope	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c5a500	SetPitch	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c5a5b0	ConvertFormat	CSalSwBaseVoice	unknown	undefined	0		0			discovered	gapscan							
 00c5a6b0	StartRunOut	CSalSwBaseVoice	unknown	undefined	0		0			discovered	gapscan							
-00c5a700	CAudioSource_UpdateScaleTransform	_global	unknown	undefined	0		0	yes	accepted									
+00c5a700	CalcMultiFuncEnvelope	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c5a9d0	SetModulation	CCodaVoice	__thiscall	void	4	C3DMeshFileXBoundingBoxChunk *,CDataInputStream *,ulong,CChunkedFileLoader *	1	yes	accepted									
 00c5ab50	CalcMultiFuncLFO	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c5acb0	C3DMeshFileXBoundingBoxChunk::LoadData	C3DMeshFileXBoundingBoxChunk	unknown	undefined	0		0	yes	accepted									
@@ -47688,7 +47688,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c73830	QueryDWord	CRegistryKey	unknown	undefined	0		0	yes	accepted									
 00c739a0	~CRegistryKey	CRegistryKey	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CLandscapeBackgroundPatch_ClearTextures_00c739a0.cpp
 00c739c0	`scalar deleting destructor'	CRegistryKey	__thiscall	void *	2	CWaterPatchMesh *,uint	1	yes	accepted									
-00c73a00	ClassifyAudioExtension	CString_00c73a00	unknown	undefined	0		0	yes	accepted									
+00c73a00	ClassifyAudioExtension	_global	unknown	undefined	0		0	yes	accepted									
 00c73af0	CreateDecoderStream_00c73af0	_global	unknown	undefined	0		0	yes	accepted									
 00c73d90	DestroyDecompressor	_global	unknown	undefined	0		0	yes	accepted									
 00c73e60	SetMemberConst_00c73e60	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c7\CBase_CBase_00c73e60.cpp

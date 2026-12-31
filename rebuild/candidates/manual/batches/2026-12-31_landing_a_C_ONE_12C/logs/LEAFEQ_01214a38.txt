@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L364 in HEAD, $L1587 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ -> ?CheckFrameStreamer@CInstance@@QAEJXZ
+LEAFEQ_EH map line used: __ehhandler$?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ -> __ehhandler$?CheckFrameStreamer@CInstance@@QAEJXZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 377 bytes, 2 tied and 0 named sections, 70 bytes, 42 relocations, 2 map lines used)

@@ -1,0 +1,123 @@
+addr       parity           behav  name
+00c313c0   RELOCATION_MATCH PASS   OnRecord
+00c359e0   RELOCATION_MATCH PASS   CODA_SourceCreateQueue
+00c39af0   RELOCATION_MATCH PASS   GetCount
+00c44460   WARN STANDIN_LEAF ?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z (catalog CircularQueue::Enqueue; names another function)
+00c44460   RELOCATION_MATCH PASS   Enqueue
+00c466f0   WARN RELOC_NAME: ?ToC2DVectorF@C2DVectorI@@QAE?AUC2DVectorF@@XZ -> 00c620b0 labelled 'ToC2DBoxF'
+00c466f0   RELOCATION_MATCH PASS   Visit
+00c4c020   MATCH            PASS   GetSize
+00c4ea30   WARN RELOC_NAME: ?SetDirect@CCoda3DSource@@QAEXH@Z -> 00c415a0 labelled 'CTCLook::SetHeadTurnState'
+00c4ea30   WARN RELOC_NAME: ?SetDirectHF@CCoda3DSource@@QAEXH@Z -> 00c415c0 labelled 'CLibpkObject1D8::SetWord1A0'
+00c4ea30   RELOCATION_MATCH PASS   ApplyVoiceBufferProperties
+00c59c20   RELOCATION_MATCH PASS   StartEnvelope
+00c59d80   RELOCATION_MATCH PASS   CalcExpDelta
+00c59fc0   RELOCATION_MATCH PASS   StartVibrato
+00c5a700   RELOCATION_MATCH PASS   CalcMultiFuncEnvelope
+012140b0   RELOCATION_MATCH PASS   Unwind@012140b0
+01214a30   RELOCATION_MATCH PASS   Unwind@01214a30
+01216750   RELOCATION_MATCH PASS   Unwind@01216750
+01215bf0   RELOCATION_MATCH PASS   Unwind@01215bf0
+01215c0e   RELOCATION_MATCH PASS   Unwind@01215c0e
+0121676d   RELOCATION_MATCH PASS   Unwind@0121676d
+01216794   RELOCATION_MATCH PASS   Unwind@01216794
+
+WINS: 18
+  00c313c0 RELOCATION_MATCH CBankSampleRecordReader::?OnRecord@CBankSampleRecordReader@@UAEXPAVCLoadLog@@PBX@Z
+  00c359e0 RELOCATION_MATCH _global::_CODA_SourceCreateQueue@16
+  00c39af0 RELOCATION_MATCH CInstanceStopMailbox::?GetCount@CInstanceStopMailbox@@QAEJXZ
+  00c44460 RELOCATION_MATCH CircularQueue::?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z
+  00c466f0 RELOCATION_MATCH CRegionCollector::?Visit@CRegionCollector@@UAEXAAUC2DVectorI@@@Z
+  00c4c020 MATCH CRACBuffer::?GetSize@CRACBuffer@@QAEKXZ
+  00c4ea30 RELOCATION_MATCH CEAXManager::?ApplyVoiceBufferProperties@CEAXManager@@QAEJPAUCEAXVoice@@KKPAXK@Z
+  00c59c20 RELOCATION_MATCH CCodaVoice::?StartEnvelope@CCodaVoice@@QAEXPBUSEnvelopeParams@@@Z
+  00c59d80 RELOCATION_MATCH CSalBaseVoice::?CalcExpDelta@CSalBaseVoice@@KAMMM@Z
+  00c59fc0 RELOCATION_MATCH CCodaVoice::?StartVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z
+  00c5a700 RELOCATION_MATCH CSalSwBaseVoice::?CalcMultiFuncEnvelope@CSalSwBaseVoice@@AAE_NPBU_CMULTIFUNCENVELOPE@@_N@Z
+  012140b0 RELOCATION_MATCH _global::Unwind@012140b0
+  01214a30 RELOCATION_MATCH _global::?CheckFrameStreamer@CInstance@@QAEJXZ
+  01216750 RELOCATION_MATCH _global::?ClassifyAudioExtension@@YIJABVCString@@@Z
+  01215bf0 RELOCATION_MATCH _global::Unwind@01215bf0
+  01215c0e RELOCATION_MATCH _global::Unwind@01215c0e
+  0121676d RELOCATION_MATCH _global::?CreateDecoderStream@@YIPAVIAudioStream@@PAXPBGABUPKCBufferedReaderParams@@@Z
+  01216794 RELOCATION_MATCH _global::?CreateDecoderStream@@YIPAVIAudioStream@@PAXPBGABUPKCBufferedReaderParams@@@Z
+addr       parity           behav  name
+00c34010   RELOCATION_MATCH PASS   CODA_3DSourceSetVelocity
+00c36650   WARN STANDIN_LEAF ??_GCAmbientEmitter@@QAEPAXI@Z (catalog CAmbientEmitter::`scalar_deleting_destructor'; names another function)
+00c36650   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c3baa0   RELOCATION_MATCH PASS   SDriverRecord
+00c44880   MATCH            PASS   SetReverbLevel
+00c49820   WARN RELOC_NAME: _CODA_2DSourceCreate@4 -> 00c35ec0 labelled '_global::AudioSystem_SetOutputFlags'
+00c49820   RELOCATION_MATCH PASS   CCodaFrameStreamer
+00c4c2c0   RELOCATION_MATCH PASS   GetFirstBlock
+00c51a20   RELOCATION_MATCH PASS   ProcessChanges
+00c59c60   RELOCATION_MATCH PASS   UpdatePitchLFO
+00c59de0   RELOCATION_MATCH PASS   CalcPitchDelta
+00c5a480   RELOCATION_MATCH PASS   CalcLevelEnvelope
+00c5b300   RELOCATION_MATCH PASS   SetNextPlayBuffer
+012140bb   RELOCATION_MATCH PASS   Unwind@012140bb
+01214a38   RELOCATION_MATCH PASS   Unwind@01214a38
+01215bdd   RELOCATION_MATCH PASS   Unwind@01215bdd
+01215bfb   RELOCATION_MATCH PASS   Unwind@01215bfb
+01215c19   RELOCATION_MATCH PASS   Unwind@01215c19
+0121677b   RELOCATION_MATCH PASS   Unwind@0121677b
+0121679f   RELOCATION_MATCH PASS   Unwind@0121679f
+
+WINS: 18
+  00c34010 RELOCATION_MATCH _global::_CODA_3DSourceSetVelocity@8
+  00c36650 RELOCATION_MATCH CAmbientEmitter::??_GCAmbientEmitter@@QAEPAXI@Z
+  00c3baa0 RELOCATION_MATCH SDriverRecord::??0SDriverRecord@@QAE@K@Z
+  00c44880 MATCH CCoda2DSource::?SetReverbLevel@CCoda2DSource@@QAEXH@Z
+  00c49820 RELOCATION_MATCH CCodaFrameStreamer::??0CCodaFrameStreamer@@QAE@KJKKM@Z
+  00c4c2c0 RELOCATION_MATCH CRACBuffer::?GetFirstBlock@CRACBuffer@@QAEKXZ
+  00c51a20 RELOCATION_MATCH CCodaEAX::?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z
+  00c59c60 RELOCATION_MATCH CSalBaseVoice::?UpdatePitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z
+  00c59de0 RELOCATION_MATCH CSalBaseVoice::?CalcPitchDelta@CSalBaseVoice@@KAMMMM@Z
+  00c5a480 RELOCATION_MATCH CSalSwBaseVoice::?CalcLevelEnvelope@CSalSwBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z
+  00c5b300 RELOCATION_MATCH CSalSwBaseVoice::?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z
+  012140bb RELOCATION_MATCH _global::Unwind@012140bb
+  01214a38 RELOCATION_MATCH _global::?CheckFrameStreamer@CInstance@@QAEJXZ
+  01215bdd RELOCATION_MATCH _global::Unwind@01215bdd
+  01215bfb RELOCATION_MATCH _global::Unwind@01215bfb
+  01215c19 RELOCATION_MATCH _global::Unwind@01215c19
+  0121677b RELOCATION_MATCH _global::?CreateDecoderStream@@YIPAVIAudioStream@@PAXPBGABUPKCBufferedReaderParams@@@Z
+  0121679f RELOCATION_MATCH _global::?CreateDecoderStream@@YIPAVIAudioStream@@PAXPBGABUPKCBufferedReaderParams@@@Z
+addr       parity           behav  name
+00c34140   RELOCATION_MATCH PASS   CODA_3DSourceSetConeDirection
+00c37e80   WARN STANDIN_LEAF ??_GCAmbientSource@@QAEPAXI@Z (catalog CAmbientSource::`scalar_deleting_destructor'; names another function)
+00c37e80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c41e40   MATCH            PASS   SetEnvFxParams
+00c45030   WARN STANDIN_LEAF ??_GCPKVoiceHandle@@QAEPAXI@Z (catalog CPKVoiceHandle::`scalar_deleting_destructor'; names another function)
+00c45030   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c4c010   MATCH            PASS   GetHeadPadding
+00c4c2d0   RELOCATION_MATCH PASS   GetBlockCount
+00c51eb0   RELOCATION_MATCH PASS   SetEAX4FXSlot
+00c59d40   RELOCATION_MATCH PASS   CalcLinearDelta
+00c59e20   RELOCATION_MATCH PASS   UpdateEnvelopeStages
+00c5a5b0   RELOCATION_MATCH PASS   ConvertFormat
+00c73af0   RELOCATION_MATCH PASS   CreateDecoderStream
+01214a10   RELOCATION_MATCH PASS   Unwind@01214a10
+01215f22   RELOCATION_MATCH PASS   Unwind@01215f22
+01215be5   RELOCATION_MATCH PASS   Unwind@01215be5
+01215c06   RELOCATION_MATCH PASS   Unwind@01215c06
+01216762   RELOCATION_MATCH PASS   Unwind@01216762
+01216786   RELOCATION_MATCH PASS   Unwind@01216786
+
+WINS: 17
+  00c34140 RELOCATION_MATCH _global::_CODA_3DSourceSetConeDirection@8
+  00c37e80 RELOCATION_MATCH CAmbientSource::??_GCAmbientSource@@QAEPAXI@Z
+  00c41e40 MATCH CCoda3DSource::?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z
+  00c45030 RELOCATION_MATCH CPKVoiceHandle::??_GCPKVoiceHandle@@QAEPAXI@Z
+  00c4c010 MATCH CRACBuffer::?GetHeadPadding@CRACBuffer@@QAEKXZ
+  00c4c2d0 RELOCATION_MATCH CRACBuffer::?GetBlockCount@CRACBuffer@@QAEKXZ
+  00c51eb0 RELOCATION_MATCH CCodaEAX::?SetEAX4FXSlot@CCodaEAX@@AAEHIIPAXIPAUEAXSOURCE_tag@@@Z
+  00c59d40 RELOCATION_MATCH CSalBaseVoice::?CalcLinearDelta@CSalBaseVoice@@KAMMMM@Z
+  00c59e20 RELOCATION_MATCH CCodaVoice::?UpdateEnvelopeStages@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z
+  00c5a5b0 RELOCATION_MATCH CSalSwBaseVoice::?ConvertFormat@CSalSwBaseVoice@@MAEXAAVCSalSwBuffer@@PBXII@Z
+  00c73af0 RELOCATION_MATCH _global::?CreateDecoderStream@@YIPAVIAudioStream@@PAXPBGABUPKCBufferedReaderParams@@@Z
+  01214a10 RELOCATION_MATCH _global::?GetCount@CInstanceStopMailbox@@QAEJXZ
+  01215f22 RELOCATION_MATCH _global::Unwind@01215f22
+  01215be5 RELOCATION_MATCH _global::Unwind@01215be5
+  01215c06 RELOCATION_MATCH _global::Unwind@01215c06
+  01216762 RELOCATION_MATCH _global::?CreateDecoderStream@@YIPAVIAudioStream@@PAXPBGABUPKCBufferedReaderParams@@@Z
+  01216786 RELOCATION_MATCH _global::?CreateDecoderStream@@YIPAVIAudioStream@@PAXPBGABUPKCBufferedReaderParams@@@Z

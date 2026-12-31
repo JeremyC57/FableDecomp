@@ -1,0 +1,3 @@
+SAME	0x00C36650 new self (pickany) v 0x00C36290 (pickany): ??_GCAmbientEmitter@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C37E80 new self (pickany) v 0x00C37B90 (pickany): ??_GCAmbientSource@@QAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C45030 new self (pickany) v 0x00C44D30 (pickany): ??_GCPKVoiceHandle@@QAEPAXI@Z [comdat_cmp IDENTICAL]

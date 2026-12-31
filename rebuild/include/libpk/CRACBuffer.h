@@ -19,6 +19,14 @@ public:
     unsigned char* GetPointer(unsigned long offset) const;      // 0x00C4C000
     bool IsAligned() const;                                     // 0x00C4C030
     bool IsRangeAligned() const;                                // 0x00C4C050
+#ifdef FABLE_RETAIL_CRACBUFFER_BLOCKS
+    // Opt-in (rows 0x00C4C010, 0x00C4C020, 0x00C4C1D0, 0x00C4C2C0, 0x00C4C2D0): the other members, with the names that 0x00C3BF30 calls. Declarations only.
+    unsigned long GetHeadPadding();                             // 0x00C4C010
+    unsigned long GetSize();                                    // 0x00C4C020
+    unsigned long CheckAlignmentOffset(unsigned long bytes);    // 0x00C4C1D0 (bytes to blocks)
+    unsigned long GetFirstBlock();                              // 0x00C4C2C0
+    unsigned long GetBlockCount();                              // 0x00C4C2D0
+#endif
 };
 
 #endif

@@ -44,6 +44,9 @@ struct SDriverRecord {
 #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
  SDriverRecord();~SDriverRecord();bool Serialise(PKSerialiseCParser& parser); // 0x00C3BAF0, 0x00C3B960, 0x00C3B970
 #endif
+#ifdef FABLE_RETAIL_SDRIVERRECORD_NUMBER_CTOR
+ SDriverRecord(unsigned long number);                                 // 0x00C3BAA0 (rows 0x00C3BAA0, 0x00C31560). Declaration only.
+#endif
 #ifdef FABLE_RETAIL_SDRIVERRECORD_NAME    // the fields as 0x00C3B970 transfers them
  unsigned long m_number,m_sample;
  CString m_name;                                                      // +0x08: a string (0x00C3BAF0, 0x00C3B960, 0x00C3B970)
@@ -109,6 +112,14 @@ template<class T>class CBankRecordList:public PKCTRList<T>{public:
  unsigned char Unrecovered08[8];
 #endif
 };
+#ifdef FABLE_RETAIL_CDRIVERRECORDMAP
+// Opt-in (rows 0x00C313C0, 0x00C31560): the driver list as the record readers use it, find or create by number (PKCAutoMap.h of libpk by its trace text).
+// Descriptive; libpk has no PDB. No members of its own.
+struct CDriverRecordMap:public CBankRecordList<SDriverRecord>{
+ SDriverRecord*CreateEntry(const unsigned long*number);               // 0x00C31560
+ SDriverRecord*Get(const unsigned long*number){if(SDriverRecord*record=FindByKey(*number))return record;return CreateEntry(number);}
+};
+#endif
 #ifdef FABLE_RETAIL_CBANKDATA_RECORD_LISTS   // defined in libpk/CBankRecordLists.h, over the list classes of the constructors
 struct CBankData;
 #else

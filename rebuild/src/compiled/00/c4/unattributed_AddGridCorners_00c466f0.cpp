@@ -8,37 +8,38 @@
 // Field +8 is the grid step.
 // Eight-byte stack alignment and all six vector slots at eight-byte boundaries establish vector alignment.
 #define FABLE_RETAIL_C2DVECTORI_TOFLOAT
+#define FABLE_RETAIL_CREGIONMAP_NODES
+#define FABLE_RETAIL_CGRIDCURSOR_SCALECELLOFFSET
 #include "libpk/CRegionVisitors.h"
+#include "libpk/CGridCursorOwners.h"      // AddCellOffset, ScaleCellOffset
 #include "libpk/CRegionMap.h"
 struct __declspec(align(8)) CGridVector : C2DVector {
     CGridVector() {}
     CGridVector(float x, float y) : C2DVector(x, y) {}
 };
 struct __declspec(align(8)) C2DVectorF { float X, Y; };
-CGridVector* __fastcall ScaleGridVector(CGridVector*, const CGridVector*, float); // 0x00C46F20
-CGridVector* __fastcall AddGridVector(CGridVector*, const CGridVector*, const CGridVector*); // 0x00C46E70
 void CRegionCollector::Visit(C2DVectorI& coordinate)
 {
     CGridVector base;
     {
         C2DVectorF converted = coordinate.ToC2DVectorF();
         CGridVector value(converted.X, converted.Y);
-        ScaleGridVector(&base, &value, m_cellSize);
+        ScaleCellOffset(&base, &value, m_cellSize);
     }
     CGridVector north;
     {
         CGridVector value(0, m_cellSize);
-        AddGridVector(&north, &base, &value);
+        AddCellOffset(reinterpret_cast<CGridCellKey*>(&north), reinterpret_cast<const CGridCellKey&>(base), &value);
     }
     CGridVector east;
     {
         CGridVector value(m_cellSize, 0);
-        AddGridVector(&east, &base, &value);
+        AddCellOffset(reinterpret_cast<CGridCellKey*>(&east), reinterpret_cast<const CGridCellKey&>(base), &value);
     }
     CGridVector northeast;
     {
         CGridVector value(m_cellSize, m_cellSize);
-        AddGridVector(&northeast, &base, &value);
+        AddCellOffset(reinterpret_cast<CGridCellKey*>(&northeast), reinterpret_cast<const CGridCellKey&>(base), &value);
     }
     MarkRegion(base, 1);
     MarkRegion(north, 0);

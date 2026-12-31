@@ -1,0 +1,33 @@
+orphan check: 28 symbols to census (--symbols)
+orphan check: 2331 landed candidate objects
+orphan check: 3 names no text rule can read, candidates from the symbol cache only: _CODA_3DSourceSetConeDirection@8 _CODA_3DSourceSetVelocity@8 _CODA_SourceCreateQueue@16
+orphan check: preprocessor cache 3325 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2331 hits (994 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0SDriverRecord@@QAE@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAmbientEmitter@@QAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCAmbientSource@@QAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCPKVoiceHandle@@QAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CalcExpDelta@CSalBaseVoice@@KAMMM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CalcLevelEnvelope@CSalSwBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CalcLinearDelta@CSalBaseVoice@@KAMMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CalcMultiFuncEnvelope@CSalSwBaseVoice@@AAE_NPBU_CMULTIFUNCENVELOPE@@_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CalcPitchDelta@CSalBaseVoice@@KAMMMM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CheckAlignmentOffset@CRACBuffer@@QAEKK@Z: 5 landed objects define or reference it, 5 not cleared
+  ?CheckFrameStreamer@CInstance@@QAEJXZ: 4 landed objects define or reference it, 4 not cleared
+  ?ClassifyAudioExtension@@YIJABVCString@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBlockCount@CRACBuffer@@QAEKXZ: 5 landed objects define or reference it, 5 not cleared
+  ?GetCount@CInstanceStopMailbox@@QAEJXZ: 4 landed objects define or reference it, 4 not cleared
+  ?GetFirstBlock@CRACBuffer@@QAEKXZ: 5 landed objects define or reference it, 5 not cleared
+  ?GetHeadPadding@CRACBuffer@@QAEKXZ: 5 landed objects define or reference it, 5 not cleared
+  ?GetSize@CRACBuffer@@QAEKXZ: 5 landed objects define or reference it, 5 not cleared
+  ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?ScaleCellOffset@@YIPAVC2DVector@@PAV1@PBV1@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetEAX4FXSlot@CCodaEAX@@AAEHIIPAXIPAUEAXSOURCE_tag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetEAXParams@CCodaEAX@@QAEHPBU_GUID@@HPAXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetReverbLevel@CCoda2DSource@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdatePitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z: 1 landed objects define or reference it, 1 not cleared
+  _CODA_3DSourceSetConeDirection@8: 0 landed objects define or reference it, 0 not cleared
+  _CODA_3DSourceSetVelocity@8: 0 landed objects define or reference it, 0 not cleared
+  _CODA_SourceCreateQueue@16: 0 landed objects define or reference it, 0 not cleared

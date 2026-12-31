@@ -6,7 +6,7 @@
 //   with SetError -15, CCodaRefCounter::IncRefCount) but the bytes differ (69 positions): structure matches SDK, bytes differ
 //   (native fork). SDK name, descriptive_names line. Its only caller is CCodaSource::QueueBuffer 0x00C43F80. Was the descriptive
 //   stand-in CircularQueue::Enqueue (the catalog label "CCreatureAction_FireMissileWeapon::ProcessAnimFrame" is wrong).
-// Callees: the buffer's descriptor 0x00C3C4A0 (this row's landed spelling CSoundBuffer::GetDesc kept; returns buffer + 0x10; the
+// Callees: the buffer's descriptor 0x00C3C4A0 (CSalBufferBase::GetDesc; returns buffer + 0x10; the
 //   28-byte block is copied whole), the buffer add-ref 0x00C3C5D0 (CCodaRefCounter::IncRefCount since CX1_CODAREF_1; was the stand-in CSoundBuffer::AddRef), CCodaContext::SetError
 //   0x00C3D090 on the context CODA 0x0143BB58.
 // Shape: the format test is an inline `matches` flag (retail's hoisted `mov al,1`, `xor al,al` on the first mismatch).
@@ -18,27 +18,19 @@
 #define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
 #include "engine/CSalBuffer.h"     // CCodaRefCounter::DecRefCount / IncRefCount (CX1_CODAREF_1)
 
-struct SBufferDesc {                            // 28 bytes at the buffer + 0x10
-    CQUEUEFORMAT  Format;                       // +0x00 (the queue format's three words)
-    unsigned long Rest[4];                      // +0x0c
-};
-struct CSoundBuffer {                           // landed spelling of the buffer's descriptor callee
-    const SBufferDesc* GetDesc() const;        // 0x00C3C4A0 (returns this + 0x10)
-};
 #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
 #include "engine/CCodaContext.h"   // CODA 0x0143BB58
 
 bool CCodaBufferQueue::AddBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay)
 {
-    CSoundBuffer* buffer = reinterpret_cast<CSoundBuffer*>(pBuffer);
-    SBufferDesc format = *buffer->GetDesc();
+    _CBUFFERDESC format = pBuffer->GetDesc();
     bool matches = true;
     if (m_nBuffers != 0 && m_Format.ffFormat == 0)
-        m_Format = format.Format;
+        m_Format = reinterpret_cast<const CQUEUEFORMAT&>(format);   // its first three words
     else {
-        if (m_Format.ffFormat != format.Format.ffFormat)
+        if (m_Format.ffFormat != format.ffFormat)
             matches = false;
-        if (m_Format.nChannels != format.Format.nChannels)
+        if (m_Format.nChannels != format.nChannels)
             matches = false;
         if (!matches) {
             CODA.SetError(-14);

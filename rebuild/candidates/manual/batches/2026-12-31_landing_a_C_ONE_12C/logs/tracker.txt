@@ -1,0 +1,62 @@
+moves 59 expected 59
+
+MOVE	00c2ebc0	split_unknown	->	agree_descriptive	1	??A?$PKCAutoDeleteArray@K@@QAEAAKK@Z
+MOVE	00c31560	split_unknown	->	agree_descriptive	1	?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z
+MOVE	00c31810	split_unknown	->	agree_descriptive	1	?Resize@?$PKCAutoDeleteArray@K@@QAEXK@Z
+MOVE	00c34010	agree_unverified	->	agree_descriptive	1	_CODA_3DSourceSetVelocity@8
+MOVE	00c34140	agree_unverified	->	agree_descriptive	1	_CODA_3DSourceSetConeDirection@8
+MOVE	00c359e0	split_unknown	->	agree_descriptive	1	_CODA_SourceCreateQueue@16
+MOVE	00c36650	generated_linkonly	->	agree_descriptive	1	??_GCAmbientEmitter@@QAEPAXI@Z
+MOVE	00c37e80	generated_linkonly	->	agree_descriptive	1	??_GCAmbientSource@@QAEPAXI@Z
+MOVE	00c388a0	split_unknown	->	agree_descriptive	1	?CheckFrameStreamer@CInstance@@QAEJXZ
+MOVE	00c39af0	split_unknown	->	agree_descriptive	1	?GetCount@CInstanceStopMailbox@@QAEJXZ
+MOVE	00c3baa0	split_unknown	->	agree_descriptive	1	??0SDriverRecord@@QAE@K@Z
+MOVE	00c3c4a0	split_unknown	->	agree_descriptive	1	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ
+MOVE	00c41380	split_unknown	->	agree_descriptive	1	?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z
+MOVE	00c413e0	split_unknown	->	agree_descriptive	1	?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z
+MOVE	00c41e40	split_unknown	->	agree_descriptive	1	?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z
+MOVE	00c44880	split_unknown	->	agree_descriptive	1	?SetReverbLevel@CCoda2DSource@@QAEXH@Z
+MOVE	00c44f80	split_unknown	->	agree_descriptive	1	??1CAmbientEmitter@@QAE@XZ
+MOVE	00c45030	generated_linkonly	->	agree_descriptive	1	??_GCPKVoiceHandle@@QAEPAXI@Z
+MOVE	00c46e70	split_unknown	->	agree_descriptive	1	?AddCellOffset@@YIPAUCGridCellKey@@PAU1@ABU1@PBVC2DVector@@@Z
+MOVE	00c46f20	split_unknown	->	agree_descriptive	1	?ScaleCellOffset@@YIPAVC2DVector@@PAV1@PBV1@M@Z
+MOVE	00c473f0	split_unknown	->	agree_descriptive	1	??1CAmbientSource@@QAE@XZ
+MOVE	00c4c010	split_unknown	->	agree_descriptive	1	?GetHeadPadding@CRACBuffer@@QAEKXZ
+MOVE	00c4c020	split_unknown	->	agree_descriptive	1	?GetSize@CRACBuffer@@QAEKXZ
+MOVE	00c4c1d0	split_unknown	->	agree_descriptive	1	?CheckAlignmentOffset@CRACBuffer@@QAEKK@Z
+MOVE	00c4c2c0	split_unknown	->	agree_descriptive	1	?GetFirstBlock@CRACBuffer@@QAEKXZ
+MOVE	00c4c2d0	split_unknown	->	agree_descriptive	1	?GetBlockCount@CRACBuffer@@QAEKXZ
+MOVE	00c51a20	split_unknown	->	agree_descriptive	1	?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z
+MOVE	00c59b00	split_unknown	->	agree_descriptive	1	?TimeToFrames@CSalBaseVoice@@KAHM@Z
+MOVE	00c59c60	split_unknown	->	agree_descriptive	1	?UpdatePitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z
+MOVE	00c59d80	split_unknown	->	agree_descriptive	1	?CalcExpDelta@CSalBaseVoice@@KAMMM@Z
+MOVE	00c59de0	split_unknown	->	agree_descriptive	1	?CalcPitchDelta@CSalBaseVoice@@KAMMMM@Z
+MOVE	00c5a480	split_unknown	->	agree_descriptive	1	?CalcLevelEnvelope@CSalSwBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z
+MOVE	00c5a700	split_unknown	->	agree_descriptive	1	?CalcMultiFuncEnvelope@CSalSwBaseVoice@@AAE_NPBU_CMULTIFUNCENVELOPE@@_N@Z
+MOVE	00c61c90	split_unknown	->	agree_descriptive	1	??1CPKVoiceHandle@@QAE@XZ
+MOVE	00c73a00	split_unknown	->	agree_descriptive	1	?ClassifyAudioExtension@@YIJABVCString@@@Z
+MOVE	01213c60	agree_unverified	->	agree_std	1	??A?$PKCAutoDeleteArray@K@@QAEAAKK@Z
+MOVE	012140b0	standin	->	agree_std	1	?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z
+MOVE	012140bb	standin	->	agree_std	1	?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z
+MOVE	012140c3	-	->	agree_unverified	1	
+MOVE	01214110	agree_unverified	->	agree_std	1	?Resize@?$PKCAutoDeleteArray@K@@QAEXK@Z
+MOVE	01214a10	standin	->	agree_std	1	?GetCount@CInstanceStopMailbox@@QAEJXZ
+MOVE	01214a18	-	->	agree_unverified	1	
+MOVE	01214a30	standin	->	agree_std	1	?CheckFrameStreamer@CInstance@@QAEJXZ
+MOVE	01214a38	standin	->	agree_std	1	?CheckFrameStreamer@CInstance@@QAEJXZ
+MOVE	01214a40	-	->	agree_unverified	1	
+MOVE	012153aa	agree_unverified	->	agree_std	1	??1CAmbientEmitter@@QAE@XZ
+MOVE	012153b5	agree_unverified	->	agree_std	1	??1CAmbientEmitter@@QAE@XZ
+MOVE	012153c0	agree_unverified	->	agree_std	1	??1CAmbientEmitter@@QAE@XZ
+MOVE	012153cb	agree_unverified	->	agree_std	1	??1CAmbientEmitter@@QAE@XZ
+MOVE	012153d9	agree_unverified	->	agree_std	1	??1CAmbientEmitter@@QAE@XZ
+MOVE	012153e1	agree_unverified	->	agree_std	1	??1CAmbientEmitter@@QAE@XZ
+MOVE	012156a0	agree_unverified	->	agree_std	1	??1CAmbientSource@@QAE@XZ
+MOVE	012156ab	agree_unverified	->	agree_std	1	??1CAmbientSource@@QAE@XZ
+MOVE	012156b6	agree_unverified	->	agree_std	1	??1CAmbientSource@@QAE@XZ
+MOVE	012156be	agree_unverified	->	agree_std	1	??1CAmbientSource@@QAE@XZ
+MOVE	01215f22	standin	->	agree_std	1	?CheckAlignmentOffset@CRACBuffer@@QAEKK@Z
+MOVE	01215f2a	-	->	agree_unverified	1	
+MOVE	01216750	standin	->	agree_std	1	?ClassifyAudioExtension@@YIJABVCString@@@Z
+MOVE	01216758	-	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

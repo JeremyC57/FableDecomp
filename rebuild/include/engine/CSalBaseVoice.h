@@ -38,6 +38,9 @@ protected:
  void InitQueue(CCodaSource*);
 #endif
  static int FABLE_CDECL TimeToFrames(float);
+#ifdef FABLE_RETAIL_CSALBASEVOICE_CALCLINEARDELTA
+ static float FABLE_CDECL CalcLinearDelta(float,float,float); // 0x00C59D40
+#endif
 #ifdef FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
  bool IsStarting() const { return (m_ffStatus & 1) != 0; }
 #ifdef FABLE_RETAIL_CSALSW_UPDATE_PASS30

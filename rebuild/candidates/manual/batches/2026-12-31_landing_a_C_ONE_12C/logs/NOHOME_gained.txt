@@ -1,0 +1,5 @@
+00c313c0	?Get@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z	listed: unbooked, unreached
+00c31560,00c388a0,00c3baa0,012140b0,012140bb,01214a30,01214a38	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+00c34010,00c34140	??0CCodaVector@@QAE@ABU_CVECTOR@@@Z	listed: unbooked, unreached
+00c34010,00c34140	?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ	listed: unbooked, unreached
+00c4ea30	?As3D@@YAPAVCCoda3DSource@@PAVCAudioObject@@@Z	listed: unbooked, unreached

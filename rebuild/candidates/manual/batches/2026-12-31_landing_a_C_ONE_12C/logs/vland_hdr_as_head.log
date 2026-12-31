@@ -1,0 +1,42 @@
+addr       parity           behav  name
+00c31560   RELOCATION_MATCH PASS   CreateEntry
+00c46f20   MATCH            PASS   ScaleCellOffset
+00c73a00   RELOCATION_MATCH PASS   ClassifyAudioExtension
+012140d0   RELOCATION_MATCH PASS   Unwind@012140d0
+01215f22   RELOCATION_MATCH PASS   Unwind@01215f22
+
+WINS: 5
+  00c31560 RELOCATION_MATCH CDriverRecordMap::?CreateEntry@CDriverRecordMap@@QAEPAUSDriverRecord@@PBK@Z
+  00c46f20 MATCH _global::?ScaleCellOffset@@YIPAVC2DVector@@PAV1@PBV1@M@Z
+  00c73a00 RELOCATION_MATCH _global::?ClassifyAudioExtension@@YIJABVCString@@@Z
+  012140d0 RELOCATION_MATCH _global::Unwind@012140d0
+  01215f22 RELOCATION_MATCH _global::Unwind@01215f22
+addr       parity           behav  name
+00c31660   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c31660   WARN RELOC_NAME: ?CreateEntry@CAutoMapOwner_00c31710@@QAEPAUCEntry_00c31710@@PAX@Z -> 00c31710 labelled '_global::CControllerDisconnect_Constructor'
+00c31660   RELOCATION_MATCH PASS   OnRecord
+00c4c1d0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c4c1d0   RELOCATION_MATCH PASS   CheckAlignmentOffset
+012140b0   RELOCATION_MATCH PASS   Unwind@012140b0
+01214a30   RELOCATION_MATCH PASS   Unwind@01214a30
+01216750   RELOCATION_MATCH PASS   Unwind@01216750
+
+WINS: 5
+  00c31660 RELOCATION_MATCH CSampleTableReader_012b4d40::?OnRecord@CSampleTableReader_012b4d40@@UAEXPAXPBDKPBK@Z
+  00c4c1d0 RELOCATION_MATCH CRACBuffer::?CheckAlignmentOffset@CRACBuffer@@QAEKK@Z
+  012140b0 RELOCATION_MATCH _global::Unwind@012140b0
+  01214a30 RELOCATION_MATCH _global::?CheckFrameStreamer@CInstance@@QAEJXZ
+  01216750 RELOCATION_MATCH _global::?ClassifyAudioExtension@@YIJABVCString@@@Z
+addr       parity           behav  name
+00c388a0   RELOCATION_MATCH PASS   CheckFrameStreamer
+00c52980   WARN RELOC_NAME: ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ -> 00c3dde0 labelled 'CAudioSystem::CreateListenerState'
+00c52980   WARN RELOC_NAME: ?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z -> 00c40830 labelled 'CProjectionOwner_00c40830::SetProjection'
+00c52980   RELOCATION_MATCH PASS   SetEAXParams
+012140bb   RELOCATION_MATCH PASS   Unwind@012140bb
+01214a38   RELOCATION_MATCH PASS   Unwind@01214a38
+
+WINS: 4
+  00c388a0 RELOCATION_MATCH CInstance::?CheckFrameStreamer@CInstance@@QAEJXZ
+  00c52980 RELOCATION_MATCH CCodaEAX::?SetEAXParams@CCodaEAX@@QAEHPBU_GUID@@HPAXH@Z
+  012140bb RELOCATION_MATCH _global::Unwind@012140bb
+  01214a38 RELOCATION_MATCH _global::?CheckFrameStreamer@CInstance@@QAEJXZ

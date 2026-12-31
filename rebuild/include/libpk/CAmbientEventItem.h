@@ -9,6 +9,9 @@ struct CSoundEventManager;
 #endif
 class CPKVoiceHandle {
 public:
+#ifdef FABLE_RETAIL_CPKVOICEHANDLE_DTOR          // opt-in (row 0x00C45030): out of line in Fable.exe, 0x00C61C90. Declaration only.
+    ~CPKVoiceHandle();
+#endif
 #ifdef FABLE_RETAIL_AMBIENT_HANDLE_GAIN_PASS33
     void* SoundDefinition;
     unsigned long DueTime;

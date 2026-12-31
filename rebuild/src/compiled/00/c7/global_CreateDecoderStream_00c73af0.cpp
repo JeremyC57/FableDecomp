@@ -8,16 +8,7 @@ extern "C" __declspec(dllimport) int __cdecl rand(void);
 #else
 #include <stdlib.h>
 #endif
-extern bool g_ForceTestTone;
-long __fastcall ClassifyAudioExtension(const CString& name)
-{
- if(g_ForceTestTone)return 2;
- if(CString::SafeStrlen(name.m_pchData)<4)return 3;
- CString tail=name.Right(4);
- if(tail.CompareNoCase(".ogg")==0)return 1;
- if(tail.CompareNoCase(".wma")==0)return 0;
- return 3;
-}
+// ClassifyAudioExtension, 0x00C73A00, is declared in the header; its body stands in the row of that address.
 #define PK_REPORT_ERROR(line,text) { { CString s; s << ".\\CDecompressorInterface.cpp" << "(" << (long)(line) << ") : " << text << "\n"; if(g_pfnAssertHook)g_pfnAssertHook(s.m_pchData); } CDebugBreak(); }
 IAudioStream* __fastcall CreateDecoderStream(void* source,const unsigned short* name,const PKCBufferedReaderParams& params)
 {

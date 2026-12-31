@@ -1,0 +1,47 @@
+orphan check: 41 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13107 live self addresses added)
+orphan check: 41 symbols lose their last address
+orphan check: 33 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _AudioObject_Play@16
+orphan check: preprocessor cache 34 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33 hits (1 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CAutoMapEntry_00c3baa0@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEntry_00c31560@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??ACAutoDeleteArray_00c3b7a0@@QAEAAKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddGridVector@@YIPAUCGridVector@@PAU1@PBU1@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AudioObject_Play@@YGHPAUCAudioObject@@JJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C2DVector_operator_mul_assign@@YIPAVC2DVector@@PAV1@0M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CheckAlignmentOffset@CBuffer_00c4c1d0@@QAEKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ClassifyAudioExtension@CString_00c73a00@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCAutoMapEntry_00c3baa0@@PBQAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCEntry_00c31560@@PBQAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c44f80@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c473f0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c61c90@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ExponentialDecayStep@@YAMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFramesRemaining@@YIHPAUS@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00c4c010@@YIHPBE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetIntMember_00c4c020@@YIHPBE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LinearRampStep@@YAMMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OctaveRampStep@@YAMMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Query@CV_StatueMasterScript_00c39af0@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@CAutoDeleteArray_00c3b7a0@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c36650@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c37e80@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c45030@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleGridVector@@YIPAUCGridVector@@PAU1@PBU1@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SecondsToMixBlocks@@YAJM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetB@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetC@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetCombatParameters@CCombatant@@QAEXABUSCombatParameters@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetEAXParameters@CLibpkObject1D8@@QAEXABUSAudioEAXParameters@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetRoom@C2DAudioObject@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetValue@CRenderSetting_00c44880@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateEnvelope@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fn_00c4c2d0@@YIHPAUPH@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?gfr_conv@@YGHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?h@PH@@QAEHH@Z: 0 landed objects define or reference it, 0 not cleared
+  _AudioObject_Play@16: 0 landed objects define or reference it, 0 not cleared

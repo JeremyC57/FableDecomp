@@ -3,8 +3,8 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C313C0, 412 bytes, thiscall `ret 8`; the only slot of the one-slot vtable 0x012B4D34,
 //   the second record reader the landed ReadBankData 0x00C30F60 hands to the table loader (spelling bound there). The
 //   first argument is never read. Descriptive name (libpk has no PDB or RTTI).
-// Callees: the map's slot-17 Find (key by address), CAutoMapOwner_00c31560::CreateEntry 0x00C31560 (landed; the 0x30-byte
-//   entry of CAutoMapEntry_00c3baa0 0x00C3BAA0), CString::operator=(const char*) 0x00C0C200.
+// Callees: the driver list's FindByKey (slot 17), CDriverRecordMap::CreateEntry 0x00C31560 (a record of 0x30 bytes, constructor 0x00C3BAA0),
+//   CString::operator=(const char*) 0x00C0C200.
 // Shape: the landed CWaveDataReader::OnRecord 0x00C31230 shape -- the key homed in the dead record argument slot, the
 //   find-or-create an inline early-return member.
 // agentNF57 (q10408): class named CBankSampleRecordReader (descriptive: libpk has no PDB or RTTI and no string, PDB name set, FSE
@@ -13,52 +13,24 @@
 //   stores vtable 0x012B4D34 and the CBankData*). Was the placeholder CUnprovenRecordReader_012b4d34.
 // NF44 (round 6): the local `struct CString` stand-in replaced by the shared engine/CString.h (FABLE_RETAIL_CSEGMENTFILE_PASS23: the MFC
 // `const CString& operator=(const char*)`), so the assignment binds ??4CString@@QAEABV0@PBD@Z at 0x00C0C200.
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
+#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
+#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
+#define FABLE_RETAIL_PKSERIALISECPARSER_READER_PASS23
+#define FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER
+#define FABLE_RETAIL_SDRIVERRECORD_NAME
+#define FABLE_RETAIL_CEVENTRECORD_ARRAY
+#define FABLE_RETAIL_PKCAUTODELETEARRAY_ULONG
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#define FABLE_RETAIL_CDRIVERRECORDMAP
 #define FABLE_RETAIL_CSEGMENTFILE_PASS23
-#include "engine/CString.h"
-
-struct CAutoMapEntry_00c3baa0 {                     // 0x30 bytes
-    void*          m_pKey;                          // +0x00
-    long           m_4;                             // +0x04
-    CString        m_name;                          // +0x08
-    short          m_c;                             // +0x0c
-    short          m_e;                             // +0x0e
-    long           m_10;                            // +0x10
-    long           m_14;                            // +0x14
-    short          m_18;                            // +0x18
-    short          m_1a;                            // +0x1a
-    short          m_1c;                            // +0x1c
-    short          m_1e;                            // +0x1e
-    unsigned short m_flags;                         // +0x20
-    short          m_22;                            // +0x22
-    long           m_24;                            // +0x24
-    long           m_28;                            // +0x28
-    long           m_2c;                            // +0x2c
-};
-
-struct CAutoMapOwner_00c31560 {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16();
-    virtual CAutoMapEntry_00c3baa0* Find(void* const* key);     // slot 17
-    CAutoMapEntry_00c3baa0* CreateEntry(void* const* key);      // 0x00C31560
-    CAutoMapEntry_00c3baa0* Get(void* const* key)               // inline find-or-create
-    {
-        if (CAutoMapEntry_00c3baa0* entry = Find(key))
-            return entry;
-        return CreateEntry(key);
-    }
-};
-
-class CBankData {
-public:
-    unsigned char          m_waves[0x10];           // +0x00 (the wave map CWaveDataReader fills)
-    CAutoMapOwner_00c31560 m_samples;               // +0x10
-};
+#include "libpk/CBankProcessor.h"
 
 struct SBankSampleRecord_00c313c0 {                 // 0x280 bytes
     unsigned char  _pad000[0x104];
-    void*          m_key;                           // +0x104
+    unsigned long  m_key;                           // +0x104 the number of the driver
     long           m_108;                           // +0x108
     unsigned char  _pad10c[0xc];
     short          m_118;                           // +0x118
@@ -81,15 +53,14 @@ struct SBankSampleRecord_00c313c0 {                 // 0x280 bytes
     unsigned char  _pad262[2];
     short          m_264;                           // +0x264
     unsigned char  _pad266[2];
-    long           m_268;                           // +0x268
-    long           m_26c;                           // +0x26c
+    float          m_268;                           // +0x268
+    float          m_26c;                           // +0x26c
     unsigned char  _pad270[4];
     long           m_274;                           // +0x274
     long           m_278;                           // +0x278
     long           m_27c;                           // +0x27c
 };
 
-class CLoadLog;
 struct Callback {
     virtual void OnRecord(CLoadLog* log, const void* record) = 0;
 };
@@ -101,53 +72,53 @@ struct CBankSampleRecordReader : Callback {  // vtable 0x012B4D34
 void CBankSampleRecordReader::OnRecord(CLoadLog* log, const void* data)
 {
     const SBankSampleRecord_00c313c0* record = (const SBankSampleRecord_00c313c0*)data;
-    void* key = record->m_key;
-    CAutoMapEntry_00c3baa0* entry = m_pData->m_samples.Get(&key);
-    entry->m_flags = 0;
-    entry->m_4 = record->m_108;
+    unsigned long number = record->m_key;
+    SDriverRecord* entry = static_cast<CDriverRecordMap&>(m_pData->m_drivers).Get(&number);
+    entry->flagWord = 0;
+    entry->m_sample = record->m_108;
     entry->m_name = record->m_name;
-    entry->m_c = record->m_11a;
-    entry->m_e = record->m_118;
+    entry->driverGroup = record->m_11a;
+    entry->group = record->m_118;
     if (record->m_278 != 0)
-        entry->m_flags |= 4;
+        entry->flagWord |= 4;
     if (!(record->m_present & 0x400) || record->m_274 != 2)
-        entry->m_flags |= 8;
-    entry->m_14 = 0;
+        entry->flagWord |= 8;
+    entry->loopCount = 0;
     if (record->m_present & 0x40)
-        entry->m_14 = record->m_248;
-    entry->m_28 = 0;
+        entry->loopCount = record->m_248;
+    entry->maxDist = 0;
     if (record->m_present & 0x100) {
-        entry->m_28 = record->m_26c;
-        entry->m_flags |= 0x20;
+        entry->maxDist = record->m_26c;
+        entry->flagWord |= 0x20;
     }
-    entry->m_24 = 0;
+    entry->minDist = 0;
     if (record->m_present & 0x80) {
-        entry->m_24 = record->m_268;
-        entry->m_flags |= 0x10;
+        entry->minDist = record->m_268;
+        entry->flagWord |= 0x10;
     }
-    entry->m_1e = 100;
+    entry->pitch = 100;
     if (record->m_present & 1)
-        entry->m_1e = record->m_260;
-    entry->m_22 = record->m_264;
-    entry->m_10 = 1;
+        entry->pitch = record->m_260;
+    entry->pitchVar = record->m_264;
+    entry->priority = 1;
     if (record->m_240 != 0)
-        entry->m_10 = record->m_240;
-    entry->m_2c = 1;
+        entry->priority = record->m_240;
+    entry->frequencyDivisor = 1;
     if (record->m_27c != -1)
-        entry->m_2c = record->m_27c;
-    entry->m_1c = 0x7f;
+        entry->frequencyDivisor = record->m_27c;
+    entry->gain = 0x7f;
     if (record->m_present & 0x20)
-        entry->m_1c = record->m_25c;
-    entry->m_1a = 0;
+        entry->gain = record->m_25c;
+    entry->gainSendFaders = 0;
     if (record->m_present & 8)
-        entry->m_1a = record->m_254;
-    entry->m_18 = 0;
+        entry->gainSendFaders = record->m_254;
+    entry->pitchSendFaders = 0;
     if (record->m_present & 4)
-        entry->m_18 = record->m_250;
+        entry->pitchSendFaders = record->m_250;
     if (record->m_present & 0x10) {
         if (record->m_258 & 1)
-            entry->m_flags |= 1;
+            entry->flagWord |= 1;
         if (record->m_258 & 2)
-            entry->m_flags |= 2;
+            entry->flagWord |= 2;
     }
 }

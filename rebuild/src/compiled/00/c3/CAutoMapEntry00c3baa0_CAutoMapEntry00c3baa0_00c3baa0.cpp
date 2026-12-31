@@ -1,38 +1,23 @@
-// CAutoMapEntry_00c3baa0::CAutoMapEntry_00c3baa0(void* key) -- keyed constructor of the 0x30-byte libpk auto-map entry: the key at +0, every other word/half-word zeroed except the MFC-style name string at +8, which starts as the shared empty string
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3BAA0, length 72 bytes (the oracle row carries 8 bytes of int3 padding).
-// Callees: none; reads the shared empty-string data pointer g_pchNil @ 0x0139C900 (the CString nil pointer used by the "EMEM" warning family in this
-// module). Shape: `mov eax,ecx` frees ecx to be the zero register, the key argument is stored first, then the initialisers in declaration
-// order -- six half-words at +0xc/+0xe and +0x18..+0x22 are `short` members (`mov word ptr`). The caller is the EH-framed factory @ 0x00C31560
-// (`new CEntry(*key)`). The manifest label "CEngineWaterBackgroundSubPatch::CEngineWaterBackgroundSubPatch" is propagated; the class is named by address.
-extern char* _afxPchNil;                    // 0x0139C900
+// SDriverRecord::SDriverRecord(unsigned long number) -- the driver record of a bank with its number: every other word and half-word zero, the name the shared empty text.
+// Leaf: ??0SDriverRecord@@QAE@K@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3BAA0, 72 bytes. Caller: CDriverRecordMap::CreateEntry 0x00C31560 (`new SDriverRecord(*number)`).
+// Reads the shared empty-text pointer 0x0139C900. The default constructor of the same record is 0x00C3BAF0. Descriptive name (libpk has no PDB or RTTI).
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
+#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
+#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
+#define FABLE_RETAIL_PKSERIALISECPARSER_READER_PASS23
+#define FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER
+#define FABLE_RETAIL_SDRIVERRECORD_NAME
+#define FABLE_RETAIL_CEVENTRECORD_ARRAY
+#define FABLE_RETAIL_PKCAUTODELETEARRAY_ULONG
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#define FABLE_RETAIL_SDRIVERRECORD_NUMBER_CTOR
+#include "libpk/CBankProcessor.h"
 
-struct CAutoMapEntry_00c3baa0 {                    // 0x30 bytes
-    void*          m_pKey;                         // +0x00
-    long           m_4;                            // +0x04
-    char*          m_pchName;                      // +0x08 MFC-style string data (nil = shared empty)
-    short          m_c;                            // +0x0c
-    short          m_e;                            // +0x0e
-    long           m_10;                           // +0x10
-    long           m_14;                           // +0x14
-    short          m_18;                           // +0x18
-    short          m_1a;                           // +0x1a
-    short          m_1c;                           // +0x1c
-    short          m_1e;                           // +0x1e
-    short          m_20;                           // +0x20
-    short          m_22;                           // +0x22
-    long           m_24;                           // +0x24
-    long           m_28;                           // +0x28
-    long           m_2c;                           // +0x2c
-    CAutoMapEntry_00c3baa0(void* key);
-};
-
-CAutoMapEntry_00c3baa0::CAutoMapEntry_00c3baa0(void* key)
-    : m_pKey(key)
-    , m_4(0)
-    , m_pchName(_afxPchNil)
-    , m_c(0), m_e(0)
-    , m_10(0), m_14(0)
-    , m_18(0), m_1a(0), m_1c(0), m_1e(0), m_20(0), m_22(0)
-    , m_24(0), m_28(0), m_2c(0)
+SDriverRecord::SDriverRecord(unsigned long number)
+    : m_number(number), m_sample(0), driverGroup(0), group(0), priority(0), loopCount(0), pitchSendFaders(0), gainSendFaders(0),
+      gain(0), pitch(0), flagWord(0), pitchVar(0), minDist(0), maxDist(0), frequencyDivisor(0)
 {
 }

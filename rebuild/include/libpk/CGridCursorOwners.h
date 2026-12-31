@@ -65,4 +65,7 @@ struct CMaxValueVisitor : CGridCursorVisitor {
 
 CGridCellKey* __fastcall AddCellOffset(CGridCellKey* destination, const CGridCellKey& origin,
                               const C2DVector* offset);
+#ifdef FABLE_RETAIL_CGRIDCURSOR_SCALECELLOFFSET
+C2DVector* __fastcall ScaleCellOffset(C2DVector* destination, const C2DVector* source, float scale);   // 0x00C46F20; descriptive, as AddCellOffset 0x00C46E70
+#endif
 #endif

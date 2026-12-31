@@ -19,6 +19,9 @@ virtual bool Create(unsigned int);
 #ifdef FABLE_RETAIL_CCODA2DSOURCE_SETPAN_ONE
  void SetPan(float fPan);                                              // opt-in (row 0x00C445C0): SDK 2.10 Coda2DSource.obj, public. Declaration only.
 #endif
+#ifdef FABLE_RETAIL_CCODA2DSOURCE_SETREVERBLEVEL
+ void SetReverbLevel(int iLevel);                                      // opt-in (rows 0x00C44880, 0x00C4EA30): SDK 2.10 Coda2DSource.obj, public. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_CCODA2DSOURCE_EFFECTIVEGAIN
  virtual float GetEffectiveGain() const;   // GameCODA SDK 2.10 Coda2DSource.obj; row 0x00C445B0
 #endif

@@ -1,0 +1,7 @@
+012140b0.obj : error LNK2005: "public: struct CEntry_00c31560 * __thiscall CAutoMapOwner_00c31560::CreateEntry(void * const *)" (?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCEntry_00c31560@@PBQAX@Z) already defined in 00c31560.obj
+012140bb.obj : error LNK2005: "public: struct CEntry_00c31560 * __thiscall CAutoMapOwner_00c31560::CreateEntry(void * const *)" (?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCEntry_00c31560@@PBQAX@Z) already defined in 00c31560.obj
+01214a10.obj : error LNK2005: "public: long __thiscall CV_StatueMasterScript_00c39af0::Query(void)" (?Query@CV_StatueMasterScript_00c39af0@@QAEJXZ) already defined in 00c39af0.obj
+01214a30.obj : error LNK2005: "public: long __thiscall CInstance_00c388a0::CheckFrameStreamer(void)" (?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ) already defined in 00c388a0.obj
+01214a38.obj : error LNK2005: "public: long __thiscall CInstance_00c388a0::CheckFrameStreamer(void)" (?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ) already defined in 00c388a0.obj
+01215f22.obj : error LNK2005: "public: unsigned long __thiscall CBuffer_00c4c1d0::CheckAlignmentOffset(unsigned long)" (?CheckAlignmentOffset@CBuffer_00c4c1d0@@QAEKK@Z) already defined in 00c4c1d0.obj
+01216750.obj : error LNK2005: "public: long __thiscall CString_00c73a00::ClassifyAudioExtension(void)const " (?ClassifyAudioExtension@CString_00c73a00@@QBEJXZ) already defined in 00c73a00.obj

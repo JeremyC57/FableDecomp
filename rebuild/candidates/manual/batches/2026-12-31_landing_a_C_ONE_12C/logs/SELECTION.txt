@@ -1,0 +1,4 @@
+SELECTION_CHANGE 00c36650 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientEmitter@@QAEPAXI@Z
+SELECTION_CHANGE 00c37e80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientSource@@QAEPAXI@Z
+SELECTION_CHANGE 00c45030 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPKVoiceHandle@@QAEPAXI@Z
+SELECTION_CHANGE summary: 47 rows measured, 44 unchanged, 3 changed, 0 not measured
