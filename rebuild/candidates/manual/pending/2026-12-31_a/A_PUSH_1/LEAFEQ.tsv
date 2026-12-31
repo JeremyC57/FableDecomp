@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00725b70	?UpdateAdditionalImpulse@CTCPhysicsControlled@@AAEXXZ	?UpdateAdditionalImpulse@CTCPhysicsControlled@@AAEXXZ	??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z	??$for_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseIfTooClose@@@std@@YI?AVCApplyAdditionalPlayerImpulseIfTooClose@@PAPAVCThingCreatureBase@@0V1@@Z
+00726340	??RCApplyAdditionalPlayerImpulseIfTooClose@@QAEXPAVCThingCreatureBase@@@Z	??RCApplyAdditionalPlayerImpulseIfTooClose@@QBEXPAVCThing@@@Z

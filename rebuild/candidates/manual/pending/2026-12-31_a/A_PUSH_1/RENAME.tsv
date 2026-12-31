@@ -1,0 +1,4 @@
+old	new	address	note
+??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z	??$for_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseIfTooClose@@@std@@YI?AVCApplyAdditionalPlayerImpulseIfTooClose@@PAPAVCThingCreatureBase@@0V1@@Z	00725b70	the call / reference to 0x00726610 (respell_batch)
+??RCApplyAdditionalPlayerImpulseIfTooClose@@QAEXPAVCThingCreatureBase@@@Z	??RCApplyAdditionalPlayerImpulseIfTooClose@@QBEXPAVCThing@@@Z	00726340	the self (respell_batch)
+??RCApplyAdditionalPlayerImpulseIfTooClose@@QAEXPAVCThingCreatureBase@@@Z	??RCApplyAdditionalPlayerImpulseIfTooClose@@QBEXPAVCThing@@@Z	00726610	the call / reference to 0x00726340 (respell_batch)

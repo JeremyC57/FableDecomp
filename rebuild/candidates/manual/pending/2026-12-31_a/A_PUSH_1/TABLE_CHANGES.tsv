@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??RCApplyAdditionalPlayerImpulseIfTooClose@@QAEXPAVCThingCreatureBase@@@Z	00726340	00726610	respell_batch A_PUSH_1: every binder of this spelling is respelt (00726340,00726610)
+add	??RCApplyAdditionalPlayerImpulseIfTooClose@@QBEXPAVCThing@@@Z	00726340	00726340	respell_batch A_PUSH_1: the PDB spelling, bound by 00726340
+delete	??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z	00727500	00725b70	the call at 0x00725C13 goes to 0x00726610; 0x00725B70 was the only reader of this spelling and takes the right name
