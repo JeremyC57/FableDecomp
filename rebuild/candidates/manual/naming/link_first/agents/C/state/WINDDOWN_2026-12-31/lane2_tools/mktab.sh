@@ -1,4 +1,5 @@
 # mktab.sh KIT WORKDIR ROWFILE RENAMES(addr=new) PAIRS PATCH [PKDEBT] : class table kit (renames, callee pairs, shared headers)
+# An unwind row without a function of its own passes in three cases: the kit renames its parent; extra/KIT/SELF_ADD.tsv lists it; or its own line stands in self_symbols.tsv at HEAD with the parent's exact name and Unwind@<address>, the parent is in the kit and keeps its name (main, 2026-12-31, C_ONE_14).
 source ${CB2_ENV:-/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/e.sh}; cd $W
 K=$1; D=$2; rm -rf $D; mkdir -p $D
 git checkout -q -- rebuild; [ -z "$(git status --porcelain -- rebuild)" ] || { echo dirty; exit 1; }
@@ -34,6 +35,7 @@ import sys,os
 sys.path.insert(0,os.environ['LT']+'/naming_batch'); import census_pairs as CP
 import re; NA=lambda q:re.sub(r'\?A0x[0-9a-f]{8}','?A0x',q)
 D,K,rf,ren,pf=sys.argv[1:]; rows=open(rf).read().split(); N=dict(l.strip().split('=',1) for l in open(ren) if l.strip()); HS={q[0]:q[1] for q in (l.split('\t') for l in open('rebuild/oracles/self_symbols.tsv',errors='replace')) if len(q)>2}
+HT={q[0]:(q[1],q[3]) for q in (l.rstrip('\n').split('\t') for l in open('rebuild/oracles/self_symbols.tsv',errors='replace')) if len(q)>3}
 ent=CP.catalog('.'); P,m=CP.pairs('.',os.environ['CENSUS_CACHE'],addrs=set(rows),ent=ent); assert not m,m
 with open(D+'/%s.tsv'%K,'w') as f, open(D+'/HAND.tsv','w') as h:
     f.write('address\tfamily\tkind\tside\troute\ttarget_spelling\towner_rows\tflags\n'); h.write('owner\told\tnew\ttarget\n')
@@ -45,6 +47,7 @@ with open(D+'/%s.tsv'%K,'w') as f, open(D+'/HAND.tsv','w') as h:
             sf=os.environ['L']+'/extra/%s/SELF_ADD.tsv'%K; sa={x[0]:x[1] for x in (l.rstrip('\n').split('\t') for l in open(sf)) if len(x)==4 and x[3]=='Unwind@'+x[0]} if os.path.exists(sf) else {}
             if a in sa:
                 lf=re.search(r'(?m)^// Leaf:\s*(\S+)',open('rebuild/src/compiled/'+ent[a]['Source'],errors='replace').read()); assert q and q in rows and a not in N and N.get(q,P[q+'#self'])==P[q+'#self'] and sa[a]==P[q+'#self'] and lf and lf[1]==sa[a],(a,q,sa[a]); print('unwind row',a,'stays with its parent',q); continue
+            if HT.get(a)==(P.get(q+'#self'),'Unwind@'+a) and q in rows and a not in N and N.get(q,P[q+'#self'])==P[q+'#self']: print('unwind row',a,'has its line at HEAD, parent',q,'keeps its name'); continue   # main, 2026-12-31 (C_ONE_14)
             assert q and q in rows and N.get(q,P[q+'#self'])!=P[q+'#self'] and HS.get(a)==P[q+'#self'] and a not in N,a; print('unwind row',a,'follows its parent',q); continue
         n=N.get(a) or (HS.get(a) if '?A0x' in s and HS.get(a) and NA(HS[a])==NA(s) else s)   # an unnamed namespace: the landed hash, never the one of HEAD's object in this tree
         if s!=n and NA(s)==NA(n): s=n   # only the ?A0x hash differs: one name (respell_batch's identity line), no rename; the gate's step 3b would find the row's own table line (C_SUMMONER_1, 2026-12-25)
