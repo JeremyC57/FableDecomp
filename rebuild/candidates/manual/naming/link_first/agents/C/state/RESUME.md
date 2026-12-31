@@ -1391,3 +1391,13 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 02:34 real: C_ONE_13 LANDED ed2be0bde4, compared, claims done, census filled (landed.sh)
 2026-12-31 02:40: tally 561. 22 stale reloc_bindings lines sent to A (STALE_BINDINGS_2026-12-31.tsv); tools swarm/tool/stalescan.py + staleverify.py (run again after landings; ignore ?A0x names). 15 file-local constants bound both as _X and ?X@?A0x (013b8ba8.. 013bad38): one text-only name kit after C_ONE_17.
 2026-12-31 02:42 OWNER DECISION 28: "stop working on new kits and work on building and sending the kits you have done currently. we need to wind down our work on this session and save progress". Plan: build+send C_ONE_11, then C_ONE_16 / C_NCURE_14 if ready; C_ONE_14 is SAVED, not built; 17 12 06 and both LATER lists not begun. Then final save on FullDecomp-C.
+02:45 C_ONE_14 saved in WINDDOWN_2026-12-31/C_ONE_14; agent a409 finished; q.sh 20992 stopped (queue empty).
+2026-12-31 ~02:48 OWNER DECISION 29 (reply to "C_ONE_14 is now saved ... not built"): "might as well build it and send it to land if it is good" -> agent a409 resumed for C_ONE_14 only; the wind-down otherwise unchanged.
+03:04 A took 18 of 22 stale lines out (tally 538). Stay in plans: 0049c770 (row 00783850 PeekClassList), 00bd8a10, 00c3d090, 00d9fd80. Unused leftovers for the clean-up: ??0CBase@@ 00704730 008ac180; ??0CLongSet@@ 006bbc30; ??4CIntelligentPointer@@ 00772120 0088c840; GetCombatTypeDef QBEPBV 00667c00; Transfer CDefString QAEXAAV 007e1e30.
+C_ONE_16 texts (134 of p11/w/C_ONE_16, 31 Dec 03:25) read and accepted by main; DIFFCOPY_OK 00d0f640 007ade60 007c5110 0088bf30, USED_OK eight (yes under the condition: bytes and relocation names as at HEAD); C_NCURE_14 SAVED not built (four rows move into C_ONE_16).
+C_ONE_14 shares CPSCSplineBase.h with C_ONE_11: merged text, built after C_ONE_11 landed.
+03:50 C_ONE_11 stored 8fc48d5fba and announced; wait for its landing -> landed.sh, then a409 builds C_ONE_14, a622 lays+packs C_ONE_16.
+04:18 C_ONE_11 LANDED 5e05c9f5a2; a409 rechecks + builds C_ONE_14 (sha ab5f0887), a622 lays + packs C_ONE_16.
+- 04:19 real: C_ONE_11 LANDED 5e05c9f5a2, compared, claims done, census filled (landed.sh)
+04:20 follow-up of C_ONE_11 done; count 413 (141 fixable, 5 pdb_multi, 267 unknown), was 538.
+04:42 C_ONE_14 stored f2a99d8c9e + announced (count expected -37). Asked A 04:36 to delete the line ??1?$CArray@VCBodyPartMesh 006755a0/00675770; then sync, tell a622 the head -> pack C_ONE_16. Later: 00725b70 has the wrong functor.
