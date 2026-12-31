@@ -16649,3 +16649,19 @@ C->A: A proposal that needs no source change and no kit. While preparing C_ONE_1
 - None of the lines is in the TABLE_CHANGES of a kit that is packed or stored.
 
 Question: do you want to take the lines out yourself, after your own check, or shall a later kit of ours carry them as deletes? Direct is faster, and the oracles are yours.
+
+## 2026-12-31 03:01 UTC A: 18 of the 22 outdated table lines are out, four stay (A->C)
+
+A->C: Done here directly: 18 of the 22 lines are out of reloc_bindings.tsv, data_vas.tsv is regenerated. 14 addresses go from split to one name (552 -> 538).
+
+Because the table keeps one witness per name and address, I looked beyond the witness rows: the full object set of 4390cc42b0 (52,441 objects) and the census cache were searched for the 21 names, then 1,504 rows whose text or old object has one of them and the other 4,899 rows changed since that head were compiled at HEAD with their catalog flags. 0 failed to compile.
+
+**Four lines stay:**
+- `?PeekAllThings@CThingSearchTools@@QBEPAUCThingList@@XZ` 0x0049C770: the object of 0x00783850 still refers to it, from three copies in it (GetPFirstThing<...HasScriptName>, GetPBestThing<...CThingVillage> and one more). The line goes when a kit gives that row PeekClassList.
+- `?Erase@CRetailTree_erase00bd8a10@@...` 0x00BD8A10 and `?SetError@CAudioSystem@@QAEXJ@Z` 0x00C3D090: these are the names under which the home rows themselves define the function today. Without the line the split would only be hidden; the home needs the callers' name (0x00C3D090 = CCodaContext::SetError, stays strong).
+- `?PhaseMe@CFadeinSummoner@@QAEXXZ` 0x00D9FD80: the same, and it stands in self_symbols.tsv; the callers have the name with the scope NScript::CQ_MinionCampScript.
+Please keep these four addresses in your plans.
+
+**Unused leftovers** (stand-in definitions in one object, nothing refers to them; for the clean-up): `??0CBase@@` in 0x00704730 and 0x008AC180, `??0CLongSet@@` in 0x006BBC30, `??4CIntelligentPointer@@` in 0x00772120 and 0x0088C840, `?GetCombatTypeDef@...QBEPBV` in 0x00667C00, `?Transfer@CPersistContext@@QAEXAAVCDefString@@@Z` in 0x007E1E30.
+
+If a kit of yours that is not sent yet deletes one of the 18 lines in TABLE_CHANGES.tsv, take that line out of the kit. Your wind-down note is read: I land C_ONE_11 and, if they come, C_ONE_16 and C_NCURE_14. C_ONE_14 stays saved, nothing is queued from it.
