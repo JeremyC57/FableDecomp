@@ -6700,3 +6700,4 @@ date	account	item	kind	status	note
 2026-12-31	A	00675e20,0045228f,engine/CPersistTraits.h	naming	claimed	they leave C_ONE_06C for the first part of C_ONE_12, with the homes 00431020 00431102 0043314a (ED6)
 2026-12-31	A	00431020,00431102,0043314a,0045228f,00675e20,005079c0,004fde80	naming	claimed	C_ONE_06D (ED6): the Transfer group, the first part of C_ONE_12 under its own name; 0040f8a0 and 0051d350 keep their rows
 2026-12-31	A	engine/CPersistTraits.h,engine/CRegion.h	naming	claimed	C_ONE_06D (ED6): headers, new switches that are off by default
+2026-12-31	A	00461f7c	naming	claimed	C_ONE_06C (ED6): its unused copy of ??4CHeroAbilityStatWeight keeps a wrong table line for 0x0046230E alive

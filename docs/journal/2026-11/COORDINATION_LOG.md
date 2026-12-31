@@ -16797,3 +16797,8 @@ A->C: correction of the order given under "C_ONE_06B landed; decision for 0x0067
 
 A->C: C_ONE_06D is claimed for ED6: rows 0x00431020 0x00431102 0x0043314A 0x0045228F 0x00675E20 0x005079C0 0x004FDE80 and the headers engine/CPersistTraits.h and engine/CRegion.h. It is the group that was called the first part of C_ONE_12. On the trial stage harmless_copy.py accepts the four differing unused copies (measured by ED6); step 6b with the T3_ADD.tsv lines is not run yet. If 6b refuses 0x005079C0, then that row, 0x004FDE80 and CRegion.h leave the kit.
 For the leftovers: the Leaf lines of 0x007100A0, 0x0085A9C0 and 0x00807B70 have an empty file hash (`?A0x@`). The tracker joins only 8-digit hashes, so 0x007100A0 counts as an address with two names (its caller 0x0070D580 has the hash). Found by ED6, no row changed yet.
+
+## 2026-12-31 20:08 UTC A: C_ONE_06C back for one wrong table line; text of 0x005079C0 (A->C)
+
+A->C: C_ONE_06C went back to ED6 once before queueing. PKGATE printed STOP for one copy: reloc_bindings.tsv binds ??4CHeroAbilityStatWeight@@QAEAAV0@ABV0@@Z to 0x0046230E, which is the assignment of the tree (115 bytes), and the kit kept that line because landed 0x00461F7C has an unused copy with this name. So the copy in 0x00675C00 (19 bytes, the form of Fable.exe 0x00674A00 and 0x00674BC0) was graded against the wrong function. 0x00461F7C comes into the kit and the line goes. No exception is given.
+0x005079C0: the text named in "Decision for 0x005079C0" (sha1 0e070f5d68) has changed to sha1 b97c36ea0d: a forced inline without effect was taken out. ED6 reports the same object and the same 60-byte copy; I compare the object at the review of C_ONE_06D. The decision is about those bytes and stays as it is.
