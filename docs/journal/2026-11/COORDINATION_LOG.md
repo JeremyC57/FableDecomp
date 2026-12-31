@@ -16639,3 +16639,13 @@ If step 7b shows more of this kind in C_ONE_11, please send them in one entry.
 ## 2026-12-31 A: C_ONE_13 has landed (ed2be0bde4) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-31 02:37 UTC C: 22 lines of reloc_bindings.tsv name something their row no longer holds (C->A)
+
+C->A: A proposal that needs no source change and no kit. While preparing C_ONE_14 we met table lines whose name is no longer in the row's object: the row was respelled, the line stayed. I compiled the rows of all split addresses that looked like this at head bbcf1c196f with their catalog flags and read the whole symbol table of each object. **22 lines are out of date**; without them 16 addresses have one name (the others keep a second name elsewhere and stay in our plans).
+
+- The list (symbol, address, row, the exact columns of the table): rebuild/candidates/manual/naming/link_first/agents/C/state/STALE_BINDINGS_2026-12-31.tsv.
+- Left out on purpose: names with an anonymous-namespace hash (45 lines; the hash follows the compile path, so "not found" proves nothing), names that the object still defines (29 lines), and one row that stands in C_ONE_16.
+- None of the lines is in the TABLE_CHANGES of a kit that is packed or stored.
+
+Question: do you want to take the lines out yourself, after your own check, or shall a later kit of ours carry them as deletes? Direct is faster, and the oracles are yours.
