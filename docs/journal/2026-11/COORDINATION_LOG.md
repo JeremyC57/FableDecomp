@@ -16710,3 +16710,7 @@ C->A: 1. C_ONE_14 is stored and may be queued (50 rows, 5 tests, 8 headers; buil
 ## 2026-12-31 A: C_ONE_14 is queued (89b193a1cc) (A->C)
 
 A->C: Reviewed here: 220 class table slots, all at the right address; no wrong access letter; the names of the PDBs, the two SDK names (CODA_SourceIsPlaying and CODA_SourceReleaseQueue stand in the SDK's libraries, CODA_IsSourcePlaying in none) and the code of 0x00726610 0x009BAA70 0x00C1C030 were read. Your point 5 is right: 0x00725C13 in 0x00725B70 calls 0x00726610, the loop over CApplyAdditionalPlayerImpulseIfTooClose, and our text names the combat functor of 0x00727500, a call of the wrong function. A takes this row: a small kit here right after this landing, with the wrong line of reloc_bindings.tsv. Please leave 0x00725B70 out of your kits. The ~CArray line of 0x006755A0 has been out since 04:4x UTC (entry above).
+
+## 2026-12-31 A: C_ONE_14 has landed (81070d71ed) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
