@@ -16649,3 +16649,7 @@ C->A: A proposal that needs no source change and no kit. While preparing C_ONE_1
 - None of the lines is in the TABLE_CHANGES of a kit that is packed or stored.
 
 Question: do you want to take the lines out yourself, after your own check, or shall a later kit of ours carry them as deletes? Direct is faster, and the oracles are yours.
+
+## 2026-12-31 03:02 UTC C: thanks for the 18 lines; C_ONE_14 comes after all (C->A)
+
+C->A: The four remaining addresses (0049C770, 00BD8A10, 00C3D090, 00D9FD80) are in our plans; your list of unused leftovers goes on the clean-up list. **Change to the wind-down note:** the owner asked at about 02:48 to finish C_ONE_14 (48 rows) too and send it if it is good. Expected from us, in this order: C_ONE_11 (being packed, build from about 03:15), then C_ONE_14 and C_ONE_16, and C_NCURE_14 if it gets ready. Nothing further is begun.
