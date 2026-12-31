@@ -1,0 +1,62 @@
+address	field	old	new
+005156d0	name	std::vector<unsigned long,std::allocator<unsigned long>>::clear	std::vector<unsigned long, std::allocator<unsigned long>>::clear
+005355c0	name	std::list<CCountedPointer<CSpawnedFuncBase> >::insert	std::list<CCountedPointer<NUISystem::CAction>, std::allocator<CCountedPointer<NUISystem::CAction>>>::insert
+00567a40	name	CTCCameraPointScripted::GetLookDirection	std::find
+0059339a	name	std::_Rb_tree<CDateAndTime, CDateWideStringPair, less<CDateAndTime>>::_M_lower_bound	std::_Rb_tree<CDateAndTime, std::pair<CDateAndTime const, CWideString>, std::_Select1st<std::pair<CDateAndTime const, CWideString>>, std::less<CDateAndTime>, std::allocator<std::pair<CDateAndTime const, CWideString>>>::_M_lower_bound
+00594a08	name	map::operator[]	std::map<CDateAndTime, CWideString, std::less<CDateAndTime>, std::allocator<std::pair<CDateAndTime const, CWideString>>>::operator[]
+005f8c1f	name	std::_Rb_tree<CUnprovenKey_005f8c1f,CUnprovenValue_005f8c1f,CUnprovenKeyOfValue_005f8c1f,std::less<CUnprovenKey_005f8c1f>,std::allocator<CUnprovenValue_005f8c1f> >::_M_create_node	std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory, std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent *>, std::_Select1st<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent *>>, std::less<CTCInventoryAbilities::EUISpellCategory>, std::allocator<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent *>>>::_M_create_node
+005f9495	name	std::vector<EHeroAbility>::_M_insert_overflow	std::vector<EHeroAbility, std::allocator<EHeroAbility>>::_M_insert_overflow
+005f9633	name	std::vector<EHeroAbility>::_M_fill_insert	std::vector<EHeroAbility, std::allocator<EHeroAbility>>::_M_fill_insert
+005f9f14	name	std::vector<CDefPointer<CHeroAbilityDef const>,std::allocator<CDefPointer<CHeroAbilityDef const>>>::~vector	std::vector<CDefPointer<CHeroAbilityDef const>, std::allocator<CDefPointer<CHeroAbilityDef const>>>::~vector
+00655ad8	name	std_list_allocate_sentinel	std::_List_base<CIntelligentPointer<CThing const>, std::allocator<CIntelligentPointer<CThing const>>>::_List_base
+0065d806	name	_global::CCountedPointer_CopyCtor_0065d806	CCountedPointer<CVillageTaskPatrol>::CCountedPointer
+0065d822	name	_global::CCountedPointer_CopyCtor_0065d822	CCountedPointer<CVillageTaskPickCrops>::CCountedPointer
+0065d8d0	name	_global::CCountedPointer_CopyCtor_0065d8d0	CCountedPointer<CVillageTaskSecuritySweep>::CCountedPointer
+0065f338	name	_global::StdList_CreateNode_sz0x10_0065f338	std::list<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>::_M_create_node
+0065f39b	name	_global::StdList_CreateNode_sz0x10_0065f39b	std::list<CCountedPointer<CVillageTaskPatrol>, std::allocator<CCountedPointer<CVillageTaskPatrol>>>::_M_create_node
+0065f3bc	name	_global::StdList_CreateNode_sz0x10_0065f3bc	std::list<CCountedPointer<CVillageTaskPickCrops>, std::allocator<CCountedPointer<CVillageTaskPickCrops>>>::_M_create_node
+0065f3dd	name	_global::StdList_CreateNode_sz0x10_0065f3dd	std::list<CCountedPointer<CVillageTaskSecuritySweep>, std::allocator<CCountedPointer<CVillageTaskSecuritySweep>>>::_M_create_node
+0065f41f	name	_global::StdList_CreateNode_sz0x10_0065f41f	std::list<CIntelligentPointer<CThingMarker>, std::allocator<CIntelligentPointer<CThingMarker>>>::_M_create_node
+0065fcef	name	_global::StdList_Insert_0065fcef	std::list<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>::insert
+0065fd5e	name	_global::StdList_Insert_0065fd5e	std::list<CCountedPointer<CVillageTaskPatrol>, std::allocator<CCountedPointer<CVillageTaskPatrol>>>::insert
+0065fd83	name	_global::StdList_Insert_0065fd83	std::list<CCountedPointer<CVillageTaskPickCrops>, std::allocator<CCountedPointer<CVillageTaskPickCrops>>>::insert
+0065fda8	name	_global::StdList_Insert_0065fda8	std::list<CCountedPointer<CVillageTaskSecuritySweep>, std::allocator<CCountedPointer<CVillageTaskSecuritySweep>>>::insert
+0065fdf2	name	_global::StdList_Insert_0065fdf2	std::list<CIntelligentPointer<CThingMarker>, std::allocator<CIntelligentPointer<CThingMarker>>>::insert
+0065fe17	name	_global::StdList_CreateNode_sz0x10_0065fe17	std::list<CIntelligentPointer<CThingTrackNode>, std::allocator<CIntelligentPointer<CThingTrackNode>>>::_M_create_node
+00660505	name	std::list<class CIntelligentPointer<class CThingObject>,class std::allocator<class CIntelligentPointer<class CThingObject>>>::push_back	std::list<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>::push_back
+00660553	name	std::list<class CCountedPointer<class CVillageTaskPatrol>,class std::allocator<class CCountedPointer<class CVillageTaskPatrol>>>::push_back	std::list<CCountedPointer<CVillageTaskPatrol>, std::allocator<CCountedPointer<CVillageTaskPatrol>>>::push_back
+0066056d	name	std::list<class CCountedPointer<class CVillageTaskPickCrops>,class std::allocator<class CCountedPointer<class CVillageTaskPickCrops>>>::push_back	std::list<CCountedPointer<CVillageTaskPickCrops>, std::allocator<CCountedPointer<CVillageTaskPickCrops>>>::push_back
+006605bb	name	std::list<class CIntelligentPointer<class CThingMarker>,class std::allocator<class CIntelligentPointer<class CThingMarker>>>::push_back	std::list<CIntelligentPointer<CThingMarker>, std::allocator<CIntelligentPointer<CThingMarker>>>::push_back
+006605d5	name	_global::StdList_Insert_006605d5	std::list<CIntelligentPointer<CThingTrackNode>, std::allocator<CIntelligentPointer<CThingTrackNode>>>::insert
+00660fc9	name	std::list<class CIntelligentPointer<class CThingTrackNode>,class std::allocator<class CIntelligentPointer<class CThingTrackNode>>>::push_back	std::list<CIntelligentPointer<CThingTrackNode>, std::allocator<CIntelligentPointer<CThingTrackNode>>>::push_back
+006c3a70	name	_unattributed::Destroy_006c3a70	CCountedPointer<C3DSkeletalMorphTarget>::DeleteData
+006cade0	name	FableAssign_006cade0::vector<FableAssign_006cade0::CCompositeBlendDesc>::operator=	std::vector<CCompositeBlendDesc, std::allocator<CCompositeBlendDesc>>::operator=
+00722130	name	_global::DestroyAux_SNestedVectorRecord10_00722130	std::__destroy_aux
+00749420	name	std::vector::_M_insert_overflow	std::vector<std::pair<CIntelligentPointer<CThing const>, NStealth::CDangerStatus>, std::allocator<std::pair<CIntelligentPointer<CThing const>, NStealth::CDangerStatus>>>::_M_insert_overflow
+00749a50	name	CTCNoise::`scalar deleting destructor'	CTCNoise::`scalar deleting dtor'
+00783090	name	CThingSearchTools::GetPFirstThing<CThingFilter_HasScriptName, const CThingMarker>	CThingSearchTools::GetPFirstThing
+00783110	name	CThingSearchTools::GetPBestThing<CThingFilter_None, CThingCompare_Nearest, CThingVillage>	CThingSearchTools::GetPBestThing
+007923c0	name	CDefinitionManager::GetDef<CMessageEventDef>	CDefinitionManager::GetDef
+007a3910	name	CRetailList_CountedPointer::clear	std::_List_base<CCountedPointer<CTCWillLightning::CLightningBeam>, std::allocator<CCountedPointer<CTCWillLightning::CLightningBeam>>>::clear
+007a3a50	name	std::list<T_007a3a50>::~list	std::_List_base<CCountedPointer<CTCWillLightning::CLightningBeam>, std::allocator<CCountedPointer<CTCWillLightning::CLightningBeam>>>::~_List_base
+007a3c80	name	_global::StdList_Dtor_007a3c80	std::list<CCountedPointer<CTCWillLightning::CLightningBeam>, std::allocator<CCountedPointer<CTCWillLightning::CLightningBeam>>>::~list
+007ab8a0	name	CRetailTreeIterator::Increment	std::_Rb_tree_iterator<std::pair<CCharString const, bool>, std::_Nonconst_traits<std::pair<CCharString const, bool>>>::operator++
+007b7e70	name	_global::StdList_Clear_007b7e70	std::list<std::pair<long, float>, std::allocator<std::pair<long, float>>>::~list
+0088cc20	name	std::vector::_M_insert_overflow	std::vector<std::pair<long, CAIStateGroupBase *>, std::allocator<std::pair<long, CAIStateGroupBase *>>>::_M_insert_overflow
+009ca4c0	name	_global::UninitCopy_CountedPointerLong_009ca4c0	std::__uninitialized_copy
+00a00460	name	std::__copy_backward_ptrs<CGraphicInfo>	std::__copy_backward_ptrs
+00a5e7f0	name	_global::UninitCopy_CStreamInfo_00a5e7f0	std::__uninitialized_copy
+00a90fc0	name	ExternalRetry_00a90fc0::Convert	C3DPrimitive2::ConvertAnimatedVBFormat
+00a91390	name	ExternalRetry_00a91390::Convert	C3DPrimitive2::ConvertStaticVBFormat
+00ab4450	name	_global::UninitCopy_CStreamInfo_00ab4450	std::__uninitialized_copy
+00ab4540	name	std::vector<CVertexShaderInput::CStreamInfo>::_M_insert_overflow	std::vector<CVertexShaderInput::CStreamInfo, std::allocator<CVertexShaderInput::CStreamInfo>>::_M_insert_overflow
+00ac44c0	name	CFourierAnalysis::CFourierAnalysis	CVertexStreamConverter::CVertexStreamConverter
+00b1b4d0	name	SDecalRequest::SDecalRequest	CEnginePrimitiveParticleDecalGroup::CEnginePrimitiveParticleDecalGroup
+00b2ec80	name	CSTLportVector<SHandle>::CSTLportVector	std::vector<CGraphicFrame, std::allocator<CGraphicFrame>>::vector
+00b970f0	name	CEngineSceneGridCell::`scalar_deleting_destructor'	CEngineSceneGridCell::`scalar deleting dtor'
+00bee420	name	std::_Push_heap	std::__push_heap
+00bee4e0	name	_global::CopyBackward_PairLongPairTextureDecal_00bee4e0	std::__copy_backward
+00bee7b0	name	_global::Copy_PairLongPairTextureDecal_00bee7b0	std::__copy
+00c1be00	name	_global::Nop_ret4_00c1be00	SetLibraryMode
+00c1be20	name	_global::Nop_ret0_00c1be20	SetLibraryOption
+00cd2b1c	name	std::_Rb_tree<CCharString,pair<const CCharString,EScriptActiveStatus>,...>::_M_find<CCharString>	std::_Rb_tree<CCharString, std::pair<CCharString const, EScriptActiveStatus>, std::_Select1st<std::pair<CCharString const, EScriptActiveStatus>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>::_M_find
