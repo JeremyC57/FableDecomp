@@ -1,0 +1,16 @@
+addr       parity           behav  name
+0043314a   RELOCATION_MATCH PASS   Transfer<bool>
+
+WINS: 1
+  0043314a RELOCATION_MATCH CPersistContext::??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+addr       parity           behav  name
+0045228f   RELOCATION_MATCH PASS   Transfer<CDefString>
+
+WINS: 1
+  0045228f RELOCATION_MATCH CPersistContext::??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z
+addr       parity           behav  name
+00675e20   WARN RELOC_NAME: ??$GFSerialiseMapBinaryOut@MW4EHeroTrainableStatType@@U?$less@W4EHeroTrainableStatType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@@Z -> 00466848 labelled '_global::GFSerialiseMapBinaryOut<float,EHeroTrainableStatType,std::less<EHeroTrainableStatType>>'
+00675e20   RELOCATION_MATCH PASS   Transfer
+
+WINS: 1
+  00675e20 RELOCATION_MATCH CCreatureDef::?Transfer@CCreatureDef@@UAEXAAVCPersistContext@@@Z

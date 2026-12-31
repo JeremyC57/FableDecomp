@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0040f8a0	split_fixable	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z
+MOVE	0051d350	split_unknown	->	agree_descriptive	1	?resize@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXIABVCRegion@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

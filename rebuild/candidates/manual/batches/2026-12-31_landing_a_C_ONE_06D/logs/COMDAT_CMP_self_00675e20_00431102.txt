@@ -1,0 +1,10 @@
+selection	2	2	same
+size	60	65	DIFF
+value	0	0	same
+bytes	854802a920cbf697eab244a2cc2e9d67e11ed1eb	b49e2d3983b6f3613aa799c02eba91fb15bc3cc7	DIFF
+relocs	4	4	DIFF
+  reloc	+5	type 6	??_C@_00CNPNBAHC@?$AA@
+  reloc	+c	type 20	?CheckCRC@CPersistContext@@IAEXPBD@Z
+  reloc	+23	type 20	?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+  reloc	+33	type 20	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+DIFFERENT

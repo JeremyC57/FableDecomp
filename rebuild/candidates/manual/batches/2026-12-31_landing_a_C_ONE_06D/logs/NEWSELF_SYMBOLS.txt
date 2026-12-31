@@ -1,0 +1,6 @@
+??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+??$Transfer@K@CPersistContext@@QAEXAAK@Z
+??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z
+??$Transfer@VCExpressionSet@@@CPersistContext@@QAEXAAVCExpressionSet@@@Z
+??$Transfer@VCWoundMorphs@@@CPersistContext@@QAEXAAVCWoundMorphs@@@Z
+??$Transfer@_N@CPersistContext@@QAEXAA_N@Z

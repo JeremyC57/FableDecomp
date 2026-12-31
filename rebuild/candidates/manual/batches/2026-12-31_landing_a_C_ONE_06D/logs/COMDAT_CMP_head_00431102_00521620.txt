@@ -1,0 +1,10 @@
+selection	2	2	same
+size	65	65	same
+value	0	0	same
+bytes	bfd649043aa542cba156a43f2349be6caaf23dbb	bfd649043aa542cba156a43f2349be6caaf23dbb	same
+relocs	4	4	same
+  reloc	+2	type 6	??_C@_00CNPNBAHC@?$AA@
+  reloc	+9	type 20	?CheckCRC@CPersistContext@@IAEXPBD@Z
+  reloc	+23	type 20	?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+  reloc	+39	type 20	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+IDENTICAL

@@ -1,0 +1,8 @@
+# leaf ?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z  source_a=yes  
+NEQ	NEQ	0040f8a0	a	strong	25	129	y	y	?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?IsBinary@CPersistContext@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@K@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$CRetailVector@VCRegion@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCRegion@@@@QAEPAVCRegion@@XZ
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	?TransferBinary@CPersistContext@@QAEXAAK@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CRetailVector@VCRegion@@@@QAEAAVCRegion@@K@Z

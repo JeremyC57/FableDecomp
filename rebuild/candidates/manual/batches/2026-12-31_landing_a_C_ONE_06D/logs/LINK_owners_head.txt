@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+005079c0.obj : error LNK2005: "public: void __thiscall CPersistTraits<unsigned long>::TransferBinaryIn(class CMemoryDataInputStream *,unsigned long *)" (?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z) already defined in 004fde80.obj
+00675e20.obj : error LNK2005: "public: void __thiscall CPersistContext::Transfer<bool>(bool &)" (??$Transfer@_N@CPersistContext@@QAEXAA_N@Z) already defined in 0043314a.obj
+00675e20.obj : error LNK2005: "public: void __thiscall CPersistContext::Transfer<long>(long &)" (??$Transfer@J@CPersistContext@@QAEXAAJ@Z) already defined in 00431102.obj
+00675e20.obj : error LNK2005: "public: void __thiscall CPersistContext::Transfer<unsigned long>(unsigned long &)" (??$Transfer@K@CPersistContext@@QAEXAAK@Z) already defined in 00431020.obj
+00675e20.obj : error LNK2005: "public: void __thiscall CPersistContext::Transfer<class CDefString>(class CDefString &)" (??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z) already defined in 0045228f.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_ONE_06D\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

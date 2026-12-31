@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00431020   RELOCATION_MATCH PASS   Transfer<unsigned long>
+005079c0   RELOCATION_MATCH PASS   LoadGameState
+
+WINS: 2
+  00431020 RELOCATION_MATCH CPersistContext::??$Transfer@K@CPersistContext@@QAEXAAK@Z
+  005079c0 RELOCATION_MATCH CWorldMap::?LoadGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z
+addr       parity           behav  name
+00431102   RELOCATION_MATCH PASS   Transfer<long>
+
+WINS: 1
+  00431102 RELOCATION_MATCH CPersistContext::??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+addr       parity           behav  name
+004fde80   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+004fde80   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004fde80   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+004fde80   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004fde80   RELOCATION_MATCH PASS   SaveGameState
+
+WINS: 1
+  004fde80 RELOCATION_MATCH CWorldMap::?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z

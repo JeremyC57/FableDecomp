@@ -1,0 +1,3 @@
+SAME	0x0045228F selection 1 -> 2 (pickany) v 0x00675E20 (pickany): ??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00675E20 selection 1 -> 2 (pickany) v 0x005079C0 (pickany): ??$Transfer@K@CPersistContext@@QAEXAAK@Z [comdat_cmp IDENTICAL]
+SAME	0x00675E20 selection 1 -> 2 (pickany) v 0x0045228F (pickany): ??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z [comdat_cmp IDENTICAL]

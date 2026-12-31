@@ -1,0 +1,5 @@
+SELECTION_CHANGE 00431020 NODUPLICATES -> ANY NOT STATED (template) ??$Transfer@K@CPersistContext@@QAEXAAK@Z
+SELECTION_CHANGE 00431102 NODUPLICATES -> ANY NOT STATED (template) ??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+SELECTION_CHANGE 0043314a NODUPLICATES -> ANY NOT STATED (template) ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+SELECTION_CHANGE 0045228f NODUPLICATES -> ANY NOT STATED (template) ??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z
+SELECTION_CHANGE summary: 7 rows measured, 3 unchanged, 4 changed, 0 not measured

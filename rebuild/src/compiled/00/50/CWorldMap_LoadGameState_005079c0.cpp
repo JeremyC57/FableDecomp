@@ -20,166 +20,80 @@
 // Naming (NF129, 2026-11-20, q6340): ReadNextItemAsQuotedString returns bool (Ego_r.pdb 0x00B0ECB0 + FableWin.pdb 0x03056EF0
 //   ?ReadNextItemAsQuotedString@CStringParser@@QAE_NAAVCCharString@@@Z, the landed 0x009BA1D0 definition); respelled in place in the local model.
 #include "fable_compiler.h"
-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CSTRINGPARSER_READQUOTED
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTCONTEXT_ISBINARY
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_LOADGAMESTATE
+#define FABLE_RETAIL_CREGION
+#define FABLE_RETAIL_CREGION_LOADBINARY
+#define FABLE_RETAIL_CREGION_TRANSFERGAMESTATE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CStringParser.h"
+#include "engine/CPersistContext.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CRegion.h"
+#include "engine/CWorldMap.h"
 
-class CCharString {
-public:
-    void* PStringData;
-    CCharString();                                      // 0x0099E4B0
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-namespace std {
-struct _List_node_base {
-    _List_node_base* _M_next;
-    _List_node_base* _M_prev;
-};
-template <class T> struct _List_node : public _List_node_base {
-    T _M_data;
-};
-template <class T> class list {
-public:
-    _List_node<T>* _M_node;
-    void clear()
-    {
-        _List_node<T>* cur = (_List_node<T>*)_M_node->_M_next;
-        while (cur != _M_node) {
-            _List_node<T>* tmp = cur;
-            cur = (_List_node<T>*)cur->_M_next;
-            free(tmp);
-        }
-        _M_node->_M_next = _M_node;
-        _M_node->_M_prev = _M_node;
-    }
-    ~list()
-    {
-        clear();
-        if (_M_node)
-            free(_M_node);
-    }
-};
-}
-class CStringParser : public CBaseClass {            // retail 0x28 bytes
-public:
-    char*                    String;                    // +0x04
-    unsigned long            BaseLineOffset;            // +0x08
-    CCharString              Filename;                  // +0x0c
-    CCharString              TempCharString;            // +0x10
-    std::list<long>         Comments;                  // +0x14
-    void (*ErrorCallback)(CCharString*);                // +0x18
-    long                     CursorPos[3];              // +0x1c (Pos +0x20)
-    CStringParser(const CCharString& text, void (__fastcall* errorCallback)(const CCharString&), const CCharString& filename,
-                  long baseLineOffset);                 // 0x00404720
-    bool SkipPastString(const CCharString& text);      // 0x009B9BA0 (label NextItemIs)
-    long SkipWhitespace();                              // 0x009B9C60
-    bool ReadNextItemAsQuotedString(CCharString& text);   // 0x009BA1D0 (Ego_r / FableWin _N: returns bool; the result is unused here)
-    CCharString ReadAsStringUntilPastString(const CCharString& end);   // 0x009BA3E0
-    CCharString ReadAsStringUntilWhitespace();         // 0x009BA4A0
-    bool IsAtEnd() const { return String[CursorPos[1]] == 0; }
-    bool SkipPastText(const char* text)
-    {
-        CCharString item(text);
-        return SkipPastString(item);
-    }
-    CCharString ReadUntilPastText(const char* text)
-    {
-        CCharString item(text);
-        return ReadAsStringUntilPastString(item);
-    }
-};
-
-class CDataOutputStream {
-public:
-public:
-    void WriteSLONG(long);   // 0x00993EB0
-};
-class CMemoryDataInputStream;
-template <class T> struct CPersistTraits {
-    T DefaultVal;
-    CPersistTraits() {}
-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x0040F8A0
-};
-extern "C" int StandInSink(int, int);
-#pragma auto_inline(off)
-// Same-TU stand-in for 0x0040F8A0 (as the landed SaveGameState): with the body visible VC7.1 keeps the count in a
-// register and only homes it around this call.
-template <> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream* stream, unsigned long* value)
+template<> inline void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream, unsigned long& value)
 {
-    *value = (unsigned long)StandInSink((int)stream, (int)DefaultVal);
+    value = stream.ReadULONG();                    // 0x0040F8A0, called: the body has to be visible, else the count stays in memory
 }
-#pragma auto_inline(on)
-class CDefinitionManager;
-class CSymbolMap;
-class CPersistContext {
-public:
-    CDefinitionManager*     PDefinitionManager;         // +0x00
-    CSymbolMap*             PSymbolMap;                 // +0x04
-    CStringParser*          PParser;                    // +0x08
-    void (*ErrorCallback)(CCharString*);                // +0x0c
-    CCharString*            PStringToClean;             // +0x10
-    bool                    UseDefaults;                // +0x14
-    bool                    UseCRCCheck;                // +0x15
-    bool                    SingleTransfer;             // +0x16
-    bool                    Finished;                   // +0x17
-    long                    Mode;                       // +0x18
-    bool                    Binary;                     // +0x1c
-    CCharString*            PStringToSaveTo;            // +0x20
-    CMemoryDataInputStream* PLoadStream;                // +0x24
-    CDataOutputStream*      PSaveStream;                // +0x28
-    CPersistContext(CStringParser& parser, void (__fastcall* errorCallback)(const CCharString&), bool useDefaults,
-                    const CDefinitionManager* definitionManager, const CSymbolMap* symbolMap, CCharString* stringToClean);   // 0x009BADD0
-    protected: void CheckCRC(const char* name); public:                    // 0x00404500
-    template <class T> void Transfer(T& value);                  // 0x00431143
-    bool IsBinary() const { return Mode == 2 || Mode == 3; }
-    FABLE_FORCEINLINE void TransferBinary(unsigned long& value)
-    {
-        CheckCRC("");
-        CPersistTraits<unsigned long> traits;
-        switch (Mode) {
-        case 3:
-            PSaveStream->WriteSLONG(value);
-            break;
-        case 2:
-            traits.TransferBinaryIn(PLoadStream, &value);
-            break;
-        }
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+#endif
+template<> inline void CPersistContext::Transfer<unsigned long>(unsigned long& value)
+{
+    CheckCRC("");
+    CPersistTraits<unsigned long> traits;
+    switch (Mode) {
+    case MODE_LOAD_BINARY:
+        traits.TransferBinaryIn(*PLoadStream, value);
+        break;
+    case MODE_SAVE_BINARY:
+        traits.TransferBinaryOut(*PSaveStream, value);
+        break;
     }
-};
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 
-class CRegion {                                         // 0x58 bytes
-public:
-    unsigned char _pad00[0x18];
-    CCharString   Name;                                  // +0x18
-    unsigned char _rest[0x58 - 0x1c];
-    CRegion();                                           // 0x006BC410
-    ~CRegion();                                          // 0x0051A110
-    void TransferGameState(CPersistContext& context);    // 0x006BC290
-};
-template <class T> struct CRetailVector {
-    T* Start;                                   // +0x00
-    T* Finish;                                  // +0x04
-    T* EndOfStorage;                            // +0x08
-    void resize(unsigned long n, const T& x);   // 0x0051D350
-    T* begin() { return Start; }
-    T& operator[](unsigned long i) { return *(begin() + i); }
-};
-
-class CWorldMap {
-public:
-    unsigned char          _pad[0x2c];
-    CRetailVector<CRegion> Regions;             // +0x2C
-    long GetRegionNumberFromName(const CCharString& name) const;   // 0x004FC210
-    void LoadGameState(CPersistContext& context);
-};
+static inline bool SkipPastText(CStringParser* parser, const char* text)
+{
+    CCharString item(text);
+    return parser->SkipPastString(item);
+}
+static inline CCharString ReadUntilPastText(CStringParser* parser, const char* text)
+{
+    CCharString item(text);
+    return parser->ReadAsStringUntilPastString(item);
+}
 
 void CWorldMap::LoadGameState(CPersistContext& context)
 {
     if (context.IsBinary()) {
         unsigned long count = 0;
-        context.TransferBinary(count);
+        context.Transfer(count);
         Regions.resize(count, CRegion());
         for (unsigned long i = 1; i < count; ++i) {
             CCharString name;
@@ -189,22 +103,22 @@ void CWorldMap::LoadGameState(CPersistContext& context)
         }
         return;
     }
-    CStringParser* parser = context.PParser;
+    CStringParser* parser = context.GetPParser();
     parser->SkipWhitespace();
-    while (!parser->IsAtEnd()) {
+    while (!parser->AtEnd()) {
         CCharString keyword = parser->ReadAsStringUntilWhitespace();
         parser->SkipWhitespace();
         CCharString name;
         parser->ReadNextItemAsQuotedString(name);
         long index = GetRegionNumberFromName(name);
         if (index > 0) {
-            CCharString body = parser->ReadUntilPastText("END_REGION");
+            CCharString body = ReadUntilPastText(parser, "END_REGION");
             CStringParser regionParser(body, 0, CCharString(""), 0);
             CPersistContext regionContext(regionParser, 0, true, 0, 0, 0);
             Regions[index].TransferGameState(regionContext);
         }
         else
-            parser->SkipPastText("END_REGION");
+            SkipPastText(parser, "END_REGION");
         parser->SkipWhitespace();
     }
 }

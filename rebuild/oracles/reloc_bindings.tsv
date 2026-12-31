@@ -24577,14 +24577,12 @@ _time	00bfed22	008405f0
 ??0CNewFrontendGameComponent@@QAE@AAVCGame@@ABVCNewFrontendGameComponentInit@@@Z	0042ea8f	00496cf0
 ?SaveGameState@CQuestManager@@QAEXAAVCCharString@@@Z	004b5ee0	004b64e0
 ?TransferBoasts@CQuestManager@@QAEXAAVCPersistContext@@@Z	004b05c0	004b64e0
-?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z	0040f8a0	004fde80
 ?TransferGameState@CRegion@@QAEXAAVCPersistContext@@@Z	006bc290	004fde80
 ?DeleteAllThings@CThingManager@@QAEXXZ	0051fba0	004fe030
 ?SaveToScript@CThingManager@@QAEXAAVCCharString@@JAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	00522600	004fe030
 ?ReadAsStringUntilPastString@CStringParser@@QAE?AVCCharString@@ABV2@@Z	009ba3e0	005079c0
 ?ReadAsStringUntilWhitespace@CStringParser@@QAE?AVCCharString@@XZ	009ba4a0	005079c0
 ?SkipPastString@CStringParser@@QAE_NABVCCharString@@@Z	009b9ba0	005079c0
-?resize@?$CRetailVector@VCRegion@@@@QAEXKABVCRegion@@@Z	0051d350	005079c0
 ?DeleteData@?$CCountedPointer@VCDiskFileWin32@@@@SIXPAX@Z	009a9030	009a9b60
 ?DeleteData@?$CCountedPointer@VCThreadedFile@@@@SIXPAX@Z	009a9040	009a9c80
 ?DeleteData@?$CCountedPointer@VCRetailBank@NBankFileManager@@@@SIXPAX@Z	009a90b0	009a9d10

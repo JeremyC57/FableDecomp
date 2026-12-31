@@ -1,0 +1,9 @@
+??0?$CPersistTraits@K@@QAE@XZ
+??A?$CRetailVector@VCRegion@@@@QAEAAVCRegion@@K@Z
+?IsAtEnd@CStringParser@@QBE_NXZ
+?IsBinary@CPersistContext@@QBE_NXZ
+?ReadUntilPastText@CStringParser@@QAE?AVCCharString@@PBD@Z
+?SkipPastText@CStringParser@@QAE_NPBD@Z
+?TransferBinary@CPersistContext@@QAEXAAK@Z
+?begin@?$CRetailVector@VCRegion@@@@QAEPAVCRegion@@XZ
+?clear@?$list@J@std@@QAEXXZ

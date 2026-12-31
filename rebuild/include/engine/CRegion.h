@@ -74,6 +74,13 @@ public:
 public:
     void SaveBinary(class CDataOutputStream& stream);        // 0x006BBFD0
 #endif
+#ifdef FABLE_RETAIL_CREGION_TRANSFERGAMESTATE
+    // Opt-in (row 0x005079C0 CWorldMap::LoadGameState, which assigns Name in place): Ego_r.pdb / FableWin.pdb
+    // ?TransferGameState@CRegion@@QAEXAAVCPersistContext@@@Z, out of line in retail (0x006BC290). Declaration only.
+    friend class CWorldMap;
+public:
+    void TransferGameState(class CPersistContext& context);  // 0x006BC290
+#endif
 public: const CCharString& GetName() const { return Name; }
     // Codex pass 13 (rows 0x004FD040 / 0x00501450): Ego_r / FableWin accessors; GetDisplayName, GetWorldMapOffset and
     // GetNameGraphicOffset out of line, the rest inline in retail.

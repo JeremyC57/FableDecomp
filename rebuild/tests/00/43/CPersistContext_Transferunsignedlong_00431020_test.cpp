@@ -1,63 +1,27 @@
-// Test for 0x00431020 CPersistContext::Transfer<unsigned long>: load through the traits (fresh zeroed traits), save
-// through the 4-byte writer, any other mode does nothing.
-#include <cstdio>
-#include <cstring>
-class CMemoryDataInputStream;
-class CDataOutputStream {
-public:
-    void WriteSLONG(long value);                         // 0x00993EB0 (the 4-byte writer both the long and unsigned long transfers call)
-};
-template <class T> class CPersistTraits {
-public:
-    T Value;
-    CPersistTraits() : Value() {}
-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x0040F8A0 for unsigned long
-};
-class CPersistContext {
-public:
-    enum EMode { MODE_0, MODE_1, MODE_BINARY_LOAD, MODE_BINARY_SAVE };
-    unsigned char           _pad00[0x18];
-    EMode                   Mode;                        // +0x18
-    bool                    Binary;                      // +0x1c
-    unsigned char           _pad1d[3];
-    void*                   PStringToSaveTo;             // +0x20
-    CMemoryDataInputStream* PLoadStream;                 // +0x24
-    CDataOutputStream*      PSaveStream;                 // +0x28
-    protected: void CheckCRC(const char* name); public:                     // 0x00404500
-    template <class T> void Transfer(T& value);
-};
-template <> void CPersistContext::Transfer<unsigned long>(unsigned long& value)
-{
-    CheckCRC("");
-    CPersistTraits<unsigned long> traits;
-    switch (Mode)
-    {
-    case MODE_BINARY_LOAD:
-        traits.TransferBinaryIn(*PLoadStream, value);
-        break;
-    case MODE_BINARY_SAVE:
-        PSaveStream->WriteSLONG(value);
-        break;
-    }
-}
+// Behaviour test for 0x00431020 CPersistContext::Transfer<unsigned long>(unsigned long&): links the row's object; the row and its callees are bound by their linker names.
+#pragma comment(linker, "/alternatename:?WriteSLONG@CDataOutputStream@@QAEXJ@Z=@write_value@12")
+#pragma comment(linker, "/alternatename:?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z=@value_in@16")
+#pragma comment(linker, "/alternatename:?CheckCRC@CPersistContext@@IAEXPBD@Z=@check_crc@12")
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
+static int g_case;
+static char g_log[16]; static int g_l, g_bad; static void Log(char c) { if (g_l < 15) g_log[g_l++] = c; g_log[g_l] = 0; }
+typedef unsigned long Value; class CPersistContext { public: template<class T> void Transfer(T& value); };
+static unsigned long g_context[16]; static struct { Value before, value, after; } g_v; static int g_load, g_save; static Value g_out;
+extern "C" void __fastcall check_crc(void* t, void*, const char* name) { Log('c'); if (t != g_context || *name) ++g_bad; }
+extern "C" void __fastcall value_in(const Value* traits, void*, void* stream, Value* v) { Log('i'); if (stream != &g_load || v != &g_v.value || *traits != 0) ++g_bad; *v = 4321UL; }   // the default value in the traits object is zero
+extern "C" void __fastcall write_value(void* t, void*, int v) { Log('o'); if (t != &g_save) ++g_bad; g_out = (Value)v; }
 
-class CMemoryDataInputStream { public: unsigned long Next; };
-static const char* g_crc; static unsigned long g_written = 99; static int g_wrote = 0; static unsigned long g_trait_seen = 77;
-void CPersistContext::CheckCRC(const char* name) { g_crc = name; }
-void CDataOutputStream::WriteSLONG(long value) { g_written = (unsigned long)value; ++g_wrote; }
-template <> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream, unsigned long& value) { g_trait_seen = Value; value = stream.Next; }
 int main()
 {
-    static CPersistContext c; std::memset(&c, 0, sizeof c);
-    CMemoryDataInputStream in; in.Next = (unsigned long)0x80000005u; CDataOutputStream out;
-    c.PLoadStream = &in; c.PSaveStream = &out;
-    unsigned long v = 1;
-    c.Mode = CPersistContext::MODE_BINARY_LOAD; c.Transfer(v);
-    bool ok = v == (unsigned long)0x80000005u && g_trait_seen == 0 && g_crc && g_crc[0] == 0 && g_wrote == 0;
-    v = (unsigned long)0xFFFFFFF0u; c.Mode = CPersistContext::MODE_BINARY_SAVE; c.Transfer(v);
-    ok = ok && g_wrote == 1 && g_written == (unsigned long)0xFFFFFFF0u && v == (unsigned long)0xFFFFFFF0u;
-    c.Mode = CPersistContext::MODE_0; c.Transfer(v);
-    ok = ok && g_wrote == 1 && v == (unsigned long)0xFFFFFFF0u;
-    if (ok) std::printf("00431020_TEST PASS\n");
-    return ok ? 0 : 1;
+    static const Value values[] = { 0, 1, 1234, (Value)0x80000001 };
+    for (int k = 0; k < (int)(sizeof values / sizeof values[0]); ++k) for (int mode = 0; mode < 6; ++mode) {
+        ++g_case; for (int i = 0; i < 16; ++i) g_context[i] = 0x33330000 + i; g_context[0x18 / 4] = mode; g_context[0x24 / 4] = (unsigned long)&g_load; g_context[0x28 / 4] = (unsigned long)&g_save; g_v.before = g_v.after = (Value)1; g_v.value = values[k]; g_l = g_bad = 0; g_out = (Value)!values[k];
+        ((CPersistContext*)g_context)->Transfer(g_v.value);
+        CHECK(strcmp(g_log, mode == 2 ? "ci" : mode == 3 ? "co" : "c") == 0 && g_bad == 0 && g_v.value == (mode == 2 ? (Value)4321UL : values[k]) && g_out == (mode == 3 ? values[k] : (Value)!values[k]) && g_v.before == (Value)1 && g_v.after == (Value)1);
+    }
+    puts("00431020_TEST PASS");
+    return 0;
 }

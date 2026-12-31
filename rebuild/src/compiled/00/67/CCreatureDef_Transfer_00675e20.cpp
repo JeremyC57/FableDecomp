@@ -19,6 +19,11 @@
 #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY
 #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERMAP_BINARY_BODY
 #define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY
+#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS_CTOR
+#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_BINARYIN_NOINLINE
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
 #include "engine/CDataOutputStream.h"
 #include "engine/CCreatureDef.h"
 #include "engine/CCreatureStatsDef.h"
@@ -28,7 +33,8 @@
 #include "engine/CPersistContext.h"
 #include "engine/CMemoryDataInputStream.h"
 
-template<> void CPersistContext::Transfer<CWoundMorphs>(CWoundMorphs& value) {
+#pragma optimize("s", on)
+template<> inline void CPersistContext::Transfer<CWoundMorphs>(CWoundMorphs& value) {
     CheckCRC("");
     CPersistTraits<CWoundMorphs> traits;
     switch (Mode) {
@@ -36,7 +42,7 @@ template<> void CPersistContext::Transfer<CWoundMorphs>(CWoundMorphs& value) {
     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
     }
 }
-template<> void CPersistContext::Transfer<CExpressionSet>(CExpressionSet& value) {
+template<> inline void CPersistContext::Transfer<CExpressionSet>(CExpressionSet& value) {
     CheckCRC("");
     CPersistTraits<CExpressionSet> traits;
     switch (Mode) {
@@ -44,7 +50,7 @@ template<> void CPersistContext::Transfer<CExpressionSet>(CExpressionSet& value)
     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
     }
 }
-template<> void CPersistContext::Transfer<long>(long& value) {
+template<> inline void CPersistContext::Transfer<long>(long& value) {
     CheckCRC("");
     CPersistTraits<long> traits;
     switch (Mode) {
@@ -52,7 +58,7 @@ template<> void CPersistContext::Transfer<long>(long& value) {
     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
     }
 }
-template<> void CPersistContext::Transfer<unsigned long>(unsigned long& value) {
+template<> inline void CPersistContext::Transfer<unsigned long>(unsigned long& value) {
     CheckCRC("");
     CPersistTraits<unsigned long> traits;
     switch (Mode) {
@@ -60,7 +66,7 @@ template<> void CPersistContext::Transfer<unsigned long>(unsigned long& value) {
     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
     }
 }
-template<> void CPersistContext::Transfer<bool>(bool& value) {
+template<> inline void CPersistContext::Transfer<bool>(bool& value) {
     CheckCRC("");
     CPersistTraits<bool> traits;
     switch (Mode) {
@@ -68,7 +74,7 @@ template<> void CPersistContext::Transfer<bool>(bool& value) {
     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
     }
 }
-template<> void CPersistContext::Transfer<CDefString>(CDefString& value) {
+template<> inline void CPersistContext::Transfer<CDefString>(CDefString& value) {
     CheckCRC("");
     CPersistTraits<CDefString> traits;
     switch (Mode) {
@@ -76,6 +82,8 @@ template<> void CPersistContext::Transfer<CDefString>(CDefString& value) {
     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream,value); break;
     }
 }
+
+#pragma optimize("", on)
 
 void CCreatureDef::Transfer(CPersistContext& persist)
 {

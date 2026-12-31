@@ -1,0 +1,4 @@
+005079c0 no-home debt copy changed: ??0?$CPersistTraits@K@@QAE@XZ
+00675e20 debt copy changed: ??$Transfer@J@CPersistContext@@QAEXAAJ@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_a_C_ONE_06D/pk/debtcmp)
+00675e20 debt copy changed: ??$Transfer@K@CPersistContext@@QAEXAAK@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_a_C_ONE_06D/pk/debtcmp)
+00675e20 debt copy changed: ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_a_C_ONE_06D/pk/debtcmp)

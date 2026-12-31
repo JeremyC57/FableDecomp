@@ -18,7 +18,7 @@
 #include "engine/CPersistContext.h"
 #pragma optimize("s", on)
 
-template <> void CPersistContext::Transfer<CDefString>(CDefString& value)
+template <> inline void CPersistContext::Transfer<CDefString>(CDefString& value)
 {
     CheckCRC("");
     switch (Mode) {
@@ -29,4 +29,10 @@ template <> void CPersistContext::Transfer<CDefString>(CDefString& value)
         value.TransferBinaryOut(*PSaveStream);
         break;
     }
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the member template's instance as the pick-any copy that its callers have. Internal to this unit; never called.
+typedef void (CPersistContext::*FunctionPtr)(CDefString&);
+FunctionPtr AddressOfFunction() { return &CPersistContext::Transfer<CDefString>; }
 }

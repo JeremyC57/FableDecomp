@@ -433,6 +433,10 @@ template<> inline void CPersistTraits<long>::TransferIn(CPersistContext& context
 template<> class CPersistTraits<bool> {
 public:
     bool DefaultVal;
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS_CTOR
+    // Opt-in (kit C_ONE_06D, row 0x00675E20 CCreatureDef::Transfer): the constructor of the primary template (FABLE_RETAIL_CPERSISTTRAITS); 0x0043314A Transfer<bool> sets the value to zero with it.
+    CPersistTraits() : DefaultVal() {}
+#endif
 #ifdef FABLE_RETAIL_CPERSISTTRAITS_BOOL_BINARYIN_NOINLINE
     // NF78 opt-in (round 7, row 0x007ADBF0 GFSerialiseMapBinaryIn<bool, CCharString>): the reader's body (the landed 0x00403EB0 text:
     // the inline 1-byte CMemoryDataInputStream::ReadEBOOL into the value) visible to the TU but kept out of line, as retail calls the

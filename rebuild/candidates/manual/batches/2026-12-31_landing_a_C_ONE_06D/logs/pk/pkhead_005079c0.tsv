@@ -1,0 +1,13 @@
+# leaf ?LoadGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?IsAtEnd@CStringParser@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?SkipPastText@CStringParser@@QAE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReadUntilPastText@CStringParser@@QAE?AVCCharString@@PBD@Z
+NEQ	NEQ	0040f8a0	a	strong	25	129	y	y	?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?IsBinary@CPersistContext@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@K@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$list@J@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCRegion@@@@QAEPAVCRegion@@XZ
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	?TransferBinary@CPersistContext@@QAEXAAK@Z
+EQ	EQ	004046b0	a2	pickany	62	62	n	n	??1?$list@J@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CRetailVector@VCRegion@@@@QAEAAVCRegion@@K@Z
+EQ	EQ	004047a0	b	pickany	35	35	n	n	??1CStringParser@@UAE@XZ

@@ -1,8 +1,8 @@
 // CWorldMap::SaveGameState(CPersistContext& context) -- persists the region game state: in the binary modes it transfers the region count and, for every region after the first, its name and region state; in the text modes it writes each region (from the second) between a `REGION "name"` header and an END_REGION line; each region ticks the loading-progress display
-// Leaf: SaveGameState
+// Leaf: ?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004FDE80, 429 bytes (+ int3 padding), `ret 4`. PDB ?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z.
 // Callees: CPersistContext::CheckCRC 0x00404500, CPersistTraits<unsigned long>::TransferBinaryIn 0x0040F8A0 (label
-//   <float> is a byte twin), CDataOutputStream::WriteSLONG 0x00993EB0, CCharString copy ctor 0x0099EC30,
+//   <float> is a byte twin; ?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z), CDataOutputStream::WriteSLONG 0x00993EB0, CCharString copy ctor 0x0099EC30,
 //   CPersistContext::Transfer(CCharString&) 0x00431143, CRegion game-state transfer 0x006BC290, CCharString(const
 //   char*, long) 0x0099EBF0, DisplayProgress 0x009E9F40 (`__fastcall`), ~CCharString 0x0099EAE0, operator+(const
 //   char*, const CCharString&) 0x0099F690 and operator+(const CCharString&, const char*) 0x0099F600 (`__fastcall`),
@@ -15,36 +15,28 @@
 //   0x02FEA160 ?WriteString@CPersistContext@@QAEXABVCCharString@@@Z; engine/CPersistContext.h); respelled in place in the local
 //   CPersistContext model (was the stand-in WriteText).
 #include "fable_compiler.h"
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-};
-CCharString __fastcall operator+(const char* left, const CCharString& right);   // 0x0099F690
-CCharString __fastcall operator+(const CCharString& left, const char* right);   // 0x0099F600
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION   // the text of Read in 0x0040F8A0
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#include "fable_string.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
 namespace NProgressDisplay { void __fastcall DisplayProgress(const CCharString&, float, bool, bool); }   // 0x009E9F40   // 0x009E9F40
 
-class CDataOutputStream { public:
-public:
-    void WriteSLONG(long);   // 0x00993EB0
-};
-class CMemoryDataInputStream;
-template <class T> struct CPersistTraits {
-    T DefaultVal;
+template <class T> class CPersistTraits { public:
+    T DefaultVal;                                      // Ego_r.pdb (not touched here)
     CPersistTraits() {}
-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);   // 0x0040F8A0
+    // Called at 0x0040F8A0 (the text of that row); VC7.1 must see it: the traits object shares the frame word of the argument.
+    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value)
+    {
+        T number;
+        stream.Read(&number, sizeof(number));
+        value = number;
+    }
 };
 
-template <class T> struct CPersistTraits;
-class CMemoryDataInputStream;
-extern "C" int StandInSink(int, int);
-#pragma auto_inline(off)
-template <> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream* stream, unsigned long* value)
-{
-    *value = (unsigned long)StandInSink((int)stream, (int)DefaultVal);
-}
-#pragma auto_inline(on)
 class CPersistContext { public:
     unsigned char           _pad00[0x18];
     long                    Mode;                        // +0x18
@@ -64,7 +56,7 @@ class CPersistContext { public:
             PSaveStream->WriteSLONG(value);
             break;
         case 2:
-            traits.TransferBinaryIn(PLoadStream, &value);
+            traits.TransferBinaryIn(*PLoadStream, value);
             break;
         }
     }

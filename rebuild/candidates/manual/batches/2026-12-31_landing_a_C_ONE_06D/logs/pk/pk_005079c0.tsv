@@ -1,0 +1,24 @@
+# leaf ?LoadGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?AtEnd@CStringParser@@QAE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPParser@CPersistContext@@QAEPAVCStringParser@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?IsBinary@CPersistContext@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1CPersistContext@@QAE@XZ
+NOADDR	NOADDR	-	-	static	44	-	n	n	?SkipPastText@@YA_NPAVCStringParser@@PBD@Z
+NOADDR	NOADDR	-	-	static	39	-	n	n	?ReadUntilPastText@@YA?AVCCharString@@PAVCStringParser@@PBD@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CPersistTraits@K@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@?$CPersistTraits@K@@QAEXAAVCDataOutputStream@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEPAVCRegion@@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAEXPAU?$_List_node@VCStringParserCommentBoundaries@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@K@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadULONG@CDataInputStream@@QAEKXZ
+EQ	EQ	0040f8a0	a,b	pickany	129	129	y	y	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z
+NEQ	NEQ	00431020	b	pickany	60	65	n	n	??$Transfer@K@CPersistContext@@QAEXAAK@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEAAVCRegion@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@VCStringParserCommentBoundaries@@@std@@U12@V?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAEXXZ
+EQ	EQ	004046b0	a2,b	pickany	62	62	n	n	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	00404710	nohome	pickany	5	-	n	n	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+EQ	EQ	004047a0	b	pickany	35	35	n	n	??1CStringParser@@UAE@XZ

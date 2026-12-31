@@ -21,7 +21,7 @@
 #include "engine/CPersistContext.h"
 #include "engine/CPersistTraits.h"
 
-template <> void CPersistContext::Transfer<bool>(bool& value)
+template <> inline void CPersistContext::Transfer<bool>(bool& value)
 {
     CheckCRC("");
     CPersistTraits<bool> traits;
@@ -33,4 +33,10 @@ template <> void CPersistContext::Transfer<bool>(bool& value)
         traits.TransferBinaryOut(*PSaveStream, value);
         break;
     }
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef void (CPersistContext::*FunctionPtr)(bool&);
+FunctionPtr AddressOfFunction() { return &CPersistContext::Transfer<bool>; }
 }

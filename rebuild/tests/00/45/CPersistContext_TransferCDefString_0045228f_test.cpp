@@ -1,33 +1,25 @@
-// Behaviour test for 0x0045228F CPersistContext::Transfer<CDefString>(CDefString&): links the row's object; its three callees are defined here.
-// CheckCRC("") comes first in every mode; mode 2 reads the value from PLoadStream (+0x24), mode 3 writes TablePos to PSaveStream (+0x28), any other mode does nothing more.
+// Behaviour test for 0x0045228F CPersistContext::Transfer<CDefString>(CDefString&): links the row's object; the row and its callees are bound by their linker names.
+#pragma comment(linker, "/alternatename:?WriteSLONG@CDataOutputStream@@QAEXJ@Z=@write_long@12")
+#pragma comment(linker, "/alternatename:?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z=@string_in@12")
+#pragma comment(linker, "/alternatename:?CheckCRC@CPersistContext@@IAEXPBD@Z=@check_crc@12")
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-class CDataInputStream; class CDataOutputStream { public: void WriteSLONG(long); };
-class CDefString { public: long TablePos; void TransferBinaryIn(CDataInputStream&); };
-class CPersistContext { public: unsigned char Bytes[0x40]; template <class T> void Transfer(T& value); protected: void CheckCRC(const char*); };
-
-static char g_log[8]; static int g_n; static const void* g_this[8]; static const void* g_arg[8]; static long g_value;
-static void Note(char c, const void* t, const void* a) { if (g_n < 7) { g_log[g_n] = c; g_this[g_n] = t; g_arg[g_n] = a; } ++g_n; }
-void CPersistContext::CheckCRC(const char* name) { Note(name && !strcmp(name, "") ? 'c' : '?', this, 0); }
-void CDefString::TransferBinaryIn(CDataInputStream& stream) { Note('i', this, &stream); TablePos = 4711; }
-void CDataOutputStream::WriteSLONG(long v) { Note('o', this, 0); g_value = v; }
-#define CHECK(x) if (!(x)) { printf("FAIL mode %ld line %d\n", mode, __LINE__); return 1; }
+#define CHECK(x) if (!(x)) { printf("FAIL case %d line %d\n", g_case, __LINE__); return 1; }
+static int g_case;
+static char g_log[16]; static int g_l, g_bad; static void Log(char c) { if (g_l < 15) g_log[g_l++] = c; g_log[g_l] = 0; }
+class CDefString { public: long position; long after; }; class CPersistContext { public: template<class T> void Transfer(T& value); };
+static unsigned long g_context[16]; static CDefString g_value; static int g_load, g_save;
+extern "C" void __fastcall check_crc(void* t, void*, const char* name) { Log('c'); if (t != g_context || *name) ++g_bad; }
+extern "C" void __fastcall string_in(void* t, void*, void* stream) { Log('i'); if (t != &g_value || stream != &g_load) ++g_bad; g_value.position = 4321; }
+extern "C" void __fastcall write_long(void* t, void*, long v) { Log('o'); if (t != &g_save || v != 1234) ++g_bad; }
 
 int main()
 {
-    char in[4], out[4];
-    for (long mode = -2; mode <= 12; ++mode) {
-        CPersistContext m, before; for (int i = 0; i < (int)sizeof m.Bytes; ++i) m.Bytes[i] = (unsigned char)(i * 7 + mode);
-        *(long*)(m.Bytes + 0x18) = mode; *(void**)(m.Bytes + 0x24) = in; *(void**)(m.Bytes + 0x28) = out; before = m;
-        CDefString value; value.TablePos = 1000 + mode; g_n = 0; memset(g_log, 0, sizeof g_log); g_value = -1;
-        m.Transfer<CDefString>(value);
-        CHECK(g_log[0] == 'c' && g_this[0] == &m && memcmp(&m, &before, sizeof m) == 0);
-        if (mode == 2) { CHECK(g_n == 2 && g_log[1] == 'i' && g_this[1] == &value && g_arg[1] == in && value.TablePos == 4711); }
-        else {
-            CHECK(value.TablePos == 1000 + mode);
-            if (mode == 3) { CHECK(g_n == 2 && g_log[1] == 'o' && g_this[1] == out && g_value == 1003); }
-            else CHECK(g_n == 1);
-        }
+    for (int mode = 0; mode < 6; ++mode) {
+        ++g_case; for (int i = 0; i < 16; ++i) g_context[i] = 0x33330000 + i; g_context[0x18 / 4] = mode; g_context[0x24 / 4] = (unsigned long)&g_load; g_context[0x28 / 4] = (unsigned long)&g_save; g_value.position = 1234; g_value.after = 99; g_l = g_bad = 0;
+        ((CPersistContext*)g_context)->Transfer(g_value);
+        CHECK(strcmp(g_log, mode == 2 ? "ci" : mode == 3 ? "co" : "c") == 0 && g_bad == 0 && g_value.position == (mode == 2 ? 4321 : 1234) && g_value.after == 99);
     }
     puts("CEngineLightingManager_0045228f_TEST PASS");
     return 0;

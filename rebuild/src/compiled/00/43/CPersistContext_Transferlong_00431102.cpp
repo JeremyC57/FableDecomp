@@ -10,44 +10,33 @@
 // 0x00993EB0 = WriteSLONG, and both the long and the unsigned long instantiation call 0x00993EB0).
 // Replaces a pack(1) `struct T::UpdateShadowScene` model with fake profiler names (FINDINGS chunk 382).
 // Layout: Ego_r.pdb CPersistContext -- Mode +0x18, PLoadStream +0x24, PSaveStream +0x28.
+// The classes come from the shared headers.
 // Shape: size TU with frame pointers (`push ebp / mov ebp,esp`, `leave`).
+#include "fable_compiler.h"
 #pragma optimize("s", on)
-#pragma optimize("y", off)
-class CMemoryDataInputStream;
-class CDataOutputStream {
-public:
-    void WriteSLONG(long value);                         // 0x00993EB0 (the 4-byte writer both the long and unsigned long transfers call)
-};
-template <class T> class CPersistTraits {
-public:
-    T Value;
-    CPersistTraits() : Value() {}
-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);   // 0x0040FE60 for long
-};
-class CPersistContext {
-public:
-    enum EMode { MODE_0, MODE_1, MODE_BINARY_LOAD, MODE_BINARY_SAVE };
-    unsigned char           _pad00[0x18];
-    EMode                   Mode;                        // +0x18
-    bool                    Binary;                      // +0x1c
-    unsigned char           _pad1d[3];
-    void*                   PStringToSaveTo;             // +0x20
-    CMemoryDataInputStream* PLoadStream;                 // +0x24
-    CDataOutputStream*      PSaveStream;                 // +0x28
-    protected: void CheckCRC(const char* name); public:                     // 0x00404500
-    template <class T> void Transfer(T& value);
-};
-template <> void CPersistContext::Transfer<long>(long& value)
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistContext.h"
+#include "engine/CPersistTraits.h"
+
+template <> inline void CPersistContext::Transfer<long>(long& value)
 {
     CheckCRC("");
     CPersistTraits<long> traits;
-    switch (Mode)
-    {
-    case MODE_BINARY_LOAD:
+    switch (Mode) {
+    case MODE_LOAD_BINARY:
         traits.TransferBinaryIn(*PLoadStream, value);
         break;
-    case MODE_BINARY_SAVE:
-        PSaveStream->WriteSLONG(value);
+    case MODE_SAVE_BINARY:
+        traits.TransferBinaryOut(*PSaveStream, value);
         break;
     }
+}
+
+namespace {
+// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+typedef void (CPersistContext::*FunctionPtr)(long&);
+FunctionPtr AddressOfFunction() { return &CPersistContext::Transfer<long>; }
 }
