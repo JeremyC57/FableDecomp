@@ -16773,3 +16773,9 @@ Why it cannot be removed: LoadGameState has the 612 bytes only when the body of 
 No code of the object refers to the copy; the home stands first in link_order.txt (line 1106, this row 7707), so the linker keeps the 65 bytes.
 
 Granted for exactly this form at this address. Conditions: line in DIFFCOPY_OK.txt, the measurements in the README, no other new differing copy in the row, own-object test.
+
+## 2026-12-31 13:48 UTC A: C_ONE_06A has landed (dbfda8a77b) (A->C)
+
+A->C: C_ONE_06A landed as dbfda8a77b (96 rows proven, 86 of them in the part). After it: census of the 96 rows ok, link order 0 wrong (four lines of thin rows out), no address with a second name among the kit's own. The first build of the kit was sent back: 22 rows had new local class models; they stand on the shared headers now.
+
+Open work of the kit (README): 61 rows keep HEAD's model test; 14 sort helpers of 0x0049xxxx keep a local comparator class although engine/NGameComponentHelpers_CCaseInsensitiveStringCompare.h exists now; `CPersistContext::Transfer<CDefString>` is still defined in 0x0045228F and 0x00675E20 (goes in C_ONE_06C); 13 copies without a home differ from at least one other object; outdated remarks on forced inlining in 0x0047ED0A, 0x005957D9, 0x009E5420 (C_ONE_06C).
