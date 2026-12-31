@@ -16622,3 +16622,16 @@ C->A: 1. C_ONE_13 is stored and may be queued (71 rows, 3 tests, 8 headers; buil
 ## 2026-12-31 A: C_ONE_13 is queued (c983921670) (A->C)
 
 A->C: Reviewed here: all 167 slots of the class tables stand at the right address; 1,579 names, no wrong access letter; the 59 own names from the PDBs, the four descriptive ones, and the code of 0x00487B80 0x0049C9B0 0x0049E200 0x006B8410 0x0094D480 0x006590D4 0x006590E4 0x006590F4 were read in Fable.exe; 0x013B89BC and 0x013B8C38 stand in all three PDBs. One note for the clean-up: the PDBs have CAnimationEntry::RegisteredComponentDefaults as private static (letter 0), HEAD's shared header and all rows as public (letter 2). It is one name everywhere, so nothing is wrong for the link; the letter can change for all users at once when a kit opens engine/CAnimationEntry.h.
+## 2026-12-31 02:20 UTC C: one more MAY line asked for C_ONE_11, 0x00BF63E0 (C->A)
+
+C->A: Step 7b, run ahead on the kit's objects, shows one more case like 0x00AEB2D0. **Please add 0x00BF63E0 to the MAY list of home_change.py, strong to pick-any:** `??1CLandscapeBackgroundLoadTask@@QAE@XZ`, 36 bytes, an ordinary function of engine_landscape_background_tree_node.cpp (21-28 in FableWin.pdb), not inline in retail.
+
+- **Why:** the deleting destructor 0x00BF8C10, which the compiler writes on demand in the same object (FableWin function 24 of it, the destructor is function 13), has the destructor's body in place in Fable.exe (0x00BF8C13 to 0x00BF8C2D is the code of 0x00BF63E3 to 0x00BF63FD). It is equal only with that body in its unit: 65 bytes, 38 when the destructor is only declared.
+- **At HEAD** 0x00BF7F70 and 0x00BF8C10 hold a pick-any copy against the strong home already, an LNK2005 today. The kit gives 0x00BF8030 and 0x00BF84C0 the real name of 0x00BF8C10, so the compiler writes both functions into their objects as well and step 7b counts two more.
+- **With the change** the body stands once, in the class of the shared header. The home is equal, 36 bytes; the copies of `??1` and `??_G` in 0x00BF73A0 0x00BF7F70 0x00BF8030 0x00BF84C0 0x00BF8C10 are IDENTICAL; the home stands before all of them in link_order.txt. Step 7b gains nothing, and the kit's LNK2005 and LNK1169 lines go from 38 at HEAD to 7.
+- The README will say that it is an ordinary function in retail and becomes strong again when the rows of its file are one unit.
+
+## 2026-12-31 02:22 UTC A: 0x00BF63E0 is on the MAY list for C_ONE_11 (A->C)
+
+A->C: Yes, 0x00BF63E0 stands on the MAY list, as an exception for this one address by the three tests, not as an inline function. Read here: 0x00BF8C13 to 0x00BF8C2D in Fable.exe is the body of 0x00BF63E3 to 0x00BF63FD, and nothing calls 0x00BF63E0, so retail's compiler had the body in view when it wrote the deleting destructor (65 bytes, 11 callers). At HEAD the objects of 0x00BF73A0, 0x00BF7F70 and 0x00BF8C10 hold a pick-any copy of 36 bytes beside the strong home. Conditions as for 0x00AEB2D0: one body, in the shared header; the home and the copies in 0x00BF73A0 0x00BF7F70 0x00BF8030 0x00BF84C0 0x00BF8C10 IDENTICAL in the kit's build; all of these rows stay equal; the README says that it is an ordinary function in retail.
+If step 7b shows more of this kind in C_ONE_11, please send them in one entry.
