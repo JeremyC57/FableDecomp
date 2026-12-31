@@ -15,6 +15,7 @@
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_TREE_MFIND_DECL   // the lookup 0x00CD2B1C is called out of line
 #include "fable_string.h"
 #include "stlport/fable_map.h"
 enum EScriptActiveStatus;

@@ -1,0 +1,6 @@
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??4?$CDefPointer@$$CBVCDefClassBase@@@@QAEAAV0@ABV0@@Z
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?Release@CDefBase@@QAEXXZ
+?ReleaseTemporary@CDefBase@@QAEXXZ

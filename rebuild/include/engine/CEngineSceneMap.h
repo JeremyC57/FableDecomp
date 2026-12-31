@@ -43,8 +43,15 @@ class CEngineSceneGridCell;
 #include "engine/CEngineSceneGridCell.h"
 #endif
 #ifdef FABLE_RETAIL_CENGINESCENEMAP_RESIZELEVELS
+#ifdef FABLE_RETAIL_CENGINESCENEGRID_CTOR_HOME
+// Opt-in (row 0x00B93EB0 only), off by default. Fidelity: scaffolding, not retail: the unit of the private constructor below refers to it once, so that the compiler writes it.
+namespace { struct ReferenceConstructor; }
+#endif
 class CEngineSceneGrid : public CBaseClassNonCopyable {
     friend class CEngineSceneMap;
+#ifdef FABLE_RETAIL_CENGINESCENEGRID_CTOR_HOME
+    friend struct ReferenceConstructor;
+#endif
 private:
 #ifdef FABLE_RETAIL_CENGINESCENEGRID_DTOR_DECL
     // Opt-in (row 0x00B94540), off by default: Ego_r.pdb ??1CEngineSceneGrid@@UAE@XZ, written by hand in retail (0x00B93E40 deletes every cell; the
@@ -53,11 +60,16 @@ public:
     virtual ~CEngineSceneGrid();                                                                 // 0x00B93E40
 private:
 #endif
+#ifdef FABLE_RETAIL_CENGINESCENEGRID_CTOR_DECL_ONE
+    // Opt-in (row 0x00B949A0, which calls it): declaration only. FableWin.pdb: an ordinary function of engine_scene_grid.cpp.
+    CEngineSceneGrid(unsigned long level);                                                       // 0x00B93EB0
+#else
     CEngineSceneGrid(unsigned long level) : Level(level), LevelUp(0), LevelDown(0), GridCells()
     {
         Size = 1 << level;
         GridCells.resize(Size * Size, 0);
     }                                                                                            // 0x00B93EB0
+#endif
     void MovePrimitivesDown();                                                                   // 0x00B93860
     void MovePrimitivesUp();                                                                     // 0x00B91F00
     unsigned long Level;                                                                         // +0x04

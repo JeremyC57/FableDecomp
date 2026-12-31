@@ -1,0 +1,17 @@
+# leaf ?InsertGrow@?$Vector_00ab4540@VCStreamInfo@CVertexShaderInput@@@@QAEXPAVCStreamInfo@CVertexShaderInput@@ABV23@ABUTag_00ab4540@@I_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??2@YIPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0Tag_00ab4540@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?Size@?$Vector_00ab4540@VCStreamInfo@CVertexShaderInput@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$Max@I@@YIABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CVertexStreamFormat@@QAE@ABV0@@Z
+NEQ	NEQ	00a5e650	b,c	pickany	33	27	n	n	??1CVertexStreamFormat@@UAE@XZ
+NEQ	NEQ	00a5e670	c	pickany	54	48	n	y	??_GCVertexStreamFormat@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??0CStreamInfo@CVertexShaderInput@@QAE@ABV01@@Z
+NEQ	NEQ	00ab4450	a	strong	70	61	y	y	?UninitializedCopy@@YIPAVCStreamInfo@CVertexShaderInput@@PBV12@0PAV12@ABUTag_00ab4540@@@Z
+NEQ	NEQ	00ab4490	a	strong	57	57	y	y	?UninitializedFill@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@IABV12@ABUTag_00ab4540@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	y	??1CStreamInfo@CVertexShaderInput@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCStreamInfo@CVertexShaderInput@@QAEPAXI@Z
+NEQ	NEQ	00a5e900	a	strong	37	55	y	y	?DestroyRange@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABUTag_00ab4540@@@Z

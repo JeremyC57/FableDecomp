@@ -1,0 +1,8 @@
+# leaf ??0?$CSTLportVector@USHandle@@@@QAE@K@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0SHandle@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@USHandle@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@USHandle@@@@QAE@ABU?$CAllocator@USHandle@@@@PAUSHandle@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$CAllocator@USHandle@@@@QAEPAUSHandle@@K@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$UninitializedFillN@USHandle@@@@YAPAUSHandle@@PAU0@KABU0@@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0?$CVectorBase@USHandle@@@@QAE@KABU?$CAllocator@USHandle@@@@@Z

@@ -1,0 +1,10 @@
+selection	2	2	same
+size	63	63	same
+value	0	0	same
+bytes	40c1b37f6f9064929824b518f7be0e83af83ad8b	40c1b37f6f9064929824b518f7be0e83af83ad8b	same
+relocs	4	4	same
+  reloc	+7	type 20	??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ
+  reloc	+16	type 20	??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@0ABU__false_type@0@@Z
+  reloc	+22	type 20	_free
+  reloc	+32	type 20	??3@YAXPAX@Z
+IDENTICAL

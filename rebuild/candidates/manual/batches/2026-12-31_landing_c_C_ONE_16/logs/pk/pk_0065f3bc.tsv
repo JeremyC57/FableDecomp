@@ -1,0 +1,3 @@
+# leaf ?_M_create_node@?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@IAEPAU?$_List_node@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@2@ABV?$CCountedPointer@VCVillageTaskPickCrops@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@2@IPBX@Z

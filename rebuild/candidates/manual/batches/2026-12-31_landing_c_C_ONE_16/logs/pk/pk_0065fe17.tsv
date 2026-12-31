@@ -1,0 +1,3 @@
+# leaf ?_M_create_node@?$list@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@IAEPAU?$_List_node@V?$CIntelligentPointer@VCThingTrackNode@@@@@2@ABV?$CIntelligentPointer@VCThingTrackNode@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAEPAU?$_List_node@V?$CIntelligentPointer@VCThingTrackNode@@@@@2@IPBX@Z

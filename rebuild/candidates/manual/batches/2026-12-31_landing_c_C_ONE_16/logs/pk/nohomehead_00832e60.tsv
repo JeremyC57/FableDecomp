@@ -1,0 +1,17 @@
+??$?4$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCMessageEventDef@@@@QAEAAV0@ABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??$GetConstTC@UCTCFaction@@@CThing@@QBEPBUCTCFaction@@J@Z
+??$GetTC@VCTCHeroOpinionDeedLog@@@CThing@@QAEPAVCTCHeroOpinionDeedLog@@J@Z
+??$GetTC@VCTCWife@@@CThing@@QAEPAVCTCWife@@J@Z
+??0?$CDefPointer@$$CBVCMessageEventDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCMessageEventDef@@@@QAE@XZ
+??D?$CDefPointer@$$CBVCMessageEventDef@@@@QBEABVCMessageEventDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Assign@?$CDefPointer@$$CBVCMessageEventDef@@@@AAEXPAVCDefPointeeBase@@@Z
+?Get@?$CDefPointer@$$CBVCMessageEventDef@@@@QBEPBVCMessageEventDef@@XZ
+?GetFaction@CTCFaction@@QBEPAVCFaction@@XZ
+?HasTC@CThing@@QBEKJ@Z
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCMessageEventDef@@@@QAEXXZ

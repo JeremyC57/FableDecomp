@@ -15,8 +15,6 @@
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
-#define FABLE_RETAIL_CTCOVERHEADDISPLAY_DTOR_DECL   // a call in the deleting destructor 0x007B8090
 #include "engine/CEnginePrimitiveHandle.h"
 #include "engine/CTCOverheadDisplay.h"
 static int g_fails;
@@ -32,7 +30,11 @@ static char g_ran[64]; static void Ran(char who) { size_t n = strlen(g_ran); if 
 template<class T> static T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
 static bool Untouched(void* p, int from, int to) { for (int i = from; i < to; ++i) if (At<unsigned char>(p, i) != 0xAB) return false; return true; }
 struct Node { Node* next; Node* prev; };
-void operator delete(void* p) { if (p == g_obj) strcat(g_log, "delete "); free(p); }
+// The destructor 0x007B80B0 is in the row's object. It gives the sentinel nodes of the three lists back, the last list first; free is the hooked one of the program.
+static void* g_node[3];
+extern "C" void __cdecl free(void* p) { for (int i = 0; i < 3; ++i) if (p && p == g_node[i]) { g_node[i] = 0; sprintf(g_log + strlen(g_log), "node%d ", i); } }
+static void Nodes(void* p) { for (int i = 0; i < 3; ++i) g_node[i] = ((void**)p)[3 + i]; }
+void operator delete(void* p) { if (p == g_obj) strcat(g_log, "delete "); }
 // Every function of the base class, for the class table. Each notes that the base's own function ran.
 CBaseClass::CBaseClass() { }
 CBaseClass::~CBaseClass() { }
@@ -86,8 +88,6 @@ void CTCOverheadDisplay::OnCreate() { Ran('D'); }
 void CTCOverheadDisplay::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &) { Ran('D'); }
 bool CTCOverheadDisplay::HasFrameUpdate() const { Ran('D'); return false; }
 void CTCOverheadDisplay::FrameUpdate() { Ran('D'); }
-// Callees.
-CTCOverheadDisplay::~CTCOverheadDisplay() { Log("own-", this); }
 int main()
 {
     memset(g_thing, 0, sizeof g_thing); g_thing[0x18] = 7;          // CThing::UniqueID
@@ -105,9 +105,9 @@ int main()
     CHECK(At<void*>(p, 0x24) == 0);
     CallTable(component);
     CHECK(strcmp(g_ran, "BBBDBBBDDBDBBBBBBBBBDDBBBBB") == 0);
-    g_log[0] = 0;
+    g_log[0] = 0; Nodes(p);
     delete component;
-    CHECK(strcmp(g_log, "own-0 base-0 delete ") == 0);
+    CHECK(strcmp(g_log, "node2 node1 node0 base-0 delete ") == 0);
     if (g_fails) { printf("log %s table %s\n", g_log, g_ran); return 1; }
     printf("007b7bc0_TEST PASS\n");
     return 0;

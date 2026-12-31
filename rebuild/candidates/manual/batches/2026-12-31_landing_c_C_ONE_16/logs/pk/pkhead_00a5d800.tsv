@@ -1,0 +1,8 @@
+# leaf ??1CShaderResource@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SNonscalarPtrIteratorTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CStreamInfoArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Close@CShaderResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CPodArray@UD3DVERTEXELEMENT9@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CPodArray@PAVCShaderBase@@@@QAE@XZ
+EQ	EQ	00a5eb70	b,c	pickany	62	62	n	n	??1CVertexShaderInput@@UAE@XZ
+EQ	EQ	00a5ebe0	c	pickany	30	30	n	y	??_GCShaderResource@@UAEPAXI@Z

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	119	119	same
+value	0	0	same
+bytes	a26575c916c15bdc36753d8307190f7fe1f90b04	a26575c916c15bdc36753d8307190f7fe1f90b04	same
+relocs	2	2	same
+  reloc	+6	type 20	?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ
+  reloc	+56	type 20	??$?RVCThingVillage@@@CThingCompare_Nearest@@QBEPAVCThingVillage@@PAV1@0@Z
+IDENTICAL

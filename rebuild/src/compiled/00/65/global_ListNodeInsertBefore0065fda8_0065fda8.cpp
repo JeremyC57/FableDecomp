@@ -1,5 +1,16 @@
-#pragma optimize("s",on)
-// Leaf: ?ListNode_InsertBefore_0065fda8@@YGPAPAUInsertNode_0065fda8@@PAPAU1@PAU1@K@Z
-struct InsertNode_0065fda8{InsertNode_0065fda8* next;InsertNode_0065fda8* prev;unsigned long value;};
-InsertNode_0065fda8* __stdcall AllocateInsertNode_0065fda8(unsigned long value);
-InsertNode_0065fda8** __stdcall ListNode_InsertBefore_0065fda8(InsertNode_0065fda8** output,InsertNode_0065fda8* before,unsigned long value){InsertNode_0065fda8* inserted=AllocateInsertNode_0065fda8(value);InsertNode_0065fda8* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+// std::list<CCountedPointer<CVillageTaskSecuritySweep> >::insert(iterator, const CCountedPointer<CVillageTaskSecuritySweep>&) -- STLport 4.6: make the node and link it before the position
+// Leaf: ?insert@?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@2@U32@ABV?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065FDA8, 37 bytes.
+// Callee: _M_create_node 0x0065F3DD. Unit in size mode.
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+class CVillageTaskSecuritySweep;
+typedef CCountedPointer<CVillageTaskSecuritySweep> TItem;
+typedef std::list<TItem> TItemList;
+extern template std::_List_node<TItem>* TItemList::_M_create_node(const TItem&);   // 0x0065F3DD, called
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template TItemList::iterator TItemList::insert(TItemList::iterator, const TItem&);

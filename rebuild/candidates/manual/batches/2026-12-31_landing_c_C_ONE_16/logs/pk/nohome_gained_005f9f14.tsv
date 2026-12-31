@@ -1,0 +1,7 @@
+??$_Destroy@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@0@Z
+??$__destroy@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@V1@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@XZ
+?deallocate@?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@I@Z

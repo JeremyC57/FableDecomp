@@ -1,0 +1,27 @@
+# leaf ??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCEngineTextureMorph@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCEngineTextureMorph@@@std@@QAEXPAVCEngineTextureMorph@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCCompositeBlendDesc@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEXPAVCCompositeBlendDesc@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCCompositeBlendDesc@@@std@@YAXPAVCCompositeBlendDesc@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCEngineTextureMorph@@V1@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCCompositeBlendDesc@@V1@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__destroy_aux@PAVCCompositeBlendDesc@@@std@@YIXPAVCCompositeBlendDesc@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCCompositeBlendDesc@@V1@@std@@YAXPAVCCompositeBlendDesc@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCCompositeBlendDesc@@@std@@YAXPAVCCompositeBlendDesc@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??1CEngineTextureMorph@@QAE@XZ
+EQ	EQ	005bbbce	a2,b	pickany	37	37	n	n	??_GCEngineTextureMorph@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCEngineTextureMorph@@@std@@YAXPAVCEngineTextureMorph@@@Z
+EQ	EQ	005bbf80	a2,b	pickany	29	29	n	n	??$__destroy_aux@PAVCEngineTextureMorph@@@std@@YIXPAVCEngineTextureMorph@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??$__destroy@PAVCEngineTextureMorph@@V1@@std@@YAXPAVCEngineTextureMorph@@00@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??$_Destroy@PAVCEngineTextureMorph@@@std@@YAXPAVCEngineTextureMorph@@0@Z
+EQ	EQ	005bc0d3	b	pickany	35	35	n	n	??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??1?$CArray@VCEngineTextureMorph@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineTextureMorphSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YAXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@Z

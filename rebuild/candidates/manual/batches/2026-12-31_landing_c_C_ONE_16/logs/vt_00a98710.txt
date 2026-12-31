@@ -1,0 +1,5 @@
+00a98710.obj ??_7CVertexShaderInputAnimated@N3DPrimitive@@6B@ retail 0129dfb0 slots 1 OK notes 0
+  0 OK 00a987b0 ??_ECVertexShaderInputAnimated@N3DPrimitive@@UAEPAXI@Z ??_G bytes EQ (80)
+00a98710.obj ??_7CVertexShaderInputStatic@N3DPrimitive@@6B@ retail 0129dfb8 slots 1 OK notes 0
+  0 OK 00a98760 ??_ECVertexShaderInputStatic@N3DPrimitive@@UAEPAXI@Z ??_G bytes EQ (80)
+GATE2 OK

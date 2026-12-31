@@ -1,0 +1,10 @@
+# leaf ?__destroy_aux@std@@YIXPAU?$CRetailVector@UCBodyPartMesh@FableDestroy_00675850@@@FableDestroy_00675850@@0ABU__false_type@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$DestroyRange@USTextureMorphEntry@FableDestroy_00675850@@@FableDestroy_00675850@@YAXPAUSTextureMorphEntry@0@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailVector@USTextureMorphEntry@FableDestroy_00675850@@@FableDestroy_00675850@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CTextureMorphMap@FableDestroy_00675850@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??1CBodyPartMesh@FableDestroy_00675850@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??_GCBodyPartMesh@FableDestroy_00675850@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$DestroyRange@UCBodyPartMesh@FableDestroy_00675850@@@FableDestroy_00675850@@YAXPAUCBodyPartMesh@0@0@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??1?$CRetailVector@UCBodyPartMesh@FableDestroy_00675850@@@FableDestroy_00675850@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CRetailVector@UCBodyPartMesh@FableDestroy_00675850@@@FableDestroy_00675850@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@U?$CRetailVector@UCBodyPartMesh@FableDestroy_00675850@@@FableDestroy_00675850@@@std@@YAXPAU?$CRetailVector@UCBodyPartMesh@FableDestroy_00675850@@@FableDestroy_00675850@@@Z

@@ -1,0 +1,4 @@
+# leaf ?UploadToVertexBufferStatic@C3DPrimitive2@@AAE_NK@Z  source_a=yes  
+EQ	EQ	00a98740	b,c	pickany	18	18	n	n	??0CVertexShaderInputStatic@N3DPrimitive@@QAE@XZ
+NEQ	NEQ	00a98760	b,c	pickany	30	80	n	y	??_GCVertexShaderInputStatic@N3DPrimitive@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@UCStaticVertex@@V?$allocator@UCStaticVertex@@@std@@@std@@QBEIXZ

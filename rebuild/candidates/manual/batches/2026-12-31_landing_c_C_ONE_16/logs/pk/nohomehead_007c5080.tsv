@@ -1,0 +1,8 @@
+??$_Construct@V?$CIntelligentPointer@VCThingCreatureBase@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThingCreatureBase@@@@ABV1@@Z
+??0?$_List_iterator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@QAE@PAU_List_node_base@1@@Z
+?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?SetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QAEXPAVCThingCreatureBase@@@Z
+?_M_create_node@?$list@V?$CIntelligentPointer@VCThingCreatureBase@@@@U?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEPAU?$_List_node@V?$CIntelligentPointer@VCThingCreatureBase@@@@@2@ABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+?allocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEPAU?$_List_node@V?$CIntelligentPointer@VCThingCreatureBase@@@@@2@I@Z
+?end@?$list@V?$CIntelligentPointer@VCThingCreatureBase@@@@U?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@2@XZ
+?insert@?$list@V?$CIntelligentPointer@VCThingCreatureBase@@@@U?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@2@U32@ABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z

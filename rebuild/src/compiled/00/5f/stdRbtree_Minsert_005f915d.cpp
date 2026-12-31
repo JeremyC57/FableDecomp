@@ -12,8 +12,10 @@
 //   FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY) and engine/CTCInventoryAbilities.h (nested EUISpellCategory, FABLE_RETAIL_CTCINVENTORYABILITIES_MAGIC)
 //   replace the copied STLport text; /Os TU as retail (the landed 0x005F9714 neighbour's pragmas); the explicit instantiation emits the member.
 #include "fable_compiler.h"
+#ifdef _MSC_VER
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+#endif
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
 #define FABLE_RETAIL_CCHARSTRING
@@ -29,5 +31,8 @@ namespace NUISystem { class CComponent; }
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/CTCInventoryAbilities.h"
+typedef std::pair<const CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*> TValue;
+typedef std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory, TValue, std::_Select1st<TValue>, std::less<CTCInventoryAbilities::EUISpellCategory>, std::allocator<TValue> > TTree;
+extern template std::_Rb_tree_node<TValue>* TTree::_M_create_node(const TValue&);   // 0x005F8C1F, called
 
 template std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory, std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*>, std::_Select1st<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*> >, std::less<CTCInventoryAbilities::EUISpellCategory>, std::allocator<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*> > >::iterator std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory, std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*>, std::_Select1st<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*> >, std::less<CTCInventoryAbilities::EUISpellCategory>, std::allocator<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*> > >::_M_insert(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, const std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*>&, std::_Rb_tree_node_base*);

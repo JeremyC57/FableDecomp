@@ -18,7 +18,13 @@ class CShaderRenderManager;
 class CVertexShaderInput;
 struct _D3DVERTEXELEMENT9;
 enum EVertexType;                                                        // MS forward enum
+#ifdef FABLE_RETAIL_CSHADERRESOURCE_BASE_ONE
+// Opt-in (row 0x00A5D800, the destructor): the base class, which Fable.exe's destructor destroys last (call to 0x0099A300); it has no data.
+#include "engine/CBaseClassNonCopyable.h"
+class CShaderResource : public CBaseClassNonCopyable {
+#else
 class CShaderResource {
+#endif
 public:
     virtual ~CShaderResource();                                          // ??1CShaderResource@@UAE@XZ
     CVertexShader GetVertexShader(const CCharString& name) const;        // 0x00A5D5F0 ?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z

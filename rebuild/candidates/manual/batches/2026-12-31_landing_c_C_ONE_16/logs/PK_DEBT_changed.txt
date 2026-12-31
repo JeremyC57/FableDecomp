@@ -1,0 +1,16 @@
+00567240 no-home debt copy changed: ??8CWideString@@QBE_NABV0@@Z
+007923c0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+007b7bc0 no-home debt copy changed: ??1?$_List_base@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE@XZ
+009cb1f0 no-home debt copy changed: ??$_Construct@VCDataBankTextEntry@NGameText@@V12@@std@@YAXPAVCDataBankTextEntry@NGameText@@ABV12@@Z
+009cb1f0 no-home debt copy changed: ??$_Destroy@VCDataBankTextEntry@NGameText@@@std@@YAXPAVCDataBankTextEntry@NGameText@@@Z
+009cb1f0 no-home debt copy changed: ??0CDataBankTextEntry@NGameText@@QAE@ABV01@@Z
+009cb1f0 no-home debt copy changed: ??1CDataBankTextEntry@NGameText@@QAE@XZ
+009cb1f0 no-home debt copy changed: ??_GCDataBankTextEntry@NGameText@@QAEPAXI@Z
+00a5e9c0 no-home debt copy changed: ??4CStreamInfo@CVertexShaderInput@@QAEAAV01@ABV01@@Z
+00ab4540 no-home debt copy changed: ??1CStreamInfo@CVertexShaderInput@@QAE@XZ
+00ab4540 no-home debt copy changed: ??_GCStreamInfo@CVertexShaderInput@@QAEPAXI@Z
+00b2d330 no-home debt copy changed: ??$_Destroy@VCGraphicFrame@@@std@@YAXPAVCGraphicFrame@@@Z
+00beeda0 no-home debt copy changed: ??$_Construct@VCCompositeBlendDesc@@V1@@std@@YAXPAVCCompositeBlendDesc@@ABV1@@Z
+00befa20 no-home debt copy changed: ??0?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@QAE@ABU01@@Z
+00befa20 no-home debt copy changed: ??0CEngineTextureDecal@@QAE@ABV0@@Z
+007b8090 no-home debt copy changed: ??1?$_List_base@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE@XZ

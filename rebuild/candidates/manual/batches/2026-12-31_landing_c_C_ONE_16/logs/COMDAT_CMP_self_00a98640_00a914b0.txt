@@ -1,0 +1,10 @@
+selection	2	2	same
+size	62	62	same
+value	0	0	same
+bytes	bb6162652dbff8d87d993482793173b49fbeda4d	bb6162652dbff8d87d993482793173b49fbeda4d	same
+relocs	4	4	same
+  reloc	+d	type 20	_free
+  reloc	+20	type 20	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z
+  reloc	+2d	type 20	_free
+  reloc	+37	type 20	??1CBaseClass@@UAE@XZ
+IDENTICAL

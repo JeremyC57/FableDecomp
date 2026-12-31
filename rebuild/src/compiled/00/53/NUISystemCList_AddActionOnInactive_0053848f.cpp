@@ -10,8 +10,10 @@
 //   Helper bodies: the shared fable_containers.h _List_base constructor (FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) and push_back
 //   (FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE) both grade RELOCATION_MATCH at their own retail copies 0x00535140 / 0x00535710 under /O2.
 #include "fable_compiler.h"
+#ifdef _MSC_VER
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+#endif
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -22,6 +24,7 @@
 #define FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE
 #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE   // 0x005356A0: declared only, so this file writes no copy of it
 #include "engine/NUISystem_CList.h"
+extern template std::list<CCountedPointer<NUISystem::CAction> >::iterator std::list<CCountedPointer<NUISystem::CAction> >::insert(std::list<CCountedPointer<NUISystem::CAction> >::iterator, const CCountedPointer<NUISystem::CAction>&);   // 0x005355C0: called by push_back, no size-mode copy written here
 
 void NUISystem::CList::AddActionOnInactive(CCountedPointer<NUISystem::CAction>& action)
 {

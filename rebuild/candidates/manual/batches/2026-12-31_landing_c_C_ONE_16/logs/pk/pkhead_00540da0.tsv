@@ -1,0 +1,4 @@
+# leaf ?AddActionOnEscape@CEditBox@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CActionListIterator@@QAE@PAUSActionNode@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CActionList@@QAE?AUCActionListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?push_back@CActionList@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z

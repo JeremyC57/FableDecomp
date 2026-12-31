@@ -1,0 +1,9 @@
+selection	2	2	same
+size	37	37	same
+value	0	0	same
+bytes	9a01c63d05836816bc8f55745d8def105b5e99aa	9a01c63d05836816bc8f55745d8def105b5e99aa	same
+relocs	3	3	same
+  reloc	+4	type 20	??0CVertexShaderInput@@QAE@XZ
+  reloc	+16	type 6	??_7CVertexShaderInputAnimated@N3DPrimitive@@6B@
+  reloc	+1b	type 20	?Initialise@CVertexShaderInputAnimated@N3DPrimitive@@QAEXK_N@Z
+IDENTICAL

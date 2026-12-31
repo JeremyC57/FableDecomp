@@ -1,0 +1,7 @@
+selection	2	2	same
+size	67	67	same
+value	0	0	same
+bytes	0f7a383946fbe6de36655d86fe736f466c6887b2	0f7a383946fbe6de36655d86fe736f466c6887b2	same
+relocs	1	1	same
+  reloc	+26	type 20	??4?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z
+IDENTICAL

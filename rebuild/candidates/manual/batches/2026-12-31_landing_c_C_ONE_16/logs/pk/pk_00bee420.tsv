@@ -1,0 +1,16 @@
+# leaf ??$__push_heap@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@HU12@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@HHU10@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	static	33	-	n	n	?KeyLess@@YI_NABU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@JABU?$pair@JJ@2@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??4CEngineTextureDecal@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCCompositeBlendDesc@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEXPAVCCompositeBlendDesc@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCCompositeBlendDesc@@@std@@YIXPAVCCompositeBlendDesc@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??4?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@QAEAAU01@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCCompositeBlendDesc@@V1@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__destroy_aux@PAVCCompositeBlendDesc@@@std@@YIXPAVCCompositeBlendDesc@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__destroy@PAVCCompositeBlendDesc@@V1@@std@@YIXPAVCCompositeBlendDesc@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCCompositeBlendDesc@@@std@@YIXPAVCCompositeBlendDesc@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??1CEngineTextureDecal@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??1?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@QAE@XZ

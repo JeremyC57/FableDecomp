@@ -1,0 +1,17 @@
+# leaf ??_GCVertexShaderInputAnimated@N3DPrimitive@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??1CVertexFormat@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	y	??_GCVertexFormat@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CVertexElementArray@@QAE@XZ
+EQ	EQ	0099a2d0	b,c	pickany	9	9	n	n	??0CBaseClass@@QAE@XZ
+EQ	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??1CStreamInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??_GCStreamInfo@@QAEPAXI@Z
+NEQ	NEQ	00a5e900	a,a2	pickany	61	55	y	y	??$__destroy_aux@PAUCStreamInfo@@@std@@YIXPAUCStreamInfo@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CStreamInfoArray@@QAE@XZ
+EQ	EQ	00a5eb70	b,c	pickany	62	62	n	n	??1CVertexShaderInput@@UAE@XZ
+NEQ	NEQ	00ab3b10	b,c	pickany	9	38	n	n	??0CVertexShaderInput@@QAE@XZ
+NEQ	NEQ	00ab4690	t	pickany	80	30	n	n	??_GCVertexShaderInput@@UAEPAXI@Z
+EQ	EQ	00a986d0	b,c	pickany	62	62	n	n	??1CVertexShaderInputAnimated@N3DPrimitive@@UAE@XZ
+NEQ	NEQ	00a986b0	b,c	strong	9	18	n	n	??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	76	-	n	n	?DestroyLocalInput@@YAXXZ

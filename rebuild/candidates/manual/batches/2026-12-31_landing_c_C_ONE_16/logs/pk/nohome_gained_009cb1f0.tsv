@@ -1,0 +1,12 @@
+??$__destroy@PAVCDataBankTextEntry@NGameText@@V12@@std@@YAXPAVCDataBankTextEntry@NGameText@@00@Z
+??0?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAE@ABV0@@Z
+??1?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?allocate@?$allocator@VCDataBankTextEntry@NGameText@@@std@@QAEPAVCDataBankTextEntry@NGameText@@IPBX@Z
+??$_Construct@VCDataBankTextEntry@NGameText@@V12@@std@@YAXPAVCDataBankTextEntry@NGameText@@ABV12@@Z
+??$_Destroy@VCDataBankTextEntry@NGameText@@@std@@YAXPAVCDataBankTextEntry@NGameText@@@Z
+??0CDataBankTextEntry@NGameText@@QAE@ABV01@@Z
+??1CDataBankTextEntry@NGameText@@QAE@XZ
+??_GCDataBankTextEntry@NGameText@@QAEPAXI@Z

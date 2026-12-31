@@ -1,0 +1,12 @@
+??$_Destroy@PAPAVCEngineSceneGridCell@@@std@@YAXPAPAVCEngineSceneGridCell@@0@Z
+??$__destroy@PAPAVCEngineSceneGridCell@@PAV1@@std@@YAXPAPAVCEngineSceneGridCell@@00@Z
+??$__destroy_aux@PAPAVCEngineSceneGridCell@@@std@@YAXPAPAVCEngineSceneGridCell@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$CArray@PAVCEngineSceneGridCell@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCEngineSceneGridCell@@PAV1@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCEngineSceneGridCell@@@std@@QAE@XZ
+??1?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAE@XZ
+??A?$CArray@PAVCEngineSceneGridCell@@@@QAEAAPAVCEngineSceneGridCell@@I@Z
+?deallocate@?$allocator@PAVCEngineSceneGridCell@@@std@@QAEXPAPAVCEngineSceneGridCell@@I@Z
+?size@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QBEIXZ

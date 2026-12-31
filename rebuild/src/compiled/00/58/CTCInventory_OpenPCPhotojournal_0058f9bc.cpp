@@ -19,7 +19,9 @@
 //   lea), one cast pointer local each for the thumbnail (CSprite), the description (CText) and the photo sub-list (CList) (retail
 //   keeps each in edi; with repeated casts the -1 length constant took the register for the whole loop), 510.0f (0x43FF0000).
 // Header: FABLE_RETAIL_CDATEANDTIME_LESS (hdr/ overlay: CDateAndTime::operator< for the visible map operator[] body).
+#ifdef _MSC_VER
 #pragma optimize("s", on)
+#endif
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -59,6 +61,7 @@
 #include "engine/NUISystem_EActionType.h"
 #include "engine/NUISystem_CUIState.h"
 #include "engine/CCountedPointer.h"
+extern template CWideString& std::map<CDateAndTime, CWideString>::operator[](const CDateAndTime&);   // 0x00594A08, called
 
 using NUISystem::CComponent;
 using NUISystem::CAction;

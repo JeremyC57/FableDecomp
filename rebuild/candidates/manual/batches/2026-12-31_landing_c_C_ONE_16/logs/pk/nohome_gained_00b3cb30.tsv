@@ -1,0 +1,9 @@
+??$_Destroy@PAVCStreamInfo@CVertexShaderInput@@@std@@YAXPAVCStreamInfo@CVertexShaderInput@@0@Z
+??$_Destroy@VCStreamInfo@CVertexShaderInput@@@std@@YAXPAVCStreamInfo@CVertexShaderInput@@@Z
+??$__destroy@PAVCStreamInfo@CVertexShaderInput@@V12@@std@@YAXPAVCStreamInfo@CVertexShaderInput@@00@Z
+??1?$CArray@VCStreamInfo@CVertexShaderInput@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCStreamInfo@CVertexShaderInput@@V12@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@XZ
+??1?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@QAE@XZ
+??1?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@QAEXPAVCStreamInfo@CVertexShaderInput@@I@Z

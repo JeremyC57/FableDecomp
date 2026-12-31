@@ -1,76 +1,68 @@
-// C3DPrimitive2::CalculateVertexSize(unsigned long vertexFlags, bool animated, bool compressedLayout) -- byte size of one vertex for a primitive format: a fixed 0x24 for the third-flag layout, else the first stream's size from a temporary animated or static vertex-shader input built for the flags
-// Leaf: ?CalculateVertexSize@
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A910E0, 146 bytes (+ int3 padding), static `__fastcall` (vertexFlags in
-//   ecx -> esi, animated in dl, the third bool on the stack), `ret 4`.
-// Identity: Ego_r.pdb `?CalculateVertexSize@C3DPrimitive2@@SIKK_N0@Z` (static __fastcall unsigned long (unsigned long, bool,
-//   bool)); the two temporaries carry the vtables of N3DPrimitive::CVertexShaderInputAnimated 0x0129DFB0 and
-//   ...Static 0x0129DFB8 (rtti-vtables.tsv), whose Initialise(unsigned long, bool) are 0x00A90630 / 0x00A90560 (landed).
-//   The meaning of the third bool (which short-circuits to 0x24 = 36 bytes) is not recoverable from these bytes.
-// Callees: CVertexShaderInput::CVertexShaderInput 0x00AB3B10, CVertexShaderInputAnimated/Static::Initialise 0x00A90630 /
-//   0x00A90560, CVertexStreamFormat::CalculateVertexSize 0x00AB37B0, ~CVertexShaderInputAnimated 0x00A986D0 and
-//   ~CVertexShaderInputStatic 0x00A98640 (out of line, called directly on the known-type temporaries).
-// Layout (retail, STLport 12-byte arrays, cf. the landed 0x00A90FC0): CVertexShaderInput 0x1C = {vptr, DataStreams +4,
-//   D3DDeclaration +0x10}; CStreamInfo = {StreamIndex +0, CVertexStreamFormat StreamFormat +4}.
-// Shape: the third bool tested first (early `return 0x24`), then one block per input kind: the derived temporary's
-//   implicit constructor (base constructor call, then its own vtable store), Initialise(flags, true), the first stream
-//   format's CalculateVertexSize() kept in esi across the temporary's destructor.
-class CVertexStreamFormat {
-public:
-    virtual ~CVertexStreamFormat();
-    unsigned char DataElements[0x0c];                   // +0x04 CArray<CDataElement> (12-byte STLport vector)
-    unsigned long CalculateVertexSize() const;          // 0x00AB37B0
-};
-
-class CVertexShaderInput {
-public:
-    class CStreamInfo {
-    public:
-        unsigned long       StreamIndex;                // +0x00
-        CVertexStreamFormat StreamFormat;               // +0x04
-    };
-    struct SArray {                                     // CArray<T>: the 12-byte STLport vector
-        void* _M_start;
-        void* _M_finish;
-        void* _M_end_of_storage;
-    };
-    CVertexShaderInput();                               // 0x00AB3B10
-    virtual ~CVertexShaderInput();
-    CStreamInfo*  DataStreamsBegin;                     // +0x04 DataStreams._M_start
-    CStreamInfo*  DataStreamsEnd;                       // +0x08
-    CStreamInfo*  DataStreamsCapacity;                  // +0x0c
-    SArray        D3DDeclaration;                       // +0x10
-    const CVertexStreamFormat& GetStreamFormat(unsigned long index) const { return DataStreamsBegin[index].StreamFormat; }
-};
-
-namespace N3DPrimitive {
-class CVertexShaderInputAnimated : public CVertexShaderInput {    // vtable 0x0129DFB0
-public:
-    virtual ~CVertexShaderInputAnimated();              // 0x00A986D0
-    void Initialise(unsigned long vertexFlags, bool flag);   // 0x00A90630
-};
-class CVertexShaderInputStatic : public CVertexShaderInput {      // vtable 0x0129DFB8
-public:
-    virtual ~CVertexShaderInputStatic();                // 0x00A98640
-    void Initialise(unsigned long vertexFlags, bool flag);   // 0x00A90560
-};
-}
-
-class C3DPrimitive2 {
-public:
-    static unsigned long __fastcall CalculateVertexSize(unsigned long vertexFlags, bool animated, bool compressedLayout);
-};
-
-unsigned long __fastcall C3DPrimitive2::CalculateVertexSize(unsigned long vertexFlags, bool animated, bool compressedLayout)
+// C3DPrimitive2::CalculateVertexSize(unsigned long, bool, bool) -- the vertex size of a format: 0x24 for a repeating mesh, else that of the first stream of the animated or the static input
+// Leaf: ?CalculateVertexSize@C3DPrimitive2@@SIKK_N0@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A910E0, 148 bytes.
+// One text for three functions of the file: 0x00A914B0 and 0x00A931F0 expand this one, and call the inputs' destructors
+//   0x00A986D0 / 0x00A98640 there as Fable.exe does.
+#define FABLE_RETAIL_D3DVERTEXELEMENT9
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_N3DPRIMITIVE_INPUTS_ONE
+#define FABLE_RETAIL_CVERTEXSHADERINPUT_PEEKSTREAM
+#define FABLE_RETAIL_C3DPRIMITIVE2_VBFORMAT_ONE
+#define FABLE_RETAIL_C3DPRIMITIVE2_LOADER
+#define FABLE_RETAIL_C3DPRIMITIVE2_ANIMATEDBLOCKS
+#define FABLE_RETAIL_CANIMATEDBLOCK_DATA
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CVERTEXBUFFERWIN32
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/EVertexType.h"
+#include "engine/C3DPrimitive2.h"
+#include "engine/CVertexShaderInput.h"
+#include "engine/CVertexCompressionParams.h"
+unsigned long FABLE_FASTCALL C3DPrimitive2::CalculateVertexSize(unsigned long flags, bool is_animated, bool is_repeating)
 {
-    if (compressedLayout)
+    if (is_repeating)
         return 0x24;
-    if (animated) {
+    if (is_animated) {
         N3DPrimitive::CVertexShaderInputAnimated input;
-        input.Initialise(vertexFlags, true);
-        return input.GetStreamFormat(0).CalculateVertexSize();
+        input.Initialise(flags, true);
+        return input.PeekStream(0).CalculateVertexSize();
     } else {
         N3DPrimitive::CVertexShaderInputStatic input;
-        input.Initialise(vertexFlags, true);
-        return input.GetStreamFormat(0).CalculateVertexSize();
+        input.Initialise(flags, true);
+        return input.PeekStream(0).CalculateVertexSize();
     }
+}
+// 0x00A914B0
+bool C3DPrimitive2::UploadToVertexBufferAnimated(unsigned long flags)
+{
+    unsigned long size = CalculateVertexSize(flags, true, false);
+    unsigned long vertex_count = 0;
+    for (unsigned long i = 0; i < AnimatedBlockCount; ++i)
+        vertex_count += AnimatedBlocks[i].VertexCount;
+    if (!SetupVertexBuffer((EVertexType)0, size, vertex_count, flags))
+        return false;
+    void* data = VertexBuffer->Lock(0, 0, 0);
+    ConvertToVBFormatAnimated(data, size, flags, VertexBuffer->CompressionParams);
+    VertexBuffer->Unlock();
+    VertexBufferStatus |= 1;
+    return true;
+}
+// 0x00A931F0
+bool C3DPrimitive2::UploadToVertexBufferStatic(unsigned long flags)
+{
+    unsigned long size = CalculateVertexSize(flags, false, RepeatingMeshReps > 0);
+    long reps = RepeatingMeshReps;
+    if (reps < 1)
+        reps = 1;
+    unsigned long vertex_count = Data->Vertices.size() * reps;
+    if (!SetupVertexBuffer((EVertexType)0, size, vertex_count, flags))
+        return false;
+    void* data = VertexBuffer->Lock(0, 0, 0);
+    ConvertToVBFormatStatic(data, size, flags, VertexBuffer->CompressionParams);
+    VertexBuffer->Unlock();
+    VertexBufferStatus |= 1;
+    return true;
 }

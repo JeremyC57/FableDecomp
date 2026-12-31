@@ -1,10 +1,11 @@
 // CEngineSurfaceCompositionManager::UpdateDiskCacheTexture(CCompositeSurfaceCache& surface_cache, unsigned long mipmap_level, bool is_bump) -- refresh the intermediate disk-cache bank entry "<texture>-<morph>" for the cache's current morph: look the entry up (adding it with a default graphic-bank state block when missing), return false when a nearly identical morph was already generated; otherwise fit the original texture's frame below MaxCompositeTextureSize, pick the alpha / opaque scratch texture pair for that size, fetch every blend layer's frame at the mip level (false when one is not loaded that far), render the morph into the compressed scratch texture, remember the morph, level and time, write the texture into the bank and return true
 // Leaf: ?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z
-// Inline-budget: four FABLE_FORCEINLINE Lionhead header helpers (owner 2026-11-01 rule: FableWin.pdb-only names whose retail
+// Inline-budget: five FABLE_FORCEINLINE Lionhead header helpers (owner 2026-11-01 rule: FableWin.pdb-only names whose retail
 //   out-of-line copies have no caller), measured with the c2 inline trace (tools/inl.sh, default threshold 74): GFGetTopBit
 //   (FABLE_RETAIL_GFGETTOPBIT_FORCEINLINE; variable sites c1 120, score 125 at f 0.75), CGraphicInfoFrame::GetFrame (c1 188, score 142 at
 //   f 3.75; retail expands it at 0x00B2D6DB..0x00B2D8A9), CGraphicFrameData::Release (c1 75, score 85 at f 0.5) and CGraphicFrame::operator=
-//   (c1 101, score 115..127 at f 0.35..0.5). With all four forced the remaining decisions match retail (??_GCGraphicFrameData score 60, r=1).
+//   (c1 101, score 115..127 at f 0.35..0.5). FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE (the destructor): vector<CGraphicFrame>(size_t) 0x00B2EC80 destroys
+//   its null temporary without a call (plain: UnInitialise is called, 115 bytes for 93) and ??_G 0x00B2ED60 expands it; this row's bytes do not change. With the first four forced the remaining decisions match retail (??_GCGraphicFrameData score 60, r=1).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B2D330, 1723 bytes, thiscall, `ret 0Ch` (three stack words), no EH frame (the TU has no /EHsc),
 //   0x48-byte frame.
 // Identity (two sources): Ego_r.pdb / FableWin.pdb ?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z
@@ -70,6 +71,7 @@
 #define FABLE_RETAIL_CRENDERSTATECAPTUREBLOCK_INLINE_DTOR
 #define FABLE_RETAIL_CGRAPHICFRAME
 #define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
+#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
 #define FABLE_RETAIL_CRGBCOLOUR_GETD3DCOLOR
 #include "engine/Direct3D9Types.h"
 #include "engine/CEngineSurfaceCompositionManager.h"

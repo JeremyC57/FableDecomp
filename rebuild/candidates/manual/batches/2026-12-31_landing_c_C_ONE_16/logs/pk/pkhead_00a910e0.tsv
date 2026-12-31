@@ -1,0 +1,6 @@
+# leaf ?CalculateVertexSize@C3DPrimitive2@@SIKK_N0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetStreamFormat@CVertexShaderInput@@QBEABVCVertexStreamFormat@@K@Z
+EQ	EQ	00a986b0	b,c	pickany	18	18	n	n	??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@XZ
+EQ	EQ	00a98740	b,c	pickany	18	18	n	n	??0CVertexShaderInputStatic@N3DPrimitive@@QAE@XZ
+NEQ	NEQ	00a987b0	b,c	pickany	30	80	n	y	??_GCVertexShaderInputAnimated@N3DPrimitive@@UAEPAXI@Z
+NEQ	NEQ	00a98760	b,c	pickany	30	80	n	y	??_GCVertexShaderInputStatic@N3DPrimitive@@UAEPAXI@Z

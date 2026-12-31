@@ -1,0 +1,5 @@
+# leaf ?insert@?$list@V?$CCountedPointer@VCSpawnedFuncBase@@@@@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@@U2@ABV?$CCountedPointer@VCSpawnedFuncBase@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCSpawnedFuncBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@@QAE@PAU_List_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?_M_create_node@?$list@V?$CCountedPointer@VCSpawnedFuncBase@@@@@@QAEPAU?$_List_node@V?$CCountedPointer@VCSpawnedFuncBase@@@@@@ABV?$CCountedPointer@VCSpawnedFuncBase@@@@@Z

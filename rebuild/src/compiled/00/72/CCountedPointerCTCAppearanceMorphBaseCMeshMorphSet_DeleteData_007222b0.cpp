@@ -24,5 +24,19 @@
 #include "engine/CEngineTextureMorph.h"
 #include "engine/CTCAppearanceMorphBase.h"
 #include "engine/CCountedPointer.h"
+// Fidelity: scaffolding, not retail: STLport's __destroy_aux with ~CMeshMorphSetParts and ~CEngineTextureMorph written out. The header only declares the vector's destructor
+// 0x005BC0D3, which the function below calls; the home 0x00722130 has it expanded. This copy has the home's bytes.
+template<> inline void FABLE_FASTCALL std::__destroy_aux(CTCAppearanceMorphBase::CMeshMorphSet::CMeshMorphSetParts* first, CTCAppearanceMorphBase::CMeshMorphSet::CMeshMorphSetParts* last, const std::__false_type&)
+{
+    for (; first != last; ++first) {
+        CArray<CEngineTextureMorph>& morphs = first->TextureMorphs.Morphs;
+        CEngineTextureMorph* end = morphs.end();
+        for (CEngineTextureMorph* morph = morphs.begin(); morph != end; ++morph)
+            if (morph->Blends.begin())
+                free(morph->Blends.begin());
+        if (morphs.begin())
+            free(morphs.begin());
+    }
+}
 
 template class CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>;

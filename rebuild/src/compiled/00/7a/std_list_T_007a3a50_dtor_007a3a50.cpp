@@ -1,19 +1,24 @@
-// std::list<T_007a3a50>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x007A3910) then free the sentinel node
-// Leaf: ??1list_T_007a3a50@std@@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/7a/CActiveFile_OnReadFinished_007a3a50.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x007A3910) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
-// Retail: Fable.exe (TLC, VC7.1) @ 0x007A3A50, 25 bytes.
-
-extern "C" void __cdecl free(void*);
-namespace std {
-struct list_T_007a3a50 {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x007A3910 (_List_base::clear, out of line)
-    ~list_T_007a3a50();
-};
-}
-std::list_T_007a3a50::~list_T_007a3a50()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
-}
+// std::_List_base<CCountedPointer<CTCWillLightning::CLightningBeam> >::~_List_base() -- STLport 4.6: clear the nodes, then free the head node
+// Leaf: ??1?$_List_base@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@V?$allocator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007A3A50, 271 bytes.
+// Name: FableWin.pdb has the destructor of this list; of the two equal bodies 0x007A3A50 and 0x007A3C80 the one of _List_base stands first, as in
+//   all 44 landed pairs of the two destructors.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCWILLLIGHTNING_CLASS
+#define FABLE_RETAIL_CTCWILLLIGHTNING_BEAM_DTOR_DECL
+#define FABLE_RETAIL_STLP_LIST
+#include "engine/CCountedPointer.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCWillLightning.h"
+typedef CCountedPointer<CTCWillLightning::CLightningBeam> TBeam;
+extern template void std::_List_base<TBeam, std::allocator<TBeam> >::clear();   // 0x007A3910, called
+template std::_List_base<TBeam, std::allocator<TBeam> >::~_List_base();

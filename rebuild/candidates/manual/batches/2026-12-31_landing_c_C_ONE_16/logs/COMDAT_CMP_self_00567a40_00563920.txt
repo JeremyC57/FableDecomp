@@ -1,0 +1,7 @@
+selection	2	2	same
+size	39	39	same
+value	0	0	same
+bytes	3b69552f18bd3ad2fd627639bb41e706ace9e464	3b69552f18bd3ad2fd627639bb41e706ace9e464	same
+relocs	1	1	same
+  reloc	+1d	type 20	??$__find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@VCWideString@@@std@@YI?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@0@U10@0ABVCWideString@@ABUinput_iterator_tag@0@@Z
+IDENTICAL

@@ -108,6 +108,9 @@ class CVertexBufferWin32;
 #include "engine/C3DIndexedBoneWeight.h"
 class CTVertexNormBlend4Tex1;
 class CTVertexNormBlend4Tex1Bump;
+#ifdef FABLE_RETAIL_C3DPRIMITIVE2_VBFORMAT_ONE
+class C3DPrimitive2;
+#endif
 namespace N3DPrimitive { class CDeviceIndependent; }
 #endif
 #ifdef FABLE_RETAIL_C3DPRIMITIVE2_ANIMATEDBLOCKS
@@ -147,6 +150,9 @@ public:
 private:
     void ConvertToVBFormatNonBump(CTVertexNormBlend4Tex1* out, N3DPrimitive::CDeviceIndependent& mesh);     // 0x00A8FF50
     void ConvertToVBFormatBump(CTVertexNormBlend4Tex1Bump* out, N3DPrimitive::CDeviceIndependent& mesh);    // 0x00A90040
+#ifdef FABLE_RETAIL_C3DPRIMITIVE2_VBFORMAT_ONE
+    friend class ::C3DPrimitive2;                                        // opt-in (row 0x00A91180): C3DPrimitive2 calls the two
+#endif
 public:
 #else
     unsigned char Data[4];                                               // +0x2C CIVCountedPointer<CAnimatedBlock::CDeviceIndependent>
@@ -345,6 +351,23 @@ public:
     // (private; FableWin 0x032F9EF0), out of line in retail at 0x00A8F1B0. Needs FABLE_RETAIL_C3DPRIMITIVE2_LOADER (the typed Data).
 private:
     void ConvertToVBFormatStaticBump(class CTVertexNormTex1Bump* dest);  // 0x00A8F1B0
+public:
+#endif
+#ifdef FABLE_RETAIL_C3DPRIMITIVE2_VBFORMAT_ONE
+    // Opt-in (rows 0x00A90FC0 0x00A91180 0x00A91390 0x00A914B0 0x00A91560 0x00A92740 0x00A931F0): the conversion into the vertex buffer's
+    // format, names and access as both PDBs have them. Declarations only.
+    void ConvertToVBFormatAnimated(void* dest, unsigned long size, unsigned long flags, const class CVertexCompressionParams& params);   // 0x00A91180
+    void ConvertToVBFormatStatic(void* dest, unsigned long size, unsigned long flags, const class CVertexCompressionParams& params);     // 0x00A92740
+private:
+    static void FABLE_FASTCALL ConvertAnimatedVBFormat(const void* source, unsigned long source_flags, void* dest, unsigned long dest_flags,
+                                                       unsigned long count, const class CVertexCompressionParams& params);              // 0x00A90FC0
+    static void FABLE_FASTCALL ConvertStaticVBFormat(const void* source, unsigned long source_flags, void* dest, unsigned long dest_flags,
+                                                     unsigned long count, const class CVertexCompressionParams& params);                // 0x00A91390
+    void ConvertToVBFormatRepeatingMesh(class CTVertexMatrixIndexedNormTex1* dest);    // 0x00A8F770
+    void ConvertToVBFormatStaticNonBump(class CTVertexNormTex1* dest);   // 0x00A8EFA0
+    void ConvertToVBFormatStaticBump(class CTVertexNormTex1Bump* dest);  // 0x00A8F1B0
+    bool UploadToVertexBufferAnimated(unsigned long flags);              // 0x00A914B0
+    bool UploadToVertexBufferStatic(unsigned long flags);                // 0x00A931F0
 public:
 #endif
 #ifdef FABLE_RETAIL_C3DPRIMITIVE2_LOADER

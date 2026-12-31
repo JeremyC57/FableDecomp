@@ -32,5 +32,6 @@
 #include "engine/CThing.h"
 #include "engine/CThingCreatureBase.h"
 #include "engine/CTCStealth.h"
+extern template void std::vector<std::pair<CIntelligentPointer<const CThing>,NStealth::CDangerStatus> >::_M_insert_overflow(std::pair<CIntelligentPointer<const CThing>,NStealth::CDangerStatus>*,const std::pair<CIntelligentPointer<const CThing>,NStealth::CDangerStatus>&,const std::__false_type&,size_t,bool);   // 0x00749420, called
 
 template void std::vector<std::pair<CIntelligentPointer<CThing const >,NStealth::CDangerStatus>,std::allocator<std::pair<CIntelligentPointer<CThing const >,NStealth::CDangerStatus> > >::push_back(const std::pair<CIntelligentPointer<CThing const >,NStealth::CDangerStatus>&);

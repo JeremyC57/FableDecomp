@@ -1,0 +1,4 @@
+0048bc40	?IsIncludedInThingScans@CThing@@QBE_NXZ
+00783020	??$GetPFirstThing@VCThingFilter_HasTC@@$$CBVCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@PAPBVCThing@@@Z
+00783090	??$GetPFirstThing@VCThingFilter_HasScriptName@@$$CBVCThingMarker@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPBVCThingMarker@@@Z
+00783110	??$GetPBestThing@VCThingFilter_None@@VCThingCompare_Nearest@@VCThingVillage@@@CThingSearchTools@@QBE_NABVCThingFilter_None@@ABVCThingCompare_Nearest@@PAPAVCThingVillage@@@Z

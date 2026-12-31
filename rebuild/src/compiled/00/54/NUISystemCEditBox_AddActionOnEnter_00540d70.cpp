@@ -11,7 +11,12 @@
 //          base shift and 8 bytes per 12-byte debug list; no engine/ header exists for NUISystem::CEditBox.
 // Shape: the sentinel word (+0x15C) is read before the list address is formed in ecx; the iterator needs
 //          STLport's user copy constructor to be built in its push slot (`push ecx ; mov eax,esp ; mov [eax],edx`).
+#define FABLE_RETAIL_CCOUNTEDPOINTER
 #include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE   // the body of insert is seen, not expanded: this file's copy equals its home 0x005355C0
+#define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE   // insert 0x005355C0 is called; its body stays visible
+#include "stlport/fable_containers.h"
 class CWideString {
 public:
     void* PStringData;
@@ -19,22 +24,7 @@ public:
     long GetLength() const;                        // 0x0099B220
 };
 namespace NUISystem { class CAction; }
-struct SActionNode {
-    SActionNode*                           _M_next;   // +0x00
-    SActionNode*                           _M_prev;   // +0x04
-    CCountedPointer<NUISystem::CAction>    _M_data;   // +0x08
-};
-struct CActionListIterator {
-    SActionNode* _M_node;
-    CActionListIterator(SActionNode* node) : _M_node(node) { }
-    CActionListIterator(const CActionListIterator& other) : _M_node(other._M_node) { }
-};
-struct CActionList {                               // STLport list<CCountedPointer<NUISystem::CAction>>: the sentinel pointer
-    SActionNode* _M_node;
-    CActionListIterator end() { return CActionListIterator(_M_node); }
-    CActionListIterator insert(CActionListIterator position, const CCountedPointer<NUISystem::CAction>& value);   // 0x005355C0
-    void push_back(const CCountedPointer<NUISystem::CAction>& value) { insert(end(), value); }
-};
+typedef std::list<CCountedPointer<NUISystem::CAction> > CActionList;   // STLport list: the head node pointer; insert 0x005355C0 is called
 
 namespace NUISystem {
 class CEditBox {
@@ -71,6 +61,8 @@ public:
 
 void CEditBox::AddActionOnEnter(CCountedPointer<CAction>& action)
 {
-    ActionsOnEnter.push_back(action);
+    // push_back(action) with its body written out, so that this file writes no copy of push_back (0x00535710)
+    CActionList& actions = ActionsOnEnter;
+    actions.insert(actions.end(), action);
 }
 }

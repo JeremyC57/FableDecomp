@@ -51,12 +51,6 @@ template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
 _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last,
                                               _BidirectionalIter __result, const random_access_iterator_tag&,
                                               _Distance*);                                     // 0x0086EFF0
-template <class _BidirectionalIter1, class _BidirectionalIter2>
-inline _BidirectionalIter2 __fastcall __copy_backward_ptrs(_BidirectionalIter1 __first, _BidirectionalIter1 __last,
-                                                           _BidirectionalIter2 __result, const __false_type&)
-{
-    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
-}
 template <class _ForwardIter, class _Tp>
 __declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
 {                                                                                              // 0x0086EF60
@@ -92,7 +86,7 @@ void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, size_type __n, cons
             if (__elems_after > __n) {
                 __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, __false_type());
                 this->_M_finish += __n;
-                __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, __false_type());
+                __copy_backward(__position, __old_finish - __n, __old_finish, random_access_iterator_tag(), (int*)0);   // __copy_backward_ptrs written out: this file writes no copy of it
                 fill(__position, __position + __n, __x_copy);
             }
             else {

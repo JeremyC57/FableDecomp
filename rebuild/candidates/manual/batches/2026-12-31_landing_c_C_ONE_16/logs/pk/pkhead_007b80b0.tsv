@@ -1,0 +1,5 @@
+# leaf ??1CTCOverheadDisplay@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Destroy@CPrimitiveHandleVector@@SAXPAVCEnginePrimitiveHandle@@0@Z
+EQ	EQ	00440c40	b	pickany	50	50	n	n	??1CPrimitiveHandleVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@COverheadDisplayDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CDefPointer_COverheadDisplayDef@@QAE@XZ

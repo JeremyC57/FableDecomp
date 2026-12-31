@@ -1,0 +1,6 @@
+??$UninitializedFillN@USHandle@@@@YAPAUSHandle@@PAU0@KABU0@@Z
+??0?$CAllocProxy@USHandle@@@@QAE@ABU?$CAllocator@USHandle@@@@PAUSHandle@@@Z
+??0?$CAllocator@USHandle@@@@QAE@XZ
+??0?$CVectorBase@USHandle@@@@QAE@KABU?$CAllocator@USHandle@@@@@Z
+??0SHandle@@QAE@XZ
+?allocate@?$CAllocator@USHandle@@@@QAEPAUSHandle@@K@Z

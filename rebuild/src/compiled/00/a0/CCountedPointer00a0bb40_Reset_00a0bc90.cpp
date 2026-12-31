@@ -1,3 +1,4 @@
+// Leaf: ?Reset@CCountedPointer_00a0bb40@@QAEXPAX@Z
 // CCountedPointer_00a0bb40::Reset(T*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0BC90, oracle length 103 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,13 +12,13 @@
 // allocating a fresh block (operator new @ 0x00BFEA1A, null-checked; delete @ 0x00BFE9BC). The
 // instantiation is named from the manifest label when unique, else from the destroy function.
 // One of 121 bodies of this shape.
-void __fastcall Destroy_00a0bb40(void* object);   // 0x00A0BB40: the per-type deleter stored in the block
+extern "C" void __fastcall DeleteIfSet_00a0bb40(void* object);   // 0x00A0BB40: the per-type deleter stored in the block
 
 struct SCountBlock {
     long m_references;                     // +0
     void (__fastcall* m_pfnDestroy)(void*);// +4
     void* m_pObject;                       // +8
-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_00a0bb40), m_pObject(object) { }
+    SCountBlock(void* object) : m_references(1), m_pfnDestroy(DeleteIfSet_00a0bb40), m_pObject(object) { }
 };
 
 struct CCountedPointer_00a0bb40 {

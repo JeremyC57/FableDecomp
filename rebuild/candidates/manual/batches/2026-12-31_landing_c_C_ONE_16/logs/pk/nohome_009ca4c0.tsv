@@ -1,0 +1,7 @@
+??$_Construct@VCDataBankTextEntry@NGameText@@V12@@std@@YAXPAVCDataBankTextEntry@NGameText@@ABV12@@Z
+??0?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAE@ABV0@@Z
+??0CDataBankTextEntry@NGameText@@QAE@ABV01@@Z
+??1?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

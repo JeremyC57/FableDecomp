@@ -1,3 +1,4 @@
+// Leaf: ?PerformAction@CCreatureAction_CallSpouseHome@@UAEXXZ
 // CCreatureAction_CallSpouseHome::PerformAction() -- looks up the "STANDARD_MESSAGE_EVENT_CALL_SPOUSE_HOME" message event def through the creature's definition manager and, when found, posts it from the creature's position with the creature as the first thing; releases the def
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00849140, length 158 bytes (+ int3 padding).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CCreatureActionBase::GetPDefinitionManager @ 0x00692910 (`PCreature.GetPItem()`
@@ -24,6 +25,8 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26   // GetDef<CMessageEventDef> as in its home 0x007923C0
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #include "fable_string.h"

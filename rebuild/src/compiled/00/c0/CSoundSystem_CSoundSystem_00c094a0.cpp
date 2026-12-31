@@ -36,8 +36,8 @@
 #include "libpk/CSoundSystemOwner.h"
 
 void __fastcall SetSteeringWorld(void* world);                 // 0x00C1BEB0
-void __fastcall SetSteeringOption(int option, bool on);        // 0x00C1BE20
-void __fastcall SetSteeringMode(int mode, int value, int on);  // 0x00C1BE00
+void __fastcall SetLibraryOption(int option, bool on);        // 0x00C1BE20
+void __fastcall SetLibraryMode(int mode, int value, int on);  // 0x00C1BE00
 void __stdcall SetRolloffCurve(float curve);               // 0x00C1BD80
 void __stdcall SetDefaultRange(float minimum, float maximum);   // 0x00C1B9A0
 void __fastcall NullAssertHook(const char* message);        // 0x00C089E0 (empty: `ret`)
@@ -52,9 +52,9 @@ CSoundSystem::CSoundSystem(CSoundSystemSetup* record, CSteeringWorldEntry* entry
     SetSteeringWorld(record->DebugInterface);
     PKCProtectionInstance timer(&g_soundSystemLock);
     g_pfnAssertHook = NullAssertHook;
-    SetSteeringOption(0, true);
-    SetSteeringOption(1, true);
-    SetSteeringMode(2, 8, 1);
+    SetLibraryOption(0, true);
+    SetLibraryOption(1, true);
+    SetLibraryMode(2, 8, 1);
     g_SoundSystemActive = true;
     SetRolloffCurve(record->RolloffCurve);
     SetDefaultRange(record->DefaultMinDist, record->DefaultMaxDist);

@@ -28,7 +28,9 @@ struct random_access_iterator_tag { random_access_iterator_tag() { } };
 template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
 template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
 
+#ifdef _MSC_VER
 #pragma auto_inline(off)
+#endif
 template <class _InputIter, class _ForwardIter>
 __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
 {                                                                                     // 0x00675820
@@ -53,7 +55,9 @@ __declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _Fo
     for (; __first != __last; ++__first)
         _Destroy(&*__first);
 }
+#ifdef _MSC_VER
 #pragma auto_inline(on)
+#endif
 
 template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
 {
@@ -146,5 +150,6 @@ public:
 typedef CArray<CRandomAppearanceMorph::CBodyPartMesh> CBodyPartMeshArray;
 
 namespace std {
+extern template void __fastcall __destroy_aux<CBodyPartMeshArray*>(CBodyPartMeshArray*, CBodyPartMeshArray*, const __false_type&);   // 0x00675850, called
 template vector<CBodyPartMeshArray>& vector<CBodyPartMeshArray>::operator=(const vector<CBodyPartMeshArray>&);
 }

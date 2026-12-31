@@ -30,6 +30,7 @@ class C3DSkeletalMorphTarget                       // retail 0x10 bytes
     void CombineMorph(const C3DSkeletalMorphTarget& target, float weight);   // 0x00A44F40
 };
 
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
 #include "engine/CCountedPointer.h"
 
 

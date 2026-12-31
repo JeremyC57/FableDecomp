@@ -1,37 +1,17 @@
-// CEngineSceneGrid::CEngineSceneGrid(unsigned long level) -- CBase, the grid level at +4, own vtable, no neighbour levels, the side length 1 << level and a cell-pointer array resized to Size * Size nulls
-// Leaf: ??0CEngineSceneGrid@@QAE@K@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B93EB0, length 80 bytes, `ret 4`.
-// Binder port (NFB13 run rsz, D-NFB12-1): the made-up CGridCellArray / CGridCellVectorBase model replaced by STLport's
-//   vector<CEngineSceneGridCell*> (resize declared only: FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY), so the call binds 0x00B97A80's self.
-// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, vector<CEngineSceneGridCell*>::resize(unsigned int n, CEngineSceneGridCell* const& value)
-// @ 0x00B97A80 (STLport: _M_start +0, _M_finish +4; shrinks with memmove, grows through insert @ 0x00B97250).
-// Vtable 0x012A3E58 = CEngineSceneGrid (rtti-vtables.tsv); the chunk label "CV_SingingStonesScript::CV_SingingStonesScript"
-// is propagated. Layout (Ego_r.pdb, 36 bytes): ulong Level +4, CEngineSceneGrid* LevelUp +8, LevelDown +0xc, ulong Size +0x10,
-// CArray<CEngineSceneGridCell*> GridCells +0x14 (16 bytes in the PDB; only its three STLport vector words are touched here).
-// Shape: `Size` is UNSIGNED (a signed side keeps the shl result in eax and the cell vector's `lea` in edx); the member is read
-// back for `Size * Size` without a reload (`mov ecx,edx ; imul ecx,edx`); the value temporary 0 for resize homed in the dead
-// `level` argument slot (`lea ecx,[esp+0Ch]` pushed, `mov [esp+14h],edi` after the other push); the vector's three words are
-// zeroed by the STLport-shaped inline constructor chain (vector(const allocator& = allocator()) -> _Vector_base(a) ->
-// _M_end_of_storage(a, 0) as an allocator-derived proxy), which is what places the count push between the [eax+4] and [eax+8]
-// stores -- a flat three-member constructor pushes the count before all three; `Size` stored last, after `mov ecx,eax`.
-#include "engine/CBaseClassNonCopyable.h"   // ctor 0x0099A2F0, virtual dtor 0x0099A300
+// CEngineSceneGrid::CEngineSceneGrid(unsigned long) -- the grid level, no neighbour levels, the side length 1 << level and Size * Size empty cell pointers
+// Leaf: ??0CEngineSceneGrid@@AAE@K@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B93EB0, 1674 bytes.
+// Name and access: Ego_r.pdb and FableWin.pdb (private; the map is a friend).
+// Shape: the empty member initialisers set the vector before the body, and Size is stored last, after `mov ecx,eax`.
+// Callees: CBaseClassNonCopyable 0x0099A2F0, vector::resize 0x00B97A80. The class table 0x012A3E58 names the deleting destructor 0x00B97A60, a thin row on this unit.
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
-#include "stlport/fable_containers.h"
-class CEngineSceneGridCell;
-
-class CEngineSceneGrid : public CBaseClassNonCopyable { public:                   // vtable 0x012A3E58
-    unsigned long     Level;                        // +0x04
-    CEngineSceneGrid* LevelUp;                      // +0x08
-    CEngineSceneGrid* LevelDown;                    // +0x0c
-    unsigned long     Size;                         // +0x10
-    std::vector<CEngineSceneGridCell*> GridCells;   // +0x14 (PDB CArray<CEngineSceneGridCell*>, an STLport vector here)
-    CEngineSceneGrid(unsigned long level);
-    ~CEngineSceneGrid();                            // 0x00B93E40 (out of line; virtual through the base)
-};
-
-CEngineSceneGrid::CEngineSceneGrid(unsigned long level)
-    : CBaseClassNonCopyable(), Level(level), LevelUp(0), LevelDown(0), GridCells()
-{
-    Size = 1 << level;
-    GridCells.resize(Size * Size, 0);
+#define FABLE_RETAIL_CENGINESCENEMAP_RESIZELEVELS
+#define FABLE_RETAIL_CENGINESCENEGRID_DTOR_DECL
+#define FABLE_RETAIL_CENGINESCENEGRID_CTOR_HOME
+#include "rebuild_abi.h"
+#include "engine/CEngineSceneMap.h"
+namespace {
+// Fidelity: scaffolding, not retail: makes the compiler write the constructor above from its body in the header; internal to this TU, never called.
+struct ReferenceConstructor { static CEngineSceneGrid* Make(unsigned long level); };
+CEngineSceneGrid* ReferenceConstructor::Make(unsigned long level) { return new CEngineSceneGrid(level); }
 }

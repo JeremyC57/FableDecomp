@@ -1,39 +1,25 @@
-// CTCCameraPointScripted::GetLookDirection(...) -- catalog label; the body is the SGI `find(first, last, value)` front end over list iterators with a user copy constructor
-// Leaf: FindInListRange
-//
-// Retail 0x00567A40, 39 bytes (`ret 8`). Callee: the list-iterator `__find` @ 0x00567240 (manifest
-// "DataList_FindEqualNode"): it walks the nodes from `first` to `last` comparing each node's +8
-// string block with *value (lengths first, then the characters). Called from
-// CTCHeroOnlineScoreboard::DisplayScoreboardGUI (0x00563920), so the camera-point label is
-// propagated over an unrelated template body.
-// Shape: /Gr `__fastcall` as the 0x0052E0A0 twin (hidden result in ecx, the `const&` value in edx
-// passed through, the iterator classes on the stack), but this iterator has a USER COPY CONSTRUCTOR:
-// each by-value iterator is built in its reserved argument slot (`push ecx ; mov eax,esp ;
-// mov [eax],ecx`), and the empty tag's address (`last`'s own slot) is taken before either copy.
-
-class CWideString;
-
-struct SListNode
-{
-    SListNode*   _M_next;                           // +0x00
-    SListNode*   _M_prev;                           // +0x04
-    CWideString* _M_data;                           // +0x08
-};
-
-struct SListIterator                                // the list's 4-byte iterator class
-{
-    SListNode* _M_node;
-    SListIterator() {}
-    SListIterator(SListNode* node) : _M_node(node) {}
-    SListIterator(const SListIterator& other) : _M_node(other._M_node) {}
-};
-
-struct SInputIteratorTag { SInputIteratorTag() {} };   // input_iterator_tag
-
-SListIterator __fastcall FindInListRangeTagged(SListIterator first, SListIterator last, CWideString* const& value,
-                                               const SInputIteratorTag& tag);   // 0x00567240
-
-SListIterator __fastcall FindInListRange(SListIterator first, SListIterator last, CWideString* const& value)
-{
-    return FindInListRangeTagged(first, last, value, SInputIteratorTag());
-}
+// std::find(first, last, name) over std::list<CTCHeroOnlineScoreboard::CClanMember> -- STLport 4.6: the front end of __find 0x00567240
+// Leaf: ??$find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@VCWideString@@@std@@YI?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@0@U10@0ABVCWideString@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00567A40, 123 bytes.
+// Caller: CTCHeroOnlineScoreboard::DisplayScoreboardGUI 0x00563920. Callee: std::__find 0x00567240.
+#define FABLE_RETAIL_CWIDESTRINGDATA_EQ_DIRECT
+#define FABLE_RETAIL_STLP_CHAR_TRAITS_COMPARE_INLINE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_FIND_IF_INPUT
+#define FABLE_RETAIL_STLP_FIND_INPUT_NOINLINE_FORWARDER
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_map.h"
+#include "engine/CTCHeroOnlineScoreboard.h"
+typedef std::list<CTCHeroOnlineScoreboard::CClanMember>::iterator TMemberIterator;
+template TMemberIterator __fastcall std::find<TMemberIterator, CWideString>(TMemberIterator, TMemberIterator, const CWideString&);

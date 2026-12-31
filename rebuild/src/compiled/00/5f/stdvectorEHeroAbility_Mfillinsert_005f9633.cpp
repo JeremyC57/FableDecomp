@@ -1,5 +1,5 @@
 // std::vector<EHeroAbility>::_M_fill_insert(EHeroAbility* position, unsigned int n, const EHeroAbility& x) -- STLport insert of n copies of x: slide the tail inside the spare capacity, or grow through _M_insert_overflow
-// Leaf: ?_M_fill_insert@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@IABW43@@Z
+// Leaf: ?_M_fill_insert@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXPAW4EHeroAbility@@IABW43@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005F9633, 225 bytes, `ret 0Ch`; callers: the tail jump of insert(pos, n, x)
 //   0x005F9C4A and resize(n, x) 0x005F9DF8 (landed stdvector<EHeroAbility>::resize).
 // Callees (STLport `__fastcall` helpers of this /Gr TU): __uninitialized_copy(first, last, result, const __false_type&)
@@ -16,17 +16,22 @@
 //   `__uninitialized_copy` stand-in counts down in edx so edx is not assumed to survive the call -- retail re-reads
 //   `old_finish - n` and `old_finish` from their slots after it (a `first != last` stand-in keeps them in edx: 222 v 225).
 #include "fable_compiler.h"
+#ifdef _MSC_VER
 #pragma optimize("s", on)
+#endif
 #include <new>
 
 enum EHeroAbility { ABILITY_NULL = 0, EHeroAbility_Force32 = 0x7fffffff };
 
 namespace std {
+template <class _Tp> class allocator { };
 
 struct __false_type { __false_type() { } };
 struct random_access_iterator_tag { random_access_iterator_tag() { } };
 
+#ifdef _MSC_VER
 #pragma auto_inline(off)
+#endif
 template <class _InputIter, class _ForwardIter>
 __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)   // 0x005F79BD
 {
@@ -51,7 +56,9 @@ __declspec(noinline) _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter _
         new (__cur) _Tp(__x);
     return __cur;
 }
+#ifdef _MSC_VER
 #pragma auto_inline(on)
+#endif
 
 FABLE_FORCEINLINE EHeroAbility* __copy_backward_ptrs(EHeroAbility* __first, EHeroAbility* __last, EHeroAbility* __result,
                                                  const __false_type&)
@@ -66,20 +73,22 @@ FABLE_FORCEINLINE void fill(_ForwardIter __first, _ForwardIter __last, const _Tp
         *__first = __val;
 }
 
-template <class _Tp> class vector {
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
     typedef _Tp* pointer;
     _Tp* _M_start;
     _Tp* _M_finish;
     _Tp* _M_end_of_storage;
 
+protected:
     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
                             bool __atend = false);                                                       // 0x005F9495
+public:
     void _M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x);
 };
 
-template <class _Tp>
-void vector<_Tp>::_M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x)
+template <class _Tp, class _Alloc>
+void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x)
 {
     if (__n != 0) {
         if ((unsigned int)(_M_end_of_storage - _M_finish) >= __n) {

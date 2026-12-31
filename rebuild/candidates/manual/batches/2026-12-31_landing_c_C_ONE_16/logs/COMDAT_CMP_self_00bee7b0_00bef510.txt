@@ -1,0 +1,7 @@
+selection	2	2	same
+size	119	119	same
+value	0	0	same
+bytes	30f15181a0f7dda5b66349067bcb1f086a23c454	30f15181a0f7dda5b66349067bcb1f086a23c454	same
+relocs	1	1	same
+  reloc	+4b	type 20	??4?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEAAV01@ABV01@@Z
+IDENTICAL

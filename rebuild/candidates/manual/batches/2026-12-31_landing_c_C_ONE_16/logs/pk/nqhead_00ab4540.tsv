@@ -1,0 +1,5 @@
+00a5e650	??1CVertexStreamFormat@@UAE@XZ
+00a5e670	??_GCVertexStreamFormat@@UAEPAXI@Z
+00a5e900	?DestroyRange@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABUTag_00ab4540@@@Z
+00ab4450	?UninitializedCopy@@YIPAVCStreamInfo@CVertexShaderInput@@PBV12@0PAV12@ABUTag_00ab4540@@@Z
+00ab4490	?UninitializedFill@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@IABV12@ABUTag_00ab4540@@@Z

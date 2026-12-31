@@ -68,6 +68,9 @@
 #define FABLE_RETAIL_CAFILE_CONVERTDIRECTORYANDFILENAMETOPATH
 #define FABLE_RETAIL_CENGINE_PEEKVIDEOOPTIONSDEF
 #define FABLE_RETAIL_CENGINEVIDEOOPTIONSDEF_HIRESTEXTUREMEMORY
+#define FABLE_RETAIL_D3DVERTEXELEMENT9
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#define FABLE_RETAIL_N3DPRIMITIVE_INPUTS_ONE
 extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 #include "fable_string.h"
@@ -92,44 +95,13 @@ extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 #include "engine/CEngine.h"
 #include "engine/CEngineVideoOptionsDef.h"
 #include "engine/CAFile.h"
+#include "engine/CVertexShaderInput.h"
 #include "fable_retail_banks.h"
 
 // CVertexShaderInput and its two N3DPrimitive inputs have no engine header: modelled as the landed
 // N3DPrimitive::CVertexShaderInputStatic rows 0x00A98640 / 0x00A98760 do (Ego_r.pdb CVertexShaderInput: DataStreams +0x04
 // CArray<CStreamInfo>, D3DDeclaration +0x10 CArray<_D3DVERTEXELEMENT9>; sizeof 0x1C). The derived ctors are the FableWin.pdb
 // inline ??0CVertexShaderInputStatic@N3DPrimitive@@QAE@K_N@Z / ??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@K_N@Z.
-struct _D3DVERTEXELEMENT9 { unsigned short Stream, Offset; unsigned char Type, Method, Usage, UsageIndex; };   // d3d9types.h, 8 bytes
-enum EVertexStreamDataType { VSDT_FLOAT1 = 0 };
-class CVertexStreamFormat : public CBaseClass {
-public:
-    class CDataElement { public: unsigned long Usage; EVertexStreamDataType Type; };
-    CArray<CDataElement> DataElements;                      // +0x04
-};
-class CVertexShaderInput : public CBaseClass {
-public:
-    struct CStreamInfo {
-        unsigned long       Stream;                         // +0x00
-        CVertexStreamFormat Format;                         // +0x04
-    };
-    CVertexShaderInput();                                   // 0x00AB3B10
-    CArray<CStreamInfo>        DataStreams;                 // +0x04
-    CArray<_D3DVERTEXELEMENT9> D3DDeclaration;              // +0x10
-};
-namespace N3DPrimitive {
-class CVertexShaderInputStatic : public CVertexShaderInput {
-public:
-    CVertexShaderInputStatic(unsigned long flags, bool b) { Initialise(flags, b); }
-    void Initialise(unsigned long flags, bool b);           // 0x00A90560
-};
-class CVertexShaderInputAnimated : public CVertexShaderInput {
-public:
-    CVertexShaderInputAnimated(unsigned long flags, bool b) { Initialise(flags, b); }
-    void Initialise(unsigned long flags, bool b);           // 0x00A90630
-};
-}
-
-// CAsyncLoadingMemoryPool has no engine header: Ego_r.pdb / FableWin.pdb
-// ?AddLoadingCallback@CAsyncLoadingMemoryPool@@SIXPAVCAsyncLoadingProcessCallback@@@Z (static __fastcall, retail 0x00A14990).
 class CAsyncLoadingMemoryPool {
 public:
     static void __fastcall AddLoadingCallback(CAsyncLoadingProcessCallback* callback);   // 0x00A14990

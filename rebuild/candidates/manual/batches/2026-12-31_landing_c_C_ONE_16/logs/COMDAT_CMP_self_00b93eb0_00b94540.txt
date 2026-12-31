@@ -1,0 +1,9 @@
+selection	2	2	same
+size	80	80	same
+value	0	0	same
+bytes	a3cc8fe97c5b74d9ccb07f211805bab9405bf5db	a3cc8fe97c5b74d9ccb07f211805bab9405bf5db	same
+relocs	3	3	same
+  reloc	+5	type 20	??0CBaseClassNonCopyable@@IAE@XZ
+  reloc	+28	type 6	??_7CEngineSceneGrid@@6B@
+  reloc	+45	type 20	?resize@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAEXIABQAVCEngineSceneGridCell@@@Z
+IDENTICAL

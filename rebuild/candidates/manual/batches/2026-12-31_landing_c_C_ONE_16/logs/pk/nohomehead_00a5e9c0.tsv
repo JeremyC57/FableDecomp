@@ -1,0 +1,15 @@
+??$_Construct@VCStreamInfo@CVertexShaderInput@@V12@@std@@YAXPAVCStreamInfo@CVertexShaderInput@@ABV12@@Z
+??$_Destroy@VCStreamInfo@CVertexShaderInput@@@std@@YAXPAVCStreamInfo@CVertexShaderInput@@@Z
+??$__copy_ptrs@PBVCStreamInfo@CVertexShaderInput@@PAV12@@std@@YAPAVCStreamInfo@CVertexShaderInput@@PBV12@0PAV12@ABU__false_type@0@@Z
+??0CStreamInfo@CVertexShaderInput@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1CStreamInfo@CVertexShaderInput@@QAE@XZ
+??4CStreamInfo@CVertexShaderInput@@QAEAAV01@ABV01@@Z
+??_GCStreamInfo@CVertexShaderInput@@QAEPAXI@Z
+?_M_allocate_and_copy@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAEPAVCStreamInfo@CVertexShaderInput@@IPBV34@0@Z
+?_M_clear@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAEXXZ
+?allocate@?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@QAEPAVCStreamInfo@CVertexShaderInput@@I@Z
+?capacity@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QBEIXZ
+?deallocate@?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@QAEXPAVCStreamInfo@CVertexShaderInput@@I@Z
+?size@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QBEIXZ

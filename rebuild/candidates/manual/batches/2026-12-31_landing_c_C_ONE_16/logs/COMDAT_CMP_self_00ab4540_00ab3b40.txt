@@ -1,0 +1,14 @@
+selection	2	2	same
+size	242	242	same
+value	0	0	same
+bytes	52499674136ac9a332b549fef70f30f03a8dd791	52499674136ac9a332b549fef70f30f03a8dd791	same
+relocs	8	8	same
+  reloc	+41	type 20	_malloc
+  reloc	+5b	type 20	??$__uninitialized_copy@PAVCStreamInfo@CVertexShaderInput@@PAV12@@std@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@00ABU__false_type@0@@Z
+  reloc	+80	type 6	??_7CVertexStreamFormat@@6B@
+  reloc	+85	type 20	??0?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@ABV01@@Z
+  reloc	+9b	type 20	??$__uninitialized_fill_n@PAVCStreamInfo@CVertexShaderInput@@IV12@@std@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@IABV12@ABU__false_type@0@@Z
+  reloc	+b7	type 20	??$__uninitialized_copy@PAVCStreamInfo@CVertexShaderInput@@PAV12@@std@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@00ABU__false_type@0@@Z
+  reloc	+c8	type 20	??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z
+  reloc	+d4	type 20	_free
+IDENTICAL

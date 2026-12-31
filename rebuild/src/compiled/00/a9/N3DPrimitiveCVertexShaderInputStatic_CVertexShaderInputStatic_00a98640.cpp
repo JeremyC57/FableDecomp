@@ -1,60 +1,19 @@
-// N3DPrimitive::CVertexShaderInputStatic::~CVertexShaderInputStatic() -- empty destructor: the inlined CVertexShaderInput destructor (free the D3D declaration array, destroy and free the stream-info array) then the CBaseClass destructor
+// N3DPrimitive::CVertexShaderInputStatic::~CVertexShaderInputStatic() -- implicit: free the D3D declaration array, destroy and free the array of streams, ~CBaseClass
 // Leaf: ??1CVertexShaderInputStatic@N3DPrimitive@@UAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A98640, length 62 bytes (+ int3 padding).
-// Evidence: called on the stack local of the vertex-shader setup @ 0x00A91140 whose vtable 0x0129DFB8 is
-// N3DPrimitive::CVertexShaderInputStatic (rtti-vtables.tsv); the body is byte-identical to CVertexShaderInput::~CVertexShaderInput @ 0x00A5EB70.
-// The catalog label "CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip" is propagated.
-// Callees: free @ 0x00BFEA14 twice, the CStreamInfo range destroy @ 0x00A5E900 (`__fastcall` first/last, the iterator tag by
-// reference homed in the high byte of the `push ecx` frame slot, `lea eax,[esp+7]`; labelled "_Destroy_range<allocator<CSpeechFrame>>",
-// propagated), CBaseClass::~CBaseClass @ 0x0099A2E0 (stores the CBaseClass vtable 0x01231710; labelled "CBase").
-// Layout: Ego_r.pdb CVertexShaderInput with the retail 12-byte CArray: DataStreams +0x04, D3DDeclaration +0x10 (retail
-// size 0x1c). No engine header.
-// Shape: members destroyed in reverse order (the declaration array freed, then the stream array destroyed and freed with
-// `first` re-read for the null test), no vtable store of this class (`__declspec(novtable)`), then the out-of-line base
-// destructor as a plain call (the frame slot is popped after it); `ret`.
-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-struct SNonscalarPtrIteratorTag { SNonscalarPtrIteratorTag() { } };
-
-struct CStreamInfo;
-void __fastcall DestroyRange(CStreamInfo* first, CStreamInfo* last, const SNonscalarPtrIteratorTag& tag);   // 0x00A5E900
-
-struct CStreamInfoArray {                          // retail CArray<CVertexShaderInput::CStreamInfo>: first / last / end
-    CStreamInfo* m_pFirst;
-    CStreamInfo* m_pLast;
-    CStreamInfo* m_pEnd;
-    ~CStreamInfoArray()
-    {
-        DestroyRange(m_pFirst, m_pLast, SNonscalarPtrIteratorTag());
-        if (m_pFirst != 0)
-            free(m_pFirst);
-    }
-};
-
-struct D3DVERTEXELEMENT9;
-struct CVertexElementArray {                       // retail CArray<_D3DVERTEXELEMENT9>: first / last / end
-    D3DVERTEXELEMENT9* m_pFirst;
-    D3DVERTEXELEMENT9* m_pLast;
-    D3DVERTEXELEMENT9* m_pEnd;
-    ~CVertexElementArray() { if (m_pFirst) free(m_pFirst); }
-};
-
-struct __declspec(novtable) CVertexShaderInput : CBaseClass {   // vtable 0x0129EA08
-    CStreamInfoArray    DataStreams;               // +0x04
-    CVertexElementArray D3DDeclaration;            // +0x10
-    virtual void v00();
-    ~CVertexShaderInput() { }
-};
-
-namespace N3DPrimitive {
-struct __declspec(novtable) CVertexShaderInputStatic : CVertexShaderInput {   // vtable 0x0129DFB8
-    virtual void v00();
-    ~CVertexShaderInputStatic();
-};
-}
-
-N3DPrimitive::CVertexShaderInputStatic::~CVertexShaderInputStatic()
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A98640, 62 bytes.
+// The other members of the pair, each a pick-any copy of this unit: 0x00A98680 0x00A986B0 (animated, constructors), 0x00A986D0 (animated,
+//   destructor), 0x00A98710 0x00A98740 (static, constructors), 0x00A98760 0x00A987B0 (scalar deleting destructors).
+// Callees: free 0x00BFEA14, __destroy_aux 0x00A5E900, ~CBaseClass 0x0099A2E0, CVertexShaderInput 0x00AB3B10, Initialise 0x00A90560 / 0x00A90630.
+#define FABLE_RETAIL_D3DVERTEXELEMENT9
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_N3DPRIMITIVE_INPUTS_ONE
+#include "engine/CVertexShaderInput.h"
+// Fidelity: scaffolding, not retail: makes the compiler write the pick-any constructors and destructors of this pair; internal to this TU, never called.
+namespace { void MakeInputs()
 {
-}
+    N3DPrimitive::CVertexShaderInputAnimated animated_flags(0, false);
+    N3DPrimitive::CVertexShaderInputAnimated animated;
+    N3DPrimitive::CVertexShaderInputStatic static_flags(0, false);
+    N3DPrimitive::CVertexShaderInputStatic static_input;
+} }

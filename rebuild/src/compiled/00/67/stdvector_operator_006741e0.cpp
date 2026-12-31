@@ -114,5 +114,6 @@ vector<_Tp, _Alloc>& vector<_Tp, _Alloc>::operator=(const vector<_Tp, _Alloc>& _
     }
     return *this;
 }
+extern template std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> * __fastcall __uninitialized_copy<const std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *>(const std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, const std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> *, const __false_type&);   // 0x00673C60, called
 template vector<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> >& vector<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> >::operator=(const vector<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> >&);
 }

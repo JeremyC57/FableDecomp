@@ -115,5 +115,6 @@ vector<_Tp, _Alloc>& vector<_Tp, _Alloc>::operator=(const vector<_Tp, _Alloc>& _
     }
     return *this;
 }
+extern template std::pair<EExpressionType, CExpressionSet::CEntry> * __fastcall __uninitialized_copy<const std::pair<EExpressionType, CExpressionSet::CEntry> *, std::pair<EExpressionType, CExpressionSet::CEntry> *>(const std::pair<EExpressionType, CExpressionSet::CEntry> *, const std::pair<EExpressionType, CExpressionSet::CEntry> *, std::pair<EExpressionType, CExpressionSet::CEntry> *, const __false_type&);   // 0x00673CF0, called
 template vector<std::pair<EExpressionType, CExpressionSet::CEntry> >& vector<std::pair<EExpressionType, CExpressionSet::CEntry> >::operator=(const vector<std::pair<EExpressionType, CExpressionSet::CEntry> >&);
 }

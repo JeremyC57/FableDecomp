@@ -35,4 +35,23 @@ private:
     static const long          D3DTypes[];                               // 0x0129E9CC
 };
 FABLE_STATIC_ASSERT_AT(29, sizeof(CVertexShaderInput) == 0x1c);
+#ifdef FABLE_RETAIL_N3DPRIMITIVE_INPUTS_ONE
+// Opt-in (rows 0x00A98640..0x00A987B0 and their callers 0x00A90FC0 0x00A91180 0x00A91390 0x00A914B0 0x00A92740 0x00A931F0 0x00B3CB30): the two
+// vertex inputs of 3D primitives. Ego_r.pdb: base CVertexShaderInput, no members of their own; names in FableWin.pdb. Both constructors and
+// the destructor are inline in Fable.exe, with pick-any copies in the file of C3DPrimitive2.
+namespace N3DPrimitive {
+class CVertexShaderInputStatic : public CVertexShaderInput {             // vtable 0x0129DFB8
+public:
+    CVertexShaderInputStatic() { }                                       // 0x00A98740
+    CVertexShaderInputStatic(unsigned long flags, bool dynamic) { Initialise(flags, dynamic); }     // 0x00A98710
+    void Initialise(unsigned long flags, bool dynamic);                  // 0x00A90560
+};
+class CVertexShaderInputAnimated : public CVertexShaderInput {           // vtable 0x0129DFB0
+public:
+    CVertexShaderInputAnimated() { }                                     // 0x00A986B0
+    CVertexShaderInputAnimated(unsigned long flags, bool dynamic) { Initialise(flags, dynamic); }   // 0x00A98680
+    void Initialise(unsigned long flags, bool dynamic);                  // 0x00A90630
+};
+}
+#endif
 #endif

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	55	55	same
+value	0	0	same
+bytes	ddbf90bb5f3b0aa7c88e01732d4cda4c809b86c9	ddbf90bb5f3b0aa7c88e01732d4cda4c809b86c9	same
+relocs	2	2	same
+  reloc	+18	type 20	_free
+  reloc	+23	type 20	??1CBaseClass@@UAE@XZ
+IDENTICAL

@@ -34,6 +34,11 @@ protected:
 #endif
     unsigned char _pad_0xde[2];
 public: static CClass* __fastcall Alloc();
+#ifdef FABLE_RETAIL_CTHINGVILLAGE_STATTYPEFLAGS
+    // Opt-in (row 0x00783110 CThingSearchTools::GetPBestThing<CThingFilter_None,CThingCompare_Nearest,CThingVillage>): FableWin.pdb
+    // ?StatGetTypeFlags@CThingVillage@@SIKXZ (static fastcall, inline in Fable.exe: 0x00783110 tests the +0x6C type flags against 0x407).
+    static unsigned long __fastcall StatGetTypeFlags() { return 0x407; }
+#endif
 #ifdef FABLE_RETAIL_CTHINGVILLAGE_CREATE_PASS33
     static CThingVillage* __fastcall Create(long index, const C3DVector& position, long player);
 protected:

@@ -1,0 +1,14 @@
+# leaf ?AddStream@CVertexShaderInput@@QAEXKABVCVertexStreamFormat@@_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CVertexStreamFormat@@QAE@ABV0@@Z
+EQ	EQ	00a5e650	b,c	pickany	27	27	n	n	??1CVertexStreamFormat@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0CStreamInfo@CVertexShaderInput@@QAE@KABVCVertexStreamFormat@@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??0CStreamInfo@CVertexShaderInput@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??1CStreamInfo@CVertexShaderInput@@QAE@XZ
+NEQ	NEQ	00ab4540	a,a2,b,c	pickany	226	242	y	y	?_M_insert_overflow@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@IAEXPAVCStreamInfo@CVertexShaderInput@@ABV34@ABU__false_type@2@I_N@Z
+EQ	EQ	00a5e670	c	pickany	48	48	n	y	??_GCVertexStreamFormat@@UAEPAXI@Z
+EQ	EQ	00ab4640	b,c	pickany	76	76	n	n	?push_back@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAEXABVCStreamInfo@CVertexShaderInput@@@Z

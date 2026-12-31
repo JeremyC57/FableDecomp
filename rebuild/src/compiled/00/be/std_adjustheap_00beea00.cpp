@@ -6,5 +6,7 @@
 #define FABLE_RETAIL_STLP_DECAL_HEAP
 #include "engine/CEngineTextureDecal.h"
 #include "engine/CVectorMap.h"
+typedef std::pair<std::pair<long, long>, CEngineTextureDecal> THeapEntry;
+extern template void __fastcall std::__push_heap<THeapEntry*, int, THeapEntry, CKeyPairCompareLess<std::pair<long, long>, CEngineTextureDecal> >(THeapEntry*, int, int, THeapEntry, CKeyPairCompareLess<std::pair<long, long>, CEngineTextureDecal>);   // 0x00BEE420, called
 template void std::__adjust_heap(std::pair<std::pair<long,long>,CEngineTextureDecal>*,int,int,
  std::pair<std::pair<long,long>,CEngineTextureDecal>,CKeyPairCompareLess<std::pair<long,long>,CEngineTextureDecal>);
