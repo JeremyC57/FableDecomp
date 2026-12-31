@@ -147,7 +147,21 @@ public:
 #else
     class CHTE_AmbushPoint : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeEvilScript&,CScriptDataBase*,const CScriptThing&); };   // Alloc 0x00D69D50
 #endif
+#ifdef FABLE_RETAIL_HANGING_TREE_EVIL_ASSAULT_GUARD_ONE
+    // Opt-in (row 0x00D6AEA0), off by default: Ego_r.pdb CHTE_AssaultGuard (0x1c bytes); vtable 0x012D223C, slot 1 Main, private in Ego_r.pdb and FableWin.pdb. Declarations only.
+    class CHTE_AssaultGuard : public CEntityScriptBase {
+    public:
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeEvilScript&,CScriptDataBase*,const CScriptThing&);   // Alloc 0x00D6AD70
+        virtual CScriptBase* GetParentScript() const;                    // slot 3
+        CQ_HangingTreeEvilScript* ParentClass;                           // +0x14
+        CQ_SunnyvaleMasterData* PMasterData;                             // +0x18
+    private:
+        virtual void Main();                                             // slot 1 0x00D6AEA0
+    };
+#endif
+#ifndef FABLE_RETAIL_HANGING_TREE_EVIL_ASSAULT_GUARD_ONE
     class CHTE_AssaultGuard : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeEvilScript&,CScriptDataBase*,const CScriptThing&); };   // Alloc 0x00D6AD70
+#endif
     // Retail layout (chunk 781): Ego_r.pdb CHTE_FreedomFighter (struct_layouts_egor.tsv, 0x20 bytes: ParentClass +0x14,
     // PMasterData +0x18, HeroHitMe +0x1c; factory 0x00D6A3D0 `push 20h`); vtable 0x012D2170 [~ 0x00D6A540, Main 0x00D6A560,
     // Init 0x00D6A480, GetParentScript 0x00D6A470, 0x00CDEBC0, OnPredicateFail 0x00D6A4F0, 0x00CDEBE0]; the private virtuals

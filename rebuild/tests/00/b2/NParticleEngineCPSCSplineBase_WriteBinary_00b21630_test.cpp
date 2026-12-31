@@ -23,8 +23,8 @@ extern "C" void __fastcall WritePos(void* self, void*, void* stream) { CHECK(sel
 #pragma comment(linker, "/alternatename:?WriteULONG@CDataOutputStream@@QAEXK@Z=@WriteULONG@12")
 #pragma comment(linker, "/alternatename:?WriteEBOOL@CDataOutputStream@@QAEX_N@Z=@WriteEBOOL@12")
 #pragma comment(linker, "/alternatename:?Write3DVector@CDataOutputStream@@QAEXABVC3DVector@@@Z=@Write3DVector@12")
-#pragma comment(linker, "/alternatename:?WriteBinary@CSplineRandomOffsetData@NParticleEngine@@QAEXAAVCDataOutputStream@@@Z=@WriteOffset@12")
-#pragma comment(linker, "/alternatename:?WriteBinary@CSplinePosParamData@NParticleEngine@@QAEXAAVCDataOutputStream@@@Z=@WritePos@12")
+#pragma comment(linker, "/alternatename:?WriteBinary@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QBEXAAVCDataOutputStream@@@Z=@WriteOffset@12")
+#pragma comment(linker, "/alternatename:?WriteBinary@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QBEXAAVCDataOutputStream@@@Z=@WritePos@12")
 
 extern "C" void __fastcall Function(const void* self, void*, void* stream);
 #pragma comment(linker, "/alternatename:@Function@12=?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z")

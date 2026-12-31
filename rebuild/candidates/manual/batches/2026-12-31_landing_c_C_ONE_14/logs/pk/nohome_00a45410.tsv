@@ -1,0 +1,14 @@
+??$_Destroy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@YAXPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@0@Z
+??$__copy_ptrs@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@@std@@YAPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V1@@std@@YAXPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@00@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??4?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QAEAAV0@ABV0@@Z
+?ReleaseData@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAEXXZ
+?ShareData@?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QAEXPAVC3DSkeletalMorphParameter@@PAVCCPPointerInfo@@@Z
+?begin@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAEPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@XZ
+?clear@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAEXXZ
+?end@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAEPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@XZ
+?erase@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAEPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV3@0@Z

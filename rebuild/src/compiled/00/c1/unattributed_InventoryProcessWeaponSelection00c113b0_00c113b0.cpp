@@ -20,32 +20,19 @@
 // through the funclet pass). The manifest label is propagated; the class is named by address.
 // One of 3 bodies of this shape.
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
+#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG
+#define FABLE_RETAIL_CSOUNDEVENTGROUP
 #include "libpk/CSoundEventManager.h"
+#include "libpk/CSoundEventGroup.h"
+#include "libpk/CSoundEventSet.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_soundSystemLock;   // 0x0143BB14
-
-
-struct CObserver {
-    virtual void v00();
-    virtual void v01();
-    virtual void Notify(void* source, void* argument);   // slot 2
-};
-
-struct CObservable {
-    long m_a;
-    CObserver* Find(void* key);            // 0x00C21E20
-};
-
-struct CObserved_00c113b0 {
-    unsigned char _pad[0x2c];
-    CObservable m_observable;              // +0x2c
-};
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
 void CSoundEventManager::EventSetGain(unsigned int handle, float gain)
 {
-    CObserved_00c113b0* self = reinterpret_cast<CObserved_00c113b0*>(this);   // the landed layout view of this row
     PKCProtectionInstance lock(&g_soundSystemLock);
-    CObserver* observer = self->m_observable.Find((void*)handle);
-    if (observer)
-        observer->Notify(self, *reinterpret_cast<void**>(&gain));   // event slot 2; the landed view passes the float as a stack word
+    CSoundEvent* event = reinterpret_cast<CSoundEventSet*>(EventSetStorage)->FindInChildThenSelf(handle);   // the shared class gives the set as bytes in this branch
+    if (event)
+        event->SetUserGain(this, gain);
 }

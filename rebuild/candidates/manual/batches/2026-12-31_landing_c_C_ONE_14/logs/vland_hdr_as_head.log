@@ -1,0 +1,88 @@
+addr       parity           behav  name
+006dba50   RELOCATION_MATCH PASS   GFSerialiseMapBinaryIn
+00811380   RELOCATION_MATCH PASS   HasEventOfTypeCreatedAfterFrame
+00953bc0   RELOCATION_MATCH PASS   CCreatureAction_DragonTakeOffIntoFlying
+009c5310   RELOCATION_MATCH PASS   InitBuffers
+009c7850   RELOCATION_MATCH PASS   resize
+00a85740   RELOCATION_MATCH PASS   CNavigationLayer*,int>
+00ad84d0   RELOCATION_MATCH PASS   ~COptimisedPrimitive
+00b20b10   RELOCATION_MATCH PASS   WriteBinary
+00c113b0   RELOCATION_MATCH PASS   EventSetGain
+00c27760   WARN STANDIN_LEAF ?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ (catalog _global::Playback_LogStatus; names another function)
+00c27760   RELOCATION_MATCH PASS   Playback_LogStatus
+00d6aea0   RELOCATION_MATCH PASS   Main
+0121152a   RELOCATION_MATCH PASS   Unwind@0121152a
+012133fe   RELOCATION_MATCH PASS   Unwind@012133fe
+
+WINS: 13
+  006dba50 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@VCDefString@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@@Z
+  00811380 RELOCATION_MATCH CTCEntityEvents::?HasEventOfTypeCreatedAfterFrame@CTCEntityEvents@@QBE_NW4EEventType@NEntityEvents@@J@Z
+  00953bc0 RELOCATION_MATCH CCreatureAction_DragonTakeOffIntoFlying::??0CCreatureAction_DragonTakeOffIntoFlying@@QAE@ABV0@@Z
+  009c5310 RELOCATION_MATCH CFileInstaller::?InitBuffers@CFileInstaller@@IAEXKK@Z
+  009c7850 RELOCATION_MATCH std::vector<CFileInstaller::CBufferChunk, std::allocator<CFileInstaller::CBufferChunk>>::?resize@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEXI@Z
+  00a85740 RELOCATION_MATCH std::??$__copy_backward@PAVCNavigationLayer@CNavQuadTree@@PAV12@H@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00ad84d0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::??1COptimisedPrimitive@QuadricOptimiserInternals@@QAE@XZ
+  00b20b10 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplinePosParamData::?WriteBinary@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QBEXAAVCDataOutputStream@@@Z
+  00c113b0 RELOCATION_MATCH CSoundEventManager::?EventSetGain@CSoundEventManager@@UAEXIM@Z
+  00c27760 RELOCATION_MATCH _unattributed::?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ
+  00d6aea0 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_AssaultGuard::?Main@CHTE_AssaultGuard@CQ_HangingTreeEvilScript@NScript@@EAEXXZ
+  0121152a RELOCATION_MATCH _global::Unwind@0121152a
+  012133fe RELOCATION_MATCH _global::?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ
+addr       parity           behav  name
+006eab00   RELOCATION_MATCH PASS   GetAllProngs
+00828cd0   RELOCATION_MATCH PASS   __copy
+009ae6b0   RELOCATION_MATCH PASS   ClearDefsForRecompile
+009c6d60   RELOCATION_MATCH PASS   __destroy_aux
+00a45410   RELOCATION_MATCH PASS   Reset
+00a85870   RELOCATION_MATCH PASS   CNavigationLayer*,int>
+00af5330   RELOCATION_MATCH PASS   DeleteParticle
+00b21630   RELOCATION_MATCH PASS   WriteBinary
+00c11430   RELOCATION_MATCH PASS   EventSetPitch
+00c27890   RELOCATION_MATCH PASS   GetPlayProgress
+00953960   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01211560   RELOCATION_MATCH PASS   Unwind@01211560
+01213406   RELOCATION_MATCH PASS   Unwind@01213406
+
+WINS: 13
+  006eab00 RELOCATION_MATCH CDefendingCombatantInfo::CCombatRing::?GetAllProngs@CCombatRing@CDefendingCombatantInfo@@QAEXAAV?$vector@PAVCProng@CDefendingCombatantInfo@@V?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@@std@@@Z
+  00828cd0 RELOCATION_MATCH std::??$__copy@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  009ae6b0 RELOCATION_MATCH CDefinitionManager::?ClearDefsForRecompile@CDefinitionManager@@IAEXABVCCharString@@@Z
+  009c6d60 RELOCATION_MATCH std::??$__destroy_aux@PAVCBufferChunk@CFileInstaller@@@std@@YIXPAVCBufferChunk@CFileInstaller@@0ABU__false_type@0@@Z
+  00a45410 RELOCATION_MATCH C3DSkeletalMorph::?Reset@C3DSkeletalMorph@@QAEXXZ
+  00a85870 RELOCATION_MATCH std::??$__copy@PAVCNavigationLayer@CNavQuadTree@@PAV12@H@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00af5330 RELOCATION_MATCH NParticleEngine::CParticleSystem::?DeleteParticle@CParticleSystem@NParticleEngine@@QAE?AU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@AAU34@@Z
+  00b21630 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+  00c11430 RELOCATION_MATCH CSoundEventManager::?EventSetPitch@CSoundEventManager@@UAEXIM@Z
+  00c27890 RELOCATION_MATCH CCodaPlayback::?GetPlayProgress@CCodaPlayback@@UAEXPAUCPanel@@PAUSPlayProgress@@@Z
+  00953960 RELOCATION_MATCH CCreatureAction_DragonTakeOffIntoFlying::??_GCCreatureAction_DragonTakeOffIntoFlying@@UAEPAXI@Z
+  01211560 RELOCATION_MATCH _global::Unwind@01211560
+  01213406 RELOCATION_MATCH _global::?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ
+addr       parity           behav  name
+00748af0   RELOCATION_MATCH PASS   __copy
+008f2ae0   RELOCATION_MATCH PASS   Initialise
+009c5110   RELOCATION_MATCH PASS   ClearBuffers
+009c76d0   RELOCATION_MATCH PASS   DeallocateMemory
+00a46460   RELOCATION_MATCH PASS   __copy
+00aa8f40   RELOCATION_MATCH PASS   __copy
+00af6ed0   RELOCATION_MATCH PASS   __copy
+00b2f8e0   RELOCATION_MATCH PASS   CheckVisibilityResult
+00c115d0   RELOCATION_MATCH PASS   EventSetPan
+00cfd6c0   RELOCATION_MATCH PASS   Main
+01211518   RELOCATION_MATCH PASS   Unwind@01211518
+012133f6   RELOCATION_MATCH PASS   Unwind@012133f6
+01213429   RELOCATION_MATCH PASS   Unwind@01213429
+
+WINS: 13
+  00748af0 RELOCATION_MATCH std::??$__copy@PAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@PAU12@H@std@@YIPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  008f2ae0 RELOCATION_MATCH CCreatureAction_DragonFlight::?Initialise@CCreatureAction_DragonFlight@@UAEXXZ
+  009c5110 RELOCATION_MATCH CFileInstaller::?ClearBuffers@CFileInstaller@@QAEXXZ
+  009c76d0 RELOCATION_MATCH CArray<CFileInstaller::CBufferChunk>::?DeallocateMemory@?$CArray@VCBufferChunk@CFileInstaller@@@@QAEXXZ
+  00a46460 RELOCATION_MATCH std::??$__copy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00aa8f40 RELOCATION_MATCH std::??$__copy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00af6ed0 RELOCATION_MATCH std::??$__copy@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@PAU12@H@std@@YIPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00b2f8e0 RELOCATION_MATCH CEnginePrimitiveOcclusionManager::?CheckVisibilityResult@CEnginePrimitiveOcclusionManager@@QAEXAAVCEnginePrimitiveOcclusionInfo@@@Z
+  00c115d0 RELOCATION_MATCH CSoundEventManager::?EventSetPan@CSoundEventManager@@UAEXIM@Z
+  00cfd6c0 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::CATO_MagicBarrier::?Main@CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ
+  01211518 RELOCATION_MATCH _global::Unwind@01211518
+  012133f6 RELOCATION_MATCH _global::?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ
+  01213429 RELOCATION_MATCH _global::Unwind@01213429

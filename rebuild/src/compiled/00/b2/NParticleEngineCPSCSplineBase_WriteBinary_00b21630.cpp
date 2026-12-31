@@ -15,55 +15,24 @@
 // Shape: the count comes from the member array (signed 12-byte difference), the points are written from a
 // local copy whose destructor (free when non-null) closes the function; each presence flag is a bool local
 // homed in the dead stream-argument slot and pushed as a dword.
+#define FABLE_RETAIL_CPSCSPLINEBASE_MEMBERS
+#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
+#define FABLE_RETAIL_CPSCSPLINEBASE_SERIAL_PASS29
+#define FABLE_RETAIL_CPSCSPLINEBASE_WRITEBINARY_ONE
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CCHARSTRING
 #include "engine/C3DVector.h"
 #include "engine/CArray.h"
-
-class CDataOutputStream { public:
-    void Write3DVector(const C3DVector& value);            // 0x00993FD0
-public:
-    void WriteEBOOL(bool);   // 0x00993E30
-    void WriteULONG(unsigned long);   // 0x00993EA0
-};
+#include "engine/CDataOutputStream.h"
+#include "engine/CPSCSplineBase.h"
 
 namespace NParticleEngine {
-class CParticleSystem;
-
-struct CCardinalSpline {                    // 0x14 bytes in retail
-    CArray<C3DVector> ControlPoints;        // +0x00
-    float             Tension;              // +0x0c
-    bool              EndPointsConnected;   // +0x10
-};
-
-#include "engine/CCountedPointer.h"
-
-struct CSplineRandomOffsetData {
-    void WriteBinary(CDataOutputStream& stream);           // 0x00B20630
-};
-
-struct CSplinePosParamData {
-    void WriteBinary(CDataOutputStream& stream);           // 0x00B20B10
-};
-
-class CPSCBase { public:                           // vtable 0x0129F3F4
-    virtual void v000();
-    CParticleSystem* ParticleSystem;        // +0x04
-    bool             UpdateStarted : 1;     // +0x08 bit 0
-    bool             Initialised : 1;       // +0x08 bit 1
-};
-
-class CPSCSplineBase : public CPSCBase { public:          // vtable 0x012A0B14
-    float                                     SplineAnimSpeed;        // +0x0c
-    CCardinalSpline                           Spline;                 // +0x10
-    CCountedPointer<CSplineRandomOffsetData>  SplineRandomOffsetData; // +0x24
-    CCountedPointer<CSplinePosParamData>      SplinePosParamData;     // +0x2c
-    virtual void WriteBinary(CDataOutputStream& stream) const;
-};
-
 void CPSCSplineBase::WriteBinary(CDataOutputStream& stream) const
 {
-    unsigned long count = Spline.ControlPoints.size();
+    unsigned long count = Spline.GetControlPointCount();
     stream.WriteULONG(count);
-    CArray<C3DVector> points(Spline.ControlPoints);
+    CArray<C3DVector> points = Spline.GetControlPoints();
     if (count > 0) {
         C3DVector* point = points.begin();
         for (unsigned long i = 0; i < count; ++i, ++point)

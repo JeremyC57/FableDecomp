@@ -1,0 +1,4 @@
+# leaf ?erase@CRetailVector_CBufferChunk@@QAEPAUCBufferChunk_009c7150@@PAU2@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRetailAllocator_009c7150@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1CRetailAllocator_009c7150@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?Copy@CRetailVector_CBufferChunk@@SAPAUCBufferChunk_009c7150@@PAU2@00@Z

@@ -1,0 +1,4 @@
+?GetBuffer@CCodaSource@@QBEPAVCSalBuffer@@XZ
+?GetSize@CCodaBufferQueue@@QBEIXZ
+?IsCreated@CCodaBufferQueue@@QBE_NXZ
+?Queue@CCodaSource@@QAEAAVCCodaBufferQueue@@XZ

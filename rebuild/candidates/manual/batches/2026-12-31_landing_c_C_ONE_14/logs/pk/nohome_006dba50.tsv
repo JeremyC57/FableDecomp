@@ -1,0 +1,10 @@
+??$?0JVCDefString@@@?$pair@$$CBJVCDefString@@@std@@QAE@ABU?$pair@JVCDefString@@@1@@Z
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0?$CPersistTraits@J@@QAE@XZ
+??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+??0?$pair@JVCDefString@@@std@@QAE@XZ
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?TransferBinaryIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefString@@@Z
+?insert@?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCDefString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJVCDefString@@@2@@Z

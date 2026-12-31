@@ -19,10 +19,10 @@ class PKCProtectionInstance { public: PKCProtectionInstance(PKCCriticalSection* 
 PKCCriticalSection g_soundLock; static int g_depth;
 PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* lock) { CHECK(lock == &g_soundLock); ++g_depth; m_words[0] = 0x4c4f434b; Step("L"); } PKCProtectionInstance::~PKCProtectionInstance() { CHECK(m_words[0] == 0x4c4f434b); --g_depth; Step("U"); }
 #define UNW(call, order) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(order); } while (0)   // an exception on the way: what lives is destroyed
-class CAudioDevice { public: unsigned long GetDefaultRate(); float GetDefaultRateRatio(); }; static unsigned long g_w[0xa0 / 4]; extern "C" void __stdcall CODA_GetCaps(void* caps) { CHECK(g_depth == 1); Step("c"); memcpy(caps, g_w, sizeof g_w); }
+class CAudioResources { public: int GetSampleRate(); }; static unsigned long g_w[0xa0 / 4]; extern "C" void __stdcall CODA_GetCaps(void* caps) { CHECK(g_depth == 1); Step("c"); memcpy(caps, g_w, sizeof g_w); }
 int main()
 {
-    for (int i = 0; i < 0xa0 / 4; ++i) g_w[i] = 1000 + i; CHECK(Dirty((CAudioDevice*)0x1234)->GetDefaultRate() == 1024); ORDER("LcU");
+    for (int i = 0; i < 0xa0 / 4; ++i) g_w[i] = 1000 + i; CHECK(Dirty((CAudioResources*)0x1234)->GetSampleRate() == 1024); ORDER("LcU");
     { int last = 0; Fill(); try { throw 7; } catch (int) { last = 1; } CHECK(last); }   // the function has put the chain of exception frames back
     if (g_bad) { printf("00c1c030_TEST FAIL\n"); return 1; }
     printf("00c1c030_TEST PASS\n");

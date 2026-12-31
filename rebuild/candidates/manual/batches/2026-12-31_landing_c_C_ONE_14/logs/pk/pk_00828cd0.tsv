@@ -1,0 +1,5 @@
+# leaf ??$__copy@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z  source_a=yes  
+EQ	EQ	00510bf0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCRegionConnectionNode@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCRegionConnectionNode@@@@QAEXPAVCRegionConnectionNode@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCRegionConnectionNode@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00827f80	b,c	pickany	78	78	n	n	??4?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAEAAU01@ABU01@@Z

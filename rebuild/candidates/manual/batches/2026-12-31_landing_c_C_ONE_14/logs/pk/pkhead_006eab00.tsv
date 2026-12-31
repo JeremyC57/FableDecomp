@@ -1,0 +1,7 @@
+# leaf ?GetAllProngs@CCombatRing@CDefendingCombatantInfo@@QAEXAAV?$vector@PAVCProng@CDefendingCombatantInfo@@V?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@@std@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEPAVCProng@CDefendingCombatantInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEPAVCProng@CDefendingCombatantInfo@@XZ
+NEQ	NEQ	006f25a0	a,b,c	pickany	163	216	y	y	?_M_insert_overflow@?$vector@PAVCProng@CDefendingCombatantInfo@@V?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAPAVCProng@CDefendingCombatantInfo@@ABQAV34@ABU__true_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$vector@PAVCProng@CDefendingCombatantInfo@@V?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@@std@@QAEXABQAVCProng@CDefendingCombatantInfo@@@Z

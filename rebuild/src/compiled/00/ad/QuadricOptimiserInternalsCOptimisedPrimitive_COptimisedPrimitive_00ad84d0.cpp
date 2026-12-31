@@ -1,5 +1,5 @@
 // QuadricOptimiserInternals::COptimisedPrimitive::~COptimisedPrimitive() -- destroy the primitive's containers in reverse member order
-// Leaf: ??1COptimisedPrimitive
+// Leaf: ??1COptimisedPrimitive@QuadricOptimiserInternals@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AD84D0, 243 bytes (+ int3 padding), plain `ret`.
 // Identity: NOT CWound::Kill (propagated label). Its only caller is the scalar deleting destructor 0x00AD8770 (no
 //   vtable store: COptimisedPrimitive is not polymorphic), and the members it destroys line up with Ego_r.pdb
@@ -15,92 +15,30 @@
 // Shape: vectors of trivially destroyed elements only free their storage; vectors of class elements run an inline
 //   `_Destroy(first, last)` loop (by-value range, `last` loaded first) before the free; the tree destructor is the
 //   STLport clear() (erase(root), leftmost = header, root = 0, rightmost = header, count = 0) then free(header).
-// Layout: local model (no engine/ header for the quadric optimiser); element bodies are opaque.
-extern "C" void free(void* block);                              // 0x00BFEA14
-
-class CChunkedFileChunk;
+// Layout: engine/COptimisedPrimitive.h and engine/QuadricOptimiserTypes.h; the destructor body is empty, all code is the members'.
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDEDGE
+#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_CTOR
+#define FABLE_RETAIL_QUADRIC_MESH_CTOR_PASS30
+#include "engine/CArray.h"
 #include "engine/CCountedPointer.h"
-namespace std {
-struct __false_type { __false_type() { } };
-template <class _ForwardIterator>
-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x00AA9140 (std::__destroy_aux<CCountedPointer< ::CChunkedFileChunk>*>)
-}
+#include "engine/CChunkedFileChunk.h"
+#include "engine/QuadricOptimiserTypes.h"
+#include "engine/COptimisedPrimitive.h"
 
 namespace QuadricOptimiserInternals {
-
-class CUniqueVertex { public:
-    unsigned char _body[0x1c];
-    ~CUniqueVertex();                                           // 0x00AD4A70
-};
-class COptimisedVertex { public:
-    unsigned char _body[0xb8];
-    ~COptimisedVertex();                                        // 0x00AD7400
-};
-class COptimisedFace { public: unsigned char _body[0x48]; };
-class COptimisedEdge { public: long Vertex[2]; long Face[2]; };
-
-struct SNonscalarPtrIteratorTag { SNonscalarPtrIteratorTag() { } };
-
-template<class T> inline void _Destroy(T* first, T* last)
-{
-    for (; first != last; ++first)
-        first->~T();
-}
-
-template<class T> struct CPlainArray {                          // retail CArray of trivially destroyed T
-    T* _M_start; T* _M_finish; T* _M_end_of_storage;
-    ~CPlainArray() { if (_M_start != 0) free(_M_start); }
-};
-template<class T> struct CObjectArray {                         // retail CArray of T with a destructor
-    T* _M_start; T* _M_finish; T* _M_end_of_storage;
-    ~CObjectArray() { _Destroy(_M_start, _M_finish); if (_M_start != 0) free(_M_start); }
-};
-struct CCountedArray {                                          // retail CArray<CCountedPointer<..>>
-    CCountedPointer< ::CChunkedFileChunk>* _M_start; CCountedPointer< ::CChunkedFileChunk>* _M_finish; CCountedPointer< ::CChunkedFileChunk>* _M_end_of_storage;
-    ~CCountedArray()
-    {
-        std::__destroy_aux(_M_start, _M_finish, std::__false_type());
-        if (_M_start != 0) free(_M_start);
-    }
-};
-
-struct CTreeNode { long _M_color; CTreeNode* _M_parent; CTreeNode* _M_left; CTreeNode* _M_right; };
-struct CContractionMultimap {                                   // STLport _Rb_tree: header, count, empty compare
-    CTreeNode* _M_header;
-    unsigned long _M_node_count;
-    long _M_key_compare;
-    void _M_erase(CTreeNode* x);                                // 0x00AD3FB0
-    void clear()
-    {
-        if (_M_node_count != 0) {
-            _M_erase(_M_header->_M_parent);
-            _M_header->_M_left = _M_header;
-            _M_header->_M_parent = 0;
-            _M_header->_M_right = _M_header;
-            _M_node_count = 0;
-        }
-    }
-    ~CContractionMultimap() { clear(); if (_M_header != 0) free(_M_header); }
-};
-
-class COptimisationParameters { public: unsigned char _body[0x28]; };
-
-class COptimisedPrimitive { public:
-    long MaterialIndex;                                         // +0x00
-    CObjectArray<CUniqueVertex> UniqueVertices;                 // +0x04
-    CObjectArray<COptimisedVertex> Vertices;                    // +0x10
-    CPlainArray<COptimisedFace> Faces;                          // +0x1c
-    CPlainArray<COptimisedEdge> Edges;                          // +0x28
-    CContractionMultimap VertexPairContractions;                // +0x34
-    long SegmentCount;                                          // +0x40
-    CPlainArray<float> SegmentSizes;                            // +0x44
-    CCountedArray SubChunksToKeep;                              // +0x50
-    COptimisationParameters Parameters;                         // +0x5c
-    ~COptimisedPrimitive();
-};
-
 COptimisedPrimitive::~COptimisedPrimitive()
 {
 }
-
 }

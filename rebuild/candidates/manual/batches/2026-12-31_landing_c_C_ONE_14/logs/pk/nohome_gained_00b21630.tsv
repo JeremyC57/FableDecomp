@@ -1,0 +1,4 @@
+??C?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QBEPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@XZ
+??C?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QBEPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@XZ
+?GetControlPointCount@CCardinalSpline@@QBEJXZ
+?GetControlPoints@CCardinalSpline@@QBE?AV?$CArray@VC3DVector@@@@XZ

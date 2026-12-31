@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/c1/CAudioDevice_GetDefaultRate_00c1c030_test.cpp: gains SHARED_HEADER_AVAILABLE CAudioResources (libpk/CAudioResources.h)

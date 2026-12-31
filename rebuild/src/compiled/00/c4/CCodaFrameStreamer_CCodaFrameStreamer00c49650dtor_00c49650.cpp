@@ -20,16 +20,16 @@
 
 void __cdecl operator delete(void* block);
 extern PKCCriticalSection g_soundLock;                                      // 0x0143BAFC
-extern "C" long __stdcall CODA_IsSourcePlaying(void* source);               // 0x00C35CA0 (non-throwing)
-extern "C" void __stdcall ReleaseSource_00c49650(void* source);             // 0x00C35D50
+extern "C" long __stdcall CODA_SourceIsPlaying(void* source);               // 0x00C35CA0 (non-throwing)
+extern "C" void __stdcall CODA_SourceReleaseQueue(void* source);             // 0x00C35D50
 
 CCodaFrameStreamer::~CCodaFrameStreamer()
 {
     {
         PKCProtectionInstance lock(&g_soundLock);
-        if (CODA_IsSourcePlaying(m_pSource))
+        if (CODA_SourceIsPlaying(m_pSource))
             CODA_SourceStop(m_pSource, 0);
-        ReleaseSource_00c49650(m_pSource);
+        CODA_SourceReleaseQueue(m_pSource);
         CODA_SourceRelease(m_pSource);
         m_pSource = 0;
     }

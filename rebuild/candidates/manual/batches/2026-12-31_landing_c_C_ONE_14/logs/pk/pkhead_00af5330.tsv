@@ -1,0 +1,4 @@
+# leaf ?DeleteParticle@CParticleSystem@NParticleEngine@@QAE?AV?$_List_iterator@V?$_List_val@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@@std@@AAV34@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@V?$_List_val@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@@std@@QBEAAPAVCParticle@NParticleEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$_List_val@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@@std@@QAE@PAU?$SListNode@PAVCParticle@NParticleEngine@@@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?erase@?$CRetailList@PAVCParticle@NParticleEngine@@@@QAE?AV?$_List_iterator@V?$_List_val@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@@std@@V23@@Z

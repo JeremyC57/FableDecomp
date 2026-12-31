@@ -1,4 +1,5 @@
 // _Move<CCountedPointer*> -- copy-assign [first, last) onto dest (count-block release/adopt inlined), return the advanced dest
+// Leaf: ??$__copy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA8F40, oracle length 115 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -11,41 +12,7 @@
 // with the object in ecx, flag-tested operator delete @ 0x00BFE9BC at zero), adopt the source's
 // object and block, and bump its counter. Returns the advanced destination (the untouched dest
 // for an empty range). One of 14 bodies of this shape.
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-};
-
-struct CCountedPointer {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    CCountedPointer& operator=(const CCountedPointer& other)
-    {
-        SCountBlock* count = other.m_pCount;   // the source's fields are read first (retail keeps them in edi/ebp across the release)
-        void* object = other.m_pObject;
-        if (m_pCount != count) {
-            if (m_pCount) {
-                --m_pCount->m_references;
-                if (m_pCount->m_references == 0) {
-                    m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                    delete m_pCount;
-                }
-            }
-            m_pObject = object;
-            m_pCount = count;
-            if (count)
-                ++count->m_references;
-        }
-        return *this;
-    }
-};
-
-struct SIteratorTag { SIteratorTag() { } };
-
-CCountedPointer* __fastcall Move_CountedPointer_00aa8f40(CCountedPointer* first, CCountedPointer* last, CCountedPointer* dest, SIteratorTag category, SIteratorTag range)
-{
-    for (long count = last - first; 0 < count; --count, ++first, ++dest)
-        *dest = *first;
-    return dest;
-}
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+class CChunkedFileChunk;
+template CCountedPointer<CChunkedFileChunk>* __fastcall std::__copy<CCountedPointer<CChunkedFileChunk>*, CCountedPointer<CChunkedFileChunk>*, int>(CCountedPointer<CChunkedFileChunk>*, CCountedPointer<CChunkedFileChunk>*, CCountedPointer<CChunkedFileChunk>*, const std::random_access_iterator_tag&, int*);

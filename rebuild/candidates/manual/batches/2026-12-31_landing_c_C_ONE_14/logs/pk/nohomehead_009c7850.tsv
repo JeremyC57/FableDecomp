@@ -1,0 +1,6 @@
+??0CBufferChunk@CFileInstaller@@QAE@XZ
+?begin@?$vector@VCBufferChunk@CFileInstaller@@@std@@QAEPAVCBufferChunk@CFileInstaller@@XZ
+?end@?$vector@VCBufferChunk@CFileInstaller@@@std@@QAEPAVCBufferChunk@CFileInstaller@@XZ
+?insert@?$vector@VCBufferChunk@CFileInstaller@@@std@@QAEXPAVCBufferChunk@CFileInstaller@@IABV34@@Z
+?resize@?$vector@VCBufferChunk@CFileInstaller@@@std@@QAEXIABVCBufferChunk@CFileInstaller@@@Z
+?size@?$vector@VCBufferChunk@CFileInstaller@@@std@@QBEIXZ

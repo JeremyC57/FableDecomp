@@ -96,6 +96,10 @@ public:
   // Opt-in (row 0x006E8790): the non-const getter, 0x006E8790 ?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QAEPAVCProng@2@ABVCThingCreatureBase@@@Z. Declaration only.
   CProng* GetAttackerProng(const CThingCreatureBase& attacker);
 #endif
+#ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_CCOMBATRING_GETALLPRONGS_ONE
+  // Opt-in (row 0x006EAB00), off by default: ?GetAllProngs@CCombatRing@CDefendingCombatantInfo@@QAEX.. of Ego_r.pdb. Declaration only.
+  void GetAllProngs(std::vector<CProng*>& prongs);
+#endif
   float RotationAngle;float DeltaRotation;long Index;float RingThickness;std::vector<CProng> Prongs;};
  class CCombatWheel {public:
 #ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PASS22_INIT

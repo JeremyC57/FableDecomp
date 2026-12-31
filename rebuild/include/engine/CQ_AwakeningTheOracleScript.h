@@ -111,6 +111,18 @@ private:
     void RemoveCursedTablets();                                          // 0x00CFEE30
 };
 #endif
+#ifdef FABLE_RETAIL_CQ_AWAKENINGTHEORACLESCRIPT_CATO_MAGICBARRIER_ONE
+// Opt-in (row 0x00CFD6C0), off by default: Ego_r.pdb CATO_MagicBarrier (0x1c bytes); vtable 0x012C7D38, slot 1 Main, private in Ego_r.pdb and FableWin.pdb. Declarations only.
+class CQ_AwakeningTheOracleScript::CATO_MagicBarrier : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_AwakeningTheOracleScript&, CScriptDataBase*, const CScriptThing&);   // 0x00CFD5D0
+    virtual CScriptBase* GetParentScript() const;                        // slot 3
+    CQ_AwakeningTheOracleScript* ParentClass;                            // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+private:
+    virtual void Main();                                                 // slot 1 0x00CFD6C0
+};
+#endif
 #ifdef FABLE_RETAIL_SCYTHE_BEFORE_TABLETS_PASS27
 class CQ_AwakeningTheOracleScript::CScytheBeforeGettingTablets : public CEntityScriptBase {
 public:

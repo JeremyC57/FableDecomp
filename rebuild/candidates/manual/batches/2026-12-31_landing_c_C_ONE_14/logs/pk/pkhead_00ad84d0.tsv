@@ -1,0 +1,14 @@
+# leaf ??1COptimisedPrimitive@QuadricOptimiserInternals@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CCountedArray@QuadricOptimiserInternals@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@CContractionMultimap@QuadricOptimiserInternals@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CContractionMultimap@QuadricOptimiserInternals@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CPlainArray@VCOptimisedFace@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CPlainArray@VCOptimisedEdge@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CPlainArray@M@QuadricOptimiserInternals@@QAE@XZ
+EQ	EQ	00ad5c30	b,c	pickany	30	30	n	n	??_GCUniqueVertex@QuadricOptimiserInternals@@QAEPAXI@Z
+EQ	EQ	00ad79c0	c	pickany	30	30	n	n	??_GCOptimisedVertex@QuadricOptimiserInternals@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@VCUniqueVertex@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@YAXPAVCUniqueVertex@0@0@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$_Destroy@VCOptimisedVertex@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@YAXPAVCOptimisedVertex@0@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$CObjectArray@VCUniqueVertex@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??1?$CObjectArray@VCOptimisedVertex@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@QAE@XZ

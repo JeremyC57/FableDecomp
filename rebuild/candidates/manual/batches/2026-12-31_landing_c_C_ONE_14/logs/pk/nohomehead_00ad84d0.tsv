@@ -1,0 +1,11 @@
+??$_Destroy@VCOptimisedVertex@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@YAXPAVCOptimisedVertex@0@0@Z
+??$_Destroy@VCUniqueVertex@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@YAXPAVCUniqueVertex@0@0@Z
+??0__false_type@std@@QAE@XZ
+??1?$CObjectArray@VCOptimisedVertex@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@QAE@XZ
+??1?$CObjectArray@VCUniqueVertex@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@QAE@XZ
+??1?$CPlainArray@M@QuadricOptimiserInternals@@QAE@XZ
+??1?$CPlainArray@VCOptimisedEdge@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@QAE@XZ
+??1?$CPlainArray@VCOptimisedFace@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@QAE@XZ
+??1CContractionMultimap@QuadricOptimiserInternals@@QAE@XZ
+??1CCountedArray@QuadricOptimiserInternals@@QAE@XZ
+?clear@CContractionMultimap@QuadricOptimiserInternals@@QAEXXZ

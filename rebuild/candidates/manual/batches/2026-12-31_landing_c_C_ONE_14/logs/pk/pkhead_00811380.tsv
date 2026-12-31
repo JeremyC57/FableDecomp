@@ -1,0 +1,13 @@
+# leaf ?HasEventOfTypeCreatedAfterFrame@CTCEntityEvents@@QBE_NW4EEventType@NEntityEvents@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIsEventOfTypeAfterFrame@NEntityEvents@@QAE@W4EEventType@1@J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCEventBase@NEntityEvents@@@@QBEPAVCEventBase@NEntityEvents@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@QAE@PAU?$SListNode@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$iterator_category@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@YA?AUbidirectional_iterator_tag@std@@ABV?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@QBEAAV?$CCountedPointer@VCEventBase@NEntityEvents@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@QAEAAV0@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??RCIsEventOfTypeAfterFrame@NEntityEvents@@QBE_NABV?$CCountedPointer@VCEventBase@NEntityEvents@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$CEventList@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@QBE?AV?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CEventList@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@QBE?AV?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@XZ
+EQ	EQ	00811e20	a	pickany	73	73	y	y	??$__find_if@V?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@VCIsEventOfTypeAfterFrame@NEntityEvents@@@std@@YI?AV?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@V1@0VCIsEventOfTypeAfterFrame@NEntityEvents@@ABUinput_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$find_if@V?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@VCIsEventOfTypeAfterFrame@NEntityEvents@@@std@@YA?AV?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@V1@0VCIsEventOfTypeAfterFrame@NEntityEvents@@@Z

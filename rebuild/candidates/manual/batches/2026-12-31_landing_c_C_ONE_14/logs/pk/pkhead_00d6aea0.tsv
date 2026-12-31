@@ -1,0 +1,12 @@
+# leaf ?Main@CHTE_AssaultGuard@CQ_HangingTreeEvilScript@NScript@@EAEXXZ  source_a=yes  
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0,00d04ae0	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	y	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NEQ	NEQ	00e241b0	b,c	pickany	25	84	n	n	??1CIsThingAlive@NScript@@UAE@XZ
+EQ	EQ	00cdf160	b	pickany	45	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointerWords@@QAE@XZ
+EQ	EQ	007e72a0	b	pickany	26	26	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+NEQ	NEQ	007e7520	c	pickany	30	87	n	y	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	28	-	n	n	?IsThingImpAlive@@YA_NABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Thing@CScriptThingView@@QBEABVCScriptThing@@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z

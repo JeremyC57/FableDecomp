@@ -1,0 +1,17 @@
+??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z
+??$_Destroy@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@std@@YAXPAU?$pair@$$CBKV?$CArray@VC3DVector@@@@@0@@Z
+??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z
+??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z
+??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CArray@VC3DVector@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+??1?$allocator@VC3DVector@@@std@@QAE@XZ
+??1?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@QAE@XZ
+??_G?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@QAEPAXI@Z
+?_M_leftmost@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@XZ
+?_M_rightmost@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@XZ
+?_M_root@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@XZ
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@I@Z
+?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z

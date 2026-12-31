@@ -1,0 +1,12 @@
+??$_Destroy@PAPAVCProng@CDefendingCombatantInfo@@@std@@YAXPAPAVCProng@CDefendingCombatantInfo@@0@Z
+??$__destroy@PAPAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YAXPAPAVCProng@CDefendingCombatantInfo@@00@Z
+??$__destroy_aux@PAPAVCProng@CDefendingCombatantInfo@@@std@@YAXPAPAVCProng@CDefendingCombatantInfo@@0ABU__true_type@0@@Z
+??$fill_n@PAPAVCProng@CDefendingCombatantInfo@@IPAV12@@std@@YAPAPAVCProng@CDefendingCombatantInfo@@PAPAV12@IABQAV12@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__true_type@std@@QAE@XZ
+?_M_clear@?$vector@PAVCProng@CDefendingCombatantInfo@@V?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@PAVCProng@CDefendingCombatantInfo@@V?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAPAVCProng@CDefendingCombatantInfo@@00@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@QAEPAPAVCProng@CDefendingCombatantInfo@@IPBX@Z
+?deallocate@?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@QAEXPAPAVCProng@CDefendingCombatantInfo@@I@Z
+?size@?$vector@PAVCProng@CDefendingCombatantInfo@@V?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@@std@@QBEIXZ

@@ -23,6 +23,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_DragonTakeOffIntoFlying : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_COPYCTOR_ONE
+public:
+    // Opt-in (row 0x00953BC0), off by default: Ego_r.pdb and FableWin.pdb ??0CCreatureAction_DragonTakeOffIntoFlying@@QAE@ABV0@@Z. Declaration only.
+    CCreatureAction_DragonTakeOffIntoFlying(const CCreatureAction_DragonTakeOffIntoFlying& other);   // 0x00953BC0
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_CONSTRUCTORS
 public:
     // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.

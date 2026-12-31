@@ -1,0 +1,4 @@
+# leaf ?WriteBinary@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QBEXAAVCDataOutputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@KV?$allocator@K@std@@@std@@QBEPBKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@K@@QBEABKI@Z

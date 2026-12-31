@@ -20,38 +20,21 @@
 // Shape: an 8-byte stack lock (no EH frame: the module is built without exceptions), `push 0 ; push &cs`; the
 // dllimport GlobalFree used twice is loaded into edi once (between the first test and its branch); each buffer is
 // cleared inside its own `if`; the lock destructor runs last; `ret`.
-#define CCriticalSectionLock CCriticalSectionLockPdb
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCOMPRESSORZLIB
+#define FABLE_RETAIL_CACOMPRESSOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+#define FABLE_RETAIL_CCRITICALSECTIONLOCK
+#include "engine/Win32Types.h"
 #include "engine/CCriticalSectionLock.h"
-#undef CCriticalSectionLock
-
-struct _RTL_CRITICAL_SECTION {                     // Win32 RTL_CRITICAL_SECTION, 24 bytes
-    unsigned char _body[0x18];
-};
+#include "engine/CFileInstaller.h"
 
 extern "C" __declspec(dllimport) void* __stdcall GlobalFree(void* hMem);   // import slot 0x0143FDF8
-
-// The stack lock: engine/CCriticalSectionLock.h (CriticalSection +0, Locked +4, 8 bytes) with its out-of-line
-// constructor and destructor.
-struct CCriticalSectionLock : CCriticalSectionLockPdb {
-    CCriticalSectionLock(_RTL_CRITICAL_SECTION& section, bool tryOnly);   // 0x00A62920 ??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z
-    ~CCriticalSectionLock();                                              // 0x00A629A0
-};
-
-struct CBufferChunkArray {                         // retail CArray<CFileInstaller::CBufferChunk>: first / last / end
-    void* m_pFirst;
-    void* m_pLast;
-    void* m_pEnd;
-    void DeallocateMemory();                       // 0x009C76D0
-};
-
-class CFileInstaller { public:                            // vtable 0x0129B43C
-    virtual void v00();
-    _RTL_CRITICAL_SECTION      CriticalSection;    // +0x04
-    CBufferChunkArray          BufferChunks;       // +0x1c
-    unsigned char*             PReadBuffer;        // +0x28
-    unsigned char*             PWriteBuffer;       // +0x2c
-    void ClearBuffers();
-};
 
 void CFileInstaller::ClearBuffers()
 {

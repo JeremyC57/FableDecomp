@@ -1,0 +1,3 @@
+006dba50 no-home debt copy changed: ??0?$CPersistTraits@J@@QAE@XZ
+00749280 no-home debt copy changed: ??4?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAEAAU01@ABU01@@Z
+009ae6b0 no-home debt copy changed: ?IsEmpty@CCharString@@QBE_NXZ

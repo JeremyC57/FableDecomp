@@ -9,7 +9,13 @@
 class CEnginePrimitiveOcclusionInfo:public CIVCountedPointeeBase {public:CEnginePrimitiveOcclusionInfo();virtual ~CEnginePrimitiveOcclusionInfo();
  void AddOcclusionTest(unsigned long handle);
 private:
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONINFO_CLEARHANDLES_DECL_ONE
+ // Opt-in (row 0x00B2F8E0), off by default: declaration only; engine_primitive_occlusion.cpp has the body (FableWin.pdb lines 36-41), the row calls 0x00B2F8B0.
+ void ClearHandles();
+#endif
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONINFO_CLEARHANDLES_DECL_ONE
  void ClearHandles() { OcclusionTestHandles.clear(); }
+#endif
 #else
 class CEnginePrimitiveOcclusionInfo:public CIVCountedPointeeBase {public:CEnginePrimitiveOcclusionInfo();virtual ~CEnginePrimitiveOcclusionInfo();private:
 #endif

@@ -1,0 +1,5 @@
+# leaf ?Reset@C3DSkeletalMorph@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SMoveTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?clear@?$CRetailArray@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Clear@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAEXXZ

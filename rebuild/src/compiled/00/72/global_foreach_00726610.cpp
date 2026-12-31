@@ -1,5 +1,5 @@
 // _global::for_each(CThingCreatureBase** first, CThingCreatureBase** last, CApplyAdditionalPlayerImpulseIfTooClose f) -- STLport for_each: push every listed creature away from the player when too close, return the functor by value
-// Leaf: for_each
+// Leaf: ??$for_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseIfTooClose@@@std@@YI?AVCApplyAdditionalPlayerImpulseIfTooClose@@PAPAVCThingCreatureBase@@0V1@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00726610, 77 bytes (80 with padding), `ret 18h`.
 // Label correction: the catalog "_For_each<CThingCreatureBase**,CApplyAdditionalImpulseIfInCombatAndTooClose>" is
@@ -13,10 +13,12 @@
 //   MEMBERWISE copy (C3DVector has a user copy constructor, as in the landed 0x007FA290 comparator model): the three
 //   position words are loaded into ecx/edx/eax before the first store, then Radius and Owner rotate through ecx/edx;
 //   with a trivially copyable C3DVector VC7.1 emits a block copy through ecx instead (79 v 77 bytes).
+#define FABLE_RETAIL_STLP_FOR_EACH_BODY
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
+#include "engine/C3DVector.h"
 class CThingCreatureBase;
 class CTCPhysicsBase;
-
-#include "engine/C3DVector.h"
 
 class CApplyAdditionalPlayerImpulseIfTooClose { public:    // 20 bytes (PDB)
     C3DVector       Position;                       // +0x00
@@ -27,9 +29,4 @@ class CApplyAdditionalPlayerImpulseIfTooClose { public:    // 20 bytes (PDB)
     void operator()(CThingCreatureBase* other);     // 0x00726340
 };
 
-CApplyAdditionalPlayerImpulseIfTooClose __fastcall for_each(CThingCreatureBase** first, CThingCreatureBase** last, CApplyAdditionalPlayerImpulseIfTooClose f)
-{
-    for (; first != last; ++first)
-        f(*first);
-    return f;
-}
+template CApplyAdditionalPlayerImpulseIfTooClose __fastcall std::for_each(CThingCreatureBase**, CThingCreatureBase**, CApplyAdditionalPlayerImpulseIfTooClose);

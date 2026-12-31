@@ -12,42 +12,26 @@
 // The `this` push is shared by the two slot calls (hoisted above the branch). The manifest
 // label is propagated; the class is named by address.
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
+#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG
+#define FABLE_RETAIL_CSOUNDEVENTGROUP
+#define FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
 #include "libpk/CSoundEventManager.h"
+#include "libpk/CSoundEventGroup.h"
+#include "libpk/CSoundEventSet.h"
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
-
-struct CInventory_00c11c00;
-struct CObserver_00c11c00 {
-    virtual void v00();
-    virtual void Reset(CInventory_00c11c00* source);     // slot 1
-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06();
-    virtual void v07(); virtual void v08(); virtual void v09();
-    virtual long GetValue(CInventory_00c11c00* source);  // slot 10
-    virtual bool Accepts(CInventory_00c11c00* source);   // slot 11
-};
-
-struct CObservable_00c11c00 {
-    long m_a;
-    CObserver_00c11c00* Find(void* key);   // 0x00C21E20
-};
-
-struct CInventory_00c11c00 {
-    unsigned char _pad[0x2c];
-    CObservable_00c11c00 m_observable;     // +0x2c
-};
-
 int CSoundEventManager::EventGetState(unsigned int handle)
 {
-    CInventory_00c11c00* self = reinterpret_cast<CInventory_00c11c00*>(this);   // the landed layout view of this row
     PKCProtectionInstance lock(&g_soundSystemLock);
-    CObserver_00c11c00* observer = self->m_observable.Find((void*)handle);
-    if (observer) {
-        if (!observer->Accepts(self)) {
-            observer->Reset(self);
+    CSoundEvent* event = reinterpret_cast<CSoundEventSet*>(EventSetStorage)->FindInChildThenSelf(handle);   // the shared class gives the set as bytes in this branch
+    if (event) {
+        if (!event->QueryPlaying(this)) {
+            event->EventStop(this);
             return -1;   // LHA::CEngine::E_STATE_INVALID
         }
-        return observer->GetValue(self);
+        return event->GetPlaybackKind(this);
     }
     return -1;
 }

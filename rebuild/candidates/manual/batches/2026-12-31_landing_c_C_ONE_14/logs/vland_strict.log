@@ -1,0 +1,70 @@
+addr       parity           behav  name
+00680460   MATCH            PASS   __push_heap
+00749280   RELOCATION_MATCH PASS   erase
+009baa70   MATCH            PASS   InitClearMode
+00bd8d00   WARN STANDIN_LEAF ??4?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAEAAV01@ABV01@@Z (catalog std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>::operator=; names another function)
+00bd8d00   RELOCATION_MATCH PASS   operator=
+00c11650   RELOCATION_MATCH PASS   EventGetPosition
+00c21e20   MATCH            PASS   FindInChildThenSelf
+00c49650   WARN RELOC_NAME: _CODA_SourceRelease@4 -> 00c35980 labelled '_global::Static_RecycleAction_on_0143bb58_00c35980'
+00c49650   RELOCATION_MATCH PASS   ~CCodaFrameStreamer
+01211572   RELOCATION_MATCH PASS   Unwind@01211572
+01215ba2   RELOCATION_MATCH PASS   Unwind@01215ba2
+01215bc3   RELOCATION_MATCH PASS   Unwind@01215bc3
+
+WINS: 10
+  00680460 MATCH std::??$__push_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z
+  00749280 RELOCATION_MATCH std::vector<std::pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus>>::?erase@?$vector@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@@2@@std@@QAEPAU?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@2@PAU32@0@Z
+  009baa70 MATCH CPersistContext::?InitClearMode@CPersistContext@@QAEXXZ
+  00bd8d00 RELOCATION_MATCH std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>::??4?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  00c11650 RELOCATION_MATCH CSoundEventManager::?EventGetPosition@CSoundEventManager@@UAEMIAAH@Z
+  00c21e20 MATCH CSoundEventSet::?FindInChildThenSelf@CSoundEventSet@@QAEPAUCSoundEvent@@J@Z
+  00c49650 RELOCATION_MATCH CCodaFrameStreamer::??1CCodaFrameStreamer@@UAE@XZ
+  01211572 RELOCATION_MATCH _global::Unwind@01211572
+  01215ba2 RELOCATION_MATCH _global::Unwind@01215ba2
+  01215bc3 RELOCATION_MATCH _global::Unwind@01215bc3
+addr       parity           behav  name
+006f25a0   RELOCATION_MATCH PASS   _M_insert_overflow
+008077b0   RELOCATION_MATCH PASS   operator()
+009c7150   RELOCATION_MATCH PASS   erase
+00c10ba0   RELOCATION_MATCH PASS   GetSampleRate
+00c11c00   RELOCATION_MATCH PASS   EventGetState
+00c35ca0   MATCH            PASS   CODA_SourceIsPlaying
+01211464   RELOCATION_MATCH PASS   Unwind@01211464
+0121161c   RELOCATION_MATCH PASS   Unwind@0121161c
+01215bad   RELOCATION_MATCH PASS   Unwind@01215bad
+01215bcb   RELOCATION_MATCH PASS   Unwind@01215bcb
+
+WINS: 10
+  006f25a0 RELOCATION_MATCH std::vector<CDefendingCombatantInfo::CProng *, std::allocator<CDefendingCombatantInfo::CProng *>>::?_M_insert_overflow@?$vector@PAVCProng@CDefendingCombatantInfo@@V?$allocator@PAVCProng@CDefendingCombatantInfo@@@std@@@std@@IAEXPAPAVCProng@CDefendingCombatantInfo@@ABQAV34@ABU__true_type@2@I_N@Z
+  008077b0 RELOCATION_MATCH CThingFilter_ViableProjectileAimingTarget::??RCThingFilter_ViableProjectileAimingTarget@?A0x5cbdcd6b@@QBE_NABVCThing@@@Z
+  009c7150 RELOCATION_MATCH std::vector<CFileInstaller::CBufferChunk, std::allocator<CFileInstaller::CBufferChunk>>::?erase@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEPAVCBufferChunk@CFileInstaller@@PAV34@0@Z
+  00c10ba0 RELOCATION_MATCH CSoundEventManager::?GetSampleRate@CSoundEventManager@@UAEHXZ
+  00c11c00 RELOCATION_MATCH CSoundEventManager::?EventGetState@CSoundEventManager@@UAEHI@Z
+  00c35ca0 MATCH _global::_CODA_SourceIsPlaying@4
+  01211464 RELOCATION_MATCH _global::Unwind@01211464
+  0121161c RELOCATION_MATCH _global::Unwind@0121161c
+  01215bad RELOCATION_MATCH _global::Unwind@01215bad
+  01215bcb RELOCATION_MATCH _global::Unwind@01215bcb
+addr       parity           behav  name
+00726610   RELOCATION_MATCH PASS   for_each
+00953960   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bd8a10   WARN STANDIN_LEAF ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@Z (catalog std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>::_M_erase; names another function)
+00bd8a10   RELOCATION_MATCH PASS   _M_erase
+00c114b0   RELOCATION_MATCH PASS   EventRelease
+00c1c030   RELOCATION_MATCH PASS   GetSampleRate
+00c35d50   RELOCATION_MATCH PASS   CODA_SourceReleaseQueue
+0121153c   RELOCATION_MATCH PASS   Unwind@0121153c
+01215b9a   RELOCATION_MATCH PASS   Unwind@01215b9a
+01215bb8   RELOCATION_MATCH PASS   Unwind@01215bb8
+
+WINS: 9
+  00726610 RELOCATION_MATCH std::??$for_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseIfTooClose@@@std@@YI?AVCApplyAdditionalPlayerImpulseIfTooClose@@PAPAVCThingCreatureBase@@0V1@@Z
+  00953960 RELOCATION_MATCH CCreatureAction_DragonTakeOffIntoFlying::??_GCCreatureAction_DragonTakeOffIntoFlying@@UAEPAXI@Z
+  00bd8a10 RELOCATION_MATCH std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>::?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@Z
+  00c114b0 RELOCATION_MATCH CSoundEventManager::?EventRelease@CSoundEventManager@@UAEXI@Z
+  00c1c030 RELOCATION_MATCH CAudioResources::?GetSampleRate@CAudioResources@@QAEHXZ
+  00c35d50 RELOCATION_MATCH _global::_CODA_SourceReleaseQueue@4
+  0121153c RELOCATION_MATCH _global::Unwind@0121153c
+  01215b9a RELOCATION_MATCH _global::Unwind@01215b9a
+  01215bb8 RELOCATION_MATCH _global::Unwind@01215bb8

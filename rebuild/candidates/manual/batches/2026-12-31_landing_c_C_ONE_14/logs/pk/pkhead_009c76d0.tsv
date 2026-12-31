@@ -1,0 +1,4 @@
+# leaf ?DeallocateMemory@?$CArray@USStringPair8@@@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$CArray@USStringPair8@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$Exchange@PAUSStringPair8@@@@YAPAUSStringPair8@@AAPAU0@PAU0@@Z

@@ -1,5 +1,5 @@
 // CThingFilter_ViableProjectileAimingTarget::operator()(CThing* thing) -- rejects things of class 0x0D and things whose creature sub-def has the +0xe4 flag set (the ghost flag), accepts everything else
-// Leaf: ??RCThingFilter_ViableProjectileAimingTarget@@QBE_NPAVCThing@@@Z
+// Leaf: ??RCThingFilter_ViableProjectileAimingTarget@?A0x5cbdcd6b@@QBE_NABVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008077B0, length 114 bytes (+ int3 padding).
 // Callees: CDefClassBase::GetSubDef<T>(CDefPointer<const T>*) @ 0x00485815 (manifest names a propagated CAbilityDef instantiation),
 // the defs' slot 1 (Delete) on release.
@@ -17,6 +17,9 @@
 #define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
 #define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
 #define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
@@ -24,30 +27,22 @@
 #include "engine/CDefinitionManager.h"
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
 #include "engine/CDefClassBase_GetSubDef.h"
-class CThing;
-struct CThingBase {
-    unsigned char _pad00[0x10];
-    unsigned char m_class;                      // +0x10
-    unsigned char _pad11[0x70 - 0x11];
-    CDefClassBase* PDef;                        // +0x70 (CDefPointer object)
-};
-struct CThingFilter_ViableProjectileAimingTarget {
-    bool operator()(CThing* thing) const;
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+namespace {
+class CThingFilter_ViableProjectileAimingTarget {
+public:
+    bool operator()(const CThing& thing) const;
 };
 
-bool CThingFilter_ViableProjectileAimingTarget::operator()(CThing* pthing) const
+bool CThingFilter_ViableProjectileAimingTarget::operator()(const CThing& thing) const
 {
-    CThingBase* thing = (CThingBase*)pthing;
-    if (thing->m_class == 0x0d)
+    if (thing.GetType() == 0x0d)
         return false;
-    CDefClassBase* thingDef = thing->PDef;
     CDefPointer<const CCreatureDef> def;
-    if (thingDef)
-        ++thingDef->IVRefCount;
-    bool got = thingDef->GetSubDef(&def);
-    if (thingDef && --thingDef->IVRefCount == 0)
-        thingDef->Delete();
-    if (got && def->AGhostIsWhatIBe)
+    bool has_def = thing.GetPBaseDef()->GetSubDef(&def);
+    if (has_def && def->AGhostIsWhatIBe)
         return false;
     return true;
+}
 }

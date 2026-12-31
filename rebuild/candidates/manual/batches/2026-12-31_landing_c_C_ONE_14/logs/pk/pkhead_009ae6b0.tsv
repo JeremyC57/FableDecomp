@@ -1,0 +1,8 @@
+# leaf ?ClearDefsForRecompile@CDefinitionManager@@IAEXABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?IsEmpty@CCharString@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?c_str@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CCountedPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CCountedPointer@@QAE@XZ
+NEQ	NEQ	00704580	b	pickany	54	72	n	n	??4CCountedPointer@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	?Pass@CDefEntry@@SA?AUCCountedPointer@@U2@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CDefKey@@QAE@XZ

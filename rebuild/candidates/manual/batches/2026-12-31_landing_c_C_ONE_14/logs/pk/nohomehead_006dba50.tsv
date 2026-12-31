@@ -1,0 +1,8 @@
+??0?$CPersistTraits@J@@QAE@XZ
+??0?$pair@$$CBJVCDefString@@@std@@QAE@ABJABVCDefString@@@Z
+??0?$pair@JVCDefString@@@std@@QAE@XZ
+?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+?ReadCount@@YAXAAVCMemoryDataInputStream@@PAJ@Z
+?TransferBinaryIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefString@@@Z
+?clear@?$map@JVCDefString@@U?$less@J@std@@@std@@QAEXXZ

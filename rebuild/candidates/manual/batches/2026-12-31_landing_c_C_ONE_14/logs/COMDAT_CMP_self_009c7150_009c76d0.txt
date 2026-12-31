@@ -1,0 +1,7 @@
+selection	2	2	same
+size	76	76	same
+value	0	0	same
+bytes	43c0197b95b4a966d2d26ded13ef3c0400562ca6	43c0197b95b4a966d2d26ded13ef3c0400562ca6	same
+relocs	1	1	same
+  reloc	+3d	type 20	??$__destroy_aux@PAVCBufferChunk@CFileInstaller@@@std@@YIXPAVCBufferChunk@CFileInstaller@@0ABU__false_type@0@@Z
+IDENTICAL

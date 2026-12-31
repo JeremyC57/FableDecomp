@@ -9,7 +9,7 @@
 //   FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE) are plain inline; VC7.1 expands both here at its default threshold (NF145 sweep:
 //   MATCH with no inline control; the nf140 FABLE_FORCEINLINE is gone from the header).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009C6D60, length 123 bytes (padded to 128).
-// Leaf: ?__destroy_aux@std@@YIXPAVCBufferChunk@CFileInstaller@@0ABU__false_type@1@@Z
+// Leaf: ??$__destroy_aux@PAVCBufferChunk@CFileInstaller@@@std@@YIXPAVCBufferChunk@CFileInstaller@@0ABU__false_type@0@@Z
 // Label: the catalog "_Destroy_range<std::allocator<CFileInstaller::CBufferChunk>>" names the element correctly: the
 // stride is 8 = Ego_r.pdb CBufferChunk {Mem +0, Used +4}; as an STLport out-of-line body it is `__destroy_aux(first,
 // last, const __false_type&)` (nine callers in the CFileInstaller code, 0x009C52E7 ...).
@@ -19,32 +19,20 @@
 // Globals: the global allocator @ 0x013CAA90 and its destroy-when-empty flag @ 0x013CAA94.
 // Shape: the chunk destructor tests Mem and calls the landed GFFreeFromGlobalAllocator body (0x009A4350) inline, whose
 // own null test survives (`test esi,esi` twice) because it sits after the lock call.
-#include "fable_compiler.h"
-// NF140 (q4197 / q4198): the allocation is the inline public static CMemoryAllocator::Allocate(size, flags) of engine/CMemoryAllocator.h
-// (Ego_r.pdb / FableWin.pdb ?Allocate@CMemoryAllocator@@SIPAXKK@Z, inline in release): ?Create@CMemoryAllocator@@KIXXZ 0x009F2870, the protected
-// statics ?EnterSynchronisation@CMemoryAllocator@@KIXXZ 0x009F2000 / ?LeaveSynchronisation@CMemoryAllocator@@KIXXZ 0x009F2010 (both PDBs),
-// PMemoryAllocator 0x013CAA90 and InternalAllocate 0x009F2A40, as the landed 0x009A3640 binds them.
-// NF140 (q4197 / q4198): the frees are the inline public static CMemoryAllocator::Deallocate(block) (FableWin.pdb ?Deallocate@CMemoryAllocator@@SIXPAX@Z,
-// out of line at 0x009A4350; engine/CMemoryAllocator.h opt-in FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE, the body of the landed 0x009F2B20).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCOMPRESSORZLIB
+#define FABLE_RETAIL_CACOMPRESSOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
 #include "engine/CMemoryAllocator.h"
-class CFileInstaller { public:
-    class CBufferChunk { public:                          // Ego_r.pdb, 8 bytes
-        unsigned char* Mem;                        // +0x00
-        bool           Used;                       // +0x04
-        ~CBufferChunk()
-        {
-            if (Mem)
-                CMemoryAllocator::Deallocate(Mem);
-        }
-    };
-};
-namespace std {
-struct __false_type { };
-template <class T> inline void _Destroy(T* p) { p->~T(); }
-void __fastcall __destroy_aux(CFileInstaller::CBufferChunk* first, CFileInstaller::CBufferChunk* last, const __false_type&)
+#include "stlport/fable_containers.h"
+#include "engine/CFileInstaller.h"
+inline CFileInstaller::CBufferChunk::~CBufferChunk()
 {
-    for (; first != last; ++first)
-        _Destroy(&*first);
+    if (Mem)
+        CMemoryAllocator::Deallocate(Mem);
 }
-}
+template void std::__destroy_aux<CFileInstaller::CBufferChunk*>(CFileInstaller::CBufferChunk*, CFileInstaller::CBufferChunk*, const std::__false_type&);

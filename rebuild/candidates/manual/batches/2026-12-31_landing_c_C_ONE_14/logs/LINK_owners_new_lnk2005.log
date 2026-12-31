@@ -1,0 +1,17 @@
+01211464.obj : error LNK2005: "public: virtual int __thiscall CSoundEventManager::GetSampleRate(void)" (?GetSampleRate@CSoundEventManager@@UAEHXZ) already defined in 00c10ba0.obj
+01211518.obj : error LNK2005: "public: virtual void __thiscall CSoundEventManager::EventSetGain(unsigned int,float)" (?EventSetGain@CSoundEventManager@@UAEXIM@Z) already defined in 00c113b0.obj
+0121152a.obj : error LNK2005: "public: virtual void __thiscall CSoundEventManager::EventSetPitch(unsigned int,float)" (?EventSetPitch@CSoundEventManager@@UAEXIM@Z) already defined in 00c11430.obj
+0121153c.obj : error LNK2005: "public: virtual void __thiscall CSoundEventManager::EventRelease(unsigned int)" (?EventRelease@CSoundEventManager@@UAEXI@Z) already defined in 00c114b0.obj
+01211560.obj : error LNK2005: "public: virtual void __thiscall CSoundEventManager::EventSetPan(unsigned int,float)" (?EventSetPan@CSoundEventManager@@UAEXIM@Z) already defined in 00c115d0.obj
+01211572.obj : error LNK2005: "public: virtual float __thiscall CSoundEventManager::EventGetPosition(unsigned int,int &)" (?EventGetPosition@CSoundEventManager@@UAEMIAAH@Z) already defined in 00c11650.obj
+0121161c.obj : error LNK2005: "public: virtual int __thiscall CSoundEventManager::EventGetState(unsigned int)" (?EventGetState@CSoundEventManager@@UAEHI@Z) already defined in 00c11c00.obj
+012133f6.obj : error LNK2005: "public: class CString __thiscall CCodaPlayback::GetStatus(void)" (?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ) already defined in 00c27760.obj
+012133fe.obj : error LNK2005: "public: class CString __thiscall CCodaPlayback::GetStatus(void)" (?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ) already defined in 00c27760.obj
+01213406.obj : error LNK2005: "public: class CString __thiscall CCodaPlayback::GetStatus(void)" (?GetStatus@CCodaPlayback@@QAE?AVCString@@XZ) already defined in 00c27760.obj
+01213429.obj : error LNK2005: "public: virtual void __thiscall CCodaPlayback::GetPlayProgress(struct CPanel *,struct SPlayProgress *)" (?GetPlayProgress@CCodaPlayback@@UAEXPAUCPanel@@PAUSPlayProgress@@@Z) already defined in 00c27890.obj
+01215b9a.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer::~CCodaFrameStreamer(void)" (??1CCodaFrameStreamer@@UAE@XZ) already defined in 00c49650.obj
+01215ba2.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer::~CCodaFrameStreamer(void)" (??1CCodaFrameStreamer@@UAE@XZ) already defined in 00c49650.obj
+01215bad.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer::~CCodaFrameStreamer(void)" (??1CCodaFrameStreamer@@UAE@XZ) already defined in 00c49650.obj
+01215bb8.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer::~CCodaFrameStreamer(void)" (??1CCodaFrameStreamer@@UAE@XZ) already defined in 00c49650.obj
+01215bc3.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer::~CCodaFrameStreamer(void)" (??1CCodaFrameStreamer@@UAE@XZ) already defined in 00c49650.obj
+01215bcb.obj : error LNK2005: "public: virtual __thiscall CCodaFrameStreamer::~CCodaFrameStreamer(void)" (??1CCodaFrameStreamer@@UAE@XZ) already defined in 00c49650.obj

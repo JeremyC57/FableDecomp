@@ -1,0 +1,11 @@
+# leaf ??$GFSerialiseMapBinaryIn@VCDefString@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCDefString@@U?$less@J@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	121	-	n	n	?ReadCount@@YAXAAVCMemoryDataInputStream@@PAJ@Z
+EQ	EQ	0040fe60	a,b,c	pickany	129	129	y	y	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefString@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@?$map@JVCDefString@@U?$less@J@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$pair@JVCDefString@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@$$CBJVCDefString@@@std@@QAE@ABJABVCDefString@@@Z

@@ -1,0 +1,60 @@
+orphan check: 53 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13177 live self addresses added)
+orphan check: 53 symbols lose their last address
+orphan check: operator ??RCThingFilter_ViableProjectileAimingTarget@@QBE_NPAVCThing@@@Z: 3 class-token rows, 3 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 41486 landed candidate objects
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: _CODA_IsSourcePlaying@4 _ReleaseSource_00c49650@4
+orphan check: preprocessor cache 42367 hits, 3221 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 41336 hits (4102 of them thin rows read from their unit), 150 compiled ($S/orphan_cache)
+  ??$GFSerialiseMapBinaryIn@VCDefString@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCDefString@@U?$less@J@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__find_if@V?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@VCIsEventOfTypeAfterFrame@NEntityEvents@@@std@@YI?AV?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@V1@0VCIsEventOfTypeAfterFrame@NEntityEvents@@ABUinput_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CRetailVector@VC3DVector@@@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDefKeyData@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CRetailTree_00bd8b30@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4SVector0C_0@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4SVector0C_18@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4SVector0C_C@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4SVectorA@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4SVectorB@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4SVectorC@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??ACDefMap@@QAEPAUCCountedPointer@@ABUCDefKey@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCThingFilter_ViableProjectileAimingTarget@@QBE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_Base_Initialise@@YIXPAUCCreatureAction_Base@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearHandles@CEnginePrimitiveOcclusionInfo@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CRetailTree_00bd8b30@@QAEPAUnode@1@PAU21@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_PairLongCountedPointer_00828cd0@@YIPAUSPairLongCountedPointer@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_PairPSCTypeComponentInstance_00af6ed0@@YIPAUPairPSCTypeComponentInstance@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_SThingPointerRecord10_00748af0@@YIPAUSThingPointerRecord10@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeallocateMemory@?$CArray@USStringPair8@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DeallocateMemory@CBufferChunkArray@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyRange@@YIXPAUSStringPair8@@0ABUSAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyRange_009c6d60@@YIXPAUCBufferChunk_009c7150@@0ABUCRetailAllocator_009c7150@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@?$CArray@USStringPair8@@@@QAEXPAUSStringPair8@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_00bd8b30@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00bd8a10@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CObservable@@QAEPAUCObserver@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CObservable_00c114b0@@QAEPAUCObserver_00c114b0@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CObservable_00c11650@@QAEPAUCObserver_00c11650@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CObservable_00c11c00@@QAEPAUCObserver_00c11c00@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CSoundEventSet@@QAEPAUCObserver@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindInChildThenSelf@CLookupOwner_00c21e20@@QAEPAUCObject@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Get@CTarget_00c10ba0@@QAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDefaultRate@CAudioDevice@@QAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Move_CountedPointer_00a46460@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Move_CountedPointer_00aa8f40@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@CBufferChunkArray@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Uninitialise@@YGXPAUCMarkedBufferOwner_00c43810@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteBinary@CSplinePosParamData@NParticleEngine@@QAEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteBinary@CSplineRandomOffsetData@NParticleEngine@@QAEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteToFile@CSplinePosParamData@@QBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$map@JVCDefString@@U?$less@J@std@@@std@@QAEXPAU_Rb_tree_node_base@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@CContractionMultimap@QuadricOptimiserInternals@@QAEXPAUCTreeNode@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCBufferChunk@CFileInstaller@@@std@@QAEXPAVCBufferChunk@CFileInstaller@@IABV34@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Move@@YIPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@00ABUSMoveTag@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__destroy_aux@std@@YIXPAVCBufferChunk@CFileInstaller@@0ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@VCBufferChunk@CFileInstaller@@@std@@QAEPAVCBufferChunk@CFileInstaller@@PAV34@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CRetailVector_CBufferChunk@@QAEPAUCBufferChunk_009c7150@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fn_009baa70@@YIXPAUIC@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?for_each@@YI?AVCApplyAdditionalPlayerImpulseIfTooClose@@PAPAVCThingCreatureBase@@0V1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$map@JVCDefString@@U?$less@J@std@@@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2@ABU?$pair@$$CBJVCDefString@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  _CODA_IsSourcePlaying@4: 0 landed objects define or reference it, 0 not cleared
+  _ReleaseSource_00c49650@4: 0 landed objects define or reference it, 0 not cleared

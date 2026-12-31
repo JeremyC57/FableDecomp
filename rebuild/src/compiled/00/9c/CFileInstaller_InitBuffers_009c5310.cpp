@@ -12,55 +12,26 @@
 // BufferChunkSize +0x64, NoBufferChunks +0x68. CBufferChunk = {Mem, Used, IsInput} (8 bytes).
 // Shape: the allocation as in the landed AllocVirtual 0x00BD9AF0 (inlined): the block is homed in the dead chunkSize argument slot
 // across the unlock, the element store re-reads BufferChunks' first pointer; the unsigned count loop (`jbe`/`jb`).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCOMPRESSORZLIB
+#define FABLE_RETAIL_CACOMPRESSOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
 #include "fable_compiler.h"
-// NF140 (q4197 / q4198): the allocation is the inline public static CMemoryAllocator::Allocate(size, flags) of engine/CMemoryAllocator.h
-// (Ego_r.pdb / FableWin.pdb ?Allocate@CMemoryAllocator@@SIPAXKK@Z, inline in release): ?Create@CMemoryAllocator@@KIXXZ 0x009F2870, the protected
-// statics ?EnterSynchronisation@CMemoryAllocator@@KIXXZ 0x009F2000 / ?LeaveSynchronisation@CMemoryAllocator@@KIXXZ 0x009F2010 (both PDBs),
-// PMemoryAllocator 0x013CAA90 and InternalAllocate 0x009F2A40, as the landed 0x009A3640 binds them.
 #include "engine/CMemoryAllocator.h"
+#include "engine/CFileInstaller.h"
 extern "C" __declspec(dllimport) void* __stdcall GlobalAlloc(unsigned int flags, unsigned long bytes);   // IAT 0x0143FDD4
-
-
-
-struct CBufferChunk {
-    unsigned char* Mem;                            // +0x00
-    bool           Used;                           // +0x04
-    bool           IsInput;                        // +0x05
-};
-
-struct CBufferChunkArray {                         // retail CArray<CFileInstaller::CBufferChunk>: first / last / end
-    CBufferChunk* m_pFirst;
-    CBufferChunk* m_pLast;
-    CBufferChunk* m_pEnd;
-    void Resize(unsigned long count);              // 0x009C7850
-};
-
-struct CRITICAL_SECTION_Fable { unsigned char _body[0x18]; };
-
-class CFileInstaller { public:
-    virtual void v00();
-    CRITICAL_SECTION_Fable CriticalSection;        // +0x04
-    CBufferChunkArray      BufferChunks;           // +0x1c
-    unsigned char*         PReadBuffer;            // +0x28
-    unsigned char*         PWriteBuffer;           // +0x2c
-    long                   AvailableBuffers;       // +0x30
-    unsigned char          _pad34[0x30];
-    unsigned long          BufferChunkSize;        // +0x64
-    unsigned long          NoBufferChunks;         // +0x68
-    void ClearBuffers();                           // 0x009C5110
-    protected:
-    void InitBuffers(unsigned long chunkSize, unsigned long chunkCount);
-    public:
-};
 
 void CFileInstaller::InitBuffers(unsigned long chunkSize, unsigned long chunkCount)
 {
     BufferChunkSize = chunkSize;
     NoBufferChunks = chunkCount;
     ClearBuffers();
-    BufferChunks.Resize(chunkCount);
+    BufferChunks.resize(chunkCount);
     for (unsigned long i = 0; i < chunkCount; ++i)
-        BufferChunks.m_pFirst[i].Mem = (unsigned char*)CMemoryAllocator::Allocate(chunkSize, 0);
+        BufferChunks.begin()[i].Mem = (unsigned char*)CMemoryAllocator::Allocate(chunkSize, 0);
     AvailableBuffers = chunkCount;
     PReadBuffer = (unsigned char*)GlobalAlloc(0, chunkSize);
     PWriteBuffer = (unsigned char*)GlobalAlloc(0, chunkSize);

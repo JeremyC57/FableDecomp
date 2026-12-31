@@ -12,17 +12,14 @@
 // The scoped-lock shape of `2026-10-14_linux_i1117` with a returned result kept in esi across the
 // lock's destructor. The manifest label is propagated; the class is named by address.
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+#define FABLE_RETAIL_CAUDIORESOURCES_GETSAMPLERATE_DECL
 #include "libpk/CSoundEventManager.h"
+#include "libpk/CAudioResources.h"
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
-
-
-struct CTarget_00c10ba0 {
-    void* Get();                           // 0x00C1C030
-};
 
 int CSoundEventManager::GetSampleRate()
 {
     PKCProtectionInstance lock(&g_soundSystemLock);
-    return (int)reinterpret_cast<CTarget_00c10ba0*>(Resources)->Get();
+    return reinterpret_cast<CAudioResources*>(Resources)->GetSampleRate();
 }

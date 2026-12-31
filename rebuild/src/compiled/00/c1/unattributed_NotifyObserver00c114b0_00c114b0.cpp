@@ -12,32 +12,19 @@
 // The one-argument form of the observer notification of `2026-10-14_linux_i1116`. The manifest
 // label is propagated; the class is named by address.
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
+#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG
+#define FABLE_RETAIL_CSOUNDEVENTGROUP
 #include "libpk/CSoundEventManager.h"
+#include "libpk/CSoundEventGroup.h"
+#include "libpk/CSoundEventSet.h"
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
-
-struct CInventory_00c114b0;
-struct CObserver_00c114b0 {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void Notify(CInventory_00c114b0* source);   // slot 4
-};
-
-struct CObservable_00c114b0 {
-    long m_a;
-    CObserver_00c114b0* Find(void* key);   // 0x00C21E20
-};
-
-struct CInventory_00c114b0 {
-    unsigned char _pad[0x2c];
-    CObservable_00c114b0 m_observable;     // +0x2c
-};
-
 void CSoundEventManager::EventRelease(unsigned int handle)
 {
-    CInventory_00c114b0* self = reinterpret_cast<CInventory_00c114b0*>(this);   // the landed layout view of this row
     PKCProtectionInstance lock(&g_soundSystemLock);
-    CObserver_00c114b0* observer = self->m_observable.Find((void*)handle);
-    if (observer)
-        observer->Notify(self);
+    CSoundEvent* event = reinterpret_cast<CSoundEventSet*>(EventSetStorage)->FindInChildThenSelf(handle);   // the shared class gives the set as bytes in this branch
+    if (event)
+        event->EventRelease(this);
 }

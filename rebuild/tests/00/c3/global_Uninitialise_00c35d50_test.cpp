@@ -14,10 +14,10 @@ static char g_dirt; static void FillStack() { char b[4096]; memset(b, 0x5a, size
 // a callee that throws before the function has set its first exception state: the exception has to come through and nothing may be destroyed
 static int g_throw; static void Throw() { if (g_throw) { g_throw = 0; throw 1; } }
 #define THROWS(call) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(""); } while (0)
-struct CMarkedBufferOwner_00c43810; class CSalBuffer; class CCodaSource { public: bool SetBuffer(CSalBuffer*); void ReleaseQueue(); }; void __stdcall Uninitialise(CMarkedBufferOwner_00c43810*); static long g_o[0x80 / 4]; void CCodaSource::ReleaseQueue() { CHECK((void*)this == g_o); Step("q"); } bool CCodaSource::SetBuffer(CSalBuffer* b) { CHECK((void*)this == g_o && !b); Step("b"); return true; }
+class CSalBuffer; class CCodaSource { public: bool SetBuffer(CSalBuffer*); void ReleaseQueue(); }; extern "C" void __stdcall CODA_SourceReleaseQueue(void*); static long g_o[0x80 / 4]; void CCodaSource::ReleaseQueue() { CHECK((void*)this == g_o); Step("q"); } bool CCodaSource::SetBuffer(CSalBuffer* b) { CHECK((void*)this == g_o && !b); Step("b"); return true; }
 int main()
 {
-    CMarkedBufferOwner_00c43810* o = (CMarkedBufferOwner_00c43810*)g_o; memset(g_o, 0x55, sizeof g_o); g_o[23] = g_o[30] = 0; (Fill(), Uninitialise(o)); ORDER(""); g_o[30] = 1; (Fill(), Uninitialise(o)); ORDER("b"); g_o[23] = 1; (Fill(), Uninitialise(o)); ORDER("q"); g_o[30] = 0; (Fill(), Uninitialise(o)); ORDER("q");
+    void* o = g_o; memset(g_o, 0x55, sizeof g_o); g_o[23] = g_o[30] = 0; (Fill(), CODA_SourceReleaseQueue(o)); ORDER(""); g_o[30] = 1; (Fill(), CODA_SourceReleaseQueue(o)); ORDER("b"); g_o[23] = 1; (Fill(), CODA_SourceReleaseQueue(o)); ORDER("q"); g_o[30] = 0; (Fill(), CODA_SourceReleaseQueue(o)); ORDER("q");
     { int last = 0; Fill(); try { throw 7; } catch (int) { last = 1; } CHECK(last); }   // the function has put the chain of exception frames back
     if (g_bad) { printf("00c35d50_TEST FAIL\n"); return 1; }
     printf("00c35d50_TEST PASS\n");

@@ -1,0 +1,17 @@
+# leaf ?Reset@C3DSkeletalMorph@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+EQ	EQ	00786aa0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAEPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAEPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V1@@std@@YAXPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QAEXPAVC3DSkeletalMorphParameter@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@YAXPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VC3DSkeletalMorphParameter@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00a46460	a,b,c	pickany	115	115	y	y	??$__copy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@@std@@YAPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?erase@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAEPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV3@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?clear@?$vector@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@V?$allocator@V?$CCountedPointer@VC3DSkeletalMorphParameter@@@@@std@@@std@@QAEXXZ

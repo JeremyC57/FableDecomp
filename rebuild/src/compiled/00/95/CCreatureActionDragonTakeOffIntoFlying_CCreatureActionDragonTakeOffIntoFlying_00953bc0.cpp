@@ -10,89 +10,29 @@
 // Layout: PDB (Ego_r) names/types; the TLC CCombatActionBase is 0x114 bytes (PDB 0x12c), so retail offset = PDB - 0x18:
 //   Dest +0x114, StartPos +0x120, PreviousPoint +0x12c, MovementPoints +0x138 (12-byte STLport vector), UsePreviousPoint
 //   +0x144, PEndAction +0x148 (CCountedPointer: Data, Info; the shared CCPPointerInfo keeps RefCount at +0).
-//   Local model: no engine/ header exists for these classes.
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_TYPED_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_COPYCTOR_ONE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
 #include "engine/CCreatureActionBase.h"
-class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
-class CCreatureActionBase;
-class CCombatActionBase : public CCreatureActionBase {
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual void FrameUpdate();
-    virtual void UpdateActionRunningTime();
-    virtual float GetFrameUpdateTime() const;
-    virtual void PerformAction();
-    virtual void Initialise();
-    virtual long GetAnimationIndex() const;
-    virtual float GetTotalTimeSeconds() const;
-    virtual long GetAnimationTransitionInTime() const;
-    virtual long GetAnimDelayTime() const;
-    virtual bool AllowsCombinationAnims() const;
-    virtual bool IsActionReadyForInterruption() const;
-    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
-    virtual unsigned long GetAnimExtraFlags() const;
-    virtual void OnBlowBlocked(bool);
-    virtual C3DVector GetNextPos() const;
-    virtual bool IsStrikeAction() const;
-    virtual bool IsStrikeEvent(long) const;
-    virtual bool IsStrikeEventActive() const;
-    virtual bool IsStrikeEventFinishedBeingActive() const;
-    virtual bool IsToUseRotationInAnimation() const;
-    virtual bool IsToAlignWithGroundNormal() const;
-    virtual bool IsToFaceTarget() const;
-    virtual bool IsToFaceTargetAtStart() const;
-    virtual C3DVector GetActionMovementVector() const;
-    virtual bool IsToPerformActionOnStrike() const;
-    virtual bool IsToHitProneThings() const;
-    virtual float GetIsToFaceTargetCone() const;
-    virtual float GetIsToFaceTargetMinDist() const;
-    virtual CCharString GetStrikeEventHelperName() const;
-    virtual float GetDamageMultiplier() const;
-protected:
-    virtual CCreatureActionBase *Clone() const;
-    virtual void UpdateActionMoveToPos();
-    virtual bool IsVitalStrike() const;
-    virtual bool IsKnockdownStrike() const;
-    virtual bool IsBlockCounter() const;
-    virtual bool IsMeleeFlourish() const;
-    virtual bool IsDecapitatingAttack() const;
-    virtual bool IsBlockable() const;
-    virtual bool IsUsingAnimationMovement() const;
-    virtual bool IsMovementUsingPhysics() const;
-    virtual void InitialiseActionMovement();
-    virtual void FinishAction();
-    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
-    virtual bool IsActionWithStrikeEventHelperName() const;
-    virtual void OnAnimationLoaded();
-public:
-    virtual ~CCombatActionBase();
-    unsigned char _body[0x6c];
-    CCombatActionBase(const CCombatActionBase& other);  // 0x0062F3B0
-};
+#include "engine/CCombatActionBase.h"
 #include "engine/C3DVector.h"
-template<class T> struct CRetailVector {                // STLport vector: begin/end/capacity
-    T* m_first; T* m_last; T* m_end;
-    CRetailVector(const CRetailVector& other);          // C3DVector: 0x006F0810
-};
-#include "engine/CCountedPointer.h"
-class CCreatureAction_DragonTakeOffIntoFlying : public CCombatActionBase {
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual CCreatureActionBase *Clone() const;
-    virtual void Initialise();
-    virtual void FinishAction();
-    virtual bool IsMovementUsingPhysics() const;
-public:
-    C3DVector Dest;                                     // +0x114
-    C3DVector StartPos;                                 // +0x120
-    C3DVector PreviousPoint;                            // +0x12c
-    CRetailVector<C3DVector> MovementPoints;            // +0x138
-    bool UsePreviousPoint;                              // +0x144
-    CCountedPointer<CCreatureActionBase> PEndAction;    // +0x148
-    virtual ~CCreatureAction_DragonTakeOffIntoFlying();
-    CCreatureAction_DragonTakeOffIntoFlying(const CCreatureAction_DragonTakeOffIntoFlying& other);
-};
+#include "engine/CCreatureAction_DragonTakeOffIntoFlying.h"
 CCreatureAction_DragonTakeOffIntoFlying::CCreatureAction_DragonTakeOffIntoFlying(const CCreatureAction_DragonTakeOffIntoFlying& o)
     : CCombatActionBase(o), Dest(o.Dest), StartPos(o.StartPos), PreviousPoint(o.PreviousPoint),
       MovementPoints(o.MovementPoints), UsePreviousPoint(o.UsePreviousPoint), PEndAction(o.PEndAction)

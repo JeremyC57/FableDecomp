@@ -1,0 +1,11 @@
+??$find_if@V?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@VCIsEventOfTypeAfterFrame@NEntityEvents@@@std@@YA?AV?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@V1@0VCIsEventOfTypeAfterFrame@NEntityEvents@@@Z
+??$iterator_category@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@YA?AUbidirectional_iterator_tag@std@@ABV?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@@Z
+??0?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@QAE@PAU?$SListNode@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@@Z
+??0CIsEventOfTypeAfterFrame@NEntityEvents@@QAE@W4EEventType@1@J@Z
+??9?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@QBE_NABV0@@Z
+??C?$CCountedPointer@VCEventBase@NEntityEvents@@@@QBEPAVCEventBase@NEntityEvents@@XZ
+??D?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@QBEAAV?$CCountedPointer@VCEventBase@NEntityEvents@@@@XZ
+??E?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@QAEAAV0@XZ
+??RCIsEventOfTypeAfterFrame@NEntityEvents@@QBE_NABV?$CCountedPointer@VCEventBase@NEntityEvents@@@@@Z
+?begin@?$CEventList@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@QBE?AV?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@XZ
+?end@?$CEventList@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@QBE?AV?$CListIterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@@XZ

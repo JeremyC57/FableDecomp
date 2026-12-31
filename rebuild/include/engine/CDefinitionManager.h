@@ -291,7 +291,15 @@ protected:
     unsigned long DependencyCheckCRC;
     bool UseSafeBinaryFormat;
     unsigned char _pad_0xc1[3];
+#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_CLEARDEFSFORRECOMPILE_ONE
+    // Opt-in (row 0x009AE6B0; needs _INSTANTIATEDEF): the member with its Ego_r.pdb type, same offset and size, and
+    // ?ClearDefsForRecompile@CDefinitionManager@@IAEXABVCCharString@@@Z of FableWin.pdb. No layout change.
+    std::map<unsigned long, CDefPointer<CDefClassBase> > RecompiledDefs;
+    void ClearDefsForRecompile(const CCharString& name);                 // 0x009AE6B0
+#endif
+#ifndef FABLE_RETAIL_CDEFINITIONMANAGER_CLEARDEFSFORRECOMPILE_ONE
     unsigned char RecompiledDefs[12];
+#endif
 #ifdef FABLE_RETAIL_CDEFINITIONMANAGER_SCRAMBLEDEFS_DECL
     // Retail opt-in (row 0x004189C2): declaration of 0x009AC9E0 only, under its decided name and types; off by default, no layout change.
 public:

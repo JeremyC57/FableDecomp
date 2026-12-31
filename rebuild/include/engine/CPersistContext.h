@@ -43,6 +43,10 @@ public:
     const CSymbolMap* PeekPSymbolMap() const { return PSymbolMap; }
 #endif
     void WriteString(const CCharString&);
+#ifdef FABLE_RETAIL_CPERSISTCONTEXT_INITCLEARMODE_ONE
+    // Opt-in (row 0x009BAA70): ?InitClearMode@CPersistContext@@QAEXXZ of Ego_r.pdb and FableWin.pdb. Declaration only, no layout change.
+    void InitClearMode();                                    // 0x009BAA70
+#endif
     enum EMode { MODE_LOAD_TEXT=0,MODE_SAVE_TEXT=1,MODE_LOAD_BINARY=2,MODE_SAVE_BINARY=3,MODE_CLEAR=4 };
 #ifdef FABLE_RETAIL_CPERSISTCONTEXT_ISPARSINGTEXT
     // Retail opt-in (chunk 1018, row 0x0067E290 CDegradableDef::Transfer): Ego_r.pdb / FableWin.pdb ?IsParsingText@CPersistContext@@QBE_NXZ,

@@ -11,38 +11,23 @@
 // Retail bytes:  ... call CObservable::Find ; test eax,eax ; mov ecx,[out] ; jne hit ; mov [ecx],eax ; lea ecx,[esp+4] ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; fld dword ptr [pool] ; pop esi ; ... ret 8 ; hit: mov edx,[eax] ; push ecx ; push esi ; mov ecx,eax ; call [edx+24h] ; fstp dword ptr [out] ; lea ecx,[esp+4] ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; fld dword ptr [out] ; ...
 // The manifest label is propagated; the class is named by address.
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
+#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG
+#define FABLE_RETAIL_CSOUNDEVENTGROUP
+#define FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
 #include "libpk/CSoundEventManager.h"
+#include "libpk/CSoundEventGroup.h"
+#include "libpk/CSoundEventSet.h"
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
-
-struct CInventory_00c11650;
-struct CObserver_00c11650 {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
-    virtual float GetValue(CInventory_00c11650* source, float* out);   // slot 9
-};
-
-struct CObservable_00c11650 {
-    long m_a;
-    CObserver_00c11650* Find(void* key);   // 0x00C21E20
-};
-
-// the pool @ 0x0122DED8 holds 1.0f
-
-struct CInventory_00c11650 {
-    unsigned char _pad[0x2c];
-    CObservable_00c11650 m_observable;     // +0x2c
-};
-
 float CSoundEventManager::EventGetPosition(unsigned int handle, int& loops)
 {
-    CInventory_00c11650* self = reinterpret_cast<CInventory_00c11650*>(this);   // the landed layout view of this row
     PKCProtectionInstance lock(&g_soundSystemLock);
-    CObserver_00c11650* observer = self->m_observable.Find((void*)handle);
-    if (!observer) {
+    CSoundEvent* event = reinterpret_cast<CSoundEventSet*>(EventSetStorage)->FindInChildThenSelf(handle);   // the shared class gives the set as bytes in this branch
+    if (!event) {
         loops = 0;
         return 1.0f;
     }
-    return observer->GetValue(self, reinterpret_cast<float*>(&loops));   // event slot 9
+    return event->GetPosition(this, reinterpret_cast<long*>(&loops));
 }

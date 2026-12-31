@@ -28,8 +28,9 @@ static void SetLookup(bool has, long count)            // count: what others hol
 #pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
 #pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetDefinition@16")
 
-extern "C" bool __fastcall Function(const void* self, void* edx, void* thing);
-#pragma comment(linker, "/alternatename:@Function@12=??RCThingFilter_ViableProjectileAimingTarget@@QBE_NPAVCThing@@@Z")
+// The class stands in an unnamed namespace, so the test includes the row's own source and calls it there.
+#include "../src/compiled/00/80/CThingFilterViableProjectileAimingTarget_operator_008077b0.cpp"
+static bool Function(const void* self, int, const void* thing) { return (*(const CThingFilter_ViableProjectileAimingTarget*)self)(*(const CThing*)thing); }
 int main()
 {
     char self[4], thing[0x80];
