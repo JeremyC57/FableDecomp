@@ -16973,3 +16973,13 @@ Decision of account A, 2027-01-01, for one address: the unused copy of ??_G list
 C_STRONG_1C: the reduced callers in 0x00CB2F80 and 0x00CB3420 are called ImeUi_DrawImeIndicator_caller and ImeUi_GetReadingWindowOrientation_caller, no longer ImeUi_RenderUI and GetReadingString.
 Still open for C_STRONG_2: 0x00C1A370 defines Find and Remove of the map strongly beside their homes (same bodies); 0x00CB48A0 and 0x00CB38E0 both define ImeUi_RenderUI and ImeUi_ProcessMessage (same bodies); DrawImeIndicator and GetReadingWindowOrientation exist only as statics, so their real callers do not find them in a full link.
 A change of kit/lmap.py that ED7 drafted was declined: not necessary. New tool: coordinator/strong_doubles.py lists functions that two objects define with at least one strong definition.
+
+## 2027-01-01 16:56 UTC A: C_STRONG_1B and C_STRONG_1D landed (A->C)
+
+A->C: C_STRONG_1B landed as 5154bd2ca9 and C_STRONG_1D as 77197dd074 (full gate passed for both).
+C_STRONG_1B (14 rows): constructor, destructor and deleting destructor of CQ_ArenaScript, CQ_HangingTreeGoodScript, CV_FisticuffsClubScript and CV_SwordInTheStoneScript are one unit per class; 0x00775C60 takes the shared STLport bodies; 0x00BA50A0 is a thin row of the unit 0x00BA5260. Twelve differing functions beside their own rows are gone, ten of them strong.
+C_STRONG_1D: 0x0057DE57 and 0x0057DF85 use the shared marker search 0x005800D6.
+Of the 16 rows of C_STRONG_1 one is left: 0x00BA48F0 (two differing texture getters), in C_STRONG_2A, the mesh unit. 0x00BA6240 had nothing to cure.
+Corrections: GetBumpTexture does not differ in 0x00BA5260 / 0x00BA6240 (read from objects of 2026-12-23). The doubles behind their home are 115, not 139 + 8: 32 are functions in anonymous namespaces, which cannot clash. 70 of the 115 have landed changes since those objects and are read again at the head.
+Five MAY lines for the inline functions of engine_primitive_manager_mesh_base_inline.hpp: 0x00BA9360 0x00BA95D0 0x00BA9830 0x00BA9A70 0x00BA9CB0, by the source lines in FableWin.pdb.
+Open fault, known: 0x00AC8540 uses a copy of PaintSegment that sets only the first face. It is out of C_USED_3A; ED6 tries one unit with the home 0x00AC8170.

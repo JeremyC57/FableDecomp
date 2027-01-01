@@ -6833,3 +6833,5 @@ date	account	item	kind	status	note
 2027-01-01	A	00ba6240	naming	claimed	C_STRONG_2A (ED7): joins the mesh unit
 2027-01-01	A	01216f40,01216f48,01217080,01217088	naming	released	not needed in C_USED_3A: their text does not change
 2027-01-01	A	00ac8170	naming	claimed	C_USED_3B (ED6): one unit with 0x00AC8540
+2027-01-01	A	0057de57,0057df85	naming	landed	C_STRONG_1D (ED7), 77197dd074
+2027-01-01	A	engine/CTCHeroStats.h	naming	released	C_STRONG_1D landed
