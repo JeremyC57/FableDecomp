@@ -1,0 +1,23 @@
+"""leftL1.py : follow-up lines in LEFT.tsv of C_ONE_LEFT1 (owner target X P reason) and in keep/ED6/LEFTOVERS.tsv; repeatable"""
+import os
+S=os.environ['S']; EQ='??8?$CBasicString@D@@QBE_NPBD@Z'; CP='??$__copy@PAV?$CArray@J@@PAV1@H@std@@YIPAV?$CArray@J@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z'
+VS='??_GCVertexShaderInput@@UAEPAXI@Z'; FI='??$fill@PAUCThemeChannel@CIDrawEnvironmentParams@@U12@@std@@YIXPAUCThemeChannel@CIDrawEnvironmentParams@@0ABU12@@Z'; PR='??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ'
+R=[('0092ae70','0138cba8','?LookFov@@3MA','_LookFov','second name of the address: LookAtLeaderBoard is the third function of the file with the static float LookFov (all three PDBs); it has to join the unit of 0x0092A8A0')]
+R+=[(a,'006b6560',FI,FI,'the unit 0x006B6B30 holds a copy of 42 bytes that copies words; Fable.exe has 37 bytes and calls operator= 0x006B6180; used. 0x006B6560 and the name of 0x006B6180 wait for it') for a in ('006b6b30','006b5b80','006b6590')]
+R+=[(a,'00cd27b4',PR,PR,'used copy of 78 bytes with ~CScriptGameResourceObjectScriptedThingBase expanded; Fable.exe has 19 bytes and calls 0x007E74D0. 0x00CD27B4 and 0x00CD2C1E wait for it') for a in '00d11930 00d2d930 00d4dea0 00d52e90 00d58490 00d5ae70 00d5e0c0'.split()]
+R+=[('0044a070','004498c0','?GetPlayer@CPlayerManager@@QAEPAVCPlayer@@J@Z','?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z','with the right name its copy (73 bytes, equal) meets the strong home 0x004498C0, an ordinary function of player_manager.cpp; home and row need one unit or one shared body'),
+ ('007a3bc0','00453554','??0CDamageMap@@QAE@XZ','??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ','with the shared class the row gains unused speed-form copies of the map constructor chain (27 and 56 bytes, homes 0x004512B6 with 22 and 0x00451A9C with 42); they need a size region around specialisations')]
+R+=[(a,'004115a0',EQ,EQ,'used copy that calls Compare (%d bytes, home 88 with Compare expanded); same result'%n) for a,n in (('005a04f7',19),('0059b79a',19),('0065a075',22))]
+R+=[('005c2118','004115a0',EQ,EQ,'unused copies of other forms in 71 objects of 4390cc42b0: 20 bytes in 60, 19 in 8, 22 in 1, 52 in 2 (list: logs/forms_004115a0.txt). The forms of 19, 20 and 22 bytes call Compare and give the same result as the home; the 52-byte form in 0x00475026 and 0x0047550F reads the text through one more pointer, like CCharString::operator==, and does something else')]
+R+=[(a,'00af72d0',CP,CP,'unused copy of 74 bytes that copies three words; Fable.exe has 66 bytes and calls vector<long>::operator=') for a in '00afcc30 00afe910 00b03ca0 00b1f200'.split()]
+R+=[(a,'00ab4690',VS,VS,'unused copy of 80 bytes with the destructor expanded; Fable.exe has 30 bytes and calls 0x00A5EB70') for a in ('00a98760','00a987b0')]
+R+=[('00b806d0','01436e68','-','?GPSimulationManager@NEngineInternal@@3PAVCEngineSimulationManager@@A','only the test: it has a variable of its own with the old name g_pEngineSimulationManager'),
+ ('00bfea30','00bfea30','-','-','left as it is (coordinator)'),('00c2d0c0','00c2d0c0','-','-','the basis of its name is to be written down'),
+ ('0075bf80','0075bf80','-','?GetAnimFilter@CModeBlock@@','candidate for CModeBlock::GetAnimFilter, the name that 0x00406880 had by mistake; the class table that holds 0x01269A90 has to be read first'),
+ ('006d7430','006d7430','?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z','?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@ABEJM@Z','a local class writes the member public; the PDBs and the shared header have it private'),('006d77c0','006d77c0','?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z','?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@ABEJM@Z','a local class writes the member public; the PDBs and the shared header have it private'),('006d8580','006d8580','?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z','?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@ABEJM@Z','a local class writes the member public; the PDBs and the shared header have it private')]
+p=S+'/codex_review/kits/C_ONE_LEFT1/LEFT.tsv'; T=open(p).read(); n=''.join('\t'.join(q)+'\n' for q in R if '\t'.join(q[:2]) not in T); open(p,'w').write(T.rstrip('\n')+'\n'+n)
+p=S+'/keep/ED6/LEFTOVERS.tsv'; T=open(p).read(); m=''
+for a,h,o,nw,w in R:
+    l='\t'.join((h,'C_ONE_LEFT1',nw,'%s <%s>'%(o,a),'part 2',w))+'\n'
+    if l not in T: m+=l
+open(p,'w').write(T.rstrip('\n')+'\n'+m); print('LEFT lines',n.count('\n'),'LEFTOVERS lines',m.count('\n'))

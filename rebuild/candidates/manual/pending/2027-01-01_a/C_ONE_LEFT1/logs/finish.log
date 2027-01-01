@@ -1,0 +1,41 @@
+CATALOG_EDITS.tsv
+DESCRIPTIVE.tsv
+EXPECTED_MOVES.tsv
+HOME_CHANGE.tsv
+LABELS.tsv
+MANIFEST_RELABEL.tsv
+MODEL_TESTS.tsv
+ORACLE_EDITS.tsv
+== tests
+KIT_TESTS C_ONE_LEFT1 47 rows, 0 not PASS
+== owner link (7b)
+OWNLINK C_ONE_LEFT1: 47 owner objects: new rc=145 LNK2005/LNK1169 lines=31; HEAD rc=145 LNK2005/LNK1169 lines=20; gained 11
+??0CVertexShaderInput@@QAE@XZ
+?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@@Z
+?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z
+?DeleteAllDecals@CParticleSystem@NParticleEngine@@QAEXXZ
+?DeleteAllParticles@CParticleSystem@NParticleEngine@@QAEXXZ
+?DrawMap@CMiniMapDisplay@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z
+?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+?IsThingAsPosBeingDrawn@CMiniMapDisplay@@QBE_NABVC3DVector@@@Z
+?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
+?PushUpManualCameraList@CGameCameraManager@@QAEXXZ
+?RenderBackground@CEngineWaterRenderer@@AAEXM@Z
+== handover
+rc 0
+strong-definition pre-check: 47 row objects, 236 self hits compiled, 0 clashes, 17 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+new-self check (S2_CST-2): 15 new selves (0 homes define no copy, 0 anonymous-namespace), 704 candidate objects read (25 landed compiled, 0 not compilable), 30 define the self: 30 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies lis
+CALLTARGETS C_ONE_LEFT1: 645 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 1 rows not read, 0 reviewed, 0 funclet rows left out
+SLOT_CHECK OK: 0 generated rows, 0 in class-table slots, 0 with a real or possible name
+class tables with the kit's name tables: 16 objects, 0 bad
+== pk
+PKGATE C_ONE_LEFT1 PASS
+vthead C_ONE_LEFT1: 16 objects, 0 refused
+  ORPHAN 00c25e50 defines _kMinusPi
+  ORPHAN 00c25e50 defines _kPi
+56778 rows read; orphans: 9
+== pre-check
+[step end] 05:35:21 +45s
+KIT_C_ONE_LEFT1_PRECHECK_PASS
+?? ghidra_out/labels_kits_C_ONE_LEFT1_2027-01-01.tsv
+FINISH C_ONE_LEFT1 END

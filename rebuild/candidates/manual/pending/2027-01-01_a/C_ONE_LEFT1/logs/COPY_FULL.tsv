@@ -1,0 +1,588 @@
+row	symbol	size	refers	n_same	n_other	forms	same_examples	other_examples	kit_rows_at_HEAD
+0041cfb2	?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ	4	no	142	0	4x142	004069e0 00406a80 00406ae0 00406c20		
+005154c0	?Get@?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ	3	no	8	0	3x8	005003e0 005029a0 00502e90 0065ad37		
+005154c0	??C?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ	3	no	10	0	3x10	005003e0 005029a0 00502b00 00502e90		
+00517500	?Get@?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ	3	no	8	0	3x8	005003e0 005029a0 00502e90 0065ad37		
+00517500	??C?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ	3	no	10	0	3x10	005003e0 005029a0 00502b00 00502e90		
+0051acf0	?Get@?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ	3	no	8	0	3x8	005003e0 005029a0 00502e90 0065ad37		
+0051acf0	??C?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ	3	no	10	0	3x10	005003e0 005029a0 00502b00 00502e90		
+005bb4e6	??0__false_type@std@@QAE@XZ	3	no	3187	0	3x3187	004085f0 00408820 00408900 00408990		0040a7f0:3 0040c790:3 00ad9f10:3 00af5090:3
+005bb4e6	??$max@I@std@@YAABIABI0@Z	17	no	61	1120	17x1115 19x66	0047e196 0047e651 0047f30f 0047f58b	004091c0:17 0040cec0:17 0040f4a0:17 0040f6b0:17	
+005bb4e6	??$_Construct@W4EClothingSuitPart@@W41@@std@@YAXPAW4EClothingSuitPart@@ABW41@@Z	17	no	3	0	17x3	005b76d1 005b8743 005bba94		
+005bb4e6	?size@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@QBEIXZ	9	no	2	0	9x2	005b76d1 005b8743		
+005bb4e6	?_M_set@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@IAEXPAW4EClothingSuitPart@@00@Z	23	no	2	0	23x2	005b76d1 005b8743		
+005bb4e6	?allocate@?$allocator@W4EClothingSuitPart@@@std@@QAEPAW4EClothingSuitPart@@IPBX@Z	25	no	2	0	25x2	005b76d1 005b8743		
+005bb4e6	?deallocate@?$allocator@W4EClothingSuitPart@@@std@@QAEXPAW4EClothingSuitPart@@I@Z	20	no	3	0	20x3	005b43a2 005b76d1 005b8743		
+005bb4e6	??$_Destroy@W4EClothingSuitPart@@@std@@YAXPAW4EClothingSuitPart@@@Z	1	no	8	0	1x8	005b43a2 005b4a95 005b4eba 005b76d1		
+005bb4e6	??$__uninitialized_fill_n@PAW4EClothingSuitPart@@IW41@@std@@YIPAW4EClothingSuitPart@@PAW41@IABW41@ABU__false_type@0@@Z	27	no	0	0				
+005bb4e6	??$__destroy_aux@PAW4EClothingSuitPart@@@std@@YAXPAW4EClothingSuitPart@@0ABU__false_type@0@@Z	1	no	3	0	1x3	005b43a2 005b76d1 005b8743		
+005bb4e6	??$__destroy@PAW4EClothingSuitPart@@W41@@std@@YAXPAW4EClothingSuitPart@@00@Z	1	no	3	0	1x3	005b43a2 005b76d1 005b8743		
+005bb4e6	??$_Destroy@PAW4EClothingSuitPart@@@std@@YAXPAW4EClothingSuitPart@@0@Z	1	no	3	0	1x3	005b43a2 005b76d1 005b8743		
+005bb4e6	?_M_clear@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@IAEXXZ	14	no	2	0	14x2	005b76d1 005b8743		
+00698b20	?AddRef@CIVCountedPointeeBase@@QBEXXZ	4	no	1521	0	4x1521	004083e0 004084b0 00408500 00408550		004093e0:4 00409b70:4 0040a7f0:4 0040c790:4
+00698b20	?IsDead@CThing@@QBE_NXZ	12	no	1403	94	9x94 12x1403	0040dce0 0041e6d3 00435000 00436380	00523cf0:9 00583a92:9 005da680:9 005faba0:9	0040a7f0:12 00698b50:12
+00698b20	??C?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QBEPAVCScriptModuleBase@NCameraModes@@XZ	3	no	10	0	3x10	00698e40 00699970 00715a70 0072a090		
+00698b20	?Get@?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QBEPAVCScriptModuleBase@NCameraModes@@XZ	3	no	2	0	3x2	0069a2a0 0089e190		
+00698b20	?Get@?$CIntelligentPointer@$$CBVCThingGameObject@@@@QBEPBVCThingGameObject@@XZ	5	no	16	0	5x16	006988b0 00698e40 00699090 00699670		00698b50:5
+00698b20	??C?$CIntelligentPointer@$$CBVCThingGameObject@@@@QBEPBVCThingGameObject@@XZ	5	no	2	0	5x2	00699670 00959800		
+00698b20	?begin@?$vector@V?$CDefPointer@$$CBVCCameraModeDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@@std@@QAEPAV?$CDefPointer@$$CBVCCameraModeDef@@@@XZ	3	no	3	0	3x3	006988b0 0069a010 0069a1a0		00698b50:3
+00698b20	??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@ABV0@@Z	20	no	9	0	20x9	006988b0 00698c30 00698e40 00698f50		00698b50:20
+00698b20	?Release@?$CDefPointer@$$CBVCCameraModeDef@@@@QAEXXZ	27	no	13	1	27x13 35x1	0056d0c0 0056e0e0 00636e90 006988b0	00698840:35	00698b50:27
+00698b20	??D?$CDefPointer@$$CBVCCameraManagerDef@@@@QBEABVCCameraManagerDef@@XZ	3	no	2	0	3x2	00698e40 00699090		
+00698b20	??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ	27	no	12	4	17x3 27x12 35x1	0056e0e0 00636e90 006988b0 00698c30	0056be00:17 00698840:35 00698d10:17 00698f50:17	00698b50:27
+00698b50	??C?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QBEPAVCScriptModuleBase@NCameraModes@@XZ	3	no	10	0	3x10	00698e40 00699970 00715a70 0072a090		
+00698b50	?Get@?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QBEPAVCScriptModuleBase@NCameraModes@@XZ	3	no	2	0	3x2	0069a2a0 0089e190		
+00698b50	??C?$CIntelligentPointer@$$CBVCThingGameObject@@@@QBEPBVCThingGameObject@@XZ	5	no	2	0	5x2	00699670 00959800		
+00698b50	?Get@?$CDefPointer@$$CBVCCameraManagerDef@@@@QBEPBVCCameraManagerDef@@XZ	3	no	4	0	3x4	00698e40 00699090 0069a010 0069a1a0		00698b20:3
+00698b50	??D?$CDefPointer@$$CBVCCameraManagerDef@@@@QBEABVCCameraManagerDef@@XZ	3	no	2	0	3x2	00698e40 00699090		
+007fba20	?__stl_throw_out_of_range@std@@YAXPBD@Z	18	no	2012	35	15x25 17x10 18x2012	004118c0 00435000 00435070 00439070	00570332:15 00571280:15 005729d8:15 00573792:15	0040a7f0:18 007751a0:18
+007fba20	?IsDead@CThing@@QBE_NXZ	12	no	1403	94	9x94 12x1403	0040dce0 0041e6d3 00435000 00436380	00523cf0:9 00583a92:9 005da680:9 005faba0:9	0040a7f0:12 00698b50:12
+007fba20	?StatGetInterfaceType@CTCDExplosion@@SI?AW4ETCInterfaceType@@XZ	6	no	5	0	6x5	00667450 007c1000 007dd540 00839940		
+007fba20	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	5	no	896	0	5x896	00439070 00487bd0 0048cb20 004a3740		007751a0:5
+007fba20	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	5	no	393	0	5x393	004c8050 004cc340 00500540 0058578b		
+007fba20	??D?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ	6	no	46	0	6x46	004b0b90 004b5ee0 005fcbe0 005fd410		
+007fba20	??E?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEAAU01@XZ	9	no	32	9	9x41	004b0b90 004b5ee0 005fcbe0 005fd410	00659625:9 0065b142:9 0065b2c4:9 0065b349:9	
+007fba20	?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z	5	no	394	2	5x394 9x2	004a3740 004aa190 004b5500 004ba4e0	0065b854:9 007bdd77:9	
+007fba20	??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	no	49	6	11x49 14x6	004b5500 004b5ee0 004b7ca0 004ba4e0	00659625:14 0065b142:14 0065b349:14 0065b854:14	
+007fba20	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8	no	2001	19	8x2001 11x19	004118c0 00435000 00435070 00439070	0057d23b:11 0057dc22:11 0058400a:11 0059fc17:11	0040a7f0:8 007751a0:8
+007fba20	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8	no	2000	20	8x2000 11x20	004118c0 00435000 00435070 00439070	0057d23b:11 0057dc22:11 0058400a:11 0059fc17:11	0040a7f0:8 007751a0:8
+007fba20	?allocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@2@IPBX@Z	28	no	26	1	28x27	004b5500 004b8920 004ba4e0 005fcbe0	0065b854:28	
+007fba20	?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ	5	no	195	0	5x195	004aa190 004ba4e0 004cc340 005bd1ae		
+007fba20	?begin@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@XZ	13	no	44	6	13x44 16x6	004b0b90 004b5ee0 00502e90 005fcbe0	00659625:16 0065b142:16 0065b349:16 0065b854:16	
+007fba20	?end@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@XZ	11	no	46	6	11x46 14x6	004b0b90 004b5500 004b5ee0 004ba4e0	00659625:14 0065b142:14 0065b349:14 0065b854:14	
+007fba20	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15	no	1977	45	13x25 15x1977 16x20	004118c0 00435000 00435070 00439070	00570332:13 00571280:13 005729d8:13 00573792:13	0040a7f0:15 007751a0:15
+007fba20	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13	no	2034	19	13x2034 16x19	004118c0 00435000 00435070 00439070	0057d23b:16 0057dc22:16 0058400a:16 0059fc17:16	0040a7f0:13 007751a0:13
+007fba20	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37	no	2015	47	33x28 36x19 37x2015	00410de0 004118c0 00435000 00435070	00570332:33 00571280:33 005729d8:33 00573792:33	0040a7f0:37 007751a0:37
+007fba20	?_M_create_node@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@2@ABV?$CIntelligentPointer@VCThing@@@@@Z	58	no	22	1	43x1 58x22	004b5500 004ba4e0 005fcbe0 005fd5e0	0065b854:43	
+007fba20	?insert@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@U32@ABV?$CIntelligentPointer@VCThing@@@@@Z	79	no	20	1	38x1 79x20	004b5500 004ba4e0 005fcbe0 005fd410	0065b854:38	
+00829d20	??0C2DVector@@QAE@MM@Z	18	no	320	69	18x360 20x29	00405020 0040f9d0 00411250 004112a0	0041cf47:20 0041e6d3:18 0042e3ee:20 0047d296:20	0082be60:18
+00829d20	?Get@CMainGameComponent@@SIPAV1@XZ	6	no	629	0	6x629	004069e0 00406a80 00406ae0 00406c20		004093e0:6 00409b70:6 0040a7f0:6 0040c790:6
+00829d20	??0?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@1@@Z	11	no	13	4	11x13 14x4	0041e6d3 0042bef2 004fe510 005faba0	00463334:14 00490be0:14 0064a639:14 0064a9c8:14	005beb57:11 0082be60:11
+00829d20	?find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z	20	no	2	11	20x2 21x7 22x4	0041e6d3 0042bef2	00463334:22 00490be0:22 004fe510:21 0064a639:22	005beb57:20 0082be60:21
+0082be60	?find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z	20	no	2	11	20x2 21x7 22x4	0041e6d3 0042bef2	00463334:22 00490be0:22 004fe510:21 0064a639:22	005beb57:20 0082be60:21
+0089a6e0	??0__false_type@std@@QAE@XZ	3	no	3187	0	3x3187	004085f0 00408820 00408900 00408990		0040a7f0:3 0040c790:3 00ad9f10:3 00af5090:3
+0089a6e0	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ	16	no	165	1	10x1 16x165	006e7b40 00704860 00704a80 007e71d0	006e7740:10	
+0089a6e0	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	53	no	974	1	44x1 53x974	004a0940 004aa840 004ab170 004abe90	006e7740:44	
+0089a6e0	?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ	3	no	123	0	3x123	0089a510 0089a880 0089aa70 0089ef90		
+0089a6e0	?end@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ	4	no	45	0	4x45	0089a510 0089a880 0089aa70 0089ef90		
+0089a6e0	?empty@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBE_NXZ	11	no	7	0	11x7	0089a510 0089a880 0089aa70 0089ef90		
+0089a6e0	??0?$allocator@VCScriptThing@@@std@@QAE@XZ	3	no	141	0	3x141	00cbfb7d 00cdd6b0 00cf68c0 00cf9350		
+0089a6e0	??1?$allocator@VCScriptThing@@@std@@QAE@XZ	1	no	125	0	1x125	00cbfb7d 00cdd6b0 00cf68c0 00cfad30		
+0089a6e0	??1?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	1	no	125	0	1x125	00cbfb7d 00cdd6b0 00cf68c0 00cfad30		
+0089a6e0	?deallocate@?$allocator@VCScriptThing@@@std@@QAEXPAVCScriptThing@@I@Z	18	no	143	3	14x2 18x143 20x1	008ac970 008ad5f0 00cdd6b0 00cf68c0	00cbfb7d:20 00d6ed60:14 00d782e0:14	
+0089a6e0	??0?$allocator@VCScriptThing@@@std@@QAE@ABV01@@Z	5	no	125	0	5x125	00cbfb7d 00cdd6b0 00cf68c0 00cfad30		
+0089a6e0	??$_Destroy@VCScriptThing@@@std@@YAXPAVCScriptThing@@@Z	11	no	108	1	11x108 14x1	008ac970 008ac9d0 008ad5f0 00cbfb7d	00cd3152:14	
+0089a6e0	??1?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	14	no	142	0	14x142	008ac970 00cbfb7d 00cdd6b0 00cf68c0		
+0089a6e0	??0?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@PAVCScriptThing@@@Z	11	no	137	0	11x137	00cbfb7d 00cdd6b0 00cf68c0 00cf9350		
+0089a6e0	??$__destroy_aux@PAVCScriptThing@@@std@@YAXPAVCScriptThing@@0ABU__false_type@0@@Z	34	no	91	1	26x1 34x91	008ac970 008ac9d0 00cf68c0 00cfad30	00cbfb7d:26	
+0089a6e0	??0?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z	15	no	137	0	15x137	00cbfb7d 00cdd6b0 00cf68c0 00cf9350		
+0089a6e0	??$__destroy@PAVCScriptThing@@V1@@std@@YAXPAVCScriptThing@@00@Z	34	no	82	1	24x1 34x82	00cf68c0 00cfad30 00d0f640 00d17470	00cbfb7d:24	
+0089a6e0	??$_Destroy@PAVCScriptThing@@@std@@YAXPAVCScriptThing@@0@Z	34	no	92	0	34x92	008ad5f0 00cf68c0 00cfa340 00cfad30		
+0092a8a0	?sqrt@@YAMM@Z	7	no	402	5	7x402 10x5	0049ed80 005466b0 005ed190 005fb140	00659800:10 007bc38a:10 007bc6fa:10 007bcf7f:10	0092ace0:7 00b806e0:7 00b812f0:7 00b814b0:7
+0092a8a0	?GFFastSqrt@@YIMM@Z	9	no	44	3	9x44 12x3	006cbe80 006cddf0 007c0690 007c22f0	00659800:12 007bbc9f:12 007bc38a:12	0092ace0:9
+0092a8a0	??0C3DVector@@QAE@XZ	3	no	903	8	3x903 13x8	004174f1 00419300 00445a60 00445ae0	006b84e0:13 006c7960:13 00842b60:13 00842bc0:13	0092ace0:3 00b314e0:3
+0092a8a0	??0C3DVector@@QAE@MMM@Z	25	no	1436	54	25x1463 26x27	00405020 00415cd0 00415cf0 00434e10	0042e204:25 0047e196:25 0048531e:26 00485348:26	0092ace0:25 00b806e0:25 00b812f0:25 00b814b0:25
+0092a8a0	??0C3DVector@@QAE@ABV0@@Z	25	no	1485	16	25x1486 28x15	00435530 0043f400 0047f58b 00485b44	0057cb4b:28 006558ce:28 00659800:28 0065c781:28	0092ace0:25 00b314e0:25 00b812f0:25 00b814b0:25
+0092a8a0	??HC3DVector@@QBE?BV0@ABV0@@Z	35	no	376	10	35x376 37x10	0049be90 0049d150 004a3740 004bbf00	00659800:37 0065c781:37 007bbc9f:37 007bc38a:37	0092ace0:35
+0092a8a0	??_0C3DVector@@QAEABV0@M@Z	35	no	26	2	34x2 35x26	005ed190 006e8ce0 006e94d0 006e99b0	007bbc9f:34 007bc38a:34	0092ace0:35
+0092a8a0	?GetMagnitude2D@C3DVector@@QBEMXZ	22	no	41	0	22x41	00659800 006cbe80 006cddf0 007bbc9f		0092ace0:22
+0092a8a0	?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ	4	no	91	0	4x91	00487570 0049e080 004a1cb0 004a3740		0092ace0:4
+0092a8a0	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	4	no	359	0	4x359	00487ef0 00489d40 0049daa0 0049e590		0092ace0:4
+0092ace0	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ	5	no	358	0	5x358	0043e0a0 0043f700 00440730 00442610		0092a8a0:5
+0092ace0	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ	5	no	83	0	5x83	0065890b 0065b854 0065eeff 00718650		0092a8a0:5
+0092ace0	?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z	5	no	178	1	5x178 9x1	0056e330 005ea9b0 00688d40 00691fe0	0064a2db:9	0092a8a0:5
+00a8d8c0	?ReleaseData@?$CCountedPointer@VCScopedMemoryHandle@@@@QAEXXZ	53	no	0	0				
+00a8d8c0	?ShareData@?$CCountedPointer@VCScopedMemoryHandle@@@@QAEXPAVCScopedMemoryHandle@@PAVCCPPointerInfo@@@Z	67	no	0	0				
+00a8d8c0	??4?$CCountedPointer@VCScopedMemoryHandle@@@@QAEAAV0@ABV0@@Z	72	no	0	0				
+00ab3b10	??0__false_type@std@@QAE@XZ	3	no	3187	0	3x3187	004085f0 00408820 00408900 00408990		0040a7f0:3 0040c790:3 00ad9f10:3 00af5090:3
+00ab3b10	??0?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@QAE@XZ	3	no	0	0				
+00ab3b10	??1?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@QAE@XZ	1	no	0	0				
+00ab3b10	??0?$allocator@U_D3DVERTEXELEMENT9@@@std@@QAE@XZ	3	no	0	0				
+00ab3b10	??1?$allocator@U_D3DVERTEXELEMENT9@@@std@@QAE@XZ	1	no	1	0	1x1	00b3cb30		
+00ab3b10	??1?$_STLP_alloc_proxy@PAVCStreamInfo@CVertexShaderInput@@V12@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@XZ	1	no	0	0				
+00ab3b10	??1?$_STLP_alloc_proxy@PAU_D3DVERTEXELEMENT9@@U1@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAE@XZ	1	no	1	0	1x1	00b3cb30		
+00ab3b10	??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ	1	no	5	0	1x5	00a5e650 00a5e670 00a90560 00a90630		
+00ab3b10	?deallocate@?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAEXPAVCDataElement@CVertexStreamFormat@@I@Z	18	no	8	0	18x8	00a5e4d0 00a5e650 00a5e670 00a90560		
+00ab3b10	?deallocate@?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@QAEXPAVCStreamInfo@CVertexShaderInput@@I@Z	18	no	1	0	18x1	00a5e9c0		
+00ab3b10	?deallocate@?$allocator@U_D3DVERTEXELEMENT9@@@std@@QAEXPAU_D3DVERTEXELEMENT9@@I@Z	18	no	3	0	18x3	00a5e2e0 00ab3ff0 00b3cb30		
+00ab3b10	??0?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@QAE@ABV01@@Z	5	no	0	0				
+00ab3b10	??0?$allocator@U_D3DVERTEXELEMENT9@@@std@@QAE@ABV01@@Z	5	no	0	0				
+00ab3b10	??$_Destroy@VCDataElement@CVertexStreamFormat@@@std@@YAXPAVCDataElement@CVertexStreamFormat@@@Z	1	no	6	0	1x6	00a5e4d0 00a5e650 00a5e670 00a90560		
+00ab3b10	??$_Destroy@U_D3DVERTEXELEMENT9@@@std@@YAXPAU_D3DVERTEXELEMENT9@@@Z	1	no	4	0	1x4	00a5e2e0 00ab37b0 00ab3fb0 00b3cb30		
+00ab3b10	??1?$_Vector_base@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@XZ	14	no	0	0				
+00ab3b10	??1?$_Vector_base@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAE@XZ	14	no	1	0	14x1	00b3cb30		
+00ab3b10	??1?$_STLP_alloc_proxy@PAVCDataElement@CVertexStreamFormat@@V12@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@XZ	1	no	5	0	1x5	00a5e650 00a5e670 00a90560 00a90630		
+00ab3b10	??0?$_STLP_alloc_proxy@PAVCStreamInfo@CVertexShaderInput@@V12@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@ABV?$allocator@VCStreamInfo@CVertexShaderInput@@@1@PAVCStreamInfo@CVertexShaderInput@@@Z	11	no	0	0				
+00ab3b10	??0?$_STLP_alloc_proxy@PAU_D3DVERTEXELEMENT9@@U1@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAE@ABV?$allocator@U_D3DVERTEXELEMENT9@@@1@PAU_D3DVERTEXELEMENT9@@@Z	11	no	0	0				
+00ab3b10	??$__destroy_aux@PAVCDataElement@CVertexStreamFormat@@@std@@YIXPAVCDataElement@CVertexStreamFormat@@0ABU__false_type@0@@Z	3	no	2	0	3x2	00ab3810 00b3cb30		
+00ab3b10	??$__destroy_aux@PAU_D3DVERTEXELEMENT9@@@std@@YIXPAU_D3DVERTEXELEMENT9@@0ABU__false_type@0@@Z	3	no	1	0	3x1	00b3cb30		
+00ab3b10	??1?$_Vector_base@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@XZ	14	no	5	0	14x5	00a5e650 00a5e670 00a90560 00a90630		
+00ab3b10	??0?$_Vector_base@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@ABV?$allocator@VCStreamInfo@CVertexShaderInput@@@1@@Z	15	no	0	0				
+00ab3b10	??0?$_Vector_base@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAE@ABV?$allocator@U_D3DVERTEXELEMENT9@@@1@@Z	15	no	0	0				
+00ab3b10	??$__destroy@PAVCDataElement@CVertexStreamFormat@@V12@@std@@YAXPAVCDataElement@CVertexStreamFormat@@00@Z	1	no	6	0	1x6	00a5e4d0 00a5e650 00a5e670 00a90560		
+00ab3b10	??$__destroy@PAU_D3DVERTEXELEMENT9@@U1@@std@@YAXPAU_D3DVERTEXELEMENT9@@00@Z	1	no	3	0	1x3	00ab37b0 00ab3fb0 00b3cb30		
+00ab3b10	??0?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@ABV?$allocator@VCStreamInfo@CVertexShaderInput@@@1@@Z	15	no	0	0				
+00ab3b10	??0?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAE@ABV?$allocator@U_D3DVERTEXELEMENT9@@@1@@Z	15	no	0	0				
+00ab3b10	??$_Destroy@PAVCDataElement@CVertexStreamFormat@@@std@@YAXPAVCDataElement@CVertexStreamFormat@@0@Z	1	no	6	0	1x6	00a5e4d0 00a5e650 00a5e670 00a90560		
+00ab3b10	??$_Destroy@PAU_D3DVERTEXELEMENT9@@@std@@YAXPAU_D3DVERTEXELEMENT9@@0@Z	1	no	4	0	1x4	00a5e2e0 00ab37b0 00ab3fb0 00b3cb30		
+00ab3b10	??1?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@XZ	14	no	5	0	14x5	00a5e650 00a5e670 00a90560 00a90630		
+00ab3b10	??1?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAE@XZ	14	no	1	0	14x1	00b3cb30		
+00ab3b10	??1?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@XZ	14	no	7	0	14x7	00a5e650 00a5e670 00a90560 00a90630		
+00ab3b10	??1?$CArray@U_D3DVERTEXELEMENT9@@@@QAE@XZ	14	no	1	0	14x1	00b3cb30		
+00ab3b10	??0?$CArray@U_D3DVERTEXELEMENT9@@@@QAE@XZ	13	no	0	0				
+00ab3b10	??1CStreamInfo@CVertexShaderInput@@QAE@XZ	28	no	2	2	8x1 28x2 34x1	00ab3b40 00b3cb30	00a5e9c0:8 00ab4540:34	
+00ab3b10	??_GCStreamInfo@CVertexShaderInput@@QAEPAXI@Z	53	no	1	2	30x1 33x1 53x1	00b3cb30	00a5e9c0:33 00ab4540:30	
+00ab3b10	??$_Destroy@VCStreamInfo@CVertexShaderInput@@@std@@YAXPAVCStreamInfo@CVertexShaderInput@@@Z	32	no	0	1	12x1		00a5e9c0:12	
+00ab3b10	??$__destroy@PAVCStreamInfo@CVertexShaderInput@@V12@@std@@YAXPAVCStreamInfo@CVertexShaderInput@@00@Z	21	no	0	0				
+00ab3b10	??$_Destroy@PAVCStreamInfo@CVertexShaderInput@@@std@@YAXPAVCStreamInfo@CVertexShaderInput@@0@Z	21	no	0	0				
+00ab3b10	??1?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@XZ	37	no	0	0				
+00ab3b10	??1?$CArray@VCStreamInfo@CVertexShaderInput@@@@QAE@XZ	37	no	0	0				
+00ab3b10	??0?$CArray@VCStreamInfo@CVertexShaderInput@@@@QAE@XZ	13	no	0	0				
+00ab4690	??0__false_type@std@@QAE@XZ	3	no	3187	0	3x3187	004085f0 00408820 00408900 00408990		0040a7f0:3 0040c790:3 00ad9f10:3 00af5090:3
+00ab4690	??0?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@QAE@XZ	3	no	0	0				
+00ab4690	??1?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@QAE@XZ	1	no	0	0				
+00ab4690	??0?$allocator@U_D3DVERTEXELEMENT9@@@std@@QAE@XZ	3	no	0	0				
+00ab4690	??1?$allocator@U_D3DVERTEXELEMENT9@@@std@@QAE@XZ	1	no	1	0	1x1	00b3cb30		
+00ab4690	??1?$_STLP_alloc_proxy@PAVCStreamInfo@CVertexShaderInput@@V12@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@XZ	1	no	0	0				
+00ab4690	??1?$_STLP_alloc_proxy@PAU_D3DVERTEXELEMENT9@@U1@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAE@XZ	1	no	1	0	1x1	00b3cb30		
+00ab4690	??1?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAE@XZ	1	no	5	0	1x5	00a5e650 00a5e670 00a90560 00a90630		
+00ab4690	?deallocate@?$allocator@VCDataElement@CVertexStreamFormat@@@std@@QAEXPAVCDataElement@CVertexStreamFormat@@I@Z	18	no	8	0	18x8	00a5e4d0 00a5e650 00a5e670 00a90560		
+00ab4690	?deallocate@?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@QAEXPAVCStreamInfo@CVertexShaderInput@@I@Z	18	no	1	0	18x1	00a5e9c0		
+00ab4690	?deallocate@?$allocator@U_D3DVERTEXELEMENT9@@@std@@QAEXPAU_D3DVERTEXELEMENT9@@I@Z	18	no	3	0	18x3	00a5e2e0 00ab3ff0 00b3cb30		
+00ab4690	??0?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@QAE@ABV01@@Z	5	no	0	0				
+00ab4690	??0?$allocator@U_D3DVERTEXELEMENT9@@@std@@QAE@ABV01@@Z	5	no	0	0				
+00ab4690	??$_Destroy@VCDataElement@CVertexStreamFormat@@@std@@YAXPAVCDataElement@CVertexStreamFormat@@@Z	1	no	6	0	1x6	00a5e4d0 00a5e650 00a5e670 00a90560		
+00ab4690	??$_Destroy@U_D3DVERTEXELEMENT9@@@std@@YAXPAU_D3DVERTEXELEMENT9@@@Z	1	no	4	0	1x4	00a5e2e0 00ab37b0 00ab3fb0 00b3cb30		
+00ab4690	??1?$_Vector_base@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@XZ	14	no	0	0				
+00ab4690	??1?$_Vector_base@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAE@XZ	14	no	1	0	14x1	00b3cb30		
+00ab4690	??1?$_STLP_alloc_proxy@PAVCDataElement@CVertexStreamFormat@@V12@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@XZ	1	no	5	0	1x5	00a5e650 00a5e670 00a90560 00a90630		
+00ab4690	??0?$_STLP_alloc_proxy@PAVCStreamInfo@CVertexShaderInput@@V12@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@ABV?$allocator@VCStreamInfo@CVertexShaderInput@@@1@PAVCStreamInfo@CVertexShaderInput@@@Z	11	no	0	0				
+00ab4690	??0?$_STLP_alloc_proxy@PAU_D3DVERTEXELEMENT9@@U1@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAE@ABV?$allocator@U_D3DVERTEXELEMENT9@@@1@PAU_D3DVERTEXELEMENT9@@@Z	11	no	0	0				
+00ab4690	??$__destroy_aux@PAVCDataElement@CVertexStreamFormat@@@std@@YIXPAVCDataElement@CVertexStreamFormat@@0ABU__false_type@0@@Z	3	no	2	0	3x2	00ab3810 00b3cb30		
+00ab4690	??$__destroy_aux@PAU_D3DVERTEXELEMENT9@@@std@@YIXPAU_D3DVERTEXELEMENT9@@0ABU__false_type@0@@Z	3	no	1	0	3x1	00b3cb30		
+00ab4690	??1?$_Vector_base@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@XZ	14	no	5	0	14x5	00a5e650 00a5e670 00a90560 00a90630		
+00ab4690	??0?$_Vector_base@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@ABV?$allocator@VCStreamInfo@CVertexShaderInput@@@1@@Z	15	no	0	0				
+00ab4690	??0?$_Vector_base@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAE@ABV?$allocator@U_D3DVERTEXELEMENT9@@@1@@Z	15	no	0	0				
+00ab4690	??$__destroy@PAVCDataElement@CVertexStreamFormat@@V12@@std@@YAXPAVCDataElement@CVertexStreamFormat@@00@Z	1	no	6	0	1x6	00a5e4d0 00a5e650 00a5e670 00a90560		
+00ab4690	??$__destroy@PAU_D3DVERTEXELEMENT9@@U1@@std@@YAXPAU_D3DVERTEXELEMENT9@@00@Z	1	no	3	0	1x3	00ab37b0 00ab3fb0 00b3cb30		
+00ab4690	??0?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@ABV?$allocator@VCStreamInfo@CVertexShaderInput@@@1@@Z	15	no	0	0				
+00ab4690	??0?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAE@ABV?$allocator@U_D3DVERTEXELEMENT9@@@1@@Z	15	no	0	0				
+00ab4690	??$_Destroy@PAVCDataElement@CVertexStreamFormat@@@std@@YAXPAVCDataElement@CVertexStreamFormat@@0@Z	1	no	6	0	1x6	00a5e4d0 00a5e650 00a5e670 00a90560		
+00ab4690	??$_Destroy@PAU_D3DVERTEXELEMENT9@@@std@@YAXPAU_D3DVERTEXELEMENT9@@0@Z	1	no	4	0	1x4	00a5e2e0 00ab37b0 00ab3fb0 00b3cb30		
+00ab4690	??1?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@XZ	14	no	5	0	14x5	00a5e650 00a5e670 00a90560 00a90630		
+00ab4690	??1?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAE@XZ	14	no	1	0	14x1	00b3cb30		
+00ab4690	??1?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@XZ	14	no	7	0	14x7	00a5e650 00a5e670 00a90560 00a90630		
+00ab4690	??1?$CArray@U_D3DVERTEXELEMENT9@@@@QAE@XZ	14	no	1	0	14x1	00b3cb30		
+00ab4690	??0?$CArray@U_D3DVERTEXELEMENT9@@@@QAE@XZ	13	no	0	0				
+00ab4690	??1CStreamInfo@CVertexShaderInput@@QAE@XZ	28	no	2	2	8x1 28x2 34x1	00ab3b40 00b3cb30	00a5e9c0:8 00ab4540:34	
+00ab4690	??_GCStreamInfo@CVertexShaderInput@@QAEPAXI@Z	53	no	1	2	30x1 33x1 53x1	00b3cb30	00a5e9c0:33 00ab4540:30	
+00ab4690	??$_Destroy@VCStreamInfo@CVertexShaderInput@@@std@@YAXPAVCStreamInfo@CVertexShaderInput@@@Z	32	no	0	1	12x1		00a5e9c0:12	
+00ab4690	??$__destroy@PAVCStreamInfo@CVertexShaderInput@@V12@@std@@YAXPAVCStreamInfo@CVertexShaderInput@@00@Z	21	no	0	0				
+00ab4690	??$_Destroy@PAVCStreamInfo@CVertexShaderInput@@@std@@YAXPAVCStreamInfo@CVertexShaderInput@@0@Z	21	no	0	0				
+00ab4690	??1?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAE@XZ	37	no	0	0				
+00ab4690	??1?$CArray@VCStreamInfo@CVertexShaderInput@@@@QAE@XZ	37	no	0	0				
+00ab4690	??0?$CArray@VCStreamInfo@CVertexShaderInput@@@@QAE@XZ	13	no	0	0				
+00ad92e0	??$_M_allocate_and_copy@PAVCBlockInfo@CVertexGroupBlockOptimiser@@@?$vector@VCBlockInfo@CVertexGroupBlockOptimiser@@V?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@QAEPAVCBlockInfo@CVertexGroupBlockOptimiser@@IPAV23@0@Z	55	no	0	0				
+00ad9f10	??$_M_allocate_and_copy@PAVCBlockInfo@CVertexGroupBlockOptimiser@@@?$vector@VCBlockInfo@CVertexGroupBlockOptimiser@@V?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@QAEPAVCBlockInfo@CVertexGroupBlockOptimiser@@IPAV23@0@Z	55	no	0	0				
+00af5090	??0?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@ABU01@@Z	13	no	0	0				
+00af5090	?deallocate@?$allocator@U?$_List_node@PAVCParticle@NParticleEngine@@@std@@@std@@QAEXPAU?$_List_node@PAVCParticle@NParticleEngine@@@2@I@Z	18	no	1	0	18x1	00af6710		
+00af5090	??0?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	no	6	0	11x6	00af58a0 00afae50 00afcc30 00b01900		
+00af5090	??$_Destroy@PAVCParticle@NParticleEngine@@@std@@YAXPAPAVCParticle@NParticleEngine@@@Z	1	no	0	0				
+00af5090	?begin@?$list@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@2@XZ	13	no	6	0	13x6	00af58a0 00afae50 00afcc30 00b01900		
+00af5090	?end@?$list@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@2@XZ	11	no	6	0	11x6	00af58a0 00afae50 00afcc30 00b01900		
+00af5090	?erase@?$list@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@2@U32@@Z	34	no	0	0				
+00af5090	?clear@?$_List_base@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAEXXZ	47	no	1	0	47x1	00af6710		
+00af5430	??0?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@ABU01@@Z	13	no	1	0	13x1	00af5690		
+00af5430	?deallocate@?$allocator@U?$_List_node@PAVCDecal@NParticleEngine@@@std@@@std@@QAEXPAU?$_List_node@PAVCDecal@NParticleEngine@@@2@I@Z	18	no	2	0	18x2	00af5690 00af6770		
+00af5430	??0?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	no	7	0	11x7	00af5690 00af58d0 00b1d550 00b1d790		
+00af5430	??1?$allocator@V?$CArray@J@@@std@@QAE@XZ	1	no	4	0	1x4	00af78d0 00af7a90 00af7b60 00f3e120		00af7c10:1
+00af5430	?deallocate@?$allocator@V?$CArray@J@@@std@@QAEXPAV?$CArray@J@@I@Z	18	no	10	0	18x10	00af78d0 00af7a90 00af7b60 00afcc30		00af7c10:18
+00af5430	??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ	1	no	114	0	1x114	0043a570 0043b570 00440c40 00441800		00af7c10:1
+00af5430	?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z	18	no	99	15	14x3 18x99 20x11 22x1	0043a570 0043b570 00440a70 00440c40	00443840:14 00443930:14 00443b60:14 0047df8a:20	00af7c10:18
+00af5430	??$_Destroy@PAVCDecal@NParticleEngine@@@std@@YAXPAPAVCDecal@NParticleEngine@@@Z	1	no	1	0	1x1	00af5690		
+00af5430	??4?$CArray@J@@QAEAAV0@ABV0@@Z	19	no	14	0	19x14	00507070 00517200 006b3ff0 006b42f0		
+00af5430	?begin@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@XZ	13	no	6	0	13x6	00af58d0 00b1d550 00b1d790 00b1db00		
+00af5430	?end@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@XZ	11	no	6	0	11x6	00af58d0 00b1d550 00b1d790 00b1db00		
+00af5430	?erase@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@U32@@Z	34	no	1	0	34x1	00af5690		
+00af5430	?clear@?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAEXXZ	47	no	1	0	47x1	00af6770		
+00af5430	??1?$_STLP_alloc_proxy@PAV?$CArray@J@@V1@V?$allocator@V?$CArray@J@@@std@@@std@@QAE@XZ	1	no	4	0	1x4	00af78d0 00af7a90 00af7b60 00f3e120		00af7c10:1
+00af5430	??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	1	no	105	0	1x105	0043a570 0043b570 00440c40 00441800		00af7c10:1
+00af5430	??1?$_Vector_base@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAE@XZ	14	no	4	0	14x4	00af78d0 00af7a90 00af7b60 00f3e120		00af7c10:14
+00af5430	??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	14	no	112	0	14x112	0043a570 0043b570 00440c40 00441800		00af7c10:14
+00af5430	?GetParentHandle@CDecal@NParticleEngine@@QBE_NJAAVCEnginePrimitiveHandle@@@Z	145	no	0	0				00af5430:57
+00af5430	??1?$CArray@V?$CArray@J@@@@QAE@XZ	5	no	3	0	5x3	00af7a90 00af7b60 00f3e120		00af7c10:5
+00af5430	??_GCDecal@NParticleEngine@@QAEPAXI@Z	28	no	1	0	28x1	00af5690		00af5770:28
+00af56e0	??0__true_type@std@@QAE@XZ	3	no	1437	0	3x1437	00409730 0040a740 0040f390 004110d0		00af5090:3 00af5430:3 00af7c10:3
+00af56e0	??0__false_type@std@@QAE@XZ	3	no	3187	0	3x3187	004085f0 00408820 00408900 00408990		0040a7f0:3 0040c790:3 00ad9f10:3 00af5090:3
+00af56e0	??0forward_iterator_tag@std@@QAE@XZ	3	no	767	1	3x767 14x1	004085f0 00408820 004091c0 0040b790	009f73c0:14	0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af56e0	??0bidirectional_iterator_tag@std@@QAE@XZ	3	no	737	12	3x737 14x12	004085f0 00408820 004091c0 0040b790	009f7250:14 009f73c0:14 009f7830:14 009f79d0:14	0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af56e0	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	no	826	54	33x1 38x1 40x875 44x3	00409730 0040f390 0040f6b0 004110d0	00454886:40 0045493e:40 0045bc09:40 0045bcc1:40	00af5090:40 00af5430:40
+00af56e0	?AddRef@CIVCountedPointeeBase@@QBEXXZ	4	no	1521	0	4x1521	004083e0 004084b0 00408500 00408550		004093e0:4 00409b70:4 0040a7f0:4 0040c790:4
+00af56e0	?Release@CIVCountedPointeeBase@@QBEJXZ	8	no	362	296	7x46 8x362 16x12 17x177 19x34 23x27	00402510 0041ab40 0041b800 0041b870	0041afa0:19 0041b550:19 0042b040:17 0047eee4:7	00af5090:8 00af5430:8
+00af56e0	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ	4	no	171	0	4x171	0041ab40 0041afa0 0041b800 0041b870		00af5090:4 00af5430:4
+00af56e0	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	9	no	67	11	6x11 9x67	0041b800 0041b870 0041be50 0043b570	00485d30:6 004dc737:6 004dc991:6 004df14b:6	00af5090:9 00af5430:9
+00af56e0	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ	3	no	185	0	3x185	0041ab40 0041afa0 0041b800 0041b870		00af5090:3 00af5430:3
+00af56e0	?IsNull@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ	10	no	28	1	8x1 10x28	0041afa0 00554740 0071ac70 0071ad20	0064ed4f:8	00af5090:10 00af5430:10
+00af56e0	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ	13	no	169	0	13x169	0041ab40 0041afa0 0041b800 0041b870		00af5090:13 00af5430:13
+00af56e0	?size@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QBEIXZ	24	no	12	0	24x12	00afcc30 00afe6f0 00afe910 00afe980		00af5090:24 00af5430:24
+00af56e0	?size@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QBEIXZ	9	no	29	0	9x29	004413c0 00443f90 00648820 00651b04		00af5090:9 00af5430:9
+00af56e0	?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ	3	no	159	0	3x159	00438570 004428f0 00466a75 0047fe83		00af5090:3 00af5430:3
+00af56e0	?end@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ	4	no	93	0	4x93	004428f0 0047fe83 00485d1a 0049a0b0		00af5090:4 00af5430:4
+00af56e0	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	9	no	235	0	9x235	0041e6d3 00440990 004428f0 00454886		00af5090:9 00af5430:9
+00af56e0	??0?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@ABU01@@Z	13	no	0	0				
+00af56e0	??D?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@QBEAAPAVCParticle@NParticleEngine@@XZ	6	no	5	0	6x5	00afae50 00afcc30 00b01900 00b03ca0		00af5090:6
+00af56e0	?deallocate@?$allocator@U?$_List_node@PAVCParticle@NParticleEngine@@@std@@@std@@QAEXPAU?$_List_node@PAVCParticle@NParticleEngine@@@2@I@Z	18	no	1	0	18x1	00af6710		
+00af56e0	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ	27	no	142	30	24x30 27x142	0041ab40 0041afa0 0041b800 0041b870	00485d30:24 0048e78e:24 004dc737:24 004dc991:24	00af5090:27 00af5430:27
+00af56e0	?begin@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEPAV?$CArray@J@@XZ	3	no	11	0	3x11	00af70d0 00af7170 00afcc30 00afe910		00af5090:3 00af5430:3 00af7b00:3 00af7c50:3
+00af56e0	?begin@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QBEPBV?$CArray@J@@XZ	3	no	3	0	3x3	00afcc30 00b03ca0 00b1f200		00af5090:3 00af5430:3
+00af56e0	?end@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEPAV?$CArray@J@@XZ	4	no	8	0	4x8	00afcc30 00afe910 00afe980 00afe9b0		00af5090:4 00af5430:4 00af7b00:4 00af7c50:4
+00af56e0	?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ	3	no	77	0	3x77	0043b050 00443f90 0048e0a2 0048e78e		00af5090:3 00af5430:3 00af7b00:3 00af7c50:3
+00af56e0	?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QBEPBVCEnginePrimitiveHandle@@XZ	3	no	2	0	3x2	00bc62d0 00be2120		00af5090:3 00af5430:3
+00af56e0	?end@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ	4	no	41	0	4x41	0043b050 00443f90 00490494 00492381		00af5090:4 00af5430:4 00af7b00:4 00af7c50:4
+00af56e0	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ	3	no	134	0	3x134	0040b790 0040f220 0041e6d3 0047eee4		00af5090:3 00af5430:3
+00af56e0	??0?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	no	6	0	11x6	00af58a0 00afae50 00afcc30 00b01900		
+00af56e0	??$_Destroy@PAVCParticle@NParticleEngine@@@std@@YAXPAPAVCParticle@NParticleEngine@@@Z	1	no	0	0				
+00af56e0	??$__copy_ptrs@PAJPAJ@std@@YAPAJPAJ00ABU__true_type@0@@Z	40	no	37	8	21x8 40x37	00440590 004428f0 004fede0 004feec0	0047fe83:21 005813bc:21 005bedcb:21 005c19a3:21	00af5090:40 00af5430:40
+00af56e0	??4?$CArray@J@@QAEAAV0@ABV0@@Z	19	no	14	0	19x14	00507070 00517200 006b3ff0 006b42f0		
+00af56e0	??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z	1	no	278	0	1x278	0043a570 0043b570 00440080 00440590		00af5090:1 00af5430:1 00af7c10:1
+00af56e0	??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z	11	no	106	1	11x106 14x1	0043a570 0043b570 00440a70 00440c40	0064f659:14	00af5090:11 00af5430:11 00af7c10:11
+00af56e0	??1?$allocator@J@std@@QAE@XZ	1	no	308	0	1x308	0041e3f6 0042be50 0043a570 0043b570		00af5090:1 00af5430:1 00af7c10:1
+00af56e0	?deallocate@?$allocator@J@std@@QAEXPAJI@Z	18	no	202	125	13x1 14x3 18x202 20x115 22x6	0043a570 0043b570 00440990 00441b90	00440080:20 004525b3:20 0045264e:20 00453b15:20	00af5090:18 00af5430:18 00af7c10:18
+00af56e0	??0random_access_iterator_tag@std@@QAE@XZ	3	no	1059	0	3x1059	004085f0 00408820 004091c0 0040b790		0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af56e0	?IsNull@CEnginePrimitiveHandle@@QBE_NXZ	11	no	20	0	11x20	0071ac70 0071ad20 0071af30 0071b040		00af5090:11 00af5430:11
+00af56e0	?begin@?$list@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@2@XZ	13	no	6	0	13x6	00af58a0 00afae50 00afcc30 00b01900		
+00af56e0	?end@?$list@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@2@XZ	11	no	6	0	11x6	00af58a0 00afae50 00afcc30 00b01900		
+00af56e0	?erase@?$list@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@2@U32@@Z	34	no	0	0				
+00af56e0	?clear@?$_List_base@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAEXXZ	47	no	1	0	47x1	00af6710		
+00af56e0	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	27	no	105	23	5x3 24x20 27x105	0041ab40 0041b800 0041b870 0041be50	00485d30:24 004dc737:24 004dc991:24 004dca3a:24	00af5090:27 00af5430:27
+00af56e0	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	42	no	118	49	25x5 32x20 39x4 42x118 45x20	0041ab40 0041b800 0041b870 0041be50	0041afa0:45 00485d30:39 0048e78e:39 004dc737:32	00af5090:42 00af5430:42
+00af56e0	??4?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEAAV0@ABV0@@Z	54	no	10	1	49x1 54x10	00442350 00afcc30 00afe9b0 00b03ca0	00647575:49	00af5090:54 00af5430:54
+00af56e0	??A?$CArray@V?$CArray@J@@@@QAEAAV?$CArray@J@@I@Z	15	no	8	0	15x8	00af70d0 00af7170 00afcc30 00afe9b0		00af5090:15 00af5430:15
+00af56e0	??A?$CArray@V?$CArray@J@@@@QBEABV?$CArray@J@@I@Z	15	no	7	0	15x7	00afcc30 00b03ca0 00b1f200 00f3bdd0		00af5090:15 00af5430:15
+00af56e0	??A?$CArray@VCEnginePrimitiveHandle@@@@QAEAAVCEnginePrimitiveHandle@@I@Z	12	no	11	0	12x11	00af70d0 00af7170 00afcc30 00afe9b0		00af5090:12 00af5430:12
+00af56e0	??A?$CArray@VCEnginePrimitiveHandle@@@@QBEABVCEnginePrimitiveHandle@@I@Z	12	no	2	0	12x2	00bc62d0 00be2120		00af5090:12 00af5430:12
+00af56e0	??A?$CArray@J@@QBEABJI@Z	12	no	26	0	12x26	0047eee4 004cebb0 00595cc1 006e5a00		00af5090:12 00af5430:12
+00af56e0	??$__destroy@PAJJ@std@@YAXPAJ00@Z	1	no	276	0	1x276	0043a570 0043b570 00440080 00440590		00af5090:1 00af5430:1 00af7c10:1
+00af56e0	??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z	34	no	94	3	26x2 28x1 34x94	0043a570 0043b570 00440a70 00440c40	0064e1e4:26 0064e24f:26 0064f659:28	00af5090:34 00af5430:34 00af7c10:34
+00af56e0	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ	1	no	256	0	1x256	0043a570 0043b570 00441b90 00442cc0		00af5090:1 00af5430:1 00af7c10:1
+00af56e0	?GetPrimID@CParticle@NParticleEngine@@QBE_NJJAAJ@Z	101	no	2	0	101x2	00afcc30 00b03ca0		00af5090:101
+00af56e0	??$_Destroy@PAJ@std@@YAXPAJ0@Z	1	no	281	0	1x281	0043a570 0043b570 00440080 00440590		00af5090:1 00af5430:1 00af7c10:1
+00af56e0	??$__copy_ptrs@PAV?$CArray@J@@PAV1@@std@@YAPAV?$CArray@J@@PAV1@00ABU__false_type@0@@Z	28	no	2	3	28x2 81x3	00afe910 00afe9b0	00afcc30:81 00b03ca0:81 00b1f200:81	00af5090:28 00af5430:28
+00af56e0	??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z	34	no	96	3	24x3 34x96	0043a570 0043b570 00440a70 00440c40	0064e1e4:24 0064e24f:24 0064f659:24	00af5090:34 00af5430:34 00af7c10:34
+00af56e0	??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ	14	no	280	0	14x280	0043a570 0043b570 00441b90 00442cc0		00af5090:14 00af5430:14 00af7c10:14
+00af56e0	??4CEnginePrimitiveHandle@@QAEABV0@ABV0@@Z	109	no	11	0	109x11	00442350 00647575 00afcc30 00afe9b0		00af5090:109 00af5430:109
+00af56e0	?GetParentHandle@CParticle@NParticleEngine@@QBE_NJAAVCEnginePrimitiveHandle@@@Z	151	no	0	0				00af5090:63
+00af56e0	??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z	34	no	99	3	24x3 34x99	0043a570 0043b570 00440a70 00440c40	0064e1e4:24 0064e24f:24 0064f659:24	00af5090:34 00af5430:34 00af7c10:34
+00af56e0	??$__copy_ptrs@PAVCEnginePrimitiveHandle@@PAV1@@std@@YAPAVCEnginePrimitiveHandle@@PAV1@00ABU__false_type@0@@Z	28	no	0	1	47x1		004a3740:47	00af5090:28 00af5430:28
+00af56e0	??1?$CArray@J@@QAE@XZ	14	no	79	0	14x79	00507070 00515620 005157a0 00517620		00af5090:14 00af5430:14 00af7c10:14
+00af56e0	??_G?$CArray@J@@QAEPAXI@Z	40	no	12	0	40x12	00af78d0 00af7910 00af7a90 00af7b60		00af5090:40 00af5430:40 00af7c10:40
+00af56e0	?clear@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ	13	no	16	7	11x7 13x16	004a0220 005eca50 005fc510 00602e30	00492381:11 0058771c:11 0064d404:11 0064e2cc:11	00af5090:13 00af5430:13 00af7b00:13 00af7c50:13
+00af56e0	??$_Destroy@V?$CArray@J@@@std@@YAXPAV?$CArray@J@@@Z	20	no	10	0	20x10	00af78d0 00af7910 00af7a90 00af7b60		00af5090:20 00af5430:20 00af7c10:20
+00af56e0	??$__destroy_aux@PAV?$CArray@J@@@std@@YAXPAV?$CArray@J@@0ABU__false_type@0@@Z	41	no	10	0	41x10	00af78d0 00af7910 00af7a90 00af7b60		00af5090:41 00af5430:41 00af7c10:41
+00af56e0	??$__destroy@PAV?$CArray@J@@V1@@std@@YAXPAV?$CArray@J@@00@Z	41	no	9	0	41x9	00af78d0 00af7a90 00af7b60 00afcc30		00af5090:41 00af5430:41 00af7c10:41
+00af56e0	??$_Destroy@PAV?$CArray@J@@@std@@YAXPAV?$CArray@J@@0@Z	41	no	9	0	41x9	00af78d0 00af7a90 00af7b60 00afcc30		00af5090:41 00af5430:41 00af7c10:41
+00af56e0	?clear@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXXZ	13	no	2	0	13x2	00f3e120 00f3e6b0		00af5090:13 00af5430:13 00af7b00:13 00af7c50:13
+00af5770	??0__true_type@std@@QAE@XZ	3	no	1437	0	3x1437	00409730 0040a740 0040f390 004110d0		00af5090:3 00af5430:3 00af7c10:3
+00af5770	??0__false_type@std@@QAE@XZ	3	no	3187	0	3x3187	004085f0 00408820 00408900 00408990		0040a7f0:3 0040c790:3 00ad9f10:3 00af5090:3
+00af5770	??0forward_iterator_tag@std@@QAE@XZ	3	no	767	1	3x767 14x1	004085f0 00408820 004091c0 0040b790	009f73c0:14	0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af5770	??0bidirectional_iterator_tag@std@@QAE@XZ	3	no	737	12	3x737 14x12	004085f0 00408820 004091c0 0040b790	009f7250:14 009f73c0:14 009f7830:14 009f79d0:14	0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af5770	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	no	826	54	33x1 38x1 40x875 44x3	00409730 0040f390 0040f6b0 004110d0	00454886:40 0045493e:40 0045bc09:40 0045bcc1:40	00af5090:40 00af5430:40
+00af5770	?AddRef@CIVCountedPointeeBase@@QBEXXZ	4	no	1521	0	4x1521	004083e0 004084b0 00408500 00408550		004093e0:4 00409b70:4 0040a7f0:4 0040c790:4
+00af5770	?Release@CIVCountedPointeeBase@@QBEJXZ	8	no	362	296	7x46 8x362 16x12 17x177 19x34 23x27	00402510 0041ab40 0041b800 0041b870	0041afa0:19 0041b550:19 0042b040:17 0047eee4:7	00af5090:8 00af5430:8
+00af5770	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ	4	no	171	0	4x171	0041ab40 0041afa0 0041b800 0041b870		00af5090:4 00af5430:4
+00af5770	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	9	no	67	11	6x11 9x67	0041b800 0041b870 0041be50 0043b570	00485d30:6 004dc737:6 004dc991:6 004df14b:6	00af5090:9 00af5430:9
+00af5770	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ	3	no	185	0	3x185	0041ab40 0041afa0 0041b800 0041b870		00af5090:3 00af5430:3
+00af5770	?IsNull@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ	10	no	28	1	8x1 10x28	0041afa0 00554740 0071ac70 0071ad20	0064ed4f:8	00af5090:10 00af5430:10
+00af5770	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ	13	no	169	0	13x169	0041ab40 0041afa0 0041b800 0041b870		00af5090:13 00af5430:13
+00af5770	?size@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QBEIXZ	24	no	12	0	24x12	00afcc30 00afe6f0 00afe910 00afe980		00af5090:24 00af5430:24
+00af5770	?size@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QBEIXZ	9	no	29	0	9x29	004413c0 00443f90 00648820 00651b04		00af5090:9 00af5430:9
+00af5770	?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ	3	no	159	0	3x159	00438570 004428f0 00466a75 0047fe83		00af5090:3 00af5430:3
+00af5770	?end@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ	4	no	93	0	4x93	004428f0 0047fe83 00485d1a 0049a0b0		00af5090:4 00af5430:4
+00af5770	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	9	no	235	0	9x235	0041e6d3 00440990 004428f0 00454886		00af5090:9 00af5430:9
+00af5770	??0?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@ABU01@@Z	13	no	1	0	13x1	00af5690		
+00af5770	??D?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QBEAAPAVCDecal@NParticleEngine@@XZ	6	no	6	0	6x6	00af5690 00b1d550 00b1d790 00b1db00		00af5430:6
+00af5770	?deallocate@?$allocator@U?$_List_node@PAVCDecal@NParticleEngine@@@std@@@std@@QAEXPAU?$_List_node@PAVCDecal@NParticleEngine@@@2@I@Z	18	no	2	0	18x2	00af5690 00af6770		
+00af5770	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ	27	no	142	30	24x30 27x142	0041ab40 0041afa0 0041b800 0041b870	00485d30:24 0048e78e:24 004dc737:24 004dc991:24	00af5090:27 00af5430:27
+00af5770	?begin@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEPAV?$CArray@J@@XZ	3	no	11	0	3x11	00af70d0 00af7170 00afcc30 00afe910		00af5090:3 00af5430:3 00af7b00:3 00af7c50:3
+00af5770	?begin@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QBEPBV?$CArray@J@@XZ	3	no	3	0	3x3	00afcc30 00b03ca0 00b1f200		00af5090:3 00af5430:3
+00af5770	?end@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEPAV?$CArray@J@@XZ	4	no	8	0	4x8	00afcc30 00afe910 00afe980 00afe9b0		00af5090:4 00af5430:4 00af7b00:4 00af7c50:4
+00af5770	?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ	3	no	77	0	3x77	0043b050 00443f90 0048e0a2 0048e78e		00af5090:3 00af5430:3 00af7b00:3 00af7c50:3
+00af5770	?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QBEPBVCEnginePrimitiveHandle@@XZ	3	no	2	0	3x2	00bc62d0 00be2120		00af5090:3 00af5430:3
+00af5770	?end@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ	4	no	41	0	4x41	0043b050 00443f90 00490494 00492381		00af5090:4 00af5430:4 00af7b00:4 00af7c50:4
+00af5770	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ	3	no	134	0	3x134	0040b790 0040f220 0041e6d3 0047eee4		00af5090:3 00af5430:3
+00af5770	??0?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	no	7	0	11x7	00af5690 00af58d0 00b1d550 00b1d790		
+00af5770	??1?$allocator@V?$CArray@J@@@std@@QAE@XZ	1	no	4	0	1x4	00af78d0 00af7a90 00af7b60 00f3e120		00af7c10:1
+00af5770	?deallocate@?$allocator@V?$CArray@J@@@std@@QAEXPAV?$CArray@J@@I@Z	18	no	10	0	18x10	00af78d0 00af7a90 00af7b60 00afcc30		00af7c10:18
+00af5770	??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ	1	no	114	0	1x114	0043a570 0043b570 00440c40 00441800		00af7c10:1
+00af5770	?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z	18	no	99	15	14x3 18x99 20x11 22x1	0043a570 0043b570 00440a70 00440c40	00443840:14 00443930:14 00443b60:14 0047df8a:20	00af7c10:18
+00af5770	??$_Destroy@PAVCDecal@NParticleEngine@@@std@@YAXPAPAVCDecal@NParticleEngine@@@Z	1	no	1	0	1x1	00af5690		
+00af5770	??$__copy_ptrs@PAJPAJ@std@@YAPAJPAJ00ABU__true_type@0@@Z	40	no	37	8	21x8 40x37	00440590 004428f0 004fede0 004feec0	0047fe83:21 005813bc:21 005bedcb:21 005c19a3:21	00af5090:40 00af5430:40
+00af5770	??4?$CArray@J@@QAEAAV0@ABV0@@Z	19	no	14	0	19x14	00507070 00517200 006b3ff0 006b42f0		
+00af5770	??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z	1	no	278	0	1x278	0043a570 0043b570 00440080 00440590		00af5090:1 00af5430:1 00af7c10:1
+00af5770	??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z	11	no	106	1	11x106 14x1	0043a570 0043b570 00440a70 00440c40	0064f659:14	00af5090:11 00af5430:11 00af7c10:11
+00af5770	??1?$allocator@J@std@@QAE@XZ	1	no	308	0	1x308	0041e3f6 0042be50 0043a570 0043b570		00af5090:1 00af5430:1 00af7c10:1
+00af5770	?deallocate@?$allocator@J@std@@QAEXPAJI@Z	18	no	202	125	13x1 14x3 18x202 20x115 22x6	0043a570 0043b570 00440990 00441b90	00440080:20 004525b3:20 0045264e:20 00453b15:20	00af5090:18 00af5430:18 00af7c10:18
+00af5770	??0random_access_iterator_tag@std@@QAE@XZ	3	no	1059	0	3x1059	004085f0 00408820 004091c0 0040b790		0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af5770	?IsNull@CEnginePrimitiveHandle@@QBE_NXZ	11	no	20	0	11x20	0071ac70 0071ad20 0071af30 0071b040		00af5090:11 00af5430:11
+00af5770	?begin@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@XZ	13	no	6	0	13x6	00af58d0 00b1d550 00b1d790 00b1db00		
+00af5770	?end@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@XZ	11	no	6	0	11x6	00af58d0 00b1d550 00b1d790 00b1db00		
+00af5770	?erase@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@U32@@Z	34	no	1	0	34x1	00af5690		
+00af5770	?clear@?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAEXXZ	47	no	1	0	47x1	00af6770		
+00af5770	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	27	no	105	23	5x3 24x20 27x105	0041ab40 0041b800 0041b870 0041be50	00485d30:24 004dc737:24 004dc991:24 004dca3a:24	00af5090:27 00af5430:27
+00af5770	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	42	no	118	49	25x5 32x20 39x4 42x118 45x20	0041ab40 0041b800 0041b870 0041be50	0041afa0:45 00485d30:39 0048e78e:39 004dc737:32	00af5090:42 00af5430:42
+00af5770	??4?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEAAV0@ABV0@@Z	54	no	10	1	49x1 54x10	00442350 00afcc30 00afe9b0 00b03ca0	00647575:49	00af5090:54 00af5430:54
+00af5770	??A?$CArray@V?$CArray@J@@@@QAEAAV?$CArray@J@@I@Z	15	no	8	0	15x8	00af70d0 00af7170 00afcc30 00afe9b0		00af5090:15 00af5430:15
+00af5770	??A?$CArray@V?$CArray@J@@@@QBEABV?$CArray@J@@I@Z	15	no	7	0	15x7	00afcc30 00b03ca0 00b1f200 00f3bdd0		00af5090:15 00af5430:15
+00af5770	??A?$CArray@VCEnginePrimitiveHandle@@@@QAEAAVCEnginePrimitiveHandle@@I@Z	12	no	11	0	12x11	00af70d0 00af7170 00afcc30 00afe9b0		00af5090:12 00af5430:12
+00af5770	??A?$CArray@VCEnginePrimitiveHandle@@@@QBEABVCEnginePrimitiveHandle@@I@Z	12	no	2	0	12x2	00bc62d0 00be2120		00af5090:12 00af5430:12
+00af5770	??A?$CArray@J@@QBEABJI@Z	12	no	26	0	12x26	0047eee4 004cebb0 00595cc1 006e5a00		00af5090:12 00af5430:12
+00af5770	??1?$_STLP_alloc_proxy@PAV?$CArray@J@@V1@V?$allocator@V?$CArray@J@@@std@@@std@@QAE@XZ	1	no	4	0	1x4	00af78d0 00af7a90 00af7b60 00f3e120		00af7c10:1
+00af5770	??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	1	no	105	0	1x105	0043a570 0043b570 00440c40 00441800		00af7c10:1
+00af5770	??$__destroy@PAJJ@std@@YAXPAJ00@Z	1	no	276	0	1x276	0043a570 0043b570 00440080 00440590		00af5090:1 00af5430:1 00af7c10:1
+00af5770	??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z	34	no	94	3	26x2 28x1 34x94	0043a570 0043b570 00440a70 00440c40	0064e1e4:26 0064e24f:26 0064f659:28	00af5090:34 00af5430:34 00af7c10:34
+00af5770	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ	1	no	256	0	1x256	0043a570 0043b570 00441b90 00442cc0		00af5090:1 00af5430:1 00af7c10:1
+00af5770	?GetPrimID@CDecal@NParticleEngine@@QBE_NJJAAJ@Z	92	no	1	0	92x1	00b1f200		00af5430:92
+00af5770	??1?$_Vector_base@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAE@XZ	14	no	4	0	14x4	00af78d0 00af7a90 00af7b60 00f3e120		00af7c10:14
+00af5770	??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	14	no	112	0	14x112	0043a570 0043b570 00440c40 00441800		00af7c10:14
+00af5770	??$_Destroy@PAJ@std@@YAXPAJ0@Z	1	no	281	0	1x281	0043a570 0043b570 00440080 00440590		00af5090:1 00af5430:1 00af7c10:1
+00af5770	??$__copy_ptrs@PAV?$CArray@J@@PAV1@@std@@YAPAV?$CArray@J@@PAV1@00ABU__false_type@0@@Z	28	no	2	3	28x2 81x3	00afe910 00afe9b0	00afcc30:81 00b03ca0:81 00b1f200:81	00af5090:28 00af5430:28
+00af5770	??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z	34	no	96	3	24x3 34x96	0043a570 0043b570 00440a70 00440c40	0064e1e4:24 0064e24f:24 0064f659:24	00af5090:34 00af5430:34 00af7c10:34
+00af5770	??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ	14	no	280	0	14x280	0043a570 0043b570 00441b90 00442cc0		00af5090:14 00af5430:14 00af7c10:14
+00af5770	??4CEnginePrimitiveHandle@@QAEABV0@ABV0@@Z	109	no	11	0	109x11	00442350 00647575 00afcc30 00afe9b0		00af5090:109 00af5430:109
+00af5770	?GetParentHandle@CDecal@NParticleEngine@@QBE_NJAAVCEnginePrimitiveHandle@@@Z	145	no	0	0				00af5430:57
+00af5770	??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z	34	no	99	3	24x3 34x99	0043a570 0043b570 00440a70 00440c40	0064e1e4:24 0064e24f:24 0064f659:24	00af5090:34 00af5430:34 00af7c10:34
+00af5770	??$__copy_ptrs@PAVCEnginePrimitiveHandle@@PAV1@@std@@YAPAVCEnginePrimitiveHandle@@PAV1@00ABU__false_type@0@@Z	28	no	0	1	47x1		004a3740:47	00af5090:28 00af5430:28
+00af5770	??1?$CArray@J@@QAE@XZ	14	no	79	0	14x79	00507070 00515620 005157a0 00517620		00af5090:14 00af5430:14 00af7c10:14
+00af5770	??_G?$CArray@J@@QAEPAXI@Z	40	no	12	0	40x12	00af78d0 00af7910 00af7a90 00af7b60		00af5090:40 00af5430:40 00af7c10:40
+00af5770	?clear@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ	13	no	16	7	11x7 13x16	004a0220 005eca50 005fc510 00602e30	00492381:11 0058771c:11 0064d404:11 0064e2cc:11	00af5090:13 00af5430:13 00af7b00:13 00af7c50:13
+00af5770	??$_Destroy@V?$CArray@J@@@std@@YAXPAV?$CArray@J@@@Z	20	no	10	0	20x10	00af78d0 00af7910 00af7a90 00af7b60		00af5090:20 00af5430:20 00af7c10:20
+00af5770	??$__destroy_aux@PAV?$CArray@J@@@std@@YAXPAV?$CArray@J@@0ABU__false_type@0@@Z	41	no	10	0	41x10	00af78d0 00af7910 00af7a90 00af7b60		00af5090:41 00af5430:41 00af7c10:41
+00af5770	??$__destroy@PAV?$CArray@J@@V1@@std@@YAXPAV?$CArray@J@@00@Z	41	no	9	0	41x9	00af78d0 00af7a90 00af7b60 00afcc30		00af5090:41 00af5430:41 00af7c10:41
+00af5770	??$_Destroy@PAV?$CArray@J@@@std@@YAXPAV?$CArray@J@@0@Z	41	no	9	0	41x9	00af78d0 00af7a90 00af7b60 00afcc30		00af5090:41 00af5430:41 00af7c10:41
+00af5770	??1?$CArray@V?$CArray@J@@@@QAE@XZ	5	no	3	0	5x3	00af7a90 00af7b60 00f3e120		00af7c10:5
+00af5770	?clear@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXXZ	13	no	2	0	13x2	00f3e120 00f3e6b0		00af5090:13 00af5430:13 00af7b00:13 00af7c50:13
+00af7b00	??0__true_type@std@@QAE@XZ	3	no	1437	0	3x1437	00409730 0040a740 0040f390 004110d0		00af5090:3 00af5430:3 00af7c10:3
+00af7b00	??0__false_type@std@@QAE@XZ	3	no	3187	0	3x3187	004085f0 00408820 00408900 00408990		0040a7f0:3 0040c790:3 00ad9f10:3 00af5090:3
+00af7b00	??0forward_iterator_tag@std@@QAE@XZ	3	no	767	1	3x767 14x1	004085f0 00408820 004091c0 0040b790	009f73c0:14	0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af7b00	??0bidirectional_iterator_tag@std@@QAE@XZ	3	no	737	12	3x737 14x12	004085f0 00408820 004091c0 0040b790	009f7250:14 009f73c0:14 009f7830:14 009f79d0:14	0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af7b00	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	no	826	54	33x1 38x1 40x875 44x3	00409730 0040f390 0040f6b0 004110d0	00454886:40 0045493e:40 0045bc09:40 0045bcc1:40	00af5090:40 00af5430:40
+00af7b00	?AddRef@CIVCountedPointeeBase@@QBEXXZ	4	no	1521	0	4x1521	004083e0 004084b0 00408500 00408550		004093e0:4 00409b70:4 0040a7f0:4 0040c790:4
+00af7b00	?Release@CIVCountedPointeeBase@@QBEJXZ	8	no	362	296	7x46 8x362 16x12 17x177 19x34 23x27	00402510 0041ab40 0041b800 0041b870	0041afa0:19 0041b550:19 0042b040:17 0047eee4:7	00af5090:8 00af5430:8
+00af7b00	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ	4	no	171	0	4x171	0041ab40 0041afa0 0041b800 0041b870		00af5090:4 00af5430:4
+00af7b00	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	9	no	67	11	6x11 9x67	0041b800 0041b870 0041be50 0043b570	00485d30:6 004dc737:6 004dc991:6 004df14b:6	00af5090:9 00af5430:9
+00af7b00	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ	3	no	185	0	3x185	0041ab40 0041afa0 0041b800 0041b870		00af5090:3 00af5430:3
+00af7b00	?IsNull@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ	10	no	28	1	8x1 10x28	0041afa0 00554740 0071ac70 0071ad20	0064ed4f:8	00af5090:10 00af5430:10
+00af7b00	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ	13	no	169	0	13x169	0041ab40 0041afa0 0041b800 0041b870		00af5090:13 00af5430:13
+00af7b00	?size@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QBEIXZ	24	no	12	0	24x12	00afcc30 00afe6f0 00afe910 00afe980		00af5090:24 00af5430:24
+00af7b00	?size@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QBEIXZ	9	no	29	0	9x29	004413c0 00443f90 00648820 00651b04		00af5090:9 00af5430:9
+00af7b00	?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ	3	no	159	0	3x159	00438570 004428f0 00466a75 0047fe83		00af5090:3 00af5430:3
+00af7b00	?end@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ	4	no	93	0	4x93	004428f0 0047fe83 00485d1a 0049a0b0		00af5090:4 00af5430:4
+00af7b00	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	9	no	235	0	9x235	0041e6d3 00440990 004428f0 00454886		00af5090:9 00af5430:9
+00af7b00	??0?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@ABU01@@Z	13	no	0	0				
+00af7b00	??D?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@QBEAAPAVCParticle@NParticleEngine@@XZ	6	no	5	0	6x5	00afae50 00afcc30 00b01900 00b03ca0		00af5090:6
+00af7b00	?deallocate@?$allocator@U?$_List_node@PAVCParticle@NParticleEngine@@@std@@@std@@QAEXPAU?$_List_node@PAVCParticle@NParticleEngine@@@2@I@Z	18	no	1	0	18x1	00af6710		
+00af7b00	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ	27	no	142	30	24x30 27x142	0041ab40 0041afa0 0041b800 0041b870	00485d30:24 0048e78e:24 004dc737:24 004dc991:24	00af5090:27 00af5430:27
+00af7b00	?begin@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QBEPBV?$CArray@J@@XZ	3	no	3	0	3x3	00afcc30 00b03ca0 00b1f200		00af5090:3 00af5430:3
+00af7b00	?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QBEPBVCEnginePrimitiveHandle@@XZ	3	no	2	0	3x2	00bc62d0 00be2120		00af5090:3 00af5430:3
+00af7b00	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ	3	no	134	0	3x134	0040b790 0040f220 0041e6d3 0047eee4		00af5090:3 00af5430:3
+00af7b00	??0?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	no	6	0	11x6	00af58a0 00afae50 00afcc30 00b01900		
+00af7b00	??$_Destroy@PAVCParticle@NParticleEngine@@@std@@YAXPAPAVCParticle@NParticleEngine@@@Z	1	no	0	0				
+00af7b00	??$__copy_ptrs@PAJPAJ@std@@YAPAJPAJ00ABU__true_type@0@@Z	40	no	37	8	21x8 40x37	00440590 004428f0 004fede0 004feec0	0047fe83:21 005813bc:21 005bedcb:21 005c19a3:21	00af5090:40 00af5430:40
+00af7b00	??4?$CArray@J@@QAEAAV0@ABV0@@Z	19	no	14	0	19x14	00507070 00517200 006b3ff0 006b42f0		
+00af7b00	??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z	1	no	278	0	1x278	0043a570 0043b570 00440080 00440590		00af5090:1 00af5430:1 00af7c10:1
+00af7b00	??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z	11	no	106	1	11x106 14x1	0043a570 0043b570 00440a70 00440c40	0064f659:14	00af5090:11 00af5430:11 00af7c10:11
+00af7b00	??1?$allocator@J@std@@QAE@XZ	1	no	308	0	1x308	0041e3f6 0042be50 0043a570 0043b570		00af5090:1 00af5430:1 00af7c10:1
+00af7b00	?deallocate@?$allocator@J@std@@QAEXPAJI@Z	18	no	202	125	13x1 14x3 18x202 20x115 22x6	0043a570 0043b570 00440990 00441b90	00440080:20 004525b3:20 0045264e:20 00453b15:20	00af5090:18 00af5430:18 00af7c10:18
+00af7b00	??0random_access_iterator_tag@std@@QAE@XZ	3	no	1059	0	3x1059	004085f0 00408820 004091c0 0040b790		0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af7b00	?IsNull@CEnginePrimitiveHandle@@QBE_NXZ	11	no	20	0	11x20	0071ac70 0071ad20 0071af30 0071b040		00af5090:11 00af5430:11
+00af7b00	?begin@?$list@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@2@XZ	13	no	6	0	13x6	00af58a0 00afae50 00afcc30 00b01900		
+00af7b00	?end@?$list@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@2@XZ	11	no	6	0	11x6	00af58a0 00afae50 00afcc30 00b01900		
+00af7b00	?erase@?$list@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@2@U32@@Z	34	no	0	0				
+00af7b00	?clear@?$_List_base@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@QAEXXZ	47	no	1	0	47x1	00af6710		
+00af7b00	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	27	no	105	23	5x3 24x20 27x105	0041ab40 0041b800 0041b870 0041be50	00485d30:24 004dc737:24 004dc991:24 004dca3a:24	00af5090:27 00af5430:27
+00af7b00	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	42	no	118	49	25x5 32x20 39x4 42x118 45x20	0041ab40 0041b800 0041b870 0041be50	0041afa0:45 00485d30:39 0048e78e:39 004dc737:32	00af5090:42 00af5430:42
+00af7b00	??4?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEAAV0@ABV0@@Z	54	no	10	1	49x1 54x10	00442350 00afcc30 00afe9b0 00b03ca0	00647575:49	00af5090:54 00af5430:54
+00af7b00	??A?$CArray@V?$CArray@J@@@@QAEAAV?$CArray@J@@I@Z	15	no	8	0	15x8	00af70d0 00af7170 00afcc30 00afe9b0		00af5090:15 00af5430:15
+00af7b00	??A?$CArray@V?$CArray@J@@@@QBEABV?$CArray@J@@I@Z	15	no	7	0	15x7	00afcc30 00b03ca0 00b1f200 00f3bdd0		00af5090:15 00af5430:15
+00af7b00	??A?$CArray@VCEnginePrimitiveHandle@@@@QAEAAVCEnginePrimitiveHandle@@I@Z	12	no	11	0	12x11	00af70d0 00af7170 00afcc30 00afe9b0		00af5090:12 00af5430:12
+00af7b00	??A?$CArray@VCEnginePrimitiveHandle@@@@QBEABVCEnginePrimitiveHandle@@I@Z	12	no	2	0	12x2	00bc62d0 00be2120		00af5090:12 00af5430:12
+00af7b00	??A?$CArray@J@@QBEABJI@Z	12	no	26	0	12x26	0047eee4 004cebb0 00595cc1 006e5a00		00af5090:12 00af5430:12
+00af7b00	??$__destroy@PAJJ@std@@YAXPAJ00@Z	1	no	276	0	1x276	0043a570 0043b570 00440080 00440590		00af5090:1 00af5430:1 00af7c10:1
+00af7b00	??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z	34	no	94	3	26x2 28x1 34x94	0043a570 0043b570 00440a70 00440c40	0064e1e4:26 0064e24f:26 0064f659:28	00af5090:34 00af5430:34 00af7c10:34
+00af7b00	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ	1	no	256	0	1x256	0043a570 0043b570 00441b90 00442cc0		00af5090:1 00af5430:1 00af7c10:1
+00af7b00	?GetPrimID@CParticle@NParticleEngine@@QBE_NJJAAJ@Z	101	no	2	0	101x2	00afcc30 00b03ca0		00af5090:101
+00af7b00	??$_Destroy@PAJ@std@@YAXPAJ0@Z	1	no	281	0	1x281	0043a570 0043b570 00440080 00440590		00af5090:1 00af5430:1 00af7c10:1
+00af7b00	??$__copy_ptrs@PAV?$CArray@J@@PAV1@@std@@YAPAV?$CArray@J@@PAV1@00ABU__false_type@0@@Z	28	no	2	3	28x2 81x3	00afe910 00afe9b0	00afcc30:81 00b03ca0:81 00b1f200:81	00af5090:28 00af5430:28
+00af7b00	??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z	34	no	96	3	24x3 34x96	0043a570 0043b570 00440a70 00440c40	0064e1e4:24 0064e24f:24 0064f659:24	00af5090:34 00af5430:34 00af7c10:34
+00af7b00	??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ	14	no	280	0	14x280	0043a570 0043b570 00441b90 00442cc0		00af5090:14 00af5430:14 00af7c10:14
+00af7b00	??4CEnginePrimitiveHandle@@QAEABV0@ABV0@@Z	109	no	11	0	109x11	00442350 00647575 00afcc30 00afe9b0		00af5090:109 00af5430:109
+00af7b00	?GetParentHandle@CParticle@NParticleEngine@@QBE_NJAAVCEnginePrimitiveHandle@@@Z	151	no	0	0				00af5090:63
+00af7b00	??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z	34	no	99	3	24x3 34x99	0043a570 0043b570 00440a70 00440c40	0064e1e4:24 0064e24f:24 0064f659:24	00af5090:34 00af5430:34 00af7c10:34
+00af7b00	??$__copy_ptrs@PAVCEnginePrimitiveHandle@@PAV1@@std@@YAPAVCEnginePrimitiveHandle@@PAV1@00ABU__false_type@0@@Z	28	no	0	1	47x1		004a3740:47	00af5090:28 00af5430:28
+00af7b00	??1?$CArray@J@@QAE@XZ	14	no	79	0	14x79	00507070 00515620 005157a0 00517620		00af5090:14 00af5430:14 00af7c10:14
+00af7b00	??_G?$CArray@J@@QAEPAXI@Z	40	no	12	0	40x12	00af78d0 00af7910 00af7a90 00af7b60		00af5090:40 00af5430:40 00af7c10:40
+00af7b00	??$_Destroy@V?$CArray@J@@@std@@YAXPAV?$CArray@J@@@Z	20	no	10	0	20x10	00af78d0 00af7910 00af7a90 00af7b60		00af5090:20 00af5430:20 00af7c10:20
+00af7b00	??$__destroy_aux@PAV?$CArray@J@@@std@@YAXPAV?$CArray@J@@0ABU__false_type@0@@Z	41	no	10	0	41x10	00af78d0 00af7910 00af7a90 00af7b60		00af5090:41 00af5430:41 00af7c10:41
+00af7b00	??$__destroy@PAV?$CArray@J@@V1@@std@@YAXPAV?$CArray@J@@00@Z	41	no	9	0	41x9	00af78d0 00af7a90 00af7b60 00afcc30		00af5090:41 00af5430:41 00af7c10:41
+00af7b00	??$_Destroy@PAV?$CArray@J@@@std@@YAXPAV?$CArray@J@@0@Z	41	no	9	0	41x9	00af78d0 00af7a90 00af7b60 00afcc30		00af5090:41 00af5430:41 00af7c10:41
+00af7c10	??0forward_iterator_tag@std@@QAE@XZ	3	no	767	1	3x767 14x1	004085f0 00408820 004091c0 0040b790	009f73c0:14	0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af7c10	??0bidirectional_iterator_tag@std@@QAE@XZ	3	no	737	12	3x737 14x12	004085f0 00408820 004091c0 0040b790	009f7250:14 009f73c0:14 009f7830:14 009f79d0:14	0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af7c10	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	no	826	54	33x1 38x1 40x875 44x3	00409730 0040f390 0040f6b0 004110d0	00454886:40 0045493e:40 0045bc09:40 0045bcc1:40	00af5090:40 00af5430:40
+00af7c10	?AddRef@CIVCountedPointeeBase@@QBEXXZ	4	no	1521	0	4x1521	004083e0 004084b0 00408500 00408550		004093e0:4 00409b70:4 0040a7f0:4 0040c790:4
+00af7c10	?Release@CIVCountedPointeeBase@@QBEJXZ	8	no	362	296	7x46 8x362 16x12 17x177 19x34 23x27	00402510 0041ab40 0041b800 0041b870	0041afa0:19 0041b550:19 0042b040:17 0047eee4:7	00af5090:8 00af5430:8
+00af7c10	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ	4	no	171	0	4x171	0041ab40 0041afa0 0041b800 0041b870		00af5090:4 00af5430:4
+00af7c10	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	9	no	67	11	6x11 9x67	0041b800 0041b870 0041be50 0043b570	00485d30:6 004dc737:6 004dc991:6 004df14b:6	00af5090:9 00af5430:9
+00af7c10	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ	3	no	185	0	3x185	0041ab40 0041afa0 0041b800 0041b870		00af5090:3 00af5430:3
+00af7c10	?IsNull@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ	10	no	28	1	8x1 10x28	0041afa0 00554740 0071ac70 0071ad20	0064ed4f:8	00af5090:10 00af5430:10
+00af7c10	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ	13	no	169	0	13x169	0041ab40 0041afa0 0041b800 0041b870		00af5090:13 00af5430:13
+00af7c10	?size@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QBEIXZ	24	no	12	0	24x12	00afcc30 00afe6f0 00afe910 00afe980		00af5090:24 00af5430:24
+00af7c10	?size@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QBEIXZ	9	no	29	0	9x29	004413c0 00443f90 00648820 00651b04		00af5090:9 00af5430:9
+00af7c10	?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ	3	no	159	0	3x159	00438570 004428f0 00466a75 0047fe83		00af5090:3 00af5430:3
+00af7c10	?end@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ	4	no	93	0	4x93	004428f0 0047fe83 00485d1a 0049a0b0		00af5090:4 00af5430:4
+00af7c10	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	9	no	235	0	9x235	0041e6d3 00440990 004428f0 00454886		00af5090:9 00af5430:9
+00af7c10	??0?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@ABU01@@Z	13	no	1	0	13x1	00af5690		
+00af7c10	??D?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QBEAAPAVCDecal@NParticleEngine@@XZ	6	no	6	0	6x6	00af5690 00b1d550 00b1d790 00b1db00		00af5430:6
+00af7c10	?deallocate@?$allocator@U?$_List_node@PAVCDecal@NParticleEngine@@@std@@@std@@QAEXPAU?$_List_node@PAVCDecal@NParticleEngine@@@2@I@Z	18	no	2	0	18x2	00af5690 00af6770		
+00af7c10	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ	27	no	142	30	24x30 27x142	0041ab40 0041afa0 0041b800 0041b870	00485d30:24 0048e78e:24 004dc737:24 004dc991:24	00af5090:27 00af5430:27
+00af7c10	?begin@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEPAV?$CArray@J@@XZ	3	no	11	0	3x11	00af70d0 00af7170 00afcc30 00afe910		00af5090:3 00af5430:3 00af7b00:3 00af7c50:3
+00af7c10	?begin@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QBEPBV?$CArray@J@@XZ	3	no	3	0	3x3	00afcc30 00b03ca0 00b1f200		00af5090:3 00af5430:3
+00af7c10	?end@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEPAV?$CArray@J@@XZ	4	no	8	0	4x8	00afcc30 00afe910 00afe980 00afe9b0		00af5090:4 00af5430:4 00af7b00:4 00af7c50:4
+00af7c10	?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ	3	no	77	0	3x77	0043b050 00443f90 0048e0a2 0048e78e		00af5090:3 00af5430:3 00af7b00:3 00af7c50:3
+00af7c10	?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QBEPBVCEnginePrimitiveHandle@@XZ	3	no	2	0	3x2	00bc62d0 00be2120		00af5090:3 00af5430:3
+00af7c10	?end@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ	4	no	41	0	4x41	0043b050 00443f90 00490494 00492381		00af5090:4 00af5430:4 00af7b00:4 00af7c50:4
+00af7c10	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ	3	no	134	0	3x134	0040b790 0040f220 0041e6d3 0047eee4		00af5090:3 00af5430:3
+00af7c10	??0?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	no	7	0	11x7	00af5690 00af58d0 00b1d550 00b1d790		
+00af7c10	??$_Destroy@PAVCDecal@NParticleEngine@@@std@@YAXPAPAVCDecal@NParticleEngine@@@Z	1	no	1	0	1x1	00af5690		
+00af7c10	??$__copy_ptrs@PAJPAJ@std@@YAPAJPAJ00ABU__true_type@0@@Z	40	no	37	8	21x8 40x37	00440590 004428f0 004fede0 004feec0	0047fe83:21 005813bc:21 005bedcb:21 005c19a3:21	00af5090:40 00af5430:40
+00af7c10	??4?$CArray@J@@QAEAAV0@ABV0@@Z	19	no	14	0	19x14	00507070 00517200 006b3ff0 006b42f0		
+00af7c10	??0random_access_iterator_tag@std@@QAE@XZ	3	no	1059	0	3x1059	004085f0 00408820 004091c0 0040b790		0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af7c10	?IsNull@CEnginePrimitiveHandle@@QBE_NXZ	11	no	20	0	11x20	0071ac70 0071ad20 0071af30 0071b040		00af5090:11 00af5430:11
+00af7c10	?begin@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@XZ	13	no	6	0	13x6	00af58d0 00b1d550 00b1d790 00b1db00		
+00af7c10	?end@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@XZ	11	no	6	0	11x6	00af58d0 00b1d550 00b1d790 00b1db00		
+00af7c10	?erase@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@U32@@Z	34	no	1	0	34x1	00af5690		
+00af7c10	?clear@?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAEXXZ	47	no	1	0	47x1	00af6770		
+00af7c10	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	27	no	105	23	5x3 24x20 27x105	0041ab40 0041b800 0041b870 0041be50	00485d30:24 004dc737:24 004dc991:24 004dca3a:24	00af5090:27 00af5430:27
+00af7c10	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	42	no	118	49	25x5 32x20 39x4 42x118 45x20	0041ab40 0041b800 0041b870 0041be50	0041afa0:45 00485d30:39 0048e78e:39 004dc737:32	00af5090:42 00af5430:42
+00af7c10	??4?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEAAV0@ABV0@@Z	54	no	10	1	49x1 54x10	00442350 00afcc30 00afe9b0 00b03ca0	00647575:49	00af5090:54 00af5430:54
+00af7c10	??A?$CArray@V?$CArray@J@@@@QAEAAV?$CArray@J@@I@Z	15	no	8	0	15x8	00af70d0 00af7170 00afcc30 00afe9b0		00af5090:15 00af5430:15
+00af7c10	??A?$CArray@V?$CArray@J@@@@QBEABV?$CArray@J@@I@Z	15	no	7	0	15x7	00afcc30 00b03ca0 00b1f200 00f3bdd0		00af5090:15 00af5430:15
+00af7c10	??A?$CArray@VCEnginePrimitiveHandle@@@@QAEAAVCEnginePrimitiveHandle@@I@Z	12	no	11	0	12x11	00af70d0 00af7170 00afcc30 00afe9b0		00af5090:12 00af5430:12
+00af7c10	??A?$CArray@VCEnginePrimitiveHandle@@@@QBEABVCEnginePrimitiveHandle@@I@Z	12	no	2	0	12x2	00bc62d0 00be2120		00af5090:12 00af5430:12
+00af7c10	??A?$CArray@J@@QBEABJI@Z	12	no	26	0	12x26	0047eee4 004cebb0 00595cc1 006e5a00		00af5090:12 00af5430:12
+00af7c10	?GetPrimID@CDecal@NParticleEngine@@QBE_NJJAAJ@Z	92	no	1	0	92x1	00b1f200		00af5430:92
+00af7c10	??$__copy_ptrs@PAV?$CArray@J@@PAV1@@std@@YAPAV?$CArray@J@@PAV1@00ABU__false_type@0@@Z	28	no	2	3	28x2 81x3	00afe910 00afe9b0	00afcc30:81 00b03ca0:81 00b1f200:81	00af5090:28 00af5430:28
+00af7c10	??4CEnginePrimitiveHandle@@QAEABV0@ABV0@@Z	109	no	11	0	109x11	00442350 00647575 00afcc30 00afe9b0		00af5090:109 00af5430:109
+00af7c10	?GetParentHandle@CDecal@NParticleEngine@@QBE_NJAAVCEnginePrimitiveHandle@@@Z	145	no	0	0				00af5430:57
+00af7c10	??$__copy_ptrs@PAVCEnginePrimitiveHandle@@PAV1@@std@@YAPAVCEnginePrimitiveHandle@@PAV1@00ABU__false_type@0@@Z	28	no	0	1	47x1		004a3740:47	00af5090:28 00af5430:28
+00af7c10	?clear@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ	13	no	16	7	11x7 13x16	004a0220 005eca50 005fc510 00602e30	00492381:11 0058771c:11 0064d404:11 0064e2cc:11	00af5090:13 00af5430:13 00af7b00:13 00af7c50:13
+00af7c10	?clear@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXXZ	13	no	2	0	13x2	00f3e120 00f3e6b0		00af5090:13 00af5430:13 00af7b00:13 00af7c50:13
+00af7c10	??_GCDecal@NParticleEngine@@QAEPAXI@Z	28	no	1	0	28x1	00af5690		00af5770:28
+00af7c50	??0__true_type@std@@QAE@XZ	3	no	1437	0	3x1437	00409730 0040a740 0040f390 004110d0		00af5090:3 00af5430:3 00af7c10:3
+00af7c50	??0__false_type@std@@QAE@XZ	3	no	3187	0	3x3187	004085f0 00408820 00408900 00408990		0040a7f0:3 0040c790:3 00ad9f10:3 00af5090:3
+00af7c50	??0forward_iterator_tag@std@@QAE@XZ	3	no	767	1	3x767 14x1	004085f0 00408820 004091c0 0040b790	009f73c0:14	0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af7c50	??0bidirectional_iterator_tag@std@@QAE@XZ	3	no	737	12	3x737 14x12	004085f0 00408820 004091c0 0040b790	009f7250:14 009f73c0:14 009f7830:14 009f79d0:14	0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af7c50	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	no	826	54	33x1 38x1 40x875 44x3	00409730 0040f390 0040f6b0 004110d0	00454886:40 0045493e:40 0045bc09:40 0045bcc1:40	00af5090:40 00af5430:40
+00af7c50	?AddRef@CIVCountedPointeeBase@@QBEXXZ	4	no	1521	0	4x1521	004083e0 004084b0 00408500 00408550		004093e0:4 00409b70:4 0040a7f0:4 0040c790:4
+00af7c50	?Release@CIVCountedPointeeBase@@QBEJXZ	8	no	362	296	7x46 8x362 16x12 17x177 19x34 23x27	00402510 0041ab40 0041b800 0041b870	0041afa0:19 0041b550:19 0042b040:17 0047eee4:7	00af5090:8 00af5430:8
+00af7c50	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ	4	no	171	0	4x171	0041ab40 0041afa0 0041b800 0041b870		00af5090:4 00af5430:4
+00af7c50	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	9	no	67	11	6x11 9x67	0041b800 0041b870 0041be50 0043b570	00485d30:6 004dc737:6 004dc991:6 004df14b:6	00af5090:9 00af5430:9
+00af7c50	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ	3	no	185	0	3x185	0041ab40 0041afa0 0041b800 0041b870		00af5090:3 00af5430:3
+00af7c50	?IsNull@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ	10	no	28	1	8x1 10x28	0041afa0 00554740 0071ac70 0071ad20	0064ed4f:8	00af5090:10 00af5430:10
+00af7c50	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ	13	no	169	0	13x169	0041ab40 0041afa0 0041b800 0041b870		00af5090:13 00af5430:13
+00af7c50	?size@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QBEIXZ	24	no	12	0	24x12	00afcc30 00afe6f0 00afe910 00afe980		00af5090:24 00af5430:24
+00af7c50	?size@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QBEIXZ	9	no	29	0	9x29	004413c0 00443f90 00648820 00651b04		00af5090:9 00af5430:9
+00af7c50	?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ	3	no	159	0	3x159	00438570 004428f0 00466a75 0047fe83		00af5090:3 00af5430:3
+00af7c50	?end@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ	4	no	93	0	4x93	004428f0 0047fe83 00485d1a 0049a0b0		00af5090:4 00af5430:4
+00af7c50	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	9	no	235	0	9x235	0041e6d3 00440990 004428f0 00454886		00af5090:9 00af5430:9
+00af7c50	??0?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@ABU01@@Z	13	no	1	0	13x1	00af5690		
+00af7c50	??D?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QBEAAPAVCDecal@NParticleEngine@@XZ	6	no	6	0	6x6	00af5690 00b1d550 00b1d790 00b1db00		00af5430:6
+00af7c50	?deallocate@?$allocator@U?$_List_node@PAVCDecal@NParticleEngine@@@std@@@std@@QAEXPAU?$_List_node@PAVCDecal@NParticleEngine@@@2@I@Z	18	no	2	0	18x2	00af5690 00af6770		
+00af7c50	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ	27	no	142	30	24x30 27x142	0041ab40 0041afa0 0041b800 0041b870	00485d30:24 0048e78e:24 004dc737:24 004dc991:24	00af5090:27 00af5430:27
+00af7c50	?begin@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QBEPBV?$CArray@J@@XZ	3	no	3	0	3x3	00afcc30 00b03ca0 00b1f200		00af5090:3 00af5430:3
+00af7c50	?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QBEPBVCEnginePrimitiveHandle@@XZ	3	no	2	0	3x2	00bc62d0 00be2120		00af5090:3 00af5430:3
+00af7c50	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ	3	no	134	0	3x134	0040b790 0040f220 0041e6d3 0047eee4		00af5090:3 00af5430:3
+00af7c50	??0?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	11	no	7	0	11x7	00af5690 00af58d0 00b1d550 00b1d790		
+00af7c50	??1?$allocator@V?$CArray@J@@@std@@QAE@XZ	1	no	4	0	1x4	00af78d0 00af7a90 00af7b60 00f3e120		00af7c10:1
+00af7c50	?deallocate@?$allocator@V?$CArray@J@@@std@@QAEXPAV?$CArray@J@@I@Z	18	no	10	0	18x10	00af78d0 00af7a90 00af7b60 00afcc30		00af7c10:18
+00af7c50	??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ	1	no	114	0	1x114	0043a570 0043b570 00440c40 00441800		00af7c10:1
+00af7c50	?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z	18	no	99	15	14x3 18x99 20x11 22x1	0043a570 0043b570 00440a70 00440c40	00443840:14 00443930:14 00443b60:14 0047df8a:20	00af7c10:18
+00af7c50	??$_Destroy@PAVCDecal@NParticleEngine@@@std@@YAXPAPAVCDecal@NParticleEngine@@@Z	1	no	1	0	1x1	00af5690		
+00af7c50	??$__copy_ptrs@PAJPAJ@std@@YAPAJPAJ00ABU__true_type@0@@Z	40	no	37	8	21x8 40x37	00440590 004428f0 004fede0 004feec0	0047fe83:21 005813bc:21 005bedcb:21 005c19a3:21	00af5090:40 00af5430:40
+00af7c50	??4?$CArray@J@@QAEAAV0@ABV0@@Z	19	no	14	0	19x14	00507070 00517200 006b3ff0 006b42f0		
+00af7c50	??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z	1	no	278	0	1x278	0043a570 0043b570 00440080 00440590		00af5090:1 00af5430:1 00af7c10:1
+00af7c50	??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z	11	no	106	1	11x106 14x1	0043a570 0043b570 00440a70 00440c40	0064f659:14	00af5090:11 00af5430:11 00af7c10:11
+00af7c50	??1?$allocator@J@std@@QAE@XZ	1	no	308	0	1x308	0041e3f6 0042be50 0043a570 0043b570		00af5090:1 00af5430:1 00af7c10:1
+00af7c50	?deallocate@?$allocator@J@std@@QAEXPAJI@Z	18	no	202	125	13x1 14x3 18x202 20x115 22x6	0043a570 0043b570 00440990 00441b90	00440080:20 004525b3:20 0045264e:20 00453b15:20	00af5090:18 00af5430:18 00af7c10:18
+00af7c50	??0random_access_iterator_tag@std@@QAE@XZ	3	no	1059	0	3x1059	004085f0 00408820 004091c0 0040b790		0040c790:3 00af5090:3 00af5430:3 00b76bc0:3
+00af7c50	?IsNull@CEnginePrimitiveHandle@@QBE_NXZ	11	no	20	0	11x20	0071ac70 0071ad20 0071af30 0071b040		00af5090:11 00af5430:11
+00af7c50	?begin@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@XZ	13	no	6	0	13x6	00af58d0 00b1d550 00b1d790 00b1db00		
+00af7c50	?end@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@XZ	11	no	6	0	11x6	00af58d0 00b1d550 00b1d790 00b1db00		
+00af7c50	?erase@?$list@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@2@U32@@Z	34	no	1	0	34x1	00af5690		
+00af7c50	?clear@?$_List_base@PAVCDecal@NParticleEngine@@V?$allocator@PAVCDecal@NParticleEngine@@@std@@@std@@QAEXXZ	47	no	1	0	47x1	00af6770		
+00af7c50	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ	27	no	105	23	5x3 24x20 27x105	0041ab40 0041b800 0041b870 0041be50	00485d30:24 004dc737:24 004dc991:24 004dca3a:24	00af5090:27 00af5430:27
+00af7c50	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z	42	no	118	49	25x5 32x20 39x4 42x118 45x20	0041ab40 0041b800 0041b870 0041be50	0041afa0:45 00485d30:39 0048e78e:39 004dc737:32	00af5090:42 00af5430:42
+00af7c50	??4?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEAAV0@ABV0@@Z	54	no	10	1	49x1 54x10	00442350 00afcc30 00afe9b0 00b03ca0	00647575:49	00af5090:54 00af5430:54
+00af7c50	??A?$CArray@V?$CArray@J@@@@QAEAAV?$CArray@J@@I@Z	15	no	8	0	15x8	00af70d0 00af7170 00afcc30 00afe9b0		00af5090:15 00af5430:15
+00af7c50	??A?$CArray@V?$CArray@J@@@@QBEABV?$CArray@J@@I@Z	15	no	7	0	15x7	00afcc30 00b03ca0 00b1f200 00f3bdd0		00af5090:15 00af5430:15
+00af7c50	??A?$CArray@VCEnginePrimitiveHandle@@@@QAEAAVCEnginePrimitiveHandle@@I@Z	12	no	11	0	12x11	00af70d0 00af7170 00afcc30 00afe9b0		00af5090:12 00af5430:12
+00af7c50	??A?$CArray@VCEnginePrimitiveHandle@@@@QBEABVCEnginePrimitiveHandle@@I@Z	12	no	2	0	12x2	00bc62d0 00be2120		00af5090:12 00af5430:12
+00af7c50	??A?$CArray@J@@QBEABJI@Z	12	no	26	0	12x26	0047eee4 004cebb0 00595cc1 006e5a00		00af5090:12 00af5430:12
+00af7c50	??1?$_STLP_alloc_proxy@PAV?$CArray@J@@V1@V?$allocator@V?$CArray@J@@@std@@@std@@QAE@XZ	1	no	4	0	1x4	00af78d0 00af7a90 00af7b60 00f3e120		00af7c10:1
+00af7c50	??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	1	no	105	0	1x105	0043a570 0043b570 00440c40 00441800		00af7c10:1
+00af7c50	??$__destroy@PAJJ@std@@YAXPAJ00@Z	1	no	276	0	1x276	0043a570 0043b570 00440080 00440590		00af5090:1 00af5430:1 00af7c10:1
+00af7c50	??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z	34	no	94	3	26x2 28x1 34x94	0043a570 0043b570 00440a70 00440c40	0064e1e4:26 0064e24f:26 0064f659:28	00af5090:34 00af5430:34 00af7c10:34
+00af7c50	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ	1	no	256	0	1x256	0043a570 0043b570 00441b90 00442cc0		00af5090:1 00af5430:1 00af7c10:1
+00af7c50	?GetPrimID@CDecal@NParticleEngine@@QBE_NJJAAJ@Z	92	no	1	0	92x1	00b1f200		00af5430:92
+00af7c50	??1?$_Vector_base@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAE@XZ	14	no	4	0	14x4	00af78d0 00af7a90 00af7b60 00f3e120		00af7c10:14
+00af7c50	??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	14	no	112	0	14x112	0043a570 0043b570 00440c40 00441800		00af7c10:14
+00af7c50	??$_Destroy@PAJ@std@@YAXPAJ0@Z	1	no	281	0	1x281	0043a570 0043b570 00440080 00440590		00af5090:1 00af5430:1 00af7c10:1
+00af7c50	??$__copy_ptrs@PAV?$CArray@J@@PAV1@@std@@YAPAV?$CArray@J@@PAV1@00ABU__false_type@0@@Z	28	no	2	3	28x2 81x3	00afe910 00afe9b0	00afcc30:81 00b03ca0:81 00b1f200:81	00af5090:28 00af5430:28
+00af7c50	??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z	34	no	96	3	24x3 34x96	0043a570 0043b570 00440a70 00440c40	0064e1e4:24 0064e24f:24 0064f659:24	00af5090:34 00af5430:34 00af7c10:34
+00af7c50	??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ	14	no	280	0	14x280	0043a570 0043b570 00441b90 00442cc0		00af5090:14 00af5430:14 00af7c10:14
+00af7c50	??4CEnginePrimitiveHandle@@QAEABV0@ABV0@@Z	109	no	11	0	109x11	00442350 00647575 00afcc30 00afe9b0		00af5090:109 00af5430:109
+00af7c50	?GetParentHandle@CDecal@NParticleEngine@@QBE_NJAAVCEnginePrimitiveHandle@@@Z	145	no	0	0				00af5430:57
+00af7c50	??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z	34	no	99	3	24x3 34x99	0043a570 0043b570 00440a70 00440c40	0064e1e4:24 0064e24f:24 0064f659:24	00af5090:34 00af5430:34 00af7c10:34
+00af7c50	??$__copy_ptrs@PAVCEnginePrimitiveHandle@@PAV1@@std@@YAPAVCEnginePrimitiveHandle@@PAV1@00ABU__false_type@0@@Z	28	no	0	1	47x1		004a3740:47	00af5090:28 00af5430:28
+00af7c50	??1?$CArray@J@@QAE@XZ	14	no	79	0	14x79	00507070 00515620 005157a0 00517620		00af5090:14 00af5430:14 00af7c10:14
+00af7c50	??_G?$CArray@J@@QAEPAXI@Z	40	no	12	0	40x12	00af78d0 00af7910 00af7a90 00af7b60		00af5090:40 00af5430:40 00af7c10:40
+00af7c50	??$_Destroy@V?$CArray@J@@@std@@YAXPAV?$CArray@J@@@Z	20	no	10	0	20x10	00af78d0 00af7910 00af7a90 00af7b60		00af5090:20 00af5430:20 00af7c10:20
+00af7c50	??$__destroy_aux@PAV?$CArray@J@@@std@@YAXPAV?$CArray@J@@0ABU__false_type@0@@Z	41	no	10	0	41x10	00af78d0 00af7910 00af7a90 00af7b60		00af5090:41 00af5430:41 00af7c10:41
+00af7c50	??$__destroy@PAV?$CArray@J@@V1@@std@@YAXPAV?$CArray@J@@00@Z	41	no	9	0	41x9	00af78d0 00af7a90 00af7b60 00afcc30		00af5090:41 00af5430:41 00af7c10:41
+00af7c50	??$_Destroy@PAV?$CArray@J@@@std@@YAXPAV?$CArray@J@@0@Z	41	no	9	0	41x9	00af78d0 00af7a90 00af7b60 00afcc30		00af5090:41 00af5430:41 00af7c10:41
+00af7c50	??1?$CArray@V?$CArray@J@@@@QAE@XZ	5	no	3	0	5x3	00af7a90 00af7b60 00f3e120		00af7c10:5
+00af7c50	??_GCDecal@NParticleEngine@@QAEPAXI@Z	28	no	1	0	28x1	00af5690		00af5770:28
+00b314e0	?DegreesToRadians@@YAMABM@Z	19	no	0	0				
+00b7f0f0	?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z	46	no	77	0	46x77	00499880 009d8cf0 009d9c80 009da9f0		
+00b7f0f0	?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z	37	no	116	1	37x116 39x1	00435530 009a1720 009a25d0 009d8cf0	0042df9e:39	
+00b7f0f0	?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z	69	no	48	0	69x48	009a0cf0 009a25d0 00a0ab50 00a0abe0		
+00b7f0f0	??0CRenderStateScopedCaptureBlock@@QAE@XZ	54	no	65	9	53x9 54x65	00499880 009d8cf0 009d9c80 009da9f0	00b63c00:53 00b640e0:53 00b64550:53 00b64fa0:53	
+00b7f0f0	??1CRenderStateScopedCaptureBlock@@QAE@XZ	11	no	65	9	11x65 19x8 39x1	00499880 009d8cf0 009d9c80 009da9f0	00b63c00:19 00b640e0:19 00b64550:19 00b64fa0:19	
+00b7f0f0	?SetBoneMatrixCount@CShaderRenderManager@@QAEXJ@Z	29	no	4	0	29x4	00b751f0 00b761d0 00b77370 00b7fa20		
+00b7f0f0	?size@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QBEIXZ	9	no	61	0	9x61	009d8cf0 009d9c80 009da9f0 009e1280		
+00b7f0f0	?begin@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@XZ	3	no	26	0	3x26	0098acf0 0098b420 0098b5e0 0098da90		
+00b7f0f0	??A?$CArray@UCThemeChannel@CEngineLightingManager@@@@QBEABUCThemeChannel@CEngineLightingManager@@I@Z	14	no	4	0	14x4	00b25d20 00b4a700 00b6fa40 00b70230		00b76bc0:14
+00b7f0f0	?GetZeroSizeArray@?$CArray@VCVertexShaderConstant@@@@AAEPAVCVertexShaderConstant@@XZ	3	no	58	0	3x58	009d8cf0 009d9c80 009da9f0 009e1280		
+00b7f0f0	?front@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QAEAAVCVertexShaderConstant@@XZ	3	no	52	0	3x52	009d8cf0 009d9c80 009da9f0 009e1280		
+00b7f0f0	?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z	102	no	118	1	95x1 102x118	00435530 009a1720 009a25d0 009d8cf0	0042df9e:95	
+00b7f0f0	?PeekGlobalDiffuseColour@CEngineLightingManager@@QBEABVCRGBFloatColour@@XZ	4	no	4	0	4x4	00b25d20 00b4a700 00b6fa40 00b70230		00b76bc0:4
+00b7f0f0	?GetAsCArray@?$CArray@VCVertexShaderConstant@@@@QAEPAVCVertexShaderConstant@@XZ	17	no	58	0	17x58	009d8cf0 009d9c80 009da9f0 009e1280		
+00b7f0f0	?SetAlphaTestEnable@CRenderStateManager@@QAEX_N@Z	113	no	50	1	108x1 113x50	009a1720 009d8cf0 009df060 009df730	00bd3070:108	
+00b7f0f0	?SetTextureUVModeU@CRenderStateManager@@QAEXJW4TEXTURE_UV_MODE@@@Z	123	no	43	0	123x43	009d9c80 009da9f0 00a07900 00ab83a0		
+00b7f0f0	?SetTextureUVModeV@CRenderStateManager@@QAEXJW4TEXTURE_UV_MODE@@@Z	123	no	43	0	123x43	009d9c80 009da9f0 00a07900 00ab83a0		
+00b7f0f0	?SetBackgroundTexturesAndUVModes@CEngineWaterRenderer@@AAE_NXZ	908	no	0	0				
+00b83d20	?Release@CIVCountedPointeeBase@@QBEJXZ	8	no	362	296	7x46 8x362 16x12 17x177 19x34 23x27	00402510 0041ab40 0041b800 0041b870	0041afa0:19 0041b550:19 0042b040:17 0047eee4:7	00af5090:8 00af5430:8
+00b83d20	??1?$allocator@U?$_List_node@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAE@XZ	1	no	0	0				
+00b83d20	?deallocate@?$allocator@U?$_List_node@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@2@I@Z	18	no	1	0	18x1	00b819e0		
+00b83d20	?Release@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAEXXZ	27	no	4	2	27x6	00b819e0 00b9c6f0 00ba0fc0 00bebc50	00b9e8c0:27 00ba7820:27	
+00b83d20	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@2@@std@@QAE@XZ	1	no	0	0				
+00b83d20	??1?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAE@XZ	27	no	6	2	27x8	00b819e0 00b9c6f0 00ba0fc0 00bd6b90	00b9e8c0:27 00ba7820:27	
+00b83d20	??_G?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAEPAXI@Z	47	no	1	0	47x1	00b819e0		
+00f39d10	??0C2DBoxF@@QAE@XZ	3	no	61	0	3x61	00434b50 0043b570 004900f5 00490494		
+00f39d10	??0CSurface@@QAE@XZ	17	no	29	0	17x29	00642a30 0066ccc0 00885f50 009c0880		
+00f39d10	??1CSurface@@UAE@XZ	11	no	47	3	11x47 38x3	0041e6d3 00494900 004979a0 00499880	009f37e0:38 009f3da0:38 009f4590:38	
+00f39d10	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	25	no	2324	111	25x2417 26x18	00402510 00403d20 00403db0 00403e40	004175e5:25 00419428:25 0041947a:25 004194d1:25	
+00f39d10	??0CRenderStateCaptureBlock@@QAE@XZ	6	no	13	4	6x13 53x2 54x2	00b50370 00b63c00 00b640e0 00b64550	00b8d420:53 00bad2e0:54 00bc9800:53 00bcb800:54	
+00f39d10	??1CRenderStateCaptureBlock@@QAE@XZ	20	no	5	13	11x2 20x6 24x10	00b2b180 00b2d330 00b4d210 00b783f0	00b2e6c0:20 00b63c00:24 00b640e0:24 00b64550:24	
+00f39d10	??0?$CCountedPointer@VCRenderTarget@@@@QAE@XZ	16	no	1	0	16x1	00f38990		
+00f39d10	??1?$CCountedPointer@VCRenderTarget@@@@QAE@XZ	53	no	4	0	53x4	00b2b180 00b2d330 00b2e6c0 00f38990		
+00f39d10	?ReleaseData@?$CCountedPointer@VCRenderTarget@@@@QAEXXZ	53	no	2	0	53x2	00f38990 00f39ca0		

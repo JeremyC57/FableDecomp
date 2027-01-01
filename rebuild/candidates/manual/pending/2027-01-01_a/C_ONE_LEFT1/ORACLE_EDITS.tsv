@@ -1,0 +1,5 @@
+address	field	old	new
+00406880	name	NCreatureMode::CModeBlock::GetAnimFilter	CUserProfileManager::GetDisplayModes
+005bb4e6	name	std::vector<SValue04>::_M_insert_overflow	std::vector<EClothingSuitPart, std::allocator<EClothingSuitPart>>::_M_insert_overflow
+00698b20	name	CGameCameraManager::PlayCameraSound	CGameCameraManager::PlayCameraSoundThroughObservedThing
+00a8d8c0	name	_global::Move_CountedPointer_00a8d8c0	std::__copy

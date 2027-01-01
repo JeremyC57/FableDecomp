@@ -1,0 +1,47 @@
+00406880 same symbol, other bytes: [] | strength [] | new 2 gone 1
+004093e0 same symbol, other bytes: [] | strength [('?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDispl', 1, 2)] | new 0 gone 0
+00409b70 same symbol, other bytes: [] | strength [('?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDispl', 1, 2)] | new 0 gone 0
+0040a7f0 same symbol, other bytes: [] | strength [('?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDispl', 1, 2)] | new 0 gone 0
+0040c790 same symbol, other bytes: [] | strength [('?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDispl', 1, 2)] | new 0 gone 0
+0041cfb2 same symbol, other bytes: [] | strength [] | new 2 gone 2
+005154c0 same symbol, other bytes: [] | strength [] | new 4 gone 5
+00517500 same symbol, other bytes: [] | strength [] | new 4 gone 5
+0051acf0 same symbol, other bytes: [] | strength [] | new 4 gone 5
+005bb4e6 same symbol, other bytes: [] | strength [] | new 15 gone 9
+005beb57 same symbol, other bytes: [] | strength [] | new 0 gone 0
+00612db0 same symbol, other bytes: [] | strength [] | new 0 gone 0
+00698b20 same symbol, other bytes: [] | strength [] | new 13 gone 1
+00698b50 same symbol, other bytes: [] | strength [] | new 5 gone 1
+0070c0d0 same symbol, other bytes: [] | strength [] | new 2 gone 1
+007751a0 same symbol, other bytes: [] | strength [] | new 0 gone 0
+007fba20 same symbol, other bytes: [] | strength [] | new 27 gone 7
+00829d20 same symbol, other bytes: [] | strength [] | new 6 gone 0
+0082be60 same symbol, other bytes: [('?find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Se', 21, 20), ('?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?', 21, 20)] | strength [] | new 1 gone 0
+0089a6e0 same symbol, other bytes: [] | strength [] | new 21 gone 7
+0092a8a0 same symbol, other bytes: [] | strength [] | new 12 gone 0
+0092ace0 same symbol, other bytes: [] | strength [] | new 8 gone 0
+00a8d8c0 same symbol, other bytes: [] | strength [] | new 4 gone 2
+00ab3b10 same symbol, other bytes: [] | strength [] | new 47 gone 1
+00ab4690 same symbol, other bytes: [] | strength [] | new 49 gone 1
+00ad92e0 same symbol, other bytes: [] | strength [] | new 1 gone 2
+00ad9f10 same symbol, other bytes: [] | strength [] | new 1 gone 2
+00af5090 same symbol, other bytes: [] | strength [] | new 11 gone 1
+00af5430 same symbol, other bytes: [('??$__copy@PAV?$CArray@J@@PAV1@H@std@@YIPAV?$CArray@J@@PAV1@00ABUrandom', 74, 66), ('??_GCEnginePrimitiveHandle@@UAEPAXI@Z', 30, 114), ('?GetParentHandle@CDecal@NParticleEngine@@QBE_NJAAVCEnginePrimitiveHand', 57, 145), ('?erase@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiv', 77, 77)] | strength [] | new 27 gone 1
+00af56e0 same symbol, other bytes: [] | strength [] | new 85 gone 8
+00af5770 same symbol, other bytes: [] | strength [] | new 97 gone 15
+00af7b00 same symbol, other bytes: [] | strength [('?ClearAll@CParticle@NParticleEngine@@QAEXXZ', 1, 2)] | new 79 gone 0
+00af7c10 same symbol, other bytes: [] | strength [('??1CDecal@NParticleEngine@@QAE@XZ', 1, 2)] | new 67 gone 0
+00af7c50 same symbol, other bytes: [] | strength [('?ClearAll@CDecal@NParticleEngine@@QAEXXZ', 1, 2)] | new 93 gone 0
+00b314e0 same symbol, other bytes: [] | strength [] | new 1 gone 0
+00b76bc0 same symbol, other bytes: [] | strength [] | new 1 gone 0
+00b7f0f0 same symbol, other bytes: [] | strength [('?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@', 1, 2)] | new 20 gone 5
+00b806e0 same symbol, other bytes: [] | strength [] | new 0 gone 0
+00b812f0 same symbol, other bytes: [] | strength [] | new 0 gone 0
+00b814b0 same symbol, other bytes: [] | strength [] | new 0 gone 0
+00b81640 same symbol, other bytes: [] | strength [] | new 0 gone 0
+00b83d20 same symbol, other bytes: [] | strength [] | new 10 gone 1
+00c25f40 same symbol, other bytes: [] | strength [] | new 0 gone 0
+00c2d160 same symbol, other bytes: [] | strength [] | new 0 gone 0
+00c2d210 same symbol, other bytes: [] | strength [] | new 0 gone 0
+00f25ca0 same symbol, other bytes: [] | strength [] | new 0 gone 1
+00f39d10 same symbol, other bytes: [] | strength [] | new 20 gone 1

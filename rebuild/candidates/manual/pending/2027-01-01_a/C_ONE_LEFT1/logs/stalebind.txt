@@ -1,0 +1,12 @@
+00f25f90 00f25ca0 ??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z | in HEAD obj True | outside objects 0
+0041db84 0041cfb2 ?ShowErrorMessage@CManager@NUISystem@@QAEXJ@Z | in HEAD obj True | outside objects 0
+00704580 00a8d8c0 ??4CCountedPointer@@QAEAAU0@ABU0@@Z | in HEAD obj True | outside objects 0
+012b1eb8 00c25f40 _kMinusPi | in HEAD obj True | outside objects 0
+0128f604 00c25f40 _kPi | in HEAD obj True | outside objects 0
+00ada7e0 00ad92e0 ??$__uninitialized_copy@PBVCBlockInfo@CVertexGroupBlockOptimiser@@PAV12@@std@@YIPAVCBlockInfo@CVertexGroupBlockOptimiser@@PBV12@0PAV12@ABU__false_type@0@@Z | in HEAD obj True | outside objects 0
+004ba4e0 007fba20 ?push_back@CThingPointerList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z | in HEAD obj True | outside objects 0
+0082d2d0 005154c0 ?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingSimDefinition@@@@XZ | in HEAD obj True | outside objects 0
+00b836e0 00b83d20 ?clear@?$CRetailList@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@@QAEXXZ | in HEAD obj True | outside objects 0
+008ac970 0089a6e0 ??1CScriptThingVector@@QAE@XZ | in HEAD obj True | outside objects 0
+0138cba8 0092a8a0 ?LookFov@@3MA | in HEAD obj True | outside objects 0
+STALEBIND LEFT1 11 lines

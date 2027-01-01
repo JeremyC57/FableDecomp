@@ -1,0 +1,40 @@
+action	symbol	target	witness	note
+delete	?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA	014378a8	00b7f0f0	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00b7f0f0)
+delete	?$S1@?P@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4IA	014378a8	00b76bc0	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00b76bc0)
+delete	?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAUiterator@?$list@PAVCDecal@NParticleEngine@@@2@@Z	00af5430	00af5770	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00af5770)
+delete	?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAV?$_List_iterator@V?$_List_val@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@@std@@@Z	00af5090	00af56e0	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00af56e0)
+delete	?Dtor@CSurfaceCompositor@@QAEXXZ	00b2e6c0	00f39d10	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00f39d10)
+delete	?Dtor@CVertexShaderInput@@QAEXXZ	00a5eb70	00ab4690	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00ab4690)
+rewitness	?LookFov@@3MA	0138cba8	0092ae70	respell_batch: 0x0092AE70 still references this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	?SetStockState@CTCShop@@QAEXJ@Z	00773c00	007751a0	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (007751a0)
+delete	?__uninitialized_copy@@YIPAUSValue04@@PBU1@0PAU1@ABU__false_type@@@Z	005ba146	005bb4e6	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (005bb4e6)
+delete	?g_DegreesPerTurn@@3MB	01238020	00b314e0	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00b314e0)
+delete	?g_TurnsPerDegree@@3MB	01238e00	00b314e0	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00b314e0)
+delete	?g_TwoPi@@3MB	0128f608	00b314e0	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00b314e0)
+delete	?g_mapEdgeZ@@3MB	01253d40	005beb57	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (005beb57)
+delete	?g_miniMapEdgeY@@3MB	01272584	00829d20	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00829d20)
+delete	?g_miniMapEdgeZ@@3MB	01272580	00829d20	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00829d20)
+delete	?g_pEngineSimulationManager@@3PAVCEngineSimulationManager@@A	01436e68	00b806e0	C_ONE_LEFT1: no landed object has this spelling any more; 00b80f90 and 00b80fe0 include 00b80ad0, which uses ?GPSimulationManager@NEngineInternal
+delete	?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A	01437888	00b7f0f0	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00b7f0f0)
+delete	?lowEndColour@?P@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4VCRGBFloatColour@@A	01437888	00b76bc0	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00b76bc0)
+delete	?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A	01437898	00b7f0f0	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00b7f0f0)
+delete	?lowEndConstant@?P@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4VC4DVector@@A	01437898	00b76bc0	respell_batch C_ONE_LEFT1: every binder of this spelling is respelt (00b76bc0)
+add	_PRISON_MINIMAP_CHANGE_Z	01272580	00829d20	respell_batch C_ONE_LEFT1: the PDB spelling, bound by 00829d20
+add	_HEADSMANS_HILL_MINIMAP_CHANGE_Y	01272584	00829d20	respell_batch C_ONE_LEFT1: the PDB spelling, bound by 00829d20
+add	??$__copy@PAV?$CCountedPointer@VCScopedMemoryHandle@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCScopedMemoryHandle@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a8d8c0	00a8d8c0	respell_batch C_ONE_LEFT1: the PDB spelling, bound by 00a8d8c0
+add	??_GCVertexShaderInput@@UAEPAXI@Z	00ab4690	00ab4690	respell_batch C_ONE_LEFT1: the PDB spelling, bound by 00ab4690
+add	__real@43b40000	01238020	00b314e0	respell_batch C_ONE_LEFT1: the PDB spelling, bound by 00b314e0
+add	?colour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A	01437888	00b76bc0	respell_batch C_ONE_LEFT1: the PDB spelling, bound by 00b76bc0
+add	?light_dot@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A	01437898	00b76bc0	respell_batch C_ONE_LEFT1: the PDB spelling, bound by 00b76bc0
+add	??_B?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@56	014378a8	00b76bc0	respell_batch C_ONE_LEFT1: the PDB spelling, bound by 00b76bc0
+add	??_GCSurfaceCompositor@@UAEPAXI@Z	00f39d10	00f39d10	respell_batch C_ONE_LEFT1: the PDB spelling, bound by 00f39d10
+delete	??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z	00f25f90	00f25ca0	C_ONE_LEFT1: only the HEAD object of this row held the spelling; the address keeps its other line
+delete	?ShowErrorMessage@CManager@NUISystem@@QAEXJ@Z	0041db84	0041cfb2	C_ONE_LEFT1: only the HEAD object of this row held the spelling; the address keeps its other line
+delete	??4CCountedPointer@@QAEAAU0@ABU0@@Z	00704580	00a8d8c0	C_ONE_LEFT1: only the HEAD object of this row held the spelling; the address keeps its other line
+delete	_kMinusPi	012b1eb8	00c25f40	C_ONE_LEFT1: only the HEAD object of this row held the spelling; the address keeps its other line
+delete	_kPi	0128f604	00c25f40	C_ONE_LEFT1: only the HEAD object of this row held the spelling; the address keeps its other line
+delete	??$__uninitialized_copy@PBVCBlockInfo@CVertexGroupBlockOptimiser@@PAV12@@std@@YIPAVCBlockInfo@CVertexGroupBlockOptimiser@@PBV12@0PAV12@ABU__false_type@0@@Z	00ada7e0	00ad92e0	C_ONE_LEFT1: only the HEAD object of this row held the spelling; the address keeps its other line
+delete	?push_back@CThingPointerList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ba4e0	007fba20	C_ONE_LEFT1: only the HEAD object of this row held the spelling; the address keeps its other line
+delete	?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingSimDefinition@@@@XZ	0082d2d0	005154c0	C_ONE_LEFT1: only the HEAD object of this row held the spelling; the address keeps its other line
+delete	?clear@?$CRetailList@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@@QAEXXZ	00b836e0	00b83d20	C_ONE_LEFT1: only the HEAD object of this row held the spelling; the address keeps its other line
+delete	??1CScriptThingVector@@QAE@XZ	008ac970	0089a6e0	C_ONE_LEFT1: only the HEAD object of this row held the spelling; the address keeps its other line

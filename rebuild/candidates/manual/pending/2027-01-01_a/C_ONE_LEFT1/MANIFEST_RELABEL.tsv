@@ -1,0 +1,5 @@
+address	module	name	manifest_name_now	manifest_module_now
+00406880	CUserProfileManager	GetDisplayModes	GetAnimFilter	NCreatureMode::CModeBlock
+005bb4e6	std::vector<EClothingSuitPart, std::allocator<EClothingSuitPart>>	_M_insert_overflow	_M_insert_overflow	std::vector<SValue04>
+00698b20	CGameCameraManager	PlayCameraSoundThroughObservedThing	PlayCameraSound	CGameCameraManager
+00a8d8c0	std	__copy	Move_CountedPointer_00a8d8c0	_global

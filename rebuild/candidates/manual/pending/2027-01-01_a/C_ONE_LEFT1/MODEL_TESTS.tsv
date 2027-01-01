@@ -1,0 +1,18 @@
+# address TAB test TAB why
+004093e0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00409b70	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+0040a7f0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+0040c790	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00612db0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+007751a0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+0089a6e0	HEAD	own function unchanged, classes replaced; 18 copies without a home, none called by the row
+00ad92e0	HEAD	text as at HEAD; only the included row 0x00AD9F10 changes; the test holds its own copy of the function
+00ad9f10	HEAD	own function as at HEAD; one header switch of the row goes, so that reserve is STLport's own again; the test holds its own copy of the function
+00af7b00	HEAD	the function is as at HEAD, its text stands in the unit that the row includes now; the test holds its own copy of the function
+00af7c10	HEAD	the function is as at HEAD, its text stands in the unit that the row includes now; the test holds its own copy of the function
+00af7c50	HEAD	the function is as at HEAD, its text stands in the unit that the row includes now; the test holds its own copy of the function
+00b806e0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00b814b0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00b81640	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c2d160	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c2d210	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function

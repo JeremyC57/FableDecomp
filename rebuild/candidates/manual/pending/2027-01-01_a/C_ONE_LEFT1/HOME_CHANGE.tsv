@@ -1,0 +1,8 @@
+address	from	to	rule
+00406880	NODUPLICATES	ANY	ordinary function in retail (user_profile_manager.cpp 3450-3452 in FableWin.pdb and Ego_r.pdb), strong again when the rows of its file are one unit; one body, engine/CUserProfileManager_GetDisplayModes.h, in the home and in four rows that have it in place in Fable.exe (on the MAY list of home_change.py)
+00698b20	NODUPLICATES	ANY	ordinary function in retail (game_camera_manager.cpp 158-160 in FableWin.pdb), strong again when the rows of its file are one unit; one body, in the unit of 0x00698B50, which has it in place in Fable.exe (on the MAY list of home_change.py)
+0070c0d0	NODUPLICATES	ANY	ordinary function in retail (animate_thing.cpp 72-76 in FableWin.pdb and Ego_r.pdb), strong again when the rows of its file are one unit; one body, engine/CAnimateThing_GetMeshBank.h, in the home and in 0x0070D940 and 0x0070E520, which have it in place in Fable.exe (on the MAY list of home_change.py)
+00b7f0f0	NODUPLICATES	ANY	inline in retail (engine_water_renderer_inline.hpp 588-615); one body, in the unit of 0x00B76BC0, which has it in place in Fable.exe (on the MAY list of home_change.py)
+00af7b00	NODUPLICATES	ANY	inline in retail (particle.hpp 159-162 in FableWin.pdb); one body, in the unit of 0x00AF5090 (on the MAY list of home_change.py)
+00af7c10	NODUPLICATES	ANY	inline in retail (decal.hpp 30 in FableWin.pdb and Ego_r.pdb); one body, in the unit of 0x00AF5430 (on the MAY list of home_change.py)
+00af7c50	NODUPLICATES	ANY	inline in retail (decal.hpp 117-120 in FableWin.pdb); one body, in the unit of 0x00AF5430 (on the MAY list of home_change.py)

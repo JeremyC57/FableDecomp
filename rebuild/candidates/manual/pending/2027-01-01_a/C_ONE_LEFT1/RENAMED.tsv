@@ -1,0 +1,8 @@
+old_symbol	target
+?CModeBlock_GetAnimFilter@@YIPAVCAnimFilterBase@@PAUCModeBlock@@@Z	00406880
+?_M_insert_overflow@SValue04Vector@@QAEXPAUSValue04@@ABU2@ABU__false_type@@K_N@Z	005bb4e6
+?PlayCameraSound@CGameCameraManager@@QAEXABVCCharString@@@Z	00698b20
+?GetMeshBank_2@CAnimateThing@@QAEPAVCMeshDataBank@@XZ	0070c0d0
+?Move_CountedPointer_00a8d8c0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	00a8d8c0
+?ScalarDeletingDestructor@CVertexShaderInput@@QAEPAXI@Z	00ab4690
+?ScalarDeletingDestructor@CSurfaceCompositor@@QAEPAXI@Z	00f39d10

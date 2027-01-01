@@ -1,0 +1,8 @@
+address	name	evidence
+00406880	CUserProfileManager::GetDisplayModes	Ego_r.pdb and FableWin.pdb (user_profile_manager.cpp 3450-3452); its only two callers call it on CUserProfileManager::Get(); the compiled name of the row is ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ
+005bb4e6	std::vector<EClothingSuitPart, std::allocator<EClothingSuitPart>>::_M_insert_overflow	STLport; the compiled name of the row is ?_M_insert_overflow@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@IAEXPAW4EClothingSuitPart@@ABW43@ABU__false_type@2@I_N@Z
+00698b20	CGameCameraManager::PlayCameraSoundThroughObservedThing	Ego_r.pdb and FableWin.pdb (game_camera_manager.cpp 158-160); the compiled name of the row is ?PlayCameraSoundThroughObservedThing@CGameCameraManager@@QBEXABVCCharString@@@Z
+0070c0d0	CAnimateThing::GetMeshBank	Ego_r.pdb and FableWin.pdb (animate_thing.cpp 72-76); the compiled name of the row is ?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ
+00a8d8c0	std::__copy	STLport __copy; the callers are the constructor and destructor of vector<CCountedPointer<CScopedMemoryHandle> >; the compiled name of the row is ??$__copy@PAV?$CCountedPointer@VCScopedMemoryHandle@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCScopedMemoryHandle@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00ab4690	CVertexShaderInput::`scalar_deleting_destructor'	compiler-generated; the compiled name of the row is ??_GCVertexShaderInput@@UAEPAXI@Z
+00f39d10	CSurfaceCompositor::`scalar_deleting_destructor'	compiler-generated; the compiled name of the row is ??_GCSurfaceCompositor@@UAEPAXI@Z

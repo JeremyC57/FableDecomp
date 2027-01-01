@@ -1,0 +1,6 @@
+lines out 29 of 29
+orphan_check rc 0
+  ?push_back@CThingPointerList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _kMinusPi: 0 landed objects define or reference it, 0 not cleared
+  _kPi: 0 landed objects define or reference it, 0 not cleared
+symbol	row	use	verdict

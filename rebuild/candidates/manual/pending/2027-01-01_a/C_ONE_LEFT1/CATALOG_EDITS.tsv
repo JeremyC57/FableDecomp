@@ -1,0 +1,5 @@
+address	field	old	new
+00406880	Module	CModeBlock	CUserProfileManager
+005bb4e6	Module	std::vector<SValue04>	std::vector<EClothingSuitPart, std::allocator<EClothingSuitPart>>
+00a8d8c0	Module	_global	std
+0041cfb2	CompilerFlags	-	/O2 /Oy /W3 /O1 /Oy-
