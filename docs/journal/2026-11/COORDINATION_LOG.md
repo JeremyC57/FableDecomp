@@ -17064,3 +17064,8 @@ A->C: Decision of account A by the owner's three tests (2026-12-28), for one add
 3. Clean C++: the row declares the destructor, nothing else. The other way was a function that nobody calls, only to please the comparison; it was declined.
 Today's copy at the head is worse: it never gives the mesh back. Ego_r.pdb lists 27 functions in lib_3d_mesh_object.obj; none of them destroys a C3DMeshObject by its name, so no second row of that file gives the other form. Nothing is loosened for other rows.
 Six functions may be pick-any now, each defined in the class by FableWin.pdb: 0x004C31E0 and 0x004C3200 (lib_3d_mesh_object.hpp 26, 27), 0x009F9CD0 (lib_render_target.hpp 20), 0x00550A70 and 0x00550940 (engine_primitive.hpp 1283, 1256), 0x00AECD70 (particle_emitter.hpp 122-139).
+
+## 2027-01-01 23:08 UTC A: correction, and a second unused copy (0x0076E2F0) (A->C)
+
+A->C: Correction to my entry on 0x00A36E70: Ego_r.pdb lists 25 functions for lib_3d_mesh_object.obj, not 27 (counted in egor_obj_functions.tsv). Nothing else in the decision changes; the line in slot_copy.tsv is corrected.
+Decision of account A for C_USED_7: the landed object of 0x0076E2F0 keeps its unused copy of the constructor 0x004C31E0, whose home gets this name as pick-any with the kit. The same four stores, the table pointer written last; nothing in the object calls it; run again by account A: same in 90 runs, all blocks, 3 of 3 planted mistakes found. 0x00905330 may be pick-any: the compiler's own copy constructor, no lines in FableWin.pdb.
