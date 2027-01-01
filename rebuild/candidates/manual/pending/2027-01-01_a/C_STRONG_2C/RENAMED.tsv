@@ -1,0 +1,17 @@
+old_symbol	target
+??1SPair_00c1adb0@@QAE@XZ	00c1adb0
+??0PKCTRRedblackMap@@QAE@PAVCMapNodeAllocator@@@Z	00c1ae20
+?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	00c1ae50
+?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	00c1b030
+?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z	00c1b1e0
+?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	00c1b200
+?RotateRight@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	00c1b250
+?Free@CMapNodeAllocator@@UAEXPAX@Z	00c1b320
+?Allocate@CMapNodeAllocator@@UAEPAXXZ	00c1b330
+?InsertFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	00c1b470
+?DeleteFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	00c1b560
+?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z	00c1b720
+?Remove@PKCTRRedblackMap@@QAEJPBK@Z	00c1b7d0
+??1SPair_00c1adb0@@QAE@XZ	012121e0
+?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	01212240
+?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	01212248

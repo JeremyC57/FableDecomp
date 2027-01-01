@@ -1,0 +1,6 @@
+symbol	address	reason
+??1?$PKCMailbox@USFileRequest@@@@QAE@XZ	012121e0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1ADB0.
+??1?$PKCMailbox@USFileRequest@@@@QAE@XZ	00c1adb0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1ADB0.
+?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ	01212240	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1B030.
+?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ	00c1b030	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1B030.
+?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ	01212248	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C1B030.

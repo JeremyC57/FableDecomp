@@ -1,0 +1,28 @@
+action	symbol	target	witness	note
+delete	??0PKCTRRedblackMap@@QAE@PAVCMapNodeAllocator@@@Z	00c1ae20	00c1ac40	respell_batch C_STRONG_2C: every binder of this spelling is respelt (00c1ac40,00c1ae20)
+delete	??_7CMapNodeAllocator@@6B@	012b30ec	00c1ac40	respell_batch C_STRONG_2C: every binder of this spelling is respelt (00c1ac40)
+delete	?DeleteFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	00c1b560	00c1b7d0	respell_batch C_STRONG_2C: every binder of this spelling is respelt (00c1b560,00c1b7d0)
+delete	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	00c1ae50	00c1a110	respell_batch C_STRONG_2C: every binder of this spelling is respelt (00c1a070,00c1a110,00c1a370,00c1a870,00c1ae50)
+delete	?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z	00c1b720	00c1a510	respell_batch C_STRONG_2C: every binder of this spelling is respelt (00c1a510,00c1b720)
+delete	?InsertFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	00c1b470	00c1b470	respell_batch C_STRONG_2C: every binder of this spelling is respelt (00c1b470,00c1b720)
+delete	?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	00c1b030	00c1a9c0	respell_batch C_STRONG_2C: every binder of this spelling is respelt (00c1a9c0,00c1b030)
+delete	?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z	00c1b1e0	00c1b7d0	respell_batch C_STRONG_2C: every binder of this spelling is respelt (00c1b1e0,00c1b7d0)
+delete	?Remove@PKCTRRedblackMap@@QAEJPBK@Z	00c1b7d0	00c1a370	respell_batch C_STRONG_2C: every binder of this spelling is respelt (00c1a370,00c1a870,00c1b7d0)
+delete	?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	00c1b200	00c1b560	respell_batch C_STRONG_2C: every binder of this spelling is respelt (00c1b200,00c1b470,00c1b560)
+delete	?RotateRight@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	00c1b250	00c1b560	respell_batch C_STRONG_2C: every binder of this spelling is respelt (00c1b250,00c1b470,00c1b560)
+add	?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z	00c1ae50	00c1a070	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1a070
+add	?Remove@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBK@Z	00c1b7d0	00c1a370	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1a370
+add	?Insert@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPBQAUSOpenFile@@@Z	00c1b720	00c1a510	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1a510
+add	?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ	00c1b030	00c1a9c0	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1a9c0
+add	??0?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAE@PAV?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@@Z	00c1ae20	00c1ac40	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1ac40
+add	??_7?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@	012b2fc0	00c1ac40	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1ac40; stored once in Fable.exe, by the instruction at 00c1ae12 (constructor 00c1ae10), no row
+add	??_7?$PKCQueue@USFileRequest@@@@6B@	012b3084	00c1ac40	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1ac40; stored once in Fable.exe, by the instruction at 00c1b1d2 (constructor 00c1b1d0), no row
+add	??_7?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@	012b30ec	00c1ac40	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1ac40
+add	??1?$PKCMailbox@USFileRequest@@@@QAE@XZ	00c1adb0	00c1adb0	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1adb0
+add	?Release@?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@QAEXPAPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b1e0	00c1b1e0	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1b1e0
+add	?RotateLeft@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b200	00c1b200	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1b200
+add	?RotateRight@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b250	00c1b250	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1b250
+add	?Free@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEXPAX@Z	00c1b320	00c1b320	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1b320
+add	?Allocate@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEPAXXZ	00c1b330	00c1b330	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1b330
+add	?InsertFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b470	00c1b470	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1b470
+add	?DeleteFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b560	00c1b560	respell_batch C_STRONG_2C: the PDB spelling, bound by 00c1b560

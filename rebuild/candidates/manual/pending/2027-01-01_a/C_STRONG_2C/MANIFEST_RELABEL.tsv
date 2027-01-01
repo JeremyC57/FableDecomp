@@ -1,0 +1,20 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c19f60	PKCFileManager	~PKCFileManager	SetMemberConst_00c19f60	_global
+00c19f70	PKCFileManager	`scalar deleting destructor'	ScalarDeletingDestructor	CVtable_012b2fb8
+00c1a510	PKCDefaultFileManager	OpenFile	FileManager_OpenFileByName	_global
+00c1a870	PKCDefaultFileManager	ReleaseFile	FileManager_CloseHandleOnException	_global
+00c1a9c0	PKCDefaultFileManager	AsyncReadThread	FileManager_AsyncReadThread	_global
+00c1adb0	PKCMailbox<SFileRequest>	~PKCMailbox	~SPair_00c1adb0	_unattributed
+00c1ae20	PKCTRRedblackMap<unsigned long, SOpenFile *>	PKCTRRedblackMap	PKCTRRedblackMap	PKCTRRedblackMap
+00c1ae50	PKCTRRedblackMap<unsigned long, SOpenFile *>	Find	Find	PKCTRRedblackMap
+00c1afb0	PKCStaticQueue<SFileRequest>	GetCount	sub_00c1afb0	_global
+00c1afc0	PKCStaticQueue<SFileRequest>	IsFull	sub_00c1afc0	_global
+00c1b1e0	IMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>	Release	Release	CMapNodeAllocator
+00c1b200	PKCTRRedblackMap<unsigned long, SOpenFile *>	RotateLeft	RotateLeft	PKCTRRedblackMap
+00c1b250	PKCTRRedblackMap<unsigned long, SOpenFile *>	RotateRight	RotateRight	PKCTRRedblackMap
+00c1b320	CMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>	Free	Free	CMapNodeAllocator
+00c1b330	CMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>	Allocate	Allocate	CMapNodeAllocator
+00c1b470	PKCTRRedblackMap<unsigned long, SOpenFile *>	InsertFixup	InsertFixup	PKCTRRedblackMap
+00c1b560	PKCTRRedblackMap<unsigned long, SOpenFile *>	DeleteFixup	DeleteFixup	PKCTRRedblackMap
+00c1b720	PKCTRRedblackMap<unsigned long, SOpenFile *>	Insert	Insert	PKCTRRedblackMap
+00c1b7d0	PKCTRRedblackMap<unsigned long, SOpenFile *>	Remove	Remove	PKCTRRedblackMap

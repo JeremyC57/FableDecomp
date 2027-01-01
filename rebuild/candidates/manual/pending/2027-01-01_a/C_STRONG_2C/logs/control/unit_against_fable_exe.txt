@@ -1,0 +1,91 @@
+functions 44 address fields 423 wrong 0 unknown names:
+  ??_7?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@                     012b30ec  2
+  ??_7?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@                     012b2fc0  1
+  ??_7?$PKCQueue@USFileRequest@@@@6B@                                                        012b3084  1
+  __ehhandler$??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue@USFileRequest@@@@J@Z        01212228  1
+  __ehhandler$??0CRequestQueue@@QAE@J@Z                                                      01212428  1
+  __ehhandler$??0PKCDefaultFileManager@@QAE@K@Z                                              012123c7  1
+  __ehhandler$??1?$PKCMailbox@USFileRequest@@@@QAE@XZ                                        012121e8  1
+  __ehhandler$??1CRequestQueue@@QAE@XZ                                                       012123f0  1
+  __ehhandler$??1PKCDefaultFileManager@@UAE@XZ                                               012122e7  1
+  __ehhandler$?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ                                 0121236f  1
+  __ehhandler$?CloseFile@PKCDefaultFileManager@@QAEXK@Z                                      01212309  1
+  __ehhandler$?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z                                0121229a  1
+  __ehhandler$?Open@PKCDefaultFileManager@@UAEPAVCAudioFile@@PBG@Z                           01212384  1
+  __ehhandler$?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z                                 0121233b  1
+  __ehhandler$?Pop@?$PKCStaticQueue@USFileRequest@@@@UAE?AUSFileRequest@@XZ                  01212408  1
+  __ehhandler$?Push@?$PKCStaticQueue@USFileRequest@@@@UAEJPBUSFileRequest@@@Z                01212208  1
+  __ehhandler$?QueueRead@PKCDefaultFileManager@@QAE_NKKPAX000@Z                              012122ac  1
+  __ehhandler$?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ                  01212250  1
+  __ehhandler$?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z                                   01212355  1
+  __ehhandler$?ReleaseFileObject@PKCDefaultFileManager@@QAEXPAVCAudioFile@@@Z                01212288  1
+  __ehhandler$?Send@?$PKCMailbox@USFileRequest@@@@QAEJPBUSFileRequest@@@Z                    01212268  1
+
+012121e0-012121f2  18 bytes, 0 differ, 2 call targets right  ??1?$PKCMailbox@USFileRequest@@@@QAE@XZ
+01212220-01212232  18 bytes, 0 differ, 2 call targets right  ??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue@USFileReq
+01212260-01212272  18 bytes, 0 differ, 2 call targets right  ?Send@?$PKCMailbox@USFileRequest@@@@QAEJPBUSFileRequest@@@Z
+012123e0-012123fa  26 bytes, 0 differ, 3 call targets right  ??1CRequestQueue@@QAE@XZ
+01212280-01212292  18 bytes, 0 differ, 2 call targets right  ?ReleaseFileObject@PKCDefaultFileManager@@QAEXPAVCAudioFile@
+01212292-012122a4  18 bytes, 0 differ, 2 call targets right  ?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z
+012122a4-012122b6  18 bytes, 0 differ, 2 call targets right  ?QueueRead@PKCDefaultFileManager@@QAE_NKKPAX000@Z
+012122b6-012122f1  59 bytes, 0 differ, 6 call targets right  ??1PKCDefaultFileManager@@UAE@XZ
+01212400-01212412  18 bytes, 0 differ, 2 call targets right  ?Pop@?$PKCStaticQueue@USFileRequest@@@@UAE?AUSFileRequest@@X
+01212200-01212212  18 bytes, 0 differ, 2 call targets right  ?Push@?$PKCStaticQueue@USFileRequest@@@@UAEJPBUSFileRequest@
+01212240-0121225a  26 bytes, 0 differ, 3 call targets right  ?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@X
+01212420-01212432  18 bytes, 0 differ, 2 call targets right  ??0CRequestQueue@@QAE@J@Z
+012122f1-01212313  34 bytes, 0 differ, 4 call targets right  ?CloseFile@PKCDefaultFileManager@@QAEXK@Z
+01212313-01212345  50 bytes, 0 differ, 6 call targets right  ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+01212345-0121235f  26 bytes, 0 differ, 3 call targets right  ?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z
+0121235f-01212379  26 bytes, 0 differ, 3 call targets right  ?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ
+01212379-0121238e  21 bytes, 0 differ, 2 call targets right  ?Open@PKCDefaultFileManager@@UAEPAVCAudioFile@@PBG@Z
+0121238e-012123d1  67 bytes, 0 differ, 7 call targets right  ??0PKCDefaultFileManager@@QAE@K@Z
+sections 18 equal 0 not
+unwind rows 37 inside 37 []
+
+## $S/codex_review/kits/C_STRONG_2C/_work/obj/00c1ac40.new.obj
+  3 sel 2       7 00c19f60 up    equal            ??1PKCFileManager@@UAE@XZ
+  6 sel 2      31 00c19f70 up    equal            ??_GPKCFileManager@@UAEPAXI@Z
+  8 sel 2       8 00000000       ?                ?Init@CString@@QAEXXZ
+ 10 sel 2       4 00c1ae00 up    equal            ?GetMailbox@CRequestQueue@@QAEPAV?$PKCMailbox@USFileRequest@
+ 12 sel 2      76 00c1adb0 DOWN  equal            ??1?$PKCMailbox@USFileRequest@@@@QAE@XZ
+ 17 sel 1       7 00c19f90 DOWN  equal            ?GetUnitSize@PKCDefaultFileManager@@QAEKXZ
+ 19 sel 2       9 00c1ada0 up    equal            ??0PKCFileManager@@QAE@XZ
+ 21 sel 2       9 00c1ae10 up    equal            ??0?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile
+ 24 sel 2      17 00c1aea0 up    equal            ??1?$PKCStaticQueue@USFileRequest@@@@QAE@XZ
+ 27 sel 2       4 00c1afb0 up    equal            ?GetCount@?$PKCStaticQueue@USFileRequest@@@@UAEKXZ
+ 29 sel 2      10 00c1afc0 up    equal            ?IsFull@?$PKCStaticQueue@USFileRequest@@@@UAEJXZ
+ 31 sel 2      84 00c1afd0 up    equal            ??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue@USFileReq
+ 35 sel 2     155 00c1b130 up    equal            ?Send@?$PKCMailbox@USFileRequest@@@@QAEJPBUSFileRequest@@@Z
+ 39 sel 2      33 00c1ae20 DOWN  equal            ??0?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAE@PAV?$IMapNodeAllo
+ 41 sel 2      67 00c1ae50 up    equal            ?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenF
+ 43 sel 2       9 00c1b1d0 up    equal            ??0?$PKCQueue@USFileRequest@@@@QAE@XZ
+ 46 sel 2      22 00c1b1e0 up    equal            ?Release@?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOp
+ 48 sel 2      73 00c1b200 up    equal            ?RotateLeft@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKC
+ 50 sel 2      75 00c1b250 up    equal            ?RotateRight@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PK
+ 52 sel 2      11 00000000       ?                ??0CString@@QAE@XZ
+ 54 sel 2     104 00c1b2a0 up    equal            ??1CRequestQueue@@QAE@XZ
+ 58 sel 1     199 00c19fa0 DOWN  equal            ?ReleaseFileObject@PKCDefaultFileManager@@QAEXPAVCAudioFile@
+ 67 sel 1     158 00c1a070 up    equal            ?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z
+ 71 sel 1     283 00c1a110 up    equal            ?QueueRead@PKCDefaultFileManager@@QAE_NKKPAX000@Z
+ 75 sel 1     310 00c1a230 up    equal            ??1PKCDefaultFileManager@@UAE@XZ
+ 81 sel 2      30 00c1b6b0 up    equal            ??_GPKCDefaultFileManager@@UAEPAXI@Z
+ 83 sel 2       9 00c1b310 DOWN  equal            ??0?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile
+ 86 sel 2      14 00c1b320 up    equal            ?Free@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenF
+ 88 sel 2      11 00c1b330 up    equal            ?Allocate@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSO
+ 90 sel 2      45 00c1b340 up    equal            ??0?$PKCStaticQueue@USFileRequest@@@@QAE@J@Z
+ 92 sel 2     227 00c1b370 up    equal            ?Pop@?$PKCStaticQueue@USFileRequest@@@@UAE?AUSFileRequest@@X
+ 98 sel 2      12 00c1b460 up    equal            ?OldestIndex@?$PKCStaticQueue@USFileRequest@@@@QAEHXZ
+100 sel 2     235 00c1aec0 DOWN  equal            ?Push@?$PKCStaticQueue@USFileRequest@@@@UAEJPBUSFileRequest@
+105 sel 2     241 00c1b030 up    equal            ?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@X
+111 sel 2     230 00c1b470 up    equal            ?InsertFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PK
+113 sel 2     334 00c1b560 up    equal            ?DeleteFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PK
+115 sel 2      79 00c1b6d0 up    equal            ??0CRequestQueue@@QAE@J@Z
+119 sel 2     167 00c1b720 up    equal            ?Insert@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPBQAUSOpe
+121 sel 2     213 00c1b7d0 up    equal            ?Remove@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBK@Z
+123 sel 1     404 00c1a370 DOWN  equal            ?CloseFile@PKCDefaultFileManager@@QAEXK@Z
+129 sel 1     850 00c1a510 up    equal            ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+138 sel 1     321 00c1a870 up    equal            ?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z
+142 sel 1     485 00c1a9c0 up    equal            ?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ
+150 sel 1     123 00c1abb0 up    equal            ?Open@PKCDefaultFileManager@@UAEPAVCAudioFile@@PBG@Z
+154 sel 1      14 00c1ac30 up    equal            ?ThreadProc@PKCDefaultFileManager@@SGKPAX@Z
+156 sel 1     337 00c1ac40 up    equal            ??0PKCDefaultFileManager@@QAE@K@Z

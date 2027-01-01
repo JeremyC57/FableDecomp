@@ -1,0 +1,85 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c19f60	??1PKCFileManager@@UAE@XZ	??1PKCFileManager@@UAE@XZ
+00c19f70	??_GPKCFileManager@@UAEPAXI@Z	??_GPKCFileManager@@UAEPAXI@Z
+00c19f90	?GetUnitSize@PKCDefaultFileManager@@QAEKXZ	?GetUnitSize@PKCDefaultFileManager@@QAEKXZ
+00c19fa0	?ReleaseFileObject@PKCDefaultFileManager@@QAEXPAVCAudioFile@@@Z	?ReleaseFileObject@PKCDefaultFileManager@@QAEXPAVCAudioFile@@@Z
+00c1a070	?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z	?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z
+00c1a110	?QueueRead@PKCDefaultFileManager@@QAE_NKKPAX000@Z	?QueueRead@PKCDefaultFileManager@@QAE_NKKPAX000@Z	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z
+00c1a230	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ
+00c1a370	?CloseFile@PKCDefaultFileManager@@QAEXK@Z	?CloseFile@PKCDefaultFileManager@@QAEXK@Z	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z
+00c1a370	?CloseFile@PKCDefaultFileManager@@QAEXK@Z	?CloseFile@PKCDefaultFileManager@@QAEXK@Z	?Remove@PKCTRRedblackMap@@QAEJPBK@Z	?Remove@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBK@Z
+00c1a510	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z	?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z	?Insert@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPBQAUSOpenFile@@@Z
+00c1a870	?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z	?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z
+00c1a870	?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z	?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z	?Remove@PKCTRRedblackMap@@QAEJPBK@Z	?Remove@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBK@Z
+00c1a9c0	?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ	?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ	?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ
+00c1abb0	?Open@PKCDefaultFileManager@@UAEPAVCAudioFile@@PBG@Z	?Open@PKCDefaultFileManager@@UAEPAVCAudioFile@@PBG@Z
+00c1ac30	?ThreadProc@PKCDefaultFileManager@@SGKPAX@Z	?ThreadProc@PKCDefaultFileManager@@SGKPAX@Z
+00c1ac40	??0PKCDefaultFileManager@@QAE@K@Z	??0PKCDefaultFileManager@@QAE@K@Z	??0PKCTRRedblackMap@@QAE@PAVCMapNodeAllocator@@@Z	??0?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAE@PAV?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@@Z
+00c1ac40	??0PKCDefaultFileManager@@QAE@K@Z	??0PKCDefaultFileManager@@QAE@K@Z	??_7?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@	??_7?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@
+00c1ac40	??0PKCDefaultFileManager@@QAE@K@Z	??0PKCDefaultFileManager@@QAE@K@Z	??_7?$PKCQueue@USFileRequest@@@@6B@	??_7?$PKCQueue@USFileRequest@@@@6B@
+00c1ac40	??0PKCDefaultFileManager@@QAE@K@Z	??0PKCDefaultFileManager@@QAE@K@Z	??_7CMapNodeAllocator@@6B@	??_7?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@
+00c1adb0	??1SPair_00c1adb0@@QAE@XZ	??1?$PKCMailbox@USFileRequest@@@@QAE@XZ	__ehhandler$??1SPair_00c1adb0@@QAE@XZ	__ehhandler$??1?$PKCMailbox@USFileRequest@@@@QAE@XZ
+00c1ae20	??0PKCTRRedblackMap@@QAE@PAVCMapNodeAllocator@@@Z	??0?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAE@PAV?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@@Z
+00c1ae50	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z
+00c1aea0	??1?$PKCStaticQueue@USFileRequest@@@@QAE@XZ	??1?$PKCStaticQueue@USFileRequest@@@@QAE@XZ
+00c1aec0	?Push@?$PKCStaticQueue@USFileRequest@@@@UAEJPBUSFileRequest@@@Z	?Push@?$PKCStaticQueue@USFileRequest@@@@UAEJPBUSFileRequest@@@Z
+00c1afb0	?GetCount@?$PKCStaticQueue@USFileRequest@@@@UAEKXZ	?GetCount@?$PKCStaticQueue@USFileRequest@@@@UAEKXZ
+00c1afc0	?IsFull@?$PKCStaticQueue@USFileRequest@@@@UAEJXZ	?IsFull@?$PKCStaticQueue@USFileRequest@@@@UAEJXZ
+00c1afd0	??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue@USFileRequest@@@@J@Z	??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue@USFileRequest@@@@J@Z
+00c1b030	?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ	__ehhandler$?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	__ehhandler$?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ
+00c1b130	?Send@?$PKCMailbox@USFileRequest@@@@QAEJPBUSFileRequest@@@Z	?Send@?$PKCMailbox@USFileRequest@@@@QAEJPBUSFileRequest@@@Z
+00c1b1e0	?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z	?Release@?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@QAEXPAPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+00c1b200	?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?RotateLeft@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+00c1b250	?RotateRight@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?RotateRight@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+00c1b2a0	??1CRequestQueue@@QAE@XZ	??1CRequestQueue@@QAE@XZ
+00c1b320	?Free@CMapNodeAllocator@@UAEXPAX@Z	?Free@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEXPAX@Z
+00c1b330	?Allocate@CMapNodeAllocator@@UAEPAXXZ	?Allocate@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEPAXXZ
+00c1b340	??0?$PKCStaticQueue@USFileRequest@@@@QAE@J@Z	??0?$PKCStaticQueue@USFileRequest@@@@QAE@J@Z
+00c1b370	?Pop@?$PKCStaticQueue@USFileRequest@@@@UAE?AUSFileRequest@@XZ	?Pop@?$PKCStaticQueue@USFileRequest@@@@UAE?AUSFileRequest@@XZ
+00c1b460	?OldestIndex@?$PKCStaticQueue@USFileRequest@@@@QAEHXZ	?OldestIndex@?$PKCStaticQueue@USFileRequest@@@@QAEHXZ
+00c1b470	?InsertFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?InsertFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?RotateLeft@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+00c1b470	?InsertFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?InsertFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	?RotateRight@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?RotateRight@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+00c1b560	?DeleteFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?DeleteFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?RotateLeft@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+00c1b560	?DeleteFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?DeleteFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	?RotateRight@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?RotateRight@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+00c1b6b0	??_GPKCDefaultFileManager@@UAEPAXI@Z	??_GPKCDefaultFileManager@@UAEPAXI@Z
+00c1b6d0	??0CRequestQueue@@QAE@J@Z	??0CRequestQueue@@QAE@J@Z
+00c1b720	?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z	?Insert@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPBQAUSOpenFile@@@Z	?InsertFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?InsertFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+00c1b7d0	?Remove@PKCTRRedblackMap@@QAEJPBK@Z	?Remove@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBK@Z	?DeleteFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?DeleteFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+00c1b7d0	?Remove@PKCTRRedblackMap@@QAEJPBK@Z	?Remove@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBK@Z	?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z	?Release@?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@QAEXPAPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+012121e0	??1SPair_00c1adb0@@QAE@XZ	??1?$PKCMailbox@USFileRequest@@@@QAE@XZ	__ehhandler$??1SPair_00c1adb0@@QAE@XZ	__ehhandler$??1?$PKCMailbox@USFileRequest@@@@QAE@XZ
+01212200	?Push@?$PKCStaticQueue@USFileRequest@@@@UAEJPBUSFileRequest@@@Z	?Push@?$PKCStaticQueue@USFileRequest@@@@UAEJPBUSFileRequest@@@Z
+01212220	??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue@USFileRequest@@@@J@Z	??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue@USFileRequest@@@@J@Z
+01212240	?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ	__ehhandler$?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	__ehhandler$?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ
+01212248	?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ	__ehhandler$?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	__ehhandler$?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ
+01212260	?Send@?$PKCMailbox@USFileRequest@@@@QAEJPBUSFileRequest@@@Z	?Send@?$PKCMailbox@USFileRequest@@@@QAEJPBUSFileRequest@@@Z
+01212280	?ReleaseFileObject@PKCDefaultFileManager@@QAEXPAVCAudioFile@@@Z	?ReleaseFileObject@PKCDefaultFileManager@@QAEXPAVCAudioFile@@@Z
+01212292	?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z	?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z
+012122a4	?QueueRead@PKCDefaultFileManager@@QAE_NKKPAX000@Z	?QueueRead@PKCDefaultFileManager@@QAE_NKKPAX000@Z
+012122b6	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ
+012122be	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ
+012122c9	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ
+012122d4	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ
+012122df	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ
+012122f1	?CloseFile@PKCDefaultFileManager@@QAEXK@Z	?CloseFile@PKCDefaultFileManager@@QAEXK@Z
+012122f9	?CloseFile@PKCDefaultFileManager@@QAEXK@Z	?CloseFile@PKCDefaultFileManager@@QAEXK@Z
+01212301	?CloseFile@PKCDefaultFileManager@@QAEXK@Z	?CloseFile@PKCDefaultFileManager@@QAEXK@Z
+01212313	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+0121231b	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+01212323	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+0121232b	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+01212333	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+01212345	?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z	?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z
+0121234d	?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z	?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z
+0121235f	?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ	?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ
+01212367	?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ	?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ
+01212379	?Open@PKCDefaultFileManager@@UAEPAVCAudioFile@@PBG@Z	?Open@PKCDefaultFileManager@@UAEPAVCAudioFile@@PBG@Z
+0121238e	??0PKCDefaultFileManager@@QAE@K@Z	??0PKCDefaultFileManager@@QAE@K@Z
+01212396	??0PKCDefaultFileManager@@QAE@K@Z	??0PKCDefaultFileManager@@QAE@K@Z
+012123a1	??0PKCDefaultFileManager@@QAE@K@Z	??0PKCDefaultFileManager@@QAE@K@Z
+012123a9	??0PKCDefaultFileManager@@QAE@K@Z	??0PKCDefaultFileManager@@QAE@K@Z
+012123b4	??0PKCDefaultFileManager@@QAE@K@Z	??0PKCDefaultFileManager@@QAE@K@Z
+012123bf	??0PKCDefaultFileManager@@QAE@K@Z	??0PKCDefaultFileManager@@QAE@K@Z
+012123e0	??1CRequestQueue@@QAE@XZ	??1CRequestQueue@@QAE@XZ
+012123e8	??1CRequestQueue@@QAE@XZ	??1CRequestQueue@@QAE@XZ
+01212400	?Pop@?$PKCStaticQueue@USFileRequest@@@@UAE?AUSFileRequest@@XZ	?Pop@?$PKCStaticQueue@USFileRequest@@@@UAE?AUSFileRequest@@XZ
+01212420	??0CRequestQueue@@QAE@J@Z	??0CRequestQueue@@QAE@J@Z
