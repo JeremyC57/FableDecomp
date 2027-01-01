@@ -1,0 +1,6 @@
+??_7?$PKCQueue@K@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b8374
+00c4be80.obj ??_7?$PKCQueue@K@@6B@ retail 012b8374 slots 4 OK notes 0
+??_7?$PKCStaticQueue@K@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b8364
+00c4be80.obj ??_7?$PKCStaticQueue@K@@6B@ retail 012b8364 slots 4 OK notes 0
+  END next table 012b8374 starts here: its address is stored by the instruction at 00c4be72
+GATE2 OK
