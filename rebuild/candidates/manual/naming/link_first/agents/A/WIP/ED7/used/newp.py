@@ -8,7 +8,7 @@ for l in open(X+'/defs.tsv'):
     if a in R1 or (a,f) in seen: continue
     seen.add((a,f))
     for h in homes(a,f):
-        if h not in P: continue
-        o=Ob(X+'/on/%s.obj'%a); st,why=compare(o,ah(f) if ah(f) in o.fn else f,h); k='before' if P[a]<P[h] else 'behind'
+        if h not in P: print('\t'.join((a,h,'home not in link_order.txt','','','',f[:150],''))); continue
+        o=Ob(X+'/on/%s.obj'%a); st,why=compare(o,ah(f) if ah(f) in o.fn else f,h); k=('before' if P[a]<P[h] else 'behind') if a in P else 'row not in link_order.txt'
         new='' if any((a,h,z) in old for z in(st,)) else 'NEW'
         print('\t'.join((a,h,k,st,s,new,f[:150],why[:120])))

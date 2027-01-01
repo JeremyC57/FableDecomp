@@ -1,0 +1,4 @@
+random lists of 8: 150, run differently 0, other final order 0
+random lists of 16: 150, run differently 0, other final order 0
+random lists of 32: 150, run differently 119, other final order 0
+random lists of 64: 150, run differently 149, other final order 0

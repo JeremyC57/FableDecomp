@@ -1,0 +1,2 @@
+address	verdict
+00c4be80	??_7?$PKCQueue@K@@6B@ 0x012B8374, 4 slots, all __purecall 0x00BFEA08, stored once in Fable.exe, at 0x00C4BE72 in the constructor 0x00C4BE70, which nothing refers to. No landed row binds the address, no type descriptor (libpk has no RTTI); every slot read and equal (logs/vtnortti_00c4be80.txt)

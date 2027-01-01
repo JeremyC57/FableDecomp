@@ -1,0 +1,12 @@
+00ac8170 copy   used0 5 00405c10 EQUAL targets ok ??2@YAPAXIPAX@Z
+00ac8170 copy   used0 11 0041c780 EQUAL targets ok ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+00ac8170 copy   used1 26 00429fe3 EQUAL targets ok ?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z
+00ac8170 copy   used0 39 0042a168 EQUAL targets ok ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+00ac8170 copy   used1 37 0042ab33 EQUAL targets ok ?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z
+00ac8170 copy   used1 32 00429b02 EQUAL targets ok ?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z
+00ac8170 copy   used2 62 0042ab73 DIFFERS at 1 TARGETS 16 _free retail 24b7ab50/2474ffc3 ; 34 _free retail 8b4434af/8b018904 ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ
+00ac8170 copy   used0 26 0042b687 EQUAL targets ok ?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+00ac8170 copy   used0 22 00655a2e EQUAL targets ok ?pop_front@?$list@JV?$allocator@J@std@@@std@@QAEXXZ
+00ac8170 copy   used1 27 0042ab58 EQUAL targets ok ??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+00ac8170 strong used1 295 00ac8170 EQUAL targets ok ?PaintSegment@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXKJAAV?$list@JV?$allocator@J@std@@@std@@@Z
+00ac8170 strong used0 133 00ac8540 EQUAL targets ok ?PaintSegments@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXXZ

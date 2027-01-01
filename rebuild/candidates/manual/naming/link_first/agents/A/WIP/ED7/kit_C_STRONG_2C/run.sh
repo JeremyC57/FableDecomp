@@ -1,0 +1,1 @@
+V=$1; mkdir -p o; python3 gen.py $PWD/o/dfm_$V.cpp $V $2 && (cd $W; FABLE_ROOT=$W FABLE_REPO=$W timeout -k 2 ${TO:-15} nice -n 10 python3 -I -B $W/tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py $OLDPWD/o/dfm_$V.cpp $OLDPWD/o/dfm_$V.obj /EHsc $F 2>&1 | head -${N:-12}) && python3 order.py o/dfm_$V.obj

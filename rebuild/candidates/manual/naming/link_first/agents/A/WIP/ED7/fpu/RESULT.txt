@@ -1,0 +1,7 @@
+x87 control word in Fable.exe (search over all code sections, fldcw.py; functions known by the row tables)
+- 0x004182AF in CMainGameComponent::Update 0x00418289 and 0x004177AB in UpdateForcedTickSpeed 0x00417747: fnstcw, and 0xFFFFFEFF, or 0x200, fldcw = precision 53 bits. Update does it at its start, each time it runs. 0x00415B50..0x00415B68 is the same as a function of its own.
+- 0x004182B9, 0x004177B5, 0x0042DFDF (CNewFrontendGameComponent::Draw), 0x004355A0 (CDisplayEngine::DoRender), 0x00415B7B: and 0xF3FF = rounding to nearest only; precision bits stay.
+- _controlfp is the only runtime import that can set it (IAT 0x0144016C); its only caller 0x0040135C is in the start-up code.
+- CreateDevice 0x009BF7E0 passes D3DCREATE_FPU_PRESERVE, so Direct3D leaves the setting alone.
+- The other byte patterns are no instructions: 004F7803 004F8713 00CCD1C7 00CD121F 00CD1323 lie inside the distance of a call (bytes read one by one), 0x007E6738 and 0x00EB6814 in jump tables behind a ret.
+Not checked: code outside Fable.exe (d3dx9_25.dll, MSVCR71.dll, other DLLs), and threads: a new thread starts with the system's default word; for the AI code the thread is not proven by this search.

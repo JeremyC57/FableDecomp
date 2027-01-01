@@ -1,0 +1,97 @@
+00cfa660	none	PASS
+00cfac40	none	PASS
+00cfa660	two members changed over	FAIL
+00cfac40	two members changed over	FAIL
+00cfa660	a plain member is set	FAIL
+00cfa660	a CScriptThing keeps what lay there	FAIL
+00cfac40	the class has a destructor of its own	FAIL
+00cfac40	a count block is not released	FAIL
+00cfa660	the timer is not registered	FAIL
+00cfac40	the timer is not given back	FAIL
+00cfac40	another timer is given back	FAIL
+00d6ef20	none	PASS
+00d782e0	none	PASS
+00d6ef20	two members changed over	FAIL
+00d782e0	two members changed over	FAIL
+00d6ef20	a plain member is set	FAIL
+00d6ef20	a CScriptThing keeps what lay there	FAIL
+00d782e0	the class has a destructor of its own	FAIL
+00d782e0	a count block is not released	FAIL
+00e81f60	none	PASS
+00e8b750	none	PASS
+00e81f60	two members changed over	FAIL
+00e8b750	two members changed over	FAIL
+00e81f60	a plain member is set	FAIL
+00e81f60	a CScriptThing keeps what lay there	FAIL
+00e8b750	the class has a destructor of its own	FAIL
+00e8b750	a count block is not released	FAIL
+00e81f60	the timer is not registered	FAIL
+00e8b750	the timer is not given back	FAIL
+00e8b750	another timer is given back	FAIL
+00ed4aa0	none	PASS
+00ed7640	none	PASS
+00ed4aa0	two members changed over	FAIL
+00ed7640	two members changed over	FAIL
+00ed4aa0	a plain member is set	FAIL
+00ed4aa0	a CScriptThing keeps what lay there	FAIL
+00ed7640	the class has a destructor of its own	FAIL
+00ed7640	a count block is not released	FAIL
+00ed4aa0	the timer is not registered	FAIL
+00ed7640	the timer is not given back	LINK_FAIL
+00ed7640	another timer is given back	FAIL
+00ba48f0	none	PASS
+00ba48f0	diffuse flag not asked	FAIL
+00ba48f0	bump flag not asked	FAIL
+00ba48f0	no failure without a diffuse stage	FAIL
+00ba48f0	second block left out	FAIL
+00ba48f0	first block without a bump texture	FAIL
+00ba48f0	result turned round	FAIL
+00ba48f0	diffuse: blank texture of another type	FAIL
+00ba48f0	bump: nothing instead of the blank texture	FAIL
+00ba48f0	bump: load flags	FAIL
+00ba48f0	diffuse: waiting not asked	FAIL
+00ba48f0	diffuse: no failure reported	FAIL
+00ba50a0	none	PASS
+00ba50a0	diffuse flag not asked	PASS
+00ba50a0	bump flag not asked	PASS
+00ba50a0	no failure without a diffuse stage	PASS
+00ba50a0	second block left out	PASS
+00ba50a0	first block without a bump texture	PASS
+00ba50a0	result turned round	PASS
+00ba50a0	diffuse: blank texture of another type	FAIL
+00ba50a0	bump: nothing instead of the blank texture	FAIL
+00ba50a0	bump: load flags	FAIL
+00ba50a0	diffuse: waiting not asked	FAIL
+00ba50a0	diffuse: no failure reported	FAIL
+00ba48f0	recorded frame stays	FAIL
+00ba50a0	wrong flag for waiting	FAIL
+00ba50a0	composite surfaces not asked	FAIL
+00ba50a0	stages not compared	FAIL
+00ba50a0	already set up is not reported	FAIL
+00ba50a0	blank textures forgotten	FAIL
+00ba50a0	blank: later blocks forgotten	FAIL
+00ba50a0	composed texture not tried for bump	FAIL
+00775c60	none	PASS
+00775c60	base forgotten	FAIL
+00775c60	saves outside the game too	FAIL
+00775c60	lists changed over	FAIL
+00775c60	first item left out	FAIL
+00775c60	default of the special item	FAIL
+00775c60	old stock stays	FAIL
+00775c60	index 0 taken	FAIL
+00775c60	a single name is ignored	FAIL
+00775c60	quantity of the default item	FAIL
+00775c60	largest stock of the default item	FAIL
+00775c60	first entry wins	FAIL
+00775c60	last name left out	FAIL
+00775c60	growing list as before C_USED_2	PASS
+0057de57	none	PASS
+0057de57	marker turned round	FAIL
+0057de57	open fine ignored	FAIL
+0057de57	negative fine counts as none	FAIL
+0057de57	current region counts too	FAIL
+0057de57	last instead of latest exit	FAIL
+0057de57	exit time 0 is enough	FAIL
+0057de57	no other region needed	FAIL
+0057de57	exit time of a wrong frame	FAIL
+0057de57	first region left out	FAIL

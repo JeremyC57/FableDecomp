@@ -1,0 +1,17 @@
+0057df85	none	PASS
+0057df85	marker turned round	FAIL
+0057df85	hero need not be alive at a marker	FAIL
+0057df85	mini map flag not set	FAIL
+0057df85	X twice	FAIL
+0057df85	another event	FAIL
+0057df85	flag true	FAIL
+0057df85	region 0 taken	FAIL
+0057df85	open fine ignored	FAIL
+0057df85	current region counts too	FAIL
+0057df85	last instead of latest exit	FAIL
+0057df85	exit time of the best not kept	FAIL
+0057df85	data of the best not kept	FAIL
+0057df85	dead hero moved	FAIL
+0057df85	Z left out of the place	FAIL
+0057df85	angle of the entrance is its X	FAIL
+0057df85	event not sent	FAIL

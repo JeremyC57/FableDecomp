@@ -1,0 +1,23 @@
+home	rows	class	what the copy does
+0053fd00	0059d270 0059ed42 0059fee3 005eeff2	A	~CAction: frees only the two list heads and nodes; Fable.exe first deletes every CActionParam whose [+4] is not 1 (virtual deleting destructor): the parameters leak
+006a7270	00803d60	A (last bit)	CThingFilter_IsInFOV::operator(): adds (y*y+x*x)+z*z, Fable.exe (z*z+x*x)+y*y: the squared distance can differ in its last bit, and with it the two comparisons; everything else equal (0.01, 3.0, 0.5 read in Fable.exe)
+004133a0	00433273	C	scalar deleting destructor with frame
+008aac10	00433273	C	__copy: count in edi in place of ebx, result returned from the argument slot
+00415bd0 00415bf0	009f3b00	C	GetDimensions inline (GetDesc vtable +30, Width +18 / Height +1c as in 009f2f90)
+00437210	00646762	C	same calls and order; floats passed by fld/fstp
+00440990	0057e2f1	C	max(old,n)+old, same copies, free, three pointers (ED7: C3 as well)
+004ab570	005ad305	C	zero written by and; ecx still this at the _M_erase call
+004c3090	00761980 007fd650 00833c00	C	colour bytes in the order 2 1 0 3; stack offsets 4 less without push ebx
+004c3120	00833c00	C	the same colour order
+005110b0	00514db0	C	first 16 bytes through eax/ecx
+0057a2d0	0057dc22	C	ceil through the inline ceilf of math.h, which calls ceil
+005b12f4	005a3734 005a8175	C	frame only
+005b33f4	00665860	C	0.0 written by xor; seven arguments in the same order
+009de6f0	009d9c80 009da9f0	C	+20 and +24 written in the other order
+009de890	009e11a0	C	order of the writes only
+00a870f0	00f3e6b0	C	vector copy constructor inline
+00e7dde0	00e7e020	C	table pointer written one line earlier
+0076ada0	00854b90	C	copy and fill loops inline and unrolled; same counts, free and pointers
+0080a550	00803d60	C	same tests, calls and order; other stack places
+00f3f890	00f3e6b0	C	calls CArray<G> copy constructor 00a870f0, whose body is the vector copy constructor
+01216c0b	00ca7a20 00caaf90 01216c00	C	EH thunk; only the table has no name with an address

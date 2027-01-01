@@ -1,0 +1,11 @@
+row	variant	result
+0057de57	none	PASS
+0057de57	marker turned round	FAIL
+0057de57	open fine ignored	FAIL
+0057de57	negative fine counts as none	FAIL
+0057de57	current region counts too	FAIL
+0057de57	last instead of latest exit	FAIL
+0057de57	exit time 0 is enough	FAIL
+0057de57	no other region needed	FAIL
+0057de57	exit time of a wrong frame	FAIL
+0057de57	first region left out	FAIL

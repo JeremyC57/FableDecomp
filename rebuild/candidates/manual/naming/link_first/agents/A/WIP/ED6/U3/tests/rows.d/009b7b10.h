@@ -4,6 +4,9 @@ namespace std { template<class A, class B> struct pair { A first; B second; }; t
 //D ??$copy@PBU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PBU10@0PAU10@@Z
 //OWN 4
 //X 009b54e0 Insert 24
+//X 009b4eb0 Reserve 12
+//X 009b5fb0 Empty 4
+extern "C" void __fastcall Reserve(Vec* self, void*, unsigned int room); extern "C" void __fastcall Empty(Vec* self);
 int main()
 {
     g_dropped = 0; for (int turn = 0; turn < 4000; ++turn) {        // the function by itself: DeallocateMemory stands in its object
@@ -22,4 +25,11 @@ int main()
         CHECK(v.Last == (char*)(d + size) && v.End == (char*)(d + room) && SizeOf(d) == 8 * (unsigned)room && (!room || EndIsClean(d)) && g_mallocs == g_frees + (d != 0));
         if (v.Last == (char*)(d + size)) for (i = 0; i < size; ++i) CHECK(d[i] == key[i]);
         free(d); HeapIsEmpty(); if (g_fails) break;
+    }
+    for (int turn3 = 0; turn3 < 4000; ++turn3) {        // room for n pairs: a new block only if they do not fit; then the whole array is emptied
+        int size = Random(12), room = size + Random(5), n = Random(20), i; __int64 key[12]; FreshHeap(); __int64* c = room ? (__int64*)malloc(8 * room) : 0; for (i = 0; i < size; ++i) c[i] = key[i] = (__int64)Random(100000) * 7919 * 65537;
+        Vec v = { (char*)c, (char*)(c + size), (char*)(c + room) }; Reserve(&v, 0, n); __int64* d = (__int64*)v.First; if (n > room) { room = n; CHECK(d != c); } else CHECK(d == c);
+        CHECK(v.Last == (char*)(d + size) && v.End == (char*)(d + room) && SizeOf(d) == 8 * (unsigned)room && (!room || EndIsClean(d)) && g_mallocs == g_frees + (d != 0)); if (g_fails) break;
+        for (i = 0; i < size; ++i) CHECK(d[i] == key[i]);
+        Empty(&v); CHECK(!v.First && !v.Last && !v.End && g_mallocs == g_frees); HeapIsEmpty(); if (g_fails) break;
     }

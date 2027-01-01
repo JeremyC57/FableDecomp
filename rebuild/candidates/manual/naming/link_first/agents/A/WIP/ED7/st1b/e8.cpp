@@ -12,7 +12,7 @@ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 #include "engine/CScriptThing.h"
 inline CScriptThing::CScriptThing() : CBaseClass(), PImp() { }
 inline CScriptThing::~CScriptThing() { }
-#include "engine/NScript_CV_FisticuffsClubScript.h"
+#include "engine/CV_FisticuffsClubScript.h"
 NScript::CV_FisticuffsClubScript::CV_FisticuffsClubScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {

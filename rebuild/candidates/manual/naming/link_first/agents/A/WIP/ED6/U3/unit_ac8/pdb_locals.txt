@@ -1,0 +1,31 @@
+lib_3d_quadric_optimiser_internals.obj QuadricOptimiserInternals::COptimisedPrimitive::PaintSegments
+   0x110b -44 QuadricOptimiserInternals::COptimisedPrimitive* this
+   0x110b -16 long no_faces
+   0x1103 
+   0x110b -20 long c_face
+   0x1103 
+   0x110b -24 QuadricOptimiserInternals::COptimisedFace& start_face
+   0x1103 
+   0x110b -40 std::list<long,std::allocator<long> > output_faces
+   0x6 
+   0x6 
+   0x6 
+   0x6 
+lib_3d_quadric_optimiser_internals.obj QuadricOptimiserInternals::COptimisedPrimitive::PaintSegment
+   0x110b -56 QuadricOptimiserInternals::COptimisedPrimitive* this
+   0x110b 8 unsigned long start_index
+   0x110b 12 long colour
+   0x110b 16 std::list<long,std::allocator<long> >& output_faces
+   0x110b -32 QuadricOptimiserInternals::COptimisedFace& start_face
+   0x110b -28 std::list<long,std::allocator<long> > input_faces
+   0x1103 
+   0x110b -40 long face_index
+   0x110b -36 QuadricOptimiserInternals::COptimisedFace& face
+   0x1103 
+   0x110b -44 long c_edge
+   0x1103 
+   0x110b -48 long edge
+   0x6 
+   0x6 
+   0x6 
+   0x6 

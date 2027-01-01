@@ -1,0 +1,282 @@
+== 0059b6bc own: ?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@ EQ; 1 functions, pick-any equal 0, without address 0
+== 0059b6c2 own: ?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharS EQ; 1 functions, pick-any equal 0, without address 0
+== 0059b6c8 own: ?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@X EQ; 1 functions, pick-any equal 0, without address 0
+== 0059b6ce own: ?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharSt EQ; 1 functions, pick-any equal 0, without address 0
+== 0059b6d4 own: ?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString EQ; 1 functions, pick-any equal 0, without address 0
+== 0059b6da own: ?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCha EQ; 1 functions, pick-any equal 0, without address 0
+== 0059b6e0 own: -; 1 functions, pick-any equal 0, without address 1
+   STRONG ? ?GetPlayerMode@CTCInventoryTrade@@UBE?AW4EPlayerMode@@XZ 4
+== 0059b6e4 own: -; 1 functions, pick-any equal 0, without address 1
+   STRONG ? ?GetScreenType@CTCInventoryTrade@@UBE?AW4EScreenType@NHeroInformationScreens@@XZ 4
+== 0059b6e8 own: -; 1 functions, pick-any equal 0, without address 1
+   STRONG ? ?GetInventoryShoppingValidity@CTCInventoryTrade@@UAE_NXZ 5
+== 0059b6f4 own: ?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ EQ; 2 functions, pick-any equal 0, without address 1
+   STRONG ? ?EmitGetCategoryIndexForTradeType@?A0x3c1bae20@@YAP8CTCInventoryTrade@@AEJXZXZ 8
+== 0059b717 own: ?GlobalUpdate@CTCInventoryTrade@@UAEX_N@Z EQ; 1 functions, pick-any equal 0, without address 0
+== 0059b71c own: -; 1 functions, pick-any equal 0, without address 1
+   STRONG ? ?OnItemHighlighted@CTCInventoryTrade@@UAEXJ@Z 35
+== 0059b740 own: -; 1 functions, pick-any equal 0, without address 1
+   STRONG ? ?GetItemCountForCategory@CTCInventoryTrade@@QAEJXZ 55
+== 0059b777 own: ?ProcessButtonAReleased@CTCInventoryTrade@@UAEXXZ EQ; 1 functions, pick-any equal 0, without address 0
+== 0059b790 own: -; 1 functions, pick-any equal 0, without address 1
+   STRONG ? ?ProcessInventoryInputUp@CTCInventoryTrade@@UAEXXZ 5
+== 0059b795 own: -; 1 functions, pick-any equal 0, without address 1
+   STRONG ? ?ProcessInventoryInputDown@CTCInventoryTrade@@UAEXXZ 5
+== 0059b79a own: ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCCompone EQ; 187 functions, pick-any equal 0, without address 0
+   STRONG 005a04f7 ?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocat 9469 EQ
+== 0059bb1b own: ?AttachToFrame@CTCInventoryTrade@@QAEXPAVCComponent@NUISyste EQ; 1 functions, pick-any equal 0, without address 0
+== 0059c0c6 own: ?GetMenuBranchFromDefIndexPC@CTCInventoryTrade@@AAEPAVCCompo EQ; 1 functions, pick-any equal 0, without address 0
+== 0059c447 own: ?GetTypeFromDefIndexPC@CTCInventoryTrade@@AAE?AW4EItem_Menu_ EQ; 1 functions, pick-any equal 0, without address 0
+== 0059c6b0 own: ?AddItemOfTypeToInventory@CTCInventoryTrade@@AAE_NJJ@Z EQ; 2 functions, pick-any equal 0, without address 0
+   STRONG 0059b6f4 ?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ 35 EQ
+== 0059c6dd own: -; 2 functions, pick-any equal 0, without address 1
+   STRONG ? ?AddItemToInventory@CTCInventoryTrade@@UAE_NAAVCThing@@_N1J1@Z 51
+   STRONG 0059b6f4 ?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ 35 EQ
+== 0059c710 own: -; 2 functions, pick-any equal 0, without address 1
+   STRONG ? ?AddItemToInventory@CTCInventoryTrade@@UAE_NJJ_N0J0@Z 55
+   STRONG 0059b6f4 ?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ 35 EQ
+== 0059c747 own: -; 2 functions, pick-any equal 0, without address 1
+   STRONG 0059b6f4 ?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ 35 EQ
+   STRONG ? ?RemoveItemFromInventory@CTCInventoryTrade@@UAEXJJ@Z 29
+== 0059c764 own: -; 3 functions, pick-any equal 0, without address 1
+   STRONG ? ?OnKill@CTCInventoryTrade@@UAEXXZ 44
+== 0059c790 own: -; 4 functions, pick-any equal 0, without address 1
+   STRONG ? ?GetScreenName@CTCInventoryTrade@@UBE?AVCWideString@@XZ 55
+== 0059c7c7 own: -; 9 functions, pick-any equal 0, without address 1
+   STRONG ? ?DrawPreparePrimitivesForRendering@CTCInventoryTrade@@UAEXABVCEnginePrimitivePrepareInfo@@@Z 231
+== 0059c8ae own: ?DeleteComponents@CTCInventoryTrade@@QAEXXZ EQ; 6 functions, pick-any equal 1, without address 0
+== 0059c8f2 own: ?OnCreate@CTCInventoryTrade@@UAEXXZ EQ; 26 functions, pick-any equal 1, without address 0
+== 0059c983 own: ?IsSpecialCase@CTCInventoryTrade@@QAE_NJ@Z EQ; 29 functions, pick-any equal 2, without address 0
+== 0059ca95 own: ?RefreshNameAndTitlePC@CTCInventoryTrade@@QAEXPAVCComponent@ EQ; 1 functions, pick-any equal 0, without address 0
+== 0059cb90 own: ?AddWantedItemToList@CTCInventoryTrade@@QAEXJPAVCList@NUISys EQ; 30 functions, pick-any equal 9, without address 0
+== 0059cf49 own: ?RemoveAllItemsFromCategory@CTCInventoryTrade@@QAEXW4EInvent EQ; 19 functions, pick-any equal 0, without address 0
+== 0059cfbd own: ?RefreshNameAndTitle@CTCInventoryTrade@@QAEXPAVCComponent@NU EQ; 1 functions, pick-any equal 0, without address 0
+== 0059d0b8 own: ?FinalConstructSubtitles@CTCInventoryTrade@@AAEXPAVCComponen EQ; 19 functions, pick-any equal 2, without address 0
+== 0059d1b1 own: ?FinalRefreshSubtitles@CTCInventoryTrade@@AAEXPAVCComponent@ EQ; 16 functions, pick-any equal 1, without address 0
+== 0059d270 own: ?AddWantedItemToListPC@CTCInventoryTrade@@QAEXPAVCComponent@ EQ; 43 functions, pick-any equal 13, without address 0
+   NEQ    0053fd00 ??1CAction@NUISystem@@QAE@XZ 20 bytes
+== 0059d65a own: ?FinalConstructSubtitlesPC@CTCInventoryTrade@@AAEXPAVCCompon EQ; 19 functions, pick-any equal 2, without address 0
+== 0059d761 own: ?FinalRefreshSubtitlesPC@CTCInventoryTrade@@AAEXPAVCComponen EQ; 16 functions, pick-any equal 1, without address 0
+== 0059d820 own: ?InitialiseSellableItems@CTCInventoryTrade@@QAEXXZ EQ; 26 functions, pick-any equal 0, without address 0
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+== 0059d9ad own: ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ EQ; 1 functions, pick-any equal 0, without address 0
+== 0059d9c2 own: ?ApplyHairCard@CTCInventoryTrade@@QAEXABVCHairCardDef@@@Z EQ; 6 functions, pick-any equal 0, without address 0
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+== 0059da10 own: ?IsItemAffordable@CTCInventoryTrade@@QAE_NJJ@Z EQ; 10 functions, pick-any equal 0, without address 0
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+== 0059dabb own: ?ShowWarningIfNeeded@CTCInventoryTrade@@QAEXXZ EQ; 10 functions, pick-any equal 1, without address 0
+== 0059db82 own: ?RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade@@A EQ; 34 functions, pick-any equal 4, without address 0
+== 0059de04 own: ?UpdateBuyActionsList@CTCInventoryTrade@@AAEXXZ EQ; 27 functions, pick-any equal 3, without address 0
+   NEQ    0042a008 ?_M_create_node@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEPAU?$_Lis 29 bytes
+   NEQ    004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z 48 bytes
+   NEQ    0042ab8a ?insert@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE?AU?$_List_iterat 38 bytes
+== 0059de76 own: ?UpdateSellActionsList@CTCInventoryTrade@@AAEXXZ EQ; 32 functions, pick-any equal 3, without address 0
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    0042a008 ?_M_create_node@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEPAU?$_Lis 29 bytes
+   NEQ    004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z 48 bytes
+   NEQ    0042ab8a ?insert@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE?AU?$_List_iterat 38 bytes
+== 0059df49 own: ?ConstructSubtitles@CTCInventoryTrade@@AAEXPAVCComponent@NUI EQ; 1 functions, pick-any equal 0, without address 0
+== 0059e108 own: ?RefreshSubtitles@CTCInventoryTrade@@AAEXPAVCComponent@NUISy EQ; 1 functions, pick-any equal 0, without address 0
+== 0059e2c7 own: ?CloseInventoryPC@CTCInventoryTrade@@UAEXXZ EQ; 23 functions, pick-any equal 1, without address 0
+== 0059e4d7 own: ?ConstructSubtitlesPC@CTCInventoryTrade@@AAEXPAVCComponent@N EQ; 1 functions, pick-any equal 0, without address 0
+== 0059e6bd own: ?RecurseRefreshEntriesAmountsAndAvailabilitiesPC@CTCInventor EQ; 34 functions, pick-any equal 4, without address 0
+== 0059e94d own: ?RefreshSubtitlesPC@CTCInventoryTrade@@AAEXPAVCComponent@NUI EQ; 1 functions, pick-any equal 0, without address 0
+== 0059eb0c own: ??0CTCInventoryTrade@@QAE@AAVCThing@@@Z EQ; 90 functions, pick-any equal 15, without address 0
+== 0059ec48 own: ??1CTCInventoryTrade@@UAE@XZ EQ; 14 functions, pick-any equal 0, without address 0
+== 0059ed42 own: ?AddSellItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISys EQ; 66 functions, pick-any equal 15, without address 0
+   NEQ    0053fd00 ??1CAction@NUISystem@@QAE@XZ 20 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 61 bytes
+== 0059f304 own: ?CloseInventory@CTCInventoryTrade@@UAEXXZ EQ; 25 functions, pick-any equal 1, without address 0
+== 0059f51e own: ?AddSellItemToListPC@CTCInventoryTrade@@QAE_NPAVCComponent@N EQ; 52 functions, pick-any equal 12, without address 0
+== 0059fafe own: ?RefreshEntriesAmountsAndAvailabilitiesPC@CTCInventoryTrade@ EQ; 25 functions, pick-any equal 1, without address 0
+== 0059fc17 own: ?AlreadyHaveSpecial@CTCInventoryTrade@@AAE_NJ@Z EQ; 77 functions, pick-any equal 8, without address 0
+== 0059fee3 own: ?AddBuyItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISyst EQ; 71 functions, pick-any equal 15, without address 0
+   NEQ    0053fd00 ??1CAction@NUISystem@@QAE@XZ 20 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 61 bytes
+== 005a04f7 own: ?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent EQ; 187 functions, pick-any equal 31, without address 3
+   STRONG 0059b79a ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z 897 EQ
+   NEQ    0042d1b7 ??A?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@N 78 bytes
+   NEQ    005b3076 ??A?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCC 78 bytes
+   NEQ    005b3100 ??A?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocato 110 bytes
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair 43 no address
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1 43 no address
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@ 43 no address
+== 005a29f4 own: ?ConstructSpecialShopList@CTCInventoryTrade@@QAEPAVCComponen EQ; 71 functions, pick-any equal 7, without address 0
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    00429460 ?ShareData@?$CCountedPointer@VCText@NUISystem@@@@QAEXPAVCText@NUISystem@@PAVCCPPointerInfo@@@Z 40 bytes
+   NEQ    005b1931 ?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@ 48 bytes
+   NEQ    005b1904 ?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Selec 48 bytes
+== 005a30a1 own: ?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U EQ; 107 functions, pick-any equal 15, without address 0
+== 005a3436 own: ?SellHighlightedItem@CTCInventoryTrade@@QAEXXZ EQ; 25 functions, pick-any equal 0, without address 0
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+== 005a3581 own: ?BuyHighlightedItem@CTCInventoryTrade@@QAEXXZ EQ; 27 functions, pick-any equal 0, without address 0
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+== 005a3734 own: ?RefreshBuyPossibilityNumbers@CTCInventoryTrade@@AAEXXZ EQ; 59 functions, pick-any equal 1, without address 1
+   STRONG 0059b79a ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z 897 EQ
+   NEQ    005b17c6 ??0?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAE@ABQAVCComponent@NUISystem@@ABU?$pair 31 bytes
+   NEQ    005b12f4 ??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z 30 bytes
+   NEQ    005b3100 ??A?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocato 110 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z 48 bytes
+   NEQ    005b2ec4 ?insert@?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$all 29 bytes
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@ 45 no address
+== 005a3e47 own: ?ConstructBuyActionsList@CTCInventoryTrade@@QAE_NPAVCCompone EQ; 53 functions, pick-any equal 6, without address 1
+   NEQ    005b3167 ??A?$map@PAVCComponent@NUISystem@@PAV12@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCCompon 78 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 61 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 61 bytes
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U? 43 no address
+== 005a45f6 own: ?ConstructSellActionsList@CTCInventoryTrade@@QAE_NPAVCCompon EQ; 53 functions, pick-any equal 6, without address 1
+   NEQ    005b3167 ??A?$map@PAVCComponent@NUISystem@@PAV12@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCCompon 78 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 61 bytes
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U? 43 no address
+== 005a4cdd own: ?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ EQ; 278 functions, pick-any equal 43, without address 9
+   STRONG 005a30a1 ?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@st 917 bytes
+   NEQ    ???????? ??$_Construct@U?$pair@JJ@std@@U12@@std@@YAXPAU?$pair@JJ@0@ABU10@@Z 23 no address
+   NEQ    ???????? ??$__uninitialized_copy@PAU?$pair@JJ@std@@PAU12@@std@@YAPAU?$pair@JJ@0@PAU10@00ABU__false_type@0@@Z 38 no address
+   NEQ    ???????? ??$__uninitialized_fill_n@PAU?$pair@JJ@std@@IU12@@std@@YAPAU?$pair@JJ@0@PAU10@IABU10@ABU__false_type@0@@Z 37 no address
+   NEQ    ???????? ??$fill_n@PAPAVCComponent@NUISystem@@IPAV12@@std@@YAPAPAVCComponent@NUISystem@@PAPAV12@IABQAV12@@Z 32 no address
+   NEQ    005b30bb ??A?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAJABJ@Z 78 bytes
+   NEQ    0042d1b7 ??A?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@N 78 bytes
+   NEQ    005b3076 ??A?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCC 78 bytes
+   NEQ    005b3100 ??A?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocato 110 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 61 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 61 bytes
+   NEQ    00485dbc ?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPA 142 bytes
+   NEQ    0059400c ?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@AB 184 bytes
+   NEQ    ???????? ?__copy_trivial@std@@YAPAXPBX0PAX@Z 40 no address
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$ 43 no address
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair 43 no address
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1 43 no address
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@ 43 no address
+   NEQ    005947b6 ?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z 55 bytes
+== 005a5b31 own: ?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ EQ; 150 functions, pick-any equal 25, without address 3
+   NEQ    0042d1b7 ??A?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@N 78 bytes
+   NEQ    005b3076 ??A?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCC 78 bytes
+   NEQ    005b3100 ??A?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocato 110 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 61 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 61 bytes
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair 43 no address
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1 43 no address
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@ 43 no address
+== 005a6769 own: ?ConstructNormalShopListPC@CTCInventoryTrade@@QAEPAVCCompone EQ; 38 functions, pick-any equal 2, without address 0
+== 005a6ca1 own: ?AddBuyItemToListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NU EQ; 42 functions, pick-any equal 5, without address 0
+== 005a731f own: ?ConstructSellActionsListPC@CTCInventoryTrade@@QAE_NPAVCComp EQ; 53 functions, pick-any equal 6, without address 1
+   NEQ    005b3167 ??A?$map@PAVCComponent@NUISystem@@PAV12@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCCompon 78 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 61 bytes
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U? 43 no address
+== 005a79e6 own: ?ConstructBuyActionsListPC@CTCInventoryTrade@@QAE_NPAVCCompo EQ; 53 functions, pick-any equal 6, without address 1
+   NEQ    005b3167 ??A?$map@PAVCComponent@NUISystem@@PAV12@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCCompon 78 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 61 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 61 bytes
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U? 43 no address
+== 005a8175 own: ?RefreshBuyPossibilityNumbersPC@CTCInventoryTrade@@AAEXXZ EQ; 58 functions, pick-any equal 1, without address 1
+   NEQ    005b17c6 ??0?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAE@ABQAVCComponent@NUISystem@@ABU?$pair 31 bytes
+   NEQ    005b12f4 ??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z 30 bytes
+   NEQ    005b3100 ??A?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocato 110 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z 48 bytes
+   NEQ    005b2ec4 ?insert@?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$all 29 bytes
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@ 45 no address
+== 005a887d own: ?RefreshBuyPossibilityPC@CTCInventoryTrade@@AAEXXZ EQ; 62 functions, pick-any equal 6, without address 0
+   NEQ    0042cd84 ??0CDeletion@NUISystem@@QAE@ABV01@@Z 32 bytes
+   NEQ    0042bed4 ??0CDeletion@NUISystem@@QAE@XZ 24 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    0042a008 ?_M_create_node@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEPAU?$_Lis 29 bytes
+   NEQ    004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z 48 bytes
+   NEQ    0042ab8a ?insert@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE?AU?$_List_iterat 38 bytes
+== 005a8a5d own: ?ConstructSpecialShopListPC@CTCInventoryTrade@@QAEPAVCCompon EQ; 23 functions, pick-any equal 1, without address 0
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+== 005a8c66 own: ?ConstructActualSpecialInventoryPC@CTCInventoryTrade@@AAEXXZ EQ; 82 functions, pick-any equal 12, without address 0
+== 005a94bd own: ?OpenInventory@CTCInventoryTrade@@UAEXXZ EQ; 342 functions, pick-any equal 65, without address 0
+== 005a9a87 own: ?RefreshBuyPossibility@CTCInventoryTrade@@AAEXXZ EQ; 62 functions, pick-any equal 6, without address 0
+   NEQ    0042cd84 ??0CDeletion@NUISystem@@QAE@ABV01@@Z 32 bytes
+   NEQ    0042bed4 ??0CDeletion@NUISystem@@QAE@XZ 24 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    0042a008 ?_M_create_node@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEPAU?$_Lis 29 bytes
+   NEQ    004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z 48 bytes
+   NEQ    0042ab8a ?insert@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE?AU?$_List_iterat 38 bytes
+== 005a9cbe own: ?ConstructTradeDescriptionWeapon@CTCInventoryTrade@@QAEPAVCC EQ; 103 functions, pick-any equal 6, without address 1
+   NEQ    0042aa96 ??0?$pair@$$CBKVCUIState@NUISystem@@@std@@QAE@ABKABVCUIState@NUISystem@@@Z 31 bytes
+   NEQ    0042d5b1 ??A?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QA 87 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z 48 bytes
+   NEQ    0042d4d3 ?insert@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@st 29 bytes
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISyste 45 no address
+== 005aaf28 own: ?ConstructTradeDescriptionClothing@CTCInventoryTrade@@QAEPAV EQ; 107 functions, pick-any equal 6, without address 1
+   NEQ    0042aa96 ??0?$pair@$$CBKVCUIState@NUISystem@@@std@@QAE@ABKABVCUIState@NUISystem@@@Z 31 bytes
+   NEQ    0042d5b1 ??A?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QA 87 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z 48 bytes
+   NEQ    0042d4d3 ?insert@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@st 29 bytes
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISyste 45 no address
+== 005ac10e own: ?ConstructActualBuyInventoryPC@CTCInventoryTrade@@AAEXXZ EQ; 259 functions, pick-any equal 47, without address 0
+== 005aceda own: ?ConstructActualInventoryPC@CTCInventoryTrade@@AAEXXZ EQ; 189 functions, pick-any equal 24, without address 0
+   STRONG 0099ebf0 ??0CCharString@@QAE@PBDJ@Z 61 EQ
+   STRONG 005a6769 ?ConstructNormalShopListPC@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$alloc 1336 EQ
+   STRONG 005a30a1 ?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@st 917 EQ
+   STRONG 0059d9ad ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ 21 EQ
+== 005ad305 own: ?ApplyTattooCard@CTCInventoryTrade@@QAEXJ@Z EQ; 100 functions, pick-any equal 9, without address 0
+   NEQ    004ac140 ??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ 23 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004294e2 ?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z 61 bytes
+   NEQ    004a9cb0 ?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z 48 bytes
+   NEQ    004ab570 ?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ 41 bytes
+   NEQ    00514230 ?insert@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Const_traits@J@std 35 bytes
+   NEQ    00512da0 ?insert_unique@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_it 134 bytes
+== 005ad571 own: ?ConstructTradeDescription@CTCInventoryTrade@@QAEPAVCCompone EQ; 119 functions, pick-any equal 7, without address 1
+   NEQ    0042aa96 ??0?$pair@$$CBKVCUIState@NUISystem@@@std@@QAE@ABKABVCUIState@NUISystem@@@Z 31 bytes
+   NEQ    0042d5b1 ??A?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QA 87 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 64 bytes
+   NEQ    004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z 48 bytes
+   NEQ    0042d4d3 ?insert@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@st 29 bytes
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISyste 45 no address
+== 005ae6af own: ?RefreshDescriptions@CTCInventoryTrade@@QAEXXZ EQ; 26 functions, pick-any equal 6, without address 0
+== 005ae86b own: ?OpenInventoryPC@CTCInventoryTrade@@UAEXXZ EQ; 5 functions, pick-any equal 0, without address 0
+== 005ae972 own: ?OpenActualBuyInventoryPC@CTCInventoryTrade@@QAEXXZ EQ; 2 functions, pick-any equal 0, without address 0
+== 005ae9de own: ?RefreshBuyDescriptionsPC@CTCInventoryTrade@@QAEXPAVCCompone EQ; 24 functions, pick-any equal 6, without address 0
+== 005aeaee own: ?RefreshSellDescriptionsPC@CTCInventoryTrade@@QAEXPAVCCompon EQ; 24 functions, pick-any equal 6, without address 0
+== 005aebfe own: -; 9 functions, pick-any equal 0, without address 1
+   STRONG ? ?ProcessTradeAction@CTCInventoryTrade@@UAEXXZ 194
+== 005aecc0 own: ?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@ EQ; 154 functions, pick-any equal 34, without address 0
+   STRONG 0059b79a ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z 897 EQ
+== 005af64e own: ?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z EQ; 132 functions, pick-any equal 20, without address 0
+   STRONG 0059b79a ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z 897 EQ
+== 005b01fe own: ?SellItemPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@ EQ; 135 functions, pick-any equal 16, without address 5
+   STRONG 0059c0c6 ?GetMenuBranchFromDefIndexPC@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z 897 EQ
+   NEQ    005b322b ??A?$map@PAVCComponent@NUISystem@@U?$pair@JJ@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAV 83 bytes
+   NEQ    005b3100 ??A?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocato 110 bytes
+   NEQ    0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 61 bytes
+   NEQ    004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase 61 bytes
+   NEQ    005b22e5 ?equal_range@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1 54 bytes
+   NEQ    005b2263 ?equal_range@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Se 54 bytes
+   NEQ    005b27d6 ?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$ 77 bytes
+   NEQ    005b2779 ?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1s 77 bytes
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1 43 no address
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Se 43 no address
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@ 43 no address
+   NEQ    ???????? ?upper_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1 43 no address
+   NEQ    ???????? ?upper_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Se 43 no address
+== 005b0aac own: ?BuyItemPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J EQ; 94 functions, pick-any equal 8, without address 1
+   NEQ    005b322b ??A?$map@PAVCComponent@NUISystem@@U?$pair@JJ@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAV 83 bytes
+   NEQ    ???????? ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Se 43 no address
+== 005b304a own: -; 1 functions, pick-any equal 0, without address 1
+   STRONG ? ?GetInterfaceType@CTCInventoryTrade@@UBE?AW4ETCInterfaceType@@XZ 4
+== 005b304e own: ?GetClassTypeName@CTCInventoryTrade@@UBE?AVCCharString@@XZ EQ; 1 functions, pick-any equal 0, without address 0
+== 005b3065 own: ?OnItemSelected@CTCInventoryTrade@@UAEXJAA_N@Z EQ; 1 functions, pick-any equal 0, without address 0
+== 005b306f own: -; 1 functions, pick-any equal 0, without address 1
+   STRONG ? ?OnChangeCategory@CTCInventoryTrade@@UAEXXZ 1
+== 005b3070 own: -; 1 functions, pick-any equal 0, without address 1
+   STRONG ? ?IsComponentSerialisable@CTCInventoryTrade@@UBE_NXZ 3
+== 005b3073 own: -; 1 functions, pick-any equal 0, without address 1
+   STRONG ? ?IsInventoryScreen@CTCInventoryTrade@@UBE_NXZ 3
+== 005b320f own: ??_GCTCInventoryTrade@@UAEPAXI@Z EQ; 90 functions, pick-any equal 0, without address 0
+   STRONG 0059eb0c ??0CTCInventoryTrade@@QAE@AAVCThing@@@Z 316 EQ

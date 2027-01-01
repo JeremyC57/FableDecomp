@@ -24,8 +24,8 @@
 
 namespace std { template<> inline _List_base<long, allocator<long> >::~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }
 }
-template <class T> class CArray : public std::vector<T> { };
 
+#include "engine/CArray.h"
 #include "engine/C3DVector.h"
 class CChunkedFileChunk;
 #include "engine/CCountedPointer.h"

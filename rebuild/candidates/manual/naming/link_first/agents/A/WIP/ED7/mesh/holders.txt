@@ -1,0 +1,15 @@
+00ba48f0 CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocksNoMorph_00ba48f0.cpp | 00ba48f0:strong:324
+00ba5260 CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp | 00ba5260:strong:4056
+00ba50a0 CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp | 00ba50a0:strong:441 00ba5260:strong:441 00ba6240:strong:441
+00ba2350 CEnginePrimitiveManagerStaticMeshesBase_SetupRenderModeShadersAndConstants_00ba2 | 00ba5260:strong:9632
+00ba4a40 CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocksBlankTextures_00ba4a40. | 00ba4a40:strong:463 00ba50a0:strong:304 00ba5260:strong:463 00ba6240:strong:463
+00b9e750 CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitiveBlocksDegenerateTrian | 00b9e750:strong:361 00ba5260:strong:361
+00b9e5b0 CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitiveBlocksIndexBuffer_00b | 00b9e5b0:strong:402 00ba5260:strong:402 00ba6240:strong:402
+00b9d670 CEnginePrimitiveManagerStaticMeshesBase_SetupFirstTextures_00b9d670.cpp | 00b9d670:strong:179 00ba5260:strong:179 00ba6240:strong:179
+00ba1110 CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitiveBlocks_00ba1110.cpp | 00ba1110:strong:33 00ba5260:pick2:33
+00ba9360 CEnginePrimitiveManagerMeshBase_GetDiffuseTexture_00ba9360.cpp | 00ba48f0:strong:297 00ba50a0:strong:544 00ba5260:strong:613 00ba6240:strong:613 00ba9360:strong:613 00bd3070:pick2:613
+00ba95d0 CEnginePrimitiveManagerMeshBase_GetBumpTexture_00ba95d0.cpp | 00ba48f0:strong:288 00ba50a0:strong:535 00ba5260:strong:597 00ba6240:strong:597 00ba95d0:strong:597 00bd3070:pick2:597
+00ba9830 CEnginePrimitiveManagerMeshBase_GetReflectionTexture_00ba9830.cpp | 00ba50a0:strong:494 00ba5260:strong:570 00ba9830:strong:570 00bd3070:pick2:570
+00ba9a70 CEnginePrimitiveManagerMeshBase_Get2DAlphaMaskTexture_00ba9a70.cpp | 00ba50a0:strong:496 00ba5260:strong:563 00ba9a70:strong:563 00bd3070:pick2:563
+00ba9cb0 CEnginePrimitiveManagerMeshBase_GetAppropriateMipmap_00ba9cb0.cpp | 00ba4c10:pick2:403 00ba5260:pick2:403 00ba6240:pick2:403 00ba9cb0:strong:403 00bb3e80:pick2:403 00bd2360:pick2:403 00bd5c90:pick2:403
+00ba6240 CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitiveToShadowBuffer_00ba6240.c | 00ba6240:strong:2937

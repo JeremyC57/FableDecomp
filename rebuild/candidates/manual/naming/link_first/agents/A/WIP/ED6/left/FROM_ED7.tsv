@@ -1,0 +1,11 @@
+row	home	used by the row	same behaviour	kind at the head	size Fable.exe	size copy	proof	name
+0075bc40	00436ac0	used	yes	strong	216	187	emulator 586 runs, blocks reached Fable.exe, copy: 15/17 15/23	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z
+00971530	00436ac0	used	yes	strong	216	187	emulator 586 runs, blocks reached Fable.exe, copy: 15/17 15/23	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z
+0057e2f1	00440990	used	yes	strong	216	169	grow.py: 5,000 cases with malloc, free, memmove supplied	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+004963a0	00495fe0	used	yes	strong	134	134	emulator 90 runs, not every block; but it calls GetSaveNames and GetProfileNames under private names that have no address	?SetMode@CFrontendGameComponent@@AAEXW4EGameMode@@@Z
+0056f497	0056f03d	used	yes	strong	83	212	emulator 86 runs, blocks reached Fable.exe, copy: 7/7 3/3	?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ
+0056f4a1	0056f03d	used	yes	strong	83	212	emulator 86 runs, blocks reached Fable.exe, copy: 7/7 3/3	?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ
+0056f4b0	0056f03d	used	yes	strong	83	212	emulator 86 runs, blocks reached Fable.exe, copy: 7/7 3/3	?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ
+005f4c8f	005f3f7b	used	yes	strong	1438	1438	read: one byte differs; the copy calls its own ~CDeletion (add ecx,4; jump to the list destructor), Fable.exe calls the list destructor at +4	?ConstructExpressionCategoryList@CTCInventoryAbilities@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4@Z
+0085b720	00856780	used	yes	strong	553	563	strike.py: 5,000 cases, every instruction of both reached	?IsValidStrikeEventName@?A0x3c5a72ba@@YI_NABVCCharString@@AA_N111@Z
+008e8ff0	008e8e50	used	yes	strong	405	405	emulator 90 runs, blocks reached Fable.exe, copy: 12/12 12/12	?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z

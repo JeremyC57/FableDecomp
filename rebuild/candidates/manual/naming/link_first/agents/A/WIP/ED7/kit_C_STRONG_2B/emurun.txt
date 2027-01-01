@@ -1,0 +1,92 @@
+killer 48: heap branch on a part of 28
+ranks [0, 20, 2, 21, 4, 22, 6, 23, 8, 24, 10, 25, 12, 26, 14, 27, 16, 28, 18, 29, 30, 31, 32, 33, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+(0, 0, 100) compares 0 trace 811c9dc5 order 811c9dc5
+(0, 1, 101) compares 0 trace 811c9dc5 order 050c5d1f
+(0, 2, 102) compares 2 trace 216c306d order 1076963a
+(0, 3, 103) compares 4 trace 8e2991fa order 22ae7a28
+(0, 5, 105) compares 9 trace 673f7d9e order 1ad3ae5f
+(0, 16, 116) compares 78 trace f2aab4be order b7eb74e3
+(0, 17, 117) compares 77 trace 9cce72d3 order 186c43e1
+(0, 33, 133) compares 202 trace 0d960724 order 0cfbaf37
+(0, 40, 140) compares 278 trace a930aebe order d1de89c1
+(0, 64, 164) compares 438 trace bb15cdc8 order c86755df
+(1, 2, 212) compares 2 trace 216c306d order 1076963a
+(1, 8, 218) compares 23 trace ed887454 order ec9f9aab
+(1, 16, 226) compares 76 trace 1bae0a9c order 8415c935
+(1, 24, 234) compares 122 trace 3d7f4b2f order abb97dcf
+(1, 40, 250) compares 275 trace 32094398 order 5c7dd4c3
+(2, 2, 222) compares 1 trace eb741d64 order eb741d64
+(2, 8, 228) compares 21 trace 68f1b125 order 88fe3179
+(2, 16, 236) compares 61 trace 0208e936 order d5db86b7
+(2, 24, 244) compares 114 trace 794242af order fa4611c9
+(2, 40, 260) compares 291 trace 6a139075 order cd454e8f
+(0, 18, 1043) compares 72 trace bf82f92a order 81471208
+(3, 48, 7) compares 631 trace 160d5d33 order f203412f
+partial 20 5 compares 47 trace 9928476a order 49d9c683
+partial 30 12 compares 121 trace 6a8301c6 order 31a84658
+partial 9 1 compares 8 trace 9031fffd order 0a444d0f
+reached 00978790 91 of 91 instructions 
+reached 00978920 62 of 62 instructions 
+reached 009789b0 30 of 30 instructions 
+reached 00978a00 45 of 45 instructions 
+reached 00978a80 52 of 54 instructions 978a8d:lea 978acd:lea
+reached 00978b00 50 of 51 instructions 978b4d:lea
+reached 00978b90 55 of 55 instructions 
+reached 00978c50 46 of 46 instructions 
+reached 00978d00 39 of 40 instructions 978d1d:lea
+reached 00978da0 32 of 32 instructions 
+reached 00979260 46 of 46 instructions 
+reached 009792f0 43 of 43 instructions 
+reached 00979370 38 of 38 instructions 
+reached 00979650 76 of 76 instructions 
+reached 00979760 96 of 96 instructions 
+reached 00979870 48 of 48 instructions 
+reached 0097aae0 46 of 46 instructions 
+reached 0097abf0 91 of 91 instructions 
+reached 0097ad10 62 of 62 instructions 
+reached 0097ada0 30 of 30 instructions 
+reached 0097adf0 45 of 45 instructions 
+reached 0097ae60 52 of 54 instructions 97ae6d:lea 97aead:lea
+reached 0097aee0 50 of 51 instructions 97af2d:lea
+reached 0097af70 55 of 55 instructions 
+reached 0097b030 46 of 46 instructions 
+reached 0097b0e0 39 of 40 instructions 97b0fd:lea
+reached 0097b180 32 of 32 instructions 
+reached 0097b240 43 of 43 instructions 
+reached 0097b2c0 38 of 38 instructions 
+reached 0097b320 76 of 76 instructions 
+reached 0097b4e0 96 of 96 instructions 
+reached 0097b660 48 of 48 instructions 
+reached ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@ 46 of 46 instructions 
+reached ??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestT 48 of 48 instructions 
+reached ??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDire 43 of 43 instructions 
+reached ??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionO 32 of 32 instructions 
+reached ??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirect 46 of 46 instructions 
+reached ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompar 30 of 30 instructions 
+reached ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0 91 of 91 instructions 
+reached ??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingC 50 of 51 instructions 700047d:lea
+reached ??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDire 96 of 96 instructions 
+reached ??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirecti 76 of 76 instructions 
+reached ??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNea 38 of 38 instructions 
+reached ??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirecti 55 of 55 instructions 
+reached ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirection 45 of 45 instructions 
+reached ??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndN 39 of 40 instructions 700087d:lea
+reached ??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_In 52 of 54 instructions 70008dd:lea 700091d:lea
+reached ??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNeares 62 of 62 instructions 
+reached ?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEX 46 of 46 instructions 
+reached ??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestT 48 of 48 instructions 
+reached ??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDire 43 of 43 instructions 
+reached ??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionO 32 of 32 instructions 
+reached ??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirect 46 of 46 instructions 
+reached ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompar 30 of 30 instructions 
+reached ??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0 91 of 91 instructions 
+reached ??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingC 50 of 51 instructions 700147d:lea
+reached ??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDire 96 of 96 instructions 
+reached ??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirecti 76 of 76 instructions 
+reached ??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNea 38 of 38 instructions 
+reached ??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirecti 55 of 55 instructions 
+reached ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirection 45 of 45 instructions 
+reached ??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndN 39 of 40 instructions 700187d:lea
+reached ??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_In 52 of 54 instructions 70018dd:lea 700191d:lea
+reached ??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNeares 62 of 62 instructions 
+25 lists, 0 different, 16 instructions not reached

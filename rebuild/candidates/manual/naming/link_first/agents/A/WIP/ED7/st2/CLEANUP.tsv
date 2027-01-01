@@ -1,0 +1,16 @@
+row	home	used by the row	same behaviour	kind at the head	size Fable.exe	size copy	proof	name
+00b2f6e0	00b2cb40	not used	NO	strong	1637	9	size 9 against 1637; no usable run	??0CEngineSurfaceCompositionManager@@QAE@XZ
+00412b00	0040cec0	not used	NO	strong	977	9	size 9 against 977; no usable run	??0CUserProfileManager@@QAE@XZ
+009e16e0	009d9a30	not used	NO	strong	577	11	emulator 90 runs: 90 of 90: calls: retail _malloc 0x18, copy nothing	??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z
+004942a2	0049166e	not used	NO	strong	327	11	emulator 90 runs: 90 of 90: calls: retail _malloc 0x20, copy nothing	??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z
+00a555c0	00a4ee10	not used	NO	strong	175	9	emulator 90 runs: 90 of 90: calls: retail _malloc 0x18, copy nothing [open: ??_EC3DAnimation2@@UAEPAXI@Z]	??0C3DAnimation2@@QAE@XZ
+01229390	006b42f0	not used	NO	strong	1543	125	size 125 against 1543; no usable run	?RenderUpdate@CEnvironment@@QAEXM@Z
+00a628d0	00a62120	not used	NO	strong	678	55	emulator 18 runs: 18 of 18: calls: retail call 0x0 0x40034bd0 0x0 0x0, copy nothing	??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z
+00732690	00731d40	not used	NO	strong	108	11	emulator 88 runs: 88 of 88: calls: retail _malloc 0xc, copy nothing [open: ??_ECTCSpotLight@@UAEPAXI@Z]	??0CTCSpotLight@@QAE@AAVCThing@@@Z
+007aff70	007aefd0	not used	NO	strong	114	48	emulator 7 runs: 7 of 7: calls: retail ??2@YAPAXI@Z 0x11, copy nothing	??0CTCBoss@@QAE@AAVCThing@@@Z
+009ac7c0	009ac4d0	not used	NO	strong	84	43	emulator 90 runs: 90 of 90: calls: retail _malloc 0x28, copy nothing	??0CRetailBank@NBankFileManager@@QAE@XZ
+008ac4d0	008ac3f0	not used	NO	strong	158	86	emulator 90 runs: 90 of 90: calls: retail ??2@YAPAXI@Z 0x11, copy nothing	??0CModeScreamerSuperAttack@NCreatureMode@@QAE@AAVCThing@@ABV2@@Z
+007dfaf0	007df610	not used	NO	strong	85	50	emulator 7 runs: 7 of 7: calls: retail ??2@YAPAXI@Z 0x11, copy nothing	??0CTCWallMountEffects@@QAE@AAVCThing@@@Z
+007e24d0	007e2450	not used	NO	strong	46	32	emulator 7 runs: 7 of 7: calls: retail ??2@YAPAXI@Z 0x11, copy nothing	??0CTCFishingRod@@QAE@AAVCThing@@@Z
+007e0b20	007e08e0	not used	NO	strong	39	32	emulator 90 runs: 60 of 90: memory this+14: retail 0, copy 1	??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z
+00b36ec0	00b36ce0	not used	NO	strong	466	458	emulator 90 runs: 89 of 90: memory this+8: retail 0, copy 40027358	??0CEnginePrimitiveRendererSharedData@@QAE@XZ

@@ -1,0 +1,17 @@
+[('.text', '0x401000', '0xe2b8a8', '0x60000020'), ('.rdata', '0x122d000', '0x14684c', '0x40000040'), ('.data', '0x1374000', '0xca9a4', '0xc0000040'), ('.idata', '0x143f000', '0x3512', '0xc0000040'), ('_PDATA', '0x1443000', '0x21e9c', '0x40000040'), ('.rsrc', '0x1465000', '0x647c', '0x40000040')]
+1124 byte patterns; 15 kept
+00415b64 fldcw in 00415ae0 fldcw word ptr [esp]
+00415b7b fldcw in 00415ae0 fldcw word ptr [esp]
+004177ab fldcw in 00417747 fldcw word ptr [ebp - 4]
+004177b5 fldcw in 00417747 fldcw word ptr [ebp - 4]
+004182af fldcw in 00418289 fldcw word ptr [ebp - 0x34]
+004182b9 fldcw in 00418289 fldcw word ptr [ebp - 0x34]
+0042dfdf fldcw in 0042df9e fldcw word ptr [ebp - 4]
+004355a0 fldcw in 00435530 fldcw word ptr [esp + 0x14]
+004f7803 fldenv in - no function start before it
+004f8713 fldenv in - no function start before it
+007e6738 frstor in 007e6450 frstor dword ptr [esi + edi*2]
+00ccd1c7 fldcw in - no function start before it
+00cd121f frstor in - no function start before it
+00cd1323 fldenv in - no function start before it
+00eb6814 frstor in 00eb6750 frstor dword ptr [edi - 0x15]

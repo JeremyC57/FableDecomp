@@ -24,8 +24,8 @@ static void __fastcall EndShare(void* of) { CHECK(of == &g_ended); ++g_ended; }
 extern "C" void __fastcall Fill(const Look* l, void*, const Info* i, float time, Mesh* m) { CHECK(l == &g_look && i->Id == g_id && time == g_time && m->Table && !m->Shape && !m->Shared); m->Shape = &g_data[g_id].Shape; if (g_shared) { Share* s = (Share*)malloc(12); s->Uses = 1; s->End = EndShare; s->Of = &g_ended; m->Shared = s; } }
 extern "C" int __fastcall HasPoint(const Mesh* m, void*, const void* name) { CHECK(m->Shape == &g_data[g_id].Shape); return g_data[g_id].Has[Which(name)] | 0x3300; }
 extern "C" int __fastcall Points(const Mesh* m, void*, const void* name) { CHECK(g_data[g_id].Has[Which(name)]); return g_data[g_id].Points; }
-struct Motion { int A[8]; }; static int g_motions;
-extern "C" Motion* __fastcall NewMotion(Motion* m) { ++g_motions; memset(m, 0, 0x20); m->A[0] = 0x4D; return m; } extern "C" void __fastcall EndMotion(Motion* m) { CHECK(m->A[0] == 0x4D); --g_motions; }
+struct Motion { int A[5]; }; static int g_motions;
+extern "C" Motion* __fastcall NewMotion(Motion* m) { ++g_motions; memset(m, 0, 0x14); m->A[0] = 0x4D; return m; } extern "C" void __fastcall EndMotion(Motion* m) { CHECK(m->A[0] == 0x4D); --g_motions; }
 extern "C" int __fastcall Motions(const Look* l, void*, Motion* m) { CHECK(l == &g_look && m->A[0] == 0x4D); m->A[1] = 0x51; m->A[3] = 0x53; return 1; }
 extern "C" World* __fastcall WorldOf(const Look* l) { CHECK(l == &g_look); return &g_world; }
 extern "C" V3* __fastcall MovingPoint(const Mesh* m, void*, V3* r, const void* name, int index, const int* from, const int* to, float time, const void* animations) { CHECK(m->Shape == &g_data[g_id].Shape && *from == 0x51 && *to == 0x53 && to == from + 2 && time == g_time && animations == &g_world); r->X = (float)(g_id * 10 + Which(name)); r->Y = time; r->Z = (float)index; return r; }

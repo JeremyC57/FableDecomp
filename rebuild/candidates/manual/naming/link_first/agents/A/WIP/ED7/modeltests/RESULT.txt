@@ -1,0 +1,15 @@
+Landed rows whose behaviour test never runs the row's object (head a4336240eb; main's question of 2027-01-01)
+
+Rows in rebuild/build_candidates.ps1: 58,980. By reading (count.py, list tests_by_kind.tsv):
+  MODEL    29,067   neither the row's function nor its source is named: a host model
+  COPY     20,760   the test gives its own body to a function of the row's name
+  OBJECT    7,572   the test names the decorated function or declares it without a body: it needs the row's object
+  INCLUDE   1,101   the test includes the row's source (or an .inl / a unit): it runs the row's text, compiled by the test itself at /Od, not the row's object
+  no test     480   the catalog entry names no test file
+MODEL + COPY = 49,827 rows (84 %).
+
+How sure: a random sample was compiled and linked alone, which is what verify_and_land.behaviour_of tries first (sample.py, sample_1.tsv).
+  MODEL 40 of 40 link alone; COPY 39 of 40; OBJECT 2 of 40 (so 38 of 40 do need the object). INCLUDE: 3 of 4 link alone, then I stopped it, because one compile of that class hung.
+So the number for "never runs the row's object" is about 50,000, with an error of a few per cent either way (40 per class cannot show less). Single lines of the list can be wrong: 1 of 40 COPY and 2 of 40 OBJECT lines were.
+"Links alone" is proof that the object is not used. It says nothing against the row: the byte comparison of strict does not depend on the test.
+tests_by_kind.tsv (4.6 MB) is made again by: PYTHONPATH=$KEEP python3 $KEEP/modeltests/count.py ; it is written to $L/modeltests, a packed copy of 1 January 2027 lies there

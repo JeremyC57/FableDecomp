@@ -8,7 +8,7 @@ def rd(*P):
             if len(f)>5 and f[1] in('copy','strong'): d[f[0],f[4],f[-1]]=(f[1],f[2],'EQUAL' if f[5]=='EQUAL' else 'DIFFERS',re.sub(r'\?A0x[0-9a-f]{8}','?A0x#',' '.join(x for x in f[6:-1] if x!='at')))
             elif 'STRONG' in f or 'NO' in f: print('UNCOMPARED',p,l.strip()[:120])
     return d
-h,t=rd('w/U3H/own.txt','w/U3Hh/own.txt'),rd('w/U3A/own.txt','w/U3p/own.txt'); rows=set(k[0] for k in t)
+h,t=rd('w/U3H/own.txt','w/U3Hh/own.txt'),rd('w/USED3A/own.txt','w/U3p/own.txt'); rows=set(k[0] for k in t)
 print('rows',len(rows),'pairs',len(t),'equal',sum(v[2]=='EQUAL' for v in t.values()))
 own={k[0]:v for k,v in t.items() if k[0]==k[1]}; print('own equal',sum(v[2]=='EQUAL' for v in own.values()),'of',len(rows),'| without own line',sorted(rows-set(own)),'| not equal',[a for a,v in own.items() if v[2]!='EQUAL'])
 bt=lambda k,v:(v[3]!='targets ok' and not v[3].startswith('EQUAL'))

@@ -1,0 +1,3 @@
+row	edit
+0057de57	the function stands on the shared headers in place of local classes, with the shared body of GetPFirstLeafThing 0x005800D6 in place of its own; default flags with a size pragma behind the headers; no name of the row changes
+0057df85	the copies of GetPFirstLeafThing 0x005800D6 and of four small inline functions in its object become those of Fable.exe: one more switch, size pragma behind the headers; the function itself and all names stay

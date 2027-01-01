@@ -1,0 +1,18 @@
+row	edit
+00b9d670	becomes a thin row of the unit 0x00BA5260; own comment head kept; new test on the unit's object
+00b9e5b0	becomes a thin row of the unit 0x00BA5260; own comment head kept; new test on the unit's object
+00b9e750	becomes a thin row of the unit 0x00BA5260; own comment head kept; new test on the unit's object
+00ba1110	becomes a thin row of the unit 0x00BA5260; own comment head kept; new test on the unit's object
+00ba48f0	becomes a thin row of the unit 0x00BA5260; own comment head kept; new test on the unit's object
+00ba4a40	becomes a thin row of the unit 0x00BA5260; own comment head kept; new test on the unit's object
+00ba50a0	only its test changes: ten more unused outside names of the unit
+00ba5260	the unit takes in RenderPrimitiveToShadowBuffer 0x00BA6240 and SetupStaticBlocksNoMorph 0x00BA48F0; the texture getters of the .hpp are inline, RenderMeshPrimitiveBlocks is a plain definition; FlushRender, GetAppropriateLOD and three C3DVector texts are those of the debug build; no name moves
+00ba6240	becomes a thin row of the unit 0x00BA5260; own comment head kept; landed test kept
+00ba9360	becomes a thin row of the unit 0x00BA5260; own comment head kept; new test on the unit's object
+00ba95d0	becomes a thin row of the unit 0x00BA5260; own comment head kept; new test on the unit's object
+00ba9830	becomes a thin row of the unit 0x00BA5260; own comment head kept; new test on the unit's object
+00ba9a70	becomes a thin row of the unit 0x00BA5260; own comment head kept; new test on the unit's object
+00ba9cb0	becomes a thin row of the unit 0x00BA5260; own comment head kept; new test on the unit's object
+00b38890	the function comes from its shared header, where it is inline; two local classes go; new test on the row's object; no name moves
+009d8ad0	the constructor comes from its shared header, where it is inline; new test on the row's object; no name moves
+009d8b40	the destructor comes from its shared header, where it is inline; new test on the row's object; no name moves

@@ -1,0 +1,43 @@
+00c19f60 PASS 
+00c19f70 PASS 
+00c19f90 PASS 
+00c19fa0 PASS 
+00c1a070 PASS 
+00c1a110 PASS 
+00c1a230 PASS 
+00c1a370 PASS 
+00c1a510 FAIL bcf7000       Deferred        kernel32\nPE-Wine 7bd10000-7bfee000       Deferred        ntdll\nELF     f7c3f000-f7cf4000       Export          ntdll.so\nELF     f7cf4000-f7f2f000       Deferred        libc.so.6\nELF     f7f4a000-f7f7f000       Deferred        ld-linux.so.2\nThreads:\nprocess  tid      prio    name (all IDs are in hex)\n00000038 services.exe\n\t0000003c    0     \n\t00000048    0     wine_rpcrt4_server\n\t0000005c    0     wine_rpcrt4_io\n\t00000080    0     wine_rpcrt4_io\n\t000000b8    0     wine_rpcrt4_io\n\t000000d0 [...] 000007d4    0     wine_rpcrt4_io\n\t00000170    0     wine_threadpool_worker\n000006c4 (D) Z:\\tmp\\claude-0\\-home-user-FableDecomp\\5221bbec-fb18-575f-8649-a32d96bb1c2d\\scratchpad\\lanes\\ED7\\kit_C_STRONG_2C\\rt_00c1a510\\00c1a510.exe\n\t000006ec    0     \n00000058 explorer.exe\n\t000007f8    0     \n\t0000015c    0     wine_rpcrt4_server\nSystem information:\n    Wine build: wine-9.0 (Ubuntu 9.0~repack-4build3)\n    Platform: i386\n    Version: Windows 10\n    Host system: Linux\n    Host version: 6.18.44-fc-v5796\n", stderr 'wine: Unhandled page fault on write access to 00000004 at address 0040181D (thread 06ec), starting debugger...\n'
+
+00c1a870 PASS 
+00c1a9c0 PASS 
+00c1abb0 FAIL 7bcf7000       Deferred        kernel32\nPE-Wine 7bd10000-7bfee000       Deferred        ntdll\nELF     f7c9c000-f7d51000       Export          ntdll.so\nELF     f7d51000-f7f8c000       Deferred        libc.so.6\nELF     f7fa7000-f7fdc000       Deferred        ld-linux.so.2\nThreads:\nprocess  tid      prio    name (all IDs are in hex)\n00000038 services.exe\n\t0000003c    0     \n\t00000048    0     wine_rpcrt4_server\n\t0000005c    0     wine_rpcrt4_io\n\t00000080    0     wine_rpcrt4_io\n\t000000b8    0     wine_rpcrt4_io\n\t000000d0 [...] 00000170    0     wine_threadpool_worker\n\t00000344    0     wine_rpcrt4_io\n00000214 (D) Z:\\tmp\\claude-0\\-home-user-FableDecomp\\5221bbec-fb18-575f-8649-a32d96bb1c2d\\scratchpad\\lanes\\ED7\\kit_C_STRONG_2C\\rt_00c1abb0\\00c1abb0.exe\n\t00000770    0     \n00000108 explorer.exe\n\t0000011c    0     \n\t00000164    0     wine_rpcrt4_server\nSystem information:\n    Wine build: wine-9.0 (Ubuntu 9.0~repack-4build3)\n    Platform: i386\n    Version: Windows 10\n    Host system: Linux\n    Host version: 6.18.44-fc-v5796\n", stderr 'wine: Unhandled page fault on read access to 33333333 at address 00401D0B (thread 0770), starting debugger...\n'
+
+00c1ac30 PASS 
+00c1ac40 FAIL   TEST OUTPUT 00c1ac40: exit code 1, wanted '00c1ac40_TEST PASS', stdout '00c1ac40 line 69: size <= sizeof g_block[0]\n00c1ac40 line 69: size <= sizeof g_block[0]\n00c1ac40 line 69: size <= sizeof g_block[0]\n00c1ac40 line 69: size <= sizeof g_block[0]\n00c1ac40 line 69: size <= sizeof g_block[0]\n00c1ac40 line 69: size <= sizeof g_block[0]\n00c1ac40 line 69: size <= sizeof g_block[0]\n00c1ac40 line 69: size <= sizeof g_block[0]\n00c1ac40_TEST FAIL\n', stderr ''
+
+00c1adb0 PASS 
+00c1ae20 PASS 
+00c1ae50 PASS 
+00c1aea0 PASS 
+00c1aec0 PASS 
+00c1afb0 PASS 
+00c1afc0 PASS 
+00c1afd0 PASS 
+00c1b030 PASS 
+00c1b130 PASS 
+00c1b1e0 PASS 
+00c1b200 PASS 
+00c1b250 PASS 
+00c1b2a0 PASS 
+00c1b320 PASS 
+00c1b330 FAIL   TEST OUTPUT 00c1b330: exit code 1, wanted '00c1b330_TEST PASS', stdout '00c1b330 line 7: Dirty((Allocate_)g_heapTable[1])(&g_m.m_allocator) == g_block[0] && g_size == 0x18 && g_size == sizeof(Node)\n00c1b330_TEST FAIL\n', stderr ''
+
+00c1b340 PASS 
+00c1b370 PASS 
+00c1b460 PASS 
+00c1b470 PASS 
+00c1b560 PASS 
+00c1b6b0 PASS 
+00c1b6d0 PASS 
+00c1b720 TCC_FAIL 
+00c1b7d0 PASS 

@@ -1,0 +1,20 @@
+address	name	evidence
+00c19f60	PKCFileManager::~PKCFileManager	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; the name of the landed self
+00c19f70	PKCFileManager::`scalar deleting destructor'	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; the name of the landed self
+00c1a510	PKCDefaultFileManager::OpenFile	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; the name of the landed self
+00c1a870	PKCDefaultFileManager::ReleaseFile	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; the name of the landed self
+00c1a9c0	PKCDefaultFileManager::AsyncReadThread	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; the name of the landed self
+00c1adb0	PKCMailbox<SFileRequest>::~PKCMailbox	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; semaphore at +0x1C, then lock at +0x00, the members of PKCMailbox.h in reverse order; no caller, 0x00C1B2A0 holds the same work in place
+00c1ae20	PKCTRRedblackMap<unsigned long, SOpenFile *>::PKCTRRedblackMap	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; sets up the sentinel and keeps the allocator; called by the constructor of the manager 0x00C1AC40
+00c1ae50	PKCTRRedblackMap<unsigned long, SOpenFile *>::Find	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; looks a key up and gives its value back; five calls in PKCDefaultFileManager.cpp
+00c1afb0	PKCStaticQueue<SFileRequest>::GetCount	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; the name of the landed self
+00c1afc0	PKCStaticQueue<SFileRequest>::IsFull	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; the name of the landed self
+00c1b1e0	IMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>::Release	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; hands the node to slot 0 and clears the pointer; called by Remove 0x00C1B7D0
+00c1b200	PKCTRRedblackMap<unsigned long, SOpenFile *>::RotateLeft	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; left rotation of a red-black tree
+00c1b250	PKCTRRedblackMap<unsigned long, SOpenFile *>::RotateRight	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; right rotation of a red-black tree
+00c1b320	CMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>::Free	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; slot 0 of the class table 0x012B30EC: operator delete
+00c1b330	CMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>::Allocate	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; slot 1 of the class table 0x012B30EC: a new node of 24 bytes
+00c1b470	PKCTRRedblackMap<unsigned long, SOpenFile *>::InsertFixup	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; repairs the tree after Insert 0x00C1B720
+00c1b560	PKCTRRedblackMap<unsigned long, SOpenFile *>::DeleteFixup	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; repairs the tree after Remove 0x00C1B7D0
+00c1b720	PKCTRRedblackMap<unsigned long, SOpenFile *>::Insert	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; puts a key and its value into the tree; called by OpenFile 0x00C1A510
+00c1b7d0	PKCTRRedblackMap<unsigned long, SOpenFile *>::Remove	landed row of libpk PKCDefaultFileManager.cpp, self in self_symbols.tsv; takes a key out of the tree; called by CloseFile 0x00C1A370 and ReleaseFile 0x00C1A870

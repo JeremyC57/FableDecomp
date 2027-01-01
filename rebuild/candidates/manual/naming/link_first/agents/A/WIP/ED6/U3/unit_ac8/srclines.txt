@@ -1,0 +1,2 @@
+lib_3d_quadric_optimiser_internals.obj 135 034c71e0 QuadricOptimiserInternals::COptimisedPrimitive::PaintSegment | lib_3d_quadric_optimiser_internals.cpp 1181-1205
+lib_3d_quadric_optimiser_internals.obj 134 034c70d0 QuadricOptimiserInternals::COptimisedPrimitive::PaintSegments | lib_3d_quadric_optimiser_internals.cpp 1162-1176

@@ -41,7 +41,7 @@ for p in sorted(glob.glob(K+'rows.d/*.h')):
             if l.startswith('#pragma comment(linker, "/alternatename:@') and not any(l.endswith('=%s")'%x) for x in hn) and '=?' in l: k=(pre if l in pre else b); k[k.index(l)]=l.split('=?')[0]+'=_NeverCalled")'; free0=True
     dd={l.split()[1] for l in L if l.startswith('//D ')}; used|=dd; b=[l for l in b if not l.startswith('//D ')]
     free=sorted(u for u in und-used if not u.startswith(('??_E','__')) and u not in('_malloc','_free','??2@YAPAXI@Z','??3@YAXPAX@Z','_memmove','_memset'))
-    if free or HD: pre=pre+['extern "C" void __cdecl NeverCalled() { printf("a function ran that no path of this test reaches\\n"); exit(2); }       // class table entries and the like: the names only have to exist']+['#pragma comment(linker, "/alternatename:%s=_NeverCalled")'%u for u in free]
+    if free or HD: pre=pre+['extern "C" void __cdecl NeverCalled() { printf("a function ran that no path of this test reaches\\n"); exit(2); }       // class table entries and the like: the names only have to exist']+(['#pragma comment(linker, "/alternatename:%s=_NeverCalled")'%u for u in free] if not HD else [z for k,u in enumerate(free) for z in ('extern "C" void __cdecl Never%d() { printf("called: %s\\n"); exit(2); }'%(k,u.replace('%','%%')),'#pragma comment(linker, "/alternatename:%s=_Never%d")'%(u,k))])
     txt='// Behaviour test for 0x%s, %s. Runs the row\'s object.\n'%(a.upper(),title)+'\n'.join(pre+b)+'\n    printf(g_fails ? "%s\\n" : "%s\\n");\n    return g_fails ? 1 : 0;\n}\n'%(fail,pat)
     q=RUN+('hd' if HD else 'st')+'/rebuild/tests/'+C()[a]['TestSource']; os.makedirs(os.path.dirname(q),exist_ok=True); open(q,'w').write(txt)
     print(a,len(txt),'open names:',[u[:60] for u in free][:6])

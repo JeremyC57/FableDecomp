@@ -1,0 +1,18 @@
+address	field	old	new
+00c19f60	name	_global::SetMemberConst_00c19f60	PKCFileManager::~PKCFileManager
+00c19f70	name	CVtable_012b2fb8::ScalarDeletingDestructor	PKCFileManager::`scalar deleting destructor'
+00c1a9c0	name	_global::FileManager_AsyncReadThread	PKCDefaultFileManager::AsyncReadThread
+00c1adb0	name	_unattributed::~SPair_00c1adb0	PKCMailbox<SFileRequest>::~PKCMailbox
+00c1ae20	name	PKCTRRedblackMap::PKCTRRedblackMap	PKCTRRedblackMap<unsigned long, SOpenFile *>::PKCTRRedblackMap
+00c1ae50	name	PKCTRRedblackMap::Find	PKCTRRedblackMap<unsigned long, SOpenFile *>::Find
+00c1afb0	name	sub_00c1afb0	PKCStaticQueue<SFileRequest>::GetCount
+00c1afc0	name	sub_00c1afc0	PKCStaticQueue<SFileRequest>::IsFull
+00c1b1e0	name	CMapNodeAllocator::Release	IMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>::Release
+00c1b200	name	PKCTRRedblackMap::RotateLeft	PKCTRRedblackMap<unsigned long, SOpenFile *>::RotateLeft
+00c1b250	name	PKCTRRedblackMap::RotateRight	PKCTRRedblackMap<unsigned long, SOpenFile *>::RotateRight
+00c1b320	name	CMapNodeAllocator::Free	CMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>::Free
+00c1b330	name	CMapNodeAllocator::Allocate	CMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>::Allocate
+00c1b470	name	PKCTRRedblackMap::InsertFixup	PKCTRRedblackMap<unsigned long, SOpenFile *>::InsertFixup
+00c1b560	name	PKCTRRedblackMap::DeleteFixup	PKCTRRedblackMap<unsigned long, SOpenFile *>::DeleteFixup
+00c1b720	name	PKCTRRedblackMap::Insert	PKCTRRedblackMap<unsigned long, SOpenFile *>::Insert
+00c1b7d0	name	PKCTRRedblackMap::Remove	PKCTRRedblackMap<unsigned long, SOpenFile *>::Remove

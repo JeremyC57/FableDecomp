@@ -1,7 +1,7 @@
-rows 51 pairs 1013 equal 988
-own equal 47 of 51 | without own line ['01216f40', '01216f48', '01217080', '01217088'] | not equal []
+rows 44 pairs 989 equal 965
+own equal 44 of 44 | without own line [] | not equal []
 own with target remark not the same as HEAD []
-## CURED (differed at HEAD; now equal or not in the object) 78
+## CURED (differed at HEAD; now equal or not in the object) 79
    004c1060 004c0560 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?GetHelperPoint@CTCGraphicAppearance@NGraphicAppea
    004c10e0 004c0560 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?GetHelperPoint@CTCGraphicAppearance@NGraphicAppea
    004ff920 00518130 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ??$ForEachInRoughArea@VCThingPhysical@@VCThingFilt
@@ -77,10 +77,11 @@ own with target remark not the same as HEAD []
    00a3d3e0 00a3cf20 now ('used2', 'EQUAL') HEAD ('used2', 'DIFFERS') ??$__copy@PAVC3DAnimationStateAlpha@@PAV1@H@std@@Y
    00a91640 0066e370 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?_M_insert_overflow@?$vector@VC3DVector@@V?$alloca
    00a91640 00a96a90 now ('used3', 'EQUAL') HEAD ('used3', 'DIFFERS') ?erase@?$vector@VC3DVertex2@@V?$allocator@VC3DVert
-   00ac8540 0042ab58 now ('used1', 'EQUAL') HEAD ('used0', 'DIFFERS') ??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV
-   00ac8540 00ac8170 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?PaintSegment@COptimisedPrimitive@QuadricOptimiser
+   00ac8540 0042ab58 now None HEAD ('used0', 'DIFFERS') ??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV
+   00ac8540 0042ab73 now None HEAD ('used2', 'DIFFERS') ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ
+   00ac8540 00ac8170 now None HEAD ('used1', 'DIFFERS') ?PaintSegment@COptimisedPrimitive@QuadricOptimiser
    00b94540 00b93e40 now None HEAD ('used1', 'DIFFERS') ??1CEngineSceneGrid@@UAE@XZ
-## STILL DIFFERS 19
+## STILL DIFFERS 18
    004ff920 00515bc0 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ?erase@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@
    005c3e91 004118c0 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
    005c47d5 004118c0 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
@@ -97,7 +98,6 @@ own with target remark not the same as HEAD []
    008f2280 0048550c now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
    00a91640 00a97ab0 now ('used1', 'DIFFERS') HEAD ('used1', 'DIFFERS') ?_M_insert_overflow@?$vector@V?$CCountedPointer@VC
    00a91640 00a97ce0 now ('used1', 'DIFFERS') HEAD ('used1', 'DIFFERS') ?_M_insert_overflow@?$vector@V?$CCountedPointer@VC
-   00ac8540 0042ab73 now ('used2', 'DIFFERS') HEAD ('used2', 'DIFFERS') ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ
    00b814b0 00a56530 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z
    00b81640 00a56530 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z
 ## WORSE: equal at HEAD 0

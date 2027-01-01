@@ -1,0 +1,31 @@
+address	head	kit	function
+00405c10	pick-any equal 5	pick-any equal 5	??2@YAPAXIPAX@Z
+004133a0	pick-any equal 30	pick-any equal 30	??_GCCharString@@QAEPAXI@Z
+00414de0	pick-any equal 15	pick-any equal 15	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z
+00414ea0	pick-any equal 49	pick-any equal 49	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+00415d70	pick-any equal 25	pick-any equal 25	?GetString@CDefString@@QBE?AVCCharString@@XZ
+00415dd0	pick-any equal 25	pick-any equal 25	??BCDefString@@QBE?AVCCharString@@XZ
+0041971e	pick-any equal 14	pick-any equal 14	??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+0041c820	pick-any equal 16	pick-any equal 16	??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+0041c830	pick-any equal 22	pick-any equal 22	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+004292c0	pick-any differs 54	pick-any equal 44	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+004294e2	pick-any differs 64	pick-any equal 57	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00429a79	pick-any equal 12	pick-any equal 12	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@I@Z
+00433040	pick-any equal 49	pick-any equal 49	?_M_clear@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXXZ
+00433530	pick-any equal 316	pick-any equal 316	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU
+00440070	pick-any equal 14	pick-any equal 14	?_M_clear@?$vector@MV?$allocator@M@std@@@std@@IAEXXZ
+004408a0	pick-any equal 216	pick-any equal 216	?_M_insert_overflow@?$vector@MV?$allocator@M@std@@@std@@IAEXPAMABMABU__true_type@2@I_N@Z
+0044bff0	pick-any equal 59	pick-any equal 59	?push_back@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z
+004aef50	pick-any equal 22	pick-any equal 22	?IsSaving@CPersistContext@@QBE_NXZ
+004d4033	-	pick-any equal 39	??0CShopItem@@QAE@XZ
+00568850	pick-any equal 50	pick-any equal 50	?push_back@?$vector@MV?$allocator@M@std@@@std@@QAEXABM@Z
+00775c60	strong equal 1162	strong equal 1162	?OnSerialise@CTCShop@@UAEXAAVCPersistContext@@_N@Z
+007768c0	pick-any equal 62	pick-any equal 62	??E?$_Rb_tree_iterator@U?$pair@$$CBJVCShopItem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCShopItem@@@std@@@2@@s
+00776aa0	pick-any equal 51	pick-any equal 51	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J
+00776c60	pick-any equal 79	pick-any equal 79	??F?$_Rb_tree_iterator@U?$pair@$$CBJVCShopItem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCShopItem@@@std@@@2@@s
+00776ef0	pick-any equal 51	pick-any equal 51	?clear@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@
+007774a0	pick-any equal 51	pick-any equal 51	?clear@?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAEXXZ
+00777790	strong equal 201	pick-any equal 201	?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@
+00777860	strong equal 180	pick-any equal 180	?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$l
+00777ba0	strong equal 518	pick-any equal 518	?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$l
+00778280	strong differs 142	pick-any equal 189	??A?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAEAAVCShopItem@@ABJ

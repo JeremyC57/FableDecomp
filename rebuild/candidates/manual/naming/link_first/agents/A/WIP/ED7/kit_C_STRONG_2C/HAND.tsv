@@ -1,0 +1,38 @@
+owner	old	new	target
+00c1a070	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z	00c1ae50
+00c1a110	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z	00c1ae50
+00c1a370	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z	00c1ae50
+00c1a370	?Remove@PKCTRRedblackMap@@QAEJPBK@Z	?Remove@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBK@Z	00c1b7d0
+00c1a510	?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z	?Insert@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPBQAUSOpenFile@@@Z	00c1b720
+00c1a870	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z	00c1ae50
+00c1a870	?Remove@PKCTRRedblackMap@@QAEJPBK@Z	?Remove@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBK@Z	00c1b7d0
+00c1a9c0	?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ	00c1b030
+00c1ac40	??0PKCTRRedblackMap@@QAE@PAVCMapNodeAllocator@@@Z	??0?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAE@PAV?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@@Z	00c1ae20
+00c1ac40	??_7?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@	??_7?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@	012b2fc0
+00c1ac40	??_7?$PKCQueue@USFileRequest@@@@6B@	??_7?$PKCQueue@USFileRequest@@@@6B@	012b3084
+00c1ac40	??_7CMapNodeAllocator@@6B@	??_7?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@	012b30ec
+00c1adb0	??1SPair_00c1adb0@@QAE@XZ	??1?$PKCMailbox@USFileRequest@@@@QAE@XZ	00c1adb0
+00c1adb0	__ehhandler$??1SPair_00c1adb0@@QAE@XZ	__ehhandler$??1?$PKCMailbox@USFileRequest@@@@QAE@XZ	
+00c1ae20	??0PKCTRRedblackMap@@QAE@PAVCMapNodeAllocator@@@Z	??0?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAE@PAV?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@@Z	00c1ae20
+00c1ae50	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z	00c1ae50
+00c1b030	?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ	00c1b030
+00c1b030	__ehhandler$?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	__ehhandler$?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ	
+00c1b1e0	?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z	?Release@?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@QAEXPAPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b1e0
+00c1b200	?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?RotateLeft@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b200
+00c1b250	?RotateRight@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?RotateRight@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b250
+00c1b320	?Free@CMapNodeAllocator@@UAEXPAX@Z	?Free@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEXPAX@Z	00c1b320
+00c1b330	?Allocate@CMapNodeAllocator@@UAEPAXXZ	?Allocate@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEPAXXZ	00c1b330
+00c1b470	?InsertFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?InsertFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b470
+00c1b470	?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?RotateLeft@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b200
+00c1b470	?RotateRight@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?RotateRight@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b250
+00c1b560	?DeleteFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?DeleteFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b560
+00c1b560	?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?RotateLeft@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b200
+00c1b560	?RotateRight@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?RotateRight@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b250
+00c1b720	?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z	?Insert@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPBQAUSOpenFile@@@Z	00c1b720
+00c1b720	?InsertFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?InsertFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b470
+00c1b7d0	?DeleteFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	?DeleteFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b560
+00c1b7d0	?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z	?Release@?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@QAEXPAPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b1e0
+00c1b7d0	?Remove@PKCTRRedblackMap@@QAEJPBK@Z	?Remove@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBK@Z	00c1b7d0
+012121e0	__ehhandler$??1SPair_00c1adb0@@QAE@XZ	__ehhandler$??1?$PKCMailbox@USFileRequest@@@@QAE@XZ	
+01212240	__ehhandler$?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	__ehhandler$?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ	
+01212248	__ehhandler$?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	__ehhandler$?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ	

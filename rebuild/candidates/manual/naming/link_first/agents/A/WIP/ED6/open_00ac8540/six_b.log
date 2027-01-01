@@ -1,0 +1,24 @@
+new-self definers (N4_TOOLS3): 53 landed objects outside the kit define 1 of the 1 new selves (orphan cache census)
+strong-definition pre-check: 2 row objects, 20 self hits compiled, 37 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 1 new selves (0 homes define no copy, 0 anonymous-namespace), 55 candidate objects read (55 landed compiled, 0 not compilable), 16 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 16 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+0x00AC8540 selection 1 -> 2 (pickany) v 0x0041E3F6 (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x0041E3F6 (.text section 179): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x0041E641 (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x0041E641 (.text section 93): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x00429A45 (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00429A45 (.text section 112): fix it now]
+0x0042AB73 home (pickany) v 0x00AC8540 selection 1 -> 2 (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced in 0x00AC8540 (.text section 53): fix it now, an Option S thin row of the caller unit or a shared header body]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x0053FD00 (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x0053FD00 (.text section 41): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x00544C10 (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00544C10 (.text section 89): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x00577216 (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00577216 (.text section 129): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x00577AC0 (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00577AC0 (.text section 165): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x005785B3 (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x005785B3 (.text section 90): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x005786B5 (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x005786B5 (.text section 90): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x00579C35 (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00579C35 (.text section 42): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x00579CDE (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00579CDE (.text section 42): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x00579D97 (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00579D97 (.text section 15): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x00579DCE (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00579DCE (.text section 15): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x00579E1B (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00579E1B (.text section 42): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x00579E4E (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00579E4E (.text section 42): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x00579ECC (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00579ECC (.text section 15): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x00579F3E (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00579F3E (.text section 62): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x00579F5F (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00579F5F (.text section 62): fix it now]
+0x00AC8540 selection 1 -> 2 (pickany) v 0x00579FC1 (pickany): ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00579FC1 (.text section 21): fix it now]

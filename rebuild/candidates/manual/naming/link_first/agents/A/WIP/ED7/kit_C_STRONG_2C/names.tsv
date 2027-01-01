@@ -1,0 +1,39 @@
+00c19f60	any	any	same	no field
+00c19f70	any	any	same	no field
+00c19f90	strong	strong	same	no field
+00c19fa0	strong	strong	same	/O2 /Oy /W3 /EHsc
+00c1a070	strong	strong	same	/O2 /Oy /W3 /EHsc
+00c1a110	strong	strong	same	/O2 /Oy /W3 /EHsc
+00c1a230	strong	strong	same	/O2 /Oy /W3 /EHsc
+00c1a370	strong	strong	same	/O2 /Oy /W3 /EHsc
+00c1a510	strong	strong	same	/O2 /Oy /W3 /EHsc
+00c1a870	strong	strong	same	/O2 /Oy /W3 /EHsc
+00c1a9c0	strong	strong	same	/O2 /Oy /W3 /EHsc
+00c1abb0	strong	strong	same	/O2 /Oy /W3 /EHsc
+00c1ac30	strong	strong	same	no field
+00c1ac40	strong	strong	same	/O2 /Oy /W3 /EHsc
+00c1adb0	?	any	NAME ?  ->  ??1?$PKCMailbox@USFileRequest@@@@QAE@XZ	/O2 /Oy /W3 /EHsc
+00c1ae20	strong	any	NAME ??0PKCTRRedblackMap@@QAE@PAVCMapNodeAllocator@@@Z  ->  ??0?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAE@PAV?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@@Z	no field
+00c1ae50	strong	any	NAME ?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z  ->  ?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z	no field
+00c1aea0	any	any	same	no field
+00c1aec0	any	any	same	/O2 /Oy /W3 /EHsc
+00c1afb0	any	any	same	no field
+00c1afc0	any	any	same	no field
+00c1afd0	any	any	same	/O2 /Oy /W3 /EHsc
+00c1b030	any	any	NAME ?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z  ->  ?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ	/O2 /Oy /W3 /EHsc
+00c1b130	any	any	same	/O2 /Oy /W3 /EHsc
+00c1b1e0	any	any	NAME ?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z  ->  ?Release@?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@QAEXPAPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	no field
+00c1b200	strong	any	NAME ?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z  ->  ?RotateLeft@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	no field
+00c1b250	strong	any	NAME ?RotateRight@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z  ->  ?RotateRight@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	no field
+00c1b2a0	strong	any	same	/O2 /Oy /W3 /EHsc
+00c1b320	strong	any	NAME ?Free@CMapNodeAllocator@@UAEXPAX@Z  ->  ?Free@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEXPAX@Z	no field
+00c1b330	strong	any	NAME ?Allocate@CMapNodeAllocator@@UAEPAXXZ  ->  ?Allocate@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEPAXXZ	no field
+00c1b340	any	any	same	no field
+00c1b370	any	any	same	/O2 /Oy /W3 /EHsc
+00c1b460	any	any	same	no field
+00c1b470	strong	any	NAME ?InsertFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z  ->  ?InsertFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	no field
+00c1b560	strong	any	NAME ?DeleteFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z  ->  ?DeleteFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	no field
+00c1b6b0	any	any	same	/O2 /Oy /W3 /EHsc
+00c1b6d0	strong	any	same	/O2 /Oy /W3 /EHsc
+00c1b720	strong	any	NAME ?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z  ->  ?Insert@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPBQAUSOpenFile@@@Z	/O2 /Oy /W3 /EHsc
+00c1b7d0	strong	any	NAME ?Remove@PKCTRRedblackMap@@QAEJPBK@Z  ->  ?Remove@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBK@Z	no field

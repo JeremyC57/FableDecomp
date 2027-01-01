@@ -1,0 +1,5 @@
+[('push_heap','stops one above the top',C,'  while (__holeIndex > __topIndex && __comp(*(__first + __parent), __val)) {\n    *(__first + __holeIndex) = *(__first + __parent);\n    __holeIndex = __parent;\n    __parent = (__holeIndex - 1) / 2;','  while (__holeIndex > __topIndex + 1 && __comp(*(__first + __parent), __val)) {\n    *(__first + __holeIndex) = *(__first + __parent);\n    __holeIndex = __parent;\n    __parent = (__holeIndex - 1) / 2;'),
+('adjust_heap','always the right child',C,'    if (__comp(*(__first + __secondChild), *(__first + (__secondChild - 1))))\n      __secondChild--;','    if (false)\n      __secondChild--;'),
+('adjust_heap','left child alone at the end forgotten',C,'  if (__secondChild == __len) {','  if (false) {'),
+('make_heap','last parent left out',C,'_Distance __parent=(__len-2)/2;','_Distance __parent=(__len-2)/2-1;'),
+('make_heap','stops before the top',C,'if(__parent==0) return;\n        __parent--;','if(__parent<=1) return;\n        __parent--;')]

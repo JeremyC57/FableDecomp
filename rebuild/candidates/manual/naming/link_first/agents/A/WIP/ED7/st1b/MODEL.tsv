@@ -1,0 +1,12 @@
+row	edit
+00cfa660	the constructor of CQ_ArenaScript stands on the shared headers in place of local classes and the compiler writes the destructor beside it; no name of the row changes
+00cfac40	Option S thin row of the constructor 0x00CFA660 in place of a second unit with its own, different constructor; no name of the row changes
+00d6ef20	the constructor of CQ_HangingTreeGoodScript stands on the shared headers in place of local classes and the compiler writes the destructor beside it; no name of the row changes
+00d782e0	Option S thin row of the constructor 0x00D6EF20 in place of a second unit with its own, different constructor; no name of the row changes
+00e81f60	the constructor of CV_FisticuffsClubScript stands on the shared headers in place of local classes and the compiler writes the destructor beside it; no name of the row changes
+00e8b750	Option S thin row of the constructor 0x00E81F60 in place of a second unit with its own, different constructor; no name of the row changes
+00ed4aa0	the constructor of CV_SwordInTheStoneScript stands on the shared headers in place of local classes and the compiler writes the destructor beside it; no name of the row changes
+00ed7640	Option S thin row of the constructor 0x00ED4AA0 in place of a second unit with its own, different constructor; no name of the row changes
+00775c60	the map and tree bodies come from the shared STLport headers in place of hand-written ones, one of which was not equal; no name of the row changes
+00ba50a0	Option S thin row of the unit 0x00BA5260 in place of a copy of part of its text with five shortened functions; no name of the row changes
+00d782c0	the deleting destructor is unchanged; its file includes the constructor 0x00D6EF20, whose classes come from the shared headers now, so the rest of its object changes like that of 0x00CFAC20, 0x00E8B730 and 0x00ED7620
