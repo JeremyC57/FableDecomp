@@ -1,0 +1,12 @@
+/d2inlT20 without the seven pairs: own function 3316 DIFFERS, copies not equal 9
+/d2inlT30 without the seven pairs: own function 3440 DIFFERS, copies not equal 7
+/d2inlT40 without the seven pairs: own function 3836 DIFFERS, copies not equal 7
+/d2inlT50 without the seven pairs: own function 4360 DIFFERS, copies not equal 5
+/d2inlT56 without the seven pairs: own function 4336 DIFFERS, copies not equal 5
+/d2inlT60 without the seven pairs: own function 4448 DIFFERS, copies not equal 3
+/d2inlT64 without the seven pairs: own function 4644 DIFFERS, copies not equal 0
+/d2inlT68 without the seven pairs: own function 4660 DIFFERS, copies not equal 0
+/d2inlT72 without the seven pairs: own function 4692 DIFFERS, copies not equal 0
+/d2inlT76 without the seven pairs: own function 4788 DIFFERS, copies not equal 0
+/d2inlT80 without the seven pairs: own function 4788 DIFFERS, copies not equal 0
+/d2inlT90 without the seven pairs: own function 4788 DIFFERS, copies not equal 2

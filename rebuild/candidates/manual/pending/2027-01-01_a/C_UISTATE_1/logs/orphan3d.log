@@ -1,0 +1,6 @@
+lines now 47874 before 47875 deletes 1
+orphan_check rc 0
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  _Helper: 0 landed objects define or reference it, 0 not cleared
+symbol	row	use	verdict

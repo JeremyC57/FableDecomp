@@ -1,0 +1,5 @@
+address	leaf
+00429cfb	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ
+005461d0	?Initialise@CComponentContainer@NUISystem@@UAEXXZ
+00546d90	?Initialise@CTextContainer@NUISystem@@UAEXXZ
+005ff190	?CreateMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAV?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@@Z
