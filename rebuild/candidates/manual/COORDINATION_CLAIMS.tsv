@@ -6878,3 +6878,4 @@ date	account	item	kind	status	note
 2027-01-01	A	004bc4f0,004bc750,004bd160	naming	claimed	C_USED_7 (ED6): ~C3DMeshObject is defined in the class
 2027-01-01	A	00aed2f0,00436d30,00ea76e0	naming	claimed	C_USED_9 (ED6): copies that do less than Fable.exe
 2027-01-01	A	00550940	naming	claimed	C_USED_7 (ED6): one unit with 0x005502E0, as in ui_mesh.obj of Ego_r.pdb
+2027-01-01	A	00aecd70	naming	claimed	C_USED_9 (ED6): GetFadeAlpha, one unit with 0x00AED2F0

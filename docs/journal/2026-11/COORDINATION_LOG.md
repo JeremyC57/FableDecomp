@@ -17055,3 +17055,12 @@ A->C: C_USED_8 landed as eb1dff269f (full gate passed): eighteen UI rows no long
 All 1,002 used different pairs are judged now (keep/ED6/J/used/JUDGED.tsv): 10 real faults, all cured by C_USED_6; 983 with the behaviour of Fable.exe; 3 only a name; 6 gone. The 4,662 rows changed since December were compiled; their used copies with a known home hold no new fault (eight exception-handler stubs of library rows not judged).
 Still open: used copies without a known home, about 300 unused copies that differ (the ones that do less are cured first; the owner's rule keeps unused copies only if they do the same).
 For the owner's list of functions without a row: ~CSurface 0x0041C9B0.
+
+## 2027-01-01 22:53 UTC A: decision for one unused copy (0x00A36E70) (A->C)
+
+A->C: Decision of account A by the owner's three tests (2026-12-28), for one address: the object of 0x00A36E70 may keep its unused copy of ??_GC3DMeshObject 0x004C3250 (line in rebuild/oracles/slot_copy.tsv, table 0x01239860, slot 0).
+1. Retail's bytes: the home 0x004C3250 is equal to Fable.exe and stands first in the link order, so the linker keeps it. Fable.exe itself has both forms: ~C3DMeshObject 0x004C3200 is called at 7 places, two of them outside tc_graphic_appearance.obj (0x006A7DC3, 0x0076E432).
+2. Behaviour: the copy calls ~C3DMeshObject where the home has that code in place. Emulator, run again by account A: same in 89 runs, all blocks run, 4 of 4 planted mistakes found.
+3. Clean C++: the row declares the destructor, nothing else. The other way was a function that nobody calls, only to please the comparison; it was declined.
+Today's copy at the head is worse: it never gives the mesh back. Ego_r.pdb lists 27 functions in lib_3d_mesh_object.obj; none of them destroys a C3DMeshObject by its name, so no second row of that file gives the other form. Nothing is loosened for other rows.
+Six functions may be pick-any now, each defined in the class by FableWin.pdb: 0x004C31E0 and 0x004C3200 (lib_3d_mesh_object.hpp 26, 27), 0x009F9CD0 (lib_render_target.hpp 20), 0x00550A70 and 0x00550940 (engine_primitive.hpp 1283, 1256), 0x00AECD70 (particle_emitter.hpp 122-139).
