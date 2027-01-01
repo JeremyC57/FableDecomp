@@ -1,0 +1,198 @@
+== 00979260
+address	head	kit	function
+00978790	-	static equal 286	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@QBE_NPBVCThing@@0@Z
+00978920	-	static equal 132	??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIABQAVCThing@@ABQAV
+009789b0	-	static equal 67	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@s
+00978a00	-	static equal 97	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVC
+00978a80	-	static equal 126	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@
+00978b00	-	static equal 130	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
+00978b90	-	static equal 142	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+00978c50	-	static equal 107	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAP
+00978d00	-	static equal 91	??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@PAV1@H@std@@YIXPAPAVC
+00978da0	-	static equal 75	??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCT
+00979260	strong equal 130	strong equal 130	?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing
+009792f0	-	static equal 118	??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+00979370	-	static equal 96	??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0
+00979650	-	static equal 194	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+00979760	-	static equal 258	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+00979870	-	static equal 125	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0VCThi
+0097abf0	-	static equal 286	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@QBE_NPBVCThing@@0@Z
+0097ad10	-	static equal 132	??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIABQAVCThing@@ABQAV
+0097ada0	-	static equal 67	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@s
+0097adf0	-	static equal 97	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVC
+0097ae60	-	static equal 126	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@
+0097aee0	-	static equal 130	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
+0097af70	-	static equal 142	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+0097b030	-	static equal 107	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAP
+0097b0e0	-	static equal 91	??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@PAV1@H@std@@YIXPAPAVC
+0097b180	-	static equal 75	??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCT
+0097b240	-	static equal 118	??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+0097b2c0	-	static equal 96	??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0
+0097b320	-	static equal 194	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+0097b4e0	-	static equal 258	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+0097b660	-	static equal 125	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0VCThi
+== 0097aae0
+address	head	kit	function
+00978790	-	static equal 286	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@QBE_NPBVCThing@@0@Z
+00978920	-	static equal 132	??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIABQAVCThing@@ABQAV
+009789b0	-	static equal 67	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@s
+00978a00	-	static equal 97	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVC
+00978a80	-	static equal 126	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@
+00978b00	-	static equal 130	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
+00978b90	-	static equal 142	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+00978c50	-	static equal 107	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAP
+00978d00	-	static equal 91	??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@PAV1@H@std@@YIXPAPAVC
+00978da0	-	static equal 75	??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCT
+009792f0	-	static equal 118	??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+00979370	-	static equal 96	??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0
+00979650	-	static equal 194	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+00979760	-	static equal 258	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+00979870	-	static equal 125	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0VCThi
+0097aae0	strong equal 130	strong equal 130	?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@st
+0097abf0	-	static equal 286	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@QBE_NPBVCThing@@0@Z
+0097ad10	-	static equal 132	??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIABQAVCThing@@ABQAV
+0097ada0	-	static equal 67	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@s
+0097adf0	-	static equal 97	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVC
+0097ae60	-	static equal 126	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@
+0097aee0	-	static equal 130	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
+0097af70	-	static equal 142	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+0097b030	-	static equal 107	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAP
+0097b0e0	-	static equal 91	??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@PAV1@H@std@@YIXPAPAVC
+0097b180	-	static equal 75	??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCT
+0097b240	-	static equal 118	??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+0097b2c0	-	static equal 96	??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0
+0097b320	-	static equal 194	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+0097b4e0	-	static equal 258	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+0097b660	-	static equal 125	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0VCThi
+== 00978790
+address	head	kit	function
+00978790	static equal 286	static equal 286	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@QBE_NPBVCThing@@0@Z
+00978920	-	static equal 132	??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIABQAVCThing@@ABQAV
+009789b0	-	static equal 67	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@s
+00978a00	-	static equal 97	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVC
+00978a80	-	static equal 126	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@
+00978b00	-	static equal 130	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
+00978b90	-	static equal 142	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+00978c50	-	static equal 107	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAP
+00978d00	-	static equal 91	??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@PAV1@H@std@@YIXPAPAVC
+00978da0	-	static equal 75	??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCT
+00979260	-	strong equal 130	?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing
+009792f0	-	static equal 118	??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+00979370	-	static equal 96	??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0
+00979650	-	static equal 194	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+00979760	-	static equal 258	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+00979870	-	static equal 125	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0VCThi
+0097abf0	static equal 286	static equal 286	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@QBE_NPBVCThing@@0@Z
+0097ad10	-	static equal 132	??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIABQAVCThing@@ABQAV
+0097ada0	-	static equal 67	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@s
+0097adf0	-	static equal 97	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVC
+0097ae60	-	static equal 126	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@
+0097aee0	-	static equal 130	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
+0097af70	-	static equal 142	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+0097b030	-	static equal 107	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAP
+0097b0e0	-	static equal 91	??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@PAV1@H@std@@YIXPAPAVC
+0097b180	-	static equal 75	??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCT
+0097b240	-	static equal 118	??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+0097b2c0	-	static equal 96	??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0
+0097b320	-	static equal 194	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+0097b4e0	-	static equal 258	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+0097b660	-	static equal 125	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0VCThi
+== 0097abf0
+address	head	kit	function
+00978790	static equal 286	static equal 286	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@QBE_NPBVCThing@@0@Z
+00978920	-	static equal 132	??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIABQAVCThing@@ABQAV
+009789b0	-	static equal 67	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@s
+00978a00	-	static equal 97	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVC
+00978a80	-	static equal 126	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@
+00978b00	-	static equal 130	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
+00978b90	-	static equal 142	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+00978c50	-	static equal 107	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAP
+00978d00	-	static equal 91	??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@PAV1@H@std@@YIXPAPAVC
+00978da0	-	static equal 75	??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCT
+009792f0	-	static equal 118	??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+00979370	-	static equal 96	??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0
+00979650	-	static equal 194	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+00979760	-	static equal 258	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+00979870	-	static equal 125	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0VCThi
+0097aae0	-	strong equal 130	?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@st
+0097abf0	static equal 286	static equal 286	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@QBE_NPBVCThing@@0@Z
+0097ad10	-	static equal 132	??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIABQAVCThing@@ABQAV
+0097ada0	-	static equal 67	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@s
+0097adf0	-	static equal 97	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVC
+0097ae60	-	static equal 126	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@
+0097aee0	-	static equal 130	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
+0097af70	-	static equal 142	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+0097b030	-	static equal 107	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAP
+0097b0e0	-	static equal 91	??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@PAV1@H@std@@YIXPAPAVC
+0097b180	-	static equal 75	??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCT
+0097b240	-	static equal 118	??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+0097b2c0	-	static equal 96	??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0
+0097b320	-	static equal 194	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+0097b4e0	-	static equal 258	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+0097b660	-	static equal 125	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0VCThi
+== 00978a00
+address	head	kit	function
+00978790	static differs 51	static equal 286	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@QBE_NPBVCThing@@0@Z
+00978920	-	static equal 132	??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIABQAVCThing@@ABQAV
+009789b0	-	static equal 67	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@s
+00978a00	static equal 97	static equal 97	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVC
+00978a80	-	static equal 126	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@
+00978b00	-	static equal 130	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
+00978b90	-	static equal 142	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+00978c50	-	static equal 107	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAP
+00978d00	-	static equal 91	??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@PAV1@H@std@@YIXPAPAVC
+00978da0	-	static equal 75	??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCT
+00979260	-	strong equal 130	?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing
+009792f0	-	static equal 118	??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+00979370	-	static equal 96	??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0
+00979650	-	static equal 194	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+00979760	-	static equal 258	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+00979870	-	static equal 125	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0VCThi
+0097abf0	static differs 51	static equal 286	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@QBE_NPBVCThing@@0@Z
+0097ad10	-	static equal 132	??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIABQAVCThing@@ABQAV
+0097ada0	-	static equal 67	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@s
+0097adf0	static equal 97	static equal 97	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVC
+0097ae60	-	static equal 126	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@
+0097aee0	-	static equal 130	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
+0097af70	-	static equal 142	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+0097b030	-	static equal 107	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAP
+0097b0e0	-	static equal 91	??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@PAV1@H@std@@YIXPAPAVC
+0097b180	-	static equal 75	??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCT
+0097b240	-	static equal 118	??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+0097b2c0	-	static equal 96	??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0
+0097b320	-	static equal 194	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+0097b4e0	-	static equal 258	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+0097b660	-	static equal 125	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0VCThi
+== 00979870
+address	head	kit	function
+00978790	static differs 51	static equal 286	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@QBE_NPBVCThing@@0@Z
+00978920	-	static equal 132	??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIABQAVCThing@@ABQAV
+009789b0	-	static equal 67	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@s
+00978a00	-	static equal 97	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVC
+00978a80	-	static equal 126	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@
+00978b00	-	static equal 130	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
+00978b90	-	static equal 142	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+00978c50	-	static equal 107	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAP
+00978d00	-	static equal 91	??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@PAV1@H@std@@YIXPAPAVC
+00978da0	-	static equal 75	??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCT
+00979260	-	strong equal 130	?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing
+009792f0	-	static equal 118	??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+00979370	-	static equal 96	??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0
+00979650	-	static equal 194	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+00979760	-	static equal 258	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+00979870	static equal 125	static equal 125	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0VCThi
+0097abf0	static differs 51	static equal 286	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@QBE_NPBVCThing@@0@Z
+0097ad10	-	static equal 132	??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIABQAVCThing@@ABQAV
+0097ada0	-	static equal 67	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@s
+0097adf0	-	static equal 97	??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVC
+0097ae60	-	static equal 126	??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@
+0097aee0	-	static equal 130	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0
+0097af70	-	static equal 142	??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+0097b030	-	static equal 107	??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAP
+0097b0e0	-	static equal 91	??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@PAV1@H@std@@YIXPAPAVC
+0097b180	-	static equal 75	??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCT
+0097b240	-	static equal 118	??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+0097b2c0	-	static equal 96	??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0
+0097b320	-	static equal 194	??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPA
+0097b4e0	-	static equal 258	??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXP
+0097b660	static equal 125	static equal 125	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x@@@std@@YIXPAPAVCThing@@0VCThi

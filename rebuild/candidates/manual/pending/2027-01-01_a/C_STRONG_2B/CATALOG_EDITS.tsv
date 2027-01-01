@@ -1,0 +1,3 @@
+address	field	old	new
+009789b0	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3
+0097ada0	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3

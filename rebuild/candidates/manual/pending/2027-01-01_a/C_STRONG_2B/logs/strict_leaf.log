@@ -1,0 +1,75 @@
+00978790   RELOCATION_MATCH PASS   operator()
+0097aae0   RELOCATION_MATCH PASS   ProcessCoverThingList
+00978920   RELOCATION_MATCH PASS   __median
+00978a00   WARN STANDIN_LEAF ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x26e6d53d@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x26e6d53d@@@Z (catalog _Push_heap<float*,int,float,std::_Push_heap<float*,int,float,std::less<float>_>; names another function)
+00978a00   RELOCATION_MATCH PASS   less<float>_>
+00978b00   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+00978c50   WARN RELOC_NAME: ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x989eb036@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x989eb036@@@Z -> 009789b0 labelled '_global::std_sort_SiftUp_HeuristicBitch'
+00978c50   RELOCATION_MATCH PASS   __linear_insert
+00978da0   RELOCATION_MATCH PASS   __insertion_sort
+00979370   RELOCATION_MATCH PASS   sort_heap
+00979760   RELOCATION_MATCH PASS   __introsort_loop
+0097ad10   RELOCATION_MATCH PASS   __median
+0097adf0   RELOCATION_MATCH PASS   CThingCompare_InDirectionOfAndNearestToHeuristicBitch>
+0097aee0   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+0097b030   WARN RELOC_NAME: ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0b2c9ddf@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0b2c9ddf@@@Z -> 0097ada0 labelled '_global::std_sort_SiftUp_HeuristicBitch_Variant'
+0097b030   RELOCATION_MATCH PASS   __linear_insert
+0097b180   RELOCATION_MATCH PASS   __insertion_sort
+0097b2c0   RELOCATION_MATCH PASS   sort_heap
+0097b4e0   RELOCATION_MATCH PASS   __introsort_loop
+00979260   RELOCATION_MATCH PASS   ProcessCoverThingList
+0097abf0   RELOCATION_MATCH PASS   operator()
+009789b0   WARN STANDIN_LEAF ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf7919bc0@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf7919bc0@@@Z (catalog _global::std_sort_SiftUp_HeuristicBitch; names another function)
+009789b0   RELOCATION_MATCH PASS   std_sort_SiftUp_HeuristicBitch
+00978a80   RELOCATION_MATCH PASS   __unguarded_partition
+00978b90   WARN RELOC_NAME: ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb310c257@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb310c257@@@Z -> 00978a00 labelled '_Push_heap<float*,int,float,std::_Push_heap<float*,int,float,std::less<float>_>'
+00978b90   RELOCATION_MATCH PASS   __adjust_heap
+00978d00   RELOCATION_MATCH PASS   __make_heap
+009792f0   RELOCATION_MATCH PASS   __final_insertion_sort
+00979650   RELOCATION_MATCH PASS   __partial_sort
+00979870   RELOCATION_MATCH PASS   sort
+0097ada0   WARN STANDIN_LEAF ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xcbe74f9b@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xcbe74f9b@@@Z (catalog _global::std_sort_SiftUp_HeuristicBitch_Variant; names another function)
+0097ada0   RELOCATION_MATCH PASS   std_sort_SiftUp_HeuristicBitch_Variant
+0097ae60   RELOCATION_MATCH PASS   __unguarded_partition
+0097af70   WARN RELOC_NAME: ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x8633a52c@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x8633a52c@@@Z -> 0097adf0 labelled 'std::__push_heap<CThing**,int,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>'
+0097af70   RELOCATION_MATCH PASS   __adjust_heap
+0097b0e0   RELOCATION_MATCH PASS   __make_heap
+0097b240   RELOCATION_MATCH PASS   __final_insertion_sort
+0097b320   RELOCATION_MATCH PASS   __partial_sort
+0097b660   RELOCATION_MATCH PASS   sort
+00978920   RELOCATION_MATCH PASS   __median
+00978a00   WARN STANDIN_LEAF ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x26e6d53d@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x26e6d53d@@@Z (catalog _Push_heap<float*,int,float,std::_Push_heap<float*,int,float,std::less<float>_>; names another function)
+00978a00   RELOCATION_MATCH PASS   less<float>_>
+00978b00   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+00978c50   WARN RELOC_NAME: ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x989eb036@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x989eb036@@@Z -> 009789b0 labelled '_global::std_sort_SiftUp_HeuristicBitch'
+00978c50   RELOCATION_MATCH PASS   __linear_insert
+00978da0   RELOCATION_MATCH PASS   __insertion_sort
+00979370   RELOCATION_MATCH PASS   sort_heap
+00979760   RELOCATION_MATCH PASS   __introsort_loop
+0097ad10   RELOCATION_MATCH PASS   __median
+0097adf0   RELOCATION_MATCH PASS   CThingCompare_InDirectionOfAndNearestToHeuristicBitch>
+0097aee0   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+0097b030   WARN RELOC_NAME: ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0b2c9ddf@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0b2c9ddf@@@Z -> 0097ada0 labelled '_global::std_sort_SiftUp_HeuristicBitch_Variant'
+0097b030   RELOCATION_MATCH PASS   __linear_insert
+0097b180   RELOCATION_MATCH PASS   __insertion_sort
+0097b2c0   RELOCATION_MATCH PASS   sort_heap
+0097b4e0   RELOCATION_MATCH PASS   __introsort_loop
+009789b0   WARN STANDIN_LEAF ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf7919bc0@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf7919bc0@@@Z (catalog _global::std_sort_SiftUp_HeuristicBitch; names another function)
+009789b0   RELOCATION_MATCH PASS   std_sort_SiftUp_HeuristicBitch
+00978a80   RELOCATION_MATCH PASS   __unguarded_partition
+00978b90   WARN RELOC_NAME: ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb310c257@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb310c257@@@Z -> 00978a00 labelled '_Push_heap<float*,int,float,std::_Push_heap<float*,int,float,std::less<float>_>'
+00978b90   RELOCATION_MATCH PASS   __adjust_heap
+00978d00   RELOCATION_MATCH PASS   __make_heap
+009792f0   RELOCATION_MATCH PASS   __final_insertion_sort
+00979650   RELOCATION_MATCH PASS   __partial_sort
+00979870   RELOCATION_MATCH PASS   sort
+0097ada0   WARN STANDIN_LEAF ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xcbe74f9b@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xcbe74f9b@@@Z (catalog _global::std_sort_SiftUp_HeuristicBitch_Variant; names another function)
+0097ada0   RELOCATION_MATCH PASS   std_sort_SiftUp_HeuristicBitch_Variant
+0097ae60   RELOCATION_MATCH PASS   __unguarded_partition
+0097af70   WARN RELOC_NAME: ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x8633a52c@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x8633a52c@@@Z -> 0097adf0 labelled 'std::__push_heap<CThing**,int,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>'
+0097af70   RELOCATION_MATCH PASS   __adjust_heap
+0097b0e0   RELOCATION_MATCH PASS   __make_heap
+0097b240   RELOCATION_MATCH PASS   __final_insertion_sort
+0097b320   RELOCATION_MATCH PASS   __partial_sort
+0097b660   RELOCATION_MATCH PASS   sort
+strict leaf + headers: 60 / 60 MATCH or RELOCATION_MATCH with PASS
