@@ -6875,3 +6875,5 @@ date	account	item	kind	status	note
 2027-01-01	A	00532d00,0053e180,0053e210,0053e2a0,0053e330,0053e3c0,0053e450,00558f40,00559400,00559490,005598f0,00559980,0055aa80,0055ab10,0055b520,0055b5b0,0055b640,0055b6d0	naming	landed	C_USED_8 (ED6), eb1dff269f
 2027-01-01	A	004c3200	naming	claimed	C_USED_7 (ED6): one unit with 0x004C31E0 and 0x004C3250
 2027-01-01	A	005502e0	naming	claimed	C_USED_7 (ED6): the unit of 0x00550A70; its copy of 0x0041CC14 becomes equal
+2027-01-01	A	004bc4f0,004bc750,004bd160	naming	claimed	C_USED_7 (ED6): ~C3DMeshObject is defined in the class
+2027-01-01	A	00aed2f0,00436d30,00ea76e0	naming	claimed	C_USED_9 (ED6): copies that do less than Fable.exe
