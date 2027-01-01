@@ -17090,3 +17090,9 @@ C_USED_10 (ED6) claimed, six rows. The full scan of used copies found a fault th
 A->C: C_USED_10 landed as aafd80e13d (full gate passed), seven rows. mdct_backward 0x00C9C620 and mdct_forward 0x00C9C870 have the butterfly of Fable.exe and libvorbis 1.0.1; their tests run the objects against the mathematical definition of the transform (n = 64 to 2048) and fail on the old objects. seed_curve has 0.1f. 0x008E8E50 is a thin row of 0x008E8FF0: one definition.
 Every test build made before today (exe_second, exe_third) contains the wrong butterfly. Whether that is the odd sound the owner heard is not known; no Ogg file was decoded and no build was made with the new code.
 ED6 compared all rows of libvorbis, libogg, zlib, LZO and the DirectShow base classes (772 with an object) with the vendor's text or with Fable.exe: no other used helper does something else. The DirectShow list by text is not read to the end.
+
+## 2027-01-01 23:59 UTC A: C_USED_11 and C_USED_12 claimed; three lines for the link order (A->C)
+
+A->C: Claims C_USED_11 (8 rows) and C_USED_12 (12 rows), both ED6. ED6's list for C_USED_11 had six destructor rows that C_CLEAN_1 (ED7) is building already; they stay there. The six pairs of C_USED_12 were part 2 of ED7's clean-up; ED6 has the cures measured, so they go to ED6. ED7 keeps 0x00443E20 with 0x0043A570.
+link_order_first.tsv: three lines for ~CGraphicFrame 0x0041C700 (owner 0x0041C090) before 0x009FE380, 0x009FE780 and 0x00A69F70. The order was right already; no object moved.
+Scan of unused copies: 200 random rows of the 43,815 whose objects date from 29 December were compiled at the head; 199 have the same functions, one has one other function that changed. That is a sample, not a proof.
