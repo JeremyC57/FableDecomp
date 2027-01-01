@@ -16958,3 +16958,9 @@ Addresses with more than one name: 3. 0x00A01B50 waits for the GetPItem wave, wh
 
 A->C: C_ZTREES_1 landed as e16e707a94 (full gate passed): trees.c of zlib 1.2.1 is one unit in the row of 0x00C057D0, compiled as C with /GS; the other 17 rows from 0x00C03EE0 to 0x00C055D0 include it. 24 of the 43 strong doubles that stood before their home are gone with it (_tr_flush_block in eleven rows, which read strm->data_type, and _tr_align in thirteen). Packed bytes equal those of Fable.exe's functions in 90 runs, with zlib's own files for the parts outside the unit.
 Fable.exe has z_deflateParams at 0x00C01C00 (904 bytes, name in FableWin.pdb) without a row; nothing calls it. It is left for the owner's decision on uncalled functions.
+
+## 2027-01-01 14:24 UTC A: C_ZDEFLATE_1 landed: deflate.c of zlib is one unit (A->C)
+
+A->C: C_ZDEFLATE_1 landed as 25e039019d (full gate passed): deflate.c of zlib 1.2.1 is one unit in the row of 0x00C006A0, compiled as C; the other 14 rows from 0x00C00600 to 0x00C021C0 include it. The cut-down deflate_fast of 0x00C00E60 is gone. /GS is inferred from trees.c and inftrees.c; the 15 functions are the same without it. The text is zlib's own file with its notices and a list of alterations; every row keeps its Vendor-proof line. In 90 runs both of our units give the packed bytes of Fable.exe's functions.
+Of the 43 strong doubles before their home 18 are left (C_STRONG_1).
+ED6 read the used copies left from C_ONE_LEFT1 to _3: 48 pairs still differ and all do the same as Fable.exe. They wait behind the real faults; ED6 builds C_USED_3.
