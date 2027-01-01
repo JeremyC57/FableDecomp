@@ -1,0 +1,2233 @@
+diff --git a/rebuild/include/engine/CThingComponentSet.h b/rebuild/include/engine/CThingComponentSet.h
+--- a/rebuild/include/engine/CThingComponentSet.h
++++ b/rebuild/include/engine/CThingComponentSet.h
+@@ -64,6 +64,10 @@ public:
+     // Opt-in (row 0x008707A0): Ego_r.pdb + FableWin.pdb ?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z. Declaration only.
+     void TransferBinaryIn(class CMemoryDataInputStream& is); // 0x008707A0
+ #endif
++#ifdef FABLE_RETAIL_CTHINGCOMPONENTSET_TRANSFERBINARYOUT
++    // Opt-in (row 0x00676BE0): Ego_r.pdb + FableWin.pdb ?TransferBinaryOut@CThingComponentSet@@QBEXAAVCDataOutputStream@@@Z. Declaration only.
++    void TransferBinaryOut(class CDataOutputStream& os) const; // 0x008708F0
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff --git a/rebuild/src/compiled/00/4b/CQuestManager_TransferBoasts_004b05c0.cpp b/rebuild/src/compiled/00/4b/CQuestManager_TransferBoasts_004b05c0.cpp
+--- a/rebuild/src/compiled/00/4b/CQuestManager_TransferBoasts_004b05c0.cpp
++++ b/rebuild/src/compiled/00/4b/CQuestManager_TransferBoasts_004b05c0.cpp
+@@ -10,57 +10,24 @@
+ #define FABLE_RETAIL_CQUESTMANAGER
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
++#define FABLE_RETAIL_CPERSISTCONTEXT_GETDEFAULTVAL_BODY
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BODY
++#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
++#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION   // the copy of CPersistTraits<int>::TransferBinaryIn is its home 0x004B85D0
+ #define FABLE_RETAIL_CPERSISTTRAITS
+ #define FABLE_RETAIL_CPERSISTTRAITS_INT_BINARYIN   // the copy of Transfer<int> stores nothing into the traits object, as its home 0x004B8D70
+ #include "fable_string.h"
+ #include "engine/CQuestManager.h"
+ #include "engine/CPersistContext.h"
+-#define FABLE_RETAIL_CDATAINPUTSTREAM
+-#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION   // the copy of CPersistTraits<int>::TransferBinaryIn is its home 0x004B85D0
+-#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+-#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #include "engine/CDataOutputStream.h"
+ #include "engine/CMemoryDataInputStream.h"
+ #include "engine/CPersistTraits.h"
+ #include "engine/CPersistContext_TransferableComponent.h"
+-template<class T> inline void CPersistContext::Transfer(const char* name,T& value) { Transfer(name,value,GetDefaultVal<T>()); }
+-template<class T> inline T FABLE_FASTCALL CPersistContext::GetDefaultVal() { CPersistTraits<T> traits; return traits.DefaultVal; }
+-template<> inline void CPersistTraits<bool>::TransferBinaryOut(CDataOutputStream& stream,bool value) { stream.WriteEBOOL(value); }
+-template<> inline void CPersistTraits<CCharString>::TransferBinaryOut(CDataOutputStream& stream,CCharString value) { stream.WriteNullTerminatedString(value); }
+-template<class T> void CPersistContext::Transfer(const char* name,T& value,const T& defaultValue)
+-{
+-    CheckCRC(name);
+-    switch (Mode) {
+-    case MODE_CLEAR:
+-        value = defaultValue;
+-        break;
+-    case MODE_SAVE_BINARY: {
+-        CPersistTraits<T> traits;
+-        traits.TransferBinaryOut(*PSaveStream, value);
+-        break;
+-    }
+-    case MODE_LOAD_BINARY: {
+-        CPersistTraits<T> traits;
+-        traits.TransferBinaryIn(*PLoadStream, value);
+-        break;
+-    }
+-    case MODE_SAVE_TEXT: {
+-        CPersistContext_TransferableComponent<T> item(value);
+-        TransferObjectSaveText(name, item);
+-        break;
+-    }
+-    case MODE_LOAD_TEXT: {
+-        if (UseDefaults)
+-            value = defaultValue;
+-        CPersistContext_TransferableComponent<T> item(value);
+-        TransferObjectLoadText(name, item);
+-        break;
+-    }
+-    default:
+-        __assume(0);
+-    }
+-}
+-
+ CCharString __fastcall GFIntToCharString(long value);                       // 0x0099F830 ?GFIntToCharString@@YI?AVCCharString@@J@Z
+ CCharString __fastcall operator+(const char* left, const CCharString& right);  // 0x0099F690 ??H@YI?AVCCharString@@PBDABV0@@Z
+ 
+diff --git a/rebuild/src/compiled/00/67/CThingBaseDef_Transfer_00676be0.cpp b/rebuild/src/compiled/00/67/CThingBaseDef_Transfer_00676be0.cpp
+--- a/rebuild/src/compiled/00/67/CThingBaseDef_Transfer_00676be0.cpp
++++ b/rebuild/src/compiled/00/67/CThingBaseDef_Transfer_00676be0.cpp
+@@ -9,145 +9,101 @@
+ //   0x00993EE0, CDefString::TransferBinaryIn 0x0044FC00.
+ // Layout: Ego_r.pdb CThingBaseDef (0x74) over the retail 0x39-byte CParentDefClassBase (all members 4 bytes below the PDB):
+ //   Components +0x39 (unaligned, pack(1)), the flag bits in +0x41..+0x43, GroupDef +0x44 .. DefaultScriptData +0x6c (retail 0x70).
+-// Shape: the landed CShoveHaPennyRegionDef::Transfer (0x007D0070) inline CPersistContext::Transfer<T> for the binary members
+-//   (traits temporary in the dead context slot, the final save/load arms with their own epilogues) and the landed
+-//   CEngineLocalDetailObjectDef::Transfer (0x0047769E) flag-bit form with each flag a block-scoped bool (a single
+-//   function-scope flag local pushes the traits temporaries onto the default temporary's frame byte); the component set
+-//   passes a default-constructed set, whose destructor survives as `delete[] 0`.
+-// No engine header for CThingBaseDef; local model.
++// Shape: each plain member runs the body of the one-argument CPersistContext::Transfer<T>(T&), expanded in place: CheckCRC(""), a CPersistTraits<T> object, the two binary modes.
++//   Fable.exe has that body for the component set at 0x00676B40, right before this function; the rows 0x00431102 (long), 0x00431061 (float) and 0x0045228F (CDefString) are its
++//   size-code copies. No PDB has this form (landed descriptive name).
++//   Two wrappers of it stand there too, called by nobody: 0x00676B90 (name, value) and 0x00676AF0 (name, value, default), which read neither the name nor the default. FableWin.exe
++//   calls the named five-mode templates here with the same argument counts, so the original's calls most likely go through the wrappers. Their names are not known, so this
++//   text calls the one-argument form; the code is the same.
++//   The traits of the component set hold an empty default set, whose destructor is the one `delete[] 0`.
++//   Each flag bit goes through a block-scoped bool and Transfer<bool>(name, value, default) out of line.
++// The three size-mode specializations give the copies the form of their homes (as in 0x00675E20). The readers of CPersistTraits have their body in sight: without it VC7.1 keeps
++//   the store of the traits' zero value, which Fable.exe does not have here, nor in 0x00676AF0 (float).
+ // Naming (NF491 sr491): callee ?TransferBinaryIn@CThingComponentSet@@QAEXPAVCMemoryDataInputStream@@@Z -> ?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z (ptr2ref p0; unit with the self 0x008707A0)
+-class CMemoryDataInputStream;
+-void __cdecl operator delete[](void* block);           // 0x00BFEB1C (MSVCR71 import thunk)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTHINGBASEDEF_COMPONENTS
++#define FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES
++#define FABLE_RETAIL_CTHINGCOMPONENTSET_TRANSFERBINARYIN
++#define FABLE_RETAIL_CTHINGCOMPONENTSET_TRANSFERBINARYOUT
++#define FABLE_RETAIL_CTHINGBASEDEF_DEFAULTSCRIPT
++#define FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24
++#define FABLE_RETAIL_CDEFSTRING_TRANSFER
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY
++#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
++#include "fable_string.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CDefString.h"
++#include "engine/CVectorMap.h"
++#define FABLE_PDCB_TYPED_MEMBERS
++#include "engine/CThingBaseDef.h"
++#include "engine/CPersistContext.h"
++#include "engine/CPersistTraits.h"
+ 
+-class CDataOutputStream { public:
+-    void WriteSLONG(long value);                         // 0x00993EB0
+-    void WriteFloat(float value);                       // 0x00993EE0
+-};
+-
+-#pragma pack(push, 1)
+-struct CThingComponentEntry {                           // 9-byte packed {def name, type, flag}
+-    long          Name;
+-    long          Type;
+-    unsigned char Flag;
+-};
+-class CThingComponentSet { public:                             // CSmallVector<CThingComponentSet::CEntry, 8>
+-    CThingComponentEntry* Start;                        // +0
+-    signed char           Size;                         // +4
+-    unsigned char         _pad5[3];
+-    CThingComponentSet() : Start(0), Size(0) { }
+-    ~CThingComponentSet() { delete[] Start; }
+-    void TransferBinaryIn(CMemoryDataInputStream& stream);          // 0x008707A0
+-    void TransferBinaryOut(CDataOutputStream& stream) const;        // 0x008708F0
+-};
+-#pragma pack(pop)
+-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x0044FC00 ?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z (was ?TransferBinaryIn@CDefString@@QAEXPAVCMemoryDataInputStream@@@Z)
+-class CDataInputStream;
+-class CDefString { public:
+-    long m_index;
+-    void TransferBinaryIn(CDataInputStream&);          // 0x0044FC00
+-};
+-
+-template<class T> struct CPersistTraits {              // a value with its own binary transfer
+-    CPersistTraits() {}
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value) { value.TransferBinaryIn(stream); }
+-    static void TransferBinaryOut(CDataOutputStream* stream, const T& value) { value.TransferBinaryOut(*stream); }
+-};
+-template<> struct CPersistTraits<long> {
+-    CPersistTraits() {}
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, long& value);    // 0x0040FE60
+-    static void TransferBinaryOut(CDataOutputStream* stream, const long& value) { stream->WriteSLONG(value); }
+-};
+-template<> struct CPersistTraits<float> {
+-    CPersistTraits() {}
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, float& value);   // 0x0040EFB0
+-    static void TransferBinaryOut(CDataOutputStream* stream, const float& value) { stream->WriteFloat(value); }
+-};
+-template<> struct CPersistTraits<CDefString> {
+-    CPersistTraits() {}
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, CDefString& value) { value.TransferBinaryIn(*reinterpret_cast<CDataInputStream*>(&stream)); }
+-    static void TransferBinaryOut(CDataOutputStream* stream, const CDefString& value) { stream->WriteSLONG(value.m_index); }
+-};
++inline CThingComponentSet::~CThingComponentSet() {}
+ 
+-class CPersistContext {
++template<> class CPersistTraits<CThingComponentSet> {
+ public:
+-    unsigned char           _pad00[0x18];
+-    long                    m_mode;                     // +0x18 (2 = load, 3 = save)
+-    unsigned char           _pad1c[0x08];
+-    CMemoryDataInputStream* m_pLoadStream;              // +0x24
+-    CDataOutputStream*      m_pSaveStream;              // +0x28
+-    protected: void CheckCRC(const char* name); public:                    // 0x00404500
+-    template<class T> void Transfer(const char* name, T& value, const T& defaultValue);
++    CThingComponentSet DefaultVal;
++    void TransferBinaryIn(CMemoryDataInputStream& stream, CThingComponentSet& value) { value.TransferBinaryIn(stream); }
++    void TransferBinaryOut(CDataOutputStream& stream, const CThingComponentSet& value) { value.TransferBinaryOut(stream); }
+ };
+ 
+-// agentNF19: Transfer<bool> is out of line in retail (0x004045C0, Ego_r/FableWin ??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z),
+-// while this TU expands the long / float / CDefString / CThingComponentSet transfers in place. The member template stays a
+-// declaration (so the bool call binds the out-of-line instance) and the expanded types get the same body as inline explicit
+-// specializations. (A declared bool specialization next to an in-class inline body hits a VC7.1 internal compiler error.)
+-#define NF19_TRANSFER_INLINE(T) \
+-template<> inline void CPersistContext::Transfer<T>(const char* name, T& value, const T& defaultValue) \
+-{ \
+-    CheckCRC(name); \
+-    switch (m_mode) { \
+-    case 2: \
+-        CPersistTraits<T>().TransferBinaryIn(*m_pLoadStream, value); \
+-        break; \
+-    case 3: \
+-        CPersistTraits<T>::TransferBinaryOut(m_pSaveStream, value); \
+-        break; \
+-    } \
++template<> inline void CPersistContext::Transfer<CThingComponentSet>(CThingComponentSet& value)
++{
++    CheckCRC("");
++    CPersistTraits<CThingComponentSet> traits;
++    switch (Mode) {
++    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
++    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
++    }
+ }
+-NF19_TRANSFER_INLINE(CThingComponentSet)
+-NF19_TRANSFER_INLINE(long)
+-NF19_TRANSFER_INLINE(float)
+-NF19_TRANSFER_INLINE(CDefString)
+-#undef NF19_TRANSFER_INLINE
+ 
+-#pragma pack(push, 1)
+-class CThingBaseDef {
+-public:
+-    virtual void Transfer(CPersistContext& context);
+-    unsigned char _base04[0x35];                        // CParentDefClassBase body (retail 0x39 bytes)
+-    CThingComponentSet Components;                      // +0x39
+-    bool AvailableInEditor : 1;                         // +0x41 bit 0
+-    bool AlwaysFrameUpdate : 1;                         // +0x41 bit 1
+-    bool StartKillLocked : 1;                           // +0x41 bit 2
+-    bool LevelLess : 1;                                 // +0x41 bit 3
+-    bool IsDrawable : 1;                                // +0x41 bit 4
+-    bool IsDrawableInEditor : 1;                        // +0x41 bit 5
+-    bool ForceNoSerialise : 1;                          // +0x41 bit 6
+-    bool InMapSearches : 1;                             // +0x41 bit 7
+-    bool IsLoadableGlobal : 1;                          // +0x42 bit 0
+-    bool GameStatePersisted : 1;                        // +0x42 bit 1
+-    bool CanComeBetweenCameraAndObservedThing : 1;      // +0x42 bit 2
+-    bool DrawWeaponTrails : 1;                          // +0x42 bit 3
+-    bool DrawProjectileWeaponTrails : 1;                // +0x42 bit 4
+-    bool IsVulnerableToMelee : 1;                       // +0x42 bit 5
+-    bool Damageable : 1;                                // +0x42 bit 6
+-    bool AlwaysIncludeInObjectStrikeScans : 1;          // +0x42 bit 7
+-    bool DisableOcclusionTesting : 1;                   // +0x43 bit 0
+-    bool DrawAfterWater : 1;                            // +0x43 bit 1
+-    bool ForceRenderedLastFrameOverride : 1;            // +0x43 bit 2
+-    bool AddToComboMultiplierOnHit : 1;                 // +0x43 bit 3
+-    bool GiveHeroStatChangesOnBeingHit : 1;             // +0x43 bit 4
+-    long       GroupDef;                                // +0x44
+-    float      RenderFadeDistance;                      // +0x48
+-    long       PersistenceFlags;                        // +0x4c
+-    float      Health;                                  // +0x50
+-    float      MinHealth;                               // +0x54
+-    float      MeshHeightOffset;                        // +0x58
+-    float      MeshHeight;                              // +0x5c
+-    float      MeshRadius;                              // +0x60
+-    float      ApproxMaxMeshHeight;                     // +0x64
+-    CDefString DefaultScriptName;                       // +0x68
+-    CDefString DefaultScriptData;                       // +0x6c
+-};
+-#pragma pack(pop)
++#pragma optimize("s", on)
++template<> inline void CPersistContext::Transfer<long>(long& value)
++{
++    CheckCRC("");
++    CPersistTraits<long> traits;
++    switch (Mode) {
++    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
++    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
++    }
++}
++template<> inline void CPersistContext::Transfer<float>(float& value)
++{
++    CheckCRC("");
++    CPersistTraits<float> traits;
++    switch (Mode) {
++    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
++    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
++    }
++}
++template<> inline void CPersistContext::Transfer<CDefString>(CDefString& value)
++{
++    CheckCRC("");
++    CPersistTraits<CDefString> traits;
++    switch (Mode) {
++    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
++    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
++    }
++}
++#pragma optimize("", on)
+ 
+ void CThingBaseDef::Transfer(CPersistContext& context)
+ {
+-    context.Transfer("", Components, CThingComponentSet());
++    context.Transfer(Components);
+     {
+         bool flag = AvailableInEditor;
+         context.Transfer("AvailableInEditor", flag, true);
+@@ -248,15 +204,15 @@ void CThingBaseDef::Transfer(CPersistContext& context)
+         context.Transfer("GiveHeroStatChangesOnBeingHit", flag, false);
+         GiveHeroStatChangesOnBeingHit = flag;
+     }
+-    context.Transfer("", GroupDef, 0L);
+-    context.Transfer("", RenderFadeDistance, 0.0f);
+-    context.Transfer("", PersistenceFlags, 0L);
+-    context.Transfer("", Health, 0.0f);
+-    context.Transfer("", MinHealth, 0.0f);
+-    context.Transfer("", MeshHeightOffset, 0.0f);
+-    context.Transfer("", MeshHeight, 0.0f);
+-    context.Transfer("", MeshRadius, 0.0f);
+-    context.Transfer("", ApproxMaxMeshHeight, 0.0f);
+-    context.Transfer("", DefaultScriptName, CDefString());
+-    context.Transfer("", DefaultScriptData, CDefString());
++    context.Transfer(GroupDef);
++    context.Transfer(RenderFadeDistance);
++    context.Transfer(PersistenceFlags);
++    context.Transfer(Health);
++    context.Transfer(MinHealth);
++    context.Transfer(MeshHeightOffset);
++    context.Transfer(MeshHeight);
++    context.Transfer(MeshRadius);
++    context.Transfer(ApproxMaxMeshHeight);
++    context.Transfer(DefaultScriptName);
++    context.Transfer(DefaultScriptData);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_OnSerialise_00684610.cpp b/rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_OnSerialise_00684610.cpp
+--- a/rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_OnSerialise_00684610.cpp
++++ b/rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_OnSerialise_00684610.cpp
+@@ -52,7 +52,7 @@ template <> inline long __fastcall CPersistContext::GetDefaultVal<long>() { retu
+ template <> inline COpinionTransientOffset __fastcall CPersistContext::GetDefaultVal<COpinionTransientOffset>() { COpinionTransientOffset value; return value; }
+ 
+ #pragma auto_inline(off)
+-template <> void CPersistContext::Transfer<long>(const char* name, long& value, const long& defaultValue)
++template <> inline void CPersistContext::Transfer<long>(const char* name, long& value, const long& defaultValue)
+ {
+     CheckCRC(name);
+     switch (Mode) {
+diff --git a/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_OnSerialseLeaf_0075e4c0.cpp b/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_OnSerialseLeaf_0075e4c0.cpp
+--- a/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_OnSerialseLeaf_0075e4c0.cpp
++++ b/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_OnSerialseLeaf_0075e4c0.cpp
+@@ -18,7 +18,7 @@
+ //   SelectedKeyCamera +0x74, MyMessages +0x98 (4-byte list), MessageToBeSent +0x9c, Tension +0xa4, TimeToPlay +0xac, ValidAnimList +0xc0
+ //   (set<long>, header node pointer); offsets confirmed by the retail reads [edi+0xac] / [edi+0xa4] / [edi+0xc0] / [edi+0x68] / [eax+0x74].
+ // Shape: the two-argument Transfer is FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS (name converted first, then GetDefaultVal); the
+-//   Transfer<T> switch bodies sit above the caller (chunk 824) so VC7.1 hoists the zero default
++//   Transfer<T> and GetDefaultVal<T> bodies are the shared ones of engine/CPersistContext.h, visible above the caller so VC7.1 hoists the zero default
+ //   temporaries of both key loops into their preheaders; the load arm's AnimationSpeed / RollAngle are explicit three-argument
+ //   Transfers (their pushes precede the name build, 0x0075EC90 / 0x0075ECC7); the anim index and its symbol are named locals (anim,
+ //   anim_name in FableWin.pdb); the save index is `GFIntToCharString(index++)`.
+@@ -38,8 +38,16 @@
+ #define FABLE_RETAIL_STLP_SET
+ #define FABLE_RETAIL_CPERSISTCONTEXT
+ #define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
++#define FABLE_RETAIL_CPERSISTCONTEXT_GETDEFAULTVAL_BODY
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BODY
++#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
++#define FABLE_RETAIL_SPLINE_TRAITS_SIZE_PASS29
++#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
+@@ -50,131 +58,13 @@
+ #include "engine/CDataOutputStream.h"
+ #include "engine/CPersistTraits.h"
+ #include "engine/CPersistContext_TransferableComponent.h"
++#include "engine/CPersistContext_TransferC3DVectorSize.h"
+ #include "engine/CTCCameraPointScriptedSpline.h"
+ #include "engine/CMeshDataBank.h"
+ #include "engine/CWorld.h"
+ 
+ CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
+ 
+-template <> inline CCharString __fastcall CPersistContext::GetDefaultVal<CCharString>() { CCharString value; return value; }
+-template <> inline float __fastcall CPersistContext::GetDefaultVal<float>() { return 0.0f; }
+-template <> inline C3DVector __fastcall CPersistContext::GetDefaultVal<C3DVector>() { return C3DVector(0.0f, 0.0f, 0.0f); }
+-
+-template <> void CPersistContext::Transfer<float>(const char* name, float& value, const float& defaultValue)
+-{
+-    CheckCRC(name);
+-    switch (Mode) {
+-    case MODE_CLEAR:
+-        value = defaultValue;
+-        break;
+-    case MODE_SAVE_BINARY:
+-        PSaveStream->WriteFloat(value);
+-        break;
+-    case MODE_LOAD_BINARY: {
+-        CPersistTraits<float> traits;
+-        traits.TransferBinaryIn(*PLoadStream, value);
+-        break;
+-    }
+-    case MODE_SAVE_TEXT: {
+-        CPersistContext_TransferableComponent<float> item(value);
+-        TransferObjectSaveText(name, item);
+-        break;
+-    }
+-    case MODE_LOAD_TEXT: {
+-        if (UseDefaults)
+-            value = defaultValue;
+-        CPersistContext_TransferableComponent<float> item(value);
+-        TransferObjectLoadText(name, item);
+-        break;
+-    }
+-    default:
+-        __assume(0);
+-    }
+-}
+-template <> void CPersistContext::Transfer<C3DVector>(const char* name, C3DVector& value, const C3DVector& defaultValue)
+-{
+-    CheckCRC(name);
+-    switch (Mode) {
+-    case MODE_CLEAR:
+-        value = defaultValue;
+-        break;
+-    case MODE_SAVE_BINARY:
+-        PSaveStream->Write3DVector(value);
+-        break;
+-    case MODE_SAVE_TEXT: {
+-        CPersistContext_TransferableComponent<C3DVector> item(value);
+-        TransferObjectSaveText(name, item);
+-        break;
+-    }
+-    case MODE_LOAD_TEXT: {
+-        if (UseDefaults)
+-            value = defaultValue;
+-        CPersistContext_TransferableComponent<C3DVector> item(value);
+-        TransferObjectLoadText(name, item);
+-        break;
+-    }
+-    default:
+-        __assume(0);
+-    }
+-}
+-template <> void CPersistContext::Transfer<long>(const char* name, long& value, const long& defaultValue)
+-{
+-    CheckCRC(name);
+-    switch (Mode) {
+-    case MODE_CLEAR:
+-        value = defaultValue;
+-        break;
+-    case MODE_SAVE_BINARY:
+-        PSaveStream->WriteSLONG(value);
+-        break;
+-    case MODE_LOAD_BINARY: {
+-        CPersistTraits<long> traits;
+-        traits.TransferBinaryIn(*PLoadStream, value);
+-        break;
+-    }
+-    case MODE_SAVE_TEXT: {
+-        CPersistContext_TransferableComponent<long> item(value);
+-        TransferObjectSaveText(name, item);
+-        break;
+-    }
+-    case MODE_LOAD_TEXT: {
+-        if (UseDefaults)
+-            value = defaultValue;
+-        CPersistContext_TransferableComponent<long> item(value);
+-        TransferObjectLoadText(name, item);
+-        break;
+-    }
+-    default:
+-        __assume(0);
+-    }
+-}
+-template <> void CPersistContext::Transfer<CCharString>(const char* name, CCharString& value, const CCharString& defaultValue)
+-{
+-    CheckCRC(name);
+-    switch (Mode) {
+-    case MODE_CLEAR:
+-        value = defaultValue;
+-        break;
+-    case MODE_SAVE_BINARY:
+-        PSaveStream->WriteNullTerminatedString(value);
+-        break;
+-    case MODE_SAVE_TEXT: {
+-        CPersistContext_TransferableComponent<CCharString> item(value);
+-        TransferObjectSaveText(name, item);
+-        break;
+-    }
+-    case MODE_LOAD_TEXT: {
+-        if (UseDefaults)
+-            value = defaultValue;
+-        CPersistContext_TransferableComponent<CCharString> item(value);
+-        TransferObjectLoadText(name, item);
+-        break;
+-    }
+-    default:
+-        __assume(0);
+-    }
+-}
+-
+ extern template void std::vector<CCharString>::_M_insert_overflow(CCharString*, const CCharString&, const std::__false_type&, unsigned int, bool);   // 0x00433530, called, not copied here
+ extern template void std::vector<CTCCameraPointScriptedSpline::CKeyCamera>::_M_insert_overflow(CTCCameraPointScriptedSpline::CKeyCamera*, const CTCCameraPointScriptedSpline::CKeyCamera&, const std::__false_type&, unsigned int, bool);   // 0x0075F860, called, not copied here
+ void CTCCameraPointScriptedSpline::OnSerialseLeaf(CPersistContext& context)
+diff --git a/rebuild/src/compiled/00/76/NShapeCShape_OnSerialise_00761c00.cpp b/rebuild/src/compiled/00/76/NShapeCShape_OnSerialise_00761c00.cpp
+--- a/rebuild/src/compiled/00/76/NShapeCShape_OnSerialise_00761c00.cpp
++++ b/rebuild/src/compiled/00/76/NShapeCShape_OnSerialise_00761c00.cpp
+@@ -100,7 +100,7 @@ template <> inline long __fastcall CPersistContext::GetDefaultVal<long>() { retu
+ template <> inline CCharString __fastcall CPersistContext::GetDefaultVal<CCharString>() { CCharString value; return value; }
+ #pragma auto_inline(off)
+ template <>
+-__declspec(noinline) void CPersistContext::Transfer<float>(const char* name, float& value, const float& defaultValue)
++__declspec(noinline) inline void CPersistContext::Transfer<float>(const char* name, float& value, const float& defaultValue)
+ {
+     CheckCRC(name);
+     switch (Mode) {
+diff --git a/rebuild/src/compiled/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionTypeWithinRangeLim_007f67c0.cpp b/rebuild/src/compiled/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionTypeWithinRangeLim_007f67c0.cpp
+--- a/rebuild/src/compiled/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionTypeWithinRangeLim_007f67c0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionTypeWithinRangeLim_007f67c0.cpp
+@@ -28,6 +28,10 @@
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH_THISEND
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
++#define FABLE_RETAIL_CTHINGCOMPARE_NEAREST_AICREATURE_SIZE_BODY
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH_BODY
+ #define FABLE_RETAIL_CTCMAPWHO
+diff --git a/rebuild/src/compiled/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionType_007f68b0.cpp b/rebuild/src/compiled/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionType_007f68b0.cpp
+--- a/rebuild/src/compiled/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionType_007f68b0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionType_007f68b0.cpp
+@@ -12,6 +12,10 @@
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH_THISEND
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
++#define FABLE_RETAIL_CTHINGCOMPARE_NEAREST_AICREATURE_SIZE_BODY
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH_BODY
+ #define FABLE_RETAIL_CTCMAPWHO
+diff --git a/rebuild/src/compiled/00/7f/CTCTargetingBase_UpdateNearestInterestingThing_007f5ae0.cpp b/rebuild/src/compiled/00/7f/CTCTargetingBase_UpdateNearestInterestingThing_007f5ae0.cpp
+--- a/rebuild/src/compiled/00/7f/CTCTargetingBase_UpdateNearestInterestingThing_007f5ae0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCTargetingBase_UpdateNearestInterestingThing_007f5ae0.cpp
+@@ -21,6 +21,9 @@
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_C3DVECTOR_OPERATORS
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGPHYSICAL_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH_THISEND
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH_BODY
+ #define FABLE_RETAIL_CTCMAPWHO
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFlash_ExtinguishFlames_008dcb60.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFlash_ExtinguishFlames_008dcb60.cpp
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFlash_ExtinguishFlames_008dcb60.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFlash_ExtinguishFlames_008dcb60.cpp
+@@ -39,6 +39,9 @@
+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+ #define FABLE_RETAIL_CTHINGAICREATURE
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+ #define FABLE_RETAIL_CTCPERCEIVETHING
+ #define FABLE_RETAIL_CMODEBASE_VIRTUALS
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupBirdStartled_IsRunnable_00914650.cpp b/rebuild/src/compiled/00/91/CAIStateGroupBirdStartled_IsRunnable_00914650.cpp
+--- a/rebuild/src/compiled/00/91/CAIStateGroupBirdStartled_IsRunnable_00914650.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupBirdStartled_IsRunnable_00914650.cpp
+@@ -38,6 +38,10 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH_THISEND
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
++#define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH_BODY
+ #define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetObjectWithScriptName_00947eb0.cpp b/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetObjectWithScriptName_00947eb0.cpp
+--- a/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetObjectWithScriptName_00947eb0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetObjectWithScriptName_00947eb0.cpp
+@@ -11,6 +11,7 @@
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHINGOBJECT_STATTYPEFLAGS
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupHoverWanderAroundThing_IsRunnable_00959800.cpp b/rebuild/src/compiled/00/95/CAIStateGroupHoverWanderAroundThing_IsRunnable_00959800.cpp
+--- a/rebuild/src/compiled/00/95/CAIStateGroupHoverWanderAroundThing_IsRunnable_00959800.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupHoverWanderAroundThing_IsRunnable_00959800.cpp
+@@ -33,7 +33,13 @@
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+ #define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS
+-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREABODY
++#define FABLE_RETAIL_CTHINGOBJECT_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGDEADCREATURE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+ #define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+ #define FABLE_RETAIL_CTCMAPWHO
+ #define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+diff --git a/rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_DatabaseSerialise_00b0d360.cpp b/rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_DatabaseSerialise_00b0d360.cpp
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_DatabaseSerialise_00b0d360.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_DatabaseSerialise_00b0d360.cpp
+@@ -27,6 +27,7 @@
+ #include "engine/C3DVector.h"
+ #include "engine/CDataOutputStream.h"
+ #include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferC3DVectorSize.h"
+ #include "engine/CPSCUpdateNormal.h"
+ 
+ namespace NParticleEngine {
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_DatabaseSerialise_00b1a870.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_DatabaseSerialise_00b1a870.cpp
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_DatabaseSerialise_00b1a870.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_DatabaseSerialise_00b1a870.cpp
+@@ -32,6 +32,7 @@
+ #include "engine/CPSCBase.h"
+ #include "engine/CDataOutputStream.h"
+ #include "engine/CPersistTraits.h"
++#include "engine/CPersistContext_TransferC3DVectorSize.h"
+ #include "engine/CPSCLight.h"
+ namespace NParticleEngine {
+ void CPSCLight::DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo&)
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_DatabaseSerialise_00b17030.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_DatabaseSerialise_00b17030.cpp
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_DatabaseSerialise_00b17030.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_DatabaseSerialise_00b17030.cpp
+@@ -7,6 +7,7 @@
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CPERSISTCONTEXT
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BODY
++#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY
+ #define FABLE_RETAIL_CPERSISTCONTEXT_GETDEFAULTVAL_BODY
+ #define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
+ #define FABLE_RETAIL_CPERSISTTRAITS
+diff --git a/rebuild/tests/00/67/CThingBaseDef_Transfer_00676be0_test.cpp b/rebuild/tests/00/67/CThingBaseDef_Transfer_00676be0_test.cpp
+--- a/rebuild/tests/00/67/CThingBaseDef_Transfer_00676be0_test.cpp
++++ b/rebuild/tests/00/67/CThingBaseDef_Transfer_00676be0_test.cpp
+@@ -1,287 +1,84 @@
+-// Behaviour test for 0x00676BE0 CThingBaseDef::Transfer: the source model is copied verbatim and every callee records.
+-#include <cstdio>
+-#include <cstring>
+-#include <cstdlib>
+-#ifndef _MSC_VER
+-#define __cdecl
+-#endif
+-class CMemoryDataInputStream;
+-void __cdecl operator delete[](void* block);           // 0x00BFEB1C (MSVCR71 import thunk)
+-
+-class CDataOutputStream { public:
+-    void WriteLong(long value);                         // 0x00993EB0
+-    void WriteFloat(float value);                       // 0x00993EE0
+-};
+-
+-#pragma pack(push, 1)
+-struct CThingComponentEntry {                           // 9-byte packed {def name, type, flag}
+-    long          Name;
+-    long          Type;
+-    unsigned char Flag;
+-};
+-class CThingComponentSet { public:                             // CSmallVector<CThingComponentSet::CEntry, 8>
+-    CThingComponentEntry* Start;                        // +0
+-    signed char           Size;                         // +4
+-    unsigned char         _pad5[3];
+-    CThingComponentSet() : Start(0), Size(0) { }
+-    ~CThingComponentSet() { delete[] Start; }
+-    void TransferBinaryIn(CMemoryDataInputStream* stream);          // 0x008707A0
+-    void TransferBinaryOut(CDataOutputStream* stream) const;        // 0x008708F0
+-};
+-#pragma pack(pop)
+-class CDefString { public:
+-    long m_index;
+-    void TransferBinaryIn(CMemoryDataInputStream* stream);          // 0x0044FC00
+-};
+-
+-template<class T> struct CPersistTraits {              // a value with its own binary transfer
+-    CPersistTraits() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value) { value->TransferBinaryIn(stream); }
+-    static void TransferBinaryOut(CDataOutputStream* stream, const T& value) { value.TransferBinaryOut(stream); }
+-};
+-template<> struct CPersistTraits<long> {
+-    CPersistTraits() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, long* value);    // 0x0040FE60
+-    static void TransferBinaryOut(CDataOutputStream* stream, const long& value) { stream->WriteLong(value); }
+-};
+-template<> struct CPersistTraits<float> {
+-    CPersistTraits() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, float* value);   // 0x0040EFB0
+-    static void TransferBinaryOut(CDataOutputStream* stream, const float& value) { stream->WriteFloat(value); }
+-};
+-template<> struct CPersistTraits<CDefString> {
+-    CPersistTraits() {}
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, CDefString* value) { value->TransferBinaryIn(stream); }
+-    static void TransferBinaryOut(CDataOutputStream* stream, const CDefString& value) { stream->WriteLong(value.m_index); }
+-};
+-
+-class CPersistContext {
+-public:
+-    unsigned char           _pad00[0x18];
+-    long                    m_mode;                     // +0x18 (2 = load, 3 = save)
+-    unsigned char           _pad1c[0x08];
+-    CMemoryDataInputStream* m_pLoadStream;              // +0x24
+-    CDataOutputStream*      m_pSaveStream;              // +0x28
+-    protected: void CheckCRC(const char* name); public:                    // 0x00404500
+-    void Transfer(const char* name, bool& value, const bool& defaultValue);   // 0x004045C0
+-    template<class T> void Transfer(const char* name, T& value, const T& defaultValue)
+-    {
+-        CheckCRC(name);
+-        switch (m_mode) {
+-        case 2:
+-            CPersistTraits<T>().TransferBinaryIn(m_pLoadStream, &value);
+-            break;
+-        case 3:
+-            CPersistTraits<T>::TransferBinaryOut(m_pSaveStream, value);
+-            break;
+-        }
+-    }
+-};
+-
+-#pragma pack(push, 1)
+-class CThingBaseDef {
+-public:
+-    virtual void Transfer(CPersistContext& context);
+-    unsigned char _base04[0x35];                        // CParentDefClassBase body (retail 0x39 bytes)
+-    CThingComponentSet Components;                      // +0x39
+-    bool AvailableInEditor : 1;                         // +0x41 bit 0
+-    bool AlwaysFrameUpdate : 1;                         // +0x41 bit 1
+-    bool StartKillLocked : 1;                           // +0x41 bit 2
+-    bool LevelLess : 1;                                 // +0x41 bit 3
+-    bool IsDrawable : 1;                                // +0x41 bit 4
+-    bool IsDrawableInEditor : 1;                        // +0x41 bit 5
+-    bool ForceNoSerialise : 1;                          // +0x41 bit 6
+-    bool InMapSearches : 1;                             // +0x41 bit 7
+-    bool IsLoadableGlobal : 1;                          // +0x42 bit 0
+-    bool GameStatePersisted : 1;                        // +0x42 bit 1
+-    bool CanComeBetweenCameraAndObservedThing : 1;      // +0x42 bit 2
+-    bool DrawWeaponTrails : 1;                          // +0x42 bit 3
+-    bool DrawProjectileWeaponTrails : 1;                // +0x42 bit 4
+-    bool IsVulnerableToMelee : 1;                       // +0x42 bit 5
+-    bool Damageable : 1;                                // +0x42 bit 6
+-    bool AlwaysIncludeInObjectStrikeScans : 1;          // +0x42 bit 7
+-    bool DisableOcclusionTesting : 1;                   // +0x43 bit 0
+-    bool DrawAfterWater : 1;                            // +0x43 bit 1
+-    bool ForceRenderedLastFrameOverride : 1;            // +0x43 bit 2
+-    bool AddToComboMultiplierOnHit : 1;                 // +0x43 bit 3
+-    bool GiveHeroStatChangesOnBeingHit : 1;             // +0x43 bit 4
+-    long       GroupDef;                                // +0x44
+-    float      RenderFadeDistance;                      // +0x48
+-    long       PersistenceFlags;                        // +0x4c
+-    float      Health;                                  // +0x50
+-    float      MinHealth;                               // +0x54
+-    float      MeshHeightOffset;                        // +0x58
+-    float      MeshHeight;                              // +0x5c
+-    float      MeshRadius;                              // +0x60
+-    float      ApproxMaxMeshHeight;                     // +0x64
+-    CDefString DefaultScriptName;                       // +0x68
+-    CDefString DefaultScriptData;                       // +0x6c
+-};
+-#pragma pack(pop)
+-
+-void CThingBaseDef::Transfer(CPersistContext& context)
++// Behaviour test for 0x00676BE0: CThingBaseDef::Transfer
++// The row's own object runs. Every mode: the component set, the twenty named bits in order with their defaults, then the eleven plain members. Mode 3 writes them, mode 2 reads them out of a stream whose
++// chunks end anywhere, modes 0, 1 and 4 leave them alone. The object's copies of Transfer<T>(T&) do the same one by one. Every byte of the definition that is not a transferred member stays.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++static int g_fails;
++#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
++template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
++static unsigned int g_random = 1;
++static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
++struct Flag { const char* Name; int Offset, Bit; bool Default; };
++static const Flag g_flags[20] = {
++    { "AvailableInEditor", 0x41, 0, true }, { "GameStatePersisted", 0x42, 1, false }, { "LevelLess", 0x41, 3, false }, { "IsDrawable", 0x41, 4, false }, { "AlwaysFrameUpdate", 0x41, 1, true },
++    { "InMapSearches", 0x41, 7, true }, { "StartKillLocked", 0x41, 2, false }, { "IsLoadableGlobal", 0x42, 0, false }, { "CanComeBetweenCameraAndObservedThing", 0x42, 2, true }, { "IsVulnerableToMelee", 0x42, 5, false },
++    { "Damageable", 0x42, 6, false }, { "ForceNoSerialise", 0x41, 6, false }, { "DrawWeaponTrails", 0x42, 3, true }, { "DrawProjectileWeaponTrails", 0x42, 4, true }, { "AlwaysIncludeInObjectStrikeScans", 0x42, 7, false },
++    { "DisableOcclusionTesting", 0x43, 0, false }, { "DrawAfterWater", 0x43, 1, false }, { "ForceRenderedLastFrameOverride", 0x43, 2, false }, { "AddToComboMultiplierOnHit", 0x43, 3, false }, { "GiveHeroStatChangesOnBeingHit", 0x43, 4, false } };
++static const char g_kinds[] = "LFLFFFFFFDD";                                                   // the members from +0x44 on: long, float, definition string
++static char g_def[0x80], g_before[0x80], g_context[0x30], g_log[4096]; static int g_out, g_keys, g_named, g_frees; static bool g_new[20];
++static void Say(const char* kind, unsigned long bits) { sprintf(g_log + strlen(g_log), "%s%08lX ", kind, bits); }
++static unsigned long Bits(const void* p) { unsigned long v; memcpy(&v, p, 4); return v; }
++// the stream: position +4, current pointer +0xC, size +0x10, bytes left of the chunk +0x14
++static char g_bytes[256], g_stream[0x1C]; static int g_length, g_chunk, g_refills;
++static void Take(char* to, int n) { long& position = At<long>(g_stream, 4); memcpy(to, g_bytes + position, n); position += n; At<char*>(g_stream, 0xC) = g_bytes + position; long& left = At<long>(g_stream, 0x14); left -= n; if (left <= 0) left = g_chunk; }
++extern "C" void __fastcall Overflow(char* s, void*, char* to, long n) { CHECK(s == g_stream && n >= At<long>(s, 0x14)); ++g_refills; Take(to, n); }
++extern "C" void __fastcall Check(void* c, void*, const char* name) { CHECK(c == g_context && name[0] == 0); ++g_keys; Say("K", 0); }
++class CPersistContext { public: template<class T> void Transfer(const char* name, T& value, const T& start); };
++template<> void CPersistContext::Transfer<bool>(const char* name, bool& value, const bool& start)
+ {
+-    context.Transfer("", Components, CThingComponentSet());
+-    {
+-        bool flag = AvailableInEditor;
+-        context.Transfer("AvailableInEditor", flag, true);
+-        AvailableInEditor = flag;
+-    }
+-    {
+-        bool flag = GameStatePersisted;
+-        context.Transfer("GameStatePersisted", flag, false);
+-        GameStatePersisted = flag;
+-    }
+-    {
+-        bool flag = LevelLess;
+-        context.Transfer("LevelLess", flag, false);
+-        LevelLess = flag;
+-    }
+-    {
+-        bool flag = IsDrawable;
+-        context.Transfer("IsDrawable", flag, false);
+-        IsDrawable = flag;
+-    }
+-    {
+-        bool flag = AlwaysFrameUpdate;
+-        context.Transfer("AlwaysFrameUpdate", flag, true);
+-        AlwaysFrameUpdate = flag;
+-    }
+-    {
+-        bool flag = InMapSearches;
+-        context.Transfer("InMapSearches", flag, true);
+-        InMapSearches = flag;
+-    }
+-    {
+-        bool flag = StartKillLocked;
+-        context.Transfer("StartKillLocked", flag, false);
+-        StartKillLocked = flag;
+-    }
+-    {
+-        bool flag = IsLoadableGlobal;
+-        context.Transfer("IsLoadableGlobal", flag, false);
+-        IsLoadableGlobal = flag;
+-    }
+-    {
+-        bool flag = CanComeBetweenCameraAndObservedThing;
+-        context.Transfer("CanComeBetweenCameraAndObservedThing", flag, true);
+-        CanComeBetweenCameraAndObservedThing = flag;
+-    }
+-    {
+-        bool flag = IsVulnerableToMelee;
+-        context.Transfer("IsVulnerableToMelee", flag, false);
+-        IsVulnerableToMelee = flag;
+-    }
+-    {
+-        bool flag = Damageable;
+-        context.Transfer("Damageable", flag, false);
+-        Damageable = flag;
+-    }
+-    {
+-        bool flag = ForceNoSerialise;
+-        context.Transfer("ForceNoSerialise", flag, false);
+-        ForceNoSerialise = flag;
+-    }
+-    {
+-        bool flag = DrawWeaponTrails;
+-        context.Transfer("DrawWeaponTrails", flag, true);
+-        DrawWeaponTrails = flag;
+-    }
+-    {
+-        bool flag = DrawProjectileWeaponTrails;
+-        context.Transfer("DrawProjectileWeaponTrails", flag, true);
+-        DrawProjectileWeaponTrails = flag;
+-    }
+-    {
+-        bool flag = AlwaysIncludeInObjectStrikeScans;
+-        context.Transfer("AlwaysIncludeInObjectStrikeScans", flag, false);
+-        AlwaysIncludeInObjectStrikeScans = flag;
+-    }
+-    {
+-        bool flag = DisableOcclusionTesting;
+-        context.Transfer("DisableOcclusionTesting", flag, false);
+-        DisableOcclusionTesting = flag;
+-    }
+-    {
+-        bool flag = DrawAfterWater;
+-        context.Transfer("DrawAfterWater", flag, false);
+-        DrawAfterWater = flag;
+-    }
+-    {
+-        bool flag = ForceRenderedLastFrameOverride;
+-        context.Transfer("ForceRenderedLastFrameOverride", flag, false);
+-        ForceRenderedLastFrameOverride = flag;
+-    }
+-    {
+-        bool flag = AddToComboMultiplierOnHit;
+-        context.Transfer("AddToComboMultiplierOnHit", flag, false);
+-        AddToComboMultiplierOnHit = flag;
+-    }
+-    {
+-        bool flag = GiveHeroStatChangesOnBeingHit;
+-        context.Transfer("GiveHeroStatChangesOnBeingHit", flag, false);
+-        GiveHeroStatChangesOnBeingHit = flag;
+-    }
+-    context.Transfer("", GroupDef, 0L);
+-    context.Transfer("", RenderFadeDistance, 0.0f);
+-    context.Transfer("", PersistenceFlags, 0L);
+-    context.Transfer("", Health, 0.0f);
+-    context.Transfer("", MinHealth, 0.0f);
+-    context.Transfer("", MeshHeightOffset, 0.0f);
+-    context.Transfer("", MeshHeight, 0.0f);
+-    context.Transfer("", MeshRadius, 0.0f);
+-    context.Transfer("", ApproxMaxMeshHeight, 0.0f);
+-    context.Transfer("", DefaultScriptName, CDefString());
+-    context.Transfer("", DefaultScriptData, CDefString());
++    CHECK((char*)this == g_context && g_named < 20); if (g_named >= 20) return; const Flag& f = g_flags[g_named];
++    CHECK(!strcmp(name, f.Name) && start == f.Default && value == (((unsigned char)g_before[f.Offset] >> f.Bit & 1) != 0)); value = g_new[g_named++]; Say("B", 0);
+ }
+-
+-static int g_crc = 0, g_writes = 0, g_loads = 0, g_compIn = 0, g_compOut = 0, g_bools = 0, g_deletes = 0;   // g++ may skip delete[] of a null pointer, so deletes are not checked
+-static float g_written[32];
+-static const char* g_boolNames[32];
+-static bool g_boolDefaults[32];
+-void __cdecl operator delete[](void* block) { ++g_deletes; std::free(block); }
+-void CPersistContext::CheckCRC(const char* name) { if (name[0] == 0) ++g_crc; }
+-void CPersistContext::Transfer(const char* name, bool& value, const bool& defaultValue)
++extern "C" void __fastcall WriteLong(void* out, void*, long v) { CHECK(out == &g_out); Say("L", (unsigned long)v); }
++extern "C" void __fastcall WriteFloat(void* out, void*, float v) { CHECK(out == &g_out); Say("F", Bits(&v)); }
++extern "C" void __fastcall ReadString(void* self, void*, char* s) { CHECK(s == g_stream); Take((char*)self, 4); }
++extern "C" void __fastcall ReadSet(void* self, void*, char* s) { CHECK(s == g_stream); Take((char*)self, 8); }
++extern "C" void __fastcall WriteSet(void* self, void*, void* out) { CHECK(out == &g_out); Say("S", Bits(self)); }
++void __cdecl operator delete[](void* p) { CHECK(p == 0); ++g_frees; }                          // only the set of the default value, which holds nothing
++#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=@Overflow@16")
++#pragma comment(linker, "/alternatename:?CheckCRC@CPersistContext@@IAEXPBD@Z=@Check@12")
++#pragma comment(linker, "/alternatename:?WriteSLONG@CDataOutputStream@@QAEXJ@Z=@WriteLong@12")
++#pragma comment(linker, "/alternatename:?WriteFloat@CDataOutputStream@@QAEXM@Z=@WriteFloat@12")
++#pragma comment(linker, "/alternatename:?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z=@ReadString@12")
++#pragma comment(linker, "/alternatename:?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z=@ReadSet@12")
++#pragma comment(linker, "/alternatename:?TransferBinaryOut@CThingComponentSet@@QBEXAAVCDataOutputStream@@@Z=@WriteSet@12")
++extern "C" void __fastcall Function(char* self, void*, char* context);
++extern "C" void __fastcall OneLong(char* context, void*, void* value);
++extern "C" void __fastcall OneFloat(char* context, void*, void* value);
++extern "C" void __fastcall OneString(char* context, void*, void* value);
++extern "C" void __fastcall OneSet(char* context, void*, void* value);
++#pragma comment(linker, "/alternatename:@Function@12=?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z")
++#pragma comment(linker, "/alternatename:@OneLong@12=??$Transfer@J@CPersistContext@@QAEXAAJ@Z")
++#pragma comment(linker, "/alternatename:@OneFloat@12=??$Transfer@M@CPersistContext@@QAEXAAM@Z")
++#pragma comment(linker, "/alternatename:@OneString@12=??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z")
++#pragma comment(linker, "/alternatename:@OneSet@12=??$Transfer@VCThingComponentSet@@@CPersistContext@@QAEXAAVCThingComponentSet@@@Z")
++static void Fill(char* p, int n) { for (int i = 0; i < n; ++i) p[i] = (char)Random(256); }
++static float Number() { return (Random(2000) - 1000) / 8.0f; }
++static void Start(int mode, int chunk)
+ {
+-    g_boolNames[g_bools] = name;
+-    g_boolDefaults[g_bools] = defaultValue;
+-    ++g_bools;
+-    if (m_mode == 2) value = !value;           // a load flips every flag so the bit write-back is visible
++    memset(g_context, 0x5B, sizeof g_context); At<long>(g_context, 0x18) = mode; At<void*>(g_context, 0x24) = mode == 2 ? g_stream : 0; At<void*>(g_context, 0x28) = mode == 3 ? &g_out : 0;
++    memset(g_stream, 0, sizeof g_stream); g_chunk = chunk; At<char*>(g_stream, 0xC) = g_bytes; At<long>(g_stream, 0x10) = sizeof g_bytes; At<long>(g_stream, 0x14) = chunk; g_log[0] = 0; g_keys = g_named = g_frees = g_refills = 0;
++    Fill(g_bytes, sizeof g_bytes); for (int i = 0; i < 11; ++i) if (g_kinds[i] == 'F') { float v = Number(); memcpy(g_bytes + 8 + 4 * i, &v, 4); }
++}
++static void Whole(int mode, int chunk)
++{
++    int i; Start(mode, chunk); Fill(g_def, sizeof g_def); for (i = 0; i < 11; ++i) if (g_kinds[i] == 'F') At<float>(g_def, 0x44 + 4 * i) = Number(); memcpy(g_before, g_def, sizeof g_def); for (i = 0; i < 20; ++i) g_new[i] = Random(2) != 0;
++    char want[0x80], text[4096]; memcpy(want, g_def, sizeof want); strcpy(text, "K00000000 "); if (mode == 3) sprintf(text + strlen(text), "S%08lX ", Bits(g_def + 0x39)); if (mode == 2) memcpy(want + 0x39, g_bytes, 8);
++    for (i = 0; i < 20; ++i) { char& b = want[g_flags[i].Offset]; b = (char)((b & ~(1 << g_flags[i].Bit)) | (g_new[i] << g_flags[i].Bit)); strcat(text, "B00000000 "); }
++    for (i = 0; i < 11; ++i) { strcat(text, "K00000000 "); if (mode == 3) sprintf(text + strlen(text), "%c%08lX ", g_kinds[i] == 'F' ? 'F' : 'L', Bits(g_def + 0x44 + 4 * i)); }
++    if (mode == 2) { memcpy(want + 0x44, g_bytes + 8, 44); for (i = 0; i < 20; ++i) { char& b = want[g_flags[i].Offset]; CHECK(((b >> g_flags[i].Bit) & 1) == g_new[i]); } }
++    Function(g_def, 0, g_context); CHECK(!strcmp(g_log, text)); CHECK(!memcmp(g_def, want, sizeof want)); CHECK(g_keys == 12 && g_named == 20 && g_frees == 1); CHECK(At<long>(g_stream, 4) == (mode == 2 ? 52 : 0)); if (mode == 2 && chunk < 4) CHECK(g_refills == 9);
++}
++static void One(int kind, int mode, int chunk)
++{
++    static void (__fastcall* const run[4])(char*, void*, void*) = { OneLong, OneFloat, OneString, OneSet }; int size = kind == 3 ? 8 : 4; char value[16], want[16], text[64];
++    Start(mode, chunk); Fill(value, 16); float v = Number(); if (kind == 1) { memcpy(value + 4, &v, 4); v = Number(); memcpy(g_bytes, &v, 4); } memcpy(want, value, 16); if (mode == 2) memcpy(want + 4, g_bytes, size); strcpy(text, "K00000000 "); if (mode == 3) sprintf(text + 10, "%c%08lX ", "LFLS"[kind], Bits(value + 4));
++    run[kind](g_context, 0, value + 4); CHECK(!strcmp(g_log, text)); CHECK(!memcmp(value, want, 16)); CHECK(g_keys == 1 && g_named == 0 && g_frees == (kind == 3) && At<long>(g_stream, 4) == (mode == 2 ? size : 0));
+ }
+-void CDataOutputStream::WriteLong(long value) { g_written[g_writes++] = (float)value; }
+-void CDataOutputStream::WriteFloat(float value) { g_written[g_writes++] = value; }
+-void CThingComponentSet::TransferBinaryIn(CMemoryDataInputStream* stream) { (void)stream; ++g_compIn; }
+-void CThingComponentSet::TransferBinaryOut(CDataOutputStream* stream) const { (void)stream; ++g_compOut; }
+-void CDefString::TransferBinaryIn(CMemoryDataInputStream* stream) { (void)stream; m_index = 500 + g_loads++; }
+-void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream* stream, long* value) { (void)stream; *value = 100 + g_loads++; }
+-void CPersistTraits<float>::TransferBinaryIn(CMemoryDataInputStream* stream, float* value) { (void)stream; *value = (float)(100 + g_loads++); }
+-
+ int main()
+ {
+-    static CThingBaseDef def;          // zero-initialised: every flag starts false
+-    static CPersistContext context;
+-    static CDataOutputStream out;
+-    bool ok = true;
+-    def.GroupDef = 7; def.RenderFadeDistance = 1.5f; def.PersistenceFlags = 3; def.Health = 2.5f; def.MinHealth = 0.5f;
+-    def.MeshHeightOffset = 4.0f; def.MeshHeight = 5.0f; def.MeshRadius = 6.0f; def.ApproxMaxMeshHeight = 8.0f;
+-    def.DefaultScriptName.m_index = 11; def.DefaultScriptData.m_index = 12;
+-    def.IsDrawableInEditor = true;
+-    context.m_mode = 3; context.m_pSaveStream = &out;
+-    def.Transfer(context);
+-    const float expected[11] = { 7.0f, 1.5f, 3.0f, 2.5f, 0.5f, 4.0f, 5.0f, 6.0f, 8.0f, 11.0f, 12.0f };
+-    ok = ok && g_writes == 11 && g_compOut == 1 && g_compIn == 0 && g_crc == 12 && g_bools == 20;
+-    for (int i = 0; ok && i < 11; ++i) if (g_written[i] != expected[i]) ok = false;
+-    ok = ok && std::strcmp(g_boolNames[0], "AvailableInEditor") == 0 && g_boolDefaults[0];
+-    ok = ok && std::strcmp(g_boolNames[8], "CanComeBetweenCameraAndObservedThing") == 0 && g_boolDefaults[8];
+-    ok = ok && std::strcmp(g_boolNames[19], "GiveHeroStatChangesOnBeingHit") == 0 && !g_boolDefaults[19];
+-    // load: the scalars and def strings come back in persist order, every transferred flag flips, IsDrawableInEditor stays
+-    context.m_mode = 2; g_bools = 0; g_writes = 0;
+-    def.Transfer(context);
+-    ok = ok && g_compIn == 1 && g_writes == 0 && g_bools == 20;
+-    ok = ok && def.GroupDef == 100 && def.RenderFadeDistance == 101.0f && def.PersistenceFlags == 102 && def.ApproxMaxMeshHeight == 108.0f;
+-    ok = ok && def.DefaultScriptName.m_index == 509 && def.DefaultScriptData.m_index == 510;
+-    ok = ok && def.AvailableInEditor && def.InMapSearches && def.GiveHeroStatChangesOnBeingHit && def.Damageable && def.IsDrawableInEditor;
+-    if (!ok) { std::printf("00676be0_TEST FAIL\n"); return 1; }
+-    std::printf("00676be0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (int round = 0; round < 40; ++round) for (int mode = 0; mode < 5; ++mode) for (int chunk = 1; chunk < 60; chunk += chunk < 9 ? 1 : 17) { Whole(mode, chunk); for (int kind = 0; kind < 4; ++kind) One(kind, mode, chunk); }
++    printf(g_fails ? "00676be0_TEST FAIL\n" : "00676be0_TEST PASS\n");
++    return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/75/CTCCameraPointScriptedSpline_OnSerialseLeaf_0075e4c0_test.cpp b/rebuild/tests/00/75/CTCCameraPointScriptedSpline_OnSerialseLeaf_0075e4c0_test.cpp
+--- a/rebuild/tests/00/75/CTCCameraPointScriptedSpline_OnSerialseLeaf_0075e4c0_test.cpp
++++ b/rebuild/tests/00/75/CTCCameraPointScriptedSpline_OnSerialseLeaf_0075e4c0_test.cpp
+@@ -1,5 +1,5 @@
+ // Behaviour test for 0x0075E4C0: CTCCameraPointScriptedSpline::OnSerialseLeaf
+-// Written as text and as binary: every field by name and value, the keys relative to the thing. Read as text: the keys are appended, the selection is the end, defaults come in when asked for. No string is left over.
++// Written as text and as binary: every field by name and value, the keys relative to the thing. Read as binary (mode 2): the same values in the same order out of the stream. Read as text: the keys are appended, the selection is the end, defaults come in when asked for. No string is left over.
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -7,8 +7,6 @@ static int g_fails;
+ #define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+ template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+ extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+-#pragma comment(linker, "/alternatename:?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z=_Unused")
+-#pragma comment(linker, "/alternatename:?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z=_Unused")
+ #pragma comment(linker, "/alternatename:?TransferIn@?$CPersistContext_TransferableComponent@J@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z=_Unused")
+ #pragma comment(linker, "/alternatename:?TransferIn@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z=_Unused")
+ #pragma comment(linker, "/alternatename:?TransferIn@?$CPersistContext_TransferableComponent@VC3DVector@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z=_Unused")
+@@ -97,6 +95,24 @@ static void Setup(int keys, int room, int anims, int mode)
+     for (int i = 0; i < keys; ++i) { Key& k = g_store[i]; float b = 1000.0f * (i + 1); k.Delta = -1; for (int j = 0; j < 3; ++j) { k.Pos[j] = b + j; k.Look[j] = b + 10 + j; } k.View = b + 20; k.Roll = b + 30; k.Speed = b + 40; k.Duration = b + 50; k.Pause = b + 60; k.Fraction = b + 70; char t[20]; sprintf(t, "e%d", i); k.Event.Text = Copy(t); ++g_strings; }
+     At<Vec>(g_self, 0x68).First = (char*)g_store; At<Vec>(g_self, 0x68).Last = (char*)(g_store + keys); At<Vec>(g_self, 0x68).End = (char*)(g_store + room); At<void*>(g_self, 0x74) = (void*)0x66; At<SetNode*>(g_self, 0xC0) = &g_head; g_head.Parent = Half(0, anims, &g_head); g_head.Left = anims ? g_sets : &g_head; g_head.Right = anims ? &g_sets[anims - 1] : &g_head;
+ }
++// binary load: table, position +0x04, current pointer +0x0C, size +0x10, bytes left of the chunk +0x14; the values stand in the stream one after the other, chunks end anywhere
++static char g_bytes[2048]; static int g_length, g_chunk, g_refills; static char g_stream[0x1C]; static void* g_streamTable[8];
++static void Add(const void* p, int n) { memcpy(g_bytes + g_length, p, n); g_length += n; } static void AddFloat(float v) { Add(&v, 4); }
++static void Chunk(char* s, int taken) { long& position = At<long>(s, 4); position += taken; At<char*>(s, 0xC) = g_bytes + position; long& left = At<long>(s, 0x14); left -= taken; if (left <= 0) left = g_chunk; }
++extern "C" void __fastcall Overflow(char* s, void*, char* to, long n) { CHECK(s == g_stream && n > At<long>(s, 0x14)); ++g_refills; memcpy(to, g_bytes + At<long>(s, 4), n); Chunk(s, n); }
++extern "C" float* __fastcall ReadVector(char* s, void*, float* r) { CHECK(s == g_stream); memcpy(r, g_bytes + At<long>(s, 4), 12); Chunk(s, 12); return r; }
++static Str* __fastcall ReadString(char* s, void*, Str* r) { CHECK(s == g_stream); const char* p = g_bytes + At<long>(s, 4); ++g_strings; r->Text = Copy(p); Chunk(s, strlen(p) + 1); return r; }
++#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=@Overflow@16")
++#pragma comment(linker, "/alternatename:?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ=@ReadVector@12")
++static void Binary(int had, int room, int keys, int chunk, int defaults)
++{
++    int i, j; Setup(had, room, 2, 2); g_length = 0; AddFloat(71); AddFloat(72); long n = keys; Add(&n, 4);
++    for (i = 0; i < keys; ++i) { float b = 100.0f * i; for (j = 0; j < 3; ++j) AddFloat(b + j); for (j = 0; j < 3; ++j) AddFloat(b + 10 + j); AddFloat(b + 20); AddFloat(b + 30); AddFloat(b + 40); AddFloat(b + 50); char t[20]; sprintf(t, "event%d", i); Add(t, strlen(t) + 1); AddFloat(b + 70); AddFloat(b + 80); }
++    g_chunk = chunk; g_refills = 0; memset(g_stream, 0, sizeof g_stream); g_streamTable[6] = (void*)ReadString; At<void**>(g_stream, 0) = g_streamTable; At<char*>(g_stream, 0xC) = g_bytes; At<long>(g_stream, 0x10) = g_length; At<long>(g_stream, 0x14) = chunk; At<void*>(g_context, 0x24) = g_stream; g_context[0x14] = (char)defaults;
++    Poison(); Function(g_self, 0, g_context); Vec v = At<Vec>(g_self, 0x68); CHECK(g_all[0] == 0 && At<long>(g_stream, 4) == g_length && (chunk > 3 || g_refills > 0)); CHECK(At<float>(g_self, 0xAC) == 71 && At<float>(g_self, 0xA4) == 72 && v.Last == v.First + 56 * (had + keys)); CHECK(At<char*>(g_self, 0x74) == (keys ? v.Last : (char*)0x66)); CHECK((g_grown > 0) == (had + keys > room));
++    if (v.Last == v.First + 56 * (had + keys)) for (i = 0; i < keys; ++i) { const Key& k = ((Key*)v.First)[had + i]; float b = 100.0f * i; char t[20]; sprintf(t, "event%d", i); for (j = 0; j < 3; ++j) CHECK(k.Pos[j] == b + j && k.Look[j] == b + 10 + j); CHECK(k.View == b + 20 && k.Speed == b + 30 && k.Duration == b + 40 && k.Pause == b + 50 && !strcmp(k.Event.Text, t) && k.Fraction == b + 70 && k.Roll == b + 80); }
++    if (!g_grown) CHECK(g_strings == had + keys);
++}
+ int main()
+ {
+     int i, n; char want[8192];
+@@ -114,6 +130,7 @@ int main()
+     CHECK(!strcmp(g_all, want)); CHECK(At<Vec>(g_self, 0x68).Last == (char*)(g_store + 2) && g_strings == 2);
+     g_there = false; Setup(1, 1, 0, 0); g_context[0x14] = 1; Poison(); Function(g_self, 0, g_context); strcpy(want, "TimeToPlay=1 Tension=0.8 NumKeyCameras=0 "); CHECK(!strcmp(g_all, want)); CHECK(At<float>(g_self, 0xAC) == 1.0f && At<float>(g_self, 0xA4) == 0.8f && At<void*>(g_self, 0x74) == (void*)0x66);
+     Setup(1, 1, 0, 4); At<float>(g_self, 0xAC) = 9; Poison(); Function(g_self, 0, g_context); CHECK(g_all[0] == 0 && At<float>(g_self, 0xAC) == 1.0f && At<float>(g_self, 0xA4) == 0.8f && At<Vec>(g_self, 0x68).Last == (char*)(g_store + 1));      // the mode that sets the defaults
++    for (int chunk = 1; chunk < 40; chunk += chunk < 9 ? 1 : 15) for (int held = 0; held < 2; ++held) for (int place = held; place < 5; ++place) for (n = 0; n < 4; ++n) Binary(held, place, n, chunk, n & 1);
+     printf(g_fails ? "0075e4c0_TEST FAIL\n" : "0075e4c0_TEST PASS\n");
+     return g_fails ? 1 : 0;
+ }
+diff --git a/rebuild/tests/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionTypeWithinRangeLim_007f67c0_test.cpp b/rebuild/tests/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionTypeWithinRangeLim_007f67c0_test.cpp
+--- a/rebuild/tests/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionTypeWithinRangeLim_007f67c0_test.cpp
++++ b/rebuild/tests/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionTypeWithinRangeLim_007f67c0_test.cpp
+@@ -1,49 +1,87 @@
+-// Behaviour test for CTCTargetingAI::GetPBestCreatureForInteractionTypeWithinRangeLimit (0x007F67C0): the rough search box is
+-// the parent position truncated to integer cells grown by the truncated max range; the best creature is the nearest one that
+-// passes all four filters (available for the interaction type, inside [min,max] 2D range, can see each other, not unconscious).
+-#include <cstdio>
+-struct Vec { float X, Y, Z; };
+-struct Box { long TLX, TLY, BRX, BRY; };
+-struct Creature { Vec Pos; long Interactions; bool Sees; bool Unconscious; };
+-static Box MakeArea(const Vec& pos, float max_range)
++// Behaviour test for 0x007F67C0, CTCTargetingAI::GetPBestCreatureForInteractionTypeWithinRangeLimit: the nearest AI creature (type flags 0x1F, all five bits) in the box of (long)max round the targeting thing that passes the four filters. Runs the row's object with its copy of the search.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++static int g_fails;
++#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
++template<class T> static T& At(const void* object, int offset) { return *(T*)((char*)object + offset); }
++static unsigned int g_random = 1;
++static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
++// the thing: type number +0x10, unique id +0x18, type flags +0x6C, life and scan bits +0x91; the rest belongs to the test
++enum { ALIVE_AND_SCANNED = 0x0C };
++struct Thing { char Object[0x1A0]; float Pos[3]; bool Pass; void* Mapwho[0x20]; bool Seen; };
++static Thing g_things[24]; static int g_count;
++static const unsigned long g_flags[] = { 0, 1, 3, 7, 0xB, 0xE, 0xF, 0x17, 0x1E, 0x1F, 0x47, 0x80, 0x87, 0x800, 0x805, 0x806, 0x807, 0x887, 0x1F | 0x800, 0x8007, 0xFFFFFFFFu, 0xFFFFF7FFu, 0xFFFFFF7Fu, 0xFFFFFFEFu };
++static void MakeThing(Thing* t, unsigned long flags) { memset(t, 0, sizeof *t); At<unsigned long>(t, 0x6C) = flags; At<unsigned char>(t, 0x91) = ALIVE_AND_SCANNED; t->Pass = true; }
++extern "C" const float* __fastcall PositionOf(const Thing* t) { return t->Pos; }
++// a world of two maps side by side, 16 x 16 each, with two layers of cells (2 and 8 units wide); a thing stands in one or two cells
++struct Node { void* Who; Node* Next; Node* Previous; void* Cell; };
++struct Level { long Size, Width, Height, ScaleShift, Things; }; struct Layer { long Size, ScaleShift; unsigned long Used, Unused; };
++struct Vec { char* First; char* Last; char* End; }; struct Box { long X0, Y0, X1, Y1; };
++struct Map { void* Table; Vec Levels; void* Manager; Vec Cells; Box Area; long Things; };
++static Node* g_cells[2][2][64]; static Node g_nodes[64]; static int g_used; static Level g_levels[2]; static Vec g_rows[2][2]; static Map g_maps[2]; static Map* g_list[2];
++extern "C" { Layer g_layers[2] = { { 2, 1, 0, 0 }, { 8, 3, 0, 0 } }; long g_maxLayers = 2; unsigned long g_lookups, g_scanned = 7, g_searchID; }
++#pragma comment(linker, "/alternatename:?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B=_g_layers")
++#pragma comment(linker, "/alternatename:?MaxLayers@NThingMap@@3JA=_g_maxLayers")
++#pragma comment(linker, "/alternatename:?NoLookups@CThingSearchTools@@2KA=_g_lookups")
++#pragma comment(linker, "/alternatename:?NoThingsScanned@CThingSearchTools@@2KA=_g_scanned")
++#pragma comment(linker, "/alternatename:?SearchID@CThingSearchTools@@2KA=_g_searchID")
++static char g_tools[0x18]; static int g_searches; static Box g_area;
++extern "C" void __fastcall MapsInArea(const void* tools, void*, const Box* area, Vec* maps) { CHECK(tools == g_tools && maps == (Vec*)(g_tools + 0xC) && maps->First == maps->Last); ++g_searches; g_area = *area; maps->First = (char*)g_list; maps->Last = maps->End = (char*)(g_list + 2); }
++#pragma comment(linker, "/alternatename:?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z=@MapsInArea@16")
++static Box Clip(const Map* map, const Box& a) { Box r = { a.X0 > map->Area.X0 ? a.X0 : map->Area.X0, a.Y0 > map->Area.Y0 ? a.Y0 : map->Area.Y0, a.X1 < map->Area.X1 ? a.X1 : map->Area.X1, a.Y1 < map->Area.Y1 ? a.Y1 : map->Area.Y1 }; if (r.X0 >= r.X1 || r.Y0 >= r.Y1) { Box none = { 0, 0, 0, 0 }; return none; } r.X0 -= map->Area.X0; r.X1 -= map->Area.X0; r.Y0 -= map->Area.Y0; r.Y1 -= map->Area.Y0; return r; }
++extern "C" Box* __fastcall ClipToMap(const void* tools, void*, Box* result, const Map* map, const Box* area) { CHECK(tools == g_tools); *result = Clip(map, *area); return result; }
++#pragma comment(linker, "/alternatename:?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z=@ClipToMap@20")
++static void Hang(Thing* t, int layer, int x, int y) { int m = x >= 16, s = (int)g_layers[layer].ScaleShift, w = 16 >> s; Node** cell = &g_cells[m][layer][(y >> s) * w + ((x & 15) >> s)]; Node* n = &g_nodes[g_used++]; n->Who = t->Mapwho; n->Next = *cell; *cell = n; }
++static void ClearMaps()
+ {
+-    long x = (long)pos.X, y = (long)pos.Y, r = (long)max_range;
+-    Box b = { x - r, y - r, x + r, y + r };
+-    return b;
++    memset(g_cells, 0, sizeof g_cells); memset(g_tools, 0, sizeof g_tools); g_used = 0; g_searches = 0;
++    for (int l = 0; l < 2; ++l) { g_levels[l].Size = 16; g_levels[l].Width = g_levels[l].Height = 16 >> g_layers[l].ScaleShift; }
++    for (int m = 0; m < 2; ++m) { Map& p = g_maps[m]; g_list[m] = &p; p.Levels.First = (char*)g_levels; p.Levels.Last = p.Levels.End = (char*)(g_levels + 2); for (int k = 0; k < 2; ++k) { g_rows[m][k].First = (char*)g_cells[m][k]; g_rows[m][k].Last = g_rows[m][k].End = (char*)(g_cells[m][k] + 64); } p.Cells.First = (char*)g_rows[m]; p.Cells.Last = p.Cells.End = (char*)(g_rows[m] + 2); p.Area.X0 = 16 * m; p.Area.X1 = 16 * m + 16; p.Area.Y0 = 0; p.Area.Y1 = 16; }
+ }
+-static const Creature* Best(const Vec& pos, const Creature* cs, int n, long type, float min_range, float max_range)
++// Mapwho: the thing +0x04, the number of the last search +0x4C
++static Thing* Put(unsigned long flags, int x, int y, float z) { Thing* t = &g_things[g_count++]; MakeThing(t, flags); t->Pos[0] = (float)x; t->Pos[1] = (float)y; t->Pos[2] = z; At<void*>(t->Mapwho, 4) = t; At<unsigned long>(t->Mapwho, 0x4C) = g_searchID - Random(3); int layer = Random(2); Hang(t, layer, x, y); if (Random(2)) Hang(t, layer, (x + 2) & 31, y); return t; }
++static void RandomThings(int n) { ClearMaps(); g_count = 0; while (n-- > 0) { Thing* t = Put(g_flags[Random(sizeof g_flags / 4)], Random(32), Random(16), 0.25f * Random(40)); t->Pass = Random(4) != 0; } }
++// what the search has to hand on, in its order: everything with all bits of the mask, each thing once, that passes the filter
++static int Wanted(Box area, unsigned long mask, Thing** found)
+ {
+-    Box area = MakeArea(pos, max_range);
+-    const Creature* best = 0;
+-    float best_d = 0.0f;
+-    for (int i = 0; i < n; ++i) {
+-        const Creature& c = cs[i];
+-        if ((long)c.Pos.X < area.TLX || (long)c.Pos.X >= area.BRX || (long)c.Pos.Y < area.TLY || (long)c.Pos.Y >= area.BRY) continue;
+-        float dx = c.Pos.X - pos.X, dy = c.Pos.Y - pos.Y;
+-        float d2 = dx * dx + dy * dy;
+-        if (!(c.Interactions & type)) continue;
+-        if (d2 < min_range * min_range || d2 > max_range * max_range) continue;
+-        if (!c.Sees || c.Unconscious) continue;
+-        float dz = c.Pos.Z - pos.Z;
+-        float d3 = d2 + dz * dz;
+-        if (!best || d3 < best_d) { best = &c; best_d = d3; }
+-    }
+-    return best;
++    int n = 0, i; for (i = 0; i < g_count; ++i) g_things[i].Seen = false;
++    for (int m = 0; m < 2; ++m) { Box b = Clip(&g_maps[m], area); if (b.X1 == 0) continue; for (int l = 0; l < 2; ++l) { int s = (int)g_layers[l].ScaleShift; for (long y = b.Y0 >> s; y <= (b.Y1 - 1) >> s; ++y) for (long x = b.X0 >> s; x <= (b.X1 - 1) >> s; ++x) for (Node* p = g_cells[m][l][y * (16 >> s) + x]; p; p = p->Next) { Thing* t = (Thing*)At<void*>(p->Who, 4); if (t->Seen) continue; t->Seen = true; if ((At<unsigned long>(t, 0x6C) & mask) == mask && t->Pass) found[n++] = t; } } }
++    return n;
++}
++static float Square(const float* a, const float* b) { float x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2]; return x * x + y * y + z * z; }
++static Thing* Nearest(const float* from, Box area, unsigned long mask) { Thing* found[24]; int n = Wanted(area, mask, found); Thing* best = 0; for (int i = 0; i < n; ++i) if (!best || !(Square(best->Pos, from) < Square(found[i]->Pos, from))) best = found[i]; return best; }
++static void After(int searches, unsigned long before) { CHECK(g_searches == searches && g_searchID == before + searches && g_lookups == (unsigned long)searches && g_scanned == (searches ? 0ul : 7ul)); CHECK(At<char*>(g_tools, 0x10) == At<char*>(g_tools, 0x0C)); for (int i = 0; i < g_count; ++i) CHECK(At<unsigned long>(g_things[i].Mapwho, 0x4C) <= g_searchID); g_lookups = 0; g_scanned = 7; }
++#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@PositionOf@4")
++static char g_self[0x40]; static Thing g_parent; static int g_type; static float g_min, g_max; static int g_asked[4];
++extern "C" const void* __fastcall Tools(const void* self) { CHECK(self == g_self); return g_tools; }
++#pragma comment(linker, "/alternatename:?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ=@Tools@4")
++// each filter looks at one bit of the thing's own answer, and no filter may see a thing that is not an AI creature
++static int g_answer[24]; static bool Ask(int n, const Thing* t) { int i = t - g_things; CHECK(i >= 0 && i < g_count && (At<unsigned long>(t, 0x6C) & 0x1F) == 0x1F); CHECK((g_answer[i] & ((1 << n) - 1)) == (1 << n) - 1); ++g_asked[n]; return (g_answer[i] >> n & 1) != 0; }
++extern "C" bool __fastcall Available(const void* f, void*, const Thing* t) { CHECK(At<Thing*>(f, 0) == &g_parent && At<int>(f, 4) == g_type); return Ask(0, t); }
++extern "C" bool __fastcall InRange(const void* f, void*, const Thing* t) { CHECK(!memcmp(f, g_parent.Pos, 12) && At<float>(f, 12) == g_min && At<float>(f, 16) == g_max); return Ask(1, t); }
++extern "C" bool __fastcall SeeEachOther(const void* f, void*, const Thing* t) { CHECK(At<Thing*>(f, 0) == &g_parent); return Ask(2, t); }
++extern "C" bool __fastcall Unconscious(const void*, void*, const Thing* t) { return !Ask(3, t); }
++#pragma comment(linker, "/alternatename:??RCThingFilter_IsAvailableForCreatureInteraction@@QBE_NABVCThingAICreature@@@Z=@Available@12")
++#pragma comment(linker, "/alternatename:??RCThingFilter_In2DRangeLimit@@QBE_NABVCThing@@@Z=@InRange@12")
++#pragma comment(linker, "/alternatename:??RCThingFilter_CanSeeEachOther@@QBE_NABVCThingCreatureBase@@@Z=@SeeEachOther@12")
++#pragma comment(linker, "/alternatename:??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z=@Unconscious@12")
++extern "C" Thing* __fastcall Function(const void* self, void*, int type, float min, float max);
++#pragma comment(linker, "/alternatename:@Function@20=?GetPBestCreatureForInteractionTypeWithinRangeLimit@CTCTargetingAI@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@MM@Z")
++static void Run(float x, float y, float max)
++{
++    MakeThing(&g_parent, 0x1F); g_parent.Pos[0] = x; g_parent.Pos[1] = y; g_parent.Pos[2] = 3; At<Thing*>(g_self, 4) = &g_parent; g_type = Random(9); g_min = 0.5f; g_max = max;
++    for (int i = 0; i < g_count; ++i) { g_answer[i] = Random(3) ? 15 : Random(16); g_things[i].Pass = g_answer[i] == 15; }
++    long r = (long)max, cx = (long)x, cy = (long)y; Box area = { cx - r, cy - r, cx + r, cy + r }; Thing* want = Nearest(g_parent.Pos, area, 0x1F); unsigned long before = g_searchID;
++    CHECK(Function(g_self, 0, g_type, g_min, g_max) == want); After(1, before); CHECK(!memcmp(&g_area, &area, sizeof area));
+ }
+ int main()
+ {
+-    Vec me = { 10.7f, -3.2f, 0.0f };
+-    Box a = MakeArea(me, 5.9f);
+-    if (a.TLX != 5 || a.TLY != -8 || a.BRX != 15 || a.BRY != 2) { std::printf("007f67c0_TEST FAIL\n"); return 1; }
+-    Creature cs[4] = {
+-        { { 11.0f, -3.0f, 0.0f }, 1, true, false },     // too close (inside min range)
+-        { { 13.0f, -3.0f, 0.0f }, 1, true, true },      // unconscious
+-        { { 14.0f, -3.0f, 0.0f }, 1, true, false },     // valid
+-        { { 13.5f, -3.2f, 0.0f }, 2, true, false },     // wrong interaction type
+-    };
+-    const Creature* b = Best(me, cs, 4, 1, 1.0f, 5.0f);
+-    if (b != &cs[2]) { std::printf("007f67c0_TEST FAIL\n"); return 1; }
+-    if (Best(me, cs, 4, 8, 1.0f, 5.0f) != 0) { std::printf("007f67c0_TEST FAIL\n"); return 1; }
+-    std::printf("007f67c0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    g_searchID = 10; int n;
++    for (n = 0; n < 4000; ++n) { RandomThings(Random(12)); Run(Random(140) * 0.25f - 2, Random(80) * 0.25f - 2, Random(50) * 0.25f); }
++    ClearMaps(); g_count = 0; Put(0x0F, 9, 9, 3); Thing* far_one = Put(0x1F, 12, 9, 3); Put(0x1E, 9, 9, 3); Put(7, 9, 9, 3);      // the nearer ones are not AI creatures
++    MakeThing(&g_parent, 0x1F); g_parent.Pos[0] = 9; g_parent.Pos[1] = 9; g_parent.Pos[2] = 3; At<Thing*>(g_self, 4) = &g_parent; for (n = 0; n < 4; ++n) { g_answer[n] = 15; g_asked[n] = 0; } g_type = 2; g_min = 0; g_max = 6;
++    CHECK(Function(g_self, 0, 2, 0, 6) == far_one); for (n = 0; n < 4; ++n) CHECK(g_asked[n] == 1);
++    printf(g_fails ? "007f67c0_TEST FAIL\n" : "007f67c0_TEST PASS\n");
++    return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionType_007f68b0_test.cpp b/rebuild/tests/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionType_007f68b0_test.cpp
+--- a/rebuild/tests/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionType_007f68b0_test.cpp
++++ b/rebuild/tests/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionType_007f68b0_test.cpp
+@@ -1,155 +1,91 @@
+-#include <math.h>
++// Behaviour test for 0x007F68B0, CTCTargetingAI::GetPBestCreatureForInteractionType: the nearest AI creature (type flags 0x1F, all five bits) in the box of (long)sight radius round the targeting thing that passes the three filters. The sight radius comes from the component 0x34 of the thing. Runs the row's object with its copy of the search.
+ #include <stdio.h>
+-#include <functional>
+-#include <vector>
+-
+-struct C2DCoordI {
+-    long X, Y;
+-    C2DCoordI(long x, long y) : X(x), Y(y) {}
+-};
+-struct C3DVector {
+-    float X, Y, Z;
+-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
+-    C2DCoordI ToC2DCoordI() const { return C2DCoordI((long)X, (long)Y); }
+-};
+-struct C2DBoxI {
+-    long Left, Bottom, Right, Top;
+-    C2DBoxI(const C2DCoordI& centre, long radius)
+-        : Left(centre.X - radius), Bottom(centre.Y - radius), Right(centre.X + radius), Top(centre.Y + radius) {}
+-    bool Contains(const C3DVector& pos) const
+-    {
+-        return pos.X >= Left && pos.X <= Right && pos.Y >= Bottom && pos.Y <= Top;
+-    }
+-};
+-struct CTCPerceiveThing {
+-    float SightRadius;
+-    explicit CTCPerceiveThing(float radius) : SightRadius(radius) {}
+-    float GetSightRadius() const { return SightRadius; }
+-};
+-enum ECreatureInteractionType { CREATURE_INTERACTION_CONVERSATION = 1, CREATURE_INTERACTION_TAG = 2 };
+-struct CThing {
+-    C3DVector Pos;
+-    CTCPerceiveThing Perception;
+-    bool Incapacitated;
+-    CThing(float x, float y, float z, float radius)
+-        : Pos(x,y,z), Perception(radius), Incapacitated(false) {}
+-    const C3DVector& GetPos() const { return Pos; }
+-    void PeekTC(const CTCPerceiveThing** out) const { *out = &Perception; }
+-};
+-struct CThingCreatureBase : CThing {
+-    CThingCreatureBase(float x, float y, float z, float radius) : CThing(x,y,z,radius) {}
+-};
+-struct CThingAICreature : CThingCreatureBase {
+-    unsigned Interactions;
+-    const CThingAICreature* AwareSource;
+-    CThingAICreature(float x, float y, float z, float radius)
+-        : CThingCreatureBase(x,y,z,radius), Interactions(0), AwareSource(0) {}
+-};
+-
+-struct CThingFilter_IsAvailableForCreatureInteraction {
+-    const CThingAICreature& Source;
+-    ECreatureInteractionType Type;
+-    CThingFilter_IsAvailableForCreatureInteraction(const CThingAICreature& source, ECreatureInteractionType type)
+-        : Source(source), Type(type) {}
+-    bool operator()(const CThingAICreature& item) const { return &item != &Source && (item.Interactions & Type) != 0; }
+-};
+-struct CThingFilter_IsAICreatureAwareOf {
+-    const CThingAICreature* Source;
+-    explicit CThingFilter_IsAICreatureAwareOf(const CThingAICreature* source) : Source(source) {}
+-    bool operator()(const CThingAICreature& item) const { return item.AwareSource == Source; }
+-};
+-struct CThingFilter_IsIncapacitated : std::unary_function<CThing, bool> {
+-    bool operator()(const CThing& item) const { return item.Incapacitated; }
+-};
+-template<class A, class B, class C> struct CFilter_Bind3 {
+-    A First; B Second; C Third;
+-    CFilter_Bind3(const A& a, const B& b, const C& c) : First(a), Second(b), Third(c) {}
+-    bool operator()(const CThingAICreature& item) const { return First(item) && Second(item) && Third(item); }
+-};
+-template<class A, class B, class C>
+-CFilter_Bind3<A,B,C> GFFilter_Bind3(const A& a, const B& b, const C& c)
++#include <stdlib.h>
++#include <string.h>
++static int g_fails;
++#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
++template<class T> static T& At(const void* object, int offset) { return *(T*)((char*)object + offset); }
++static unsigned int g_random = 1;
++static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
++// the thing: type number +0x10, unique id +0x18, type flags +0x6C, life and scan bits +0x91; the rest belongs to the test
++enum { ALIVE_AND_SCANNED = 0x0C };
++struct Thing { char Object[0x1A0]; float Pos[3]; bool Pass; void* Mapwho[0x20]; bool Seen; };
++static Thing g_things[24]; static int g_count;
++static const unsigned long g_flags[] = { 0, 1, 3, 7, 0xB, 0xE, 0xF, 0x17, 0x1E, 0x1F, 0x47, 0x80, 0x87, 0x800, 0x805, 0x806, 0x807, 0x887, 0x1F | 0x800, 0x8007, 0xFFFFFFFFu, 0xFFFFF7FFu, 0xFFFFFF7Fu, 0xFFFFFFEFu };
++static void MakeThing(Thing* t, unsigned long flags) { memset(t, 0, sizeof *t); At<unsigned long>(t, 0x6C) = flags; At<unsigned char>(t, 0x91) = ALIVE_AND_SCANNED; t->Pass = true; }
++extern "C" const float* __fastcall PositionOf(const Thing* t) { return t->Pos; }
++// a world of two maps side by side, 16 x 16 each, with two layers of cells (2 and 8 units wide); a thing stands in one or two cells
++struct Node { void* Who; Node* Next; Node* Previous; void* Cell; };
++struct Level { long Size, Width, Height, ScaleShift, Things; }; struct Layer { long Size, ScaleShift; unsigned long Used, Unused; };
++struct Vec { char* First; char* Last; char* End; }; struct Box { long X0, Y0, X1, Y1; };
++struct Map { void* Table; Vec Levels; void* Manager; Vec Cells; Box Area; long Things; };
++static Node* g_cells[2][2][64]; static Node g_nodes[64]; static int g_used; static Level g_levels[2]; static Vec g_rows[2][2]; static Map g_maps[2]; static Map* g_list[2];
++extern "C" { Layer g_layers[2] = { { 2, 1, 0, 0 }, { 8, 3, 0, 0 } }; long g_maxLayers = 2; unsigned long g_lookups, g_scanned = 7, g_searchID; }
++#pragma comment(linker, "/alternatename:?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B=_g_layers")
++#pragma comment(linker, "/alternatename:?MaxLayers@NThingMap@@3JA=_g_maxLayers")
++#pragma comment(linker, "/alternatename:?NoLookups@CThingSearchTools@@2KA=_g_lookups")
++#pragma comment(linker, "/alternatename:?NoThingsScanned@CThingSearchTools@@2KA=_g_scanned")
++#pragma comment(linker, "/alternatename:?SearchID@CThingSearchTools@@2KA=_g_searchID")
++static char g_tools[0x18]; static int g_searches; static Box g_area;
++extern "C" void __fastcall MapsInArea(const void* tools, void*, const Box* area, Vec* maps) { CHECK(tools == g_tools && maps == (Vec*)(g_tools + 0xC) && maps->First == maps->Last); ++g_searches; g_area = *area; maps->First = (char*)g_list; maps->Last = maps->End = (char*)(g_list + 2); }
++#pragma comment(linker, "/alternatename:?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z=@MapsInArea@16")
++static Box Clip(const Map* map, const Box& a) { Box r = { a.X0 > map->Area.X0 ? a.X0 : map->Area.X0, a.Y0 > map->Area.Y0 ? a.Y0 : map->Area.Y0, a.X1 < map->Area.X1 ? a.X1 : map->Area.X1, a.Y1 < map->Area.Y1 ? a.Y1 : map->Area.Y1 }; if (r.X0 >= r.X1 || r.Y0 >= r.Y1) { Box none = { 0, 0, 0, 0 }; return none; } r.X0 -= map->Area.X0; r.X1 -= map->Area.X0; r.Y0 -= map->Area.Y0; r.Y1 -= map->Area.Y0; return r; }
++extern "C" Box* __fastcall ClipToMap(const void* tools, void*, Box* result, const Map* map, const Box* area) { CHECK(tools == g_tools); *result = Clip(map, *area); return result; }
++#pragma comment(linker, "/alternatename:?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z=@ClipToMap@20")
++static void Hang(Thing* t, int layer, int x, int y) { int m = x >= 16, s = (int)g_layers[layer].ScaleShift, w = 16 >> s; Node** cell = &g_cells[m][layer][(y >> s) * w + ((x & 15) >> s)]; Node* n = &g_nodes[g_used++]; n->Who = t->Mapwho; n->Next = *cell; *cell = n; }
++static void ClearMaps()
+ {
+-    return CFilter_Bind3<A,B,C>(a,b,c);
++    memset(g_cells, 0, sizeof g_cells); memset(g_tools, 0, sizeof g_tools); g_used = 0; g_searches = 0;
++    for (int l = 0; l < 2; ++l) { g_levels[l].Size = 16; g_levels[l].Width = g_levels[l].Height = 16 >> g_layers[l].ScaleShift; }
++    for (int m = 0; m < 2; ++m) { Map& p = g_maps[m]; g_list[m] = &p; p.Levels.First = (char*)g_levels; p.Levels.Last = p.Levels.End = (char*)(g_levels + 2); for (int k = 0; k < 2; ++k) { g_rows[m][k].First = (char*)g_cells[m][k]; g_rows[m][k].Last = g_rows[m][k].End = (char*)(g_cells[m][k] + 64); } p.Cells.First = (char*)g_rows[m]; p.Cells.Last = p.Cells.End = (char*)(g_rows[m] + 2); p.Area.X0 = 16 * m; p.Area.X1 = 16 * m + 16; p.Area.Y0 = 0; p.Area.Y1 = 16; }
+ }
+-struct CThingCompare_Nearest {
+-    C3DVector Origin;
+-    explicit CThingCompare_Nearest(const C3DVector& pos) : Origin(pos) {}
+-    float Distance(const CThing& item) const
+-    {
+-        float x = item.Pos.X - Origin.X;
+-        float y = item.Pos.Y - Origin.Y;
+-        float z = item.Pos.Z - Origin.Z;
+-        return x*x + y*y + z*z;
+-    }
+-};
+-struct CThingSearchTools {
+-    std::vector<CThingAICreature*> Candidates;
+-    template<class Filter>
+-    bool GetPBestThingInRoughArea(const C2DBoxI& area, const Filter& filter,
+-        const CThingCompare_Nearest& compare, CThingAICreature** out) const
+-    {
+-        for (unsigned i = 0; i != Candidates.size(); ++i) {
+-            CThingAICreature* item = Candidates[i];
+-            if (area.Contains(item->GetPos()) && filter(*item) &&
+-                (!*out || compare.Distance(*item) < compare.Distance(**out)))
+-                *out = item;
+-        }
+-        return *out != 0;
+-    }
+-};
+-struct CTCTargetingAI {
+-    const CThing& Parent;
+-    CThingSearchTools Search;
+-    explicit CTCTargetingAI(const CThing& parent) : Parent(parent) {}
+-    const CThing& GetParentThing() const { return Parent; }
+-    const CThingSearchTools& PeekThingSearchTools() const { return Search; }
+-    virtual CThingCreatureBase* GetPBestCreatureForInteractionType(ECreatureInteractionType) const;
+-};
+-
+-CThingCreatureBase* CTCTargetingAI::GetPBestCreatureForInteractionType(ECreatureInteractionType interaction_type) const
++// Mapwho: the thing +0x04, the number of the last search +0x4C
++static Thing* Put(unsigned long flags, int x, int y, float z) { Thing* t = &g_things[g_count++]; MakeThing(t, flags); t->Pos[0] = (float)x; t->Pos[1] = (float)y; t->Pos[2] = z; At<void*>(t->Mapwho, 4) = t; At<unsigned long>(t->Mapwho, 0x4C) = g_searchID - Random(3); int layer = Random(2); Hang(t, layer, x, y); if (Random(2)) Hang(t, layer, (x + 2) & 31, y); return t; }
++static void RandomThings(int n) { ClearMaps(); g_count = 0; while (n-- > 0) { Thing* t = Put(g_flags[Random(sizeof g_flags / 4)], Random(32), Random(16), 0.25f * Random(40)); t->Pass = Random(4) != 0; } }
++// what the search has to hand on, in its order: everything with all bits of the mask, each thing once, that passes the filter
++static int Wanted(Box area, unsigned long mask, Thing** found)
+ {
+-    const CThingAICreature& parent_creature = static_cast<const CThingAICreature&>(GetParentThing());
+-    const C3DVector& pos = parent_creature.GetPos();
+-    const CTCPerceiveThing* ptc_perceive;
+-    parent_creature.PeekTC(&ptc_perceive);
+-    CThingAICreature* thing_creature = 0;
+-    C2DBoxI area(pos.ToC2DCoordI(), (long)ptc_perceive->GetSightRadius());
+-    PeekThingSearchTools().GetPBestThingInRoughArea(area,
+-        GFFilter_Bind3(CThingFilter_IsAvailableForCreatureInteraction(parent_creature, interaction_type),
+-                      CThingFilter_IsAICreatureAwareOf(&parent_creature), std::not1(CThingFilter_IsIncapacitated())),
+-        CThingCompare_Nearest(pos), &thing_creature);
+-    return thing_creature;
++    int n = 0, i; for (i = 0; i < g_count; ++i) g_things[i].Seen = false;
++    for (int m = 0; m < 2; ++m) { Box b = Clip(&g_maps[m], area); if (b.X1 == 0) continue; for (int l = 0; l < 2; ++l) { int s = (int)g_layers[l].ScaleShift; for (long y = b.Y0 >> s; y <= (b.Y1 - 1) >> s; ++y) for (long x = b.X0 >> s; x <= (b.X1 - 1) >> s; ++x) for (Node* p = g_cells[m][l][y * (16 >> s) + x]; p; p = p->Next) { Thing* t = (Thing*)At<void*>(p->Who, 4); if (t->Seen) continue; t->Seen = true; if ((At<unsigned long>(t, 0x6C) & mask) == mask && t->Pass) found[n++] = t; } } }
++    return n;
++}
++static float Square(const float* a, const float* b) { float x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2]; return x * x + y * y + z * z; }
++static Thing* Nearest(const float* from, Box area, unsigned long mask) { Thing* found[24]; int n = Wanted(area, mask, found); Thing* best = 0; for (int i = 0; i < n; ++i) if (!best || !(Square(best->Pos, from) < Square(found[i]->Pos, from))) best = found[i]; return best; }
++static void After(int searches, unsigned long before) { CHECK(g_searches == searches && g_searchID == before + searches && g_lookups == (unsigned long)searches && g_scanned == (searches ? 0ul : 7ul)); CHECK(At<char*>(g_tools, 0x10) == At<char*>(g_tools, 0x0C)); for (int i = 0; i < g_count; ++i) CHECK(At<unsigned long>(g_things[i].Mapwho, 0x4C) <= g_searchID); g_lookups = 0; g_scanned = 7; }
++#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@PositionOf@4")
++static char g_self[0x40]; static Thing g_parent; static int g_type; static float g_sight; static int g_asked[3]; static char g_eyes[4];
++extern "C" const void* __fastcall Tools(const void* self) { CHECK(self == g_self); return g_tools; }
++#pragma comment(linker, "/alternatename:?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ=@Tools@4")
++extern "C" float __fastcall Sight(const void* eyes) { CHECK(eyes == g_eyes); return g_sight; }
++#pragma comment(linker, "/alternatename:?GetSightRadius@CTCPerceiveThing@@QBEMXZ=@Sight@4")
++// each filter looks at one bit of the thing's own answer, and no filter may see a thing that is not an AI creature
++static int g_answer[24]; static bool Ask(int n, const Thing* t) { int i = t - g_things; CHECK(i >= 0 && i < g_count && (At<unsigned long>(t, 0x6C) & 0x1F) == 0x1F); CHECK((g_answer[i] & ((1 << n) - 1)) == (1 << n) - 1); ++g_asked[n]; return (g_answer[i] >> n & 1) != 0; }
++extern "C" bool __fastcall Available(const void* f, void*, const Thing* t) { CHECK(At<Thing*>(f, 0) == &g_parent && At<int>(f, 4) == g_type); return Ask(0, t); }
++extern "C" bool __fastcall Aware(const void* f, void*, const Thing* t) { CHECK(At<Thing*>(f, 0) == &g_parent); return Ask(1, t); }
++extern "C" bool __fastcall Incapacitated(const void*, void*, const Thing* t) { return !Ask(2, t); }
++#pragma comment(linker, "/alternatename:??RCThingFilter_IsAvailableForCreatureInteraction@@QBE_NABVCThingAICreature@@@Z=@Available@12")
++#pragma comment(linker, "/alternatename:??RCThingFilter_IsAICreatureAwareOf@@QBE_NABVCThingCreatureBase@@@Z=@Aware@12")
++#pragma comment(linker, "/alternatename:??RCThingFilter_IsIncapacitated@@QBE_NABVCThing@@@Z=@Incapacitated@12")
++extern "C" Thing* __fastcall Function(const void* self, void*, int type);
++#pragma comment(linker, "/alternatename:@Function@12=?GetPBestCreatureForInteractionType@CTCTargetingAI@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@@Z")
++struct Part { int Type; void* Component; }; static Part g_parts[9];
++static void Parent(float x, float y, float sight)
++{
++    MakeThing(&g_parent, 0x1F); g_parent.Pos[0] = x; g_parent.Pos[1] = y; g_parent.Pos[2] = 3; At<Thing*>(g_self, 4) = &g_parent; g_type = Random(9); g_sight = sight;
++    int below = Random(5), above = Random(5); for (int i = 0; i < below + 1 + above; ++i) { g_parts[i].Type = 0x34 + 3 * (i - below); g_parts[i].Component = i == below ? g_eyes : (void*)0x66; }
++    At<Part*>(&g_parent, 0x44) = g_parts; At<Part*>(&g_parent, 0x48) = g_parts + below + 1 + above; At<unsigned long>(&g_parent, 0x24) = 1u << (0x34 - 32);
+ }
+-
+ int main()
+ {
+-    CThingAICreature owner(5.75f,-4.5f,0,5.9f);
+-    CTCTargetingAI targeting(owner);
+-    if (targeting.GetPBestCreatureForInteractionType(CREATURE_INTERACTION_CONVERSATION) != 0)
+-        return 1;
+-    CThingAICreature closest(6,-4,0,0);
+-    CThingAICreature eligible(10,-4,1,0);
+-    CThingAICreature farther(5,-8,4,0);
+-    CThingAICreature outside(11,-4,0,0);
+-    CThingAICreature unaware(7,-4,0,0);
+-    closest.Incapacitated = true;
+-    closest.Interactions = eligible.Interactions = farther.Interactions = outside.Interactions = unaware.Interactions =
+-        CREATURE_INTERACTION_CONVERSATION;
+-    closest.AwareSource = eligible.AwareSource = farther.AwareSource = outside.AwareSource = &owner;
+-    targeting.Search.Candidates.push_back(&farther);
+-    targeting.Search.Candidates.push_back(&closest);
+-    targeting.Search.Candidates.push_back(&unaware);
+-    targeting.Search.Candidates.push_back(&outside);
+-    targeting.Search.Candidates.push_back(&eligible);
+-    if (targeting.GetPBestCreatureForInteractionType(CREATURE_INTERACTION_CONVERSATION) != &eligible)
+-        return 2;
+-    if (targeting.GetPBestCreatureForInteractionType(CREATURE_INTERACTION_TAG) != 0)
+-        return 3;
+-    eligible.Interactions = CREATURE_INTERACTION_TAG;
+-    if (targeting.GetPBestCreatureForInteractionType(CREATURE_INTERACTION_TAG) != &eligible)
+-        return 4;
+-    if (targeting.GetPBestCreatureForInteractionType(CREATURE_INTERACTION_CONVERSATION) != &farther)
+-        return 5;
+-    printf("007f68b0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    g_searchID = 10; int n;
++    for (n = 0; n < 4000; ++n) {
++        RandomThings(Random(12)); float x = Random(140) * 0.25f - 2, y = Random(80) * 0.25f - 2, sight = Random(50) * 0.25f; Parent(x, y, sight);
++        for (int i = 0; i < g_count; ++i) { g_answer[i] = Random(3) ? 7 : Random(8); g_things[i].Pass = g_answer[i] == 7; }
++        long r = (long)sight, cx = (long)x, cy = (long)y; Box area = { cx - r, cy - r, cx + r, cy + r }; Thing* want = Nearest(g_parent.Pos, area, 0x1F); unsigned long before = g_searchID;
++        CHECK(Function(g_self, 0, g_type) == want); After(1, before); CHECK(!memcmp(&g_area, &area, sizeof area));
++    }
++    ClearMaps(); g_count = 0; Put(0x0F, 9, 9, 3); Thing* far_one = Put(0x1F, 12, 9, 3); Put(0x1E, 9, 9, 3); Put(7, 9, 9, 3);      // the nearer ones are not AI creatures
++    Parent(9, 9, 6); for (n = 0; n < 4; ++n) g_answer[n] = 7; for (n = 0; n < 3; ++n) g_asked[n] = 0; CHECK(Function(g_self, 0, g_type) == far_one); for (n = 0; n < 3; ++n) CHECK(g_asked[n] == 1);
++    printf(g_fails ? "007f68b0_TEST FAIL\n" : "007f68b0_TEST PASS\n");
++    return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/7f/CTCTargetingBase_UpdateNearestInterestingThing_007f5ae0_test.cpp b/rebuild/tests/00/7f/CTCTargetingBase_UpdateNearestInterestingThing_007f5ae0_test.cpp
+--- a/rebuild/tests/00/7f/CTCTargetingBase_UpdateNearestInterestingThing_007f5ae0_test.cpp
++++ b/rebuild/tests/00/7f/CTCTargetingBase_UpdateNearestInterestingThing_007f5ae0_test.cpp
+@@ -1,87 +1,117 @@
++// Behaviour test for 0x007F5AE0, CTCTargetingBase::UpdateNearestInterestingThing: once in FPS frames (by the thing's id) the new target is the override thing when it is nearer than 4, else the nearest physical thing (type flags 3, both bits) in the box of 4 that passes the filters, alive, in the same volume and on the same navigation layer; a target that is still seen in the box stays unless a creature (type 2) was found. Runs the row's object with its copy of the search.
+ #include <stdio.h>
+-#include <math.h>
++#include <stdlib.h>
+ #include <string.h>
+-#ifdef _MSC_VER
+-typedef __int64 I64;typedef unsigned __int64 U64;
+-#else
+-typedef long long I64;typedef unsigned long long U64;
+-#define __int64 long long
+-#endif
+-static int failed,line_failed,world_calls,frame_calls,search_calls,volume_calls,map_calls,layer_calls,fov_calls,set_calls,contains_calls;
+-static char trace[64];static int tn;static void note(char c){trace[tn++]=c;trace[tn]=0;}
+-#define CHECK(x) do{if(!(x)){failed=1;line_failed=__LINE__;return;}}while(0)
+-class C2DCoordI {public:long X,Y;C2DCoordI(long x,long y):X(x),Y(y){}};
+-class C3DVector {public:float X,Y,Z;C3DVector(float x=0,float y=0,float z=0):X(x),Y(y),Z(z){}C3DVector operator-(const C3DVector&o)const{return C3DVector(X-o.X,Y-o.Y,Z-o.Z);}float GetMagnitude2D()const{float squared=X*X;squared+=Y*Y;return (float)sqrt(squared);}C2DCoordI ToC2DCoordI()const{return C2DCoordI((long)X,(long)Y);}};
+-class C2DBoxI {public:long TLX,TLY,BRX,BRY;C2DBoxI(const C2DCoordI&p,long r):TLX(p.X-r),TLY(p.Y-r),BRX(p.X+r),BRY(p.Y+r){}bool ContainsPoint(const C2DCoordI&p)const{note('C');++contains_calls;return p.X>=TLX&&p.Y>=TLY&&p.X<BRX&&p.Y<BRY;}};
+-class CThing {public:C3DVector pos;U64 uid;int type;bool dead;const C3DVector&GetPos()const{return pos;}U64 GetUniqueID()const{return uid;}int GetType()const{return type;}};
+-class CThingCreatureBase:public CThing {public:bool fov;bool IsThingInFOV(const CThing&,bool head)const{if(head)failed=1;++fov_calls;note('F');return fov;}};
+-class CThingPhysical:public CThing{};
+-template<class T>class CIntelligentPointer{public:T*item;T*Get()const{return item;}T*operator->()const{return item;}T&operator*()const{return *item;}};
+-template<class T>bool operator!=(const CIntelligentPointer<T>&p,int){return p.Get()!=0;}
+-template<class T>bool IS_THING_ALIVE(T*p){return p&&!p->dead;}
+-class CThingFilter_IsInterestingToCreature {public:const CThingCreatureBase&SourceCreature;CThingFilter_IsInterestingToCreature(const CThingCreatureBase&c):SourceCreature(c){}};
+-class CThingFilter_IsInCreatureFOV {public:const CThingCreatureBase&SourceCreature;bool IncludeHeadAngle;CThingFilter_IsInCreatureFOV(const CThingCreatureBase&c,bool h):SourceCreature(c),IncludeHeadAngle(h){}};
+-class CThingFilter_IsPerceptible{};
+-template<class A,class B,class C>class CFilter_Bind3{public:const A&F1;const B&F2;const C&F3;CFilter_Bind3(const A&a,const B&b,const C&c):F1(a),F2(b),F3(c){}};
+-template<class A,class B,class C>CFilter_Bind3<A,B,C>GFFilter_Bind3(const A&a,const B&b,const C&c){return CFilter_Bind3<A,B,C>(a,b,c);}
+-class CThingCompare_Nearest{public:C3DVector Pos;CThingCompare_Nearest(const C3DVector&p):Pos(p){}};
+-static CThingCreatureBase*expected_parent;static CThingPhysical*search_result;static bool volume_ok,layer_ok;static long frame_value,period_value;static C2DBoxI*dummy_box;
+-class CThingFilter_IsInSameVolumeContextAsThing {public:CThingFilter_IsInSameVolumeContextAsThing(const CThing&t,bool b){if(&t!=expected_parent||b)failed=1;}bool operator()(const CThing&t)const{++volume_calls;note('V');if(&t!=search_result)failed=1;return volume_ok;}};
+-class CWorldMap{public:long GetNavigationLayerAt(const C3DVector&p,const CThing*t)const{++layer_calls;note('L');if(t)failed=1;if(&p==&search_result->pos)return 0;if(&p!=&expected_parent->pos)failed=1;return layer_ok?0:1;}};
+-class CWorld{public:static long GetFrame(){++frame_calls;note('f');return frame_value;}const CWorldMap&PeekWorldMap()const{++map_calls;note('M');static CWorldMap map;return map;}};
+-class CMainGameComponent{public:static long GetConstantFPS(){return period_value;}};
+-class CThingSearchTools{public:template<class F,class C,class T>bool GetPBestThingInRoughArea(const C2DBoxI&a,const F&filter,const C&compare,T**out)const{++search_calls;note('Q');long x=(long)expected_parent->pos.X,y=(long)expected_parent->pos.Y;if(a.TLX!=x-4||a.TLY!=y-4||a.BRX!=x+4||a.BRY!=y+4||&filter.F1.SourceCreature!=expected_parent||&filter.F2.SourceCreature!=expected_parent||filter.F2.IncludeHeadAngle||compare.Pos.X!=expected_parent->pos.X||compare.Pos.Y!=expected_parent->pos.Y||compare.Pos.Z!=expected_parent->pos.Z)failed=1;*out=search_result;return *out!=0;}};
+-class CTCTargetingBase{public:CThing*parent;bool ScriptOverrideIgnoreEverything;CIntelligentPointer<CThing>PNearestInterestingThing,PScriptOverrideInterestingThing;CThing*set_value;
+- CWorld&GetWorld()const{++world_calls;note('W');static CWorld w;return w;}CThing&GetParentThing(){return *parent;}const CThingSearchTools&PeekThingSearchTools()const{static CThingSearchTools tools;return tools;}void SetPNearestInterestingThing(CThing*p){++set_calls;note('S');set_value=p;PNearestInterestingThing.item=p;}void UpdateNearestInterestingThing();};
+-void CTCTargetingBase::UpdateNearestInterestingThing()
++static int g_fails;
++#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
++template<class T> static T& At(const void* object, int offset) { return *(T*)((char*)object + offset); }
++static unsigned int g_random = 1;
++static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
++// the thing: type number +0x10, unique id +0x18, type flags +0x6C, life and scan bits +0x91; the rest belongs to the test
++enum { ALIVE_AND_SCANNED = 0x0C };
++struct Thing { char Object[0x1A0]; float Pos[3]; bool Pass; void* Mapwho[0x20]; bool Seen; };
++static Thing g_things[24]; static int g_count;
++static const unsigned long g_flags[] = { 0, 1, 3, 7, 0xB, 0xE, 0xF, 0x17, 0x1E, 0x1F, 0x47, 0x80, 0x87, 0x800, 0x805, 0x806, 0x807, 0x887, 0x1F | 0x800, 0x8007, 0xFFFFFFFFu, 0xFFFFF7FFu, 0xFFFFFF7Fu, 0xFFFFFFEFu };
++static void MakeThing(Thing* t, unsigned long flags) { memset(t, 0, sizeof *t); At<unsigned long>(t, 0x6C) = flags; At<unsigned char>(t, 0x91) = ALIVE_AND_SCANNED; t->Pass = true; }
++extern "C" const float* __fastcall PositionOf(const Thing* t) { return t->Pos; }
++// a world of two maps side by side, 16 x 16 each, with two layers of cells (2 and 8 units wide); a thing stands in one or two cells
++struct Node { void* Who; Node* Next; Node* Previous; void* Cell; };
++struct Level { long Size, Width, Height, ScaleShift, Things; }; struct Layer { long Size, ScaleShift; unsigned long Used, Unused; };
++struct Vec { char* First; char* Last; char* End; }; struct Box { long X0, Y0, X1, Y1; };
++struct Map { void* Table; Vec Levels; void* Manager; Vec Cells; Box Area; long Things; };
++static Node* g_cells[2][2][64]; static Node g_nodes[64]; static int g_used; static Level g_levels[2]; static Vec g_rows[2][2]; static Map g_maps[2]; static Map* g_list[2];
++extern "C" { Layer g_layers[2] = { { 2, 1, 0, 0 }, { 8, 3, 0, 0 } }; long g_maxLayers = 2; unsigned long g_lookups, g_scanned = 7, g_searchID; }
++#pragma comment(linker, "/alternatename:?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B=_g_layers")
++#pragma comment(linker, "/alternatename:?MaxLayers@NThingMap@@3JA=_g_maxLayers")
++#pragma comment(linker, "/alternatename:?NoLookups@CThingSearchTools@@2KA=_g_lookups")
++#pragma comment(linker, "/alternatename:?NoThingsScanned@CThingSearchTools@@2KA=_g_scanned")
++#pragma comment(linker, "/alternatename:?SearchID@CThingSearchTools@@2KA=_g_searchID")
++static char g_tools[0x18]; static int g_searches; static Box g_area;
++extern "C" void __fastcall MapsInArea(const void* tools, void*, const Box* area, Vec* maps) { CHECK(tools == g_tools && maps == (Vec*)(g_tools + 0xC) && maps->First == maps->Last); ++g_searches; g_area = *area; maps->First = (char*)g_list; maps->Last = maps->End = (char*)(g_list + 2); }
++#pragma comment(linker, "/alternatename:?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z=@MapsInArea@16")
++static Box Clip(const Map* map, const Box& a) { Box r = { a.X0 > map->Area.X0 ? a.X0 : map->Area.X0, a.Y0 > map->Area.Y0 ? a.Y0 : map->Area.Y0, a.X1 < map->Area.X1 ? a.X1 : map->Area.X1, a.Y1 < map->Area.Y1 ? a.Y1 : map->Area.Y1 }; if (r.X0 >= r.X1 || r.Y0 >= r.Y1) { Box none = { 0, 0, 0, 0 }; return none; } r.X0 -= map->Area.X0; r.X1 -= map->Area.X0; r.Y0 -= map->Area.Y0; r.Y1 -= map->Area.Y0; return r; }
++extern "C" Box* __fastcall ClipToMap(const void* tools, void*, Box* result, const Map* map, const Box* area) { CHECK(tools == g_tools); *result = Clip(map, *area); return result; }
++#pragma comment(linker, "/alternatename:?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z=@ClipToMap@20")
++static void Hang(Thing* t, int layer, int x, int y) { int m = x >= 16, s = (int)g_layers[layer].ScaleShift, w = 16 >> s; Node** cell = &g_cells[m][layer][(y >> s) * w + ((x & 15) >> s)]; Node* n = &g_nodes[g_used++]; n->Who = t->Mapwho; n->Next = *cell; *cell = n; }
++static void ClearMaps()
+ {
+- if((GetWorld().GetFrame()+(__int64)GetParentThing().GetUniqueID())%CMainGameComponent::GetConstantFPS()!=0)return;
+- if(ScriptOverrideIgnoreEverything)return;
+- const C3DVector& pos=GetParentThing().GetPos();
+- if(PScriptOverrideInterestingThing!=0) {
+-  if((PScriptOverrideInterestingThing->GetPos()-pos).GetMagnitude2D()<4.0f) {
+-   SetPNearestInterestingThing(PScriptOverrideInterestingThing.Get());return;
+-  }
+- }
+- const CThingCreatureBase& parent_creature=static_cast<const CThingCreatureBase&>(GetParentThing());
+- C2DBoxI area(pos.ToC2DCoordI(),4);
+- CThingPhysical* pnearest_thing;
+- PeekThingSearchTools().GetPBestThingInRoughArea(area,
+-  GFFilter_Bind3(CThingFilter_IsInterestingToCreature(parent_creature),CThingFilter_IsInCreatureFOV(parent_creature,false),CThingFilter_IsPerceptible()),
+-  CThingCompare_Nearest(pos),&pnearest_thing);
+- if(IS_THING_ALIVE(pnearest_thing)) {
+-  if(!CThingFilter_IsInSameVolumeContextAsThing(parent_creature,false)(*pnearest_thing))pnearest_thing=0;
+-  else {
+-   const CWorldMap& wmap=GetWorld().PeekWorldMap();
+-   if(wmap.GetNavigationLayerAt(pnearest_thing->GetPos(),0)!=wmap.GetNavigationLayerAt(parent_creature.GetPos(),0))pnearest_thing=0;
+-  }
+- }
+- if(PNearestInterestingThing!=0 && (!pnearest_thing || pnearest_thing->GetType()!=2) && parent_creature.IsThingInFOV(*PNearestInterestingThing,false)) {
+-  const C3DVector& current=PNearestInterestingThing->GetPos();
+-  if(area.ContainsPoint(C2DCoordI((long)current.X,(long)current.Y)))return;
+- }
+- SetPNearestInterestingThing(pnearest_thing);
++    memset(g_cells, 0, sizeof g_cells); memset(g_tools, 0, sizeof g_tools); g_used = 0; g_searches = 0;
++    for (int l = 0; l < 2; ++l) { g_levels[l].Size = 16; g_levels[l].Width = g_levels[l].Height = 16 >> g_layers[l].ScaleShift; }
++    for (int m = 0; m < 2; ++m) { Map& p = g_maps[m]; g_list[m] = &p; p.Levels.First = (char*)g_levels; p.Levels.Last = p.Levels.End = (char*)(g_levels + 2); for (int k = 0; k < 2; ++k) { g_rows[m][k].First = (char*)g_cells[m][k]; g_rows[m][k].Last = g_rows[m][k].End = (char*)(g_cells[m][k] + 64); } p.Cells.First = (char*)g_rows[m]; p.Cells.Last = p.Cells.End = (char*)(g_rows[m] + 2); p.Area.X0 = 16 * m; p.Area.X1 = 16 * m + 16; p.Area.Y0 = 0; p.Area.Y1 = 16; }
+ }
+-
+-static void one(int clock,int ignore,int over,int found,int vol,int layer,int current,int fov,int posindex,int seed)
++// Mapwho: the thing +0x04, the number of the last search +0x4C
++static Thing* Put(unsigned long flags, int x, int y, float z) { Thing* t = &g_things[g_count++]; MakeThing(t, flags); t->Pos[0] = (float)x; t->Pos[1] = (float)y; t->Pos[2] = z; At<void*>(t->Mapwho, 4) = t; At<unsigned long>(t->Mapwho, 0x4C) = g_searchID - Random(3); int layer = Random(2); Hang(t, layer, x, y); if (Random(2)) Hang(t, layer, (x + 2) & 31, y); return t; }
++static void RandomThings(int n) { ClearMaps(); g_count = 0; while (n-- > 0) { Thing* t = Put(g_flags[Random(sizeof g_flags / 4)], Random(32), Random(16), 0.25f * Random(40)); t->Pass = Random(4) != 0; } }
++// what the search has to hand on, in its order: everything with all bits of the mask, each thing once, that passes the filter
++static int Wanted(Box area, unsigned long mask, Thing** found)
+ {
+- long periods[]={1,3,60};long frames[]={-16,0,1,16};U64 ids[]={0,1,((U64)1<<32)+1,((U64)1<<63)+1000};float positions[]={-3.75f,-0.5f,0,8.25f};
+- CThingCreatureBase parent;parent.pos=C3DVector(positions[posindex],positions[3-posindex],16);parent.uid=ids[(clock/4)%4];parent.type=2;parent.dead=false;parent.fov=fov!=0;
+- CThing override_thing;override_thing.pos=parent.pos;override_thing.pos.Z=128;float distances[]={0,0,3,4,5};override_thing.pos.X+=distances[over];override_thing.uid=17;override_thing.type=1;override_thing.dead=seed!=0;
+- CThingPhysical candidate;candidate.pos=C3DVector(64,32,16);candidate.uid=18;candidate.type=(found==1||found==3)?2:1;candidate.dead=found>=3;
+- CThing old;old.pos=parent.pos;old.pos.X+=(current==2?4:0);old.uid=19;old.type=1;old.dead=seed!=0;
+- CTCTargetingBase obj;obj.parent=&parent;obj.ScriptOverrideIgnoreEverything=ignore!=0;obj.PNearestInterestingThing.item=current?&old:0;obj.PScriptOverrideInterestingThing.item=over?&override_thing:0;obj.set_value=0;
+- expected_parent=&parent;search_result=found?&candidate:0;volume_ok=vol!=0;layer_ok=layer!=0;frame_value=frames[clock%4];period_value=periods[clock/16];
+- failed=0;tn=0;trace[0]=0;world_calls=frame_calls=search_calls=volume_calls=map_calls=layer_calls=fov_calls=set_calls=contains_calls=0;
+- I64 signed_id=(parent.uid>>63)?-(I64)(~parent.uid)-1:(I64)parent.uid;I64 sum=signed_id+frame_value;bool due=(sum/period_value)*period_value==sum;
+- bool work=due&&!ignore;bool use_override=work&&over&&distances[over]<4;
+- CThing*best=found?&candidate:0;bool check_volume=work&&!use_override&&best&&!candidate.dead;
+- if(check_volume&&(!volume_ok||!layer_ok))best=0;
+- bool check_fov=work&&!use_override&&current&&(!best||best->type!=2);
+- long ox=(long)old.pos.X,oy=(long)old.pos.Y;long px=(long)parent.pos.X,py=(long)parent.pos.Y;
+- bool keep=check_fov&&fov&&ox>=px-4&&oy>=py-4&&ox<px+4&&oy<py+4;
+- CThing*expected=(current?&old:0);int expected_sets=0;if(use_override){expected=&override_thing;expected_sets=1;}else if(work&&!keep){expected=best;expected_sets=1;}
+- obj.UpdateNearestInterestingThing();CHECK(!failed);CHECK(obj.PNearestInterestingThing.item==expected);CHECK(set_calls==expected_sets);CHECK(frame_calls==1);CHECK(search_calls==(work&&!use_override?1:0));CHECK(volume_calls==(check_volume?1:0));CHECK(map_calls==(check_volume&&vol?1:0));CHECK(layer_calls==2*map_calls);CHECK(world_calls==1+map_calls);CHECK(fov_calls==(check_fov?1:0));CHECK(contains_calls==(check_fov&&fov?1:0));
+- char expected_trace[64]="Wf";if(use_override)strcat(expected_trace,"S");else if(work){strcat(expected_trace,"Q");if(check_volume){strcat(expected_trace,"V");if(vol)strcat(expected_trace,"WMLL");}if(check_fov){strcat(expected_trace,"F");if(fov)strcat(expected_trace,"C");}if(!keep)strcat(expected_trace,"S");}CHECK(strcmp(trace,expected_trace)==0);CHECK(obj.PScriptOverrideInterestingThing.item==(over?&override_thing:0));CHECK(obj.parent==&parent);CHECK(parent.uid==ids[(clock/4)%4]);
++    int n = 0, i; for (i = 0; i < g_count; ++i) g_things[i].Seen = false;
++    for (int m = 0; m < 2; ++m) { Box b = Clip(&g_maps[m], area); if (b.X1 == 0) continue; for (int l = 0; l < 2; ++l) { int s = (int)g_layers[l].ScaleShift; for (long y = b.Y0 >> s; y <= (b.Y1 - 1) >> s; ++y) for (long x = b.X0 >> s; x <= (b.X1 - 1) >> s; ++x) for (Node* p = g_cells[m][l][y * (16 >> s) + x]; p; p = p->Next) { Thing* t = (Thing*)At<void*>(p->Who, 4); if (t->Seen) continue; t->Seen = true; if ((At<unsigned long>(t, 0x6C) & mask) == mask && t->Pass) found[n++] = t; } } }
++    return n;
++}
++static float Square(const float* a, const float* b) { float x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2]; return x * x + y * y + z * z; }
++static Thing* Nearest(const float* from, Box area, unsigned long mask) { Thing* found[24]; int n = Wanted(area, mask, found); Thing* best = 0; for (int i = 0; i < n; ++i) if (!best || !(Square(best->Pos, from) < Square(found[i]->Pos, from))) best = found[i]; return best; }
++static void After(int searches, unsigned long before) { CHECK(g_searches == searches && g_searchID == before + searches && g_lookups == (unsigned long)searches && g_scanned == (searches ? 0ul : 7ul)); CHECK(At<char*>(g_tools, 0x10) == At<char*>(g_tools, 0x0C)); for (int i = 0; i < g_count; ++i) CHECK(At<unsigned long>(g_things[i].Mapwho, 0x4C) <= g_searchID); g_lookups = 0; g_scanned = 7; }
++#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@PositionOf@4")
++static char g_self[0x40]; static Thing g_parent, g_old, g_override; static long g_frame; static bool g_volume, g_layer, g_fov; static char g_world[4], g_worldMap[4]; static void* g_worldTable[16]; static Thing* g_set; static int g_sets, g_navs, g_volumes, g_fovs; static Thing* g_found;
++extern "C" long g_fps; long g_fps = 1;
++#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_g_fps")
++extern "C" const void* __fastcall Tools(const void* self) { CHECK(self == g_self); return g_tools; }
++#pragma comment(linker, "/alternatename:?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ=@Tools@4")
++extern "C" void* __fastcall World(const void* self) { CHECK(self == g_self); return g_world; }
++#pragma comment(linker, "/alternatename:?GetWorld@CTCBase@@IBEAAVCWorld@@XZ=@World@4")
++extern "C" long __fastcall Frame() { return g_frame; }
++#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=@Frame@0")
++static void* __fastcall WorldMap(void* world) { CHECK(world == g_world); return g_worldMap; }
++extern "C" long __fastcall NavigationLayer(const void* map, void*, const float* pos, const void* thing) { CHECK(map == g_worldMap && thing == 0); ++g_navs; if (pos == g_parent.Pos) return 5; CHECK(g_found && pos == g_found->Pos); return g_layer ? 5 : 6; }
++#pragma comment(linker, "/alternatename:?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PBVCThing@@@Z=@NavigationLayer@16")
++extern "C" Thing* __fastcall Item(const void* pointer) { return At<Thing*>(pointer, 4); }
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@4")
++extern "C" void __fastcall SetTarget(void* self, void*, Thing* t) { CHECK(self == g_self); ++g_sets; g_set = t; }
++#pragma comment(linker, "/alternatename:?SetPNearestInterestingThing@CTCTargetingBase@@IAEXPAVCThing@@@Z=@SetTarget@12")
++extern "C" bool __fastcall InFov(const void* creature, void*, const Thing* t, bool head) { CHECK(creature == &g_parent && t == &g_old && !head); ++g_fovs; return g_fov; }
++#pragma comment(linker, "/alternatename:?IsThingInFOV@CThingCreatureBase@@QBE_NABVCThing@@_N@Z=@InFov@16")
++extern "C" bool __fastcall Contains(const Box* b, void*, const long* p) { return p[0] >= b->X0 && p[1] >= b->Y0 && p[0] < b->X1 && p[1] < b->Y1; }
++#pragma comment(linker, "/alternatename:?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z=@Contains@12")
++extern "C" void* __fastcall MakeVolume(void* f, void*, const Thing* t, bool b) { CHECK(t == &g_parent && !b); return f; }
++#pragma comment(linker, "/alternatename:??0CThingFilter_IsInSameVolumeContextAsThing@@QAE@ABVCThing@@_N@Z=@MakeVolume@16")
++extern "C" bool __fastcall SameVolume(const void*, void*, const Thing* t) { CHECK(t == g_found); ++g_volumes; return g_volume; }
++#pragma comment(linker, "/alternatename:??RCThingFilter_IsInSameVolumeContextAsThing@@QBE_NABVCThing@@@Z=@SameVolume@12")
++// each filter looks at one bit of the thing's own answer, and no filter may see a thing that is not a physical thing
++static int g_answer[24]; static bool Ask(int n, const Thing* t) { int i = t - g_things; CHECK(i >= 0 && i < g_count && (At<unsigned long>(t, 0x6C) & 3) == 3); CHECK((g_answer[i] & ((1 << n) - 1)) == (1 << n) - 1); return (g_answer[i] >> n & 1) != 0; }
++extern "C" bool __fastcall Interesting(const void* f, void*, const Thing* t) { CHECK(At<Thing*>(f, 0) == &g_parent); return Ask(0, t); }
++extern "C" bool __fastcall CreatureFov(const void* f, void*, const Thing* t) { CHECK(At<Thing*>(f, 0) == &g_parent && !At<bool>(f, 4)); return Ask(1, t); }
++extern "C" bool __fastcall Perceptible(const void*, void*, const Thing* t) { return Ask(2, t); }
++#pragma comment(linker, "/alternatename:??RCThingFilter_IsInterestingToCreature@@QBE_NABVCThing@@@Z=@Interesting@12")
++#pragma comment(linker, "/alternatename:??RCThingFilter_IsInCreatureFOV@@QBE_NABVCThing@@@Z=@CreatureFov@12")
++#pragma comment(linker, "/alternatename:??RCThingFilter_IsPerceptible@@QBE_NABVCThing@@@Z=@Perceptible@12")
++extern "C" void __fastcall Function(void* self);
++#pragma comment(linker, "/alternatename:@Function@4=?UpdateNearestInterestingThing@CTCTargetingBase@@MAEXXZ")
++int main()
++{
++    g_searchID = 10; g_worldTable[0x34 / 4] = (void*)WorldMap; At<void**>(g_world, 0) = g_worldTable; int n, reached[6] = { 0 };
++    for (n = 0; n < 30000; ++n) {
++        static const long fps[] = { 1, 3, 60 }; static const float far_off[] = { 0, 3, 3.75f, 4, 5 };
++        RandomThings(Random(9)); for (int i = 0; i < g_count; ++i) { g_answer[i] = Random(4) ? 7 : Random(8); g_things[i].Pass = g_answer[i] == 7; At<unsigned char>(&g_things[i], 0x10) = (unsigned char)Random(4); if (Random(6) == 0) At<unsigned char>(&g_things[i], 0x91) |= 1; }
++        MakeThing(&g_parent, 0xF); g_parent.Pos[0] = Random(140) * 0.25f - 2; g_parent.Pos[1] = Random(80) * 0.25f - 2; g_parent.Pos[2] = 3; __int64 id = ((__int64)(Random(9) - 4) << 32) + Random(200) - 100; At<__int64>(&g_parent, 0x18) = id;
++        MakeThing(&g_old, 3); g_old.Pos[0] = g_parent.Pos[0] + Random(14) - 7; g_old.Pos[1] = g_parent.Pos[1] + Random(14) - 7; MakeThing(&g_override, 3); memcpy(g_override.Pos, g_parent.Pos, 12); g_override.Pos[Random(2)] += far_off[Random(5)]; g_override.Pos[2] = 99;
++        bool old = Random(3) != 0, over = Random(4) == 0, ignore = Random(8) == 0; g_volume = Random(4) != 0; g_layer = Random(4) != 0; g_fov = Random(4) != 0; g_frame = Random(300) - 100; g_fps = fps[Random(3) ? 0 : Random(3)];
++        memset(g_self, 0, sizeof g_self); At<Thing*>(g_self, 4) = &g_parent; At<bool>(g_self, 0xC) = ignore; At<Thing*>(g_self, 0xD + 4) = old ? &g_old : 0; At<Thing*>(g_self, 0x15 + 4) = over ? &g_override : 0;
++        long cx = (long)g_parent.Pos[0], cy = (long)g_parent.Pos[1]; Box area = { cx - 4, cy - 4, cx + 4, cy + 4 }; Thing* want = 0; int sets = 0, searches = 0, volumes = 0, navs = 0, fovs = 0; g_found = 0;
++        float dx = g_override.Pos[0] - g_parent.Pos[0], dy = g_override.Pos[1] - g_parent.Pos[1];
++        if ((id + g_frame) % g_fps == 0 && !ignore) {
++            if (over && dx * dx + dy * dy < 16) { want = &g_override; sets = 1; ++reached[0]; }
++            else {
++                searches = 1; want = g_found = Nearest(g_parent.Pos, area, 3);
++                if (want && !(At<unsigned char>(want, 0x91) & 1)) { volumes = 1; if (g_volume) navs = 2; if (!g_volume || !g_layer) want = 0; else ++reached[1]; }
++                long o[2] = { (long)g_old.Pos[0], (long)g_old.Pos[1] }; sets = 1; if (old && !(want && At<unsigned char>(want, 0x10) == 2)) { fovs = 1; if (g_fov && Contains(&area, 0, o)) { sets = 0; ++reached[2]; } else ++reached[3]; } else ++reached[4];
++            }
++        } else ++reached[5];
++        g_sets = g_volumes = g_navs = g_fovs = 0; unsigned long before = g_searchID; Function(g_self); CHECK(g_sets == sets && (!sets || g_set == want)); CHECK(g_volumes == volumes && g_navs == navs && g_fovs == fovs); After(searches, before); if (searches) CHECK(!memcmp(&g_area, &area, sizeof area));
++    }
++    for (n = 0; n < 6; ++n) CHECK(reached[n] > 100);
++    ClearMaps(); g_count = 0; Put(1, 9, 9, 3); Thing* far_one = Put(3, 11, 9, 3); Put(0xE, 9, 9, 3);      // the nearer ones are not physical things
++    memset(g_self, 0, sizeof g_self); At<Thing*>(g_self, 4) = &g_parent; g_parent.Pos[0] = g_parent.Pos[1] = 9; for (n = 0; n < 3; ++n) g_answer[n] = 7; g_fps = 1; g_volume = g_layer = true; g_found = far_one; g_set = 0; Function(g_self); CHECK(g_set == far_one);
++    printf(g_fails ? "007f5ae0_TEST FAIL\n" : "007f5ae0_TEST PASS\n");
++    return g_fails ? 1 : 0;
+ }
+-int main(){int cases=0;for(int c=0;c<48;++c)for(int i=0;i<2;++i)for(int o=0;o<5;++o)for(int f=0;f<5;++f)for(int v=0;v<2;++v)for(int l=0;l<2;++l)for(int t=0;t<3;++t)for(int a=0;a<2;++a)for(int p=0;p<4;++p)for(int s=0;s<2;++s){one(c,i,o,f,v,l,t,a,p,s);if(failed){printf("007f5ae0_TEST FAIL line%d case%d\n",line_failed,cases);return 1;}++cases;}if(cases!=460800)return 2;puts("007f5ae0_TEST PASS");return 0;}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/8d/NCreatureModeCModeJackOfBladesFlash_ExtinguishFlames_008dcb60_test.cpp b/rebuild/tests/00/8d/NCreatureModeCModeJackOfBladesFlash_ExtinguishFlames_008dcb60_test.cpp
+--- a/rebuild/tests/00/8d/NCreatureModeCModeJackOfBladesFlash_ExtinguishFlames_008dcb60_test.cpp
++++ b/rebuild/tests/00/8d/NCreatureModeCModeJackOfBladesFlash_ExtinguishFlames_008dcb60_test.cpp
+@@ -1,170 +1,58 @@
+-// Behaviour test for 008dcb60: body copied from src/008dcb60.cpp (CModeJackOfBladesFlash::ExtinguishFlames), callees stubbed.
+-#include "fable_compiler.h"
+-#include <cstdio>
+-#include <cstring>
+-#include <cstdlib>
+-static int fails = 0;
+-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
+-static int g_frees = 0; static void* g_lastFreed = 0;
+-static void myfree(void* p) { ++g_frees; g_lastFreed = p; free(p); }
+-class CTCBase { public: };
+-class CThing;
+-struct CInterfaceMap {
+-    struct SEntry { long type; CTCBase* component; };
+-    SEntry* first;
+-    SEntry* last;
+-    SEntry* LowerBound(const long& type)
+-    {
+-        SEntry* it = first;
+-        while (it != last && it->type < type) ++it;
+-        return it;
+-    }
+-};
+-static long g_removed[16]; static CThing* g_removedThing[16]; static int g_removeCount = 0;
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];
+-    CInterfaceMap m_interfaces;
+-    unsigned char _pad4c[0x91 - 0x4c];
+-    unsigned char m_flags91;
+-    unsigned long HasTC(long interfaceType) const
+-    {
+-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
+-    }
+-    template <class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
+-    {
+-        CInterfaceMap* map = &m_interfaces;
+-        CInterfaceMap::SEntry* it = map->LowerBound(long(interfaceType + 0));
+-        if (it == map->last || interfaceType < it->type)
+-            it = map->last;
+-        return (T*)it->component;
+-    }
+-    void RemoveTC(long interfaceType) { g_removed[g_removeCount] = interfaceType; g_removedThing[g_removeCount++] = this; }
+-};
+-class CThingCreatureBase : public CThing { public: };
+-struct CBaseIntelligentPointer {
+-    void*   __vftable;
+-    CThing* m_pItem;
+-    CThing* GetPItem() const { return m_pItem; }
+-};
+-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
++// Behaviour test for 0x008DCB60, NCreatureMode::CModeJackOfBladesFlash::ExtinguishFlames: the burning effect (component 0x89) goes from the target, when it lives and is the thing that the creature perceives, and from every living AI creature (type flags 0x1F, all five bits) but the creature itself. Runs the row's object with its copy of the search.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++static int g_fails;
++#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
++template<class T> static T& At(const void* object, int offset) { return *(T*)((char*)object + offset); }
++static unsigned int g_random = 1;
++static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
++// the thing: type number +0x10, unique id +0x18, type flags +0x6C, life and scan bits +0x91; the rest belongs to the test
++enum { ALIVE_AND_SCANNED = 0x0C };
++struct Thing { char Object[0x1A0]; float Pos[3]; bool Pass; void* Mapwho[0x20]; bool Seen; };
++static Thing g_things[24]; static int g_count;
++static const unsigned long g_flags[] = { 0, 1, 3, 7, 0xB, 0xE, 0xF, 0x17, 0x1E, 0x1F, 0x47, 0x80, 0x87, 0x800, 0x805, 0x806, 0x807, 0x887, 0x1F | 0x800, 0x8007, 0xFFFFFFFFu, 0xFFFFF7FFu, 0xFFFFFF7Fu, 0xFFFFFFEFu };
++static void MakeThing(Thing* t, unsigned long flags) { memset(t, 0, sizeof *t); At<unsigned long>(t, 0x6C) = flags; At<unsigned char>(t, 0x91) = ALIVE_AND_SCANNED; t->Pass = true; }
++static char g_heap[0x40000]; static unsigned int g_top; static int g_on, g_mallocs, g_frees;      // the heap of the function: every block filled, every block given back once
++extern "C" void* __cdecl malloc(unsigned int size) { char* p = g_heap + g_top + 8; g_top += (size + 23) & ~7u; if (g_top > sizeof g_heap) exit(3); *(unsigned int*)(p - 8) = 0x600D; memset(p, 0x5B, size); if (g_on) ++g_mallocs; return p; }
++extern "C" void __cdecl free(void* p) { if (!g_on || !p) return; CHECK(((unsigned int*)p)[-2] == 0x600D); ((unsigned int*)p)[-2] = 0xDEAD; ++g_frees; }
++static unsigned int g_bottom; static void FreshHeap() { if (!g_bottom) g_bottom = g_top + 0x4000; g_top = g_bottom; g_mallocs = g_frees = 0; g_on = 1; }
++static void HeapIsEmpty() { g_on = 0; CHECK(g_mallocs == g_frees); }
++// the list of all things, as PeekClassList hands it on
++struct Link { Link* Next; Link* Previous; Thing* Data; }; static Link g_links[25]; static Link* g_all = g_links; static char g_tools[0x18];
++extern "C" const void* __fastcall ClassList(const void* tools) { CHECK(tools == g_tools); return &g_all; }
++#pragma comment(linker, "/alternatename:?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ=@ClassList@4")
++static void Chain() { for (int i = 0; i <= g_count; ++i) { g_links[i].Next = &g_links[i == g_count ? 0 : i + 1]; g_links[i].Previous = &g_links[i ? i - 1 : g_count]; g_links[i].Data = i ? &g_things[i - 1] : 0; } }
++static bool IsScanned(const Thing* t) { unsigned char b = At<unsigned char>(t, 0x91); return (b & 4) && (b & 8) && !(b & 1) && !(b & 0x20); }
++static void RandomList(int n) { for (g_count = 0; g_count < n; ++g_count) { Thing* t = &g_things[g_count]; MakeThing(t, g_flags[Random(sizeof g_flags / 4)]); t->Pass = Random(4) != 0; if (Random(4) == 0) At<unsigned char>(t, 0x91) = (unsigned char)Random(64); } Chain(); }
++static int Wanted(unsigned long mask, Thing** found) { int n = 0; for (int i = 0; i < g_count; ++i) if (IsScanned(&g_things[i]) && (At<unsigned long>(&g_things[i], 0x6C) & mask) == mask && g_things[i].Pass) found[n++] = &g_things[i]; return n; }
++static char g_self[0xA0], g_world[0x40], g_eyes[4]; static Thing g_creature, g_target, g_other; static Thing* g_perceived; static int g_looks; static Thing* g_removed[32]; static int g_removals;
++extern "C" Thing* __fastcall Item(const void* pointer) { return At<Thing*>(pointer, 4); }
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@4")
++extern "C" Thing* __fastcall Perceived(const void* eyes) { CHECK(eyes == g_eyes); ++g_looks; return g_perceived; }
++#pragma comment(linker, "/alternatename:?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ=@Perceived@4")
++extern "C" void* __fastcall World(const void* self) { CHECK(self == g_self); return g_world; }
++#pragma comment(linker, "/alternatename:?GetWorld@CModeBase@CTCCreatureModeManager@@QBEAAVCWorld@@XZ=@World@4")
++extern "C" void __fastcall RemovePart(Thing* t, void*, int type) { CHECK(type == 0x89); if (g_removals < 32) g_removed[g_removals] = t; ++g_removals; }
++#pragma comment(linker, "/alternatename:?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z=@RemovePart@12")
++extern "C" bool __fastcall IsNot(const void* f, void*, const Thing* t) { CHECK(At<Thing*>(f, 0) == &g_creature); CHECK(IsScanned(t) && (At<unsigned long>(t, 0x6C) & 0x1F) == 0x1F); return t->Pass; }
++#pragma comment(linker, "/alternatename:??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z=@IsNot@12")
++extern "C" void __fastcall Function(void* self);
++#pragma comment(linker, "/alternatename:@Function@4=?ExtinguishFlames@CModeJackOfBladesFlash@NCreatureMode@@AAEXXZ")
++struct Part { int Type; void* Component; }; static Part g_parts[9];
++static void Run(int target, int perceived, bool can_see)
+ {
+-    if (p.GetPItem() != 0) {
+-        if (!(p.GetPItem()->m_flags91 & 1))
+-            return true;
+-    }
+-    return false;
++    Thing* want[40]; int n = 0, looks = 0; At<Thing*>(g_self, 0x7C) = &g_creature; At<Thing*>(g_self, 0x80 + 4) = target ? &g_target : 0; At<void*>(g_world, 0x20) = g_tools;
++    MakeThing(&g_creature, 0x1F); MakeThing(&g_target, 0x1F); MakeThing(&g_other, 0x1F); if (target == 2) At<unsigned char>(&g_target, 0x91) |= 1; g_perceived = perceived == 0 ? 0 : perceived == 1 ? &g_target : &g_other; if (perceived == 3) At<unsigned char>(&g_other, 0x91) |= 1;
++    int below = Random(5), above = Random(5); for (int i = 0; i < below + 1 + above; ++i) { g_parts[i].Type = 0x34 + 3 * (i - below); g_parts[i].Component = i == below ? g_eyes : (void*)0x66; }
++    At<Part*>(&g_creature, 0x44) = g_parts; At<Part*>(&g_creature, 0x48) = g_parts + below + 1 + above; At<unsigned long>(&g_creature, 0x24) = can_see ? 1u << (0x34 - 32) : ~(1u << (0x34 - 32));
++    if (target == 1 && can_see) { looks = perceived == 1 || perceived == 2 ? 2 : 1; if (perceived == 1) want[n++] = &g_target; }
++    n += Wanted(0x1F, want + n); g_looks = g_removals = 0; FreshHeap(); Function(g_self); HeapIsEmpty(); CHECK(g_looks == looks && g_removals == n); for (int k = 0; k < n && k < 32; ++k) CHECK(g_removed[k] == want[k]);
+ }
+-static CThing* g_perceived = 0; static int g_perceivedCalls = 0;
+-struct CTCPerception : CTCBase {
+-    CThing* GetPerceivedThing() { ++g_perceivedCalls; return g_perceived; }
+-};
+-template <class T> struct vector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    ~vector() { if (_M_start) myfree(_M_start); }
+-    unsigned long size() const { return _M_finish - _M_start; }
+-    T& operator[](unsigned long i) { return _M_start[i]; }
+-};
+-struct CThingFilter_NearCreature {
+-    CThingCreatureBase* PCreature;
+-    CThingFilter_NearCreature(CThingCreatureBase* creature) : PCreature(creature) { }
+-};
+-static CThing* g_found[4]; static int g_foundCount = 0; static CThingCreatureBase* g_filterCreature = 0;
+-class CThingSearchTools { public:
+-    template <class F> void GetAllThings(const F& filter, vector<CThing*>& things)
+-    {
+-        g_filterCreature = filter.PCreature;
+-        if (g_foundCount) {
+-            things._M_start = (CThing**)malloc(g_foundCount * sizeof(CThing*));
+-            for (int i = 0; i < g_foundCount; ++i) things._M_start[i] = g_found[i];
+-            things._M_finish = things._M_start + g_foundCount;
+-            things._M_end_of_storage = things._M_finish;
+-        }
+-    }
+-};
+-class CWorld { public: unsigned char _pad00[0x20]; CThingSearchTools* ThingSearchTools; };
+-static CWorld g_world; static CThingSearchTools g_tools;
+-struct CModeJackOfBladesFlash {
+-    unsigned char           _pad00[0x68];
+-    long                    Timer;
+-    long                    BurnCounter;
+-    unsigned char           Filter[0xc];
+-    CThingCreatureBase*     PCreature;
+-    CBaseIntelligentPointer PTarget;
+-    CBaseIntelligentPointer PEmitter;
+-    CBaseIntelligentPointer PSpotLight;
+-    CWorld* GetWorld() { return &g_world; }
+-    void ExtinguishFlames();
+-};
+-
+-void CModeJackOfBladesFlash::ExtinguishFlames()
+-{
+-    if (IS_THING_ALIVE(PTarget) && PCreature->HasTC(0x34)) {
+-        CTCPerception* perception = PCreature->GetTC<CTCPerception>(0x34);
+-        CThing* perceived = perception->GetPerceivedThing();
+-        if (perceived && !(perceived->m_flags91 & 1)) {
+-            CThing* target = perception->GetPerceivedThing();
+-            if (PTarget.GetPItem() == target)
+-                PTarget.GetPItem()->RemoveTC(0x89);
+-        }
+-    }
+-    {
+-        CThingFilter_NearCreature filter(PCreature);
+-        vector<CThing*> things;
+-        CWorld* world = GetWorld();
+-        world->ThingSearchTools->GetAllThings(filter, things);
+-        long count = things.size();
+-        for (long i = 0; i < count; ++i) {
+-            CThing* thing = things[i];
+-            if (thing && !(thing->m_flags91 & 1))
+-                thing->RemoveTC(0x89);
+-        }
+-    }
+-}
+-static CThingCreatureBase g_creature; static CInterfaceMap::SEntry g_entries[2]; static CTCPerception g_perception;
+-static CThing g_target, g_other, g_dead;
+-static void Reset() { g_removeCount = 0; g_perceivedCalls = 0; g_frees = 0; g_filterCreature = 0; }
+ int main()
+ {
+-    g_world.ThingSearchTools = &g_tools;
+-    memset(&g_creature, 0, sizeof(g_creature)); memset(&g_target, 0, sizeof(g_target)); memset(&g_other, 0, sizeof(g_other)); memset(&g_dead, 0, sizeof(g_dead));
+-    g_dead.m_flags91 = 1;
+-    g_entries[0].type = 0x10; g_entries[1].type = 0x34; g_entries[1].component = &g_perception;
+-    g_creature.m_interfaces.first = g_entries; g_creature.m_interfaces.last = g_entries + 2;
+-    g_creature.m_presentBits[0x34 >> 5] |= 1UL << (0x34 & 31);
+-    unsigned char raw[sizeof(CModeJackOfBladesFlash)]; memset(raw, 0, sizeof(raw));
+-    CModeJackOfBladesFlash* m = (CModeJackOfBladesFlash*)raw;
+-    m->PCreature = &g_creature;
+-    // 1: target alive, perceived == target -> target flames removed, then the search finds two things (one dead)
+-    Reset(); m->PTarget.m_pItem = &g_target; g_perceived = &g_target;
+-    g_found[0] = &g_other; g_found[1] = &g_dead; g_found[2] = 0; g_foundCount = 3;
+-    m->ExtinguishFlames();
+-    CHECK(g_removeCount == 2); CHECK(g_removedThing[0] == &g_target); CHECK(g_removed[0] == 0x89);
+-    CHECK(g_removedThing[1] == &g_other); CHECK(g_removed[1] == 0x89);
+-    CHECK(g_perceivedCalls == 2); CHECK(g_filterCreature == &g_creature); CHECK(g_frees == 1);
+-    // 2: perceived differs from the target -> no target removal
+-    Reset(); g_perceived = &g_other; g_foundCount = 0;
+-    m->ExtinguishFlames();
+-    CHECK(g_removeCount == 0); CHECK(g_perceivedCalls == 2); CHECK(g_frees == 0);
+-    // 3: perceived dead -> one perception call only
+-    Reset(); g_perceived = &g_dead;
+-    m->ExtinguishFlames();
+-    CHECK(g_removeCount == 0); CHECK(g_perceivedCalls == 1);
+-    // 4: no target -> perception never asked; the search still runs
+-    Reset(); m->PTarget.m_pItem = 0; g_perceived = &g_target; g_found[0] = &g_other; g_foundCount = 1;
+-    m->ExtinguishFlames();
+-    CHECK(g_removeCount == 1); CHECK(g_removedThing[0] == &g_other); CHECK(g_perceivedCalls == 0); CHECK(g_frees == 1);
+-    // 5: dead target
+-    Reset(); m->PTarget.m_pItem = &g_dead; g_foundCount = 0;
+-    m->ExtinguishFlames();
+-    CHECK(g_removeCount == 0); CHECK(g_perceivedCalls == 0);
+-    // 6: creature without the perception component
+-    Reset(); m->PTarget.m_pItem = &g_target; g_creature.m_presentBits[0x34 >> 5] = 0;
+-    m->ExtinguishFlames();
+-    CHECK(g_removeCount == 0); CHECK(g_perceivedCalls == 0);
+-    if (fails == 0) printf("008dcb60_TEST PASS\n"); else printf("008dcb60_TEST FAIL\n");
+-    return fails;
+-}
+\ No newline at end of file
++    int n; for (n = 0; n < 6000; ++n) { RandomList(Random(20)); Run(Random(3), Random(4), Random(4) != 0); }
++    MakeThing(&g_things[0], 0xF); MakeThing(&g_things[1], 0x1F); MakeThing(&g_things[2], 0x1E); MakeThing(&g_things[3], 3); g_count = 4; Chain(); Run(0, 0, false); CHECK(g_removals == 1 && g_removed[0] == &g_things[1]);      // a creature that is no AI creature keeps its flames
++    printf(g_fails ? "008dcb60_TEST FAIL\n" : "008dcb60_TEST PASS\n");
++    return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/91/CAIStateGroupBirdStartled_IsRunnable_00914650_test.cpp b/rebuild/tests/00/91/CAIStateGroupBirdStartled_IsRunnable_00914650_test.cpp
+--- a/rebuild/tests/00/91/CAIStateGroupBirdStartled_IsRunnable_00914650_test.cpp
++++ b/rebuild/tests/00/91/CAIStateGroupBirdStartled_IsRunnable_00914650_test.cpp
+@@ -1,42 +1,87 @@
+-// Behaviour test for CAIStateGroup_BirdStartled::IsRunnable (0x00914650), a portable model of the row. Only a bird on the A* navigator
+-// can be startled. It searches the rough box of half-size ceil(2.5) = 3 cells round its cell for a creature that is neither a dead
+-// creature (type 13) nor of the bird's own def. The final distance test compares the bird with itself, as the original does, so it
+-// always passes: finding such a creature is enough.
++// Behaviour test for 0x00914650, CAIStateGroup_BirdStartled::IsRunnable: a bird on the A* navigator is startled when the box of ceil(2.5) = 3 round it holds a creature (type flags 0xF, all four bits) that is no dead creature (type 13) and has another definition than the bird. Runs the row's object with its copy of the search.
+ #include <stdio.h>
+-#include <math.h>
+-const unsigned long NAVIGATOR_TYPE_A_STAR = 3;
+-struct Thing { float X, Y; unsigned char Type; unsigned long DefGlobalIndex; };
+-struct Bird { Thing self; unsigned long NavigatorType; const Thing* others; int count; };
+-static bool IsRunnable(const Bird& b)
++#include <stdlib.h>
++#include <string.h>
++static int g_fails;
++#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
++template<class T> static T& At(const void* object, int offset) { return *(T*)((char*)object + offset); }
++static unsigned int g_random = 1;
++static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
++// the thing: type number +0x10, unique id +0x18, type flags +0x6C, life and scan bits +0x91; the rest belongs to the test
++enum { ALIVE_AND_SCANNED = 0x0C };
++struct Thing { char Object[0x1A0]; float Pos[3]; bool Pass; void* Mapwho[0x20]; bool Seen; };
++static Thing g_things[24]; static int g_count;
++static const unsigned long g_flags[] = { 0, 1, 3, 7, 0xB, 0xE, 0xF, 0x17, 0x1E, 0x1F, 0x47, 0x80, 0x87, 0x800, 0x805, 0x806, 0x807, 0x887, 0x1F | 0x800, 0x8007, 0xFFFFFFFFu, 0xFFFFF7FFu, 0xFFFFFF7Fu, 0xFFFFFFEFu };
++static void MakeThing(Thing* t, unsigned long flags) { memset(t, 0, sizeof *t); At<unsigned long>(t, 0x6C) = flags; At<unsigned char>(t, 0x91) = ALIVE_AND_SCANNED; t->Pass = true; }
++extern "C" const float* __fastcall PositionOf(const Thing* t) { return t->Pos; }
++// a world of two maps side by side, 16 x 16 each, with two layers of cells (2 and 8 units wide); a thing stands in one or two cells
++struct Node { void* Who; Node* Next; Node* Previous; void* Cell; };
++struct Level { long Size, Width, Height, ScaleShift, Things; }; struct Layer { long Size, ScaleShift; unsigned long Used, Unused; };
++struct Vec { char* First; char* Last; char* End; }; struct Box { long X0, Y0, X1, Y1; };
++struct Map { void* Table; Vec Levels; void* Manager; Vec Cells; Box Area; long Things; };
++static Node* g_cells[2][2][64]; static Node g_nodes[64]; static int g_used; static Level g_levels[2]; static Vec g_rows[2][2]; static Map g_maps[2]; static Map* g_list[2];
++extern "C" { Layer g_layers[2] = { { 2, 1, 0, 0 }, { 8, 3, 0, 0 } }; long g_maxLayers = 2; unsigned long g_lookups, g_scanned = 7, g_searchID; }
++#pragma comment(linker, "/alternatename:?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B=_g_layers")
++#pragma comment(linker, "/alternatename:?MaxLayers@NThingMap@@3JA=_g_maxLayers")
++#pragma comment(linker, "/alternatename:?NoLookups@CThingSearchTools@@2KA=_g_lookups")
++#pragma comment(linker, "/alternatename:?NoThingsScanned@CThingSearchTools@@2KA=_g_scanned")
++#pragma comment(linker, "/alternatename:?SearchID@CThingSearchTools@@2KA=_g_searchID")
++static char g_tools[0x18]; static int g_searches; static Box g_area;
++extern "C" void __fastcall MapsInArea(const void* tools, void*, const Box* area, Vec* maps) { CHECK(tools == g_tools && maps == (Vec*)(g_tools + 0xC) && maps->First == maps->Last); ++g_searches; g_area = *area; maps->First = (char*)g_list; maps->Last = maps->End = (char*)(g_list + 2); }
++#pragma comment(linker, "/alternatename:?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z=@MapsInArea@16")
++static Box Clip(const Map* map, const Box& a) { Box r = { a.X0 > map->Area.X0 ? a.X0 : map->Area.X0, a.Y0 > map->Area.Y0 ? a.Y0 : map->Area.Y0, a.X1 < map->Area.X1 ? a.X1 : map->Area.X1, a.Y1 < map->Area.Y1 ? a.Y1 : map->Area.Y1 }; if (r.X0 >= r.X1 || r.Y0 >= r.Y1) { Box none = { 0, 0, 0, 0 }; return none; } r.X0 -= map->Area.X0; r.X1 -= map->Area.X0; r.Y0 -= map->Area.Y0; r.Y1 -= map->Area.Y0; return r; }
++extern "C" Box* __fastcall ClipToMap(const void* tools, void*, Box* result, const Map* map, const Box* area) { CHECK(tools == g_tools); *result = Clip(map, *area); return result; }
++#pragma comment(linker, "/alternatename:?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z=@ClipToMap@20")
++static void Hang(Thing* t, int layer, int x, int y) { int m = x >= 16, s = (int)g_layers[layer].ScaleShift, w = 16 >> s; Node** cell = &g_cells[m][layer][(y >> s) * w + ((x & 15) >> s)]; Node* n = &g_nodes[g_used++]; n->Who = t->Mapwho; n->Next = *cell; *cell = n; }
++static void ClearMaps()
+ {
+-    if (b.NavigatorType != NAVIGATOR_TYPE_A_STAR) return false;
+-    long r = (long)ceil(5.0 * 0.5);
+-    long cx = (long)b.self.X, cy = (long)b.self.Y;
+-    const Thing* found = 0;
+-    for (int i = 0; i < b.count; ++i)
+-    {
+-        const Thing& t = b.others[i];
+-        long tx = (long)t.X, ty = (long)t.Y;
+-        if (tx < cx - r || tx > cx + r || ty < cy - r || ty > cy + r) continue;
+-        if (t.Type == 13 || t.DefGlobalIndex == b.self.DefGlobalIndex) continue;
+-        found = &t; break;
+-    }
+-    if (!found) return false;
+-    float dx = b.self.X - b.self.X, dy = b.self.Y - b.self.Y;             // the bird against itself
+-    return dx * dx + dy * dy < 5.0f * 5.0f;
++    memset(g_cells, 0, sizeof g_cells); memset(g_tools, 0, sizeof g_tools); g_used = 0; g_searches = 0;
++    for (int l = 0; l < 2; ++l) { g_levels[l].Size = 16; g_levels[l].Width = g_levels[l].Height = 16 >> g_layers[l].ScaleShift; }
++    for (int m = 0; m < 2; ++m) { Map& p = g_maps[m]; g_list[m] = &p; p.Levels.First = (char*)g_levels; p.Levels.Last = p.Levels.End = (char*)(g_levels + 2); for (int k = 0; k < 2; ++k) { g_rows[m][k].First = (char*)g_cells[m][k]; g_rows[m][k].Last = g_rows[m][k].End = (char*)(g_cells[m][k] + 64); } p.Cells.First = (char*)g_rows[m]; p.Cells.Last = p.Cells.End = (char*)(g_rows[m] + 2); p.Area.X0 = 16 * m; p.Area.X1 = 16 * m + 16; p.Area.Y0 = 0; p.Area.Y1 = 16; }
++}
++// Mapwho: the thing +0x04, the number of the last search +0x4C
++static Thing* Put(unsigned long flags, int x, int y, float z) { Thing* t = &g_things[g_count++]; MakeThing(t, flags); t->Pos[0] = (float)x; t->Pos[1] = (float)y; t->Pos[2] = z; At<void*>(t->Mapwho, 4) = t; At<unsigned long>(t->Mapwho, 0x4C) = g_searchID - Random(3); int layer = Random(2); Hang(t, layer, x, y); if (Random(2)) Hang(t, layer, (x + 2) & 31, y); return t; }
++static void RandomThings(int n) { ClearMaps(); g_count = 0; while (n-- > 0) { Thing* t = Put(g_flags[Random(sizeof g_flags / 4)], Random(32), Random(16), 0.25f * Random(40)); t->Pass = Random(4) != 0; } }
++// what the search has to hand on, in its order: everything with all bits of the mask, each thing once, that passes the filter
++static int Wanted(Box area, unsigned long mask, Thing** found)
++{
++    int n = 0, i; for (i = 0; i < g_count; ++i) g_things[i].Seen = false;
++    for (int m = 0; m < 2; ++m) { Box b = Clip(&g_maps[m], area); if (b.X1 == 0) continue; for (int l = 0; l < 2; ++l) { int s = (int)g_layers[l].ScaleShift; for (long y = b.Y0 >> s; y <= (b.Y1 - 1) >> s; ++y) for (long x = b.X0 >> s; x <= (b.X1 - 1) >> s; ++x) for (Node* p = g_cells[m][l][y * (16 >> s) + x]; p; p = p->Next) { Thing* t = (Thing*)At<void*>(p->Who, 4); if (t->Seen) continue; t->Seen = true; if ((At<unsigned long>(t, 0x6C) & mask) == mask && t->Pass) found[n++] = t; } } }
++    return n;
++}
++static float Square(const float* a, const float* b) { float x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2]; return x * x + y * y + z * z; }
++static Thing* Nearest(const float* from, Box area, unsigned long mask) { Thing* found[24]; int n = Wanted(area, mask, found); Thing* best = 0; for (int i = 0; i < n; ++i) if (!best || !(Square(best->Pos, from) < Square(found[i]->Pos, from))) best = found[i]; return best; }
++static void After(int searches, unsigned long before) { CHECK(g_searches == searches && g_searchID == before + searches && g_lookups == (unsigned long)searches && g_scanned == (searches ? 0ul : 7ul)); CHECK(At<char*>(g_tools, 0x10) == At<char*>(g_tools, 0x0C)); for (int i = 0; i < g_count; ++i) CHECK(At<unsigned long>(g_things[i].Mapwho, 0x4C) <= g_searchID); g_lookups = 0; g_scanned = 7; }
++#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@PositionOf@4")
++#pragma comment(linker, "/alternatename:?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ=@PositionOf@4")
++static char g_self[0x40], g_brain[0x40], g_navigation[4]; static Thing g_bird; static unsigned long g_navigator;
++extern "C" unsigned long g_aStar; unsigned long g_aStar = 3;
++#pragma comment(linker, "/alternatename:?NAVIGATOR_TYPE_A_STAR@@3KB=_g_aStar")
++extern "C" unsigned long __fastcall Navigator(const void* navigation) { CHECK(navigation == g_navigation); return g_navigator; }
++#pragma comment(linker, "/alternatename:?GetNavigatorType@CTCCreatureNavigation@@QBEKXZ=@Navigator@4")
++extern "C" const void* __fastcall Tools(const void* self) { CHECK(self == g_self); return g_tools; }
++#pragma comment(linker, "/alternatename:?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ=@Tools@4")
++extern "C" bool __fastcall Function(void* self);
++#pragma comment(linker, "/alternatename:@Function@4=?IsRunnable@CAIStateGroup_BirdStartled@@UAE_NXZ")
++struct Part { int Type; void* Component; }; static Part g_parts[9];
++static void Bird(float x, float y)
++{
++    MakeThing(&g_bird, 0x1F); g_bird.Pos[0] = x; g_bird.Pos[1] = y; g_bird.Pos[2] = 3; At<unsigned short>(&g_bird, 0x8C) = 7; At<void*>(g_self, 4) = g_brain; At<Thing*>(g_brain, 0x18) = &g_bird;
++    int below = Random(4), above = Random(5); for (int i = 0; i < below + 1 + above; ++i) { g_parts[i].Type = 7 + 2 * (i - below); g_parts[i].Component = i == below ? g_navigation : (void*)0x66; }
++    At<Part*>(&g_bird, 0x44) = g_parts; At<Part*>(&g_bird, 0x48) = g_parts + below + 1 + above; At<unsigned long>(&g_bird, 0x20) = 1u << 7;
+ }
+ int main()
+ {
+-    int bad = 0;
+-    Thing near_villager = { 12.0f, 10.0f, 4, 77 }, far_villager = { 40.0f, 10.0f, 4, 77 };
+-    Thing dead = { 11.0f, 10.0f, 13, 77 }, other_bird = { 10.0f, 11.0f, 4, 5 };
+-    Thing a[] = { near_villager }, b[] = { far_villager, dead, other_bird };
+-    Bird bird = { { 10.0f, 10.0f, 4, 5 }, 3, a, 1 };
+-    if (!IsRunnable(bird)) ++bad;                                            // scared by a nearby living creature
+-    bird.NavigatorType = 1;
+-    if (IsRunnable(bird)) ++bad;                                             // not the A* navigator
+-    bird.NavigatorType = 3; bird.others = b; bird.count = 3;
+-    if (IsRunnable(bird)) ++bad;                                             // only far, dead or same-def things
+-    printf(bad ? "00914650_TEST FAIL\n" : "00914650_TEST PASS\n");
+-    return bad ? 1 : 0;
+-}
+\ No newline at end of file
++    g_searchID = 10; int n, yes = 0, no = 0;
++    for (n = 0; n < 8000; ++n) {
++        RandomThings(Random(9)); Bird(Random(140) * 0.25f - 2, Random(80) * 0.25f - 2); g_navigator = Random(8) ? 3 : Random(6);
++        for (int i = 0; i < g_count; ++i) { Thing* t = &g_things[i]; int type = Random(4) ? 2 : 13, definition = Random(4) ? 8 + Random(3) : 7; At<unsigned char>(t, 0x10) = (unsigned char)type; At<unsigned short>(t, 0x8C) = (unsigned short)definition; t->Pass = type != 13 && definition != 7; }
++        long cx = (long)g_bird.Pos[0], cy = (long)g_bird.Pos[1]; Box area = { cx - 3, cy - 3, cx + 3, cy + 3 }; bool want = g_navigator == 3 && Nearest(g_bird.Pos, area, 0xF) != 0; unsigned long before = g_searchID;
++        CHECK(Function(g_self) == want); After(g_navigator == 3, before); if (g_navigator == 3) { CHECK(!memcmp(&g_area, &area, sizeof area)); ++(want ? yes : no); }
++    }
++    CHECK(yes > 500 && no > 500); g_navigator = 3; Bird(9, 9);
++    ClearMaps(); g_count = 0; Put(7, 9, 9, 3); Put(0xB, 10, 9, 3); Put(0xE, 9, 10, 3); CHECK(!Function(g_self));      // none of them is a creature
++    ClearMaps(); g_count = 0; Put(0xF, 9, 9, 3); CHECK(Function(g_self));
++    printf(g_fails ? "00914650_TEST FAIL\n" : "00914650_TEST PASS\n");
++    return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/94/CAIStateGroupGoToPub_GetObjectWithScriptName_00947eb0_test.cpp b/rebuild/tests/00/94/CAIStateGroupGoToPub_GetObjectWithScriptName_00947eb0_test.cpp
+--- a/rebuild/tests/00/94/CAIStateGroupGoToPub_GetObjectWithScriptName_00947eb0_test.cpp
++++ b/rebuild/tests/00/94/CAIStateGroupGoToPub_GetObjectWithScriptName_00947eb0_test.cpp
+@@ -1,19 +1,55 @@
+-// Behaviour test for CAIStateGroup_GoToPub::GetObjectWithScriptName (0x00947EB0):
+-// pick the item at a random index, or null when the list is empty.
+-#include <cstdio>
+-static int pick(int count, int index)
++// Behaviour test for 0x00947EB0, CAIStateGroup_GoToPub::GetObjectWithScriptName: one random object (type flags 0x807, all four bits) of the things with the script name, or none. Runs the row's object with its copy of the search.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++static int g_fails;
++#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
++template<class T> static T& At(const void* object, int offset) { return *(T*)((char*)object + offset); }
++static unsigned int g_random = 1;
++static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
++// the thing: type number +0x10, unique id +0x18, type flags +0x6C, life and scan bits +0x91; the rest belongs to the test
++enum { ALIVE_AND_SCANNED = 0x0C };
++struct Thing { char Object[0x1A0]; float Pos[3]; bool Pass; void* Mapwho[0x20]; bool Seen; };
++static Thing g_things[24]; static int g_count;
++static const unsigned long g_flags[] = { 0, 1, 3, 7, 0xB, 0xE, 0xF, 0x17, 0x1E, 0x1F, 0x47, 0x80, 0x87, 0x800, 0x805, 0x806, 0x807, 0x887, 0x1F | 0x800, 0x8007, 0xFFFFFFFFu, 0xFFFFF7FFu, 0xFFFFFF7Fu, 0xFFFFFFEFu };
++static void MakeThing(Thing* t, unsigned long flags) { memset(t, 0, sizeof *t); At<unsigned long>(t, 0x6C) = flags; At<unsigned char>(t, 0x91) = ALIVE_AND_SCANNED; t->Pass = true; }
++static char g_heap[0x40000]; static unsigned int g_top; static int g_on, g_mallocs, g_frees;      // the heap of the function: every block filled, every block given back once
++extern "C" void* __cdecl malloc(unsigned int size) { char* p = g_heap + g_top + 8; g_top += (size + 23) & ~7u; if (g_top > sizeof g_heap) exit(3); *(unsigned int*)(p - 8) = 0x600D; memset(p, 0x5B, size); if (g_on) ++g_mallocs; return p; }
++extern "C" void __cdecl free(void* p) { if (!g_on || !p) return; CHECK(((unsigned int*)p)[-2] == 0x600D); ((unsigned int*)p)[-2] = 0xDEAD; ++g_frees; }
++static unsigned int g_bottom; static void FreshHeap() { if (!g_bottom) g_bottom = g_top + 0x4000; g_top = g_bottom; g_mallocs = g_frees = 0; g_on = 1; }
++static void HeapIsEmpty() { g_on = 0; CHECK(g_mallocs == g_frees); }
++// the list of all things, as PeekClassList hands it on
++struct Link { Link* Next; Link* Previous; Thing* Data; }; static Link g_links[25]; static Link* g_all = g_links; static char g_tools[0x18];
++extern "C" const void* __fastcall ClassList(const void* tools) { CHECK(tools == g_tools); return &g_all; }
++#pragma comment(linker, "/alternatename:?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ=@ClassList@4")
++static void Chain() { for (int i = 0; i <= g_count; ++i) { g_links[i].Next = &g_links[i == g_count ? 0 : i + 1]; g_links[i].Previous = &g_links[i ? i - 1 : g_count]; g_links[i].Data = i ? &g_things[i - 1] : 0; } }
++static bool IsScanned(const Thing* t) { unsigned char b = At<unsigned char>(t, 0x91); return (b & 4) && (b & 8) && !(b & 1) && !(b & 0x20); }
++static void RandomList(int n) { for (g_count = 0; g_count < n; ++g_count) { Thing* t = &g_things[g_count]; MakeThing(t, g_flags[Random(sizeof g_flags / 4)]); t->Pass = Random(4) != 0; if (Random(4) == 0) At<unsigned char>(t, 0x91) = (unsigned char)Random(64); } Chain(); }
++static int Wanted(unsigned long mask, Thing** found) { int n = 0; for (int i = 0; i < g_count; ++i) if (IsScanned(&g_things[i]) && (At<unsigned long>(&g_things[i], 0x6C) & mask) == mask && g_things[i].Pass) found[n++] = &g_things[i]; return n; }
++static char g_self[0x40]; static unsigned long g_seed; struct Str { const char* Text; }; static int g_strings;
++extern "C" const void* __fastcall Tools(const void* self) { CHECK(self == g_self); return g_tools; }
++#pragma comment(linker, "/alternatename:?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ=@Tools@4")
++extern "C" unsigned long* __fastcall Seed(const void* self) { CHECK(self == g_self); return &g_seed; }
++#pragma comment(linker, "/alternatename:?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ=@Seed@4")
++extern "C" unsigned long __fastcall Ror13(unsigned long v) { return v >> 13 | v << 19; }
++#pragma comment(linker, "/alternatename:?GFROR13@@YIJK@Z=@Ror13@4")
++extern "C" Str* __fastcall CopyStr(Str* self, void*, const Str* x) { ++g_strings; self->Text = x->Text; return self; }
++extern "C" void __fastcall FreeStr(Str* self) { --g_strings; self->Text = 0; }
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@CopyStr@12")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeStr@4")
++extern "C" bool __fastcall HasName(const Str* f, void*, const Thing* t) { CHECK(f->Text && !strcmp(f->Text, "pub") && g_strings == 1); CHECK(IsScanned(t) && (At<unsigned long>(t, 0x6C) & 0x807) == 0x807); return t->Pass; }
++#pragma comment(linker, "/alternatename:??RCThingFilter_HasScriptName@@QBE_NABVCThing@@@Z=@HasName@12")
++extern "C" Thing* __fastcall Function(void* self, void*, const Str* name);
++#pragma comment(linker, "/alternatename:@Function@12=?GetObjectWithScriptName@CAIStateGroup_GoToPub@@IAEPAVCThingObject@@ABVCCharString@@@Z")
++static void Run()
+ {
+-    if (count == 0) return -1;
+-    for (int i = 0; i < count; ++i) {
+-        if (index == 0) return i;
+-        --index;
+-    }
+-    return -1;
++    Str name = { "pub" }; Thing* found[24]; int n = Wanted(0x807, found); unsigned long old = g_seed, next = Ror13(old * 0x24A1 + 0x24DF);
++    FreshHeap(); Thing* r = Function(g_self, 0, &name); HeapIsEmpty(); CHECK(g_mallocs == n + 1 && g_strings == 0); CHECK(r == (n ? found[next % n] : 0)); CHECK(g_seed == (n ? next : old));
+ }
+ int main()
+ {
+-    if (pick(0, 0) != -1) { std::printf("00947eb0_TEST FAIL\n"); return 1; }
+-    if (pick(4, 0) != 0 || pick(4, 2) != 2 || pick(4, 3) != 3) { std::printf("00947eb0_TEST FAIL\n"); return 1; }
+-    std::printf("00947eb0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    int n; for (n = 0; n < 6000; ++n) { RandomList(Random(20)); g_seed = g_random; Run(); }
++    for (n = 0; n < 3; ++n) { MakeThing(&g_things[0], 7); MakeThing(&g_things[1], n == 1 ? 0x807 : 0x806); MakeThing(&g_things[2], 0x800); MakeThing(&g_things[3], n ? 0xFFF : 0x87); g_count = 4; Chain(); Run(); }      // a game object (7) that is no object is never the answer
++    printf(g_fails ? "00947eb0_TEST FAIL\n" : "00947eb0_TEST PASS\n");
++    return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/95/CAIStateGroupHoverWanderAroundThing_IsRunnable_00959800_test.cpp b/rebuild/tests/00/95/CAIStateGroupHoverWanderAroundThing_IsRunnable_00959800_test.cpp
+--- a/rebuild/tests/00/95/CAIStateGroupHoverWanderAroundThing_IsRunnable_00959800_test.cpp
++++ b/rebuild/tests/00/95/CAIStateGroupHoverWanderAroundThing_IsRunnable_00959800_test.cpp
+@@ -1,41 +1,93 @@
+-// Behaviour test for 0x00959800 CAIStateGroup_HoverWanderAroundThing::IsRunnable: alive thing -> true untouched; otherwise prefer a
+-// random dead creature (inline GFRandom), else a random object (GFRandom), else false.
+-#include <cstdio>
+-#include <vector>
+-struct Thing { bool Dead; int id; };
+-static unsigned long g_seed;
+-static long GFROR13(unsigned long v) { return (long)((v >> 13) | (v << 19)); }
+-static unsigned long GFRandom(unsigned long range, unsigned long* seed)
++// Behaviour test for 0x00959800, CAIStateGroup_HoverWanderAroundThing::IsRunnable: true when the thing to hover round is alive; else a random dead creature (type flags 0x87) in the box of 10 round the creature becomes that thing, else a random object (type flags 0x807), else false. Runs the row's object with its two copies of the search.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++static int g_fails;
++#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
++template<class T> static T& At(const void* object, int offset) { return *(T*)((char*)object + offset); }
++static unsigned int g_random = 1;
++static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
++// the thing: type number +0x10, unique id +0x18, type flags +0x6C, life and scan bits +0x91; the rest belongs to the test
++enum { ALIVE_AND_SCANNED = 0x0C };
++struct Thing { char Object[0x1A0]; float Pos[3]; bool Pass; void* Mapwho[0x20]; bool Seen; };
++static Thing g_things[24]; static int g_count;
++static const unsigned long g_flags[] = { 0, 1, 3, 7, 0xB, 0xE, 0xF, 0x17, 0x1E, 0x1F, 0x47, 0x80, 0x87, 0x800, 0x805, 0x806, 0x807, 0x887, 0x1F | 0x800, 0x8007, 0xFFFFFFFFu, 0xFFFFF7FFu, 0xFFFFFF7Fu, 0xFFFFFFEFu };
++static void MakeThing(Thing* t, unsigned long flags) { memset(t, 0, sizeof *t); At<unsigned long>(t, 0x6C) = flags; At<unsigned char>(t, 0x91) = ALIVE_AND_SCANNED; t->Pass = true; }
++extern "C" const float* __fastcall PositionOf(const Thing* t) { return t->Pos; }
++static char g_heap[0x40000]; static unsigned int g_top; static int g_on, g_mallocs, g_frees;      // the heap of the function: every block filled, every block given back once
++extern "C" void* __cdecl malloc(unsigned int size) { char* p = g_heap + g_top + 8; g_top += (size + 23) & ~7u; if (g_top > sizeof g_heap) exit(3); *(unsigned int*)(p - 8) = 0x600D; memset(p, 0x5B, size); if (g_on) ++g_mallocs; return p; }
++extern "C" void __cdecl free(void* p) { if (!g_on || !p) return; CHECK(((unsigned int*)p)[-2] == 0x600D); ((unsigned int*)p)[-2] = 0xDEAD; ++g_frees; }
++static unsigned int g_bottom; static void FreshHeap() { if (!g_bottom) g_bottom = g_top + 0x4000; g_top = g_bottom; g_mallocs = g_frees = 0; g_on = 1; }
++static void HeapIsEmpty() { g_on = 0; CHECK(g_mallocs == g_frees); }
++// a world of two maps side by side, 16 x 16 each, with two layers of cells (2 and 8 units wide); a thing stands in one or two cells
++struct Node { void* Who; Node* Next; Node* Previous; void* Cell; };
++struct Level { long Size, Width, Height, ScaleShift, Things; }; struct Layer { long Size, ScaleShift; unsigned long Used, Unused; };
++struct Vec { char* First; char* Last; char* End; }; struct Box { long X0, Y0, X1, Y1; };
++struct Map { void* Table; Vec Levels; void* Manager; Vec Cells; Box Area; long Things; };
++static Node* g_cells[2][2][64]; static Node g_nodes[64]; static int g_used; static Level g_levels[2]; static Vec g_rows[2][2]; static Map g_maps[2]; static Map* g_list[2];
++extern "C" { Layer g_layers[2] = { { 2, 1, 0, 0 }, { 8, 3, 0, 0 } }; long g_maxLayers = 2; unsigned long g_lookups, g_scanned = 7, g_searchID; }
++#pragma comment(linker, "/alternatename:?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B=_g_layers")
++#pragma comment(linker, "/alternatename:?MaxLayers@NThingMap@@3JA=_g_maxLayers")
++#pragma comment(linker, "/alternatename:?NoLookups@CThingSearchTools@@2KA=_g_lookups")
++#pragma comment(linker, "/alternatename:?NoThingsScanned@CThingSearchTools@@2KA=_g_scanned")
++#pragma comment(linker, "/alternatename:?SearchID@CThingSearchTools@@2KA=_g_searchID")
++static char g_tools[0x18]; static int g_searches; static Box g_area;
++extern "C" void __fastcall MapsInArea(const void* tools, void*, const Box* area, Vec* maps) { CHECK(tools == g_tools && maps == (Vec*)(g_tools + 0xC) && maps->First == maps->Last); ++g_searches; g_area = *area; maps->First = (char*)g_list; maps->Last = maps->End = (char*)(g_list + 2); }
++#pragma comment(linker, "/alternatename:?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z=@MapsInArea@16")
++static Box Clip(const Map* map, const Box& a) { Box r = { a.X0 > map->Area.X0 ? a.X0 : map->Area.X0, a.Y0 > map->Area.Y0 ? a.Y0 : map->Area.Y0, a.X1 < map->Area.X1 ? a.X1 : map->Area.X1, a.Y1 < map->Area.Y1 ? a.Y1 : map->Area.Y1 }; if (r.X0 >= r.X1 || r.Y0 >= r.Y1) { Box none = { 0, 0, 0, 0 }; return none; } r.X0 -= map->Area.X0; r.X1 -= map->Area.X0; r.Y0 -= map->Area.Y0; r.Y1 -= map->Area.Y0; return r; }
++extern "C" Box* __fastcall ClipToMap(const void* tools, void*, Box* result, const Map* map, const Box* area) { CHECK(tools == g_tools); *result = Clip(map, *area); return result; }
++#pragma comment(linker, "/alternatename:?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z=@ClipToMap@20")
++static void Hang(Thing* t, int layer, int x, int y) { int m = x >= 16, s = (int)g_layers[layer].ScaleShift, w = 16 >> s; Node** cell = &g_cells[m][layer][(y >> s) * w + ((x & 15) >> s)]; Node* n = &g_nodes[g_used++]; n->Who = t->Mapwho; n->Next = *cell; *cell = n; }
++static void ClearMaps()
+ {
+-    *seed = *seed * 0x24a1 + 0x24df;
+-    *seed = GFROR13(*seed);
+-    if (range != 0) return *seed % range;
+-    return 0;
++    memset(g_cells, 0, sizeof g_cells); memset(g_tools, 0, sizeof g_tools); g_used = 0; g_searches = 0;
++    for (int l = 0; l < 2; ++l) { g_levels[l].Size = 16; g_levels[l].Width = g_levels[l].Height = 16 >> g_layers[l].ScaleShift; }
++    for (int m = 0; m < 2; ++m) { Map& p = g_maps[m]; g_list[m] = &p; p.Levels.First = (char*)g_levels; p.Levels.Last = p.Levels.End = (char*)(g_levels + 2); for (int k = 0; k < 2; ++k) { g_rows[m][k].First = (char*)g_cells[m][k]; g_rows[m][k].Last = g_rows[m][k].End = (char*)(g_cells[m][k] + 64); } p.Cells.First = (char*)g_rows[m]; p.Cells.Last = p.Cells.End = (char*)(g_rows[m] + 2); p.Area.X0 = 16 * m; p.Area.X1 = 16 * m + 16; p.Area.Y0 = 0; p.Area.Y1 = 16; }
++}
++// Mapwho: the thing +0x04, the number of the last search +0x4C
++static Thing* Put(unsigned long flags, int x, int y, float z) { Thing* t = &g_things[g_count++]; MakeThing(t, flags); t->Pos[0] = (float)x; t->Pos[1] = (float)y; t->Pos[2] = z; At<void*>(t->Mapwho, 4) = t; At<unsigned long>(t->Mapwho, 0x4C) = g_searchID - Random(3); int layer = Random(2); Hang(t, layer, x, y); if (Random(2)) Hang(t, layer, (x + 2) & 31, y); return t; }
++static void RandomThings(int n) { ClearMaps(); g_count = 0; while (n-- > 0) { Thing* t = Put(g_flags[Random(sizeof g_flags / 4)], Random(32), Random(16), 0.25f * Random(40)); t->Pass = Random(4) != 0; } }
++// what the search has to hand on, in its order: everything with all bits of the mask, each thing once, that passes the filter
++static int Wanted(Box area, unsigned long mask, Thing** found)
++{
++    int n = 0, i; for (i = 0; i < g_count; ++i) g_things[i].Seen = false;
++    for (int m = 0; m < 2; ++m) { Box b = Clip(&g_maps[m], area); if (b.X1 == 0) continue; for (int l = 0; l < 2; ++l) { int s = (int)g_layers[l].ScaleShift; for (long y = b.Y0 >> s; y <= (b.Y1 - 1) >> s; ++y) for (long x = b.X0 >> s; x <= (b.X1 - 1) >> s; ++x) for (Node* p = g_cells[m][l][y * (16 >> s) + x]; p; p = p->Next) { Thing* t = (Thing*)At<void*>(p->Who, 4); if (t->Seen) continue; t->Seen = true; if ((At<unsigned long>(t, 0x6C) & mask) == mask && t->Pass) found[n++] = t; } } }
++    return n;
++}
++static float Square(const float* a, const float* b) { float x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2]; return x * x + y * y + z * z; }
++static Thing* Nearest(const float* from, Box area, unsigned long mask) { Thing* found[24]; int n = Wanted(area, mask, found); Thing* best = 0; for (int i = 0; i < n; ++i) if (!best || !(Square(best->Pos, from) < Square(found[i]->Pos, from))) best = found[i]; return best; }
++static void After(int searches, unsigned long before) { CHECK(g_searches == searches && g_searchID == before + searches && g_lookups == (unsigned long)searches && g_scanned == (searches ? 0ul : 7ul)); CHECK(At<char*>(g_tools, 0x10) == At<char*>(g_tools, 0x0C)); for (int i = 0; i < g_count; ++i) CHECK(At<unsigned long>(g_things[i].Mapwho, 0x4C) <= g_searchID); g_lookups = 0; g_scanned = 7; }
++#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@PositionOf@4")
++static char g_self[0x40], g_brain[0x40], g_world[0x40]; static Thing g_creature, g_old; static unsigned long g_seed; static int g_pointers;
++extern "C" void* __fastcall World(const void* self) { CHECK(self == g_self); return g_world; }
++#pragma comment(linker, "/alternatename:?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ=@World@4")
++extern "C" unsigned long* __fastcall Seed(const void* world) { CHECK(world == g_world); return &g_seed; }
++#pragma comment(linker, "/alternatename:?GetWorldSeed@CWorld@@QBEPAKXZ=@Seed@4")
++extern "C" unsigned long __fastcall Ror13(unsigned long v) { return v >> 13 | v << 19; }
++#pragma comment(linker, "/alternatename:?GFROR13@@YIJK@Z=@Ror13@4")
++extern "C" Thing* __fastcall Item(const void* pointer) { return At<Thing*>(pointer, 4); }
++extern "C" void* __fastcall MakePointer(void* pointer) { ++g_pointers; At<Thing*>(pointer, 4) = 0; return pointer; }
++extern "C" void __fastcall FreePointer(void* pointer) { --g_pointers; At<Thing*>(pointer, 4) = (Thing*)0x66; }
++extern "C" void __fastcall SetItem(void* pointer, void*, Thing* t) { CHECK(g_pointers == 1); At<Thing*>(pointer, 4) = t; }
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@4")
++#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@MakePointer@4")
++#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@FreePointer@4")
++#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetItem@12")
++extern "C" bool __fastcall Function(void* self);
++#pragma comment(linker, "/alternatename:@Function@4=?IsRunnable@CAIStateGroup_HoverWanderAroundThing@@UAE_NXZ")
++static bool Run(int old, float x, float y)
++{
++    MakeThing(&g_creature, 0x1F); g_creature.Pos[0] = x; g_creature.Pos[1] = y; At<void*>(g_self, 4) = g_brain; At<Thing*>(g_brain, 0x18) = &g_creature; At<void*>(g_world, 0x20) = g_tools; MakeThing(&g_old, 7); if (old == 2) At<unsigned char>(&g_old, 0x91) |= 1; At<Thing*>(g_self, 0x1C + 4) = old ? &g_old : 0;
++    long cx = (long)x, cy = (long)y; Box area = { cx - 10, cy - 10, cx + 10, cy + 10 }; Thing* dead[24]; Thing* objects[24]; int d = Wanted(area, 0x87, dead), o = Wanted(area, 0x807, objects); unsigned long seed = g_seed, next = Ror13(seed * 0x24A1 + 0x24DF), before = g_searchID;
++    bool want = old == 1 || d || o; Thing* thing = old == 1 || !(d || o) ? (old ? &g_old : 0) : d ? dead[next % d] : objects[next % o];
++    FreshHeap(); bool r = Function(g_self); HeapIsEmpty(); CHECK(r == want && At<Thing*>(g_self, 0x1C + 4) == thing && g_pointers == 0); CHECK(g_seed == (old != 1 && (d || o) ? next : seed)); After(old == 1 ? 0 : 2, before); if (old != 1) CHECK(!memcmp(&g_area, &area, sizeof area)); return r;
+ }
+-struct Model {
+-    Thing* PThing;
+-    std::vector<Thing*> objects, dead;
+-    bool IsRunnable()
+-    {
+-        if (PThing != 0 && !PThing->Dead) return true;
+-        if (!dead.empty()) { PThing = dead[GFRandom((unsigned long)dead.size(), &g_seed)]; return true; }
+-        if (!objects.empty()) { PThing = objects[GFRandom((unsigned long)objects.size(), &g_seed)]; return true; }
+-        return false;
+-    }
+-};
+ int main()
+ {
+-    Thing a = {false, 1}, d = {true, 2}, o1 = {false, 3}, o2 = {false, 4}, c1 = {true, 5}, c2 = {true, 6};
+-    Model m; m.PThing = &a; m.objects.push_back(&o1);
+-    bool ok = m.IsRunnable() && m.PThing == &a;
+-    m.PThing = &d; g_seed = 1;
+-    ok = ok && m.IsRunnable() && m.PThing == &o1 && g_seed == (unsigned long)GFROR13(1 * 0x24a1 + 0x24df);
+-    m.PThing = &d; m.objects.push_back(&o2); m.dead.push_back(&c1); m.dead.push_back(&c2); g_seed = 7;
+-    unsigned long s = 7, idx = GFRandom(2, &s);
+-    ok = ok && m.IsRunnable() && m.PThing == (idx ? &c2 : &c1);
+-    Model e; e.PThing = 0; ok = ok && !e.IsRunnable() && e.PThing == 0;
+-    unsigned long z = 5; ok = ok && GFRandom(0, &z) == 0;
+-    if (!ok) { std::printf("00959800_TEST FAIL\n"); return 1; }
+-    std::printf("00959800_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    g_searchID = 10; int n;
++    for (n = 0; n < 6000; ++n) { RandomThings(Random(20)); for (int i = 0; i < g_count; ++i) g_things[i].Pass = true; g_seed = g_random; Run(Random(6) ? 2 * Random(2) : 1, Random(140) * 0.25f - 2, Random(80) * 0.25f - 2); }
++    ClearMaps(); g_count = 0; Put(7, 9, 9, 3); Put(0x0F, 10, 9, 3); Put(0x806, 9, 9, 3); Put(0x47, 9, 9, 3); CHECK(!Run(0, 9, 9));      // game objects that are neither an object nor a dead creature
++    ClearMaps(); g_count = 0; Put(7, 9, 9, 3); Put(0x807, 12, 9, 3); CHECK(Run(0, 9, 9));
++    printf(g_fails ? "00959800_TEST FAIL\n" : "00959800_TEST PASS\n");
++    return g_fails ? 1 : 0;
++}

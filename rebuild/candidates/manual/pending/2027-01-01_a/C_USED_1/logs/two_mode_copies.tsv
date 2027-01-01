@@ -1,0 +1,19 @@
+row	copy	size	home	result_against_home	modes_handled	modes_missing	refers_to_it
+006773f0	??$Transfer@VCDefString@@@CPersistContext@@QAEXPBDAAVCDefString@@@Z	60	007e3aa0	differs	2,3	0,1,4	nothing
+006773f0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z	67	004107c0	differs	2,3	0,1,4	nothing
+006773f0	??$Transfer@W4ETutorialCategory@@@CPersistContext@@QAEXPBDAAW4ETutorialCategory@@@Z	65	-	no home	2,3	0,1,4	nothing
+006bc290	??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z	67	004107c0	differs	2,3	0,1,4	nothing
+0074c5f0	??$Transfer@VCDefString@@@CPersistContext@@QAEXPBDAAVCDefString@@@Z	60	007e3aa0	differs	2,3	0,1,4	nothing
+0074c5f0	??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z	65	004110b0	differs	2,3	0,1,4	nothing
+0077ce00	??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z	67	004107c0	differs	2,3	0,1,4	nothing
+0077ce00	??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z	65	004110b0	differs	2,3	0,1,4	nothing
+0077ce00	??$Transfer@M@CPersistContext@@QAEXPBDAAM@Z	65	004107e0	differs	2,3	0,1,4	nothing
+007b1f10	??$Transfer@M@CPersistContext@@QAEXPBDAAM@Z	65	004107e0	differs	2,3	0,1,4	nothing
+007b1f10	??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z	65	004110b0	differs	2,3	0,1,4	nothing
+007b5740	??$Transfer@VCDefString@@@CPersistContext@@QAEXPBDAAVCDefString@@@Z	60	007e3aa0	differs	2,3	0,1,4	nothing
+007b5740	??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z	67	004107c0	differs	2,3	0,1,4	nothing
+007b7d20	??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z	67	004107c0	differs	2,3	0,1,4	nothing
+007d0070	??$Transfer@M@CPersistContext@@QAEXPBDAAM@Z	65	004107e0	differs	2,3	0,1,4	nothing
+007d0a40	??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z	65	004110b0	differs	2,3	0,1,4	nothing
+007d0a40	??$Transfer@M@CPersistContext@@QAEXPBDAAM@Z	65	004107e0	differs	2,3	0,1,4	nothing
+007e81b0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z	67	004107c0	differs	2,3	0,1,4	nothing

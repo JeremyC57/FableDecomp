@@ -1,0 +1,21 @@
+HEAD                           007f5ae0:FAIL 007f67c0:FAIL 007f68b0:FAIL 00914650:FAIL 00959800:FAIL 00947eb0:FAIL 008dcb60:FAIL 0075e4c0:FAIL
+any bit                        007f5ae0:FAIL 007f67c0:FAIL 007f68b0:FAIL 00914650:FAIL 00959800:FAIL 00947eb0:FAIL 008dcb60:FAIL
+mask of the base class         007f5ae0:FAIL 007f67c0:FAIL 007f68b0:FAIL 00914650:FAIL 00959800:FAIL 00947eb0:FAIL 008dcb60:FAIL
+first layer only               007f5ae0:FAIL 007f67c0:FAIL 007f68b0:FAIL 00914650:FAIL 00959800:FAIL
+last row of cells missing      007f5ae0:FAIL 007f67c0:FAIL 007f68b0:FAIL 00914650:FAIL 00959800:FAIL
+no search number               00959800:FAIL
+scan test lost                 00947eb0:FAIL 008dcb60:FAIL
+no binary load                 0075e4c0:FAIL
+vector without binary load     0075e4c0:FAIL
+binary load sets the default   0075e4c0:FAIL
+binary load reads twice        0075e4c0:FAIL
+no binary load                     00676be0:FAIL
+no binary save                     00676be0:FAIL
+save writes in every other mode    00676be0:FAIL
+no name check                      00676be0:FAIL
+two members swapped                00676be0:FAIL
+last member missing                00676be0:FAIL
+another default                    00676be0:FAIL
+bit not written back               00676be0:FAIL
+component set after the bits       00676be0:FAIL
+one bit twice                      00676be0:FAIL

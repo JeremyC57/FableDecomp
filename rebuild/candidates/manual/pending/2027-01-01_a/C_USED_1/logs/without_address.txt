@@ -1,0 +1,47 @@
+Functions of the first 18 rows' new objects that no address is bound to (read in the link lane's object set of 29 December)
+with a home: {'equal': 7} | without an address: 24
+??$ReadType@E@CDataInputStream@@QAEEXZ                                                               | 88 bytes | same form in 41 landed objects, other forms [(86, 8)] | 004b05c0
+??$ReadType@J@CDataInputStream@@QAEJXZ                                                               | 92 bytes | same form in 85 landed objects, other forms [(90, 73)] | 0075e4c0 00b17030 004b05c0
+??0?$CPersistTraits@VC3DVector@@@@QAE@XZ                                                             | 17 bytes | same form in 5 landed objects, other forms [(13, 2)] | 0075e4c0
+??0?$CPersistTraits@VCCharString@@@@QAE@XZ                                                           | 12 bytes | same form in 44 landed objects, other forms [(19, 1)] | 0075e4c0
+??1?$CPersistTraits@M@@QAE@XZ                                                                        | 1 bytes | same form in 4 landed objects, other forms [] | 0075e4c0
+??1?$CPersistTraits@VCCharString@@@@QAE@XZ                                                           | 5 bytes | same form in 45 landed objects, other forms [] | 0075e4c0
+??1?$CPersistTraits@_N@@QAE@XZ                                                                       | 1 bytes | same form in 4 landed objects, other forms [] | 004b05c0
+?GetMeshBank@CWorld@@QAEPAVCMeshDataBank@@XZ                                                         | 4 bytes | same form in 11 landed objects, other forms [] | 0075e4c0
+?GetTypeFlags@CThing@@QBEKXZ                                                                         | 4 bytes | same form in 410 landed objects, other forms [] | 008dcb60
+?IsAlive@CThing@@QBE_NXZ                                                                             | 14 bytes | same form in 126 landed objects, other forms [(11, 3)] | 008dcb60
+?Read@CDataInputStream@@QAEXPAXJ@Z                                                                   | 112 bytes | same form in 211 landed objects, other forms [(100, 93), (108, 42), (96, 3), (99, 9), (119, 1), (95, 3), (100, 1)] | 0075e4c0
+?ReadEBOOL@CDataInputStream@@QAE_NXZ                                                                 | 101 bytes | same form in 40 landed objects, other forms [(91, 4)] | 004b05c0
+?ReadSLONG@CDataInputStream@@QAEJXZ                                                                  | 92 bytes | same form in 127 landed objects, other forms [(90, 36), (98, 1)] | 0075e4c0 00b17030 004b05c0
+?StatGetTypeFlags@CThingAICreature@@SIKXZ                                                            | 6 bytes | same form in 42 landed objects, other forms [(4, 2)] | 007f67c0 007f68b0 008dcb60
+?StatGetTypeFlags@CThingCreatureBase@@SIKXZ                                                          | 6 bytes | same form in 48 landed objects, other forms [(4, 1)] | 00914650
+?StatGetTypeFlags@CThingDeadCreature@@SIKXZ                                                          | 6 bytes | same form in 9 landed objects, other forms [] | 00959800
+?StatGetTypeFlags@CThingObject@@SIKXZ                                                                | 6 bytes | same form in 21 landed objects, other forms [] | 00947eb0 00959800
+?StatGetTypeFlags@CThingPhysical@@SIKXZ                                                              | 6 bytes | same form in 14 landed objects, other forms [] | 007f5ae0
+?TransferBinaryIn@?$CPersistTraits@VCCharString@@@@QAEXAAVCMemoryDataInputStream@@AAVCCharString@@@Z | 36 bytes | same form in 6 landed objects, other forms [(36, 4)] | 0075e4c0 004b05c0
+?TransferBinaryOut@?$CPersistTraits@J@@QAEXAAVCDataOutputStream@@J@Z                                 | 17 bytes | same form in 11 landed objects, other forms [(16, 11)] | 0075e4c0
+?TransferBinaryOut@?$CPersistTraits@M@@QAEXAAVCDataOutputStream@@ABM@Z                               | 19 bytes | same form in 14 landed objects, other forms [] | 0075e4c0
+?TransferBinaryOut@?$CPersistTraits@VCCharString@@@@QAEXAAVCDataOutputStream@@ABVCCharString@@@Z     | 17 bytes | same form in 2 landed objects, other forms [(18, 1)] | 0075e4c0 004b05c0
+?TransferBinaryOut@?$CPersistTraits@_N@@QAEXAAVCDataOutputStream@@AB_N@Z                             | 21 bytes | same form in 5 landed objects, other forms [(20, 1)] | 004b05c0
+?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPBQAVCThin | 4 bytes | same form in 138 landed objects, other forms [] | 007f5ae0 007f67c0 007f68b0 00914650 00959800
+
+The same for 0x00676BE0
+?Read@CDataInputStream@@QAEXPAXJ@Z                                                              112 bytes, same form in 215 landed objects (00995fb0), other form in 152
+?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z                                      15 bytes, same form in 17 landed objects (004e9d34), other form in 0
+?TransferBinaryOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCDataOutputStream@@ABVCDefString@@@Z   19 bytes, same form in 6 landed objects (004ec62f), other form in 0
+??1?$CPersistTraits@M@@QAE@XZ                                                                     1 bytes, same form in 7 landed objects (00b22670), other form in 0
+?TransferBinaryOut@?$CPersistTraits@M@@QAEXAAVCDataOutputStream@@ABM@Z                           19 bytes, same form in 18 landed objects (00b22670), other form in 0
+?TransferBinaryOut@?$CPersistTraits@VCThingComponentSet@@@@QAEXAAVCDataOutputStream@@ABVCThingC  17 bytes, same form in 0 landed objects (-), other form in 0
+??0?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ                                        13 bytes, same form in 1 landed objects (006772d0), other form in 0
+??1?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ                                        26 bytes, same form in 3 landed objects (00450ba0), other form in 0
+?TransferBinaryOut@?$CPersistTraits@J@@QAEXAAVCDataOutputStream@@J@Z                             17 bytes, same form in 15 landed objects (00b22670), other form in 11
+??$ReadType@J@CDataInputStream@@QAEJXZ                                                           92 bytes, same form in 87 landed objects (00995fb0), other form in 73
+?ReadSLONG@CDataInputStream@@QAEJXZ                                                              92 bytes, same form in 129 landed objects (00995fb0), other form in 37
+??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ                                                26 bytes, same form in 0 landed objects (-), other form in 0
+??$Transfer@VCThingComponentSet@@@CPersistContext@@QAEXAAVCThingComponentSet@@@Z                 78 bytes, same form in 0 landed objects (-), other form in 0
+Equal to Fable.exe in bytes and call targets:
+EQUAL 00676b40 78 ??$Transfer@VCThingComponentSet@@@CPersistContext@@QAEXAAVCThingComponentSet@@@Z
+EQUAL 00676a60 17 ?TransferBinaryIn@?$CPersistTraits@VCThingComponentSet@@@@QAEXAAVCMemoryDataInpu
+EQUAL 00676a80 17 ?TransferBinaryOut@?$CPersistTraits@VCThingComponentSet@@@@QAEXAAVCDataOutputStr
+EQUAL 00676ad0 26 ??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ
+EQUAL 00676ac0 13 ??0?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ

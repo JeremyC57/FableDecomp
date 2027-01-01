@@ -1,0 +1,11 @@
+owner	target	X	P	reason
+00401570	00401570	-	-	no landed row: the only place in Fable.exe that can start a function with the bytes of CDataInputStream::Read; no call, jump or stored address leads to it and no table names it
+00406020	00406020	-	-	no landed row: the only place in Fable.exe that can start a function with the bytes of CPersistTraits<CCharString>::TransferBinaryIn; no call, jump or stored address leads to it and no table names it
+004870c0	004870c0	-	-	no landed row: the only place in Fable.exe that can start a function with the bytes of CThing::IsAlive; no call, jump or stored address leads to it and no table names it
+004fae10	004fae10	-	-	no landed row: the only place in Fable.exe that can start a function with the bytes of CThingObject::StatGetTypeFlags; no call, jump or stored address leads to it and no table names it
+00787bbb	00787bbb	-	-	no landed row: the only place in Fable.exe that can start a function with the bytes of the constructor of CPersistTraits<C3DVector>; no call, jump or stored address leads to it and no table names it
+00676a60	00676a60	-	-	no landed row: ?TransferBinaryIn@?$CPersistTraits@VCThingComponentSet@@@@QAEXAAVCMemoryDataInputStream@@AAVCThingComponentSet@@@Z (FableWin.pdb); the copy in 0x00676BE0 is equal; no call, jump or stored address leads to it
+00676a80	00676a80	-	-	no landed row: ?TransferBinaryOut@?$CPersistTraits@VCThingComponentSet@@@@QAEXAAVCDataOutputStream@@ABVCThingComponentSet@@@Z (FableWin.pdb); the copy in 0x00676BE0 is equal; no call, jump or stored address leads to it
+00676af0	00676af0	-	-	no landed row: float transfer with three arguments, the first and the third not read, two binary modes; its name is not known; no call, jump or stored address leads to it
+00676b40	00676b40	-	-	no landed row: one-argument CPersistContext::Transfer<CThingComponentSet> (landed descriptive family); the copy in 0x00676BE0 is equal; no call, jump or stored address leads to it
+00676b90	00676b90	-	-	no landed row: the same with two arguments, the first not read; its name is not known; no call, jump or stored address leads to it

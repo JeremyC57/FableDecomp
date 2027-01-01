@@ -1,0 +1,35 @@
+004b05c0   RELOCATION_MATCH PASS   TransferBoasts
+0075e4c0   RELOCATION_MATCH PASS   OnSerialseLeaf
+007f68b0   RELOCATION_MATCH PASS   GetPBestCreatureForInteractionType
+00914650   RELOCATION_MATCH PASS   IsRunnable
+00959800   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@$$CBVCThingObject@@V?$vector@PBVCThingObject@@V?$allocator@PBVCThingObject@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PBVCThingObject@@V?$allocator@PBVCThingObject@@@std@@@std@@@Z -> 00959380 labelled 'CThingSearchTools::GetPBestThingInRoughArea<CThingFilter_HasTrackName,CThingCompare_Nearest,CThingTrackNode>'
+00959800   RELOCATION_MATCH PASS   IsRunnable
+00b17030   RELOCATION_MATCH PASS   DatabaseSerialise
+0121ee30   WARN RELOC_NAME: _$E2 -> 01229a80 labelled '_global::AtexitDtor_CCharString_at_013bad8c_01229a80'
+0121ee30   RELOCATION_MATCH PASS   CLOSED_STRING_NAME
+01229a80   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013bad8c_01229a80
+00684610   RELOCATION_MATCH PASS   OnSerialise
+007f5ae0   RELOCATION_MATCH PASS   UpdateNearestInterestingThing
+008dcb60   RELOCATION_MATCH PASS   ExtinguishFlames
+00947eb0   RELOCATION_MATCH PASS   GetObjectWithScriptName
+00b0d360   RELOCATION_MATCH PASS   DatabaseSerialise
+00b1a870   RELOCATION_MATCH PASS   DatabaseSerialise
+0121ee50   WARN RELOC_NAME: _$E5 -> 01229a90 labelled '_global::AtexitDtor_CCharString_at_013bad90_01229a90'
+0121ee50   RELOCATION_MATCH PASS   LINE_STRING_NAME
+01229a90   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013bad90_01229a90
+00676be0   RELOCATION_MATCH PASS   Transfer
+007f67c0   WARN SHARED_HEADER_AVAILABLE CThingFilter_CanSeeEachOther (engine/CThingFilter_CanSeeEachOther.h)
+007f67c0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind4 (engine/CFilter_Bind4.h)
+007f67c0   RELOCATION_MATCH PASS   GetPBestCreatureForInteractionTypeWithinRangeLimit
+0121ee50   WARN RELOC_NAME: _$E5 -> 01229a90 labelled '_global::AtexitDtor_CCharString_at_013bad90_01229a90'
+0121ee50   RELOCATION_MATCH PASS   LINE_STRING_NAME
+01229a90   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013bad90_01229a90
+00761c00   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00761c00   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00761c00   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableComponent (engine/CPersistContext_TransferableComponent.h)
+00761c00   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00761c00   RELOCATION_MATCH PASS   OnSerialise
+0121ee30   WARN RELOC_NAME: _$E2 -> 01229a80 labelled '_global::AtexitDtor_CCharString_at_013bad8c_01229a80'
+0121ee30   RELOCATION_MATCH PASS   CLOSED_STRING_NAME
+01229a80   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013bad8c_01229a80
+strict leaf + headers: 23 / 23 MATCH or RELOCATION_MATCH with PASS

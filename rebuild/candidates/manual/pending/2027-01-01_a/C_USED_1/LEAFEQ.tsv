@@ -1,0 +1,14 @@
+address	head_leaf	new_leaf	map_old	map_new
+004b05c0	?TransferBoasts@CQuestManager@@QAEXAAVCPersistContext@@@Z	?TransferBoasts@CQuestManager@@QAEXAAVCPersistContext@@@Z
+00676be0	?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z	?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z
+0075e4c0	?OnSerialseLeaf@CTCCameraPointScriptedSpline@@UAEXAAVCPersistContext@@@Z	?OnSerialseLeaf@CTCCameraPointScriptedSpline@@UAEXAAVCPersistContext@@@Z
+007f5ae0	?UpdateNearestInterestingThing@CTCTargetingBase@@MAEXXZ	?UpdateNearestInterestingThing@CTCTargetingBase@@MAEXXZ
+007f67c0	?GetPBestCreatureForInteractionTypeWithinRangeLimit@CTCTargetingAI@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@MM@Z	?GetPBestCreatureForInteractionTypeWithinRangeLimit@CTCTargetingAI@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@MM@Z
+007f68b0	?GetPBestCreatureForInteractionType@CTCTargetingAI@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@@Z	?GetPBestCreatureForInteractionType@CTCTargetingAI@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@@Z
+008dcb60	?ExtinguishFlames@CModeJackOfBladesFlash@NCreatureMode@@AAEXXZ	?ExtinguishFlames@CModeJackOfBladesFlash@NCreatureMode@@AAEXXZ
+00914650	?IsRunnable@CAIStateGroup_BirdStartled@@UAE_NXZ	?IsRunnable@CAIStateGroup_BirdStartled@@UAE_NXZ
+00947eb0	?GetObjectWithScriptName@CAIStateGroup_GoToPub@@IAEPAVCThingObject@@ABVCCharString@@@Z	?GetObjectWithScriptName@CAIStateGroup_GoToPub@@IAEPAVCThingObject@@ABVCCharString@@@Z
+00959800	?IsRunnable@CAIStateGroup_HoverWanderAroundThing@@UAE_NXZ	?IsRunnable@CAIStateGroup_HoverWanderAroundThing@@UAE_NXZ
+00b0d360	?DatabaseSerialise@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	?DatabaseSerialise@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+00b17030	?DatabaseSerialise@CPSCOrbit@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	?DatabaseSerialise@CPSCOrbit@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+00b1a870	?DatabaseSerialise@CPSCLight@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	?DatabaseSerialise@CPSCLight@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
