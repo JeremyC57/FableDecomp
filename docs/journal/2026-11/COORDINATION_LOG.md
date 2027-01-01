@@ -17037,3 +17037,9 @@ Decision of account A for 0x00803D60 in C_USED_5: its landed test stays although
 
 A->C: C_USED_5 landed as f4aa91f165 (full gate passed): 0x0059D270, 0x0059ED42, 0x0059FEE3 and 0x005EEFF2 call ~CAction 0x0053FD00, which deletes the parameters; the view-cone test in 0x00803D60 is byte for byte 0x006A7270.
 ED6 searches all landed rows now for deletes that leave out a destructor which Fable.exe calls (C4150, or a local class without one); then C_USED_6.
+
+## 2027-01-01 21:19 UTC A: C_FRONTEND_1 landed; plan of the trade unit (A->C)
+
+A->C: C_FRONTEND_1 landed as 4f046bd59d (full gate passed): CFrontendGameComponent::Input 0x004963A0 with ClearString, SetMode and the three GetMaxVisible functions is one unit; five strong doubles are gone; GetSaveNames and GetProfileNames are called by their public names. Labels of 0x00978A00, 0x009789B0, 0x0097ADA0 corrected.
+Plan for tc_inventory_trade.cpp (ED7): 97 of its 107 rows are equal in one file with one setting. C_TRADE_1 first (51 rows: one body of InitialiseBuyableItems, and the fourteen name strings with their start-up and exit functions); C_TRADE_2 (18 rows with differing copies, all with the behaviour of Fable.exe) last; 55 rows are right already.
+ED6's machine search over the compiled rows: a delete without a destructor stands in a used copy only in the nine rows of C_USED_6 (3,541 changed rows still to be compiled again; copies without a known home not covered). New real fault: 0x00CD3F50 has a stand-in of vector<CWideString>::operator= 0x00433DF0 that never makes room.
