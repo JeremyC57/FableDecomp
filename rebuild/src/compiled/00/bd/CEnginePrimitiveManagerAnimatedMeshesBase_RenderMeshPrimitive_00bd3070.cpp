@@ -200,7 +200,7 @@
 #include "engine/GFGetNextPowerOfTwo.h"
 #include "engine/CEnginePrimitiveRenderer.h"
 
-extern CEnginePrimitiveRenderer* g_pEnginePrimitiveRenderer;   // 0x01436E80 (landed spelling, rows 0x00BA9360 / 0x00BA95D0 / 0x00BA9A70)
+namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }   // 0x01436E80
 namespace NEngineInternal {
 extern CRenderManager* GPRenderManager;                                  // 0x01436E18
 extern CEngineResourceManager* GPResourceManager;                        // 0x01436E98
@@ -294,7 +294,7 @@ inline const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetDiffus
     }
     const CGraphicInfoFrame* frame_info=graphic_bank->PeekGraphicInfoFrame(graphic_index,0);
     unsigned long get_flags=0;
-    if(g_pEnginePrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=17;
+    if(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=17;
     if(frame_info) {
         const CTexture* texture;
         if(frame_info->GetTexture(&texture,mipmap_level,get_flags)) return texture;
@@ -314,7 +314,7 @@ inline const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetBumpTe
     }
     const CGraphicInfoFrame* frame_info=graphic_bank->PeekGraphicInfoFrame(graphic_index,0);
     unsigned long get_flags=0;
-    if(g_pEnginePrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=17;
+    if(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=17;
     const CTexture* texture;
     if(frame_info->GetTexture(&texture,mipmap_level,get_flags)) return texture;
     return frame_info->GetBlankTexture();
@@ -327,7 +327,7 @@ inline const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetReflec
     if(graphic_index==0) return bank->GetBlankTexture(CGraphicDataBank::TEXTURE_TYPE_OPAQUE);
     const CGraphicInfoFrame* frame_info=bank->PeekGraphicInfoFrame(graphic_index,0);
     unsigned long get_flags=0;
-    if(g_pEnginePrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=1;
+    if(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=1;
     const CTexture* texture;
     if(frame_info->GetTexture(&texture,mipmap_level,get_flags)) return texture;
     return frame_info->GetBlankTexture();
@@ -337,7 +337,7 @@ inline const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::Get2DAlph
 {
     if(bank_index==0) return NEngineInternal::GPResourceManager->GetSatRGBATexture();
     const CGraphicInfoFrame* frame_info=bank->PeekGraphicInfoFrame(bank_index,0);
-    unsigned long get_flags=(g_pEnginePrimitiveRenderer->GetBlockOnLoad() || force) ? 0x11 : 0;
+    unsigned long get_flags=(NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || force) ? 0x11 : 0;
     const CTexture* texture;
     if(frame_info->GetTexture(&texture,mipmap,get_flags)) return texture;
     return NEngineInternal::GPResourceManager->GetSatRGBATexture();

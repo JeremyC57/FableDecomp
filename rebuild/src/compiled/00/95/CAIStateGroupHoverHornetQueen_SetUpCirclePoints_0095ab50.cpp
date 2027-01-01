@@ -21,32 +21,42 @@
 // Layout: HoverHornetQueen from Ego_r.pdb (base 0x14): ArenaCentrePos +0x28, CircleMarkers +0x50 (PDB +0x54: the Things vector
 // at +0x40 is 12 bytes in STLport).
 #include <math.h>
-#include "engine/C3DVector.h"
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTROUGH
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTROUGH_EGOD
+#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_C2DBOXI_COPY
+#define FABLE_RETAIL_C2DBOXI_CTORS
+#define FABLE_RETAIL_C2DBOXI_GETWIDTH
+#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
 #define FABLE_RETAIL_CCHARSTRING
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/C2DExtentsI.h"
+#include "engine/C3DVector.h"
 #include "engine/CThing.h"
 #define IS_THING_ALIVE(p) ((p) != 0 && !(p)->IsDead())
-class C2DBoxI { public:
-    long MinX, MinY, MaxX, MaxY;
-    C2DBoxI(long minX, long minY, long maxX, long maxY) : MinX(minX), MinY(minY), MaxX(maxX), MaxY(maxY) { }
-};
-
-class CThingFilter_HasScriptName { public:
-    CCharString Name;
-    CThingFilter_HasScriptName(const CCharString& name) : Name(name) { }
-};
-class CThingSearchTools { public:
-    template <class TFilter, class T> bool GetPFirstThingInRoughArea(const C2DBoxI& area, const TFilter& filter, T** out) const;   // 0x007FD110
-    CThing* FindFirstInArea(const C2DBoxI& area, const void* filter) const;   // stand-in placeholder (not a retail symbol)
-};
-// Same-TU stand-in for 0x007FD110 (see the Grade line): only its visibility matters to the caller's code.
-template <class TFilter, class T> __declspec(noinline) bool CThingSearchTools::GetPFirstThingInRoughArea(const C2DBoxI& area, const TFilter& filter, T** out) const
-{
-    CThing* thing = FindFirstInArea(area, &filter);
-    if (thing == 0)
-        return false;
-    *out = (T*)thing;
-    return true;
-}
+#include "engine/CWorld.h"
+class CTCMapwho;
+#include "engine/CTCMapwho.h"
+#include "engine/NThingMap_CThingMap.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/C2DBoxI.h"
+#include "engine/CThingFilter_HasScriptName.h"
 extern "C" int __cdecl sprintf(char* buffer, const char* format, ...);   // 0x00BFEB10
 // Name fix (agentNF54): the local CBaseIntelligentPointer / CIntelligentPointer / CRetailVector stand-ins replaced by the shared
 //   engine/CIntelligentPointer.h (retail branch, FABLE_RETAIL_CINTELLIGENTPOINTER_COPY) and the STLport 4.6 vector of stlport/fable_containers.h
@@ -54,11 +64,14 @@ extern "C" int __cdecl sprintf(char* buffer, const char* format, ...);   // 0x00
 //   ?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z
 //   (the landed row's own leaf; was ?_M_insert_overflow@?$CRetailVector@UCIntelligentPointer@@@@...) and clear()'s erase 0x004AC0F0 the
 //   STLport vector<CIntelligentPointer<CThing> >::erase.
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #include "stlport/fable_containers.h"
 #include "engine/CIntelligentPointer.h"
+// Called out of line in retail (0x004AC0F0, 0x004AC940): declared only.
+namespace std {
+template<> CIntelligentPointer<CThing>* vector<CIntelligentPointer<CThing> >::erase(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*);
+template<> void vector<CIntelligentPointer<CThing> >::_M_insert_overflow(CIntelligentPointer<CThing>*, const CIntelligentPointer<CThing>&, const __false_type&, size_type, bool);
+}
 class CAIBrain { public:
     unsigned char _pad[0x18];
     CThing* PCreature;                          // +0x18

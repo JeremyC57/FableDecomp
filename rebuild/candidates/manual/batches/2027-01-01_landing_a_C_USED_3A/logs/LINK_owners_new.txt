@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00b814b0.obj : error LNK2005: "protected: float __thiscall CEngineClothSimulationMeshBase::CalculateFadeOut(class C3DVector const &)const " (?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z) already defined in 00b812f0.obj
+00b81640.obj : error LNK2005: "protected: float __thiscall CEngineClothSimulationMeshBase::CalculateFadeOut(class C3DVector const &)const " (?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z) already defined in 00b812f0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_USED_3A\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

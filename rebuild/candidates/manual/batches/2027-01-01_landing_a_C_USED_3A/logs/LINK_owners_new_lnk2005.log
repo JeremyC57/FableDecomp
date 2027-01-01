@@ -1,0 +1,2 @@
+00b814b0.obj : error LNK2005: "protected: float __thiscall CEngineClothSimulationMeshBase::CalculateFadeOut(class C3DVector const &)const " (?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z) already defined in 00b812f0.obj
+00b81640.obj : error LNK2005: "protected: float __thiscall CEngineClothSimulationMeshBase::CalculateFadeOut(class C3DVector const &)const " (?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z) already defined in 00b812f0.obj

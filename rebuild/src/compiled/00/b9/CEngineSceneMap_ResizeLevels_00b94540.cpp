@@ -25,6 +25,7 @@
 #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
 #define FABLE_RETAIL_GROUP_REMAP_PASS29
 #define FABLE_RETAIL_CENGINESCENEMAP_RESIZELEVELS
+#define FABLE_RETAIL_CENGINESCENEGRID_DTOR_DECL   // ~CEngineSceneGrid 0x00B93E40 deletes the cells: declared, not implicit
 #include "rebuild_abi.h"
 #include "engine/CEngineSceneMap.h"
 

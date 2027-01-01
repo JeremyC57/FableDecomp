@@ -1,0 +1,4 @@
+# leaf ?AreThingsAllies@CTCEnemy@@SI_NABVCThing@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetType@CClass@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsFriendsWithEverything@CTCEnemy@@ABE_NXZ
+NEQ	NEQ	0076cfe0	a,b	strong	51	454	y	y	?CalculateEnemyTC@CTCEnemy@@CI_NABVCThing@@PAPBV1@AAPBV2@_N@Z

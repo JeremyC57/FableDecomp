@@ -1,0 +1,16 @@
+??$_Destroy@PAVC2DBoxI@@@std@@YAXPAVC2DBoxI@@0@Z
+??$_Destroy@VC2DBoxI@@@std@@YAXPAVC2DBoxI@@@Z
+??$__copy@PAVC2DBoxI@@PAV1@H@std@@YIPAVC2DBoxI@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAVC2DBoxI@@PAV1@@std@@YAPAVC2DBoxI@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAVC2DBoxI@@V1@@std@@YAXPAVC2DBoxI@@00@Z
+??$__destroy_aux@PAVC2DBoxI@@@std@@YAXPAVC2DBoxI@@0ABU__false_type@0@@Z
+??0CThingFilter_None@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??A?$CArray@VCMapInfo@@@@QAEAAVCMapInfo@@I@Z
+?begin@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEPAVC2DBoxI@@XZ
+?clear@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEXXZ
+?end@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEPAVC2DBoxI@@XZ
+?size@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QBEIXZ

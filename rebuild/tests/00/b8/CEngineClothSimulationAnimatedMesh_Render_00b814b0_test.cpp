@@ -1,49 +1,35 @@
+// Behaviour test for 0x00B814B0, the fade of a cloth by its distance from the camera, CEngineClothSimulationMeshBase::CalculateFadeOut in the row's object, reads NEngineInternal::GPCamera: 0 up to the start, then rising to 1. Runs the row's object.
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(const void* object, int offset) { return *(T*)((char*)object + offset); }
+static unsigned int g_random = 1;
+static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
+extern "C" void __cdecl NeverCalled() { printf("a function ran that no path of this test reaches\n"); exit(2); }       // class table entries and the like: the names only have to exist
+#pragma comment(linker, "/alternatename:?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEPBVC3DVector@@ABVC3DMesh2@@@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GetBoneTransformations@CEngineInternalPrimitiveAnimatedMesh@@QAEPBVCMatrix4x4@@XZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GetPositionBuffer@CEngineClothRenderer@@QAEPAVC4DVector@@K@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MMABVC3DAnimationBlendState@@2MAAVC3DAnimationManager@@PBVC3DVector@@PBVCMatrix4x4@@ABVC3DMesh2@@@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?RenderClothPrimitive@CEngineClothRenderer@@QAEXABVCParticleSimulation@@ABVC3DClothPrimitive@@ABVC3DPrimitive2@@ABVCEngineSubPrimitiveMeshBase@@AAVCEngineInternalPrimitiveMeshBase@@ABVCMatrix3x4@@W4ERenderPassType@@_N@Z=_NeverCalled")
 #include <math.h>
-// Behaviour model of the cloth-simulation Render loop: one fade / position-buffer / prepare / render round per simulation,
-// the centre transformed by the matrix, the buffer sized by the program's vertex position count.
-class C3DVector { public: float X, Y, Z; };
-class CMatrix3x4 { public:
-    float E11, E12, E13, E21, E22, E23, E31, E32, E33, E41, E42, E43;
-    C3DVector operator*(const C3DVector& v) const
-    {
-        C3DVector r = { v.X * E11 + v.Y * E21 + v.Z * E31 + E41, v.X * E12 + v.Y * E22 + v.Z * E32 + E42, v.X * E13 + v.Y * E23 + v.Z * E33 + E43 };
-        return r;
-    }
-};
-struct Program { unsigned long Size, NonSimCount; unsigned long GetVertexPositionCount() const { return Size + NonSimCount; } };
-struct ClothPrimitive { Program* ParticleProgram; };
-static C3DVector g_lastCentre;
-static unsigned long g_bufferSizes[4];
-static int g_renders, g_prepares, g_buffers;
-static float g_lastFade, g_lastBlend;
-static float CalculateFadeOut(const C3DVector& p) { g_lastCentre = p; return p.X > 10.0f ? 1.0f : 0.0f; }
-static float* GetPositionBuffer(unsigned long size) { static float buffer[64]; g_bufferSizes[g_buffers++] = size; return buffer; }
-static void PrepareForRendering(float*, float blend, float fade) { g_lastBlend = blend; g_lastFade = fade; ++g_prepares; }
-static void RenderClothPrimitive(const ClothPrimitive&) { ++g_renders; }
-static void Render(unsigned long count, ClothPrimitive* prims, const C3DVector& centre, const CMatrix3x4& transform, float blend)
-{
-    for (unsigned long i = 0; i < count; ++i) {
-        const ClothPrimitive* clothPrimitive = &prims[i];
-        float fade = CalculateFadeOut(transform * centre);
-        Program* program = clothPrimitive->ParticleProgram;
-        float* buffer = GetPositionBuffer(program->GetVertexPositionCount());
-        PrepareForRendering(buffer, blend, fade);
-        RenderClothPrimitive(*clothPrimitive);
-    }
-}
+extern "C" { char *g_camera, *g_simulation; }
+#pragma comment(linker, "/alternatename:?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A=_g_camera")
+#pragma comment(linker, "/alternatename:?GPSimulationManager@NEngineInternal@@3PAVCEngineSimulationManager@@A=_g_simulation")
+extern "C" float __fastcall FadeOut(const void* cloth, void*, const float* position);
+#pragma comment(linker, "/alternatename:@FadeOut@12=?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z")
 int main()
 {
-    Program p1 = { 10, 3 }, p2 = { 4, 0 };
-    ClothPrimitive prims[2] = { { &p1 }, { &p2 } };
-    CMatrix3x4 m = { 1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0 };   // translate by (20, 0, 0)
-    C3DVector c = { 1, 2, 3 };
-    Render(2, prims, c, m, 0.25f);
-    int ok = g_renders == 2 && g_prepares == 2 && g_bufferSizes[0] == 13 && g_bufferSizes[1] == 4
-        && g_lastCentre.X == 21.0f && g_lastCentre.Y == 2.0f && g_lastCentre.Z == 3.0f && g_lastFade == 1.0f && g_lastBlend == 0.25f;
-    Render(0, prims, c, m, 0.5f);
-    ok = ok && g_renders == 2;
-    if (!ok) { printf("00b814b0_TEST FAIL\n"); return 1; }
-    printf("00b814b0_TEST PASS\n");
-    return 0;
+    static char camera[0x60], simulation[0x1070]; g_camera = camera; g_simulation = simulation; float* eye = &At<float>(camera, 0x54); float* set = &At<float>(simulation, 0x1060); int zero = 0, one = 0, between = 0;
+    for (int turn = 0; turn < 20000; ++turn) {
+        float p[3]; for (int i = 0; i < 3; ++i) { eye[i] = (float)Random(200); p[i] = (float)Random(200); } set[0] = (float)(1 + Random(3)); set[1] = (float)(1 + Random(7)) / 8.0f; set[2] = (float)(20 + Random(100));        // scale, start as a part of the end, end
+        double x = p[0] - eye[0], y = p[1] - eye[1], z = p[2] - eye[2]; float far_ = (float)sqrt(x * x + y * y + z * z), start = (float)((double)set[1] * set[2] * set[0]), got = FadeOut(0, 0, p);
+        double want = far_ > start ? ((double)far_ - start) / ((double)set[2] * set[0] - start) : 0.0; if (far_ > start && !(want <= 1.0)) want = 1.0;
+        CHECK(fabs(got - want) < 1e-5); zero += got == 0; one += got == 1; between += got > 0 && got < 1;
+    }
+    CHECK(zero > 1000 && one > 1000 && between > 1000);
+    printf(g_fails ? "00b814b0_TEST FAIL\n" : "00b814b0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

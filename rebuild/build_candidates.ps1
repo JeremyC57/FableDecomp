@@ -374391,6 +374391,7 @@ $catalog = @(
         Module = 'COpinionReactionManager'
         Source = '00/70/COpinionReactionManager_GetThingOpinionOfPlayer_00701750.cpp'
         TestSource = '00/70/COpinionReactionManager_GetThingOpinionOfPlayer_00701750_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00701750_TEST PASS'
     }
     [pscustomobject]@{
@@ -387346,6 +387347,7 @@ $catalog = @(
         Module = 'CWorldMap'
         Source = '00/50/CWorldMap_GetMapNavigationAreaInit_0050a650.cpp'
         TestSource = '00/50/CWorldMap_GetMapNavigationAreaInit_0050a650_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0050a650_TEST PASS'
     }
     [pscustomobject]@{
@@ -390377,6 +390379,7 @@ $catalog = @(
         Module = 'CTCInventoryAbilities'
         Source = '00/5f/CTCInventoryAbilities_ConstructScreen_005f519f.cpp'
         TestSource = '00/5f/CTCInventoryAbilities_ConstructScreen_005f519f_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '005f519f_TEST PASS'
     }
     [pscustomobject]@{

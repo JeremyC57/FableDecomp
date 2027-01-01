@@ -1,0 +1,11 @@
+0040ec50	??_GCWideString@@QAEPAXI@Z
+0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+0041c7a0	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0041c7c0	??9_List_iterator_base@std@@QBE_NABU01@@Z
+0041c830	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+0053fd00	??1CAction@NUISystem@@QAE@XZ
+005947b6	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z
+005eeff2	?GetMagicListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z
+005f4c8f	?GetExpressionsListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z

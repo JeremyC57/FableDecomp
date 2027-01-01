@@ -10,18 +10,11 @@
 // Shape: two early-return arms, each setting the cached flag first (retail stores bit 5 of +0x59 once, before the branch,
 //        0x004C10FE..0x004C110B); the zero offset is a C3DVector(0,0,0) temporary copied member-wise (0x004C1155). The if/else form
 //        with one shared `return pos` gives a different register choice in the zero arm (eax v ecx for &CachedStaticFocalPosOffset).
-#define FABLE_RETAIL_STLP_SORT_FASTCALL
-#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPER_BODY
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
-#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FOCAL
+// GetHelperPoint 0x004C0560 stands in this unit with the body of its own row (Fable.exe: the same file).
 #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_STATIC_FOCAL
 #define FABLE_RETAIL_PCMOUSELOOK_PASS24
-#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+#include "../src/compiled/00/4c/NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp"
 extern const CCharString MAIN_FOCAL_POSITION_NAME;
-#include "engine/NGraphicAppearance_CTCGraphicAppearance_HelperPoint.h"
 namespace NGraphicAppearance {
 C3DVector CTCGraphicAppearance::GetStaticFocalPos() const
 {

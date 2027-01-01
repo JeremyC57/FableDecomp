@@ -1,243 +1,76 @@
-// CAIStateGroup_HoverHornetQueen::SetUpCirclePoints() -- rebuild the circle markers from the live "WaspQueenCirclePos<n>" track things (n = 1, 2, ... until one is missing) within 60 units of the queen, and set the circle radius to the farthest marker's distance from the arena centre plus 12
-//   template instance, manifest <CThingFilter_HasDefGlobalIndex, CThing>) as a same-TU `template <class TFilter, class T>
-//   __declspec(noinline)` body: VC7.1 then knows only that call writes `marker`, keeps the one marker load in esi across the
-//   GetPosition call and drops the null half of the loop test. The body is a STAND-IN (the real search walks the thing-map
-//   cells; FindFirstInArea is a placeholder declaration) -- flag it for review. (2) The loop is
-//   `do { lookup; if (IS_THING_ALIVE(marker)) { ... } } while (IS_THING_ALIVE(marker));` with marker declared outside and
-//   nulled per iteration; retail's loop-bottom `test [esi+91h],1` is that while test with the null half folded.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0095AB50, length 448 bytes (+ int3 padding; /GS: the 32-byte name buffer).
-// Callees: vector::erase(first, last) @ 0x004AC0F0 (the inline clear), sprintf @ 0x00BFEB10 ("WaspQueenCirclePos%d" @ 0x01294ECC),
-// CCharString(const char*, long) @ 0x0099EBF0 / copy ctor @ 0x0099EC30 / ~CCharString @ 0x0099EAE0, CThing::GetPosition
-// @ 0x004C73D0, __ftol2 @ 0x00BFEA70, CAIStateGroupBase::PeekThingSearchTools @ 0x008FD000, CThingSearchTools::
-// GetPFirstThingInRoughArea @ 0x007FD110 (manifest instance <CThingFilter_HasDefGlobalIndex, CThing>; here the filter carries
-// a track name), CBaseIntelligentPointer ctor @ 0x00A01B10 / GetPItem @ 0x00A01B50 / SetPItem @ 0x00A01B90 / dtor @ 0x00A01C10
-// (CIntelligentPointer<CThing> vtable 0x01238C6C), the vector's _M_insert_overflow @ 0x004AC940, __security_check_cookie
-// @ 0x00BFE9F9 (cookie @ 0x0139C8A8).
-// Globals: 12.0f @ 0x01294EC8, the circle radius float @ 0x0138D2D8 (.bss, unnamed in the PDB dump; descriptive name).
-// Flags: /GS
-// Layout: HoverHornetQueen from Ego_r.pdb (base 0x14): ArenaCentrePos +0x28, CircleMarkers +0x50 (PDB +0x54: the Things vector
-// at +0x40 is 12 bytes in STLport).
-#ifndef _MSC_VER
-#define __declspec(x)
-#define __cdecl
-#endif
-#include <math.h>
+// Behaviour test for 0x0095AB50, CAIStateGroup_HoverHornetQueen::SetUpCirclePoints finds its markers with CThingSearchTools::GetPFirstThingInRoughArea<CThing>: the first thing of the area with the script name, each looked at once; false and nothing written without one. Runs the row's object.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-class C3DVector { public:
-    float X, Y, Z;
-};
-class CThing { public:
-    unsigned char _pad0[0x91];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    const C3DVector& GetPosition();             // 0x004C73D0
-};
-#define IS_THING_ALIVE(p) ((p) != 0 && !((p)->m_flags91 & 1))
-class C2DBoxI { public:
-    long MinX, MinY, MaxX, MaxY;
-    C2DBoxI(long minX, long minY, long maxX, long maxY) : MinX(minX), MinY(minY), MaxX(maxX), MaxY(maxY) { }
-};
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-};
-class CThingFilter_HasScriptName { public:
-    CCharString Name;
-    CThingFilter_HasScriptName(const CCharString& name) : Name(name) { }
-};
-class CThingSearchTools { public:
-    template <class TFilter, class T> bool GetPFirstThingInRoughArea(const C2DBoxI& area, const TFilter& filter, T** out) const;   // 0x007FD110
-    CThing* FindFirstInArea(const C2DBoxI& area, const void* filter) const;   // stand-in placeholder (not a retail symbol)
-};
-// Same-TU stand-in for 0x007FD110 (see the Grade line): only its visibility matters to the caller's code.
-template <class TFilter, class T> __declspec(noinline) bool CThingSearchTools::GetPFirstThingInRoughArea(const C2DBoxI& area, const TFilter& filter, T** out) const
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(const void* object, int offset) { return *(T*)((char*)object + offset); }
+static unsigned int g_random = 1;
+static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
+static char g_heap[0x40000]; static unsigned int g_top; static int g_on, g_mallocs, g_frees, g_refuse;      // the heap of the function: every block filled, every block given back once; g_refuse: how many requests go through before one is refused (-1: none)
+extern "C" void* __cdecl malloc(unsigned int size) { if (g_on && g_refuse >= 0 && g_refuse-- == 0) return 0; char* p = g_heap + g_top + 8; g_top += (size + 23) & ~7u; if (g_top > sizeof g_heap) exit(3); *(unsigned int*)(p - 8) = 0x600D; *(unsigned int*)(p - 4) = size; memset(p, 0x5B, size + 8); if (g_on) ++g_mallocs; return p; }
+extern "C" void __cdecl free(void* p) { if (!g_on || !p) return; CHECK(((unsigned int*)p)[-2] == 0x600D); ((unsigned int*)p)[-2] = 0xDEAD; ++g_frees; }
+static unsigned int SizeOf(const void* p) { return p && ((unsigned int*)p)[-2] == 0x600D ? ((unsigned int*)p)[-1] : 0; }      // the size of a block that is in use
+static bool EndIsClean(const void* p) { return At<unsigned int>(p, SizeOf(p)) == 0x5B5B5B5B; }
+void* __cdecl operator new(unsigned int size) { return malloc(size); }
+void __cdecl operator delete(void* p) { free(p); }
+static unsigned int g_bottom; static void FreshHeap() { if (!g_bottom) g_bottom = g_top + 0x4000; g_top = g_bottom; g_mallocs = g_frees = 0; g_refuse = -1; g_on = 1; }
+static void HeapIsEmpty() { g_on = 0; CHECK(g_mallocs == g_frees); }
+struct Vec { char* First; char* Last; char* End; };
+// the thing maps that CThingSearchTools searches: two maps, each with three layers of cells (1, 2 and 8 units wide); a cell holds a list of entries; an entry can stand in several cells and is looked at once in a search
+struct Box { int X0, Y0, X1, Y1; }; struct Entry { int Base; void* Of; char Gap[0x44]; unsigned int Seen; }; struct Node { Entry* Item; Node* Next; }; struct Size { int A, Width, B, C, D; }; struct Grid { Node** Cell; int A, B; }; struct Map { void* Table; Size* Sizes; int Gap[3]; Grid* Grids; int Left, Top; };
+struct Layer { int Cells, Shift, A, B; }; extern "C" { unsigned int g_lookups, g_scanned, g_search; int g_layers = 3; Layer g_layer[3] = { { 0, 0 }, { 0, 1 }, { 0, 3 } }; }
+#pragma comment(linker, "/alternatename:?NoLookups@CThingSearchTools@@2KA=_g_lookups")
+#pragma comment(linker, "/alternatename:?NoThingsScanned@CThingSearchTools@@2KA=_g_scanned")
+#pragma comment(linker, "/alternatename:?SearchID@CThingSearchTools@@2KA=_g_search")
+#pragma comment(linker, "/alternatename:?MaxLayers@NThingMap@@3JA=_g_layers")
+#pragma comment(linker, "/alternatename:?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B=_g_layer")
+enum { SIDE = 16, THINGS = 12 }; struct Tools { int Base[3]; Vec Found; }; static Tools g_tools; static const Box* g_box; static Map g_map[2]; static int g_maps; static Size g_size[2][3]; static Grid g_grid[2][3]; static Node* g_cell[2][3][SIDE * SIDE]; static Entry g_entry[THINGS]; static Node g_node[200]; static int g_nodes;
+extern "C" void __fastcall MapsInArea(void* self, void*, const Box* box, Vec* to) { CHECK(self == &g_tools && box == g_box && to == &g_tools.Found && to->First == to->Last); static Map* list[2]; list[0] = &g_map[0]; list[1] = &g_map[1]; to->First = (char*)list; to->Last = to->End = (char*)(list + g_maps); }
+extern "C" Box* __fastcall LocalArea(void* self, void*, Box* result, const Map* map, const Box* box) { CHECK(self == &g_tools && box == g_box); Box b = { box->X0 - map->Left, box->Y0 - map->Top, box->X1 - map->Left, box->Y1 - map->Top }; if (b.X0 < 0) b.X0 = 0; if (b.Y0 < 0) b.Y0 = 0; if (b.X1 > SIDE) b.X1 = SIDE; if (b.Y1 > SIDE) b.Y1 = SIDE; if (b.X1 <= b.X0 || b.Y1 <= b.Y0) b.X0 = b.Y0 = b.X1 = b.Y1 = 0; *result = b; return result; }
+#pragma comment(linker, "/alternatename:?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z=@MapsInArea@16")
+#pragma comment(linker, "/alternatename:?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z=@LocalArea@20")
+static void NewMaps(char* things, int size)        // the entries of THINGS things in random cells
 {
-    CThing* thing = FindFirstInArea(area, &filter);
-    if (thing == 0)
-        return false;
-    *out = (T*)thing;
-    return true;
+    memset(g_cell, 0, sizeof g_cell); g_nodes = 0; g_maps = Random(3); g_search = Random(1000); g_scanned = 99; memset(&g_tools, 0, sizeof g_tools);
+    for (int m = 0; m < 2; ++m) { g_map[m].Sizes = g_size[m]; g_map[m].Grids = g_grid[m]; g_map[m].Left = m * SIDE; g_map[m].Top = 0; for (int l = 0; l < 3; ++l) { g_size[m][l].Width = SIDE >> g_layer[l].Shift; g_grid[m][l].Cell = g_cell[m][l]; } }
+    for (int i = 0; i < THINGS; ++i) { g_entry[i].Of = things + i * size; g_entry[i].Seen = Random(g_search + 1); for (int n = 1 + Random(3); n--;) { int l = Random(3), w = SIDE >> g_layer[l].Shift; Node* d = &g_node[g_nodes++]; Node** c = &g_cell[Random(2)][l][Random(w * w)]; d->Item = &g_entry[i]; d->Next = *c; *c = d; } }
 }
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-};
-struct CIntelligentPointer : CBaseIntelligentPointer {  // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-};
-struct __false_type { __false_type() { } };
-#ifdef _MSC_VER
-inline void* operator new(unsigned int, void* where) { return where; }
-#else
-inline void* operator new(__SIZE_TYPE__, void* where) { return where; }
-#endif
-template <class T> struct CRetailVector {               // STLport vector (12 bytes)
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    T* erase(T* first, T* last);                        // 0x004AC0F0
-    void clear() { erase(_M_start, _M_finish); }
-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned long fill_len, bool atend);   // 0x004AC940
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
-    }
-};
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    unsigned char _pad08[0x0c];                 // +0x08..+0x13
-    CThing* GetCreature() const { return PBrain->PCreature; }
-    CThingSearchTools* PeekThingSearchTools();  // 0x008FD000
-};
-extern float g_HornetDiveBombRange;           // 0x0138D2D8
-struct CAIStateGroup_HoverHornetQueen : CAIStateGroupBase {
-    unsigned char _pad14[0x1c - 0x14];
-    C3DVector StartPos;                         // +0x1c
-    C3DVector ArenaCentrePos;                   // +0x28
-    bool bOneTime;                              // +0x34
-    CThing* PEmitter;                           // +0x38
-    CThing* PEmitter2;                          // +0x3c
-    CRetailVector<CIntelligentPointer> Things;  // +0x40
-    long CurrentCirclePoint;                    // +0x4c
-    CRetailVector<CIntelligentPointer> CircleMarkers;   // +0x50
-    long EnemyKnockDownFrame;                   // +0x5c
-    void SetUpCirclePoints();
-};
-
-void CAIStateGroup_HoverHornetQueen::SetUpCirclePoints()
+static int Search(const Box* box, int* order)        // which things stand in the cells that the area touches, in the order of the search
 {
-    long index = 0;
-    CircleMarkers.clear();
-    float maxDistance = 0.0f;
-    CThing* marker;
-    do {
-        ++index;
-        marker = 0;
-        char name[32];
-        sprintf(name, "WaspQueenCirclePos%d", index);
-        {
-            CCharString track(name);
-            CThingFilter_HasScriptName filter(track);
-            const C3DVector& pos = GetCreature()->GetPosition();
-            long x = (long)pos.X;
-            long y = (long)pos.Y;
-            PeekThingSearchTools()->GetPFirstThingInRoughArea(C2DBoxI(x - 60, y - 60, x + 60, y + 60), filter, &marker);
-        }
-        if (IS_THING_ALIVE(marker)) {
-            const C3DVector& pos = marker->GetPosition();
-            float dx = pos.X - ArenaCentrePos.X;
-            float dy = pos.Y - ArenaCentrePos.Y;
-            float distance = (float)sqrt(dx * dx + dy * dy);
-            if (distance > maxDistance)
-                maxDistance = distance;
-            CircleMarkers.push_back(CIntelligentPointer(marker));
-        }
-    } while (IS_THING_ALIVE(marker));
-    g_HornetDiveBombRange = maxDistance + 12.0f;
+    int n = 0; bool seen[THINGS] = { false }; for (int m = 0; m < g_maps; ++m) { Box b; LocalArea(&g_tools, 0, &b, &g_map[m], box);
+        for (int l = 0; l < 3; ++l) { int s = g_layer[l].Shift, w = SIDE >> s; for (int y = 0; y < w; ++y) for (int x = 0; x < w; ++x) if (b.X1 > b.X0 && x << s < b.X1 && (x + 1) << s > b.X0 && y << s < b.Y1 && (y + 1) << s > b.Y0) for (Node* d = g_cell[m][l][y * w + x]; d; d = d->Next) { int i = d->Item - g_entry; if (!seen[i]) { seen[i] = true; order[n++] = i; } } } }
+    return n;
 }
-
-// ---- behaviour-test stubs ----
-float g_HornetDiveBombRange;
-struct SMarker { const char* name; CThing* thing; C3DVector pos; };
-static CThing g_things[4];
-static C3DVector g_positions[4];
-static SMarker g_markers[4];
-static int g_markerCount;
-static CThing g_queen;
-static C3DVector g_queenPos;
-static CThingSearchTools g_tools;
-static int g_lookups, g_overflows;
-const C3DVector& CThing::GetPosition()
-{
-    if (this == &g_queen) return g_queenPos;
-    return g_positions[this - g_things];
-}
-CCharString::CCharString(const char* text, long) { PStringData = strdup(text); }
-CCharString::CCharString(const CCharString& other) { PStringData = strdup((const char*)other.PStringData); }
-CCharString::~CCharString() { free(PStringData); }
-CThing* CThingSearchTools::FindFirstInArea(const C2DBoxI& area, const void* filter) const
-{
-    ++g_lookups;
-    if (area.MinX != (long)g_queenPos.X - 60 || area.MaxY != (long)g_queenPos.Y + 60) return 0;
-    const char* name = (const char*)((const CThingFilter_HasScriptName*)filter)->Name.PStringData;
-    for (int i = 0; i < g_markerCount; ++i)
-        if (strcmp(g_markers[i].name, name) == 0) return g_markers[i].thing;
-    return 0;
-}
-void CBaseIntelligentPointer::v00() {}
-void CIntelligentPointer::v00() {}
-CBaseIntelligentPointer::CBaseIntelligentPointer() : m_pItem(0) {}
-CBaseIntelligentPointer::~CBaseIntelligentPointer() {}
-CThing* CBaseIntelligentPointer::GetPItem() const { return m_pItem; }
-void CBaseIntelligentPointer::SetPItem(CThing* item) { m_pItem = item; }
-CAIStateGroupBase::~CAIStateGroupBase() {}
-CThingSearchTools* CAIStateGroupBase::PeekThingSearchTools() { return &g_tools; }
-template <class T> T* CRetailVector<T>::erase(T* first, T* last)
-{
-    for (T* p = first; p != last; ++p) p->~T();
-    _M_finish = first;
-    return first;
-}
-template <class T> void CRetailVector<T>::_M_insert_overflow(T* position, const T& x, const __false_type&, unsigned long, bool)
-{
-    ++g_overflows;
-    unsigned long n = (unsigned long)(_M_finish - _M_start);
-    T* fresh = (T*)malloc(sizeof(T) * (n + 4));
-    for (unsigned long i = 0; i < n; ++i) new (&fresh[i]) T(_M_start[i]);
-    new (&fresh[n]) T(x);
-    _M_start = fresh; _M_finish = fresh + n + 1; _M_end_of_storage = fresh + n + 4;
-}
-struct CAIBrainStorage { CAIBrain brain; };
-static void SetMarker(int i, const char* name, float x, float y, bool dead)
-{
-    g_markers[i].name = name; g_markers[i].thing = &g_things[i];
-    g_positions[i].X = x; g_positions[i].Y = y; g_positions[i].Z = 0;
-    g_things[i].m_flags91 = dead ? 1 : 0;
-}
+static Box NewBox() { Box b; b.X0 = Random(40) - 4; b.Y0 = Random(20) - 2; b.X1 = b.X0 + Random(20); b.Y1 = b.Y0 + Random(12); return b; }
+extern "C" void __cdecl NeverCalled() { printf("a function ran that no path of this test reaches\n"); exit(2); }       // class table entries and the like: the names only have to exist
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV3@0@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?g_HornetDiveBombRange@@3MA=_NeverCalled")
+#pragma comment(linker, "/alternatename:@__security_check_cookie@4=_NeverCalled")
+#pragma comment(linker, "/alternatename:_sprintf=_NeverCalled")
+static int g_things[THINGS], g_calls; static char g_filter[4];
+extern "C" int __fastcall HasName(const void* filter, void*, const int* thing) { CHECK(filter == g_filter && thing >= g_things && thing < g_things + THINGS); ++g_calls; return *thing | 0x3300; }
+#pragma comment(linker, "/alternatename:??RCThingFilter_HasScriptName@@QBE_NABVCThing@@@Z=@HasName@12")
+extern "C" int __fastcall First(const void* tools, void*, const Box* area, const void* filter, int** out);
+#pragma comment(linker, "/alternatename:@First@20=??$GetPFirstThingInRoughArea@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z")
 int main()
 {
-    int ok = 1;
-    static CAIBrain brain;
-    brain.PCreature = &g_queen;
-    g_queenPos.X = 100.4f; g_queenPos.Y = 200.7f;
-    static CAIStateGroup_HoverHornetQueen q;
-    q.PBrain = &brain;
-    q.ArenaCentrePos.X = 100.0f; q.ArenaCentrePos.Y = 200.0f; q.ArenaCentrePos.Z = 0;
-    // one stale entry that clear() must drop; capacity 2 so the second push_back overflows
-    CIntelligentPointer* store = (CIntelligentPointer*)malloc(sizeof(CIntelligentPointer) * 2);
-    new (&store[0]) CIntelligentPointer(&g_queen);
-    q.CircleMarkers._M_start = store; q.CircleMarkers._M_finish = store + 1; q.CircleMarkers._M_end_of_storage = store + 1;
-    SetMarker(0, "WaspQueenCirclePos1", 110.0f, 200.0f, false);   // distance 10
-    SetMarker(1, "WaspQueenCirclePos2", 100.0f, 230.0f, false);   // distance 30
-    SetMarker(2, "WaspQueenCirclePos3", 120.0f, 200.0f, true);    // dead: ends the scan
-    g_markerCount = 3;
-    q.SetUpCirclePoints();
-    if (g_lookups != 3) { ok = 0; printf("lookups %d\n", g_lookups); }
-    if (q.CircleMarkers._M_finish - q.CircleMarkers._M_start != 2 || q.CircleMarkers._M_start[0].m_pItem != &g_things[0] ||
-        q.CircleMarkers._M_start[1].m_pItem != &g_things[1]) { ok = 0; printf("markers\n"); }
-    if (fabs(g_HornetDiveBombRange - 42.0f) > 0.001f) { ok = 0; printf("radius %f\n", g_HornetDiveBombRange); }
-    // a missing third marker (null result) also ends the scan
-    g_lookups = 0; g_markerCount = 1;
-    q.SetUpCirclePoints();
-    if (g_lookups != 2 || q.CircleMarkers._M_finish - q.CircleMarkers._M_start != 1 || fabs(g_HornetDiveBombRange - 22.0f) > 0.001f) { ok = 0; printf("second\n"); }
-    if (ok) printf("0095ab50_TEST PASS\n");
-    return ok ? 0 : 1;
+    int found = 0, none = 0;
+    for (int turn = 0; turn < 6000; ++turn) {
+        for (int i = 0; i < THINGS; ++i) g_things[i] = Random(4) == 0; NewMaps((char*)g_things, sizeof(int)); Box b = NewBox(); g_box = &b; int order[THINGS], n = Search(&b, order), k = 0; unsigned int search = g_search, lookups = g_lookups; g_calls = 0; while (k < n && !g_things[order[k]]) ++k;
+        int mark, *out = &mark, got = First(&g_tools, 0, &b, g_filter, &out) & 0xFF; CHECK(got == (k < n) && out == (k < n ? &g_things[order[k]] : &mark) && g_calls == (k < n ? k + 1 : n) && g_search == search + 1 && g_lookups == lookups + 1 && g_scanned == 0 && (got || g_tools.Found.Last == g_tools.Found.First)); if (got) ++found; else ++none; if (g_fails > 10) break;
+    }
+    CHECK(found > 1000 && none > 1000);
+    printf(g_fails ? "0095ab50_TEST FAIL\n" : "0095ab50_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

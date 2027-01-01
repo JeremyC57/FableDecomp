@@ -12,9 +12,8 @@
 //   sourced (FableWin.pdb ??0C2DBoxI@@QAE@ABV0@@Z 0x018B1BF0, memberwise), but forcing it inline is fitted: in this size TU c2 calls
 //   the plain inline out of line, while retail copies only the live TLY / BRY words in place (0x005377B8 / 0x005377BE); the implicit
 //   copy is a movsd block copy. Coordinator to decide.
+#define FABLE_RETAIL_CUISCREENUNITCONVERTER_ORIGINAL_DIMENSIONS   // 0x0052E4D0 as in Fable.exe
 #include "fable_compiler.h"
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -38,6 +37,9 @@
 #include "engine/NUISystem_CList.h"
 #include "engine/NUISystem_CManager.h"
 #include "engine/NUISystem_CUIScreenUnitConverter.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below the includes: header switches end with optimize("", on)
+#endif
 using namespace NUISystem;
 
 C2DVector CList::CanMove(const C2DVector& where)

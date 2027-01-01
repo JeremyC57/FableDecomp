@@ -1,0 +1,7 @@
+005f519f.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 OK notes 0
+  0 OK 0041c88f ??_ECActionParam@NUISystem@@UAEPAXI@Z ??_G bytes EQ (29)
+005f519f.obj ??_7CActionParamSLONG@NUISystem@@6B@ retail 012366f4 slots 1 OK notes 0
+  0 OK 0047cebd ??_ECActionParamSLONG@NUISystem@@UAEPAXI@Z ??_G bytes EQ (29)
+005f519f.obj ??_7CActionParamULONG@NUISystem@@6B@ retail 0122f844 slots 1 OK notes 0
+  0 OK 0041c8c5 ??_ECActionParamULONG@NUISystem@@UAEPAXI@Z ??_G bytes EQ (29)
+GATE2 OK

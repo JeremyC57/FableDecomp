@@ -2,6 +2,9 @@
 // Grade: RELOCATION_MATCH (chunk 864, 18 grades after chunk 856's 100): the region_exits free reloaded _M_start into ebx because the vector was address-exposed (GetAllTCDsInRoughArea declared only) and c2 then coalesced the dtor reload with the loop iterator (c2prio: candidate #37 `local 235,239` took ebx through a -1 copy preference to exit_it); with retail's own GetAllTCsInRoughArea / GetAllTCDsInRoughArea template bodies visible in this TU (FABLE_RETAIL_CTHINGSEARCHTOOLS_TCSINROUGHAREA_BODY, the rough-area cell walk of landed 0x005185F0 / 0x00518900 as the PDB templates <T, Filter, Container>) the vectors are not exposed, their _M_start webs are promoted locals split by the allocator and the free reload takes eax as retail
 // Probe: c2prio diagnostics Dg/Dh showed that only a call receiving an exposed local's address kills an exposed vector's web (the loop body calls do not), so no in-loop spelling could split the web; the exposure itself was the lever (VC71_CODEGEN_RESEARCH 2.4). Body opt-ins: CTCMAPWHO + CTCMAPWHO_SEARCHID (stamp), CTHING_TCDRIVER (HasTCDriver / GetTCDriver), CTCDRIVERBASE_ISDRIVERTYPE (slot 28), CTCD_STATGETDRIVERTYPE (25 / 21). The three instances this TU emits are COMDATs (748 / 748 / 778 bytes against retail's 597 / 597 / 683 at 0x005185F0 / 0x00518900 / 0x00518340): the same algorithm, not byte-verified here (no retail bytes for those addresses in this lane); the landed rows' own TUs define those addresses.
 // Leaf: ?GetMapNavigationAreaInit@CWorldMap@@IBEXJPBVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaInit@@@Z
+// Flags: /Gr
+//   (/Gr: the free STLport helpers take first / last in ecx / edx, as the _M_insert_overflow homes 0x00517BA0 / 0x00517CB0 call 0x0050D600 / 0x0050D640 / 0x00510FE0.)
+// Search switches: those of the home rows 0x005185F0 / 0x00518900 / 0x00518340 (Ego_d texts of the rough-area searches).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0050A650, 2233 bytes, thiscall, `ret 10h`, frame 0x7c. Leaf from Ego_r.pdb (0x004DF950) and FableWin.pdb
 //   (0x01C905D0): protected const (IBE). Retry of chunk 850's SRC_FAIL; body = the Codex pass-13 attempt-8 body (pending/2026-11-02_codex_pass13).
 // Fixes in chunk 853 (on top of chunk 850's n2): header opt-ins C2DCoordI TOFLOAT (reordered), CThingSearchTools TCSINROUGHAREA / LEAFBODY /
@@ -48,7 +51,6 @@
 #define FABLE_RETAIL_C2DCOORDI_TOFLOAT
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_TCSINROUGHAREA
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_TCSINROUGHAREA_BODY
 #define FABLE_RETAIL_CTCMAPWHO
 #define FABLE_RETAIL_CTCMAPWHO_SEARCHID
 #define FABLE_RETAIL_CTHING_TCDRIVER
@@ -67,6 +69,20 @@
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
 #define FABLE_RETAIL_CTHING_STATTYPEFLAGS
 #define FABLE_RETAIL_CNAVIGATIONPOSITION_CTORS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_TCDSINROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_TCSINROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
+#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
+// Inline-budget: __declspec(noinline) on vector<T>::_M_insert_overflow (opt-in _VECTOR_OVERFLOW_OUTOFLINE, as in the home rows) -- the push_back sites in the copies of
+//   0x005185F0 / 0x00518900 / 0x00518340, which call it in Fable.exe; without it VC7.1 expands the growth there (744 / 744 / 797 bytes). This function is the same.
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS
+#define FABLE_RETAIL_C2DBOXI_GETWIDTH
+#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+#include "engine/C2DExtentsI.h"
 #include "engine/CMapInfo.h"
 #include "engine/CWorldMap.h"
 #include "engine/CWorld.h"

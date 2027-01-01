@@ -12,47 +12,31 @@
 // Shape: both enemy pointers start null and both owner pointers start at the things; each lookup's flag is "the OTHER
 //   thing is of class type 2" (the constant 2 lives in bl); the two ally answers are computed into named bools before the
 //   `return ally1 && ally2;` (`mov eax,1` / `xor eax,eax`), the early rejections are `return false` (`xor al,al`).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCENEMY_QUERIES
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 #include "engine/CThing.h"
+#include "engine/CTCEnemy.h"
 
-class CTCEnemy {
-public:
-    virtual void v00();
-    CThing* ParentThing;                            // +0x04 (CTCBase)
-    bool ToBeRemoved;                               // +0x08
-    bool IsInGlobalUpdateTCs;                       // +0x09
-    unsigned char _pad_0x0a[2];
-    bool FriendsWithEverythingFlag;                 // +0x0c
-    bool EnableFollowersEnemyProxy;                 // +0x0d
-    static bool __fastcall AreThingsAllies(const CThing& thing1, const CThing& thing2);
-private:
-    static bool __fastcall CalculateEnemyTC(const CThing& thing, const CTCEnemy** enemy, const CThing*& owner,
-                                            bool flag);   // 0x0076CFE0
-    bool IsAllyOf(const CThing& thing) const;       // 0x0076D460
-    bool IsFriendsWithEverything() const { return FriendsWithEverythingFlag; }
-};
-
-const CTCEnemy* FindEnemyTC_0076cfe0(const CThing& thing, bool flag);    // stand-in callees of the stand-in body below
-const CThing* FindEnemyOwner_0076cfe0(const CThing& thing, bool flag);
-#pragma auto_inline(off)
-// Same-TU stand-in for the private static 0x0076CFE0 (retail defines it in this TU): it writes through both out
-// parameters and leaks neither address, so VC7.1 keeps the loaded enemy pointers in registers across the later calls.
-__declspec(noinline) bool __fastcall CTCEnemy::CalculateEnemyTC(const CThing& thing, const CTCEnemy** enemy,
-                                                                const CThing*& owner, bool flag)
+bool FABLE_FASTCALL CTCEnemy::AreThingsAllies(const CThing& thing1, const CThing& thing2)
 {
-    *enemy = FindEnemyTC_0076cfe0(thing, flag);
-    owner = FindEnemyOwner_0076cfe0(thing, flag);
-    return *enemy != 0;
-}
-#pragma auto_inline(on)
-
-bool __fastcall CTCEnemy::AreThingsAllies(const CThing& thing1, const CThing& thing2)
-{
-    const CTCEnemy* enemy1 = 0;
-    const CTCEnemy* enemy2 = 0;
-    const CThing* owner1 = &thing1;
-    const CThing* owner2 = &thing2;
-    CalculateEnemyTC(thing1, &enemy1, owner1, thing2.GetType() == 2);
-    CalculateEnemyTC(thing2, &enemy2, owner2, thing1.GetType() == 2);
+    const CTCEnemy* enemy1;
+    const CTCEnemy* enemy2;
+    const CThing* owner1;
+    const CThing* owner2;
+    {   // the out-parameters live in their own scope, as in the sibling AreThingsEnemies 0x0076D2F0; CalculateEnemyTC stays declared only
+        const CTCEnemy* enemy_tc1 = 0;
+        const CTCEnemy* enemy_tc2 = 0;
+        const CThing* enemy_thing1 = &thing1;
+        const CThing* enemy_thing2 = &thing2;
+        CalculateEnemyTC(thing1, &enemy_tc1, enemy_thing1, thing2.GetType() == 2);
+        CalculateEnemyTC(thing2, &enemy_tc2, enemy_thing2, thing1.GetType() == 2);
+        enemy1 = enemy_tc1; enemy2 = enemy_tc2; owner1 = enemy_thing1; owner2 = enemy_thing2;
+    }
     if (enemy1 == 0 || enemy1->IsFriendsWithEverything())
         return false;
     if (enemy2 == 0 || enemy2->IsFriendsWithEverything())

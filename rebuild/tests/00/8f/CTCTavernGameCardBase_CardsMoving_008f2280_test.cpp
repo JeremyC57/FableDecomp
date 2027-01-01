@@ -1,107 +1,40 @@
-// Behaviour test for 0x008F2280 CTCTavernGameCardBase::CardsMoving()
-// The model mirrors the source: while any pack card is still moving nothing happens. State 20 goes to 21, 27 to 6 and
-// any other state but 26 to 0. State 26 sends every dealt card (Cards) to the pack position at height
-// (count - i) * CardSeparation + TableSeparation, removes that many cards from the front of the pack, sends the remaining
-// pack cards to heights 53, 52, ... and appends the dealt cards to the pack, then goes to 27. Move restarts a moving card
-// from CurrentPos or starts a resting one from LocalPos; the target goes to NewLocalPos with MoveFraction 0.
-#include <cstdio>
-
-struct Vec { float X, Y, Z; };
-struct Card {
-    bool Moving;
-    float MoveFraction;
-    Vec LocalPos, NewLocalPos, CurrentPos;
-    int id;
-    void Move(const Vec& position)
-    {
-        if (Moving)
-            LocalPos = CurrentPos;
-        else {
-            CurrentPos = LocalPos;
-            Moving = true;
-        }
-        NewLocalPos = position;
-        MoveFraction = 0.0f;
-    }
-};
-struct Def { float CardWidth, CardHeight, CardSeparation, TableSeparation, PackOffsetX, PackOffsetY; };
-static int g_defRefs = 0;
-
-struct Game {
-    long state;
-    int setStateCalls;
-    Card* cards[8]; unsigned ncards;
-    Card* pack[16]; unsigned npack;
-    Def def;
-    void SetState(long s) { state = s; ++setStateCalls; }
-    Vec GetPackPosition() { ++g_defRefs; Vec v = { def.CardWidth * def.PackOffsetX, def.CardHeight * def.PackOffsetY, 0.0f }; --g_defRefs; return v; }
-    void CardsMoving()
-    {
-        ++g_defRefs;
-        for (unsigned k = 0; k < npack; ++k)
-            if (pack[k]->Moving == true) { --g_defRefs; return; }
-        if (state == 20) { SetState(21); --g_defRefs; return; }
-        if (state == 26) {
-            Vec pp = GetPackPosition();
-            for (unsigned i = 0; i < ncards; ++i) {
-                Vec p = { pp.X, pp.Y, (ncards - i) * def.CardSeparation + def.TableSeparation };
-                cards[i]->Move(p);
-            }
-            for (unsigned j = 0; j < ncards; ++j) {
-                for (unsigned k = 1; k < npack; ++k) pack[k - 1] = pack[k];
-                --npack;
-            }
-            long i = 0;
-            for (unsigned k = 0; k < npack; ++k, ++i) {
-                Vec p = { pp.X, pp.Y, (53 - i) * def.CardSeparation + def.TableSeparation };
-                pack[k]->Move(p);
-            }
-            for (unsigned c = 0; c < ncards; ++c) pack[npack++] = cards[c];
-            SetState(27);
-            --g_defRefs;
-            return;
-        }
-        if (state == 27) { SetState(6); --g_defRefs; return; }
-        SetState(0);
-        --g_defRefs;
-    }
-};
-
+// Behaviour test for 0x008F2280, CTCTavernGameCardBase::CardsMoving collects cards with vector<CCard*>::insert(place, first, last): a range from elsewhere in every place and with every room. Runs the row's object.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(const void* object, int offset) { return *(T*)((char*)object + offset); }
+static unsigned int g_random = 1;
+static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
+static char g_heap[0x40000]; static unsigned int g_top; static int g_on, g_mallocs, g_frees, g_refuse;      // the heap of the function: every block filled, every block given back once; g_refuse: how many requests go through before one is refused (-1: none)
+extern "C" void* __cdecl malloc(unsigned int size) { if (g_on && g_refuse >= 0 && g_refuse-- == 0) return 0; char* p = g_heap + g_top + 8; g_top += (size + 23) & ~7u; if (g_top > sizeof g_heap) exit(3); *(unsigned int*)(p - 8) = 0x600D; *(unsigned int*)(p - 4) = size; memset(p, 0x5B, size + 8); if (g_on) ++g_mallocs; return p; }
+extern "C" void __cdecl free(void* p) { if (!g_on || !p) return; CHECK(((unsigned int*)p)[-2] == 0x600D); ((unsigned int*)p)[-2] = 0xDEAD; ++g_frees; }
+static unsigned int SizeOf(const void* p) { return p && ((unsigned int*)p)[-2] == 0x600D ? ((unsigned int*)p)[-1] : 0; }      // the size of a block that is in use
+static bool EndIsClean(const void* p) { return At<unsigned int>(p, SizeOf(p)) == 0x5B5B5B5B; }
+void* __cdecl operator new(unsigned int size) { return malloc(size); }
+void __cdecl operator delete(void* p) { free(p); }
+static unsigned int g_bottom; static void FreshHeap() { if (!g_bottom) g_bottom = g_top + 0x4000; g_top = g_bottom; g_mallocs = g_frees = 0; g_refuse = -1; g_on = 1; }
+static void HeapIsEmpty() { g_on = 0; CHECK(g_mallocs == g_frees); }
+struct Vec { char* First; char* Last; char* End; };
+extern "C" void __cdecl NeverCalled() { printf("a function ran that no path of this test reaches\n"); exit(2); }       // class table entries and the like: the names only have to exist
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z=_NeverCalled")
+extern "C" void __fastcall Insert(Vec* self, void*, int* place, int* first, int* last, const void* tag);
+#pragma comment(linker, "/alternatename:@Insert@24=??$_M_range_insert@PAPAVCCard@@@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEXPAPAVCCard@@00ABUforward_iterator_tag@1@@Z")
 int main()
 {
-    int fail = 0;
-    Card c[6];
-    for (int k = 0; k < 6; ++k) {
-        c[k].Moving = false; c[k].MoveFraction = 0.5f; c[k].id = k;
-        Vec lp = { (float)k, 0.0f, 0.0f }; c[k].LocalPos = lp; c[k].NewLocalPos = lp;
-        Vec cp = { (float)k, 1.0f, 0.0f }; c[k].CurrentPos = cp;
+    for (int turn = 0; turn < 8000; ++turn) {        // the room becomes twice the size or size + n if the cards do not fit
+        int size = Random(20), room = size + Random(3) * Random(12), i, n = Random(12), at = Random(size + 1), key[40], more[13]; FreshHeap(); int* c = room ? (int*)malloc(4 * room) : 0; Vec v = { (char*)c, (char*)(c + size), (char*)(c + room) };
+        for (i = 0; i < size; ++i) c[i] = key[i] = Random(100000); for (i = 0; i < n; ++i) more[i] = Random(100000) + 200000; more[n] = -1;
+        Insert(&v, 0, c + at, more, more + n, 0); if (size + n > room) { room = size + (size > n ? size : n); CHECK(v.First != (char*)c || !c); } else CHECK(v.First == (char*)c);
+        for (i = size - 1; i >= at; --i) key[i + n] = key[i]; for (i = 0; i < n; ++i) key[at + i] = more[i]; size += n; int* d = (int*)v.First;
+        CHECK(v.Last == (char*)(d + size) && v.End == (char*)(d + room) && SizeOf(d) == 4u * room && (!room || EndIsClean(d)) && g_mallocs == g_frees + (d != 0));
+        if (v.Last == (char*)(d + size)) for (i = 0; i < size; ++i) CHECK(d[i] == key[i]);
+        free(d); HeapIsEmpty(); if (g_fails) break;
     }
-    Game g;
-    g.state = 20; g.setStateCalls = 0;
-    g.ncards = 2; g.cards[0] = &c[4]; g.cards[1] = &c[5];
-    g.npack = 4; g.pack[0] = &c[0]; g.pack[1] = &c[1]; g.pack[2] = &c[2]; g.pack[3] = &c[3];
-    Def d = { 2.0f, 3.0f, 0.5f, 10.0f, 1.0f, 4.0f }; g.def = d;
-    c[2].Moving = true;
-    g.CardsMoving();                                             // a pack card still moving: nothing
-    if (g.state != 20 || g.setStateCalls != 0) fail |= 1;
-    c[2].Moving = false;
-    g.CardsMoving();
-    if (g.state != 21 || g.setStateCalls != 1) fail |= 2;
-    g.state = 27; g.CardsMoving();
-    if (g.state != 6) fail |= 4;
-    g.state = 5; g.CardsMoving();
-    if (g.state != 0) fail |= 8;
-    g.state = 26;
-    c[5].Moving = true;                                          // a dealt card already moving restarts from CurrentPos
-    g.CardsMoving();
-    if (g.state != 27) fail |= 16;
-    if (c[4].NewLocalPos.X != 2.0f || c[4].NewLocalPos.Y != 12.0f || c[4].NewLocalPos.Z != 2 * 0.5f + 10.0f) fail |= 32;
-    if (c[5].NewLocalPos.Z != 1 * 0.5f + 10.0f || c[5].LocalPos.Y != 1.0f || c[4].CurrentPos.Y != 0.0f || !c[4].Moving) fail |= 64;
-    if (g.npack != 4 || g.pack[0] != &c[2] || g.pack[1] != &c[3] || g.pack[2] != &c[4] || g.pack[3] != &c[5]) fail |= 128;
-    if (c[2].NewLocalPos.Z != 53 * 0.5f + 10.0f || c[3].NewLocalPos.Z != 52 * 0.5f + 10.0f || c[2].MoveFraction != 0.0f) fail |= 256;
-    if (c[0].Moving || c[1].Moving) fail |= 512;                 // the dropped front cards are not moved
-    if (g_defRefs != 0) fail |= 1024;
-    if (fail) { std::printf("008f2280_TEST FAIL %d\n", fail); return 1; }
-    std::printf("008f2280_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "008f2280_TEST FAIL\n" : "008f2280_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

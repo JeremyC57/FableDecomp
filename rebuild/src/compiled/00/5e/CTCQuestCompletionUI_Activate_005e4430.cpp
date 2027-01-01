@@ -42,19 +42,24 @@ extern "C" void __cdecl free(void*);
 #include "engine/CThingObjectDef.h"
 #include "engine/CQuestCardDef.h"
 #include "engine/CGameDefinitionManager.h"
-// As at HEAD: a visible body that stands in for GetDef<CThingObjectDef> 0x0042B040. A declaration alone, or the real body of the home, does not serve here:
-//   with the declaration VC7.1 keeps `def` in other registers (the own function changes), and with the home's body this file would hold one more copy beside the
-//   strong ones of eight landed rows (0x00646DBD 0x00706B50 0x00846100 0x00846410 0x008946E0 0x00894820 0x00894950 0x008DA0F0).
+// GetDef<CThingObjectDef> 0x0042B040: the shared template's text (engine/CDefinitionManager.h) as a strong definition, as this row had one;
+// other landed rows still define the symbol strongly. Inline-budget: optimize("s", on) round it, because the home is size code (98 bytes; 108 without).
 #ifdef _MSC_VER
-#pragma auto_inline(off)
+#pragma optimize("s", on)
 #endif
 template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingObjectDef>(long index, CDefPointer<const CThingObjectDef>* out) const
 {
-    *(long*)out = index;
-    return true;
+    if (index > 0) {
+        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+        if (def.Get()) {
+            out->SetDynamicCast(def);
+            return true;
+        }
+    }
+    return false;
 }
 #ifdef _MSC_VER
-#pragma auto_inline(on)
+#pragma optimize("", on)
 #endif
 // Name fix (agentNF54, e193): the free IsAugmentation_005d9930 stand-in is gone: 0x005D9930 is the static
 //   ?IsTrophy@CTCInventoryItem@@SI_NJ@Z (Ego_r.pdb 0x0055A8E0 + FableWin.pdb 0x01E031A0; the landed self row 0x005D9930), declared by

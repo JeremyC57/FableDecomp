@@ -1,0 +1,18 @@
+# leaf ?SetBodyMoving@CTCLook@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+EQ	EQ	00415a10	c	pickany	7	7	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	y	??9C3DVector@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ
+EQ	EQ	00437160	b,c	pickany	30	30	n	n	?GFGetSign@@YIJM@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	?GET_ROUNDED_ANGLE@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?SetBodyTurnState@CTCLook@@AAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?IsLookTypeBodyOnly@CTCLook@@ABE_NXZ
+NEQ	NEQ	00751e80	b,c	pickany	136	306	n	y	?GetTurningAngles@CTCLook@@AAE_NAAM0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCLookDef@@@@QBEPBVCLookDef@@XZ
+EQ	EQ	005c05c0	b	pickany	21	21	n	n	??$IS_THING_ALIVE@PAVCThingCreatureBase@@@@YI_NABQAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCLookDef@@@@QBEPBVCLookDef@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetHeadTurnRangeXY@CTCLook@@ABEMXZ
+NEQ	NEQ	007525c0	a,b,c	pickany	94	115	y	y	?GetTurningAnglesAndCheckForTurningBody@CTCLook@@AAE_NAAM0@Z

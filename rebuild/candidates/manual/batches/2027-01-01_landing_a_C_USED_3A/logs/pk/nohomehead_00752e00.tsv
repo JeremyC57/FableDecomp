@@ -1,0 +1,12 @@
+??9C3DVector@@QBE_NABV0@@Z
+??C?$CDefPointer@$$CBVCLookDef@@@@QBEPBVCLookDef@@XZ
+?GET_ROUNDED_ANGLE@@YIMM@Z
+?Get@?$CDefPointer@$$CBVCLookDef@@@@QBEPBVCLookDef@@XZ
+?GetHeadTurnRangeXY@CTCLook@@ABEMXZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?GetPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ
+?IsDead@CThing@@QBE_NXZ
+?IsLookTypeBodyOnly@CTCLook@@ABE_NXZ
+?SetBodyTurnState@CTCLook@@AAEXJ@Z
+_fabsf

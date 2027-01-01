@@ -21,40 +21,53 @@
 //   +0xBC, PassabilityBeingShown +0xD5 (Ego_r.pdb +0xE0 / +0xF9: Dinkumware sizes). engine/CWorldMap.h flattens the vptr
 //   (`void* __vftable`), so the class is a local model with the slot names of the landed CWorldMap rows (IsPosPassable
 //   0x004FCBD0 family); CWorld comes from engine/CWorld.h (PThingSearchTools scoped_ptr word +0x20), CLevelLoader derives
-//   from engine/CSuspendableProcessMicrothread.h, CThingSearchTools.h via the Layout include pattern.
+//   from engine/CSuspendableProcessMicrothread.h, CThingSearchTools.h gives the search template (the define set of its row 0x00518130).
 // Shape: the callback is the temporary bound to the const reference in each call; with the search template's body
 //   compiled in this TU (as retail instantiates it from the header) VC7.1 knows the call only reads it and hoists the
 //   store into the loop preheader (`mov [esp+10h],offset` after the guard) -- a named local stores before the guard, a
 //   loop-body local with an unknown callee stores every pass from ebx. The clear() is STLport's erase(begin, end) copy
 //   loop (no elements to move: n = 0) and the finish store.
-#include "engine/CWorld.h"                             // PThingSearchTools_ptr (scoped_ptr<CThingSearchTools>) +0x20
-#define CThingSearchTools CThingSearchToolsLayout
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FOREACHINROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FOREACHINROUGHAREA_CONSTPROC
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FOREACHINROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGPHYSICAL_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_C2DBOXI_COPY
+#define FABLE_RETAIL_C2DBOXI_GETWIDTH
+#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+#include "fable_compiler.h"
+#include "engine/C2DExtentsI.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CWorld.h"
+class CTCMapwho;
+#include "engine/CTCMapwho.h"
+#include "engine/NThingMap_CThingMap.h"
+#include "engine/CThingPhysical.h"
 #include "engine/CThingSearchTools.h"
-#undef CThingSearchTools
+#include "engine/C2DBoxI.h"
+#include "engine/CThingFilter_None.h"
 
-class C2DBoxI { public: long TLX, TLY, BRX, BRY; };
-class CThingPhysical;
-class CThingFilter_None { public: CThingFilter_None() { } };
 namespace {
 bool __fastcall CThingPhysical_SetAsMoving(CThingPhysical& thing);   // 0x004FB260 (TU-local in retail: ?A0x namespace)
 }
-class CThingSearchTools { public:
-    template <class T, class F, class C>
-    bool ForEachInRoughArea(const C2DBoxI& area, const F& filter, const C& callback) const;   // 0x00518130
-};
-CThingPhysical* GetFirstThingInRoughArea_Stub(const C2DBoxI& area);   // stand-in callee of the stand-in body below
-// Same-TU stand-in for the search template (retail instantiates the real one from the header in this TU, out of line):
-// it only reads the callback, so VC7.1 knows the call leaves the callback word alone.
-#pragma auto_inline(off)
-template <class T, class F, class C>
-__declspec(noinline) bool CThingSearchTools::ForEachInRoughArea(const C2DBoxI& area, const F& filter, const C& callback) const
-{
-    T* thing = GetFirstThingInRoughArea_Stub(area);
-    if (!thing)
-        return false;
-    return callback(*thing);
-}
-#pragma auto_inline(on)
 class CMap {                                           // vtable 0x0127252C (slot names: manifest labels; not called here)
 public:
     virtual ~CMap();                                   // slot 0

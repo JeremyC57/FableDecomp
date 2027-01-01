@@ -1,0 +1,16 @@
+??0C2DBoxI@@QAE@ABV0@@Z
+??0C2DVector@@QAE@ABV0@@Z
+??0C2DVector@@QAE@MM@Z
+??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+??GC2DVector@@QBE?AV0@ABV0@@Z
+??HC2DVector@@QBE?AV0@ABV0@@Z
+?Get@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+?GetBRY@C2DBoxI@@QBEJXZ
+?GetHeight@C2DBoxI@@QBEJXZ
+?GetTLX@C2DBoxI@@QBEJXZ
+?GetTLY@C2DBoxI@@QBEJXZ
+?GetWidth@C2DBoxI@@QBEJXZ
+?Release@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAEXXZ
+?SetBRX@C2DBoxI@@QAEXJ@Z
+?SetBRY@C2DBoxI@@QAEXJ@Z

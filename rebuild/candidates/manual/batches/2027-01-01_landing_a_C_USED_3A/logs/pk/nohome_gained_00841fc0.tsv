@@ -1,0 +1,7 @@
+??$__copy_ptrs@PBV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV12@@std@@YAPAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBV10@0PAV10@ABU__false_type@0@@Z
+??$__destroy@PAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@YAXPAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@00@Z
+??$assign@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PAD0@Z
+??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ
+??1?$allocator@D@std@@QAE@XZ
+?_Destroy@std@@YAXPAD0@Z
+??4?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z

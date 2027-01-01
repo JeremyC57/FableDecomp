@@ -331,6 +331,7 @@ class CMeleeCombatAbilityDef : public CDefClassBase { };
 class CCombatActionBase : public CCreatureActionBase {   // retail sizeof 0x114 (Ego_r 0x12C)
 // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
+    virtual ~CCombatActionBase();                            // 0x0062E900, out of line: the model below keeps two members as raw bytes, so the compiler's own destructor would miss them
     virtual void FrameUpdate();
     virtual void UpdateActionRunningTime();
     virtual float GetFrameUpdateTime() const;

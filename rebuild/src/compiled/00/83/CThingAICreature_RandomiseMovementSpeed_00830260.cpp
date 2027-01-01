@@ -8,13 +8,12 @@
 // to GFFloatRandom in ecx, the float range on the stack: `fld [def+0B0h] ; fmul [speed]` = `*speed * variation`).
 // The random float is parked in the dead `speed` argument slot across the hash call (a named float local);
 // `!(hash & 1)` negates it; the update is `delta + *speed`.
+#include "../src/compiled/00/49/global_GFFloatRandom_004978a0.cpp"
+
 class CCreatureDef { public:
     unsigned char _pad00[0xb0];
     float         m_speedVariation;                  // +0xb0
 };
-
-float __fastcall GFFloatRandom(float range, unsigned long* seed);   // 0x004978A0
-long  __fastcall GFROR13(unsigned long value);                      // 0x00497890
 
 class CThingAICreature { public:
     unsigned char _pad00[0x18];
@@ -25,15 +24,9 @@ protected:
     void RandomiseMovementSpeed(float& speed);       // Ego_r + FableWin: protected, float&
 };
 
-// R&D I-3 sweep: a same-TU auto_inline(off) GFFloatRandom (advances only the seed it is given) lets the seed local stay in
-// its retail slot and the result be scheduled as in retail.
-#pragma auto_inline(off)
-float __fastcall GFFloatRandom(float range, unsigned long* seed)
-{
-    *seed = *seed * 0x343fd + 0x269ec3;
-    return range * (float)((*seed >> 16) & 0x7fff) / 32768.0f;
-}
-#pragma auto_inline(on)
+// GFFloatRandom 0x004978A0: the body of the landed home row, visible here and still called (no inline control). Its visible text (it advances only
+// the seed it is given) lets the seed local stay in its retail slot and the result be scheduled as in retail; a bare declaration changes this row.
+
 void CThingAICreature::RandomiseMovementSpeed(float& speed)
 {
     unsigned long seed = m_uniqueIdLow;

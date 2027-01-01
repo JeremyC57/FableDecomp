@@ -208,7 +208,7 @@ struct MeshTest;
 
 #undef private
 #undef protected
-CEnginePrimitiveRenderer* g_pEnginePrimitiveRenderer;
+namespace NEngineInternal { CEnginePrimitiveRenderer* GPPrimitiveRenderer; }   // 0x01436E80
 namespace NEngineInternal {
 CRenderManager* GPRenderManager;
 CEngineResourceManager* GPResourceManager;
@@ -772,8 +772,8 @@ struct MeshTest {
         const bool combined=pass==RENDER_PASS_COMBINED;
         const bool white=(id&64)!=0;
         parent->TintColour=white ? CRGBColour(255,255,255) : CRGBColour(75,160,30);
-        g_pEnginePrimitiveRenderer=blank<CEnginePrimitiveRenderer>();
-        g_pEnginePrimitiveRenderer->BlockOnLoad=(id&128)!=0;
+        NEngineInternal::GPPrimitiveRenderer=blank<CEnginePrimitiveRenderer>();
+        NEngineInternal::GPPrimitiveRenderer->BlockOnLoad=(id&128)!=0;
         if(missing) mesh->Materials->DiffuseMapBankIndex=1;
         GPShadowRenderer=blank<CEngineShadowRenderer>();
         GPResourceManager=blank<CEngineResourceManager>();

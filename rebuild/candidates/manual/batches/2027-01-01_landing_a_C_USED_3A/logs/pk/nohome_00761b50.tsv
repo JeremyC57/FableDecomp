@@ -1,0 +1,8 @@
+??$find_if@PBV?$CCountedPointer@VCShape@NShape@@@@VCIsShapeTrack@NShape@@@std@@YAPBV?$CCountedPointer@VCShape@NShape@@@@PBV1@0VCIsShapeTrack@NShape@@@Z
+??$iterator_category@V?$CCountedPointer@VCShape@NShape@@@@@std@@YA?AUrandom_access_iterator_tag@0@PBV?$CCountedPointer@VCShape@NShape@@@@@Z
+??0?$CCountedPointer@VCShape@NShape@@@@QAE@ABV0@@Z
+??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+??C?$CCountedPointer@VCShape@NShape@@@@QBEPAVCShape@NShape@@XZ
+??RCIsShapeTrack@NShape@@QBE_NV?$CCountedPointer@VCShape@NShape@@@@@Z
+?begin@?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QBEPBV?$CCountedPointer@VCShape@NShape@@@@XZ
+?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QBEPBV?$CCountedPointer@VCShape@NShape@@@@XZ

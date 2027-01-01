@@ -1,0 +1,11 @@
+# leaf ?erase@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEPAVC3DAnimationStateAlpha@@PAV3@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??4CIVCountedPointeeBase@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VC3DAnimationStateAlpha@@@std@@YAXPAVC3DAnimationStateAlpha@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4C3DAnimationState@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVC3DAnimationStateAlpha@@@std@@YAXPAVC3DAnimationStateAlpha@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@VC3DAnimationStateAlpha@@@std@@YAXPAVC3DAnimationStateAlpha@@0@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??4C3DAnimationStateAlpha@@QAEAAV0@ABV0@@Z
+EQ	EQ	00a3cf20	a,b,c	pickany	203	203	y	y	??$__copy@PAVC3DAnimationStateAlpha@@PAV1@H@std@@YIPAVC3DAnimationStateAlpha@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@VC3DAnimationStateAlpha@@@std@@YAPAVC3DAnimationStateAlpha@@PAV1@00ABU__false_type@0@@Z

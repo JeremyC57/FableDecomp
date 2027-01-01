@@ -1,0 +1,33 @@
+HEAD	004c1060 (pickany) v 0x004C31E0 (strong): ??0C3DMeshObject@@QAE@XZ [the landed parent unit 0x004C0560 carries it]
+HEAD	004c1060 (pickany) v 0x004C3200 (strong): ??1C3DMeshObject@@UAE@XZ [the landed parent unit 0x004C0560 carries it]
+HEAD	004c10e0 (pickany) v 0x004C31E0 (strong): ??0C3DMeshObject@@QAE@XZ [the landed parent unit 0x004C0560 carries it]
+HEAD	004c10e0 (pickany) v 0x004C3200 (strong): ??1C3DMeshObject@@UAE@XZ [the landed parent unit 0x004C0560 carries it]
+HEAD	00537776 (pickany) v 0x0052E4D0 (strong): ?ConvertY@CUIScreenUnitConverter@NUISystem@@SIMM@Z
+HEAD	005379f5 (pickany) v 0x0052E470 (strong): ?ConvertX@CUIScreenUnitConverter@NUISystem@@SIMM@Z
+HEAD	005379f5 (pickany) v 0x0052E4D0 (strong): ?ConvertY@CUIScreenUnitConverter@NUISystem@@SIMM@Z
+HEAD	005e4430 (strong) v 0x0042B040 (pickany): ??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z
+HEAD	005f519f (strong) v 0x005F3F7B (strong): ?ConstructExpressionCategoryList@CTCInventoryAbilities@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U? [the landed parent unit 0x005F4C8F carries it]
+HEAD	005f519f (strong) v 0x005EDE93 (strong): ?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z [the landed parent unit 0x005F4C8F carries it]
+HEAD	005f519f (strong) v 0x005EDFD9 (strong): ?GetAbilityPDef@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@W4EHeroAbility@@@Z [the landed parent unit 0x005F4C8F carries it]
+HEAD	005f519f (strong) v 0x005EDE37 (strong): ?GetCategory@CTCInventoryAbilities@@QAE?AW4EUISpellCategory@1@W4EHeroAbility@@@Z [the landed parent unit 0x005F4C8F carries it]
+HEAD	005f519f (strong) v 0x005EEFF2 (strong): ?GetMagicListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z
+HEAD	005f519f (strong) v 0x005EE3B3 (strong): ?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ [the landed parent unit 0x005F4C8F carries it]
+HEAD	00701750 (strong) v 0x00700AE0 (strong): ?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z
+HEAD	0074ee90 (pickany) v 0x006AE320 (strong): ??$GetSubDef@VCGoldDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGoldDef@@@@@Z [the landed parent unit 0x0074E860 carries it]
+HEAD	00752e00 (pickany) v 0x00437160 (strong): ?GFGetSign@@YIJM@Z
+HEAD	00752e00 (pickany) v 0x00751E80 (strong): ?GetTurningAngles@CTCLook@@AAE_NAAM0@Z
+HEAD	00752e00 (pickany) v 0x007525C0 (strong): ?GetTurningAnglesAndCheckForTurningBody@CTCLook@@AAE_NAAM0@Z
+HEAD	008f2280 (strong) v 0x008F0B20 (pickany): ?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z
+HEAD	008f2280 (strong) v 0x008F0B80 (strong): ?GetPackPosition@CTCTavernGameCardBase@@QAE?AVC3DVector@@XZ
+HEAD	008f2280 (strong) v 0x008F0660 (strong): ?Move@CCard@@QAEXABVC3DVector@@_N@Z
+HEAD	00b812f0 (strong) v 0x00B806E0 (strong): ?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z
+HEAD	00b814b0 (pickany) v 0x00A56530 (strong): ??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z
+HEAD	00b814b0 (strong) v 0x00B806E0 (strong): ?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z
+HEAD	00b81640 (pickany) v 0x00A56530 (strong): ??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z
+HEAD	00b81640 (strong) v 0x00B806E0 (strong): ?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z
+HEAD	00bd3070 (pickany) v 0x00BCE900 (strong): ?ApplyPalSkinVertexShaderSpotShadow@CEnginePrimitiveManagerAnimatedMeshesBase@@AAEXKK@Z
+HEAD	00bd3070 (pickany) v 0x00BA9A70 (strong): ?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDataBank@@_N@Z
+HEAD	00bd3070 (pickany) v 0x00BA7B30 (strong): ?GetAlphaIncludingDistanceFade@CEngineInternalPrimitiveBase@@QAEEM@Z
+HEAD	00bd3070 (pickany) v 0x00BA95D0 (strong): ?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCComposi
+HEAD	00bd3070 (pickany) v 0x00BA9360 (strong): ?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCComp
+HEAD	00bd3070 (pickany) v 0x00BA9830 (strong): ?GetReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@KAA_NPBVCGraphicData

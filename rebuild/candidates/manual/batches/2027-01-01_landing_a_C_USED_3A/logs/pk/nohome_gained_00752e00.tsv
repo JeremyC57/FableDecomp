@@ -1,0 +1,5 @@
+?GFIsSignedAngleWithinRange@@YI_NMM@Z
+?GetAngleXY@C3DVector@@QBEMXZ
+?PeekPCurrentAction@CThingCreatureBase@@QBEPBVCCreatureActionBase@@XZ
+?atan2@@YAMMM@Z
+_atan2f

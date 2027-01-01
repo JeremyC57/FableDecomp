@@ -1,97 +1,88 @@
-// Behaviour test for 0x00A91640 C3DPrimitive2::InitialiseFromMeshFileData: frees the old data, then loads from the primitive chunk:
-// material index = chunk material 0; vertices either from the vertex-buffer chunk (count / flags taken from it) or from the vertex list
-// with every non-zero normal normalised (zero normals stay zero); triangle lists appended in chunk order; animated block count = number
-// of XAPB sub-chunks (0 without XAPR); static block count = triangle-list count; one pooled allocation of
-// animated*sizeof(CAnimatedBlock) + static*sizeof(CStaticBlock) bytes (fails: size outside 0..0x7fffffff or allocation refused ->
-// return false); the animated blocks start right after the static ones; static block i gets chunk material index i; groups and cloth
-// primitives copied in order; UV tangents copied when present; with XAPR the triangle lists are replaced by the per-block lists; the
-// bounding sphere only when present; texture stretch defaults to 0; triangle / index totals from the data; mirrored-texture highlights
-// only while the global switch is on; returns true.
-#include <cstdio>
-#include <cmath>
-#include <vector>
-struct V3 { float x, y, z; };
-struct Vert { V3 pos, normal; };
-struct Chunk {
-    std::vector<long> materials;
-    bool hasVB; unsigned long vbCount, vbFlags;
-    std::vector<Vert> verts;
-    std::vector<unsigned long> triLists;            // triangle count of each list
-    bool hasXAPR; std::vector<unsigned long> xapbTris;
-    std::vector<int> groups, cloth;
-    std::vector<V3> uTan, vTan;
-    bool hasSphere; float radius;
-    bool hasStretch; float stretch;
-    std::vector<std::vector<unsigned long> > highlights;
-};
-struct Prim {
-    long material; unsigned long vertexCount, initFlags; std::vector<Vert> verts;
-    std::vector<unsigned long> lists; unsigned long staticCount, animatedCount;
-    std::vector<long> blockMaterial; long animatedOffset;   // animated blocks' byte offset in the pooled block memory
-    std::vector<int> groups, cloth; std::vector<V3> uTan, vTan; float radius, stretch;
-    unsigned long triangleCount; std::vector<unsigned long> mirrored;
-};
-static const unsigned long kStatic = 32, kAnimated = 48;
-static bool Load(const Chunk& c, Prim& p, unsigned long initFlags, bool loadHighlights, long poolLimit) {
-    p = Prim(); p.radius = -1.0f;
-    p.initFlags = initFlags; p.material = c.materials[0];
-    if (c.hasVB) { p.vertexCount = c.vbCount; p.initFlags = c.vbFlags; }
-    else {
-        p.verts = c.verts;
-        if (p.verts.size())
-            for (size_t i = 0; i < p.verts.size(); ++i) {
-                V3& n = p.verts[i].normal;
-                if (n.x != 0 || n.y != 0 || n.z != 0) { float l = std::sqrt(n.x * n.x + n.y * n.y + n.z * n.z); n.x /= l; n.y /= l; n.z /= l; }
-            }
-        p.vertexCount = (unsigned long)c.verts.size();
+// Behaviour test for 0x00A91640, C3DPrimitive2::InitialiseFromMeshFileData: vector<C3DVertex2>::erase(first, last) and the growth of a vector of C3DVector, called by themselves. Runs the row's object.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(const void* object, int offset) { return *(T*)((char*)object + offset); }
+static unsigned int g_random = 1;
+static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
+static char g_heap[0x40000]; static unsigned int g_top; static int g_on, g_mallocs, g_frees, g_refuse;      // the heap of the function: every block filled, every block given back once; g_refuse: how many requests go through before one is refused (-1: none)
+extern "C" void* __cdecl malloc(unsigned int size) { if (g_on && g_refuse >= 0 && g_refuse-- == 0) return 0; char* p = g_heap + g_top + 8; g_top += (size + 23) & ~7u; if (g_top > sizeof g_heap) exit(3); *(unsigned int*)(p - 8) = 0x600D; *(unsigned int*)(p - 4) = size; memset(p, 0x5B, size + 8); if (g_on) ++g_mallocs; return p; }
+extern "C" void __cdecl free(void* p) { if (!g_on || !p) return; CHECK(((unsigned int*)p)[-2] == 0x600D); ((unsigned int*)p)[-2] = 0xDEAD; ++g_frees; }
+static unsigned int SizeOf(const void* p) { return p && ((unsigned int*)p)[-2] == 0x600D ? ((unsigned int*)p)[-1] : 0; }      // the size of a block that is in use
+static bool EndIsClean(const void* p) { return At<unsigned int>(p, SizeOf(p)) == 0x5B5B5B5B; }
+void* __cdecl operator new(unsigned int size) { return malloc(size); }
+void __cdecl operator delete(void* p) { free(p); }
+static unsigned int g_bottom; static void FreshHeap() { if (!g_bottom) g_bottom = g_top + 0x4000; g_top = g_bottom; g_mallocs = g_frees = 0; g_refuse = -1; g_on = 1; }
+static void HeapIsEmpty() { g_on = 0; CHECK(g_mallocs == g_frees); }
+struct Vec { char* First; char* Last; char* End; };
+// the growth of a vector of values of W words, called by itself: room for twice the size (or size + n), the old block freed once, the order kept; n values, the value may stand in the old block
+template<int W> struct Words { int At[W]; };
+template<int W> static void GrowthOf(void (__fastcall *grow)(Vec*, void*, void*, const void*, const void*, unsigned int, bool))
+{
+    typedef Words<W> T; for (int turn = 0; turn < 3000; ++turn) {
+        int size = Random(9), at = Random(size + 1), n = Random(5), i, k, len = size + (size > n ? size : n); T key[16], other; bool end = at == size && Random(2); FreshHeap(); T* c = size || Random(2) ? (T*)malloc(sizeof(T) * (size + Random(2))) : 0;
+        for (k = 0; k < W; ++k) { other.At[k] = Random(100000); for (i = 0; i < size; ++i) c[i].At[k] = key[i].At[k] = Random(100000); } const T* x = &other; if (size && Random(3) == 0) x = c + Random(size); T value = *x; Vec v = { (char*)c, (char*)(c + size), (char*)(c + size) };
+        int before = g_frees; grow(&v, 0, c + at, x, 0, n, end); T* d = (T*)v.First; for (i = size - 1; i >= at; --i) key[i + n] = key[i]; for (i = at; i < at + n; ++i) key[i] = value; size += n;
+        CHECK(g_frees == before + (c != 0) && (!c || d != c) && v.Last == (char*)(d + size) && v.End == (char*)(d + len) && SizeOf(d) == sizeof(T) * len && (!d || EndIsClean(d))); if (v.Last == (char*)(d + size) && d) CHECK(!memcmp(d, key, sizeof(T) * size)); free(d); HeapIsEmpty(); if (g_fails > 10) return;
     }
-    p.lists = c.triLists;
-    p.animatedCount = c.hasXAPR ? (unsigned long)c.xapbTris.size() : 0;
-    p.staticCount = (unsigned long)p.lists.size();
-    __int64 size = (__int64)(p.animatedCount * kAnimated + p.staticCount * kStatic);
-    if (!(size >= 0 && size <= 0x7fffffff)) return false;
-    if ((long)size > poolLimit) return false;
-    p.animatedOffset = p.animatedCount ? (long)(p.staticCount * kStatic) : -1;
-    for (unsigned long i = 0; i < p.staticCount; ++i) p.blockMaterial.push_back(c.materials[i]);
-    p.groups = c.groups;
-    if (!c.uTan.empty()) { p.uTan = c.uTan; p.vTan = c.vTan; }
-    if (c.hasXAPR) p.lists = c.xapbTris;
-    if (c.hasSphere) p.radius = c.radius;
-    p.stretch = 0.0f; if (c.hasStretch) p.stretch = c.stretch;
-    p.triangleCount = 0; for (size_t i = 0; i < p.lists.size(); ++i) p.triangleCount += p.lists[i];
-    p.cloth = c.cloth;
-    if (loadHighlights) for (size_t i = 0; i < c.highlights.size(); ++i) p.mirrored.insert(p.mirrored.end(), c.highlights[i].begin(), c.highlights[i].end());
-    return true;
 }
-static int fails = 0;
-static void check(bool c, const char* w) { if (!c) { ++fails; std::printf("FAIL %s\n", w); } }
-int main() {
-    Chunk c; c.materials.push_back(7); c.materials.push_back(3); c.materials.push_back(9);
-    c.hasVB = false; c.vbCount = 0; c.vbFlags = 0;
-    Vert v0 = { { 1, 2, 3 }, { 0, 3, 4 } }, v1 = { { 4, 5, 6 }, { 0, 0, 0 } }; c.verts.push_back(v0); c.verts.push_back(v1);
-    c.triLists.push_back(10); c.triLists.push_back(20); c.triLists.push_back(5);
-    c.hasXAPR = false; c.groups.push_back(1); c.groups.push_back(2); c.cloth.push_back(4);
-    c.hasSphere = true; c.radius = 2.5f; c.hasStretch = false; c.stretch = 0;
-    std::vector<unsigned long> h; h.push_back(11); h.push_back(12); c.highlights.push_back(h);
-    Prim p;
-    check(Load(c, p, 0x21, false, 0x10000), "loads");
-    check(p.material == 7 && p.vertexCount == 2 && p.initFlags == 0x21, "material 0, vertex count, flags kept");
-    check(std::fabs(p.verts[0].normal.y - 0.6f) < 1e-6f && std::fabs(p.verts[0].normal.z - 0.8f) < 1e-6f, "non-zero normal normalised");
-    check(p.verts[1].normal.x == 0 && p.verts[1].normal.y == 0 && p.verts[1].normal.z == 0, "zero normal left alone");
-    check(p.staticCount == 3 && p.animatedCount == 0 && p.animatedOffset == -1, "static blocks = triangle lists, no animated blocks");
-    check(p.blockMaterial.size() == 3 && p.blockMaterial[0] == 7 && p.blockMaterial[1] == 3 && p.blockMaterial[2] == 9, "block i gets material i");
-    check(p.triangleCount == 35 && p.radius == 2.5f && p.stretch == 0.0f, "totals, sphere, default stretch");
-    check(p.groups.size() == 2 && p.cloth.size() == 1 && p.mirrored.empty(), "groups, cloth; highlights off");
-    check(Load(c, p, 0, true, 0x10000) && p.mirrored.size() == 2 && p.mirrored[1] == 12, "highlights loaded when switched on");
-    c.hasXAPR = true; c.xapbTris.push_back(8); c.xapbTris.push_back(4);
-    check(Load(c, p, 0, false, 0x10000), "animated load");
-    check(p.animatedCount == 2 && p.animatedOffset == 3 * 32 && p.triangleCount == 12, "animated blocks after the static ones, per-block lists");
-    check(!Load(c, p, 0, false, 3 * 32 + 2 * 48 - 1), "allocation refused -> false");
-    check(Load(c, p, 0, false, 3 * 32 + 2 * 48), "exact pool size fits");
-    c.hasVB = true; c.vbCount = 77; c.vbFlags = 0x5;
-    check(Load(c, p, 0x21, false, 0x10000) && p.vertexCount == 77 && p.initFlags == 5 && p.verts.empty(), "vertex-buffer chunk: count and flags from it");
-    c.hasStretch = true; c.stretch = 1.5f; c.hasSphere = false;
-    check(Load(c, p, 0, false, 0x10000) && p.stretch == 1.5f && p.radius == -1.0f, "stretch from chunk, sphere untouched when absent");
-    if (fails == 0) std::printf("00a91640_TEST PASS\n");
-    return fails;
+extern "C" void __cdecl NeverCalled() { printf("a function ran that no path of this test reaches\n"); exit(2); }       // class table entries and the like: the names only have to exist
+#pragma comment(linker, "/alternatename:??0C3DClothPrimitive@@QAE@ABVC3DMeshFileClothChunk@@@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:??0C3DGroup2@@QAE@ABVC3DMeshFileGroupChunk@@@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:??0CDeviceIndependent@N3DPrimitive@@QAE@XZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?AddMirroredTextureVertexIndex@C3DPrimitive2@@AAEXPBKK@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?AddTriangleList@CDeviceIndependent@N3DPrimitive@@AAEXABVC3DMeshFileTrianglesChunk@@@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?AllocateResource@CMovableResourceMemoryPool@@QAE_NPAJPAVCMovableResource@@KK@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?CalculateVertexSize@C3DPrimitive2@@SIKK_N0@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?DELTA_NOTIONAL_ZERO@@3MB=_NeverCalled")
+#pragma comment(linker, "/alternatename:?DataMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A=_NeverCalled")
+#pragma comment(linker, "/alternatename:?DeleteData@?$CCountedPointer@VC3DClothPrimitive@@@@SIXPAX@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?DeleteData@?$CCountedPointer@VC3DGroup2@@@@SIXPAX@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?FindFirstCloth@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileClothChunk@@@@XZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?FindFirstGroup@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileGroupChunk@@@@XZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?FindFirstTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@XZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?FindNextCloth@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileClothChunk@@@@ABV2@@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?FindNextGroup@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileGroupChunk@@@@ABV2@@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?FindNextTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTrianglesChunk@@@@ABV2@@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?FreeData@C3DPrimitive2@@QAEXXZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GFastOneOverSqrtTable@@3PAKA=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GLoadMirroredTextureHighlights@@3_NA=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GetCount@C3DMeshFileVerticesChunk@@QBEKXZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GetCount@CMirroredTextureHighlightsChunk@@QBEKXZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GetList@C3DMeshFileVerticesChunk@@QBEPBVC3DVertex2@@XZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GetList@CMirroredTextureHighlightsChunk@@QAEPAKXZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GetTotalIndexCount@CDeviceIndependent@N3DPrimitive@@QBEKXZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?GetTotalTriangleCount@CDeviceIndependent@N3DPrimitive@@QBEKXZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?Initialise@CScopedMemoryHandle@@QAEXPAVCHandleBasedMemoryPool@@J@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?InitialiseFromMeshFileData@CAnimatedBlock@N3DPrimitive@@QAEXABVC3DMeshFileXAnimatedPrimitiveBlockChunk@@_N@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?Lock@CVertexBufferBase@@QAEPAEKKK@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?PeekVertices@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileVerticesChunk@@@@XZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?SetupVertexBuffer@C3DPrimitive2@@AAE_NW4EVertexType@@KKK@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?Unlock@CVertexBufferBase@@QAEXXZ=_NeverCalled")
+#pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEXPAVC3DVertex2@@IABV3@@Z=_NeverCalled")
+#pragma comment(linker, "/alternatename:?reserve@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QAEXI@Z=_NeverCalled")
+// the row's object names these as well; no path of this test reaches them
+namespace N3DPrimitive { class CAnimatedBlock; class CStaticBlock; class CTriangleList; } class C3DClothPrimitive; class C3DGroup2; class C3DVector; template<class T> class CCountedPointer; template<class T> class CIVCountedPointer; static void Unused() { CHECK(!"reached"); exit(2); }
+template<class T> void __fastcall GFExplicitNew(T*, unsigned long) { Unused(); } template void __fastcall GFExplicitNew(N3DPrimitive::CAnimatedBlock*, unsigned long); template void __fastcall GFExplicitNew(N3DPrimitive::CStaticBlock*, unsigned long);
+namespace std { struct random_access_iterator_tag; struct __false_type; template<class I, class O, class D> O __fastcall __copy(I, I, O to, const random_access_iterator_tag&, D*) { Unused(); return to; } template<class I> void __fastcall __destroy_aux(I, I, const __false_type&) { Unused(); } template<class I, class N, class T> I __fastcall uninitialized_fill_n(I to, N, const T&) { Unused(); return to; }
+template CIVCountedPointer<N3DPrimitive::CTriangleList>* __fastcall __copy(CIVCountedPointer<N3DPrimitive::CTriangleList>*, CIVCountedPointer<N3DPrimitive::CTriangleList>*, CIVCountedPointer<N3DPrimitive::CTriangleList>*, const random_access_iterator_tag&, int*); template C3DVector* __fastcall __copy(C3DVector*, C3DVector*, C3DVector*, const random_access_iterator_tag&, int*);
+template void __fastcall __destroy_aux(CCountedPointer<C3DClothPrimitive>*, CCountedPointer<C3DClothPrimitive>*, const __false_type&); template void __fastcall __destroy_aux(CCountedPointer<C3DGroup2>*, CCountedPointer<C3DGroup2>*, const __false_type&); template void __fastcall __destroy_aux(CIVCountedPointer<N3DPrimitive::CTriangleList>*, CIVCountedPointer<N3DPrimitive::CTriangleList>*, const __false_type&); template C3DVector* __fastcall uninitialized_fill_n(C3DVector*, unsigned int, const C3DVector&); }
+struct Vertex { int At[8]; }; extern "C" Vertex* __fastcall Erase(Vec* self, void*, Vertex* first, Vertex* last); extern "C" void __fastcall GrowVectors(Vec*, void*, void*, const void*, const void*, unsigned int, bool);
+#pragma comment(linker, "/alternatename:@Erase@16=?erase@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEPAVC3DVertex2@@PAV3@0@Z")
+#pragma comment(linker, "/alternatename:@GrowVectors@28=?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I_N@Z")
+int main()
+{
+    GrowthOf<3>(GrowVectors);
+    for (int turn = 0; turn < 8000; ++turn) {
+        int size = Random(20), from = Random(size + 1), n = Random(size - from + 1), i; Vertex c[21], was[21]; for (i = 0; i < 21 * 8; ++i) was[0].At[i] = c[0].At[i] = Random(1 << 20); Vec v = { (char*)c, (char*)(c + size), (char*)(c + 20) };
+        CHECK(Erase(&v, 0, c + from, c + from + n) == c + from && v.First == (char*)c && v.Last == (char*)(c + size - n) && v.End == (char*)(c + 20)); for (i = 0; i < size - n; ++i) CHECK(!memcmp(c + i, was + (i < from ? i : i + n), sizeof(Vertex))); for (i = size - n; i < 21; ++i) CHECK(!memcmp(c + i, was + i, sizeof(Vertex))); if (g_fails > 10) break;
+    }
+    printf(g_fails ? "00a91640_TEST FAIL\n" : "00a91640_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

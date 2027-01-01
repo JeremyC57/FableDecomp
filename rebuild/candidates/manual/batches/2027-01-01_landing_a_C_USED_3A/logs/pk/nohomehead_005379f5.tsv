@@ -1,0 +1,15 @@
+??0C2DBoxF@@QAE@MMMM@Z
+??0C2DVector@@QAE@MM@Z
+??0CRGBColour@@QAE@EEEE@Z
+??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ
+??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z
+??A?$vector@_NV?$allocator@_N@std@@@std@@QAEAA_NI@Z
+??C?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+?Get@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+?GetBRPos@C2DBoxF@@QBE?AVC2DVector@@XZ
+?GetTLPos@C2DBoxF@@QBE?AVC2DVector@@XZ
+?Release@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAEXXZ
+?begin@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ
+?begin@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ
+?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ
+?size@?$vector@_NV?$allocator@_N@std@@@std@@QBEIXZ

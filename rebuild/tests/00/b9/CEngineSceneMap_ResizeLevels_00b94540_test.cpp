@@ -1,6 +1,6 @@
 // Behaviour test for 0x00B94540 CEngineSceneMap::ResizeLevels (links the REAL row object: the row body plus the TU's COMDATs it
 // carries -- the expanded CEngineSceneGrid constructor and its GridCells.resize, CCountedPointer<CEngineSceneGrid>::DeleteData, the
-// vector's inline push_back / _M_insert_overflow / pop_back, the noinline __destroy_aux range destructor, the CEngineSceneGrid vtable).
+// vector's inline push_back / _M_insert_overflow / pop_back, the noinline __destroy_aux range destructor, the CEngineSceneGrid vtable; ~CEngineSceneGrid is called, as in Fable.exe).
 // Fixtures (native layout): the map (GridLevels STLport vector of 8-byte {Data, Info} counted pointers at +0x18); grids of 0x20 bytes
 // (vptr, Level +4, LevelUp +8, LevelDown +0xC, Size +0x10, GridCells vector +0x14); count blocks {RefCount, DeleteFunc, Data}.
 // operator new / delete are malloc / free with a live counter; CBaseClassNonCopyable's ctor marks the object and its dtor records the
@@ -16,6 +16,7 @@ static long __stdcall Crash(void* x) { unsigned long* rec = *(unsigned long**)x;
 #pragma comment(linker, "/alternatename:@CallRow@12=?ResizeLevels@CEngineSceneMap@@AAEXJ@Z")
 #pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=@StubBaseCtor@8")
 #pragma comment(linker, "/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=@StubBaseDtor@8")
+#pragma comment(linker, "/alternatename:??1CEngineSceneGrid@@UAE@XZ=@StubGridDtor@8")
 #pragma comment(linker, "/alternatename:?MovePrimitivesDown@CEngineSceneGrid@@AAEXXZ=@StubDown@8")
 #pragma comment(linker, "/alternatename:?MovePrimitivesUp@CEngineSceneGrid@@AAEXXZ=@StubUp@8")
 #pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAEXPAPAVCEngineSceneGridCell@@IABQAV3@@Z=@StubFillInsert@20")
@@ -43,12 +44,15 @@ void* operator new(size_t n) { return StubNew(n); }
 void operator delete(void* p) { StubDelete(p); }
 static void* const kBaseMark = (void*)0x5A5A5A5A;
 extern "C" void* __fastcall StubBaseCtor(void* self, void*) { ++g_baseCtor; *(void**)self = kBaseMark; return self; }
-// CBaseClassNonCopyable's destructor: reached from the TU's own ??_GCEngineSceneGrid (slot 0, via DeleteData) after the inline
-// ~CEngineSceneGrid has released GridCells; it records the grid; ??_G then frees the object through operator delete (counted).
+// CBaseClassNonCopyable's destructor: the last step of ~CEngineSceneGrid; it records the grid; ??_G then frees the object through
+// operator delete (counted).
 extern "C" void __fastcall StubBaseDtor(Grid* self, void*)
 {
     ++g_deleted; if (g_nOrder < 32) { g_order[g_nOrder] = self; g_kind[g_nOrder++] = 'X'; }
 }
+// ~CEngineSceneGrid 0x00B93E40, called by the deleting destructor of the row's object: gives GridCells back, then the base.
+static int g_gridDtor = 0;
+extern "C" void __fastcall StubGridDtor(Grid* self, void*) { ++g_gridDtor; if (self->cells.start) free(self->cells.start); self->cells.start = 0; StubBaseDtor(self, 0); }
 extern "C" void __fastcall StubDown(Grid* self, void*) { if (g_nOrder < 32) { g_order[g_nOrder] = self; g_kind[g_nOrder++] = 'D'; } }
 extern "C" void __fastcall StubUp(Grid* self, void*) { if (g_nOrder < 32) { g_order[g_nOrder] = self; g_kind[g_nOrder++] = 'U'; } }
 extern "C" void __fastcall StubFillInsert(Vec* self, void*, void** pos, unsigned int n, void* const* value)
@@ -125,6 +129,7 @@ int main()
     Run(1, 1, "");                         // 6 equal, nothing to do
     Run(2, 2, "D");                        // 7 grow again into spare capacity
     Run(1, 1, "UX");                       // 8 back to one level
+    CHECK(g_gridDtor == 4);                // one call of ~CEngineSceneGrid 0x00B93E40 for every grid that went
     CHECK(g_live == live0);                // every grid and count block made by the row was released through operator delete
     if (g_fail) { printf("00b94540_TEST FAIL\n"); return 1; }
     printf("00b94540_TEST PASS\n");

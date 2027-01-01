@@ -14,237 +14,114 @@
 //   (CCountedPointer<CFontBank>); CPlayerGui SubtitleRenderer +0x18; CChestDef DisplayMessageOnEmpty +0x2C; CThing interface
 //   bits +0x20, interface map +0x44, PBaseDef +0x70, dead bit +0x91 bit 0.
 // Globals: CMainGameComponent::PMainGameComponent 0x013B86A0 (ESTABLISHED_SPELLINGS; read through the inline static Get(), naming wave 18),
-//   g_pPlayerGui 0x013B8790 (majority spelling; descriptive).
-// Shape: the retail TU compiles CVectorMap::LowerBound (landed 0x0040F020 text) and GetRewardItems ahead of this body, so
-//   both are same-TU non-inline bodies under auto_inline(off): LowerBound's register facts keep the zero in ebx across
-//   the lookup (the receiver spills to 0x18), and the GetRewardItems stand-in (its real first two steps only: gold = 0,
-//   items.erase(begin, end)) homes the chest def and the subtitle temporaries in the dead gold/key slots. `gold <= 0 &&
+//   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass 0x013B8790 (private static CCountedPointer<CPlayerGui>, read through the inline static Get()).
+// Shape: the unit sees the bodies of CVectorMap::LowerBound (0x0040F020) and of GetRewardItems (0x0074E860, its true text), both called out of
+//   line: LowerBound's register facts keep the zero in ebx across the lookup (the receiver spills to 0x18), and the visible GetRewardItems homes
+//   the chest def and the subtitle temporaries in the dead gold/key slots (declared only: DIFFERENT at 0x44). `gold <= 0 &&
 //   items.empty()` first, then the gold arm, then the items arm gives retail's jump-threaded block order; the hero
-//   stats lookup is the never-written-local form (its miss reads the receiver slot, as retail does); the font and the
-//   text bank come through the Ego_r inline accessors CMainGameComponent::PeekCutSceneMainFont / GetTextBank.
-#include "fable_compiler.h"
+//   stats lookup leaves the local unwritten when the hero has no such component (its miss reads the receiver slot, as retail does); the
+//   font and the text bank come through the Ego_r inline accessors CMainGameComponent::PeekCutSceneMainFont / GetTextBank.
+// Inline-budget: noinline through FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE / _ERASE_RANGE_OUTOFLINE / _AT_OUTOFLINE and the GetDef / GetSubDef body
+//   switches -- the calls 0x0074FE50, 0x0074FB20, 0x0074CBC0, 0x0074F760, 0x0042AF3C, 0x0074F6A0 and 0x006AE320 in this unit's copy of 0x0074E860
+//   and GetSubDef<CChestDef> 0x0074F7D0 in the row (without the first two switches that copy has 1137 and 1089 bytes against 1005).
+// The switches down to FABLE_RETAIL_CTCCONTAINERREWARDHERO_GETREWARDITEMS are those of the row of 0x0074E860.
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_REWARD_PICKUP_PASS27
+#define FABLE_RETAIL_CCONTAINERREWARDHERODEF_STATGETTYPENAME_INLINE
+#define FABLE_RETAIL_CGOLDDEF_TYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CGoldDef> pick-any copy equals the home 0x006AE320 (was a call)
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CSubDefClassBase.h"
-#include "engine/CDefPointer.h"
-#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CGOLDDEF
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // NF349: GetDef<T> copies = retail (the re-reading SetDynamicCast, owner 0x0066C340; as 0x0066B370)
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY   // NF349: GetDef<CThingBaseDef> pick-any copy = size-mode owner 0x0042AF3C (scaffolding, not retail)
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_AT_OUTOFLINE
+#define FABLE_RETAIL_CTCCONTAINERREWARDHERO_GETREWARDITEMS
+#define FABLE_RETAIL_CTCCONTAINERREWARDHERO_REWARDHEROWITHITEMS
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE_COMPONENT
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CPLAYERMANAGER
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CSUBTITLERENDERER
+#define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_BOASTS
+#define FABLE_RETAIL_CTCHERORECEIVEITEMS_GIVEITEMS
+#define FABLE_RETAIL_CCHESTDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCHESTDEF_STATGETTYPENAME
+#define FABLE_RETAIL_CDATABANK
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CGoldDef.h"
+#include "engine/CTCGold.h"
+#include "engine/CArray.h"
+#include "engine/CDefIndex.h"
+#include "engine/CWorld.h"
+#include "engine/GFRandom.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CTCContainerRewardHero.h"
+#include "engine/CContainerRewardHeroDef.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CPlayer.h"
+#include "engine/CPlayerManager.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CPlayerGui.h"
+#include "engine/CTCHeroStats.h"
+#include "engine/CTCHeroReceiveItems.h"
+#include "engine/CChestDef.h"
+#include "fable_game_text_bank.h"
 
-class CCharStringData;
-class CCharString { public:
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0 ??0CCharString@@QAE@PBDJ@Z
-    ~CCharString();                                         // 0x0099EAE0
-    CCharStringData* PStringData;
-};
-class CWideStringData;
-class CWideString { public:
-    ~CWideString();                                         // 0x0099B510
-    CWideStringData* PStringData;
-};
+namespace std { template<> vector<pair<long, CCharString> >::~vector(); }   // 0x004E34B2, called out of line
 
-namespace std {
-template <class _T1, class _T2> struct pair {
-    _T1 first;
-    _T2 second;
-};
-template <class _Tp> class allocator { public: allocator() { } };
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc { public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
-};
-template <class _Tp, class _Alloc> class _Vector_base { public:
-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : protected _Vector_base<_Tp, _Alloc> { public:
-    typedef _Vector_base<_Tp, _Alloc> _Base;
-    explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
-    ~vector();                                              // <pair<long, CCharString> > 0x004E34B2 (out of line)
-    typedef _Tp* iterator;
-    iterator begin() { return this->_M_start; }
-    iterator end() { return this->_M_finish; }
-    bool empty() const { return this->_M_start == this->_M_finish; }
-    iterator erase(iterator __first, iterator __last);      // <pair<long, CCharString> > 0x0074FB20 (out of line)
-};
-} // namespace std
-
-class CTCBase;
-enum ETCInterfaceType { };
-template <class K, class V> class CKeyPairCompareLess;
-template <class K, class V, class C> class CVectorMap;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    typedef std::pair<ETCInterfaceType, CTCBase*> value_type;
-    value_type* _M_start;                                   // +0x00 (the STLport vector)
-    value_type* _M_finish;                                  // +0x04
-    value_type* _M_end_of_storage;                          // +0x08
-    unsigned char Compare;                                  // +0x0C
-    value_type* LowerBound(const ETCInterfaceType& key);    // 0x0040F020
-};
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-#pragma auto_inline(off)
-// inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
-inline __declspec(noinline) CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key)
-{
-    long count = _M_finish - _M_start;
-    value_type* first = _M_start;
-    while (count > 0) {
-        long half = count / 2;
-        value_type* middle = first + half;
-        if (middle->first < key) {
-            first = middle + 1;
-            count = count - half - 1;
-        } else
-            count = half;
-    }
-    return first;
-}
-#pragma auto_inline(on)
-
-class CThingBaseDef : public CDefClassBase { };
-class CChestDef : public CSubDefClassBase { public:            // RTTI .?AVCChestDef@@ : CSubDefClassBase
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CChestDef", -1); }
-    bool PersistOnOpening;                                  // +0x25
-    long OpenParticleEffect;                                // +0x28
-    bool DisplayMessageOnEmpty;                             // +0x2C
-};
-
-class CDefinitionManager {
-    friend class CDefClassBase;
-protected:
-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10
-};
-template <class T> bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const   // <CChestDef> 0x0074F7D0
-{
-    const CSubDefInfo* info = GetPSubDefInfo(T::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
-}
-
-class CThing { public:
-    unsigned char _pad00[0x20];
-    unsigned long Components_present[9];                    // +0x20 (std::bitset of interface types)
-    CInterfaceMap Components;                               // +0x44
-    unsigned char _pad54[0x70 - 0x54];
-    CDefPointer<const CThingBaseDef> PBaseDef;              // +0x70
-    unsigned char _pad74[0x91 - 0x74];
-    unsigned char ThingFlags;                               // +0x91 (bit 0: dead)
-    bool IsDead() const { return (ThingFlags & 1) != 0; }
-    CDefPointer<const CThingBaseDef> GetPBaseDef() const { return PBaseDef; }
-    FABLE_FORCEINLINE unsigned long HasTC(long type) const
-    {
-        return Components_present[type >> 5] & (1UL << (type & 31));
-    }
-    template <class T> FABLE_FORCEINLINE T* GetTC(long type)
-    {
-        CInterfaceMap* map = &Components;
-        CInterfaceMap::value_type* it = map->LowerBound((ETCInterfaceType)type);
-        return (T*)((it == map->_M_finish || type < it->first) ? map->_M_finish : it)->second;
-    }
-    template <class T> FABLE_FORCEINLINE T* PeekTCOrUnset(long type)
-    {
-        T* component;
-        if (HasTC(type))
-            component = GetTC<T>(type);
-        return component;
-    }
-};
-class CThingPlayerCreature : public CThing { };
-class CPlayer { public:
-    CThingPlayerCreature* GetPControlledCreature() const;   // 0x00487DC0
-};
-class CPlayerManager { public:
-    CPlayer& GetMainPlayer();                               // 0x00449970
-};
-class CFontBank;
-class CMainGameComponent;
-namespace NGameText {
-class CDataBank { public:
-    const CWideString GetTextBySymbol(const CCharString& symbol) const;   // 0x009C95E0
-};
-}
-class CMainGameComponent {
-protected:
-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static)
-public:
-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
-    unsigned char _pad00[0x14];
-    CCountedPointer<NGameText::CDataBank> PTextBank;   // +0x14
-    unsigned char _pad1c[0x1614C - 0x1C];
-    CCountedPointer<CFontBank> PCutSceneMainFont;      // +0x1614C
-    const NGameText::CDataBank& GetTextBank() const { return *PTextBank; }      // Ego_r ?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ
-    const CFontBank& PeekCutSceneMainFont() const { return *PCutSceneMainFont; } // Ego_r ?PeekCutSceneMainFont@CMainGameComponent@@QBEABVCFontBank@@XZ
-};
-class CSubtitleRenderer { public:
-    void SetText(const CFontBank& font, const CWideString& text, unsigned long duration, float delay, bool a, bool b);  // 0x00492E4B
-};
-class CPlayerGui { public:
-    unsigned char _pad00[0x18];
-    CSubtitleRenderer SubtitleRenderer;                     // +0x18
-};
-// agentNF16: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
-//   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A),
-//   read through the inline static accessor Get() (name-only: the load is the same).
-#include "engine/CTBaseSingletonNoDefaultAlloc.h"
-
-class CTCHeroStats { public:
-    void AddMoney(long amount, bool showMessage);           // 0x0057B327
-};
-class CTCHeroReceiveItems { public:
-    void GiveItems(const std::vector<std::pair<long, CCharString> >& items, CThing& giver, bool showMessage);   // 0x007CA9E0
-};
-
-class CTCBase { public:
-    virtual ~CTCBase();
-    CThing* ParentThing;                                    // +0x04
-    bool ToBeRemoved;                                       // +0x08
-    bool IsInGlobalUpdateTCs;                               // +0x09
-protected:
-    CPlayerManager& GetPlayerManager();                     // 0x00686D40
-    const CMainGameComponent& PeekComponent() const;        // 0x00686D60
-};
-class CTCContainerRewardHero : public CTCBase { public:
-    bool RewardHeroWithItems();
-protected:
-    void GetRewardItems(std::vector<std::pair<long, CCharString> >& items, long& gold);   // 0x0074E860
-};
-
-#pragma auto_inline(off)
-void CTCContainerRewardHero::GetRewardItems(std::vector<std::pair<long, CCharString> >& items, long& gold)
-{
-    gold = 0;
-    items.erase(items.begin(), items.end());
-}
-#pragma auto_inline(on)
+#include "../src/compiled/00/74/CTCContainerRewardHero_GetRewardItems_0074e860.cpp"
 
 bool CTCContainerRewardHero::RewardHeroWithItems()
 {
     CThingPlayerCreature* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
-    if (hero && !hero->IsDead() && hero->HasTC(0xCB)) {
-        CTCHeroReceiveItems* receiver = hero->GetTC<CTCHeroReceiveItems>(0xCB);
+    CTCHeroReceiveItems* receiver;
+    if (hero && !hero->IsDead() && hero->GetTC(&receiver)) {
         long gold = 0;
         std::vector<std::pair<long, CCharString> > items;
         GetRewardItems(items, gold);
         if (gold <= 0 && items.empty()) {
             CDefPointer<const CChestDef> chestDef;
-            bool found = ParentThing->GetPBaseDef()->GetSubDef(&chestDef);
+            bool found = GetParentThing().GetPBaseDef()->GetSubDef(&chestDef);
             if (!found || chestDef->DisplayMessageOnEmpty) {
                 CWideString text = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TXT_SIGN_NOTHING");
-                CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().SubtitleRenderer.SetText(PeekComponent().PeekCutSceneMainFont(), text, 0x122, 0.0f, false, true);
+                CPlayerGui::Get().GetSubtitleRenderer().SetText(PeekComponent().PeekCutSceneMainFont(), text, 0x122, 0.0f, false, true);
             }
             return false;
         }
         if (gold > 0) {
-            CTCHeroStats* stats = hero->PeekTCOrUnset<CTCHeroStats>(4);
+            CTCHeroStats* stats;
+            hero->GetTC(&stats);
             if (stats)
                 stats->AddMoney(gold, true);
         }
         if (!items.empty()) {
-            receiver->GiveItems(items, *ParentThing, true);
+            receiver->GiveItems(items, GetParentThing(), true);
             return true;
         }
     }

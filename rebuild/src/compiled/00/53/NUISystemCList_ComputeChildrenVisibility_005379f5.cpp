@@ -20,7 +20,6 @@
 // C2DBoxF(float,float,float,float) (??0C2DBoxF@@QAE@MMMM@Z) for child_box; GetTLPos() / GetBRPos() (?GetTLPos@ / ?GetBRPos@C2DBoxF@@QBE?AVC2DVector@@XZ)
 // as the ContainsPoint arguments rather than C2DVector temporaries built from the members.
 // Pragma: optimize("s", on) (size TU, as the landed CList siblings). Headers: CList retail branch, C2DBoxF retail branch.
-#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -31,6 +30,7 @@
 #define FABLE_RETAIL_CUIDEF
 #define FABLE_RETAIL_CLIST
 #define FABLE_RETAIL_CMANAGER
+#define FABLE_RETAIL_CUISCREENUNITCONVERTER_ORIGINAL_DIMENSIONS   // the private names of the PDB
 #define FABLE_RETAIL_CUISCREENUNITCONVERTER_INLINE
 #define FABLE_RETAIL_CUISCREENUNITCONVERTER_CONVERTXY_INLINE
 #include "engine/CDefPointer.h"
@@ -38,6 +38,9 @@
 #include "engine/NUISystem_CList.h"
 #include "engine/NUISystem_CManager.h"
 #include "engine/NUISystem_CUIScreenUnitConverter.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below the includes: header switches end with optimize("", on)
+#endif
 using namespace NUISystem;
 void CList::ComputeChildrenVisibility()
 {

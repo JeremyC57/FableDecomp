@@ -143,7 +143,7 @@ namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer
 
 class CEngineSimulationManager : public CEngineSimulationManagerLayout { };
 namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; }   // 0x01436E68
-extern CEngineCamera* g_pEngineCamera;                             // 0x01436EA0
+namespace NEngineInternal { extern CEngineCamera* GPCamera; }      // 0x01436EA0
 inline const C3DVector& PeekCameraPos(const CEngineCamera* camera)
 {
     return *(const C3DVector*)(camera->CameraDesc + 0x40);   // CameraDesc.WorldPosition
@@ -175,7 +175,7 @@ class CEngineClothSimulationAnimatedMesh : public CEngineClothSimulationMeshBase
 __declspec(noinline) float CEngineClothSimulationMeshBase::CalculateFadeOut(const C3DVector& position) const
 {
     float fade = 0.0f;
-    float distance = (position - PeekCameraPos(g_pEngineCamera)).GetMagnitude();
+    float distance = (position - PeekCameraPos(NEngineInternal::GPCamera)).GetMagnitude();
     const CEngineSimulationManager* manager = NEngineInternal::GPSimulationManager;
     float fadeBegin = manager->SimFadeBegin * manager->Zoom;
     fadeBegin *= manager->SimRadius;

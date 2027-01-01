@@ -61,6 +61,27 @@
 #include "engine/C3DGroup2.h"
 #include "engine/C3DClothPrimitive.h"           // shared header; the ctor / dtor are its FABLE_RETAIL_C3DCLOTHPRIMITIVE_CTOR opt-in (landing gn)
 #include <string.h>
+namespace std {
+// C3DVector has a trivial destructor: its range destroy is expanded to nothing in the grow function 0x0066E370.
+template<> inline void FABLE_FASTCALL __destroy_aux(C3DVector* first, C3DVector* last, const __false_type&)
+{
+    for (; first != last; ++first)
+        _Destroy(&*first);
+}
+// Inline-budget: noinline -- 0x0066E370 calls 0x0066DDF0 for the tail copy (0x0066E451); without it the copy is 303 bytes, retail 270
+template<> inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+C3DVector* FABLE_FASTCALL __uninitialized_copy(C3DVector* first, C3DVector* last, C3DVector* result, const __false_type&)   // 0x0066DDF0
+{
+    C3DVector* cur = result;
+    for (; first != last; ++first, ++cur)
+        _Construct(&*cur, *first);
+    return cur;
+}
+}
+#include "stlport/fable_vector_c3dvector_grow.h"   // the grow function 0x0066E370
 
 class CScopedMemoryHandle {                                 // Pool +0, Handle +4 (landed 0x00A039F0 models it locally)
 public:
@@ -71,6 +92,12 @@ public:
 };
 
 namespace std {
+// C3DVertex2 has a trivial destructor: the range destroy is expanded to nothing in vector<C3DVertex2>::erase 0x00A96A90.
+template<> inline void FABLE_FASTCALL __destroy_aux(C3DVertex2* first, C3DVertex2* last, const __false_type&)
+{
+    for (; first != last; ++first)
+        _Destroy(&*first);
+}
 template<> CIVCountedPointer<N3DPrimitive::CTriangleList>* __fastcall
 __copy(CIVCountedPointer<N3DPrimitive::CTriangleList>* first, CIVCountedPointer<N3DPrimitive::CTriangleList>* last,
        CIVCountedPointer<N3DPrimitive::CTriangleList>* result, const random_access_iterator_tag&, int*);   // 0x00A964C0

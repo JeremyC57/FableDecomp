@@ -1,0 +1,11 @@
+??0?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ
+??0?$_List_iterator@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@U?$_Const_traits@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CMatrix3x4@@QAE@XZ
+??C?$CCountedPointer@$$CBVC3DMeshStats@@@@QBEPBVC3DMeshStats@@XZ
+??D?$_List_iterator@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@U?$_Const_traits@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@@std@@QBEABQAVCAGraphicAppearanceComponent@NGraphicAppearance@@XZ
+??E?$_List_iterator@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@U?$_Const_traits@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@@std@@QAEAAU01@XZ
+?IsAnimated@C3DMeshObject@@QBE_NXZ
+?IsAnimated@C3DMeshStats@@QBE_NXZ
+?IsResourcesLoadedForMesh@CTCGraphicAppearance@NGraphicAppearance@@IBE_NABVCMeshInfo@2@_N@Z
+?begin@?$list@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@V?$allocator@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@@std@@QBE?AU?$_List_iterator@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@U?$_Const_traits@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@@2@XZ
+?end@?$list@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@V?$allocator@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@@std@@QBE?AU?$_List_iterator@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@U?$_Const_traits@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@@std@@@2@XZ

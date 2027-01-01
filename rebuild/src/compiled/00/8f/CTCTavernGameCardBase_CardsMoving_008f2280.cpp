@@ -52,6 +52,9 @@
 #define FABLE_RETAIL_CCARD_POSITIONS
 #define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_RHSET
 #define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT
+#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE   // 0x008F28A0: the random-access text
+#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_PTRS       // 0x008F28A0: copy() of pointers is memmove
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22   // 0x008F28A0: the original empty-range test (jle at 0x008F2921)
 #include "stlport/fable_containers.h"                
 #include "fable_game.h"
 #include "engine/CThingObject.h"

@@ -1,0 +1,18 @@
+# leaf ?CanMove@CList@NUISystem@@UAE?AVC2DVector@@ABV3@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??HC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??GC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetHeight@C2DBoxI@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetWidth@C2DBoxI@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetBRX@C2DBoxI@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetBRY@C2DBoxI@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetTLX@C2DBoxI@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTLY@C2DBoxI@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBRY@C2DBoxI@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C2DBoxI@@QAE@ABV0@@Z
+EQ	EQ	0052e4d0	a,b	pickany	35	35	y	y	?ConvertY@CUIScreenUnitConverter@NUISystem@@SIMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ

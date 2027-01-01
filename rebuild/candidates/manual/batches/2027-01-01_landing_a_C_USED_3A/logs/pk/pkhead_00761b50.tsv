@@ -1,0 +1,9 @@
+# leaf ?GetBestTrack@CTCShapeManager@@QBE_NPAPBVCTrack@NShape@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QBEPBV?$CCountedPointer@VCShape@NShape@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QBEPBV?$CCountedPointer@VCShape@NShape@@@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCShape@NShape@@@@QBEPAVCShape@NShape@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$iterator_category@V?$CCountedPointer@VCShape@NShape@@@@@std@@YA?AUrandom_access_iterator_tag@0@PBV?$CCountedPointer@VCShape@NShape@@@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCShape@NShape@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+NEQ	NEQ	007649d0	a,b,c	pickany	64	490	y	y	??$__find_if@PBV?$CCountedPointer@VCShape@NShape@@@@VCIsShapeTrack@NShape@@@std@@YIPBV?$CCountedPointer@VCShape@NShape@@@@PBV1@0VCIsShapeTrack@NShape@@ABUrandom_access_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$find_if@PBV?$CCountedPointer@VCShape@NShape@@@@VCIsShapeTrack@NShape@@@std@@YAPBV?$CCountedPointer@VCShape@NShape@@@@PBV1@0VCIsShapeTrack@NShape@@@Z

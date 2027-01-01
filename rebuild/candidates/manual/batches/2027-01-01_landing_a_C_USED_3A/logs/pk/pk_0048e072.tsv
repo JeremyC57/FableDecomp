@@ -1,0 +1,5 @@
+# leaf ?IsTextReadyForClickPast@CSubtitleRenderer@@QBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsPerformingRegionLoadReally@CWorld@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekWorld@CMainGameComponent@@QBEABVCWorld@@XZ
+EQ	EQ	0048de44	a,b,c	strong	70	70	y	y	?IsCutsceneSkippable@CSubtitleRenderer@@QBE_NXZ

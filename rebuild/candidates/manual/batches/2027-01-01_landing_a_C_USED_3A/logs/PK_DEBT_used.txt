@@ -1,0 +1,6 @@
+005c4f42 pk debt (EXTRA_RULES 2026-11-24): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0 object-identical to landed 00577ac0's copy
+005c574e pk debt (EXTRA_RULES 2026-11-24): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0 object-identical to landed 00577ac0's copy
+005c5f11 pk debt (EXTRA_RULES 2026-11-24): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0 object-identical to landed 00577ac0's copy
+005c66b2 pk debt (EXTRA_RULES 2026-11-24): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0 object-identical to landed 00577ac0's copy
+005c8176 pk debt (EXTRA_RULES 2026-11-24): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0 object-identical to landed 00577ac0's copy
+0091e750 pk debt (EXTRA_RULES 2026-11-24): ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ @ 004d78ed object-identical to landed 00915760's copy

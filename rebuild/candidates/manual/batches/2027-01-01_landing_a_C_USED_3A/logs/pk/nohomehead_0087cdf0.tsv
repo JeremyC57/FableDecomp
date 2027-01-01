@@ -1,0 +1,11 @@
+??0?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@ABV0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CSoundPair@@QAE@XZ
+??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??4?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEAAV0@ABV0@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?SetPMeleeAbility@CCombatActionBase@@IAEXV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z

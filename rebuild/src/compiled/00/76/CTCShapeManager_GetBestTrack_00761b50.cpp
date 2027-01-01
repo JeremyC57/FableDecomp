@@ -20,6 +20,8 @@ namespace NShape {
 class CShape {
 public:
     virtual void v00();
+    virtual long GetType() const;                           // slot 1 (+0x04)
+    void DeleteData();
 };
 class CTrack : public CShape {
 };
@@ -28,7 +30,7 @@ class CTrack : public CShape {
 
 namespace NShape {
 class CIsShapeTrack { public:
-    bool operator()(CCountedPointer<CShape> shape) const;
+    bool operator()(CCountedPointer<CShape> shape) const { return shape->GetType() == 1; }
 };
 }
 
@@ -44,17 +46,40 @@ template <class _Tp> inline random_access_iterator_tag iterator_category(const _
 
 // 0x007649D0 is retail's out-of-line COMDAT; the same-TU body (STLport's loop, the tag never touched) lets VC7.1 home
 // the caller's empty tag temporary in the out argument slot as retail does.
-#pragma auto_inline(off)
 template <class _RandomAccessIter, class _Predicate>
-__declspec(noinline) _RandomAccessIter __fastcall __find_if(_RandomAccessIter __first, _RandomAccessIter __last,
+_RandomAccessIter __fastcall __find_if(_RandomAccessIter __first, _RandomAccessIter __last,
                                                             _Predicate __pred, const random_access_iterator_tag&)
 {
-    for ( ; __first != __last; ++__first)
-        if (__pred(*__first))
-            break;
-    return __first;
+    int __trip_count = (__last - __first) >> 2;
+
+    for (; __trip_count > 0; --__trip_count) {
+        if (__pred(*__first)) return __first;
+        ++__first;
+
+        if (__pred(*__first)) return __first;
+        ++__first;
+
+        if (__pred(*__first)) return __first;
+        ++__first;
+
+        if (__pred(*__first)) return __first;
+        ++__first;
+    }
+
+    switch (__last - __first) {
+    case 3:
+        if (__pred(*__first)) return __first;
+        ++__first;
+    case 2:
+        if (__pred(*__first)) return __first;
+        ++__first;
+    case 1:
+        if (__pred(*__first)) return __first;
+    case 0:
+    default:
+        return __last;
+    }
 }
-#pragma auto_inline(on)
 
 template <class _InputIter, class _Predicate>
 inline _InputIter find_if(_InputIter __first, _InputIter __last, _Predicate __pred)
