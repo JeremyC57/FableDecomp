@@ -1,0 +1,92 @@
+00ca48c0   RELOCATION_MATCH PASS   ~CAutoLock
+00ca4f40   RELOCATION_MATCH PASS   CRendererInputPin
+00ca53c0   MATCH            PASS   QueryInterface
+00ca53f0   MATCH            PASS   AddRef
+00ca5510   MATCH            PASS   Release
+00ca6170   WARN STANDIN_LEAF ?QueryInterface@CBaseInputPin@@W3AGJABU_GUID@@PAPAX@Z (catalog CBaseInputPin::QueryInterface`adjustor{4}'; names another function)
+00ca6170   RELOCATION_MATCH PASS   QueryInterface`adjustor{4}'
+00ca6180   WARN STANDIN_LEAF ?AddRef@CBaseInputPin@@W3AGKXZ (catalog CBaseInputPin::AddRef`adjustor{4}'; names another function)
+00ca6180   RELOCATION_MATCH PASS   AddRef`adjustor{4}'
+00ca6190   WARN STANDIN_LEAF ?Release@CBaseInputPin@@W3AGKXZ (catalog CBaseInputPin::Release`adjustor{4}'; names another function)
+00ca6190   RELOCATION_MATCH PASS   Release`adjustor{4}'
+00ca6a30   RELOCATION_MATCH PASS   GetPin
+00ca71e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ca7340   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ca7a20   RELOCATION_MATCH PASS   ~CEnumPins
+00ca8420   RELOCATION_MATCH PASS   QueryPinInfo
+00ca8e70   MATCH            PASS   Notify
+00ca8ec0   MATCH            PASS   GetAllocatorRequirements
+00ca9690   RELOCATION_MATCH PASS   ~CDynamicOutputPin
+00ca9ec0   RELOCATION_MATCH PASS   GetProperties
+00caa290   RELOCATION_MATCH PASS   SetProperties
+00caa410   RELOCATION_MATCH PASS   ~CMemAllocator
+00caa720   WARN STANDIN_LEAF ?QueryInterface@CDynamicOutputPin@@W3AGJABU_GUID@@PAPAX@Z (catalog CDynamicOutputPin::QueryInterface`adjustor{4}'; names another function)
+00caa720   RELOCATION_MATCH PASS   QueryInterface`adjustor{4}'
+00caa730   WARN STANDIN_LEAF ?AddRef@CDynamicOutputPin@@W3AGKXZ (catalog CDynamicOutputPin::AddRef`adjustor{4}'; names another function)
+00caa730   RELOCATION_MATCH PASS   AddRef`adjustor{4}'
+00caa740   WARN STANDIN_LEAF ?Release@CDynamicOutputPin@@W3AGKXZ (catalog CDynamicOutputPin::Release`adjustor{4}'; names another function)
+00caa740   RELOCATION_MATCH PASS   Release`adjustor{4}'
+00caa770   WARN STANDIN_LEAF ?Release@CDynamicOutputPin@@WJE@AGKXZ (catalog CDynamicOutputPin::Release`adjustor{148}'; names another function)
+00caa770   RELOCATION_MATCH PASS   Release`adjustor{148}'
+00caab30   RELOCATION_MATCH PASS   Stop
+00caabe0   RELOCATION_MATCH PASS   Pause
+00caaf90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cab120   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cab6d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cab750   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cab770   RELOCATION_MATCH PASS   CDynamicOutputPin
+00cabc60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cabe00   WARN RELOC_NAME: ??0CBaseList@@QAE@PAG@Z -> 00cb12e0 labelled 'SRecord_00cb12e0::SRecord_00cb12e0'
+00cabe00   RELOCATION_MATCH PASS   CEnumPins
+00cabf70   RELOCATION_MATCH PASS   CEnumMediaTypes
+00cac170   RELOCATION_MATCH PASS   EnumMediaTypes
+00cac260   RELOCATION_MATCH PASS   CBaseInputPin
+00cac300   RELOCATION_MATCH PASS   CDynamicOutputPin
+00cac570   RELOCATION_MATCH PASS   CBaseAllocator
+00cac640   RELOCATION_MATCH PASS   Alloc
+00cac9d0   RELOCATION_MATCH PASS   CreateInstance
+00cad300   RELOCATION_MATCH PASS   Invoke
+00cafce0   RELOCATION_MATCH PASS   CRendererPosPassThru
+012169f0   RELOCATION_MATCH PASS   Unwind@012169f0
+012169f8   RELOCATION_MATCH PASS   Unwind@012169f8
+01216a03   RELOCATION_MATCH PASS   Unwind@01216a03
+01216a0e   RELOCATION_MATCH PASS   Unwind@01216a0e
+01216a19   RELOCATION_MATCH PASS   Unwind@01216a19
+01216a24   RELOCATION_MATCH PASS   Unwind@01216a24
+01216a32   RELOCATION_MATCH PASS   Unwind@01216a32
+01216ad0   RELOCATION_MATCH PASS   Unwind@01216ad0
+01216ad8   RELOCATION_MATCH PASS   Unwind@01216ad8
+01216c00   RELOCATION_MATCH PASS   Unwind@01216c00
+01216dc0   RELOCATION_MATCH PASS   Unwind@01216dc0
+01216e80   RELOCATION_MATCH PASS   Unwind@01216e80
+01216ea0   RELOCATION_MATCH PASS   Unwind@01216ea0
+01216f40   RELOCATION_MATCH PASS   Unwind@01216f40
+01216f48   RELOCATION_MATCH PASS   Unwind@01216f48
+01216fa0   RELOCATION_MATCH PASS   Unwind@01216fa0
+01216fa8   RELOCATION_MATCH PASS   Unwind@01216fa8
+01217020   RELOCATION_MATCH PASS   Unwind@01217020
+01217080   RELOCATION_MATCH PASS   Unwind@01217080
+01217088   RELOCATION_MATCH PASS   Unwind@01217088
+012170a0   RELOCATION_MATCH PASS   Unwind@012170a0
+012170c0   RELOCATION_MATCH PASS   Unwind@012170c0
+012170c8   RELOCATION_MATCH PASS   Unwind@012170c8
+01217100   RELOCATION_MATCH PASS   Unwind@01217100
+01217140   RELOCATION_MATCH PASS   Unwind@01217140
+009b7b10   RELOCATION_MATCH PASS   DeallocateUnusedMemory
+00ca6370   WARN SHARED_HEADER_AVAILABLE CPosPassThru (engine/CPosPassThru.h)
+00ca6370   RELOCATION_MATCH PASS   ~CBaseRenderer
+00cab370   RELOCATION_MATCH PASS   CBasePin
+00cac070   RELOCATION_MATCH PASS   CBasePin
+00ca7340   RELOCATION_MATCH PASS   `scalar deleting destructor'
+012169f0   RELOCATION_MATCH PASS   Unwind@012169f0
+012169f8   RELOCATION_MATCH PASS   Unwind@012169f8
+01216a03   RELOCATION_MATCH PASS   Unwind@01216a03
+01216a0e   RELOCATION_MATCH PASS   Unwind@01216a0e
+01216a19   RELOCATION_MATCH PASS   Unwind@01216a19
+01216a24   RELOCATION_MATCH PASS   Unwind@01216a24
+01216a32   RELOCATION_MATCH PASS   Unwind@01216a32
+01216f40   RELOCATION_MATCH PASS   Unwind@01216f40
+01216f48   RELOCATION_MATCH PASS   Unwind@01216f48
+01217080   RELOCATION_MATCH PASS   Unwind@01217080
+01217088   RELOCATION_MATCH PASS   Unwind@01217088
+strict leaf + headers: 82 / 82 MATCH or RELOCATION_MATCH with PASS

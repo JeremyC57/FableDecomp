@@ -1,0 +1,3 @@
+00cab370.obj 01216f40 29 bytes EQUAL 4 ??1CUnknown@@UAE@XZ -> 00ca7780; f ??1CMediaType@@QAE@XZ -> 00cb1cc0; 14 $T1787 -> 01371684; 19 ___CxxFrameHandler -> 00bfeb34
+00cac070.obj 01217080 29 bytes EQUAL 4 ??1CUnknown@@UAE@XZ -> 00ca7780; f ??1CMediaType@@QAE@XZ -> 00cb1cc0; 14 $T1784 -> 013717fc; 19 ___CxxFrameHandler -> 00bfeb34
+00cab370.obj 01216f40 29 bytes EQUAL 4 ??1CUnknown@@UAE@XZ -> 00ca7780; f ??1CMediaType@@QAE@XZ -> 00cb1cc0; 14 $T1192 -> 01371684; 19 ___CxxFrameHandler -> 00bfeb34

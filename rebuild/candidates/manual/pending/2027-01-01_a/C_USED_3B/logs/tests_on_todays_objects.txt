@@ -1,0 +1,4 @@
+# row	what the test runs	new	at the head	what the test says at the head
+00cab370	object	PASS	FAIL	exit 2: called: ??1CBaseObject@@QAE@XZ
+00cac070	object	PASS	FAIL	exit 2: called: ??1CBaseObject@@QAE@XZ
+009b7b10	object	PASS	FAIL	exit 1: d[i] == key[i] (the pairs after an insert)

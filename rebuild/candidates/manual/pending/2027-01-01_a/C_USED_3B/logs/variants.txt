@@ -1,0 +1,76 @@
+# changes in the machine code of the cured copies: row, home, offset, instruction, change, result of the row's test
+00cab370	00cab370	9d	je 0xe4	jump turned round	FAIL with object
+00cab370	00cab370	0	push -1	number + 1	PASS with object
+00cab370	00cab370	98	mov byte ptr [esp + 0x18], 1	number + 1	PASS with object
+00cab370	00cab370	c8	and ecx, 3	number + 1	FAIL with object
+00cab370	00cab370	bf	shr ecx, 2	number + 1	FAIL with object
+00cab370	00cab370	b9	je 0xcd	jump turned round	FAIL with object
+00cac070	00cac070	c8	and ecx, 3	number + 1	FAIL with object
+00cac070	00cac070	0	push -1	number + 1	PASS with object
+00cac070	00cac070	9d	je 0xe4	jump turned round	FAIL with object
+00cac070	00cac070	b9	je 0xcd	jump turned round	FAIL with object
+00cac070	00cac070	bf	shr ecx, 2	number + 1	FAIL with object
+00cac070	00cac070	98	mov byte ptr [esp + 0x18], 1	number + 1	PASS with object
+009b7b10	009b54e0	c1	shl edi, 3	number + 1	FAIL with object
+009b7b10	009b54e0	177	mov dword ptr [esi + 4], ebx	store left out	FAIL with object
+009b7b10	009b54e0	165	je 0x170	jump turned round	FAIL with object
+009b7b10	009b54e0	25	sar edi, 3	number + 1	FAIL with object
+009b7b10	009b54e0	111	je 0x127	jump turned round	FAIL with object
+009b7b10	009b54e0	49	jbe 0x9c	jump turned round	FAIL with object
+009b7b10	009b54e0	10	je 0x17e	jump turned round	FAIL with object
+009b7b10	009b54e0	9c	shl eax, 3	number + 1	FAIL with object
+009b7b10	009b54e0	28	sar ebx, 3	number + 1	FAIL with object
+009b7b10	009b54e0	40	sar eax, 3	number + 1	FAIL with object
+009b7b10	009b54e0	16	mov eax, dword ptr [esi + 4]	offset + 4	FAIL with object
+009b7b10	009b54e0	1a	mov ebx, dword ptr [esi + 8]	offset + 4	FAIL with object
+009b7b10	009b54e0	b8	mov eax, dword ptr [esi + 4]	offset + 4	FAIL with object
+009b7b10	009b54e0	69	mov eax, dword ptr [esi + 4]	offset + 4	FAIL with object
+009b7b10	009b54e0	7c	mov dword ptr [esi + 4], eax	store left out	FAIL with object
+009b7b10	009b54e0	d4	mov ecx, dword ptr [esi + 4]	offset + 4	FAIL with object
+009b7b10	009b54e0	14f	mov edx, dword ptr [esi + 4]	offset + 4	FAIL with object
+009b7b10	009b54e0	31	jb 0xf8	jump turned round	FAIL with object
+009b7b10	009b54e0	3b	mov ebx, dword ptr [esi + 4]	offset + 4	FAIL with object
+009b7b10	009b54e0	107	jb 0x10d	jump turned round	FAIL with object
+009b7b10	009b54e0	e1	mov dword ptr [esi + 4], ecx	store left out	FAIL with object
+009b7b10	009b54e0	173	mov dword ptr [esi], edi	store left out	FAIL with object
+009b7b10	009b54e0	17a	mov dword ptr [esi + 8], edx	store left out	FAIL with object
+009b7b10	009b54e0	fa	sar eax, 3	number + 1	FAIL with object
+009b7b10	009b54e0	cc	mov dword ptr [esi + 4], eax	store left out	FAIL with object
+009b7b10	009b7b10	15	sar edx, 3	number + 1	FAIL with object
+009b7b10	009b7b10	3e	mov ecx, dword ptr [esi + 4]	offset + 4	FAIL with object
+009b7b10	009b7b10	12	sar eax, 3	number + 1	FAIL with object
+009b7b10	009b7b10	1a	jbe 0x82	jump turned round	FAIL with object
+009b7b10	009b7b10	71	mov dword ptr [esi + 4], edx	store left out	FAIL with object
+009b7b10	009b7b10	6b	mov dword ptr [esi], ecx	store left out	FAIL with object
+009b7b10	009b7b10	74	mov dword ptr [esi + 8], ecx	store left out	FAIL with object
+009b7b10	009b7b10	b	mov edx, dword ptr [esi + 8]	offset + 4	FAIL with object
+009b7b10	009b7b10	8	mov eax, dword ptr [esi + 4]	offset + 4	FAIL with object
+009b7b10	009b7b10	77	je 0x82	jump turned round	PASS with object
+009b7b10	009b5fb0	3b	mov dword ptr [ecx], 0	store left out	FAIL with object
+009b7b10	009b5fb0	22	mov dword ptr [edx], ebx	store left out	PASS with object
+009b7b10	009b5fb0	7	sar eax, 3	number + 1	FAIL with object
+009b7b10	009b5fb0	c	jbe 0x59	jump turned round	FAIL with object
+009b7b10	009b5fb0	48	mov dword ptr [ecx + 8], 0	store left out	FAIL with object
+009b7b10	009b5fb0	31	jne 0x20	jump turned round	PASS with object
+009b7b10	009b5fb0	1b	jle 0x34	jump turned round	FAIL with object
+009b7b10	009b5fb0	2	mov eax, dword ptr [ecx + 8]	offset + 4	PASS with object
+009b7b10	009b5fb0	50	je 0x59	jump turned round	FAIL with object
+009b7b10	009b5fb0	16	sar esi, 3	number + 1	PASS with object
+009b7b10	009b5fb0	38	mov dword ptr [ecx + 4], edx	store left out	PASS with object
+009b7b10	009b5fb0	27	mov dword ptr [edx + 4], ebx	store left out	PASS with object
+009b7b10	009b5fb0	e	mov eax, dword ptr [ecx + 4]	offset + 4	PASS with object
+009b7b10	009b5fb0	2a	add eax, 8	number + 1	PASS with object
+009b7b10	009b5fb0	24	mov ebx, dword ptr [eax + 4]	offset + 4	PASS with object
+009b7b10	009b5fb0	2d	add edx, 8	number + 1	PASS with object
+009b7b10	009b5fb0	41	mov dword ptr [ecx + 4], 0	store left out	FAIL with object
+009b7b10	009b4eb0	14	jae 0x6d	jump turned round	FAIL with object
+009b7b10	009b4eb0	63	mov dword ptr [esi], edi	store left out	FAIL with object
+009b7b10	009b4eb0	f	sar ecx, 3	number + 1	FAIL with object
+009b7b10	009b4eb0	66	mov dword ptr [esi + 4], eax	store left out	FAIL with object
+009b7b10	009b4eb0	45	je 0x5b	jump turned round	FAIL with object
+009b7b10	009b4eb0	36	je 0x5d	jump turned round	FAIL with object
+009b7b10	009b4eb0	a	mov ecx, dword ptr [esi + 8]	offset + 4	FAIL with object
+009b7b10	009b4eb0	69	mov dword ptr [esi + 8], ecx	store left out	FAIL with object
+009b7b10	009b4eb0	16	mov ecx, dword ptr [esi + 4]	offset + 4	FAIL with object
+009b7b10	009b4eb0	24	je 0x43	jump turned round	FAIL with object
+009b7b10	009b4eb0	1e	sar ebx, 3	number + 1	FAIL with object

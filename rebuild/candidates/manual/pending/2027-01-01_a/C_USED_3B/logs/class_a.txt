@@ -1,0 +1,88 @@
+# home	row	state at 3256e2a54f (after C_USED_3A)	group	function
+004859ad	0075e4c0	equal	A0 missing case	??$Transfer@VC3DVector@@@CPersistContext@@QAEXPBDAAVC3DVector@@ABV1@@Z
+007f5d20	007f5ae0	equal	A1 type flags	??$GetPBestThingInRoughArea@V?$CFilter_Bind3@VCThingFilter_IsInterestingToCreature@@VCThingFilter_IsInCreatureFOV@@VCThi
+007f70d0	007f67c0	equal	A1 type flags	??$GetPBestThingInRoughArea@V?$CFilter_Bind4@VCThingFilter_IsAvailableForCreatureInteraction@@VCThingFilter_In2DRangeLim
+007f7340	007f68b0	equal	A1 type flags	??$GetPBestThingInRoughArea@V?$CFilter_Bind3@VCThingFilter_IsAvailableForCreatureInteraction@@VCThingFilter_IsAICreature
+008e3bb0	008dcb60	equal	A1 type flags	??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingF
+009147e0	00914650	equal	A1 type flags	??$GetPBestThingInRoughArea@VCThingFilter_ScaresBirds@@VCThingCompare_Nearest@@VCThingCreatureBase@@@CThingSearchTools@@
+0094b490	00947eb0	equal	A1 type flags	??$GetAllThings@VCThingObject@@V?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@VCThingFilter_HasScrip
+00959380	00959800	equal	A1 type flags	??$GetAllThingsInRoughArea@$$CBVCThingObject@@V?$vector@PBVCThingObject@@V?$allocator@PBVCThingObject@@@std@@@std@@VCThi
+009595c0	00959800	equal	A1 type flags	??$GetAllThingsInRoughArea@$$CBVCThingDeadCreature@@V?$vector@PBVCThingDeadCreature@@V?$allocator@PBVCThingDeadCreature@
+004aa030	0065574c	equal	A2 owner: intelligent pointer	??$_Construct@V?$CIntelligentPointer@VCThing@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@ABV1@@Z
+0074cfe0	0074d3e0	equal	A2 owner: intelligent pointer	??$__copy@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThingCreatureBase@@@@
+007698c0	0076a990	equal	A2 owner: intelligent pointer	??$__uninitialized_copy@PBUAttackParticleAndEndPoints@@PAU1@@std@@YIPAUAttackParticleAndEndPoints@@PBU1@0PAU1@ABU__false
+00783dd0	00783f00	equal	A2 owner: intelligent pointer	?_M_create_node@?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntel
+00788d88	00788f17	equal	A2 owner: intelligent pointer	??0?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABU01@@Z
+00788d88	00788f42	equal	A2 owner: intelligent pointer	??0?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABU01@@Z
+00788f76	0080e4e0	equal	A2 owner: intelligent pointer	??$__copy@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@PAU12@H@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@
+00519b80	00507650	gone from the object	A3 owner: containers copied word by word	??4CRegion@@QAEAAV0@ABV0@@Z
+00519b80	0051a9d0	gone from the object	A3 owner: containers copied word by word	??4CRegion@@QAEAAV0@ABV0@@Z
+00519b80	0051ab90	gone from the object	A3 owner: containers copied word by word	??4CRegion@@QAEAAV0@ABV0@@Z
+0051a900	0051b420	gone from the object	A3 owner: containers copied word by word	??0CRegion@@QAE@ABV0@@Z
+0051a900	0051ba50	gone from the object	A3 owner: containers copied word by word	??0CRegion@@QAE@ABV0@@Z
+006cb200	006ca850	equal	A3 owner: containers copied word by word	??$__copy@PAVCEngineTextureMorph@@PAV1@H@std@@YIPAVCEngineTextureMorph@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+006dbd20	006dccc0	equal	A3 owner: containers copied word by word	??$fill@PAVCAttackHistoryCombo@@V1@@std@@YIXPAVCAttackHistoryCombo@@0ABV1@@Z
+006dbdc0	006dccc0	equal	A3 owner: containers copied word by word	??$__copy_backward@PAVCAttackHistoryCombo@@PAV1@H@std@@YIPAVCAttackHistoryCombo@@PAV1@00ABUrandom_access_iterator_tag@0@
+007dc650	007db2e0	equal	A3 owner: containers copied word by word	??$__copy@PAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@PAVCCard@@V?$allocator@PAV
+00ad7050	00ad85d0	equal	A3 owner: containers copied word by word	??4COptimisedVertex@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z
+00412330	005fdad0	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_ty
+0042b4c3	00545b10	equal	A4 stand-in growth	??$_M_insert_dispatch@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@
+00433530	0044a3b0	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_ty
+00433530	008ed3b0	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_ty
+00436ac0	00947110	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N
+00440990	00666b50	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+00440990	007714b0	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+00440990	0077a350	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+00440990	00f37030	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+00440990	00f372b0	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+004c4d50	004c5890	equal	A4 stand-in growth	?insert_unique@?$_Rb_tree@PAXU?$pair@QAXVCRGBColour@@@std@@U?$_Select1st@U?$pair@QAXVCRGBColour@@@std@@@2@U?$less@PAX@2@
+004ccce0	004cd400	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVC
+005152c0	00a85050	equal	A4 stand-in growth	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocat
+0066c3f0	008f4990	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@IAEXPAPAVCAnimSet@@ABQAV3@ABU__true_type
+00743270	00743e60	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$allocator@U?$pair@KVCRegiste
+007b6ef0	007b7140	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@
+00801ec0	00802190	equal	A4 stand-in growth	?insert_unique@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStat
+008ad5f0	008adf90	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEXPAVCScriptThing@@ABV3@ABU__false
+008f7390	008f71a0	equal	A4 stand-in growth	?_M_insert_overflow@?$vector@VCThemePaletteEntry@@V?$allocator@VCThemePaletteEntry@@@std@@@std@@IAEXPAVCThemePaletteEntr
+009b3630	009b5db0	equal	A4 stand-in growth	??$_M_range_insert@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1ABUforward_iterator_tag@1@@Z
+009b4240	009b6e00	equal	A4 stand-in growth	??$_M_range_insert@PBK@?$vector@KV?$allocator@K@std@@@std@@QAEXPAKPBK1ABUforward_iterator_tag@1@@Z
+009b54e0	009b7b10	OPEN, closed by C_USED_3B	A4 stand-in growth	??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@
+00a43f20	00a43ff0	equal	A4 stand-in growth	?resize@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXIABVCLipSyncDataBankEntry@
+0042b040	005e4430	equal	A5 stand-in function	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z
+004978a0	00830260	equal	A5 stand-in function	?GFFloatRandom@@YIMMPAK@Z
+00518130	004ff920	equal	A5 stand-in function	??$ForEachInRoughArea@VCThingPhysical@@VCThingFilter_None@@P6I_NAAV1@@Z@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFil
+005c3e91	005c66b2	equal	A5 stand-in function	?FinalConstructWeaponItemEntries@CTCInventoryWeapons@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@s
+005c47d5	005c8176	equal	A5 stand-in function	?FinalConstructWeaponItemEntriesPC@CTCInventoryWeapons@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@
+005c574e	005c8459	equal; a name carries the hash of an unnamed namespace	A5 stand-in function	?ConstructAugEntry@CTCInventoryWeapons@@QAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@_NAAV?$vector@U?$pair@JJ@std@@V
+005c5f11	005c9a95	equal; a name carries the hash of an unnamed namespace	A5 stand-in function	?ConstructAugEntryPC@CTCInventoryWeapons@@QAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@_NAAV?$vector@U?$pair@JJ@std@
+005c66b2	005c8459	equal	A5 stand-in function	?ConstructWeaponItemEntries@CTCInventoryWeapons@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@P
+005c8176	005c9a95	equal	A5 stand-in function	?ConstructWeaponItemEntriesPC@CTCInventoryWeapons@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@
+006fade0	006fb640	equal	A5 stand-in function	?resize@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXJABVCEvent@NAnimationEvents@@@Z
+00700ae0	00701750	equal	A5 stand-in function	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z
+0074e860	0074ee90	equal	A5 stand-in function	?GetRewardItems@CTCContainerRewardHero@@IAEXAAV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@
+0076cfe0	0076d4f0	gone from the object	A5 stand-in function	?CalculateEnemyTC@CTCEnemy@@CI_NABVCThing@@PAPBV1@AAPBV2@_N@Z
+007fd110	0095ab50	equal	A5 stand-in function	??$GetPFirstThingInRoughArea@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_
+008ad710	008a86c0	equal	A5 stand-in function	??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@st
+008ad950	008a86c0	equal	A5 stand-in function	??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@st
+00915760	0091e750	equal	A5 stand-in function	??$GetEvent@VCEventChildHurtGoToMother@NEntityEvents@@VCIsEventOfType@2@@CTCEntityEvents@@QBE_NPAPAVCEventChildHurtGoToM
+00ac8170	00ac8540	OPEN, stays open	A5 stand-in function	?PaintSegment@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXKJAAV?$list@JV?$allocator@J@std@@@std@@@Z
+00c1b7d0	00c1a370	equal	A5 stand-in function	?Remove@PKCTRRedblackMap@@QAEJPBK@Z
+00519ef0	0051d630	equal	A6 destructor	??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0A
+0051ccd0	00506d40	equal	A6 destructor	?DeleteData@?$CCountedPointer@VCRegionConnectionGraph@@@@SIXPAX@Z
+007a0770	007a4210	gone from the object	A6 destructor	??1CLightningBeam@CTCWillLightning@@QAE@XZ
+009b0e90	009e2e30	equal	A6 destructor	?DeleteData@?$CCountedPointer@VCSymbolMap@@@@SIXPAX@Z
+009e2960	009e2e30	equal	A6 destructor	?DeleteData@?$CCountedPointer@VCFontDataBank@@@@SIXPAX@Z
+009e2970	009e2e30	equal	A6 destructor	?DeleteData@?$CCountedPointer@VCStreamingFontDataBank@@@@SIXPAX@Z
+004c0560	004c1060	equal; a name carries the hash of an unnamed namespace	A7 helper without a home	?GetHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@M@Z
+004c0560	004c10e0	equal; a name carries the hash of an unnamed namespace	A7 helper without a home	?GetHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@M@Z
+005f4c8f	005f519f	equal; a name carries the hash of an unnamed namespace	A7 helper without a home	?GetExpressionsListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z
+006a8240	00744fb0	gone from the object	A7 helper without a home	??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NABVCThing@@@Z
+00751e80	00752e00	equal	A7 helper without a home	?GetTurningAngles@CTCLook@@AAE_NAAM0@Z
+007525c0	00752e00	equal	A7 helper without a home	?GetTurningAnglesAndCheckForTurningBody@CTCLook@@AAE_NAAM0@Z
+00761280	00761560	equal	A7 helper without a home	?DrawPrimitiveLineOverLandscape@NShape@@YIXABVCEnginePrimitivePrepareInfo@@ABVCWorldMap@@ABVC3DVector@@22ABVCRGBColour@@
+007649d0	00761b50	equal	A7 helper without a home	??$__find_if@PBV?$CCountedPointer@VCShape@NShape@@@@VCIsShapeTrack@NShape@@@std@@YIPBV?$CCountedPointer@VCShape@NShape@@
+0082cd00	0082cee0	equal	A7 helper without a home	??$__copy@PAVCMinimapData@@PAV1@H@std@@YIPAVCMinimapData@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+008f28a0	008f2280	equal	A7 helper without a home	??$_M_range_insert@PAPAVCCard@@@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEXPAPAVCCard@@00ABUforward_itera
+00a3cf20	00a3d3e0	equal	A7 helper without a home	??$__copy@PAVC3DAnimationStateAlpha@@PAV1@H@std@@YIPAVC3DAnimationStateAlpha@@PAV1@00ABUrandom_access_iterator_tag@0@PAH
+00a96a90	00a91640	equal	A7 helper without a home	?erase@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEPAVC3DVertex2@@PAV3@0@Z
+00ba9360	00ba50a0	equal	A7 helper without a home	?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfa

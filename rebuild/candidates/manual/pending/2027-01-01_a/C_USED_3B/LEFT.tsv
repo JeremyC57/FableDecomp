@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+00ac8540	00ac8170	-	-	open: the unit with 00ac8170 is ready and both own functions are equal; 6b stops at its copy of 0042ab73 (62 bytes, used, the same copy that 00ac8170 has at the head)

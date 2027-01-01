@@ -1,0 +1,4 @@
+row	edit
+009b7b10	the vector is STLport's from the shared header: _M_range_insert 0x009B54E0, reserve 0x009B4EB0 and DeallocateMemory 0x009B5FB0 are equal to their homes; no name of the row changes
+00cab370	the class comes from engine/CBasePin.h; ~CUnknown 0x00CA7780 calls ~CMyBaseObject 0x00CACAF0, as in Fable.exe; no name of the row changes
+00cac070	the class comes from engine/CBasePin.h; ~CUnknown 0x00CA7780 calls ~CMyBaseObject 0x00CACAF0, as in Fable.exe; no name of the row changes
