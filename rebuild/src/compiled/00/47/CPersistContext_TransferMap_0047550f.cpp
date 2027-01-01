@@ -36,41 +36,38 @@
 #pragma optimize("s", on)
 #include <string.h>
 #pragma intrinsic(strcmp)
-#pragma pack(push, 1)
-struct CBasicStringChar {
-    char*         PData;
-    unsigned long StringLength;
-    unsigned long DataLength : 31;
-    bool          UseFastExtend : 1;
-};
-class CCharStringData { public:
-    CBasicStringChar Data;
-    long             NoRefs;
-};
-#pragma pack(pop)
-template <class T> class CBasicString { public:                       // Ego_r.pdb: the string base of CCharString (data and inline comparisons)
-    CCharStringData* PStringData;
-protected:
-    static long __fastcall Compare(const T* a, const T* b);   // 0x00411570 (Ego_r.pdb ?Compare@?$CBasicString@D@@KIJPBD0@Z, protected static)
-public:
-    FABLE_FORCEINLINE bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return Compare(PStringData->Data.PData, text) == 0;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
+#include "fable_string.h"
+// Inline-budget: this function expands operator==(const char*) 0x004115A0 three times and calls Compare 0x00411570 in each; the home 0x004115A0 is speed code
+// with Compare in place. Both are specialised here in a speed region, so the copies have the homes' 88 and 40 bytes (as in the row of 0x005A4CDD).
+#ifdef _MSC_VER
+#pragma optimize("ty", on)
+#endif
+template <> inline
+long __fastcall CBasicString<char>::Compare(const char* a, const char* b)   // 0x00411570
+{
+    for (;;) {
+        char ca = *a;
+        if (ca == 0 && *b == 0)
+            return 0;
+        char cb = *b;
+        if (ca < cb)
+            return -1;
+        if (ca > cb)
+            return 1;
+        ++a;
+        ++b;
     }
-};
-class CCharString : public CBasicString<char> {
-public:
-    CCharString();                                     // 0x0099E4B0
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    CCharString(const CCharString& other);             // 0x0099EC30
-    ~CCharString();                                    // 0x0099EAE0
-    const CCharString& operator+=(const char* text);         // 0x0099F100
-};
+}
+template <> FABLE_FORCEINLINE
+bool CBasicString<char>::operator==(const char* text) const { return Compare(PData, text) == 0; }   // 0x004115A0
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#endif
 struct CBase { virtual ~CBase(); };                    // 0x0099A2E0
 struct CStringParserCommentList { void* head; };
 struct CCursorPos {

@@ -1,113 +1,45 @@
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#define __stdcall
-#define __cdecl
-#endif
-#include <cstdio>
-#include <cstring>
-class CThing;
-class CBaseObject;
-class CThingAICreature;
-
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                // +0x04
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-    void SetPItem(CBaseObject* item);               // 0x00A01B90
-};
-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-};
-struct CIntelligentPointerAICreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
-    virtual void v00();
-    CIntelligentPointerAICreature(CThingAICreature* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-};
-
-struct CThingPointerList {                          // retail std::list: one sentinel pointer
-    void* head;
-    void push_back(const CIntelligentPointer& value);   // 0x004BA4E0
-};
-struct CAICreaturePointerList {
-    void* head;
-    void push_back(const CIntelligentPointerAICreature& value);   // 0x006604EB
-};
-
-class CThing {
-public:
-    unsigned char _pad00[0x10];
-    unsigned char ThingClass;                       // +0x10 (1: AI creature)
-    void SetAsGameStatePersisted(bool persisted);   // 0x004C7880
-};
-
-class CPlayerGui { public:
-    void Refresh(long flag);                        // 0x004378C0
-};
-extern CPlayerGui* g_pPlayerGui;                    // 0x013B8790
-
-class CTCFollowed { public:
-    virtual void v00();
-    CThing* ParentThing;                            // +0x04 (CTCBase)
-    unsigned char _pad08[4];
-    CThingPointerList Followers;                    // +0x0C
-    CAICreaturePointerList AIFollowers;             // +0x10
-    bool IsFollower(const CThing* thing) const;     // 0x006D4D70
-    bool IsAIFollower(const CThing* thing) const;   // 0x006D4DB0
-    void AddEmoteIcon(CThing& thing);               // 0x006D4FD0
-    void AddFollower(CThing& follower, bool aiFollower);
-};
-
-void CTCFollowed::AddFollower(CThing& follower, bool aiFollower)
-{
-    if (!IsFollower(&follower)) {
-        Followers.push_back(CIntelligentPointer(&follower));
-        AddEmoteIcon(follower);
-        g_pPlayerGui->Refresh(0);
-    }
-    if (aiFollower && follower.ThingClass == 1) {
-        if (!IsAIFollower(&follower))
-            AIFollowers.push_back(CIntelligentPointerAICreature((CThingAICreature*)&follower));
-        follower.SetAsGameStatePersisted(true);
-    }
-}
-
-// ---- test stubs for the retail callees ----
-static CThing* g_list[8]; static int g_count; static CThing* g_ai[8]; static int g_aiCount;
-static int g_icons, g_refresh, g_dtors; static long g_refreshArg = -1; static int g_persisted = -1;
-CBaseIntelligentPointer::CBaseIntelligentPointer() : m_pItem(0) {}
-CBaseIntelligentPointer::~CBaseIntelligentPointer() { ++g_dtors; }
-void CBaseIntelligentPointer::SetPItem(CBaseObject* item) { m_pItem = (CThing*)item; }
-void CBaseIntelligentPointer::v00() {}
-void CIntelligentPointer::v00() {}
-void CIntelligentPointerAICreature::v00() {}
-void CThingPointerList::push_back(const CIntelligentPointer& v) { g_list[g_count++] = v.m_pItem; }
-void CAICreaturePointerList::push_back(const CIntelligentPointerAICreature& v) { g_ai[g_aiCount++] = v.m_pItem; }
-void CThing::SetAsGameStatePersisted(bool p) { g_persisted = p ? 1 : 0; }
-void CPlayerGui::Refresh(long flag) { ++g_refresh; g_refreshArg = flag; }
-static CPlayerGui g_gui; CPlayerGui* g_pPlayerGui = &g_gui;
-bool CTCFollowed::IsFollower(const CThing* t) const { for (int i = 0; i < g_count; ++i) if (g_list[i] == t) return true; return false; }
-bool CTCFollowed::IsAIFollower(const CThing* t) const { for (int i = 0; i < g_aiCount; ++i) if (g_ai[i] == t) return true; return false; }
-void CTCFollowed::AddEmoteIcon(CThing&) { ++g_icons; }
-void CTCFollowed::v00() {}
-
+// Behaviour test for 0x006D50C0 CTCFollowed::AddFollower: links the row's object. A new follower joins the list of things (+0x0C), gets its icon and the map is told; a creature that is to follow by itself joins the second list (+0x10) once and is kept in the save.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@Make@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@Drop@4")
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:?AddEmoteIcon@CTCFollowed@@IAEXAAVCThing@@@Z=@Icon@12")
+#pragma comment(linker, "/alternatename:?IsAIFollower@CTCFollowed@@QBE_NPBVCThingAICreature@@@Z=@IsCreature@12")
+#pragma comment(linker, "/alternatename:?IsFollower@CTCFollowed@@QBE_NPBVCThing@@@Z=@Is@12")
+#pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A=_g_gui")
+#pragma comment(linker, "/alternatename:?SetAsGameStatePersisted@CThing@@QAEX_N@Z=@Persist@12")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@Item@12")
+#pragma comment(linker, "/alternatename:?UpdateMiniMapMarkers@CPlayerGui@@QAEX_N@Z=@Map@12")
+#pragma comment(linker, "/alternatename:?push_back@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z=@Push@12")
+#pragma comment(linker, "/alternatename:?push_back@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingAICreature@@@@@Z=@PushCreature@12")
+#pragma comment(linker, "/alternatename:@Row@16=?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Never() { printf("a function that this row does not call\n"); exit(1); }
+static char g_self[0x40], g_thing[0x100]; static bool g_follows, g_follows2; static const void *g_tableThing, *g_tableCreature;
+static char g_log[64]; static int g_at; static void Say(char c) { g_log[g_at++] = c; g_log[g_at] = 0; }
+struct Pointer { const void* table; const void* item; }; static char g_guiObject[4]; extern "C" { void* g_gui = g_guiObject; }
+extern "C" void* __fastcall Make(Pointer* self) { self->table = self->item = 0; Say('('); return self; }
+extern "C" void __fastcall Item(Pointer* self, int, const void* item) { WANT(self->table != 0 && item == g_thing); self->item = item; }
+extern "C" void __fastcall Drop(Pointer* self) { WANT(self->item == g_thing); self->item = 0; Say(')'); }
+extern "C" void __fastcall Push(void* self, int, const Pointer* value) { WANT(self == g_self + 0xC && value->item == g_thing); g_tableThing = value->table; Say('p'); }
+extern "C" void __fastcall PushCreature(void* self, int, const Pointer* value) { WANT(self == g_self + 0x10 && value->item == g_thing); g_tableCreature = value->table; Say('a'); }
+extern "C" bool __fastcall Is(const void* self, int, const void* thing) { WANT(self == g_self && thing == g_thing); Say('f'); return g_follows; }
+extern "C" bool __fastcall IsCreature(const void* self, int, const void* thing) { WANT(self == g_self && thing == g_thing); Say('g'); return g_follows2; }
+extern "C" void __fastcall Icon(void* self, int, void* thing) { WANT(self == g_self && thing == g_thing); Say('i'); }
+extern "C" void __fastcall Map(void* self, int, unsigned long flag) { WANT(self == g_guiObject && (flag & 0xff) == 0); Say('m'); }
+extern "C" void __fastcall Persist(void* self, int, unsigned long flag) { WANT(self == g_thing && (flag & 0xff) == 1); Say('s'); }
+extern "C" void __fastcall Row(void* self, int, void* thing, bool creature);
 int main()
 {
-    int ok = 1;
-    CThing villager; std::memset(&villager, 0, sizeof(villager)); villager.ThingClass = 1;
-    CThing chicken; std::memset(&chicken, 0, sizeof(chicken)); chicken.ThingClass = 2;
-    CTCFollowed f;
-    f.AddFollower(villager, true);
-    if (g_count != 1 || g_list[0] != &villager || g_icons != 1 || g_refresh != 1 || g_refreshArg != 0) ok = 0;
-    if (g_aiCount != 1 || g_ai[0] != &villager || g_persisted != 1 || g_dtors != 2) ok = 0;
-    g_persisted = -1;
-    f.AddFollower(villager, true);           // already in both lists: only persisted again
-    if (g_count != 1 || g_aiCount != 1 || g_icons != 1 || g_refresh != 1 || g_persisted != 1) ok = 0;
-    g_persisted = -1;
-    f.AddFollower(chicken, true);            // not an AI creature: plain follower only
-    if (g_count != 2 || g_aiCount != 1 || g_persisted != -1 || g_icons != 2) ok = 0;
-    if (!ok) { std::printf("006d50c0_TEST FAIL\n"); return 1; }
-    std::printf("006d50c0_TEST PASS\n");
-    return 0;
+    for (int k = 0; k < 64; ++k) {
+        g_follows = k & 1; g_follows2 = k & 2; bool by = k & 4; char type = k >> 3; g_thing[0x10] = type; g_at = 0; char want[32]; strcpy(want, g_follows ? "f" : "f(p)im"); if (by && type == 1) strcat(want, g_follows2 ? "gs" : "g(a)s"); Row(g_self, 0, g_thing, by); WANT(strcmp(g_log, want) == 0);
+    }
+    WANT(g_tableThing != 0 && g_tableCreature != 0 && g_tableThing != g_tableCreature);
+    printf(g_bad ? "006d50c0_TEST FAIL\n" : "006d50c0_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

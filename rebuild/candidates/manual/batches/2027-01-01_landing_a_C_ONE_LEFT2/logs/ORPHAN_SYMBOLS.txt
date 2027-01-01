@@ -1,0 +1,11 @@
+??$fill@PAUCThemeChannel@@U1@@std@@YIXPAUCThemeChannel@@0ABU1@@Z	006b6560
+??0CDamageMap@@QAE@XZ	00453554
+??1CPrimitiveHandleVector@@QAE@XZ	00440c40
+??4CThemeChannel@@QAEAAU0@ABU0@@Z	006b6180
+?AutoTinyScalarDestructor_00cd27b4@@YIXPAX@Z	00cd27b4
+?GetPlayer@CPlayerManager@@QAEPAVCPlayer@@J@Z	004498c0
+?LookFov@@3MA	0138cba8
+?PeekAllThings@CThingSearchTools@@QBEPAUCThingList@@XZ	0049c770
+?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$less@K@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z	004507a1
+?_M_erase@CGroupToIndexMap@@QAEXPAUCRbNode@@@Z	004507a1
+@FableDestVal_00cd27b4@4	00cd27b4

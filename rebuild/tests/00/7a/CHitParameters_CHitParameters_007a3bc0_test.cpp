@@ -1,138 +1,44 @@
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-
-// Model: the default CHitParameters -- flag defaults, an empty STLport damage map (header node from malloc, linked to
-// itself), an empty augmentation vector and null hit location / material / attacker / weapon pointers.
-class CThing;
-class CHitLocation;
-class CMaterialDef;
-
-#pragma pack(push, 1)
-class C3DVector { public:
-    float X, Y, Z;
-};
-#pragma pack(pop)
-
-struct _Rb_tree_node_base {
-    unsigned char       _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-
-struct CDamageMap {
-    struct _Node : _Rb_tree_node_base {
-        long  Attribute;
-        float Damage;
-    };
-    _Rb_tree_node_base* _M_header;
-    unsigned int        _M_node_count;
-    unsigned int        _M_key_compare;
-
-    CDamageMap() : _M_header(0)
-    {
-        _M_header = (_Node*)std::malloc(sizeof(_Node));
-        _M_node_count = 0;
-        _M_header->_M_color = 0;
-        _M_header->_M_parent = 0;
-        _M_header->_M_left = _M_header;
-        _M_header->_M_right = _M_header;
-    }
-};
-
-struct CAugmentationVector {
-    long* _M_start;
-    long* _M_finish;
-    long* _M_end_of_storage;
-    CAugmentationVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-};
-
-static int g_pointersBuilt = 0;
-
-struct CBaseIntelligentPointer {
-    CBaseIntelligentPointer() : m_pItem(0) { ++g_pointersBuilt; }
-    virtual ~CBaseIntelligentPointer() { }
-    void* m_pItem;
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    CIntelligentPointer() { }
-};
-
-template <class T> class CDefPointer { public:
-    const T* Object;
-    CDefPointer() : Object(0) { }
-};
-
-class CHitParameters {
-public:
-    bool                        Localised;
-    bool                        Directional;
-    C3DVector                   Position;
-    C3DVector                   Direction;
-    bool                        KnockDown;
-    bool                        Decapitate;
-    bool                        Blockable;
-    bool                        Flourish;
-    bool                        EpicSpell;
-    bool                        BlockCounter;
-    bool                        PlayHitResponse;
-    bool                        PlayHitResponseOverrideSet;
-    bool                        MoveBack;
-    bool                        CreateParticleEffectOnHit;
-    bool                        CreateDustParticleEffectOnHit;
-    bool                        GuaranteeHit;
-    bool                        Blocked;
-    bool                        HitNegated;
-    bool                        CauseRecoil;
-    float                       ShotBuildupTime;
-    CDamageMap                  DamageMap;
-    CAugmentationVector         Augmentations;
-    CHitLocation*               PHitLocation;
-    CDefPointer<CMaterialDef>   PHitMaterialDef;
-    CIntelligentPointer<CThing> PThingHitting;
-    CIntelligentPointer<CThing> PWeapon;
-
-    CHitParameters();
-};
-
-CHitParameters::CHitParameters()
-    : Localised(false), Directional(false), KnockDown(false), Decapitate(false), Blockable(true), Flourish(false),
-      EpicSpell(false), BlockCounter(false), PlayHitResponse(true), PlayHitResponseOverrideSet(false), MoveBack(true),
-      CreateParticleEffectOnHit(true), CreateDustParticleEffectOnHit(true), GuaranteeHit(false), Blocked(false),
-      HitNegated(false), CauseRecoil(false), ShotBuildupTime(0.0f), PHitLocation(0)
+// Behaviour test for 0x007A3BC0 CHitParameters::CHitParameters: links the row's object. The flags start as the game wants them; the map of damage is empty with its own header node; the vectors, numbers and both pointers are empty.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@NewPointer@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=_Never")
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:@Row@4=??0CHitParameters@@QAE@XZ")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Never() { printf("a function that this row does not call\n"); exit(1); }
+struct Block { char* at; size_t size; bool live; };                   // malloc and free of this program: every block is written down, a wrong free is counted
+static Block g_blocks[4096]; static int g_count, g_wrong; static double g_room[32768], g_first[65536]; static size_t g_used, g_firstUsed; static bool g_on;
+extern "C" void* __cdecl malloc(size_t size)
 {
+    if (!g_on) { char* p = (char*)g_first + g_firstUsed; g_firstUsed += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-
+extern "C" void __cdecl free(void* p)
+{
+    if (!p || !g_on) return;
+    for (int i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
+}
+static int Live() { int n = 0; for (int i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static void NewHeap() { if (!g_on) setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+static char g_self[0x70]; static int g_pointers; extern "C" void* __fastcall NewPointer(void* self) { WANT(self == g_self + 0x50 + 8 * g_pointers); ++g_pointers; At<long>(self, 0) = 0; At<long>(self, 4) = 0; return self; }
+namespace std {
+enum none { }; template<class A, class B> struct pair; template<class P> struct _Select1st; template<class T> struct less; template<class T> class allocator; template<class K, class V, class S, class C, class A> class _Rb_tree { public: ~_Rb_tree(); };
+}
+enum EDamageAttribute; typedef std::pair<const EDamageAttribute, float> Damage;
+std::_Rb_tree<EDamageAttribute, Damage, std::_Select1st<Damage>, std::less<EDamageAttribute>, std::allocator<Damage> >::~_Rb_tree() { Never(); }
+extern "C" void* __fastcall Row(void* self);
 int main()
 {
-    void* raw = std::malloc(sizeof(CHitParameters));
-    unsigned char* bytes = (unsigned char*)raw;
-    for (unsigned int i = 0; i < sizeof(CHitParameters); ++i)
-        bytes[i] = 0xAB;                                 // flags must be written, not left from the heap
-    CHitParameters* p = new (raw) CHitParameters;
-
-    bool ok = !p->Localised && !p->Directional && !p->KnockDown && !p->Decapitate && p->Blockable && !p->Flourish
-        && !p->EpicSpell && !p->BlockCounter && p->PlayHitResponse && !p->PlayHitResponseOverrideSet && p->MoveBack
-        && p->CreateParticleEffectOnHit && p->CreateDustParticleEffectOnHit && !p->GuaranteeHit && !p->Blocked
-        && !p->HitNegated && !p->CauseRecoil && p->ShotBuildupTime == 0.0f;
-    _Rb_tree_node_base* header = p->DamageMap._M_header;
-    ok = ok && header != 0 && p->DamageMap._M_node_count == 0 && header->_M_color == 0 && header->_M_parent == 0
-        && header->_M_left == header && header->_M_right == header;
-    ok = ok && p->Augmentations._M_start == 0 && p->Augmentations._M_finish == 0
-        && p->Augmentations._M_end_of_storage == 0;
-    ok = ok && p->PHitLocation == 0 && p->PHitMaterialDef.Object == 0 && p->PThingHitting.m_pItem == 0
-        && p->PWeapon.m_pItem == 0 && g_pointersBuilt == 2;
-    ok = ok && (unsigned char*)&p->Position - (unsigned char*)p == 2 && (unsigned char*)&p->KnockDown - (unsigned char*)p == 0x1a;
-
-    std::free(header);
-    p->~CHitParameters();
-    std::free(raw);
-
-    if (!ok) {
-        std::printf("007a3bc0_TEST FAIL\n");
-        return 1;
-    }
-    std::printf("007a3bc0_TEST PASS\n");
-    return 0;
+    static const char flags[15] = { 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0 }; int i; NewHeap(); memset(g_self, 0x55, sizeof g_self); WANT(Row(g_self) == g_self); WANT(Live() == 1 && g_blocks[0].size == 0x18 && g_pointers == 2);
+    WANT(g_self[0] == 0 && g_self[1] == 0 && g_self[2] == 0x55); for (i = 0; i < 15; ++i) WANT(g_self[0x1A + i] == flags[i]); WANT(At<float>(g_self, 0x2C) == 0);
+    char* header = At<char*>(g_self, 0x30); WANT(header == g_blocks[0].at && header[0] == 0 && At<long>(header, 4) == 0 && At<char*>(header, 8) == header && At<char*>(header, 0xC) == header && At<long>(g_self, 0x34) == 0);
+    for (i = 0x3C; i < 0x50; i += 4) WANT(At<long>(g_self, i) == 0); WANT(At<long>(g_self, 0x50) != 0 && At<long>(g_self, 0x50) == At<long>(g_self, 0x58) && At<long>(g_self, 0x54) == 0 && At<long>(g_self, 0x5C) == 0 && At<long>(g_self, 0x60) == 0x55555555);
+    printf(g_bad ? "007a3bc0_TEST FAIL\n" : "007a3bc0_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

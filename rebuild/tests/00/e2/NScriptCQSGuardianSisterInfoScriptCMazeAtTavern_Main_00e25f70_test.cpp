@@ -1,8 +1,8 @@
 // Behaviour test for 0x00E25F70 NScript::CQS_GuardianSisterInfoScript::CMazeAtTavern::Main (links the REAL row object: the row body, the
 // CIsThingAlive ctor compiled in its inline_depth(0) region with the TU's implicit CScriptThing copy COMDAT, the expanded by-value
 // CScriptThing copy for SetIsPushableByHero, the TU's implicit handle / movie special members (ctor, dtor, operator=, with their counted
-// pointer releases), CWideScreenMagicPauseEntities and the TU's own map<CCharString,handle> operator[] / lower_bound / ~map / _M_erase
-// all run as compiled). StartMovieSequence binds the movie to a heap pointer-info record; its delete function marks the movie's end.
+// pointer releases), CWideScreenMagicPauseEntities and the map's destructor
+// all run as compiled; the map's operator[] 0x00CD3D2E and _M_erase 0x00CD344A are calls, as in Fable.exe, and stand below). StartMovieSequence binds the movie to a heap pointer-info record; its delete function marks the movie's end.
 // Fixtures (native layout, every offset read by an instruction of the row): the entity (0x28 bytes: Game +4, Me +8, ParentClass +0x14,
 // TalkCounter +0x1c, WavedOver +0x20, HitCount +0x24); the parent (0x4C bytes: GuardianSpokeToHero +0x48); the global script def
 // (GSI_MazeCallsOverDistance +0xc68); Me with a counted pointer-info record (the copies' reference counts are checked); things with
@@ -153,7 +153,8 @@ extern "C" void __cdecl VirtualTrap() { printf("FAIL unexpected virtual / trap c
 #pragma comment(linker, "/alternatename:?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ=@StubBusy@8")
 #pragma comment(linker, "/alternatename:?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ=@StubGetScriptThing@12")
 #pragma comment(linker, "/alternatename:??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ=@StubMapCtor@8")
-#pragma comment(linker, "/alternatename:?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@2@U32@ABU?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@2@@Z=@StubInsertUnique@20")
+#pragma comment(linker, "/alternatename:??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z=@StubIndex@12")
+#pragma comment(linker, "/alternatename:?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z=@StubErase@12")
 #pragma comment(linker, "/alternatename:?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z=@StubRunCutscene@24")
 #pragma comment(linker, "/alternatename:?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z=@StubDistance@12")
 #pragma comment(linker, "/alternatename:?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A=_g_pGlobalScriptDef")
@@ -272,6 +273,15 @@ void** __fastcall StubInsertUnique(void* self, void*, void** ret, void* hint, co
         if (h->right->right == n) h->right = n;
     }
     ++((int*)self)[1]; (void)hint; *ret = n; return ret;
+}
+void* __fastcall StubIndex(void* self, void*, const CCharString* key)
+{   // operator[]: the value under the key; a missing key gets an empty handle first
+    for (Node* n = ((Node**)self)[0]->parent; n;) { int c = strcmp(key->Text, ((CCharString*)((char*)n + 0x10))->Text); if (!c) return (char*)n + 0x14; n = c < 0 ? n->left : n->right; }
+    void* at; void* pair[5] = { key->Text, 0, 0, 0, 0 }; StubInsertUnique(self, 0, &at, 0, pair); return (char*)at + 0x14;
+}
+void __fastcall StubErase(void* self, void*, Node* n)
+{   // _M_erase: every node below n, with its key and its handle
+    for (; n;) { StubErase(self, 0, n->right); Node* l = n->left; Handle* h = (Handle*)((char*)n + 0x14); if (h->info) --h->info->RefCount; --baseLive; ((CCharString*)((char*)n + 0x10))->~CCharString(); free(n); n = l; }
 }
 static void CastOf(Node* n, char* out)
 {

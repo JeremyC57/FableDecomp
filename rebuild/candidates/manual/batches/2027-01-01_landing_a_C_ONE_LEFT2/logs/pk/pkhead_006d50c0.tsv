@@ -1,0 +1,12 @@
+# leaf ?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetType@CClass@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingAICreature@@@@AAEXPBVCThingAICreature@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+EQ	EQ	0050f3f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@PAVCThingAICreature@@@Z
+EQ	EQ	004d6931	c	pickany	28	28	n	y	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z
+EQ	EQ	004a96f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ

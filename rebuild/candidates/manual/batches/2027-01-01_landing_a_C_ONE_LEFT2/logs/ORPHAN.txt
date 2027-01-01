@@ -1,0 +1,18 @@
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13106 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 40196 landed candidate objects
+orphan check: 1 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: @FableDestVal_00cd27b4@4
+orphan check: preprocessor cache 44278 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 40196 hits (4083 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$fill@PAUCThemeChannel@@U1@@std@@YIXPAUCThemeChannel@@0ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDamageMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPrimitiveHandleVector@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CThemeChannel@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyScalarDestructor_00cd27b4@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPlayer@CPlayerManager@@QAEPAVCPlayer@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LookFov@@3MA: 0 landed objects define or reference it, 0 not cleared
+  ?PeekAllThings@CThingSearchTools@@QBEPAUCThingList@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$less@K@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@CGroupToIndexMap@@QAEXPAUCRbNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  @FableDestVal_00cd27b4@4: 0 landed objects define or reference it, 0 not cleared

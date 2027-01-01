@@ -1,0 +1,8 @@
+??ACPlayerVector@@QAEAAPAVCPlayer@@I@Z
+?GetPlayer@CPlayerManager@@QAEPAVCPlayer@@J@Z
+?__copy_trivial@@YAPAXPBX0PAX@Z
+?begin@CPlayerVector@@QAEPAPAVCPlayer@@XZ
+?clear@CPlayerVector@@QAEXXZ
+?end@CPlayerVector@@QAEPAPAVCPlayer@@XZ
+?erase@CPlayerVector@@QAEPAPAVCPlayer@@PAPAV2@0@Z
+?size@CPlayerVector@@QBEIXZ

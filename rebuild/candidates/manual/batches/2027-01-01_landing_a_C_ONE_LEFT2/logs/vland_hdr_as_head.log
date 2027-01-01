@@ -1,0 +1,62 @@
+addr       parity           behav  name
+004498c0   MATCH            PASS   GetPlayer
+0047550f   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+0047550f   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0047550f   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0047550f   RELOCATION_MATCH PASS   TransferMap
+006b6b30   RELOCATION_MATCH PASS   _M_fill_insert
+00cd27b4   RELOCATION_MATCH PASS   ~pair
+
+WINS: 4
+  004498c0 MATCH CPlayerManager::?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z
+  0047550f RELOCATION_MATCH CPersistContext::??$TransferMap@W4EGameAction@@VCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@4@@std@@ABW4EGameAction@@@Z
+  006b6b30 RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@V?$allocator@UCThemeChannel@CIDrawEnvironmentParams@@@std@@@std@@QAEXPAUCThemeChannel@CIDrawEnvironmentParams@@IABU34@@Z
+  00cd27b4 RELOCATION_MATCH std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>::??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+addr       parity           behav  name
+0044a070   RELOCATION_MATCH PASS   DestroyPlayers
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CQuestCardDef (engine/CQuestCardDef.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CTCQuestCard (engine/CTCQuestCard.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b4aa0   RELOCATION_MATCH PASS   ActivateQuestCard
+006d50c0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+006d50c0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+006d50c0   WARN SHARED_HEADER_AVAILABLE CTCFollowed (engine/CTCFollowed.h)
+006d50c0   RELOCATION_MATCH PASS   AddFollower
+006b5b80   RELOCATION_MATCH PASS   ~CThemeChannel
+
+WINS: 4
+  0044a070 RELOCATION_MATCH CPlayerManager::?DestroyPlayers@CPlayerManager@@AAEXXZ
+  004b4aa0 RELOCATION_MATCH CQuestManager::?ActivateQuestCard@CQuestManager@@QAE_NPAVCThing@@_N@Z
+  006d50c0 RELOCATION_MATCH CTCFollowed::?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z
+  006b5b80 RELOCATION_MATCH CIDrawEnvironmentParams::CThemeChannel::??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ
+addr       parity           behav  name
+00475026   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00475026   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00475026   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00475026   RELOCATION_MATCH PASS   TransferMap
+0065a075   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE COpinionDeedEffectsDef (engine/COpinionDeedEffectsDef.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065a075   RELOCATION_MATCH PASS   GetWarningStringForCurrentCrimes
+007a3bc0   RELOCATION_MATCH PASS   CHitParameters
+006b6590   RELOCATION_MATCH PASS   uninitialized_fill_n
+
+WINS: 4
+  00475026 RELOCATION_MATCH CPersistContext::??$TransferMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z
+  0065a075 RELOCATION_MATCH CTCVillage::?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharString@@JAA_NAAJ@Z
+  007a3bc0 RELOCATION_MATCH CHitParameters::??0CHitParameters@@QAE@XZ
+  006b6590 RELOCATION_MATCH std::??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z

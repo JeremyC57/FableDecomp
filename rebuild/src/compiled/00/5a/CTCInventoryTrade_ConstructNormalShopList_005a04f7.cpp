@@ -114,28 +114,12 @@ namespace { extern CCharString CATEGORY_CHILD_SELL_LIST_STRING; }              /
 // Same-TU template bodies. Retail calls both out of line from this function (`call 0x0042B312` GetDef<CUIMiscThingsDef>,
 //   `call 0x004115A0` CBasicString<char>::operator==(const char*)), so the TU saw their bodies and kept them as COMDATs; they are
 //   the shared-header spellings of the landed siblings in the same retail source file: GetDef as in ConstructSpecialShopList
-//   0x005A29F4 (and CTCInventoryWeapons::ConstructScreen 0x005C8459), Compare / operator== as in ConstructActualWantedInventoryPC
-//   0x005A5B31. auto_inline(off) keeps them out of line while c2 still sees they write only through `out` / nothing.
-#pragma auto_inline(off)
-template <class T>
-bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
-{
-    if (index > 0) {
-        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
-        if (!def.IsNull()) {
-            out->SetDynamicCast(def);
-            return true;
-        }
-    }
-    return false;
-}
+//   0x005A29F4 (and CTCInventoryWeapons::ConstructScreen 0x005C8459), Compare / operator== as in ConstructActualSellInventoryPC
+//   0x005A4CDD (inline specialisations in a speed region: copies with the bytes of 0x00411570 and 0x004115A0). auto_inline(off) keeps GetDef out of line while c2 still sees they write only through `out` / nothing.
 #ifdef _MSC_VER
 #pragma optimize("ty", on)   // speed code, as the home 0x00411570
 #endif
 template <> inline
-#ifdef _MSC_VER
-__declspec(noinline)
-#endif
 long __fastcall CBasicString<char>::Compare(const char* a, const char* b)
 {
     for (;;) {
@@ -151,13 +135,27 @@ long __fastcall CBasicString<char>::Compare(const char* a, const char* b)
         ++b;
     }
 }
+template <> inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+bool CBasicString<char>::operator==(const char* text) const { return Compare(PData, text) == 0; }   // 0x004115A0, speed code as the home
 #ifdef _MSC_VER
 #pragma optimize("", on)
 #pragma optimize("s", on)
 #endif
-template <class T> bool CBasicString<T>::operator==(const T* text) const
+#pragma auto_inline(off)
+template <class T>
+bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
 {
-    return Compare(PData, text) == 0;
+    if (index > 0) {
+        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+        if (!def.IsNull()) {
+            out->SetDynamicCast(def);
+            return true;
+        }
+    }
+    return false;
 }
 // Same-TU body (defined earlier in retail's source file, out of line at 0x0059B79A; landed): c2 sees that it only writes `type`.
 //   PDB spelling (FableWin.pdb ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z,

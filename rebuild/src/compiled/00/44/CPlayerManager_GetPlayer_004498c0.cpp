@@ -3,35 +3,30 @@
 // Retail: Fable.exe @ 0x004498C0, 73 bytes, `ret 4`; Ego_r.pdb ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z. 0x004498C0 and 0x00449910
 // are byte-identical (the const and non-const overloads); which address is which overload is not recoverable from the bytes.
 // Layout: retail CPlayerManager -- Players (12-byte STLport vector<CPlayer*>) +0x0c, PlayerNeutral +0x18 (Ego_r.pdb +0x1c with a
-// 16-byte vector; engine/CPlayerManager.h carries the PDB offsets), modelled locally as at 0x00449990. CPlayer from
-// engine/CPlayer.h (Number +0x28).
+// 16-byte vector); both classes from the shared headers, CPlayer::Number +0x28.
+// Unit: DestroyPlayers 0x0044A070 stands below and expands this function; its row includes this one.
 // Shape: /O2 (16-aligned entry, `lea ecx,[ecx]` loop pad); size() read once into a local count, `long` index.
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CPLAYER_LIFETIME
+#define FABLE_RETAIL_PLAYER_CREATECHARACTER
+#define FABLE_RETAIL_PLAYER_INPUTPROCESSES
+#define FABLE_RETAIL_PLAYER_MODES_LIST
+#define FABLE_RETAIL_CCAMERA
+#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
+#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR             // the default constructor of CCamera
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CPLAYER_UNINITIALISE
+#include "stlport/fable_containers.h"
 #include "engine/CPlayer.h"
-struct CPlayer_Methods : CPlayer {
-    long GetJoystickDeviceNumber() const;                // 0x00487510
-};
-class CMainGameComponent;
-class CGameDefinitionManager;
-template <class T> class CVector {                       // STLport vector, 12 bytes
-public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    unsigned int size() const { return _M_finish - _M_start; }
-    T& operator[](unsigned int n) { return _M_start[n]; }
-    const T& operator[](unsigned int n) const { return _M_start[n]; }
-};
-class CPlayerManager {
-public:
-    void*                     _vfptr_or_pad;             // +0x00
-    CMainGameComponent*       Component;                 // +0x04
-    CGameDefinitionManager*   DefinitionManager;         // +0x08
-    CVector<CPlayer_Methods*> Players;                   // +0x0c
-    long                      PlayerNeutral;             // +0x18
-    long                      MainPlayer;                // +0x1c
-    CPlayer& GetPlayer(long number);
-    const CPlayer& GetPlayer(long number) const;
-};
+#define FABLE_RETAIL_CPLAYERMANAGER
+#define FABLE_RETAIL_CPLAYERMANAGER_TYPED_PLAYERS_PASS33
+#define FABLE_RETAIL_CPLAYERMANAGER_DESTROYPLAYERS
+#include "engine/CPlayerManager.h"
+extern long g_NoPlayerNumber_013760b0;                   // 0x013760B0
+
 CPlayer& CPlayerManager::GetPlayer(long number)
 {
     const long count = Players.size();
@@ -41,4 +36,16 @@ CPlayer& CPlayerManager::GetPlayer(long number)
             return *Players[i];
     }
     return *Players[PlayerNeutral];
+}
+
+// 0x0044A070; its row includes this one.
+void CPlayerManager::DestroyPlayers()
+{
+    for (unsigned int i = 0; i < Players.size(); ++i)
+        GetPlayer(i).Uninitialise();
+    for (unsigned int j = 0; j < Players.size(); ++j)
+        delete Players[j];
+    Players.clear();
+    PlayerNeutral = g_NoPlayerNumber_013760b0;
+    MainPlayer = g_NoPlayerNumber_013760b0;
 }

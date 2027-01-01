@@ -1,0 +1,4 @@
+address	name	evidence
+006b6560	std::fill	STLport fill over the nested class; the compiled name of the row is ??$fill@PAUCThemeChannel@CIDrawEnvironmentParams@@U12@@std@@YIXPAUCThemeChannel@CIDrawEnvironmentParams@@0ABU12@@Z
+00cd27b4	std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>::~pair	compiler-generated, from the map unit; the compiled name of the row is ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+00cd2c1e	std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>::`scalar_deleting_destructor'	compiler-generated; the compiled name of the row is ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z

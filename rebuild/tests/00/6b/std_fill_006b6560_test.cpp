@@ -1,33 +1,18 @@
-// Behaviour test for 0x006B6560 std::fill(CThemeChannel*, CThemeChannel*, const CThemeChannel&).
-#include <cstdio>
-
-static int g_assigns = 0;
-
-struct CThemeChannel {
-    int m_id;
-    unsigned char _rest[0x1f0 - 4];
-    CThemeChannel& operator=(const CThemeChannel& other) { m_id = other.m_id; ++g_assigns; return *this; }
-};
-
-template <class ForwardIter, class T>
-void Fill(ForwardIter first, ForwardIter last, const T& val)
-{
-    for (; first != last; ++first)
-        *first = val;
-}
-
-static CThemeChannel arr[5];
-
+// Behaviour test for 0x006B6560 std::fill over CIDrawEnvironmentParams::CThemeChannel: links the row's object. Each channel of the range is assigned once, in order, with the class's own operator= (0x006B6180); the value and the channels behind the range stay.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:??4CThemeChannel@CIDrawEnvironmentParams@@QAEAAU01@ABU01@@Z=@Set@12")
+#pragma comment(linker, "/alternatename:@Row@12=??$fill@PAUCThemeChannel@CIDrawEnvironmentParams@@U12@@std@@YIXPAUCThemeChannel@CIDrawEnvironmentParams@@0ABU12@@Z")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static char g_raw[5 * 0x1F0], g_value[0x1F0]; static int g_sets;
+extern "C" void* __fastcall Set(char* self, int, const char* other) { WANT(self == g_raw + 0x1F0 + 0x1F0 * g_sets && other == g_value); ++g_sets; return self; }
+extern "C" void __fastcall Row(char* first, char* last, const char* value);
 int main()
 {
-    int ok = sizeof(CThemeChannel) == 0x1f0;
-    for (int i = 0; i < 5; ++i) arr[i].m_id = i;
-    CThemeChannel v; v.m_id = 77;
-    Fill(arr + 1, arr + 4, v);
-    if (g_assigns != 3 || arr[0].m_id != 0 || arr[1].m_id != 77 || arr[2].m_id != 77 || arr[3].m_id != 77 || arr[4].m_id != 4) ok = 0;
-    Fill(arr, arr, v);                                  // empty range: no assignment
-    if (g_assigns != 3 || arr[0].m_id != 0) ok = 0;
-    if (!ok) { std::printf("006b6560_TEST FAIL\n"); return 1; }
-    std::printf("006b6560_TEST PASS\n");
-    return 0;
+    memset(g_raw, 0x33, sizeof g_raw); for (int n = 0; n < 4; ++n) { g_sets = 0; Row(g_raw + 0x1F0, g_raw + 0x1F0 * (n + 1), g_value); WANT(g_sets == n); } for (int i = 0; i < sizeof g_raw; ++i) if (g_raw[i] != 0x33) { WANT(!"a byte was written"); break; }
+    printf(g_bad ? "006b6560_TEST FAIL\n" : "006b6560_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

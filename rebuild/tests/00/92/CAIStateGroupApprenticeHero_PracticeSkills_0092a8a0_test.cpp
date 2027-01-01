@@ -107,6 +107,8 @@ extern "C" void __cdecl Never() { std::printf("a function that this row does not
 #pragma comment(linker, "/alternatename:?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z=_Never")
 #pragma comment(linker, "/alternatename:?GetObjectWithScriptName@CAIStateGroup_ApprenticeHero@@IAEPAVCThingGameObject@@ABVCCharString@@@Z=_Never")
 #pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:?AIAction_MoveToPosProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@MAA_NW4EMovementType@@_N44PBVCThing@@4M@Z=_Never")
+#pragma comment(linker, "/alternatename:?g_LeaderboardInUse@@3_NA=_Never")
 int main()
 {
     long kind; int failAt; static const unsigned long firsts[4] = { 0, 10, 7, 0x80000001 };

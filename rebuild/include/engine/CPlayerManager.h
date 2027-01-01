@@ -55,6 +55,11 @@ public:
     void FreezePlayerControls(long number);                          // 0x00449A30
     void UnfreezePlayerControls(long number);                        // 0x00449A50
 #endif
+#ifdef FABLE_RETAIL_CPLAYERMANAGER_DESTROYPLAYERS
+private:
+    // Per-TU opt-in (row 0x0044A070): Ego_r.pdb / FableWin.pdb ?DestroyPlayers@CPlayerManager@@AAEXXZ. Declaration only.
+    void DestroyPlayers();                                           // 0x0044A070
+#endif
 private:
     CMainGameComponent*     Component;                       // +0x04
     CGameDefinitionManager* DefinitionManager;               // +0x08

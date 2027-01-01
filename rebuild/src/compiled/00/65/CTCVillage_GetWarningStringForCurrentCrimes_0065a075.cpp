@@ -28,9 +28,6 @@ template<class T>class CBasicString{protected:T*PData;unsigned long StringLength
 #pragma optimize("ty", on)   // speed code, as the home 0x00411570
 #endif
 template <> inline
-#ifdef _MSC_VER
-__declspec(noinline)
-#endif
 long __fastcall CBasicString<char>::Compare(const char* a, const char* b)
 {
     for (;;) {
@@ -46,6 +43,11 @@ long __fastcall CBasicString<char>::Compare(const char* a, const char* b)
         ++b;
     }
 }
+template <> inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+bool CBasicString<char>::operator==(const char* text) const { return Compare(PData, text) == 0; }   // 0x004115A0, speed code as the home
 #ifdef _MSC_VER
 #pragma optimize("", on)
 #endif

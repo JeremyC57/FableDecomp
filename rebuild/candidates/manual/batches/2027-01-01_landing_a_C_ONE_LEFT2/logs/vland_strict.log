@@ -1,0 +1,76 @@
+addr       parity           behav  name
+004b1590   RELOCATION_MATCH PASS   ActivateFeatCard
+006b6560   RELOCATION_MATCH PASS   fill
+0092ace0   RELOCATION_MATCH PASS   GoToLibrary
+00cd2c1e   WARN STANDIN_LEAF ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z (catalog std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>::`scalar_deleting_destructor'; names another function)
+00cd2c1e   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00d29880   RELOCATION_MATCH PASS   Main
+00d52e90   RELOCATION_MATCH PASS   Main
+00d5e0c0   RELOCATION_MATCH PASS   Main
+00d8abf0   RELOCATION_MATCH PASS   Main
+00d93c30   RELOCATION_MATCH PASS   Main
+00dbb310   RELOCATION_MATCH PASS   Main
+00e25f70   RELOCATION_MATCH PASS   Main
+
+WINS: 11
+  004b1590 RELOCATION_MATCH CQuestManager::?ActivateFeatCard@CQuestManager@@QAE_NPAVCThing@@@Z
+  006b6560 RELOCATION_MATCH std::??$fill@PAUCThemeChannel@CIDrawEnvironmentParams@@U12@@std@@YIXPAUCThemeChannel@CIDrawEnvironmentParams@@0ABU12@@Z
+  0092ace0 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+  00cd2c1e RELOCATION_MATCH std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>::??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+  00d29880 RELOCATION_MATCH NScript::CQ_EndGameScript::CHookCoastTeleporter::?Main@CHookCoastTeleporter@CQ_EndGameScript@NScript@@EAEXXZ
+  00d52e90 RELOCATION_MATCH NScript::CQ_GuildTrainingPreMeleeScript::CTheRealGuildmaster::?Main@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@EAEXXZ
+  00d5e0c0 RELOCATION_MATCH NScript::CQ_GuildTrainingWillScript::CTheRealGuildmaster::?Main@CTheRealGuildmaster@CQ_GuildTrainingWillScript@NScript@@EAEXXZ
+  00d8abf0 RELOCATION_MATCH NScript::CQ_HerosOldHouseScript::CGhostFisherman::?Main@CGhostFisherman@CQ_HerosOldHouseScript@NScript@@EAEXXZ
+  00d93c30 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CNymph::?Main@CNymph@CQ_HobbeCaveScript@NScript@@EAEXXZ
+  00dbb310 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Bully::?Main@CNOVI_Bully@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00e25f70 RELOCATION_MATCH NScript::CQS_GuardianSisterInfoScript::CMazeAtTavern::?Main@CMazeAtTavern@CQS_GuardianSisterInfoScript@NScript@@EAEXXZ
+addr       parity           behav  name
+005a04f7   RELOCATION_MATCH PASS   ConstructNormalShopList
+006b6590   RELOCATION_MATCH PASS   uninitialized_fill_n
+0092ae70   RELOCATION_MATCH PASS   LookAtLeaderBoard
+00ce7670   RELOCATION_MATCH PASS   Main
+00d2d930   RELOCATION_MATCH PASS   Main
+00d58490   RELOCATION_MATCH PASS   Main
+00d6d670   RELOCATION_MATCH PASS   Conclusion
+00d8bcd0   RELOCATION_MATCH PASS   Main
+00d95910   RELOCATION_MATCH PASS   Main
+00dc1770   RELOCATION_MATCH PASS   Main
+00e27e90   RELOCATION_MATCH PASS   Main
+
+WINS: 11
+  005a04f7 RELOCATION_MATCH CTCInventoryTrade::?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z
+  006b6590 RELOCATION_MATCH std::??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z
+  0092ae70 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+  00ce7670 RELOCATION_MATCH NScript::CGameflowScript::?Main@CGameflowScript@NScript@@UAEXXZ
+  00d2d930 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameJackOfBlades::?Main@CEndGameJackOfBlades@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ
+  00d58490 RELOCATION_MATCH NScript::CQ_GuildTrainingMeleeScript::CTheRealGuildmaster::?Main@CTheRealGuildmaster@CQ_GuildTrainingMeleeScript@NScript@@EAEXXZ
+  00d6d670 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::?Conclusion@CQ_HangingTreeEvilScript@NScript@@QAEXXZ
+  00d8bcd0 RELOCATION_MATCH NScript::CQ_HerosOldHouseScript::CFishermansWife::?Main@CFishermansWife@CQ_HerosOldHouseScript@NScript@@EAEXXZ
+  00d95910 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CJames::?Main@CJames@CQ_HobbeCaveScript@NScript@@EAEXXZ
+  00dc1770 RELOCATION_MATCH NScript::CQ_OakValeBanditRaidScript::COakValeBanditRaidBandit::?Main@COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@EAEXXZ
+  00e27e90 RELOCATION_MATCH NScript::CQS_GuardianTrophyDealerInfoScript::CGTDI_Maze::?Main@CGTDI_Maze@CQS_GuardianTrophyDealerInfoScript@NScript@@EAEXXZ
+addr       parity           behav  name
+006b5b80   RELOCATION_MATCH PASS   ~CThemeChannel
+0092a8a0   RELOCATION_MATCH PASS   PracticeSkills
+0092afe0   RELOCATION_MATCH PASS   LookAtMap
+00d11930   RELOCATION_MATCH PASS   Main
+00d4dea0   RELOCATION_MATCH PASS   Main
+00d5ae70   RELOCATION_MATCH PASS   Main
+00d77690   RELOCATION_MATCH PASS   DoCutscene
+00d92940   RELOCATION_MATCH PASS   Main
+00db97a0   RELOCATION_MATCH PASS   Main
+00ddf090   RELOCATION_MATCH PASS   Main
+0059b79a   RELOCATION_MATCH PASS   GetMenuBranchFromDefIndex
+
+WINS: 11
+  006b5b80 RELOCATION_MATCH CIDrawEnvironmentParams::CThemeChannel::??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ
+  0092a8a0 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
+  0092afe0 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?LookAtMap@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+  00d11930 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CAssassinMarker::?Main@CAssassinMarker@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+  00d4dea0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CBirdKiller::?Main@CBirdKiller@CQ_GuildTrainingScript@NScript@@EAEXXZ
+  00d5ae70 RELOCATION_MATCH NScript::CQ_GuildTrainingSkillScript::CTheRealGuildmaster::?Main@CTheRealGuildmaster@CQ_GuildTrainingSkillScript@NScript@@EAEXXZ
+  00d77690 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::?DoCutscene@CQ_HangingTreeGoodScript@NScript@@QAEXJ@Z
+  00d92940 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CGranny::?Main@CGranny@CQ_HobbeCaveScript@NScript@@EAEXXZ
+  00db97a0 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Theresa::?Main@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+  00ddf090 RELOCATION_MATCH NScript::CQ_PrisonWardenGameScript::CPrisonWarden::?Main@CPrisonWarden@CQ_PrisonWardenGameScript@NScript@@EAEXXZ
+  0059b79a RELOCATION_MATCH CTCInventoryTrade::?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z

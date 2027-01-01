@@ -19756,7 +19756,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd2c1e'
-        Module = '_global'
+        Module = 'std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>'
         Source = '00/cd/CAssoc_scalardeletingdestructor_00cd2c1e.cpp'
         TestSource = '00/cd/CAssoc_scalardeletingdestructor_00cd2c1e_test.cpp'
         PassPattern = 'AUTO_TINY_00cd2c1e_TEST PASS'
@@ -40340,7 +40340,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd27b4'
-        Module = '_global'
+        Module = 'std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>'
         Source = '00/cd/global_Destval_00cd27b4.cpp'
         TestSource = '00/cd/global_Destval_00cd27b4_test.cpp'
         PassPattern = 'DESTVAL_00cd27b4_OK'

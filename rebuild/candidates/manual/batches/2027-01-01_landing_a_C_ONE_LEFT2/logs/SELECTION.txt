@@ -1,0 +1,3 @@
+SELECTION_CHANGE 00cd27b4 NODUPLICATES -> ANY NOT STATED (template) ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+SELECTION_CHANGE 00cd2c1e NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+SELECTION_CHANGE summary: 43 rows measured, 41 unchanged, 2 changed, 0 not measured

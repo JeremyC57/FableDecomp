@@ -4789,7 +4789,7 @@ va	section	kind	evidence
 0x0138CB9C	.data	bound	?MAX_FRAMES_TILL_START@?A0x022b7114@@3JA (witness 00929b10)
 0x0138CBA0	.data	bound	?MIN_FRAMES_TILL_REPEAT@?A0x022b7114@@3JA (witness 00929b10)
 0x0138CBA4	.data	bound	?MAX_FRAMES_TILL_REPEAT@?A0x022b7114@@3JA (witness 00929b10)
-0x0138CBA8	.data	bound	?LookFov@@3MA (witness 0092ae70)
+0x0138CBA8	.data	bound	_LookFov (witness 0092ace0)
 0x0138CBAC	.data	bound	?num_seconds_to_wait@?5??PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@IAE_NXZ@4JA (witness 0092a3f0)
 0x0138CC98	.data	bound	?dist_to_attack_from@?BH@??Update@CAIStateGroup_SeekEnemy@@UAEXXZ@4MA (witness 0093b9f0)
 0x0138CCF0	.data	bound	?g_storyGestures@@3PAPBDA (witness 00942920)

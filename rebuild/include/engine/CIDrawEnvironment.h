@@ -32,6 +32,10 @@ struct CIDrawEnvironmentParams {
         // Per-TU opt-in (row 0x006B6990): the implicit copy constructor, called out of line in retail at 0x006B6010. Declaration only; no layout change.
         CThemeChannel(const CThemeChannel&);                             // 0x006B6010
 #endif
+#ifdef FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_THEMECHANNEL_ASSIGN_DECL_ONLY
+        // Per-TU opt-in (rows 0x006B6B30 and 0x006B6560): the implicit assignment, called out of line in retail at 0x006B6180. Declaration only; no layout change.
+        CThemeChannel& operator=(const CThemeChannel&);                  // 0x006B6180
+#endif
 #ifdef FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_SCREENEFFECTS
         // Opt-in (chunk 2019, row 0x006B42F0 CEnvironment::RenderUpdate): Ego_r.pdb / FableWin.pdb
         // ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ and ??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ, out of line in retail at

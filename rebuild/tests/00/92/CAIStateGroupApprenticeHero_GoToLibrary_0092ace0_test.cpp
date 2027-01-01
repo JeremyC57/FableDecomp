@@ -33,6 +33,8 @@
 #pragma comment(linker, "/alternatename:?MoveToAppropriateDummy@CAIStateGroup_ApprenticeHero@@IAE_NXZ=_Never")
 #pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=_Never")
 #pragma comment(linker, "/alternatename:@Row@4=?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ")
+#pragma comment(linker, "/alternatename:?AIAction_MoveToPosProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@MAA_NW4EMovementType@@_N44PBVCThing@@4M@Z=_Never")
+#pragma comment(linker, "/alternatename:?g_LeaderboardInUse@@3_NA=_Never")
 #define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
 static int g_bad;
 template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }

@@ -4,7 +4,7 @@
 // Callees: GetDummy 0x0092A0C0, MoveToAppropriateDummy 0x0092A220, IsDummyTypeLegal 0x00929F70; of CAIStateGroupBase: GetPWorldSeed 0x008FCFD0,
 //   CreateItem 0x008FD0A0, DestroyItem 0x008FD1B0, AIAction_DoNothing 0x0097E200, AIAction_LookAtThing 0x0097D6F0, AIAction_PerformActionAndWait
 //   0x0097DB70, AIAction_MinionWander 0x0097F870; GFROR13 0x00497890 (GFRandom expanded twice); the action constructors 0x00718710, 0x008D5110, 0x008B7FF0.
-// Unit: GoToLibrary 0x0092ACE0 reads the same file static LookFov and stands below; its row includes this one.
+// Unit: GoToLibrary 0x0092ACE0, LookAtLeaderBoard 0x0092AE70 and LookAtMap 0x0092AFE0 read the same file static LookFov and stand below; their rows include this one.
 // Data: LookFov 0x0138CBA8; "OBJECT_IRON_LONGSWORD" 0x01291A50, "OBJECT_YEW_LONGBOW" 0x01291AF0, "CARRY_SLOT_RIGHT_HAND" 0x01265440,
 //   "CARRY_SLOT_LEFT_HAND" 0x01265428, "ST_TRAINEE_STRIKE_DUMMY" 0x01291AD8, "ST_TRAINEE_FIRE_BOW_LOAD" 0x01291B20, "ST_TRAINEE_FIRE_BOW_RELEASE"
 //   0x01291B04, "ST_TRAINEE_SPELLS" 0x01291B3C.
@@ -21,7 +21,6 @@
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_CDEFPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
@@ -45,6 +44,9 @@
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEALACTIONS
 #define FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_SCRIPTNAME
 #define FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_GOTOLIBRARY
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MOVETOPOSPROXIMITY
+#define FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_LOOKATLEADERBOARD
+#define FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_LOOKATMAP
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/fable_ai_action_enums.h"
@@ -161,4 +163,65 @@ bool CAIStateGroup_ApprenticeHero::GoToLibrary()
             false) != AI_ACTION_FINISHED;
         return failed ? false : true;
     }
+}
+
+extern bool g_LeaderboardInUse;                 // 0x013BB6B0
+// The approach distance is TU-local: the only reference to 0x013BB6AC in the whole executable is this function's
+// store, so it is a file-scope static of this TU (as an extern, VC7.1 schedules the store ahead of the by-value
+// vector copy; retail stores it after `push 1 ; mov ecx,esi`).
+static float g_LeaderboardApproachDistance;     // 0x013BB6AC
+
+// 0x0092AE70
+bool CAIStateGroup_ApprenticeHero::LookAtLeaderBoard()
+{
+    if (g_LeaderboardInUse)
+        return true;
+    CThingGameObject* board;
+    {
+        CCharString name("Leaderboard");
+        board = GetObjectWithScriptName(name);
+    }
+    CThingGameObject* marker;
+    {
+        CCharString name("LeaderboardMarker");
+        marker = GetObjectWithScriptName(name);
+    }
+    if (!marker || !board)
+        return true;
+    C3DVector centre;
+    float radius;
+    marker->GetPhysicsTC()->GetBoundingInfo(centre, radius);
+    bool reached;
+    if (AIAction_MoveToPosProximity(ACTION_REPEAT_UNTIL_FINISHED, centre, g_LeaderboardApproachDistance = 0.5f, reached, AI_MOVEMENT_WALKING, true, false, true, 0, true, 0.0f) != 2)
+        return false;
+    if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(board), 0xb, LookFov) != 2)
+        return false;
+    bool failed;
+    {
+        CCharString animation("ST_TRAINEE_LOOK_AT_MAP_TABLE");
+        failed = AIAction_PerformActionAndWait(CCreatureAction_PlayCombatAnimation(GetCreature(), animation, true), false) != 2;
+    }
+    return failed ? false : true;
+}
+
+// 0x0092AFE0
+bool CAIStateGroup_ApprenticeHero::LookAtMap()
+{
+    CThingGameObject* map = GetObjectWithScriptName("MainGuildMap");
+    if (!map)
+        return true;
+    C3DVector centre;
+    float radius;
+    CTCPhysicsBase* physics = map->GetPhysicsTC();
+    physics->GetBoundingInfo(centre, radius);
+    bool reached;
+    static float lastMapRadius;                    // 0x013BB6B4 (.bss; descriptive name, no PDB symbol found)
+    lastMapRadius = radius;
+    if (AIAction_MoveToPosProximity(ACTION_REPEAT_UNTIL_FINISHED, centre, radius, reached, AI_MOVEMENT_WALKING, true, false, true, 0, true, 0.0f) != 2)
+        return false;
+    if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(map), 0xb, LookFov) != 2)
+        return false;
+    if (AIAction_PerformActionAndWait(CCreatureAction_PlayCombatAnimation(GetCreature(), "ST_TRAINEE_LOOK_AT_MAP_TABLE", true), false) != 2)
+        return false;
+    return true;
 }

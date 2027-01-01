@@ -1,0 +1,14 @@
+# leaf ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PAPAVCPlayer@@PAPAV1@@std@@YAPAPAVCPlayer@@PAPAV1@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCPlayer@@@std@@YAXPAPAVCPlayer@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEAAPAVCPlayer@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCPlayer@@PAV1@@std@@YAXPAPAVCPlayer@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCPlayer@@@std@@YAXPAPAVCPlayer@@0@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?erase@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@PAPAV3@0@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEXXZ
+EQ	EQ	0044a070	b,c	strong	202	202	n	n	?DestroyPlayers@CPlayerManager@@AAEXXZ

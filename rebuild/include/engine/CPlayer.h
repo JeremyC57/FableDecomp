@@ -278,6 +278,10 @@ public:
     // ...QAEXJ@Z are long-typed stand-ins, as AddMode above). Declaration only.
     void RemoveMode(EPlayerMode mode);                           // 0x00634190
 #endif
+#ifdef FABLE_RETAIL_CPLAYER_UNINITIALISE
+    // Per-TU opt-in (row 0x0044A070 CPlayerManager::DestroyPlayers): ?Uninitialise@CPlayer@@QAEXXZ, the landed row 0x00487AF0. Declaration only.
+    void Uninitialise();                                         // 0x00487AF0
+#endif
 #ifdef FABLE_RETAIL_PLAYER_INITIALISEIFUNINITIALISED
     // Nested opt-in (agentNF27, 2026-11-12, row 0x006E7630 CScriptGameResourceObjectMovie ctor): Ego_r.pdb (0x004955E0) and
     // FableWin.pdb (0x01ACEE50) ?InitialiseIfUninitialised@CPlayer@@QAEXXZ, out of line in retail at 0x00488A80 (the row's

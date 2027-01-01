@@ -1,0 +1,2 @@
+no binding 00d95910 +182 ??_7?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@6B@ retail 012d613c self -
+CALLTARGETS C_ONE_LEFT2: 9184 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 1 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
