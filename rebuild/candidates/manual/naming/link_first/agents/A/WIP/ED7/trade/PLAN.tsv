@@ -1,0 +1,123 @@
+line	address	function	state	kit	test today
+79	0121a935 01228f25	start-up and exit function of dynamic initializer for 'SPEC_SUBTITLE	fits	1	-
+80	0121a952 01228f2f	start-up and exit function of dynamic initializer for 'BUY_SUBTITLE	fits	1	-
+81	0121a96f 01228f39	start-up and exit function of dynamic initializer for 'SELL_SUBTITLE	fits	1	-
+82	0121a98c 01228f43	start-up and exit function of dynamic initializer for 'WANTED_SUBTITLE	fits	1	-
+83	0121a9a9 01228f4d	start-up and exit function of dynamic initializer for 'WEAPONS_SUBTITLE	fits	1	-
+84	0121a9c6 01228f57	start-up and exit function of dynamic initializer for 'CLOTHES_SUBTITLE	fits	1	-
+85	0121a9e3 01228f61	start-up and exit function of dynamic initializer for 'ITEMS_SUBTITLE	fits	1	-
+86	0121aa00 01228f6b	start-up and exit function of dynamic initializer for 'SELL_ITEM_DESC_STRING	fits	1	-
+87	0121aa1d 01228f75	start-up and exit function of dynamic initializer for 'BUY_ITEM_DESC_STRING	fits	1	-
+88	0121aa3a 01228f7f	start-up and exit function of dynamic initializer for 'WANTED_ITEM_DESC_STRING	fits	1	-
+89	0121aa57 01228f89	start-up and exit function of dynamic initializer for 'SELL_ITEM_ICON_STRING	fits	1	-
+90	0121aa74 01228f93	start-up and exit function of dynamic initializer for 'BUY_ITEM_ICON_STRING	fits	1	-
+91	0121aa91 01228f9d	start-up and exit function of dynamic initializer for 'WANTED_ITEM_ICON_STRING	fits	1	-
+92	0121aaae 01228fa7	start-up and exit function of dynamic initializer for 'CATEGORY_CHILD_SELL_LIST_STRING	fits	1	-
+97	0059b6bc	GetSellItemIconString	fits	3	INCLUDE
+102	0059b6c2	GetSellItemDescriptionString	fits	3	INCLUDE
+109	0059b6c8	GetBuyItemIconString	fits	3	INCLUDE
+114	0059b6ce	GetBuyItemDescriptionString	fits	3	INCLUDE
+121	0059b6d4	GetWantedItemIconString	fits	3	INCLUDE
+126	0059b6da	GetWantedItemDescriptionString	fits	3	INCLUDE
+141	0059eb0c	CTCInventoryTrade	fits; clashes with the destructor 0059ec48	3	COPY
+153	0059ec48	~CTCInventoryTrade	fits without the constructor: it needs another switch of NHeroInformationScreens::CBase than 0059eb0c	5?	COPY
+163	0059c764	OnKill	fits; needs DeregisterScreen declared in NHeroInformationScreens_CManager.h	3	COPY
+172	0059c790	GetScreenName	not tested: PDef is private in the shared header and CInventoryDef lacks the member at +0x1EC	-	COPY
+178	0059b6e0	GetPlayerMode	fits	3	MODEL
+184	0059b6e4	GetScreenType	fits	3	MODEL
+192	0059c8f2	OnCreate	fits	3	OBJECT
+209	0059ed42	AddSellItemToList	fits	3	COPY
+310	0059cb90	AddWantedItemToList	fits	3	COPY
+363	0059fc17	AlreadyHaveSpecial	does not fit yet: GetTC is called, Fable.exe has it in place	-	INCLUDE
+462	0059fee3	AddBuyItemToList	fits	3	OBJECT
+580	005a04f7	ConstructNormalShopList	fits	1	MODEL
+1294	005a29f4	ConstructSpecialShopList	does not fit yet: one increment of a local stands a few instructions off	-	MODEL
+1456	005a94bd	OpenInventory	fits	1	COPY
+1638	0059b6e8	GetInventoryShoppingValidity	fits	3	MODEL
+1644	0059b6ed	GetIsEnabled	fits	3	MODEL
+1650	0059c6b0	AddItemOfTypeToInventory	fits	1	COPY
+1667	0059d820	InitialiseSellableItems	fits	3	COPY
+1735	005a30a1	InitialiseBuyableItems	fits	1	OBJECT
+1837	0059f304	CloseInventory	fits	3	MODEL
+1887	0059c6dd	AddItemToInventory	fits	1	MODEL
+1907	0059c710	AddItemToInventory	fits	1	MODEL
+1927	0059c747	RemoveItemFromInventory	fits	1	MODEL
+1942	0059b6f4	GetCategoryIndexForTradeType	fits	1	MODEL
+1956	0059d9ad	ResetInventoryTradeItems	fits	1	COPY
+1966	0059cf49	RemoveAllItemsFromCategory	fits	3	COPY
+1983	0059b717	GlobalUpdate	fits	3	MODEL
+1989	0059b71c	OnItemHighlighted	fits	3	COPY
+1999	-	ResetPrimitiveHandles	not landed: empty body in FableWin.pdb (9 bytes, lines 1999-2000), no address in Fable.exe known	-	-
+2006	0059c7c7	DrawPreparePrimitivesForRendering	not tested: header members missing (GFGetTime include, CCategory switch clash)	-	MODEL
+2037	0059b740	GetItemCountForCategory	fits	4	COPY
+2076	0059b777	ProcessButtonAReleased	fits	4	COPY
+2087	0059b790	ProcessInventoryInputUp	fits	4	COPY
+2093	0059b795	ProcessInventoryInputDown	fits	4	COPY
+2099	005aebfe	ProcessTradeAction	fits	4	COPY
+2161	005a3436	SellHighlightedItem	fits	1	COPY
+2215	005a3581	BuyHighlightedItem	fits	1	COPY
+2279	005ad305	ApplyTattooCard	not tested: needs the _M_allocate_and_copy switch of the vector header, which the other rows do not set	-	COPY
+2349	0059d9c2	ApplyHairCard	fits	4	COPY
+2360	005aecc0	SellItem	fits	1	COPY
+2607	0059da10	IsItemAffordable	fits	4	COPY
+2636	005af64e	BuyItem	fits	1	INCLUDE
+2965	0059dabb	ShowWarningIfNeeded	fits	4	COPY
+2989	0059cfbd	RefreshNameAndTitle	fits	4	COPY
+3017	005ad571	ConstructTradeDescription	fits; helper copies of vector<CWideString> still differ	4	MODEL
+3385	005ae6af	RefreshDescriptions	fits	4	INCLUDE
+3426	0059b79a	GetMenuBranchFromDefIndex	fits	1	MODEL
+3520	0059db82	RefreshEntriesAmountsAndAvailabilities	fits	4	OBJECT
+3597	005a9a87	RefreshBuyPossibility	fits	4	COPY
+3656	005a3734	RefreshBuyPossibilityNumbers	fits	1	MODEL
+3815	0059c983	IsSpecialCase	fits	4	COPY
+3842	005a3e47	ConstructBuyActionsList	fits	4	MODEL
+3969	0059de04	UpdateBuyActionsList	fits	4	COPY
+3987	005a45f6	ConstructSellActionsList	fits	4	MODEL
+4107	0059de76	UpdateSellActionsList	fits	4	COPY
+4133	0059df49	ConstructSubtitles	fits	4	MODEL
+4151	0059d0b8	FinalConstructSubtitles	fits	4	OBJECT
+4177	0059e108	RefreshSubtitles	fits	4	MODEL
+4195	0059d1b1	FinalRefreshSubtitles	fits	4	COPY
+4218	005a9cbe	ConstructTradeDescriptionWeapon	fits	4	MODEL
+4634	005aaf28	ConstructTradeDescriptionClothing	not tested: one of its headers declares a second CComponent outside NUISystem	-	MODEL
+5027	005ae86b	OpenInventoryPC	fits	2	COPY
+5062	0059e2c7	CloseInventoryPC	fits	2	MODEL
+5109	0059c8ae	DeleteComponents	fits	2	COPY
+5124	005ae972	OpenActualBuyInventoryPC	fits	1	MODEL
+5139	005ac0ee	OpenActualSellInventoryPC	fits	1	COPY
+5147	005ac0fe	OpenActualWantedInventoryPC	fits	1	COPY
+5155	005ac10e	ConstructActualBuyInventoryPC	fits	1	OBJECT
+5458	005a4cdd	ConstructActualSellInventoryPC	fits	1	MODEL
+5764	005a5b31	ConstructActualWantedInventoryPC	fits	1	MODEL
+6021	005aceda	ConstructActualInventoryPC	fits	1	COPY
+6158	0059bb1b	AttachToFrame	fits	2	COPY
+6274	005a6769	ConstructNormalShopListPC	fits	1	COPY
+6430	0059c0c6	GetMenuBranchFromDefIndexPC	fits	5	MODEL
+6524	0059c447	GetTypeFromDefIndexPC	fits	2	COPY
+6600	0059f51e	AddSellItemToListPC	fits	2	COPY
+6702	005a6ca1	AddBuyItemToListPC	fits	2	OBJECT
+6829	0059d270	AddWantedItemToListPC	fits	2	COPY
+6884	0059e4d7	ConstructSubtitlesPC	fits	2	MODEL
+6902	0059d65a	FinalConstructSubtitlesPC	fits	2	OBJECT
+6929	0059fafe	RefreshEntriesAmountsAndAvailabilitiesPC	fits; needs 0059e6bd declared	2	OBJECT
+6997	0059e6bd	RecurseRefreshEntriesAmountsAndAvailabilitiesPC	fits; needs one declaration in CTCInventoryTrade.h	2	OBJECT
+7070	005a731f	ConstructSellActionsListPC	fits	2	MODEL
+7191	005a79e6	ConstructBuyActionsListPC	fits	2	MODEL
+7318	005b01fe	SellItemPC	does not fit yet: two additions of TotNum members in another order	5?	COPY
+7641	005b0aac	BuyItemPC	fits; needs the map erase switches	2	COPY
+7957	0059e94d	RefreshSubtitlesPC	fits	2	MODEL
+7975	0059d761	FinalRefreshSubtitlesPC	fits	2	OBJECT
+7998	0059ca95	RefreshNameAndTitlePC	fits	2	COPY
+8026	005ae9de	RefreshBuyDescriptionsPC	fits	2	INCLUDE
+8050	005aeaee	RefreshSellDescriptionsPC	fits	2	INCLUDE
+8076	005a8175	RefreshBuyPossibilityNumbersPC	fits	2	MODEL
+8235	005a887d	RefreshBuyPossibilityPC	fits	2	COPY
+8285	005a8a5d	ConstructSpecialShopListPC	fits	2	MODEL
+8345	005a8c66	ConstructActualSpecialInventoryPC	does not fit yet: 2139 bytes, cause not found	-	OBJECT
+-	005b304a	?GetInterfaceType	fits; defined in the class, no line in the file	4	MODEL
+-	005b304e	?GetClassTypeName	fits; defined in the class, no line in the file	4	OBJECT
+-	005b3065	?OnItemSelected	fits; defined in the class, no line in the file	4	MODEL
+-	005b306f	?OnChangeCategory	fits; defined in the class, no line in the file	4	MODEL
+-	005b3070	?IsComponentSerialisable	fits; defined in the class, no line in the file	4	MODEL
+-	005b3073	?IsInventoryScreen	fits; defined in the class, no line in the file	4	MODEL
+-	005b320f	??_GCTCInventoryTrade	no line record in the file: defined in the class or by the compiler	5?	MODEL

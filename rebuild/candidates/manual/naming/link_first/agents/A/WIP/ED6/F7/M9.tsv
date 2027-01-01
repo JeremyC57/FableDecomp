@@ -1,0 +1,10 @@
+00436d30	~CEngineManager is declared, so the deleting destructor 0x00437020 in the object is the one of Fable.exe and frees the lists
+006421c0	CRGBColour() 0x004048E0 sets nothing, as in Fable.exe; the opaque black comes from the constructor of CPersistTraits<CRGBColour>
+006421f0	CRGBColour() 0x004048E0 sets nothing, as in Fable.exe; the opaque black comes from the constructor of CPersistTraits<CRGBColour>
+007100a0	the limit to 0..1 stands in SetAlpha 0x0070BFC0, as in Fable.exe, and not in the functor
+009b8ca0	~CCharString is declared, so ~CDefClassInfo 0x009B5D50 in the object frees the name
+00aecd70	thin row of 0x00AED2F0 (IsVisible), which emits it pick-any, equal; defined in the class (particle_emitter.hpp lines 122 to 139)
+00aed2f0	the stand-in of GetFadeAlpha 0x00AECD70 is replaced by the real body, inline as in the class (particle_emitter.hpp lines 122 to 139)
+00b814b0	TransformPoint of engine/CMatrix3x4.h instead of a local operator* under the name of 0x00A56530, which calculates something else
+00b81640	TransformPoint of engine/CMatrix3x4.h instead of a local operator* under the name of 0x00A56530, which calculates something else
+00ea76e0	the class of engine/CV_MazeResearchScript.h with the real map instead of a local model; the deleting destructor 0x00EA86C0 in the object is equal and frees the map

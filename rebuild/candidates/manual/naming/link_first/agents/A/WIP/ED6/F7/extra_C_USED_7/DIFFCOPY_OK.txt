@@ -1,0 +1,2 @@
+One copy that differs in form from its home and that no function in its object calls. Decision: account A. Program, call and output: logs/control (emu_valid.py, run.sh, emu.txt).
+- home 0x004C3250 ??_GC3DMeshObject@@UAEPAXI@Z (87 bytes, link_order.txt line 4703, that of 0x004BC800, whose file it includes); copy in 0x00A36E70 (30 bytes, line 34250). Same behaviour: 89 runs, blocks run in home and copy 6/6 3/3, mistakes found 4 / 4. Copy sha1 a70abba1773adc54542a88784dfa2f93603f2c43.

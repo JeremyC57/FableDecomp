@@ -1,0 +1,2 @@
+home	row	symbol	reason
+004c3250	00a36e70	??_GC3DMeshObject@@UAEPAXI@Z	the copy calls ~C3DMeshObject 0x004C3200 where Fable.exe has its code in place; nothing in the object calls the copy. Cures tried: README

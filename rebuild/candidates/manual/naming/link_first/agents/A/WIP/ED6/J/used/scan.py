@@ -10,6 +10,7 @@ for f,i,j in(('self_symbols',1,0),('reloc_bindings',0,1)):
     for l in open(W+'rebuild/oracles/%s.tsv'%f,encoding='latin1'):
         q=l.rstrip('\n').split('\t')
         if len(q)>1 and re.match(r'(0x)?[0-9a-fA-F]{8}$',q[j]): add(q[i],q[j]); 
+        if f=='self_symbols' and len(q)>3 and not q[1] and q[2]=='LIBRARY_MATCH' and q[3]: add(q[3],q[0]); LEAF.setdefault(q[0].lower().replace('0x',''),ah(q[3])); continue      # library rows carry their name in the last column
         if len(q)>1 and f=='self_symbols': LEAF.setdefault(q[0].lower().replace('0x',''),ah(q[1]))
 r=subprocess.run(['grep','-rhoE','--include=*.cpp','-H','^// Leaf: [^ ]+','rebuild/src/compiled'],cwd=W,capture_output=True,text=True,errors='replace').stdout
 for l in r.splitlines():

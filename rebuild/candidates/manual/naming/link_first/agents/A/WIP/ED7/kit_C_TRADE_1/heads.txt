@@ -1,0 +1,356 @@
+=== 00/5a/CTCInventoryTrade_ConstructNormalShopList_005a04f7.cpp 710 PDB 580
+// CTCInventoryTrade::ConstructNormalShopList(buyItems, sellItems) -- console normal shop: clears the trade lists, creates the
+//   UI_TRADING_MENU list and, for each of the SELL (sellItems), BUY (buyItems + NotInStock) and WANTED (the shop's
+//   GetWantedItemsList) entries: a description and a title, one sub list per menu branch (sized by the items in it), the items
+//   themselves (Add{Sell,Buy,Wanted}ItemToList), the per-branch and per-category (clothing / weapons / items) counts appended
+//   to their labels, the entry caption "<text> x <total>" plus its one-off subtitle, a description + subtitle on every goods
+//   list entry and the per-branch subtitles (ConstructSubtitles); then the hero's gold, the screen title (the shop's own name
+//   when the text bank has it, else TEXT_GUI_MENU_TRADE) and SetDefaultChild(0); returns the list.
+// Leaf: ?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005A04F7, 9469 bytes, thiscall `ret 8`. Size TU: optimize("s",on) only (frame
+//   `push ebp ; lea ebp,[esp-70h]`), no /EHsc. The only caller is CTCInventoryTrade::OpenInventory 0x005A94BD.
+// Callees: map::clear 0x005B1C18 (ItemsToBuy/ToSell) / 0x005B1C41 (*ListsByCategory) / 0x005B21A1 (Num*Things); CManager::GetInstance
+//   0x0041E5F2 / CreateComponent 0x0041DB1D; CCharString 0x0099EBF0 / ~ 0x0099EAE0; CCountedPointer<CComponent> ctor 0x00429C15 /
+//   Reset 0x00429C6F / ReleaseData 0x004291DE; CCountedPointer<CText>::SetStaticCast (inline) -> ShareData 0x00429460 / ReleaseData
+//   0x0042925C
+//   (?ReleaseData@?$CCountedPointer@VCText@NUISystem@@@@QAEXXZ: under the RELEASEDATA opt-in the dtor is inline `{ ReleaseData(); }`);
+//   CGameDefinitionManager::Get 0x0044C6B0, GetGlobalIndexFromClassIndex 0x009AD390, GetDef<CUIMiscThingsDef> 0x0042B312;
+//   map<CComponent*,long> ctor 0x004DF81D / dtor 0x004DD1C4 / find 0x005B1AC5 / operator[] 0x0042D1B7; map<CComponent*,CList*>
+//   find 0x005B1A43 / operator[] 0x005B3076; map<CComponent*,pair<CWideString,long>> find 0x005B1A8D / operator[] 0x005B3100;
+//   tree iterator ++ 0x004292C0; GetMenuBranchFromDefIndex 0x0059B79A; AddSellItemToList 0x0059ED42; AddBuyItemToList 0x0059FEE3;
+//   AddWantedItemToList 0x0059CB90; ConstructSubtitles 0x0059DF49; GetBuildingThing 0x005BC4C4 + inline GetTC (bitset::test
+//   0x00410DE0, CVectorMap::LowerBound 0x0040F020) / PeekTC (LowerBound 0x004365B0); CTCShop::GetWantedItemsList 0x00774100 /
+//   GetName 0x00772610; CPlayerManager::GetMainPlayer 0x00449960; CPlayer::PeekPControlledCreature 0x00487DD0;
+//   CDataBank::GetTextBySymbol 0x009C95E0 / CBankFile::EntryExists 0x009CC190 (inherited) / GetTextInfo 0x009C7D00 / GetPTextEntry 0x009C9070;
+//   CTextEntry::GetText 0x009C7A40; CTCInventoryStats::GetXString 0x005CC772; GFIntToWideString 0x00405F00; CWideString
+//   operator+ 0x0099BE70, copy 0x0099B720, default 0x0099AED0, dtor 0x0099B510, operator= 0x0099B7D0, operator+= 0x0099B8D0;
+//   CBasicString<char>::operator==(const char*) 0x004115A0; free 0x00BFEA14 (vector<long> dtor).
+// Shape: (1) the CText* of each section's one-off subtitle is ONE variable reused by the per-entry loop for BUY and WANTED
+//   (one frame node, [ebp+34h]); SELL keeps its own. (2) GetMenuBranchFromDefIndex's real body (same retail source file,
+//   defined earlier, out of line) sits in the TU under auto_inline(off): c2 then knows `type` is only written through the
+//   reference, so its slot dies at the call and is shared with `branch` (the NotInStock / wanted loops). (3) The 3-term
+//   title sums are reassociated by c2 in an order set by how many temporaries precede them: BUY's one-off SetName goes through
+//   CCountedPointer::operator-> (`buySubtitle->SetName`), SELL's and WANTED's through the CText* (retail order of the wanted
+//   sum Weapons+Items+Clothes needs exactly that).
+=== 00/5a/CTCInventoryTrade_OpenInventory_005a94bd.cpp 949 PDB 1456
+=== 00/59/CTCInventoryTrade_AddItemOfTypeToInventory_0059c6b0.cpp 57 PDB 1650
+// CTCInventoryTrade::AddItemOfTypeToInventory(long, long) -- adds `count` items of a type to the category of the current trade type (not silently, price -1); false when there is no such category
+// Leaf: ?AddItemOfTypeToInventory@CTCInventoryTrade@@AAE_NJJ@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059C6B0, 45 bytes. Callees: CTCInventoryTrade::GetCategoryIndexForTradeType @ 0x0059B6F4,
+//   NInventory::CTCInventoryBase::GetCategoryWithIndex(long) @ 0x005BCE3C, NInventory::CCategory::AddItem(long, bool, long, long) @ 0x005BF060
+//   (bool in al, returned as is).
+// Shape: `mov edx,ecx ; call GetCategoryIndexForTradeType ; push eax ; mov ecx,edx` (see the same-TU body below); size TU.
+// Name fix (agentNF89, q11166): Ego_r.pdb + FableWin.pdb ?AddItemOfTypeToInventory@CTCInventoryTrade@@AAE_NJJ@Z (private; engine/CTCInventoryTrade.h
+//   ADDITEMOFTYPE declares it, the landed 0x0059D820 binds it). Moved off the row-local CTCInventoryTrade / CTCInventoryBase_Retail / CCategory
+//   models onto the shared headers: CategoryIdent +0x170, GetCategoryWithIndex (CATEGORYWITHINDEX), CCategory::AddItem (overlay CCATEGORY_ADDITEM),
+//   GetCategoryIndexForTradeType (overlay CTCINVENTORYTRADE_TRADECATEGORY).
+=== 00/5a/CTCInventoryTrade_InitialiseBuyableItems_005a30a1.cpp 185 PDB 1735
+// CTCInventoryTrade::InitialiseBuyableItems(std::vector<std::pair<long,long> >& items) -- rebuild the buyable list from the shop's stock: the hero's special (tattoo / hair card / title) items are counted into SpecialItemsToDelete and marked in stock, out-of-stock plain items go to NotInStock, every buyable stocked item is added
+// Leaf: ?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005A30A1, 917 bytes; size TU.
+// Callers: CTCInventoryTrade::SellHighlightedItem 0x005A3436, BuyHighlightedItem 0x005A3581, ConstructActualSellInventoryPC 0x005A4CDD,
+//   ConstructActualSpecialInventoryPC 0x005A8C66 (and unlanded 0x005A96EC / 0x005AC184 / 0x005AD00F).
+// Name fix: Ego_r.pdb + FableWin.pdb
+//   ?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z (engine/CTCInventoryTrade.h
+//   declares it at this address). The old row defined it on a row-local 20-class model (own leaf AAU?$vector stand-in; it bound 0x005BF482 as
+//   ?GetAllItems@CTCInventoryItem@@.. and 0x0059C6B0 as a public QAEXJJ AddItemOfTypeToInventory). Now the same-TU body of the landed
+//   0x005A4CDD over the shared headers (NF89 draft 2, Ego_r member names: SpecialItemsToDelete +0x1A4, ItemBuyCount +0x168, CategoryIdent
+//   +0x170, GetBuildingThing), with the old row's else-if order for the two `stock[key] = 1` stores and the header template bodies retail's TU
+//   saw: CDefinitionManager::GetDef<T>(long) (FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY) and CDefClassBase::GetSubDef<T>
+//   (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY, with the NF91 overlay opt-in FABLE_RETAIL_CHEROTITLEDEF_TYPENAME: FableWin.pdb
+//   ?StatGetTypeName@CHeroTitleDef@@SI?AVCCharString@@XZ + retail literal 0x0123586C). With them VC7.1 knows the two def handles stay local:
+//   the thing def lives in ebx across the title test (retail 0x005A3247 region) and both stores keep their own operator[] call. Binds
+//   0x005BF482 as the const PDB GetAllItems and 0x0059C6B0 as the private ?AddItemOfTypeToInventory@CTCInventoryTrade@@AAE_NJJ@Z.
+=== 00/59/CTCInventoryTrade_AddItemToInventory_0059c6dd.cpp 62 PDB 1887
+// CTCInventoryTrade::AddItemToInventory(CThing& item, bool add_selected, bool add_quick_access, long price_bought_for, bool silent) -- vtable
+//   slot 80: add the thing to the category of the current trade type (selected flag and price passed on); true on success
+// Leaf: ?AddItemToInventory@CTCInventoryTrade@@UAE_NAAVCThing@@_N1J1@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059C6DD, 51 bytes. rtti-vtables: CTCInventoryTrade 0x01253034 slot 80 (`ret 14h`).
+// Callees: CTCInventoryTrade::GetCategoryIndexForTradeType 0x0059B6F4, NInventory::CTCInventoryBase::GetCategoryWithIndex(long) 0x005BCE3C,
+//   NInventory::CCategory::AddItem(CThing&, bool, long) 0x005BF5A4 (called with arguments 1, 2, 4; add_quick_access and silent unused; was bound
+//   as the pointer form ?AddItem@CCategory@NInventory@@QAE_NPAVCThing@@_NJ@Z).
+// Shape: `mov edx,ecx ; call GetCategoryIndexForTradeType ; push eax ; mov ecx,edx` -- `this` survives the first call in EDX, which only
+//   works because VC7.1 knows the registers a function compiled EARLIER IN THE SAME TRANSLATION UNIT clobbers (0x0059B6F4 touches only
+//   eax/ecx): the same-TU body below.
+//   `if (pcategory && AddItem(...)) return true; return false;` gives the retail `test al,al ; je ; mov al,1 ; jmp` exits.
+// Identity (NF92, q11215): Ego_r.pdb 0x00608E2B + FableWin.pdb 0x02314422 ?AddItemToInventory@CTCInventoryTrade@@UAE_NAAVCThing@@_N1J1@Z (public
+//   virtual, the 5-argument overload: `ret 14h`); Ego_d.pdb names the parameters and the local pcategory. Was the made-up vfunc_80 on a local
+//   CTCInventoryTrade / CTCInventoryBase_Retail / NInventory::CCategory model; now on engine/CTCInventoryTrade.h (NF92 opt-in ADDITEMTOINVENTORY).
+=== 00/59/CTCInventoryTrade_AddItemToInventory_0059c710.cpp 62 PDB 1907
+// CTCInventoryTrade::AddItemToInventory(long itemDefIndex, long count, bool add_selected, bool add_quick_access, long price_bought_for, bool
+//   silent) -- vtable slot 81: add `count` items of a type to the category of the current trade type (selected flag and price passed on);
+//   true on success
+// Leaf: ?AddItemToInventory@CTCInventoryTrade@@UAE_NJJ_N0J0@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059C710, 55 bytes. rtti-vtables: CTCInventoryTrade 0x01253034 slot 81 (`ret 18h`).
+// Callees: CTCInventoryTrade::GetCategoryIndexForTradeType 0x0059B6F4, NInventory::CTCInventoryBase::GetCategoryWithIndex(long) 0x005BCE3C,
+//   NInventory::CCategory::AddItem(long, bool, long, long) 0x005BF060 (called with arguments 1, 3, 5, 2; add_quick_access and silent unused).
+// Shape: `mov edx,ecx ; call GetCategoryIndexForTradeType ; push eax ; mov ecx,edx` -- `this` survives the first call in EDX, which only
+//   works because VC7.1 knows the registers a function compiled EARLIER IN THE SAME TRANSLATION UNIT clobbers (0x0059B6F4 touches only
+//   eax/ecx): the same-TU body below.
+//   `if (pcategory && AddItem(...)) return true; return false;` gives the retail `test al,al ; je ; mov al,1 ; jmp` exits.
+// Identity (NF92, q11211): Ego_r.pdb 0x00608E5E + FableWin.pdb 0x02314571 ?AddItemToInventory@CTCInventoryTrade@@UAE_NJJ_N0J0@Z (public
+//   virtual, the 6-argument overload: `ret 18h`); Ego_d.pdb names the parameters and the local pcategory. Was the made-up vfunc_81 on a local
+//   CTCInventoryTrade / CTCInventoryBase_Retail / NInventory::CCategory model; now on engine/CTCInventoryTrade.h (NF92 opt-in ADDITEMTOINVENTORY).
+=== 00/59/CTCInventoryTrade_RemoveItemFromInventory_0059c747.cpp 59 PDB 1927
+// CTCInventoryTrade::RemoveItemFromInventory(long, long) -- removes `count` items of a type from the category of the current trade type, if there is one
+// Leaf: ?RemoveItemFromInventory@CTCInventoryTrade@@UAEXJJ@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059C747, 29 bytes. rtti-vtables: CTCInventoryTrade 0x01253034 slot 79.
+// Callees: CTCInventoryTrade::GetCategoryIndexForTradeType @ 0x0059B6F4, NInventory::CTCInventoryBase::GetCategoryWithIndex(long)
+// @ 0x005BCE3C, NInventory::CCategory::RemoveItem(long, long) @ 0x005BF221 (tail jump reusing the two argument slots).
+// Shape: `mov edx,ecx ; call GetCategoryIndexForTradeType ; push eax ; mov ecx,edx` -- `this` survives the first call in EDX, which only
+// works because VC7.1 knows the registers a function compiled EARLIER IN THE SAME TRANSLATION UNIT clobbers (0x0059B6F4 touches only
+// eax/ecx); see the same-TU body below (the landed 0x0059C6B0 / 0x0059C6DD / 0x0059C710 form). Size TU.
+// Name fix (agentNF94, q11226): Ego_r.pdb + FableWin.pdb ?RemoveItemFromInventory@CTCInventoryTrade@@UAEXJJ@Z (public virtual override of
+//   NInventory::CTCInventoryBase::RemoveItemFromInventory(long, long), CTCInventoryTrade vtable 0x01253034 slot 79 = 0x0059C747; engine/
+//   CTCInventoryTrade.h declares it under FABLE_RETAIL_CTCINVENTORYBASE_VTABLE). The old row defined ?vfunc_79@CTCInventoryTrade_Retail@@ on a
+//   local CTCInventoryTrade_Retail / CTCInventoryBase_Retail / CCategory model and called a _Retail copy of GetCategoryIndexForTradeType; it
+//   now sits on the shared headers and binds the PDB spellings.
+=== 00/59/CTCInventoryTrade_GetCategoryIndexForTradeType_0059b6f4.cpp 39 PDB 1942
+// CTCInventoryTrade::GetCategoryIndexForTradeType() -- the trade category index of the screen's CategoryIdent ({11 -> 0, 12 -> 1} from the two-row table at 0x0137CCDC), else -1
+// Leaf: ?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059B6F4, 35 bytes; size TU.
+//   mov ecx,[ecx+170h] ; xor eax,eax ; L: cmp [eax*8+0137CCDCh],ecx ; je F ; inc eax ; cmp eax,2 ; jl L ; or eax,-1 ; ret ; F: mov eax,[eax*8+0137CCE0h] ; ret
+// Callers (E8): its TU-mates AddItemOfTypeToInventory 0x0059C6B0, AddItemToInventory 0x0059C6DD, 0x0059C710, RemoveItemFromInventory 0x0059C747,
+//   RemoveAllItemsFromCategory 0x0059CF49.
+// Name fix (agentNF91, q11201): Ego_r.pdb + FableWin.pdb ?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ (public; engine/CTCInventoryTrade.h
+//   TRADECATEGORY declares it); the old row defined ?GetCategoryIndexForTradeType@CTCInventoryTrade_Retail@@QAEJXZ on a local
+//   CTCInventoryTrade_Retail view. The body now lives in engine/CTCInventoryTrade.h (NF91 overlay opt-in
+//   FABLE_RETAIL_CTCINVENTORYTRADE_TRADECATEGORY_BODY, inline + noinline); this row only takes its address so VC7.1 emits it here as a
+//   pick-any COMDAT (selection 2; the nf86 / nf88 scaffolding). The TU-mates 0x0059C6B0 / 0x0059C6DD / 0x0059C710 / 0x0059C747 keep
+//   same-TU strong copies of this body (PDB spelling, body verbatim, `// Fidelity: same-TU strong definition of 0x0059B6F4`), which retail's
+//   edx-preserving call needs (advisor decision, landing nf96a; NF96 part 2 closes q11204 / q11230 with them). The table keeps the landed
+//   descriptive spelling g_TradeTypeCategories (no PDB, label or FSE name).
+=== 00/59/CTCInventoryTrade_ResetTradeLists_0059d9ad.cpp 32 PDB 1956
+// CTCInventoryTrade::ResetInventoryTradeItems() -- empties both trade categories: every entry of the sell category (12), then of the buy category (11)
+// NFB3 trade (acctB_b12a4, 2026-12-08): 0x0059D9AD is ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (Ego_r.pdb 0x0060C1A9, 21 bytes in
+//   tc_inventory_trade.obj + FableWin.pdb 0x02314855); `ResetTradeLists` is in no PDB set. Declared through engine/CTCInventoryTrade.h's existing
+//   opt-in FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29 (as 0x005ACEDA).
+// Leaf: ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059D9AD, 21 bytes: `push 0Ch ; call RemoveAllItemsFromCategory ; push 0Bh ; call` with `this` kept in esi.
+// History: agentNF89 (q11166) named this ?ResetTradeLists@CTCInventoryTrade@@QAEXXZ (in no PDB set); NFB3 respelt it and its 7 landed callers. Its callee 0x0059CF49 is
+//   ?RemoveAllItemsFromCategory@CTCInventoryTrade@@QAEXW4EInventoryCategoryIdentifier@NInventory@@@Z with the PDB enumerators
+//   INVENTORY_CATEGORY_IDENTIFIER_TRADE_SELL (12) / _TRADE_BUY (11). Was the CMemoryAllocator::ClearPerformanceStats / Clear(int) stand-in
+//   (catalog CTCInventoryTrade::ResetTradeList).
+// Size mode: 0x0059D9AD is no multiple of 16, so the file was compiled for size (VC7.1 puts a function compiled for speed on a multiple of 16).
+=== 00/5a/CTCInventoryTrade_SellHighlightedItem_005a3436.cpp 93 PDB 2161
+// CTCInventoryTrade::SellHighlightedItem() -- sell the highlighted item to the shop: the shop buys it at its current buy price, the hero is paid, the item leaves the inventory; then the trade lists are rebuilt
+// NFB3 trade (acctB_b12a4, 2026-12-08): 0x0059D9AD is ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (Ego_r.pdb 0x0060C1A9, 21 bytes in
+//   tc_inventory_trade.obj + FableWin.pdb 0x02314855); `ResetTradeLists` is in no PDB set. Declared through engine/CTCInventoryTrade.h's existing
+//   opt-in FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29 (as 0x005ACEDA).
+// Leaf: ?SellHighlightedItem@CTCInventoryTrade@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005A3436, 331 bytes; size TU with a frame pointer.
+// Callees: NInventory::CTCInventoryBase::GetSelectedCategory 0x005BCACE, NInventory::CCategory::GetItemInSlotWithIndex 0x005BC9B0 (the inline
+//   GetHighlightedItemIndex reads +0x24), GetBuildingThing 0x005BC4C4, std::bitset<274>::test 0x00410DE0 / the interface map LowerBound
+//   0x0040F020 (the inline GetTC), CTCShop::GetCurrentBuyPrice 0x007742C0 / BuyItem 0x00774D20, CPlayer::GetPControlledCreature 0x00487DC0,
+//   CTCHeroStats::AddMoney 0x0057B327, the virtual RemoveItemFromInventory (slot 79), ResetInventoryTradeItems 0x0059D9AD, InitialiseBuyableItems
+//   0x005A30A1, InitialiseSellableItems 0x0059D820, GetHighlightedItem 0x005BCAE3, ResetInventoryAnim 0x005BCD2D,
+//   SetNumberOfSelectedItemOwned 0x005BE284.
+// Name fix (agentNF91, q11199): the self name was already Ego_r.pdb + FableWin.pdb ?SellHighlightedItem@CTCInventoryTrade@@QAEXXZ; the row moved
+//   off its row-local CTCInventoryTrade / CTCInventoryBase / CCategory / CTCShop / CPlayer / vector models onto the shared headers (the
+//   0x005A3581 BuyHighlightedItem recipe), so it binds 0x005A30A1 InitialiseBuyableItems with the PDB vector spelling (was AAUCPairVector) and
+//   the NInventory::CTCInventoryBase members (GetSelectedCategory, GetBuildingThing (was GetOwner), GetHighlightedItem, ResetInventoryAnim,
+//   SetNumberOfSelectedItemOwned) with their PDB spellings.
+=== 00/5a/CTCInventoryTrade_BuyHighlightedItem_005a3581.cpp 101 PDB 2215
+// CTCInventoryTrade::BuyHighlightedItem() -- buy the highlighted item of the selected category: when the hero can pay the shop's price and the item's inventory can take it, the shop sells it, the hero pays, the item is added and the trade lists are rebuilt; the owned count is refreshed
+// NFB3 trade (acctB_b12a4, 2026-12-08): 0x0059D9AD is ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (Ego_r.pdb 0x0060C1A9, 21 bytes in
+//   tc_inventory_trade.obj + FableWin.pdb 0x02314855); `ResetTradeLists` is in no PDB set. Declared through engine/CTCInventoryTrade.h's existing
+//   opt-in FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29 (as 0x005ACEDA).
+// Leaf: ?BuyHighlightedItem@CTCInventoryTrade@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005A3581, 435 bytes, plain `ret`. Frame-pointer size TU: optimize("y",off) + ("s",on).
+// Identity: Ego_r.pdb + FableWin.pdb ?BuyHighlightedItem@CTCInventoryTrade@@QAEXXZ.
+// Callees: GetSelectedCategory 0x005BCACE, CCategory::GetItemInSlotWithIndex 0x005BC9B0 (the inline GetHighlightedItemIndex reads +0x24),
+//   GetBuildingThing 0x005BC4C4, bitset::test 0x00410DE0 + LowerBound 0x0040F020 (the inline GetTC), CTCShop::GetCurrentSellPrice
+//   0x007743B0 / SellItem 0x00774730, GetMainPlayer 0x00449960, CPlayer::GetPControlledCreature 0x00487DC0,
+//   CTCInventoryItem::GetInventoryType 0x005D99D0, IsSpaceInInventoryForItem 0x005BF2ED, CTCHeroStats::AddMoney 0x0057B327, the virtual
+//   AddItemToInventory(long, long, bool, bool, long, bool), ResetInventoryTradeItems 0x0059D9AD, InitialiseBuyableItems 0x005A30A1,
+//   InitialiseSellableItems 0x0059D820, GetHighlightedItem 0x005BCAE3, ResetInventoryAnim 0x005BCD2D, SetNumberOfSelectedItemOwned
+//   0x005BE284, the CRT free thunk 0x00BFEA14 (the item vector's storage).
+// Name fix (agentNF89, q11164): moved off the row-local CThing / CPlayer / CPlayerManager / CMainGameComponent / CTCShop / CTCHeroStats
+//   (renaming-macro donor) / CTCInventoryBase / CTCInventoryTrade / NInventory::CCategory / pair-vector models onto the shared headers, so
+//   0x007743B0 binds ?GetCurrentSellPrice@CTCShop@@QBEJJJ@Z (Ego_r.pdb + FableWin.pdb; was the GetCurrentBuyPrice_007743b0 stand-in) and
+//   the inventory callees bind their NInventory::CTCInventoryBase spellings. Overlay opt-ins CTCINVENTORYTRADE_BUYHIGHLIGHTEDITEM,
+//   CTCINVENTORYBASE_RESETINVENTORYANIM, CCATEGORY_ITEMINSLOT.
+=== 00/5a/CTCInventoryTrade_SellItem_005aecc0.cpp 371 PDB 2360
+// CTCInventoryTrade::SellItem -- sell hero inventory items and refresh the console trade screen.
+// Leaf: ?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+// Retail: 0x005AECC0,2446bytes,thiscall.
+=== 00/5a/CTCInventoryTrade_BuyItem_005af64e.cpp 385 PDB 2636
+// CTCInventoryTrade::BuyItem(NUISystem::CComponent* entry, long count) -- the console (pad) trade screen buys `count` of the item
+// behind a buy-list entry: the entry's stock drops (specials never run out), its name / title refresh, the selection arrow goes when
+// the hero can hold no more; the hero pays, then the item takes effect by kind -- a tattoo card is applied, a hair card applied, a
+// title def sets the hero's title, anything else is sold `count` times by the shop into the hero's category inventory (a weapon the
+// hero cannot use raises the warning) -- and, if it can be sold back, joins the sell side: the category branch's count, the "x N"
+// subtitles and totals, the sell record (a fresh one if the hero had none) and its category list. Specials re-enable the arrows of
+// the other affordable, not-yet-owned specials; the descriptions, action lists, gold readout and (for a normal shop) the buy / sell
+// entry amounts refresh, and the UI steps back.
+// Leaf: ?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005AF64E, 2992 bytes, `ret 8`. Frame-pointer size TU: optimize("s",on), no y pragma (it only framed the template copies), as the
+//   landed / matched rows of the same object (ConstructActualSpecialInventoryPC 0x005A8C66, SellItemPC 0x005B01FE).
+// Callees: CTCInventoryStats::GetXString 0x005CC772, map<CComponent*,pair<long,long> >::operator[] 0x005B322B (ItemsToBuy),
+//   IsSpecialCase 0x0059C983, CCharString(const char*,long) 0x0099EBF0 / () 0x0099E4B0 / copy 0x0099EC30 / = 0x0099EFB0 / ~ 0x0099EAE0,
+//   RefreshNameAndTitle 0x0059CFBD, CPlayerManager::GetMainPlayer 0x00449970 (+0x1C) / CPlayer::GetPControlledCreature 0x00487DC0,
+//   CTCInventoryItem::GetInventoryType 0x005D99D0 / GetTattooCardDef 0x005D9AA0 / GetHairCardDef 0x005D9A10 / IsWeapon 0x005D97F0 /
+//   IsSellable 0x005D9B30 (NF34: was spelled IsBuyable) / GetDescription 0x005D95C0, bitset::test 0x00410DE0 + CVectorMap::LowerBound 0x0040F020 (the inline
+//   GetTC on the hero, the trading thing and the parent thing), IsSpaceInInventoryForItem 0x005BF2ED, CDeletion() 0x0042BED4 /
+//   copy 0x0042CD84 / ~list<CComponent*> 0x0042ABCA, GetBuildingThing 0x005BC4C4, CTCShop::GetCurrentSellPrice 0x007743B0 / SellItem
+//   0x00774730 / IsTitleShop 0x00772590 / IsTattooShop 0x00772510 / IsBarberShop 0x00772490, CTCBase::GetDefinitionManager 0x006869D0,
+//   CDefinitionManager::GetDef<CThingBaseDef> 0x0042AF3C and CDefClassBase::GetSubDef<CHeroTitleDef> 0x005B1E5A (both emitted in
+//   this TU, below), CTCHeroStats::AddMoney 0x0057B327, ApplyTattooCard 0x005AD305, RefreshBuyPossibility 0x005A9A87, ApplyHairCard
+//   0x0059D9C2, CTCHero::SetTitle 0x006CA400, GetMenuBranchFromDefIndex 0x0059B79A (in this TU, below), CWideString () 0x0099AED0 /
+//   copy 0x0099B720 / = 0x0099B7D0 / += 0x0099B8D0 / ~ 0x0099B510, operator+(const CWideString&,const CWideString&) 0x0099BE70
+//   (__fastcall, hidden result), CDataBank::GetTextBySymbol 0x009C95E0 (the text bank: CMainGameComponent::Get() +0x14),
+//   GFIntToWideString 0x00405F00, _Rb_global::_M_increment 0x004292C0, _Rb_tree::find 0x005B1A8D (NumSellableThings) / 0x005B1A43
+//   (SellListsByCategory), map<CComponent*,pair<CWideString,long> >::operator[] 0x005B3100, map<CComponent*,CList*>::operator[]
+//   0x005B3076, RefreshSubtitles 0x0059E108, AddSellItemToList 0x0059ED42, CManager::GetInstance 0x0041E5F2 / CreateComponent
+//   0x0041DB1D, CCountedPointer<CComponent>(T*) 0x00429C15 / ~ 0x004291DE, AlreadyHaveSpecial 0x0059FC17, RefreshDescriptions
+//   0x005AE6AF, UpdateBuyActionsList 0x0059DE04, UpdateSellActionsList 0x0059DE76, RefreshEntriesAmountsAndAvailabilities 0x0059DB82.
+//   Virtual: CComponent::FindChild 3 (CCharString by value), FindFirstChildOfType 9, AddChildDynamically 60 (+0xF0), SetDeletion 62
+//   (+0xF8), SetName 83 (+0x14C), MakeUnavailableDynamically 93 (+0x174), MakeAvailableDynamically 95 (+0x17C), CText::GetValue 142
+//   (+0x238) / SetValue 144 (+0x240), CList::InitialiseOffsets 156 (+0x270), CTCInventoryBase::AddItemToInventory(long,long,bool,
+//   bool,long,bool) 81 (+0x144), CObservable::SetEvent 0 (the UI manager).
+// Layout: CTCInventoryTrade members as engine/CTCInventoryTrade.h (ItemsToBuy +0x144, ItemsToSell +0x150, WarningNeeded +0x178,
+//   SellListsByCategory +0x180, BuyListsByCategory +0x18C, NumSellableThings +0x1BC, TotNum*ToSell +0x1D4..+0x1DC); CTCBase::
+//   ParentThing +0x04; CTCHero::WeaponsUsable +0x0C; CTCHeroStats::Money +0x3C (GetMoney inline); CDefPointer Object +0 / count +4.
+// Shape: the text bank is read once into a reference, the xString once; the buy record is the map reference the whole way (edi);
+//   the two card defs come first, then the def index copy, the shop and hero-stats lookups, the item def and (lazily) its title
+//   sub-def; the four purchase kinds are an if / else-if chain whose tattoo and hair arms end in the shared RefreshBuyPossibility
+//   call; the three category arms of the menu-type switch are written out in full and VC7.1 tail-merges their common `subtitleName
+//   = ..` (one `operator=` after the `push &g_..Subtitle` of each arm); the sell-record search is a hand-written iterator loop over
+//   ItemsToSell with a found flag and a break (VC7.1 folds the flag: the loop's natural exit falls into the new-entry code, the
+//   match jumps straight to its block); the branch's existing sell list is tested as a declaration in the `if` condition (the
+//   result stays in eax for the test and the push and moves to edi only before the call; a separate local is copied at its
+//   definition instead); the dead parameter slots are reused by the compiler (the price, the GetTC keys, the title-shop hero
+//   lookup, the subtitle and gold-text temporaries).
+// Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+//   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
+=== 00/59/CTCInventoryTrade_GetMenuBranchFromDefIndex_0059b79a.cpp 25 PDB 3426
+// CTCInventoryTrade::GetMenuBranchFromDefIndex(long defIndex, CMenuTree* menu, long* type) -- picks the trade menu branch for an item def by its inventory category and reports the tab type (1 weapons, 0 clothing, 2 other)
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0059B79A, 897 bytes, size-optimised TU (`leave`, `or esi,-1`, `and [ecx],0`).
+// Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CGameDefinitionManager::Get @ 0x0044C6B0,
+// CDefinitionManager::GetDefGlobalIndexFromName @ 0x009AD410, CCharString::~CCharString @ 0x0099EAE0,
+// GetInventoryCategory @ 0x005D97B0, CTCInventoryItem::GetUIInventoryCategory @ 0x005D96F0, and the menu's virtual slot +0x0C
+// (branch lookup by name, CCharString by value, the callee destroys it).
+// Shape: the same twelve-name lookup and flat else-if chain as GetTypeFromDefIndexPC @ 0x0059C447; every arm fetches
+// one UI_TRADING_MENU_*_ENTRY branch and then stores the tab type. The by-value CCharString is built straight in its
+// argument slot (`push ecx ; mov ecx,esp`) only because CCharString declares its copy constructor; without it VC builds
+// a frame temporary and pushes its word. The 4 and "else" arms share OTHERS, which VC7.1 cross-jumps.
+// The PC twin @ 0x0059C0C6 is byte-identical apart from the PC_TRADING_MENU_* literals.
+// Name fix (agentNF6 2026-11-10): CTCInventoryItem::GetInventoryCategory 0x005D97B0 is the static ?GetInventoryCategory@CTCInventoryItem@@SIJJ@Z (Ego_r.pdb / FableWin.pdb), was a free GetInventoryCategory.
+// Name fix (agentNF54, e196): the local CCharString / CDefinitionManager / CGameDefinitionManager / CTCInventoryItem models and the
+//   free GetInventoryTabState stand-in are gone: fable_string.h, engine/CGameDefinitionManager.h and engine/CTCInventoryItem.h
+//   (FABLE_RETAIL_CTCINVENTORYITEM_CATEGORY: the static __fastcall def accessors) supply them. 0x005D96F0 is
+//   ?GetUIInventoryCategory@CTCInventoryItem@@SI?AW4EUIInventoryCategory@@J@Z (Ego_r.pdb 0x0055A650 + FableWin.pdb 0x01E02250), its result
+//   compared with the EUIInventoryCategory enumerators (both PDBs: TROPHIES 0 .. OTHER 4).
+// Leaf: ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
+// Option S unit (NF556, 2026-11-30; R496-1 / R505-4, NF547-1): this function's one body lives in its retail TU-mates. Four landed
+//   CTCInventoryTrade rows already define ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
+//   strong as a same-TU body (0x005A04F7 ConstructNormalShopList, 0x005A3734, 0x005AECC0, 0x005AF64E), and every one of those copies
+//   reads EQ at this address (pk_all --addrs, 897 bytes, leaf=y): a standalone strong self here would be a fifth strong definition
+//   (NF530-6). This row includes the first of them, 0x005A04F7, with no code of its own. Before the unit it defined the row-local
+//   CMenuTree / CMenuBranch / long* stand-in spelling ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@QAEPAUCMenuBranch@@JPAUCMenuTree@@PAJ@Z.
+=== 00/5a/CTCInventoryTrade_RefreshBuyPossibilityNumbers_005a3734.cpp 248 PDB 3656
+// CTCInventoryTrade::RefreshBuyPossibilityNumbers() -- console shop: recounts what the hero can buy (affordable, room in its inventory category or a not-yet-owned special): per menu branch (with the branch's caption), per clothes / weapons / items total and the specials total, then writes the "x N" subtitles, the category total
+// Leaf: ?RefreshBuyPossibilityNumbers@CTCInventoryTrade@@AAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005A3734, 1811 bytes, thiscall, plain `ret`. Caller: RefreshBuyPossibility 0x005A9A87 (matched,
+//   this chunk). Frame-pointer size TU: optimize("y",off) + ("s",on).
+// Identity: Ego_r.pdb / FableWin.pdb ?RefreshBuyPossibilityNumbers@CTCInventoryTrade@@AAEXXZ; the console twin of
+//   RefreshBuyPossibilityNumbersPC 0x005A8175 (same body on PCurrentOpenTradeMenu with the PC_ names).
+// Shape: the landed BuyItem 0x005AF64E's sell-side subtitle / total code with the buy members (NumBuyableThings +0x1B0,
+//   TotNum*ToBuy +0x1E0..+0x1E8, TotSpecialItemsToBuy +0x1F8, SpecialItemString +0x1FC) and the landed RefreshBuyPossibility tests.
+//   The record's stock test is a named bool read twice (it guards the inventory lookup and opens the buy test): retail materialises
+//   it (`cmp [ebx+18h],0 ; sete al ; test al,al ; jne`, 0x005A383C); one `if (count == 0) continue;` folds to `je`. The
+//   NumBuyableThings reset loop caches end() (edi); the affordability test is one `&&` / `||` chain.
+// Callees: CPlayerManager::GetMainPlayer const 0x00449960, CPlayer::PeekPControlledCreature 0x00487DD0, bitset::test 0x00410DE0 +
+//   CVectorMap::LowerBound 0x004365B0 (const) / 0x0040F020, GetBuildingThing 0x005BC4C4, _Rb_global::_M_increment 0x004292C0,
+//   CTCInventoryItem::GetInventoryType 0x005D99D0, CTCShop::GetCurrentSellPrice 0x007743B0, IsSpaceInInventoryForItem 0x005BF2ED,
+//   IsSpecialCase 0x0059C983, AlreadyHaveSpecial 0x0059FC17, GetMenuBranchFromDefIndex 0x0059B79A (in this TU, below),
+//   _Rb_tree::find 0x005B1A8D / map<CComponent*,pair<CWideString,long> >::operator[] 0x005B3100, CWideString copy 0x0099B720 /
+//   = 0x0099B7D0 / += 0x0099B8D0 / ~ 0x0099B510, CTCInventoryStats::GetXString 0x005CC772, GFIntToWideString 0x00405F00,
+//   RefreshSubtitles 0x0059E108, CDataBank::GetTextBySymbol 0x009C95E0, operator+ 0x0099BE70, CCharString 0x0099EBF0 / copy
+//   0x0099EC30 / ~ 0x0099EAE0. Virtual: CComponent::FindChild 3, FindFirstChildOfType 9, CText::GetValue 142 / SetValue 144.
+=== 00/5a/CTCInventoryTrade_OpenActualBuyInventoryPC_005ae972.cpp 148 PDB 5124
+// CTCInventoryTrade::OpenActualBuyInventoryPC() -- rebuilds the PC trade screen: the buy inventory when the top-level list component (+0x220) is named PC_TOP_LEVEL_TRADE_LIST, else the special-items inventory
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005AE972, length 108 bytes. Frame-pointer size TU: optimize("y",off) + ("s",on).
+// Callees: CTCInventoryTrade::DeleteComponents() @ 0x0059C8AE, the open menu component's virtual slot 84 (+0x150, its name as a
+// CCharString by hidden pointer), CBasicString<char>::operator==(const char*) @ 0x004115A0 (inside the inline
+// CCharString::operator==, whose null-string arm is the strcmp intrinsic against "" @ 0x0122D70E), ~CCharString @ 0x0099EAE0,
+// ConstructActualBuyInventoryPC() @ 0x005AC10E, ConstructActualSpecialInventoryPC() @ 0x005A8C66.
+// String: "PC_TOP_LEVEL_TRADE_LIST" @ 0x012536C8.
+// Shape: the CCharString operator== is `__forceinline` (a size TU leaves a plain inline out of line); the result is a named bool ([ebp-1]) so the name temporary dies before the branch; both arms are calls
+// sharing the `mov ecx,ebx`.
+// Layout: retail CTCInventoryTrade PTop_Level_List +0x220 (engine/CTCInventoryTrade.h at the retail STLport 4.6 offsets,
+//   as the landed constructor 0x0059EB0C: PMouse_Pointer +0x21c, PTop_Level_List +0x220, PCurrentOpenTradeMenu +0x224).
+=== 00/5a/global_Destval_005ac0ee.cpp 23 PDB 5139
+// CTCInventoryTrade::OpenActualSellInventoryPC() -- rebuild the PC trade screen as the hero's sell list: drop the current components,
+// then build the sell inventory
+// Leaf: ?OpenActualSellInventoryPC@CTCInventoryTrade@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005AC0EE, 16 bytes, thiscall; the size-optimised trade TU (unaligned entry, as its twin
+//   OpenActualWantedInventoryPC 0x005AC0FE): `push esi ; mov esi,ecx ; call DeleteComponents ; mov ecx,esi ; pop esi ; jmp <construct>`.
+// Name: Ego_r.pdb 0x0061BCA4 S_GPROC32 CTCInventoryTrade::OpenActualSellInventoryPC (16 bytes, beside OpenActualWantedInventoryPC)
+//   + FableWin.pdb 0x02330ADF ?OpenActualSellInventoryPC@CTCInventoryTrade@@QAEXXZ; its one caller CWorld::EAOpenPCSellTradingMenu
+//   0x0062C840 already binds this spelling. Was the stand-in ?Dest_val@@YIXPAX@Z (catalog _global::Dtor_ConstructActualSellInventoryPCBase).
+// Callees: ?DeleteComponents@CTCInventoryTrade@@QAEXXZ 0x0059C8AE (Ego_r.pdb, public; engine/CTCInventoryTrade.h _CLOSEINVENTORY) and
+//   ?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ 0x005A4CDD (Ego_r.pdb + FableWin.pdb, private; _PCINVENTORY; the
+//   landed row's Leaf).
+=== 00/5a/global_Destval_005ac0fe.cpp 24 PDB 5147
+// CTCInventoryTrade::OpenActualWantedInventoryPC() -- rebuild the PC trade screen as the shop's wanted-items list: drop the current
+// components, then build the wanted inventory
+// Leaf: ?OpenActualWantedInventoryPC@CTCInventoryTrade@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005AC0FE, 16 bytes, thiscall; the size-optimised trade TU (unaligned entry, as its sibling
+//   OpenActualBuyInventoryPC 0x005AE972): `push esi ; mov esi,ecx ; call DeleteComponents ; mov ecx,esi ; pop esi ; jmp <construct>`.
+// Name: Ego_r.pdb S_GPROC32 CTCInventoryTrade::OpenActualWantedInventoryPC (16 bytes, the same two-call body) + FableWin.pdb 0x02330AFE
+//   ?OpenActualWantedInventoryPC@CTCInventoryTrade@@QAEXXZ; its one caller CWorld::EAOpenPCWantedTradingMenu 0x0062C890 (both PDBs)
+//   reaches it on the hero's CTCInventoryTrade (TC 0x17), as the landed EAOpenPCBuyTradingMenu 0x0062C7F0 reaches
+//   OpenActualBuyInventoryPC 0x005AE972. Was the stand-in ?Dest_val@@YIXPAX@Z (catalog _global::Dtor_ConstructActualWantedInventoryBase).
+// Callees: ?DeleteComponents@CTCInventoryTrade@@QAEXXZ 0x0059C8AE (Ego_r.pdb, public; engine/CTCInventoryTrade.h _CLOSEINVENTORY) and
+//   ?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ 0x005A5B31 (Ego_r.pdb + FableWin.pdb, private; _PCINVENTORY; the
+//   landed row's Leaf).
+=== 00/5a/CTCInventoryTrade_ConstructActualBuyInventoryPC_005ac10e.cpp 480 PDB 5155
+=== 00/5a/CTCInventoryTrade_ConstructActualSellInventoryPC_005a4cdd.cpp 381 PDB 5458
+// CTCInventoryTrade::ConstructActualSellInventoryPC() -- builds the PC sell trade screen: collects the hero's sellable items (none for a barber, tattooist or title vendor), drops hair and tattoo cards from them and from the shop's buyable list, records the buyable list in ItemsToBuy keyed by its index, creates the goods list un
+// NFB3 trade (acctB_b12a4, 2026-12-08): 0x0059D9AD is ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (Ego_r.pdb 0x0060C1A9, 21 bytes in
+//   tc_inventory_trade.obj + FableWin.pdb 0x02314855); `ResetTradeLists` is in no PDB set. Declared through engine/CTCInventoryTrade.h's existing
+//   opt-in FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29 (as 0x005ACEDA).
+// Escape facts (EVIDENCED, wfE9-8): the TU defines InitialiseBuyableItems 0x005A30A1 above this row (same-TU body below, the
+//   landed logic over the shared headers) and STLport's vector::push_back / erase bodies are visible but called (0x005947B6 /
+//   0x00593139: FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE + the new FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE); so VC7.1 knows no callee
+//   keeps &buyableItems, its begin() load at the loop-2 head is reused on the empty path, and that empty exit is threaded past the
+//   ItemsToBuy loop (retail 0x005A4E49 `mov esi,[ebp+4] ; cmp esi,[ebp+8] ; je 0x005A4F19`). With any of the three declaration-only
+//   the head is cross-jumped to the bottom test (DIFFER 3664v3668).
+// Leaf: ?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005A4CDD, 3668 bytes, plain `ret` at 0x005A5B30 (0x005A5B31 Wanted follows with no padding).
+// Same TU and shape as ConstructActualWantedInventoryPC 0x005A5B31 (matched); differences: two item vectors, the sell sub lists are
+//   named "Category_Child_Sell_List" (CATEGORY_CHILD_SELL_LIST_STRING) before they are added, AddSellItemToListPC 0x0059F51E, the ItemsToBuy
+//   map insert 0x005B2872 keyed by the running index, vector<pair<long,long> >::erase 0x00593139, GetAllItems 0x005BF482,
+//   InitialiseSellableItems 0x0059D820 / InitialiseBuyableItems 0x005A30A1, the tree clears 0x0042ADE5 / 0x005B1C18 / 0x005B1C41 /
+//   0x005B21A1. Shape: the branch key is copied to a named local (`pBranch`, retail keeps it at [ebp+6Ch] for operator[]); the insert
+//   value is std::make_pair (key/value stored after the pair is built, `mov edx,edi ; inc edi`).
+=== 00/5a/CTCInventoryTrade_ConstructActualWantedInventoryPC_005a5b31.cpp 275 PDB 5764
+// CTCInventoryTrade::ConstructActualWantedInventoryPC() -- builds the PC "wanted" trade screen: asks the shop for the items it wants, creates the goods list under the WANTED menu entry with its frame, description viewport and title, adds one sub list per menu branch (sized by the wanted items in it) holding an entry per wanted 
+// NFB3 trade (acctB_b12a4, 2026-12-08): 0x0059D9AD is ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (Ego_r.pdb 0x0060C1A9, 21 bytes in
+//   tc_inventory_trade.obj + FableWin.pdb 0x02314855); `ResetTradeLists` is in no PDB set. Declared through engine/CTCInventoryTrade.h's existing
+//   opt-in FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29 (as 0x005ACEDA).
+// Leaf: ?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005A5B31, 3128 bytes, plain `ret` at 0x005A6768. Size TU: optimize("s",on) only (frame
+//   `push ebp ; lea ebp,[esp-78h]`; optimize("y",off) as in the sibling 0x005A8C66 gives `mov ebp,esp`).
+// Callees: map<CComponent*,CList*>::clear 0x005B1C41 (WantedListsByCategory), ResetInventoryTradeItems 0x0059D9AD, GetBuildingThing
+//   0x005BC4C4 + inline GetTC (bitset::test 0x00410DE0, CVectorMap::LowerBound 0x0040F020), CTCShop::GetWantedItemsList 0x00774100
+//   (vector<long> by value), CManager::GetInstance 0x0041E5F2 / CreateComponent 0x0041DB1D, AttachToFrame 0x0059BB1B,
+//   GetMenuBranchFromDefIndexPC 0x0059C0C6, AddWantedItemToListPC 0x0059D270, ConstructSubtitlesPC 0x0059E4D7,
+//   RefreshEntriesAmountsAndAvailabilitiesPC 0x0059FAFE, CTCInventoryStats::GetXString 0x005CC772, GFIntToWideString 0x00405F00,
+//   CDataBank::GetTextBySymbol 0x009C95E0, CBasicString<char>::operator==(const char*) 0x004115A0, the map<CComponent*,long>
+//   ctor 0x004DF81D / dtor 0x004DD1C4, CCountedPointer<CComponent> ctor 0x00429C15 / Reset 0x00429C6F / dtor 0x004291DE.
+// Shape: `entryName == "literal"` expands CCharString::operator== in place (FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ: the
+//   PStringData null test + `repe cmpsb` against the empty literal, else the out-of-line 0x004115A0); the same-TU bodies of
+//   CBasicString<char>::Compare (0x00411570) and operator==(const char*) under auto_inline(off) tell the mod/ref summary they only
+//   read, so retail's single PStringData load per test survives (without them every test reloads it). The first FindChild of the
+//   WANTED menu entry is retail's own discarded call (0x005A5BD2).
+// Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+//   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
+=== 00/5a/CTCInventoryTrade_ConstructActualInventoryPC_005aceda.cpp 609 PDB 6021
+// 005aceda CTCInventoryTrade::ConstructActualInventoryPC
+=== 00/5a/CTCInventoryTrade_ConstructNormalShopListPC_005a6769.cpp 143 PDB 6274
+// CTCInventoryTrade::ConstructNormalShopListPC -- build the PC trade list and its sell, buy, and wanted captions.
+// Flags: none
+// Leaf: ?ConstructNormalShopListPC@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005A6769, 1336 bytes, thiscall `ret 8`. Frame-pointer size TU: optimize("y",off) + ("s",on).

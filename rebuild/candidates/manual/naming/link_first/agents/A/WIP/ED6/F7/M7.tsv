@@ -1,0 +1,17 @@
+004bc4f0	its definition of ~C3DMeshObject 0x004C3200 is inline (pick-any), as in the class (lib_3d_mesh_object.hpp line 27), no longer strong
+004bc750	its definition of ~C3DMeshObject 0x004C3200 is inline (pick-any), as in the class (lib_3d_mesh_object.hpp line 27), no longer strong
+004bd160	its definition of ~C3DMeshObject 0x004C3200 is inline (pick-any), as in the class (lib_3d_mesh_object.hpp line 27), no longer strong
+004c31e0	thin row of 0x004BC800 (CTCGraphicAppearance::GetPositionMatrix), which emits this function and ~C3DMeshObject 0x004C3200 and the deleting destructor 0x004C3250 byte for byte as Fable.exe has them; the own class model without a destructor is gone
+004c3200	thin row of 0x004BC800, which emits it beside the constructor 0x004C31E0 and the deleting destructor 0x004C3250; was a strong definition of its own
+004c3250	thin row of 0x004BC800, which emits it beside the constructor 0x004C31E0 and the destructor 0x004C3200; the differing copy of 0x004C31E0 and the second strong 0x004C3200 are gone
+004c9030	the list switch of stlport/fable_containers.h that gives ~_List_base<CTCBase*> the body of 0x004CC220 replaces the one that left it empty
+0053dcd0	the own copy of ~_List_base<long> is gone, the destructor is only declared (0x0042AB73); nothing in the object uses it
+0053dd50	the own copy of ~_List_base<CActionParam*> is gone, the destructor is only declared (0x0042AB1C); nothing in the object uses it
+005502e0	its definition of the CEnginePrimitive2DStaticMesh constructor 0x00550940 is inline (pick-any), as in the class (engine_primitive.hpp line 1256), no longer strong; 0x00550940, 0x00550A70 and 0x005508B0 are thin rows of this file
+00550940	thin row of 0x005502E0 (NUISystem::CMesh::Draw), which emits it pick-any, equal; the constructor is defined in the class (engine_primitive.hpp line 1256)
+00550a70	thin row of 0x005502E0 (NUISystem::CMesh::Draw), which emits this function and the animation destructors 0x004C2DF0 and 0x004C3CD0 byte for byte as Fable.exe has them; the own class model without a destructor is gone
+006f4a00	the own copy of ~CDefendingCombatantInfo is gone, the destructor is only declared (0x006F48A0); nothing in the object uses it
+0076b950	the assignment of CDefPointer does nothing for the same object, as in Fable.exe; fill 0x007691A0 and __copy_backward 0x00769210 are equal now
+00905330	thin row of 0x00903810 (CScriptGameResourceObjectScriptedThing::CreateNullHandle), which emits this function and the deleting destructor 0x007E7520 byte for byte as Fable.exe has them; the own class model without a destructor is gone
+009f9cd0	thin row of 0x009FAF70 (CTexture::GenerateMipmapsWithGPU), which emits this function and the destructors 0x004979A0 and 0x009FBD00 byte for byte as Fable.exe has them; the own class model without a destructor is gone
+00a36e70	the destructor of C3DMeshObject 0x004C3200 is declared, so the deleting destructor of the object gives the counted mesh back

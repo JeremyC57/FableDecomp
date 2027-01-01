@@ -1,0 +1,2 @@
+address	from	to	rule
+00aecd70	NODUPLICATES	ANY	defined in the class: CParticleEmitter::GetFadeAlpha, particle_emitter.hpp lines 122 to 139 in FableWin.pdb; Ego_r.pdb has it in particle_emitter.obj with IsVisible

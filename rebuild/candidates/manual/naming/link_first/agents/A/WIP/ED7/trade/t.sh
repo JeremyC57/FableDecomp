@@ -1,0 +1,2 @@
+. /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED7/e.sh
+P="$(cat $L/trade/e46.txt $L/trade/f2.txt) =005af64e =0059d820 =005a9cbe +FABLE_RETAIL_CCATEGORY_UNIQUEITEMCOUNT -FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_YOFF_TU -FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY"; t() { echo "## $*"; bash $L/trade/j2.sh tt $P "$@" | grep -vE "rows,|copy 0042bed4|copy 0042cd84|0059ec48|00440c40|no address 2[46]|0042d5b1"; }

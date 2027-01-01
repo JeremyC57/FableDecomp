@@ -1,0 +1,58 @@
+## 0059fee3 EQ 47 of 47 
+## 0059c6b0 EQ 46 of 47 NEQ 0059c6b0 AddItemOfTypeToInventory bytes 47~
+## 0059c6dd EQ 46 of 47 NEQ 0059c6dd AddItemToInventory bytes 53~
+## 0059c710 EQ 46 of 47 NEQ 0059c710 AddItemToInventory bytes 57~
+## 0059f51e EQ 47 of 47 
+## 0059ed42 EQ 47 of 47 
+## 0059d270 EQ 47 of 47 
+## 0059fc17 EQ 46 of 47 NEQ 0059fc17 AlreadyHaveSpecial bytes 706~  copy 00581353  bytes 30 ??1?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@X~  no address 24 ??$_Destroy@PAV?$CDefPointer@$$CBVCTattooDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCTattooDef@@@@0@Z~  no address 27 ??$__destroy_aux@PAV?$CDefPointer@$$CBVCTattooDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCTattooDef@@@@0ABU__false_type@0@@Z~
+## 0059d9c2 EQ 47 of 47 
+## 0059eb0c EQ 47 of 47 
+## 0059ec48 EQ 47 of 47   copy 00440c40  bytes 30 ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ~  no address 24 ??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z~  no address 26 ??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z~
+## 0059e2c7 EQ 47 of 47 
+## 0059f304 EQ 47 of 47 
+## 0059df49 EQ 47 of 47 
+## 0059c7c7  ERR headers  4 | -fb18-575f-8649-a32d96bb1c2d\scratchpad\wt_gen\rebuild\include\engine\CCategory.h(146) : error C2146: syntax error : missing ';' before identifier 'GetCategoryIdentifier' || \scratchpad\wt_gen\rebuild\include\engine\CCategory.h(146) : error C2~ERR 0059c7c7 DrawPreparePrimitivesForRendering 7 | error C3861: 'GFGetTime': identifier not found, even with argument-dependent lookup || error C3861: 'GFGetTime': identifier not found, even with argument-dependent lookup~
+## 0059b6ce EQ 47 of 47 
+## 0059b6c8 EQ 47 of 47 
+## 0059b6f4 EQ 47 of 47 
+## 0059c790  ERR 0059c790 GetScreenName 3 | error C2248: 'NInventory::CTCInventoryBase::PDef' : cannot access private member declared in class 'NInventory::CTCInventoryBase' || error C2039: 'ScreenNameTag' : is not a member of 'CInventoryDef'~
+## 0059b6c2 EQ 47 of 47 
+## 0059b6bc EQ 47 of 47 
+## 0059b6da EQ 47 of 47 
+## 0059b6d4 EQ 47 of 47 
+## 0059d820  ERR 0059d820 InitialiseSellableItems 1 | error C2039: 'GetUniqueItemCountInCategory' : is not a member of 'NInventory::CCategory'~
+## 0059c983 EQ 47 of 47 
+## 0059b71c EQ 47 of 47 
+## 0059c764  ERR 0059c764 OnKill 1 | error C2039: 'DeregisterScreen' : is not a member of 'NHeroInformationScreens::CManager'~
+## 0059b777 EQ 47 of 47 
+## 0059b795 EQ 47 of 47 
+## 0059b790 EQ 47 of 47 
+## 0059e6bd  ERR 0059e6bd RecurseRefreshEntriesAmountsAndAvailabilitiesPC 1 | error C2039: 'RecurseRefreshEntriesAmountsAndAvailabilitiesPC' : is not a member of 'CTCInventoryTrade'~
+## 0059fafe  ERR 0059fafe RefreshEntriesAmountsAndAvailabilitiesPC 1 | error C3861: 'RecurseRefreshEntriesAmountsAndAvailabilitiesPC': identifier not found, even with argument-dependent lookup~
+## 0059e94d EQ 47 of 47 
+## 0059e108 EQ 47 of 47 
+## 0059c747 EQ 46 of 47 NEQ 0059c747 RemoveItemFromInventory bytes 31~
+## 0059de04 EQ 47 of 47 
+## 005ad305  ERR headers  3 | 649-a32d96bb1c2d\scratchpad\wt_gen\rebuild\include\engine\CTCHeroMorph_SerialiseOwners.h(50) : error C2039: '_M_allocate_and_copy' : is not a member of 'std::vector<_Tp>' || wners.h(50) : error C2912: explicit specialization; 'TattooPtr *_M_al~
+## 005af64e  ERR headers  1 | ild\include\engine\CDefClassBase_GetSubDef.h(22) : error C2995: 'bool CDefClassBase::GetSubDef(CDefPointer<const T> *) const' : template function has already been defined~
+## 005a8c66 EQ 46 of 47 NEQ 005a8c66 ConstructActualSpecialInventoryPC bytes 2139~
+## 005a3e47 EQ 47 of 47 
+## 005a29f4  NO OUTPUT, timeout~
+## 005aaf28  NO OUTPUT, timeout~
+## 005a9cbe  NO OUTPUT, timeout~
+## 005ad571  NO OUTPUT, timeout~
+## 005ae9de EQ 46 of 47 NEQ 005ac10e ConstructActualBuyInventoryPC bytes 3532~
+## 005a3734 EQ 47 of 47 
+## 005ae6af EQ 47 of 47 
+## 005aeaee EQ 46 of 47 NEQ 005ac10e ConstructActualBuyInventoryPC bytes 3532~
+## 005aecc0  ERR 005aecc0 SellItem 2 | error C2039: 'erase' : is not a member of 'std::map<K,V>' || error C2039: 'erase' : is not a member of 'std::map<K,V>'~
+## 005b0aac  ERR headers  1 | ild\include\engine\CDefClassBase_GetSubDef.h(22) : error C2995: 'bool CDefClassBase::GetSubDef(CDefPointer<const T> *) const' : template function has already been defined~
+## 005b304e EQ 47 of 47 
+## 005b304a EQ 47 of 47 
+## 005b3070 EQ 47 of 47 
+## 005b3073 EQ 47 of 47 
+## 005b306f EQ 47 of 47 
+## 005b3065 EQ 47 of 47 
+## 005b01fe  ERR 005b01fe SellItemPC 2 | error C2039: 'erase' : is not a member of 'std::map<K,V>' || error C2039: 'erase' : is not a member of 'std::map<K,V>'~
+## 005b320f EQ 46 of 46 

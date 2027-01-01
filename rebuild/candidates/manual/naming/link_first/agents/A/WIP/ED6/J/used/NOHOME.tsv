@@ -1,0 +1,5 @@
+function	rows	in Fable.exe	class	note
+_Rb_tree<CComponent*,pair<CComponent* const,CComponent*>>::lower_bound and map<..>::lower_bound	005a3e47 005a45f6 005a731f 005a79e6	inline in map::operator[] 0x005B3167, which calls _M_lower_bound 0x0042AE90	C	the same loop; the result goes out through a pointer. The row's own function does not call it
+_Rb_tree<CComponent*,pair<CComponent* const,pair<CWideString,long>>>::lower_bound and map<..>::lower_bound	005a8175	inline in map::operator[] 0x005B3100, which calls _M_lower_bound 0x005B1DFE	C	as above
+_Rb_tree<unsigned long,pair<unsigned long const,CUIState>>::lower_bound and map<..>::lower_bound	005a9cbe 005ad571	inline in map::operator[] 0x0042D5B1, which calls _M_lower_bound 0x0042AD6C	C	as above
+_Rb_tree<CComponent*,pair<CComponent* const,pair<long,long>>>::lower_bound and map<..>::lower_bound	005b0aac	inline in map::operator[] 0x005B322B, which calls _M_lower_bound 0x005B1D38	C	as above

@@ -1,0 +1,24 @@
+// The trees: head node { colour, root, first, last }, nodes { colour, parent, left, right, key }; the stand-in keeps the nodes in a chain to the right.
+static int Nodes(D* head, D** v) { int n = 0; D* s[40]; int d = 0; for (D* e = (D*)head[1]; e || d; ) { if (e) { s[d++] = e; e = (D*)e[2]; } else { e = s[--d]; v[n++] = e; e = (D*)e[3]; } } return n; }
+static void Chain(D* set, D** v, int n) { D* h = (D*)set[0]; h[1] = n ? (D)v[0] : 0; h[2] = n ? (D)v[0] : (D)h; h[3] = n ? (D)v[n - 1] : (D)h; for (int i = 0; i < n; ++i) { v[i][1] = i ? (D)v[i - 1] : (D)h; v[i][2] = 0; v[i][3] = i + 1 < n ? (D)v[i + 1] : 0; } set[1] = n; }
+static void Held(D v);
+static void Set(D self, const char* text) { *(D*)self = Word(text); }
+// Texts are joined, compared and copied as they are; "/" stands for the end of a line.
+static void Join(D to, const char* a, const char* b) { char t[2000]; _snprintf(t, 1999, "%s%s", a, b); t[1999] = 0; NewText(to, t); }
+extern "C" D __fastcall NoText(D self, D) { NewText(self, ""); return self; }
+extern "C" D __fastcall JoinTexts(D to, D a, A1 b) { Join(to, Text(a), Text(b.v[0])); return to; }
+extern "C" D __fastcall AddText(D self, D, A1 a) { char t[2000]; _snprintf(t, 1999, "%s%s", Text(self), Text(a.v[0])); t[1999] = 0; Set(self, t); return self; }
+extern "C" D __fastcall MoveBytes(const char* first, const char* last, A1 to) { memmove((void*)to.v[0], first, last - first); return to.v[0] + (last - first); }
+static D NewHead(int size) { D* h = (D*)Take(size); memset(h, 0, size); h[2] = h[3] = (D)h; return (D)h; }
+extern "C" D __fastcall EndObject(D self, D, A1 a) { Look(); Object* o = Find(self); Put("%s.end(%ld) ", o ? o->name : "?", a.v[0]); return self; }
+static void Held(D v) { if (!v) { Put("0"); return; } Object* o = Find(v); if (o) Put("%s", o->name); else Value(v, 1); }
+extern "C" void __fastcall EndHeldOnce(D* v, D) { Look(); Put("%s let go ", Find((D)v)->name); }
+extern "C" D __fastcall MakeHolder(D* p, D, A1 a) { p[0] = a.v[0]; p[1] = 0; if (a.v[0]) { D* c = (D*)operator new(12); c[0] = 1; c[1] = (D)EndHeldOnce; c[2] = a.v[0]; p[1] = (D)c; } return (D)p; }
+// The maps by component: { colour, parent, left, right, component, first, second }, in the order of the addresses.
+static void Put3(D set, D key, D first, D second, bool text) { D* v[40]; int n = Nodes(*(D**)set, v), i = 0; while (i < n && v[i][4] < key) ++i; CHECK(i == n || v[i][4] != key); for (int k = n; k > i; --k) v[k] = v[k - 1]; v[i] = (D*)Take(28); v[i][0] = 1; v[i][4] = key; v[i][5] = first; v[i][6] = second; if (text) NewText((D)&v[i][5], Text((D)&first)); Chain((D*)set, v, n + 1); }
+static D Found(D set, D key) { D* v[40]; int n = Nodes(*(D**)set, v); for (int i = 0; i < n; ++i) if (v[i][4] == key) return (D)v[i]; return 0; }
+extern "C" D __fastcall InsertPair(D self, D, A3 a) { D* p = (D*)a.v[2]; Put3(self, p[0], p[1], p[2], false); *(D*)a.v[0] = Found(self, p[0]); return a.v[0]; }
+extern "C" D __fastcall InsertText(D self, D, A3 a) { D* p = (D*)a.v[2]; Put3(self, p[0], p[1], p[2], true); *(D*)a.v[0] = Found(self, p[0]); return a.v[0]; }
+extern "C" D __fastcall InsertList(D self, D, A3 a) { D* p = (D*)a.v[2]; Put3(self, p[0], p[1], 0, false); *(D*)a.v[0] = Found(self, p[0]); return a.v[0]; }
+extern "C" D __fastcall MakeDeletion(D* self, D) { D* h = (D*)Take(12); h[0] = h[1] = (D)h; self[0] = 0; self[1] = (D)h; return (D)self; }
+extern "C" D __fastcall CopyDeletion(D* self, D, A1 a) { MakeDeletion(self, 0); self[0] = *(D*)a.v[0]; return (D)self; }

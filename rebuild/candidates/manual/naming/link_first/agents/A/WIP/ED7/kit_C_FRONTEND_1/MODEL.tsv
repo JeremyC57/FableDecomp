@@ -1,0 +1,7 @@
+row	edit
+004963a0	the unit: class from engine/CFrontendGameComponent.h, GetSaveNames and GetProfileNames public, event types by name; new test
+00494520	becomes a thin row of the unit 0x004963A0; new comment head; new test on the unit's object
+00494680	becomes a thin row of the unit 0x004963A0; new comment head; new test on the unit's object
+00494770	becomes a thin row of the unit 0x004963A0; new comment head; new test on the unit's object
+004944c0	becomes a thin row of the unit 0x004963A0; new comment head; new test on the unit's object
+00495fe0	becomes a thin row of the unit 0x004963A0; new comment head; new test on the unit's object

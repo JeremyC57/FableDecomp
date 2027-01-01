@@ -1,0 +1,1482 @@
+diff --git a/rebuild/include/engine/CFrontendGameComponent.h b/rebuild/include/engine/CFrontendGameComponent.h
+--- a/rebuild/include/engine/CFrontendGameComponent.h
++++ b/rebuild/include/engine/CFrontendGameComponent.h
+@@ -114,6 +114,19 @@ private:
+ #ifdef FABLE_RETAIL_CFRONTENDGAMECOMPONENT_CHANGESELECTION
+     // Opt-in (row 0x00494380): all three PDBs, private. Declaration only: no layout change.
+     bool ChangeSelection(NGameComponentHelpers::ECursorMovement movement);    // 0x00494380
++#endif
++#ifdef FABLE_RETAIL_CFRONTENDGAMECOMPONENT_INPUT
++    // Opt-in (row 0x004963A0 Input and the functions it shares the file with): Ego_r.pdb + FableWin.pdb, private. Declarations only.
++    void ClearString();                                                       // 0x004944C0
++    long GetMaxVisibleProfileNumber() const;                                  // 0x00494520
++    void ShowMoreProfiles();                                                  // 0x00494560
++    long GetMaxVisibleWorldNumber() const;                                    // 0x00494680
++    void ShowMoreWorlds();                                                    // 0x004946C0
++    void ChooseWorldNumber(long number);                                      // 0x00494710
++    long GetMaxVisibleSaveNumber() const;                                     // 0x00494770
++    void ShowMoreSaves();                                                     // 0x004947B0
++    void ChooseSaveNumber(long number);                                       // 0x00494800
++    void ChooseProfileNumber(long number);                                    // 0x004962C0
+ #endif
+     bool CreateGame;                                                          // +0x10
+     long CreateGameJoystickDeviceNumber;                                      // +0x14
+diff --git a/rebuild/src/compiled/00/49/CFrontendGameComponent_ClearString_004944c0.cpp b/rebuild/src/compiled/00/49/CFrontendGameComponent_ClearString_004944c0.cpp
+--- a/rebuild/src/compiled/00/49/CFrontendGameComponent_ClearString_004944c0.cpp
++++ b/rebuild/src/compiled/00/49/CFrontendGameComponent_ClearString_004944c0.cpp
+@@ -1,18 +1,6 @@
+-// CFrontendGameComponent::ClearString @ 0x004944C0 -- clear the front end's text-input string (String[128] +0x168) and its
+-// length (StringPos +0x1E8).
++// CFrontendGameComponent::ClearString() -- empties the text input: String[128] at +0x168 and its length StringPos at +0x1E8
+ // Leaf: ?ClearString@CFrontendGameComponent@@AAEXXZ
+-// Naming (NF191, 2026-11-20, q6283): Ego_r.pdb 0x0049D0E0 + FableWin.pdb 0x01A46A80 ?ClearString@CFrontendGameComponent@@AAEXXZ
+-//   (private; the Ego_r.pdb layout puts char String[128] at +0x168 and long StringPos at +0x1E8, as this body writes). Was the
+-//   uncataloged stand-in CFrontendGameComponent_004944c0::ClearTextInput on a row-local layout; now on the shared
+-//   engine/CFrontendGameComponent.h (opt-in FABLE_RETAIL_CFRONTENDGAMECOMPONENT_CLEARSTRING). Its body is also expanded
+-//   inside SetMode 0x00495FE0 / Input 0x004963A0; no retail call reaches 0x004944C0.
+-
+-#define FABLE_RETAIL_CFRONTENDGAMECOMPONENT_CLEARSTRING
+-#include <cstring>
+-#include "engine/CFrontendGameComponent.h"
+-
+-void CFrontendGameComponent::ClearString()
+-{
+-    std::memset(String, 0, sizeof(String));
+-    StringPos = 0;
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004944C0, 26 bytes.
++// Name: Ego_r.pdb 0x0049D0E0 and FableWin.pdb 0x01A46A80, private. No function of Fable.exe calls it: SetMode 0x00495FE0 and Input 0x004963A0 have it in place.
++// Option S thin row: the function stands in the unit of Input 0x004963A0, included below; no code of its own.
++#include "../src/compiled/00/49/CFrontendGameComponent_Input_004963a0.cpp"
+diff --git a/rebuild/src/compiled/00/49/CFrontendGameComponent_GetMaxVisibleProfileNumber_00494520.cpp b/rebuild/src/compiled/00/49/CFrontendGameComponent_GetMaxVisibleProfileNumber_00494520.cpp
+--- a/rebuild/src/compiled/00/49/CFrontendGameComponent_GetMaxVisibleProfileNumber_00494520.cpp
++++ b/rebuild/src/compiled/00/49/CFrontendGameComponent_GetMaxVisibleProfileNumber_00494520.cpp
+@@ -1,34 +1,7 @@
+-// CFrontendGameComponent::GetMaxVisibleProfileNumber() -- how many profile names fit on screen from the scroll offset: at most 8
++// CFrontendGameComponent::GetMaxVisibleProfileNumber() -- how many profile names fit on the screen from the scroll offset: at most 8
+ // Leaf: ?GetMaxVisibleProfileNumber@CFrontendGameComponent@@ABEJXZ
+-// NF166 (round 10, q6285): private const, as Ego_r.pdb and FableWin.pdb spell it (`private:` added in place in the HEAD local model; was the
+-//   public QBE leaf). The landed caller 0x004963A0 CFrontendGameComponent::Input already binds the ABE spelling.
+-// Retail: Fable.exe @ 0x00494520, 53 bytes; Ego_r.pdb ?GetMaxVisibleProfileNumber@CFrontendGameComponent@@ABEJXZ; callers 0x00496ABB, 0x00496B2C, 0x00496B39, 0x00496B85.
+-// Catalog label is right. Body: ProfileNames.size() - ProfileNamesOffset, compared unsigned (`ja`) with 8; the
+-// difference is recomputed for the return (the `size - offset <= 8 ? size - offset : 8` shape).
+-// Layout: retail CFrontendGameComponent -- ProfileNames (12-byte STLport vector<CWideString>) +1e0c, ProfileNamesOffset +1e18
+-// (Ego_r.pdb 0x1e0c/0x1e18); no engine/ header.
+-// Shape: /O2.
+-class CWideString { public: void* PData; };
+-namespace std {
+-template <class T> class vector {
+-public:
+-    T* _M_start;                                         // +0x00
+-    T* _M_finish;                                        // +0x04
+-    T* _M_end_of_storage;                                // +0x08
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-};
+-}
+-class CFrontendGameComponent {
+-public:
+-    unsigned char            _pad0000[0x1e0c];
+-    std::vector<CWideString> ProfileNames;       // +0x1e0c
+-    long                     ProfileNamesOffset; // +0x1e18
+-private:
+-    long GetMaxVisibleProfileNumber() const;
+-};
+-long CFrontendGameComponent::GetMaxVisibleProfileNumber() const
+-{
+-    if (ProfileNames.size() - ProfileNamesOffset <= 8)
+-        return ProfileNames.size() - ProfileNamesOffset;
+-    return 8;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00494520, 53 bytes.
++// Name: Ego_r.pdb and FableWin.pdb, private. Called by Input 0x004963A0 at 0x00496ABB, 0x00496B2C, 0x00496B39 and 0x00496B85.
++// The difference is unsigned: a scroll offset behind the last name gives 8.
++// Option S thin row: the function stands in the unit of Input 0x004963A0, included below; no code of its own.
++#include "../src/compiled/00/49/CFrontendGameComponent_Input_004963a0.cpp"
+diff --git a/rebuild/src/compiled/00/49/CFrontendGameComponent_GetMaxVisibleSaveNumber_00494770.cpp b/rebuild/src/compiled/00/49/CFrontendGameComponent_GetMaxVisibleSaveNumber_00494770.cpp
+--- a/rebuild/src/compiled/00/49/CFrontendGameComponent_GetMaxVisibleSaveNumber_00494770.cpp
++++ b/rebuild/src/compiled/00/49/CFrontendGameComponent_GetMaxVisibleSaveNumber_00494770.cpp
+@@ -1,34 +1,7 @@
+-// CFrontendGameComponent::GetMaxVisibleSaveNumber() -- how many save names fit on screen from the scroll offset: at most 8
++// CFrontendGameComponent::GetMaxVisibleSaveNumber() -- how many save names fit on the screen from the scroll offset: at most 8
+ // Leaf: ?GetMaxVisibleSaveNumber@CFrontendGameComponent@@ABEJXZ
+-// NF166 (round 10, q6287): private const, as Ego_r.pdb and FableWin.pdb spell it (`private:` added in place in the HEAD local model; was the
+-//   public QBE leaf). The landed caller 0x004963A0 CFrontendGameComponent::Input already binds the ABE spelling.
+-// Retail: Fable.exe @ 0x00494770, 53 bytes; Ego_r.pdb ?GetMaxVisibleSaveNumber@CFrontendGameComponent@@ABEJXZ; callers 0x004968F2, 0x0049694E, 0x0049695B, 0x004969A7.
+-// Catalog label GetMaxVisibleProfileNumber is wrong: this reads SaveNames / SaveNamesOffset. Body: SaveNames.size() - SaveNamesOffset, compared unsigned (`ja`) with 8; the
+-// difference is recomputed for the return (the `size - offset <= 8 ? size - offset : 8` shape).
+-// Layout: retail CFrontendGameComponent -- SaveNames (12-byte STLport vector<CWideString>) +1e1c, SaveNamesOffset +1e28
+-// (Ego_r.pdb 0x1e20/0x1e30); no engine/ header.
+-// Shape: /O2.
+-class CWideString { public: void* PData; };
+-namespace std {
+-template <class T> class vector {
+-public:
+-    T* _M_start;                                         // +0x00
+-    T* _M_finish;                                        // +0x04
+-    T* _M_end_of_storage;                                // +0x08
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-};
+-}
+-class CFrontendGameComponent {
+-public:
+-    unsigned char            _pad0000[0x1e1c];
+-    std::vector<CWideString> SaveNames;          // +0x1e1c
+-    long                     SaveNamesOffset;    // +0x1e28
+-private:
+-    long GetMaxVisibleSaveNumber() const;
+-};
+-long CFrontendGameComponent::GetMaxVisibleSaveNumber() const
+-{
+-    if (SaveNames.size() - SaveNamesOffset <= 8)
+-        return SaveNames.size() - SaveNamesOffset;
+-    return 8;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00494770, 53 bytes.
++// Name: Ego_r.pdb and FableWin.pdb, private. Called by Input 0x004963A0 at 0x004968F2, 0x0049694E, 0x0049695B and 0x004969A7.
++// The difference is unsigned: a scroll offset behind the last name gives 8.
++// Option S thin row: the function stands in the unit of Input 0x004963A0, included below; no code of its own.
++#include "../src/compiled/00/49/CFrontendGameComponent_Input_004963a0.cpp"
+diff --git a/rebuild/src/compiled/00/49/CFrontendGameComponent_GetMaxVisibleWorldNumber_00494680.cpp b/rebuild/src/compiled/00/49/CFrontendGameComponent_GetMaxVisibleWorldNumber_00494680.cpp
+--- a/rebuild/src/compiled/00/49/CFrontendGameComponent_GetMaxVisibleWorldNumber_00494680.cpp
++++ b/rebuild/src/compiled/00/49/CFrontendGameComponent_GetMaxVisibleWorldNumber_00494680.cpp
+@@ -1,34 +1,7 @@
+-// CFrontendGameComponent::GetMaxVisibleWorldNumber() -- how many world names fit on screen from the scroll offset: at most 8
++// CFrontendGameComponent::GetMaxVisibleWorldNumber() -- how many world names fit on the screen from the scroll offset: at most 8
+ // Leaf: ?GetMaxVisibleWorldNumber@CFrontendGameComponent@@ABEJXZ
+-// NF166 (round 10, q6286): private const, as Ego_r.pdb and FableWin.pdb spell it (`private:` added in place in the HEAD local model; was the
+-//   public QBE leaf). The landed caller 0x004963A0 CFrontendGameComponent::Input already binds the ABE spelling.
+-// Retail: Fable.exe @ 0x00494680, 53 bytes; Ego_r.pdb ?GetMaxVisibleWorldNumber@CFrontendGameComponent@@ABEJXZ; callers 0x00496759, 0x004967B5, 0x004967C2, 0x0049680E.
+-// Catalog label GetMaxVisibleProfileNumber is wrong (ICF-style propagation): this reads WorldNames / WorldNamesOffset. Body: WorldNames.size() - WorldNamesOffset, compared unsigned (`ja`) with 8; the
+-// difference is recomputed for the return (the `size - offset <= 8 ? size - offset : 8` shape).
+-// Layout: retail CFrontendGameComponent -- WorldNames (12-byte STLport vector<CWideString>) +1e30, WorldNamesOffset +1e3c
+-// (Ego_r.pdb 0x1e38/0x1e48); no engine/ header.
+-// Shape: /O2.
+-class CWideString { public: void* PData; };
+-namespace std {
+-template <class T> class vector {
+-public:
+-    T* _M_start;                                         // +0x00
+-    T* _M_finish;                                        // +0x04
+-    T* _M_end_of_storage;                                // +0x08
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-};
+-}
+-class CFrontendGameComponent {
+-public:
+-    unsigned char            _pad0000[0x1e30];
+-    std::vector<CWideString> WorldNames;         // +0x1e30
+-    long                     WorldNamesOffset;   // +0x1e3c
+-private:
+-    long GetMaxVisibleWorldNumber() const;
+-};
+-long CFrontendGameComponent::GetMaxVisibleWorldNumber() const
+-{
+-    if (WorldNames.size() - WorldNamesOffset <= 8)
+-        return WorldNames.size() - WorldNamesOffset;
+-    return 8;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00494680, 53 bytes.
++// Name: Ego_r.pdb and FableWin.pdb, private. Called by Input 0x004963A0 at 0x00496759, 0x004967B5, 0x004967C2 and 0x0049680E.
++// The difference is unsigned: a scroll offset behind the last name gives 8.
++// Option S thin row: the function stands in the unit of Input 0x004963A0, included below; no code of its own.
++#include "../src/compiled/00/49/CFrontendGameComponent_Input_004963a0.cpp"
+diff --git a/rebuild/src/compiled/00/49/CFrontendGameComponent_Input_004963a0.cpp b/rebuild/src/compiled/00/49/CFrontendGameComponent_Input_004963a0.cpp
+--- a/rebuild/src/compiled/00/49/CFrontendGameComponent_Input_004963a0.cpp
++++ b/rebuild/src/compiled/00/49/CFrontendGameComponent_Input_004963a0.cpp
+@@ -16,11 +16,16 @@
+ //   spelling, no PDB data names). The 0.5f / -0.5f stick thresholds are this TU's literals (0x012384D8 / 0x01238798).
+ // Layout: Ego_r.pdb CFrontendGameComponent : CGameComponent with the retail offsets (each STLport vector 4 bytes smaller than
+ //   the Dinkumware one: ProfileNames +0x1E0C, SaveNames +0x1E1C, SaveToLoad +0x1E2C, WorldNames +0x1E30, WorldToLoad +0x1E40,
+-//   CursorHighlight +0x1E44, as the landed GetMaxVisibleWorldNumber / SetMode / Run read them). The enums (EGameMode,
+-//   ECursorMovement, EInputEventType, EInputKey) have no enumerator names in the repo's PDB extracts: written as numbers.
++//   CursorHighlight +0x1E44): engine/CFrontendGameComponent.h. The enums EGameMode, ECursorMovement and EInputKey have no enumerator
++//   names in the repo's PDB extracts: written as numbers.
++// Unit: the functions of this file whose bodies decide the shape of Input, in the order of their lines in FableWin.pdb (frontend_game_component.cpp):
++//   Input 225, GetMaxVisibleProfileNumber 0x00494520 684, GetMaxVisibleWorldNumber 0x00494680 750, GetMaxVisibleSaveNumber 0x00494770 785, SetMode
++//   0x00495FE0 998, ClearString 0x004944C0 1220. Their rows include this file and have no code of their own. VC7.1 reads the whole file before it
++//   compiles Input: with the five in front of Input the object is the same.
+ // Shape: `if (EventScanStart(...) == true) do { if (handled == true) break; switch (Mode) {...} } while (EventScanNext(...) == true);`
+ //   gives retail's loop head (`cmp bl,1 ; mov edi,7 ; je end`, the 7 for both wrap calls kept in edi); a for/while condition aligns
+-//   the loop top and jumps over the handled test. The same-TU bodies retail compiled before Input decide three shapes:
++//   the loop top and jumps over the handled test. Three shapes depend on bodies in the same file, so
++//   mere declarations are not enough here:
+ //   GetMaxVisible{Profile,World,Save}Number (kept out of line; VC7.1 then knows ecx survives the call, so no `mov ecx,esi` before the
+ //   following ChooseXNumber / second GetMaxVisible call), SetMode over ClearString (expanded at the two mode-10 sites only), and
+ //   GFWrapLimit<long,int,int> as a `__declspec(noinline)` body (retail's out-of-line instantiation in this TU, 0x00496EB0): with it
+@@ -29,18 +34,28 @@
+ //   the call) and every case writes its own `handled = true` (cross-jumped by VC7.1 into the shared tails at 0x00496A48 / 0x00496BA1).
+ #define FABLE_RETAIL_C2DVECTOR
+ #define FABLE_RETAIL_CINPUTEVENT_ACCESSORS
++#define FABLE_RETAIL_CINPUTEVENT_ALL_EVENTTYPES
+ #define FABLE_RETAIL_CINPUTMANAGER_EVENTSCANEND
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CFRONTENDGAMECOMPONENT_SETQUIT
++#define FABLE_RETAIL_CFRONTENDGAMECOMPONENT_GETPROFILENAMES
++#define FABLE_RETAIL_CFRONTENDGAMECOMPONENT_GETSAVENAMES
++#define FABLE_RETAIL_CFRONTENDGAMECOMPONENT_CTOR_DTOR
++#define FABLE_RETAIL_CFRONTENDGAMECOMPONENT_CHANGESELECTION
++#define FABLE_RETAIL_CFRONTENDGAMECOMPONENT_INPUT
+ #include <string.h>
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "engine/C2DVector.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CTexture.h"
+ #include "engine/CGameComponent.h"
+ #include "engine/CInputEvent.h"
+ #include "engine/CInputEventScanInfo.h"
+ #include "engine/CInputManager.h"
++#include "engine/CFrontendGameComponent.h"
+ 
+-namespace NGameComponentHelpers { enum ECursorMovement { }; }
+-enum EGameMode { };
+ extern CInputManager* GPInputManager;                   // 0x013B8388 ?GPInputManager@@3PAVCInputManager@@A
+ extern long g_KeyToNumber[];                                             // 0x013B87B0
+ // GFWrapLimit<long,int,int> 0x00496EB0: the header template, instantiated out of line in this TU (its body follows Run).
+@@ -52,110 +67,7 @@ template <class T, class TMin, class TMax> __declspec(noinline) void __fastcall
+         value = minimum;
+ }
+ 
+-class CFrontendGameComponent : public CGameComponent {
+-public:
+-    virtual ~CFrontendGameComponent();
+-    virtual bool Run(CGameComponent** nextComponent);                    // slot 2 0x00496CF0
+-    virtual void ChangeTextureColourDepth(long depth);                   // slot 3 0x00495610
+-    virtual void SetQuit();                                              // slot 4 0x00494370
+-private:
+-    bool ChangeSelection(NGameComponentHelpers::ECursorMovement movement);   // 0x00494380
+-    long GetMaxVisibleProfileNumber() const;                             // 0x00494520
+-    void ShowMoreProfiles();                                             // 0x00494560
+-    long GetMaxVisibleWorldNumber() const;                               // 0x00494680
+-    void ShowMoreWorlds();                                               // 0x004946C0
+-    void ChooseWorldNumber(long number);                                 // 0x00494710
+-    long GetMaxVisibleSaveNumber() const;                                // 0x00494770
+-    void ShowMoreSaves();                                                // 0x004947B0
+-    void ChooseSaveNumber(long number);                                  // 0x00494800
+-    static void __fastcall GetSaveNames(std::vector<CWideString>& names);    // 0x00495830
+-    void GetWorldNames();                                                // 0x00495890
+-    static void __fastcall GetProfileNames(std::vector<CWideString>& names); // 0x004959E0
+-    void SetMode(EGameMode mode);                                        // 0x00495FE0
+-    void ChooseProfileNumber(long number);                               // 0x004962C0
+-    void ClearString();                                                  // 0x004944C0
+-    void Input();
+-
+-    bool          CreateGame;                                            // +0x10
+-    long          CreateGameJoystickDeviceNumber;                        // +0x14
+-    bool          CreateEditor;                                          // +0x18
+-    bool          CreateReleaseFrontEnd;                                 // +0x19
+-    EGameMode     Mode;                                                  // +0x1c
+-    long          NoConnections;                                         // +0x20
+-    long          NoSessions;                                            // +0x24
+-    unsigned char Connections[64];                                       // +0x28 CNetworkConnection[64]
+-    unsigned char Sessions[256];                                         // +0x68 CNetworkSession[256]
+-    char          String[128];                                           // +0x168
+-    long          StringPos;                                             // +0x1e8
+-    void*         CurrentConnection;                                     // +0x1ec CNetworkConnection*
+-    unsigned char TempBuffer[2048];                                      // +0x1f0
+-    char          SessionString[20][256];                                // +0x9f0
+-    long          FirstSessionString;                                    // +0x1df0
+-    long          LastSessionString;                                     // +0x1df4
+-    long          NoSessionStrings;                                      // +0x1df8
+-    unsigned char PTempGraphics[8];                                      // +0x1dfc CCountedPointer<CGraphicDataBank>
+-    unsigned char MainFont[8];                                           // +0x1e04 CCountedPointer<const CFontBank>
+-    std::vector<CWideString> ProfileNames;                               // +0x1e0c
+-    long          ProfileNamesOffset;                                    // +0x1e18
+-    std::vector<CWideString> SaveNames;                                  // +0x1e1c
+-    long          SaveNamesOffset;                                       // +0x1e28
+-    CWideString   SaveToLoad;                                            // +0x1e2c
+-    std::vector<CWideString> WorldNames;                                 // +0x1e30
+-    long          WorldNamesOffset;                                      // +0x1e3c
+-    CWideString   WorldToLoad;                                           // +0x1e40
+-    long          CursorHighlight;                                       // +0x1e44
+-};
+-
+-// 0x004944C0 (expanded at every use in retail; no caller calls it).
+-void CFrontendGameComponent::ClearString()
+-{
+-    memset(String, 0, sizeof(String));
+-    StringPos = 0;
+-}
+-
+-// The same retail TU (0x00494520 / 0x00494680 / 0x00494770): bodies visible before Input.
+-long CFrontendGameComponent::GetMaxVisibleProfileNumber() const
+-{
+-    if (ProfileNames.size() - ProfileNamesOffset <= 8)
+-        return ProfileNames.size() - ProfileNamesOffset;
+-    return 8;
+-}
+-long CFrontendGameComponent::GetMaxVisibleWorldNumber() const
+-{
+-    if (WorldNames.size() - WorldNamesOffset <= 8)
+-        return WorldNames.size() - WorldNamesOffset;
+-    return 8;
+-}
+-long CFrontendGameComponent::GetMaxVisibleSaveNumber() const
+-{
+-    if (SaveNames.size() - SaveNamesOffset <= 8)
+-        return SaveNames.size() - SaveNamesOffset;
+-    return 8;
+-}
+-
+-// 0x00495FE0, the same TU as Input: VC7.1 expands it at the two mode-10 sites (the mode 11 / 12 arms fold away) and calls it for
+-// mode 11.
+-void CFrontendGameComponent::SetMode(EGameMode mode)
+-{
+-    Mode = mode;
+-    CursorHighlight = 1;
+-    ClearString();
+-    if (Mode == 10) {
+-        GetWorldNames();
+-        return;
+-    }
+-    if (mode == 11) {
+-        GetSaveNames(SaveNames);
+-        WorldToLoad = L"";
+-        SaveNamesOffset = 0;
+-        return;
+-    }
+-    if (mode == 12) {
+-        GetProfileNames(ProfileNames);
+-        ProfileNamesOffset = 0;
+-    }
+-}
+-
++// 0x004963A0
+ void CFrontendGameComponent::Input()
+ {
+     CInputEventScanInfo scanInfo;
+@@ -167,7 +79,7 @@ void CFrontendGameComponent::Input()
+         if (handled == true) break;
+         switch (Mode) {
+         case 1:
+-            if (event.GetType() == (EInputEventType)0x11) {
++            if (event.GetType() == IE_JOYSTICK_POSITION) {
+                 C2DVector position = event.GetJoystickPosition();
+                 if (position.Y > 0.5f) {
+                     if (ChangeSelection((NGameComponentHelpers::ECursorMovement)2)) {
+@@ -184,7 +96,7 @@ void CFrontendGameComponent::Input()
+                         GFWrapLimit<long, int, int>(CursorHighlight, 1, 7);
+                     }
+                 }
+-            } else if (event.GetType() == (EInputEventType)0x15) {
++            } else if (event.GetType() == IE_JOYSTICK_BUTTON_RELEASED) {
+                 long button = event.GetJoystickButton();
+                 if (button == 1 || button == 2 || button == 4 || button == 5) {
+                     switch (CursorHighlight) {
+@@ -217,7 +129,7 @@ void CFrontendGameComponent::Input()
+                         break;
+                     }
+                 }
+-            } else if (event.GetType() == (EInputEventType)3) {
++            } else if (event.GetType() == IE_KEY_RELEASED) {
+                 if (event.GetKey() == (EInputKey)2 || event.GetKey() == (EInputKey)0x4f) {
+                     CreateGame = true;
+                     handled = true;
+@@ -245,7 +157,7 @@ void CFrontendGameComponent::Input()
+             }
+             break;
+         case 10:
+-            if (event.GetType() == (EInputEventType)0x11) {
++            if (event.GetType() == IE_JOYSTICK_POSITION) {
+                 C2DVector position = event.GetJoystickPosition();
+                 if (position.Y > 0.5f) {
+                     if (ChangeSelection((NGameComponentHelpers::ECursorMovement)2)) {
+@@ -264,7 +176,7 @@ void CFrontendGameComponent::Input()
+                             CursorHighlight = GetMaxVisibleWorldNumber();
+                     }
+                 }
+-            } else if (event.GetType() == (EInputEventType)0x15) {
++            } else if (event.GetType() == IE_JOYSTICK_BUTTON_RELEASED) {
+                 long button = event.GetJoystickButton();
+                 if (button == 1 || button == 2 || button == 4 || button == 5) {
+                     long highlight = CursorHighlight;
+@@ -281,7 +193,7 @@ void CFrontendGameComponent::Input()
+                         handled = true;
+                     }
+                 }
+-            } else if (event.GetType() == (EInputEventType)3) {
++            } else if (event.GetType() == IE_KEY_RELEASED) {
+                 long number = g_KeyToNumber[event.GetKey()];
+                 if (number >= 1 && number <= 8) {
+                     ChooseWorldNumber(number);
+@@ -298,7 +210,7 @@ void CFrontendGameComponent::Input()
+             }
+             break;
+         case 11:
+-            if (event.GetType() == (EInputEventType)0x11) {
++            if (event.GetType() == IE_JOYSTICK_POSITION) {
+                 C2DVector position = event.GetJoystickPosition();
+                 if (position.Y > 0.5f) {
+                     if (ChangeSelection((NGameComponentHelpers::ECursorMovement)2)) {
+@@ -317,7 +229,7 @@ void CFrontendGameComponent::Input()
+                             CursorHighlight = GetMaxVisibleSaveNumber();
+                     }
+                 }
+-            } else if (event.GetType() == (EInputEventType)0x15) {
++            } else if (event.GetType() == IE_JOYSTICK_BUTTON_RELEASED) {
+                 long button = event.GetJoystickButton();
+                 if (button == 1 || button == 2 || button == 4 || button == 5) {
+                     long highlight = CursorHighlight;
+@@ -334,7 +246,7 @@ void CFrontendGameComponent::Input()
+                         handled = true;
+                     }
+                 }
+-            } else if (event.GetType() == (EInputEventType)3) {
++            } else if (event.GetType() == IE_KEY_RELEASED) {
+                 long number = g_KeyToNumber[event.GetKey()];
+                 if (number >= 1 && number <= 8) {
+                     ChooseSaveNumber(number);
+@@ -351,7 +263,7 @@ void CFrontendGameComponent::Input()
+             }
+             break;
+         case 12:
+-            if (event.GetType() == (EInputEventType)0x11) {
++            if (event.GetType() == IE_JOYSTICK_POSITION) {
+                 C2DVector position = event.GetJoystickPosition();
+                 if (position.Y > 0.5f) {
+                     if (ChangeSelection((NGameComponentHelpers::ECursorMovement)2)) {
+@@ -370,7 +282,7 @@ void CFrontendGameComponent::Input()
+                             CursorHighlight = GetMaxVisibleProfileNumber();
+                     }
+                 }
+-            } else if (event.GetType() == (EInputEventType)0x15) {
++            } else if (event.GetType() == IE_JOYSTICK_BUTTON_RELEASED) {
+                 long button = event.GetJoystickButton();
+                 if (button == 1 || button == 2 || button == 4 || button == 5) {
+                     long highlight = CursorHighlight;
+@@ -387,7 +299,7 @@ void CFrontendGameComponent::Input()
+                         handled = true;
+                     }
+                 }
+-            } else if (event.GetType() == (EInputEventType)3) {
++            } else if (event.GetType() == IE_KEY_RELEASED) {
+                 long number = g_KeyToNumber[event.GetKey()];
+                 if (number >= 1 && number <= 8) {
+                     ChooseProfileNumber(number);
+@@ -412,4 +324,58 @@ void CFrontendGameComponent::Input()
+         }
+     } while (GPInputManager->EventScanNext(scanInfo, event) == true);
+     GPInputManager->EventScanEnd(scanInfo);
+-}
+\ No newline at end of file
++}
++
++// 0x00494520
++long CFrontendGameComponent::GetMaxVisibleProfileNumber() const
++{
++    if (ProfileNames.size() - ProfileNamesOffset <= 8)
++        return ProfileNames.size() - ProfileNamesOffset;
++    return 8;
++}
++
++// 0x00494680
++long CFrontendGameComponent::GetMaxVisibleWorldNumber() const
++{
++    if (WorldNames.size() - WorldNamesOffset <= 8)
++        return WorldNames.size() - WorldNamesOffset;
++    return 8;
++}
++
++// 0x00494770
++long CFrontendGameComponent::GetMaxVisibleSaveNumber() const
++{
++    if (SaveNames.size() - SaveNamesOffset <= 8)
++        return SaveNames.size() - SaveNamesOffset;
++    return 8;
++}
++
++// 0x00495FE0: VC7.1 expands it at the two mode-10 sites (the mode 11 / 12 arms fold away) and calls it for
++// mode 11.
++void CFrontendGameComponent::SetMode(EGameMode mode)
++{
++    Mode = mode;
++    CursorHighlight = 1;
++    ClearString();
++    if (Mode == 10) {
++        GetWorldNames();
++        return;
++    }
++    if (mode == 11) {
++        GetSaveNames(SaveNames);
++        WorldToLoad = L"";
++        SaveNamesOffset = 0;
++        return;
++    }
++    if (mode == 12) {
++        GetProfileNames(ProfileNames);
++        ProfileNamesOffset = 0;
++    }
++}
++
++// 0x004944C0: no function of Fable.exe calls it, SetMode and Input have it in place.
++void CFrontendGameComponent::ClearString()
++{
++    memset(String, 0, sizeof(String));
++    StringPos = 0;
++}
+diff --git a/rebuild/src/compiled/00/49/CFrontendGameComponent_SetMode_00495fe0.cpp b/rebuild/src/compiled/00/49/CFrontendGameComponent_SetMode_00495fe0.cpp
+--- a/rebuild/src/compiled/00/49/CFrontendGameComponent_SetMode_00495fe0.cpp
++++ b/rebuild/src/compiled/00/49/CFrontendGameComponent_SetMode_00495fe0.cpp
+@@ -1,81 +1,7 @@
+-// CFrontendGameComponent::SetMode(EGameMode mode) @ 0x00495FE0.
++// CFrontendGameComponent::SetMode(EGameMode mode) -- changes the screen: highlight on entry 1, text input empty, and the names for the screen read again (10 worlds, 11 saves, 12 profiles)
+ // Leaf: ?SetMode@CFrontendGameComponent@@AAEXW4EGameMode@@@Z
+-// Names (NF197, 2026-11-20; in place in the row's HEAD-local CFrontendGameComponent model):
+-//   - own symbol: Ego_r.pdb 0x0049ED70 + FableWin.pdb 0x01A45E40 ?SetMode@CFrontendGameComponent@@AAEXW4EGameMode@@@Z (private, the
+-//     mode an EGameMode; was ?SetMode@CFrontendGameComponent@@QAEXJ@Z); the landed caller Input 0x004963A0 binds the PDB spelling and
+-//     models EGameMode as the same empty local enum (no shared header has it).
+-//   - callees: the save / profile list refreshes are the static __fastcall CFrontendGameComponent::GetSaveNames 0x00495830 and
+-//     GetProfileNames 0x004959E0 (both PDBs, vector<CWideString>&; ecx = &SaveNames +0x1E1C / &ProfileNames +0x1E0C), not the
+-//     stand-ins CFrontendSaveList_00495fe0 / CFrontendProfileList_00495fe0::Refresh.
+-//   - members (Ego_r.pdb CFrontendGameComponent less the three 4-byte vector shrinks, as 0x004963A0 lays them out): Mode +0x1C,
+-//     String[128] +0x168 / StringPos +0x1E8 (the ClearString body), ProfileNames / ProfileNamesOffset +0x1E0C / +0x1E18, SaveNames /
+-//     SaveNamesOffset +0x1E1C / +0x1E28, WorldToLoad +0x1E40, CursorHighlight +0x1E44 (was m_ModePointerEnabled).
+-
+-#include <cstring>
+-#include "stlport/fable_containers.h"
+-
+-// Naming (naming wave 24): the CWideString at +0x1E40 is Ego_r's WorldToLoad (CFrontendGameComponent PDB +0x1E4C less the three 4-byte
+-// vector shrinks; the landed GetWorldNames 0x00495890 models it so), cleared
+-// to the empty wide literal 0x0122D70C through CWideString::operator=(const wchar_t*) 0x0099B800 (??4CWideString@@QAEABV0@PBG@Z); it
+-// was a CFrontendModePointer_00495fe0 stand-in with an Assign member and a g_EmptyFrontendModePointer_00495fe0 object.
+-class CWideString
+-{
+-    void* PStringData;
+-
+-public:
+-    const CWideString& operator=(const unsigned short* text);   // 0x0099B800
+-};
+-
+-enum EGameMode { };
+-
+-class CFrontendGameComponent
+-{
+-    unsigned char m_Pad0000[0x1c];
+-    EGameMode Mode;                                     // +0x1C
+-    unsigned char m_Pad0020[0x148];
+-    char String[128];                                   // +0x168
+-    long StringPos;                                     // +0x1E8
+-    unsigned char m_Pad01ec[0x1c20];
+-    std::vector<CWideString> ProfileNames;              // +0x1E0C
+-    long ProfileNamesOffset;                            // +0x1E18
+-    std::vector<CWideString> SaveNames;                 // +0x1E1C
+-    long SaveNamesOffset;                               // +0x1E28
+-    unsigned char m_Pad1e2c[0x14];
+-    CWideString WorldToLoad;                            // +0x1E40
+-    long CursorHighlight;                               // +0x1E44
+-
+-public:
+-    static void __fastcall GetSaveNames(std::vector<CWideString>& names);      // 0x00495830
+-    static void __fastcall GetProfileNames(std::vector<CWideString>& names);   // 0x004959E0
+-private:
+-    void SetMode(EGameMode mode);
+-    void GetWorldNames();   // 0x00495890
+-};
+-
+-void CFrontendGameComponent::SetMode(EGameMode mode)
+-{
+-    Mode = mode;
+-    CursorHighlight = 1;
+-    std::memset(String, 0, sizeof(String));
+-    StringPos = 0;
+-
+-    if (Mode == 10)
+-    {
+-        GetWorldNames();
+-        return;
+-    }
+-
+-    if (mode == 11)
+-    {
+-        GetSaveNames(SaveNames);
+-        WorldToLoad = L"";
+-        SaveNamesOffset = 0;
+-        return;
+-    }
+-
+-    if (mode == 12)
+-    {
+-        GetProfileNames(ProfileNames);
+-        ProfileNamesOffset = 0;
+-    }
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00495FE0, 134 bytes.
++// Name: Ego_r.pdb 0x0049ED70 and FableWin.pdb 0x01A45E40, private.
++// It calls GetWorldNames 0x00495890, GetSaveNames 0x00495830 and GetProfileNames 0x004959E0; the last two are public and static in both PDBs.
++// Option S thin row: the function stands in the unit of Input 0x004963A0, included below; no code of its own.
++#include "../src/compiled/00/49/CFrontendGameComponent_Input_004963a0.cpp"
+diff --git a/rebuild/tests/00/49/CFrontendGameComponent_ClearString_004944c0_test.cpp b/rebuild/tests/00/49/CFrontendGameComponent_ClearString_004944c0_test.cpp
+--- a/rebuild/tests/00/49/CFrontendGameComponent_ClearString_004944c0_test.cpp
++++ b/rebuild/tests/00/49/CFrontendGameComponent_ClearString_004944c0_test.cpp
+@@ -1,56 +1,8 @@
+-// Behaviour test for CFrontendGameComponent::ClearString @ 0x004944C0 (private). Links against the row object. The private member
+-// is reached with the explicit-instantiation access idiom (C++03 14.7.2/8: access is not checked in an explicit instantiation), so
+-// the test calls the row's own ?ClearString@CFrontendGameComponent@@AAEXXZ (a `#define private public` would change the mangled
+-// access code to QAE and no longer link against the row).
+-#include <cstdio>
+-#include <cstring>
+-
+-#define FABLE_RETAIL_CFRONTENDGAMECOMPONENT_CLEARSTRING
+-#include "engine/CFrontendGameComponent.h"
+-
+-typedef void (CFrontendGameComponent::*ClearStringMember)();
+-struct ClearStringTag { friend ClearStringMember GetClearString(ClearStringTag); };
+-template <ClearStringMember M> struct ClearStringAccess {
+-    friend ClearStringMember GetClearString(ClearStringTag) { return M; }
+-};
+-template struct ClearStringAccess<&CFrontendGameComponent::ClearString>;
+-
+-int main()
++// Behaviour test of 0x004944C0, run on the object of the unit 0x004963A0: the 128 letters and the position behind them become 0, every other byte stays
++#define ROW "004944c0"
++#define PASS "CFrontendGameComponent_ClearTextInput_004944c0_test PASS"
++#include "../tests/00/49/CFrontendGameComponentInputFixture.h"
++static void Test()
+ {
+-    static unsigned char storage[sizeof(CFrontendGameComponent)];
+-    CFrontendGameComponent& component = *reinterpret_cast<CFrontendGameComponent*>(storage);
+-    unsigned char* bytes = storage;
+-    std::memset(bytes, 0x5a, sizeof(storage));
+-
+-    (component.*GetClearString(ClearStringTag()))();
+-
+-    for (unsigned long index = 0; index < 0x168; ++index)
+-    {
+-        if (bytes[index] != 0x5a)
+-        {
+-            std::printf("CFrontendGameComponent_ClearTextInput_004944c0_test FAIL\n");
+-            return 1;
+-        }
+-    }
+-
+-    for (unsigned long index = 0x168; index < 0x1ec; ++index)
+-    {
+-        if (bytes[index] != 0)
+-        {
+-            std::printf("CFrontendGameComponent_ClearTextInput_004944c0_test FAIL\n");
+-            return 1;
+-        }
+-    }
+-
+-    for (unsigned long index = 0x1ec; index < sizeof(storage); ++index)
+-    {
+-        if (bytes[index] != 0x5a)
+-        {
+-            std::printf("CFrontendGameComponent_ClearTextInput_004944c0_test FAIL\n");
+-            return 1;
+-        }
+-    }
+-
+-    std::printf("CFrontendGameComponent_ClearTextInput_004944c0_test PASS\n");
+-    return 0;
++    Clear(); memcpy(g_want, g_c, SIZE); memset(g_want + TEXT, 0, 128); At(g_want, TEXT_POS) = 0; g_wantLog[0] = 0; RunClearString(g_c); Compare();
+ }
+diff --git a/rebuild/tests/00/49/CFrontendGameComponent_GetMaxVisibleProfileNumber_00494520_test.cpp b/rebuild/tests/00/49/CFrontendGameComponent_GetMaxVisibleProfileNumber_00494520_test.cpp
+--- a/rebuild/tests/00/49/CFrontendGameComponent_GetMaxVisibleProfileNumber_00494520_test.cpp
++++ b/rebuild/tests/00/49/CFrontendGameComponent_GetMaxVisibleProfileNumber_00494520_test.cpp
+@@ -1,41 +1,11 @@
+-#include <cstdio>
+-class CWideString { public: void* PData; };
+-namespace std {
+-template <class T> class vector {
+-public:
+-    T* _M_start;                                         // +0x00
+-    T* _M_finish;                                        // +0x04
+-    T* _M_end_of_storage;                                // +0x08
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-};
+-}
+-class CFrontendGameComponent {
+-public:
+-    unsigned char            _pad0000[0x1e0c];
+-    std::vector<CWideString> ProfileNames;       // +0x1e0c
+-    long                     ProfileNamesOffset; // +0x1e18
+-    long GetMaxVisibleProfileNumber() const;
+-};
+-long CFrontendGameComponent::GetMaxVisibleProfileNumber() const
++// Behaviour test of 0x00494520, run on the object of the unit 0x004963A0: 0 to 30 names with every scroll offset from 0 to 32; an offset behind the end gives 8
++#define ROW "00494520"
++#define PASS "00494520_TEST PASS"
++#include "../tests/00/49/CFrontendGameComponentInputFixture.h"
++static void Test()
+ {
+-    if (ProfileNames.size() - ProfileNamesOffset <= 8)
+-        return ProfileNames.size() - ProfileNamesOffset;
+-    return 8;
++    for (long count = 0; count <= 30; ++count) for (long offset = 0; offset <= 32; ++offset) {
++        Clear(); List(g_c, PROFILES, count); At(g_c, PROFILES_OFFSET) = offset; memcpy(g_want, g_c, SIZE); g_wantLog[0] = 0; long left = count - offset;
++        CHECK(MaxProfile(g_c) == (left >= 0 && left <= 8 ? left : 8)); Compare();
++    }
+ }
+-
+-int main()
+-{
+-    static double mem[0x2000 / 8];
+-    CFrontendGameComponent* c = (CFrontendGameComponent*)mem;
+-    static CWideString names[12];
+-    c->ProfileNames._M_start = names; c->ProfileNames._M_end_of_storage = names + 12;
+-    bool ok = true;
+-    c->ProfileNames._M_finish = names + 3; c->ProfileNamesOffset = 0; ok = ok && c->GetMaxVisibleProfileNumber() == 3;
+-    c->ProfileNames._M_finish = names + 12; c->ProfileNamesOffset = 0; ok = ok && c->GetMaxVisibleProfileNumber() == 8;
+-    c->ProfileNamesOffset = 4; ok = ok && c->GetMaxVisibleProfileNumber() == 8;
+-    c->ProfileNamesOffset = 5; ok = ok && c->GetMaxVisibleProfileNumber() == 7;
+-    c->ProfileNames._M_finish = names + 8; c->ProfileNamesOffset = 0; ok = ok && c->GetMaxVisibleProfileNumber() == 8;
+-    c->ProfileNames._M_finish = names + 2; c->ProfileNamesOffset = 3; ok = ok && c->GetMaxVisibleProfileNumber() == 8;
+-    std::printf(ok ? "00494520_TEST PASS\n" : "FAIL\n");
+-    return 0;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/49/CFrontendGameComponent_GetMaxVisibleSaveNumber_00494770_test.cpp b/rebuild/tests/00/49/CFrontendGameComponent_GetMaxVisibleSaveNumber_00494770_test.cpp
+--- a/rebuild/tests/00/49/CFrontendGameComponent_GetMaxVisibleSaveNumber_00494770_test.cpp
++++ b/rebuild/tests/00/49/CFrontendGameComponent_GetMaxVisibleSaveNumber_00494770_test.cpp
+@@ -1,41 +1,11 @@
+-#include <cstdio>
+-class CWideString { public: void* PData; };
+-namespace std {
+-template <class T> class vector {
+-public:
+-    T* _M_start;                                         // +0x00
+-    T* _M_finish;                                        // +0x04
+-    T* _M_end_of_storage;                                // +0x08
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-};
+-}
+-class CFrontendGameComponent {
+-public:
+-    unsigned char            _pad0000[0x1e1c];
+-    std::vector<CWideString> SaveNames;          // +0x1e1c
+-    long                     SaveNamesOffset;    // +0x1e28
+-    long GetMaxVisibleSaveNumber() const;
+-};
+-long CFrontendGameComponent::GetMaxVisibleSaveNumber() const
++// Behaviour test of 0x00494770, run on the object of the unit 0x004963A0: 0 to 30 names with every scroll offset from 0 to 32; an offset behind the end gives 8
++#define ROW "00494770"
++#define PASS "00494770_TEST PASS"
++#include "../tests/00/49/CFrontendGameComponentInputFixture.h"
++static void Test()
+ {
+-    if (SaveNames.size() - SaveNamesOffset <= 8)
+-        return SaveNames.size() - SaveNamesOffset;
+-    return 8;
++    for (long count = 0; count <= 30; ++count) for (long offset = 0; offset <= 32; ++offset) {
++        Clear(); List(g_c, SAVES, count); At(g_c, SAVES_OFFSET) = offset; memcpy(g_want, g_c, SIZE); g_wantLog[0] = 0; long left = count - offset;
++        CHECK(MaxSave(g_c) == (left >= 0 && left <= 8 ? left : 8)); Compare();
++    }
+ }
+-
+-int main()
+-{
+-    static double mem[0x2000 / 8];
+-    CFrontendGameComponent* c = (CFrontendGameComponent*)mem;
+-    static CWideString names[12];
+-    c->SaveNames._M_start = names; c->SaveNames._M_end_of_storage = names + 12;
+-    bool ok = true;
+-    c->SaveNames._M_finish = names + 3; c->SaveNamesOffset = 0; ok = ok && c->GetMaxVisibleSaveNumber() == 3;
+-    c->SaveNames._M_finish = names + 12; c->SaveNamesOffset = 0; ok = ok && c->GetMaxVisibleSaveNumber() == 8;
+-    c->SaveNamesOffset = 4; ok = ok && c->GetMaxVisibleSaveNumber() == 8;
+-    c->SaveNamesOffset = 5; ok = ok && c->GetMaxVisibleSaveNumber() == 7;
+-    c->SaveNames._M_finish = names + 8; c->SaveNamesOffset = 0; ok = ok && c->GetMaxVisibleSaveNumber() == 8;
+-    c->SaveNames._M_finish = names + 2; c->SaveNamesOffset = 3; ok = ok && c->GetMaxVisibleSaveNumber() == 8;
+-    std::printf(ok ? "00494770_TEST PASS\n" : "FAIL\n");
+-    return 0;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/49/CFrontendGameComponent_GetMaxVisibleWorldNumber_00494680_test.cpp b/rebuild/tests/00/49/CFrontendGameComponent_GetMaxVisibleWorldNumber_00494680_test.cpp
+--- a/rebuild/tests/00/49/CFrontendGameComponent_GetMaxVisibleWorldNumber_00494680_test.cpp
++++ b/rebuild/tests/00/49/CFrontendGameComponent_GetMaxVisibleWorldNumber_00494680_test.cpp
+@@ -1,41 +1,11 @@
+-#include <cstdio>
+-class CWideString { public: void* PData; };
+-namespace std {
+-template <class T> class vector {
+-public:
+-    T* _M_start;                                         // +0x00
+-    T* _M_finish;                                        // +0x04
+-    T* _M_end_of_storage;                                // +0x08
+-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
+-};
+-}
+-class CFrontendGameComponent {
+-public:
+-    unsigned char            _pad0000[0x1e30];
+-    std::vector<CWideString> WorldNames;         // +0x1e30
+-    long                     WorldNamesOffset;   // +0x1e3c
+-    long GetMaxVisibleWorldNumber() const;
+-};
+-long CFrontendGameComponent::GetMaxVisibleWorldNumber() const
++// Behaviour test of 0x00494680, run on the object of the unit 0x004963A0: 0 to 30 names with every scroll offset from 0 to 32; an offset behind the end gives 8
++#define ROW "00494680"
++#define PASS "00494680_TEST PASS"
++#include "../tests/00/49/CFrontendGameComponentInputFixture.h"
++static void Test()
+ {
+-    if (WorldNames.size() - WorldNamesOffset <= 8)
+-        return WorldNames.size() - WorldNamesOffset;
+-    return 8;
++    for (long count = 0; count <= 30; ++count) for (long offset = 0; offset <= 32; ++offset) {
++        Clear(); List(g_c, WORLDS, count); At(g_c, WORLDS_OFFSET) = offset; memcpy(g_want, g_c, SIZE); g_wantLog[0] = 0; long left = count - offset;
++        CHECK(MaxWorld(g_c) == (left >= 0 && left <= 8 ? left : 8)); Compare();
++    }
+ }
+-
+-int main()
+-{
+-    static double mem[0x2000 / 8];
+-    CFrontendGameComponent* c = (CFrontendGameComponent*)mem;
+-    static CWideString names[12];
+-    c->WorldNames._M_start = names; c->WorldNames._M_end_of_storage = names + 12;
+-    bool ok = true;
+-    c->WorldNames._M_finish = names + 3; c->WorldNamesOffset = 0; ok = ok && c->GetMaxVisibleWorldNumber() == 3;
+-    c->WorldNames._M_finish = names + 12; c->WorldNamesOffset = 0; ok = ok && c->GetMaxVisibleWorldNumber() == 8;
+-    c->WorldNamesOffset = 4; ok = ok && c->GetMaxVisibleWorldNumber() == 8;
+-    c->WorldNamesOffset = 5; ok = ok && c->GetMaxVisibleWorldNumber() == 7;
+-    c->WorldNames._M_finish = names + 8; c->WorldNamesOffset = 0; ok = ok && c->GetMaxVisibleWorldNumber() == 8;
+-    c->WorldNames._M_finish = names + 2; c->WorldNamesOffset = 3; ok = ok && c->GetMaxVisibleWorldNumber() == 8;
+-    std::printf(ok ? "00494680_TEST PASS\n" : "FAIL\n");
+-    return 0;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/49/CFrontendGameComponent_Input_004963a0_test.cpp b/rebuild/tests/00/49/CFrontendGameComponent_Input_004963a0_test.cpp
+--- a/rebuild/tests/00/49/CFrontendGameComponent_Input_004963a0_test.cpp
++++ b/rebuild/tests/00/49/CFrontendGameComponent_Input_004963a0_test.cpp
+@@ -1,378 +1,71 @@
+-// Behaviour test for 0x004963A0 CFrontendGameComponent::Input: the row's body over a model with a scripted event stream.
+-#include <cstdio>
+-#include <cstring>
+-enum EInputEventType { EInputEventType_Pad = 0x7fffffff };
+-enum EInputKey { EInputKey_Pad = 0x7fffffff };
+-enum EGameMode { EGameMode_Pad = 0x7fffffff };
+-namespace NGameComponentHelpers { enum ECursorMovement { ECursorMovement_Pad = 0x7fffffff }; }
+-class C2DVector { public: float X, Y; };
+-class CInputEvent { public:
+-    int type; long key; long button; long device; float y;
+-    EInputEventType GetType() const { return (EInputEventType)type; }
+-    EInputKey GetKey() const { return (EInputKey)key; }
+-    long GetJoystickButton() const { return button; }
+-    long GetDeviceNumber() const { return device; }
+-    C2DVector GetJoystickPosition() const { C2DVector v; v.X = 0.0f; v.Y = y; return v; }
+-};
+-class CInputEventScanInfo { public: bool Started; long Index; CInputEventScanInfo() : Started(false) { } };
+-class CInputManager { public:
+-    CInputEvent events[8]; int count; int updates; int ends; int scanned;
+-    void Update() { ++updates; }
+-    bool EventScanStart(CInputEventScanInfo& info, CInputEvent& e) { info.Started = true; info.Index = 0; if (count == 0) return false; e = events[0]; ++scanned; return true; }
+-    bool EventScanNext(CInputEventScanInfo& info, CInputEvent& e) { if (++info.Index >= count) return false; e = events[info.Index]; ++scanned; return true; }
+-    void EventScanEnd(CInputEventScanInfo&) { ++ends; }
+-};
+-static CInputManager gManager;
+-static CInputManager* PInputManager = &gManager;
+-static long g_KeyToNumber[256];
+-template <class T, class TMin, class TMax> void GFWrapLimit(T& value, const TMin& minimum, const TMax& maximum)
++// Behaviour test of 0x004963A0, run on the object of the unit 0x004963A0: 200000 random screens and events, compared with a second statement of the rules: every byte of the component and every call in its order
++#define ROW "004963a0"
++#define PASS "004963a0_TEST PASS"
++#include "../tests/00/49/CFrontendGameComponentInputFixture.h"
++
++// One list screen: where its names are, the letters of its calls, and how the highlight wraps.
++struct SScreen { int names, offset; const char* choose; const char* more; long lowest, highest, back; };
++static const SScreen g_screens[3] = { { WORLDS, WORLDS_OFFSET, "world", "moreworlds", 0, 9, 9 }, { SAVES, SAVES_OFFSET, "save", "moresaves", 0, 9, 9 }, { PROFILES, PROFILES_OFFSET, "profile", "moreprofiles", 1, 12, 11 } };
++static bool Quit() { Log("quit", 0); return true; }
++// Returns true when the event is used up; then no further event is looked at.
++static bool Start(char* c, const SEvent& e)
+ {
+-    if (value < minimum) value = maximum;
+-    else if (value > maximum) value = minimum;
++    long& h = At(c, HIGHLIGHT);
++    if (e.type == 0x11) {
++        int step = e.y > 0.5f ? 1 : e.y < -0.5f ? -1 : 0; if (!step) return false;
++        Log("move", step > 0 ? 2 : 1); if (!g_mayMove) return false;
++        h += step; if (h == 4 || h == 5) h = step > 0 ? 6 : 3;      // entries 4 and 5 are skipped
++        if (h < 1) h = 7; else if (h > 7) h = 1;
++        return false;
++    }
++    long entry = 0; bool button = e.type == 0x15 && (e.button == 1 || e.button == 2 || e.button == 4 || e.button == 5);
++    if (button) entry = h;
++    else if (e.type == 3) { static const long keys[5][3] = { { 1, 2, 0x4f }, { 2, 3, 0x50 }, { 3, 4, 0x51 }, { 6, 7, 0x4d }, { 7, 8, 0x47 } }; for (int i = 0; i < 5; ++i) if (e.key == keys[i][1] || e.key == keys[i][2]) entry = keys[i][0]; }
++    if (entry >= 1 && entry <= 3) { c[CREATE_GAME] = 1; if (button) At(c, JOYSTICK) = e.device; }
++    if (entry == 2 || entry == 3) { RefSetMode(c, entry + 8); return true; }
++    if (entry == 7) c[CREATE_RELEASE] = 1;
++    return entry == 1 || entry == 6 || entry == 7 ? Quit() : false;
+ }
+-struct CFrontendGameComponent {
+-    bool CreateGame; long CreateGameJoystickDeviceNumber; bool CreateEditor; bool CreateReleaseFrontEnd;
+-    EGameMode Mode; long CursorHighlight; char String[128]; long StringPos;
+-    bool allowMove; long maxWorld, maxSave, maxProfile; int quits, worldFetches, saveModeCalls, moreWorlds, moreSaves, moreProfiles;
+-    long chosenWorld, chosenSave, chosenProfile;
+-    void Reset(int mode, long highlight)
+-    {
+-        CreateGame = false; CreateGameJoystickDeviceNumber = -1; CreateEditor = true; CreateReleaseFrontEnd = false;
+-        Mode = (EGameMode)mode; CursorHighlight = highlight; std::memset(String, 'x', sizeof(String)); StringPos = 5;
+-        allowMove = true; maxWorld = 3; maxSave = 2; maxProfile = 4; quits = worldFetches = saveModeCalls = 0;
+-        moreWorlds = moreSaves = moreProfiles = 0; chosenWorld = chosenSave = chosenProfile = 0;
++static bool ListScreen(char* c, const SEvent& e, int which)
++{
++    const SScreen& s = g_screens[which]; long& h = At(c, HIGHLIGHT); long fits = Fits(c, s.names, s.offset); long number = -1;
++    if (e.type == 0x11) {
++        int step = e.y > 0.5f ? 1 : e.y < -0.5f ? -1 : 0; if (!step) return false;
++        Log("move", step > 0 ? 2 : 1); if (!g_mayMove) return false;
++        h += step;
++        if (step > 0) h = h > s.highest ? s.lowest : h > fits ? s.back : h;
++        else { if (h < s.lowest) h = s.highest; if (h < s.highest && h > fits) h = fits; }
++        return false;
+     }
+-    bool ChangeSelection(NGameComponentHelpers::ECursorMovement) { return allowMove; }
+-    long GetMaxVisibleWorldNumber() const { return maxWorld; }
+-    long GetMaxVisibleSaveNumber() const { return maxSave; }
+-    long GetMaxVisibleProfileNumber() const { return maxProfile; }
+-    void ShowMoreWorlds() { ++moreWorlds; }
+-    void ShowMoreSaves() { ++moreSaves; }
+-    void ShowMoreProfiles() { ++moreProfiles; }
+-    void ChooseWorldNumber(long n) { chosenWorld = n; }
+-    void ChooseSaveNumber(long n) { chosenSave = n; }
+-    void ChooseProfileNumber(long n) { chosenProfile = n; }
+-    void SetQuit() { ++quits; }
+-    void SetMode(EGameMode mode)
+-    {
+-        Mode = mode; CursorHighlight = 1; std::memset(String, 0, sizeof(String)); StringPos = 0;
+-        if (Mode == 10) { ++worldFetches; return; }
+-        if (mode == 11) ++saveModeCalls;
++    bool more = false, back = false;
++    if (e.type == 0x15 && (e.button == 1 || e.button == 2 || e.button == 4 || e.button == 5)) { if (h >= 1 && h <= fits) number = h; else if (h == 0) more = true; else if (h == 9) back = true; }
++    if (e.type == 3) {
++        long n = g_KeyToNumber[e.key]; if (n >= 1 && n <= 8) number = n; else if (e.key == 0xb || e.key == 0x52) more = true; else if (e.key == 0xa || e.key == 0x49) back = true;
++        else if (which == 2 && e.key == 0x1e) number = 12; else if (which == 2 && e.key == 0x30) number = 13;
+     }
+-    void Input();
+-};
+-
+-void CFrontendGameComponent::Input()
++    if (number >= 0) Log(s.choose, number);
++    if (more) Log(s.more, 0);
++    if (back) { c[CREATE_EDITOR] = c[CREATE_GAME] = 0; Quit(); }
++    return number >= 0 || more || back;
++}
++static void Reference(char* c)
+ {
+-    CInputEventScanInfo scanInfo;
+-    CInputEvent event;
+-    CInputEvent unusedEvent;
+-    PInputManager->Update();
+-    bool handled = false;
+-    if (PInputManager->EventScanStart(scanInfo, event) == true) do {
+-        if (handled == true) break;
+-        switch (Mode) {
+-        case 1:
+-            if (event.GetType() == (EInputEventType)0x11) {
+-                C2DVector position = event.GetJoystickPosition();
+-                if (position.Y > 0.5f) {
+-                    if (ChangeSelection((NGameComponentHelpers::ECursorMovement)2)) {
+-                        ++CursorHighlight;
+-                        if (CursorHighlight == 4 || CursorHighlight == 5)
+-                            CursorHighlight = 6;
+-                        GFWrapLimit<long, int, int>(CursorHighlight, 1, 7);
+-                    }
+-                } else if (position.Y < -0.5f) {
+-                    if (ChangeSelection((NGameComponentHelpers::ECursorMovement)1)) {
+-                        --CursorHighlight;
+-                        if (CursorHighlight == 4 || CursorHighlight == 5)
+-                            CursorHighlight = 3;
+-                        GFWrapLimit<long, int, int>(CursorHighlight, 1, 7);
+-                    }
+-                }
+-            } else if (event.GetType() == (EInputEventType)0x15) {
+-                long button = event.GetJoystickButton();
+-                if (button == 1 || button == 2 || button == 4 || button == 5) {
+-                    switch (CursorHighlight) {
+-                    case 1:
+-                        CreateGame = true;
+-                        CreateGameJoystickDeviceNumber = event.GetDeviceNumber();
+-                        handled = true;
+-                        SetQuit();
+-                        break;
+-                    case 2:
+-                        CreateGame = true;
+-                        CreateGameJoystickDeviceNumber = event.GetDeviceNumber();
+-                        SetMode((EGameMode)10);
+-                        handled = true;
+-                        break;
+-                    case 3:
+-                        CreateGame = true;
+-                        CreateGameJoystickDeviceNumber = event.GetDeviceNumber();
+-                        SetMode((EGameMode)11);
+-                        handled = true;
+-                        break;
+-                    case 6:
+-                        SetQuit();
+-                        handled = true;
+-                        break;
+-                    case 7:
+-                        CreateReleaseFrontEnd = true;
+-                        SetQuit();
+-                        handled = true;
+-                        break;
+-                    }
+-                }
+-            } else if (event.GetType() == (EInputEventType)3) {
+-                if (event.GetKey() == (EInputKey)2 || event.GetKey() == (EInputKey)0x4f) {
+-                    CreateGame = true;
+-                    handled = true;
+-                    SetQuit();
+-                }
+-                if (event.GetKey() == (EInputKey)3 || event.GetKey() == (EInputKey)0x50) {
+-                    CreateGame = true;
+-                    SetMode((EGameMode)10);
+-                    handled = true;
+-                }
+-                if (event.GetKey() == (EInputKey)4 || event.GetKey() == (EInputKey)0x51) {
+-                    CreateGame = true;
+-                    SetMode((EGameMode)11);
+-                    handled = true;
+-                }
+-                if (event.GetKey() == (EInputKey)7 || event.GetKey() == (EInputKey)0x4d) {
+-                    SetQuit();
+-                    handled = true;
+-                }
+-                if (event.GetKey() == (EInputKey)8 || event.GetKey() == (EInputKey)0x47) {
+-                    CreateReleaseFrontEnd = true;
+-                    SetQuit();
+-                    handled = true;
+-                }
+-            }
+-            break;
+-        case 10:
+-            if (event.GetType() == (EInputEventType)0x11) {
+-                C2DVector position = event.GetJoystickPosition();
+-                if (position.Y > 0.5f) {
+-                    if (ChangeSelection((NGameComponentHelpers::ECursorMovement)2)) {
+-                        long highlight = ++CursorHighlight;
+-                        if (highlight > 9)
+-                            CursorHighlight = 0;
+-                        else if (highlight > GetMaxVisibleWorldNumber())
+-                            CursorHighlight = 9;
+-                    }
+-                } else if (position.Y < -0.5f) {
+-                    if (ChangeSelection((NGameComponentHelpers::ECursorMovement)1)) {
+-                        if (--CursorHighlight < 0)
+-                            CursorHighlight = 9;
+-                        long highlight = CursorHighlight;
+-                        if (highlight < 9 && highlight > GetMaxVisibleWorldNumber())
+-                            CursorHighlight = GetMaxVisibleWorldNumber();
+-                    }
+-                }
+-            } else if (event.GetType() == (EInputEventType)0x15) {
+-                long button = event.GetJoystickButton();
+-                if (button == 1 || button == 2 || button == 4 || button == 5) {
+-                    long highlight = CursorHighlight;
+-                    if (highlight >= 1 && highlight <= GetMaxVisibleWorldNumber()) {
+-                        ChooseWorldNumber(highlight);
+-                        handled = true;
+-                    } else if (highlight == 0) {
+-                        ShowMoreWorlds();
+-                        handled = true;
+-                    } else if (highlight == 9) {
+-                        CreateEditor = false;
+-                        CreateGame = false;
+-                        SetQuit();
+-                        handled = true;
+-                    }
+-                }
+-            } else if (event.GetType() == (EInputEventType)3) {
+-                long number = g_KeyToNumber[event.GetKey()];
+-                if (number >= 1 && number <= 8) {
+-                    ChooseWorldNumber(number);
+-                    handled = true;
+-                } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {
+-                    ShowMoreWorlds();
+-                    handled = true;
+-                } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {
+-                    CreateEditor = false;
+-                    CreateGame = false;
+-                    SetQuit();
+-                    handled = true;
+-                }
+-            }
+-            break;
+-        case 11:
+-            if (event.GetType() == (EInputEventType)0x11) {
+-                C2DVector position = event.GetJoystickPosition();
+-                if (position.Y > 0.5f) {
+-                    if (ChangeSelection((NGameComponentHelpers::ECursorMovement)2)) {
+-                        long highlight = ++CursorHighlight;
+-                        if (highlight > 9)
+-                            CursorHighlight = 0;
+-                        else if (highlight > GetMaxVisibleSaveNumber())
+-                            CursorHighlight = 9;
+-                    }
+-                } else if (position.Y < -0.5f) {
+-                    if (ChangeSelection((NGameComponentHelpers::ECursorMovement)1)) {
+-                        if (--CursorHighlight < 0)
+-                            CursorHighlight = 9;
+-                        long highlight = CursorHighlight;
+-                        if (highlight < 9 && highlight > GetMaxVisibleSaveNumber())
+-                            CursorHighlight = GetMaxVisibleSaveNumber();
+-                    }
+-                }
+-            } else if (event.GetType() == (EInputEventType)0x15) {
+-                long button = event.GetJoystickButton();
+-                if (button == 1 || button == 2 || button == 4 || button == 5) {
+-                    long highlight = CursorHighlight;
+-                    if (highlight >= 1 && highlight <= GetMaxVisibleSaveNumber()) {
+-                        ChooseSaveNumber(highlight);
+-                        handled = true;
+-                    } else if (highlight == 0) {
+-                        ShowMoreSaves();
+-                        handled = true;
+-                    } else if (highlight == 9) {
+-                        CreateEditor = false;
+-                        CreateGame = false;
+-                        SetQuit();
+-                        handled = true;
+-                    }
+-                }
+-            } else if (event.GetType() == (EInputEventType)3) {
+-                long number = g_KeyToNumber[event.GetKey()];
+-                if (number >= 1 && number <= 8) {
+-                    ChooseSaveNumber(number);
+-                    handled = true;
+-                } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {
+-                    ShowMoreSaves();
+-                    handled = true;
+-                } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {
+-                    CreateEditor = false;
+-                    CreateGame = false;
+-                    SetQuit();
+-                    handled = true;
+-                }
+-            }
+-            break;
+-        case 12:
+-            if (event.GetType() == (EInputEventType)0x11) {
+-                C2DVector position = event.GetJoystickPosition();
+-                if (position.Y > 0.5f) {
+-                    if (ChangeSelection((NGameComponentHelpers::ECursorMovement)2)) {
+-                        long highlight = ++CursorHighlight;
+-                        if (highlight > 12)
+-                            CursorHighlight = 1;
+-                        else if (highlight > GetMaxVisibleProfileNumber())
+-                            CursorHighlight = 11;
+-                    }
+-                } else if (position.Y < -0.5f) {
+-                    if (ChangeSelection((NGameComponentHelpers::ECursorMovement)1)) {
+-                        if (--CursorHighlight < 1)
+-                            CursorHighlight = 12;
+-                        long highlight = CursorHighlight;
+-                        if (highlight < 12 && highlight > GetMaxVisibleProfileNumber())
+-                            CursorHighlight = GetMaxVisibleProfileNumber();
+-                    }
+-                }
+-            } else if (event.GetType() == (EInputEventType)0x15) {
+-                long button = event.GetJoystickButton();
+-                if (button == 1 || button == 2 || button == 4 || button == 5) {
+-                    long highlight = CursorHighlight;
+-                    if (highlight >= 1 && highlight <= GetMaxVisibleProfileNumber()) {
+-                        ChooseProfileNumber(highlight);
+-                        handled = true;
+-                    } else if (highlight == 0) {
+-                        ShowMoreProfiles();
+-                        handled = true;
+-                    } else if (highlight == 9) {
+-                        CreateEditor = false;
+-                        CreateGame = false;
+-                        SetQuit();
+-                        handled = true;
+-                    }
+-                }
+-            } else if (event.GetType() == (EInputEventType)3) {
+-                long number = g_KeyToNumber[event.GetKey()];
+-                if (number >= 1 && number <= 8) {
+-                    ChooseProfileNumber(number);
+-                    handled = true;
+-                } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {
+-                    ShowMoreProfiles();
+-                    handled = true;
+-                } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {
+-                    CreateEditor = false;
+-                    CreateGame = false;
+-                    SetQuit();
+-                    handled = true;
+-                } else if (event.GetKey() == (EInputKey)0x1e) {
+-                    ChooseProfileNumber(12);
+-                    handled = true;
+-                } else if (event.GetKey() == (EInputKey)0x30) {
+-                    ChooseProfileNumber(13);
+-                    handled = true;
+-                }
+-            }
+-            break;
+-        }
+-    } while (PInputManager->EventScanNext(scanInfo, event) == true);
+-    PInputManager->EventScanEnd(scanInfo);
++    Log("update", 0); Log("start", 0); int n = 0; bool used = false;
++    if (g_eventCount) for (;;) {
++        if (used) break;
++        const SEvent& e = g_events[n++]; long mode = At(c, MODE); if (mode == 1) used = Start(c, e); else if (mode >= 10 && mode <= 12) used = ListScreen(c, e, mode - 10);
++        Log("next", 0); if (n >= g_eventCount) break;
++    }
++    Log("end", 0);
+ }
+-
+-static CInputEvent Stick(float y) { CInputEvent e; e.type = 0x11; e.key = 0; e.button = 0; e.device = 0; e.y = y; return e; }
+-static CInputEvent Button(long b, long device) { CInputEvent e; e.type = 0x15; e.key = 0; e.button = b; e.device = device; e.y = 0.0f; return e; }
+-static CInputEvent Key(long k) { CInputEvent e; e.type = 3; e.key = k; e.button = 0; e.device = 0; e.y = 0.0f; return e; }
+-static int fails = 0;
+-static void Check(bool ok, int line) { if (!ok) { std::printf("fail at %d\n", line); ++fails; } }
+-static CFrontendGameComponent c;
+-int main()
++static void Test()
+ {
+-    // Mode 1: stick up from 3 skips 4/5 to 6, from 7 wraps to 1; stick down from 6 lands on 3, from 1 wraps to 7.
+-    c.Reset(1, 3); gManager.count = 1; gManager.events[0] = Stick(1.0f); c.Input(); Check(c.CursorHighlight == 6, __LINE__);
+-    c.Reset(1, 7); c.Input(); Check(c.CursorHighlight == 1, __LINE__);
+-    c.Reset(1, 6); gManager.events[0] = Stick(-1.0f); c.Input(); Check(c.CursorHighlight == 3, __LINE__);
+-    c.Reset(1, 1); c.Input(); Check(c.CursorHighlight == 7, __LINE__);
+-    c.Reset(1, 1); gManager.events[0] = Stick(0.2f); c.Input(); Check(c.CursorHighlight == 1, __LINE__);
+-    c.Reset(1, 3); c.allowMove = false; gManager.events[0] = Stick(1.0f); c.Input(); Check(c.CursorHighlight == 3, __LINE__);
+-    // Mode 1: a pad button on entry 2 starts a game on that pad and opens the world list; the next event is fetched but not handled.
+-    c.Reset(1, 2); gManager.count = 2; gManager.events[0] = Button(4, 3); gManager.events[1] = Stick(1.0f); gManager.scanned = 0;
+-    gManager.updates = gManager.ends = 0; c.Input();
+-    Check(c.CreateGame && c.CreateGameJoystickDeviceNumber == 3 && c.Mode == 10 && c.worldFetches == 1 && c.CursorHighlight == 1
+-          && c.String[0] == 0 && c.StringPos == 0 && gManager.scanned == 2 && gManager.updates == 1 && gManager.ends == 1, __LINE__);
+-    c.Reset(1, 3); gManager.count = 1; gManager.events[0] = Button(1, 2); c.Input(); Check(c.Mode == 11 && c.saveModeCalls == 1 && c.CreateGame, __LINE__);
+-    c.Reset(1, 7); gManager.events[0] = Button(2, 0); c.Input(); Check(c.CreateReleaseFrontEnd && c.quits == 1, __LINE__);
+-    c.Reset(1, 6); gManager.events[0] = Button(5, 0); c.Input(); Check(!c.CreateGame && c.quits == 1, __LINE__);
+-    c.Reset(1, 2); gManager.events[0] = Button(3, 0); c.Input(); Check(c.Mode == 1 && !c.CreateGame, __LINE__);
+-    // Mode 1 keys: '1' / numpad 1 start, '7' releases the front end.
+-    c.Reset(1, 1); gManager.events[0] = Key(0x4f); c.Input(); Check(c.CreateGame && c.quits == 1 && c.CreateGameJoystickDeviceNumber == -1, __LINE__);
+-    c.Reset(1, 1); gManager.events[0] = Key(8); c.Input(); Check(c.CreateReleaseFrontEnd && c.quits == 1 && !c.CreateGame, __LINE__);
+-    // Mode 10: stick up past 9 wraps to 0, past the visible count jumps to 9; number keys choose, 0 shows more, 9 backs out.
+-    c.Reset(10, 9); gManager.events[0] = Stick(1.0f); c.Input(); Check(c.CursorHighlight == 0, __LINE__);
+-    c.Reset(10, 3); c.Input(); Check(c.CursorHighlight == 9, __LINE__);
+-    c.Reset(10, 0); gManager.events[0] = Stick(-1.0f); c.Input(); Check(c.CursorHighlight == 9, __LINE__);
+-    c.Reset(10, 9); c.Input(); Check(c.CursorHighlight == 3, __LINE__);
+-    g_KeyToNumber[5] = 4; g_KeyToNumber[0x4c] = 0;
+-    c.Reset(10, 1); gManager.events[0] = Key(5); c.Input(); Check(c.chosenWorld == 4, __LINE__);
+-    c.Reset(10, 1); gManager.events[0] = Key(0x52); c.Input(); Check(c.moreWorlds == 1, __LINE__);
+-    c.Reset(10, 1); gManager.events[0] = Key(0x49); c.Input(); Check(c.quits == 1 && !c.CreateEditor && !c.CreateGame, __LINE__);
+-    c.Reset(10, 2); gManager.events[0] = Button(1, 0); c.Input(); Check(c.chosenWorld == 2, __LINE__);
+-    c.Reset(10, 0); c.Input(); Check(c.moreWorlds == 1, __LINE__);
+-    // Mode 11: a pad button on 9 backs out; on an entry past the visible count nothing happens and scanning continues.
+-    c.Reset(11, 9); gManager.events[0] = Button(2, 0); c.Input(); Check(c.quits == 1 && !c.CreateEditor, __LINE__);
+-    c.Reset(11, 5); gManager.count = 2; gManager.events[0] = Button(2, 0); gManager.events[1] = Key(0xb); gManager.scanned = 0;
+-    c.Input(); Check(c.quits == 0 && c.chosenSave == 0 && c.moreSaves == 1 && gManager.scanned == 2, __LINE__);
+-    // Mode 12: wraps between 1 and 12, the A / B keys choose profiles 12 and 13.
+-    gManager.count = 1;
+-    c.Reset(12, 12); gManager.events[0] = Stick(1.0f); c.Input(); Check(c.CursorHighlight == 1, __LINE__);
+-    c.Reset(12, 1); gManager.events[0] = Stick(-1.0f); c.Input(); Check(c.CursorHighlight == 12, __LINE__);
+-    c.Reset(12, 6); c.Input(); Check(c.CursorHighlight == 4, __LINE__);
+-    c.Reset(12, 1); gManager.events[0] = Key(0x30); c.Input(); Check(c.chosenProfile == 13, __LINE__);
+-    c.Reset(12, 1); gManager.events[0] = Key(0x1e); c.Input(); Check(c.chosenProfile == 12, __LINE__);
+-    // Other modes and no events: nothing happens, the scan still ends.
+-    c.Reset(5, 4); gManager.events[0] = Key(0x30); c.Input(); Check(c.chosenProfile == 0 && c.CursorHighlight == 4, __LINE__);
+-    gManager.count = 0; gManager.ends = 0; c.Reset(1, 1); c.Input(); Check(gManager.ends == 1, __LINE__);
+-    if (fails) { std::printf("004963a0_TEST FAIL\n"); return 1; }
+-    std::printf("004963a0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static const long keys[] = { 2, 3, 4, 7, 8, 0x47, 0x4d, 0x4f, 0x50, 0x51, 0xa, 0xb, 0x49, 0x52, 0x1e, 0x30, 5, 0x60 }; static const long types[] = { 0x11, 0x15, 3, 0x11, 0x15, 3, 0x12, 0x13 };
++    static const float ways[] = { 0.5f, -0.5f, 0.51f, -0.51f, 1.0f, -1.0f, 0.0f }; static const long modes[] = { 1, 10, 11, 12, 1, 10, 11, 12, 0, 2, 9, 13, -1 };
++    for (int run = 0; run < 200000 && g_bad < 9; ++run) {
++        Clear(); At(g_c, MODE) = modes[Random(13)]; At(g_c, HIGHLIGHT) = Random(15) - 1; g_mayMove = Random(4) != 0; g_c[CREATE_GAME] = run & 1; g_c[CREATE_RELEASE] = 0; g_c[CREATE_EDITOR] = 1;
++        for (int k = 0; k < 256; ++k) g_KeyToNumber[k] = Random(3) ? -1 : Random(10); g_eventCount = Random(5);
++        for (int i = 0; i < g_eventCount; ++i) { SEvent& e = g_events[i]; memset(&e, 0x33, sizeof e); e.type = types[Random(8)]; e.key = keys[Random(18)]; e.button = Random(7); e.device = Random(4); e.x = ways[Random(7)]; e.y = ways[Random(7)]; }
++        memcpy(g_want, g_c, SIZE); Reference(g_want); strcpy(g_wantLog, g_log); g_log[0] = 0; RunInput(g_c); Compare();
++    }
++}
+diff --git a/rebuild/tests/00/49/CFrontendGameComponent_SetMode_00495fe0_test.cpp b/rebuild/tests/00/49/CFrontendGameComponent_SetMode_00495fe0_test.cpp
+--- a/rebuild/tests/00/49/CFrontendGameComponent_SetMode_00495fe0_test.cpp
++++ b/rebuild/tests/00/49/CFrontendGameComponent_SetMode_00495fe0_test.cpp
+@@ -1,183 +1,8 @@
+-#include <cstdio>
+-#include <cstring>
+-
+-// Source under test, inlined so the test is self-contained (verifier compiles from a scratch dir).
+-// CFrontendGameComponent::SetMode @ 0x00495FE0.
+-
+-#include <cstring>
+-
+-// The two lists are different types with different refresh bodies: the save list's Refresh is 0x00495830, the
+-// profile list's (a disk enumeration with wide-string path pieces "*", ":", "\\") is 0x004959E0.
+-class CFrontendSaveList_00495fe0
++// Behaviour test of 0x00495FE0, run on the object of the unit 0x004963A0: every mode from -3 to 20, compared with a second statement of the rules: every byte of the component and every call in its order
++#define ROW "00495fe0"
++#define PASS "CFrontendGameComponent_SetMode_00495fe0_test PASS"
++#include "../tests/00/49/CFrontendGameComponentInputFixture.h"
++static void Test()
+ {
+-public:
+-    void Refresh();                 // 0x00495830
+-};
+-class CFrontendProfileList_00495fe0
+-{
+-public:
+-    void Refresh();                 // 0x004959E0
+-};
+-
+-class CFrontendModePointer_00495fe0
+-{
+-    void* m_Data;
+-
+-public:
+-    void Assign(const CFrontendModePointer_00495fe0*);
+-};
+-
+-extern CFrontendModePointer_00495fe0 g_EmptyFrontendModePointer_00495fe0;
+-
+-class CFrontendGameComponent_00495fe0
+-{
+-    unsigned char m_Pad0000[0x1c];
+-    long m_Mode;
+-    unsigned char m_Pad0020[0x148];
+-    long m_ResetValues[32];
+-    long m_Cursor;
+-    unsigned char m_Pad01ec[0x1c20];
+-    CFrontendProfileList_00495fe0 m_ProfileList;
+-    unsigned char m_Pad1e0d[0x0b];
+-    long m_ProfileIndex;
+-    CFrontendSaveList_00495fe0 m_SaveList;
+-    unsigned char m_Pad1e1d[0x0b];
+-    long m_SaveIndex;
+-    unsigned char m_Pad1e2c[0x14];
+-    CFrontendModePointer_00495fe0 m_ModePointer;
+-    long m_ModePointerEnabled;
+-
+-    void PrepareModeTen();
+-
+-public:
+-    void SetMode(long);
+-};
+-
+-void CFrontendGameComponent_00495fe0::SetMode(long mode)
+-{
+-    m_Mode = mode;
+-    m_ModePointerEnabled = 1;
+-    std::memset(m_ResetValues, 0, sizeof(m_ResetValues));
+-    m_Cursor = 0;
+-
+-    if (m_Mode == 10)
+-    {
+-        PrepareModeTen();
+-        return;
+-    }
+-
+-    if (mode == 11)
+-    {
+-        m_SaveList.Refresh();
+-        m_ModePointer.Assign(&g_EmptyFrontendModePointer_00495fe0);
+-        m_SaveIndex = 0;
+-        return;
+-    }
+-
+-    if (mode == 12)
+-    {
+-        m_ProfileList.Refresh();
+-        m_ProfileIndex = 0;
+-    }
+-}
+-
+-
+-CFrontendModePointer_00495fe0 g_EmptyFrontendModePointer_00495fe0;
+-
+-static unsigned long g_PrepareCalls;
+-static unsigned long g_RefreshCalls;
+-static unsigned long g_AssignCalls;
+-static void* g_PrepareThis;
+-static void* g_RefreshThis;
+-static void* g_AssignThis;
+-static const CFrontendModePointer_00495fe0* g_AssignValue;
+-
+-void CFrontendGameComponent_00495fe0::PrepareModeTen()
+-{
+-    ++g_PrepareCalls;
+-    g_PrepareThis = this;
+-}
+-
+-void CFrontendSaveList_00495fe0::Refresh()
+-{
+-    ++g_RefreshCalls;
+-    g_RefreshThis = this;
+-}
+-
+-void CFrontendProfileList_00495fe0::Refresh()
+-{
+-    ++g_RefreshCalls;
+-    g_RefreshThis = this;
+-}
+-
+-void CFrontendModePointer_00495fe0::Assign(
+-    const CFrontendModePointer_00495fe0* value)
+-{
+-    ++g_AssignCalls;
+-    g_AssignThis = this;
+-    g_AssignValue = value;
+-}
+-
+-static void ResetCalls()
+-{
+-    g_PrepareCalls = 0;
+-    g_RefreshCalls = 0;
+-    g_AssignCalls = 0;
+-    g_PrepareThis = 0;
+-    g_RefreshThis = 0;
+-    g_AssignThis = 0;
+-    g_AssignValue = 0;
+-}
+-
+-static bool CheckMode(long mode)
+-{
+-    CFrontendGameComponent_00495fe0 component;
+-    unsigned char expected[sizeof(component)];
+-    unsigned char* bytes = reinterpret_cast<unsigned char*>(&component);
+-    std::memset(bytes, 0x5a, sizeof(component));
+-    std::memset(expected, 0x5a, sizeof(expected));
+-
+-    *reinterpret_cast<long*>(expected + 0x1c) = mode;
+-    std::memset(expected + 0x168, 0, 32 * sizeof(long));
+-    *reinterpret_cast<long*>(expected + 0x1e8) = 0;
+-    *reinterpret_cast<long*>(expected + 0x1e44) = 1;
+-    if (mode == 11)
+-        *reinterpret_cast<long*>(expected + 0x1e28) = 0;
+-    if (mode == 12)
+-        *reinterpret_cast<long*>(expected + 0x1e18) = 0;
+-
+-    ResetCalls();
+-    component.SetMode(mode);
+-
+-    if (std::memcmp(bytes, expected, sizeof(component)) != 0)
+-        return false;
+-
+-    if (mode == 10)
+-        return g_PrepareCalls == 1 && g_PrepareThis == &component &&
+-               g_RefreshCalls == 0 && g_AssignCalls == 0;
+-
+-    if (mode == 11)
+-        return g_PrepareCalls == 0 && g_RefreshCalls == 1 &&
+-               g_RefreshThis == bytes + 0x1e1c && g_AssignCalls == 1 &&
+-               g_AssignThis == bytes + 0x1e40 &&
+-               g_AssignValue == &g_EmptyFrontendModePointer_00495fe0;
+-
+-    if (mode == 12)
+-        return g_PrepareCalls == 0 && g_RefreshCalls == 1 &&
+-               g_RefreshThis == bytes + 0x1e0c && g_AssignCalls == 0;
+-
+-    return g_PrepareCalls == 0 && g_RefreshCalls == 0 && g_AssignCalls == 0;
+-}
+-
+-int main()
+-{
+-    if (!CheckMode(9) || !CheckMode(10) || !CheckMode(11) || !CheckMode(12) ||
+-        !CheckMode(13))
+-    {
+-        std::printf("CFrontendGameComponent_SetMode_00495fe0_test FAIL\n");
+-        return 1;
+-    }
+-
+-    std::printf("CFrontendGameComponent_SetMode_00495fe0_test PASS\n");
+-    return 0;
++    for (long mode = -3; mode <= 20; ++mode) { Clear(); memcpy(g_want, g_c, SIZE); RefSetMode(g_want, mode); strcpy(g_wantLog, g_log); g_log[0] = 0; RunSetMode(g_c, 0, mode); Compare(); }
+ }

@@ -1,0 +1,885 @@
+== 00410de0 00570332 same? ?test@?$bitset@$0BBC@@std@@QBE_NI@Z | calls: Fable.exe - / copy NONE:?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z*1; constants: Fable.exe 1f 5 / copy -
+ F    [cmp edx, 0x112 ; push esi ; mov esi, ecx ; jb +21]  ==> push ??_C@_06CBNGNPJL@bitset?$AA@ ; call _puts ; add esp, 4 ; call _abort ; mov ecx, edx
+ C    [cmp [esp + 4], 0x112 ; jb +1a]  ==> push 0 {??_C@_06CBNGNPJL@bitset?$AA@} ; call _puts ; pop ecx ; call _abort ; jmp {own}?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+== 00410de0 0058400a same? ?test@?$bitset@$0BBC@@std@@QBE_NI@Z | calls: Fable.exe - / copy NONE:?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z*1; constants: Fable.exe 1f 5 / copy -
+ F    [cmp edx, 0x112 ; push esi ; mov esi, ecx ; jb +21]  ==> push ??_C@_06CBNGNPJL@bitset?$AA@ ; call _puts ; add esp, 4 ; call _abort ; mov ecx, edx
+ C    [push ebp ; mov ebp, esp ; cmp [ebp + 8], 0x112 ; jb +1c]  ==> push 0 {??_C@_06CBNGNPJL@bitset?$AA@} ; call _puts ; pop ecx ; call _abort ; pop ebp
+== 00410f30 00507c30 STAND-IN same? ??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z | jumps: 1 / 2
+== 00412330 004091c0 same? ?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideS | calls: Fable.exe 0040dd60*1 / copy NONE:??$__uninitialized_copy@PAVCWideString@@PAV1@@std@@YAPAVCWideString@@PAV1@0 | inside: 0040dd60 4 of 6 blocks not run
+ F    [mov eax, [ebx] ; test eax, eax ; pop edi ; je +fe]  ==> mov eax, [esp + 0x20] ; mov ecx, [esp + 0xc] ; pop esi ; mov [ebx + 4], ebp ; lea edx, [eax + ecx*4]
+ C    [mov eax, [ebx] ; test eax, eax ; pop edi ; je +fe]  ==> mov eax, [esp + 0x20] ; mov edx, [esp + 0xc] ; mov [ebx], eax ; pop esi ; mov [ebx + 4], ebp
+== 00412450 004091c0 same? ?erase@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@PAV3@0@ | calls: Fable.exe 0099b7d0*1 / copy 0040e290*1; constants: Fable.exe 2 / copy -; places: Fable.exe - / copy 4; jumps: 4 / 2 | inside: 0040e290 5 of 5 blocks not run; 0099b7d0 5 of 7 blocks not run
+== 004125a0 004091c0 same? ?_M_insert_overflow@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@IAEXPAVCDat | calls: Fable.exe - / copy NONE:??$__uninitialized_copy@PAVCDateAndTime@@PAV1@@std@@YAPAVCDateAndTime@@PAV1; jumps: 15 / 12
+ F    [je +91 ; nop  ; test eax, eax ; je +87]  ==> add edx, 0x1c ; add eax, 0x1c ; cmp edx, ebp ; jne +70 ; cmp esi, 1
+ F    [cmp esi, 1 ; jne +b0 ; test eax, eax ; je +ab]  ==> lea esi, [eax + 0x1c] ; jmp +d3 ; test esi, esi ; jbe +d1 ; mov edx, esi
+ F    [jbe +d1 ; mov edx, esi ; test eax, eax ; je +cb]  ==> add eax, 0x1c ; dec edx ; jne +b6 ; mov esi, eax ; mov al, byte ptr [esp + 0x30]
+ F    [add eax, 0x1c ; lea ecx, [edx + eax] ; cmp ecx, ebx ; jne +e8]  ==> test eax, eax ; je +f8 ; lea esi, [edx + eax] ; mov ecx, 7 ; mov edi, eax
+ F    [mov eax, [ebx] ; test eax, eax ; pop ebp ; je +11c]  ==> mov eax, [esp + 0x10] ; imul edi, edi, 0x1c ; add edi, eax ; mov [ebx + 8], edi ; pop edi
+ C    [je +91 ; lea esp, [esp] ; test eax, eax ; je +83]  ==> mov ecx, [esp + 0x1c] ; add edx, 0x1c ; add eax, 0x1c ; cmp edx, ecx ; jne +70
+ C    [mov esi, eax ; mov eax, [ebx] ; test eax, eax ; je +102]  ==> mov eax, [esp + 0xc] ; imul ebp, ebp, 0x1c ; mov [ebx + 4], esi ; add ebp, eax ; pop esi
+== 0041be70 00644ffc same? ?Clear@CEnginePrimitiveHandle@@QAEXXZ | form
+ F    [test eax, eax ; je +18 ; cmp [eax + 4], 1 ; jne +18]  ==> mov ecx, eax ; mov eax, [ecx] ; push esi ; call [eax + 0xc] ; mov ecx, [esi + 4]
+ F    [test ecx, ecx ; je +30 ; dec [ecx + 4] ; jne +29]  ==> mov edx, [ecx] ; call [edx + 4] ; mov [esi + 4], 0 ; mov [esi + 4], 0 ; pop esi
+ C    [jmp +11 ; xor eax, eax ; cmp eax, 1 ; jne +1f]  ==> mov ecx, [esi + 4] ; mov eax, [ecx] ; push esi ; call [eax + 0xc] ; mov ecx, [esi + 4]
+ C    [test ecx, ecx ; je +34 ; dec [ecx + 4] ; jne +30]  ==> mov eax, [ecx] ; call [eax + 4] ; and [esi + 4], 0 ; and [esi + 4], 0 ; pop esi
+== 0041be70 0064ed4f same? ?Clear@CEnginePrimitiveHandle@@QAEXXZ | calls: Fable.exe - / copy NONE:?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ*1; jumps: 4 / 2
+ F    [test eax, eax ; je +18 ; cmp [eax + 4], 1 ; jne +18]  ==> mov ecx, eax ; mov eax, [ecx] ; push esi ; call [eax + 0xc] ; mov ecx, [esi + 4]
+ F    [test ecx, ecx ; je +30 ; dec [ecx + 4] ; jne +29]  ==> mov edx, [ecx] ; call [edx + 4] ; mov [esi + 4], 0 ; mov [esi + 4], 0 ; pop esi
+ C    [test eax, eax ; je +18 ; cmp [eax + 4], 1 ; jne +18]  ==> mov edx, [eax] ; push ecx ; mov ecx, eax ; call [edx + 0xc] ; mov ecx, esi
+== 00429950 004dd80b same? ??M?$CBasicString@D@@QBE_NABV0@@Z | form
+== 00429950 0042bd4a STAND-IN same? ??M?$CBasicString@D@@QBE_NABV0@@Z | form
+== 00429c15 00584f15 same? ??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z | form
+ F    [call ??2@YAPAXI@Z ; test eax, eax ; pop ecx ; je +2d]  ==> xor eax, eax ; mov [esi + 4], eax ; jmp +38 ; and [esi + 4], 0 ; mov eax, esi
+ C    [call ??2@YAPAXI@Z ; test eax, eax ; pop ecx ; je +2f]  ==> xor eax, eax ; mov [esi + 4], eax ; jmp +3a ; and [esi + 4], 0 ; mov eax, esi
+== 00429c15 00551ea0 same? ??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z | form
+ F    [call ??2@YAPAXI@Z ; test eax, eax ; pop ecx ; je +2d]  ==> xor eax, eax ; mov [esi + 4], eax ; jmp +38 ; and [esi + 4], 0 ; mov eax, esi
+ C    [call ??2@YAPAXI@Z ; add esp, 4 ; test eax, eax ; je +36]  ==> xor eax, eax ; mov [esi + 4], eax ; mov eax, esi ; pop esi ; ret 4
+== 0042aa29 0056f615 same? ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z | form
+ F    [call ??2@YAPAXI@Z ; test eax, eax ; pop ecx ; je +2d]  ==> xor eax, eax ; mov [esi + 4], eax ; jmp +38 ; and [esi + 4], 0 ; mov eax, esi
+ C    [call ??2@YAPAXI@Z ; test eax, eax ; pop ecx ; je +2f]  ==> xor eax, eax ; mov [esi + 4], eax ; jmp +3a ; and [esi + 4], 0 ; mov eax, esi
+== 0042aa29 0053da30 same? ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z | form
+ F    [call ??2@YAPAXI@Z ; test eax, eax ; pop ecx ; je +2d]  ==> xor eax, eax ; mov [esi + 4], eax ; jmp +38 ; and [esi + 4], 0 ; mov eax, esi
+ C    [call ??2@YAPAXI@Z ; add esp, 4 ; test eax, eax ; je +36]  ==> xor eax, eax ; mov [esi + 4], eax ; mov eax, esi ; pop esi ; ret 4
+== 0042ab33 00682810 same? ?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2 | calls: Fable.exe 00429fe3*1 / copy 00bfea0e*1; constants: Fable.exe - / copy c; places: Fable.exe - / copy 8; jumps: 0 / 1 | inside: 00429fe3 1 of 3 blocks not run
+ C    [lea ecx, [eax + 8] ; add esp, 4 ; test ecx, ecx ; je +19]  ==> mov ecx, [esp + 8] ; mov edx, [ecx + 4] ; mov [eax], ecx ; mov [eax + 4], edx ; mov [edx], eax
+== 0042b467 00595cc1 same? ??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1 | calls: Fable.exe 0042aab3*2 / copy 0042a990*2; constants: Fable.exe 10 / copy - | inside: 0042a990 6 of 6 blocks not run
+== 0042b4c3 0053e0c0 same? ??$_M_insert_dispatch@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent | calls: Fable.exe 0042ab8a*1 / copy 00bfea0e*1; constants: Fable.exe - / copy c; places: Fable.exe - / copy 4; jumps: 1 / 3
+ C    [lea ecx, [eax + 8] ; add esp, 4 ; test ecx, ecx ; je +29]  ==> mov ecx, [edi + 4] ; mov [eax], edi ; mov [eax + 4], ecx ; mov [ecx], eax ; mov [edi + 4], eax
+== 0042cd84 00531ec0 same? ??0CDeletion@NUISystem@@QAE@ABV01@@Z | calls: Fable.exe 0042bf06*1 / copy 0042b4c3*1 00bfea0e*1; constants: Fable.exe 4 / copy c
+== 0042fd6f 0042e17c same? ?Reset@?$CCountedPointer@VCASoundBank@@@@QAEXPAVCASoundBank@@@Z | form
+ F    [call ??2@YAPAXI@Z ; test eax, eax ; pop ecx ; je +32]  ==> xor eax, eax ; mov [esi + 4], eax ; pop esi ; ret 4
+ C    [call ??2@YAPAXI@Z ; test eax, eax ; pop ecx ; je +34]  ==> xor eax, eax ; mov [esi + 4], eax ; pop esi ; pop ebp ; ret 4
+== 004321f0 004321e0 same? ??4CUIMiscThingsDef@NUISystem@@QAEAAV01@ABV01@@Z | calls: Fable.exe 00431f60*1 00431f90*1 / copy 00431ed0*1; constants: Fable.exe 2 4 / copy -; places: Fable.exe 1c 20 24 25 29 d / copy - | inside: 00431ed0 1 of 1 blocks not run; 00431f90 16 of 18 blocks not run
+== 0043336a 00433273 same? ?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@0@ | calls: Fable.exe 00414e00*1 0099efb0*1 / copy 008aac10*1 NONE:??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z*1; constants: Fable.exe 2 4 / c | inside: 008aac10 5 of 5 blocks not run; 0099efb0 4 of 6 blocks not run
+== 00436d60 00435530 same? ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VC | constants: Fable.exe 2 @0137dadc / copy 14 @0137dad8+4 c; places: Fable.exe 10 c / copy 14
+ F    [mov eax, [?MaxLayers@NThingMap@@3JA] ; test eax, eax ; mov [esp + 0x14], 0 ; jle +1fc]  ==> mov [esp + 0x18], L0137dadc ; lea esp, [esp] ; mov eax, [esp + 0x18] ; mov ecx, [eax] ; mov ebx, [esp + 0x40]
+ F    [cmp eax, ecx ; mov [esp + 0x14], eax ; mov [esp + 0x18], edx ; jl +90]  ==> mov eax, [esp + 0x18] ; mov ecx, [eax] ; mov ebx, [esp + 0x40] ; mov eax, [esp + 0x44] ; mov edx, [esp + 0x48]
+ F    [sub ecx, ebx ; mov [esp + 0x5c], edi ; mov [esp + 0x30], ecx ; je +1d2]  ==> mov ecx, edi ; sub ecx, eax ; je +1d2 ; cmp eax, edi ; mov [esp + 0x10], eax
+ F    [je +1d2 ; mov ecx, edi ; sub ecx, eax ; je +1d2]  ==> cmp eax, edi ; mov [esp + 0x10], eax ; jge +1d2 ; movzx eax, byte ptr [esp + 0x14] ; lea ecx, [eax + eax*4]
+ F    [je +1d2 ; cmp eax, edi ; mov [esp + 0x10], eax ; jge +1d2]  ==> movzx eax, byte ptr [esp + 0x14] ; lea ecx, [eax + eax*4] ; shl ecx, 2 ; lea eax, [eax + eax*2] ; shl eax, 2
+ F    [inc eax ; cmp eax, edi ; mov [esp + 0x10], eax ; jl +f9]  ==> mov ecx, [esp + 0x28] ; lea ecx, [ecx] ; mov eax, [ebp + 4] ; mov ecx, [ecx + eax + 4] ; imul ecx, [esp + 0x10]
+ F    [shl eax, 2 ; mov [esp + 0x28], ecx ; mov [esp + 0x2c], eax ; jmp +100]  ==> mov eax, [ebp + 4] ; mov ecx, [ecx + eax + 4] ; imul ecx, [esp + 0x10] ; mov eax, [ebp + 0x14] ; mov ebp, [esp + 0x2c]
+ F    [cmp ebx, edx ; lea ecx, [eax + ecx*4] ; mov [esp + 0x6c], ecx ; jge +1bd]  ==> mov eax, [esp + 0x30] ; mov [esp + 0x1c], eax ; nop  ; mov ecx, [esp + 0x6c] ; mov ebp, [ecx]
+ F    [dec eax ; mov [esp + 0x6c], ecx ; mov [esp + 0x1c], eax ; jne +130]  ==> mov ecx, [esp + 0x6c] ; mov ebp, [ecx] ; test ebp, ebp ; je +1a3 ; lea ebx, [ebx]
+ F    [mov ecx, [esp + 0x6c] ; mov ebp, [ecx] ; test ebp, ebp ; je +1a3]  ==> lea ebx, [ebx] ; mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +194
+ F    [call ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ ; mov ebp, [ebp + 4] ; test ebp, ebp ; jne +140]  ==> mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +194 ; xor dl, dl
+ F    [mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +194]  ==> xor dl, dl ; mov edi, [eax + 4] ; mov [eax + 0x4c], ecx ; jne +194 ; mov ecx, [esp + 0x68]
+ F    [xor dl, dl ; mov edi, [eax + 4] ; mov [eax + 0x4c], ecx ; jne +194]  ==> mov ecx, [esp + 0x68] ; push edi ; mov [esp + 0x38], edi ; call ??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z ; test al, al
+ F    [mov [esp + 0x38], edi ; call ??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z ; test al, al ; je +194]  ==> mov eax, [esi + 4] ; cmp eax, [esi + 8] ; je +17e ; test eax, eax ; je +178
+ F    [je +194 ; mov eax, [esi + 4] ; cmp eax, [esi + 8] ; je +17e]  ==> test eax, eax ; je +178 ; mov [eax], edi ; add [esi + 4], 4 ; jmp +194
+ F    [cmp eax, [esi + 8] ; je +17e ; test eax, eax ; je +178]  ==> mov [eax], edi ; add [esi + 4], 4 ; jmp +194 ; push 1 ; push 1
+ F    [cmp eax, [esi + 8] ; je +17e ; test eax, eax ; je +178]  ==> add [esi + 4], 4 ; jmp +194 ; push 1 ; push 1 ; lea ecx, [esp + 0x6c]
+ F    [je +194 ; mov eax, [esi + 4] ; cmp eax, [esi + 8] ; je +17e]  ==> push 1 ; push 1 ; lea ecx, [esp + 0x6c] ; push ecx ; lea edx, [esp + 0x40]
+ F    [mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +194 // xor dl, dl ; mov edi, [eax + 4] ; mov [eax + 0x4c], ecx ; jne +194]  ==> mov ebp, [ebp + 4] ; test ebp, ebp ; jne +140 ; mov edx, [esp + 0x58] ; mov edi, [esp + 0x5c]
+ F    [call ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ ; mov ebp, [ebp + 4] ; test ebp, ebp ; jne +140]  ==> mov edx, [esp + 0x58] ; mov edi, [esp + 0x5c] ; mov ecx, [esp + 0x6c] ; mov eax, [esp + 0x1c] ; add ecx, 4
+ F    [mov ecx, [esp + 0x6c] ; mov ebp, [ecx] ; test ebp, ebp ; je +1a3]  ==> mov ecx, [esp + 0x6c] ; mov eax, [esp + 0x1c] ; add ecx, 4 ; dec eax ; mov [esp + 0x6c], ecx
+ F    [cmp ebx, edx ; lea ecx, [eax + ecx*4] ; mov [esp + 0x6c], ecx ; jge +1bd // dec eax ; mov [esp + 0x6c], ecx ; mov [esp + 0x1c], eax ; jne +130]  ==> mov eax, [esp + 0x10] ; mov ebp, [esp + 0x20] ; inc eax ; cmp eax, edi ; mov [esp + 0x10], eax
+ F    [sub ecx, ebx ; mov [esp + 0x5c], edi ; mov [esp + 0x30], ecx ; je +1d2 // je +1d2 ; mov ecx, edi ; sub ecx, eax ; je +1d2]  ==> mov eax, [esp + 0x14] ; mov edx, [esp + 0x18] ; mov ecx, [?MaxLayers@NThingMap@@3JA] ; inc eax ; add edx, 0x10
+ F    [cmp eax, ecx ; mov [esp + 0x14], eax ; mov [esp + 0x18], edx ; jl +90]  ==> mov edi, [esp + 0x38] ; mov ebx, [esp + 0x24] ; mov eax, [edi + 0x10] ; add ebx, 4 ; cmp ebx, eax
+ F    [mov eax, [ebp + 4] ; cmp eax, eax ; mov ecx, [ebp] ; jne +229]  ==> mov esi, eax ; sub esi, eax ; push esi ; push eax ; push ecx
+ C    [xor eax, eax ; cmp ecx, eax ; mov [esp + 0x2c], eax ; jle +1ed]  ==> mov [esp + 0x1c], eax ; mov [esp + 0x18], eax ; mov [esp + 0x14], 4 {?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B+4} ; mov eax, [esp + 0x14] ; mov ecx, [eax]
+ C    [mov [esp + 0x14], ebp ; mov [esp + 0x18], edi ; mov [esp + 0x1c], edx ; jl +94]  ==> mov eax, [esp + 0x14] ; mov ecx, [eax] ; mov ebp, [esp + 0x3c] ; mov eax, [esp + 0x40] ; mov edx, [esp + 0x44]
+ C    [sub ecx, ebp ; mov [esp + 0x58], edi ; mov [esp + 0x30], ecx ; je +1b1]  ==> mov ecx, edi ; sub ecx, eax ; je +1b1 ; cmp eax, edi ; mov [esp + 0x10], eax
+ C    [je +1b1 ; mov ecx, edi ; sub ecx, eax ; je +1b1]  ==> cmp eax, edi ; mov [esp + 0x10], eax ; jge +1b1 ; mov eax, [ebx + 4] ; mov ecx, [esp + 0x18]
+ C    [inc eax ; cmp eax, edi ; mov [esp + 0x10], eax ; jl +e2 // je +1b1 ; cmp eax, edi ; mov [esp + 0x10], eax ; jge +1b1]  ==> mov eax, [ebx + 4] ; mov ecx, [esp + 0x18] ; mov eax, [ecx + eax + 4] ; imul eax, [esp + 0x10] ; mov ecx, [ebx + 0x14]
+ C    [cmp ebp, edx ; lea eax, [ecx + eax*4] ; mov [esp + 0x68], eax ; jge +19c]  ==> mov ecx, [esp + 0x30] ; mov [esp + 0x24], ecx ; mov eax, [esp + 0x68] ; mov ebx, [eax] ; test ebx, ebx
+ C    [dec eax ; mov [esp + 0x68], ecx ; mov [esp + 0x24], eax ; jne +115]  ==> mov eax, [esp + 0x68] ; mov ebx, [eax] ; test ebx, ebx ; je +182 ; nop 
+ C    [mov eax, [esp + 0x68] ; mov ebx, [eax] ; test ebx, ebx ; je +182]  ==> nop  ; mov eax, [ebx] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +173
+ C    [call ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ ; mov ebx, [ebx + 4] ; test ebx, ebx ; jne +120]  ==> mov eax, [ebx] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +173 ; mov edi, [eax + 4]
+ C    [mov eax, [ebx] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +173]  ==> mov edi, [eax + 4] ; mov [eax + 0x4c], ecx ; xor cl, cl ; jne +173 ; mov ecx, [esp + 0x64]
+ C    [mov edi, [eax + 4] ; mov [eax + 0x4c], ecx ; xor cl, cl ; jne +173]  ==> mov ecx, [esp + 0x64] ; push edi ; call ??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z ; test al, al ; je +173
+ C    [push edi ; call ??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z ; test al, al ; je +173]  ==> mov eax, [esi + 4] ; cmp eax, [esi + 8] ; mov [esp + 0x34], edi ; je +15d ; test eax, eax
+ C    [mov eax, [esi + 4] ; cmp eax, [esi + 8] ; mov [esp + 0x34], edi ; je +15d]  ==> test eax, eax ; je +157 ; mov [eax], edi ; add [esi + 4], 4 ; jmp +173
+ C    [mov [esp + 0x34], edi ; je +15d ; test eax, eax ; je +157]  ==> mov [eax], edi ; add [esi + 4], 4 ; jmp +173 ; push 1 ; push 1
+ C    [mov [esp + 0x34], edi ; je +15d ; test eax, eax ; je +157]  ==> add [esi + 4], 4 ; jmp +173 ; push 1 ; push 1 ; lea edx, [esp + 0x68]
+ C    [mov eax, [esi + 4] ; cmp eax, [esi + 8] ; mov [esp + 0x34], edi ; je +15d]  ==> push 1 ; push 1 ; lea edx, [esp + 0x68] ; push edx ; lea ecx, [esp + 0x40]
+ C    [mov eax, [ebx] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +173 // mov edi, [eax + 4] ; mov [eax + 0x4c], ecx ; xor cl, cl ; jne +173]  ==> mov ebx, [ebx + 4] ; test ebx, ebx ; jne +120 ; mov edi, [esp + 0x58] ; mov edx, [esp + 0x54]
+ C    [call ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ ; mov ebx, [ebx + 4] ; test ebx, ebx ; jne +120]  ==> mov edi, [esp + 0x58] ; mov edx, [esp + 0x54] ; mov ecx, [esp + 0x68] ; mov eax, [esp + 0x24] ; add ecx, 4
+ C    [mov eax, [esp + 0x68] ; mov ebx, [eax] ; test ebx, ebx ; je +182]  ==> mov ecx, [esp + 0x68] ; mov eax, [esp + 0x24] ; add ecx, 4 ; dec eax ; mov [esp + 0x68], ecx
+ C    [cmp ebp, edx ; lea eax, [ecx + eax*4] ; mov [esp + 0x68], eax ; jge +19c // dec eax ; mov [esp + 0x68], ecx ; mov [esp + 0x24], eax ; jne +115]  ==> mov eax, [esp + 0x10] ; mov ebx, [esp + 0x28] ; inc eax ; cmp eax, edi ; mov [esp + 0x10], eax
+ C    [sub ecx, ebp ; mov [esp + 0x58], edi ; mov [esp + 0x30], ecx ; je +1b1 // je +1b1 ; mov ecx, edi ; sub ecx, eax ; je +1b1]  ==> mov eax, [esp + 0x2c] ; mov ebp, [esp + 0x14] ; mov edi, [esp + 0x18] ; mov edx, [esp + 0x1c] ; mov ecx, [?MaxLayers@NThingMap@@3JA]
+ C    [mov [esp + 0x14], ebp ; mov [esp + 0x18], edi ; mov [esp + 0x1c], edx ; jl +94]  ==> mov ebp, [esp + 0x38] ; mov eax, [esp + 0x20] ; mov ecx, [ebp + 0x10] ; lea edi, [ebp + 0xc] ; add eax, 4
+ C    [mov eax, [edi + 4] ; cmp eax, eax ; mov ecx, [edi] ; jne +21c]  ==> mov esi, eax ; sub esi, eax ; push esi ; push eax ; push ecx
+== 00440260 00440d70 STAND-IN same? ??$__copy@PAVCEnginePrimitiveHandle@@PAV1@H@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABUrandom_ | calls: Fable.exe - / copy 0043f9b0*1; places: Fable.exe 4 c / copy -; jumps: 10 / 2 | inside: 0043f9b0 15 of 15 blocks not run
+ F    [cmp ecx, ebx ; je +2b ; cmp [ecx + 4], 1 ; jne +2b]  ==> mov eax, [ecx] ; push esi ; call [eax + 0xc] ; mov ecx, [esi + 4] ; cmp ecx, ebx
+ F    [cmp ecx, ebx ; je +3f ; dec [ecx + 4] ; jne +3c]  ==> mov edx, [ecx] ; call [edx + 4] ; mov [esi + 4], ebx ; mov [esi + 4], ebx ; mov eax, [edi]
+ F    [cmp ecx, eax ; je +67 ; cmp ecx, ebx ; je +5b]  ==> dec [ecx + 4] ; jne +58 ; mov eax, [ecx] ; call [eax + 4] ; mov [esi + 4], ebx
+ F    [cmp ecx, ebx ; je +5b ; dec [ecx + 4] ; jne +58]  ==> mov eax, [ecx] ; call [eax + 4] ; mov [esi + 4], ebx ; mov eax, [edi] ; cmp eax, ebx
+ F    [cmp ecx, ebx ; je +5b ; dec [ecx + 4] ; jne +58]  ==> mov [esi + 4], ebx ; mov eax, [edi] ; cmp eax, ebx ; mov [esi + 4], eax ; je +67
+== 00440590 005813bc same? ?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z | calls: Fable.exe 00bfeae6*1 / copy NONE:?__copy_trivial@std@@YAPAXPBX0PAX@Z*1; jumps: 1 / 0
+ F    [mov edi, ecx ; mov esi, [edi + 4] ; cmp esi, eax ; jne +1b]  ==> push ebx ; mov ebx, [esp + 0x10] ; sub esi, eax ; push esi ; push eax
+== 004408a0 0057e2f1 STAND-IN same? ?_M_insert_overflow@?$vector@MV?$allocator@M@std@@@std@@IAEXPAMABMABU__true_type@2@I_N@Z | calls: Fable.exe 00bfea0e*1 00bfeae6*2 / copy NONE:??$fill_n@PAMIM@std@@YAPAMPAMIABM@Z*1 NONE:?__copy_trivial@std@@YAPAXPBX0PAX@Z*2 NONE:?allocate@?$a
+ F    [push ebx ; mov ebx, [esp + 0x18] ; cmp ebx, eax ; jne +61]  ==> mov esi, ebx ; sub esi, eax ; push esi ; push eax ; push ecx
+ F    [jne +ac ; mov esi, [ebp + 4] ; cmp esi, ebx ; je +ac]  ==> sub esi, ebx ; push esi ; push ebx ; push eax ; call _memmove
+ F    [mov eax, [ebp] ; test eax, eax ; pop ebx ; je +bd]  ==> mov eax, [esp + 0x20] ; mov ecx, [esp + 0xc] ; mov [ebp + 4], edi ; pop edi ; lea edx, [eax + ecx*4]
+ C    [mov [ebp + 0x14], eax ; mov eax, [esi] ; test eax, eax ; je +75]  ==> mov eax, [ebp - 4] ; mov ecx, [ebp + 0x14] ; mov [esi], eax ; lea eax, [eax + edi*4] ; pop edi
+== 00440990 004ff080 STAND-IN same? ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z | calls: Fable.exe 00bfeae6*2 / copy NONE:?CopyTrivial@@YAPAJPBJ0PAJ@Z*2; places: Fable.exe - / copy 4 8; jumps: 8 / 6
+ F    [push ebx ; mov ebx, [esp + 0x18] ; cmp ebx, eax ; jne +61]  ==> mov esi, ebx ; sub esi, eax ; push esi ; push eax ; push ecx
+ F    [mov cl, byte ptr [esp + 0x28] ; test cl, cl ; mov edi, eax ; jne +ac]  ==> mov esi, [ebp + 4] ; cmp esi, ebx ; je +ac ; sub esi, ebx ; push esi
+ F    [jne +ac ; mov esi, [ebp + 4] ; cmp esi, ebx ; je +ac]  ==> sub esi, ebx ; push esi ; push ebx ; push eax ; call _memmove
+ C    [jne +50 ; mov al, byte ptr [esp + 0x24] ; test al, al ; jne +72]  ==> mov ecx, [edi + 4] ; mov edx, [esp + 0x14] ; mov eax, esi ; call {own}?CopyTrivial@@YAPAJPBJ0PAJ@Z ; mov esi, eax
+== 00440990 005b48a2 STAND-IN same? ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z | calls: Fable.exe 00bfeae6*2 / copy NONE:??$fill_n@PAJIJ@std@@YAPAJPAJIABJ@Z*1 NONE:?__copy_trivial@std@@YAPAXPBX0PAX@Z*2; constants: Fable.exe 4 / cop
+ F    [push ebx ; mov ebx, [esp + 0x18] ; cmp ebx, eax ; jne +61]  ==> mov esi, ebx ; sub esi, eax ; push esi ; push eax ; push ecx
+ F    [jne +ac ; mov esi, [ebp + 4] ; cmp esi, ebx ; je +ac]  ==> sub esi, ebx ; push esi ; push ebx ; push eax ; call _memmove
+ F    [mov eax, [ebp] ; test eax, eax ; pop ebx ; je +bd]  ==> mov eax, [esp + 0x20] ; mov ecx, [esp + 0xc] ; mov [ebp + 4], edi ; pop edi ; lea edx, [eax + ecx*4]
+ C    [mov [ebp + 0x14], eax ; mov eax, [esi] ; test eax, eax ; je +79]  ==> mov eax, [ebp + 0x14] ; mov [esi + 4], eax ; lea eax, [ebx + edi*4] ; pop edi ; mov [esi], ebx
+== 00440990 007345d0 STAND-IN same? ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z | places: Fable.exe - / copy 4 8
+ F    [push ebx ; mov ebx, [esp + 0x18] ; cmp ebx, eax ; jne +61]  ==> mov esi, ebx ; sub esi, eax ; push esi ; push eax ; push ecx
+ F    [mov cl, byte ptr [esp + 0x28] ; test cl, cl ; mov edi, eax ; jne +ac]  ==> mov esi, [ebp + 4] ; cmp esi, ebx ; je +ac ; sub esi, ebx ; push esi
+ F    [jne +ac ; mov esi, [ebp + 4] ; cmp esi, ebx ; je +ac]  ==> sub esi, ebx ; push esi ; push ebx ; push eax ; call _memmove
+ C    [mov eax, [ebx] ; mov esi, [esp + 0x18] ; sub esi, eax ; je +5c]  ==> push esi ; push eax ; push ebp ; call _memmove ; add esp, 0xc
+ C    [call _memmove ; add esp, 0xc ; add eax, esi ; jmp +5e]  ==> test edi, edi ; jbe +72 ; mov edx, [esp + 0x1c] ; mov ecx, edi ; mov esi, [edx]
+ C    [mov cl, byte ptr [esp + 0x28] ; test cl, cl ; mov edi, eax ; jne +96]  ==> mov esi, [ebx + 4] ; mov ecx, [esp + 0x18] ; sub esi, ecx ; je +96 ; push esi
+ C    [mov esi, [ebx + 4] ; mov ecx, [esp + 0x18] ; sub esi, ecx ; je +96]  ==> push esi ; push ecx ; push eax ; call _memmove ; mov edi, eax
+== 004428f0 005813bc same? ?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z | calls: Fable.exe 00bfeae6*1 / copy 00440590*1; jumps: 2 / 1 | inside: 00440590 3 of 3 blocks not run
+ F    [jae +42 ; cmp eax, eax ; lea ecx, [esi + edx*4] ; jne +29]  ==> mov esi, eax ; sub esi, eax ; push esi ; push eax ; push ecx
+== 00450ccc 006860f0 STAND-IN same? ??0?$_Vector_base@_NV?$allocator@_N@std@@@std@@QAE@IABV?$allocator@_N@1@@Z | form
+== 00451583 00a8b990 same? ??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z | calls: Fable.exe 00450ccc*1 / copy 00bfea0e*1; places: Fable.exe - / copy 8; jumps: 2 / 3
+== 00454886 007fecb0 STAND-IN same? ??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z | calls: Fable.exe 00440080*1 0045493e*1 00454961*1 00bfeae6*2 / copy 00bfea0e*1 00bfea14*1 NONE:?CopyTrivial@@YAPAJPBJ0PAJ@Z*3 | inside: 00440080 3 of 3 blocks not run; 0045493e 4 of 4 blocks not run; 00454961 4 of 4 blocks not run
+ F    [sar ebx, 2 ; sar eax, 2 ; cmp ebx, eax ; jbe +4b]  ==> push edx ; push ecx ; push ebx ; mov ecx, esi ; call ??$_M_allocate_and_copy@PBJ@?$vector@JV?$allocator@J@std@@@std@@IAEPAJIPBJ0@Z
+ F    [cmp eax, ebx ; jb +6a ; cmp edx, ecx ; je +a7]  ==> sub edx, ecx ; push edx ; push ecx ; push edi ; call _memmove
+ F    [sub eax, edi ; sar eax, 2 ; cmp eax, ebx ; jb +6a]  ==> lea eax, [ecx + eax*4] ; cmp eax, ecx ; je +7e ; sub eax, ecx ; push eax
+ F    [jmp +a7 ; lea eax, [ecx + eax*4] ; cmp eax, ecx ; je +7e]  ==> sub eax, ecx ; push eax ; push ecx ; push edi ; call _memmove
+ F    [jmp +a7 ; lea eax, [ecx + eax*4] ; cmp eax, ecx ; je +7e]  ==> mov edx, [ebp + 8] ; xor eax, eax ; lea edi, [ebp - 1] ; stosb byte ptr es:[edi], al ; mov al, byte ptr [ebp - 1]
+ C    [sar edi, 2 ; sar ebp, 2 ; cmp edi, ebp ; jbe +7b]  ==> test edi, edi ; je +44 ; lea eax, [edi*4] ; push eax ; call _malloc
+ C    [cmp edi, ebp ; jbe +7b ; test edi, edi ; je +44]  ==> lea eax, [edi*4] ; push eax ; call _malloc ; add esp, 4 ; mov ebp, eax
+ C    [cmp edi, ebp ; jbe +7b ; test edi, edi ; je +44]  ==> xor ebp, ebp ; mov ecx, [ebx + 4] ; mov edx, [ebx] ; mov eax, ebp ; call {own}?CopyTrivial@@YAPAJPBJ0PAJ@Z
+ C    [call _malloc ; add esp, 4 ; mov ebp, eax ; jmp +46]  ==> mov ecx, [ebx + 4] ; mov edx, [ebx] ; mov eax, ebp ; call {own}?CopyTrivial@@YAPAJPBJ0PAJ@Z ; mov eax, [esi]
+ C    [call {own}?CopyTrivial@@YAPAJPBJ0PAJ@Z ; mov eax, [esi] ; test eax, eax ; je +61]  ==> push eax ; call _free ; add esp, 4 ; mov edx, ebp ; lea ecx, [ebp + edi*4]
+ C    [call {own}?CopyTrivial@@YAPAJPBJ0PAJ@Z ; mov eax, [esi] ; test eax, eax ; je +61]  ==> mov edx, ebp ; lea ecx, [ebp + edi*4] ; lea eax, [edx + edi*4] ; pop edi ; mov [esi], ebp
+ C    [sub ebp, eax ; sar ebp, 2 ; cmp ebp, edi ; jae +9c]  ==> shl ebp, 2 ; lea ecx, [edx + ebp] ; call {own}?CopyTrivial@@YAPAJPBJ0PAJ@Z ; mov edx, [ebx] ; mov eax, [esi + 4]
+== 0045c2a2 0045c212 same? ?_M_create_node@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pai | calls: Fable.exe - / copy NONE:??$_Construct@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U12@@std@@YAXP; places: Fable.exe 4 / copy -; jumps: 1 / 0
+ F    [pop ecx ; lea ecx, [eax + 0x10] ; test ecx, ecx ; je +25]  ==> ret 4
+== 0045d901 0045d871 STAND-IN same? ?_M_create_node@?$_Rb_tree@W4ETargetingType@@U?$pair@$$CBW4ETargetingType@@M@std@@U?$_Select1st | form
+ F    [pop ecx ; lea ecx, [eax + 0x10] ; test ecx, ecx ; je +1f]  ==> ret 4
+ C    [pop ecx ; lea ecx, [eax + 0x10] ; test ecx, ecx ; je +21]  ==> pop ebp ; ret 4
+== 00461cf3 00465dbc same? ?_M_create_node@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWe | form
+ F    [pop ecx ; lea ecx, [eax + 0x10] ; test ecx, ecx ; je +17]  ==> ret 4
+ C    [pop ecx ; lea ecx, [eax + 0x10] ; test ecx, ecx ; je +19]  ==> pop ebp ; ret 4
+== 004649a3 00b21a50 same? ?_M_fill_insert@?$vector@KV?$allocator@K@std@@@std@@QAEXPAKIABK@Z | calls: Fable.exe 00464aab*2 / copy 00bfeae6*2 NONE:??$fill@PAKK@std@@YAXPAK0ABK@Z*2; constants: Fable.exe 4 / copy -; jumps: 9 / 6 | inside: 00464aab 1 of 4 blocks not run
+ F    [cmp ecx, edx ; mov [ebp - 4], eax ; mov [ebp + 0xc], ecx ; jbe +9a]  ==> xor eax, eax ; lea edi, [ebp + 0x13] ; stosb byte ptr es:[edi], al ; mov al, byte ptr [ebp + 0x13] ; mov byte ptr [ebp + 0x13], al
+ F    [mov esi, [ebp + 8] ; sub edi, esi ; test edi, edi ; jle +81]  ==> push edi ; push esi ; sub ebx, edi ; push ebx ; call _memmove
+ F    [mov esi, [ebp + 8] ; sub edi, esi ; test edi, edi ; jle +81]  ==> mov ecx, [ebp + 0xc] ; add ecx, esi ; cmp esi, ecx ; mov eax, esi ; je +101
+ F    [mov [eax], edx ; add eax, 4 ; cmp eax, ecx ; jne +8c // add ecx, esi ; cmp esi, ecx ; mov eax, esi ; je +101]  ==> mov edx, [ebp - 4] ; mov [eax], edx ; add eax, 4 ; cmp eax, ecx ; jne +8c
+ F    [mov [eax], edx ; add eax, 4 ; cmp eax, ecx ; jne +8c]  ==> jmp +101 ; sub edx, ecx ; je +a4 ; mov ecx, edx ; mov edi, ebx
+ F    [mov [eax], ecx ; add eax, 4 ; cmp eax, ebx ; jne +da // add [esi + 4], eax ; mov eax, [ebp + 8] ; cmp eax, ebx ; je +101]  ==> mov ecx, [ebp - 4] ; mov [eax], ecx ; add eax, 4 ; cmp eax, ebx ; jne +da
+ F    [mov [eax], ecx ; add eax, 4 ; cmp eax, ebx ; jne +da]  ==> jmp +101 ; xor eax, eax ; push eax ; lea edi, [ebp + 0xf] ; push edx
+ C    [mov esi, [ebx + 4] ; mov [esp + 0x18], eax ; mov [esp + 0x14], edx ; jbe +a5]  ==> lea eax, [edi*4] ; mov edi, esi ; sub edi, eax ; cmp esi, edi ; mov [esp + 0x1c], eax
+ C    [sub edi, eax ; cmp esi, edi ; mov [esp + 0x1c], eax ; je +6b]  ==> mov eax, esi ; sub eax, edi ; push eax ; push edi ; push esi
+ C    [sub edi, eax ; cmp esi, edi ; mov [esp + 0x1c], eax ; je +6b]  ==> mov ecx, [ebx + 4] ; sub edi, ebp ; add ecx, eax ; sar edi, 2 ; lea eax, [edi*4]
+ C    [mov ecx, edi ; sub ecx, edx ; mov [esp + 0x1c], ecx ; je +b7]  ==> mov edi, [ebx + 4] ; lea eax, [ecx*4] ; add edi, eax ; cmp esi, ebp ; mov [ebx + 4], edi
+ C    [cmp esi, ebp ; mov [ebx + 4], edi ; mov eax, edi ; je +df]  ==> mov ecx, esi ; sub ecx, ebp ; push ecx ; push ebp ; push eax
+== 00464ace 005178a0 same? ?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z | places: Fable.exe 4 8 / copy -
+ F    [mov eax, [esi] ; mov edi, [ebp + 8] ; cmp edi, eax ; jne +4c]  ==> sub edi, eax ; push edi ; push eax ; push [ebp - 4] ; call _memmove
+ F    [jne +64 ; cmp byte ptr [ebp + 0x18], 0 ; mov edi, eax ; jne +9a]  ==> mov ecx, [esi + 4] ; cmp ecx, [ebp + 8] ; je +9a ; mov ebx, ecx ; sub ebx, [ebp + 8]
+ F    [jne +9a ; mov ecx, [esi + 4] ; cmp ecx, [ebp + 8] ; je +9a]  ==> mov ebx, ecx ; sub ebx, [ebp + 8] ; push ebx ; push [ebp + 8] ; push eax
+ C    [push ebx ; mov ebx, [esp + 0x18] ; cmp ebx, eax ; jne +61]  ==> mov esi, ebx ; sub esi, eax ; push esi ; push eax ; push ecx
+ C    [mov cl, byte ptr [esp + 0x28] ; test cl, cl ; mov edi, eax ; jne +ac]  ==> mov esi, [ebp + 4] ; cmp esi, ebx ; je +ac ; sub esi, ebx ; push esi
+ C    [jne +ac ; mov esi, [ebp + 4] ; cmp esi, ebx ; je +ac]  ==> sub esi, ebx ; push esi ; push ebx ; push eax ; call _memmove
+== 00466255 004661c5 same? ?_M_create_node@?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharS | calls: Fable.exe 0099ec30*1 / copy NONE:??0?$pair@$$CBJVCCharString@@@std@@QAE@ABU01@@Z*1; constants: Fable.exe 4 / copy -; places: Fable.exe 4 / copy | inside: 0099ec30 1 of 6 blocks not run
+== 004676ef 00ac2be0 same? ?_M_fill_insert@?$vector@_NV?$allocator@_N@std@@@std@@QAEXPA_NIAB_N@Z | calls: Fable.exe 0046780e*2 / copy 00685430*2 00bfeae6*2 | inside: 00685430 5 of 5 blocks not run; 0046780e 1 of 4 blocks not run
+ F    [mov byte ptr [ebp + 0x13], al ; mov [ebp - 4], ecx ; mov [ebp - 8], edx ; jbe +a3]  ==> xor eax, eax ; lea edi, [ebp + 0xf] ; stosb byte ptr es:[edi], al ; mov al, byte ptr [ebp + 0xf] ; mov byte ptr [ebp + 0xf], al
+ F    [sub eax, edi ; sub eax, ebx ; test eax, eax ; jle +77]  ==> push eax ; sub ecx, eax ; push edi ; push ecx ; call _memmove
+ F    [sub eax, edi ; sub eax, ebx ; test eax, eax ; jle +77]  ==> lea ecx, [edi + ebx] ; cmp edi, ecx ; je +118 ; mov al, byte ptr [ebp + 0x13] ; mov bl, al
+ F    [add esp, 0xc ; lea ecx, [edi + ebx] ; cmp edi, ecx ; je +118]  ==> mov al, byte ptr [ebp + 0x13] ; mov bl, al ; mov bh, bl ; sub ecx, edi ; mov edx, ecx
+ F    [sub eax, ecx ; cmp eax, ebx ; push edi ; jb +ff]  ==> xor eax, eax ; push eax ; lea edi, [ebp + 0xf] ; push ebx ; stosb byte ptr es:[edi], al
+ C    [mov ebp, [edi + 4] ; mov byte ptr [esp + 0x20], al ; mov [esp + 0x1c], edx ; jbe +82]  ==> mov eax, ebp ; sub eax, esi ; cmp ebp, eax ; je +55 ; mov edx, ebp
+ C    [mov eax, ebp ; sub eax, esi ; cmp ebp, eax ; je +55]  ==> mov edx, ebp ; sub edx, eax ; push edx ; push eax ; push ebp
+ C    [mov eax, ebp ; sub eax, esi ; cmp ebp, eax ; je +55]  ==> add [edi + 4], esi ; mov eax, ebp ; sub eax, ebx ; sub eax, esi ; push eax
+ C    [ret 0xc ; mov ecx, esi ; sub ecx, edx ; je +b0]  ==> mov eax, [edi + 4] ; sub esi, edx ; add eax, esi ; cmp ebp, ebx ; mov [edi + 4], eax
+ C    [add eax, esi ; cmp ebp, ebx ; mov [edi + 4], eax ; je +d1]  ==> mov ecx, ebp ; sub ecx, ebx ; push ecx ; push ebx ; push eax
+ C    [mov ecx, [esp + 0x18] ; sub eax, edx ; cmp eax, esi ; jb +ef]  ==> mov edx, [esp + 0x10] ; push 0 ; push esi ; lea eax, [esp + 0x18] ; push eax
+== 00467831 00ac2be0 same? ?_M_insert_overflow@?$vector@_NV?$allocator@_N@std@@@std@@IAEXPA_NAB_NABU__true_type@2@I_N@Z | places: Fable.exe 4 8 / copy -
+ F    [mov ebx, [ecx] ; add ebx, eax ; mov [ebp - 8], ebx ; je +32]  ==> and [ebp - 4], 0 ; mov eax, [esi] ; mov edi, [ebp + 8] ; cmp edi, eax ; jne +44
+ F    [mov eax, [esi] ; mov edi, [ebp + 8] ; cmp edi, eax ; jne +44]  ==> sub edi, eax ; push edi ; push eax ; push [ebp - 4] ; call _memmove
+ F    [jne +90 ; mov ecx, [esi + 4] ; cmp ecx, [ebp + 8] ; je +90]  ==> mov ebx, ecx ; sub ebx, [ebp + 8] ; push ebx ; push [ebp + 8] ; push eax
+ C    [mov ecx, [ecx] ; add ecx, eax ; mov [esp + 8], ecx ; je +3c]  ==> mov [esp + 0x1c], 0 ; mov ecx, [esp + 0x1c] ; mov eax, [ebp] ; push ebx ; mov ebx, [esp + 0x14]
+ C    [mov ebx, [esp + 0x14] ; cmp ebx, eax ; push esi ; jne +59]  ==> mov esi, ebx ; sub esi, eax ; push esi ; push eax ; push ecx
+ C    [jne +9e ; mov esi, [ebp + 4] ; cmp esi, ebx ; je +9e]  ==> sub esi, ebx ; push esi ; push ebx ; push eax ; call _memmove
+== 00485d1a 00771de0 same? ?clear@?$vector@JV?$allocator@J@std@@@std@@QAEXXZ | calls: Fable.exe 00440590*1 / copy 00bfeae6*1; jumps: 0 / 1 | inside: 00440590 1 of 3 blocks not run
+ C    [mov eax, [edi + 4] ; cmp eax, eax ; mov ecx, [edi] ; jne +11]  ==> push esi ; mov esi, eax ; sub esi, eax ; push esi ; push eax
+== 00485dbc 00574576 same? ?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@st | calls: Fable.exe 00405ba0*2 0048514c*1 00bfea0e*1 / copy NONE:??$fill_n@PAPAVCComponent@NUISystem@@IPAV12@@std@@YAPAPAVCComponent@NUISyst NONE:?__copy | inside: 00405ba0 1 of 3 blocks not run
+== 00485dbc 00577216 same? ?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@st | calls: Fable.exe 00405ba0*2 0048514c*1 / copy NONE:??$fill_n@PAPAVCComponent@NUISystem@@IPAV12@@std@@YAPAPAVCComponent@NUISyst NONE:?__copy_trivial@st | inside: 00405ba0 1 of 3 blocks not run
+== 00485dbc 0054d170 same? ?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@st | calls: Fable.exe 00405ba0*2 0048514c*1 / copy 00bfeae6*2; constants: Fable.exe - / copy 4; places: Fable.exe 4 8 / copy -; jumps: 4 / 8 | inside: 00405ba0 1 of 3 blocks not run
+ F    [call ??$fill_n@PAPAVCComponent@NUISystem@@IPAV12@@std@@YIPAPAVCComponent@NUISystem@@PAPAV12@IABQAV12@@Z ; cmp byte ptr [ebp + 0x18], 0 ; mov [ebp + 0x14], eax ; jne +67]  ==> mov edx, [esi + 4] ; mov ecx, [ebp + 8] ; push eax ; call ?__copy_trivial@std@@YIPAXPBX0PAX@Z ; mov [ebp + 0x14], eax
+ C    [push ebx ; mov ebx, [esp + 0x18] ; cmp ebx, eax ; jne +61]  ==> mov esi, ebx ; sub esi, eax ; push esi ; push eax ; push ecx
+ C    [mov cl, byte ptr [esp + 0x28] ; test cl, cl ; mov edi, eax ; jne +ac]  ==> mov esi, [ebp + 4] ; cmp esi, ebx ; je +ac ; sub esi, ebx ; push esi
+ C    [jne +ac ; mov esi, [ebp + 4] ; cmp esi, ebx ; je +ac]  ==> sub esi, ebx ; push esi ; push ebx ; push eax ; call _memmove
+== 00486189 00522530 same? ?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z | calls: Fable.exe 00485b18*1 / copy 00bfeae6*1; jumps: 1 / 2
+ C    [jae +3e ; add ecx, edx ; cmp eax, eax ; jne +25]  ==> mov esi, eax ; sub esi, eax ; push esi ; push eax ; push ecx
+== 0049b480 0049a0b0 same? ?_M_insert_overflow@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@IAEXPAVCTexture@@AB | calls: Fable.exe 0049ad70*1 / copy NONE:??$__uninitialized_copy@PAVCTexture@@PAV1@@std@@YAPAVCTexture@@PAV1@00ABU__ | inside: 0049ad70 4 of 6 blocks not run
+ F    [mov eax, [ebx] ; test eax, eax ; pop edi ; je +fe]  ==> mov eax, [esp + 0x20] ; mov ecx, [esp + 0xc] ; pop esi ; mov [ebx + 4], ebp ; lea edx, [eax + ecx*8]
+ C    [mov eax, [ebx] ; test eax, eax ; pop edi ; je +fe]  ==> mov eax, [esp + 0x20] ; mov edx, [esp + 0xc] ; mov [ebx], eax ; pop esi ; mov [ebx + 4], ebp
+== 004ac140 005ad305 same? ??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ | calls: Fable.exe 004a9cb0*1 / copy 004ab570*1; places: Fable.exe 4 8 c / copy -; jumps: 2 / 1 | inside: 004ab570 3 of 3 blocks not run
+== 004ac380 00501450 same? ?insert_unique@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharStrin | calls: Fable.exe 00429950*2 004abc70*1 / copy 0042a990*2; constants: Fable.exe - / copy 10; jumps: 12 / 6 | inside: 0042a990 6 of 6 blocks not run; 00429950 1 of 9 blocks not run
+== 004ac380 009c47a0 same? ?insert_unique@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharStrin | calls: Fable.exe 004abc70*1 / copy -
+== 004ac940 008ddad0 same? ?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPoin | calls: Fable.exe 004aa140*2 004aa190*1 00bfea14*1 / copy 004ac1d0*1 NONE:??$__uninitialized_copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@@std@@YAPA N | inside: 004ac1d0 6 of 6 blocks not run
+== 004acb50 0057c4f1 same? ??$GetTCDriver@VCTCDParticleEmitter@@@CThing@@QAE_NPAPAVCTCDParticleEmitter@@@Z | calls: Fable.exe - / copy 00410de0*1; constants: Fable.exe 8 / copy 4b; places: Fable.exe 28 / copy 20 | inside: 00410de0 3 of 3 blocks not run
+== 004bb400 004b5080 same? ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQues | calls: Fable.exe 004b8210*2 004b8260*1 004b93e0*1 / copy NONE:??$__destroy_aux@PAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersist NONE:??$__un
+ F    [mov edi, eax ; jne +b4 ; test edi, edi ; je +af]  ==> add edi, 0xc ; jmp +c7 ; mov ecx, [esp + 0x20] ; lea eax, [esp + 0x2c] ; push eax
+ F    [call ??$__destroy_aux@PAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@ ; mov eax, [esi] ; test eax, eax ; je +101]  ==> lea ecx, [ebx + ebx*2] ; mov [esi + 4], edi ; lea edx, [ebp + ecx*4] ; pop edi ; mov [esi], ebp
+ C    [cmp eax, 1 ; jne +b9 ; test edi, edi ; je +b4]  ==> add edi, 0xc ; jmp +cf ; mov edx, [esp + 0x20] ; lea ecx, [esp + 0x2c] ; push ecx
+ C    [mov eax, [esi] ; add esp, 0xc ; test eax, eax ; je +113]  ==> lea eax, [ebx + ebx*2] ; mov [esi + 4], edi ; lea ecx, [ebp + eax*4] ; pop edi ; mov [esi], ebp
+== 004e1b5d 004ee23f same? ?erase@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VC | calls: Fable.exe 004dbe8e*1 / copy NONE:??$_Destroy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@
+== 004e4bee 004e9299 same? ?_M_create_node@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VC | calls: Fable.exe - / copy NONE:??$_Construct@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSe; places: Fable.exe 4 8 / copy -; jumps: 1 /
+ F    [pop ecx ; lea ecx, [eax + 0x10] ; test ecx, ecx ; je +25]  ==> ret 4
+== 004e63e0 00801ec0 same? ?insert_unique@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1s | calls: Fable.exe 004294e2*1 / copy 004e6466*1 00801340*1 | inside: 00801340 11 of 11 blocks not run; 004294e2 1 of 11 blocks not run
+== 004e6e0c 006dc970 same? ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Select1st@U?$pair@$$CBJVCCo | calls: Fable.exe 004e3625*1 / copy 00450903*1 00bfea14*1; places: Fable.exe 10 / copy 14 18 4; jumps: 2 / 4 | inside: 004e3625 1 of 3 blocks not run
+== 004f9408 006dbd90 same? ??0?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAtt | calls: Fable.exe 004f9450*1 / copy 00bfea0e*1; places: Fable.exe - / copy 8; jumps: 2 / 4
+ F    [mov eax, [edi] ; jmp +39 ; test eax, eax ; je +33]  ==> add esi, 8 ; add eax, 8 ; cmp esi, ecx ; jne +25 ; mov [edi + 4], eax
+ C    [cmp ecx, edx ; je +6b ; test eax, eax ; je +61]  ==> add ecx, 8 ; add eax, 8 ; cmp ecx, edx ; jne +53 ; mov [esi + 4], eax
+== 004f9763 006dcb20 same? ?_M_create_node@?$_Rb_tree@JU?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Select1st@U?$pair@$$C | calls: Fable.exe 004f9784*1 / copy 004f97b3*1; places: Fable.exe - / copy 4 c
+ C    [lea eax, [ebx + 0x10] ; add esp, 4 ; test eax, eax ; je +3a]  ==> mov eax, ebx ; pop ebx ; ret 4
+== 0050f550 004fbf60 STAND-IN same? ?Reset@?$CCountedPointer@VCAFile@@@@QAEXPAVCAFile@@@Z | jumps: 4 / 3
+ F    [call ??2@YAPAXI@Z ; add esp, 4 ; test eax, eax ; je +5e]  ==> xor eax, eax ; mov [esi + 4], eax ; pop esi ; ret 4
+== 00512da0 005ad305 same? ?insert_unique@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair | calls: Fable.exe 0050e190*1 00511430*1 / copy 004294e2*1 | inside: 004294e2 11 of 11 blocks not run; 0050e190 2 of 11 blocks not run
+== 00513a80 0059400c STAND-IN same? ??$__uninitialized_fill_n@PAU?$pair@JJ@std@@IU12@@std@@YIPAU?$pair@JJ@0@PAU10@IABU10@ABU__false | form
+ F    [push esi ; jmp +10 ; test eax, eax ; je +1e]  ==> add eax, 8 ; dec edx ; jne +10 ; pop esi ; ret 8
+ C    [mov ecx, [ebp + 8] ; push esi ; test eax, eax ; je +1b]  ==> add eax, 8 ; dec edx ; jne +d ; pop esi ; pop ebp
+== 00514c10 009c8990 STAND-IN same? ?insert_unique@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE?AU?$pair | calls: Fable.exe 0050e130*1 00513940*1 / copy 004294e2*1 | inside: 004294e2 11 of 11 blocks not run; 0050e130 3 of 11 blocks not run
+== 00515fa0 0051cbb0 same? ?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatMapHeader5@@VCOldFileFormatMapHeader4@@@@SIJJJ@Z | calls: Fable.exe - / copy NONE:?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatMapHeader3@@VCOldFileFormatM; constants: Fable.exe 2 3 / copy -; jumps: 
+ F    [cmp ecx, 5 ; jne +15]  ==> cmp edx, 0x8416 ; mov eax, edx ; ja +14 ; mov eax, 0x8416 ; ret 
+ F    [jne +15 ; cmp edx, 0x8416 ; mov eax, edx ; ja +14]  ==> ret  ; cmp ecx, 4 ; jne +28 ; cmp edx, 0x840e ; ja +4a
+ F    [mov eax, 0x8416 ; ret  ; cmp ecx, 4 ; jne +28]  ==> cmp edx, 0x840e ; ja +4a ; mov eax, 0x8416 ; ret  ; cmp ecx, 3
+ F    [cmp ecx, 4 ; jne +28 ; cmp edx, 0x840e ; ja +4a]  ==> mov eax, 0x8416 ; ret  ; cmp ecx, 3 ; jne +38 ; cmp edx, 5
+ F    [mov eax, 0x8416 ; ret  ; cmp ecx, 2 ; je +2d // mov eax, 0x8416 ; ret  ; cmp ecx, 3 ; jne +38]  ==> cmp edx, 5 ; ja +42 ; mov eax, 0x8416 ; ret  ; cmp ecx, 2
+ F    [cmp ecx, 3 ; jne +38 ; cmp edx, 5 ; ja +42]  ==> mov eax, 0x8416 ; ret  ; cmp ecx, 2 ; je +2d ; cmp edx, 5
+ F    [cmp ecx, 4 ; je +61 ; cmp edx, 5 ; ja +61]  ==> mov edx, 0x840e ; mov eax, edx ; ret 
+ C    [mov edi, ecx ; cmp edi, 5 ; mov esi, edx ; jne +1d]  ==> cmp esi, 0x8416 ; mov eax, esi ; ja +1a ; mov eax, 0x8416 ; pop edi
+ C    [jne +1d ; cmp esi, 0x8416 ; mov eax, esi ; ja +1a]  ==> pop edi ; pop esi ; ret  ; cmp edi, 4 ; jne +2e
+ C    [pop esi ; ret  ; cmp edi, 4 ; jne +2e]  ==> cmp esi, 0x840e ; jbe +15 ; mov eax, esi ; jmp +3e ; mov edx, esi
+ C    [cmp edi, 4 ; jne +2e ; cmp esi, 0x840e ; jbe +15]  ==> mov eax, esi ; jmp +3e ; mov edx, esi ; mov ecx, edi ; call {own}?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatMapHeader3@@VCOldFileFormatMapHeader2@@@@SIJJJ@Z
+ C    [cmp eax, 0x8416 ; jbe +15 ; cmp edi, 4 ; jne +52]  ==> cmp esi, 0x840e ; jmp +62 ; mov edx, esi ; mov ecx, edi ; call {own}?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatMapHeader3@@VCOldFileFormatMapHeader2@@@@SIJJJ@Z
+ C    [cmp edi, 4 ; jne +52 ; cmp esi, 0x840e ; jmp +62]  ==> ja +69 ; mov esi, 0x840e ; pop edi ; mov eax, esi ; pop esi
+ C    [call {own}?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatMapHeader3@@VCOldFileFormatMapHeader2@@@@SIJJJ@Z ; cmp eax, 0x840e ; mov esi, eax ; ja +69]  ==> mov esi, 0x840e ; pop edi ; mov eax, esi ; pop esi ; ret 
+== 0051bcd0 0051d870 same? ??4?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavi | calls: Fable.exe 00519ff0*2 / copy NONE:??$__copy_ptrs@PBVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YI | inside: 00519ff0 3 of 5 blocks not run
+ F    [sar edx, 4 ; cmp edx, edi ; push 0 ; jb +d8]  ==> lea ecx, [esp + 0x18] ; push ecx ; shl edx, 4 ; push eax ; add edx, ebx
+ C    [sub edx, eax ; sar edx, 4 ; cmp edx, edi ; jb +d6]  ==> lea ecx, [esp + 0x14] ; push ecx ; shl edx, 4 ; push eax ; add edx, ebx
+ B    [sar edx, 4 ; cmp edi, edx ; mov [esp + 0x14], ecx ; jbe +99]  ==> test edi, edi ; je +4b ; mov eax, edi ; shl eax, 4 ; push eax
+ B    [mov [esp + 0x14], ecx ; jbe +99 ; test edi, edi ; je +4b]  ==> mov eax, edi ; shl eax, 4 ; push eax ; call _malloc ; mov ecx, [esp + 0x18]
+ B    [mov [esp + 0x14], ecx ; jbe +99 ; test edi, edi ; je +4b]  ==> xor ebp, ebp ; lea edx, [esp + 0x14] ; push edx ; mov edx, ecx ; push ebp
+ B    [mov ecx, [esp + 0x18] ; add esp, 4 ; mov ebp, eax ; jmp +4d]  ==> lea edx, [esp + 0x14] ; push edx ; mov edx, ecx ; push ebp ; mov ecx, ebx
+ B    [call ??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavi ; mov eax, [esi] ; test eax, eax ; je +7a]  ==> push eax ; call _free ; add esp, 4 ; mov ecx, edi ; shl ecx, 4
+ B    [call ??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavi ; mov eax, [esi] ; test eax, eax ; je +7a]  ==> mov ecx, edi ; shl ecx, 4 ; mov eax, ebp ; add ecx, ebp ; shl edi, 4
+== 0051cf10 00507c30 STAND-IN same? ?_M_insert_overflow@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@IAEXPAVCRegion@@ABV3@ | calls: Fable.exe 0051b420*1 / copy NONE:??$__uninitialized_copy@PAVCRegion@@PAV1@@std@@YAPAVCRegion@@PAV1@00ABU__fa | inside: 0051b420 6 of 6 blocks not run
+ F    [mov ecx, esi ; call ??0CRegion@@QAE@ABV0@@Z ; lea ebp, [esi + 0x58] ; jmp +b7]  ==> mov al, byte ptr [esp + 0x28] ; test al, al ; jne +d3 ; mov edx, [ebx + 4] ; lea ecx, [esp + 0x28]
+ F    [mov ebp, esi ; mov al, byte ptr [esp + 0x28] ; test al, al ; jne +d3]  ==> mov edx, [ebx + 4] ; lea ecx, [esp + 0x28] ; push ecx ; mov ecx, [esp + 0x1c] ; push ebp
+ F    [mov edi, [ebx + 4] ; mov esi, [ebx] ; cmp esi, edi ; je +ee]  ==> lea esp, [esp] ; mov ecx, esi ; call ??1CRegion@@QAE@XZ ; add esi, 0x58 ; cmp esi, edi
+ F    [call ??1CRegion@@QAE@XZ ; add esi, 0x58 ; cmp esi, edi ; jne +e0]  ==> mov ecx, esi ; call ??1CRegion@@QAE@XZ ; add esi, 0x58 ; cmp esi, edi ; jne +e0
+ F    [test eax, eax ; pop edi ; pop esi ; je +ff]  ==> mov eax, [esp + 8] ; mov ecx, [esp + 0x1c] ; imul eax, eax, 0x58 ; mov [ebx + 4], ebp ; add eax, ecx
+ C    [mov ecx, esi ; call ??0CRegion@@QAE@ABV0@@Z ; lea ebp, [esi + 0x58] ; jmp +b7]  ==> mov al, byte ptr [esp + 0x28] ; test al, al ; jne +d8 ; mov edx, [ebx + 4] ; mov eax, [esp + 0x18]
+ C    [mov ebp, esi ; mov al, byte ptr [esp + 0x28] ; test al, al ; jne +d8]  ==> mov edx, [ebx + 4] ; mov eax, [esp + 0x18] ; lea ecx, [esp + 0x28] ; push ecx ; push ebp
+ C    [call ??1CRegion@@QAE@XZ ; add esi, 0x58 ; cmp esi, edi ; jne +e1 // mov edi, [ebx + 4] ; mov esi, [ebx] ; cmp esi, edi ; je +ef]  ==> mov ecx, esi ; call ??1CRegion@@QAE@XZ ; add esi, 0x58 ; cmp esi, edi ; jne +e1
+ C    [test eax, eax ; pop edi ; pop esi ; je +100]  ==> mov eax, [esp + 8] ; mov ecx, [esp + 0x1c] ; imul eax, eax, 0x58 ; mov [ebx + 4], ebp ; add eax, ecx
+ B    [add edi, 0x58 ; add esi, 0x58 ; cmp edi, eax ; jne +65 // push edi ; mov edi, [ebx] ; cmp edi, eax ; je +7f]  ==> test esi, esi ; je +71 ; push edi ; mov ecx, esi ; call ??0CRegion@@QAE@ABV0@@Z
+ B    [cmp edi, eax ; je +7f ; test esi, esi ; je +71]  ==> push edi ; mov ecx, esi ; call ??0CRegion@@QAE@ABV0@@Z ; mov eax, [esp + 0x18] ; add edi, 0x58
+ B    [cmp edi, eax ; je +7f ; test esi, esi ; je +71]  ==> mov eax, [esp + 0x18] ; add edi, 0x58 ; add esi, 0x58 ; cmp edi, eax ; jne +65
+ B    [cmp edi, eax ; jne +65 ; cmp ebp, 1 ; jne +99]  ==> test esi, esi ; je +94 ; mov eax, [esp + 0x1c] ; push eax ; mov ecx, esi
+ B    [cmp ebp, 1 ; jne +99 ; test esi, esi ; je +94]  ==> mov eax, [esp + 0x1c] ; push eax ; mov ecx, esi ; call ??0CRegion@@QAE@ABV0@@Z ; lea ebp, [esi + 0x58]
+ B    [cmp ebp, 1 ; jne +99 ; test esi, esi ; je +94]  ==> lea ebp, [esi + 0x58] ; jmp +b7 ; test ebp, ebp ; jbe +b5 ; mov edi, ebp
+== 00534f80 00535b10 STAND-IN same? ??$__copy_backward@PAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV1@H@std@@YIPAV?$CCountedPoi | calls: Fable.exe 00bfe9bc*1 / copy 00429c58*1; places: Fable.exe 4 8 fffffff8 fffffffc / copy -; jumps: 6 / 2 | inside: 00429c58 1 of 1 blocks not run
+ F    [dec [eax] ; mov eax, [esi + 4] ; cmp [eax], 0 ; jne +53]  ==> mov ecx, [eax + 8] ; call [eax + 4] ; mov eax, [esi + 4] ; push eax ; call ??3@YAXPAX@Z
+== 00535140 0053848f same? ??0?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCActi | form
+== 00535470 00531560 STAND-IN same? ??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV01@@Z | form
+ F    [mov edi, [ebx + 4] ; mov ecx, [ebx] ; cmp edi, ecx ; je +54]  ==> sub edi, ecx ; push edi ; push ecx ; push eax ; call _memmove
+ C    [mov edx, [ebx] ; mov ecx, [ebx + 4] ; cmp edx, ecx ; je +5c]  ==> sub ecx, edx ; push ecx ; push edx ; push eax ; call _memmove
+== 00535710 0053848f same? ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAc | calls: Fable.exe 00bfea0e*1 / copy 005355c0*1; constants: Fable.exe 10 / copy -; places: Fable.exe 4 8 / copy -; jumps: 2 / 0 | inside: 005355c0 4 of 4 blocks not run
+== 005359d0 00533bc0 STAND-IN same? ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCount | form
+ F    [call ??$__destroy_aux@PAV?$CCountedPointer@VCComponent@NUISystem@@@@@std@@YIXPAV?$CCountedPointer@VCCompo ; mov eax, [edi] ; test eax, eax ; je +c7]  ==> lea ecx, [ebx + ebp*8] ; mov [edi], ebx ; mov [edi + 4], esi ; mov [edi + 8], ecx ; pop edi
+ C    [call ??$__destroy_aux@PAV?$CCountedPointer@VCComponent@NUISystem@@@@@std@@YIXPAV?$CCountedPointer@VCCompo ; mov eax, [edi] ; test eax, eax ; je +c9]  ==> lea ecx, [ebx + ebp*8] ; mov [edi], ebx ; mov [edi + 4], esi ; mov [edi + 8], ecx ; pop edi
+== 00535f5a 00541390 same? ??$__find@PBKK@std@@YIPBKPBK0ABKABUrandom_access_iterator_tag@0@@Z | places: Fable.exe - / copy 4
+== 00567bb0 005692b0 same? ?insert_unique@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EO | calls: Fable.exe 00566210*1 00567af0*1 / copy 004294e2*1 | inside: 004294e2 11 of 11 blocks not run; 00566210 3 of 11 blocks not run
+== 00568850 0057e2f1 STAND-IN same? ?push_back@?$vector@MV?$allocator@M@std@@@std@@QAEXABM@Z | form
+== 00569fe0 00f2d6e0 same? ??$TransferVector@M@CPersistContext@@QAEXPBDAAV?$vector@MV?$allocator@M@std@@@std@@@Z | calls: Fable.exe - / copy 00440550*1 00464ced*1 00464d23*1 009bac80*1 009bb110*1; constants: Fable.exe - / copy @0124c5e0 @own:$L8879 @own:$L8880 @own | inside: 009bb110 86 of 92 blocks not run; 009bac80 2 of 4 blocks not run; 00440550 3 of 3 blocks not run; 00464d23 12 of 12 blocks not run
+== 0057fcdd 00a8b990 same? ??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@I@Z | calls: Fable.exe 0044b150*1 004cd9d0*1 / copy 0099ec30*1 00bfea0e*1; constants: Fable.exe - / copy 4; places: Fable.exe - / copy 8; jumps: 0 / 4 | inside: 0099ec30 2 of 6 blocks not run
+== 005808a0 006a02b0 same? ?_M_insert@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$ | calls: Fable.exe 00580428*2 / copy 00bfea0e*2; constants: Fable.exe - / copy 18; jumps: 7 / 9 | inside: 00580428 1 of 3 blocks not run
+ F    [cmp [ebp + 0x18], 0 ; jne +25 ; cmp [ebp + 0xc], 0 ; jne +3e]  ==> mov ecx, [eax] ; cmp ecx, [ebx + 0x10] ; jb +3e ; push eax ; mov ecx, edi
+ F    [mov eax, [edi] ; jmp +39 ; cmp ebx, [eax + 8] ; jne +60]  ==> mov [eax + 8], esi ; and [esi + 8], 0 ; and [esi + 0xc], 0 ; mov [esi + 4], ebx ; mov eax, [edi]
+ C    [jne +28 ; mov eax, [esp + 0x14] ; test eax, eax ; jne +54]  ==> mov eax, [esi] ; cmp eax, [ebx + 0x10] ; jb +54 ; push 0x18 ; call _malloc
+ C    [lea ecx, [eax + 0x10] ; add esp, 4 ; test ecx, ecx ; je +43]  ==> mov [ebx + 0xc], eax ; mov ecx, [edi] ; cmp ebx, [ecx + 0xc] ; mov esi, eax ; jne +8c
+ C    [lea ecx, [eax + 0x10] ; add esp, 4 ; test ecx, ecx ; je +6f]  ==> mov [ebx + 8], eax ; mov ecx, [edi] ; cmp ebx, ecx ; mov esi, eax ; jne +84
+ C    [mov [ecx + 0xc], eax ; jmp +8c ; cmp ebx, [ecx + 8] ; jne +8c]  ==> mov [ecx + 8], eax ; mov [esi + 4], ebx ; mov [esi + 8], 0 ; mov [esi + 0xc], 0 ; mov edx, [edi]
+== 00580d21 006a02b0 same? ?insert_unique@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2 | calls: Fable.exe 004294e2*1 / copy 005808a0*1 NONE:??F?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@s | inside: 004294e2 1 of 11 blocks not run
+== 00592d43 0059400c STAND-IN same? ??$__uninitialized_copy@PAU?$pair@JJ@std@@PAU12@@std@@YIPAU?$pair@JJ@0@PAU10@00ABU__false_type@ | form
+ F    [je +22 ; push esi ; test eax, eax ; je +17]  ==> add ecx, 8 ; add eax, 8 ; cmp ecx, edx ; jne +9 ; pop esi
+ C    [je +24 ; push esi ; test eax, eax ; je +19]  ==> add ecx, 8 ; add eax, 8 ; cmp ecx, edx ; jne +b ; pop esi
+== 005930f3 005938f1 same? ??1?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAE@XZ | form
+ F    [test ecx, ecx ; je +18 ; dec [ecx + 4] ; jne +14]  ==> mov eax, [ecx] ; call [eax + 4] ; and [esi + 4], 0 ; pop esi ; ret 
+ C    [dec [eax + 4] ; mov ecx, [esi + 4] ; cmp [ecx + 4], 0 ; jne +1b]  ==> mov eax, [ecx] ; call [eax + 4] ; and [esi + 4], 0 ; pop esi ; ret 
+== 0059400c 005a4cdd STAND-IN same? ?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pai | calls: Fable.exe 00513a80*1 00592d43*2 / copy NONE:??$_Construct@U?$pair@JJ@std@@U12@@std@@YAXPAU?$pair@JJ@0@ABU10@@Z*1 NONE:??$__uninitialized_copy@P | inside: 00592d43 1 of 7 blocks not run; 00513a80 1 of 7 blocks not run
+ F    [mov edi, eax ; jne +6b ; test edi, edi ; je +66]  ==> add edi, 8 ; jmp +7b ; lea eax, [ebp + 0x1b] ; push eax ; push [ebp + 0xc]
+== 005a30a1 005a4cdd STAND-IN same? ?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair | calls: Fable.exe 005b30bb*1 / copy -
+ F    [mov [ebp - 0x30], edi ; call ?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z ; cmp [eax], edi ; je +12e]  ==> mov ecx, [ebp - 0x10] ; call ?IsTattooShop@CTCShop@@QBE_NXZ ; test al, al ; je +12e ; mov bl, 1
+ F    [mov [ebp - 0x30], edi ; call ?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z ; cmp [eax], edi ; je +12e // mov ecx, [ebp - 0x10] ; call ?IsTattooShop@CTCShop@@QBE_NXZ ; test al, al ; je +12e]  ==> xor bl, bl ; test byte ptr [ebp - 8], 1 ; je +154 ; mov eax, [ebp - 0x28] ; and [ebp - 8], 0xfffffffe
+ F    [test al, al ; je +12e ; mov bl, 1 ; jmp +130]  ==> test byte ptr [ebp - 8], 1 ; je +154 ; mov eax, [ebp - 0x28] ; and [ebp - 8], 0xfffffffe ; cmp eax, edi
+ F    [jmp +130 ; xor bl, bl ; test byte ptr [ebp - 8], 1 ; je +154]  ==> mov eax, [ebp - 0x28] ; and [ebp - 8], 0xfffffffe ; cmp eax, edi ; je +154 ; mov ecx, eax
+ F    [mov eax, [ebp - 0x28] ; and [ebp - 8], 0xfffffffe ; cmp eax, edi ; je +154]  ==> mov ecx, eax ; add eax, 4 ; dec [eax] ; cmp [eax], edi ; jne +151
+ F    [add eax, 4 ; dec [eax] ; cmp [eax], edi ; jne +151]  ==> mov eax, [ecx] ; call [eax + 4] ; mov [ebp - 0x28], edi ; test bl, bl ; jne +1a4
+ F    [add eax, 4 ; dec [eax] ; cmp [eax], edi ; jne +151]  ==> mov [ebp - 0x28], edi ; test bl, bl ; jne +1a4 ; or [ebp - 8], 2 ; mov edx, esi
+ F    [jmp +130 ; xor bl, bl ; test byte ptr [ebp - 8], 1 ; je +154 // mov eax, [ebp - 0x28] ; and [ebp - 8], 0xfffffffe ; cmp eax, edi ; je +154]  ==> test bl, bl ; jne +1a4 ; or [ebp - 8], 2 ; mov edx, esi ; lea ecx, [ebp - 0x2c]
+ F    [call [eax + 4] ; mov [ebp - 0x28], edi ; test bl, bl ; jne +1a4]  ==> or [ebp - 8], 2 ; mov edx, esi ; lea ecx, [ebp - 0x2c] ; call ?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z ; cmp [eax], edi
+ F    [lea ecx, [ebp - 0x2c] ; call ?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z ; cmp [eax], edi ; je +17a]  ==> mov ecx, [ebp - 0x10] ; call ?IsBarberShop@CTCShop@@QBE_NXZ ; test al, al ; je +17a ; inc bl
+ F    [lea ecx, [ebp - 0x2c] ; call ?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z ; cmp [eax], edi ; je +17a // mov ecx, [ebp - 0x10] ; call ?IsBarberShop@CTCShop@@QBE_NXZ ; test al, al ; je +17a]  ==> xor bl, bl ; test byte ptr [ebp - 8], 2 ; je +1a0 ; mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffd
+ F    [test al, al ; je +17a ; inc bl ; jmp +17c]  ==> test byte ptr [ebp - 8], 2 ; je +1a0 ; mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffd ; cmp eax, edi
+ F    [jmp +17c ; xor bl, bl ; test byte ptr [ebp - 8], 2 ; je +1a0]  ==> mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffd ; cmp eax, edi ; je +1a0 ; mov ecx, eax
+ F    [mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffd ; cmp eax, edi ; je +1a0]  ==> mov ecx, eax ; add eax, 4 ; dec [eax] ; cmp [eax], edi ; jne +19d
+ F    [add eax, 4 ; dec [eax] ; cmp [eax], edi ; jne +19d]  ==> mov eax, [ecx] ; call [eax + 4] ; mov [ebp - 0x2c], edi ; test bl, bl ; je +1b5
+ F    [add eax, 4 ; dec [eax] ; cmp [eax], edi ; jne +19d]  ==> mov [ebp - 0x2c], edi ; test bl, bl ; je +1b5 ; lea eax, [ebp - 0x18] ; push eax
+ F    [jmp +17c ; xor bl, bl ; test byte ptr [ebp - 8], 2 ; je +1a0 // mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffd ; cmp eax, edi ; je +1a0]  ==> test bl, bl ; je +1b5 ; lea eax, [ebp - 0x18] ; push eax ; lea ecx, [ebp - 0x48]
+ F    [call [eax + 4] ; mov [ebp - 0x28], edi ; test bl, bl ; jne +1a4 // call [eax + 4] ; mov [ebp - 0x2c], edi ; test bl, bl ; je +1b5]  ==> lea eax, [ebp - 0x18] ; push eax ; lea ecx, [ebp - 0x48] ; call ??A?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAJABJ@Z ; mov ebx, [ebp - 0x20]
+ F    [call [eax + 4] ; mov [ebp - 0x2c], edi ; test bl, bl ; je +1b5]  ==> mov ebx, [ebp - 0x20] ; lea eax, [ebp - 0x30] ; push eax ; mov ecx, ebx ; call ??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+ F    [mov ecx, ebx ; call ??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z ; test al, al ; je +223]  ==> mov ecx, [ebp - 0x10] ; call ?IsTitleShop@CTCShop@@QBE_NXZ ; test al, al ; je +223 ; lea eax, [ebp - 0x18]
+ F    [mov ecx, [ebp - 0x10] ; call ?IsTitleShop@CTCShop@@QBE_NXZ ; test al, al ; je +223]  ==> lea eax, [ebp - 0x18] ; push eax ; lea ecx, [ebp - 0x48] ; call ??A?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAJABJ@Z ; mov esi, [ebp - 0x14]
+ F    [lea ecx, [ebp - 0x48] ; call ??A?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAJABJ@Z ; mov ebx, [ebp - 0x20] ; jmp +1df]  ==> mov esi, [ebp - 0x14] ; mov [eax], 1 ; lea eax, [ebp - 0x18] ; add esi, 0x1a4 ; push eax
+ F    [mov ecx, esi ; call ??$_M_find@J@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$all ; cmp eax, [esi] ; jne +216]  ==> lea eax, [ebp - 0x18] ; push eax ; mov ecx, esi ; call ??A?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAJABJ@Z ; mov ecx, [ebp - 0x3c]
+ F    [mov ecx, esi ; call ??$_M_find@J@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$all ; cmp eax, [esi] ; jne +216]  ==> mov ecx, [ebp - 0x3c] ; mov edx, [ebp - 0xc] ; mov ecx, [ecx + edx*8 + 4] ; add [eax + 0x14], ecx ; mov ecx, [ebp - 0x30]
+ F    [mov ecx, ebx ; call ??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z ; test al, al ; je +223 // mov ecx, [ebp - 0x10] ; call ?IsTitleShop@CTCShop@@QBE_NXZ ; test al, al ; je +223]  ==> mov ecx, [ebp - 0x30] ; cmp ecx, edi ; je +234 ; dec [ecx + 4] ; jne +234
+ F    [add [eax + 0x14], ecx ; mov ecx, [ebp - 0x30] ; cmp ecx, edi ; je +234]  ==> dec [ecx + 4] ; jne +234 ; mov eax, [ecx] ; call [eax + 4] ; cmp ebx, edi
+ F    [cmp ecx, edi ; je +234 ; dec [ecx + 4] ; jne +234]  ==> mov eax, [ecx] ; call [eax + 4] ; cmp ebx, edi ; je +244 ; dec [ebx + 4]
+ F    [add [eax + 0x14], ecx ; mov ecx, [ebp - 0x30] ; cmp ecx, edi ; je +234 // cmp ecx, edi ; je +234 ; dec [ecx + 4] ; jne +234]  ==> cmp ebx, edi ; je +244 ; dec [ebx + 4] ; jne +244 ; mov eax, [ebx]
+ F    [mov eax, [ecx] ; call [eax + 4] ; cmp ebx, edi ; je +244]  ==> dec [ebx + 4] ; jne +244 ; mov eax, [ebx] ; mov ecx, ebx ; call [eax + 4]
+ F    [cmp ebx, edi ; je +244 ; dec [ebx + 4] ; jne +244]  ==> mov eax, [ebx] ; mov ecx, ebx ; call [eax + 4] ; mov eax, [ebp - 0x38] ; sub eax, [ebp - 0x3c]
+ F    [mov eax, [ecx] ; call [eax + 4] ; cmp ebx, edi ; je +244 // cmp ebx, edi ; je +244 ; dec [ebx + 4] ; jne +244]  ==> mov eax, [ebp - 0x38] ; sub eax, [ebp - 0x3c] ; inc [ebp - 0xc] ; sar eax, 3 ; cmp [ebp - 0xc], eax
+ F    [mov ecx, [eax + 8] ; cmp ecx, eax ; mov [ebp - 0x20], ecx ; je +36c]  ==> jmp +27d ; mov ecx, [ebp - 0x20] ; mov esi, [ecx + 0x14] ; mov edi, [ecx + 0x10] ; xor ebx, ebx
+ F    [cmp eax, [ebp - 0x48] ; pop ecx ; mov [ebp - 0x20], eax ; jne +27a]  ==> mov ecx, [ebp - 0x20] ; mov esi, [ecx + 0x14] ; mov edi, [ecx + 0x10] ; xor ebx, ebx ; cmp esi, ebx
+ F    [cmp ecx, eax ; mov [ebp - 0x20], ecx ; je +36c ; jmp +27d]  ==> mov esi, [ecx + 0x14] ; mov edi, [ecx + 0x10] ; xor ebx, ebx ; cmp esi, ebx ; mov [ebp - 0x28], edi
+ F    [xor ebx, ebx ; cmp esi, ebx ; mov [ebp - 0x28], edi ; jne +32b]  ==> or [ebp - 8], 4 ; mov edx, edi ; lea ecx, [ebp - 0x2c] ; call ?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z ; cmp [eax], ebx
+ F    [lea ecx, [ebp - 0x2c] ; call ?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z ; cmp [eax], ebx ; jne +2b8]  ==> or [ebp - 8], 8 ; mov edx, edi ; lea ecx, [ebp - 0x30] ; call ?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z ; cmp [eax], ebx
+ F    [lea ecx, [ebp - 0x2c] ; call ?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z ; cmp [eax], ebx ; jne +2b8 // call ?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z ; cmp [ea]  ==> mov byte ptr [ebp - 1], 0 ; test byte ptr [ebp - 8], 8 ; je +2e0 ; mov eax, [ebp - 0x30] ; and [ebp - 8], 0xfffffff7
+ F    [call ?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z ; cmp [eax], ebx ; mov byte ptr [ebp - 1], 1 ; je +2bc]  ==> test byte ptr [ebp - 8], 8 ; je +2e0 ; mov eax, [ebp - 0x30] ; and [ebp - 8], 0xfffffff7 ; cmp eax, ebx
+ F    [je +2bc ; mov byte ptr [ebp - 1], 0 ; test byte ptr [ebp - 8], 8 ; je +2e0]  ==> mov eax, [ebp - 0x30] ; and [ebp - 8], 0xfffffff7 ; cmp eax, ebx ; je +2e0 ; mov ecx, eax
+ F    [mov eax, [ebp - 0x30] ; and [ebp - 8], 0xfffffff7 ; cmp eax, ebx ; je +2e0]  ==> mov ecx, eax ; add eax, 4 ; dec [eax] ; cmp [eax], ebx ; jne +2dd
+ F    [add eax, 4 ; dec [eax] ; cmp [eax], ebx ; jne +2dd]  ==> mov eax, [ecx] ; call [eax + 4] ; mov [ebp - 0x30], ebx ; test byte ptr [ebp - 8], 4 ; je +304
+ F    [add eax, 4 ; dec [eax] ; cmp [eax], ebx ; jne +2dd]  ==> mov [ebp - 0x30], ebx ; test byte ptr [ebp - 8], 4 ; je +304 ; mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffb
+ F    [je +2bc ; mov byte ptr [ebp - 1], 0 ; test byte ptr [ebp - 8], 8 ; je +2e0 // mov eax, [ebp - 0x30] ; and [ebp - 8], 0xfffffff7 ; cmp eax, ebx ; je +2e0]  ==> test byte ptr [ebp - 8], 4 ; je +304 ; mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffb ; cmp eax, ebx
+ F    [call [eax + 4] ; mov [ebp - 0x30], ebx ; test byte ptr [ebp - 8], 4 ; je +304]  ==> mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffb ; cmp eax, ebx ; je +304 ; mov ecx, eax
+ F    [mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffb ; cmp eax, ebx ; je +304]  ==> mov ecx, eax ; add eax, 4 ; dec [eax] ; cmp [eax], ebx ; jne +301
+ F    [add eax, 4 ; dec [eax] ; cmp [eax], ebx ; jne +301]  ==> mov eax, [ecx] ; call [eax + 4] ; mov [ebp - 0x2c], ebx ; cmp byte ptr [ebp - 1], 0 ; je +355
+ F    [add eax, 4 ; dec [eax] ; cmp [eax], ebx ; jne +301]  ==> mov [ebp - 0x2c], ebx ; cmp byte ptr [ebp - 1], 0 ; je +355 ; mov ecx, [ebp - 0x10] ; push edi
+ F    [call [eax + 4] ; mov [ebp - 0x30], ebx ; test byte ptr [ebp - 8], 4 ; je +304 // mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffb ; cmp eax, ebx ; je +304]  ==> cmp byte ptr [ebp - 1], 0 ; je +355 ; mov ecx, [ebp - 0x10] ; push edi ; call ?GetMaxStock@CTCShop@@QBEJJ@Z
+ F    [call [eax + 4] ; mov [ebp - 0x2c], ebx ; cmp byte ptr [ebp - 1], 0 ; je +355]  ==> mov ecx, [ebp - 0x10] ; push edi ; call ?GetMaxStock@CTCShop@@QBEJJ@Z ; test eax, eax ; je +355
+ F    [push edi ; call ?GetMaxStock@CTCShop@@QBEJJ@Z ; test eax, eax ; je +355]  ==> mov ecx, [ebp - 0x14] ; lea eax, [ebp - 0x28] ; push eax ; add ecx, 0x140 ; call ?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+ F    [xor ebx, ebx ; cmp esi, ebx ; mov [ebp - 0x28], edi ; jne +32b]  ==> mov ecx, edi ; call ?IsBuyable@CTCInventoryItem@@SI_NJ@Z ; test al, al ; je +355 ; mov ecx, [ebp - 0x14]
+ F    [mov ecx, edi ; call ?IsBuyable@CTCInventoryItem@@SI_NJ@Z ; test al, al ; je +355]  ==> mov ecx, [ebp - 0x14] ; push esi ; push edi ; call ?AddItemOfTypeToInventory@CTCInventoryTrade@@AAE_NJJ@Z ; mov ecx, [ebp + 8]
+ F    [call [eax + 4] ; mov [ebp - 0x2c], ebx ; cmp byte ptr [ebp - 1], 0 ; je +355 // push edi ; call ?GetMaxStock@CTCShop@@QBEJJ@Z ; test eax, eax ; je +355]  ==> push [ebp - 0x20] ; call ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z ; cmp eax, [ebp - 0x48] ; pop ecx ; mov [ebp - 0x20], eax
+ F    [cmp eax, [ebp - 0x48] ; pop ecx ; mov [ebp - 0x20], eax ; jne +27a]  ==> xor edi, edi ; cmp [ebp - 0x3c], edi ; mov eax, [ebp - 0x24] ; mov ecx, [ebp - 0x14] ; pop edi
+ F    [pop esi ; mov [ecx + 0x168], eax ; pop ebx ; je +389]  ==> push [ebp - 0x3c] ; call _free ; pop ecx ; lea ecx, [ebp - 0x48] ; call ??1?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$
+ C    [mov [ebp - 0x24], edi ; call ?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z ; cmp [eax], edi ; je +12e]  ==> mov ecx, [ebp - 0x10] ; call ?IsTattooShop@CTCShop@@QBE_NXZ ; test al, al ; je +12e ; mov bl, 1
+ C    [mov [ebp - 0x24], edi ; call ?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z ; cmp [eax], edi ; je +12e // mov ecx, [ebp - 0x10] ; call ?IsTattooShop@CTCShop@@QBE_NXZ ; test al, al ; je +12e]  ==> xor bl, bl ; test byte ptr [ebp - 8], 1 ; je +154 ; mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffe
+ C    [test al, al ; je +12e ; mov bl, 1 ; jmp +130]  ==> test byte ptr [ebp - 8], 1 ; je +154 ; mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffe ; cmp eax, edi
+ C    [jmp +130 ; xor bl, bl ; test byte ptr [ebp - 8], 1 ; je +154]  ==> mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffe ; cmp eax, edi ; je +154 ; mov ecx, eax
+ C    [mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffe ; cmp eax, edi ; je +154]  ==> mov ecx, eax ; add eax, 4 ; dec [eax] ; cmp [eax], edi ; jne +151
+ C    [add eax, 4 ; dec [eax] ; cmp [eax], edi ; jne +151]  ==> mov eax, [ecx] ; call [eax + 4] ; mov [ebp - 0x2c], edi ; test bl, bl ; jne +1c0
+ C    [add eax, 4 ; dec [eax] ; cmp [eax], edi ; jne +151]  ==> mov [ebp - 0x2c], edi ; test bl, bl ; jne +1c0 ; or [ebp - 8], 2 ; mov edx, esi
+ C    [jmp +130 ; xor bl, bl ; test byte ptr [ebp - 8], 1 ; je +154 // mov eax, [ebp - 0x2c] ; and [ebp - 8], 0xfffffffe ; cmp eax, edi ; je +154]  ==> test bl, bl ; jne +1c0 ; or [ebp - 8], 2 ; mov edx, esi ; lea ecx, [ebp - 0x30]
+ C    [call [eax + 4] ; mov [ebp - 0x2c], edi ; test bl, bl ; jne +1c0]  ==> or [ebp - 8], 2 ; mov edx, esi ; lea ecx, [ebp - 0x30] ; call ?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z ; cmp [eax], edi
+ C    [lea ecx, [ebp - 0x30] ; call ?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z ; cmp [eax], edi ; je +17a]  ==> mov ecx, [ebp - 0x10] ; call ?IsBarberShop@CTCShop@@QBE_NXZ ; test al, al ; je +17a ; inc bl
+ C    [lea ecx, [ebp - 0x30] ; call ?GetHairCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCHairCardDef@@@@J@Z ; cmp [eax], edi ; je +17a // mov ecx, [ebp - 0x10] ; call ?IsBarberShop@CTCShop@@QBE_NXZ ; test al, al ; je +17a]  ==> xor bl, bl ; test byte ptr [ebp - 8], 2 ; je +1a0 ; mov eax, [ebp - 0x30] ; and [ebp - 8], 0xfffffffd
+ C    [test al, al ; je +17a ; inc bl ; jmp +17c]  ==> test byte ptr [ebp - 8], 2 ; je +1a0 ; mov eax, [ebp - 0x30] ; and [ebp - 8], 0xfffffffd ; cmp eax, edi
+ C    [jmp +17c ; xor bl, bl ; test byte ptr [ebp - 8], 2 ; je +1a0]  ==> mov eax, [ebp - 0x30] ; and [ebp - 8], 0xfffffffd ; cmp eax, edi ; je +1a0 ; mov ecx, eax
+ C    [mov eax, [ebp - 0x30] ; and [ebp - 8], 0xfffffffd ; cmp eax, edi ; je +1a0]  ==> mov ecx, eax ; add eax, 4 ; dec [eax] ; cmp [eax], edi ; jne +19d
+ C    [add eax, 4 ; dec [eax] ; cmp [eax], edi ; jne +19d]  ==> mov eax, [ecx] ; call [eax + 4] ; mov [ebp - 0x30], edi ; test bl, bl ; jne +1c0
+ C    []  ==> call ?clear@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator ; mov ecx, esi ; mov [ebp - 0x28], ebx ; mov [esi + 0x170], 0xb ; mov [ebp - 0x10], ebx
+ B    [lea ecx, [esi + 0x20] ; call ?test@?$bitset@$0BBC@ ; test al, al ; je +6b]  ==> lea eax, [ebp - 0x30] ; add esi, 0x44 ; push eax ; mov ecx, esi ; mov [ebp - 0x30], edi
+ B    [call ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@ ; mov esi, [esi + 4] ; cmp eax, esi ; je +63]  ==> cmp [eax], edi ; jle +65 ; mov eax, esi ; mov eax, [eax + 4] ; mov [ebp - 0x10], eax
+ B    [call ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@ ; mov esi, [esi + 4] ; cmp eax, esi ; je +63 // cmp eax, esi ; je +63 ; cmp [eax], edi ; jle +65]  ==> mov eax, esi ; mov eax, [eax + 4] ; mov [ebp - 0x10], eax ; mov ecx, [ebp - 0x10] ; lea eax, [ebp - 0x48]
+ B    [cmp eax, esi ; je +63 ; cmp [eax], edi ; jle +65]  ==> mov eax, [eax + 4] ; mov [ebp - 0x10], eax ; mov ecx, [ebp - 0x10] ; lea eax, [ebp - 0x48] ; push eax
+ B    [lea ecx, [esi + 0x20] ; call ?test@?$bitset@$0BBC@ ; test al, al ; je +be]  ==> lea eax, [ebp - 0x30] ; add esi, 0x44 ; push eax ; mov ecx, esi ; mov [ebp - 0x30], edi
+ B    [call ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@ ; mov esi, [esi + 4] ; cmp eax, esi ; je +b9]  ==> cmp [eax], edi ; jle +bb ; mov eax, esi ; mov ebx, [eax + 4] ; xor edi, edi
+ B    [call ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@ ; mov esi, [esi + 4] ; cmp eax, esi ; je +b9 // cmp eax, esi ; je +b9 ; cmp [eax], edi ; jle +bb]  ==> mov eax, esi ; mov ebx, [eax + 4] ; xor edi, edi ; lea eax, [ebp - 0x3c] ; push eax
+ B    [cmp eax, esi ; je +b9 ; cmp [eax], edi ; jle +bb]  ==> mov ebx, [eax + 4] ; xor edi, edi ; lea eax, [ebp - 0x3c] ; push eax ; mov ecx, ebx
+ B    [inc [ebp - 0xc] ; sar eax, 3 ; cmp [ebp - 0xc], eax ; jb +e6 // sub eax, [ebp - 0x3c] ; mov [ebp - 0xc], edi ; sar eax, 3 ; je +259]  ==> mov ecx, [ebp - 0x3c] ; mov eax, [ebp - 0xc] ; mov esi, [ecx + eax*8] ; mov ecx, [ebp - 0x14] ; lea eax, [ebp - 0x20]
+ B    [mov ecx, [ebp - 0x10] ; call ?IsTattooShop@CTCShop@@QBE_NXZ ; test al, al ; je +12e]  ==> mov bl, 1 ; jmp +130 ; xor bl, bl ; test byte ptr [ebp - 8], 1 ; je +154
+ B    [mov ecx, [ebp - 0x10] ; call ?IsBarberShop@CTCShop@@QBE_NXZ ; test al, al ; je +17a]  ==> inc bl ; jmp +17c ; xor bl, bl ; test byte ptr [ebp - 8], 2 ; je +1a0
+== 005b2029 005b23bf same? ?_M_create_node@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2 | calls: Fable.exe - / copy NONE:??$_Construct@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U12@@std@@Y; places: Fable.exe 4 / copy -; jumps: 1 / 0
+ F    [pop ecx ; lea ecx, [eax + 0x10] ; test ecx, ecx ; je +1f]  ==> ret 4
+== 005b206c 005b25db same? ?_M_create_node@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std | calls: Fable.exe - / copy NONE:??$_Construct@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U12@@std@@YAXPAU; places: Fable.exe 4 / copy -; jumps: 1 / 0
+ F    [pop ecx ; lea ecx, [eax + 0x10] ; test ecx, ecx ; je +1f]  ==> ret 4
+== 005b2779 005b01fe same? ?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@st | calls: Fable.exe 005b1afd*1 / copy 004292c0*1; jumps: 0 / 2 | inside: 005b1afd 1 of 4 blocks not run; 004292c0 9 of 9 blocks not run
+ C    [call ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z ; cmp eax, esi ; pop ecx ; jne +26 // xor ebx, ebx ; cmp edi, esi ; mov eax, edi ; je +32]  ==> push eax ; inc ebx ; call ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z ; cmp eax, esi ; pop ecx
+== 005b27d6 005b01fe same? ?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U? | calls: Fable.exe 005b155a*1 / copy 004292c0*1; jumps: 0 / 2 | inside: 005b155a 1 of 4 blocks not run; 004292c0 9 of 9 blocks not run
+ C    [call ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z ; cmp eax, esi ; pop ecx ; jne +26 // xor ebx, ebx ; cmp edi, esi ; mov eax, edi ; je +32]  ==> push eax ; inc ebx ; call ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z ; cmp eax, esi ; pop ecx
+== 005b33f4 00665860 same? ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z | form
+== 005baf06 005bb220 same? ?_M_create_node@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Se | calls: Fable.exe - / copy NONE:??$_Construct@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U12@@std@@YAXPAU?$pa; places: Fable.exe 4 / copy -; jumps: 1 / 0
+ F    [pop ecx ; lea ecx, [eax + 0x10] ; test ecx, ecx ; je +1f]  ==> ret 4
+== 005bb346 00beea00 same? ??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z | calls: Fable.exe 005baa6b*1 005baf28*1 / copy 005ba48a*1 00bfea0e*1; constants: Fable.exe - / copy 10; places: Fable.exe - / copy 8; jumps: 0 / 4
+== 005e1420 00861e60 same? ?_M_insert_overflow@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@I | constants: Fable.exe 4 / copy -; places: Fable.exe - / copy 4 8; jumps: 8 / 7
+ F    [push ebx ; mov ebx, [esp + 0x18] ; cmp ebx, eax ; jne +61]  ==> mov esi, ebx ; sub esi, eax ; push esi ; push eax ; push ecx
+ F    [mov cl, byte ptr [esp + 0x28] ; test cl, cl ; mov edi, eax ; jne +ac]  ==> mov esi, [ebp + 4] ; cmp esi, ebx ; je +ac ; sub esi, ebx ; push esi
+ F    [jne +ac ; mov esi, [ebp + 4] ; cmp esi, ebx ; je +ac]  ==> sub esi, ebx ; push esi ; push ebx ; push eax ; call _memmove
+ C    [push ebx ; mov ebx, [esp + 0x20] ; cmp ebx, ebp ; jne +61]  ==> mov ecx, [esp + 0x10] ; mov edi, ebx ; sub edi, ebp ; push edi ; push ebp
+ C    [lea edi, [edx + ecx*4] ; mov al, byte ptr [esp + 0x30] ; test al, al ; jne +b7]  ==> mov eax, [esi + 4] ; cmp eax, ebx ; je +b7 ; mov esi, eax ; sub esi, ebx
+ C    [jne +b7 ; mov eax, [esi + 4] ; cmp eax, ebx ; je +b7]  ==> mov esi, eax ; sub esi, ebx ; push esi ; push ebx ; push edi
+== 00617a90 006001e0 STAND-IN same? ??$GetAllLeafThings@VCThingBuilding@@V?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@ | constants: Fable.exe 20 / copy 21; jumps: 9 / 8
+ F    [mov edi, [ebx + 8] ; mov al, byte ptr [edi + 0x91] ; test al, 4 ; je +7e]  ==> test al, 8 ; je +7e ; mov cl, al ; not cl ; test cl, 1
+ F    [test al, 4 ; je +7e ; test al, 8 ; je +7e]  ==> mov cl, al ; not cl ; test cl, 1 ; je +7e ; test al, 0x20
+ F    [mov cl, al ; not cl ; test cl, 1 ; je +7e]  ==> test al, 0x20 ; jne +7e ; mov esi, [esp + 0x18] ; mov ecx, [esi] ; push edi
+ F    [test cl, 1 ; je +7e ; test al, 0x20 ; jne +7e]  ==> mov esi, [esp + 0x18] ; mov ecx, [esi] ; push edi ; call ??RCThingFilter_HasTC ; test al, al
+ F    [push edi ; call ??RCThingFilter_HasTC ; test al, al ; je +7e]  ==> mov ecx, [esi + 4] ; push edi ; call ??RCThingFilter_InMap@@QBE_NABVCThing@@@Z ; test al, al ; je +7e
+ F    [push edi ; call ??RCThingFilter_InMap@@QBE_NABVCThing@@@Z ; test al, al ; je +7e]  ==> mov esi, [ebp] ; push 0xc ; call _malloc ; lea ecx, [eax + 8] ; add esp, 4
+ F    [lea ecx, [eax + 8] ; add esp, 4 ; test ecx, ecx ; je +71]  ==> mov [ecx], edi ; mov ecx, [esi + 4] ; mov [eax], esi ; mov [eax + 4], ecx ; mov [ecx], eax
+ F    [lea ecx, [eax + 8] ; add esp, 4 ; test ecx, ecx ; je +71]  ==> mov ecx, [esi + 4] ; mov [eax], esi ; mov [eax + 4], ecx ; mov [ecx], eax ; mov [esi + 4], eax
+ C    [mov edi, [ebx + 8] ; mov al, byte ptr [edi + 0x91] ; test al, 4 ; je +75]  ==> test al, 8 ; je +75 ; test al, 0x21 ; jne +75 ; mov esi, [esp + 0x18]
+ C    [test al, 4 ; je +75 ; test al, 8 ; je +75]  ==> test al, 0x21 ; jne +75 ; mov esi, [esp + 0x18] ; mov ecx, [esi] ; push edi
+ C    [test al, 8 ; je +75 ; test al, 0x21 ; jne +75]  ==> mov esi, [esp + 0x18] ; mov ecx, [esi] ; push edi ; call ??RCThingFilter_HasTC ; test al, al
+ C    [push edi ; call ??RCThingFilter_HasTC ; test al, al ; je +75]  ==> mov ecx, [esi + 4] ; push edi ; call ??RCThingFilter_InMap@@QBE_NABVCThing@@@Z ; test al, al ; je +75
+ C    [push edi ; call ??RCThingFilter_InMap@@QBE_NABVCThing@@@Z ; test al, al ; je +75]  ==> mov esi, [ebp] ; push 0xc ; call _malloc ; lea ecx, [eax + 8] ; add esp, 4
+ C    [lea ecx, [eax + 8] ; add esp, 4 ; test ecx, ecx ; je +68]  ==> mov [ecx], edi ; mov ecx, [esi + 4] ; mov [eax], esi ; mov [eax + 4], ecx ; mov [ecx], eax
+ C    [lea ecx, [eax + 8] ; add esp, 4 ; test ecx, ecx ; je +68]  ==> mov ecx, [esi + 4] ; mov [eax], esi ; mov [eax + 4], ecx ; mov [ecx], eax ; mov [esi + 4], eax
+== 0066e370 007dda30 same? ?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@ | calls: Fable.exe - / copy 0066ddf0*1 NONE:??$__uninitialized_fill_n@PAVC3DVector@@IV1@@std@@YAPAVC3DVector@@PAV1@IABV; places: Fable.exe c / copy -; j
+ F    [je +82 ; lea ecx, [ecx] ; test eax, eax ; je +74]  ==> add edx, 0xc ; add eax, 0xc ; cmp edx, ecx ; jne +60 ; mov ebp, [esp + 0x24]
+ F    [cmp esi, 1 ; jne +a4 ; test eax, eax ; je +9f]  ==> lea esi, [eax + 0xc] ; jmp +d0 ; test esi, esi ; jbe +ce ; mov edx, [esp + 0x1c]
+ F    [mov edx, [esp + 0x1c] ; lea esp, [esp] ; test eax, eax ; je +c4]  ==> add eax, 0xc ; dec esi ; jne +b0 ; mov ebp, [esp + 0x24] ; mov esi, eax
+ F    [mov esi, eax ; mov eax, [edi] ; test eax, eax ; je +f7]  ==> lea ecx, [ebx + ebx*2] ; lea edx, [ebp + ecx*4] ; mov [edi], ebp ; mov [edi + 4], esi ; mov [edi + 8], edx
+ C    [cmp eax, 1 ; jne +86 ; test edi, edi ; je +81]  ==> add edi, 0xc ; jmp +9c ; mov edx, [esp + 0x1c] ; lea ecx, [esp + 0x28] ; push ecx
+ C    [mov edi, eax ; mov eax, [esi] ; test eax, eax ; je +c7]  ==> lea ecx, [ebx + ebx*2] ; mov [esi + 4], edi ; lea edx, [ebp + ecx*4] ; pop edi ; mov [esi], ebp
+== 0066e370 0074a5d0 same? ?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@ | calls: Fable.exe 0066ddf0*1 / copy NONE:??$__uninitialized_copy@PAVC3DVector@@PAV1@@std@@YAPAVC3DVector@@PAV1@00ABU NONE:??$__uninitialized_fill_n@PAV | inside: 0066ddf0 1 of 7 blocks not run
+ F    [je +82 ; lea ecx, [ecx] ; test eax, eax ; je +74]  ==> add edx, 0xc ; add eax, 0xc ; cmp edx, ecx ; jne +60 ; mov ebp, [esp + 0x24]
+ F    [cmp esi, 1 ; jne +a4 ; test eax, eax ; je +9f]  ==> lea esi, [eax + 0xc] ; jmp +d0 ; test esi, esi ; jbe +ce ; mov edx, [esp + 0x1c]
+ F    [mov edx, [esp + 0x1c] ; lea esp, [esp] ; test eax, eax ; je +c4]  ==> add eax, 0xc ; dec esi ; jne +b0 ; mov ebp, [esp + 0x24] ; mov esi, eax
+ F    [mov esi, eax ; mov eax, [edi] ; test eax, eax ; je +f7]  ==> lea ecx, [ebx + ebx*2] ; lea edx, [ebp + ecx*4] ; mov [edi], ebp ; mov [edi + 4], esi ; mov [edi + 8], edx
+ C    [cmp ecx, ebx ; je +82 ; test eax, eax ; je +78]  ==> add ecx, 0xc ; add eax, 0xc ; cmp ecx, ebx ; jne +64 ; cmp edi, 1
+ C    [cmp edi, 1 ; jne +a4 ; test eax, eax ; je +9f]  ==> lea edi, [eax + 0xc] ; jmp +ba ; mov ecx, [esp + 0x1c] ; lea edx, [esp + 0x28] ; push edx
+ C    [mov eax, [esi] ; test eax, eax ; pop ebx ; je +e7]  ==> mov eax, [esp + 0x20] ; lea ecx, [ebp + ebp*2] ; mov [esi + 4], edi ; lea edx, [eax + ecx*4] ; pop edi
+== 006a3950 0079d360 STAND-IN same? ?_M_insert_overflow@?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@ | calls: Fable.exe 006a3130*2 006a3180*1 / copy NONE:??$__uninitialized_copy@PAUCThingGraphicArgPasser@CScreenEffectPriorityStac NONE:??$__uninitialized | inside: 006a3180 2 of 7 blocks not run; 006a3130 4 of 6 blocks not run
+ F    [mov ecx, [ecx] ; add ecx, eax ; mov [esp + 0x10], ecx ; je +4e]  ==> mov [esp + 0x24], 0 ; mov edx, [esp + 0x24] ; mov ebp, [esp + 0x18] ; lea ecx, [esp + 0x28] ; push ecx
+ F    [call ??$__uninitialized_copy@PAUCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@PAU123@@ ; cmp ebx, 1 ; mov edi, eax ; jne +a3]  ==> test edi, edi ; je +9e ; mov ecx, edi ; call ??0CBaseIntelligentPointer@@QAE@XZ ; mov ebx, [esp + 0x1c]
+ F    [mov edi, eax ; jne +a3 ; test edi, edi ; je +9e]  ==> mov ecx, edi ; call ??0CBaseIntelligentPointer@@QAE@XZ ; mov ebx, [esp + 0x1c] ; mov ecx, ebx ; mov [edi], ??_7?$CIntelligentPointer@VCThing@@@@6B@
+ F    [mov edi, eax ; jne +a3 ; test edi, edi ; je +9e]  ==> add edi, 9 ; jmp +b8 ; mov edx, [esp + 0x1c] ; lea ecx, [esp + 0x28] ; push ecx
+ F    [mov al, byte ptr [ebx + 8] ; mov byte ptr [edi + 8], al ; add edi, 9 ; jmp +b8]  ==> mov al, byte ptr [esp + 0x28] ; test al, al ; jne +d2 ; mov edx, [esi + 4] ; lea eax, [esp + 0x28]
+ F    [mov edi, eax ; mov al, byte ptr [esp + 0x28] ; test al, al ; jne +d2]  ==> mov edx, [esi + 4] ; lea eax, [esp + 0x28] ; push eax ; push edi ; mov ecx, ebp
+ F    [mov ebp, [esi + 4] ; mov ebx, [esi] ; cmp ebx, ebp ; je +ee]  ==> jmp +e0 ; mov ecx, ebx ; call ??1CBaseIntelligentPointer@@UAE@XZ ; add ebx, 9 ; cmp ebx, ebp
+ F    [mov ebx, [esi] ; cmp ebx, ebp ; je +ee ; jmp +e0 // call ??1CBaseIntelligentPointer@@UAE@XZ ; add ebx, 9 ; cmp ebx, ebp ; jne +e0]  ==> mov ecx, ebx ; call ??1CBaseIntelligentPointer@@UAE@XZ ; add ebx, 9 ; cmp ebx, ebp ; jne +e0
+ F    [jne +e0 ; mov eax, [esi] ; test eax, eax ; je +fd]  ==> mov eax, [esp + 0x24] ; mov ecx, [esp + 0x10] ; lea edx, [eax + ecx*8] ; mov [esi + 4], edi ; pop edi
+ C    [mov ecx, [ecx] ; add ecx, eax ; mov [esp + 0x10], ecx ; je +4e]  ==> mov [esp + 0x24], 0 ; mov edx, [esp + 0x24] ; mov ebp, [esp + 0x18] ; mov eax, [esi] ; lea ecx, [esp + 0x28]
+ C    [add esp, 0x10 ; cmp ebx, 1 ; mov edi, eax ; jne +a6]  ==> test edi, edi ; je +a1 ; mov ecx, edi ; call ??0CBaseIntelligentPointer@@QAE@XZ ; mov ebx, [esp + 0x1c]
+ C    [mov edi, eax ; jne +a6 ; test edi, edi ; je +a1]  ==> mov ecx, edi ; call ??0CBaseIntelligentPointer@@QAE@XZ ; mov ebx, [esp + 0x1c] ; mov ecx, ebx ; mov [edi], 0 {??_7?$CIntelligentPointer@VCThing@@@@6B@}
+ C    [mov edi, eax ; jne +a6 ; test edi, edi ; je +a1]  ==> add edi, 9 ; jmp +bc ; mov eax, [esp + 0x1c] ; lea edx, [esp + 0x28] ; push edx
+ C    [mov cl, byte ptr [ebx + 8] ; mov byte ptr [edi + 8], cl ; add edi, 9 ; jmp +bc]  ==> mov al, byte ptr [esp + 0x28] ; test al, al ; jne +d9 ; mov edx, [esi + 4] ; lea ecx, [esp + 0x28]
+ C    [mov edi, eax ; mov al, byte ptr [esp + 0x28] ; test al, al ; jne +d9]  ==> mov edx, [esi + 4] ; lea ecx, [esp + 0x28] ; push ecx ; push edi ; push edx
+ C    [call ??1CBaseIntelligentPointer@@UAE@XZ ; add ebx, 9 ; cmp ebx, ebp ; jne +e2 // mov ebp, [esi + 4] ; mov ebx, [esi] ; cmp ebx, ebp ; je +f0]  ==> mov ecx, ebx ; call ??1CBaseIntelligentPointer@@UAE@XZ ; add ebx, 9 ; cmp ebx, ebp ; jne +e2
+ C    [jne +e2 ; mov eax, [esi] ; test eax, eax ; je +ff]  ==> mov eax, [esp + 0x24] ; mov ecx, [esp + 0x10] ; mov [esi], eax ; lea eax, [eax + ecx*8] ; mov [esi + 4], edi
+ B    [push edi ; mov [esp + 0x10], eax ; lea ecx, [esp + 0x24] ; jb +32]  ==> lea ecx, [esp + 0x10] ; mov ecx, [ecx] ; add ecx, eax ; mov [esp + 0x10], ecx ; je +4e
+== 006a7270 00803d60 same? ??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z | float order: 26 / 25 steps
+== 006b6d90 006b42f0 same? ?resize@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@V?$allocator@UCThemeChannel@CIDrawEnvi | calls: Fable.exe 006b65c0*1 006b6610*1 / copy NONE:?erase@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@V?$allocator@UCThem | inside: 006b65c0 5 of 5 blocks not run; 006b6610 11 of 11 blocks not run
+ F    [shr esi, 0x1f ; add esi, edx ; cmp eax, esi ; jae +5a]  ==> imul eax, eax, 0x1f0 ; push 0 ; lea edx, [esp + 0x14] ; push edx ; add eax, ebx
+ C    [shr eax, 0x1f ; add eax, edx ; cmp esi, eax ; jae +3c]  ==> imul esi, esi, 0x1f0 ; push edi ; add esi, ebx ; push esi ; call {own}?erase@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@V?$allocator@UCThemeChannel@CIDrawEnvir
+== 006bd6a0 006bc4d0 same? ??A?$map@VCCharString@@VC2DVector@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharS | calls: Fable.exe 00429950*1 006bcec0*1 / copy 0042a990*1 NONE:?lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VC2DVector@; jumps: 5 /  | inside: 0042a990 6 of 6 blocks not run; 00429950 1 of 9 blocks not run
+== 006ce530 006ce300 same? ?push_back@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEX | form
+== 006e7b80 00d32630 same? ??1CScriptGameResourceObjectMovieBase@@UAE@XZ | calls: Fable.exe 00bfe9bc*1 / copy 006e7ab0*1; places: Fable.exe 4 c / copy -; jumps: 2 / 0 | inside: 006e7ab0 4 of 4 blocks not run
+== 007197c0 00715a70 same? ??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@P | calls: Fable.exe 006f2680*1 / copy 00bfea0e*1 00bfea14*1 00bfeae6*1; constants: Fable.exe @0137dadc / copy 14 @0137dad8+4 c; places: Fable.exe 14 / co | inside: 006f2680 17 of 17 blocks not run
+ F    [mov ebp, [edi] ; cmp ebp, [ebx + 0x10] ; mov [esp + 0x20], ebp ; je +206]  ==> mov esi, [esp + 0x6c] ; mov ecx, [esp + 0x64] ; mov edi, [ebp] ; push ecx ; push edi
+ F    [add ebp, 4 ; cmp ebp, eax ; mov [esp + 0x20], ebp ; jne +56]  ==> mov ecx, [esp + 0x64] ; mov edi, [ebp] ; push ecx ; push edi ; lea edx, [esp + 0x48]
+ F    [mov eax, [?MaxLayers@NThingMap@@3JA] ; test eax, eax ; mov [esp + 0x14], 0 ; jle +1f0]  ==> mov [esp + 0x18], L0137dadc ; lea esp, [esp] ; mov eax, [esp + 0x18] ; mov ecx, [eax] ; mov ebp, [esp + 0x40]
+ F    [cmp eax, ecx ; mov [esp + 0x14], eax ; mov [esp + 0x18], edx ; jl +90]  ==> mov eax, [esp + 0x18] ; mov ecx, [eax] ; mov ebp, [esp + 0x40] ; mov eax, [esp + 0x44] ; mov ebx, [esp + 0x48]
+ F    [sub ecx, ebp ; mov [esp + 0x5c], edx ; mov [esp + 0x28], ecx ; je +1c6]  ==> mov ecx, edx ; sub ecx, eax ; je +1c6 ; cmp eax, edx ; mov [esp + 0x10], eax
+ F    [je +1c6 ; mov ecx, edx ; sub ecx, eax ; je +1c6]  ==> cmp eax, edx ; mov [esp + 0x10], eax ; jge +1c6 ; movzx eax, byte ptr [esp + 0x14] ; lea ecx, [eax + eax*4]
+ F    [je +1c6 ; cmp eax, edx ; mov [esp + 0x10], eax ; jge +1c6]  ==> movzx eax, byte ptr [esp + 0x14] ; lea ecx, [eax + eax*4] ; shl ecx, 2 ; lea edx, [eax + eax*2] ; shl edx, 2
+ F    [inc eax ; cmp eax, ecx ; mov [esp + 0x10], eax ; jl +f5]  ==> mov ecx, [esp + 0x24] ; lea esp, [esp] ; mov eax, [edi + 4] ; mov ecx, [ecx + eax + 4] ; imul ecx, [esp + 0x10]
+ F    [shl edx, 2 ; mov [esp + 0x24], ecx ; mov [esp + 0x34], edx ; jmp +100]  ==> mov eax, [edi + 4] ; mov ecx, [ecx + eax + 4] ; imul ecx, [esp + 0x10] ; mov eax, [edi + 0x14] ; mov eax, [eax + edx]
+ F    [cmp ebp, ebx ; lea ecx, [eax + ecx*4] ; mov [esp + 0x6c], ecx ; jge +1b1]  ==> mov edx, [esp + 0x28] ; mov [esp + 0x1c], edx ; jmp +130 ; mov eax, [esp + 0x6c] ; mov edi, [eax]
+ F    [jge +1b1 ; mov edx, [esp + 0x28] ; mov [esp + 0x1c], edx ; jmp +130 // dec eax ; mov [esp + 0x6c], ecx ; mov [esp + 0x1c], eax ; jne +130]  ==> mov eax, [esp + 0x6c] ; mov edi, [eax] ; test edi, edi ; je +193 ; lea ebx, [ebx]
+ F    [mov eax, [esp + 0x6c] ; mov edi, [eax] ; test edi, edi ; je +193]  ==> lea ebx, [ebx] ; mov eax, [edi] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +18c
+ F    [call ?_M_insert_overflow@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@ ; mov edi, [edi + 4] ; test edi, edi ; jne +140]  ==> mov eax, [edi] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +18c ; mov [eax + 0x4c], ecx
+ F    [mov eax, [edi] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +18c]  ==> mov [eax + 0x4c], ecx ; mov ecx, [eax + 4] ; mov edx, [ecx + 0x6c] ; and edx, 0xf ; cmp dl, 0xf
+ F    [mov edx, [ecx + 0x6c] ; and edx, 0xf ; cmp dl, 0xf ; jne +18c]  ==> mov eax, [esi + 4] ; cmp eax, [esi + 8] ; mov [esp + 0x2c], ecx ; je +176 ; test eax, eax
+ F    [mov eax, [esi + 4] ; cmp eax, [esi + 8] ; mov [esp + 0x2c], ecx ; je +176]  ==> test eax, eax ; je +170 ; mov [eax], ecx ; add [esi + 4], 4 ; jmp +18c
+ F    [mov [esp + 0x2c], ecx ; je +176 ; test eax, eax ; je +170]  ==> mov [eax], ecx ; add [esi + 4], 4 ; jmp +18c ; push 1 ; push 1
+ F    [mov [esp + 0x2c], ecx ; je +176 ; test eax, eax ; je +170]  ==> add [esi + 4], 4 ; jmp +18c ; push 1 ; push 1 ; lea ecx, [esp + 0x6c]
+ F    [mov eax, [esi + 4] ; cmp eax, [esi + 8] ; mov [esp + 0x2c], ecx ; je +176]  ==> push 1 ; push 1 ; lea ecx, [esp + 0x6c] ; push ecx ; lea edx, [esp + 0x38]
+ F    [mov eax, [edi] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +18c // mov edx, [ecx + 0x6c] ; and edx, 0xf ; cmp dl, 0xf ; jne +18c]  ==> mov edi, [edi + 4] ; test edi, edi ; jne +140 ; mov ecx, [esp + 0x6c] ; mov eax, [esp + 0x1c]
+ F    [mov eax, [esp + 0x6c] ; mov edi, [eax] ; test edi, edi ; je +193 // call ?_M_insert_overflow@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@ ; mov edi, [edi + 4] ; test edi, edi ; jne +140]  ==> mov ecx, [esp + 0x6c] ; mov eax, [esp + 0x1c] ; add ecx, 4 ; dec eax ; mov [esp + 0x6c], ecx
+ F    [dec eax ; mov [esp + 0x6c], ecx ; mov [esp + 0x1c], eax ; jne +130]  ==> mov edi, [esp + 0x30] ; mov edx, [esp + 0x34] ; mov eax, [esp + 0x10] ; mov ecx, [esp + 0x5c] ; inc eax
+ F    [cmp ebp, ebx ; lea ecx, [eax + ecx*4] ; mov [esp + 0x6c], ecx ; jge +1b1]  ==> mov eax, [esp + 0x10] ; mov ecx, [esp + 0x5c] ; inc eax ; cmp eax, ecx ; mov [esp + 0x10], eax
+ F    [sub ecx, ebp ; mov [esp + 0x5c], edx ; mov [esp + 0x28], ecx ; je +1c6 // je +1c6 ; mov ecx, edx ; sub ecx, eax ; je +1c6]  ==> mov eax, [esp + 0x14] ; mov edx, [esp + 0x18] ; mov ecx, [?MaxLayers@NThingMap@@3JA] ; inc eax ; add edx, 0x10
+ F    [cmp eax, ecx ; mov [esp + 0x14], eax ; mov [esp + 0x18], edx ; jl +90]  ==> mov ebx, [esp + 0x38] ; mov ebp, [esp + 0x20] ; mov eax, [ebx + 0x10] ; add ebp, 4 ; cmp ebp, eax
+ F    [mov eax, [?MaxLayers@NThingMap@@3JA] ; test eax, eax ; mov [esp + 0x14], 0 ; jle +1f0]  ==> mov eax, [ebx + 0x10] ; add ebp, 4 ; cmp ebp, eax ; mov [esp + 0x20], ebp ; jne +56
+ F    [add ebp, 4 ; cmp ebp, eax ; mov [esp + 0x20], ebp ; jne +56]  ==> mov edi, [esp + 0x3c] ; mov eax, [edi + 4] ; cmp eax, eax ; mov ecx, [edi] ; jne +21c
+ F    [mov eax, [edi + 4] ; cmp eax, eax ; mov ecx, [edi] ; jne +21c]  ==> mov esi, eax ; sub esi, eax ; push esi ; push eax ; push ecx
+ C    [mov eax, [edi] ; cmp eax, [edi + 4] ; mov [esp + 0x20], eax ; je +2a3]  ==> mov esi, [esp + 0x70] ; push ebp ; jmp +58 ; mov eax, [esp + 0x24] ; mov ecx, [esp + 0x6c]
+ C    [add eax, 4 ; cmp eax, ecx ; mov [esp + 0x24], eax ; jne +54]  ==> mov eax, [esp + 0x24] ; mov ecx, [esp + 0x6c] ; mov ebp, [eax] ; push ecx ; push ebp
+ C    [je +2a3 ; mov esi, [esp + 0x70] ; push ebp ; jmp +58]  ==> mov ecx, [esp + 0x6c] ; mov ebp, [eax] ; push ecx ; push ebp ; lea edx, [esp + 0x60]
+ C    [xor eax, eax ; cmp ecx, eax ; mov [esp + 0x34], eax ; jle +289]  ==> mov [esp + 0x20], eax ; mov [esp + 0x1c], eax ; mov [esp + 0x18], 4 {?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B+4} ; mov eax, [esp + 0x18] ; mov ecx, [eax]
+ C    [mov [esp + 0x18], ebx ; mov [esp + 0x1c], edi ; mov [esp + 0x20], edx ; jl +94]  ==> mov eax, [esp + 0x18] ; mov ecx, [eax] ; mov edx, [esp + 0x58] ; mov eax, [esp + 0x5c] ; mov edi, [esp + 0x60]
+ C    [sub ecx, edx ; mov [esp + 0x54], ebx ; mov [esp + 0x38], ecx ; je +24d]  ==> mov ecx, ebx ; sub ecx, eax ; je +24d ; cmp eax, ebx ; mov [esp + 0x14], eax
+ C    [je +24d ; mov ecx, ebx ; sub ecx, eax ; je +24d]  ==> cmp eax, ebx ; mov [esp + 0x14], eax ; jge +24d ; jmp +f0 ; lea esp, [esp]
+ C    [je +24d ; cmp eax, ebx ; mov [esp + 0x14], eax ; jge +24d]  ==> jmp +f0 ; lea esp, [esp] ; nop  ; mov eax, [ebp + 4] ; mov ecx, [esp + 0x1c]
+ C    [cmp eax, ebx ; mov [esp + 0x14], eax ; jge +24d ; jmp +f0 // inc eax ; cmp eax, ebx ; mov [esp + 0x14], eax ; jl +f0]  ==> mov eax, [ebp + 4] ; mov ecx, [esp + 0x1c] ; mov eax, [ecx + eax + 4] ; imul eax, [esp + 0x14] ; mov ecx, [ebp + 0x14]
+ C    [cmp edx, edi ; lea eax, [ecx + eax*4] ; mov [esp + 0x10], eax ; jge +238]  ==> mov ecx, [esp + 0x38] ; mov [esp + 0x2c], ecx ; mov eax, [esp + 0x10] ; mov ecx, [eax] ; test ecx, ecx
+ C    [dec eax ; mov [esp + 0x10], ecx ; mov [esp + 0x2c], eax ; jne +123]  ==> mov eax, [esp + 0x10] ; mov ecx, [eax] ; test ecx, ecx ; mov [esp + 0x74], ecx ; je +21e
+ C    [mov ecx, [eax] ; test ecx, ecx ; mov [esp + 0x74], ecx ; je +21e]  ==> jmp +140 ; mov ecx, [esp + 0x74] ; jmp +140 ; lea ecx, [ecx] ; mov eax, [ecx]
+ C    [mov eax, [ecx + 4] ; test eax, eax ; mov [esp + 0x74], eax ; jne +137]  ==> mov ecx, [esp + 0x74] ; jmp +140 ; lea ecx, [ecx] ; mov eax, [ecx] ; mov edx, [?SearchID@CThingSearchTools@@2KA]
+ C    [test ecx, ecx ; mov [esp + 0x74], ecx ; je +21e ; jmp +140 // je +21e ; jmp +140 ; mov ecx, [esp + 0x74] ; jmp +140]  ==> mov eax, [ecx] ; mov edx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], edx ; jae +203 ; mov [eax + 0x4c], edx
+ C    [mov eax, [ecx] ; mov edx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], edx ; jae +203]  ==> mov [eax + 0x4c], edx ; mov edx, [eax + 4] ; mov eax, [edx + 0x6c] ; and eax, 0xf ; cmp al, 0xf
+ C    [and eax, 0xf ; cmp al, 0xf ; mov [esp + 0x28], edx ; jne +203]  ==> mov ebx, [esi + 4] ; cmp ebx, [esi + 8] ; je +180 ; test ebx, ebx ; je +177
+ C    [jne +203 ; mov ebx, [esi + 4] ; cmp ebx, [esi + 8] ; je +180]  ==> test ebx, ebx ; je +177 ; mov [ebx], edx ; add [esi + 4], 4 ; jmp +203
+ C    [cmp ebx, [esi + 8] ; je +180 ; test ebx, ebx ; je +177]  ==> mov [ebx], edx ; add [esi + 4], 4 ; jmp +203 ; mov ebp, [esi] ; mov eax, ebx
+ C    [cmp ebx, [esi + 8] ; je +180 ; test ebx, ebx ; je +177]  ==> add [esi + 4], 4 ; jmp +203 ; mov ebp, [esi] ; mov eax, ebx ; sub eax, ebp
+ C    [jne +203 ; mov ebx, [esi + 4] ; cmp ebx, [esi + 8] ; je +180]  ==> mov ebp, [esi] ; mov eax, ebx ; sub eax, ebp ; sar eax, 2 ; cmp eax, 1
+ C    [mov [esp + 0x3c], 1 ; mov [esp + 0x40], eax ; lea ecx, [esp + 0x3c] ; jb +1a2]  ==> lea ecx, [esp + 0x40] ; mov ebp, [ecx] ; add ebp, eax ; je +1c0 ; lea ecx, [ebp*4]
+ C    [mov [esp + 0x3c], 1 ; mov [esp + 0x40], eax ; lea ecx, [esp + 0x3c] ; jb +1a2]  ==> mov ebp, [ecx] ; add ebp, eax ; je +1c0 ; lea ecx, [ebp*4] ; push ecx
+ C    [lea ecx, [esp + 0x40] ; mov ebp, [ecx] ; add ebp, eax ; je +1c0]  ==> lea ecx, [ebp*4] ; push ecx ; call _malloc ; mov edx, [esp + 0x2c] ; add esp, 4
+ C    [lea ecx, [esp + 0x40] ; mov ebp, [ecx] ; add ebp, eax ; je +1c0]  ==> xor edi, edi ; mov eax, [esi] ; cmp ebx, eax ; jne +1cc ; mov eax, edi
+ C    [mov edx, [esp + 0x2c] ; add esp, 4 ; mov edi, eax ; jmp +1c2]  ==> mov eax, [esi] ; cmp ebx, eax ; jne +1cc ; mov eax, edi ; jmp +1e0
+ C    [xor edi, edi ; mov eax, [esi] ; cmp ebx, eax ; jne +1cc]  ==> mov eax, edi ; jmp +1e0 ; sub ebx, eax ; push ebx ; push eax
+ C    [xor edi, edi ; mov eax, [esi] ; cmp ebx, eax ; jne +1cc]  ==> sub ebx, eax ; push ebx ; push eax ; push edi ; call _memmove
+ C    [cmp ebx, eax ; jne +1cc ; mov eax, edi ; jmp +1e0]  ==> mov [eax], edx ; lea ebx, [eax + 4] ; mov eax, [esi] ; test eax, eax ; je +1f4
+ C    [lea ebx, [eax + 4] ; mov eax, [esi] ; test eax, eax ; je +1f4]  ==> push eax ; call _free ; add esp, 4 ; mov ecx, [esp + 0x74] ; lea edx, [edi + ebp*4]
+ C    [lea ebx, [eax + 4] ; mov eax, [esi] ; test eax, eax ; je +1f4]  ==> mov ecx, [esp + 0x74] ; lea edx, [edi + ebp*4] ; mov [esi], edi ; mov [esi + 4], ebx ; mov [esi + 8], edx
+ C    [mov eax, [ecx] ; mov edx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], edx ; jae +203 // and eax, 0xf ; cmp al, 0xf ; mov [esp + 0x28], edx ; jne +203]  ==> mov eax, [ecx + 4] ; test eax, eax ; mov [esp + 0x74], eax ; jne +137 ; mov edi, [esp + 0x50]
+ C    [mov eax, [ecx + 4] ; test eax, eax ; mov [esp + 0x74], eax ; jne +137]  ==> mov edi, [esp + 0x50] ; mov edx, [esp + 0x48] ; mov ebx, [esp + 0x54] ; mov ecx, [esp + 0x10] ; mov eax, [esp + 0x2c]
+ C    [mov ecx, [eax] ; test ecx, ecx ; mov [esp + 0x74], ecx ; je +21e]  ==> mov ecx, [esp + 0x10] ; mov eax, [esp + 0x2c] ; add ecx, 4 ; dec eax ; mov [esp + 0x10], ecx
+ C    [cmp edx, edi ; lea eax, [ecx + eax*4] ; mov [esp + 0x10], eax ; jge +238 // dec eax ; mov [esp + 0x10], ecx ; mov [esp + 0x2c], eax ; jne +123]  ==> mov eax, [esp + 0x14] ; mov ebp, [esp + 0x30] ; inc eax ; cmp eax, ebx ; mov [esp + 0x14], eax
+ C    [sub ecx, edx ; mov [esp + 0x54], ebx ; mov [esp + 0x38], ecx ; je +24d // je +24d ; mov ecx, ebx ; sub ecx, eax ; je +24d]  ==> mov eax, [esp + 0x34] ; mov ebx, [esp + 0x18] ; mov edi, [esp + 0x1c] ; mov edx, [esp + 0x20] ; mov ecx, [?MaxLayers@NThingMap@@3JA]
+ C    [mov [esp + 0x18], ebx ; mov [esp + 0x1c], edi ; mov [esp + 0x20], edx ; jl +94]  ==> mov ebx, [esp + 0x44] ; mov eax, [esp + 0x24] ; mov ecx, [ebx + 0x10] ; lea edi, [ebx + 0xc] ; add eax, 4
+ C    [xor eax, eax ; cmp ecx, eax ; mov [esp + 0x34], eax ; jle +289]  ==> mov eax, [esp + 0x24] ; mov ecx, [ebx + 0x10] ; lea edi, [ebx + 0xc] ; add eax, 4 ; cmp eax, ecx
+ C    [add eax, 4 ; cmp eax, ecx ; mov [esp + 0x24], eax ; jne +54]  ==> pop ebp ; mov eax, [edi + 4] ; cmp eax, eax ; mov ecx, [edi] ; jne +2b8
+ C    [mov eax, [edi + 4] ; cmp eax, eax ; mov ecx, [edi] ; jne +2b8]  ==> mov esi, eax ; sub esi, eax ; push esi ; push eax ; push ecx
+== 0071fa60 00768210 STAND-IN same? ??$__copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCThingBase | form
+ F    [mov ebx, edx ; mov ecx, [esi] ; cmp ecx, [edi] ; je +39]  ==> test ecx, ecx ; je +2e ; dec [ecx + 4] ; jne +28 ; mov eax, [ecx]
+ F    [cmp ecx, [edi] ; je +39 ; test ecx, ecx ; je +2e]  ==> dec [ecx + 4] ; jne +28 ; mov eax, [ecx] ; call [eax + 4] ; mov [esi], 0
+ F    [test ecx, ecx ; je +2e ; dec [ecx + 4] ; jne +28]  ==> mov eax, [ecx] ; call [eax + 4] ; mov [esi], 0 ; mov eax, [edi] ; test eax, eax
+ F    [test ecx, ecx ; je +2e ; dec [ecx + 4] ; jne +28]  ==> mov [esi], 0 ; mov eax, [edi] ; test eax, eax ; mov [esi], eax ; je +39
+ F    [cmp ecx, [edi] ; je +39 ; test ecx, ecx ; je +2e]  ==> mov eax, [edi] ; test eax, eax ; mov [esi], eax ; je +39 ; inc [eax + 4]
+ F    [mov eax, [edi] ; test eax, eax ; mov [esi], eax ; je +39]  ==> inc [eax + 4] ; add edi, 4 ; add esi, 4 ; dec ebx ; jne +14
+ C    [mov ebx, edx ; mov eax, [esi] ; cmp eax, [edi] ; je +40]  ==> test eax, eax ; je +35 ; dec [eax + 4] ; mov ecx, [esi] ; mov eax, [ecx + 4]
+ C    [cmp eax, [edi] ; je +40 ; test eax, eax ; je +35]  ==> dec [eax + 4] ; mov ecx, [esi] ; mov eax, [ecx + 4] ; test eax, eax ; jne +2f
+ C    [mov ecx, [esi] ; mov eax, [ecx + 4] ; test eax, eax ; jne +2f]  ==> mov eax, [ecx] ; call [eax + 4] ; mov [esi], 0 ; mov eax, [edi] ; test eax, eax
+ C    [mov ecx, [esi] ; mov eax, [ecx + 4] ; test eax, eax ; jne +2f]  ==> mov [esi], 0 ; mov eax, [edi] ; test eax, eax ; mov [esi], eax ; je +40
+ C    [cmp eax, [edi] ; je +40 ; test eax, eax ; je +35]  ==> mov eax, [edi] ; test eax, eax ; mov [esi], eax ; je +40 ; inc [eax + 4]
+ C    [mov eax, [edi] ; test eax, eax ; mov [esi], eax ; je +40]  ==> inc [eax + 4] ; add edi, 4 ; add esi, 4 ; dec ebx ; jne +14
+== 007463e0 00745120 same? ?reserve@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXI@Z | form
+ F    [test edi, edi ; je +7f ; test ecx, ecx ; je +45]  ==> mov [esp + 0x10], 0 ; cmp ebx, edi ; je +66 ; mov edx, [esp + 0x10] ; sub ebx, edi
+ F    [jmp +4d ; mov [esp + 0x10], 0 ; cmp ebx, edi ; je +66]  ==> mov edx, [esp + 0x10] ; sub ebx, edi ; push ebx ; push edi ; push edx
+ F    [add esp, 4 ; jmp +9d ; test ecx, ecx ; je +9b]  ==> xor edi, edi ; lea edx, [edi + ebp*4] ; lea eax, [edi + ecx*4] ; pop ebp ; mov [esi], edi
+ C    [push edi ; je +65 ; test ebp, ebp ; je +3c]  ==> xor edi, edi ; mov eax, [esi + 4] ; mov ecx, [esi] ; cmp eax, ecx ; je +54
+ C    [mov eax, [esi + 4] ; mov ecx, [esi] ; cmp eax, ecx ; je +54]  ==> sub eax, ecx ; push eax ; push ecx ; push edi ; call _memmove
+ C    [add esp, 4 ; jmp +7f ; test ebp, ebp ; je +7d]  ==> xor edi, edi ; lea ecx, [edi + ebx*4] ; lea edx, [edi + ebp*4] ; mov [esi], edi ; pop edi
+== 00746560 00745120 same? ??$GetAllThingsInRoughArea@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std | calls: Fable.exe 0049c370*1 / copy 00bfea0e*1 00bfea14*1 00bfeae6*1; constants: Fable.exe @0137dadc / copy 14 @0137dad8+4 c; jumps: 20 / 24 | inside: 0049c370 17 of 17 blocks not run
+ F    [mov eax, [?MaxLayers@NThingMap@@3JA] ; test eax, eax ; mov [esp + 0x14], 0 ; jle +220]  ==> mov [esp + 0x18], L0137dadc ; lea esp, [esp] ; mov eax, [esp + 0x18] ; mov ecx, [eax] ; mov ebx, [esp + 0x40]
+ F    [cmp eax, ecx ; mov [esp + 0x14], eax ; mov [esp + 0x18], edx ; jl +90]  ==> mov eax, [esp + 0x18] ; mov ecx, [eax] ; mov ebx, [esp + 0x40] ; mov eax, [esp + 0x44] ; mov edx, [esp + 0x48]
+ F    [sub ecx, ebx ; mov [esp + 0x5c], edi ; mov [esp + 0x30], ecx ; je +1f6]  ==> mov ecx, edi ; sub ecx, eax ; je +1f6 ; cmp eax, edi ; mov [esp + 0x10], eax
+ F    [je +1f6 ; mov ecx, edi ; sub ecx, eax ; je +1f6]  ==> cmp eax, edi ; mov [esp + 0x10], eax ; jge +1f6 ; movzx eax, byte ptr [esp + 0x14] ; lea ecx, [eax + eax*4]
+ F    [je +1f6 ; cmp eax, edi ; mov [esp + 0x10], eax ; jge +1f6]  ==> movzx eax, byte ptr [esp + 0x14] ; lea ecx, [eax + eax*4] ; shl ecx, 2 ; lea eax, [eax + eax*2] ; shl eax, 2
+ F    [inc eax ; cmp eax, edi ; mov [esp + 0x10], eax ; jl +f9]  ==> mov ecx, [esp + 0x28] ; lea ecx, [ecx] ; mov eax, [ebp + 4] ; mov ecx, [ecx + eax + 4] ; imul ecx, [esp + 0x10]
+ F    [shl eax, 2 ; mov [esp + 0x28], ecx ; mov [esp + 0x2c], eax ; jmp +100]  ==> mov eax, [ebp + 4] ; mov ecx, [ecx + eax + 4] ; imul ecx, [esp + 0x10] ; mov eax, [ebp + 0x14] ; mov ebp, [esp + 0x2c]
+ F    [cmp ebx, edx ; lea ecx, [eax + ecx*4] ; mov [esp + 0x6c], ecx ; jge +1e1]  ==> mov eax, [esp + 0x30] ; mov [esp + 0x1c], eax ; nop  ; mov ecx, [esp + 0x6c] ; mov ebp, [ecx]
+ F    [dec eax ; mov [esp + 0x6c], ecx ; mov [esp + 0x1c], eax ; jne +130]  ==> mov ecx, [esp + 0x6c] ; mov ebp, [ecx] ; test ebp, ebp ; je +1c7 ; mov edi, edi
+ F    [mov ecx, [esp + 0x6c] ; mov ebp, [ecx] ; test ebp, ebp ; je +1c7]  ==> mov edi, edi ; mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +1b8
+ F    [call ?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEX ; mov ebp, [ebp + 4] ; test ebp, ebp ; jne +140]  ==> mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +1b8 ; xor dl, dl
+ F    [mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +1b8]  ==> xor dl, dl ; mov edi, [eax + 4] ; mov [eax + 0x4c], ecx ; jne +1b8 ; mov eax, [esp + 0x68]
+ F    [xor dl, dl ; mov edi, [eax + 4] ; mov [eax + 0x4c], ecx ; jne +1b8]  ==> mov eax, [esp + 0x68] ; mov ecx, [eax] ; push edi ; mov [esp + 0x38], edi ; call ??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z
+ F    [mov [esp + 0x38], edi ; call ??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z ; test al, al ; je +1b8]  ==> mov ecx, [esp + 0x68] ; mov ecx, [ecx + 4] ; push edi ; call ??RCThingFilter_RadiusIntersectsInfiniteLine@@QBE_NABVCThing@@@Z ; test al, al
+ F    [push edi ; call ??RCThingFilter_RadiusIntersectsInfiniteLine@@QBE_NABVCThing@@@Z ; test al, al ; je +1b8]  ==> mov edx, [esp + 0x68] ; mov ecx, [edx + 8] ; push edi ; call ??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z ; test al, al
+ F    [push edi ; call ??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z ; test al, al ; je +1b8]  ==> mov eax, [esi + 4] ; cmp eax, [esi + 8] ; je +1a2 ; test eax, eax ; je +19c
+ F    [je +1b8 ; mov eax, [esi + 4] ; cmp eax, [esi + 8] ; je +1a2]  ==> test eax, eax ; je +19c ; mov [eax], edi ; add [esi + 4], 4 ; jmp +1b8
+ F    [cmp eax, [esi + 8] ; je +1a2 ; test eax, eax ; je +19c]  ==> mov [eax], edi ; add [esi + 4], 4 ; jmp +1b8 ; push 1 ; push 1
+ F    [cmp eax, [esi + 8] ; je +1a2 ; test eax, eax ; je +19c]  ==> add [esi + 4], 4 ; jmp +1b8 ; push 1 ; push 1 ; lea ecx, [esp + 0x70]
+ F    [je +1b8 ; mov eax, [esi + 4] ; cmp eax, [esi + 8] ; je +1a2]  ==> push 1 ; push 1 ; lea ecx, [esp + 0x70] ; push ecx ; lea edx, [esp + 0x40]
+ F    [mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +1b8 // xor dl, dl ; mov edi, [eax + 4] ; mov [eax + 0x4c], ecx ; jne +1b8]  ==> mov ebp, [ebp + 4] ; test ebp, ebp ; jne +140 ; mov edx, [esp + 0x58] ; mov edi, [esp + 0x5c]
+ F    [call ?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEX ; mov ebp, [ebp + 4] ; test ebp, ebp ; jne +140]  ==> mov edx, [esp + 0x58] ; mov edi, [esp + 0x5c] ; mov ecx, [esp + 0x6c] ; mov eax, [esp + 0x1c] ; add ecx, 4
+ F    [mov ecx, [esp + 0x6c] ; mov ebp, [ecx] ; test ebp, ebp ; je +1c7]  ==> mov ecx, [esp + 0x6c] ; mov eax, [esp + 0x1c] ; add ecx, 4 ; dec eax ; mov [esp + 0x6c], ecx
+ F    [cmp ebx, edx ; lea ecx, [eax + ecx*4] ; mov [esp + 0x6c], ecx ; jge +1e1 // dec eax ; mov [esp + 0x6c], ecx ; mov [esp + 0x1c], eax ; jne +130]  ==> mov eax, [esp + 0x10] ; mov ebp, [esp + 0x20] ; inc eax ; cmp eax, edi ; mov [esp + 0x10], eax
+ F    [sub ecx, ebx ; mov [esp + 0x5c], edi ; mov [esp + 0x30], ecx ; je +1f6 // je +1f6 ; mov ecx, edi ; sub ecx, eax ; je +1f6]  ==> mov eax, [esp + 0x14] ; mov edx, [esp + 0x18] ; mov ecx, [?MaxLayers@NThingMap@@3JA] ; inc eax ; add edx, 0x10
+ F    [cmp eax, ecx ; mov [esp + 0x14], eax ; mov [esp + 0x18], edx ; jl +90]  ==> mov edi, [esp + 0x38] ; mov ebx, [esp + 0x24] ; mov eax, [edi + 0x10] ; add ebx, 4 ; cmp ebx, eax
+ F    [mov eax, [ebp + 4] ; cmp eax, eax ; mov ecx, [ebp] ; jne +24d]  ==> mov esi, eax ; sub esi, eax ; push esi ; push eax ; push ecx
+ C    [xor eax, eax ; cmp ecx, eax ; mov [esp + 0x30], eax ; jle +2b2]  ==> mov [esp + 0x20], eax ; mov [esp + 0x1c], eax ; mov [esp + 0x18], 4 {?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B+4} ; mov eax, [esp + 0x18] ; mov ecx, [eax]
+ C    [mov [esp + 0x18], ebx ; mov [esp + 0x1c], edi ; mov [esp + 0x20], edx ; jl +94]  ==> mov eax, [esp + 0x18] ; mov ecx, [eax] ; mov edx, [esp + 0x58] ; mov eax, [esp + 0x5c] ; mov edi, [esp + 0x60]
+ C    [sub ecx, edx ; mov [esp + 0x54], ebx ; mov [esp + 0x34], ecx ; je +276]  ==> mov ecx, ebx ; sub ecx, eax ; je +276 ; cmp eax, ebx ; mov [esp + 0x14], eax
+ C    [je +276 ; mov ecx, ebx ; sub ecx, eax ; je +276]  ==> cmp eax, ebx ; mov [esp + 0x14], eax ; jge +276 ; jmp +f0 ; lea esp, [esp]
+ C    [je +276 ; cmp eax, ebx ; mov [esp + 0x14], eax ; jge +276]  ==> jmp +f0 ; lea esp, [esp] ; nop  ; mov eax, [ebp + 4] ; mov ecx, [esp + 0x1c]
+ C    [cmp eax, ebx ; mov [esp + 0x14], eax ; jge +276 ; jmp +f0 // inc eax ; cmp eax, ebx ; mov [esp + 0x14], eax ; jl +f0]  ==> mov eax, [ebp + 4] ; mov ecx, [esp + 0x1c] ; mov eax, [ecx + eax + 4] ; imul eax, [esp + 0x14] ; mov ecx, [ebp + 0x14]
+ C    [cmp edx, edi ; lea eax, [ecx + eax*4] ; mov [esp + 0x10], eax ; jge +261]  ==> mov ecx, [esp + 0x34] ; mov [esp + 0x28], ecx ; mov eax, [esp + 0x10] ; mov ebp, [eax] ; test ebp, ebp
+ C    [dec eax ; mov [esp + 0x10], ecx ; mov [esp + 0x28], eax ; jne +123]  ==> mov eax, [esp + 0x10] ; mov ebp, [eax] ; test ebp, ebp ; mov [esp + 0x74], ebp ; je +247
+ C    [mov ebp, [eax] ; test ebp, ebp ; mov [esp + 0x74], ebp ; je +247]  ==> jmp +140 ; mov ebp, [esp + 0x74] ; jmp +140 ; lea ecx, [ecx] ; mov eax, [ebp]
+ C    [mov eax, [ebp + 4] ; test eax, eax ; mov [esp + 0x74], eax ; jne +137]  ==> mov ebp, [esp + 0x74] ; jmp +140 ; lea ecx, [ecx] ; mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA]
+ C    [test ebp, ebp ; mov [esp + 0x74], ebp ; je +247 ; jmp +140 // je +247 ; jmp +140 ; mov ebp, [esp + 0x74] ; jmp +140]  ==> mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +22c ; mov edi, [eax + 4]
+ C    [mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +22c]  ==> mov edi, [eax + 4] ; mov [eax + 0x4c], ecx ; xor cl, cl ; mov [esp + 0x40], edi ; jne +22c
+ C    [mov [eax + 0x4c], ecx ; xor cl, cl ; mov [esp + 0x40], edi ; jne +22c]  ==> mov ebx, [esp + 0x70] ; mov ecx, [ebx] ; push edi ; call ??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z ; test al, al
+ C    [push edi ; call ??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z ; test al, al ; je +22c]  ==> mov ecx, [ebx + 4] ; push edi ; call ??RCThingFilter_RadiusIntersectsInfiniteLine@@QBE_NABVCThing@@@Z ; test al, al ; je +22c
+ C    [push edi ; call ??RCThingFilter_RadiusIntersectsInfiniteLine@@QBE_NABVCThing@@@Z ; test al, al ; je +22c]  ==> mov ecx, [ebx + 8] ; push edi ; call ??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z ; test al, al ; je +22c
+ C    [push edi ; call ??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z ; test al, al ; je +22c]  ==> mov ebx, [esi + 4] ; cmp ebx, [esi + 8] ; je +1ae ; test ebx, ebx ; je +1a8
+ C    [je +22c ; mov ebx, [esi + 4] ; cmp ebx, [esi + 8] ; je +1ae]  ==> test ebx, ebx ; je +1a8 ; mov [ebx], edi ; add [esi + 4], 4 ; jmp +22c
+ C    [cmp ebx, [esi + 8] ; je +1ae ; test ebx, ebx ; je +1a8]  ==> mov [ebx], edi ; add [esi + 4], 4 ; jmp +22c ; mov edi, [esi] ; mov eax, ebx
+ C    [cmp ebx, [esi + 8] ; je +1ae ; test ebx, ebx ; je +1a8]  ==> add [esi + 4], 4 ; jmp +22c ; mov edi, [esi] ; mov eax, ebx ; sub eax, edi
+ C    [je +22c ; mov ebx, [esi + 4] ; cmp ebx, [esi + 8] ; je +1ae]  ==> mov edi, [esi] ; mov eax, ebx ; sub eax, edi ; sar eax, 2 ; cmp eax, 1
+ C    [mov [esp + 0x38], 1 ; mov [esp + 0x3c], eax ; lea ecx, [esp + 0x38] ; jb +1d0]  ==> lea ecx, [esp + 0x3c] ; mov ebp, [ecx] ; add ebp, eax ; je +1ea ; lea edx, [ebp*4]
+ C    [mov [esp + 0x38], 1 ; mov [esp + 0x3c], eax ; lea ecx, [esp + 0x38] ; jb +1d0]  ==> mov ebp, [ecx] ; add ebp, eax ; je +1ea ; lea edx, [ebp*4] ; push edx
+ C    [lea ecx, [esp + 0x3c] ; mov ebp, [ecx] ; add ebp, eax ; je +1ea]  ==> lea edx, [ebp*4] ; push edx ; call _malloc ; add esp, 4 ; mov edi, eax
+ C    [lea ecx, [esp + 0x3c] ; mov ebp, [ecx] ; add ebp, eax ; je +1ea]  ==> xor edi, edi ; mov eax, [esi] ; cmp ebx, eax ; jne +1f6 ; mov eax, edi
+ C    [call _malloc ; add esp, 4 ; mov edi, eax ; jmp +1ec]  ==> mov eax, [esi] ; cmp ebx, eax ; jne +1f6 ; mov eax, edi ; jmp +205
+ C    [xor edi, edi ; mov eax, [esi] ; cmp ebx, eax ; jne +1f6]  ==> mov eax, edi ; jmp +205 ; sub ebx, eax ; push ebx ; push eax
+ C    [xor edi, edi ; mov eax, [esi] ; cmp ebx, eax ; jne +1f6]  ==> sub ebx, eax ; push ebx ; push eax ; push edi ; call _memmove
+ C    [cmp ebx, eax ; jne +1f6 ; mov eax, edi ; jmp +205]  ==> mov ecx, [esp + 0x40] ; mov [eax], ecx ; lea ebx, [eax + 4] ; mov eax, [esi] ; test eax, eax
+ C    [lea ebx, [eax + 4] ; mov eax, [esi] ; test eax, eax ; je +21d]  ==> push eax ; call _free ; add esp, 4 ; lea edx, [edi + ebp*4] ; mov ebp, [esp + 0x74]
+ C    [lea ebx, [eax + 4] ; mov eax, [esi] ; test eax, eax ; je +21d]  ==> lea edx, [edi + ebp*4] ; mov ebp, [esp + 0x74] ; mov [esi], edi ; mov [esi + 4], ebx ; mov [esi + 8], edx
+ C    [mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +22c // mov [eax + 0x4c], ecx ; xor cl, cl ; mov [esp + 0x40], edi ; jne +22c]  ==> mov eax, [ebp + 4] ; test eax, eax ; mov [esp + 0x74], eax ; jne +137 ; mov ebx, [esp + 0x54]
+ C    [mov eax, [ebp + 4] ; test eax, eax ; mov [esp + 0x74], eax ; jne +137]  ==> mov ebx, [esp + 0x54] ; mov edi, [esp + 0x50] ; mov edx, [esp + 0x48] ; mov ecx, [esp + 0x10] ; mov eax, [esp + 0x28]
+ C    [mov ebp, [eax] ; test ebp, ebp ; mov [esp + 0x74], ebp ; je +247]  ==> mov ecx, [esp + 0x10] ; mov eax, [esp + 0x28] ; add ecx, 4 ; dec eax ; mov [esp + 0x10], ecx
+ C    [cmp edx, edi ; lea eax, [ecx + eax*4] ; mov [esp + 0x10], eax ; jge +261 // dec eax ; mov [esp + 0x10], ecx ; mov [esp + 0x28], eax ; jne +123]  ==> mov eax, [esp + 0x14] ; mov ebp, [esp + 0x2c] ; inc eax ; cmp eax, ebx ; mov [esp + 0x14], eax
+ C    [sub ecx, edx ; mov [esp + 0x54], ebx ; mov [esp + 0x34], ecx ; je +276 // je +276 ; mov ecx, ebx ; sub ecx, eax ; je +276]  ==> mov eax, [esp + 0x30] ; mov ebx, [esp + 0x18] ; mov edi, [esp + 0x1c] ; mov edx, [esp + 0x20] ; mov ecx, [?MaxLayers@NThingMap@@3JA]
+ C    [mov [esp + 0x18], ebx ; mov [esp + 0x1c], edi ; mov [esp + 0x20], edx ; jl +94]  ==> mov ebx, [esp + 0x44] ; mov eax, [esp + 0x24] ; mov ecx, [ebx + 0x10] ; lea edi, [ebx + 0xc] ; add eax, 4
+ C    [mov eax, [edi + 4] ; cmp eax, eax ; mov ecx, [edi] ; jne +2e1]  ==> mov esi, eax ; sub esi, eax ; push esi ; push eax ; push ecx
+== 0074cee0 0074a1e0 STAND-IN same? ??$__find@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@V1@@std@@YIPAV?$CIntelligentPointer@V | form
+ F    [mov edi, eax ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; cmp edi, eax ; je +ef]  ==> add esi, 8 ; mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; mov ecx, ebx ; mov edi, eax
+ F    [mov edi, eax ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; cmp edi, eax ; je +ef]  ==> add esi, 8 ; mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; mov ecx, ebx ; mov edi, eax
+ C    [mov edi, eax ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; cmp eax, edi ; je +ef]  ==> add esi, 8 ; mov ecx, ebx ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; mov ecx, esi ; mov edi, eax
+ C    [mov edi, eax ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; cmp eax, edi ; je +ef]  ==> add esi, 8 ; mov ecx, ebx ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; mov ecx, esi ; mov edi, eax
+ B    [add esi, 8 ; dec edi ; test edi, edi ; jg +20]  ==> mov ebp, [esp + 0x10] ; mov eax, ebp ; sub eax, esi ; sar eax, 3 ; dec eax
+== 007691a0 0076b950 STAND-IN same? ??$fill@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YIXPAV?$CDefPointer@$$CBVCThingBaseDef@ | jumps: 6 / 5
+ F    [cmp ecx, [edi] ; je +35 ; test ecx, ecx ; je +2a]  ==> mov eax, [edi] ; test eax, eax ; mov [esi], eax ; je +35 ; inc [eax + 4]
+== 00769210 0076b950 STAND-IN same? ??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVC | jumps: 6 / 5
+ F    [test ecx, ecx ; je +3a ; dec [ecx + 4] ; jne +34]  ==> mov eax, [ecx] ; call [eax + 4] ; mov [esi], 0 ; mov eax, [edi] ; test eax, eax
+ C    [test ecx, ecx ; je +2d ; dec [ecx + 4] ; jne +2d]  ==> mov eax, [ecx] ; call [eax + 4] ; mov eax, [edi] ; test eax, eax ; mov [esi], eax
+== 007696e0 0076b760 STAND-IN same? ??$__uninitialized_copy@PAUAttackParticleAndEndPoints@@PAU1@@std@@YIPAUAttackParticleAndEndPoin | calls: Fable.exe 0099ec30*2 00a01b10*1 00a01b50*1 00a01b90*1 / copy 00769040*1; constants: Fable.exe @01238c6c / copy -; places: Fable.exe 10 4 8 c ff | inside: 00a01b50 2 of 8 blocks not run; 0099ec30 1 of 6 blocks not run; 00769040 1 of 1 blocks not run; 00a01b90 8 of 13 blocks not run
+== 00769750 0076b760 STAND-IN same? ??$__uninitialized_fill_n@PAUAttackParticleAndEndPoints@@IU1@@std@@YIPAUAttackParticleAndEndPoi | calls: Fable.exe 0099ec30*2 00a01b10*1 00a01b50*1 00a01b90*1 / copy 00769040*1; constants: Fable.exe @01238c6c / copy -; places: Fable.exe 10 4 8 c ff | inside: 00a01b50 2 of 8 blocks not run; 0099ec30 1 of 6 blocks not run; 00769040 1 of 1 blocks not run; 00a01b90 7 of 13 blocks not run
+== 0076a2a0 0076b760 STAND-IN same? ??$__destroy_aux@PAUAttackParticleAndEndPoints@@@std@@YIXPAUAttackParticleAndEndPoints@@0ABU__f | calls: Fable.exe 0099eae0*2 00a01c10*1 / copy 00768bf0*1; places: Fable.exe 10 4 / copy - | inside: 00a01c10 2 of 6 blocks not run; 00768bf0 1 of 1 blocks not run
+== 0076ada0 007f2dc0 same? ?_M_insert_overflow@?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@ | calls: Fable.exe 00768fc0*2 00769000*1 / copy NONE:??$__uninitialized_copy@PAU?$pair@KVC3DVector@@@std@@PAU12@@std@@YAPAU?$pai NONE:??$__uninitialized | inside: 00769000 1 of 7 blocks not run
+ F    [mov esi, eax ; jne +7e ; test esi, esi ; je +79]  ==> add esi, 0x10 ; jmp +91 ; mov eax, [esp + 0x1c] ; lea ecx, [esp + 0x28] ; push ecx
+ F    [mov esi, eax ; mov eax, [edi] ; test eax, eax ; je +bc]  ==> shl ebx, 4 ; add ebx, ebp ; mov [edi], ebp ; mov [edi + 4], esi ; mov [edi + 8], ebx
+ C    [cmp eax, 1 ; jne +83 ; test esi, esi ; je +7e]  ==> add esi, 0x10 ; jmp +99 ; mov edx, [esp + 0x1c] ; lea ecx, [esp + 0x28] ; push ecx
+ C    [mov esi, eax ; mov eax, [edi] ; test eax, eax ; je +c9]  ==> shl ebx, 4 ; add ebx, ebp ; mov [edi], ebp ; mov [edi + 4], esi ; mov [edi + 8], ebx
+== 0076b120 008f7950 same? ?push_back@?$CArray@U?$pair@KVC3DVector@@@std@@@@QAEXABU?$pair@KVC3DVector@@@std@@@Z | calls: Fable.exe 0076ada0*1 / copy NONE:?push_back@?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVe; constants: Fable.exe 10 / copy -; | inside: 0076ada0 4 of 15 blocks not run
+== 0076b760 007677e0 same? ?_M_insert_overflow@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoi | calls: Fable.exe 00769750*1 / copy NONE:??$__uninitialized_fill_n@PAUAttackParticleAndEndPoints@@IU1@@std@@YAPAUAtt
+ F    [mov edx, [esp + 0x24] ; cmp edx, 1 ; mov edi, eax ; jne +7f]  ==> test edi, edi ; je +7a ; mov edx, [esp + 0x1c] ; push edx ; mov ecx, edi
+ F    [mov edi, eax ; jne +7f ; test edi, edi ; je +7a]  ==> mov edx, [esp + 0x1c] ; push edx ; mov ecx, edi ; call ??0AttackParticleAndEndPoints ; add edi, 0x18
+ F    [mov edi, eax ; jne +7f ; test edi, edi ; je +7a]  ==> add edi, 0x18 ; jmp +92 ; mov ecx, [esp + 0x1c] ; lea eax, [esp + 0x28] ; push eax
+ F    [mov ecx, edi ; call ??0AttackParticleAndEndPoints ; add edi, 0x18 ; jmp +92]  ==> mov al, byte ptr [esp + 0x28] ; test al, al ; jne +ae ; mov ecx, [esp + 0x18] ; lea edx, [esp + 0x28]
+ F    [call ??$__destroy_aux@PAUAttackParticleAndEndPoints@@@std@@YIXPAUAttackParticleAndEndPoints@@0ABU__false_ ; mov eax, [esi] ; test eax, eax ; je +cc]  ==> lea ecx, [ebx + ebx*2] ; mov [esi + 4], edi ; lea edx, [ebp + ecx*8] ; pop edi ; mov [esi], ebp
+ C    [mov edi, eax ; mov eax, [esp + 0x24] ; cmp eax, 1 ; jne +7f]  ==> test edi, edi ; je +7a ; mov edx, [esp + 0x1c] ; push edx ; mov ecx, edi
+ C    [cmp eax, 1 ; jne +7f ; test edi, edi ; je +7a]  ==> mov edx, [esp + 0x1c] ; push edx ; mov ecx, edi ; call ??0AttackParticleAndEndPoints ; add edi, 0x18
+ C    [cmp eax, 1 ; jne +7f ; test edi, edi ; je +7a]  ==> add edi, 0x18 ; jmp +95 ; mov edx, [esp + 0x1c] ; lea ecx, [esp + 0x28] ; push ecx
+ C    [mov ecx, edi ; call ??0AttackParticleAndEndPoints ; add edi, 0x18 ; jmp +95]  ==> mov al, byte ptr [esp + 0x28] ; test al, al ; jne +b1 ; mov edx, [esi + 4] ; mov ecx, [esp + 0x18]
+ C    [call ??$__destroy_aux@PAUAttackParticleAndEndPoints@@@std@@YIXPAUAttackParticleAndEndPoints@@0ABU__false_ ; mov eax, [esi] ; test eax, eax ; je +cf]  ==> lea edx, [ebx + ebx*2] ; mov [esi + 4], edi ; lea eax, [ebp + edx*8] ; pop edi ; mov [esi], ebp
+== 0076b850 007677e0 same? ?_M_insert_overflow@?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@ | calls: Fable.exe 00769810*1 / copy NONE:??$__uninitialized_fill_n@PAUParticleAndEndPoints@@IU1@@std@@YAPAUParticleA | inside: 00769810 1 of 7 blocks not run
+ F    [mov esi, eax ; jne +a5 ; test esi, esi ; je +a0]  ==> add esi, 0x14 ; jmp +b8 ; mov eax, [esp + 0x1c] ; lea ecx, [esp + 0x28] ; push ecx
+ F    [mov esi, eax ; mov al, byte ptr [esp + 0x28] ; test al, al ; jne +d4]  ==> mov edx, [edi + 4] ; lea ecx, [esp + 0x28] ; push ecx ; mov ecx, [esp + 0x1c] ; push esi
+ C    [cmp eax, 1 ; jne +a5 ; test esi, esi ; je +a0]  ==> add esi, 0x14 ; jmp +bb ; mov edx, [esp + 0x1c] ; lea ecx, [esp + 0x28] ; push ecx
+ C    [mov esi, eax ; mov al, byte ptr [esp + 0x28] ; test al, al ; jne +d7]  ==> mov edx, [edi + 4] ; mov ecx, [esp + 0x18] ; lea eax, [esp + 0x28] ; push eax ; push esi
+ B    [lea ecx, [esp + 0x10] ; mov ebx, [ecx] ; add ebx, eax ; je +4c]  ==> xor ebp, ebp ; mov edx, [esp + 0x18] ; lea ecx, [esp + 0x28] ; push ecx ; mov ecx, [edi]
+== 0076c470 007677e0 same? ?_M_insert_overflow@?$vector@V?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoint | calls: Fable.exe 0076a0a0*2 0076bd70*1 00bfea14*1 / copy 0076a930*1 NONE:??$__uninitialized_fill_n@PAV?$vector@UParticleAndEndPoints@@V?$allocator@U N | inside: 0076bd70 8 of 10 blocks not run
+ F    [push edi ; mov edi, [ebx] ; cmp edi, ebp ; je +86]  ==> lea esp, [esp] ; test esi, esi ; je +7c ; push edi ; mov ecx, esi
+ F    [add edi, 0xc ; add esi, 0xc ; cmp edi, ebp ; jne +70]  ==> test esi, esi ; je +7c ; push edi ; mov ecx, esi ; call ??0?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAE@ABV01@@Z
+ F    [je +86 ; lea esp, [esp] ; test esi, esi ; je +7c]  ==> push edi ; mov ecx, esi ; call ??0?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAE@ABV01@@Z ; add edi, 0xc ; add esi, 0xc
+ F    [je +86 ; lea esp, [esp] ; test esi, esi ; je +7c]  ==> add edi, 0xc ; add esi, 0xc ; cmp edi, ebp ; jne +70 ; mov edi, [esp + 0x28]
+ F    [test eax, eax ; pop edi ; pop ebp ; je +100]  ==> mov ecx, [esp + 0xc] ; mov eax, [esp + 8] ; lea ecx, [ecx + ecx*2] ; mov [ebx + 4], esi ; lea edx, [eax + ecx*4]
+== 0076c590 007677e0 same? ?_M_insert_overflow@?$vector@V?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticl | calls: Fable.exe 0076a030*2 / copy 0076a990*1 NONE:??$__uninitialized_fill_n@PAV?$vector@UAttackParticleAndEndPoints@@V?$alloc; jumps: 12 / 6
+ F    [push edi ; mov edi, [ebx] ; cmp edi, ebp ; je +86]  ==> lea esp, [esp] ; test esi, esi ; je +7c ; push edi ; mov ecx, esi
+ F    [add edi, 0xc ; add esi, 0xc ; cmp edi, ebp ; jne +70]  ==> test esi, esi ; je +7c ; push edi ; mov ecx, esi ; call ??0?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@A
+ F    [je +86 ; lea esp, [esp] ; test esi, esi ; je +7c]  ==> push edi ; mov ecx, esi ; call ??0?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@A ; add edi, 0xc ; add esi, 0xc
+ F    [je +86 ; lea esp, [esp] ; test esi, esi ; je +7c]  ==> add edi, 0xc ; add esi, 0xc ; cmp edi, ebp ; jne +70 ; mov edi, [esp + 0x28]
+ F    [test eax, eax ; pop edi ; pop ebp ; je +100]  ==> mov ecx, [esp + 0xc] ; mov eax, [esp + 8] ; lea ecx, [ecx + ecx*2] ; mov [ebx + 4], esi ; lea edx, [eax + ecx*4]
+ C    [call ??$__destroy_aux@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@ ; mov eax, [esi] ; test eax, eax ; je +ce]  ==> lea edx, [ebx + ebx*2] ; mov [esi + 4], edi ; lea eax, [ebp + edx*4] ; pop edi ; mov [esi], ebp
+== 00777430 00774b40 same? ??0?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@QAE@ABV01@@Z | calls: Fable.exe 007770c0*1 / copy NONE:??$__uninitialized_copy@PBUGoodsPlace@CTCShop@@PAU12@@std@@YAPAUGoodsPlace@ | inside: 007770c0 2 of 7 blocks not run
+== 00777fe0 00774b40 same? ?_M_insert_overflow@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@ | calls: Fable.exe 00776b60*2 00776bc0*1 / copy NONE:??$__uninitialized_copy@PAUGoodsPlace@CTCShop@@PAU12@@std@@YAPAUGoodsPlace@ NONE:??$__uninitialized | inside: 00776bc0 1 of 7 blocks not run; 00776b60 5 of 7 blocks not run
+ F    [mov esi, eax ; jne +ab ; test esi, esi ; je +a6]  ==> add esi, 0x24 ; jmp +be ; mov ecx, [esp + 0x1c] ; lea eax, [esp + 0x28] ; push eax
+ F    [mov esi, eax ; mov al, byte ptr [esp + 0x28] ; test al, al ; jne +da]  ==> mov ecx, [esp + 0x18] ; lea edx, [esp + 0x28] ; push edx ; mov edx, [edi + 4] ; push esi
+ F    [mov esi, eax ; mov eax, [edi] ; test eax, eax ; je +e9]  ==> lea eax, [ebx + ebx*8] ; lea ecx, [ebp + eax*4] ; mov [edi], ebp ; mov [edi + 4], esi ; mov [edi + 8], ecx
+ C    [cmp eax, 1 ; jne +b0 ; test esi, esi ; je +ab]  ==> add esi, 0x24 ; jmp +c6 ; mov edx, [esp + 0x1c] ; lea ecx, [esp + 0x28] ; push ecx
+ C    [mov esi, eax ; mov al, byte ptr [esp + 0x28] ; test al, al ; jne +e7]  ==> mov ecx, [edi + 4] ; mov edx, [esp + 0x18] ; lea eax, [esp + 0x28] ; push eax ; push esi
+ C    [mov esi, eax ; mov eax, [edi] ; test eax, eax ; je +f6]  ==> lea eax, [ebx + ebx*8] ; lea ecx, [ebp + eax*4] ; mov [edi], ebp ; mov [edi + 4], esi ; mov [edi + 8], ecx
+== 00788ffc 007f4020 same? ?_M_insert_overflow@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@ | calls: Fable.exe 00405ba0*2 00788c87*1 / copy 00bfeae6*2; constants: Fable.exe - / copy 4; places: Fable.exe 4 8 / copy -; jumps: 4 / 8 | inside: 00405ba0 1 of 3 blocks not run
+ F    [call ??$fill_n@PAPAVCThingGameObject@@IPAV1@@std@@YIPAPAVCThingGameObject@@PAPAV1@IABQAV1@@Z ; cmp byte ptr [ebp + 0x18], 0 ; mov [ebp + 0x14], eax ; jne +67]  ==> mov edx, [esi + 4] ; mov ecx, [ebp + 8] ; push eax ; call ?__copy_trivial@std@@YIPAXPBX0PAX@Z ; mov [ebp + 0x14], eax
+ C    [push ebx ; mov ebx, [esp + 0x18] ; cmp ebx, eax ; jne +61]  ==> mov esi, ebx ; sub esi, eax ; push esi ; push eax ; push ecx
+ C    [mov cl, byte ptr [esp + 0x28] ; test cl, cl ; mov edi, eax ; jne +ac]  ==> mov esi, [ebp + 4] ; cmp esi, ebx ; je +ac ; sub esi, ebx ; push esi
+ C    [jne +ac ; mov esi, [ebp + 4] ; cmp esi, ebx ; je +ac]  ==> sub esi, ebx ; push esi ; push ebx ; push eax ; call _memmove
+== 007a3ac0 007a3f30 same? ??$__insertion_sort@PAPAVCThing@@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@0VCThingCom | form
+ F    [lea ecx, [esp + 0x1c] ; call ??$?RVCThing@@@CThingCompare_NearestToPos@@QBE_NPAVCThing@@0@Z ; test al, al ; je +65]  ==> test edi, edi ; jle +61 ; mov ecx, esi ; push edi ; sub ecx, edi
+ F    [test al, al ; je +65 ; test edi, edi ; jle +61]  ==> mov ecx, esi ; push edi ; sub ecx, edi ; add ecx, 4 ; push ebx
+ F    [test al, al ; je +65 ; test edi, edi ; jle +61]  ==> mov [ebx], ebp ; jmp +87 ; mov edx, [esp + 0x24] ; mov ecx, [esp + 0x28] ; sub esp, 0xc
+ C    [lea ecx, [esp + 0x20] ; call ??$?RVCThing@@@CThingCompare_NearestToPos@@QBE_NPAVCThing@@0@Z ; test al, al ; je +4d]  ==> test edi, edi ; jle +49 ; mov ecx, esi ; push edi ; sub ecx, edi
+ C    [test al, al ; je +4d ; test edi, edi ; jle +49]  ==> mov ecx, esi ; push edi ; sub ecx, edi ; add ecx, 4 ; push ebx
+ C    [test al, al ; je +4d ; test edi, edi ; jle +49]  ==> mov [ebx], ebp ; jmp +6f ; mov edx, [esp + 0x18] ; mov ecx, [esp + 0x1c] ; sub esp, 0xc
+== 00800da0 008008b0 same? ?_M_insert_overflow@?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@ | calls: Fable.exe 008002f0*1 / copy NONE:??$__uninitialized_copy@PAU?$pair@VC2DVector@@E@std@@PAU12@@std@@YAPAU?$pai NONE:??$__uninitialized_fill_n@PAU | inside: 008002f0 1 of 6 blocks not run
+ F    [lea ecx, [esp + 0xc] ; mov ebx, [ecx] ; add ebx, eax ; je +49]  ==> mov [esp + 0x20], 0 ; mov edx, [edi] ; mov eax, [esp + 0x20] ; push ebp ; mov ebp, [esp + 0x18]
+ F    [cmp edx, ebp ; je +7e ; test eax, eax ; je +74]  ==> add edx, 9 ; add eax, 9 ; cmp edx, ebp ; jne +60 ; cmp esi, 1
+ F    [cmp esi, 1 ; jne +a0 ; test eax, eax ; je +9b]  ==> lea esi, [eax + 9] ; jmp +c4 ; test esi, esi ; jbe +c2 ; mov edx, [esp + 0x1c]
+ F    [jbe +c2 ; mov edx, [esp + 0x1c] ; test eax, eax ; je +bc]  ==> add eax, 9 ; dec esi ; jne +a8 ; mov esi, eax ; mov al, byte ptr [esp + 0x28]
+ C    [lea ecx, [esp + 0xc] ; mov ebx, [ecx] ; add ebx, eax ; je +49]  ==> mov [esp + 0x20], 0 ; mov ecx, [esi] ; mov eax, [esp + 0x20] ; push ebp ; mov ebp, [esp + 0x18]
+ C    [cmp ecx, ebp ; je +7e ; test eax, eax ; je +74]  ==> add ecx, 9 ; add eax, 9 ; cmp ecx, ebp ; jne +60 ; cmp edi, 1
+ C    [cmp edi, 1 ; jne +a0 ; test eax, eax ; je +9b]  ==> lea edi, [eax + 9] ; jmp +b6 ; mov ecx, [esp + 0x1c] ; lea edx, [esp + 0x28] ; push edx
+== 008017f0 00802110 same? ?insert_unique@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBas | calls: Fable.exe 008012f0*1 00801730*1 / copy 004294e2*1 | inside: 008012f0 3 of 11 blocks not run; 004294e2 11 of 11 blocks not run
+== 008092d0 00804020 same? ?_M_insert_overflow@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayer | calls: Fable.exe 00806c80*1 / copy NONE:??$__uninitialized_fill_n@PAVCTargetPoint@NPlayerTargeting@@IV12@@std@@YAPA | inside: 00806c80 2 of 7 blocks not run
+ F    [mov ebx, eax ; mov al, byte ptr [esp + 0x28] ; test al, al ; jne +b9]  ==> mov edx, [esi + 4] ; mov ecx, [esp + 0x18] ; lea eax, [esp + 0x28] ; push eax ; push ebx
+ F    [mov eax, [esp + 0x28] ; add edi, 0x1c ; cmp edi, eax ; jne +c6 // mov edi, [esi] ; cmp edi, eax ; mov [esp + 0x28], eax ; je +d8]  ==> mov ecx, edi ; call ??1CBaseIntelligentPointer@@UAE@XZ ; mov eax, [esp + 0x28] ; add edi, 0x1c ; cmp edi, eax
+ F    [jne +c6 ; mov eax, [esi] ; test eax, eax ; je +e7]  ==> mov eax, [esp + 0x24] ; imul ebp, ebp, 0x1c ; add ebp, eax ; pop edi ; mov [esi + 4], ebx
+ C    [mov ebx, eax ; mov al, byte ptr [esp + 0x28] ; test al, al ; jne +ba]  ==> mov edx, [esi + 4] ; mov ecx, [esp + 0x18] ; lea eax, [esp + 0x28] ; push eax ; push ebx
+ C    [mov eax, [esp + 0x28] ; add edi, 0x1c ; cmp edi, eax ; jne +c7 // mov edi, [esi] ; cmp edi, eax ; mov [esp + 0x28], eax ; je +d9]  ==> mov ecx, edi ; call ??1CBaseIntelligentPointer@@UAE@XZ ; mov eax, [esp + 0x28] ; add edi, 0x1c ; cmp edi, eax
+ C    [jne +c7 ; mov eax, [esi] ; test eax, eax ; je +e8]  ==> mov eax, [esp + 0x24] ; imul ebp, ebp, 0x1c ; add ebp, eax ; pop edi ; mov [esi + 4], ebx
+ B    [cmp eax, edi ; mov [esp + 0x10], eax ; lea ecx, [esp + 0x24] ; jb +35]  ==> lea ecx, [esp + 0x10] ; mov ebp, [ecx] ; add ebp, eax ; je +4f ; mov eax, ebp
+ B    [lea ecx, [esp + 0x10] ; mov ebp, [ecx] ; add ebp, eax ; je +4f]  ==> mov [esp + 0x24], 0 ; mov edx, [esp + 0x24] ; lea ecx, [esp + 0x28] ; push ecx ; mov ecx, [esi]
+== 0080a550 00803d60 same? ??$GetAllThingsInRoughArea@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std | constants: Fable.exe @0137dadc / copy @0137dad8+4
+ F    [mov ebp, [edi] ; cmp ebp, [esi + 0x10] ; mov [esp + 0x18], ebp ; je +25a]  ==> mov edi, [esp + 0x64] ; push ebx ; mov ebx, [esp + 0x64] ; lea ebx, [ebx] ; mov ecx, [esp + 0x60]
+ F    [add ebp, 4 ; cmp ebp, eax ; mov [esp + 0x1c], ebp ; jne +60]  ==> mov ecx, [esp + 0x60] ; mov eax, [ebp] ; push ecx ; push eax ; lea edx, [esp + 0x54]
+ F    [mov eax, [?MaxLayers@NThingMap@@3JA] ; test eax, eax ; mov [esp + 0x10], 0 ; jle +243]  ==> mov [esp + 0x14], L0137dadc ; mov eax, [esp + 0x14] ; mov ecx, [eax] ; mov edx, [esp + 0x4c] ; mov eax, [esp + 0x50]
+ F    [cmp eax, ecx ; mov [esp + 0x10], eax ; mov [esp + 0x14], edx ; jl +96]  ==> mov eax, [esp + 0x14] ; mov ecx, [eax] ; mov edx, [esp + 0x4c] ; mov eax, [esp + 0x50] ; mov esi, [esp + 0x54]
+ F    [sub ecx, edx ; mov [esp + 0x48], ebp ; mov [esp + 0x2c], ecx ; je +219]  ==> mov ecx, ebp ; sub ecx, eax ; je +219 ; cmp eax, ebp ; mov [esp + 0x64], eax
+ F    [je +219 ; mov ecx, ebp ; sub ecx, eax ; je +219]  ==> cmp eax, ebp ; mov [esp + 0x64], eax ; jge +219 ; movzx eax, byte ptr [esp + 0x10] ; lea ecx, [eax + eax*4]
+ F    [je +219 ; cmp eax, ebp ; mov [esp + 0x64], eax ; jge +219]  ==> movzx eax, byte ptr [esp + 0x10] ; lea ecx, [eax + eax*4] ; shl ecx, 2 ; lea eax, [eax + eax*2] ; shl eax, 2
+ F    [inc eax ; cmp eax, ecx ; mov [esp + 0x64], eax ; jl +103]  ==> mov ecx, [esp + 0x20] ; jmp +110 ; mov eax, [esp + 0x24] ; mov ebp, [eax + 4] ; mov ecx, [ecx + ebp + 4]
+ F    [shl eax, 2 ; mov [esp + 0x20], ecx ; mov [esp + 0x28], eax ; jmp +110 // mov [esp + 0x28], eax ; jmp +110 ; mov ecx, [esp + 0x20] ; jmp +110]  ==> mov eax, [esp + 0x24] ; mov ebp, [eax + 4] ; mov ecx, [ecx + ebp + 4] ; imul ecx, [esp + 0x64] ; mov eax, [eax + 0x14]
+ F    [cmp edx, esi ; lea ecx, [eax + ecx*4] ; mov [esp + 0x68], ecx ; jge +204]  ==> mov eax, [esp + 0x2c] ; mov [esp + 0x18], eax ; mov ecx, [esp + 0x68] ; mov ebp, [ecx] ; test ebp, ebp
+ F    [dec eax ; mov [esp + 0x68], ecx ; mov [esp + 0x18], eax ; jne +143]  ==> mov ecx, [esp + 0x68] ; mov ebp, [ecx] ; test ebp, ebp ; je +1ea ; mov eax, [ebp]
+ F    [call ?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEX ; mov ebp, [ebp + 4] ; test ebp, ebp ; jne +151 // mov ecx, [esp + 0x68] ; mov ebp, [ecx] ; test ebp, ebp ; je +1ea]  ==> mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +1d7 ; xor dl, dl
+ F    [mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +1d7]  ==> xor dl, dl ; mov esi, [eax + 4] ; mov [eax + 0x4c], ecx ; jne +1d7 ; mov ecx, [ebx]
+ F    [xor dl, dl ; mov esi, [eax + 4] ; mov [eax + 0x4c], ecx ; jne +1d7]  ==> mov ecx, [ebx] ; push esi ; mov [esp + 0x34], esi ; call ??RCThingFilter_IsInFOV@@QBE_NABVCThing@@@Z ; test al, al
+ F    [mov [esp + 0x34], esi ; call ??RCThingFilter_IsInFOV@@QBE_NABVCThing@@@Z ; test al, al ; je +1d7]  ==> mov ecx, [ebx + 4] ; push esi ; call ??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z ; test al, al ; je +1d7
+ F    [push esi ; call ??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z ; test al, al ; je +1d7]  ==> mov ecx, [ebx + 8] ; push esi ; call ??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z ; test al, al ; jne +1d7
+ F    [push esi ; call ??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z ; test al, al ; jne +1d7]  ==> mov ecx, [ebx + 0xc] ; push esi ; call ??RCThingFilter_ShotFiredByThing@?A0x@@QBE_NABVCThing@@@Z ; test al, al ; jne +1d7
+ F    [push esi ; call ??RCThingFilter_ShotFiredByThing@?A0x@@QBE_NABVCThing@@@Z ; test al, al ; jne +1d7]  ==> mov ecx, [ebx + 0x10] ; push esi ; call ??RCThingFilter_ViableProjectileAimingTarget@?A0x@@QBE_NABVCThing@@@Z ; test al, al ; je +1d7
+ F    [push esi ; call ??RCThingFilter_ViableProjectileAimingTarget@?A0x@@QBE_NABVCThing@@@Z ; test al, al ; je +1d7]  ==> mov eax, [edi + 4] ; cmp eax, [edi + 8] ; je +1c1 ; test eax, eax ; je +1bb
+ F    [je +1d7 ; mov eax, [edi + 4] ; cmp eax, [edi + 8] ; je +1c1]  ==> test eax, eax ; je +1bb ; mov [eax], esi ; add [edi + 4], 4 ; jmp +1d7
+ F    [cmp eax, [edi + 8] ; je +1c1 ; test eax, eax ; je +1bb]  ==> mov [eax], esi ; add [edi + 4], 4 ; jmp +1d7 ; push 1 ; push 1
+ F    [cmp eax, [edi + 8] ; je +1c1 ; test eax, eax ; je +1bb]  ==> add [edi + 4], 4 ; jmp +1d7 ; push 1 ; push 1 ; lea ecx, [esp + 0x68]
+ F    [je +1d7 ; mov eax, [edi + 4] ; cmp eax, [edi + 8] ; je +1c1]  ==> push 1 ; push 1 ; lea ecx, [esp + 0x68] ; push ecx ; lea edx, [esp + 0x3c]
+ F    [mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +1d7 // xor dl, dl ; mov esi, [eax + 4] ; mov [eax + 0x4c], ecx ; jne +1d7]  ==> mov ebp, [ebp + 4] ; test ebp, ebp ; jne +151 ; mov edx, [esp + 0x3c] ; mov esi, [esp + 0x44]
+ F    [call ?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEX ; mov ebp, [ebp + 4] ; test ebp, ebp ; jne +151]  ==> mov edx, [esp + 0x3c] ; mov esi, [esp + 0x44] ; mov ecx, [esp + 0x68] ; mov eax, [esp + 0x18] ; add ecx, 4
+ F    [mov ecx, [esp + 0x68] ; mov ebp, [ecx] ; test ebp, ebp ; je +1ea]  ==> mov ecx, [esp + 0x68] ; mov eax, [esp + 0x18] ; add ecx, 4 ; dec eax ; mov [esp + 0x68], ecx
+ F    [cmp edx, esi ; lea ecx, [eax + ecx*4] ; mov [esp + 0x68], ecx ; jge +204 // dec eax ; mov [esp + 0x68], ecx ; mov [esp + 0x18], eax ; jne +143]  ==> mov eax, [esp + 0x64] ; mov ecx, [esp + 0x48] ; inc eax ; cmp eax, ecx ; mov [esp + 0x64], eax
+ F    [sub ecx, edx ; mov [esp + 0x48], ebp ; mov [esp + 0x2c], ecx ; je +219 // je +219 ; mov ecx, ebp ; sub ecx, eax ; je +219]  ==> mov eax, [esp + 0x10] ; mov edx, [esp + 0x14] ; mov ecx, [?MaxLayers@NThingMap@@3JA] ; inc eax ; add edx, 0x10
+ F    [cmp eax, ecx ; mov [esp + 0x10], eax ; mov [esp + 0x14], edx ; jl +96]  ==> mov ebp, [esp + 0x1c] ; mov esi, [esp + 0x34] ; mov eax, [esi + 0x10] ; add ebp, 4 ; cmp ebp, eax
+ F    [mov eax, [?MaxLayers@NThingMap@@3JA] ; test eax, eax ; mov [esp + 0x10], 0 ; jle +243]  ==> mov eax, [esi + 0x10] ; add ebp, 4 ; cmp ebp, eax ; mov [esp + 0x1c], ebp ; jne +60
+ F    [add ebp, 4 ; cmp ebp, eax ; mov [esp + 0x1c], ebp ; jne +60]  ==> mov edi, [esp + 0x38] ; pop ebx ; mov eax, [edi + 4] ; cmp eax, eax ; mov ecx, [edi]
+ F    [mov eax, [edi + 4] ; cmp eax, eax ; mov ecx, [edi] ; jne +26f]  ==> mov esi, eax ; sub esi, eax ; push esi ; push eax ; push ecx
+ C    [mov eax, [ebp] ; cmp eax, [ebp + 4] ; mov [esp + 0x14], eax ; je +25d]  ==> mov edi, [esp + 0x60] ; push ebx ; mov ebx, [esp + 0x60] ; jmp +60 ; mov eax, [esp + 0x18]
+ C    [add eax, 4 ; cmp eax, ecx ; mov [esp + 0x18], eax ; jne +59]  ==> mov eax, [esp + 0x18] ; lea ecx, [ecx] ; mov ecx, [esp + 0x5c] ; mov eax, [eax] ; push ecx
+ C    [mov edi, [esp + 0x60] ; push ebx ; mov ebx, [esp + 0x60] ; jmp +60]  ==> mov ecx, [esp + 0x5c] ; mov eax, [eax] ; push ecx ; push eax ; lea edx, [esp + 0x50]
+ C    [mov eax, [?MaxLayers@NThingMap@@3JA] ; test eax, eax ; mov [esp + 0x10], 0 ; jle +243]  ==> mov [esp + 0x14], 4 {?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B+4} ; mov eax, [esp + 0x14] ; mov ecx, [eax] ; mov edx, [esp + 0x48] ; mov eax, [esp + 0x4c]
+ C    [cmp eax, ecx ; mov [esp + 0x10], eax ; mov [esp + 0x14], edx ; jl +95]  ==> mov eax, [esp + 0x14] ; mov ecx, [eax] ; mov edx, [esp + 0x48] ; mov eax, [esp + 0x4c] ; mov esi, [esp + 0x50]
+ C    [sub ecx, edx ; mov [esp + 0x44], ebp ; mov [esp + 0x2c], ecx ; je +21d]  ==> mov ecx, ebp ; sub ecx, eax ; je +21d ; cmp eax, ebp ; mov [esp + 0x60], eax
+ C    [je +21d ; mov ecx, ebp ; sub ecx, eax ; je +21d]  ==> cmp eax, ebp ; mov [esp + 0x60], eax ; jge +21d ; movzx eax, byte ptr [esp + 0x10] ; lea ecx, [eax + eax*4]
+ C    [je +21d ; cmp eax, ebp ; mov [esp + 0x60], eax ; jge +21d]  ==> movzx eax, byte ptr [esp + 0x10] ; lea ecx, [eax + eax*4] ; shl ecx, 2 ; lea eax, [eax + eax*2] ; shl eax, 2
+ C    [inc eax ; cmp eax, ecx ; mov [esp + 0x60], eax ; jl +102]  ==> mov ecx, [esp + 0x20] ; jmp +110 ; lea esp, [esp] ; nop  ; mov eax, [esp + 0x24]
+ C    [shl eax, 2 ; mov [esp + 0x20], ecx ; mov [esp + 0x28], eax ; jmp +110 // mov [esp + 0x28], eax ; jmp +110 ; mov ecx, [esp + 0x20] ; jmp +110]  ==> mov eax, [esp + 0x24] ; mov ebp, [eax + 4] ; mov ecx, [ecx + ebp + 4] ; imul ecx, [esp + 0x60] ; mov eax, [eax + 0x14]
+ C    [cmp edx, esi ; lea ecx, [eax + ecx*4] ; mov [esp + 0x64], ecx ; jge +208]  ==> mov eax, [esp + 0x2c] ; mov [esp + 0x1c], eax ; mov ecx, [esp + 0x64] ; mov ebp, [ecx] ; test ebp, ebp
+ C    [dec eax ; mov [esp + 0x64], ecx ; mov [esp + 0x1c], eax ; jne +143]  ==> mov ecx, [esp + 0x64] ; mov ebp, [ecx] ; test ebp, ebp ; je +1ee ; mov eax, [ebp]
+ C    [call ?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEX ; mov ebp, [ebp + 4] ; test ebp, ebp ; jne +151 // mov ecx, [esp + 0x64] ; mov ebp, [ecx] ; test ebp, ebp ; je +1ee]  ==> mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +1db ; xor dl, dl
+ C    [mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +1db]  ==> xor dl, dl ; mov esi, [eax + 4] ; mov [eax + 0x4c], ecx ; jne +1db ; mov ecx, [ebx]
+ C    [xor dl, dl ; mov esi, [eax + 4] ; mov [eax + 0x4c], ecx ; jne +1db]  ==> mov ecx, [ebx] ; push esi ; call ??RCThingFilter_IsInFOV@@QBE_NABVCThing@@@Z ; test al, al ; je +1db
+ C    [push esi ; call ??RCThingFilter_IsInFOV@@QBE_NABVCThing@@@Z ; test al, al ; je +1db]  ==> mov ecx, [ebx + 4] ; push esi ; call ??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z ; test al, al ; je +1db
+ C    [push esi ; call ??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z ; test al, al ; je +1db]  ==> mov ecx, [ebx + 8] ; push esi ; call ??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z ; test al, al ; jne +1db
+ C    [push esi ; call ??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z ; test al, al ; jne +1db]  ==> mov ecx, [ebx + 0xc] ; push esi ; call ??RCThingFilter_ShotFiredByThing@?A0x@@QBE_NABVCThing@@@Z ; test al, al ; jne +1db
+ C    [push esi ; call ??RCThingFilter_ShotFiredByThing@?A0x@@QBE_NABVCThing@@@Z ; test al, al ; jne +1db]  ==> mov ecx, [ebx + 0x10] ; push esi ; call ??RCThingFilter_ViableProjectileAimingTarget@?A0x@@QBE_NABVCThing@@@Z ; test al, al ; je +1db
+ C    [push esi ; call ??RCThingFilter_ViableProjectileAimingTarget@?A0x@@QBE_NABVCThing@@@Z ; test al, al ; je +1db]  ==> mov eax, [edi + 4] ; cmp eax, [edi + 8] ; mov [esp + 0x30], esi ; je +1c5 ; test eax, eax
+ C    [mov eax, [edi + 4] ; cmp eax, [edi + 8] ; mov [esp + 0x30], esi ; je +1c5]  ==> test eax, eax ; je +1bf ; mov [eax], esi ; add [edi + 4], 4 ; jmp +1db
+ C    [mov [esp + 0x30], esi ; je +1c5 ; test eax, eax ; je +1bf]  ==> mov [eax], esi ; add [edi + 4], 4 ; jmp +1db ; push 1 ; push 1
+ C    [mov [esp + 0x30], esi ; je +1c5 ; test eax, eax ; je +1bf]  ==> add [edi + 4], 4 ; jmp +1db ; push 1 ; push 1 ; lea ecx, [esp + 0x64]
+ C    [mov eax, [edi + 4] ; cmp eax, [edi + 8] ; mov [esp + 0x30], esi ; je +1c5]  ==> push 1 ; push 1 ; lea ecx, [esp + 0x64] ; push ecx ; lea edx, [esp + 0x3c]
+ C    [mov eax, [ebp] ; mov ecx, [?SearchID@CThingSearchTools@@2KA] ; cmp [eax + 0x4c], ecx ; jae +1db // xor dl, dl ; mov esi, [eax + 4] ; mov [eax + 0x4c], ecx ; jne +1db]  ==> mov ebp, [ebp + 4] ; test ebp, ebp ; jne +151 ; mov edx, [esp + 0x38] ; mov esi, [esp + 0x40]
+ C    [call ?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEX ; mov ebp, [ebp + 4] ; test ebp, ebp ; jne +151]  ==> mov edx, [esp + 0x38] ; mov esi, [esp + 0x40] ; mov ecx, [esp + 0x64] ; mov eax, [esp + 0x1c] ; add ecx, 4
+ C    [mov ecx, [esp + 0x64] ; mov ebp, [ecx] ; test ebp, ebp ; je +1ee]  ==> mov ecx, [esp + 0x64] ; mov eax, [esp + 0x1c] ; add ecx, 4 ; dec eax ; mov [esp + 0x64], ecx
+ C    [cmp edx, esi ; lea ecx, [eax + ecx*4] ; mov [esp + 0x64], ecx ; jge +208 // dec eax ; mov [esp + 0x64], ecx ; mov [esp + 0x1c], eax ; jne +143]  ==> mov eax, [esp + 0x60] ; mov ecx, [esp + 0x44] ; inc eax ; cmp eax, ecx ; mov [esp + 0x60], eax
+ C    [sub ecx, edx ; mov [esp + 0x44], ebp ; mov [esp + 0x2c], ecx ; je +21d // je +21d ; mov ecx, ebp ; sub ecx, eax ; je +21d]  ==> mov eax, [esp + 0x10] ; mov edx, [esp + 0x14] ; mov ecx, [?MaxLayers@NThingMap@@3JA] ; inc eax ; add edx, 0x10
+ C    [cmp eax, ecx ; mov [esp + 0x10], eax ; mov [esp + 0x14], edx ; jl +95]  ==> mov esi, [esp + 0x34] ; mov eax, [esp + 0x18] ; mov ecx, [esi + 0x10] ; lea ebp, [esi + 0xc] ; add eax, 4
+ C    [mov eax, [?MaxLayers@NThingMap@@3JA] ; test eax, eax ; mov [esp + 0x10], 0 ; jle +243]  ==> mov eax, [esp + 0x18] ; mov ecx, [esi + 0x10] ; lea ebp, [esi + 0xc] ; add eax, 4 ; cmp eax, ecx
+ C    [add eax, 4 ; cmp eax, ecx ; mov [esp + 0x18], eax ; jne +59]  ==> pop ebx ; mov eax, [ebp + 4] ; cmp eax, eax ; mov ecx, [ebp] ; jne +273
+ C    [mov eax, [ebp + 4] ; cmp eax, eax ; mov ecx, [ebp] ; jne +273]  ==> mov esi, eax ; sub esi, eax ; push esi ; push eax ; push ecx
+== 0086b2a0 0086be40 same? ??0?$vector@VCMorphSetTextureMorph@CMorphSet@CRandomAppearanceMorph@@V?$allocator@VCMorphSetTex | calls: Fable.exe - / copy NONE:??$__uninitialized_copy@PBVCMorphSetTextureMorph@CMorphSet@CRandomAppearanc; constants: Fable.exe 8 / copy -; jumps: 4 
+ F    [cmp ecx, edx ; je +6b ; test eax, eax ; je +61]  ==> add ecx, 8 ; add eax, 8 ; cmp ecx, edx ; jne +53 ; mov [esi + 4], eax
+== 0086ca20 0086be40 same? ?_M_insert_overflow@?$vector@VCMorphSetTextureMorph@CMorphSet@CRandomAppearanceMorph@@V?$alloca | calls: Fable.exe - / copy NONE:??$__uninitialized_copy@PAVCMorphSetTextureMorph@CMorphSet@CRandomAppearanc NONE:??$__uninitialized_fill_n@PAVCMorphSet
+ F    [cmp esi, 1 ; jne +84 ; test eax, eax ; je +7f]  ==> lea esi, [eax + 8] ; jmp +a6 ; test esi, esi ; jbe +a4 ; mov edx, [esp + 0x1c]
+ F    [mov ecx, esi ; mov edi, edi ; test eax, eax ; je +9e]  ==> add eax, 8 ; dec ecx ; jne +90 ; mov esi, eax ; mov al, byte ptr [esp + 0x28]
+ F    [sub ecx, esi ; jmp +c0 ; test eax, eax ; je +d0]  ==> add eax, 8 ; lea esi, [ecx + eax] ; cmp esi, edx ; jne +c0 ; mov esi, eax
+ C    [cmp eax, 1 ; jne +79 ; test esi, esi ; je +74]  ==> add esi, 8 ; jmp +8f ; mov edx, [esp + 0x1c] ; lea ecx, [esp + 0x28] ; push ecx
+== 0086e7c0 0086be40 same? ?push_back@?$vector@VCMeshTextureSet@CMorphSet@CRandomAppearanceMorph@@V?$allocator@VCMeshTextu | calls: Fable.exe 0086b2a0*1 0086d4a0*1 0086e110*1 00bfea0e*1 / copy NONE:?_M_insert_overflow@?$vector@VCMeshTextureSet@CMorphSet@CRandomAppearanceMo;  | inside: 0086d4a0 4 of 6 blocks not run; 0086e110 4 of 8 blocks not run
+ F    [mov [esp + 0x10], 1 ; mov [esp + 0x14], eax ; lea ecx, [esp + 0x10] ; jb +57]  ==> lea ecx, [esp + 0x14] ; mov esi, [ecx] ; add esi, eax ; je +6f ; mov edx, esi
+ F    [lea ecx, [esp + 0x14] ; mov esi, [ecx] ; add esi, eax ; je +6f]  ==> xor ebp, ebp ; mov ecx, [edi] ; lea eax, [esp + 0x1c] ; push eax ; push ebp
+== 0086fc00 0086ffc0 STAND-IN same? ?_M_insert_overflow@?$vector@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$alloca | calls: Fable.exe - / copy 0086f290*1 NONE:??$__uninitialized_fill_n@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionS; places: Fable.exe c / copy -; j
+ F    [je +88 ; lea esi, [edx + 4] ; test eax, eax ; je +7b]  ==> add edx, 0xc ; add esi, 0xc ; add eax, 0xc ; cmp edx, ecx ; jne +64
+ F    [cmp ebx, 1 ; jne +aa ; test eax, eax ; je +a5]  ==> lea esi, [eax + 0xc] ; jmp +d0 ; test ebx, ebx ; jbe +ce ; mov edx, [esp + 0x1c]
+ F    [mov edx, [esp + 0x1c] ; mov esi, ebx ; test eax, eax ; je +c8]  ==> add eax, 0xc ; dec esi ; jne +b4 ; mov esi, eax ; mov al, byte ptr [esp + 0x28]
+ C    [mov edi, eax ; jne +86 ; test edi, edi ; je +81]  ==> add edi, 0xc ; jmp +99 ; mov ecx, [esp + 0x1c] ; lea eax, [esp + 0x28] ; push eax
+== 00884c70 00881a40 same? ??A?$map@PAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack | calls: Fable.exe 00a01b10*1 00a01b50*1 00a01b90*1 / copy - | inside: 00a01b50 6 of 8 blocks not run
+== 0088a520 008884d0 same? ?resize@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironm | calls: Fable.exe 00889830*1 / copy 00889950*1 | inside: 00889950 5 of 5 blocks not run; 00889830 5 of 5 blocks not run
+ B    [shr esi, 0x1f ; add esi, edx ; cmp eax, esi ; jae +58]  ==> imul eax, eax, 0x1f4 ; push 0 ; lea edx, [esp + 0x14] ; push edx ; add eax, ebx
+== 0088abc0 0088b4f0 STAND-IN same? ??$__uninitialized_copy@PAVC3DSkeletalBoneMorph@@PAV1@@std@@YIPAVC3DSkeletalBoneMorph@@PAV1@00A | constants: Fable.exe 10 / copy -
+ F    [lea esi, [ebx + 0x10] ; jmp +20 ; test ebp, ebp ; je +46]  ==> add ebx, 0x14 ; add esi, 0x14 ; add ebp, 0x14 ; add edi, 0x14 ; cmp ebx, edx
+ C    [lea esi, [ebx + 0x10] ; lea esp, [esp] ; test ebp, ebp ; je +46]  ==> add ebx, 0x14 ; add esi, 0x14 ; add ebp, 0x14 ; add edi, 0x14 ; cmp ebx, edx
+== 008aa8e0 00cd3228 STAND-IN same? ?ShareData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameR | calls: Fable.exe 00bfe9bc*1 / copy 007e70e0*1; places: Fable.exe 8 / copy -; jumps: 4 / 2 | inside: 007e70e0 4 of 4 blocks not run
+== 008aac50 008ac060 same? ??$__find_if@PAVC3DVector@@V?$unary_negate@VCVectorFilter_FurtherFromPointThan@@@std@@@std@@YIP | form
+== 008ab1e0 00cd3228 STAND-IN same? ??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z | calls: Fable.exe 00bfe9bc*1 / copy 008aa8e0*1; places: Fable.exe 8 / copy -; jumps: 4 / 0 | inside: 008aa8e0 7 of 7 blocks not run
+== 008abd10 00cd3228 STAND-IN same? ??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z | calls: Fable.exe 0099a3b0*1 00bfe9bc*1 / copy 008ab1e0*1 NONE:??4CScriptGameResourceObjectBase@@QAEAAV0@ABV0@@Z*1; constants: Fable.exe - / copy 8; pl | inside: 008ab1e0 7 of 7 blocks not run
+== 008ac2a0 008ac9d0 STAND-IN same? ??$__copy@PAVCScriptThing@@PAV1@H@std@@YIPAVCScriptThing@@PAV1@00ABUrandom_access_iterator_tag@ | calls: Fable.exe 00bfe9bc*1 / copy 008ab980*1; places: Fable.exe 4 8 fffffffc / copy -; jumps: 6 / 2 | inside: 008ab980 7 of 7 blocks not run
+ F    [dec [eax] ; mov eax, [esi] ; cmp [eax], 0 ; jne +5c]  ==> mov ecx, [eax + 8] ; call [eax + 4] ; mov edx, [esi] ; push edx ; call ??3@YAXPAX@Z
+== 008ac540 008a7a70 same? ??0?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCT | calls: Fable.exe 008ac0d0*1 / copy NONE:??$__uninitialized_copy@PBV?$CIntelligentPointer@VCThingAICreature@@@@PAV1@
+== 008adf10 00d38f70 same? ??A?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@ | calls: Fable.exe 00429950*1 007acbb0*1 / copy 0042a990*1 NONE:?lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$; jumps: 5 /  | inside: 0042a990 6 of 6 blocks not run; 00429950 1 of 9 blocks not run
+== 008f02e0 008f03b0 STAND-IN same? ??$__copy@PAVCoin@@PAV1@H@std@@YIPAVCoin@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z | calls: Fable.exe 00a01b50*1 00a01b90*1 / copy 008f0080*1; places: Fable.exe 10 14 18 19 24 28 2c 4 8 c fffffff8 fffffffc / copy - | inside: 008f0080 1 of 1 blocks not run; 00a01b90 6 of 13 blocks not run; 00a01b50 3 of 8 blocks not run
+== 0090e4a0 0090d030 same? ??$FindMostRecentMessage@V?$CFilter_Bind4@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter | calls: Fable.exe 0090dfb0*1 / copy 006a7640*1 00a01b50*3; places: Fable.exe 48 / copy c; jumps: 12 / 15 | inside: 006a7640 1 of 1 blocks not run; 0090dfb0 5 of 5 blocks not run
+ F    [push ebx ; call ??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z ; test al, al ; je +b9]  ==> mov edi, [ebp + 4] ; lea esi, [ebx + 0x48] ; mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax
+ F    [mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +b1]  ==> mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; mov eax, [eax + 0x6c] ; not eax ; test al, 0x1f
+ F    [mov eax, [eax + 0x6c] ; not eax ; test al, 0x1f ; jne +b1]  ==> mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +b1 ; mov ecx, [edi]
+ F    [mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +b1]  ==> mov ecx, [edi] ; push eax ; call ??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z ; test al, al ; je +b1
+ F    [push eax ; call ??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z ; test al, al ; je +b1]  ==> mov edi, [ebp + 8] ; mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +b1
+ F    [mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +b1]  ==> mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; mov ecx, [eax + 0x6c] ; not ecx ; test cl, 0x1f
+ F    [mov ecx, [eax + 0x6c] ; not ecx ; test cl, 0x1f ; jne +b1]  ==> mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +b1 ; mov ecx, [edi]
+ F    [mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +b1]  ==> mov ecx, [edi] ; push eax ; call ??RCThingFilter_IsValidGossipee@@QBE_NABVCThingAICreature@@@Z ; test al, al ; je +b1
+ F    [push eax ; call ??RCThingFilter_IsValidGossipee@@QBE_NABVCThingAICreature@@@Z ; test al, al ; je +b1]  ==> mov ecx, [ebp + 0xc] ; push ebx ; call ??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNavLineOfSightToThing@@@@QBE_NABVCMessage ; test al, al ; jne +c9
+ F    [mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +b1 // mov eax, [eax + 0x6c] ; not eax ; test al, 0x1f ; jne +b1]  ==> mov esi, [esp + 0x10] ; mov edi, [esp + 0x14] ; mov esi, [esi] ; cmp esi, [edi + 4] ; mov [esp + 0x10], esi
+ F    [push ebx ; call ??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNavLineOfSightToThing@@@@QBE_NABVCMessage ; test al, al ; jne +c9]  ==> pop edi ; pop esi ; pop ebp ; mov eax, ebx ; pop ebx
+ C    [push ebp ; call ??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z ; test al, al ; je +e9]  ==> mov edi, [ebx + 4] ; lea esi, [ebp + 0x48] ; mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax
+ C    [mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +e1]  ==> mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; mov eax, [eax + 0x6c] ; not eax ; test al, 0x1f
+ C    [mov eax, [eax + 0x6c] ; not eax ; test al, 0x1f ; jne +e1]  ==> mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +e1 ; mov ecx, [edi]
+ C    [mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +e1]  ==> mov ecx, [edi] ; push eax ; call ??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z ; test al, al ; je +e1
+ C    [push eax ; call ??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z ; test al, al ; je +e1]  ==> mov edi, [ebx + 8] ; mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +e1
+ C    [mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +e1]  ==> mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; mov ecx, [eax + 0x6c] ; not ecx ; test cl, 0x1f
+ C    [mov ecx, [eax + 0x6c] ; not ecx ; test cl, 0x1f ; jne +e1]  ==> mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +e1 ; mov ecx, [edi]
+ C    [mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +e1]  ==> mov ecx, [edi] ; push eax ; call ??RCThingFilter_IsValidGossipee@@QBE_NABVCThingAICreature@@@Z ; test al, al ; je +e1
+ C    [push eax ; call ??RCThingFilter_IsValidGossipee@@QBE_NABVCThingAICreature@@@Z ; test al, al ; je +e1]  ==> mov edi, [ebx + 0xc] ; mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +e1
+ C    [mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +e1]  ==> mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; mov edx, [eax + 0x6c] ; not edx ; test dl, 0x1f
+ C    [mov edx, [eax + 0x6c] ; not edx ; test dl, 0x1f ; jne +e1]  ==> mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +e1 ; mov ecx, [edi]
+ C    [mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +e1]  ==> mov ecx, [edi] ; push eax ; call ??RCThingFilter_IsNavLineOfSightToThing@@QBE_NABVCThing@@@Z ; test al, al ; jne +f9
+ C    [mov ecx, esi ; call ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ; test eax, eax ; je +e1 // mov eax, [eax + 0x6c] ; not eax ; test al, 0x1f ; jne +e1]  ==> mov edi, [esp + 0x14] ; mov esi, [esp + 0x10] ; mov esi, [esi] ; cmp esi, [edi + 4] ; mov [esp + 0x10], esi
+ C    [push eax ; call ??RCThingFilter_IsNavLineOfSightToThing@@QBE_NABVCThing@@@Z ; test al, al ; jne +f9]  ==> pop edi ; pop esi ; mov eax, ebp ; pop ebp ; pop ebx
+== 00920160 009205d0 same? ??$sort_heap@PAPBVCThingObject@@VCThingCompare_Nearest@@@std@@YIXPAPBVCThingObject@@0VCThingCom | form
+== 0095db30 0095df40 same? ??$sort_heap@PAPAVCThing@@VCThingCompare_Nearest@@@std@@YIXPAPAVCThing@@0VCThingCompare_Nearest | form
+== 0098da90 0098b5e0 same? ?resize@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEXIABVC4DVector@@@Z | calls: Fable.exe 0098cf70*1 / copy NONE:??$__copy_ptrs@PAVC4DVector@@PAV1@@std@@YAPAVC4DVector@@PAV1@00ABU__false_t | inside: 0098cf70 3 of 5 blocks not run
+== 009ac700 00d3a4a0 same? ??A?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1 | calls: Fable.exe 00429950*1 009aae00*1 / copy 0042a990*1 NONE:?lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?; jumps: 5 /  | inside: 0042a990 6 of 6 blocks not run; 00429950 1 of 9 blocks not run
+== 009b5fb0 009b7b10 STAND-IN same? ?DeallocateMemory@?$CArray@U?$pair@KK@std@@@@QAEXXZ | constants: Fable.exe 8 / copy -; jumps: 4 / 2
+ F    [sub esi, eax ; sar esi, 3 ; test esi, esi ; jle +34]  ==> push ebx ; mov edi, edi ; mov ebx, [eax] ; mov [edx], ebx ; mov ebx, [eax + 4]
+ F    [add eax, 8 ; add edx, 8 ; dec esi ; jne +20]  ==> mov ebx, [eax] ; mov [edx], ebx ; mov ebx, [eax + 4] ; mov [edx + 4], ebx ; add eax, 8
+ F    [add eax, 8 ; add edx, 8 ; dec esi ; jne +20]  ==> pop ebx ; mov eax, [ecx] ; test eax, eax ; mov [ecx + 4], edx ; mov [ecx], 0
+== 009b60d0 009b00d0 same? ?_M_insert_overflow@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KV | calls: Fable.exe 009b2550*1 / copy NONE:??$__uninitialized_copy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@PAU12@; places: Fable.exe c / copy -; jum | inside: 009b2550 1 of 7 blocks not run
+ F    [je +88 ; lea esi, [edx + 4] ; test eax, eax ; je +7b]  ==> add edx, 0xc ; add esi, 0xc ; add eax, 0xc ; cmp edx, ecx ; jne +64
+ F    [cmp ebx, 1 ; jne +aa ; test eax, eax ; je +a5]  ==> lea esi, [eax + 0xc] ; jmp +d0 ; test ebx, ebx ; jbe +ce ; mov edx, [esp + 0x1c]
+ F    [mov edx, [esp + 0x1c] ; mov esi, ebx ; test eax, eax ; je +c8]  ==> add eax, 0xc ; dec esi ; jne +b4 ; mov esi, eax ; mov al, byte ptr [esp + 0x28]
+ F    [mov esi, eax ; mov eax, [edi] ; test eax, eax ; je +f7]  ==> mov eax, [esp + 0x10] ; lea ecx, [eax + eax*2] ; lea edx, [ebp + ecx*4] ; mov [edi], ebp ; mov [edi + 4], esi
+ C    [mov esi, eax ; jne +94 ; test esi, esi ; je +8f]  ==> add esi, 0xc ; jmp +ba ; test ebx, ebx ; jbe +ba ; mov eax, [esp + 0x1c]
+ C    [mov eax, [esp + 0x1c] ; lea esp, [esp] ; test esi, esi ; je +b4]  ==> add esi, 0xc ; dec ebx ; jne +a0 ; mov al, byte ptr [esp + 0x28] ; test al, al
+ C    [mov esi, eax ; mov eax, [edi] ; test eax, eax ; je +ea]  ==> mov eax, [esp + 0x24] ; lea edx, [ebp + ebp*2] ; mov [edi], eax ; lea eax, [eax + edx*4] ; mov [edi + 4], esi
+== 009c6640 009c47a0 same? ?DeleteData@?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@SIXPAX@Z | calls: Fable.exe 0099b510*2 / copy 009c5be0*1; places: Fable.exe 4 / copy - | inside: 0099b510 1 of 9 blocks not run; 009c5be0 1 of 1 blocks not run
+ F    [push esi ; mov esi, ecx ; test esi, esi ; je +1f]  ==> pop esi ; ret 
+ C    [push esi ; mov esi, ecx ; test esi, esi ; je +15]  ==> pop esi ; ret 
+== 009de6f0 009d9c80 same? ??4CQuickDrawTriInfo@@QAEAAV0@ABV0@@Z | form
+== 009de890 009e11a0 same? ??0CQuickDrawTriInfo@@QAE@ABV0@@Z | places: Fable.exe 10 / copy -
+== 00a2a350 00a2d3b0 STAND-IN same? ??$__uninitialized_copy@PAVCLipSyncEntry@CMeshDataBank@@PAV12@@std@@YIPAVCLipSyncEntry@CMeshDat | form
+ F    [je +2c ; nop  ; test edi, edi ; je +22]  ==> add esi, 8 ; add edi, 8 ; cmp esi, ebx ; jne +10 ; mov eax, edi
+ C    [mov edi, [esp + 0x10] ; nop  ; test edi, edi ; je +22]  ==> add esi, 8 ; add edi, 8 ; cmp esi, ebx ; jne +10 ; mov eax, edi
+== 00a70490 00a71910 same? ??$swap@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@@std@@YIXAAU?$pair@VCCharString@@VC3DMeshVo | calls: Fable.exe 0099eae0*2 00a32960*2 00bfe9bc*1 / copy 0099efb0*2 00a6f390*1 NONE:??4?$CCountedPointer@VCContainmentVolume@@@@QAEAAV0@ABV0@@Z*2; jum | inside: 00a6f390 4 of 4 blocks not run
+== 00a870f0 00f3e6b0 same? ??0?$CArray@G@@QAE@ABV0@@Z | calls: Fable.exe 00a87090*1 / copy 00bfea0e*1 00bfeae6*1; places: Fable.exe - / copy 4 8; jumps: 0 / 2 | inside: 00a87090 1 of 5 blocks not run
+ C    [mov edi, [ebx + 4] ; mov ecx, [ebx] ; cmp edi, ecx ; je +4f]  ==> sub edi, ecx ; push edi ; push ecx ; push eax ; call _memmove
+== 00afe4b0 00afe6f0 STAND-IN same? ??$__uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@ABU__false_type@ | calls: Fable.exe 00bfea0e*1 00bfeae6*1 / copy 00514160*1; constants: Fable.exe 2 / copy -; places: Fable.exe 4 8 / copy -; jumps: 5 / 3 | inside: 00514160 5 of 5 blocks not run
+ F    [mov [esi], ebp ; mov [esi + 4], ebp ; mov [esi + 8], ebp ; je +3f]  ==> lea eax, [edi*4] ; push eax ; call _malloc ; add esp, 4 ; jmp +41
+ F    [push eax ; call _malloc ; add esp, 4 ; jmp +41]  ==> lea ecx, [eax + edi*4] ; mov [esi], eax ; mov [esi + 4], eax ; mov [esi + 8], ecx ; mov edi, [ebx + 4]
+ F    [mov edi, [ebx + 4] ; mov ecx, [ebx] ; cmp edi, ecx ; je +64]  ==> sub edi, ecx ; push edi ; push ecx ; push eax ; call _memmove
+ F    [push edi ; mov [esp + 0x10], edx ; cmp esi, ebp ; je +67]  ==> mov eax, [esp + 0x10] ; add esi, 0xc ; dec eax ; mov [esp + 0x10], eax ; jne +15
+== 00afe5c0 00afe6f0 STAND-IN same? ??$__uninitialized_copy@PAV?$CArray@J@@PAV1@@std@@YIPAV?$CArray@J@@PAV1@00ABU__false_type@0@@Z | calls: Fable.exe 00bfea0e*1 00bfeae6*1 / copy 00514160*1; constants: Fable.exe 2 / copy -; places: Fable.exe 4 8 / copy -; jumps: 5 / 3 | inside: 00514160 5 of 5 blocks not run
+ F    [mov edi, [ebx + 4] ; mov ecx, [ebx] ; cmp edi, ecx ; je +5d]  ==> sub edi, ecx ; push edi ; push ecx ; push eax ; call _memmove
+ F    [push edi ; xor eax, eax ; cmp esi, eax ; je +60]  ==> add ebx, 0xc ; add esi, 0xc ; cmp ebx, ebp ; jne +10 ; pop edi
+== 00b7edf0 00b77370 same? ?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@ | calls: Fable.exe 00b7c120*1 / copy NONE:??$__copy_ptrs@PAUCPreTransposedBoneMatrix@@PAU1@@std@@YAPAUCPreTransposedB | inside: 00b7c120 3 of 5 blocks not run
+== 00e7dde0 00e7e020 same? ?Clone@CIsVariableFalse@NScript@@UBEPAVCPredicateBase@2@XZ | form
+ B    [call ??2@YAPAXI@Z ; add esp, 4 ; test eax, eax ; je +1f]  ==> xor eax, eax ; pop esi ; ret 
+== 00e7e060 00e7e020 same? ?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@VCIsVariableFalse@2@@NScript@@UBEPAVCPredicateB | calls: Fable.exe 004abe90*1 / copy NONE:??0?$CPredicate_And@VCIsThingAlive@NScript@@VCIsVariableFalse@2@@NScript@@Q; constants: Fable.exe @012c32f0 @0
+ F    [mov esi, eax ; add esp, 4 ; test esi, esi ; je +3f]  ==> pop edi ; xor eax, eax ; pop esi ; ret 
+ C    [call ??2@YAPAXI@Z ; add esp, 4 ; test eax, eax ; je +1b]  ==> xor eax, eax ; pop esi ; ret 
+== 00f3b760 00f3f960 STAND-IN same? ??$__uninitialized_copy@PAV?$CArray@G@@PAV1@@std@@YIPAV?$CArray@G@@PAV1@00ABU__false_type@0@@Z | calls: Fable.exe 00bfea0e*1 00bfeae6*1 / copy 00a87090*1; places: Fable.exe 4 8 / copy -; jumps: 5 / 3 | inside: 00a87090 5 of 5 blocks not run
+ F    [mov edi, [ebx + 4] ; mov ecx, [ebx] ; cmp edi, ecx ; je +58]  ==> sub edi, ecx ; push edi ; push ecx ; push eax ; call _memmove
+ F    [push edi ; xor eax, eax ; cmp esi, eax ; je +5b]  ==> add ebx, 0xc ; add esi, 0xc ; cmp ebx, ebp ; jne +10 ; pop edi
+== 00f3b7d0 00f3f960 STAND-IN same? ??$__uninitialized_fill_n@PAV?$CArray@G@@IV1@@std@@YIPAV?$CArray@G@@PAV1@IABV1@ABU__false_type@ | calls: Fable.exe 00bfea0e*1 00bfeae6*1 / copy 00a87090*1; places: Fable.exe 4 8 / copy -; jumps: 5 / 3 | inside: 00a87090 5 of 5 blocks not run
+ F    [mov [esi], ebp ; mov [esi + 4], ebp ; mov [esi + 8], ebp ; je +3a]  ==> lea eax, [edi + edi] ; push eax ; call _malloc ; add esp, 4 ; jmp +3c
+ F    [push eax ; call _malloc ; add esp, 4 ; jmp +3c]  ==> lea ecx, [eax + edi*2] ; mov [esi], eax ; mov [esi + 4], eax ; mov [esi + 8], ecx ; mov edi, [ebx + 4]
+ F    [mov edi, [ebx + 4] ; mov ecx, [ebx] ; cmp edi, ecx ; je +5f]  ==> sub edi, ecx ; push edi ; push ecx ; push eax ; call _memmove
+ F    [push edi ; mov [esp + 0x10], edx ; cmp esi, ebp ; je +62]  ==> mov eax, [esp + 0x10] ; add esi, 0xc ; dec eax ; mov [esp + 0x10], eax ; jne +15
+== 00f3f890 00f3e6b0 same? ?_M_insert_overflow@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@IAEXPAV?$CArray | calls: Fable.exe 00a87090*1 / copy 00a870f0*1 | inside: 00a87090 2 of 5 blocks not run; 00a870f0 1 of 1 blocks not run
+ B    [mov edi, eax ; mov al, byte ptr [esp + 0x28] ; test al, al ; jne +ad]  ==> mov ecx, [esp + 0x18] ; lea edx, [esp + 0x28] ; push edx ; mov edx, [esi + 4] ; push edi
+== 00f3f960 00f3e6b0 same? ?_M_fill_insert@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEXPAV?$CArray@G@@ | calls: Fable.exe 00a87090*1 / copy 00a870f0*1 | inside: 00a870f0 1 of 1 blocks not run; 00a87090 2 of 5 blocks not run
+ B    [test eax, eax ; pop ebp ; pop ebx ; je +12c]  ==> push eax ; call _free ; add esp, 4 ; pop edi ; pop esi

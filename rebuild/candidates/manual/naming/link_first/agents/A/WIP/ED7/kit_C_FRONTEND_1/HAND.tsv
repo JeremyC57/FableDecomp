@@ -1,0 +1,4 @@
+owner	old	new	target
+004963a0	?GetSaveNames@CFrontendGameComponent@@CIXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?GetSaveNames@CFrontendGameComponent@@SIXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	00495830
+004963a0	?GetProfileNames@CFrontendGameComponent@@CIXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?GetProfileNames@CFrontendGameComponent@@SIXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	004959e0
+004944c0	?ClearString@CFrontendGameComponent@@AAEXXZ	?ClearString@CFrontendGameComponent@@AAEXXZ	004944c0

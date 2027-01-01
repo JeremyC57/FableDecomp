@@ -1,0 +1,8 @@
+address	test	why
+004c31e0	rebuild/tests/00/4c/C3DMeshObject_C3DMeshObject_004c31e0_test.cpp	unchanged, passes. The row is a thin row now: its function in the object is byte for byte Fable.exe's, with all call targets, and has no code of its own
+004c3200	rebuild/tests/00/4c/C3DMeshObject_C3DMeshObject_004c3200_test.cpp	unchanged, passes. The row is a thin row now: its function in the object is byte for byte Fable.exe's, with all call targets, and has no code of its own
+004c3250	rebuild/tests/00/4c/C3DMeshObject_ScalarDeletingDestructor_004c3250_test.cpp	unchanged, passes. The row is a thin row now: its function in the object is byte for byte Fable.exe's, with all call targets, and has no code of its own
+00550940	rebuild/tests/00/55/CEnginePrimitive2DStaticMesh_CEnginePrimitive2DStaticMesh_00550940_test.cpp	unchanged, passes. The row is a thin row now: its function in the object is byte for byte Fable.exe's, with all call targets, and has no code of its own
+00550a70	rebuild/tests/00/55/CEnginePrimitive2DAnimatingMesh_CEnginePrimitive2DAnimatingMesh_00550a70_test.cpp	unchanged, passes. The row is a thin row now: its function in the object is byte for byte Fable.exe's, with all call targets, and has no code of its own
+00905330	rebuild/tests/00/90/CScriptGameResourceObjectScriptedThingBase_CScriptGameResourceObjectScriptedThingBase_00905330_test.cpp	unchanged, passes. The row is a thin row now: its function in the object is byte for byte Fable.exe's, with all call targets, and has no code of its own
+009f9cd0	rebuild/tests/00/9f/CRenderTarget_CRenderTarget_009f9cd0_test.cpp	unchanged, passes. The row is a thin row now: its function in the object is byte for byte Fable.exe's, with all call targets, and has no code of its own

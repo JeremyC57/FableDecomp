@@ -1,0 +1,7 @@
+> emu_valid.py --exe Fable.exe --repo REPO 00a36e70.obj 004c3250 --name "??_GC3DMeshObject@@UAEPAXI@Z" --mut   (object of this kit)
+004c3250  30/87  same  89 runs  blocks home 6/6 copy 3/3    ??_GC3DMeshObject@@UAEPAXI@Z
+   mistakes found 4 of 4
+
+> emu_valid.py --exe Fable.exe --repo REPO 0076e2f0.obj 004c31e0 --name "??0C3DMeshObject@@QAE@XZ" --mut   (object of the head)
+004c31e0  29/29  same  90 runs  blocks home 1/1 copy 1/1    ??0C3DMeshObject@@QAE@XZ
+   mistakes found 3 of 3

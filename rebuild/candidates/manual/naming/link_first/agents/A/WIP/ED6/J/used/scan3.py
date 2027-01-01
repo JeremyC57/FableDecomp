@@ -3,7 +3,7 @@ OUT.tsv: home row function December part state used chain size text  (equal and 
 import sys,os,csv; X=sys.argv[1:]; sys.argv=sys.argv[:1]; sys.path.insert(0,os.environ['KEEP']); sys.path.insert(0,os.environ['KEEP']+'/used'); import scan; from scan import *
 PP=collections.defaultdict(dict)
 for r in csv.DictReader(open(L7+'PAIRS.tsv',encoding='latin1'),delimiter='\t',quoting=csv.QUOTE_NONE): PP[r['row']][r['home'],ah(r['function'])]=(r['December'],r['part'],r['function'])
-out=['\t'.join(('home','row','function_RS4','December','part','name_now','state','used_now','chain','size','text','listed'))]; cn=collections.Counter(); nohome=collections.Counter(); OD=L7+'w/used/obj'
+out=['\t'.join(('home','row','function_RS4','December','part','name_now','state','used_now','chain','size','text','listed'))]; cn=collections.Counter(); nohome=collections.Counter(); OD=os.environ.get('ODIR',L7+'w/used/obj')
 for a in open(X[0]).read().split():
     p=OD+'/%s.obj'%a
     if not os.path.exists(p): cn['NO OBJECT']+=1; [out.append('\t'.join((h,a,f,*v[:2],'','no object','','','','','y'))) for (h,g),v in PP[a].items() for f in(v[2],)]; continue

@@ -1,0 +1,348 @@
+00405f00	*	C	same calls and order, another frame
+00437210	*	C	same calls and order; x and y handed on as floats instead of as words
+0057a2d0	*	C	goes through ceilf, which is ceil of the same value
+0074ce40	*	C	the two GetPItem calls of the comparison in the other order, nothing between them
+0051d630	*	C	its own copy_backward has the same element order and assignments, without the unused tag parameter
+005b26e9	*	C	the helper's reference is given up inline; Fable.exe calls ??_G of the pointer with flag 0, which does the same and frees nothing
+00580a0b	*	C	as 005b26e9
+00412330	00cd3f50	C	one body for 1 and n new elements; no test for an empty block, which cannot happen with n > 0
+00433df0	00cd3f50	A	operator= never makes room: with an empty list the second string is written to address 4 and the program crashes (C_USED_6)
+00440990	0057e2f1	C	allocate() of the object is malloc with the same size; the same moves
+00464ace	00aa65a0	C	element loop instead of memmove into a new block; the same order
+00a96c20	00aa65a0	C	one body for 1 and n new elements; the same order
+00a8d750	00a8b6c0	C	the zeros are written one by one
+0076ada0	00854b90	C	one body for 1 and n new elements, inline copies; free of a null block does nothing
+005f3f7b	005f4c8f	C	~CDeletion of the object adds 4 and goes to the same list destructor
+01216c0b	*	C	handler thunk of the compiler; the name of its table has no address
+007d14b0	007d2260	N	calls CShoveHaPennyRegionDef::operator=, which is defined nowhere
+0053cb9b	0053cef6	N	calls the copy constructor of the _Rb_tree, which has no address and is defined nowhere
+004e1cfc	004f932c	N	calls ~vector<pair<EAttackHistoryType,EDamageAttribute>>, which has no address
+009b4eb0	009b7b10	gone	equal since C_USED_3B
+009b54e0	009b7b10	gone	equal since C_USED_3B
+00429f43	*	A	frees the action without ~CAction 0x0053FD00 (C_USED_6)
+0053fd00	*	gone	cured by C_USED_5
+00485ff3	*	C	no null test for the free place, which is never null there
+00431471	004313e9	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+00431471	00432aa8	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+0045c4d2	0045c442	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+0045c8a1	0045c811	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+0045f13d	0045f0ad	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+0046149e	0046140e	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004615c3	00461533	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004615c3	00461a40	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004622ec	0046225c	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+00462411	00462381	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004630e7	00463057	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e4429	004e4399	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e4d19	004e4c89	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e4eca	004e4e3a	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e4fef	004e4f5f	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e55cf	004e553f	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e597b	004e58eb	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e6210	004e6180	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e6623	004e6593	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e6748	004e66b8	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e9ab1	004e9a21	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004ec31c	004ec28c	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004f930a	004f927a	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004f9a6e	004f99de	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+00580428	005808a0	C	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+00527ac0	0052a2d0	C	same steps, the iterator is written in each turn of the loop
+00553340	005537f0	C	same steps, the iterator is written in each turn of the loop
+00566210	00568230	C	same steps, the iterator is written in each turn of the loop
+007690d0	0076a700	C	same steps, the iterator is written in each turn of the loop
+00776c60	00777ba0	C	same steps, the iterator is written in each turn of the loop
+0082ee10	0082f930	C	same steps, the iterator is written in each turn of the loop
+00882e00	00884830	C	same steps, the iterator is written in each turn of the loop
+0098fdd0	00990dc0	C	same steps, the iterator is written in each turn of the loop
+0098fe20	00991030	C	same steps, the iterator is written in each turn of the loop
+009aa2d0	009ab870	C	same steps, the iterator is written in each turn of the loop
+009aa370	009abdb0	C	same steps, the iterator is written in each turn of the loop
+009b2730	009b6580	C	same steps, the iterator is written in each turn of the loop
+009c1f70	009c2800	C	same steps, the iterator is written in each turn of the loop
+009ee910	009ef4d0	C	same steps, the iterator is written in each turn of the loop
+00a2a5a0	00a2ccf0	C	same steps, the iterator is written in each turn of the loop
+004c1d40	004c4430	C	counts with _M_increment 0x004292C0 instead of the inline steps
+004c65d0	004c6b60	C	counts with _M_increment 0x004292C0 instead of the inline steps
+00511ce0	0051b880	C	counts with _M_increment 0x004292C0 instead of the inline steps
+00527e60	0052afb0	C	counts with _M_increment 0x004292C0 instead of the inline steps
+00776cf0	00777b30	C	counts with _M_increment 0x004292C0 instead of the inline steps
+007abab0	007ade60	C	counts with _M_increment 0x004292C0 instead of the inline steps
+007e9070	007e9d80	C	counts with _M_increment 0x004292C0 instead of the inline steps
+008127f0	00813640	C	counts with _M_increment 0x004292C0 instead of the inline steps
+00835060	00835960	C	counts with _M_increment 0x004292C0 instead of the inline steps
+00882ef0	00884710	C	counts with _M_increment 0x004292C0 instead of the inline steps
+008aab70	008ae420	C	counts with _M_increment 0x004292C0 instead of the inline steps
+0098ff50	00990cd0	C	counts with _M_increment 0x004292C0 instead of the inline steps
+0098ffa0	00990d60	C	counts with _M_increment 0x004292C0 instead of the inline steps
+009d7550	009d7f40	C	counts with _M_increment 0x004292C0 instead of the inline steps
+00527480	0052a2d0	C	goes on with _M_increment 0x004292C0 instead of the inline steps
+00553080	005537f0	C	goes on with _M_increment 0x004292C0 instead of the inline steps
+00565cd0	00568230	C	goes on with _M_increment 0x004292C0 instead of the inline steps
+00768c30	0076a700	C	goes on with _M_increment 0x004292C0 instead of the inline steps
+007768c0	00777ba0	C	goes on with _M_increment 0x004292C0 instead of the inline steps
+0082ebe0	0082f930	C	goes on with _M_increment 0x004292C0 instead of the inline steps
+008827c0	00884830	C	goes on with _M_increment 0x004292C0 instead of the inline steps
+0098f9d0	00990dc0	C	goes on with _M_increment 0x004292C0 instead of the inline steps
+0098fa70	00991030	C	goes on with _M_increment 0x004292C0 instead of the inline steps
+009a9820	009ab870	C	goes on with _M_increment 0x004292C0 instead of the inline steps
+009a9860	009abdb0	C	goes on with _M_increment 0x004292C0 instead of the inline steps
+009b26f0	009b6580	C	goes on with _M_increment 0x004292C0 instead of the inline steps
+009ee1f0	009ef4d0	C	goes on with _M_increment 0x004292C0 instead of the inline steps
+00a29da0	00a2ccf0	C	goes on with _M_increment 0x004292C0 instead of the inline steps
+005b3076	005a04f7	C	calls the inline lower_bound, which is the loop of _M_lower_bound
+005b3076	005a4cdd	C	calls the inline lower_bound, which is the loop of _M_lower_bound
+005b3076	005a5b31	C	calls the inline lower_bound, which is the loop of _M_lower_bound
+0042d1b7	005a04f7	C	calls the inline lower_bound, which is the loop of _M_lower_bound
+0042d1b7	005a4cdd	C	calls the inline lower_bound, which is the loop of _M_lower_bound
+0042d1b7	005a5b31	C	calls the inline lower_bound, which is the loop of _M_lower_bound
+005b3167	005a3e47	C	calls the inline lower_bound, which is the loop of _M_lower_bound
+005b3167	005a45f6	C	calls the inline lower_bound, which is the loop of _M_lower_bound
+005b3167	005a731f	C	calls the inline lower_bound, which is the loop of _M_lower_bound
+005b3167	005a79e6	C	calls the inline lower_bound, which is the loop of _M_lower_bound
+005b30bb	005a4cdd	C	calls the inline lower_bound, which is the loop of _M_lower_bound
+00449130	00449440	C	other registers, the same order of steps
+006baa90	006bafb0	C	other registers, the same order of steps
+008294f0	00829760	C	other registers, the same order of steps
+0045de2f	0045dd9f	C	the node is filled by _Construct of the object instead of inline
+0045e2b1	0045e221	C	the node is filled by _Construct of the object instead of inline
+0045e797	0045e707	C	the node is filled by _Construct of the object instead of inline
+00493a40	00492973	C	the same function with a frame pointer
+00429fbe	00587bff	C	the same function with a frame pointer
+00429fbe	0058a763	C	the same function with a frame pointer
+0042a008	0058f649	C	the same function with a frame pointer
+0042a008	0059de04	C	the same function with a frame pointer
+0042a008	0059de76	C	the same function with a frame pointer
+0042a008	005a887d	C	the same function with a frame pointer
+0042a008	005a9a87	C	the same function with a frame pointer
+005359d0	00551ea0	C	the copies into the new block are inline
+007f47f0	007f2dc0	C	the copies into the new block are inline
+008b3350	008b0b60	C	the copies into the new block are inline
+004292c0	*	C	the same steps with a frame pointer
+0042a008	*	C	the same function with a frame pointer
+005b3167	*	C	calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AE90
+005b322b	*	C	calls the inline lower_bound, which is the loop of _M_lower_bound 0x005B1D38
+005b3100	*	C	calls the inline lower_bound, which is the loop of _M_lower_bound 0x005B1DFE
+0042d5b1	*	C	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+00617a90	*	C	the two flag tests in one: bits 1 and 0x20 must be clear
+009b5fb0	*	C	without the loop over the elements behind the last one, which has nothing to do
+0042cd84	*	C	the copy constructor of the list inline
+004321f0	*	C	the base class copied by CParentDefClassBase::operator= 0x00431ED0 instead of inline
+0076b760	007677e0	C	read in full: same steps, only the own __uninitialized_fill_n takes its arguments on the stack; the one led difference needs an element that lies over the vector itself
+0042b4c3	0053e0c0	C	read in full: list insert written in place (0042ab8a): same node, same order, same links; the led difference is a node at address 0
+0059400c	005a4cdd	C	read in full: same steps, own uninitialized copy/fill/_Construct by stack; the led difference is a range that never ends in both
+00535f5a	00541390	C	read in full: __find unrolled by four, same comparisons in the same order, same result; only the step is written add 4 in place of a register; led difference is a range that never ends
+007691a0	0076b950	C	read in full: the row's own CDefPointer::operator= lacks Fable.exe's test "same pointer: nothing to do"; the value is always the row's local __x_copy, which holds a reference of its own, so the count cannot reach 0 and the end state is the same. CURE WANTED all the same (test missing in the text)
+0074cee0	0074a1e0	C	read in full: __find, the two GetPItem calls of one comparison change places; both only look up and drop a dead handle, each on its own pointer
+00429950	0042bd4a	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+004bb400	004b5080	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+004e1b5d	004ee23f	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+004ac380	00501450	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00567bb0	005692b0	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00580d21	006a02b0	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+006ce530	006ce300	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0076b850	007677e0	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+008aac50	008ac060	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0095db30	0095df40	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+009c6640	009c47a0	C	read in full: same steps; the led difference needs overlapping or endless data (see EMU_B)
+00451583	00a8b990	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00afe4b0	00afe6f0	C	read in full: same steps; the led difference needs overlapping or endless data (see EMU_B)
+006a7270	00803d60	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+009de890	009e11a0	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00412450	004091c0	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00429950	004dd80b	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0050f550	004fbf60	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00410f30	00507c30	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+005930f3	005938f1	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00450ccc	006860f0	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+004f9408	006dbd90	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0071fa60	00768210	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0088abc0	0088b4f0	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+008ac2a0	008ac9d0	C	read in full: same steps; the led difference needs overlapping or endless data (see EMU_B)
+004ac380	009c47a0	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+008aa8e0	00cd3228	C	read in full: same steps; the led difference needs overlapping or endless data (see EMU_B)
+00568850	0057e2f1	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+005b33f4	00665860	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+005bb346	00beea00	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00412330	004091c0	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+005359d0	00533bc0	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00769210	0076b950	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00777430	00774b40	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0086b2a0	0086be40	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+008ac540	008a7a70	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+004ac940	008ddad0	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00920160	009205d0	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00535140	0053848f	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+009de6f0	009d9c80	C	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+004125a0	004091c0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00440260	00440d70	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00461cf3	00465dbc	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00464ace	005178a0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00486189	00522530	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00485dbc	00574576	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00440590	005813bc	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+005a30a1	005a4cdd	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+005b2029	005b23bf	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+005baf06	005bb220	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0042ab33	00682810	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+004f9763	006dcb20	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00746560	00745120	C	read in full against Fable.exe: same steps in another form
+0076c470	007677e0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+007696e0	0076b760	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00777fe0	00774b40	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0066e370	007dda30	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00454886	007fecb0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+008017f0	00802110	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0086ca20	0086be40	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00884c70	00881a40	C	read in full against Fable.exe: same steps in another form
+008f02e0	008f03b0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00b7edf0	00b77370	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+009ac700	00d3a4a0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0043336a	00433273	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+004408a0	0057e2f1	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0088a520	008884d0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00f3f890	00f3e6b0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0045c2a2	0045c212	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00466255	004661c5	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00515fa0	0051cbb0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00535470	00531560	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00485dbc	0054d170	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00485dbc	00577216	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+004428f0	005813bc	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+005b2779	005b01fe	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+005b206c	005b25db	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0041be70	00644ffc	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+006b6d90	006b42f0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00440990	007345d0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0076c590	007677e0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00485d1a	00771de0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+006a3950	0079d360	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0076ada0	007f2dc0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00800da0	008008b0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+005e1420	00861e60	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0086e7c0	0086be40	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0076b120	008f7950	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0098da90	0098b5e0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00467831	00ac2be0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00afe5c0	00afe6f0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00f3b760	00f3f960	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0080a550	00803d60	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0090e4a0	0090d030	C	read in full against Fable.exe: same steps in another form
+00569fe0	00f2d6e0	C	read in full against Fable.exe: same steps in another form
+00f3f960	00f3e6b0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00436d60	00435530	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0045d901	0045d871	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+004e4bee	004e9299	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00440990	004ff080	C	read in full against Fable.exe: same steps in another form
+0051cf10	00507c30	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0051bcd0	0051d870	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00410de0	00570332	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+004acb50	0057c4f1	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00410de0	0058400a	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00513a80	0059400c	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+005b27d6	005b01fe	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00440990	005b48a2	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0041be70	0064ed4f	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+005808a0	006a02b0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+004e6e0c	006dc970	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+007463e0	00745120	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0066e370	0074a5d0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00769750	0076b760	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+007a3ac0	007a3f30	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00788ffc	007f4020	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+004e63e0	00801ec0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+009b60d0	009b00d0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00514c10	009c8990	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+0057fcdd	00a8b990	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+004676ef	00ac2be0	C	read in full against Fable.exe: same steps in another form
+004649a3	00b21a50	C	read in full against Fable.exe: same steps in another form
+00f3b7d0	00f3f960	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00512da0	005ad305	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+007197c0	00715a70	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+008092d0	00804020	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00a870f0	00f3e6b0	C	emulator led by coverage without a difference; every place of different form read and found to do the same
+00429950	0042c940	C	the same code and targets as the copy in 0042bd4a, judged there
+00429950	0042cc98	C	the same code and targets as the copy in 0042bd4a, judged there
+00429950	0042cf69	C	the same code and targets as the copy in 0042bd4a, judged there
+00412330	004959e0	C	the same code and targets as the copy in 004091c0, judged there
+00429950	004dd875	C	the same code and targets as the copy in 004dd80b, judged there
+00429950	004dfdbb	C	the same code and targets as the copy in 004dd80b, judged there
+00429950	004e1c8a	C	the same code and targets as the copy in 004dd80b, judged there
+00429950	004e6e9e	C	the same code and targets as the copy in 004dd80b, judged there
+00410de0	00571280	C	the same code and targets as the copy in 00570332, judged there
+00410de0	005729d8	C	the same code and targets as the copy in 00570332, judged there
+00410de0	00573792	C	the same code and targets as the copy in 00570332, judged there
+00410de0	00577216	C	the same code and targets as the copy in 00570332, judged there
+00429950	005807fa	C	the same code and targets as the copy in 0042bd4a, judged there
+00429950	00580b59	C	the same code and targets as the copy in 0042bd4a, judged there
+00485dbc	0058578b	C	the same code and targets as the copy in 00577216, judged there
+00485dbc	00587bff	C	the same code and targets as the copy in 00574576, judged there
+00485dbc	0058807d	C	the same code and targets as the copy in 00577216, judged there
+00485dbc	00589a30	C	the same code and targets as the copy in 00577216, judged there
+00485dbc	0058a763	C	the same code and targets as the copy in 00574576, judged there
+00485dbc	0058f649	C	the same code and targets as the copy in 00574576, judged there
+005930f3	005946b2	C	the same code and targets as the copy in 005938f1, judged there
+00410de0	005bedcb	C	the same code and targets as the copy in 00570332, judged there
+00440590	005bedcb	C	the same code and targets as the copy in 005813bc, judged there
+00440590	005c2118	C	the same code and targets as the copy in 005813bc, judged there
+004428f0	005c2118	C	the same code and targets as the copy in 005813bc, judged there
+00410de0	005c36c2	C	the same code and targets as the copy in 00570332, judged there
+00440590	005c6b26	C	the same code and targets as the copy in 005813bc, judged there
+004428f0	005c6b26	C	the same code and targets as the copy in 005813bc, judged there
+0042b4c3	005e5f30	C	the same code and targets as the copy in 0053e0c0, judged there
+00485dbc	005e5f30	C	the same code and targets as the copy in 0054d170, judged there
+00464ace	005e8220	C	the same code and targets as the copy in 005178a0, judged there
+00464ace	00606300	C	the same code and targets as the copy in 005178a0, judged there
+00410de0	006495a8	C	the same code and targets as the copy in 00570332, judged there
+00410de0	00649e8b	C	the same code and targets as the copy in 0058400a, judged there
+0041be70	0064d62f	C	the same code and targets as the copy in 00644ffc, judged there
+00410de0	0064d92a	C	the same code and targets as the copy in 0058400a, judged there
+00410de0	0065aa6f	C	the same code and targets as the copy in 00570332, judged there
+00410de0	0065b142	C	the same code and targets as the copy in 0058400a, judged there
+004e6e0c	006dcfa0	C	the same code and targets as the copy in 006dc970, judged there
+007463e0	00747c70	C	the same code and targets as the copy in 00745120, judged there
+00777430	00774c60	C	the same code and targets as the copy in 00774b40, judged there
+00777fe0	00774c60	C	the same code and targets as the copy in 00774b40, judged there
+00788ffc	007f42a0	C	the same code and targets as the copy in 007f4020, judged there
+00440990	007fecb0	C	the same code and targets as the copy in 004ff080, judged there
+0076ada0	00839420	C	the same code and targets as the copy in 007f2dc0, judged there
+0076ada0	008548b0	C	the same code and targets as the copy in 007f2dc0, judged there
+008ac540	008a8260	C	the same code and targets as the copy in 008a7a70, judged there
+005808a0	008c7280	C	the same code and targets as the copy in 006a02b0, judged there
+00580d21	008c7280	C	the same code and targets as the copy in 006a02b0, judged there
+005808a0	008cdd40	C	the same code and targets as the copy in 006a02b0, judged there
+00580d21	008cdd40	C	the same code and targets as the copy in 006a02b0, judged there
+0076ada0	008e16a0	C	the same code and targets as the copy in 007f2dc0, judged there
+0076ada0	008f7e70	C	the same code and targets as the copy in 007f2dc0, judged there
+0076ada0	008f7f50	C	the same code and targets as the copy in 007f2dc0, judged there
+00464ace	009adae0	C	the same code and targets as the copy in 005178a0, judged there
+00464ace	009adc90	C	the same code and targets as the copy in 005178a0, judged there
+00464ace	009c9280	C	the same code and targets as the copy in 005178a0, judged there
+00464ace	009cf3a0	C	the same code and targets as the copy in 005178a0, judged there
+00464ace	00a90510	C	the same code and targets as the copy in 005178a0, judged there
+00464ace	00abc980	C	the same code and targets as the copy in 005178a0, judged there
+00451583	00ad8ed0	C	the same code and targets as the copy in 00a8b990, judged there
+00464ace	00ad91f0	C	the same code and targets as the copy in 005178a0, judged there
+00464ace	00ae2e20	C	the same code and targets as the copy in 005178a0, judged there
+00afe5c0	00afe7c0	C	the same code and targets as the copy in 00afe6f0, judged there
+00afe4b0	00afe7c0	C	the same code and targets as the copy in 00afe6f0, judged there
+00464ace	00b63800	C	the same code and targets as the copy in 005178a0, judged there
+00b7edf0	00b7fa20	C	the same code and targets as the copy in 00b77370, judged there
+00464ace	00b905a0	C	the same code and targets as the copy in 005178a0, judged there
+00464ace	00bb3e80	C	the same code and targets as the copy in 005178a0, judged there
+00429950	00cd2f60	C	the same code and targets as the copy in 0042bd4a, judged there
+00429950	00cd3282	C	the same code and targets as the copy in 0042bd4a, judged there
+00429950	00cd38fc	C	the same code and targets as the copy in 0042bd4a, judged there
+00429950	00cd3ab6	C	the same code and targets as the copy in 0042bd4a, judged there
+009ac700	00d7ae80	C	the same code and targets as the copy in 00d3a4a0, judged there
+009ac700	00e57020	C	the same code and targets as the copy in 00d3a4a0, judged there
+009ac700	00e64fb0	C	the same code and targets as the copy in 00d3a4a0, judged there
+00464ace	004ff150	C	the same code and targets as the copy in 005178a0, judged there
+00535140	005384dd	C	the same code and targets as the copy in 0053848f, judged there
+00410de0	0057dc22	C	the same code and targets as the copy in 0058400a, judged there
+00485dbc	0058f9bc	C	the same code and targets as the copy in 00577216, judged there
+0088a520	008886e0	C	the same code and targets as the copy in 008884d0, judged there
+009de6f0	009da9f0	C	the same code and targets as the copy in 009d9c80, judged there
+0045c2a2	00469639	C	read in full with its own _Construct (null test inside): same node, same copy
+00485dbc	005a4cdd	C	read in full with its own __copy_trivial and fill_n: same steps
+00aecd70	00aed2f0	C	read whole: a stand-in in the row, GetFadeAlpha with an extra term that is always 0 (+ (float)bits*0.0f); same result; not the real body, to be replaced

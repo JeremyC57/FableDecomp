@@ -1,0 +1,1003 @@
+home	row	class	how	note
+004125a0	004091c0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00412450	004091c0	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00412330	004091c0	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0040fbf0	004126e0	C	emulator only, every planted mistake noticed	
+00418fbc	004174f1	C	emulator only, every planted mistake noticed	
+004194b5	0041afa0	C	emulator only, every planted mistake noticed	
+0042aa96	00427216	C	emulator only, every planted mistake noticed	
+0042d4d3	00427216	C	emulator only, every planted mistake noticed	
+0042d5b1	00427216	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+0041bb30	00429a62	C	emulator only, every planted mistake noticed	
+00429f43	0042aa29	A	read whole	frees the action without ~CAction 0x0053FD00 (C_USED_6)
+00429950	0042bd4a	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0042aab3	0042bd4a	C	emulator only, every planted mistake noticed	
+004292c0	0042c940	C	read whole	the same steps with a frame pointer
+004294e2	0042c940	C	emulator only, every planted mistake noticed	
+00429950	0042c940	C	like a judged copy	the same code and targets as the copy in 0042bd4a, judged there
+0042aab3	0042c940	C	emulator only, every planted mistake noticed	
+00429950	0042cc98	C	like a judged copy	the same code and targets as the copy in 0042bd4a, judged there
+0042aab3	0042cc98	C	emulator only, every planted mistake noticed	
+0042a8bd	0042cde0	C	emulator only, every planted mistake noticed	
+004292c0	0042cf69	C	read whole	the same steps with a frame pointer
+004294e2	0042cf69	C	emulator only, every planted mistake noticed	
+00429950	0042cf69	C	like a judged copy	the same code and targets as the copy in 0042bd4a, judged there
+0042aab3	0042cf69	C	emulator only, every planted mistake noticed	
+0042f9a0	0042e17c	C	emulator only, every planted mistake noticed	
+0042fd6f	0042e17c	C	emulator only, every planted mistake noticed	
+0042f974	0042e204	C	emulator only, every planted mistake noticed	
+0042f974	0042fd04	C	emulator only, every planted mistake noticed	
+0042f9a0	0042fd6f	C	emulator only, every planted mistake noticed	
+00431471	004313e9	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004321f0	004321e0	C	read whole	the base class copied by CParentDefClassBase::operator= 0x00431ED0 instead of inline
+00431471	00432aa8	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+00433d8a	00433df0	C	emulator only, every planted mistake noticed	
+00436d60	00435530	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00440260	00440d70	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00449130	00449440	C	read whole	other registers, the same order of steps
+0045c2a2	0045c212	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0045c4d2	0045c442	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+0045c8a1	0045c811	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+0045d901	0045d871	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+004294e2	0045dbf2	C	emulator only, every planted mistake noticed	
+0045de2f	0045dd9f	C	read whole	the node is filled by _Construct of the object instead of inline
+0045e2b1	0045e221	C	read whole	the node is filled by _Construct of the object instead of inline
+0045e797	0045e707	C	read whole	the node is filled by _Construct of the object instead of inline
+0045f13d	0045f0ad	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+0046149e	0046140e	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004615c3	00461533	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004615c3	00461a40	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004622ec	0046225c	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+00462411	00462381	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004630e7	00463057	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004294e2	00464733	C	emulator only, every planted mistake noticed	
+00461cf3	00465dbc	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00466255	004661c5	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+004294e2	00466939	C	emulator only, every planted mistake noticed	
+0045c2a2	00469639	C	read whole	read in full with its own _Construct (null test inside): same node, same copy
+0040f020	0047d9e3	C	emulator only, every planted mistake noticed	
+0040f020	0047da50	C	emulator only, every planted mistake noticed	
+0040f020	0047dc69	C	emulator only, every planted mistake noticed	
+0040f020	0047e941	C	emulator only, every planted mistake noticed	
+0040f020	0047e9ae	C	emulator only, every planted mistake noticed	
+0043dbf0	00490a22	C	emulator only, every planted mistake noticed	
+00493a40	00492973	C	read whole	the same function with a frame pointer
+004937cb	00492973	C	emulator only, every planted mistake noticed	
+0040f020	00492973	C	emulator only, every planted mistake noticed	
+00493c7d	00492973	C	emulator only, every planted mistake noticed	
+0040f020	00493e5f	C	emulator only, every planted mistake noticed	
+004365b0	00493efc	C	emulator only, every planted mistake noticed	
+004365b0	00493f48	C	emulator only, every planted mistake noticed	
+00412330	004959e0	C	like a judged copy	the same code and targets as the copy in 004091c0, judged there
+00485ff3	0049a0b0	C	read whole	no null test for the free place, which is never null there
+0043336a	0049a0b0	C	emulator only, every planted mistake noticed	
+0049b480	0049a0b0	C	emulator only, every planted mistake noticed	
+004365b0	004b0b90	C	emulator only, every planted mistake noticed	
+004b97d0	004b27f0	C	emulator only, every planted mistake noticed	
+004b9750	004b4e30	C	emulator only, every planted mistake noticed	
+004bb400	004b5080	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00429950	004b9fb0	C	emulator only, every planted mistake noticed	
+00429950	004bb810	C	emulator only, every planted mistake noticed	
+004c1d40	004c4430	C	read whole	counts with _M_increment 0x004292C0 instead of the inline steps
+004c65d0	004c6b60	C	read whole	counts with _M_increment 0x004292C0 instead of the inline steps
+00429950	004dd80b	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00429950	004dd875	C	like a judged copy	the same code and targets as the copy in 004dd80b, judged there
+00429950	004dfcea	C	emulator only, every planted mistake noticed	
+00429950	004dfdbb	C	like a judged copy	the same code and targets as the copy in 004dd80b, judged there
+004df88a	004e0ae8	C	emulator only, every planted mistake noticed	
+00429950	004e1c8a	C	like a judged copy	the same code and targets as the copy in 004dd80b, judged there
+004e4429	004e4399	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e4d19	004e4c89	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e4eca	004e4e3a	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e4fef	004e4f5f	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004294e2	004e5170	C	emulator only, every planted mistake noticed	
+004e55cf	004e553f	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e597b	004e58eb	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e6210	004e6180	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e6623	004e6593	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e6748	004e66b8	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+00429950	004e6e9e	C	like a judged copy	the same code and targets as the copy in 004dd80b, judged there
+004e4bee	004e9299	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+004e9ab1	004e9a21	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004ec31c	004ec28c	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004ec441	004ec3b1	C	emulator only, every planted mistake noticed	
+004eb864	004ee219	C	emulator only, every planted mistake noticed	
+004e1b5d	004ee23f	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+004f930a	004f927a	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004e1cfc	004f932c	N	read whole	calls ~vector<pair<EAttackHistoryType,EDamageAttribute>>, which has no address
+004f9784	004f96d3	C	emulator only, every planted mistake noticed	
+004f9763	004f96d3	C	emulator only, every planted mistake noticed	
+004f9784	004f9763	C	emulator only, every planted mistake noticed	
+004f9934	004f98a4	C	emulator only, every planted mistake noticed	
+004f9a6e	004f99de	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+0050f550	004fbf60	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00440990	004ff080	C	read whole	read in full against Fable.exe: same steps in another form
+004ac380	00501450	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00410f30	00507c30	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00485ff3	00507c30	C	read whole	no null test for the free place, which is never null there
+0051cf10	00507c30	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00464ace	005178a0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00511ce0	0051b880	C	read whole	counts with _M_increment 0x004292C0 instead of the inline steps
+00515fa0	0051cbb0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0051bcd0	0051d870	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0051d630	0051d870	C	read whole	its own copy_backward has the same element order and assignments, without the unused tag parameter
+00486189	00522530	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00527480	0052a2d0	C	read whole	goes on with _M_increment 0x004292C0 instead of the inline steps
+00527ac0	0052a2d0	C	read whole	same steps, the iterator is written in each turn of the loop
+00527e60	0052afb0	C	read whole	counts with _M_increment 0x004292C0 instead of the inline steps
+00535470	00531560	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0042abca	00531ec0	C	emulator only, every planted mistake noticed	
+0042cd84	00531ec0	C	read whole	the copy constructor of the list inline
+005359d0	00533bc0	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00429c58	00535b10	C	emulator only, every planted mistake noticed	
+00534f80	00535b10	C	emulator only, every planted mistake noticed	
+0042d5b1	005385ae	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+0042d5b1	005392fc	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+0042d5b1	0053a0a1	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+0053c94a	0053cb20	C	emulator only, every planted mistake noticed	
+0053cb9b	0053cef6	N	read whole	calls the copy constructor of the _Rb_tree, which has no address and is defined nowhere
+0053cca5	0053cef6	C	emulator only, every planted mistake noticed	
+0053ccd0	0053cef6	C	emulator only, every planted mistake noticed	
+00429f43	0053da30	A	read whole	frees the action without ~CAction 0x0053FD00 (C_USED_6)
+0042aa29	0053da30	C	emulator only, every planted mistake noticed	
+0042abca	0053e0c0	C	emulator only, every planted mistake noticed	
+0042b4c3	0053e0c0	C	read whole	read in full: list insert written in place (0042ab8a): same node, same order, same links; the led difference is a node at address 0
+0042cd84	0053e0c0	C	read whole	the copy constructor of the list inline
+0042d5b1	0053f1c0	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+00429f43	00540620	A	read whole	frees the action without ~CAction 0x0053FD00 (C_USED_6)
+0042aa29	00540620	C	emulator only, every planted mistake noticed	
+00535f5a	00541390	C	read whole	read in full: __find unrolled by four, same comparisons in the same order, same result; only the step is written add 4 in place of a register; led difference is a range that never ends
+0042d5b1	005453d0	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+0042abca	005458a0	C	emulator only, every planted mistake noticed	
+0042abca	00545b10	C	emulator only, every planted mistake noticed	
+0042b707	00549440	C	emulator only, every planted mistake noticed	
+0053c7d9	00549440	C	emulator only, every planted mistake noticed	
+0042d5b1	0054d170	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+00485dbc	0054d170	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0042d5b1	005518e0	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+0042d5b1	00551bc0	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+00429c15	00551ea0	C	emulator only, every planted mistake noticed	
+0042d5b1	00551ea0	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+005359d0	00551ea0	C	read whole	the copies into the new block are inline
+00553080	005537f0	C	read whole	goes on with _M_increment 0x004292C0 instead of the inline steps
+00553340	005537f0	C	read whole	same steps, the iterator is written in each turn of the loop
+0042b707	00555cf0	C	emulator only, every planted mistake noticed	
+0053c7d9	00555cf0	C	emulator only, every planted mistake noticed	
+00429f43	00559230	A	read whole	frees the action without ~CAction 0x0053FD00 (C_USED_6)
+0042aa29	00559230	C	emulator only, every planted mistake noticed	
+00429f43	00559700	A	read whole	frees the action without ~CAction 0x0053FD00 (C_USED_6)
+0042aa29	00559700	C	emulator only, every planted mistake noticed	
+00429f43	0055a890	A	read whole	frees the action without ~CAction 0x0053FD00 (C_USED_6)
+0042aa29	0055a890	C	emulator only, every planted mistake noticed	
+00429f43	0055ef00	A	read whole	frees the action without ~CAction 0x0053FD00 (C_USED_6)
+0042aa29	0055ef00	C	emulator only, every planted mistake noticed	
+00565cd0	00568230	C	read whole	goes on with _M_increment 0x004292C0 instead of the inline steps
+00566210	00568230	C	read whole	same steps, the iterator is written in each turn of the loop
+004294e2	005692b0	C	emulator only, every planted mistake noticed	
+00567bb0	005692b0	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00429f43	0056f615	A	read whole	frees the action without ~CAction 0x0053FD00 (C_USED_6)
+0042aa29	0056f615	C	emulator only, every planted mistake noticed	
+0040f020	0056fbed	C	emulator only, every planted mistake noticed	
+0040f020	0056ff3d	C	emulator only, every planted mistake noticed	
+0040f020	0056ff81	C	emulator only, every planted mistake noticed	
+0040f020	0056ffc5	C	emulator only, every planted mistake noticed	
+0040f020	00570009	C	emulator only, every planted mistake noticed	
+0040f020	00570161	C	emulator only, every planted mistake noticed	
+0040f020	005701da	C	emulator only, every planted mistake noticed	
+0040f020	00570332	C	emulator only, every planted mistake noticed	
+00410de0	00570332	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0040f020	00571280	C	emulator only, every planted mistake noticed	
+00410de0	00571280	C	like a judged copy	the same code and targets as the copy in 00570332, judged there
+0040f020	005729d8	C	emulator only, every planted mistake noticed	
+00410de0	005729d8	C	like a judged copy	the same code and targets as the copy in 00570332, judged there
+0040f020	00573792	C	emulator only, every planted mistake noticed	
+00410de0	00573792	C	like a judged copy	the same code and targets as the copy in 00570332, judged there
+00485dbc	00574576	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0057914c	00576c4f	C	emulator only, every planted mistake noticed	
+00579114	00576ed1	C	emulator only, every planted mistake noticed	
+0040f020	00577216	C	emulator only, every planted mistake noticed	
+00410de0	00577216	C	like a judged copy	the same code and targets as the copy in 00570332, judged there
+00485dbc	00577216	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00429f43	005791e5	A	read whole	frees the action without ~CAction 0x0053FD00 (C_USED_6)
+004365b0	0057aeb4	C	emulator only, every planted mistake noticed	
+0040f020	0057b05f	C	emulator only, every planted mistake noticed	
+0040f020	0057b0f7	C	emulator only, every planted mistake noticed	
+0040f020	0057b169	C	emulator only, every planted mistake noticed	
+0040f020	0057b1db	C	emulator only, every planted mistake noticed	
+0048dae0	0057b26f	C	emulator only, every planted mistake noticed	
+0040f020	0057b26f	C	emulator only, every planted mistake noticed	
+0040f020	0057b327	C	emulator only, every planted mistake noticed	
+0040f020	0057bb8d	C	emulator only, every planted mistake noticed	
+0040f020	0057bc6e	C	emulator only, every planted mistake noticed	
+004365b0	0057be71	C	emulator only, every planted mistake noticed	
+004365b0	0057c239	C	emulator only, every planted mistake noticed	
+0040f020	0057c2e6	C	emulator only, every planted mistake noticed	
+004acb50	0057c4f1	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0040f020	0057c4f1	C	emulator only, every planted mistake noticed	
+0040f020	0057cb7e	C	emulator only, every planted mistake noticed	
+004365b0	0057d5a0	C	emulator only, every planted mistake noticed	
+0040f020	0057d5a0	C	emulator only, every planted mistake noticed	
+0040f020	0057d9fd	C	emulator only, every planted mistake noticed	
+0040f020	0057daf5	C	emulator only, every planted mistake noticed	
+00429950	005807fa	C	like a judged copy	the same code and targets as the copy in 0042bd4a, judged there
+0042aab3	005807fa	C	emulator only, every planted mistake noticed	
+00580428	005808a0	C	read whole	the node is filled by _Construct of the object instead of inline; its null test is the one of Fable.exe
+004292c0	00580b59	C	read whole	the same steps with a frame pointer
+004294e2	00580b59	C	emulator only, every planted mistake noticed	
+00429950	00580b59	C	like a judged copy	the same code and targets as the copy in 0042bd4a, judged there
+0042aab3	00580b59	C	emulator only, every planted mistake noticed	
+004294e2	00580d21	C	emulator only, every planted mistake noticed	
+0040f020	00580da7	C	emulator only, every planted mistake noticed	
+004365b0	00580df2	C	emulator only, every planted mistake noticed	
+0040f020	00580e3d	C	emulator only, every planted mistake noticed	
+0040f020	00580e89	C	emulator only, every planted mistake noticed	
+004365b0	00580ed5	C	emulator only, every planted mistake noticed	
+0040f020	00580f20	C	emulator only, every planted mistake noticed	
+004365b0	00580f6c	C	emulator only, every planted mistake noticed	
+0040f020	00581003	C	emulator only, every planted mistake noticed	
+0042aab3	005812df	C	emulator only, every planted mistake noticed	
+00440590	005813bc	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+004428f0	005813bc	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0040f020	00583cd4	C	emulator only, every planted mistake noticed	
+0040f020	00583e26	C	emulator only, every planted mistake noticed	
+0040f020	0058400a	C	emulator only, every planted mistake noticed	
+00410de0	0058400a	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0040f020	005840a6	C	emulator only, every planted mistake noticed	
+004365b0	005841f9	C	emulator only, every planted mistake noticed	
+0040f020	005841f9	C	emulator only, every planted mistake noticed	
+004365b0	005849ea	C	emulator only, every planted mistake noticed	
+0040f020	00584a73	C	emulator only, every planted mistake noticed	
+0040f020	00584af6	C	emulator only, every planted mistake noticed	
+0040f020	00584b42	C	emulator only, every planted mistake noticed	
+00429c15	00584f15	C	emulator only, every planted mistake noticed	
+0040f020	00584fe3	C	emulator only, every planted mistake noticed	
+004365b0	0058578b	C	emulator only, every planted mistake noticed	
+0040f020	0058578b	C	emulator only, every planted mistake noticed	
+00485dbc	0058578b	C	like a judged copy	the same code and targets as the copy in 00577216, judged there
+0040f020	00587b93	C	emulator only, every planted mistake noticed	
+00429fbe	00587bff	C	read whole	the same function with a frame pointer
+0042aadc	00587bff	C	emulator only, every planted mistake noticed	
+00485dbc	00587bff	C	like a judged copy	the same code and targets as the copy in 00574576, judged there
+004365b0	0058807d	C	emulator only, every planted mistake noticed	
+0040f020	0058807d	C	emulator only, every planted mistake noticed	
+00485dbc	0058807d	C	like a judged copy	the same code and targets as the copy in 00577216, judged there
+0040f020	00589a30	C	emulator only, every planted mistake noticed	
+00485dbc	00589a30	C	like a judged copy	the same code and targets as the copy in 00577216, judged there
+005949c3	0058a0c7	C	emulator only, every planted mistake noticed	
+00429fbe	0058a763	C	read whole	the same function with a frame pointer
+0040f020	0058a763	C	emulator only, every planted mistake noticed	
+0042aadc	0058a763	C	emulator only, every planted mistake noticed	
+00485dbc	0058a763	C	like a judged copy	the same code and targets as the copy in 00574576, judged there
+005949c3	0058e208	C	emulator only, every planted mistake noticed	
+004294e2	0058f016	C	emulator only, every planted mistake noticed	
+004365b0	0058f016	C	emulator only, every planted mistake noticed	
+004da2ac	0058f016	C	emulator only, every planted mistake noticed	
+00592f92	0058f016	C	emulator only, every planted mistake noticed	
+004dd287	0058f016	C	emulator only, every planted mistake noticed	
+0042a008	0058f649	C	read whole	the same function with a frame pointer
+0040f020	0058f649	C	emulator only, every planted mistake noticed	
+0042ab8a	0058f649	C	emulator only, every planted mistake noticed	
+0042bed4	0058f649	C	emulator only, every planted mistake noticed	
+00485dbc	0058f649	C	like a judged copy	the same code and targets as the copy in 00574576, judged there
+0042cd84	0058f649	C	read whole	the copy constructor of the list inline
+004294e2	005907ab	C	emulator only, every planted mistake noticed	
+004365b0	005907ab	C	emulator only, every planted mistake noticed	
+004da2ac	005907ab	C	emulator only, every planted mistake noticed	
+00592f92	005907ab	C	emulator only, every planted mistake noticed	
+004dd287	005907ab	C	emulator only, every planted mistake noticed	
+005930f3	005938f1	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0059308a	005938f1	C	emulator only, every planted mistake noticed	
+004294e2	00593c5e	C	emulator only, every planted mistake noticed	
+00513a80	0059400c	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00592d43	0059400c	C	emulator only, every planted mistake noticed	
+004365b0	0059422b	C	emulator only, every planted mistake noticed	
+0040f020	00594276	C	emulator only, every planted mistake noticed	
+0040f020	005942c1	C	emulator only, every planted mistake noticed	
+0040f020	0059430c	C	emulator only, every planted mistake noticed	
+004365b0	00594357	C	emulator only, every planted mistake noticed	
+004365b0	005943a2	C	emulator only, every planted mistake noticed	
+004365b0	005943eb	C	emulator only, every planted mistake noticed	
+004365b0	00594436	C	emulator only, every planted mistake noticed	
+005930f3	005946b2	C	like a judged copy	the same code and targets as the copy in 005938f1, judged there
+0059308a	005946b2	C	emulator only, every planted mistake noticed	
+00414ea0	005954ad	C	emulator only, every planted mistake noticed	
+0042b467	00595cc1	C	emulator only, every planted mistake noticed	
+004365b0	0059d820	C	emulator only, every planted mistake noticed	
+0040f020	0059d9c2	C	emulator only, every planted mistake noticed	
+0040f020	0059da10	C	emulator only, every planted mistake noticed	
+004292c0	0059de04	C	read whole	the same steps with a frame pointer
+0042a008	0059de04	C	read whole	the same function with a frame pointer
+0042ab8a	0059de04	C	emulator only, every planted mistake noticed	
+004292c0	0059de76	C	read whole	the same steps with a frame pointer
+0042a008	0059de76	C	read whole	the same function with a frame pointer
+0040f020	0059de76	C	emulator only, every planted mistake noticed	
+0042ab8a	0059de76	C	emulator only, every planted mistake noticed	
+005b3076	005a04f7	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound
+005b3100	005a04f7	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound 0x005B1DFE
+0042d1b7	005a04f7	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound
+00429460	005a29f4	C	emulator only, every planted mistake noticed	
+004365b0	005a29f4	C	emulator only, every planted mistake noticed	
+0040f020	005a29f4	C	emulator only, every planted mistake noticed	
+005b1904	005a29f4	C	emulator only, every planted mistake noticed	
+005b1931	005a29f4	C	emulator only, every planted mistake noticed	
+0040f020	005a3436	C	emulator only, every planted mistake noticed	
+0040f020	005a3581	C	emulator only, every planted mistake noticed	
+004365b0	005a3e47	C	emulator only, every planted mistake noticed	
+0040f020	005a3e47	C	emulator only, every planted mistake noticed	
+005b3167	005a3e47	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound
+0040f020	005a45f6	C	emulator only, every planted mistake noticed	
+005b3167	005a45f6	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound
+004365b0	005a4cdd	C	emulator only, every planted mistake noticed	
+0040f020	005a4cdd	C	emulator only, every planted mistake noticed	
+0059400c	005a4cdd	C	read whole	read in full: same steps, own uninitialized copy/fill/_Construct by stack; the led difference is a range that never ends in both
+005b3076	005a4cdd	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound
+005b30bb	005a4cdd	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound
+005b3100	005a4cdd	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound 0x005B1DFE
+005947b6	005a4cdd	C	emulator only, every planted mistake noticed	
+0042d1b7	005a4cdd	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound
+00485dbc	005a4cdd	C	read whole	read in full with its own __copy_trivial and fill_n: same steps
+005a30a1	005a4cdd	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+004365b0	005a5b31	C	emulator only, every planted mistake noticed	
+0040f020	005a5b31	C	emulator only, every planted mistake noticed	
+005b3076	005a5b31	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound
+005b3100	005a5b31	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound 0x005B1DFE
+0042d1b7	005a5b31	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound
+0040f020	005a731f	C	emulator only, every planted mistake noticed	
+005b3167	005a731f	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound
+004365b0	005a79e6	C	emulator only, every planted mistake noticed	
+0040f020	005a79e6	C	emulator only, every planted mistake noticed	
+005b3167	005a79e6	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound
+004292c0	005a887d	C	read whole	the same steps with a frame pointer
+0042a008	005a887d	C	read whole	the same function with a frame pointer
+004365b0	005a887d	C	emulator only, every planted mistake noticed	
+0040f020	005a887d	C	emulator only, every planted mistake noticed	
+0042ab8a	005a887d	C	emulator only, every planted mistake noticed	
+0042bed4	005a887d	C	emulator only, every planted mistake noticed	
+0042cd84	005a887d	C	read whole	the copy constructor of the list inline
+004365b0	005a8a5d	C	emulator only, every planted mistake noticed	
+004292c0	005a9a87	C	read whole	the same steps with a frame pointer
+0042a008	005a9a87	C	read whole	the same function with a frame pointer
+004365b0	005a9a87	C	emulator only, every planted mistake noticed	
+0040f020	005a9a87	C	emulator only, every planted mistake noticed	
+0042ab8a	005a9a87	C	emulator only, every planted mistake noticed	
+0042bed4	005a9a87	C	emulator only, every planted mistake noticed	
+0042cd84	005a9a87	C	read whole	the copy constructor of the list inline
+0042aa96	005a9cbe	C	emulator only, every planted mistake noticed	
+004292c0	005a9cbe	C	read whole	the same steps with a frame pointer
+0042d4d3	005a9cbe	C	emulator only, every planted mistake noticed	
+004365b0	005a9cbe	C	emulator only, every planted mistake noticed	
+0040f020	005a9cbe	C	emulator only, every planted mistake noticed	
+0042d5b1	005a9cbe	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+0042aa96	005aaf28	C	emulator only, every planted mistake noticed	
+004292c0	005aaf28	C	read whole	the same steps with a frame pointer
+0042d4d3	005aaf28	C	emulator only, every planted mistake noticed	
+004365b0	005aaf28	C	emulator only, every planted mistake noticed	
+0040f020	005aaf28	C	emulator only, every planted mistake noticed	
+0042d5b1	005aaf28	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+004365b0	005b01fe	C	emulator only, every planted mistake noticed	
+0040f020	005b01fe	C	emulator only, every planted mistake noticed	
+005b2263	005b01fe	C	emulator only, every planted mistake noticed	
+005b22e5	005b01fe	C	emulator only, every planted mistake noticed	
+005b322b	005b01fe	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound 0x005B1D38
+005b3100	005b01fe	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound 0x005B1DFE
+005b2779	005b01fe	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+005b27d6	005b01fe	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+005b322b	005b0aac	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound 0x005B1D38
+005b2029	005b23bf	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+005b206c	005b25db	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0040f020	005b37f7	C	emulator only, every planted mistake noticed	
+0040f020	005b3aef	C	emulator only, every planted mistake noticed	
+0040f020	005b3e4e	C	emulator only, every planted mistake noticed	
+0040f020	005b48a2	C	emulator only, every planted mistake noticed	
+00440990	005b48a2	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+005baf06	005bb220	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0040f020	005be028	C	emulator only, every planted mistake noticed	
+0040f020	005be8f3	C	emulator only, every planted mistake noticed	
+004365b0	005bedcb	C	emulator only, every planted mistake noticed	
+00410de0	005bedcb	C	like a judged copy	the same code and targets as the copy in 00570332, judged there
+00440590	005bedcb	C	like a judged copy	the same code and targets as the copy in 005813bc, judged there
+004365b0	005bf414	C	emulator only, every planted mistake noticed	
+0040f020	005bf4ed	C	emulator only, every planted mistake noticed	
+004365b0	005c15a6	C	emulator only, every planted mistake noticed	
+004365b0	005c163d	C	emulator only, every planted mistake noticed	
+0040f020	005c16d3	C	emulator only, every planted mistake noticed	
+0040f020	005c171f	C	emulator only, every planted mistake noticed	
+005c0563	005c1e91	C	emulator only, every planted mistake noticed	
+00440590	005c2118	C	like a judged copy	the same code and targets as the copy in 005813bc, judged there
+004428f0	005c2118	C	like a judged copy	the same code and targets as the copy in 005813bc, judged there
+0040f020	005c36c2	C	emulator only, every planted mistake noticed	
+00410de0	005c36c2	C	like a judged copy	the same code and targets as the copy in 00570332, judged there
+0040f020	005c44fa	C	emulator only, every planted mistake noticed	
+004365b0	005c4671	C	emulator only, every planted mistake noticed	
+0040f020	005c4671	C	emulator only, every planted mistake noticed	
+004365b0	005c4769	C	emulator only, every planted mistake noticed	
+004365b0	005c6b26	C	emulator only, every planted mistake noticed	
+0040f020	005c6b26	C	emulator only, every planted mistake noticed	
+00440590	005c6b26	C	like a judged copy	the same code and targets as the copy in 005813bc, judged there
+004428f0	005c6b26	C	like a judged copy	the same code and targets as the copy in 005813bc, judged there
+004365b0	005c7913	C	emulator only, every planted mistake noticed	
+004365b0	005c7b10	C	emulator only, every planted mistake noticed	
+004365b0	005c7d0d	C	emulator only, every planted mistake noticed	
+004365b0	005c7f07	C	emulator only, every planted mistake noticed	
+004365b0	005c90fc	C	emulator only, every planted mistake noticed	
+0040f020	005c90fc	C	emulator only, every planted mistake noticed	
+0042d5b1	005c90fc	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+004365b0	005c9962	C	emulator only, every planted mistake noticed	
+004365b0	005ca68e	C	emulator only, every planted mistake noticed	
+0040f020	005ca68e	C	emulator only, every planted mistake noticed	
+0040f020	005cb128	C	emulator only, every planted mistake noticed	
+004365b0	005cb2b0	C	emulator only, every planted mistake noticed	
+0040f020	005cb2b0	C	emulator only, every planted mistake noticed	
+004365b0	005cb974	C	emulator only, every planted mistake noticed	
+0040f020	005cb974	C	emulator only, every planted mistake noticed	
+0040f020	005cc364	C	emulator only, every planted mistake noticed	
+0040f020	005cc3af	C	emulator only, every planted mistake noticed	
+0040f020	005cc3fb	C	emulator only, every planted mistake noticed	
+0040f020	005cc447	C	emulator only, every planted mistake noticed	
+004365b0	005cc492	C	emulator only, every planted mistake noticed	
+0040f020	005cd433	C	emulator only, every planted mistake noticed	
+0040f020	005cd767	C	emulator only, every planted mistake noticed	
+004365b0	005cdc1c	C	emulator only, every planted mistake noticed	
+004365b0	005ce0e6	C	emulator only, every planted mistake noticed	
+0040f020	005ce0e6	C	emulator only, every planted mistake noticed	
+004365b0	005d1f0c	C	emulator only, every planted mistake noticed	
+0040f020	005d1f0c	C	emulator only, every planted mistake noticed	
+0040f020	005d6748	C	emulator only, every planted mistake noticed	
+0040f020	005d7081	C	emulator only, every planted mistake noticed	
+004365b0	005d86e5	C	emulator only, every planted mistake noticed	
+00429950	005e0580	C	emulator only, every planted mistake noticed	
+0042d5b1	005e4be0	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+00429c15	005e5f30	C	emulator only, every planted mistake noticed	
+0042abca	005e5f30	C	emulator only, every planted mistake noticed	
+0042b4c3	005e5f30	C	like a judged copy	the same code and targets as the copy in 0053e0c0, judged there
+005e9760	005e5f30	C	emulator only, every planted mistake noticed	
+00485dbc	005e5f30	C	like a judged copy	the same code and targets as the copy in 0054d170, judged there
+00464ace	005e8220	C	like a judged copy	the same code and targets as the copy in 005178a0, judged there
+0040f020	005ee418	C	emulator only, every planted mistake noticed	
+004365b0	005ee49a	C	emulator only, every planted mistake noticed	
+0040f020	005ee887	C	emulator only, every planted mistake noticed	
+0040f020	005f05e5	C	emulator only, every planted mistake noticed	
+0040f020	005f077f	C	emulator only, every planted mistake noticed	
+0040f020	005f4c8f	C	emulator only, every planted mistake noticed	
+005f3f7b	005f4c8f	C	read whole	~CDeletion of the object adds 4 and goes to the same list destructor
+005f7b76	005f8f89	C	emulator only, every planted mistake noticed	
+004294e2	005f92f3	C	emulator only, every planted mistake noticed	
+004365b0	005f9992	C	emulator only, every planted mistake noticed	
+0040f020	005f99de	C	emulator only, every planted mistake noticed	
+00617a90	006001e0	C	read whole	the two flag tests in one: bits 1 and 0x20 must be clear
+0042d5b1	006001e0	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+00429c53	00601310	C	emulator only, every planted mistake noticed	
+00464ace	00606300	C	like a judged copy	the same code and targets as the copy in 005178a0, judged there
+0042abca	00607330	C	emulator only, every planted mistake noticed	
+0041be70	00644ffc	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+004365b0	006495a8	C	emulator only, every planted mistake noticed	
+00410de0	006495a8	C	like a judged copy	the same code and targets as the copy in 00570332, judged there
+004365b0	00649e8b	C	emulator only, every planted mistake noticed	
+00410de0	00649e8b	C	like a judged copy	the same code and targets as the copy in 0058400a, judged there
+0040f020	0064b668	C	emulator only, every planted mistake noticed	
+004365b0	0064be45	C	emulator only, every planted mistake noticed	
+004365b0	0064c869	C	emulator only, every planted mistake noticed	
+0041be70	0064d62f	C	like a judged copy	the same code and targets as the copy in 00644ffc, judged there
+004365b0	0064d92a	C	emulator only, every planted mistake noticed	
+0040f020	0064d92a	C	emulator only, every planted mistake noticed	
+00410de0	0064d92a	C	like a judged copy	the same code and targets as the copy in 0058400a, judged there
+0043dbf0	0064e0da	C	emulator only, every planted mistake noticed	
+004365b0	0064e0da	C	emulator only, every planted mistake noticed	
+004365b0	0064e978	C	emulator only, every planted mistake noticed	
+0041be70	0064ed4f	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+004365b0	006563cf	C	emulator only, every planted mistake noticed	
+004365b0	0065641b	C	emulator only, every planted mistake noticed	
+004365b0	00656467	C	emulator only, every planted mistake noticed	
+004365b0	006564b3	C	emulator only, every planted mistake noticed	
+004365b0	006564fe	C	emulator only, every planted mistake noticed	
+004365b0	0065654a	C	emulator only, every planted mistake noticed	
+004365b0	00656595	C	emulator only, every planted mistake noticed	
+0040f020	0065662b	C	emulator only, every planted mistake noticed	
+00654e90	006566c3	C	emulator only, every planted mistake noticed	
+006556a8	006566c3	C	emulator only, every planted mistake noticed	
+006556d3	006568f2	C	emulator only, every planted mistake noticed	
+00655855	006568f2	C	emulator only, every planted mistake noticed	
+006556a8	006568f2	C	emulator only, every planted mistake noticed	
+00654e90	006568f2	C	emulator only, every planted mistake noticed	
+004365b0	00659c7e	C	emulator only, every planted mistake noticed	
+004292c0	0065a41c	C	read whole	the same steps with a frame pointer
+0040f020	0065a41c	C	emulator only, every planted mistake noticed	
+0040f020	0065a7a9	C	emulator only, every planted mistake noticed	
+0040f020	0065aa6f	C	emulator only, every planted mistake noticed	
+00410de0	0065aa6f	C	like a judged copy	the same code and targets as the copy in 00570332, judged there
+0040f020	0065ac0e	C	emulator only, every planted mistake noticed	
+0040f020	0065b142	C	emulator only, every planted mistake noticed	
+00410de0	0065b142	C	like a judged copy	the same code and targets as the copy in 0058400a, judged there
+0040f020	0065b2c4	C	emulator only, every planted mistake noticed	
+0040f020	0065b349	C	emulator only, every planted mistake noticed	
+004365b0	0065bffa	C	emulator only, every planted mistake noticed	
+0040f020	0065c1fc	C	emulator only, every planted mistake noticed	
+0040f020	0065c45a	C	emulator only, every planted mistake noticed	
+004292c0	0065c5bb	C	read whole	the same steps with a frame pointer
+0040f020	0065c5bb	C	emulator only, every planted mistake noticed	
+0040f020	0065c781	C	emulator only, every planted mistake noticed	
+0040f020	006606f0	C	emulator only, every planted mistake noticed	
+0040f020	0066073c	C	emulator only, every planted mistake noticed	
+0040f020	006607fd	C	emulator only, every planted mistake noticed	
+004365b0	00660848	C	emulator only, every planted mistake noticed	
+0040f020	00660e23	C	emulator only, every planted mistake noticed	
+0040f020	00660e6e	C	emulator only, every planted mistake noticed	
+0040f020	00660eba	C	emulator only, every planted mistake noticed	
+004365b0	00660f06	C	emulator only, every planted mistake noticed	
+004365b0	00660f6a	C	emulator only, every planted mistake noticed	
+004365b0	006610c7	C	emulator only, every planted mistake noticed	
+0042ab33	00682810	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00450ccc	006860f0	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00451583	006860f0	C	emulator only, every planted mistake noticed	
+005808a0	006a02b0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00580d21	006a02b0	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+006b6d90	006b42f0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+006baa90	006bafb0	C	read whole	other registers, the same order of steps
+006bd0f0	006bc380	C	emulator only, every planted mistake noticed	
+006bd6a0	006bc4d0	C	emulator only, every planted mistake noticed	
+006bd6a0	006bc4f0	C	emulator only, every planted mistake noticed	
+0042aab3	006bd3a0	C	emulator only, every planted mistake noticed	
+006ce530	006ce300	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00592f92	006d0630	C	emulator only, every planted mistake noticed	
+0053c965	006db7e0	C	emulator only, every planted mistake noticed	
+004f9408	006dbd90	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00450903	006dc020	C	emulator only, every planted mistake noticed	
+00450903	006dc350	C	emulator only, every planted mistake noticed	
+00450903	006dc970	C	emulator only, every planted mistake noticed	
+004e6e0c	006dc970	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+004f9763	006dcb20	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00450903	006dcfa0	C	emulator only, every planted mistake noticed	
+004e6e0c	006dcfa0	C	like a judged copy	the same code and targets as the copy in 006dc970, judged there
+00580a0b	00721800	C	read whole	as 005b26e9
+00580a0b	00721b10	C	read whole	as 005b26e9
+00440990	007345d0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+007463e0	00745120	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00746560	00745120	C	read whole	read in full against Fable.exe: same steps in another form
+007463e0	00747c70	C	like a judged copy	the same code and targets as the copy in 00745120, judged there
+0074cee0	0074a1e0	C	read whole	read in full: __find, the two GetPItem calls of one comparison change places; both only look up and drop a dead handle, each on its own pointer
+0074ce40	0074a1e0	C	read whole	the two GetPItem calls of the comparison in the other order, nothing between them
+0066e370	0074a5d0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0042aab3	00756790	C	emulator only, every planted mistake noticed	
+005b26e9	007676a0	C	read whole	the helper's reference is given up inline; Fable.exe calls ??_G of the pointer with flag 0, which does the same and frees nothing
+0076b850	007677e0	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0076c590	007677e0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0076b760	007677e0	C	read whole	read in full: same steps, only the own __uninitialized_fill_n takes its arguments on the stack; the one led difference needs an element that lies over the vector itself
+0076c470	007677e0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0071fa60	00768210	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+005b26e9	00768210	C	read whole	the helper's reference is given up inline; Fable.exe calls ??_G of the pointer with flag 0, which does the same and frees nothing
+00768c30	0076a700	C	read whole	goes on with _M_increment 0x004292C0 instead of the inline steps
+007690d0	0076a700	C	read whole	same steps, the iterator is written in each turn of the loop
+00769750	0076b760	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+007696e0	0076b760	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0076a2a0	0076b760	C	emulator only, every planted mistake noticed	
+00769210	0076b950	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+005b1479	0076b950	C	emulator only, every planted mistake noticed	
+007691a0	0076b950	C	read whole	read in full: the row's own CDefPointer::operator= lacks Fable.exe's test "same pointer: nothing to do"; the value is always the row's local __x_copy, which holds a reference of its own, so the count cannot reach 0 and the end state is the same. CURE WANTED all the same (test missing in the text)
+004da1a4	0076efa0	C	emulator only, every planted mistake noticed	
+00485d1a	00771de0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00485ff3	00773ee0	C	read whole	no null test for the free place, which is never null there
+00777430	00774b40	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00777a90	00774b40	C	emulator only, every planted mistake noticed	
+00777fe0	00774b40	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00777430	00774c60	C	like a judged copy	the same code and targets as the copy in 00774b40, judged there
+00485ff3	00774c60	C	read whole	no null test for the free place, which is never null there
+00777a90	00774c60	C	emulator only, every planted mistake noticed	
+00777fe0	00774c60	C	like a judged copy	the same code and targets as the copy in 00774b40, judged there
+00776cf0	00777b30	C	read whole	counts with _M_increment 0x004292C0 instead of the inline steps
+007768c0	00777ba0	C	read whole	goes on with _M_increment 0x004292C0 instead of the inline steps
+00776c60	00777ba0	C	read whole	same steps, the iterator is written in each turn of the loop
+005bc0d3	0077b350	C	emulator only, every planted mistake noticed	
+00429950	0077e820	C	emulator only, every planted mistake noticed	
+0040f020	00788555	C	emulator only, every planted mistake noticed	
+0040f020	00789111	C	emulator only, every planted mistake noticed	
+006a3950	0079d360	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+007a2f90	007a3410	C	emulator only, every planted mistake noticed	
+007a2f90	007a37b0	C	emulator only, every planted mistake noticed	
+007a2f90	007a3ac0	C	emulator only, every planted mistake noticed	
+007a2f90	007a3f30	C	emulator only, every planted mistake noticed	
+007a3ac0	007a3f30	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+007abab0	007ade60	C	read whole	counts with _M_increment 0x004292C0 instead of the inline steps
+0042aab3	007ae870	C	emulator only, every planted mistake noticed	
+00487050	007bbb3b	C	emulator only, every planted mistake noticed	
+00487050	007bbe34	C	emulator only, every planted mistake noticed	
+00487050	007bd845	C	emulator only, every planted mistake noticed	
+0040f020	007bea08	C	emulator only, every planted mistake noticed	
+004365b0	007bea53	C	emulator only, every planted mistake noticed	
+00739550	007c1000	C	emulator only, every planted mistake noticed	
+007d14b0	007d2260	N	read whole	calls CShoveHaPennyRegionDef::operator=, which is defined nowhere
+0066e370	007dda30	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+007e9070	007e9d80	C	read whole	counts with _M_increment 0x004292C0 instead of the inline steps
+004da6f7	007f2dc0	C	emulator only, every planted mistake noticed	
+0076ada0	007f2dc0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+007f47f0	007f2dc0	C	read whole	the copies into the new block are inline
+00788ffc	007f4020	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00788ffc	007f42a0	C	like a judged copy	the same code and targets as the copy in 007f4020, judged there
+0065da97	007f70d0	C	emulator only, every planted mistake noticed	
+0065da97	007f7340	C	emulator only, every planted mistake noticed	
+00440990	007fecb0	C	like a judged copy	the same code and targets as the copy in 004ff080, judged there
+00454886	007fecb0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00800da0	008008b0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+004e63e0	00801ec0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+004294e2	00802110	C	emulator only, every planted mistake noticed	
+008017f0	00802110	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+008127f0	00813640	C	read whole	counts with _M_increment 0x004292C0 instead of the inline steps
+008294f0	00829760	C	read whole	other registers, the same order of steps
+0082ebe0	0082f930	C	read whole	goes on with _M_increment 0x004292C0 instead of the inline steps
+0082ee10	0082f930	C	read whole	same steps, the iterator is written in each turn of the loop
+00835060	00835960	C	read whole	counts with _M_increment 0x004292C0 instead of the inline steps
+0076ada0	00839420	C	like a judged copy	the same code and targets as the copy in 007f2dc0, judged there
+0076ada0	008548b0	C	like a judged copy	the same code and targets as the copy in 007f2dc0, judged there
+005e1420	00861e60	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00450903	00868a40	C	emulator only, every planted mistake noticed	
+00450903	00869900	C	emulator only, every planted mistake noticed	
+0086b2a0	0086be40	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0086ca20	0086be40	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0086e7c0	0086be40	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0086fc00	0086ffc0	C	emulator only, every planted mistake noticed	
+00739550	008786e0	C	emulator only, every planted mistake noticed	
+00884c70	00881a40	C	read whole	read in full against Fable.exe: same steps in another form
+00882ef0	00884710	C	read whole	counts with _M_increment 0x004292C0 instead of the inline steps
+008827c0	00884830	C	read whole	goes on with _M_increment 0x004292C0 instead of the inline steps
+00882e00	00884830	C	read whole	same steps, the iterator is written in each turn of the loop
+0088abc0	0088b4f0	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0065f17b	0089feb0	C	emulator only, every planted mistake noticed	
+004aaa60	008a41b0	C	emulator only, every planted mistake noticed	
+004aaa60	008a42c0	C	emulator only, every planted mistake noticed	
+004aaa60	008a4390	C	emulator only, every planted mistake noticed	
+004aaa60	008a4480	C	emulator only, every planted mistake noticed	
+004aaa60	008a4560	C	emulator only, every planted mistake noticed	
+004aaa60	008a4650	C	emulator only, every planted mistake noticed	
+004aaa60	008a4730	C	emulator only, every planted mistake noticed	
+004aaa60	008a4840	C	emulator only, every planted mistake noticed	
+004aaa60	008a4910	C	emulator only, every planted mistake noticed	
+004aaa60	008a4a00	C	emulator only, every planted mistake noticed	
+004aaa60	008a4ae0	C	emulator only, every planted mistake noticed	
+004aaa60	008a4be0	C	emulator only, every planted mistake noticed	
+004aaa60	008a4cc0	C	emulator only, every planted mistake noticed	
+004aaa60	008a4da0	C	emulator only, every planted mistake noticed	
+004aaa60	008a4e90	C	emulator only, every planted mistake noticed	
+004aaa60	008a4f70	C	emulator only, every planted mistake noticed	
+004aaa60	008a5050	C	emulator only, every planted mistake noticed	
+004aaa60	008a5140	C	emulator only, every planted mistake noticed	
+004aaa60	008a5220	C	emulator only, every planted mistake noticed	
+004aaa60	008a5300	C	emulator only, every planted mistake noticed	
+004aaa60	008a5400	C	emulator only, every planted mistake noticed	
+004aaa60	008a54e0	C	emulator only, every planted mistake noticed	
+004aaa60	008a55c0	C	emulator only, every planted mistake noticed	
+004aaa60	008a56c0	C	emulator only, every planted mistake noticed	
+004aaa60	008a57b0	C	emulator only, every planted mistake noticed	
+004aaa60	008a5890	C	emulator only, every planted mistake noticed	
+004aaa60	008a5980	C	emulator only, every planted mistake noticed	
+004aaa60	008a5a70	C	emulator only, every planted mistake noticed	
+004aaa60	008a5b50	C	emulator only, every planted mistake noticed	
+004aaa60	008a5c40	C	emulator only, every planted mistake noticed	
+004aaa60	008a5d30	C	emulator only, every planted mistake noticed	
+004aaa60	008a5e10	C	emulator only, every planted mistake noticed	
+004aaa60	008a5f00	C	emulator only, every planted mistake noticed	
+004aaa60	008a60d0	C	emulator only, every planted mistake noticed	
+004aaa60	008a61c0	C	emulator only, every planted mistake noticed	
+004aaa60	008a62b0	C	emulator only, every planted mistake noticed	
+004aaa60	008a6390	C	emulator only, every planted mistake noticed	
+004aaa60	008a6480	C	emulator only, every planted mistake noticed	
+004aaa60	008a6570	C	emulator only, every planted mistake noticed	
+004aaa60	008a6680	C	emulator only, every planted mistake noticed	
+004aaa60	008a6750	C	emulator only, every planted mistake noticed	
+004aaa60	008a6840	C	emulator only, every planted mistake noticed	
+004aaa60	008a6950	C	emulator only, every planted mistake noticed	
+004aaa60	008a6a20	C	emulator only, every planted mistake noticed	
+004aaa60	008a6b10	C	emulator only, every planted mistake noticed	
+004aaa60	008a6bf0	C	emulator only, every planted mistake noticed	
+004aaa60	008a6ce0	C	emulator only, every planted mistake noticed	
+004aaa60	008a6dd0	C	emulator only, every planted mistake noticed	
+004aaa60	008a6eb0	C	emulator only, every planted mistake noticed	
+004aaa60	008a6fa0	C	emulator only, every planted mistake noticed	
+004aaa60	008a7090	C	emulator only, every planted mistake noticed	
+004aaa60	008a7170	C	emulator only, every planted mistake noticed	
+004aaa60	008a7260	C	emulator only, every planted mistake noticed	
+004aaa60	008a7350	C	emulator only, every planted mistake noticed	
+004aaa60	008a7430	C	emulator only, every planted mistake noticed	
+004aaa60	008a7520	C	emulator only, every planted mistake noticed	
+004aaa60	008a7610	C	emulator only, every planted mistake noticed	
+004aaa60	008a76f0	C	emulator only, every planted mistake noticed	
+004aaa60	008a77f0	C	emulator only, every planted mistake noticed	
+008ac540	008a7a70	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+008ac540	008a8260	C	like a judged copy	the same code and targets as the copy in 008a7a70, judged there
+008aac50	008ac060	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+008ac2a0	008ac9d0	C	read whole	read in full: same steps; the led difference needs overlapping or endless data (see EMU_B)
+0042aab3	008aca90	C	emulator only, every planted mistake noticed	
+008aab70	008ae420	C	read whole	counts with _M_increment 0x004292C0 instead of the inline steps
+008b3350	008b0b60	C	read whole	the copies into the new block are inline
+005808a0	008c7280	C	like a judged copy	the same code and targets as the copy in 006a02b0, judged there
+00580d21	008c7280	C	like a judged copy	the same code and targets as the copy in 006a02b0, judged there
+005808a0	008cdd40	C	like a judged copy	the same code and targets as the copy in 006a02b0, judged there
+00580d21	008cdd40	C	like a judged copy	the same code and targets as the copy in 006a02b0, judged there
+004ac940	008ddad0	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0076ada0	008e16a0	C	like a judged copy	the same code and targets as the copy in 007f2dc0, judged there
+008f02e0	008f03b0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0076b120	008f7950	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0076ada0	008f7e70	C	like a judged copy	the same code and targets as the copy in 007f2dc0, judged there
+0076ada0	008f7f50	C	like a judged copy	the same code and targets as the copy in 007f2dc0, judged there
+0084eaf0	008fcc60	C	emulator only, every planted mistake noticed	
+00920160	009205d0	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0065e133	00940310	C	emulator only, every planted mistake noticed	
+00946d80	00946ae0	C	emulator only, every planted mistake noticed	
+0095db30	0095df40	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0098da90	0098b5e0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0098ff50	00990cd0	C	read whole	counts with _M_increment 0x004292C0 instead of the inline steps
+0098ffa0	00990d60	C	read whole	counts with _M_increment 0x004292C0 instead of the inline steps
+0098f9d0	00990dc0	C	read whole	goes on with _M_increment 0x004292C0 instead of the inline steps
+0098fdd0	00990dc0	C	read whole	same steps, the iterator is written in each turn of the loop
+0098fa70	00991030	C	read whole	goes on with _M_increment 0x004292C0 instead of the inline steps
+0098fe20	00991030	C	read whole	same steps, the iterator is written in each turn of the loop
+00429950	009ab870	C	emulator only, every planted mistake noticed	
+009a9820	009ab870	C	read whole	goes on with _M_increment 0x004292C0 instead of the inline steps
+009aa2d0	009ab870	C	read whole	same steps, the iterator is written in each turn of the loop
+0042aab3	009ab870	C	emulator only, every planted mistake noticed	
+0042aab3	009abb10	C	emulator only, every planted mistake noticed	
+00429950	009abdb0	C	emulator only, every planted mistake noticed	
+009a9860	009abdb0	C	read whole	goes on with _M_increment 0x004292C0 instead of the inline steps
+009aa370	009abdb0	C	read whole	same steps, the iterator is written in each turn of the loop
+0042aab3	009abdb0	C	emulator only, every planted mistake noticed	
+00464ace	009adae0	C	like a judged copy	the same code and targets as the copy in 005178a0, judged there
+00464ace	009adc90	C	like a judged copy	the same code and targets as the copy in 005178a0, judged there
+009b60d0	009b00d0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+009b2830	009b54e0	C	emulator only, every planted mistake noticed	
+00429950	009b5730	C	emulator only, every planted mistake noticed	
+009b26f0	009b6580	C	read whole	goes on with _M_increment 0x004292C0 instead of the inline steps
+009b2730	009b6580	C	read whole	same steps, the iterator is written in each turn of the loop
+009b54e0	009b7b10	gone	read whole	equal since C_USED_3B
+009b4eb0	009b7b10	gone	read whole	equal since C_USED_3B
+009b5fb0	009b7b10	C	read whole	without the loop over the elements behind the last one, which has nothing to do
+009c1f70	009c2800	C	read whole	same steps, the iterator is written in each turn of the loop
+009ab5d0	009c46b0	C	emulator only, every planted mistake noticed	
+009c6640	009c47a0	C	read whole	read in full: same steps; the led difference needs overlapping or endless data (see EMU_B)
+004ac380	009c47a0	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+004b9370	009c47a0	C	emulator only, every planted mistake noticed	
+00514c10	009c8990	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00464ace	009c9280	C	like a judged copy	the same code and targets as the copy in 005178a0, judged there
+00464ace	009cf3a0	C	like a judged copy	the same code and targets as the copy in 005178a0, judged there
+0042aab3	009d4380	C	emulator only, every planted mistake noticed	
+009d7550	009d7f40	C	read whole	counts with _M_increment 0x004292C0 instead of the inline steps
+009ee1f0	009ef4d0	C	read whole	goes on with _M_increment 0x004292C0 instead of the inline steps
+009ee910	009ef4d0	C	read whole	same steps, the iterator is written in each turn of the loop
+00a29da0	00a2ccf0	C	read whole	goes on with _M_increment 0x004292C0 instead of the inline steps
+00a2a5a0	00a2ccf0	C	read whole	same steps, the iterator is written in each turn of the loop
+00a2a350	00a2d3b0	C	emulator only, every planted mistake noticed	
+004294e2	00a48ba0	C	emulator only, every planted mistake noticed	
+00429950	00a546d0	C	emulator only, every planted mistake noticed	
+00a70490	00a71910	C	emulator only, every planted mistake noticed	
+00a8d750	00a8b6c0	C	read whole	the zeros are written one by one
+0057fcdd	00a8b990	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00451583	00a8b990	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00464ace	00a90510	C	like a judged copy	the same code and targets as the copy in 005178a0, judged there
+00464ace	00aa65a0	C	read whole	element loop instead of memmove into a new block; the same order
+00a96c20	00aa65a0	C	read whole	one body for 1 and n new elements; the same order
+00464ace	00abc980	C	like a judged copy	the same code and targets as the copy in 005178a0, judged there
+00467831	00ac2be0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+004676ef	00ac2be0	C	read whole	read in full against Fable.exe: same steps in another form
+00451583	00ad8ed0	C	like a judged copy	the same code and targets as the copy in 00a8b990, judged there
+00464ace	00ad91f0	C	like a judged copy	the same code and targets as the copy in 005178a0, judged there
+00464ace	00ae2e20	C	like a judged copy	the same code and targets as the copy in 005178a0, judged there
+00429950	00af2e70	C	emulator only, every planted mistake noticed	
+00429950	00af30f0	C	emulator only, every planted mistake noticed	
+00429950	00af31c0	C	emulator only, every planted mistake noticed	
+00429950	00af35a0	C	emulator only, every planted mistake noticed	
+00429950	00af3920	C	emulator only, every planted mistake noticed	
+00afe4b0	00afe6f0	C	read whole	read in full: same steps; the led difference needs overlapping or endless data (see EMU_B)
+00afe5c0	00afe6f0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00afe5c0	00afe7c0	C	like a judged copy	the same code and targets as the copy in 00afe6f0, judged there
+00afe4b0	00afe7c0	C	like a judged copy	the same code and targets as the copy in 00afe6f0, judged there
+004649a3	00b21a50	C	read whole	read in full against Fable.exe: same steps in another form
+00464ace	00b63800	C	like a judged copy	the same code and targets as the copy in 005178a0, judged there
+00b7edf0	00b77370	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00b7edf0	00b7fa20	C	like a judged copy	the same code and targets as the copy in 00b77370, judged there
+00464ace	00b905a0	C	like a judged copy	the same code and targets as the copy in 005178a0, judged there
+00464ace	00bb3e80	C	like a judged copy	the same code and targets as the copy in 005178a0, judged there
+00429950	00cd2f60	C	like a judged copy	the same code and targets as the copy in 0042bd4a, judged there
+0042aab3	00cd2f60	C	emulator only, every planted mistake noticed	
+007e70e0	00cd3228	C	emulator only, every planted mistake noticed	
+008aa8e0	00cd3228	C	read whole	read in full: same steps; the led difference needs overlapping or endless data (see EMU_B)
+008ab1e0	00cd3228	C	emulator only, every planted mistake noticed	
+008abd10	00cd3228	C	emulator only, every planted mistake noticed	
+00cd2bf1	00cd3228	C	emulator only, every planted mistake noticed	
+004292c0	00cd3282	C	read whole	the same steps with a frame pointer
+004294e2	00cd3282	C	emulator only, every planted mistake noticed	
+00429950	00cd3282	C	like a judged copy	the same code and targets as the copy in 0042bd4a, judged there
+0042aab3	00cd3282	C	emulator only, every planted mistake noticed	
+00429950	00cd38fc	C	like a judged copy	the same code and targets as the copy in 0042bd4a, judged there
+0042aab3	00cd38fc	C	emulator only, every planted mistake noticed	
+00cd20ce	00cd3a16	C	emulator only, every planted mistake noticed	
+00cd36c2	00cd3a16	C	emulator only, every planted mistake noticed	
+004292c0	00cd3ab6	C	read whole	the same steps with a frame pointer
+004294e2	00cd3ab6	C	emulator only, every planted mistake noticed	
+00429950	00cd3ab6	C	like a judged copy	the same code and targets as the copy in 0042bd4a, judged there
+0042aab3	00cd3ab6	C	emulator only, every planted mistake noticed	
+0042aab3	00cd3d2e	C	emulator only, every planted mistake noticed	
+00433df0	00cd3f50	A	read whole	operator= never makes room: with an empty list the second string is written to address 4 and the program crashes (C_USED_6)
+00412330	00cd3f50	C	read whole	one body for 1 and n new elements; no test for an empty block, which cannot happen with n > 0
+006e7b80	00d32630	C	emulator only, every planted mistake noticed	
+008adf10	00d38f70	C	emulator only, every planted mistake noticed	
+00cd23b9	00d3a4a0	C	emulator only, every planted mistake noticed	
+009ac700	00d3a4a0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+006e7b80	00d3d150	C	emulator only, every planted mistake noticed	
+006e7b80	00d3e2e0	C	emulator only, every planted mistake noticed	
+006e7b80	00d50c60	C	emulator only, every planted mistake noticed	
+006e7b80	00d56790	C	emulator only, every planted mistake noticed	
+006e7b80	00d62480	C	emulator only, every planted mistake noticed	
+006e7b80	00d706e0	C	emulator only, every planted mistake noticed	
+009ac700	00d7ae80	C	like a judged copy	the same code and targets as the copy in 00d3a4a0, judged there
+006e7b80	00d7b510	C	emulator only, every planted mistake noticed	
+004ab130	00d81c50	C	emulator only, every planted mistake noticed	
+006e7b80	00d886b0	C	emulator only, every planted mistake noticed	
+006e7b80	00db6c60	C	emulator only, every planted mistake noticed	
+006e7b80	00dc4d70	C	emulator only, every planted mistake noticed	
+006e7b80	00dc5f80	C	emulator only, every planted mistake noticed	
+006e7b80	00dc93f0	C	emulator only, every planted mistake noticed	
+004ab130	00dce230	C	emulator only, every planted mistake noticed	
+006e7b80	00dd03d0	C	emulator only, every planted mistake noticed	
+006e7b80	00dd1af0	C	emulator only, every planted mistake noticed	
+006e7b80	00dd4ad0	C	emulator only, every planted mistake noticed	
+006e7b80	00dd6a60	C	emulator only, every planted mistake noticed	
+006e7b80	00de2610	C	emulator only, every planted mistake noticed	
+006e7b80	00de4cb0	C	emulator only, every planted mistake noticed	
+006e7b80	00de6c20	C	emulator only, every planted mistake noticed	
+006e7b80	00de8370	C	emulator only, every planted mistake noticed	
+006e7b80	00dea3f0	C	emulator only, every planted mistake noticed	
+006e7b80	00dee2e0	C	emulator only, every planted mistake noticed	
+004aa900	00df6010	C	emulator only, every planted mistake noticed	
+006e7b80	00e06440	C	emulator only, every planted mistake noticed	
+006e7b80	00e19d80	C	emulator only, every planted mistake noticed	
+006e7b80	00e3bb70	C	emulator only, every planted mistake noticed	
+006e7b80	00e3eb10	C	emulator only, every planted mistake noticed	
+006e7b80	00e40e80	C	emulator only, every planted mistake noticed	
+006e7b80	00e44ea0	C	emulator only, every planted mistake noticed	
+006e7b80	00e50fd0	C	emulator only, every planted mistake noticed	
+006e7b80	00e54e90	C	emulator only, every planted mistake noticed	
+009ac700	00e57020	C	like a judged copy	the same code and targets as the copy in 00d3a4a0, judged there
+006e7b80	00e58d40	C	emulator only, every planted mistake noticed	
+006e7b80	00e5b3b0	C	emulator only, every planted mistake noticed	
+006e7b80	00e5fd40	C	emulator only, every planted mistake noticed	
+006e7b80	00e64fb0	C	emulator only, every planted mistake noticed	
+009ac700	00e64fb0	C	like a judged copy	the same code and targets as the copy in 00d3a4a0, judged there
+006e7b80	00e6fc40	C	emulator only, every planted mistake noticed	
+006e7b80	00e72630	C	emulator only, every planted mistake noticed	
+006e7b80	00e776f0	C	emulator only, every planted mistake noticed	
+006e7b80	00e78630	C	emulator only, every planted mistake noticed	
+006e7b80	00e799f0	C	emulator only, every planted mistake noticed	
+006e7b80	00e801a0	C	emulator only, every planted mistake noticed	
+006e7b80	00e90be0	C	emulator only, every planted mistake noticed	
+006e7b80	00e97070	C	emulator only, every planted mistake noticed	
+006e7b80	00e9cfd0	C	emulator only, every planted mistake noticed	
+006e7b80	00ea36b0	C	emulator only, every planted mistake noticed	
+006e7b80	00ea8f40	C	emulator only, every planted mistake noticed	
+006e7b80	00eaafe0	C	emulator only, every planted mistake noticed	
+006e7b80	00eabb30	C	emulator only, every planted mistake noticed	
+006e7b80	00eac5b0	C	emulator only, every planted mistake noticed	
+006e7b80	00eacf00	C	emulator only, every planted mistake noticed	
+006e7b80	00eadbb0	C	emulator only, every planted mistake noticed	
+006e7b80	00eaf1e0	C	emulator only, every planted mistake noticed	
+006e7b80	00eaf810	C	emulator only, every planted mistake noticed	
+006e7b80	00eb2900	C	emulator only, every planted mistake noticed	
+006e7b80	00eb2dc0	C	emulator only, every planted mistake noticed	
+006e7b80	00eb3280	C	emulator only, every planted mistake noticed	
+006e7b80	00eb40c0	C	emulator only, every planted mistake noticed	
+006e7b80	00eb4760	C	emulator only, every planted mistake noticed	
+006e7b80	00eb5750	C	emulator only, every planted mistake noticed	
+006e7b80	00eb5d50	C	emulator only, every planted mistake noticed	
+006e7b80	00eb8900	C	emulator only, every planted mistake noticed	
+006e7b80	00eb9980	C	emulator only, every planted mistake noticed	
+006e7b80	00ebcf70	C	emulator only, every planted mistake noticed	
+006e7b80	00ece7f0	C	emulator only, every planted mistake noticed	
+006e7b80	00ed17d0	C	emulator only, every planted mistake noticed	
+006e7b80	00ed5830	C	emulator only, every planted mistake noticed	
+006e7b80	00ed8680	C	emulator only, every planted mistake noticed	
+006e7b80	00edd170	C	emulator only, every planted mistake noticed	
+006e7b80	00ee1e40	C	emulator only, every planted mistake noticed	
+006e7b80	00efa4f0	C	emulator only, every planted mistake noticed	
+006e7b80	00efdc40	C	emulator only, every planted mistake noticed	
+006e7b80	00f0a960	C	emulator only, every planted mistake noticed	
+006e7b80	00f0fb70	C	emulator only, every planted mistake noticed	
+006e7b80	00f170c0	C	emulator only, every planted mistake noticed	
+00f3b760	00f3f960	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00f3b7d0	00f3f960	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+008aac10	00433273	C	emulator only, every planted mistake noticed	
+004133a0	00433273	C	emulator only, every planted mistake noticed	
+0043336a	00433273	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0043332c	00433273	C	emulator only, every planted mistake noticed	
+00464ace	004ff150	C	like a judged copy	the same code and targets as the copy in 005178a0, judged there
+005110b0	00514db0	C	emulator only, every planted mistake noticed	
+00535710	0053848f	C	emulator only, every planted mistake noticed	
+00535140	0053848f	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00535710	005384dd	C	emulator only, every planted mistake noticed	
+00535140	005384dd	C	like a judged copy	the same code and targets as the copy in 0053848f, judged there
+0057a2d0	0057dc22	C	read whole	goes through ceilf, which is ceil of the same value
+0040f020	0057dc22	C	emulator only, every planted mistake noticed	
+00410de0	0057dc22	C	like a judged copy	the same code and targets as the copy in 0058400a, judged there
+004292c0	0057e2f1	C	read whole	the same steps with a frame pointer
+00440990	0057e2f1	C	read whole	allocate() of the object is malloc with the same size; the same moves
+00485ff3	0057e2f1	C	read whole	no null test for the free place, which is never null there
+004408a0	0057e2f1	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00568850	0057e2f1	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0042d5b1	0058f9bc	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+00485dbc	0058f9bc	C	like a judged copy	the same code and targets as the copy in 00577216, judged there
+0053fd00	0059d270	gone	read whole	cured by C_USED_5
+0040f020	0059ed42	C	emulator only, every planted mistake noticed	
+0053fd00	0059ed42	gone	read whole	cured by C_USED_5
+004365b0	0059fee3	C	emulator only, every planted mistake noticed	
+0053fd00	0059fee3	gone	read whole	cured by C_USED_5
+004292c0	005a3734	C	read whole	the same steps with a frame pointer
+005b12f4	005a3734	C	emulator only, every planted mistake noticed	
+005b2ec4	005a3734	C	emulator only, every planted mistake noticed	
+005b17c6	005a3734	C	emulator only, every planted mistake noticed	
+004365b0	005a3734	C	emulator only, every planted mistake noticed	
+0040f020	005a3734	C	emulator only, every planted mistake noticed	
+005b3100	005a3734	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound 0x005B1DFE
+004292c0	005a8175	C	read whole	the same steps with a frame pointer
+005b12f4	005a8175	C	emulator only, every planted mistake noticed	
+005b2ec4	005a8175	C	emulator only, every planted mistake noticed	
+005b17c6	005a8175	C	emulator only, every planted mistake noticed	
+004365b0	005a8175	C	emulator only, every planted mistake noticed	
+0040f020	005a8175	C	emulator only, every planted mistake noticed	
+005b3100	005a8175	C	read whole	calls the inline lower_bound, which is the loop of _M_lower_bound 0x005B1DFE
+004294e2	005ad305	C	emulator only, every planted mistake noticed	
+004365b0	005ad305	C	emulator only, every planted mistake noticed	
+0040f020	005ad305	C	emulator only, every planted mistake noticed	
+004a9cb0	005ad305	C	emulator only, every planted mistake noticed	
+004ab570	005ad305	C	emulator only, every planted mistake noticed	
+00512da0	005ad305	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00514230	005ad305	C	emulator only, every planted mistake noticed	
+004ac140	005ad305	C	emulator only, every planted mistake noticed	
+0042aa96	005ad571	C	emulator only, every planted mistake noticed	
+004292c0	005ad571	C	read whole	the same steps with a frame pointer
+0042d4d3	005ad571	C	emulator only, every planted mistake noticed	
+004365b0	005ad571	C	emulator only, every planted mistake noticed	
+0040f020	005ad571	C	emulator only, every planted mistake noticed	
+0042d5b1	005ad571	C	read whole	two forms, both read: one calls the inline lower_bound, which is the loop of _M_lower_bound 0x0042AD6C; the other has the loop inline and calls insert_unique itself
+0040f020	005eeff2	C	emulator only, every planted mistake noticed	
+0053fd00	005eeff2	gone	read whole	cured by C_USED_5
+00437210	00646762	C	read whole	same calls and order; x and y handed on as floats instead of as words
+00405f00	00646762	C	read whole	same calls and order, another frame
+005b33f4	00665860	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+004da2ac	006cf1d0	C	emulator only, every planted mistake noticed	
+007197c0	00715a70	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+004c3090	00761980	C	emulator only, every planted mistake noticed	
+004c3090	007fd650	C	emulator only, every planted mistake noticed	
+006a7270	00803d60	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+0080a550	00803d60	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+008092d0	00804020	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+004c3120	00833c00	C	emulator only, every planted mistake noticed	
+004c3090	00833c00	C	emulator only, every planted mistake noticed	
+0076ada0	00854b90	C	read whole	one body for 1 and n new elements, inline copies; free of a null block does nothing
+0088a520	008884d0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+0088a520	008886e0	C	like a judged copy	the same code and targets as the copy in 008884d0, judged there
+0090e4a0	0090d030	C	read whole	read in full against Fable.exe: same steps in another form
+009de6f0	009d9c80	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+009de6f0	009da9f0	C	like a judged copy	the same code and targets as the copy in 009d9c80, judged there
+009de890	009e11a0	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+00415bd0	009f3b00	C	emulator only, every planted mistake noticed	
+00415bf0	009f3b00	C	emulator only, every planted mistake noticed	
+005bb346	00beea00	C	places read	every block of both sides run without a difference; the remaining differences of form read one by one; unseen mutants are dead stores or values that come out the same
+01216c0b	00ca7a20	C	read whole	handler thunk of the compiler; the name of its table has no address
+01216c0b	00caaf90	C	read whole	handler thunk of the compiler; the name of its table has no address
+007e72a0	00d49d50	C	emulator only, every planted mistake noticed	
+006e7b80	00d4dea0	C	emulator only, every planted mistake noticed	
+006e7b80	00d58490	C	emulator only, every planted mistake noticed	
+004ab0c0	00d5ae70	C	emulator only, every planted mistake noticed	
+006e7b80	00d5ae70	C	emulator only, every planted mistake noticed	
+004ab0c0	00d5e0c0	C	emulator only, every planted mistake noticed	
+006e7b80	00d5e0c0	C	emulator only, every planted mistake noticed	
+006e7b80	00d6d670	C	emulator only, every planted mistake noticed	
+006e7b80	00d77690	C	emulator only, every planted mistake noticed	
+006e7b80	00d8abf0	C	emulator only, every planted mistake noticed	
+006e7b80	00d8bcd0	C	emulator only, every planted mistake noticed	
+006e7b80	00d92940	C	emulator only, every planted mistake noticed	
+006e7b80	00ddf090	C	emulator only, every planted mistake noticed	
+006e7b80	00e2a320	C	emulator only, every planted mistake noticed	
+00e7dde0	00e7e020	C	emulator only, every planted mistake noticed	
+00e7e060	00e7e020	C	emulator only, every planted mistake noticed	
+006e7b80	00e87030	C	emulator only, every planted mistake noticed	
+00569fe0	00f2d6e0	C	read whole	read in full against Fable.exe: same steps in another form
+00a870f0	00f3e6b0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00f3f890	00f3e6b0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+00f3f960	00f3e6b0	C	places read	emulator led by coverage without a difference; every place of different form read and found to do the same
+01216c0b	01216c00	C	read whole	handler thunk of the compiler; the name of its table has no address

@@ -1,0 +1,4 @@
+address	field	old	new
+009789b0	name	_global::std_sort_SiftUp_HeuristicBitch	std::__unguarded_linear_insert<CThing**,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>
+00978a00	name	_Push_heap<float*,int,float,std::_Push_heap<float*,int,float,std::less<float>_>	std::__push_heap<CThing**,int,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>
+0097ada0	name	_global::std_sort_SiftUp_HeuristicBitch_Variant	std::__unguarded_linear_insert<CThing**,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>
