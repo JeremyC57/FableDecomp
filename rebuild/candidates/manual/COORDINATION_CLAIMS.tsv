@@ -6754,3 +6754,4 @@ date	account	item	kind	status	note
 2027-01-01	A	00697f80,006e94d0,007348c0,0074a5d0,0074e140,00787ae0,00803540,0080d300,00853830,00853ba0,00872af0,008764e0,0087bd70,0087d590,0089bdf0,008fc050,0097a1b0,00a0c450,00a55f90,00b16410,00b81820,00816410,008185b0,0087aa10,0087aff0,0096e830,00666820,007331e0,00733340,00734340,00734880,00737880,00770de0,00867a70	naming	claimed	C_TWOPI_1 (ED7): 0x0124F2B8 is the compiler constant __real@401921fb60000000
 2027-01-01	A	engine/GFSin.h,engine/GFCos.h,engine/NCameraModes_CProjectileWeaponParams.h	naming	claimed	C_TWOPI_1 (ED7): the branch behind FABLE_RETAIL_MATH_TRIG_TWO_PI goes
 2027-01-01	A	00d29880,00dc1770,00e27e90	naming	claimed	C_ONE_LEFT2 (ED6): unused 40-byte copy of the deleting destructor 0x00CD2C1E; two use a 70-byte _M_erase (home 0x00CD344A, 123)
+2027-01-01	A	006e8520,006e93c0	naming	claimed	C_TWOPI_1 (ED7): they only set the switch that goes
