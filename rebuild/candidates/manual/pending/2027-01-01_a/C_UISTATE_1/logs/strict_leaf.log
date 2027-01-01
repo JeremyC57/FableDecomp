@@ -1,0 +1,6 @@
+00429cfb   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_00429cfb
+005461d0   RELOCATION_MATCH PASS   Initialise
+00546d90   RELOCATION_MATCH PASS   Initialise
+005ff190   WARN RELOC_NAME: ?IsVignette@CTCQuestCard@@QBE_NXZ -> 007022e0 labelled 'CTCShotDefinitionBase::CanBeHitByMeleeStrike'
+005ff190   RELOCATION_MATCH PASS   CreateMapMarkers
+strict leaf + headers: 4 / 4 MATCH or RELOCATION_MATCH with PASS

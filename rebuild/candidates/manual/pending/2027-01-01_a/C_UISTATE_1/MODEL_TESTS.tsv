@@ -1,0 +1,4 @@
+# address TAB test TAB why
+005461d0	HEAD	own function unchanged; only copies of other functions change, each that has a known address is now equal to its home
+00546d90	HEAD	own function unchanged; only copies of other functions change, each that has a known address is now equal to its home
+005ff190	HEAD	own function unchanged; only copies of other functions change, each that has a known address is now equal to its home

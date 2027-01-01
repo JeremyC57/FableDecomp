@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00429cfb	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ	best-evidence:header-template-instance	calls 0x004292C0 on its own node and returns *this: operator++ of the iterator; T::Fixup is a stand-in

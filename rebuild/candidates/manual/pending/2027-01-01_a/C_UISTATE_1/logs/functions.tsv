@@ -1,0 +1,41 @@
+row	change	size HEAD	size now	home	at HEAD	now	used now	function
+00429cfb	new	-	17	00429cfb	-	equal	0	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ
+00429cfb	gone	17	-	00429cfb	equal	-	0	?Fixup@T@@QAEPAU1@XZ
+00429cfb	new	-	44	004292c0	-	equal	1	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+# 00429cfb: 2 functions now, 1 at HEAD, 0 as at HEAD; 0 without a known address, all of them as at HEAD: True
+005461d0	changed	62	17	00429cfb	DIFFERS	equal	0	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ
+005461d0	changed	54	44	004292c0	DIFFERS	equal	1	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+# 005461d0: 14 functions now, 14 at HEAD, 12 as at HEAD; 10 without a known address, all of them as at HEAD: True
+00546d90	changed	62	17	00429cfb	DIFFERS	equal	0	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ
+00546d90	changed	54	44	004292c0	DIFFERS	equal	1	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+# 00546d90: 14 functions now, 14 at HEAD, 12 as at HEAD; 10 without a known address, all of them as at HEAD: True
+005ff190	changed	116	98	0042b312	DIFFERS	equal	0	??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z
+005ff190	changed	50	52	-	-	-	0	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+005ff190	gone	29	-	-	-	-	0	??$_Construct@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U12@@std@@YAXPAU?$pair@$$CBKVCUIState@NUISystem@@@0@ABU10@@Z
+005ff190	changed	78	62	00429c15	DIFFERS	equal	0	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z
+005ff190	changed	30	29	0042aa96	DIFFERS	equal	1	??0?$pair@$$CBKVCUIState@NUISystem@@@std@@QAE@ABKABVCUIState@NUISystem@@@Z
+005ff190	gone	19	-	-	-	-	0	??0C2DVector@@QAE@ABV0@@Z
+005ff190	gone	41	-	-	-	-	0	??0CRGBColour@@QAE@ABV0@@Z
+005ff190	gone	99	-	00429e29	DIFFERS	-	2	??0CUIState@NUISystem@@QAE@ABV01@@Z
+005ff190	changed	53	5	00429c53	DIFFERS	equal	0	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+005ff190	changed	137	83	0042d5b1	DIFFERS	equal	1	??A?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEAAVCUIState@NUISystem@@ABK@Z
+005ff190	changed	62	17	00429cfb	DIFFERS	equal	0	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ
+005ff190	changed	79	17	-	-	-	0	??F?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ
+005ff190	gone	48	-	-	-	-	0	?Assign@?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@AAEXPAVCDefPointeeBase@@@Z
+005ff190	new	-	3	-	-	-	0	?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+005ff190	gone	30	-	-	-	-	0	?Initialise@CRGBColour@@QAEXEEEE@Z
+005ff190	gone	10	-	-	-	-	0	?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ
+005ff190	changed	53	44	004291de	DIFFERS	equal	2	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ
+005ff190	changed	103	59	00429c6f	DIFFERS	equal	1	?Reset@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXPAVCComponent@NUISystem@@@Z
+005ff190	changed	46	33	0042bdf0	DIFFERS	equal	1	?_M_create_node@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z
+005ff190	changed	64	57	004294e2	DIFFERS	equal	3	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+005ff190	changed	54	44	004292c0	DIFFERS	equal	2	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+005ff190	changed	202	136	0042cb08	DIFFERS	equal	2	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVCUIState@NUISystem@@@2@0@Z
+005ff190	new	-	38	-	-	-	0	?_M_lower_bound@?$_Rb_tree@JU?$pair@$$CBJU?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@ABJ@Z
+005ff190	new	-	37	0042ad6c	-	equal	3	?_M_lower_bound@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@ABK@Z
+005ff190	changed	31	29	0042d4d3	DIFFERS	equal	1	?insert@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z
+005ff190	changed	518	319	0042d2c6	DIFFERS	equal	1	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z
+005ff190	changed	180	134	0042d2c6	DIFFERS	equal	1	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z
+005ff190	changed	44	21	-	-	-	0	?lower_bound@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z
+005ff190	changed	44	21	-	-	-	0	?lower_bound@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@ABK@Z
+# 005ff190: 241 functions now, 245 at HEAD, 219 as at HEAD; 196 without a known address, all of them as at HEAD: False

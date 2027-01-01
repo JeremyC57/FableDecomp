@@ -1,0 +1,4 @@
+00429cfb	one step up only	FAIL with object
+00429cfb	never climbs	FAIL with object
+00429cfb	goes left first	FAIL with object
+00429cfb	not to the leftmost	FAIL with object
