@@ -6806,3 +6806,4 @@ date	account	item	kind	status	note
 2027-01-01	A	007cbd70,00abd3c0	naming	released	not in C_USED_2: they name the changed files only in a comment
 2027-01-01	A	005ff190,00429cfb	naming	claimed	C_UISTATE_1 (ED6): map<unsigned long, CUIState> chain, with the name of 004292c0
 2027-01-01	A	005461d0,00546d90	naming	claimed	C_UISTATE_1 (ED6): unused operator++ copies in another form
+2027-01-01	A	00afcc30,00b03ca0,00b1f200,engine/CArray.h	naming	landed	C_CARRAY_1 (ED6), 439494629d
