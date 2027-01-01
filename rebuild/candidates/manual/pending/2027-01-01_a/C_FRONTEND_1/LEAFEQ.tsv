@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+004944c0	?ClearString@CFrontendGameComponent@@AAEXXZ	?ClearString@CFrontendGameComponent@@AAEXXZ
+00494520	?GetMaxVisibleProfileNumber@CFrontendGameComponent@@ABEJXZ	?GetMaxVisibleProfileNumber@CFrontendGameComponent@@ABEJXZ
+00494680	?GetMaxVisibleWorldNumber@CFrontendGameComponent@@ABEJXZ	?GetMaxVisibleWorldNumber@CFrontendGameComponent@@ABEJXZ
+00494770	?GetMaxVisibleSaveNumber@CFrontendGameComponent@@ABEJXZ	?GetMaxVisibleSaveNumber@CFrontendGameComponent@@ABEJXZ
+00495fe0	?SetMode@CFrontendGameComponent@@AAEXW4EGameMode@@@Z	?SetMode@CFrontendGameComponent@@AAEXW4EGameMode@@@Z
+004963a0	?Input@CFrontendGameComponent@@AAEXXZ	?Input@CFrontendGameComponent@@AAEXXZ	?GetSaveNames@CFrontendGameComponent@@CIXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?GetSaveNames@CFrontendGameComponent@@SIXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+004963a0	?Input@CFrontendGameComponent@@AAEXXZ	?Input@CFrontendGameComponent@@AAEXXZ	?GetProfileNames@CFrontendGameComponent@@CIXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?GetProfileNames@CFrontendGameComponent@@SIXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z

@@ -1,0 +1,4 @@
+address	module	name	manifest_name_now	manifest_module_now
+009789b0	std	__unguarded_linear_insert<CThing**,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>	std_sort_SiftUp_HeuristicBitch	_global
+00978a00	std	__push_heap<CThing**,int,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>	_Push_heap<float*,int,float,std::_Push_heap<float*,int,float,std::less<float>_>	_global
+0097ada0	std	__unguarded_linear_insert<CThing**,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>	std_sort_SiftUp_HeuristicBitch_Variant	_global

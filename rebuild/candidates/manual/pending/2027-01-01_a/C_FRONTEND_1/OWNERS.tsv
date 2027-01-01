@@ -1,0 +1,7 @@
+address	leaf
+004944c0	?ClearString@CFrontendGameComponent@@AAEXXZ
+00494520	?GetMaxVisibleProfileNumber@CFrontendGameComponent@@ABEJXZ
+00494680	?GetMaxVisibleWorldNumber@CFrontendGameComponent@@ABEJXZ
+00494770	?GetMaxVisibleSaveNumber@CFrontendGameComponent@@ABEJXZ
+00495fe0	?SetMode@CFrontendGameComponent@@AAEXW4EGameMode@@@Z
+004963a0	?Input@CFrontendGameComponent@@AAEXXZ

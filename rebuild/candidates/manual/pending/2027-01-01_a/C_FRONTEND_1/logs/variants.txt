@@ -1,0 +1,365 @@
+0	004944c0	FAIL	sizeof(String) -> sizeof(String) - 1
+1	004944c0	FAIL	StringPos = 0; -> (nothing)
+2	00494520	FAIL	<= 8 -> <= 9
+3	00494520	FAIL	return 8; -> return 7;
+4	00494520	FAIL	ProfileNames.size() -> (long)ProfileNames.size()
+5	00494520	FAIL	ProfileNamesOffset -> SaveNamesOffset
+6	00494680	FAIL	<= 8 -> <= 9
+7	00494680	FAIL	return 8; -> return 7;
+8	00494680	FAIL	WorldNames.size() -> (long)WorldNames.size()
+9	00494680	FAIL	WorldNamesOffset -> SaveNamesOffset
+10	00494770	FAIL	<= 8 -> <= 9
+11	00494770	FAIL	return 8; -> return 7;
+12	00494770	FAIL	SaveNames.size() -> (long)SaveNames.size()
+13	00494770	FAIL	SaveNamesOffset -> WorldNamesOffset
+14	00495fe0	FAIL	Mode = mode; -> (nothing)
+15	00495fe0	FAIL	CursorHighlight = 1; -> CursorHighlight = 0;
+16	00495fe0	FAIL	ClearString(); -> (nothing)
+17	00495fe0	FAIL	Mode == 10 -> Mode == 9
+18	00495fe0	FAIL	mode == 11 -> mode == 12
+19	00495fe0	FAIL	mode == 12 -> mode == 13
+20	00495fe0	FAIL	GetSaveNames(SaveNames) -> GetProfileNames(ProfileNames)
+21	00495fe0	FAIL	GetProfileNames(ProfileNames) -> GetProfileNames(SaveNames)
+22	00495fe0	FAIL	SaveNamesOffset = 0; -> (nothing)
+23	00495fe0	FAIL	ProfileNamesOffset = 0; -> (nothing)
+24	00495fe0	FAIL	WorldToLoad -> SaveToLoad
+25	00495fe0	FAIL	L"" -> L"1"
+26	004963a0	FAIL	line 78: if (GPInputManager->EventScanStart(scanInfo, event) == true) do {: == -> !=
+27	004963a0	FAIL	line 79: if (handled == true) break;: == -> !=
+28	004963a0	FAIL	line 82: if (event.GetType() == IE_JOYSTICK_POSITION) {: == -> !=
+29	004963a0	FAIL	line 87: if (CursorHighlight == 4 || CursorHighlight == 5): == -> !=
+30	004963a0	FAIL	line 87: if (CursorHighlight == 4 || CursorHighlight == 5): == -> !=
+31	004963a0	FAIL	line 94: if (CursorHighlight == 4 || CursorHighlight == 5): == -> !=
+32	004963a0	FAIL	line 94: if (CursorHighlight == 4 || CursorHighlight == 5): == -> !=
+33	004963a0	FAIL	line 99: } else if (event.GetType() == IE_JOYSTICK_BUTTON_RELEASED) {: == -> !=
+34	004963a0	FAIL	line 101: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+35	004963a0	FAIL	line 101: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+36	004963a0	FAIL	line 101: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+37	004963a0	FAIL	line 101: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+38	004963a0	FAIL	line 132: } else if (event.GetType() == IE_KEY_RELEASED) {: == -> !=
+39	004963a0	FAIL	line 133: if (event.GetKey() == (EInputKey)2 || event.GetKey() == (EInputKey)0x4f) {: == -> !=
+40	004963a0	FAIL	line 133: if (event.GetKey() == (EInputKey)2 || event.GetKey() == (EInputKey)0x4f) {: == -> !=
+41	004963a0	FAIL	line 138: if (event.GetKey() == (EInputKey)3 || event.GetKey() == (EInputKey)0x50) {: == -> !=
+42	004963a0	FAIL	line 138: if (event.GetKey() == (EInputKey)3 || event.GetKey() == (EInputKey)0x50) {: == -> !=
+43	004963a0	FAIL	line 143: if (event.GetKey() == (EInputKey)4 || event.GetKey() == (EInputKey)0x51) {: == -> !=
+44	004963a0	FAIL	line 143: if (event.GetKey() == (EInputKey)4 || event.GetKey() == (EInputKey)0x51) {: == -> !=
+45	004963a0	FAIL	line 148: if (event.GetKey() == (EInputKey)7 || event.GetKey() == (EInputKey)0x4d) {: == -> !=
+46	004963a0	FAIL	line 148: if (event.GetKey() == (EInputKey)7 || event.GetKey() == (EInputKey)0x4d) {: == -> !=
+47	004963a0	FAIL	line 152: if (event.GetKey() == (EInputKey)8 || event.GetKey() == (EInputKey)0x47) {: == -> !=
+48	004963a0	FAIL	line 152: if (event.GetKey() == (EInputKey)8 || event.GetKey() == (EInputKey)0x47) {: == -> !=
+49	004963a0	FAIL	line 160: if (event.GetType() == IE_JOYSTICK_POSITION) {: == -> !=
+50	004963a0	FAIL	line 179: } else if (event.GetType() == IE_JOYSTICK_BUTTON_RELEASED) {: == -> !=
+51	004963a0	FAIL	line 181: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+52	004963a0	FAIL	line 181: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+53	004963a0	FAIL	line 181: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+54	004963a0	FAIL	line 181: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+55	004963a0	FAIL	line 186: } else if (highlight == 0) {: == -> !=
+56	004963a0	FAIL	line 189: } else if (highlight == 9) {: == -> !=
+57	004963a0	FAIL	line 196: } else if (event.GetType() == IE_KEY_RELEASED) {: == -> !=
+58	004963a0	FAIL	line 201: } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {: == -> !=
+59	004963a0	FAIL	line 201: } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {: == -> !=
+60	004963a0	FAIL	line 204: } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {: == -> !=
+61	004963a0	FAIL	line 204: } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {: == -> !=
+62	004963a0	FAIL	line 213: if (event.GetType() == IE_JOYSTICK_POSITION) {: == -> !=
+63	004963a0	FAIL	line 232: } else if (event.GetType() == IE_JOYSTICK_BUTTON_RELEASED) {: == -> !=
+64	004963a0	FAIL	line 234: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+65	004963a0	FAIL	line 234: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+66	004963a0	FAIL	line 234: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+67	004963a0	FAIL	line 234: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+68	004963a0	FAIL	line 239: } else if (highlight == 0) {: == -> !=
+69	004963a0	FAIL	line 242: } else if (highlight == 9) {: == -> !=
+70	004963a0	FAIL	line 249: } else if (event.GetType() == IE_KEY_RELEASED) {: == -> !=
+71	004963a0	FAIL	line 254: } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {: == -> !=
+72	004963a0	FAIL	line 254: } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {: == -> !=
+73	004963a0	FAIL	line 257: } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {: == -> !=
+74	004963a0	FAIL	line 257: } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {: == -> !=
+75	004963a0	FAIL	line 266: if (event.GetType() == IE_JOYSTICK_POSITION) {: == -> !=
+76	004963a0	FAIL	line 285: } else if (event.GetType() == IE_JOYSTICK_BUTTON_RELEASED) {: == -> !=
+77	004963a0	FAIL	line 287: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+78	004963a0	FAIL	line 287: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+79	004963a0	FAIL	line 287: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+80	004963a0	FAIL	line 287: if (button == 1 || button == 2 || button == 4 || button == 5) {: == -> !=
+81	004963a0	FAIL	line 292: } else if (highlight == 0) {: == -> !=
+82	004963a0	FAIL	line 295: } else if (highlight == 9) {: == -> !=
+83	004963a0	FAIL	line 302: } else if (event.GetType() == IE_KEY_RELEASED) {: == -> !=
+84	004963a0	FAIL	line 307: } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {: == -> !=
+85	004963a0	FAIL	line 307: } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {: == -> !=
+86	004963a0	FAIL	line 310: } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {: == -> !=
+87	004963a0	FAIL	line 310: } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {: == -> !=
+88	004963a0	FAIL	line 315: } else if (event.GetKey() == (EInputKey)0x1e) {: == -> !=
+89	004963a0	FAIL	line 318: } else if (event.GetKey() == (EInputKey)0x30) {: == -> !=
+90	004963a0	FAIL	line 325: } while (GPInputManager->EventScanNext(scanInfo, event) == true);: == -> !=
+91	004963a0	FAIL	line 172: if (--CursorHighlight < 0): < -> <=
+92	004963a0	FAIL	line 175: if (highlight < 9 && highlight > GetMaxVisibleWorldNumber()): < -> <=
+93	004963a0	FAIL	line 183: if (highlight >= 1 && highlight <= GetMaxVisibleWorldNumber()) {: <= -> <
+94	004963a0	FAIL	line 198: if (number >= 1 && number <= 8) {: <= -> <
+95	004963a0	FAIL	line 225: if (--CursorHighlight < 0): < -> <=
+96	004963a0	FAIL	line 228: if (highlight < 9 && highlight > GetMaxVisibleSaveNumber()): < -> <=
+97	004963a0	FAIL	line 236: if (highlight >= 1 && highlight <= GetMaxVisibleSaveNumber()) {: <= -> <
+98	004963a0	FAIL	line 251: if (number >= 1 && number <= 8) {: <= -> <
+99	004963a0	FAIL	line 278: if (--CursorHighlight < 1): < -> <=
+100	004963a0	FAIL	line 281: if (highlight < 12 && highlight > GetMaxVisibleProfileNumber()): < -> <=
+101	004963a0	FAIL	line 289: if (highlight >= 1 && highlight <= GetMaxVisibleProfileNumber()) {: <= -> <
+102	004963a0	FAIL	line 304: if (number >= 1 && number <= 8) {: <= -> <
+103	004963a0	FAIL	line 84: if (position.Y > 0.5f) {: > -> >=
+104	004963a0	FAIL	line 162: if (position.Y > 0.5f) {: > -> >=
+105	004963a0	FAIL	line 165: if (highlight > 9): > -> >=
+106	004963a0	FAIL	line 167: else if (highlight > GetMaxVisibleWorldNumber()): > -> >=
+107	004963a0	PASS	line 175: if (highlight < 9 && highlight > GetMaxVisibleWorldNumber()): > -> >=
+108	004963a0	FAIL	line 183: if (highlight >= 1 && highlight <= GetMaxVisibleWorldNumber()) {: >= -> >
+109	004963a0	FAIL	line 198: if (number >= 1 && number <= 8) {: >= -> >
+110	004963a0	FAIL	line 215: if (position.Y > 0.5f) {: > -> >=
+111	004963a0	FAIL	line 218: if (highlight > 9): > -> >=
+112	004963a0	FAIL	line 220: else if (highlight > GetMaxVisibleSaveNumber()): > -> >=
+113	004963a0	PASS	line 228: if (highlight < 9 && highlight > GetMaxVisibleSaveNumber()): > -> >=
+114	004963a0	FAIL	line 236: if (highlight >= 1 && highlight <= GetMaxVisibleSaveNumber()) {: >= -> >
+115	004963a0	FAIL	line 251: if (number >= 1 && number <= 8) {: >= -> >
+116	004963a0	FAIL	line 268: if (position.Y > 0.5f) {: > -> >=
+117	004963a0	FAIL	line 271: if (highlight > 12): > -> >=
+118	004963a0	FAIL	line 273: else if (highlight > GetMaxVisibleProfileNumber()): > -> >=
+119	004963a0	PASS	line 281: if (highlight < 12 && highlight > GetMaxVisibleProfileNumber()): > -> >=
+120	004963a0	FAIL	line 289: if (highlight >= 1 && highlight <= GetMaxVisibleProfileNumber()) {: >= -> >
+121	004963a0	FAIL	line 304: if (number >= 1 && number <= 8) {: >= -> >
+122	004963a0	FAIL	line 91: } else if (position.Y < -0.5f) {: < -> <=
+123	004963a0	FAIL	line 170: } else if (position.Y < -0.5f) {: < -> <=
+124	004963a0	FAIL	line 223: } else if (position.Y < -0.5f) {: < -> <=
+125	004963a0	FAIL	line 276: } else if (position.Y < -0.5f) {: < -> <=
+126	004963a0	FAIL	line 84: if (position.Y > 0.5f) {: 0.5f -> 0.25f
+127	004963a0	FAIL	line 91: } else if (position.Y < -0.5f) {: -0.5f -> -0.25f
+128	004963a0	FAIL	line 162: if (position.Y > 0.5f) {: 0.5f -> 0.25f
+129	004963a0	FAIL	line 170: } else if (position.Y < -0.5f) {: -0.5f -> -0.25f
+130	004963a0	FAIL	line 215: if (position.Y > 0.5f) {: 0.5f -> 0.25f
+131	004963a0	FAIL	line 223: } else if (position.Y < -0.5f) {: -0.5f -> -0.25f
+132	004963a0	FAIL	line 268: if (position.Y > 0.5f) {: 0.5f -> 0.25f
+133	004963a0	FAIL	line 276: } else if (position.Y < -0.5f) {: -0.5f -> -0.25f
+134	004963a0	FAIL	line 85: if (ChangeSelection((NGameComponentHelpers::ECursorMovement)2)) {: 2 -> 22
+135	004963a0	FAIL	line 92: if (ChangeSelection((NGameComponentHelpers::ECursorMovement)1)) {: 1 -> 21
+136	004963a0	FAIL	line 112: SetMode((EGameMode)10);: 10 -> 30
+137	004963a0	FAIL	line 118: SetMode((EGameMode)11);: 11 -> 31
+138	004963a0	FAIL	line 133: if (event.GetKey() == (EInputKey)2 || event.GetKey() == (EInputKey)0x4f) {: 2 -> 22
+139	004963a0	FAIL	line 133: if (event.GetKey() == (EInputKey)2 || event.GetKey() == (EInputKey)0x4f) {: 0x4f -> 99
+140	004963a0	FAIL	line 138: if (event.GetKey() == (EInputKey)3 || event.GetKey() == (EInputKey)0x50) {: 3 -> 23
+141	004963a0	FAIL	line 138: if (event.GetKey() == (EInputKey)3 || event.GetKey() == (EInputKey)0x50) {: 0x50 -> 100
+142	004963a0	FAIL	line 140: SetMode((EGameMode)10);: 10 -> 30
+143	004963a0	FAIL	line 143: if (event.GetKey() == (EInputKey)4 || event.GetKey() == (EInputKey)0x51) {: 4 -> 24
+144	004963a0	FAIL	line 143: if (event.GetKey() == (EInputKey)4 || event.GetKey() == (EInputKey)0x51) {: 0x51 -> 101
+145	004963a0	FAIL	line 145: SetMode((EGameMode)11);: 11 -> 31
+146	004963a0	FAIL	line 148: if (event.GetKey() == (EInputKey)7 || event.GetKey() == (EInputKey)0x4d) {: 7 -> 27
+147	004963a0	FAIL	line 148: if (event.GetKey() == (EInputKey)7 || event.GetKey() == (EInputKey)0x4d) {: 0x4d -> 97
+148	004963a0	FAIL	line 152: if (event.GetKey() == (EInputKey)8 || event.GetKey() == (EInputKey)0x47) {: 8 -> 28
+149	004963a0	FAIL	line 152: if (event.GetKey() == (EInputKey)8 || event.GetKey() == (EInputKey)0x47) {: 0x47 -> 91
+150	004963a0	FAIL	line 163: if (ChangeSelection((NGameComponentHelpers::ECursorMovement)2)) {: 2 -> 22
+151	004963a0	FAIL	line 171: if (ChangeSelection((NGameComponentHelpers::ECursorMovement)1)) {: 1 -> 21
+152	004963a0	FAIL	line 201: } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {: 0xb -> 31
+153	004963a0	FAIL	line 201: } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {: 0x52 -> 102
+154	004963a0	FAIL	line 204: } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {: 0xa -> 30
+155	004963a0	FAIL	line 204: } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {: 0x49 -> 93
+156	004963a0	FAIL	line 216: if (ChangeSelection((NGameComponentHelpers::ECursorMovement)2)) {: 2 -> 22
+157	004963a0	FAIL	line 224: if (ChangeSelection((NGameComponentHelpers::ECursorMovement)1)) {: 1 -> 21
+158	004963a0	FAIL	line 254: } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {: 0xb -> 31
+159	004963a0	FAIL	line 254: } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {: 0x52 -> 102
+160	004963a0	FAIL	line 257: } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {: 0xa -> 30
+161	004963a0	FAIL	line 257: } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {: 0x49 -> 93
+162	004963a0	FAIL	line 269: if (ChangeSelection((NGameComponentHelpers::ECursorMovement)2)) {: 2 -> 22
+163	004963a0	FAIL	line 277: if (ChangeSelection((NGameComponentHelpers::ECursorMovement)1)) {: 1 -> 21
+164	004963a0	FAIL	line 307: } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {: 0xb -> 31
+165	004963a0	FAIL	line 307: } else if (event.GetKey() == (EInputKey)0xb || event.GetKey() == (EInputKey)0x52) {: 0x52 -> 102
+166	004963a0	FAIL	line 310: } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {: 0xa -> 30
+167	004963a0	FAIL	line 310: } else if (event.GetKey() == (EInputKey)0xa || event.GetKey() == (EInputKey)0x49) {: 0x49 -> 93
+168	004963a0	FAIL	line 315: } else if (event.GetKey() == (EInputKey)0x1e) {: 0x1e -> 50
+169	004963a0	FAIL	line 318: } else if (event.GetKey() == (EInputKey)0x30) {: 0x30 -> 68
+170	004963a0	FAIL	line 81: case 1:: 1 -> 61
+171	004963a0	FAIL	line 88: CursorHighlight = 6;: 6 -> 66
+172	004963a0	FAIL	line 89: GFWrapLimit<long, int, int>(CursorHighlight, 1, 7);: 1, 7 -> 1, 8
+173	004963a0	FAIL	line 95: CursorHighlight = 3;: 3 -> 63
+174	004963a0	FAIL	line 96: GFWrapLimit<long, int, int>(CursorHighlight, 1, 7);: 1, 7 -> 1, 8
+175	004963a0	FAIL	line 103: case 1:: 1 -> 61
+176	004963a0	FAIL	line 109: case 2:: 2 -> 62
+177	004963a0	FAIL	line 115: case 3:: 3 -> 63
+178	004963a0	FAIL	line 121: case 6:: 6 -> 66
+179	004963a0	FAIL	line 125: case 7:: 7 -> 67
+180	004963a0	FAIL	line 159: case 10:: 10 -> 70
+181	004963a0	FAIL	line 166: CursorHighlight = 0;: 0 -> 60
+182	004963a0	FAIL	line 168: CursorHighlight = 9;: 9 -> 69
+183	004963a0	FAIL	line 173: CursorHighlight = 9;: 9 -> 69
+184	004963a0	FAIL	line 212: case 11:: 11 -> 71
+185	004963a0	FAIL	line 219: CursorHighlight = 0;: 0 -> 60
+186	004963a0	FAIL	line 221: CursorHighlight = 9;: 9 -> 69
+187	004963a0	FAIL	line 226: CursorHighlight = 9;: 9 -> 69
+188	004963a0	FAIL	line 265: case 12:: 12 -> 72
+189	004963a0	FAIL	line 272: CursorHighlight = 1;: 1 -> 61
+190	004963a0	FAIL	line 274: CursorHighlight = 11;: 11 -> 71
+191	004963a0	FAIL	line 279: CursorHighlight = 12;: 12 -> 72
+192	004963a0	FAIL	line 104: CreateGame = true;: true -> false
+193	004963a0	FAIL	line 106: handled = true;: true -> false
+194	004963a0	FAIL	line 110: CreateGame = true;: true -> false
+195	004963a0	FAIL	line 113: handled = true;: true -> false
+196	004963a0	FAIL	line 116: CreateGame = true;: true -> false
+197	004963a0	FAIL	line 119: handled = true;: true -> false
+198	004963a0	FAIL	line 123: handled = true;: true -> false
+199	004963a0	FAIL	line 126: CreateReleaseFrontEnd = true;: true -> false
+200	004963a0	FAIL	line 128: handled = true;: true -> false
+201	004963a0	FAIL	line 134: CreateGame = true;: true -> false
+202	004963a0	FAIL	line 135: handled = true;: true -> false
+203	004963a0	FAIL	line 139: CreateGame = true;: true -> false
+204	004963a0	FAIL	line 141: handled = true;: true -> false
+205	004963a0	FAIL	line 144: CreateGame = true;: true -> false
+206	004963a0	FAIL	line 146: handled = true;: true -> false
+207	004963a0	FAIL	line 150: handled = true;: true -> false
+208	004963a0	FAIL	line 153: CreateReleaseFrontEnd = true;: true -> false
+209	004963a0	FAIL	line 155: handled = true;: true -> false
+210	004963a0	FAIL	line 185: handled = true;: true -> false
+211	004963a0	FAIL	line 188: handled = true;: true -> false
+212	004963a0	FAIL	line 193: handled = true;: true -> false
+213	004963a0	FAIL	line 200: handled = true;: true -> false
+214	004963a0	FAIL	line 203: handled = true;: true -> false
+215	004963a0	FAIL	line 208: handled = true;: true -> false
+216	004963a0	FAIL	line 238: handled = true;: true -> false
+217	004963a0	FAIL	line 241: handled = true;: true -> false
+218	004963a0	FAIL	line 246: handled = true;: true -> false
+219	004963a0	FAIL	line 253: handled = true;: true -> false
+220	004963a0	FAIL	line 256: handled = true;: true -> false
+221	004963a0	FAIL	line 261: handled = true;: true -> false
+222	004963a0	FAIL	line 291: handled = true;: true -> false
+223	004963a0	FAIL	line 294: handled = true;: true -> false
+224	004963a0	FAIL	line 299: handled = true;: true -> false
+225	004963a0	FAIL	line 306: handled = true;: true -> false
+226	004963a0	FAIL	line 309: handled = true;: true -> false
+227	004963a0	FAIL	line 314: handled = true;: true -> false
+228	004963a0	FAIL	line 317: handled = true;: true -> false
+229	004963a0	FAIL	line 320: handled = true;: true -> false
+230	004963a0	FAIL	line 77: bool handled = false;: false -> true
+231	004963a0	FAIL	line 190: CreateEditor = false;: false -> true
+232	004963a0	FAIL	line 191: CreateGame = false;: false -> true
+233	004963a0	FAIL	line 205: CreateEditor = false;: false -> true
+234	004963a0	FAIL	line 206: CreateGame = false;: false -> true
+235	004963a0	FAIL	line 243: CreateEditor = false;: false -> true
+236	004963a0	FAIL	line 244: CreateGame = false;: false -> true
+237	004963a0	FAIL	line 258: CreateEditor = false;: false -> true
+238	004963a0	FAIL	line 259: CreateGame = false;: false -> true
+239	004963a0	FAIL	line 296: CreateEditor = false;: false -> true
+240	004963a0	FAIL	line 297: CreateGame = false;: false -> true
+241	004963a0	FAIL	line 311: CreateEditor = false;: false -> true
+242	004963a0	FAIL	line 312: CreateGame = false;: false -> true
+243	004963a0	FAIL	line 86: ++CursorHighlight;: ++Cur -> --Cur
+244	004963a0	FAIL	line 164: long highlight = ++CursorHighlight;: ++Cur -> --Cur
+245	004963a0	FAIL	line 217: long highlight = ++CursorHighlight;: ++Cur -> --Cur
+246	004963a0	FAIL	line 270: long highlight = ++CursorHighlight;: ++Cur -> --Cur
+247	004963a0	FAIL	line 93: --CursorHighlight;: --Cur -> ++Cur
+248	004963a0	FAIL	line 172: if (--CursorHighlight < 0): --Cur -> ++Cur
+249	004963a0	FAIL	line 225: if (--CursorHighlight < 0): --Cur -> ++Cur
+250	004963a0	FAIL	line 278: if (--CursorHighlight < 1): --Cur -> ++Cur
+251	004963a0	FAIL	line 89: GFWrapLimit<long, int, int>(CursorHighlight, 1, 7);: GFWrapLimit<long, int, int>(CursorHighlight, 1, 7); -> (nothing)
+252	004963a0	FAIL	line 96: GFWrapLimit<long, int, int>(CursorHighlight, 1, 7);: GFWrapLimit<long, int, int>(CursorHighlight, 1, 7); -> (nothing)
+253	004963a0	FAIL	line 104: CreateGame = true;: CreateGame = true; -> (nothing)
+254	004963a0	FAIL	line 105: CreateGameJoystickDeviceNumber = event.GetDeviceNumber();: CreateGameJoystickDeviceNumber = event.GetDeviceNumber(); -> (nothing)
+255	004963a0	FAIL	line 107: SetQuit();: SetQuit(); -> (nothing)
+256	004963a0	FAIL	line 110: CreateGame = true;: CreateGame = true; -> (nothing)
+257	004963a0	FAIL	line 111: CreateGameJoystickDeviceNumber = event.GetDeviceNumber();: CreateGameJoystickDeviceNumber = event.GetDeviceNumber(); -> (nothing)
+258	004963a0	FAIL	line 112: SetMode((EGameMode)10);: SetMode((EGameMode)10); -> (nothing)
+259	004963a0	FAIL	line 116: CreateGame = true;: CreateGame = true; -> (nothing)
+260	004963a0	FAIL	line 117: CreateGameJoystickDeviceNumber = event.GetDeviceNumber();: CreateGameJoystickDeviceNumber = event.GetDeviceNumber(); -> (nothing)
+261	004963a0	FAIL	line 118: SetMode((EGameMode)11);: SetMode((EGameMode)11); -> (nothing)
+262	004963a0	FAIL	line 122: SetQuit();: SetQuit(); -> (nothing)
+263	004963a0	FAIL	line 126: CreateReleaseFrontEnd = true;: CreateReleaseFrontEnd = true; -> (nothing)
+264	004963a0	FAIL	line 127: SetQuit();: SetQuit(); -> (nothing)
+265	004963a0	FAIL	line 134: CreateGame = true;: CreateGame = true; -> (nothing)
+266	004963a0	FAIL	line 136: SetQuit();: SetQuit(); -> (nothing)
+267	004963a0	FAIL	line 139: CreateGame = true;: CreateGame = true; -> (nothing)
+268	004963a0	FAIL	line 140: SetMode((EGameMode)10);: SetMode((EGameMode)10); -> (nothing)
+269	004963a0	FAIL	line 144: CreateGame = true;: CreateGame = true; -> (nothing)
+270	004963a0	FAIL	line 145: SetMode((EGameMode)11);: SetMode((EGameMode)11); -> (nothing)
+271	004963a0	FAIL	line 149: SetQuit();: SetQuit(); -> (nothing)
+272	004963a0	FAIL	line 153: CreateReleaseFrontEnd = true;: CreateReleaseFrontEnd = true; -> (nothing)
+273	004963a0	FAIL	line 154: SetQuit();: SetQuit(); -> (nothing)
+274	004963a0	FAIL	line 184: ChooseWorldNumber(highlight);: ChooseWorldNumber(highlight); -> (nothing)
+275	004963a0	FAIL	line 187: ShowMoreWorlds();: ShowMoreWorlds(); -> (nothing)
+276	004963a0	FAIL	line 190: CreateEditor = false;: CreateEditor = false; -> (nothing)
+277	004963a0	FAIL	line 191: CreateGame = false;: CreateGame = false; -> (nothing)
+278	004963a0	FAIL	line 192: SetQuit();: SetQuit(); -> (nothing)
+279	004963a0	FAIL	line 199: ChooseWorldNumber(number);: ChooseWorldNumber(number); -> (nothing)
+280	004963a0	FAIL	line 202: ShowMoreWorlds();: ShowMoreWorlds(); -> (nothing)
+281	004963a0	FAIL	line 205: CreateEditor = false;: CreateEditor = false; -> (nothing)
+282	004963a0	FAIL	line 206: CreateGame = false;: CreateGame = false; -> (nothing)
+283	004963a0	FAIL	line 207: SetQuit();: SetQuit(); -> (nothing)
+284	004963a0	FAIL	line 237: ChooseSaveNumber(highlight);: ChooseSaveNumber(highlight); -> (nothing)
+285	004963a0	FAIL	line 240: ShowMoreSaves();: ShowMoreSaves(); -> (nothing)
+286	004963a0	FAIL	line 243: CreateEditor = false;: CreateEditor = false; -> (nothing)
+287	004963a0	FAIL	line 244: CreateGame = false;: CreateGame = false; -> (nothing)
+288	004963a0	FAIL	line 245: SetQuit();: SetQuit(); -> (nothing)
+289	004963a0	FAIL	line 252: ChooseSaveNumber(number);: ChooseSaveNumber(number); -> (nothing)
+290	004963a0	FAIL	line 255: ShowMoreSaves();: ShowMoreSaves(); -> (nothing)
+291	004963a0	FAIL	line 258: CreateEditor = false;: CreateEditor = false; -> (nothing)
+292	004963a0	FAIL	line 259: CreateGame = false;: CreateGame = false; -> (nothing)
+293	004963a0	FAIL	line 260: SetQuit();: SetQuit(); -> (nothing)
+294	004963a0	FAIL	line 290: ChooseProfileNumber(highlight);: ChooseProfileNumber(highlight); -> (nothing)
+295	004963a0	FAIL	line 293: ShowMoreProfiles();: ShowMoreProfiles(); -> (nothing)
+296	004963a0	FAIL	line 296: CreateEditor = false;: CreateEditor = false; -> (nothing)
+297	004963a0	FAIL	line 297: CreateGame = false;: CreateGame = false; -> (nothing)
+298	004963a0	FAIL	line 298: SetQuit();: SetQuit(); -> (nothing)
+299	004963a0	FAIL	line 305: ChooseProfileNumber(number);: ChooseProfileNumber(number); -> (nothing)
+300	004963a0	FAIL	line 308: ShowMoreProfiles();: ShowMoreProfiles(); -> (nothing)
+301	004963a0	FAIL	line 311: CreateEditor = false;: CreateEditor = false; -> (nothing)
+302	004963a0	FAIL	line 312: CreateGame = false;: CreateGame = false; -> (nothing)
+303	004963a0	FAIL	line 313: SetQuit();: SetQuit(); -> (nothing)
+304	004963a0	FAIL	line 316: ChooseProfileNumber(12);: ChooseProfileNumber(12); -> (nothing)
+305	004963a0	FAIL	line 319: ChooseProfileNumber(13);: ChooseProfileNumber(13); -> (nothing)
+306	004963a0	FAIL	line 106: handled = true;: handled = true; -> (nothing)
+307	004963a0	FAIL	line 113: handled = true;: handled = true; -> (nothing)
+308	004963a0	FAIL	line 119: handled = true;: handled = true; -> (nothing)
+309	004963a0	FAIL	line 123: handled = true;: handled = true; -> (nothing)
+310	004963a0	FAIL	line 128: handled = true;: handled = true; -> (nothing)
+311	004963a0	FAIL	line 135: handled = true;: handled = true; -> (nothing)
+312	004963a0	FAIL	line 141: handled = true;: handled = true; -> (nothing)
+313	004963a0	FAIL	line 146: handled = true;: handled = true; -> (nothing)
+314	004963a0	FAIL	line 150: handled = true;: handled = true; -> (nothing)
+315	004963a0	FAIL	line 155: handled = true;: handled = true; -> (nothing)
+316	004963a0	FAIL	line 185: handled = true;: handled = true; -> (nothing)
+317	004963a0	FAIL	line 188: handled = true;: handled = true; -> (nothing)
+318	004963a0	FAIL	line 193: handled = true;: handled = true; -> (nothing)
+319	004963a0	FAIL	line 200: handled = true;: handled = true; -> (nothing)
+320	004963a0	FAIL	line 203: handled = true;: handled = true; -> (nothing)
+321	004963a0	FAIL	line 208: handled = true;: handled = true; -> (nothing)
+322	004963a0	FAIL	line 238: handled = true;: handled = true; -> (nothing)
+323	004963a0	FAIL	line 241: handled = true;: handled = true; -> (nothing)
+324	004963a0	FAIL	line 246: handled = true;: handled = true; -> (nothing)
+325	004963a0	FAIL	line 253: handled = true;: handled = true; -> (nothing)
+326	004963a0	FAIL	line 256: handled = true;: handled = true; -> (nothing)
+327	004963a0	FAIL	line 261: handled = true;: handled = true; -> (nothing)
+328	004963a0	FAIL	line 291: handled = true;: handled = true; -> (nothing)
+329	004963a0	FAIL	line 294: handled = true;: handled = true; -> (nothing)
+330	004963a0	FAIL	line 299: handled = true;: handled = true; -> (nothing)
+331	004963a0	FAIL	line 306: handled = true;: handled = true; -> (nothing)
+332	004963a0	FAIL	line 309: handled = true;: handled = true; -> (nothing)
+333	004963a0	FAIL	line 314: handled = true;: handled = true; -> (nothing)
+334	004963a0	FAIL	line 317: handled = true;: handled = true; -> (nothing)
+335	004963a0	FAIL	line 320: handled = true;: handled = true; -> (nothing)
+336	004963a0	FAIL	line 167: else if (highlight > GetMaxVisibleWorldNumber()): World -> Save
+337	004963a0	FAIL	line 175: if (highlight < 9 && highlight > GetMaxVisibleWorldNumber()): World -> Save
+338	004963a0	FAIL	line 176: CursorHighlight = GetMaxVisibleWorldNumber();: World -> Save
+339	004963a0	FAIL	line 183: if (highlight >= 1 && highlight <= GetMaxVisibleWorldNumber()) {: World -> Save
+340	004963a0	FAIL	line 184: ChooseWorldNumber(highlight);: World -> Save
+341	004963a0	FAIL	line 187: ShowMoreWorlds();: World -> Save
+342	004963a0	FAIL	line 199: ChooseWorldNumber(number);: World -> Save
+343	004963a0	FAIL	line 202: ShowMoreWorlds();: World -> Save
+344	004963a0	FAIL	line 220: else if (highlight > GetMaxVisibleSaveNumber()): Save -> Profile
+345	004963a0	FAIL	line 228: if (highlight < 9 && highlight > GetMaxVisibleSaveNumber()): Save -> Profile
+346	004963a0	FAIL	line 229: CursorHighlight = GetMaxVisibleSaveNumber();: Save -> Profile
+347	004963a0	FAIL	line 236: if (highlight >= 1 && highlight <= GetMaxVisibleSaveNumber()) {: Save -> Profile
+348	004963a0	FAIL	line 237: ChooseSaveNumber(highlight);: Save -> Profile
+349	004963a0	FAIL	line 240: ShowMoreSaves();: Save -> Profile
+350	004963a0	FAIL	line 252: ChooseSaveNumber(number);: Save -> Profile
+351	004963a0	FAIL	line 255: ShowMoreSaves();: Save -> Profile
+352	004963a0	FAIL	line 273: else if (highlight > GetMaxVisibleProfileNumber()): Profile -> World
+353	004963a0	FAIL	line 281: if (highlight < 12 && highlight > GetMaxVisibleProfileNumber()): Profile -> World
+354	004963a0	FAIL	line 282: CursorHighlight = GetMaxVisibleProfileNumber();: Profile -> World
+355	004963a0	FAIL	line 289: if (highlight >= 1 && highlight <= GetMaxVisibleProfileNumber()) {: Profile -> World
+356	004963a0	FAIL	line 290: ChooseProfileNumber(highlight);: Profile -> World
+357	004963a0	FAIL	line 293: ShowMoreProfiles();: Profile -> World
+358	004963a0	FAIL	line 305: ChooseProfileNumber(number);: Profile -> World
+359	004963a0	FAIL	line 308: ShowMoreProfiles();: Profile -> World
+360	004963a0	FAIL	line 316: ChooseProfileNumber(12);: Profile -> World
+361	004963a0	FAIL	line 319: ChooseProfileNumber(13);: Profile -> World
+362	004963a0	FAIL	line 76: GPInputManager->Update();: GPInputManager->Update(); -> (nothing)
+363	004963a0	FAIL	line 326: GPInputManager->EventScanEnd(scanInfo);: GPInputManager->EventScanEnd(scanInfo); -> (nothing)
+364	004963a0	FAIL	line 125: case 7:: case 7: -> (nothing)

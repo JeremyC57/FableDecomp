@@ -1,0 +1,8 @@
+004944c0   MATCH            PASS   ClearString
+00494520   MATCH            PASS   GetMaxVisibleProfileNumber
+00494770   MATCH            PASS   GetMaxVisibleSaveNumber
+004963a0   RELOCATION_MATCH PASS   Input
+00494680   MATCH            PASS   GetMaxVisibleWorldNumber
+00495fe0   RELOCATION_MATCH PASS   SetMode
+004944c0   MATCH            PASS   ClearString
+strict leaf + headers: 7 / 7 MATCH or RELOCATION_MATCH with PASS

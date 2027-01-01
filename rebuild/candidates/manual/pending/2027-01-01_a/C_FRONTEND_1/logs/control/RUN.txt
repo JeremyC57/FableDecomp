@@ -1,0 +1,5 @@
+var.py: one mistake in the unit at a time, the row's own test on that object. Environment: W = the worktree at f2092f2092 (not changed), K = a folder kit_C_FRONTEND_1
+below $L whose st/ holds the stage of the kit, KEEP = the folder with runtest.py and lib7.py. The staged header is read through FABLE_HDR_OVERLAY.
+  python3 var.py            all 365 variants, writes variants.tsv (= logs/variants.txt)
+  ONLY=CreateGame python3 var.py   the variants whose description holds the word
+  python3 cmp.py OBJ        compares Input, SetMode and ClearString of an object with Fable.exe

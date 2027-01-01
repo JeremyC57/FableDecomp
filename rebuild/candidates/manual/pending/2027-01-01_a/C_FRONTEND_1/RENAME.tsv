@@ -1,0 +1,3 @@
+old	new	address	note
+?GetSaveNames@CFrontendGameComponent@@CIXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?GetSaveNames@CFrontendGameComponent@@SIXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	004963a0	the call / reference to 0x00495830 (respell_batch)
+?GetProfileNames@CFrontendGameComponent@@CIXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?GetProfileNames@CFrontendGameComponent@@SIXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	004963a0	the call / reference to 0x004959E0 (respell_batch)
