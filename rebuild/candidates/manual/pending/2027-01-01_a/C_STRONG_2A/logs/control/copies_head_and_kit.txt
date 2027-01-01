@@ -1,0 +1,138 @@
+== 00ba5260
+address	head	kit	function
+00401400	pick-any equal 49	pick-any equal 49	??_I@YGXPAXIHP6EX0@Z@Z
+004038c0	pick-any equal 48	pick-any equal 48	??_H@YGXPAXIHP6EPAX0@Z@Z
+0041a7c0	pick-any equal 31	pick-any equal 31	??0C2DBoxF@@QAE@ABV0@@Z
+0041b9c0	pick-any equal 54	pick-any equal 54	?TouchResource@CResource@@QAEXXZ
+00429880	pick-any equal 105	pick-any equal 105	?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ
+0043e470	pick-any equal 91	pick-any equal 91	??0CRGBFloatColour@@QAE@ABVCRGBColour@@@Z
+0048d940	pick-any equal 58	pick-any equal 58	?GFFloatToLongFloor@@YIJM@Z
+009a0cf0	pick-any equal 79	pick-any equal 79	?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z
+009d8ad0	-	pick-any equal 105	??0CScopedShadersEnable@@QAE@_N0@Z
+009d8b40	-	pick-any equal 66	??1CScopedShadersEnable@@QAE@XZ
+009e1280	pick-any equal 411	pick-any equal 411	?PrepareForRender@CShaderRenderManager@@QAEXK@Z
+00a36ec0	-	pick-any equal 53	??1?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ
+00b38890	-	pick-any equal 22	?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ
+00b66c10	pick-any equal 417	pick-any equal 417	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z
+00b9d670	strong equal 179	strong equal 179	?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z
+00b9e5b0	strong equal 402	strong equal 402	?RenderMeshPrimitiveBlocksIndexBuffer@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@ABVC3DText
+00b9e750	strong equal 361	strong equal 361	?RenderMeshPrimitiveBlocksDegenerateTriangles@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@AB
+00ba1110	pick-any equal 33	strong equal 33	?RenderMeshPrimitiveBlocks@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@ABVC3DTextureStages@@
+00ba2350	strong equal 9632	strong equal 9632	?SetupRenderModeShadersAndConstants@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NW4ERenderPassType@@PBVC3DMes
+00ba48f0	-	strong equal 324	?SetupStaticBlocksNoMorph@CEnginePrimitiveManagerStaticMeshesBase@@SI_NAAVC3DPrimitive2@@ABVC3DMesh2@@AAVC3DTe
+00ba4a40	strong equal 463	strong equal 463	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInte
+00ba50a0	strong equal 441	strong equal 441	?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitive
+00ba5260	strong equal 4056	strong equal 4056	?RenderMeshPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEXAAVCEngineSubPrimitiveStaticMesh@@W4ERenderP
+00ba6240	-	strong equal 2937	?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManagerStaticMeshesBase@@UAE?AW4ERendered@@AAVCEngineInternalPr
+00ba9360	strong equal 613	pick-any equal 613	?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCComp
+00ba95d0	strong equal 597	pick-any equal 597	?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCComposi
+00ba9830	strong equal 570	pick-any equal 570	?GetReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@KAA_NPBVCGraphicData
+00ba9a70	strong equal 563	pick-any equal 563	?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDataBank@@_N@Z
+00ba9cb0	pick-any equal 403	pick-any equal 403	?GetAppropriateMipmap@CEnginePrimitiveManagerMeshBase@@SIKABVC3DVector@@ABVCMatrix3x4@@ABVC3DPrimitive2@@MPBVC
+00c25970	pick-any equal 33	pick-any equal 33	?GetMagnitude@C3DVector@@QBEMXZ
+== 00ba6240
+address	head	kit	function
+00401400	pick-any equal 49	pick-any equal 49	??_I@YGXPAXIHP6EX0@Z@Z
+004038c0	pick-any equal 48	pick-any equal 48	??_H@YGXPAXIHP6EPAX0@Z@Z
+0041a7c0	-	pick-any equal 31	??0C2DBoxF@@QAE@ABV0@@Z
+0041b9c0	pick-any equal 54	pick-any equal 54	?TouchResource@CResource@@QAEXXZ
+00429880	-	pick-any equal 105	?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ
+0043e470	-	pick-any equal 91	??0CRGBFloatColour@@QAE@ABVCRGBColour@@@Z
+0048d940	pick-any equal 58	pick-any equal 58	?GFFloatToLongFloor@@YIJM@Z
+009a0cf0	pick-any equal 79	pick-any equal 79	?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z
+009d8ad0	pick-any equal 105	pick-any equal 105	??0CScopedShadersEnable@@QAE@_N0@Z
+009d8b40	pick-any equal 66	pick-any equal 66	??1CScopedShadersEnable@@QAE@XZ
+009e1280	pick-any equal 411	pick-any equal 411	?PrepareForRender@CShaderRenderManager@@QAEXK@Z
+00a36ec0	pick-any equal 53	pick-any equal 53	??1?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ
+00b38890	pick-any equal 22	pick-any equal 22	?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ
+00b66c10	pick-any equal 417	pick-any equal 417	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z
+00b9d670	strong equal 179	strong equal 179	?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z
+00b9e5b0	strong equal 402	strong equal 402	?RenderMeshPrimitiveBlocksIndexBuffer@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@ABVC3DText
+00b9e750	-	strong equal 361	?RenderMeshPrimitiveBlocksDegenerateTriangles@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@AB
+00ba1110	-	strong equal 33	?RenderMeshPrimitiveBlocks@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@ABVC3DTextureStages@@
+00ba2350	-	strong equal 9632	?SetupRenderModeShadersAndConstants@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NW4ERenderPassType@@PBVC3DMes
+00ba48f0	-	strong equal 324	?SetupStaticBlocksNoMorph@CEnginePrimitiveManagerStaticMeshesBase@@SI_NAAVC3DPrimitive2@@ABVC3DMesh2@@AAVC3DTe
+00ba4a40	strong equal 463	strong equal 463	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInte
+00ba50a0	strong equal 441	strong equal 441	?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitive
+00ba5260	-	strong equal 4056	?RenderMeshPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEXAAVCEngineSubPrimitiveStaticMesh@@W4ERenderP
+00ba6240	strong equal 2937	strong equal 2937	?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManagerStaticMeshesBase@@UAE?AW4ERendered@@AAVCEngineInternalPr
+00ba9360	strong equal 613	pick-any equal 613	?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCComp
+00ba95d0	strong equal 597	pick-any equal 597	?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCComposi
+00ba9830	-	pick-any equal 570	?GetReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@KAA_NPBVCGraphicData
+00ba9a70	-	pick-any equal 563	?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDataBank@@_N@Z
+00ba9cb0	pick-any equal 403	pick-any equal 403	?GetAppropriateMipmap@CEnginePrimitiveManagerMeshBase@@SIKABVC3DVector@@ABVCMatrix3x4@@ABVC3DPrimitive2@@MPBVC
+00c25970	pick-any equal 33	pick-any equal 33	?GetMagnitude@C3DVector@@QBEMXZ
+== 00ba48f0
+address	head	kit	function
+00401400	-	pick-any equal 49	??_I@YGXPAXIHP6EX0@Z@Z
+004038c0	-	pick-any equal 48	??_H@YGXPAXIHP6EPAX0@Z@Z
+0041a7c0	-	pick-any equal 31	??0C2DBoxF@@QAE@ABV0@@Z
+0041b9c0	-	pick-any equal 54	?TouchResource@CResource@@QAEXXZ
+00429880	-	pick-any equal 105	?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ
+0043e470	-	pick-any equal 91	??0CRGBFloatColour@@QAE@ABVCRGBColour@@@Z
+0048d940	-	pick-any equal 58	?GFFloatToLongFloor@@YIJM@Z
+009a0cf0	-	pick-any equal 79	?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z
+009d8ad0	-	pick-any equal 105	??0CScopedShadersEnable@@QAE@_N0@Z
+009d8b40	-	pick-any equal 66	??1CScopedShadersEnable@@QAE@XZ
+009e1280	-	pick-any equal 411	?PrepareForRender@CShaderRenderManager@@QAEXK@Z
+00a36ec0	-	pick-any equal 53	??1?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ
+00b38890	-	pick-any equal 22	?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ
+00b66c10	pick-any differs 220	pick-any equal 417	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z
+00b9d670	-	strong equal 179	?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z
+00b9e5b0	-	strong equal 402	?RenderMeshPrimitiveBlocksIndexBuffer@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@ABVC3DText
+00b9e750	-	strong equal 361	?RenderMeshPrimitiveBlocksDegenerateTriangles@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@AB
+00ba1110	-	strong equal 33	?RenderMeshPrimitiveBlocks@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@ABVC3DTextureStages@@
+00ba2350	-	strong equal 9632	?SetupRenderModeShadersAndConstants@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NW4ERenderPassType@@PBVC3DMes
+00ba48f0	strong equal 324	strong equal 324	?SetupStaticBlocksNoMorph@CEnginePrimitiveManagerStaticMeshesBase@@SI_NAAVC3DPrimitive2@@ABVC3DMesh2@@AAVC3DTe
+00ba4a40	-	strong equal 463	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInte
+00ba50a0	-	strong equal 441	?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitive
+00ba5260	-	strong equal 4056	?RenderMeshPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEXAAVCEngineSubPrimitiveStaticMesh@@W4ERenderP
+00ba6240	-	strong equal 2937	?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManagerStaticMeshesBase@@UAE?AW4ERendered@@AAVCEngineInternalPr
+00ba9360	strong differs 297	pick-any equal 613	?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCComp
+00ba95d0	strong differs 288	pick-any equal 597	?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCComposi
+00ba9830	-	pick-any equal 570	?GetReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@KAA_NPBVCGraphicData
+00ba9a70	-	pick-any equal 563	?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDataBank@@_N@Z
+00ba9cb0	-	pick-any equal 403	?GetAppropriateMipmap@CEnginePrimitiveManagerMeshBase@@SIKABVC3DVector@@ABVCMatrix3x4@@ABVC3DPrimitive2@@MPBVC
+00c25970	-	pick-any equal 33	?GetMagnitude@C3DVector@@QBEMXZ
+== 00ba2350
+address	head	kit	function
+00401400	pick-any equal 49	pick-any equal 49	??_I@YGXPAXIHP6EX0@Z@Z
+004038c0	pick-any equal 48	pick-any equal 48	??_H@YGXPAXIHP6EPAX0@Z@Z
+0041a7c0	pick-any equal 31	pick-any equal 31	??0C2DBoxF@@QAE@ABV0@@Z
+0041b9c0	pick-any equal 54	pick-any equal 54	?TouchResource@CResource@@QAEXXZ
+00429880	pick-any equal 105	pick-any equal 105	?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ
+0043e470	pick-any equal 91	pick-any equal 91	??0CRGBFloatColour@@QAE@ABVCRGBColour@@@Z
+0048d940	pick-any equal 58	pick-any equal 58	?GFFloatToLongFloor@@YIJM@Z
+009a0cf0	pick-any equal 79	pick-any equal 79	?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z
+009d8ad0	-	pick-any equal 105	??0CScopedShadersEnable@@QAE@_N0@Z
+009d8b40	-	pick-any equal 66	??1CScopedShadersEnable@@QAE@XZ
+009e1280	pick-any equal 411	pick-any equal 411	?PrepareForRender@CShaderRenderManager@@QAEXK@Z
+00a36ec0	-	pick-any equal 53	??1?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ
+00b38890	-	pick-any equal 22	?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ
+00b66c10	pick-any equal 417	pick-any equal 417	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z
+00b9d670	strong equal 179	strong equal 179	?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z
+00b9e5b0	strong equal 402	strong equal 402	?RenderMeshPrimitiveBlocksIndexBuffer@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@ABVC3DText
+00b9e750	strong equal 361	strong equal 361	?RenderMeshPrimitiveBlocksDegenerateTriangles@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@AB
+00ba1110	pick-any equal 33	strong equal 33	?RenderMeshPrimitiveBlocks@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@ABVC3DTextureStages@@
+00ba2350	strong equal 9632	strong equal 9632	?SetupRenderModeShadersAndConstants@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NW4ERenderPassType@@PBVC3DMes
+00ba48f0	-	strong equal 324	?SetupStaticBlocksNoMorph@CEnginePrimitiveManagerStaticMeshesBase@@SI_NAAVC3DPrimitive2@@ABVC3DMesh2@@AAVC3DTe
+00ba4a40	strong equal 463	strong equal 463	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInte
+00ba50a0	strong equal 441	strong equal 441	?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitive
+00ba5260	strong equal 4056	strong equal 4056	?RenderMeshPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEXAAVCEngineSubPrimitiveStaticMesh@@W4ERenderP
+00ba6240	-	strong equal 2937	?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManagerStaticMeshesBase@@UAE?AW4ERendered@@AAVCEngineInternalPr
+00ba9360	strong equal 613	pick-any equal 613	?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCComp
+00ba95d0	strong equal 597	pick-any equal 597	?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCComposi
+00ba9830	strong equal 570	pick-any equal 570	?GetReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@KAA_NPBVCGraphicData
+00ba9a70	strong equal 563	pick-any equal 563	?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDataBank@@_N@Z
+00ba9cb0	pick-any equal 403	pick-any equal 403	?GetAppropriateMipmap@CEnginePrimitiveManagerMeshBase@@SIKABVC3DVector@@ABVCMatrix3x4@@ABVC3DPrimitive2@@MPBVC
+00c25970	pick-any equal 33	pick-any equal 33	?GetMagnitude@C3DVector@@QBEMXZ
+== 00b38890
+address	head	kit	function
+00b38890	strong equal 22	pick-any equal 22	?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ
+== 009d8ad0
+address	head	kit	function
+009d8ad0	strong equal 105	pick-any equal 105	??0CScopedShadersEnable@@QAE@_N0@Z
+009d8b40	-	pick-any equal 66	??1CScopedShadersEnable@@QAE@XZ
+== 009d8b40
+address	head	kit	function
+009d8b40	strong equal 66	pick-any equal 66	??1CScopedShadersEnable@@QAE@XZ

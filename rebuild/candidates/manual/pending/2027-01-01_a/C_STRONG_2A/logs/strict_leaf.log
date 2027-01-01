@@ -1,0 +1,26 @@
+009d8ad0   RELOCATION_MATCH PASS   CScopedShadersEnable
+00b9e5b0   RELOCATION_MATCH PASS   RenderMeshPrimitiveBlocksIndexBuffer
+00ba4a40   RELOCATION_MATCH PASS   SetupStaticBlocksBlankTextures
+00ba5260   RELOCATION_MATCH PASS   RenderMeshPrimitive
+00ba95d0   RELOCATION_MATCH PASS   GetBumpTexture
+00ba9cb0   RELOCATION_MATCH PASS   GetAppropriateMipmap
+00b9d670   RELOCATION_MATCH PASS   SetupFirstTextures
+00ba1110   RELOCATION_MATCH PASS   RenderMeshPrimitiveBlocks
+00ba9a70   RELOCATION_MATCH PASS   Get2DAlphaMaskTexture
+009d8b40   RELOCATION_MATCH PASS   ~CScopedShadersEnable
+00ba48f0   RELOCATION_MATCH PASS   SetupStaticBlocksNoMorph
+00ba50a0   RELOCATION_MATCH PASS   SetupStaticBlocks
+00ba6240   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00ba6240   RELOCATION_MATCH PASS   RenderPrimitiveToShadowBuffer
+00ba9830   RELOCATION_MATCH PASS   GetReflectionTexture
+00ba2350   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00ba2350   RELOCATION_MATCH PASS   SetupRenderModeShadersAndConstants
+00b9e750   RELOCATION_MATCH PASS   RenderMeshPrimitiveBlocksDegenerateTriangles
+00ba9360   RELOCATION_MATCH PASS   GetDiffuseTexture
+00b38890   RELOCATION_MATCH PASS   PeekSceneData
+00b9e750   RELOCATION_MATCH PASS   RenderMeshPrimitiveBlocksDegenerateTriangles
+00ba9360   RELOCATION_MATCH PASS   GetDiffuseTexture
+00b9d670   RELOCATION_MATCH PASS   SetupFirstTextures
+00ba1110   RELOCATION_MATCH PASS   RenderMeshPrimitiveBlocks
+00ba9a70   RELOCATION_MATCH PASS   Get2DAlphaMaskTexture
+strict leaf + headers: 23 / 23 MATCH or RELOCATION_MATCH with PASS

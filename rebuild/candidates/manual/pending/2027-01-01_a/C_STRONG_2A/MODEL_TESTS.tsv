@@ -1,0 +1,4 @@
+# address	test	why
+00ba5260	HEAD	its function does not change; the file gains the other functions of the unit; the test is a model that does not run the object
+00ba2350	HEAD	text and own function unchanged; the file that the row includes changes; the test is a model that does not run the object
+00ba6240	HEAD	its function does not change, it comes from the unit in 0x00BA5260; the test is a model that does not run the object
