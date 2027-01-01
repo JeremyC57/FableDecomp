@@ -14,8 +14,8 @@
 //   SDK names; no PDB data symbols).
 // Shape: the SDK body verbatim. It matches only as a TU-local `static __declspec(noinline)` with a same-TU caller (as in
 //   ImeUi.cpp): declared extern __stdcall it compiles to 330 bytes (g_hklCurrent in eax, dwId loaded late). The caller here
-//   is a reduced stand-in for ImeUi.cpp's static GetReadingString 0x00CB4340 (the PDB name sets list it; GetImeId first,
-//   then this call); only the GetReadingWindowOrientation leaf is graded.
+//   (ImeUi_GetReadingWindowOrientation_caller) is a reduced stand-in for ImeUi.cpp's GetReadingString 0x00CB4340 (the PDB name
+//   sets list it; GetImeId first, then this call); only the GetReadingWindowOrientation leaf is graded.
 struct HKL__ { int unused; };   typedef HKL__* HKL;
 struct HKEY__ { int unused; };  typedef HKEY__* HKEY;
 typedef unsigned long DWORD;
@@ -79,9 +79,9 @@ static __declspec(noinline) void __stdcall GetReadingWindowOrientation(DWORD dwI
     }
 }
 
-// Reduced stand-in for ImeUi.cpp's GetReadingString (0x00CB4340, static in retail; hWnd on the stack): it gives the static
-// above its same-TU caller. Not part of the graded leaf.
-void __stdcall GetReadingString(HWND hWnd)
+// Reduced stand-in for ImeUi.cpp's GetReadingString (0x00CB4340, its own row), which calls the static above. It is no function of
+// Fable.exe; it is here only so that VC7.1 chooses the static's registers as in the original. Descriptive name.
+void __stdcall ImeUi_GetReadingWindowOrientation_caller(HWND hWnd)
 {
     DWORD dwId = GetImeId();
     if (!dwId)

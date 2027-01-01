@@ -1,0 +1,1 @@
+$S/land_a_C_STRONG_1C/lv/00/cb/00cb2f80/00cb2f80.obj $S/land_a_C_STRONG_1C/lv/00/cb/00cb3420/00cb3420.obj

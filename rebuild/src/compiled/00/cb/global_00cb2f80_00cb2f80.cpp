@@ -150,7 +150,10 @@ extern bool g_bInitialized,g_bImeEnabled;
 extern DWORD g_dwIMELevel;
 void DrawCompositionString(bool);
 void DrawCandidateList();
-void ImeUi_RenderUI(bool bDrawCompAttr,bool bDrawOtherUi) {
+
+// Reduced stand-in for ImeUi.cpp's ImeUi_RenderUI (0x00CB38E0, its own row), which calls the static above. It is no function of
+// Fable.exe; it is here only so that VC7.1 chooses the static's registers as in the original. Descriptive name.
+void ImeUi_DrawImeIndicator_caller(bool bDrawCompAttr,bool bDrawOtherUi) {
  if(!g_bInitialized || !g_bImeEnabled || !g_CaretInfo.pFont)return;
  if(!bDrawCompAttr && !bDrawOtherUi)return;
  if(g_dwIMELevel==2) { if(!bDrawOtherUi)return; }

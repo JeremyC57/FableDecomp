@@ -1,0 +1,1 @@
+$S/land_a_C_STRONG_1C/own_head/00cb2f80.obj $S/land_a_C_STRONG_1C/own_head/00cb3420.obj

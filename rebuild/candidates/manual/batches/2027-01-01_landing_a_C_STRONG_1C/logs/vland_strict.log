@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00cb2f80   RELOCATION_MATCH PASS   DrawImeIndicator
+
+WINS: 1
+  00cb2f80 RELOCATION_MATCH _global::?DrawImeIndicator@@YIXXZ
+addr       parity           behav  name
+00cb3420   RELOCATION_MATCH PASS   GetReadingWindowOrientation
+
+WINS: 1
+  00cb3420 RELOCATION_MATCH _global::?GetReadingWindowOrientation@@YGXK@Z

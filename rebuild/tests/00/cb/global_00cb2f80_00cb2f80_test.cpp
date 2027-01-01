@@ -253,7 +253,7 @@ extern bool g_bInitialized,g_bImeEnabled;
 extern DWORD g_dwIMELevel;
 void DrawCompositionString(bool);
 void DrawCandidateList();
-void ImeUi_RenderUI(bool bDrawCompAttr,bool bDrawOtherUi) {
+void ImeUi_DrawImeIndicator_caller(bool bDrawCompAttr,bool bDrawOtherUi) {
  if(!g_bInitialized || !g_bImeEnabled || !g_CaretInfo.pFont)return;
  if(!bDrawCompAttr && !bDrawOtherUi)return;
  if(g_dwIMELevel==2) { if(!bDrawOtherUi)return; }
