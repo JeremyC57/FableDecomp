@@ -1,0 +1,22 @@
+# leaf ??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	0049cf80	b,c	pickany	43	43	n	n	??0CRightHandedSet@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DOrientationInterpolator@@UAE@XZ
+EQ	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0C3DAnimationBlendState@@QAE@ABV0@@Z
+NEQ	NEQ	004c2df0	b	pickany	5	35	n	n	??1C3DAnimationBlendState@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@@Z
+NEQ	NEQ	004c2e90	b	pickany	27	81	n	n	??1C3DAnimationInterpolator@@UAE@XZ
+EQ	EQ	0041a7c0	b,c	pickany	31	31	n	n	??0C2DBoxF@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Set@CMeshTint@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CEnginePrimitive@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C3DBoundingSphere@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	??0C3DOrientationInterpolator@@QAE@ABV0@@Z
+EQ	EQ	004c2130	b,c	pickany	30	30	n	y	??_GC3DOrientationInterpolator@@UAEPAXI@Z
+NEQ	NEQ	004c3cd0	b,c	pickany	30	56	n	y	??_GC3DAnimationBlendState@@UAEPAXI@Z
+NEQ	NEQ	004c3d10	c	pickany	48	30	n	y	??_GC3DAnimationInterpolator@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CMeshTint@@QAE@ABVCRGBColour@@@Z
+NOADDR	NOADDR	-	-	strong	65	-	n	n	?EmitAnimatingMeshConstructor@?A0xc080a95f@@YAXPAXABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@VCRGBColour@@@Z

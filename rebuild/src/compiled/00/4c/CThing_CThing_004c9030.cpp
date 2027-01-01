@@ -8,7 +8,8 @@
 //   ?NoThings@CThing@@2JA, one PDB set).
 // Port (agent BEH19 rsC; closes no T3 line): was a local model of CClass, CCharString, bitset, CVectorMap, list, CDefPointer and a padded CThing with
 //   the stand-in global g_thingCount; now on engine/CThing.h (members in declaration order, the four flag bytes end the init list).
-// STLP_LIST_DTOR_IN_LIST: the TU's pick-any ~list<CTCBase*> copy is retail's 62-byte body (0x004CC220, clear + free inline), not a jmp.
+// CONSOLE_COMMENT_LIST_OWNER_PASS29 (clear and free expanded in ~_List_base): the TU's pick-any copies of ~list<CTCBase*> and of ~_List_base<CTCBase*>
+//   are both retail's 62-byte body (0x004CC220). STLP_LIST_DTOR_IN_LIST, used before, gave ~list that body but left ~_List_base empty.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCLASS_CTOR
@@ -23,7 +24,7 @@
 #define FABLE_RETAIL_CCLASSFACTORY
 #define FABLE_RETAIL_CTHINGMANAGER
 #define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
+#define FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29
 #define FABLE_RETAIL_STLP_BITSET_CTOR
 #define FABLE_RETAIL_CVECTORMAP_CTOR
 #include "fable_string.h"

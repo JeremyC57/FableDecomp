@@ -1,5 +1,5 @@
 // std::vector::_M_fill_insert(CDefPointer<const CThingBaseDef>* pos, size_type n, const CDefPointer<const CThingBaseDef>& x) -- STLport fill-insert of n add-ref'd copies of a thing-def pointer at pos: shift in place when the capacity suffices, else grow through _M_insert_overflow
-// Leaf: ?_M_fill_insert@
+// Leaf: ?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@IABV3@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0076B950, length 288 bytes (thiscall, `ret 0Ch`).
 // Identity: the catalog label "Vector_Resize_IVCountedPointer" is descriptive. The only caller is vector::resize
 //   0x0076BF80 (CTCObjectAugmentations' TU); the growth callee is the landed vector<CDefPointer<const CThingBaseDef> >
@@ -39,13 +39,17 @@ public:
     }
     CDefPointer& operator=(const CDefPointer& other)
     {
-        CDefPointeeBase* old = Object;
-        if (old)
-            if (--old->m_refCount == 0)
-                old->Destroy();
-        Object = other.Object;
-        if (Object)
-            ++Object->m_refCount;
+        if (Object != other.Object) {
+            CDefPointeeBase* old = Object;
+            if (old) {
+                if (--old->m_refCount == 0)
+                    old->Destroy();
+                Object = 0;
+            }
+            Object = other.Object;
+            if (Object)
+                ++Object->m_refCount;
+        }
         return *this;
     }
 };

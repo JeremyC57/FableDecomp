@@ -1,0 +1,12 @@
+rc=145 LNK2005/LNK1169 lines=11
+004bc750.obj : error LNK2005: "public: virtual __thiscall C3DMeshObject::~C3DMeshObject(void)" (??1C3DMeshObject@@UAE@XZ) already defined in 004bc4f0.obj
+004bd160.obj : error LNK2005: "public: virtual __thiscall C3DMeshObject::~C3DMeshObject(void)" (??1C3DMeshObject@@UAE@XZ) already defined in 004bc4f0.obj
+004c3200.obj : error LNK2005: "public: virtual __thiscall C3DMeshObject::~C3DMeshObject(void)" (??1C3DMeshObject@@UAE@XZ) already defined in 004bc4f0.obj
+004c3250.obj : error LNK2005: "public: virtual __thiscall C3DMeshObject::~C3DMeshObject(void)" (??1C3DMeshObject@@UAE@XZ) already defined in 004bc4f0.obj
+004c3250.obj : error LNK2005: "public: __thiscall C3DMeshObject::C3DMeshObject(void)" (??0C3DMeshObject@@QAE@XZ) already defined in 004c31e0.obj
+00550940.obj : error LNK2005: "public: __thiscall CEnginePrimitive2DStaticMesh::CEnginePrimitive2DStaticMesh(unsigned __int64,unsigned long,class C2DBoxF const &,class C3DOrientationInterpolator const &,enum EEngineInterpolationSet,unsigned char,class CRGBColour)" (??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z) already defined in 005502e0.obj
+004cd3e0.obj : error LNK2005: "protected: static void __fastcall CThing::operator delete(void *)" (??3CThing@@KIXPAX@Z) already defined in 004c9030.obj
+004cd3e0.obj : error LNK2005: "protected: __thiscall CThing::CThing(unsigned long)" (??0CThing@@IAE@K@Z) already defined in 004c9030.obj
+005508b0.obj : error LNK2005: "public: __thiscall CEnginePrimitive2DStaticMesh::CEnginePrimitive2DStaticMesh(unsigned __int64,unsigned long,class C2DBoxF const &,class C3DOrientationInterpolator const &,enum EEngineInterpolationSet,unsigned char,class CRGBColour)" (??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z) already defined in 005502e0.obj
+005508b0.obj : error LNK2005: "public: virtual void __thiscall NUISystem::CMesh::Draw(class CIEngine &,class CEnginePrimitiveHandle *,long,long *,class NUISystem::CComponent *)" (?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z) already defined in 005502e0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_USED_7\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

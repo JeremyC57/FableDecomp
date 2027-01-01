@@ -1,0 +1,9 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 27957 landed candidate objects
+orphan check: preprocessor cache 30218 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27957 hits (2262 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0C3DMeshObject@@QAE@XZ: 12 landed objects define or reference it, 12 not cleared
+  ??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CRenderTarget@@QAE@XZ: 19 landed objects define or reference it, 19 not cleared
+  ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z: 11 landed objects define or reference it, 11 not cleared
+  ??1C3DMeshObject@@UAE@XZ: 13 landed objects define or reference it, 13 not cleared

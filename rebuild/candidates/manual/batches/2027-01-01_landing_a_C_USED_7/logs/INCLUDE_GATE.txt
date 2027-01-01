@@ -1,0 +1,5 @@
+includer	004cd3e0	rebuild/src/compiled/00/4c/CThing_scalardeletingdestructor_004cd3e0.cpp	../src/compiled/00/4c/CThing_CThing_004c9030.cpp	rebuild/src/compiled/00/4c/CThing_CThing_004c9030.cpp	carried
+includer	005508b0	rebuild/src/compiled/00/55/C3DAnimationState_ScalarDeletingDestructor_005508b0.cpp	../src/compiled/00/55/NUISystemCMesh_Draw_005502e0.cpp	rebuild/src/compiled/00/55/NUISystemCMesh_Draw_005502e0.cpp	carried
+includer	00550a70	rebuild/src/compiled/00/55/CEnginePrimitive2DAnimatingMesh_CEnginePrimitive2DAnimatingMesh_00550a70.cpp	../src/compiled/00/55/NUISystemCMesh_Draw_005502e0.cpp	rebuild/src/compiled/00/55/NUISystemCMesh_Draw_005502e0.cpp	carried
+includer	00550940	rebuild/src/compiled/00/55/CEnginePrimitive2DStaticMesh_CEnginePrimitive2DStaticMesh_00550940.cpp	../src/compiled/00/55/NUISystemCMesh_Draw_005502e0.cpp	rebuild/src/compiled/00/55/NUISystemCMesh_Draw_005502e0.cpp	carried
+include_gate: 19 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 10 src/compiled include(s) checked in 38 file(s)

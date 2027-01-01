@@ -1,0 +1,1 @@
+OUTSIDE	0x004C31E0 selection 1 -> 2 (pickany) v 0x0076E2F0 (pickany): ??0C3DMeshObject@@QAE@XZ [comdat_cmp DIFFERENT from the home; 0x0076E2F0's include closure holds no kit file, so the copy is HEAD's: pre-existing, listed; unreferenced]

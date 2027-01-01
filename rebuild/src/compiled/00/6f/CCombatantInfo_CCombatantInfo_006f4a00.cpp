@@ -114,6 +114,7 @@ public:
     long                               AttackPatternIndex;       // +0x34
     long                               FrameForNextInstruction;  // +0x38
     CDefendingCombatantInfo() { }
+    ~CDefendingCombatantInfo();                             // 0x006F48A0
 };
 
 class CCombatSequenceBase;

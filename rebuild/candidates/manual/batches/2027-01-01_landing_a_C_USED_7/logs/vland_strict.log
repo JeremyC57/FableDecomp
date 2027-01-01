@@ -1,0 +1,22 @@
+addr       parity           behav  name
+004c9030   RELOCATION_MATCH PASS   CThing
+004cd3e0   WARN STANDIN_LEAF ??_GCThing@@MAEPAXI@Z (catalog CThing::`scalar_deleting_destructor'; names another function)
+004cd3e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  004c9030 RELOCATION_MATCH CThing::??0CThing@@IAE@K@Z
+  004cd3e0 RELOCATION_MATCH CThing::??_GCThing@@MAEPAXI@Z
+addr       parity           behav  name
+005502e0   RELOCATION_MATCH PASS   Draw
+005508b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  005502e0 RELOCATION_MATCH NUISystem::CMesh::?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+  005508b0 RELOCATION_MATCH C3DAnimationState::??_GC3DAnimationState@@UAEPAXI@Z
+addr       parity           behav  name
+00550940   RELOCATION_MATCH PASS   CEnginePrimitive2DStaticMesh
+00550a70   RELOCATION_MATCH PASS   CEnginePrimitive2DAnimatingMesh
+
+WINS: 2
+  00550940 RELOCATION_MATCH CEnginePrimitive2DStaticMesh::??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z
+  00550a70 RELOCATION_MATCH CEnginePrimitive2DAnimatingMesh::??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z

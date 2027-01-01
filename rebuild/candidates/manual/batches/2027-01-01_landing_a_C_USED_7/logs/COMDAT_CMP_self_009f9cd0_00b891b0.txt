@@ -1,0 +1,9 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	f9f78f8c315690520a254c0975297cd8dbd62008	f9f78f8c315690520a254c0975297cd8dbd62008	same
+relocs	3	3	same
+  reloc	+4	type 20	??0CBaseClass@@QAE@XZ
+  reloc	+a	type 6	??_7CRenderTarget@@6B@
+  reloc	+17	type 6	??_7CSurface@@6B@
+IDENTICAL

@@ -13,55 +13,8 @@
 // +8 Mesh = CCountedPointer<C3DMeshStats const> {object +8, count block +0xC}. The empty virtual
 // destructor restores the vtable, runs Mesh's inline ~CCountedPointer (decrement the shared block,
 // destroy + delete at zero, null both fields), then CBaseClass::~CBaseClass; the deleting flavour frees `this`
-// when bit 0 of the flag is set. Only the members the body touches are modelled.
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-};
-
-struct CCountedPointer {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-class C3DMeshInfo;
-
-class C3DMeshObject : public CBaseClass { public:
-    C3DMeshInfo*    MeshInfo;              // +0x4
-    CCountedPointer Mesh;                  // +0x8  CCountedPointer<C3DMeshStats const>
-    unsigned char   _rest[0x78 - 0x10];    // +0x10 PositionMatrix .. Scale (not touched here)
-    virtual ~C3DMeshObject();
-};
-
-// The empty virtual destructor is defined out of line: VC7.1 then inlines it (and the member's
-// ~CCountedPointer) into the deleting destructor; an in-class `{ }` body made the deleting destructor
-// call ~CCountedPointer out of line instead (tried: DIFFER).
-C3DMeshObject::~C3DMeshObject()
-{
-}
-
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
-namespace {
-void* MakeOne()
-{
-    return new C3DMeshObject;
-}
-}
+// when bit 0 of the flag is set.
+// Option S thin row (owner ruling 2026-11-24): Ego_r.pdb has this function in tc_graphic_appearance.obj beside the constructor 0x004C31E0 and the destructor 0x004C3200.
+//   The landed unit 0x004BC800 of that file (CTCGraphicAppearance::GetPositionMatrix) emits all three as pick-any COMDATs whose bytes and relocations equal
+//   retail's; it is included below with no code of its own, and compiled with that unit's catalog flags.
+#include "../src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_GetPositionMatrix_004bc800.cpp"

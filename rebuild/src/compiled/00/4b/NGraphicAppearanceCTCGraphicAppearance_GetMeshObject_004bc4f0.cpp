@@ -61,7 +61,8 @@ public:
     C3DMeshObject& operator=(const C3DMeshObject& other);   // 0x004C3380
     virtual ~C3DMeshObject();
 };
-C3DMeshObject::~C3DMeshObject()
+// Defined in the class (FableWin.pdb, lib_3d_mesh_object.hpp line 27): `inline`, a pick-any copy equal to its home 0x004C3200; was a second strong definition.
+inline C3DMeshObject::~C3DMeshObject()
 {
 }
 

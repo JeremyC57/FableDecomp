@@ -81,7 +81,8 @@ inline C3DAnimationInterpolator::C3DAnimationInterpolator(const C3DAnimationBlen
 {
 }
 
-CEnginePrimitive2DStaticMesh::CEnginePrimitive2DStaticMesh(unsigned __int64 uid, unsigned long mesh_index, const C2DBoxF& clip_box,
+// Defined in the class (FableWin.pdb, engine_primitive.hpp line 1256): `inline`, a pick-any copy, which the thin rows 0x00550940 and 0x00550A70 take from here; was a second strong definition.
+inline CEnginePrimitive2DStaticMesh::CEnginePrimitive2DStaticMesh(unsigned __int64 uid, unsigned long mesh_index, const C2DBoxF& clip_box,
     const C3DOrientationInterpolator& orient, EEngineInterpolationSet interp_set, unsigned char alpha, CRGBColour tint_colour)
     : CEnginePrimitive(ENGINE_PRIMITIVE_2D_STATIC_MESH, uid, interp_set), MeshIndex(mesh_index), ClipBox(clip_box),
       Alpha(alpha), Orientation(orient), BoundingSphere(C3DVector(0, 0, 0), -1), TintColour(tint_colour)

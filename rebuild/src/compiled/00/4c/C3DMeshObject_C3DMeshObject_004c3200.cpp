@@ -11,32 +11,7 @@
 // Callees: operator delete 0x00BFE9BC, the info block's DeleteFunc through +4, CBaseClass::~CBaseClass 0x0099A2E0.
 // Shape: empty user destructor; the Mesh member's inline CCountedPointer dtor (engine/CCountedPointer.h). The matrices are
 //   trivially destructible.
-// Layout: local C3DMeshObject (no engine header exists) over engine/CBaseClass.h; CMatrix3x4 is an opaque local (its
-//   union members are not modelled; trivially destructible).
-void __cdecl operator delete(void* block);              // 0x00BFE9BC
-#include "engine/CCountedPointer.h"
-#include "engine/CBaseClass.h"
-
-class C3DMeshInfo;
-class C3DMeshStats;
-
-class CMatrix3x4 {                                      // Ego_r: 48 bytes, union of E11..E43 and row vectors
-public:
-    float E11, E12, E13, E21, E22, E23, E31, E32, E33, E41, E42, E43;
-};
-
-class C3DMeshObject : public CBaseClass {                // vtable 0x01239860, 0x78 bytes
-public:
-    C3DMeshObject();
-    virtual ~C3DMeshObject();
-    C3DMeshInfo* MeshInfo;                               // +0x04
-    CCountedPointer<const C3DMeshStats> Mesh;            // +0x08
-    CMatrix3x4 PositionMatrix;                           // +0x10
-    bool InversePositionMatrixSetup;                     // +0x40
-    CMatrix3x4 InversePositionMatrix;                    // +0x44
-    float Scale;                                         // +0x74
-};
-
-C3DMeshObject::~C3DMeshObject()
-{
-}
+// Option S thin row (owner ruling 2026-11-24): Ego_r.pdb has this function in tc_graphic_appearance.obj beside the constructor 0x004C31E0 and the deleting destructor 0x004C3250.
+//   The landed unit 0x004BC800 of that file (CTCGraphicAppearance::GetPositionMatrix) emits all three as pick-any COMDATs whose bytes and relocations equal
+//   retail's; it is included below with no code of its own, and compiled with that unit's catalog flags.
+#include "../src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_GetPositionMatrix_004bc800.cpp"

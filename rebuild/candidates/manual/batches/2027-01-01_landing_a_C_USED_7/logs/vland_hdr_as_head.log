@@ -1,0 +1,64 @@
+addr       parity           behav  name
+004bc4f0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+004bc4f0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004bc4f0   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004bc4f0   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+004bc4f0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+004bc4f0   RELOCATION_MATCH PASS   GetMeshObject
+004c31e0   RELOCATION_MATCH PASS   C3DMeshObject
+0053dcd0   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0053dcd0   RELOCATION_MATCH PASS   AddThingActionParam
+006f4a00   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006f4a00   WARN SHARED_HEADER_AVAILABLE CDefendingCombatantInfo (engine/CDefendingCombatantInfo.h)
+006f4a00   WARN SHARED_HEADER_AVAILABLE CAttackingCombatantInfo (engine/CAttackingCombatantInfo.h)
+006f4a00   WARN SHARED_HEADER_AVAILABLE CCombatantInfo (engine/CCombatantInfo.h)
+006f4a00   RELOCATION_MATCH PASS   CCombatantInfo
+009f9cd0   RELOCATION_MATCH PASS   CRenderTarget
+
+WINS: 5
+  004bc4f0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?GetMeshObject@CTCGraphicAppearance@NGraphicAppearance@@IBEXABVCMeshInfo@2@MAAVC3DMeshObject@@@Z
+  004c31e0 RELOCATION_MATCH C3DMeshObject::??0C3DMeshObject@@QAE@XZ
+  0053dcd0 RELOCATION_MATCH NUISystem::CMenuEntry::?AddThingActionParam@CMenuEntry@NUISystem@@UAEXJ@Z
+  006f4a00 RELOCATION_MATCH CCombatantInfo::??0CCombatantInfo@@QAE@XZ
+  009f9cd0 RELOCATION_MATCH CRenderTarget::??0CRenderTarget@@QAE@XZ
+addr       parity           behav  name
+004bc750   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004bc750   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004bc750   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+004bc750   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004bc750   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004bc750   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004bc750   RELOCATION_MATCH PASS   GetRenderMeshObject
+004c3200   RELOCATION_MATCH PASS   ~C3DMeshObject
+0053dd50   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0053dd50   RELOCATION_MATCH PASS   AddUIActionParam
+0076b950   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+0076b950   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0076b950   RELOCATION_MATCH PASS   _M_fill_insert
+00a36e70   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00a36e70   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a36e70   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a36e70   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+00a36e70   RELOCATION_MATCH PASS   C3DMeshObject
+
+WINS: 5
+  004bc750 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?GetRenderMeshObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NAAVC3DMeshObject@@ABVC3DVector@@ABVCRightHandedSet@@@Z
+  004c3200 RELOCATION_MATCH C3DMeshObject::??1C3DMeshObject@@UAE@XZ
+  0053dd50 RELOCATION_MATCH NUISystem::CMenuEntry::?AddUIActionParam@CMenuEntry@NUISystem@@UAEXPAVCActionParam@2@@Z
+  0076b950 RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@IABV3@@Z
+  00a36e70 RELOCATION_MATCH C3DMeshObject::??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z
+addr       parity           behav  name
+004bd160   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004bd160   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004bd160   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+004bd160   RELOCATION_MATCH PASS   GetMeshObjectAssumingObjectAt
+004c3250   WARN STANDIN_LEAF ??_GC3DMeshObject@@UAEPAXI@Z (catalog C3DMeshObject::ScalarDeletingDestructor; names another function)
+004c3250   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00550a70   RELOCATION_MATCH PASS   CEnginePrimitive2DAnimatingMesh
+00905330   RELOCATION_MATCH PASS   CScriptGameResourceObjectScriptedThingBase
+
+WINS: 4
+  004bd160 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?GetMeshObjectAssumingObjectAt@CTCGraphicAppearance@NGraphicAppearance@@IBEXABVCMeshInfo@2@ABVC3DVector@@ABVCRightHandedSet@@AAVC3DMeshObject@@@Z
+  004c3250 RELOCATION_MATCH C3DMeshObject::??_GC3DMeshObject@@UAEPAXI@Z
+  00550a70 RELOCATION_MATCH CEnginePrimitive2DAnimatingMesh::??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z
+  00905330 RELOCATION_MATCH CScriptGameResourceObjectScriptedThingBase::??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z

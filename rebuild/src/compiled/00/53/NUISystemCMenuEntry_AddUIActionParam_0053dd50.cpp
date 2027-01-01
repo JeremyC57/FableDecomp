@@ -45,6 +45,7 @@ public:
         n->_M_prev = n;
         _M_node._M_data = n;
     }
+    ~_List_base();                                   // 0x0042AB1C here: clear(), then the sentinel is freed
 };
 template <class T,class A=allocator<T> > class list : public _List_base<T,A> {
 public:

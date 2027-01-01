@@ -238043,6 +238043,7 @@ $catalog = @(
         Module = 'CEnginePrimitive2DStaticMesh'
         Source = '00/55/CEnginePrimitive2DStaticMesh_CEnginePrimitive2DStaticMesh_00550940.cpp'
         TestSource = '00/55/CEnginePrimitive2DStaticMesh_CEnginePrimitive2DStaticMesh_00550940_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
         PassPattern = '00550940_TEST PASS'
     }
     [pscustomobject]@{
@@ -248134,6 +248135,7 @@ $catalog = @(
         Module = 'CEnginePrimitive2DAnimatingMesh'
         Source = '00/55/CEnginePrimitive2DAnimatingMesh_CEnginePrimitive2DAnimatingMesh_00550a70.cpp'
         TestSource = '00/55/CEnginePrimitive2DAnimatingMesh_CEnginePrimitive2DAnimatingMesh_00550a70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
         PassPattern = '00550a70_TEST PASS'
     }
     [pscustomobject]@{

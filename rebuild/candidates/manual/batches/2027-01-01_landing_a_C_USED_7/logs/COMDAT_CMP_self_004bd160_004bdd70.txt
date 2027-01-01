@@ -1,0 +1,9 @@
+selection	2	2	same
+size	66	66	same
+value	0	0	same
+bytes	98914a176822e79f09309535544ea72fa8d5a59e	98914a176822e79f09309535544ea72fa8d5a59e	same
+relocs	3	3	same
+  reloc	+5	type 6	??_7C3DMeshObject@@6B@
+  reloc	+25	type 20	??3@YAXPAX@Z
+  reloc	+3e	type 20	??1CBaseClass@@UAE@XZ
+IDENTICAL

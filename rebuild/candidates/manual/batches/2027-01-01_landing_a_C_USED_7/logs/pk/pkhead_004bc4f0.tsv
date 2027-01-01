@@ -1,0 +1,5 @@
+# leaf ?GetMeshObject@CTCGraphicAppearance@NGraphicAppearance@@IBEXABVCMeshInfo@2@MAAVC3DMeshObject@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointer@@QAE@XZ
+EQ	EQ	004c3200	b	strong	66	66	n	n	??1C3DMeshObject@@UAE@XZ
+EQ	EQ	004c3250	c	pickany	87	87	n	y	??_GC3DMeshObject@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ

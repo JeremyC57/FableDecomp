@@ -39,6 +39,7 @@ class C3DMeshObject : public CBaseClass { public:
     float           Scale;                 // +0x74
 
     C3DMeshObject(const C3DMeshInfo* pMeshInfo, const C3DVector& position, const CRightHandedSet& orientation, float scale);
+    virtual ~C3DMeshObject();                                                                          // 0x004C3200: gives Mesh back
     void SetMesh(const C3DMeshInfo* pMeshInfo);                                                        // 0x00A36010
     void SetPositionMatrix(const C3DVector& position, const CRightHandedSet& orientation, float scale); // 0x00A357B0
 };

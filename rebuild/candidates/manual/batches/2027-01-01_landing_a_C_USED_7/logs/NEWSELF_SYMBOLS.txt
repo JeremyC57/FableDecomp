@@ -1,0 +1,5 @@
+??0C3DMeshObject@@QAE@XZ
+??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z
+??0CRenderTarget@@QAE@XZ
+??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+??1C3DMeshObject@@UAE@XZ

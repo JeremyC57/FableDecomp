@@ -1,0 +1,9 @@
+??0CRenderStateScopedCaptureBlock@@QAE@XZ
+??0CSurface@@QAE@XZ
+??1CRenderStateScopedCaptureBlock@@QAE@XZ
+??1CSurface@@UAE@XZ
+?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+?GetRenderTarget@CDisplayManager@@QAE?AVCRenderTarget@@XZ
+?GetViewport@CDisplayManager@@QBEABVC2DBoxI@@XZ
+?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z

@@ -1,0 +1,1 @@
+00a36e70 (owner) same verdict as its HEAD object
