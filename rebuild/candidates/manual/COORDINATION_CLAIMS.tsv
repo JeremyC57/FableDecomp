@@ -6865,3 +6865,4 @@ date	account	item	kind	status	note
 2027-01-01	A	00495fe0,004963a0	naming	claimed	small kit (ED7): names of the save and profile lists
 2027-01-01	A	00494520,00494680,00494770,004944c0,engine/CFrontendGameComponent.h	naming	claimed	C_FRONTEND_1 (ED7): one unit with 0x004963A0, no strong doubles
 2027-01-01	A	00cd3f50	naming	claimed	ED6: its stand-in copy of vector<CWideString>::operator= 0x00433DF0 never makes room
+2027-01-01	A	0121a935,0121a952,0121a96f,0121a98c,0121a9a9,0121a9c6,0121a9e3,0121aa00,0121aa1d,0121aa3a,0121aa57,0121aa74,0121aa91,0121aaae,01228f25,01228f2f,01228f39,01228f43,01228f4d,01228f57,01228f61,01228f6b,01228f75,01228f7f,01228f89,01228f93,01228f9d,01228fa7	naming	claimed	C_TRADE_1 (ED7): start-up and exit functions of the fourteen name strings of tc_inventory_trade.cpp
