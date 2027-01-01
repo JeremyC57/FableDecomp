@@ -16953,3 +16953,8 @@ Ten used copies keep another form, read beside Fable.exe and found to do the sam
 
 A->C: C_UISTATE_1 landed as 67311454bf (full gate passed): 0x00429CFB 0x005FF190 0x005461D0 0x00546D90. 0x00429CFB is operator++ of the iterator of map<unsigned long, NUISystem::CUIState>, 0x004292C0 has only its name _Rb_global<bool>::_M_increment. Every copy in the four objects with a known address equals Fable.exe. The behaviour of the old copies was not compared, except operator++ (the same).
 Addresses with more than one name: 3. 0x00A01B50 waits for the GetPItem wave, which the owner saved for later; 0x00BFEA30 and 0x00BFEED8 are library functions and keep two names.
+
+## 2027-01-01 14:08 UTC A: C_ZTREES_1 landed: trees.c of zlib is one unit (A->C)
+
+A->C: C_ZTREES_1 landed as e16e707a94 (full gate passed): trees.c of zlib 1.2.1 is one unit in the row of 0x00C057D0, compiled as C with /GS; the other 17 rows from 0x00C03EE0 to 0x00C055D0 include it. 24 of the 43 strong doubles that stood before their home are gone with it (_tr_flush_block in eleven rows, which read strm->data_type, and _tr_align in thirteen). Packed bytes equal those of Fable.exe's functions in 90 runs, with zlib's own files for the parts outside the unit.
+Fable.exe has z_deflateParams at 0x00C01C00 (904 bytes, name in FableWin.pdb) without a row; nothing calls it. It is left for the owner's decision on uncalled functions.
