@@ -6818,3 +6818,4 @@ date	account	item	kind	status	note
 2027-01-01	A	libpk/PKCTRRedblackMap.h,libpk/PKCDefaultFileManager.h	naming	claimed	C_STRONG_1 (ED7): guarded declarations for 0x00C1A370
 2027-01-01	A	00cb48a0,00cb38e0,00cb4340,00cb2590	naming	released	not needed: C_STRONG_1C renames the two reduced callers in 00cb2f80 and 00cb3420 instead
 2027-01-01	A	00cb2f80,00cb3420	naming	claimed	C_STRONG_1C (ED7)
+2027-01-01	A	005c3e91,005c47d5,005c4f42,005c574e,005c5f11,0087e5c0,01216f40,01216f48,01217080,01217088	naming	claimed	C_USED_3A (ED6): weapon inventory unit and rows that include a changed file
