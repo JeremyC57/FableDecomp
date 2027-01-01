@@ -1,0 +1,29 @@
+## objects of the kit
+0059d270
+   PASS with object
+0059ed42
+   PASS with object
+0059fee3
+   PASS with object
+005eeff2
+   PASS with object
+00803d60
+   PASS with object
+5 {'PASS with object': 5}
+## objects of the head
+  TEST OUTPUT 0059d270: exit code 1, wanted '0059d270_TEST PASS', stdout 'end of an action with 1 parameters: number 0, type 3, was deleted 0 times\n0059d270_TEST FAIL\n', stderr ''
+0059d270
+   FAIL with object
+  TEST OUTPUT 0059ed42: exit code 1, wanted '0059ed42_TEST PASS', stdout 'end of an action with 1 parameters: number 0, type 3, was deleted 0 times\n0059ed42_TEST FAIL\n', stderr ''
+0059ed42
+   FAIL with object
+  TEST OUTPUT 0059fee3: exit code 1, wanted '0059fee3_TEST PASS', stdout 'end of an action with 1 parameters: number 0, type 3, was deleted 0 times\n0059fee3_TEST FAIL case 0: parameters of a released action\n', stderr ''
+0059fee3
+   FAIL with object
+  TEST OUTPUT 005eeff2: exit code 1, wanted '005eeff2_TEST PASS', stdout 'end of an action with 1 parameters: number 0, type 3, was deleted 0 times\nFAIL parameters of a released action\n', stderr ''
+005eeff2
+   FAIL with object
+  TEST OUTPUT 00803d60: exit code 1, wanted '00803d60_TEST PASS', stdout 'point 0 at the edge, behind the camera: seen\n00803d60_TEST FAIL\n', stderr ''
+00803d60
+   FAIL with object
+5 {'FAIL with object': 5}

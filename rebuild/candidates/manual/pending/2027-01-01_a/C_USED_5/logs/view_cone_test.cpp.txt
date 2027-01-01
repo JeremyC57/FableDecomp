@@ -1,0 +1,132 @@
+// Behaviour test for CTCTargetingPlayer::UpdateProjectileTargeting (0x00803D60): a copy of the row's logic over a small model of the
+// camera, the thing search (Bind5 of IsInFOV, IsNot(parent), !In2DRange(eye, |parent-eye|2D), !ShotFiredByParent, Viable) and the
+// line of sight, checking the candidate filter, TargetedPos and the projectile-target update rules.
+#include <cstdio>
+#include <cmath>
+struct V{float X,Y,Z;V(){}V(float x,float y,float z):X(x),Y(y),Z(z){}
+ V operator-(const V&o)const{return V(X-o.X,Y-o.Y,Z-o.Z);} V operator+(const V&o)const{return V(X+o.X,Y+o.Y,Z+o.Z);}
+ void Norm(){float m=(float)std::sqrt(X*X+Y*Y+Z*Z);X/=m;Y/=m;Z/=m;} void Scale(float s){X*=s;Y*=s;Z*=s;}};
+struct Thing{V Pos;bool Dead;bool Targeted;Thing* ShotBy;bool Viable;};
+struct World{Thing* things[8];int n;bool los_clear;V hit_pos;Thing* hit;};
+static float Mag2D(const V& v){float sq=v.Y*v.Y;sq+=v.X*v.X;return (float)std::sqrt(sq);}
+static bool InFOV(const V& eye,const V& dir,float cosfov,const V& p){V d=p-eye;float m=(float)std::sqrt(d.X*d.X+d.Y*d.Y+d.Z*d.Z);
+ float dm=(float)std::sqrt(dir.X*dir.X+dir.Y*dir.Y+dir.Z*dir.Z);if(m==0)return true;return (d.X*dir.X+d.Y*dir.Y+d.Z*dir.Z)/(m*dm)>=cosfov;}
+struct Player{Thing* parent;float MaxTargetingDistance;V TargetedPos;Thing* PProjectileTargetedThing;
+ int Update(World& w,const V& eye,const V& look_at,float cosfov){
+  V dir=look_at-eye;dir.Norm();dir.Scale(MaxTargetingDistance);
+  V offset=parent->Pos-eye;float range=Mag2D(offset);int count=0;
+  for(int i=0;i<w.n;++i){Thing* t=w.things[i];
+   if(InFOV(eye,dir,cosfov,t->Pos)&&t!=parent&&!(Mag2D(t->Pos-eye)<=range)&&!(t->ShotBy==parent)&&t->Viable)++count;}
+  TargetedPos=dir+eye;
+  if(!w.los_clear){ if(InFOV(eye,dir,cosfov,w.hit_pos)){
+    Thing* h=w.hit; if(h&&!h->Dead&&PProjectileTargetedThing!=h&&h->Targeted)PProjectileTargetedThing=h;
+    TargetedPos=w.hit_pos;}}
+  return count;}};
+// ---- CThingFilter_IsInFOV::operator()(const C3DVector&) 0x006A7270, on the copy in the row's own object ----------------------------------
+// Not in the kit: the object leaves two names of an unnamed namespace open, and their hash changes with the build path. Run by hand.
+// Fable.exe adds the squares of the offset as (Z*Z + X*X) + Y*Y. The sum decides at 0.01 whether a point counts as "at the eye" (always seen).
+// For the four points of `edge` that sum is exactly 0.01f, so the cone decides; (Y*Y + X*X) + Z*Z is one unit in the last place less, and a
+// point behind the camera would be seen. The results were read from Fable.exe in an emulator with the 53-bit precision the game runs with.
+#include <stdlib.h>
+#include <float.h>
+struct FovFilter { V FromPos, Direction; float CosFOV, FOV; bool AngleTest3D; };
+extern "C" bool __fastcall InFOVOfRow(const FovFilter* self, int, const V* pos);
+#pragma comment(linker, "/alternatename:@InFOVOfRow@12=??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z")
+unsigned long GFastOneOverSqrtTable[128];
+static void FillOneOverSqrtTable()                 // 8 mantissa bits of 1/sqrt, by the lowest exponent bit and 6 mantissa bits
+{
+    for (int i = 0; i < 128; ++i) {
+        int exponent = (i >> 6) ? 127 : 126, result = (0x17c - exponent) >> 1;
+        double x = std::ldexp(1.0 + ((i & 63) + 0.5) / 64.0, exponent - 127);
+        GFastOneOverSqrtTable[i] = (unsigned long)((std::ldexp(1.0 / std::sqrt(x), 127 - result) - 1.0) * 256.0) & 0xff;
+    }
+}
+static float FromBits(unsigned long bits) { float f; *(unsigned long*)&f = bits; return f; }
+static bool Seen(const V& at, const V& direction, float cos_fov, bool angle_test_3d, const V& from)
+{
+    FovFilter filter; filter.FromPos = from; filter.Direction = direction; filter.CosFOV = cos_fov; filter.FOV = 0.0f; filter.AngleTest3D = angle_test_3d;
+    return InFOVOfRow(&filter, 0, &at);
+}
+static bool ViewConeIsRight()
+{
+    static const unsigned long edge[4][3] = { { 0x3d486afe, 0x3db29716, 0x3aa644eb }, { 0x3d8597b8, 0x3d9b2c46, 0x3b057bd3 },
+                                              { 0x3d861f81, 0x3d9ac531, 0x3967443c }, { 0x3d9cb36f, 0x3d83db18, 0x3a3085e5 } };
+    _controlfp(_PC_53, _MCW_PC);
+    FillOneOverSqrtTable();
+    const V origin(0, 0, 0);
+    for (int i = 0; i < 4; ++i) {
+        V at(FromBits(edge[i][0]), FromBits(edge[i][1]), FromBits(edge[i][2])), ahead(at.X * 10, at.Y * 10, at.Z * 10), behind(at.X * -10, at.Y * -10, at.Z * -10);
+        if (Seen(at, behind, 0.5f, true, origin)) { std::printf("point %d at the edge, behind the camera: seen\n", i); return false; }
+        if (!Seen(at, ahead, 0.5f, true, origin)) { std::printf("point %d at the edge, ahead: not seen\n", i); return false; }
+    }
+    const V dir(0, 1, 0), from(100, 200, 300);
+    if (!Seen(V(0.0625f, 0, 0), V(-1, 0, 0), 0.5f, true, origin)) return false;      // at the eye: always seen
+    if (Seen(V(0.125f, 0, 0), V(-1, 0, 0), 0.5f, true, origin)) return false;        // no longer at the eye, and behind
+    if (!Seen(V(100, 210, 300), dir, 0.9f, true, from) || Seen(V(100, 190, 300), dir, 0.9f, true, from)) return false;
+    if (!Seen(V(105, 210, 300), dir, 0.85f, true, from) || Seen(V(105, 210, 300), dir, 0.95f, true, from)) return false;   // cos = 0.894
+    if (Seen(V(100, 210, 310), dir, 0.9f, true, from) || !Seen(V(100, 210, 310), dir, 0.9f, false, from)) return false;    // height counts in 3D only
+    if (!Seen(V(100, 200, 350), dir, -0.5f, true, from)) return false;               // straight up: cos 0
+    for (int n = 0; n < 2000; ++n) {                  // any place and direction: the limit lies just below or just above the exact cosine
+        double d[3], a[3], dd = 0, aa = 0, da = 0; int k;
+        for (k = 0; k < 3; ++k) { d[k] = (rand() % 2001 - 1000) / 1000.0; a[k] = (rand() % 2001 - 1000) / 1000.0 * (1 + n % 40); }
+        bool flat = (n & 1) != 0;
+        V face((float)d[0], (float)d[1], (float)d[2]), point((float)(a[0] + 10), (float)(a[1] + 20), (float)(a[2] + 30));
+        if (flat) a[2] = 0;
+        for (k = 0; k < 3; ++k) { dd += d[k] * d[k]; aa += a[k] * a[k]; da += d[k] * a[k]; }
+        if (aa < 0.05 || dd < 0.01) continue;
+        double value = da / std::sqrt(aa);           // the filter does not divide by the length of Direction
+        if (!Seen(point, face, (float)(value - 2e-4), !flat, V(10, 20, 30)) || Seen(point, face, (float)(value + 2e-4), !flat, V(10, 20, 30))) {
+            std::printf("place %d: the limit is not at %f\n", n, value); return false;
+        }
+    }
+    return true;
+}
+extern "C" void __cdecl NotReached() { printf("a function ran that no path of this test reaches\n"); exit(2); }   // the other callees of the row: names only
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=_NotReached")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=_NotReached")
+#pragma comment(linker, "/alternatename:??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z=_NotReached")
+#pragma comment(linker, "/alternatename:??RCThingFilter_IsInFOV@@QBE_NABVCThing@@@Z=_NotReached")
+#pragma comment(linker, "/alternatename:??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z=_NotReached")
+#pragma comment(linker, "/alternatename:??RCThingFilter_ShotFiredByThing@?A0xeefdf9fd@@QBE_NABVCThing@@@Z=_NotReached")
+#pragma comment(linker, "/alternatename:??RCThingFilter_ViableProjectileAimingTarget@?A0xeefdf9fd@@QBE_NABVCThing@@@Z=_NotReached")
+#pragma comment(linker, "/alternatename:??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z=_NotReached")
+#pragma comment(linker, "/alternatename:?AccurateNormalise@C3DVector@@QAEAAV1@XZ=_NotReached")
+#pragma comment(linker, "/alternatename:?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z=_NotReached")
+#pragma comment(linker, "/alternatename:?DELTA_NOTIONAL_ZERO@@3MB=_NotReached")
+#pragma comment(linker, "/alternatename:?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z=_NotReached")
+#pragma comment(linker, "/alternatename:?GetFOV@CCamera@@QBEMXZ=_NotReached")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_NotReached")
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=_NotReached")
+#pragma comment(linker, "/alternatename:?GetWorld@CTCBase@@IBEAAVCWorld@@XZ=_NotReached")
+#pragma comment(linker, "/alternatename:?IsLineOfSight@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z=_NotReached")
+#pragma comment(linker, "/alternatename:?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B=_NotReached")
+#pragma comment(linker, "/alternatename:?MaxLayers@NThingMap@@3JA=_NotReached")
+#pragma comment(linker, "/alternatename:?NoLookups@CThingSearchTools@@2KA=_NotReached")
+#pragma comment(linker, "/alternatename:?NoThingsScanned@CThingSearchTools@@2KA=_NotReached")
+#pragma comment(linker, "/alternatename:?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ=_NotReached")
+#pragma comment(linker, "/alternatename:?SearchID@CThingSearchTools@@2KA=_NotReached")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=_NotReached")
+#pragma comment(linker, "/alternatename:__ftol2=_NotReached")
+#pragma comment(linker, "/alternatename:_abort=_NotReached")
+#pragma comment(linker, "/alternatename:_puts=_NotReached")
+int main(){
+ if(!ViewConeIsRight()){std::printf("00803d60_TEST FAIL\n");return 1;}
+ Thing parent={V(0,5,0),false,true,0,true};
+ Thing a={V(0,20,0),false,true,0,true};      // ahead, beyond the parent: candidate
+ Thing b={V(0,2,0),false,true,0,true};       // nearer the camera than the parent: rejected
+ Thing c={V(0,30,0),false,true,&parent,true};// the parent's own shot: rejected
+ Thing d={V(0,-20,0),false,true,0,true};     // behind the camera: rejected
+ Thing e={V(0,25,0),false,true,0,false};     // not viable: rejected
+ World w={{&parent,&a,&b,&c,&d,&e},6,true,V(0,0,0),0};
+ Player p={&parent,50.0f,V(0,0,0),0};
+ V eye(0,0,0),look(0,10,0);
+ int n=p.Update(w,eye,look,0.5f);
+ if(n!=1||std::fabs(p.TargetedPos.Y-50.0f)>1e-3f||p.PProjectileTargetedThing!=0){std::printf("00803d60_TEST FAIL\n");return 1;}
+ w.los_clear=false;w.hit_pos=V(0,20,0);w.hit=&a;
+ p.Update(w,eye,look,0.5f);
+ if(p.PProjectileTargetedThing!=&a||std::fabs(p.TargetedPos.Y-20.0f)>1e-3f){std::printf("00803d60_TEST FAIL\n");return 1;}
+ a.Dead=true;p.PProjectileTargetedThing=0;p.Update(w,eye,look,0.5f);
+ if(p.PProjectileTargetedThing!=0||std::fabs(p.TargetedPos.Y-20.0f)>1e-3f){std::printf("00803d60_TEST FAIL\n");return 1;}
+ w.hit_pos=V(0,-10,0);a.Dead=false;p.Update(w,eye,look,0.5f); // blocked outside the FOV: aim at the ray end, no target
+ if(p.PProjectileTargetedThing!=0||std::fabs(p.TargetedPos.Y-50.0f)>1e-3f){std::printf("00803d60_TEST FAIL\n");return 1;}
+ std::printf("00803d60_TEST PASS\n");return 0;}

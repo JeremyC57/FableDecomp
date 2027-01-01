@@ -1,0 +1,5 @@
+table in the file all zero: True
+('3d486afe', '3db29716', '3aa644eb') looking away: Fable.exe 0 copy of the head 1 copy of the trial 0 | looking at it: 0
+('3d8597b8', '3d9b2c46', '3b057bd3') looking away: Fable.exe 0 copy of the head 1 copy of the trial 0 | looking at it: 0
+('3d861f81', '3d9ac531', '3967443c') looking away: Fable.exe 0 copy of the head 1 copy of the trial 0 | looking at it: 0
+('3d9cb36f', '3d83db18', '3a3085e5') looking away: Fable.exe 0 copy of the head 1 copy of the trial 0 | looking at it: 0

@@ -1,0 +1,69 @@
+== 0059d270 own ?AddWantedItemToListPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@JPAVCList@3@PAVCViewport@3@@Z equal -> equal
+   ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ | equal -> -
+   ??1?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ | equal -> -
+   ??1?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAE@XZ | no home -> -
+   ??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCActionParam@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCAct | no home -> -
+   ??1?$allocator@U?$_List_node@J@std@@@std@@QAE@XZ | no home -> -
+   ??1?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ | no home -> -
+   ??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ | no home -> -
+   ??1?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ | no home -> -
+   ??1CAction@NUISystem@@QAE@XZ | differs first byte at 3, 9 bytes differ -> -
+   ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ | equal -> -
+   ?clear@?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXXZ | equal -> -
+   ?deallocate@?$allocator@U?$_List_node@J@std@@@std@@QAEXPAU?$_List_node@J@2@I@Z | no home -> -
+   ?deallocate@?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCActionPar | no home -> -
+== 0059ed42 own ?AddSellItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISystem@@PAVCViewport@3@_N@Z equal -> equal
+   ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ | equal -> -
+   ??1?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ | equal -> -
+   ??1?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAE@XZ | no home -> -
+   ??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCActionParam@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCAct | no home -> -
+   ??1?$allocator@U?$_List_node@J@std@@@std@@QAE@XZ | no home -> -
+   ??1?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ | no home -> -
+   ??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ | no home -> -
+   ??1?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ | no home -> -
+   ??1CAction@NUISystem@@QAE@XZ | differs first byte at 3, 9 bytes differ -> -
+   ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z | differs first byte at 0, 4 bytes differ -> differs first byte at 0, 4 bytes differ
+   ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase | differs first byte at e, 32 bytes differ -> differs first byte at e, 32 bytes differ
+   ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ | equal -> -
+   ?clear@?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXXZ | equal -> -
+   ?deallocate@?$allocator@U?$_List_node@J@std@@@std@@QAEXPAU?$_List_node@J@2@I@Z | no home -> -
+   ?deallocate@?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCActionPar | no home -> -
+== 0059fee3 own ?AddBuyItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISystem@@PAVCViewport@3@_N@Z equal -> equal
+   ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ | equal -> -
+   ??1?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ | equal -> -
+   ??1?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAE@XZ | no home -> -
+   ??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCActionParam@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCAct | no home -> -
+   ??1?$allocator@U?$_List_node@J@std@@@std@@QAE@XZ | no home -> -
+   ??1?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ | no home -> -
+   ??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ | no home -> -
+   ??1?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ | no home -> -
+   ??1CAction@NUISystem@@QAE@XZ | differs first byte at 3, 9 bytes differ -> -
+   ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z | differs first byte at 0, 4 bytes differ -> differs first byte at 0, 4 bytes differ
+   ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase | differs first byte at e, 32 bytes differ -> differs first byte at e, 32 bytes differ
+   ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ | equal -> -
+   ?clear@?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXXZ | equal -> -
+   ?deallocate@?$allocator@U?$_List_node@J@std@@@std@@QAEXPAU?$_List_node@J@2@I@Z | no home -> -
+   ?deallocate@?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCActionPar | no home -> -
+== 005eeff2 own ?GetMagicListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z equal -> equal
+   ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ | equal -> -
+   ??1?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ | equal -> -
+   ??1?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAE@XZ | no home -> -
+   ??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCActionParam@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@PAVCAct | no home -> -
+   ??1?$allocator@U?$_List_node@J@std@@@std@@QAE@XZ | no home -> -
+   ??1?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ | no home -> -
+   ??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ | no home -> -
+   ??1?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ | no home -> -
+   ??1CAction@NUISystem@@QAE@XZ | differs first byte at 3, 9 bytes differ -> -
+   ??9_List_iterator_base@std@@QBE_NABU01@@Z | differs first byte at 6, 12 bytes differ -> differs first byte at 6, 12 bytes differ
+   ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z | differs first byte at 6, 12 bytes differ -> differs first byte at 6, 12 bytes differ
+   ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z | differs first byte at 0, 4 bytes differ -> differs first byte at 0, 4 bytes differ
+   ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase | differs first byte at e, 32 bytes differ -> differs first byte at e, 32 bytes differ
+   ?_M_incr@_List_iterator_base@std@@QAEXXZ | differs first byte at 3, 2 bytes differ -> differs first byte at 3, 2 bytes differ
+   ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ | equal -> -
+   ?clear@?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXXZ | equal -> -
+   ?deallocate@?$allocator@U?$_List_node@J@std@@@std@@QAEXPAU?$_List_node@J@2@I@Z | no home -> -
+   ?deallocate@?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCActionPar | no home -> -
+== 00803d60 own ?UpdateProjectileTargeting@CTCTargetingPlayer@@IAEXXZ equal -> equal
+   ??$GetAllThingsInRoughArea@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bi | differs first byte at 2, 425 bytes differ -> differs first byte at 2, 425 bytes differ
+   ??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z | differs first byte at 1, 40 bytes differ -> differs first byte at 1, 40 bytes differ
+   ??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z | differs first byte at 33, 172 bytes differ -> equal

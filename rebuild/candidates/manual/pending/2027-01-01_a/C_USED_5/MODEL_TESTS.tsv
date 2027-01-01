@@ -1,0 +1,2 @@
+address	test	why
+00803d60	rebuild/tests/00/80/CTCTargetingPlayer_UpdateProjectileTargeting_00803d60_test.cpp	unchanged: passes with the head's object too. The object leaves two names of an unnamed namespace open (hash of the build path), and /Od hides the order of the sums when the source is included; shown by the byte equality with 0x006A7270, the emulator and a hand-run test (logs/view_cone_test.cpp.txt)

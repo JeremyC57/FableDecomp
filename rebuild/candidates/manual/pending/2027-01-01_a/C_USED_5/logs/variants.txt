@@ -1,0 +1,74 @@
+# changes in the machine code of the copy in the row's object, and in the source of ~CAction: row, function, offset, instruction, change, result of the test
+0059d270	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	5	je 0x13	jump turned round	FAIL
+0059d270	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	7	call 0xc	call left out	FAIL
+0059d270	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	d	call 0x12	call left out	FAIL
+0059ed42	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	5	je 0x13	jump turned round	FAIL
+0059ed42	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	7	call 0xc	call left out	FAIL
+0059ed42	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	d	call 0x12	call left out	FAIL
+0059fee3	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	5	je 0x13	jump turned round	FAIL
+0059fee3	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	7	call 0xc	call left out	FAIL
+0059fee3	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	d	call 0x12	call left out	FAIL
+005eeff2	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	5	je 0x13	jump turned round	FAIL
+005eeff2	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	7	call 0xc	call left out	FAIL
+005eeff2	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	d	call 0x12	call left out	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	3	mov eax, dword ptr [esp + 0x14]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	b	fstp dword ptr [esp + 4]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	f	fld dword ptr [eax + 4]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	12	fsub dword ptr [ecx + 4]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	15	fstp dword ptr [esp + 8]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	19	fld dword ptr [eax + 8]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	1c	fsub dword ptr [ecx + 8]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	1f	fstp dword ptr [esp + 0xc]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	23	fld dword ptr [esp + 8]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	27	fmul dword ptr [esp + 8]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	2b	fld dword ptr [esp + 4]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	2f	fmul dword ptr [esp + 4]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	33	fld dword ptr [esp + 0xc]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	37	fmul dword ptr [esp + 0xc]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	3b	fadd st(1)	instruction left out	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	3d	fadd st(2)	instruction left out	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	47	test ah, 5	number changed by 1	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	4a	jp 0x58	jump turned round	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	50	mov al, 1	number changed by 1	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	58	mov al, byte ptr [ecx + 0x20]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	5d	jne 0x67	jump turned round	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	5f	mov dword ptr [esp + 0xc], 0	number changed by 1	PASS
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	67	fld dword ptr [esp + 0xc]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	6c	fmul dword ptr [esp + 0x10]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	70	mov esi, 0x17c	number changed by 1	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	75	fadd st(1)	instruction left out	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	77	fadd st(2)	instruction left out	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	79	fstp dword ptr [esp + 4]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	7d	mov eax, dword ptr [esp + 4]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	87	shr eax, 0x11	number changed by 1	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	8a	shr edx, 0x17	number changed by 1	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	8d	and edx, 0xff	number changed by 1	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	95	and eax, 0x7f	number changed by 1	PASS
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	9f	shl esi, 0x16	number changed by 1	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	a2	and esi, 0xff800000	number changed by 1	PASS
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	a8	shl eax, 0xf	number changed by 1	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	ad	mov dword ptr [esp + 0x18], esi	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	b1	fld dword ptr [esp + 0x18]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	b6	fmul dword ptr [esp + 0x14]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	bd	fsubr dword ptr [0]	instruction left out	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	c3	fmul dword ptr [esp + 0x14]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	cd	fld dword ptr [esp + 4]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	d3	fld dword ptr [esp + 8]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	d9	fxch st(2)	instruction left out	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	db	fmul dword ptr [esp + 0xc]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	df	fxch st(2)	instruction left out	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	e1	fmul dword ptr [ecx + 0x10]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	e4	fxch st(2)	instruction left out	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	e6	fmul dword ptr [ecx + 0x14]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	e9	faddp st(2)	instruction left out	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	eb	fmul dword ptr [ecx + 0xc]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	ee	faddp st(1)	instruction left out	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	f0	fcomp dword ptr [ecx + 0x18]	place 4 further	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	f5	test ah, 0x41	number changed by 1	FAIL
+00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	f8	je 0x50	jump turned round	FAIL
+0059fee3	~CAction 0053fd00 (source)	-	-	only COMPONENT deleted	FAIL
+0059fee3	~CAction 0053fd00 (source)	-	-	all deleted	FAIL
+0059fee3	~CAction 0053fd00 (source)	-	-	none deleted	FAIL
+0059fee3	~CAction 0053fd00 (source)	-	-	NONE kept, not COMPONENT	FAIL
+0059fee3	~CAction 0053fd00 (source)	-	-	only the first	FAIL
+0059fee3	~CAction 0053fd00 (source)	-	-	the first left out	FAIL
