@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00cb2f80	?DrawImeIndicator@@YIXXZ	?DrawImeIndicator@@YIXXZ
+00cb3420	?GetReadingWindowOrientation@@YGXK@Z	?GetReadingWindowOrientation@@YGXK@Z

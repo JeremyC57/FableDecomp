@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/cb/global_00cb2f80_00cb2f80.cpp	968e43da1ef4fd4cf46cec2a0969583bb38c3b2a	163	stage/rebuild/src/compiled/00/cb/global_00cb2f80_00cb2f80.cpp	replace	06b6c3c564998d7cca17e0b7bfc08bc99d14c2e6
+rebuild/tests/00/cb/global_00cb2f80_00cb2f80_test.cpp	7453bc3a647a1b4b9789940d56783385b8ad4054	314	stage/rebuild/tests/00/cb/global_00cb2f80_00cb2f80_test.cpp	replace	9b03b787a615ccd1307f3f626dbb28c1ef719eb9
+rebuild/src/compiled/00/cb/global_GetReadingWindowOrientation_00cb3420.cpp	114437802f923df46f54e61513cfa4eaeb086715	90	stage/rebuild/src/compiled/00/cb/global_GetReadingWindowOrientation_00cb3420.cpp	replace	59a97e70a0e2c8b2755700fb91b13c8f6a484915
