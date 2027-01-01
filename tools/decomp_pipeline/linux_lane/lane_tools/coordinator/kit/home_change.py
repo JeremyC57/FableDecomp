@@ -411,6 +411,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00ba9360', '00ba95d0', '00ba9830', '00ba9a70', '00ba9cb0',   # C_STRONG_2 mesh unit: inline functions of engine_primitive_manager_mesh_base_inline.hpp (FableWin.pdb lines 44-72, 78-107, 113-134, 139-155, 310-332), 2027-01-01
        '00b38890', '009d8ad0', '009d8b40',   # C_STRONG_2A: inline functions of engine_shadow_renderer2.hpp 86 and lib_shader_render_manager_inline.hpp 293-296, 302-305 (FableWin.pdb), 2027-01-01
        '00978790', '0097abf0',   # C_STRONG_2B: inline operator() of ai_state_group_creature_use_cover_base.hpp 88-120, a private copy in each of two .cpp files (FableWin.pdb 02c16bc0, 02c1f1d0), 2027-01-01
+       '00c1b2a0', '00c1b6d0',   # C_STRONG_2C: bodies in the class (PKCDefaultFileManager.cpp); in Fable.exe they stand behind the ordinary functions of the file, which end at 00c1ac40, among the templates, 2027-01-01
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
