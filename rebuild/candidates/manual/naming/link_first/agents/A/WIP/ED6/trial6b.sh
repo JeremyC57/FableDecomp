@@ -16,6 +16,12 @@ open(t+'/kit/SELF_SYMBOLS.tsv','w').write('address\tsymbol\tgrade\tleaf\n'+''.jo
 for r,_,fs in os.walk(t+'/kit/stage'):
     for x in fs: q=r+'/'+x; F.append(q[len(t+'/kit/stage/'):]+'\t'+hashlib.sha1(open(q,'rb').read()).hexdigest())
 open(t+'/kit/FILES.tsv','w').write('\n'.join(F)+'\n'); open(t+'/kit/OWNERS.tsv','w').write('')
+O=['thin\tparent']
+for a in open(N+'/w/%s/rows'%p).read().split():
+    s=open(glob.glob(N+'/w/%s/rebuild/src/compiled/*/*/*_%s.cpp'%(p,a))[0],encoding='latin1').read(); c=[l for l in re.sub(r'/\*.*?\*/','',s,flags=re.S).split('\n') if l.strip() and not l.strip().startswith('//')]
+    m=len(c)==1 and re.match(r'\s*#\s*include\s*"\.\./src/compiled/[^"]*_([0-9a-f]{8})\.cpp"\s*$',c[0])
+    if m: O.append(a+'\t'+m.group(1))
+open(t+'/kit/OPTION_S.tsv','w').write('\n'.join(O)+'\n'); print('thin rows',O[1:])
 print('trial kit:',len(o),'own names change')
 P
 cd $S/wt_ed2; git status --porcelain -- rebuild tools | head -2; CENSUS_CACHE=$S/census/cache nice -n 10 python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/strongdef_check.py $T/kit $T/out $(cat $D/rows) 2>&1 | tail -12 | cut -c1-330

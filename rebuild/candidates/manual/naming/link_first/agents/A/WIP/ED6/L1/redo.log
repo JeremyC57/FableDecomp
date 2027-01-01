@@ -1,0 +1,38 @@
+51 rows 51
+not written {'00ad92e0'}
+47 rows 28 addresses
+HEAD text kept 00ad92e0
+LEAF lines written 7
+new 47 47 05:20:01
+C_ONE_LEFT1 rows 47 hand lines 27 self 7 names only 12 other 0 bad 0
+TABLES ok
+47
+47
+CHK {2: 35, 1: 12}
+owner	old	new	target
+47 {'PASS with object': 27, 'PASS alone': 20}
+new 35 35 05:21:29
+COPYHOME rows 35 hold 35 copies without a home 592 {'found': 289, 'too short': 214, 'not found': 89} with other bytes at HEAD 45
+rc 1
+HOME_CHANGE.tsv: 00406880 goes from strong to pick-any and has no line
+HOME_CHANGE.tsv: 00698b20 goes from strong to pick-any and has no line
+HOME_CHANGE.tsv: 0070c0d0 goes from strong to pick-any and has no line
+HOME_CHANGE.tsv: 00af7b00 goes from strong to pick-any and has no line
+HOME_CHANGE.tsv: 00af7c10 goes from strong to pick-any and has no line
+HOME_CHANGE.tsv: 00af7c50 goes from strong to pick-any and has no line
+HOME_CHANGE.tsv: 00b7f0f0 goes from strong to pick-any and has no line
+CATALOG_EDITS 3
+ORACLE_EDITS 6
+MANIFEST_RELABEL 6
+LABELS 7
+ 
+ORACLE_EDITS 4
+MANIFEST_RELABEL 4
+CATALOG_EDITS 3
+DESCRIPTIVE 4
+patch files 78
+MODEL ['004093e0', '00409b70', '0040a7f0', '0040c790', '0041cfb2', '005154c0', '00517500', '0051acf0', '00612db0', '007fba20', '0089a6e0', '0092ace0', '00ab3b10', '00ad9f10', '00af5090', '00af5430', '00af7b00', '00af7c10', '00af7c50', '00b812f0', '00b814b0', '00b81640', '00b83d20', '00c25f40', '00c2d160', '00c2d210', '00f25ca0']
+OLD NAME LEFT 01436e68 ?g_pEngineSimulationManager@@3PAVCEngineSimulationManager@@A ['00b80f90', '00b80fe0']
+model.py ok 8 descriptive lines
+patch applies
+REDO END

@@ -1,0 +1,68 @@
+OPEN component 2 OPEN 009a1090:1 009a1140:x | 
+OPEN component 1 OPEN 004b0aa0:- | 
+OPEN component 1 OPEN 004b0c80:- | 
+OPEN component 1 OPEN 004b0fc0:- | 
+OPEN component 1 OPEN 004b8ff0:- | 
+OPEN component 1 OPEN 005a04f7:- | 
+OPEN component 1 OPEN 005a4cdd:- | 
+OPEN component 1 OPEN 005a5b31:- | 
+OPEN component 1 OPEN 0065a075:- | 
+OPEN component 1 OPEN 0088b980:- | 
+OPEN component 1 OPEN 0088b9e0:- | 
+OPEN component 1 OPEN 00893570:- | 
+OPEN component 1 OPEN 00893690:- | 
+OPEN component 1 OPEN 00893730:- | 
+OPEN component 1 OPEN 008937d0:- | 
+OPEN component 1 OPEN 009f83d0:- | 
+OPEN component 1 OPEN 00a09f20:- | 
+OPEN component 1 OPEN 00a37060:- | 
+OPEN component 1 OPEN 00a6c5a0:- | 
+OPEN component 1 OPEN 00a6c5f0:- | 
+OPEN component 1 OPEN 00cb7aa0:- | 
+OPEN component 1 OPEN 00cd4ff0:- | 
+OPEN component 1 OPEN 00cd5090:- | 
+OPEN component 1 OPEN 00d6cdc0:- | 
+OPEN component 1 OPEN 00e245e0:- | 
+OPEN component 1 OPEN 00e36d50:- | 
+OPEN component 1 OPEN 00e5e240:- | 
+OPEN component 1 OPEN 00ebcf70:- | 
+OPEN component 1 OPEN 00ec2520:- | 
+OPEN component 1 OPEN 00ed7a40:- | 
+OPEN component 1 OPEN 00f088e0:- | 
+seeds outside the components (joined as they are) set()
+73 rows; without a text set() headers ['engine/CAIStateGroup_WhisperRetreat.h', 'engine/CQ_MinionCampScript.h', 'engine/NCameraModes_CPhysicsForceModelBase.h']
+31 addresses
+LEAF lines written 7
+new 73 73 02:11:12
+C_ONE_12D rows 73 hand lines 85 self 16 names only 34 other 4 bad 0
+TABLES NOT CLEAN
+73
+73
+CHK {2: 39, 1: 34}
+owner	old	new	target
+00787f29	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	0129aaf4
+00787f29	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	0129aaf4
+00787f29	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	0129aaf4
+00787f29	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB	0129aaf4
+73 {'PASS alone': 54, 'PASS with object': 19}
+new 39 39 02:12:54
+COPYHOME rows 39 hold 39 copies without a home 178 {'found': 84, 'too short': 70, 'not found': 24} with other bytes at HEAD 18
+rc 0
+CATALOG_EDITS 13
+ORACLE_EDITS 14
+MANIFEST_RELABEL 14
+LABELS 16
+ 
+ORACLE_EDITS 14
+MANIFEST_RELABEL 14
+CATALOG_EDITS 13
+DESCRIPTIVE 23
+patch files 97
+MODEL ['004b0aa0', '004b0c80', '004b0fc0', '004b8ff0', '0065a075', '007100a0', '00807b70', '0085a9c0', '0088b980', '0088b9e0', '00893570', '00893690', '00893730', '008937d0', '0096a7a0', '009f83d0', '00a09f20', '00a37060', '00a6c5a0', '00a6c5f0', '00cb7aa0', '00cb8930', '00cd4ff0', '00cd5090', '00d6cdc0', '00e245e0', '00e36d50', '00e5e240', '00ebcf70', '00ec2520', '00ed7a40', '00f088e0']
+patch applies
+REDO END
+own hash of the row: 013893ac A0x21967b40
+proven by a PDB set, no descriptive line: 013bda70
+delete 013b8afc ['ego_d']
+delete 013b8b08 ['ego_d']
+delete 013d2e0c ['ego_d']
