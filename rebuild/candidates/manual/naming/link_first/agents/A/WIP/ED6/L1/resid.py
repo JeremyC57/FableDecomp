@@ -15,11 +15,11 @@ if 'write' not in sys.argv:
     shutil.rmtree(D,ignore_errors=True)
     for f in rows: os.makedirs(os.path.dirname(D+f),exist_ok=True); shutil.copyfile(R+f,D+f)
     open(D+'rows','w').write('\n'.join(map(ad,rows))+'\n'); print(len(rows),'rows to compile'); sys.exit()
-A=[]; ok=True
+A=[]; ok=True; READ=dict(l.rstrip('\n').split('\t') for l in open(S+'/keep/ED6/tests_read.tsv')) if os.path.exists(S+'/keep/ED6/tests_read.tsv') else {}   # address, what was seen when the tests were opened; a missing entry stops
 for s,(t,a,src,tst) in H.items():
     if not src and not tst: print(a,'no hit'); continue
     miss=[ad(f) for f in src if not os.path.exists(D+'on/obj/%s.obj'%ad(f))]; hold=[ad(f) for f in src if ad(f) not in miss and s.encode() in open(D+'on/obj/%s.obj'%ad(f),'rb').read()]
     print(a,t,'rows',len(src),'tests',len(tst),'no object',miss,'HOLD',hold); ok&=not miss and not hold
-    A.append('%s\tC_ONE_LEFT1: the text census greps `%s`, which also matches %d other landed rows and %d tests; compiled from the head of this kit, none of those rows defines or refers to this spelling (0x%s)\n'%(s,t,len(src),len(tst),a.upper()))
+    A.append('%s\tC_ONE_LEFT1: the text census greps `%s`, rows hit: %s; tests hit: %s (0x%s)\n'%(s,t,'%d, each compiled from the head of this kit, none defines or refers to this spelling'%len(src) if src else 'no rows',(READ[a] if tst else 'none'),a.upper()))
 if not ok: sys.exit('NOT PROVEN, nothing written')
 p=KD+'RESIDUAL_OK.tsv'; X=open(p,encoding='latin1').read(); have={l.split('\t')[0] for l in X.splitlines()}; n=[l for l in A if l.split('\t')[0] not in have]; open(p,'w',encoding='latin1').write(X.rstrip('\n')+'\n'+''.join(n)); print('lines added',len(n))

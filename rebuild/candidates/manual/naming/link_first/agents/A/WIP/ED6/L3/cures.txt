@@ -1,0 +1,33 @@
+Cures tried for 0x006B6010 0x00477428: the copy constructor declared only (its body taken out of the row's own vector): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x006B6010 291 to 103 bytes.
+
+Cures tried for 0x006B6990 0x00477428: the copy constructor declared only (its body taken out of the row's own vector): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x006B6010 291 to 103 bytes.
+
+Cures tried for 0x008884D0 0x00477428: the copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x008894A0 301 to 104 bytes.
+
+Cures tried for 0x008886E0 0x00477428: the copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x008894A0 301 to 104 bytes.
+
+Cures tried for 0x00888A60 0x00477428: the copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x008894A0 301 to 104 bytes, 0x0088A860 324 to 326 bytes, 0x0088AA30 50 to 80 bytes, 0x00888A60 289 to 306 bytes.
+
+Cures tried for 0x008894A0 0x00477428: the copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x008894A0 301 to 104 bytes.
+
+Cures tried for 0x00889700 0x00477428: the copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x008894A0 301 to 104 bytes.
+
+Cures tried for 0x00889880 0x00477428: the copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x008894A0 301 to 104 bytes.
+
+Cures tried for 0x00889CB0 0x00477428: the copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x008894A0 301 to 104 bytes.
+
+Cures tried for 0x00889F00 0x00477428: the copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x008894A0 301 to 104 bytes.
+
+Cures tried for 0x0088A070 0x00477428: the copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x008894A0 301 to 104 bytes.
+
+Cures tried for 0x0088A350 0x00477428: the copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x008894A0 301 to 104 bytes.
+
+Cures tried for 0x0088A490 0x00477428: the copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x008894A0 301 to 104 bytes.
+
+Cures tried for 0x0088A5B0 0x00477428: the copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x008894A0 301 to 104 bytes.
+
+Cures tried for 0x0088A860 0x00477428: the copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x008894A0 301 to 104 bytes, 0x0088A860 324 to 326 bytes.
+
+Cures tried for 0x0088A9C0 0x00477428: the copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY): the copy goes, but other functions of the object, which Fable.exe has with the constructor expanded, change: 0x008894A0 301 to 104 bytes, 0x0088A860 324 to 326 bytes.
+
+Cures tried for 0x00507070 0x0051C110: the function declared only: the own function goes from 1432 to 1234 bytes. FABLE_STLP_OUTOFLINE_UNINIT_FILL_N: 228 bytes for 224. The same and a switch in engine/CStaticMapGenerationVisibiilityInfo.h that leaves __uninitialized_copy its body: 224 of 224 and the own function as it was, but then the object has used copies of 0x00518C00 with 58 bytes for 142 and of 0x00518C90 with 54 for 140; explicit instances in front or behind, two more switches, and leaving out the switches of the row one at a time left them so.

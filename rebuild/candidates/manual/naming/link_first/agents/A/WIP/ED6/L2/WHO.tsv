@@ -1,0 +1,101 @@
+## 0040f020 split_unknown self=-
+   2424	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW	0040a7f0 0040f020 0041e6d3 0042c43f 0042c48b 0042c4d6 0042c521 0042c56c 0042c5b7 0042c602 0042c64d 0042c699 0042c6e4 0042c72f
+   8	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z	006412b0 006d6870 00911d90 0092a0c0 0092a220 009357f0 0093e090 00952e80
+## 004292c0 split_unknown self=?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+   548	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	0041ded2 0041e6d3 004292c0 004293db 00429cea 0042a0ce 0042a8bd 0042b44a 0042b854 0042c082 0042c1c1 0042c300 0042c940 0042cde0
+   20	_Helper	004293f2 00429403 004295fa 00429cfb 00429db7 00578dda 00578e22 00578e39 0057f1f6 0057f425 005ba1cc 005ba3e4 005c0822 005cbf2e
+## 00429cfb split_unknown self=-
+   17	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ	0041e6d3 0042d2c6 005331a0 00545f00 005461d0 00546d90 0058af10 00598a1c 005b76d1 005b8743 005ff190 0060c900 0060eeb0 0061b610
+## 0042ac25 split_fixable self=??1?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ
+   7	??1?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ	0041e3f6 0041e641 0042ac25 0042be7b 0042bec0 0055cb10 0055cbe0
+   6	??1?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ	0041e3f6 0041e641 0042be7b 0042bec0 0055cb10 0055cbe0
+## 00440c40 split_fixable self=??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+   145	??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	0043a570 0043b570 00440c40 00441800 00441870 00441b90 00441c20 00441cb0 00441ee0 004420d0 00442190 00442280 00442610 00442960
+   1	??1CPrimitiveHandleVector@@QAE@XZ	007b80b0
+## 004498c0 split_fixable self=-
+   27	?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z	004498c0 00449970 00449a30 00449a50 00449b20 00449bf0 00449c10 00449cb0 00449d90 00449e60 00449f90 0049d850 004a5a40 004c7a30
+   2	?GetPlayer@CPlayerManager@@QAEPAVCPlayer@@J@Z	0044a070 0083c690
+## 004507a1 split_unknown self=?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree
+   18	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ	004507a1 00451046 004533c5 00453888 00454629 00454647 0045c79e 0045c8d3 00a90ae0 00a96da0 00ad90c0 00ad94f0 00ad9b20 00adc190
+   1	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$less@K@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z	00adcb90
+   1	?_M_erase@CGroupToIndexMap@@QAEXPAUCRbNode@@@Z	00ada240
+## 00450e3a split_unknown self=??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z
+   40	??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z	00450e3a 004516e7 0045709b 0045773e 00678760 00684420 006b6010 006b6990 006b6b30 00700ae0 00701750 0070ce10 00771660 0078a690
+   1	??0?$_Vector_base@PAXV?$allocator@PAX@std@@@std@@QAE@IABV?$allocator@PAX@1@@Z	00477428
+## 00453554 split_fixable self=??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ
+   13	??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ	00453554 00458573 00789238 0078d250 0078fd60 00795300 007a4660 007a56b0 007a7d20 007c3220 007c81f0 00854dd0 008dcc80
+   1	??0CDamageMap@@QAE@XZ	007a3bc0
+## 0045efe5 split_unknown self=-
+   6	??$__uninitialized_copy@PBMPAM@std@@YIPAMPBM0PAMABU__true_type@0@@Z	0045ef2d 0045efe5 0045f008 00816410 00879680 00879900
+   1	?__uninitialized_copy@std@@YIPAPAXPBQAX0PAPAXABU__true_type@1@@Z	00477428
+## 00477428 split_pdb_multi self=??0?$vector@PAXV?$allocator@PAX@std@@@std@@QAE@ABV01@@Z
+   35	??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z	0045709b 0045773e 00678760 0067c2f0 0067c330 006b6010 006b6990 006b6b30 0078a690 0078b7c0 00816410 008185b0 00879680 00879900
+   4	??0COpinionSet@@QAE@ABV0@@Z	0045702e 00678760 0067c2f0 0067c330
+   1	??0?$vector@PAXV?$allocator@PAX@std@@@std@@QAE@ABV01@@Z	00477428
+   1	??0CRetailLayerVector_00477428@@QAE@ABU0@@Z	004773f1
+## 004774d6 split_fixable self=??0?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAE@ABV01@@Z
+   1	??0?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAE@ABV01@@Z	004774d6
+   1	??0CRetailObjectDefVector_004774d6@@QAE@ABU0@@Z	004773f1
+## 0049c770 split_fixable self=-
+   141	?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ	004887c0 0048d400 0049c770 0049ffd0 004a3740 004a9da0 004a9e50 004ac2c0 004acd70 004acf90 004ad810 004baa50 00501450 005064c0
+   1	?PeekAllThings@CThingSearchTools@@QBEPAUCThingList@@XZ	00783850
+## 00514160 split_fixable self=??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+   60	??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z	00455d28 0045608d 00457e90 00457eba 00507070 00514160 00518b60 0051a900 0051b420 0051ba50 0051c800 0054fbc0 005c14c4 005faba0
+   5	??0?$vector@J@std@@QAE@ABV01@@Z	00518c00 00518c90 0051c110 00afe4b0 00afe5c0
+## 0051c110 split_unknown self=?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@A
+   1	?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXPAUCSeaBod	0051c800
+   1	?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N	0051c110
+## 0059299d split_unknown self=??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ
+   8	??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ	005a30a1 005a4cdd 005a94bd 005ac10e 005b2a37 00626110 006d1e30 006d2bd0
+   6	??E_Rb_tree_iterator@@QAEAAU0@XZ	0055e7f0 006e60f0 006e75c0 007334f0 00733f70 007340b0
+## 005baf28 split_unknown self=??$__uninitialized_copy@PBVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PBV1@0PAV1@ABU__false_type@0@@Z
+   23	??$__uninitialized_copy@PBVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PBV1@0PAV1@ABU__false_type@0@@Z	005b9641 005baf28 005bb346 006ca8c0 006cb0d0 006cb170 006cb390 006cb470 0070aa50 00728830 0077b700 00becde0 00bee660 00bee710
+   2	?__uninitialized_copy@std@@YIPAVCCompositeBlendDesc@@PBV2@0PAV2@ABU__false_type@1@@Z	005bb346 00bee710
+## 006b6180 split_fixable self=??4CThemeChannel@CIDrawEnvironmentParams@@QAEAAU01@ABU01@@Z
+   3	??4CThemeChannel@CIDrawEnvironmentParams@@QAEAAU01@ABU01@@Z	006b42f0 006b6250 006b65c0
+   2	??4CThemeChannel@@QAEAAU0@ABU0@@Z	006b6180 006b6560
+## 006b6560 split_unknown self=??$fill@PAUCThemeChannel@@U1@@std@@YIXPAUCThemeChannel@@0ABU1@@Z
+   1	??$fill@PAUCThemeChannel@@U1@@std@@YIXPAUCThemeChannel@@0ABU1@@Z	006b6560
+   1	??$fill@PAUCThemeChannel@CIDrawEnvironmentParams@@U12@@std@@YIXPAUCThemeChannel@CIDrawEnvironmentParams@@0ABU12@@Z	006b6b30
+## 007f3d60 split_fixable self=??RCThingFilter_IsElectrocutable@?A0x430d896e@@QBE_NABVCThingObject@@@Z
+   0	??RCThingFilter_IsElectrocutable@?A0x06278edb@@QBE_NABVCThing@@@Z	
+   0	??RCThingFilter_IsElectrocutable@?A0xaf065f85@@QBE_NABVCThingObject@@@Z	
+   0	??RCThingFilter_IsElectrocutable@?A0x430d896e@@QBE_NABVCThingObject@@@Z	
+## 00a01b50 split_fixable self=?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+   3021	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0041e6d3 004383d0 00438570 00439070 00449f90 00487af0 00487b70 00487b80 00487bd0 00487c20 00487cf0 00487dc0 00487dd0 00487de0
+   292	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	004884d0 0048a070 004aa610 004afca0 004b0c80 004b0f10 004b0fc0 004b1270 004b2b70 004bfd10 004cbb80 004cc3c0 0057d5a0 005bd5db
+   12	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ	00511bf0 00658f41 0065fbe1 006c1c70 006c1e70 006d5260 007afa10 007afa50 007b0000 0090c780 0092bcb0 0096d2d0
+## 00a0ccd0 split_fixable self=-
+   7	?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@G@Z	0048f50c 004900f5 00491ad2 00492381 00497fd0 009bca20 00a0ccd0
+## 00a96e40 split_fixable self=??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z
+   12	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z	00a90ae0 00a96e40 00ad94f0 00ad9720 00ad9770 00ad9980 00adc310 00adcc80 00adce10 00adce60 00adcfd0 00add020
+   3	??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z	00a96e40 00ad94f0 00adce60
+## 00ad3a10 split_fixable self=??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z
+   15	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z	00ac8840 00ac8960 00ac92c0 00aca2b0 00aca380 00aca830 00ad3a10 00ad62b0 00ad62e0 00ad6ae0 00ad77f0 00ad7c70 00ad7e80 00ae2e20
+   1	??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABV01@@Z	00ad3a10
+## 00bfea30 split_pdb_multi self=
+   39	__alloca_probe	00a10800 00a10b80 00c0d1b0 00c8bf90 00c8c3e0 00c8c580 00c8c730 00c8dc90 00c8dd30 00c8dd90 00c8de50 00c8f960 00c8fa60 00c91ab0
+   14	__chkstk	00403480 004ee23f 00821010 0099ba70 009a25d0 009a3c20 00ab6060 00ab6240 00b847d0 00b84b20 00bf2b50 00c91ab0 00c92660 00cbfb7d
+   0		
+## 00bfeed8 split_fixable self=___ehvec_dtor@16
+   31	??_M@YGXPAXIHP6EX0@Z@Z	00c0a9a0 00c0b200 00c239b0 00c23ba0 00c23e00 00c23fe0 00c24050 00c24240 00c2d2f0 00c2d3b0 00c33330 00c3ce50 00c3cec0 00c3d0f0
+   1	___ehvec_dtor@16	00bfeed8
+## 00c2d0c0 split_unknown self=?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z
+   1	?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z	00c2d0c0
+   1	??0CAtmosLimits@@QAE@JJ@Z	00c14e40
+## 00c3d090 split_unknown self=-
+   26	?SetError@CCodaContext@@QAEXH@Z	00c33dc0 00c35990 00c35a10 00c35dd0 00c35e30 00c35ec0 00c3c5d0 00c3cd00 00c3da00 00c3da60 00c3db80 00c3dcd0 00c3dde0 00c3df10
+   1	?SetError@CAudioSystem@@QAEXJ@Z	00c3d090
+## 00cd27b4 split_fixable self=@FableDestVal_00cd27b4@4
+   48	??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ	00cbfb7d 00cd344a 00cd3d2e 00ce7670 00d11930 00d29880 00d2d930 00d2ed20 00d321c0 00d39330 00d4a270 00d4c720 00d4dea0 00d4efe0
+   1	@FableDestVal_00cd27b4@4	00cd27b4
+   1	?AutoTinyScalarDestructor_00cd27b4@@YIXPAX@Z	00cd2c1e
+## 0124f2b8 split_unknown self=-
+   22	_TWO_PI	006977f0 006a7150 007d7f10 00816410 008185b0 00875120 00875a30 00878a80 00878be0 0087aa10 0087aff0 0087d590 008ea3f0 008ebb50
+   21	?TWO_PI@@3NB	00697f80 006e94d0 007348c0 0074a5d0 0074e140 00787ae0 00803540 0080d300 00853830 00853ba0 00872af0 008764e0 0087bd70 0087d590
+## 0138cba8 split_unknown self=-
+   0	?LookFov@@3MA	
+   0	_LookFov	
+## 013b8b10 split_unknown self=-
+   0	?CrimeText@?A0x6587d635@@3QBVCCharString@@B	
+   0	?CrimeText@?A0xbfacb866@@3PAVCCharString@@A	

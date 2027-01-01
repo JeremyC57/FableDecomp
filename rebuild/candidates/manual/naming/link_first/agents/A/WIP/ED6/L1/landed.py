@@ -5,9 +5,14 @@ H=S+'/lanes/LK2/lp5/obj/'; st=A[1]; W=S+'/wt_ed2/'; SE={}
 for l in open(W+'rebuild/oracles/self_symbols.tsv',errors='replace'):
     q=l.rstrip('\n').split('\t')
     if len(q)>1: SE.setdefault(q[1],q[0])
+BI={}
+for l in open(W+'rebuild/oracles/reloc_bindings.tsv',encoding='latin1'):   # a symbol without a self line: its one bound address
+    q=l.rstrip('\n').split('\t')
+    if len(q)>1 and q[0][:1]=='?' and q[0] not in SE: BI.setdefault(q[0],set()).add(q[1])
+SE.update({k:min(v) for k,v in BI.items() if len(v)==1 and re.fullmatch('00[0-9a-f]{6}|01[012][0-9a-f]{5}',min(v))})
 for l in open('ADDR.tsv'):
     q=l.rstrip('\n').split('\t')
-    if q[-1]=='C_ONE_LEFT1': SE[q[2]]=q[0]
+    if q[-1] in('C_ONE_LEFT1','C_ONE_LEFT3'): SE[q[2]]=q[0]
 src=open(S+'/keep/ED6/survey.py').read(); sys.argv=['x','/dev/null']; exec(src[:src.index('def one(p)')])
 H=S+'/lanes/LK2/lp5/obj/'; M=lambda b,R:(bytes(b),tuple(o for o,_ in R))
 def eq(ad,b,R):

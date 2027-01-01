@@ -1,0 +1,23 @@
+00c3d090 - -> /O2 /Oy /W3 /EHsc
+00c3da00 - -> /O2 /Oy /W3 /EHsc
+warning: in the working copy of '/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED2/nc/fc.RpTx/rebuild/build_candidates.ps1', LF will be replaced by CRLF the next time Git touches it
+diff --git a/rebuild/build_candidates.ps1 b/rebuild/build_candidates.ps1
+index 565a8ae187..9a073a519a 100644
+--- a/rebuild/build_candidates.ps1
++++ b/rebuild/build_candidates.ps1
+@@ -199774,6 +199774,7 @@ $catalog = @(
+         Source = '00/c3/CAudioSystem_SetError_00c3d090.cpp'
+         TestSource = '00/c3/CAudioSystem_SetError_00c3d090_test.cpp'
+         PassPattern = '00c3d090_TEST PASS'
++        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+     }
+     [pscustomobject]@{
+         Address = '00c4b010'
+@@ -200741,6 +200742,7 @@ $catalog = @(
+         Source = '00/c3/CCodaContext_SetOutputConfig_00c3da00.cpp'
+         TestSource = '00/c3/CCodaContext_SetOutputConfig_00c3da00_test.cpp'
+         PassPattern = '00c3da00_TEST PASS'
++        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+     }
+     [pscustomobject]@{
+         Address = '00c48770'

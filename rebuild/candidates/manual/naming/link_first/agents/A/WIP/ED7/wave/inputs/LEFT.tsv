@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+00a01b50	00a01b50	?GetPItem@?$CIntelligentPointer@VCThing@@@@.. and ..VCThingAICreature@@@@..	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	the two wrong table lines stay until the last kit of the wave (C_GETPITEM_5) deletes them

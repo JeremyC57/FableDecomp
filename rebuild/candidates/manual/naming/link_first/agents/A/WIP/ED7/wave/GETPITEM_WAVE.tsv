@@ -1,0 +1,558 @@
+file	row	class: return type of the local GetPItem	unused copies in the object of lp5
+00/4a/STL_copy_004aa610.cpp	004aa610	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/5b/CCategory_GetCategoryName_005bdac5.cpp	005bdac5	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/61/CTCInventoryQuests_GetQuestPositionAndRemoveIt_0061a2c0.cpp	0061a2c0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/65/HasBuildingAsHomeOrWork_operator_0065fbe1.cpp	0065fbe1	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+00/69/CCreatureActionBase_GetPrecedingAction_00692f30.cpp	00692f30	(from an included file)	?GetPItem@CIntelligentPointer_CThingCreatureBase@@QBEPAVCThingCreatureBase@@XZ
+00/6a/std_insertionsort_006a3b90.cpp	006a3b90	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/6a/std_linearinsert_006a3830.cpp	006a3830	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/6c/CTCFadeOutAndIn_UpdateFadingThings_006c3e80.cpp	006c3e80	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/6e/CCombatManager_DeregisterAttackingCombatant_006ed510.cpp	006ed510	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/6e/CCombatRing_GetAttackerProng_006e8790.cpp	006e8790	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/6e/CTCDParticleEmitter_SetEmitterUpdateParameters_006e11a0.cpp	006e11a0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+00/6f/std_partition_006f2b30.cpp	006f2b30	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+00/73/CTCCombat_RemoveThingToAlwaysBlock_00734190.cpp	00734190	(from an included file)	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+00/74/stdvector_Minsertoverflow_00749420.cpp	00749420	(from an included file)	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+00/77/CTCHeroCentre_RemoveQuestCard_0077d400.cpp	0077d400	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/77/CTCSolidToThing_RemoveThingNotSolidTo_00770f20.cpp	00770f20	(from an included file)	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+00/78/CTCDivineWrath_CancelMove_0078f820.cpp	0078f820	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+00/79/CTCBulletTime_ImmediateCancel_0079d020.cpp	0079d020	(from an included file)	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+00/79/CTCUnholyPower_CancelMove_00794d90.cpp	00794d90	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+00/79/CTCUnholyPower_OnCreate_007949f0.cpp	007949f0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/7a/CTCWillLightning_CTCWillLightning_007a07f0.cpp	007a07f0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/7c/CTCMultiArrow_Init_007cc4d0.cpp	007cc4d0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/7c/stdlist_insert_007cbbc0.cpp	007cbbc0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+00/7c/stdlist_pushback_007c5080.cpp	007c5080	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+00/7f/CTCKraken_AddStrikeExplosion_007fba20.cpp	007fba20	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/7f/CTCKraken_UpdateBeamExplosion_007fbe50.cpp	007fbe50	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/7f/CTCSoundAtmosphereVillage_OnInitialActivate_007f50b0.cpp	007f50b0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+00/80/CTCNymph_MakeSummonedCreaturesImmuneToTrap_0080f240.cpp	0080f240	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/80/CTCNymph_StartFlyingAround_0080f5e0.cpp	0080f5e0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/80/SIcicleRecord00806ae0_SIcicleRecord00806ae0_00806ae0.cpp	00806ae0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/80/global_Adjustheap_00807520.cpp	00807520	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/80/global_Pushheap_00806990.cpp	00806990	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/80/std_unguardedlinearinsert_00806910.cpp	00806910	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/81/CIsHitEventHasHitByThing_operator_00810f90.cpp	00810f90	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing_Retail@@@@QBEPAVCThing_Retail@@XZ
+00/82/CMiniMapDisplay_AddAutoMarker_0082a500.cpp	0082a500	(from an included file)	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+00/82/list_insert_0082c920.cpp	0082c920	(from an included file)	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+00/84/CCreatureActionUndress_PerformAction_00846410.cpp	00846410	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/84/CCreatureActionWearGameObject_PerformAction_00846100.cpp	00846100	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/85/CCombatActionBase_InitialiseActionTimes_00856a20.cpp	00856a20	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase_Calls@@@@QBEPAVCThingCreatureBase_Calls@@XZ
+00/86/CModeStandBase_UpdateIdleAnim_00862780.cpp	00862780	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/87/NCameraModesCTools_IsLineOfSight_00877c40.cpp	00877c40	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/8b/CCreatureActionCastWillLightningSpell_Initialise_008b9c90.cpp	008b9c90	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/8c/CCreatureActionBalverineLungeAttack_Initialise_008cc8e0.cpp	008cc8e0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/8d/CModeDragonFireBeam_StartBeamEffect_008db620.cpp	008db620	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/8d/NCreatureModeCModeUnderground_FrameUpdate_008d9410.cpp	008d9410	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/8e/NCreatureModeCModeDragonGetHit_FrameUpdate_008e06e0.cpp	008e06e0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/8e/NCreatureModeCModeScorpionKingTailPlunge_FrameUpdate_008e0d20.cpp	008e0d20	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/8f/CCreatureActionDragonTakeOffIntoFlying_FinishAction_008f47e0.cpp	008f47e0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/90/CAIStateGroupMinionGuardFollowPlayer_IsStillValidInternal_0090c2d0.cpp	0090c2d0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/90/CTCVillage_SetGuardFollowingPlayer_0090c780.cpp	0090c780	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+00/92/CAIStateGroupServeFood_MakeFood_00923510.cpp	00923510	(from an included file)	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+00/92/global_Med3CIntelligentPointerconstCThing_009263f0.cpp	009263f0	(from an included file)	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+00/92/std_unguardedinsertionsortaux_009267a0.cpp	009267a0	(from an included file)	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+00/93/CAIStateGroupNonVillageGuardPatrol_FindNextGuardPatrolPosition_0093cab0.cpp	0093cab0	(from an included file)	?GetPItem@?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QBEPBVCThingTrackNode@@XZ
+00/94/CAIStateGroupGoToPub_WalkToPoint_0094a6d0.cpp	0094a6d0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/94/CAIStateGroupLightHomeCandle_IsRunnable_00946b50.cpp	00946b50	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/94/CAIStateGroupLightHomeCandle_Update_00946850.cpp	00946850	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/94/CIsCandleNeedingChanging_operator_00946c60.cpp	00946c60	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/96/CAIStateGroupEatAtTavern_IsStaffed_0096d2d0.cpp	0096d2d0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+00/96/CAIStateGroupTavernKeeper_WalkToPoint_00968230.cpp	00968230	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/96/CAIStateGroupWhisperRetreat_IsRunnableLeaf_0096a7a0.cpp	0096a7a0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/96/CIsImposterHit_operator_00963810.cpp	00963810	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00/97/CAIStateGroupCreatureUseCoverBase_GetHiddenCoverPos_00970930.cpp	00970930	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/44/CPlayerManager_SaveGameState_00449f90.cpp	00449f90	T: T*	?GetPItem@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+rebuild/src/compiled/00/48/CPlayer_InitCharacterAs_0048a070.cpp	0048a070	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/48/CPlayer_InitCharacterFromSave_00487ef0.cpp	00487ef0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+rebuild/src/compiled/00/48/CPlayer_Uninitialise_00487af0.cpp	00487af0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+rebuild/src/compiled/00/48/CPlayer_UpdateFreeCamera_004884d0.cpp	004884d0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/4a/CQuestManager_ResetPositionOfAllQuestCards_004afca0.cpp	004afca0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/4b/CQuestManager_ActivateQuestCard_004b4aa0.cpp	004b4aa0	T: T*	
+rebuild/src/compiled/00/4b/CQuestManager_ActivateTestQuestCard_004b4c50.cpp	004b4c50	T: T*	
+rebuild/src/compiled/00/4b/CQuestManager_GetActiveQuestCardFromScriptName_004b0c80.cpp	004b0c80	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/4b/CQuestManager_GetAllActiveQuestInfo_004b2b70.cpp	004b2b70	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/4b/CQuestManager_IsActiveQuestStartedInRegion_004b1270.cpp	004b1270	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/4b/CQuestManager_IsQuestCompleted_004b0fc0.cpp	004b0fc0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/4b/CQuestManager_PrepareQuestsWhenFinalQuestIsActivated_004b0f10.cpp	004b0f10	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_CatchMessage_004bfd10.cpp	004bfd10	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/4c/global_ConstructPairIntelligentPointerThingTCBase004cc3_004cc3c0.cpp	004cc3c0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/4c/stdpairCIntelligentPointerCThingint_pair_004cbb80.cpp	004cbb80	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/50/global_AddToRelevantBuilding_00502b00.cpp	00502b00	T: T*	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+rebuild/src/compiled/00/51/std_find_00511bf0.cpp	00511bf0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+rebuild/src/compiled/00/54/CDynamicList_DeleteChild_00541230.cpp	00541230	ChildPointer: CComponent*	
+rebuild/src/compiled/00/54/CDynamicList_GetDataFromDef_00541390.cpp	00541390	ChildPointer: CComponent*	
+rebuild/src/compiled/00/57/CTCHeroStats_FrameUpdate_0057d5a0.cpp	0057d5a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/5b/CTCInventoryBase_GetCategoryWithAssociationThing_005bd5db.cpp	005bd5db	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/5c/CTCInventoryWeapons_AugmentWeapon_005c44fa.cpp	005c44fa	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/63/CPlayer_InitModeBetting_00636400.cpp	00636400	T: T*	?GetPItem@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+rebuild/src/compiled/00/63/CPlayer_InitModeBoastUI_00633f10.cpp	00633f10	T: T*	?GetPItem@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+rebuild/src/compiled/00/63/CPlayer_InitModeControlCreature_00633d80.cpp	00633d80	T: T*	?GetPItem@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+rebuild/src/compiled/00/63/CPlayer_InitModeFreezeControls_006349b0.cpp	006349b0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+rebuild/src/compiled/00/63/CPlayer_InitModeQuickAccessMenu_00633ff0.cpp	00633ff0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+rebuild/src/compiled/00/64/NPlayerGuiCDrawBase_ClearEffects_006445ba.cpp	006445ba	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/64/NPlayerGuiCStatBar_ClearGraphics_00645f8d.cpp	00645f8d	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/65/CNearestBuildingWithProperty_operator_0065f056.cpp	0065f056	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+rebuild/src/compiled/00/65/CTCVillage_BuildingContainsPlayer_0065ac0e.cpp	0065ac0e	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/65/CTCVillage_ClearOutNullMembers_0065890b.cpp	0065890b	T: T*	
+rebuild/src/compiled/00/65/CTCVillage_GetNumberOfGayVillagers_00658f41.cpp	00658f41	T: T*	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+rebuild/src/compiled/00/65/CTCVillage_IsTimeToGoToSchool_0065a8ee.cpp	0065a8ee	T: T*	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+rebuild/src/compiled/00/65/CTCVillage_RemoveThingFromTask_00659efc.cpp	00659efc	T: T*	?GetPItem@?$CIntelligentPointer@VCVillageTaskBase@@@@QBEPAVCVillageTaskBase@@XZ
+rebuild/src/compiled/00/65/STLvectorCIntelligentPointerCThing_Mfillinsert_006562e7.cpp	006562e7	T: T*	
+rebuild/src/compiled/00/65/stdvectorCIntelligentPointerCParticleEmitter_Mfillinsert_006568f2.cpp	006568f2	T: T*	
+rebuild/src/compiled/00/66/CTCSoundPlayer_SetSpecificSamplePitch_0066afa0.cpp	0066afa0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingSoundEmitter@@@@QBEPAVCThingSoundEmitter@@XZ
+rebuild/src/compiled/00/66/CTCSoundPlayer_SetSpecificSampleVolume_0066aff0.cpp	0066aff0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingSoundEmitter@@@@QBEPAVCThingSoundEmitter@@XZ
+rebuild/src/compiled/00/66/CTCSoundPlayer_StopAllAttachedSounds_0066aeb0.cpp	0066aeb0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingSoundEmitter@@@@QBEPAVCThingSoundEmitter@@XZ
+rebuild/src/compiled/00/67/CTCCoopSpirit_OnCreate_006700f0.cpp	006700f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/68/CInputProcessUseRangedWeapon_ProcessInput_0068f9d0.cpp	0068f9d0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_CTCCreatureOpinionOfHero_00684420.cpp	00684420	T: T*	
+rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_OnKill_00681b30.cpp	00681b30	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/69/CCreatureActionBase_EditUpdate_00692db0.cpp	00692db0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/69/CCreatureActionBase_GetActionSpeedParameter_00692c30.cpp	00692c30	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/69/CCreatureActionBase_IsPreventingNormalMovement_00692a20.cpp	00692a20	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/69/CCreatureActionBase_IsUsingActionMovement_00692a50.cpp	00692a50	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/69/CCreatureActionBase_SetMoveToPos_006929e0.cpp	006929e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/69/CCreatureActionBase_UpdateActionMoveToPos_00692b30.cpp	00692b30	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/69/CCreatureActionSheatheItemToInventoryForDivineWrath_FinishAction_0069f800.cpp	0069f800	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/69/CCreatureActionSheatheItemToInventoryForEnflame_FinishAction_0069f750.cpp	0069f750	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/69/CCreatureActionSheatheItemToInventoryForUnholyPower_FinishAction_0069f8b0.cpp	0069f8b0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/69/CCreatureActionUnsheatheItemFromInventory_PerformAction_0069f9e0.cpp	0069f9e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/69/CCreatureActionUseObject_CCreatureActionUseObject_0069f230.cpp	0069f230	T: T*	
+rebuild/src/compiled/00/69/CCreatureActionUseObject_FinishAction_0069f2b0.cpp	0069f2b0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/69/CGameCameraManager_PushLookAround_00699970.cpp	00699970	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/69/CGameCameraManager_PushLookAround_00699a50.cpp	00699a50	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/69/CInputProcessCreatureMovement_Init_00691d20.cpp	00691d20	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QBEPBVCThingPlayerCreature@@XZ
+rebuild/src/compiled/00/69/NCameraModes_GetPBuildingThingOccupying_006989d0.cpp	006989d0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6a/CInputProcessControlSpirit_Init_006a9180.cpp	006a9180	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QBEPBVCThingPlayerCreature@@XZ
+rebuild/src/compiled/00/6a/CTCCarrying_GetCarriedThing_006a1120.cpp	006a1120	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6a/CTCCarrying_GetThingInPrimarySlot_006a1440.cpp	006a1440	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6a/CTCCarrying_IsCarryingThing_006a1060.cpp	006a1060	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6a/CTCCarrying_RemoveThing_006a19b0.cpp	006a19b0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6a/CTCCarrying_SetAsDrawable_006a1370.cpp	006a1370	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6a/CTCRegionFollower_CullNullFollowers_006aecf0.cpp	006aecf0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6a/CThingPhysical_SerialiseGameState_006a5af0.cpp	006a5af0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingPhysical@@@@QBEPAVCThingPhysical@@XZ
+rebuild/src/compiled/00/6a/global_ConstructPairIntelligentPointerThingObjectBool00_006a30d0.cpp	006a30d0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6a/std_unguardedlinearinsert_006a2dc0.cpp	006a2dc0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6b/CTCBuyableHouse_OnCreate_006bf9e0.cpp	006bf9e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6c/COwner006c5110_COwner006c5110_006c5110.cpp	006c5110	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6c/CPersistTraitsCIntelligentPointerCThing_TransferOut_006c7b00.cpp	006c7b00	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6c/CTCBuyableHouse_CreateMainSignPost_006c0f00.cpp	006c0f00	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6c/CTCFadeOutAndIn_FrameUpdate_006c3f40.cpp	006c3f40	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6c/CTCHeroOpinionDeedLog_FindCriminalDeed_006c5800.cpp	006c5800	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/6c/CTCHeroOpinionDeedLog_FindDeed_006c5780.cpp	006c5780	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/6c/CTCWife_FindMaritalHome_006cfaa0.cpp	006cfaa0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6c/CTCWife_Unmarry_006cff10.cpp	006cff10	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6c/backinsertiteratorlistCIntelligentPointerCThingAICreature_operator_006c1e70.cpp	006c1e70	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+rebuild/src/compiled/00/6c/std_countif_006c1c70.cpp	006c1c70	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+rebuild/src/compiled/00/6c/std_findif_006c4270.cpp	006c4270	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6c/std_removecopyif_006c4210.cpp	006c4210	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6d/CBrainOutput_CBrainOutput_006d6110.cpp	006d6110	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/6d/CCreatureActionShowTrophy_CCreatureActionShowTrophy_006dfb90.cpp	006dfb90	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6d/CTCDParticleEmitter_UpdateEmitterThingAttachment_006dffb0.cpp	006dffb0	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6d/CTCFollowed_CullNullFollowers_006d5260.cpp	006d5260	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+rebuild/src/compiled/00/6d/CTCFollowed_IsFollower_006d4d70.cpp	006d4d70	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6d/CTCFollowed_QuitAIFollower_006d56e0.cpp	006d56e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+rebuild/src/compiled/00/6e/CActiveDialogueInfo_CActiveDialogueInfo_006e2af0.cpp	006e2af0	T: T*	
+rebuild/src/compiled/00/6e/CActiveDialogueInfo_CActiveDialogueInfo_006e2b30.cpp	006e2b30	T: T*	
+rebuild/src/compiled/00/6e/CDefendingCombatantInfoCProng_Reset_006e8b10.cpp	006e8b10	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/6e/CTCDParticleEmitter_EnterTimelineEnd_006e05f0.cpp	006e05f0	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/6e/CTCDParticleEmitter_FrameUpdate_006e1620.cpp	006e1620	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6e/CTCDParticleEmitter_GetEmitterPosition_006e0620.cpp	006e0620	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/6e/CTCDParticleEmitter_OnKill_006e0a60.cpp	006e0a60	CEmitterPointer: NParticleEngine::CParticleEmitter* | CThingPointer: CThing*	?GetPItem@CEmitterPointer@@QBEPAVCParticleEmitter@NParticleEngine@@XZ ?GetPItem@CThingPointer@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/6e/CTCDParticleEmitter_OnSetInLimbo_006e0fc0.cpp	006e0fc0	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/6e/CTCDParticleEmitter_SendCreationCriteriaSound_006e0e80.cpp	006e0e80	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/6e/CTCDParticleEmitter_SetAlwaysUpdate_006e0590.cpp	006e0590	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/6e/CTCDParticleEmitter_SetEmitterOrientation_006e0480.cpp	006e0480	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/6e/CTCDParticleEmitter_SetPEmitter_006e1080.cpp	006e1080	CIntelligentPointer: NParticleEngine::CParticleEmitter*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/6e/CTCDParticleEmitter_SetParticleCreationDisabled_006e0690.cpp	006e0690	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/6e/CTCTalk_IsSpeechSamplePlaying_006e2d30.cpp	006e2d30	T: T*	?GetPItem@?$CIntelligentPointer@VCThingSoundEmitter@@@@QBEPAVCThingSoundEmitter@@XZ
+rebuild/src/compiled/00/6e/NSpeechGainManager_UpdateDialogueElement_006e3440.cpp	006e3440	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/71/CTCParticleAttachmentTracker_SetAsDrawable_0071a8a0.cpp	0071a8a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/71/CTCThingOwner_OnLevelUnload_0071b380.cpp	0071b380	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/71/std_foreach_0071b590.cpp	0071b590	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/71/std_foreach_0071b690.cpp	0071b690	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/71/std_foreach_0071b700.cpp	0071b700	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/72/CTCActionUseBuyHouse_GlobalUpdate_0072ee30.cpp	0072ee30	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/72/CTCActionUseBuyHouse_OnActionUse_0072ed10.cpp	0072ed10	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/72/CTCActionUseScriptedHook_GetRegionEntranceDisplayName_00729ca0.cpp	00729ca0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/72/CTCDummyVillager_CanBeRecreated_0072f9e0.cpp	0072f9e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+rebuild/src/compiled/00/72/CTCDummyVillager_SetupFromVillager_0072f2f0.cpp	0072f2f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+rebuild/src/compiled/00/72/CTCSpecialAbilities_CalculateWeaponState_0072b940.cpp	0072b940	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/72/CTCSpecialAbilities_FadeOrKillEffect_0072abd0.cpp	0072abd0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/72/CTCSpecialAbilities_GetUndeadFollower_0072a910.cpp	0072a910	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/72/CTCSpecialAbilities_IsUndeadFollower_0072a8d0.cpp	0072a8d0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/73/CTCCombat_UpdateFlourishParticles_00736760.cpp	00736760	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/73/CTCDoor_IsLockPickable_00730ae0.cpp	00730ae0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/73/CTCJackShield_EnableShield_00731680.cpp	00731680	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/73/std_copy_00737d50.cpp	00737d50	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/74/CTCCreatureGenerator_CTCCreatureGenerator_0074aa00.cpp	0074aa00	T: T*	
+rebuild/src/compiled/00/74/CTCCreatureGenerator_RemoveCreatureTriggerer_0074a1e0.cpp	0074a1e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/74/CTCStealth_ClearDangerStatus_00747090.cpp	00747090	CPointer: CThing*	
+rebuild/src/compiled/00/74/CTCStealth_GetNumberOfAttackersOverMaximum_00747890.cpp	00747890	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/74/CTCStealth_SetAsRunningAwayFromCombat_007470e0.cpp	007470e0	CPointer: CThing*	
+rebuild/src/compiled/00/74/CTCStealth_StartSneaking_00747560.cpp	00747560	CPointer: CThing*	
+rebuild/src/compiled/00/74/STL_uninitializedcopy_00748a40.cpp	00748a40	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/74/STL_uninitializedfilln_00748aa0.cpp	00748aa0	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/74/SThingRecord00748530_SThingRecord00748530_00748530.cpp	00748530	T: T*	
+rebuild/src/compiled/00/74/global_ConstructPairIntelligentPointerThingDangerStatus_00748a00.cpp	00748a00	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/74/std_copy_0074cfe0.cpp	0074cfe0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/74/std_findif_00748e40.cpp	00748e40	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/74/stdvector_pushback_0074da40.cpp	0074da40	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/76/AttackParticleAndEndPoints_AttackParticleAndEndPoints_00769040.cpp	00769040	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/76/CTCEnemy_CalculateEnemyTC_0076cfe0.cpp	0076cfe0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/76/CTCObjectAugmentations_CTCObjectAugmentations_007673c0.cpp	007673c0	T: T*	
+rebuild/src/compiled/00/76/STL_uninitializedcopy_007696e0.cpp	007696e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/76/STL_uninitializedcopy_007698c0.cpp	007698c0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/76/STL_uninitializedfilln_00769750.cpp	00769750	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/76/std_find_0076d5d0.cpp	0076d5d0	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/76/std_find_0076d760.cpp	0076d760	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/77/CTCDRegionExit_MoveHeroThroughExit_00779080.cpp	00779080	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/77/CTCHeroCentreDoorMarker_FrameUpdate_0077fb00.cpp	0077fb00	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/77/CTCHeroCentreDoorMarker_UpdateParticleExperience_0077f970.cpp	0077f970	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/77/CTCHeroCentreDoorMarker_UpdateParticleTeleporter_0077f7e0.cpp	0077f7e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/77/CTCShop_IsShopKeeperNearerThan_007723f0.cpp	007723f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/78/CFirePoint_CFirePoint_007813d0.cpp	007813d0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/78/CFirePoint_SetAsBurning_00780540.cpp	00780540	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/78/CTCBerserk_CancelMove_0078c610.cpp	0078c610	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/78/CTCBoastingPosition_ActivatePosition_00781f10.cpp	00781f10	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/78/CTCBoastingPosition_DeactivatePosition_00781fe0.cpp	00781fe0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/78/CTCDivineWrath_UnsheatheWeapon_0078e9c0.cpp	0078e9c0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d110.cpp	0079d110	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/79/CTCForcePushed_FinishBeingForcePushed_00798770.cpp	00798770	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/79/CTCSummonSpell_FrameUpdate_0079b9d0.cpp	0079b9d0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/79/CTCUnholyPower_UnsheatheWeapon_00793ec0.cpp	00793ec0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/79/global_ISTHINGALIVE_0079dc20.cpp	0079dc20	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/7a/CTCAssassinRush_CancelForCutscene_007aa5c0.cpp	007aa5c0	CIntelligentPointerEmitter: NParticleEngine::CParticleEmitter*	?GetPItem@CIntelligentPointerEmitter@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/7a/CTCAssassinRush_CreateTrailingEffect_007a9fe0.cpp	007a9fe0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7a/CTCBoss_AddEffect_007af6c0.cpp	007af6c0	T: T*	
+rebuild/src/compiled/00/7a/CTCBoss_CTCBoss_007aefd0.cpp	007aefd0	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/7a/CTCBoss_ClearEffects_007aef60.cpp	007aef60	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7a/CTCBoss_FrameUpdate_007af050.cpp	007af050	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/7a/CTCWillLightning_MakeRandomBeam_007a1870.cpp	007a1870	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7a/STL_copy_007afa10.cpp	007afa10	T: T*	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+rebuild/src/compiled/00/7a/STL_copybackward_007afa50.cpp	007afa50	T: T*	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+rebuild/src/compiled/00/7b/CTCGuard_WitnessedCrime_007b2fd0.cpp	007b2fd0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7b/CTCTavern_GetFreeSeat_007babe0.cpp	007babe0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7b/CTCWaterWader_CTCWaterWader_007b5b40.cpp	007b5b40	T: T*	
+rebuild/src/compiled/00/7b/STL_copybackward_007b84c0.cpp	007b84c0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+rebuild/src/compiled/00/7b/std_copy_007b8460.cpp	007b8460	T: T*	?GetPItem@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+rebuild/src/compiled/00/7b/stdvector_pushback_007b0000.cpp	007b0000	T: T*	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+rebuild/src/compiled/00/7b/stdvector_pushback_007b7050.cpp	007b7050	T: T*	?GetPItem@?$CIntelligentPointer@VCThingMarker@@@@QBEPAVCThingMarker@@XZ
+rebuild/src/compiled/00/7c/CTCBurntEffect_FinalCleanup_007cd930.cpp	007cd930	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7c/CTCCreatureGeneratorCreator_IsGeneratorAlive_007c98a0.cpp	007c98a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7c/CTCCreatureGeneratorCreator_OnSerialise_007c9770.cpp	007c9770	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7c/CTCCreatureTintEffect_FinalCleanup_007cf040.cpp	007cf040	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7c/CTCElectrocutedEffect_FrameUpdate_007ce420.cpp	007ce420	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7c/CTCFireballSpell_CTCFireballSpell_007c8760.cpp	007c8760	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7c/CTCFireballSpell_FrameUpdate_007c93b0.cpp	007c93b0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7c/CTCMultiArrow_ApplyEffectOnWeapon_007cc060.cpp	007cc060	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/7c/CTCMultiArrow_CTCMultiArrow_007cc7d0.cpp	007cc7d0	T: T*	
+rebuild/src/compiled/00/7c/CTCMultiArrow_CancelForCutscene_007cc190.cpp	007cc190	CIntelligentPointerEmitter: NParticleEngine::CParticleEmitter*	?GetPItem@CIntelligentPointerEmitter@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/7c/CTCMultiArrow_FinalCleanup_007cc410.cpp	007cc410	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7c/CTCMultiArrow_ResumeForCutscene_007cc230.cpp	007cc230	CIntelligentPointerEmitter: NParticleEngine::CParticleEmitter*	
+rebuild/src/compiled/00/7c/CTCMultiStrike_FrameUpdate_007cce20.cpp	007cce20	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7c/CTCTurncoat_CTCTurncoat_007c78c0.cpp	007c78c0	T: T*	
+rebuild/src/compiled/00/7c/STLpairCIntelligentPointerCThingObjectbool_pair_007ca5a0.cpp	007ca5a0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+rebuild/src/compiled/00/7c/global_ConstructPairIntelligentPointerThingObjectBool00_007ca600.cpp	007ca600	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+rebuild/src/compiled/00/7d/CTCTavernGameCoinGolf_SetupForNewRound_007d2ef0.cpp	007d2ef0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_OnInitialActivate_007d83c0.cpp	007d83c0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7d/CTCTeleporter_CTCTeleporter_007dfe20.cpp	007dfe20	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7d/CTCWallMountEffects_DoEffect_007df6a0.cpp	007df6a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7e/CTCAICreatureWillPowerIndicator_Reset_007e0e70.cpp	007e0e70	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7e/CTCActionUseBase_IsThisTheft_007eacb0.cpp	007eacb0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7e/CTCDeadShotInThingTracker_FrameUpdate_007e34e0.cpp	007e34e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7e/CTCOwnedEntity_OnInitialActivate_007e83b0.cpp	007e83b0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7f/CTCAISummon_FrameUpdate_007fdef0.cpp	007fdef0	T: T*	
+rebuild/src/compiled/00/7f/CTCAISummon_GetAllSummonedCreatures_007fdeb0.cpp	007fdeb0	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/7f/CTCKrakenTentacle_DoDieFX_007f0b10.cpp	007f0b10	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7f/CTCKrakenTentacle_FrameUpdate_007f14f0.cpp	007f14f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7f/CTCKrakenTentacle_GetShouldStrike_007f1410.cpp	007f1410	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7f/CTCKrakenTentacle_OnInitialActivate_007f08b0.cpp	007f08b0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7f/CTCKraken_CreateHeadEffect_007fbb00.cpp	007fbb00	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7f/CTCKraken_GetCentreMarker_007fbc90.cpp	007fbc90	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7f/CTCKraken_KillBeamEffect_007fb870.cpp	007fb870	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7f/CTCKraken_KillTentacles_007fb1c0.cpp	007fb1c0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7f/CTCKraken_StartBeamEffect_007fb6a0.cpp	007fb6a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7f/CTCNamedUserActionPoints_IsActionPointIndexBlocked_007ff0c0.cpp	007ff0c0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7f/CTCStockItem_GetShopTC_007f4fc0.cpp	007f4fc0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7f/CTCTargetingAI_IsThingAttackable_007f6170.cpp	007f6170	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/7f/CTCUserActionPointBase_UpdateBlockedActionPoints_007fecb0.cpp	007fecb0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/80/CTCDExplosion_OnKill_0080c410.cpp	0080c410	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/80/CTCNymph_StopFlyingAround_0080f870.cpp	0080f870	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/80/CTCPreCalculatedNavigationRoute_SaveRoute_008006d0.cpp	008006d0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/80/CTCTargetingPlayer_GetPTargetedThing_00802610.cpp	00802610	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/80/CTargetPointFilterIsStealableStockItem_operator_00809270.cpp	00809270	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/80/STL_removecopyif_00806cf0.cpp	00806cf0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/80/STL_unguardedinsertionsortaux_0080ab40.cpp	0080ab40	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/80/stdvector_insert_0080ef50.cpp	0080ef50	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/81/SGroupMemberPair00812840_SGroupMemberPair00812840_00812840.cpp	00812840	(from an included file)	?GetPItem@?$CIntelligentPointer@$$CBVCThingAICreature@@@@QBEPBVCThingAICreature@@XZ
+rebuild/src/compiled/00/83/CThingAICreature_OnDie_00832e60.cpp	00832e60	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/83/CThingSoundEmitter_ConstructFromParams_00836910.cpp	00836910	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/84/CCreatureActionAlertToPlayer_PerformAction_00849320.cpp	00849320	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/84/CCreatureActionCallSpouseHome_PerformAction_00849140.cpp	00849140	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/84/CCreatureActionGiveItemToThing_Initialise_00842f70.cpp	00842f70	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/84/CCreatureActionKillCreature_PerformAction_008445a0.cpp	008445a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/84/CCreatureActionMagicBlast_PerformAction_00842fd0.cpp	00842fd0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ ?GetPItem@?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@QBEPBVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/84/CCreatureActionOrderSecuritySweep_PerformAction_00849250.cpp	00849250	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_FinishAction_00843c10.cpp	00843c10	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/84/CCreatureActionPlayerInteractionBribe_PerformAction_00844380.cpp	00844380	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/84/CCreatureActionPlayerInteractionFlirt_PerformAction_00844410.cpp	00844410	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/84/CCreatureActionPlayerInteractionInsult_PerformAction_00844260.cpp	00844260	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/84/CCreatureActionPlayerInteractionThreaten_PerformAction_008442f0.cpp	008442f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/84/CCreatureActionStartFillingTankard_PerformAction_0084a290.cpp	0084a290	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/84/CCreatureActionStopFillingTankard_PerformAction_0084a2f0.cpp	0084a2f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/84/CCreatureActionUseLamp_PerformAction_00847fb0.cpp	00847fb0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/84/CCreatureActionUseSwitch_PerformAction_00842e80.cpp	00842e80	T: T*	?GetPItem@?$CIntelligentPointer@VCThingPhysicalSwitch@@@@QBEPAVCThingPhysicalSwitch@@XZ
+rebuild/src/compiled/00/84/NCameraModesCBase_UpdateCameraOcclusion_0084db30.cpp	0084db30	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/84/NCameraModesCBase_UpdateRaiseUp_0084d7e0.cpp	0084d7e0	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThingGameObject@@@@QBEPBVCThingGameObject@@XZ
+rebuild/src/compiled/00/85/CCombatActionBaseCStrikeEvent_CStrikeEvent_0085adb0.cpp	0085adb0	T: T*	
+rebuild/src/compiled/00/85/CCombatActionBase_FinishAction_00859a20.cpp	00859a20	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/85/CCombatActionBase_GetDamageMultiplier_00856ea0.cpp	00856ea0	CCountedAbilityPointer: CMeleeCombatAbilityDef*	
+rebuild/src/compiled/00/85/CCombatActionBase_IsDecapitatingAttack_00857cb0.cpp	00857cb0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase_Retail@@@@QBEPAVCThingCreatureBase_Retail@@XZ
+rebuild/src/compiled/00/85/CCombatActionBase_SetupCombatAnimation_00856ac0.cpp	00856ac0	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/85/CCombatActionBase_UpdateActionRunningTime_008579d0.cpp	008579d0	CCreaturePointer: CThingCreatureBase*	?GetPItem@CCreaturePointer@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/85/CCombatActionControlledStrafeJump_Initialise_0085bd70.cpp	0085bd70	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/85/CCreatureActionBlockBase_Initialise_00855430.cpp	00855430	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/85/CCreatureActionBlockCounter_Initialise_00855920.cpp	00855920	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/85/CCreatureActionStartBlocking_FinishAction_008558d0.cpp	008558d0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/85/CCreatureActionStartBlocking_Initialise_00855880.cpp	00855880	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/85/NCameraModesCScriptModuleConversationBase_IsThingsOk_008527f0.cpp	008527f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing_Retail@@@@QBEPAVCThing_Retail@@XZ
+rebuild/src/compiled/00/85/NCameraModesCScriptModuleTransitionBetweenPoints_IsFinished_00852090.cpp	00852090	CIntelligentPointer_CThingConst: CThing_Retail*	
+rebuild/src/compiled/00/86/CCombatActionGenericResponseToDecapitation_Initialise_00867010.cpp	00867010	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseBase_FrameUpdate_00865c20.cpp	00865c20	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseBase_IsActionReadyForInterruption_00865cf0.cpp	00865cf0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase_Retail@@@@QBEPAVCThingCreatureBase_Retail@@XZ
+rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseBase_IsOverrideableByActionOfSamePriority_00865e70.cpp	00865e70	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_FinishAction_00866e80.cpp	00866e80	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_IsActionReadyForInterruption_00865dd0.cpp	00865dd0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase_Retail@@@@QBEPAVCThingCreatureBase_Retail@@XZ
+rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_OnAnimationLoaded_00865d40.cpp	00865d40	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverFromDeath_FinishAction_00866fb0.cpp	00866fb0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/86/CVillageTaskCarryCrate_IsValid_00861430.cpp	00861430	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/86/CVillageTaskHorn_IsBetterThan_008611f0.cpp	008611f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/86/CVillageTaskPatrol_IsBetterThan_00861310.cpp	00861310	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QBEPBVCThingTrackNode@@XZ
+rebuild/src/compiled/00/86/CVillageTaskTorch_IsBetterThan_008610d0.cpp	008610d0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/87/CCombatActionStabThing_Initialise_0087ecb0.cpp	0087ecb0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/87/CCreatureActionBase_AddDependentThing_00871cc0.cpp	00871cc0	T: T*	
+rebuild/src/compiled/00/87/CCreatureActionInterruptableMidAttackAutoTurn_FrameUpdate_0087cb10.cpp	0087cb10	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/87/CCreatureActionStabbedToDeath_Initialise_0087f340.cpp	0087f340	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/87/CFixedDolly_OnInitLeaf_0087b6f0.cpp	0087b6f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/87/CHitParameters_CHitParameters_0087ff60.cpp	0087ff60	T: T*	
+rebuild/src/compiled/00/87/NCameraModesCZTargetNew_UpdateCoordSystem_00872ec0.cpp	00872ec0	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/88/global_GFSerialisePointer_0088ae40.cpp	0088ae40	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/89/CGameScriptInterface_EntityGetStandingInsideBuilding_0089bc50.cpp	0089bc50	T: T*	?GetPItem@?$CIntelligentPointer@VCBaseObject_Retail@@@@QBEPAVCBaseObject_Retail@@XZ
+rebuild/src/compiled/00/8a/CGameScriptInterface_SetResidency_008a1cc0.cpp	008a1cc0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionAmbush_Initialise_008beee0.cpp	008beee0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionBodgeSideStrike_Initialise_008bf0f0.cpp	008bf0f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionCastPhysicalShieldSpell_FinishAction_008ba790.cpp	008ba790	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionCastWillEnflameSpell_PerformAction_008ba370.cpp	008ba370	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionCastWillForceSpell_Initialise_008b94a0.cpp	008b94a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionCastWillHealLifeSpell_CCreatureActionCastWillHealLifeSpell_008bbcc0.cpp	008bbcc0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionCastWillHealLifeSpell_CCreatureActionCastWillHealLifeSpell_008bbd80.cpp	008bbd80	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionCastWillTurncoatSpell_CCreatureActionCastWillTurncoatSpell_008bb8f0.cpp	008bb8f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionCastWillTurncoatSpell_CCreatureActionCastWillTurncoatSpell_008bb9a0.cpp	008bb9a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionCastWillTurncoatSpell_PerformAction_008b95a0.cpp	008b95a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionCombatBoast_Initialise_008b6e60.cpp	008b6e60	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionFinishDrainLifeSpell_FinishAction_008b9740.cpp	008b9740	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionFinishFireballSpell_PerformAction_008babe0.cpp	008babe0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionFinishGhostSwordSpell_FinishAction_008b9a60.cpp	008b9a60	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionFinishHealLifeSpell_FinishAction_008b98d0.cpp	008b98d0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionFinishWillTurncoatSpell_FinishAction_008b96a0.cpp	008b96a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionGoUnderground_Initialise_008b69f0.cpp	008b69f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionGoUnderground_PerformAction_008b75e0.cpp	008b75e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionLeapLong_FinishAction_008b74a0.cpp	008b74a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionLeapLong_PerformAction_008b7470.cpp	008b7470	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionOnGenerate_Initialise_008b74d0.cpp	008b74d0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionReleaseWillSummonSpell_FinishAction_008b9bf0.cpp	008b9bf0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionRiseUp_FinishAction_008b6a90.cpp	008b6a90	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionRiseUp_Initialise_008b6a60.cpp	008b6a60	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionScreamerDie_FrameUpdate_008b8b80.cpp	008b8b80	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8b/CCreatureActionScreamerDrainAttack_Initialise_008b8bc0.cpp	008b8bc0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCombatActionGuildmasterHealFollowersInto_Initialise_008c1900.cpp	008c1900	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCombatActionGuildmasterShieldFollowersInto_Initialise_008c1a10.cpp	008c1a10	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCombatActionGuildmasterSpeedUpFollowersInto_Initialise_008c1b20.cpp	008c1b20	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCombatActionStrikeResponseMazeDoForcePush_FinishAction_008c2810.cpp	008c2810	CCreaturePointer: CThingCreatureBase*	?GetPItem@CCreaturePointer@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCombatActionStrikeResponseScorpionKing_Initialise_008c4b80.cpp	008c4b80	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionBalverineDropInFromSky_FinishAction_008ccb00.cpp	008ccb00	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionBalverineLungeAttack_FinishAction_008cc8a0.cpp	008cc8a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_Initialise_008c8550.cpp	008c8550	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionBriarRoseIntoInvulnerable_Initialise_008c1e80.cpp	008c1e80	CIntelligentPointerCreature: CThingCreatureBase*	?GetPItem@CIntelligentPointerCreature@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionCastSkillMultiArrow_FinishAction_008cdcf0.cpp	008cdcf0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionCastSkillMultiArrow_Initialise_008cdc40.cpp	008cdc40	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionHobbeSpellcasterFire_PerformAction_008c9c80.cpp	008c9c80	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionIceTrollIcicleAssaultInto_Initialise_008c7600.cpp	008c7600	CIntelligentPointerCreature: CThingCreatureBase*	
+rebuild/src/compiled/00/8c/CCreatureActionJackDeathInto_Initialise_008c0ea0.cpp	008c0ea0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionJackFloatUp_PerformAction_008c0fb0.cpp	008c0fb0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionJackScream_PerformAction_008c2240.cpp	008c2240	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionNymphGetHit_PerformAction_008ca310.cpp	008ca310	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionNymphTeleportLimboBase_DoEffect_008c9fe0.cpp	008c9fe0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionScorpionChargeInto_CCreatureActionScorpionChargeInto_008c5d40.cpp	008c5d40	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionScorpionRecover_FinishAction_008c4b00.cpp	008c4b00	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionScorpionSummon_Initialise_008c4a80.cpp	008c4a80	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionScorpionTailPlunge_Initialise_008c3e90.cpp	008c3e90	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionScorpionTailPlunge_PerformAction_008c4810.cpp	008c4810	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionSummonerDie_FinishAction_008cb8f0.cpp	008cb8f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionSummonerLightningOrbOutOfGroundSmash_PerformAction_008cb500.cpp	008cb500	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionSummonerSheatheWeapon_PerformAction_008cb780.cpp	008cb780	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionSummonerUnsheatheStrike_Initialise_008cb620.cpp	008cb620	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionSummonerUnsheatheStrike_PerformAction_008cb6e0.cpp	008cb6e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionTentacleRise_Initialise_008cf320.cpp	008cf320	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionTentacleStrikeLoop_FrameUpdate_008cf460.cpp	008cf460	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionTentacleStrikeLoop_Initialise_008cf370.cpp	008cf370	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionTrollAngryGroundPound_Initialise_008c6130.cpp	008c6130	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionTrollProjectileAttack_PerformAction_008c6430.cpp	008c6430	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDiveAttack_Initialise_008c4250.cpp	008c4250	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionWaspQueenLashOutAttack_Initialise_008c4040.cpp	008c4040	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionWaspQueenPrimaryAttack_Initialise_008c3f90.cpp	008c3f90	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionWhisperSommersaultForward_FinishAction_008c0b10.cpp	008c0b10	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8c/CCreatureActionWhisperSommersaultForward_Initialise_008c0820.cpp	008c0820	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8d/CCreatureActionFireMissileTest_CCreatureActionFireMissileTest_008d63f0.cpp	008d63f0	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/8d/CCreatureActionFireMissileWeapon_GetAnimationTransitionOutTime_008d51d0.cpp	008d51d0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase_Calls@@@@QBEPAVCThingCreatureBase_Calls@@XZ
+rebuild/src/compiled/00/8d/CGameScriptThing_FrameUpdate_008d0190.cpp	008d0190	T: T*	?GetPItem@?$CIntelligentPointer@VCThing_Retail@@@@QBEPAVCThing_Retail@@XZ
+rebuild/src/compiled/00/8d/CGameScriptThing_GetCurrentStateGroupType_008d0470.cpp	008d0470	T: T*	?GetPItem@?$CIntelligentPointer@VCThing_Retail@@@@QBEPAVCThing_Retail@@XZ
+rebuild/src/compiled/00/8d/CGameScriptThing_GetDefName_008d02c0.cpp	008d02c0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8d/CGameScriptThing_SetDataString_008d0350.cpp	008d0350	T: T*	?GetPItem@?$CIntelligentPointer@VCThing_Retail@@@@QBEPAVCThing_Retail@@XZ
+rebuild/src/compiled/00/8d/CModeThunderLightningStorm_OnDeactivate_008df680.cpp	008df680	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ ?GetPItem@?$CIntelligentPointer@UCEffect@@@@QBEPAUCEffect@@XZ
+rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFloat_OnActivate_008d9740.cpp	008d9740	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesScream_FrameUpdate_008d77a0.cpp	008d77a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesScream_OnActivate_008d9870.cpp	008d9870	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesScream_OnDeactivate_008d78e0.cpp	008d78e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8d/NCreatureModeCModeOutOfActionBase_OnActivate_008d7270.cpp	008d7270	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingTailPlunge_OnDeactivate_008d7930.cpp	008d7930	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingTailPlunge_Recover_008df510.cpp	008df510	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8d/NCreatureModeCModeSummonerLightningOrb_OnActivate_008dae10.cpp	008dae10	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_CreateHandGlow_008dacb0.cpp	008dacb0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8e/CAIStateGroupVersusScorpionKing_FindChargeEvent_008e8a10.cpp	008e8a10	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8e/CCreatureActionBeStunned_OnAnimationLoaded_008ed6e0.cpp	008ed6e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_FinishAction_008e63b0.cpp	008e63b0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrike_Initialise_008e6780.cpp	008e6780	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8e/CCreatureActionDie_Initialise_008ed770.cpp	008ed770	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8e/CCreatureActionDie_OnAnimationLoaded_008ed7a0.cpp	008ed7a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8e/CCreatureActionReleaseStrengthBerserk_FrameUpdate_008e6500.cpp	008e6500	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8e/CCreatureActionUndeadIdleUnderground_Initialise_008ec4f0.cpp	008ec4f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8e/CCreatureActionUndeadReturnToEarth_Initialise_008ec320.cpp	008ec320	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8e/CCreatureActionUndeadRiseUp_Initialise_008ec220.cpp	008ec220	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8e/CCreatureActionUndeadRiseUp_OnAnimationLoaded_008ec260.cpp	008ec260	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8e/NCreatureModeCModeBriarRoseTeleportInvulnerable_OnActivate_008e7a00.cpp	008e7a00	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/8f/CCreatureActionDragonBurninateInto_Initialise_008f4320.cpp	008f4320	CIntelligentPointerCreature: CThingCreatureBase*	
+rebuild/src/compiled/00/8f/CCreatureActionDragonHoverInto_Initialise_008f3fd0.cpp	008f3fd0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/8f/CCreatureActionDragonRearUpInto_Initialise_008f39a0.cpp	008f39a0	CIntelligentPointerCreature: CThingCreatureBase*	
+rebuild/src/compiled/00/8f/CCreatureActionDragonStrafeInto_Initialise_008f4480.cpp	008f4480	CIntelligentPointerCreature: CThingCreatureBase*	
+rebuild/src/compiled/00/8f/CCreatureActionDragonSwoop_Initialise_008f2f00.cpp	008f2f00	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase_Retail@@@@QBEPAVCThingCreatureBase_Retail@@XZ
+rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_InitStateGroup_0090c800.cpp	0090c800	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/90/CAIStateGroupMinionHasInformation_Wander_0090f320.cpp	0090f320	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtWork_GetPOwnerObject_0090f770.cpp	0090f770	T: T*	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+rebuild/src/compiled/00/90/CAIStateGroupMinionSitOnSeatBase_IsRunnable_0090f9c0.cpp	0090f9c0	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/90/CAddFreeBenchToList_operator_0090c060.cpp	0090c060	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThing_FollowThing_00904030.cpp	00904030	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/90/CScriptGameResourceObjectScriptedThing_GetScriptThing_009038d0.cpp	009038d0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/91/CAIStateGroupChickenPanic_Update_00911d90.cpp	00911d90	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/91/CAIStateGroupClean_GetBench_00917e30.cpp	00917e30	T: T*	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/91/CAIStateGroupCreatureRangedCombat2_OnActivate_0091ea20.cpp	0091ea20	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/91/CAIStateGroupEnemyCreatureBase_Cleanup_0091d850.cpp	0091d850	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/91/CAIStateGroupEnemyCreatureBase_GetEnemy_0091db50.cpp	0091db50	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/91/CAIStateGroupEnemyCreatureBase_IsRunnable_0091dd30.cpp	0091dd30	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/91/CAIStateGroupGazeAtHome_InitStateGroup_00918560.cpp	00918560	T: T*	?GetPItem@?$CIntelligentPointer@VCThingGameObject@@@@QBEPAVCThingGameObject@@XZ
+rebuild/src/compiled/00/91/CAIStateGroupGazeOutside_InitStateGroup_00918480.cpp	00918480	T: T*	?GetPItem@?$CIntelligentPointer@VCThingGameObject@@@@QBEPAVCThingGameObject@@XZ
+rebuild/src/compiled/00/91/CAIStateGroupGazeOutside_IsRunnable_00918900.cpp	00918900	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/91/CAIStateGroupGaze_InitStateGroup_00918350.cpp	00918350	T: T*	?GetPItem@?$CIntelligentPointer@VCThingGameObject@@@@QBEPAVCThingGameObject@@XZ
+rebuild/src/compiled/00/91/CAIStateGroupKidHurtSelfRunToMother_IsRunnable_00915080.cpp	00915080	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/91/CAIStateGroupLookAtInterestingThings_InitCreaturePosition_00919440.cpp	00919440	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/91/CAIStateGroupLookAtInterestingThings_InitStateGroup_009190f0.cpp	009190f0	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/91/CAIStateGroupLookAtInterestingThings_IsRunnable_00919510.cpp	00919510	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/91/CAIStateGroupMinionListenToStory_IsRunnable_00910100.cpp	00910100	CBaseIntelligentPointerCtor: CThing*	
+rebuild/src/compiled/00/91/CAIStateGroupMinionReactToApology_IsRunnable_0091d120.cpp	0091d120	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/91/CAIStateGroupMinionReactToNoise_Cleanup_0091cfa0.cpp	0091cfa0	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/91/CAIStateGroupSeekPerceivedThing_IsRunnable_0091b340.cpp	0091b340	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/91/CIsFreeBench_operator_00918050.cpp	00918050	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/91/CTCNymph_ClearTarget_0091c030.cpp	0091c030	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/91/global_ISTHINGDEAD_00910be0.cpp	00910be0	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@QBEPBVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/92/CAIStateGroupAvoidRegionExit_IsRunnable_0092bcb0.cpp	0092bcb0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+rebuild/src/compiled/00/92/CAIStateGroupDrunk_TalkToSelfUpdate_00922750.cpp	00922750	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/92/CAIStateGroupGoToBed_InitCreaturePosition_0092d600.cpp	0092d600	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/92/CAIStateGroupKrakenTentacleRise_IsRunnable_00924420.cpp	00924420	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/92/CAIStateGroupMinionGuardBribed_IsRunnable_00929aa0.cpp	00929aa0	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/92/CAIStateGroupMinionReactToPlayerInteraction_IsTooFarFromThePlayer_0092ecd0.cpp	0092ecd0	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/92/CAIStateGroupMinionReactToPlayerInteraction_IsTooNearToThePlayer_0092ed40.cpp	0092ed40	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/92/CAIStateGroupServeFood_IsRunnable_00923070.cpp	00923070	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/92/global_OrderByHeight_00926980.cpp	00926980	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_SitMain_0093ad70.cpp	0093ad70	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/93/CAIStateGroupMeleeCombatNearby2_IsStillRunnable_0093db10.cpp	0093db10	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupMeleeCombatNearbyBase_IsEnemyRunningAway_0093d3a0.cpp	0093d3a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupMeleeCombatNearbyBase_IsStillRunnable_0093d800.cpp	0093d800	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupMinionPutOutFires_Cleanup_00935a80.cpp	00935a80	T: T*	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupMinionReactToCorpse_OnActivate_00936ba0.cpp	00936ba0	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/93/CAIStateGroupMinionReactToCriminal_OnActivate_00930dc0.cpp	00930dc0	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/93/CAIStateGroupMinionSitAtHome_GetPOwnerObject_00938ef0.cpp	00938ef0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupMinionSitOutside_IsRunnable_00938f70.cpp	00938f70	CBaseIntelligentPointerCtor: CThing*	
+rebuild/src/compiled/00/93/CAIStateGroupMinionSitOutside_IsStillValid_00939060.cpp	00939060	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/93/CAIStateGroupMinionWatchFires_Cleanup_009361c0.cpp	009361c0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupMinionWatchFires_OnReplace_00936590.cpp	00936590	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/93/CAIStateGroupNonVillageGuardPatrol_Cleanup_0093ca60.cpp	0093ca60	(from an included file)	?GetPItem@?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QBEPBVCThingTrackNode@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupSeekEnemy_InitStateGroup_0093b6f0.cpp	0093b6f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupSeekEnemy_IsRunnable_0093b740.cpp	0093b740	(from an included file)	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupSeekScriptTarget_InitStateGroup_0093bea0.cpp	0093bea0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupSeekScriptTarget_IsRunnable_0093bef0.cpp	0093bef0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupSeekScriptTarget_IsStillRunnable_0093bfa0.cpp	0093bfa0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupStealthSeekEnemy_SetWhatsThatSound_0093c600.cpp	0093c600	CBaseIntelligentPointerCtor: CThing*	
+rebuild/src/compiled/00/93/CAIStateGroupVillageTaskPatrol_OnReplace_0093ee40.cpp	0093ee40	T: T*	?GetPItem@?$CIntelligentPointer@VCVillageTaskPatrol@@@@QBEPAVCVillageTaskPatrol@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupVillageTaskSecuritySweep_Cleanup_0093fb30.cpp	0093fb30	T: T*	?GetPItem@?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@QBEPAVCVillageTaskSecuritySweep@@XZ
+rebuild/src/compiled/00/93/CAIStateGroupVillageTaskTorch_Cleanup_0093ea00.cpp	0093ea00	T: T*	?GetPItem@?$CIntelligentPointer@VCVillageTaskTorch@@@@QBEPAVCVillageTaskTorch@@XZ
+rebuild/src/compiled/00/93/CAddFreeSeatToList_operator_00938db0.cpp	00938db0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/93/CIsFreeSeat_operator_00938cd0.cpp	00938cd0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/93/global_ISTHINGDEAD_00936180.cpp	00936180	T: T*	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+rebuild/src/compiled/00/94/CAIFilterShouldStillBeWorkingInWarehouse_operator_009444e0.cpp	009444e0	T: T*	?GetPItem@?$CIntelligentPointer@VCCrateThing@@@@QBEPAVCCrateThing@@XZ
+rebuild/src/compiled/00/94/CAIStateGroupGameMaster_IsRunnable_0094c900.cpp	0094c900	CIntelligentPointer: CThingBuilding*	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+rebuild/src/compiled/00/94/CAIStateGroupGoToPub_InitStateGroup_00947db0.cpp	00947db0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/94/CAIStateGroupLightHomeCandle_GetCandleInBuildingNeedingChanging_00946ae0.cpp	00946ae0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/94/CAIStateGroupPrepareMeal_IsTimeToPrepareMeal_009462a0.cpp	009462a0	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/94/CAIStateGroupSellToBuyer_RefuseCustom_0094bf60.cpp	0094bf60	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/94/CAIStateGroupSitForMeal_Cleanup_00945620.cpp	00945620	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/94/CAIStateGroupSitInPub_GetBenchWithOnePersonSittingThere_0094b840.cpp	0094b840	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/94/CAIStateGroupVillageTaskHorn_Cleanup_009408d0.cpp	009408d0	T: T*	?GetPItem@?$CIntelligentPointer@VCVillageTaskHorn@@@@QBEPAVCVillageTaskHorn@@XZ
+rebuild/src/compiled/00/94/CAIStateGroupWanderAroundShops_FindPrettyThingInShop_00947110.cpp	00947110	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/94/CAIStateGroupWanderAroundShops_OnReplace_00946e70.cpp	00946e70	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/94/CAIStateGroupWanderAroundShops_Update_009474f0.cpp	009474f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/94/CAIStateGroupWorkAtSchool_InitCreaturePosition_009429c0.cpp	009429c0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+rebuild/src/compiled/00/94/CAIStateGroupWorkInWarehouse_Cleanup_00943b40.cpp	00943b40	T: T*	?GetPItem@?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QBEPAVCVillageTaskCarryCrate@@XZ
+rebuild/src/compiled/00/94/CAIStateGroupWorkInWarehouse_InitCreaturePosition_00943ae0.cpp	00943ae0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/94/CAddOccupiedSeatToList_operator_009438f0.cpp	009438f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/94/CIsBenchWithOnePerson_operator_0094b9b0.cpp	0094b9b0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/94/CIsCookingPot_operator_00945de0.cpp	00945de0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/94/CIsFreeCookingPot_operator_00946520.cpp	00946520	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/94/global_GetDummyObjectRecursive_00942b30.cpp	00942b30	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/95/CAIStateGroupBehaviourBase_Cleanup_00957790.cpp	00957790	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/95/CAIStateGroupBehaviourBase_TurnToFace_00957750.cpp	00957750	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/95/CAIStateGroupDeedReactionRoot_InitStateGroup_0095fe60.cpp	0095fe60	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_GoToSpawnPoint_0095b020.cpp	0095b020	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_Initialise_0095a890.cpp	0095a890	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_WaitWhileBabiesFight_0095c0b0.cpp	0095c0b0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/95/CAIStateGroupMazeBase_OnActivate_009540f0.cpp	009540f0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/95/CAIStateGroupMazeDefensiveMeleeCombat_IsRunnable_00954980.cpp	00954980	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/95/CAIStateGroupMazeDefensiveMeleeCombat_OnActivate_00954150.cpp	00954150	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/95/CAIStateGroupMazeTutorialBattleTeleport_OnActivate_009541e0.cpp	009541e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/95/CAIStateGroupMazeTutorialBattle_IsRunnable_00954ab0.cpp	00954ab0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/95/CAIStateGroupMinionReactToCrime_IsStillValid_00958e20.cpp	00958e20	CBaseIntelligentPointerCtor: CThing*	
+rebuild/src/compiled/00/95/CAIStateGroupMinionReactToCrime_OnActivate_009587d0.cpp	009587d0	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/95/CAIStateGroupOpinionReactionRoot_GreetedThingReactingToBefore_0095f7d0.cpp	0095f7d0	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/95/CAIStateGroupOpinionReactionRoot_Update_0095f6f0.cpp	0095f6f0	CBaseIntelligentPointerCtor: CThing*	
+rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_CanUseRangedCombat_0095d310.cpp	0095d310	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/95/CAIStateGroupReactToDeadLeader_Update_0095e470.cpp	0095e470	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/96/CAIStateGroupBanditKingLunge_CanLungeAtPlayer_009613a0.cpp	009613a0	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/96/CAIStateGroupBanditKingThrowWeapons_IsRunnable_00961550.cpp	00961550	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/96/CAIStateGroupDeedReactionRoot_OnActivate_00960070.cpp	00960070	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/96/CAIStateGroupEatAtTavern_IsTime_0096d380.cpp	0096d380	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/96/CAIStateGroupMeleeCombatNearby_Cleanup_0096edb0.cpp	0096edb0	CBaseIntelligentPointer: CThing*	
+rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_FreeBarPoint_00968950.cpp	00968950	T: T*	?GetPItem@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_IsHoldingJug_009687b0.cpp	009687b0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/96/CAIStateGroupTavernServer_FreeBarPoint_00967110.cpp	00967110	T: T*	?GetPItem@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+rebuild/src/compiled/00/96/CAIStateGroupTavernServer_FreeServingPoint_009670a0.cpp	009670a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+rebuild/src/compiled/00/96/CAIStateGroupTavernServer_InitCreaturePosition_00966a90.cpp	00966a90	T: T*	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+rebuild/src/compiled/00/96/CAIStateGroupTavernServer_IsCarryingJug_00966cf0.cpp	00966cf0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/96/CAIStateGroupVersusScorpionKing_GetChargeDodgePos_009633e0.cpp	009633e0	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionProjectileAttackAndStrafeToPos_0097f3a0.cpp	0097f3a0	T: T*	?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+rebuild/src/compiled/00/97/CAIStateGroupGuildmaster_IsRunnable_009777a0.cpp	009777a0	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/97/CAIStateGroupScorpionKing_UpdatePhase2_0097c580.cpp	0097c580	T: T*	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+rebuild/src/compiled/00/98/CAIStateGroupOpinionReactionRoot_MarriageCommentIsRunnable_00986510.cpp	00986510	T: T*	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_GetComponentCost_00b0c7b0.cpp	00b0c7b0	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_KillAllDecalEmitters_00b0c730.cpp	00b0c730	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_PreparePrimitives_00b0c910.cpp	00b0c910	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+rebuild/src/compiled/00/b0/stdlistCIntelligentPointerNParticleEngineCParticleEmitter_pushback_00b0f920.cpp	00b0f920	T: T*	?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ

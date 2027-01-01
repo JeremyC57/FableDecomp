@@ -21,5 +21,9 @@ w('nohome_copies.tsv',ls(R+'nohome_copies.tsv')+b)
 P
 F=tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh; sed -n '/^plan() {/,/^}$/p' $F > $X/plan.sh; sed -n '/^# 5\. pk_all/,/^step 6/p' $F | sed '$d' > $X/step5.sh; [ $(wc -l < $X/step5.sh) -gt 60 ] || { echo "PKGATE $k STOP: step 5 not found in land_check.sh"; exit 1; }
 L0=$L; cd $V; export FABLE_ROOT=$V; export L=$X/l; owners=$(tail -n +2 $NR/OWNERS.tsv | cut -f1 | sort -u | tr '\n' ' '); rows=$(grep . $NR/ROWS.txt 2>/dev/null | tr '\n' ' ')
-( LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; KT=$LC/kit; GATE_JOBS=2; ostop=""; step() { :; }; stop() { echo "STOP $*"; exit 1; }; . $X/plan.sh; . $X/step5.sh ) > $X/out.txt 2>&1; rc=$?
+( LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; KT=$LC/kit; GATE_JOBS=2; ostop=""; step() { :; }; stop() { echo "STOP $*"; exit 1; }; . $X/plan.sh
+  # step 0d of the gate: the landed emitters of PK_DEBT.tsv, compiled from HEAD's text (the tree is clean here), for step 5's own comdat_cmp comparison
+  if [ -s $NR/PK_DEBT.tsv ]; then mkdir -p $L/debt; awk -F'\t' 'NR>1 && $3!=""{print $3}' $NR/PK_DEBT.tsv | sort -u > $L/debt/emitters.txt; plan $L/debt/emitters.txt > $L/debt/plan.tsv
+    while IFS=$'\t' read a src fl; do python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/debt/$a.obj $fl > $L/debt/$a.log 2>&1 || stop "debt emitter $a does not compile"; done < $L/debt/plan.tsv; fi
+  . $X/step5.sh ) > $X/out.txt 2>&1; rc=$?
 [ "$2" = v ] && cat $X/out.txt || grep -E "STOP|pk_all EQ|copies gained:|Error|rror:" $X/out.txt | cut -c1-300; cp $X/out.txt $L0/pkgate_$k.txt; [ $rc = 0 ] && grep -q "^pk_all EQ" $X/out.txt && echo "PKGATE $k PASS" || echo "PKGATE $k STOP"

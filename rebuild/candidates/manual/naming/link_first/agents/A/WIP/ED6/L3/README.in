@@ -1,0 +1,103 @@
+# C_ONE_LEFT3: twelve more addresses get their one name, and CodaContext.cpp becomes one unit
+
+Third part of the leftovers after C_ONE_12. @@NROWS@@ rows, all proven by the builder (@@PROVEN@@): @@TXT@@. Every own function keeps its bytes and its call targets. No new row, no asm, no volatile, no new inline control in a row's own text, no selection change of a home. Two rows get the compiler flags of their unit (below). Four shared headers change; all additions are off by default.
+
+**On top: what needs reading**
+
+- **CodaContext.cpp is one unit now.** 0x00C3D090 `CCodaContext::SetError` is an ordinary function and had a second name (`CAudioSystem::SetError(long)`). The seven functions behind it in Fable.exe have it in place, which the compiler does by itself when its body stands before them in the same file. The text stands in the file of 0x00C3DFD0 `Create`; 0x00C3D090 0x00C3DA00 0x00C3DA60 0x00C3DB80 0x00C3DCD0 0x00C3DDE0 0x00C3DF10 are thin rows over it. All eight functions are equal to Fable.exe, and so are the four vector deleting destructors that `Create` makes the compiler write (0x00C3D8B0 0x00C3D910 0x00C3D9A0 0x00C3D0F0). SetError stays a strong function; no MAY line.
+  - **Compiler flags:** 0x00C3D090 and 0x00C3DA00 had none in the catalog; they get `/O2 /Oy /W3 /EHsc`, the flags of 0x00C3DFD0, because the unit has functions with exception states (CATALOG_EDITS.tsv, two lines written by hand). The builder ran on a local commit that holds only these two lines; everything after the build ran on the real head.
+  - **Name:** the GameCODA SDK 2.10 (lib/Win32/CODAApi.lib, object CodaContext.obj) has `?SetError@CCodaContext@@QAEXH@Z`. Ours is the same letter by letter, and the landed callers outside this kit use it already. The SDK's body is the same but for one offset: its callback member stands at +0x84, in Fable.exe at +0x7C.
+  - engine/CCodaListener.h and engine/CodaEnvironment.h declared the same constructor twice when two of their switches were on together; the older declaration now stands back when the newer switch is set.
+- **0x0051C110 `vector<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc>::_M_insert_overflow`** and its caller 0x0051C800 `push_back` had two spellings, one of them public and one without the allocator. Both are instances of the shared containers now. 0x00518C00 0x00518C90 0x00AFE4B0 0x00AFE5C0 use the same containers, so that `vector<long>`'s copy constructor 0x00514160 has one name.
+- **17 copies in another form stay, by decision of account A, 2027-01-01, under the owner's rule of 2026-12-23 ("harmless copies may stay").** No check is changed for it. Two functions get their real name as their own, 0x00477428 and 0x0051C110, and step 6b now compares copies that 17 other rows hold at HEAD already under these names. The kit does not touch these rows. Both facts belong together: **the copies are used by other copies in the same object, but no row's own function and no data reaches them** (logs/reach.txt, every reference followed upwards).
+  - 16 rows, `vector<float>`'s copy constructor, 95 bytes for 56: used by the copies of `CArray<float>`'s and `CIDrawEnvironmentTextureSet`'s copy constructors, which nothing uses. All 16 have the same bytes and the same two call targets, malloc and memmove. Emulator: same in 120 runs, 15 of 17 mistakes found (logs/emu_vector_copy.py, .log).
+  - 1 row, 0x00507070, 231 bytes for the 224 of 0x0051C110: used by the copy of `push_back`, which nothing uses. Emulator: same in 200 runs, 54 of 58 mistakes found (logs/emu_sea_overflow.py, .log).
+  - DIFFCOPY_REF.tsv and DIFFCOPY_OK.txt have a line for each, with the reason for each mistake that was not found; `harmless_copy.py check()` accepts all 17 with the texts of this kit in the tree (logs/dccheck.log).
+  - **For the coordinator: one line for rebuild/oracles/link_order_first.tsv**, so that the home stands first (logs/link_order_first.add.tsv): `0051c110`, `00507070`, the symbol, `same`, `True`. The kit does not edit that file. The 16 pairs of 0x00477428 stand right already.
+  - 6b named 19 rows at first. 0x0088A410 0x0088A440 0x0088A700 are cured here: the constructor declared only (`FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY`) takes the copy and 29 other unused helpers out and changes no function. An older full object set (4390cc42b0) has 30 holders of the 95-byte form: these 19, seven with a copy that nothing refers to, which 6b lists as OUTSIDE (0x0078A690 0x0078B7C0 0x008185B0 0x00879680 0x00879900 0x0087AA10 0x0087AFF0), 0x00678760, whose copy is identical to the home today, and 0x006B6B30 0x0088A5E0 0x0088AA30, which hold none at this head.
+- **0x01215000** is the unwind row of 0x00C3DB80. A comment stood behind its #include, so 6b did not see a row without code and read its object as a second definition of `Create3DSource`. The comment has a line of its own now; nothing else changes.
+- **Used copies in another form that this kit cures:** `CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound`, both the plain and the const one, in 0x005A04F7 (and 0x0059B79A, which includes it): 61 bytes at HEAD, now as their homes 0x0040F020 and 0x004365B0. The own function of 0x005A04F7 is as at HEAD.
+- **Five tests whose own `CPlayerManager::GetPlayer` returned a pointer** return a reference now, as the function does (0x0066FC90 0x00449D90 0x00449F90 0x0083C800 0x0083CA90). Their rows are not changed. 17 more tests of that kind are in LEFT.tsv.
+- **LEFT.tsv is long on purpose (@@NLEFT@@ lines).** First the next kit's rows 0x00AFCC30 0x00B03CA0 0x00B1F200 with what was measured, then used copies in another form, then the three findings of the particle and vertex shader group where nothing is to be cured, and last the unused copies that C_ONE_LEFT1 and C_ONE_LEFT2 did not list.
+
+## Names
+
+| Address | Name that stays | Name that goes | Basis |
+|---|---|---|---|
+| 0x0040F020 | `CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound` | `CInterfaceMap::LowerBound` | engine/CVectorMap.h; the landed callers |
+| 0x004292C0 | `std::_Rb_global<bool>::_M_increment` | `_Helper` | STLport 4.6; the own name of the landed row |
+| 0x00429CFB | `_Rb_tree_iterator<pair<const unsigned long, NUISystem::CUIState>, ..>::operator++` | `T::Fixup` | STLport 4.6; the landed callers |
+| 0x00450E3A, 0x00477428, 0x0045EFE5 | `_Vector_base<float>`, `vector<float>` copy constructor, `__uninitialized_copy<const float*, float*>` | the same over `void*`; `COpinionSet`, `CRetailLayerVector_00477428` | STLport 4.6; `SpacingFromLayer` is a vector<float> in the PDB layout of CEngineLocalDetailLayerDef |
+| 0x004774D6 | `vector<CEngineLocalDetailObjectDef>` copy constructor | `CRetailObjectDefVector_004774d6` | STLport 4.6; the own name of the landed row |
+| 0x00514160 | `vector<long>` copy constructor | the same without the allocator | STLport 4.6 |
+| 0x0051C110 | `vector<CSeaBodyDesc>::_M_insert_overflow`, protected | the same without the allocator; public | STLport 4.6 |
+| 0x0059299D | `_Rb_tree_iterator<pair<const long, long>, ..>::operator++` | `_Rb_tree_iterator::operator++` of a local class | the own name of the landed row. The three callers expand the function now and name it no more |
+| 0x005BAF28 | `__uninitialized_copy<const CCompositeBlendDesc*, CCompositeBlendDesc*>` | the same without template | only an old table line went: its witness 0x006CB170, compiled at this head, has the template's name |
+| 0x00C3D090 | `CCodaContext::SetError(int)` | `CAudioSystem::SetError(long)` | GameCODA SDK 2.10 |
+| 0x012D613C | class table of `CSpawnedFunc1<NScript::CQ_HobbeCaveScript, CScriptThing>` (a line more in reloc_bindings.tsv, witness 0x00D95910) | none | the constructor stores it at 0x00D95A92, the only place in .text that holds the address; slot 0 is 0x00D973A0, slot 4 0x00D97360, and all seven slots are as in the object of 0x00D95910. Fable.exe has no RTTI locator for it |
+
+**Table lines written by script (logs/tab.py):** @@TAB@@
+
+**Lines of RESIDUAL_OK.tsv that are mine, not the builder's (logs/resid.py):** @@RESID@@
+
+**Shared headers:** @@HDR@@ @@DEEP@@
+
+- engine/CCombatManager.h `FABLE_RETAIL_CCOMBATMANAGER_SETATTACKERPRONGASINVALID`: `SetAttackerProngAsInvalid(CThingCreatureBase&)` 0x006E9D10, declaration only; Ego_r.pdb and FableWin.pdb
+- engine/CScriptConversationManager.h `FABLE_RETAIL_CSCRIPTCONVERSATIONMANAGER_FRAMEUPDATE`: `FrameUpdate()` 0x006E60F0, declaration only; Ego_r.pdb and FableWin.pdb
+- engine/CCodaListener.h, engine/CodaEnvironment.h: two conditions narrowed (above), no new switch
+
+## Inline controls
+
+No row gets a new one in its own text. These go, and the function stays as Fable.exe:
+
+| Row | At HEAD | Now |
+|---|---|---|
+| 0x006D6870 | `auto_inline(off)` three times, `noinline` on two helper functions that the row does not need | gone with the helpers |
+| 0x0051C110 | `__declspec(noinline)` on local copies of `__uninitialized_copy`, `__uninitialized_fill_n` and `__destroy_aux` | the switches of stlport/fable_containers.h that say the same: `_UNINIT_COPY`, `_UNINIT_FILL_N`, `_DESTROY_AUX_NOINLINE` |
+| 0x00911D90 0x0093E090 0x009357F0 | forced inline on a local `GetInterface`; in 0x009357F0 also on LowerBound and IS_THING_ALIVE | the members of engine/CThing.h and engine/ThingAlive.h behind their switches (`_CTHING_GETTC_EXPANDED`, `_CVECTORMAP_INLINE_LOWERBOUND`, `_IS_THING_ALIVE`) |
+| 0x0051F070 0x0051FBA0 | forced inline on a local `operator==` for strings that nothing called | gone |
+| 0x005A04F7 | none for LowerBound | `_CVECTORMAP_LOWERBOUND_SPEED_OWNER`, `_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27` of engine/CVectorMap.h: both are written in a speed region; this file is a size file |
+| 0x00477428 | `FABLE_FORCEINLINE` on `uninitialized_copy` | the same, as a template |
+
+Sizes without the controls that stay were not measured.
+
+## Tests
+
+@@NROWS@@ rows pass (logs/kit_tests.log). @@OWN@@ run on their own object, 24 of them new. Two more, of 0x0088A410 and 0x0088A440, did so at HEAD; their object calls the copy constructor 0x008899C0 now, so the test has it instantiated (one line). The new ones:
+
+- the fourteen rows with new text 0x00429CFB (HEAD's test only printed PASS) 0x00477428 0x004773F1 0x0051C110 0x0051C800 0x00518C00 0x00518C90 0x00AFE4B0 0x00AFE5C0 0x0055E7F0 0x006D6870 0x006E60F0 0x007334F0 0x00C3D090, the three creature scripts 0x00911D90 0x0093E090 0x009357F0, and the seven others of CodaContext.cpp. The scripts are driven by 3,000 to 5,000 random courses each, and what they do is compared with a plan that the test works out for itself.
+- The constructors, the array of `Create` and `new` in the CodaContext functions are also tested with a constructor that fails: what was built goes, and the block goes back.
+- **Wrong variants: @@VAR@@ over @@VROWS@@ rows, each compiles, runs and fails** (logs/WRONG_VARIANTS.txt).
+- **OPEN WORK: @@KEEP@@ rows are in MODEL_TESTS.tsv.** Their own function is as at HEAD; their tests hold a copy of the function of their own and are not evidence for the row.
+
+## Copies
+
+- Read with logs/landed.py and logs/own.py, which take a function's home from self_symbols.tsv and, since this kit, also from reloc_bindings.tsv. Before, a function without a line of its own in self_symbols.tsv was printed as "without home". C_ONE_LEFT1 and C_ONE_LEFT2 were read with the old form; both were read again at 4fdec938f6 and the lines that were missing are in LEFT.tsv. They brought in no copy in another form apart from the two of 0x007A3BC0 that C_ONE_LEFT2 names.
+- logs/differing_copies.txt lists every copy in the new objects that differs from a home, with the state at HEAD. None is new.
+- **Used copies in another form that were there at HEAD and stay:** in 0x005A04F7 and 0x0059B79A three `map<NUISystem::CComponent*, ..>::operator[]` of 78, 78 and 110 bytes (homes 0x0042D1B7 0x005B3076 0x005B3100). Declared only, they would go, but the own function changes.
+- **What the reader can not judge: @@NOHOME@@ copies in @@NHROWS@@ rows have neither a line in self_symbols.tsv nor one in reloc_bindings.tsv** (logs/COPY_NOHOME.tsv). They are not counted as right. @@NHUSED@@ In the full object set of 4390cc42b0 @@FULL@@
+
+### Cures tried for the 17 copies that stay
+
+@@CURES@@
+
+## Moves
+
+EXPECTED_MOVES.tsv is changed by script (logs/expmoves.py). @@MOVES@@
+
+## Checks
+
+@@CHECKS@@
+
+Head `@@HEAD@@` (FullDecomp). Stage hash (sha1 over path and sha1 of FILES.tsv): `@@HASH@@`, @@FILES@@ files, each equal to its hash.
+
+Result lines as printed (logs/finish.log, logs/precheck.log):
+
+@@LINES@@
+
+## Not checked
+
+- The full gate was not run.
+- The census was not run on the kit's texts, only on HEAD's texts of these rows.
+- No test on the own object of the rows in MODEL_TESTS.tsv. The game was not run.
+- The full object set is from 4390cc42b0, older than this head.

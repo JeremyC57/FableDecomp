@@ -1,0 +1,11 @@
+prep: 0 kit addresses, 0 owner rows, 0 lines (0 with no wrong spelling at HEAD), 0 left
+0069ee90 joins the kit: its file includes CCreatureActionUseObject_FinishAction_0069f2b0.cpp, which the kit changes
+0069eeb0 joins the kit: its file includes CCreatureActionUseObject_FinishAction_0069f2b0.cpp, which the kit changes
+0069eec0 joins the kit: its file includes CCreatureActionUseObject_FinishAction_0069f2b0.cpp, which the kit changes
+0069eed0 joins the kit: its file includes CCreatureActionUseObject_FinishAction_0069f2b0.cpp, which the kit changes
+006a0730 joins the kit: its file includes CCreatureActionUseObject_FinishAction_0069f2b0.cpp, which the kit changes
+OPTION_S lines: 5 (5 found by the tool)
+build: 100 rows proven, 0 renames, 95 leafeq, 0 self respells, 0 table lines, 0 predicted moves (tracker check: matches (0 moves)), 0 lines left
+owner	target	X	P	reason
+address	source	move	note
+BUILD C_GETPITEM_1 END

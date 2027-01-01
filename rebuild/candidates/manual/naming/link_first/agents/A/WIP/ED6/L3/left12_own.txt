@@ -1,0 +1,242 @@
+00406880 strong used0 8 00406880 DIFFERS at 0 TARGETS 1 ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDis retail 0040e906/00008081 ?ReferenceGetDisplayModes@?A0x3b7d2971@@YAP8CUserProfileManager@@BEABV?$vector@VCDisplayModeDesc@@V?$allocator
+004093e0 STRONG without home 52 ?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z
+004093e0 strong used0 84 00406d90 EQUAL targets ok ?ClampResolution@CUserProfileManager@@AAEXAAKJ@Z
+004093e0 strong used1 194 004083e0 EQUAL targets ok ?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ
+004093e0 strong used0 841 004093e0 EQUAL targets ok ?SetDefaultValuesVideo@CUserProfileManager@@QAEXXZ
+00409b70 STRONG without home 52 ?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z
+00409b70 strong used0 84 00406d90 EQUAL targets ok ?ClampResolution@CUserProfileManager@@AAEXAAKJ@Z
+00409b70 strong used1 194 004083e0 EQUAL targets ok ?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ
+00409b70 strong used0 1105 00409b70 EQUAL targets ok ?SetDefaultValuesForNewProfile@CUserProfileManager@@QAEXXZ
+0040a7f0 strong used1 90 00406820 EQUAL targets ok ?ConvertFloatToVideoOptionQuality@CUserProfileManager@@AAE?AW4EEngineVideoOptionQuality@@M@Z
+0040a7f0 strong used1 194 004083e0 EQUAL targets ok ?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ
+0040a7f0 strong used0 1941 0040a7f0 EQUAL targets ok ?ApplyVideoValues@CUserProfileManager@@IAEXXZ
+0040c790 STRONG without home 52 ?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z
+0040c790 strong used0 84 00406d90 EQUAL targets ok ?ClampResolution@CUserProfileManager@@AAEXAAKJ@Z
+0040c790 strong used1 194 004083e0 EQUAL targets ok ?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ
+0040c790 strong used0 1284 0040c790 EQUAL targets ok ?SetDefaultValues@CUserProfileManager@@QAEXXZ
+0041cfb2 strong used0 302 0041db84 DIFFERS at 0 TARGETS 16 ?m_pNewFrontendGameComponent@CNewFrontendGameComponent@@0PAV1@A retail 875e18d7/871c3d39 ; 2a ??0CCharString@@QAE@PBDJ@Z retail 574233c2/57005810 ; 38 ?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z retail fc8f69bf/fc4d8dff ; 47 ??1CCharString@@QAE@XZ retail 6b0e6720/6acc8b51 ; 69 ??0CCharString@@QAE@PBDJ@Z retail 8e41dbf0/8dffffff ; 77 ?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z retail 5142340d/5100580e ; 86 ??1CCharString@@QAE@XZ retail 0041dcae/000000a0 ; 9d ??0CCharString@@QAE@PBDJ@Z retail 0164dc95/01230070 ; b8 ??0CCharString@@QAE@PBDJ@Z retail 9e2ad08d/9de8f44d ; c5 ?GetTextBySymbol@@YG?AVCWideString@@ABVCCharString@@@Z retail df33c515/def1e8c8 ; cc ??1CCharString@@QAE@XZ retail cfcd1f24/cf8b42d0 ; d1 ?Get@CGameJoystickManager@@SIAAV1@XZ retail 009c7b70/005a9f17 ; d8 ?GetMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QBEJXZ retail 8b434661/8b016a01 ; e2 ?ConstructString@NGameText@@YI_NAAVCWideString@@J@Z retail 0041deaa/00000240 ; 119 ??1CWideString@@QAE@XZ retail 842e67f6/83ec8b55 ?ShowErrorMessage@CManager@NUISystem@@QAEXW4ERRORMESSAGE_TYPE@@@Z
+004498c0 strong used0 73 004498c0 EQUAL targets ok ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z
+004498c0 strong used0 202 0044a070 EQUAL targets ok ?DestroyPlayers@CPlayerManager@@AAEXXZ
+0044a070 strong used0 73 004498c0 EQUAL targets ok ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z
+0044a070 strong used0 202 0044a070 EQUAL targets ok ?DestroyPlayers@CPlayerManager@@AAEXXZ
+00475026 copy   used0 5 00674790 DIFFERS at 0 TARGETS 1 ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$C retail 46f33920/468bf18b ?clear@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@
+00475026 strong used0 838 00475026 EQUAL targets ok ??$TransferMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$
+0047550f strong used0 850 0047550f EQUAL targets ok ??$TransferMap@W4EGameAction@@VCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@W4EGameAction@@U?$
+004b1590 strong used0 223 004b1590 EQUAL targets ok ?ActivateFeatCard@CQuestManager@@QAE_NPAVCThing@@@Z
+004b4aa0 strong used0 426 004b4aa0 EQUAL targets ok ?ActivateQuestCard@CQuestManager@@QAE_NPAVCThing@@_N@Z
+0059b79a copy   used0 7 0041c7a0 DIFFERS at 3 targets ok ?_M_incr@_List_iterator_base@std@@QAEXXZ
+0059b79a copy   used0 18 0041c7c0 DIFFERS at 6 targets ok ??9_List_iterator_base@std@@QBE_NABU01@@Z
+0059b79a copy   used0 8 004118c0 DIFFERS at 0 TARGETS 4 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z retail 00422b05/0001123d ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+0059b79a copy   used0 18 0041c830 DIFFERS at 6 targets ok ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+0059b79a strong used1 897 0059b79a EQUAL targets ok ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
+0059b79a copy   used2 61 004365b0 DIFFERS at e targets ok ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase
+0059b79a copy   used2 61 0040f020 DIFFERS at e targets ok ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase
+0059b79a copy   used1 78 005b3076 DIFFERS at b TARGETS 12 ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList retail 07cf37c7/0774073b ; 3f ?insert@?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V retail c3248ecd/c2c95e14 ??A?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCC
+0059b79a copy   used1 110 005b3100 DIFFERS at d TARGETS 14 ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@ retail 379721a3/373bf08b ; 2c ??0CWideString@@QAE@XZ retail f8a0be30/f8458d00 ; 3d ??0?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAE@ABQAVCComponent@ retail 8d8bbb05/8d3089c4 ; 4e ?insert@?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@ retail bc44219f/bbe8f04d ; 58 ??1CWideString@@QAE@XZ retail 3edee544/3e83b3e8 ; 60 ??1CWideString@@QAE@XZ retail c9b68f78/c95b5e14 ??A?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocato
+0059b79a copy   used1 78 0042d1b7 DIFFERS at b TARGETS 12 ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U retail 07b6d908/0774073b ; 3f ?insert@?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocato retail c30c300e/c2c95e14 ??A?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@N
+0059b79a strong used0 9469 005a04f7 EQUAL TARGETS 292 ?CATEGORY_CHILD_SELL_LIST_STRING@?A0x7eb629c0@@3VCCharString@@A retail 01959321/013b8b94 ; 6cf ?SELL_SUBTITLE@?A0x7eb629c0@@3VCCharString@@A retail 01959732/013b8b68 ; 8a8 ?CLOTHES_SUBTITLE@?A0x7eb629c0@@3VCCharString@@A retail 01959917/013b8b74 ; 932 ?WEAPONS_SUBTITLE@?A0x7eb629c0@@3VCCharString@@A retail 0195999d/013b8b70 ; 9c0 ?ITEMS_SUBTITLE@?A0x7eb629c0@@3VCCharString@@A retail 01959a33/013b8b78 ; 1220 ?BUY_SUBTITLE@?A0x7eb629c0@@3VCCharString@@A retail 0195a27f/013b8b64 ; 13f8 ?CLOTHES_SUBTITLE@?A0x7eb629c0@@3VCCharString@@A retail 0195a467/013b8b74 ; 1482 ?WEAPONS_SUBTITLE@?A0x7eb629c0@@3VCCharString@@A retail 0195a4ed/013b8b70 ; 1510 ?ITEMS_SUBTITLE@?A0x7eb629c0@@3VCCharString@@A retail 0195a583/013b8b78 ; 1cff ?WANTED_SUBTITLE@?A0x7eb629c0@@3VCCharString@@A retail 0195ad66/013b8b6c ; 1ed7 ?CLOTHES_SUBTITLE@?A0x7eb629c0@@3VCCharString@@A retail 0195af46/013b8b74 ; 1f61 ?WEAPONS_SUBTITLE@?A0x7eb629c0@@3VCCharString@@A retail 0195afcc/013b8b70 ; 1fef ?ITEMS_SUBTITLE@?A0x7eb629c0@@3VCCharString@@A retail 0195b062/013b8b78 ?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocat
+005a04f7 copy   used0 7 0041c7a0 DIFFERS at 3 targets ok ?_M_incr@_List_iterator_base@std@@QAEXXZ
+005a04f7 copy   used0 18 0041c7c0 DIFFERS at 6 targets ok ??9_List_iterator_base@std@@QBE_NABU01@@Z
+005a04f7 copy   used0 8 004118c0 DIFFERS at 0 TARGETS 4 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z retail 00422b05/0001123d ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+005a04f7 copy   used0 18 0041c830 DIFFERS at 6 targets ok ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+005a04f7 strong used1 897 0059b79a EQUAL targets ok ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
+005a04f7 copy   used2 61 004365b0 DIFFERS at e targets ok ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase
+005a04f7 copy   used2 61 0040f020 DIFFERS at e targets ok ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase
+005a04f7 copy   used1 78 005b3076 DIFFERS at b TARGETS 12 ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList retail 07cf37c7/0774073b ; 3f ?insert@?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V retail c3248ecd/c2c95e14 ??A?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCC
+005a04f7 copy   used1 110 005b3100 DIFFERS at d TARGETS 14 ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@ retail 379721a3/373bf08b ; 2c ??0CWideString@@QAE@XZ retail f8a0be30/f8458d00 ; 3d ??0?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAE@ABQAVCComponent@ retail 8d8bbb05/8d3089c4 ; 4e ?insert@?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@ retail bc44219f/bbe8f04d ; 58 ??1CWideString@@QAE@XZ retail 3edee544/3e83b3e8 ; 60 ??1CWideString@@QAE@XZ retail c9b68f78/c95b5e14 ??A?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocato
+005a04f7 copy   used1 78 0042d1b7 DIFFERS at b TARGETS 12 ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U retail 07b6d908/0774073b ; 3f ?insert@?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocato retail c30c300e/c2c95e14 ??A?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@N
+005a04f7 strong used0 9469 005a04f7 EQUAL TARGETS 292 ?CATEGORY_CHILD_SELL_LIST_STRING@?A0xf53c4bdc@@3VCCharString@@A retail 01959321/013b8b94 ; 6cf ?SELL_SUBTITLE@?A0xf53c4bdc@@3VCCharString@@A retail 01959732/013b8b68 ; 8a8 ?CLOTHES_SUBTITLE@?A0xf53c4bdc@@3VCCharString@@A retail 01959917/013b8b74 ; 932 ?WEAPONS_SUBTITLE@?A0xf53c4bdc@@3VCCharString@@A retail 0195999d/013b8b70 ; 9c0 ?ITEMS_SUBTITLE@?A0xf53c4bdc@@3VCCharString@@A retail 01959a33/013b8b78 ; 1220 ?BUY_SUBTITLE@?A0xf53c4bdc@@3VCCharString@@A retail 0195a27f/013b8b64 ; 13f8 ?CLOTHES_SUBTITLE@?A0xf53c4bdc@@3VCCharString@@A retail 0195a467/013b8b74 ; 1482 ?WEAPONS_SUBTITLE@?A0xf53c4bdc@@3VCCharString@@A retail 0195a4ed/013b8b70 ; 1510 ?ITEMS_SUBTITLE@?A0xf53c4bdc@@3VCCharString@@A retail 0195a583/013b8b78 ; 1cff ?WANTED_SUBTITLE@?A0xf53c4bdc@@3VCCharString@@A retail 0195ad66/013b8b6c ; 1ed7 ?CLOTHES_SUBTITLE@?A0xf53c4bdc@@3VCCharString@@A retail 0195af46/013b8b74 ; 1f61 ?WEAPONS_SUBTITLE@?A0xf53c4bdc@@3VCCharString@@A retail 0195afcc/013b8b70 ; 1fef ?ITEMS_SUBTITLE@?A0xf53c4bdc@@3VCCharString@@A retail 0195b062/013b8b78 ?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocat
+005beb57 strong used0 233 005beb57 EQUAL targets ok ?GetMiniMapGraphic@CTCInventoryBase@NInventory@@QBEKAAVCRegion@@@Z
+0065a075 copy   used0 21 0041c830 DIFFERS at 0 targets ok ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+0065a075 copy   used0 15 0040f110 DIFFERS at 0 targets ok ??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z
+0065a075 strong used0 392 0065a075 EQUAL targets ok ?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharString@@JAA_NAAJ@Z
+00698b20 copy   used0 36 00698b20 EQUAL TARGETS 1c ?PlayCameraSoundThroughObservedThing@?A0x0e02b077@@YIXPBVCThing@@ABVCCameraManagerDef@@ABV retail 00698a30/fffffef0 ?PlayCameraSoundThroughObservedThing@CGameCameraManager@@QBEXABVCCharString@@@Z
+00698b20 strong used0 218 00698b50 EQUAL TARGETS c9 ?PlayCameraSoundThroughObservedThing@?A0x0e02b077@@YIXPBVCThing@@ABVCCameraManagerDef@@ABV retail 00698a30/fffffe13 ?PushUpManualCameraList@CGameCameraManager@@QAEXXZ
+00698b50 copy   used0 36 00698b20 EQUAL TARGETS 1c ?PlayCameraSoundThroughObservedThing@?A0x14cf9018@@YIXPBVCThing@@ABVCCameraManagerDef@@ABV retail 00698a30/fffffef0 ?PlayCameraSoundThroughObservedThing@CGameCameraManager@@QBEXABVCCharString@@@Z
+00698b50 strong used0 218 00698b50 EQUAL TARGETS c9 ?PlayCameraSoundThroughObservedThing@?A0x14cf9018@@YIXPBVCThing@@ABVCCameraManagerDef@@ABV retail 00698a30/fffffe13 ?PushUpManualCameraList@CGameCameraManager@@QAEXXZ
+006d50c0 strong used0 183 006d50c0 EQUAL targets ok ?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z
+0070c0d0 strong used0 6 0070c0d0 DIFFERS at 0 TARGETS 1 ?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ retail 01ac4775/013b86a0 ?ReferenceGetMeshBank@?A0x16e7b6ff@@YAP8CAnimateThing@@BEABVCMeshDataBank@@XZXZ
+007751a0 copy   used0 37 006961f0 DIFFERS at b targets ok ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreature
+007751a0 strong used0 419 007751a0 EQUAL targets ok ?SetShopKeeper@CTCShop@@QAEXPAVCThingCreatureBase@@@Z
+007a3bc0 copy   used0 27 004512b6 DIFFERS at 3 TARGETS c _malloc retail 594b9bc6/59068900 ??0?$_Rb_tree_base@U?$pair@$$CBW4EDamageAttribute@@M@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@
+007a3bc0 copy   used0 56 00451a9c DIFFERS at 1 TARGETS c _malloc retail c0782937/c0330e8b ??0?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAt
+007a3bc0 strong used0 154 007a3bc0 EQUAL targets ok ??0CHitParameters@@QAE@XZ
+007fba20 strong used0 222 007fba20 EQUAL targets ok ?AddStrikeExplosion@CTCKraken@@QAEXPAVCThing@@@Z
+00829d20 strong used0 106 00829d20 EQUAL targets ok ?IsThingAsPosBeingDrawn@CMiniMapDisplay@@QBE_NABVC3DVector@@@Z
+00829d20 strong used0 511 0082be60 EQUAL targets ok ?DrawMap@CMiniMapDisplay@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z
+0082be60 strong used0 106 00829d20 EQUAL targets ok ?IsThingAsPosBeingDrawn@CMiniMapDisplay@@QBE_NABVC3DVector@@@Z
+0082be60 strong used0 511 0082be60 EQUAL targets ok ?DrawMap@CMiniMapDisplay@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@E_N@Z
+0089a6e0 strong used0 413 0089a6e0 EQUAL targets ok ?GetFurthestWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@@Z
+0092a8a0 strong used0 389 0092ace0 EQUAL targets ok ?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092a8a0 strong used0 1082 0092a8a0 EQUAL targets ok ?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
+0092a8a0 strong used0 354 0092ae70 EQUAL targets ok ?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092a8a0 strong used0 304 0092afe0 EQUAL targets ok ?LookAtMap@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092ace0 strong used0 389 0092ace0 EQUAL targets ok ?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092ace0 strong used0 1082 0092a8a0 EQUAL targets ok ?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
+0092ace0 strong used0 354 0092ae70 EQUAL targets ok ?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092ace0 strong used0 304 0092afe0 EQUAL targets ok ?LookAtMap@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092ae70 strong used0 389 0092ace0 EQUAL targets ok ?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092ae70 strong used0 1082 0092a8a0 EQUAL targets ok ?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
+0092ae70 strong used0 354 0092ae70 EQUAL targets ok ?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092ae70 strong used0 304 0092afe0 EQUAL targets ok ?LookAtMap@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092afe0 strong used0 389 0092ace0 EQUAL targets ok ?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092afe0 strong used0 1082 0092a8a0 EQUAL targets ok ?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
+0092afe0 strong used0 354 0092ae70 EQUAL targets ok ?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092afe0 strong used0 304 0092afe0 EQUAL targets ok ?LookAtMap@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+00ab3b10 strong used0 38 00ab3b10 EQUAL targets ok ??0CVertexShaderInput@@QAE@XZ
+00ab4690 strong used0 38 00ab3b10 EQUAL targets ok ??0CVertexShaderInput@@QAE@XZ
+00ad92e0 STRONG without home 27 ?RemoveBlock@CVertexGroupBlockOptimiser@@AAEXKK@Z
+00ad92e0 copy   used0 56 005d83b3 DIFFERS at 1 targets ok ??$_M_find@K@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$
+00ad92e0 strong used1 155 00ad92e0 EQUAL targets ok ?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z
+00ad92e0 strong used1 806 00ad9f10 EQUAL targets ok ?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z
+00ad9f10 STRONG without home 27 ?RemoveBlock@CVertexGroupBlockOptimiser@@AAEXKK@Z
+00ad9f10 copy   used0 56 005d83b3 DIFFERS at 1 targets ok ??$_M_find@K@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$
+00ad9f10 strong used1 155 00ad92e0 EQUAL targets ok ?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z
+00ad9f10 strong used1 806 00ad9f10 EQUAL targets ok ?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z
+00af5090 strong used1 657 00af5090 EQUAL targets ok ?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonc
+00af5090 strong used0 138 00af56e0 EQUAL targets ok ?DeleteAllParticles@CParticleSystem@NParticleEngine@@QAEXXZ
+00af5430 strong used1 607 00af5430 EQUAL targets ok ?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_t
+00af5430 strong used0 253 00af5770 EQUAL targets ok ?DeleteAllDecals@CParticleSystem@NParticleEngine@@QAEXXZ
+00af56e0 strong used1 657 00af5090 EQUAL targets ok ?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonc
+00af56e0 strong used0 138 00af56e0 EQUAL targets ok ?DeleteAllParticles@CParticleSystem@NParticleEngine@@QAEXXZ
+00af5770 strong used1 607 00af5430 EQUAL targets ok ?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_t
+00af5770 strong used0 253 00af5770 EQUAL targets ok ?DeleteAllDecals@CParticleSystem@NParticleEngine@@QAEXXZ
+00af7b00 strong used1 657 00af5090 EQUAL targets ok ?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonc
+00af7b00 strong used0 138 00af56e0 EQUAL targets ok ?DeleteAllParticles@CParticleSystem@NParticleEngine@@QAEXXZ
+00af7c10 strong used1 607 00af5430 EQUAL targets ok ?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_t
+00af7c10 strong used0 253 00af5770 EQUAL targets ok ?DeleteAllDecals@CParticleSystem@NParticleEngine@@QAEXXZ
+00af7c50 strong used1 607 00af5430 EQUAL targets ok ?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_t
+00af7c50 strong used0 253 00af5770 EQUAL targets ok ?DeleteAllDecals@CParticleSystem@NParticleEngine@@QAEXXZ
+00b314e0 strong used0 535 00b314e0 EQUAL targets ok ?Process@CEngineCamera@@QAEX_N@Z
+00b76bc0 strong used0 1965 00b76bc0 EQUAL targets ok ?RenderBackground@CEngineWaterRenderer@@AAEXM@Z
+00b7f0f0 strong used0 1965 00b76bc0 EQUAL targets ok ?RenderBackground@CEngineWaterRenderer@@AAEXM@Z
+00b806e0 strong used0 151 00b806e0 EQUAL targets ok ?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z
+00b812f0 strong used1 151 00b806e0 EQUAL TARGETS c ?g_pEngineCamera@@3PAVCEngineCamera@@A retail 01fb7590/01436ea0 ?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z
+00b812f0 strong used0 343 00b812f0 EQUAL targets ok ?Render@CEngineClothSimulationStaticMesh@@QAEXABVC3DPrimitive2@@ABVCEngineSubPrimitiveStaticMesh@@W4ERenderPas
+00b814b0 copy   used0 90 00a56530 DIFFERS at 6 targets ok ??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z
+00b814b0 strong used1 151 00b806e0 EQUAL TARGETS c ?g_pEngineCamera@@3PAVCEngineCamera@@A retail 01fb7590/01436ea0 ?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z
+00b814b0 STRONG without home 397 ?Render@CEngineClothSimulationAnimatedMesh@@UAEXABVC3DPrimitive2@@ABVCEngineSubPrimitiveAnimatedMesh@@ABVC3DMesh2@@ABVC3DAnimationBlendState
+00b81640 copy   used0 90 00a56530 DIFFERS at 6 targets ok ??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z
+00b81640 strong used1 151 00b806e0 EQUAL TARGETS c ?g_pEngineCamera@@3PAVCEngineCamera@@A retail 01fb7590/01436ea0 ?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z
+00b81640 STRONG without home 397 ?Render@CEngineClothSimulation2DAnimatedMesh@@UAEXABVC3DPrimitive2@@ABVCEngineSubPrimitiveAnimatedMesh@@ABVC3DMesh2@@ABVC3DAnimationBlendSta
+00b83d20 strong used1 112 00b81cf0 EQUAL targets ok ??1CEngineSimulationManager@@UAE@XZ
+00c25f40 strong used1 56 00c25f00 EQUAL targets ok ?GetOutput@CFader@@QBEMXZ
+00c25f40 strong used0 163 00c25f40 EQUAL targets ok ?Update@CFader@@QAEXXZ
+00c2d160 strong used0 62 00c2d160 EQUAL targets ok ?StartIdleInstances@CInstanceManager@@QAE_NXZ
+00c2d210 strong used0 72 00c2d210 EQUAL targets ok ?FadeOutAll@CInstanceManager@@QAEXM@Z
+00ce7670 copy   used0 5 00414ef0 DIFFERS at 0 TARGETS 1 ??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ retail 8c1ada4b/8bd98b56 ??1?$CArray@VCCharString@@@@QAE@XZ
+00ce7670 copy   used0 25 006e7b80 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af04b/ff1c74c0 ; d ??_7CScriptGameResourceObjectBase@@6B@ retail 38f187d7/38830c46 ; 15 ??1CBaseObject@@MAE@XZ retail 516d83e1/50ff0848 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00ce7670 copy   used0 33 008abd10 DIFFERS at 0 TARGETS a ??4CBaseObject@@IAEAAV0@ABV0@@Z retail 0f714f06/0ee691e8 ; 16 ??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z retail 08e648f1/085b8bc7 ??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z
+00ce7670 copy   used0 26 006e7b60 EQUAL TARGETS 4 ??0CScriptGameResourceObjectBase@@QAE@XZ retail 0099a380/002b2818 ??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+00ce7670 copy   used0 46 006e7bd0 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af09b/ff1c74c0 ; f ??_7CScriptGameResourceObjectBase@@6B@ retail 756eb466/75003883 ; 14 ??1CBaseObject@@MAE@XZ retail ff76c473/ff08488b ; 21 ??3@YAXPAX@Z retail c4f17c46/c4830051 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00ce7670 strong used0 32057 00ce7670 EQUAL targets ok ?Main@CGameflowScript@NScript@@UAEXXZ
+00d11930 copy   used0 25 006e7b80 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af04b/ff1c74c0 ; d ??_7CScriptGameResourceObjectBase@@6B@ retail 38f187d7/38830c46 ; 15 ??1CBaseObject@@MAE@XZ retail 516d83e1/50ff0848 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d11930 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00d11930 copy   used0 46 006e7bd0 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af09b/ff1c74c0 ; f ??_7CScriptGameResourceObjectBase@@6B@ retail 756eb466/75003883 ; 14 ??1CBaseObject@@MAE@XZ retail ff76c473/ff08488b ; 21 ??3@YAXPAX@Z retail c4f17c46/c4830051 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00d11930 copy   used0 33 008abd10 DIFFERS at 0 TARGETS a ??4CBaseObject@@IAEAAV0@ABV0@@Z retail 0f714f06/0ee691e8 ; 16 ??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z retail 08e648f1/085b8bc7 ??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z
+00d11930 copy   used1 25 00e241b0 DIFFERS at 1 TARGETS 8 ??_7CIsThingAlive@NScript@@6B@ retail 2d1531c3/2c32f007 ; d ??1CScriptThing@@UAE@XZ retail 8d6e4888/8c8c06c7 ; 15 ??1CPredicateBase@NScript@@UAE@XZ retail 75a2c6d1/74c08508 ??1CIsThingAlive@NScript@@UAE@XZ
+00d11930 copy   used0 30 00cdf160 DIFFERS at 3 TARGETS 4 ??1CIsThingAlive@NScript@@UAE@XZ retail 0794f5b6/06c7044e ; 11 ??3@YAXPAX@Z retail 08f2366b/082444f6 ??_GCIsThingAlive@NScript@@UAEPAXI@Z
+00d11930 strong used0 4072 00d11930 EQUAL targets ok ?Main@CAssassinMarker@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+00d29880 copy   used0 25 006e7b80 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af04b/ff1c74c0 ; d ??_7CScriptGameResourceObjectBase@@6B@ retail 38f187d7/38830c46 ; 15 ??1CBaseObject@@MAE@XZ retail 516d83e1/50ff0848 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d29880 copy   used0 30 007e7520 DIFFERS at 3 TARGETS 4 ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ retail c103816e/c0850c46 ; 11 ??3@YAXPAX@Z retail 8b90ea35/8b127500 ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00d29880 copy   used0 33 008abd10 DIFFERS at 0 TARGETS a ??4CBaseObject@@IAEAAV0@ABV0@@Z retail 0f714f06/0ee691e8 ; 16 ??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z retail 08e648f1/085b8bc7 ??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z
+00d29880 copy   used0 46 006e7bd0 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af09b/ff1c74c0 ; f ??_7CScriptGameResourceObjectBase@@6B@ retail 756eb466/75003883 ; 14 ??1CBaseObject@@MAE@XZ retail ff76c473/ff08488b ; 21 ??3@YAXPAX@Z retail c4f17c46/c4830051 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00d29880 strong used0 1319 00d29880 EQUAL targets ok ?Main@CHookCoastTeleporter@CQ_EndGameScript@NScript@@EAEXXZ
+00d2d930 copy   used0 25 006e7b80 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af04b/ff1c74c0 ; d ??_7CScriptGameResourceObjectBase@@6B@ retail 38f187d7/38830c46 ; 15 ??1CBaseObject@@MAE@XZ retail 516d83e1/50ff0848 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d2d930 copy   used0 25 008ab980 DIFFERS at 4 TARGETS f ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z retail 3b93001e/3b08468b ??4CScriptThing@@QAEAAV0@ABV0@@Z
+00d2d930 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00d2d930 copy   used0 46 006e7bd0 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af09b/ff1c74c0 ; f ??_7CScriptGameResourceObjectBase@@6B@ retail 756eb466/75003883 ; 14 ??1CBaseObject@@MAE@XZ retail ff76c473/ff08488b ; 21 ??3@YAXPAX@Z retail c4f17c46/c4830051 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00d2d930 copy   used0 33 008abd10 DIFFERS at 0 TARGETS a ??4CBaseObject@@IAEAAV0@ABV0@@Z retail 0f714f06/0ee691e8 ; 16 ??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z retail 08e648f1/085b8bc7 ??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z
+00d2d930 strong used0 5094 00d2d930 EQUAL targets ok ?Main@CEndGameJackOfBlades@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ
+00d4dea0 copy   used1 25 006e7b80 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af04b/ff1c74c0 ; d ??_7CScriptGameResourceObjectBase@@6B@ retail 38f187d7/38830c46 ; 15 ??1CBaseObject@@MAE@XZ retail 516d83e1/50ff0848 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d4dea0 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00d4dea0 copy   used0 53 007e70e0 DIFFERS at 27 targets ok ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+00d4dea0 copy   used0 46 006e7bd0 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af09b/ff1c74c0 ; f ??_7CScriptGameResourceObjectBase@@6B@ retail 756eb466/75003883 ; 14 ??1CBaseObject@@MAE@XZ retail ff76c473/ff08488b ; 21 ??3@YAXPAX@Z retail c4f17c46/c4830051 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00d4dea0 strong used0 4404 00d4dea0 EQUAL targets ok ?Main@CBirdKiller@CQ_GuildTrainingScript@NScript@@EAEXXZ
+00d52e90 copy   used0 25 008ab980 DIFFERS at 4 TARGETS f ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z retail 3b93001e/3b08468b ??4CScriptThing@@QAEAAV0@ABV0@@Z
+00d52e90 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00d52e90 copy   used0 53 007e70e0 DIFFERS at 27 targets ok ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+00d52e90 strong used0 11892 00d52e90 EQUAL targets ok ?Main@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@EAEXXZ
+00d58490 copy   used1 25 006e7b80 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af04b/ff1c74c0 ; d ??_7CScriptGameResourceObjectBase@@6B@ retail 38f187d7/38830c46 ; 15 ??1CBaseObject@@MAE@XZ retail 516d83e1/50ff0848 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d58490 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00d58490 copy   used0 53 007e70e0 DIFFERS at 27 targets ok ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+00d58490 copy   used0 46 006e7bd0 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af09b/ff1c74c0 ; f ??_7CScriptGameResourceObjectBase@@6B@ retail 756eb466/75003883 ; 14 ??1CBaseObject@@MAE@XZ retail ff76c473/ff08488b ; 21 ??3@YAXPAX@Z retail c4f17c46/c4830051 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00d58490 strong used0 9560 00d58490 EQUAL targets ok ?Main@CTheRealGuildmaster@CQ_GuildTrainingMeleeScript@NScript@@EAEXXZ
+00d5ae70 copy   used0 20 004ab0c0 DIFFERS at 1 targets ok ?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z
+00d5ae70 copy   used1 25 006e7b80 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af04b/ff1c74c0 ; d ??_7CScriptGameResourceObjectBase@@6B@ retail 38f187d7/38830c46 ; 15 ??1CBaseObject@@MAE@XZ retail 516d83e1/50ff0848 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d5ae70 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00d5ae70 copy   used0 53 007e70e0 DIFFERS at 27 targets ok ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+00d5ae70 copy   used0 46 006e7bd0 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af09b/ff1c74c0 ; f ??_7CScriptGameResourceObjectBase@@6B@ retail 756eb466/75003883 ; 14 ??1CBaseObject@@MAE@XZ retail ff76c473/ff08488b ; 21 ??3@YAXPAX@Z retail c4f17c46/c4830051 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00d5ae70 strong used0 11636 00d5ae70 EQUAL targets ok ?Main@CTheRealGuildmaster@CQ_GuildTrainingSkillScript@NScript@@EAEXXZ
+00d5e0c0 copy   used0 20 004ab0c0 DIFFERS at 1 targets ok ?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z
+00d5e0c0 copy   used1 25 006e7b80 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af04b/ff1c74c0 ; d ??_7CScriptGameResourceObjectBase@@6B@ retail 38f187d7/38830c46 ; 15 ??1CBaseObject@@MAE@XZ retail 516d83e1/50ff0848 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d5e0c0 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00d5e0c0 copy   used0 53 007e70e0 DIFFERS at 27 targets ok ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+00d5e0c0 copy   used0 46 006e7bd0 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af09b/ff1c74c0 ; f ??_7CScriptGameResourceObjectBase@@6B@ retail 756eb466/75003883 ; 14 ??1CBaseObject@@MAE@XZ retail ff76c473/ff08488b ; 21 ??3@YAXPAX@Z retail c4f17c46/c4830051 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00d5e0c0 strong used0 15084 00d5e0c0 EQUAL targets ok ?Main@CTheRealGuildmaster@CQ_GuildTrainingWillScript@NScript@@EAEXXZ
+00d6d670 copy   used1 25 006e7b80 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af04b/ff1c74c0 ; d ??_7CScriptGameResourceObjectBase@@6B@ retail 38f187d7/38830c46 ; 15 ??1CBaseObject@@MAE@XZ retail 516d83e1/50ff0848 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d6d670 copy   used0 27 00704580 DIFFERS at 4 TARGETS 11 ?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z retail 2be50cd0/2b74c73b ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+00d6d670 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00d6d670 copy   used0 53 007e70e0 DIFFERS at 27 targets ok ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+00d6d670 copy   used0 29 008ab980 DIFFERS at 4 TARGETS 13 ?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z retail 85b72e5e/852c74c7 ??4CScriptThing@@QAEAAV0@ABV0@@Z
+00d6d670 copy   used0 46 006e7bd0 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af09b/ff1c74c0 ; f ??_7CScriptGameResourceObjectBase@@6B@ retail 756eb466/75003883 ; 14 ??1CBaseObject@@MAE@XZ retail ff76c473/ff08488b ; 21 ??3@YAXPAX@Z retail c4f17c46/c4830051 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00d6d670 strong used0 5786 00d6d670 EQUAL targets ok ?Conclusion@CQ_HangingTreeEvilScript@NScript@@QAEXXZ
+00d77690 copy   used1 25 006e7b80 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af04b/ff1c74c0 ; d ??_7CScriptGameResourceObjectBase@@6B@ retail 38f187d7/38830c46 ; 15 ??1CBaseObject@@MAE@XZ retail 516d83e1/50ff0848 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d77690 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00d77690 copy   used0 53 007e70e0 DIFFERS at 27 targets ok ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+00d77690 copy   used0 46 006e7bd0 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af09b/ff1c74c0 ; f ??_7CScriptGameResourceObjectBase@@6B@ retail 756eb466/75003883 ; 14 ??1CBaseObject@@MAE@XZ retail ff76c473/ff08488b ; 21 ??3@YAXPAX@Z retail c4f17c46/c4830051 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00d77690 strong used0 3064 00d77690 EQUAL targets ok ?DoCutscene@CQ_HangingTreeGoodScript@NScript@@QAEXJ@Z
+00d8abf0 copy   used1 25 006e7b80 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af04b/ff1c74c0 ; d ??_7CScriptGameResourceObjectBase@@6B@ retail 38f187d7/38830c46 ; 15 ??1CBaseObject@@MAE@XZ retail 516d83e1/50ff0848 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d8abf0 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00d8abf0 copy   used0 53 007e70e0 DIFFERS at 27 targets ok ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+00d8abf0 copy   used0 46 006e7bd0 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af09b/ff1c74c0 ; f ??_7CScriptGameResourceObjectBase@@6B@ retail 756eb466/75003883 ; 14 ??1CBaseObject@@MAE@XZ retail ff76c473/ff08488b ; 21 ??3@YAXPAX@Z retail c4f17c46/c4830051 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00d8abf0 strong used0 4306 00d8abf0 EQUAL targets ok ?Main@CGhostFisherman@CQ_HerosOldHouseScript@NScript@@EAEXXZ
+00d8bcd0 copy   used1 25 006e7b80 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af04b/ff1c74c0 ; d ??_7CScriptGameResourceObjectBase@@6B@ retail 38f187d7/38830c46 ; 15 ??1CBaseObject@@MAE@XZ retail 516d83e1/50ff0848 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d8bcd0 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00d8bcd0 copy   used0 53 007e70e0 DIFFERS at 27 targets ok ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+00d8bcd0 copy   used1 14 00e241b0 DIFFERS at 0 TARGETS 2 ??_7CIsThingAlive@NScript@@6B@ retail 78703b41/778df98b ; a ??1CScriptThing@@UAE@XZ retail c7e36df0/c7012c32 ??1CIsThingAlive@NScript@@UAE@XZ
+00d8bcd0 copy   used0 46 006e7bd0 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af09b/ff1c74c0 ; f ??_7CScriptGameResourceObjectBase@@6B@ retail 756eb466/75003883 ; 14 ??1CBaseObject@@MAE@XZ retail ff76c473/ff08488b ; 21 ??3@YAXPAX@Z retail c4f17c46/c4830051 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00d8bcd0 copy   used0 30 00cdf160 DIFFERS at 3 TARGETS 4 ??1CIsThingAlive@NScript@@UAE@XZ retail 0794f5b6/06c7044e ; 11 ??3@YAXPAX@Z retail 08f2366b/082444f6 ??_GCIsThingAlive@NScript@@UAEPAXI@Z
+00d8bcd0 strong used0 6343 00d8bcd0 EQUAL targets ok ?Main@CFishermansWife@CQ_HerosOldHouseScript@NScript@@EAEXXZ
+00d92940 copy   used1 25 006e7b80 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af04b/ff1c74c0 ; d ??_7CScriptGameResourceObjectBase@@6B@ retail 38f187d7/38830c46 ; 15 ??1CBaseObject@@MAE@XZ retail 516d83e1/50ff0848 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d92940 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00d92940 copy   used0 53 007e70e0 DIFFERS at 27 targets ok ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+00d92940 copy   used0 46 006e7bd0 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af09b/ff1c74c0 ; f ??_7CScriptGameResourceObjectBase@@6B@ retail 756eb466/75003883 ; 14 ??1CBaseObject@@MAE@XZ retail ff76c473/ff08488b ; 21 ??3@YAXPAX@Z retail c4f17c46/c4830051 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00d92940 copy   used0 46 00cdf160 DIFFERS at 11 TARGETS 14 ??1CPredicateBase@NScript@@UAE@XZ retail 0794f280/06c70108 ; 21 ??3@YAXPAX@Z retail 84cde37d/83fff1f8 ??_GCIsThingAlive@NScript@@UAEPAXI@Z
+00d92940 strong used0 4842 00d92940 EQUAL targets ok ?Main@CGranny@CQ_HobbeCaveScript@NScript@@EAEXXZ
+00d93c30 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00d93c30 copy   used0 53 007e70e0 DIFFERS at 27 targets ok ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+00d93c30 copy   used0 46 00cdf160 DIFFERS at 11 TARGETS 14 ??1CPredicateBase@NScript@@UAE@XZ retail 0794f280/06c70108 ; 21 ??3@YAXPAX@Z retail 84cde37d/83fff1f8 ??_GCIsThingAlive@NScript@@UAEPAXI@Z
+00d93c30 strong used0 7386 00d93c30 EQUAL targets ok ?Main@CNymph@CQ_HobbeCaveScript@NScript@@EAEXXZ
+00d95910 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00d95910 copy   used0 53 007e70e0 DIFFERS at 27 targets ok ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+00d95910 copy   used0 46 00cdf160 DIFFERS at 11 TARGETS 14 ??1CPredicateBase@NScript@@UAE@XZ retail 0794f280/06c70108 ; 21 ??3@YAXPAX@Z retail 84cde37d/83fff1f8 ??_GCIsThingAlive@NScript@@UAEPAXI@Z
+00d95910 strong used0 6238 00d95910 EQUAL TARGETS 182 ??_7?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@6B@ retail 0206bbd2/012d613c ?Main@CJames@CQ_HobbeCaveScript@NScript@@EAEXXZ
+00db97a0 copy   used0 20 004115a0 DIFFERS at 4 TARGETS 7 ?Compare@?$CBasicString@D@@KIJPBD0@Z retail a4cf07d6/a48df22b ??8?$CBasicString@D@@QBE_NPBD@Z
+00db97a0 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00db97a0 copy   used1 14 00ef7ab0 DIFFERS at 0 TARGETS 2 ??_7CIsThingConscious@NScript@@6B@ retail 787d7441/778df98b ; a ??1CScriptThing@@UAE@XZ retail c7f0a6ed/c7012c2f ??1CIsThingConscious@NScript@@UAE@XZ
+00db97a0 copy   used0 30 00cddb10 DIFFERS at 3 TARGETS 4 ??1CIsThingConscious@NScript@@UAE@XZ retail 0794df66/06c7044e ; 11 ??3@YAXPAX@Z retail 08f2201b/082444f6 ??_GCIsThingConscious@NScript@@UAEPAXI@Z
+00db97a0 strong used0 7013 00db97a0 EQUAL targets ok ?Main@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+00dbb310 copy   used0 20 004115a0 DIFFERS at 4 TARGETS 7 ?Compare@?$CBasicString@D@@KIJPBD0@Z retail a4cf07d6/a48df22b ??8?$CBasicString@D@@QBE_NPBD@Z
+00dbb310 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00dbb310 copy   used1 14 00ef7ab0 DIFFERS at 0 TARGETS 2 ??_7CIsThingConscious@NScript@@6B@ retail 787d7441/778df98b ; a ??1CScriptThing@@UAE@XZ retail c7f0a6ed/c7012c2f ??1CIsThingConscious@NScript@@UAE@XZ
+00dbb310 copy   used0 30 00cddb10 DIFFERS at 3 TARGETS 4 ??1CIsThingConscious@NScript@@UAE@XZ retail 0794df66/06c7044e ; 11 ??3@YAXPAX@Z retail 08f2201b/082444f6 ??_GCIsThingConscious@NScript@@UAEPAXI@Z
+00dbb310 strong used0 6639 00dbb310 EQUAL targets ok ?Main@CNOVI_Bully@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+00dc1770 copy   used0 25 00ef7ab0 DIFFERS at 1 TARGETS 8 ??_7CIsThingConscious@NScript@@6B@ retail 2d1f62c3/2c2fe807 ; d ??1CScriptThing@@UAE@XZ retail 8d7b8188/8c8c06c7 ; 13 ??_7CPredicateBase@NScript@@6B@ retail 85f7c152/8508468b ??1CIsThingConscious@NScript@@UAE@XZ
+00dc1770 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00dc1770 strong used0 2546 00dc1770 EQUAL targets ok ?Main@COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@EAEXXZ
+00ddf090 copy   used1 25 006e7b80 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af04b/ff1c74c0 ; d ??_7CScriptGameResourceObjectBase@@6B@ retail 38f187d7/38830c46 ; 15 ??1CBaseObject@@MAE@XZ retail 516d83e1/50ff0848 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00ddf090 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00ddf090 copy   used0 53 007e70e0 DIFFERS at 27 targets ok ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+00ddf090 copy   used0 46 006e7bd0 DIFFERS at 3 TARGETS 7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ retail ff8af09b/ff1c74c0 ; f ??_7CScriptGameResourceObjectBase@@6B@ retail 756eb466/75003883 ; 14 ??1CBaseObject@@MAE@XZ retail ff76c473/ff08488b ; 21 ??3@YAXPAX@Z retail c4f17c46/c4830051 ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+00ddf090 strong used0 4599 00ddf090 EQUAL targets ok ?Main@CPrisonWarden@CQ_PrisonWardenGameScript@NScript@@EAEXXZ
+00e25f70 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00e25f70 copy   used0 53 007e70e0 DIFFERS at 27 targets ok ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+00e25f70 copy   used0 30 00cdf160 DIFFERS at 3 TARGETS 4 ??1CIsThingAlive@NScript@@UAE@XZ retail 0794f5b6/06c7044e ; 11 ??3@YAXPAX@Z retail 08f2366b/082444f6 ??_GCIsThingAlive@NScript@@UAEPAXI@Z
+00e25f70 strong used0 2049 00e25f70 EQUAL targets ok ?Main@CMazeAtTavern@CQS_GuardianSisterInfoScript@NScript@@EAEXXZ
+00e27e90 copy   used0 51 00cd3699 DIFFERS at 3 TARGETS 13 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScr retail 41563d3b/4089068b ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U
+00e27e90 copy   used0 30 00cdf160 DIFFERS at 3 TARGETS 4 ??1CIsThingAlive@NScript@@UAE@XZ retail 0794f5b6/06c7044e ; 11 ??3@YAXPAX@Z retail 08f2366b/082444f6 ??_GCIsThingAlive@NScript@@UAEPAXI@Z
+00e27e90 copy   used0 30 007e7520 DIFFERS at 3 TARGETS 4 ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ retail c103816e/c0850c46 ; 11 ??3@YAXPAX@Z retail 8b90ea35/8b127500 ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+00e27e90 strong used0 3595 00e27e90 EQUAL targets ok ?Main@CGTDI_Maze@CQS_GuardianTrophyDealerInfoScript@NScript@@EAEXXZ
+00f25ca0 strong used0 6 00f25ca0 EQUAL targets ok ?GetSizeofClass@CArenaWaveDef@@UAEKXZ
+00f39d10 strong used0 117 00f38990 EQUAL targets ok ??0CSurfaceCompositor@@QAE@AAVCSurface@@@Z

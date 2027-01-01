@@ -1,0 +1,973 @@
+diff --git a/rebuild/src/compiled/00/51/std_find_00511bf0.cpp b/rebuild/src/compiled/00/51/std_find_00511bf0.cpp
+index dff118b936106b125b96f614161c9672a3ced27f..8a2de073e856890dd7a67dab58f19184357f2e74 100644
+--- a/rebuild/src/compiled/00/51/std_find_00511bf0.cpp
++++ b/rebuild/src/compiled/00/51/std_find_00511bf0.cpp
+@@ -20,8 +20,8 @@ private:
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    bool operator==(const T* item) const { return GetPItem() == item; }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    bool operator==(const T* item) const { return Get() == item; }
+ };
+ namespace std {
+ struct input_iterator_tag { };
+diff --git a/rebuild/src/compiled/00/63/CPlayer_InitModeBetting_00636400.cpp b/rebuild/src/compiled/00/63/CPlayer_InitModeBetting_00636400.cpp
+index a333f928cd39f6d9e68f96afefa66ac89a2e0573..307dd1c7c0f299790dc43995a501cde8ff8fbbb5 100644
+--- a/rebuild/src/compiled/00/63/CPlayer_InitModeBetting_00636400.cpp
++++ b/rebuild/src/compiled/00/63/CPlayer_InitModeBetting_00636400.cpp
+@@ -11,7 +11,7 @@
+ #include "engine/CClass.h"
+ #undef CClass
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable:public CBaseClass{};class CInitBaseClass:public CBaseClass{public:bool Valid;};class CBaseObject;struct CBaseObjectPointer;class CBaseIntelligentPointer{public:virtual ~CBaseIntelligentPointer();CBaseObjectPointer* PData;CBaseIntelligentPointer();CBaseObject* GetPItem()const;};template<class T>class CIntelligentPointer:public CBaseIntelligentPointer{public:T* GetPItem()const{return static_cast<T*>(CBaseIntelligentPointer::GetPItem());}T* operator->()const{return GetPItem();}operator bool()const{return GetPItem()!=0;}};
++class CBaseClassNonCopyable:public CBaseClass{};class CInitBaseClass:public CBaseClass{public:bool Valid;};class CBaseObject;struct CBaseObjectPointer;class CBaseIntelligentPointer{public:virtual ~CBaseIntelligentPointer();CBaseObjectPointer* PData;CBaseIntelligentPointer();CBaseObject* GetPItem()const;};template<class T>class CIntelligentPointer:public CBaseIntelligentPointer{public:T* Get()const{return static_cast<T*>(CBaseIntelligentPointer::GetPItem());}T* operator->()const{return Get();}operator bool()const{return Get()!=0;}};
+ class CCPPointerInfo;template<class T>class CCountedPointer{public:T* Data;CCPPointerInfo* Info;CCountedPointer():Data(0),Info(0){}~CCountedPointer();};
+ namespace boost{template<class T>class scoped_ptr{T* px;public:explicit scoped_ptr(T* p=0):px(p){}~scoped_ptr();T* operator->()const{return px;}T* get()const{return px;}void reset(T* p=0);private:scoped_ptr(const scoped_ptr&);scoped_ptr& operator=(const scoped_ptr&);};}
+ #pragma pack(push,1)
+diff --git a/rebuild/src/compiled/00/63/CPlayer_InitModeFreezeControls_006349b0.cpp b/rebuild/src/compiled/00/63/CPlayer_InitModeFreezeControls_006349b0.cpp
+index 0dae4e984fbb901e9d062891dd758f7694c74bbf..62cbdf4e0c1a2e13f03365e161ee62a55020f5f4 100644
+--- a/rebuild/src/compiled/00/63/CPlayer_InitModeFreezeControls_006349b0.cpp
++++ b/rebuild/src/compiled/00/63/CPlayer_InitModeFreezeControls_006349b0.cpp
+@@ -11,7 +11,7 @@
+ #include "engine/CClass.h"
+ #undef CClass
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable:public CBaseClass{};class CInitBaseClass:public CBaseClass{public:bool Valid;};class CBaseObject;struct CBaseObjectPointer;class CBaseIntelligentPointer{public:virtual ~CBaseIntelligentPointer();CBaseObjectPointer* PData;CBaseIntelligentPointer();CBaseObject* GetPItem()const;};template<class T>class CIntelligentPointer:public CBaseIntelligentPointer{public:T* GetPItem()const{return static_cast<T*>(CBaseIntelligentPointer::GetPItem());}T* operator->()const{return GetPItem();}operator bool()const{return GetPItem()!=0;}};
++class CBaseClassNonCopyable:public CBaseClass{};class CInitBaseClass:public CBaseClass{public:bool Valid;};class CBaseObject;struct CBaseObjectPointer;class CBaseIntelligentPointer{public:virtual ~CBaseIntelligentPointer();CBaseObjectPointer* PData;CBaseIntelligentPointer();CBaseObject* GetPItem()const;};template<class T>class CIntelligentPointer:public CBaseIntelligentPointer{public:T* Get()const{return static_cast<T*>(CBaseIntelligentPointer::GetPItem());}T* operator->()const{return Get();}operator bool()const{return Get()!=0;}};
+ class CCPPointerInfo;template<class T>class CCountedPointer{public:T* Data;CCPPointerInfo* Info;CCountedPointer():Data(0),Info(0){}~CCountedPointer();};
+ namespace boost{template<class T>class scoped_ptr{T* px;public:explicit scoped_ptr(T* p=0):px(p){}~scoped_ptr();T* operator->()const{return px;}T* get()const{return px;}void reset(T* p=0);private:scoped_ptr(const scoped_ptr&);scoped_ptr& operator=(const scoped_ptr&);};}
+ #pragma pack(push,1)
+diff --git a/rebuild/src/compiled/00/66/CTCSoundPlayer_SetSpecificSamplePitch_0066afa0.cpp b/rebuild/src/compiled/00/66/CTCSoundPlayer_SetSpecificSamplePitch_0066afa0.cpp
+index 433f6f06578d55a8d2f7df52f2b02ca963484bfc..b1a493f3ba6613fa20c8010bb31ef0a634bb461c 100644
+--- a/rebuild/src/compiled/00/66/CTCSoundPlayer_SetSpecificSamplePitch_0066afa0.cpp
++++ b/rebuild/src/compiled/00/66/CTCSoundPlayer_SetSpecificSamplePitch_0066afa0.cpp
+@@ -34,7 +34,7 @@ private:
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -48,7 +48,7 @@ class CTCSoundPlayer { public:
+     CIntelligentPointer<CThingSoundEmitter> PAttachedEmitter;               // +0x0c CIntelligentPointer<CThingSoundEmitter>
+     bool HasLiveAttachedEmitter() const
+     {
+-        return PAttachedEmitter.GetPItem() && !(PAttachedEmitter.GetPItem()->m_thingFlags & 1);
++        return PAttachedEmitter.Get() && !(PAttachedEmitter.Get()->m_thingFlags & 1);
+     }
+     void SetSpecificSamplePitch(unsigned long sampleID, float pitch);
+ };
+@@ -57,6 +57,6 @@ void CTCSoundPlayer::SetSpecificSamplePitch(unsigned long sampleID, float pitch)
+ {
+     if (PSoundManager) {
+         if (HasLiveAttachedEmitter())
+-            PAttachedEmitter.GetPItem()->SetSpecificSamplePitch(sampleID, pitch);
++            PAttachedEmitter.Get()->SetSpecificSamplePitch(sampleID, pitch);
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/66/CTCSoundPlayer_SetSpecificSampleVolume_0066aff0.cpp b/rebuild/src/compiled/00/66/CTCSoundPlayer_SetSpecificSampleVolume_0066aff0.cpp
+index 733b96e32edc38f11211a08bc131e8c14f790d7e..0ec552d76e56fd6c8d90de093f00c2d8c3d626fa 100644
+--- a/rebuild/src/compiled/00/66/CTCSoundPlayer_SetSpecificSampleVolume_0066aff0.cpp
++++ b/rebuild/src/compiled/00/66/CTCSoundPlayer_SetSpecificSampleVolume_0066aff0.cpp
+@@ -34,7 +34,7 @@ private:
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -48,7 +48,7 @@ class CTCSoundPlayer { public:
+     CIntelligentPointer<CThingSoundEmitter> PAttachedEmitter;               // +0x0c CIntelligentPointer<CThingSoundEmitter>
+     bool HasLiveAttachedEmitter() const
+     {
+-        return PAttachedEmitter.GetPItem() && !(PAttachedEmitter.GetPItem()->m_thingFlags & 1);
++        return PAttachedEmitter.Get() && !(PAttachedEmitter.Get()->m_thingFlags & 1);
+     }
+     void SetSpecificSampleVolume(unsigned long sampleID, float volume);
+ };
+@@ -57,6 +57,6 @@ void CTCSoundPlayer::SetSpecificSampleVolume(unsigned long sampleID, float volum
+ {
+     if (PSoundManager) {
+         if (HasLiveAttachedEmitter())
+-            PAttachedEmitter.GetPItem()->SetSpecificSampleVolume(sampleID, volume);
++            PAttachedEmitter.Get()->SetSpecificSampleVolume(sampleID, volume);
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/66/CTCSoundPlayer_StopAllAttachedSounds_0066aeb0.cpp b/rebuild/src/compiled/00/66/CTCSoundPlayer_StopAllAttachedSounds_0066aeb0.cpp
+index dc3482ffc1e7f1a76481f5ff839c9d25cb1f7d53..ef523d7f7d14bf3634d1916107de14aca352ea06 100644
+--- a/rebuild/src/compiled/00/66/CTCSoundPlayer_StopAllAttachedSounds_0066aeb0.cpp
++++ b/rebuild/src/compiled/00/66/CTCSoundPlayer_StopAllAttachedSounds_0066aeb0.cpp
+@@ -38,7 +38,7 @@ private:
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -52,7 +52,7 @@ class CTCSoundPlayer { public:
+     CIntelligentPointer<CThingSoundEmitter> PAttachedEmitter;               // +0x0c CIntelligentPointer<CThingSoundEmitter>
+     bool HasLiveAttachedEmitter() const
+     {
+-        return PAttachedEmitter.GetPItem() && !(PAttachedEmitter.GetPItem()->m_thingFlags & 1);
++        return PAttachedEmitter.Get() && !(PAttachedEmitter.Get()->m_thingFlags & 1);
+     }
+     void StopAllAttachedSounds();
+ };
+@@ -61,6 +61,6 @@ void CTCSoundPlayer::StopAllAttachedSounds()
+ {
+     if (PSoundManager) {
+         if (HasLiveAttachedEmitter())
+-            PAttachedEmitter.GetPItem()->Kill(true);
++            PAttachedEmitter.Get()->Kill(true);
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6c/CTCWife_Unmarry_006cff10.cpp b/rebuild/src/compiled/00/6c/CTCWife_Unmarry_006cff10.cpp
+index 513d8675cd7468322ad97e57641721fa578188f4..bef938538279cd493d90e7665d00883ba6fbde5c 100644
+--- a/rebuild/src/compiled/00/6c/CTCWife_Unmarry_006cff10.cpp
++++ b/rebuild/src/compiled/00/6c/CTCWife_Unmarry_006cff10.cpp
+@@ -57,7 +57,7 @@ private:
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ class CThingAICreature : public CThing {
+@@ -115,9 +115,9 @@ void CTCWife::Unmarry(bool keepHouseUnrented)
+ {
+     if (IsMarriedToThePlayer()) {
+         CThingAICreature* creature = ParentThing;
+-        if (creature->HomeBuilding.GetPItem()) {
++        if (creature->HomeBuilding.Get()) {
+             CTCBuyableHouse* house = 0;
+-            creature->HomeBuilding.GetPItem()->GetInterface(&house, 0xd5);
++            creature->HomeBuilding.Get()->GetInterface(&house, 0xd5);
+             house->SetWifeLivingHere(0);
+             house->SetRented(true);
+             if (keepHouseUnrented)
+diff --git a/rebuild/src/compiled/00/6e/CActiveDialogueInfo_CActiveDialogueInfo_006e2af0.cpp b/rebuild/src/compiled/00/6e/CActiveDialogueInfo_CActiveDialogueInfo_006e2af0.cpp
+index 7bcccb5d1119ac1970bf85e1bc8cb9094fdc38dd..3b8506c2d6e75c5621a2d4ad67d29aa851516fda 100644
+--- a/rebuild/src/compiled/00/6e/CActiveDialogueInfo_CActiveDialogueInfo_006e2af0.cpp
++++ b/rebuild/src/compiled/00/6e/CActiveDialogueInfo_CActiveDialogueInfo_006e2af0.cpp
+@@ -28,7 +28,7 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+     CIntelligentPointer() : CBaseIntelligentPointer() { SetPItem(0); }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+ };
+ 
+ enum EDialogueLayer { DIALOGUE_LAYER_LAST = 3 };
+diff --git a/rebuild/src/compiled/00/6e/CActiveDialogueInfo_CActiveDialogueInfo_006e2b30.cpp b/rebuild/src/compiled/00/6e/CActiveDialogueInfo_CActiveDialogueInfo_006e2b30.cpp
+index bbc43abe628d4341098de121b290dfde1cc66013..9dc0669c3c57b5563ef8d547cc642f8d8941e4ad 100644
+--- a/rebuild/src/compiled/00/6e/CActiveDialogueInfo_CActiveDialogueInfo_006e2b30.cpp
++++ b/rebuild/src/compiled/00/6e/CActiveDialogueInfo_CActiveDialogueInfo_006e2b30.cpp
+@@ -28,7 +28,7 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+     CIntelligentPointer(CBaseObject* item) : CBaseIntelligentPointer() { SetPItem(item); }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+ };
+ 
+ enum EDialogueLayer { DIALOGUE_LAYER_LAST = 3 };
+diff --git a/rebuild/src/compiled/00/73/CTCJackShield_EnableShield_00731680.cpp b/rebuild/src/compiled/00/73/CTCJackShield_EnableShield_00731680.cpp
+index 8d759f956510596d5c13056d1c69d7dd01e62554..be654ff00bc407685cc4abbe193ba352218a6367 100644
+--- a/rebuild/src/compiled/00/73/CTCJackShield_EnableShield_00731680.cpp
++++ b/rebuild/src/compiled/00/73/CTCJackShield_EnableShield_00731680.cpp
+@@ -72,12 +72,12 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+     CIntelligentPointer(T* item) { SetPItem(item); }
+     CIntelligentPointer& operator=(const CIntelligentPointer& other)
+     {
+-        SetPItem(other.GetPItem());
++        SetPItem(other.Get());
+         return *this;
+     }
+-    bool IsAlive() const { return GetPItem() && !GetPItem()->IsDead(); }
++    bool IsAlive() const { return Get() && !Get()->IsDead(); }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ #pragma pack(pop)
+@@ -105,5 +105,5 @@ void CTCJackShield::EnableShield(bool enable)
+                 PEmitter = CIntelligentPointer<CThing>(emitter);
+         }
+     } else if (PEmitter.IsAlive())
+-        PEmitter.GetPItem()->Kill(true);
++        PEmitter.Get()->Kill(true);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/74/CTCCreatureGenerator_CTCCreatureGenerator_0074aa00.cpp b/rebuild/src/compiled/00/74/CTCCreatureGenerator_CTCCreatureGenerator_0074aa00.cpp
+index 7bedda3ad22eaeee2a3cf8c555802ecd9a6aec15..b1b0f907c6e16ecf5e889a58d2ee489788ad442b 100644
+--- a/rebuild/src/compiled/00/74/CTCCreatureGenerator_CTCCreatureGenerator_0074aa00.cpp
++++ b/rebuild/src/compiled/00/74/CTCCreatureGenerator_CTCCreatureGenerator_0074aa00.cpp
+@@ -45,7 +45,7 @@ private:
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
+     CIntelligentPointer(T* item = 0) : CBaseIntelligentPointer() { SetPItem(item); }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ template <class T> struct CAllocator {                  // STLport allocator<T> (empty)
+diff --git a/rebuild/src/compiled/00/74/CTCCreatureGenerator_RemoveCreatureTriggerer_0074a1e0.cpp b/rebuild/src/compiled/00/74/CTCCreatureGenerator_RemoveCreatureTriggerer_0074a1e0.cpp
+index d1edbb5e34af7383a1dec1d073286e3f2ed2b543..3a5fda36b823f0f00487ea491e2ac2aedcd80229 100644
+--- a/rebuild/src/compiled/00/74/CTCCreatureGenerator_RemoveCreatureTriggerer_0074a1e0.cpp
++++ b/rebuild/src/compiled/00/74/CTCCreatureGenerator_RemoveCreatureTriggerer_0074a1e0.cpp
+@@ -13,7 +13,7 @@
+ #endif
+ class CThing {}; class CThingCreatureBase:public CThing {}; class CBaseObject; class CBaseObjectPointer;
+ class CBaseIntelligentPointer { public: CBaseIntelligentPointer(); virtual ~CBaseIntelligentPointer(); CBaseObjectPointer* PData; CBaseObject* GetPItem() const; void SetPItem(CBaseObject*); };
+-template<class T> class CIntelligentPointer:public CBaseIntelligentPointer { public: CIntelligentPointer(T* item=0):CBaseIntelligentPointer() { SetPItem(item); } T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); } void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); } bool operator==(const CIntelligentPointer& other) const { return GetPItem()==other.GetPItem(); } CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; } };
++template<class T> class CIntelligentPointer:public CBaseIntelligentPointer { public: CIntelligentPointer(T* item=0):CBaseIntelligentPointer() { SetPItem(item); } T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); } void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); } bool operator==(const CIntelligentPointer& other) const { return Get()==other.Get(); } CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.Get()); return *this; } };
+ namespace std {
+ struct input_iterator_tag {}; struct forward_iterator_tag:input_iterator_tag {}; struct bidirectional_iterator_tag:forward_iterator_tag {}; struct random_access_iterator_tag:bidirectional_iterator_tag { random_access_iterator_tag() {} };
+ template<class Input,class T> NOINLINE Input __fastcall __find(Input first,Input last,const T& value,const random_access_iterator_tag&) { int n=(last-first)>>2; for(;n>0;--n) { if(*first==value) return first; ++first; if(*first==value) return first; ++first; if(*first==value) return first; ++first; if(*first==value) return first; ++first; } switch(last-first) { case 3: if(*first==value) return first; ++first; case 2: if(*first==value) return first; ++first; case 1: if(*first==value) return first; default: return last; } }
+diff --git a/rebuild/src/compiled/00/74/SThingRecord00748530_SThingRecord00748530_00748530.cpp b/rebuild/src/compiled/00/74/SThingRecord00748530_SThingRecord00748530_00748530.cpp
+index f5b7d80e8896624f869aaac743b6e0ff96a8d367..5698d78b419e2fa6917bc08c6a2dbfe8ef4360da 100644
+--- a/rebuild/src/compiled/00/74/SThingRecord00748530_SThingRecord00748530_00748530.cpp
++++ b/rebuild/src/compiled/00/74/SThingRecord00748530_SThingRecord00748530_00748530.cpp
+@@ -23,7 +23,7 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+     CIntelligentPointer(CBaseObject* item) { SetPItem(item); }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+ };
+ struct SThingRef { CBaseObject* m_pThing; long m_a; long m_b; };
+ struct SThingRecord_00748530 {
+diff --git a/rebuild/src/compiled/00/76/std_find_0076d5d0.cpp b/rebuild/src/compiled/00/76/std_find_0076d5d0.cpp
+index 2f264165b803a697559fabab6a2bb4bbb5ba0f9c..08f33d8b2237fee61f8f0b3623ace7adfda7384a 100644
+--- a/rebuild/src/compiled/00/76/std_find_0076d5d0.cpp
++++ b/rebuild/src/compiled/00/76/std_find_0076d5d0.cpp
+@@ -20,8 +20,8 @@ private:
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    bool operator==(const T* item) const { return GetPItem() == item; }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    bool operator==(const T* item) const { return Get() == item; }
+ };
+ namespace std {
+ struct input_iterator_tag { };
+diff --git a/rebuild/src/compiled/00/76/std_find_0076d760.cpp b/rebuild/src/compiled/00/76/std_find_0076d760.cpp
+index cfdcf6f9d1dddb37d74ddd4356be526599cb39c5..cd6aa13281646ec000453b0b59c8542bb25d14fe 100644
+--- a/rebuild/src/compiled/00/76/std_find_0076d760.cpp
++++ b/rebuild/src/compiled/00/76/std_find_0076d760.cpp
+@@ -20,8 +20,8 @@ private:
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    bool operator==(const T* item) const { return GetPItem() == item; }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    bool operator==(const T* item) const { return Get() == item; }
+ };
+ namespace std {
+ struct input_iterator_tag { };
+diff --git a/rebuild/src/compiled/00/77/CTCShop_IsShopKeeperNearerThan_007723f0.cpp b/rebuild/src/compiled/00/77/CTCShop_IsShopKeeperNearerThan_007723f0.cpp
+index cd9ad9844ec61c710fc9d42dd31c37c666b43b9b..d2ff969e171f284f5de5b4d99ee7559920d0962a 100644
+--- a/rebuild/src/compiled/00/77/CTCShop_IsShopKeeperNearerThan_007723f0.cpp
++++ b/rebuild/src/compiled/00/77/CTCShop_IsShopKeeperNearerThan_007723f0.cpp
+@@ -40,9 +40,9 @@ private:
+     void* PData;                                    // +0x04
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    operator T*() const { return GetPItem(); }
+-    T* operator->() const { return GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    operator T*() const { return Get(); }
++    T* operator->() const { return Get(); }
+ };
+ template <class T> inline bool __fastcall IS_THING_ALIVE(const T& thing)
+ {
+@@ -77,5 +77,5 @@ class CTCShop : public CTCBase { public:
+ bool CTCShop::IsShopKeeperNearerThan(float distance) const
+ {
+     const CThingPlayerCreature* hero = PeekPlayerManager().GetMainPlayer().PeekPControlledCreature();
+-    return IS_THING_ALIVE(PShopKeeper) && IS_THING_ALIVE(hero) && IsWithin2DDistance(hero, PShopKeeper.GetPItem(), distance);
++    return IS_THING_ALIVE(PShopKeeper) && IS_THING_ALIVE(hero) && IsWithin2DDistance(hero, PShopKeeper.Get(), distance);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d110.cpp b/rebuild/src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d110.cpp
+index b2a5d6a0ccac801e90aba02b0a1e4bedab7a8276..a652cb025dd092e58bf1ae6699e99b9cbdd13e4a 100644
+--- a/rebuild/src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d110.cpp
++++ b/rebuild/src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d110.cpp
+@@ -55,13 +55,13 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+     CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
+     CIntelligentPointer& operator=(const CIntelligentPointer& other)
+     {
+-        T* item = other.GetPItem();
++        T* item = other.Get();
+         SetPItem(item);
+         return *this;
+     }
+ 
+ public:
+-    T* GetPItem() const { return reinterpret_cast<T*>(CBaseIntelligentPointer::GetPItem()); }
++    T* Get() const { return reinterpret_cast<T*>(CBaseIntelligentPointer::GetPItem()); }
+ public:
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem(reinterpret_cast<CBaseObject*>(item)); }
+ };
+@@ -203,8 +203,8 @@ CTCBulletTime::~CTCBulletTime()
+         PlaySoundW(sound, true);
+     }
+     CIntelligentPointer<NParticleEngine::CParticleEmitter>& effect = m_tpLoopingEffect;
+-    if (effect.GetPItem() && !effect.GetPItem()->IsDead()) {
+-        effect.GetPItem()->Kill();
++    if (effect.Get() && !effect.Get()->IsDead()) {
++        effect.Get()->Kill();
+         effect = CIntelligentPointer<NParticleEngine::CParticleEmitter>(0);
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7c/CTCMultiArrow_ApplyEffectOnWeapon_007cc060.cpp b/rebuild/src/compiled/00/7c/CTCMultiArrow_ApplyEffectOnWeapon_007cc060.cpp
+index 8490d993a340f4bed2dd450a9a3b53a13ccccbbf..e0a9d94970566a4ae30105122b94727f27fa01b6 100644
+--- a/rebuild/src/compiled/00/7c/CTCMultiArrow_ApplyEffectOnWeapon_007cc060.cpp
++++ b/rebuild/src/compiled/00/7c/CTCMultiArrow_ApplyEffectOnWeapon_007cc060.cpp
+@@ -21,15 +21,15 @@ class CBaseIntelligentPointer {
+ public:
+     CBaseIntelligentPointer();                          // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    CThing* GetPItem() const;                           // 0x00A01B50
++    CThing* Get() const;                           // 0x00A01B50
+     void SetPItem(CThing* item);                        // 0x00A01B90
+     void* PData;
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C
+ public:
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.Get()); }
+ };
+-inline bool IsThingAlive(const CBaseIntelligentPointer& p) { return p.GetPItem() && !p.GetPItem()->IsDead(); }
++inline bool IsThingAlive(const CBaseIntelligentPointer& p) { return p.Get() && !p.Get()->IsDead(); }
+ template <class T> struct vector {                      // STLport vector, 12 bytes
+     T* _M_start; T* _M_finish; T* _M_end_of_storage;
+     T* begin() const { return _M_start; }
+diff --git a/rebuild/src/compiled/00/7d/CTCTavernGameCoinGolf_SetupForNewRound_007d2ef0.cpp b/rebuild/src/compiled/00/7d/CTCTavernGameCoinGolf_SetupForNewRound_007d2ef0.cpp
+index 9cfc019c5b89c3223567718de049182c86658dea..6bf459e18cdf28018fba2a523dce5873ae45c010 100644
+--- a/rebuild/src/compiled/00/7d/CTCTavernGameCoinGolf_SetupForNewRound_007d2ef0.cpp
++++ b/rebuild/src/compiled/00/7d/CTCTavernGameCoinGolf_SetupForNewRound_007d2ef0.cpp
+@@ -44,9 +44,9 @@ private:
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+-    operator CThingObject*() const { return (CThingObject*)GetPItem(); }
++    operator CThingObject*() const { return (CThingObject*)Get(); }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ class Coin { public:                                   // 0x3c bytes
+diff --git a/rebuild/src/compiled/00/7d/CTCTeleporter_CTCTeleporter_007dfe20.cpp b/rebuild/src/compiled/00/7d/CTCTeleporter_CTCTeleporter_007dfe20.cpp
+index 82acb89af8efda26f336de3aa6293ad771cc8847..fa62fd37bb939ee088aa6828c12b68486c9a6871 100644
+--- a/rebuild/src/compiled/00/7d/CTCTeleporter_CTCTeleporter_007dfe20.cpp
++++ b/rebuild/src/compiled/00/7d/CTCTeleporter_CTCTeleporter_007dfe20.cpp
+@@ -59,7 +59,7 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+     CIntelligentPointer() : CBaseIntelligentPointer() {}
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -86,12 +86,12 @@ public:
+ 
+ CTCTeleporter::~CTCTeleporter()
+ {
+-    if (PParticle.GetPItem()) {
+-        PParticle.GetPItem()->Kill(true);
++    if (PParticle.Get()) {
++        PParticle.Get()->Kill(true);
+         {
+             CIntelligentPointer<CThing> empty;
+             empty.SetPItem(0);
+-            CThing* item = empty.GetPItem();
++            CThing* item = empty.Get();
+             PParticle.SetPItem(item);
+         }
+     }
+diff --git a/rebuild/src/compiled/00/7f/CTCKrakenTentacle_DoDieFX_007f0b10.cpp b/rebuild/src/compiled/00/7f/CTCKrakenTentacle_DoDieFX_007f0b10.cpp
+index ea241cc905396634cb167bd493b835cc14bf4d43..d3591939341b4f944fb8d0f4623c3df5df14fde3 100644
+--- a/rebuild/src/compiled/00/7f/CTCKrakenTentacle_DoDieFX_007f0b10.cpp
++++ b/rebuild/src/compiled/00/7f/CTCKrakenTentacle_DoDieFX_007f0b10.cpp
+@@ -98,13 +98,13 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+     CIntelligentPointer(T* item) { SetPItem(item); }
+     CIntelligentPointer& operator=(const CIntelligentPointer& other)
+     {
+-        CThing* item = other.GetPItem();
++        CThing* item = other.Get();
+         SetPItem(item);
+         return *this;
+     }
+-    bool IsAlive() const { return GetPItem() && !(GetPItem()->Flags91 & 1); }
++    bool IsAlive() const { return Get() && !(Get()->Flags91 & 1); }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ #pragma pack(pop)
+@@ -129,7 +129,7 @@ void CTCKrakenTentacle::DoDieFX()
+     }
+     if (PRippleEffect.IsAlive()) {
+         CTCDParticleEmitter* emitter = 0;
+-        PRippleEffect.GetPItem()->GetInterface(&emitter, 0x4b);
++        PRippleEffect.Get()->GetInterface(&emitter, 0x4b);
+         emitter->AttachToThing(*ParentThing, 0x4a, "EFFECT_WATER", 0, 0.0f);
+     }
+ }
+diff --git a/rebuild/src/compiled/00/7f/CTCKrakenTentacle_OnInitialActivate_007f08b0.cpp b/rebuild/src/compiled/00/7f/CTCKrakenTentacle_OnInitialActivate_007f08b0.cpp
+index 13cfc912570bee00b1248fb5c63d205ea6d1f7a4..f12ff7741b3247c6108a538da6871659b3f14526 100644
+--- a/rebuild/src/compiled/00/7f/CTCKrakenTentacle_OnInitialActivate_007f08b0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCKrakenTentacle_OnInitialActivate_007f08b0.cpp
+@@ -100,13 +100,13 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+     CIntelligentPointer(T* item) { SetPItem(item); }
+     CIntelligentPointer& operator=(const CIntelligentPointer& other)
+     {
+-        CThing* item = other.GetPItem();
++        CThing* item = other.Get();
+         SetPItem(item);
+         return *this;
+     }
+-    bool IsAlive() const { return GetPItem() && !(GetPItem()->Flags91 & 1); }
++    bool IsAlive() const { return Get() && !(Get()->Flags91 & 1); }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ #pragma pack(pop)
+@@ -148,7 +148,7 @@ void CTCKrakenTentacle::OnInitialActivate()
+     PRippleEffect = CIntelligentPointer<CThing>(CTCDParticleEmitter::Create(effect, ParentThing->GetPos(), false));
+     if (PRippleEffect.IsAlive()) {
+         CTCDParticleEmitter* emitter = 0;
+-        PRippleEffect.GetPItem()->GetInterface(&emitter, 0x4b);
++        PRippleEffect.Get()->GetInterface(&emitter, 0x4b);
+         emitter->AttachToThing(*ParentThing, 0x4a, "EFFECT_WATER", 0, 0.0f);
+     }
+     CTCBase::OnInitialActivate();
+diff --git a/rebuild/src/compiled/00/7f/CTCKraken_GetCentreMarker_007fbc90.cpp b/rebuild/src/compiled/00/7f/CTCKraken_GetCentreMarker_007fbc90.cpp
+index 6a59312d8db188e15c575aeedacb201fa52cf1ed..059063322e48e910fb95d18e0deaf85bfe54bd87 100644
+--- a/rebuild/src/compiled/00/7f/CTCKraken_GetCentreMarker_007fbc90.cpp
++++ b/rebuild/src/compiled/00/7f/CTCKraken_GetCentreMarker_007fbc90.cpp
+@@ -73,12 +73,12 @@ public:
+     CIntelligentPointer(T* const& item) : CBaseIntelligentPointer() { SetPItem(item); }
+     CIntelligentPointer& operator=(const CIntelligentPointer& other)
+     {
+-        T* item = other.GetPItem();
++        T* item = other.Get();
+         SetPItem(item);
+         return *this;
+     }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ class CTCBase { public:
+diff --git a/rebuild/src/compiled/00/80/CTCNymph_StopFlyingAround_0080f870.cpp b/rebuild/src/compiled/00/80/CTCNymph_StopFlyingAround_0080f870.cpp
+index 8eae423c7096b3cf65d2d71411918b4e926469fb..830fa6b42e55496c7464bccc07d116cc66c521f4 100644
+--- a/rebuild/src/compiled/00/80/CTCNymph_StopFlyingAround_0080f870.cpp
++++ b/rebuild/src/compiled/00/80/CTCNymph_StopFlyingAround_0080f870.cpp
+@@ -115,13 +115,13 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+     CIntelligentPointer(T* item) { SetPItem(item); }
+     CIntelligentPointer& operator=(const CIntelligentPointer& other)
+     {
+-        CThing* item = other.GetPItem();
++        CThing* item = other.Get();
+         SetPItem(item);
+         return *this;
+     }
+-    FABLE_FORCEINLINE bool IsAlive() const { return GetPItem() && !(GetPItem()->Flags91 & 1); }
++    FABLE_FORCEINLINE bool IsAlive() const { return Get() && !(Get()->Flags91 & 1); }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ #pragma pack(pop)
+@@ -178,12 +178,12 @@ void CTCNymph::StopFlyingAround(long fadeTime)
+     const CDefClassBase* thingDef = ParentThing->PDef;
+     thingDef->GetSubDef(&effects) && effects->GetEffectFromString("HOVER", effect);
+     if (POldEffect.IsAlive())
+-        POldEffect.GetPItem()->Kill(true);
++        POldEffect.Get()->Kill(true);
+     POldEffect = PEffect;
+     PEffect = CIntelligentPointer<CThing>(CTCDParticleEmitter::Create(effect, ParentThing->GetPos(), false));
+     if (PEffect.IsAlive()) {
+         CTCDParticleEmitter* emitter = 0;
+-        PEffect.GetPItem()->GetInterface(&emitter, 0x4b);
++        PEffect.Get()->GetInterface(&emitter, 0x4b);
+         emitter->AttachToThing(*ParentThing, 0xa, "DUMMY_CENTRE", 0, 0.0f);
+         FlyingAround = false;
+         BeenHit = false;
+@@ -194,7 +194,7 @@ void CTCNymph::StopFlyingAround(long fadeTime)
+         ParentThing->PhysicsBody->Reset();
+         ParentThing->FlagsBC |= 5;
+         if (FadeCounter == 0 && POldEffect.IsAlive()) {
+-            POldEffect.GetPItem()->Kill(true);
++            POldEffect.Get()->Kill(true);
+             POldEffect = CIntelligentPointer<CThing>(0);
+         }
+     }
+diff --git a/rebuild/src/compiled/00/80/stdvector_insert_0080ef50.cpp b/rebuild/src/compiled/00/80/stdvector_insert_0080ef50.cpp
+index 8671e8680b02d026b5a4950c39f726814ea5631b..f29103d2e5edaf3a46898f509993e1b7186774e6 100644
+--- a/rebuild/src/compiled/00/80/stdvector_insert_0080ef50.cpp
++++ b/rebuild/src/compiled/00/80/stdvector_insert_0080ef50.cpp
+@@ -31,10 +31,10 @@ private:
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+-    CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-    CIntelligentPointer<T>& operator=(const CIntelligentPointer<T>& other) { SetPItem(other.GetPItem()); return *this; }
++    CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.Get()); }
++    CIntelligentPointer<T>& operator=(const CIntelligentPointer<T>& other) { SetPItem(other.Get()); return *this; }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ 
+diff --git a/rebuild/src/compiled/00/8b/CCreatureActionCastWillForceSpell_Initialise_008b94a0.cpp b/rebuild/src/compiled/00/8b/CCreatureActionCastWillForceSpell_Initialise_008b94a0.cpp
+index bb80c26ee19c418723746be5b4efc757c9e8f583..d81170e423ae26fc13ce4615fb6551c7da3dd10d 100644
+--- a/rebuild/src/compiled/00/8b/CCreatureActionCastWillForceSpell_Initialise_008b94a0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionCastWillForceSpell_Initialise_008b94a0.cpp
+@@ -31,7 +31,7 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -74,21 +74,21 @@ void CCreatureAction_CastWillForceSpell::Initialise()
+     CTCForcePushPower* force;
+     {
+         CCharString name("CTCForcePushPower", -1);
+-        force = (CTCForcePushPower*)PCreature.GetPItem()->AddTC(name, true, 0);
++        force = (CTCForcePushPower*)PCreature.Get()->AddTC(name, true, 0);
+     }
+ 
+-    CThing* creature = PCreature.GetPItem();
++    CThing* creature = PCreature.Get();
+     if (creature->Type == 1)
+         force->SpellLevel = LevelToCast;
+ 
+-    if (POptionalItem.GetPItem())
+-        POptionalItem.GetPItem();
++    if (POptionalItem.Get())
++        POptionalItem.Get();
+ 
+     CIntelligentPointer<CThing> source;
+-    source.SetPItem(PItemRemoved.GetPItem());
+-    if (source.GetPItem() && !(source.GetPItem()->LifeFlags & 1)) {
++    source.SetPItem(PItemRemoved.Get());
++    if (source.Get() && !(source.Get()->LifeFlags & 1)) {
+         CIntelligentPointer<CThing> target;
+-        target.SetPItem(source.GetPItem());
+-        force->PItemRemoved.SetPItem(target.GetPItem());
++        target.SetPItem(source.Get());
++        force->PItemRemoved.SetPItem(target.Get());
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8b/CCreatureActionCastWillTurncoatSpell_PerformAction_008b95a0.cpp b/rebuild/src/compiled/00/8b/CCreatureActionCastWillTurncoatSpell_PerformAction_008b95a0.cpp
+index 3f9c0145994ce721374601402d5995b8503712c0..403408d46e97bad48257c4ccbcad513b8dafa65d 100644
+--- a/rebuild/src/compiled/00/8b/CCreatureActionCastWillTurncoatSpell_PerformAction_008b95a0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionCastWillTurncoatSpell_PerformAction_008b95a0.cpp
+@@ -35,7 +35,7 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -77,20 +77,20 @@ void CCreatureAction_CastWillTurncoatSpell::PerformAction()
+     CTCTurncoatSpell* force;
+     {
+         CCharString name("CTCTurncoatSpell", -1);
+-        force = (CTCTurncoatSpell*)PCreature.GetPItem()->AddTC(name, true, 0);
++        force = (CTCTurncoatSpell*)PCreature.Get()->AddTC(name, true, 0);
+     }
+ 
+-    force->SetPTarget(reinterpret_cast<CThingCreatureBase*>(POptionalItem.GetPItem()));
+-    CThing* creature = PCreature.GetPItem();
++    force->SetPTarget(reinterpret_cast<CThingCreatureBase*>(POptionalItem.Get()));
++    CThing* creature = PCreature.Get();
+     if (creature->Type == 1)
+         force->SetAICast(Level);
+ 
+ 
+     CIntelligentPointer<CThing> source;
+-    source.SetPItem(PItemRemoved.GetPItem());
+-    if (source.GetPItem() && !(source.GetPItem()->LifeFlags & 1)) {
++    source.SetPItem(PItemRemoved.Get());
++    if (source.Get() && !(source.Get()->LifeFlags & 1)) {
+         CIntelligentPointer<CThing> target;
+-        target.SetPItem(source.GetPItem());
+-        force->PItemRemoved.SetPItem(target.GetPItem());
++        target.SetPItem(source.Get());
++        force->PItemRemoved.SetPItem(target.Get());
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionScorpionRecover_FinishAction_008c4b00.cpp b/rebuild/src/compiled/00/8c/CCreatureActionScorpionRecover_FinishAction_008c4b00.cpp
+index 9fa329f566db28ef11640c639a6bdeb2174248eb..708dca76b65df868eafea487efd310f9aaa14bee 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionScorpionRecover_FinishAction_008c4b00.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionScorpionRecover_FinishAction_008c4b00.cpp
+@@ -36,9 +36,9 @@ class CThingCreatureBase { public:
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+-    CThingCreatureBase* GetCreature() const { return (CThingCreatureBase*)GetPItem(); }
++    CThingCreatureBase* GetCreature() const { return (CThingCreatureBase*)Get(); }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -57,7 +57,7 @@ class CCreatureAction_ScorpionRecover : public CCombatActionBase { public:
+ void CCreatureAction_ScorpionRecover::FinishAction()
+ {
+     CTCCreatureModeManager* modes;
+-    PCreature.GetPItem()->GetTC(TCI_ENTITY_MODE_MANAGER, &modes);
++    PCreature.Get()->GetTC(TCI_ENTITY_MODE_MANAGER, &modes);
+     modes->RemoveMode(0x38);
+     if (PCreature.GetCreature()->m_state == 1) {
+         CThingCreatureBase* creature = PCreature.GetCreature();
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionScorpionSummon_Initialise_008c4a80.cpp b/rebuild/src/compiled/00/8c/CCreatureActionScorpionSummon_Initialise_008c4a80.cpp
+index a71fc94d80e1baeeff91425fcd1d39fd2084216d..b2ea696eba7433aad8135ef20479a2fd624419ee 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionScorpionSummon_Initialise_008c4a80.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionScorpionSummon_Initialise_008c4a80.cpp
+@@ -63,9 +63,9 @@ class CThingCreatureBase { public:
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+-    CThingCreatureBase* GetCreature() const { return (CThingCreatureBase*)GetPItem(); }
++    CThingCreatureBase* GetCreature() const { return (CThingCreatureBase*)Get(); }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -86,7 +86,7 @@ void CCreatureAction_ScorpionSummon::Initialise()
+ {
+     CCombatActionBase::Initialise();
+     CTCCreatureModeManager* modes;
+-    CThing* creature = PCreature.GetPItem();
++    CThing* creature = PCreature.Get();
+     if (creature->HasTC(0x31))
+         ((CTCCreatureModeManager*)creature->FindEntry(0x31)->second)->AddMode(0x38);
+     else
+diff --git a/rebuild/src/compiled/00/8d/CModeThunderLightningStorm_OnDeactivate_008df680.cpp b/rebuild/src/compiled/00/8d/CModeThunderLightningStorm_OnDeactivate_008df680.cpp
+index 9493d7c6691b22eec41ac7d00aeb25724b1efcd3..aa41e071bbf1fb6648a05a29023b3c9ad5c67444 100644
+--- a/rebuild/src/compiled/00/8d/CModeThunderLightningStorm_OnDeactivate_008df680.cpp
++++ b/rebuild/src/compiled/00/8d/CModeThunderLightningStorm_OnDeactivate_008df680.cpp
+@@ -18,9 +18,9 @@ struct CBaseIntelligentPointer {
+     void* PData;
+ };
+ template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     CIntelligentPointer& operator=(const CIntelligentPointer& other) {
+-        SetPItem(other.GetPItem());
++        SetPItem(other.Get());
+         return *this;
+     }
+     virtual ~CIntelligentPointer() {}
+@@ -127,8 +127,8 @@ extern const unsigned long INVALID_SAMPLE_ID;
+ 
+ template<class T> static void KillLive(CIntelligentPointer<T>& item)
+ {
+-    if (item.GetPItem() && !item.GetPItem()->Killed)
+-        item.GetPItem()->Kill(true);
++    if (item.Get() && !item.Get()->Killed)
++        item.Get()->Kill(true);
+ }
+ 
+ void NCreatureMode::CModeThunderLightningStorm::OnDeactivate()
+@@ -136,16 +136,16 @@ void NCreatureMode::CModeThunderLightningStorm::OnDeactivate()
+     long count = (long)LightningBeamParticleEmitters.size();
+     for (long i = 0; i < count; ++i) {
+         CIntelligentPointer<CThing>& item=LightningBeamParticleEmitters.begin()[i];
+-        if(item.GetPItem() && !item.GetPItem()->Killed)
+-            LightningBeamParticleEmitters.begin()[i].GetPItem()->Kill(true);
++        if(item.Get() && !item.Get()->Killed)
++            LightningBeamParticleEmitters.begin()[i].Get()->Kill(true);
+     }
+     LightningBeamParticleEmitters.clear();
+ 
+     count = (long)EndEmitters.size();
+     for (long j = 0; j < count; ++j) {
+         CIntelligentPointer<CThing>& item=EndEmitters.begin()[j];
+-        if(item.GetPItem() && !item.GetPItem()->Killed)
+-            EndEmitters.begin()[j].GetPItem()->Kill(true);
++        if(item.Get() && !item.Get()->Killed)
++            EndEmitters.begin()[j].Get()->Kill(true);
+     }
+     EndEmitters.clear();
+ 
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFloat_OnActivate_008d9740.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFloat_OnActivate_008d9740.cpp
+index 47430c2b24a13dd5c832ac77656e45489e714130..75efc574a2bfa314860e27a54eab996653c2e812 100644
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFloat_OnActivate_008d9740.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFloat_OnActivate_008d9740.cpp
+@@ -67,9 +67,9 @@ private:
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+ public:
+     FABLE_FORCEINLINE CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.Get()); return *this; }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ namespace NCreatureMode {
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesScream_OnActivate_008d9870.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesScream_OnActivate_008d9870.cpp
+index 077bd7eca468cbae9491a8653409f513d9e8bed0..f8fc706c2937fa2932d49b0cd88e55c61733b7c0 100644
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesScream_OnActivate_008d9870.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesScream_OnActivate_008d9870.cpp
+@@ -85,9 +85,9 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+     CIntelligentPointer() { }
+     FABLE_FORCEINLINE CIntelligentPointer(T* item) { SetPItem(item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.Get()); return *this; }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ 
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupSeekScriptTarget_IsRunnable_0093bef0.cpp b/rebuild/src/compiled/00/93/CAIStateGroupSeekScriptTarget_IsRunnable_0093bef0.cpp
+index da1fbe3ac6525c94ed2ade71b888cebf85ed664d..e7a8ea94b7034d3dcba6864fbed500a6ed9b9883 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupSeekScriptTarget_IsRunnable_0093bef0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupSeekScriptTarget_IsRunnable_0093bef0.cpp
+@@ -97,9 +97,9 @@ private:
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+     FABLE_FORCEINLINE CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
++    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.Get()); return *this; }
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -125,7 +125,7 @@ bool CAIStateGroup_SeekScriptTarget::IsRunnable()
+     if (PBrain->PCreature->HasTC(8)) {
+         CTCScriptTargetSource* source = (CTCScriptTargetSource*)PBrain->PCreature->FindEntry(8)->second;
+         CThing* target = source->GetScriptTarget();
+-        if (target != 0 && !(target->m_flags91 & 1) && source->PTarget.GetPItem() != 0) {
++        if (target != 0 && !(target->m_flags91 & 1) && source->PTarget.Get() != 0) {
+             PTarget = target;
+             return true;
+         }
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskPatrol_OnReplace_0093ee40.cpp b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskPatrol_OnReplace_0093ee40.cpp
+index 0deae951ae4f4948fb4a9135f4f55d6b3748517e..428aed6853d1fb686e477260681f2fe312a1ba9d 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskPatrol_OnReplace_0093ee40.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskPatrol_OnReplace_0093ee40.cpp
+@@ -23,9 +23,9 @@ private:
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+     CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    template <class U> CIntelligentPointer(CIntelligentPointer<U>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    template <class U> CIntelligentPointer(CIntelligentPointer<U>& other) : CBaseIntelligentPointer() { SetPItem(other.Get()); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.Get()); return *this; }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ #include "engine/CThing.h"
+@@ -60,7 +60,7 @@ public:
+ };
+ void CAIStateGroup_VillageTaskPatrol::OnReplace()
+ {
+-    if (PTask.GetPItem()) {
++    if (PTask.Get()) {
+         CTCVillage* village = PTCVillageMember->GetPVillage();
+         village->RemoveThingFromTask(PTask, PBrain->GetCreature());
+         PTask = 0;
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskSecuritySweep_Cleanup_0093fb30.cpp b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskSecuritySweep_Cleanup_0093fb30.cpp
+index 8cab4b07a0a265a1ac8aefbd1cd8a3151f4c53ff..bdc5bddb3b73d95de2e4d41bf5f73b3301065873 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskSecuritySweep_Cleanup_0093fb30.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskSecuritySweep_Cleanup_0093fb30.cpp
+@@ -23,9 +23,9 @@ private:
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+     CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    template <class U> CIntelligentPointer(CIntelligentPointer<U>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    template <class U> CIntelligentPointer(CIntelligentPointer<U>& other) : CBaseIntelligentPointer() { SetPItem(other.Get()); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.Get()); return *this; }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ #include "engine/CThing.h"
+@@ -60,7 +60,7 @@ public:
+ };
+ void CAIStateGroup_VillageTaskSecuritySweep::Cleanup()
+ {
+-    if (PTask.GetPItem()) {
++    if (PTask.Get()) {
+         CTCVillage* village = PTCVillageMember->GetPVillage();
+         village->RemoveThingFromTask(PTask, PBrain->GetCreature());
+         PTask = 0;
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskTorch_Cleanup_0093ea00.cpp b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskTorch_Cleanup_0093ea00.cpp
+index a41940b961e0f51f4bef06d7c56d58a1f14d62b2..af74e10811515bb2103e5e85925993a870abb9b1 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskTorch_Cleanup_0093ea00.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskTorch_Cleanup_0093ea00.cpp
+@@ -23,9 +23,9 @@ private:
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+     CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    template <class U> CIntelligentPointer(CIntelligentPointer<U>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    template <class U> CIntelligentPointer(CIntelligentPointer<U>& other) : CBaseIntelligentPointer() { SetPItem(other.Get()); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.Get()); return *this; }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ #include "engine/CThing.h"
+@@ -60,7 +60,7 @@ public:
+ };
+ void CAIStateGroup_VillageTaskTorch::Cleanup()
+ {
+-    if (PTask.GetPItem()) {
++    if (PTask.Get()) {
+         CTCVillage* village = PTCVillageMember->GetPVillage();
+         village->RemoveThingFromTask(PTask, PBrain->GetCreature());
+         PTask = 0;
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskHorn_Cleanup_009408d0.cpp b/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskHorn_Cleanup_009408d0.cpp
+index de61ccc3f21a0568f26542c7cdee7acd63c652d3..604295c2b0f7b8bf878912804d6301beeb958a25 100644
+--- a/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskHorn_Cleanup_009408d0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskHorn_Cleanup_009408d0.cpp
+@@ -23,9 +23,9 @@ private:
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+     CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    template <class U> CIntelligentPointer(CIntelligentPointer<U>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    template <class U> CIntelligentPointer(CIntelligentPointer<U>& other) : CBaseIntelligentPointer() { SetPItem(other.Get()); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.Get()); return *this; }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ #include "engine/CThing.h"
+@@ -60,7 +60,7 @@ public:
+ };
+ void CAIStateGroup_VillageTaskHorn::Cleanup()
+ {
+-    if (PTask.GetPItem()) {
++    if (PTask.Get()) {
+         CTCVillage* village = PTCVillageMember->GetPVillage();
+         village->RemoveThingFromTask(PTask, PBrain->GetCreature());
+         PTask = 0;
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupWorkInWarehouse_Cleanup_00943b40.cpp b/rebuild/src/compiled/00/94/CAIStateGroupWorkInWarehouse_Cleanup_00943b40.cpp
+index dd5fbcc56cd3eddcc69bd26a2cdac093f4ca3a5d..8d90ad3e8904a85b58c12041b24e9f299a405c90 100644
+--- a/rebuild/src/compiled/00/94/CAIStateGroupWorkInWarehouse_Cleanup_00943b40.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupWorkInWarehouse_Cleanup_00943b40.cpp
+@@ -34,9 +34,9 @@ private:
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+ public:
+     CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    template <class U> CIntelligentPointer(CIntelligentPointer<U>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    template <class U> CIntelligentPointer(CIntelligentPointer<U>& other) : CBaseIntelligentPointer() { SetPItem(other.Get()); }
++    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.Get()); return *this; }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+ 
+@@ -89,7 +89,7 @@ public:
+ 
+ void CAIStateGroup_WorkInWarehouse::Cleanup()
+ {
+-    if (PTask.GetPItem()) {
++    if (PTask.Get()) {
+         bool isVillageMember = PBrain->GetCreature().HasTC(TCI_VILLAGE_MEMBER);
+         if (isVillageMember) {
+             CTCVillage* village = ((CTCVillageMember*)&PBrain->GetCreature().GetTC(TCI_VILLAGE_MEMBER))->GetPVillage();
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupReactToDeadLeader_Update_0095e470.cpp b/rebuild/src/compiled/00/95/CAIStateGroupReactToDeadLeader_Update_0095e470.cpp
+index 5098e5096c95f3e50e8997a29d00a766a8b3f4c2..f20d70882b14db815c9d48d0e7b515b7ab163c92 100644
+--- a/rebuild/src/compiled/00/95/CAIStateGroupReactToDeadLeader_Update_0095e470.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupReactToDeadLeader_Update_0095e470.cpp
+@@ -78,18 +78,18 @@ private:
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+ public:
+     FABLE_FORCEINLINE CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-    T* GetPCreature() const { return (T*)GetPItem(); }
++    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.Get()); return *this; }
++    T* GetPCreature() const { return (T*)Get(); }
+ 
+ public:
+-    T* GetPItem() const { return reinterpret_cast<T*>(CBaseIntelligentPointer::GetPItem()); }
++    T* Get() const { return reinterpret_cast<T*>(CBaseIntelligentPointer::GetPItem()); }
+ public:
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem(reinterpret_cast<CBaseObject*>(item)); }
+ };
+ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CIntelligentPointer<CThingCreatureBase>& p)
+ {
+-    if (p.GetPItem() != 0) {
+-        if (!(p.GetPItem()->m_flags91 & 1))
++    if (p.Get() != 0) {
++        if (!(p.Get()->m_flags91 & 1))
+             return true;
+     }
+     return false;
+@@ -138,7 +138,7 @@ void CAIStateGroup_ReactToDeadLeader::Update()
+             PEnemy = CIntelligentPointer<CThingCreatureBase>(0);
+         if (!IsStopping() && IS_THING_ALIVE(PEnemy) && FramesRunning < TOTAL_FRAMES_TO_RUN) {
+             const CThing* creature = GetCreature();
+-            const CThing* enemy = PEnemy.GetPItem();
++            const CThing* enemy = PEnemy.Get();
+             if ((enemy->GetPos() - creature->GetPos()).GetSquaredMagnitude() > 400.0f)
+                 PEnemy = CIntelligentPointer<CThingCreatureBase>(0);
+         }
+diff --git a/rebuild/src/compiled/00/b0/stdlistCIntelligentPointerNParticleEngineCParticleEmitter_pushback_00b0f920.cpp b/rebuild/src/compiled/00/b0/stdlistCIntelligentPointerNParticleEngineCParticleEmitter_pushback_00b0f920.cpp
+index c6183cc1d84c178c10f4924aaca72466f412a2d9..edd0d8cbd3d47c29c0d79b71358d1385a4df31fa 100644
+--- a/rebuild/src/compiled/00/b0/stdlistCIntelligentPointerNParticleEngineCParticleEmitter_pushback_00b0f920.cpp
++++ b/rebuild/src/compiled/00/b0/stdlistCIntelligentPointerNParticleEngineCParticleEmitter_pushback_00b0f920.cpp
+@@ -25,9 +25,9 @@ public:
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x0125A26C for NParticleEngine::CParticleEmitter
+ public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
++    T* Get() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.Get()); }
+ };
+ namespace std {
+ struct _List_node_base {

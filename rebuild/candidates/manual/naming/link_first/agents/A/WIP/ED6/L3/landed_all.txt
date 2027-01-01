@@ -1,0 +1,33 @@
+005ff190 unused 116 home 0042b312 | landed form in 1 005ff190 | ??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z
+005ff190 unused 78 home 00429c15 | landed form in 28 005331a0 00545b10 00546320 00549230 00551340 | ??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z
+005ff190 unused 30 home 0042aa96 | landed form in 14 005331a0 0053f1c0 005453d0 00546320 0054d170 | ??0?$pair@$$CBKVCUIState@NUISystem@@@std@@QAE@ABKABVCUIState@NUISystem@@@Z
+0045702e unused 18 home 00477428 | landed form in 0  | ??0COpinionSet@@QAE@ABV0@@Z
+005ff190 USED 99 home 00429e29 | landed form in 4 005331a0 005ff190 0060c900 0060eeb0 | ??0CUIState@NUISystem@@QAE@ABV01@@Z
+005ff190 unused 53 home 00429c53 | landed form in 49 00531ec0 00532d90 005331a0 005334a0 00533720 | ??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+0059b79a unused 18 home 0041c7c0 | landed form in 56 0041e6d3 00429418 004294ac 0042a77f 0042b636 | ??9_List_iterator_base@std@@QBE_NABU01@@Z
+005a04f7 unused 18 home 0041c7c0 | landed form in 56 0041e6d3 00429418 004294ac 0042a77f 0042b636 | ??9_List_iterator_base@std@@QBE_NABU01@@Z
+005ff190 USED 137 home 0042d5b1 | landed form in 13 0053f1c0 005453d0 00546320 0054d170 005518e0 | ??A?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEAAVCUIState@NUISyst
+0059b79a unused 8 home 004118c0 | landed form in 104 0041e6d3 0047d9e3 0047db73 0047e941 004804de | ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+005a04f7 unused 8 home 004118c0 | landed form in 104 0041e6d3 0047d9e3 0047db73 0047e941 004804de | ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+0059b79a USED 61 home 0040f020 | landed form in 74 0041e6d3 0047d9e3 0047e941 00570332 00571280 | ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W
+005a04f7 USED 61 home 0040f020 | landed form in 74 0041e6d3 0047d9e3 0047e941 00570332 00571280 | ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W
+005ff190 unused 53 home 004291de | landed form in 10 00563920 005ff190 00601310 00607330 006096e0 | ?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ
+005ff190 USED 103 home 00429c6f | landed form in 8 005ff190 00607330 006096e0 0060c900 0060eeb0 | ?Reset@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXPAVCComponent@NUISystem@@@Z
+005ff190 unused 46 home 0042bdf0 | landed form in 7 005331a0 005ff190 0060c900 0060eeb0 0061b610 | ?_M_create_node@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$le
+005ff190 unused 64 home 004294e2 | landed form in 218 0047b760 0047c720 004aa220 004ac380 004b3a20 | ?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00afcc30 USED 744 home 00afe7c0 | landed form in 0  | ?_M_fill_insert@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXPAV?$CArray@J@@IABV3@@Z
+00b03ca0 USED 744 home 00afe7c0 | landed form in 0  | ?_M_fill_insert@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXPAV?$CArray@J@@IABV3@@Z
+00b1f200 USED 744 home 00afe7c0 | landed form in 0  | ?_M_fill_insert@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXPAV?$CArray@J@@IABV3@@Z
+0059b79a unused 7 home 0041c7a0 | landed form in 113 0041e6d3 00429418 004294ac 0042a77f 0042b4c3 | ?_M_incr@_List_iterator_base@std@@QAEXXZ
+005a04f7 unused 7 home 0041c7a0 | landed form in 113 0041e6d3 00429418 004294ac 0042a77f 0042b4c3 | ?_M_incr@_List_iterator_base@std@@QAEXXZ
+005ff190 unused 54 home 004292c0 | landed form in 219 0047b3e0 004b5500 004b84a0 004b9c10 004bb270 | ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+005ff190 USED 202 home 0042cb08 | landed form in 7 005331a0 005ff190 0060c900 0060eeb0 0061b610 | ?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@
+00afcc30 USED 617 home 00afe6f0 | landed form in 3 00afcc30 00b03ca0 00b1f200 | ?_M_insert_overflow@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXPAV?$CArray@J@@ABV3@ABU__false_type@2@I_N@Z
+00b03ca0 USED 617 home 00afe6f0 | landed form in 3 00afcc30 00b03ca0 00b1f200 | ?_M_insert_overflow@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXPAV?$CArray@J@@ABV3@ABU__false_type@2@I_N@Z
+00b1f200 USED 617 home 00afe6f0 | landed form in 3 00afcc30 00b03ca0 00b1f200 | ?_M_insert_overflow@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXPAV?$CArray@J@@ABV3@ABU__false_type@2@I_N@Z
+005ff190 unused 31 home 0042d4d3 | landed form in 17 005331a0 0053f1c0 005453d0 00546320 0054d170 | ?insert@?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_
+005ff190 USED 614 home 0042d2c6 | landed form in 0  | ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$les
+005ff190 USED 180 home 0042cee3 | landed form in 7 005331a0 005ff190 0060c900 0060eeb0 0061b610 | ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$les
+00afcc30 USED 124 home 00afe910 | landed form in 0  | ?resize@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXIABV?$CArray@J@@@Z
+00b03ca0 USED 124 home 00afe910 | landed form in 0  | ?resize@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXIABV?$CArray@J@@@Z
+00b1f200 USED 124 home 00afe910 | landed form in 0  | ?resize@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXIABV?$CArray@J@@@Z

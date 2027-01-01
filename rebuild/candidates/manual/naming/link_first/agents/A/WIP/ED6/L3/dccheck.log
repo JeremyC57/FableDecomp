@@ -1,0 +1,29 @@
+thin with the kit's texts:
+lines of thin rows: 7; pairs 8930 -> 8930; start-up objects 479 -> 479
+objects 52038, pairs 8917, start-up objects 479, known rings 2; in the wrong order now: 0
+objects 52045, pairs 8918, start-up objects 479, known rings 2; in the wrong order now: 1 0051c110:00507070
+written: 409 objects moved, 1 pairs added
+ rebuild/oracles/link_order.txt       | 2 +-
+ rebuild/oracles/link_order_first.tsv | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+006b6010 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+006b6990 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+008884d0 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+008886e0 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+00888a60 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+008894a0 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+00889700 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+00889880 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+00889cb0 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+00889f00 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+0088a070 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+0088a350 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+0088a490 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+0088a5b0 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+0088a860 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+0088a9c0 harmless copy (EXTRA_RULES 2026-12-23): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z @ 00477428
+00507070 REFUSED as a harmless copy: ?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z @ 0051c110: e) pk_all does not read the copy as NE
+refused: 1
+DCCHECK END
+
+[exited with code 0]

@@ -1,0 +1,115 @@
+COMPILE 0093bef0 rc=2
+Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED7\w\GWM\rebuild\src\compiled\00\93\CAIStateGroupSeekScriptTarget_IsRunnable_0093bef0.cpp(128) : error C2039: 'Get' : is not a member of 'CBaseIntelligentPointer'
+        Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED7\w\GWM\rebuild\src\compiled\00\93\CAIStateGroupSeekScriptTarget_IsRunnable_0093bef0.cpp(86) : see declaration of 'CBaseIntelligentPointer'
+
+00511bf0 EQUAL 54 sel 2 ??$__find@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPoi 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+006349b0 EQUAL 116 sel 1 ?InitModeFreezeControls@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+00636400 EQUAL 116 sel 1 ?InitModeBetting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+0066aeb0 EQUAL 58 sel 1 ?StopAllAttachedSounds@CTCSoundPlayer@@QAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingSoundEmitter@@@@QBEPAVCThingSoundEmitter@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingSoundEmitter@@@@QBEPAVCThingSoundEmitter@@XZ
+0066afa0 EQUAL 68 sel 1 ?SetSpecificSamplePitch@CTCSoundPlayer@@QAEXKM@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingSoundEmitter@@@@QBEPAVCThingSoundEmitter@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingSoundEmitter@@@@QBEPAVCThingSoundEmitter@@XZ
+0066aff0 EQUAL 68 sel 1 ?SetSpecificSampleVolume@CTCSoundPlayer@@QAEXKM@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingSoundEmitter@@@@QBEPAVCThingSoundEmitter@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingSoundEmitter@@@@QBEPAVCThingSoundEmitter@@XZ
+006cff10 EQUAL 271 sel 1 ?Unmarry@CTCWife@@QAEX_N@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+006e2af0 EQUAL 52 sel 1 ??0CActiveDialogueInfo@@QAE@XZ 
+006e2b30 EQUAL 60 sel 1 ??0CActiveDialogueInfo@@QAE@PAVCBaseObject@@KW4EDialogueLayer@@_N@Z 
+00731680 EQUAL 326 sel 1 ?EnableShield@CTCJackShield@@QAEX_N@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00748530 EQUAL 50 sel 1 ??0SThingRecord_00748530@@QAE@ABUSThingRef@@@Z 
+0074a1e0 EQUAL 115 sel 1 ?RemoveCreatureTriggerer@CTCCreatureGenerator@@QAEXAAVCThingCreatureBase@@@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+0074aa00 EQUAL 248 sel 1 ??0CTCCreatureGenerator@@QAE@AAVCThing@@@Z 
+0076d5d0 EQUAL 54 sel 2 ??$__find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+0076d760 EQUAL 54 sel 2 ??$__find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CB 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+007723f0 EQUAL 153 sel 1 ?IsShopKeeperNearerThan@CTCShop@@QBE_NM@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+0079d110 EQUAL 444 sel 1 ??1CTCBulletTime@@UAE@XZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+007cc060 EQUAL 184 sel 1 ?ApplyEffectOnWeapon@CTCMultiArrow@@QAEXPAVCThing@@@Z 
+007d2ef0 EQUAL 242 sel 1 ?SetupForNewRound@CTCTavernGameCoinGolf@@AAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+007dfe20 EQUAL 141 sel 1 ??1CTCTeleporter@@UAE@XZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+007f08b0 EQUAL 593 sel 1 ?OnInitialActivate@CTCKrakenTentacle@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+007f0b10 EQUAL 340 sel 1 ?DoDieFX@CTCKrakenTentacle@@QAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+007fbc90 EQUAL 436 sel 1 ?GetCentreMarker@CTCKraken@@AAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+0080ef50 EQUAL 333 sel 2 ?insert@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+0080f870 EQUAL 594 sel 1 ?StopFlyingAround@CTCNymph@@QAEXJ@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+008b94a0 EQUAL 254 sel 1 ?Initialise@CCreatureAction_CastWillForceSpell@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+008b95a0 EQUAL 249 sel 1 ?PerformAction@CCreatureAction_CastWillTurncoatSpell@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+008c4a80 EQUAL 117 sel 1 ?Initialise@CCreatureAction_ScorpionSummon@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+008c4b00 EQUAL 123 sel 1 ?FinishAction@CCreatureAction_ScorpionRecover@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+008d9740 EQUAL 293 sel 1 ?OnActivate@CModeJackOfBladesFloat@NCreatureMode@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+008d9870 EQUAL 312 sel 1 ?OnActivate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+0093bef0 ** NO OBJECT
+0093ea00 EQUAL 140 sel 1 ?Cleanup@CAIStateGroup_VillageTaskTorch@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCVillageTaskTorch@@@@QBEPAVCVillageTaskTorch@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCVillageTaskTorch@@@@QBEPAVCVillageTaskTorch@@XZ
+0093ee40 EQUAL 140 sel 1 ?OnReplace@CAIStateGroup_VillageTaskPatrol@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCVillageTaskPatrol@@@@QBEPAVCVillageTaskPatrol@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCVillageTaskPatrol@@@@QBEPAVCVillageTaskPatrol@@XZ
+0093fb30 EQUAL 140 sel 1 ?Cleanup@CAIStateGroup_VillageTaskSecuritySweep@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@QBEPAVCVillageTaskSecuritySweep@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@QBEPAVCVillageTaskSecuritySweep@@XZ
+009408d0 EQUAL 140 sel 1 ?Cleanup@CAIStateGroup_VillageTaskHorn@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCVillageTaskHorn@@@@QBEPAVCVillageTaskHorn@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCVillageTaskHorn@@@@QBEPAVCVillageTaskHorn@@XZ
+00943b40 EQUAL 215 sel 1 ?Cleanup@CAIStateGroup_WorkInWarehouse@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QBEPAVCVillageTaskCarryCrate@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QBEPAVCVillageTaskCarryCrate@@XZ
+0095e470 EQUAL 598 sel 1 ?Update@CAIStateGroup_ReactToDeadLeader@@MAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+00b0f920 EQUAL 73 sel 2 ?push_back@?$list@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPoin 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+008df680 EQUAL 820 sel 1 ?OnDeactivate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@UCEffect@@@@QBEPAUCEffect@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@UCEffect@@@@QBEPAUCEffect@@XZ
+EQUAL 39 of 40

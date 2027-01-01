@@ -1,0 +1,17 @@
+006b6010 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+006b6990 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function not found by its Leaf line (?_M_insert_overflow@); no function that is not pick-any reaches it | from data: none
+008884d0 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+008886e0 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+00888a60 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+008894a0 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+00889700 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+00889880 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+00889cb0 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+00889f00 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+0088a070 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+0088a350 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+0088a490 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+0088a5b0 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+0088a860 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+0088a9c0 v 00477428 | reached from: ??0?$CArray@M@@QAE@ABV0@@Z, ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z | own function does not | from data: none
+00507070 v 0051c110 | reached from: ?push_back@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibi | own function does not | from data: none

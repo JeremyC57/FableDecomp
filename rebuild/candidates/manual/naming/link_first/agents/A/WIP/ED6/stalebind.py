@@ -17,5 +17,5 @@ if U and '--count' in sys.argv:
         if a in kit: continue
         for u in U:
             if b'\0'+u+b'\0' in b or u+b'\0' in b: cnt[u].append(a)
-for q in bad: print(q[1],q[2],q[0],'| in HEAD obj',q[0] in head[q[2]],'| outside objects',len(cnt[q[0].encode()]),*cnt[q[0].encode()][:4])
+for q in bad: print(q[1],q[2],q[0],'| in HEAD obj',q[0] in head[q[2]],'| outside objects',len(cnt[q[0].encode()]) if '--count' in sys.argv else 'NOT COUNTED',*cnt[q[0].encode()][:4])
 print('STALEBIND',P,len(bad),'lines')

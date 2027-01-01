@@ -1,0 +1,83 @@
+008b6a60 EQUAL 44 sel 1 ?Initialise@CCreatureAction_RiseUp@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+00736760 EQUAL 427 sel 1 ?UpdateFlourishParticles@CTCCombat@@AAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+008c9fe0 EQUAL 296 sel 1 ?DoEffect@CCreatureAction_NymphTeleportLimboBase@@IAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+0068f9d0 EQUAL 444 sel 1 ?ProcessInput@CInputProcessUseRangedWeapon@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+0069f8b0 EQUAL 83 sel 1 ?FinishAction@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+0095b020 EQUAL 599 sel 1 ?GoToSpawnPoint@CAIStateGroup_HoverHornetQueen@@IAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+006c5800 EQUAL 142 sel 1 ?FindCriminalDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@PBVCThing@@@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+008c0fb0 EQUAL 454 sel 1 ?PerformAction@CCreatureAction_JackFloatUp@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00692c30 EQUAL 76 sel 1 ?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+009438f0 EQUAL 159 sel 1 ??RCAddOccupiedSeatToList@@QBEXABV?$CIntelligentPointer@VCThing@@@@@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+007f14f0 EQUAL 221 sel 1 ?FrameUpdate@CTCKrakenTentacle@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00658f41 EQUAL 97 sel 1 ?GetNumberOfGayVillagers@CTCVillage@@QBEJXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+006c1c70 EQUAL 106 sel 2 ??$count_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPoin 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+008d78e0 EQUAL 68 sel 1 ?OnDeactivate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+008cf370 EQUAL 91 sel 1 ?Initialise@CCreatureAction_TentacleStrikeLoop@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+0069f750 EQUAL 86 sel 1 ?FinishAction@CCreatureAction_SheatheItemToInventory_ForEnflame@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00842fd0 EQUAL 188 sel 1 ?PerformAction@CCreatureAction_MagicBlast@@UAEXXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@QBEPBVCThingCreatureBase@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@QBEPBVCThingCreatureBase@@XZ
+006c4270 EQUAL 303 sel 2 ??$__find_if@PAV?$CIntelligentPointer@VCThing@@@@VCIsThingDead@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PA 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+009687b0 EQUAL 174 sel 1 ?IsHoldingJug@CAIStateGroup_TavernKeeper@@QAE_NXZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+008d02c0 EQUAL 132 sel 1 ?GetDefName@CGameScriptThing@@UBE?AVCCharString@@XZ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00692db0 EQUAL 149 sel 1 ?EditUpdate@CCreatureActionBase@@UAEXM@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+0071a8a0 EQUAL 78 sel 1 ?SetAsDrawable@CTCParticleAttachmentTracker@@QAEX_N@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      new - > (5, 2) ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00769040 EQUAL 79 sel 1 ??0AttackParticleAndEndPoints@@QAE@ABU0@@Z 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+007696e0 EQUAL 106 sel 2 ??$__uninitialized_copy@PAUAttackParticleAndEndPoints@@PAU1@@std@@YIPAUAttackParticleAndEndPoints@@PAU1@00ABU_ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00769750 EQUAL 102 sel 2 ??$__uninitialized_fill_n@PAUAttackParticleAndEndPoints@@IU1@@std@@YIPAUAttackParticleAndEndPoints@@PAU1@IABU1 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+007698c0 EQUAL 106 sel 2 ??$__uninitialized_copy@PBUAttackParticleAndEndPoints@@PAU1@@std@@YIPAUAttackParticleAndEndPoints@@PBU1@0PAU1@ 
+      gone (5, 2) > - ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+004b4aa0 EQUAL 426 sel 1 ?ActivateQuestCard@CQuestManager@@QAE_NPAVCThing@@_N@Z 
+004b4c50 EQUAL 479 sel 1 ?ActivateTestQuestCard@CQuestManager@@QAE_NABVCCharString@@0@Z 
+006562e7 EQUAL 232 sel 2 ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std 
+006568f2 EQUAL 232 sel 2 ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntellig 
+EQUAL 30 of 30

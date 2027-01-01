@@ -1,0 +1,12 @@
+100 rows {'GetPItem renamed': 91, 'SetPItem none at HEAD': 100, 'GetPItem none at HEAD': 5, 'GetPItem lost': 4}
+other functions that change: 0
+new copies that something refers to: 0 []
+  x66 no home  ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+  x11 no home  ?Get@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+  x4 no home  ?Get@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+  x4 no home  ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+  x3 no home  ?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+  x2 no home  ?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+  x2 no home  ?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+  x1 no home  ?Get@?$CIntelligentPointer@VCVillageTaskBase@@@@QBEPAVCVillageTaskBase@@XZ
+  x1 no home  ?Get@?$CIntelligentPointer@VCThingSoundEmitter@@@@QBEPAVCThingSoundEmitter@@XZ

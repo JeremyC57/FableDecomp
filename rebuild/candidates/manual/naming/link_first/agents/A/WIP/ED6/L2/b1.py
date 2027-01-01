@@ -1,0 +1,30 @@
+"""b1.py DIR : group B: the seven rows with ~pair<const CCharString,CScriptGameResourceObjectScriptedThingBase> declared only"""
+import os,sys,glob
+S=os.environ['S']; R=S+'/lanes/ED2/snap/'; D=sys.argv[1].rstrip('/')+'/'; Z='FABLE_RETAIL_STLP_PAIR_SCRIPTEDTHINGBASE_DTOR_DECL_ONLY'
+def w(p,t): os.makedirs(os.path.dirname(D+p),exist_ok=True); open(D+p,'w').write(t)
+p='rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h'; t=open(R+p).read(); i=t.index('class CScriptGameResourceObjectScriptedThingBase {'); i=t.rindex('\n#else',0,i)+1
+new='''#ifdef %s
+// Per-TU opt-in (rows 0x00D11930 0x00D2D930 0x00D4DEA0 0x00D52E90 0x00D58490 0x00D5AE70 0x00D5E0C0): the element of the scripts' resource maps. Fable.exe has one
+// ~pair, 0x00CD27B4 (19 bytes, size code, calls 0x007E74D0); with the implicit one in sight these rows write a 78-byte copy. Same members, the destructor only declared.
+// The includer has std::pair (stlport/fable_containers.h) and CCharString before this header.
+namespace std {
+template<> struct pair<const CCharString,CScriptGameResourceObjectScriptedThingBase> {
+    typedef const CCharString first_type;
+    typedef CScriptGameResourceObjectScriptedThingBase second_type;
+    const CCharString first;
+    CScriptGameResourceObjectScriptedThingBase second;
+    pair():first(CCharString()),second(CScriptGameResourceObjectScriptedThingBase()){}
+    pair(const CCharString& a,const CScriptGameResourceObjectScriptedThingBase& b):first(a),second(b) { }
+    pair(const pair& p):first(p.first),second(p.second) { }
+    template<class U1,class U2> pair(const pair<U1,U2>& p):first(p.first),second(p.second){}
+    ~pair();                                                                 // 0x00CD27B4
+};
+}
+#endif
+'''%Z
+t=t[:i]+new+t[i:]; w(p,t); rows='00d11930 00d2d930 00d4dea0 00d52e90 00d58490 00d5ae70 00d5e0c0'.split()
+for a in rows:
+    q=glob.glob(R+'rebuild/src/compiled/*/*/*_%s.cpp'%a)[0][len(R):]; t=open(R+q).read(); k='#include "engine/CScriptGameResourceObjectScriptedThingBase.h"\n'; assert t.count(k)==1,a
+    pre='' if t.find('#include "stlport/fable_containers.h"')!=-1 and t.find('#include "stlport/fable_containers.h"')<t.index(k) else '#include "stlport/fable_containers.h"\n'
+    t=t.replace(k,pre+'#define %s\n'%Z+k); w(q,t)
+open(D+'rows','w').write('\n'.join(rows)+'\n')

@@ -1,0 +1,1 @@
+`order_link.py --thin` with the texts of the kit in the tree: 0 pairs in the wrong order. The lines of the seven new thin rows are still to be taken out of link_order.txt after the landing (`--thin --write`); `--write 0051c110:00507070` puts the home of 0x0051C110 first (logs/dccheck.log).
