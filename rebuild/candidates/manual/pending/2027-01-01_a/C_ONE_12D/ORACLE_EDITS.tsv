@@ -1,0 +1,15 @@
+address	field	old	new
+00cb93e0	name	std::_Push_heap	std::__push_heap
+00cb9fa0	name	SGI::AdjustHeap_script24_00cb9fa0	std::__adjust_heap
+00cba190	name	CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >::LowerBound	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>::LowerBound
+00cba750	name	_global::__pop_heap	std::__pop_heap
+00cbbeb0	name	_global::__partial_sort	std::__partial_sort
+00cbd5d0	name	CEntryScriptVectorMap::InsertEntry	CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>::Insert
+00cbdef0	name	_global::Sort_SElement16_00cbdef0	std::sort
+00cbdfd0	name	CVectorMap<T_16_00cbdfd0>::Sort	CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>::Sort
+00cbdff0	name	CVectorMap<T_12_00cbdff0>::Sort	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>::Sort
+00cbe010	name	_global::CVectorMap_SortIfDirty_00cbe010	CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>::Update
+00cbe030	name	_global::CVectorMap_SortIfDirty_00cbe030	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>::Update
+00d9fd80	name	CFadeinSummoner::PhaseMe	NScript::CQ_MinionCampScript::CFadeinSummoner::PhaseMe
+00d9fe40	name	CFadeinSummoner::GetAlphaChange	NScript::CQ_MinionCampScript::CFadeinSummoner::GetAlphaChange
+00f359f0	name	_global::SetMember_byte0x28_00f359f0	CSpawnedFuncBase::SetFuncAsPaused

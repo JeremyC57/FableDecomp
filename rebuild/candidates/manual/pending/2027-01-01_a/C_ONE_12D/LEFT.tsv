@@ -1,0 +1,4 @@
+owner	target	X	P	reason
+005a04f7	004115a0	??8?$CBasicString@D@@QBE_NPBD@Z	??8?$CBasicString@D@@QBE_NPBD@Z	the name is right; the pick-any copy has 19 bytes and calls Compare, the home has 88 with Compare expanded; the row calls it. As at HEAD. 005a4cdd and 005a5b31 show the cure (inline specialisation in a speed region)
+0059b79a	004115a0	??8?$CBasicString@D@@QBE_NPBD@Z	??8?$CBasicString@D@@QBE_NPBD@Z	the name is right; the pick-any copy has 19 bytes and calls Compare, the home has 88 with Compare expanded; the row calls it. As at HEAD. 005a4cdd and 005a5b31 show the cure (inline specialisation in a speed region)
+0065a075	004115a0	??8?$CBasicString@D@@QBE_NPBD@Z	??8?$CBasicString@D@@QBE_NPBD@Z	the name is right; the pick-any copy has 22 bytes and calls Compare, the home has 88 with Compare expanded; the row calls it. As at HEAD. 005a4cdd and 005a5b31 show the cure (inline specialisation in a speed region)

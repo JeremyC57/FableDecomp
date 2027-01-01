@@ -1,0 +1,32 @@
+== strict
+strict leaf + headers: 75 / 76 MATCH or RELOCATION_MATCH with PASS
+CATALOG_EDITS.tsv
+DESCRIPTIVE.tsv
+EXPECTED_MOVES.tsv
+HOME_CHANGE.tsv
+LABELS.tsv
+MANIFEST_RELABEL.tsv
+MODEL_TESTS.tsv
+ORACLE_EDITS.tsv
+== tests
+KIT_TESTS C_ONE_12D 76 rows, 0 not PASS
+== owner link (7b)
+NOTE: OPTION_S rows, each links as its own object here
+OWNLINK C_ONE_12D: 76 owner objects: new rc=145 LNK2005/LNK1169 lines=11; HEAD rc=145 LNK2005/LNK1169 lines=31; gained 0
+== handover
+rc 0
+strong-definition pre-check: 76 row objects, 437 self hits compiled, 0 clashes, 2 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+new-self check (S2_CST-2): 32 new selves (0 homes define no copy, 0 anonymous-namespace), 5439 candidate objects read (3039 landed compiled, 0 not compilable), 3296 define the self: 3296 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside cop
+CALLTARGETS C_ONE_12D: 2358 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+SLOT_CHECK OK: 0 generated rows, 0 in class-table slots, 0 with a real or possible name
+class tables with the kit's name tables: 8 objects, 1 bad
+== pk
+PKGATE C_ONE_12D PASS
+vthead C_ONE_12D: 8 objects, 0 refused
+48 names lose their address, 0 of them live on as a Leaf line
+56778 rows read; orphans: 0
+== pre-check
+[step end] 02:37:06 +54s
+KIT_C_ONE_12D_PRECHECK_PASS
+?? ghidra_out/labels_kits_C_ONE_12D_2027-01-01.tsv
+FINISH C_ONE_12D END

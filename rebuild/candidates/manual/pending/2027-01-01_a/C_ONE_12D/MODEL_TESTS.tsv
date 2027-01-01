@@ -1,0 +1,51 @@
+# address TAB test TAB why
+004b0aa0	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+004b0c80	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+004b0fc0	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+004b8ff0	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+0056e866	STAGED	names only, in the row and in its test; the test holds its own copy of the function
+0056e974	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00570009	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+005701da	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00576c4f	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00576ed1	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+005a04f7	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+005a4cdd	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+005a5b31	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+0065a075	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+007100a0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00807b70	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+0085a9c0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+0088b980	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+0088b9e0	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00893570	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00893690	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00893730	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+008937d0	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+008fac30	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+008fadb0	STAGED	names only, in the row and in its test; the test holds its own copy of the function
+008fbb90	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+009a1090	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+009f83d0	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00a09f20	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00a37060	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00a6c5a0	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00a6c5f0	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00aeaa90	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00cb7aa0	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00cb93e0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00cba750	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00cbbeb0	HEAD	names only: every code section has the bytes of HEAD, in another order in the object; the test holds its own copy of the function
+00cd4ff0	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00cd5090	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00d6cdc0	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00d9f6c0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00d9fe40	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00e245e0	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00e36d50	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00e5e240	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00ebcf70	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00ec2520	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00ed7a40	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00f088e0	HEAD	own function as at HEAD; only its copy of CBasicString::operator== or Compare changes; the test holds its own copy of the function
+00f359f0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function

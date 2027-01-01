@@ -1,0 +1,5 @@
+?Compare@?$CBasicString@D@@KIJPBD0@Z 1 form(s)
+   selection 2, 40 bytes, sha1 3d37fa3c, calls []: 181 objects 004b3810 009c7ef0 00678760 ..
+??8?$CBasicString@D@@QBE_NABV0@@Z 1 form(s)
+   selection 2, 34 bytes, sha1 d8106117, calls ['?Compare@?$CBasicString@D@@KIJPBD0@Z']: 151 objects 0099e900 004b3810 009c7ef0 ..
+objects 52444 of them from the stage 74

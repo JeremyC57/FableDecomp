@@ -1,0 +1,15 @@
+0x004B0AA0 55 bytes (home 34) sha1 8cbafa488395468f841482675513eefb20cdc35c: DIFFERS ('two', 1, 0, 0): ('ok', 1, [(134218752, 134219008)]) | ('ok', 0, []), 72 runs, blocks run in home and copy 3/3 6/7, mistakes found 14/14
+0x004B0C80 55 bytes (home 34) sha1 8cbafa488395468f841482675513eefb20cdc35c: DIFFERS ('two', 1, 0, 0): ('ok', 1, [(134218752, 134219008)]) | ('ok', 0, []), 72 runs, blocks run in home and copy 3/3 6/7, mistakes found 14/14
+0x004B0FC0 55 bytes (home 34) sha1 8cbafa488395468f841482675513eefb20cdc35c: DIFFERS ('two', 1, 0, 0): ('ok', 1, [(134218752, 134219008)]) | ('ok', 0, []), 72 runs, blocks run in home and copy 3/3 6/7, mistakes found 14/14
+0x00893570 35 bytes (home 34) sha1 d4b9e430ffe03e992c0c5ee66f2180c876228158: same behaviour, 72 runs, blocks run in home and copy 3/3 3/3, mistakes found 9/9
+0x00893690 35 bytes (home 34) sha1 d4b9e430ffe03e992c0c5ee66f2180c876228158: same behaviour, 72 runs, blocks run in home and copy 3/3 3/3, mistakes found 9/9
+0x00893730 35 bytes (home 34) sha1 d4b9e430ffe03e992c0c5ee66f2180c876228158: same behaviour, 72 runs, blocks run in home and copy 3/3 3/3, mistakes found 9/9
+0x008937D0 35 bytes (home 34) sha1 d4b9e430ffe03e992c0c5ee66f2180c876228158: same behaviour, 72 runs, blocks run in home and copy 3/3 3/3, mistakes found 9/9
+0x009F83D0 35 bytes (home 34) sha1 d4b9e430ffe03e992c0c5ee66f2180c876228158: same behaviour, 72 runs, blocks run in home and copy 3/3 3/3, mistakes found 9/9
+0x00A09F20 35 bytes (home 34) sha1 d4b9e430ffe03e992c0c5ee66f2180c876228158: same behaviour, 72 runs, blocks run in home and copy 3/3 3/3, mistakes found 9/9
+0x00A37060 55 bytes (home 34) sha1 8cbafa488395468f841482675513eefb20cdc35c: DIFFERS ('two', 1, 0, 0): ('ok', 1, [(134218752, 134219008)]) | ('ok', 0, []), 72 runs, blocks run in home and copy 3/3 6/7, mistakes found 14/14
+0x00CB7AA0 55 bytes (home 34) sha1 8cbafa488395468f841482675513eefb20cdc35c: DIFFERS ('two', 1, 0, 0): ('ok', 1, [(134218752, 134219008)]) | ('ok', 0, []), 72 runs, blocks run in home and copy 3/3 6/7, mistakes found 14/14
+0x00CD4FF0 55 bytes (home 34) sha1 8cbafa488395468f841482675513eefb20cdc35c: DIFFERS ('two', 1, 0, 0): ('ok', 1, [(134218752, 134219008)]) | ('ok', 0, []), 72 runs, blocks run in home and copy 3/3 6/7, mistakes found 14/14
+0x00CD5090 55 bytes (home 34) sha1 8cbafa488395468f841482675513eefb20cdc35c: DIFFERS ('two', 1, 0, 0): ('ok', 1, [(134218752, 134219008)]) | ('ok', 0, []), 72 runs, blocks run in home and copy 3/3 6/7, mistakes found 14/14
+0x00D6CDC0 35 bytes (home 34) sha1 d4b9e430ffe03e992c0c5ee66f2180c876228158: same behaviour, 72 runs, blocks run in home and copy 3/3 3/3, mistakes found 9/9
+0x00E245E0 35 bytes (home 34) sha1 d4b9e430ffe03e992c0c5ee66f2180c876228158: same behaviour, 72 runs, blocks run in home and copy 3/3 3/3, mistakes found 9/9

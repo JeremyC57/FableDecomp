@@ -1,0 +1,32 @@
+00a37060 6 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 55) -> (2, 34) | ??8CCharString@@QBE_NABV0@@Z None -> (2, 56)
+00893730 9 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 35) -> (2, 34)
+00893570 9 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 35) -> (2, 34)
+008937d0 9 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 35) -> (2, 34)
+00893690 9 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 35) -> (2, 34)
+009f83d0 31 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 35) -> (2, 34) | ?Compare@?$CBasicString@D@@KIJPBD0@Z (1, 40) -> (2, 40) same bytes
+00a09f20 29 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 35) -> (2, 34) | ?Compare@?$CBasicString@D@@KIJPBD0@Z (1, 40) -> (2, 40) same bytes
+004b0c80 8 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 55) -> (2, 34) | ??8CCharString@@QBE_NABV0@@Z None -> (2, 56)
+004b0fc0 7 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 55) -> (2, 34) | ??8CCharString@@QBE_NABV0@@Z None -> (2, 56)
+004b0aa0 10 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 55) -> (2, 34) | ??8CCharString@@QBE_NABV0@@Z None -> (2, 56)
+00cb7aa0 6 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 55) -> (2, 34) | ??8CCharString@@QBE_NABV0@@Z None -> (2, 56)
+00d6cdc0 10 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 35) -> (2, 34)
+00e245e0 6 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 35) -> (2, 34) | ?Compare@?$CBasicString@D@@KIJPBD0@Z (1, 40) -> (2, 40) same bytes
+00cd5090 6 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 55) -> (2, 34) | ??8CCharString@@QBE_NABV0@@Z None -> (2, 56)
+00cd4ff0 6 functions; changed: ??8?$CBasicString@D@@QBE_NABV0@@Z (2, 55) -> (2, 34) | ??8CCharString@@QBE_NABV0@@Z None -> (2, 56)
+004b8ff0 3 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (1, 40) -> (2, 40) same bytes
+0059b79a 187 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (2, 37) -> (2, 40)
+005a04f7 187 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (2, 37) -> (2, 40)
+005a4cdd 278 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (2, 37) -> (2, 40)
+005a5b31 150 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (2, 37) -> (2, 40)
+0065a075 24 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (2, 37) -> (2, 40)
+0088b980 5 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (1, 40) -> (2, 40) same bytes
+0088b9e0 5 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (1, 40) -> (2, 40) same bytes
+00a6c5a0 6 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (1, 40) -> (2, 40) same bytes
+00a6c5f0 6 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (1, 40) -> (2, 40) same bytes
+00e36d50 13 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (1, 40) -> (2, 40) same bytes
+00e5e240 4 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (1, 40) -> (2, 40) same bytes
+00ebcf70 28 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (1, 40) -> (2, 40) same bytes
+00ec2520 4 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (1, 40) -> (2, 40) same bytes
+00ed7a40 6 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (1, 40) -> (2, 40) same bytes
+00f088e0 4 functions; changed: ?Compare@?$CBasicString@D@@KIJPBD0@Z (1, 40) -> (2, 40) same bytes
+rows with a change in any other function: 0

@@ -1,0 +1,6 @@
+lines out 39 of 39
+orphan_check rc 0
+  ?sort@@YIXPAUCEntityScriptEntry@@0UCEntityScriptCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  @Sub_notify@12: 0 landed objects define or reference it, 0 not cleared
+  _g_GFPreMainMemoryUsed: 0 landed objects define or reference it, 0 not cleared
+symbol	row	use	verdict

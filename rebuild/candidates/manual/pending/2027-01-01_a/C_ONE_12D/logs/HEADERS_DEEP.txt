@@ -1,0 +1,6 @@
+changed ['CAIStateGroup_WhisperRetreat.h', 'CQ_MinionCampScript.h', 'NCameraModes_CPhysicsForceModelBase.h']
+Traceback (most recent call last):
+  File "$S/keep/ED6/hdrdeep.py", line 23, in <module>
+    a,b=rows(lev[2]),rows(n)
+             ~~~^^^
+IndexError: list index out of range

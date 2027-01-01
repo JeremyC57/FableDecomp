@@ -1,0 +1,14 @@
+address	field	old	new
+00cb9fa0	Module	SGI	std
+00cba190	Module	CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>
+00cba750	Module	_global	std
+00cbbeb0	Module	_global	std
+00cbd5d0	Module	CEntryScriptVectorMap	CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>
+00cbdef0	Module	_global	std
+00cbdfd0	Module	CVectorMap<T_16_00cbdfd0>	CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>
+00cbdff0	Module	CVectorMap<T_12_00cbdff0>	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>
+00cbe010	Module	_global	CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>
+00cbe030	Module	_global	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>
+00d9fd80	Module	CFadeinSummoner	NScript::CQ_MinionCampScript::CFadeinSummoner
+00d9fe40	Module	CFadeinSummoner	NScript::CQ_MinionCampScript::CFadeinSummoner
+00f359f0	Module	_global	CSpawnedFuncBase

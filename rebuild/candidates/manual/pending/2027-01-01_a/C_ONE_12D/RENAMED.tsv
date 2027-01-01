@@ -1,0 +1,17 @@
+old_symbol	target
+?DoCreatureEvasion@CPhysicsForceModelBase@NCameraModes@@QAE?AVC3DVector@@XZ	008faa80
+??$_Push_heap@PAU?$pair@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@N00cb93e0@@HU12@U?$CKeyPairCompareLess@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@2@@N00cb93e0@@YIXPAU?$pair@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@0@HHU10@U?$CKeyPairCompareLess@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@0@@Z	00cb93e0
+??$AdjustHeap@U?$Pair_00cb9fa0@_KUPersist_00cb9fa0@@@@UCompare_00cb9fa0@@@@YIXPAU?$Pair_00cb9fa0@_KUPersist_00cb9fa0@@@@HHU0@UCompare_00cb9fa0@@@Z	00cb9fa0
+?LowerBound@?$CVectorMap@VCCharString@@UCScriptBindingPtr@@V?$CCompareString@UCScriptBindingPtr@@@@@@QAEPAU?$pair@VCCharString@@UCScriptBindingPtr@@@std@@ABVCCharString@@@Z	00cba190
+?__pop_heap@@YIXPAUSPersistPair@@00U1@UCKeyPairCompareLess@@PAJ@Z	00cba750
+?sort_heap@@YIXPAUSPersistPair@@0UCKeyPairCompareLess@@@Z	00cbb9d0
+?__partial_sort@@YIXPAUSPersistPair@@000UCKeyPairCompareLess@@@Z	00cbbeb0
+?InsertEntry@CEntryScriptVectorMap@@QAEXABUCEntryKey@@ABUCCountedPointer_CEntryScriptBase@@@Z	00cbd5d0
+?Sort_SElement16_00cbdef0@@YIXPAUSElement16@@0USCompare@@@Z	00cbdef0
+?Sort@CVectorMap_T_16_00cbdfd0@@QAEXXZ	00cbdfd0
+?Sort@CVectorMap_T_12_00cbdff0@@QAEXXZ	00cbdff0
+?CTCVillage_OnInitialActivate@@YIXPAVCTCVillage@@@Z	00cbe010
+?OnInitialActivate@@YIXPAVCTCVillage@@@Z	00cbe030
+?PhaseMe@CFadeinSummoner@@QAEXXZ	00d9fd80
+?GetAlphaChange@CFadeinSummoner@@QAEMXZ	00d9fe40
+?M@C_00f359f0@@QAEXE@Z	00f359f0

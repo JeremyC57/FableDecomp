@@ -1,0 +1,65 @@
+00cbe010 always FAIL with object 
+00cbe030 always FAIL with object 
+008fc050 axes swapped FAIL alone 
+008fc050 oldest kept FAIL alone 
+008fc430 first ring FAIL alone 
+008fc430 oldest kept FAIL alone 
+00cb9fa0 top given as hole FAIL with object 
+00cbb9d0 one step less FAIL with object 
+00cbdfd0 mark kept FAIL with object 
+00cbdff0 mark kept FAIL with object 
+00cbdef0 half the depth FAIL with object 
+008fc430 axes swapped FAIL alone 
+00cba190 upper bound FAIL with object 
+00cb9fa0 smaller child FAIL with object 
+00cbb9d0 largest not kept FAIL with object 
+00cbd5d0 not marked FAIL with object 
+00cbdfd0 not sorted FAIL with object 
+00cbdff0 not sorted FAIL with object 
+0056be00 one part less FAIL with object 
+00625ed0 list not emptied FAIL with object 
+00787f29 flag not cleared FAIL with object 
+00cb7b00 pauses FAIL with object 
+00cb7b60 goes on FAIL with object 
+00cb8930 sorted always FAIL with object 
+00cb8960 running script paused FAIL with object 
+00d9fd80 up twice FAIL with object 
+008faf70 five at ten FAIL alone 
+00aeaab0 next one FAIL with object 
+008faa80 own height FAIL alone 
+0096a7a0 one later FAIL with object 
+0056be00 list not emptied FAIL with object 
+00625ed0 other mode FAIL with object 
+00787f29 second old name missing FAIL with object 
+00cb7b00 all threads FAIL with object 
+00cb7b60 all threads FAIL with object 
+00cb8930 never sorted FAIL with object 
+00cb8960 not started FAIL with object 
+00d9fd80 turns later FAIL with object 
+008faf70 nearer things only FAIL alone 
+008faa80 weaker FAIL alone 
+0096a7a0 count kept FAIL with object 
+0056be00 other mode FAIL with object 
+00625ed0 icons kept FAIL with object 
+00787f29 whole name wanted FAIL with object 
+00cb8960 not sorted FAIL with object 
+00d9fd80 not mirrored FAIL with object 
+008faf70 all things kept FAIL alone 
+0096a7a0 no stamp FAIL with object 
+0056be00 parameters kept FAIL with object 
+00625ed0 no sound FAIL with object 
+00787f29 end name clears FAIL with object 
+00cb8960 not inserted FAIL with object 
+00d9fd80 end at zero missed FAIL with object 
+0096a7a0 centre kept FAIL with object 
+0056be00 opens though not allowed FAIL with object 
+00625ed0 buttons swapped FAIL with object 
+00cb8960 not counted FAIL with object 
+00d9fd80 not at once FAIL with object 
+0056be00 camera moves again FAIL with object 
+00625ed0 quits at once FAIL with object 
+00cb8960 kept flag FAIL with object 
+0056be00 other thing FAIL with object 
+00625ed0 quest screen not looked at FAIL with object 
+0056be00 not pushed FAIL with object 
+0056be00 wish kept FAIL with object 

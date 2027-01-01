@@ -1,0 +1,194 @@
+004b8ff0   RELOCATION_MATCH PASS   __find<const CCharString*, CCharString>
+00576ed1   RELOCATION_MATCH PASS   UndoBuyStat
+00807b70   RELOCATION_MATCH PASS   remove_copy_if
+008faf70   RELOCATION_MATCH PASS   DoThingEvasion
+009a1090   RELOCATION_MATCH PASS   ~CStreamingFontBank
+00cb93e0   WARN STANDIN_LEAF ??$__push_heap@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@HU12@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@HHU10@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z (catalog std::_Push_heap; names another function)
+00cb93e0   RELOCATION_MATCH PASS   _Push_heap
+00cbb9d0   RELOCATION_MATCH PASS   sort_heap
+00cbdef0   RELOCATION_MATCH PASS   Sort_SElement16_00cbdef0
+00e245e0   RELOCATION_MATCH PASS   TravellingWrongPath
+00ec2520   RELOCATION_MATCH PASS   SetCurrentPopulationRegionFromRegionName
+009a0b00   RELOCATION_MATCH PASS   ~CFontBank
+0056e974   RELOCATION_MATCH PASS   CancelUndoStat
+005a04f7   RELOCATION_MATCH PASS   ConstructNormalShopList
+008fac30   RELOCATION_MATCH PASS   DoThemeEvasion
+008fbb90   RELOCATION_MATCH PASS   PotentialFieldBufferPoints
+00aeaa90   RELOCATION_MATCH PASS   SetMeshBank
+00cb9fa0   RELOCATION_MATCH PASS   AdjustHeap_script24_00cb9fa0
+00cbbeb0   RELOCATION_MATCH PASS   __partial_sort
+00cbdfd0   RELOCATION_MATCH PASS   Sort
+00e36d50   RELOCATION_MATCH PASS   Main
+00f359f0   MATCH            PASS   SetMember_byte0x28_00f359f0
+009a0b30   WARN STANDIN_LEAF ??_GCFontBank@@UAEPAXI@Z (catalog CFontBank::`scalar_deleting_destructor'; names another function)
+009a0b30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00576c4f   RELOCATION_MATCH PASS   UndoBuyAbility
+005a4cdd   RELOCATION_MATCH PASS   ConstructActualSellInventoryPC
+008fadb0   RELOCATION_MATCH PASS   DoGroundEvasion
+008fc050   RELOCATION_MATCH PASS   allocator<CPhysicsMeshObject> > >
+00aeaab0   RELOCATION_MATCH PASS   GetMeshBank
+00cba750   RELOCATION_MATCH PASS   __pop_heap
+00cbd5d0   WARN STANDIN_LEAF ?Insert@?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAEXAB_KABV?$CCountedPointer@VCActiveEntityScriptBase@@@@@Z (catalog CEntryScriptVectorMap::InsertEntry; names another function)
+00cbd5d0   RELOCATION_MATCH PASS   InsertEntry
+00cbdff0   RELOCATION_MATCH PASS   Sort
+00ebcf70   RELOCATION_MATCH PASS   Main
+0059b79a   RELOCATION_MATCH PASS   GetMenuBranchFromDefIndex
+008fc430   RELOCATION_MATCH PASS   UpdateScan<const CWorldMap>
+004b0aa0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004b0aa0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+004b0aa0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+004b0aa0   WARN SHARED_HEADER_AVAILABLE CTCQuestCard (engine/CTCQuestCard.h)
+004b0aa0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b0aa0   RELOCATION_MATCH PASS   RemoveActiveQuestCard
+0056be00   RELOCATION_MATCH PASS   GlobalUpdate
+005701da   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+005701da   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005701da   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+005701da   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+005701da   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005701da   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+005701da   RELOCATION_MATCH PASS   EnsureUndoStat
+0065a075   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE COpinionDeedEffectsDef (engine/COpinionDeedEffectsDef.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+0065a075   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065a075   RELOCATION_MATCH PASS   GetWarningStringForCurrentCrimes
+0085a9c0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0085a9c0   WARN STANDIN_LEAF ??$for_each@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0x08727f29@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@?A0x08727f29@@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@0@0V12@@Z (catalog std::for_each<std::_List_iterator<CCountedPointer<CCombatActionBase::CStrikeEvent>, std::_Nonconst_traits<CCountedPointer<CCombatActionBase::CStrikeEvent>>>, `anonymous namespace'::CGetActiveStrikeEventThatIsFirstToFinish>; names another function)
+0085a9c0   MATCH            PASS   CGetActiveStrikeEventThatIsFirstToFinish>
+00893570   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00893570   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+00893570   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+00893570   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00893570   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+00893570   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00893570   RELOCATION_MATCH PASS   MsgOnQuestCompleted
+008937d0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008937d0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008937d0   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+008937d0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+008937d0   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+008937d0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+008937d0   RELOCATION_MATCH PASS   MsgOnQuestFailedBeforeScreenShown
+009f83d0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009f83d0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009f83d0   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+009f83d0   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+009f83d0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBankInit (engine/CGraphicDataBankInit.h)
+009f83d0   WARN SHARED_HEADER_AVAILABLE CResourceBank (engine/CResourceBank.h)
+009f83d0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+009f83d0   WARN SHARED_HEADER_AVAILABLE CGraphicBankManager (engine/CGraphicBankManager.h)
+009f83d0   RELOCATION_MATCH PASS   OpenGraphicBank
+00a6c5a0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a6c5a0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a6c5a0   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a6c5a0   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a6c5a0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00a6c5a0   WARN SHARED_HEADER_AVAILABLE CPhysicsMesh (engine/CPhysicsMesh.h)
+00a6c5a0   RELOCATION_MATCH PASS   GetNoHelperPoints
+00cb7b00   WARN RELOC_NAME: ?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z -> 00f359f0 labelled '_global::SetMember_byte0x28_00f359f0'
+00cb7b00   RELOCATION_MATCH PASS   OnRegionLoaded
+00cb8960   WARN RELOC_NAME: ?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z -> 00f359f0 labelled '_global::SetMember_byte0x28_00f359f0'
+00cb8960   RELOCATION_MATCH PASS   OnScriptedEntityActivated
+00cbe030   RELOCATION_MATCH PASS   CVectorMap_SortIfDirty_00cbe030
+00d6cdc0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6cdc0   RELOCATION_MATCH PASS   MonitorRegionPresence
+00d9fe40   RELOCATION_MATCH PASS   GetAlphaChange
+00f088e0   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00f088e0   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f088e0   RELOCATION_MATCH PASS   EntityCountDecrease
+004b0c80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004b0c80   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+004b0c80   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+004b0c80   WARN SHARED_HEADER_AVAILABLE CTCQuestCard (engine/CTCQuestCard.h)
+004b0c80   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b0c80   RELOCATION_MATCH PASS   GetActiveQuestCardFromScriptName
+0056e866   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0056e866   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0056e866   RELOCATION_MATCH PASS   CancelUndoAbility
+005a5b31   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005a5b31   RELOCATION_MATCH PASS   ConstructActualWantedInventoryPC
+007100a0   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+007100a0   RELOCATION_MATCH PASS   CMultiplyAnimSetAlphaBy>
+0088b980   WARN SHARED_HEADER_AVAILABLE CKeyPairCompareGreater (engine/CKeyPairCompareGreater.h)
+0088b980   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0088b980   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0088b980   RELOCATION_MATCH PASS   IsStateGroupPresentAndEnabled
+00893690   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00893690   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+00893690   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+00893690   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00893690   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+00893690   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00893690   RELOCATION_MATCH PASS   MsgOnQuestFailed
+008faa80   RELOCATION_MATCH PASS   DoCreatureEvasion
+00a09f20   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a09f20   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a09f20   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+00a09f20   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+00a09f20   WARN SHARED_HEADER_AVAILABLE CDeviceResetCallback (engine/CDeviceResetCallback.h)
+00a09f20   WARN SHARED_HEADER_AVAILABLE CMeshBankManager (engine/CMeshBankManager.h)
+00a09f20   RELOCATION_MATCH PASS   OpenMeshBank
+00a6c5f0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a6c5f0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a6c5f0   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a6c5f0   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a6c5f0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00a6c5f0   WARN SHARED_HEADER_AVAILABLE CPhysicsMesh (engine/CPhysicsMesh.h)
+00a6c5f0   RELOCATION_MATCH PASS   GetNoDummyObjects
+00cb7b60   WARN RELOC_NAME: ?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z -> 00f359f0 labelled '_global::SetMember_byte0x28_00f359f0'
+00cb7b60   RELOCATION_MATCH PASS   OnRegionUnloaded
+00cba190   RELOCATION_MATCH PASS   LowerBound
+00cd4ff0   WARN SHARED_HEADER_AVAILABLE CDataMarkerOutput (engine/CDataMarkerOutput.h)
+00cd4ff0   RELOCATION_MATCH PASS   GetStringFromDataMarker
+00d9f6c0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00d9f6c0   RELOCATION_MATCH PASS   Main
+00e5e240   WARN SHARED_HEADER_AVAILABLE CV_BodyGuardScript (engine/CV_BodyGuardScript.h)
+00e5e240   RELOCATION_MATCH PASS   GetHenchmanTypeFromString
+004b0fc0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004b0fc0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+004b0fc0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+004b0fc0   WARN SHARED_HEADER_AVAILABLE CTCQuestCard (engine/CTCQuestCard.h)
+004b0fc0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b0fc0   RELOCATION_MATCH PASS   IsQuestCompleted
+00570009   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+00570009   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00570009   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00570009   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+00570009   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00570009   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+00570009   RELOCATION_MATCH PASS   EnsureUndoAbility
+00625ed0   RELOCATION_MATCH PASS   GlobalUpdate
+00787f29   RELOCATION_MATCH PASS   InitialiseStrikeAnimation
+0088b9e0   WARN SHARED_HEADER_AVAILABLE CKeyPairCompareGreater (engine/CKeyPairCompareGreater.h)
+0088b9e0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0088b9e0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0088b9e0   RELOCATION_MATCH PASS   SetStateGroupEnabled
+00893730   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00893730   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+00893730   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+00893730   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00893730   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+00893730   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00893730   RELOCATION_MATCH PASS   MsgOnQuestCompletedBeforeScreenShown
+0096a7a0   RELOCATION_MATCH PASS   IsRunnableLeaf
+00a37060   WARN SHARED_HEADER_AVAILABLE CClassFactory (engine/CClassFactory.h)
+00a37060   RELOCATION_MATCH PASS   GetClassNumberFromName
+00cb7aa0   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00cb7aa0   RELOCATION_MATCH PASS   KillSpawnedFunction
+00cb8930   RELOCATION_MATCH PASS   PostAddScriptedEntities
+00cbe010   RELOCATION_MATCH PASS   CVectorMap_SortIfDirty_00cbe010
+00cd5090   WARN SHARED_HEADER_AVAILABLE CDataMarkerOutput (engine/CDataMarkerOutput.h)
+00cd5090   RELOCATION_MATCH PASS   GetNumberFromDataMarker
+00d9fd80   RELOCATION_MATCH PASS   PhaseMe
+00ed7a40   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00ed7a40   WARN SHARED_HEADER_AVAILABLE CV_TalentlessBardScript (engine/CV_TalentlessBardScript.h)
+00ed7a40   RELOCATION_MATCH PASS   WatchForCompletedQuests
+strict leaf + headers: 76 / 76 MATCH or RELOCATION_MATCH with PASS

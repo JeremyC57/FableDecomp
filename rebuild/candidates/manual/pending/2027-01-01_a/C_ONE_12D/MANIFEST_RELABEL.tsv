@@ -1,0 +1,15 @@
+address	module	name	manifest_name_now	manifest_module_now
+00cb93e0	std	__push_heap	_Push_heap	std
+00cb9fa0	std	__adjust_heap	AdjustHeap_script24_00cb9fa0	SGI
+00cba190	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>	LowerBound	LowerBound	CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >
+00cba750	std	__pop_heap	__pop_heap	_global
+00cbbeb0	std	__partial_sort	__partial_sort	_global
+00cbd5d0	CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>	Insert	InsertEntry	CEntryScriptVectorMap
+00cbdef0	std	sort	Sort_SElement16_00cbdef0	_global
+00cbdfd0	CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>	Sort	Sort	CVectorMap<T_16_00cbdfd0>
+00cbdff0	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>	Sort	Sort	CVectorMap<T_12_00cbdff0>
+00cbe010	CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>	Update	CVectorMap_SortIfDirty_00cbe010	_global
+00cbe030	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>	Update	CVectorMap_SortIfDirty_00cbe030	_global
+00d9fd80	NScript::CQ_MinionCampScript::CFadeinSummoner	PhaseMe	PhaseMe	CFadeinSummoner
+00d9fe40	NScript::CQ_MinionCampScript::CFadeinSummoner	GetAlphaChange	GetAlphaChange	CFadeinSummoner
+00f359f0	CSpawnedFuncBase	SetFuncAsPaused	SetMember_byte0x28_00f359f0	_global
