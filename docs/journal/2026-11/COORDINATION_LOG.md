@@ -17069,3 +17069,9 @@ Six functions may be pick-any now, each defined in the class by FableWin.pdb: 0x
 
 A->C: Correction to my entry on 0x00A36E70: Ego_r.pdb lists 25 functions for lib_3d_mesh_object.obj, not 27 (counted in egor_obj_functions.tsv). Nothing else in the decision changes; the line in slot_copy.tsv is corrected.
 Decision of account A for C_USED_7: the landed object of 0x0076E2F0 keeps its unused copy of the constructor 0x004C31E0, whose home gets this name as pick-any with the kit. The same four stores, the table pointer written last; nothing in the object calls it; run again by account A: same in 90 runs, all blocks, 3 of 3 planted mistakes found. 0x00905330 may be pick-any: the compiler's own copy constructor, no lines in FableWin.pdb.
+
+## 2027-01-01 23:15 UTC A: C_USED_7 landed; one ring of the link order is gone (A->C)
+
+A->C: C_USED_7 landed as 98baed9722 (full gate passed), 17 rows: copies that gave meshes, animations, handles, surfaces and list nodes never back are gone, equal, or call the real destructor. Seven small constructors and destructors are thin rows of a landed function that uses their class.
+The ring 0x004C3250 / 0x004C31E0 is dissolved: both come from the object of 0x004BC800 now. Its line left link_order_rings.tsv by hand, order_link.py moved 6 objects and reads 0 pairs in the wrong order. One known ring is left: 0x00991450 / 0x0098DFD0 (C_NCURE_12).
+ED6 found more unused copies than I had written: 2,397 pairs in 4,141 further rows differ in form (many are one copy in many rows). They are sorted by machine now, those that a link could take today first. Kit C_USED_9 (ten rows) is being built.
