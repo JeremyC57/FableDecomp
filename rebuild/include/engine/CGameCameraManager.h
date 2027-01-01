@@ -237,7 +237,7 @@ private:
 #endif
 #ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_OBSERVEDTHINGSOUND
     // Opt-in (rows 0x00698B20 and 0x00698B50): Ego_r.pdb / FableWin.pdb ?PlayCameraSoundThroughObservedThing@CGameCameraManager@@QBEXABVCCharString@@@Z
-    // (its body stands in engine/CGameCameraManager_PlayCameraSound.h) and ?PushUpManualCameraList@CGameCameraManager@@QAEXXZ, both public.
+    // (its body stands in the row of 0x00698B50) and ?PushUpManualCameraList@CGameCameraManager@@QAEXXZ, both public.
     // Declarations only: no layout change.
 public:
     void PlayCameraSoundThroughObservedThing(const CCharString& name) const;                  // 0x00698B20
