@@ -6803,3 +6803,4 @@ date	account	item	kind	status	note
 2027-01-01	A	engine/CCombatManager.h,engine/CScriptConversationManager.h,engine/CCodaListener.h,engine/CodaEnvironment.h	naming	released	C_ONE_LEFT3 landed
 2027-01-01	A	00afcc30,00b03ca0,00b1f200,engine/CArray.h	naming	claimed	C_CARRAY_1 (ED6): used copies of vector<CArray<long> > take the form of their homes
 2027-01-01	A	004b2b70,0057e2f1,00606300,00775c60,007cb8b0,008a8f20,00a8b990,00e247f0,009e3560,007cbd70,00abd3c0	naming	claimed	C_USED_2 (ED7): other holders of vector<CCharString>::_M_insert_overflow in another form, and thin rows over files of the kit; takes over older lines of account C
+2027-01-01	A	007cbd70,00abd3c0	naming	released	not in C_USED_2: they name the changed files only in a comment
