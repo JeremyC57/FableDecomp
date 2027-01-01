@@ -1,0 +1,8 @@
+??$__destroy@PAVCArenaRoundDef@@V1@@std@@YAXPAVCArenaRoundDef@@00@Z
+??$__destroy_aux@PAVCArenaRoundDef@@@std@@YAXPAVCArenaRoundDef@@0ABU__false_type@0@@Z
+??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??0?$allocator@VCArenaRoundDef@@@std@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCArenaRoundDef@@V1@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCArenaRoundDef@@@std@@QAE@XZ
+?deallocate@?$allocator@VCArenaRoundDef@@@std@@QAEXPAVCArenaRoundDef@@I@Z

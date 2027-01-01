@@ -1,0 +1,33 @@
+addr       parity           behav  name
+00cfa660   RELOCATION_MATCH PASS   CQ_ArenaScript
+00d782e0   RELOCATION_MATCH PASS   ~CQ_HangingTreeGoodScript
+00ed4aa0   RELOCATION_MATCH PASS   CV_SwordInTheStoneScript
+00d782c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00cfa660 RELOCATION_MATCH NScript::CQ_ArenaScript::??0CQ_ArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d782e0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::??1CQ_HangingTreeGoodScript@NScript@@UAE@XZ
+  00ed4aa0 RELOCATION_MATCH NScript::CV_SwordInTheStoneScript::??0CV_SwordInTheStoneScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d782c0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::??_GCQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00cfac40   RELOCATION_MATCH PASS   ~CQ_ArenaScript
+00e81f60   RELOCATION_MATCH PASS   CV_FisticuffsClubScript
+00ed7640   RELOCATION_MATCH PASS   ~CV_SwordInTheStoneScript
+00e8b730   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00cfac40 RELOCATION_MATCH NScript::CQ_ArenaScript::??1CQ_ArenaScript@NScript@@UAE@XZ
+  00e81f60 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::??0CV_FisticuffsClubScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ed7640 RELOCATION_MATCH NScript::CV_SwordInTheStoneScript::??1CV_SwordInTheStoneScript@NScript@@UAE@XZ
+  00e8b730 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::??_GCV_FisticuffsClubScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00d6ef20   RELOCATION_MATCH PASS   CQ_HangingTreeGoodScript
+00e8b750   RELOCATION_MATCH PASS   ~CV_FisticuffsClubScript
+00cfac20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ed7620   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00d6ef20 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::??0CQ_HangingTreeGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e8b750 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::??1CV_FisticuffsClubScript@NScript@@UAE@XZ
+  00cfac20 RELOCATION_MATCH NScript::CQ_ArenaScript::??_GCQ_ArenaScript@NScript@@UAEPAXI@Z
+  00ed7620 RELOCATION_MATCH NScript::CV_SwordInTheStoneScript::??_GCV_SwordInTheStoneScript@NScript@@UAEPAXI@Z

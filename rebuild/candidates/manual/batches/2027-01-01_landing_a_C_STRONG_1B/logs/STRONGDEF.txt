@@ -1,0 +1,22 @@
+SAME	0x00775C60 selection 1 -> 2 (pickany) v 0x00774D20 (pickany): ??A?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAEAAVCShopItem@@ABJ [comdat_cmp IDENTICAL]
+SAME	0x00775C60 selection 1 -> 2 (pickany) v 0x00775350 (pickany): ??A?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAEAAVCShopItem@@ABJ [comdat_cmp IDENTICAL]
+SAME	0x00775C60 selection 1 -> 2 (pickany) v 0x00778280 (pickany): ??A?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAEAAVCShopItem@@ABJ [comdat_cmp IDENTICAL]
+SAME	0x00775C60 selection 1 -> 2 (pickany) v 0x00774D20 (pickany): ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@ [comdat_cmp IDENTICAL]
+SAME	0x00775C60 selection 1 -> 2 (pickany) v 0x00777790 (pickany): ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@ [comdat_cmp IDENTICAL]
+SAME	0x00775C60 selection 1 -> 2 (pickany) v 0x00778280 (pickany): ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@ [comdat_cmp IDENTICAL]
+SAME	0x00775C60 selection 1 -> 2 (pickany) v 0x00774D20 (pickany): ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$l [comdat_cmp IDENTICAL]
+SAME	0x00775C60 selection 1 -> 2 (pickany) v 0x00777BA0 (pickany): ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$l [comdat_cmp IDENTICAL]
+SAME	0x00775C60 selection 1 -> 2 (pickany) v 0x00778280 (pickany): ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$l [comdat_cmp IDENTICAL]
+SAME	0x00775C60 selection 1 -> 2 (pickany) v 0x00774D20 (pickany): ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$l [comdat_cmp IDENTICAL]
+SAME	0x00775C60 selection 1 -> 2 (pickany) v 0x00777860 (pickany): ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$l [comdat_cmp IDENTICAL]
+SAME	0x00775C60 selection 1 -> 2 (pickany) v 0x00778280 (pickany): ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$l [comdat_cmp IDENTICAL]
+HEAD	00ba50a0 (strong) v 0x00BA9A70 (strong): ?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDataBank@@_N@Z
+HEAD	00ba50a0 (pickany) v 0x00BA9CB0 (strong): ?GetAppropriateMipmap@CEnginePrimitiveManagerMeshBase@@SIKABVC3DVector@@ABVCMatrix3x4@@ABVC3DPrimitive2@@MPBVC [the landed parent unit 0x00BA5260 carries it]
+HEAD	00ba50a0 (strong) v 0x00BA95D0 (strong): ?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCComposi
+HEAD	00ba50a0 (strong) v 0x00BA9360 (strong): ?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCComp
+HEAD	00ba50a0 (strong) v 0x00BA9830 (strong): ?GetReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@KAA_NPBVCGraphicData
+HEAD	00ba50a0 (pickany) v 0x00BA1110 (strong): ?RenderMeshPrimitiveBlocks@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@ABVC3DTextureStages@@ [the landed parent unit 0x00BA5260 carries it]
+HEAD	00ba50a0 (strong) v 0x00B9E750 (strong): ?RenderMeshPrimitiveBlocksDegenerateTriangles@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@AB [the landed parent unit 0x00BA5260 carries it]
+HEAD	00ba50a0 (strong) v 0x00B9E5B0 (strong): ?RenderMeshPrimitiveBlocksIndexBuffer@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@ABVC3DText [the landed parent unit 0x00BA5260 carries it]
+HEAD	00ba50a0 (strong) v 0x00B9D670 (strong): ?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z [the landed parent unit 0x00BA5260 carries it]
+HEAD	00ba50a0 (strong) v 0x00BA4A40 (strong): ?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInte

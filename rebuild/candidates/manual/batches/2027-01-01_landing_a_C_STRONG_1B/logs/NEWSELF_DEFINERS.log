@@ -1,0 +1,9 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: operator ??A?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAEAAVCShopItem@@ABJ@Z: 45869 class-token rows, 3310 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 39516 landed candidate objects
+orphan check: preprocessor cache 88766 hits, 2 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39516 hits (3982 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??A?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAEAAVCShopItem@@ABJ@Z: 6 landed objects define or reference it, 6 not cleared
+  ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCShopItem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCShopItem@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJVCShopItem@@@2@0@Z: 5 landed objects define or reference it, 5 not cleared
+  ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCShopItem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCShopItem@@@std@@@2@@2@U32@ABU?$pair@$$CBJVCShopItem@@@2@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCShopItem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJVCShopItem@@@2@@Z: 4 landed objects define or reference it, 4 not cleared

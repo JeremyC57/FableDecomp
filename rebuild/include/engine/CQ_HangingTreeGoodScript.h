@@ -15,7 +15,9 @@ class CQ_SunnyvaleMasterData;
 class CQ_HangingTreeGoodScript:public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
     CQ_HangingTreeGoodScript(CScriptDataBase*,CGameScriptInterfaceBase&);
+#ifndef FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_IMPLICIT_DTOR   // retail: the compiler's own, 0x00D782E0 stores no class table
     virtual ~CQ_HangingTreeGoodScript();
+#endif
     virtual void RegisterMain();
     virtual void Main();
     virtual void Init();

@@ -1,0 +1,5 @@
+00ba50a0 no-home debt copy changed: ?PeekGraphicInfoFrame@CGraphicDataBank@@QBEPBVCGraphicInfoFrame@@KK@Z
+00cfac40 no-home debt copy changed: ?deallocate@?$allocator@VCArenaRoundDef@@@std@@QAEXPAVCArenaRoundDef@@I@Z
+00d782e0 no-home debt copy changed: ?deallocate@?$allocator@M@std@@QAEXPAMI@Z
+00d782e0 no-home debt copy changed: ?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z
+00d782e0 no-home debt copy changed: ?deallocate@?$allocator@VCScriptThing@@@std@@QAEXPAVCScriptThing@@I@Z

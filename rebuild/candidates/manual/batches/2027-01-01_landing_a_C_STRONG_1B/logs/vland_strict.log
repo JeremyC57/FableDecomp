@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00775c60   RELOCATION_MATCH PASS   OnSerialise
+00cfac20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00775c60 RELOCATION_MATCH CTCShop::?OnSerialise@CTCShop@@UAEXAAVCPersistContext@@_N@Z
+  00cfac20 RELOCATION_MATCH NScript::CQ_ArenaScript::??_GCQ_ArenaScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00ba50a0   RELOCATION_MATCH PASS   SetupStaticBlocks
+00e8b730   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00ba50a0 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@JPA_N@Z
+  00e8b730 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::??_GCV_FisticuffsClubScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00d782c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ed7620   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00d782c0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::??_GCQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+  00ed7620 RELOCATION_MATCH NScript::CV_SwordInTheStoneScript::??_GCV_SwordInTheStoneScript@NScript@@UAEPAXI@Z
