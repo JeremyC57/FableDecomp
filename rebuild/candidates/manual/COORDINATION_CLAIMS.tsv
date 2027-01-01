@@ -6841,3 +6841,5 @@ date	account	item	kind	status	note
 2027-01-01	A	00b38890,009d8ad0,009d8b40	naming	claimed	C_STRONG_2A (ED7): inline functions, strong to pick-any
 2027-01-01	A	00979260,0097aae0,00978790,0097abf0,00978920,009789b0,00978b00,0097ad10,0097ada0,0097adf0,0097aee0	naming	claimed	C_STRONG_2B (ED7): two units, one per .cpp file, hosted by the callers of the sort
 2027-01-01	A	engine/CThingCompare_InDirectionOfAndNearestToHeuristicBitch.h	naming	claimed	C_STRONG_2B (ED7): operator() gets its body in the class
+2027-01-01	A	00c1ae20,00c1ae50,00c1b1e0,00c1b200,00c1b250,00c1b320,00c1b330,00c1b470,00c1b560,00c1b720,00c1b7d0,00c1a070,00c1a110,00c1a370,00c1a870,0121234d	naming	claimed	C_STRONG_2C (ED7): the map class of libpk in one unit, and the rows with a strong Find of their own
+2027-01-01	A	libpk/PKCTRRedblackMap.h	naming	claimed	C_STRONG_2C (ED7)
