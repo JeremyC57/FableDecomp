@@ -6758,3 +6758,4 @@ date	account	item	kind	status	note
 2027-01-01	A	006d4d00,00c2d0c0,00a0ccd0,00bfeed8,00ad3a10,00a96e40	naming	claimed	C_ONE_LEFT4 (ED7); table lines of 0042ac25, 007f3d60, 013b8b10
 2027-01-01	A	00a01b50,0075bf80	naming	released	0x00A01B50 waits for the wave GetPItem -> Get; 0x0075BF80 is right as it stands (slot 73 of class table 0x0126996C)
 2027-01-01	A	00bfeed8	naming	released	stays a genuine row with its // Library: line (LIBRARY_SIGNATURES.md, owner: Keep, label as library); the name ??_M cannot be written in C++
+2027-01-01	A	00c0a860,00c0a880,00c0a8a0,00c0a8c0,00aabd50,00aabf60,engine/LHA_CEventPlayOptions.h	naming	claimed	C_ONE_LEFT4 (ED7): the four Override names of LHA::CEventPlayOptions
