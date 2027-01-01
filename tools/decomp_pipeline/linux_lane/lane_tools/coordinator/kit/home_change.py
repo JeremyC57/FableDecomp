@@ -407,6 +407,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00698b20',   # NOT inline in retail (C_ONE_LEFT1): CGameCameraManager::PlayCameraSoundThroughObservedThing is game_camera_manager.cpp 158-160; pick-any only because 0x00698B50 of the same .cpp file has it in place in Fable.exe (0x00698C07-0x00698C18)
        '0070c0d0',   # NOT inline in retail (C_ONE_LEFT1): CAnimateThing::GetMeshBank is animate_thing.cpp 72-76; pick-any only because 0x0070D940 and 0x0070E520 of the same .cpp file have it in place in Fable.exe (0x0070DFD6 and 0x0070E54E for example)
        '00b7f0f0',   # inline in retail: CEngineWaterRenderer::SetupBackgroundShaderConstantsAndFog is engine_water_renderer_inline.hpp 588-615; RenderBackground 0x00B76BC0 has it in place and reads the same two static locals (C_ONE_LEFT1)
+       '00af7b00',   # inline in retail: CParticle::ClearAll is particle.hpp 159-162, ~CDecal decal.hpp 30, CDecal::ClearAll decal.hpp 117-120 (C_ONE_LEFT1)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
