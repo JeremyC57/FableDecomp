@@ -1,0 +1,20 @@
+# leaf _bi_flush  source_a=yes  
+EQ	EQ	00c03ee0	a2	static	100	100	n	n	_init_block
+NOADDR	NOADDR	-	-	static	196	-	n	n	_pqdownheap
+NOADDR	NOADDR	-	-	static	563	-	n	n	_gen_bitlen
+NOADDR	NOADDR	-	-	static	216	-	n	n	_scan_tree
+NOADDR	NOADDR	-	-	static	1290	-	n	n	_send_tree
+NOADDR	NOADDR	-	-	static	621	-	n	n	_send_all_trees
+NOADDR	NOADDR	-	-	strong	169	-	n	n	__tr_tally
+NOADDR	NOADDR	-	-	static	1056	-	n	n	_compress_block
+NOADDR	NOADDR	-	-	static	130	-	n	n	_set_data_type
+NOADDR	NOADDR	-	-	static	23	-	n	n	_bi_reverse
+EQ	EQ	00c050c0	a2	static	109	109	n	n	_bi_windup
+EQ	EQ	00c05130	a2	static	130	130	n	n	_copy_block
+EQ	EQ	00c051c0	b	strong	100	100	n	n	__tr_init
+NOADDR	NOADDR	-	-	static	138	-	n	n	_gen_codes
+NOADDR	NOADDR	-	-	static	492	-	n	n	_build_tree
+NOADDR	NOADDR	-	-	static	108	-	n	n	_build_bl_tree
+EQ	EQ	00c05530	b	strong	160	160	n	n	__tr_stored_block
+NEQ	NEQ	00c055d0	b	strong	545	497	n	n	__tr_align
+NEQ	NEQ	00c057d0	b	strong	487	485	n	n	__tr_flush_block

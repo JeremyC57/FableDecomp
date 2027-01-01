@@ -304616,6 +304616,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_setdatatype_00c04f90.cpp'
         TestSource = '00/c0/global_setdatatype_00c04f90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c04f90_TEST PASS'
     }
     [pscustomobject]@{
@@ -369387,7 +369388,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_pqdownheap_00c03f50.cpp'
         TestSource = '00/c0/global_pqdownheap_00c03f50_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c03f50_TEST PASS'
     }
     [pscustomobject]@{
@@ -369395,7 +369396,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_scantree_00c04260.cpp'
         TestSource = '00/c0/global_scantree_00c04260_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c04260_TEST PASS'
     }
     [pscustomobject]@{
@@ -369403,7 +369404,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_biflush_00c05040.cpp'
         TestSource = '00/c0/global_biflush_00c05040_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c05040_TEST PASS'
     }
     [pscustomobject]@{
@@ -369411,7 +369412,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_biwindup_00c050c0.cpp'
         TestSource = '00/c0/global_biwindup_00c050c0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c050c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -369419,7 +369420,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_copyblock_00c05130.cpp'
         TestSource = '00/c0/global_copyblock_00c05130_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c05130_TEST PASS'
     }
     [pscustomobject]@{
@@ -369427,7 +369428,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_gencodes_00c05230.cpp'
         TestSource = '00/c0/global_gencodes_00c05230_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c05230_TEST PASS'
     }
     [pscustomobject]@{
@@ -369435,7 +369436,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_buildbltree_00c054c0.cpp'
         TestSource = '00/c0/global_buildbltree_00c054c0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c054c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -369443,7 +369444,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_trstoredblock_00c05530.cpp'
         TestSource = '00/c0/global_trstoredblock_00c05530_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c05530_TEST PASS'
     }
     [pscustomobject]@{
@@ -371409,6 +371410,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_initblock_00c03ee0.cpp'
         TestSource = '00/c0/global_initblock_00c03ee0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c03ee0_TEST PASS'
     }
     [pscustomobject]@{
@@ -373399,6 +373401,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_trinit_00c051c0.cpp'
         TestSource = '00/c0/global_trinit_00c051c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c051c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -374011,7 +374014,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_trflushblock_00c057d0.cpp'
         TestSource = '00/c0/global_trflushblock_00c057d0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c057d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -374097,7 +374100,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_buildtree_00c052c0.cpp'
         TestSource = '00/c0/global_buildtree_00c052c0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c052c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -374169,7 +374172,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_tralign_00c055d0.cpp'
         TestSource = '00/c0/global_tralign_00c055d0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c055d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -375201,7 +375204,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_genbitlen_00c04020.cpp'
         TestSource = '00/c0/global_genbitlen_00c04020_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c04020_TEST PASS'
     }
     [pscustomobject]@{
@@ -375280,7 +375283,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_sendalltrees_00c04850.cpp'
         TestSource = '00/c0/global_sendalltrees_00c04850_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c04850_TEST PASS'
     }
     [pscustomobject]@{
@@ -377341,7 +377344,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/global_00c04340_00c04340.cpp'
         TestSource = '00/c0/global_00c04340_00c04340_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /GS /TC'
         PassPattern = '00c04340_TEST PASS'
     }
     [pscustomobject]@{

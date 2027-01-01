@@ -1,0 +1,45 @@
+addr       parity           behav  name
+00c03ee0   MATCH            PASS   init_block
+00c04260   MATCH            PASS   scan_tree
+00c04b70   RELOCATION_MATCH PASS   compress_block
+00c050c0   MATCH            PASS   bi_windup
+00c05230   RELOCATION_MATCH PASS   gen_codes
+00c05530   RELOCATION_MATCH PASS   _tr_stored_block
+
+WINS: 6
+  00c03ee0 MATCH _global::_init_block
+  00c04260 MATCH _global::_scan_tree
+  00c04b70 RELOCATION_MATCH _global::_compress_block
+  00c050c0 MATCH _global::_bi_windup
+  00c05230 RELOCATION_MATCH _global::_gen_codes
+  00c05530 RELOCATION_MATCH _global::__tr_stored_block
+addr       parity           behav  name
+00c03f50   MATCH            PASS   pqdownheap
+00c04340   MATCH            PASS   send_tree
+00c04f90   MATCH            PASS   set_data_type
+00c05130   RELOCATION_MATCH PASS   copy_block
+00c052c0   RELOCATION_MATCH PASS   build_tree
+00c055d0   RELOCATION_MATCH PASS   _tr_align
+
+WINS: 6
+  00c03f50 MATCH _global::_pqdownheap
+  00c04340 MATCH _global::_send_tree
+  00c04f90 MATCH _global::_set_data_type
+  00c05130 RELOCATION_MATCH _global::_copy_block
+  00c052c0 RELOCATION_MATCH _global::_build_tree
+  00c055d0 RELOCATION_MATCH _global::__tr_align
+addr       parity           behav  name
+00c04020   MATCH            PASS   gen_bitlen
+00c04850   RELOCATION_MATCH PASS   send_all_trees
+00c05040   MATCH            PASS   bi_flush
+00c051c0   RELOCATION_MATCH PASS   _tr_init
+00c054c0   RELOCATION_MATCH PASS   build_bl_tree
+00c057d0   RELOCATION_MATCH PASS   _tr_flush_block
+
+WINS: 6
+  00c04020 MATCH _global::_gen_bitlen
+  00c04850 RELOCATION_MATCH _global::_send_all_trees
+  00c05040 MATCH _global::_bi_flush
+  00c051c0 RELOCATION_MATCH _global::__tr_init
+  00c054c0 RELOCATION_MATCH _global::_build_bl_tree
+  00c057d0 RELOCATION_MATCH _global::__tr_flush_block
