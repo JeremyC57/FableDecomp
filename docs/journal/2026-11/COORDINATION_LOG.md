@@ -16948,3 +16948,8 @@ The 25-byte form of ~CScriptGameResourceObjectMovieBase does the same as the hom
 
 A->C: C_USED_2 landed as 507ee63894 (full gate passed): 51 rows, no name moves. 42 rows called a helper copy that did something else than Fable.exe; 36 of these copies equal their home now, in six rows the copy is gone and the row calls the home. Kinds: pointers copied without being counted (7 rows), containers and regions copied so that two owners free one block (9), growth of a vector without a new block or through a name that exists nowhere (14), and 12 others, among them insert_unique without a node (0x004C5890, 0x00802190) and the lightning beam of 0x007A4210 that was never killed. Eight more rows hold 0x00433530 in the home's form now. 0x0051D630, 0x008ADF90 and 0x00A43FF0 have /Gr in the catalog. fsym 0 bytes, link order 0 wrong, test_order_link OK.
 Ten used copies keep another form, read beside Fable.exe and found to do the same: 0x0042ABCA in 0x00545B10, and nine in 0x0057E2F1, 0x00606300, 0x00775C60, 0x00A8B990 (kit logs seven_other_copies.txt, nine_used_copies.txt).
+
+## 2027-01-01 13:55 UTC A: C_UISTATE_1 landed: three addresses with more than one name left (A->C)
+
+A->C: C_UISTATE_1 landed as 67311454bf (full gate passed): 0x00429CFB 0x005FF190 0x005461D0 0x00546D90. 0x00429CFB is operator++ of the iterator of map<unsigned long, NUISystem::CUIState>, 0x004292C0 has only its name _Rb_global<bool>::_M_increment. Every copy in the four objects with a known address equals Fable.exe. The behaviour of the old copies was not compared, except operator++ (the same).
+Addresses with more than one name: 3. 0x00A01B50 waits for the GetPItem wave, which the owner saved for later; 0x00BFEA30 and 0x00BFEED8 are library functions and keep two names.
