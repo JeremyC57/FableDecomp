@@ -1,0 +1,12 @@
+register_scripts.obj 456 0363ffa0 NScript::CQ_ArenaScript::CQ_ArenaScript | q_arena.hpp 23-23
+register_scripts.obj 563 036742a0 NScript::CQ_ArenaScript::~CQ_ArenaScript | no lines
+nothing found for ??_GCQ_ArenaScript@NScript@@
+register_scripts.obj 1709 03782380 NScript::CQ_HangingTreeGoodScript::CQ_HangingTreeGoodScript | q_hangingtreegood.hpp 2-2
+register_scripts.obj 1796 03794480 NScript::CQ_HangingTreeGoodScript::~CQ_HangingTreeGoodScript | no lines
+nothing found for ??_GCQ_HangingTreeGoodScript@NScript@@
+register_scripts.obj 4868 039f1260 NScript::CV_FisticuffsClubScript::CV_FisticuffsClubScript | v_fisticuffsclub.hpp 6-6
+register_scripts.obj 4920 03a0a100 NScript::CV_FisticuffsClubScript::~CV_FisticuffsClubScript | no lines
+register_scripts.obj 4915 03a09fc0 NScript::CV_FisticuffsClubScript::`scalar deleting destructor' | no lines
+register_scripts.obj 5683 03aab6d0 NScript::CV_SwordInTheStoneScript::CV_SwordInTheStoneScript | v_swordinthestone.hpp 2-2
+register_scripts.obj 5706 03ab11c0 NScript::CV_SwordInTheStoneScript::~CV_SwordInTheStoneScript | no lines
+nothing found for ??_GCV_SwordInTheStoneScript@NScript@@

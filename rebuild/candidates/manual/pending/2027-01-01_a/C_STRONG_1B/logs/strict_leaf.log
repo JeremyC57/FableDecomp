@@ -1,0 +1,19 @@
+00775c60   RELOCATION_MATCH PASS   OnSerialise
+00d782c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e8b730   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ba50a0   RELOCATION_MATCH PASS   SetupStaticBlocks
+00cfac20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ed7620   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cfa660   RELOCATION_MATCH PASS   CQ_ArenaScript
+00d6ef20   RELOCATION_MATCH PASS   CQ_HangingTreeGoodScript
+00e81f60   RELOCATION_MATCH PASS   CV_FisticuffsClubScript
+00ed4aa0   RELOCATION_MATCH PASS   CV_SwordInTheStoneScript
+00cfac20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e8b730   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cfac40   RELOCATION_MATCH PASS   ~CQ_ArenaScript
+00d782e0   RELOCATION_MATCH PASS   ~CQ_HangingTreeGoodScript
+00e8b750   RELOCATION_MATCH PASS   ~CV_FisticuffsClubScript
+00ed7640   RELOCATION_MATCH PASS   ~CV_SwordInTheStoneScript
+00d782c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ed7620   RELOCATION_MATCH PASS   `scalar deleting destructor'
+strict leaf + headers: 18 / 18 MATCH or RELOCATION_MATCH with PASS
