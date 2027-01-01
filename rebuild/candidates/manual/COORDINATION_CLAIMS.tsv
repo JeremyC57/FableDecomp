@@ -6748,3 +6748,4 @@ date	account	item	kind	status	note
 2027-01-01	A	stlport/fable_containers.h,engine/CVertexShaderInput.h,engine/CParticleSystem.h,engine/CDecal.h	naming	released	not touched by C_ONE_LEFT2; claimed again for C_ONE_LEFT3 if needed
 2027-01-01	A	00d6d670,00d77690,00d8abf0,00d8bcd0,00d92940,00d93c30,00d95910,00db97a0,00dbb310,00ddf090,00e25f70	naming	claimed	C_ONE_LEFT2 (ED6): same used 78-byte copy of ~pair<const CCharString,CScriptGameResourceObjectScriptedThingBase>
 2027-01-01	A	00ce7670	naming	claimed	C_ONE_LEFT2 (ED6): holds the same 78-byte ~pair at the head of 1 Jan, compiled by A
+2027-01-01	A	0092afe0	naming	claimed	C_ONE_LEFT2 (ED6): fourth and last reader of the static LookFov 0x0138CBA8, joins the unit of 0x0092A8A0
