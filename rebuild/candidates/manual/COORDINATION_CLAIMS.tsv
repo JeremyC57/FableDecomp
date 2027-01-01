@@ -6838,3 +6838,4 @@ date	account	item	kind	status	note
 2027-01-01	A	00978a00,00978a80,00978b90,00978c50,00978d00,00978da0,009792f0,00979370,00979650,00979760,00979870,0097ae60,0097af70,0097b030,0097b0e0,0097b180,0097b240,0097b2c0,0097b320,0097b4e0,0097b660	naming	claimed	C_STRONG_2B (ED7): sort helpers with a comparator that rounds otherwise than 0x00978790
 2027-01-01	A	00ba50a0	naming	claimed	C_STRONG_2A (ED7): thin row of the mesh unit, new test
 2027-01-01	A	004963a0	naming	claimed	ED7, after C_STRONG_2B: calls 0x00495830 and 0x004959E0 under private names
+2027-01-01	A	00b38890,009d8ad0,009d8b40	naming	claimed	C_STRONG_2A (ED7): inline functions, strong to pick-any
