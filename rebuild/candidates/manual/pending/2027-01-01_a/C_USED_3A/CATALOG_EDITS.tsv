@@ -1,0 +1,4 @@
+address	field	old	new
+0050a650	CompilerFlags	-	/O2 /Oy /W3 /Gr
+005f519f	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00701750	CompilerFlags	-	/O2 /Oy /W3 /Gr

@@ -1,0 +1,10 @@
+# the nine functions of the weapon menus: address and size in Fable.exe, gap to the next of them, place in Ego_r.pdb (number in tc_inventory_weapons.obj) and in FableWin.pdb (source lines), own function in the object of its row
+005c3e91	1641 bytes	FinalConstructWeaponItemEntries	gap 731	Ego_r 29	FableWin tc_inventory_weapons.cpp 1206-1314	own function EQUAL
+005c47d5	1901 bytes	FinalConstructWeaponItemEntriesPC	gap 0	Ego_r 44	FableWin tc_inventory_weapons.cpp 3238-3366	own function EQUAL
+005c4f42	1514 bytes	ConstructAugmentationsLeftDescription	gap 546	Ego_r 52	FableWin tc_inventory_weapons.cpp 2100-2164	own function EQUAL
+005c574e	1987 bytes	ConstructAugEntry	gap 0	Ego_r 53	FableWin tc_inventory_weapons.cpp 2476-2609	own function EQUAL
+005c5f11	1953 bytes	ConstructAugEntryPC	gap 0	Ego_r 54	FableWin tc_inventory_weapons.cpp 3420-3572	own function EQUAL
+005c66b2	760 bytes	ConstructWeaponItemEntries	gap 6092	Ego_r 58	FableWin tc_inventory_weapons.cpp 1139-1192	own function EQUAL
+005c8176	739 bytes	ConstructWeaponItemEntriesPC	gap 0	Ego_r 62	FableWin tc_inventory_weapons.cpp 3171-3224	own function EQUAL
+005c8459	3235 bytes	ConstructScreen	gap 2457	Ego_r 67	FableWin tc_inventory_weapons.cpp 802-1039	own function EQUAL
+005c9a95	3065 bytes	ConstructScreenPC	-	Ego_r 69	FableWin tc_inventory_weapons.cpp 2899-3159	own function EQUAL

@@ -1,0 +1,544 @@
+# 1. changes in the machine code of the cured copies: row, home, offset, instruction, change, result of the row's test
+004c1060	004c0560	c2	jne 0xb0	jump turned round	FAIL with object
+004c1060	004c0560	131	je 0x138	jump turned round	FAIL with object
+004c1060	004c0560	b0	mov ecx, dword ptr [esi + 8]	offset + 4	FAIL with object
+004c1060	004c0560	25c	mov cl, byte ptr [eax + 0x7a]	offset + 4	FAIL with object
+004c1060	004c0560	4c	je 0x8b	jump turned round	FAIL with object
+004c1060	004c0560	1d5	mov ecx, dword ptr [eax + 8]	offset + 4	FAIL with object
+004c10e0	004c0560	6a	je 0x71	jump turned round	FAIL with object
+004c10e0	004c0560	11f	and bl, 1	number + 1	FAIL with object
+004c10e0	004c0560	4c	je 0x8b	jump turned round	FAIL with object
+004c10e0	004c0560	122	je 0x133	jump turned round	FAIL with object
+004c10e0	004c0560	4e	lea esi, [eax + 0x44]	offset + 4	FAIL with object
+004c10e0	004c0560	cd	mov byte ptr [esp + 0x14], 0	number + 1	PASS with object
+004ff920	00518130	c0	je 0x192	jump turned round	FAIL with object
+004ff920	00518130	b8	je 0x192	jump turned round	FAIL with object
+004ff920	00518130	140	mov eax, dword ptr [eax + 4]	offset + 4	FAIL with object
+004ff920	00518130	1ae	jl 0x90	jump turned round	FAIL with object
+004ff920	00518130	201	mov dword ptr [ecx + 4], eax	store left out	PASS with object
+004ff920	00518130	1bc	mov eax, dword ptr [edi + 0x10]	offset + 4	PASS with object
+0050a650	00517ba0	5d	lea ecx, [ecx]	offset + 4	FAIL with object
+0050a650	00517ba0	3b	shl eax, 2	number + 1	FAIL with object
+0050a650	00517ba0	100	mov dword ptr [edi + 4], esi	store left out	FAIL with object
+0050a650	00517ba0	d	mov ecx, dword ptr [edi + 4]	offset + 4	PASS with object
+0050a650	00517ba0	91	mov dword ptr [eax], esi	store left out	FAIL with object
+0050a650	00517ba0	a6	jbe 0xce	jump turned round	FAIL with object
+0050a650	00517cb0	29	je 0x3d	jump turned round	FAIL with object
+0050a650	00517cb0	7	mov eax, dword ptr [edi + 4]	offset + 4	PASS with object
+0050a650	00517cb0	c6	mov dword ptr [edi + 8], ebx	store left out	FAIL with object
+0050a650	00517cb0	79	add esi, 0x10	number + 1	FAIL with object
+0050a650	00517cb0	2d	shl eax, 4	number + 1	FAIL with object
+0050a650	00517cb0	59	jne 0x7e	jump turned round	FAIL with object
+0050a650	00518340	1f1	mov eax, dword ptr [eax + 4]	offset + 4	FAIL with object
+0050a650	00518340	dc	jge 0x23b	jump turned round	FAIL with object
+0050a650	00518340	151	jae 0x1ed	jump turned round	FAIL with object
+0050a650	00518340	1c3	mov eax, dword ptr [ebx + 4]	offset + 4	FAIL with object
+0050a650	00518340	7d	jle 0x265	jump turned round	FAIL with object
+0050a650	00518340	1d1	add dword ptr [ebx + 4], 4	number + 1	FAIL with object
+0050a650	005185f0	15d	je 0x1a2	jump turned round	FAIL with object
+0050a650	005185f0	14e	mov edi, dword ptr [eax + 4]	offset + 4	FAIL with object
+0050a650	005185f0	176	je 0x1a2	jump turned round	FAIL with object
+0050a650	005185f0	161	push 0x15	number + 1	FAIL with object
+0050a650	005185f0	228	jne 0x237	jump turned round	PASS with object
+0050a650	005185f0	154	mov ecx, dword ptr [edi + 0x5c]	offset + 4	FAIL with object
+0050a650	00518900	154	mov ecx, dword ptr [edi + 0x5c]	offset + 4	FAIL with object
+0050a650	00518900	168	je 0x1a2	jump turned round	FAIL with object
+0050a650	00518900	1b9	add ecx, 4	number + 1	FAIL with object
+0050a650	00518900	161	push 0x19	number + 1	FAIL with object
+0050a650	00518900	178	mov eax, dword ptr [esi + 4]	offset + 4	FAIL with object
+0050a650	00518900	cc	je 0x1e0	jump turned round	FAIL with object
+00537776	0052e4d0	7	je 0x1c	jump turned round	FAIL with object
+005379f5	0052e470	7	je 0x1c	jump turned round	FAIL with object
+005379f5	0052e4d0	7	je 0x1c	jump turned round	FAIL with object
+005379f5	00535cd0	19	jp 0x3d	jump turned round	FAIL with object
+005379f5	00535cd0	26	jne 0x3d	jump turned round	FAIL with object
+005379f5	00535cd0	33	jp 0x3d	jump turned round	FAIL with object
+005379f5	00535cd0	28	fld dword ptr [edx + 4]	offset + 4	FAIL with object
+005379f5	00535cd0	1b	fld dword ptr [edx + 4]	offset + 4	FAIL with object
+005c3e91	004365b0	d	jle 0x36	jump turned round	PASS with object
+005c3e91	004365b0	27	lea esi, [esi + eax*8 + 8]	offset + 4	PASS with object
+005c3e91	004365b0	3	mov ecx, dword ptr [ecx + 4]	offset + 4	PASS with object
+005c3e91	004365b0	8	sar ecx, 3	number + 1	PASS with object
+005c3e91	004365b0	33	jg 0x16	jump turned round	NO END (stopped after 25 s)
+005c3e91	004365b0	20	jge 0x2f	jump turned round	FAIL with object
+005c66b2	0059400c	5e	mov dword ptr [edi], ecx	store left out	FAIL with object
+005c66b2	0059400c	8	mov eax, dword ptr [esi + 4]	offset + 4	PASS with object
+005c66b2	0059400c	a5	mov dword ptr [esi + 4], edi	store left out	FAIL with object
+005c66b2	0059400c	4e	cmp edx, 1	number + 1	FAIL with object
+005c66b2	0059400c	1a	jb 0x1f	jump turned round	FAIL with object
+005c66b2	0059400c	ac	mov dword ptr [esi + 8], eax	store left out	FAIL with object
+005c66b2	005947b6	17	mov edx, dword ptr [edx + 4]	offset + 4	FAIL with object
+005c66b2	005947b6	26	push 1	number + 1	FAIL with object
+005c66b2	005947b6	d	je 0x1e	jump turned round	FAIL with object
+005c66b2	005947b6	15	mov dword ptr [eax], esi	store left out	FAIL with object
+005c66b2	005947b6	9	je 0x24	jump turned round	FAIL with object
+005c66b2	005947b6	1a	mov dword ptr [eax + 4], edx	store left out	FAIL with object
+005c66b2	005c3e91	58c	and dword ptr [ebp - 4], 0	number + 1	PASS with object
+005c66b2	005c3e91	5ba	and dword ptr [ebp - 4], 0	number + 1	PASS with object
+005c66b2	005c3e91	286	mov dword ptr [ebx + 0x180], eax	store left out	FAIL with object
+005c66b2	005c3e91	3df	je 0x3f6	jump turned round	FAIL with object
+005c66b2	005c3e91	227	push -1	number + 1	FAIL with object
+005c66b2	005c3e91	40	je 0x46	jump turned round	FAIL with object
+005c8176	0059400c	5e	mov dword ptr [edi], ecx	store left out	FAIL with object
+005c8176	0059400c	57	je 0x66	jump turned round	FAIL with object
+005c8176	0059400c	97	je 0xa0	jump turned round	FAIL with object
+005c8176	0059400c	e	sar eax, 3	number + 1	FAIL with object
+005c8176	0059400c	8	mov eax, dword ptr [esi + 4]	offset + 4	PASS with object
+005c8176	0059400c	60	mov eax, dword ptr [eax + 4]	offset + 4	FAIL with object
+005c8176	005947b6	24	push 1	number + 1	PASS with object
+005c8176	005947b6	d	je 0x1e	jump turned round	FAIL with object
+005c8176	005947b6	1a	mov dword ptr [eax + 4], edx	store left out	FAIL with object
+005c8176	005947b6	26	push 1	number + 1	FAIL with object
+005c8176	005947b6	17	mov edx, dword ptr [edx + 4]	offset + 4	FAIL with object
+005c8176	005947b6	6	cmp eax, dword ptr [ecx + 8]	offset + 4	FAIL with object
+005c8176	005c47d5	67d	je 0x68e	jump turned round	FAIL with object
+005c8176	005c47d5	6df	add eax, 0x18	number + 1	FAIL with object
+005c8176	005c47d5	1d	push -1	number + 1	FAIL with object
+005c8176	005c47d5	38c	and dword ptr [ebp + 0x48], 0	number + 1	PASS with object
+005c8176	005c47d5	78	mov eax, dword ptr [eax + 4]	offset + 4	PASS with object
+005c8176	005c47d5	364	mov dword ptr [eax], 0x7d0	store left out	FAIL with object
+005c8459	004365b0	d	jle 0x36	jump turned round	FAIL with object
+005c8459	004365b0	20	jge 0x2f	jump turned round	FAIL with object
+005c8459	004365b0	27	lea esi, [esi + eax*8 + 8]	offset + 4	FAIL with object
+005c8459	004365b0	8	sar ecx, 3	number + 1	FAIL with object
+005c8459	004365b0	33	jg 0x16	jump turned round	NO END (stopped after 25 s)
+005c8459	004365b0	3	mov ecx, dword ptr [ecx + 4]	offset + 4	FAIL with object
+005c8459	0059400c	60	mov eax, dword ptr [eax + 4]	offset + 4	FAIL with object
+005c8459	0059400c	23	je 0x36	jump turned round	FAIL with object
+005c8459	0059400c	ac	mov dword ptr [esi + 8], eax	store left out	FAIL with object
+005c8459	0059400c	7b	cmp byte ptr [ebp + 0x18], 0	number + 1	FAIL with object
+005c8459	0059400c	a3	mov dword ptr [esi], eax	store left out	FAIL with object
+005c8459	0059400c	53	jne 0x6b	jump turned round	FAIL with object
+005c8459	005947b6	d	je 0x1e	jump turned round	FAIL with object
+005c8459	005947b6	3	mov eax, dword ptr [ecx + 4]	offset + 4	FAIL with object
+005c8459	005947b6	1e	add dword ptr [ecx + 4], 8	number + 1	FAIL with object
+005c8459	005947b6	17	mov edx, dword ptr [edx + 4]	offset + 4	FAIL with object
+005c8459	005947b6	15	mov dword ptr [eax], esi	store left out	FAIL with object
+005c8459	005947b6	24	push 1	number + 1	PASS with object
+005c8459	005c574e	aa	push 1	number + 1	PASS with object
+005c8459	005c574e	627	add ecx, 4	number + 1	PASS with object
+005c8459	005c574e	33a	mov ecx, dword ptr [esi + 4]	offset + 4	PASS with object
+005c8459	005c574e	683	add eax, 0x18	number + 1	PASS with object
+005c8459	005c574e	5f0	je 0x5fb	jump turned round	PASS with object
+005c8459	005c574e	111	jne 0x10b	jump turned round	PASS with object
+005c8459	005c66b2	12	je 0x2f3	jump turned round	FAIL with object
+005c8459	005c66b2	ee	jne 0xf5	jump turned round	FAIL with object
+005c8459	005c66b2	69	je 0x1a3	jump turned round	FAIL with object
+005c8459	005c66b2	22b	mov ecx, dword ptr [esi + 4]	offset + 4	PASS with object
+005c8459	005c66b2	285	sar edi, 3	number + 1	FAIL with object
+005c8459	005c66b2	71	sar ecx, 3	number + 1	FAIL with object
+005c9a95	004365b0	8	sar ecx, 3	number + 1	FAIL with object
+005c9a95	004365b0	27	lea esi, [esi + eax*8 + 8]	offset + 4	FAIL with object
+005c9a95	004365b0	3	mov ecx, dword ptr [ecx + 4]	offset + 4	FAIL with object
+005c9a95	004365b0	d	jle 0x36	jump turned round	FAIL with object
+005c9a95	004365b0	33	jg 0x16	jump turned round	NO END (stopped after 25 s)
+005c9a95	004365b0	20	jge 0x2f	jump turned round	FAIL with object
+005c9a95	0059400c	ac	mov dword ptr [esi + 8], eax	store left out	FAIL with object
+005c9a95	0059400c	a5	mov dword ptr [esi + 4], edi	store left out	FAIL with object
+005c9a95	0059400c	36	and dword ptr [ebp - 4], 0	number + 1	PASS with object
+005c9a95	0059400c	60	mov eax, dword ptr [eax + 4]	offset + 4	FAIL with object
+005c9a95	0059400c	1a	jb 0x1f	jump turned round	FAIL with object
+005c9a95	0059400c	7b	cmp byte ptr [ebp + 0x18], 0	number + 1	FAIL with object
+005c9a95	005947b6	17	mov edx, dword ptr [edx + 4]	offset + 4	FAIL with object
+005c9a95	005947b6	3	mov eax, dword ptr [ecx + 4]	offset + 4	FAIL with object
+005c9a95	005947b6	6	cmp eax, dword ptr [ecx + 8]	offset + 4	FAIL with object
+005c9a95	005947b6	26	push 1	number + 1	FAIL with object
+005c9a95	005947b6	24	push 1	number + 1	PASS with object
+005c9a95	005947b6	15	mov dword ptr [eax], esi	store left out	FAIL with object
+005c9a95	005c5f11	530	push 1	number + 1	PASS with object
+005c9a95	005c5f11	101	je 0x111	jump turned round	PASS with object
+005c9a95	005c5f11	734	mov ecx, dword ptr [esi + 4]	offset + 4	PASS with object
+005c9a95	005c5f11	308	cmp dword ptr [edi + eax + 4], ebx	offset + 4	PASS with object
+005c9a95	005c5f11	668	add ecx, 8	number + 1	PASS with object
+005c9a95	005c5f11	13c	push -1	number + 1	PASS with object
+005c9a95	005c8176	ab	cmp dword ptr [eax + 0x2c], 1	number + 1	FAIL with object
+005c9a95	005c8176	12	je 0x2de	jump turned round	FAIL with object
+005c9a95	005c8176	1d4	cmp dword ptr [eax + 0x28], 3	number + 1	FAIL with object
+005c9a95	005c8176	b6	shl eax, 3	number + 1	FAIL with object
+005c9a95	005c8176	206	jne 0x20d	jump turned round	FAIL with object
+005c9a95	005c8176	4b	mov ecx, dword ptr [esi + 4]	offset + 4	PASS with object
+005f519f	0040f020	d	jle 0x36	jump turned round	FAIL with object
+005f519f	0040f020	20	jge 0x2f	jump turned round	FAIL with object
+005f519f	0040f020	3	mov ecx, dword ptr [ecx + 4]	offset + 4	FAIL with object
+005f519f	0040f020	8	sar ecx, 3	number + 1	FAIL with object
+005f519f	0040f020	27	lea esi, [esi + eax*8 + 8]	offset + 4	FAIL with object
+005f519f	0040f020	33	jg 0x16	jump turned round	NO END (stopped after 25 s)
+005f519f	005947b6	9	je 0x24	jump turned round	FAIL with object
+005f519f	005947b6	6	cmp eax, dword ptr [ecx + 8]	offset + 4	FAIL with object
+005f519f	005947b6	24	push 1	number + 1	PASS with object
+005f519f	005947b6	1a	mov dword ptr [eax + 4], edx	store left out	FAIL with object
+005f519f	005947b6	15	mov dword ptr [eax], esi	store left out	FAIL with object
+005f519f	005947b6	d	je 0x1e	jump turned round	FAIL with object
+005f519f	005eeff2	312	sar eax, 2	number + 1	PASS with object
+005f519f	005eeff2	987	push 0	number + 1	PASS with object
+005f519f	005eeff2	4da	push 0	number + 1	PASS with object
+005f519f	005eeff2	fdc	je 0xfec	jump turned round	PASS with object
+005f519f	005eeff2	5e0	je 0xa1f	jump turned round	PASS with object
+005f519f	005eeff2	b72	jle 0xb76	jump turned round	PASS with object
+005f519f	005f4c8f	16c	je 0x178	jump turned round	FAIL with object
+005f519f	005f4c8f	4fd	je 0x508	jump turned round	FAIL with object
+005f519f	005f4c8f	15	push 0x11	number + 1	FAIL with object
+005f519f	005f4c8f	4a	mov esi, dword ptr [eax + 4]	offset + 4	FAIL with object
+005f519f	005f4c8f	297	mov eax, dword ptr [eax + 0x14]	offset + 4	FAIL with object
+005f519f	005f4c8f	ac	sar eax, 3	number + 1	FAIL with object
+006fb640	006fade0	88	mov edx, dword ptr [esi + 4]	offset + 4	FAIL with object
+006fb640	006fade0	c8	mov dword ptr [esi], 0	store left out	FAIL with object
+006fb640	006fade0	b3	mov dword ptr [esi + 4], ebx	store left out	FAIL with object
+006fb640	006fade0	77	jg 0xb6	jump turned round	FAIL with object
+006fb640	006fade0	b	jle 0xbd	jump turned round	FAIL with object
+006fb640	006fade0	a3	jl 0x88	jump turned round	FAIL with object
+00752e00	00751e80	13	je 0x42	jump turned round	FAIL with object
+00752e00	00751e80	69	mov dword ptr [ebx], eax	store left out	FAIL with object
+00752e00	00751e80	cc	lea edx, [esi + 0x68]	offset + 4	FAIL with object
+00752e00	00751e80	f1	je 0x108	jump turned round	FAIL with object
+00752e00	00751e80	46	jne 0x12b	jump turned round	FAIL with object
+00752e00	00751e80	4c	mov eax, dword ptr [esi + 4]	offset + 4	FAIL with object
+00752e00	007525c0	15	jne 0x1c	jump turned round	FAIL with object
+00752e00	007525c0	2b	mov ecx, dword ptr [esi + 0x14]	offset + 4	FAIL with object
+00752e00	007525c0	25	je 0x39	jump turned round	FAIL with object
+00752e00	007525c0	21	je 0x27	jump turned round	FAIL with object
+00752e00	007525c0	2e	fld dword ptr [ecx + 0x30]	offset + 4	FAIL with object
+00752e00	007525c0	1c	mov eax, dword ptr [esi + 0x64]	offset + 4	FAIL with object
+00761b50	007649d0	5b	mov ecx, dword ptr [esi + 8]	offset + 4	FAIL with object
+00761b50	007649d0	124	je 0x19e	jump turned round	FAIL with object
+00761b50	007649d0	97	mov ecx, dword ptr [esi + 8]	offset + 4	FAIL with object
+00761b50	007649d0	3b	je 0x50	jump turned round	FAIL with object
+00761b50	007649d0	151	mov ecx, dword ptr [edi + 8]	offset + 4	PASS with object
+00761b50	007649d0	137	je 0x13b	jump turned round	FAIL with object
+0082cee0	0082cd00	15	shr eax, 0x1f	number + 1	FAIL with object
+0082cee0	0082cd00	66	add esi, 0x3c	number + 1	FAIL with object
+0082cee0	0082cd00	69	add edi, 0x3c	number + 1	FAIL with object
+0082cee0	0082cd00	6d	jne 0x26	jump turned round	FAIL with object
+0082cee0	0082cd00	48	lea ecx, [esi + 0x24]	offset + 4	FAIL with object
+0082cee0	0082cd00	30	mov dword ptr [edi + 4], ecx	store left out	FAIL with object
+008f2280	008f28a0	149	je 0x163	jump turned round	FAIL with object
+008f2280	008f28a0	3f	mov ebx, dword ptr [esi + 4]	offset + 4	FAIL with object
+008f2280	008f28a0	1de	mov dword ptr [esi], ebp	store left out	FAIL with object
+008f2280	008f28a0	fd	mov edi, dword ptr [esi + 4]	offset + 4	FAIL with object
+008f2280	008f28a0	75	mov eax, dword ptr [esi + 4]	offset + 4	FAIL with object
+008f2280	008f28a0	35	jb 0x12c	jump turned round	FAIL with object
+0091e750	00915760	73	jne 0x84	jump turned round	FAIL with object
+0091e750	00915760	43	jne 0x54	jump turned round	FAIL with object
+0091e750	00915760	13	mov esi, dword ptr [eax + 0xc]	offset + 4	PASS with object
+0091e750	00915760	57	mov ebx, dword ptr [ebx + 4]	offset + 4	FAIL with object
+0091e750	00915760	16	mov edi, dword ptr [eax + 8]	offset + 4	FAIL with object
+0091e750	00915760	1e	je 0x22	jump turned round	FAIL with object
+0095ab50	007fd110	1cb	jne 0x53	jump turned round	FAIL with object
+0095ab50	007fd110	d2	jge 0x191	jump turned round	FAIL with object
+0095ab50	007fd110	e0	shl esi, 2	number + 1	FAIL with object
+0095ab50	007fd110	1f5	mov al, 1	number + 1	FAIL with object
+0095ab50	007fd110	c4	je 0x191	jump turned round	FAIL with object
+0095ab50	007fd110	13a	mov dword ptr [eax + 0x4c], edx	store left out	FAIL with object
+00a3d3e0	00a3cf20	30	mov edi, dword ptr [ecx + 4]	offset + 4	FAIL with object
+00a3d3e0	00a3cf20	60	mov edi, dword ptr [ecx + 0x2c]	offset + 4	FAIL with object
+00a3d3e0	00a3cf20	af	mov dword ptr [eax + 8], edx	store left out	FAIL with object
+00a3d3e0	00a3cf20	69	mov dword ptr [eax + 0x30], edi	store left out	FAIL with object
+00a3d3e0	00a3cf20	63	mov dword ptr [eax + 0x2c], edi	store left out	FAIL with object
+00a3d3e0	00a3cf20	93	add eax, 0x50	number + 1	FAIL with object
+00a91640	0066e370	99	mov edx, dword ptr [edx + 8]	offset + 4	FAIL with object
+00a91640	0066e370	5d	lea ecx, [ecx]	offset + 4	FAIL with object
+00a91640	0066e370	103	mov dword ptr [edi + 8], edx	store left out	FAIL with object
+00a91640	0066e370	82	cmp esi, 1	number + 1	FAIL with object
+00a91640	0066e370	71	mov dword ptr [eax + 8], ebp	store left out	FAIL with object
+00a91640	0066e370	a6	jbe 0xce	jump turned round	FAIL with object
+00a91640	00a96a90	d	mov ecx, dword ptr [esi + 4]	offset + 4	FAIL with object
+00a91640	00a96a90	1d	jle 0x46	jump turned round	FAIL with object
+00a91640	00a96a90	2f	add edx, 0x20	number + 1	FAIL with object
+00a91640	00a96a90	12	sar ecx, 5	number + 1	FAIL with object
+00a91640	00a96a90	46	mov dword ptr [esi + 4], edx	store left out	FAIL with object
+00a91640	00a96a90	3e	mov dword ptr [ecx + 4], edx	store left out	FAIL with object
+00841fc0	00841de0	3b	add edi, 0xc	number + 1	FAIL with object
+00841fc0	00841de0	17	jle 0x49	jump turned round	FAIL with object
+00841fc0	00841de0	3f	jne 0x21	jump turned round	FAIL with object
+00841fc0	00841de0	38	add esi, 0xc	number + 1	FAIL with object
+00841fc0	00841de0	25	mov ecx, dword ptr [esi + 4]	offset + 4	FAIL with object
+00841fc0	00841de0	23	je 0x38	jump turned round	FAIL with object
+00b812f0	00b806e0	89	jne 0x93	jump turned round	FAIL with object
+00b812f0	00b806e0	61	jne 0x93	jump turned round	FAIL with object
+00b812f0	00b806e0	1b	fld dword ptr [ecx + 8]	offset + 4	FAIL with object
+00b812f0	00b806e0	15	fld dword ptr [ecx + 4]	offset + 4	FAIL with object
+00b814b0	00b806e0	61	jne 0x93	jump turned round	FAIL with object
+00b814b0	00b806e0	15	fld dword ptr [ecx + 4]	offset + 4	FAIL with object
+00b814b0	00b806e0	89	jne 0x93	jump turned round	FAIL with object
+00b814b0	00b806e0	1b	fld dword ptr [ecx + 8]	offset + 4	FAIL with object
+00b81640	00b806e0	89	jne 0x93	jump turned round	FAIL with object
+00b81640	00b806e0	61	jne 0x93	jump turned round	FAIL with object
+00b81640	00b806e0	15	fld dword ptr [ecx + 4]	offset + 4	FAIL with object
+00b81640	00b806e0	1b	fld dword ptr [ecx + 8]	offset + 4	FAIL with object
+0048e072	0048de44	10	jne 0x40	jump turned round	FAIL with object
+0048e072	0048de44	43	mov al, 1	number + 1	PASS with object
+0048e072	0048de44	36	je 0x40	jump turned round	FAIL with object
+0048e072	0048de44	28	jne 0x40	jump turned round	FAIL with object
+0048e072	0048de44	5	mov edx, dword ptr [eax + 0x24]	offset + 4	FAIL with object
+00bd3070	00ba9360	ae	jne 0xb8	jump turned round	PASS with object
+00bd3070	00ba9360	20f	je 0x222	jump turned round	PASS with object
+00bd3070	00ba9360	198	mov byte ptr [eax + 0x3a], dl	store left out	PASS with object
+00bd3070	00ba9360	de	jne 0x19d	jump turned round	PASS with object
+00bd3070	00ba9360	1a1	mov ecx, dword ptr [esi + 8]	offset + 4	PASS with object
+00bd3070	00ba9360	158	mov eax, dword ptr [edi + 8]	offset + 4	PASS with object
+00bd3070	00ba95d0	17b	mov edx, dword ptr [ecx + 0x2c]	offset + 4	PASS with object
+00bd3070	00ba95d0	23b	mov eax, dword ptr [eax + 8]	offset + 4	PASS with object
+00bd3070	00ba95d0	ca	je 0x1da	jump turned round	PASS with object
+00bd3070	00ba95d0	13f	mov edx, dword ptr [ecx + 0x2c]	offset + 4	PASS with object
+00bd3070	00ba95d0	d3	je 0x1d3	jump turned round	PASS with object
+00bd3070	00ba95d0	3a	jne 0x24e	jump turned round	PASS with object
+00bd3070	00ba9830	ef	mov eax, dword ptr [edi + 8]	offset + 4	PASS with object
+00bd3070	00ba9830	9f	je 0x1c0	jump turned round	PASS with object
+00bd3070	00ba9830	93	je 0x9a	jump turned round	PASS with object
+00bd3070	00ba9830	1f2	mov dword ptr [esi + 8], 0	store left out	PASS with object
+00bd3070	00ba9830	b	jne 0x1c	jump turned round	FAIL with object
+00bd3070	00ba9830	192	mov eax, dword ptr [ecx + 0x30]	offset + 4	PASS with object
+00bd3070	00ba9a70	1a3	mov eax, dword ptr [ecx + 0x1c]	offset + 4	PASS with object
+00bd3070	00ba9a70	204	je 0x222	jump turned round	PASS with object
+00bd3070	00ba9a70	212	mov edx, dword ptr [esi + 8]	offset + 4	PASS with object
+00bd3070	00ba9a70	114	mov edx, dword ptr [ecx + 0x2c]	offset + 4	PASS with object
+00bd3070	00ba9a70	32	sar edx, 3	number + 1	PASS with object
+00bd3070	00ba9a70	d0	ja 0x172	jump turned round	PASS with object
+005e4430	0042b040	1a	je 0x5c	jump turned round	FAIL with object
+005e4430	0042b040	2d	jne 0x34	jump turned round	FAIL with object
+005e4430	0042b040	3	cmp dword ptr [ebp + 8], 0	number + 1	FAIL with object
+005e4430	0042b040	34	and dword ptr [esi], 0	number + 1	PASS with object
+005e4430	0042b040	48	add eax, 4	number + 1	FAIL with object
+005e4430	0042b040	28	je 0x3a	jump turned round	FAIL with object
+00701750	00450e3a	14	je 0x22	jump turned round	FAIL with object
+00701750	00450e3a	24	mov dword ptr [esi + 4], eax	store left out	FAIL with object
+00701750	00450e3a	11	mov dword ptr [esi + 8], eax	store left out	PASS with object
+00701750	00450e3a	22	mov dword ptr [esi], eax	store left out	FAIL with object
+00701750	00450e3a	18	shl eax, 2	number + 1	FAIL with object
+00701750	004516e7	1f	mov dword ptr [esi + 4], eax	store left out	FAIL with object
+00701750	004538eb	13	push 5	number + 1	FAIL with object
+00701750	00700ae0	10d	cmp dword ptr [eax], 0x23	number + 1	PASS with object
+00701750	00700ae0	515	je 0x520	jump turned round	FAIL with object
+00701750	00700ae0	114	mov esi, dword ptr [eax + 4]	offset + 4	FAIL with object
+00701750	00700ae0	2f3	fld dword ptr [edx + eax + 8]	offset + 4	FAIL with object
+00701750	00700ae0	ed	je 0x12d	jump turned round	FAIL with object
+00701750	00700ae0	3f3	jl 0x3b0	jump turned round	FAIL with object
+0074ee90	0074e860	2ed	je 0x2f9	jump turned round	PASS with object
+0074ee90	0074e860	19e	mov ecx, dword ptr [eax + 0x70]	offset + 4	PASS with object
+0074ee90	0074e860	19b	mov eax, dword ptr [edi + 4]	offset + 4	PASS with object
+0074ee90	0074e860	3a2	jne 0x3ab	jump turned round	PASS with object
+0074ee90	0074e860	173	mov eax, dword ptr [esi + 4]	offset + 4	FAIL with object
+0074ee90	0074e860	389	je 0x397	jump turned round	PASS with object
+00761560	00761280	13c	jne 0x14a	jump turned round	FAIL with object
+00761560	00761280	239	mov al, byte ptr [edi + 3]	offset + 4	FAIL with object
+00761560	00761280	1c7	fadd dword ptr [esi + 4]	offset + 4	FAIL with object
+00761560	00761280	25	fld dword ptr [esi + 4]	offset + 4	FAIL with object
+00761560	00761280	2ca	jne 0x135	jump turned round	FAIL with object
+00761560	00761280	29d	mov byte ptr [esp + 0x9c], 1	number + 1	FAIL with object
+00830260	004978a0	49	jge 0x51	jump turned round	FAIL with object
+00830260	004978a0	1e	mov dword ptr [esi], ecx	store left out	PASS with object
+00830260	004978a0	3d	jne 0x65	jump turned round	FAIL with object
+00830260	004978a0	35	mov dword ptr [esi], ecx	store left out	FAIL with object
+# 2. changes in the text of the cured functions, for the ten tests that hold the text: row, file, line, old, new, result
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	52	meshes.reserve(4);	;	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	60	if (!loaded && begin_loading)	if (!(!loaded && begin_loading))	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	60	if (!loaded && begin_loading)	if (!loaded || begin_loading)	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	61	mesh_info->BeginLoading((unsigned long)-1, false, false);	;	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	61	mesh_info->BeginLoading((unsigned long)-1, false, false);	mesh_info->BeginLoading((unsigned long)-1, false, true);	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	81	if(!force_accurate&&IsToReduceLODForDummiesAndHelpers()) {	if(!(!force_accurate&&IsToReduceLODForDummiesAndHelpers())) {	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	83	if(GetParentThing().PeekTC(&ptc_anim)) {	if(!(GetParentThing().PeekTC(&ptc_anim))) {	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	88	GetAllMeshes(meshes_used);	;	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	89	if(flags&8)std::sort(meshes_used.begin(),meshes_used.end(),CSortPrimaryMeshesFirst());	;	NO COMPILE
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	94	if(mesh_info.Index!=0) {	if(!(mesh_info.Index!=0)) {	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	97	if(!IsResourcesLoadedForMesh(mesh_info,start_loading)&&return_if_not_loaded)return false;	if(!IsResourcesLoadedForMesh(mesh_info,start_loading)&&return_if_not_loaded)return true;	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	99	GetMeshObject(mesh_info,interpolate,object);	;	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	100	if(object.HasHelperPoint(name)) {	if(!(object.HasHelperPoint(name))) {	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	101	if(n>=object.GetNoHelperPoints(name))return false;	if(n>=object.GetNoHelperPoints(name))return true;	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	102	if(object.IsAnimated()&&!ignore_animation) {	if(!(object.IsAnimated()&&!ignore_animation)) {	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	103	if(reduced_lod)point=GetRenderPositionForThing(GetParentThing(),1.0f);	;	NO COMPILE
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	106	GetAnims(anims);	;	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	111	return true;	return false;	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	114	++it;	--it;	FAIL
+004c1060	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	116	return false;	return true;	FAIL
+004ff920	CThingSearchTools.h	857	GetAllThingMapsInArea(area,const_cast<std::vector<NThingMap::CThingMap*>&>(AreaMaps));	;	FAIL
+004ff920	CThingSearchTools.h	858	++NoLookups;	--NoLookups;	FAIL
+004ff920	CThingSearchTools.h	860	++SearchID;	--SearchID;	FAIL
+004ff920	CThingSearchTools.h	866	if(clipped_area.TLX==clipped_area.BRX || clipped_area.BRY==clipped_area.TLY)	if(!(clipped_area.TLX==clipped_area.BRX || clipped_area.BRY==clipped_area.TLY))	FAIL
+004ff920	CThingSearchTools.h	873	if(pmapwho->GetSearchID()<SearchID) {	if(!(pmapwho->GetSearchID()<SearchID)) {	FAIL
+004ff920	CThingSearchTools.h	874	pmapwho->SetSearchID(SearchID);	;	FAIL
+004ff920	CThingSearchTools.h	876	if((loop_thing->GetTypeFlags()&flags)==flags) {	if(!((loop_thing->GetTypeFlags()&flags)==flags)) {	FAIL
+004ff920	CThingSearchTools.h	878	if(filter_func(*tthing) && op_func(*tthing))	if(!(filter_func(*tthing) && op_func(*tthing)))	FAIL
+004ff920	CThingSearchTools.h	878	if(filter_func(*tthing) && op_func(*tthing))	if(filter_func(*tthing) || op_func(*tthing))	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	153	RefreshActiveWeaponData();	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	156	if (ParentThing->PeekTC(&hero) && !hero->WeaponsUsable)	if (!(ParentThing->PeekTC(&hero) && !hero->WeaponsUsable))	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	156	if (ParentThing->PeekTC(&hero) && !hero->WeaponsUsable)	if (ParentThing->PeekTC(&hero) || !hero->WeaponsUsable)	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	158	for (unsigned long i = 0; i < items.size(); ++i) {	for (unsigned long i = 1; i < items.size(); ++i) {	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	163	if (IS_THING_ALIVE(PActiveMeleeWeapon) && defIndex == PActiveMeleeWeapon.Get()->GetDefGlobalIndex()) {	if (!(IS_THING_ALIVE(PActiveMeleeWeapon) && defIndex == PActiveMeleeWeapon.Get()->GetDefGlobalIndex())) {	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	163	if (IS_THING_ALIVE(PActiveMeleeWeapon) && defIndex == PActiveMeleeWeapon.Get()->GetDefGlobalIndex()) {	if (IS_THING_ALIVE(PActiveMeleeWeapon) && defIndex != PActiveMeleeWeapon.Get()->GetDefGlobalIndex()) {	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	163	if (IS_THING_ALIVE(PActiveMeleeWeapon) && defIndex == PActiveMeleeWeapon.Get()->GetDefGlobalIndex()) {	if (IS_THING_ALIVE(PActiveMeleeWeapon) || defIndex == PActiveMeleeWeapon.Get()->GetDefGlobalIndex()) {	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	164	list->SetDefaultChild(offset + i);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	164	list->SetDefaultChild(offset + i);	list->SetDefaultChild(offset - i);	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	167	if (CTCInventoryItem::GetEngineGraphic(defIndex).BankIndex != 0) {	if (!(CTCInventoryItem::GetEngineGraphic(defIndex).BankIndex != 0)) {	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	168	CCountedPointer<NUISystem::CComponent> icon(manager->CreateComponent("UI_ASSIGNED_WEAPON_ICON", false));	CCountedPointer<NUISystem::CComponent> icon(manager->CreateComponent("UI_ASSIGNED_WEAPON_ICON", true));	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	170	entry->AddChild(icon);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	173	} else if (IS_THING_ALIVE(PActiveRangedWeapon) && defIndex == PActiveRangedWeapon.Get()->GetDefGlobalIndex()) {	} else if (!(IS_THING_ALIVE(PActiveRangedWeapon) && defIndex == PActiveRangedWeapon.Get()->GetDefGlobalIndex())) {	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	173	} else if (IS_THING_ALIVE(PActiveRangedWeapon) && defIndex == PActiveRangedWeapon.Get()->GetDefGlobalIndex()) {	} else if (IS_THING_ALIVE(PActiveRangedWeapon) && defIndex != PActiveRangedWeapon.Get()->GetDefGlobalIndex()) {	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	173	} else if (IS_THING_ALIVE(PActiveRangedWeapon) && defIndex == PActiveRangedWeapon.Get()->GetDefGlobalIndex()) {	} else if (IS_THING_ALIVE(PActiveRangedWeapon) || defIndex == PActiveRangedWeapon.Get()->GetDefGlobalIndex()) {	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	176	list->SetDefaultChild(offset + i);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	176	list->SetDefaultChild(offset + i);	list->SetDefaultChild(offset - i);	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	177	if (CTCInventoryItem::GetEngineGraphic(defIndex).BankIndex != 0) {	if (!(CTCInventoryItem::GetEngineGraphic(defIndex).BankIndex != 0)) {	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	178	CCountedPointer<NUISystem::CComponent> icon(manager->CreateComponent("UI_ASSIGNED_WEAPON_ICON", false));	CCountedPointer<NUISystem::CComponent> icon(manager->CreateComponent("UI_ASSIGNED_WEAPON_ICON", true));	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	180	entry->AddChild(icon);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	188	addMesh->UIActionParams.push_back(new NUISystem::CActionParamSLONG(defIndex));	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	189	addMesh->AddParam(entry.Get(), addMesh);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	191	addMesh->UIActionParams.push_back(new NUISystem::CActionParamString(modelName));	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	192	entry->AddActionOnSelected(addMesh);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	196	removeMesh->AddParam(entry.Get(), removeMesh);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	197	menuEntry->AddActionOnUnselected(removeMesh);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	201	loadDescription->UIActionParams.push_back(new NUISystem::CActionParamSLONG(defIndex));	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	202	loadDescription->AddParam(viewport, loadDescription);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	203	loadDescription->AddParam(entry.Get(), loadDescription);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	204	entry->AddActionOnSelected(loadDescription);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	207	unloadDescription->AddParam(entry.Get(), unloadDescription);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	208	menuEntry->AddActionOnUnselected(unloadDescription);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	212	loadName->UIActionParams.push_back(new NUISystem::CActionParamSLONG(defIndex));	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	213	loadName->AddParam(entry.Get(), loadName);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	214	loadName->UIActionParams.push_back(new NUISystem::CActionParamCCountedPointer<NUISystem::CComponent>(title));	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	215	loadName->UIActionParams.push_back(new NUISystem::CActionParamCCountedPointer<NUISystem::CComponent>(augmentationEntry));	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	216	loadName->UIActionParams.push_back(new NUISystem::CActionParamEBOOL(weaponsUsable));	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	217	loadName->UIActionParams.push_back(new NUISystem::CActionParamCCountedPointer<NUISystem::CComponent>(wieldEntry));	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	218	menuEntry->AddActionOnVisible(loadName);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	219	list->AddScrollingChildAndSetOffsets(entry);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	220	menuEntry->AddThingActionParam(defIndex);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	221	menuEntry->AddUIActionParam(entry.Get());	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	581	if (items.empty())	if (!(items.empty()))	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	584	GetDefinitionManager().GetDef(items[0].first, &def);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	586	def->GetSubDef(&weaponDef);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	587	if (CTCWeapon::IsMeleeWeaponClass(weaponDef->Class)) {	if (!(CTCWeapon::IsMeleeWeaponClass(weaponDef->Class))) {	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	591	for (unsigned long i = 0; i < items.size(); ++i) {	for (unsigned long i = 1; i < items.size(); ++i) {	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	593	GetDefinitionManager().GetDef(items[i].first, &itemDef);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	595	itemDef->GetSubDef(&itemWeaponDef);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	596	if (itemWeaponDef->Class == WC_LIGHT)	if (!(itemWeaponDef->Class == WC_LIGHT))	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	596	if (itemWeaponDef->Class == WC_LIGHT)	if (itemWeaponDef->Class != WC_LIGHT)	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	597	lightItems.push_back(items[i]);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	599	otherItems.push_back(items[i]);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	603	FinalConstructWeaponItemEntries(lightItems, list, augmentationEntry, parent, manager, viewport, miscDef, damage, title, wieldEntry, 0);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	605	lightItems.size());	;	NO COMPILE
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	611	for (unsigned long i = 0; i < items.size(); ++i) {	for (unsigned long i = 1; i < items.size(); ++i) {	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	613	GetDefinitionManager().GetDef(items[i].first, &itemDef);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	615	itemDef->GetSubDef(&itemWeaponDef);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	616	if (itemWeaponDef->Type == 3)	if (!(itemWeaponDef->Type == 3))	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	616	if (itemWeaponDef->Type == 3)	if (itemWeaponDef->Type != 3)	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	617	typeItems.push_back(items[i]);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	619	otherItems.push_back(items[i]);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	623	FinalConstructWeaponItemEntries(typeItems, list, augmentationEntry, parent, manager, viewport, miscDef, damage, title, wieldEntry, 0);	;	FAIL
+005c66b2	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	625	otherItems.size());	;	NO COMPILE
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	245	RefreshActiveWeaponData();	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	249	if (ParentThing->PeekTC(&hero) && !hero->WeaponsUsable)	if (!(ParentThing->PeekTC(&hero) && !hero->WeaponsUsable))	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	249	if (ParentThing->PeekTC(&hero) && !hero->WeaponsUsable)	if (ParentThing->PeekTC(&hero) || !hero->WeaponsUsable)	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	251	for (unsigned long i = 0; i < items.size(); ++i) {	for (unsigned long i = 1; i < items.size(); ++i) {	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	254	GetDefinitionManager().GetDef(defIndex, &def);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	256	def->GetSubDef(&weaponDef);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	258	if (CTCWeapon::IsMeleeWeaponClass(weaponDef->Class))	if (!(CTCWeapon::IsMeleeWeaponClass(weaponDef->Class)))	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	265	if (IS_THING_ALIVE(PActiveMeleeWeapon) && defIndex == PActiveMeleeWeapon.Get()->GetDefGlobalIndex()) {	if (!(IS_THING_ALIVE(PActiveMeleeWeapon) && defIndex == PActiveMeleeWeapon.Get()->GetDefGlobalIndex())) {	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	265	if (IS_THING_ALIVE(PActiveMeleeWeapon) && defIndex == PActiveMeleeWeapon.Get()->GetDefGlobalIndex()) {	if (IS_THING_ALIVE(PActiveMeleeWeapon) && defIndex != PActiveMeleeWeapon.Get()->GetDefGlobalIndex()) {	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	265	if (IS_THING_ALIVE(PActiveMeleeWeapon) && defIndex == PActiveMeleeWeapon.Get()->GetDefGlobalIndex()) {	if (IS_THING_ALIVE(PActiveMeleeWeapon) || defIndex == PActiveMeleeWeapon.Get()->GetDefGlobalIndex()) {	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	266	list->SetDefaultChild(offset + i);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	266	list->SetDefaultChild(offset + i);	list->SetDefaultChild(offset - i);	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	269	if (CTCInventoryItem::GetEngineGraphic(defIndex).BankIndex != 0) {	if (!(CTCInventoryItem::GetEngineGraphic(defIndex).BankIndex != 0)) {	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	270	CCountedPointer<NUISystem::CComponent> icon(manager->CreateComponent("UI_ASSIGNED_WEAPON_ICON", false));	CCountedPointer<NUISystem::CComponent> icon(manager->CreateComponent("UI_ASSIGNED_WEAPON_ICON", true));	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	272	entry->AddChild(icon);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	275	} else if (IS_THING_ALIVE(PActiveRangedWeapon) && defIndex == PActiveRangedWeapon.Get()->GetDefGlobalIndex()) {	} else if (!(IS_THING_ALIVE(PActiveRangedWeapon) && defIndex == PActiveRangedWeapon.Get()->GetDefGlobalIndex())) {	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	275	} else if (IS_THING_ALIVE(PActiveRangedWeapon) && defIndex == PActiveRangedWeapon.Get()->GetDefGlobalIndex()) {	} else if (IS_THING_ALIVE(PActiveRangedWeapon) && defIndex != PActiveRangedWeapon.Get()->GetDefGlobalIndex()) {	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	275	} else if (IS_THING_ALIVE(PActiveRangedWeapon) && defIndex == PActiveRangedWeapon.Get()->GetDefGlobalIndex()) {	} else if (IS_THING_ALIVE(PActiveRangedWeapon) || defIndex == PActiveRangedWeapon.Get()->GetDefGlobalIndex()) {	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	278	list->SetDefaultChild(offset + i);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	278	list->SetDefaultChild(offset + i);	list->SetDefaultChild(offset - i);	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	279	if (CTCInventoryItem::GetEngineGraphic(defIndex).BankIndex != 0) {	if (!(CTCInventoryItem::GetEngineGraphic(defIndex).BankIndex != 0)) {	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	280	CCountedPointer<NUISystem::CComponent> icon(manager->CreateComponent("UI_ASSIGNED_WEAPON_ICON", false));	CCountedPointer<NUISystem::CComponent> icon(manager->CreateComponent("UI_ASSIGNED_WEAPON_ICON", true));	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	282	entry->AddChild(icon);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	291	addMesh->UIActionParams.push_back(new NUISystem::CActionParamSLONG(defIndex));	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	292	addMesh->AddParam(entry.Get(), addMesh);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	294	addMesh->UIActionParams.push_back(new NUISystem::CActionParamString(modelName));	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	295	addMesh->AddParam(uiFrame, addMesh);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	296	entry->AddActionOnSelected(addMesh);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	300	removeMesh->AddParam(entry.Get(), removeMesh);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	301	menuEntry->AddActionOnUnselected(removeMesh);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	305	loadDescription->UIActionParams.push_back(new NUISystem::CActionParamSLONG(defIndex));	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	306	loadDescription->AddParam(viewport, loadDescription);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	307	loadDescription->AddParam(entry.Get(), loadDescription);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	308	loadDescription->AddParam(uiFrame, loadDescription);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	309	entry->AddActionOnSelected(loadDescription);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	312	unloadDescription->AddParam(entry.Get(), unloadDescription);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	313	menuEntry->AddActionOnUnselected(unloadDescription);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	317	loadName->UIActionParams.push_back(new NUISystem::CActionParamSLONG(defIndex));	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	318	loadName->AddParam(entry.Get(), loadName);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	319	loadName->UIActionParams.push_back(new NUISystem::CActionParamCCountedPointer<NUISystem::CComponent>(title));	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	320	loadName->UIActionParams.push_back(new NUISystem::CActionParamCCountedPointer<NUISystem::CComponent>(augmentationEntry));	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	321	loadName->UIActionParams.push_back(new NUISystem::CActionParamEBOOL(weaponsUsable));	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	322	loadName->UIActionParams.push_back(new NUISystem::CActionParamCCountedPointer<NUISystem::CComponent>(wieldEntry));	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	323	loadName->AddParam(uiFrame, loadName);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	324	menuEntry->AddActionOnVisible(loadName);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	325	list->AddScrollingChildAndSetOffsets(entry);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	326	menuEntry->AddThingActionParam(defIndex);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	327	menuEntry->AddUIActionParam(entry.Get());	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	636	if (items.empty())	if (!(items.empty()))	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	639	GetDefinitionManager().GetDef(items[0].first, &def);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	641	def->GetSubDef(&weaponDef);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	642	if (CTCWeapon::IsMeleeWeaponClass(weaponDef->Class)) {	if (!(CTCWeapon::IsMeleeWeaponClass(weaponDef->Class))) {	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	646	for (unsigned long i = 0; i < items.size(); ++i) {	for (unsigned long i = 1; i < items.size(); ++i) {	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	648	GetDefinitionManager().GetDef(items[i].first, &itemDef);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	650	itemDef->GetSubDef(&itemWeaponDef);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	651	if (itemWeaponDef->Class == WC_LIGHT)	if (!(itemWeaponDef->Class == WC_LIGHT))	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	651	if (itemWeaponDef->Class == WC_LIGHT)	if (itemWeaponDef->Class != WC_LIGHT)	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	652	lightItems.push_back(items[i]);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	654	otherItems.push_back(items[i]);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	658	FinalConstructWeaponItemEntriesPC(lightItems, list, augmentationEntry, parent, manager, viewport, miscDef, damage, title, wieldEntry, 0);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	660	lightItems.size());	;	NO COMPILE
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	666	for (unsigned long i = 0; i < items.size(); ++i) {	for (unsigned long i = 1; i < items.size(); ++i) {	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	668	GetDefinitionManager().GetDef(items[i].first, &itemDef);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	670	itemDef->GetSubDef(&itemWeaponDef);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	671	if (itemWeaponDef->Type == 3)	if (!(itemWeaponDef->Type == 3))	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	671	if (itemWeaponDef->Type == 3)	if (itemWeaponDef->Type != 3)	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	672	typeItems.push_back(items[i]);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	674	otherItems.push_back(items[i]);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	678	FinalConstructWeaponItemEntriesPC(typeItems, list, augmentationEntry, parent, manager, viewport, miscDef, damage, title, wieldEntry, 0);	;	FAIL
+005c8176	CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp	680	otherItems.size());	;	NO COMPILE
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	168	if (!ParentThing->GetTC(&inventory))	if (!(!ParentThing->GetTC(&inventory)))	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	170	inventory->ItemsMenuEntries.clear();	;	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	171	inventory->AssignedIcons.clear();	;	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	179	inventory->GetAllItems(allItems);	;	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	180	count = 0;	count = 1;	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	181	for (unsigned long i = 0; i < allItems.size(); ++i) {	for (unsigned long i = 1; i < allItems.size(); ++i) {	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	183	GetDefinitionManager().GetDef(allItems[i].first, &itemDef);	;	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	186	if (itemDef->GetSubDef(&expressionSubDef)) {	if (!(itemDef->GetSubDef(&expressionSubDef))) {	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	187	if (GetDefinitionManager().GetDef(expressionSubDef->ExpressionDef, &expressionDef)) {	if (!(GetDefinitionManager().GetDef(expressionSubDef->ExpressionDef, &expressionDef))) {	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	195	++count;	--count;	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	201	NUISystem::CList* subList = static_cast<NUISystem::CList*>(ui->CreateComponent("UI_SUB_LIST", false));	NUISystem::CList* subList = static_cast<NUISystem::CList*>(ui->CreateComponent("UI_SUB_LIST", true));	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	204	CCountedPointer<NUISystem::CComponent> back(ui->CreateComponent("UI_BACK_FOR_LIST", false));	CCountedPointer<NUISystem::CComponent> back(ui->CreateComponent("UI_BACK_FOR_LIST", true));	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	205	CCountedPointer<NUISystem::CComponent> select(ui->CreateComponent("UI_SELECT_FOR_LIST", false));	CCountedPointer<NUISystem::CComponent> select(ui->CreateComponent("UI_SELECT_FOR_LIST", true));	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	206	subList->AddNonScrollingChild(back);	;	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	207	subList->AddNonScrollingChild(select);	;	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	208	CCountedPointer<NUISystem::CComponent> title(ui->CreateComponent("UI_EXPRESSIONS_TITLE", false));	CCountedPointer<NUISystem::CComponent> title(ui->CreateComponent("UI_EXPRESSIONS_TITLE", true));	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	209	title->SetName(TITLE_NAME);	;	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	210	subList->AddNonScrollingChild(title);	;	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	211	subList->InitialiseOffsets(4);	;	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	216	ConstructExpressionCategoryList(categoryTitle, subList, socialItems, owner, "UI_RING_PIC_EXPR_SOCIAL", "TEXT_GUI_MENUGUIDE_SKILLS_EXPRESSIONS_SOCIAL");	;	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	218	ConstructExpressionCategoryList(categoryTitle, subList, renownItems, owner, "UI_RING_PIC_EXPR_RENOWN", "TEXT_GUI_MENUGUIDE_SKILLS_EXPRESSIONS_RENOWN");	;	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	220	ConstructExpressionCategoryList(categoryTitle, subList, alignmentItems, owner, "UI_RING_PIC_EXPR_ALIGNMENT", "TEXT_GUI_MENUGUIDE_SKILLS_EXPRESSIONS_ALIGNMENT");	;	FAIL
+005f519f	CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	222	ConstructExpressionCategoryList(categoryTitle, subList, stealthItems, owner, "UI_RING_PIC_EXPR_STEALTH", "TEXT_GUI_MENUGUIDE_SKILLS_EXPRESSIONS_STEALTH");	;	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	52	meshes.reserve(4);	;	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	60	if (!loaded && begin_loading)	if (!(!loaded && begin_loading))	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	60	if (!loaded && begin_loading)	if (!loaded || begin_loading)	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	61	mesh_info->BeginLoading((unsigned long)-1, false, false);	;	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	61	mesh_info->BeginLoading((unsigned long)-1, false, false);	mesh_info->BeginLoading((unsigned long)-1, false, true);	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	81	if(!force_accurate&&IsToReduceLODForDummiesAndHelpers()) {	if(!(!force_accurate&&IsToReduceLODForDummiesAndHelpers())) {	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	83	if(GetParentThing().PeekTC(&ptc_anim)) {	if(!(GetParentThing().PeekTC(&ptc_anim))) {	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	88	GetAllMeshes(meshes_used);	;	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	89	if(flags&8)std::sort(meshes_used.begin(),meshes_used.end(),CSortPrimaryMeshesFirst());	;	NO COMPILE
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	94	if(mesh_info.Index!=0) {	if(!(mesh_info.Index!=0)) {	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	97	if(!IsResourcesLoadedForMesh(mesh_info,start_loading)&&return_if_not_loaded)return false;	if(!IsResourcesLoadedForMesh(mesh_info,start_loading)&&return_if_not_loaded)return true;	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	99	GetMeshObject(mesh_info,interpolate,object);	;	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	100	if(object.HasHelperPoint(name)) {	if(!(object.HasHelperPoint(name))) {	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	101	if(n>=object.GetNoHelperPoints(name))return false;	if(n>=object.GetNoHelperPoints(name))return true;	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	102	if(object.IsAnimated()&&!ignore_animation) {	if(!(object.IsAnimated()&&!ignore_animation)) {	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	103	if(reduced_lod)point=GetRenderPositionForThing(GetParentThing(),1.0f);	;	NO COMPILE
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	106	GetAnims(anims);	;	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	111	return true;	return false;	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	114	++it;	--it;	FAIL
+004c10e0	NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp	116	return false;	return true;	FAIL
+005c66b2	fable_containers.h	1305	if(this->_M_finish!=this->_M_end_of_storage._M_data) {	if(!(this->_M_finish!=this->_M_end_of_storage._M_data)) {	FAIL
+005c66b2	fable_containers.h	1309	_Construct(this->_M_finish,x);	;	FAIL
+005c66b2	fable_containers.h	1311	++this->_M_finish;	--this->_M_finish;	FAIL
+005c8176	fable_containers.h	1305	if(this->_M_finish!=this->_M_end_of_storage._M_data) {	if(!(this->_M_finish!=this->_M_end_of_storage._M_data)) {	FAIL
+005c8176	fable_containers.h	1309	_Construct(this->_M_finish,x);	;	FAIL
+005c8176	fable_containers.h	1311	++this->_M_finish;	--this->_M_finish;	FAIL

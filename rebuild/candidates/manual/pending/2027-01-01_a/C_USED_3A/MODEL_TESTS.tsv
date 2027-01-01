@@ -1,0 +1,5 @@
+# address	test	why
+005c4f42	HEAD	the row takes its own function, which does not change, from the unit in 0x005C3E91; the test holds its own copy of it
+005c574e	HEAD	the row takes its own function, which does not change, from the unit in 0x005C3E91; the test holds its own copy of it
+005c5f11	HEAD	the row takes its own function, which does not change, from the unit in 0x005C3E91; the test holds its own copy of it
+0087e5c0	HEAD	text and own function unchanged; the file that the row includes changes; the test holds its own copy

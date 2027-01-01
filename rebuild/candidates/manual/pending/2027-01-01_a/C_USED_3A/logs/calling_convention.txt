@@ -1,0 +1,66 @@
+## 005f519f
+   called 005f7acc | YI equal | before absent | ??$__find@PAW4EHeroAbility@@W41@@std@@YIPAW4EHeroAbility@@PAW41@0ABW41@ABUrandom_access_iterator_tag@0@@Z
+   called 005f79bd | YI equal | before YI called | ??$__uninitialized_copy@PAW4EHeroAbility@@PAW41@@std@@YIPAW4EHeroAbility@@PAW41@00ABU__false_type@0@@Z
+   called 005f8150 | YI equal | before absent | ??$find@PAW4EHeroAbility@@W41@@std@@YIPAW4EHeroAbility@@PAW41@0ABW41@@Z
+   called 005f8220 | YI equal | before YI called | ??$uninitialized_fill_n@PAW4EHeroAbility@@IW41@@std@@YIPAW4EHeroAbility@@PAW41@IABW41@@Z
+   called 00405f00 | YI not in the object or no home | before YI called | ?GFIntToWideString@@YI?AVCWideString@@J@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Construct@U?$pair@JJ@std@@U12@@std@@YIXPAU?$pair@JJ@0@ABU10@@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Construct@W4EHeroAbility@@W41@@std@@YIXPAW4EHeroAbility@@ABW41@@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Destroy@PAU?$pair@JJ@std@@@std@@YIXPAU?$pair@JJ@0@0@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Destroy@PAW4EHeroAbility@@@std@@YIXPAW4EHeroAbility@@0@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Destroy@U?$pair@JJ@std@@@std@@YIXPAU?$pair@JJ@0@@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Destroy@W4EHeroAbility@@@std@@YIXPAW4EHeroAbility@@@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy@PAU?$pair@JJ@std@@U12@@std@@YIXPAU?$pair@JJ@0@00@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy@PAW4EHeroAbility@@W41@@std@@YIXPAW4EHeroAbility@@00@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy_aux@PAU?$pair@JJ@std@@@std@@YIXPAU?$pair@JJ@0@0ABU__false_type@0@@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy_aux@PAW4EHeroAbility@@@std@@YIXPAW4EHeroAbility@@0ABU__false_type@0@@Z
+   not called | YI not in the object or no home | before YA not called | ??$__uninitialized_fill_n@PAW4EHeroAbility@@IW41@@std@@YIPAW4EHeroAbility@@PAW41@IABW41@ABU__false_type@0@@Z
+   not called | YI not in the object or no home | before YA not called | ??$max@I@std@@YIABIABI0@Z
+## 00701750
+   called 0045efe5 | YI not in the object or no home | before absent | ??$__uninitialized_copy@PBMPAM@std@@YIPAMPBM0PAMABU__true_type@0@@Z
+   called 0043e060 | YI equal | before YA not called | ??$fill_n@PAMIM@std@@YIPAMPAMIABM@Z
+   not called | YI equal | before absent | ??$GFLimitReturn@M@@YIABMABM00@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Destroy@PAM@std@@YIXPAM0@Z
+   not called | YA not in the object or no home | before absent | ??$_Is_POD@M@std@@YA?AU__true_type@0@PAM@Z
+   not called | YI not in the object or no home | before absent | ??$__copy_ptrs@PBMPAM@std@@YIPAMPBM0PAMABU__true_type@0@@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy@PAMM@std@@YIXPAM00@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy_aux@PAM@std@@YIXPAM0ABU__true_type@0@@Z
+   not called | YI not in the object or no home | before YA not called | ??$__uninitialized_fill_n@PAMIM@std@@YIPAMPAMIABMABU__true_type@0@@Z
+   not called | YI not in the object or no home | before YA not called | ??$uninitialized_fill_n@PAMIM@std@@YIPAMPAMIABM@Z
+   not called | YI equal | before absent | ?__copy_trivial@std@@YIPAXPBX0PAX@Z
+   not called | YA not in the object or no home | before absent | ?__stl_throw_out_of_range@std@@YAXPBD@Z
+## 0050a650
+   called 0050d600 | YI equal | before YA not called | ??$__uninitialized_copy@PAVC2DBoxF@@PAV1@@std@@YIPAVC2DBoxF@@PAV1@00ABU__false_type@0@@Z
+   called 00510fe0 | YI equal | before YA not called | ??$__uninitialized_copy@PAVCNavigationPosition@@PAV1@@std@@YIPAVCNavigationPosition@@PAV1@00ABU__false_type@0@@Z
+   called 0050d640 | YI equal | before YA not called | ??$__uninitialized_fill_n@PAVC2DBoxF@@IV1@@std@@YIPAVC2DBoxF@@PAV1@IABV1@ABU__false_type@0@@Z
+   not called | YI not in the object or no home | before YI not called | ??$GFFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@YI?AV?$CFilter_Bind2@VCThingFilte
+   not called | YI not in the object or no home | before YI not called | ??$GFFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@YI?AV?$CFilter_Bind3@
+   not called | YI not in the object or no home | before YA not called | ??$_Construct@PBVCTCCreatureGenerator@@PBV1@@std@@YIXPAPBVCTCCreatureGenerator@@ABQBV1@@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Construct@PBVCThing@@PBV1@@std@@YIXPAPBVCThing@@ABQBV1@@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Construct@VC2DBoxF@@V1@@std@@YIXPAVC2DBoxF@@ABV1@@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Construct@VCNavigationPosition@@V1@@std@@YIXPAVCNavigationPosition@@ABV1@@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Destroy@PAPAVCThingMap@NThingMap@@@std@@YIXPAPAVCThingMap@NThingMap@@0@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Destroy@PAPBVCTCCreatureGenerator@@@std@@YIXPAPBVCTCCreatureGenerator@@0@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Destroy@PAPBVCThing@@@std@@YIXPAPBVCThing@@0@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Destroy@PAVC2DBoxF@@@std@@YIXPAVC2DBoxF@@0@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Destroy@PAVCNavigationPosition@@@std@@YIXPAVCNavigationPosition@@0@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Destroy@VC2DBoxF@@@std@@YIXPAVC2DBoxF@@@Z
+   not called | YI not in the object or no home | before YA not called | ??$_Destroy@VCNavigationPosition@@@std@@YIXPAVCNavigationPosition@@@Z
+   not called | YI not in the object or no home | before YA not called | ??$__copy_ptrs@PAPAVCThingMap@NThingMap@@PAPAV12@@std@@YIPAPAVCThingMap@NThingMap@@PAPAV12@00ABU__true_type@0@@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy@PAPAVCThingMap@NThingMap@@PAV12@@std@@YIXPAPAVCThingMap@NThingMap@@00@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy@PAPBVCTCCreatureGenerator@@PBV1@@std@@YIXPAPBVCTCCreatureGenerator@@00@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy@PAPBVCThing@@PBV1@@std@@YIXPAPBVCThing@@00@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy@PAVC2DBoxF@@V1@@std@@YIXPAVC2DBoxF@@00@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy@PAVCNavigationPosition@@V1@@std@@YIXPAVCNavigationPosition@@00@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy_aux@PAPAVCThingMap@NThingMap@@@std@@YIXPAPAVCThingMap@NThingMap@@0ABU__true_type@0@@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy_aux@PAPBVCTCCreatureGenerator@@@std@@YIXPAPBVCTCCreatureGenerator@@0ABU__true_type@0@@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy_aux@PAPBVCThing@@@std@@YIXPAPBVCThing@@0ABU__true_type@0@@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy_aux@PAVC2DBoxF@@@std@@YIXPAVC2DBoxF@@0ABU__false_type@0@@Z
+   not called | YI not in the object or no home | before YA not called | ??$__destroy_aux@PAVCNavigationPosition@@@std@@YIXPAVCNavigationPosition@@0ABU__false_type@0@@Z
+   not called | YI not in the object or no home | before YA not called | ??$__uninitialized_fill_n@PAVCNavigationPosition@@IV1@@std@@YIPAVCNavigationPosition@@PAV1@IABV1@ABU__false_type@0@@Z
+   not called | YI not in the object or no home | before YA not called | ??$fill_n@PAPBVCTCCreatureGenerator@@IPBV1@@std@@YIPAPBVCTCCreatureGenerator@@PAPBV1@IABQBV1@@Z
+   not called | YI not in the object or no home | before YA not called | ??$fill_n@PAPBVCThing@@IPBV1@@std@@YIPAPBVCThing@@PAPBV1@IABQBV1@@Z
+   not called | YI not in the object or no home | before YA not called | ??$max@I@std@@YIABIABI0@Z
+   not called | YI equal | before YI not called | ?GFFloatToLongCeil@@YIJM@Z
+   not called | YI equal | before YA not called | ?__copy_trivial@std@@YIPAXPBX0PAX@Z
+   not called | YA not in the object or no home | before YA not called | ?__stl_throw_out_of_range@std@@YAXPBD@Z

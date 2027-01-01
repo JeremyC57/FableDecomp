@@ -1,0 +1,5 @@
+owner	target	X	P	reason
+00ac8540	00ac8170	-	-	open, C_USED_3B: the copy of COptimisedPrimitive::PaintSegment sets only the first face; 6b stops the cured row at its copy of 0042ab73 (62 bytes, used, not the home's 23)
+00a91640	00a97ab0 00a97ce0	-	-	as at HEAD: two growth copies differ in form from their homes, same work by reading, reached by no own function; the tried forms stand in the README
+00cab370	00ca7780	-	-	open, C_USED_3B: the copy of ~CUnknown calls ~CMyBaseObject 00cacaf0 under the name ??1CBaseObject@@QAE@XZ, which has no address
+00cac070	00ca7780	-	-	open, C_USED_3B: the copy of ~CUnknown calls ~CMyBaseObject 00cacaf0 under the name ??1CBaseObject@@QAE@XZ, which has no address

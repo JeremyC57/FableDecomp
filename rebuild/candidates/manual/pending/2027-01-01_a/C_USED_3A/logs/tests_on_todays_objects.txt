@@ -1,0 +1,40 @@
+# row	what the test runs	new	at the head	what the test says at the head
+0048e072	object	PASS	FAIL	
+004c1060	text	PASS	FAIL	exit 2: called: ?GetAllMeshes@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z / 
+004c10e0	text	PASS	FAIL	exit 2: called: ?GetAllMeshes@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z / 
+004ff920	text	PASS	FAIL	exit 2: called: ?GetFirstThingInRoughArea_Stub@@YAPAVCThingPhysical@@ABVC2DBoxI@@@Z / 
+0050a650	object	PASS	FAIL	exit 2: a function ran that no path of this test reaches / 
+00537776	object	PASS	FAIL	
+005379f5	object	PASS	FAIL	
+005c3e91	text	PASS	FAIL	exit 2: a function ran that no path of this test reaches / line 53: s->Text / line 53: s->Text / line 53: s->Text / line 53: s->Text / line 53: s->Text / 
+005c47d5	text	PASS	FAIL	exit 2: a function ran that no path of this test reaches / line 53: s->Text / line 53: s->Text / line 53: s->Text / line 53: s->Text / line 53: s->Text / 
+005c66b2	text	PASS	FAIL	exit 2: called: ?StandInBody@@YAXXZ / line 53: s->Text / line 53: s->Text / line 53: s->Text / line 53: s->Text / line 53: s->Text / 
+005c8176	text	PASS	FAIL	exit 2: called: ?StandInBody@@YAXXZ / line 53: s->Text / line 53: s->Text / line 53: s->Text / line 53: s->Text / line 53: s->Text / 
+005c8459	text	PASS	FAIL	exit 2: called: ?StandInBody@@YAXXZ / line 53: s->Text / line 53: s->Text / line 53: s->Text / line 53: s->Text / line 53: s->Text / 
+005c9a95	text	PASS	FAIL	exit 2: called: ?StandInBody@@YAXXZ / line 53: s->Text / line 53: s->Text / line 53: s->Text / line 53: s->Text / line 53: s->Text / 
+005e4430	object	PASS	FAIL	
+005f519f	text	PASS	FAIL	exit 1: line 126: got == g_made[2].Object && count == want && g_cleared == 17 / turn 0: , not make 2 UI_SUB_LIST / line 129: carried > 3000 && empty > 100 / 005f519f_TEST FAIL / 
+006fb640	object	PASS	FAIL	
+00701750	object	PASS	FAIL	exit 2: a function ran that no path of this test reaches / 
+00744fb0	object	PASS	FAIL	exit 2: called: ?StatGetInterfaceType@CTCNoise@@SI?AW4ETCInterfaceType@@XZ / 
+0074ee90	object	PASS	FAIL	
+00752e00	object	PASS	FAIL	exit 2: called: ?IsAbleToTurnDaBody@CTCLook@@ABE_NXZ / 
+00761560	object	PASS	FAIL	exit 2: called: ?GetAccurateMagnitude@C3DVector@@QBEMXZ / 
+00761b50	object	PASS	FAIL	exit 2: called: ??RCIsShapeTrack@NShape@@QBE_NV?$CCountedPointer@VCShape@NShape@@@@@Z / 
+0076d4f0	object	PASS	FAIL	exit 2: called: ?FindEnemyTC_0076cfe0@@YAPBVCTCEnemy@@ABVCThing@@_N@Z / 
+0082cee0	object	PASS	FAIL	exit 2: called: ??4CMinimapData@@QAEAAV0@ABV0@@Z / 
+00830260	object	PASS	FAIL	
+00834530	object	PASS	LINK_FAIL	
+00841fc0	object	PASS	FAIL	exit 2: called: ?_M_assign_dispatch@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0ABU__false_type@2@@Z / 
+0087cdf0	object	PASS	FAIL	
+0087cec0	object	PASS	FAIL	
+008f2280	object	PASS	LINK_FAIL	does not link, open name "void __cdecl std::advance<class CCard * *,unsigned int>(class CCard * * &,unsigned int)" (??$advance@PAPAVCCard@@I@std@@YAXAAPAPAVCCard@@I@Z) referenced in function "public: void __thiscall std::vect; doe
+0091e750	object	PASS	FAIL	exit 2: called: ?EventSink_91e750@@YAJPBXJ@Z / 
+0095ab50	object	PASS	FAIL	exit 2: called: ?FindFirstInArea@CThingSearchTools@@QBEPAVCThing@@ABVC2DBoxI@@PBX@Z / 
+00a3d3e0	object	PASS	FAIL	exit 2: called: ??4C3DAnimationStateAlpha@@QAEAAV0@ABV0@@Z / 
+00a91640	object	PASS	LINK_FAIL	does not link, open name "void __fastcall std::__destroy_aux<class C3DVector *>(class C3DVector *,class C3DVector *,struct std::__false_type const &)" (??$__destroy_aux@PAVC3DVector@@@std@@YIXPAVC3DVector@@0ABU__false_type@0@; doe
+00b812f0	object	PASS	LINK_FAIL	does not link, open name "class CEngineCamera * g_pEngineCamera" (?g_pEngineCamera@@3PAVCEngineCamera@@A) referenced in function "protected: float __thiscall CEngineClothSimulationMeshBase::CalculateFadeOut(class C3DVector co
+00b814b0	object	PASS	FAIL	
+00b81640	object	PASS	FAIL	
+00b94540	object	PASS	FAIL	exit 1: check failed at line 132 (run 8) / 00b94540_TEST FAIL / 
+00bd3070	object	PASS	LINK_FAIL	does not link, open name "class CEnginePrimitiveRenderer * g_pEnginePrimitiveRenderer" (?g_pEnginePrimitiveRenderer@@3PAVCEnginePrimitiveRenderer@@A) referenced in function "public: static class CTexture const * __fastcall CE
