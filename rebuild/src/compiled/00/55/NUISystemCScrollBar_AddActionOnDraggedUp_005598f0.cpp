@@ -84,6 +84,7 @@ public:
         __n->_M_prev = __n;
         _M_node._M_data = __n;
     }
+    ~_List_base();                                   // 0x005357E0 for CCountedPointer<NUISystem::CAction>: clear(), then the sentinel is freed
     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_node;
 };
 

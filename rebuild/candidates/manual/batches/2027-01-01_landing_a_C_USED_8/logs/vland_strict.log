@@ -1,0 +1,45 @@
+addr       parity           behav  name
+00532d00   RELOCATION_MATCH PASS   AddActionOnDesctruction
+0053e2a0   RELOCATION_MATCH PASS   AddActionOnUnselected
+0053e450   RELOCATION_MATCH PASS   AddPreAction
+00559490   RELOCATION_MATCH PASS   AddActionOnLeftClickedUnder
+0055aa80   RELOCATION_MATCH PASS   AddActionOnDropped
+0055b5b0   RELOCATION_MATCH PASS   AddActionOnLeftUnclicked
+
+WINS: 6
+  00532d00 RELOCATION_MATCH NUISystem::CComponent::?AddActionOnDesctruction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0053e2a0 RELOCATION_MATCH NUISystem::CMenuEntry::?AddActionOnUnselected@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0053e450 RELOCATION_MATCH NUISystem::CMenuEntry::?AddPreAction@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  00559490 RELOCATION_MATCH NUISystem::CScrollBarOutside::?AddActionOnLeftClickedUnder@CScrollBarOutside@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0055aa80 RELOCATION_MATCH NUISystem::CDraggable::?AddActionOnDropped@CDraggable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0055b5b0 RELOCATION_MATCH NUISystem::CClickable::?AddActionOnLeftUnclicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+addr       parity           behav  name
+0053e180   RELOCATION_MATCH PASS   AddAction
+0053e330   RELOCATION_MATCH PASS   AddActionOnBack
+00558f40   RELOCATION_MATCH PASS   AddAction
+005598f0   RELOCATION_MATCH PASS   AddActionOnDraggedUp
+0055ab10   RELOCATION_MATCH PASS   AddActionOnDroppedNowhere
+0055b640   RELOCATION_MATCH PASS   AddActionOnLeftHeld
+
+WINS: 6
+  0053e180 RELOCATION_MATCH NUISystem::CMenuEntry::?AddAction@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0053e330 RELOCATION_MATCH NUISystem::CMenuEntry::?AddActionOnBack@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  00558f40 RELOCATION_MATCH NUISystem::CDraggableInto::?AddAction@CDraggableInto@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  005598f0 RELOCATION_MATCH NUISystem::CScrollBar::?AddActionOnDraggedUp@CScrollBar@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0055ab10 RELOCATION_MATCH NUISystem::CDraggable::?AddActionOnDroppedNowhere@CDraggable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0055b640 RELOCATION_MATCH NUISystem::CClickable::?AddActionOnLeftHeld@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+addr       parity           behav  name
+0053e210   RELOCATION_MATCH PASS   AddActionOnSelected
+0053e3c0   RELOCATION_MATCH PASS   AddActionOnVisible
+00559400   RELOCATION_MATCH PASS   AddActionOnLeftClickedAbove
+00559980   RELOCATION_MATCH PASS   AddActionOnDraggedDown
+0055b520   RELOCATION_MATCH PASS   AddActionOnLeftClicked
+0055b6d0   RELOCATION_MATCH PASS   AddActionOnRightClicked
+
+WINS: 6
+  0053e210 RELOCATION_MATCH NUISystem::CMenuEntry::?AddActionOnSelected@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0053e3c0 RELOCATION_MATCH NUISystem::CMenuEntry::?AddActionOnVisible@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  00559400 RELOCATION_MATCH NUISystem::CScrollBarOutside::?AddActionOnLeftClickedAbove@CScrollBarOutside@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  00559980 RELOCATION_MATCH NUISystem::CScrollBar::?AddActionOnDraggedDown@CScrollBar@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0055b520 RELOCATION_MATCH NUISystem::CClickable::?AddActionOnLeftClicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0055b6d0 RELOCATION_MATCH NUISystem::CClickable::?AddActionOnRightClicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
