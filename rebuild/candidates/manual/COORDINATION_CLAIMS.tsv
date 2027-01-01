@@ -6815,3 +6815,6 @@ date	account	item	kind	status	note
 2027-01-01	A	00c03ee0,00c03f50,00c04020,00c04260,00c04340,00c04850,00c04b70,00c04f90,00c05040,00c050c0,00c05130,00c051c0,00c05230,00c052c0,00c054c0,00c05530,00c055d0,00c057d0	naming	landed	C_ZTREES_1 (ED7), e16e707a94
 2027-01-01	A	00c00600,00c00630,00c006a0,00c00ae0,00c00d50,00c00dd0,00c00e60,00c00fd0,00c01090,00c011a0,00c013c0,00c01750,00c01b60,00c01f90,00c021c0	naming	landed	C_ZDEFLATE_1 (ED7), 25e039019d
 2027-01-01	A	00cb48a0,00cb38e0,00cb4340,00cb2590	naming	claimed	C_STRONG_1 (ED7): ImeUi.cpp bodies and thin rows
+2027-01-01	A	libpk/PKCTRRedblackMap.h,libpk/PKCDefaultFileManager.h	naming	claimed	C_STRONG_1 (ED7): guarded declarations for 0x00C1A370
+2027-01-01	A	00cb48a0,00cb38e0,00cb4340,00cb2590	naming	released	not needed: C_STRONG_1C renames the two reduced callers in 00cb2f80 and 00cb3420 instead
+2027-01-01	A	00cb2f80,00cb3420	naming	claimed	C_STRONG_1C (ED7)
