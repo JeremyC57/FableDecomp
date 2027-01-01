@@ -1,0 +1,5 @@
+object $T873: section .rdata offset 0 bytes of the section 12
+Fable.exe 012bfb68: ['ffffffff', '00cb440d', '00cb4421', '446d6d49', '62617369']
+0 object ffffffff Fable.exe ffffffff equal
+1 object $L862 section of GetReadingString offset +cd Fable.exe 00cb440d = 00cb4340+cd equal
+2 object $L863 section of GetReadingString offset +e1 Fable.exe 00cb4421 = 00cb4340+e1 equal

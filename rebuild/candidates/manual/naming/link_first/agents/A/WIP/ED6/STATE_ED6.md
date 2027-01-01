@@ -515,3 +515,67 @@ NEXT: assemble w/L2m from a1,b5,c1,c2,c3a,d1x + thin 00cd27b4 00cd2c1e, then pip
 - Part 3: LEFT lines of LEFT1-3 (w/ UI/left.py): none in ED7's TABLE; most cured since. Plan: compile all rows of the three kits at the head (w/leftrows) and take the used copies that differ.
 - C_UISTATE_1 now 4 rows: + 005461d0 00546d90 (UI/two.py, unused 62-byte ++ cured); main asked for claim. Rebuild.
 - 005461d0 00546d90 CLAIMED. Build of 4 rows running (UI/run.sh). Then variants UI/vUI.py, README (UI/README.in), ship dry, hand back.
+- C_UISTATE_1 4 rows: build + all checks pass (13:40), 18 identical definers. C_CARRAY_1 LANDED 439494629d. Left: variants/ablation/flag logs, UI/final.py, ship dry, advisor, hand back; then part 3 table (w/leftrows at the new head).
+- C_UISTATE_1 README+logs done, stage 01b2591612, ship dry rc 0. Only advisor + hand back left.
+- C_UISTATE_1 FINISHED, stage 01b2591612, ship dry rc 0, handed back. Do not touch the kit folder any more.
+- NEXT (part 3): worktree + snapshot to the new head; w/leftrows = the 138 rows of LEFT1-3, tc.sh, own.py, used copies that differ -> fault / latent / same, minus keep/ED7/used/TABLE.tsv; table to main BEFORE building. Then the movie kit (last).
+- C_UISTATE_1 reviewed, queued behind C_USED_2. ORDER: table of used copies LEFT1-3 (measure at head after both landings where changed; 'same' only after full read or planted mistakes; faults first; propose kits; hand back). Leave out ED7's zlib units + C_STRONG_1 rows. 1 compile at a time while queue runs.
+- part 3: w/leftrows 178 rows compiled at 469786aacc (UI/tab.sh, UI/tab.py -> tab.tsv): 17 used differing functions, 8 of them go with C_UISTATE_1. Left to read: 0042d1b7 005b3076 005b3100 (0059b79a 005a04f7), 00440590 004428f0 (005c2118), 004ab0c0 (00d5ae70 00d5e0c0), 006e7b80 movie, 00c3d0f0 00c3d910 00c3d9a0 (00c3d090 00c3da00)
+- TRAP: pairs.pkl (flags used by tc.sh) was of 31 Dec. tc.sh takes lanes/ED2/snapflags.tsv now (made from catalog of the head; 6 rows differ: 0041cfb2 0051d630 008adf90 00a43ff0 00c3d090 00c3da00; none in C_CARRAY_1/C_UISTATE_1). Redo after a kit with CATALOG_EDITS flags. 00c3d0f0/00c3d910/00c3d9a0 findings in 00c3d090/00c3da00 came from old flags (check). C_UISTATE_1 LANDED 67311454bf; worktree+snapshot at 84a826ef42.
+- READ: all 7 left (0042d1b7 005b3076 005b3100 00440590 004428f0 004ab0c0 006e7b80) = SAME work, read in full; no fault/latent. Now: callee addresses, other holders at head, address-less used functions (UI/noaddr.py), trial cures.
+- siblings at head (w/hold): 005a4cdd + 005a5b31 hold used 0042d1b7 005b3076 005b3100 (+ 005b30bb 0059400c 005947b6 00485dbc LowerBound 61 ...), 005c6b26 005bedcb hold erase/resize/LowerBound. ED7 table has 00440590 in 005813bc 005bedcb 005c2118 005c6b26 (class C).
+- CURES tried (UI/cure.py): a = TREE_BOUNDS_OUTOFLINE + BOUNDS_BODY_PASS22 cures operator[] in 005a04f7 0059b79a 005a4cdd 005a5b31, own functions equal.
+- CURES tried: stlport/fable_vector_long_speed.h cures 00440590+004428f0 in 005c2118 005c6b26 005bedcb (UI/cure2.py), own functions equal; LowerBound in 005c rows still needs the order of pragma.
+- table fixes after advisor: tab.py roots now include the row's own (pick-any) function; new lines 005813bc erase/resize, 00afe6f0/00afe7c0 helpers (read, same), 00698b20; doubled InitialiseBuyableItems in 005a4cdd read: same (one merged tail, home first in link order).
+- TABLE done: keep/ED6/left/TABLE.tsv (48 lines, all 'same'). Handing back; wait for main's answer on the kits C_SHOPMAP_1 C_LONGVEC_1 C_SETKILL_1 C_ARRAYHELP_1 + movie.
+- MAIN 2027-01-01 (after the table): all 48 same -> they WAIT. Later order: C_SHOPMAP_1, C_LONGVEC_1, C_SETKILL_1 (in movie kit), C_ARRAYHELP_1, movie; I take the 6 pairs of ED7 class C. Trial patches: keep/ED6/left/*.patch.
+- NOW C_USED_3 (taken over from ED7): sources keep/ED7/used (README TABLE KITS.tsv lines C_USED_3), keep/ED7/STATE_ED7.md. Groups A5, B, A7, N + row 009b7b10 (switch FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_CALL in fable_containers.h agreed). NOT: 008a86c0 00c1a370 00cb2f80 00cb3420 0040ec50 0053e880 00ba48f0 00ba50a0 00ba5260 00ba6240 0057de57 00775c60 00cfac40 00d782e0 00e8b750 00ed7640. Measure at e16e707a94+, read myself; C drafts agents/C/state/COPY_RESEARCH. Order A5, B, A7+N; split 3A (no header) / 3B if header proof holds up. New header bodies/switches -> main first. Tests per row that reaches the change, failing on HEAD objects. Send PLAN with row list, then build.
+- C_USED_3: 41 rows = U3/rows; HEAD trial w/U3H at e16e707a94 (flagsync.sh = flags of the head). C drafts: rebuild/candidates/manual/naming/link_first/agents/C/state/COPY_RESEARCH.
+- U3: cand.py -> w/U3c1 (27 drafts) w/U3c2; cmp.sh STAGE compares with HEAD. c1 cures nearly all; open: 004c1060/10e0, 0050a650 (00517cb0 00517ba0 same-work growers), 005c8459 names, 00701750 (c1: GetOpinions still strong DIFF; c2: 0045f008 0045ef2d new), 00ac8540 (0042ab73). NO DRAFT: 0048e072 005c9a95 005f519f 00841fc0 0091e750 009b7b10 00a3d3e0 00b812f0 00b814b0 00b81640 00b94540 00bd3070 00cab370 00cac070. Now reading drafts (A5 first).
+- U3: stand-in bodies simply removed (w/U3d): own function DIFFERS in all nine rows -> real body must be visible. Plan: one unit per .cpp, thin rows (Option S), homes join the kit.
+- U3: UNIT WORKS: U3/unit.py + ut.sh: CTCInventoryWeapons unit (parent 005c3e91, 9 rows) 8 equal at once, 005c9a95 3067 v 3065 open; 0059400c 005947b6 growers as at HEAD.
+- U3: weapon unit: with the body of CActionParamCCountedPointer<T>'s ctor (004854df) and inline dtor visible ALL NINE EQUAL, no stand-in (w/U3w). Open there: growers 0059400c 005947b6 (also at HEAD), trying C's switches.
+- U3: weapon unit CLEAN (w/U3v): growers cured too by C's seven switches + early fable_containers.h/fable_map.h include.
+- U3: 0048e072 done (thin include of 0048de44 + own function; mk1.py). 00ac8540: C's draft, 0042ab73 62-byte /O2 copy is needed by retail's code (size copy -> dtor gets expanded): class same.
+- U3: N group done in mk1.py (00b812f0 00b814b0 00b81640 00bd3070 00cab370 00cac070 00841fc0 0048e072), all names bound. Left open: 0050a650 00b94540 005f519f 0091e750 00a3d3e0 004c1060 004c10e0 00701750 009b7b10.
+- U3: 00b94540 done (existing switch _CENGINESCENEGRID_DTOR_DECL); 0091e750 done (real GetEvent body in the row; its shared headers in the row make cl.exe HANG or change registers). Use 'timeout' on trials.
+- U3: 004c1060 004c10e0 00a3d3e0 done (thin include of home + own function). Next 00701750 0050a650 005f519f 009b7b10.
+- U3: 00701750 done: C's c2 draft + /Gr (catalog edit); every used copy equal.
+- U3: 0050a650 done: C's draft + /Gr (catalog), all used copies equal. Next 005f519f, 009b7b10 (ED7 hdr2.py), then drafts batch, weapon unit polish, plan to main.
+- U3: 005f519f: needs the real bodies of both builders (VC7.1 uses callees defined BEHIND the caller too); unit = defines + include 005eeff2 + include 005f4c8f + own; own equal, tuning switches (mk1.py NODEF/ORD env).
+- U3: 005f519f clean with /Gr. FINISHED TEXTS in U3/final/rebuild (17 rows; /Gr catalog edits: 00701750 0050a650 005f519f); weapon unit in U3/weaponunit. Left: 009b7b10 + checking C's drafts (00537776 005379f5/c2 005e4430 006fb640 0074ee90 00752e00 00761560 00761b50 0076d4f0 0082cee0 00830260 0087cdf0 0087cec0 0095ab50 004ff920 00744fb0 00834530 008f2280 00a91640).
+- U3: ALL 41 rows cured. final/ has 40 rows + 5 weapon homes; 009b7b10 in w/U3p (header switch, 3B). Includers to carry: 0087e5c0 (of 0087cdf0), 01216f40 01216f48 (00cab370), 01217080 01217088 (00cac070). Whole stage: U3/all.sh -> w/U3A/{own.txt,tab.tsv}. NEXT: read result, plan to main.
+- CORRECTION: 00a91640: copies 00a97ce0 00a97ab0 are USED (used1) and differ, at HEAD and in the draft (earlier note 'unused' was wrong). Cure or take the row out.
+- Whole stage w/U3A (50 rows) compiled, all own functions equal. U3/reach.py DIR [all] = can a strong function reach the copy (control ok after a fix: COMDAT selection 1 counts as root; the first run was wrong). Only REACHED differing copy: 00ac8540 0042ab73. 00a91640 00a97ce0/00a97ab0: referenced only by the object's own dead push_back copies, as at HEAD; cure forms a,b,c,d + budget sweep change the own function -> row stays as draft, say so to main.
+- New unused differing copies v HEAD: 004118c0 (005c66b2 005c8176), 0041c8c5 (005c66b2 005c8176 005c8459 005c9a95), 004d78ed (0091e750); homes at HEAD: measuring w/U3Hh.
+- unit: CACTIONPARAMULONG_SIZE_OWNER added in final/ -> 0041c8c5 equal again (was EQUAL at HEAD in 574e 5f11!)
+- final/: one newline at end everywhere; 0091e750 keeps one unused differing copy 004d78ed (end-of-file size mode breaks 3 used copies)
+- CORRECTION: 'all own functions equal' was NOT shown by w/U3A: 005c8459 005c9a95 00b814b0 00b81640 print 'STRONG without home' (checking)
+- final/ compiled again as a whole -> w/U3A; then U3/cmphead.py = mechanical comparison with HEAD; own names of virtuals now by Leaf line (ownfull.py)
+- U3 RESULT of one run of final/ (51 rows, $K/U3/cmphead.txt): own equal 47/47 comparable (4 unwind rows 01216f40 01216f48 01217080 01217088 have no own line in my tool = NOT compared by it), cured 78, worse 0, still differing 19, new unused 6 (004118c0 in 005c4f42 574e 5f11 66b2 8176; 004d78ed in 0091e750). P50 bitset switch tried: no cure.
+- PLAN SENT to main (claims for 10 more rows; question 00a91640; question new unused copies; /Gr x3). Next without waiting: tests for rows of 3A, polish unit text.
+- MAIN's ANSWER (C_USED_3): split agreed: 3A = 40+10 rows (10 claimed, pushed), 3B = 009b7b10 + header. README: nine weapon functions stand together in Fable.exe, each thin row finds its own function.
+  00a91640 STAYS: comparison + tried forms in README, LEFT.tsv line.
+  HasTC 004118c0: try declaration only / the switch of other landed rows; if own function changes -> ruling 2026-12-18: PK_DEBT.tsv + `// Pick-any:` note IF comdat_cmp says IDENTICAL to a landed emitter's copy and nothing refers to it. 004d78ed (0091e750): same if a landed row has exactly this copy, else proof in harmless_copy.py's form. No new header switch.
+  0042ab73 in 00ac8540: run BOTH forms in the emulator (empty, one, several nodes, null head if tested), every block, planted mistakes; search Fable.exe once for the 62-byte form with targets masked. DIFFCOPY_REF/OK only if builder/6b asks, tell main before hand-back.
+  /Gr: evidence per row like C_USED_2 logs/calling_convention.txt (every free function before/after). Build on a LOCAL commit with the catalog lines only.
+  Eight GetDef rows 00646dbd 00706b50 00846100 00846410 008946e0 00894820 00894950 008da0f0: compile now; if they differ and the same switch cures them without touching own -> they join, TELL MAIN (claims).
+  Tests: one per fault kind and row that reaches it, as C_USED_2, failing on HEAD objects.
+- eight GetDef rows: all hold an EQUAL 98-byte copy of 0042b040, targets ok (w/U3G) -> do not join; only strong there
+- HasTC: HASTC_SPEED_OWNER_PASS27 and HASTC_MATERIALISED both change own functions of the unit -> PK_DEBT way
+- PK_DEBT for 3A (comdat_cmp SYMBOL a.obj b.obj = IDENTICAL, unreferenced): 004118c0 in 005c4f42 574e 5f11 66b2 8176 (v landed 005c8459 at HEAD; prefer an emitter OUTSIDE the kit, rule EXTRA_RULES l.716), 004d78ed in 0091e750 (v landed 00915760 at HEAD). Also need `// Pick-any:` notes.
+- 0042ab73 in 00ac8540 DONE: U3/emu/emu_list_base.{py,log}: 480 lists equal, all instructions run, null head: both read address 0; 32 planted mistakes, 4 not noticed (padding lea; two reloads of the same value; null check that a null head does not reach); the 62-byte form is in Fable.exe 78 times (other element types). No DIFFCOPY line yet: only if builder/6b asks, tell main.
+- /Gr evidence DONE: U3/conv.py -> U3/calling_convention.txt (called free functions all YI, callee pops; before YA)
+- TESTS: U3/tests/{rows.d/ROW.h, run.sh ROW.., info.py ROW..} (own copy of ED7's generator); run.sh = new objects must PASS, HEAD must FAIL. Done: 009b7b10
+- TESTS good: 009b7b10 0082cee0 00830260 00761b50 (new PASS, HEAD FAIL). In work: 00841fc0 00a3d3e0 0087cdf0 0087cec0.
+- TESTS good also: 00841fc0 00a3d3e0 0087cdf0 0087cec0 (8 of 41)
+- TESTS good also: 0048e072 005e4430 00537776 005379f5; edited/ (bindings only): 00b812f0 00b94540 (14 of 41)
+- TESTS good also: 00b814b0 00b81640, edited/ 00bd3070 (17 of 41)
+- TESTS good also: 00cab370 00cac070 (19 of 41)
+- TESTS good also: 0076d4f0 006fb640 0074ee90 00744fb0 (23 of 41)
+- TESTS good also: 008f2280 004ff920 0095ab50 (26 of 41); part maps.h = model of CThingSearchTools
+- TESTS good also: 0050a650 00761560 00701750 (29 of 41); 00834530 written (needs the pointer g_pCombatStressTestDebug)
+- TESTS good also: 00834530 004c1060 004c10e0 (32); 0091e750 only its limits left; part meshes.h
+- TESTS good also: 0091e750 00ac8540 (34)
+- TESTS good also: 00a91640 (35); left: 005c66b2 005c8176 005c8459 005c9a95 005f519f
+- TESTS good also: 005c66b2 005c8176 005c8459 005c9a95 (part weapons.h); left 00752e00 005f519f

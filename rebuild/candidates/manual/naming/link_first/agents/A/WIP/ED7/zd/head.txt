@@ -1,0 +1,21 @@
+// z_deflate(z_streamp strm, int flush) -- zlib 1.2.1 deflate.c: advance a deflate stream; write the header, the blocks and the trailer
+// Vendor-proof: zlib-1.2.1(deflate.c) _z_deflate -- 1080 bytes verified against Fable.exe 0x00C006A0
+// Leaf: _z_deflate
+// Flags: /GS /TC
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C006A0, 1080 bytes, __cdecl.
+//
+// Unit: deflate.c of zlib 1.2.1, fifteen functions of Fable.exe from 0x00C00600 to 0x00C021C0. The rows of the other fourteen include this file. Version: Fable.exe
+// holds " deflate 1.2.1 Copyright 1995-2003 Jean-loup Gailly " at 0x012AE228.
+// Compiled as C, as zlib is. The local functions are static with their callers in the file, so VC7.1 passes their arguments in registers of its own choice, as
+// Fable.exe does.
+// Left out: z_deflateParams, which Fable.exe has at 0x00C01C00 (904 bytes, between z_deflateReset 0x00C01B60 and z_deflateInit2_ 0x00C01F90) and which has no row; and
+// deflateSetDictionary, deflatePrime, deflateBound and deflateCopy, which have no place in Fable.exe.
+// /GS: inferred from the library. trees.c and inftrees.c have it in Fable.exe (gen_codes 0x00C05230, inflate_table 0x00C064D0); no function of this file has an array
+// on the stack, so the fifteen are the same with and without it.
+// configuration_table is at 0x012AE260 in Fable.exe and was compared with it, and so was the text above.
+// Altered from zlib's file: the declarations of zlib.h, zutil.h and deflate.h that it needs stand in front, the public names have the prefix z_ (zlib's Z_PREFIX), the
+// parameters have prototypes, the DEBUG, FASTEST, ASMV and UNALIGNED_OK branches are left out.
+/* deflate.c -- compress data using the deflation algorithm
+ * Copyright (C) 1995-2003 Jean-loup Gailly.
+ * For conditions of distribution and use, see copyright notice in zlib.h
+ */

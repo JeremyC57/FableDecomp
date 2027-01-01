@@ -1,0 +1,16 @@
+row	edit
+00c00600	the row is one function of the unit deflate.c (row 0x00C006A0) in place of a copy of parts of the file; no name of the row changes
+00c00630	the row is one function of the unit deflate.c (row 0x00C006A0) in place of a copy of parts of the file; no name of the row changes
+00c006a0	the row holds deflate.c of zlib 1.2.1 as one unit, compiled as C with /GS; it calls the one copy of each function of the file; no name of the row changes
+00c00ae0	the row is one function of the unit deflate.c (row 0x00C006A0) in place of a copy of parts of the file; no name of the row changes
+00c00d50	the row is one function of the unit deflate.c (row 0x00C006A0) in place of a copy of parts of the file; no name of the row changes
+00c00dd0	the row is one function of the unit deflate.c (row 0x00C006A0) in place of a copy of parts of the file; no name of the row changes
+00c00e60	the row is one function of the unit deflate.c (row 0x00C006A0) in place of a copy of parts of the file; no name of the row changes
+00c00fd0	the row is one function of the unit deflate.c (row 0x00C006A0) in place of a copy of parts of the file; no name of the row changes
+00c01090	the row is one function of the unit deflate.c (row 0x00C006A0) in place of a copy of parts of the file; no name of the row changes
+00c011a0	the row is one function of the unit deflate.c (row 0x00C006A0) in place of a copy of parts of the file; no name of the row changes
+00c013c0	the row is one function of the unit deflate.c (row 0x00C006A0) in place of a copy of parts of the file; no name of the row changes
+00c01750	the row is one function of the unit deflate.c (row 0x00C006A0) in place of a copy of parts of the file; no name of the row changes
+00c01b60	the row is one function of the unit deflate.c (row 0x00C006A0) in place of a copy of parts of the file; no name of the row changes
+00c01f90	the row is one function of the unit deflate.c (row 0x00C006A0) in place of a copy of parts of the file; no name of the row changes
+00c021c0	the row is one function of the unit deflate.c (row 0x00C006A0) in place of a copy of parts of the file; no name of the row changes

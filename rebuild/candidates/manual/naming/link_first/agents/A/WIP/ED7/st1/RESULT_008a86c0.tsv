@@ -1,0 +1,11 @@
+row	variant	result
+008a86c0	none	PASS
+008a86c0	box not grown on one side	FAIL
+008a86c0	box moved instead of grown	FAIL
+008a86c0	both searches without the name	FAIL
+008a86c0	name asked the wrong way round	FAIL
+008a86c0	all things, not only AI creatures	FAIL
+008a86c0	reserves one less	FAIL
+008a86c0	size asked before the append	FAIL
+008a86c0	nothing found gives the old size	FAIL
+008a86c0	first creature left out	FAIL

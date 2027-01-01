@@ -1,0 +1,110 @@
+rows 51 pairs 1013 equal 988
+own equal 47 of 51 | without own line ['01216f40', '01216f48', '01217080', '01217088'] | not equal []
+own with target remark not the same as HEAD []
+## CURED (differed at HEAD; now equal or not in the object) 78
+   004c1060 004c0560 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?GetHelperPoint@CTCGraphicAppearance@NGraphicAppea
+   004c10e0 004c0560 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?GetHelperPoint@CTCGraphicAppearance@NGraphicAppea
+   004ff920 00518130 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ??$ForEachInRoughArea@VCThingPhysical@@VCThingFilt
+   0050a650 00517ba0 now ('used2', 'EQUAL') HEAD ('used2', 'DIFFERS') ?_M_insert_overflow@?$vector@VCNavigationPosition@
+   0050a650 00517cb0 now ('used2', 'EQUAL') HEAD ('used2', 'DIFFERS') ?_M_insert_overflow@?$vector@VC2DBoxF@@V?$allocato
+   0050a650 00518340 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ??$GetAllTCsInRoughArea@VCTCCreatureGenerator@@VCT
+   0050a650 005185f0 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ??$GetAllTCDsInRoughArea@VCTCDNavigationSeed@@VCTh
+   0050a650 00518900 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ??$GetAllTCDsInRoughArea@VCTCDRegionExit@@VCThingF
+   00537776 0052e4d0 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?ConvertY@CUIScreenUnitConverter@NUISystem@@SIMM@Z
+   005379f5 0052e470 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?ConvertX@CUIScreenUnitConverter@NUISystem@@SIMM@Z
+   005379f5 0052e4d0 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?ConvertY@CUIScreenUnitConverter@NUISystem@@SIMM@Z
+   005379f5 00535cd0 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?ContainsPoint@C2DBoxF@@QBE_NABVC2DVector@@@Z
+   005c3e91 004365b0 now ('used8', 'EQUAL') HEAD ('used3', 'DIFFERS') ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT
+   005c3e91 0053fd00 now None HEAD ('used2', 'DIFFERS') ??1CAction@NUISystem@@QAE@XZ
+   005c4f42 0041c830 now ('used0', 'EQUAL') HEAD ('used0', 'DIFFERS') ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+   005c574e 0053fd00 now None HEAD ('used2', 'DIFFERS') ??1CAction@NUISystem@@QAE@XZ
+   005c66b2 0059400c now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$al
+   005c66b2 005947b6 now ('used4', 'EQUAL') HEAD ('used1', 'DIFFERS') ?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U
+   005c66b2 005c3e91 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?FinalConstructWeaponItemEntries@CTCInventoryWeapo
+   005c8176 0059400c now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$al
+   005c8176 005947b6 now ('used4', 'EQUAL') HEAD ('used1', 'DIFFERS') ?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U
+   005c8176 005c47d5 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?FinalConstructWeaponItemEntriesPC@CTCInventoryWea
+   005c8459 004365b0 now ('used8', 'EQUAL') HEAD ('used3', 'DIFFERS') ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT
+   005c8459 0059400c now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$al
+   005c8459 005947b6 now ('used4', 'EQUAL') HEAD ('used1', 'DIFFERS') ?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U
+   005c8459 005c574e now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?ConstructAugEntry@CTCInventoryWeapons@@QAE?AV?$CC
+   005c8459 005c66b2 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?ConstructWeaponItemEntries@CTCInventoryWeapons@@A
+   005c9a95 004365b0 now ('used8', 'EQUAL') HEAD ('used3', 'DIFFERS') ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT
+   005c9a95 0059400c now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$al
+   005c9a95 005947b6 now ('used4', 'EQUAL') HEAD ('used1', 'DIFFERS') ?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U
+   005c9a95 005c5f11 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?ConstructAugEntryPC@CTCInventoryWeapons@@QAE?AV?$
+   005c9a95 005c8176 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?ConstructWeaponItemEntriesPC@CTCInventoryWeapons@
+   005e4430 0042b040 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ??$GetDef@VCThingObjectDef@@@CDefinitionManager@@Q
+   005f519f 0040f020 now ('used5', 'EQUAL') HEAD ('used5', 'DIFFERS') ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT
+   005f519f 00410de0 now None HEAD ('used6', 'DIFFERS') ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+   005f519f 0041c7a0 now ('used0', 'EQUAL') HEAD ('used0', 'DIFFERS') ?_M_incr@_List_iterator_base@std@@QAEXXZ
+   005f519f 0041c7c0 now ('used0', 'EQUAL') HEAD ('used0', 'DIFFERS') ??9_List_iterator_base@std@@QBE_NABU01@@Z
+   005f519f 0053fd00 now None HEAD ('used2', 'DIFFERS') ??1CAction@NUISystem@@QAE@XZ
+   005f519f 005947b6 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U
+   005f519f 005eeff2 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?GetMagicListUIComponent@CTCInventoryAbilities@@QA
+   005f519f 005f4c8f now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?GetExpressionsListUIComponent@CTCInventoryAbiliti
+   006fb640 006fade0 now ('used3', 'EQUAL') HEAD ('used3', 'DIFFERS') ?resize@?$CSmallVector@VCEvent@NAnimationEvents@@$
+   00701750 00450e3a now ('used1', 'EQUAL') HEAD ('used0', 'DIFFERS') ??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@I
+   00701750 004516e7 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ??0?$vector@MV?$allocator@M@std@@@std@@QAE@IABMABV
+   00701750 004538eb now ('used1', 'EQUAL') HEAD ('used0', 'DIFFERS') ??0COpinionSet@@QAE@XZ
+   00701750 00700ae0 now ('used2', 'EQUAL') HEAD ('used1', 'DIFFERS') ?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCr
+   00744fb0 006a8240 now None HEAD ('used2', 'DIFFERS') ??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_N
+   0074ee90 00485033 now ('used0', 'EQUAL') HEAD ('used0', 'DIFFERS') ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+   0074ee90 0048550c now ('used0', 'EQUAL') HEAD ('used0', 'DIFFERS') ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+   0074ee90 0074e860 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?GetRewardItems@CTCContainerRewardHero@@IAEXAAV?$v
+   00752e00 00751e80 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?GetTurningAngles@CTCLook@@AAE_NAAM0@Z
+   00752e00 007525c0 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?GetTurningAnglesAndCheckForTurningBody@CTCLook@@A
+   00761560 00761280 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?DrawPrimitiveLineOverLandscape@NShape@@YIXABVCEng
+   00761b50 007649d0 now ('used2', 'EQUAL') HEAD ('used2', 'DIFFERS') ??$__find_if@PBV?$CCountedPointer@VCShape@NShape@@
+   0076d4f0 0076cfe0 now None HEAD ('used1', 'DIFFERS') ?CalculateEnemyTC@CTCEnemy@@CI_NABVCThing@@PAPBV1@
+   0082cee0 0082cd00 now ('used2', 'EQUAL') HEAD ('used2', 'DIFFERS') ??$__copy@PAVCMinimapData@@PAV1@H@std@@YIPAVCMinim
+   00830260 004978a0 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?GFFloatRandom@@YIMMPAK@Z
+   00834530 00835440 now None HEAD ('used1', 'DIFFERS') ?erase@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$l
+   00834530 00835960 now None HEAD ('used2', 'DIFFERS') ?erase@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$l
+   0087cdf0 0062e900 now None HEAD ('used1', 'DIFFERS') ??1CCombatActionBase@@UAE@XZ
+   0087cec0 0062e900 now None HEAD ('used1', 'DIFFERS') ??1CCombatActionBase@@UAE@XZ
+   0087e5c0 0062e900 now None HEAD ('used1', 'DIFFERS') ??1CCombatActionBase@@UAE@XZ
+   008f2280 008f28a0 now ('used2', 'EQUAL') HEAD ('used2', 'DIFFERS') ??$_M_range_insert@PAPAVCCard@@@?$vector@PAVCCard@
+   0091e750 00915760 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ??$GetEvent@VCEventChildHurtGoToMother@NEntityEven
+   0095ab50 004a9760 now None HEAD ('used0', 'DIFFERS') ??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@
+   0095ab50 004aa610 now None HEAD ('used0', 'DIFFERS') ??$__copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1
+   0095ab50 004ac0f0 now None HEAD ('used2', 'DIFFERS') ?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@
+   0095ab50 004ac940 now None HEAD ('used2', 'DIFFERS') ?_M_insert_overflow@?$vector@V?$CIntelligentPointe
+   0095ab50 007fd110 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ??$GetPFirstThingInRoughArea@VCThingFilter_HasScri
+   009b7b10 009b4eb0 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?reserve@?$vector@U?$pair@KK@std@@V?$allocator@U?$
+   009b7b10 009b54e0 now ('used2', 'EQUAL') HEAD ('used2', 'DIFFERS') ??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$
+   009b7b10 009b5fb0 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?DeallocateMemory@?$CArray@U?$pair@KK@std@@@@QAEXX
+   00a3d3e0 00a3cf20 now ('used2', 'EQUAL') HEAD ('used2', 'DIFFERS') ??$__copy@PAVC3DAnimationStateAlpha@@PAV1@H@std@@Y
+   00a91640 0066e370 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?_M_insert_overflow@?$vector@VC3DVector@@V?$alloca
+   00a91640 00a96a90 now ('used3', 'EQUAL') HEAD ('used3', 'DIFFERS') ?erase@?$vector@VC3DVertex2@@V?$allocator@VC3DVert
+   00ac8540 0042ab58 now ('used1', 'EQUAL') HEAD ('used0', 'DIFFERS') ??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV
+   00ac8540 00ac8170 now ('used1', 'EQUAL') HEAD ('used1', 'DIFFERS') ?PaintSegment@COptimisedPrimitive@QuadricOptimiser
+   00b94540 00b93e40 now None HEAD ('used1', 'DIFFERS') ??1CEngineSceneGrid@@UAE@XZ
+## STILL DIFFERS 19
+   004ff920 00515bc0 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ?erase@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@
+   005c3e91 004118c0 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   005c47d5 004118c0 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   005c8459 004118c0 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   005c9a95 004118c0 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   005f519f 0040ec50 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ??_GCWideString@@QAEPAXI@Z
+   005f519f 004118c0 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   005f519f 0041c830 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+   00701750 00660f06 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ??$PeekTC@$$CBVCTCCreatureOpinionOfHero@@@CThing@@
+   00744fb0 00643b3b now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ
+   00744fb0 00660dd8 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTC
+   00834530 004292c0 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_n
+   008f2280 00485033 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+   008f2280 0048550c now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+   00a91640 00a97ab0 now ('used1', 'DIFFERS') HEAD ('used1', 'DIFFERS') ?_M_insert_overflow@?$vector@V?$CCountedPointer@VC
+   00a91640 00a97ce0 now ('used1', 'DIFFERS') HEAD ('used1', 'DIFFERS') ?_M_insert_overflow@?$vector@V?$CCountedPointer@VC
+   00ac8540 0042ab73 now ('used2', 'DIFFERS') HEAD ('used2', 'DIFFERS') ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ
+   00b814b0 00a56530 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z
+   00b81640 00a56530 now ('used0', 'DIFFERS') HEAD ('used0', 'DIFFERS') ??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z
+## WORSE: equal at HEAD 0
+## NEW: not in the object at HEAD 6
+   005c4f42 004118c0 now ('used0', 'DIFFERS') HEAD None ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   005c574e 004118c0 now ('used0', 'DIFFERS') HEAD None ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   005c5f11 004118c0 now ('used0', 'DIFFERS') HEAD None ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   005c66b2 004118c0 now ('used0', 'DIFFERS') HEAD None ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   005c8176 004118c0 now ('used0', 'DIFFERS') HEAD None ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+   0091e750 004d78ed now ('used0', 'DIFFERS') HEAD None ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@

@@ -1,0 +1,4 @@
+row	edit
+008a86c0	both searches are the real bodies of the shared headers in place of stand-ins without an address; no name of the row changes
+00c1a370	the map's Remove is the body of its own row in place of a cut-down one, and the map and manager classes are those of the shared headers; no name of the row changes
+0040ec50	the function is the compiler's own deleting destructor of CWideString in place of a member of a local struct; the name of the row in the tables stays

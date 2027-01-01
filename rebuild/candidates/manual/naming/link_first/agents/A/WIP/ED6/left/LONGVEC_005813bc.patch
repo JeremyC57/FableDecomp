@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/58/CPersistContextTransferableVectorlong_Resize_005813bc.cpp b/rebuild/src/compiled/00/58/CPersistContextTransferableVectorlong_Resize_005813bc.cpp
+index 93b5154..f64502c 100644
+--- a/rebuild/src/compiled/00/58/CPersistContextTransferableVectorlong_Resize_005813bc.cpp
++++ b/rebuild/src/compiled/00/58/CPersistContextTransferableVectorlong_Resize_005813bc.cpp
+@@ -7,8 +7,11 @@
+ // CPersistContext_TransferableVectorGenericType (shared header; slots 0..3 Size / Resize / TransferOut / TransferIn, private
+ // overrides as Ego_r.pdb mangles them, EAE), with the Ego_r.pdb member TransVector (+0x04). The vector's resize is STLport's,
+ // called out of line here as in retail (the callee address is shared by several identical instances, COMDAT folding).
+-#pragma optimize("s", on)
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#include "stlport/fable_vector_long_speed.h"   // 0x00440590, 0x004428F0: speed code
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#endif
+ #include "stlport/fable_containers.h"
+ #include "engine/CPersistContext_TransferableVectorGenericType.h"
+ template<class T> class CPersistContext_TransferableVector : public CPersistContext_TransferableVectorGenericType {

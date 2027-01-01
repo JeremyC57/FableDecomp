@@ -1,0 +1,21 @@
+row	variant	result
+00c1a370	none	PASS
+00c1a370	unknown key: Find gives 0	FAIL
+00c1a370	line number	FAIL
+00c1a370	zero count not traced	FAIL
+00c1a370	no break	FAIL
+00c1a370	handle left open	FAIL
+00c1a370	record left	FAIL
+00c1a370	node left in the map	FAIL
+00c1a370	Find does not remember the node	FAIL
+00c1a370	Remove: other child taken over	FAIL
+00c1a370	Remove: unlinked on the wrong side	FAIL
+00c1a370	Remove: predecessor side	FAIL
+00c1a370	Remove: parent of the child not set	FAIL
+00c1a370	Remove: root not set	FAIL
+00c1a370	Remove: value not moved	FAIL
+00c1a370	Remove: key not moved	FAIL
+00c1a370	Remove: no repair	FAIL
+00c1a370	Remove: repair for a red node	FAIL
+00c1a370	Remove: node not given back	FAIL
+00c1a370	Remove: last node kept	FAIL

@@ -1,0 +1,69 @@
+diff --git a/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateItemStats_005bedcb.cpp b/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateItemStats_005bedcb.cpp
+index 0baa48e..89eabcb 100644
+--- a/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateItemStats_005bedcb.cpp
++++ b/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateItemStats_005bedcb.cpp
+@@ -20,7 +20,6 @@
+ #include "fable_compiler.h"
+ // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+ //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+-#pragma optimize("s", on)
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
+@@ -38,6 +37,10 @@
+ #define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA
+ #define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA_CTOR
+ #define FABLE_RETAIL_NINVENTORY_CITEM_UPDATEITEMSTATS
++#include "stlport/fable_vector_long_speed.h"   // 0x00440590, 0x004428F0: speed code
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#endif
+ #include "fable_string.h"
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CThing.h"
+diff --git a/rebuild/src/compiled/00/5c/CPersistTraitsNInventoryCItem_TransferIn_005c2118.cpp b/rebuild/src/compiled/00/5c/CPersistTraitsNInventoryCItem_TransferIn_005c2118.cpp
+index 29dded7..ac19aa8 100644
+--- a/rebuild/src/compiled/00/5c/CPersistTraitsNInventoryCItem_TransferIn_005c2118.cpp
++++ b/rebuild/src/compiled/00/5c/CPersistTraitsNInventoryCItem_TransferIn_005c2118.cpp
+@@ -35,7 +35,6 @@
+ //   CPerItemData*, long) declaration; the implicit destructor); engine/CPersistTraits.h FABLE_RETAIL_CPERSISTTRAITS_CCHARSTRING_TRANSFERIN_DECL.
+ // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+ //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+-#pragma optimize("s", on)
+ #define FABLE_RETAIL_CPARSEDITEM
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+@@ -55,6 +54,10 @@
+ #define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA_CTOR
+ #define FABLE_RETAIL_NINVENTORY_CITEM_TRANSFERIN
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // 0x005C04BF; ~CCountedPointer is expanded
++#include "stlport/fable_vector_long_speed.h"   // 0x00440590, 0x004428F0: speed code
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#endif
+ #include <string.h>
+ #include "engine/CStringParser.h"
+ #include "engine/CPersistContext.h"
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescription_005c6b26.cpp b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescription_005c6b26.cpp
+index d4e8f8c..004eeba 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescription_005c6b26.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescription_005c6b26.cpp
+@@ -21,7 +21,6 @@
+ //   VC7.1 cross-jumps the two copies, and the surviving one keeps the in-branch schedule retail has (`push -1 ; lea ecx,[ebp+8] ; push
+ //   str`, 0x005C6E8A; a single `if (none)` join block schedules its argument setups in source order); IS_THING_ALIVE<CThing*> is the
+ //   same-TU body of the landed 0x005CB2B0 (the shop thing passed through a copy in the dead `text` slot).
+-#pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+@@ -51,6 +50,10 @@
+ #define FABLE_RETAIL_CSTOCKITEMDEF
+ #define FABLE_RETAIL_CTCSHOP_VALIDSTOCK
+ #define FABLE_RETAIL_CTCSHOP_INTERFACETYPE
++#include "stlport/fable_vector_long_speed.h"   // 0x00440590, 0x004428F0: speed code
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#endif
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CThing.h"
+ #include "engine/CTCInventoryWeapons.h"

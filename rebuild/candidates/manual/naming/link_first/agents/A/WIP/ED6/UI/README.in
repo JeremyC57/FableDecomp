@@ -20,7 +20,11 @@ The line `_Helper` goes from reloc_bindings.tsv. Both addresses move from split_
 
 ## 0x005FF190
 
-The row takes ten switches of its sibling 0x0060C900, whose copy of this function was equal at HEAD already, with its helpers. Two old switches and the unused inline function `DefineRegionQuestMapDestructor` go. Eleven other switches of the sibling are not needed here.
+The row takes eleven switches of its sibling 0x0060C900, whose copy of this function was equal at HEAD already, with its helpers. Eleven other switches of the sibling are not needed here. In the text of the function only the seven pragma pairs are new. Around it three things change:
+
+- Two old switches go (`FABLE_RETAIL_CACTION_INLINE_CTOR`, `FABLE_RETAIL_CUISTATE_IMPLICIT_COPY`), and `engine/CTCInventoryQuests.h` is included as in the sibling.
+- The local template body of `CDefinitionManager::GetDef` and the unused inline function `DefineRegionQuestMapDestructor` go. GetDef comes from engine/CDefinitionManager.h now, as in the sibling.
+- The comments are shorter: the notes on the map destructor and on the old pragma regions went with the code they explained. The entry tests `!cards.empty()` and the one of the regions loop stood there at HEAD and are still needed; without them the function differs at the same size (logs/ablation.txt).
 
 | Home | Function | HEAD | Now |
 |---|---|---|---|
@@ -33,7 +37,7 @@ The row takes ten switches of its sibling 0x0060C900, whose copy of this functio
 | 0x00429E29 | `CUIState` copy constructor | 99, used | not in the object, called outside |
 | 0x004291DE, 0x004292C0, 0x004294E2, 0x00429C15, 0x00429C53, 0x0042AA96, 0x0042B312, 0x0042BDF0, 0x0042D4D3 | smaller members of the chain | another form, no caller | equal |
 
-The full list, function by function, is logs/functions.tsv. Each of the ten switches left out in turn gives a differing copy, another own function or no object (logs/ablation.txt).
+The full list, function by function, is logs/functions.tsv. Each of the eleven switches left out in turn gives a differing copy, another own function or no object (logs/ablation.txt).
 
 ## Inline controls
 
@@ -57,7 +61,7 @@ The full list, function by function, is logs/functions.tsv. Each of the ten swit
 ## Tests
 
 - 0x00429CFB: new, on the row's own object. 400 random trees of up to 12 nodes, every step in order, and the result is the iterator itself. HEAD's test only printed PASS. @@VAR@@ wrong variants, all rejected (logs/WRONG_VARIANTS.txt).
-- The other three rows keep HEAD's tests (MODEL_TESTS.tsv). They run a model of the function and not the object. Their own functions did not change a byte.
+- The other three rows keep HEAD's tests (MODEL_TESTS.tsv). They run a model of the function and not the object; tests on the object are open work. Their own functions did not change a byte.
 
 ## Checks
 
@@ -68,11 +72,12 @@ The full list, function by function, is logs/functions.tsv. Each of the ten swit
 Stage hash @@HASH@@ (sha1 over path and sha1 of the @@NF@@ files in FILES.tsv).
 
 - Strict warns that the label of 0x007022E0, which our text calls `CTCQuestCard::IsVignette`, names another class. That is so at HEAD.
+- FINDINGS.tsv has one line: the builder predicted agree_std for 0x004292C0 and the tracker gives agree_descriptive. EXPECTED_MOVES.tsv has the tracker's value.
 - The lines of RESIDUAL_OK.tsv are the builder's. By hand: MODEL.tsv's reasons, MODEL_TESTS.tsv and the note of the descriptive line.
 
-**Not checked:** the full link, the game itself, and the behaviour of the old copies (above). Functions without a known address cannot be compared with Fable.exe; the ones that this kit adds or changes have no caller in the objects.
+**Not checked:** the full link, the game itself, and the behaviour of the old copies (above). Functions without a known address cannot be compared with Fable.exe; the six that this kit adds or changes are in 0x005FF190 and have no caller there (logs/functions.tsv).
 
-LEFT.tsv is empty. The kit cures the lines of C_ONE_LEFT3's LEFT.tsv for the CUIState map, 0x00429CFB and 0x004292C0.
+LEFT.tsv is empty. Of C_ONE_LEFT3's LEFT.tsv this kit cures the lines for 0x005FF190, 0x00429CFB and 0x004292C0. The lines for 0x005331A0, 0x0060C900, 0x0060EEB0 and 0x0061B610 need nothing: compiled at @@HEAD@@ every copy with a known address in these four objects is equal. Other rows with this map were read only for `operator++` (step 6b: 18 objects, all identical).
 
 ## Landing
 

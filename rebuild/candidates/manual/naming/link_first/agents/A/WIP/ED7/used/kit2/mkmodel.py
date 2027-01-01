@@ -31,4 +31,5 @@ s('004b2b70 0057e2f1 00606300 00775c60 007cb8b0 008a8f20 00a8b990 00e247f0',"the
 s('004c5890 00802190',"insert_unique with a place to try first is STLport's body from the shared header, equal to its home; no name of the row changes")
 s('00545b10 00a85050',"the copying of a list goes node by node before the place, STLport's body equal to its home; no name of the row changes")
 s('009b5db0 009b6e00',"the range insertion is STLport's body from the shared header, equal to its home; no name of the row changes")
+M["00606300"]="the growth of vector<CCharString> is equal to its home 0x00433530 and that of vector<CWideString> to 0x00412330 (both did the same work before); the element copy of CCharString stands in the row with FABLE_FORCEINLINE, as in 0x0047FE83; no name of the row changes"
 R=open(K+'rows').read().split(); assert sorted(R)==sorted(M),set(R)^set(M); open(K+'MODEL.tsv','w').write('row\tedit\n'+''.join('%s\t%s\n'%(a,M[a]) for a in R))

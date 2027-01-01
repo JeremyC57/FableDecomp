@@ -1,0 +1,2 @@
+address	name	evidence
+0053e880	std::list<long, std::allocator<long>>::`scalar deleting destructor'	FableWin.pdb 02287680 ??_G?$list@JV?$allocator@J@std@@@std@@QAEPAXI@Z, directly behind the one of list<CActionParam*> 02287640 as in Fable.exe (0053E860, 0053E880); the landed ~CMenuEntry 0053E4E0 writes it

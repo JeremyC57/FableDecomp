@@ -1,0 +1,16 @@
+row	function	bytes with /GS	bytes without	the two	Fable.exe reads the cookie	Fable.exe calls the check
+00c00600	_putShortMSB	39	39	same	0	0
+00c00630	_flush_pending	100	100	same	0	0
+00c006a0	_z_deflate	1080	1080	same	0	0
+00c00ae0	_z_deflateEnd	178	178	same	0	0
+00c00d50	_read_buf	119	119	same	0	0
+00c00dd0	_lm_init	135	135	same	0	0
+00c00e60	_longest_match	359	359	same	0	0
+00c00fd0	_longest_match_fast	192	192	same	0	0
+00c01090	_fill_window	269	269	same	0	0
+00c011a0	_deflate_stored	529	529	same	0	0
+00c013c0	_deflate_fast	909	909	same	0	0
+00c01750	_deflate_slow	1033	1033	same	0	0
+00c01b60	_z_deflateReset	145	145	same	0	0
+00c01f90	_z_deflateInit2_	558	558	same	0	0
+00c021c0	_z_deflateInit_	37	37	same	0	0

@@ -1,0 +1,92 @@
+diff --git a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualSellInventoryPC_005a4cdd.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualSellInventoryPC_005a4cdd.cpp
+index d0f65a5..eb11422 100644
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualSellInventoryPC_005a4cdd.cpp
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualSellInventoryPC_005a4cdd.cpp
+@@ -16,6 +16,10 @@
+ //   InitialiseSellableItems 0x0059D820 / InitialiseBuyableItems 0x005A30A1, the tree clears 0x0042ADE5 / 0x005B1C18 / 0x005B1C41 /
+ //   0x005B21A1. Shape: the branch key is copied to a named local (`pBranch`, retail keeps it at [ebp+6Ch] for operator[]); the insert
+ //   value is std::make_pair (key/value stored after the pair is built, `mov edx,edi ; inc edi`).
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
++#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+@@ -118,6 +122,7 @@ bool CBasicString<char>::operator==(const char* text) const { return Compare(PDa
+ #include "engine/NUISystem_CText.h"
+ #include "engine/NUISystem_enums.h"
+ #include "engine/CCountedPointer.h"
++#pragma optimize("s", on)
+ using namespace NUISystem;
+ using NGameText::CDataBank;
+ 
+diff --git a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualWantedInventoryPC_005a5b31.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualWantedInventoryPC_005a5b31.cpp
+index 3e9001e..5535322 100644
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualWantedInventoryPC_005a5b31.cpp
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualWantedInventoryPC_005a5b31.cpp
+@@ -19,6 +19,10 @@
+ //   WANTED menu entry is retail's own discarded call (0x005A5BD2).
+ // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+ //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
++#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+@@ -96,6 +100,7 @@ bool CBasicString<char>::operator==(const char* text) const { return Compare(PDa
+ #include "engine/NUISystem_CText.h"
+ #include "engine/NUISystem_enums.h"
+ #include "engine/CCountedPointer.h"
++#pragma optimize("s", on)
+ using namespace NUISystem;
+ using NGameText::CDataBank;
+ 
+diff --git a/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateItemStats_005bedcb.cpp b/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateItemStats_005bedcb.cpp
+index 0baa48e..402636e 100644
+--- a/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateItemStats_005bedcb.cpp
++++ b/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateItemStats_005bedcb.cpp
+@@ -16,6 +16,10 @@
+ // Port (NF92): was a local model of a dozen classes (global CItem with a CThing* parameter, CThing / CTCWeapon / CTCTrophy / CPerItemData /
+ //   CQuestManager stand-ins); now on the shared headers with the NF90 opt-in _CITEM_UPDATEITEMSTATS and the NF92 opt-ins
+ //   CTCINVENTORYITEM_ISTONOTPERSISTUNTILQUESTCOMPLETED / CTCFISH_MOSTRECENTFISHWEIGHT.
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
++#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // 0x005C04BF
+ #include "fable_compiler.h"
+ // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+@@ -48,6 +52,7 @@
+ #include "engine/CTCObjectAugmentations.h"
+ #include "engine/CQuestManager.h"
+ #include "engine/NInventory_CTCInventoryBase.h"
++#pragma optimize("s", on)
+ 
+ namespace NInventory {
+ void CItem::UpdateItemStats(const ::CThing& item)
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescription_005c6b26.cpp b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescription_005c6b26.cpp
+index d4e8f8c..61d77a1 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescription_005c6b26.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescription_005c6b26.cpp
+@@ -22,6 +22,10 @@
+ //   str`, 0x005C6E8A; a single `if (none)` join block schedules its argument setups in source order); IS_THING_ALIVE<CThing*> is the
+ //   same-TU body of the landed 0x005CB2B0 (the shop thing passed through a copy in the dead `text` slot).
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
++#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+@@ -68,6 +72,7 @@
+ #include "engine/CStockItemDef.h"
+ #include "engine/CTCShop.h"
+ #include "engine/CTCVolumeContainmentTracker.h"
++#pragma optimize("s", on)
+ 
+ CWideString FABLE_FASTCALL GFIntToWideString(long value);                       // 0x00405F00
+ 

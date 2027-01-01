@@ -1,0 +1,1197 @@
+diff --git a/rebuild/include/libpk/PKCDefaultFileManager.h b/rebuild/include/libpk/PKCDefaultFileManager.h
+--- a/rebuild/include/libpk/PKCDefaultFileManager.h
++++ b/rebuild/include/libpk/PKCDefaultFileManager.h
+@@ -66,6 +66,9 @@ public:
+     bool GetFileSize(unsigned long key, unsigned long* size);          // 0x00C1A070
+     bool QueueRead(unsigned long key, unsigned long size, void* a, void* b, void* c, void* d);   // 0x00C1A110
+     unsigned long GetUnitSize();                     // 0x00C19F90
++#endif
++#ifdef FABLE_RETAIL_PKCDEFAULTFILEMANAGER_CLOSEFILE
++    void CloseFile(unsigned long key);               // 0x00C1A370
+ #endif
+     bool ReleaseFile(unsigned long key); // native00C1A870; existing landed method name.
+     void ReleaseFileObject(CAudioFile* file); // native00C19FA0; descriptive member name.
+diff --git a/rebuild/include/libpk/PKCTRRedblackMap.h b/rebuild/include/libpk/PKCTRRedblackMap.h
+--- a/rebuild/include/libpk/PKCTRRedblackMap.h
++++ b/rebuild/include/libpk/PKCTRRedblackMap.h
+@@ -10,10 +10,16 @@ struct PKCTRRedblackMapNode {                              // 0x18 bytes
+     unsigned long Key;                                     // +0x10
+     void* Value;                                           // +0x14
+ };
++#ifdef FABLE_RETAIL_PKCTRREDBLACKMAP_REMOVE
++struct PKCTRRedblackNode;                                  // the node type in the landed name of Release
++#endif
+ class CMapNodeAllocator {                                  // class table 0x012B30EC
+ public:
+     virtual void Free(void* node);                         // slot 0: 0x00C1B320
+     virtual void* Allocate();                              // slot 1: 0x00C1B330, one node
++#ifdef FABLE_RETAIL_PKCTRREDBLACKMAP_REMOVE
++    void Release(PKCTRRedblackNode** node);                // 0x00C1B1E0: frees the node and clears the pointer
++#endif
+ };
+ class PKCTRRedblackMap {                                   // 0x24 bytes
+ public:
+@@ -23,6 +29,12 @@ public:
+     void InsertFixup(PKCTRRedblackMapNode* x);             // 0x00C1B470
+     void RotateLeft(PKCTRRedblackMapNode* x);              // 0x00C1B200
+     void RotateRight(PKCTRRedblackMapNode* x);             // 0x00C1B250
++#ifdef FABLE_RETAIL_PKCTRREDBLACKMAP_REMOVE
++    // Opt-in (row 0x00C1A370): looking up and removing.
++    long Find(const unsigned long* key, void** value);     // 0x00C1AE50: 0 found, 3 not there
++    long Remove(const unsigned long* key);                 // 0x00C1B7D0: 0 done, 3 not there
++    void DeleteFixup(PKCTRRedblackMapNode* x);             // 0x00C1B560
++#endif
+     CMapNodeAllocator* PAllocator;                         // +0x00
+     PKCTRRedblackMapNode Sentinel;                         // +0x04, stands for every missing child
+     PKCTRRedblackMapNode* Root;                            // +0x1C
+diff --git a/rebuild/src/compiled/00/40/CLandscapeBackgroundPatch_vectordeletingdestructor_0040ec50.cpp b/rebuild/src/compiled/00/40/CLandscapeBackgroundPatch_vectordeletingdestructor_0040ec50.cpp
+--- a/rebuild/src/compiled/00/40/CLandscapeBackgroundPatch_vectordeletingdestructor_0040ec50.cpp
++++ b/rebuild/src/compiled/00/40/CLandscapeBackgroundPatch_vectordeletingdestructor_0040ec50.cpp
+@@ -1,12 +1,16 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: `vector_deleting_destructor'
+-class CWideString { public:
+-    ~CWideString();   // 0x0099B510 (Ego_r.pdb ??1CWideString@@QAE@XZ)
+-};
+-struct T {  void* VecDel(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::VecDel(unsigned flags) {
+-    ((CWideString*)this)->~CWideString();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CWideString::`scalar deleting destructor'(unsigned int flags) -- ~CWideString 0x0099B510, then operator delete when bit 0 of the flags is set; returns this
++// Leaf: ??_GCWideString@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0040EC50, 30 bytes, thiscall, `ret 4`. Non-virtual form (the class has no vftable); compiler-generated.
++// Name: FableWin.pdb 0x01879DB0 has this spelling; one PDB set is enough. Its caller NScript::CVFishingCompetitionScript::GenerateSignText 0x00E7FD50
++//   (call 0x00E7FFF4) destroys the strings of its vector with it.
++// Callees: ??1CWideString@@QAE@XZ 0x0099B510, operator delete 0x00BFE9BC.
++// Was ?VecDel@T@@QAEPAXI@Z, a member of a local struct T.
++// Fidelity: the helper below is scaffolding, not retail: it destroys an object, so that VC7.1 emits the deleting destructor as a pick-any COMDAT. Never called.
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
++namespace {
++void EmitDeletingDestructor(CWideString* p)
++{
++    p->~CWideString();
++}
++}
+diff --git a/rebuild/src/compiled/00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e880.cpp b/rebuild/src/compiled/00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e880.cpp
+--- a/rebuild/src/compiled/00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e880.cpp
++++ b/rebuild/src/compiled/00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e880.cpp
+@@ -1,19 +1,19 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?VecDel@T@@QAEPAXI@Z
+-// Name fix (agentNF 2026-11-10): the destroyed object is an STLport list<long> base; its out-of-line destructor 0x0042AB73 is
+-//   ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ (was bound as ?Dtor_0042ab73@T@@QAEXXZ). The deleting function itself
+-//   is unreferenced in retail (no call, jump or pointer to 0x0053E880); its own name stays descriptive.
+-namespace std {
+-template <class _Tp> class allocator;
+-template <class _Tp, class _Alloc> class _List_base { public:
+-    void* _M_node;
+-    ~_List_base();                                      // 0x0042AB73
+-};
++// std::list<long>::`scalar deleting destructor'(unsigned int flags) -- the destructor 0x0042AB73, then operator delete when bit 0 of the flags is set; returns this
++// Leaf: ??_G?$list@JV?$allocator@J@std@@@std@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0053E880, 30 bytes, thiscall, `ret 4`. Non-virtual form; compiler-generated.
++// Name: FableWin.pdb 0x02287680 has this spelling; one PDB set is enough. The row lies in ui_menu_entry.obj (0x0053E3C0..0x0053E8B0 CMenuEntry) behind
++//   the same function of list<CActionParam*> 0x0053E860, and the landed ~CMenuEntry 0x0053E4E0 writes it too: it deletes a list<long>.
++// Callees: ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ 0x0042AB73, operator delete 0x00BFE9BC. Nothing in Fable.exe refers to this copy
++//   (~CMenuEntry has the `delete` expanded).
++// Was ?VecDel@T@@QAEPAXI@Z, a member of a local struct T.
++// Fidelity: the helper below is scaffolding, not retail: it destroys an object, so that VC7.1 emits the deleting destructor as a pick-any COMDAT. Never called.
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++namespace std { template<> _List_base<long, allocator<long> >::~_List_base(); }   // 0x0042AB73
++typedef std::list<long> TSelf;
++namespace {
++void EmitDeletingDestructor(TSelf* p)
++{
++    p->~TSelf();
+ }
+-struct T : std::_List_base<long, std::allocator<long> > { void* VecDel(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::VecDel(unsigned flags) {
+-    this->std::_List_base<long, std::allocator<long> >::~_List_base();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+ }
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllCreaturesInAreaWithScriptName_008a86c0.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllCreaturesInAreaWithScriptName_008a86c0.cpp
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllCreaturesInAreaWithScriptName_008a86c0.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetAllCreaturesInAreaWithScriptName_008a86c0.cpp
+@@ -13,21 +13,64 @@
+ // <.., CThingFilter_HasScriptName> (0x008AD950; filter = a CCharString copy 0x0099EC30 / ~ 0x0099EAE0); then as the
+ // sibling GetAllThingsWithScriptName: empty -> 0; reserve (0x008ACD30); push_back(creature->GetScriptThing()) per
+ // creature (0x004C7E50); return things.size().
+-// Layout: models of the landed sibling GetAllThingsWithScriptName 0x008A8570 and the de-bake 0x008A9C40 (CScriptThing,
+-// counted PImp, vector<CThingAICreature*> over malloc, World +0x04, PThingSearchTools_ptr +0x20); C2DBoxI {TopLeft, BottomRight}.
+-// Shape: write-only same-TU stand-ins for both search templates keep the found vector unescaped and pass the box and
+-// filter addresses on (escape, as 0x008A9C40); both filters live in the dead `position` argument slot; the CCharString
+-// compare is the landed 0x008EDA90 model. The box is built from the centre twice and expanded in place (an inline
+-// Expand(r): x0 / y0 into copies, x1 / y1 added in place, retail's order); explicit corner forms reorder. Probes v/ga.
++// Port: CThingSearchTools with GetAllThingsInRoughArea, CThing, CThingAICreature, both filters, CCharString and the vectors come from their shared headers, as in the
++//   sibling GetAllThingsWithScriptName 0x008A8570. Both searches are the headers' real bodies; they were stand-ins here that only wrote to the output vector.
++// Shape: both corners start as copies of the centre and are moved out by r (x0 / y0 into copies, x1 / y1 added in place, the order of Fable.exe).
+ // Opt: /O2 (16-aligned entry).
+-#include <string.h>
+ void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-inline void* operator new(unsigned int, void* where) { return where; }
+ extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
++#define FABLE_RETAIL_CTCMAPWHO
++#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_TYPEDLOCAL
++#define FABLE_RETAIL_C2DBOXI_EXTEND
++#include "fable_compiler.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ #include "engine/CCountedPointer.h"                    // CCountedPointer<T> retail model (PImp of CScriptThing)
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CWORLD
++#include <stddef.h>
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CThing.h"
++#include "engine/CDefPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/EMovementType.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingCreatureDef.h"
++#include "engine/CThingAICreature.h"
++class CTCMapwho;
++#include "engine/CTCMapwho.h"
++#include "engine/NThingMap_CThingMap.h"
++#include "engine/CThingSearchTools.h"
++#include "engine/C2DBoxI.h"
++#include "engine/CThingFilter_None.h"
++#include "engine/CThingFilter_HasScriptName.h"
++#include "engine/CWorld.h"                             // PThingSearchTools_ptr (scoped_ptr<CThingSearchTools>) +0x20
++// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #include "engine/CScriptThing.h"
+ // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+ inline CScriptThing::CScriptThing() {}
+@@ -35,7 +78,6 @@ inline CScriptThing::~CScriptThing() {}
+ inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+ namespace std {
+-struct __false_type { __false_type() {} };
+ // STLport 4.6 vector<CScriptThing> (12-byte elements): the members and the two out-of-line instantiations this row calls.
+ template <> class vector<CScriptThing, allocator<CScriptThing> > {
+ public:
+@@ -57,103 +99,20 @@ protected:
+     void _M_insert_overflow(CScriptThing* position, const CScriptThing& x, const __false_type&,
+                             unsigned int fill_len, bool atend);   // 0x008AD5F0
+ };
+-// STLport 4.6 vector<T*> (malloc-backed storage, freed with free()).
+-template <class T> class vector<T*, allocator<T*> > {
+-public:
+-    T** _M_start;
+-    T** _M_finish;
+-    T** _M_end_of_storage;
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    ~vector() { if (_M_start) free(_M_start); }
+-    bool empty() const { return _M_start == _M_finish; }
+-    unsigned int size() const { return _M_finish - _M_start; }
+-    T* operator[](unsigned int n) const { return _M_start[n]; }
+-};
+ }
+-#pragma pack(push, 1)
+-template <class T> class CBasicString { public:                               // CBasicString<char>, 13 bytes
+-    char*         PData;
+-    unsigned long StringLength;
+-    unsigned long DataLength : 31;
+-    bool          UseFastExtend : 1;
+-    bool operator==(const char* text) const;            // 0x004115A0
+-};
+-class CCharStringData { public:                                // 17 bytes
+-    CBasicString<char> Data;
+-    long             NoRefs;
+-};
+-#pragma pack(pop)
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-    ~CCharString();                                     // 0x0099EAE0
+-    bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-};
+-#include "engine/C3DVector.h"
+-class C2DBoxI { public:
+-    C2DCoordI TopLeft, BottomRight;
+-    C2DBoxI(const C2DCoordI& tl, const C2DCoordI& br) : TopLeft(tl), BottomRight(br) {}
+-    void Expand(long d) { TopLeft.X -= d; TopLeft.Y -= d; BottomRight.X += d; BottomRight.Y += d; }
+-};
+-class CThingFilter_None { public:
+-    CThingFilter_None() {}
+-};
+-class CThingFilter_HasScriptName { public:
+-    CCharString Name;                                   // +0x00 (Ego_r.pdb)
+-    CThingFilter_HasScriptName(const CCharString& name) : Name(name) {}
+-};
+-class CThing { public:
+-    CScriptThing GetScriptThing() const;                // 0x004C7E50
+-};
+-class CThingAICreature : public CThing { };             // (CThingAICreature's bases above CThing sit at offset 0)
+-typedef std::vector<CThingAICreature*, std::allocator<CThingAICreature*> > CThingAICreaturePtrVector;   // (local typedef only)
+-CThingAICreature** FindThings_None(const C2DBoxI* box, const CThingFilter_None* filter, CThingAICreature** capacity);
+-CThingAICreature** FindThings_HasScriptName(const C2DBoxI* box, const CThingFilter_HasScriptName* filter, CThingAICreature** capacity);
+-class CThingSearchTools { public:
+-    template <class T, class TVector, class TFilter>
+-    void GetAllThingsInRoughArea(const C2DBoxI& box, const TFilter& filter, TVector& out) const;   // 0x008AD710 (None) / 0x008AD950 (HasScriptName)
+-};
+-// Same-TU stand-ins (see the sibling): read the box and only write the output vector's words.
+-#pragma auto_inline(off)
+-template <>
+-void CThingSearchTools::GetAllThingsInRoughArea<CThingAICreature, CThingAICreaturePtrVector, CThingFilter_None>(
+-    const C2DBoxI& box, const CThingFilter_None& filter, CThingAICreaturePtrVector& out) const
+-{
+-    CThingAICreature** p = FindThings_None(&box, &filter, out._M_end_of_storage);
+-    out._M_start = p;
+-    out._M_finish = p;
+-}
+-template <>
+-void CThingSearchTools::GetAllThingsInRoughArea<CThingAICreature, CThingAICreaturePtrVector, CThingFilter_HasScriptName>(
+-    const C2DBoxI& box, const CThingFilter_HasScriptName& filter, CThingAICreaturePtrVector& out) const
+-{
+-    CThingAICreature** p = FindThings_HasScriptName(&box, &filter, out._M_end_of_storage);
+-    out._M_start = p;
+-    out._M_finish = p;
+-}
+-#pragma auto_inline(on)
+-#include "engine/CWorld.h"                             // PThingSearchTools_ptr (scoped_ptr<CThingSearchTools>) +0x20
+-#define CThingSearchTools CThingSearchToolsLayout
+-#include "engine/CThingSearchTools.h"
+-#undef CThingSearchTools
+ #include "engine/CGameScriptInterface.h"               // FABLE_RETAIL_NSCRIPT: World +0x04 and the GetAll* slots
+ 
+ long CGameScriptInterface::GetAllCreaturesInAreaWithScriptName(const CCharString& scriptName, const C3DVector& position, float radius, std::vector<CScriptThing, std::allocator<CScriptThing> >& things) const
+ {
+     C2DCoordI centre((long)position.X, (long)position.Y);
+     long r = (long)radius;
+-    C2DBoxI box(centre, centre);
+-    box.Expand(r);
+-    CThingAICreaturePtrVector found;
++    C2DCoordI tl(centre), br(centre);
++    tl.X -= r;
++    tl.Y -= r;
++    br.X += r;
++    br.Y += r;
++    C2DBoxI box(tl, br);
++    std::vector<CThingAICreature*> found;
+     if (scriptName == "")
+         World->PThingSearchTools_ptr->GetAllThingsInRoughArea<CThingAICreature>(box, CThingFilter_None(), found);
+     else
+@@ -161,7 +120,7 @@ long CGameScriptInterface::GetAllCreaturesInAreaWithScriptName(const CCharString
+     if (found.empty())
+         return 0;
+     things.reserve(found.size());
+-    for (CThingAICreature** it = found._M_start; it != found._M_finish; ++it) {
++    for (std::vector<CThingAICreature*>::iterator it = found.begin(); it != found.end(); ++it) {
+         CThingAICreature* creature = *it;
+         things.push_back(creature->GetScriptThing());
+     }
+diff --git a/rebuild/src/compiled/00/c1/PKCDefaultFileManager_CloseFile_00c1a370.cpp b/rebuild/src/compiled/00/c1/PKCDefaultFileManager_CloseFile_00c1a370.cpp
+--- a/rebuild/src/compiled/00/c1/PKCDefaultFileManager_CloseFile_00c1a370.cpp
++++ b/rebuild/src/compiled/00/c1/PKCDefaultFileManager_CloseFile_00c1a370.cpp
+@@ -9,54 +9,36 @@
+ //   hit, the key passed by the address of its own argument slot), whose value is the open file record (Win32 handle +0,
+ //   reference count +4). Caller: the async read thread 0x00C1A9C0, after a request's completion callback. The manifest
+ //   label "FileManager_CloseHandle" is descriptive.
+-// Callees: PKCTRRedblackMap::Find 0x00C1AE50 (bound) and the map's remove-by-key 0x00C1B7D0 (unbound: descriptive
+-//   `Remove`), the libpk trace stream (CString 0x00C0DEC0 / 0x00C0DF00 / ~0x00C0BA40, buffer _afxPchNil 0x0139C900,
+-//   hook g_pfnAssertHook 0x0143BB2C, CDebugBreak 0x00C16750: the dominant landed spellings), KERNEL32 CloseHandle (import
+-//   0x0143FE30), operator delete 0x00BFE9BC.
+-// Shape: the map's Find and remove-by-key have same-TU bodies (`#pragma auto_inline(off)`; Find is the landed GetFileSize
+-//   body, Remove a stand-in that never keeps the key's address): VC7.1 then homes the first trace string in the dead `key`
+-//   argument slot as retail (declared only, it took the `file` slot). The zero test is `m_refCount <= 0` on the unsigned
+-//   count (retail `test ; ja`). The first trace has no debugger break. Land the leaf only.
++// Callees: PKCTRRedblackMap::Find 0x00C1AE50 and Remove 0x00C1B7D0 (descriptive names), the libpk trace stream (CString 0x00C0DEC0 / 0x00C0DF00 /
++//   ~0x00C0BA40, buffer _afxPchNil 0x0139C900, hook g_pfnAssertHook 0x0143BB2C, CDebugBreak 0x00C16750), KERNEL32 CloseHandle (import 0x0143FE30),
++//   operator delete 0x00BFE9BC.
++// Shape: the map's Find and Remove have their bodies in this file, as in Fable.exe, where the compiler sees that neither keeps the key's address: it then homes the
++//   first trace string in the dead `key` argument slot (declared only, it took the `file` slot). Both bodies, and the allocator's Release 0x00C1B1E0 that Remove
++//   calls, are those of their own rows and stay out of line; Find and Remove are strong here as there, Release is pick-any as there. The zero test is `m_refCount <= 0` on the unsigned count (retail `test ; ja`). The
++//   first trace has no debugger break.
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#include "engine/CString.h"
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23        // PKCFileManager, the manager's base class
++#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_VIRTUALS
++#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_MEMBERS
++#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_CLOSEFILE
++#define FABLE_RETAIL_PKCTRREDBLACKMAP_REMOVE
++#include "libpk/PKCDefaultFileManager.h"
+ #include "libpk/PKCProtectionInstance.h"
+ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);   // 0x0143FE30
+ void __cdecl operator delete(void* block);                                   // 0x00BFE9BC
+ 
+-class CString { public:
+-    char* m_pBuffer;
+-    CString(char* buffer) : m_pBuffer(buffer) { }
+-    CString& __fastcall operator<<(const char* text); // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);       // 0x00C0DF00
+-    ~CString();                                       // 0x00C0BA40
+-};
+-struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
+-extern char* _afxPchNil;                               // 0x0139C900
+-extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
+-
+-struct SOpenFile_00c1a370 {
+-    void*         m_hFile;                 // +0x00 Win32 handle
+-    unsigned long m_refCount;              // +0x04
+-};
+-struct PKCTRRedblackNode_00c1a370 {
+-    PKCTRRedblackNode_00c1a370* Left;      // +0x00
+-    PKCTRRedblackNode_00c1a370* Right;     // +0x04
+-    PKCTRRedblackNode_00c1a370* Parent;    // +0x08
+-    long                        Colour;    // +0x0c
+-    unsigned long               Key;       // +0x10
+-    void*                       Value;     // +0x14
+-};
+-struct PKCTRRedblackMap {                  // +0x20: PKCTRRedblackMap (0x24 bytes)
+-    void*                       PAllocator;    // +0x00
+-    PKCTRRedblackNode_00c1a370  Sentinel;      // +0x04
+-    PKCTRRedblackNode_00c1a370* Root;          // +0x1c
+-    PKCTRRedblackNode_00c1a370* LastFound;     // +0x20
+-    long Find(const unsigned long* key, void** value);   // 0x00C1AE50
+-    long Remove(const unsigned long* key);               // 0x00C1B7D0
+-    void DeleteNode(PKCTRRedblackNode_00c1a370* node);   // stand-in helper (declaration only, never graded)
+-};
+ #pragma auto_inline(off)
++inline void CMapNodeAllocator::Release(PKCTRRedblackNode** node)   // 0x00C1B1E0
++{
++    Free(*node);
++    *node = 0;
++}
+ long PKCTRRedblackMap::Find(const unsigned long* key, void** value)   // same-TU body (the landed GetFileSize 0x00C1A070 form)
+ {
+-    PKCTRRedblackNode_00c1a370* node = Root;
++    PKCTRRedblackMapNode* node = Root;
+     while (node != &Sentinel) {
+         if (*key == node->Key) {
+             *value = node->Value;
+@@ -70,44 +52,74 @@ long PKCTRRedblackMap::Find(const unsigned long* key, void** value)   // same-TU
+     }
+     return 3;
+ }
+-// Same-TU stand-in for the remove-by-key 0x00C1B7D0 (context only, not landed): it reads the key and does not keep its
+-// address, so VC7.1 may reuse the key's argument slot on the not-found path, as retail.
+ long PKCTRRedblackMap::Remove(const unsigned long* key)
+ {
+-    PKCTRRedblackNode_00c1a370* node = Root;
+-    while (node != &Sentinel && node->Key != *key)
+-        node = *key < node->Key ? node->Left : node->Right;
+-    if (node == &Sentinel)
+-        return 3;
+-    DeleteNode(node);
++    PKCTRRedblackMapNode* z;
++    if (LastFound != 0 && LastFound->Key == *key) {
++        z = LastFound;
++    } else {
++        z = Root;
++        while (z != &Sentinel) {
++            if (*key == z->Key)
++                break;
++            if (*key < z->Key)
++                z = z->Left;
++            else
++                z = z->Right;
++        }
++        if (z == &Sentinel)
++            return 3;
++    }
++    PKCTRRedblackMapNode* y;
++    if (z->Left == &Sentinel || z->Right == &Sentinel) {
++        y = z;
++    } else {
++        y = z->Right;
++        while (y->Left != &Sentinel)
++            y = y->Left;
++    }
++    PKCTRRedblackMapNode* x;
++    if (y->Left != &Sentinel)
++        x = y->Left;
++    else
++        x = y->Right;
++    x->Parent = y->Parent;
++    if (y->Parent) {
++        if (y == y->Parent->Left)
++            y->Parent->Left = x;
++        else
++            y->Parent->Right = x;
++    } else {
++        Root = x;
++    }
++    if (y != z) {
++        z->Key = y->Key;
++        z->Value = y->Value;
++    }
++    if (y->Colour == PKCTR_BLACK)
++        DeleteFixup(x);
++    PAllocator->Release((PKCTRRedblackNode**)&y);
++    LastFound = 0;
+     return 0;
+ }
+ #pragma auto_inline(on)
+-struct PKCDefaultFileManager {
+-    void* m_vtable;                        // +0x00 (vtable 0x012B30E4)
+-    unsigned char m_section[0x18];         // +0x04 CRITICAL_SECTION
+-    void* m_pNodeAllocator;                // +0x1c
+-    PKCTRRedblackMap m_files;              // +0x20
+-    void CloseFile(unsigned long key);
+-};
+-
+ void PKCDefaultFileManager::CloseFile(unsigned long key)
+ {
+-    SOpenFile_00c1a370* file;
+-    PKCProtectionInstance lock((PKCCriticalSection*)m_section);
++    SOpenFile* file;
++    PKCProtectionInstance lock(&m_lock);
+     if (m_files.Find(&key, (void**)&file) != 0) {
+-        CString s(_afxPchNil);
+-        s << ".\\PKCDefaultFileManager.cpp" << "(" << 65 << ") : " << "something has gone wrong here" << "\n";
++        CString s;
++        s << ".\\PKCDefaultFileManager.cpp" << "(" << 65L << ") : " << "something has gone wrong here" << "\n";
+         if (g_pfnAssertHook)
+-            g_pfnAssertHook(s.m_pBuffer);
++            g_pfnAssertHook(s.m_pchData);
+         return;
+     }
+     if (file->m_refCount <= 0) {
+         {
+-            CString s(_afxPchNil);
+-            s << ".\\PKCDefaultFileManager.cpp" << "(" << 68 << ") : " << "Reference count for file out of sync" << "\n";
++            CString s;
++            s << ".\\PKCDefaultFileManager.cpp" << "(" << 68L << ") : " << "Reference count for file out of sync" << "\n";
+             if (g_pfnAssertHook)
+-                g_pfnAssertHook(s.m_pBuffer);
++                g_pfnAssertHook(s.m_pchData);
+         }
+         CDebugBreak();
+     }
+diff --git a/rebuild/tests/00/40/CLandscapeBackgroundPatch_vectordeletingdestructor_0040ec50_test.cpp b/rebuild/tests/00/40/CLandscapeBackgroundPatch_vectordeletingdestructor_0040ec50_test.cpp
+--- a/rebuild/tests/00/40/CLandscapeBackgroundPatch_vectordeletingdestructor_0040ec50_test.cpp
++++ b/rebuild/tests/00/40/CLandscapeBackgroundPatch_vectordeletingdestructor_0040ec50_test.cpp
+@@ -1,2 +1,28 @@
++// Behaviour test for CWideString::`scalar deleting destructor' (0x0040EC50), on the row's own text: the destructor runs once on the object, then the object is freed when
++// bit 0 of the flags is set (and only then), and the object is returned.
++#include "../src/compiled/00/40/CLandscapeBackgroundPatch_vectordeletingdestructor_0040ec50.cpp"
+ #include <stdio.h>
+-int main(void){ printf("PASS_0040ec50\n"); return 0; }
+\ No newline at end of file
++#include <stdlib.h>
++static int g_step, g_destroyed, g_freed, g_times; static void *g_destroyedAt, *g_freedAt, *g_watched;
++CWideString::~CWideString() { g_destroyed = ++g_step; g_destroyedAt = this; ++g_times; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { g_freed = ++g_step; g_freedAt = p; } else free(p); }
++static void DeleteSite(CWideString* p) { delete p; }
++// The function has no name in C++: a `delete` site calls it with flag 1; its address is read from that call.
++typedef void* (__fastcall *TDeleting)(void* self, int, unsigned int flags);
++static TDeleting Deleting()
++{
++    const unsigned char* p = (const unsigned char*)&DeleteSite;
++    while (*p != 0xe8) ++p;                          // the one call of DeleteSite
++    return (TDeleting)(p + 5 + *(const int*)(p + 1));
++}
++#define CHECK(x) if (!(x)) { printf("0040ec50 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    static const unsigned int flags[8] = { 0, 1, 2, 3, 4, 5, 0xfffffffe, 0xffffffff }; TDeleting call = Deleting();
++    for (int i = 0; i < 8; ++i) {
++        long room[4] = { 11, 22, 33, 44 }; g_watched = room; g_step = g_destroyed = g_freed = g_times = 0; g_destroyedAt = g_freedAt = 0;
++        CHECK(call(room, 0, flags[i]) == room); CHECK(g_destroyed == 1 && g_times == 1 && g_destroyedAt == room);
++        CHECK(g_freed == (flags[i] & 1 ? 2 : 0) && g_freedAt == (flags[i] & 1 ? room : 0)); CHECK(room[0] == 11 && room[1] == 22 && room[2] == 33 && room[3] == 44);
++    }
++    printf("PASS_0040ec50\n"); return 0;
++}
+diff --git a/rebuild/tests/00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e880_test.cpp b/rebuild/tests/00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e880_test.cpp
+--- a/rebuild/tests/00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e880_test.cpp
++++ b/rebuild/tests/00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e880_test.cpp
+@@ -1,2 +1,28 @@
++// Behaviour test for std::list<long>::`scalar deleting destructor' (0x0053E880), on the row's own text: the destructor runs once on the object, then the object is freed when
++// bit 0 of the flags is set (and only then), and the object is returned.
++#include "../src/compiled/00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e880.cpp"
+ #include <stdio.h>
+-int main(void){ printf("PASS_0053e880\n"); return 0; }
+\ No newline at end of file
++#include <stdlib.h>
++static int g_step, g_destroyed, g_freed, g_times; static void *g_destroyedAt, *g_freedAt, *g_watched;
++std::_List_base<long, std::allocator<long> >::~_List_base() { g_destroyed = ++g_step; g_destroyedAt = this; ++g_times; }
++void __cdecl operator delete(void* p) { if (p == g_watched) { g_freed = ++g_step; g_freedAt = p; } else free(p); }
++static void DeleteSite(TSelf* p) { delete p; }
++// The function has no name in C++: a `delete` site calls it with flag 1; its address is read from that call.
++typedef void* (__fastcall *TDeleting)(void* self, int, unsigned int flags);
++static TDeleting Deleting()
++{
++    const unsigned char* p = (const unsigned char*)&DeleteSite;
++    while (*p != 0xe8) ++p;                          // the one call of DeleteSite
++    return (TDeleting)(p + 5 + *(const int*)(p + 1));
++}
++#define CHECK(x) if (!(x)) { printf("0053e880 FAIL: %s\n", #x); return 1; }
++int main()
++{
++    static const unsigned int flags[8] = { 0, 1, 2, 3, 4, 5, 0xfffffffe, 0xffffffff }; TDeleting call = Deleting();
++    for (int i = 0; i < 8; ++i) {
++        long room[4] = { 11, 22, 33, 44 }; g_watched = room; g_step = g_destroyed = g_freed = g_times = 0; g_destroyedAt = g_freedAt = 0;
++        CHECK(call(room, 0, flags[i]) == room); CHECK(g_destroyed == 1 && g_times == 1 && g_destroyedAt == room);
++        CHECK(g_freed == (flags[i] & 1 ? 2 : 0) && g_freedAt == (flags[i] & 1 ? room : 0)); CHECK(room[0] == 11 && room[1] == 22 && room[2] == 33 && room[3] == 44);
++    }
++    printf("PASS_0053e880\n"); return 0;
++}
+diff --git a/rebuild/tests/00/8a/CGameScriptInterface_GetAllCreaturesInAreaWithScriptName_008a86c0_test.cpp b/rebuild/tests/00/8a/CGameScriptInterface_GetAllCreaturesInAreaWithScriptName_008a86c0_test.cpp
+--- a/rebuild/tests/00/8a/CGameScriptInterface_GetAllCreaturesInAreaWithScriptName_008a86c0_test.cpp
++++ b/rebuild/tests/00/8a/CGameScriptInterface_GetAllCreaturesInAreaWithScriptName_008a86c0_test.cpp
+@@ -1,50 +1,79 @@
+-#include <cstdio>
+-extern int g_foundCount;   // test-only: the search stand-ins report this many creatures
++// Behaviour test for CGameScriptInterface::GetAllCreaturesInAreaWithScriptName (0x008A86C0), on the row's own object: it holds the function and both searches
++// (0x008AD710 for an empty name, 0x008AD950 with the name filter). 400 runs with 40 things in the cells of three maps, two layers each: the box around the
++// position, each thing once and in the order of the cells, the type mask of an AI creature, the name filter with its string copy, the counters of the search,
++// the script things behind those that are in the vector already, and their reference counts. The classes come from the same headers as in the row.
++#include <stdio.h>
++#include <stdlib.h>
+ #include <string.h>
+ void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+-inline void* operator new(unsigned int, void* where) { return where; }
+ extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+-class CBaseClass { public:                                     // the polymorphic root (vptr at +0)
+-    CBaseClass();                                       // 0x0099A2D0
+-    virtual ~CBaseClass();                              // 0x0099A2E0
+-};
+-class CCPPointerInfo { public:
+-    unsigned long RefCount;
+-    void (__fastcall* DeleteFunc)(void*);
+-    void* Data;
+-};
+-struct CCountedScriptImp {                              // CCountedPointer<CScriptThingImp>
+-    void* Data;
+-    CCPPointerInfo* Info;
+-    CCountedScriptImp() : Data(0), Info(0) {}
+-    CCountedScriptImp(const CCountedScriptImp& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
+-    ~CCountedScriptImp()
+-    {
+-        if (Info) {
+-            --Info->RefCount;
+-            if (Info->RefCount == 0) {
+-                Info->DeleteFunc(Info->Data);
+-                delete Info;
+-            }
+-        }
+-        Data = 0;
+-        Info = 0;
+-    }
+-};
+-class CScriptThing : public CBaseClass { public:                      // vtable 0x01238C8C
+-    CCountedScriptImp PImp;                             // +0x04
+-    CScriptThing() {}
+-    virtual ~CScriptThing() {}
+-};
+-struct __false_type { __false_type() {} };
+-struct CScriptThingVector {                             // STLport vector<CScriptThing> (12-byte elements)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
++#define FABLE_RETAIL_CTCMAPWHO
++#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_TYPEDLOCAL
++#define FABLE_RETAIL_C2DBOXI_EXTEND
++#include "fable_compiler.h"
++#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
++#include "engine/CCountedPointer.h"                    // CCountedPointer<T> retail model (PImp of CScriptThing)
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CWORLD
++#include <stddef.h>
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CThing.h"
++#include "engine/CDefPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/EMovementType.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingCreatureDef.h"
++#include "engine/CThingAICreature.h"
++class CTCMapwho;
++#include "engine/CTCMapwho.h"
++#include "engine/NThingMap_CThingMap.h"
++#include "engine/CThingSearchTools.h"
++#include "engine/C2DBoxI.h"
++#include "engine/CThingFilter_None.h"
++#include "engine/CThingFilter_HasScriptName.h"
++#include "engine/CWorld.h"                             // PThingSearchTools_ptr (scoped_ptr<CThingSearchTools>) +0x20
++// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
++#include "engine/CScriptThing.h"
++// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
++inline CScriptThing::CScriptThing() {}
++inline CScriptThing::~CScriptThing() {}
++inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
++inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
++namespace std {
++// STLport 4.6 vector<CScriptThing> (12-byte elements): the members and the two out-of-line instantiations this row calls.
++template <> class vector<CScriptThing, allocator<CScriptThing> > {
++public:
+     CScriptThing* _M_start;
+     CScriptThing* _M_finish;
+     CScriptThing* _M_end_of_storage;
+-    long size() const { return _M_finish - _M_start; }
+-    void reserve(unsigned long n);                      // 0x008ACD30
+-    void _M_insert_overflow(CScriptThing* position, const CScriptThing& x, const __false_type&,
+-                            unsigned long fill_len, bool atend);   // 0x008AD5F0
++    unsigned int size() const { return _M_finish - _M_start; }
++    void reserve(unsigned int n);                       // 0x008ACD30
+     void push_back(const CScriptThing& x)
+     {
+         if (_M_finish != _M_end_of_storage) {
+@@ -54,191 +83,199 @@ struct CScriptThingVector {                             // STLport vector<CScrip
+         else
+             _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
+     }
++protected:
++    void _M_insert_overflow(CScriptThing* position, const CScriptThing& x, const __false_type&,
++                            unsigned int fill_len, bool atend);   // 0x008AD5F0
+ };
+-struct CThing_Retail;
+-struct CThingVector {                                   // STLport vector<CThingAICreature*> (malloc allocator)
+-    CThing_Retail** _M_start;
+-    CThing_Retail** _M_finish;
+-    CThing_Retail** _M_end_of_storage;
+-    CThingVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    ~CThingVector() { if (_M_start) free(_M_start); }
+-    bool empty() const { return _M_start == _M_finish; }
+-    unsigned long size() const { return _M_finish - _M_start; }
+-};
+-#pragma pack(push, 1)
+-struct CBasicStringChar {                               // CBasicString<char>, 13 bytes
+-    char*         PData;
+-    unsigned long StringLength;
+-    unsigned long DataLength : 31;
+-    bool          UseFastExtend : 1;
+-    bool operator==(const char* text) const;            // 0x004115A0
+-};
+-class CCharStringData { public:                                // 17 bytes
+-    CBasicStringChar Data;
+-    long             NoRefs;
+-};
+-#pragma pack(pop)
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    CCharString(const CCharString& other);              // 0x0099EC30
+-    ~CCharString();                                     // 0x0099EAE0
+-    bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-};
+-class C3DVector { public: float X, Y, Z; };
+-class C2DCoordI { public:
+-    long X, Y;
+-    C2DCoordI(long x, long y) : X(x), Y(y) {}
+-};
+-class C2DBoxI { public:
+-    C2DCoordI TopLeft, BottomRight;
+-    C2DBoxI(const C2DCoordI& tl, const C2DCoordI& br) : TopLeft(tl), BottomRight(br) {}
+-    void Expand(long d) { TopLeft.X -= d; TopLeft.Y -= d; BottomRight.X += d; BottomRight.Y += d; }
+-};
+-class CThingFilter_None { public:
+-    CThingFilter_None() {}
+-};
+-class CThingFilter_HasScriptName { public:
+-    CCharString m_name;
+-    CThingFilter_HasScriptName(const CCharString& name) : m_name(name) {}
+-};
+-struct CThing_Retail {
+-    CScriptThing GetScriptThing();                      // 0x004C7E50
+-};
+-CThing_Retail** FindThings_None(const C2DBoxI* box, const CThingFilter_None* filter, CThing_Retail** capacity);
+-CThing_Retail** FindThings_HasScriptName(const C2DBoxI* box, const CThingFilter_HasScriptName* filter, CThing_Retail** capacity);
+-class CThingSearchTools { public:
+-    void GetAllThingsInRoughArea(const C2DBoxI& box, const CThingFilter_None& filter, CThingVector& out);            // 0x008AD710
+-    void GetAllThingsInRoughArea(const C2DBoxI& box, const CThingFilter_HasScriptName& filter, CThingVector& out);   // 0x008AD950
+-};
+-#pragma auto_inline(off)
+-void CThingSearchTools::GetAllThingsInRoughArea(const C2DBoxI& box, const CThingFilter_None& filter, CThingVector& out)
+-{
+-    CThing_Retail** p = FindThings_None(&box, &filter, out._M_end_of_storage);
+-    out._M_start = p;
+-    out._M_finish = p + g_foundCount;
+ }
+-void CThingSearchTools::GetAllThingsInRoughArea(const C2DBoxI& box, const CThingFilter_HasScriptName& filter, CThingVector& out)
+-{
+-    CThing_Retail** p = FindThings_HasScriptName(&box, &filter, out._M_end_of_storage);
+-    out._M_start = p;
+-    out._M_finish = p + g_foundCount;
+-}
+-#pragma auto_inline(on)
+-struct CWorld_Retail {
+-    unsigned char      _pad00[0x20];
+-    CThingSearchTools* ThingSearchTools;                // +0x20
+-};
+-class CGameScriptInterface { public:
+-    virtual long GetAllCreaturesInAreaWithScriptName(const CCharString& scriptName, const C3DVector& position, float radius, CScriptThingVector& things) const;
+-    CWorld_Retail*   World;                             // +0x04 (engine/CGameScriptInterface.h)
+-};
++#include "engine/CGameScriptInterface.h"               // FABLE_RETAIL_NSCRIPT: World +0x04 and the GetAll* slots
+ 
+-long CGameScriptInterface::GetAllCreaturesInAreaWithScriptName(const CCharString& scriptName, const C3DVector& position, float radius, CScriptThingVector& things) const
+-{
+-    C2DCoordI centre((long)position.X, (long)position.Y);
+-    long r = (long)radius;
+-    C2DBoxI box(centre, centre);
+-    box.Expand(r);
+-    CThingVector found;
+-    if (scriptName == "")
+-        World->ThingSearchTools->GetAllThingsInRoughArea(box, CThingFilter_None(), found);
+-    else
+-        World->ThingSearchTools->GetAllThingsInRoughArea(box, CThingFilter_HasScriptName(scriptName), found);
+-    if (found.empty())
+-        return 0;
+-    things.reserve(found.size());
+-    for (CThing_Retail** it = found._M_start; it != found._M_finish; ++it) {
+-        CThing_Retail* creature = *it;
+-        things.push_back(creature->GetScriptThing());
+-    }
+-    return things.size();
+-}
++// ---- CScriptThing's class table needs these; nothing calls them
++void CScriptThing::DecrementScriptCounter() { abort(); }
++bool CScriptThing::GetActivationTriggerStatus() const { abort(); }
++float CScriptThing::GetAngleXY() const { abort(); }
++CCharString CScriptThing::GetCurrentMapName() const { abort(); }
++EScriptAIPriority CScriptThing::GetCurrentScriptPriority() const { abort(); }
++EAIStateGroupType CScriptThing::GetCurrentStateGroupType() const { abort(); }
++CCharString CScriptThing::GetDefName() const { abort(); }
++C3DVector CScriptThing::GetFocalPos() const { abort(); }
++CCharString CScriptThing::GetHomeMapName() const { abort(); }
++C3DVector CScriptThing::GetHomePos() const { abort(); }
++const CCharString& CScriptThing::GetName() const { abort(); }
++CThing* CScriptThing::GetPThing() const { abort(); }
++FableNScriptUInt64 CScriptThing::GetPThingUniqueID() const { abort(); }
++long CScriptThing::GetScriptCounter() { abort(); }
++void CScriptThing::IncrementScriptCounter() { abort(); }
++bool CScriptThing::IsAwareOfHero() const { abort(); }
++bool CScriptThing::IsBeingCarriedBy(const CCharString&) const { abort(); }
++bool CScriptThing::IsDead() const { abort(); }
++bool CScriptThing::IsNull() const { abort(); }
++bool CScriptThing::IsOpenDoor() const { abort(); }
++bool CScriptThing::IsSneaking() const { abort(); }
++bool CScriptThing::IsSummonedCreature() const { abort(); }
++bool CScriptThing::IsUnconscious() const { abort(); }
++bool CScriptThing::IsUsable() const { abort(); }
++bool CScriptThing::MsgAttackedWithBareHandsWithoutHittingAnything() const { abort(); }
++bool CScriptThing::MsgAttackedWithMeleeWeaponWithoutHittingAnything() const { abort(); }
++bool CScriptThing::MsgExpressionPerformedTo(CCharString&) const { abort(); }
++bool CScriptThing::MsgGetThingsKilled(std::vector<unsigned long,std::allocator<unsigned long> >&) const { abort(); }
++bool CScriptThing::MsgHitEnemyWithBareHands() const { abort(); }
++bool CScriptThing::MsgHitEnemyWithMeleeWeapon() const { abort(); }
++bool CScriptThing::MsgHitEnemyWithRangedWeapon() const { abort(); }
++bool CScriptThing::MsgHitFriendWithBareHands() const { abort(); }
++bool CScriptThing::MsgHitFriendWithMeleeWeapon() const { abort(); }
++bool CScriptThing::MsgHitFriendWithRangedWeapon() const { abort(); }
++long CScriptThing::MsgHowLongWasExpressionPerformed() const { abort(); }
++bool CScriptThing::MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString&) const { abort(); }
++bool CScriptThing::MsgIsHitByAnyNonAggressiveSpecialAbilityFrom(const CCharString&) const { abort(); }
++bool CScriptThing::MsgIsHitByWithDecapitate(const CCharString&) const { abort(); }
++bool CScriptThing::MsgIsHitByWithFlourish(const CCharString&) const { abort(); }
++bool CScriptThing::MsgIsHitByWithProjectileWeapon(const CCharString&, float&) const { abort(); }
++bool CScriptThing::MsgIsHitByWithWeapon(const CCharString&, const CCharString&) const { abort(); }
++bool CScriptThing::MsgIsKicked() const { abort(); }
++bool CScriptThing::MsgIsKilledBy(const CCharString&) const { abort(); }
++bool CScriptThing::MsgIsKnockedOutBy(const CCharString&) const { abort(); }
++bool CScriptThing::MsgIsPresentedWithItem(CCharString&) const { abort(); }
++bool CScriptThing::MsgIsTriggeredBy(const CCharString&) const { abort(); }
++bool CScriptThing::MsgIsUsedBy(const CCharString&) const { abort(); }
++bool CScriptThing::MsgOnCutSceneAnimEvent(CCharString&) const { abort(); }
++bool CScriptThing::MsgOnMoralityChanged(long&) const { abort(); }
++bool CScriptThing::MsgOpenedChest() const { abort(); }
++bool CScriptThing::MsgPerformedAnyAggressiveSpecialAbility() const { abort(); }
++bool CScriptThing::MsgPerformedAnyNonAggressiveSpecialAbility() const { abort(); }
++bool CScriptThing::MsgPerformedAnySpecialAbility() const { abort(); }
++bool CScriptThing::MsgPerformedFlourish() const { abort(); }
++bool CScriptThing::MsgPerformedSpecialAbility(EHeroAbility) const { abort(); }
++bool CScriptThing::MsgPerformedSuccessfulFlourish() const { abort(); }
++bool CScriptThing::MsgReceivedInventoryItem() const { abort(); }
++bool CScriptThing::MsgReceivedMoney(long&) const { abort(); }
++bool CScriptThing::MsgTalkedToAnyone() const { abort(); }
++CScriptThing CScriptThing::MsgWhoExpressedToMe() const { abort(); }
++CScriptThing CScriptThing::MsgWhoHitMe() const { abort(); }
++CScriptThing CScriptThing::MsgWhoKilledMe() const { abort(); }
++CScriptThing CScriptThing::MsgWhoKnockedMeOut() const { abort(); }
++CScriptThing CScriptThing::MsgWhoTalkedToMe() const { abort(); }
++void CScriptThing::SetActivationTriggerStatus(bool) { abort(); }
++void CScriptThing::SetAsUsable(bool) { abort(); }
++void CScriptThing::SetDataString(const CCharString&) { abort(); }
++void CScriptThing::SetFriendsWithEverythingFlag(bool) { abort(); }
++void CScriptThing::SetToKillOnLevelUnload(bool) { abort(); }
++void CScriptThing::UpdateThingAttachment() { abort(); }
++bool CScriptThing::IsEqualTo(const CScriptThing&) const { abort(); }
++bool CScriptThing::MsgIsHitBy(const CCharString &) const { abort(); }
++bool CScriptThing::MsgIsHitByAnySpecialAbilityFrom(const CCharString &) const { abort(); }
++bool CScriptThing::MsgIsHitBySpecialAbilityFrom(EHeroAbility, const CCharString &) const { abort(); }
++bool CScriptThing::MsgIsTalkedToBy(const CCharString &) const { abort(); }
++bool CScriptThing::IsAlive() const { abort(); }
++CCharString CScriptThing::GetDataString() const { abort(); }
++const C3DVector& CScriptThing::GetPos() const { abort(); }
+ 
+-#include <stdlib.h>
+-static int g_fail = 0;
+-static void check(bool c, const char* w) { if (!c) { std::printf("FAIL %s\n", w); g_fail = 1; } }
++// ---- the functions that the object calls
+ CBaseClass::CBaseClass() {}
+ CBaseClass::~CBaseClass() {}
+-static int g_copies, g_dtors, g_eqCalls;
+-CCharString::CCharString(const CCharString& other) : PStringData(other.PStringData) { ++g_copies; }
+-CCharString::~CCharString() { ++g_dtors; }
+-bool CBasicStringChar::operator==(const char* text) const { ++g_eqCalls; return strcmp(PData, text) == 0; }
+-static CThing_Retail g_things[8];
+-static CThing_Retail* g_result[8]; static int g_resultCount; static int g_noneCalls, g_nameCalls; static C2DBoxI g_box(C2DCoordI(0, 0), C2DCoordI(0, 0));
+-static const CCharStringData* g_filterName;
+-int g_foundCount;
+-static CThing_Retail** Make()
++static int g_copies, g_stringDtors, g_compares, g_fail, g_reserves, g_overflows, g_filterCalls; static unsigned long g_reserveArg;
++static void Check(bool ok, int line) { if (!ok && !g_fail) { g_fail = 1; printf("008a86c0 FAIL line %d\n", line); } }
++#define CHECK(x) Check((x), __LINE__)
++CCharString::CCharString(const CCharString& other) { *(void**)this = *(void* const*)&other; ++g_copies; }
++CCharString::~CCharString() { ++g_stringDtors; }
++template <> bool CBasicString<char>::operator==(const char* text) const { ++g_compares; return strcmp(*(const char* const*)this, text) == 0; }
++const int kThings = 40, kMaps = 3, kSide = 64;
++static char g_thing[kThings][sizeof(CThingAICreature)]; static long g_imp[kThings]; static CCPPointerInfo* g_info[kThings]; static long g_infoRoom[kThings][3];
++static CThing* Thing(int i) { return reinterpret_cast<CThing*>(g_thing[i]); }
++static int IndexOf(const void* p) { int i = ((const char*)p - g_thing[0]) / (int)sizeof(g_thing[0]); CHECK(i >= 0 && i < kThings && p == g_thing[i]); return i; }
++static const void* g_names[kThings];
++CScriptThing CThing::GetScriptThing() const
++{
++    int i = IndexOf(this); CScriptThing r; ((long*)&r)[1] = (long)&g_imp[i]; ((long*)&r)[2] = (long)g_infoRoom[i]; ++g_infoRoom[i][0]; return r;
++}
++bool CThingFilter_HasScriptName::operator()(const CThing& thing) const { ++g_filterCalls; return g_names[IndexOf(&thing)] == *(void* const*)this; }
++void std::vector<CScriptThing>::reserve(unsigned int n)
++{
++    ++g_reserves; g_reserveArg = n; if (n <= (unsigned int)(_M_end_of_storage - _M_start)) return;
++    unsigned int have = size(); CScriptThing* p = (CScriptThing*)malloc(n * 12); memcpy(p, _M_start, have * 12); free(_M_start); _M_start = p; _M_finish = p + have; _M_end_of_storage = p + n;
++}
++void std::vector<CScriptThing>::_M_insert_overflow(CScriptThing* position, const CScriptThing& x, const __false_type&, unsigned int fill_len, bool atend)
+ {
+-    g_foundCount = g_resultCount;
+-    CThing_Retail** p = (CThing_Retail**)malloc(sizeof(CThing_Retail*) * (g_resultCount + 1));
+-    memcpy(p, g_result, sizeof(CThing_Retail*) * g_resultCount);
+-    return p;
++    ++g_overflows; CHECK(position == _M_finish && fill_len == 1 && atend && _M_finish == _M_end_of_storage);
++    unsigned int have = size(); CScriptThing* p = (CScriptThing*)malloc((have * 2 + 1) * 12); memcpy(p, _M_start, have * 12); free(_M_start);
++    new (p + have) CScriptThing(x); _M_start = p; _M_finish = p + have + 1; _M_end_of_storage = p + have * 2 + 1;
+ }
+-CThing_Retail** FindThings_None(const C2DBoxI* box, const CThingFilter_None*, CThing_Retail**) { ++g_noneCalls; g_box = *box; return Make(); }
+-CThing_Retail** FindThings_HasScriptName(const C2DBoxI* box, const CThingFilter_HasScriptName* filter, CThing_Retail**)
++// the map search: three maps with two layers of cells, and things that stand in one or more cells
++unsigned long CThingSearchTools::NoLookups, CThingSearchTools::NoThingsScanned, CThingSearchTools::SearchID;
++namespace NThingMap { long MaxLayers; extern const CLayerInfo LayerInfo[2] = { { 16, 2 }, { 64, 4 } }; }
++static const long kShift[2] = { 2, 4 };
++static NThingMap::CMapwhoLevelInfo g_level[kMaps][2]; static NThingMap::CThingMapCell g_cells[kMaps][2][kSide * kSide]; static long g_cellVec[kMaps][2][3], g_mapRoom[kMaps][13];
++static NThingMap::CThingMap* g_give[kMaps]; static int g_gives, g_lookups; static C2DBoxI g_asked; static long g_offset[kMaps][2];
++struct SPlace { int map, layer; long x, y; int thing; NThingMap::CMapwhoNode node; }; static SPlace g_place[200]; static int g_places; static char g_who[kThings][sizeof(CTCMapwho)];
++static bool Same(const C2DBoxI& a, const C2DBoxI& b) { return a.TLX == b.TLX && a.TLY == b.TLY && a.BRX == b.BRX && a.BRY == b.BRY; }
++void CThingSearchTools::GetAllThingMapsInArea(const C2DBoxI& area, std::vector<NThingMap::CThingMap*>& maps) const
+ {
+-    ++g_nameCalls; g_box = *box; g_filterName = filter->m_name.PStringData; return Make();
++    ++g_lookups; g_asked = area; CHECK(maps.empty() && &maps == &AreaMaps);
++    for (int i = 0; i < g_gives; ++i) maps.push_back(g_give[i]);
+ }
+-static CCPPointerInfo g_infos[8];
+-CScriptThing CThing_Retail::GetScriptThing()
++static C2DBoxI Local(int m, const C2DBoxI& a)
+ {
+-    CScriptThing r;
+-    int i = this - g_things;
+-    r.PImp.Data = this; r.PImp.Info = &g_infos[i]; ++g_infos[i].RefCount;
+-    return r;
++    long side = kSide << kShift[0]; C2DBoxI r; r.TLX = a.TLX - g_offset[m][0]; r.TLY = a.TLY - g_offset[m][1]; r.BRX = a.BRX - g_offset[m][0]; r.BRY = a.BRY - g_offset[m][1];
++    if (r.TLX < 0) r.TLX = 0; if (r.TLY < 0) r.TLY = 0; if (r.TLX > side) r.TLX = side; if (r.TLY > side) r.TLY = side; if (r.BRX > side) r.BRX = side; if (r.BRY > side) r.BRY = side; if (r.BRX < r.TLX) r.BRX = r.TLX; if (r.BRY < r.TLY) r.BRY = r.TLY; return r;
+ }
+-static unsigned char g_storage[16 * sizeof(CScriptThing)]; static unsigned long g_reserveArg; static int g_reserves, g_overflows; static long g_reserveCap;
+-void CScriptThingVector::reserve(unsigned long n)
++C2DBoxI CThingSearchTools::ClipAndConvertWorldMapAreaToLocalArea(const NThingMap::CThingMap& map, const C2DBoxI& area) const
+ {
+-    ++g_reserves; g_reserveArg = n;
+-    long count = _M_finish - _M_start;
+-    if (_M_start != (CScriptThing*)g_storage) { _M_start = (CScriptThing*)g_storage; _M_finish = _M_start + count; }
+-    _M_end_of_storage = _M_start + g_reserveCap;
++    CHECK(Same(area, g_asked)); return Local(((long*)&map - g_mapRoom[0]) / 13, area);
+ }
+-void CScriptThingVector::_M_insert_overflow(CScriptThing* position, const CScriptThing& x, const __false_type&, unsigned long fill_len, bool atend)
++static unsigned g_seed = 12345; static long Random(long n) { g_seed = g_seed * 1103515245u + 12345u; return (long)(g_seed >> 16 & 0x7fff) % n; }
++static void Put(SPlace& p)
+ {
+-    ++g_overflows; check(position == _M_finish && fill_len == 1 && atend, "overflow args");
+-    new (_M_finish) CScriptThing(x); ++_M_finish; _M_end_of_storage = _M_finish;
++    NThingMap::CThingMapCell& c = g_cells[p.map][p.layer][p.y * (kSide >> (p.layer * 2)) + p.x];
++    p.node.PMapwho = (CTCMapwho*)g_who[p.thing]; p.node.PNext = 0; NThingMap::CMapwhoNode** q = &c.PFirstNode; while (*q) q = &(*q)->PNext; *q = &p.node;
+ }
+-static bool BoxIs(long x0, long y0, long x1, long y1) { return g_box.TopLeft.X == x0 && g_box.TopLeft.Y == y0 && g_box.BottomRight.X == x1 && g_box.BottomRight.Y == y1; }
+ int main()
+ {
+-    CGameScriptInterface gsi; CWorld_Retail world; CThingSearchTools tools;
+-    world.ThingSearchTools = &tools; gsi.World = &world;
+-    CScriptThingVector things; things._M_start = things._M_finish = things._M_end_of_storage = 0;
+-    C3DVector pos; pos.X = 100.7f; pos.Y = -20.2f; pos.Z = 5;
+-    // null script name: the empty filter, nothing found
+-    CCharString empty = *reinterpret_cast<CCharString*>(&g_result[7]); empty.PStringData = 0; g_copies = 0;
+-    g_resultCount = 0;
+-    long n = gsi.GetAllCreaturesInAreaWithScriptName(empty, pos, 10.9f, things);
+-    check(n == 0 && g_noneCalls == 1 && g_nameCalls == 0 && g_eqCalls == 0 && g_reserves == 0, "null name, none found");
+-    check(BoxIs(90, -30, 110, -10), "box truncated and grown");
+-    // a name holding "" also counts as empty (out-of-line compare)
+-    static char emptyText[1] = ""; static CCharStringData emptyData; emptyData.Data.PData = emptyText;
+-    CCharString blank = empty; blank.PStringData = &emptyData;
+-    g_result[0] = &g_things[0]; g_result[1] = &g_things[1]; g_resultCount = 2; g_reserveCap = 1;
+-    for (int i = 0; i < 8; ++i) g_infos[i].RefCount = 1;
+-    n = gsi.GetAllCreaturesInAreaWithScriptName(blank, pos, 2.0f, things);
+-    check(n == 2 && g_noneCalls == 2 && g_eqCalls == 1 && g_reserveArg == 2 && g_overflows == 1, "blank name, two creatures");
+-    check(things._M_start[0].PImp.Data == &g_things[0] && things._M_start[1].PImp.Data == &g_things[1] && g_infos[0].RefCount == 2 && g_infos[1].RefCount == 2, "script things appended");
+-    check(BoxIs(98, -22, 102, -18), "box radius 2");
+-    // a real name: the script-name filter (a copy, destroyed after the search)
+-    static char guardText[] = "GUARD"; static CCharStringData guardData; guardData.Data.PData = guardText;
+-    CCharString guard = empty; guard.PStringData = &guardData;
+-    int copies = g_copies, dtors = g_dtors;
+-    g_result[0] = &g_things[2]; g_resultCount = 1; g_reserveCap = 8;
+-    n = gsi.GetAllCreaturesInAreaWithScriptName(guard, pos, 0.5f, things);
+-    check(n == 3 && g_nameCalls == 1 && g_filterName == &guardData && g_copies == copies + 1 && g_dtors == dtors + 1, "named filter");
+-    check(BoxIs(100, -20, 100, -20) && things._M_start[2].PImp.Data == &g_things[2], "zero radius box");
+-    if (!g_fail) std::printf("008a86c0_TEST PASS\n");
+-    return g_fail;
+-}
+\ No newline at end of file
++    NThingMap::MaxLayers = 2;
++    static char gsiRoom[sizeof(CGameScriptInterface)], worldRoom[sizeof(CWorld)], toolsRoom[sizeof(CThingSearchTools)];
++    CGameScriptInterface* gsi = (CGameScriptInterface*)gsiRoom; CWorld* world = (CWorld*)worldRoom; gsi->World = world;
++    *(void**)&world->PThingSearchTools_ptr = toolsRoom;
++    static const char* const text[4] = { "", "GUARD", "TRADER", "NOBODY" }; static long data[4][4]; void* names[5] = { 0, 0, 0, 0, 0 };
++    for (int t = 0; t < 4; ++t) { data[t][0] = (long)text[t]; names[t + 1] = data[t]; }      // names[0]: a string without data
++    long total = 0, empties = 0;
++    for (int run = 0; run < 400 && !g_fail; ++run) {
++        memset(g_thing, 0, sizeof(g_thing)); memset(g_cells, 0, sizeof(g_cells)); memset(g_who, 0, sizeof(g_who)); g_places = 0;
++        unsigned long id = CThingSearchTools::SearchID = Random(1000) + 1;
++        for (int i = 0; i < kThings; ++i) {
++            static const unsigned long flags[6] = { 0x1f, 0x1f, 0xff, 0x0f, 0x1e, 0x21f }; *(unsigned long*)(g_thing[i] + 0x6c) = flags[Random(6)]; g_names[i] = names[2 + Random(2)];
++            CTCMapwho* w = (CTCMapwho*)g_who[i]; *(CThing**)(g_who[i] + 4) = Thing(i); w->SetSearchID(id - Random(2)); g_infoRoom[i][0] = 1;
++            for (int n = 1 + Random(4), m = Random(kMaps), l = Random(2); n--; ) { SPlace& p = g_place[g_places++]; p.map = m; p.layer = l; p.thing = i; long s = kSide >> (l * 2); p.x = Random(s); p.y = Random(s); Put(p); }
++        }
++        g_gives = Random(kMaps + 1); int first = Random(kMaps);
++        for (int m = 0; m < kMaps; ++m) {
++            g_offset[m][0] = m * 200 - 200; g_offset[m][1] = Random(100) - 50; g_give[m] = (NThingMap::CThingMap*)g_mapRoom[(first + m) % kMaps];
++            for (int l = 0; l < 2; ++l) { g_level[m][l].Extents.X = g_level[m][l].Extents.Y = kSide >> (l * 2); g_cellVec[m][l][0] = (long)g_cells[m][l]; g_cellVec[m][l][1] = g_cellVec[m][l][2] = (long)(g_cells[m][l] + kSide * kSide); }
++            g_mapRoom[m][1] = (long)g_level[m]; g_mapRoom[m][2] = g_mapRoom[m][3] = (long)(g_level[m] + 2); g_mapRoom[m][5] = (long)g_cellVec[m]; g_mapRoom[m][6] = g_mapRoom[m][7] = (long)(g_cellVec[m] + 2);
++        }
++        C3DVector pos; pos.X = (float)(Random(600) - 200) + (float)Random(100) / 100.0f; pos.Y = (float)(Random(300) - 50) - (float)Random(100) / 100.0f; pos.Z = 5.0f;
++        float radius = run % 7 ? (float)Random(150) + 0.75f : 0.5f; long r = (long)radius, x = (long)pos.X, y = (long)pos.Y;
++        C2DBoxI want; want.TLX = x - r; want.TLY = y - r; want.BRX = x + r; want.BRY = y + r;
++        int named = run % 5; void* name = names[named]; bool all = named < 2;
++        // what the search must give: each thing once, where its first node in the order map, layer, row, column, list stands inside the box
++        int expect[kThings], count = 0, asked = 0; bool seen[kThings]; memset(seen, 0, sizeof(seen));
++        for (int g = 0; g < g_gives; ++g) { int m = (first + g) % kMaps; C2DBoxI b = Local(m, want);
++            for (int l = 0; l < 2; ++l) { long s = kShift[l], x0 = b.TLX >> s, y0 = b.TLY >> s, x1 = (b.BRX + (1 << s) - 1) >> s, y1 = (b.BRY + (1 << s) - 1) >> s;
++                for (long cy = y0; cy < y1; ++cy) for (long cx = x0; cx < x1; ++cx) for (int p = 0; p < g_places; ++p) { const SPlace& q = g_place[p];
++                    if (q.map != m || q.layer != l || q.x != cx || q.y != cy || seen[q.thing] || ((CTCMapwho*)g_who[q.thing])->GetSearchID() > id) continue;
++                    seen[q.thing] = true; if ((Thing(q.thing)->GetTypeFlags() & 0x1f) != 0x1f) continue; if (!all) { ++asked; if (g_names[q.thing] != name) continue; } expect[count++] = q.thing; } } }
++        std::vector<CScriptThing> out; memset(&out, 0, sizeof(out)); int before = Random(3);
++        out._M_start = out._M_finish = (CScriptThing*)malloc(3 * 12); out._M_end_of_storage = out._M_start + before; for (int b = 0; b < before; ++b) { new (out._M_finish) CScriptThing(Thing(b)->GetScriptThing()); ++out._M_finish; }
++        g_copies = g_stringDtors = g_compares = g_reserves = g_overflows = g_filterCalls = g_lookups = 0; CThingSearchTools::NoLookups = run; CThingSearchTools::NoThingsScanned = 77;
++        long got = gsi->CGameScriptInterface::GetAllCreaturesInAreaWithScriptName(*(CCharString*)&name, pos, radius, out);
++        CHECK(Same(g_asked, want) && g_lookups == 1); CHECK(CThingSearchTools::NoLookups == (unsigned long)run + 1 && CThingSearchTools::NoThingsScanned == 0 && CThingSearchTools::SearchID == id + 1);
++        CHECK(g_compares == (name ? 1 : 0) && g_copies == (all ? 0 : 1) && g_stringDtors == g_copies && g_filterCalls == asked);
++        CHECK(((long*)toolsRoom)[3] == ((long*)toolsRoom)[4]);
++        CHECK(got == (count ? before + count : 0) && (int)out.size() == before + count && g_reserves == (count ? 1 : 0) && (!count || g_reserveArg == (unsigned long)count));
++        for (int e = 0; e < count && !g_fail; ++e) { long* s = (long*)&out._M_start[before + e]; CHECK(s[1] == (long)&g_imp[expect[e]] && s[2] == (long)g_infoRoom[expect[e]]); }
++        for (int i2 = 0; i2 < kThings; ++i2) { int refs = 1; for (int o = 0; o < (int)out.size(); ++o) refs += ((long*)&out._M_start[o])[2] == (long)g_infoRoom[i2]; CHECK(g_infoRoom[i2][0] == refs); }
++        for (int p2 = 0; p2 < g_places; ++p2) if (seen[g_place[p2].thing]) CHECK(((CTCMapwho*)g_who[g_place[p2].thing])->GetSearchID() == id + 1);
++        total += count; empties += count == 0; free(out._M_start);
++    }
++    CHECK(total > 500 && empties > 20 && empties < 300);
++    if (g_fail) return 1;
++    printf("008a86c0_TEST PASS\n"); return 0;
++}
+diff --git a/rebuild/tests/00/c1/PKCDefaultFileManager_CloseFile_00c1a370_test.cpp b/rebuild/tests/00/c1/PKCDefaultFileManager_CloseFile_00c1a370_test.cpp
+--- a/rebuild/tests/00/c1/PKCDefaultFileManager_CloseFile_00c1a370_test.cpp
++++ b/rebuild/tests/00/c1/PKCDefaultFileManager_CloseFile_00c1a370_test.cpp
+@@ -1,44 +1,85 @@
+-// Behaviour test for PKCDefaultFileManager::CloseFile (0x00C1A370): an unknown key traces line 65 and changes nothing; a
+-// known file loses one reference and is removed, closed and deleted on the last one; a zero count traces line 68 and
+-// breaks before the decrement.
+-#include <cstdio>
+-#include <cstring>
+-#include <map>
+-
+-struct OpenFile { int handle; unsigned int refCount; };   // 32-bit count, as retail
+-static int g_traces = 0, g_lastLine = 0, g_breaks = 0, g_closed = 0, g_deleted = 0;
+-static std::map<unsigned long, OpenFile*> g_files;
+-static void trace(int line) { ++g_traces; g_lastLine = line; }
+-
+-static void CloseFile(unsigned long key)
++// Behaviour test for PKCDefaultFileManager::CloseFile (0x00C1A370), on the row's own object: it holds the function and the bodies of the map's Find 0x00C1AE50 and
++// Remove 0x00C1B7D0 and of the allocator's Release 0x00C1B1E0. 600 runs on search trees of up to 24 files: an unknown key traces line 65 and changes nothing; a known
++// file loses one reference; on the last one its node leaves the tree (the links, the parents, the successor's key and value, the repair call for a black node), the
++// node goes to the allocator, the handle is closed and the record deleted; a count of zero traces line 68 and breaks before it wraps.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_VIRTUALS
++#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_MEMBERS
++#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_CLOSEFILE
++#define FABLE_RETAIL_PKCTRREDBLACKMAP_REMOVE
++#define private public                                  // the map is a private member of the manager
++#include "engine/CString.h"
++#include "libpk/PKCDefaultFileManager.h"
++#include "libpk/PKCProtectionInstance.h"
++#undef private
++extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void*, int, int, const char*);
++extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
++extern "C" __declspec(dllimport) int __stdcall GetHandleInformation(void*, unsigned long*);
++static int g_fail; static void Check(bool ok, int line) { if (!ok && !g_fail) { g_fail = 1; printf("00c1a370 FAIL line %d\n", line); } }
++#define CHECK(x) Check((x), __LINE__)
++typedef PKCTRRedblackMapNode Node;
++// ---- what the object calls: each one writes a letter into the protocol
++static char g_log[64]; static int g_logged; static void Log(char c) { if (g_logged < 63) g_log[g_logged++] = c; g_log[g_logged] = 0; }
++static void* g_lock; static Node* g_freed; static Node* g_repaired; static Node* g_repairedParent; static void* g_deleted; static void* g_watched; static char g_text[300];
++PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { g_lock = section; Log('L'); }
++PKCProtectionInstance::~PKCProtectionInstance() { Log('U'); }
++void CMapNodeAllocator::Free(void* node) { g_freed = (Node*)node; Log('F'); }
++void* CMapNodeAllocator::Allocate() { Log('?'); return 0; }
++void PKCTRRedblackMap::DeleteFixup(Node* x) { g_repaired = x; g_repairedParent = x->Parent; Log('R'); }
++void __cdecl operator delete(void* p) { if (p == g_watched && p) { g_deleted = p; Log('D'); } else free(p); }
++char* _afxPchNil = g_text;
++CString& CString::operator<<(const char* text) { strcat(m_pchData, text); return *this; }
++CString& CString::operator<<(long value) { sprintf(m_pchData + strlen(m_pchData), "%ld", value); return *this; }
++CString::~CString() { Log('~'); }
++CDebugBreak::CDebugBreak() { Log('B'); }
++static char g_hooked[300]; static void __fastcall Hook(const char* message) { strcpy(g_hooked, message); Log('H'); }
++void (__fastcall* g_pfnAssertHook)(const char*);
++// ---- the tree
++static double g_raw[sizeof(PKCDefaultFileManager) / 8]; static PKCDefaultFileManager& g_mgr = *(PKCDefaultFileManager*)g_raw;   // plain memory: CloseFile reads the lock and the map only
++ static Node g_node[24], g_before[24]; static SOpenFile g_file[24]; static CMapNodeAllocator g_alloc;
++static unsigned g_seed = 7; static long Random(long n) { g_seed = g_seed * 1103515245u + 12345u; return (long)(g_seed >> 16 & 0x7fff) % n; }
++static Node* Nil() { return &g_mgr.m_files.Sentinel; }
++static void Insert(Node* z)
+ {
+-    std::map<unsigned long, OpenFile*>::iterator it = g_files.find(key);
+-    if (it == g_files.end()) { trace(65); return; }
+-    OpenFile* file = it->second;
+-    if (file->refCount <= 0) { trace(68); ++g_breaks; }
+-    if (--file->refCount == 0) {
+-        g_files.erase(key);
+-        g_closed = file->handle;
+-        delete file;
+-        ++g_deleted;
+-    }
++    Node* p = 0; Node** q = &g_mgr.m_files.Root; while (*q != Nil()) { p = *q; q = z->Key < p->Key ? &p->Left : &p->Right; }
++    *q = z; z->Left = z->Right = Nil(); z->Parent = p;
+ }
+-
++static int Walk(Node* n, Node* parent, Node** out, int k) { if (n == Nil()) return k; CHECK(n->Parent == parent); if (k > 24) return k; k = Walk(n->Left, n, out, k); out[k++] = n; return Walk(n->Right, n, out, k); }
++static bool Open(void* h) { unsigned long f; return GetHandleInformation(h, &f) != 0; }
+ int main()
+ {
+-    OpenFile* f = new OpenFile; f->handle = 77; f->refCount = 2;
+-    g_files[5] = f;
+-    CloseFile(9);
+-    bool ok = g_traces == 1 && g_lastLine == 65 && g_files.size() == 1;
+-    CloseFile(5);
+-    ok = ok && f->refCount == 1 && g_closed == 0 && g_files.size() == 1;
+-    CloseFile(5);
+-    ok = ok && g_closed == 77 && g_deleted == 1 && g_files.empty() && g_traces == 1;
+-    OpenFile* z = new OpenFile; z->handle = 3; z->refCount = 0;
+-    g_files[6] = z;
+-    CloseFile(6);   // out of sync: traced and broken, the count wraps and the record stays
+-    ok = ok && g_traces == 2 && g_lastLine == 68 && g_breaks == 1 && g_files.size() == 1 && z->refCount == 0xFFFFFFFFu;
+-    delete z;
+-    std::printf(ok ? "00c1a370_TEST PASS\n" : "00c1a370_TEST FAIL\n");
+-    return 0;
+-}
+\ No newline at end of file
++    int removed = 0, two = 0, unknown = 0, zero = 0;
++    for (int run = 0; run < 600 && !g_fail; ++run) {
++        memset(g_raw, 0, sizeof(g_raw)); g_mgr.m_files.PAllocator = &g_alloc; g_mgr.m_files.Root = Nil(); Nil()->Left = Nil()->Right = Nil(); int n = run % 25;
++        for (int i = 0; i < n; ++i) {
++            bool again; do { g_node[i].Key = (unsigned long)Random(100) * 42000000u; again = false; for (int j = 0; j < i; ++j) again |= g_node[j].Key == g_node[i].Key; } while (again);
++            g_node[i].Colour = Random(2); g_node[i].Value = &g_file[i]; g_file[i].m_hFile = (void*)(0x7000 + i); g_file[i].m_refCount = Random(3); Insert(&g_node[i]);
++        }
++        Node* order[32]; int count = Walk(g_mgr.m_files.Root, 0, order, 0); CHECK(count == n);
++        int at = n ? Random(n + 1) : 0; bool known = at < n; unsigned long key = known ? order[at]->Key : 4200000001u; g_mgr.m_files.LastFound = n ? order[Random(n)] : 0;
++        SOpenFile* file = known ? (SOpenFile*)order[at]->Value : 0; unsigned long refs = file ? file->m_refCount : 0; void* h = 0; if (refs == 1) h = file->m_hFile = CreateEventA(0, 0, 0, 0);
++        bool hook = run % 3 != 0; g_pfnAssertHook = hook ? Hook : 0; g_logged = 0; g_log[0] = g_text[0] = g_hooked[0] = 0; g_freed = g_repaired = g_repairedParent = 0; g_deleted = 0; g_watched = file;
++        Node* last = g_mgr.m_files.LastFound; memcpy(g_before, g_node, sizeof(g_node)); Node* z = known ? order[at] : 0; Node* y = z; Node* x = 0; Node* xp = 0;
++        if (z) { if (z->Left != Nil() && z->Right != Nil()) y = order[at + 1]; x = y->Left != Nil() ? y->Left : y->Right; xp = y->Parent; } long colour = y ? y->Colour : 1; SOpenFile nextFile = { 0, 0 }; if (at + 1 < n) nextFile = *(SOpenFile*)order[at + 1]->Value;
++        g_mgr.CloseFile(key);
++        CHECK(g_lock == &g_mgr.m_lock); CHECK(CloseHandle(h) == 0 || !h || refs != 1); Node* now[32]; int left = Walk(g_mgr.m_files.Root, 0, now, 0);
++        if (!known) { ++unknown; CHECK(!strcmp(g_log, hook ? "LH~U" : "L~U")); CHECK(!strcmp(g_text, ".\\PKCDefaultFileManager.cpp(65) : something has gone wrong here\n") && (!hook || !strcmp(g_hooked, g_text))); CHECK(g_mgr.m_files.LastFound == last && !memcmp(g_before, g_node, sizeof(g_node)) && left == n); continue; }
++        if (refs != 1) {
++            CHECK(file->m_refCount == refs - 1 && g_mgr.m_files.LastFound == z && !memcmp(g_before, g_node, sizeof(g_node)) && left == n && !g_deleted);
++            if (refs) CHECK(!strcmp(g_log, "LU") && !g_text[0]);
++            else { ++zero; CHECK(!strcmp(g_log, hook ? "LH~BU" : "L~BU")); CHECK(!strcmp(g_text, ".\\PKCDefaultFileManager.cpp(68) : Reference count for file out of sync\n") && (!hook || !strcmp(g_hooked, g_text))); }
++            continue;
++        }
++        ++removed; two += y != z; CHECK(!strcmp(g_log, colour == 0 ? "LRFDU" : "LFDU") && !g_text[0]); CHECK(left == n - 1 && g_mgr.m_files.LastFound == 0 && g_freed == y && g_deleted == file && file->m_refCount == 0);
++        CHECK(colour != 0 || (g_repaired == x && g_repairedParent == (xp == y ? 0 : xp)));
++        for (int i3 = 0, o = 0; i3 < n; ++i3) { if (i3 == at) continue; Node* w = now[o++]; CHECK(w == (i3 == at + 1 && y != z ? z : order[i3])); CHECK(w->Key == g_before[order[i3] - g_node].Key && w->Value == g_before[order[i3] - g_node].Value && w->Colour == g_before[w - g_node].Colour); }
++    }
++    CHECK(removed > 100 && two > 20 && unknown > 20 && zero > 50);
++    if (g_fail) return 1;
++    printf("00c1a370_TEST PASS\n"); return 0;
++}

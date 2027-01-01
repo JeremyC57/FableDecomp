@@ -1,0 +1,1 @@
+0x00C01C00 in Fable.exe: 0 calls or jumps (e8, e9, 0f 80 to 0f 8f at any byte of .text); 0 places in the whole file that hold the address

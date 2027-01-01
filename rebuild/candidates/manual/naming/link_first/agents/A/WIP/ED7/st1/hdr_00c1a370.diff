@@ -1,0 +1,48 @@
+diff --git a/rebuild/include/libpk/PKCTRRedblackMap.h brebuild/include/libpk/PKCTRRedblackMap.h
+index 80da4cd852..e45bafa9cd 100644
+--- a/rebuild/include/libpk/PKCTRRedblackMap.h
++++ brebuild/include/libpk/PKCTRRedblackMap.h
+@@ -10,10 +10,16 @@ struct PKCTRRedblackMapNode {                              // 0x18 bytes
+     unsigned long Key;                                     // +0x10
+     void* Value;                                           // +0x14
+ };
++#ifdef FABLE_RETAIL_PKCTRREDBLACKMAP_REMOVE
++struct PKCTRRedblackNode;                                  // the node type in the landed name of Release
++#endif
+ class CMapNodeAllocator {                                  // class table 0x012B30EC
+ public:
+     virtual void Free(void* node);                         // slot 0: 0x00C1B320
+     virtual void* Allocate();                              // slot 1: 0x00C1B330, one node
++#ifdef FABLE_RETAIL_PKCTRREDBLACKMAP_REMOVE
++    void Release(PKCTRRedblackNode** node);                // 0x00C1B1E0: frees the node and clears the pointer
++#endif
+ };
+ class PKCTRRedblackMap {                                   // 0x24 bytes
+ public:
+@@ -23,6 +29,12 @@ public:
+     void InsertFixup(PKCTRRedblackMapNode* x);             // 0x00C1B470
+     void RotateLeft(PKCTRRedblackMapNode* x);              // 0x00C1B200
+     void RotateRight(PKCTRRedblackMapNode* x);             // 0x00C1B250
++#ifdef FABLE_RETAIL_PKCTRREDBLACKMAP_REMOVE
++    // Opt-in (row 0x00C1A370): looking up and removing.
++    long Find(const unsigned long* key, void** value);     // 0x00C1AE50: 0 found, 3 not there
++    long Remove(const unsigned long* key);                 // 0x00C1B7D0: 0 done, 3 not there
++    void DeleteFixup(PKCTRRedblackMapNode* x);             // 0x00C1B560
++#endif
+     CMapNodeAllocator* PAllocator;                         // +0x00
+     PKCTRRedblackMapNode Sentinel;                         // +0x04, stands for every missing child
+     PKCTRRedblackMapNode* Root;                            // +0x1C
+diff --git a/rebuild/include/libpk/PKCDefaultFileManager.h brebuild/include/libpk/PKCDefaultFileManager.h
+index 4dcf4fee37..44bc14dbed 100644
+--- a/rebuild/include/libpk/PKCDefaultFileManager.h
++++ brebuild/include/libpk/PKCDefaultFileManager.h
+@@ -66,6 +66,9 @@ public:
+     bool GetFileSize(unsigned long key, unsigned long* size);          // 0x00C1A070
+     bool QueueRead(unsigned long key, unsigned long size, void* a, void* b, void* c, void* d);   // 0x00C1A110
+     unsigned long GetUnitSize();                     // 0x00C19F90
++#endif
++#ifdef FABLE_RETAIL_PKCDEFAULTFILEMANAGER_CLOSEFILE
++    void CloseFile(unsigned long key);               // 0x00C1A370
+ #endif
+     bool ReleaseFile(unsigned long key); // native00C1A870; existing landed method name.
+     void ReleaseFileObject(CAudioFile* file); // native00C19FA0; descriptive member name.

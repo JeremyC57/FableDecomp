@@ -1,0 +1,3 @@
+# address TAB test TAB why
+00cb38e0	HEAD	the test holds its own copy of ImeUi_RenderUI and DrawCaret; both texts equal the unit's line by line (only the fixture names of lstrlenW, lstrcpyW and GetTickCount differ); account A, 2027-01-01
+00cb4340	HEAD	the function's text is unchanged; the test holds its own copy of it

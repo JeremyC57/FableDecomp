@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualSellInventoryPC_005a4cdd.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualSellInventoryPC_005a4cdd.cpp
+index d0f65a5..2671e4e 100644
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualSellInventoryPC_005a4cdd.cpp
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualSellInventoryPC_005a4cdd.cpp
+@@ -16,6 +16,8 @@
+ //   InitialiseSellableItems 0x0059D820 / InitialiseBuyableItems 0x005A30A1, the tree clears 0x0042ADE5 / 0x005B1C18 / 0x005B1C41 /
+ //   0x005B21A1. Shape: the branch key is copied to a named local (`pBranch`, retail keeps it at [ebp+6Ch] for operator[]); the insert
+ //   value is std::make_pair (key/value stored after the pair is built, `mov edx,edi ; inc edi`).
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+diff --git a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualWantedInventoryPC_005a5b31.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualWantedInventoryPC_005a5b31.cpp
+index 3e9001e..ead964d 100644
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualWantedInventoryPC_005a5b31.cpp
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualWantedInventoryPC_005a5b31.cpp
+@@ -19,6 +19,8 @@
+ //   WANTED menu entry is retail's own discarded call (0x005A5BD2).
+ // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+ //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+diff --git a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructNormalShopList_005a04f7.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructNormalShopList_005a04f7.cpp
+index d3681c3..7bd6d54 100644
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructNormalShopList_005a04f7.cpp
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructNormalShopList_005a04f7.cpp
+@@ -31,6 +31,8 @@
+ //   title sums are reassociated by c2 in an order set by how many temporaries precede them: BUY's one-off SetName goes through
+ //   CCountedPointer::operator-> (`buySubtitle->SetName`), SELL's and WANTED's through the CText* (retail order of the wanted
+ //   sum Weapons+Items+Clothes needs exactly that).
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING

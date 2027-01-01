@@ -1,0 +1,54 @@
+diff --git a/rebuild/src/compiled/00/cb/global_00cb2f80_00cb2f80.cpp b/rebuild/src/compiled/00/cb/global_00cb2f80_00cb2f80.cpp
+--- a/rebuild/src/compiled/00/cb/global_00cb2f80_00cb2f80.cpp
++++ b/rebuild/src/compiled/00/cb/global_00cb2f80_00cb2f80.cpp
+@@ -150,7 +150,10 @@ extern bool g_bInitialized,g_bImeEnabled;
+ extern DWORD g_dwIMELevel;
+ void DrawCompositionString(bool);
+ void DrawCandidateList();
+-void ImeUi_RenderUI(bool bDrawCompAttr,bool bDrawOtherUi) {
++
++// Reduced stand-in for ImeUi.cpp's ImeUi_RenderUI (0x00CB38E0, its own row), which calls the static above. It is no function of
++// Fable.exe; it is here only so that VC7.1 chooses the static's registers as in the original. Descriptive name.
++void ImeUi_DrawImeIndicator_caller(bool bDrawCompAttr,bool bDrawOtherUi) {
+  if(!g_bInitialized || !g_bImeEnabled || !g_CaretInfo.pFont)return;
+  if(!bDrawCompAttr && !bDrawOtherUi)return;
+  if(g_dwIMELevel==2) { if(!bDrawOtherUi)return; }
+diff --git a/rebuild/src/compiled/00/cb/global_GetReadingWindowOrientation_00cb3420.cpp b/rebuild/src/compiled/00/cb/global_GetReadingWindowOrientation_00cb3420.cpp
+--- a/rebuild/src/compiled/00/cb/global_GetReadingWindowOrientation_00cb3420.cpp
++++ b/rebuild/src/compiled/00/cb/global_GetReadingWindowOrientation_00cb3420.cpp
+@@ -14,8 +14,8 @@
+ //   SDK names; no PDB data symbols).
+ // Shape: the SDK body verbatim. It matches only as a TU-local `static __declspec(noinline)` with a same-TU caller (as in
+ //   ImeUi.cpp): declared extern __stdcall it compiles to 330 bytes (g_hklCurrent in eax, dwId loaded late). The caller here
+-//   is a reduced stand-in for ImeUi.cpp's static GetReadingString 0x00CB4340 (the PDB name sets list it; GetImeId first,
+-//   then this call); only the GetReadingWindowOrientation leaf is graded.
++//   (ImeUi_GetReadingWindowOrientation_caller) is a reduced stand-in for ImeUi.cpp's GetReadingString 0x00CB4340 (the PDB name
++//   sets list it; GetImeId first, then this call); only the GetReadingWindowOrientation leaf is graded.
+ struct HKL__ { int unused; };   typedef HKL__* HKL;
+ struct HKEY__ { int unused; };  typedef HKEY__* HKEY;
+ typedef unsigned long DWORD;
+@@ -79,9 +79,9 @@ static __declspec(noinline) void __stdcall GetReadingWindowOrientation(DWORD dwI
+     }
+ }
+ 
+-// Reduced stand-in for ImeUi.cpp's GetReadingString (0x00CB4340, static in retail; hWnd on the stack): it gives the static
+-// above its same-TU caller. Not part of the graded leaf.
+-void __stdcall GetReadingString(HWND hWnd)
++// Reduced stand-in for ImeUi.cpp's GetReadingString (0x00CB4340, its own row), which calls the static above. It is no function of
++// Fable.exe; it is here only so that VC7.1 chooses the static's registers as in the original. Descriptive name.
++void __stdcall ImeUi_GetReadingWindowOrientation_caller(HWND hWnd)
+ {
+     DWORD dwId = GetImeId();
+     if (!dwId)
+diff --git a/rebuild/tests/00/cb/global_00cb2f80_00cb2f80_test.cpp b/rebuild/tests/00/cb/global_00cb2f80_00cb2f80_test.cpp
+--- a/rebuild/tests/00/cb/global_00cb2f80_00cb2f80_test.cpp
++++ b/rebuild/tests/00/cb/global_00cb2f80_00cb2f80_test.cpp
+@@ -253,7 +253,7 @@ extern bool g_bInitialized,g_bImeEnabled;
+ extern DWORD g_dwIMELevel;
+ void DrawCompositionString(bool);
+ void DrawCandidateList();
+-void ImeUi_RenderUI(bool bDrawCompAttr,bool bDrawOtherUi) {
++void ImeUi_DrawImeIndicator_caller(bool bDrawCompAttr,bool bDrawOtherUi) {
+  if(!g_bInitialized || !g_bImeEnabled || !g_CaretInfo.pFont)return;
+  if(!bDrawCompAttr && !bDrawOtherUi)return;
+  if(g_dwIMELevel==2) { if(!bDrawOtherUi)return; }

@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingSkillScriptCTheRealGuildmaster_Main_00d5ae70.cpp b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingSkillScriptCTheRealGuildmaster_Main_00d5ae70.cpp
+index bd6f340..0a19bf0 100644
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingSkillScriptCTheRealGuildmaster_Main_00d5ae70.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingSkillScriptCTheRealGuildmaster_Main_00d5ae70.cpp
+@@ -52,7 +52,7 @@ void FABLE_FASTCALL RunCutsceneMacro(const CCharString&, std::map<CCharString,CS
+ void FABLE_FASTCALL AddLogbookTutorialEntry(const CCharString&);     // 0x00CBE9EE
+ void FABLE_FASTCALL AddLogbookTutorialEntryPC(const CCharString&);   // 0x00CBEA81
+ inline CScriptThing::~CScriptThing() { }
+-inline void CScriptThing::SetToKillOnLevelUnload(bool on) { if (PImp.Data) PImp.Data->SetToKillOnLevelUnload(on); }
++inline void CScriptThing::SetToKillOnLevelUnload(bool on) { CScriptThing* imp = PImp.Data; if (imp) imp->SetToKillOnLevelUnload(on); }
+ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+ FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
+diff --git a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingWillScriptCTheRealGuildmaster_Main_00d5e0c0.cpp b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingWillScriptCTheRealGuildmaster_Main_00d5e0c0.cpp
+index 8408e04..f874d3a 100644
+--- a/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingWillScriptCTheRealGuildmaster_Main_00d5e0c0.cpp
++++ b/rebuild/src/compiled/00/d5/NScriptCQGuildTrainingWillScriptCTheRealGuildmaster_Main_00d5e0c0.cpp
+@@ -56,7 +56,7 @@ void FABLE_FASTCALL RunCutsceneMacro(const CCharString&, std::map<CCharString,CS
+ void FABLE_FASTCALL AddLogbookTutorialEntry(const CCharString&);     // 0x00CBE9EE
+ void FABLE_FASTCALL AddLogbookTutorialEntryPC(const CCharString&);   // 0x00CBEA81
+ inline CScriptThing::~CScriptThing() { }
+-inline void CScriptThing::SetToKillOnLevelUnload(bool on) { if (PImp.Data) PImp.Data->SetToKillOnLevelUnload(on); }
++inline void CScriptThing::SetToKillOnLevelUnload(bool on) { CScriptThing* imp = PImp.Data; if (imp) imp->SetToKillOnLevelUnload(on); }
+ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+ FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }

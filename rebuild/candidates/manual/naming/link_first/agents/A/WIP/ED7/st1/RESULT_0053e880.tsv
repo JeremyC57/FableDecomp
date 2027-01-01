@@ -1,0 +1,3 @@
+row	variant	result
+0053e880	none	PASS
+0053e880	list with its own destructor body	FAIL

@@ -1,0 +1,3 @@
+row	variant	result
+0040ec50	none	PASS
+0040ec50	destructor called twice on delete	PASS

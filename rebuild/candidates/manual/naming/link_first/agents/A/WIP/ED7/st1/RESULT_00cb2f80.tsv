@@ -1,0 +1,14 @@
+row	variant	result
+00cb2f80	none	PASS
+00cb2f80	edge of the screen	FAIL
+00cb2f80	place above the caret	FAIL
+00cb2f80	swirl every 200 ms	FAIL
+00cb2f80	swirl to 14	FAIL
+00cb2f80	15 parts	FAIL
+00cb2f80	colour of a point	FAIL
+00cb2f80	on and off colour changed over	FAIL
+00cb2f80	height of the letter	FAIL
+00cb2f80	Korean height	FAIL
+00cb2f80	points per inch	FAIL
+00cb2f80	text not centred	FAIL
+00cb2f80	text of the off state	FAIL

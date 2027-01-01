@@ -1,0 +1,2 @@
+address	module	name	manifest_name_now	manifest_module_now
+0053e880	std::list<long, std::allocator<long>>	`scalar deleting destructor'	ScalarDeletingDtor_0053e880	_global

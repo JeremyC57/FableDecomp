@@ -1,0 +1,15 @@
+C_USED_3: what ED7 had for it (ED6 takes the kit, order of main, 2027-01-01). ED7 has built nothing of it.
+
+rows.tsv   rows of KITS.tsv for this kit without the 16 rows of C_STRONG_1, and 009b7b10 (row, group, homes)
+../TABLE.tsv, ../SCAN.tsv, ../EMU.tsv   what each copy does, compared with its home (head 3df71a2dc8: look again at today's text)
+../brief.py, ../cand.py, ../sdef.py, ../sd2.py, ../chk.py, ../cmp2.py, ../undef.py, ../xr.py, ../lsx.py   tools, first lines say how to call them; all need ". $S/lanes/ED7/e.sh"
+
+009b7b10: copy_call_switch.patch has the one new switch of stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_CALL, which main has approved with ONE header
+proof together with every other change of that header. It applied to 026c67a32b (git apply --check). CArray_DeallocateUnusedMemory_009b7b10.cpp is the trial text that goes with it; both
+homed copies were equal to their homes with it, on the head of 2026-12-31. Not compiled again since.
+
+00830260 must call 0x004978A0 (order of main).
+Where a large stand-in is cut down, declaring the callee is enough if the own function stays equal. That did NOT work for 008a86c0 (compiler error C1001), 00c1a370, 00ba48f0 and
+00ba50a0; they are in C_STRONG_1 with landed bodies.
+Account C has drafts for many rows (COPY_RESEARCH); cand.py KIT lays them out as stages. They are of 28 December: compile before use.
+tc.py needs an existing stage folder as first argument.

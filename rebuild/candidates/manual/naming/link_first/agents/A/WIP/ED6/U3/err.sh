@@ -1,0 +1,3 @@
+# err.sh DIR ROW : the compiler's messages for a row
+. /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/keep/ED6/e.sh; D=$PWD/w/$1; f=$(ls $D/rebuild/src/compiled/*/*/*_$2.cpp); X=$S/lanes/ED2/snap
+(export W=$X; . ./env1.sh; export W=$X; cd $X; FABLE_HDR_OVERLAY=$D/rebuild/include FABLE_ROOT=$X FABLE_REPO=$X python3 -I tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py $f /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED2/err.obj $(grep "^$2" $S/lanes/ED2/snapflags.tsv | cut -f2 | tr ' ' '\n' | grep -v "^/O2$\|^/Oy$\|^/W3$\|^-$") 2>&1 | grep "error\|warning" | sed 's/.*compiled.//; s/.*include.//' | cut -c1-260 | head -${3:-20})

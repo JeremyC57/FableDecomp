@@ -1,0 +1,11 @@
+row	variant	result
+00cb3420	none	PASS
+00cb3420	Chang Jie forgotten	FAIL
+00cb3420	every language	FAIL
+00cb3420	5.1 in the old table	FAIL
+00cb3420	5.0 left out	FAIL
+00cb3420	mapping 0x24 left out	FAIL
+00cb3420	whole mapping compared	FAIL
+00cb3420	5.2 left out	FAIL
+00cb3420	key left open	FAIL
+00cb3420	value name	FAIL

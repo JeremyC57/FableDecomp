@@ -1,0 +1,4 @@
+address	field	old	new
+00cb2f80	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /Gr /GS
+00cb3420	CompilerFlags	/O2 /Oy /W3 /GS	/O2 /Oy /W3 /Gr /GS
+00cb4340	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /Gr /GS
