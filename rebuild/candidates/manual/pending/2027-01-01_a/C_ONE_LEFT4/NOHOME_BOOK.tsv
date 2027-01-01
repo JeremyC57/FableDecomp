@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??1?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ	addr:0042b702	C_ONE_LEFT4	0x0042B702 is `jmp 0x0042AC25`, the destructor of std::list<NUISystem::CObserver*>; no row has it as its own function, six rows hold a copy

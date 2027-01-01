@@ -1,0 +1,7 @@
+address	field	old	new
+006d4d00	name	_global::FUN_006d4d00	CIntelligentPointer<CThingAICreature>::Get
+00c2d0c0	name	CDateAndTime::CDateAndTime	CAtmosLimits::CAtmosLimits
+00c0a860	name	CAnimateThing::SetAsFinished	LHA::CEventPlayOptions::OverrideLoopCount
+00c0a880	name	CAnimateThing::SetAsFinished	LHA::CEventPlayOptions::OverrideInterruptable
+00c0a8a0	name	LHA::CEventPlayOptions::SetFlag16	LHA::CEventPlayOptions::OverrideGainFaderSend
+00c0a8c0	name	LHA::CEventPlayOptions::SetFlag	LHA::CEventPlayOptions::OverridePitchFaderSend

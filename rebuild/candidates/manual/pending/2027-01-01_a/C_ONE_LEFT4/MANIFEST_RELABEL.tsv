@@ -1,0 +1,7 @@
+address	module	name	manifest_name_now	manifest_module_now
+006d4d00	CIntelligentPointer<CThingAICreature>	Get	FUN_006d4d00	_global
+00c2d0c0	CAtmosLimits	CAtmosLimits	CDateAndTime	CDateAndTime
+00c0a860	LHA::CEventPlayOptions	OverrideLoopCount	SetAsFinished	CAnimateThing
+00c0a880	LHA::CEventPlayOptions	OverrideInterruptable	SetAsFinished	CAnimateThing
+00c0a8a0	LHA::CEventPlayOptions	OverrideGainFaderSend	SetFlag16	LHA::CEventPlayOptions
+00c0a8c0	LHA::CEventPlayOptions	OverridePitchFaderSend	SetFlag	LHA::CEventPlayOptions

@@ -1,0 +1,91 @@
+// CTCTavernGameSpotTheAddition::PositionCover(float fraction) -- swings the cover over the board along an eased arc: the eased fraction picks the angle, the cover sits (1 - cos) along and sin up from its board position
+// Leaf: ?PositionCover@CTCTavernGameSpotTheAddition@@AAEXM@Z
+// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007D7F10, 187 bytes (`ret 4`). Ego_r.pdb
+// `?PositionCover@CTCTavernGameSpotTheAddition@@AAEXM@Z`.
+// Callees: CDefClassBase::GetSubDef<CTavernGameSpotTheAdditionDef> 0x007D9A80 through the inline GetDef (ParentThing's
+//          def at +0x70); CTCTavernGame::PositionMesh(CThing*, const C3DVector&, const CRightHandedSet&, const C3DVector&,
+//          float, float) 0x005EABC0 (Ego_r.pdb: static `__fastcall`; the landed callers 0x007D4E30 / 0x007D60C0 /
+//          0x008EF2F0 declare it as a global with three different trailing types); the def's slot 1 on release.
+//          Constants: 0.5f 0x0122F59C, (double)6.2831855f 0x0124F2B8, 1.0 0x01237F00, 0.5 0x012316F0.
+// Layout: retail CTCTavernGameSpotTheAddition (Ego_r.pdb - 0x18, CTCTavernGame is 0xf0 here): Cover +0xf8, BoardPos +0x11c,
+//         BoardRHSet +0x128; CTavernGameSpotTheAdditionDef: CoverLength +0x34 (PDB offset), LengthMovementScale +0x7c and
+//         HeightMovementScale +0x80 (Ego_r.pdb - 8: two 12-byte vectors before them).
+// Shape: the eased fraction `(1 - cos(pi * f)) * 0.5`, the arc angle and the two offsets are float locals that VC7.1
+//        keeps unrounded on the x87 stack (no /Op): `fraction * 0.5f * (double)6.2831855f` keeps both multiplies, the float
+//        `eased * 0.5f` multiplies by the dword 0.5f before the double 2*pi, the angle is duplicated for cos and sin; the
+//        offset is a C3DVector temporary built after the two trailing float pushes; the def stays in esi to the short `dec [esi+4] ; jne` release only when VC7.1 sees the
+//        GetSubDef body (a stand-in compiled above under `#pragma auto_inline(off)`); only PositionCover is graded.
+// PositionMesh (sweep3, FINDINGS chunk 481 "PositionMesh's 5th parameter is float"): Ego_r/FableWin
+//   ?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z -- a static __fastcall member taking
+//   (CThing*, const C3DVector&, const CRightHandedSet&, const C3DVector&, float, float); C3DVector, CRightHandedSet and CThing
+//   are classes (V in every PDB signature).
+// NF49 (round 7): the def classes come from the shared headers (were local CDefVirtual / CTavernGameSpotTheAdditionDef / CSpotTheAdditionDefPointer / CDefinitionManager / CDefClassBase models and a same-TU
+// stand-in GetSubDef body): the call at 0x007D9A80 is the member template
+// ??$GetSubDef@VCTavernGameSpotTheAdditionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameSpotTheAdditionDef@@@@@Z (Ego_r.pdb / FableWin.pdb), its body visible
+// and kept out of line (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE, the 0x0066BC10 idiom).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CTavernGameDef.h"
+#include "engine/CTavernGameSpotTheAdditionDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
+#include <math.h>
+#pragma intrinsic(cos, sin)
+
+
+#include "engine/C3DVector.h"
+class CRightHandedSet { public: float Up[3], Forward[3]; };
+class CThing;
+
+
+
+class CThing { public:
+    unsigned char  _pad_0x00[0x70];
+    CDefClassBase* PDef;                        // +0x70
+};
+
+class CTCTavernGame { public:
+    virtual void v00();
+    CThing*       ParentThing;                  // +0x04 (CTCBase)
+    unsigned char _pad_0x08[0xe8];
+    static void __fastcall PositionMesh(CThing* thing, const C3DVector& position, const CRightHandedSet& orientation,
+                                        const C3DVector& offset, float tilt, float angle);   // 0x005EABC0
+};
+struct CTCTavernGameSpotTheAddition : CTCTavernGame {
+    long          CurrentRound;                 // +0xf0
+    float         CurrentTime;                  // +0xf4
+    CThing*       Cover;                        // +0xf8
+    float         CoverTimer;                   // +0xfc
+    bool          UpdatedKnickKnacks;           // +0x100
+    void*         Pointer;                      // +0x104 CThingObject*
+    float         PointerScale;                 // +0x108
+    float         DistFromObject;               // +0x10c
+    unsigned char KnickKnacks[0xc];             // +0x110 vector<KnickKnack>
+    C3DVector     BoardPos;                     // +0x11c
+    CRightHandedSet BoardRHSet;                 // +0x128
+    void GetDef(CDefPointer<const CTavernGameSpotTheAdditionDef>* out) { ParentThing->PDef->GetSubDef(out); }
+    private:
+    void PositionCover(float fraction);
+    public:
+};
+
+void CTCTavernGameSpotTheAddition::PositionCover(float fraction)
+{
+    if (Cover) {
+        CDefPointer<const CTavernGameSpotTheAdditionDef> def;
+        GetDef(&def);
+        float eased = (float)((1.0 - cos(fraction * 0.5f * (double)6.2831855f)) * 0.5);
+        float angle = (float)(eased * 0.5f * (double)6.2831855f);
+        float along = (float)((1.0 - cos(angle)) * def->LengthMovementScale * def->CoverLength);
+        float up = (float)(sin(angle) * def->HeightMovementScale * def->CoverLength);
+        CTCTavernGame::PositionMesh(Cover, BoardPos, BoardRHSet, C3DVector(0.0f, along, up), 0.0f, 0.0f);
+    }
+}

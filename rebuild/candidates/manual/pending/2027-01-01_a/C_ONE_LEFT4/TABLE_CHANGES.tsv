@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+delete	?SetFlag16@CEventPlayOptions@LHA@@QAEXK_N@Z	00c0a8a0	00aabd50	respell_batch C_ONE_LEFT4: every binder of this spelling is respelt (00aabd50,00aabf60,00c0a8a0)
+delete	?SetFlag@CEventPlayOptions@LHA@@QAEXK_N@Z	00c0a8c0	00aabd50	respell_batch C_ONE_LEFT4: every binder of this spelling is respelt (00aabd50,00aabf60,00c0a8c0)
+delete	?SetInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z	00c0a880	00aabf60	respell_batch C_ONE_LEFT4: every binder of this spelling is respelt (00aabf60,00c0a880)
+delete	?SetLoopCount@CEventPlayOptions@LHA@@QAEXH@Z	00c0a860	00aabf60	respell_batch C_ONE_LEFT4: every binder of this spelling is respelt (00aabf60,00c0a860)
+delete	?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z	00c2d0c0	00c2d0c0	respell_batch C_ONE_LEFT4: every binder of this spelling is respelt (00c2d0c0)
+add	?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ	006d4d00	006d4d00	respell_batch C_ONE_LEFT4: the PDB spelling, bound by 006d4d00
+add	?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z	00c0a8a0	00aabd50	respell_batch C_ONE_LEFT4: the PDB spelling, bound by 00aabd50
+add	?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z	00c0a8c0	00aabd50	respell_batch C_ONE_LEFT4: the PDB spelling, bound by 00aabd50
+add	?OverrideLoopCount@CEventPlayOptions@LHA@@QAEXH@Z	00c0a860	00aabf60	respell_batch C_ONE_LEFT4: the PDB spelling, bound by 00aabf60
+add	?OverrideInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z	00c0a880	00aabf60	respell_batch C_ONE_LEFT4: the PDB spelling, bound by 00aabf60
+delete	??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABV01@@Z	00ad3a10	00ad3a10	C_ONE_LEFT4: the address is the set copy constructor; the tree copy is in place in it
+delete	??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z	00a96e40	00a96e40	C_ONE_LEFT4: the address is the map copy constructor; the tree copy is in place in it
+delete	?CrimeText@?A0xbfacb866@@3PAVCCharString@@A	013b8b10	0121a7ca	C_ONE_LEFT4: no landed object has this spelling; the variable is the array CrimeText
+delete	??1?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ	0042ac25	0041e3f6	C_ONE_LEFT4: the address is the base class destructor ??1?$_List_base@..; the list destructor of this name is the jump at 0x0042B702 (NOHOME_BOOK.tsv)
+delete	??RCThingFilter_IsElectrocutable@?A0x06278edb@@QBE_NABVCThing@@@Z	007f3d60	007f4500	C_ONE_LEFT4: no landed object has this spelling; the functor takes a CThingObject
+delete	_TWO_PI	0124f2b8	005e1420	C_ONE_LEFT4: no object binds this spelling to the address; the local constants TWO_PI go in this kit

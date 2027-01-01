@@ -1,0 +1,7 @@
+00ad3a10 ??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator no hit outside the kit
+00a96e40 ??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$C no hit outside the kit
+013b8b10 ?CrimeText@?A0xbfacb866@@3PAVCCharString@@A no hit outside the kit
+0042ac25 ??1?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@ | booked copies [('0042bec0', '0042b702'), ('0055cbe0', '0042b702')] | rows 2 tests 0 no object [] HOLD []
+007f3d60 CThingFilter_IsElectrocutable::operator | booked copies [] | rows 1 tests 2 no object [] HOLD []
+0124f2b8 _TWO_PI | booked copies [] | rows 2 tests 2 no object [] HOLD []
+delete lines added 0 residual lines 3

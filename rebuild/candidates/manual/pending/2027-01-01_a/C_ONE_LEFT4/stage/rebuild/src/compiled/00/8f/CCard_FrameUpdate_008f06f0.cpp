@@ -1,0 +1,88 @@
+// CCard::FrameUpdate(const C3DVector& position, const CRightHandedSet& orientation) -- advance a tavern-game card one frame along its move (lerp LocalPos to NewLocalPos) and its turn (lerp the rotation, lift and tilt the card), then place its mesh on the table
+// Leaf: ?FrameUpdate@CCard@@QAEXABVC3DVector@@ABVCRightHandedSet@@@Z
+// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008F06F0, length 553 bytes (ret 8). Name: Ego_r.pdb CCard::FrameUpdate; the
+// catalog label "CTCTavernGame_UpdateCardTilt" is descriptive only. Caller: CTCTavernGameCardBase::FrameUpdate @ 0x008F1DE4.
+// Callee: PositionMesh(CThingObject*, const C3DVector& pos, const CRightHandedSet& rh, const C3DVector& offset, float tilt,
+//         float scale) @ 0x005EABC0 (__fastcall global; the landed CTCTavernGameCoinBase::UpdateMeshes declares the 5th
+//         parameter `long` and passes 0 -- here it receives a float bit pattern straight from a float slot, so it is a float).
+// Globals: CMainGameComponent::GetConstantFPS() 0x01375550 (long). Float pool: 1.0f 0x0122DED8, 0.0f 0x0122DEDC, 0.5f 0x0122F59C; double pool:
+//          (double)6.2831855f 0x0124F2B8, 1.0 0x01237F00, 0.25 0x01238010.
+// Layout (Ego_r.pdb CCard, 88 bytes, byte-packed vectors, as the landed CCard::Move @ 0x008F0660 / Turn @ 0x008F0620 model
+// it): InitialRotation +0x0c, FinalRotation +0x10, TurnSpeed +0x14, TurnFraction +0x18, MoveSpeed +0x1c, MoveFraction +0x20,
+// Turning +0x24, Moving +0x26, LocalPos +0x27, NewLocalPos +0x33, CurrentPos +0x3f, Width +0x4c. CRightHandedSet: Up +0x00.
+// Shape: dt = 1.0f / fps stays on the x87 stack for both updates (fld st(0) for the move, consumed by the turn). Each
+// fraction is `+=` then compared with fcom/fst. The interpolated position is (NewLocalPos - LocalPos) * fraction +
+// LocalPos through by-value C3DVector operators (the fraction is spilled to a float slot as the inlined operator's
+// parameter); the three paths merge with the position in esi/edi/eax. The turn angle is a double (turn * 2*pi literal):
+// the tilt is (1.0 - cos) * 0.25 negated for a negative turn and lives in the dead `orientation` argument slot; the lift
+// is sin clamped at 0.0f and CurrentPos = pos + Up * lift * Width * 0.5f, left to right through C3DVector temporaries.
+// cos/sin are the /Oi intrinsics (fcos/fsin).
+// NF52 (round 7): moved onto the shared headers so the callee binds Ego_r/FableWin
+//   ?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z (public static __fastcall, engine/CTCTavernGame.h
+//   opt-in FABLE_RETAIL_CTCTAVERNGAME_POSITIONMESH; was a made-up global ?PositionMesh@@YIXPAVCThingObject@@...). Local CCard /
+//   CRightHandedSet / CMainGameComponent models deleted: engine/CCard.h (overlay opt-in FABLE_RETAIL_CCARD_FRAMEUPDATE declares
+//   this method), engine/CRightHandedSet.h (FABLE_RETAIL_CRIGHTHANDEDSET: Up is protected, read through the inline GetUp()),
+//   engine/CMainGameComponent.h; C3DVector byte-packed (FABLE_RETAIL_C3DVECTOR_PACKED, as the CCard.h users 0x007D6870 do;
+//   was #pragma pack(1) around the local models). CCard::Thing is a CThingObject* (CThing first base) handed to the CThing* parameter.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCTAVERNGAME
+#define FABLE_RETAIL_CTCTAVERNGAME_POSITIONMESH
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CCARD_FRAMEUPDATE
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CCard.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CTCTavernGame.h"
+extern "C" double __cdecl cos(double);
+extern "C" double __cdecl sin(double);
+#pragma intrinsic(cos, sin)
+void CCard::FrameUpdate(const C3DVector& position, const CRightHandedSet& orientation)
+{
+    float dt = 1.0f / CMainGameComponent::GetConstantFPS();
+    C3DVector pos;
+    if (Moving) {
+        MoveFraction += dt * MoveSpeed;
+        if (MoveFraction >= 1.0f) {
+            LocalPos = NewLocalPos;
+            pos = NewLocalPos;
+            MoveFraction = 0.0f;
+            Moving = false;
+        } else
+            pos = (NewLocalPos - LocalPos) * MoveFraction + LocalPos;
+    } else
+        pos = LocalPos;
+    float tilt;
+    if (Turning) {
+        TurnFraction += dt * TurnSpeed;
+        float turn;
+        if (TurnFraction >= 1.0f) {
+            turn = FinalRotation;
+            InitialRotation = FinalRotation;
+            Turning = false;
+            TurnFraction = 0.0f;
+        } else
+            turn = InitialRotation + (FinalRotation - InitialRotation) * TurnFraction;
+        double angle = turn * (double)6.2831855f;
+        tilt = (float)((1.0 - cos(angle)) * 0.25);
+        if (turn < 0.0f)
+            tilt = -tilt;
+        float lift = (float)sin(angle);
+        if (lift < 0.0f)
+            lift = 0.0f;
+        CurrentPos = pos + orientation.GetUp() * lift * Width * 0.5f;
+    } else {
+        tilt = FinalRotation;
+        CurrentPos = pos;
+    }
+    CTCTavernGame::PositionMesh((CThing*)Thing, position, orientation, CurrentPos, tilt, 0.5f);
+}

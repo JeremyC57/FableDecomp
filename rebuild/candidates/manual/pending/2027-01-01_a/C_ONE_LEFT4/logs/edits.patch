@@ -1,0 +1,1600 @@
+diff --git a/rebuild/include/engine/CCombatActionBase.h b/rebuild/include/engine/CCombatActionBase.h
+index 1141b2ff268820ad6729fb4067f00e1119835d7d..e47afd93001447760df1b9f2c6fb85e8c1d0f86f 100644
+--- a/rebuild/include/engine/CCombatActionBase.h
++++ b/rebuild/include/engine/CCombatActionBase.h
+@@ -263,7 +263,13 @@ public:
+  CDefPointer<CMeleeCombatAbilityDef const > GetPMeleeAbility() const;
+ #endif
+ #ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+- virtual void OnAnimationLoaded();
++#ifdef FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_PASS30
++protected:
++#endif
++ virtual void OnAnimationLoaded();   // protected: ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ in the PDBs
++#ifdef FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_PASS30
++public:
++#endif
+ #endif
+  CIntelligentPointer<CThing> PTarget;
+  CIntelligentPointer<CThing const > PCameraPoint;
+diff --git a/rebuild/include/engine/CombatActionTurningPredicate.inl b/rebuild/include/engine/CombatActionTurningPredicate.inl
+index 2d7a4ded79286dbe7242e33bfd690112dbc20cd8..b028d9a2ff79f709145a29f4f6326e6321b36b44 100644
+--- a/rebuild/include/engine/CombatActionTurningPredicate.inl
++++ b/rebuild/include/engine/CombatActionTurningPredicate.inl
+@@ -24,15 +24,14 @@ inline float ClampRotationDot(float value)
+     return value < -1.0f ? -1.0f : (value > 1.0f ? 1.0f : value);
+ }
+ 
+-static const float TWO_PI = 6.2831855f;
+ static const float QUARTER_PI = 0.78539819f;
+ bool CTurningAnimCompare::operator()(const CAnimationEntry* entry) const
+ {
+     float rotation;
+     entry->GetRotationInAnimation(rotation);
+-    double entryAngle = rotation * (double)TWO_PI;
++    double entryAngle = rotation * (double)6.2831855f;
+     C2DVector entryDirection((float)sin(entryAngle), (float)cos(entryAngle));
+-    double wantedAngle = RotationAngle * (double)TWO_PI;
++    double wantedAngle = RotationAngle * (double)6.2831855f;
+     C2DVector wantedDirection((float)sin(wantedAngle), (float)cos(wantedAngle));
+     float dot = ClampRotationDot(RotationDot(wantedDirection, entryDirection));
+     if (dot > cos(static_cast<double>(QUARTER_PI)))
+diff --git a/rebuild/include/engine/LHA_CEventPlayOptions.h b/rebuild/include/engine/LHA_CEventPlayOptions.h
+index 26d26f911692d54a9ba972903d5497ecd8eda89d..514c11a812ed109c476157200c2d46876944f879 100644
+--- a/rebuild/include/engine/LHA_CEventPlayOptions.h
++++ b/rebuild/include/engine/LHA_CEventPlayOptions.h
+@@ -14,16 +14,15 @@ class CEventPlayOptions {public:
+  CResourceOptions Params;
+  CEventPlayOptions();
+ #ifdef FABLE_RETAIL_LHA_CEVENTPLAYOPTIONS_SENDFADERS
+- void SetFlag16(unsigned long index,bool set); // 0x00C0A8A0 (descriptive name; landed as CBitMaskPair_00c0a8c0::SetFlag16, see NAME_FIXES.tsv) (WhichGainSendFaders +0x2a / Params.GainSendFaders +0x4c)
+- void SetFlag(unsigned long index,bool set);   // 0x00C0A8C0 (descriptive name; landed as CBitMaskPair_00c0a8c0::SetFlag, see NAME_FIXES.tsv) (WhichPitchSendFaders +0x2c / Params.PitchSendFaders +0x4e)
++ // Names and parameter types: type records of Ego_r.pdb, Ego_d.pdb and FableWin.pdb (the class's method list; no PDB has a symbol for them).
++ void OverrideGainFaderSend(unsigned int index,bool set);  // 0x00C0A8A0 (WhichGainSendFaders +0x2a / Params.GainSendFaders +0x4c)
++ void OverridePitchFaderSend(unsigned int index,bool set); // 0x00C0A8C0 (WhichPitchSendFaders +0x2c / Params.PitchSendFaders +0x4e)
+ #endif
+ #ifdef FABLE_RETAIL_LHA_CEVENTPLAYOPTIONS_PARAMSETTERS
+- // Opt-in (hand3c2, row 0x00AABF60 CSoundEmitterLH::PlaySample): two of the out-of-line parameter setters (each stores one Params member
+- // and its WhichParams bit): 0x00C0A860 `or byte [ecx+26h],20h ; mov [ecx+48h],eax` (Params.LoopCount) and 0x00C0A880 `or byte
+- // [ecx+26h],80h ; mov [ecx+54h],al` (Params.Interruptable). No PDB holds an LHA method name: the names are descriptive (landed as
+- // CAnimateThing::SetAsFinished, a propagated label). Declarations only.
+- void SetLoopCount(int loopCount);              // 0x00C0A860 (descriptive)
+- void SetInterruptable(bool interruptable);     // 0x00C0A880 (descriptive)
++ // Opt-in (row 0x00AABF60 CSoundEmitterLH::PlaySample): two of the out-of-line parameter setters; each stores one member of Params and sets its bit
++ // in WhichParams. Names and parameter types as above. Declarations only.
++ void OverrideLoopCount(int loopCount);                    // 0x00C0A860 (bit 0x20, Params.LoopCount +0x48)
++ void OverrideInterruptable(bool interruptable);           // 0x00C0A880 (bit 0x80, Params.Interruptable +0x54)
+ #endif
+ };
+ }
+diff --git a/rebuild/src/compiled/00/69/CGameCameraManager_GetViewWidthAtPosition_006977f0.cpp b/rebuild/src/compiled/00/69/CGameCameraManager_GetViewWidthAtPosition_006977f0.cpp
+index 73085a280393903cf48db3e20762aad77760a8c2..abc4733a96b945434802b10af876c6c2fba79f21 100644
+--- a/rebuild/src/compiled/00/69/CGameCameraManager_GetViewWidthAtPosition_006977f0.cpp
++++ b/rebuild/src/compiled/00/69/CGameCameraManager_GetViewWidthAtPosition_006977f0.cpp
+@@ -10,7 +10,7 @@
+ // Layout: engine/CGameCameraManager.h (PDB, fits): Camera +4 (CCamera: WorldPosition +0, HorizontalFOV +0x2c).
+ // Shape: the FOV is fetched first; the camera position is copied into a frame C3DVector (memberwise user copy constructor: x and y
+ // forwarded into the x87, z through eax), the delta built component by component (x spilled to the frame), the length is
+-// sqrt(z*z + y*y + x*x) through the intrinsic, tan is the x87 `fptan` intrinsic on `(fov * 0.5f) * (double)TWO_PI` (two
++// sqrt(z*z + y*y + x*x) through the intrinsic, tan is the x87 `fptan` intrinsic on `(fov * 0.5f) * (double)6.2831855f` (two
+ // multiplies, `fmul dword` then `fmul qword`; an all-float product folds 0.5 * 2pi into one constant), `* 2` is `fadd st,st`.
+ #include "engine/CGameCameraManager.h"
+ #include <math.h>
+@@ -25,7 +25,6 @@ class CCamera { public:                                   // PDB 56 bytes
+     float GetFOV() const;                          // 0x00A0BEB0
+ };
+ 
+-const float TWO_PI = 6.2831855f;
+ 
+ struct CGameCameraManager_Methods : CGameCameraManager {
+     float GetViewWidthAtPosition(const C3DVector& position);
+@@ -41,5 +40,5 @@ float CGameCameraManager_Methods::GetViewWidthAtPosition(const C3DVector& positi
+     delta.Y = position.Y - cameraPosition.Y;
+     delta.Z = position.Z - cameraPosition.Z;
+     float distance = (float)sqrt(delta.Z * delta.Z + delta.Y * delta.Y + delta.X * delta.X);
+-    return (float)(tan((fov * 0.5f) * (double)TWO_PI) * distance) * 2.0f;
++    return (float)(tan((fov * 0.5f) * (double)6.2831855f) * distance) * 2.0f;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6a/CThingFilterIsInFOV_CThingFilterIsInFOV_006a7150.cpp b/rebuild/src/compiled/00/6a/CThingFilterIsInFOV_CThingFilterIsInFOV_006a7150.cpp
+index fcc9fbb79cff5ce6f0462f42fdbd2858e71b69ed..5a82cf1540e7ddb99ffd28b55df4b241aa03c9ec 100644
+--- a/rebuild/src/compiled/00/6a/CThingFilterIsInFOV_CThingFilterIsInFOV_006a7150.cpp
++++ b/rebuild/src/compiled/00/6a/CThingFilterIsInFOV_CThingFilterIsInFOV_006a7150.cpp
+@@ -33,7 +33,6 @@ class C3DVector { public:
+     C3DVector& operator-=(const C3DVector& v) { X -= v.X; Y -= v.Y; Z -= v.Z; return *this; }
+ };
+ inline C3DVector operator*(float s, const C3DVector& v) { return C3DVector(s * v.X, s * v.Y, s * v.Z); }
+-static const float TWO_PI = 6.2831855f;
+ 
+ class CThingFilter_IsInFOV { public:
+     C3DVector FromPos;                              // +0x00
+@@ -51,10 +50,10 @@ CThingFilter_IsInFOV::CThingFilter_IsInFOV(const C3DVector& fromPos, const C3DVe
+ {
+     FOV = fov;
+     float halfFov = fov * 0.5f;
+-    CosFOV = (float)cos(halfFov * (double)TWO_PI);
++    CosFOV = (float)cos(halfFov * (double)6.2831855f);
+     float backOff = 0.0f;
+     if (halfFov < 0.25f)
+-        backOff = (float)(radius / tan(halfFov * (double)TWO_PI));
++        backOff = (float)(radius / tan(halfFov * (double)6.2831855f));
+     Direction = direction;
+     if (!AngleTest3D)
+         Direction.Z = 0.0f;
+diff --git a/rebuild/src/compiled/00/6d/global_FUN006d4d00_006d4d00.cpp b/rebuild/src/compiled/00/6d/global_FUN006d4d00_006d4d00.cpp
+index 0c5556d7187eed082ce6a8e5e228bf65d88f961a..c24e26ebfc1333cacfc6227d26d926ebbe7c9552 100644
+--- a/rebuild/src/compiled/00/6d/global_FUN006d4d00_006d4d00.cpp
++++ b/rebuild/src/compiled/00/6d/global_FUN006d4d00_006d4d00.cpp
+@@ -1,19 +1,14 @@
+-// _global::FUN_006d4d00() -- CIntelligentPointer<CThing> raw-pointer accessor: forwards to CBaseIntelligentPointer::GetPItem
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006D4D00, 5 bytes: a lone `jmp 0x00A01B50` (tail call, `this` passed through).
+-//   Unreferenced out-of-line copy of an inline typed accessor (the next function, 0x006D4D10, is the
+-//   CIntelligentPointer<const CThing> constructor).
+-class CThing;
+-class CBaseObject;
+-
++// CIntelligentPointer<CThingAICreature>::Get() const -- the item as its own type: CBaseIntelligentPointer::GetPItem with a cast that changes nothing
++// Leaf: ?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D4D00, 5 bytes: `jmp 0x00A01B50` (the tail call of GetPItem). Nothing calls it: the free-standing copy of an inline member.
++// Class (proven): the function stands in tc_followed.obj between IS_THING_DEAD<CThingBuilding*> 0x006D4CE0 and the copy constructor 0x006D4D10 of
++//   CIntelligentPointer<CThingAICreature> (RTTI of its table 0x0123E7E0). CTCFollowed holds lists of CIntelligentPointer<CThing> and
++//   CIntelligentPointer<CThingAICreature> only, and CThing's two copies of this jump stand at 0x004A97C0 and 0x004A97D0.
++// Member (best evidence): ?Get@, ??C (operator->) and the private ?GetPointer@ of this class are all in the PDBs and all compile to this one jump; Ego_r.pdb
++//   has no free-standing copy of any of them, so the choice of Get is not proven.
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_POINTEE_OPAQUE
++class CThingAICreature;
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer_CThing : CBaseIntelligentPointer {
+-    CThing* FUN_006d4d00() const;
+-};
+-
+-CThing* CIntelligentPointer_CThing::FUN_006d4d00() const
+-{
+-    return (CThing*)GetPItem();
+-}
+\ No newline at end of file
++template CThingAICreature* CIntelligentPointer<CThingAICreature>::Get() const;
+diff --git a/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_PositionCover_007d7f10.cpp b/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_PositionCover_007d7f10.cpp
+index 7f21097cdce07e8ee887b15ab91359e061892055..0ca0c83452e6fdf9c2c782a245172fcfe9aa29ce 100644
+--- a/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_PositionCover_007d7f10.cpp
++++ b/rebuild/src/compiled/00/7d/CTCTavernGameSpotTheAddition_PositionCover_007d7f10.cpp
+@@ -7,12 +7,12 @@
+ //          def at +0x70); CTCTavernGame::PositionMesh(CThing*, const C3DVector&, const CRightHandedSet&, const C3DVector&,
+ //          float, float) 0x005EABC0 (Ego_r.pdb: static `__fastcall`; the landed callers 0x007D4E30 / 0x007D60C0 /
+ //          0x008EF2F0 declare it as a global with three different trailing types); the def's slot 1 on release.
+-//          Constants: 0.5f 0x0122F59C, (double)TWO_PI 0x0124F2B8, 1.0 0x01237F00, 0.5 0x012316F0.
++//          Constants: 0.5f 0x0122F59C, (double)6.2831855f 0x0124F2B8, 1.0 0x01237F00, 0.5 0x012316F0.
+ // Layout: retail CTCTavernGameSpotTheAddition (Ego_r.pdb - 0x18, CTCTavernGame is 0xf0 here): Cover +0xf8, BoardPos +0x11c,
+ //         BoardRHSet +0x128; CTavernGameSpotTheAdditionDef: CoverLength +0x34 (PDB offset), LengthMovementScale +0x7c and
+ //         HeightMovementScale +0x80 (Ego_r.pdb - 8: two 12-byte vectors before them).
+ // Shape: the eased fraction `(1 - cos(pi * f)) * 0.5`, the arc angle and the two offsets are float locals that VC7.1
+-//        keeps unrounded on the x87 stack (no /Op): `fraction * 0.5f * (double)TWO_PI` keeps both multiplies, the float
++//        keeps unrounded on the x87 stack (no /Op): `fraction * 0.5f * (double)6.2831855f` keeps both multiplies, the float
+ //        `eased * 0.5f` multiplies by the dword 0.5f before the double 2*pi, the angle is duplicated for cos and sin; the
+ //        offset is a C3DVector temporary built after the two trailing float pushes; the def stays in esi to the short `dec [esi+4] ; jne` release only when VC7.1 sees the
+ //        GetSubDef body (a stand-in compiled above under `#pragma auto_inline(off)`); only PositionCover is graded.
+@@ -40,7 +40,6 @@
+ #include <math.h>
+ #pragma intrinsic(cos, sin)
+ 
+-const float TWO_PI = 6.2831855f;
+ 
+ #include "engine/C3DVector.h"
+ class CRightHandedSet { public: float Up[3], Forward[3]; };
+@@ -83,8 +82,8 @@ void CTCTavernGameSpotTheAddition::PositionCover(float fraction)
+     if (Cover) {
+         CDefPointer<const CTavernGameSpotTheAdditionDef> def;
+         GetDef(&def);
+-        float eased = (float)((1.0 - cos(fraction * 0.5f * (double)TWO_PI)) * 0.5);
+-        float angle = (float)(eased * 0.5f * (double)TWO_PI);
++        float eased = (float)((1.0 - cos(fraction * 0.5f * (double)6.2831855f)) * 0.5);
++        float angle = (float)(eased * 0.5f * (double)6.2831855f);
+         float along = (float)((1.0 - cos(angle)) * def->LengthMovementScale * def->CoverLength);
+         float up = (float)(sin(angle) * def->HeightMovementScale * def->CoverLength);
+         CTCTavernGame::PositionMesh(Cover, BoardPos, BoardRHSet, C3DVector(0.0f, along, up), 0.0f, 0.0f);
+diff --git a/rebuild/src/compiled/00/87/NCameraModesCProjectileWeapon_GetCamPosOffsetXY_00878a80.cpp b/rebuild/src/compiled/00/87/NCameraModesCProjectileWeapon_GetCamPosOffsetXY_00878a80.cpp
+index c6b24c00208806168992bbd4cfbeb8cc973be9da..dc51c9d8538dac6cd6dd72b814752f0b05bc5d90 100644
+--- a/rebuild/src/compiled/00/87/NCameraModesCProjectileWeapon_GetCamPosOffsetXY_00878a80.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCProjectileWeapon_GetCamPosOffsetXY_00878a80.cpp
+@@ -16,7 +16,6 @@
+ #pragma pack(push, 1)
+ #include "engine/C3DVector.h"
+ #pragma pack(pop)
+-static const float TWO_PI = 6.2831855f;
+ namespace NCameraModes {
+ #pragma pack(push, 1)                           // genuine: Ego_r.pdb CProjectileWeapon XAxis sits at the odd offset +0xcd
+ class CProjectileWeapon {
+@@ -32,7 +31,7 @@ private:
+ 
+ C3DVector CProjectileWeapon::GetCamPosOffsetXY(float fraction) const
+ {
+-    double angle = fraction * (double)TWO_PI;
++    double angle = fraction * (double)6.2831855f;
+     return XAxis * (float)sin(angle) + YAxis * (float)cos(angle);
+ }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/87/NCameraModesCProjectileWeapon_GetPosFromParams_00878be0.cpp b/rebuild/src/compiled/00/87/NCameraModesCProjectileWeapon_GetPosFromParams_00878be0.cpp
+index 70cb860195e722a03cea0f86d1a0dbdcd17feb62..b66386889cf844aa69630b4597261f28c72f67eb 100644
+--- a/rebuild/src/compiled/00/87/NCameraModesCProjectileWeapon_GetPosFromParams_00878be0.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCProjectileWeapon_GetPosFromParams_00878be0.cpp
+@@ -54,12 +54,11 @@ private:
+ };
+ #pragma pack(pop)
+ 
+-static const float TWO_PI = 6.2831855f;
+ // The landed 0x00878A80 body (same retail TU, out of line): visible to the compiler, so it knows ecx survives the call.
+ #pragma auto_inline(off)
+ C3DVector CProjectileWeapon::GetCamPosOffsetXY(float fraction) const
+ {
+-    double angle = fraction * (double)TWO_PI;
++    double angle = fraction * (double)6.2831855f;
+     return XAxis * (float)sin(angle) + YAxis * (float)cos(angle);
+ }
+ #pragma auto_inline(on)
+diff --git a/rebuild/src/compiled/00/87/NCameraModesCTools_IsPosInViewingFrustrum_00875120.cpp b/rebuild/src/compiled/00/87/NCameraModesCTools_IsPosInViewingFrustrum_00875120.cpp
+index 2c464c19f780fc76fb647e30a50d25d87e604dc7..77d8c12e0a6b4e13d7556e92ce0013aa6c11cc93 100644
+--- a/rebuild/src/compiled/00/87/NCameraModesCTools_IsPosInViewingFrustrum_00875120.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCTools_IsPosInViewingFrustrum_00875120.cpp
+@@ -9,7 +9,7 @@
+ // Callees: C3DVector::AccurateNormalise @ 0x00A14440 (x2). Constants: 0x0122F59C = 0.5f, 0x0124F2B8 = (double)6.2831855f.
+ // Shape: the two differences are inline C3DVector operator- results built straight in their locals (user
+ // constructor); the dot product is written y, x, z so VC7.1's right-operand-first FPU order gives retail's z, x, y
+-// loads; `cos` is the intrinsic over `fov * 0.5f * (double)TWO_PI`. The bool is `return dot > cos(...);`, which VC7.1
++// loads; `cos` is the intrinsic over `fov * 0.5f * (double)6.2831855f`. The bool is `return dot > cos(...);`, which VC7.1
+ // materialises full-register with two exits (`mov eax,1` / `xor eax,eax`, 0x008751B1 / 0x008751BC; as `return a && b;` in
+ // 0x0083B9F0); an if / return true / return false gives `mov al,1` / `xor al,al` (DIFFER 161v164).
+ #define FABLE_RETAIL_NCAMERAMODES_CTOOLS_FRUSTRUM_POS
+@@ -17,7 +17,6 @@
+ #pragma intrinsic(cos)
+ #include "engine/C3DVector.h"
+ #include "engine/NCameraModes_CTools.h"
+-static const float TWO_PI = 6.28318548f;
+ 
+ bool NCameraModes::CTools::IsPosInViewingFrustrum(const C3DVector& pos, const C3DVector& look_at, const C3DVector& camera, float fov) const
+ {
+@@ -25,5 +24,5 @@ bool NCameraModes::CTools::IsPosInViewingFrustrum(const C3DVector& pos, const C3
+     view.AccurateNormalise();
+     C3DVector dir = pos - camera;
+     dir.AccurateNormalise();
+-    return view.Y * dir.Y + view.X * dir.X + view.Z * dir.Z > cos(fov * 0.5f * (double)TWO_PI);
++    return view.Y * dir.Y + view.X * dir.X + view.Z * dir.Z > cos(fov * 0.5f * (double)6.2831855f);
+ }
+diff --git a/rebuild/src/compiled/00/8e/NCreatureModeCModeHoverBaseCRadialArea_IsPosInArea_008ea3f0.cpp b/rebuild/src/compiled/00/8e/NCreatureModeCModeHoverBaseCRadialArea_IsPosInArea_008ea3f0.cpp
+index 17d3fca1ca6254ec8a656a416eb9e53fcde2cfbc..5b002e36363ba813951a2442bf4994023267952f 100644
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeHoverBaseCRadialArea_IsPosInArea_008ea3f0.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeHoverBaseCRadialArea_IsPosInArea_008ea3f0.cpp
+@@ -8,7 +8,7 @@
+ //   (sin, cos) of ThetaLow*2pi and ThetaHigh*2pi, the offset is normalised, and it is inside when (radius check off or
+ //   length < RadHigh) and its dot with each edge is at least the edges' own dot (the cosine of the sector's span).
+ // Callees: none (sqrt, sin and cos are x87 intrinsics). Constants: 0.0001f 0x0129BA3C, double 2pi 0x0124F2B8
+-//   (= (double)6.2831855f, the landed 0x00878A80 `angle * (double)TWO_PI` spelling), 1.0f 0x0122DED8.
++//   (= (double)6.2831855f, the landed 0x00878A80 `angle * (double)6.2831855f` spelling), 1.0f 0x0122DED8.
+ // Layout (Ego_r.pdb): CRadialArea { float ThetaLow +0, float ThetaHigh +4, float RadHigh +8 }.
+ // Shape: grade 1 (`pos / length` through an inline operator/ and an early `if (check && !(length < RadHigh)) return false`)
+ //   gave its own false exit and X-first dots. Retail needs (a) the radius test as the condition of a block that falls
+@@ -38,18 +38,17 @@
+ #include "engine/NCreatureMode_CModeHoverBase.h"
+ #pragma intrinsic(sin, cos, sqrt)
+ 
+-static const float TWO_PI = 6.2831855f;
+ 
+ bool NCreatureMode::CModeHoverBase::CRadialArea::IsPosInArea(const C2DVector& pos, bool checkRadius) const
+ {
+     float length = pos.GetMagnitude();
+     if (length < 0.0001f)
+         return true;
+-    double thetaLow = ThetaLow * (double)TWO_PI;
++    double thetaLow = ThetaLow * (double)6.2831855f;
+     C2DVector low;
+     low.X = (float)sin(thetaLow);
+     low.Y = (float)cos(thetaLow);
+-    double thetaHigh = ThetaHigh * (double)TWO_PI;
++    double thetaHigh = ThetaHigh * (double)6.2831855f;
+     C2DVector high;
+     high.X = (float)sin(thetaHigh);
+     high.Y = (float)cos(thetaHigh);
+diff --git a/rebuild/src/compiled/00/8e/std_findif_008ebb50.cpp b/rebuild/src/compiled/00/8e/std_findif_008ebb50.cpp
+index e4a4f45674779e56210b3d5762bb4786dc78f156..efc492e0aab6eb76e4b96245f1fb227c41361330 100644
+--- a/rebuild/src/compiled/00/8e/std_findif_008ebb50.cpp
++++ b/rebuild/src/compiled/00/8e/std_findif_008ebb50.cpp
+@@ -42,7 +42,6 @@
+ #include "engine/NCreatureMode_CModeHoverBase.h"
+ #pragma intrinsic(sin, cos, sqrt)
+ 
+-static const float TWO_PI = 6.2831855f;
+ 
+ inline bool NCreatureMode::CModeHoverBase::CIsValidHoverStateForMovementType::operator()(const CHoverState& state) const
+ {
+@@ -57,11 +56,11 @@ __declspec(noinline) bool NCreatureMode::CModeHoverBase::CRadialArea::IsPosInAre
+     float length = pos.GetMagnitude();
+     if (length < 0.0001f)
+         return true;
+-    double thetaLow = ThetaLow * (double)TWO_PI;
++    double thetaLow = ThetaLow * (double)6.2831855f;
+     C2DVector low;
+     low.X = (float)sin(thetaLow);
+     low.Y = (float)cos(thetaLow);
+-    double thetaHigh = ThetaHigh * (double)TWO_PI;
++    double thetaHigh = ThetaHigh * (double)6.2831855f;
+     C2DVector high;
+     high.X = (float)sin(thetaHigh);
+     high.Y = (float)cos(thetaHigh);
+diff --git a/rebuild/src/compiled/00/8e/std_findif_008ebc90.cpp b/rebuild/src/compiled/00/8e/std_findif_008ebc90.cpp
+index ff36be70193f181cf9f97481134bb6096cad68c8..8e9ce7a4276a59b734381ce9c7b9690adc0da680 100644
+--- a/rebuild/src/compiled/00/8e/std_findif_008ebc90.cpp
++++ b/rebuild/src/compiled/00/8e/std_findif_008ebc90.cpp
+@@ -42,7 +42,6 @@
+ #include "engine/NCreatureMode_CModeHoverBase.h"
+ #pragma intrinsic(sin, cos, sqrt)
+ 
+-static const float TWO_PI = 6.2831855f;
+ 
+ inline bool NCreatureMode::CModeHoverBase::CIsValidHoverStateForVelocity::operator()(const CHoverState& state) const
+ {
+@@ -57,11 +56,11 @@ __declspec(noinline) bool NCreatureMode::CModeHoverBase::CRadialArea::IsPosInAre
+     float length = pos.GetMagnitude();
+     if (length < 0.0001f)
+         return true;
+-    double thetaLow = ThetaLow * (double)TWO_PI;
++    double thetaLow = ThetaLow * (double)6.2831855f;
+     C2DVector low;
+     low.X = (float)sin(thetaLow);
+     low.Y = (float)cos(thetaLow);
+-    double thetaHigh = ThetaHigh * (double)TWO_PI;
++    double thetaHigh = ThetaHigh * (double)6.2831855f;
+     C2DVector high;
+     high.X = (float)sin(thetaHigh);
+     high.Y = (float)cos(thetaHigh);
+diff --git a/rebuild/src/compiled/00/8f/CCard_FrameUpdate_008f06f0.cpp b/rebuild/src/compiled/00/8f/CCard_FrameUpdate_008f06f0.cpp
+index 253cebbf21426cc5cd7161c741e73f5829908d99..c9fd422f03b42e4cdd6fa2aef023b1b957f21844 100644
+--- a/rebuild/src/compiled/00/8f/CCard_FrameUpdate_008f06f0.cpp
++++ b/rebuild/src/compiled/00/8f/CCard_FrameUpdate_008f06f0.cpp
+@@ -9,7 +9,7 @@
+ //         float scale) @ 0x005EABC0 (__fastcall global; the landed CTCTavernGameCoinBase::UpdateMeshes declares the 5th
+ //         parameter `long` and passes 0 -- here it receives a float bit pattern straight from a float slot, so it is a float).
+ // Globals: CMainGameComponent::GetConstantFPS() 0x01375550 (long). Float pool: 1.0f 0x0122DED8, 0.0f 0x0122DEDC, 0.5f 0x0122F59C; double pool:
+-//          (double)TWO_PI 0x0124F2B8, 1.0 0x01237F00, 0.25 0x01238010.
++//          (double)6.2831855f 0x0124F2B8, 1.0 0x01237F00, 0.25 0x01238010.
+ // Layout (Ego_r.pdb CCard, 88 bytes, byte-packed vectors, as the landed CCard::Move @ 0x008F0660 / Turn @ 0x008F0620 model
+ // it): InitialRotation +0x0c, FinalRotation +0x10, TurnSpeed +0x14, TurnFraction +0x18, MoveSpeed +0x1c, MoveFraction +0x20,
+ // Turning +0x24, Moving +0x26, LocalPos +0x27, NewLocalPos +0x33, CurrentPos +0x3f, Width +0x4c. CRightHandedSet: Up +0x00.
+@@ -43,7 +43,6 @@
+ #include "engine/CCard.h"
+ #include "engine/CMainGameComponent.h"
+ #include "engine/CTCTavernGame.h"
+-static const float TWO_PI = 6.2831855f;       // double pool 0x0124F2B8 = (double)6.2831855f
+ extern "C" double __cdecl cos(double);
+ extern "C" double __cdecl sin(double);
+ #pragma intrinsic(cos, sin)
+@@ -73,7 +72,7 @@ void CCard::FrameUpdate(const C3DVector& position, const CRightHandedSet& orient
+             TurnFraction = 0.0f;
+         } else
+             turn = InitialRotation + (FinalRotation - InitialRotation) * TurnFraction;
+-        double angle = turn * (double)TWO_PI;
++        double angle = turn * (double)6.2831855f;
+         tilt = (float)((1.0 - cos(angle)) * 0.25);
+         if (turn < 0.0f)
+             tilt = -tilt;
+diff --git a/rebuild/src/compiled/00/a0/CWStringParser_ReadAsStringUntilCharacter_00a0ccd0.cpp b/rebuild/src/compiled/00/a0/CWStringParser_ReadAsStringUntilCharacter_00a0ccd0.cpp
+index 1c35956786343962ddecce59275a1e7625af06b4..95c26063af15f08d5f28abb4d47bc005d1c531a2 100644
+--- a/rebuild/src/compiled/00/a0/CWStringParser_ReadAsStringUntilCharacter_00a0ccd0.cpp
++++ b/rebuild/src/compiled/00/a0/CWStringParser_ReadAsStringUntilCharacter_00a0ccd0.cpp
+@@ -1,6 +1,6 @@
+ // CWStringParser::ReadAsStringUntilCharacter(wchar_t) -- by-value convenience overload returning the read text
+-// Leaf: ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z
+-// Retail: Fable.exe @ 0x00A0CCD0, 98 bytes (+int3). PDB ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z
++// Leaf: ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@G@Z
++// Retail: Fable.exe @ 0x00A0CCD0, 98 bytes (+int3). PDB ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z (`_W` = native wchar_t; here wchar_t is unsigned short, `G`, as in the callers)
+ // Callees: CWideString::CWideString() 0x0099AED0 (manifest label "CCharString::CCharString" is wrong: it builds the
+ // item's +8 CWideString), ReadAsStringUntilCharacter(wchar_t, CWParsedItem*) 0x00A0CBB0, CWideString copy ctor
+ // 0x0099B720, CWideString(const wchar_t*) 0x0099B6B0, ~CWideString 0x0099B510.
+diff --git a/rebuild/src/compiled/00/a1/C3DVector_RotateXY_00a14040.cpp b/rebuild/src/compiled/00/a1/C3DVector_RotateXY_00a14040.cpp
+index 09a7481193ef6d642594c196d6b92c4f9497e548..8503e41f1cf44c3e1e3f025ed7e58bc989019458 100644
+--- a/rebuild/src/compiled/00/a1/C3DVector_RotateXY_00a14040.cpp
++++ b/rebuild/src/compiled/00/a1/C3DVector_RotateXY_00a14040.cpp
+@@ -27,7 +27,6 @@ FABLE_FORCEINLINE float WrapAngle(float angle)
+     return angle;
+ }
+ 
+-static const float TWO_PI = 6.2831855f;
+ 
+ class C3DVector {
+ public:
+@@ -37,10 +36,10 @@ public:
+     FABLE_FORCEINLINE float GetMagnitude() const { return (float)sqrt(X * X + Y * Y + Z * Z); }
+     FABLE_FORCEINLINE const C3DVector& InitialiseFromAngles(float angleXY, float angleYZ, float length)
+     {
+-        float cosYZ = (float)cos(angleYZ * (double)TWO_PI);
+-        X = (float)(sin(angleXY * (double)TWO_PI) * (cosYZ * length));
+-        Y = (float)(cos(angleXY * (double)TWO_PI) * (cosYZ * length));
+-        Z = (float)(sin(angleYZ * (double)TWO_PI) * length);
++        float cosYZ = (float)cos(angleYZ * (double)6.2831855f);
++        X = (float)(sin(angleXY * (double)6.2831855f) * (cosYZ * length));
++        Y = (float)(cos(angleXY * (double)6.2831855f) * (cosYZ * length));
++        Z = (float)(sin(angleYZ * (double)6.2831855f) * length);
+         return *this;
+     }
+     void RotateXY(float angle);
+diff --git a/rebuild/src/compiled/00/a1/C3DVector_Rotate_00a14260.cpp b/rebuild/src/compiled/00/a1/C3DVector_Rotate_00a14260.cpp
+index e39550df2a971b061f1746fbe6449d6cf20c733b..dab78db3923eca27db5e6fe5574bc2f7adc4fc08 100644
+--- a/rebuild/src/compiled/00/a1/C3DVector_Rotate_00a14260.cpp
++++ b/rebuild/src/compiled/00/a1/C3DVector_Rotate_00a14260.cpp
+@@ -27,7 +27,6 @@ FABLE_FORCEINLINE float WrapAngle(float angle)
+     return angle;
+ }
+ 
+-static const float TWO_PI = 6.2831855f;
+ 
+ class C3DVector {
+ public:
+@@ -37,10 +36,10 @@ public:
+     FABLE_FORCEINLINE float GetMagnitude() const { return (float)sqrt(X * X + Y * Y + Z * Z); }
+     FABLE_FORCEINLINE const C3DVector& InitialiseFromAngles(float angleXY, float angleYZ, float length)
+     {
+-        float cosYZ = (float)cos(angleYZ * (double)TWO_PI);
+-        X = (float)(sin(angleXY * (double)TWO_PI) * (cosYZ * length));
+-        Y = (float)(cos(angleXY * (double)TWO_PI) * (cosYZ * length));
+-        Z = (float)(sin(angleYZ * (double)TWO_PI) * length);
++        float cosYZ = (float)cos(angleYZ * (double)6.2831855f);
++        X = (float)(sin(angleXY * (double)6.2831855f) * (cosYZ * length));
++        Y = (float)(cos(angleXY * (double)6.2831855f) * (cosYZ * length));
++        Z = (float)(sin(angleYZ * (double)6.2831855f) * length);
+         return *this;
+     }
+     void Rotate(float angleXY, float angleYZ);
+diff --git a/rebuild/src/compiled/00/a9/stdmap_map_00a96e40.cpp b/rebuild/src/compiled/00/a9/stdmap_map_00a96e40.cpp
+index 64d3bac940bd803c78084fdc0867343839d4da01..5cabe0a9d9c8ad0e931a90c7416c6f77f7223776 100644
+--- a/rebuild/src/compiled/00/a9/stdmap_map_00a96e40.cpp
++++ b/rebuild/src/compiled/00/a9/stdmap_map_00a96e40.cpp
+@@ -12,140 +12,14 @@
+ //   _M_empty_initialize(); else { _S_color(header) = red; _M_root() = _M_copy(x._M_root(), header); _M_leftmost() =
+ //   _S_minimum(_M_root()); _M_rightmost() = _S_maximum(_M_root()); } _M_node_count = x._M_node_count; }` -- the red
+ //   colour store of both branches is hoisted above the test. VC7.1 keeps the tree copy constructor out of line under
+-//   plain `inline` (a 19-byte forwarder, graded), so it is `__forceinline` here.
++//   plain `inline` (a 19-byte forwarder, graded); stlport/fable_map.h forces it (FABLE_RETAIL_STLP_TREE_COPY_CTOR_BODY).
++// Pick-any copies: map<unsigned long, long>'s other tree members are size code in Fable.exe (0x0045106F, 0x004507A1, 0x00451046, 0x004518E1);
++//   FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER with _CTORS_SIZE_ONE compiles this object's copies of them so.
+ #include "fable_compiler.h"
+-#include <stddef.h>
+-extern "C" void* __cdecl malloc(size_t size);           // 0x00BFEA0E
++#define FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER
++#define FABLE_RETAIL_STLP_TREE_ULONG_LONG_CTORS_SIZE_ONE
++#define FABLE_RETAIL_STLP_TREE_COPY_CTOR_BODY
++#define FABLE_RETAIL_STLP_MAP_COPY_CTOR_BODY
++#include "stlport/fable_map.h"
+ 
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator<_Tp>&) { }
+-    template <class _Tp1> allocator(const allocator<_Tp1>&) { }
+-    _Tp* allocate(size_t __n) { return (_Tp*)malloc(__n * sizeof(_Tp)); }
+-};
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-    _Tp* allocate(size_t __n) { return _MaybeReboundAlloc::allocate(__n); }
+-};
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;                               // +0x00
+-    _Base_ptr   _M_parent;                              // +0x04
+-    _Base_ptr   _M_left;                                // +0x08
+-    _Base_ptr   _M_right;                               // +0x0C
+-    static _Base_ptr _S_minimum(_Base_ptr __x) { while (__x->_M_left != 0) __x = __x->_M_left; return __x; }
+-    static _Base_ptr _S_maximum(_Base_ptr __x) { while (__x->_M_right != 0) __x = __x->_M_right; return __x; }
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                              // +0x10
+-};
+-template <class _Tp, class _Alloc> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    typedef allocator<_Node> _M_node_allocator_type;
+-    typedef _Alloc allocator_type;
+-    allocator_type get_allocator() const { return allocator_type((const _M_node_allocator_type&)_M_header); }
+-    _Rb_tree_base(const allocator_type& __a) : _M_header(_M_node_allocator_type(__a), (_Node*)0)
+-    {
+-        _M_header._M_data = _M_header.allocate(1);
+-    }
+-    _STLP_alloc_proxy<_Node*, _Node, _M_node_allocator_type> _M_header;   // +0x00
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-public:
+-    typedef _Rb_tree_base<_Value, _Alloc> _Base;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Rb_tree_node<_Value> _Node;
+-    typedef _Node* _Link_type;
+-    typedef size_t size_type;
+-    enum { _S_rb_tree_red = false, _S_rb_tree_black = true };
+-    size_type _M_node_count;                            // +0x04
+-    _Compare  _M_key_compare;                           // +0x08
+-    protected:
+-    _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+-    public:
+-    protected:
+-    _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+-    public:
+-    protected:
+-    _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+-    public:
+-    static _Rb_tree_node_base::_Color_type& _S_color(_Base_ptr __x) { return __x->_M_color; }
+-    static _Link_type _S_minimum(_Link_type __x) { return (_Link_type)_Rb_tree_node_base::_S_minimum(__x); }
+-    static _Link_type _S_maximum(_Link_type __x) { return (_Link_type)_Rb_tree_node_base::_S_maximum(__x); }
+-private:
+-    _Link_type _M_copy(_Link_type __x, _Link_type __p);   // 0x0045C811
+-public:
+-    private:
+-    void _M_empty_initialize()
+-    {
+-        _S_color(this->_M_header._M_data) = _S_rb_tree_red;   // used to distinguish header from root in iterator.operator++
+-        _M_root() = 0;
+-        _M_leftmost() = this->_M_header._M_data;
+-        _M_rightmost() = this->_M_header._M_data;
+-    }
+-    public:
+-    FABLE_FORCEINLINE _Rb_tree(const _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>& __x)   // inline in every retail set / map copy
+-        : _Base(__x.get_allocator()), _M_node_count(0), _M_key_compare(__x._M_key_compare)
+-    {
+-        if (__x._M_root() == 0)
+-            _M_empty_initialize();
+-        else {
+-            _S_color(this->_M_header._M_data) = _S_rb_tree_red;
+-            _M_root() = _M_copy(__x._M_root(), this->_M_header._M_data);
+-            _M_leftmost() = _S_minimum(_M_root());
+-            _M_rightmost() = _S_maximum(_M_root());
+-        }
+-        _M_node_count = __x._M_node_count;
+-    }
+-};
+-template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
+-class set {
+-public:
+-    typedef _Rb_tree<_Key, _Key, _Identity<_Key>, _Compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;
+-    set(const set<_Key, _Compare, _Alloc>& __x) : _M_t(__x._M_t) { }
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;
+-    map(const map<_Key, _Tp, _Compare, _Alloc>& __x) : _M_t(__x._M_t) { }
+-};
+-// Pick-any (agent DEF47, 2026-12-07, R41-1 for runs/mp; Fidelity: scaffolding, not retail; the R46-1 form): this row keeps its row-local STL
+-//   model. Its /O2 pick-any copy of _Rb_tree_base<pair<const unsigned long, long> >'s constructor would read NEQ at 0x0045106F once runs/mp
+-//   respells that address (retail keeps the size-optimised body there: `and [esi],0`, `pop ecx`). The explicit specialization, on the local
+-//   model's own text, compiles that copy under optimize("s") as the owner row 0x0045106F does (`#pragma optimize("s", on)`); the leaf still
+-//   expands it inline and every other COMDAT is unchanged. optimize("", on) returns to the command-line settings.
+-#pragma optimize("s", on)
+-template<> inline _Rb_tree_base<pair<const unsigned long, long>, allocator<pair<const unsigned long, long> > >::_Rb_tree_base(const allocator_type& __a)
+-    : _M_header(_M_node_allocator_type(__a), (_Node*)0)
+-{
+-    _M_header._M_data = _M_header.allocate(1);
+-}
+-#pragma optimize("", on)
+-template map<unsigned long, long >::map(const map<unsigned long, long >&);
+-}
+\ No newline at end of file
++template std::map<unsigned long, long>::map(const std::map<unsigned long, long>&);
+diff --git a/rebuild/src/compiled/00/aa/CSoundEmitterLH_PlaySample_00aabf60.cpp b/rebuild/src/compiled/00/aa/CSoundEmitterLH_PlaySample_00aabf60.cpp
+index 6f909a9d973d06e302baf8f2b59a3cd28d4810f7..89c2cf8436a3060b23aefc972dd205f1fbe4f97f 100644
+--- a/rebuild/src/compiled/00/aa/CSoundEmitterLH_PlaySample_00aabf60.cpp
++++ b/rebuild/src/compiled/00/aa/CSoundEmitterLH_PlaySample_00aabf60.cpp
+@@ -8,8 +8,8 @@
+ // Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AABF60, 620 bytes, thiscall `ret 14h`; vtable 0x0129E6EC (CSoundEmitterLH) slot 3, the
+ //   engine/CASoundEmitter.h slot name (Anniversary 360 PDB + the Ego_r/FableWin CThingSoundEmitter::PlaySample forwarder).
+-// Callees: LHA::CEventPlayOptions ctor 0x00C0A790, SetLoopCount 0x00C0A860 / SetInterruptable 0x00C0A880 (descriptive, new opt-in),
+-//   SetFlag16 0x00C0A8A0 / SetFlag 0x00C0A8C0, FindFirstSetBit 0x00A3F860 (inlined in the gain loop, called once for the pitch loop,
++// Callees: LHA::CEventPlayOptions ctor 0x00C0A790, OverrideLoopCount 0x00C0A860 / OverrideInterruptable 0x00C0A880,
++//   OverrideGainFaderSend 0x00C0A8A0 / OverridePitchFaderSend 0x00C0A8C0, FindFirstSetBit 0x00A3F860 (inlined in the gain loop, called once for the pitch loop,
+ //   as the landed sibling PlaySoundEvent 0x00AABD50), CSoundSystem::GetEventManager 0x00C0A590 (slot 6), the engine bank's slot 4
+ //   (+0x10) and the event manager's slots 14 (+0x38) and 16 (+0x40), LHA::CET(bank, group, sample) 0x00C08750 / dtor 0x00C08780,
+ //   operator new 0x00BFEA1A, GFGetTime 0x009E1BC0, CActiveSound(handle, bank, sample, time, is3D, headRelative) 0x00AAB850,
+@@ -86,7 +86,7 @@ unsigned long CSoundEmitterLH::PlaySample(CASoundBank& bank, long sample, bool l
+     if (!PManager->SoundSystem || !PManager->SoundEnabled || (unsigned long)sample > 100000)
+         return -1;
+     LHA::CEventPlayOptions options;
+-    options.SetLoopCount(init.NoPlays == -1 ? -1 : init.NoPlays - 1);
++    options.OverrideLoopCount(init.NoPlays == -1 ? -1 : init.NoPlays - 1);
+     options.Pitch = init.Pitch;
+     if (loop)
+         options.Is3D = false;
+@@ -96,13 +96,13 @@ unsigned long CSoundEmitterLH::PlaySample(CASoundBank& bank, long sample, bool l
+     unsigned long bits = init.GainFaderBits;
+     while (bits) {
+         int bit = FindFirstSetBit(bits, 16);
+-        options.SetFlag16(bit, true);
++        options.OverrideGainFaderSend(bit, true);
+         bits ^= 1 << bit;
+     }
+     unsigned long pitchBits = init.PitchFaderBits;
+     while (pitchBits) {
+         int bit = FindFirstSetBit(bits, 16);   // as retail and the sibling: the exhausted GAIN mask (VC7.1 hoists the invariant call)
+-        options.SetFlag(bit, true);
++        options.OverridePitchFaderSend(bit, true);
+         pitchBits ^= 1 << bit;
+     }
+     if (options.HeadRelative) {
+@@ -123,7 +123,7 @@ unsigned long CSoundEmitterLH::PlaySample(CASoundBank& bank, long sample, bool l
+     if (handle <= -1) {
+         handle = PManager->SoundSystem->GetEventManager()->PlayEvent(LHA::CET((LHA::CBank*)static_cast<CSoundBankLH&>(bank).GetEngineBank(), LHA::CET::E_TYPE_NUM_ID, sample), options);
+     } else {
+-        options.SetInterruptable(true);
++        options.OverrideInterruptable(true);
+         handle = PManager->SoundSystem->GetEventManager()->PlayBankSample(static_cast<CSoundBankLH&>(bank).GetEngineBank(), group, index, options);
+     }
+     if (handle >= 0)
+diff --git a/rebuild/src/compiled/00/aa/CSoundEmitterLH_PlaySoundEvent_00aabd50.cpp b/rebuild/src/compiled/00/aa/CSoundEmitterLH_PlaySoundEvent_00aabd50.cpp
+index d9a39c177beff88f7fc9949da5ce110967eb790f..c5133aae21c1345190cce1dcec58b62a609fb523 100644
+--- a/rebuild/src/compiled/00/aa/CSoundEmitterLH_PlaySoundEvent_00aabd50.cpp
++++ b/rebuild/src/compiled/00/aa/CSoundEmitterLH_PlaySoundEvent_00aabd50.cpp
+@@ -7,9 +7,8 @@
+ // Leaf: ?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AABD50, 515 bytes, thiscall `ret 14h`; vtable 0x0129E6EC (CSoundEmitterLH) slot 4, the
+ //   engine/CASoundEmitter.h slot name (Anniversary 360 PDB + Ego_r/FableWin ?PlaySoundEvent@CThingSoundEmitter forwarder 0x0082A550).
+-// Callees: LHA::CEventPlayOptions::CEventPlayOptions 0x00C0A790, its send-fader setters 0x00C0A8A0 / 0x00C0A8C0 (landed as
+-//   CBitMaskPair_00c0a8c0::SetFlag16 / SetFlag; NAME_FIXES.tsv respells them LHA::CEventPlayOptions::SetFlag16 / SetFlag, the
+-//   method names descriptive), FindFirstSetBit 0x00A3F860 (inlined in the gain loop, called once out of line for
++// Callees: LHA::CEventPlayOptions::CEventPlayOptions 0x00C0A790, its send-fader setters 0x00C0A8A0 / 0x00C0A8C0 (OverrideGainFaderSend /
++//   OverridePitchFaderSend, names of the type records), FindFirstSetBit 0x00A3F860 (inlined in the gain loop, called once out of line for
+ //   the pitch loop -- retail's argument there is the exhausted gain mask; the loop is written like the gain loop and VC7.1 hoists
+ //   the invariant call by itself; FindFirstSetBit is a descriptive name, no PDB name found), CSoundSystem::GetEventManager
+ //   0x00C0A590 (slot 6, descriptive as in the landed PlayAtmos 0x00AAC1D0; landed body gapscan_sub00c0a590), the event manager's slot 16 (+0x40), LHA::CET ctor/dtor 0x00C08720 / 0x00C08780, operator new
+@@ -104,13 +103,13 @@ unsigned long CSoundEmitterLH::PlaySoundEvent(CASoundBank& bank, const CCharStri
+     unsigned long bits = init.GainFaderBits;
+     while (bits) {
+         int bit = FindFirstSetBit(bits, 16);
+-        options.SetFlag16(bit, true);
++        options.OverrideGainFaderSend(bit, true);
+         bits ^= 1 << bit;
+     }
+     unsigned long pitchBits = init.PitchFaderBits;
+     while (pitchBits) {
+         int bit = FindFirstSetBit(bits, 16);   // as retail: the exhausted GAIN mask, not pitchBits (VC7.1 hoists the invariant call)
+-        options.SetFlag(bit, true);
++        options.OverridePitchFaderSend(bit, true);
+         pitchBits ^= 1 << bit;
+     }
+     if (options.HeadRelative) {
+diff --git a/rebuild/src/compiled/00/ad/stdset_set_00ad3a10.cpp b/rebuild/src/compiled/00/ad/stdset_set_00ad3a10.cpp
+index 671302949711e9fbb83648c495fe9dcb883b308f..5d8bf4c6bd8df12e8fe2d297264b46f4b95a7b50 100644
+--- a/rebuild/src/compiled/00/ad/stdset_set_00ad3a10.cpp
++++ b/rebuild/src/compiled/00/ad/stdset_set_00ad3a10.cpp
+@@ -12,128 +12,13 @@
+ //   _M_empty_initialize(); else { _S_color(header) = red; _M_root() = _M_copy(x._M_root(), header); _M_leftmost() =
+ //   _S_minimum(_M_root()); _M_rightmost() = _S_maximum(_M_root()); } _M_node_count = x._M_node_count; }` -- the red
+ //   colour store of both branches is hoisted above the test. VC7.1 keeps the tree copy constructor out of line under
+-//   plain `inline` (a 19-byte forwarder, graded), so it is `__forceinline` here.
++//   plain `inline` (a 19-byte forwarder, graded), so stlport/fable_map.h forces it (FABLE_RETAIL_STLP_TREE_COPY_CTOR_BODY).
+ #include "fable_compiler.h"
+-#include <stddef.h>
+-extern "C" void* __cdecl malloc(size_t size);           // 0x00BFEA0E
++#define FABLE_RETAIL_STLP_TREE_COPY_CTOR_BODY
++#define FABLE_RETAIL_STLP_SET_COPY                                       // the declaration; its one body is below
++#include "stlport/fable_map.h"
+ 
+ namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-    allocator(const allocator<_Tp>&) { }
+-    template <class _Tp1> allocator(const allocator<_Tp1>&) { }
+-    _Tp* allocate(size_t __n) { return (_Tp*)malloc(__n * sizeof(_Tp)); }
+-};
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _Tp> struct less {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-    _Tp* allocate(size_t __n) { return _MaybeReboundAlloc::allocate(__n); }
+-};
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;                               // +0x00
+-    _Base_ptr   _M_parent;                              // +0x04
+-    _Base_ptr   _M_left;                                // +0x08
+-    _Base_ptr   _M_right;                               // +0x0C
+-    static _Base_ptr _S_minimum(_Base_ptr __x) { while (__x->_M_left != 0) __x = __x->_M_left; return __x; }
+-    static _Base_ptr _S_maximum(_Base_ptr __x) { while (__x->_M_right != 0) __x = __x->_M_right; return __x; }
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                              // +0x10
+-};
+-template <class _Tp, class _Alloc> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    typedef allocator<_Node> _M_node_allocator_type;
+-    typedef _Alloc allocator_type;
+-    allocator_type get_allocator() const { return allocator_type((const _M_node_allocator_type&)_M_header); }
+-    _Rb_tree_base(const allocator_type& __a) : _M_header(_M_node_allocator_type(__a), (_Node*)0)
+-    {
+-        _M_header._M_data = _M_header.allocate(1);
+-    }
+-    _STLP_alloc_proxy<_Node*, _Node, _M_node_allocator_type> _M_header;   // +0x00
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-public:
+-    typedef _Rb_tree_base<_Value, _Alloc> _Base;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Rb_tree_node<_Value> _Node;
+-    typedef _Node* _Link_type;
+-    typedef size_t size_type;
+-    enum { _S_rb_tree_red = false, _S_rb_tree_black = true };
+-    size_type _M_node_count;                            // +0x04
+-    _Compare  _M_key_compare;                           // +0x08
+-    protected:
+-    _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+-    public:
+-    protected:
+-    _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+-    public:
+-    protected:
+-    _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+-    public:
+-    static _Rb_tree_node_base::_Color_type& _S_color(_Base_ptr __x) { return __x->_M_color; }
+-    static _Link_type _S_minimum(_Link_type __x) { return (_Link_type)_Rb_tree_node_base::_S_minimum(__x); }
+-    static _Link_type _S_maximum(_Link_type __x) { return (_Link_type)_Rb_tree_node_base::_S_maximum(__x); }
+-private:
+-    _Link_type _M_copy(_Link_type __x, _Link_type __p);   // 0x00AD3230
+-public:
+-    private:
+-    void _M_empty_initialize()
+-    {
+-        _S_color(this->_M_header._M_data) = _S_rb_tree_red;   // used to distinguish header from root in iterator.operator++
+-        _M_root() = 0;
+-        _M_leftmost() = this->_M_header._M_data;
+-        _M_rightmost() = this->_M_header._M_data;
+-    }
+-    public:
+-    FABLE_FORCEINLINE _Rb_tree(const _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>& __x)   // inline in every retail set / map copy
+-        : _Base(__x.get_allocator()), _M_node_count(0), _M_key_compare(__x._M_key_compare)
+-    {
+-        if (__x._M_root() == 0)
+-            _M_empty_initialize();
+-        else {
+-            _S_color(this->_M_header._M_data) = _S_rb_tree_red;
+-            _M_root() = _M_copy(__x._M_root(), this->_M_header._M_data);
+-            _M_leftmost() = _S_minimum(_M_root());
+-            _M_rightmost() = _S_maximum(_M_root());
+-        }
+-        _M_node_count = __x._M_node_count;
+-    }
+-};
+-template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
+-class set {
+-public:
+-    typedef _Rb_tree<_Key, _Key, _Identity<_Key>, _Compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;
+-    set(const set<_Key, _Compare, _Alloc>& __x) : _M_t(__x._M_t) { }
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;
+-    map(const map<_Key, _Tp, _Compare, _Alloc>& __x) : _M_t(__x._M_t) { }
+-};
+-template set<unsigned long >::set(const set<unsigned long >&);
+-}
+\ No newline at end of file
++template <class K, class Compare, class A> set<K, Compare, A>::set(const set<K, Compare, A>& x) : _M_t(x._M_t) { }   // STLport 4.6 _set.h
++}
++template std::set<unsigned long>::set(const std::set<unsigned long>&);
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderFromSortList_00baa870.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderFromSortList_00baa870.cpp
+index b734acbc05189ad4a6c08073976287be48e22344..533544522b7bb7f9d7b27ce64f937233bafe64d8 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderFromSortList_00baa870.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_RenderFromSortList_00baa870.cpp
+@@ -119,7 +119,6 @@ namespace NEngineInternal { extern CEngineCamera* GPCamera; }
+ namespace NEngineInternal { extern CEngineLocalDetailGenerator* GPLocalDetailGenerator; }                       // 0x01436E88
+ namespace NEngineInternal { extern CEngineOcclusionManager* GPOcclusionManager; }                               // 0x01436E5C
+ namespace NEngineInternal { extern CEngineBillboardGenerator* GPBillboardGenerator; }   // 0x01436E4C
+-static const double TWO_PI = 6.2831854820251465;
+ 
+ inline IDirect3DDevice9* CShaderRenderManager::GetD3DDevice()
+ {
+@@ -235,7 +234,7 @@ void CEnginePrimitiveManagerRepeatedZSprites::RenderFromSortList(CEngineInternal
+ 
+     CEngineFadeDistance near_fade = primitive.GetTransitionFade();
+     float world_space_radius = mesh_sphere.Radius * 0.01f;
+-    float half_fov = NEngineInternal::GPCamera->PeekHFOV() * (float)(0.5 / TWO_PI);
++    float half_fov = NEngineInternal::GPCamera->PeekHFOV() * (float)(0.5 / (double)6.2831855f);
+     float clip_z = GFCos(half_fov) * (near_fade.FadeBeginDistance - world_space_radius);
+ 
+     NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(0, NEngineInternal::GPCamera->PeekCameraPos(), clip_z);
+diff --git a/rebuild/src/compiled/00/c0/CAnimateThing_SetAsFinished_00c0a860.cpp b/rebuild/src/compiled/00/c0/CAnimateThing_SetAsFinished_00c0a860.cpp
+index 242370b5ca324f096f7e9ceacde55f41baf766a3..260371c8d2e580aad2e05cf9b8cec2f8cc44edef 100644
+--- a/rebuild/src/compiled/00/c0/CAnimateThing_SetAsFinished_00c0a860.cpp
++++ b/rebuild/src/compiled/00/c0/CAnimateThing_SetAsFinished_00c0a860.cpp
+@@ -1,12 +1,13 @@
+-// LHA::CEventPlayOptions::SetLoopCount(int loopCount) -- store Params.LoopCount and set its bit 0x20 in WhichParams
+-// Leaf: ?SetLoopCount@CEventPlayOptions@LHA@@QAEXH@Z
++// LHA::CEventPlayOptions::OverrideLoopCount(int loopCount) -- store Params.LoopCount and set its bit 0x20 in WhichParams
++// Leaf: ?OverrideLoopCount@CEventPlayOptions@LHA@@QAEXH@Z
+ #pragma optimize("s",on)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C0A860, thiscall, `ret 4`: `or byte ptr [ecx+26h],20h`, then the store at +0x48.
+-// Name: descriptive (no PDB holds a method name of LHA); class and members are of Ego_r.pdb. Was CAnimateThing::SetAsFinished, a propagated label.
++// Name (proven): the method list of LHA::CEventPlayOptions in the type records of Ego_r.pdb, Ego_d.pdb and FableWin.pdb; its order is the order of the functions
++//   here (0x00C0A800..0x00C0A8C0), and parameter types, bits and members agree. No PDB has a symbol for it.
+ #define FABLE_RETAIL_LHA_CEVENTPLAYOPTIONS_PARAMSETTERS
+ #include "engine/LHA_CEventPlayOptions.h"
+ 
+-void LHA::CEventPlayOptions::SetLoopCount(int loopCount)
++void LHA::CEventPlayOptions::OverrideLoopCount(int loopCount)
+ {
+     WhichParams |= 0x20;
+     Params.LoopCount = loopCount;
+diff --git a/rebuild/src/compiled/00/c0/CAnimateThing_SetAsFinished_00c0a880.cpp b/rebuild/src/compiled/00/c0/CAnimateThing_SetAsFinished_00c0a880.cpp
+index 9d9aae514a74c504042b2d2dd52b5cfddbb710c5..a9f9ab90bb958a2385cb4b69d55d84eb791ec0fd 100644
+--- a/rebuild/src/compiled/00/c0/CAnimateThing_SetAsFinished_00c0a880.cpp
++++ b/rebuild/src/compiled/00/c0/CAnimateThing_SetAsFinished_00c0a880.cpp
+@@ -1,12 +1,13 @@
+-// LHA::CEventPlayOptions::SetInterruptable(bool interruptable) -- store Params.Interruptable and set its bit 0x80 in WhichParams
+-// Leaf: ?SetInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z
++// LHA::CEventPlayOptions::OverrideInterruptable(bool interruptable) -- store Params.Interruptable and set its bit 0x80 in WhichParams
++// Leaf: ?OverrideInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z
+ #pragma optimize("s",on)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C0A880, thiscall, `ret 4`: `or byte ptr [ecx+26h],80h`, then the store at +0x54.
+-// Name: descriptive (no PDB holds a method name of LHA); class and members are of Ego_r.pdb. Was CAnimateThing::SetAsFinished, a propagated label.
++// Name (proven): the method list of LHA::CEventPlayOptions in the type records of Ego_r.pdb, Ego_d.pdb and FableWin.pdb; its order is the order of the functions
++//   here (0x00C0A800..0x00C0A8C0), and parameter types, bits and members agree. No PDB has a symbol for it.
+ #define FABLE_RETAIL_LHA_CEVENTPLAYOPTIONS_PARAMSETTERS
+ #include "engine/LHA_CEventPlayOptions.h"
+ 
+-void LHA::CEventPlayOptions::SetInterruptable(bool interruptable)
++void LHA::CEventPlayOptions::OverrideInterruptable(bool interruptable)
+ {
+     WhichParams |= 0x80;
+     Params.Interruptable = interruptable;
+diff --git a/rebuild/src/compiled/00/c0/LHACEventPlayOptions_SetFlag16_00c0a8a0.cpp b/rebuild/src/compiled/00/c0/LHACEventPlayOptions_SetFlag16_00c0a8a0.cpp
+index c7c486b96b17da0a5aaa3e3001c06d28728e6bd6..a84dbd045c8ad729f4040adb0d6a60bcacbdd4a6 100644
+--- a/rebuild/src/compiled/00/c0/LHACEventPlayOptions_SetFlag16_00c0a8a0.cpp
++++ b/rebuild/src/compiled/00/c0/LHACEventPlayOptions_SetFlag16_00c0a8a0.cpp
+@@ -1,29 +1,17 @@
+-// LHA::CEventPlayOptions::SetFlag16(unsigned long index, bool set) -- set or clear bit `index` (of 16) in the 16-bit state mask at +0x4c and mark it in the touched mask at +0x2a through the shared __fastcall bit helper
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C0A8A0, length 24 bytes (`ret 8`).
+-// Leaf: ?SetFlag16@CEventPlayOptions@LHA@@QAEXK_N@Z
+-// Naming (sweep1, 2026-10-25): was landed as a global `bool __fastcall IsTurningBody(CTCLook* self, int /*edx*/, void* A,
+-//   char B)` stand-in (the manifest's CTCLook::IsTurningBody is propagated over byte-identical neighbours, as the landed
+-//   twin's comment says); descriptive name. It is the 16-bit twin of the landed CBitMaskPair_00c0a8c0::SetFlag 0x00C0A8C0
+-//   on the same object: the same shape on the neighbouring words (+0x2a / +0x4c beside +0x2c / +0x4e), the 16-bit helper
+-//   SetMaskBit16 0x00C0AEE0 instead of the 8-bit 0x00C0AF00, and the same callers' loops (0x00AABDE4 / 0x00AAC014 next to
+-//   0x00C0A8C0's 0x00AABE27 / 0x00AAC057, each on a stack object). The dummy-edx stand-in is replaced by a plain thiscall
+-//   member (ecx = this, index and flag on the stack).
+-// Callees: SetMaskBit16 @ 0x00C0AEE0 (`__fastcall`: ecx = index, dl = set, stack = the mask, then the touched mask; it
+-// forwards to SetMaskBit 0x00C0AE70 with a bit count of 16, which ORs `1 << index` into the touched mask -- the SECOND
+-// stack word, here +0x2a -- and sets or clears it in the FIRST, here +0x4c).
+-// Shape: a member forwarding to a `__fastcall` free function -- the byte argument goes to dl, the member addresses are
+-// pushed right to left (+0x2a first), and the index is re-read into ecx after the pushes.
+-// Naming (agentNF31, 2026-11-12): class respelled CBitMaskPair_00c0a8c0 -> LHA::CEventPlayOptions (Ego_r struct_layouts_egor:
+-//   WhichGainSendFaders +0x2a, WhichPitchSendFaders +0x2c, Params (+0x30) GainSendFaders +0x4c / PitchSendFaders +0x4e = the
+-//   words this body passes; both callers build the object with ??0CEventPlayOptions@LHA@@QAE@XZ 0x00C0A790 and the landed
+-//   caller 0x00AABD50 already binds this spelling through engine/LHA_CEventPlayOptions.h). Method name stays descriptive
+-//   (no PDB carries LHA member functions).
++// LHA::CEventPlayOptions::OverrideGainFaderSend(unsigned int index, bool set) -- set or clear bit `index` (of 16) in Params.GainSendFaders (+0x4c) and mark it as given in WhichGainSendFaders (+0x2a)
++// Leaf: ?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0A8A0, 24 bytes, thiscall, `ret 8`.
++// Name (proven): the method list of LHA::CEventPlayOptions in the type records of Ego_r.pdb, Ego_d.pdb and FableWin.pdb; its order is the order of the functions
++//   here (0x00C0A800..0x00C0A8C0), and parameter types, bits and members agree. No PDB has a symbol for it.
++// Callee: SetMaskBit16 0x00C0AEE0 (`__fastcall`: ecx = index, dl = set, stack = the mask, then the touched mask); it forwards to SetMaskBit 0x00C0AE70 with a bit
++//   count of 16, which ORs `1 << index` into the touched mask and sets or clears it in the mask.
++// Callers: CSoundEmitterLH::PlaySoundEvent 0x00AABD50 and ::PlaySample 0x00AABF60, one call for every send fader.
+ #define FABLE_RETAIL_LHA_CEVENTPLAYOPTIONS_SENDFADERS
+ #include "engine/LHA_CEventPlayOptions.h"
+ 
+ void __fastcall SetMaskBit16(unsigned long index, bool set, unsigned short* pMask, unsigned short* pTouched);   // 0x00C0AEE0
+ 
+-void LHA::CEventPlayOptions::SetFlag16(unsigned long index, bool set)
++void LHA::CEventPlayOptions::OverrideGainFaderSend(unsigned int index, bool set)
+ {
+     SetMaskBit16(index, set, &Params.GainSendFaders, &WhichGainSendFaders);
+ }
+diff --git a/rebuild/src/compiled/00/c0/LHACEventPlayOptions_SetFlag_00c0a8c0.cpp b/rebuild/src/compiled/00/c0/LHACEventPlayOptions_SetFlag_00c0a8c0.cpp
+index abab8ebd7c2aa73fc1aff901489d29b4513b9995..e7ab4e335deb82c67592d12b16ecafa3c6a4d461 100644
+--- a/rebuild/src/compiled/00/c0/LHACEventPlayOptions_SetFlag_00c0a8c0.cpp
++++ b/rebuild/src/compiled/00/c0/LHACEventPlayOptions_SetFlag_00c0a8c0.cpp
+@@ -1,28 +1,17 @@
+-// LHA::CEventPlayOptions::SetFlag(unsigned long index, bool set) -- set or clear bit `index` (of 8) in the 16-bit state mask at +0x4e and mark it in the touched mask at +0x2c through the shared __fastcall bit helper
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C0A8C0, length 24 bytes.
+-// Leaf: ?SetFlag@CEventPlayOptions@LHA@@QAEXK_N@Z
+-// Vendor naming wave V1 (one address, one name): 0x00C0AF00 ?SetMaskBit8@@YIXK_NPAG1@Z (was ?SetMaskBit8_00c0af00@@YIXK_NPAG1@Z)
+-// Callees: the __fastcall helper @ 0x00C0AF00 (ecx = index, dl = set, stack = the mask, then the touched mask; it
+-// forwards to SetMaskBit 0x00C0AE70 with a bit count of 8, which ORs `1 << index` into the touched mask -- the SECOND
+-// stack word, here +0x2c -- and sets or clears it in the FIRST stack word, here +0x4e). The chunk label
+-// "CTCLook::IsTurningBody" is propagated over byte-identical neighbours (its twin 0x00C0A8A0 uses +0x4c / +0x2a and the
+-// 0x00C0AEE0 helper); the callers (0x00AABE27 / 0x00AAC057) loop over bit indices with a stack object, so the class is
+-// named by address. Shape: a `__fastcall` member forwarding to a `__fastcall` free function -- the byte argument goes to
+-// dl, the member addresses are pushed right to left (+0x2c first), and the index is re-read into ecx after the pushes.
+-// Fix (sweep1, 2026-10-25): the mask roles were swapped in the comments and member names (FINDINGS chunk 431); the
+-// bytes push +0x2c (the helper's OR-only touched word) first and +0x4e (the set/cleared word) second, as the landed
+-// SetMaskBit 0x00C0AE70 reads them.
+-// Naming (agentNF31, 2026-11-12): class respelled CBitMaskPair_00c0a8c0 -> LHA::CEventPlayOptions (Ego_r struct_layouts_egor:
+-//   WhichGainSendFaders +0x2a, WhichPitchSendFaders +0x2c, Params (+0x30) GainSendFaders +0x4c / PitchSendFaders +0x4e = the
+-//   words this body passes; both callers build the object with ??0CEventPlayOptions@LHA@@QAE@XZ 0x00C0A790 and the landed
+-//   caller 0x00AABD50 already binds this spelling through engine/LHA_CEventPlayOptions.h). Method name stays descriptive
+-//   (no PDB carries LHA member functions).
++// LHA::CEventPlayOptions::OverridePitchFaderSend(unsigned int index, bool set) -- set or clear bit `index` (of 8) in Params.PitchSendFaders (+0x4e) and mark it as given in WhichPitchSendFaders (+0x2c)
++// Leaf: ?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0A8C0, 24 bytes, thiscall, `ret 8`.
++// Name (proven): the method list of LHA::CEventPlayOptions in the type records of Ego_r.pdb, Ego_d.pdb and FableWin.pdb; its order is the order of the functions
++//   here (0x00C0A800..0x00C0A8C0), and parameter types, bits and members agree. No PDB has a symbol for it.
++// Callee: SetMaskBit8 0x00C0AF00 (`__fastcall`: ecx = index, dl = set, stack = the mask, then the touched mask); it forwards to SetMaskBit 0x00C0AE70 with a bit
++//   count of 8, which ORs `1 << index` into the touched mask and sets or clears it in the mask.
++// Callers: CSoundEmitterLH::PlaySoundEvent 0x00AABD50 and ::PlaySample 0x00AABF60, one call for every send fader.
+ #define FABLE_RETAIL_LHA_CEVENTPLAYOPTIONS_SENDFADERS
+ #include "engine/LHA_CEventPlayOptions.h"
+ 
+ void __fastcall SetMaskBit8(unsigned long index, bool set, unsigned short* pMask, unsigned short* pTouched);   // 0x00C0AF00
+ 
+-void LHA::CEventPlayOptions::SetFlag(unsigned long index, bool set)
++void LHA::CEventPlayOptions::OverridePitchFaderSend(unsigned int index, bool set)
+ {
+     SetMaskBit8(index, set, &Params.PitchSendFaders, &WhichPitchSendFaders);
+ }
+diff --git a/rebuild/src/compiled/00/c2/CDateAndTime_CDateAndTime_00c2d0c0.cpp b/rebuild/src/compiled/00/c2/CDateAndTime_CDateAndTime_00c2d0c0.cpp
+index af3f82a8e50f5cc89181865af947bea8d7c518f4..62b6756f74bc3b2edd61c1038c837d5d9415bdcf 100644
+--- a/rebuild/src/compiled/00/c2/CDateAndTime_CDateAndTime_00c2d0c0.cpp
++++ b/rebuild/src/compiled/00/c2/CDateAndTime_CDateAndTime_00c2d0c0.cpp
+@@ -1,21 +1,9 @@
+-// Leaf: ?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z
+-// Name: StoreMembersReturnThis_00c2d0c0 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (StoreMembersReturnThis) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?Init@T@@QAEPAU1@HH@Z was a shared catalog label, also
+-//   defined at 0x0045036F, 0x0074F4B0, 0x00C1EE00, 0x00C38330, 0x00F285C0, 0x00F28E00 and 2 more. Callers resolve through the alias table: they keep their spelling (??0CDiceSeedPair@@QAE@JJ@Z), which only this address
+-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Store both stack arguments at this+0 / this+4 and return `this`.
+-// __fastcall this=ecx (ret 8).
+-struct T {
+-    int first;
+-    int second;
+-    T* StoreMembersReturnThis_00c2d0c0(int a, int b);
+-};
+-T* T::StoreMembersReturnThis_00c2d0c0(int a, int b) {
+-    this->first = a;
+-    this->second = b;
+-    return this;
+-}
+\ No newline at end of file
++// CAtmosLimits::CAtmosLimits(long first, long second) -- stores the two counters
++// Leaf: ??0CAtmosLimits@@QAE@JJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D0C0, 18 bytes, thiscall, `ret 8`, returns this.
++// Identity: a constructor. Its only caller, the constructor of the atmosphere system 0x00C14E40, builds the member at +0x70 with (0, limit); the first counter is the one that
++//   0x00C14DD0 counts up at every step of the system.
++// Name: descriptive. libpk is in no PDB name set and has no RTTI; libpk/CSoundAtmos.h declares the class.
++#include "libpk/CSoundAtmos.h"
++
++CAtmosLimits::CAtmosLimits(long first, long second) : m_first(first), m_second(second) { }
+diff --git a/rebuild/src/compiled/00/cb/global_GetRandomPositionInsideRadius_00cbe693.cpp b/rebuild/src/compiled/00/cb/global_GetRandomPositionInsideRadius_00cbe693.cpp
+index 8e72c3c6961b3ed43d732f268e7f4900c1b103e2..994b6211e2e66c1a5717a16814ebec7305ce8efb 100644
+--- a/rebuild/src/compiled/00/cb/global_GetRandomPositionInsideRadius_00cbe693.cpp
++++ b/rebuild/src/compiled/00/cb/global_GetRandomPositionInsideRadius_00cbe693.cpp
+@@ -16,7 +16,6 @@
+ #pragma optimize("s", on)
+ #include <math.h>
+ #pragma intrinsic(sin, cos)
+-static const float TWO_PI = 6.2831855f;
+ class C3DVector {
+ public:
+     float X, Y, Z;
+@@ -26,10 +25,10 @@ public:
+     // Ego_r.pdb ?InitialiseFromAngles@C3DVector@@QAEABV1@MMM@Z: angles in turns, length
+     FABLE_FORCEINLINE const C3DVector& InitialiseFromAngles(float angleXY, float angleYZ, float length)
+     {
+-        float cosYZ = (float)cos(angleYZ * (double)TWO_PI);
+-        X = (float)(sin(angleXY * (double)TWO_PI) * (cosYZ * length));
+-        Y = (float)(cos(angleXY * (double)TWO_PI) * (cosYZ * length));
+-        Z = (float)(sin(angleYZ * (double)TWO_PI) * length);
++        float cosYZ = (float)cos(angleYZ * (double)6.2831855f);
++        X = (float)(sin(angleXY * (double)6.2831855f) * (cosYZ * length));
++        Y = (float)(cos(angleXY * (double)6.2831855f) * (cosYZ * length));
++        Z = (float)(sin(angleYZ * (double)6.2831855f) * length);
+         return *this;
+     }
+ };
+diff --git a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCKickedChicken_Main_00e64210.cpp b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCKickedChicken_Main_00e64210.cpp
+index fb67459a4e8194d08d9ed244da536b5ed5f7bb89..c7b0b67c12b9330b967e204a87751e68b1866982 100644
+--- a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCKickedChicken_Main_00e64210.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScriptCKickedChicken_Main_00e64210.cpp
+@@ -14,12 +14,12 @@
+ //   CCharString 0x0099EBF0 / ~ 0x0099EAE0, _CIacos 0x00BFEBA2 (intrinsic acos; cos is the inline fcos),
+ //   CScriptGameResourceObjectScriptedThingBase::IsValid 0x00CD23B9 / Release 0x00CD2770; Game slots 6/60/455/690 (GetPos via the thing,
+ //   MsgIsKicked, EntityGetShotStrikePos, PlaySoundOnThing). Constants: 0.0f, 1.0f, -1.0f, DELTA_NOTIONAL_ZERO 0x0129BA3C,
+-//   INV_TWO_PI 0x01237F08 (float), 0.5f 0x0122F59C, TWO_PI 0x0124F2B8 (double) -- fltchk pairs every one.
++//   INV_TWO_PI 0x01237F08 (float), 0.5f 0x0122F59C, (double)6.2831855f 0x0124F2B8 (double) -- fltchk pairs every one.
+ // Layout: CKickedChicken ParentClass +0x14, PMasterData +0x18 (local class model, as the landed CKickedChicken siblings); parent
+ //   engine/NScript_CV_ChickenKickingScript.h: DistanceBand, FinalSector (+0x4c in this function's store), ChickenLanded, seh_Chicken.
+ // Shape: the landing wait is `bool landed; while (!landed)` with an if / else-if setting the flag (a while(true)+break rotates the loop);
+ //   the foul / hero copies use the implicit operator= so all three floats are stored; the angle dot is a running sum Z, Y, X; acos * INV_
+-//   TWO_PI and * 0.5f stay separate statements (a literal product folds into one constant); ++sector is its own statement.
++//   (double)6.2831855f and * 0.5f stay separate statements (a literal product folds into one constant); ++sector is its own statement.
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_CCHARSTRING
+ #include "engine/EHeroAbility.h"
+@@ -53,7 +53,6 @@ CCharString __fastcall GFIntToCharString(long);                         // 0x009
+ CCharString __fastcall operator+(const char*, const CCharString&);      // 0x0099F690
+ float __fastcall GetDistanceBetweenThings(const CScriptThing& a, const CScriptThing& b);              // 0x00CBE512
+ float __fastcall GetDistanceBetweenThingAndPosition(const CScriptThing& thing, const C3DVector& pos); // 0x00CBE551
+-static const float TWO_PI = 6.2831855f;
+ static const float INV_TWO_PI = 0.15915494f;
+ inline CScriptThing::~CScriptThing() { }
+ // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+@@ -148,7 +147,7 @@ void CV_ChickenKickingScript::CKickedChicken::Main()
+                     else if (angle > 1.0f) angle = 1.0f;
+                     angle = 0.5f * ((float)acos(angle) * INV_TWO_PI);
+                     a.Rotate(C3DVector(0.0f, 0.0f, 1.0f), angle);
+-                    if (direction.Dot(a) > cos(angle * (double)TWO_PI))
++                    if (direction.Dot(a) > cos(angle * (double)6.2831855f))
+                         ParentClass->FinalSector = sector;
+                 }
+                 ++sector;
+diff --git a/rebuild/tests/00/6d/global_FUN006d4d00_006d4d00_test.cpp b/rebuild/tests/00/6d/global_FUN006d4d00_006d4d00_test.cpp
+index 7cb55b1dd7e3b769951589e669dcb65cc8a04670..df5a86db7950edfa75cc8466b1a76f82df3cd894 100644
+--- a/rebuild/tests/00/6d/global_FUN006d4d00_006d4d00_test.cpp
++++ b/rebuild/tests/00/6d/global_FUN006d4d00_006d4d00_test.cpp
+@@ -1,15 +1,16 @@
+-#include <cstdio>
+-// Behaviour test for 006d4d00: the typed intelligent-pointer accessor returns GetPItem() cast to CThing*.
+-class CThing { public: int id; };
+-struct CBaseIntelligentPointer { void* PData; void* GetPItem() const { return PData; } };
+-struct CIntelligentPointer_CThing : CBaseIntelligentPointer { CThing* Get() const { return (CThing*)GetPItem(); } };
++// Behaviour test of 0x006D4D00 CIntelligentPointer<CThingAICreature>::Get, run on the row's own object: it returns what GetPItem of the same pointer returns.
++// The object calls CBaseIntelligentPointer::GetPItem; the test defines it and records the object it is called on.
++#include <stdio.h>
++class CBaseObject { public: int Id; };
++class CThingAICreature;
++class CBaseIntelligentPointer { public: void* Table; CBaseObject* Item; CBaseObject* GetPItem() const; };
++template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public: T* Get() const; };
++static const void* g_on; static int g_calls;
++CBaseObject* CBaseIntelligentPointer::GetPItem() const { g_on = this; ++g_calls; return Item; }
+ int main()
+ {
+-    CThing t; t.id = 7;
+-    CIntelligentPointer_CThing p; p.PData = &t;
+-    int ok = (p.Get() == &t && p.Get()->id == 7);
+-    p.PData = 0; ok = ok && (p.Get() == 0);
+-    if (!ok) { std::printf("006d4d00_TEST FAIL\n"); return 1; }
+-    std::printf("006d4d00_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    CBaseObject a, b; CIntelligentPointer<CThingAICreature> p[2]; p[0].Table = p[1].Table = 0; p[0].Item = &a; p[1].Item = &b;
++    bool ok = (void*)p[0].Get() == &a && g_on == &p[0] && (void*)p[1].Get() == &b && g_on == &p[1];
++    p[0].Item = 0; ok = ok && p[0].Get() == 0 && g_on == &p[0] && g_calls == 3 && p[1].Item == &b;
++    printf(ok ? "006d4d00_TEST PASS\n" : "006d4d00_TEST FAIL\n"); return !ok;
++}
+diff --git a/rebuild/tests/00/a9/stdmap_map_00a96e40_test.cpp b/rebuild/tests/00/a9/stdmap_map_00a96e40_test.cpp
+index ba4a6d2216fe29c9ae3d84e2655212bae7847f75..d872818da10f8a62290107c45564c0359e64e1c5 100644
+--- a/rebuild/tests/00/a9/stdmap_map_00a96e40_test.cpp
++++ b/rebuild/tests/00/a9/stdmap_map_00a96e40_test.cpp
+@@ -1,56 +1,71 @@
+-// behaviour test for 0x00A96E40 map<unsigned long, long> copy constructor: the copy gets its own header (red, parent = the copied root), an empty source gives root 0 and leftmost = rightmost = header, a non-empty one is cloned node by node with leftmost / rightmost at the copy's minimum / maximum, and the node count is copied
+-#include <cstdio>
+-#include <cstdlib>
+-struct Node { bool color; Node* parent; Node* left; Node* right; int key; };
+-struct Tree { Node* header; unsigned int count; };
+-static int gClones = 0;
+-static Node* Clone(Node* x) { Node* t = (Node*)std::malloc(sizeof(Node)); *t = *x; t->left = 0; t->right = 0; ++gClones; return t; }
+-static Node* Copy(Node* x, Node* p)                      // STLport _M_copy
++// Behaviour test of 0x00A96E40, the copy constructor of std::map<unsigned long, long>, run on the row's own object.
++// The object calls malloc and the tree's _M_copy; the test defines _M_copy (it clones the nodes and records its two arguments) and checks the new header: its
++// colour, the copied root under it, the first and the last node, the count. An empty source gives root 0 and a header that points to itself.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <new>
++namespace std {
++template <class T> struct less { };
++template <class T> class allocator { };
++template <class A, class B> struct pair { A first; B second; };
++template <class T> struct _Identity { };
++template <class P> struct _Select1st { };
++template <class V> struct _Rb_tree_node { bool color; _Rb_tree_node* parent; _Rb_tree_node* left; _Rb_tree_node* right; V value; };
++template <class K, class V, class KoV, class C, class A> class _Rb_tree {
++public:
++    _Rb_tree_node<V>* header; unsigned int count;
++private:
++    _Rb_tree_node<V>* _M_copy(_Rb_tree_node<V>* x, _Rb_tree_node<V>* p);          // the row calls it; defined below
++};
++template <class K, class T, class C = less<K>, class A = allocator<pair<const K, T> > > class map {
++public:
++    map(const map& x);                                                            // the row
++    _Rb_tree<K, pair<const K, T>, _Select1st<pair<const K, T> >, C, A> tree;
++};
++}
++typedef std::pair<const unsigned long, long> Value;
++typedef std::_Rb_tree_node<Value> Node;
++typedef std::_Rb_tree<unsigned long, Value, std::_Select1st<Value>, std::less<unsigned long>, std::allocator<Value> > Tree;
++typedef std::map<unsigned long, long> Container;
++
++static int g_copies, g_clones, g_fail; static Node* g_from; static Node* g_under;
++static void Check(bool ok, const char* what) { if (!ok) { ++g_fail; printf("FAIL %s\n", what); } }
++static Node* Clone(Node* x, Node* parent)
++{
++    if (!x) return 0;
++    Node* n = (Node*)malloc(sizeof(Node)); memcpy(n, x, sizeof(Node)); ++g_clones;
++    n->parent = parent; n->left = Clone(x->left, n); n->right = Clone(x->right, n); return n;
++}
++template <> Node* Tree::_M_copy(Node* x, Node* p) { ++g_copies; g_from = x; g_under = p; return Clone(x, p); }
++
++static Node* Make(long key, Node* l, Node* r)
+ {
+-    Node* top = Clone(x);
+-    top->parent = p;
+-    if (x->right) top->right = Copy(x->right, top);
+-    p = top; x = x->left;
+-    while (x != 0) {
+-        Node* y = Clone(x);
+-        p->left = y; y->parent = p;
+-        if (x->right) y->right = Copy(x->right, y);
+-        p = y; x = x->left;
+-    }
+-    return top;
++    Node* n = (Node*)calloc(1, sizeof(Node)); n->color = true; *(long*)&n->value.first = key; n->value.second = -key; n->left = l; n->right = r;
++    if (l) l->parent = n; if (r) r->parent = n; return n;
+ }
+-static void CopyConstruct(Tree* self, const Tree& x)
++static void Case(Node* root, unsigned int count, long first, long last)
+ {
+-    self->header = 0;
+-    self->header = (Node*)std::malloc(sizeof(Node));
+-    self->count = 0;
+-    Node* h = self->header;
+-    h->color = false;
+-    if (x.header->parent == 0) { h->parent = 0; h->left = h; h->right = h; }
+-    else {
+-        h->parent = Copy(x.header->parent, h);
+-        Node* m = h->parent; while (m->left) m = m->left; h->left = m;
+-        m = h->parent; while (m->right) m = m->right; h->right = m;
+-    }
+-    self->count = x.count;
++    Node* h = (Node*)calloc(1, sizeof(Node)); h->parent = root; h->left = h->right = (Node*)0x5A5A5A5A; if (root) root->parent = h;
++    union { double align; char raw[sizeof(Tree) + 16]; } from, to; memset(&from, 0xC5, sizeof from); memset(&to, 0xC5, sizeof to);
++    Tree& s = *(Tree*)from.raw; Tree& d = *(Tree*)to.raw; s.header = h; s.count = count; g_copies = g_clones = 0; g_from = g_under = 0;
++    new (to.raw) Container(*(const Container*)from.raw);
++    Check(d.header != h && d.count == count, "own header, the same count");
++    Check(d.header->color == false, "the header is red");
++    Check(s.header == h && s.count == count && h->parent == root, "the source is unchanged");
++    Check((unsigned char)to.raw[12] == 0xC5 || sizeof(Tree) > 8, "nothing behind the object");
++    if (!root) { Check(g_copies == 0 && d.header->parent == 0 && d.header->left == d.header && d.header->right == d.header, "empty source"); return; }
++    Check(g_copies == 1 && g_from == root && g_under == d.header, "_M_copy(root of the source, new header)");
++    Check(d.header->parent && d.header->parent != root && d.header->parent->parent == d.header, "root under the new header");
++    Check(d.header->left->value.first == (unsigned long)first && d.header->right->value.first == (unsigned long)last, "first and last node");
++    Check(d.header->left != root && d.header->right != root || count == 1, "the nodes are the copies");
+ }
+-static Node* Mk(int k, Node* l, Node* r) { Node* n = (Node*)std::malloc(sizeof(Node)); n->color = true; n->key = k; n->left = l; n->right = r; n->parent = 0; if (l) l->parent = n; if (r) r->parent = n; return n; }
+-static int Same(Node* a, Node* b) { if (!a || !b) return a == b; return a != b && a->key == b->key && Same(a->left, b->left) && Same(a->right, b->right); }
+ int main()
+ {
+-    int fails = 0;
+-    Tree src, cp, e, ce;
+-    Node* root = Mk(50, Mk(20, Mk(10, 0, 0), Mk(30, 0, 0)), Mk(80, 0, Mk(90, 0, 0)));
+-    src.header = (Node*)std::malloc(sizeof(Node)); src.header->parent = root; root->parent = src.header; src.count = 6;
+-    CopyConstruct(&cp, src);
+-    if (cp.header == src.header || cp.count != 6 || gClones != 6) fails |= 1;
+-    if (!Same(cp.header->parent, root) || cp.header->parent->parent != cp.header) fails |= 2;
+-    if (cp.header->left->key != 10 || cp.header->right->key != 90 || cp.header->color != false) fails |= 4;
+-    e.header = (Node*)std::malloc(sizeof(Node)); e.header->parent = 0; e.count = 0;
+-    gClones = 0;
+-    CopyConstruct(&ce, e);
+-    if (ce.header->parent != 0 || ce.header->left != ce.header || ce.header->right != ce.header || ce.count != 0 || gClones != 0) fails |= 8;
+-    if (fails) { std::printf("00a96e40_TEST FAIL %d\n", fails); return 1; }
+-    std::printf("00a96e40_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    Case(0, 0, 0, 0);
++    Case(Make(7, 0, 0), 1, 7, 7);
++    Case(Make(50, Make(20, Make(10, 0, 0), Make(30, 0, 0)), Make(80, 0, Make(90, 0, 0))), 6, 10, 90);
++    Case(Make(5, 0, Make(6, 0, Make(8, Make(7, 0, 0), 0))), 4, 5, 8);
++    Case(Make(9, Make(3, 0, Make(4, 0, 0)), 0), 3, 3, 9);
++    printf(g_fail ? "00a96e40_TEST FAIL\n" : "00a96e40_TEST PASS\n"); return g_fail != 0;
++}
+diff --git a/rebuild/tests/00/aa/CSoundEmitterLH_PlaySample_00aabf60_test.cpp b/rebuild/tests/00/aa/CSoundEmitterLH_PlaySample_00aabf60_test.cpp
+index 71f0f7e79ed671cbfc070b20ff67d1c5d61ece1a..2fc0069998a9617b5297f1ce6fbc1d8d36fab12c 100644
+--- a/rebuild/tests/00/aa/CSoundEmitterLH_PlaySample_00aabf60_test.cpp
++++ b/rebuild/tests/00/aa/CSoundEmitterLH_PlaySample_00aabf60_test.cpp
+@@ -5,7 +5,7 @@
+ // (0x00AAC0B7); manager SoundEnabled +0x24 (0x00AABF77), sound system +0x40 (0x00AABF6C), head vector +0x74 (0x00AAC072); bank's
+ // engine bank +0x10 (0x00AAC0C5); CSoundInit Pitch +0x04, NoPlays +0x0C, GainFaderBits +0x14, PitchFaderBits +0x18, OverrideID +0x1C.
+ // The out-of-line callees are provided here with retail's semantics: LHA::CEventPlayOptions ctor 0x00C0A790 (every default it stores),
+-// SetLoopCount 0x00C0A860 (WhichParams |= 0x20, +0x48), SetInterruptable 0x00C0A880 (|= 0x80, +0x54), SetFlag16 0x00C0A8A0 / SetFlag
++// OverrideLoopCount 0x00C0A860 (WhichParams |= 0x20, +0x48), OverrideInterruptable 0x00C0A880 (|= 0x80, +0x54), OverrideGainFaderSend 0x00C0A8A0 / OverridePitchFaderSend
+ // 0x00C0A8C0 (through 0x00C0AE70: an index >= 16 / 8 is ignored, else the bit goes into the touched word and the value word); the
+ // interface slots (system slot 6, engine bank slot 4, event manager slots 14 / 16) are __fastcall functions with an unused edx.
+ // Every callee logs an event; an independent reference model predicts the event list, every argument and receiver, the full
+@@ -40,10 +40,10 @@ class CEventPlayOptions {
+ public:
+     unsigned char raw[0x5C];
+     CEventPlayOptions();
+-    void SetLoopCount(int loopCount);
+-    void SetInterruptable(bool interruptable);
+-    void SetFlag16(unsigned long index, bool set);
+-    void SetFlag(unsigned long index, bool set);
++    void OverrideLoopCount(int loopCount);
++    void OverrideInterruptable(bool interruptable);
++    void OverrideGainFaderSend(unsigned int index, bool set);
++    void OverridePitchFaderSend(unsigned int index, bool set);
+ };
+ }
+ 
+@@ -80,10 +80,10 @@ static void MaskBit(unsigned char* p, unsigned long index, bool set, int maskOff
+ }
+ 
+ LHA::CEventPlayOptions::CEventPlayOptions() { OptDefaults(raw); Log('C', (long)this); }
+-void LHA::CEventPlayOptions::SetLoopCount(int n) { raw[0x26] |= 0x20; W32(raw, 0x48, (unsigned long)n); Log('L', (long)this, n); }
+-void LHA::CEventPlayOptions::SetInterruptable(bool v) { raw[0x26] |= 0x80; raw[0x54] = v; Log('I', (long)this, v); }
+-void LHA::CEventPlayOptions::SetFlag16(unsigned long i, bool v) { MaskBit(raw, i, v, 0x4C, 0x2A, 16); Log('G', (long)this, (long)i, v); }
+-void LHA::CEventPlayOptions::SetFlag(unsigned long i, bool v) { MaskBit(raw, i, v, 0x4E, 0x2C, 8); Log('P', (long)this, (long)i, v); }
++void LHA::CEventPlayOptions::OverrideLoopCount(int n) { raw[0x26] |= 0x20; W32(raw, 0x48, (unsigned long)n); Log('L', (long)this, n); }
++void LHA::CEventPlayOptions::OverrideInterruptable(bool v) { raw[0x26] |= 0x80; raw[0x54] = v; Log('I', (long)this, v); }
++void LHA::CEventPlayOptions::OverrideGainFaderSend(unsigned int i, bool v) { MaskBit(raw, i, v, 0x4C, 0x2A, 16); Log('G', (long)this, (long)i, v); }
++void LHA::CEventPlayOptions::OverridePitchFaderSend(unsigned int i, bool v) { MaskBit(raw, i, v, 0x4E, 0x2C, 8); Log('P', (long)this, (long)i, v); }
+ 
+ static const long QMAGIC = 0x51515151;
+ static int g_liveQueries;
+@@ -251,9 +251,9 @@ int main()
+     c = base; c.attached = true; Run(c, 12);
+     c = base; c.overrideId = 0; Run(c, 13);                           // override 0 is used (only -1 means none)
+     c = base; c.overrideId = -2; Run(c, 14);
+-    c = base; c.gainBits = 0x80018001ul; Run(c, 15);                  // bits 16 and 31 are found but ignored by SetFlag16
++    c = base; c.gainBits = 0x80018001ul; Run(c, 15);                  // bits 16 and 31 are found but ignored by OverrideGainFaderSend
+     c = base; c.gainBits = 0xFFFFul; Run(c, 16);
+-    c = base; c.gainBits = 0; c.pitchBits = 0x80000000ul; Run(c, 17); // the pitch loop: one ignored SetFlag(-1)
++    c = base; c.gainBits = 0; c.pitchBits = 0x80000000ul; Run(c, 17); // the pitch loop: one ignored OverridePitchFaderSend(-1)
+     c = base; c.pitchBits = 0x80000000ul; c.gainBits = 0x30; Run(c, 18);
+     c = base; c.findRet = -1; c.playRet = 3; Run(c, 19);              // not in the engine bank: a sample query (group 0)
+     c = base; c.findRet = -2; c.playRet = 0; Run(c, 20);              // handle 0 is tracked
+diff --git a/rebuild/tests/00/aa/CSoundEmitterLH_PlaySoundEvent_00aabd50_test.cpp b/rebuild/tests/00/aa/CSoundEmitterLH_PlaySoundEvent_00aabd50_test.cpp
+index 416490518f5dbb0ddf6cc578f717a2ffad094109..7b3090a051d44f9f239ae2b11dd5f2b780caea6b 100644
+--- a/rebuild/tests/00/aa/CSoundEmitterLH_PlaySoundEvent_00aabd50_test.cpp
++++ b/rebuild/tests/00/aa/CSoundEmitterLH_PlaySoundEvent_00aabd50_test.cpp
+@@ -1,7 +1,7 @@
+ #include <cstdio>
+ // Behaviour model of CSoundEmitterLH::PlaySoundEvent 0x00AABD50: option building and the play / track decision.
+ // The send-fader setters are modelled through SetMaskBit 0x00C0AE70 as retail runs it: `cmp ecx,count ; jae` ignores an
+-// index >= the bit count (16 for SetFlag16 0x00C0A8A0, 8 for SetFlag 0x00C0A8C0), else ORs the bit into the touched word and
++// index >= the bit count (16 for OverrideGainFaderSend 0x00C0A8A0, 8 for OverridePitchFaderSend 0x00C0A8C0), else ORs the bit into the touched word and
+ // sets it in the state word. Shl1 is x86 `shl r32,cl` (count taken mod 32), which retail uses for every `1 << bit`.
+ struct Vec { float X, Y, Z; };
+ struct Options { unsigned int EmitterId; float Pitch; bool Is3D; Vec Pos; bool HeadRelative;
+@@ -55,7 +55,7 @@ int main()
+     bool ok = true;
+     if (Play(e, false, init, false) != 5 || e.tracked != 1 || !e.Playing) ok = false;
+     if (e.last.Gain != 5 || e.last.WhichGain != 5 || e.last.Pitch != 0.5f || !e.last.Is3D || e.last.Pos.X != 4 || e.last.EmitterId != 7) ok = false;
+-    // Pitch-fader branch: the hoisted index is -1, SetFlag ignores it, and `1 << -1` is bit 31 -- so the loop ends only for
++    // Pitch-fader branch: the hoisted index is -1, OverridePitchFaderSend ignores it, and `1 << -1` is bit 31 -- so the loop ends only for
+     // bit 31 (any other mask spins forever in retail); no pitch fader bit is ever set.
+     init.PitchFaderBits = 0x80000000ul; init.GainFaderBits = 0x8002;
+     if (Play(e, false, init, false) != 5 || e.last.PitchF != 0 || e.last.WhichPitch != 0 || e.last.Gain != 0x8002 || e.last.WhichGain != 0x8002) ok = false;
+diff --git a/rebuild/tests/00/ad/stdset_set_00ad3a10_test.cpp b/rebuild/tests/00/ad/stdset_set_00ad3a10_test.cpp
+index a6c44b37233e6d000359bda8f16386b0c3b155b0..cb5b2822b53ac9f8c10650fc4512a0de53f2ebf1 100644
+--- a/rebuild/tests/00/ad/stdset_set_00ad3a10_test.cpp
++++ b/rebuild/tests/00/ad/stdset_set_00ad3a10_test.cpp
+@@ -1,56 +1,71 @@
+-// behaviour test for 0x00AD3A10 set<unsigned long> copy constructor: the copy gets its own header (red, parent = the copied root), an empty source gives root 0 and leftmost = rightmost = header, a non-empty one is cloned node by node with leftmost / rightmost at the copy's minimum / maximum, and the node count is copied
+-#include <cstdio>
+-#include <cstdlib>
+-struct Node { bool color; Node* parent; Node* left; Node* right; int key; };
+-struct Tree { Node* header; unsigned int count; };
+-static int gClones = 0;
+-static Node* Clone(Node* x) { Node* t = (Node*)std::malloc(sizeof(Node)); *t = *x; t->left = 0; t->right = 0; ++gClones; return t; }
+-static Node* Copy(Node* x, Node* p)                      // STLport _M_copy
++// Behaviour test of 0x00AD3A10, the copy constructor of std::set<unsigned long>, run on the row's own object.
++// The object calls malloc and the tree's _M_copy; the test defines _M_copy (it clones the nodes and records its two arguments) and checks the new header: its
++// colour, the copied root under it, the first and the last node, the count. An empty source gives root 0 and a header that points to itself.
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <new>
++namespace std {
++template <class T> struct less { };
++template <class T> class allocator { };
++template <class A, class B> struct pair { A first; B second; };
++template <class T> struct _Identity { };
++template <class P> struct _Select1st { };
++template <class V> struct _Rb_tree_node { bool color; _Rb_tree_node* parent; _Rb_tree_node* left; _Rb_tree_node* right; V value; };
++template <class K, class V, class KoV, class C, class A> class _Rb_tree {
++public:
++    _Rb_tree_node<V>* header; unsigned int count;
++private:
++    _Rb_tree_node<V>* _M_copy(_Rb_tree_node<V>* x, _Rb_tree_node<V>* p);          // the row calls it; defined below
++};
++template <class K, class C = less<K>, class A = allocator<K> > class set {
++public:
++    set(const set& x);                                                            // the row
++    _Rb_tree<K, K, _Identity<K>, C, A> tree;
++};
++}
++typedef unsigned long Value;
++typedef std::_Rb_tree_node<Value> Node;
++typedef std::_Rb_tree<unsigned long, unsigned long, std::_Identity<unsigned long>, std::less<unsigned long>, std::allocator<unsigned long> > Tree;
++typedef std::set<unsigned long> Container;
++
++static int g_copies, g_clones, g_fail; static Node* g_from; static Node* g_under;
++static void Check(bool ok, const char* what) { if (!ok) { ++g_fail; printf("FAIL %s\n", what); } }
++static Node* Clone(Node* x, Node* parent)
++{
++    if (!x) return 0;
++    Node* n = (Node*)malloc(sizeof(Node)); memcpy(n, x, sizeof(Node)); ++g_clones;
++    n->parent = parent; n->left = Clone(x->left, n); n->right = Clone(x->right, n); return n;
++}
++template <> Node* Tree::_M_copy(Node* x, Node* p) { ++g_copies; g_from = x; g_under = p; return Clone(x, p); }
++
++static Node* Make(long key, Node* l, Node* r)
+ {
+-    Node* top = Clone(x);
+-    top->parent = p;
+-    if (x->right) top->right = Copy(x->right, top);
+-    p = top; x = x->left;
+-    while (x != 0) {
+-        Node* y = Clone(x);
+-        p->left = y; y->parent = p;
+-        if (x->right) y->right = Copy(x->right, y);
+-        p = y; x = x->left;
+-    }
+-    return top;
++    Node* n = (Node*)calloc(1, sizeof(Node)); n->color = true; n->value = key; n->left = l; n->right = r;
++    if (l) l->parent = n; if (r) r->parent = n; return n;
+ }
+-static void CopyConstruct(Tree* self, const Tree& x)
++static void Case(Node* root, unsigned int count, long first, long last)
+ {
+-    self->header = 0;
+-    self->header = (Node*)std::malloc(sizeof(Node));
+-    self->count = 0;
+-    Node* h = self->header;
+-    h->color = false;
+-    if (x.header->parent == 0) { h->parent = 0; h->left = h; h->right = h; }
+-    else {
+-        h->parent = Copy(x.header->parent, h);
+-        Node* m = h->parent; while (m->left) m = m->left; h->left = m;
+-        m = h->parent; while (m->right) m = m->right; h->right = m;
+-    }
+-    self->count = x.count;
++    Node* h = (Node*)calloc(1, sizeof(Node)); h->parent = root; h->left = h->right = (Node*)0x5A5A5A5A; if (root) root->parent = h;
++    union { double align; char raw[sizeof(Tree) + 16]; } from, to; memset(&from, 0xC5, sizeof from); memset(&to, 0xC5, sizeof to);
++    Tree& s = *(Tree*)from.raw; Tree& d = *(Tree*)to.raw; s.header = h; s.count = count; g_copies = g_clones = 0; g_from = g_under = 0;
++    new (to.raw) Container(*(const Container*)from.raw);
++    Check(d.header != h && d.count == count, "own header, the same count");
++    Check(d.header->color == false, "the header is red");
++    Check(s.header == h && s.count == count && h->parent == root, "the source is unchanged");
++    Check((unsigned char)to.raw[12] == 0xC5 || sizeof(Tree) > 8, "nothing behind the object");
++    if (!root) { Check(g_copies == 0 && d.header->parent == 0 && d.header->left == d.header && d.header->right == d.header, "empty source"); return; }
++    Check(g_copies == 1 && g_from == root && g_under == d.header, "_M_copy(root of the source, new header)");
++    Check(d.header->parent && d.header->parent != root && d.header->parent->parent == d.header, "root under the new header");
++    Check(d.header->left->value == (unsigned long)first && d.header->right->value == (unsigned long)last, "first and last node");
++    Check(d.header->left != root && d.header->right != root || count == 1, "the nodes are the copies");
+ }
+-static Node* Mk(int k, Node* l, Node* r) { Node* n = (Node*)std::malloc(sizeof(Node)); n->color = true; n->key = k; n->left = l; n->right = r; n->parent = 0; if (l) l->parent = n; if (r) r->parent = n; return n; }
+-static int Same(Node* a, Node* b) { if (!a || !b) return a == b; return a != b && a->key == b->key && Same(a->left, b->left) && Same(a->right, b->right); }
+ int main()
+ {
+-    int fails = 0;
+-    Tree src, cp, e, ce;
+-    Node* root = Mk(50, Mk(20, Mk(10, 0, 0), Mk(30, 0, 0)), Mk(80, 0, Mk(90, 0, 0)));
+-    src.header = (Node*)std::malloc(sizeof(Node)); src.header->parent = root; root->parent = src.header; src.count = 6;
+-    CopyConstruct(&cp, src);
+-    if (cp.header == src.header || cp.count != 6 || gClones != 6) fails |= 1;
+-    if (!Same(cp.header->parent, root) || cp.header->parent->parent != cp.header) fails |= 2;
+-    if (cp.header->left->key != 10 || cp.header->right->key != 90 || cp.header->color != false) fails |= 4;
+-    e.header = (Node*)std::malloc(sizeof(Node)); e.header->parent = 0; e.count = 0;
+-    gClones = 0;
+-    CopyConstruct(&ce, e);
+-    if (ce.header->parent != 0 || ce.header->left != ce.header || ce.header->right != ce.header || ce.count != 0 || gClones != 0) fails |= 8;
+-    if (fails) { std::printf("00ad3a10_TEST FAIL %d\n", fails); return 1; }
+-    std::printf("00ad3a10_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    Case(0, 0, 0, 0);
++    Case(Make(7, 0, 0), 1, 7, 7);
++    Case(Make(50, Make(20, Make(10, 0, 0), Make(30, 0, 0)), Make(80, 0, Make(90, 0, 0))), 6, 10, 90);
++    Case(Make(5, 0, Make(6, 0, Make(8, Make(7, 0, 0), 0))), 4, 5, 8);
++    Case(Make(9, Make(3, 0, Make(4, 0, 0)), 0), 3, 3, 9);
++    printf(g_fail ? "00ad3a10_TEST FAIL\n" : "00ad3a10_TEST PASS\n"); return g_fail != 0;
++}
+diff --git a/rebuild/tests/00/c0/CAnimateThing_SetAsFinished_00c0a860_test.cpp b/rebuild/tests/00/c0/CAnimateThing_SetAsFinished_00c0a860_test.cpp
+index 3a17c4e8ed5cc4916d0aac3858dc9fa21c3fb5fd..3b5fe6e3b981a30b262c0b2d5c6fd9a6fe4b6bf4 100644
+--- a/rebuild/tests/00/c0/CAnimateThing_SetAsFinished_00c0a860_test.cpp
++++ b/rebuild/tests/00/c0/CAnimateThing_SetAsFinished_00c0a860_test.cpp
+@@ -1,12 +1,12 @@
+-// Behaviour test for 0x00C0A860 LHA::CEventPlayOptions::SetLoopCount(int): stores the count and marks it as given, linked with the row object.
++// Behaviour test for 0x00C0A860 LHA::CEventPlayOptions::OverrideLoopCount(int): stores the count and marks it as given, linked with the row object.
+ #include <cstdio>
+-namespace LHA { class CEventPlayOptions { public: void SetLoopCount(int loopCount); void SetInterruptable(bool interruptable); }; }   // SetLoopCount is the row
++namespace LHA { class CEventPlayOptions { public: void OverrideLoopCount(int loopCount); void OverrideInterruptable(bool interruptable); }; }   // OverrideLoopCount is the row
+ 
+ int main()
+ {
+     unsigned char w[0x60], was[0x60]; int i; for (i = 0; i < 0x60; ++i) was[i] = w[i] = (unsigned char)(i + 1); was[0x26] = w[0x26] = 0x05;
+     LHA::CEventPlayOptions* options = (LHA::CEventPlayOptions*)w; bool ok = true;
+-    options->SetLoopCount(-7); ok &= *(int*)(w + 0x48) == -7 && w[0x26] == 0x25;
++    options->OverrideLoopCount(-7); ok &= *(int*)(w + 0x48) == -7 && w[0x26] == 0x25;
+     for (i = 0; i < 0x60; ++i) if (i != 0x26 && (i < 0x48 || i > 0x4b)) ok &= w[i] == was[i];
+     std::printf(ok ? "PARITY_OK\n" : "00c0a860_TEST FAIL\n");
+     return ok ? 0 : 1;
+diff --git a/rebuild/tests/00/c0/CAnimateThing_SetAsFinished_00c0a880_test.cpp b/rebuild/tests/00/c0/CAnimateThing_SetAsFinished_00c0a880_test.cpp
+index 93f3919ad050da093db07ced31c3aef41c5022f0..e34383575db56d8904654371e3f9e57c0568acc8 100644
+--- a/rebuild/tests/00/c0/CAnimateThing_SetAsFinished_00c0a880_test.cpp
++++ b/rebuild/tests/00/c0/CAnimateThing_SetAsFinished_00c0a880_test.cpp
+@@ -1,13 +1,13 @@
+-// Behaviour test for 0x00C0A880 LHA::CEventPlayOptions::SetInterruptable(bool): stores the flag and marks it as given, linked with the row object.
++// Behaviour test for 0x00C0A880 LHA::CEventPlayOptions::OverrideInterruptable(bool): stores the flag and marks it as given, linked with the row object.
+ #include <cstdio>
+-namespace LHA { class CEventPlayOptions { public: void SetLoopCount(int loopCount); void SetInterruptable(bool interruptable); }; }   // SetInterruptable is the row
++namespace LHA { class CEventPlayOptions { public: void OverrideLoopCount(int loopCount); void OverrideInterruptable(bool interruptable); }; }   // OverrideInterruptable is the row
+ 
+ int main()
+ {
+     unsigned char w[0x60], was[0x60]; int i; for (i = 0; i < 0x60; ++i) was[i] = w[i] = (unsigned char)(i + 1); was[0x26] = w[0x26] = 0x05;
+     LHA::CEventPlayOptions* options = (LHA::CEventPlayOptions*)w; bool ok = true;
+-    options->SetInterruptable(true); ok &= w[0x54] == 1 && w[0x26] == 0x85;
+-    options->SetInterruptable(false); ok &= w[0x54] == 0 && w[0x26] == 0x85;
++    options->OverrideInterruptable(true); ok &= w[0x54] == 1 && w[0x26] == 0x85;
++    options->OverrideInterruptable(false); ok &= w[0x54] == 0 && w[0x26] == 0x85;
+     for (i = 0; i < 0x60; ++i) if (i != 0x26 && i != 0x54) ok &= w[i] == was[i];
+     std::printf(ok ? "BEHAVIOR_OK\n" : "00c0a880_TEST FAIL\n");
+     return ok ? 0 : 1;
+diff --git a/rebuild/tests/00/c0/LHACEventPlayOptions_SetFlag16_00c0a8a0_test.cpp b/rebuild/tests/00/c0/LHACEventPlayOptions_SetFlag16_00c0a8a0_test.cpp
+index e2c0c097eb913ecd258cbe0fa2f02413888f2d21..fd8fddd03f459c9b0977aa465470d1b5feb3b1aa 100644
+--- a/rebuild/tests/00/c0/LHACEventPlayOptions_SetFlag16_00c0a8a0_test.cpp
++++ b/rebuild/tests/00/c0/LHACEventPlayOptions_SetFlag16_00c0a8a0_test.cpp
+@@ -1,25 +1,23 @@
+-#include <cstdio>
+-static unsigned long g_index; static bool g_set; static unsigned short* g_mask; static unsigned short* g_touched;
+-void __fastcall SetMaskBit16(unsigned long index, bool set, unsigned short* pMask, unsigned short* pTouched)
++// Behaviour test of 0x00C0A8A0 LHA::CEventPlayOptions::OverrideGainFaderSend, run on the row's own object.
++// The object calls SetMaskBit16; the test defines it, records its four arguments and does what the function in Fable.exe does.
++#include <stdio.h>
++#include <string.h>
++namespace LHA { class CEventPlayOptions { public: void OverrideGainFaderSend(unsigned int index, bool set); }; }   // the row
++static unsigned long g_index; static bool g_set; static unsigned short* g_mask; static unsigned short* g_touched; static int g_calls;
++void __fastcall SetMaskBit16(unsigned long index, bool set, unsigned short* mask, unsigned short* touched)
+ {
+-    g_index = index; g_set = set; g_mask = pMask; g_touched = pTouched;
+-    if (index < 16) { unsigned short bit = (unsigned short)(1 << index); *pTouched |= bit; if (set) *pMask |= bit; else *pMask &= ~bit; }
++    g_index = index; g_set = set; g_mask = mask; g_touched = touched; ++g_calls;
++    if (index >= 16) return;
++    unsigned short bit = (unsigned short)(1 << index); *touched |= bit; if (set) *mask |= bit; else *mask &= (unsigned short)~bit;
+ }
+-struct CBitMaskPair_00c0a8c0 {
+-    unsigned char  _pad[0x2a];
+-    unsigned short m_touchedMask16; unsigned short m_touchedMask;
+-    unsigned char  _pad2e[0x4c - 0x2e];
+-    unsigned short m_stateMask16; unsigned short m_stateMask;
+-    void SetFlag16(unsigned long index, bool set) { SetMaskBit16(index, set, &m_stateMask16, &m_touchedMask16); }
+-};
+ int main()
+ {
+-    CBitMaskPair_00c0a8c0 o; o.m_touchedMask16 = 0; o.m_stateMask16 = 0xFFFF; o.m_touchedMask = 0; o.m_stateMask = 0;
+-    o.SetFlag16(3, false); o.SetFlag16(12, true);
+-    bool ok = (char*)g_mask == (char*)&o + 0x4c && (char*)g_touched == (char*)&o + 0x2a && g_index == 12 && g_set
+-        && o.m_stateMask16 == (unsigned short)(0xFFFF & ~(1 << 3)) && o.m_touchedMask16 == (unsigned short)((1 << 3) | (1 << 12))
+-        && o.m_touchedMask == 0 && o.m_stateMask == 0;
+-    if (!ok) { std::printf("00c0a8a0_TEST FAIL\n"); return 1; }
+-    std::printf("00c0a8a0_TEST PASS\n");
+-    return 0;
++    unsigned char w[0x60], was[0x60]; int i; for (i = 0; i < 0x60; ++i) was[i] = w[i] = (unsigned char)(i * 7 + 3);
++    unsigned short& mask = *(unsigned short*)(w + 0x4c); unsigned short& touched = *(unsigned short*)(w + 0x2a);
++    mask = 0x00F0; touched = 0; LHA::CEventPlayOptions* o = (LHA::CEventPlayOptions*)w; bool ok = true;
++    o->OverrideGainFaderSend(3, true); ok &= g_index == 3 && g_set && g_mask == &mask && g_touched == &touched && mask == 0x00F8 && touched == 0x0008;
++    o->OverrideGainFaderSend(5, false); ok &= g_index == 5 && !g_set && mask == 0x00D8 && touched == 0x0028;
++    o->OverrideGainFaderSend(31, true); ok &= g_index == 31 && g_set && mask == 0x00D8 && touched == 0x0028 && g_calls == 3;
++    for (i = 0; i < 0x60; ++i) if (i != 0x4c && i != 0x4c + 1 && i != 0x2a && i != 0x2a + 1) ok &= w[i] == was[i];
++    printf(ok ? "00c0a8a0_TEST PASS\n" : "00c0a8a0_TEST FAIL\n"); return !ok;
+ }
+diff --git a/rebuild/tests/00/c0/LHACEventPlayOptions_SetFlag_00c0a8c0_test.cpp b/rebuild/tests/00/c0/LHACEventPlayOptions_SetFlag_00c0a8c0_test.cpp
+index 29ed9f80cae16fcca0ed5d7b2a36b3d22e94067b..1d187016b81a4d58ed4f3e842054bc232f938299 100644
+--- a/rebuild/tests/00/c0/LHACEventPlayOptions_SetFlag_00c0a8c0_test.cpp
++++ b/rebuild/tests/00/c0/LHACEventPlayOptions_SetFlag_00c0a8c0_test.cpp
+@@ -1,26 +1,23 @@
+-#include <cstdio>
+-// model of 0x00C0AE70 / 0x00C0AF00: bit `index` (< count) is ORed into `changed` and set/cleared in `state`
+-static void SetMaskBit(unsigned long index, bool set, unsigned short* changed, unsigned short* state, unsigned long count)
++// Behaviour test of 0x00C0A8C0 LHA::CEventPlayOptions::OverridePitchFaderSend, run on the row's own object.
++// The object calls SetMaskBit8; the test defines it, records its four arguments and does what the function in Fable.exe does.
++#include <stdio.h>
++#include <string.h>
++namespace LHA { class CEventPlayOptions { public: void OverridePitchFaderSend(unsigned int index, bool set); }; }   // the row
++static unsigned long g_index; static bool g_set; static unsigned short* g_mask; static unsigned short* g_touched; static int g_calls;
++void __fastcall SetMaskBit8(unsigned long index, bool set, unsigned short* mask, unsigned short* touched)
+ {
+-    if (index >= count) return;
+-    unsigned short bit = (unsigned short)(1u << index);
+-    if (changed) *changed |= bit;
+-    if (state) { if (set) *state |= bit; else *state &= (unsigned short)~bit; }
++    g_index = index; g_set = set; g_mask = mask; g_touched = touched; ++g_calls;
++    if (index >= 8) return;
++    unsigned short bit = (unsigned short)(1 << index); *touched |= bit; if (set) *mask |= bit; else *mask &= (unsigned short)~bit;
+ }
+-static void SetMaskBit8(unsigned long index, bool set, unsigned short* changed, unsigned short* state) { SetMaskBit(index, set, changed, state, 8); }
+-struct CBitMaskPair_00c0a8c0 {
+-    unsigned short m_stateMask; unsigned short m_changedMask;
+-    void SetFlag(unsigned long index, bool set) { SetMaskBit8(index, set, &m_changedMask, &m_stateMask); }
+-};
+ int main()
+ {
+-    CBitMaskPair_00c0a8c0 m; m.m_stateMask = 0; m.m_changedMask = 0;
+-    m.SetFlag(3, true);
+-    if (m.m_stateMask != 8 || m.m_changedMask != 8) { std::printf("00c0a8c0_TEST FAIL\n"); return 1; }
+-    m.SetFlag(0, true); m.SetFlag(3, false);
+-    if (m.m_stateMask != 1 || m.m_changedMask != 9) { std::printf("00c0a8c0_TEST FAIL\n"); return 1; }
+-    m.SetFlag(9, true);
+-    if (m.m_stateMask != 1 || m.m_changedMask != 9) { std::printf("00c0a8c0_TEST FAIL\n"); return 1; }
+-    std::printf("00c0a8c0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    unsigned char w[0x60], was[0x60]; int i; for (i = 0; i < 0x60; ++i) was[i] = w[i] = (unsigned char)(i * 7 + 3);
++    unsigned short& mask = *(unsigned short*)(w + 0x4e); unsigned short& touched = *(unsigned short*)(w + 0x2c);
++    mask = 0x00F0; touched = 0; LHA::CEventPlayOptions* o = (LHA::CEventPlayOptions*)w; bool ok = true;
++    o->OverridePitchFaderSend(3, true); ok &= g_index == 3 && g_set && g_mask == &mask && g_touched == &touched && mask == 0x00F8 && touched == 0x0008;
++    o->OverridePitchFaderSend(5, false); ok &= g_index == 5 && !g_set && mask == 0x00D8 && touched == 0x0028;
++    o->OverridePitchFaderSend(31, true); ok &= g_index == 31 && g_set && mask == 0x00D8 && touched == 0x0028 && g_calls == 3;
++    for (i = 0; i < 0x60; ++i) if (i != 0x4e && i != 0x4e + 1 && i != 0x2c && i != 0x2c + 1) ok &= w[i] == was[i];
++    printf(ok ? "00c0a8c0_TEST PASS\n" : "00c0a8c0_TEST FAIL\n"); return !ok;
++}
+diff --git a/rebuild/tests/00/c2/CDateAndTime_CDateAndTime_00c2d0c0_test.cpp b/rebuild/tests/00/c2/CDateAndTime_CDateAndTime_00c2d0c0_test.cpp
+index 5a5a20c8289dd134a5106a11fd9668e03dfd300e..535f97813341c30e1e99dcfb52c32d5d52a52e8d 100644
+--- a/rebuild/tests/00/c2/CDateAndTime_CDateAndTime_00c2d0c0_test.cpp
++++ b/rebuild/tests/00/c2/CDateAndTime_CDateAndTime_00c2d0c0_test.cpp
+@@ -1,2 +1,12 @@
++// Behaviour test of 0x00C2D0C0 CAtmosLimits::CAtmosLimits, run on the row's own object: the two values are stored in order, nothing behind them is written.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00c2d0c0\n"); return 0; }
+\ No newline at end of file
++#include <new>
++struct CAtmosLimits { CAtmosLimits(long first, long second); long m_first, m_second; };
++int main()
++{
++    long raw[4] = { 0x11111111, 0x22222222, 0x33333333, 0x44444444 };
++    CAtmosLimits* p = new (raw + 1) CAtmosLimits(0, 7);
++    bool ok = (void*)p == raw + 1 && raw[0] == 0x11111111 && raw[1] == 0 && raw[2] == 7 && raw[3] == 0x44444444;
++    new (raw) CAtmosLimits(-5, 0x12345678); ok = ok && raw[0] == -5 && raw[1] == 0x12345678 && raw[2] == 7;
++    printf(ok ? "PASS_00c2d0c0\n" : "FAIL_00c2d0c0\n"); return !ok;
++}

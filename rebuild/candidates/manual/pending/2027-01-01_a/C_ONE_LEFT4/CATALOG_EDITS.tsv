@@ -1,0 +1,5 @@
+address	field	old	new
+006d4d00	Module	_global	CIntelligentPointer<CThingAICreature>
+00c2d0c0	Module	CDateAndTime	CAtmosLimits
+00c0a860	Module	CAnimateThing	LHA::CEventPlayOptions
+00c0a880	Module	CAnimateThing	LHA::CEventPlayOptions

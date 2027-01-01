@@ -1,0 +1,8 @@
+address	source	move	note
+006d4d00	tracker	standin->catalog_standin	predicted standin->agree_pdb
+00a0ccd0	tracker	split_fixable->agree_unverified	predicted no move
+00c0a860	tracker	agree_descriptive->agree_unverified	predicted no move
+00c0a880	tracker	agree_descriptive->agree_unverified	predicted no move
+00c0a8a0	tracker	agree_descriptive->agree_unverified	predicted no move
+00c0a8c0	tracker	agree_descriptive->agree_unverified	predicted no move
+00c2d0c0	tracker	split_unknown->agree_unverified	predicted no move

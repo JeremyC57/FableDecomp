@@ -1,0 +1,7 @@
+old_symbol	target
+?FUN_006d4d00@CIntelligentPointer_CThing@@QBEPAVCThing@@XZ	006d4d00
+?SetLoopCount@CEventPlayOptions@LHA@@QAEXH@Z	00c0a860
+?SetInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z	00c0a880
+?SetFlag16@CEventPlayOptions@LHA@@QAEXK_N@Z	00c0a8a0
+?SetFlag@CEventPlayOptions@LHA@@QAEXK_N@Z	00c0a8c0
+?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z	00c2d0c0

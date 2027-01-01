@@ -1,0 +1,4 @@
+owner	target	X	P	reason
+00bfeed8	00bfeed8	-	-	library function whose compiler-made name cannot be written in C++ (docs/pipeline/LIBRARY_SIGNATURES.md); the row stays genuine, its callers and the table line use ??_M@YGXPAXIHP6EX0@Z@Z
+004a97c0	004a97c0	-	-	no landed row: 5 bytes, jmp 0x00A01B50, one of two copies for CIntelligentPointer<CThing>
+004a97d0	004a97d0	-	-	no landed row: 5 bytes, jmp 0x00A01B50, one of two copies for CIntelligentPointer<CThing>

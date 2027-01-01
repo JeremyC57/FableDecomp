@@ -1,0 +1,94 @@
+005e1420   RELOCATION_MATCH PASS   _M_insert_overflow
+0062f590   WARN RELOC_NAME: ??0?$_Vector_base@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAE@IABV?$allocator@PBVCAnimationEntry@@@1@@Z -> 0062f5d0 labelled '_global::std_vector_Allocate_4Byte'
+0062f590   RELOCATION_MATCH PASS   vector
+00669bb0   RELOCATION_MATCH PASS   operator=
+00875120   RELOCATION_MATCH PASS   IsPosInViewingFrustrum
+0087c660   RELOCATION_MATCH PASS   operator()
+0087cd50   RELOCATION_MATCH PASS   PerformAction
+0087da90   RELOCATION_MATCH PASS   __median
+0087dca0   RELOCATION_MATCH PASS   __push_heap
+0087dfa0   RELOCATION_MATCH PASS   __unguarded_partition
+0087e370   RELOCATION_MATCH PASS   __insertion_sort
+0087e450   RELOCATION_MATCH PASS   __partial_sort
+008b8050   RELOCATION_MATCH PASS   CCreatureAction_PlayCombatAnimation
+008ea3f0   RELOCATION_MATCH PASS   IsPosInArea
+008f06f0   RELOCATION_MATCH PASS   FrameUpdate
+00baa870   RELOCATION_MATCH PASS   RenderFromSortList
+00c0a8a0   WARN STANDIN_LEAF ?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z (catalog LHA::CEventPlayOptions::SetFlag16; names another function)
+00c0a8a0   RELOCATION_MATCH PASS   SetFlag16
+0062ebc0   WARN STANDIN_LEAF ??0CCreatureActionBase@@QAE@ABV0@@Z (catalog CCreatureActionBase::CCreatureActionBase(const CCreatureActionBase&); names another function)
+0062ebc0   RELOCATION_MATCH PASS   CCreatureActionBase(const CCreatureActionBase&)
+0062f6d0   MATCH            PASS   CStrikeEvent>>
+006d4d00   RELOCATION_MATCH PASS   FUN_006d4d00
+00878a80   RELOCATION_MATCH PASS   GetCamPosOffsetXY
+0087c6b0   RELOCATION_MATCH PASS   operator()
+0087cfe0   RELOCATION_MATCH PASS   SetupTurningAnimation
+0087db50   RELOCATION_MATCH PASS   __find_if
+0087ddd0   RELOCATION_MATCH PASS   remove_copy_if
+0087e0d0   RELOCATION_MATCH PASS   __make_heap
+0087e3b0   RELOCATION_MATCH PASS   sort_heap
+0087e530   RELOCATION_MATCH PASS   __introsort_loop
+008b8700   WARN STANDIN_LEAF ??_GCCreatureAction_PlayCombatAnimation@@UAEPAXI@Z (catalog CCreatureAction_PlayCombatAnimation::`scalar_deleting_destructor'; names another function)
+008b8700   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ebb50   RELOCATION_MATCH PASS   __find_if
+00a96e40   RELOCATION_MATCH PASS   map
+00c0a860   WARN STANDIN_LEAF ?OverrideLoopCount@CEventPlayOptions@LHA@@QAEXH@Z (catalog CAnimateThing::SetAsFinished; names another function)
+00c0a860   MATCH            PASS   SetAsFinished
+00c0a8c0   WARN STANDIN_LEAF ?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z (catalog LHA::CEventPlayOptions::SetFlag; names another function)
+00c0a8c0   RELOCATION_MATCH PASS   SetFlag
+0062f3b0   WARN STANDIN_LEAF ??0CCombatActionBase@@QAE@ABV0@@Z (catalog CCombatActionBase::CCombatActionBase(const CCombatActionBase&); names another function)
+0062f3b0   RELOCATION_MATCH PASS   CCombatActionBase(const CCombatActionBase&)
+0062f6f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00867a70   RELOCATION_MATCH PASS   CCombatAction_GenericStrikeResponseKnockdown
+00878be0   RELOCATION_MATCH PASS   GetPosFromParams
+0087c8b0   MATCH            PASS   IsAbleToBeAttacked
+0087d590   RELOCATION_MATCH PASS   Initialise
+0087dc30   RELOCATION_MATCH PASS   __unguarded_linear_insert
+0087de50   RELOCATION_MATCH PASS   __adjust_heap
+0087e250   RELOCATION_MATCH PASS   __linear_insert
+0087e400   RELOCATION_MATCH PASS   __final_insertion_sort
+0087e610   RELOCATION_MATCH PASS   sort
+008b8840   RELOCATION_MATCH PASS   Clone
+008ebc90   RELOCATION_MATCH PASS   __find_if
+00ad3a10   WARN STANDIN_LEAF ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z (catalog std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree; names another function)
+00ad3a10   RELOCATION_MATCH PASS   _Rb_tree
+00c0a880   WARN STANDIN_LEAF ?OverrideInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z (catalog CAnimateThing::SetAsFinished; names another function)
+00c0a880   MATCH            PASS   SetAsFinished
+00e64210   RELOCATION_MATCH PASS   Main
+006977f0   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+006977f0   RELOCATION_MATCH PASS   GetViewWidthAtPosition
+00a0ccd0   WARN SHARED_HEADER_AVAILABLE CWParsedItem (engine/CWParsedItem.h)
+00a0ccd0   WARN SHARED_HEADER_AVAILABLE CWStringParser (engine/CWStringParser.h)
+00a0ccd0   RELOCATION_MATCH PASS   ReadAsStringUntilCharacter
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundBankLH (engine/CSoundBankLH.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aabd50   WARN RELOC_NAME: ?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z -> 00c0a8a0 labelled 'LHA::CEventPlayOptions::SetFlag16'
+00aabd50   WARN RELOC_NAME: ?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z -> 00c0a8c0 labelled 'LHA::CEventPlayOptions::SetFlag'
+00aabd50   RELOCATION_MATCH PASS   PlaySoundEvent
+00cbe693   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00cbe693   RELOCATION_MATCH PASS   GetRandomPositionInsideRadius
+006a7150   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+006a7150   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsInFOV (engine/CThingFilter_IsInFOV.h)
+006a7150   RELOCATION_MATCH PASS   CThingFilter_IsInFOV
+00a14040   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00a14040   RELOCATION_MATCH PASS   RotateXY
+00aabf60   WARN SHARED_HEADER_AVAILABLE CSoundBankLH (engine/CSoundBankLH.h)
+00aabf60   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aabf60   WARN RELOC_NAME: ?OverrideLoopCount@CEventPlayOptions@LHA@@QAEXH@Z -> 00c0a860 labelled 'CAnimateThing::SetAsFinished'
+00aabf60   WARN RELOC_NAME: ?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z -> 00c0a8a0 labelled 'LHA::CEventPlayOptions::SetFlag16'
+00aabf60   WARN RELOC_NAME: ?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z -> 00c0a8c0 labelled 'LHA::CEventPlayOptions::SetFlag'
+00aabf60   WARN RELOC_NAME: ?OverrideInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z -> 00c0a880 labelled 'CAnimateThing::SetAsFinished'
+00aabf60   RELOCATION_MATCH PASS   PlaySample
+007d7f10   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+007d7f10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007d7f10   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+007d7f10   WARN SHARED_HEADER_AVAILABLE CTCTavernGameSpotTheAddition (engine/CTCTavernGameSpotTheAddition.h)
+007d7f10   RELOCATION_MATCH PASS   PositionCover
+00a14260   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00a14260   RELOCATION_MATCH PASS   Rotate
+00c2d0c0   WARN STANDIN_LEAF ??0CAtmosLimits@@QAE@JJ@Z (catalog CDateAndTime::CDateAndTime; names another function)
+00c2d0c0   MATCH            PASS   CDateAndTime
+strict leaf + headers: 58 / 58 MATCH or RELOCATION_MATCH with PASS

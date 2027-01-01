@@ -1,0 +1,6 @@
+006d4d00	?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ	RELOCATION_MATCH	?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+00c0a860	?OverrideLoopCount@CEventPlayOptions@LHA@@QAEXH@Z	RELOCATION_MATCH	?OverrideLoopCount@CEventPlayOptions@LHA@@QAEXH@Z
+00c0a880	?OverrideInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z	RELOCATION_MATCH	?OverrideInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z
+00c0a8a0	?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z	RELOCATION_MATCH	?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z
+00c0a8c0	?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z	RELOCATION_MATCH	?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z
+00c2d0c0	??0CAtmosLimits@@QAE@JJ@Z	MATCH	??0CAtmosLimits@@QAE@JJ@Z
