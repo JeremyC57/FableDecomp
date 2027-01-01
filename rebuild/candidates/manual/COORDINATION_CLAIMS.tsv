@@ -6730,3 +6730,4 @@ date	account	item	kind	status	note
 2026-12-31	A	00cb8930	naming	claimed	C_ONE_12D (ED6): its class model gives the body of Update the name Sort; it takes engine/CScriptBase.h
 2027-01-01	A	008fc430	naming	claimed	C_ONE_12D (ED6): g_XAxis, g_YAxis, g_ZAxis are UnitSet[1..3] of the PDBs
 2027-01-01	A	0096a7a0,engine/CAIStateGroup_WhisperRetreat.h	naming	claimed	C_ONE_12D (ED6): a stand-in body of GetPFirstThing goes; the header gets a switch that is off by default
+2027-01-01	A	004b0aa0,004b0c80,004b0fc0,00893570,00893690,00893730,008937d0,009f83d0,00a09f20,00a37060,00cb7aa0,00cd4ff0,00cd5090,00d6cdc0,00e245e0	naming	claimed	C_ONE_12D (ED6): fifteen copies of CBasicString<char>::operator== get the body of 0x004A93C0; seven held the body of CCharString::operator== under that name
