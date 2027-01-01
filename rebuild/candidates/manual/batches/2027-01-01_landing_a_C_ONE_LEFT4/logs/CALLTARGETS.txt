@@ -1,0 +1,3 @@
+no object / self not found 00a0ccd0 ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z
+no object / self not found 00aabd50 ?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSound
+CALLTARGETS C_ONE_LEFT4: 624 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 2 rows not read, 0 reviewed, 0 funclet rows left out

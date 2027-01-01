@@ -119,7 +119,6 @@ namespace NEngineInternal { extern CEngineCamera* GPCamera; }                   
 namespace NEngineInternal { extern CEngineLocalDetailGenerator* GPLocalDetailGenerator; }                       // 0x01436E88
 namespace NEngineInternal { extern CEngineOcclusionManager* GPOcclusionManager; }                               // 0x01436E5C
 namespace NEngineInternal { extern CEngineBillboardGenerator* GPBillboardGenerator; }   // 0x01436E4C
-static const double TWO_PI = 6.2831854820251465;
 
 inline IDirect3DDevice9* CShaderRenderManager::GetD3DDevice()
 {
@@ -235,7 +234,7 @@ void CEnginePrimitiveManagerRepeatedZSprites::RenderFromSortList(CEngineInternal
 
     CEngineFadeDistance near_fade = primitive.GetTransitionFade();
     float world_space_radius = mesh_sphere.Radius * 0.01f;
-    float half_fov = NEngineInternal::GPCamera->PeekHFOV() * (float)(0.5 / TWO_PI);
+    float half_fov = NEngineInternal::GPCamera->PeekHFOV() * (float)(0.5 / (double)6.2831855f);
     float clip_z = GFCos(half_fov) * (near_fade.FadeBeginDistance - world_space_radius);
 
     NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(0, NEngineInternal::GPCamera->PeekCameraPos(), clip_z);

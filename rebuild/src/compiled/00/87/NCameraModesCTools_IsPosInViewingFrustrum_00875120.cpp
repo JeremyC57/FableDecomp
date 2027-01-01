@@ -9,7 +9,7 @@
 // Callees: C3DVector::AccurateNormalise @ 0x00A14440 (x2). Constants: 0x0122F59C = 0.5f, 0x0124F2B8 = (double)6.2831855f.
 // Shape: the two differences are inline C3DVector operator- results built straight in their locals (user
 // constructor); the dot product is written y, x, z so VC7.1's right-operand-first FPU order gives retail's z, x, y
-// loads; `cos` is the intrinsic over `fov * 0.5f * (double)TWO_PI`. The bool is `return dot > cos(...);`, which VC7.1
+// loads; `cos` is the intrinsic over `fov * 0.5f * (double)6.2831855f`. The bool is `return dot > cos(...);`, which VC7.1
 // materialises full-register with two exits (`mov eax,1` / `xor eax,eax`, 0x008751B1 / 0x008751BC; as `return a && b;` in
 // 0x0083B9F0); an if / return true / return false gives `mov al,1` / `xor al,al` (DIFFER 161v164).
 #define FABLE_RETAIL_NCAMERAMODES_CTOOLS_FRUSTRUM_POS
@@ -17,7 +17,6 @@
 #pragma intrinsic(cos)
 #include "engine/C3DVector.h"
 #include "engine/NCameraModes_CTools.h"
-static const float TWO_PI = 6.28318548f;
 
 bool NCameraModes::CTools::IsPosInViewingFrustrum(const C3DVector& pos, const C3DVector& look_at, const C3DVector& camera, float fov) const
 {
@@ -25,5 +24,5 @@ bool NCameraModes::CTools::IsPosInViewingFrustrum(const C3DVector& pos, const C3
     view.AccurateNormalise();
     C3DVector dir = pos - camera;
     dir.AccurateNormalise();
-    return view.Y * dir.Y + view.X * dir.X + view.Z * dir.Z > cos(fov * 0.5f * (double)TWO_PI);
+    return view.Y * dir.Y + view.X * dir.X + view.Z * dir.Z > cos(fov * 0.5f * (double)6.2831855f);
 }

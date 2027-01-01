@@ -5278,7 +5278,7 @@ va	section	kind	evidence
 0x013B8B04	.data	bound	?pyes_no@@3PAVCComponent@NUISystem@@A (witness 0056e866)
 0x013B8B08	.data	bound	?AbilToUndo@@3W4EHeroAbility@@A (witness 00570009)
 0x013B8B0C	.data	bound	?DEFAULT_DEATH_RECOVERY_MARKER_NAME@?A0x4f8bb69f@@3VCCharString@@A (witness 0121a7ad)
-0x013B8B10	.data	bound	?CrimeText@?A0xbfacb866@@3PAVCCharString@@A (witness 0121a7ca)
+0x013B8B10	.data	bound	?CrimeText@?A0x6587d635@@3QBVCCharString@@B (witness 0057dc22)
 0x013B8B38	.data	bound	?CrimeTotalText@?A0x6587d635@@3VCCharString@@A (witness 0057dc22)
 0x013B8B3C	.data	bound	?CrimeTimeLeftText@?A0x6587d635@@3VCCharString@@A (witness 0057dc22)
 0x013B8B40	.data	bound	?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A (witness 00591b7f)

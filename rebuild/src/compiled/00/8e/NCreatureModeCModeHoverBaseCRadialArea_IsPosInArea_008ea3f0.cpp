@@ -8,7 +8,7 @@
 //   (sin, cos) of ThetaLow*2pi and ThetaHigh*2pi, the offset is normalised, and it is inside when (radius check off or
 //   length < RadHigh) and its dot with each edge is at least the edges' own dot (the cosine of the sector's span).
 // Callees: none (sqrt, sin and cos are x87 intrinsics). Constants: 0.0001f 0x0129BA3C, double 2pi 0x0124F2B8
-//   (= (double)6.2831855f, the landed 0x00878A80 `angle * (double)TWO_PI` spelling), 1.0f 0x0122DED8.
+//   (= (double)6.2831855f, the landed 0x00878A80 `angle * (double)6.2831855f` spelling), 1.0f 0x0122DED8.
 // Layout (Ego_r.pdb): CRadialArea { float ThetaLow +0, float ThetaHigh +4, float RadHigh +8 }.
 // Shape: grade 1 (`pos / length` through an inline operator/ and an early `if (check && !(length < RadHigh)) return false`)
 //   gave its own false exit and X-first dots. Retail needs (a) the radius test as the condition of a block that falls
@@ -38,18 +38,17 @@
 #include "engine/NCreatureMode_CModeHoverBase.h"
 #pragma intrinsic(sin, cos, sqrt)
 
-static const float TWO_PI = 6.2831855f;
 
 bool NCreatureMode::CModeHoverBase::CRadialArea::IsPosInArea(const C2DVector& pos, bool checkRadius) const
 {
     float length = pos.GetMagnitude();
     if (length < 0.0001f)
         return true;
-    double thetaLow = ThetaLow * (double)TWO_PI;
+    double thetaLow = ThetaLow * (double)6.2831855f;
     C2DVector low;
     low.X = (float)sin(thetaLow);
     low.Y = (float)cos(thetaLow);
-    double thetaHigh = ThetaHigh * (double)TWO_PI;
+    double thetaHigh = ThetaHigh * (double)6.2831855f;
     C2DVector high;
     high.X = (float)sin(thetaHigh);
     high.Y = (float)cos(thetaHigh);

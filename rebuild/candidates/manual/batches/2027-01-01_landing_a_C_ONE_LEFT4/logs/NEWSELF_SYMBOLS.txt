@@ -1,0 +1,6 @@
+??0CAtmosLimits@@QAE@JJ@Z
+?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z
+?OverrideInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z
+?OverrideLoopCount@CEventPlayOptions@LHA@@QAEXH@Z
+?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z

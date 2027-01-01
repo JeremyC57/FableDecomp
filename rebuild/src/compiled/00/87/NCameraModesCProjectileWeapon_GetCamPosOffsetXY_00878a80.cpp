@@ -16,7 +16,6 @@
 #pragma pack(push, 1)
 #include "engine/C3DVector.h"
 #pragma pack(pop)
-static const float TWO_PI = 6.2831855f;
 namespace NCameraModes {
 #pragma pack(push, 1)                           // genuine: Ego_r.pdb CProjectileWeapon XAxis sits at the odd offset +0xcd
 class CProjectileWeapon {
@@ -32,7 +31,7 @@ private:
 
 C3DVector CProjectileWeapon::GetCamPosOffsetXY(float fraction) const
 {
-    double angle = fraction * (double)TWO_PI;
+    double angle = fraction * (double)6.2831855f;
     return XAxis * (float)sin(angle) + YAxis * (float)cos(angle);
 }
 }

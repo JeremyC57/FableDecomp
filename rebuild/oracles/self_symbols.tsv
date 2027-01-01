@@ -8378,7 +8378,7 @@ address	symbol	status	leaf_given
 006d4cc0	?FUN_006d4cc0@CFlagOwner_006d4cc0@@QAEEXZ	MATCH	FUN_006d4cc0
 006d4cd0	?FUN_006d4cd0@CList_006d4cd0@@QBE_NXZ	MATCH	FUN_006d4cd0
 006d4ce0	??$IS_THING_DEAD@PAVCThingBuilding@@@@YI_NABQAVCThingBuilding@@@Z	MATCH	??$IS_THING_DEAD@PAVCThingBuilding@@@@YI_NABQAVCThingBuilding@@@Z
-006d4d00	?FUN_006d4d00@CIntelligentPointer_CThing@@QBEPAVCThing@@XZ	RELOCATION_MATCH	FUN_006d4d00
+006d4d00	?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ	RELOCATION_MATCH	?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
 006d4d10	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 006d4d40	?RemoveAllFollowers@CTCFollowed@@QAEXXZ	RELOCATION_MATCH	?RemoveAllFollowers@CTCFollowed@@QAEXXZ
 006d4d70	?IsFollower@CTCFollowed@@QBE_NPBVCThing@@@Z	RELOCATION_MATCH	IsFollower
@@ -22852,7 +22852,7 @@ address	symbol	status	leaf_given
 00c2cf10	?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z	RELOCATION_MATCH	?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
 00c2cfe0	??0CSoundAtmosChannelList@@QAE@PAUPKCTRAllocator@@@Z	RELOCATION_MATCH	??0CSoundAtmosChannelList@@QAE@PAUPKCTRAllocator@@@Z
 00c2d030	??1CSoundAtmosChannelList@@UAE@XZ	RELOCATION_MATCH	??1CSoundAtmosChannelList@@UAE@XZ
-00c2d0c0	?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z	MATCH	?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z
+00c2d0c0	??0CAtmosLimits@@QAE@JJ@Z	MATCH	??0CAtmosLimits@@QAE@JJ@Z
 00c2d100	?PickDelay@CEmitterDelay@@QAEJM@Z	RELOCATION_MATCH	?PickDelay@CEmitterDelay@@QAEJM@Z
 00c2d160	?StartIdleInstances@CInstanceManager@@QAE_NXZ	RELOCATION_MATCH	StartIdleInstances
 00c2d1e0	?SetScale@CInstanceManager@@QAEXM@Z	RELOCATION_MATCH	?SetScale@CInstanceManager@@QAEXM@Z
@@ -36303,8 +36303,8 @@ address	symbol	status	leaf_given
 00bedbb0	??$__uninitialized_fill_n@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@IU12@@std@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@0@PAU10@IABU10@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@IU12@@std@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@0@PAU10@IABU10@ABU__false_type@0@@Z
 00bf38f0	?Clear@CEngineLandscapePatch@@QAEXXZ	RELOCATION_MATCH	?Clear@CEngineLandscapePatch@@QAEXXZ
 00bf97a0	?resize@?$vector@UCPaletteEntry@CEngineTexturePalette@@V?$allocator@UCPaletteEntry@CEngineTexturePalette@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@UCPaletteEntry@CEngineTexturePalette@@V?$allocator@UCPaletteEntry@CEngineTexturePalette@@@std@@@std@@QAEXI@Z
-00c0a860	?SetLoopCount@CEventPlayOptions@LHA@@QAEXH@Z	RELOCATION_MATCH	?SetLoopCount@CEventPlayOptions@LHA@@QAEXH@Z
-00c0a880	?SetInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z	RELOCATION_MATCH	?SetInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z
+00c0a860	?OverrideLoopCount@CEventPlayOptions@LHA@@QAEXH@Z	RELOCATION_MATCH	?OverrideLoopCount@CEventPlayOptions@LHA@@QAEXH@Z
+00c0a880	?OverrideInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z	RELOCATION_MATCH	?OverrideInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z
 00c36c70	?Lookup@CAmbientScene@@QAEPAUCSequenceItem@@K@Z	RELOCATION_MATCH	?Lookup@CAmbientScene@@QAEPAUCSequenceItem@@K@Z
 00c3a7d0	?ApplyGainToFrame@CInterpolatedFloat@@QAEXAAVCCodaFrame@@K@Z	RELOCATION_MATCH	?ApplyGainToFrame@CInterpolatedFloat@@QAEXAAVCCodaFrame@@K@Z
 00c4bb20	?Push@?$PKCStaticQueue@K@@UAEJPBK@Z	RELOCATION_MATCH	?Push@?$PKCStaticQueue@K@@UAEJPBK@Z
@@ -37085,3 +37085,5 @@ address	symbol	status	leaf_given
 00f359f0	?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z	RELOCATION_MATCH	?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z
 0070c0d0	?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ	RELOCATION_MATCH	?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ
 00cd2c1e	??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z	RELOCATION_MATCH	??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+00c0a8a0	?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z	RELOCATION_MATCH	?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z
+00c0a8c0	?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z	RELOCATION_MATCH	?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z

@@ -1,6 +1,6 @@
 // CWStringParser::ReadAsStringUntilCharacter(wchar_t) -- by-value convenience overload returning the read text
-// Leaf: ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z
-// Retail: Fable.exe @ 0x00A0CCD0, 98 bytes (+int3). PDB ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z
+// Leaf: ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@G@Z
+// Retail: Fable.exe @ 0x00A0CCD0, 98 bytes (+int3). PDB ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z (`_W` = native wchar_t; here wchar_t is unsigned short, `G`, as in the callers)
 // Callees: CWideString::CWideString() 0x0099AED0 (manifest label "CCharString::CCharString" is wrong: it builds the
 // item's +8 CWideString), ReadAsStringUntilCharacter(wchar_t, CWParsedItem*) 0x00A0CBB0, CWideString copy ctor
 // 0x0099B720, CWideString(const wchar_t*) 0x0099B6B0, ~CWideString 0x0099B510.

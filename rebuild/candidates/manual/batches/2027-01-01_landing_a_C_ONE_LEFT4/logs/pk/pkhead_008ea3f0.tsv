@@ -1,0 +1,5 @@
+# leaf ?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Dot@C2DVector@@QBEMABV1@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetMagnitude@C2DVector@@QBEMXZ

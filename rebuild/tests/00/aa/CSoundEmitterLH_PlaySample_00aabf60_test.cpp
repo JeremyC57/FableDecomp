@@ -5,7 +5,7 @@
 // (0x00AAC0B7); manager SoundEnabled +0x24 (0x00AABF77), sound system +0x40 (0x00AABF6C), head vector +0x74 (0x00AAC072); bank's
 // engine bank +0x10 (0x00AAC0C5); CSoundInit Pitch +0x04, NoPlays +0x0C, GainFaderBits +0x14, PitchFaderBits +0x18, OverrideID +0x1C.
 // The out-of-line callees are provided here with retail's semantics: LHA::CEventPlayOptions ctor 0x00C0A790 (every default it stores),
-// SetLoopCount 0x00C0A860 (WhichParams |= 0x20, +0x48), SetInterruptable 0x00C0A880 (|= 0x80, +0x54), SetFlag16 0x00C0A8A0 / SetFlag
+// OverrideLoopCount 0x00C0A860 (WhichParams |= 0x20, +0x48), OverrideInterruptable 0x00C0A880 (|= 0x80, +0x54), OverrideGainFaderSend 0x00C0A8A0 / OverridePitchFaderSend
 // 0x00C0A8C0 (through 0x00C0AE70: an index >= 16 / 8 is ignored, else the bit goes into the touched word and the value word); the
 // interface slots (system slot 6, engine bank slot 4, event manager slots 14 / 16) are __fastcall functions with an unused edx.
 // Every callee logs an event; an independent reference model predicts the event list, every argument and receiver, the full
@@ -40,10 +40,10 @@ class CEventPlayOptions {
 public:
     unsigned char raw[0x5C];
     CEventPlayOptions();
-    void SetLoopCount(int loopCount);
-    void SetInterruptable(bool interruptable);
-    void SetFlag16(unsigned long index, bool set);
-    void SetFlag(unsigned long index, bool set);
+    void OverrideLoopCount(int loopCount);
+    void OverrideInterruptable(bool interruptable);
+    void OverrideGainFaderSend(unsigned int index, bool set);
+    void OverridePitchFaderSend(unsigned int index, bool set);
 };
 }
 
@@ -80,10 +80,10 @@ static void MaskBit(unsigned char* p, unsigned long index, bool set, int maskOff
 }
 
 LHA::CEventPlayOptions::CEventPlayOptions() { OptDefaults(raw); Log('C', (long)this); }
-void LHA::CEventPlayOptions::SetLoopCount(int n) { raw[0x26] |= 0x20; W32(raw, 0x48, (unsigned long)n); Log('L', (long)this, n); }
-void LHA::CEventPlayOptions::SetInterruptable(bool v) { raw[0x26] |= 0x80; raw[0x54] = v; Log('I', (long)this, v); }
-void LHA::CEventPlayOptions::SetFlag16(unsigned long i, bool v) { MaskBit(raw, i, v, 0x4C, 0x2A, 16); Log('G', (long)this, (long)i, v); }
-void LHA::CEventPlayOptions::SetFlag(unsigned long i, bool v) { MaskBit(raw, i, v, 0x4E, 0x2C, 8); Log('P', (long)this, (long)i, v); }
+void LHA::CEventPlayOptions::OverrideLoopCount(int n) { raw[0x26] |= 0x20; W32(raw, 0x48, (unsigned long)n); Log('L', (long)this, n); }
+void LHA::CEventPlayOptions::OverrideInterruptable(bool v) { raw[0x26] |= 0x80; raw[0x54] = v; Log('I', (long)this, v); }
+void LHA::CEventPlayOptions::OverrideGainFaderSend(unsigned int i, bool v) { MaskBit(raw, i, v, 0x4C, 0x2A, 16); Log('G', (long)this, (long)i, v); }
+void LHA::CEventPlayOptions::OverridePitchFaderSend(unsigned int i, bool v) { MaskBit(raw, i, v, 0x4E, 0x2C, 8); Log('P', (long)this, (long)i, v); }
 
 static const long QMAGIC = 0x51515151;
 static int g_liveQueries;
@@ -251,9 +251,9 @@ int main()
     c = base; c.attached = true; Run(c, 12);
     c = base; c.overrideId = 0; Run(c, 13);                           // override 0 is used (only -1 means none)
     c = base; c.overrideId = -2; Run(c, 14);
-    c = base; c.gainBits = 0x80018001ul; Run(c, 15);                  // bits 16 and 31 are found but ignored by SetFlag16
+    c = base; c.gainBits = 0x80018001ul; Run(c, 15);                  // bits 16 and 31 are found but ignored by OverrideGainFaderSend
     c = base; c.gainBits = 0xFFFFul; Run(c, 16);
-    c = base; c.gainBits = 0; c.pitchBits = 0x80000000ul; Run(c, 17); // the pitch loop: one ignored SetFlag(-1)
+    c = base; c.gainBits = 0; c.pitchBits = 0x80000000ul; Run(c, 17); // the pitch loop: one ignored OverridePitchFaderSend(-1)
     c = base; c.pitchBits = 0x80000000ul; c.gainBits = 0x30; Run(c, 18);
     c = base; c.findRet = -1; c.playRet = 3; Run(c, 19);              // not in the engine bank: a sample query (group 0)
     c = base; c.findRet = -2; c.playRet = 0; Run(c, 20);              // handle 0 is tracked

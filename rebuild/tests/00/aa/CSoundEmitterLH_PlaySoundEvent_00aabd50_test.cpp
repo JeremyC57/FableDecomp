@@ -1,7 +1,7 @@
 #include <cstdio>
 // Behaviour model of CSoundEmitterLH::PlaySoundEvent 0x00AABD50: option building and the play / track decision.
 // The send-fader setters are modelled through SetMaskBit 0x00C0AE70 as retail runs it: `cmp ecx,count ; jae` ignores an
-// index >= the bit count (16 for SetFlag16 0x00C0A8A0, 8 for SetFlag 0x00C0A8C0), else ORs the bit into the touched word and
+// index >= the bit count (16 for OverrideGainFaderSend 0x00C0A8A0, 8 for OverridePitchFaderSend 0x00C0A8C0), else ORs the bit into the touched word and
 // sets it in the state word. Shl1 is x86 `shl r32,cl` (count taken mod 32), which retail uses for every `1 << bit`.
 struct Vec { float X, Y, Z; };
 struct Options { unsigned int EmitterId; float Pitch; bool Is3D; Vec Pos; bool HeadRelative;
@@ -55,7 +55,7 @@ int main()
     bool ok = true;
     if (Play(e, false, init, false) != 5 || e.tracked != 1 || !e.Playing) ok = false;
     if (e.last.Gain != 5 || e.last.WhichGain != 5 || e.last.Pitch != 0.5f || !e.last.Is3D || e.last.Pos.X != 4 || e.last.EmitterId != 7) ok = false;
-    // Pitch-fader branch: the hoisted index is -1, SetFlag ignores it, and `1 << -1` is bit 31 -- so the loop ends only for
+    // Pitch-fader branch: the hoisted index is -1, OverridePitchFaderSend ignores it, and `1 << -1` is bit 31 -- so the loop ends only for
     // bit 31 (any other mask spins forever in retail); no pitch fader bit is ever set.
     init.PitchFaderBits = 0x80000000ul; init.GainFaderBits = 0x8002;
     if (Play(e, false, init, false) != 5 || e.last.PitchF != 0 || e.last.WhichPitch != 0 || e.last.Gain != 0x8002 || e.last.WhichGain != 0x8002) ok = false;

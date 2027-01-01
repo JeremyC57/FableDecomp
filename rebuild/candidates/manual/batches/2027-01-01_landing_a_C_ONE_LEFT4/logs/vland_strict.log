@@ -1,0 +1,110 @@
+addr       parity           behav  name
+005e1420   RELOCATION_MATCH PASS   _M_insert_overflow
+0062f590   WARN RELOC_NAME: ??0?$_Vector_base@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAE@IABV?$allocator@PBVCAnimationEntry@@@1@@Z -> 0062f5d0 labelled '_global::std_vector_Allocate_4Byte'
+0062f590   RELOCATION_MATCH PASS   vector
+00669bb0   RELOCATION_MATCH PASS   operator=
+00875120   RELOCATION_MATCH PASS   IsPosInViewingFrustrum
+0087c660   RELOCATION_MATCH PASS   operator()
+0087cd50   RELOCATION_MATCH PASS   PerformAction
+0087da90   RELOCATION_MATCH PASS   __median
+0087dca0   RELOCATION_MATCH PASS   __push_heap
+0087dfa0   RELOCATION_MATCH PASS   __unguarded_partition
+0087e370   RELOCATION_MATCH PASS   __insertion_sort
+0087e450   RELOCATION_MATCH PASS   __partial_sort
+008b8050   RELOCATION_MATCH PASS   CCreatureAction_PlayCombatAnimation
+008ea3f0   RELOCATION_MATCH PASS   IsPosInArea
+008f06f0   RELOCATION_MATCH PASS   FrameUpdate
+00baa870   RELOCATION_MATCH PASS   RenderFromSortList
+00c0a8a0   RELOCATION_MATCH PASS   OverrideGainFaderSend
+
+WINS: 16
+  005e1420 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@IAEXPAPBVCAnimationEntry@@ABQBV3@ABU__true_type@2@I_N@Z
+  0062f590 RELOCATION_MATCH std::vector<const CAnimationEntry*>::??0?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAE@ABV01@@Z
+  00669bb0 RELOCATION_MATCH std::vector::??4?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAEAAV01@ABV01@@Z
+  00875120 RELOCATION_MATCH NCameraModes::CTools::?IsPosInViewingFrustrum@CTools@NCameraModes@@QBE_NABVC3DVector@@00M@Z
+  0087c660 RELOCATION_MATCH CTurningAnimCompare::??RCTurningAnimCompare@?A0x54cac56e@@QBE_NPBVCAnimationEntry@@0@Z
+  0087cd50 RELOCATION_MATCH CCreatureAction_InterruptableMidAttackAutoTurn::?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ
+  0087da90 RELOCATION_MATCH std::??$__median@PBVCAnimationEntry@@VCTurningAnimCompare@?A0x54cac56e@@@std@@YIABQBVCAnimationEntry@@ABQBV1@00VCTurningAnimCompare@?A0x54cac56e@@@Z
+  0087dca0 RELOCATION_MATCH std::??$__push_heap@PAPBVCAnimationEntry@@HPBV1@VCTurningAnimCompare@?A0x54cac56e@@@std@@YIXPAPBVCAnimationEntry@@HHPBV1@VCTurningAnimCompare@?A0x54cac56e@@@Z
+  0087dfa0 RELOCATION_MATCH std::??$__unguarded_partition@PAPBVCAnimationEntry@@PBV1@VCTurningAnimCompare@?A0x54cac56e@@@std@@YIPAPBVCAnimationEntry@@PAPBV1@0PBV1@VCTurningAnimCompare@?A0x54cac56e@@@Z
+  0087e370 RELOCATION_MATCH std::??$__insertion_sort@PAPBVCAnimationEntry@@VCTurningAnimCompare@?A0x54cac56e@@@std@@YIXPAPBVCAnimationEntry@@0VCTurningAnimCompare@?A0x54cac56e@@@Z
+  0087e450 RELOCATION_MATCH std::??$__partial_sort@PAPBVCAnimationEntry@@PBV1@VCTurningAnimCompare@?A0x54cac56e@@@std@@YIXPAPBVCAnimationEntry@@000VCTurningAnimCompare@?A0x54cac56e@@@Z
+  008b8050 RELOCATION_MATCH CCreatureAction_PlayCombatAnimation::??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N@Z
+  008ea3f0 RELOCATION_MATCH NCreatureMode::CModeHoverBase::CRadialArea::?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z
+  008f06f0 RELOCATION_MATCH CCard::?FrameUpdate@CCard@@QAEXABVC3DVector@@ABVCRightHandedSet@@@Z
+  00baa870 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z
+  00c0a8a0 RELOCATION_MATCH LHA::CEventPlayOptions::?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z
+addr       parity           behav  name
+0062ebc0   WARN STANDIN_LEAF ??0CCreatureActionBase@@QAE@ABV0@@Z (catalog CCreatureActionBase::CCreatureActionBase(const CCreatureActionBase&); names another function)
+0062ebc0   RELOCATION_MATCH PASS   CCreatureActionBase(const CCreatureActionBase&)
+0062f6d0   MATCH            PASS   CStrikeEvent>>
+006d4d00   RELOCATION_MATCH PASS   Get
+00878a80   RELOCATION_MATCH PASS   GetCamPosOffsetXY
+0087c6b0   RELOCATION_MATCH PASS   operator()
+0087cfe0   RELOCATION_MATCH PASS   SetupTurningAnimation
+0087db50   RELOCATION_MATCH PASS   __find_if
+0087ddd0   RELOCATION_MATCH PASS   remove_copy_if
+0087e0d0   RELOCATION_MATCH PASS   __make_heap
+0087e3b0   RELOCATION_MATCH PASS   sort_heap
+0087e530   RELOCATION_MATCH PASS   __introsort_loop
+008b8700   WARN STANDIN_LEAF ??_GCCreatureAction_PlayCombatAnimation@@UAEPAXI@Z (catalog CCreatureAction_PlayCombatAnimation::`scalar_deleting_destructor'; names another function)
+008b8700   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ebb50   RELOCATION_MATCH PASS   __find_if
+00a96e40   RELOCATION_MATCH PASS   map
+00c0a860   MATCH            PASS   OverrideLoopCount
+00c0a8c0   RELOCATION_MATCH PASS   OverridePitchFaderSend
+
+WINS: 16
+  0062ebc0 RELOCATION_MATCH CCreatureActionBase::??0CCreatureActionBase@@QAE@ABV0@@Z
+  0062f6d0 MATCH std::??$_Construct@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V1@@std@@YIXPAV?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@ABV1@@Z
+  006d4d00 RELOCATION_MATCH CIntelligentPointer<CThingAICreature>::?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+  00878a80 RELOCATION_MATCH NCameraModes::CProjectileWeapon::?GetCamPosOffsetXY@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@M@Z
+  0087c6b0 RELOCATION_MATCH CTurningAnimCompare::??RCTurningAnimCompare@?A0x54cac56e@@QBE_NPBVCAnimationEntry@@@Z
+  0087cfe0 RELOCATION_MATCH CCreatureAction_InterruptableMidAttackAutoTurn::?SetupTurningAnimation@CCreatureAction_InterruptableMidAttackAutoTurn@@AAEXM@Z
+  0087db50 RELOCATION_MATCH std::??$__find_if@PAPBVCAnimationEntry@@V?$unary_negate@VCTurningAnimCompare@?A0x54cac56e@@@std@@@std@@YIPAPBVCAnimationEntry@@PAPBV1@0V?$unary_negate@VCTurningAnimCompare@?A0x54cac56e@@@0@ABUrandom_access_iterator_tag@0@@Z
+  0087ddd0 RELOCATION_MATCH std::??$remove_copy_if@PAPBVCAnimationEntry@@PAPBV1@V?$unary_negate@VCTurningAnimCompare@?A0x54cac56e@@@std@@@std@@YIPAPBVCAnimationEntry@@PAPBV1@00V?$unary_negate@VCTurningAnimCompare@?A0x54cac56e@@@0@@Z
+  0087e0d0 RELOCATION_MATCH std::??$__make_heap@PAPBVCAnimationEntry@@VCTurningAnimCompare@?A0x54cac56e@@PBV1@H@std@@YIXPAPBVCAnimationEntry@@0VCTurningAnimCompare@?A0x54cac56e@@0PAH@Z
+  0087e3b0 RELOCATION_MATCH std::??$sort_heap@PAPBVCAnimationEntry@@VCTurningAnimCompare@?A0x54cac56e@@@std@@YIXPAPBVCAnimationEntry@@0VCTurningAnimCompare@?A0x54cac56e@@@Z
+  0087e530 RELOCATION_MATCH std::??$__introsort_loop@PAPBVCAnimationEntry@@PBV1@HVCTurningAnimCompare@?A0x54cac56e@@@std@@YIXPAPBVCAnimationEntry@@00HVCTurningAnimCompare@?A0x54cac56e@@@Z
+  008b8700 RELOCATION_MATCH CCreatureAction_PlayCombatAnimation::??_GCCreatureAction_PlayCombatAnimation@@UAEPAXI@Z
+  008ebb50 RELOCATION_MATCH std::??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForMovementType@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForMovementType@23@ABUrandom_access_iterator_tag@0@@Z
+  00a96e40 RELOCATION_MATCH std::map::??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z
+  00c0a860 MATCH LHA::CEventPlayOptions::?OverrideLoopCount@CEventPlayOptions@LHA@@QAEXH@Z
+  00c0a8c0 RELOCATION_MATCH LHA::CEventPlayOptions::?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z
+addr       parity           behav  name
+0062f3b0   WARN STANDIN_LEAF ??0CCombatActionBase@@QAE@ABV0@@Z (catalog CCombatActionBase::CCombatActionBase(const CCombatActionBase&); names another function)
+0062f3b0   RELOCATION_MATCH PASS   CCombatActionBase(const CCombatActionBase&)
+0062f6f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00867a70   RELOCATION_MATCH PASS   CCombatAction_GenericStrikeResponseKnockdown
+00878be0   RELOCATION_MATCH PASS   GetPosFromParams
+0087c8b0   MATCH            PASS   IsAbleToBeAttacked
+0087d590   RELOCATION_MATCH PASS   Initialise
+0087dc30   RELOCATION_MATCH PASS   __unguarded_linear_insert
+0087de50   RELOCATION_MATCH PASS   __adjust_heap
+0087e250   RELOCATION_MATCH PASS   __linear_insert
+0087e400   RELOCATION_MATCH PASS   __final_insertion_sort
+0087e610   RELOCATION_MATCH PASS   sort
+008b8840   RELOCATION_MATCH PASS   Clone
+008ebc90   RELOCATION_MATCH PASS   __find_if
+00ad3a10   WARN STANDIN_LEAF ??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z (catalog std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >::_Rb_tree; names another function)
+00ad3a10   RELOCATION_MATCH PASS   _Rb_tree
+00c0a880   MATCH            PASS   OverrideInterruptable
+00e64210   RELOCATION_MATCH PASS   Main
+
+WINS: 16
+  0062f3b0 RELOCATION_MATCH CCombatActionBase::??0CCombatActionBase@@QAE@ABV0@@Z
+  0062f6f0 RELOCATION_MATCH CCombatActionBase::??_GCCombatActionBase@@UAEPAXI@Z
+  00867a70 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdown::??0CCombatAction_GenericStrikeResponseKnockdown@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVCCharString@@@Z
+  00878be0 RELOCATION_MATCH NCameraModes::CProjectileWeapon::?GetPosFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z
+  0087c8b0 MATCH CCreatureAction_InterruptableMidAttackAutoTurn::?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ
+  0087d590 RELOCATION_MATCH CCreatureAction_InterruptableMidAttackAutoTurn::?Initialise@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ
+  0087dc30 RELOCATION_MATCH std::??$__unguarded_linear_insert@PAPBVCAnimationEntry@@PBV1@VCTurningAnimCompare@?A0x54cac56e@@@std@@YIXPAPBVCAnimationEntry@@PBV1@VCTurningAnimCompare@?A0x54cac56e@@@Z
+  0087de50 RELOCATION_MATCH std::??$__adjust_heap@PAPBVCAnimationEntry@@HPBV1@VCTurningAnimCompare@?A0x54cac56e@@@std@@YIXPAPBVCAnimationEntry@@HHPBV1@VCTurningAnimCompare@?A0x54cac56e@@@Z
+  0087e250 RELOCATION_MATCH std::??$__linear_insert@PAPBVCAnimationEntry@@PBV1@VCTurningAnimCompare@?A0x54cac56e@@@std@@YIXPAPBVCAnimationEntry@@0PBV1@VCTurningAnimCompare@?A0x54cac56e@@@Z
+  0087e400 RELOCATION_MATCH std::??$__final_insertion_sort@PAPBVCAnimationEntry@@VCTurningAnimCompare@?A0x54cac56e@@@std@@YIXPAPBVCAnimationEntry@@0VCTurningAnimCompare@?A0x54cac56e@@@Z
+  0087e610 RELOCATION_MATCH std::??$sort@PAPBVCAnimationEntry@@VCTurningAnimCompare@?A0x54cac56e@@@std@@YIXPAPBVCAnimationEntry@@0VCTurningAnimCompare@?A0x54cac56e@@@Z
+  008b8840 RELOCATION_MATCH CCreatureAction_PlayCombatAnimation::?Clone@CCreatureAction_PlayCombatAnimation@@UBEPAVCCreatureActionBase@@XZ
+  008ebc90 RELOCATION_MATCH std::??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForVelocity@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForVelocity@23@ABUrandom_access_iterator_tag@0@@Z
+  00ad3a10 RELOCATION_MATCH std::set::??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z
+  00c0a880 MATCH LHA::CEventPlayOptions::?OverrideInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z
+  00e64210 RELOCATION_MATCH NScript::CV_ChickenKickingScript::CKickedChicken::?Main@CKickedChicken@CV_ChickenKickingScript@NScript@@EAEXXZ

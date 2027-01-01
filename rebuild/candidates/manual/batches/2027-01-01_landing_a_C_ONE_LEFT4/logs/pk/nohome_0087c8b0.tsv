@@ -1,0 +1,6 @@
+??0?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?GetPMeleeAbility@CCombatActionBase@@IBE?AV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@XZ
+?IsNull@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ

@@ -1,56 +1,71 @@
-// behaviour test for 0x00A96E40 map<unsigned long, long> copy constructor: the copy gets its own header (red, parent = the copied root), an empty source gives root 0 and leftmost = rightmost = header, a non-empty one is cloned node by node with leftmost / rightmost at the copy's minimum / maximum, and the node count is copied
-#include <cstdio>
-#include <cstdlib>
-struct Node { bool color; Node* parent; Node* left; Node* right; int key; };
-struct Tree { Node* header; unsigned int count; };
-static int gClones = 0;
-static Node* Clone(Node* x) { Node* t = (Node*)std::malloc(sizeof(Node)); *t = *x; t->left = 0; t->right = 0; ++gClones; return t; }
-static Node* Copy(Node* x, Node* p)                      // STLport _M_copy
-{
-    Node* top = Clone(x);
-    top->parent = p;
-    if (x->right) top->right = Copy(x->right, top);
-    p = top; x = x->left;
-    while (x != 0) {
-        Node* y = Clone(x);
-        p->left = y; y->parent = p;
-        if (x->right) y->right = Copy(x->right, y);
-        p = y; x = x->left;
-    }
-    return top;
+// Behaviour test of 0x00A96E40, the copy constructor of std::map<unsigned long, long>, run on the row's own object.
+// The object calls malloc and the tree's _M_copy; the test defines _M_copy (it clones the nodes and records its two arguments) and checks the new header: its
+// colour, the copied root under it, the first and the last node, the count. An empty source gives root 0 and a header that points to itself.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <new>
+namespace std {
+template <class T> struct less { };
+template <class T> class allocator { };
+template <class A, class B> struct pair { A first; B second; };
+template <class T> struct _Identity { };
+template <class P> struct _Select1st { };
+template <class V> struct _Rb_tree_node { bool color; _Rb_tree_node* parent; _Rb_tree_node* left; _Rb_tree_node* right; V value; };
+template <class K, class V, class KoV, class C, class A> class _Rb_tree {
+public:
+    _Rb_tree_node<V>* header; unsigned int count;
+private:
+    _Rb_tree_node<V>* _M_copy(_Rb_tree_node<V>* x, _Rb_tree_node<V>* p);          // the row calls it; defined below
+};
+template <class K, class T, class C = less<K>, class A = allocator<pair<const K, T> > > class map {
+public:
+    map(const map& x);                                                            // the row
+    _Rb_tree<K, pair<const K, T>, _Select1st<pair<const K, T> >, C, A> tree;
+};
 }
-static void CopyConstruct(Tree* self, const Tree& x)
+typedef std::pair<const unsigned long, long> Value;
+typedef std::_Rb_tree_node<Value> Node;
+typedef std::_Rb_tree<unsigned long, Value, std::_Select1st<Value>, std::less<unsigned long>, std::allocator<Value> > Tree;
+typedef std::map<unsigned long, long> Container;
+
+static int g_copies, g_clones, g_fail; static Node* g_from; static Node* g_under;
+static void Check(bool ok, const char* what) { if (!ok) { ++g_fail; printf("FAIL %s\n", what); } }
+static Node* Clone(Node* x, Node* parent)
 {
-    self->header = 0;
-    self->header = (Node*)std::malloc(sizeof(Node));
-    self->count = 0;
-    Node* h = self->header;
-    h->color = false;
-    if (x.header->parent == 0) { h->parent = 0; h->left = h; h->right = h; }
-    else {
-        h->parent = Copy(x.header->parent, h);
-        Node* m = h->parent; while (m->left) m = m->left; h->left = m;
-        m = h->parent; while (m->right) m = m->right; h->right = m;
-    }
-    self->count = x.count;
+    if (!x) return 0;
+    Node* n = (Node*)malloc(sizeof(Node)); memcpy(n, x, sizeof(Node)); ++g_clones;
+    n->parent = parent; n->left = Clone(x->left, n); n->right = Clone(x->right, n); return n;
 }
-static Node* Mk(int k, Node* l, Node* r) { Node* n = (Node*)std::malloc(sizeof(Node)); n->color = true; n->key = k; n->left = l; n->right = r; n->parent = 0; if (l) l->parent = n; if (r) r->parent = n; return n; }
-static int Same(Node* a, Node* b) { if (!a || !b) return a == b; return a != b && a->key == b->key && Same(a->left, b->left) && Same(a->right, b->right); }
+template <> Node* Tree::_M_copy(Node* x, Node* p) { ++g_copies; g_from = x; g_under = p; return Clone(x, p); }
+
+static Node* Make(long key, Node* l, Node* r)
+{
+    Node* n = (Node*)calloc(1, sizeof(Node)); n->color = true; *(long*)&n->value.first = key; n->value.second = -key; n->left = l; n->right = r;
+    if (l) l->parent = n; if (r) r->parent = n; return n;
+}
+static void Case(Node* root, unsigned int count, long first, long last)
+{
+    Node* h = (Node*)calloc(1, sizeof(Node)); h->parent = root; h->left = h->right = (Node*)0x5A5A5A5A; if (root) root->parent = h;
+    union { double align; char raw[sizeof(Tree) + 16]; } from, to; memset(&from, 0xC5, sizeof from); memset(&to, 0xC5, sizeof to);
+    Tree& s = *(Tree*)from.raw; Tree& d = *(Tree*)to.raw; s.header = h; s.count = count; g_copies = g_clones = 0; g_from = g_under = 0;
+    new (to.raw) Container(*(const Container*)from.raw);
+    Check(d.header != h && d.count == count, "own header, the same count");
+    Check(d.header->color == false, "the header is red");
+    Check(s.header == h && s.count == count && h->parent == root, "the source is unchanged");
+    Check((unsigned char)to.raw[12] == 0xC5 || sizeof(Tree) > 8, "nothing behind the object");
+    if (!root) { Check(g_copies == 0 && d.header->parent == 0 && d.header->left == d.header && d.header->right == d.header, "empty source"); return; }
+    Check(g_copies == 1 && g_from == root && g_under == d.header, "_M_copy(root of the source, new header)");
+    Check(d.header->parent && d.header->parent != root && d.header->parent->parent == d.header, "root under the new header");
+    Check(d.header->left->value.first == (unsigned long)first && d.header->right->value.first == (unsigned long)last, "first and last node");
+    Check(d.header->left != root && d.header->right != root || count == 1, "the nodes are the copies");
+}
 int main()
 {
-    int fails = 0;
-    Tree src, cp, e, ce;
-    Node* root = Mk(50, Mk(20, Mk(10, 0, 0), Mk(30, 0, 0)), Mk(80, 0, Mk(90, 0, 0)));
-    src.header = (Node*)std::malloc(sizeof(Node)); src.header->parent = root; root->parent = src.header; src.count = 6;
-    CopyConstruct(&cp, src);
-    if (cp.header == src.header || cp.count != 6 || gClones != 6) fails |= 1;
-    if (!Same(cp.header->parent, root) || cp.header->parent->parent != cp.header) fails |= 2;
-    if (cp.header->left->key != 10 || cp.header->right->key != 90 || cp.header->color != false) fails |= 4;
-    e.header = (Node*)std::malloc(sizeof(Node)); e.header->parent = 0; e.count = 0;
-    gClones = 0;
-    CopyConstruct(&ce, e);
-    if (ce.header->parent != 0 || ce.header->left != ce.header || ce.header->right != ce.header || ce.count != 0 || gClones != 0) fails |= 8;
-    if (fails) { std::printf("00a96e40_TEST FAIL %d\n", fails); return 1; }
-    std::printf("00a96e40_TEST PASS\n");
-    return 0;
+    Case(0, 0, 0, 0);
+    Case(Make(7, 0, 0), 1, 7, 7);
+    Case(Make(50, Make(20, Make(10, 0, 0), Make(30, 0, 0)), Make(80, 0, Make(90, 0, 0))), 6, 10, 90);
+    Case(Make(5, 0, Make(6, 0, Make(8, Make(7, 0, 0), 0))), 4, 5, 8);
+    Case(Make(9, Make(3, 0, Make(4, 0, 0)), 0), 3, 3, 9);
+    printf(g_fail ? "00a96e40_TEST FAIL\n" : "00a96e40_TEST PASS\n"); return g_fail != 0;
 }

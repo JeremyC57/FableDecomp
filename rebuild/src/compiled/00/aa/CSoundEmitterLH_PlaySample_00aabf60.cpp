@@ -8,8 +8,8 @@
 // Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AABF60, 620 bytes, thiscall `ret 14h`; vtable 0x0129E6EC (CSoundEmitterLH) slot 3, the
 //   engine/CASoundEmitter.h slot name (Anniversary 360 PDB + the Ego_r/FableWin CThingSoundEmitter::PlaySample forwarder).
-// Callees: LHA::CEventPlayOptions ctor 0x00C0A790, SetLoopCount 0x00C0A860 / SetInterruptable 0x00C0A880 (descriptive, new opt-in),
-//   SetFlag16 0x00C0A8A0 / SetFlag 0x00C0A8C0, FindFirstSetBit 0x00A3F860 (inlined in the gain loop, called once for the pitch loop,
+// Callees: LHA::CEventPlayOptions ctor 0x00C0A790, OverrideLoopCount 0x00C0A860 / OverrideInterruptable 0x00C0A880,
+//   OverrideGainFaderSend 0x00C0A8A0 / OverridePitchFaderSend 0x00C0A8C0, FindFirstSetBit 0x00A3F860 (inlined in the gain loop, called once for the pitch loop,
 //   as the landed sibling PlaySoundEvent 0x00AABD50), CSoundSystem::GetEventManager 0x00C0A590 (slot 6), the engine bank's slot 4
 //   (+0x10) and the event manager's slots 14 (+0x38) and 16 (+0x40), LHA::CET(bank, group, sample) 0x00C08750 / dtor 0x00C08780,
 //   operator new 0x00BFEA1A, GFGetTime 0x009E1BC0, CActiveSound(handle, bank, sample, time, is3D, headRelative) 0x00AAB850,
@@ -86,7 +86,7 @@ unsigned long CSoundEmitterLH::PlaySample(CASoundBank& bank, long sample, bool l
     if (!PManager->SoundSystem || !PManager->SoundEnabled || (unsigned long)sample > 100000)
         return -1;
     LHA::CEventPlayOptions options;
-    options.SetLoopCount(init.NoPlays == -1 ? -1 : init.NoPlays - 1);
+    options.OverrideLoopCount(init.NoPlays == -1 ? -1 : init.NoPlays - 1);
     options.Pitch = init.Pitch;
     if (loop)
         options.Is3D = false;
@@ -96,13 +96,13 @@ unsigned long CSoundEmitterLH::PlaySample(CASoundBank& bank, long sample, bool l
     unsigned long bits = init.GainFaderBits;
     while (bits) {
         int bit = FindFirstSetBit(bits, 16);
-        options.SetFlag16(bit, true);
+        options.OverrideGainFaderSend(bit, true);
         bits ^= 1 << bit;
     }
     unsigned long pitchBits = init.PitchFaderBits;
     while (pitchBits) {
         int bit = FindFirstSetBit(bits, 16);   // as retail and the sibling: the exhausted GAIN mask (VC7.1 hoists the invariant call)
-        options.SetFlag(bit, true);
+        options.OverridePitchFaderSend(bit, true);
         pitchBits ^= 1 << bit;
     }
     if (options.HeadRelative) {
@@ -123,7 +123,7 @@ unsigned long CSoundEmitterLH::PlaySample(CASoundBank& bank, long sample, bool l
     if (handle <= -1) {
         handle = PManager->SoundSystem->GetEventManager()->PlayEvent(LHA::CET((LHA::CBank*)static_cast<CSoundBankLH&>(bank).GetEngineBank(), LHA::CET::E_TYPE_NUM_ID, sample), options);
     } else {
-        options.SetInterruptable(true);
+        options.OverrideInterruptable(true);
         handle = PManager->SoundSystem->GetEventManager()->PlayBankSample(static_cast<CSoundBankLH&>(bank).GetEngineBank(), group, index, options);
     }
     if (handle >= 0)

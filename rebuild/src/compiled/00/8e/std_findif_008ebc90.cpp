@@ -42,7 +42,6 @@
 #include "engine/NCreatureMode_CModeHoverBase.h"
 #pragma intrinsic(sin, cos, sqrt)
 
-static const float TWO_PI = 6.2831855f;
 
 inline bool NCreatureMode::CModeHoverBase::CIsValidHoverStateForVelocity::operator()(const CHoverState& state) const
 {
@@ -57,11 +56,11 @@ __declspec(noinline) bool NCreatureMode::CModeHoverBase::CRadialArea::IsPosInAre
     float length = pos.GetMagnitude();
     if (length < 0.0001f)
         return true;
-    double thetaLow = ThetaLow * (double)TWO_PI;
+    double thetaLow = ThetaLow * (double)6.2831855f;
     C2DVector low;
     low.X = (float)sin(thetaLow);
     low.Y = (float)cos(thetaLow);
-    double thetaHigh = ThetaHigh * (double)TWO_PI;
+    double thetaHigh = ThetaHigh * (double)6.2831855f;
     C2DVector high;
     high.X = (float)sin(thetaHigh);
     high.Y = (float)cos(thetaHigh);

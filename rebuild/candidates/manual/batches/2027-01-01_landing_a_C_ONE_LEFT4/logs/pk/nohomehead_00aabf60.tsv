@@ -1,0 +1,8 @@
+??0?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@QAE@ABV0@@Z
+??0?$_List_iterator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+?GetEngineBank@CSoundBankLH@@QBEPAVCEngineBankLH@@XZ
+?_M_create_node@?$list@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@IAEPAU?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@2@ABV?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@Z
+?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@2@IPBX@Z
+?end@?$list@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@2@XZ
+?insert@?$list@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@2@U32@ABV?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@Z

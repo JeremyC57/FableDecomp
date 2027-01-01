@@ -1,0 +1,10 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 36674 landed candidate objects
+orphan check: preprocessor cache 40780 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36674 hits (4107 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CAtmosLimits@@QAE@JJ@Z: 12 landed objects define or reference it, 12 not cleared
+  ?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ: 104 landed objects define or reference it, 104 not cleared
+  ?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OverrideInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OverrideLoopCount@CEventPlayOptions@LHA@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z: 0 landed objects define or reference it, 0 not cleared

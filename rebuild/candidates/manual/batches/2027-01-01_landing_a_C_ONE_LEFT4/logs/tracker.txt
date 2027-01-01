@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	0042ac25	split_fixable	->	agree_std	1	??1?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ
+MOVE	006d4d00	standin	->	agree_descriptive	1	?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+MOVE	007f3d60	split_fixable	->	agree_pdb	1	??RCThingFilter_IsElectrocutable@?A0x430d896e@@QBE_NABVCThingObject@@@Z
+MOVE	00a0ccd0	split_fixable	->	agree_descriptive	1	?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@G@Z
+MOVE	00a96e40	split_fixable	->	agree_pdb	1	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z
+MOVE	00ad3a10	split_fixable	->	agree_pdb	1	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z
+MOVE	00c2d0c0	split_unknown	->	agree_descriptive	1	??0CAtmosLimits@@QAE@JJ@Z
+MOVE	0124f2b8	split_unknown	->	agree_std	1	
+MOVE	013b8b10	split_unknown	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

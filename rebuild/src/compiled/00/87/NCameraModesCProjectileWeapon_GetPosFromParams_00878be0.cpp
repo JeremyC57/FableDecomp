@@ -54,12 +54,11 @@ private:
 };
 #pragma pack(pop)
 
-static const float TWO_PI = 6.2831855f;
 // The landed 0x00878A80 body (same retail TU, out of line): visible to the compiler, so it knows ecx survives the call.
 #pragma auto_inline(off)
 C3DVector CProjectileWeapon::GetCamPosOffsetXY(float fraction) const
 {
-    double angle = fraction * (double)TWO_PI;
+    double angle = fraction * (double)6.2831855f;
     return XAxis * (float)sin(angle) + YAxis * (float)cos(angle);
 }
 #pragma auto_inline(on)

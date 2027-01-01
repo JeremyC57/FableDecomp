@@ -1,0 +1,4 @@
+# leaf ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@G@Z  source_a=yes  
+EQ	EQ	00a0cb80	b,c	pickany	4	4	n	n	?GetString@CWParsedItem@@QBEABVCWideString@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CWParsedItem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CWParsedItem@@QAE@XZ

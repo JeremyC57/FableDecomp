@@ -1,25 +1,23 @@
-#include <cstdio>
-static unsigned long g_index; static bool g_set; static unsigned short* g_mask; static unsigned short* g_touched;
-void __fastcall SetMaskBit16(unsigned long index, bool set, unsigned short* pMask, unsigned short* pTouched)
+// Behaviour test of 0x00C0A8A0 LHA::CEventPlayOptions::OverrideGainFaderSend, run on the row's own object.
+// The object calls SetMaskBit16; the test defines it, records its four arguments and does what the function in Fable.exe does.
+#include <stdio.h>
+#include <string.h>
+namespace LHA { class CEventPlayOptions { public: void OverrideGainFaderSend(unsigned int index, bool set); }; }   // the row
+static unsigned long g_index; static bool g_set; static unsigned short* g_mask; static unsigned short* g_touched; static int g_calls;
+void __fastcall SetMaskBit16(unsigned long index, bool set, unsigned short* mask, unsigned short* touched)
 {
-    g_index = index; g_set = set; g_mask = pMask; g_touched = pTouched;
-    if (index < 16) { unsigned short bit = (unsigned short)(1 << index); *pTouched |= bit; if (set) *pMask |= bit; else *pMask &= ~bit; }
+    g_index = index; g_set = set; g_mask = mask; g_touched = touched; ++g_calls;
+    if (index >= 16) return;
+    unsigned short bit = (unsigned short)(1 << index); *touched |= bit; if (set) *mask |= bit; else *mask &= (unsigned short)~bit;
 }
-struct CBitMaskPair_00c0a8c0 {
-    unsigned char  _pad[0x2a];
-    unsigned short m_touchedMask16; unsigned short m_touchedMask;
-    unsigned char  _pad2e[0x4c - 0x2e];
-    unsigned short m_stateMask16; unsigned short m_stateMask;
-    void SetFlag16(unsigned long index, bool set) { SetMaskBit16(index, set, &m_stateMask16, &m_touchedMask16); }
-};
 int main()
 {
-    CBitMaskPair_00c0a8c0 o; o.m_touchedMask16 = 0; o.m_stateMask16 = 0xFFFF; o.m_touchedMask = 0; o.m_stateMask = 0;
-    o.SetFlag16(3, false); o.SetFlag16(12, true);
-    bool ok = (char*)g_mask == (char*)&o + 0x4c && (char*)g_touched == (char*)&o + 0x2a && g_index == 12 && g_set
-        && o.m_stateMask16 == (unsigned short)(0xFFFF & ~(1 << 3)) && o.m_touchedMask16 == (unsigned short)((1 << 3) | (1 << 12))
-        && o.m_touchedMask == 0 && o.m_stateMask == 0;
-    if (!ok) { std::printf("00c0a8a0_TEST FAIL\n"); return 1; }
-    std::printf("00c0a8a0_TEST PASS\n");
-    return 0;
+    unsigned char w[0x60], was[0x60]; int i; for (i = 0; i < 0x60; ++i) was[i] = w[i] = (unsigned char)(i * 7 + 3);
+    unsigned short& mask = *(unsigned short*)(w + 0x4c); unsigned short& touched = *(unsigned short*)(w + 0x2a);
+    mask = 0x00F0; touched = 0; LHA::CEventPlayOptions* o = (LHA::CEventPlayOptions*)w; bool ok = true;
+    o->OverrideGainFaderSend(3, true); ok &= g_index == 3 && g_set && g_mask == &mask && g_touched == &touched && mask == 0x00F8 && touched == 0x0008;
+    o->OverrideGainFaderSend(5, false); ok &= g_index == 5 && !g_set && mask == 0x00D8 && touched == 0x0028;
+    o->OverrideGainFaderSend(31, true); ok &= g_index == 31 && g_set && mask == 0x00D8 && touched == 0x0028 && g_calls == 3;
+    for (i = 0; i < 0x60; ++i) if (i != 0x4c && i != 0x4c + 1 && i != 0x2a && i != 0x2a + 1) ok &= w[i] == was[i];
+    printf(ok ? "00c0a8a0_TEST PASS\n" : "00c0a8a0_TEST FAIL\n"); return !ok;
 }

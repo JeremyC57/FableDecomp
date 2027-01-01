@@ -1,0 +1,10 @@
+# leaf ?Rotate@C3DVector@@QAEXMM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	_atan2f
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?atan2@@YAMMM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	?WrapAngle@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?GetAngleXY@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	109	-	n	n	?GetAngleYZ@C3DVector@@QBEMXZ
+EQ	EQ	00c25970	b,c	pickany	33	33	n	n	?GetMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?InitialiseFromAngles@C3DVector@@QAEABV1@MMM@Z

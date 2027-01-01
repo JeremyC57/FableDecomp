@@ -7,9 +7,8 @@
 // Leaf: ?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AABD50, 515 bytes, thiscall `ret 14h`; vtable 0x0129E6EC (CSoundEmitterLH) slot 4, the
 //   engine/CASoundEmitter.h slot name (Anniversary 360 PDB + Ego_r/FableWin ?PlaySoundEvent@CThingSoundEmitter forwarder 0x0082A550).
-// Callees: LHA::CEventPlayOptions::CEventPlayOptions 0x00C0A790, its send-fader setters 0x00C0A8A0 / 0x00C0A8C0 (landed as
-//   CBitMaskPair_00c0a8c0::SetFlag16 / SetFlag; NAME_FIXES.tsv respells them LHA::CEventPlayOptions::SetFlag16 / SetFlag, the
-//   method names descriptive), FindFirstSetBit 0x00A3F860 (inlined in the gain loop, called once out of line for
+// Callees: LHA::CEventPlayOptions::CEventPlayOptions 0x00C0A790, its send-fader setters 0x00C0A8A0 / 0x00C0A8C0 (OverrideGainFaderSend /
+//   OverridePitchFaderSend, names of the type records), FindFirstSetBit 0x00A3F860 (inlined in the gain loop, called once out of line for
 //   the pitch loop -- retail's argument there is the exhausted gain mask; the loop is written like the gain loop and VC7.1 hoists
 //   the invariant call by itself; FindFirstSetBit is a descriptive name, no PDB name found), CSoundSystem::GetEventManager
 //   0x00C0A590 (slot 6, descriptive as in the landed PlayAtmos 0x00AAC1D0; landed body gapscan_sub00c0a590), the event manager's slot 16 (+0x40), LHA::CET ctor/dtor 0x00C08720 / 0x00C08780, operator new
@@ -104,13 +103,13 @@ unsigned long CSoundEmitterLH::PlaySoundEvent(CASoundBank& bank, const CCharStri
     unsigned long bits = init.GainFaderBits;
     while (bits) {
         int bit = FindFirstSetBit(bits, 16);
-        options.SetFlag16(bit, true);
+        options.OverrideGainFaderSend(bit, true);
         bits ^= 1 << bit;
     }
     unsigned long pitchBits = init.PitchFaderBits;
     while (pitchBits) {
         int bit = FindFirstSetBit(bits, 16);   // as retail: the exhausted GAIN mask, not pitchBits (VC7.1 hoists the invariant call)
-        options.SetFlag(bit, true);
+        options.OverridePitchFaderSend(bit, true);
         pitchBits ^= 1 << bit;
     }
     if (options.HeadRelative) {

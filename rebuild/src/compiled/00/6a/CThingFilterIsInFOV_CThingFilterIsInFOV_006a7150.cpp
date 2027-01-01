@@ -1,5 +1,5 @@
 // CThingFilter_IsInFOV::CThingFilter_IsInFOV(const C3DVector& fromPos, const C3DVector& direction, float fov, float radius, bool angleTest3D) -- set up a view cone: cos of the half angle, normalised (optionally flattened) direction, and the eye pulled back so a cone of the given radius fits
-// Leaf: ??0CThingFilter_IsInFOV
+// Leaf: ??0CThingFilter_IsInFOV@@QAE@ABVC3DVector@@0MM_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006A7150, 286 bytes (+2 int3), `ret 14h`, no calls.
 // Globals: 0.5f 0x0122F59C, the double 6.2831854820251465 (2*pi as a float) 0x0124F2B8 fed to the fcos/fptan intrinsics,
 //   0.25f 0x0123078C, 1e-4f 0x0129BA3C, 1.0f 0x0122DED8.
@@ -33,7 +33,6 @@ class C3DVector { public:
     C3DVector& operator-=(const C3DVector& v) { X -= v.X; Y -= v.Y; Z -= v.Z; return *this; }
 };
 inline C3DVector operator*(float s, const C3DVector& v) { return C3DVector(s * v.X, s * v.Y, s * v.Z); }
-static const float TWO_PI = 6.2831855f;
 
 class CThingFilter_IsInFOV { public:
     C3DVector FromPos;                              // +0x00
@@ -51,10 +50,10 @@ CThingFilter_IsInFOV::CThingFilter_IsInFOV(const C3DVector& fromPos, const C3DVe
 {
     FOV = fov;
     float halfFov = fov * 0.5f;
-    CosFOV = (float)cos(halfFov * (double)TWO_PI);
+    CosFOV = (float)cos(halfFov * (double)6.2831855f);
     float backOff = 0.0f;
     if (halfFov < 0.25f)
-        backOff = (float)(radius / tan(halfFov * (double)TWO_PI));
+        backOff = (float)(radius / tan(halfFov * (double)6.2831855f));
     Direction = direction;
     if (!AngleTest3D)
         Direction.Z = 0.0f;

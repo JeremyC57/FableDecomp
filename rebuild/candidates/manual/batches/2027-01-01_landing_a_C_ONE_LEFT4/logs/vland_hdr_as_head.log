@@ -1,0 +1,48 @@
+addr       parity           behav  name
+006977f0   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+006977f0   RELOCATION_MATCH PASS   GetViewWidthAtPosition
+00a0ccd0   WARN SHARED_HEADER_AVAILABLE CWParsedItem (engine/CWParsedItem.h)
+00a0ccd0   WARN SHARED_HEADER_AVAILABLE CWStringParser (engine/CWStringParser.h)
+00a0ccd0   RELOCATION_MATCH PASS   ReadAsStringUntilCharacter
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundBankLH (engine/CSoundBankLH.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundManagerLH (engine/CSoundManagerLH.h)
+00aabd50   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aabd50   RELOCATION_MATCH PASS   PlaySoundEvent
+00cbe693   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00cbe693   RELOCATION_MATCH PASS   GetRandomPositionInsideRadius
+
+WINS: 4
+  006977f0 RELOCATION_MATCH CGameCameraManager::?GetViewWidthAtPosition@CGameCameraManager_Methods@@QAEMABVC3DVector@@@Z
+  00a0ccd0 RELOCATION_MATCH CWStringParser::?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@G@Z
+  00aabd50 RELOCATION_MATCH CSoundEmitterLH::?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z
+  00cbe693 RELOCATION_MATCH _global::?GetRandomPositionInsideRadius@@YI?AVC3DVector@@ABV1@M@Z
+addr       parity           behav  name
+006a7150   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+006a7150   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsInFOV (engine/CThingFilter_IsInFOV.h)
+006a7150   RELOCATION_MATCH PASS   CThingFilter_IsInFOV
+00a14040   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00a14040   RELOCATION_MATCH PASS   RotateXY
+00aabf60   WARN SHARED_HEADER_AVAILABLE CSoundBankLH (engine/CSoundBankLH.h)
+00aabf60   WARN SHARED_HEADER_AVAILABLE CSoundEmitterLH (engine/CSoundEmitterLH.h)
+00aabf60   RELOCATION_MATCH PASS   PlaySample
+
+WINS: 3
+  006a7150 RELOCATION_MATCH CThingFilter_IsInFOV::??0CThingFilter_IsInFOV@@QAE@ABVC3DVector@@0MM_N@Z
+  00a14040 RELOCATION_MATCH C3DVector::?RotateXY@C3DVector@@QAEXM@Z
+  00aabf60 RELOCATION_MATCH CSoundEmitterLH::?PlaySample@CSoundEmitterLH@@UAEKAAVCASoundBank@@J_NABVCSoundInit@@1@Z
+addr       parity           behav  name
+007d7f10   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+007d7f10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007d7f10   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+007d7f10   WARN SHARED_HEADER_AVAILABLE CTCTavernGameSpotTheAddition (engine/CTCTavernGameSpotTheAddition.h)
+007d7f10   RELOCATION_MATCH PASS   PositionCover
+00a14260   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00a14260   RELOCATION_MATCH PASS   Rotate
+00c2d0c0   MATCH            PASS   CAtmosLimits
+
+WINS: 3
+  007d7f10 RELOCATION_MATCH CTCTavernGameSpotTheAddition::?PositionCover@CTCTavernGameSpotTheAddition@@AAEXM@Z
+  00a14260 RELOCATION_MATCH C3DVector::?Rotate@C3DVector@@QAEXMM@Z
+  00c2d0c0 MATCH CAtmosLimits::??0CAtmosLimits@@QAE@JJ@Z

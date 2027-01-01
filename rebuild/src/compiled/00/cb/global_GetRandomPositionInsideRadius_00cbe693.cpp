@@ -16,7 +16,6 @@
 #pragma optimize("s", on)
 #include <math.h>
 #pragma intrinsic(sin, cos)
-static const float TWO_PI = 6.2831855f;
 class C3DVector {
 public:
     float X, Y, Z;
@@ -26,10 +25,10 @@ public:
     // Ego_r.pdb ?InitialiseFromAngles@C3DVector@@QAEABV1@MMM@Z: angles in turns, length
     FABLE_FORCEINLINE const C3DVector& InitialiseFromAngles(float angleXY, float angleYZ, float length)
     {
-        float cosYZ = (float)cos(angleYZ * (double)TWO_PI);
-        X = (float)(sin(angleXY * (double)TWO_PI) * (cosYZ * length));
-        Y = (float)(cos(angleXY * (double)TWO_PI) * (cosYZ * length));
-        Z = (float)(sin(angleYZ * (double)TWO_PI) * length);
+        float cosYZ = (float)cos(angleYZ * (double)6.2831855f);
+        X = (float)(sin(angleXY * (double)6.2831855f) * (cosYZ * length));
+        Y = (float)(cos(angleXY * (double)6.2831855f) * (cosYZ * length));
+        Z = (float)(sin(angleYZ * (double)6.2831855f) * length);
         return *this;
     }
 };

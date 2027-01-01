@@ -1,0 +1,3 @@
+00878be0.obj : error LNK2005: "private: class C3DVector __thiscall NCameraModes::CProjectileWeapon::GetCamPosOffsetXY(float)const " (?GetCamPosOffsetXY@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@M@Z) already defined in 00878a80.obj
+008ebb50.obj : error LNK2005: "public: bool __thiscall NCreatureMode::CModeHoverBase::CRadialArea::IsPosInArea(class C2DVector const &,bool)const " (?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z) already defined in 008ea3f0.obj
+008ebc90.obj : error LNK2005: "public: bool __thiscall NCreatureMode::CModeHoverBase::CRadialArea::IsPosInArea(class C2DVector const &,bool)const " (?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z) already defined in 008ea3f0.obj

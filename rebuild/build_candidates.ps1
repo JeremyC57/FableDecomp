@@ -62659,14 +62659,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a860'
-        Module = 'CAnimateThing'
+        Module = 'LHA::CEventPlayOptions'
         Source = '00/c0/CAnimateThing_SetAsFinished_00c0a860.cpp'
         TestSource = '00/c0/CAnimateThing_SetAsFinished_00c0a860_test.cpp'
         PassPattern = 'PARITY_OK'
     }
     [pscustomobject]@{
         Address = '00c0a880'
-        Module = 'CAnimateThing'
+        Module = 'LHA::CEventPlayOptions'
         Source = '00/c0/CAnimateThing_SetAsFinished_00c0a880.cpp'
         TestSource = '00/c0/CAnimateThing_SetAsFinished_00c0a880_test.cpp'
         PassPattern = 'BEHAVIOR_OK'
@@ -122389,7 +122389,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2d0c0'
-        Module = 'CDateAndTime'
+        Module = 'CAtmosLimits'
         Source = '00/c2/CDateAndTime_CDateAndTime_00c2d0c0.cpp'
         TestSource = '00/c2/CDateAndTime_CDateAndTime_00c2d0c0_test.cpp'
         PassPattern = 'PASS_00c2d0c0'
@@ -267692,7 +267692,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006d4d00'
-        Module = '_global'
+        Module = 'CIntelligentPointer<CThingAICreature>'
         Source = '00/6d/global_FUN006d4d00_006d4d00.cpp'
         TestSource = '00/6d/global_FUN006d4d00_006d4d00_test.cpp'
         PassPattern = '006d4d00_TEST PASS'

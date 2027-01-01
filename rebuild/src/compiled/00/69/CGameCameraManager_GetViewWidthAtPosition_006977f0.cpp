@@ -10,7 +10,7 @@
 // Layout: engine/CGameCameraManager.h (PDB, fits): Camera +4 (CCamera: WorldPosition +0, HorizontalFOV +0x2c).
 // Shape: the FOV is fetched first; the camera position is copied into a frame C3DVector (memberwise user copy constructor: x and y
 // forwarded into the x87, z through eax), the delta built component by component (x spilled to the frame), the length is
-// sqrt(z*z + y*y + x*x) through the intrinsic, tan is the x87 `fptan` intrinsic on `(fov * 0.5f) * (double)TWO_PI` (two
+// sqrt(z*z + y*y + x*x) through the intrinsic, tan is the x87 `fptan` intrinsic on `(fov * 0.5f) * (double)6.2831855f` (two
 // multiplies, `fmul dword` then `fmul qword`; an all-float product folds 0.5 * 2pi into one constant), `* 2` is `fadd st,st`.
 #include "engine/CGameCameraManager.h"
 #include <math.h>
@@ -25,7 +25,6 @@ class CCamera { public:                                   // PDB 56 bytes
     float GetFOV() const;                          // 0x00A0BEB0
 };
 
-const float TWO_PI = 6.2831855f;
 
 struct CGameCameraManager_Methods : CGameCameraManager {
     float GetViewWidthAtPosition(const C3DVector& position);
@@ -41,5 +40,5 @@ float CGameCameraManager_Methods::GetViewWidthAtPosition(const C3DVector& positi
     delta.Y = position.Y - cameraPosition.Y;
     delta.Z = position.Z - cameraPosition.Z;
     float distance = (float)sqrt(delta.Z * delta.Z + delta.Y * delta.Y + delta.X * delta.X);
-    return (float)(tan((fov * 0.5f) * (double)TWO_PI) * distance) * 2.0f;
+    return (float)(tan((fov * 0.5f) * (double)6.2831855f) * distance) * 2.0f;
 }

@@ -1,0 +1,9 @@
+# leaf ??0CThingFilter_IsInFOV@@QAE@ABVC3DVector@@0MM_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetLengthSquared@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	?Normalise@C3DVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??ZC3DVector@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??D@YA?AVC3DVector@@MABV0@@Z

@@ -1,19 +1,14 @@
-// _global::FUN_006d4d00() -- CIntelligentPointer<CThing> raw-pointer accessor: forwards to CBaseIntelligentPointer::GetPItem
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x006D4D00, 5 bytes: a lone `jmp 0x00A01B50` (tail call, `this` passed through).
-//   Unreferenced out-of-line copy of an inline typed accessor (the next function, 0x006D4D10, is the
-//   CIntelligentPointer<const CThing> constructor).
-class CThing;
-class CBaseObject;
-
+// CIntelligentPointer<CThingAICreature>::Get() const -- the item as its own type: CBaseIntelligentPointer::GetPItem with a cast that changes nothing
+// Leaf: ?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006D4D00, 5 bytes: `jmp 0x00A01B50` (the tail call of GetPItem). Nothing calls it: the free-standing copy of an inline member.
+// Class (proven): the function stands in tc_followed.obj between IS_THING_DEAD<CThingBuilding*> 0x006D4CE0 and the copy constructor 0x006D4D10 of
+//   CIntelligentPointer<CThingAICreature> (RTTI of its table 0x0123E7E0). CTCFollowed holds lists of CIntelligentPointer<CThing> and
+//   CIntelligentPointer<CThingAICreature> only, and CThing's two copies of this jump stand at 0x004A97C0 and 0x004A97D0.
+// Member (best evidence): ?Get@, ??C (operator->) and the private ?GetPointer@ of this class are all in the PDBs and all compile to this one jump; Ego_r.pdb
+//   has no free-standing copy of any of them, so the choice of Get is not proven.
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_POINTEE_OPAQUE
+class CThingAICreature;
 #include "engine/CIntelligentPointer.h"
 
-struct CIntelligentPointer_CThing : CBaseIntelligentPointer {
-    CThing* FUN_006d4d00() const;
-};
-
-CThing* CIntelligentPointer_CThing::FUN_006d4d00() const
-{
-    return (CThing*)GetPItem();
-}
+template CThingAICreature* CIntelligentPointer<CThingAICreature>::Get() const;

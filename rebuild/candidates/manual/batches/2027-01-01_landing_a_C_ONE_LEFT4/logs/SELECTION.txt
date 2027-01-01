@@ -1,0 +1,2 @@
+SELECTION_CHANGE 006d4d00 NODUPLICATES -> ANY NOT STATED (template) ?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+SELECTION_CHANGE summary: 58 rows measured, 57 unchanged, 1 changed, 0 not measured

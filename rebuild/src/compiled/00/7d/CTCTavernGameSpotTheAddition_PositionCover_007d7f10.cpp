@@ -7,12 +7,12 @@
 //          def at +0x70); CTCTavernGame::PositionMesh(CThing*, const C3DVector&, const CRightHandedSet&, const C3DVector&,
 //          float, float) 0x005EABC0 (Ego_r.pdb: static `__fastcall`; the landed callers 0x007D4E30 / 0x007D60C0 /
 //          0x008EF2F0 declare it as a global with three different trailing types); the def's slot 1 on release.
-//          Constants: 0.5f 0x0122F59C, (double)TWO_PI 0x0124F2B8, 1.0 0x01237F00, 0.5 0x012316F0.
+//          Constants: 0.5f 0x0122F59C, (double)6.2831855f 0x0124F2B8, 1.0 0x01237F00, 0.5 0x012316F0.
 // Layout: retail CTCTavernGameSpotTheAddition (Ego_r.pdb - 0x18, CTCTavernGame is 0xf0 here): Cover +0xf8, BoardPos +0x11c,
 //         BoardRHSet +0x128; CTavernGameSpotTheAdditionDef: CoverLength +0x34 (PDB offset), LengthMovementScale +0x7c and
 //         HeightMovementScale +0x80 (Ego_r.pdb - 8: two 12-byte vectors before them).
 // Shape: the eased fraction `(1 - cos(pi * f)) * 0.5`, the arc angle and the two offsets are float locals that VC7.1
-//        keeps unrounded on the x87 stack (no /Op): `fraction * 0.5f * (double)TWO_PI` keeps both multiplies, the float
+//        keeps unrounded on the x87 stack (no /Op): `fraction * 0.5f * (double)6.2831855f` keeps both multiplies, the float
 //        `eased * 0.5f` multiplies by the dword 0.5f before the double 2*pi, the angle is duplicated for cos and sin; the
 //        offset is a C3DVector temporary built after the two trailing float pushes; the def stays in esi to the short `dec [esi+4] ; jne` release only when VC7.1 sees the
 //        GetSubDef body (a stand-in compiled above under `#pragma auto_inline(off)`); only PositionCover is graded.
@@ -40,7 +40,6 @@
 #include <math.h>
 #pragma intrinsic(cos, sin)
 
-const float TWO_PI = 6.2831855f;
 
 #include "engine/C3DVector.h"
 class CRightHandedSet { public: float Up[3], Forward[3]; };
@@ -83,8 +82,8 @@ void CTCTavernGameSpotTheAddition::PositionCover(float fraction)
     if (Cover) {
         CDefPointer<const CTavernGameSpotTheAdditionDef> def;
         GetDef(&def);
-        float eased = (float)((1.0 - cos(fraction * 0.5f * (double)TWO_PI)) * 0.5);
-        float angle = (float)(eased * 0.5f * (double)TWO_PI);
+        float eased = (float)((1.0 - cos(fraction * 0.5f * (double)6.2831855f)) * 0.5);
+        float angle = (float)(eased * 0.5f * (double)6.2831855f);
         float along = (float)((1.0 - cos(angle)) * def->LengthMovementScale * def->CoverLength);
         float up = (float)(sin(angle) * def->HeightMovementScale * def->CoverLength);
         CTCTavernGame::PositionMesh(Cover, BoardPos, BoardRHSet, C3DVector(0.0f, along, up), 0.0f, 0.0f);

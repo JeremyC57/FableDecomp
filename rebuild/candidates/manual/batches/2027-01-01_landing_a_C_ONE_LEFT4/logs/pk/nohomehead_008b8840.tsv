@@ -1,0 +1,15 @@
+??$_Construct@PBVCAnimationEntry@@PBV1@@std@@YAXPAPBVCAnimationEntry@@ABQBV1@@Z
+??$_Destroy@PAPBVCAnimationEntry@@@std@@YAXPAPBVCAnimationEntry@@0@Z
+??$__destroy@PAPBVCAnimationEntry@@PBV1@@std@@YAXPAPBVCAnimationEntry@@00@Z
+??$__destroy_aux@PAPBVCAnimationEntry@@@std@@YAXPAPBVCAnimationEntry@@0ABU__true_type@0@@Z
+??$fill_n@PAPBVCAnimationEntry@@IPBV1@@std@@YAPAPBVCAnimationEntry@@PAPBV1@IABQBV1@@Z
+??$max@I@std@@YAABIABI0@Z
+??0CCreatureAction_PlayCombatAnimation@@QAE@ABV0@@Z
+??0CSoundPair@@QAE@XZ
+??0__true_type@std@@QAE@XZ
+?_M_clear@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@IAEXPAPBVCAnimationEntry@@00@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PBVCAnimationEntry@@@std@@QAEPAPBVCAnimationEntry@@IPBX@Z
+?deallocate@?$allocator@PBVCAnimationEntry@@@std@@QAEXPAPBVCAnimationEntry@@I@Z
+?size@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QBEIXZ

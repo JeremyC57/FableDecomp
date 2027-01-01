@@ -263,7 +263,13 @@ public:
  CDefPointer<CMeleeCombatAbilityDef const > GetPMeleeAbility() const;
 #endif
 #ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
- virtual void OnAnimationLoaded();
+#ifdef FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_PASS30
+protected:
+#endif
+ virtual void OnAnimationLoaded();   // protected: ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ in the PDBs
+#ifdef FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_PASS30
+public:
+#endif
 #endif
  CIntelligentPointer<CThing> PTarget;
  CIntelligentPointer<CThing const > PCameraPoint;

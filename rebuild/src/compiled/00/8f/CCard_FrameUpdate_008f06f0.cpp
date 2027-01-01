@@ -9,7 +9,7 @@
 //         float scale) @ 0x005EABC0 (__fastcall global; the landed CTCTavernGameCoinBase::UpdateMeshes declares the 5th
 //         parameter `long` and passes 0 -- here it receives a float bit pattern straight from a float slot, so it is a float).
 // Globals: CMainGameComponent::GetConstantFPS() 0x01375550 (long). Float pool: 1.0f 0x0122DED8, 0.0f 0x0122DEDC, 0.5f 0x0122F59C; double pool:
-//          (double)TWO_PI 0x0124F2B8, 1.0 0x01237F00, 0.25 0x01238010.
+//          (double)6.2831855f 0x0124F2B8, 1.0 0x01237F00, 0.25 0x01238010.
 // Layout (Ego_r.pdb CCard, 88 bytes, byte-packed vectors, as the landed CCard::Move @ 0x008F0660 / Turn @ 0x008F0620 model
 // it): InitialRotation +0x0c, FinalRotation +0x10, TurnSpeed +0x14, TurnFraction +0x18, MoveSpeed +0x1c, MoveFraction +0x20,
 // Turning +0x24, Moving +0x26, LocalPos +0x27, NewLocalPos +0x33, CurrentPos +0x3f, Width +0x4c. CRightHandedSet: Up +0x00.
@@ -43,7 +43,6 @@
 #include "engine/CCard.h"
 #include "engine/CMainGameComponent.h"
 #include "engine/CTCTavernGame.h"
-static const float TWO_PI = 6.2831855f;       // double pool 0x0124F2B8 = (double)6.2831855f
 extern "C" double __cdecl cos(double);
 extern "C" double __cdecl sin(double);
 #pragma intrinsic(cos, sin)
@@ -73,7 +72,7 @@ void CCard::FrameUpdate(const C3DVector& position, const CRightHandedSet& orient
             TurnFraction = 0.0f;
         } else
             turn = InitialRotation + (FinalRotation - InitialRotation) * TurnFraction;
-        double angle = turn * (double)TWO_PI;
+        double angle = turn * (double)6.2831855f;
         tilt = (float)((1.0 - cos(angle)) * 0.25);
         if (turn < 0.0f)
             tilt = -tilt;

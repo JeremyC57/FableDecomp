@@ -1,0 +1,20 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13105 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: operator ??RCThingFilter_IsElectrocutable@?A0x@@QBE_NABVCThing@@@Z: 3 class-token rows, 3 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 48270 landed candidate objects
+orphan check: 1 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _TWO_PI
+orphan check: preprocessor cache 53379 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 48270 hits (5110 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$list@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ: 6 landed objects define or reference it, 0 not cleared
+  ??RCThingFilter_IsElectrocutable@?A0x@@QBE_NABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CrimeText@?A0x@@3PAVCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?FUN_006d4d00@CIntelligentPointer_CThing@@QBEPAVCThing@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetFlag16@CEventPlayOptions@LHA@@QAEXK_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetFlag@CEventPlayOptions@LHA@@QAEXK_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetLoopCount@CEventPlayOptions@LHA@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StoreMembersReturnThis_00c2d0c0@T@@QAEPAU1@HH@Z: 0 landed objects define or reference it, 0 not cleared
+  _TWO_PI: 0 landed objects define or reference it, 0 not cleared

@@ -17196,7 +17196,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006d4cc0	FUN_006d4cc0	_global	unknown	undefined	0		0			discovered	boundary							
 006d4cd0	FUN_006d4cd0	_global	unknown	undefined	0		0			discovered	boundary							
 006d4ce0	IS_THING_DEAD	_global	unknown	undefined	0		0			discovered	boundary							
-006d4d00	FUN_006d4d00	_global	unknown	undefined	0		0			discovered	boundary							
+006d4d00	Get	CIntelligentPointer<CThingAICreature>	unknown	undefined	0		0			discovered	boundary							
 006d4d10	CIntelligentPointer	CIntelligentPointer<CThingAICreature>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CIntelligentPointer<class_CThing_const_> *	0	yes	accepted									
 006d4d40	RemoveAllFollowers	CTCFollowed	__thiscall	void	1	CTCFollowed *	1	yes	accepted									
 006d4d70	IsFollower	CTCFollowed	__thiscall	bool	2	CTCFollowed *,CThingAICreature *	1	yes	accepted									
@@ -43814,10 +43814,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c0a6b0	`scalar deleting destructor'	CSoundSystem	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a6b0.cpp
 00c0a6d0	CItemDispatcher	CItemDispatcher	__thiscall	undefined	1	CCombatAbilityStrafeDef *	0	yes	accepted									
 00c0a790	CEventPlayOptions	LHA::CEventPlayOptions	__thiscall	undefined	2	CEngineWaterBackgroundSubPatch *,CEngineLandscapeMap *	0	yes	accepted									
-00c0a860	SetAsFinished	CAnimateThing	__thiscall	void	1	CAnimateThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CAnimateThing_SetAsFinished_00c0a860.cpp
-00c0a880	SetAsFinished	CAnimateThing	__thiscall	void	1	CAnimateThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CAnimateThing_SetAsFinished_00c0a880.cpp
-00c0a8a0	SetFlag16	LHA::CEventPlayOptions	__thiscall	bool	1	CTCLook *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CTCLook_IsTurningBody_00c0a8a0.cpp
-00c0a8c0	SetFlag	LHA::CEventPlayOptions	__thiscall	bool	1	CTCLook *	1	yes	accepted									
+00c0a860	OverrideLoopCount	LHA::CEventPlayOptions	__thiscall	void	1	CAnimateThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CAnimateThing_SetAsFinished_00c0a860.cpp
+00c0a880	OverrideInterruptable	LHA::CEventPlayOptions	__thiscall	void	1	CAnimateThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CAnimateThing_SetAsFinished_00c0a880.cpp
+00c0a8a0	OverrideGainFaderSend	LHA::CEventPlayOptions	__thiscall	bool	1	CTCLook *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c0\CTCLook_IsTurningBody_00c0a8a0.cpp
+00c0a8c0	OverridePitchFaderSend	LHA::CEventPlayOptions	__thiscall	bool	1	CTCLook *	1	yes	accepted									
 00c0a9a0	~CAudioParamBlock	CAudioParamBlock	__thiscall	void	1	CJoystick *	1	yes	accepted									
 00c0aa10	GetGainSendFaderCount	CAudioParamBlock	__thiscall	void	1	CTCElectrocutedEffect *	1	yes	accepted									
 00c0aa40	SetGainSendFaderName	CAudioParamBlock	unknown	undefined	0		0	yes	accepted									
@@ -45452,7 +45452,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c2d030	~CSoundAtmosChannelList	CSoundAtmosChannelList	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 00c2d080	`scalar_deleting_destructor'	CSoundAtmosChannelList	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d080.cpp
 00c2d0a0	`scalar_deleting_destructor'	CSoundAtmos	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0.cpp
-00c2d0c0	CDateAndTime	CDateAndTime	__thiscall	undefined	8	CDateAndTime *,long,ulong,ulong,ulong,ulong,ulong,ulong	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CDateAndTime_CDateAndTime_00c2d0c0.cpp
+00c2d0c0	CAtmosLimits	CAtmosLimits	__thiscall	undefined	8	CDateAndTime *,long,ulong,ulong,ulong,ulong,ulong,ulong	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CDateAndTime_CDateAndTime_00c2d0c0.cpp
 00c2d0f0	GetTime	CClock	__thiscall	EInputKey	1	CInputEvent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CInputEvent_GetKey_00c2d0f0.cpp
 00c2d100	PickDelay	CRandomDelay_00c2d100	__thiscall	void	1	CTCLook *	1	yes	accepted									
 00c2d160	StartIdleInstances	CInstanceManager	unknown	undefined	0		0	yes	accepted									

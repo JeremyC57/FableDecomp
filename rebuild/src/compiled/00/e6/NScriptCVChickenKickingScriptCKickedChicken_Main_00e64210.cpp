@@ -14,12 +14,12 @@
 //   CCharString 0x0099EBF0 / ~ 0x0099EAE0, _CIacos 0x00BFEBA2 (intrinsic acos; cos is the inline fcos),
 //   CScriptGameResourceObjectScriptedThingBase::IsValid 0x00CD23B9 / Release 0x00CD2770; Game slots 6/60/455/690 (GetPos via the thing,
 //   MsgIsKicked, EntityGetShotStrikePos, PlaySoundOnThing). Constants: 0.0f, 1.0f, -1.0f, DELTA_NOTIONAL_ZERO 0x0129BA3C,
-//   INV_TWO_PI 0x01237F08 (float), 0.5f 0x0122F59C, TWO_PI 0x0124F2B8 (double) -- fltchk pairs every one.
+//   INV_TWO_PI 0x01237F08 (float), 0.5f 0x0122F59C, (double)6.2831855f 0x0124F2B8 (double) -- fltchk pairs every one.
 // Layout: CKickedChicken ParentClass +0x14, PMasterData +0x18 (local class model, as the landed CKickedChicken siblings); parent
 //   engine/NScript_CV_ChickenKickingScript.h: DistanceBand, FinalSector (+0x4c in this function's store), ChickenLanded, seh_Chicken.
 // Shape: the landing wait is `bool landed; while (!landed)` with an if / else-if setting the flag (a while(true)+break rotates the loop);
 //   the foul / hero copies use the implicit operator= so all three floats are stored; the angle dot is a running sum Z, Y, X; acos * INV_
-//   TWO_PI and * 0.5f stay separate statements (a literal product folds into one constant); ++sector is its own statement.
+//   (double)6.2831855f and * 0.5f stay separate statements (a literal product folds into one constant); ++sector is its own statement.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #include "engine/EHeroAbility.h"
@@ -53,7 +53,6 @@ CCharString __fastcall GFIntToCharString(long);                         // 0x009
 CCharString __fastcall operator+(const char*, const CCharString&);      // 0x0099F690
 float __fastcall GetDistanceBetweenThings(const CScriptThing& a, const CScriptThing& b);              // 0x00CBE512
 float __fastcall GetDistanceBetweenThingAndPosition(const CScriptThing& thing, const C3DVector& pos); // 0x00CBE551
-static const float TWO_PI = 6.2831855f;
 static const float INV_TWO_PI = 0.15915494f;
 inline CScriptThing::~CScriptThing() { }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
@@ -148,7 +147,7 @@ void CV_ChickenKickingScript::CKickedChicken::Main()
                     else if (angle > 1.0f) angle = 1.0f;
                     angle = 0.5f * ((float)acos(angle) * INV_TWO_PI);
                     a.Rotate(C3DVector(0.0f, 0.0f, 1.0f), angle);
-                    if (direction.Dot(a) > cos(angle * (double)TWO_PI))
+                    if (direction.Dot(a) > cos(angle * (double)6.2831855f))
                         ParentClass->FinalSector = sector;
                 }
                 ++sector;

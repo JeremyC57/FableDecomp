@@ -1,0 +1,1 @@
+ROWDATA C_ONE_LEFT4: 58 rows read, 168 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out

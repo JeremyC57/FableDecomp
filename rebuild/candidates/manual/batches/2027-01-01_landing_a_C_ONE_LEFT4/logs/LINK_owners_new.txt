@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00878be0.obj : error LNK2005: "private: class C3DVector __thiscall NCameraModes::CProjectileWeapon::GetCamPosOffsetXY(float)const " (?GetCamPosOffsetXY@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@M@Z) already defined in 00878a80.obj
+008ebb50.obj : error LNK2005: "public: bool __thiscall NCreatureMode::CModeHoverBase::CRadialArea::IsPosInArea(class C2DVector const &,bool)const " (?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z) already defined in 008ea3f0.obj
+008ebc90.obj : error LNK2005: "public: bool __thiscall NCreatureMode::CModeHoverBase::CRadialArea::IsPosInArea(class C2DVector const &,bool)const " (?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z) already defined in 008ea3f0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_ONE_LEFT4\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
