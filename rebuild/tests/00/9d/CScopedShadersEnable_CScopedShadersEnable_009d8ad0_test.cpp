@@ -1,26 +1,31 @@
-// Behaviour test for 0x009D8AD0 CScopedShadersEnable constructor: saved states and the enable/disable calls.
-#include <cstdio>
-struct Mgr {
-    bool VertexShadersEnabled, PixelShadersEnabled; int calls;
-    void EnableVertexShaders() { VertexShadersEnabled = true; ++calls; }
-    void DisableVertexShaders() { VertexShadersEnabled = false; ++calls; }
-    void EnablePixelShaders() { PixelShadersEnabled = true; ++calls; }
-    void DisablePixelShaders() { PixelShadersEnabled = false; ++calls; }
-    void SetVertexShadersEnabled(bool e, bool* old) { if (old) *old = VertexShadersEnabled; if (e != VertexShadersEnabled) { if (e) EnableVertexShaders(); else DisableVertexShaders(); } }
-    void SetPixelShadersEnabled(bool e, bool* old) { if (old) *old = PixelShadersEnabled; if (e != PixelShadersEnabled) { if (e) EnablePixelShaders(); else DisablePixelShaders(); } }
-};
-Mgr g_ShaderRenderManager;
-struct Scope {
-    bool OldVertexEnable, OldPixelEnable;
-    Scope(bool vs, bool ps) { g_ShaderRenderManager.SetVertexShadersEnabled(vs, &OldVertexEnable); g_ShaderRenderManager.SetPixelShadersEnabled(ps, &OldPixelEnable); }
-};
+// Behaviour test for 0x009D8AD0, on the row's own object -- the constructor saves both states, then switches the ones that differ, vertex shaders first; all 16 combinations.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[64];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" unsigned char g_manager[0x1000]; unsigned char g_manager[0x1000];   // the singleton 0x013BC470; vertex shaders enabled +0x390, pixel shaders enabled +0x391
+extern "C" void __fastcall VertexOn(void* m) { CHECK(m == g_manager); strcat(g_log, "V"); g_manager[0x390] = 1; }
+extern "C" void __fastcall VertexOff(void* m) { CHECK(m == g_manager); strcat(g_log, "v"); g_manager[0x390] = 0; }
+extern "C" void __fastcall PixelOn(void* m) { CHECK(m == g_manager); strcat(g_log, "P"); g_manager[0x391] = 1; }
+extern "C" void __fastcall PixelOff(void* m) { CHECK(m == g_manager); strcat(g_log, "p"); g_manager[0x391] = 0; }
+#pragma comment(linker, "/alternatename:?SingletonInstance@CShaderRenderManager@@0V1@A=_g_manager")
+#pragma comment(linker, "/alternatename:?EnableVertexShaders@CShaderRenderManager@@QAEXXZ=@VertexOn@4")
+#pragma comment(linker, "/alternatename:?DisableVertexShaders@CShaderRenderManager@@QAEXXZ=@VertexOff@4")
+#pragma comment(linker, "/alternatename:?EnablePixelShaders@CShaderRenderManager@@QAEXXZ=@PixelOn@4")
+#pragma comment(linker, "/alternatename:?DisablePixelShaders@CShaderRenderManager@@QAEXXZ=@PixelOff@4")
+#pragma comment(linker, "/alternatename:?EnableVertexShaders@CShaderRenderManager@@AAEXXZ=@VertexOn@4")
+#pragma comment(linker, "/alternatename:?DisableVertexShaders@CShaderRenderManager@@AAEXXZ=@VertexOff@4")
+#pragma comment(linker, "/alternatename:?EnablePixelShaders@CShaderRenderManager@@AAEXXZ=@PixelOn@4")
+#pragma comment(linker, "/alternatename:?DisablePixelShaders@CShaderRenderManager@@AAEXXZ=@PixelOff@4")
+extern "C" void* __fastcall Function(void* self, void*, bool vertex, bool pixel);
+#pragma comment(linker, "/alternatename:@Function@16=??0CScopedShadersEnable@@QAE@_N0@Z")
 int main()
 {
-    g_ShaderRenderManager.VertexShadersEnabled = true; g_ShaderRenderManager.PixelShadersEnabled = false; g_ShaderRenderManager.calls = 0;
-    Scope s(false, false);
-    if (!s.OldVertexEnable || s.OldPixelEnable || g_ShaderRenderManager.VertexShadersEnabled || g_ShaderRenderManager.calls != 1) { std::printf("009d8ad0_TEST FAIL\n"); return 1; }
-    Scope t(true, true);
-    if (t.OldVertexEnable || t.OldPixelEnable || !g_ShaderRenderManager.PixelShadersEnabled || g_ShaderRenderManager.calls != 3) { std::printf("009d8ad0_TEST FAIL\n"); return 1; }
-    std::printf("009d8ad0_TEST PASS\n");
-    return 0;
+    for (int k = 0; k < 16; ++k) {
+        int vertex = k & 1, pixel = k >> 1 & 1, wasVertex = k >> 2 & 1, wasPixel = k >> 3; unsigned char scope[4]; memset(scope, 0x5A, 4); memset(g_manager, 0x5A, sizeof g_manager); g_manager[0x390] = (unsigned char)wasVertex; g_manager[0x391] = (unsigned char)wasPixel; g_log[0] = 0;
+        char want[4] = ""; if (vertex != wasVertex) strcat(want, vertex ? "V" : "v"); if (pixel != wasPixel) strcat(want, pixel ? "P" : "p");
+        CHECK(Function(scope, 0, vertex != 0, pixel != 0) == scope); CHECK(scope[0] == wasVertex && scope[1] == wasPixel && scope[2] == 0x5A && scope[3] == 0x5A); CHECK(strcmp(g_log, want) == 0); CHECK(g_manager[0x390] == vertex && g_manager[0x391] == pixel);
+    }
+    printf(g_fails ? "009d8ad0_TEST FAIL\n" : "009d8ad0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -15,53 +15,5 @@
 //   0x00B9AC30 (GetTexture inline = the GetFrame sibling text; inline PeekGraphicInfoFrame = retail's twice-evaluated `index <
 //   size ? &GraphicList[index] : 0` diamond). `if (frame_info->GetTexture(&texture, ...)) return texture; return
 //   frame_info->GetBlankTexture();` sinks retail's `push ebx` (0x00BA98B6) past the diamond; matched at the first grade.
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETTEXTURE_INLINE
-#define FABLE_RETAIL_CGRAPHICINFOFRAME_TOUCHFRAME
-#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETBANK_DIRECT
-#define FABLE_RETAIL_CFRAMEDATA_ISLOADING
-#define FABLE_RETAIL_CFRAMEDATA_ISLOADING_ISNULL
-#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
-#define FABLE_RETAIL_CGRAPHICDATABANK_PEEKGRAPHIC
-#define FABLE_RETAIL_CGRAPHICDATABANK_PEEKGRAPHICINFOFRAME
-#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
-#define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_CGRAPHICFRAME
-#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
-#define FABLE_RETAIL_CRESOURCEBANK_CURRENTFRAME_DIRECT
-#define FABLE_RETAIL_CMANAGEDTEXTURE_TOUCHTEXTURE_GET
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
-#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CASTTOBASE
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
-#define FABLE_RETAIL_C3DMESHMATERIAL_MAPBANKINDICES
-#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
-#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERMESHBASE_ANIMATEDMESH
-#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
-#define FABLE_RETAIL_CENGINECOMPONENT
-#include "fable_compiler.h"
-#include "engine/CEnginePrimitiveRenderer.h"
-#include "engine/CEnginePrimitiveManagerMeshBase.h"
-#include "engine/C3DMeshMaterial.h"
-#include "engine/CGraphicDataBank.h"
-#include "engine/CGraphicInfo.h"
-#include "engine/CGraphicInfoFrame.h"
-namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }   // 0x01436E80
-
-const CTexture* CEnginePrimitiveManagerMeshBase::GetReflectionTexture(const C3DMeshMaterial* material, unsigned long mipmap_level, bool& failed, const CGraphicDataBank* graphic_bank, const bool block_on_load)
-{
-    const CTexture* texture;
-    long graphic_index = material->GetReflectionMapBankIndex();
-    if (graphic_index == 0)
-        return graphic_bank->GetBlankTexture(CGraphicDataBank::TEXTURE_TYPE_OPAQUE);
-    const CGraphicInfoFrame* frame_info = graphic_bank->PeekGraphicInfoFrame(graphic_index, 0);
-    unsigned long get_flags = 0;
-    if (NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad() || block_on_load)
-        get_flags = 1;
-    if (frame_info->GetTexture(&texture, mipmap_level, get_flags))
-        return texture;
-    return frame_info->GetBlankTexture();
-}
+// Option S thin row: the function is defined in the unit of RenderMeshPrimitive 0x00BA5260, included below; no code of its own.
+#include "../src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp"

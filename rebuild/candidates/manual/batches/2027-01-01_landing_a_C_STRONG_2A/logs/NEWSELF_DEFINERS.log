@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 224 landed candidate objects
+orphan check: preprocessor cache 261 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 224 hits (37 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CScopedShadersEnable@@QAE@_N0@Z: 37 landed objects define or reference it, 37 not cleared
+  ??1CScopedShadersEnable@@QAE@XZ: 37 landed objects define or reference it, 37 not cleared
+  ?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDataBank@@_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetAppropriateMipmap@CEnginePrimitiveManagerMeshBase@@SIKABVC3DVector@@ABVCMatrix3x4@@ABVC3DPrimitive2@@MPBVC3DMeshMaterial@@PBVCGraphicDataBank@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z: 5 landed objects define or reference it, 5 not cleared
+  ?GetReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ: 8 landed objects define or reference it, 8 not cleared

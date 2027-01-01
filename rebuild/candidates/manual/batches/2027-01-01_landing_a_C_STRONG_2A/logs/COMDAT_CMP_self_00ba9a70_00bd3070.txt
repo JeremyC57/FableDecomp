@@ -1,0 +1,18 @@
+selection	2	2	same
+size	563	563	same
+value	0	0	same
+bytes	e13645d4061ef1a0170b5ea106e1604c0cca0596	e13645d4061ef1a0170b5ea106e1604c0cca0596	same
+relocs	12	12	same
+  reloc	+9	type 6	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A
+  reloc	+78	type 6	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A
+  reloc	+fb	type 20	?ListRemove@CResource@@AAEXXZ
+  reloc	+10d	type 20	?ListInsert@CResource@@AAEXPAV1@0@Z
+  reloc	+13b	type 20	?ListRemove@CResource@@AAEXXZ
+  reloc	+14d	type 20	?ListInsert@CResource@@AAEXPAV1@0@Z
+  reloc	+180	type 20	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z
+  reloc	+1c0	type 20	??2@YAPAXI@Z
+  reloc	+1cf	type 20	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
+  reloc	+1fd	type 20	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z
+  reloc	+20a	type 20	?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z
+  reloc	+223	type 6	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A
+IDENTICAL

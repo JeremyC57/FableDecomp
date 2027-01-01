@@ -407217,7 +407217,7 @@ $catalog = @(
         Module = 'CEnginePrimitiveManagerMeshBase'
         Source = '00/ba/CEnginePrimitiveManagerMeshBase_GetAppropriateMipmap_00ba9cb0.cpp'
         TestSource = '00/ba/CEnginePrimitiveManagerMeshBase_GetAppropriateMipmap_00ba9cb0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT250'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00ba9cb0_TEST PASS'
     }
     [pscustomobject]@{

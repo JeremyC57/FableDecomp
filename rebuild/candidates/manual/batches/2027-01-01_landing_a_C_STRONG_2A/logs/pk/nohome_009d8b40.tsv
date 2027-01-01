@@ -1,0 +1,4 @@
+??$EmitScopedShadersEnableEnd@$0A@@?A0x8762cf51@@YAXPAVCScopedShadersEnable@@@Z
+?Get@CShaderRenderManager@@SIAAV1@XZ
+?SetPixelShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z
+?SetVertexShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z

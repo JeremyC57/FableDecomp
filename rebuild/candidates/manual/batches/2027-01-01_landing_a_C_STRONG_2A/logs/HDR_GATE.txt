@@ -1,0 +1,6 @@
+NOTE	rebuild/tests/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocksNoMorph_00ba48f0_test.cpp: new local class STexture (no shared header)
+NOTE	rebuild/tests/00/ba/CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocksBlankTextures_00ba4a40_test.cpp: new local class STexture (no shared header)
+NOTE	rebuild/tests/00/ba/CEnginePrimitiveManagerMeshBase_GetDiffuseTexture_00ba9360_test.cpp: new local class STexture (no shared header)
+NOTE	rebuild/tests/00/ba/CEnginePrimitiveManagerMeshBase_GetBumpTexture_00ba95d0_test.cpp: new local class STexture (no shared header)
+NOTE	rebuild/tests/00/ba/CEnginePrimitiveManagerMeshBase_GetReflectionTexture_00ba9830_test.cpp: new local class STexture (no shared header)
+NOTE	rebuild/tests/00/ba/CEnginePrimitiveManagerMeshBase_Get2DAlphaMaskTexture_00ba9a70_test.cpp: new local class STexture (no shared header)

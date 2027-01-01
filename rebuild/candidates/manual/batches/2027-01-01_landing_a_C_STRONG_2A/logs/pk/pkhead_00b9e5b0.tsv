@@ -1,0 +1,13 @@
+# leaf ?RenderMeshPrimitiveBlocksIndexBuffer@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@ABVC3DTextureStages@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	?DrawBuffersIndexed@CShaderRenderManager@@QAEXKKAAVCIndexBuffer@@KKW4EPrimitiveType@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetChangeFlags@CBaseBlock@N3DPrimitive@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetPrimitiveCount@CBaseBlock@N3DPrimitive@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetStartIndex@CBaseBlock@N3DPrimitive@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDegenerateTriangles@CBaseBlock@N3DPrimitive@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetPrimitiveType@CBaseBlock@N3DPrimitive@@QBE?AW4EPrimitiveType@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetVertexCount@C3DPrimitive2@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetStaticBlock@C3DPrimitive2@@QAEPAVCStaticBlock@N3DPrimitive@@K@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetStaticBlockCount@C3DPrimitive2@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$scoped_ptr@VCIndexBuffer@@@boost@@QBEAAVCIndexBuffer@@XZ
+EQ	EQ	009a0cf0	b	pickany	79	79	n	n	?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z

@@ -1,0 +1,24 @@
+# leaf ?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PA_N@Z  source_a=yes  
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b,c	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??8C3DTextureStages@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetStaticBlock@C3DPrimitive2@@QAEPAVCStaticBlock@N3DPrimitive@@K@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetStaticBlockCount@C3DPrimitive2@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetRecordedFrame@C3DPrimitive2@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRecordedFrame@C3DPrimitive2@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekRecordedTextureStages@C3DPrimitive2@@QBEABVC3DTextureStages@@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?SetRecordedTextureStages@C3DPrimitive2@@QAEXABVC3DTextureStages@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDiffuseMapBankIndex@C3DMeshMaterial@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBumpMapBankIndex@C3DMeshMaterial@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentFrame@CResourceList@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentFrame@CResourceBank@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?PeekInfoFrame@CGraphicInfo@@QBEPBVCGraphicInfoFrame@@K@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTextureType@CGraphicInfo@@QBE?AW4ETextureType@CGraphicDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetTextureType@CGraphicInfoFrame@@QBE?AW4ETextureType@CGraphicDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetTextureBank@CMeshDataBank@@QBEPBVCGraphicDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekBank@CMeshDataBankEntry@@IBEPBVCMeshDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?PeekTextureBank@C3DMeshInfo@@QBEPBVCGraphicDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@VCGraphicInfo@@@@QBEABVCGraphicInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?PeekGraphic@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?PeekGraphicInfoFrame@CGraphicDataBank@@QBEPBVCGraphicInfoFrame@@KK@Z

@@ -1,0 +1,10 @@
+selection	2	2	same
+size	403	403	same
+value	0	0	same
+bytes	9f6bec987415930e755722d2ab23b6bfc55eb3e4	9f6bec987415930e755722d2ab23b6bfc55eb3e4	same
+relocs	4	4	same
+  reloc	+b1	type 6	?DELTA_NOTIONAL_ZERO@@3MB
+  reloc	+109	type 6	?GPPrimitiveRendererSharedData@NEngineInternal@@3PAVCEnginePrimitiveRendererSharedData@@A
+  reloc	+162	type 6	?GTopBitInByteTable@@3PAEA
+  reloc	+17f	type 6	?GTopBitInByteTable@@3PAEA
+IDENTICAL

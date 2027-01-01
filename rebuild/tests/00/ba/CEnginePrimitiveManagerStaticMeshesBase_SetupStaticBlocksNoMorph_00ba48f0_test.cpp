@@ -1,322 +1,153 @@
-#include <assert.h>
+// Behaviour test for 0x00BA48F0, on the object of its unit 0x00BA5260 with the real texture getters -- SetupStaticBlocksNoMorph: the first block always gets its textures, the others where their change flags say so; a missing diffuse texture is the failure, a missing bump texture
+//   gives the blank one; the recorded frame becomes -1.
 #include <stdio.h>
-#include <vector>
-#ifdef _MSC_VER
-#define FABLE_FASTCALL __fastcall
-#else
-#define FABLE_FASTCALL
-#endif
-class CTexture {public:int ID;};
-class CGraphicDataBank {};
-class CCompositeSurfaceInfo {};
-template<class K,class V>class CKeyPairCompareLess {};
-template<class K,class V,class C>class CVectorMap {};
-class C3DMeshMaterial {public:int ID;};
-class C3DTextureStages {public:long DiffuseTextureStage,BumpTextureStage;bool UseBlankTextures;};
-namespace N3DPrimitive {
-class CBaseBlock {public:unsigned long PrimitiveCount,StartIndex;bool IsStrip,DegenerateTriangles;unsigned char ChangeFlags; unsigned long GetChangeFlags()const{return ChangeFlags;} };
-class CStaticBlock:public CBaseBlock {public:unsigned long DiffuseTextureFixupOffset,BumpTextureFixupOffset;const CTexture* DiffuseTexture;const CTexture* BumpTexture;long MaterialIndex;long GetMaterialIndex()const{return MaterialIndex;}};
-}
-class C3DPrimitive2 {
-public:unsigned long StaticBlockCount;N3DPrimitive::CStaticBlock* StaticBlocks;long RecordedFrame;
-    N3DPrimitive::CStaticBlock* GetStaticBlock(unsigned long i){return &StaticBlocks[i];}
-    unsigned long GetStaticBlockCount()const{return StaticBlockCount;}
-    void SetRecordedFrame(long frame){RecordedFrame=frame;}
-};
-class C3DMesh2 {public:C3DMeshMaterial* Materials;const C3DMeshMaterial* GetMaterial(unsigned long index)const{return &Materials[index];}};
-class CEnginePrimitiveManagerMeshBase {
-public:
-    static const CTexture* FABLE_FASTCALL GetDiffuseTexture(const C3DMeshMaterial*,CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >*,unsigned long,bool&,const CGraphicDataBank*,bool);
-    static const CTexture* FABLE_FASTCALL GetBumpTexture(const C3DMeshMaterial*,CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >*,unsigned long,bool&,const CGraphicDataBank*,bool);
-};
-class CEnginePrimitiveManagerStaticMeshesBase:public CEnginePrimitiveManagerMeshBase {
-public:static bool FABLE_FASTCALL SetupStaticBlocksNoMorph(C3DPrimitive2&,const C3DMesh2&,C3DTextureStages&,long,const CGraphicDataBank*,bool);
-};
-class Call {public:char Kind;int Material;Call(char kind,int material):Kind(kind),Material(material){}};
-static std::vector<Call> calls;
-static CTexture textures[32],unchanged;
-static CGraphicDataBank bank;
-static unsigned int failureMask;
-static bool expectedLoad,mutate;
-static C3DPrimitive2* activePrimitive;
-static C3DMesh2* activeMesh;
-static N3DPrimitive::CStaticBlock* bBlocks;
-static N3DPrimitive::CStaticBlock* cBlocks;
-static N3DPrimitive::CStaticBlock* dBlocks;
-static C3DMeshMaterial* bMaterials;
-static C3DMeshMaterial* cMaterials;
-static const CTexture* Texture(char kind,const C3DMeshMaterial* material,unsigned long level,bool& failed,const CGraphicDataBank* dataBank,bool load){
-    assert(level==7&&dataBank==&bank&&load==expectedLoad);
-    unsigned int index=(unsigned int)calls.size();assert(index<32);calls.push_back(Call(kind,material->ID));
-    failed=failed||((failureMask&(1u<<index))!=0);
-    if(mutate){
-        if(index==0){activePrimitive->StaticBlocks=bBlocks;activePrimitive->StaticBlockCount=4;activeMesh->Materials=bMaterials;}
-        if(index==1){activePrimitive->StaticBlocks=cBlocks;activePrimitive->StaticBlockCount=3;}
-        if(index==2){activePrimitive->StaticBlocks=dBlocks;activePrimitive->StaticBlockCount=1;activeMesh->Materials=cMaterials;cBlocks[1].ChangeFlags=0;}
-    }
-    return &textures[index];
-}
-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetDiffuseTexture(const C3DMeshMaterial* m,CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >* surfaces,unsigned long level,bool& failed,const CGraphicDataBank* b,bool load){assert(!surfaces);return Texture('D',m,level,failed,b,load);}
-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetBumpTexture(const C3DMeshMaterial* m,CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >* surfaces,unsigned long level,bool& failed,const CGraphicDataBank* b,bool load){assert(!surfaces);return Texture('B',m,level,failed,b,load);}
-bool FABLE_FASTCALL CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocksNoMorph(C3DPrimitive2& mesh_prim, const C3DMesh2& mesh,
-    C3DTextureStages& stages, long mipmap_level, const CGraphicDataBank* graphic_bank, bool block_on_load)
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[8192], g_want[8192]; static void Add(char* to, const char* format, ...) { va_list v; va_start(v, format); vsprintf(to + strlen(to), format, v); va_end(v); strcat(to, " "); }
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static unsigned long g_seed = 1; static int Roll(int n) { g_seed = g_seed * 214013 + 2531011; return (int)((g_seed >> 16) & 0x7fff) % n; }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                // what only other functions of the unit use
+#pragma comment(linker, "/alternatename:?RealiseRenderState@CRenderStateManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A=_Unused")
+#pragma comment(linker, "/alternatename:?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ListInsert@CResource@@AAEXPAV1@0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ListRemove@CResource@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GTopBitInByteTable@@3PAEA=_Unused")
+#pragma comment(linker, "/alternatename:?GPPrimitiveRendererSharedData@NEngineInternal@@3PAVCEnginePrimitiveRendererSharedData@@A=_Unused")
+#pragma comment(linker, "/alternatename:?SetWorldTransform@CShaderRenderManager@@QAEXABVCMatrix3x4@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetWorldTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A=_Unused")
+#pragma comment(linker, "/alternatename:?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A=_Unused")
+#pragma comment(linker, "/alternatename:?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A=_Unused")
+#pragma comment(linker, "/alternatename:?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GPPrimitiveTypeInfo@NEngineInternal@@3PAVCEnginePrimitiveTypeInfo@@A=_Unused")
+#pragma comment(linker, "/alternatename:?D3DPolyCullModeTable@CRenderStateManager@@0PAKA=_Unused")
+#pragma comment(linker, "/alternatename:?D3DAlphaBlendModeTable@CRenderStateManager@@0PAKA=_Unused")
+#pragma comment(linker, "/alternatename:?D3DTextureFilterModeTable@CRenderStateManager@@0PAKA=_Unused")
+#pragma comment(linker, "/alternatename:?D3DTextureMipMapModeTable@CRenderStateManager@@0PAKA=_Unused")
+#pragma comment(linker, "/alternatename:?D3DTextureUVModeTable@CRenderStateManager@@0PAKA=_Unused")
+#pragma comment(linker, "/alternatename:?D3DTextureTransformModeTable@CRenderStateManager@@0PAKA=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateCameraPos@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ResetWorldTransform@CShaderRenderManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateLocalisedSphereMapping@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateWorldSpaceLighting@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateObjectSpaceLighting@CShaderRenderManager@@AAEXK@Z=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateFogColour@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateAmbient@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateObjectSpaceFogTransform@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateObjectSpaceTextureTransform@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateWorldSpaceTextureTransform@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdatePixelShader@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z=_Unused")
+#pragma comment(linker, "/alternatename:?DELTA_NOTIONAL_ZERO@@3MB=_Unused")
+#pragma comment(linker, "/alternatename:?GetComposedTexture@CEnginePrimitiveManagerMeshBase@@CIPBVCTexture@@AAJAAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@K_NPBVCGraphicDataBank@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A=_Unused")
+#pragma comment(linker, "/alternatename:?SetupOutlineFillStates@CEnginePrimitiveRenderUtil@@QAEXABVCEngineMeshEffectOutline@@M@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupOutlineStencilStates@CEnginePrimitiveRenderUtil@@QAEXABVCEngineMeshEffectOutline@@M@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupOutlineSmoothAlphaStencilMaskStates@CEnginePrimitiveRenderUtil@@QAEXABVCEngineMeshEffectOutline@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupOutlineSmoothFillStates@CEnginePrimitiveRenderUtil@@QAEXABVCEngineMeshEffectOutline@@M_NJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupDepthBufferTransform@CEngineScreenEffectOutlineGlow@@QAEXABVCMatrix3x4@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GPScreenEffectOutlineGlow@NEngineInternal@@3PAVCEngineScreenEffectOutlineGlow@@A=_Unused")
+#pragma comment(linker, "/alternatename:?SetupOutlineSmoothStencilStates@CEnginePrimitiveRenderUtil@@QAEXABVCEngineMeshEffectOutline@@M@Z=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateGlobalLightingStates@CEngineLightingManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?SetupShaderPointLights@CEngineLightingManager@@QAEXABVCEngineLocalLightArray@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupShadowFuncRenderStates@CEngineShadowRenderer@@QAEXJABVCMatrix3x4@@ABUCColorBufferDepthPackParameters@1@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A=_Unused")
+#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupShaderSpotLight@CEngineLightingManager@@QAEXABVCMatrix3x4@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A=_Unused")
+#pragma comment(linker, "/alternatename:?EndOcclusionTest@CEngineOcclusionManager@@QAEXK@Z=_Unused")
+#pragma comment(linker, "/alternatename:?StartOcclusionTest@CEngineOcclusionManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GPOcclusionManager@NEngineInternal@@3PAVCEngineOcclusionManager@@A=_Unused")
+#pragma comment(linker, "/alternatename:?PrepareOcclusionTest@CEnginePrimitiveManagerOcclusionBase@@IAEXAAVCEngineInternalPrimitiveOcclusionBase@@W4ERenderPassType@@AAK@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupStencilMask@CEnginePrimitiveRenderUtil@@QAEXPBVCEngineMeshEffect@@KW4ERenderPassType@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:??0CShadowRendererSceneData@@QAE@ABV0@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?D3DAlphaFuncModeTable@CRenderStateManager@@0PAKA=_Unused")
+#pragma comment(linker, "/alternatename:?DisablePixelShaders@CShaderRenderManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?DisableVertexShaders@CShaderRenderManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?EnablePixelShaders@CShaderRenderManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?EnableVertexShaders@CShaderRenderManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z=_Unused")
+#pragma comment(linker, "/alternatename:?InitialiseHiddenMaterials@CEngineInternalPrimitiveMorphInfo@@QAEXABVC3DMesh2@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC4DVector@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SingletonInstance@CShaderRenderManager@@0V1@A=_Unused")
+// a graphic bank with 10 graphics: 1..6 are loaded, 7..9 are not (the record of 9 stands there without a texture); 50 is not in the bank
+struct STexture { int Id; }; static STexture g_own[10], g_composed[60][2], g_bankBlank[8], g_frameBlank[10], g_old[2]; enum { MISSING = 50 };
+static char g_bank[0x200], g_list[10][0x2c], g_info[10][0x10], g_data[10][0x44], g_graphic[0x24], g_frameOf[10][0xc]; static const int kFrame = 77;
+extern "C" { void* g_renderer; } static char g_rendererObject[8]; static bool g_forceWorks;
+static int InfoIndex(const void* p) { int i = ((const char*)p - g_info[0]) / 0x10; CHECK(i >= 0 && i < 10 && p == g_info[i]); return i; }
+extern "C" const void* __fastcall BankBlank(void* bank, void*, int type) { CHECK(bank == g_bank); Add(g_log, "blank%d", type); return &g_bankBlank[type & 7]; }
+extern "C" const void* __fastcall FrameBlank(void* frame) { int i = InfoIndex(frame); Add(g_log, "frameblank%d", i); return &g_frameBlank[i]; }
+static void* g_made[10]; static int IndexOfData(const void* p) { for (int i = 0; i < 10; ++i) if (p == g_made[i] || p == g_data[i]) return i; CHECK(!"frame data"); return 0; }
+extern "C" void* __fastcall MakeFrame(void* self, void*, void* frame) { int i = InfoIndex(frame); Add(g_log, "make%d", i); memset(self, 0, 0x44); g_made[i] = self; return self; }
+extern "C" void __fastcall BeginLoading(void* data, void*, unsigned long mipmap, unsigned long flags) { Add(g_log, "begin%d,%lu,%lu", IndexOfData(data), mipmap, flags); }
+extern "C" bool __fastcall ForceFrame(void* frame, void*, unsigned long flags) { int i = InfoIndex(frame); Add(g_log, "force%d,%lu", i, flags); if (!g_forceWorks) return false; At<void*>(At<void*>(frame, 8), 0x1c) = g_frameOf[i]; At<void*>(g_frameOf[i], 8) = &g_own[i]; return true; }
+#pragma comment(linker, "/alternatename:?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A=_g_renderer")
+#pragma comment(linker, "/alternatename:?GetBlankTexture@CGraphicDataBank@@QBEPBVCTexture@@W4ETextureType@1@@Z=@BankBlank@12")
+#pragma comment(linker, "/alternatename:?GetBlankTexture@CGraphicInfoFrame@@QBEPBVCTexture@@XZ=@FrameBlank@4")
+#pragma comment(linker, "/alternatename:??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z=@MakeFrame@12")
+#pragma comment(linker, "/alternatename:?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z=@BeginLoading@16")
+#pragma comment(linker, "/alternatename:?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z=@ForceFrame@12")
+static void Bank()
 {
-    N3DPrimitive::CStaticBlock& first_block=*mesh_prim.GetStaticBlock(0);
-    const C3DMeshMaterial* material=mesh.GetMaterial(first_block.GetMaterialIndex());
-    bool failed=false;
-    if(stages.DiffuseTextureStage!=-1)
-        first_block.DiffuseTexture=CEnginePrimitiveManagerMeshBase::GetDiffuseTexture(material,0,mipmap_level,failed,graphic_bank,block_on_load);
-    if(stages.BumpTextureStage!=-1)
-        first_block.BumpTexture=CEnginePrimitiveManagerMeshBase::GetBumpTexture(material,0,mipmap_level,failed,graphic_bank,block_on_load);
-    unsigned long no_blocks=mesh_prim.GetStaticBlockCount();
-    for(unsigned long c_block=1;c_block<no_blocks;++c_block) {
-        N3DPrimitive::CStaticBlock& block_info=*mesh_prim.GetStaticBlock(c_block);
-        const C3DMeshMaterial* current_material=mesh.GetMaterial(block_info.GetMaterialIndex());
-        if(block_info.GetChangeFlags()&1) {
-            if(stages.DiffuseTextureStage!=-1)
-                block_info.DiffuseTexture=CEnginePrimitiveManagerMeshBase::GetDiffuseTexture(current_material,0,mipmap_level,failed,graphic_bank,block_on_load);
-            else failed=true;
-        }
-        if((block_info.GetChangeFlags()&2)&&stages.BumpTextureStage!=-1)
-            block_info.BumpTexture=CEnginePrimitiveManagerMeshBase::GetBumpTexture(current_material,0,mipmap_level,failed,graphic_bank,block_on_load);
-    }
-    mesh_prim.SetRecordedFrame(-1);
+    memset(g_bank, 0x5A, sizeof g_bank); At<int>(g_bank, 0x194) = kFrame; At<void*>(g_bank, 0x1e0) = g_list[0]; At<void*>(g_bank, 0x1e4) = g_list[0] + sizeof g_list; At<void*>(g_graphic, 0x20) = g_bank; g_renderer = g_rendererObject;
+    for (int i = 0; i < 10; ++i) {
+        At<void*>(g_list[i], 0x28) = g_info[i]; memset(g_info[i], 0, 0x10); At<void*>(g_info[i], 0xc) = g_graphic; g_made[i] = 0; memset(g_data[i], 0, 0x44); At<int>(g_data[i], 0x3c) = kFrame;
+        if (i != 7 && i != 8) At<void*>(g_info[i], 8) = g_data[i]; if (i < 7) { At<void*>(g_data[i], 0x1c) = g_frameOf[i]; At<void*>(g_frameOf[i], 8) = &g_own[i]; } }
+}
+// the reference: what one request for a texture gives and which calls it makes
+static bool g_loaded[10], g_hasRecord[10]; static void Known() { for (int i = 0; i < 10; ++i) { g_loaded[i] = i < 7; g_hasRecord[i] = i != 7 && i != 8; } }
+static const void* Want(bool bump, int index, bool surfaces, long mipmap, bool load, bool& failed)
+{
+    if (index == 0) { Add(g_want, "blank%d", bump ? 4 : 0); return &g_bankBlank[bump ? 4 : 0]; }
+    if (surfaces) { Add(g_want, "composed%d,%ld,%d", index, mipmap, bump); if (index % 3 == 0) return &g_composed[index][bump]; }
+    if (index >= 10) { failed = true; return 0; }                                                          // only asked for as a diffuse texture
+    if (!g_loaded[index]) {
+        unsigned long flags = load ? 17 : 0; if (!g_hasRecord[index]) { Add(g_want, "make%d", index); g_hasRecord[index] = true; } Add(g_want, "begin%d,%ld,%lu", index, mipmap, flags);
+        if (load) { Add(g_want, "force%d,%lu", index, flags); g_loaded[index] = g_forceWorks; }
+        if (!g_loaded[index]) { if (bump) { Add(g_want, "frameblank%d", index); return &g_frameBlank[index]; } failed = true; return 0; } }
+    return &g_own[index];
+}
+// primitive, blocks, materials, stages
+static char g_primitive[0x90], g_primitiveWant[0x90], g_blocks[4][0x20], g_blocksWant[4][0x20], g_materials[4][0x30], g_mesh[0x90]; static long g_stages[3];
+static void Scene()
+{
+    Bank(); Known(); memset(g_primitive, 0x5A, sizeof g_primitive); memset(g_mesh, 0x5A, sizeof g_mesh); memset(g_blocks, 0x5A, sizeof g_blocks); memset(g_materials, 0x5A, sizeof g_materials); memset(g_stages, 0x5A, sizeof g_stages); g_log[0] = g_want[0] = 0;
+    At<int>(g_primitive, 0x40) = Roll(5); At<void*>(g_primitive, 0x44) = g_blocks[0]; At<void*>(g_mesh, 0x8c) = g_materials[0]; At<long>(g_stages, 0) = Roll(3) - 1; At<long>(g_stages, 4) = Roll(3) - 1; At<char>(g_stages, 8) = 0;
+    for (int i = 0; i < 4; ++i) { At<unsigned char>(g_blocks[i], 0xa) = (unsigned char)(Roll(4) | Roll(2) * 0x80); At<void*>(g_blocks[i], 0x14) = &g_old[0]; At<void*>(g_blocks[i], 0x18) = &g_old[1]; At<int>(g_blocks[i], 0x1c) = Roll(4);
+        At<int>(g_materials[i], 0x10) = Roll(12) ? Roll(10) : MISSING; At<int>(g_materials[i], 0x14) = Roll(10); }
+    g_forceWorks = Roll(2) != 0; g_rendererObject[4] = (char)(Roll(3) == 0); memcpy(g_primitiveWant, g_primitive, sizeof g_primitive); memcpy(g_blocksWant, g_blocks, sizeof g_blocks);
+}
+static bool WantBlocks(const void* firstMaterial, bool surfaces, long mipmap, bool load)
+{
+    bool failed = false; long diffuse = At<long>(g_stages, 0), bump = At<long>(g_stages, 4); int count = At<int>(g_primitive, 0x40); load = load || g_rendererObject[4];
+    for (int i = 0; i == 0 || i < count; ++i) { char* block = g_blocksWant[i]; void* material = i ? g_materials[At<int>(block, 0x1c)] : (void*)firstMaterial; int change = i ? At<unsigned char>(block, 0xa) : 3;
+        if (change & 1) { if (diffuse != -1) At<const void*>(block, 0x14) = Want(false, At<int>(material, 0x10), surfaces, mipmap, load, failed); else if (i) failed = true; }
+        if ((change & 2) && bump != -1) At<const void*>(block, 0x18) = Want(true, At<int>(material, 0x14), surfaces, mipmap, load, failed); }
     return !failed;
 }
-
-#ifndef FABLE_FORCEINLINE
-#define FABLE_FORCEINLINE inline
-#endif
-namespace TextureHelperTest {
-class CTexture {public:int ID;explicit CTexture(int id=0):ID(id){}};
-class CCompositeSurfaceInfo {};
-template<class K,class V>class CKeyPairCompareLess {};
-template<class K,class V,class C>class CVectorMap {};
-class CResourceList {public:unsigned long CurrentFrame;unsigned long GetCurrentFrame()const{return CurrentFrame;}};
-class CResource {public:CResourceList* ResourceList;unsigned long LastUsedFrame;int touches;CResource():ResourceList(0),LastUsedFrame(0),touches(0){} void SetAsMRU(){assert(ResourceList);++touches;}};
-static int live_managed,live_frames,ctor_calls,frame_destroyed;
-class CManagedTextureData:public CResource {public:unsigned long refs;CManagedTextureData():refs(1){++live_managed;}~CManagedTextureData(){--live_managed;}};
-template<class T>class CIVCountedPointer {T* p;CIVCountedPointer(const CIVCountedPointer&);CIVCountedPointer&operator=(const CIVCountedPointer&);public:CIVCountedPointer():p(0){}~CIVCountedPointer(){Release();}bool IsNull()const{return p==0;}T*operator->()const{return p;}void Release(){if(p){if(--p->refs==0)delete p;p=0;}}void Reset(T* value){Release();p=value;}};
-class CManagedTexture {public:CIVCountedPointer<CManagedTextureData> Data;void TouchTexture();};
-class CGraphicFrameData {public:struct Handle{CTexture* Data;}PTexture;CTexture*GetTexture()const{return PTexture.Data;}};
-class CGraphicFrame {public:CGraphicFrameData* FrameData;CGraphicFrame():FrameData(0){}};
-class CGraphicDataBank;class CGraphicInfo;
-class CGraphicInfoFrame {
-public:
-    class CFrameData;
-    CGraphicInfoFrame():FrameNum(0),SmallMipmapLevel(0),GraphicInfo(0){}
-    bool GetTexture(const CTexture**,unsigned long,unsigned long)const;
-    const CTexture*GetBlankTexture()const;
-    void TouchFrame(unsigned long)const;
-    bool InternalGetFrameForcedLoading(unsigned long)const;
-    unsigned short FrameNum;signed char SmallMipmapLevel;
-    mutable CIVCountedPointer<CFrameData> Data;CGraphicInfo*GraphicInfo;
-};
-class CGraphicInfoFrame::CFrameData:public CResource {
-public:
-    unsigned long refs;
-    CFrameData(const CGraphicInfoFrame*);
-    ~CFrameData(){--live_frames;++frame_destroyed;}
-    void BeginLoading(unsigned long,unsigned long);
-    CGraphicFrame Frame;CManagedTexture ManagedTexture,LoadingManagedTexture;
-    struct Handle{void*Data;Handle():Data(0){}}FileData;
-    signed char CurrentMipmapLevel,LoadingMipmapLevel,TouchedMipmapLevel;
-    unsigned long TouchedFrame;const CGraphicInfoFrame*GraphicInfoFrame;
-};
-class CGraphicInfo {public:CGraphicDataBank*Bank;CGraphicInfoFrame*Frames;CGraphicInfo():Bank(0),Frames(0){}const CGraphicInfoFrame*PeekInfoFrame(unsigned long i)const{return Frames+i;}CGraphicDataBank*GetBank()const{return Bank;}};
-class CGraphicDataBank {
-public:
-    enum ETextureType{TEXTURE_TYPE_OPAQUE=0,TEXTURE_TYPE_BUMP=4};
-    std::vector<CGraphicInfo>GraphicList;CResourceList clock;
-    const CGraphicInfo*PeekGraphic(unsigned long)const;
-    const CGraphicInfoFrame*PeekGraphicInfoFrame(unsigned long,unsigned long)const;
-    const CTexture*GetBlankTexture(ETextureType)const;
-    unsigned long GetCurrentFrame()const{return clock.GetCurrentFrame();}
-};
-class C3DMeshMaterial {public:unsigned long DiffuseMapBankIndex,BumpMapBankIndex;unsigned long GetDiffuseMapBankIndex()const{return DiffuseMapBankIndex;}unsigned long GetBumpMapBankIndex()const{return BumpMapBankIndex;}};
-class CEnginePrimitiveRenderer {public:bool BlockOnLoad;mutable int queries;CEnginePrimitiveRenderer():BlockOnLoad(false),queries(0){}bool GetBlockOnLoad()const{++queries;return BlockOnLoad;}};
-class CEnginePrimitiveManagerMeshBase {public:static const CTexture*FABLE_FASTCALL GetDiffuseTexture(const C3DMeshMaterial*,CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >*,unsigned long,bool&,const CGraphicDataBank*,bool);static const CTexture*FABLE_FASTCALL GetBumpTexture(const C3DMeshMaterial*,CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >*,unsigned long,bool&,const CGraphicDataBank*,bool);private:static const CTexture*FABLE_FASTCALL GetComposedTexture(long&,CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >&,unsigned long,bool,const CGraphicDataBank*);};
-static CEnginePrimitiveRenderer renderer;
-CEnginePrimitiveRenderer*g_pEnginePrimitiveRenderer=&renderer;
-static CTexture opaque_blank(10),bump_blank(11),frame_blank(12),loaded_texture(20),forced_texture(21),composed_texture(22),sentinel_texture(23);
-static CGraphicFrameData loaded_frame,forced_frame;
-static bool forced_success,outstanding_file;
-static int load_calls,forced_calls,blank_type,frame_blank_calls,composition_calls;
-static unsigned long last_level,last_flags,composition_level;
-static bool composition_bump;
-static const CTexture*composition_result;
-static long composition_index;
-static CGraphicInfoFrame::CFrameData*ctor_replacement;
-CGraphicInfoFrame::CFrameData::CFrameData(const CGraphicInfoFrame* owner):refs(1),CurrentMipmapLevel(-1),LoadingMipmapLevel(-1),TouchedMipmapLevel(7),TouchedFrame(0),GraphicInfoFrame(owner){++live_frames;++ctor_calls;if(ctor_replacement){CFrameData*old=ctor_replacement;ctor_replacement=0;owner->Data.Reset(old);}}
-void CGraphicInfoFrame::CFrameData::BeginLoading(unsigned long level,unsigned long flags){++load_calls;last_level=level;last_flags=flags;FileData.Data=outstanding_file?this:0;}
-bool CGraphicInfoFrame::InternalGetFrameForcedLoading(unsigned long flags)const{++forced_calls;last_flags=flags;if(forced_success){Data->Frame.FrameData=&forced_frame;Data->CurrentMipmapLevel=0;}return forced_success;}
-const CTexture*CGraphicInfoFrame::GetBlankTexture()const{++frame_blank_calls;return &frame_blank;}
-const CTexture*CGraphicDataBank::GetBlankTexture(ETextureType type)const{blank_type=type;return type==TEXTURE_TYPE_OPAQUE?&opaque_blank:&bump_blank;}
-const CTexture*FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetComposedTexture(long&index,CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >&,unsigned long level,bool bump,const CGraphicDataBank*){++composition_calls;composition_level=level;composition_bump=bump;if(composition_index>=0)index=composition_index;return composition_result;}
-
-extern CEnginePrimitiveRenderer* g_pEnginePrimitiveRenderer;
-
-inline const CGraphicInfo* CGraphicDataBank::PeekGraphic(unsigned long index) const
+static void Compare(int k) { if (strcmp(g_log, g_want) || memcmp(g_blocks, g_blocksWant, sizeof g_blocks) || memcmp(g_primitive, g_primitiveWant, sizeof g_primitive)) { ++g_fails; printf("case %d: ran      %s\n   expected %s\n", k, g_log, g_want); }
+    for (int i = 0; i < 10; ++i) if (g_made[i]) ::operator delete(g_made[i]); }
+extern "C" bool __fastcall Function(void* primitive, void* mesh, void* stages, long mipmap, void* bank, bool load);
+#pragma comment(linker, "/alternatename:@Function@24=?SetupStaticBlocksNoMorph@CEnginePrimitiveManagerStaticMeshesBase@@SI_NAAVC3DPrimitive2@@ABVC3DMesh2@@AAVC3DTextureStages@@JPBVCGraphicDataBank@@_N@Z")
+int main()
 {
-    return index<GraphicList.size() ? &GraphicList[index] : 0;
-}
-inline const CGraphicInfoFrame* CGraphicDataBank::PeekGraphicInfoFrame(unsigned long graphic,unsigned long frame) const
-{
-    return PeekGraphic(graphic) ? PeekGraphic(graphic)->PeekInfoFrame(frame) : 0;
-}
-inline void CManagedTexture::TouchTexture()
-{
-    if(!Data.IsNull() && Data->ResourceList && Data->LastUsedFrame!=Data->ResourceList->GetCurrentFrame()) {
-        Data->SetAsMRU();
-        Data->LastUsedFrame=Data->ResourceList->GetCurrentFrame();
+    int failures = 0, good = 0;
+    for (int k = 0; k < 20000 && g_fails < 5; ++k) {
+        Scene(); long mipmap = 1 + Roll(4); bool load = Roll(2) != 0; bool want = WantBlocks(g_materials[At<int>(g_blocks[0], 0x1c)], false, mipmap, load); At<int>(g_primitiveWant, 0x7c) = -1; want ? ++good : ++failures;
+        CHECK(Function(g_primitive, g_mesh, g_stages, mipmap, g_bank, load) == want); Compare(k);
     }
-}
-inline void CGraphicInfoFrame::TouchFrame(unsigned long mipmap_level) const
-{
-    const unsigned long frame=GraphicInfo->GetBank()->GetCurrentFrame();
-    if(Data->TouchedFrame!=frame || mipmap_level<=Data->TouchedMipmapLevel) {
-        Data->TouchedFrame=frame;
-        Data->ManagedTexture.TouchTexture();
-        if(mipmap_level<=Data->CurrentMipmapLevel && Data->ResourceList && Data->LastUsedFrame!=Data->ResourceList->GetCurrentFrame()) {
-            Data->SetAsMRU();
-            Data->LastUsedFrame=Data->ResourceList->GetCurrentFrame();
-        }
-        if(Data->TouchedMipmapLevel>mipmap_level)
-            Data->TouchedMipmapLevel=(signed char)mipmap_level;
-    }
-}
-FABLE_FORCEINLINE bool CGraphicInfoFrame::GetTexture(const CTexture** texture,unsigned long mipmap_level,unsigned long flags) const
-{
-    if(!Data.IsNull() && Data->Frame.FrameData) {
-        if(!(flags&8)) TouchFrame(mipmap_level);
-        if(mipmap_level<Data->CurrentMipmapLevel) {
-            Data->BeginLoading(mipmap_level,flags);
-            if((flags&16) && Data->FileData.Data) goto load_frame;
-        }
-        *texture=Data->Frame.FrameData->GetTexture();
-        return true;
-    }
-load_frame:
-    if(Data.IsNull()) {
-        if(flags&4) return false;
-        Data.Reset(new CFrameData(this));
-    }
-    Data->BeginLoading(mipmap_level,flags);
-    if((flags&1) && InternalGetFrameForcedLoading(flags)) {
-        *texture=Data->Frame.FrameData->GetTexture();
-        return true;
-    }
-    return false;
-}
-
-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetDiffuseTexture(const C3DMeshMaterial* material,
-    CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >* composite_surfaces,
-    unsigned long mipmap_level,bool& failed,const CGraphicDataBank* graphic_bank,const bool block_on_load)
-{
-    long graphic_index=material->GetDiffuseMapBankIndex();
-    if(graphic_index==0) return graphic_bank->GetBlankTexture(CGraphicDataBank::TEXTURE_TYPE_OPAQUE);
-    if(composite_surfaces) {
-        const CTexture* texture=GetComposedTexture(graphic_index,*composite_surfaces,mipmap_level,false,graphic_bank);
-        if(texture) return texture;
-    }
-    const CGraphicInfoFrame* frame_info=graphic_bank->PeekGraphicInfoFrame(graphic_index,0);
-    unsigned long get_flags=0;
-    if(g_pEnginePrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=17;
-    if(frame_info) {
-        const CTexture* texture;
-        if(frame_info->GetTexture(&texture,mipmap_level,get_flags)) return texture;
-    }
-    failed=true;
-    return 0;
-}
-const CTexture* FABLE_FASTCALL CEnginePrimitiveManagerMeshBase::GetBumpTexture(const C3DMeshMaterial* material,
-    CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >* composite_surfaces,
-    unsigned long mipmap_level,bool& failed,const CGraphicDataBank* graphic_bank,const bool block_on_load)
-{
-    long graphic_index=material->GetBumpMapBankIndex();
-    if(graphic_index==0) return graphic_bank->GetBlankTexture(CGraphicDataBank::TEXTURE_TYPE_BUMP);
-    if(composite_surfaces) {
-        const CTexture* texture=GetComposedTexture(graphic_index,*composite_surfaces,mipmap_level,true,graphic_bank);
-        if(texture) return texture;
-    }
-    const CGraphicInfoFrame* frame_info=graphic_bank->PeekGraphicInfoFrame(graphic_index,0);
-    unsigned long get_flags=0;
-    if(g_pEnginePrimitiveRenderer->GetBlockOnLoad() || block_on_load) get_flags=17;
-    const CTexture* texture;
-    if(frame_info->GetTexture(&texture,mipmap_level,get_flags)) return texture;
-    return frame_info->GetBlankTexture();
-}
-
-static void ResetControls(){renderer.BlockOnLoad=false;renderer.queries=0;forced_success=false;outstanding_file=false;load_calls=forced_calls=frame_blank_calls=composition_calls=0;blank_type=-1;last_level=last_flags=composition_level=0;composition_bump=false;composition_result=0;composition_index=-1;ctor_replacement=0;loaded_frame.PTexture.Data=&loaded_texture;forced_frame.PTexture.Data=&forced_texture;}
-class Fixture {
-public:CGraphicDataBank bank;CGraphicInfoFrame frames[3];C3DMeshMaterial material;
-    Fixture(){bank.clock.CurrentFrame=9;bank.GraphicList.resize(3);for(int i=0;i<3;++i){bank.GraphicList[i].Bank=&bank;bank.GraphicList[i].Frames=&frames[i];frames[i].GraphicInfo=&bank.GraphicList[i];}material.DiffuseMapBankIndex=material.BumpMapBankIndex=1;}
-    CGraphicInfoFrame::CFrameData* Loaded(int current=0){CGraphicInfoFrame::CFrameData*p=new CGraphicInfoFrame::CFrameData(&frames[1]);frames[1].Data.Reset(p);p->Frame.FrameData=&loaded_frame;p->CurrentMipmapLevel=(signed char)current;p->ResourceList=&bank.clock;p->ManagedTexture.Data.Reset(new CManagedTextureData);p->ManagedTexture.Data->ResourceList=&bank.clock;return p;}
-    const CTexture*Diffuse(bool&failed,bool block=false,unsigned long level=1){return CEnginePrimitiveManagerMeshBase::GetDiffuseTexture(&material,0,level,failed,&bank,block);}
-    const CTexture*Bump(bool&failed,bool block=false,unsigned long level=1){return CEnginePrimitiveManagerMeshBase::GetBumpTexture(&material,0,level,failed,&bank,block);}
-};
-static void Run(){
-    ResetControls();{Fixture f;bool failed=false;f.material.DiffuseMapBankIndex=f.material.BumpMapBankIndex=0;assert(f.Diffuse(failed)==&opaque_blank&&blank_type==0&&!failed);assert(f.Bump(failed)==&bump_blank&&blank_type==4&&!failed);assert(renderer.queries==0&&load_calls==0);}
-    ResetControls();{Fixture f;bool failed=false;f.material.DiffuseMapBankIndex=99;assert(f.Diffuse(failed)==0&&failed&&renderer.queries==1);}
-    ResetControls();{Fixture f;bool failed=false;CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >surfaces;composition_result=&composed_texture;assert(CEnginePrimitiveManagerMeshBase::GetDiffuseTexture(&f.material,&surfaces,2,failed,&f.bank,false)==&composed_texture&&!failed);assert(composition_calls==1&&!composition_bump&&composition_level==2&&renderer.queries==0);assert(CEnginePrimitiveManagerMeshBase::GetBumpTexture(&f.material,&surfaces,3,failed,&f.bank,false)==&composed_texture&&!failed&&composition_bump);}
-    ResetControls();{Fixture f;bool failed=false;CVectorMap<long,CCompositeSurfaceInfo,CKeyPairCompareLess<long,CCompositeSurfaceInfo> >surfaces;composition_index=2;f.frames[2].Data.Reset(new CGraphicInfoFrame::CFrameData(&f.frames[2]));f.frames[2].Data->Frame.FrameData=&loaded_frame;f.frames[2].Data->CurrentMipmapLevel=0;assert(CEnginePrimitiveManagerMeshBase::GetDiffuseTexture(&f.material,&surfaces,1,failed,&f.bank,false)==&loaded_texture&&!failed&&composition_calls==1);}
-    ResetControls();{Fixture f;bool failed=false;CGraphicInfoFrame::CFrameData*p=f.Loaded();assert(f.Diffuse(failed)==&loaded_texture&&!failed&&load_calls==0);assert(p->TouchedFrame==9&&p->TouchedMipmapLevel==1&&p->ManagedTexture.Data->touches==1&&p->ManagedTexture.Data->LastUsedFrame==9&&p->touches==0);}
-    ResetControls();{Fixture f;bool failed=false;f.Loaded(3);assert(f.Diffuse(failed,true)==&loaded_texture&&!failed&&load_calls==1&&forced_calls==0&&last_flags==17);}
-    ResetControls();{Fixture f;bool failed=false;CGraphicInfoFrame::CFrameData*p=f.Loaded(3);outstanding_file=true;assert(f.Diffuse(failed)==&loaded_texture&&!failed&&load_calls==1&&forced_calls==0&&last_flags==0);assert(p->touches==1);}
-    ResetControls();{Fixture f;bool failed=false;f.Loaded(3);outstanding_file=true;forced_success=true;renderer.BlockOnLoad=true;assert(f.Diffuse(failed)==&forced_texture&&!failed&&load_calls==2&&forced_calls==1&&last_flags==17&&last_level==1);}
-    ResetControls();{Fixture f;bool failed=false;f.Loaded(3);outstanding_file=true;assert(f.Diffuse(failed,true)==0&&failed&&load_calls==2&&forced_calls==1&&last_flags==17);}
-    ResetControls();{Fixture f;bool failed=true;f.Loaded(3);outstanding_file=true;assert(f.Bump(failed,true)==&frame_blank&&failed&&frame_blank_calls==1&&load_calls==2&&forced_calls==1);}
-    ResetControls();{Fixture f;bool failed=false;int before=ctor_calls;assert(f.Diffuse(failed)==0&&failed&&ctor_calls==before+1&&load_calls==1&&forced_calls==0);}
-    ResetControls();{Fixture f;bool failed=false;forced_success=true;assert(f.Diffuse(failed,true)==&forced_texture&&!failed&&load_calls==1&&forced_calls==1);}
-    ResetControls();{Fixture f;bool failed=false;assert(f.Bump(failed)==&frame_blank&&!failed&&frame_blank_calls==1);}
-    ResetControls();{Fixture f;const CTexture*out=&sentinel_texture;int before=ctor_calls;assert(!f.frames[1].GetTexture(&out,1,4)&&out==&sentinel_texture&&ctor_calls==before&&load_calls==0);}
-    ResetControls();{Fixture f;CGraphicInfoFrame::CFrameData*p=f.Loaded();const CTexture*out=0;assert(f.frames[1].GetTexture(&out,1,8)&&out==&loaded_texture&&p->TouchedFrame==0&&p->ManagedTexture.Data->touches==0&&load_calls==0);}
-    ResetControls();{Fixture f;CGraphicInfoFrame::CFrameData*p=f.Loaded(3);p->TouchedFrame=9;p->TouchedMipmapLevel=0;f.frames[1].TouchFrame(1);assert(p->ManagedTexture.Data->touches==0&&p->touches==0&&p->TouchedMipmapLevel==0);p->TouchedMipmapLevel=1;f.frames[1].TouchFrame(1);assert(p->ManagedTexture.Data->touches==1&&p->touches==1&&p->TouchedMipmapLevel==1);f.frames[1].TouchFrame(1);assert(p->ManagedTexture.Data->touches==1&&p->touches==1);}
-    ResetControls();{Fixture f;ctor_replacement=new CGraphicInfoFrame::CFrameData(&f.frames[1]);int before=frame_destroyed;const CTexture*out=&sentinel_texture;assert(!f.frames[1].GetTexture(&out,1,0)&&out==&sentinel_texture&&frame_destroyed==before+1&&ctor_replacement==0);}
-    ResetControls();{Fixture f;CResourceList managed_clock,frame_clock;managed_clock.CurrentFrame=11;frame_clock.CurrentFrame=13;CGraphicInfoFrame::CFrameData*p=f.Loaded(3);p->ResourceList=&frame_clock;p->ManagedTexture.Data->ResourceList=&managed_clock;p->TouchedMipmapLevel=-1;f.frames[1].TouchFrame(1);assert(p->TouchedFrame==9&&p->TouchedMipmapLevel==1&&p->LastUsedFrame==13&&p->ManagedTexture.Data->LastUsedFrame==11&&p->touches==1&&p->ManagedTexture.Data->touches==1);}
-    assert(live_frames==0&&live_managed==0);
-}
-}
-
-static void Initialize(N3DPrimitive::CStaticBlock*blocks,C3DMeshMaterial*materials,int materialBase){
-    for(int i=0;i<4;++i){blocks[i].MaterialIndex=i;blocks[i].ChangeFlags=3;blocks[i].DiffuseTexture=&unchanged;blocks[i].BumpTexture=&unchanged;materials[i].ID=materialBase+i;}
-}
-int main(){
-    int cases=0;mutate=false;
-    for(int count=0;count<=4;++count)for(int diffuse=0;diffuse<2;++diffuse)for(int bump=0;bump<2;++bump)for(int pattern=0;pattern<64;++pattern)for(int failure=0;failure<4;++failure){
-        N3DPrimitive::CStaticBlock blocks[4];C3DMeshMaterial materials[4];Initialize(blocks,materials,10);
-        for(int i=1;i<4;++i)blocks[i].ChangeFlags=(unsigned char)((pattern>>(2*(i-1)))&3);
-        C3DPrimitive2 primitive;primitive.StaticBlocks=blocks;primitive.StaticBlockCount=count;primitive.RecordedFrame=123;
-        C3DMesh2 mesh;mesh.Materials=materials;C3DTextureStages stages;stages.DiffuseTextureStage=diffuse?0:-1;stages.BumpTextureStage=bump?2:-1;stages.UseBlankTextures=false;
-        calls.clear();failureMask=failure==0?0:failure==1?1:failure==2?2:0xffffffffu;expectedLoad=(pattern&1)!=0;
-        bool actual=CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocksNoMorph(primitive,mesh,stages,7,&bank,expectedLoad);
-        std::vector<Call> expected;CTexture* expectedDiffuse[4];CTexture* expectedBump[4];bool failed=false;
-        for(int i=0;i<4;++i){expectedDiffuse[i]=&unchanged;expectedBump[i]=&unchanged;}
-        if(diffuse){expectedDiffuse[0]=&textures[expected.size()];expected.push_back(Call('D',10));}
-        if(bump){expectedBump[0]=&textures[expected.size()];expected.push_back(Call('B',10));}
-        for(int i=1;i<count;++i){
-            if(blocks[i].ChangeFlags&1){if(diffuse){expectedDiffuse[i]=&textures[expected.size()];expected.push_back(Call('D',10+i));}else failed=true;}
-            if((blocks[i].ChangeFlags&2)&&bump){expectedBump[i]=&textures[expected.size()];expected.push_back(Call('B',10+i));}
-        }
-        assert(calls.size()==expected.size());
-        for(size_t i=0;i<expected.size();++i){assert(calls[i].Kind==expected[i].Kind&&calls[i].Material==expected[i].Material);if(failureMask&(1u<<i))failed=true;}
-        assert(actual==!failed&&primitive.RecordedFrame==-1);
-        for(int i=0;i<4;++i)assert(blocks[i].DiffuseTexture==expectedDiffuse[i]&&blocks[i].BumpTexture==expectedBump[i]);
-        ++cases;
-    }
-    N3DPrimitive::CStaticBlock a[4],b[4],c[4],d[4];C3DMeshMaterial ma[4],mb[4],mc[4],unused[4];Initialize(a,ma,10);Initialize(b,mb,20);Initialize(c,mc,30);Initialize(d,unused,40);
-    C3DPrimitive2 primitive;primitive.StaticBlocks=a;primitive.StaticBlockCount=1;primitive.RecordedFrame=123;
-    C3DMesh2 mesh;mesh.Materials=ma;C3DTextureStages stages;stages.DiffuseTextureStage=0;stages.BumpTextureStage=0;stages.UseBlankTextures=true;
-    c[1].ChangeFlags=3;d[2].ChangeFlags=2;
-    bBlocks=b;cBlocks=c;dBlocks=d;bMaterials=mb;cMaterials=mc;activePrimitive=&primitive;activeMesh=&mesh;mutate=true;calls.clear();failureMask=0;expectedLoad=true;
-    bool actual=CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocksNoMorph(primitive,mesh,stages,7,&bank,true);
-    assert(actual&&primitive.RecordedFrame==-1&&calls.size()==4);
-    assert(calls[0].Kind=='D'&&calls[0].Material==10&&calls[1].Kind=='B'&&calls[1].Material==10);
-    assert(calls[2].Kind=='D'&&calls[2].Material==21&&calls[3].Kind=='B'&&calls[3].Material==32);
-    assert(a[0].DiffuseTexture==&textures[0]&&a[0].BumpTexture==&textures[1]);
-    assert(b[0].DiffuseTexture==&unchanged&&b[0].BumpTexture==&unchanged&&c[0].BumpTexture==&unchanged);
-    assert(c[1].DiffuseTexture==&textures[2]&&c[1].BumpTexture==&unchanged&&d[2].BumpTexture==&textures[3]);
-    assert(cases==5120);
-    TextureHelperTest::Run();
-    puts("00ba48f0_TEST PASS");return 0;
+    CHECK(failures > 1000 && good > 1000);
+    printf(g_fails ? "00ba48f0_TEST FAIL\n" : "00ba48f0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00b38890   RELOCATION_MATCH PASS   PeekSceneData
+00ba1110   RELOCATION_MATCH PASS   RenderMeshPrimitiveBlocks
+
+WINS: 2
+  00b38890 RELOCATION_MATCH CEngineShadowRenderer::?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ
+  00ba1110 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::?RenderMeshPrimitiveBlocks@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@ABVC3DTextureStages@@_N2@Z
+addr       parity           behav  name
+00b9d670   RELOCATION_MATCH PASS   SetupFirstTextures
+00ba9360   RELOCATION_MATCH PASS   GetDiffuseTexture
+
+WINS: 2
+  00b9d670 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z
+  00ba9360 RELOCATION_MATCH CEnginePrimitiveManagerMeshBase::?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z
+addr       parity           behav  name
+00b9e750   RELOCATION_MATCH PASS   RenderMeshPrimitiveBlocksDegenerateTriangles
+00ba9a70   RELOCATION_MATCH PASS   Get2DAlphaMaskTexture
+
+WINS: 2
+  00b9e750 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::?RenderMeshPrimitiveBlocksDegenerateTriangles@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@ABVC3DTextureStages@@@Z
+  00ba9a70 RELOCATION_MATCH CEnginePrimitiveManagerMeshBase::?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDataBank@@_N@Z

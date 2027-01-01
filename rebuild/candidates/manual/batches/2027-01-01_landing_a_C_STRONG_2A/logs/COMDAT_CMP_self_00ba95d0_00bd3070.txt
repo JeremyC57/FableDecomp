@@ -1,0 +1,19 @@
+selection	2	2	same
+size	597	597	same
+value	0	0	same
+bytes	6839da6ba6fa9b01eacb721cd9104f056f71d81c	6839da6ba6fa9b01eacb721cd9104f056f71d81c	same
+relocs	13	13	same
+  reloc	+14	type 20	?GetBlankTexture@CGraphicDataBank@@QBEPBVCTexture@@W4ETextureType@1@@Z
+  reloc	+34	type 20	?GetComposedTexture@CEnginePrimitiveManagerMeshBase@@CIPBVCTexture@@AAJAAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@K_NPBVCGraphicDataBank@@@Z
+  reloc	+a4	type 6	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A
+  reloc	+126	type 20	?ListRemove@CResource@@AAEXXZ
+  reloc	+138	type 20	?ListInsert@CResource@@AAEXPAV1@0@Z
+  reloc	+162	type 20	?ListRemove@CResource@@AAEXXZ
+  reloc	+174	type 20	?ListInsert@CResource@@AAEXPAV1@0@Z
+  reloc	+1a1	type 20	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z
+  reloc	+1e4	type 20	??2@YAPAXI@Z
+  reloc	+1f3	type 20	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
+  reloc	+21d	type 20	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z
+  reloc	+22d	type 20	?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z
+  reloc	+249	type 20	?GetBlankTexture@CGraphicInfoFrame@@QBEPBVCTexture@@XZ
+IDENTICAL

@@ -1,0 +1,18 @@
+selection	2	2	same
+size	570	570	same
+value	0	0	same
+bytes	38288c302ebdc21eea11fc42cd56da2cdc9c0274	38288c302ebdc21eea11fc42cd56da2cdc9c0274	same
+relocs	12	12	same
+  reloc	+13	type 20	?GetBlankTexture@CGraphicDataBank@@QBEPBVCTexture@@W4ETextureType@1@@Z
+  reloc	+7f	type 6	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A
+  reloc	+101	type 20	?ListRemove@CResource@@AAEXXZ
+  reloc	+113	type 20	?ListInsert@CResource@@AAEXPAV1@0@Z
+  reloc	+141	type 20	?ListRemove@CResource@@AAEXXZ
+  reloc	+153	type 20	?ListInsert@CResource@@AAEXPAV1@0@Z
+  reloc	+186	type 20	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z
+  reloc	+1c8	type 20	??2@YAPAXI@Z
+  reloc	+1d7	type 20	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
+  reloc	+205	type 20	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z
+  reloc	+212	type 20	?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z
+  reloc	+22e	type 20	?GetBlankTexture@CGraphicInfoFrame@@QBEPBVCTexture@@XZ
+IDENTICAL

@@ -1,0 +1,14 @@
+selection	2	2	same
+size	66	66	same
+value	0	0	same
+bytes	48d341b23ef947f35364dda915e6266b2e866adb	48d341b23ef947f35364dda915e6266b2e866adb	same
+relocs	8	8	same
+  reloc	+7	type 6	?SingletonInstance@CShaderRenderManager@@0V1@A
+  reloc	+10	type 6	?SingletonInstance@CShaderRenderManager@@0V1@A
+  reloc	+17	type 20	?EnableVertexShaders@CShaderRenderManager@@QAEXXZ
+  reloc	+1e	type 20	?DisableVertexShaders@CShaderRenderManager@@QAEXXZ
+  reloc	+27	type 6	?SingletonInstance@CShaderRenderManager@@0V1@A
+  reloc	+31	type 6	?SingletonInstance@CShaderRenderManager@@0V1@A
+  reloc	+38	type 20	?EnablePixelShaders@CShaderRenderManager@@QAEXXZ
+  reloc	+3d	type 20	?DisablePixelShaders@CShaderRenderManager@@QAEXXZ
+IDENTICAL

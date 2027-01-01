@@ -20,11 +20,11 @@
 // CShaderRenderManager::SingletonInstance (?SingletonInstance@CShaderRenderManager@@0V1@A, 0x013BC470, through Get()) and the
 // inlined setters are the header's SetVertexShadersEnable / SetPixelShadersEnable (FableWin.pdb). Was a local CShaderRenderManager
 // model + the made-up extern g_ShaderRenderManager.
-#define FABLE_RETAIL_CSCOPEDSHADERSENABLE_CTOR_OUTOFLINE
 #include "engine/CScopedShadersEnable.h"
 
-CScopedShadersEnable::CScopedShadersEnable(bool vertexShaders, bool pixelShaders)
-{
-    CShaderRenderManager::Get().SetVertexShadersEnable(vertexShaders, &OldVertexEnable);
-    CShaderRenderManager::Get().SetPixelShadersEnable(pixelShaders, &OldPixelEnable);
+// Fidelity: scaffolding, not retail. The constructor is an inline function of lib_shader_render_manager_inline.hpp (lines 293-296, FableWin.pdb); this helper is never called and only
+// makes the compiler write the function's own copy into this object.
+namespace {
+template<int N> void EmitScopedShadersEnable(bool vertex, bool pixel) { CScopedShadersEnable scope(vertex, pixel); }
+template void EmitScopedShadersEnable<0>(bool, bool);
 }

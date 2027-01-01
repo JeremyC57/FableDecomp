@@ -1,0 +1,4 @@
+00ba48f0 no-home debt copy changed: ?TouchFrame@CGraphicInfoFrame@@QBEXK@Z
+00ba48f0 no-home debt copy changed: ?TouchTexture@CManagedTexture@@QAEXXZ
+00ba95d0 no-home debt copy changed: ?Release@CIVCountedPointeeBase@@QBEJXZ
+00ba9830 no-home debt copy changed: ?Release@CIVCountedPointeeBase@@QBEJXZ

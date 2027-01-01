@@ -1,115 +1,141 @@
-// Behaviour test for CEnginePrimitiveManagerMeshBase::GetReflectionTexture (0x00BA9830) with the inline per-frame GetTexture body it
-// expands: a material with no reflection map (index 0) gets the bank's blank texture; an index past the graphic list gives no frame
-// (not dereferenced here: a valid index is used for every other case); the flags are 1 when the renderer blocks on loads or
-// block_on_load is set; the frame body touches the LRU only when not told to skip (flag 8) and the frame or a finer mipmap changed,
-// re-touches the frame data when the wanted mipmap is resident, lowers the touched mipmap, begins loading a finer mipmap and returns
-// the resident texture unless flag 0x10 waits on pending file data, creates the frame data on first use (unless flag 4: blank), and
-// forces the load only with flag 1; every failure returns the frame's blank texture.
-#include <cstdio>
-struct Tex { int id; };
-static Tex g_bankBlank = { 1 }, g_frameBlank = { 2 }, g_tex = { 3 };
-struct Res { bool inList; unsigned long lastUsed; int listMoves; };
-static unsigned long g_listFrame = 7;
-static void TouchRes(Res& r) { if (r.inList && r.lastUsed != g_listFrame) { ++r.listMoves; r.lastUsed = g_listFrame; } }
-struct Data {
-    bool hasFrame; Res self; bool hasManaged; Res managed; void* fileData; signed char cur, touchedMip; unsigned long touchedFrame;
-    int beginLoads; unsigned long lastLoadMip, lastLoadFlags;
-    void BeginLoading(unsigned long m, unsigned long f) { ++beginLoads; lastLoadMip = m; lastLoadFlags = f; }
-};
-struct Frame {
-    Data* data; Data fresh; bool forcedOk; int forcedCalls; unsigned long bankFrame;
-    bool GetTexture(unsigned long mip, unsigned long flags, const Tex*& texture)
-    {
-        if (data) {
-            if (data->hasFrame) {
-                if (!(flags & 8)) {
-                    unsigned long frame = bankFrame;
-                    if (data->touchedFrame != frame || mip <= (unsigned long)data->touchedMip) {
-                        data->touchedFrame = frame;
-                        if (data->hasManaged) TouchRes(data->managed);
-                        if (mip <= (unsigned long)data->cur) TouchRes(data->self);
-                        if ((unsigned long)data->touchedMip > mip) data->touchedMip = (signed char)mip;
-                    }
-                }
-                if (mip < (unsigned long)data->cur) {
-                    data->BeginLoading(mip, flags);
-                    if (!(flags & 0x10) || !data->fileData) { texture = &g_tex; return true; }
-                } else { texture = &g_tex; return true; }
-            }
-            data->BeginLoading(mip, flags);
-        } else {
-            if (flags & 4) return false;
-            data = &fresh;
-            data->BeginLoading(mip, flags);
-        }
-        ++forcedCalls;
-        if (!(flags & 1) || !forcedOk) return false;
-        texture = &g_tex;
-        return true;
-    }
-};
-static bool g_blockOnLoad = false;
-static const Tex* GetReflectionTexture(long reflectionIndex, Frame* frames, unsigned long count, unsigned long mip, bool block_on_load, unsigned long* flagsSeen)
+// Behaviour test for 0x00BA9830, on the object of its unit 0x00BA5260 -- GetReflectionTexture: index 0 gives the blank texture, else the frame of the bank; a frame without a texture gives its blank one; the flag is not touched.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[8192], g_want[8192]; static void Add(char* to, const char* format, ...) { va_list v; va_start(v, format); vsprintf(to + strlen(to), format, v); va_end(v); strcat(to, " "); }
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static unsigned long g_seed = 1; static int Roll(int n) { g_seed = g_seed * 214013 + 2531011; return (int)((g_seed >> 16) & 0x7fff) % n; }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                // what only other functions of the unit use
+#pragma comment(linker, "/alternatename:??0CShadowRendererSceneData@@QAE@ABV0@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?D3DAlphaBlendModeTable@CRenderStateManager@@0PAKA=_Unused")
+#pragma comment(linker, "/alternatename:?D3DAlphaFuncModeTable@CRenderStateManager@@0PAKA=_Unused")
+#pragma comment(linker, "/alternatename:?D3DPolyCullModeTable@CRenderStateManager@@0PAKA=_Unused")
+#pragma comment(linker, "/alternatename:?D3DTextureFilterModeTable@CRenderStateManager@@0PAKA=_Unused")
+#pragma comment(linker, "/alternatename:?D3DTextureMipMapModeTable@CRenderStateManager@@0PAKA=_Unused")
+#pragma comment(linker, "/alternatename:?D3DTextureTransformModeTable@CRenderStateManager@@0PAKA=_Unused")
+#pragma comment(linker, "/alternatename:?D3DTextureUVModeTable@CRenderStateManager@@0PAKA=_Unused")
+#pragma comment(linker, "/alternatename:?DELTA_NOTIONAL_ZERO@@3MB=_Unused")
+#pragma comment(linker, "/alternatename:?DisablePixelShaders@CShaderRenderManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?DisableVertexShaders@CShaderRenderManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?EnablePixelShaders@CShaderRenderManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?EnableVertexShaders@CShaderRenderManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?EndOcclusionTest@CEngineOcclusionManager@@QAEXK@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A=_Unused")
+#pragma comment(linker, "/alternatename:?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A=_Unused")
+#pragma comment(linker, "/alternatename:?GPOcclusionManager@NEngineInternal@@3PAVCEngineOcclusionManager@@A=_Unused")
+#pragma comment(linker, "/alternatename:?GPPrimitiveRendererSharedData@NEngineInternal@@3PAVCEnginePrimitiveRendererSharedData@@A=_Unused")
+#pragma comment(linker, "/alternatename:?GPPrimitiveTypeInfo@NEngineInternal@@3PAVCEnginePrimitiveTypeInfo@@A=_Unused")
+#pragma comment(linker, "/alternatename:?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A=_Unused")
+#pragma comment(linker, "/alternatename:?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A=_Unused")
+#pragma comment(linker, "/alternatename:?GPScreenEffectOutlineGlow@NEngineInternal@@3PAVCEngineScreenEffectOutlineGlow@@A=_Unused")
+#pragma comment(linker, "/alternatename:?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A=_Unused")
+#pragma comment(linker, "/alternatename:?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A=_Unused")
+#pragma comment(linker, "/alternatename:?GTopBitInByteTable@@3PAEA=_Unused")
+#pragma comment(linker, "/alternatename:?GetComposedTexture@CEnginePrimitiveManagerMeshBase@@CIPBVCTexture@@AAJAAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@K_NPBVCGraphicDataBank@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z=_Unused")
+#pragma comment(linker, "/alternatename:?InitialiseHiddenMaterials@CEngineInternalPrimitiveMorphInfo@@QAEXABVC3DMesh2@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ListInsert@CResource@@AAEXPAV1@0@Z=_Unused")
+#pragma comment(linker, "/alternatename:?ListRemove@CResource@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?PrepareOcclusionTest@CEnginePrimitiveManagerOcclusionBase@@IAEXAAVCEngineInternalPrimitiveOcclusionBase@@W4ERenderPassType@@AAK@Z=_Unused")
+#pragma comment(linker, "/alternatename:?RealiseRenderState@CRenderStateManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ResetWorldTransform@CShaderRenderManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC4DVector@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetWorldTransform@CRenderManagerCore@@QAEXABVCMatrix3x4@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetWorldTransform@CShaderRenderManager@@QAEXABVCMatrix3x4@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupDepthBufferTransform@CEngineScreenEffectOutlineGlow@@QAEXABVCMatrix3x4@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupOutlineFillStates@CEnginePrimitiveRenderUtil@@QAEXABVCEngineMeshEffectOutline@@M@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupOutlineSmoothAlphaStencilMaskStates@CEnginePrimitiveRenderUtil@@QAEXABVCEngineMeshEffectOutline@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupOutlineSmoothFillStates@CEnginePrimitiveRenderUtil@@QAEXABVCEngineMeshEffectOutline@@M_NJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupOutlineSmoothStencilStates@CEnginePrimitiveRenderUtil@@QAEXABVCEngineMeshEffectOutline@@M@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupOutlineStencilStates@CEnginePrimitiveRenderUtil@@QAEXABVCEngineMeshEffectOutline@@M@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupShaderPointLights@CEngineLightingManager@@QAEXABVCEngineLocalLightArray@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupShaderSpotLight@CEngineLightingManager@@QAEXABVCMatrix3x4@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupShadowFuncRenderStates@CEngineShadowRenderer@@QAEXJABVCMatrix3x4@@ABUCColorBufferDepthPackParameters@1@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetupStencilMask@CEnginePrimitiveRenderUtil@@QAEXPBVCEngineMeshEffect@@KW4ERenderPassType@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SingletonInstance@CShaderRenderManager@@0V1@A=_Unused")
+#pragma comment(linker, "/alternatename:?StartOcclusionTest@CEngineOcclusionManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateAmbient@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateCameraPos@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateFogColour@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateGlobalLightingStates@CEngineLightingManager@@QAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateLocalisedSphereMapping@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateObjectSpaceFogTransform@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateObjectSpaceLighting@CShaderRenderManager@@AAEXK@Z=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateObjectSpaceTextureTransform@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdatePixelShader@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateWorldSpaceLighting@CShaderRenderManager@@AAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UpdateWorldSpaceTextureTransform@CShaderRenderManager@@AAEXXZ=_Unused")
+// a graphic bank with 10 graphics: 1..6 are loaded, 7..9 are not (the record of 9 stands there without a texture); 50 is not in the bank
+struct STexture { int Id; }; static STexture g_own[10], g_composed[60][2], g_bankBlank[8], g_frameBlank[10], g_old[2]; enum { MISSING = 50 };
+static char g_bank[0x200], g_list[10][0x2c], g_info[10][0x10], g_data[10][0x44], g_graphic[0x24], g_frameOf[10][0xc]; static const int kFrame = 77;
+extern "C" { void* g_renderer; } static char g_rendererObject[8]; static bool g_forceWorks;
+static int InfoIndex(const void* p) { int i = ((const char*)p - g_info[0]) / 0x10; CHECK(i >= 0 && i < 10 && p == g_info[i]); return i; }
+extern "C" const void* __fastcall BankBlank(void* bank, void*, int type) { CHECK(bank == g_bank); Add(g_log, "blank%d", type); return &g_bankBlank[type & 7]; }
+extern "C" const void* __fastcall FrameBlank(void* frame) { int i = InfoIndex(frame); Add(g_log, "frameblank%d", i); return &g_frameBlank[i]; }
+static void* g_made[10]; static int IndexOfData(const void* p) { for (int i = 0; i < 10; ++i) if (p == g_made[i] || p == g_data[i]) return i; CHECK(!"frame data"); return 0; }
+extern "C" void* __fastcall MakeFrame(void* self, void*, void* frame) { int i = InfoIndex(frame); Add(g_log, "make%d", i); memset(self, 0, 0x44); g_made[i] = self; return self; }
+extern "C" void __fastcall BeginLoading(void* data, void*, unsigned long mipmap, unsigned long flags) { Add(g_log, "begin%d,%lu,%lu", IndexOfData(data), mipmap, flags); }
+extern "C" bool __fastcall ForceFrame(void* frame, void*, unsigned long flags) { int i = InfoIndex(frame); Add(g_log, "force%d,%lu", i, flags); if (!g_forceWorks) return false; At<void*>(At<void*>(frame, 8), 0x1c) = g_frameOf[i]; At<void*>(g_frameOf[i], 8) = &g_own[i]; return true; }
+#pragma comment(linker, "/alternatename:?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A=_g_renderer")
+#pragma comment(linker, "/alternatename:?GetBlankTexture@CGraphicDataBank@@QBEPBVCTexture@@W4ETextureType@1@@Z=@BankBlank@12")
+#pragma comment(linker, "/alternatename:?GetBlankTexture@CGraphicInfoFrame@@QBEPBVCTexture@@XZ=@FrameBlank@4")
+#pragma comment(linker, "/alternatename:??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z=@MakeFrame@12")
+#pragma comment(linker, "/alternatename:?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z=@BeginLoading@16")
+#pragma comment(linker, "/alternatename:?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z=@ForceFrame@12")
+static void Bank()
 {
-    long graphic_index = reflectionIndex;
-    if (graphic_index == 0) return &g_bankBlank;
-    Frame* frame_info = (unsigned long)graphic_index < count ? &frames[graphic_index] : 0;
-    unsigned long get_flags = 0;
-    if (g_blockOnLoad || block_on_load) get_flags = 1;
-    *flagsSeen = get_flags;
-    const Tex* texture;
-    if (frame_info->GetTexture(mip, get_flags, texture)) return texture;
-    return &g_frameBlank;
+    memset(g_bank, 0x5A, sizeof g_bank); At<int>(g_bank, 0x194) = kFrame; At<void*>(g_bank, 0x1e0) = g_list[0]; At<void*>(g_bank, 0x1e4) = g_list[0] + sizeof g_list; At<void*>(g_graphic, 0x20) = g_bank; g_renderer = g_rendererObject;
+    for (int i = 0; i < 10; ++i) {
+        At<void*>(g_list[i], 0x28) = g_info[i]; memset(g_info[i], 0, 0x10); At<void*>(g_info[i], 0xc) = g_graphic; g_made[i] = 0; memset(g_data[i], 0, 0x44); At<int>(g_data[i], 0x3c) = kFrame;
+        if (i != 7 && i != 8) At<void*>(g_info[i], 8) = g_data[i]; if (i < 7) { At<void*>(g_data[i], 0x1c) = g_frameOf[i]; At<void*>(g_frameOf[i], 8) = &g_own[i]; } }
 }
-static int fail(int n) { std::printf("00ba9830_TEST FAIL %d\n", n); return 1; }
-static Data MakeData() { Data d = { true, { true, 0, 0 }, true, { true, 0, 0 }, 0, 2, 5, 0, 0, 0, 0 }; return d; }
+// the reference: what one request to a frame gives (0 = no texture) and which loads it starts
+static int g_level[10]; static bool g_file[10];
+static const void* WantFrame(int i, unsigned long mipmap, unsigned long flags)
+{
+    bool record = i != 7 && i != 8, loaded = i < 7;
+    if (loaded && mipmap >= (unsigned long)g_level[i]) return &g_own[i];                                   // good enough as it is
+    if (!record) Add(g_want, "make%d", i);
+    Add(g_want, "begin%d,%lu,%lu", i, mipmap, flags);
+    if (loaded) { if (!(flags & 16) || !g_file[i]) return &g_own[i]; Add(g_want, "begin%d,%lu,%lu", i, mipmap, flags); }   // a better one is loading; only flag 16 with its file waits for it
+    if (!(flags & 1)) return 0;
+    Add(g_want, "force%d,%lu", i, flags); return g_forceWorks ? &g_own[i] : 0;
+}
+static void Scene()
+{
+    Bank(); g_log[0] = g_want[0] = 0; g_forceWorks = Roll(2) != 0; g_rendererObject[4] = (char)(Roll(3) == 0);
+    for (int i = 0; i < 10; ++i) { g_level[i] = Roll(4); g_file[i] = Roll(2) != 0; if (i < 7) { At<signed char>(g_data[i], 0x38) = (signed char)g_level[i]; At<void*>(g_data[i], 0x30) = g_file[i] ? g_data[i] : 0; } }
+}
+static void Compare(int k, const void* got, const void* want) { if (got != want || strcmp(g_log, g_want)) { ++g_fails; printf("case %d: %p, ran      %s\n   %p, expected %s\n", k, got, g_log, want, g_want); } for (int i = 0; i < 10; ++i) if (g_made[i]) ::operator delete(g_made[i]); }
+extern "C" const void* __fastcall Function(void* material, unsigned long mipmap, bool* used_blank, void* bank, bool force);
+#pragma comment(linker, "/alternatename:@Function@20=?GetReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@_N@Z")
 int main()
 {
-    unsigned long f = 99;
-    Frame frames[3] = {};
-    if (GetReflectionTexture(0, frames, 3, 0, false, &f) != &g_bankBlank || f != 99) return fail(1);    // no map: bank blank
-    // resident (mip 3 >= cur 2), new frame -> touch managed + no self touch (3 > 2), touched mip lowered 5 -> 3
-    Data d = MakeData(); frames[1].data = &d; frames[1].bankFrame = 4;
-    if (GetReflectionTexture(1, frames, 3, 3, false, &f) != &g_tex || f != 0) return fail(2);
-    if (d.touchedFrame != 4 || d.managed.listMoves != 1 || d.self.listMoves != 0 || d.touchedMip != 3 || d.beginLoads != 0) return fail(3);
-    // same frame, coarser mip (4 > touched 3): no touch at all
-    g_listFrame = 8;
-    if (GetReflectionTexture(1, frames, 3, 4, false, &f) != &g_tex || d.managed.listMoves != 1 || d.touchedMip != 3) return fail(4);
-    // same frame, mip 2 <= touched 3 and <= cur 2: both touched, touched mip -> 2
-    if (GetReflectionTexture(1, frames, 3, 2, false, &f) != &g_tex || d.managed.listMoves != 2 || d.self.listMoves != 1 || d.touchedMip != 2) return fail(5);
-    // finer mip 1 < cur 2: begin loading, texture still returned (no 0x10 flag)
-    if (GetReflectionTexture(1, frames, 3, 1, false, &f) != &g_tex || d.beginLoads != 1 || d.lastLoadMip != 1) return fail(6);
-    // block_on_load: flags 1; finer mip; texture returned (flag 0x10 not set)
-    if (GetReflectionTexture(1, frames, 3, 0, true, &f) != &g_tex || f != 1 || d.beginLoads != 2 || d.lastLoadFlags != 1) return fail(7);
-    g_blockOnLoad = true;
-    if (GetReflectionTexture(1, frames, 3, 0, false, &f) != &g_tex || f != 1) return fail(8);
-    g_blockOnLoad = false;
-    // frame data without a frame: begin loading then forced load only with flag 1
-    Data e = MakeData(); e.hasFrame = false; frames[2].data = &e; frames[2].forcedOk = true;
-    if (GetReflectionTexture(2, frames, 3, 0, false, &f) != &g_frameBlank || e.beginLoads != 1 || frames[2].forcedCalls != 1) return fail(9);
-    if (GetReflectionTexture(2, frames, 3, 0, true, &f) != &g_tex || frames[2].forcedCalls != 2) return fail(10);
-    frames[2].forcedOk = false;
-    if (GetReflectionTexture(2, frames, 3, 0, true, &f) != &g_frameBlank) return fail(11);
-    // no frame data yet: created, loading begun, forced with flag 1
-    frames[0].data = 0; frames[0].forcedOk = true; frames[0].fresh = MakeData();
-    Frame one[2] = {}; one[1].forcedOk = true; one[1].fresh = MakeData();
-    if (GetReflectionTexture(1, one, 2, 0, true, &f) != &g_tex || one[1].data != &one[1].fresh || one[1].fresh.beginLoads != 1) return fail(12);
-    Frame two[2] = {}; two[1].fresh = MakeData();
-    if (GetReflectionTexture(1, two, 2, 0, false, &f) != &g_frameBlank || two[1].data == 0) return fail(13);
-    // flag 8 skips the LRU touch (only the inline sees it: call the frame body directly)
-    Data g = MakeData(); Frame h = {}; h.data = &g; h.bankFrame = 9; const Tex* t = 0;
-    if (!h.GetTexture(3, 8, t) || g.touchedFrame != 0 || g.managed.listMoves != 0) return fail(14);
-    // flag 0x10 with pending file data on a finer mip: waits (forced path), fails without flag 1
-    g.fileData = &g; t = 0;
-    if (h.GetTexture(1, 0x10, t) || h.forcedCalls != 1) return fail(15);
-    g.fileData = 0;
-    if (!h.GetTexture(1, 0x10, t)) return fail(16);
-    // flag 4 with no frame data: fail without creating it
-    Frame k = {};
-    if (k.GetTexture(0, 4, t) || k.data != 0) return fail(17);
-    // a resource not in a list, or already touched this frame, does not move
-    Res r = { false, 0, 0 }; TouchRes(r); if (r.listMoves) return fail(18);
-    Res s = { true, g_listFrame, 0 }; TouchRes(s); if (s.listMoves) return fail(19);
-    std::printf("00ba9830_TEST PASS\n");
-    return 0;
+    static char material[0x30]; int none = 0, waited = 0;
+    for (int k = 0; k < 40000 && g_fails < 5; ++k) {
+        Scene(); int index = Roll(10); unsigned long mipmap = Roll(5); bool force = Roll(2) != 0, failed = Roll(2) != 0, before = failed; const void* want;
+        unsigned long flags = force || g_rendererObject[4] ? 1 : 0;
+        memset(material, 0x5A, sizeof material); At<int>(material, 0x18) = index;
+        if (index == 0) { Add(g_want, "blank0"); want = &g_bankBlank[0]; }
+        else if ((want = WantFrame(index, mipmap, flags)) == 0) { Add(g_want, "frameblank%d", index); want = &g_frameBlank[index]; ++none; }
+        const void* got = Function(material, mipmap, &failed, g_bank, force); CHECK(failed == before); waited += strstr(g_want, "force") != 0; Compare(k, got, want);
+    }
+    CHECK(none > 1000 && waited > 1000);
+    printf(g_fails ? "00ba9830_TEST FAIL\n" : "00ba9830_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

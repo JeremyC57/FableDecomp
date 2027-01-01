@@ -1,0 +1,9 @@
+SELECTION_CHANGE 009d8ad0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CScopedShadersEnable@@QAE@_N0@Z
+SELECTION_CHANGE 009d8b40 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CScopedShadersEnable@@QAE@XZ
+SELECTION_CHANGE 00b38890 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ
+SELECTION_CHANGE 00ba9360 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z
+SELECTION_CHANGE 00ba95d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z
+SELECTION_CHANGE 00ba9830 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@_N@Z
+SELECTION_CHANGE 00ba9a70 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDataBank@@_N@Z
+SELECTION_CHANGE 00ba9cb0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetAppropriateMipmap@CEnginePrimitiveManagerMeshBase@@SIKABVC3DVector@@ABVCMatrix3x4@@ABVC3DPrimitive2@@MPBVC3DMeshMaterial@@PBVCGraphicDataBank@@@Z
+SELECTION_CHANGE summary: 18 rows measured, 10 unchanged, 8 changed, 0 not measured

@@ -1,0 +1,3 @@
+??D?$scoped_ptr@VCIndexBuffer@@@@QBEAAVCIndexBuffer@@XZ
+?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z
+?DrawBuffersIndexed@CShaderRenderManager@@QAEXKKAAVCIndexBuffer@@KKW4EPrimitiveType@@@Z

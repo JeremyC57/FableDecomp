@@ -1,0 +1,4 @@
+# leaf ??1CScopedShadersEnable@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CShaderRenderManager@@SIAAV1@XZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?SetVertexShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?SetPixelShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z

@@ -1,0 +1,8 @@
+HOME_CHANGE 00ba9360 NODUPLICATES -> ANY, as measured (inline in FableWin.pdb: GetDiffuseTexture, engine_primitive_manager_mesh_base_inline.hpp 44-72)
+HOME_CHANGE 00ba95d0 NODUPLICATES -> ANY, as measured (inline in FableWin.pdb: GetBumpTexture, engine_primitive_manager_mesh_base_inline.hpp 78-107)
+HOME_CHANGE 00ba9830 NODUPLICATES -> ANY, as measured (inline in FableWin.pdb: GetReflectionTexture, engine_primitive_manager_mesh_base_inline.hpp 113-134)
+HOME_CHANGE 00ba9a70 NODUPLICATES -> ANY, as measured (inline in FableWin.pdb: Get2DAlphaMaskTexture, engine_primitive_manager_mesh_base_inline.hpp 139-155)
+HOME_CHANGE 00b38890 NODUPLICATES -> ANY, as measured (inline in FableWin.pdb: PeekSceneData, engine_shadow_renderer2.hpp 86)
+HOME_CHANGE 009d8ad0 NODUPLICATES -> ANY, as measured (inline in FableWin.pdb: CScopedShadersEnable, lib_shader_render_manager_inline.hpp 293-296)
+HOME_CHANGE 009d8b40 NODUPLICATES -> ANY, as measured (inline in FableWin.pdb: ~CScopedShadersEnable, lib_shader_render_manager_inline.hpp 302-305)
+HOME_CHANGE 00ba9cb0 NODUPLICATES -> ANY, as measured (inline in FableWin.pdb: GetAppropriateMipmap, engine_primitive_manager_mesh_base_inline.hpp 310-332)

@@ -1,0 +1,11 @@
+??D?$scoped_ptr@VCIndexBuffer@@@boost@@QBEAAVCIndexBuffer@@XZ
+?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z
+?DrawBuffersIndexed@CShaderRenderManager@@QAEXKKAAVCIndexBuffer@@KKW4EPrimitiveType@@@Z
+?GetChangeFlags@CBaseBlock@N3DPrimitive@@QBEKXZ
+?GetDegenerateTriangles@CBaseBlock@N3DPrimitive@@QBE_NXZ
+?GetPrimitiveCount@CBaseBlock@N3DPrimitive@@QBEKXZ
+?GetPrimitiveType@CBaseBlock@N3DPrimitive@@QBE?AW4EPrimitiveType@@XZ
+?GetStartIndex@CBaseBlock@N3DPrimitive@@QBEKXZ
+?GetStaticBlock@C3DPrimitive2@@QAEPAVCStaticBlock@N3DPrimitive@@K@Z
+?GetStaticBlockCount@C3DPrimitive2@@QBEKXZ
+?GetVertexCount@C3DPrimitive2@@QBEKXZ

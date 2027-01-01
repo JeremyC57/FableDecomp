@@ -1,0 +1,7 @@
+selection	2	2	same
+size	22	22	same
+value	0	0	same
+bytes	32b94d98ebd822ded89a84ebd53a0b6e960be65a	32b94d98ebd822ded89a84ebd53a0b6e960be65a	same
+relocs	1	1	same
+  reloc	+c	type 20	??0CShadowRendererSceneData@@QAE@ABV0@@Z
+IDENTICAL

@@ -1,0 +1,5 @@
+# leaf ?RenderMeshPrimitiveBlocksDegenerateTriangles@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@ABVC3DTextureStages@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	?DrawBuffersIndexed@CShaderRenderManager@@QAEXKKAAVCIndexBuffer@@KKW4EPrimitiveType@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$scoped_ptr@VCIndexBuffer@@@@QBEAAVCIndexBuffer@@XZ
+EQ	EQ	009a0cf0	b	pickany	79	79	n	n	?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z
