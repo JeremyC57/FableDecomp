@@ -47877,3 +47877,4 @@ __real@401921fb60000000	0124f2b8	00697f80
 ?Allocate@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEPAXXZ	00c1b330	00c1b330
 ?InsertFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b470	00c1b470
 ?DeleteFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	00c1b560	00c1b560
+??_7?$PKCQueue@K@@6B@	012b8374	00c4be80

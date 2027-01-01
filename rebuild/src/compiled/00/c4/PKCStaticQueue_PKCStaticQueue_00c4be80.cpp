@@ -9,12 +9,13 @@
 //   one class template, PKCStaticQueue<T> (descriptive; no PDB covers libpk). T = unsigned long: Pop 0x00C4BEB0 hands the item back in eax, without a hidden pointer, so the item is no structure.
 //   Owner: the constructor of PKCBufferedReader 0x00C4B300 (call at 0x00C4B36F, .\PKCBufferedReader.cpp).
 //   The manifest label is propagated.
+// The object also holds the constructor of the interface PKCQueue<unsigned long> as Fable.exe has it at 0x00C4BE70 (9 bytes, no caller), with the
+//   interface's class table 0x012B8374. This function stores only 0x012B8364: VC7.1 drops the store of the interface's table.
 // Callee: scalar operator new 0x00BFEA1A (`shl eax,2`): the template's `new T[capacity]` of plain words calls the scalar ??2
 //   because this TU, like retail's PKCBufferedReader TU, declares no operator new[] (the destructor 0x00C4BB00 likewise calls scalar
 //   delete). Byte twin of the SFileRequest instantiation 0x00C1B340 apart from the record size.
 void* __cdecl operator new(unsigned int size);  // 0x00BFEA1A
 
-#define FABLE_RETAIL_PKCQUEUE_NOVTABLE
 #define FABLE_RETAIL_PKCSTATICQUEUE_CTOR_DTOR
 #include "libpk/PKCStaticQueue.h"
 

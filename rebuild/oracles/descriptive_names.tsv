@@ -8294,3 +8294,4 @@ address	symbol	basis	note
 012b2fc0	??_7?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@	style	libpk, no PDB or RTTI for the class; class table of the allocator interface of the map: two pure slots, stored once, at 0x00C1AE12
 012b3084	??_7?$PKCQueue@USFileRequest@@@@6B@	style	libpk, no PDB or RTTI for the class; class table of the queue interface of libpk/PKCStaticQueue.h: four pure slots, stored once, at 0x00C1B1D2; the landed object of 0x00C1B340 writes it
 012b30ec	??_7?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@	style	libpk, no PDB or RTTI for the class; class table of the heap allocator of the map: Free 0x00C1B320, Allocate 0x00C1B330; was:??_7CMapNodeAllocator@@6B@
+012b8374	??_7?$PKCQueue@K@@6B@	style	libpk, no PDB or RTTI for the class; class table of the queue interface of libpk/PKCStaticQueue.h for unsigned long: four pure slots, stored once, at 0x00C4BE72 in its constructor 0x00C4BE70

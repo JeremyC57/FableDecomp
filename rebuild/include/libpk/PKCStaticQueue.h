@@ -8,12 +8,11 @@
 #ifndef FABLE_LIBPK_PKCSTATICQUEUE_H
 #define FABLE_LIBPK_PKCSTATICQUEUE_H
 
-#if defined(FABLE_RETAIL_PKCQUEUE_NOVTABLE) && defined(_MSC_VER)
-// Opt-in (row 0x00C4BE80): Fable.exe holds no class table of this interface (four pure virtual functions); VC7.1 leaves it out under __declspec(novtable). No layout change.
-template<class T> class __declspec(novtable) PKCQueue {
-#else
+// The interface has a class table of its own for every item type, four pure slots each: 0x012B3084 (SFileRequest), 0x012B8014 (SDecoderMessage),
+//   0x012B80D8 (the item of 0x00C49F10) and 0x012B8374 (unsigned long). Only its constructor stores it (0x00C1B1D0, 0x00C48D80, 0x00C49DC0,
+//   0x00C4BE70); nothing in Fable.exe calls these four: the compiler
+//   expands them in the constructor of the queue and drops the store there.
 template<class T> class PKCQueue {              // the interface PKCMailbox drives
-#endif
 public:
     virtual T Pop() = 0;                        // slot 0
     virtual long Push(const T* item) = 0;       // slot 1

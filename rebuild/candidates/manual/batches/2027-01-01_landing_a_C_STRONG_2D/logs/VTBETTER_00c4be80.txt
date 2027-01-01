@@ -1,0 +1,2 @@
+  STOP NEW_WRONG ??_7?$PKCQueue@K@@6B@: ??_7?$PKCQueue@K@@6B@ retail 012b8374 slots 4 BAD notes 0 | BINDING_BY_KIT 012b8374: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b8374 from the landed bindings; stored by the instruction at 00c4be72 | BAD the address 012b8374 is no landed class table: only the kit binds it
+VTBETTER 00c4be80 tables compared: HEAD 1 of 1, now 2 of 2; cured or new 0, gone 0, stopping 1

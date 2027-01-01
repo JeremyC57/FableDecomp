@@ -1,0 +1,82 @@
+[step 0] 20:23:52 +0s
+[step 0b] 20:24:01 +9s
+[step 0e] 20:24:08 +16s
+header snapshot: 1 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 20:24:09 +17s
+include_gate: 1 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 3 file(s)
+placeholder_gate: 2 staged files, 0 new placeholder identifiers
+[step 1e] 20:24:10 +18s
+header policy: 1 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 20:24:11 +19s
+oracle edits 0
+rows: 0; owners: 1
+[step 2] 20:24:11 +19s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 20:24:12 +20s
+strict headers: 1 rows, 0 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 1 owners, 0 the regrade refuses
+[step 3] 20:24:13 +21s
+table lines 1 to apply; 0 adds already in the table
+{'add': 1} misses 0
+multi-target before 9 after 9 new []
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 1 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 745, now 745; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+names with several addresses: 9 (HEAD 9)
+[step 3d] 20:24:14 +22s
+orphan check: 0 symbols lose their last address
+[step 3b] 20:24:15 +22s
+# residual binders: 0
+[step 4] 20:24:15 +23s
+regrade 1 / 1 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 20:24:18 +26s
+CALLTARGETS C_STRONG_2D: 2 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 20:24:18 +26s
+ROWDATA C_STRONG_2D: 1 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 20:24:18 +26s
+header includers to check 312 via 12 headers
+header equivalence: 312 includers, 0 differ (kit rows only: yes)
+[step 4w] 20:24:22 +30s
+datum witnesses: none
+[step 4p] 20:24:22 +30s
+einit proc anchors: none; einit thunks: none
+[step 5] 20:24:22 +30s
+00c4be80 no-home debt copy changed: ??0?$PKCQueue@K@@QAE@XZ
+00c4be80 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 0 NOADDR 1 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 1 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 1 lines in 1 (copies of one unit grouped)
+[step 6] 20:24:25 +33s
+  STOP NEW_WRONG ??_7?$PKCQueue@K@@6B@: ??_7?$PKCQueue@K@@6B@ retail 012b8374 slots 4 BAD notes 0 | BINDING_BY_KIT 012b8374: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b8374 from the landed bindings; stored by the instruction at 00c4be72 | BAD the address 012b8374 is no landed class table: only the kit binds it
+VTBETTER 00c4be80 tables compared: HEAD 1 of 1, now 2 of 2; cured or new 0, gone 0, stopping 1
+vtgate2: 1 objects with a vftable, 0 OK, 1 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 20:24:26 +34s
+strong-definition pre-check: 1 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 20:24:28 +36s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 20:24:28 +36s
+[step 7d] 20:24:29 +37s
+SELECTION_CHANGE summary: 1 rows measured, 1 unchanged, 0 changed, 0 not measured
+leaf equality 00c4be80: LEAFEQ PASS (45 bytes, 2 relocations, map 2 lines)
+[step 7b] 20:24:29 +37s
+owner link: 1 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 20:24:30 +38s
+moves 1 expected 1
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 20:24:39 +47s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 20:24:39 +47s
+[step end] 20:24:39 +47s
+steps (s): 0=9 0b=7 0e=1 1=1 1e=1 1b=0 2=1 2b=1 3=1 3d=0 3b=1 4=3 4c=0 4d=0 4b=4 4w=0 4p=0 5=3 6=1 6b=2 7=0 7c=1 7d=0 7b=1 8=9 9=0 10=0 total=47
+KIT_C_STRONG_2D_GATES_PASS
