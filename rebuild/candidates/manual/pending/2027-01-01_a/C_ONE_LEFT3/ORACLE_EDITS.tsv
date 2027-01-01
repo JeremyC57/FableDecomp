@@ -1,0 +1,4 @@
+address	field	old	new
+00477428	name	std::vector<void*>::vector	std::vector<float, std::allocator<float>>::vector
+0051c110	name	vector<CSeaBodyDesc>::_M_insert_overflow	std::vector<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc, std::allocator<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc>>::_M_insert_overflow
+00c3d090	name	CAudioSystem::SetError	CCodaContext::SetError

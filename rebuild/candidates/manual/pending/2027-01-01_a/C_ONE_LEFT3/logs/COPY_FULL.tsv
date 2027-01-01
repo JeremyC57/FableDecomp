@@ -1,0 +1,226 @@
+row	symbol	size	refers	n_same	n_other	forms	same_examples	other_examples	kit_rows_at_HEAD
+0045702e	??0?$CArray@M@@QAE@ABV0@@Z	18	no	0	25	19x25		00678760:19 0067c2f0:19 0067c330:19 006b6010:19	
+0045702e	??0COpinionSet@@QAE@ABV0@@Z	18	no	0	3	19x3		00678760:19 0067c2f0:19 0067c330:19	
+004773f1	??0__true_type@std@@QAE@XZ	3	no	1434	0	3x1434	00409730 0040a740 0040f390 004110d0		0045702e:3 00477428:3 00518c00:3 00518c90:3
+004773f1	??0__false_type@std@@QAE@XZ	3	no	3191	0	3x3191	004085f0 00408820 00408900 00408990		0051c110:3 0051c800:3 00afe910:3
+004773f1	??1?$allocator@M@std@@QAE@XZ	1	no	114	0	1x114	0041971e 00419747 00419764 0043a570		0045702e:1
+004773f1	?deallocate@?$allocator@M@std@@QAEXPAMI@Z	20	no	44	87	14x1 18x84 20x44 22x2	0041971e 00419747 00419764 00440070	0043a570:18 0043b570:18 004408a0:18 00441020:18	0045702e:20
+004773f1	??1?$allocator@VCEngineLocalDetailObjectDef@@@std@@QAE@XZ	1	no	1	0	1x1	004799a0		
+004773f1	?deallocate@?$allocator@VCEngineLocalDetailObjectDef@@@std@@QAEXPAVCEngineLocalDetailObjectDef@@I@Z	20	no	3	0	20x3	004774ab 00477bfc 004799a0		
+004773f1	??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z	1	no	98	0	1x98	0041971e 00419747 00419764 0043a570		0045702e:1
+004773f1	??$_Destroy@VCEngineLocalDetailObjectDef@@@std@@YAXPAVCEngineLocalDetailObjectDef@@@Z	11	no	2	0	11x2	004774b9 004799a0		
+004773f1	??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ	1	no	114	0	1x114	0041971e 00419747 00419764 0043a570		0045702e:1
+004773f1	??1?$_STLP_alloc_proxy@PAVCEngineLocalDetailObjectDef@@V1@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAE@XZ	1	no	1	0	1x1	004799a0		
+004773f1	??$__destroy@PAMM@std@@YAXPAM00@Z	1	no	98	0	1x98	0041971e 00419747 00419764 0043a570		0045702e:1
+004773f1	??$__destroy_aux@PAVCEngineLocalDetailObjectDef@@@std@@YAXPAVCEngineLocalDetailObjectDef@@0ABU__false_type@0@@Z	29	yes	2	0	29x2	004774b9 004799a0		
+004773f1	??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ	14	no	123	0	14x123	0041971e 00419747 00419764 0043a570		0045702e:14
+004773f1	??$_Destroy@PAM@std@@YAXPAM0@Z	1	no	100	0	1x100	0041971e 00419747 00419764 0043a570		0045702e:1
+004773f1	??$__destroy@PAVCEngineLocalDetailObjectDef@@V1@@std@@YAXPAVCEngineLocalDetailObjectDef@@00@Z	24	no	1	1	24x1 29x1	004799a0	004774b9:29	
+004773f1	??$_Destroy@PAVCEngineLocalDetailObjectDef@@@std@@YAXPAVCEngineLocalDetailObjectDef@@0@Z	24	yes	1	0	24x1	004799a0		
+004773f1	??1?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAE@XZ	30	no	1	0	30x1	004799a0		
+00518c00	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	9	no	237	0	9x237	0041e6d3 00440990 004428f0 00454886		
+00518c00	??1?$allocator@J@std@@QAE@XZ	1	no	309	0	1x309	0041e3f6 0042be50 0043a570 0043b570		005a04f7:1 00afe910:1
+00518c00	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ	1	no	257	0	1x257	0043a570 0043b570 00441b90 00442cc0		005a04f7:1 00afe910:1
+00518c00	?allocate@?$allocator@J@std@@QAEPAJIPBX@Z	28	no	109	12	25x8 28x113	00440990 0049a0b0 005064c0 00507070	00454961:28 0047f58b:25 0047fe83:25 0057e2f1:28	
+00518c00	?deallocate@?$allocator@J@std@@QAEXPAJI@Z	18	no	203	124	13x1 14x3 18x203 20x114 22x6	0043a570 0043b570 00440990 00441b90	00440080:20 004525b3:20 0045264e:20 00453b15:20	0051c110:18 005a04f7:20 00afe910:18
+00518c00	??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z	1	no	279	0	1x279	0043a570 0043b570 00440080 00440590		005a04f7:1 00afe910:1
+00518c00	?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ	7	no	50	0	7x50	00507070 00514160 00518b60 0051b420		
+00518c00	??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ	14	no	281	0	14x281	0043a570 0043b570 00441b90 00442cc0		005a04f7:14 00afe910:14
+00518c00	??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z	11	no	182	6	11x182 14x6	0043b570 004525b3 0045264e 00453b92	00453659:14 0057e2f1:14 005f6793:14 005f6e40:14	
+00518c00	??$__destroy@PAJJ@std@@YAXPAJ00@Z	1	no	277	0	1x277	0043a570 0043b570 00440080 00440590		005a04f7:1 00afe910:1
+00518c00	??$_Destroy@PAJ@std@@YAXPAJ0@Z	1	no	282	0	1x282	0043a570 0043b570 00440080 00440590		005a04f7:1 00afe910:1
+00518c00	??1?$CArray@J@@QAE@XZ	14	no	80	0	14x80	00507070 00515620 005157a0 00517620		0051c110:14 00afe910:14
+00518c90	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	9	no	237	0	9x237	0041e6d3 00440990 004428f0 00454886		
+00518c90	??1?$allocator@J@std@@QAE@XZ	1	no	309	0	1x309	0041e3f6 0042be50 0043a570 0043b570		005a04f7:1 00afe910:1
+00518c90	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ	1	no	257	0	1x257	0043a570 0043b570 00441b90 00442cc0		005a04f7:1 00afe910:1
+00518c90	?allocate@?$allocator@J@std@@QAEPAJIPBX@Z	28	no	109	12	25x8 28x113	00440990 0049a0b0 005064c0 00507070	00454961:28 0047f58b:25 0047fe83:25 0057e2f1:28	
+00518c90	?deallocate@?$allocator@J@std@@QAEXPAJI@Z	18	no	203	124	13x1 14x3 18x203 20x114 22x6	0043a570 0043b570 00440990 00441b90	00440080:20 004525b3:20 0045264e:20 00453b15:20	0051c110:18 005a04f7:20 00afe910:18
+00518c90	??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z	1	no	279	0	1x279	0043a570 0043b570 00440080 00440590		005a04f7:1 00afe910:1
+00518c90	?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ	7	no	50	0	7x50	00507070 00514160 00518b60 0051b420		
+00518c90	??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ	14	no	281	0	14x281	0043a570 0043b570 00441b90 00442cc0		005a04f7:14 00afe910:14
+00518c90	??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z	11	no	182	6	11x182 14x6	0043b570 004525b3 0045264e 00453b92	00453659:14 0057e2f1:14 005f6793:14 005f6e40:14	
+00518c90	??$__destroy@PAJJ@std@@YAXPAJ00@Z	1	no	277	0	1x277	0043a570 0043b570 00440080 00440590		005a04f7:1 00afe910:1
+00518c90	??$_Destroy@PAJ@std@@YAXPAJ0@Z	1	no	282	0	1x282	0043a570 0043b570 00440080 00440590		005a04f7:1 00afe910:1
+00518c90	??1?$CArray@J@@QAE@XZ	14	no	80	0	14x80	00507070 00515620 005157a0 00517620		0051c110:14 00afe910:14
+0051c110	??0__true_type@std@@QAE@XZ	3	no	1434	0	3x1434	00409730 0040a740 0040f390 004110d0		0045702e:3 00477428:3 00518c00:3 00518c90:3
+0051c110	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	no	826	54	33x1 38x1 40x875 44x3	00409730 0040f390 0040f6b0 004110d0	00454886:40 0045493e:40 0045bc09:40 0045bcc1:40	00518c00:40 00518c90:40
+0051c110	?size@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QBEIXZ	9	no	1	0	9x1	00507070		
+0051c110	?_M_set@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@00@Z	23	no	1	0	23x1	00507070		
+0051c110	?allocate@?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@QAEPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@IPBX@Z	28	no	1	0	28x1	00507070		
+0051c110	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	9	no	237	0	9x237	0041e6d3 00440990 004428f0 00454886		
+0051c110	??1?$allocator@J@std@@QAE@XZ	1	no	309	0	1x309	0041e3f6 0042be50 0043a570 0043b570		005a04f7:1 00afe910:1
+0051c110	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ	1	no	257	0	1x257	0043a570 0043b570 00441b90 00442cc0		005a04f7:1 00afe910:1
+0051c110	??0?$allocator@J@std@@QAE@ABV01@@Z	5	no	180	0	5x180	0043b570 004525b3 0045264e 00453659		00518c00:5 00518c90:5 00afe4b0:5 00afe5c0:5
+0051c110	?allocate@?$allocator@J@std@@QAEPAJIPBX@Z	28	no	109	12	25x8 28x113	00440990 0049a0b0 005064c0 00507070	00454961:28 0047f58b:25 0047fe83:25 0057e2f1:28	
+0051c110	??$__uninitialized_copy@J@std@@YAPAJPBJ0PAJABU__true_type@0@@Z	40	no	44	2	18x1 21x1 40x44	00507070 00514160 00518b60 0054fbc0	005c71aa:21 00660213:18	00518c00:40 00518c90:40
+0051c110	??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z	1	no	279	0	1x279	0043a570 0043b570 00440080 00440590		005a04f7:1 00afe910:1
+0051c110	?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ	7	no	50	0	7x50	00507070 00514160 00518b60 0051b420		
+0051c110	??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ	14	no	281	0	14x281	0043a570 0043b570 00441b90 00442cc0		005a04f7:14 00afe910:14
+0051c110	??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z	11	no	182	6	11x182 14x6	0043b570 004525b3 0045264e 00453b92	00453659:14 0057e2f1:14 005f6793:14 005f6e40:14	
+0051c110	??$__destroy@PAJJ@std@@YAXPAJ00@Z	1	no	277	0	1x277	0043a570 0043b570 00440080 00440590		005a04f7:1 00afe910:1
+0051c110	??$_Destroy@PAJ@std@@YAXPAJ0@Z	1	no	282	0	1x282	0043a570 0043b570 00440080 00440590		005a04f7:1 00afe910:1
+0051c110	??$__destroy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YAXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@00@Z	21	no	1	0	21x1	00507070		
+0051c110	?_M_clear@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXXZ	37	no	1	0	37x1	00507070		
+0051c800	??0__true_type@std@@QAE@XZ	3	no	1434	0	3x1434	00409730 0040a740 0040f390 004110d0		0045702e:3 00477428:3 00518c00:3 00518c90:3
+0051c800	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	no	826	54	33x1 38x1 40x875 44x3	00409730 0040f390 0040f6b0 004110d0	00454886:40 0045493e:40 0045bc09:40 0045bcc1:40	00518c00:40 00518c90:40
+0051c800	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	9	no	237	0	9x237	0041e6d3 00440990 004428f0 00454886		
+0051c800	??1?$allocator@J@std@@QAE@XZ	1	no	309	0	1x309	0041e3f6 0042be50 0043a570 0043b570		005a04f7:1 00afe910:1
+0051c800	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ	1	no	257	0	1x257	0043a570 0043b570 00441b90 00442cc0		005a04f7:1 00afe910:1
+0051c800	??0?$allocator@J@std@@QAE@ABV01@@Z	5	no	180	0	5x180	0043b570 004525b3 0045264e 00453659		00518c00:5 00518c90:5 00afe4b0:5 00afe5c0:5
+0051c800	?allocate@?$allocator@J@std@@QAEPAJIPBX@Z	28	no	109	12	25x8 28x113	00440990 0049a0b0 005064c0 00507070	00454961:28 0047f58b:25 0047fe83:25 0057e2f1:28	
+0051c800	?deallocate@?$allocator@J@std@@QAEXPAJI@Z	18	no	203	124	13x1 14x3 18x203 20x114 22x6	0043a570 0043b570 00440990 00441b90	00440080:20 004525b3:20 0045264e:20 00453b15:20	0051c110:18 005a04f7:20 00afe910:18
+0051c800	??$__uninitialized_copy@J@std@@YAPAJPBJ0PAJABU__true_type@0@@Z	40	no	44	2	18x1 21x1 40x44	00507070 00514160 00518b60 0054fbc0	005c71aa:21 00660213:18	00518c00:40 00518c90:40
+0051c800	??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z	1	no	279	0	1x279	0043a570 0043b570 00440080 00440590		005a04f7:1 00afe910:1
+0051c800	?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ	7	no	50	0	7x50	00507070 00514160 00518b60 0051b420		
+0051c800	??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ	14	no	281	0	14x281	0043a570 0043b570 00441b90 00442cc0		005a04f7:14 00afe910:14
+0051c800	??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z	11	no	182	6	11x182 14x6	0043b570 004525b3 0045264e 00453b92	00453659:14 0057e2f1:14 005f6793:14 005f6e40:14	
+0051c800	??$__destroy@PAJJ@std@@YAXPAJ00@Z	1	no	277	0	1x277	0043a570 0043b570 00440080 00440590		005a04f7:1 00afe910:1
+0051c800	??$_Destroy@PAJ@std@@YAXPAJ0@Z	1	no	282	0	1x282	0043a570 0043b570 00440080 00440590		005a04f7:1 00afe910:1
+0051c800	??1?$CArray@J@@QAE@XZ	14	no	80	0	14x80	00507070 00515620 005157a0 00517620		0051c110:14 00afe910:14
+0055e7f0	?size@?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@QBEIXZ	9	no	5	0	9x5	00560d00 00563920 00566cd0 00569450		
+0055e7f0	??D?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@std@@QBEAAU?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@1@XZ	6	no	1	0	6x1	0056a680		
+0055e7f0	??0?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@1@@Z	11	no	6	0	11x6	00563920 00566fe0 0056a0a0 0056a170		
+0055e7f0	??C?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@std@@QBEPAU?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@1@XZ	6	no	0	0				
+0055e7f0	?begin@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@2@XZ	14	no	3	0	14x3	0056a170 0056a370 0056a680		
+0055e7f0	?end@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@2@XZ	11	no	2	0	11x2	00563920 0056a680		
+0055e7f0	?begin@?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@2@XZ	14	no	0	0				
+0055e7f0	?end@?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@2@XZ	11	no	2	0	11x2	00563920 0056a680		
+0059b79a	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	25	no	2324	110	25x2416 26x18	00402510 00403d20 00403db0 00403e40	004175e5:25 00419428:25 0041947a:25 004194d1:25	005a04f7:25
+005a04f7	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	25	no	2324	110	25x2416 26x18	00402510 00403d20 00403db0 00403e40	004175e5:25 00419428:25 0041947a:25 004194d1:25	005a04f7:25
+006d6870	?AddRef@CIVCountedPointeeBase@@QBEXXZ	4	no	1526	0	4x1526	004083e0 004084b0 00408500 00408550		00449d90:4 005a04f7:4
+006d6870	??0?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@ABV0@@Z	20	no	8	3	20x8 23x3	005c90fc 00663340 006d68d0 006d6cb0	005a9cbe:23 005aaf28:23 005ad571:23	
+006d6870	?Get@?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPBVCHeroCombatDef@@XZ	3	no	23	0	3x23	005a9cbe 005aaf28 005ad571 005c90fc		
+006d6870	??C?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPBVCHeroCombatDef@@XZ	3	no	21	0	3x21	005a9cbe 005aaf28 005ad571 005c90fc		
+006d6870	?GetPHeroCombatDef@CTCHeroExperience@@QBE?AV?$CDefPointer@$$CBVCHeroCombatDef@@@@XZ	19	no	3	3	19x3 22x3	005c90fc 006d74b0 006d7570	005a9cbe:22 005aaf28:22 005ad571:22	
+006d8580	?GetConstantFPS@CMainGameComponent@@SIJXZ	6	no	502	0	6x502	00415fc1 00415fd3 0041674a 004167a7		0066fc90:6 006d77c0:6 009357f0:6
+006d8580	?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@ABEJM@Z	34	no	8	0	34x8	006d6570 006d74b0 006d7de0 006d7e10		
+006e60f0	??E?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAEAAU01@XZ	62	no	0	0				
+006e60f0	??D?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QBEAAU?$pair@$$CBJVCScriptConversation@@@1@XZ	6	no	2	0	6x2	006e5800 006e5950		
+006e60f0	??0?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBJVCScriptConversation@@@std@@@1@@Z	11	no	6	0	11x6	006e5800 006e5950 006e5990 006e6990		
+006e60f0	??C?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QBEPAU?$pair@$$CBJVCScriptConversation@@@1@XZ	6	no	3	0	6x3	006e5800 006e5950 006e5990		
+006e60f0	?begin@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@2@XZ	14	no	1	0	14x1	006e6f70		
+006e60f0	?end@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@2@XZ	11	no	3	0	11x3	006e5800 006e5950 006e5990		
+006e60f0	?begin@?$map@JVCScriptConversation@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@2@XZ	14	no	0	0				
+006e60f0	?end@?$map@JVCScriptConversation@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@2@XZ	11	no	3	0	11x3	006e5800 006e5950 006e5990		
+007334f0	??E?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@std@@QAEAAU01@XZ	62	no	4	0	62x4	00733620 00733cf0 00734320 00734340		
+007334f0	??D?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@std@@QBEAAU?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@1@XZ	6	no	4	0	6x4	00733620 00733cf0 00734320 00734340		
+007334f0	??0?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@1@@Z	11	no	8	0	11x8	00733620 00733cf0 00734320 00734340		
+007334f0	??C?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@std@@QBEPAU?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@1@XZ	6	no	4	0	6x4	00733620 00733cf0 00734320 00734340		
+007334f0	?begin@?$_Rb_tree@W4ECombatAbilityDataType@@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@U?$less@W4ECombatAbilityDataType@@@3@V?$allocator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@2@XZ	14	no	2	0	14x2	00733620 00733cf0		
+007334f0	?end@?$_Rb_tree@W4ECombatAbilityDataType@@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@U?$less@W4ECombatAbilityDataType@@@3@V?$allocator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@2@XZ	11	no	2	0	11x2	00733620 00733cf0		
+007334f0	?begin@?$multimap@W4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@U?$less@W4ECombatAbilityDataType@@@3@V?$allocator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@2@XZ	14	no	2	0	14x2	00733620 00733cf0		
+007334f0	?end@?$multimap@W4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@U?$less@W4ECombatAbilityDataType@@@3@V?$allocator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@2@XZ	11	no	2	0	11x2	00733620 00733cf0		
+00911d90	??0C2DVector@@QAE@XZ	3	no	179	1	3x179 16x1	00404e10 0041afa0 0041e3f6 004304e0	0040fa20:16	
+00911d90	?GetSquaredMagnitude@C2DVector@@QBEMXZ	20	no	26	5	18x4 20x27	0049124e 0052c920 00551ea0 006a40d0	00652fa4:20 007634e0:18 00803d60:18 00875690:18	
+00911d90	?__stl_throw_out_of_range@std@@YAXPBD@Z	18	no	2011	35	15x25 17x10 18x2011	0040a7f0 004118c0 00435000 00435070	00570332:15 00571280:15 005729d8:15 00573792:15	006d77c0:18 0083c800:18 0083ca90:18
+00911d90	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ	4	no	448	0	4x448	007120d0 0090bbf0 0090bc60 0090c1a0		
+00911d90	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ	7	no	448	0	7x448	007120d0 0090bbf0 0090bc60 0090bd40		
+00911d90	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	5	no	311	0	5x311	004ddae5 005be119 00692920 00692960		
+00911d90	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4	no	2206	0	4x2206	0040a7f0 0040f020 0041e6d3 0042c43f		005a04f7:4 006d77c0:4 0083c800:4 0083ca90:4
+00911d90	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8	no	2000	19	8x2000 11x19	0040a7f0 004118c0 00435000 00435070	0057d23b:11 0057dc22:11 0058400a:11 0059fc17:11	006d77c0:8 0083c800:8 0083ca90:8
+00911d90	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8	no	1999	20	8x1999 11x20	0040a7f0 004118c0 00435000 00435070	0057d23b:11 0057dc22:11 0058400a:11 0059fc17:11	006d77c0:8 0083c800:8 0083ca90:8
+00911d90	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3	no	2189	0	3x2189	0040a7f0 0040f020 0041e6d3 0042c43f		005a04f7:3 006d77c0:3 0083c800:3 0083ca90:3
+00911d90	?size@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEIXZ	9	no	92	0	9x92	004c8310 004c9560 004c9690 004c97b0		
+00911d90	??R?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@QBE_NABW4ETCInterfaceType@@0@Z	24	no	79	7	22x6 24x80	00501450 00518340 00523cf0 005aceda	00577ac0:22 005a6769:24 005a94bd:22 005f59c7:22	
+00911d90	?GetPLastAttackedByCreature@CThingCreatureBase@@QBEPAV1@XZ	11	no	13	0	11x13	0076cce0 0077a890 0078fd60 00795300		
+00911d90	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15	no	1976	45	13x25 15x1976 16x20	0040a7f0 004118c0 00435000 00435070	00570332:13 00571280:13 005729d8:13 00573792:13	006d77c0:15 0083c800:15 0083ca90:15
+00911d90	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13	no	2033	19	13x2033 16x19	0040a7f0 004118c0 00435000 00435070	0057d23b:16 0057dc22:16 0058400a:16 0059fc17:16	006d77c0:13 0083c800:13 0083ca90:13
+00911d90	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37	no	2014	47	33x28 36x19 37x2014	0040a7f0 00410de0 004118c0 00435000	00570332:33 00571280:33 005729d8:33 00573792:33	006d77c0:37 0083c800:37 0083ca90:37
+00911d90	??$GetTC@VCTCCreatureNavigation@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureNavigation@@@Z	112	no	27	2	70x1 112x27 117x1	00665860 006cd890 006cdc20 006cdd50	00922860:117 0093ef30:70	
+009357f0	?__stl_throw_out_of_range@std@@YAXPBD@Z	18	no	2011	35	15x25 17x10 18x2011	0040a7f0 004118c0 00435000 00435070	00570332:15 00571280:15 005729d8:15 00573792:15	006d77c0:18 0083c800:18 0083ca90:18
+009357f0	?IsDead@CThing@@QBE_NXZ	9	no	94	1403	9x94 12x1403	00523cf0 00583a92 005da680 005faba0	0040a7f0:12 0040dce0:12 0041e6d3:12 00435000:12	0083c800:12 009357f0:12
+009357f0	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ	4	no	448	0	4x448	007120d0 0090bbf0 0090bc60 0090c1a0		
+009357f0	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ	7	no	448	0	7x448	007120d0 0090bbf0 0090bc60 0090bd40		
+009357f0	?Get@?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QBEPBVCThingPlayerCreature@@XZ	5	no	3	0	5x3	00688d40 00691d70 00935500		
+009357f0	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4	no	2206	0	4x2206	0040a7f0 0040f020 0041e6d3 0042c43f		005a04f7:4 006d77c0:4 0083c800:4 0083ca90:4
+009357f0	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8	no	2000	19	8x2000 11x19	0040a7f0 004118c0 00435000 00435070	0057d23b:11 0057dc22:11 0058400a:11 0059fc17:11	006d77c0:8 0083c800:8 0083ca90:8
+009357f0	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8	no	1999	20	8x1999 11x20	0040a7f0 004118c0 00435000 00435070	0057d23b:11 0057dc22:11 0058400a:11 0059fc17:11	006d77c0:8 0083c800:8 0083ca90:8
+009357f0	??$?0$$CBVCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@@Z	37	no	0	0				
+009357f0	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3	no	2189	0	3x2189	0040a7f0 0040f020 0041e6d3 0042c43f		005a04f7:3 006d77c0:3 0083c800:3 0083ca90:3
+009357f0	?size@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEIXZ	9	no	92	0	9x92	004c8310 004c9560 004c9690 004c97b0		
+009357f0	??R?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@QBE_NABW4ETCInterfaceType@@0@Z	24	no	79	7	22x6 24x80	00501450 00518340 00523cf0 005aceda	00577ac0:22 005a6769:24 005a94bd:22 005f59c7:22	
+009357f0	??C?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QBEPBVCThingPlayerCreature@@XZ	5	no	2	0	5x2	00688d40 00691d70		
+009357f0	??$?9$$CBVCThingPlayerCreature@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@H@Z	12	no	1	0	12x1	00688d40		
+009357f0	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15	no	1976	45	13x25 15x1976 16x20	0040a7f0 004118c0 00435000 00435070	00570332:13 00571280:13 005729d8:13 00573792:13	006d77c0:15 0083c800:15 0083ca90:15
+009357f0	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13	no	2033	19	13x2033 16x19	0040a7f0 004118c0 00435000 00435070	0057d23b:16 0057dc22:16 0058400a:16 0059fc17:16	006d77c0:13 0083c800:13 0083ca90:13
+009357f0	??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@@Z	36	no	1	0	36x1	00688d40		
+009357f0	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37	no	2014	47	33x28 36x19 37x2014	0040a7f0 00410de0 004118c0 00435000	00570332:33 00571280:33 005729d8:33 00573792:33	006d77c0:37 0083c800:37 0083ca90:37
+009357f0	??$GetTC@VCTCPerceiveThing@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCPerceiveThing@@@Z	112	no	27	1	76x1 112x27	0084a720 0084ba50 0089b780 0089c910	007be0f9:76	
+0093e090	?__stl_throw_out_of_range@std@@YAXPBD@Z	18	no	2011	35	15x25 17x10 18x2011	0040a7f0 004118c0 00435000 00435070	00570332:15 00571280:15 005729d8:15 00573792:15	006d77c0:18 0083c800:18 0083ca90:18
+0093e090	?GetUniqueID@CThing@@QBE_KXZ	7	no	115	0	7x115	004b5ee0 004caa00 00509a20 005215f0		00449f90:7
+0093e090	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ	4	no	448	0	4x448	007120d0 0090bbf0 0090bc60 0090c1a0		
+0093e090	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ	7	no	448	0	7x448	007120d0 0090bbf0 0090bc60 0090bd40		
+0093e090	?GetCombatManager@CWorld@@QAEAAVCCombatManager@@XZ	4	no	26	0	4x26	00661ed0 007fc730 00890c10 00890c80		
+0093e090	?GetCombatManager@CAIStateGroup_MeleeCombatNearby2@@ABEAAVCCombatManager@@XZ	9	no	2	0	9x2	0093dae0 0093e5e0		
+0093e090	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	5	no	311	0	5x311	004ddae5 005be119 00692920 00692960		
+0093e090	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	4	no	2206	0	4x2206	0040a7f0 0040f020 0041e6d3 0042c43f		005a04f7:4 006d77c0:4 0083c800:4 0083ca90:4
+0093e090	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8	no	2000	19	8x2000 11x19	0040a7f0 004118c0 00435000 00435070	0057d23b:11 0057dc22:11 0058400a:11 0059fc17:11	006d77c0:8 0083c800:8 0083ca90:8
+0093e090	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8	no	1999	20	8x1999 11x20	0040a7f0 004118c0 00435000 00435070	0057d23b:11 0057dc22:11 0058400a:11 0059fc17:11	006d77c0:8 0083c800:8 0083ca90:8
+0093e090	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	3	no	2189	0	3x2189	0040a7f0 0040f020 0041e6d3 0042c43f		005a04f7:3 006d77c0:3 0083c800:3 0083ca90:3
+0093e090	?size@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEIXZ	9	no	92	0	9x92	004c8310 004c9560 004c9690 004c97b0		
+0093e090	??R?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@QBE_NABW4ETCInterfaceType@@0@Z	24	no	79	7	22x6 24x80	00501450 00518340 00523cf0 005aceda	00577ac0:22 005a6769:24 005a94bd:22 005f59c7:22	
+0093e090	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15	no	1976	45	13x25 15x1976 16x20	0040a7f0 004118c0 00435000 00435070	00570332:13 00571280:13 005729d8:13 00573792:13	006d77c0:15 0083c800:15 0083ca90:15
+0093e090	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13	no	2033	19	13x2033 16x19	0040a7f0 004118c0 00435000 00435070	0057d23b:16 0057dc22:16 0058400a:16 0059fc17:16	006d77c0:13 0083c800:13 0083ca90:13
+0093e090	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37	no	2014	47	33x28 36x19 37x2014	0040a7f0 00410de0 004118c0 00435000	00570332:33 00571280:33 005729d8:33 00573792:33	006d77c0:37 0083c800:37 0083ca90:37
+0093e090	??$GetTC@VCTCCreatureNavigation@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureNavigation@@@Z	112	no	27	2	70x1 112x27 117x1	00665860 006cd890 006cdc20 006cdd50	00922860:117 0093ef30:70	
+00afe4b0	??0__true_type@std@@QAE@XZ	3	no	1434	0	3x1434	00409730 0040a740 0040f390 004110d0		0045702e:3 00477428:3 00518c00:3 00518c90:3
+00afe4b0	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	9	no	237	0	9x237	0041e6d3 00440990 004428f0 00454886		
+00afe4b0	??1?$allocator@J@std@@QAE@XZ	1	no	309	0	1x309	0041e3f6 0042be50 0043a570 0043b570		005a04f7:1 00afe910:1
+00afe4b0	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ	1	no	257	0	1x257	0043a570 0043b570 00441b90 00442cc0		005a04f7:1 00afe910:1
+00afe4b0	?allocate@?$allocator@J@std@@QAEPAJIPBX@Z	28	no	109	12	25x8 28x113	00440990 0049a0b0 005064c0 00507070	00454961:28 0047f58b:25 0047fe83:25 0057e2f1:28	
+00afe4b0	?deallocate@?$allocator@J@std@@QAEXPAJI@Z	18	no	203	124	13x1 14x3 18x203 20x114 22x6	0043a570 0043b570 00440990 00441b90	00440080:20 004525b3:20 0045264e:20 00453b15:20	0051c110:18 005a04f7:20 00afe910:18
+00afe4b0	??$__uninitialized_copy@J@std@@YIPAJPBJ0PAJABU__true_type@0@@Z	30	no	10	0	30x10	0051b420 0051ba50 00828710 008884d0		
+00afe4b0	??$__destroy_aux@PAJ@std@@YIXPAJ0ABU__true_type@0@@Z	3	no	20	0	3x20	0051b420 0051ba50 0075aaf0 00828710		
+00afe4b0	?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ	7	no	50	0	7x50	00507070 00514160 00518b60 0051b420		
+00afe4b0	??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ	14	no	281	0	14x281	0043a570 0043b570 00441b90 00442cc0		005a04f7:14 00afe910:14
+00afe4b0	??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z	11	no	182	6	11x182 14x6	0043b570 004525b3 0045264e 00453b92	00453659:14 0057e2f1:14 005f6793:14 005f6e40:14	
+00afe4b0	??$__destroy@PAJJ@std@@YIXPAJ00@Z	3	no	20	0	3x20	0051b420 0051ba50 0075aaf0 00828710		
+00afe4b0	??$_Destroy@PAJ@std@@YIXPAJ0@Z	1	no	24	0	1x24	0047fe83 0051b420 0051ba50 00523cf0		
+00afe5c0	??0__true_type@std@@QAE@XZ	3	no	1434	0	3x1434	00409730 0040a740 0040f390 004110d0		0045702e:3 00477428:3 00518c00:3 00518c90:3
+00afe5c0	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	9	no	237	0	9x237	0041e6d3 00440990 004428f0 00454886		
+00afe5c0	??1?$allocator@J@std@@QAE@XZ	1	no	309	0	1x309	0041e3f6 0042be50 0043a570 0043b570		005a04f7:1 00afe910:1
+00afe5c0	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ	1	no	257	0	1x257	0043a570 0043b570 00441b90 00442cc0		005a04f7:1 00afe910:1
+00afe5c0	?allocate@?$allocator@J@std@@QAEPAJIPBX@Z	28	no	109	12	25x8 28x113	00440990 0049a0b0 005064c0 00507070	00454961:28 0047f58b:25 0047fe83:25 0057e2f1:28	
+00afe5c0	?deallocate@?$allocator@J@std@@QAEXPAJI@Z	18	no	203	124	13x1 14x3 18x203 20x114 22x6	0043a570 0043b570 00440990 00441b90	00440080:20 004525b3:20 0045264e:20 00453b15:20	0051c110:18 005a04f7:20 00afe910:18
+00afe5c0	??$__uninitialized_copy@J@std@@YIPAJPBJ0PAJABU__true_type@0@@Z	30	no	10	0	30x10	0051b420 0051ba50 00828710 008884d0		
+00afe5c0	??$__destroy_aux@PAJ@std@@YIXPAJ0ABU__true_type@0@@Z	3	no	20	0	3x20	0051b420 0051ba50 0075aaf0 00828710		
+00afe5c0	?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ	7	no	50	0	7x50	00507070 00514160 00518b60 0051b420		
+00afe5c0	??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ	14	no	281	0	14x281	0043a570 0043b570 00441b90 00442cc0		005a04f7:14 00afe910:14
+00afe5c0	??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z	11	no	182	6	11x182 14x6	0043b570 004525b3 0045264e 00453b92	00453659:14 0057e2f1:14 005f6793:14 005f6e40:14	
+00afe5c0	??$__destroy@PAJJ@std@@YIXPAJ00@Z	3	no	20	0	3x20	0051b420 0051ba50 0075aaf0 00828710		
+00afe5c0	??$_Destroy@PAJ@std@@YIXPAJ0@Z	1	no	24	0	1x24	0047fe83 0051b420 0051ba50 00523cf0		
+00afe910	??4?$CArray@J@@QAEAAV0@ABV0@@Z	19	no	14	0	19x14	00507070 00517200 006b3ff0 006b42f0		
+00c3d090	??2CCodaObjectBase@@SAPAXI@Z	5	no	28	0	5x28	00c3c840 00c3cd00 00c3e3e0 00c3e4f0		00c3da60:5 00c3db80:5 00c3dcd0:5 00c3dde0:5
+00c3d090	??_UCCodaObjectBase@@SAPAXI@Z	5	no	9	0	5x9	00c33330 00c3cec0 00c3d0f0 00c3d8b0		00c3db80:5 00c3dde0:5 00c3dfd0:5
+00c3d090	??0CCodaVector@@QAE@XZ	3	no	4	0	3x4	00c3ce50 00c40d10 00c41a70 00c41fb0		00c3db80:3 00c3dcd0:3
+00c3d090	?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ	18	no	2	0	18x2	00c5acb0 00c5c2d0		00c3da60:18
+00c3d090	?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ	16	no	6	0	16x6	00c33fd0 00c34050 00c34180 00c3d470		00c3db80:16
+00c3d090	??0CODA3DSOURCE@@QAE@XZ	3	no	0	0				00c3db80:3
+00c3da00	??2CCodaObjectBase@@SAPAXI@Z	5	no	28	0	5x28	00c3c840 00c3cd00 00c3e3e0 00c3e4f0		00c3da60:5 00c3db80:5 00c3dcd0:5 00c3dde0:5
+00c3da00	??_UCCodaObjectBase@@SAPAXI@Z	5	no	9	0	5x9	00c33330 00c3cec0 00c3d0f0 00c3d8b0		00c3db80:5 00c3dde0:5 00c3dfd0:5
+00c3da00	??0CCodaVector@@QAE@XZ	3	no	4	0	3x4	00c3ce50 00c40d10 00c41a70 00c41fb0		00c3db80:3 00c3dcd0:3
+00c3da00	?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ	18	no	2	0	18x2	00c5acb0 00c5c2d0		00c3da60:18
+00c3da00	?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ	16	no	6	0	16x6	00c33fd0 00c34050 00c34180 00c3d470		00c3db80:16
+00c3da00	??0CODA3DSOURCE@@QAE@XZ	3	no	0	0				00c3db80:3
+00c3da60	??_UCCodaObjectBase@@SAPAXI@Z	5	no	9	0	5x9	00c33330 00c3cec0 00c3d0f0 00c3d8b0		00c3db80:5 00c3dde0:5 00c3dfd0:5
+00c3da60	??0CCodaVector@@QAE@XZ	3	no	4	0	3x4	00c3ce50 00c40d10 00c41a70 00c41fb0		00c3db80:3 00c3dcd0:3
+00c3da60	?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ	16	no	6	0	16x6	00c33fd0 00c34050 00c34180 00c3d470		00c3db80:16
+00c3da60	??0CODA3DSOURCE@@QAE@XZ	3	no	0	0				00c3db80:3
+00c3db80	?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ	18	no	2	0	18x2	00c5acb0 00c5c2d0		00c3da60:18
+00c3dcd0	?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ	18	no	2	0	18x2	00c5acb0 00c5c2d0		00c3da60:18
+00c3dcd0	?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ	16	no	6	0	16x6	00c33fd0 00c34050 00c34180 00c3d470		00c3db80:16
+00c3dcd0	??0CODA3DSOURCE@@QAE@XZ	3	no	0	0				00c3db80:3
+00c3dde0	??0CCodaVector@@QAE@XZ	3	no	4	0	3x4	00c3ce50 00c40d10 00c41a70 00c41fb0		00c3db80:3 00c3dcd0:3
+00c3dde0	?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ	18	no	2	0	18x2	00c5acb0 00c5c2d0		00c3da60:18
+00c3dde0	?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ	16	no	6	0	16x6	00c33fd0 00c34050 00c34180 00c3d470		00c3db80:16
+00c3dde0	??0CODA3DSOURCE@@QAE@XZ	3	no	0	0				00c3db80:3
+00c3df10	??_UCCodaObjectBase@@SAPAXI@Z	5	no	9	0	5x9	00c33330 00c3cec0 00c3d0f0 00c3d8b0		00c3db80:5 00c3dde0:5 00c3dfd0:5
+00c3df10	??0CCodaVector@@QAE@XZ	3	no	4	0	3x4	00c3ce50 00c40d10 00c41a70 00c41fb0		00c3db80:3 00c3dcd0:3
+00c3df10	?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ	18	no	2	0	18x2	00c5acb0 00c5c2d0		00c3da60:18
+00c3df10	?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ	16	no	6	0	16x6	00c33fd0 00c34050 00c34180 00c3d470		00c3db80:16
+00c3df10	??0CODA3DSOURCE@@QAE@XZ	3	no	0	0				00c3db80:3
+00c3dfd0	??2CCodaObjectBase@@SAPAXI@Z	5	no	28	0	5x28	00c3c840 00c3cd00 00c3e3e0 00c3e4f0		00c3da60:5 00c3db80:5 00c3dcd0:5 00c3dde0:5
+00c3dfd0	??0CCodaVector@@QAE@XZ	3	no	4	0	3x4	00c3ce50 00c40d10 00c41a70 00c41fb0		00c3db80:3 00c3dcd0:3
+00c3dfd0	?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ	18	no	2	0	18x2	00c5acb0 00c5c2d0		00c3da60:18
+00c3dfd0	?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ	16	no	6	0	16x6	00c33fd0 00c34050 00c34180 00c3d470		00c3db80:16
+00c3dfd0	??0CODA3DSOURCE@@QAE@XZ	3	no	0	0				00c3db80:3

@@ -1,0 +1,17 @@
+address	from	to
+00450e3a	split_unknown	agree_descriptive
+0045efe5	split_unknown	agree_descriptive
+004774d6	split_fixable	agree_pdb
+00514160	split_fixable	agree_pdb
+0051c110	split_unknown	agree_descriptive
+00477428	split_pdb_multi	agree_pdb
+0067bf90	-	agree_pdb
+012d613c	-	agree_pdb
+00c3d090	split_unknown	agree_descriptive
+005baf28	split_unknown	agree_descriptive
+0040f020	split_unknown	agree_descriptive
+0059299d	split_unknown	agree_descriptive
+01215080	unmeasured	agree_unverified
+0121508b	unmeasured	agree_unverified
+01215096	unmeasured	agree_unverified
+012150a1	unmeasured	agree_unverified

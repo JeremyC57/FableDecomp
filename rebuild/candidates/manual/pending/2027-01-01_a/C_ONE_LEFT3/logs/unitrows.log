@@ -1,0 +1,22 @@
+00c33100 row | kit | includes 00c3dde0 | ??3CCodaObjectBase@@SAXPAX@Z 5 bytes EQUAL 1 targets right
+00c3cea0 row | kit | includes 00c3dde0 | ??0CCodaEnvironment@@QAE@XZ 25 bytes EQUAL 2 targets right
+00c3d090 row | kit | includes - | ?SetError@CCodaContext@@QAEXH@Z 35 bytes EQUAL 2 targets right
+00c3d970 row | kit | includes 00c3db80 | ??0CCoda3DSource@@QAE@XZ 18 bytes EQUAL 2 targets right
+00c3da00 row | kit | includes - | ?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z 86 bytes EQUAL 5 targets right
+00c3da60 row | kit | includes - | ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z 282 bytes EQUAL 15 targets right
+00c3db80 row | kit | includes - | ?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z 335 bytes EQUAL 20 targets right
+00c3dcd0 row | kit | includes - | ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ 260 bytes EQUAL 17 targets right
+00c3dde0 row | kit | includes - | ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ 291 bytes EQUAL 20 targets right
+00c3df10 row | kit | includes - | ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ 188 bytes EQUAL 13 targets right
+00c3dfd0 row | kit | includes - | ?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z 642 bytes EQUAL 33 targets right
+01214fe0 unwind row | kit | includes 00c3da60 | block of 21 bytes at 01214fe0, offset +0, of ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z; whole block equal; 3 targets right
+01215000 unwind row | kit | includes 00c3db80 | block of 21 bytes at 01215000, offset +0, of ?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z; whole block equal; 3 targets right
+01215020 unwind row | kit | includes 00c3dcd0 | block of 21 bytes at 01215020, offset +0, of ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ; whole block equal; 3 targets right
+01215040 unwind row | kit | includes 00c3dde0 | block of 21 bytes at 01215040, offset +0, of ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ; whole block equal; 3 targets right
+01215060 unwind row | kit | includes 00c3df10 | block of 21 bytes at 01215060, offset +0, of ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ; whole block equal; 3 targets right
+01215080 unwind row | kit | includes 00c3dfd0 | block of 54 bytes at 01215080, offset +0, of ?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDE; whole block equal; 6 targets right
+0121508b unwind row | kit | includes 00c3dfd0 | block of 54 bytes at 01215080, offset +b, of ?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDE; whole block equal; 6 targets right
+01215096 unwind row | kit | includes 00c3dfd0 | block of 54 bytes at 01215080, offset +16, of ?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDE; whole block equal; 6 targets right
+012150a1 unwind row | kit | includes 00c3dfd0 | block of 54 bytes at 01215080, offset +21, of ?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDE; whole block equal; 6 targets right
+files outside src/compiled that include one of them: ['rebuild/tests/00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3d970_test.cpp', 'rebuild/tests/00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0_test.cpp']
+rows 20 not equal 0 not in the kit []

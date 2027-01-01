@@ -1,0 +1,12 @@
+as at HEAD	0059b79a unused 18 home 0041c7c0 | landed form in 56 0041e6d3 00429418 004294ac 0042a77f 0042b636 | ??9_List_iterator_base@std@@QBE_NABU01@@Z
+as at HEAD	005a04f7 unused 18 home 0041c7c0 | landed form in 56 0041e6d3 00429418 004294ac 0042a77f 0042b636 | ??9_List_iterator_base@std@@QBE_NABU01@@Z
+as at HEAD	0059b79a USED 78 home 0042d1b7 | landed form in 5 005a04f7 005a4cdd 005a5b31 005b690b 005cacb9 | ??A?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@
+as at HEAD	005a04f7 USED 78 home 0042d1b7 | landed form in 5 005a04f7 005a4cdd 005a5b31 005b690b 005cacb9 | ??A?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@
+as at HEAD	0059b79a USED 78 home 005b3076 | landed form in 4 005a04f7 005a4cdd 005a5b31 005af64e | ??A?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@
+as at HEAD	005a04f7 USED 78 home 005b3076 | landed form in 4 005a04f7 005a4cdd 005a5b31 005af64e | ??A?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@
+as at HEAD	0059b79a USED 110 home 005b3100 | landed form in 7 005a04f7 005a3734 005a4cdd 005a5b31 005a8175 | ??A?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCCompon
+as at HEAD	005a04f7 USED 110 home 005b3100 | landed form in 7 005a04f7 005a3734 005a4cdd 005a5b31 005a8175 | ??A?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCCompon
+as at HEAD	0059b79a unused 8 home 004118c0 | landed form in 104 0041e6d3 0047d9e3 0047db73 0047e941 004804de | ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+as at HEAD	005a04f7 unused 8 home 004118c0 | landed form in 104 0041e6d3 0047d9e3 0047db73 0047e941 004804de | ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+as at HEAD	0059b79a unused 7 home 0041c7a0 | landed form in 113 0041e6d3 00429418 004294ac 0042a77f 0042b4c3 | ?_M_incr@_List_iterator_base@std@@QAEXXZ
+as at HEAD	005a04f7 unused 7 home 0041c7a0 | landed form in 113 0041e6d3 00429418 004294ac 0042a77f 0042b4c3 | ?_M_incr@_List_iterator_base@std@@QAEXXZ

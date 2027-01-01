@@ -1,0 +1,549 @@
+00429cfb functions 2 1 strong equal []
+    gone 17>- no home ?Fixup@T@@QAEPAU1@XZ
+    new ->44 004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+    new ->17 00429cfb ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ
+00449d90 functions 15 15 strong equal [('?InitPlayerCharacter@CPlayerManager@@QAEX_N@Z', True)]
+00449f90 functions 7 7 strong equal [('?SaveGameState@CPlayerManager@@QAEXAAVCPersistContext@@@Z', True)]
+0045702e functions 19 17 strong equal [('?EmitCOpinionSourceDefDeletingDestructor@?A0xfb6c7e76@@YAXPB', 'NEW')]
+    gone 43>- no home ?EmitCOpinionSourceDefDeletingDestructor@?A0xbf287387@@YAXPBVCOpinionSourceDef@@@Z
+    new ->18 no home ??0?$CArray@M@@QAE@ABV0@@Z
+    new ->18 00477428 ??0COpinionSet@@QAE@ABV0@@Z
+    new ->43 no home ?EmitCOpinionSourceDefDeletingDestructor@?A0xfb6c7e76@@YAXPBVCOpinionSourceDef@@@Z
+    changed 151>151 no home ??0COpinionSourceDef@@QAE@ABV0@@Z
+004773f1 functions 21 2 strong equal [('??0CEngineLocalDetailLayerDef@@QAE@ABV0@@Z', False)]
+    new ->3 no home ??0__true_type@std@@QAE@XZ
+    new ->3 no home ??0__false_type@std@@QAE@XZ
+    new ->1 no home ??1?$allocator@M@std@@QAE@XZ
+    new ->20 no home ?deallocate@?$allocator@M@std@@QAEXPAMI@Z
+    new ->1 no home ??1?$allocator@VCEngineLocalDetailObjectDef@@@std@@QAE@XZ
+    new ->20 no home ?deallocate@?$allocator@VCEngineLocalDetailObjectDef@@@std@@QAEXPAVCEngineLocalDetailObjectDef@@I@Z
+    new ->1 no home ??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z
+    new ->11 no home ??$_Destroy@VCEngineLocalDetailObjectDef@@@std@@YAXPAVCEngineLocalDetailObjectDef@@@Z
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAVCEngineLocalDetailObjectDef@@V1@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAE@XZ
+    new ->1 no home ??$__destroy@PAMM@std@@YAXPAM00@Z
+    new ->29 no home ??$__destroy_aux@PAVCEngineLocalDetailObjectDef@@@std@@YAXPAVCEngineLocalDetailObjectDef@@0ABU__false_type@0@@Z
+    new ->14 no home ??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ
+    new ->14 004774ab ??1?$_Vector_base@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAE@XZ
+    new ->1 no home ??$_Destroy@PAM@std@@YAXPAM0@Z
+    new ->24 no home ??$__destroy@PAVCEngineLocalDetailObjectDef@@V1@@std@@YAXPAVCEngineLocalDetailObjectDef@@00@Z
+    new ->14 0041971e ??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+    new ->24 no home ??$_Destroy@PAVCEngineLocalDetailObjectDef@@@std@@YAXPAVCEngineLocalDetailObjectDef@@0@Z
+    new ->30 no home ??1?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAE@XZ
+    changed 51>51 004773f1 ??0CEngineLocalDetailLayerDef@@QAE@ABV0@@Z
+00477428 functions 6 6 strong equal []
+    gone 24>- no home ?uninitialized_copy@std@@YAPAPAXPBQAX0PAPAX@Z
+    gone 9>- no home ?size@?$vector@PAXV?$allocator@PAX@std@@@std@@QBEIXZ
+    gone 3>- no home ??0?$allocator@PAX@std@@QAE@XZ
+    gone 10>- no home ?get_allocator@?$vector@PAXV?$allocator@PAX@std@@@std@@QBE?AV?$allocator@PAX@2@XZ
+    gone 56>- 00477428 ??0?$vector@PAXV?$allocator@PAX@std@@@std@@QAE@ABV01@@Z
+    new ->9 no home ?size@?$vector@MV?$allocator@M@std@@@std@@QBEIXZ
+    new ->3 no home ??0?$allocator@M@std@@QAE@XZ
+    new ->24 no home ??$uninitialized_copy@PBMPAM@std@@YAPAMPBM0PAM@Z
+    new ->10 no home ?get_allocator@?$vector@MV?$allocator@M@std@@@std@@QBE?AV?$allocator@M@2@XZ
+    new ->56 00477428 ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z
+00518c00 functions 24 16 strong equal []
+    gone 9>- no home ?size@?$vector@J@std@@QBEIXZ
+    gone 3>- no home ??0?$allocator@J@std@@QAE@XZ
+    gone 28>- no home ?allocate@?$allocator@J@std@@QAEPAJI@Z
+    gone 7>- no home ?get_allocator@?$vector@J@std@@QBE?AV?$allocator@J@2@XZ
+    gone 11>- no home ??0?$_STLP_alloc_proxy@J@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+    gone 56>- no home ??0?$_Vector_base@J@std@@QAE@IABV?$allocator@J@1@@Z
+    gone 95>- 00514160 ??0?$vector@J@std@@QAE@ABV01@@Z
+    new ->9 no home ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+    new ->1 no home ??1?$allocator@J@std@@QAE@XZ
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+    new ->28 no home ?allocate@?$allocator@J@std@@QAEPAJIPBX@Z
+    new ->18 no home ?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+    new ->1 no home ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+    new ->7 no home ?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ
+    new ->14 no home ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+    new ->11 no home ??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+    new ->1 no home ??$__destroy@PAJJ@std@@YAXPAJ00@Z
+    new ->56 0050fa40 ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+    new ->1 no home ??$_Destroy@PAJ@std@@YAXPAJ0@Z
+    new ->95 00514160 ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+    new ->14 00cd2d0b ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+    new ->14 no home ??1?$CArray@J@@QAE@XZ
+    changed 19>19 no home ??0?$CArray@J@@QAE@ABV0@@Z
+    changed 33>33 no home ??0CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAE@ABU01@@Z
+    changed 37>37 no home ??$_Construct@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YAXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU12@@Z
+00518c90 functions 24 16 strong equal []
+    gone 9>- no home ?size@?$vector@J@std@@QBEIXZ
+    gone 3>- no home ??0?$allocator@J@std@@QAE@XZ
+    gone 28>- no home ?allocate@?$allocator@J@std@@QAEPAJI@Z
+    gone 7>- no home ?get_allocator@?$vector@J@std@@QBE?AV?$allocator@J@2@XZ
+    gone 11>- no home ??0?$_STLP_alloc_proxy@J@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+    gone 56>- no home ??0?$_Vector_base@J@std@@QAE@IABV?$allocator@J@1@@Z
+    gone 95>- 00514160 ??0?$vector@J@std@@QAE@ABV01@@Z
+    new ->9 no home ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+    new ->1 no home ??1?$allocator@J@std@@QAE@XZ
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+    new ->28 no home ?allocate@?$allocator@J@std@@QAEPAJIPBX@Z
+    new ->18 no home ?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+    new ->1 no home ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+    new ->7 no home ?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ
+    new ->14 no home ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+    new ->11 no home ??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+    new ->1 no home ??$__destroy@PAJJ@std@@YAXPAJ00@Z
+    new ->56 0050fa40 ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+    new ->1 no home ??$_Destroy@PAJ@std@@YAXPAJ0@Z
+    new ->95 00514160 ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+    new ->14 00cd2d0b ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+    new ->14 no home ??1?$CArray@J@@QAE@XZ
+    changed 19>19 no home ??0?$CArray@J@@QAE@ABV0@@Z
+    changed 33>33 no home ??0CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAE@ABU01@@Z
+    changed 37>37 no home ??$_Construct@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YAXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU12@@Z
+0051c110 functions 39 23 strong equal []
+    gone 9>- no home ?size@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@QBEIXZ
+    gone 23>- no home ?_M_set@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@00@Z
+    gone 28>- no home ?allocate@?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@QAEPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@I@Z
+    gone 14>- no home ??1?$_Vector_base@J@std@@QAE@XZ
+    gone 14>- no home ??1?$vector@J@std@@QAE@XZ
+    gone 37>- no home ?_M_clear@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@IAEXXZ
+    gone 224>- 0051c110 ?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@A
+    new ->3 no home ??0__true_type@std@@QAE@XZ
+    new ->40 no home ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+    new ->9 no home ?size@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QBEIXZ
+    new ->23 no home ?_M_set@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPA
+    new ->28 no home ?allocate@?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@QAEPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@IPBX@Z
+    new ->9 no home ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+    new ->1 no home ??1?$allocator@J@std@@QAE@XZ
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+    new ->5 no home ??0?$allocator@J@std@@QAE@ABV01@@Z
+    new ->28 no home ?allocate@?$allocator@J@std@@QAEPAJIPBX@Z
+    new ->40 no home ??$__uninitialized_copy@J@std@@YAPAJPBJ0PAJABU__true_type@0@@Z
+    new ->1 no home ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+    new ->7 no home ?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ
+    new ->14 no home ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+    new ->11 no home ??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+    new ->1 no home ??$__destroy@PAJJ@std@@YAXPAJ00@Z
+    new ->56 0050fa40 ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+    new ->1 no home ??$_Destroy@PAJ@std@@YAXPAJ0@Z
+    new ->95 00514160 ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+    new ->14 00cd2d0b ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+    new ->21 no home ??$__destroy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YAXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@00@Z
+    new ->37 no home ?_M_clear@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEX
+    new ->224 no home ?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@
+    changed 19>19 no home ??0?$CArray@J@@QAE@ABV0@@Z
+    changed 33>33 no home ??0CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAE@ABU01@@Z
+    changed 37>37 no home ??$_Construct@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YAXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU12@@Z
+    changed 54>140 00518c90 ??$__uninitialized_fill_n@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@IU12@@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12
+    changed 58>142 00518c00 ??$__uninitialized_copy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@
+0051c800 functions 26 7 strong equal []
+    new ->3 no home ??0__true_type@std@@QAE@XZ
+    new ->40 no home ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+    new ->9 no home ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+    new ->1 no home ??1?$allocator@J@std@@QAE@XZ
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+    new ->5 no home ??0?$allocator@J@std@@QAE@ABV01@@Z
+    new ->28 no home ?allocate@?$allocator@J@std@@QAEPAJIPBX@Z
+    new ->18 no home ?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+    new ->40 no home ??$__uninitialized_copy@J@std@@YAPAJPBJ0PAJABU__true_type@0@@Z
+    new ->1 no home ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+    new ->7 no home ?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ
+    new ->14 no home ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+    new ->11 no home ??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+    new ->1 no home ??$__destroy@PAJJ@std@@YAXPAJ00@Z
+    new ->56 0050fa40 ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+    new ->1 no home ??$_Destroy@PAJ@std@@YAXPAJ0@Z
+    new ->95 00514160 ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+    new ->14 00cd2d0b ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+    new ->14 no home ??1?$CArray@J@@QAE@XZ
+    changed 78>78 no home ?push_back@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAE
+    changed 78>78 no home ?push_back@?$CArray@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@@QAEXABUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@Z
+0051f070 functions 6 6 strong equal [('?UpdateDeaths@CThingManager@@QAEXXZ', True)]
+0051fba0 functions 4 4 strong equal [('?DeleteAllThings@CThingManager@@QAEXXZ', True)]
+0055e7f0 functions 12 9 strong equal [('?IsScoreboardEmpty@CTCHeroOnlineScoreboard@@QAE_NXZ', True)]
+    gone 9>- no home ?size@CScoreVector@@QBEIXZ
+    gone 11>- no home ??0_Rb_tree_iterator@@QAE@PAU_Rb_tree_node_base@@@Z
+    gone 54>- no home ?_M_increment@_Rb_tree_iterator@@SAPAU_Rb_tree_node_base@@PAU2@@Z
+    gone 6>- no home ??C_Rb_tree_iterator@@QBEPAUSScoreboardPair@@XZ
+    gone 62>- 0059299d ??E_Rb_tree_iterator@@QAEAAU0@XZ
+    gone 22>- no home ??9_Rb_tree_iterator@@QBE_NABU0@@Z
+    gone 14>- no home ?begin@CScoreboardMap@@QAE?AU_Rb_tree_iterator@@XZ
+    gone 11>- no home ?end@CScoreboardMap@@QAE?AU_Rb_tree_iterator@@XZ
+    new ->44 004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+    new ->22 0041c830 ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+    new ->62 00565d50 ??E?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MV
+    new ->9 no home ?size@?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@QBEIXZ
+    new ->6 no home ??D?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MV
+    new ->11 no home ??0?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MV
+    new ->6 no home ??C?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MV
+    new ->14 no home ?begin@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$p
+    new ->11 no home ?end@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pai
+    new ->14 no home ?begin@?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@
+    new ->11 no home ?end@?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@s
+0059b79a functions 187 187 strong equal [('?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCCompone', True), ('?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent', False)]
+    changed 18>22 0041c830 ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+    changed 25>25 no home ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+    changed 61>60 004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@P
+    changed 61>60 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@P
+    changed 9469>9469 005a04f7 ?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z
+005a04f7 functions 187 187 strong equal [('?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCCompone', True), ('?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent', False)]
+    changed 18>22 0041c830 ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+    changed 25>25 no home ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+    changed 61>60 004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@P
+    changed 61>60 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@P
+    changed 9469>9469 005a04f7 ?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z
+0066fc90 functions 9 9 strong equal [('?UpdateScreenRestrictingForces@CTCCoopSpirit@@AAEXXZ', True)]
+006d6870 functions 8 7 strong equal [('?GetMeleeStrikeAnimationSpeedMultiplier@CTCHeroExperience@@Q', True)]
+    gone 60>- 0040f020 ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z
+    gone 10>- no home ?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z
+    gone 20>- no home ?IsComboSuccess@CAttackHistoryCombo@@QBE_NABUCRetailList@@@Z
+    gone 20>- no home ??0?$CDefPointer@VCHeroCombatDef@@@@QAE@ABV0@@Z
+    gone 24>- no home ??1?$CDefPointer@VCHeroCombatDef@@@@QAE@XZ
+    gone 3>- no home ??C?$CDefPointer@VCHeroCombatDef@@@@QBEPAVCHeroCombatDef@@XZ
+    new ->4 no home ?AddRef@CIVCountedPointeeBase@@QBEXXZ
+    new ->20 no home ??0?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@ABV0@@Z
+    new ->3 no home ?Get@?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPBVCHeroCombatDef@@XZ
+    new ->27 0048ad60 ?Release@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXXZ
+    new ->27 0048c5a0 ??1?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@XZ
+    new ->3 no home ??C?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPBVCHeroCombatDef@@XZ
+    new ->19 no home ?GetPHeroCombatDef@CTCHeroExperience@@QBE?AV?$CDefPointer@$$CBVCHeroCombatDef@@@@XZ
+006d7430 functions 14 14 strong equal [('?GetNextExperienceFallbackMultiplier@CTCHeroExperience@@ABEJ', True)]
+    gone 34>- no home ?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z
+    new ->34 no home ?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@ABEJM@Z
+006d77c0 functions 29 29 strong equal [('?AddExperience@CTCHeroExperience@@QAEXJ@Z', True)]
+    gone 34>- no home ?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z
+    new ->34 no home ?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@ABEJM@Z
+006d8580 functions 11 11 strong equal [('?FrameUpdate@CTCHeroExperience@@UAEXXZ', True)]
+    gone 34>- no home ?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@QBEJM@Z
+    new ->34 no home ?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@ABEJM@Z
+006e60f0 functions 11 9 strong equal [('?FrameUpdate@CScriptConversationManager@@QAEXXZ', True)]
+    gone 70>- no home ?_M_increment@_Rb_tree_base_iterator@@QAEXXZ
+    gone 11>- no home ??0_Rb_tree_iterator@@QAE@PAU_Rb_tree_node_base@@@Z
+    gone 6>- no home ??D_Rb_tree_iterator@@QBEAAUSConversationPair@@XZ
+    gone 6>- no home ??C_Rb_tree_iterator@@QBEPAUSConversationPair@@XZ
+    gone 12>- 0059299d ??E_Rb_tree_iterator@@QAEAAU0@XZ
+    gone 22>- no home ??9@YA_NABU_Rb_tree_base_iterator@@0@Z
+    gone 14>- no home ?begin@CConversationMap@@QAE?AU_Rb_tree_iterator@@XZ
+    gone 11>- no home ?end@CConversationMap@@QAE?AU_Rb_tree_iterator@@XZ
+    new ->44 004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+    new ->22 0041c830 ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+    new ->62 no home ??E?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAEAAU01@XZ
+    new ->6 no home ??D?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QBEAAU?$pair@$$C
+    new ->11 no home ??0?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAE@PAU?$_Rb_tre
+    new ->6 no home ??C?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QBEPAU?$pair@$$C
+    new ->14 no home ?begin@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair
+    new ->11 no home ?end@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$
+    new ->14 no home ?begin@?$map@JVCScriptConversation@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$
+    new ->11 no home ?end@?$map@JVCScriptConversation@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CB
+007334f0 functions 12 11 strong equal [('?ClearCombatVariables@CTCCombat@@AAEXXZ', True)]
+    gone 54>- no home ?_M_increment@_Rb_global@@SAPAU_Rb_tree_node_base@@PAU2@@Z
+    gone 11>- no home ??0_Rb_tree_iterator@@QAE@PAU_Rb_tree_node_base@@@Z
+    gone 6>- no home ??D_Rb_tree_iterator@@QBEAAUSCombatAbilityValue@@XZ
+    gone 6>- no home ??C_Rb_tree_iterator@@QBEPAUSCombatAbilityValue@@XZ
+    gone 54>- no home ?_M_increment@_Rb_tree_iterator@@QAEXXZ
+    gone 62>- 0059299d ??E_Rb_tree_iterator@@QAEAAU0@XZ
+    gone 22>- no home ??9_Rb_tree_iterator@@QBE_NABU0@@Z
+    gone 14>- no home ?begin@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@XZ
+    gone 11>- no home ?end@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@XZ
+    new ->44 004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+    new ->22 0041c830 ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+    new ->62 no home ??E?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Noncon
+    new ->6 no home ??D?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Noncon
+    new ->11 no home ??0?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Noncon
+    new ->6 no home ??C?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Noncon
+    new ->14 no home ?begin@?$_Rb_tree@W4ECombatAbilityDataType@@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@
+    new ->11 no home ?end@?$_Rb_tree@W4ECombatAbilityDataType@@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@st
+    new ->14 no home ?begin@?$multimap@W4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@U?$less@W4ECombatAbilityDataType@
+    new ->11 no home ?end@?$multimap@W4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@U?$less@W4ECombatAbilityDataType@@@
+0083c800 functions 17 17 strong equal [('?TriggerPlayerResetWhenLeaves@CThingSwitch@@IAEXXZ', True)]
+0083ca90 functions 16 16 strong equal [('?SwitchTriggerPlayerOnlyOnceInArea@CThingSwitch@@IAEXXZ', True)]
+00911d90 functions 23 9 strong equal [('?Update@CAIStateGroup_ChickenPanic@@UAEXXZ', True)]
+    gone 60>- 0040f020 ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z
+    gone 20>- no home ?GetLengthSquared@C2DVector@@QBEMXZ
+    gone 26>- no home ?TestTC@CThing@@QBE_NJ@Z
+    gone 4>- no home ?GetPCreature@CAIBrain@@QBEPAVCThing@@XZ
+    gone 5>- 00a01b50 ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+    gone 79>- no home ??$GetInterfaceT@VCTCCreatureNavigation@@@CThing@@QAE_NPAPAVCTCCreatureNavigation@@J@Z
+    new ->3 no home ??0C2DVector@@QAE@XZ
+    new ->20 no home ?GetSquaredMagnitude@C2DVector@@QBEMXZ
+    new ->18 no home ?__stl_throw_out_of_range@std@@YAXPBD@Z
+    new ->4 no home ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+    new ->7 no home ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+    new ->5 no home ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+    new ->4 no home ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInte
+    new ->8 no home ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+    new ->8 no home ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+    new ->3 no home ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCIn
+    new ->9 no home ?size@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEIXZ
+    new ->24 no home ??R?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@QBE_NABW4ETCInterfaceType@@0@Z
+    new ->11 no home ?GetPLastAttackedByCreature@CThingCreatureBase@@QBEPAV1@XZ
+    new ->15 no home ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+    new ->13 no home ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+    new ->60 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@P
+    new ->37 no home ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+    new ->63 00410de0 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+    new ->58 004118c0 ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+    new ->112 no home ??$GetTC@VCTCCreatureNavigation@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureNavigation@@@Z
+009357f0 functions 26 12 strong equal [('?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ', True)]
+    gone 60>- 0040f020 ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z
+    gone 40>- no home ?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z
+    gone 7>- no home ?GetCreature@CAIStateGroupBase@@QBEPAVCThing@@XZ
+    gone 114>- no home ??$GetInterface@VCTCPerceiveThing@@@CThing@@QAE_NPAPAVCTCPerceiveThing@@J@Z
+    gone 5>- no home ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+    gone 5>- no home ?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z
+    gone 37>- 007c2930 ??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z
+    new ->18 no home ?__stl_throw_out_of_range@std@@YAXPBD@Z
+    new ->4 no home ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+    new ->7 no home ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+    new ->5 no home ?Get@?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QBEPBVCThingPlayerCreature@@XZ
+    new ->4 no home ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInte
+    new ->8 no home ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+    new ->8 no home ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+    new ->37 no home ??$?0$$CBVCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@@Z
+    new ->3 no home ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCIn
+    new ->9 no home ?size@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEIXZ
+    new ->24 no home ??R?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@QBE_NABW4ETCInterfaceType@@0@Z
+    new ->5 no home ??C?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QBEPBVCThingPlayerCreature@@XZ
+    new ->12 no home ??$?9$$CBVCThingPlayerCreature@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@H@Z
+    new ->15 no home ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+    new ->13 no home ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+    new ->60 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@P
+    new ->36 no home ??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@@Z
+    new ->37 no home ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+    new ->63 00410de0 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+    new ->58 004118c0 ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+    new ->112 no home ??$GetTC@VCTCPerceiveThing@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCPerceiveThing@@@Z
+    changed 12>9 no home ?IsDead@CThing@@QBE_NXZ
+0093e090 functions 22 6 strong equal [('?MoveToEnemyCreatureCombatPosition@CAIStateGroup_MeleeCombat', True)]
+    gone 60>- 0040f020 ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z
+    gone 26>- no home ?HasTC@CThing@@QBEEJ@Z
+    gone 4>- no home ?GetPCombatManager@CWorld@@QBEPAVCCombatManager@@XZ
+    gone 84>- no home ??$GetInterface@VCTCCreatureNavigation@@@CThing@@QAE_NPAPAVCTCCreatureNavigation@@J@Z
+    new ->18 no home ?__stl_throw_out_of_range@std@@YAXPBD@Z
+    new ->7 no home ?GetUniqueID@CThing@@QBE_KXZ
+    new ->4 no home ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+    new ->7 no home ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+    new ->4 no home ?GetCombatManager@CWorld@@QAEAAVCCombatManager@@XZ
+    new ->9 no home ?GetCombatManager@CAIStateGroup_MeleeCombatNearby2@@ABEAAVCCombatManager@@XZ
+    new ->5 no home ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+    new ->4 no home ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInte
+    new ->8 no home ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+    new ->8 no home ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+    new ->3 no home ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCIn
+    new ->9 no home ?size@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEIXZ
+    new ->24 no home ??R?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@QBE_NABW4ETCInterfaceType@@0@Z
+    new ->15 no home ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+    new ->13 no home ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+    new ->60 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@P
+    new ->37 no home ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+    new ->63 00410de0 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+    new ->58 004118c0 ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+    new ->112 no home ??$GetTC@VCTCCreatureNavigation@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureNavigation@@@Z
+00afe4b0 functions 22 13 strong equal []
+    gone 3>- no home ??2@YIPAXIPAX@Z
+    gone 9>- no home ?size@?$vector@J@std@@QBEIXZ
+    gone 3>- no home ??0?$allocator@J@std@@QAE@XZ
+    gone 28>- no home ?allocate@?$allocator@J@std@@QAEPAJI@Z
+    gone 7>- no home ?get_allocator@?$vector@J@std@@QBE?AV?$allocator@J@2@XZ
+    gone 11>- no home ??0?$_STLP_alloc_proxy@J@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+    gone 56>- no home ??0?$_Vector_base@J@std@@QAE@IABV?$allocator@J@1@@Z
+    gone 95>- 00514160 ??0?$vector@J@std@@QAE@ABV01@@Z
+    new ->5 00405c10 ??2@YAPAXIPAX@Z
+    new ->3 no home ??0__true_type@std@@QAE@XZ
+    new ->9 no home ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+    new ->1 no home ??1?$allocator@J@std@@QAE@XZ
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+    new ->28 no home ?allocate@?$allocator@J@std@@QAEPAJIPBX@Z
+    new ->18 no home ?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+    new ->30 no home ??$__uninitialized_copy@J@std@@YIPAJPBJ0PAJABU__true_type@0@@Z
+    new ->3 no home ??$__destroy_aux@PAJ@std@@YIXPAJ0ABU__true_type@0@@Z
+    new ->7 no home ?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ
+    new ->14 no home ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+    new ->11 no home ??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+    new ->3 no home ??$__destroy@PAJJ@std@@YIXPAJ00@Z
+    new ->56 0050fa40 ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+    new ->1 no home ??$_Destroy@PAJ@std@@YIXPAJ0@Z
+    new ->95 00514160 ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+    new ->14 00cd2d0b ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+    changed 19>19 no home ??0?$CArray@J@@QAE@ABV0@@Z
+    changed 11>11 no home ??$_Construct@V?$CArray@J@@V1@@std@@YIXPAV?$CArray@J@@ABV1@@Z
+00afe5c0 functions 22 13 strong equal []
+    gone 3>- no home ??2@YIPAXIPAX@Z
+    gone 9>- no home ?size@?$vector@J@std@@QBEIXZ
+    gone 3>- no home ??0?$allocator@J@std@@QAE@XZ
+    gone 28>- no home ?allocate@?$allocator@J@std@@QAEPAJI@Z
+    gone 7>- no home ?get_allocator@?$vector@J@std@@QBE?AV?$allocator@J@2@XZ
+    gone 11>- no home ??0?$_STLP_alloc_proxy@J@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+    gone 56>- no home ??0?$_Vector_base@J@std@@QAE@IABV?$allocator@J@1@@Z
+    gone 95>- 00514160 ??0?$vector@J@std@@QAE@ABV01@@Z
+    new ->5 00405c10 ??2@YAPAXIPAX@Z
+    new ->3 no home ??0__true_type@std@@QAE@XZ
+    new ->9 no home ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+    new ->1 no home ??1?$allocator@J@std@@QAE@XZ
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+    new ->28 no home ?allocate@?$allocator@J@std@@QAEPAJIPBX@Z
+    new ->18 no home ?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+    new ->30 no home ??$__uninitialized_copy@J@std@@YIPAJPBJ0PAJABU__true_type@0@@Z
+    new ->3 no home ??$__destroy_aux@PAJ@std@@YIXPAJ0ABU__true_type@0@@Z
+    new ->7 no home ?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ
+    new ->14 no home ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+    new ->11 no home ??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+    new ->3 no home ??$__destroy@PAJJ@std@@YIXPAJ00@Z
+    new ->56 0050fa40 ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+    new ->1 no home ??$_Destroy@PAJ@std@@YIXPAJ0@Z
+    new ->95 00514160 ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+    new ->14 00cd2d0b ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+    changed 19>19 no home ??0?$CArray@J@@QAE@ABV0@@Z
+    changed 11>11 no home ??$_Construct@V?$CArray@J@@V1@@std@@YIXPAV?$CArray@J@@ABV1@@Z
+00afe910 functions 27 26 strong equal []
+    new ->19 no home ??4?$CArray@J@@QAEAAV0@ABV0@@Z
+    changed 74>66 00af72d0 ??$__copy@PAV?$CArray@J@@PAV1@H@std@@YIPAV?$CArray@J@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00c3d090 functions 23 1 strong equal [('?SetError@CCodaContext@@QAEXH@Z', 'NEW'), ('?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z', 'NEW'), ('?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z', 'NEW')]
+    gone 35>- 00c3d090 ?SetError@CAudioSystem@@QAEXJ@Z
+    new ->5 no home ??2CCodaObjectBase@@SAPAXI@Z
+    new ->5 00c33100 ??3CCodaObjectBase@@SAXPAX@Z
+    new ->5 no home ??_UCCodaObjectBase@@SAPAXI@Z
+    new ->5 00c33110 ??_VCCodaObjectBase@@SAXPAX@Z
+    new ->25 00c3cea0 ??0CCodaEnvironment@@QAE@XZ
+    new ->3 no home ??0CCodaVector@@QAE@XZ
+    new ->18 no home ?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ
+    new ->16 no home ?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ
+    new ->25 00c3ce50 ??0CCodaListener@@QAE@XZ
+    new ->35 00c3d090 ?SetError@CCodaContext@@QAEXH@Z
+    new ->86 00c3da00 ?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z
+    new ->282 01214fe0 ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z
+    new ->3 no home ??0CODA3DSOURCE@@QAE@XZ
+    new ->260 00c3dcd0 ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+    new ->291 01215040 ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+    new ->188 00c3df10 ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+    new ->87 00c3d8b0 ??_ECCoda2DSource@@UAEPAXI@Z
+    new ->87 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z
+    new ->84 00c3d9a0 ??_ECCodaListener@@UAEPAXI@Z
+    new ->87 00c3d0f0 ??_ECCodaEnvironment@@UAEPAXI@Z
+    new ->18 00c3d970 ??0CCoda3DSource@@QAE@XZ
+    new ->642 01215080 ?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+    new ->335 01215000 ?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+00c3da00 functions 23 2 strong equal [('?SetError@CCodaContext@@QAEXH@Z', False), ('?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z', True), ('?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z', 'NEW')]
+    new ->5 no home ??2CCodaObjectBase@@SAPAXI@Z
+    new ->5 00c33100 ??3CCodaObjectBase@@SAXPAX@Z
+    new ->5 no home ??_UCCodaObjectBase@@SAPAXI@Z
+    new ->5 00c33110 ??_VCCodaObjectBase@@SAXPAX@Z
+    new ->25 00c3cea0 ??0CCodaEnvironment@@QAE@XZ
+    new ->3 no home ??0CCodaVector@@QAE@XZ
+    new ->18 no home ?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ
+    new ->16 no home ?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ
+    new ->25 00c3ce50 ??0CCodaListener@@QAE@XZ
+    new ->282 01214fe0 ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z
+    new ->3 no home ??0CODA3DSOURCE@@QAE@XZ
+    new ->260 00c3dcd0 ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+    new ->291 01215040 ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+    new ->188 00c3df10 ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+    new ->87 00c3d8b0 ??_ECCoda2DSource@@UAEPAXI@Z
+    new ->87 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z
+    new ->84 00c3d9a0 ??_ECCodaListener@@UAEPAXI@Z
+    new ->87 00c3d0f0 ??_ECCodaEnvironment@@UAEPAXI@Z
+    new ->18 00c3d970 ??0CCoda3DSource@@QAE@XZ
+    new ->642 01215080 ?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+    new ->335 01215000 ?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+    changed 35>35 00c3d090 ?SetError@CCodaContext@@QAEXH@Z
+00c3da60 functions 23 5 strong equal [('?SetError@CCodaContext@@QAEXH@Z', False), ('?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z', 'NEW'), ('?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z', True)]
+    new ->5 no home ??_UCCodaObjectBase@@SAPAXI@Z
+    new ->5 00c33110 ??_VCCodaObjectBase@@SAXPAX@Z
+    new ->25 00c3cea0 ??0CCodaEnvironment@@QAE@XZ
+    new ->3 no home ??0CCodaVector@@QAE@XZ
+    new ->16 no home ?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ
+    new ->25 00c3ce50 ??0CCodaListener@@QAE@XZ
+    new ->86 00c3da00 ?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z
+    new ->3 no home ??0CODA3DSOURCE@@QAE@XZ
+    new ->260 00c3dcd0 ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+    new ->291 01215040 ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+    new ->188 00c3df10 ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+    new ->87 00c3d8b0 ??_ECCoda2DSource@@UAEPAXI@Z
+    new ->87 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z
+    new ->84 00c3d9a0 ??_ECCodaListener@@UAEPAXI@Z
+    new ->87 00c3d0f0 ??_ECCodaEnvironment@@UAEPAXI@Z
+    new ->18 00c3d970 ??0CCoda3DSource@@QAE@XZ
+    new ->642 01215080 ?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+    new ->335 01215000 ?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+    changed 35>35 00c3d090 ?SetError@CCodaContext@@QAEXH@Z
+00c3db80 functions 23 12 strong equal [('?SetError@CCodaContext@@QAEXH@Z', False), ('?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z', 'NEW'), ('?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z', 'NEW')]
+    gone 141>- no home ?NewArray@?A0x2710951b@@YAPAVCCoda3DSource@@I@Z
+    new ->25 00c3cea0 ??0CCodaEnvironment@@QAE@XZ
+    new ->18 no home ?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ
+    new ->25 00c3ce50 ??0CCodaListener@@QAE@XZ
+    new ->86 00c3da00 ?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z
+    new ->282 01214fe0 ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z
+    new ->260 00c3dcd0 ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+    new ->291 01215040 ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+    new ->188 00c3df10 ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+    new ->87 00c3d8b0 ??_ECCoda2DSource@@UAEPAXI@Z
+    new ->84 00c3d9a0 ??_ECCodaListener@@UAEPAXI@Z
+    new ->87 00c3d0f0 ??_ECCodaEnvironment@@UAEPAXI@Z
+    new ->642 01215080 ?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+    changed 35>35 00c3d090 ?SetError@CCodaContext@@QAEXH@Z
+00c3dcd0 functions 23 10 strong equal [('?SetError@CCodaContext@@QAEXH@Z', False), ('?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z', 'NEW'), ('?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z', 'NEW')]
+    gone 135>- no home ?CreateListeners@?A0x1e1d36ec@@YAPAVCCodaListener@@I@Z
+    new ->25 00c3cea0 ??0CCodaEnvironment@@QAE@XZ
+    new ->18 no home ?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ
+    new ->16 no home ?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ
+    new ->86 00c3da00 ?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z
+    new ->282 01214fe0 ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z
+    new ->3 no home ??0CODA3DSOURCE@@QAE@XZ
+    new ->291 01215040 ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+    new ->188 00c3df10 ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+    new ->87 00c3d8b0 ??_ECCoda2DSource@@UAEPAXI@Z
+    new ->87 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z
+    new ->87 00c3d0f0 ??_ECCodaEnvironment@@UAEPAXI@Z
+    new ->18 00c3d970 ??0CCoda3DSource@@QAE@XZ
+    new ->642 01215080 ?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+    new ->335 01215000 ?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+    changed 35>35 00c3d090 ?SetError@CCodaContext@@QAEXH@Z
+00c3dde0 functions 23 9 strong equal [('?SetError@CCodaContext@@QAEXH@Z', False), ('?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z', 'NEW'), ('?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z', 'NEW')]
+    gone 138>- no home ?MakeArray@?A0x365a7c25@@YAPAVCCodaEnvironment@@I@Z
+    new ->3 no home ??0CCodaVector@@QAE@XZ
+    new ->18 no home ?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ
+    new ->16 no home ?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ
+    new ->25 00c3ce50 ??0CCodaListener@@QAE@XZ
+    new ->86 00c3da00 ?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z
+    new ->282 01214fe0 ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z
+    new ->3 no home ??0CODA3DSOURCE@@QAE@XZ
+    new ->260 00c3dcd0 ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+    new ->188 00c3df10 ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+    new ->87 00c3d8b0 ??_ECCoda2DSource@@UAEPAXI@Z
+    new ->87 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z
+    new ->84 00c3d9a0 ??_ECCodaListener@@UAEPAXI@Z
+    new ->18 00c3d970 ??0CCoda3DSource@@QAE@XZ
+    new ->642 01215080 ?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+    new ->335 01215000 ?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+    changed 35>35 00c3d090 ?SetError@CCodaContext@@QAEXH@Z
+00c3df10 functions 23 4 strong equal [('?SetError@CCodaContext@@QAEXH@Z', False), ('?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z', 'NEW'), ('?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z', 'NEW')]
+    new ->5 no home ??_UCCodaObjectBase@@SAPAXI@Z
+    new ->5 00c33110 ??_VCCodaObjectBase@@SAXPAX@Z
+    new ->25 00c3cea0 ??0CCodaEnvironment@@QAE@XZ
+    new ->3 no home ??0CCodaVector@@QAE@XZ
+    new ->18 no home ?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ
+    new ->16 no home ?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ
+    new ->25 00c3ce50 ??0CCodaListener@@QAE@XZ
+    new ->86 00c3da00 ?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z
+    new ->282 01214fe0 ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z
+    new ->3 no home ??0CODA3DSOURCE@@QAE@XZ
+    new ->260 00c3dcd0 ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+    new ->291 01215040 ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+    new ->87 00c3d8b0 ??_ECCoda2DSource@@UAEPAXI@Z
+    new ->87 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z
+    new ->84 00c3d9a0 ??_ECCodaListener@@UAEPAXI@Z
+    new ->87 00c3d0f0 ??_ECCodaEnvironment@@UAEPAXI@Z
+    new ->18 00c3d970 ??0CCoda3DSource@@QAE@XZ
+    new ->642 01215080 ?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+    new ->335 01215000 ?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+    changed 35>35 00c3d090 ?SetError@CCodaContext@@QAEXH@Z
+00c3dfd0 functions 23 9 strong equal [('?SetError@CCodaContext@@QAEXH@Z', False), ('?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z', 'NEW'), ('?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z', 'NEW')]
+    new ->5 no home ??2CCodaObjectBase@@SAPAXI@Z
+    new ->25 00c3cea0 ??0CCodaEnvironment@@QAE@XZ
+    new ->3 no home ??0CCodaVector@@QAE@XZ
+    new ->18 no home ?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ
+    new ->16 no home ?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ
+    new ->25 00c3ce50 ??0CCodaListener@@QAE@XZ
+    new ->86 00c3da00 ?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z
+    new ->282 01214fe0 ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z
+    new ->3 no home ??0CODA3DSOURCE@@QAE@XZ
+    new ->260 00c3dcd0 ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+    new ->291 01215040 ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+    new ->188 00c3df10 ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+    new ->18 00c3d970 ??0CCoda3DSource@@QAE@XZ
+    new ->335 01215000 ?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+    changed 35>35 00c3d090 ?SetError@CCodaContext@@QAEXH@Z

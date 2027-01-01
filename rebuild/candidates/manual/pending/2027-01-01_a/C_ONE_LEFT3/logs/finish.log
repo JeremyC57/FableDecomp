@@ -1,0 +1,35 @@
+CATALOG_EDITS.tsv
+DESCRIPTIVE.tsv
+DIFFCOPY_OK.txt
+DIFFCOPY_REF.tsv
+EXPECTED_MOVES.tsv
+HOME_CHANGE.tsv
+LABELS.tsv
+MANIFEST_RELABEL.tsv
+MODEL_TESTS.tsv
+ORACLE_EDITS.tsv
+== tests
+KIT_TESTS C_ONE_LEFT3 52 rows, 0 not PASS
+== owner link (7b)
+NOTE: OPTION_S rows, each links as its own object here
+OWNLINK C_ONE_LEFT3: 52 owner objects: new rc=145 LNK2005/LNK1169 lines=155; HEAD rc=145 LNK2005/LNK1169 lines=18; gained 2
+?SetError@CCodaContext@@QAEXH@Z
+?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z
+== handover
+rc 0
+strong-definition pre-check: 52 row objects, 313 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+new-self check (S2_CST-2): 3 new selves (0 homes define no copy, 0 anonymous-namespace), 186 candidate objects read (52 landed compiled, 0 not compilable), 29 define the self: 5 identical pick-any copies, 0 T3 pick-any debt, 24 pre-existing outside copies list
+CALLTARGETS C_ONE_LEFT3: 1069 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 9 funclet rows left out
+SLOT_CHECK OK: 0 generated rows, 0 in class-table slots, 0 with a real or possible name
+class tables with the kit's name tables: 23 objects, 0 bad
+== pk
+PKGATE C_ONE_LEFT3 PASS
+vthead C_ONE_LEFT3: 23 objects, 0 refused
+11 names lose their address, 0 of them live on as a Leaf line
+  ORPHAN 0092a220 defines ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z
+56778 rows read; orphans: 1
+== pre-check
+[step end] 12:13:05 +36s
+KIT_C_ONE_LEFT3_PRECHECK_PASS
+?? ghidra_out/labels_kits_C_ONE_LEFT3_2027-01-01.tsv
+FINISH C_ONE_LEFT3 END

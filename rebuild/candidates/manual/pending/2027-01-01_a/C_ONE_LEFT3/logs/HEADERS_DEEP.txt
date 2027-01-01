@@ -1,0 +1,14 @@
+changed ['CCodaListener.h', 'CCombatManager.h', 'CScriptConversationManager.h', 'CodaEnvironment.h']
+headers 703 -> 1541 levels 10 rows within 3 levels 19144 any depth 29511 missed 10367
+Files $S/lanes/ED2/hdLEFT3/old/engine/CCodaListener.h and $S/lanes/ED2/hdLEFT3/new/engine/CCodaListener.h differ
+Files $S/lanes/ED2/hdLEFT3/old/engine/CCombatManager.h and $S/lanes/ED2/hdLEFT3/new/engine/CCombatManager.h differ
+Files $S/lanes/ED2/hdLEFT3/old/engine/CScriptConversationManager.h and $S/lanes/ED2/hdLEFT3/new/engine/CScriptConversationManager.h differ
+Files $S/lanes/ED2/hdLEFT3/old/engine/CodaEnvironment.h and $S/lanes/ED2/hdLEFT3/new/engine/CodaEnvironment.h differ
+rows checked 10367 -> differing lines in $S/lanes/ED2/hdLEFT3/EQ_missed.tsv
+differ: 0
+with the marker: 2 rows, 4 lines
+{'CodaEnvironment.h': 2}
+none 10365 err 0 none and err 0
+[]
+[]
+HDPROOF LEFT3 END

@@ -1,0 +1,6 @@
+address	field	old	new
+00477428	Module	std::vector<void*>	std::vector<float, std::allocator<float>>
+0051c110	Module	vector<CSeaBodyDesc>	std::vector<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc, std::allocator<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc>>
+00c3d090	Module	CAudioSystem	CCodaContext
+00c3d090	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3da00	CompilerFlags	-	/O2 /Oy /W3 /EHsc

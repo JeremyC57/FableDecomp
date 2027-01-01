@@ -1,0 +1,21 @@
+copy 95 home 56 bytes: same, 120 runs, blocks run in home and copy 1/1 5/5
+  the home's callee 00450e3a: blocks run 3/3
+  the home's callee 0045efe5: blocks run 4/4
+  constant +01 mov ebx, dword ptr [esp + 8]         found: 0 elements: end, eax, esp, kept registers, memory
+  constant +09 mov edi, dword ptr [ebx + 4]         found: 1 elements: calls, memory
+  constant +12 sar edi, 2                           found: 1 elements: calls, memory
+  constant +19 mov dword ptr [esi + 4], eax         NOT FOUND
+  constant +1c mov dword ptr [esi + 8], eax         found: 0 elements: memory
+  branch   +1f je 0x31                              found: 0 elements: calls, memory
+  constant +21 lea eax, [edi*4]                     found: 1 elements: calls
+  call     +29 call 0x2e                            found: 1 elements: end, calls, eax, esp, kept registers, memory
+  constant +2e add esp, 4                           found: 1 elements: end, esp, kept registers
+  constant +36 mov dword ptr [esi + 4], eax         NOT FOUND
+  constant +39 mov dword ptr [esi + 8], ecx         found: 0 elements: memory
+  constant +3c mov edi, dword ptr [ebx + 4]         found: 1 elements: calls, memory
+  branch   +43 je 0x54                              found: 0 elements: calls
+  call     +4a call 0x4f                            found: 1 elements: end, calls, eax, esp, kept registers, memory
+  constant +4f add esp, 0xc                         found: 1 elements: end, esp, kept registers
+  constant +54 mov dword ptr [esi + 4], eax         found: 1 elements: memory
+  constant +5c ret 4                                found: 0 elements: esp
+mistakes found 15 of 17

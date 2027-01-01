@@ -1,0 +1,6 @@
+lines now 47881 before 47888 deletes 11
+orphan_check rc 0
+  ?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z: 0 la
+  ?__uninitialized_copy@std@@YIPAPAXPBQAX0PAPAXABU__true_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@std@@YIPAVCCompositeBlendDesc@@PBV2@0PAV2@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+symbol	row	use	verdict

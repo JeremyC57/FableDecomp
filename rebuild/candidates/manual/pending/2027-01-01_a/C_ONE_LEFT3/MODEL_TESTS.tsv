@@ -1,0 +1,16 @@
+# address TAB test TAB why
+0045702e	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+0051f070	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+0051fba0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+0059b79a	HEAD	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+005a04f7	HEAD	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+006d7430	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+006d77c0	HEAD	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+0088a700	HEAD	own function unchanged, unused helper copies go
+00afe910	HEAD	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+00c33100	HEAD	own function unchanged; the row includes a file of CodaContext.cpp, which is one unit now
+01215000	HEAD	only a comment of the row moves; the object is that of the parent 0x00C3DB80, whose new test runs on it
+01215080	HEAD	only the Leaf line of the row changes; the object is that of the parent 0x00C3DFD0, whose new test runs on it
+0121508b	HEAD	only the Leaf line of the row changes; the object is that of the parent 0x00C3DFD0, whose new test runs on it
+01215096	HEAD	only the Leaf line of the row changes; the object is that of the parent 0x00C3DFD0, whose new test runs on it
+012150a1	HEAD	only the Leaf line of the row changes; the object is that of the parent 0x00C3DFD0, whose new test runs on it

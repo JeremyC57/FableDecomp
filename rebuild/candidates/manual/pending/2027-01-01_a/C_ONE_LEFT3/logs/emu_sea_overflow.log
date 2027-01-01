@@ -1,0 +1,61 @@
+copy 231 home 224 bytes: same, 200 runs, blocks run in home and copy 15/15 15/15; the copy's helper of 57 bytes 7/7
+other code that ran: []
+  constant +00 sub esp, 8                           found: 0 elements, place 0, 0 new, at the end 0: end, calls, esp, kept registers, memory 
+  constant +08 mov eax, dword ptr [esi + 4]         found: 1 elements, place 0, 0 new, at the end 0: calls, memory 
+  constant +0b mov ecx, dword ptr [esp + 0x24]      found: 1 elements, place 0, 0 new, at the end 0: calls, memory 
+  constant +12 sar eax, 4                           found: 1 elements, place 0, 0 new, at the end 0: calls, memory 
+  constant +17 mov dword ptr [esp + 0x14], eax      found: 0 elements, place 0, 0 new, at the end 0: calls, memory 
+  constant +1b lea ecx, [esp + 0x28]                found: 0 elements, place 0, 1 new, at the end 0: calls, memory 
+  branch   +1f jb 0x25                              found: 0 elements, place 0, 1 new, at the end 0: calls, memory 
+  constant +21 lea ecx, [esp + 0x14]                found: 0 elements, place 0, 0 new, at the end 0: calls, memory 
+  branch   +29 je 0x3d                              found: 0 elements, place 0, 0 new, at the end 0: calls, memory 
+  constant +2d shl eax, 4                           found: 0 elements, place 0, 1 new, at the end 0: calls 
+  call     +31 call 0x36                            found: 0 elements, place 0, 1 new, at the end 0: end, calls, esp, kept registers, memory 
+  constant +36 add esp, 4                           found: 0 elements, place 0, 1 new, at the end 0: end, calls, esp, kept registers, memory 
+  constant +3f mov edx, dword ptr [esp + 0x1c]      found: 0 elements, place 0, 0 new, at the end 0: end, calls, esp, kept registers, memory, memory at 0 
+  constant +43 lea ecx, [esp + 0x13]                NOT FOUND 
+  call     +4b call 0x50                            found: 0 elements, place 0, 0 new, at the end 0: end, calls, esp, kept registers, memory 
+  constant +52 mov eax, dword ptr [esp + 0x28]      found: 0 elements, place 0, 0 new, at the end 0: end, calls, esp, kept registers, memory, memory at 0 
+  constant +56 cmp eax, 1                           found: 0 elements, place 0, 5 new, at the end 0: calls, memory 
+  branch   +59 jne 0x80                             found: 0 elements, place 0, 0 new, at the end 0: memory 
+  branch   +5d je 0x7b                              found: 0 elements, place 0, 1 new, at the end 0: calls, memory 
+  constant +5f mov edx, dword ptr [esp + 0x20]      found: 0 elements, place 0, 1 new, at the end 0: calls, memory 
+  call     +66 call 0x6b                            found: 0 elements, place 0, 1 new, at the end 0: end, calls, esp, kept registers, memory 
+  constant +6b mov eax, dword ptr [esp + 0x20]      found: 0 elements, place 0, 1 new, at the end 0: calls, memory 
+  constant +6f add eax, 4                           found: 0 elements, place 0, 1 new, at the end 0: calls, memory 
+  constant +73 lea ecx, [edi + 4]                   found: 0 elements, place 0, 1 new, at the end 0: memory 
+  call     +76 call 0x7b                            found: 0 elements, place 0, 1 new, at the end 0: end, calls, esp, kept registers, memory 
+  constant +7b add edi, 0x10                        found: 0 elements, place 0, 1 new, at the end 0: memory 
+  constant +80 mov edx, dword ptr [esp + 0x20]      found: 0 elements, place 0, 2 new, at the end 0: calls, memory 
+  constant +84 lea ecx, [esp + 0x2c]                NOT FOUND 
+  call     +8c call 0x91                            found: 0 elements, place 0, 0 new, at the end 0: end, calls, esp, kept registers, memory 
+  constant +91 add esp, 0x10                        found: 0 elements, place 0, 0 new, at the end 0: end, esp, kept registers 
+  constant +96 mov al, byte ptr [esp + 0x2c]        found: 1 elements, place 0, 1 new, at the end 0: calls, memory, memory at 0 
+  branch   +9c jne 0xb2                             found: 1 elements, place 0, 0 new, at the end 0: calls, memory 
+  constant +9e mov edx, dword ptr [esi + 4]         found: 1 elements, place 0, 0 new, at the end 0: calls, memory 
+  constant +a1 mov ecx, dword ptr [esp + 0x1c]      found: 0 elements, place 0, 0 new, at the end 0: calls, memory, memory at 0 
+  constant +a5 lea eax, [esp + 0x2c]                NOT FOUND 
+  call     +ab call 0xb0                            found: 0 elements, place 0, 0 new, at the end 0: end, calls, esp, kept registers, memory 
+  constant +b2 mov edx, dword ptr [esi + 4]         found: 1 elements, place 0, 0 new, at the end 0: calls 
+  constant +b5 lea ecx, [esp + 0x2c]                NOT FOUND 
+  call     +bc call 0xc1                            found: 0 elements, place 0, 0 new, at the end 0: end, calls, esp, kept registers, memory 
+  branch   +c5 je 0xd0                              found: 0 elements, place 0, 0 new, at the end 0: calls 
+  call     +c8 call 0xcd                            found: 0 elements, place 0, 0 new, at the end 0: end, calls, esp, kept registers, memory 
+  constant +cd add esp, 4                           found: 0 elements, place 0, 0 new, at the end 0: end, esp, kept registers 
+  constant +d0 shl ebx, 4                           found: 0 elements, place 0, 1 new, at the end 0: memory 
+  constant +d5 mov dword ptr [esi + 4], edi         found: 0 elements, place 0, 0 new, at the end 0: memory 
+  constant +db mov dword ptr [esi + 8], ebx         found: 0 elements, place 0, 0 new, at the end 0: memory 
+  constant +e1 add esp, 8                           found: 0 elements, place 0, 0 new, at the end 0: end, esp 
+  constant +e4 ret 0x14                             found: 0 elements, place 0, 0 new, at the end 0: esp 
+  constant +00 mov eax, dword ptr [esp + 8]         found: 0 elements, place 0, 0 new, at the end 0: end, calls, esp, kept registers, memory, memory at 0 (helper)
+  constant +07 mov esi, dword ptr [esp + 8]         found: 0 elements, place 0, 2 new, at the end 0: calls, memory, memory at 0 (helper)
+  branch   +0b jbe 0x35                             found: 0 elements, place 0, 0 new, at the end 0: end, calls, esp, kept registers, memory, memory at 0 (helper)
+  constant +0e mov ebx, dword ptr [esp + 0x14]      found: 0 elements, place 0, 2 new, at the end 0: calls, memory (helper)
+  branch   +17 je 0x2d                              found: 0 elements, place 0, 2 new, at the end 0: calls, memory (helper)
+  call     +1c call 0x21                            found: 0 elements, place 0, 2 new, at the end 0: end, calls, esp, kept registers, memory, memory at 0 (helper)
+  constant +21 lea eax, [ebx + 4]                   found: 0 elements, place 0, 2 new, at the end 0: calls, memory (helper)
+  constant +25 lea ecx, [esi + 4]                   found: 0 elements, place 0, 2 new, at the end 0: memory (helper)
+  call     +28 call 0x2d                            found: 0 elements, place 0, 2 new, at the end 0: end, calls, esp, kept registers, memory, memory at 0 (helper)
+  constant +2d add esi, 0x10                        found: 0 elements, place 0, 2 new, at the end 0: calls, memory (helper)
+  branch   +31 jne 0x15                             found: 0 elements, place 0, 2 new, at the end 0: calls, memory (helper)
+mistakes found 54 of 58

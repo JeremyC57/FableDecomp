@@ -1,0 +1,4 @@
+address	module	name	manifest_name_now	manifest_module_now
+00477428	std::vector<float, std::allocator<float>>	vector	vector	std::vector<void*>
+0051c110	std::vector<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc, std::allocator<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc>>	_M_insert_overflow	_M_insert_overflow	vector<CSeaBodyDesc>
+00c3d090	CCodaContext	SetError	SetError	CAudioSystem
