@@ -5,7 +5,7 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
 #define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
-#define FABLE_RETAIL_COPINIONSET_COPY_DECL_ONLY   // the scaffold below copies the class; retail keeps this copy constructor at 0x00477428
+#define FABLE_RETAIL_COPINIONSET_COPY_DECL_ONLY   // the scaffold below copies the class; COpinionSet's copy constructor is 0x0067BF90, which calls that of vector<float> 0x00477428
 #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE
 #define FABLE_RETAIL_OPINION_REACTION_MASK_PASS29   // enum EOpinionReactionType

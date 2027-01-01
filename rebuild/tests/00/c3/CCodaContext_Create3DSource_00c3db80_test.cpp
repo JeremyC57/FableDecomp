@@ -1,132 +1,102 @@
-// Test flags: /EHsc
+// Behaviour test for 0x00C3DB80 CCodaContext::Create3DSource: links the row's object. A place of the list is used, or with -1 a new block; the first error goes to CODA_Error and to the callback of CODA. Abilities that neither kind of 3D voice has are refused first (-8).
 #include <stdio.h>
 #include <stdlib.h>
-#include <stddef.h>
 #include <string.h>
-#ifdef _MSC_VER
-#define TESTCALL __stdcall
-#else
-#define TESTCALL
-#endif
-static void CheckAt(bool b,int line){if(!b){fprintf(stderr,"failed line %d\n",line);abort();}}
-#define Check(x) CheckAt((x),__LINE__)
-static int Trace[40],Count;
-static void Log(int n){Check(Count<40);Trace[Count++]=n;}
-class CCodaContext;class CCoda3DSource;
-static CCodaContext* Active;
-static bool AllocFails,CtorThrows,CreateOK;
-static int Mutation;
-static void* Allocated;
-static unsigned int Requested;
-class CCodaObject {public:virtual ~CCodaObject(){} };
-class CCodaSource:public CCodaObject {
-public:
- CCodaSource();
- virtual bool Is3D()const{Log(3);return false;}
- virtual bool Create(unsigned int);
- CCoda3DSource* Get3D()const;
-};
-class CCoda3DSource:public CCodaSource {
-public:
- CCoda3DSource(){}
- virtual bool Is3D()const{Log(3);return true;}
- virtual bool Create(unsigned int n){return CCodaSource::Create(n);}
- static void* operator new(size_t n)throw(){Log(4);Check(n==sizeof(CCoda3DSource));if(AllocFails)return 0;Allocated=malloc(n);Check(Allocated!=0);return Allocated;}
- static void operator delete(void* p)throw(){Log(12);Check(p==Allocated);free(p);Allocated=0;}
-};
-CCoda3DSource* CCodaSource::Get3D()const{return Is3D()?static_cast<CCoda3DSource*>(const_cast<CCodaSource*>(this)):0;}
-class CCodaObjectList {
-public:
- CCodaObject* Free;
- CCodaObject* Added;
- CCodaObject* GetFree()const{Log(2);return Free;}
- void RemoveFree(){Log(8);}
- void Add(CCodaObject* p){Log(p?9:10);Added=p;}
-};
-class CCodaContext {
-public:
- int m_nMax3DSources;
- CCodaObjectList m_3DSources;
- void(TESTCALL *m_pfnErrorCallback)(int);
- void SetError(int);
- void ReleaseSource(CCodaSource* p){Check(p!=0);Log(7);if(Mutation==2)m_nMax3DSources=1;}
- CCoda3DSource* Create3DSource(unsigned int ffCaps);
-};
-int CODA_Error;
-CCodaContext CODA;
-void CCodaContext::SetError(int error){if(CODA_Error==0){CODA_Error=error;if(m_pfnErrorCallback)m_pfnErrorCallback(error);}}
-struct _CVOICECAPS {unsigned int ffCaps;};
-struct _CCAPS {_CVOICECAPS SW3DVoice,HW3DVoice;};
-_CCAPS g_SalCaps;
-CCodaSource::CCodaSource(){Log(5);if(CtorThrows)throw 123;}
-bool CCodaSource::Create(unsigned int n){Check(n==Requested);Log(6);if(Mutation==1)Active->m_nMax3DSources=0;return CreateOK;}
-static int SeenError;
-static void TESTCALL ErrorCallback(int n){Check(CODA_Error==n);SeenError=n;Log(1);}
-CCoda3DSource* CCodaContext::Create3DSource(unsigned int ffCaps)
+#pragma comment(linker, "/alternatename:??0CCoda2DSource@@QAE@XZ=@Source2D@4")
+#pragma comment(linker, "/alternatename:??0CCodaEAX@@QAE@_N@Z=@Eax@12")
+#pragma comment(linker, "/alternatename:??0CCodaObject@@QAE@XZ=@Object@4")
+#pragma comment(linker, "/alternatename:??0CCodaSource@@QAE@XZ=@Source@4")
+#pragma comment(linker, "/alternatename:??1CCoda2DSource@@UAE@XZ=@Gone@4")
+#pragma comment(linker, "/alternatename:??1CCoda3DSource@@UAE@XZ=@Gone@4")
+#pragma comment(linker, "/alternatename:??1CCodaEnvironment@@UAE@XZ=@Gone@4")
+#pragma comment(linker, "/alternatename:??1CCodaListener@@UAE@XZ=@Gone@4")
+#pragma comment(linker, "/alternatename:?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z=@AddTo@12")
+#pragma comment(linker, "/alternatename:?AllocateVoice@CCoda3DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?CODA@@3VCCodaContext@@A=_g_coda")
+#pragma comment(linker, "/alternatename:?CODA_Error@@3HA=_g_error")
+#pragma comment(linker, "/alternatename:?Create@CCoda3DSource@@UAE_NI@Z=@MakeSource@12")
+#pragma comment(linker, "/alternatename:?Create@CCodaEAX@@QAEHXZ=@MakeOther@4")
+#pragma comment(linker, "/alternatename:?Create@CCodaEnvironment@@QAEHXZ=@MakeOther@4")
+#pragma comment(linker, "/alternatename:?Create@CCodaListener@@QAE_NXZ=@MakeListener@4")
+#pragma comment(linker, "/alternatename:?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z=_Sal")
+#pragma comment(linker, "/alternatename:?CreateStatic@CCodaObjectList@@QAEXPAVCCodaObject@@II@Z=@Static@20")
+#pragma comment(linker, "/alternatename:?GetEffectiveGain@CCoda3DSource@@UBEMXZ=_Never")
+#pragma comment(linker, "/alternatename:?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ=@GetFree@4")
+#pragma comment(linker, "/alternatename:?HasEAXHardwareSupport@CSalPlatform@@QBE_NXZ=@HasEax@4")
+#pragma comment(linker, "/alternatename:?Is3D@CCoda3DSource@@UBE_NXZ=_Never")
+#pragma comment(linker, "/alternatename:?IsCreated@CCodaSource@@UBE_NXZ=_Never")
+#pragma comment(linker, "/alternatename:?Release@CCodaEAX@@QAEXXZ=@Loose@4")
+#pragma comment(linker, "/alternatename:?Release@CCodaSource@@UAEXXZ=_Never")
+#pragma comment(linker, "/alternatename:?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z=@Drop@12")
+#pragma comment(linker, "/alternatename:?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z=@Drop@12")
+#pragma comment(linker, "/alternatename:?ReleaseSource@CCodaContext@@QAEXPAVCCodaSource@@@Z=@Drop@12")
+#pragma comment(linker, "/alternatename:?RemoveFree@CCodaObjectList@@QAEXXZ=@RemoveFree@4")
+#pragma comment(linker, "/alternatename:?SetEQFilter@CCoda3DSource@@UAEXPBU_CEQFILTER@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?SetLPFilter@CCoda3DSource@@UAEXPBU_CLPFILTER@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?SetOutputConfig@CSalPlatform@@QAEHW4COUTPUTCONFIG@@H@Z=@Config@16")
+#pragma comment(linker, "/alternatename:?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z=@Valid@12")
+#pragma comment(linker, "/alternatename:?g_SalCaps@@3U_CCAPS@@A=_g_caps")
+#pragma comment(linker, "/alternatename:_CodaFree=_Give")
+#pragma comment(linker, "/alternatename:_CodaMalloc=_Take")
+#pragma comment(linker, "/alternatename:@Row@12=?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Never() { printf("a function that this row does not call\n"); exit(1); }
+extern "C" { int g_error; char g_coda[0x100]; unsigned long g_caps[0x40]; }
+static char g_log[256], g_want[256], g_context[0x100], g_platform[16]; static int g_logs, g_wants; static void Log(char c) { if (g_logs < 255) g_log[g_logs++] = c; g_log[g_logs] = 0; } static void Want(char c) { g_want[g_wants++] = c; g_want[g_wants] = 0; }
+static double g_room[1024]; static char *g_new, *g_top; static size_t g_size; static bool g_full, g_array, g_fails, g_is3D; static int g_born, g_break, g_told, g_list; static unsigned long g_asked; static void *g_free, *g_added, *g_item[4]; static int* g_nowhere;   // g_break: the n-th constructor ends with a fault
+static int g_counts[4], g_stage; static const size_t g_sizes[4] = { 0x1BC, 0x1DC, 0x4C, 0x80 };                                                // Create: the four arrays
+static void Reset() { g_logs = g_wants = g_born = g_break = g_told = g_stage = 0; g_log[0] = g_want[0] = 0; g_full = g_array = g_fails = false; g_added = &g_logs; g_new = g_top = (char*)g_room + 8; memset(g_room, 0x5A, sizeof g_room); memset(g_context, 0x44, sizeof g_context); At<void*>(g_context, 4) = g_platform; }
+static void Next() { while (g_stage < 4 && g_counts[g_stage] <= 0) ++g_stage; }
+extern "C" void* __cdecl Take(size_t size) { Log('N'); if (g_array) { Next(); g_size = g_sizes[g_stage & 3]; g_born = 0; WANT(size == g_size * g_counts[g_stage & 3] + 4); } else WANT(size == g_size); if (g_full) return 0; g_new = g_top; g_top += (size + 15) & ~15u; return g_new; }
+extern "C" void __cdecl Give(void* p) { Log('F'); WANT(p == g_new); }
+static void* Born(char* self, char what) { Log(what); WANT(self == (g_array ? g_new + 4 + g_size * g_born : g_new)); if (++g_born == g_break) *g_nowhere = 1; memset(self, 0x33, g_size); return self; }
+extern "C" void* __fastcall Object(char* self) { return Born(self, 'o'); }
+extern "C" void* __fastcall Source(char* self) { return Born(self, 's'); }
+static bool __fastcall Is3D(const void* self) { Log('I'); WANT(self == g_item); return g_is3D; }
+extern "C" bool __fastcall MakeSource(void* self, int, unsigned long caps) { Log('C'); WANT((self == g_item || self == g_new) && caps == g_asked); return !g_fails; }
+static void* __fastcall Delete(void* self, int, unsigned int flag) { Log('D'); WANT(self == g_new && flag == 1); return self; }
+static void* const g_table[8] = { (void*)Delete, (void*)Is3D, (void*)Never, (void*)MakeSource, (void*)Never, (void*)Never, (void*)Never, (void*)Never };
+extern "C" void* __fastcall Source2D(char* self) { Born(self, '2'); At<void* const*>(self, 0) = g_table; return self; }
+extern "C" void* __fastcall Eax(char* self, int, unsigned long hardware) { WANT((hardware & 0xff) == (unsigned long)g_is3D); Born(self, 'e'); At<void* const*>(self, 0) = g_table; return self; }
+extern "C" bool __fastcall HasEax(const void* self) { Log('H'); WANT(self == g_platform); return g_is3D; }
+extern "C" void* __fastcall GetFree(const void* list) { Log('G'); WANT(list == g_context + g_list); return g_free; }
+extern "C" void __fastcall RemoveFree(void* list) { Log('R'); WANT(list == g_context + g_list); }
+extern "C" void __fastcall AddTo(void* list, int, void* what) { Log('A'); WANT(list == g_context + g_list); g_added = what; }
+extern "C" void __fastcall Static(void* list, int, void* objects, unsigned int size, unsigned int count) { static const int lists[4] = { 0x1C, 0x30, 0x44, 0x58 }; Log('S'); WANT(list == g_context + lists[g_stage & 3] && objects == g_new + 4 && size == g_size && (int)count == g_counts[g_stage & 3] && At<int>(g_new, 0) == (int)count && At<void*>(g_context, 8 + 4 * g_stage) == objects); ++g_stage; }
+extern "C" void __fastcall Drop(void* context, int, void* what) { Log('X'); WANT(context == g_context && (what == g_item || what == g_new)); }
+extern "C" bool __fastcall MakeListener(void* self) { Log('C'); WANT(self == g_item || self == g_new); return !g_fails; }
+extern "C" int __fastcall MakeOther(void* self) { Log('C'); WANT(self == g_item || self == g_new); return g_fails ? -5 : 0; }
+extern "C" void __fastcall Loose(void* self) { Log('L'); WANT(self == g_new); }
+extern "C" int __fastcall Config(void* self, int, int config, int separation) { Log('P'); WANT(self == g_platform && config == 3 && separation == 77); return g_fails ? -5 : 0; }
+extern "C" void __fastcall Valid(void* self, int, int config) { Log('V'); WANT(self == g_context && config == 3); }
+extern "C" int __cdecl Sal(const void* resources, const void* platform, void** out) { Log('P'); WANT(resources == g_free && platform == g_platform + 1 && (void*)out == g_context + 4); *out = g_platform + 2; return g_fails ? -5 : 0; }
+extern "C" void __fastcall Gone(void* self) { Log('~'); --g_born; WANT(self == g_new + 4 + g_size * (g_born - 1)); }
+static void __stdcall Tell(int error) { Log('T'); g_told = error; WANT(g_error == error); }
+static void __stdcall NotThis(int) { WANT(!"the callback of this context, not that of CODA"); }
+static int g_wantError, g_wantTold; static void Errors(int mode) { g_error = mode & 1 ? 7 : 0; g_wantError = g_error; g_wantTold = 0; memset(g_coda, 0x22, sizeof g_coda); At<void*>(g_coda, 0x7C) = mode & 2 ? (void*)Tell : 0; At<void*>(g_context, 0x7C) = (void*)NotThis; }
+static void WantError(int error) { if (g_wantError) return; g_wantError = error; if (At<void*>(g_coda, 0x7C)) { Want('T'); g_wantTold = error; } }
+static bool AsWanted() { return strcmp(g_log, g_want) == 0 && g_error == g_wantError && g_told == g_wantTold; }
+static void All(int count, int list, size_t size, const char* built, int kind, void* (*row)())                                            // kind: 2, 3 a source; 1 an environment; 0 a listener
 {
- unsigned int ffSupported=g_SalCaps.SW3DVoice.ffCaps|g_SalCaps.HW3DVoice.ffCaps;
- unsigned int ffInvalid=ffCaps&~ffSupported;
- if(ffInvalid){CODA.SetError(-8);return 0;}
- CCoda3DSource* pSource;
- if(m_nMax3DSources>0){
-  CCodaObject* pObject=m_3DSources.GetFree();
-  if(!pObject){CODA.SetError(-9);pSource=0;}
-  else pSource=static_cast<CCodaSource*>(pObject)->Get3D();
- }else if(m_nMax3DSources==-1)pSource=new CCoda3DSource;
- else {CODA.SetError(-9);pSource=0;}
- if(!pSource)return pSource;
- if(!pSource->Create(ffCaps)){ReleaseSource(pSource);pSource=0;}
- if(m_nMax3DSources>0)m_3DSources.RemoveFree();
- m_3DSources.Add(pSource);
- return pSource;
+    static const int places[5] = { 1, 0x7FFFFFFF, -1, 0, -2 }; g_list = list; g_size = size;
+    for (int p = 0; p < 5; ++p) for (int mode = 0; mode < 64; ++mode) {
+        Reset(); Errors(mode); g_free = mode & 4 ? g_item : 0; g_item[0] = (void*)g_table; g_is3D = (mode & 8) != 0; g_fails = (mode & 16) != 0; g_full = (mode & 32) != 0; At<int>(g_context, count) = places[p]; void* item = 0;
+        if (places[p] > 0) { Want('G'); item = g_free; if (kind > 1) { if (!item) WantError(-9); else { Want('I'); if (g_is3D != (kind == 3)) item = 0; } } } else if (places[p] == -1) { Want('N'); if (!g_full) { Want(*built); item = (char*)g_room + 8; } } else WantError(-9);
+        bool have = item != 0; if (have) { Want('C'); if (g_fails) { if (kind == 1) WantError(-5); Want('X'); item = 0; } if (places[p] > 0) Want('R'); Want('A'); }
+        WANT(row() == item); WANT(AsWanted()); WANT(g_added == (have ? item : &g_logs)); if (g_bad) return;
+    }
+    Reset(); Errors(2); At<int>(g_context, count) = -1; g_break = 1; int caught = 0; __try { row(); } __except (1) { ++caught; } Want('N'); Want(*built); Want('F'); WANT(caught == 1 && AsWanted());       // the constructor fails: the block goes back
+    Reset(); Errors(2); At<int>(g_context, count) = -1; row();                                                                                // what the new one looks like
 }
-int main(){
- CtorThrows=false;Count=0;CCoda3DSource pooled;CCodaSource plain;
- const int limits[]={-2,-1,0,1,17};unsigned long cases=0;
- for(int hw=0;hw<4;++hw)for(int sw=0;sw<4;++sw)for(int f=0;f<4;++f)
- for(int lim=0;lim<5;++lim)for(int pool=0;pool<3;++pool)for(int ok=0;ok<2;++ok)
- for(int af=0;af<2;++af)for(int err=0;err<2;++err)for(int cb=0;cb<2;++cb)for(int mut=0;mut<3;++mut){
-  CCodaContext context;Active=&context;context.m_nMax3DSources=limits[lim];
-  context.m_3DSources.Free=pool==0?0:pool==1?static_cast<CCodaObject*>(&pooled):static_cast<CCodaObject*>(&plain);
-  context.m_3DSources.Added=&plain;context.m_pfnErrorCallback=0;
-  CODA.m_pfnErrorCallback=cb?ErrorCallback:0;CODA_Error=err?17:0;SeenError=0;
-  g_SalCaps.HW3DVoice.ffCaps=hw;g_SalCaps.SW3DVoice.ffCaps=sw;
-  CreateOK=ok!=0;AllocFails=af!=0;Mutation=mut;Allocated=0;Requested=f;Count=0;
-  CCoda3DSource* got=context.Create3DSource(f);
-  int want[40],n=0,error=0;bool object=false,acquired=false;
-  if((f&~(hw|sw))!=0)error=-8;
-  else if(limits[lim]>0){
-   want[n++]=2;if(pool==0)error=-9;else{want[n++]=3;object=pool==1;}
-  }else if(limits[lim]==-1){want[n++]=4;if(!af){want[n++]=5;object=true;acquired=true;}}
-  else error=-9;
-  if(error&& !err&&cb)want[n++]=1;
-  int finalLimit=limits[lim];
-  if(object){
-   want[n++]=6;if(mut==1)finalLimit=0;
-   if(!ok){want[n++]=7;if(mut==2)finalLimit=1;}
-   if(finalLimit>0)want[n++]=8;
-   want[n++]=ok?9:10;
-  }
-  Check(Count==n);for(int i=0;i<n;++i)Check(Trace[i]==want[i]);
-  Check(CODA_Error==(err?17:error));Check(SeenError==((error&&!err&&cb)?error:0));
-  Check(context.m_nMax3DSources==finalLimit);
-  CCoda3DSource* expected=object&&ok?(acquired?static_cast<CCoda3DSource*>(Allocated):&pooled):0;
-  Check(got==expected);
-  Check(context.m_3DSources.Added==(object?static_cast<CCodaObject*>(expected):static_cast<CCodaObject*>(&plain)));
-  if(Allocated){void* memory=Allocated;static_cast<CCoda3DSource*>(memory)->~CCoda3DSource();free(memory);Allocated=0;}
-  ++cases;
- }
- // The throwing-constructor case needs C++ unwind semantics in the test build (VC7.1 /EHsc, _CPPUNWIND); the landing harness builds
- // tests /Od /W3 without /EHsc, where only the 46080 non-throwing cases run. g++ always runs it.
-#if !defined(_MSC_VER) || defined(_CPPUNWIND)
- // Constructor failure must invoke class cleanup exactly once and propagate the exception.
- CCodaContext context;Active=&context;context.m_nMax3DSources=-1;context.m_3DSources.Added=&plain;
- g_SalCaps.HW3DVoice.ffCaps=3;g_SalCaps.SW3DVoice.ffCaps=0;Requested=1;
- AllocFails=false;CtorThrows=true;Count=0;bool caught=false;
- try{context.Create3DSource(1);}catch(int code){Check(code==123);caught=true;}
- Check(caught&&Allocated==0&&Count==3&&Trace[0]==4&&Trace[1]==5&&Trace[2]==12);
- Check(context.m_3DSources.Added==&plain);
-#endif
- Check(cases==46080);
- puts("00c3db80_TEST PASS");return 0;
+extern "C" void* __fastcall Row(void* self, int, unsigned int caps);
+static void* Call() { return Row(g_context, 0, g_asked); }
+int main()
+{
+    g_caps[20] = 0x5; g_caps[8] = 0x12;
+    for (g_asked = 0; g_asked < 64; ++g_asked) if (g_asked & ~0x17ul) for (int mode = 0; mode < 4; ++mode) { Reset(); Errors(mode); At<int>(g_context, 0x70) = -1; WantError(-8); WANT(Call() == 0 && AsWanted()); }
+    for (g_asked = 0; g_asked < 64; ++g_asked) if (!(g_asked & ~0x17ul)) { All(0x70, 0x30, 0x1DC, "s", 3, Call); WANT(At<unsigned long>(g_new, 0) != 0x33333333); for (int i = 4; i < 0x1DC; ++i) WANT(g_new[i] == 0x33); if (g_bad) break; }
+    printf(g_bad ? "00c3db80_TEST FAIL\n" : "00c3db80_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

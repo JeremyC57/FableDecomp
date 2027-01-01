@@ -1,0 +1,4 @@
+??$uninitialized_copy@PBMPAM@std@@YAPAMPBM0PAM@Z
+??0?$allocator@M@std@@QAE@XZ
+?get_allocator@?$vector@MV?$allocator@M@std@@@std@@QBE?AV?$allocator@M@2@XZ
+?size@?$vector@MV?$allocator@M@std@@@std@@QBEIXZ

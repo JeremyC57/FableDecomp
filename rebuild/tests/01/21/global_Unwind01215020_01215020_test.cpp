@@ -36,12 +36,37 @@ extern "C" void* __fastcall Row(void* self, int);
 // what the object names beside, for other functions and copies in it; the row does not get there
 extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
 #pragma comment(linker, "/alternatename:??1CCodaListener@@UAE@XZ=_Never")
+#pragma comment(linker, "/alternatename:??0CCoda2DSource@@QAE@XZ=_Never")
+#pragma comment(linker, "/alternatename:??0CCodaEAX@@QAE@_N@Z=_Never")
+#pragma comment(linker, "/alternatename:??0CCodaSource@@QAE@XZ=_Never")
+#pragma comment(linker, "/alternatename:??1CCoda2DSource@@UAE@XZ=_Never")
+#pragma comment(linker, "/alternatename:??1CCoda3DSource@@UAE@XZ=_Never")
+#pragma comment(linker, "/alternatename:??1CCodaEnvironment@@UAE@XZ=_Never")
+#pragma comment(linker, "/alternatename:?AllocateVoice@CCoda3DSource@@MAEHPBVCSalBuffer@@PAPAVCSalVoice@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?Create@CCoda3DSource@@UAE_NI@Z=_Never")
+#pragma comment(linker, "/alternatename:?Create@CCodaEAX@@QAEHXZ=_Never")
+#pragma comment(linker, "/alternatename:?Create@CCodaEnvironment@@QAEHXZ=_Never")
+#pragma comment(linker, "/alternatename:?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?CreateStatic@CCodaObjectList@@QAEXPAVCCodaObject@@II@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetEffectiveGain@CCoda3DSource@@UBEMXZ=_Never")
+#pragma comment(linker, "/alternatename:?HasEAXHardwareSupport@CSalPlatform@@QBE_NXZ=_Never")
+#pragma comment(linker, "/alternatename:?Is3D@CCoda3DSource@@UBE_NXZ=_Never")
+#pragma comment(linker, "/alternatename:?IsCreated@CCodaSource@@UBE_NXZ=_Never")
+#pragma comment(linker, "/alternatename:?Release@CCodaEAX@@QAEXXZ=_Never")
+#pragma comment(linker, "/alternatename:?Release@CCodaSource@@UAEXXZ=_Never")
+#pragma comment(linker, "/alternatename:?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?ReleaseSource@CCodaContext@@QAEXPAVCCodaSource@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?SetEQFilter@CCoda3DSource@@UAEXPBU_CEQFILTER@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?SetLPFilter@CCoda3DSource@@UAEXPBU_CLPFILTER@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?SetOutputConfig@CSalPlatform@@QAEHW4COUTPUTCONFIG@@H@Z=_Never")
+#pragma comment(linker, "/alternatename:?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?g_SalCaps@@3U_CCAPS@@A=_Never")
 static void* Run(long places) { g_logs = 0; g_log[0] = 0; g_added = &g_logs; g_context[0x74 / 4] = (unsigned long)places; return Row(g_context, 0); }
 int main()
 {
     int item[4], i, caught = 0; void* a = &item[1];
     g_free = a; CHECK(Run(1) == a && std::strcmp(g_log, "GCRA") == 0 && g_added == a); CHECK(Run(0x7FFFFFFF) == a && std::strcmp(g_log, "GCRA") == 0);
-    g_made = false; CHECK(Run(3) == 0 && std::strcmp(g_log, "GCXRA") == 0 && g_added == 0); g_made = true; g_free = 0; CHECK(Run(1) == 0 && std::strcmp(g_log, "G") == 0);
+    g_made = false; CHECK(Run(3) == 0 && std::strcmp(g_log, "GCXRA") == 0 && g_added == 0); g_made = true; g_free = 0; CHECK(Run(1) == 0 && std::strcmp(g_log, "G") == 0); CHECK(g_error == 0);
     for (i = 0; i < 24; ++i) g_new[i] = 0x5A5A5A5A;
     CHECK(Run(-1) == &g_new[2] && std::strcmp(g_log, "NOCA") == 0 && g_added == &g_new[2]); for (i = 0; i < 24; ++i) CHECK(g_new[i] == (i < 2 || i > 20 ? 0x5A5A5A5A : i == 2 ? (unsigned long)ListenerTable : i == 20 ? 0x80000000 : 0x33333333));
     g_made = false; CHECK(Run(-1) == 0 && std::strcmp(g_log, "NOCXA") == 0 && g_added == 0); g_made = true; g_full = true; CHECK(Run(-1) == 0 && std::strcmp(g_log, "N") == 0); g_full = false;

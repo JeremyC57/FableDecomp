@@ -53,7 +53,7 @@ class CSalReverb;
 class CCodaEnvironment:public CCodaObject {
 public:
  virtual ~CCodaEnvironment();
-#ifdef FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
+#if defined(FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE) && !defined(FABLE_RETAIL_CCODAENVIRONMENT_LIFETIME)   // the unit of CodaContext.cpp, row 0x00C3DFD0, has both
  CCodaEnvironment();
 #endif
 #ifdef FABLE_RETAIL_CCODAENVIRONMENT_LIFETIME
@@ -69,10 +69,10 @@ public:
  void SetParams(const CENVIRONMENT& params);
 #ifndef FABLE_RETAIL_CCODACONTEXT_PROCESS
  void Commit();
-#endif
 private:
  static unsigned int m_ffSourceCommit;
 public:
+#endif
 #endif
 #ifdef FABLE_RETAIL_CCODACONTEXT_PROCESS
  void Commit();

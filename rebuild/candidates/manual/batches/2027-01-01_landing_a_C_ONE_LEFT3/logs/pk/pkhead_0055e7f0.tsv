@@ -1,0 +1,9 @@
+# leaf ?IsScoreboardEmpty@CTCHeroOnlineScoreboard@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CScoreVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0_Rb_tree_iterator@@QAE@PAU_Rb_tree_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?_M_increment@_Rb_tree_iterator@@SAPAU_Rb_tree_node_base@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C_Rb_tree_iterator@@QBEPAUSScoreboardPair@@XZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??E_Rb_tree_iterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9_Rb_tree_iterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CScoreboardMap@@QAE?AU_Rb_tree_iterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CScoreboardMap@@QAE?AU_Rb_tree_iterator@@XZ

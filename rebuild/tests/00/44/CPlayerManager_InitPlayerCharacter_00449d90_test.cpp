@@ -106,7 +106,7 @@ class CPlayerManager { public:
     unsigned char           Players[0x0c];              // +0x0c vector<CPlayer*>
     long                    PlayerNeutral;              // +0x18
     long                    MainPlayer;                 // +0x1c
-    CPlayer* GetPlayer(long number);                    // 0x004498C0
+    CPlayer& GetPlayer(long number);                    // 0x004498C0
     void InitPlayerCharacter(bool fromSave);
 };
 
@@ -120,10 +120,10 @@ void CPlayerManager::InitPlayerCharacter(bool fromSave)
     CDefHolder<const CPlayerDef> playerDef(out.Object);
     if (found) {
         CCharString characterName = g_DefStringTable.GetString(GetDefinitionManager()->GetDefNameFromGlobalIndex(playerDef->CharacterDef));
-        GetPlayer(MainPlayer)->InitCharacterAs(characterName);
+        GetPlayer(MainPlayer).InitCharacterAs(characterName);
     } else {
         CCharString characterName("CREATURE_HERO", -1);
-        GetPlayer(MainPlayer)->InitCharacterAs(characterName);
+        GetPlayer(MainPlayer).InitCharacterAs(characterName);
     }
 }
 
@@ -144,7 +144,7 @@ static const char* g_lookupName = 0; static long g_index = 0; static long g_name
 long CDefinitionManager::GetDefGlobalIndexFromName(const CCharString& name) { g_lookupName = (const char*)name.PStringData; return g_index; }
 CDefString CDefinitionManager::GetDefNameFromGlobalIndex(long index) { g_nameIndexArg = index; CDefString s; s.m_index = index + 1000; return s; }
 static CPlayer g_player; static long g_playerArg = -1; static const char* g_charName = 0; static int g_inits = 0;
-CPlayer* CPlayerManager::GetPlayer(long number) { g_playerArg = number; return &g_player; }
+CPlayer& CPlayerManager::GetPlayer(long number) { g_playerArg = number; return g_player; }
 void CPlayer::InitCharacterAs(const CCharString& name) { ++g_inits; g_charName = (const char*)name.PStringData; }
 int main()
 {

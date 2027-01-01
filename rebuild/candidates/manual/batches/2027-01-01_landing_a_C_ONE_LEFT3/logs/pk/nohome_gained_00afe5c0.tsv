@@ -1,0 +1,15 @@
+??$_Destroy@PAJ@std@@YIXPAJ0@Z
+??$__destroy@PAJJ@std@@YIXPAJ00@Z
+??$__destroy_aux@PAJ@std@@YIXPAJ0ABU__true_type@0@@Z
+??$__uninitialized_copy@J@std@@YIPAJPBJ0PAJABU__true_type@0@@Z
+??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+??1?$allocator@J@std@@QAE@XZ
+?allocate@?$allocator@J@std@@QAEPAJIPBX@Z
+?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ
+?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+??$_Construct@V?$CArray@J@@V1@@std@@YIXPAV?$CArray@J@@ABV1@@Z
+??0?$CArray@J@@QAE@ABV0@@Z

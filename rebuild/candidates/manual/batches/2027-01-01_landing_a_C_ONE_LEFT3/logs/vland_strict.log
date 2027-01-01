@@ -1,0 +1,84 @@
+addr       parity           behav  name
+0045702e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0083c800   RELOCATION_MATCH PASS   TriggerPlayerResetWhenLeaves
+0088a440   RELOCATION_MATCH PASS   CEnvironmentThemeSetDay>
+00c33100   RELOCATION_MATCH PASS   operator delete
+00c3d970   RELOCATION_MATCH PASS   CCoda3DSource
+00c3db80   WARN RELOC_NAME: ?ReleaseSource@CCodaContext@@QAEXPAVCCodaSource@@@Z -> 00c3d610 labelled 'CAudioSystem::DiscardEvent'
+00c3db80   RELOCATION_MATCH PASS   Create3DSource
+00c3df10   WARN RELOC_NAME: ?HasEAXHardwareSupport@CSalPlatform@@QBE_NXZ -> 00c3eba0 labelled 'C3DMeshInfo::HasPhysicsMesh'
+00c3df10   WARN RELOC_NAME: ??0CCodaEAX@@QAE@_N@Z -> 00c4e2a0 labelled 'CVtable_012b87f4::CVtable_012b87f4'
+00c3df10   WARN RELOC_NAME: ?Release@CCodaEAX@@QAEXXZ -> 00c4e2d0 labelled 'CGuiWindow::OnResize'
+00c3df10   WARN STANDIN_LEAF ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ (catalog CTCHeroStats::CTCHeroStats::CreateSoundBankResizeAction; names another function)
+00c3df10   RELOCATION_MATCH PASS   CreateSoundBankResizeAction
+01214fe0   RELOCATION_MATCH PASS   Unwind@01214fe0
+01215040   RELOCATION_MATCH PASS   Unwind@01215040
+0121508b   RELOCATION_MATCH PASS   Unwind@0121508b
+
+WINS: 10
+  0045702e RELOCATION_MATCH COpinionSourceDef::??_GCOpinionSourceDef@@UAEPAXI@Z
+  0083c800 RELOCATION_MATCH CThingSwitch::?TriggerPlayerResetWhenLeaves@CThingSwitch@@IAEXXZ
+  0088a440 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@IV12@@std@@YIPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@IABV12@@Z
+  00c33100 RELOCATION_MATCH CCodaObjectBase::??3CCodaObjectBase@@SAXPAX@Z
+  00c3d970 RELOCATION_MATCH CCoda3DSource::??0CCoda3DSource@@QAE@XZ
+  00c3db80 RELOCATION_MATCH CCodaContext::?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+  00c3df10 RELOCATION_MATCH _unattributed::?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+  01214fe0 RELOCATION_MATCH _global::Unwind@01214fe0
+  01215040 RELOCATION_MATCH _global::?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+  0121508b RELOCATION_MATCH _global::?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+addr       parity           behav  name
+00477428   RELOCATION_MATCH PASS   vector
+0083ca90   RELOCATION_MATCH PASS   SwitchTriggerPlayerOnlyOnceInArea
+0088a700   RELOCATION_MATCH PASS   _M_insert_overflow
+00c3cea0   RELOCATION_MATCH PASS   CCodaEnvironment
+00c3da00   RELOCATION_MATCH PASS   SetOutputConfig
+00c3dcd0   WARN RELOC_NAME: ?Create@CCodaListener@@QAE_NXZ -> 00c40410 labelled 'CVtable_012B5A80::Init'
+00c3dcd0   WARN RELOC_NAME: ?ReleaseListener@CCodaContext@@QAEXPAVCCodaListener@@@Z -> 00c3d660 labelled 'CAudioEventManager_00c3d660::DiscardMorphEvent'
+00c3dcd0   WARN STANDIN_LEAF ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ (catalog CTCHeroStats::CTCHeroStats::CreateCharacterMorphAction; names another function)
+00c3dcd0   RELOCATION_MATCH PASS   CreateCharacterMorphAction
+00c3dfd0   WARN RELOC_NAME: ?Create@CSalContext@@SAHPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@PAPAVCSalPlatform@@@Z -> 00c4d340 labelled '_global::CTCHeroStats_LoadFromStream'
+00c3dfd0   WARN RELOC_NAME: ??0CCodaListener@@QAE@XZ -> 00c3ce50 labelled 'CMorphAction_00c3dcd0::CMorphAction_00c3dcd0'
+00c3dfd0   WARN RELOC_NAME: ??1CCodaEnvironment@@UAE@XZ -> 00c3cec0 labelled 'CScriptDefinitionManager::~CScriptDefinitionManager'
+00c3dfd0   RELOCATION_MATCH PASS   Create
+01215000   RELOCATION_MATCH PASS   Unwind@01215000
+01215060   RELOCATION_MATCH PASS   Unwind@01215060
+01215096   RELOCATION_MATCH PASS   Unwind@01215096
+
+WINS: 10
+  00477428 RELOCATION_MATCH std::vector<float, std::allocator<float>>::??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z
+  0083ca90 RELOCATION_MATCH CThingSwitch::?SwitchTriggerPlayerOnlyOnceInArea@CThingSwitch@@IAEXXZ
+  0088a700 RELOCATION_MATCH std::vector<NEnvironmentInternal::CEnvironmentThemeSetDay, std::allocator<NEnvironmentInternal::CEnvironmentThemeSetDay>>::?_M_insert_overflow@?$vector@VCEnvironmentThemeSetDay@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemeSetDay@NEnvironmentInternal@@@std@@@std@@IAEXPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@ABV34@ABU__false_type@2@I_N@Z
+  00c3cea0 RELOCATION_MATCH CCodaEnvironment::??0CCodaEnvironment@@QAE@XZ
+  00c3da00 RELOCATION_MATCH CCodaContext::?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z
+  00c3dcd0 RELOCATION_MATCH CTCHeroStats::?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+  00c3dfd0 RELOCATION_MATCH CCodaContext::?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+  01215000 RELOCATION_MATCH _global::?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+  01215060 RELOCATION_MATCH _global::?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+  01215096 RELOCATION_MATCH _global::?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+addr       parity           behav  name
+005a04f7   RELOCATION_MATCH PASS   ConstructNormalShopList
+0088a410   RELOCATION_MATCH PASS   CEnvironmentThemeSetDay*>
+00afe910   RELOCATION_MATCH PASS   resize
+00c3d090   RELOCATION_MATCH PASS   SetError
+00c3da60   WARN RELOC_NAME: ?ReleaseSource@CCodaContext@@QAEXPAVCCodaSource@@@Z -> 00c3d610 labelled 'CAudioSystem::DiscardEvent'
+00c3da60   RELOCATION_MATCH PASS   Create2DSource
+00c3dde0   WARN RELOC_NAME: ?Create@CCodaEnvironment@@QAEHXZ -> 00c40750 labelled 'CEffectOwner_00c40750::Reset'
+00c3dde0   WARN RELOC_NAME: ?ReleaseEnvironment@CCodaContext@@QAEXPAVCCodaEnvironment@@@Z -> 00c3d6a0 labelled 'CAudioEventManager_00c3d6a0::DiscardScreenEvent'
+00c3dde0   WARN STANDIN_LEAF ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ (catalog CAudioSystem::CreateListenerState; names another function)
+00c3dde0   RELOCATION_MATCH PASS   CreateListenerState
+0059b79a   RELOCATION_MATCH PASS   GetMenuBranchFromDefIndex
+01215020   RELOCATION_MATCH PASS   Unwind@01215020
+01215080   RELOCATION_MATCH PASS   Unwind@01215080
+012150a1   RELOCATION_MATCH PASS   Unwind@012150a1
+
+WINS: 10
+  005a04f7 RELOCATION_MATCH CTCInventoryTrade::?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z
+  0088a410 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z
+  00afe910 RELOCATION_MATCH std::vector::?resize@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXIABV?$CArray@J@@@Z
+  00c3d090 RELOCATION_MATCH CCodaContext::?SetError@CCodaContext@@QAEXH@Z
+  00c3da60 RELOCATION_MATCH CCodaContext::?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z
+  00c3dde0 RELOCATION_MATCH CAudioSystem::?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+  0059b79a RELOCATION_MATCH CTCInventoryTrade::?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
+  01215020 RELOCATION_MATCH _global::Unwind@01215020
+  01215080 RELOCATION_MATCH _global::?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+  012150a1 RELOCATION_MATCH _global::?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z

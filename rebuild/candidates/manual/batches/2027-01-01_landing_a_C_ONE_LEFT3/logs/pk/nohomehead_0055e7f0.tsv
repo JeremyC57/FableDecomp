@@ -1,0 +1,8 @@
+??0_Rb_tree_iterator@@QAE@PAU_Rb_tree_node_base@@@Z
+??9_Rb_tree_iterator@@QBE_NABU0@@Z
+??C_Rb_tree_iterator@@QBEPAUSScoreboardPair@@XZ
+??E_Rb_tree_iterator@@QAEAAU0@XZ
+?_M_increment@_Rb_tree_iterator@@SAPAU_Rb_tree_node_base@@PAU2@@Z
+?begin@CScoreboardMap@@QAE?AU_Rb_tree_iterator@@XZ
+?end@CScoreboardMap@@QAE?AU_Rb_tree_iterator@@XZ
+?size@CScoreVector@@QBEIXZ

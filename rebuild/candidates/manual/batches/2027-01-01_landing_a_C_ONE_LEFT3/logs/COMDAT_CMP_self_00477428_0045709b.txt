@@ -1,0 +1,8 @@
+selection	2	2	same
+size	56	56	same
+value	0	0	same
+bytes	6c32a704efc7293231695323bd13732f4daa7ad6	6c32a704efc7293231695323bd13732f4daa7ad6	same
+relocs	2	2	same
+  reloc	+18	type 20	??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z
+  reloc	+29	type 20	??$__uninitialized_copy@PBMPAM@std@@YIPAMPBM0PAMABU__true_type@0@@Z
+IDENTICAL

@@ -1768,7 +1768,7 @@ address	symbol	status	leaf_given
 004773ce	?_M_clear@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@IAEXXZ
 004773f1	??0CEngineLocalDetailLayerDef@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CEngineLocalDetailLayerDef@
 00477424	?GetSizeofClass@CEngineLocalDetailLayerDef@@UAEKXZ	MATCH	?GetSizeofClass@CEngineLocalDetailLayerDef@@UAEKXZ
-00477428	??0?$vector@PAXV?$allocator@PAX@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector
+00477428	??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z
 004774b9	??$_Destroy@PAVCEngineLocalDetailObjectDef@@@std@@YIXPAVCEngineLocalDetailObjectDef@@0@Z	MATCH	??$_Destroy@PAVCEngineLocalDetailObjectDef@@@std@@
 004774d6	??0?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@VCEngineLocalDetailObjectDef@@
 00477530	??0?$_Vector_base@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAE@IABV?$allocator@VCEngineLocalDetailObjectDef@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base
@@ -4283,7 +4283,7 @@ address	symbol	status	leaf_given
 0051be20	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z
 0051bec0	??0?$vector@VCRegion@@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@VCRegion@@
 0051bf90	??A?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAEAAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@1@ABQAVCThingBuilding@@@Z	RELOCATION_MATCH	??A?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAEAAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@1@ABQAVCThingBuilding@@@Z
-0051c110	?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@
+0051c110	?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z
 0051c2f0	?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCFileFormatMapHeader@@VCOldFileFormatMapHeader8@@@@SI?AV?$CCountedPointer@VCFileFormatMapHeader@@@@PAX@Z	RELOCATION_MATCH	ConvertPreviousUnknownVersionUp
 0051c400	??$sort@PAPAVCThingBuilding@@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@0VCIsHouseLargerThan@@@Z	RELOCATION_MATCH	??$sort@PAPAVCThingBuilding@@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@0VCIsHouseLargerThan@@@Z
 0051caa0	??$fill@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@V12@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@0ABV12@@Z	RELOCATION_MATCH	??$fill@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@
@@ -37087,3 +37087,4 @@ address	symbol	status	leaf_given
 00cd2c1e	??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z	RELOCATION_MATCH	??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
 00c0a8a0	?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z	RELOCATION_MATCH	?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z
 00c0a8c0	?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z	RELOCATION_MATCH	?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z
+00c3d090	?SetError@CCodaContext@@QAEXH@Z	RELOCATION_MATCH	?SetError@CCodaContext@@QAEXH@Z

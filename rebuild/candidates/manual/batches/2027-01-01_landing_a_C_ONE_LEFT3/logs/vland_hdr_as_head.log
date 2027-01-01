@@ -1,0 +1,114 @@
+addr       parity           behav  name
+00449d90   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00449d90   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+00449d90   RELOCATION_MATCH PASS   InitPlayerCharacter
+00518c00   WARN SHARED_HEADER_AVAILABLE CStaticMapGenerationVisibiilityInfo (engine/CStaticMapGenerationVisibiilityInfo.h)
+00518c00   RELOCATION_MATCH PASS   __uninitialized_copy
+0051c800   RELOCATION_MATCH PASS   push_back
+0055e7f0   MATCH            PASS   IsScoreboardEmpty
+006d7430   WARN SHARED_HEADER_AVAILABLE CHeroExperienceDef (engine/CHeroExperienceDef.h)
+006d7430   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+006d7430   RELOCATION_MATCH PASS   GetNextExperienceFallbackMultiplier
+006e60f0   RELOCATION_MATCH PASS   FrameUpdate
+009357f0   RELOCATION_MATCH PASS   Update
+00afe5c0   RELOCATION_MATCH PASS   __uninitialized_copy
+
+WINS: 8
+  00449d90 RELOCATION_MATCH CPlayerManager::?InitPlayerCharacter@CPlayerManager@@QAEX_N@Z
+  00518c00 RELOCATION_MATCH _global::??$__uninitialized_copy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABU__false_type@0@@Z
+  0051c800 RELOCATION_MATCH CArray<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc>::?push_back@?$CArray@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@@QAEXABUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@Z
+  0055e7f0 MATCH CTCHeroOnlineScoreboard::?IsScoreboardEmpty@CTCHeroOnlineScoreboard@@QAE_NXZ
+  006d7430 RELOCATION_MATCH CTCHeroExperience::?GetNextExperienceFallbackMultiplier@CTCHeroExperience@@ABEJXZ
+  006e60f0 RELOCATION_MATCH CScriptConversationManager::?FrameUpdate@CScriptConversationManager@@QAEXXZ
+  009357f0 RELOCATION_MATCH CAIStateGroup_MinionFaceHero::?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ
+  00afe5c0 RELOCATION_MATCH std::??$__uninitialized_copy@PAV?$CArray@J@@PAV1@@std@@YIPAV?$CArray@J@@PAV1@00ABU__false_type@0@@Z
+addr       parity           behav  name
+00449f90   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00449f90   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00449f90   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00449f90   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+00449f90   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00449f90   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00449f90   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00449f90   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00449f90   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+00449f90   RELOCATION_MATCH PASS   SaveGameState
+00518c90   WARN SHARED_HEADER_AVAILABLE CStaticMapGenerationVisibiilityInfo (engine/CStaticMapGenerationVisibiilityInfo.h)
+00518c90   RELOCATION_MATCH PASS   __uninitialized_fill_n
+0051f070   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0051f070   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0051f070   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0051f070   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+0051f070   RELOCATION_MATCH PASS   UpdateDeaths
+0066fc90   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SpiritReturnToHero (engine/CCreatureAction_SpiritReturnToHero.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CTCCoopSpirit (engine/CTCCoopSpirit.h)
+0066fc90   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+0066fc90   RELOCATION_MATCH PASS   UpdateScreenRestrictingForces
+006d77c0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006d77c0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006d77c0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+006d77c0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+006d77c0   WARN SHARED_HEADER_AVAILABLE CTCHero (engine/CTCHero.h)
+006d77c0   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+006d77c0   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+006d77c0   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+006d77c0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006d77c0   WARN SHARED_HEADER_AVAILABLE CHeroExperienceDef (engine/CHeroExperienceDef.h)
+006d77c0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006d77c0   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+006d77c0   RELOCATION_MATCH PASS   AddExperience
+007334f0   WARN SHARED_HEADER_AVAILABLE CCombatAbilityData (engine/CCombatAbilityData.h)
+007334f0   WARN SHARED_HEADER_AVAILABLE CCombatAbility (engine/CCombatAbility.h)
+007334f0   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+007334f0   MATCH            PASS   ClearCombatVariables
+0093e090   RELOCATION_MATCH PASS   MoveToEnemyCreatureCombatPosition
+
+WINS: 7
+  00449f90 RELOCATION_MATCH CPlayerManager::?SaveGameState@CPlayerManager@@QAEXAAVCPersistContext@@@Z
+  00518c90 RELOCATION_MATCH _global::??$__uninitialized_fill_n@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@IU12@@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@IABU12@ABU__false_type@0@@Z
+  0051f070 RELOCATION_MATCH CThingManager::?UpdateDeaths@CThingManager@@QAEXXZ
+  0066fc90 RELOCATION_MATCH CTCCoopSpirit::?UpdateScreenRestrictingForces@CTCCoopSpirit@@AAEXXZ
+  006d77c0 RELOCATION_MATCH CTCHeroExperience::?AddExperience@CTCHeroExperience@@QAEXJ@Z
+  007334f0 MATCH CTCCombat::?ClearCombatVariables@CTCCombat@@AAEXXZ
+  0093e090 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearby2::?MoveToEnemyCreatureCombatPosition@CAIStateGroup_MeleeCombatNearby2@@AAE_NXZ
+addr       parity           behav  name
+004773f1   RELOCATION_MATCH PASS   CEngineLocalDetailLayerDef
+0051c110   WARN SHARED_HEADER_AVAILABLE CStaticMapGenerationVisibiilityInfo (engine/CStaticMapGenerationVisibiilityInfo.h)
+0051c110   RELOCATION_MATCH PASS   _M_insert_overflow
+0051fba0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0051fba0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0051fba0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0051fba0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+0051fba0   RELOCATION_MATCH PASS   DeleteAllThings
+006d6870   RELOCATION_MATCH PASS   GetMeleeStrikeAnimationSpeedMultiplier
+006d8580   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+006d8580   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006d8580   WARN SHARED_HEADER_AVAILABLE CComboMultiplierData (engine/CComboMultiplierData.h)
+006d8580   WARN SHARED_HEADER_AVAILABLE CHeroExperienceDef (engine/CHeroExperienceDef.h)
+006d8580   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006d8580   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+006d8580   RELOCATION_MATCH PASS   FrameUpdate
+00911d90   RELOCATION_MATCH PASS   Update
+00afe4b0   RELOCATION_MATCH PASS   __uninitialized_fill_n
+
+WINS: 7
+  004773f1 RELOCATION_MATCH CEngineLocalDetailLayerDef::??0CEngineLocalDetailLayerDef@@QAE@ABV0@@Z
+  0051c110 RELOCATION_MATCH std::vector<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc, std::allocator<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc>>::?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z
+  0051fba0 RELOCATION_MATCH CThingManager::?DeleteAllThings@CThingManager@@QAEXXZ
+  006d6870 RELOCATION_MATCH CTCHeroExperience::?GetMeleeStrikeAnimationSpeedMultiplier@CTCHeroExperience@@QBEMXZ
+  006d8580 RELOCATION_MATCH CTCHeroExperience::?FrameUpdate@CTCHeroExperience@@UAEXXZ
+  00911d90 RELOCATION_MATCH CAIStateGroup_ChickenPanic::?Update@CAIStateGroup_ChickenPanic@@UAEXXZ
+  00afe4b0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@ABU__false_type@0@@Z

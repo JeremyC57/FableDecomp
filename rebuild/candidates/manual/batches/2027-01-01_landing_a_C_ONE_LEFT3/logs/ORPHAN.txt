@@ -1,0 +1,19 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13105 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: operator ??E_Rb_tree_iterator@@QAEAAU0@XZ: 20226 class-token rows, 2102 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 45359 landed candidate objects
+orphan check: 5 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 69013 hits, 758 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 45340 hits (4780 of them thin rows read from their unit), 19 compiled ($S/orphan_cache)
+  ??0?$_Vector_base@PAXV?$allocator@PAX@std@@@std@@QAE@IABV?$allocator@PAX@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$vector@J@std@@QAE@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$vector@PAXV?$allocator@PAX@std@@@std@@QAE@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRetailLayerVector_00477428@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRetailObjectDefVector_004774d6@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??E_Rb_tree_iterator@@QAEAAU0@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetError@CAudioSystem@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@std@@YIPAPAXPBQAX0PAPAXABU__true_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@std@@YIPAVCCompositeBlendDesc@@PBV2@0PAV2@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared

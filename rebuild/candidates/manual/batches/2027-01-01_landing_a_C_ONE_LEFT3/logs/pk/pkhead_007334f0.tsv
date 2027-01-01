@@ -1,0 +1,11 @@
+# leaf ?ClearCombatVariables@CTCCombat@@AAEXXZ  source_a=yes  
+EQ	EQ	007330e0	c	pickany	14	14	n	n	?Reset@CCombatAbility@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?_M_increment@_Rb_global@@SAPAU_Rb_tree_node_base@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0_Rb_tree_iterator@@QAE@PAU_Rb_tree_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D_Rb_tree_iterator@@QBEAAUSCombatAbilityValue@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C_Rb_tree_iterator@@QBEPAUSCombatAbilityValue@@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?_M_increment@_Rb_tree_iterator@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??E_Rb_tree_iterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9_Rb_tree_iterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@XZ

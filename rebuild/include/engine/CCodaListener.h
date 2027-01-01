@@ -5,7 +5,7 @@
 class CCodaListener:public CCodaObject {
 public:
  virtual ~CCodaListener();
-#ifdef FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
+#if defined(FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE) && !defined(FABLE_RETAIL_CCODALISTENER_LIFETIME)   // the unit of CodaContext.cpp, row 0x00C3DFD0, has both
  CCodaListener();
 #endif
 #ifdef FABLE_RETAIL_CCODALISTENER_LIFETIME

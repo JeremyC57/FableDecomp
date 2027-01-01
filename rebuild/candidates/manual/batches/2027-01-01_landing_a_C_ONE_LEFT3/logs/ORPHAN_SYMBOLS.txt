@@ -1,0 +1,12 @@
+??0?$_Vector_base@PAXV?$allocator@PAX@std@@@std@@QAE@IABV?$allocator@PAX@1@@Z	00450e3a
+??0?$vector@J@std@@QAE@ABV01@@Z	00514160
+??0?$vector@PAXV?$allocator@PAX@std@@@std@@QAE@ABV01@@Z	00477428
+??0CRetailLayerVector_00477428@@QAE@ABU0@@Z	00477428
+??0CRetailObjectDefVector_004774d6@@QAE@ABU0@@Z	004774d6
+??E_Rb_tree_iterator@@QAEAAU0@XZ	0059299d
+?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z	0040f020
+?SetError@CAudioSystem@@QAEXJ@Z	00c3d090
+?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z	0051c110
+?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z	0051c110
+?__uninitialized_copy@std@@YIPAPAXPBQAX0PAPAXABU__true_type@1@@Z	0045efe5
+?__uninitialized_copy@std@@YIPAVCCompositeBlendDesc@@PBV2@0PAV2@ABU__false_type@1@@Z	005baf28

@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	0040f020	split_unknown	->	agree_descriptive	1	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+MOVE	00450e3a	split_unknown	->	agree_descriptive	1	??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z
+MOVE	0045efe5	split_unknown	->	agree_descriptive	1	??$__uninitialized_copy@PBMPAM@std@@YIPAMPBM0PAMABU__true_type@0@@Z
+MOVE	00477428	split_pdb_multi	->	agree_pdb	1	??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z
+MOVE	004774d6	split_fixable	->	agree_pdb	1	??0?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAE@ABV01@@Z
+MOVE	00514160	split_fixable	->	agree_pdb	1	??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+MOVE	0051c110	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z
+MOVE	0059299d	split_unknown	->	agree_descriptive	1	??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ
+MOVE	005baf28	split_unknown	->	agree_descriptive	1	??$__uninitialized_copy@PBVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PBV1@0PAV1@ABU__false_type@0@@Z
+MOVE	0067bf90	-	->	agree_pdb	1	
+MOVE	00c3d090	split_unknown	->	agree_descriptive	1	?SetError@CCodaContext@@QAEXH@Z
+MOVE	01215080	unmeasured	->	agree_unverified	1	?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+MOVE	0121508b	unmeasured	->	agree_unverified	1	?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+MOVE	01215096	unmeasured	->	agree_unverified	1	?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+MOVE	012150a1	unmeasured	->	agree_unverified	1	?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+MOVE	012d613c	-	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

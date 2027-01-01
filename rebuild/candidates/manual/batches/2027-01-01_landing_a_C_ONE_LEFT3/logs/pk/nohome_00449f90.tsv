@@ -1,0 +1,6 @@
+??0CPlayerSave@NPlayerManager@@QAE@XZ
+??1CPlayerSave@NPlayerManager@@QAE@XZ
+?EmptyString@@YA?AVCCharString@@XZ
+?GetPItem@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+?GetPlayerCharacter@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+?GetUniqueID@CThing@@QBE_KXZ

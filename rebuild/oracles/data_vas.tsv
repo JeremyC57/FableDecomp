@@ -3643,6 +3643,7 @@ va	section	kind	evidence
 0x012D5AFC	.rdata	bound	??_7CCheckTheSilverKeyChest@CQ_HobbeCaveScript@NScript@@6B@ (witness 00d91250)
 0x012D5B54	.rdata	bound	??_7CInvisibleCage@CQ_HobbeCaveScript@NScript@@6B@ (witness 00d91470)
 0x012D5B70	.rdata	bound	??_7?$CActiveEntityScript@VCQ_HobbeCaveScript@NScript@@@@6B@ (witness 00d915b0)
+0x012D613C	.rdata	bound	??_7?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@6B@ (witness 00d95910)
 0x012D65CC	.rdata	bound	??_7CQ_HobbeToothContestScript@NScript@@6B@ (witness 00d99e40)
 0x012D660C	.rdata	bound	??_7?$CSpawnedFunc@VCQ_HobbeToothContestScript@NScript@@@@6B@ (witness 00d9a0a0)
 0x012D679C	.rdata	bound	??_7?$CEntityScriptBinding@VCQ_HobbeToothContestScript@NScript@@@@6B@ (witness 00d9a190)

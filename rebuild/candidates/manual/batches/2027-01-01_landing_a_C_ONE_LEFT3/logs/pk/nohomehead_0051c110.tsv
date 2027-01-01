@@ -1,0 +1,17 @@
+??$_Construct@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YAXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU12@@Z
+??$_Destroy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YAXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@0@Z
+??$_Destroy@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YAXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$CArray@J@@QAE@ABV0@@Z
+??0CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CArray@J@@QAE@XZ
+??1?$_Vector_base@J@std@@QAE@XZ
+??1?$vector@J@std@@QAE@XZ
+??1CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ
+?_M_clear@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@IAEXXZ
+?_M_set@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@00@Z
+?allocate@?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@QAEPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@I@Z
+?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+?deallocate@?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@QAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@I@Z
+?size@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@QBEIXZ

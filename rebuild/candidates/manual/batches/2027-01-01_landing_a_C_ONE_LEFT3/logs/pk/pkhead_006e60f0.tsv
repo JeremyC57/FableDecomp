@@ -1,0 +1,9 @@
+# leaf ?FrameUpdate@CScriptConversationManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?_M_increment@_Rb_tree_base_iterator@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0_Rb_tree_iterator@@QAE@PAU_Rb_tree_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D_Rb_tree_iterator@@QBEAAUSConversationPair@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C_Rb_tree_iterator@@QBEPAUSConversationPair@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??E_Rb_tree_iterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9@YA_NABU_Rb_tree_base_iterator@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CConversationMap@@QAE?AU_Rb_tree_iterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CConversationMap@@QAE?AU_Rb_tree_iterator@@XZ

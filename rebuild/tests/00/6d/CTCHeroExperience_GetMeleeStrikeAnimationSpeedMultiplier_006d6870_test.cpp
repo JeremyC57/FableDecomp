@@ -1,54 +1,24 @@
-// Behaviour test for 006d6870: body copied from src/006d6870.cpp (CTCHeroExperience::GetMeleeStrikeAnimationSpeedMultiplier), callees stubbed.
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-static int g_destroyed = 0;
-struct CDefObject { virtual void Unused() { } virtual void Destroy() { ++g_destroyed; } long m_count; };
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_count; }
-    ~CDefPointer() { if (Object) if (--Object->m_count == 0) Object->Destroy(); }
-    T* operator->() const { return Object; }
-};
-class CFloatRange { public: float HighValue; float LowValue; };
-class CTCHeroExperience;
-static int g_param = 0; static const CTCHeroExperience* g_paramThis = 0; static float g_fraction = 0.25f;
-class CHeroAbilityStatWeight { public:
-    unsigned char StatWeights[0xc];
-    float GetParameter(const CTCHeroExperience& experience) const { ++g_param; g_paramThis = &experience; return g_fraction; }
-};
-class CHeroCombatDef : public CDefObject { public:
-    unsigned char _pad[0xf0 - 0xc];
-    CFloatRange MeleeStrikeAnimationSpeedFractionWithStats;   // +0xf0
-    CHeroAbilityStatWeight MeleeStrikeAnimationSpeedWeighting; // +0xf8
-};
-class CTCHeroExperience {
-public:
-    unsigned char _pad[0x58];
-    CDefPointer<CHeroCombatDef> PHeroCombatDef;
-    float GetMeleeStrikeAnimationSpeedMultiplier() const;
-};
-float CTCHeroExperience::GetMeleeStrikeAnimationSpeedMultiplier() const
-{
-    CDefPointer<CHeroCombatDef> combat = PHeroCombatDef;
-    float fraction = combat->MeleeStrikeAnimationSpeedWeighting.GetParameter(*this);
-    float low = PHeroCombatDef->MeleeStrikeAnimationSpeedFractionWithStats.LowValue;
-    return low + (PHeroCombatDef->MeleeStrikeAnimationSpeedFractionWithStats.HighValue - low) * fraction;
-}
+// Behaviour test for 0x006D6870 CTCHeroExperience::GetMeleeStrikeAnimationSpeedMultiplier: links the row's object. The weight at +0xF8 of the combat definition (+0x58) says how far the value lies on the way from the low one at +0xF4 to the high one at +0xF0. The definition is held meanwhile; the last one who holds it deletes it. The two values are read from the definition the hero has after the weight was asked.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:?GetParameter@CHeroAbilityStatWeight@@QBEMABVCTCHeroExperience@@@Z=@Weight@12")
+#pragma comment(linker, "/alternatename:@Row@4=?GetMeleeStrikeAnimationSpeedMultiplier@CTCHeroExperience@@QBEMXZ")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Never() { printf("a function that this row does not call\n"); exit(1); }
+static char g_hero[0x80], g_first[0x120], g_second[0x120]; static long g_held; static float g_part; static bool g_change; static int g_asked, g_deleted;
+static void __fastcall Delete(void* self) { WANT(self == g_first && g_asked == 1); ++g_deleted; }
+extern "C" float __fastcall Weight(const void* self, int, const void* hero) { WANT(self == g_first + 0xF8 && hero == g_hero && At<long>(g_first, 4) == g_held + 1 && g_deleted == 0); ++g_asked; if (g_change) At<void*>(g_hero, 0x58) = g_second; return g_part; }
+extern "C" float __fastcall Row(const void* self);
 int main()
 {
-    CHeroCombatDef def; def.m_count = 1; def.MeleeStrikeAnimationSpeedFractionWithStats.LowValue = 1.0f; def.MeleeStrikeAnimationSpeedFractionWithStats.HighValue = 3.0f;
-    CTCHeroExperience exp; exp.PHeroCombatDef.Object = &def;
-    float r = exp.GetMeleeStrikeAnimationSpeedMultiplier();
-    CHECK(g_param == 1 && g_paramThis == &exp && r == 1.5f && def.m_count == 1 && g_destroyed == 0);
-    g_fraction = 1.0f; r = exp.GetMeleeStrikeAnimationSpeedMultiplier();
-    CHECK(r == 3.0f && def.m_count == 1);
-    def.m_count = 0; g_fraction = 0.0f;                   // the temporary copy's release reaches zero -> Destroy
-    exp.PHeroCombatDef.Object = &def; r = exp.GetMeleeStrikeAnimationSpeedMultiplier();
-    CHECK(r == 1.0f && g_destroyed == 1);
-    exp.PHeroCombatDef.Object = 0;
-    if (fails == 0) printf("006d6870_TEST PASS\n"); else printf("006d6870_TEST FAIL (%d)\n", fails);
-    return fails;
+    static void* const table[3] = { (void*)Never, (void*)Delete, (void*)Never }; static const float parts[4] = { 0, 0.25f, 1, 1.5f };
+    for (g_held = 0; g_held < 3; ++g_held) for (int part = 0; part < 4; ++part) for (int change = 0; change < 2; ++change) {
+        g_part = parts[part]; g_change = change != 0; g_asked = g_deleted = 0; At<void*>(g_hero, 0x58) = g_first; At<void* const*>(g_first, 0) = At<void* const*>(g_second, 0) = table; At<long>(g_first, 4) = g_held; At<long>(g_second, 4) = 7; At<float>(g_first, 0xF0) = 2; At<float>(g_first, 0xF4) = 10; At<float>(g_second, 0xF0) = 5; At<float>(g_second, 0xF4) = 1;
+        float want = change ? 1 + 4 * g_part : 10 - 8 * g_part; WANT(Row(g_hero) == want); WANT(g_asked == 1 && g_deleted == (g_held == 0) && At<long>(g_first, 4) == g_held && At<long>(g_second, 4) == 7);
+    }
+    printf(g_bad ? "006d6870_TEST FAIL\n" : "006d6870_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

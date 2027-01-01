@@ -152,13 +152,15 @@ public:
     void* AttackHistory;                                    // +0x50
     CHeroExperienceDef* PDef;                               // +0x54
 
-    long GetExperiencePickupMultiplierForParam(float param) const
+private:
+    long GetExperiencePickupMultiplierForParam(float param) const   // ?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@ABEJM@Z
     {
         long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
         if (multiplier < 1)
             multiplier = 1;
         return multiplier;
     }
+public:
     long GetExperiencePickUpMultiplier() const { return GetExperiencePickupMultiplierForParam(ExperienceMultiplierParam); }
     void AddExperience(long amount);
 };

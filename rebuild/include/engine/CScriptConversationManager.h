@@ -39,6 +39,10 @@ public:
     // ?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z (`Conversations.find(index) != Conversations.end()`). Declaration only.
     bool IsConversationActive(long conversation) const;                        // 0x006E5660
 #endif
+#ifdef FABLE_RETAIL_CSCRIPTCONVERSATIONMANAGER_FRAMEUPDATE
+    // Opt-in (row 0x006E60F0): Ego_r.pdb + FableWin.pdb ?FrameUpdate@CScriptConversationManager@@QAEXXZ. Declaration only.
+    void FrameUpdate();                                                        // 0x006E60F0
+#endif
 private:
     std::map<long, CScriptConversation> Conversations;                         // +0x00
     long NextConversationIndex;                                                // +0x0C

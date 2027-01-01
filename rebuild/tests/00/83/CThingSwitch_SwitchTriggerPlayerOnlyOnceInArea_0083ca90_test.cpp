@@ -56,8 +56,8 @@ class CPlayer { public:
     CThing* GetHeroCreature();                          // 0x00487DC0
 };
 class CPlayerManager { public:
-    CPlayer* GetPlayer(long number);                    // 0x004498C0
-    const CPlayer* GetPlayer(long number) const;        // 0x00449910
+    CPlayer& GetPlayer(long number);                    // 0x004498C0
+    const CPlayer& GetPlayer(long number) const;        // 0x00449910
 };
 
 class CThing { public:
@@ -109,8 +109,8 @@ void CThingSwitch::SwitchTriggerPlayerOnlyOnceInArea()
     area.BRY = GetPosition().Y + TriggerRadius;
     for (long i = 0; i < 4; ++i) {
         const CThing* self = this;
-        if (self->GetPlayerManager()->GetPlayer(i)->IsInitialised()) {
-            CThingPhysical* hero = static_cast<CThingPhysical*>(GetPlayerManager()->GetPlayer(i)->GetHeroCreature());
+        if (self->GetPlayerManager()->GetPlayer(i).IsInitialised()) {
+            CThingPhysical* hero = static_cast<CThingPhysical*>(GetPlayerManager()->GetPlayer(i).GetHeroCreature());
             if (hero && area.ContainsPoint(C2DVector(hero->GetPosition().X, hero->GetPosition().Y))) {
                 ++TimesTriggered;
                 Triggered = true;
@@ -140,8 +140,8 @@ static CPlayer g_players[4]; static bool g_init[4]; static CThing* g_heroes[4];
 bool CPlayer::IsInitialised() const { return g_init[this - g_players]; }
 CThing* CPlayer::GetHeroCreature() { return g_heroes[this - g_players]; }
 static CPlayerManager g_pm;
-CPlayer* CPlayerManager::GetPlayer(long n) { return &g_players[n]; }
-const CPlayer* CPlayerManager::GetPlayer(long n) const { return &g_players[n]; }
+CPlayer& CPlayerManager::GetPlayer(long n) { return g_players[n]; }
+const CPlayer& CPlayerManager::GetPlayer(long n) const { return g_players[n]; }
 const CPlayerManager* CThing::GetPlayerManager() const { return &g_pm; }
 CPlayerManager* CThing::GetPlayerManager() { return &g_pm; }
 static CTCEntityEvents g_ev; static CInterfaceMap::SEntry g_entries[2];

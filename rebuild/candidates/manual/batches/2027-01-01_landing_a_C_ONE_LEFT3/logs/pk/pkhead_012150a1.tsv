@@ -1,0 +1,14 @@
+# leaf ?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z  source_a=yes  EH funclet slice
+EQ	EQ	00c33100	b,c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??_UCCodaObjectBase@@SAPAXI@Z
+EQ	EQ	00c33110	a,b,c	pickany	5	5	y	y	??_VCCodaObjectBase@@SAXPAX@Z
+EQ	EQ	00c3d090	b,c	pickany	35	35	n	n	?SetError@CCodaContext@@QAEXH@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1205
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1206
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1207
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1208
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+EQ	EQ	00c3d8b0	b,c	pickany	87	87	n	n	??_ECCoda2DSource@@UAEPAXI@Z
+EQ	EQ	00c3d910	b,c	pickany	87	87	n	n	??_ECCoda3DSource@@UAEPAXI@Z
+EQ	EQ	00c3d9a0	c	pickany	84	84	n	n	??_ECCodaListener@@UAEPAXI@Z
+EQ	EQ	00c3d0f0	b,c	pickany	87	87	n	n	??_ECCodaEnvironment@@UAEPAXI@Z

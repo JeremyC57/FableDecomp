@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L684 in HEAD, $L2175 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ -> ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+LEAFEQ_EH map line used: __ehhandler$?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ -> __ehhandler$?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+LEAFEQ_EH other functions in the objects, not compared: 10 in HEAD, 30 in new
+LEAFEQ PASS (--eh: leaf 260 bytes, 2 tied and 0 named sections, 57 bytes, 22 relocations, 2 map lines used)

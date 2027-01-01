@@ -198,6 +198,10 @@ public:
  // Opt-in: Ego_r.pdb + FableWin.pdb ?IsCreatureOnRotatingCombatRing@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z. Declaration only.
  bool IsCreatureOnRotatingCombatRing(const CThingCreatureBase& creature) const;                                       // 0x006E93C0
 #endif
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_SETATTACKERPRONGASINVALID
+ // Opt-in (row 0x0093E090): Ego_r.pdb + FableWin.pdb ?SetAttackerProngAsInvalid@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z. Declaration only.
+ void SetAttackerProngAsInvalid(CThingCreatureBase& attacker);                                                        // 0x006E9D10
+#endif
 #ifdef FABLE_RETAIL_CCOMBATMANAGER_REGISTERCOMBATANT
  // Opt-in (row 0x006EDC50): private; GetWorld stands in FableWin.pdb (combat_manager.hpp, line 259) and Ego_d.pdb, UpdateAttackingCombatantsList in all three PDBs. No layout change.
  // Not together with FABLE_RETAIL_CCOMBATMANAGER_SETUPPLACEMENTWHEEL, which has GetWorld too.

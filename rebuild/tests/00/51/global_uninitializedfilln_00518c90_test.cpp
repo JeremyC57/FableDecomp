@@ -1,117 +1,50 @@
-// Behaviour test for 0x00518C90: n copies of x are constructed from first -- the Identifier through its copy
-// constructor and the Maps array as an exactly-sized deep copy (null pointers for an empty array); the end of the
-// constructed range is returned and an empty request constructs nothing.
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <new>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-static int g_strcopies;
-class CCharString {
-public:
-    const char* PString;
-    CCharString(const char* s) : PString(s) {}
-    CCharString(const CCharString& other) : PString(other.PString) { ++g_strcopies; }
-};
-
-struct __true_type { __true_type() {} };
-struct __false_type { __false_type() {} };
-
-inline void* __copy_trivial(const void* first, const void* last, void* result)
+// Behaviour test for 0x00518C90 std::__uninitialized_fill_n over CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc: links the row's object. Each of the n copies has the same text and the same numbers in a block of its own, which is just large enough; no two share a block. The place behind the last one is returned and nothing is written outside.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@Text@12")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+struct Block { char* at; size_t size; bool live; };                   // malloc and free of this program: every block is written down, a wrong free is counted
+static Block g_blocks[4096]; static int g_count, g_wrong; static double g_room[32768], g_first[65536]; static size_t g_used, g_firstUsed; static bool g_on;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    return (last == first) ? result
-                           : ((char*)std::memmove(result, first, ((const char*)last - (const char*)first)))
-                               + ((const char*)last - (const char*)first);
+    if (!g_on) { char* p = (char*)g_first + g_firstUsed; g_firstUsed += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-template <class _Tp> inline _Tp* __uninitialized_copy(const _Tp* first, const _Tp* last, _Tp* result, const __true_type&)
+extern "C" void __cdecl free(void* p)
 {
-    return (_Tp*)__copy_trivial(first, last, result);
+    if (!p || !g_on) return;
+    for (int i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
 }
-template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
-
-template <class T> class allocator {
-public:
-    allocator() {}
-    allocator(const allocator<T>&) {}
-    T* allocate(unsigned int n) { return n != 0 ? (T*)std::malloc(n * sizeof(T)) : 0; }
-};
-template <class T> struct _STLP_alloc_proxy : allocator<T> {
-    T* _M_data;
-    _STLP_alloc_proxy(const allocator<T>& a, T* p) : allocator<T>(a), _M_data(p) {}
-};
-template <class T> class _Vector_base {
-public:
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T> _M_end_of_storage;
-    _Vector_base(unsigned int n, const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0)
-    {
-        _M_start = _M_end_of_storage.allocate(n);
-        _M_finish = _M_start;
-        _M_end_of_storage._M_data = _M_start + n;
-    }
-};
-template <class T> class vector : public _Vector_base<T> {
-public:
-    unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
-    allocator<T> get_allocator() const { return allocator<T>(); }
-    vector(const vector<T>& x) : _Vector_base<T>(x.size(), x.get_allocator())
-    {
-        this->_M_finish = __uninitialized_copy((const T*)x._M_start, (const T*)x._M_finish, this->_M_start, __true_type());
-    }
-};
-
-template <class _ForwardIter, class _Size, class _Tp>
-_ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter first, _Size n, const _Tp& x, const __false_type&)
+static int Live() { int n = 0; for (int i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static void NewHeap() { if (!g_on) setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+static unsigned long g_seed = 77; static int Random(int n) { g_seed = g_seed * 0x343FD + 0x269EC3; return (int)((g_seed >> 16) % n); }
+template<class T> class CArray { public: T* start; T* finish; T* room; };
+static void Make(CArray<long>* a, int id) { int n = id % 4, j; a->start = n ? (long*)malloc(4 * n + 8) : 0; a->finish = a->start + n; a->room = n ? a->start + n + 2 : 0; for (j = 0; j < n; ++j) a->start[j] = id * 16 + j; }
+static bool Own(const CArray<long>& a, int id, int spare)                  // the words of the number, in a block of its own that is as large as it has to be
 {
-    _ForwardIter cur = first;
-    for (; n > 0; --n, ++cur)
-        _Construct(&*cur, x);
-    return cur;
+    int n = id % 4, j, k = 0; if (!n) return !a.start && !a.finish && !a.room; if (a.finish - a.start != n || a.room - a.finish != spare) return false;
+    for (j = 0; j < n; ++j) if (a.start[j] != id * 16 + j) return false; while (k < g_count && !(g_blocks[k].live && g_blocks[k].at == (char*)a.start)) ++k; return k < g_count && g_blocks[k].size == 4u * (n + spare);
 }
-
-template <class T> class CArray : public vector<T> {};
-
-class CStaticMapGenerationVisibiilityInfo {
-public:
-    struct CSeaBodyDesc {
-        CCharString  Identifier;               // +0x0
-        CArray<long> Maps;                     // +0x4
-    };
-};
-typedef CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc CSeaBodyDesc;
-
-
-static void init(CSeaBodyDesc& d, const char* name, int n, long base)
-{
-    d.Identifier.PString = name;
-    d.Maps._M_start = n ? (long*)std::malloc(n * sizeof(long)) : 0;
-    for (int i = 0; i < n; ++i) d.Maps._M_start[i] = base + i;
-    d.Maps._M_finish = d.Maps._M_start + n; d.Maps._M_end_of_storage._M_data = d.Maps._M_start + n + 1;
-}
-static int same(const CSeaBodyDesc& a, const CSeaBodyDesc& b)
-{
-    int n = (int)(b.Maps._M_finish - b.Maps._M_start);
-    if (a.Identifier.PString != b.Identifier.PString) return 0;
-    if (n == 0) return a.Maps._M_start == 0 && a.Maps._M_finish == 0 && a.Maps._M_end_of_storage._M_data == 0;
-    return a.Maps._M_start != b.Maps._M_start && a.Maps._M_finish == a.Maps._M_start + n
-        && a.Maps._M_end_of_storage._M_data == a.Maps._M_start + n && std::memcmp(a.Maps._M_start, b.Maps._M_start, n * sizeof(long)) == 0;
-}
+static int Blocks(int first, int n) { int c = 0; for (int i = 0; i < n; ++i) c += (first + i) % 4 != 0; return c; }
+static int g_names[64], g_texts;                                            // a text is the address of its counter
+class CStaticMapGenerationVisibiilityInfo { public: struct CSeaBodyDesc { int* Identifier; CArray<long> Maps; }; }; typedef CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc Desc;
+static void Make(Desc* d, int id) { d->Identifier = g_names + id; ++g_names[id]; Make(&d->Maps, id); }
+static bool Own(const Desc& d, int id, int spare) { return d.Identifier == g_names + id && Own(d.Maps, id, spare); }
+extern "C" void* __fastcall Text(int** self, int, int* const* other) { *self = *other; ++**other; ++g_texts; return self; }
+extern "C" void __fastcall Drop(int** self) { --**self; *self = 0; }
+namespace std { struct __false_type { }; template<class I, class N, class V> I __fastcall __uninitialized_fill_n(I first, N n, const V& value, const __false_type&); }   // the row
 int main()
 {
-    static double rs[32], rd[32];
-    CSeaBodyDesc* src = (CSeaBodyDesc*)rs; CSeaBodyDesc* dst = (CSeaBodyDesc*)rd;
-    init(src[0], "Lake", 3, 10); init(src[1], "Pond", 0, 0); init(src[2], "Sea", 5, 100);
-    __false_type ft;
-    int ok = 1;
-    CSeaBodyDesc* end = __uninitialized_fill_n(dst, 3u, src[2], ft);
-    ok &= end == dst + 3 && g_strcopies == 3;
-    for (int i = 0; i < 3; ++i) ok &= same(dst[i], src[2]);
-    ok &= dst[0].Maps._M_start != dst[1].Maps._M_start;
-    ok &= __uninitialized_fill_n(dst + 3, 0u, src[0], ft) == dst + 3 && g_strcopies == 3;
-    if (!ok) { std::printf("00518c90_TEST FAIL\n"); return 1; }
-    std::printf("00518c90_TEST PASS\n");
-    return 0;
+    for (int n = 0; n < 7; ++n) for (int id = 1; id < 5; ++id) {
+        static Desc to[9]; Desc value; int i, one = id % 4 != 0; NewHeap(); g_texts = 0; memset(to, 0xEE, sizeof to); Make(&value, id);
+        WANT(std::__uninitialized_fill_n(to + 1, (unsigned int)n, value, std::__false_type()) == to + 1 + n); WANT(Live() == (n + 1) * one && g_wrong == 0); WANT(g_texts == n);
+        WANT(Own(value, id, 2)); for (i = 0; i < n; ++i) WANT(Own(to[1 + i], id, 0)); for (i = 0; i < (int)sizeof to[0]; ++i) WANT(((unsigned char*)to)[i] == 0xEE && ((unsigned char*)(to + 1 + n))[i] == 0xEE);
+    }
+    printf(g_bad ? "00518c90_TEST FAIL\n" : "00518c90_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

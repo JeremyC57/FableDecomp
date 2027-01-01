@@ -1,0 +1,5 @@
+??0?$allocator@PAX@std@@QAE@XZ
+??0__true_type@std@@QAE@XZ
+?get_allocator@?$vector@PAXV?$allocator@PAX@std@@@std@@QBE?AV?$allocator@PAX@2@XZ
+?size@?$vector@PAXV?$allocator@PAX@std@@@std@@QBEIXZ
+?uninitialized_copy@std@@YAPAPAXPBQAX0PAPAX@Z

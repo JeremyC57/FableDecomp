@@ -1,0 +1,7 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 45004 landed candidate objects
+orphan check: preprocessor cache 49782 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 45004 hits (4779 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z: 30 landed objects define or reference it, 30 not cleared
+  ?SetError@CCodaContext@@QAEXH@Z: 21 landed objects define or reference it, 21 not cleared
+  ?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared

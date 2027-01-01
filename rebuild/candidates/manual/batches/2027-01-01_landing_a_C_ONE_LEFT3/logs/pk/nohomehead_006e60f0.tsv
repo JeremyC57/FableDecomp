@@ -1,0 +1,8 @@
+??0_Rb_tree_iterator@@QAE@PAU_Rb_tree_node_base@@@Z
+??9@YA_NABU_Rb_tree_base_iterator@@0@Z
+??C_Rb_tree_iterator@@QBEPAUSConversationPair@@XZ
+??D_Rb_tree_iterator@@QBEAAUSConversationPair@@XZ
+??E_Rb_tree_iterator@@QAEAAU0@XZ
+?_M_increment@_Rb_tree_base_iterator@@QAEXXZ
+?begin@CConversationMap@@QAE?AU_Rb_tree_iterator@@XZ
+?end@CConversationMap@@QAE?AU_Rb_tree_iterator@@XZ

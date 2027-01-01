@@ -3618,7 +3618,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004773ce	StdList_Dtor_004773ce	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CActiveFile_OnReadFinished_004773ce.cpp
 004773f1	CEngineLocalDetailLayerDef	CEngineLocalDetailLayerDef	__thiscall	undefined	2	CEngineLocalDetailLayerDef *,CEngineLocalDetailLayerDef *	0	yes	accepted									
 00477424	GetSizeofClass	CEngineLocalDetailLayerDef	__thiscall	ulong	1	CEngineLocalDetailLayerDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CEngineLocalDetailLayerDef_GetSizeofClass_00477424.cpp
-00477428	vector	std::vector<void*>	__fastcall	undefined	0		0	yes	accepted									
+00477428	vector	std::vector<float, std::allocator<float>>	__fastcall	undefined	0		0	yes	accepted									
 00477460	`scalar deleting destructor'	CEngineLocalDetailLayerDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CLandscapeBackgroundPatch_vectordeletingdestructor_00477460.cpp
 0047747c	~CEngineLocalDetailLayerDef	CEngineLocalDetailLayerDef	__thiscall	void	2	CTCAssassinRush *,CThingCreatureBase *	1	yes	accepted									
 004774ab	~_Vector_base	std::_Vector_base<CEngineLocalDetailObjectDef, std::allocator<CEngineLocalDetailObjectDef>>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CActiveFile_OnReadFinished_004774ab.cpp
@@ -8757,7 +8757,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0051be20	resize	std::vector<CMapInfo>	__thiscall	void	3	CThingCreatureBase *,CCharString *,vector<CAnimationEntry_const*,std::allocator<CAnimationEntry_const*>_> *	1	yes	accepted									
 0051bec0	vector	vector<CRegion>	unknown	undefined	0		0	yes	accepted									
 0051bf90	operator[]	std::map<CThingBuilding*, std::list<CThingAICreature*>>	unknown	undefined	0		0	yes	accepted									
-0051c110	_M_insert_overflow	vector<CSeaBodyDesc>	unknown	undefined	0		0	yes	accepted									
+0051c110	_M_insert_overflow	std::vector<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc, std::allocator<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc>>	unknown	undefined	0		0	yes	accepted									
 0051c1f0	_M_insert_overflow	std::vector<CNavigationAreaUpdate::CSwitchableBlockage, std::allocator<CNavigationAreaUpdate::CSwitchableBlockage>>	unknown	undefined	0		0	yes	accepted									
 0051c2f0	CRigidBody_CRigidBodyConfig_Constructor	_global	unknown	undefined	0		0	yes	accepted									
 0051c400	sort	std	unknown	undefined	0		0	yes	accepted									
@@ -46287,7 +46287,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3cfc0	vfunc_0	CVtable_012b5a88	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cfc0.cpp
 00c3cfe0	GetElapsedTicks	CAudioDevice	unknown	undefined	0		0	yes	accepted									
 00c3d030	sub_00c3d030	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c3d090	SetError	CAudioSystem	__thiscall	void	1	CDrawAutoPickups *	1	yes	accepted									
+00c3d090	SetError	CCodaContext	__thiscall	void	1	CDrawAutoPickups *	1	yes	accepted									
 00c3d0d0	TailJmp__CAIStateGroup_CreatureUseCoverBase_00c3d0d0	_global	__thiscall	void	1	CAIStateGroup_CreatureUseCoverBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CAIStateGroupCreatureUseCoverBase_CAIStateGroupCreatureUseCoverBase_00c3d0d0.cpp
 00c3d0e0	TailJmp__CAIStateGroup_CreatureUseCoverBase_00c3d0e0	_global	__thiscall	void	1	CAIStateGroup_CreatureUseCoverBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CAIStateGroupCreatureUseCoverBase_CAIStateGroupCreatureUseCoverBase_00c3d0e0.cpp
 00c3d0f0	`vector deleting destructor'	CListenerState	unknown	undefined	0		0			discovered	gapscan							

@@ -1,249 +1,56 @@
-#include "fable_compiler.h"
+// Behaviour test for 0x009357F0 CAIStateGroup_MinionFaceHero::Update: links the row's object. For up to six seconds the minion looks at the living hero; it ends earlier when it sees the player and the hero is less than 2.2 away, or when an action does not answer as expected.
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-// CAIStateGroup_MinionFaceHero::Update() -- for up to six seconds while the hero lives: look at the hero, and stop once the hero (perceived in extended line of sight) is within 2.2m; idle a tick between looks; terminate
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009357F0, length 384 bytes (both exits are `jmp Terminate` tail calls).
-// Callees: CWorld::GetFrame @ 0x0049D870 (__fastcall, no object), CBaseIntelligentPointer ctor/GetPItem/SetPItem
-//          (PHero +0x14), CAIStateGroupBase::AIAction_LookAtThing @ 0x0097D6F0 (CIntelligentPointer<const CThing> by
-//          value, vtable 0x01237F1C), the inlined STLport lower_bound of the interface map (0x34 = CTCPerceiveThing, bit 20
-//          of +0x24), CTCPerceiveThing::IsPlayerLineOfSight @ 0x00744830, CThing::GetPosition @ 0x004C73D0,
-//          AIAction_DoNothing @ 0x0097E200, Terminate @ 0x008FCF40.
-// Globals: FramesPerSecond @ 0x01375550, 4.84f (2.2 squared) @ 0x012922D4.
-// Shape: FramesPerSecond is read into a named local at the top of each pass (before the frame call) and the elapsed
-//          test is unsigned (`ja`) against it * 6; the dead-hero / timeout exit is the loop's own exit and the other exits
-//          are inner `Terminate(); return;`s (two separate tails); IS_THING_ALIVE reads the dead bit through an inline
-//          CThing::IsDead and the interface map's lower_bound is __forceinline; the distance is `creature - hero` built member-wise, squared as one
-//          expression (VC7.1 sums Z first).
-// Layout: no engine header for this class; modelled locally on the PDB CAIStateGroupBase (PBrain +0x04), the hero
-//          intelligent pointer at +0x14.
-class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    FABLE_FORCEINLINE SEntry* LowerBound(const long* type)        // STLport lower_bound over the 8-byte entries (inlined in this TU)
-    {
-        SEntry* it = first;
-        int len = int(last - first);
-        while (len > 0) {
-            int half = len / 2;
-            SEntry* middle = it + half;
-            if (middle->type < *type) {
-                it = middle + 1;
-                len = len - half - 1;
-            } else
-                len = half;
-        }
-        return it;
-    }
-};
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector operator-(const C3DVector& v) const { C3DVector r; r.X = X - v.X; r.Y = Y - v.Y; r.Z = Z - v.Z; return r; }
-    float GetLengthSquared() const { return X * X + Y * Y + Z * Z; }
-};
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad1[0x91 - 0x4c];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    bool IsDead() const { return (m_flags91 & 1) != 0; }
-    const C3DVector& GetPosition();             // 0x004C73D0
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            *ppOut = (T*)((it == map->last || interfaceType < it->type) ? map->last : it)->component;
-            return true;
-        }
-        return false;
-    }
-};
-class CTCPerceiveThing { public:                       // interface 0x34
-    bool IsPlayerLineOfSight();                 // 0x00744830
-};
-class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870
-extern unsigned long FramesPerSecond;           // 0x01375550
-
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-};
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();
-    FABLE_FORCEINLINE CIntelligentPointer(const CBaseIntelligentPointer& other) { SetPItem(other.GetPItem()); }
-};
-FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@Point@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=_Never")
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ=@Nothing@4")
+#pragma comment(linker, "/alternatename:?AIAction_LookAtThing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@JM@Z=@Look@28")
+#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_g_fps")
+#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=@Frame@0")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@4")
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@Pos@4")
+#pragma comment(linker, "/alternatename:?IsPlayerLineOfSight@CTCPerceiveThing@@QBE_NXZ=@Sight@4")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@Set@12")
+#pragma comment(linker, "/alternatename:?Terminate@CAIStateGroupBase@@QAEXXZ=@End@4")
+#pragma comment(linker, "/alternatename:@Row@4=?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Never() { printf("a function that this row does not call\n"); exit(1); }
+static unsigned long g_seed = 77; static int Random(int n) { g_seed = g_seed * 0x343FD + 0x269EC3; return (int)((g_seed >> 16) % n); }
+static int g_log[256], g_logged, g_want[256], g_wanted; static void Say(int what) { g_log[g_logged++ & 255] = what; } static void Want(int what) { g_want[g_wanted++ & 255] = what; }
+static bool AsWanted() { return g_logged == g_wanted && g_logged < 256 && memcmp(g_log, g_want, g_logged * sizeof(int)) == 0; }
+struct Vector { float X, Y, Z; }; struct Component { long type; void* object; }; static char g_self[0x40], g_brain[0x40], g_creature[0x200], g_part[16]; static Component g_components[8];
+static void Creature(int type, bool has)                                 // the creature's components in order of their type, with or without the one that is asked for
 {
-    if (p.GetPItem() != 0) {
-        if (!p.GetPItem()->IsDead())
-            return true;
-    }
-    return false;
+    int n = 0, i, below = Random(4), above = Random(4); memset(g_creature, 0, sizeof g_creature); At<void*>(g_self, 4) = g_brain; At<void*>(g_brain, 0x18) = g_creature;
+    for (i = 0; i < below; ++i) { g_components[n].type = type - below + i; g_components[n++].object = (void*)1; } if (has) { g_components[n].type = type; g_components[n++].object = g_part; } for (i = 0; i < above; ++i) { g_components[n].type = type + 1 + i; g_components[n++].object = (void*)2; }
+    for (i = 0; i < n; ++i) At<unsigned long>(g_creature, 0x20 + 4 * (g_components[i].type >> 5)) |= 1ul << (g_components[i].type & 31); At<void*>(g_creature, 0x44) = g_components; At<void*>(g_creature, 0x48) = g_components + n; At<void*>(g_creature, 0x4C) = g_components + 8;
 }
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-    CThing* GetCreature() const { return PBrain->PCreature; }
-    long AIAction_LookAtThing(long repeat, CIntelligentPointer<const CThing> thing, long frames, float speed);   // 0x0097D6F0
-    long AIAction_DoNothing();                  // 0x0097E200
-    void Terminate();                           // 0x008FCF40
-};
-
-struct CAIStateGroup_MinionFaceHero : CAIStateGroupBase {
-    CBaseIntelligentPointer PHero;              // +0x14
-    void Update();
-};
-
-void CAIStateGroup_MinionFaceHero::Update()
-{
-    unsigned long start = CWorld::GetFrame();
-    while (IS_THING_ALIVE(PHero)) {
-        unsigned long fps = FramesPerSecond;
-        if (CWorld::GetFrame() - start > fps * 6)
-            break;
-        if (AIAction_LookAtThing(1, CIntelligentPointer<const CThing>(PHero), 0xf, 0.0027777f) != 2) {
-            Terminate();
-            return;
-        }
-        CTCPerceiveThing* perceive;
-        if (GetCreature()->GetInterface(&perceive, 0x34) && perceive->IsPlayerLineOfSight()
-            && IS_THING_ALIVE(PHero)) {
-            CThing* creature = GetCreature();
-            const C3DVector& hero = PHero.GetPItem()->GetPosition();
-            const C3DVector& me = creature->GetPosition();
-            float dx = me.X - hero.X;
-            float dy = me.Y - hero.Y;
-            float dz = me.Z - hero.Z;
-            if (dx * dx + dy * dy + dz * dz < 4.84f) {
-                Terminate();
-                return;
-            }
-        }
-        if (AIAction_DoNothing() != 4) {
-            Terminate();
-            return;
-        }
-    }
-    Terminate();
-}
-
-// ---- test stubs ----
-class CTCBase { public: int dummy; };
-struct CPerceiveTC : CTCBase { int los; int calls; };
-static CPerceiveTC g_perceive;
-bool CTCPerceiveThing::IsPlayerLineOfSight() { CPerceiveTC* p = (CPerceiveTC*)this; p->calls++; return p->los != 0; }
-static C3DVector g_pos[2];
-static CThing* g_heroThing; static CThing* g_creatureThing;
-const C3DVector& CThing::GetPosition() { return this == g_heroThing ? g_pos[0] : g_pos[1]; }
-static unsigned long g_frame, g_step;
-long CWorld::GetFrame() { unsigned long f = g_frame; g_frame += g_step; return f; }
-unsigned long FramesPerSecond = 30;
-void CBaseIntelligentPointer::v00() { }
-template<class T> void CIntelligentPointer<T>::v00() { }
-CBaseIntelligentPointer::CBaseIntelligentPointer() : m_pItem(0) { }
-CBaseIntelligentPointer::~CBaseIntelligentPointer() { }
-CThing* CBaseIntelligentPointer::GetPItem() const { return m_pItem; }
-void CBaseIntelligentPointer::SetPItem(CThing* item) { m_pItem = item; }
-CAIStateGroupBase::~CAIStateGroupBase() { }
-static int g_looks, g_lookIdx, g_lookRet[8], g_doIdx, g_doRet[8], g_term, g_killAfterDo;
-static CThing* g_lookedAt;
-long CAIStateGroupBase::AIAction_LookAtThing(long repeat, CIntelligentPointer<const CThing> thing, long frames, float speed)
-{
-    g_looks++; g_lookedAt = thing.GetPItem();
-    if (repeat != 1 || frames != 0xf || speed < 0.0027f || speed > 0.0028f) return -99;
-    return g_lookRet[g_lookIdx++];
-}
-long CAIStateGroupBase::AIAction_DoNothing()
-{
-    long r = g_doRet[g_doIdx++];
-    if (g_killAfterDo && g_doIdx == g_killAfterDo) g_heroThing->m_flags91 |= 1;
-    return r;
-}
-void CAIStateGroupBase::Terminate() { g_term++; }
-
-static CThing hero, creature;
-static CAIBrain brain;
-static CInterfaceMap::SEntry entries[3];
-static int fails;
-static void check(int ok, const char* what) { if (!ok) { fails++; printf("FAIL %s\n", what); } }
-static void reset(int heroAlive, int heroDead)
-{
-    memset(&hero, 0, sizeof hero); memset(&creature, 0, sizeof creature);
-    g_heroThing = &hero; g_creatureThing = &creature;
-    if (heroDead) hero.m_flags91 = 1;
-    hero.m_flags91 |= 0x80;
-    entries[0].type = 0x10; entries[0].component = 0;
-    entries[1].type = 0x34; entries[1].component = &g_perceive;
-    entries[2].type = 0x50; entries[2].component = 0;
-    creature.m_interfaces.first = entries; creature.m_interfaces.last = entries + 3;
-    g_perceive.los = 0; g_perceive.calls = 0;
-    g_frame = 1000; g_step = 1; g_looks = g_lookIdx = g_doIdx = g_term = g_killAfterDo = 0; g_lookedAt = 0;
-    memset(g_lookRet, 0, sizeof g_lookRet); memset(g_doRet, 0, sizeof g_doRet);
-    g_pos[0].X = 0; g_pos[0].Y = 0; g_pos[0].Z = 0;
-    g_pos[1].X = 10; g_pos[1].Y = 0; g_pos[1].Z = 0;
-    (void)heroAlive;
-}
-static void run(int withHero)
-{
-    CAIStateGroup_MinionFaceHero sg;
-    brain.PCreature = &creature;
-    sg.PBrain = &brain;
-    if (withHero) sg.PHero.SetPItem(&hero);
-    sg.Update();
-}
+static char g_hero[0x100]; static long g_frame; static Vector g_here, g_there; extern "C" { long g_fps; } struct Pointer { const void* table; const void* item; }; static const void* g_pointer;
+struct Round { int hero, look, sight, after, way, go; long frames; }; static Round g_rounds[8]; static int g_round, g_state;   // hero: 0 none, 1 dead, 2 alive
+static const float g_ways[6][3] = { { 2, 0.5f, -0.5f }, { 0, 0, 2.1f }, { -1.2f, 1.2f, 1.2f }, { 2, 1, 0.1f }, { 0, 0.5f, 2.25f }, { -2.25f, 0, 0 } };                                // the first three are near
+static void Next() { const Round& r = g_rounds[g_round]; g_state = r.hero; g_hero[0x91] = (char)(g_state == 1 ? 0xFF : 0xFE); g_here.X = 10; g_here.Y = 20; g_here.Z = 30; g_there.X = 10 + g_ways[r.way][0]; g_there.Y = 20 + g_ways[r.way][1]; g_there.Z = 30 + g_ways[r.way][2]; }
+extern "C" long __fastcall Frame() { return g_frame; }
+extern "C" void* __fastcall Item(const void* self) { WANT(self == g_self + 0x14); return g_state ? g_hero : 0; }
+extern "C" void* __fastcall Point(Pointer* self) { self->table = self->item = 0; g_pointer = self; return self; }
+extern "C" void __fastcall Set(Pointer* self, int, const void* item) { WANT(self == g_pointer && self->table != 0 && !self->item); self->item = item; }
+extern "C" long __fastcall Look(void* self, int, long repeat, Pointer at, long part, float fov) { WANT(self == g_self && repeat == 1 && &at == g_pointer && at.item == g_hero && part == 0xF && fov == 0.0027777f); Say(1); return g_rounds[g_round].look; }
+extern "C" bool __fastcall Sight(const void* self) { WANT(self == g_part); Say(2); g_state = g_rounds[g_round].after; g_hero[0x91] = (char)(g_state == 1 ? 1 : 0); return g_rounds[g_round].sight != 0; }
+extern "C" const Vector* __fastcall Pos(const void* self) { WANT(self == g_creature || self == g_hero); return self == g_creature ? &g_here : &g_there; }
+extern "C" long __fastcall Nothing(void* self) { WANT(self == g_self); Say(3); int go = g_rounds[g_round].go; g_frame += g_rounds[g_round].frames; if (g_round < 7) ++g_round; Next(); return go; }
+extern "C" void __fastcall End(void* self) { WANT(self == g_self); Say(4); }
+extern "C" void __fastcall Row(void* self);
 int main()
 {
-    // 1: no hero
-    reset(1, 0); run(0); check(g_term == 1 && g_looks == 0, "nohero");
-    // 2: dead hero
-    reset(1, 1); run(1); check(g_term == 1 && g_looks == 0, "dead");
-    // 3: timeout on the first pass (elapsed 181 > 180)
-    reset(1, 0); g_step = 181; run(1); check(g_term == 1 && g_looks == 0, "timeout");
-    // 3b: elapsed exactly 180 is not a timeout
-    reset(1, 0); g_step = 180; g_lookRet[0] = 1; run(1); check(g_term == 1 && g_looks == 1, "edge");
-    // 4: look fails
-    reset(1, 0); g_lookRet[0] = 1; run(1); check(g_term == 1 && g_looks == 1 && g_doIdx == 0 && g_lookedAt == &hero, "lookfail");
-    // 5: no perceive TC: idle twice then idle fails
-    reset(1, 0); g_lookRet[0] = g_lookRet[1] = g_lookRet[2] = 2; g_doRet[0] = g_doRet[1] = 4; g_doRet[2] = 3;
-    run(1); check(g_term == 1 && g_looks == 3 && g_doIdx == 3 && g_perceive.calls == 0, "noperceive");
-    // 6: perceive, LOS, close -> stop before idling
-    reset(1, 0); creature.m_presentBits[1] = 1UL << 20; g_perceive.los = 1; g_lookRet[0] = 2;
-    g_pos[1].X = 1; g_pos[1].Y = 1; g_pos[1].Z = 1;   // 3 < 4.84
-    run(1); check(g_term == 1 && g_looks == 1 && g_doIdx == 0 && g_perceive.calls == 1, "close");
-    // 7: perceive, LOS, far -> idle (fails)
-    reset(1, 0); creature.m_presentBits[1] = 1UL << 20; g_perceive.los = 1; g_lookRet[0] = 2; g_doRet[0] = 0;
-    g_pos[1].X = 2; g_pos[1].Y = 1; g_pos[1].Z = 0;   // 5 >= 4.84
-    run(1); check(g_term == 1 && g_doIdx == 1 && g_perceive.calls == 1, "far");
-    // 8: perceive without LOS -> idle, then timeout exit on the second pass
-    reset(1, 0); creature.m_presentBits[1] = 1UL << 20; g_lookRet[0] = 2; g_doRet[0] = 4; g_step = 100;
-    run(1); check(g_term == 1 && g_looks == 1 && g_doIdx == 1 && g_perceive.calls == 1, "nolos");
-    // 9: hero dies during the idle -> loop exit
-    reset(1, 0); g_lookRet[0] = g_lookRet[1] = 2; g_doRet[0] = g_doRet[1] = 4; g_killAfterDo = 2;
-    run(1); check(g_term == 1 && g_looks == 2 && g_doIdx == 2, "diesmid");
-    // 10: perceive, LOS, zero distance -> stop before idling
-    reset(1, 0); creature.m_presentBits[1] = 1UL << 20; g_perceive.los = 1; g_lookRet[0] = 2; g_doRet[0] = 0;
-    g_pos[1].X = 0; g_pos[1].Y = 0; g_pos[1].Z = 0;
-    run(1); check(g_term == 1 && g_doIdx == 0, "closezero");
-    if (!fails) printf("009357f0_TEST PASS\n");
-    return fails;
+    for (int test = 0; test < 5000; ++test) {
+        int i; for (i = 0; i < 8; ++i) { Round& r = g_rounds[i]; r.hero = Random(10) ? 2 : Random(2); r.look = Random(10) ? 2 : Random(5); r.sight = Random(3) != 0; r.after = Random(6) ? 2 : Random(2); r.way = Random(4) ? 3 + Random(3) : Random(3); r.go = Random(8) ? 4 : Random(5); r.frames = Random(4) * 30; } g_rounds[7].hero = 0;
+        bool sees = Random(4) != 0; Creature(0x34, sees); g_fps = Random(2) ? 30 : 20; g_frame = Random(1000); g_round = g_logged = g_wanted = 0; Next(); long passed = 0;
+        for (i = 0;; ++i) { const Round& r = g_rounds[i]; if (r.hero != 2 || passed > g_fps * 6) break; Want(1); if (r.look != 2) break; if (sees) { Want(2); if (r.sight && r.after == 2 && r.way < 3) break; } Want(3); passed += r.frames; if (r.go != 4) break; } Want(4);
+        Row(g_self); WANT(AsWanted()); if (g_bad) break;
+    }
+    printf(g_bad ? "009357f0_TEST FAIL\n" : "009357f0_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

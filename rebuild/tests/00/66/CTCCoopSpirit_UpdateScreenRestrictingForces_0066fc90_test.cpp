@@ -76,7 +76,7 @@ class CThingCreatureBase : public CThing { public:
     void SetCurrentAction(const CCreatureActionBase& action);        // 0x006644F0
 };
 class CPlayer { public: CThing* GetHeroCreature(); };               // 0x00487DC0
-class CPlayerManager { public: CPlayer* GetPlayer(long number); };  // 0x004498C0
+class CPlayerManager { public: CPlayer& GetPlayer(long number); };  // 0x004498C0
 class CTCCoopSpirit { public:
     virtual void v00();
     CThingCreatureBase* ParentThing;                         // +0x04
@@ -118,7 +118,7 @@ void CTCCoopSpirit::UpdateScreenRestrictingForces()
     }
     if ((float)fabs(forceX) > 0.0001f || (float)fabs(forceY) > 0.0001f) {
         long player = ParentThing->PlayerNumber;
-        CThing* hero = GetPlayerManager()->GetPlayer(player)->GetHeroCreature();
+        CThing* hero = GetPlayerManager()->GetPlayer(player).GetHeroCreature();
         float angle = hero->GetCurrentRelativeMovementAngleXY();
         C3DVector force(forceX, forceY, 0.0f);
         force.RotateAboutZ(angle);
@@ -163,7 +163,7 @@ static CThing g_hero;
 static long g_playerAsked = -99;
 CThing* CPlayer::GetHeroCreature() { return &g_hero; }
 static CPlayer g_player;
-CPlayer* CPlayerManager::GetPlayer(long number) { g_playerAsked = number; return &g_player; }
+CPlayer& CPlayerManager::GetPlayer(long number) { g_playerAsked = number; return g_player; }
 static CPlayerManager g_pm;
 CPlayerManager* CTCCoopSpirit::GetPlayerManager() { return &g_pm; }
 void CTCCoopSpirit::v00() {}

@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L832 in HEAD, $L2127 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z -> ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z
+LEAFEQ_EH map line used: __ehhandler$?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z -> __ehhandler$?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 30 in new
+LEAFEQ PASS (--eh: leaf 282 bytes, 2 tied and 0 named sections, 57 bytes, 20 relocations, 2 map lines used)

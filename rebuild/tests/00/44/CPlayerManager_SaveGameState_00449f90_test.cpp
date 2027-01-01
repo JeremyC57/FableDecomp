@@ -91,13 +91,13 @@ class CPlayerManager { public:
     unsigned char       Players[0x0c];                  // +0x0c vector<CPlayer*>
     long                PlayerNeutral;                  // +0x18
     long                MainPlayer;                     // +0x1c
-    CPlayer* GetPlayer(long number);                    // 0x004498C0
+    CPlayer& GetPlayer(long number);                    // 0x004498C0
     void SaveGameState(CPersistContext& context);
 };
 
 void CPlayerManager::SaveGameState(CPersistContext& context)
 {
-    CThing* character = GetPlayer(MainPlayer)->GetPlayerCharacter();
+    CThing* character = GetPlayer(MainPlayer).GetPlayerCharacter();
     NPlayerManager::CPlayerSave save;
     save.CharacterUID = character->UniqueID;
     const C3DVector& position = character->GetPosition();
@@ -135,7 +135,7 @@ CWorldMap* CWorld::PeekWorldMap() { return 0; }
 V(00) V(01) V(02) V(03) V(04) V(05) V(06) V(07) V(08) V(09) V(10) V(11) V(12)
 void CWorldMap::v13() {} void CWorldMap::v14() {} void CWorldMap::v15() {}
 static CPlayer g_player; static long g_askedPlayer = -1;
-CPlayer* CPlayerManager::GetPlayer(long n) { g_askedPlayer = n; return &g_player; }
+CPlayer& CPlayerManager::GetPlayer(long n) { g_askedPlayer = n; return g_player; }
 int main()
 {
     static CThingPlayerCreature hero; hero.UniqueID = 0x123456789ULL;

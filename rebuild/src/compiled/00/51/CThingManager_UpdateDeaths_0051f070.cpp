@@ -1,5 +1,5 @@
 // CThingManager::UpdateDeaths() -- unlinks and deletes every thing queued on DeadThingList, then empties the list
-// Leaf: UpdateDeaths
+// Leaf: ?UpdateDeaths@CThingManager@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0051F070, length 101 bytes (+ int3 padding).
 // Callees: CThingManager::RemoveFromUpdateList @ 0x0051ECC0, the thing's virtual scalar deleting dtor (slot 0, `push 1`),
 // memmove @ 0x00BFEAE6 (the STLport clear's __copy_trivial path).
@@ -22,19 +22,6 @@ class CCharStringData { public:
 class CCharString { public:
     CCharStringData* m_pStringData;
 };
-int __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
-static FABLE_FORCEINLINE bool operator==(const CCharString& sa, const CCharString& sb)
-{
-    CCharStringData* a = sa.m_pStringData;
-    CCharStringData* b = sb.m_pStringData;
-    if (a == b)
-        return true;
-    if (!a || !b)
-        return false;
-    if (a->m_length != b->m_length)
-        return false;
-    return Compare_00411570(a->m_pChars, b->m_pChars) == 0;
-}
 class CThing {
 public:
     virtual ~CThing();                          // slot 0 (scalar deleting dtor)

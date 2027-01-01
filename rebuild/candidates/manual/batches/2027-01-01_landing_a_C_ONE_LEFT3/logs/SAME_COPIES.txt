@@ -1,0 +1,5 @@
+SAME	0x00477428 new self (pickany) v 0x0045709B (pickany): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z [comdat_cmp IDENTICAL]
+SAME	0x00477428 new self (pickany) v 0x0045773E (pickany): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z [comdat_cmp IDENTICAL]
+SAME	0x00477428 new self (pickany) v 0x00678760 (pickany): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z [comdat_cmp IDENTICAL]
+SAME	0x00477428 new self (pickany) v 0x008158D0 (pickany): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z [comdat_cmp IDENTICAL]
+SAME	0x00477428 new self (pickany) v 0x00816410 (pickany): ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z [comdat_cmp IDENTICAL]

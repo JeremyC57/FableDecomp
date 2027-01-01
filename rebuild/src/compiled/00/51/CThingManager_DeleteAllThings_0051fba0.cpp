@@ -1,5 +1,5 @@
 // CThingManager::DeleteAllThings() -- kills the main player's hero (if alive) and every other living thing, processes the deaths and empties the dead list
-// Leaf: DeleteAllThings
+// Leaf: ?DeleteAllThings@CThingManager@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0051FBA0, length 125 bytes (+ int3 padding).
 // Callees: CPlayerManager::GetMainPlayer @ 0x00449970 (manifest "Catch@0040d959" is a propagated label), CPlayer::GetPControlledCreature @ 0x00487DC0
 // (manifest "_Cons_val<...>" propagated; `add ecx,2Ch ; jmp GetPItem`), CThing::Kill(bool) @ 0x004C9B80 (false),
@@ -23,19 +23,6 @@ class CCharStringData { public:
 class CCharString { public:
     CCharStringData* m_pStringData;
 };
-int __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
-static FABLE_FORCEINLINE bool operator==(const CCharString& sa, const CCharString& sb)
-{
-    CCharStringData* a = sa.m_pStringData;
-    CCharStringData* b = sb.m_pStringData;
-    if (a == b)
-        return true;
-    if (!a || !b)
-        return false;
-    if (a->m_length != b->m_length)
-        return false;
-    return Compare_00411570(a->m_pChars, b->m_pChars) == 0;
-}
 class CThing {
 public:
     virtual ~CThing();                          // slot 0 (scalar deleting dtor)

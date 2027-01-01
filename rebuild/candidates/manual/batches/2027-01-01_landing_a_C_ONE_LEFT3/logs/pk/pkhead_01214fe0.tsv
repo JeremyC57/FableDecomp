@@ -1,0 +1,7 @@
+# leaf ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+EQ	EQ	00c33100	a,b,c	pickany	5	5	y	y	??3CCodaObjectBase@@SAXPAX@Z
+EQ	EQ	00c3d090	b,c	pickany	35	35	n	n	?SetError@CCodaContext@@QAEXH@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L832
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z

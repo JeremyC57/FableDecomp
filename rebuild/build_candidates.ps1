@@ -199770,9 +199770,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3d090'
-        Module = 'CAudioSystem'
+        Module = 'CCodaContext'
         Source = '00/c3/CAudioSystem_SetError_00c3d090.cpp'
         TestSource = '00/c3/CAudioSystem_SetError_00c3d090_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3d090_TEST PASS'
     }
     [pscustomobject]@{
@@ -200740,6 +200741,7 @@ $catalog = @(
         Module = 'CCodaContext'
         Source = '00/c3/CCodaContext_SetOutputConfig_00c3da00.cpp'
         TestSource = '00/c3/CCodaContext_SetOutputConfig_00c3da00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3da00_TEST PASS'
     }
     [pscustomobject]@{
@@ -289444,7 +289446,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00477428'
-        Module = 'std::vector<void*>'
+        Module = 'std::vector<float, std::allocator<float>>'
         Source = '00/47/stdvectorvoid_vector_00477428.cpp'
         TestSource = '00/47/stdvectorvoid_vector_00477428_test.cpp'
         PassPattern = '00477428_TEST PASS'
@@ -290881,7 +290883,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0051c110'
-        Module = 'vector<CSeaBodyDesc>'
+        Module = 'std::vector<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc, std::allocator<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc>>'
         Source = '00/51/vectorCSeaBodyDesc_Minsertoverflow_0051c110.cpp'
         TestSource = '00/51/vectorCSeaBodyDesc_Minsertoverflow_0051c110_test.cpp'
         PassPattern = '0051c110_TEST PASS'

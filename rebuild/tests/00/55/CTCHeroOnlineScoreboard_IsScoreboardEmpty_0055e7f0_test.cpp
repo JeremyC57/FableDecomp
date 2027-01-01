@@ -1,140 +1,25 @@
-// Behaviour test for 0055e7f0: a copy of the source's model and logic with its out-of-line callees stubbed.
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#ifdef _MSC_VER
-typedef unsigned __int64 u64;
-#else
-typedef unsigned long long u64;
-#endif
-static int g_fail = 0;
-static void Check(bool ok, int line)
-{
-    if (!ok) {
-        g_fail = 1;
-        std::printf("check failed at line %d\n", line);
-    }
-}
-#define CHECK(c) Check((c) ? true : false, __LINE__)
-
-struct _Rb_tree_node_base {
-    bool                _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-static _Rb_tree_node_base* _M_increment(_Rb_tree_node_base* _M_node)   // STLport _Rb_global<bool>::_M_increment
-{
-    if (_M_node->_M_right != 0) {
-        _M_node = _M_node->_M_right;
-        while (_M_node->_M_left != 0)
-            _M_node = _M_node->_M_left;
-    }
-    else {
-        _Rb_tree_node_base* y = _M_node->_M_parent;
-        while (_M_node == y->_M_right) {
-            _M_node = y;
-            y = y->_M_parent;
-        }
-        if (_M_node->_M_right != y)
-            _M_node = y;
-    }
-    return _M_node;
-}
-// build a balanced tree over nodes[0..n) (in key order) under header; returns the root
-static _Rb_tree_node_base* BuildRange(_Rb_tree_node_base** nodes, int lo, int hi, _Rb_tree_node_base* parent)
-{
-    if (lo >= hi) return 0;
-    int mid = (lo + hi) / 2;
-    _Rb_tree_node_base* n = nodes[mid];
-    n->_M_color = false;
-    n->_M_parent = parent;
-    n->_M_left = BuildRange(nodes, lo, mid, n);
-    n->_M_right = BuildRange(nodes, mid + 1, hi, n);
-    return n;
-}
-static void BuildTree(_Rb_tree_node_base* header, _Rb_tree_node_base** nodes, int n)
-{
-    header->_M_color = true;
-    header->_M_parent = BuildRange(nodes, 0, n, header);
-    header->_M_left = n ? nodes[0] : header;
-    header->_M_right = n ? nodes[n - 1] : header;
-}
-
-struct SScoreEntry { float first; void* second; };   // pair<float, CWideString>
-struct CScoreVector {
-    SScoreEntry* _M_start;
-    SScoreEntry* _M_finish;
-    SScoreEntry* _M_end_of_storage;
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-};
-enum EOnlineScoreboardActivity { ACTIVITY_NONE };
-struct SScoreboardPair {
-    EOnlineScoreboardActivity first;
-    CScoreVector second;
-};
-struct SScoreboardNode : _Rb_tree_node_base {
-    SScoreboardPair _M_value_field;
-};
-struct _Rb_tree_iterator {
-    _Rb_tree_node_base* _M_node;
-    _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
-    SScoreboardPair* operator->() const { return &((SScoreboardNode*)_M_node)->_M_value_field; }
-    _Rb_tree_iterator& operator++() { _M_node = _M_increment(_M_node); return *this; }
-    bool operator!=(const _Rb_tree_iterator& y) const { return _M_node != y._M_node; }
-};
-struct CScoreboardMap {
-    typedef _Rb_tree_iterator iterator;
-    _Rb_tree_node_base* _M_header;
-    unsigned long _M_node_count;
-    iterator begin() { return iterator(_M_header->_M_left); }
-    iterator end() { return iterator(_M_header); }
-};
-class CTCHeroOnlineScoreboard {
-public:
-    CScoreboardMap DownloadedClanScoreboard;
-    bool IsScoreboardEmpty()
-    {
-        for (CScoreboardMap::iterator it = DownloadedClanScoreboard.begin(); it != DownloadedClanScoreboard.end(); ++it)
-            if (it->second.size() != 0)
-                return false;
-        return true;
-    }
-};
-static void RunTest()
-{
-    SScoreEntry rows[3];
-    SScoreboardNode n[5];
-    _Rb_tree_node_base* order[5];
-    int i;
-    for (i = 0; i < 5; ++i) {
-        n[i]._M_value_field.first = (EOnlineScoreboardActivity)i;
-        n[i]._M_value_field.second._M_start = n[i]._M_value_field.second._M_finish = rows;
-        n[i]._M_value_field.second._M_end_of_storage = rows + 3;
-        order[i] = &n[i];
-    }
-    _Rb_tree_node_base header;
-    CTCHeroOnlineScoreboard board;
-    board.DownloadedClanScoreboard._M_header = &header;
-    board.DownloadedClanScoreboard._M_node_count = 5;
-    BuildTree(&header, order, 5);
-    CHECK(board.IsScoreboardEmpty());                  // five activities, all lists empty
-    n[4]._M_value_field.second._M_finish = rows + 2;   // the last (rightmost) activity has two scores
-    CHECK(!board.IsScoreboardEmpty());
-    n[4]._M_value_field.second._M_finish = rows;
-    n[0]._M_value_field.second._M_finish = rows + 1;   // the first one has one
-    CHECK(!board.IsScoreboardEmpty());
-    BuildTree(&header, order, 0);                      // the empty map
-    CHECK(board.IsScoreboardEmpty());
-}
-
+// Behaviour test for 0x0055E7F0 CTCHeroOnlineScoreboard::IsScoreboardEmpty: links the row's object. The downloaded clan scoreboard (map at +0x44) is empty when no activity has a score; a score anywhere makes it not empty.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:@Row@4=?IsScoreboardEmpty@CTCHeroOnlineScoreboard@@QAE_NXZ")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static unsigned long g_seed = 77; static int Random(int n) { g_seed = g_seed * 0x343FD + 0x269EC3; return (int)((g_seed >> 16) % n); }
+struct Node { long colour; Node *parent, *left, *right; long value[8]; }; static Node g_head, g_nodes[12]; static Node* g_list[12]; static int g_size;
+static Node* Range(int low, int high, Node* parent) { if (low >= high) return 0; int middle = low + Random(high - low); Node* n = g_list[middle]; n->parent = parent; n->left = Range(low, middle, n); n->right = Range(middle + 1, high, n); return n; }
+static void Tree() { g_head.parent = Range(0, g_size, &g_head); g_head.left = g_size ? g_list[0] : &g_head; g_head.right = g_size ? g_list[g_size - 1] : &g_head; }
+static void Nodes(int n) { g_size = n; for (int i = 0; i < n; ++i) { memset(g_nodes + i, 0x55, sizeof(Node)); g_list[i] = g_nodes + i; } Tree(); }
+extern "C" bool __fastcall Row(void* self);
 int main()
 {
-    RunTest();
-    if (g_fail) {
-        std::printf("0055e7f0_TEST FAIL\n");
-        return 1;
+    static char self[0x60], scores[64];
+    for (int round = 0; round < 400; ++round) {
+        int n = Random(13), filled = n ? Random(n + 1) : 0, i; Nodes(n); memset(self, 0x33, sizeof self); At<void*>(self, 0x44) = &g_head;   // filled == n: nobody has a score
+        for (i = 0; i < n; ++i) { long start = Random(2) ? (long)scores : 0; if (i == filled) start = (long)scores; g_nodes[i].value[0] = i; g_nodes[i].value[1] = start; g_nodes[i].value[2] = start + (i == filled ? 8 * (1 + Random(3)) : 0); g_nodes[i].value[3] = start + 40; }
+        WANT(Row(self) == (filled == n)); if (g_bad) break;
     }
-    std::printf("0055e7f0_TEST PASS\n");
-    return 0;
+    printf(g_bad ? "0055e7f0_TEST FAIL\n" : "0055e7f0_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

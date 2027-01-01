@@ -21,7 +21,11 @@ class CCombatAbilityData { public:                     // Ego_r.pdb, 0x18 bytes
     void*  Anim;                                // +0x10 CDefString
     long   InterfaceType;                       // +0x14 ECombatAbilityInterfaceType
 };
+#define FABLE_RETAIL_STLP_MULTIMAP_BEGIN_END
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27   // the copy of _M_increment 0x004292C0 is size code
 #include "engine/CCountedPointer.h"
+#include "engine/ECombatAbilityDataType.h"
+#include "stlport/fable_map.h"
 class CCombatAbility { public:                         // Ego_r.pdb, 8 bytes
     long RepeatTimer;                           // +0x00
     long ActiveTimer;                           // +0x04
@@ -31,62 +35,8 @@ class CCombatAbility { public:                         // Ego_r.pdb, 8 bytes
         RepeatTimer = -1;
     }
 };
-struct _Rb_tree_node_base {
-    long                _M_color;               // +0x00
-    _Rb_tree_node_base* _M_parent;              // +0x04
-    _Rb_tree_node_base* _M_left;                // +0x08
-    _Rb_tree_node_base* _M_right;               // +0x0c
-};
-struct SCombatAbilityPair {                     // pair<CCountedPointer<CCombatAbilityData>, CCombatAbility>
-    CCountedPointer<CCombatAbilityData> first;  // +0x00
-    CCombatAbility                      second; // +0x08
-};
-struct SCombatAbilityValue {                    // pair<const ECombatAbilityDataType, SCombatAbilityPair>
-    long               first;                   // +0x00
-    SCombatAbilityPair second;                  // +0x04
-};
-struct _Rb_tree_node : _Rb_tree_node_base {
-    SCombatAbilityValue _M_value_field;         // +0x10
-};
-struct _Rb_global {                             // STLport 4.6 _Rb_global<bool> (tree.c), inlined
-    static _Rb_tree_node_base* _M_increment(_Rb_tree_node_base* _M_node)
-    {
-        if (_M_node->_M_right != 0) {
-            _M_node = _M_node->_M_right;
-            while (_M_node->_M_left != 0)
-                _M_node = _M_node->_M_left;
-        }
-        else {
-            _Rb_tree_node_base* y = _M_node->_M_parent;
-            while (_M_node == y->_M_right) {
-                _M_node = y;
-                y = y->_M_parent;
-            }
-            if (_M_node->_M_right != y)
-                _M_node = y;
-        }
-        return _M_node;
-    }
-};
-struct _Rb_tree_iterator {                      // STLport 4.x tree iterator: the node pointer
-    _Rb_tree_node_base* _M_node;
-    _Rb_tree_iterator() {}
-    _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
-    SCombatAbilityValue& operator*() const { return ((_Rb_tree_node*)_M_node)->_M_value_field; }
-    SCombatAbilityValue* operator->() const { return &(operator*()); }
-    void _M_increment() { _M_node = _Rb_global::_M_increment(_M_node); }
-    _Rb_tree_iterator& operator++() { _M_increment(); return *this; }
-    bool operator==(const _Rb_tree_iterator& o) const { return _M_node == o._M_node; }
-    bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
-};
-struct CCombatAbilityMap {                      // STLport multimap<ECombatAbilityDataType, SCombatAbilityPair>: 12 bytes
-    typedef _Rb_tree_iterator iterator;
-    _Rb_tree_node_base* _M_header;              // +0x00
-    unsigned long       _M_node_count;          // +0x04
-    unsigned long       _M_key_compare;         // +0x08 (empty less<>, padded)
-    iterator begin() { return iterator(_M_header->_M_left); }
-    iterator end() { return iterator(_M_header); }
-};
+typedef std::pair<CCountedPointer<CCombatAbilityData>, CCombatAbility> SCombatAbilityPair;
+typedef std::multimap<ECombatAbilityDataType, SCombatAbilityPair> CCombatAbilityMap;   // 12 bytes, as engine/CTCCombat.h has it
 
 class CCombatManager;
 class CThingCreatureBase;

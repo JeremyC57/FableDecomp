@@ -1,0 +1,4 @@
+address	name	evidence
+00477428	std::vector<float, std::allocator<float>>::vector	STLport 4.6 template text; the callers already use it; the compiled name of the row is ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z
+0051c110	std::vector<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc, std::allocator<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc>>::_M_insert_overflow	STLport 4.6 template text; the callers already use it; the compiled name of the row is ?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z
+00c3d090	CCodaContext::SetError	GameCODA 2.10 SDK CODAApi.lib, CodaContext.obj; the callers already use it; the compiled name of the row is ?SetError@CCodaContext@@QAEXH@Z

@@ -1,0 +1,13 @@
+00518c00 no-home debt copy changed: ??$_Construct@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YAXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU12@@Z
+00518c00 no-home debt copy changed: ??0?$CArray@J@@QAE@ABV0@@Z
+00518c00 no-home debt copy changed: ??0CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAE@ABU01@@Z
+00518c90 no-home debt copy changed: ??$_Construct@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YAXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU12@@Z
+00518c90 no-home debt copy changed: ??0?$CArray@J@@QAE@ABV0@@Z
+00518c90 no-home debt copy changed: ??0CSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAE@ABU01@@Z
+005a04f7 no-home debt copy changed: ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+009357f0 no-home debt copy changed: ?IsDead@CThing@@QBE_NXZ
+00afe4b0 no-home debt copy changed: ??$_Construct@V?$CArray@J@@V1@@std@@YIXPAV?$CArray@J@@ABV1@@Z
+00afe4b0 no-home debt copy changed: ??0?$CArray@J@@QAE@ABV0@@Z
+00afe5c0 no-home debt copy changed: ??$_Construct@V?$CArray@J@@V1@@std@@YIXPAV?$CArray@J@@ABV1@@Z
+00afe5c0 no-home debt copy changed: ??0?$CArray@J@@QAE@ABV0@@Z
+0059b79a no-home debt copy changed: ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z

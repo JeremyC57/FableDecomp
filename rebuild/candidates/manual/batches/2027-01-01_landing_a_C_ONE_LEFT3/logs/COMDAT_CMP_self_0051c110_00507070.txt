@@ -1,0 +1,14 @@
+selection	2	2	same
+size	224	231	DIFF
+value	0	0	same
+bytes	077d991f2e7be8b8012e462b4e958da9a60add15	586350e7acdde34806d2d71a59d2cf7d4e940ccc	DIFF
+relocs	8	8	DIFF
+  reloc	+30	type 20	_malloc
+  reloc	+4a	type 20	??$__uninitialized_copy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABU__false_type@0@@Z
+  reloc	+65	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+75	type 20	??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+  reloc	+8b	type 20	??$__uninitialized_fill_n@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@IU12@@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@IABU12@ABU__false_type@0@@Z
+  reloc	+a7	type 20	??$__uninitialized_copy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABU__false_type@0@@Z
+  reloc	+b8	type 20	??$__destroy_aux@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z
+  reloc	+c4	type 20	_free
+DIFFERENT

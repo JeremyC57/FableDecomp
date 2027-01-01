@@ -99,14 +99,14 @@ public:
 
 private:
     const CComboMultiplierData& GetActiveComboMultiplierData() const;   // 0x006D72D0
-public:
-    long GetExperiencePickupMultiplierForParam(float param) const
+    long GetExperiencePickupMultiplierForParam(float param) const   // ?GetExperiencePickupMultiplierForParam@CTCHeroExperience@@ABEJM@Z
     {
         long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
         if (multiplier < 1)
             multiplier = 1;
         return multiplier;
     }
+public:
     long GetExperiencePickUpMultiplier() const { return GetExperiencePickupMultiplierForParam(ExperienceMultiplierParam); }
     private:
     void OnComboMultiplierDecrease();

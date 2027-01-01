@@ -1,5 +1,6 @@
 // Leaf: ?_M_insert_overflow@?$vector@VCEnvironmentThemeSetDay@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemeSetDay@NEnvironmentInternal@@@std@@@std@@IAEXPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@ABV34@ABU__false_type@2@I_N@Z
 // Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #define FABLE_RETAIL_PALETTE_BUILD_PASS30
 #define FABLE_RETAIL_PALETTE_DAY_ASSIGNMENT

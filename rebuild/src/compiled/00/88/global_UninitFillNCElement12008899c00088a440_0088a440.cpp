@@ -1,5 +1,6 @@
 // Leaf: ??$uninitialized_fill_n@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@IV12@@std@@YIPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@IABV12@@Z
 // Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
 #define FABLE_RETAIL_PALETTE_BUILD_PASS30
 #define FABLE_RETAIL_PALETTE_DAY_ASSIGNMENT
 #define FABLE_RETAIL_PALETTE_MUTABLE_VECTOR_COPY_PASS30

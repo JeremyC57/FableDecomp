@@ -9,6 +9,9 @@
 using NEnvironmentInternal::CBlendedEnvironmentTheme;
 using NEnvironmentInternal::CEnvironmentThemeSetDay;
 
+// The row calls the copy constructor of its themes, 0x008899C0.
+template std::vector<CBlendedEnvironmentTheme>::vector(const std::vector<CBlendedEnvironmentTheme>&);
+
 typedef std::vector<CBlendedEnvironmentTheme> Themes;
 typedef std::vector<CEnvironmentThemeSetDay> Days;
 
