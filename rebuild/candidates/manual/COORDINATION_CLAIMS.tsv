@@ -6827,3 +6827,4 @@ date	account	item	kind	status	note
 2027-01-01	A	engine/CQ_HangingTreeGoodScript.h,engine/CTCHeroStats.h	naming	claimed	C_STRONG_1B (ED7): two guarded switches
 2027-01-01	A	00ba6240	naming	released	nothing to cure: GetBumpTexture is equal at the head
 2027-01-01	A	00ba48f0,00ba5260,00ba2350,00ba4a40,00b9e750,00b9e5b0,00b9d670,00ba9360,00ba95d0,00ba9830,00ba9a70,00ba9cb0,00ba1110	naming	claimed	C_STRONG_2 (ED7): the mesh unit in the row of 0x00BA5260; moved out of C_STRONG_1B
+2027-01-01	A	0057df85	naming	claimed	C_STRONG_1D (ED7): its copy of 0x005800D6 and four more
