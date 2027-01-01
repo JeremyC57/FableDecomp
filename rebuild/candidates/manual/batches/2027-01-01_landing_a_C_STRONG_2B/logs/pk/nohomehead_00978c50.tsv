@@ -1,0 +1,11 @@
+??$__copy_backward_ptrs@PAVCThing@@@std@@YAPAPAVCThing@@PAPAV1@00ABU__true_type@0@@Z
+??$copy_backward@PAPAVCThing@@PAPAV1@@std@@YAPAPAVCThing@@PAPAV1@00@Z
+??0C2DVector@@QAE@ABV0@@Z
+??0CThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xad76e580@@QAE@ABV01@@Z
+??0__true_type@std@@QAE@XZ
+?GetScore@CThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xad76e580@@QBEMPBVCThing@@@Z
+?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z
+?pow@@YAMMM@Z
+?sqrt@@YAMM@Z
+_powf
+_sqrtf

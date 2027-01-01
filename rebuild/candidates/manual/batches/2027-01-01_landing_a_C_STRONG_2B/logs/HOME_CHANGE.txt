@@ -1,0 +1,2 @@
+HOME_CHANGE 00978790 NODUPLICATES -> ANY, as measured (inline in the class: FableWin 02c16bc0, ai_state_group_creature_use_cover_base.hpp 88-120, used by two .cpp files)
+HOME_CHANGE 0097abf0 NODUPLICATES -> ANY, as measured (the same function in the other .cpp file: FableWin 02c1f1d0, ai_state_group_creature_use_cover_base.hpp 88-120)

@@ -1,312 +1,101 @@
-#include <cstdio>
+// Behaviour test for 0x0097AEE0, on the object of this row -- std::__unguarded_insertion_sort_aux
+// The row's object is called through ProcessCoverThingList, its one public function, so the real sort runs. Every comparison asks two things for their
+// position; the test supplies CThing::GetPos and writes down who is asked. The number of comparisons, their sequence and the final order must be those of
+// Fable.exe (0x0097AAE0, run in an emulator with the x87 unit at 53 bits, as CMainGameComponent::Update 0x00418289 sets it).
+// This row: the elements behind the first 16 (lists of more than 16).
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-#include <math.h>
+#include <float.h>
+extern "C" void __fastcall Process(void* group, int, void** things);
+#pragma comment(linker, "/alternatename:@Process@12=?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z")
+struct Position { float X, Y, Z; };
+struct Thing { void* unused; Position at; };
+static Thing g_creature, g_target, g_things[64]; static void* g_slots[64 + 32]; static void** const g_list = g_slots + 16;
+static int g_n, g_asked, g_fails, g_normalised; static unsigned long g_trace;
+static unsigned long Mix(unsigned long h, int v) { return ((h ^ (unsigned long)(v & 0xff)) * 16777619UL) & 0xffffffffUL; }
+static void Stop(const char* why) { printf("%s\n0097aee0_TEST FAIL\n", why); exit(1); }
+// CThing::GetPos
+extern "C" const Position* __fastcall AskPosition(Thing* thing, int)
+{
+    int who = thing == &g_creature ? -2 : thing == &g_target ? -1 : (int)(thing - g_things);
+    if (thing != &g_creature && thing != &g_target && (thing < g_things || thing >= g_things + g_n)) Stop("the sort left the list");
+    if (++g_asked > 20000) Stop("the sort does not end");
+    static const int first[3] = { -2, -1, -2 };                              // creature, target, creature
+    if (g_asked <= 3) { if (who != first[g_asked - 1]) Stop("wrong thing asked before the sort"); }
+    else { if (who < 0) Stop("the sort asked the creature or the target"); g_trace = Mix(g_trace, who); }
+    return &thing->at;
+}
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@AskPosition@8")
+// CBaseIntelligentPointer::GetPItem: the pointer at +4
+extern "C" void* __fastcall AskItem(void** pointer, int) { return pointer[1]; }
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@AskItem@8")
+// C2DVector::Normalise: the lists put the target two units away on an axis, so halving is exact
+extern "C" float* __fastcall Halve(float* v, int) { ++g_normalised; if (v[0] * v[0] + v[1] * v[1] != 4.0f) Stop("wrong direction"); v[0] *= 0.5f; v[1] *= 0.5f; return v; }
+#pragma comment(linker, "/alternatename:?Normalise@C2DVector@@QAEAAV1@XZ=@Halve@8")
 
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() : X(0), Y(0), Z(0) { }
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
-    C3DVector(const C3DVector& o) : X(o.X), Y(o.Y), Z(o.Z) { }
-    C3DVector operator-(const C3DVector& o) const { return C3DVector(X - o.X, Y - o.Y, Z - o.Z); }
-    float GetLengthSquared() const { return X * X + Y * Y + Z * Z; }
+static unsigned long g_seed;
+static int Next() { g_seed = g_seed * 1103515245UL + 12345UL; return (int)(g_seed >> 16 & 0x7fff); }
+static void Put(int i, float x, float y) { g_things[i].at.X = x; g_things[i].at.Y = y; g_things[i].at.Z = 0.0f; }
+// places on a half circle that drive the sort to its depth limit
+static const int g_places[48] = { 0, 20, 2, 21, 4, 22, 6, 23, 8, 24, 10, 25, 12, 26, 14, 27, 16, 28, 18, 29, 30, 31, 32, 33, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47 };
+// kind 0: anywhere, 1: pairs mirrored about the direction, 2: each place twice, 3: g_places
+static void Make(int kind, int n, unsigned long seed)
+{
+    static const float axis[4][2] = { { 1, 0 }, { 0, 1 }, { -1, 0 }, { 0, -1 } };
+    g_seed = seed; float x = (float)(Next() % 512), y = (float)(Next() % 512); const float* d = axis[Next() % 4];
+    memset(&g_creature, 0, sizeof g_creature); memset(&g_target, 0, sizeof g_target);
+    g_creature.at.X = x; g_creature.at.Y = y; g_creature.at.Z = 7.0f; g_target.at.X = x + 2 * d[0]; g_target.at.Y = y + 2 * d[1]; g_target.at.Z = -9.0f;
+    for (int i = 0; i < n;) {
+        if (kind == 3) { float r = g_places[i] / 32.0f; Put(i++, x + d[0] - d[1] * r, y + d[1] + d[0] * r); continue; }
+        float a = (Next() % 2560 - 1280) / 64.0f, b = (Next() % 2560 - 1280) / 64.0f; if (a == 0 && b == 0) a = 1.0f;
+        Put(i++, x + d[0] * a - d[1] * b, y + d[1] * a + d[0] * b);
+        if (kind == 1 && i < n) Put(i++, x + d[0] * a + d[1] * b, y + d[1] * a - d[0] * b);
+        if (kind == 2 && i < n) { Put(i, g_things[i - 1].at.X, g_things[i - 1].at.Y); ++i; }
+    }
+    g_n = n; for (int s = 0; s < 64 + 32; ++s) g_slots[s] = 0; for (int k = 0; k < n; ++k) g_list[k] = &g_things[k];
+}
+// kind, length, seed, comparisons, their sequence, the final order: Fable.exe
+static const struct { int kind, n, seed, compares; unsigned long trace, order; } g_want[] = {
+    { 0,  0, 100,   0, 0x811c9dc5, 0x811c9dc5 },
+    { 0,  1, 101,   0, 0x811c9dc5, 0x050c5d1f },
+    { 0,  2, 102,   2, 0x216c306d, 0x1076963a },
+    { 0,  3, 103,   4, 0x8e2991fa, 0x22ae7a28 },
+    { 0,  5, 105,   9, 0x673f7d9e, 0x1ad3ae5f },
+    { 0, 16, 116,  78, 0xf2aab4be, 0xb7eb74e3 },
+    { 0, 17, 117,  77, 0x9cce72d3, 0x186c43e1 },
+    { 0, 33, 133, 202, 0x0d960724, 0x0cfbaf37 },
+    { 0, 40, 140, 278, 0xa930aebe, 0xd1de89c1 },
+    { 0, 64, 164, 438, 0xbb15cdc8, 0xc86755df },
+    { 1,  2, 212,   2, 0x216c306d, 0x1076963a },
+    { 1,  8, 218,  23, 0xed887454, 0xec9f9aab },
+    { 1, 16, 226,  76, 0x1bae0a9c, 0x8415c935 },
+    { 1, 24, 234, 122, 0x3d7f4b2f, 0xabb97dcf },
+    { 1, 40, 250, 275, 0x32094398, 0x5c7dd4c3 },
+    { 2,  2, 222,   1, 0xeb741d64, 0xeb741d64 },
+    { 2,  8, 228,  21, 0x68f1b125, 0x88fe3179 },
+    { 2, 16, 236,  61, 0x0208e936, 0xd5db86b7 },
+    { 2, 24, 244, 114, 0x794242af, 0xfa4611c9 },
+    { 2, 40, 260, 291, 0x6a139075, 0xcd454e8f },
+    { 0, 18, 1043,  72, 0xbf82f92a, 0x81471208 },
+    { 3, 48,   7, 631, 0x160d5d33, 0xf203412f },
 };
-
-class CThing {
-public:
-    C3DVector Position;
-    const C3DVector& GetPosition() const { return Position; }
-};
-
-class C2DVector { public:
-    float X, Y;
-    C2DVector(float x, float y) : X(x), Y(y) { }
-    C2DVector(const C2DVector& o) : X(o.X), Y(o.Y) { }
-};
-
-// The in-direction-and-nearest heuristic: a sorts before b when its score is higher.
-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
-public:
-    C2DVector Pos;
-    C2DVector Dir;
-    CThingCompare_InDirectionOfAndNearestToHeuristicBitch(const C2DVector& pos, const C2DVector& dir) : Pos(pos), Dir(dir) { }
-    float GetScore(CThing* thing) const
-    {
-        const C3DVector& p = thing->GetPosition();
-        float dx = p.X - Pos.X;
-        float dy = p.Y - Pos.Y;
-        float dist = (float)sqrt((double)(dx * dx + dy * dy));
-        float inv = 1.0f / dist;
-        dx *= inv;
-        dy *= inv;
-        float along = dy * Dir.Y + dx * Dir.X;
-        return (float)pow((double)along, (double)(float)((int)dist / 4 * 2 + 1));
-    }
-    bool operator()(CThing* a, CThing* b) const
-    {
-        float scoreA = GetScore(a);
-        if (GetScore(b) < scoreA)
-            return true;
-        return false;
-    }
-};
-typedef CThingCompare_InDirectionOfAndNearestToHeuristicBitch TComp;
-static TComp MakeComp() { return TComp(C2DVector(0.0f, 0.0f), C2DVector(1.0f, 0.0f)); }
-
-namespace std {
-template <class _Iter> inline void iter_swap(_Iter __i1, _Iter __i2) { CThing* __tmp = *__i1; *__i1 = *__i2; *__i2 = __tmp; }
-
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp)
-{
-    _RandomAccessIter __next = __last;
-    --__next;
-    while (__comp(__val, *__next)) {
-        *__last = *__next;
-        __last = __next;
-        --__next;
-    }
-    *__last = __val;
-}
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __linear_insert(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __val, _Compare __comp)
-{
-    if (__comp(__val, *__first)) {
-        int __num = (int)((char*)__last - (char*)__first);
-        if (__num > 0)
-            memmove((char*)(__last + 1) - __num, __first, __num);
-        *__first = __val;
-    }
-    else
-        __unguarded_linear_insert(__last, __val, __comp);
-}
-template <class _RandomAccessIter, class _Compare>
-void __insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
-{
-    if (__first == __last) return;
-    for (_RandomAccessIter __i = __first + 1; __i != __last; ++__i)
-        __linear_insert(__first, __i, *__i, __comp);
-}
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __unguarded_insertion_sort_aux(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Compare __comp)
-{
-    for (_RandomAccessIter __i = __first; __i != __last; ++__i)
-        __unguarded_linear_insert(__i, _Tp(*__i), __comp);
-}
-template <class _RandomAccessIter, class _Compare>
-void __final_insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
-{
-    if (__last - __first > 16) {
-        __insertion_sort(__first, __first + 16, __comp);
-        __unguarded_insertion_sort_aux(__first + 16, __last, (CThing**)0, __comp);
-    }
-    else
-        __insertion_sort(__first, __last, __comp);
-}
-template <class _Tp, class _Compare>
-const _Tp& __median(const _Tp& __a, const _Tp& __b, const _Tp& __c, _Compare __comp)
-{
-    if (__comp(__a, __b))
-        if (__comp(__b, __c))
-            return __b;
-        else if (__comp(__a, __c))
-            return __c;
-        else
-            return __a;
-    else if (__comp(__a, __c))
-        return __a;
-    else if (__comp(__b, __c))
-        return __c;
-    else
-        return __b;
-}
-template <class _RandomAccessIter, class _Tp, class _Compare>
-_RandomAccessIter __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot, _Compare __comp)
-{
-    for (;;) {
-        while (__comp(*__first, __pivot))
-            ++__first;
-        --__last;
-        while (__comp(__pivot, *__last))
-            --__last;
-        if (!(__first < __last))
-            return __first;
-        iter_swap(__first, __last);
-        ++__first;
-    }
-}
-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
-void __push_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __topIndex, _Tp __val, _Compare __comp)
-{
-    _Distance __parent = (__holeIndex - 1) / 2;
-    while (__holeIndex > __topIndex && __comp(*(__first + __parent), __val)) {
-        *(__first + __holeIndex) = *(__first + __parent);
-        __holeIndex = __parent;
-        __parent = (__holeIndex - 1) / 2;
-    }
-    *(__first + __holeIndex) = __val;
-}
-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
-void __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val, _Compare __comp)
-{
-    _Distance __topIndex = __holeIndex;
-    _Distance __secondChild = 2 * __holeIndex + 2;
-    while (__secondChild < __len) {
-        if (__comp(*(__first + __secondChild), *(__first + (__secondChild - 1))))
-            __secondChild--;
-        *(__first + __holeIndex) = *(__first + __secondChild);
-        __holeIndex = __secondChild;
-        __secondChild = 2 * (__secondChild + 1);
-    }
-    if (__secondChild == __len) {
-        *(__first + __holeIndex) = *(__first + (__secondChild - 1));
-        __holeIndex = __secondChild - 1;
-    }
-    __push_heap(__first, __holeIndex, __topIndex, __val, __comp);
-}
-template <class _RandomAccessIterator, class _Compare, class _Tp, class _Distance>
-void __make_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp, _Tp*, _Distance*)
-{
-    if (__last - __first < 2) return;
-    _Distance __len = (_Distance)(__last - __first);
-    _Distance __parent = (__len - 2) / 2;
-    for (;;) {
-        __adjust_heap(__first, __parent, __len, _Tp(*(__first + __parent)), __comp);
-        if (__parent == 0) return;
-        __parent--;
-    }
-}
-template <class _RandomAccessIterator, class _Compare>
-void make_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
-{
-    __make_heap(__first, __last, __comp, (CThing**)0, (int*)0);
-}
-template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
-void __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result,
-                _Tp __val, _Compare __comp, _Distance*)
-{
-    *__result = *__first;
-    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
-}
-template <class _RandomAccessIterator, class _Compare>
-void pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
-{
-    __pop_heap(__first, __last - 1, __last - 1, (CThing*)(*(__last - 1)), __comp, (int*)0);
-}
-template <class _RandomAccessIterator, class _Compare>
-void sort_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
-{
-    while (__last - __first > 1)
-        pop_heap(__first, __last--, __comp);
-}
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Tp*, _Compare __comp)
-{
-    make_heap(__first, __middle, __comp);
-    for (_RandomAccessIter __i = __middle; __i < __last; ++__i)
-        if (__comp(*__i, *__first))
-            __pop_heap(__first, __middle, __i, _Tp(*__i), __comp, (int*)0);
-    sort_heap(__first, __middle, __comp);
-}
-template <class _Size>
-_Size __lg(_Size __n)
-{
-    _Size __k;
-    for (__k = 0; __n != 1; __n >>= 1) ++__k;
-    return __k;
-}
-template <class _RandomAccessIter, class _Tp, class _Size, class _Compare>
-void __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Size __depth_limit, _Compare __comp)
-{
-    while (__last - __first > 16) {
-        if (__depth_limit == 0) {
-            __partial_sort(__first, __last, __last, (_Tp*)0, __comp);
-            return;
-        }
-        --__depth_limit;
-        _RandomAccessIter __cut = __unguarded_partition(__first, __last,
-            _Tp(__median(*__first, *(__first + (__last - __first) / 2), *(__last - 1), __comp)), __comp);
-        __introsort_loop(__cut, __last, (_Tp*)0, __depth_limit, __comp);
-        __last = __cut;
-    }
-}
-template <class _RandomAccessIter, class _Compare>
-void sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
-{
-    if (__first != __last) {
-        __introsort_loop(__first, __last, (CThing**)0, __lg((int)(__last - __first)) * 2, __comp);
-        __final_insertion_sort(__first, __last, __comp);
-    }
-}
-} // namespace std
-
-// ---- checks ----
-template <class C> static bool IsSorted(CThing** v, int n, C comp)
-{
-    for (int i = 0; i + 1 < n; ++i)
-        if (comp(v[i + 1], v[i]))
-            return false;
-    return true;
-}
-template <class C> static bool IsHeap(CThing** v, int n, C comp)
-{
-    for (int i = 1; i < n; ++i)
-        if (comp(v[(i - 1) / 2], v[i]))
-            return false;
-    return true;
-}
-static bool SameSet(CThing** a, CThing** b, int n)
-{
-    for (int i = 0; i < n; ++i) {
-        int countA = 0, countB = 0;
-        for (int j = 0; j < n; ++j) {
-            if (a[j] == a[i]) ++countA;
-            if (b[j] == a[i]) ++countB;
-        }
-        if (countA != countB)
-            return false;
-    }
-    return true;
-}
-static const int N = 40;
-static CThing g_things[N];
-static void MakeThings()
-{
-    for (int i = 0; i < N; ++i) {
-        // scattered positions, all away from the origin, no two equal
-        float angle = (float)((i * 37) % 360) * 0.0174533f;
-        float radius = 2.0f + (float)((i * 13) % 41) * 0.5f;    // 41 is prime: every radius differs
-        g_things[i].Position = C3DVector(radius * (float)cos((double)angle), radius * (float)sin((double)angle), 0.0f);
-    }
-}
-static void Fill(CThing** v, int n)
-{
-    for (int i = 0; i < n; ++i)
-        v[i] = &g_things[(i * 7 + 3) % N];
-}
-static int Fail(const char* addr, const char* what)
-{
-    std::printf("%s_TEST FAIL (%s)\n", addr, what);
-    return 1;
-}
-
-
 int main()
 {
-    static const char* A = "0097aee0";
-    MakeThings();
-    TComp comp = MakeComp();
-
-    CThing* v[N]; Fill(v, N);
-    // put the best element first: it is the sentinel the unguarded inserts stop at
-    std::__insertion_sort(v, v + N, comp);
-    CThing* best = v[0];
-    Fill(v, N);
-    for (int i = 0; i < N; ++i) if (v[i] == best) { v[i] = v[0]; v[0] = best; break; }
-    CThing* before[N]; for (int i = 0; i < N; ++i) before[i] = v[i];
-    std::__unguarded_insertion_sort_aux(v + 1, v + N, (CThing**)0, comp);
-    if (!IsSorted(v, N, comp)) return Fail(A, "not sorted");
-    if (!SameSet(before, v, N)) return Fail(A, "permutation");
-
-    std::printf("0097aee0_TEST PASS\n");
-    return 0;
+    _controlfp(_PC_53, _MCW_PC);
+    for (int c = 0; c < (int)(sizeof g_want / sizeof g_want[0]); ++c) {
+        Make(g_want[c].kind, g_want[c].n, g_want[c].seed);
+        // the state group: its brain at +4, the brain's creature at +0x18; the pointer to the target at +0x14
+        void* brain[16] = { 0 }; void* group[16] = { 0 }; void* list[3] = { g_list, g_list + g_n, g_list + g_n };
+        brain[6] = &g_creature; group[1] = brain; group[6] = &g_target; g_asked = g_normalised = 0; g_trace = 2166136261UL;
+        Process(group, 0, list);
+        unsigned long order = 2166136261UL; bool whole = true; for (int i = 0; i < g_n; ++i) order = Mix(order, (int)((Thing*)g_list[i] - g_things));
+        for (int s = 0; s < 64 + 32; ++s) if ((s < 16 || s >= 16 + g_n) && g_slots[s]) whole = false;
+        int compares = (g_asked - 3) / 2;
+        if (!whole || g_normalised != 1 || compares != g_want[c].compares || g_trace != g_want[c].trace || order != g_want[c].order) {
+            ++g_fails; printf("list %d (kind %d, %d things): %d comparisons %08lx, order %08lx; expected %d %08lx %08lx\n", c, g_want[c].kind, g_n, compares, g_trace, order, g_want[c].compares, g_want[c].trace, g_want[c].order);
+        }
+    }
+    printf(g_fails ? "0097aee0_TEST FAIL\n" : "0097aee0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

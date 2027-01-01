@@ -338065,7 +338065,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/97/std_unguardedlinearinsert_009789b0.cpp'
         TestSource = '00/97/std_unguardedlinearinsert_009789b0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009789b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -338080,7 +338080,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/97/std_unguardedlinearinsert_0097ada0.cpp'
         TestSource = '00/97/std_unguardedlinearinsert_0097ada0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '0097ada0_TEST PASS'
     }
     [pscustomobject]@{

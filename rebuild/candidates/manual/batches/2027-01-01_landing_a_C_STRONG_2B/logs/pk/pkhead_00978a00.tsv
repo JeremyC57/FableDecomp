@@ -1,0 +1,7 @@
+# leaf ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3d243131@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3d243131@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	_powf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?pow@@YAMMM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	129	-	n	y	?GetScore@CThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3d243131@@QBEMPBVCThing@@@Z
+NEQ	NEQ	00978790	a	strong	51	286	y	y	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3d243131@@QBE_NPBVCThing@@0@Z

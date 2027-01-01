@@ -15,12 +15,35 @@
 // to be built in place in the argument area (else it is built in the frame and copied).
 // NF567 (2026-12-01, NF563-1 / RN563-1): moved onto engine/CAIStateGroup_CreatureAdvanceInCover.h (VIRTUAL_MODEL branch: the PDB public
 //   slot-22 override ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@...@Z, Ego_r + FableWin; was
-//   the row-local CThingVector stand-in) and the shared C2DVector / CAIBrain / CThing chain headers. The sort callee is the
-//   anonymous-namespace std::sort<CThing**, CThingCompare_InDirectionOfAndNearestToHeuristicBitch> instance, declaration only (stlport/fable_containers.h FABLE_RETAIL_STLP_SORT_FASTCALL; was the
-//   ?SortCoverThings@@ stand-in): its ?A0x token is this TU's own, which the tracker and pk_all --merge-anon merge with the sort row's
-//   self (naming_status.py 481-491). Comparator: the shared engine/CThingCompare_InDirectionOfAndNearestToHeuristicBitch.h (FableWin.pdb ctor opt-in, F567-1); name: Ego_r.pdb / FableWin.pdb (anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp).
+//   the row-local CThingVector stand-in) and the shared C2DVector / CAIBrain / CThing chain headers. The sort is this file's own: see the unit note.
+//   Comparator: the shared engine/CThingCompare_InDirectionOfAndNearestToHeuristicBitch.h (FableWin.pdb ctor opt-in, F567-1); name: Ego_r.pdb / FableWin.pdb (anonymous namespace of CAIStateGroup_CreatureAdvanceInCover.cpp).
 //   HP36 (F567-1, RN567-1): PTargetThing (+0x14) is read through its Ego_r.pdb type CIntelligentPointer<CThingCreatureBase>, declared by
 //   engine/CAIStateGroup_EnemyCreatureBase.h's new FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_TYPED_PTARGETTHING (no cast of the opaque member).
+// Unit of this file: CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList and the std::sort that only it calls. The comparison object lives in an unnamed namespace, so its sort and the
+//   helpers of the sort are private to one object; they have to stand where they are called from. Thin rows that include this file:
+//   0x00978790 0x00978920 0x009789B0 0x00978A00 0x00978A80 0x00978B00 0x00978B90 0x00978C50 0x00978D00 0x00978DA0 0x009792F0
+//   0x00979370 0x00979650 0x00979760 0x00979870
+// std::sort and its helpers out of line, as Fable.exe has them (STLport 4.6 _algo.c, _heap.c; the switches of the sort family 0x009328D0).
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
+#define FABLE_RETAIL_STLP_POP_HEAP_AUX_PASS22
+#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
+#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
+#define FABLE_RETAIL_STLP_INTROSORT_LOOP
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_FASTCALL_BODY
+#define FABLE_RETAIL_MINION_HEAP_ORIGINAL_ABI_PASS31
+#define FABLE_RETAIL_MINION_SORT_POINTER_TRAITS_PASS31
+#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -43,7 +66,6 @@
 #define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_TYPED_PTARGETTHING
 #define FABLE_RETAIL_CAISTATEGROUP_CREATUREUSECOVERBASE_VIRTUAL_MODEL
 #define FABLE_RETAIL_CAISTATEGROUP_CREATUREADVANCEINCOVER_VIRTUAL_MODEL
-#define FABLE_RETAIL_STLP_SORT_FASTCALL
 #define FABLE_RETAIL_CTHINGCOMPARE_INDIRECTIONOFANDNEARESTTOHEURISTICBITCH_CTOR
 #include <math.h>
 #include "rebuild_abi.h"
@@ -59,6 +81,7 @@
 #include "engine/CAIBrain.h"
 #include "engine/CAIStateGroup_CreatureAdvanceInCover.h"
 
+#pragma intrinsic(pow, sqrt)
 #include "engine/CThingCompare_InDirectionOfAndNearestToHeuristicBitch.h"
 
 void CAIStateGroup_CreatureAdvanceInCover::ProcessCoverThingList(std::vector<CThing*>& coverThings)

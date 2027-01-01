@@ -1,0 +1,13 @@
+# leaf ??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd5fd156e@@@std@@YIXPAPAVCThing@@0PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd5fd156e@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	_powf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?pow@@YAMMM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	129	-	n	y	?GetScore@CThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd5fd156e@@QBEMPBVCThing@@@Z
+NEQ	NEQ	0097abf0	a	strong	51	286	y	y	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd5fd156e@@QBE_NPBVCThing@@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd5fd156e@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$__copy_backward_ptrs@PAVCThing@@@std@@YAPAPAVCThing@@PAPAV1@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$copy_backward@PAPAVCThing@@PAPAV1@@std@@YAPAPAVCThing@@PAPAV1@00@Z

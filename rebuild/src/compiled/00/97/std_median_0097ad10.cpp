@@ -1,5 +1,5 @@
 // std::__median(CThing* const& a, CThing* const& b, CThing* const& c, CThingCompare_InDirectionOfAndNearestToHeuristicBitch comp) -- STLport median-of-three pivot choice of the take-cover candidates
-// Leaf: ??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@
+// Leaf: ??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x03435ae2@@@std@@YIABQAVCThing@@ABQAV1@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x03435ae2@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0097AD10, 132 bytes (+int3 pad to 144), `__fastcall` `ret 14h` (&a in ecx, &b in
 //   edx; &c and the 16-byte comparator by value on the stack); returns the chosen reference in eax.
 // Callee: (anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()(const CThing*, const CThing*) const 0x0097ABF0 (TakeCover's own copy).
@@ -9,38 +9,5 @@
 //   one instantiation. The manifest label "std_sort_Median3_HeuristicBitch_Variant" is descriptive.
 // Shape: STLport 4.6 _algo.c __median verbatim (nested if/else returning a, b or c); each compare pushes the two element
 //   values and calls the comparator out of line on `lea ecx,[esp+..]`, its own argument slot.
-class CThing;
-class C2DVector {                                   // Ego_r.pdb: X +0, Y +4
-public:
-    float X, Y;
-};
-namespace {
-// Ego_r.pdb: 16 bytes, in the anonymous namespace of CAIStateGroup_CreatureTakeCover.cpp (?A0xeaff0e08)
-class CThingCompare_InDirectionOfAndNearestToHeuristicBitch {
-public:
-    C2DVector Pos;                                  // +0x00
-    C2DVector Dir;                                  // +0x08
-    bool operator()(const CThing* a, const CThing* b) const;   // 0x0097ABF0
-};
-}
-
-namespace std {
-template <class _Tp, class _Compare>
-const _Tp& __fastcall __median(const _Tp& __a, const _Tp& __b, const _Tp& __c, _Compare __comp)
-{
-    if (__comp(__a, __b))
-        if (__comp(__b, __c))
-            return __b;
-        else if (__comp(__a, __c))
-            return __c;
-        else
-            return __a;
-    else if (__comp(__a, __c))
-        return __a;
-    else if (__comp(__b, __c))
-        return __c;
-    else
-        return __b;
-}
-template CThing* const& __fastcall __median<CThing*, CThingCompare_InDirectionOfAndNearestToHeuristicBitch >(CThing* const&, CThing* const&, CThing* const&, CThingCompare_InDirectionOfAndNearestToHeuristicBitch);
-}
+// Option S thin row: the function is instantiated by ProcessCoverThingList, in the unit 0x0097AAE0 included below; no code of its own.
+#include "../src/compiled/00/97/CAIStateGroupCreatureTakeCover_ProcessCoverThingList_0097aae0.cpp"

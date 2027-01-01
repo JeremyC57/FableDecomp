@@ -1,0 +1,10 @@
+# leaf ??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x08fa9d50@@@std@@YIXPAPAVCThing@@00HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x08fa9d50@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	_powf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?pow@@YAMMM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	129	-	n	n	?GetScore@CThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x08fa9d50@@QBEMPBVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	51	-	n	n	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x08fa9d50@@QBE_NPBVCThing@@0@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x08fa9d50@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??$partial_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x08fa9d50@@@std@@YAXPAPAVCThing@@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x08fa9d50@@@Z

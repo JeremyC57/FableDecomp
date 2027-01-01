@@ -1,0 +1,10 @@
+??0C2DVector@@QAE@ABVC3DVector@@@Z
+??0C2DVector@@QAE@MM@Z
+??GC2DVector@@QBE?AV0@ABV0@@Z
+??XC2DVector@@QAEABV0@M@Z
+?Dot@C2DVector@@QBEMABV1@@Z
+?GetMagnitude@C2DVector@@QBEMXZ
+?GetWeightFromParams@CThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa70a6259@@QBEMMM@Z
+?pow@@YAMMM@Z
+_powf
+_sqrtf

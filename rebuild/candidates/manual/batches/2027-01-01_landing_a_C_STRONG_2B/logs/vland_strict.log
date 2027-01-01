@@ -1,0 +1,80 @@
+addr       parity           behav  name
+00978790   RELOCATION_MATCH PASS   operator()
+0097abf0   RELOCATION_MATCH PASS   operator()
+00978a00   WARN STANDIN_LEAF ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x130e808b@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x130e808b@@@Z (catalog _Push_heap<float*,int,float,std::_Push_heap<float*,int,float,std::less<float>_>; names another function)
+00978a00   RELOCATION_MATCH PASS   less<float>_>
+00978b90   WARN RELOC_NAME: ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x86f897e1@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x86f897e1@@@Z -> 00978a00 labelled '_Push_heap<float*,int,float,std::_Push_heap<float*,int,float,std::less<float>_>'
+00978b90   RELOCATION_MATCH PASS   __adjust_heap
+00978da0   RELOCATION_MATCH PASS   __insertion_sort
+00979650   RELOCATION_MATCH PASS   __partial_sort
+0097ad10   RELOCATION_MATCH PASS   __median
+0097ae60   RELOCATION_MATCH PASS   __unguarded_partition
+0097b030   WARN RELOC_NAME: ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3ec4c869@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3ec4c869@@@Z -> 0097ada0 labelled '_global::std_sort_SiftUp_HeuristicBitch_Variant'
+0097b030   RELOCATION_MATCH PASS   __linear_insert
+0097b240   RELOCATION_MATCH PASS   __final_insertion_sort
+0097b4e0   RELOCATION_MATCH PASS   __introsort_loop
+
+WINS: 11
+  00978790 RELOCATION_MATCH (anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch::??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x33471b5a@@QBE_NPBVCThing@@0@Z
+  0097abf0 RELOCATION_MATCH (anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch::??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x04e8aa7d@@QBE_NPBVCThing@@0@Z
+  00978a00 RELOCATION_MATCH std::??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x8c8caba7@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x8c8caba7@@@Z
+  00978b90 RELOCATION_MATCH std::??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x61bb7add@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x61bb7add@@@Z
+  00978da0 RELOCATION_MATCH std::??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xef3111b1@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xef3111b1@@@Z
+  00979650 RELOCATION_MATCH std::??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x69a281a9@@@std@@YIXPAPAVCThing@@000VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x69a281a9@@@Z
+  0097ad10 RELOCATION_MATCH std::??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x03435ae2@@@std@@YIABQAVCThing@@ABQAV1@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x03435ae2@@@Z
+  0097ae60 RELOCATION_MATCH std::??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf9531df4@@@std@@YIPAPAVCThing@@PAPAV1@0PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf9531df4@@@Z
+  0097b030 RELOCATION_MATCH std::??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd9872555@@@std@@YIXPAPAVCThing@@0PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd9872555@@@Z
+  0097b240 RELOCATION_MATCH std::??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3361510c@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3361510c@@@Z
+  0097b4e0 RELOCATION_MATCH std::??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb1a95475@@@std@@YIXPAPAVCThing@@00HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb1a95475@@@Z
+addr       parity           behav  name
+00979260   RELOCATION_MATCH PASS   ProcessCoverThingList
+00978920   RELOCATION_MATCH PASS   __median
+00978a80   RELOCATION_MATCH PASS   __unguarded_partition
+00978c50   WARN RELOC_NAME: ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xad76e580@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xad76e580@@@Z -> 009789b0 labelled '_global::std_sort_SiftUp_HeuristicBitch'
+00978c50   RELOCATION_MATCH PASS   __linear_insert
+009792f0   RELOCATION_MATCH PASS   __final_insertion_sort
+00979760   RELOCATION_MATCH PASS   __introsort_loop
+0097ada0   WARN STANDIN_LEAF ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xfe0f1a2d@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xfe0f1a2d@@@Z (catalog _global::std_sort_SiftUp_HeuristicBitch_Variant; names another function)
+0097ada0   RELOCATION_MATCH PASS   std_sort_SiftUp_HeuristicBitch_Variant
+0097aee0   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+0097b0e0   RELOCATION_MATCH PASS   __make_heap
+0097b2c0   RELOCATION_MATCH PASS   sort_heap
+0097b660   RELOCATION_MATCH PASS   sort
+
+WINS: 11
+  00979260 RELOCATION_MATCH CAIStateGroup_CreatureAdvanceInCover::?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  00978920 RELOCATION_MATCH std::??$__median@PAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xceb60299@@@std@@YIABQAVCThing@@ABQAV1@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xceb60299@@@Z
+  00978a80 RELOCATION_MATCH std::??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf0109987@@@std@@YIPAPAVCThing@@PAPAV1@0PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf0109987@@@Z
+  00978c50 RELOCATION_MATCH std::??$__linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x7655ebb4@@@std@@YIXPAPAVCThing@@0PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x7655ebb4@@@Z
+  009792f0 RELOCATION_MATCH std::??$__final_insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe40e6d10@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe40e6d10@@@Z
+  00979760 RELOCATION_MATCH std::??$__introsort_loop@PAPAVCThing@@PAV1@HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x06ee0713@@@std@@YIXPAPAVCThing@@00HVCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x06ee0713@@@Z
+  0097ada0 RELOCATION_MATCH std::??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x194cf711@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x194cf711@@@Z
+  0097aee0 RELOCATION_MATCH std::??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x369f7140@@@std@@YIXPAPAVCThing@@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x369f7140@@@Z
+  0097b0e0 RELOCATION_MATCH std::??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3e2abb50@@PAV1@H@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3e2abb50@@0PAH@Z
+  0097b2c0 RELOCATION_MATCH std::??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x55911f1c@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x55911f1c@@@Z
+  0097b660 RELOCATION_MATCH std::??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xacdd8a63@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xacdd8a63@@@Z
+addr       parity           behav  name
+0097aae0   RELOCATION_MATCH PASS   ProcessCoverThingList
+009789b0   WARN STANDIN_LEAF ??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xc279ce76@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xc279ce76@@@Z (catalog _global::std_sort_SiftUp_HeuristicBitch; names another function)
+009789b0   RELOCATION_MATCH PASS   std_sort_SiftUp_HeuristicBitch
+00978b00   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+00978d00   RELOCATION_MATCH PASS   __make_heap
+00979370   RELOCATION_MATCH PASS   sort_heap
+00979870   RELOCATION_MATCH PASS   sort
+0097adf0   RELOCATION_MATCH PASS   CThingCompare_InDirectionOfAndNearestToHeuristicBitch>
+0097af70   WARN RELOC_NAME: ??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb3dbf09a@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb3dbf09a@@@Z -> 0097adf0 labelled 'std::__push_heap<CThing**,int,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>'
+0097af70   RELOCATION_MATCH PASS   __adjust_heap
+0097b180   RELOCATION_MATCH PASS   __insertion_sort
+0097b320   RELOCATION_MATCH PASS   __partial_sort
+
+WINS: 10
+  0097aae0 RELOCATION_MATCH CAIStateGroup_CreatureTakeCover::?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  009789b0 RELOCATION_MATCH std::??$__unguarded_linear_insert@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x195ac042@@@std@@YIXPAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x195ac042@@@Z
+  00978b00 RELOCATION_MATCH std::??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd8dbbdf0@@@std@@YIXPAPAVCThing@@00VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd8dbbdf0@@@Z
+  00978d00 RELOCATION_MATCH std::??$__make_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x30c2494f@@PAV1@H@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x30c2494f@@0PAH@Z
+  00979370 RELOCATION_MATCH std::??$sort_heap@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xbd12911b@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xbd12911b@@@Z
+  00979870 RELOCATION_MATCH std::??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa4711577@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa4711577@@@Z
+  0097adf0 RELOCATION_MATCH std::??$__push_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1d72d2e2@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1d72d2e2@@@Z
+  0097af70 RELOCATION_MATCH std::??$__adjust_heap@PAPAVCThing@@HPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa51b9186@@@std@@YIXPAPAVCThing@@HHPAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa51b9186@@@Z
+  0097b180 RELOCATION_MATCH std::??$__insertion_sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb29657df@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb29657df@@@Z
+  0097b320 RELOCATION_MATCH std::??$__partial_sort@PAPAVCThing@@PAV1@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0c8de317@@@std@@YIXPAPAVCThing@@000VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0c8de317@@@Z
