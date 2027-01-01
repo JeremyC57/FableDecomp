@@ -1,0 +1,2 @@
+00aed2f0.obj : error LNK2005: "public: float __thiscall NParticleEngine::CParticleEmitter::GetFadeAlpha(float)const " (?GetFadeAlpha@CParticleEmitter@NParticleEngine@@QBEMM@Z) already defined in 00aecd70.obj
+00b81640.obj : error LNK2005: "protected: float __thiscall CEngineClothSimulationMeshBase::CalculateFadeOut(class C3DVector const &)const " (?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z) already defined in 00b814b0.obj

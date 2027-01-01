@@ -61,6 +61,7 @@ class CIEngine;
 class C2DBoxI { public: long X0, Y0, X1, Y1; };
 class CEngineManager : public CTBaseSingleton<CEngineManager> { public:
     CEngineManager();
+    virtual ~CEngineManager();                           // 0x00436FCF
     std::list<CIEngine*>    Engines;                     // +0x04
     std::vector<C2DBoxI>    ChangedAreas;                // +0x08
 };

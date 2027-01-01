@@ -1,0 +1,3 @@
+HEAD	007100a0 (pickany) v 0x0070BFC0 (strong): ?SetAlpha@CAnimSet@@QAEXM@Z
+HEAD	00b814b0 (strong) v 0x00B806E0 (strong): ?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z
+HEAD	00b81640 (strong) v 0x00B806E0 (strong): ?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z

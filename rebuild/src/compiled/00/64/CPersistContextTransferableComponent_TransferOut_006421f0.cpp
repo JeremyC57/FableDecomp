@@ -8,20 +8,18 @@
 // CPersistContext_TransferableComponent<CRGBColour>::TransferIn 0x006421C0 (PDB-named); the bodies are byte twins
 // apart from the callee, and 0x009E8110 is the manifest's CPersistTraits<CRGBColour>::TransferOut.
 // Shape: the landed TransferIn's -- the traits object in the `push ecx` frame slot, its inline default constructor
-// assigning A first and then R, G, B (`xor al,al` ; +2, +1, +0 stores, the 0xFF alpha store scheduled after the
-// argument pushes).
+// calling the three-channel constructor of the shared CRGBColour (`xor al,al` ; +2, +1, +0 stores, the 0xFF alpha store
+// scheduled after the argument pushes).
 class CPersistContext;
 class CStringParser;
 class CCharString;
 
-class CRGBColour {
-public:
-    unsigned char B, G, R, A;
-    CRGBColour() { A = 255; R = 0; G = 0; B = 0; }
-};
+#define FABLE_RETAIL_CRGBCOLOUR
+#include "engine/CRGBColour.h"                                                     // CRGBColour() 0x004048E0 sets nothing; the three-channel constructor sets A = 255
 
 template <class T> struct CPersistTraits {
     T DefaultVal;
+    CPersistTraits() : DefaultVal(0, 0, 0) { }                                 // FableWin.pdb ??0?$CPersistTraits@VCRGBColour@@@@QAE@XZ
     void TransferOut(CPersistContext& context, CCharString& out, T& value);   // 0x009E8110 for CRGBColour
 };
 

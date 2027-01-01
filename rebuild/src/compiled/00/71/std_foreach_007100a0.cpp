@@ -16,6 +16,10 @@ public:
     float m_previousAlpha;                        // +0x30
     void SetAlpha(float alpha)
     {
+        if (alpha < 0.0f)
+            alpha = 0.0f;
+        else if (alpha > 1.0f)
+            alpha = 1.0f;
         m_previousAlpha = m_alpha;
         m_alpha = alpha;
     }
@@ -27,12 +31,7 @@ public:
     CMultiplyAnimSetAlphaBy(float factor) : m_factor(factor) {}
     void operator()(CAnimSet& set) const
     {
-        float alpha = set.m_alpha * m_factor;
-        if (alpha < 0.0f)
-            alpha = 0.0f;
-        else if (alpha > 1.0f)
-            alpha = 1.0f;
-        set.SetAlpha(alpha);
+        set.SetAlpha(set.m_alpha * m_factor);
     }
 };
 }

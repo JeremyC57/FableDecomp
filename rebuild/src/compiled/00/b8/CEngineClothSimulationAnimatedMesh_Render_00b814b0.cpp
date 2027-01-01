@@ -13,8 +13,8 @@
 //   (FableWin `?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEPBVC3DVector@@ABVC3DMesh2@@@Z`), the 11-argument
 //   CParticleProgram::PrepareForRendering 0x00AE1260 (FableWin, simulation by reference), CEngineClothRenderer::RenderClothPrimitive
 //   0x00BB3E80 (FableWin/Ego_r).
-// Inlines (FableWin.pdb names): CMatrix3x4::operator*(const C3DVector&) const for the centre (the operator form is what gives
-//   retail's x87 term order; the same sum written out in a C3DVector constructor schedules the X term first),
+// Inlines (FableWin.pdb names): CMatrix3x4::TransformPoint(const C3DVector&, C3DVector&) const of engine/CMatrix3x4.h for the centre (the row sums with the translation;
+//   the member operator* 0x00A56530 is another function: the columns, without the translation),
 //   CParticleProgram::GetVertexPositionCount() = InitialSimulation.GetParticleCount() + NonSimCount (Size read first),
 //   CEngineClothSimulationAnimatedMesh::GetOwner().
 // Globals: 0x01436E80 the engine primitive renderer (BlockOnLoad +0x04, ClothRenderer +0x2F0; spelling NEngineInternal::GPPrimitiveRenderer
@@ -38,18 +38,8 @@ class CMatrix4x4;
 class C3DMesh2;
 class C3DAnimationBlendState;
 class C3DAnimationManager;
-class CMatrix3x4 { public:
-    float E11, E12, E13;
-    float E21, E22, E23;
-    float E31, E32, E33;
-    float E41, E42, E43;
-    C3DVector operator*(const C3DVector& v) const    // FableWin.pdb ??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z (inline here)
-    {
-        return C3DVector(v.X * E11 + v.Y * E21 + v.Z * E31 + E41,
-                         v.X * E12 + v.Y * E22 + v.Z * E32 + E42,
-                         v.X * E13 + v.Y * E23 + v.Z * E33 + E43);
-    }
-};
+#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMPOINT_SOURCE_DEST_SUMS
+#include "engine/CMatrix3x4.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CArray.h"
 class CParticleSimulation { public:                        // Ego_r.pdb, retail 0x80 bytes (landed 0x00AE1600 model)
@@ -195,7 +185,9 @@ void CEngineClothSimulationAnimatedMesh::Render(const C3DPrimitive2& primitive, 
         const C3DClothPrimitive* clothPrimitive = primitive.ClothPrimitives[i].Get();
         CParticleSimulation* simulation = ParticleSims[i].Get();
         C3DVector centre = MeshInfo->BoundingSphere.Center;
-        float fade = CalculateFadeOut(transform * centre);
+        C3DVector position;
+        transform.TransformPoint(centre, position);
+        float fade = CalculateFadeOut(position);
         CParticleProgram* program = clothPrimitive->ParticleProgram.Get();
         C4DVector* buffer = NEngineInternal::GPPrimitiveRenderer->ClothRenderer->GetPositionBuffer(program->GetVertexPositionCount());
         program->PrepareForRendering(buffer, *simulation, blend, fade, blendState1, blendState2, blend, GetOwner()->MeshInfo->GetAnimationManager(),

@@ -27,6 +27,7 @@ template <class _It, class _Cmp> void __fastcall sort_heap(_It, _It, _Cmp);
 class CCharString { public:
     void* m_pData;
     CCharString(const CCharString& other);             // 0x0099EC30
+    ~CCharString();                                    // 0x0099EAE0
 };
 class CDefClassBase;
 class CDefinitionManager { public:

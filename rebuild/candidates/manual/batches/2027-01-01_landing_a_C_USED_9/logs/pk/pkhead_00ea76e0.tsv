@@ -1,0 +1,12 @@
+# leaf ??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CQuestScriptObject@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?_M_empty_initialize@?$CRetailMap@$0BI@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$_Rb_tree_base@$0BI@@@QAE@XZ
+EQ	EQ	006e7b40	b,c	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+EQ	EQ	004aa840	b,c	pickany	66	66	n	y	??1CScriptThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$CRetailMap@$0BI@@@QAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NEQ	NEQ	00ea86c0	b,c	pickany	40	48	n	y	??_GCV_MazeResearchScript@NScript@@UAEPAXI@Z

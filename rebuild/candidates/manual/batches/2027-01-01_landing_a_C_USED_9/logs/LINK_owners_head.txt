@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00aed2f0.obj : error LNK2005: "public: float __thiscall NParticleEngine::CParticleEmitter::GetFadeAlpha(float)const " (?GetFadeAlpha@CParticleEmitter@NParticleEngine@@QBEMM@Z) already defined in 00aecd70.obj
+00b81640.obj : error LNK2005: "protected: float __thiscall CEngineClothSimulationMeshBase::CalculateFadeOut(class C3DVector const &)const " (?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z) already defined in 00b814b0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_USED_9\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
