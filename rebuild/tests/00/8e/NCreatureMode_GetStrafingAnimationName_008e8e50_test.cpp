@@ -12,6 +12,7 @@
 namespace NCreatureMode {
 CCharString FABLE_FASTCALL GetStrafingAnimationName(const C3DVector&, const C3DVector&, EMovementType);
 }
+#include "engine/EPlayerMode.h"
 #else
 #include "008e8e50.cpp"
 #endif
@@ -87,6 +88,25 @@ static void exercise(C3DVector velocity, C3DVector facing, EMovementType mode) {
     ++cases;
     ++counts[expected];
 }
+// The overload for a CThing, 0x008E8FF0, stands in the same object. It needs these two functions; they are models here.
+class CPlayer { public: EPlayerMode GetCurrentMode() const; };
+class CThing { public: const CPlayer& PeekPlayer() const; };
+namespace NCreatureMode { CCharString FABLE_FASTCALL GetStrafingAnimationName(const CThing&, EMovementType); }
+static long player; static int playerMode, playerAsked;
+EPlayerMode CPlayer::GetCurrentMode() const { if ((const void*)this != &player) abort(); ++playerAsked; return (EPlayerMode)playerMode; }
+const CPlayer& CThing::PeekPlayer() const { return *(const CPlayer*)&player; }
+static float facingOfThing[3];
+static float* __fastcall GetFacing(void*, int, float* result) { for (int i = 0; i < 3; ++i) result[i] = facingOfThing[i]; return result; }
+// The place now less the place before, the facing of slot 70, and the idle name for a player in mode 0x19.
+static void exerciseThing(float dx, float dy, float dz, unsigned char type, int mode, int expected)
+{
+    void* table[71]; memset(table, 0, sizeof table); table[70] = (void*)&GetFacing;
+    unsigned char thing[0x64]; float physics[9]; memset(thing, 0xCD, sizeof thing); memset(physics, 0xCD, sizeof physics);
+    *(void***)physics = table; physics[6] = 1; physics[7] = 2; physics[8] = 4; physics[3] = 1 + dx; physics[4] = 2 + dy; physics[5] = 4 + dz;       // +0x18 before, +0x0C now
+    thing[0x10] = type; *(float**)(thing + 0x60) = physics; facingOfThing[0] = 0; facingOfThing[1] = 2; facingOfThing[2] = 0; playerMode = mode; playerAsked = 0;
+    CCharString result = NCreatureMode::GetStrafingAnimationName(*(const CThing*)thing, EMovementType(0));
+    if (strcmp(texts[slot(&result)], names[expected]) || playerAsked != (type == 2)) { fprintf(stderr, "thing: expected %s got %s\n", names[expected], texts[slot(&result)]); exit(1); }
+}
 #ifdef FABLE_TEST_THING_CALLER
 extern "C" void ExerciseThingCaller();
 extern "C" void CheckCallerResult(const CCharString& result,unsigned id) {
@@ -108,6 +128,8 @@ int main() {
     ExerciseThingCaller();
     puts("2048 native thing/physics dispatches through slot 70");
 #endif
+    exerciseThing(0, 1, 0, 1, 0x19, 1); exerciseThing(0, -1, 0, 1, 0, 2); exerciseThing(-1, 0, 0, 1, 0, 3); exerciseThing(1, 0, 0, 1, 0, 4); exerciseThing(0, 0, 0, 1, 0, 0);
+    exerciseThing(0, 1, 0, 2, 0x19, 0); exerciseThing(0, 1, 0, 2, 0x18, 1); exerciseThing(0, 0, 3, 2, 3, 4);
     puts("008e8e50_TEST PASS");   // C32X port: the repo pass line
     return 0;
 }

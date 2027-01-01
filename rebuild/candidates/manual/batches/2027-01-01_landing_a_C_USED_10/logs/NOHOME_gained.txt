@@ -1,0 +1,6 @@
+008e8e50	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+008e8ff0	??0C3DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+008e8ff0	??TC3DVector@@QBE?BV0@ABV0@@Z	listed: unbooked, unreached
+008e8ff0	?GFRoot@@YIMM@Z	listed: unbooked, unreached
+008e8ff0	?GetAccurateMagnitude@C3DVector@@QBEMXZ	listed: unbooked, unreached
+008e8ff0	?IsNonZero@C3DVector@@QBE_NXZ	listed: unbooked, unreached

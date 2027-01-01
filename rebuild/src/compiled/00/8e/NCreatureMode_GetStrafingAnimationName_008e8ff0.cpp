@@ -20,12 +20,15 @@
 #include "rebuild_abi.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_C3DVECTOR
-#include "fable_string.h"
-#include "engine/C3DVector.h"
+#define FABLE_RETAIL_C3DVECTOR_CROSS_OPERATOR_PASS29
+#define FABLE_RETAIL_C3DVECTOR_ORIGINAL_GROUPED_CROSS_PASS22
+#define FABLE_RETAIL_C3DVECTOR_CROSS_GROUP_LEADING_PRODUCTS
+#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ORIGINAL_YXZ
+#define FABLE_RETAIL_C3DVECTOR_ACCURATE_MAGNITUDE
+#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
+#define FABLE_RETAIL_NCREATUREMODE_STRAFING_NAME_PASS32
+#include "engine/NCreatureMode_CModeStrafe.h"                  // GetStrafingAnimationName(const C3DVector&, const C3DVector&, EMovementType) 0x008E8E50
 #include "engine/EPlayerMode.h"
-#include <math.h>
-
-enum EMovementType { MOVEMENT_TYPE_0 };
 
 class CTCPhysicsBase {
 public:
@@ -120,34 +123,6 @@ public:
 };
 
 namespace NCreatureMode {
-// 0x008E8E50 (FableWin.pdb / Ego_r.pdb ?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z):
-// the strafe animation for a movement delta seen from a facing: idle below 0.005 units, else forward / back when the
-// flattened direction lies within 45 degrees of the flattened facing, left / right otherwise. Retail's own logic, out of
-// line (auto_inline off) as in retail.
-#pragma auto_inline(off)
-CCharString FABLE_FASTCALL GetStrafingAnimationName(const C3DVector& movement, const C3DVector& facing,
-                                                EMovementType movementType)
-{
-    float speed = movement.GetMagnitude();
-    C3DVector direction(movement.X, movement.Y, 0.0f);
-    if (speed > DELTA_NOTIONAL_ZERO)
-        direction /= speed;
-    C3DVector flatFacing(facing.X, facing.Y, 0.0f);
-    if (flatFacing.IsNonZero())
-        flatFacing.AccurateNormalise();                           // 0x00A14440
-    float side = direction.X * flatFacing.Y - direction.Y * flatFacing.X;
-    float forward = direction.Dot(flatFacing);
-    CCharString name("STRAFE_IDLE");
-    if (speed > 0.005f) {
-        if (fabs(forward) > 1.0f / sqrt(2.0))
-            name = forward < 0.0f ? "STRAFE_MOVEMENT_BACK" : "STRAFE_MOVEMENT_FORWARD";
-        else
-            name = side < 0.0f ? "STRAFE_MOVEMENT_LEFT" : "STRAFE_MOVEMENT_RIGHT";
-    }
-    return name;
-}
-#pragma auto_inline(on)
-
 CCharString FABLE_FASTCALL GetStrafingAnimationName(const CThing& thing, EMovementType movementType)
 {
     if (thing.ThingType == 2 && thing.PeekPlayer().GetCurrentMode() == 0x19)

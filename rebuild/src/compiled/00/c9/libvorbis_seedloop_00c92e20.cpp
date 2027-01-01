@@ -19,7 +19,7 @@ typedef struct vorbis_look_psy {
     long firstoc; long shiftoc; int eighth_octave_lines; int total_octave_lines; long rate;
 } vorbis_look_psy;
 #ifndef P_LEVEL_0
-#define P_LEVEL_0 30.f
+#define P_LEVEL_0 30.
 #endif
 #ifndef P_LEVELS
 #define P_LEVELS 8

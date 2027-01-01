@@ -1,0 +1,23 @@
+addr       parity           behav  name
+008e8e50   RELOCATION_MATCH PASS   GetStrafingAnimationName
+00c93e30   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c93e30   RELOCATION_MATCH PASS   _vp_tonemask
+
+WINS: 2
+  008e8e50 RELOCATION_MATCH NCreatureMode::?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z
+  00c93e30 RELOCATION_MATCH libvorbis::@_vp_tonemask@20
+addr       parity           behav  name
+00c92e20   RELOCATION_MATCH PASS   seed_loop
+00c9c620   RELOCATION_MATCH PASS   mdct_backward
+
+WINS: 2
+  00c92e20 RELOCATION_MATCH libvorbis::_seed_loop@24
+  00c9c620 RELOCATION_MATCH libvorbis::@mdct_backward@12
+addr       parity           behav  name
+00c93080   RELOCATION_MATCH PASS   max_seeds
+00c9c870   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c9c870   RELOCATION_MATCH PASS   mdct_forward
+
+WINS: 2
+  00c93080 RELOCATION_MATCH libvorbis::_max_seeds@12
+  00c9c870 RELOCATION_MATCH libvorbis::@mdct_forward@12

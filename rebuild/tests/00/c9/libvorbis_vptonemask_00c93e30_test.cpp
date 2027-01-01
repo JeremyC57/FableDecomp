@@ -38,7 +38,7 @@ static void seed_curve(float *seed,
   int seedptr;
   const float *posts,*curve;
 
-  int choice=(int)((amp+dBoffset-P_LEVEL_0)*.1);
+  int choice=(int)((amp+dBoffset-P_LEVEL_0)*.1f);                        // 0.1f: the constant at 0x01238B48 is 3FB99999A0000000
   choice=max(choice,0);
   choice=min(choice,P_LEVELS-1);
   posts=curves[choice];
@@ -208,8 +208,34 @@ static void _vp_tonemask(vorbis_look_psy *p,
 
 static bool near_(float a, float b) { float d = a - b; return d < 0.001f && d > -0.001f; }
 
+// The row's own object, with seed_curve, seed_loop, seed_chase and max_seeds, statics of the same file.
+extern "C" void __fastcall RowToneMask(vorbis_look_psy* p, float* logfft, float* logmask, float global_specmax, float local_specmax);
+#pragma comment(linker, "/alternatename:@RowToneMask@20=@_vp_tonemask@20")
+// Which of the eight curves is taken: (amp + dBoffset - 30) * 0.1f, cut to a whole number. 40 - 0.0000001 - 30 is just below 10: 0.1f, which is a little more
+// than 0.1, gives curve 1, and 0.1 would give curve 0. Curve l takes l + 1 from the first bin and 2 * (l + 1) from the second.
+static bool CurveIsRight(void (__fastcall* mask)(vorbis_look_psy*, float*, float*, float, float), float amp, float specmax, int level)
+{
+    static vorbis_info_psy vi; static float ath[4]; static long octave[4] = { 4, 6, 8, 10 }; static float posts[P_LEVELS][20]; static const float* levels[P_LEVELS]; static const float** bands[P_BANDS];
+    for (int l = 0; l < P_LEVELS; ++l) { posts[l][0] = 16; posts[l][1] = 18; posts[l][2 + 16] = -(l + 1.f); posts[l][2 + 17] = -2 * (l + 1.f); levels[l] = posts[l]; }
+    for (int b = 0; b < P_BANDS; ++b) bands[b] = levels;
+    vi.ath_adjatt = -30; vi.ath_maxatt = -40; vi.tone_abs_limit = 1000; vi.max_curve_dB = 0;
+    vorbis_look_psy p;
+    p.n = 4; p.vi = &vi; p.tonecurves = (float***)bands; p.ath = ath; p.octave = octave; p.firstoc = 0; p.shiftoc = 0; p.eighth_octave_lines = 2; p.total_octave_lines = 16;
+    float logfft[4] = { amp, -200, -200, -200 }, logmask[4];
+    mask(&p, logfft, logmask, specmax, 0);
+    return near_(logmask[0], amp - (level + 1)) && near_(logmask[1], amp - 2 * (level + 1)) && near_(logmask[2], amp - 2 * (level + 1)) && near_(logmask[3], -30);
+}
+static void __fastcall ModelToneMask(vorbis_look_psy* p, float* logfft, float* logmask, float global_specmax, float local_specmax) { _vp_tonemask(p, logfft, logmask, global_specmax, local_specmax); }
+static bool CurvesAreRight(void (__fastcall* mask)(vorbis_look_psy*, float*, float*, float, float))
+{
+    static const struct { float amp, specmax; int level; } cases[] = { { 20, 0, 0 }, { 35, 0, 0 }, { 45, 0, 1 }, { 55, 0, 2 }, { 65, 0, 3 }, { 75, 0, 4 }, { 85, 0, 5 }, { 95, 0, 6 }, { 105, 0, 7 }, { 150, 0, 7 },
+        { 40, 1e-7f, 1 }, { 40, 1e-5f, 0 } };
+    for (int i = 0; i < 12; ++i) if (!CurveIsRight(mask, cases[i].amp, cases[i].specmax, cases[i].level)) { printf("the wrong curve, case %d\n", i); return false; }
+    return true;
+}
 int main()
 {
+    if (!CurvesAreRight(&RowToneMask) || !CurvesAreRight(&ModelToneMask)) { printf("00c93e30_TEST FAIL\n"); return 1; }
     static vorbis_info_psy vi;
     static float ath[4] = { 0, 0, 0, 0 };
     static long octave[4] = { 4, 6, 8, 10 };

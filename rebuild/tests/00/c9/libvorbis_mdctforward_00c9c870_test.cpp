@@ -541,7 +541,10 @@ void mdct_forward(mdct_lookup *init, DATA_TYPE *in, DATA_TYPE *out){
 }
 
 
-static int check(int n)
+// The row's own object: @mdct_forward@12 with the butterflies, statics of the same file, that it calls. It has to equal the definition too.
+extern "C" void __fastcall RowTransform(mdct_lookup* init, float* in, float* out);
+#pragma comment(linker, "/alternatename:@RowTransform@12=@mdct_forward@12")
+static int check(int n, bool of_the_row)
 {
     mdct_lookup m; mdct_init(&m, n);
     float* x = (float*)malloc(sizeof(float) * n); float* out = (float*)malloc(sizeof(float) * n);
@@ -551,7 +554,7 @@ static int check(int n)
     int N2 = n / 2; double c = 0; int bad = 0;
 #ifdef TEST_FORWARD
     float* xin = (float*)malloc(sizeof(float) * n); for (int i = 0; i < n; i++) xin[i] = x[i];
-    mdct_forward(&m, xin, out);
+    if (of_the_row) RowTransform(&m, xin, out); else mdct_forward(&m, xin, out);
     for (int k = 0; k < N2; k++) {                  /* X[k] = sum x[i] cos(2pi/n (i + 1/2 + n/4)(k + 1/2)) */
         double s = 0; for (int i = 0; i < n; i++) s += x[i] * cos(2 * M_PI / n * (i + 0.5 + n / 4.0) * (k + 0.5));
         ref[k] = s;
@@ -573,6 +576,7 @@ static int check(int n)
 }
 int main()
 {
-    if (check(64) || check(256)) { std::printf("00c9c870_TEST FAIL\n"); return 1; }
+    for (int n = 64; n <= 2048; n *= 2) if (check(n, true)) { std::printf("the row's object, n = %d: not the transform\n00c9c870_TEST FAIL\n", n); return 1; }
+    if (check(64, false) || check(256, false)) { std::printf("00c9c870_TEST FAIL\n"); return 1; }
     std::printf("00c9c870_TEST PASS\n"); return 0;
 }

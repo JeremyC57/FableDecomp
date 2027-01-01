@@ -1,0 +1,9 @@
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??_0C3DVector@@QAEABV0@M@Z
+?Dot@C3DVector@@QBE?BMABV1@@Z
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?IsNonZero@C3DVector@@QBE_NXZ
+?sqrt@@YAMM@Z
+_fabsf
+_sqrtf

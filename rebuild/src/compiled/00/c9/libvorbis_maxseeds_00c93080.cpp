@@ -51,7 +51,7 @@ static void seed_curve(float *seed,
   int seedptr;
   const float *posts,*curve;
 
-  int choice=(int)((amp+dBoffset-P_LEVEL_0)*.1);
+  int choice=(int)((amp+dBoffset-P_LEVEL_0)*.1f);
   choice=max(choice,0);
   choice=min(choice,P_LEVELS-1);
   posts=curves[choice];

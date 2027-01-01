@@ -1,0 +1,13 @@
+addr       parity           behav  name
+008e8ff0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008e8ff0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+008e8ff0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008e8ff0   RELOCATION_MATCH PASS   GetStrafingAnimationName
+
+WINS: 1
+  008e8ff0 RELOCATION_MATCH NCreatureMode::?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVCThing@@W4EMovementType@@@Z
+addr       parity           behav  name
+008e8e50   RELOCATION_MATCH PASS   GetStrafingAnimationName
+
+WINS: 1
+  008e8e50 RELOCATION_MATCH NCreatureMode::?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z

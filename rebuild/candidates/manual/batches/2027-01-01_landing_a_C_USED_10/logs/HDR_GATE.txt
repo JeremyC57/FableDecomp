@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/8e/NCreatureMode_GetStrafingAnimationName_008e8e50_test.cpp: gains SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+NOTE	rebuild/tests/00/8e/NCreatureMode_GetStrafingAnimationName_008e8e50_test.cpp: gains SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)

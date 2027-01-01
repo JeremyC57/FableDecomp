@@ -94,8 +94,8 @@ static __declspec(noinline) void mdct_butterfly_32(DATA_TYPE* x)
 
     x[30] += x[14];
     x[31] += x[15];
-    x[14] = MULT_NORM(r0 * cPI2_8 + r1 * cPI2_8);
-    x[15] = MULT_NORM(r1 * cPI2_8 - r0 * cPI2_8);
+    x[14] = r0;
+    x[15] = r1;
 
     r0 = x[28] - x[12];
     r1 = x[29] - x[13];

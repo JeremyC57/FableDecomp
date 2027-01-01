@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+008e8ff0.obj : error LNK2005: "class CCharString __fastcall NCreatureMode::GetStrafingAnimationName(class C3DVector const &,class C3DVector const &,enum EMovementType)" (?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z) already defined in 008e8e50.obj
+00c93e30.obj : error LNK2005: @_vp_tonemask@20 already defined in 00c93080.obj
+00c9c870.obj : error LNK2005: @mdct_backward@12 already defined in 00c9c620.obj
+00c9c870.obj : error LNK2005: @mdct_forward@12 already defined in 00c9c620.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_USED_10\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

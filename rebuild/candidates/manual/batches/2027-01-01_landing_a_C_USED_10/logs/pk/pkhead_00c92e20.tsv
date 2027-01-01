@@ -1,0 +1,3 @@
+# leaf _seed_loop@24  source_a=yes  
+NEQ	NEQ	00c92ca0	a	static	376	376	y	y	_seed_curve@28
+NOADDR	NOADDR	-	-	strong	37	-	n	n	_vorbis_seed_loop_caller
