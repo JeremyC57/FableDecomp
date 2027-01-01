@@ -6885,3 +6885,4 @@ date	account	item	kind	status	note
 2027-01-01	A	00c9c620,00c9c870,00c93e30,00c93080,00c92e20,008e8ff0	naming	claimed	C_USED_10 (ED6): own copies of library helpers that calculate something else than Fable.exe
 2027-01-01	A	008e8e50	naming	claimed	C_USED_10 (ED6): thin row of 0x008E8FF0, same object in Ego_r.pdb
 2027-01-01	A	00b2f6e0,00412b00,009e16e0,004942a2,00a555c0,00732690,007dfaf0,007e24d0,01229390	naming	claimed	C_CLEAN_1 (ED7): thin rows of the constructor's row; the invented short constructor goes
+2027-01-01	A	006b42f0	naming	claimed	C_CLEAN_1 (ED7): owner of the thin row 0x01229390; drops a differing copy of vector<CThemeChannel>::resize
