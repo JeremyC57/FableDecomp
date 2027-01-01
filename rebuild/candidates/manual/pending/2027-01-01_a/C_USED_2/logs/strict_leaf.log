@@ -1,0 +1,129 @@
+004c5890   RELOCATION_MATCH PASS   operator[]
+0051a9d0   RELOCATION_MATCH PASS   fill<CRegion*,CRegion>
+0051b420   RELOCATION_MATCH PASS   __uninitialized_copy<CRegion*,CRegion*>
+0057e2f1   RELOCATION_MATCH PASS   OnSerialise
+0065574c   RELOCATION_MATCH PASS   uninitialized_fill_n<CIntelligentPointer<CThing> *,unsigned int,CIntelligentPointer<CThing> >
+0076a990   RELOCATION_MATCH PASS   allocator<AttackParticleAndEndPoints> >*>
+00783f00   WARN STANDIN_LEAF ?_M_insert@?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@2@0@Z (catalog std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CIntelligentPointer<CThing> >, std::_Select1st<std::pair<unsigned __int64 const, CIntelligentPointer<CThing> > >, std::less<unsigned __int64 >, std::allocator<std::pair<unsigned __int64 const, CIntelligentPointer<CThing> > > >::_M_insert; names another function)
+00783f00   RELOCATION_MATCH PASS   _M_insert
+00788f42   RELOCATION_MATCH PASS   pair<CIntelligentPointer<CThing>,long> >
+007cb8b0   RELOCATION_MATCH PASS   OnSerialise
+00802190   RELOCATION_MATCH PASS   operator[]
+00a8b990   RELOCATION_MATCH PASS   InitialiseBones
+00e247f0   RELOCATION_MATCH PASS   Init
+00507650   RELOCATION_MATCH PASS   LoadWorldFromBinaryFile
+0051ab90   RELOCATION_MATCH PASS   __copy<CRegion*,CRegion*,int>
+0051ba50   RELOCATION_MATCH PASS   uninitialized_fill_n<CRegion*,unsigned int,CRegion>
+00606300   WARN RELOC_NAME: ??$TransferVector@VCUIMiniMapMarker@CTCInventoryMap@@@CPersistContext@@QAEXPBDAAV?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@@Z -> 00619710 labelled 'CPersistContext::Transfer<CUIMiniMapMarker>'
+00606300   WARN RELOC_NAME: ??$TransferVector@VCUIRegionInfo@CTCInventoryMap@@@CPersistContext@@QAEXPBDAAV?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@@Z -> 006197d0 labelled 'CPersistContext::Transfer<CUIRegionInfo>'
+00606300   WARN RELOC_NAME: ??1?$_List_base@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@QAE@XZ -> 00615360 labelled '_global::StdList_Clear_00615360'
+00606300   RELOCATION_MATCH PASS   OnSerialise
+0074d3e0   RELOCATION_MATCH PASS   erase
+00775c60   RELOCATION_MATCH PASS   OnSerialise
+00788f17   RELOCATION_MATCH PASS   pair<CIntelligentPointer<CThing>,long>*>
+007a4210   RELOCATION_MATCH PASS   CCountedPointer
+007db2e0   RELOCATION_MATCH PASS   NewRound
+0080e4e0   WARN STANDIN_LEAF ?erase@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@PAU32@0@Z (catalog std::vector<std::pair<CIntelligentPointer<CThing>, long>, std::allocator<std::pair<CIntelligentPointer<CThing>, long>>>::erase; names another function)
+0080e4e0   RELOCATION_MATCH PASS   erase
+00ad85d0   RELOCATION_MATCH PASS   _M_fill_insert
+009e3560   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044a3b0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0044a3b0   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+0044a3b0   RELOCATION_MATCH PASS   CPlayerManager
+004cd400   RELOCATION_MATCH PASS   Insert
+0051d630   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z -> 0051c590 labelled 'std::__uninitialized_copy<class_CNavigationAreaUpdate::CNavigationLayerUpdate_*,_class_CNavigationAreaUpdate::CNavigationLayerUpdate_*>'
+0051d630   WARN RELOC_NAME: ??$__copy_backward@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z -> 0051c710 labelled 'std::__copy_backward<class_CNavigationAreaUpdate::CNavigationLayerUpdate_*,_class_CNavigationAreaUpdate::CNavigationLayerUpdate_*,_int>'
+0051d630   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@IABV12@ABU__false_type@0@@Z -> 0051bba0 labelled 'std::__uninitialized_fill_n<class_CNavigationAreaUpdate::CNavigationLayerUpdate_*,_unsigned_int,_class_CNavigationAreaUpdate::CNavigationLayerUpdate>'
+0051d630   RELOCATION_MATCH PASS   _M_fill_insert
+005fdad0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005fdad0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+005fdad0   RELOCATION_MATCH PASS   Copy
+006ca850   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+006ca850   WARN SHARED_HEADER_AVAILABLE CCompositeBlendDesc (engine/CCompositeBlendDesc.h)
+006ca850   WARN SHARED_HEADER_AVAILABLE CEngineTextureMorph (engine/CEngineTextureMorph.h)
+006ca850   RELOCATION_MATCH PASS   ClearTextureMorph
+00743e60   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00743e60   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00743e60   RELOCATION_MATCH PASS   Insert
+0077a350   WARN SHARED_HEADER_AVAILABLE CExperienceDef (engine/CExperienceDef.h)
+0077a350   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0077a350   WARN SHARED_HEADER_AVAILABLE CTCDExperienceOrb (engine/CTCDExperienceOrb.h)
+0077a350   RELOCATION_MATCH PASS   GetExperienceOrbsToCreateForTotalExperience
+008a8f20   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008a8f20   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008a8f20   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+008a8f20   WARN SHARED_HEADER_AVAILABLE CTCContainer (engine/CTCContainer.h)
+008a8f20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a8f20   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+008a8f20   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+008a8f20   RELOCATION_MATCH PASS   GetItemDefNamesFromContainer
+008ed3b0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008ed3b0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+008ed3b0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008ed3b0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+008ed3b0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+008ed3b0   WARN SHARED_HEADER_AVAILABLE CTCContainer (engine/CTCContainer.h)
+008ed3b0   RELOCATION_MATCH PASS   operator()
+008f71a0   WARN SHARED_HEADER_AVAILABLE CGlobalDef (engine/CGlobalDef.h)
+008f71a0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008f71a0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+008f71a0   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+008f71a0   RELOCATION_MATCH PASS   InitThemePalette
+009b5db0   RELOCATION_MATCH PASS   DeallocateUnusedMemory
+009e2e30   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009e2e30   WARN SHARED_HEADER_AVAILABLE CFontDataBank (engine/CFontDataBank.h)
+009e2e30   WARN SHARED_HEADER_AVAILABLE CStreamingFontDataBank (engine/CStreamingFontDataBank.h)
+009e2e30   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+009e2e30   RELOCATION_MATCH PASS   CFontManager
+00a85050   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a85050   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a85050   WARN RELOC_NAME: ??$__unguarded_partition@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@U12@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@std@@YIPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAU10@0U10@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@Z -> 00a83cc0 labelled 'std::__unguarded_partition<struct_std::pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>_*,_struct_std::pair<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>,_class_CKeyPairCompareLess<unsigned___int64,_class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>>'
+00a85050   RELOCATION_MATCH PASS   __introsort_loop
+00f372b0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00f372b0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00f372b0   WARN SHARED_HEADER_AVAILABLE CGPUScratchBufferTextureManager (engine/CGPUScratchBufferTextureManager.h)
+00f372b0   RELOCATION_MATCH PASS   AllocResourceEntry
+004b2b70   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004b2b70   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+004b2b70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004b2b70   WARN SHARED_HEADER_AVAILABLE CTCQuestCard (engine/CTCQuestCard.h)
+004b2b70   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+004b2b70   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b2b70   RELOCATION_MATCH PASS   GetAllActiveQuestInfo
+00506d40   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00506d40   RELOCATION_MATCH PASS   LoadRegionGraph
+00545b10   RELOCATION_MATCH PASS   UnAssignSpell
+00666b50   WARN SHARED_HEADER_AVAILABLE CAnimComponentCombatHandedness (engine/CAnimComponentCombatHandedness.h)
+00666b50   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00666b50   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+00666b50   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00666b50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00666b50   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00666b50   RELOCATION_MATCH PASS   GetAppropriateCombatAnimationFromList
+006dccc0   WARN SHARED_HEADER_AVAILABLE CAttackHistoryCombo (engine/CAttackHistoryCombo.h)
+006dccc0   RELOCATION_MATCH PASS   _M_fill_insert
+007714b0   WARN SHARED_HEADER_AVAILABLE CTCOpinionSource (engine/CTCOpinionSource.h)
+007714b0   RELOCATION_MATCH PASS   PushNewSourceDef
+007b7140   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007b7140   WARN SHARED_HEADER_AVAILABLE CThingMarker (engine/CThingMarker.h)
+007b7140   WARN SHARED_HEADER_AVAILABLE CTCCrateStack (engine/CTCCrateStack.h)
+007b7140   RELOCATION_MATCH PASS   copy_if
+008adf90   RELOCATION_MATCH PASS   push_back
+008f4990   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+008f4990   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+008f4990   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+008f4990   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008f4990   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008f4990   RELOCATION_MATCH PASS   GetActionAnimSetList
+00947110   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00947110   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00947110   WARN SHARED_HEADER_AVAILABLE CTCThingOwner (engine/CTCThingOwner.h)
+00947110   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00947110   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_WanderAroundShops (engine/CAIStateGroup_WanderAroundShops.h)
+00947110   RELOCATION_MATCH PASS   FindPrettyThingInShop
+009b6e00   RELOCATION_MATCH PASS   DeallocateUnusedMemory
+00a43ff0   RELOCATION_MATCH PASS   resize
+00f37030   WARN SHARED_HEADER_AVAILABLE CGPUScratchBufferTextureManager (engine/CGPUScratchBufferTextureManager.h)
+00f37030   RELOCATION_MATCH PASS   FreeMemoryPage
+009e3560   RELOCATION_MATCH PASS   `scalar deleting destructor'
+strict leaf + headers: 52 / 52 MATCH or RELOCATION_MATCH with PASS

@@ -1,0 +1,51 @@
+row	edit
+0044a3b0	the growth of the vector (0x00433530) is STLport's body from the shared header, equal to its home; no name of the row changes
+004b2b70	the growth of vector<CCharString> is equal to its home 0x00433530 (it did the same work in another form before); no name of the row changes
+004c5890	insert_unique with a place to try first is STLport's body from the shared header, equal to its home; no name of the row changes
+004cd400	the growth of the vector (0x004CCCE0) is STLport's body from the shared header, equal to its home; no name of the row changes
+00506d40	the deleter of the region graph releases every connection node that it counts; no name of the row changes
+00507650	new regions go in through vector<CRegion>::_M_fill_insert 0x0051D0A0 as in Fable.exe; the wrong copies of it and of its helpers are gone
+0051a9d0	CRegion copies through its own copy constructor / assignment (0x0051A900, 0x00519B80), so no two regions share a block; no name of the row changes
+0051ab90	CRegion copies through its own copy constructor / assignment (0x0051A900, 0x00519B80), so no two regions share a block; no name of the row changes
+0051b420	CRegion copies through its own copy constructor / assignment (0x0051A900, 0x00519B80), so no two regions share a block; no name of the row changes
+0051ba50	CRegion copies through its own copy constructor / assignment (0x0051A900, 0x00519B80), so no two regions share a block; no name of the row changes
+0051d630	the destroyed layers free the lines of their blockages, copies through the shared model; flag /Gr; no name of the row changes
+00545b10	the copying of a list goes node by node before the place, STLport's body equal to its home; no name of the row changes
+0057e2f1	the growth of vector<CCharString> is equal to its home 0x00433530 (it did the same work in another form before); no name of the row changes
+005fdad0	the growth of the vector (0x00412330) is STLport's body from the shared header, equal to its home; no name of the row changes
+00606300	the growth of vector<CCharString> is equal to its home 0x00433530 and that of vector<CWideString> to 0x00412330 (both did the same work before); the element copy of CCharString stands in the row with FABLE_FORCEINLINE, as in 0x0047FE83; no name of the row changes
+0065574c	the copy of a CIntelligentPointer counts the pointer, the destroyed one gives it back (shared engine/CIntelligentPointer.h); no name of the row changes
+00666b50	the growth of the vector (0x00440990) is STLport's body from the shared header, equal to its home; no name of the row changes
+006ca850	the copied element gets containers of its own; no name of the row changes
+006dccc0	the copied element gets containers of its own; no name of the row changes
+00743e60	the growth of the vector (0x00743270) is STLport's body from the shared header, equal to its home; no name of the row changes
+0074d3e0	the copy of a CIntelligentPointer counts the pointer, the destroyed one gives it back (shared engine/CIntelligentPointer.h); no name of the row changes
+0076a990	the copy of a CIntelligentPointer counts the pointer, the destroyed one gives it back (shared engine/CIntelligentPointer.h); no name of the row changes
+007714b0	the growth of the vector (0x00440990) is STLport's body from the shared header, equal to its home; no name of the row changes
+00775c60	the growth of vector<CCharString> is equal to its home 0x00433530 (it did the same work in another form before); no name of the row changes
+0077a350	the growth of the vector (0x00440990) is STLport's body from the shared header, equal to its home; no name of the row changes
+00783f00	the copy of a CIntelligentPointer counts the pointer, the destroyed one gives it back (shared engine/CIntelligentPointer.h); no name of the row changes
+00788f17	the copy of a CIntelligentPointer counts the pointer, the destroyed one gives it back (shared engine/CIntelligentPointer.h); no name of the row changes
+00788f42	the copy of a CIntelligentPointer counts the pointer, the destroyed one gives it back (shared engine/CIntelligentPointer.h); no name of the row changes
+007a4210	the deleter calls ~CLightningBeam 0x007A0770 as Fable.exe does, which kills a living beam; the wrong copy of it is gone
+007b7140	the growth of the vector (0x007B6EF0) is STLport's body from the shared header, equal to its home; no name of the row changes
+007cb8b0	the growth of vector<CCharString> is equal to its home 0x00433530 (it did the same work in another form before); no name of the row changes
+007db2e0	the copied element gets containers of its own; no name of the row changes
+00802190	insert_unique with a place to try first is STLport's body from the shared header, equal to its home; no name of the row changes
+0080e4e0	the copy of a CIntelligentPointer counts the pointer, the destroyed one gives it back (shared engine/CIntelligentPointer.h); no name of the row changes
+008a8f20	the growth of vector<CCharString> is equal to its home 0x00433530 (it did the same work in another form before); no name of the row changes
+008adf90	the growth of the vector (0x008AD5F0) is STLport's body from the shared header, equal to its home; flag /Gr; no name of the row changes
+008ed3b0	the growth of the vector (0x00433530) is STLport's body from the shared header, equal to its home; no name of the row changes
+008f4990	the growth of the vector (0x0066C3F0) is STLport's body from the shared header, equal to its home; no name of the row changes
+008f71a0	the growth of the vector (0x008F7390) is STLport's body from the shared header, equal to its home; no name of the row changes
+00947110	the growth of the vector (0x00436AC0) is STLport's body from the shared header, equal to its home; no name of the row changes
+009b5db0	the range insertion is STLport's body from the shared header, equal to its home; no name of the row changes
+009b6e00	the range insertion is STLport's body from the shared header, equal to its home; no name of the row changes
+009e2e30	the deleters run the virtual destructor of the font banks and symbol maps; no name of the row changes
+00a43ff0	resize(n, x) 0x00A43F20 and the insertion below it are STLport's bodies from the shared header, equal to their homes; flag /Gr; no name of the row changes
+00a85050	the copying of a list goes node by node before the place, STLport's body equal to its home; no name of the row changes
+00a8b990	the growth of vector<CCharString> is equal to its home 0x00433530 (it did the same work in another form before); no name of the row changes
+00ad85d0	the copied element gets containers of its own; no name of the row changes
+00e247f0	the growth of vector<CCharString> is equal to its home 0x00433530 (it did the same work in another form before); no name of the row changes
+00f37030	the growth of the vector (0x00440990) is STLport's body from the shared header, equal to its home; no name of the row changes
+00f372b0	the growth of the vector (0x00440990) is STLport's body from the shared header, equal to its home; no name of the row changes

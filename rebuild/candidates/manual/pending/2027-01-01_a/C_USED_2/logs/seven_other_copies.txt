@@ -1,0 +1,146 @@
+The seven copies of this kit that still differ from their home (left Fable.exe, right the copy; * = the line differs). All have the same bytes in the objects of the head 2096d0f2d3.
+### copy of 0x0042abca in 0x00545b10
+## 0042abca ??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+   0 push esi                                                    | 0 push esi
+ * 1 mov esi, ecx                                                | 1 push edi
+ * 3 call ?clear@?$_List_base@PAVCComponent@NUISystem@@V?$allocat| 2 mov edi, ecx
+ *                                                               | 4 mov eax, dword ptr [edi]
+ *                                                               | 6 mov esi, dword ptr [eax]
+ *                                                               | 8 cmp esi, eax
+ *                                                               | a je +23
+ *                                                               | c lea esp, [esp]
+ *                                                               | 10 mov eax, esi
+   8 mov esi, dword ptr [esi]                                    | 12 mov esi, dword ptr [esi]
+ * a test esi, esi                                               | 14 push eax
+ *                                                               | 15 call _free
+ *                                                               | 1a mov eax, dword ptr [edi]
+ *                                                               | 1c add esp, 4
+ *                                                               | 1f cmp esi, eax
+ *                                                               | 21 jne +10
+ *                                                               | 23 mov eax, dword ptr [edi]
+ *                                                               | 25 mov dword ptr [eax], eax
+ *                                                               | 27 mov eax, dword ptr [edi]
+ *                                                               | 29 mov dword ptr [eax + 4], eax
+ *                                                               | 2c mov edi, dword ptr [edi]
+ *                                                               | 2e test edi, edi
+   c je +15                                                      | 30 je +3b
+ * e push esi                                                    | 32 push edi
+   f call _free                                                  | 33 call _free
+ * 14 pop ecx                                                    | 38 add esp, 4
+ *                                                               | 3b pop edi
+   15 pop esi                                                    | 3c pop esi
+   16 ret                                                        | 3d ret 
+### copy of 0x0050d2c0 in 0x00506d40
+## 0050d2c0 ?ReleaseData@?$CCountedPointer@VCRegionConnectionGraph@@@@QAEXXZ
+   0 push esi                                                    | 0 push esi
+   1 mov esi, ecx                                                | 1 mov esi, ecx
+   3 mov eax, dword ptr [esi + 4]                                | 3 mov eax, dword ptr [esi + 4]
+   6 test eax, eax                                               | 6 test eax, eax
+   8 je +26                                                      | 8 je +26
+   a dec dword ptr [eax]                                         | a dec dword ptr [eax]
+   c mov eax, dword ptr [esi + 4]                                | c mov eax, dword ptr [esi + 4]
+   f cmp dword ptr [eax], 0                                      | f cmp dword ptr [eax], 0
+   12 jne +26                                                    | 12 jne +26
+   14 mov ecx, dword ptr [eax + 8]                               | 14 mov ecx, dword ptr [eax + 8]
+   17 call dword ptr [eax + 4]                                   | 17 call dword ptr [eax + 4]
+   1a mov eax, dword ptr [esi + 4]                               | 1a mov eax, dword ptr [esi + 4]
+   1d push eax                                                   | 1d push eax
+   1e call ??3@YAXPAX@Z                                          | 1e call ??3@YAXPAX@Z
+   23 add esp, 4                                                 | 23 add esp, 4
+ *                                                               | 26 mov dword ptr [esi + 4], 0
+   26 mov dword ptr [esi], 0                                     | 2d mov dword ptr [esi], 0
+ * 2c mov dword ptr [esi + 4], 0                                 | 
+   33 pop esi                                                    | 33 pop esi
+   34 ret                                                        | 34 ret 
+### copy of 0x009e29c0 in 0x009e2e30
+## 009e29c0 ?ReleaseData@?$CCountedPointer@VCFontDataBank@@@@QAEXXZ
+   0 push esi                                                    | 0 push esi
+   1 mov esi, ecx                                                | 1 mov esi, ecx
+   3 mov eax, dword ptr [esi + 4]                                | 3 mov eax, dword ptr [esi + 4]
+   6 test eax, eax                                               | 6 test eax, eax
+   8 je +26                                                      | 8 je +26
+   a dec dword ptr [eax]                                         | a dec dword ptr [eax]
+   c mov eax, dword ptr [esi + 4]                                | c mov eax, dword ptr [esi + 4]
+   f cmp dword ptr [eax], 0                                      | f cmp dword ptr [eax], 0
+   12 jne +26                                                    | 12 jne +26
+   14 mov ecx, dword ptr [eax + 8]                               | 14 mov ecx, dword ptr [eax + 8]
+   17 call dword ptr [eax + 4]                                   | 17 call dword ptr [eax + 4]
+   1a mov eax, dword ptr [esi + 4]                               | 1a mov eax, dword ptr [esi + 4]
+   1d push eax                                                   | 1d push eax
+   1e call ??3@YAXPAX@Z                                          | 1e call ??3@YAXPAX@Z
+   23 add esp, 4                                                 | 23 add esp, 4
+ *                                                               | 26 mov dword ptr [esi + 4], 0
+   26 mov dword ptr [esi], 0                                     | 2d mov dword ptr [esi], 0
+ * 2c mov dword ptr [esi + 4], 0                                 | 
+   33 pop esi                                                    | 33 pop esi
+   34 ret                                                        | 34 ret 
+### copy of 0x005bbbce in 0x006ca850
+## 005bbbce ??_GCEngineTextureMorph@@QAEPAXI@Z
+   0 push esi                                                    | 0 push esi
+   1 mov esi, ecx                                                | 1 mov esi, ecx
+   3 mov eax, dword ptr [esi + 8]                                | 3 mov eax, dword ptr [esi + 8]
+   6 test eax, eax                                               | 6 test eax, eax
+   8 je +11                                                      | 8 je +13
+   a push eax                                                    | a push eax
+   b call _free                                                  | b call _free
+ * 10 pop ecx                                                    | 10 add esp, 4
+   11 test byte ptr [esp + 8], 1                                 | 13 test byte ptr [esp + 8], 1
+   16 je +1f                                                     | 18 je +23
+   18 push esi                                                   | 1a push esi
+   19 call ??3@YAXPAX@Z                                          | 1b call ??3@YAXPAX@Z
+ * 1e pop ecx                                                    | 20 add esp, 4
+   1f mov eax, esi                                               | 23 mov eax, esi
+   21 pop esi                                                    | 25 pop esi
+   22 ret 4                                                      | 26 ret 4
+### copy of 0x00485033 in 0x007b7140
+## 00485033 ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+   0 push esi                                                    | 0 push esi
+   1 mov esi, ecx                                                | 1 mov esi, ecx
+   3 mov ecx, dword ptr [esi]                                    | 3 mov ecx, dword ptr [esi]
+   5 test ecx, ecx                                               | 5 test ecx, ecx
+   7 je +16                                                      | 7 je +19
+   9 dec dword ptr [ecx + 4]                                     | 9 dec dword ptr [ecx + 4]
+   c jne +13                                                     | c jne +13
+   e mov eax, dword ptr [ecx]                                    | e mov eax, dword ptr [ecx]
+   10 call dword ptr [eax + 4]                                   | 10 call dword ptr [eax + 4]
+ * 13 and dword ptr [esi], 0                                     | 13 mov dword ptr [esi], 0
+   16 pop esi                                                    | 19 pop esi
+   17 ret                                                        | 1a ret 
+### copy of 0x0048550c in 0x007b7140
+## 0048550c ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+   0 push esi                                                    | 0 push esi
+   1 mov esi, ecx                                                | 1 mov esi, ecx
+   3 mov ecx, dword ptr [esi]                                    | 3 mov ecx, dword ptr [esi]
+   5 test ecx, ecx                                               | 5 test ecx, ecx
+   7 je +16                                                      | 7 je +19
+   9 dec dword ptr [ecx + 4]                                     | 9 dec dword ptr [ecx + 4]
+   c jne +13                                                     | c jne +13
+   e mov eax, dword ptr [ecx]                                    | e mov eax, dword ptr [ecx]
+   10 call dword ptr [eax + 4]                                   | 10 call dword ptr [eax + 4]
+ * 13 and dword ptr [esi], 0                                     | 13 mov dword ptr [esi], 0
+   16 pop esi                                                    | 19 pop esi
+   17 ret                                                        | 1a ret 
+### copy of 0x00a01b50 in 0x00947110
+## 00a01b50 ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+ * 0 push esi                                                    | 0 jmp ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+ * 1 mov esi, ecx                                                | 
+ * 3 mov ecx, dword ptr [esi + 4]                                | 
+ * 6 test ecx, ecx                                               | 
+ * 8 je +32                                                      | 
+ * a mov eax, dword ptr [ecx]                                    | 
+ * c test eax, eax                                               | 
+ * e jne +34                                                     | 
+ * 10 dec dword ptr [ecx + 4]                                    | 
+ * 13 mov eax, dword ptr [esi + 4]                               | 
+ * 16 mov ecx, dword ptr [eax + 4]                               | 
+ * 19 test ecx, ecx                                              | 
+ * 1b jne +2b                                                    | 
+ * 1d cmp dword ptr [eax], 0                                     | 
+ * 20 jne +2b                                                    | 
+ * 22 push eax                                                   | 
+ * 23 call ??3@YAXPAX@Z                                          | 
+ * 28 add esp, 4                                                 | 
+ * 2b mov dword ptr [esi + 4], 0                                 | 
+ * 32 xor eax, eax                                               | 
+ * 34 pop esi                                                    | 
+ * 35 ret                                                        | 

@@ -1,0 +1,43 @@
+The new tests on the objects of the head before this kit (2096d0f2d3). Exit code 1: a check failed (the lines named), 2: the object calls a body under a name that it leaves open and that is not the function of Fable.exe, 5: access fault.
+0044a3b0	FAIL	exit code 5, stdout 'Unhandled exception: page fault on write access to 0x00000004 in 32-bit code (0x004013bf). | 
+004c5890	FAIL	exit code 1, stdout 'line 43: KeyOf(result) == k && (slot < 0 || SizeOf(result) == 0x18 && Nth(&t, slot) == result) | line 43: At<int>(result, 0x14) == 1000 + i | line 44: g_rebalanced == n && g_mallocs == n | line 30: (int)t->Cou
+004cd400	FAIL	exit code 5, stdout 'Unhandled exception: page fault on read access to 0x00000000 in 32-bit code (0x00401050). | 
+00506d40	FAIL	exit code 1, stdout 'line 82: SizeOf(g) == 0 && (!n || SizeOf(table) == 0) && g_nodes == (kept ? 1 : 0) | line 82: kept->Count == 1 | line 18: g_mallocs == g_frees | line 82: SizeOf(g) == 0 && (!n || SizeOf(table) == 0) && g_nodes
+00507650	FAIL	exit code 1, stdout 'line 118: g_fills == (regions >= old) && g_erases == (regions < old) | ', stderr ''
+0051a9d0	FAIL	exit code 1, stdout 'line 23: At<int>(v->First, 4 * i) == At<int>(v->First, 0) + i | line 23: At<int>(v->First, 4 * i) == At<int>(v->First, 0) + i | line 52: Is(&r[i], i >= from && i < to ? k : key[i]) | line 23: At<int>(v->First,
+0051ab90	FAIL	exit code 1, stdout 'line 23: At<int>(v->First, 4 * i) == At<int>(v->First, 0) + i | line 54: Is(&r[q], key[q]) | line 24: SizeOf(v->First) == (unsigned)(v->Last - v->First) | line 12: ((unsigned int*)p)[-2] == 0x600D | line 24: S
+0051b420	FAIL	exit code 5, stdout 'Unhandled exception: page fault on write access to 0x5b5b5b5f in 32-bit code (0x004010a8). | 
+0051ba50	FAIL	exit code 5, stdout 'Unhandled exception: page fault on write access to 0x5b5b5b5f in 32-bit code (0x004010a8). | 
+0051d630	FAIL	exit code 2, stdout 'a function ran that no path of this test reaches | ', stderr ''
+00545b10	FAIL	exit code 2, stdout 'a function ran that no path of this test reaches | ', stderr ''
+005fdad0	FAIL	exit code 2, stdout 'a function ran that no path of this test reaches | ', stderr ''
+0065574c	FAIL	exit code 1, stdout 'line 46: k < 0 || g_controls[k].Count == n + 1 | line 48: k < 0 || g_controls[k].Count == n | line 24: p->Block->Count > 0 | line 49: k < 0 || g_controls[k].Count == n - 1 - j | line 46: k < 0 || g_controls[k]
+00666b50	FAIL	exit code 2, stdout 'a function ran that no path of this test reaches | ', stderr ''
+006ca850	FAIL	exit code 1, stdout 'line 12: ((unsigned int*)p)[-2] == 0x600D | line 12: ((unsigned int*)p)[-2] == 0x600D | line 24: SizeOf(v->First) == (unsigned)(v->Last - v->First) | line 12: ((unsigned int*)p)[-2] == 0x600D | line 12: ((unsi
+006dccc0	FAIL	exit code 1, stdout 'line 24: SizeOf(v->First) == (unsigned)(v->Last - v->First) | line 12: ((unsigned int*)p)[-2] == 0x600D | line 24: SizeOf(v->First) == (unsigned)(v->Last - v->First) | line 12: ((unsigned int*)p)[-2] == 0x600D
+00743e60	FAIL	exit code 5, stdout 'Unhandled exception: page fault on read access to 0x00000000 in 32-bit code (0x00401050). | 
+0074d3e0	FAIL	exit code 1, stdout 'line 52: g_controls[i].Count == count[i] | line 52: g_controls[i].Count == count[i] | line 24: p->Block->Count > 0 | line 54: g_controls[i].Count == 0 | line 54: g_controls[i].Count == 0 | line 52: g_controls[
+0076a990	FAIL	exit code 1, stdout 'line 63: g_controls[i].Count == 2 * count[i] | line 63: g_controls[i].Count == 2 * count[i] | line 63: g_controls[i].Count == 2 * count[i] | line 70: g_controls[i].Count == count[i] | line 70: g_controls[i].Co
+007714b0	FAIL	exit code 2, stdout 'a function ran that no path of this test reaches | ', stderr ''
+0077a350	FAIL	exit code 2, stdout 'a function ran that no path of this test reaches | ', stderr ''
+00783f00	FAIL	exit code 1, stdout 'line 60: g_controls[k].Count == count[k] + 1 | line 60: k < 0 || g_controls[k].Count == count[k] | line 60: g_controls[k].Count == count[k] + 1 | line 60: k < 0 || g_controls[k].Count == count[k] | line 60: g_
+00788f17	FAIL	exit code 1, stdout 'line 50: g_controls[i].Count == 2 * count[i] | line 52: g_controls[i].Count == count[i] | line 24: p->Block->Count > 0 | line 54: g_controls[i].Count == 0 | line 50: g_controls[i].Count == 2 * count[i] | line 
+00788f42	FAIL	exit code 1, stdout 'line 47: k < 0 || g_controls[k].Count == n + 1 | line 49: k < 0 || g_controls[k].Count == n | line 24: p->Block->Count > 0 | line 50: k < 0 || g_controls[k].Count == n - 1 - i | line 47: k < 0 || g_controls[k]
+007a4210	FAIL	exit code 2, stdout 'a function ran that no path of this test reaches | ', stderr ''
+007b7140	FAIL	exit code 2, stdout 'a function ran that no path of this test reaches | ', stderr ''
+007db2e0	FAIL	exit code 1, stdout 'line 18: g_mallocs == g_frees | line 24: SizeOf(v->First) == (unsigned)(v->Last - v->First) | line 12: ((unsigned int*)p)[-2] == 0x600D | line 24: SizeOf(v->First) == (unsigned)(v->Last - v->First) | line 12: 
+00802190	FAIL	exit code 1, stdout 'line 43: KeyOf(result) == k && (slot < 0 || SizeOf(result) == 0x18 && Nth(&t, slot) == result) | line 43: At<int>(result, 0x14) == 1000 + i | line 44: g_rebalanced == n && g_mallocs == n | line 30: (int)t->Cou
+0080e4e0	FAIL	exit code 1, stdout 'line 55: g_controls[i].Count == count[i] | line 55: g_controls[i].Count == count[i] | line 24: p->Block->Count > 0 | line 57: g_controls[i].Count == 0 | line 57: g_controls[i].Count == 0 | line 55: g_controls[
+008adf90	FAIL	exit code 1, stdout 'line 121: (v.Last - v.First) / 12 == i + 1 && SizeOf(v.First) == (unsigned)(v.End - v.First) && g_mallocs == g_frees + 1 && Counts(key, i + 1, -1) | ', stderr ''
+008ed3b0	FAIL	exit code 1, stdout 'line 64: Length(&v) == i + 1 && g_strings == i + 1 && SizeOf(v.First) == (unsigned)(v.End - v.First) | line 64: Length(&v) == i + 1 && g_strings == i + 1 && SizeOf(v.First) == (unsigned)(v.End - v.First) | lin
+008f4990	FAIL	exit code 1, stdout 'line 56: Length(&v) == m && SizeOf(v.First) == (unsigned)(v.End - v.First) && g_mallocs - g_frees == (v.First != 0) | line 56: Length(&v) == m && SizeOf(v.First) == (unsigned)(v.End - v.First) && g_mallocs - g
+008f71a0	FAIL	exit code 5, stdout 'Unhandled exception: page fault on write access to 0x00000004 in 32-bit code (0x004010ab). | 
+00947110	FAIL	exit code 5, stdout 'Unhandled exception: page fault on write access to 0x00000004 in 32-bit code (0x00401133). | 
+009b5db0	FAIL	exit code 5, stdout "Couldn't get first exception for process 06ac Z:\\tmp\\claude-0\\-home-user-FableDecomp\\5221bbec-fb18-575f-8649-a32d96bb1c2d\\scratchpad\\lanes\\ED7\\kit_C_USED_2\\hd\\tw28255\\009b5db0.exe. | No backtrace av
+009b6e00	FAIL	exit code 5, stdout 'Unhandled exception: page fault on write access to 0x00000004 in 32-bit code (0x00401099). | 
+009e2e30	FAIL	exit code 1, stdout 'line 63: g_ended[kind] == before + 1 && SizeOf(want[i]) == 0 | line 63: g_ended[kind] == before + 1 && SizeOf(want[i]) == 0 | line 63: g_ended[kind] == before + 1 && SizeOf(want[i]) == 0 | line 63: g_ended[kin
+00a43ff0	FAIL	exit code 5, stdout "Couldn't get first exception for process 073c Z:\\tmp\\claude-0\\-home-user-FableDecomp\\5221bbec-fb18-575f-8649-a32d96bb1c2d\\scratchpad\\lanes\\ED7\\kit_C_USED_2\\hd\\tw28255\\00a43ff0.exe. | No backtrace av
+00a85050	FAIL	exit code 1, stdout 'line 35: pivot.first == m && IsList(pivot.second.Head, m) | line 35: pivot.first == m && IsList(pivot.second.Head, m) | line 35: pivot.first == m && IsList(pivot.second.Head, m) | line 35: pivot.first == m && 
+00ad85d0	FAIL	exit code 1, stdout 'line 24: SizeOf(v->First) == (unsigned)(v->Last - v->First) | line 12: ((unsigned int*)p)[-2] == 0x600D | line 24: SizeOf(v->First) == (unsigned)(v->Last - v->First) | line 12: ((unsigned int*)p)[-2] == 0x600D
+00f37030	FAIL	exit code 2, stdout 'a function ran that no path of this test reaches | ', stderr ''
+00f372b0	FAIL	exit code 2, stdout 'a function ran that no path of this test reaches | ', stderr ''

@@ -1,0 +1,555 @@
+The nine used copies in the added rows that differ from their home, before and after the kit (right), beside Fable.exe (left). * = line differs.
+
+### 0x0057e2f1
+## 00440990 ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+ *                                                               | 0 push ebp
+ *                                                               | 1 mov ebp, esp
+   0 push ecx                                                    | 3 push ecx
+ * 1 push ebp                                                    | 4 push ecx
+ * 2 mov ebp, ecx                                                | 5 push ebx
+ * 4 mov eax, dword ptr [ebp + 4]                                | 
+   7 push esi                                                    | 6 push esi
+ * 8 sub eax, dword ptr [ebp]                                    | 7 mov esi, ecx
+ *                                                               | 9 mov eax, dword ptr [esi + 4]
+ *                                                               | c sub eax, dword ptr [esi]
+ *                                                               | e mov ecx, dword ptr [ebp + 0x14]
+ *                                                               | 11 sar eax, 2
+ *                                                               | 14 cmp eax, ecx
+   b push edi                                                    | 16 push edi
+ * c mov edi, dword ptr [esp + 0x20]                             | 17 jb +1b
+ *                                                               | 19 mov ecx, eax
+ *                                                               | 1b add eax, ecx
+ *                                                               | 1d push 0
+ *                                                               | 1f lea ecx, [esi + 8]
+ *                                                               | 22 push eax
+ *                                                               | 23 mov dword ptr [ebp - 4], eax
+ *                                                               | 26 mov dword ptr [ebp - 8], ecx
+ *                                                               | 29 call {own}?allocate@?$allocator@J@std@@QAEPAJIPBX@Z
+ *                                                               | 2e mov ecx, dword ptr [esi]
+ *                                                               | 30 mov ebx, eax
+ *                                                               | 32 mov eax, dword ptr [ebp + 8]
+ *                                                               | 35 sub eax, ecx
+   10 sar eax, 2                                                 | 37 sar eax, 2
+ * 13 cmp eax, edi                                               | 3a mov edi, eax
+ * 15 mov dword ptr [esp + 0xc], eax                             | 3c shl edi, 2
+ * 19 lea ecx, [esp + 0x20]                                      | 3f push edi
+ * 1d jb +23                                                     | 40 push ecx
+ * 1f lea ecx, [esp + 0xc]                                       | 41 push ebx
+ *                                                               | 42 call _memmove
+ *                                                               | 47 mov eax, dword ptr [ebp + 0x14]
+ *                                                               | 4a add esp, 0xc
+ *                                                               | 4d add edi, ebx
+ *                                                               | 4f test eax, eax
+ *                                                               | 51 jbe +60
+ *                                                               | 53 mov ecx, dword ptr [ebp + 0xc]
+   23 mov ecx, dword ptr [ecx]                                   | 56 mov ecx, dword ptr [ecx]
+ * 25 add ecx, eax                                               | 58 mov dword ptr [edi], ecx
+ * 27 mov dword ptr [esp + 0xc], ecx                             | 5a add edi, 4
+ * 2b je +45                                                     | 5d dec eax
+ * 2d lea eax, [ecx*4]                                           | 5e jne +53
+ *                                                               | 60 cmp byte ptr [ebp + 0x18], 0
+ *                                                               | 64 jne +85
+ *                                                               | 66 mov eax, dword ptr [esi + 4]
+ *                                                               | 69 sub eax, dword ptr [ebp + 8]
+ *                                                               | 6c sar eax, 2
+ *                                                               | 6f shl eax, 2
+   34 push eax                                                   | 72 push eax
+ * 35 call _malloc                                               | 73 push dword ptr [ebp + 8]
+ * 3a mov ecx, eax                                               | 76 mov dword ptr [ebp + 0x18], eax
+ * 3c add esp, 4                                                 | 79 push edi
+ * 3f mov dword ptr [esp + 0x20], ecx                            | 
+ * 43 jmp +51                                                    | 
+ * 45 mov dword ptr [esp + 0x20], 0                              | 
+ * 4d mov ecx, dword ptr [esp + 0x20]                            | 
+ * 51 mov eax, dword ptr [ebp]                                   | 
+ * 54 push ebx                                                   | 
+ * 55 mov ebx, dword ptr [esp + 0x18]                            | 
+ * 59 cmp ebx, eax                                               | 
+ * 5b jne +61                                                    | 
+ * 5d mov eax, ecx                                               | 
+ * 5f jmp +72                                                    | 
+ * 61 mov esi, ebx                                               | 
+ * 63 sub esi, eax                                               | 
+ * 65 push esi                                                   | 
+ * 66 push eax                                                   | 
+ * 67 push ecx                                                   | 
+   68 call _memmove                                              | 7a call _memmove
+   6d add esp, 0xc                                               | 7f add esp, 0xc
+ * 70 add eax, esi                                               | 82 add edi, dword ptr [ebp + 0x18]
+ * 72 test edi, edi                                              | 85 mov eax, dword ptr [esi]
+ * 74 jbe +8a                                                    | 
+ * 76 mov edx, dword ptr [esp + 0x1c]                            | 
+ * 7a mov ecx, edi                                               | 
+ * 7c lea esp, [esp]                                             | 
+ * 80 mov esi, dword ptr [edx]                                   | 
+ * 82 mov dword ptr [eax], esi                                   | 
+ * 84 add eax, 4                                                 | 
+ * 87 dec ecx                                                    | 
+ * 88 jne +80                                                    | 
+ * 8a mov cl, byte ptr [esp + 0x28]                              | 
+ * 8e test cl, cl                                                | 
+ * 90 mov edi, eax                                               | 
+ * 92 jne +ac                                                    | 
+ * 94 mov esi, dword ptr [ebp + 4]                               | 
+ * 97 cmp esi, ebx                                               | 
+ * 99 je +ac                                                     | 
+ * 9b sub esi, ebx                                               | 
+ * 9d push esi                                                   | 
+ * 9e push ebx                                                   | 
+ * 9f push eax                                                   | 
+ * a0 call _memmove                                              | 
+ * a5 mov edi, eax                                               | 
+ * a7 add esp, 0xc                                               | 
+ * aa add edi, esi                                               | 
+ * ac mov eax, dword ptr [ebp]                                   | 
+   af test eax, eax                                              | 87 test eax, eax
+ * b1 pop ebx                                                    | 
+   b2 je +bd                                                     | 89 je +92
+   b4 push eax                                                   | 8b push eax
+   b5 call _free                                                 | 8c call _free
+ * ba add esp, 4                                                 | 91 pop ecx
+ * bd mov eax, dword ptr [esp + 0x20]                            | 92 mov eax, dword ptr [ebp - 4]
+ * c1 mov ecx, dword ptr [esp + 0xc]                             | 95 mov ecx, dword ptr [ebp - 8]
+ * c5 mov dword ptr [ebp + 4], edi                               | 98 mov dword ptr [esi + 4], edi
+   c8 pop edi                                                    | 9b pop edi
+ * c9 lea edx, [eax + ecx*4]                                     | 9c mov dword ptr [esi], ebx
+ *                                                               | 9e lea eax, [ebx + eax*4]
+   cc pop esi                                                    | a1 pop esi
+ * cd mov dword ptr [ebp], eax                                   | a2 mov dword ptr [ecx], eax
+ * d0 mov dword ptr [ebp + 8], edx                               | a4 pop ebx
+ * d3 pop ebp                                                    | a5 leave 
+ * d4 pop ecx                                                    | 
+   d5 ret 0x14                                                   | a6 ret 0x14
+
+### 0x0057e2f1
+## 004408a0 ?_M_insert_overflow@?$vector@MV?$allocator@M@std@@@std@@IAEXPAMABMABU__true_type@2@I_N@Z
+ *                                                               | 0 push ebp
+ *                                                               | 1 mov ebp, esp
+   0 push ecx                                                    | 3 push ecx
+ * 1 push ebp                                                    | 4 push ebx
+ * 2 mov ebp, ecx                                                | 
+ * 4 mov eax, dword ptr [ebp + 4]                                | 
+   7 push esi                                                    | 5 push esi
+ * 8 sub eax, dword ptr [ebp]                                    | 6 mov esi, ecx
+ *                                                               | 8 mov eax, dword ptr [esi + 4]
+ *                                                               | b sub eax, dword ptr [esi]
+   b push edi                                                    | d push edi
+ * c mov edi, dword ptr [esp + 0x20]                             | 
+   10 sar eax, 2                                                 | e sar eax, 2
+ * 13 cmp eax, edi                                               | 11 cmp eax, dword ptr [ebp + 0x14]
+ * 15 mov dword ptr [esp + 0xc], eax                             | 14 mov dword ptr [ebp - 4], eax
+ * 19 lea ecx, [esp + 0x20]                                      | 17 lea ecx, [ebp + 0x14]
+   1d jb +23                                                     | 1a jb +1f
+ * 1f lea ecx, [esp + 0xc]                                       | 1c lea ecx, [ebp - 4]
+ * 23 mov ecx, dword ptr [ecx]                                   | 1f mov edi, dword ptr [ecx]
+ * 25 add ecx, eax                                               | 21 add edi, eax
+ * 27 mov dword ptr [esp + 0xc], ecx                             | 23 push 0
+ * 2b je +45                                                     | 25 lea ebx, [esi + 8]
+ * 2d lea eax, [ecx*4]                                           | 28 push edi
+ *                                                               | 29 mov ecx, ebx
+ *                                                               | 2b call {own}?allocate@?$allocator@M@std@@QAEPAMIPBX@Z
+   34 push eax                                                   | 30 push eax
+ * 35 call _malloc                                               | 31 push dword ptr [ebp + 8]
+ * 3a mov ecx, eax                                               | 34 mov dword ptr [ebp - 4], eax
+ * 3c add esp, 4                                                 | 37 push dword ptr [esi]
+ * 3f mov dword ptr [esp + 0x20], ecx                            | 39 call {own}?__copy_trivial@std@@YAPAXPBX0PAX@Z
+ * 43 jmp +51                                                    | 3e push dword ptr [ebp + 0xc]
+ * 45 mov dword ptr [esp + 0x20], 0                              | 41 push dword ptr [ebp + 0x14]
+ * 4d mov ecx, dword ptr [esp + 0x20]                            | 44 push eax
+ * 51 mov eax, dword ptr [ebp]                                   | 45 call {own}??$fill_n@PAMIM@std@@YAPAMPAMIABM@Z
+ * 54 push ebx                                                   | 4a add esp, 0x18
+ * 55 mov ebx, dword ptr [esp + 0x18]                            | 4d cmp byte ptr [ebp + 0x18], 0
+ * 59 cmp ebx, eax                                               | 51 mov dword ptr [ebp + 0x14], eax
+   5b jne +61                                                    | 54 jne +68
+ * 5d mov eax, ecx                                               | 
+ * 5f jmp +72                                                    | 
+ * 61 mov esi, ebx                                               | 
+ * 63 sub esi, eax                                               | 
+ * 65 push esi                                                   | 
+   66 push eax                                                   | 56 push eax
+ * 67 push ecx                                                   | 57 push dword ptr [esi + 4]
+ * 68 call _memmove                                              | 5a push dword ptr [ebp + 8]
+ *                                                               | 5d call {own}?__copy_trivial@std@@YAPAXPBX0PAX@Z
+   6d add esp, 0xc                                               | 62 add esp, 0xc
+ * 70 add eax, esi                                               | 65 mov dword ptr [ebp + 0x14], eax
+ * 72 test edi, edi                                              | 68 mov eax, dword ptr [esi]
+ * 74 jbe +8a                                                    | 
+ * 76 mov edx, dword ptr [esp + 0x1c]                            | 
+ * 7a mov ecx, edi                                               | 
+ * 7c lea esp, [esp]                                             | 
+ * 80 mov esi, dword ptr [edx]                                   | 
+ * 82 mov dword ptr [eax], esi                                   | 
+ * 84 add eax, 4                                                 | 
+ * 87 dec ecx                                                    | 
+ * 88 jne +80                                                    | 
+ * 8a mov cl, byte ptr [esp + 0x28]                              | 
+ * 8e test cl, cl                                                | 
+ * 90 mov edi, eax                                               | 
+ * 92 jne +ac                                                    | 
+ * 94 mov esi, dword ptr [ebp + 4]                               | 
+ * 97 cmp esi, ebx                                               | 
+ * 99 je +ac                                                     | 
+ * 9b sub esi, ebx                                               | 
+ * 9d push esi                                                   | 
+ * 9e push ebx                                                   | 
+ * 9f push eax                                                   | 
+ * a0 call _memmove                                              | 
+ * a5 mov edi, eax                                               | 
+ * a7 add esp, 0xc                                               | 
+ * aa add edi, esi                                               | 
+ * ac mov eax, dword ptr [ebp]                                   | 
+   af test eax, eax                                              | 6a test eax, eax
+ * b1 pop ebx                                                    | 
+   b2 je +bd                                                     | 6c je +75
+   b4 push eax                                                   | 6e push eax
+   b5 call _free                                                 | 6f call _free
+ * ba add esp, 4                                                 | 74 pop ecx
+ * bd mov eax, dword ptr [esp + 0x20]                            | 75 mov eax, dword ptr [ebp - 4]
+ * c1 mov ecx, dword ptr [esp + 0xc]                             | 78 mov ecx, dword ptr [ebp + 0x14]
+ * c5 mov dword ptr [ebp + 4], edi                               | 7b mov dword ptr [esi], eax
+ *                                                               | 7d lea eax, [eax + edi*4]
+   c8 pop edi                                                    | 80 pop edi
+ * c9 lea edx, [eax + ecx*4]                                     | 81 mov dword ptr [esi + 4], ecx
+   cc pop esi                                                    | 84 pop esi
+ * cd mov dword ptr [ebp], eax                                   | 85 mov dword ptr [ebx], eax
+ * d0 mov dword ptr [ebp + 8], edx                               | 87 pop ebx
+ * d3 pop ebp                                                    | 88 leave 
+ * d4 pop ecx                                                    | 
+   d5 ret 0x14                                                   | 89 ret 0x14
+
+### 0x0057e2f1
+## 00485ff3 ?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+   0 push ebp                                                    | 0 push ebp
+   1 mov ebp, esp                                                | 1 mov ebp, esp
+   3 mov eax, dword ptr [ecx + 4]                                | 3 mov eax, dword ptr [ecx + 4]
+   6 cmp eax, dword ptr [ecx + 8]                                | 6 cmp eax, dword ptr [ecx + 8]
+ * 9 je +1c                                                      | 
+ * b test eax, eax                                               | 
+   d je +16                                                      | 9 je +18
+   f mov edx, dword ptr [ebp + 8]                                | b mov edx, dword ptr [ebp + 8]
+   12 mov edx, dword ptr [edx]                                   | e mov edx, dword ptr [edx]
+   14 mov dword ptr [eax], edx                                   | 10 mov dword ptr [eax], edx
+   16 add dword ptr [ecx + 4], 4                                 | 12 add dword ptr [ecx + 4], 4
+   1a jmp +2d                                                    | 16 jmp +29
+   1c push 1                                                     | 18 push 1
+   1e push 1                                                     | 1a push 1
+   20 lea edx, [ebp + 0xb]                                       | 1c lea edx, [ebp + 0xb]
+   23 push edx                                                   | 1f push edx
+   24 push dword ptr [ebp + 8]                                   | 20 push dword ptr [ebp + 8]
+   27 push eax                                                   | 23 push eax
+   28 call ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std| 24 call ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__t
+   2d pop ebp                                                    | 29 pop ebp
+   2e ret 4                                                      | 2a ret 4
+
+### 0x0057e2f1
+## 00568850 ?push_back@?$vector@MV?$allocator@M@std@@@std@@QAEXABM@Z
+ *                                                               | 0 push ebp
+ *                                                               | 1 mov ebp, esp
+   0 mov eax, dword ptr [ecx + 4]                                | 3 mov eax, dword ptr [ecx + 4]
+   3 cmp eax, dword ptr [ecx + 8]                                | 6 cmp eax, dword ptr [ecx + 8]
+   6 je +1b                                                      | 9 je +1c
+   8 test eax, eax                                               | b test eax, eax
+   a je +14                                                      | d je +16
+ * c mov edx, dword ptr [esp + 4]                                | f mov edx, dword ptr [ebp + 8]
+   10 mov edx, dword ptr [edx]                                   | 12 mov edx, dword ptr [edx]
+   12 mov dword ptr [eax], edx                                   | 14 mov dword ptr [eax], edx
+   14 add dword ptr [ecx + 4], 4                                 | 16 add dword ptr [ecx + 4], 4
+ * 18 ret 4                                                      | 1a jmp +2d
+   1b push 1                                                     | 1c push 1
+   1d push 1                                                     | 1e push 1
+ * 1f lea edx, [esp + 0xc]                                       | 20 lea edx, [ebp + 0xb]
+   23 push edx                                                   | 23 push edx
+ * 24 mov edx, dword ptr [esp + 0x10]                            | 24 push dword ptr [ebp + 8]
+ * 28 push edx                                                   | 
+   29 push eax                                                   | 27 push eax
+   2a call ?_M_insert_overflow@?$vector@MV?$allocator@M@std@@@std| 28 call ?_M_insert_overflow@?$vector@MV?$allocator@M@std@@@std@@IAEXPAMABMABU__t
+ *                                                               | 2d pop ebp
+   2f ret 4                                                      | 2e ret 4
+
+### 0x0057e2f1
+## 004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+ * 0 mov eax, dword ptr [esp + 4]                                | 0 push ebp
+ *                                                               | 1 mov ebp, esp
+ *                                                               | 3 mov eax, dword ptr [ebp + 8]
+   4 mov ecx, dword ptr [eax + 0xc]                              | 6 mov ecx, dword ptr [eax + 0xc]
+   7 test ecx, ecx                                               | 9 test ecx, ecx
+   9 je +15                                                      | b je +18
+   b mov eax, ecx                                                | d mov eax, ecx
+   d mov ecx, dword ptr [eax + 8]                                | f mov ecx, dword ptr [eax + 8]
+   10 test ecx, ecx                                              | 12 test ecx, ecx
+   12 jne +b                                                     | 14 jne +d
+ *                                                               | 16 pop ebp
+   14 ret                                                        | 17 ret 
+   15 mov ecx, dword ptr [eax + 4]                               | 18 mov ecx, dword ptr [eax + 4]
+   18 jmp +1f                                                    | 1b jmp +22
+   1a mov eax, ecx                                               | 1d mov eax, ecx
+   1c mov ecx, dword ptr [ecx + 4]                               | 1f mov ecx, dword ptr [ecx + 4]
+   1f cmp eax, dword ptr [ecx + 0xc]                             | 22 cmp eax, dword ptr [ecx + 0xc]
+   22 je +1a                                                     | 25 je +1d
+   24 cmp dword ptr [eax + 0xc], ecx                             | 27 cmp dword ptr [eax + 0xc], ecx
+   27 je +2b                                                     | 2a je +2e
+   29 mov eax, ecx                                               | 2c mov eax, ecx
+ *                                                               | 2e pop ebp
+   2b ret                                                        | 2f ret 
+
+### 0x00606300
+## 00464ace ?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z
+ *                                                               | 0 push ecx
+   0 push ebp                                                    | 1 push ebp
+ * 1 mov ebp, esp                                                | 2 mov ebp, ecx
+ * 3 push ecx                                                    | 4 mov eax, dword ptr [ebp + 4]
+ * 4 push ecx                                                    | 
+ * 5 push ebx                                                    | 
+   6 push esi                                                    | 7 push esi
+ * 7 mov esi, ecx                                                | 8 sub eax, dword ptr [ebp]
+ * 9 mov eax, dword ptr [esi + 4]                                | 
+ * c sub eax, dword ptr [esi]                                    | 
+   e push edi                                                    | b push edi
+ *                                                               | c mov edi, dword ptr [esp + 0x20]
+   f sar eax, 2                                                  | 10 sar eax, 2
+ * 12 cmp eax, dword ptr [ebp + 0x14]                            | 13 cmp eax, edi
+ * 15 mov dword ptr [ebp - 4], eax                               | 15 mov dword ptr [esp + 0xc], eax
+ * 18 lea ecx, [ebp + 0x14]                                      | 19 lea ecx, [esp + 0x20]
+   1b jb +20                                                     | 1d jb +23
+ * 1d lea ecx, [ebp - 4]                                         | 1f lea ecx, [esp + 0xc]
+ * 20 mov ebx, dword ptr [ecx]                                   | 23 mov ecx, dword ptr [ecx]
+ * 22 add ebx, eax                                               | 25 add ecx, eax
+ * 24 mov dword ptr [ebp - 8], ebx                               | 27 mov dword ptr [esp + 0xc], ecx
+   27 je +3a                                                     | 2b je +45
+ * 29 mov eax, ebx                                               | 2d lea eax, [ecx*4]
+ * 2b shl eax, 2                                                 | 
+   2e push eax                                                   | 34 push eax
+   2f call _malloc                                               | 35 call _malloc
+ * 34 pop ecx                                                    | 3a mov ecx, eax
+ * 35 mov dword ptr [ebp - 4], eax                               | 3c add esp, 4
+ *                                                               | 3f mov dword ptr [esp + 0x20], ecx
+   38 jmp +3e                                                    | 43 jmp +51
+ * 3a and dword ptr [ebp - 4], 0                                 | 45 mov dword ptr [esp + 0x20], 0
+ * 3e mov eax, dword ptr [esi]                                   | 4d mov ecx, dword ptr [esp + 0x20]
+ * 40 mov edi, dword ptr [ebp + 8]                               | 51 mov eax, dword ptr [ebp]
+ * 43 cmp edi, eax                                               | 54 push ebx
+ *                                                               | 55 mov ebx, dword ptr [esp + 0x18]
+ *                                                               | 59 cmp ebx, eax
+   45 jne +4c                                                    | 5b jne +61
+ * 47 mov eax, dword ptr [ebp - 4]                               | 5d mov eax, ecx
+   4a jmp +5d                                                    | 5f jmp +72
+ * 4c sub edi, eax                                               | 61 mov esi, ebx
+ * 4e push edi                                                   | 63 sub esi, eax
+ *                                                               | 65 push esi
+   4f push eax                                                   | 66 push eax
+ * 50 push dword ptr [ebp - 4]                                   | 67 push ecx
+   53 call _memmove                                              | 68 call _memmove
+   58 add esp, 0xc                                               | 6d add esp, 0xc
+ * 5b add eax, edi                                               | 70 add eax, esi
+ * 5d mov ecx, dword ptr [ebp + 0x14]                            | 72 test edi, edi
+ * 60 test ecx, ecx                                              | 
+   62 jbe +71                                                    | 74 jbe +8a
+ * 64 mov edx, dword ptr [ebp + 0xc]                             | 76 mov edx, dword ptr [esp + 0x1c]
+ * 67 mov edx, dword ptr [edx]                                   | 7a mov ecx, edi
+ * 69 mov dword ptr [eax], edx                                   | 7c lea esp, [esp]
+ *                                                               | 80 mov esi, dword ptr [edx]
+ *                                                               | 82 mov dword ptr [eax], esi
+   6b add eax, 4                                                 | 84 add eax, 4
+   6e dec ecx                                                    | 87 dec ecx
+   6f jne +64                                                    | 88 jne +80
+ * 71 cmp byte ptr [ebp + 0x18], 0                               | 8a mov cl, byte ptr [esp + 0x28]
+ *                                                               | 8e test cl, cl
+   75 mov edi, eax                                               | 90 mov edi, eax
+   77 jne +9a                                                    | 92 jne +ac
+ * 79 mov ecx, dword ptr [esi + 4]                               | 94 mov esi, dword ptr [ebp + 4]
+ * 7c cmp ecx, dword ptr [ebp + 8]                               | 97 cmp esi, ebx
+   7f je +9a                                                     | 99 je +ac
+ * 81 mov ebx, ecx                                               | 9b sub esi, ebx
+ * 83 sub ebx, dword ptr [ebp + 8]                               | 9d push esi
+   86 push ebx                                                   | 9e push ebx
+ * 87 push dword ptr [ebp + 8]                                   | 
+   8a push eax                                                   | 9f push eax
+   8b call _memmove                                              | a0 call _memmove
+   90 mov edi, eax                                               | a5 mov edi, eax
+   92 add esp, 0xc                                               | a7 add esp, 0xc
+ * 95 add edi, ebx                                               | aa add edi, esi
+ * 97 mov ebx, dword ptr [ebp - 8]                               | ac mov eax, dword ptr [ebp]
+ * 9a mov eax, dword ptr [esi]                                   | 
+   9c test eax, eax                                              | af test eax, eax
+ *                                                               | b1 pop ebx
+   9e je +a7                                                     | b2 je +bd
+   a0 push eax                                                   | b4 push eax
+   a1 call _free                                                 | b5 call _free
+ *                                                               | ba add esp, 4
+ *                                                               | bd mov eax, dword ptr [esp + 0x20]
+ *                                                               | c1 mov ecx, dword ptr [esp + 0xc]
+ *                                                               | c5 mov dword ptr [ebp + 4], edi
+ *                                                               | c8 pop edi
+ *                                                               | c9 lea edx, [eax + ecx*4]
+ *                                                               | cc pop esi
+ *                                                               | cd mov dword ptr [ebp], eax
+ *                                                               | d0 mov dword ptr [ebp + 8], edx
+ *                                                               | d3 pop ebp
+   a6 pop ecx                                                    | d4 pop ecx
+ * a7 mov eax, dword ptr [ebp - 4]                               | 
+ * aa mov dword ptr [esi], eax                                   | 
+ * ac mov dword ptr [esi + 4], edi                               | 
+ * af lea eax, [eax + ebx*4]                                     | 
+ * b2 pop edi                                                    | 
+ * b3 mov dword ptr [esi + 8], eax                               | 
+ * b6 pop esi                                                    | 
+ * b7 pop ebx                                                    | 
+ * b8 leave                                                      | 
+   b9 ret 0x14                                                   | d5 ret 0x14
+
+### 0x00775c60
+## 00778280 ??A?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAEAAVCShopItem@@ABJ@Z
+   0 sub esp, 0x3c                                               | 0 sub esp, 0x3c
+   3 push ebx                                                    | 3 push ebx
+ * 4 mov ebx, ecx                                                | 4 push ebp
+ * 6 mov ecx, dword ptr [ebx]                                    | 5 mov ebp, ecx
+ *                                                               | 7 mov ecx, dword ptr [ebp]
+   8 mov eax, dword ptr [ecx + 4]                                | a mov eax, dword ptr [ecx + 4]
+   b test eax, eax                                               | d test eax, eax
+   d push esi                                                    | f push esi
+ *                                                               | 10 mov esi, dword ptr [esp + 0x4c]
+   e push edi                                                    | 14 push edi
+ * f mov edi, dword ptr [esp + 0x4c]                             | 15 mov ebx, ecx
+ * 13 mov edx, ecx                                               | 
+   15 je +33                                                     | 17 je +33
+ * 17 mov esi, dword ptr [edi]                                   | 19 mov edx, dword ptr [esi]
+ * 19 lea esp, [esp]                                             | 1b jmp +20
+ * 20 cmp dword ptr [eax + 0x10], esi                            | 1d lea ecx, [ecx]
+ *                                                               | 20 cmp dword ptr [eax + 0x10], edx
+   23 jl +2c                                                     | 23 jl +2c
+ * 25 mov edx, eax                                               | 25 mov ebx, eax
+   27 mov eax, dword ptr [eax + 8]                               | 27 mov eax, dword ptr [eax + 8]
+   2a jmp +2f                                                    | 2a jmp +2f
+   2c mov eax, dword ptr [eax + 0xc]                             | 2c mov eax, dword ptr [eax + 0xc]
+   2f test eax, eax                                              | 2f test eax, eax
+   31 jne +20                                                    | 31 jne +20
+ * 33 cmp edx, ecx                                               | 33 cmp ebx, ecx
+   35 je +3e                                                     | 35 je +3e
+ * 37 mov eax, dword ptr [edi]                                   | 37 mov eax, dword ptr [esi]
+ * 39 cmp eax, dword ptr [edx + 0x10]                            | 39 cmp eax, dword ptr [ebx + 0x10]
+   3c jge +b1                                                    | 3c jge +81
+ * 3e mov ecx, dword ptr [edi]                                   | 3e lea ecx, [esp + 0x10]
+ * 40 mov dword ptr [esp + 0x28], ecx                            | 42 call ??0CShopItem@@QAE@XZ
+ *                                                               | 47 mov ecx, dword ptr [esi]
+ *                                                               | 49 mov dword ptr [esp + 0x2c], ecx
+ *                                                               | 4d mov esi, eax
+   44 mov ecx, 7                                                 | 4f mov ecx, 7
+ * 49 lea esi, [esp + 0xc]                                       | 54 lea edi, [esp + 0x30]
+ * 4d lea edi, [esp + 0x2c]                                      | 
+ * 51 mov dword ptr [esp + 0xc], 0                               | 
+ * 59 mov dword ptr [esp + 0x10], 0x3f800000                     | 
+ * 61 mov dword ptr [esp + 0x14], 0                              | 
+ * 69 mov dword ptr [esp + 0x18], 1                              | 
+ * 71 mov dword ptr [esp + 0x1c], 0                              | 
+ * 79 mov dword ptr [esp + 0x20], 0                              | 
+ * 81 mov dword ptr [esp + 0x24], 0                              | 
+   89 rep movsd dword ptr es:[edi], dword ptr [esi]              | 58 rep movsd dword ptr es:[edi], dword ptr [esi]
+ * 8b lea eax, [esp + 0x28]                                      | 5a lea edx, [esp + 0x2c]
+ * 8f push eax                                                   | 5e push edx
+   90 push ecx                                                   | 5f push ecx
+   91 mov eax, esp                                               | 60 mov eax, esp
+ * 93 lea ecx, [esp + 0x54]                                      | 62 mov dword ptr [eax], ebx
+ * 97 push ecx                                                   | 64 lea eax, [esp + 0x58]
+ * 98 mov ecx, ebx                                               | 68 push eax
+ * 9a mov dword ptr [eax], edx                                   | 69 mov ecx, ebp
+   9c call ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@s| 6b call ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@
+ * a1 mov eax, dword ptr [esp + 0x4c]                            | 70 mov eax, dword ptr [esp + 0x50]
+   a5 add eax, 0x14                                              | 74 add eax, 0x14
+   a8 pop edi                                                    | 77 pop edi
+   a9 pop esi                                                    | 78 pop esi
+ *                                                               | 79 pop ebp
+   aa pop ebx                                                    | 7a pop ebx
+   ab add esp, 0x3c                                              | 7b add esp, 0x3c
+   ae ret 4                                                      | 7e ret 4
+   b1 pop edi                                                    | 81 pop edi
+   b2 pop esi                                                    | 82 pop esi
+ * b3 lea eax, [edx + 0x14]                                      | 83 pop ebp
+ *                                                               | 84 lea eax, [ebx + 0x14]
+   b6 pop ebx                                                    | 87 pop ebx
+   b7 add esp, 0x3c                                              | 88 add esp, 0x3c
+   ba ret 4                                                      | 8b ret 4
+
+### 0x00a8b990
+## 0057fcdd ??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@I@Z
+ *                                                               | 0 push ebx
+ *                                                               | 1 mov ebx, dword ptr [esp + 8]
+   0 push ebp                                                    | 5 push ebp
+ * 1 mov ebp, esp                                                | 6 xor eax, eax
+ * 3 push ecx                                                    | 8 cmp ebx, eax
+   4 push esi                                                    | a push esi
+ * 5 lea eax, [ebp + 0xb]                                        | b mov esi, ecx
+ *                                                               | d mov dword ptr [esi], eax
+ *                                                               | f mov dword ptr [esi + 4], eax
+ *                                                               | 12 push edi
+ *                                                               | 13 mov dword ptr [esi + 8], eax
+ *                                                               | 16 je +28
+ *                                                               | 18 lea eax, [ebx*4]
+   8 push eax                                                    | 1f push eax
+ * 9 push dword ptr [ebp + 8]                                    | 20 call _malloc
+ * c mov esi, ecx                                                | 25 add esp, 4
+ * e call ??0?$_Vector_base@VCCharString@@V?$allocator@VCCharStri| 28 lea ecx, [eax + ebx*4]
+ * 13 lea ecx, [ebp - 4]                                         | 2b mov dword ptr [esi + 8], ecx
+ *                                                               | 2e lea ecx, [esp + 0x14]
+ *                                                               | 32 mov dword ptr [esi], eax
+ *                                                               | 34 mov dword ptr [esi + 4], eax
+   16 call ??0CCharString@@QAE@XZ                                | 37 call ??0CCharString@@QAE@XZ
+ * 1b mov ecx, dword ptr [esi]                                   | 3c test ebx, ebx
+ * 1d lea edx, [ebp + 0xb]                                       | 3e mov edi, dword ptr [esi]
+ * 20 push edx                                                   | 40 mov ebp, eax
+ * 21 mov edx, dword ptr [ebp + 8]                               | 42 jbe +56
+ * 24 push eax                                                   | 44 test edi, edi
+ * 25 call ??$__uninitialized_fill_n                             | 46 je +50
+ * 2a lea ecx, [ebp - 4]                                         | 48 push ebp
+ * 2d mov dword ptr [esi + 4], eax                               | 49 mov ecx, edi
+ *                                                               | 4b call ??0CCharString@@QAE@ABV0@@Z
+ *                                                               | 50 add edi, 4
+ *                                                               | 53 dec ebx
+ *                                                               | 54 jne +44
+ *                                                               | 56 lea ecx, [esp + 0x14]
+ *                                                               | 5a mov dword ptr [esi + 4], edi
+   30 call ??1CCharString@@QAE@XZ                                | 5d call ??1CCharString@@QAE@XZ
+ *                                                               | 62 pop edi
+   35 mov eax, esi                                               | 63 mov eax, esi
+   37 pop esi                                                    | 65 pop esi
+ * 38 leave                                                      | 66 pop ebp
+ *                                                               | 67 pop ebx
+   39 ret 4                                                      | 68 ret 4
+
+### 0x00a8b990
+## 00451583 ??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z
+ * 0 push ebp                                                    | 
+ * 1 mov ebp, esp                                                | 
+   3 push esi                                                    | 0 push esi
+ * 4 push dword ptr [ebp + 0x10]                                 | 
+   7 mov esi, ecx                                                | 1 mov esi, ecx
+ * 9 push dword ptr [ebp + 8]                                    | 3 push edi
+ * c call ??0?$_Vector_base@_NV?$allocator@_N@std@@@std@@QAE@IABV| 4 mov edi, dword ptr [esp + 0xc]
+ * 11 cmp dword ptr [ebp + 8], 0                                 | 8 test edi, edi
+ * 15 mov eax, dword ptr [esi]                                   | a mov dword ptr [esi], 0
+ *                                                               | 10 mov dword ptr [esi + 4], 0
+ *                                                               | 17 mov dword ptr [esi + 8], 0
+ *                                                               | 1e je +2b
+ *                                                               | 20 push edi
+ *                                                               | 21 call _malloc
+ *                                                               | 26 add esp, 4
+ *                                                               | 29 jmp +2d
+ *                                                               | 2b xor eax, eax
+ *                                                               | 2d test edi, edi
+ *                                                               | 2f lea ecx, [eax + edi]
+ *                                                               | 32 mov dword ptr [esi], eax
+ *                                                               | 34 mov dword ptr [esi + 4], eax
+ *                                                               | 37 mov dword ptr [esi + 8], ecx
+   17 jbe +27                                                    | 3a jbe +48
+ * 19 mov ecx, dword ptr [ebp + 8]                               | 3c mov ecx, dword ptr [esp + 0x10]
+ * 1c mov edx, dword ptr [ebp + 0xc]                             | 40 mov dl, byte ptr [ecx]
+ * 1f mov dl, byte ptr [edx]                                     | 
+   21 mov byte ptr [eax], dl                                     | 42 mov byte ptr [eax], dl
+   23 inc eax                                                    | 44 inc eax
+ * 24 dec ecx                                                    | 45 dec edi
+   25 jne +1c                                                    | 46 jne +40
+   27 mov dword ptr [esi + 4], eax                               | 48 mov dword ptr [esi + 4], eax
+ *                                                               | 4b pop edi
+   2a mov eax, esi                                               | 4c mov eax, esi
+   2c pop esi                                                    | 4e pop esi
+ * 2d pop ebp                                                    | 
+   2e ret 0xc                                                    | 4f ret 0xc
