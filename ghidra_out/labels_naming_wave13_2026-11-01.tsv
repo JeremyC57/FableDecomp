@@ -19,5 +19,4 @@ address	name	evidence
 013b8388	PInputManager	naming wave 13 pmgr: ?PInputManager@@3PAVCInputManager@@A (GFInitialise copy of GSystemManager+0x58 = Ego_r CSystemManager::PInputManager)
 013b837c	PGraphicBankManager	naming wave 13 pmgr: ?PGraphicBankManager@@3PAVCGraphicBankManager@@A (GFInitialise copy of GSystemManager+0x6c = Ego_r CSystemManager::PGraphicBankManager)
 013b838c	PFontManager	naming wave 13 pmgr: ?PFontManager@@3PAVCFontManager@@A (GFInitialise copy of GSystemManager+0x84, CFontManager ctor 0x009E2E30)
-0124f2b8	TWO_PI	naming wave 13 twopi: ?TWO_PI@@3NB (ESTABLISHED_SPELLINGS: single shared extern const double, Lionhead ALL_CAPS constant style)
 0129ba3c	EPSILON	naming wave 13 eps: ?EPSILON@@3MB (ESTABLISHED_SPELLINGS: single shared extern const float 1e-4f, 49 TUs)
