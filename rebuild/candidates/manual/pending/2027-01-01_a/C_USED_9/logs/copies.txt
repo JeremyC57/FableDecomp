@@ -1,0 +1,63 @@
+== 00436d30 ??0CEngineManager@@QAE@XZ | equal -> equal
+   ??_GCEngineManager@@UAEPAXI@Z | differs first byte at 0, 23 bytes differ -> equal | not reached from the row
+== 006421c0 ?TransferIn@?$CPersistContext_TransferableComponent@VCRGBColour@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z | equal -> equal
+   ??0CRGBColour@@QAE@EEE@Z | - -> no home | not reached from the row
+   ??0CRGBColour@@QAE@XZ | differs first byte at 2, 15 bytes differ -> - | gone
+   ?Initialise@CRGBColour@@QAEXEEEE@Z | - -> no home | not reached from the row
+== 006421f0 ?TransferOut@?$CPersistContext_TransferableComponent@VCRGBColour@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z | equal -> equal
+   ??0CRGBColour@@QAE@EEE@Z | - -> no home | not reached from the row
+   ??0CRGBColour@@QAE@XZ | differs first byte at 2, 15 bytes differ -> - | gone
+   ?Initialise@CRGBColour@@QAEXEEEE@Z | - -> no home | not reached from the row
+== 007100a0 ??$for_each@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@std@@VCMultiplyAnimSetAlphaBy@?A0x@@@std@@YI?AVCMultiplyAnimSetAlphaBy@?A0x@@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@0@0V12@@Z | equal -> equal
+   ?SetAlpha@CAnimSet@@QAEXM@Z | differs first byte at 0, 16 bytes differ -> equal | not reached from the row
+== 009b8ca0 ??$sort_heap@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@Z | equal -> equal
+   ??1CDefClassInfo@CDefinitionManager@@QAE@XZ | differs first byte at 0, 11 bytes differ -> equal | not reached from the row
+== 00aecd70 ?GetFadeAlpha@CParticleEmitter@NParticleEngine@@QBEMM@Z | equal -> equal
+   ??0C3DBoundingSphere@@QAE@XZ | - -> no home | not reached from the row
+   ??0C3DVector@@QAE@MMM@Z | - -> no home | not reached from the row
+   ?BuildBoundingSphere@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@M@Z | - -> no home | not reached from the row
+   ?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ | - -> no home | not reached from the row
+   ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@@Z | - -> equal | not reached from the row
+   ?Set@C3DBoundingSphere@@QAEXABVC3DVector@@M@Z | - -> no home | not reached from the row
+   ?UpdateSystemsVisibility@CParticleEmitter@NParticleEngine@@QAEXM@Z | - -> no home | not reached from the row
+== 00aed2f0 ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMABVCEnginePrimitivePrepareInfo@@@Z | equal -> equal
+   ?GetFadeAlpha@CParticleEmitter@NParticleEngine@@QBEMM@Z | differs first byte at 0, 170 bytes differ -> equal | used
+== 00b814b0 ?Render@CEngineClothSimulationAnimatedMesh@@UAEXABVC3DPrimitive2@@ABVCEngineSubPrimitiveAnimatedMesh@@ABVC3DMesh2@@ABVC3DAnimationBlendState@@3MABVCMatrix3x4@@W4ERenderPassType@@@Z | equal -> equal
+   ??0C3DVector@@QAE@XZ | - -> no home | not reached from the row
+   ??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z | differs first byte at 6, 71 bytes differ -> - | gone
+   ?TransformPoint@CMatrix3x4@@QBEXABVC3DVector@@AAV2@@Z | - -> no home | not reached from the row
+== 00b81640 ?Render@CEngineClothSimulation2DAnimatedMesh@@UAEXABVC3DPrimitive2@@ABVCEngineSubPrimitiveAnimatedMesh@@ABVC3DMesh2@@ABVC3DAnimationBlendState@@3MABVCMatrix3x4@@W4ERenderPassType@@@Z | equal -> equal
+   ??0C3DVector@@QAE@XZ | - -> no home | not reached from the row
+   ??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z | differs first byte at 6, 71 bytes differ -> - | gone
+   ?TransformPoint@CMatrix3x4@@QBEXABVC3DVector@@AAV2@@Z | - -> no home | not reached from the row
+== 00ea76e0 ??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z | equal -> equal
+   ??$_Destroy@U?$pair@$$CBVCCharString@@_N@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@_N@0@@Z | - -> no home | not reached from the row
+   ??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z | - -> equal | not reached from the row
+   ??0?$CRetailMap@$0BI@@@QAE@XZ | no home -> - | gone
+   ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator | - -> no home | not reached from the row
+   ??0?$_Rb_tree_base@$0BI@@@QAE@XZ | no home -> - | gone
+   ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@_N@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharStri | - -> no home | not reached from the row
+   ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@ | - -> no home | not reached from the row
+   ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@std@@@std@@QAE@ABV01@@Z | - -> no home | not reached from the row
+   ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??0?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??0?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$alloc | - -> no home | not reached from the row
+   ??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z | no home -> - | gone
+   ??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ | - -> no home | not reached from the row
+   ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator | - -> equal | not reached from the row
+   ??1?$_Rb_tree_base@U?$pair@$$CBVCCharString@@_N@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@2@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@ | - -> no home | not reached from the row
+   ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE@XZ | - -> equal | not reached from the row
+   ??1?$pair@$$CBVCCharString@@_N@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1CQuestScriptObject@@UAE@XZ | no home -> - | gone
+   ??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_G?$pair@$$CBVCCharString@@_N@std@@QAEPAXI@Z | - -> no home | not reached from the row
+   ??_GCV_MazeResearchScript@NScript@@UAEPAXI@Z | differs first byte at 5, 22 bytes differ -> equal | not reached from the row
+   ?_M_empty_initialize@?$CRetailMap@$0BI@@@QAEXXZ | no home -> - | gone
+   ?_M_empty_initialize@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharStrin | - -> no home | not reached from the row
+   ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$al | - -> equal | not reached from the row
+   ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@2@IPBX@Z | - -> no home | not reached from the row
+   ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$alloc | - -> equal | not reached from the row
+   ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@2@I@Z | - -> no home | not reached from the row

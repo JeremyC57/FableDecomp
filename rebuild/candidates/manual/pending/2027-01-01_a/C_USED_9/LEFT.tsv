@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+007d0a40	004110b0	-	-	open work: two unused copies, Transfer<long> and Transfer<float> (0x004107E0) with a name argument, are not those of Fable.exe: the row puts in place what looks like the one-argument Transfer 0x00431102 / 0x00431061, but without setting DefaultVal. With that function from engine/CPersistContext.h and engine/CPersistTraits.h the row is not equal. 0x007D0070 has the same local model. On the list of the ten Transfer rows of C_USED_4

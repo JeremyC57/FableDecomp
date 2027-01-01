@@ -1,0 +1,2 @@
+address	test	why
+00aecd70	rebuild/tests/00/ae/NParticleEngineCParticleEmitter_GetFadeAlpha_00aecd70_test.cpp	unchanged, passes. The row is a thin row now: its function in the object is byte for byte Fable.exe's, with all call targets, and has no code of its own
