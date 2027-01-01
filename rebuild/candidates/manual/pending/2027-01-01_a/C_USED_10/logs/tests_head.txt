@@ -1,0 +1,11 @@
+the three tests on the head's objects (each has to fail)
+  TEST OUTPUT 00c9c620: exit code 1, wanted '00c9c620_TEST PASS', stdout "the row's object, n = 64: not the transform\n00c9c620_TEST FAIL\n", 
+00c9c620
+   FAIL with object
+  TEST OUTPUT 00c9c870: exit code 1, wanted '00c9c870_TEST PASS', stdout "the row's object, n = 64: not the transform\n00c9c870_TEST FAIL\n", 
+00c9c870
+   FAIL with object
+  TEST OUTPUT 00c93e30: exit code 1, wanted '00c93e30_TEST PASS', stdout 'the wrong curve, case 10\n00c93e30_TEST FAIL\n', 
+00c93e30
+   FAIL with object
+3 {'FAIL with object': 3}

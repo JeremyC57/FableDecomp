@@ -1,0 +1,14 @@
+008e8e50   RELOCATION_MATCH PASS   GetStrafingAnimationName
+00c93080   RELOCATION_MATCH PASS   max_seeds
+00c9c620   RELOCATION_MATCH PASS   mdct_backward
+00c92e20   RELOCATION_MATCH PASS   seed_loop
+00c93e30   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c93e30   RELOCATION_MATCH PASS   _vp_tonemask
+00c9c870   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c9c870   RELOCATION_MATCH PASS   mdct_forward
+008e8ff0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008e8ff0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+008e8ff0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008e8ff0   RELOCATION_MATCH PASS   GetStrafingAnimationName
+008e8e50   RELOCATION_MATCH PASS   GetStrafingAnimationName
+strict leaf + headers: 8 / 8 MATCH or RELOCATION_MATCH with PASS

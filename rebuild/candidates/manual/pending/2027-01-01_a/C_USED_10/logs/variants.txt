@@ -1,0 +1,22 @@
+wrong variants of the rows' sources, one change at a time; result of the row's test on the object
+0x00C93E30	noticed	P_LEVEL_0)*.1f)	->	P_LEVEL_0)*.1)
+0x00C9C620	noticed	x[14] = r0; x[15] = r1;	->	x[14] = r1; x[15] = r0;
+0x00C9C870	noticed	x[14] = r0; x[15] = r1;	->	x[14] = r1; x[15] = r0;
+0x00C93E30	noticed	choice=max(choice,0);	->	choice=max(choice,1);
+0x00C9C620	noticed	x[10] = MULT_NORM((r0 - r1) * cPI2_8);	->	x[10] = MULT_NORM((r0 + r1) * cPI2_8);
+0x00C9C870	noticed	x[10] = MULT_NORM((r0 - r1) * cPI2_8);	->	x[10] = MULT_NORM((r0 + r1) * cPI2_8);
+0x00C93E30	noticed	choice=min(choice,P_LEVELS-1);	->	choice=min(choice,P_LEVELS-2);
+0x00C9C620	noticed	x[6] = r1; x[7] = r0;	->	x[6] = r0; x[7] = r1;
+0x00C9C870	noticed	x[6] = r1; x[7] = r0;	->	x[6] = r0; x[7] = r1;
+0x00C93E30	noticed	#define P_LEVEL_0 30.	->	#define P_LEVEL_0 31.
+0x00C9C620	noticed	x[1] = MULT_NORM(r1 * cPI1_8 - r0 * cPI3_8);	->	x[1] = MULT_NORM(r1 * cPI1_8 + r0 * cPI3_8);
+0x00C9C870	noticed	x[1] = MULT_NORM(r1 * cPI1_8 - r0 * cPI3_8);	->	x[1] = MULT_NORM(r1 * cPI1_8 + r0 * cPI3_8);
+0x00C93E30	noticed	#define P_LEVEL_0 30.	->	#define P_LEVEL_0 29.
+0x00C93E30	noticed	seed[seedptr]<lin)	->	seed[seedptr]>lin)
+0x00C93E30	noticed	float lin=amp+curve[i];	->	float lin=amp-curve[i];
+0x008E8FF0	noticed (test of 0x008E8E50)	GetCurrentMode() == 0x19	->	GetCurrentMode() == 0x18
+0x008E8FF0	noticed (test of 0x008E8E50)	thing.ThingType == 2 &&	->	thing.ThingType == 1 &&
+0x008E8FF0	noticed (test of 0x008E8E50)	physics->Position.Y - physics->OldPosition.Y	->	physics->OldPosition.Y - physics->Position.Y
+0x008E8FF0	noticed (test of 0x008E8E50)	GetStrafingAnimationName(movement, facing, movementType)	->	GetStrafingAnimationName(facing, movement, movementType)
+0x008E8FF0	noticed (test of 0x008E8E50)	physics->Position.X - physics->OldPosition.X	->	physics->OldPosition.X - physics->Position.X
+20 changes, 20 noticed

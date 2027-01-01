@@ -1,0 +1,23 @@
+== 008e8e50 ?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z | equal -> equal
+   ??0C3DVector@@QAE@XZ | - -> no home | not reached from the row
+   ?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVCThing@@W4EMovementType@@@Z | - -> equal | not reached from the row
+== 008e8ff0 ?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVCThing@@W4EMovementType@@@Z | equal -> equal
+   ??0C3DVector@@QAE@ABV0@@Z | - -> no home | not reached from the row
+   ??TC3DVector@@QBE?BV0@ABV0@@Z | - -> no home | not reached from the row
+   ?Cross@C3DVector@@QBE?BV1@ABV1@@Z | - -> equal | not reached from the row
+   ?GFRoot@@YIMM@Z | - -> no home | not reached from the row
+   ?GetAccurateMagnitude@C3DVector@@QBEMXZ | - -> no home | not reached from the row
+   ?GetMagnitude@C3DVector@@QBEMXZ | equal -> - | gone
+   ?GetSquaredMagnitude@C3DVector@@QBEMXZ | no home -> - | gone
+   ?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z | differs first byte at 2, 229 bytes differ -> equal | used
+== 00c92e20 _seed_loop@24 | equal -> equal
+   _seed_curve@28 | differs first byte at f, 2 bytes differ -> equal | used
+== 00c93080 _max_seeds@12 | equal -> equal
+   _seed_loop@24 | differs first byte at 21, 40 bytes differ -> differs first byte at 21, 40 bytes differ | not reached from the row
+== 00c93e30 @_vp_tonemask@20 | equal -> equal
+   _max_seeds@12 | differs first byte at 27, 86 bytes differ -> differs first byte at 27, 86 bytes differ | used
+   _seed_loop@24 | differs first byte at 21, 40 bytes differ -> differs first byte at 21, 40 bytes differ | used
+== 00c9c620 @mdct_backward@12 | equal -> equal
+   _mdct_butterfly_32 | differs first byte at 1e, 355 bytes differ -> equal | used
+== 00c9c870 @mdct_forward@12 | equal -> equal
+   _mdct_butterfly_32 | differs first byte at 1e, 355 bytes differ -> equal | used

@@ -1,0 +1,8 @@
+address	leaf
+008e8e50	?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z
+008e8ff0	?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVCThing@@W4EMovementType@@@Z
+00c92e20	_seed_loop@24
+00c93080	_max_seeds@12
+00c93e30	@_vp_tonemask@20
+00c9c620	@mdct_backward@12
+00c9c870	@mdct_forward@12
