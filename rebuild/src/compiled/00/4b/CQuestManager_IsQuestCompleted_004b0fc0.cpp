@@ -1,3 +1,4 @@
+// Leaf: ?IsQuestCompleted@CQuestManager@@QBE_NABVCCharString@@@Z
 // CQuestManager::IsQuestCompleted(const CCharString&) -- whether a living completed quest-card thing carries the named quest script's card
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B0FC0, length 175 bytes, `ret 4`
 // (PDB ?IsQuestCompleted@CQuestManager@@QBE_NABVCCharString@@@Z).
@@ -10,27 +11,33 @@
 #include "fable_compiler.h"
 extern "C" void __cdecl free(void* p);                   // 0x00BFEA14 (MSVCR71)
 
-class CCharStringData { public:                                 // the shared string block
-    const char*   Data;                                  // +0x00
-    unsigned long Length;                                // +0x04
-};
-template <class T> class CBasicString { public:                       // Ego_r.pdb: the string base of CCharString (data and inline comparisons)
-    CCharStringData* PStringData;
+template <class T> class CBasicString { public:           // Ego_r.pdb: the characters and their length
+    T*            PData;                                 // +0x00
+    unsigned long StringLength;                          // +0x04
+    bool operator==(const CBasicString& other) const     // 0x004A93C0
+    {
+        if (StringLength != other.StringLength)
+            return false;
+        return Compare(PData, other.PData) == 0;
+    }
 protected:
     static long __fastcall Compare(const T* a, const T* b);   // 0x00411570 (Ego_r.pdb ?Compare@?$CBasicString@D@@KIJPBD0@Z, protected static)
-public:
-    bool operator==(const CBasicString& other) const
+};
+class CCharStringData { public:                          // the shared string block
+    CBasicString<char> Data;                             // +0x00
+};
+class CCharString { public:
+    CCharStringData* PStringData;
+    bool operator==(const CCharString& other) const
     {
         CCharStringData* a = PStringData;
         CCharStringData* b = other.PStringData;
         if (a == b)
             return true;
-        if (a && b && a->Length == b->Length)
-            return Compare(a->Data, b->Data) == 0;
+        if (a && b)
+            return a->Data == b->Data;
         return false;
     }
-};
-class CCharString : public CBasicString<char> { public:
 };
 
 class CTCBase;

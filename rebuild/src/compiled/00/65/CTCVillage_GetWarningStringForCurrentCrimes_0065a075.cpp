@@ -24,6 +24,31 @@
 #undef COpinionDeedEffectsDef
 
 template<class T>class CBasicString{protected:T*PData;unsigned long StringLength;public:__declspec(noinline)bool operator==(const T*s)const{return Compare(PData,s)==0;}protected:static long __fastcall Compare(const T*a,const T*b){while(*a||*b){if(*a<*b)return -1;if(*a>*b)return 1;++a;++b;}return 0;}};
+#ifdef _MSC_VER
+#pragma optimize("ty", on)   // speed code, as the home 0x00411570
+#endif
+template <> inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+long __fastcall CBasicString<char>::Compare(const char* a, const char* b)
+{
+    for (;;) {
+        char ca = *a;
+        if (ca == 0 && *b == 0)
+            return 0;
+        char cb = *b;
+        if (ca < cb)
+            return -1;
+        if (ca > cb)
+            return 1;
+        ++a;
+        ++b;
+    }
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 // Layout: only original string-data Data prefix is read; complete allocation metadata is not materialized.
 class CCharStringData{public:CBasicString<char>Data;};
 class CCharString{protected:CCharStringData*PStringData;public:CCharString();CCharString(const CCharString&);~CCharString();const CCharString&operator=(const CCharString&);const CCharString&operator=(const char*);FABLE_FORCEINLINE bool operator==(const char*s)const{if(!PStringData){if(strcmp(s,"")==0)return true;return false;}return PStringData->Data==s;}};

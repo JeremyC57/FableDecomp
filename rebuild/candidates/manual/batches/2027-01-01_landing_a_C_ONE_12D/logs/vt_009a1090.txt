@@ -1,0 +1,5 @@
+009a1090.obj ??_7CFontBank@@6B@ retail 0129ab38 slots 6 OK notes 0
+  0 OK 009a0b30 ??_ECFontBank@@UAEPAXI@Z ??_G bytes EQ (46)
+009a1090.obj ??_7CStreamingFontBank@@6B@ retail 0129ab54 slots 6 OK notes 0
+  0 OK 009a4e40 ??_ECStreamingFontBank@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

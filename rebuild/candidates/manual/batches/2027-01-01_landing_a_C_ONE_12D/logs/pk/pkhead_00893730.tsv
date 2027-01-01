@@ -1,0 +1,9 @@
+# leaf ?MsgOnQuestCompletedBeforeScreenShown@CGameScriptInterface@@UBE_NABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CMessageEventFilter_OccuredBetween@@QAE@JJ@Z
+NEQ	NEQ	004a93c0	b,c	pickany	35	34	n	n	??8?$CBasicString@D@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_OccuredBetween@@@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_OccuredBetween@@@Z

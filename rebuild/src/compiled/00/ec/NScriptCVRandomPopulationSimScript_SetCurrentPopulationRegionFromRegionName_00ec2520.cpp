@@ -11,7 +11,7 @@
 //   "Witchwood2" 0x012DCEF8, "Witchwood4" 0x012DCF10, "LookoutPoint" 0x012C3394, "" 0x0122D70E.
 // Layout (retail = Ego_r.pdb - 0x14): CurrentPopulationRegion +0x5c (CLevelScriptBase Game +0x40).
 // Shape: if / else-if chain of `||` comparisons (the landed 0x00F088E0 inline CCharString::operator== model, with Compare
-//   defined in the TU under auto_inline(off) so it stays a call); the last `else` is a bare terminating test.
+//   defined in this file and kept a call); the last `else` is a bare terminating test.
 #include "fable_compiler.h"
 #include <string.h>
 template <class T> class CBasicString { public:        // 13 bytes, pack(1)
@@ -29,8 +29,11 @@ class CCharStringData { public:                         // 17 bytes
     long               NoRefs;                          // +0x0d
 };
 #pragma pack(pop)
-#pragma auto_inline(off)
-template <> long __fastcall CBasicString<char>::Compare(const char* a, const char* b)
+template <class T>
+#ifdef _MSC_VER
+__declspec(noinline)   // a call in Fable.exe; auto_inline(off) does not hold for a template
+#endif
+long __fastcall CBasicString<T>::Compare(const T* a, const T* b)
 {
     for (;;) {
         char ca = *a;
@@ -45,7 +48,6 @@ template <> long __fastcall CBasicString<char>::Compare(const char* a, const cha
         ++b;
     }
 }
-#pragma auto_inline(on)
 class CCharString { public:
     CCharStringData* PStringData;
     FABLE_FORCEINLINE bool operator==(const char* text) const

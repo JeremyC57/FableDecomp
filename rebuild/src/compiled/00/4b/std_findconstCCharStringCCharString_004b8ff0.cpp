@@ -1,5 +1,5 @@
 // std::__find<const CCharString*, CCharString>(const CCharString* first, const CCharString* last, const CCharString& val, const random_access_iterator_tag&) -- STLport random-access find over a const CCharString range: four-way unrolled scan for the first string equal to val, else last
-// Leaf: ??$__find@PBVCCharString@@V1@@std@@
+// Leaf: ??$__find@PBVCCharString@@V1@@std@@YIPBVCCharString@@PBV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004B8FF0, 427 bytes, `__fastcall` (first ecx, last edx), `ret 8` (the value reference
 //   + the empty tag reference).
 // Identity (probable): byte-identical to the landed __find<CCharString*, CCharString> 0x004B8E40, but a separate COMDAT
@@ -18,7 +18,7 @@ protected:
 };
 
 #pragma auto_inline(off)
-template <> long __fastcall CBasicString<char>::Compare(const char* a, const char* b)   // the landed 0x00411570 body
+template <class T> long __fastcall CBasicString<T>::Compare(const T* a, const T* b)   // the landed 0x00411570 body
 {
     for (;;) {
         char ca = *a;

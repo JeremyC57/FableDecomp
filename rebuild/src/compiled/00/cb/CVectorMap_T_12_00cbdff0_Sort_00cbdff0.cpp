@@ -1,26 +1,20 @@
-// CVectorMap<T_12_00cbdff0>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
-// Leaf: ?Sort@CVectorMap_T_12_00cbdff0@
-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/cb/CGuiVarTransferBool_TransferToGui_00cbdff0.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement12_00cbdf70` (element size 12); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
-// CVectorMap_T_12_00cbdff0::Sort @ 00cbdff0
+// CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<..> >::Sort() -- sorts the entries and clears Dirty
+// Leaf: ?Sort@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBDFF0.
+// Map: CScriptBase::EntityScriptBindings, CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<..> > (Ego_r.pdb), 12-byte entries.
+// Callee: the std::sort 0x00CBDF70 of these entries, which fixes the type.
+// Name: FableWin.pdb and Ego_d.pdb have this member. Fable.exe holds no reference to it.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CSymbolMap.h"
+class CEntityScriptBindingBase;
 
-struct GuiTargetObj;
-
-// callee @ 0xcbdf70 : ecx=obj, edx=second reg arg, one pushed stack arg (bool)
-void __fastcall SetGuiBoolValue(GuiTargetObj* obj, void* edxArg, unsigned char value);
-
-struct CVectorMap_T_12_00cbdff0
-{
-    GuiTargetObj* pTarget;   // +0x00
-    void*         edxArg;    // +0x04
-    int           pad08;     // +0x08
-    unsigned char curValue;  // +0x0C
-    unsigned char dirtyFlag; // +0x0D
-
-    void Sort();
-};
-
-void CVectorMap_T_12_00cbdff0::Sort()
-{
-    SetGuiBoolValue(this->pTarget, this->edxArg, this->curValue);
-    this->dirtyFlag = 0;
-}
+typedef CCountedPointer<CEntityScriptBindingBase> TBinding;
+typedef CVectorMap<CCharString, TBinding, CCompareString<TBinding> > TMap;
+template void TMap::Sort();

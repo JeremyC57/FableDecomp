@@ -1,0 +1,6 @@
+??0CPersistInfo@@QAE@ABU0@@Z
+??0SPersistPair@@QAE@ABU0@@Z
+??1CPersistInfo@@QAE@XZ
+??1SPersistPair@@QAE@XZ
+??RCKeyPairCompareLess@@QBE_NABUSPersistPair@@0@Z
+?make_heap@@YAXPAUSPersistPair@@0UCKeyPairCompareLess@@@Z

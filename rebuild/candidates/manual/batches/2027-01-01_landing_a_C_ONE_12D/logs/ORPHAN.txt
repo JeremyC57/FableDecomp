@@ -1,0 +1,56 @@
+orphan check: 49 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13106 live self addresses added)
+orphan check: 49 symbols lose their last address
+orphan check: 40667 landed candidate objects
+orphan check: 4 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: @Sub_notify@12 _g_GFPreMainMemoryUsed
+orphan check: preprocessor cache 44637 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 40667 hits (3971 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$AdjustHeap@U?$Pair_00cb9fa0@_KUPersist_00cb9fa0@@@@UCompare_00cb9fa0@@@@YIXPAU?$Pair_00cb9fa0@_KUPersist_00cb9fa0@@@@HHU0@UCompare_00cb9fa0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$PushHeap@U?$Pair_00cb9fa0@_KUPersist_00cb9fa0@@@@UCompare_00cb9fa0@@@@YIXPAU?$Pair_00cb9fa0@_KUPersist_00cb9fa0@@@@HHU0@UCompare_00cb9fa0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_M_insert_overflow@U__false_type@@@CEntryPairVector@@QAEXPAUCEntryPair@@ABU1@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Push_heap@PAU?$pair@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@N00cb93e0@@HU12@U?$CKeyPairCompareLess@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@2@@N00cb93e0@@YIXPAU?$pair@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@0@HHU10@U?$CKeyPairCompareLess@_KUCPersistInfo@CRuntimeScriptedEntityPersist@NScript@N00cb93e0@@@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGuiVarTransferBool_sink@@YIXPAXH_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCVillage_OnInitialActivate@@YIXPAVCTCVillage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Compare_00411570@@YIJPBD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoCreatureEvasion@CPhysicsForceModelBase@NCameraModes@@QAE?AVC3DVector@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAlphaChange@CFadeinSummoner@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InnerActivate_00cbdf70@@YIXPAUCInner@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertEntry@CEntryScriptVectorMap@@QAEXABUCEntryKey@@ABUCCountedPointer_CEntryScriptBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_00cbcf20@@YIXPAUSElement16@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntrosortLoop_00cbd700@@YIXPAUSElement16@@00JUSCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@?$CVectorMap@VCCharString@@UCScriptBindingPtr@@V?$CCompareString@UCScriptBindingPtr@@@@@@QAEPAU?$pair@VCCharString@@UCScriptBindingPtr@@@std@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CBindingMap@@QAEPAUSBindingEntry@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CEntityScriptMap@@QAEPAUCEntityScriptEntry@@AB_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@@YIXPAVCTCVillage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PhaseMe@CFadeinSummoner@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PhaseMe@CFadeinSummoner@CQ_MinionCampScript@NScript@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetFuncAsPaused@CSpawnedFuncBaseRetail@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetGuiBoolValue@@YIXPAUGuiTargetObj@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetKillRequested@CActiveEntityScriptBase@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_12_00cbdff0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort@CVectorMap_T_16_00cbdfd0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Sort_SElement16_00cbdef0@@YIXPAUSElement16@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSortAux_00cbb270@@YIXPAUSElement16@@00USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnitSet@@3QBVC3DVector@@B: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@CEntityScriptMap@@QAEXPAUCEntityScriptEntry@@ABU2@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__adjust_heap@@YIXPAUSPersistPair@@JJU1@UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__make_heap@@YIXPAUSPersistPair@@0UCKeyPairCompareLess@@0PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__partial_sort@@YIXPAUSPersistPair@@000UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap@@YIXPAUSPersistPair@@00U1@UCKeyPairCompareLess@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_BoastList@@3PAUSListNode@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_EvasionSampleOffsets@@3QBVC3DVector@@B: 0 landed objects define or reference it, 0 not cleared
+  ?g_QuickAccessList@@3UCNodeList@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_StreamingGlyphCache_013bda70@@3PAY07USStreamingGlyphCacheEntry_013bda70@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_UndoAbility@@3W4EHeroAbility@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_UndoStat@@3W4EHeroTrainableStatType@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_XAxis@@3VC3DVector@@B: 0 landed objects define or reference it, 0 not cleared
+  ?g_YAxis@@3VC3DVector@@B: 0 landed objects define or reference it, 0 not cleared
+  ?g_ZAxis@@3VC3DVector@@B: 0 landed objects define or reference it, 0 not cleared
+  ?g_pUndoMousePointer@@3PAVCComponent@NUISystem@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pUndoYesNoDialog@@3PAVCComponent@NUISystem@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pUndoYesNoDialog@@3PAVCYesNo@NUISystem@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_value_013d2e0c@@3PAXA: 0 landed objects define or reference it, 0 not cleared
+  ?sort@@YIXPAUCEntityScriptEntry@@0UCEntityScriptCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sort_heap@@YIXPAUSPersistPair@@0UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  @Sub_notify@12: 0 landed objects define or reference it, 0 not cleared
+  _g_GFPreMainMemoryUsed: 0 landed objects define or reference it, 0 not cleared

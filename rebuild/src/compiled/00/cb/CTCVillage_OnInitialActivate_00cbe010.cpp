@@ -1,24 +1,15 @@
-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x00cbe010
-// Leaf: OnInitialActivate
+// CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >::Update() -- sorts the entries if Dirty is set, and clears it
+// Leaf: ?Update@?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBE010.
+// Map: CScriptBase::EntityScripts, CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > (Ego_r.pdb), 16-byte entries.
+// Callee: the std::sort 0x00CBDEF0 of these entries, which fixes the type.
+// Name: FableWin.pdb and Ego_d.pdb have this member. Fable.exe holds no reference to it.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CVectorMap.h"
+class CActiveEntityScriptBase;
 
-struct Sub;
-
-// callee @ 0xcbdef0: __fastcall(this=ecx, edx arg, stack byte arg)
-extern "C" void __fastcall Sub_notify(Sub* self, int arg, unsigned char flag);
-
-class CTCVillage { public:
-    Sub*          field0;   // +0x00
-    int           ParentThing;   // +0x04
-    // +0x08 padding
-    char          pad8[4];  // +0x08
-    unsigned char byte_0c;  // +0x0c
-    unsigned char byte_0d;  // +0x0d
-};
-
-void __fastcall CTCVillage_OnInitialActivate(CTCVillage* self)
-{
-    if (self->byte_0d) {
-        Sub_notify(self->field0, self->ParentThing, self->byte_0c);
-        self->byte_0d = 0;
-    }
-}
+typedef CCountedPointer<CActiveEntityScriptBase> TScript;
+template void CVectorMap<unsigned __int64, TScript>::Update();

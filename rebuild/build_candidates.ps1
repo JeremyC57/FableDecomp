@@ -47121,14 +47121,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbdfd0'
-        Module = 'CVectorMap<T_16_00cbdfd0>'
+        Module = 'CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>'
         Source = '00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0.cpp'
         TestSource = '00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0_test.cpp'
         PassPattern = '00cbdfd0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00cbdff0'
-        Module = 'CVectorMap<T_12_00cbdff0>'
+        Module = 'CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>'
         Source = '00/cb/CVectorMap_T_12_00cbdff0_Sort_00cbdff0.cpp'
         TestSource = '00/cb/CVectorMap_T_12_00cbdff0_Sort_00cbdff0_test.cpp'
         PassPattern = '00cbdff0_TEST PASS'
@@ -64481,7 +64481,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbe010'
-        Module = '_global'
+        Module = 'CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>'
         Source = '00/cb/CTCVillage_OnInitialActivate_00cbe010.cpp'
         TestSource = '00/cb/CTCVillage_OnInitialActivate_00cbe010_test.cpp'
         PassPattern = 'BEHAVIOR_PASS_cbe010'
@@ -67000,7 +67000,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f359f0'
-        Module = '_global'
+        Module = 'CSpawnedFuncBase'
         Source = '00/f3/EnableNavigator_EnableNavigator_00f359f0.cpp'
         TestSource = '00/f3/EnableNavigator_EnableNavigator_00f359f0_test.cpp'
         PassPattern = 'OK_00f359f0'
@@ -90193,7 +90193,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbe030'
-        Module = '_global'
+        Module = 'CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>'
         Source = '00/cb/CTCVillage_OnInitialActivate_00cbe030.cpp'
         TestSource = '00/cb/CTCVillage_OnInitialActivate_00cbe030_test.cpp'
         PassPattern = 'PASS_00cbe030'
@@ -171094,7 +171094,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbdef0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/cb/global_SortSElement1600cbdef0_00cbdef0.cpp'
         TestSource = '00/cb/global_SortSElement1600cbdef0_00cbdef0_test.cpp'
         PassPattern = '00cbdef0_TEST PASS'
@@ -225831,14 +225831,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cba750'
-        Module = '_global'
+        Module = 'std'
         Source = '00/cb/global_popheap_00cba750.cpp'
         TestSource = '00/cb/global_popheap_00cba750_test.cpp'
         PassPattern = '00cba750_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00cbbeb0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/cb/global_partialsort_00cbbeb0.cpp'
         TestSource = '00/cb/global_partialsort_00cbbeb0_test.cpp'
         PassPattern = '00cbbeb0_TEST PASS'
@@ -241031,7 +241031,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00d9fd80'
-        Module = 'CFadeinSummoner'
+        Module = 'NScript::CQ_MinionCampScript::CFadeinSummoner'
         Source = '00/d9/CFadeinSummoner_PhaseMe_00d9fd80.cpp'
         TestSource = '00/d9/CFadeinSummoner_PhaseMe_00d9fd80_test.cpp'
         PassPattern = '00d9fd80_TEST PASS'
@@ -267306,7 +267306,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00d9fe40'
-        Module = 'CFadeinSummoner'
+        Module = 'NScript::CQ_MinionCampScript::CFadeinSummoner'
         Source = '00/d9/CFadeinSummoner_GetAlphaChange_00d9fe40.cpp'
         TestSource = '00/d9/CFadeinSummoner_GetAlphaChange_00d9fe40_test.cpp'
         PassPattern = '00d9fe40_TEST PASS'
@@ -271216,7 +271216,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbd5d0'
-        Module = 'CEntryScriptVectorMap'
+        Module = 'CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>'
         Source = '00/cb/CEntryScriptVectorMap_InsertEntry_00cbd5d0.cpp'
         TestSource = '00/cb/CEntryScriptVectorMap_InsertEntry_00cbd5d0_test.cpp'
         PassPattern = '00cbd5d0_TEST PASS'
@@ -275417,7 +275417,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cb9fa0'
-        Module = 'SGI'
+        Module = 'std'
         Source = '00/cb/SGI_AdjustHeapscript2400cb9fa0_00cb9fa0.cpp'
         TestSource = '00/cb/SGI_AdjustHeapscript2400cb9fa0_00cb9fa0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -279625,7 +279625,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cba190'
-        Module = 'CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >'
+        Module = 'CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>'
         Source = '00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba190.cpp'
         TestSource = '00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba190_test.cpp'
         PassPattern = '00cba190_TEST PASS'

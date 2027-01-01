@@ -55,7 +55,7 @@ static Deleting SlotOf(void** table, int slot) { union { void* at; Deleting call
 struct Look { void** Table; Look(void* object) : Table(*(void***)object) { } };
 // Stand-ins.
 namespace { CStreamingFontBank* streamingFontBankList[8]; }
-SStreamingGlyphCacheEntry_013bda70 g_StreamingGlyphCache_013bda70[256][8];
+namespace { CStreamingGlyphLookup glyphLookup[256][8]; }
 CBaseClass::CBaseClass() { }
 CBaseClassNonCopyable::CBaseClassNonCopyable() { Log("CBaseClassNonCopyable::CBaseClassNonCopyable", this); }
 CCharString::CCharString() { *(void**)this = 0; Log("CCharString::CCharString", this); }

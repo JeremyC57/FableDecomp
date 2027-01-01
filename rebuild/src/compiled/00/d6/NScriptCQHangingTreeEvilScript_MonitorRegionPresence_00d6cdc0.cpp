@@ -1,3 +1,4 @@
+// Leaf: ?MonitorRegionPresence@CQ_HangingTreeEvilScript@NScript@@QAEXXZ
 // CQ_HangingTreeEvilScript::MonitorRegionPresence() -- record BowerstoneJail as visited, then for each region change: wait for the party to leave and the new region to load, and if it has a party spawn point flag a spawn there (unless already spawned in that region), flag the bandits for removal on a region other than the last one spawned in, and remember the region; otherwise fail the quest for leaving the main route
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D6CDC0, length 692 bytes. Spawned from CQ_HangingTreeEvilScript::DoMission
 //   (0x00D6C067); the HTE twin of CQ_HangingTreeGoodScript::MonitorRegionPresence 0x00D773E0.
@@ -29,7 +30,7 @@ public:
     {
         if (StringLength != other.StringLength)
             return false;
-        return Compare(PData, other.PData) ? false : true;
+        return Compare(PData, other.PData) == 0;
     }
 };
 #pragma pack(push, 1)

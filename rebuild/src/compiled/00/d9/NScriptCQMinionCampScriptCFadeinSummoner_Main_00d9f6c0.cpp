@@ -21,22 +21,21 @@
 // Model (2026-12-22, kit B_DELDTOR_3): CScriptThing is the shared engine/CScriptThing.h with all 79 slots of the table 0x01238C8C (was a local model with 77 slots under made-up names). The local NScript::CIsThingAlive has the three slots of 0x012C32F0.
 // Model (2026-12-23, kit B_CTIMER_1): the constructor and the destructor of engine/CTimer.h are `inline`, as in the units of the homes 0x00CD4450 and 0x00CD4470 (was a strong definition here); same bytes.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CFADEINSUMMONER
 namespace NScript { class CPredicateBase; }
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
+#include "fable_string.h"
 void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
 #include "engine/CCountedPointer.h"
 #include "engine/CBaseClass.h"                          // vtable 0x01231710; ~CBaseClass 0x0099A2E0 (was a row-local struct CBase)
 #include "engine/C3DVector.h"
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"                        // vtable 0x01238C8C (was a row-local model with 77 slots under made-up names)
 inline CScriptThing::~CScriptThing() { }                // 0x004AA840, expanded in the deleting destructor 0x004AB170
 inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }   // 0x004ABE90, expanded at by-value call sites
 inline bool CScriptThing::IsDead() const { return !IsAlive(); }   // 0x004AA890, expanded here
-#define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
 #include "engine/CScriptGameResourceObjectBase.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
@@ -79,40 +78,9 @@ FABLE_FORCEINLINE long CTimer::GetTime() const { return pDSTGame->GetTimer(Timer
 inline CTimer::CTimer() { TimerIndex = pDSTGame->RegisterTimer(); }
 inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 #pragma auto_inline(on)
+#include "engine/CQ_MinionCampScript.h"
 extern "C" int __cdecl rand(void);                    // 0x00BFEB16
 namespace NGlobalConsole { extern bool GDefaultToUsingPhysicsInCutsceneAnimations; }   // 0x01375748 (established spelling; naming wave 35: was g_bScriptAnimationFlag)
-namespace NScript {
-class CQ_MinionCampScript {
-public:
-    unsigned char _pad[0x74];
-    long CurrentStage;                                  // +0x74 (PDB +0x88, MissionStage)
-public:
-    class CFadeinSummoner;           // the entity class below (naming wave 35)
-};
-}
-using NScript::CQ_MinionCampScript;
-class CEntityScriptBase { public:
-    virtual void e00();
-    CGameScriptInterface* Game;                         // +0x04
-    CScriptThing          Me;                           // +0x08
-    bool IsActiveThreadTerminating() const;             // 0x00F35B30
-public:
-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
-};
-namespace NScript {
-class CQ_MinionCampScript::CFadeinSummoner : public CEntityScriptBase {
-public:
-    CQ_MinionCampScript* ParentClass;                   // +0x14
-    void*                PMasterData;                   // +0x18
-    float                MyAlpha;                       // +0x1c
-    float                AlphaGradient;                 // +0x20
-    bool                 AlphaMax;                      // +0x24
-    void PhaseMe();                                     // 0x00D9FD80
-private:
-    virtual void Main();                          // PDB ?Main@CFadeinSummoner@CQ_MinionCampScript@NScript@@EAEXXZ
-};
-}
-
 void NScript::CQ_MinionCampScript::CFadeinSummoner::Main()
 {
     {
@@ -142,7 +110,7 @@ void NScript::CQ_MinionCampScript::CFadeinSummoner::Main()
     Game->EntitySetAsKillable(Me, false, false);
     Game->EntitySetAsToAddToComboMultiplierWhenHit(Me, false);
     CScriptThing effect = Game->CreateEffect("SUMMONER_ALTER_ACTIVE", Me.GetPos(), "", 0.0f, false, false);
-    while (ParentClass->CurrentStage != 2) {
+    while (ParentClass.CurrentStage != 2) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
@@ -156,7 +124,7 @@ void NScript::CQ_MinionCampScript::CFadeinSummoner::Main()
     effectTimer = 12;
     CTimer specialTimer;
     bool playingSpecial = false;
-    while (ParentClass->CurrentStage == 2 || ParentClass->CurrentStage == 3) {
+    while (ParentClass.CurrentStage == 2 || ParentClass.CurrentStage == 3) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;

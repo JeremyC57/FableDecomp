@@ -34,10 +34,11 @@ inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing):Thing(th
 inline CScriptThing::~CScriptThing() {}
 bool FABLE_FASTCALL IsDistanceBetweenThingsUnder(const CScriptThing& thing_a, const CScriptThing& thing_b, float distance);   // 0x00CBE2FF
 // Native Compare 0x00411570 reads both signed character sequences without modifying them.
+template <class T>
 #ifdef _MSC_VER
-#pragma auto_inline(off)
+__declspec(noinline)   // a call in Fable.exe; auto_inline(off) does not hold for a template
 #endif
-template<> long FABLE_FASTCALL CBasicString<char>::Compare(const char* a,const char* b)
+long FABLE_FASTCALL CBasicString<T>::Compare(const T* a, const T* b)
 {
     while (*a || *b) {
         if (*a < *b) return -1;
@@ -46,9 +47,6 @@ template<> long FABLE_FASTCALL CBasicString<char>::Compare(const char* a,const c
     }
     return 0;
 }
-#ifdef _MSC_VER
-#pragma auto_inline(on)
-#endif
 void NScript::CV_OracleScript::CVO_OracleMarker::Main()
 {
     TRetVoid _Fail_Val;

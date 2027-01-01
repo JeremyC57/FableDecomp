@@ -1,0 +1,7 @@
+# leaf ?__partial_sort@@YIXPAUSPersistPair@@000UCKeyPairCompareLess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??RCKeyPairCompareLess@@QBE_NABUSPersistPair@@0@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?make_heap@@YAXPAUSPersistPair@@0UCKeyPairCompareLess@@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CPersistInfo@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CPersistInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0SPersistPair@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1SPersistPair@@QAE@XZ

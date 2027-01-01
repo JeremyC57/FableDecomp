@@ -20,78 +20,18 @@
 #pragma intrinsic(sin, cos)
 extern "C" double FABLE_CDECL sin(double);
 extern "C" double FABLE_CDECL cos(double);
-
+#define FABLE_RETAIL_CPHYSICSFORCEMODELBASE_WORLDMAP_SCAN_BODY
+#define FABLE_RETAIL_CPHYSICSFORCEMODELBASE_UNITSET_ANONYMOUS
+#define FABLE_RETAIL_CPHYSICSFORCEMODELBASE_POTENTIAL_OUT_OF_CLASS
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_STLP_LIST
-#include "engine/C3DVector.h"
-#include "engine/CPhysicsCollisionPointsObject.h"
-extern const C3DVector g_XAxis;                                // 0x013893B8
-extern const C3DVector g_YAxis;                                // 0x013893C4
-extern const C3DVector g_ZAxis;                                // 0x013893D0
-
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_POSITION
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_WORLD
+#define FABLE_RETAIL_CPHYSICSCOLLISIONPOINTSOBJECT_POINTS
+#include "engine/NCameraModes_CPhysicsForceModelBase.h"
 #include "engine/CWorld.h"
-class CWorldMap;
 
 namespace NCameraModes {
-
-class CPhysicsForceModelBase {
-public:
-    virtual void v00();
-    void*                         LinkedState;                 // +0x04
-    CPhysicsCollisionPointsObject Things;                      // +0x08
-    CPhysicsCollisionPointsObject Themes;                      // +0x2C
-    CPhysicsCollisionPointsObject Ground;                      // +0x50
-    C3DVector                     LastAcceleration;            // +0x74
-    C3DVector                     ScanCenter;                  // +0x80
-    C3DVector                     AverageCamPos;               // +0x8C
-    float                         ScanRadSquared;              // +0x98
-    long                          TriggerFrame;                // +0x9C
-
-protected:                                                 // Ego_r.pdb / FableWin.pdb IAE (protected)
-    template <class T>
-    void UpdateScan(CPhysicsCollisionPointsObject& points, T& container, const C3DVector& centre, long flags, float radius);
-};
-
-template <class T>
-void CPhysicsForceModelBase::UpdateScan(CPhysicsCollisionPointsObject& points, T& container, const C3DVector& centre,
-                                        long flags, float radius)
-{
-    unsigned long frame = CWorld::GetFrame();
-    long density = points.ScanDensity;
-    long step = frame % density;
-    TriggerFrame = frame;
-    float phase = (float)step / density;
-    if (TriggerFrame < frame + points.ScanDensity)
-    {
-        for (float theta = points.StartTheta; theta <= DELTA_NOTIONAL_ZERO + 0.5f; theta += points.DeltaTheta)
-        {
-            long count = (long)((1.0f - (theta - 0.25f) * (theta - 0.25f) * 14.3f) * points.ScanDensity);
-            if (frame % (points.ScanDensity / count) != 0)
-                continue;
-
-            std::list<std::pair<float, std::list<C3DVector> > >::iterator it = points.SmartPointList.begin();
-            bool found = false;
-            while (it != points.SmartPointList.end() && !found)
-            {
-                float ringTheta = (*it++).first;
-                if (ringTheta > theta - DELTA_NOTIONAL_ZERO && ringTheta < DELTA_NOTIONAL_ZERO + theta)
-                    found = true;
-            }
-            --it;
-            std::list<C3DVector>& ring = (*it).second;
-            if (ring.size() == (unsigned long)count)
-                ring.pop_front();
-
-            // parenthesised factors: 6 PAREN tuples, retail's region cut at 0x008FC6B7 (see the header note)
-            C3DVector end = centre + g_YAxis * radius * ((cos(phase * 6.2831854820251465))) * (sin(theta * 6.2831854820251465))
-                                   + g_XAxis * radius * (sin(phase * 6.2831854820251465)) * (sin(theta * 6.2831854820251465))
-                                   + g_ZAxis * radius * ((cos(theta * 6.2831854820251465)));
-            ring.push_back(end);
-        }
-    }
+template void CPhysicsForceModelBase::UpdateScan<const CWorldMap>(CPhysicsCollisionPointsObject&, const CWorldMap&, const C3DVector&, long, float);
 }
-
-template void CPhysicsForceModelBase::UpdateScan<const CWorldMap>(CPhysicsCollisionPointsObject&, const CWorldMap&,
-                                                                  const C3DVector&, long, float);
-
-}   // namespace NCameraModes

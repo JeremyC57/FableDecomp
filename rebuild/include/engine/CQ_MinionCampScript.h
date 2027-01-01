@@ -212,5 +212,32 @@ private:
 }
 FABLE_STATIC_ASSERT_AT(201, sizeof(NScript::CQ_MinionCampScript::CMC_Minion) == 0x1c);
 #endif // FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_MINION
+#ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CFADEINSUMMONER
+// Opt-in (rows 0x00D9F6C0, 0x00D9FD80, 0x00D9FE40): the nested entity script CFadeinSummoner, from the PDBs (Ego_r.pdb and FableWin.pdb name sets,
+// ?<Name>@CFadeinSummoner@CQ_MinionCampScript@NScript@@; Ego_r.pdb layout, sizeof 0x28: ParentClass +0x14 (a reference, as in the sibling entities),
+// PMasterData +0x18, MyAlpha +0x1c, AlphaGradient +0x20, AlphaMax +0x24). Main / Init are private virtual (EAE), PhaseMe / GetAlphaChange private (AAE),
+// GetParentScript public (UBE).
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CQ_MinionCampScript::CFadeinSummoner : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionCampScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D9F5B0
+    virtual CScriptBase* GetParentScript() const;                        // 0x00D9F650
+protected:
+    CQ_MinionCampScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+private:
+    float MyAlpha;
+    float AlphaGradient;
+    bool AlphaMax;
+    virtual void Main();                                                 // 0x00D9F6C0
+    virtual void Init();                                                 // 0x00D9F660
+    void PhaseMe();                                                      // 0x00D9FD80
+    float GetAlphaChange();                                              // 0x00D9FE40
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionCampScript::CFadeinSummoner) == 0x28);
+#endif // FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CFADEINSUMMONER
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_MINIONCAMPSCRIPT_H

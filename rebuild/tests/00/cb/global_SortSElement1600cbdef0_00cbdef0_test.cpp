@@ -1,16 +1,39 @@
-#include <cstdio>
-static int g_i = 0, g_f = 0; struct E { unsigned char b[16]; }; struct Cmp { void* c; };
-template<class S> inline S Lg(S n) { S k; for (k = 0; n != 1; n >>= 1) ++k; return k; }
-static void __fastcall IL(E*, E*, E*, long d, Cmp) { g_i += d; }
-static void __fastcall IS(E*, E*, Cmp) { ++g_f; }
-static void __fastcall UA(E*, E*, E*, Cmp) { g_f += 10; }
-static void __fastcall FS(E* f, E* l, Cmp c) { if (l - f > 16) { IS(f, f + 16, c); UA(f + 16, l, (E*)0, c); } else IS(f, l, c); }
-static void __fastcall So(E* f, E* l, Cmp c) { if (f != l) { IL(f, l, (E*)0, Lg(l - f) * 2, c); FS(f, l, c); } }
+// Behaviour test for 0x00CBDEF0 std::sort over the pairs of the entity scripts: links the row's object. Introsort with twice the rounded-down logarithm as depth, then insertion over the first 16 pairs and the unguarded pass over the rest.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#pragma comment(linker, "/alternatename:@SortRow@12=??$sort@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@Z")
+#define WANT(x) do { if (!(x)) { ++g_bad; printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> class CCountedPointer;
+namespace std { template<class A, class B> struct pair; }
+class CActiveEntityScriptBase; template<class K, class V> class CKeyPairCompareLess { public: unsigned char less; };
+typedef std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > TEntry; typedef CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > TCompare;
+struct Pair { unsigned __int64 key; void* data; long* info; };
+extern "C" void __fastcall SortRow(Pair* first, Pair* last, unsigned long less);
+static Pair g_pairs[128]; static char g_log[200];
+static int At(Pair* p) { return (int)(p - g_pairs); }
+extern "C" {
+void __fastcall Intro(Pair* a, Pair* b, Pair* none, long depth, unsigned long less) { WANT(none == 0 && (less & 0xff) == 0x5a); sprintf(g_log + strlen(g_log), "intro %d %d %ld;", At(a), At(b), depth); }
+void __fastcall Insertion(Pair* a, Pair* b, unsigned long less) { WANT((less & 0xff) == 0x5a); sprintf(g_log + strlen(g_log), "ins %d %d;", At(a), At(b)); }
+void __fastcall Unguarded(Pair* a, Pair* b, Pair* none, unsigned long less) { WANT(none == 0 && (less & 0xff) == 0x5a); sprintf(g_log + strlen(g_log), "rest %d %d;", At(a), At(b)); }
+}
+namespace std {
+template<class I, class T, class D, class C> void __fastcall __introsort_loop(I, I, T*, D, C); template<class I, class C> void __fastcall __insertion_sort(I, I, C); template<class I, class T, class C> void __fastcall __unguarded_insertion_sort_aux(I, I, T*, C);
+template<> void __fastcall __introsort_loop(TEntry* a, TEntry* b, TEntry* none, int depth, TCompare less) { Intro((Pair*)a, (Pair*)b, (Pair*)none, depth, less.less); }
+template<> void __fastcall __insertion_sort(TEntry* a, TEntry* b, TCompare less) { Insertion((Pair*)a, (Pair*)b, less.less); }
+template<> void __fastcall __unguarded_insertion_sort_aux(TEntry* a, TEntry* b, TEntry* none, TCompare less) { Unguarded((Pair*)a, (Pair*)b, (Pair*)none, less.less); }
+}
+static const char* Run(int a, int b) { g_log[0] = 0; SortRow(g_pairs + a, g_pairs + b, 0x5a); return g_log; }
 int main()
 {
-    E a[20]; Cmp c = { 0 }; So(a, a + 20, c); if (g_i != 8 || g_f != 11) { std::printf("00cbdef0_TEST FAIL\n"); return 1; }
-    So(a, a + 3, c); if (g_i != 10 || g_f != 12) { std::printf("00cbdef0_TEST FAIL\n"); return 1; }
-
-    std::printf("00cbdef0_TEST PASS\n");
-    return 0;
+    WANT(strcmp(Run(3, 3), "") == 0);
+    WANT(strcmp(Run(0, 1), "intro 0 1 0;ins 0 1;") == 0);
+    WANT(strcmp(Run(2, 5), "intro 2 5 2;ins 2 5;") == 0);
+    WANT(strcmp(Run(0, 16), "intro 0 16 8;ins 0 16;") == 0);
+    WANT(strcmp(Run(1, 18), "intro 1 18 8;ins 1 17;rest 17 18;") == 0);
+    WANT(strcmp(Run(0, 127), "intro 0 127 12;ins 0 16;rest 16 127;") == 0);
+    printf(g_bad ? "00cbdef0_TEST FAIL\n" : "00cbdef0_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

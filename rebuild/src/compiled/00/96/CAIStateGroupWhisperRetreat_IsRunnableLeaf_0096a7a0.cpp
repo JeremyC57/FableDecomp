@@ -10,103 +10,63 @@
 // Layout: Ego_r.pdb CAIStateGroup_WhisperRetreat: PArenaCentre +0x1c, bIsRangeAttack +0x24, NumHits +0x28,
 //          FrameOfLastHit +0x2c; the def's hit threshold at +0x3c (the manifest's GetSubDef<CAICreatureWillPowerIndicatorDef>
 //          label is propagated: that def is 0x2c bytes, so the def type is modelled locally).
-// Shape: GetSubDef and GetPFirstThing are same-TU noinline stand-in bodies that write only their out slot, so neither the
-//          def slot nor `arenaCentre` is address-exposed: the frame packs to 0x10 (the HasScriptName filter temporary reuses
-//          the def slot, the intelligent-pointer temporary the name's) and the zeros are stored as immediates.
-// B_STRONG_20 (2026-12-22): the row-local stand-ins the notes above mention are replaced by the shared headers; 0x00956590 is called under the home row's own name.
-#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
-#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
-#define FABLE_RETAIL_CDEFINITIONMANAGER
-#define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_CDEFSTRINGTABLE
+// Shape: the bodies of GetSubDef and GetPFirstThing are seen and write only their out slot, so neither the def slot nor `arenaCentre` is
+//          address-exposed: the frame packs to 0x10 (the HasScriptName filter temporary reuses the def slot, the intelligent-pointer
+//          temporary the name's) and the zeros are stored as immediates. Both come from the shared headers, as in the sibling 0x0096C2E0.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHINGBASEDEF
-#define FABLE_RETAIL_CBASEOBJECT
-#include "fable_compiler.h"
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING_BODY
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK_PROTECTED
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE
+#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_VSLOTS
+#define FABLE_RETAIL_CAISTATEGROUP_WHISPERRETREAT
+#define FABLE_RETAIL_CAISTATEGROUP_WHISPERRETREAT_ISRUNNABLELEAF
 #include "fable_string.h"
-#include "engine/CDefClassBase.h"
-#include "engine/CDefinitionManager.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CDefPointer.h"
+#include "engine/CThingBaseDef.h"
 #include "engine/CWhisperBattleDef.h"
-class CThing;
-class CThingFilter_HasScriptName {
-public:
-    CCharString ScriptName;
-    CThingFilter_HasScriptName(const CCharString& name) : ScriptName(name) { }
-};
-class CThingSearchTools {
-public:
-    template<class F, class T> bool GetPFirstThing(const F& filter, T** ppThing) const;   // 0x0056D050 (HasScriptName, CThing)
-};
-void* Find_CThingSearchTools_GetPFirstThing(const void* tools, const void* filter);   // stand-in callee
-#pragma auto_inline(off)
-template<class F, class T> __declspec(noinline) bool CThingSearchTools::GetPFirstThing(const F& filter, T** ppThing) const
-{
-    void* thing = Find_CThingSearchTools_GetPFirstThing(this, &filter);
-    if (!thing)
-        return false;
-    *ppThing = (T*)thing;
-    return true;
-}
-#pragma auto_inline(on)
-class CWorld { public:
-    static long __fastcall GetFrame();                 // 0x0049D870
-};
-struct CThingCreature {
-    unsigned char  _pad[0x70];
-    CDefClassBase* m_pDef;                             // +0x70
-};
-class CAIBrain { public:
-    unsigned char   _pad[0x18];
-    CThingCreature* PCreature;                         // +0x18
-};
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-public:
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                                  // +0x04
-    long ScriptAIPriority;                             // +0x08
-    void* Name_PStringData;                            // +0x0c
-    unsigned char Terminated;                          // +0x10
-    unsigned char Priority;                            // +0x11
-    unsigned char Enabled;                             // +0x12
-    unsigned char _pad_0x13;
-protected:
-    CWorld& GetWorld() const;                               // 0x008FCFC0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ (Ego_r/FableWin, protected; agentNF16: was GetPWorld)
-public:
-protected:
-    const CThingSearchTools& PeekThingSearchTools() const;   // 0x008FD000 (Ego_r.pdb ?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ, protected)         // 0x008FD000
-public:
-};
-struct CAIStateGroup_WhisperRetreat : CAIStateGroupBase {
-    unsigned char _pad14[0x1c - 0x14];
-    CIntelligentPointer<CThing> PArenaCentre;             // +0x1c
-    bool  bIsRangeAttack;                              // +0x24
-    long  NumHits;                                     // +0x28
-    long  FrameOfLastHit;                              // +0x2c
-    protected: bool FindHitEvent(); public:                               // 0x0096A260
-protected:
-    virtual bool IsRunnableLeaf();
-};
+#include "engine/CDefinitionManager.h"
+#include "engine/CDefClassBase_GetSubDef.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CThingFilter_HasScriptName.h"
+#include "engine/CWorld.h"
+#include "engine/CAIStateGroup_WhisperRetreat.h"
 
 bool CAIStateGroup_WhisperRetreat::IsRunnableLeaf()
 {
@@ -115,14 +75,14 @@ bool CAIStateGroup_WhisperRetreat::IsRunnableLeaf()
         FrameOfLastHit = GetWorld().GetFrame();
         ++NumHits;
         CDefPointer<const CWhisperBattleDef> def;
-        PBrain->PCreature->m_pDef->GetSubDef(&def);
+        GetCreature().PeekBaseDef().GetSubDef(&def);
         if (NumHits >= def->NumGetHitsBeforeSommersault) {
             NumHits = 0;
             {
                 CCharString name("WhisperArenaCentre");
                 PeekThingSearchTools().GetPFirstThing(CThingFilter_HasScriptName(name), &arenaCentre);
             }
-            PArenaCentre = arenaCentre;
+            PArenaCentre = CIntelligentPointer<CThing>(arenaCentre);
             return true;
         }
     }

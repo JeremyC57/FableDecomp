@@ -1,3 +1,4 @@
+// Leaf: ?RemoveActiveQuestCard@CQuestManager@@QAEXABVCCharString@@@Z
 // CQuestManager::RemoveActiveQuestCard(const CCharString&) -- find the active quest card of the named quest script, kill its thing unless it is also a completed card, drop it from the active list and refresh the player GUI
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
@@ -16,27 +17,33 @@
 #include "fable_compiler.h"
 extern "C" void __cdecl free(void* p);                   // 0x00BFEA14 (MSVCR71)
 
-class CCharStringData { public:                                 // the shared string block
-    const char*   Data;                                  // +0x00
-    unsigned long Length;                                // +0x04
-};
-template <class T> class CBasicString { public:                       // Ego_r.pdb: the string base of CCharString (data and inline comparisons)
-    CCharStringData* PStringData;
+template <class T> class CBasicString { public:           // Ego_r.pdb: the characters and their length
+    T*            PData;                                 // +0x00
+    unsigned long StringLength;                          // +0x04
+    bool operator==(const CBasicString& other) const     // 0x004A93C0
+    {
+        if (StringLength != other.StringLength)
+            return false;
+        return Compare(PData, other.PData) == 0;
+    }
 protected:
     static long __fastcall Compare(const T* a, const T* b);   // 0x00411570 (Ego_r.pdb ?Compare@?$CBasicString@D@@KIJPBD0@Z, protected static)
-public:
-    bool operator==(const CBasicString& other) const
+};
+class CCharStringData { public:                          // the shared string block
+    CBasicString<char> Data;                             // +0x00
+};
+class CCharString { public:
+    CCharStringData* PStringData;
+    bool operator==(const CCharString& other) const
     {
         CCharStringData* a = PStringData;
         CCharStringData* b = other.PStringData;
         if (a == b)
             return true;
-        if (a && b && a->Length == b->Length)
-            return Compare(a->Data, b->Data) == 0;
+        if (a && b)
+            return a->Data == b->Data;
         return false;
     }
-};
-class CCharString : public CBasicString<char> { public:
 };
 
 class CTCBase;

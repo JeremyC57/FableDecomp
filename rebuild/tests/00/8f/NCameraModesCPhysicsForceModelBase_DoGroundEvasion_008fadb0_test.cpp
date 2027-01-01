@@ -31,7 +31,7 @@ class C3DVector { public:
 };
 inline float Magnitude(const C3DVector& v) { return (float)sqrt(v.Z * v.Z + v.Y * v.Y + v.X * v.X); }
 struct SVectorNode { SVectorNode* _M_next; SVectorNode* _M_prev; C3DVector _M_data; };
-extern const C3DVector g_EvasionSampleOffsets[4];  // 0x013893AC: 0, X, Y, Z
+extern const C3DVector UnitSet[4];  // 0x013893AC: 0, X, Y, Z
 
 class CWorldMap;
 struct CWorldMapOwner {
@@ -83,7 +83,7 @@ C3DVector CPhysicsForceModelBase::DoGroundEvasion()
     float potential[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
     for (SVectorNode* it = head->_M_next; it != head; it = it->_M_next) {
         for (long i = 0; i < 4; ++i) {
-            C3DVector sample = g_EvasionSampleOffsets[i] * 0.1f + position;
+            C3DVector sample = UnitSet[i] * 0.1f + position;
             potential[i] += 5.0f / Magnitude(sample - it->_M_data);
         }
     }
@@ -102,7 +102,7 @@ C3DVector CPhysicsForceModelBase::DoGroundEvasion()
 }
 
 // ---- stubs and driver ----
-const C3DVector g_EvasionSampleOffsets[4] = { C3DVector(0.0f, 0.0f, 0.0f), C3DVector(1.0f, 0.0f, 0.0f),
+const C3DVector UnitSet[4] = { C3DVector(0.0f, 0.0f, 0.0f), C3DVector(1.0f, 0.0f, 0.0f),
                                               C3DVector(0.0f, 1.0f, 0.0f), C3DVector(0.0f, 0.0f, 1.0f) };
 class CWorldMap { public: int id; };
 static CWorldMap g_map;
@@ -124,7 +124,7 @@ void NCameraModes::CPhysicsForceModelBase::v00() {}
 static bool Near(float a, float b) { return fabs(a - b) <= 1e-3 * (fabs(b) + 1.0); }
 static float Pot(const C3DVector& pos, int i, const C3DVector& c)
 {
-    const C3DVector& o = g_EvasionSampleOffsets[i];
+    const C3DVector& o = UnitSet[i];
     double x = pos.X + o.X * 0.1 - c.X, y = pos.Y + o.Y * 0.1 - c.Y, z = pos.Z + o.Z * 0.1 - c.Z;
     return (float)(5.0 / sqrt(x * x + y * y + z * z));
 }

@@ -1,0 +1,15 @@
+??0?$CCountedPointer@VCGraphicDataBank@@@@QAE@PAVCGraphicDataBank@@@Z
+??0?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
+??0?$_List_iterator@VCGraphicDataBankInfo@CGraphicBankManager@@U?$_Nonconst_traits@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@PAU?$_List_node@VCGraphicDataBankInfo@CGraphicBankManager@@@1@@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??0CGraphicDataBankInfo@CGraphicBankManager@@QAE@ABV01@@Z
+??0CGraphicDataBankInfo@CGraphicBankManager@@QAE@XZ
+??0CPixelFormat@@QAE@XZ
+??8CCharString@@QBE_NABV0@@Z
+??C?$CCountedPointer@VCGraphicDataBank@@@@QBEPAVCGraphicDataBank@@XZ
+??C?$_List_iterator@VCGraphicDataBankInfo@CGraphicBankManager@@U?$_Nonconst_traits@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QBEPAVCGraphicDataBankInfo@CGraphicBankManager@@XZ
+??E?$_List_iterator@VCGraphicDataBankInfo@CGraphicBankManager@@U?$_Nonconst_traits@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAEAAU01@XZ
+?begin@?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE?AU?$_List_iterator@VCGraphicDataBankInfo@CGraphicBankManager@@U?$_Nonconst_traits@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@2@XZ
+?end@?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE?AU?$_List_iterator@VCGraphicDataBankInfo@CGraphicBankManager@@U?$_Nonconst_traits@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@2@XZ
+?insert@?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE?AU?$_List_iterator@VCGraphicDataBankInfo@CGraphicBankManager@@U?$_Nonconst_traits@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@2@U32@ABVCGraphicDataBankInfo@CGraphicBankManager@@@Z
+?push_back@?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAEXABVCGraphicDataBankInfo@CGraphicBankManager@@@Z

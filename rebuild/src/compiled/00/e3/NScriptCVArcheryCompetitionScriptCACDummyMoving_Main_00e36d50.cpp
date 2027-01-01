@@ -19,8 +19,11 @@ template<class T> inline bool CBasicString<T>::operator==(const T* text) const
 { return Compare(PData,text)==0; }
 extern CDefPointer<const CScriptDef> pGlobalScriptDef;
 
-#pragma auto_inline(off)
-template<> long __fastcall CBasicString<char>::Compare(const char* first,const char* second)
+template <class T>
+#ifdef _MSC_VER
+__declspec(noinline)   // a call in Fable.exe; auto_inline(off) does not hold for a template
+#endif
+long __fastcall CBasicString<T>::Compare(const T* first, const T* second)
 {
     while (*first || *second) {
         if (*first < *second) return -1;
@@ -30,7 +33,6 @@ template<> long __fastcall CBasicString<char>::Compare(const char* first,const c
     }
     return 0;
 }
-#pragma auto_inline(on)
 
 inline CScriptThing::~CScriptThing() {}
 // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.

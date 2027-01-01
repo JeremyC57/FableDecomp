@@ -15,6 +15,8 @@
 //   the 0.0f argument (0x00576F6E), as in UndoBuyAbility 0x00576C4F.
 // Globals: 0x013B8AFC / 0x013B8B04 / 0x013B8B00 are file statics with no PDB name; the spellings of the landed EnsureUndoStat
 //   0x005701DA are kept (descriptive).
+// Names (C_ONE_12D): 0x013B8AFC StatToUndo, 0x013B8B00 pmouse, 0x013B8B04 pyes_no, 0x013B8B08 AbilToUndo are variables of tc_inventory_experience.obj
+//   in Ego_r, Ego_d and FableWin; the PDBs record pmouse and pyes_no as file-local. Here they are external: the users are files of their own.
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
@@ -43,28 +45,28 @@
 using namespace NUISystem;
 void __fastcall EnsureUndoStat();                        // 0x005701DA
 void __fastcall CancelUndoStat();                        // 0x0056E974
-extern EHeroTrainableStatType g_UndoStat;                // 0x013B8AFC
-extern CComponent*  g_pUndoYesNoDialog;                  // 0x013B8B04
-extern CComponent*  g_pUndoMousePointer;                 // 0x013B8B00
+extern EHeroTrainableStatType StatToUndo;                // 0x013B8AFC
+extern CComponent*  pyes_no;                  // 0x013B8B04
+extern CComponent*  pmouse;                 // 0x013B8B00
 
 void CTCInventoryExperience::UndoBuyStat(EHeroTrainableStatType stat, bool confirmed)
 {
     if (!confirmed) {
-        g_UndoStat = stat;
+        StatToUndo = stat;
         pYesNo->SetYesCallBack(EnsureUndoStat);
         pYesNo->ChangeState(1);
         pYesNo->ChangePosition(C2DVector((CUIScreenUnitConverter::GetBackBufferWidth() * 0.5f) - CManager::GetInstance()->GetUIScale().X * 104.0f,
                                          CUIScreenUnitConverter::GetBackBufferHeight() * 0.5f - CManager::GetInstance()->GetUIScale().Y * 52.0f),
                                0.0f, false);
         pYesNo->SetNoCallBack(CancelUndoStat);
-        g_pUndoYesNoDialog = pYesNo;
-        g_pUndoMousePointer = PMousePointer;
-        CManager::GetInstance()->RemoveObserver(g_pUndoYesNoDialog);
-        CManager::GetInstance()->AddConcurrentExclusiveObserver(g_pUndoYesNoDialog);
-        g_pUndoYesNoDialog->ObserveAllEvents();
-        CManager::GetInstance()->RemoveObserver(g_pUndoMousePointer);
-        CManager::GetInstance()->AddConcurrentExclusiveObserver(g_pUndoMousePointer);
-        g_pUndoMousePointer->ObserveEvent(UI_EVENT_MOUSE_MOVEMENT);
+        pyes_no = pYesNo;
+        pmouse = PMousePointer;
+        CManager::GetInstance()->RemoveObserver(pyes_no);
+        CManager::GetInstance()->AddConcurrentExclusiveObserver(pyes_no);
+        pyes_no->ObserveAllEvents();
+        CManager::GetInstance()->RemoveObserver(pmouse);
+        CManager::GetInstance()->AddConcurrentExclusiveObserver(pmouse);
+        pmouse->ObserveEvent(UI_EVENT_MOUSE_MOVEMENT);
         CComponent* yes = pYesNo->FindChild("PC_YESNO_GAME_YESBUTTON");
         if (yes) {
             CManager::GetInstance()->AddConcurrentExclusiveObserver(yes);

@@ -13,24 +13,33 @@
 // Shape: the CCharString == of the landed CMapBrushList::GetScriptedMapBrush (same block, or equal lengths and Compare == 0);
 //          the message is traced by reference (release build: only the const char* conversion survives); no EH frame.
 #include <stddef.h>
-class CCharStringData { public: const char* m_pData; unsigned long m_length; };
-template <class T> class CBasicString { public:                       // Ego_r.pdb: the string base of CCharString (data and inline comparisons)
-    CCharStringData* m_pData;
+template <class T> class CBasicString { public:           // Ego_r.pdb: the characters and their length
+    T*            PData;                                 // +0x00
+    unsigned long StringLength;                          // +0x04
+    bool operator==(const CBasicString& other) const     // 0x004A93C0
+    {
+        if (StringLength != other.StringLength)
+            return false;
+        return Compare(PData, other.PData) == 0;
+    }
 protected:
     static long __fastcall Compare(const T* a, const T* b);   // 0x00411570 (Ego_r.pdb ?Compare@?$CBasicString@D@@KIJPBD0@Z, protected static)
-public:
-    bool operator==(const CBasicString& other) const
+};
+class CCharStringData { public:                          // the shared string block
+    CBasicString<char> Data;                             // +0x00
+};
+class CCharString { public:
+    CCharStringData* PStringData;
+    bool operator==(const CCharString& other) const
     {
-        CCharStringData* a = m_pData;
-        CCharStringData* b = other.m_pData;
+        CCharStringData* a = PStringData;
+        CCharStringData* b = other.PStringData;
         if (a == b)
             return true;
-        if (a && b && a->m_length == b->m_length)
-            return Compare(a->m_pData, b->m_pData) == 0;
+        if (a && b)
+            return a->Data == b->Data;
         return false;
     }
-};
-class CCharString : public CBasicString<char> { public:
     CCharString(const char* text, long length = -1);   // 0x0099EBF0
     ~CCharString();                                     // 0x0099EAE0
     operator const char*() const;                       // 0x0099E4C0

@@ -1,0 +1,21 @@
+# leaf ?GlobalUpdate@CTCBoastUI@@UAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CThingFilter_HasScriptName@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ReleaseTemporary@CCameraModeDef@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetThingSearchTools@CWorld@@QAEAAVCThingSearchTools@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CComponentVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACComponentVector@@QAEAAPAUCComponent@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CComponentVector@@QAEPAPAUCComponent@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CComponentVector@@QAEPAPAUCComponent@@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?copy@CComponentVector@@SAPAPAUCComponent@@PAPAU2@00@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?erase@CComponentVector@@QAEPAPAUCComponent@@PAPAU2@0@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@CComponentVector@@QAEXXZ
+NEQ	NEQ	0056d050	a,b,c	strong	34	99	y	y	??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z
+NEQ	NEQ	0056c8d0	a,b	pickany	16	53	y	y	??1?$CCountedPointer@VCBase@NCameraModes@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CThingFilter_HasScriptName@@QAE@XZ
+EQ	EQ	0056c050	b	pickany	25	25	n	n	??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+EQ	EQ	0056c0f0	a2,b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VCBase@NCameraModes@@@@SIXPAX@Z
+EQ	EQ	0056c880	a,b,c	pickany	78	78	y	y	??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z

@@ -21,7 +21,7 @@ public:
     {
         if (StringLength != other.StringLength)
             return false;
-        return Compare(PData, other.PData) ? false : true;
+        return Compare(PData, other.PData) == 0;
     }
 protected:
     static long __fastcall Compare(const T* a, const T* b);   // 0x00411570 for char

@@ -1,0 +1,11 @@
+# leaf ?InsertEntry@CEntryScriptVectorMap@@QAEXABUCEntryKey@@ABUCCountedPointer_CEntryScriptBase@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCountedPointer_CEntryScriptBase@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??1CCountedPointer_CEntryScriptBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??0CEntryPair@@QAE@ABUCEntryKey@@ABUCCountedPointer_CEntryScriptBase@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CEntryPair@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??1CEntryPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??_GCEntryPair@@QAEPAXI@Z
+NEQ	NEQ	00cbc850	a	pickany	341	230	y	y	??$_M_insert_overflow@U__false_type@@@CEntryPairVector@@QAEXPAUCEntryPair@@ABU1@ABU__false_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	?push_back@CEntryPairVector@@QAEXABUCEntryPair@@@Z

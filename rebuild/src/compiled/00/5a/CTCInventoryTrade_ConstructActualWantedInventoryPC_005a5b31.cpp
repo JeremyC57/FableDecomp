@@ -47,12 +47,36 @@
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
 #define FABLE_RETAIL_CPLAYERMANAGER
 #define FABLE_RETAIL_PLAYER
-// q12383 (NF220, 2026-11-21): the row-head `#pragma optimize("s", on)` moves after the fable_string.h include (the opt-in ends with
-//   optimize("", on), nf189); the CBasicString<char>::operator==(const char*) pick-any copy is the owner 0x004115A0 body through
-//   FABLE_RETAIL_CBASICSTRING_TEXT_EQ_OWNER_BODY (was the row-local out-of-class Compare / operator== template definitions).
-#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
-#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_OWNER_BODY
+// q12383 (NF220, 2026-11-21): the row-head `#pragma optimize("s", on)` stands after the fable_string.h include. The bodies of Compare and
+//   operator==(const char*) below are inline specialisations in a speed region: pick-any copies with the bytes of 0x00411570 (40) and
+//   0x004115A0 (88). A template instance would take the size mode of this file (37 bytes).
 #include "fable_string.h"
+#ifdef _MSC_VER
+#pragma optimize("ty", on)
+#endif
+template <> inline long __fastcall CBasicString<char>::Compare(const char* a, const char* b)   // 0x00411570
+{
+    for (;;) {
+        char ca = *a;
+        if (ca == 0 && *b == 0)
+            return 0;
+        char cb = *b;
+        if (ca < cb)
+            return -1;
+        if (ca > cb)
+            return 1;
+        ++a;
+        ++b;
+    }
+}
+template <> inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+bool CBasicString<char>::operator==(const char* text) const { return Compare(PData, text) == 0; }   // 0x004115A0
+#ifdef _MSC_VER
+#pragma optimize("", on)   // back to the command line; "s" follows
+#endif
 #pragma optimize("s", on)
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"

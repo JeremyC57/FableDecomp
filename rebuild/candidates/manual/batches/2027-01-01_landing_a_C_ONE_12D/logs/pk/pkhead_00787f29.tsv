@@ -1,0 +1,8 @@
+# leaf ?InitialiseStrikeAnimation@CTCMeleeTrap@@AAEXABVCAnimationEntry@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	strong	37	-	n	y	?Compare_00411570@@YIJPBD0@Z
+NEQ	NEQ	004a93c0	a,b,c	strong	36	34	y	y	??8?$CBasicString@D@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Length@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?StartsWith@CCharString@@QBE_NABV1@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??8CCharString@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ

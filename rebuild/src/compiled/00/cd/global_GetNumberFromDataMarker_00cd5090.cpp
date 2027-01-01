@@ -9,29 +9,34 @@
 //   element vector: size() tested before the loop and recomputed at the bottom (begin re-read: the body may write
 //   memory), `operator[]` is `*(begin() + n)` (the element address strength-reduced to ebx + esi), and every match
 //   assigns (no early exit, so the last matching element wins).
-class CCharStringData { public:                        // the shared string block (CBasicString<char>)
-    const char*   m_pData;                      // +0x00
-    unsigned long m_length;                     // +0x04
-};
-template <class T> class CBasicString { public:                       // Ego_r.pdb: the string base of CCharString (data and inline comparisons)
-    CCharStringData* PStringData;
+template <class T> class CBasicString { public:           // Ego_r.pdb: the characters and their length
+    T*            PData;                                 // +0x00
+    unsigned long StringLength;                          // +0x04
+    bool operator==(const CBasicString& other) const     // 0x004A93C0
+    {
+        if (StringLength != other.StringLength)
+            return false;
+        return Compare(PData, other.PData) == 0;
+    }
 protected:
     static long __fastcall Compare(const T* a, const T* b);   // 0x00411570 (Ego_r.pdb ?Compare@?$CBasicString@D@@KIJPBD0@Z, protected static)
-public:
-    bool operator==(const CBasicString& other) const
+};
+class CCharStringData { public:                          // the shared string block
+    CBasicString<char> Data;                             // +0x00
+};
+
+class CCharString { public:
+    CCharStringData* PStringData;
+    bool operator==(const CCharString& other) const
     {
         CCharStringData* a = PStringData;
         CCharStringData* b = other.PStringData;
         if (a == b)
             return true;
-        if (a && b && a->m_length == b->m_length)
-            return Compare(a->m_pData, b->m_pData) == 0;
+        if (a && b)
+            return a->Data == b->Data;
         return false;
     }
-};
-
-class CCharString : public CBasicString<char> {
-public:
     const CCharString& operator=(const CCharString& other);           // 0x0099EFB0
     // The inlined equality: the same block, or both present with equal lengths and Compare == 0
     // (`neg eax ; sbb al,al ; inc al`).

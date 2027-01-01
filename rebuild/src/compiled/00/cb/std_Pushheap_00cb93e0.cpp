@@ -1,44 +1,17 @@
-// std::_Push_heap(std::pair<unsigned __int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo>* first, int hole, int top, std::pair<unsigned __int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> val, CKeyPairCompareLess<unsigned __int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> pred) -- percolate a scripted-entity persist record up a max-heap ordered by its 64-bit key, then destroy the by-value record
-// Flags: /Gr
-// Leaf: _Push_heap
-// Retail: Fable.exe @ 0x00CB93E0, 178 bytes (/O2). Called from _Adjust_heap @ 0x00CB9FA0. Callees:
-// CCharString::operator= 0x0099EFB0, CCharString::~CCharString 0x0099EAE0.
-// Shape: STLport `__push_heap` (catalog `_Push_heap`) (`hole > top` test, rotated loop) over a 24-byte element
-// (`lea eax,[edi+edi*2]` * 8): UNSIGNED 64-bit key +0 (high word first: `ja done ; jb move`, then
-// `jae done` on the low word), NScript::CRuntimeScriptedEntityPersist::CPersistInfo +8 (Ego_r.pdb:
-// ulong64 UID +0, CCharString PersistScript +8; 16 bytes with the 8-alignment padding), as labelled.
-// The implicit assignment copies the key and UID as four dwords, then PersistScript through its
-// out-of-line operator=; the word at +0x14 is alignment padding and is never copied. The by-value
-// record's string is destroyed at the end. /Gr: first=ecx, hole=edx; `ret 20h` = top + 24-byte pair
-// + the empty comparator.
-namespace N00cb93e0 {
-} // (hoisted to global scope: naming wave 9)
-class CCharString { public:
-    void* Data;
-    const CCharString& operator=(const CCharString& other);     // 0x0099EFB0
-    ~CCharString();                                       // 0x0099EAE0
-};
-namespace N00cb93e0 {
-namespace NScript { namespace CRuntimeScriptedEntityPersist {
-struct CPersistInfo {
-    unsigned __int64 UID;                                 // +0x0
-    CCharString PersistScript;                            // +0x8
-};
-} }
-template<class K, class V> struct pair { K first; V second; };
-template<class K, class V> struct CKeyPairCompareLess {
-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
-};
-template<class _RanIt, class _Diff, class _Ty, class _Pr>
-inline void _Push_heap(_RanIt _First, _Diff _Hole, _Diff _Top, _Ty _Val, _Pr _Pred)
-{
-    for (_Diff _Idx = (_Hole - 1) / 2; _Hole > _Top && _Pred(*(_First + _Idx), _Val); _Idx = (_Hole - 1) / 2) {
-        *(_First + _Hole) = *(_First + _Idx);
-        _Hole = _Idx;
-    }
-    *(_First + _Hole) = _Val;
-}
-typedef pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> Elem;
-typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> Pred;
-template void _Push_heap<Elem*, int, Elem, Pred>(Elem*, int, int, Elem, Pred);
-}
+// std::__push_heap over (UID, persist info) pairs -- moves the hole up past every parent with a smaller UID and drops the value there
+// Leaf: ??$__push_heap@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@HU12@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@HHU10@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
+// Flags: /O2 /Oy /W3 /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CB93E0, 178 bytes, __fastcall (first ecx, holeIndex edx), `ret 20h`. Caller: __adjust_heap 0x00CB9FA0.
+// Element: std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo>, 24 bytes; CPersistInfo is that of Ego_r.pdb (UID +0x00, PersistScript +0x08).
+// The element type is fixed by the callers: the sort 0x00CBD370 of CRuntimeScriptedEntityPersist::PersistScripts and its __introsort_loop 0x00CBCA50. The PDBs were built with another STL and have no __push_heap.
+// Callees: CCharString::operator= 0x0099EFB0, ~CCharString 0x0099EAE0.
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
+#define FABLE_RETAIL_CCHARSTRING
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+#include "engine/CRuntimeScriptedEntityPersist.h"
+typedef std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> TEntry;
+typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> TCompare;
+template void __fastcall std::__push_heap<TEntry*, int, TEntry, TCompare>(TEntry*, int, int, TEntry, TCompare);

@@ -1,0 +1,6 @@
+# leaf ?IsQuestCompleted@CQuestManager@@QBE_NABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPAVCTCBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetTC@CThing@@QBEPAVCTCBase@@J@Z
+NEQ	NEQ	004a93c0	b,c	pickany	55	34	n	n	??8?$CBasicString@D@@QBE_NABV0@@Z
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

@@ -17,7 +17,7 @@ protected:
 // The landed 0x00411570 body under auto_inline(off) (the landed 0x004B8FF0 idiom): VC7.1 then knows the call writes no
 // memory and keeps the searched name's string block in esi across the loop, as retail does.
 #pragma auto_inline(off)
-template <> long __fastcall CBasicString<char>::Compare(const char* a, const char* b)
+template <class T> long __fastcall CBasicString<T>::Compare(const T* a, const T* b)
 {
     for (;;) {
         char ca = *a;

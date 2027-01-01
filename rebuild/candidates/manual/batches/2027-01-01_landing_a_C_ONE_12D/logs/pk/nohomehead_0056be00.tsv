@@ -1,0 +1,15 @@
+??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??0CThingFilter_HasScriptName@@QAE@ABVCCharString@@@Z
+??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+??1CThingFilter_HasScriptName@@QAE@XZ
+??ACComponentVector@@QAEAAPAUCComponent@@K@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetThingSearchTools@CWorld@@QAEAAVCThingSearchTools@@XZ
+?ReleaseTemporary@CCameraModeDef@@QBEXXZ
+?begin@CComponentVector@@QAEPAPAUCComponent@@XZ
+?clear@CComponentVector@@QAEXXZ
+?copy@CComponentVector@@SAPAPAUCComponent@@PAPAU2@00@Z
+?end@CComponentVector@@QAEPAPAUCComponent@@XZ
+?erase@CComponentVector@@QAEPAPAUCComponent@@PAPAU2@0@Z
+?size@CComponentVector@@QBEKXZ

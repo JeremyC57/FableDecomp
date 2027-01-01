@@ -1,0 +1,7 @@
+# leaf ?sort_heap@@YIXPAUSPersistPair@@0UCKeyPairCompareLess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CPersistInfo@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CPersistInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0SPersistPair@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1SPersistPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?__pop_heap_aux@@YAXPAUSPersistPair@@00UCKeyPairCompareLess@@@Z
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?pop_heap@@YAXPAUSPersistPair@@0UCKeyPairCompareLess@@@Z

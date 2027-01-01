@@ -18,7 +18,13 @@ class CWorldMap;
 #include "engine/NCameraModes_CBase.h"
 #endif
 // Original Ego_r full class244 bytes; three native collision objects36 replace donor60.
+#ifdef FABLE_RETAIL_CPHYSICSFORCEMODELBASE_UNITSET_ANONYMOUS
+// Opt-in (rows that read 0x013893AC): UnitSet stands in the unnamed namespace, as FableWin.pdb has it (its dynamic initializer names it so; a file static
+// in Ego_r.pdb and Ego_d.pdb). The four vectors are 0, X, Y, Z. Declaration only.
+namespace { extern const C3DVector UnitSet[4]; }                       // 0x013893AC
+#else
 extern const C3DVector UnitSet[4];
+#endif
 extern double FABLE_FASTCALL GFCos(float);
 extern double FABLE_FASTCALL GFSin(float);
 #ifdef FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_CALLER_PASS30

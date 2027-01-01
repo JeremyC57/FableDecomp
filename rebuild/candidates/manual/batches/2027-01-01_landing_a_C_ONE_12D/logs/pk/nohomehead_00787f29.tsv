@@ -1,0 +1,5 @@
+??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+??8CCharString@@QBE_NABV0@@Z
+?GetPString@CCharString@@QBEPBDXZ
+?Length@CCharString@@QBEKXZ
+?StartsWith@CCharString@@QBE_NABV1@@Z

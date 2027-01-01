@@ -1,0 +1,10 @@
+selection	2	2	same
+size	137	137	same
+value	0	0	same
+bytes	43d920e4bda46be516050b5d63e00793385d7fd0	43d920e4bda46be516050b5d63e00793385d7fd0	same
+relocs	4	4	same
+  reloc	+28	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+5a	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+77	type 20	??$__adjust_heap@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@HU12@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@HHU10@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
+  reloc	+80	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

@@ -12,7 +12,7 @@
 //   (ETradeRoutes), RouteDynamic[3] +0xc8, RouteStatic[3] +0xec, PreviousLoadedRegion +0x110, CurrentLoadedRegion +0x114.
 // Shape: each scan is a `for (it = v[TradeRoute].begin(); it != v[TradeRoute].end(); ++it)` whose end is re-read through
 //   TradeRoute every pass; the inline CCharString == of the landed MonitorRegionPresence 0x00D6CDC0 / CBasicString<char>.
-//   Compare's body must be in the TU (auto_inline(off), the chunk 576 0x00F088E0 trick): VC7.1 then knows the compares write
+//   Compare's body must be in the TU (called, not expanded, as in 0x00F088E0): VC7.1 then knows the compares write
 //   no memory, keeps CurrentLoadedRegion's data pointer in ebx and reuses the pre-loop &RouteDynamic[TradeRoute] / end /
 //   RouteDynamic-RouteStatic base in the frame (declared only: 363v372, every value reloaded after each call).
 #include "fable_compiler.h"
@@ -26,7 +26,7 @@ template <class T> class CBasicString { public:        // 13 bytes, pack(1)
     {
         if (StringLength != other.StringLength)
             return false;
-        return Compare(PData, other.PData) ? false : true;
+        return Compare(PData, other.PData) == 0;
     }
 protected:
     static long __fastcall Compare(const T* a, const T* b);   // 0x00411570 for <char>
@@ -36,10 +36,13 @@ class CCharStringData { public:                         // 17 bytes
     long               NoRefs;                          // +0x0d
 };
 #pragma pack(pop)
-// The Compare body (landed 0x00411570) compiled in this TU under auto_inline(off), as the landed
-// CQ_AmbushTradersScript::EntityCountDecrease 0x00F088E0 does: VC7.1 then sees that the comparison writes no memory.
-#pragma auto_inline(off)
-template <> long __fastcall CBasicString<char>::Compare(const char* a, const char* b)
+// The Compare body (landed 0x00411570) is visible here and called, as in the landed CQ_AmbushTradersScript::EntityCountDecrease
+// 0x00F088E0: VC7.1 then sees that the comparison writes no memory. General template, so the copy is pick-any like the home's.
+template <class T>
+#ifdef _MSC_VER
+__declspec(noinline)   // auto_inline(off) does not hold for a template: the function would expand it (489 bytes, not 372)
+#endif
+long __fastcall CBasicString<T>::Compare(const T* a, const T* b)
 {
     for (;;) {
         char ca = *a;
@@ -54,7 +57,6 @@ template <> long __fastcall CBasicString<char>::Compare(const char* a, const cha
         ++b;
     }
 }
-#pragma auto_inline(on)
 class CCharString { public:
     CCharStringData* PStringData;
     FABLE_FORCEINLINE bool operator==(const CCharString& other) const

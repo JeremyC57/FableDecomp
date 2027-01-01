@@ -1,0 +1,5 @@
+# leaf ?GetClassNumberFromName@CClassFactory@@IBEJABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?TraceError@@YAXABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CExceptionBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CGenericException@@QAE@XZ
+NEQ	NEQ	004a93c0	b,c	pickany	55	34	n	n	??8?$CBasicString@D@@QBE_NABV0@@Z

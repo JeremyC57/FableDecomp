@@ -1,5 +1,5 @@
 // std::for_each(std::list<CAnimSet>::iterator first, std::list<CAnimSet>::iterator last, CMultiplyAnimSetAlphaBy f) -- scales the alpha of every anim set by a factor, clamped to [0, 1], keeping the previous alpha
-// Leaf: ??$for_each@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@std@@VCMultiplyAnimSetAlphaBy@?A0x@@@std@@YI?AVCMultiplyAnimSetAlphaBy@?A0x@@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@0@0V12@@Z
+// Leaf: ??$for_each@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@std@@VCMultiplyAnimSetAlphaBy@?A0x163fc14f@@@std@@YI?AVCMultiplyAnimSetAlphaBy@?A0x163fc14f@@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@0@0V12@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007100A0, 106 bytes, `ret 0Ch`. Caller: CAnimateThing::SetMainAnim 0x0070D716.
 // Constants: 0.0f @ 0x0122DEDC, 1.0f @ 0x0122DED8.
 // STLport 4.6 `for_each` (stlport/fable_algorithm.h) over std::list; the iterator is `_List_iterator`, one node pointer with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.

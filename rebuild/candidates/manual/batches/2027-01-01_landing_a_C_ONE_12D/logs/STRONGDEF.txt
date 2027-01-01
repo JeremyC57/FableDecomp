@@ -1,0 +1,4 @@
+OUTSIDE	0 pre-existing outside copies listed in OUTSIDE_COPIES.txt
+SAME	3296 identical pick-any copies listed in SAME_COPIES.txt, SAME_COPIES.2.txt
+HEAD	005a4cdd (strong) v 0x005A30A1 (strong): ?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@st
+HEAD	007100a0 (pickany) v 0x0070BFC0 (strong): ?SetAlpha@CAnimSet@@QAEXM@Z

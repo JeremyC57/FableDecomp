@@ -1,29 +1,20 @@
-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
-// Leaf: OnInitialActivate
+// CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<..> >::Update() -- sorts the entries if Dirty is set, and clears it
+// Leaf: ?Update@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBE030.
+// Map: CScriptBase::EntityScriptBindings, CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<..> > (Ego_r.pdb), 12-byte entries.
+// Callee: the std::sort 0x00CBDF70 of these entries, which fixes the type.
+// Name: FableWin.pdb and Ego_d.pdb have this member. Fable.exe holds no reference to it.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CSymbolMap.h"
+class CEntityScriptBindingBase;
 
-struct CInner;
-
-// __fastcall/__fastcall member on the inner object:
-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
-extern void __fastcall InnerActivate_00cbdf70(CInner* self, void* p, unsigned char flag);
-
-class CTCVillage
-{ public:
-    CInner* m0;        // +0x00  -> ecx for the call
-    void*   ParentThing;        // +0x04  -> edx for the call
-    unsigned char ToBeRemoved;  // +0x08
-    unsigned char IsInGlobalUpdateTCs;  // +0x09
-    unsigned char ma;  // +0x0a
-    unsigned char mb;  // +0x0b
-    unsigned char mc;  // +0x0c  pushed byte arg
-    unsigned char md;  // +0x0d  guard flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->md)
-    {
-        InnerActivate_00cbdf70(self->m0, self->ParentThing, self->mc);
-        self->md = 0;
-    }
-}
+typedef CCountedPointer<CEntityScriptBindingBase> TBinding;
+typedef CVectorMap<CCharString, TBinding, CCompareString<TBinding> > TMap;
+template void TMap::Update();

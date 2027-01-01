@@ -17,11 +17,11 @@
 // Layout: original narrow-string packed data below restore PDB members; shared header is imported only for physical comparison.
 #pragma pack(push,1)
 template<class T>class CBasicString{public:T*PData;unsigned long StringLength;unsigned long DataLength:31;bool UseFastExtend:1;
- bool operator==(const CBasicString&o)const{if(StringLength!=o.StringLength)return false;return Compare(PData,o.PData)?false:true;}
+ bool operator==(const CBasicString&o)const{if(StringLength!=o.StringLength)return false;return Compare(PData, o.PData) == 0;}
 protected:static long __fastcall Compare(const T*,const T*);
 };
 #pragma auto_inline(off)
-template<>long __fastcall CBasicString<char>::Compare(const char*a,const char*b){for(;;){char ca=*a;if(ca==0&&*b==0)return 0;char cb=*b;if(ca<cb)return -1;if(ca>cb)return 1;++a;++b;}}
+template <class T> long __fastcall CBasicString<T>::Compare(const T* a, const T* b){for(;;){char ca=*a;if(ca==0&&*b==0)return 0;char cb=*b;if(ca<cb)return -1;if(ca>cb)return 1;++a;++b;}}
 #pragma auto_inline(on)
 class CCharStringData{public:CBasicString<char>Data;long NoRefs;};
 #pragma pack(pop)

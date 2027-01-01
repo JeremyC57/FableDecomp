@@ -1,3 +1,4 @@
+// Behaviour test of 0x008FC050, which includes the source of the row (it reads a table of an unnamed namespace, whose symbol changes with the path).
 #define FABLE_SCAN_LINK_PRODUCTION
 // Boundary fixtures use the 32-bit retail layouts. The scan, collision-point class,
 // trig wrappers and STLport containers are included from the selected engine headers.
@@ -14,14 +15,11 @@
 #else
 #define FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_SCAN_PASS30
 #endif
-#include "engine/C3DVector.h"
-#include "engine/CMeshIntersectionData.h"
+#include "008fc050.cpp"
 
 extern const float DELTA_NOTIONAL_ZERO = 0.0001f;
 extern const double TWO_PI = (double)6.2831855f;
-extern const C3DVector UnitSet[4] = {
-    C3DVector(0,0,0), C3DVector(1,0,0), C3DVector(0,1,0), C3DVector(0,0,1)
-};
+namespace { extern const C3DVector UnitSet[4] = { C3DVector(0,0,0), C3DVector(1,0,0), C3DVector(0,1,0), C3DVector(0,0,1) }; }
 static unsigned long current_frame;
 static int hits_at, mesh_trace[40], mesh_calls, bad_ray;
 static C3DVector ray_end[40], expected_origin;
@@ -35,23 +33,8 @@ static C3DVector ray_end[40], expected_origin;
 CBaseClass::CBaseClass() {}
 CBaseClass::~CBaseClass() {}
 CPhysicsMeshObject::~CPhysicsMeshObject() {}
-CGameCameraManager::CGameCameraManager(const CWorld& world) : World(world) {}
 long FABLE_FASTCALL CWorld::GetFrame() { return (long)current_frame; }
 static const CPhysicsMeshObject* mesh_at[3];
-namespace NCameraModes {
-CBase::~CBase() {}
-#ifndef FABLE_SCAN_LINK_PRODUCTION
-const C3DVector& CBase::GetPosition() const {
-    static const C3DVector position(9,10,11);
-    return position;
-}
-#endif
-class ScanOwner : public CBase {
-public:
-    void Update() {}
-    EMode GetModeType() const { return (EMode)0; }
-};
-}
 static bool near(float a, float b) { return fabs((double)a-b) < 0.00002; }
 static bool near(const C3DVector& a, const C3DVector& b)
 {
@@ -112,7 +95,7 @@ static bool run(unsigned long frame, int density, float radius, int hit, int mes
                 int initial_size, int selection)
 {
     current_frame=frame; hits_at=hit; mesh_calls=0; bad_ray=0;
-    CWorld world; ScanOwner owner; CGameCameraManager manager(world); CPhysicsState state;
+    static unsigned char ownerImage[0x400]; NCameraModes::CBase& owner = *(NCameraModes::CBase*)ownerImage; static unsigned char cameraImage[0x400], worldImage[0x400]; CGameCameraManager& manager = *(CGameCameraManager*)cameraImage; *(void**)(cameraImage + 0x74) = worldImage; CPhysicsState state;
     ScanFixture model(owner,manager,state); expected_origin=C3DVector(4,-2,.375f);
     // One latitude or five per frame. A missing band exercises fallback to the last node.
     const int count=selection<2?5:1;

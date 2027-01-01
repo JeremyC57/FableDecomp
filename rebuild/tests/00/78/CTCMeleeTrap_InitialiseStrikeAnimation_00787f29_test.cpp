@@ -1,147 +1,45 @@
-#include <cstdio>
-#include <cstring>
-// Behaviour test for CTCMeleeTrap::InitialiseStrikeAnimation (0x00787F29): same body as src/, with the animation
-// manager's event-name query, the world bank query and the vector storage stubbed and recorded.
-long Compare_00411570(const char* a, const char* b)
-{
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0)
-            return 0;
-        char cb = *b;
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-        ++a;
-        ++b;
-    }
+// Behaviour test for 0x00787F29 CTCMeleeTrap::InitialiseStrikeAnimation: links the row's object. The flag at +0x61 is set when one event name of the animation begins with the start identifier or is one of the two old begin names; end names do not clear it.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ=@NamesGone@4")
+#pragma comment(linker, "/alternatename:?GetEventNames@CManager@NAnimationEvents@@QBEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z=@Names@16")
+#pragma comment(linker, "/alternatename:?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ=@Events@0")
+#pragma comment(linker, "/alternatename:?GetWorld@CTCBase@@IBEAAVCWorld@@XZ=@World@4")
+#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_g_nul")
+#pragma comment(linker, "/alternatename:?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z=@Animation@12")
+#pragma comment(linker, "/alternatename:?SECONDARY_STRIKE_EVENT_BEGIN_LEGACY@@3VCCharString@@B=_g_oldbegin2")
+#pragma comment(linker, "/alternatename:?SECONDARY_STRIKE_EVENT_END_LEGACY@@3VCCharString@@B=_g_oldend2")
+#pragma comment(linker, "/alternatename:?STRIKE_EVENT_BEGIN_LEGACY@@3VCCharString@@B=_g_oldbegin")
+#pragma comment(linker, "/alternatename:?STRIKE_EVENT_END_IDENTIFIER@@3VCCharString@@B=_g_end")
+#pragma comment(linker, "/alternatename:?STRIKE_EVENT_END_LEGACY@@3VCCharString@@B=_g_oldend")
+#pragma comment(linker, "/alternatename:?STRIKE_EVENT_START_IDENTIFIER@@3VCCharString@@B=_g_start")
+#pragma comment(linker, "/alternatename:@StrikeRow@12=?InitialiseStrikeAnimation@CTCMeleeTrap@@AAEXABVCAnimationEntry@@@Z")
+#define WANT(x) do { if (!(x)) { ++g_bad; printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+struct Text { const char* data; long length; }; struct Names { Text** first; Text** last; Text** room; };
+extern "C" void __fastcall StrikeRow(unsigned char* self, int, const long* entry);
+static Text g_t[6] = { { "STRIKE_START", 12 }, { "STRIKE_END", 10 }, { "Hit", 3 }, { "HitEnd", 6 }, { "Hit2", 4 }, { "HitEnd2", 7 } };
+static unsigned char g_self[0x80]; static long g_entry[4] = { 77, 1, 2, 3 }; static Text** g_names; static int g_count, g_gone; static char g_manager, g_bank; static void* g_world[0x40];
+extern "C" {
+extern const char g_nul[1] = { 0 }; Text* g_start = &g_t[0]; Text* g_end = &g_t[1]; Text* g_oldbegin = &g_t[2]; Text* g_oldend = &g_t[3]; Text* g_oldbegin2 = &g_t[4]; Text* g_oldend2 = &g_t[5];
+void* __fastcall Events() { return &g_manager; }
+void __fastcall Names(void* m, int, unsigned long animation, struct Names* out) { WANT(m == &g_manager && animation == 77 && out->first == 0 && out->last == 0 && out->room == 0); out->first = g_names; out->last = out->room = g_names + g_count; }
+void* __fastcall World(void* self) { WANT(self == g_self && g_self[0x61] == 0); return g_world; }
+const void* __fastcall Animation(void* bank, int, unsigned long index) { WANT(bank == &g_bank && index == 77); return 0; }
+void __fastcall NamesGone(struct Names* names) { WANT(names->first == g_names && names->last == g_names + g_count); ++g_gone; }
 }
-template<class T> class CBasicString {
-public:
-    T*            PData;
-    unsigned long StringLength;
-    bool operator==(const CBasicString& other) const
-    {
-        if (StringLength != other.StringLength)
-            return false;
-        return Compare_00411570(PData, other.PData) == 0;
-    }
-};
-class CCharStringData : public CBasicString<char> { public: };
-class CCharString { public:
-    CCharStringData* PStringData;
-    const char* GetPString() const { return PStringData == 0 ? "" : PStringData->PData; }
-    unsigned long Length() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
-    bool StartsWith(const CCharString& prefix) const
-    {
-        return strncmp(GetPString(), prefix.GetPString(), prefix.Length()) == 0;
-    }
-    bool operator==(const CCharString& other) const
-    {
-        if (PStringData == other.PStringData)
-            return true;
-        if (PStringData && other.PStringData)
-            return *PStringData == *other.PStringData;
-        return false;
-    }
-};
-static CCharStringData MakeData(const char* s)
+static int Run(const char* a, const char* b = 0)
 {
-    CCharStringData d; d.PData = (char*)s; d.StringLength = (unsigned long)std::strlen(s); return d;
+    Text t[2] = { { a, a ? (long)strlen(a) : 0 }, { b, b ? (long)strlen(b) : 0 } }; Text* list[2] = { a ? &t[0] : 0, &t[1] }; g_names = list; g_count = b ? 2 : 1; g_gone = 0;
+    memset(g_self, 0xee, sizeof g_self); StrikeRow(g_self, 0, g_entry); WANT(g_gone == 1 && g_self[0x60] == 0xee && g_self[0x62] == 0xee); return g_self[0x61];
 }
-static CCharStringData d_start = MakeData("STRIKE_START_"), d_end = MakeData("STRIKE_END_"),
-    d_ev = MakeData("COMBT_STRIKE_EVENT"), d_stop = MakeData("COMBT_STOP"), d_ev2 = MakeData("COMBT_STRIKE_EVENT_2"),
-    d_stop2 = MakeData("COMBT_STOP_2");
-CCharString g_StrikeStart = { &d_start }, g_StrikeEnd = { &d_end }, g_CombatStrikeEvent = { &d_ev },
-    g_CombatStop = { &d_stop }, g_CombatStrikeEvent2 = { &d_ev2 }, g_CombatStop2 = { &d_stop2 };
-
-static int g_vectorDtors = 0;
-struct CStringVector {
-    CCharString* _M_start;
-    CCharString* _M_finish;
-    CCharString* _M_end_of_storage;
-    CStringVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CStringVector() { ++g_vectorDtors; }
-};
-static CCharString* g_fillStart = 0;
-static int g_fillCount = 0;
-static long g_queriedNames = -1, g_queriedBank = -1;
-struct CAnimationManager {
-    void GetEventNames(long animation, CStringVector& names)
-    {
-        g_queriedNames = animation;
-        names._M_start = g_fillStart; names._M_finish = g_fillStart + g_fillCount; names._M_end_of_storage = names._M_finish;
-    }
-};
-static CAnimationManager g_manager;
-CAnimationManager* GetAnimationManager() { return &g_manager; }
-struct CAnimationBank {
-    long Query(long animation) const { g_queriedBank = animation; return 0; }
-};
-class CWorld { public: CAnimationBank* PAnimationBank; };
-static CAnimationBank g_bank;
-static CWorld g_world = { &g_bank };
-class CAnimationEntry { public: long Animation; };
-
-struct CTCMeleeTrap {
-    bool StrikeAnimation;
-    CWorld* GetWorld() const { return &g_world; }
-    void InitialiseStrikeAnimation(const CAnimationEntry& entry);
-};
-
-void CTCMeleeTrap::InitialiseStrikeAnimation(const CAnimationEntry& entry)
-{
-    long animation = entry.Animation;
-    CAnimationManager* manager = GetAnimationManager();
-    CStringVector names;
-    manager->GetEventNames(animation, names);
-    StrikeAnimation = false;
-    CWorld* world = GetWorld();
-    world->PAnimationBank->Query(entry.Animation);
-    for (CCharString* it = names._M_start; it != names._M_finish; ++it) {
-        if (it->StartsWith(g_StrikeStart) || *it == g_CombatStrikeEvent || *it == g_CombatStrikeEvent2)
-            StrikeAnimation = true;
-        else if (it->StartsWith(g_StrikeEnd) || *it == g_CombatStop || *it == g_CombatStop2) {
-        }
-    }
-}
-
 int main()
 {
-    int fails = 0;
-    CCharStringData a = MakeData("FOOTSTEP"), b = MakeData("STRIKE_START_01"), c = MakeData("COMBT_STRIKE_EVENT_2"),
-                    e = MakeData("STRIKE_END_02"), f = MakeData("COMBT_STRIKE_EVENT");
-    CTCMeleeTrap trap;
-    CAnimationEntry entry = { 42 };
-    // No names: cleared, both queries made with the entry's animation.
-    trap.StrikeAnimation = true; g_fillCount = 0;
-    trap.InitialiseStrikeAnimation(entry);
-    if (trap.StrikeAnimation || g_queriedNames != 42 || g_queriedBank != 42 || g_vectorDtors != 1) ++fails;
-    // Only non-strike names (a null string, a plain name, an end marker): stays clear.
-    CCharString list1[3] = { { 0 }, { &a }, { &e } };
-    g_fillStart = list1; g_fillCount = 3; trap.StrikeAnimation = true;
-    trap.InitialiseStrikeAnimation(entry);
-    if (trap.StrikeAnimation) ++fails;
-    // Prefix match.
-    CCharString list2[2] = { { &a }, { &b } };
-    g_fillStart = list2; g_fillCount = 2;
-    trap.InitialiseStrikeAnimation(entry);
-    if (!trap.StrikeAnimation) ++fails;
-    // Exact match on the second strike event (separate block, equal text).
-    CCharString list3[1] = { { &c } };
-    g_fillStart = list3; g_fillCount = 1;
-    trap.InitialiseStrikeAnimation(entry);
-    if (!trap.StrikeAnimation) ++fails;
-    // Exact match on the shared global block itself, and on equal text.
-    CCharString list4[1] = { { &d_ev } };
-    g_fillStart = list4; trap.InitialiseStrikeAnimation(entry);
-    if (!trap.StrikeAnimation) ++fails;
-    CCharString list5[1] = { { &f } };
-    g_fillStart = list5; trap.InitialiseStrikeAnimation(entry);
-    if (!trap.StrikeAnimation) ++fails;
-    if (g_vectorDtors != 6) ++fails;
-    if (fails) { std::printf("00787f29_TEST FAIL %d\n", fails); return 1; }
-    std::printf("00787f29_TEST PASS\n");
-    return 0;
+    g_world[0x3c / 4] = &g_bank;
+    WANT(Run("STRIKE_START") == 1); WANT(Run("STRIKE_START_LEFT") == 1); WANT(Run("STRIKE_STAR") == 0); WANT(Run("Hit") == 1); WANT(Run("Hit2") == 1); WANT(Run("Hit3") == 0); WANT(Run("HitEnd") == 0);
+    WANT(Run("STRIKE_END") == 0); WANT(Run("HitEnd2") == 0); WANT(Run(0) == 0); WANT(Run("Hit", "HitEnd") == 1); WANT(Run("Step", "Hit2") == 1); WANT(Run("STRIKE_START", "STRIKE_END_LEFT") == 1);
+    g_names = 0; g_count = 0; g_gone = 0; g_self[0x61] = 1; StrikeRow(g_self, 0, g_entry); WANT(g_self[0x61] == 0 && g_gone == 1);
+    printf(g_bad ? "00787f29_TEST FAIL\n" : "00787f29_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

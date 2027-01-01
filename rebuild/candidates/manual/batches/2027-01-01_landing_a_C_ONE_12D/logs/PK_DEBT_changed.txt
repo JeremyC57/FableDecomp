@@ -1,0 +1,4 @@
+0056be00 no-home debt copy changed: ??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+00625ed0 no-home debt copy changed: ?clear@?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAEXXZ
+00787f29 no-home debt copy changed: ??8CCharString@@QBE_NABV0@@Z
+00787f29 no-home debt copy changed: ?StartsWith@CCharString@@QBE_NABV1@@Z

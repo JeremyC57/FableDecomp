@@ -1,75 +1,56 @@
-// Behaviour test for NCameraModes::CPhysicsForceModelBase::UpdateScan<const CWorldMap> 0x008FC430: per frame, for each
-// latitude theta from StartTheta to 0.5 whose ring is due this frame (frame % (density / count) == 0, count from the
-// 1 - 14.3 (theta - 0.25)^2 profile), find the ring whose key matches theta (else the last one), drop its oldest point
-// when it already holds count points, and append the sphere point at longitude phase = (frame % density) / density.
-#include <cstdio>
-#include <cmath>
-#include <list>
-#include <utility>
-
-struct V { float X, Y, Z; V() {} V(float x, float y, float z) : X(x), Y(y), Z(z) {}
-    V operator+(const V& o) const { return V(X + o.X, Y + o.Y, Z + o.Z); }
-    V operator*(float s) const { return V(X * s, Y * s, Z * s); } };
-static const V XAxis(1, 0, 0), YAxis(0, 1, 0), ZAxis(0, 0, 1);
-static const float EPS = 1e-4f;
-static long gFrame = 0;
-struct Points {
-    std::list<std::pair<float, std::list<V> > > SmartPointList;
-    long ScanDensity; float StartTheta, DeltaTheta;
-};
-struct Model {
-    long TriggerFrame;
-    void UpdateScan(Points& points, const V& centre, float radius)
-    {
-        unsigned long frame = gFrame;
-        long density = points.ScanDensity;
-        long step = frame % density;
-        TriggerFrame = frame;
-        float phase = (float)step / density;
-        if (TriggerFrame < (long)(frame + points.ScanDensity)) {
-            for (float theta = points.StartTheta; theta <= EPS + 0.5f; theta += points.DeltaTheta) {
-                long count = (long)((1.0f - (theta - 0.25f) * (theta - 0.25f) * 14.3f) * points.ScanDensity);
-                if (frame % (points.ScanDensity / count) != 0) continue;
-                std::list<std::pair<float, std::list<V> > >::iterator it = points.SmartPointList.begin();
-                bool found = false;
-                while (it != points.SmartPointList.end() && !found) {
-                    float ringTheta = (*it++).first;
-                    if (ringTheta > theta - EPS && ringTheta < EPS + theta) found = true;
-                }
-                --it;
-                std::list<V>& ring = (*it).second;
-                if (ring.size() == (unsigned long)count) ring.pop_front();
-                V end = centre + YAxis * radius * ((cos(phase * 6.2831854820251465))) * (sin(theta * 6.2831854820251465))
-                               + XAxis * radius * (sin(phase * 6.2831854820251465)) * (sin(theta * 6.2831854820251465))
-                               + ZAxis * radius * ((cos(theta * 6.2831854820251465)));
-                ring.push_back(end);
-            }
-        }
+// Behaviour test of 0x008FC430 NCameraModes::CPhysicsForceModelBase::UpdateScan<const CWorldMap>, which includes the source of the row (it reads a table of an
+// unnamed namespace, whose symbol changes with the path): per frame, each latitude from StartTheta to a half whose ring is due (frame % (density / count) == 0,
+// count = density * (1 - 14.3 (theta - 1/4)^2)) loses its oldest point when it is full and gets the point of this frame at the end; a latitude without a ring
+// goes to the last ring.
+#include "008fc430.cpp"
+#include <stdio.h>
+#include <math.h>
+#include <string.h>
+extern const float DELTA_NOTIONAL_ZERO = 0.0001f;
+namespace { extern const C3DVector UnitSet[4] = { C3DVector(0,0,0), C3DVector(1,0,0), C3DVector(0,1,0), C3DVector(0,0,1) }; }
+static int g_bad;
+#define WANT(x) do { if (!(x)) { ++g_bad; printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static long g_frame, g_frames;
+long FABLE_FASTCALL CWorld::GetFrame() { ++g_frames; return g_frame; }
+namespace NCameraModes {
+CPhysicsCollisionPointsObject::CPhysicsCollisionPointsObject(long density, float start, float delta, long r, long g, long b)
+    : ScanDensity(density), StartTheta(start), DeltaTheta(delta), DebugGraphicsRed(r), DebugGraphicsGreen(g), DebugGraphicsBlue(b) {}
+class Probe : public CPhysicsForceModelBase { public: using CPhysicsForceModelBase::UpdateScan; };
+}
+static unsigned char g_model[0x200], g_map[16];
+static const double TWOPI = 6.2831854820251465;
+static long Quota(float theta, long density) { double d = (double)theta - 0.25; return (long)((1.0 - 14.300000190734863 * d * d) * density); }
+static bool Near(const C3DVector& a, const C3DVector& b) { return fabs(a.X - b.X) < 2e-5 && fabs(a.Y - b.Y) < 2e-5 && fabs(a.Z - b.Z) < 2e-5; }
+static C3DVector Old(int ring, int n) { return C3DVector((float)(100 + ring), (float)n, 2); }
+typedef std::pair<float, std::list<C3DVector> > Ring;
+static void Run(long frame, long density, float radius, int fill, int rings)   // rings: 5 = each latitude has its own, 1 = only one, at a latitude that never comes
+{
+    NCameraModes::CPhysicsCollisionPointsObject points(density, 0, 0.125f, 1, 2, 3); const C3DVector centre(4, -2, 0.375f);
+    int had[5], now[5], lost[5] = { 0 }, more[5] = { 0 }; C3DVector added[5][5]; int b;
+    for (b = 0; b < rings; ++b) {
+        Ring ring; ring.first = rings == 5 ? b * 0.125f : 7.0f; points.SmartPointList.push_back(ring); std::list<Ring>::iterator at = points.SmartPointList.end(); --at;
+        had[b] = now[b] = (int)Quota(b * 0.125f, density) + fill; for (int n = 0; n < had[b]; ++n) at->second.push_back(Old(b, n));
     }
-};
-static bool Near(float a, float b) { return std::fabs(a - b) < 1e-3f; }
-
+    for (b = 0; b < 5; ++b) {
+        float theta = b * 0.125f; long quota = Quota(theta, density); if ((unsigned long)frame % (density / quota)) continue;
+        int to = rings == 5 ? b : 0; if (now[to] == quota) { ++lost[to]; --now[to]; }
+        double turn = (double)((unsigned long)frame % density) / density * TWOPI, up = theta * TWOPI;
+        added[to][more[to]++] = C3DVector((float)(centre.X + radius * sin(turn) * sin(up)), (float)(centre.Y + radius * cos(turn) * sin(up)), (float)(centre.Z + radius * cos(up))); ++now[to];
+    }
+    memset(g_model, 0x33, sizeof g_model); g_frame = frame; g_frames = 0; NCameraModes::Probe* model = (NCameraModes::Probe*)g_model;
+    model->UpdateScan(points, *(const CWorldMap*)g_map, centre, 9, radius);
+    WANT(g_frames == 1 && *(long*)(g_model + 0x9c) == frame);
+    b = 0;
+    for (std::list<Ring>::iterator r = points.SmartPointList.begin(); r != points.SmartPointList.end(); ++r, ++b) {
+        int n = 0, old = had[b] - lost[b]; WANT((int)r->second.size() == now[b]); if ((int)r->second.size() != now[b]) return;
+        for (std::list<C3DVector>::iterator p = r->second.begin(); p != r->second.end(); ++p, ++n) WANT(Near(*p, n < old ? Old(b, n + lost[b]) : added[b][n - old]));
+    }
+    WANT(b == rings);
+}
 int main()
 {
-    bool ok = true;
-    Points p; p.ScanDensity = 4; p.StartTheta = 0.25f; p.DeltaTheta = 0.25f;   // rings at 0.25 and 0.5
-    p.SmartPointList.push_back(std::make_pair(0.25f, std::list<V>()));
-    p.SmartPointList.push_back(std::make_pair(0.5f, std::list<V>()));
-    Model m; V c(1, 2, 3);
-    // theta 0.25: count = 4 -> every frame; theta 0.5: count = (1 - 0.0625*14.3)*4 = 0.425 -> (long)0 ... guard density/count
-    // keep theta 0.5 out of the loop for count 0: start/delta cover 0.25 only when DeltaTheta pushes past 0.5
-    p.DeltaTheta = 0.3f;
-    for (gFrame = 0; gFrame < 6; ++gFrame) m.UpdateScan(p, c, 2.0f);
-    std::list<V>& ring = p.SmartPointList.front().second;
-    if (ring.size() != 4 || m.TriggerFrame != 5) ok = false;
-    // the newest point: frame 5 -> phase 0.25: cos = 0, sin = 1; theta 0.25: sin = 1, cos = 0 -> centre + X * 2
-    const V& last = ring.back();
-    if (!Near(last.X, 3.0f) || !Near(last.Y, 2.0f) || !Near(last.Z, 3.0f)) ok = false;
-    // the oldest kept is frame 2 (frames 0 and 1 dropped): phase 0.5 -> cos = -1 -> centre - Y * 2
-    const V& first = ring.front();
-    if (!Near(first.X, 1.0f) || !Near(first.Y, 0.0f) || !Near(first.Z, 3.0f)) ok = false;
-    if (!p.SmartPointList.back().second.empty()) ok = false;
-    if (!ok) { std::printf("008fc430_TEST FAIL\n"); return 1; }
-    std::printf("008fc430_TEST PASS\n");
-    return 0;
+    const long frames[] = { 0, 1, 2, 7, 16, 31, 1000003 }; const float radii[] = { 0, -3, 2.5f };
+    for (int f = 0; f < 7; ++f) for (long d = 16; d <= 32; d += 16) for (int r = 0; r < 3; ++r) for (int fill = -1; fill <= 1; ++fill) { Run(frames[f], d, radii[r], fill, 5); Run(frames[f], d, radii[r], fill, 1); }
+    printf(g_bad ? "008fc430_TEST FAIL\n" : "008fc430_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

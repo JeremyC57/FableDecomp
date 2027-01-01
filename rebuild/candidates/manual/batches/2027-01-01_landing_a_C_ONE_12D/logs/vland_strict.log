@@ -1,0 +1,76 @@
+addr       parity           behav  name
+004b8ff0   RELOCATION_MATCH PASS   __find<const CCharString*, CCharString>
+00576ed1   RELOCATION_MATCH PASS   UndoBuyStat
+00807b70   RELOCATION_MATCH PASS   remove_copy_if
+008faf70   RELOCATION_MATCH PASS   DoThingEvasion
+009a1090   RELOCATION_MATCH PASS   ~CStreamingFontBank
+00cb93e0   RELOCATION_MATCH PASS   __push_heap
+00cbb9d0   RELOCATION_MATCH PASS   sort_heap
+00cbdef0   RELOCATION_MATCH PASS   sort
+00e245e0   RELOCATION_MATCH PASS   TravellingWrongPath
+00ec2520   RELOCATION_MATCH PASS   SetCurrentPopulationRegionFromRegionName
+009a0b00   RELOCATION_MATCH PASS   ~CFontBank
+
+WINS: 11
+  004b8ff0 RELOCATION_MATCH std::??$__find@PBVCCharString@@V1@@std@@YIPBVCCharString@@PBV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z
+  00576ed1 RELOCATION_MATCH CTCInventoryExperience::?UndoBuyStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@_N@Z
+  00807b70 RELOCATION_MATCH std::??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@VCTargetPointIsNotEnemyOfThing@?A0x771597a9@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00VCTargetPointIsNotEnemyOfThing@?A0x771597a9@@@Z
+  008faf70 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::?DoThingEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ
+  009a1090 RELOCATION_MATCH CStreamingFontBank::??1CStreamingFontBank@@UAE@XZ
+  00cb93e0 RELOCATION_MATCH std::??$__push_heap@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@HU12@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@HHU10@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
+  00cbb9d0 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@0V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
+  00cbdef0 RELOCATION_MATCH std::??$sort@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@Z
+  00e245e0 RELOCATION_MATCH NScript::CQR_EscortTraderScript::?TravellingWrongPath@CQR_EscortTraderScript@NScript@@QAE_NXZ
+  00ec2520 RELOCATION_MATCH NScript::CV_RandomPopulationSimScript::?SetCurrentPopulationRegionFromRegionName@CV_RandomPopulationSimScript@NScript@@QAEXAAVCCharString@@@Z
+  009a0b00 RELOCATION_MATCH CFontBank::??1CFontBank@@UAE@XZ
+addr       parity           behav  name
+0056e974   RELOCATION_MATCH PASS   CancelUndoStat
+005a04f7   RELOCATION_MATCH PASS   ConstructNormalShopList
+008fac30   RELOCATION_MATCH PASS   DoThemeEvasion
+008fbb90   RELOCATION_MATCH PASS   PotentialFieldBufferPoints
+00aeaa90   RELOCATION_MATCH PASS   SetMeshBank
+00cb9fa0   RELOCATION_MATCH PASS   __adjust_heap
+00cbbeb0   RELOCATION_MATCH PASS   __partial_sort
+00cbdfd0   RELOCATION_MATCH PASS   Sort
+00e36d50   RELOCATION_MATCH PASS   Main
+00f359f0   MATCH            PASS   SetFuncAsPaused
+009a0b30   WARN STANDIN_LEAF ??_GCFontBank@@UAEPAXI@Z (catalog CFontBank::`scalar_deleting_destructor'; names another function)
+009a0b30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 11
+  0056e974 RELOCATION_MATCH global::?CancelUndoStat@@YIXXZ
+  005a04f7 RELOCATION_MATCH CTCInventoryTrade::?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z
+  008fac30 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::?DoThemeEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ
+  008fbb90 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::?PotentialFieldBufferPoints@CPhysicsForceModelBase@NCameraModes@@IBE?AVC3DVector@@ABV3@ABV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@MM@Z
+  00aeaa90 RELOCATION_MATCH NParticleEngine::?SetMeshBank@NParticleEngine@@YIXABVCMeshDataBank@@@Z
+  00cb9fa0 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@HU12@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@HHU10@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
+  00cbbeb0 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@U12@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@000V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
+  00cbdfd0 RELOCATION_MATCH CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>::?Sort@?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAEXXZ
+  00e36d50 RELOCATION_MATCH NScript::CV_ArcheryCompetitionScript::CAC_DummyMoving::?Main@CAC_DummyMoving@CV_ArcheryCompetitionScript@NScript@@EAEXXZ
+  00f359f0 MATCH CSpawnedFuncBase::?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z
+  009a0b30 RELOCATION_MATCH CFontBank::??_GCFontBank@@UAEPAXI@Z
+addr       parity           behav  name
+00576c4f   RELOCATION_MATCH PASS   UndoBuyAbility
+005a4cdd   RELOCATION_MATCH PASS   ConstructActualSellInventoryPC
+008fadb0   RELOCATION_MATCH PASS   DoGroundEvasion
+008fc050   RELOCATION_MATCH PASS   allocator<CPhysicsMeshObject> > >
+00aeaab0   RELOCATION_MATCH PASS   GetMeshBank
+00cba750   RELOCATION_MATCH PASS   __pop_heap
+00cbd5d0   RELOCATION_MATCH PASS   Insert
+00cbdff0   RELOCATION_MATCH PASS   Sort
+00ebcf70   RELOCATION_MATCH PASS   Main
+0059b79a   RELOCATION_MATCH PASS   GetMenuBranchFromDefIndex
+008fc430   RELOCATION_MATCH PASS   UpdateScan<const CWorldMap>
+
+WINS: 11
+  00576c4f RELOCATION_MATCH CTCInventoryExperience::?UndoBuyAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@_N@Z
+  005a4cdd RELOCATION_MATCH CTCInventoryTrade::?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ
+  008fadb0 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::?DoGroundEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ
+  008fc050 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::??$UpdateScan@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@AAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@ABVC3DVector@@JM@Z
+  00aeaab0 RELOCATION_MATCH NParticleEngine::?GetMeshBank@NParticleEngine@@YIABVCMeshDataBank@@XZ
+  00cba750 RELOCATION_MATCH std::??$__pop_heap@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@U12@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@H@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@00U10@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@PAH@Z
+  00cbd5d0 RELOCATION_MATCH CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>>::?Insert@?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAEXAB_KABV?$CCountedPointer@VCActiveEntityScriptBase@@@@@Z
+  00cbdff0 RELOCATION_MATCH CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>::?Sort@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAEXXZ
+  00ebcf70 RELOCATION_MATCH NScript::CV_OracleScript::CVO_OracleMarker::?Main@CVO_OracleMarker@CV_OracleScript@NScript@@EAEXXZ
+  0059b79a RELOCATION_MATCH CTCInventoryTrade::?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
+  008fc430 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::??$UpdateScan@$$CBVCWorldMap@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@ABVCWorldMap@@ABVC3DVector@@JM@Z

@@ -21,6 +21,8 @@
 // Shape: the YesCloseInventory prologue (the uninitialised out local, the hero and the interface key share [ebp-4]);
 //   the CComponent* -> CObserver* (+4) upcasts of the globals are null-tested (`neg/sbb/and`), the found buttons are
 //   not (already tested), and ObserveEvent through the component pointer adjusts `this` without a test.
+// Names (C_ONE_12D): 0x013B8AFC StatToUndo, 0x013B8B00 pmouse, 0x013B8B04 pyes_no, 0x013B8B08 AbilToUndo are variables of tc_inventory_experience.obj
+//   in Ego_r, Ego_d and FableWin; the PDBs record pmouse and pyes_no as file-local. Here they are external: the users are files of their own.
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
@@ -92,9 +94,9 @@ public:
     void UndoBuyAbility(EHeroAbility ability, bool confirmed);   // 0x00576C4F
 };
 
-extern EHeroAbility            g_UndoAbility;        // 0x013B8B08 (the ability parked by UndoBuyAbility)
-extern NUISystem::CComponent*  g_pUndoYesNoDialog;   // 0x013B8B04
-extern NUISystem::CComponent*  g_pUndoMousePointer;  // 0x013B8B00
+extern EHeroAbility            AbilToUndo;        // 0x013B8B08 (the ability parked by UndoBuyAbility)
+extern NUISystem::CComponent*  pyes_no;   // 0x013B8B04
+extern NUISystem::CComponent*  pmouse;  // 0x013B8B00
 
 void __fastcall EnsureUndoAbility()
 {
@@ -102,16 +104,16 @@ void __fastcall EnsureUndoAbility()
     if (IS_THING_ALIVE(hero)) {
         CTCInventoryExperience* inventory;
         hero->GetTC(TCI_INVENTORY_EXPERIENCE, &inventory);
-        inventory->UndoBuyAbility(g_UndoAbility, true);
-        NUISystem::CManager::GetInstance()->ReleaseObserver(g_pUndoYesNoDialog);
-        NUISystem::CManager::GetInstance()->ReleaseObserver(g_pUndoMousePointer);
-        NUISystem::CManager::GetInstance()->AddObserver(g_pUndoMousePointer);
-        g_pUndoMousePointer->ObserveEvent(0x19);
+        inventory->UndoBuyAbility(AbilToUndo, true);
+        NUISystem::CManager::GetInstance()->ReleaseObserver(pyes_no);
+        NUISystem::CManager::GetInstance()->ReleaseObserver(pmouse);
+        NUISystem::CManager::GetInstance()->AddObserver(pmouse);
+        pmouse->ObserveEvent(0x19);
     }
-    NUISystem::CComponent* yesButton = g_pUndoYesNoDialog->FindChild(CCharString("PC_YESNO_GAME_YESBUTTON"));
+    NUISystem::CComponent* yesButton = pyes_no->FindChild(CCharString("PC_YESNO_GAME_YESBUTTON"));
     if (yesButton)
         NUISystem::CManager::GetInstance()->ReleaseObserver(yesButton);
-    NUISystem::CComponent* noButton = g_pUndoYesNoDialog->FindChild(CCharString("PC_YESNO_GAME_NOBUTTON"));
+    NUISystem::CComponent* noButton = pyes_no->FindChild(CCharString("PC_YESNO_GAME_NOBUTTON"));
     if (noButton)
         NUISystem::CManager::GetInstance()->ReleaseObserver(noButton);
     NUISystem::CManager::GetInstance()->SendEvent(2);

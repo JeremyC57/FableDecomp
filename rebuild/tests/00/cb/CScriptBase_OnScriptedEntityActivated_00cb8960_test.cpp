@@ -1,50 +1,54 @@
-#include <cstdio>
-#include <cstring>
-// Behaviour model of CScriptBase::OnScriptedEntityActivated (0x00CB8960): an entity id already in the active-script
-// map is revived (a kill-flagged script only has its kill request cleared; otherwise it restarts and is loaded);
-// a new id gets a script from the binding named after the entity, is filed in the id-sorted map and loaded (and the
-// entity is told not to die on level unload when the script carries flag 1). Every call bumps the script counter.
-struct Script { unsigned long id; unsigned long flags; int restarts; int loads; bool killRequested; };
-struct Entity { const char* name; int counter; bool killOnUnload; };
-struct Base {
-    Script scripts[8]; int count;
-    Script* find(unsigned long id) { for (int i = 0; i < count; ++i) if (scripts[i].id == id) return &scripts[i]; return 0; }
-    void sortScripts()
-    {
-        for (int i = 1; i < count; ++i)
-            for (int j = i; j > 0 && scripts[j].id < scripts[j - 1].id; --j) { Script t = scripts[j]; scripts[j] = scripts[j - 1]; scripts[j - 1] = t; }
-    }
-    void Activate(unsigned long id, Entity& entity)
-    {
-        Script* s = find(id);
-        if (s) {
-            if (s->flags & 1) s->killRequested = false;
-            else { ++s->restarts; ++s->loads; }
-        } else {
-            Script n; n.id = id; n.flags = std::strcmp(entity.name, "guard") == 0 ? 1 : 0; n.restarts = 0; n.loads = 0; n.killRequested = false;
-            scripts[count++] = n;
-            sortScripts();
-            if (n.flags & 1) entity.killOnUnload = false;
-            ++find(id)->loads;
-        }
-        ++entity.counter;
-    }
-};
+// Behaviour test for 0x00CB8960 CScriptBase::OnScriptedEntityActivated: links the row's object. A script that runs is set going; one that waits is started and loaded; a new entity gets its script from the binding of its name, goes into the sorted map, is counted once and loaded. The entity's counter goes up each time.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:?FastCompare@CCharString@@QBE_NABV1@@Z=@Less@12")
+#pragma comment(linker, "/alternatename:?LoadEntityScript@CScriptBase@@IAEX_KAAVCActiveEntityScriptBase@@@Z=@Load@20")
+#pragma comment(linker, "/alternatename:?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z=@Pause@12")
+#pragma comment(linker, "/alternatename:@ActivateRow@20=?OnScriptedEntityActivated@CScriptBase@@QAEX_KAAVCScriptThing@@@Z")
+#define WANT(x) do { if (!(x)) { ++g_bad; printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+struct Info { long count; void (__fastcall* gone)(void*); void* data; };
+struct Started { void** vft; }; struct Script { char pad[0x34]; Started* started; Info* info; unsigned char flags; };
+struct Ref { Script* data; Info* info; }; struct Pair { unsigned __int64 key; Ref script; }; struct Map { Pair* first; Pair* last; Pair* room; unsigned char less, dirty, rest[2]; };
+struct Binding { void** vft; }; struct Bound { long name; Binding* data; Info* info; }; struct Bounds { Bound* first; Bound* last; Bound* room; unsigned char less, dirty, rest[2]; };
+struct Scripts { void* vft; void* threads; Map scripts; Bounds bindings; }; struct Entity { void** vft; long name; };
+extern "C" void __fastcall ActivateRow(Scripts* self, int, unsigned __int64 id, Entity* entity);
+static Scripts g_s; static Entity g_entity; static char g_log[300]; static Script g_new; static Info g_newinfo; static Bound g_bound[3]; static Binding g_binding[3];
+static void Say(const char* what, long n) { sprintf(g_log + strlen(g_log), "%s%ld;", what, n); }
+static void __fastcall Gone(void*) { ++g_bad; }
+static long* __fastcall Name(Entity* e) { return &e->name; }
+static void __fastcall KeepOnUnload(Entity* e, int, bool kill) { WANT(e == &g_entity && !kill); Say("keep", 0); }
+static void __fastcall Count(Entity* e) { WANT(e == &g_entity); Say("count", 0); }
+static void __fastcall Init(Started*) { Say("init", 0); }
+static Ref* __fastcall Create(Binding* b, int, Ref* out, Entity* e, unsigned __int64 id) { WANT(e == &g_entity); Say("create", (long)(b - g_binding)); Say("for", (long)(id >> 32)); g_newinfo.count = 1; out->data = &g_new; out->info = &g_newinfo; return out; }
+static void __fastcall NotASlot(void*) { ++g_bad; exit(1); }
+extern "C" {
+bool __fastcall Less(const long* a, int, const long* b) { return *a < *b; }
+void __fastcall Load(Scripts* s, int, unsigned __int64 id, Script* script) { WANT(s == &g_s); Say("load", (long)(id >> 32)); WANT(script != 0 && g_s.scripts.dirty == 0); }
+void __fastcall Pause(Script* script, int, bool paused) { WANT(!paused && (script->flags & 1)); Say("go", 0); }
+void __fastcall SortAll(Pair* a, Pair* b, unsigned long less) { WANT(a == g_s.scripts.first && b == g_s.scripts.last && (less & 0xff) == 0x5a && g_s.scripts.dirty == 1); for (Pair* p = b - 1; p > a && p->key < p[-1].key; --p) { Pair t = *p; *p = p[-1]; p[-1] = t; } Say("sort", (long)(b - a)); }
+}
+template<class T> class CCountedPointer;
+namespace std { template<class A, class B> struct pair; }
+class CActiveEntityScriptBase; template<class K, class V> class CKeyPairCompareLess { public: unsigned char less; };
+typedef std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > TEntry; typedef CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > TCompare;
+namespace std { template<class I, class C> void __fastcall sort(I first, I last, C less); template<> void __fastcall sort(TEntry* first, TEntry* last, TCompare less) { SortAll((Pair*)first, (Pair*)last, less.less); } }
+static const char* Run(unsigned __int64 id, long name) { g_log[0] = 0; g_entity.name = name; ActivateRow(&g_s, 0, id, &g_entity); return g_log; }
+#define ID(hi) (((unsigned __int64)(hi) << 32) + 5)
 int main()
 {
-    Base b; b.count = 0;
-    Entity villager; villager.name = "villager"; villager.counter = 0; villager.killOnUnload = true;
-    Entity guard; guard.name = "guard"; guard.counter = 0; guard.killOnUnload = true;
-    b.Activate(50, villager);
-    b.Activate(20, guard);
-    bool ok = b.count == 2 && b.scripts[0].id == 20 && b.scripts[1].id == 50 && b.scripts[0].loads == 1
-        && !guard.killOnUnload && villager.killOnUnload && guard.counter == 1 && villager.counter == 1;
-    b.Activate(50, villager);
-    ok = ok && b.count == 2 && b.scripts[1].restarts == 1 && b.scripts[1].loads == 2 && villager.counter == 2;
-    b.scripts[0].killRequested = true;
-    b.Activate(20, guard);
-    ok = ok && !b.scripts[0].killRequested && b.scripts[0].loads == 1 && b.scripts[0].restarts == 0 && guard.counter == 2;
-    if (!ok) { std::printf("00cb8960_TEST FAIL\n"); return 1; }
-    std::printf("00cb8960_TEST PASS\n");
-    return 0;
+    static void* entity[80]; static void* started[4]; static void* binding[4]; int i;
+    for (i = 0; i < 80; ++i) entity[i] = (void*)NotASlot;
+    for (i = 0; i < 4; ++i) started[i] = binding[i] = (void*)NotASlot;
+    entity[1] = (void*)Name; entity[70] = (void*)KeepOnUnload; entity[72] = (void*)Count; started[2] = (void*)Init; binding[1] = (void*)Create; g_entity.vft = entity;
+    Started st = { started }; g_new.started = &st; g_newinfo.gone = Gone; g_s.scripts.less = 0x5a; g_s.bindings.first = g_bound; g_s.bindings.last = g_bound + 3; g_s.bindings.room = g_bound + 3;
+    for (i = 0; i < 3; ++i) { g_bound[i].name = 10 * i; g_bound[i].data = &g_binding[i]; g_binding[i].vft = binding; }
+    WANT(strcmp(Run(ID(4), 10), "create1;for4;sort1;load4;count0;") == 0); WANT(g_newinfo.count == 1 && g_s.scripts.last - g_s.scripts.first == 1 && g_s.scripts.first->key == ID(4) && g_s.scripts.first->script.data == &g_new && g_s.scripts.dirty == 0);
+    g_new.flags = 1; WANT(strcmp(Run(ID(2), 20), "create2;for2;sort2;keep0;load2;count0;") == 0); WANT(g_newinfo.count == 1 && g_s.scripts.last - g_s.scripts.first == 2 && g_s.scripts.first->key == ID(2));
+    WANT(strcmp(Run(ID(4), 0), "go0;count0;") == 0);
+    g_new.flags = 2; WANT(strcmp(Run(ID(2), 0), "init0;load2;count0;") == 0);
+    WANT(strcmp(Run(ID(2) - 1, 0), "create0;for2;sort3;load2;count0;") == 0); WANT(g_s.scripts.first[0].key == ID(2) - 1 && g_s.scripts.first[2].key == ID(4) && g_s.scripts.dirty == 0);
+    printf(g_bad ? "00cb8960_TEST FAIL\n" : "00cb8960_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

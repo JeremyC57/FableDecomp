@@ -1,0 +1,8 @@
+??0CCountedPointer_CEntryScriptBase@@QAE@ABU0@@Z
+??0CEntryPair@@QAE@ABU0@@Z
+??0CEntryPair@@QAE@ABUCEntryKey@@ABUCCountedPointer_CEntryScriptBase@@@Z
+??0__false_type@@QAE@XZ
+??1CCountedPointer_CEntryScriptBase@@QAE@XZ
+??1CEntryPair@@QAE@XZ
+??_GCEntryPair@@QAEPAXI@Z
+?push_back@CEntryPairVector@@QAEXABUCEntryPair@@@Z

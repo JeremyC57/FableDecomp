@@ -129,13 +129,20 @@ bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
     }
     return false;
 }
-template <class T> long __fastcall CBasicString<T>::Compare(const T* a, const T* b)
+#ifdef _MSC_VER
+#pragma optimize("ty", on)   // speed code, as the home 0x00411570
+#endif
+template <> inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+long __fastcall CBasicString<char>::Compare(const char* a, const char* b)
 {
     for (;;) {
-        T ca = *a;
+        char ca = *a;
         if (ca == 0 && *b == 0)
             return 0;
-        T cb = *b;
+        char cb = *b;
         if (ca < cb)
             return -1;
         if (ca > cb)
@@ -144,6 +151,10 @@ template <class T> long __fastcall CBasicString<T>::Compare(const T* a, const T*
         ++b;
     }
 }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#pragma optimize("s", on)
+#endif
 template <class T> bool CBasicString<T>::operator==(const T* text) const
 {
     return Compare(PData, text) == 0;

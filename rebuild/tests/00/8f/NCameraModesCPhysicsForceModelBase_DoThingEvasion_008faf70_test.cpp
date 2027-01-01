@@ -1,25 +1,9 @@
+// Behaviour test of 0x008FAF70, which includes the source of the row (it reads a table of an unnamed namespace, whose symbol changes with the path).
 // Exercise the production virtual method with actual engine layouts and STLport lists.
 #include <math.h>
 #include <stdio.h>
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_NCAMERAMODES_CTOOLS
-#define FABLE_RETAIL_STLP_REMOVE_COPY_IF
-#define FABLE_RETAIL_STLP_NOT1
-#define FABLE_RETAIL_STLP_BACK_INSERTER
-#define FABLE_RETAIL_STLP_LIST_REMOVE_IF_NOINLINE
-#define FABLE_RETAIL_NCAMERAMODES_CBASE_GETPOSITION_INLINE
-#define FABLE_RETAIL_CGAMECAMERAMANAGER_WORLD
-#define FABLE_RETAIL_CGAMECAMERAMANAGER_CAMTOOLS_TYPED
-#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_STANDARDTHINGS
-#define FABLE_RETAIL_CPHYSICSCOLLISIONPOINTSOBJECT_POINTS
-#define FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_CALLER_PASS30
-#define FABLE_RETAIL_CGAMECAMERAMANAGER_WORLD_CTOR_PASS30
-#include "engine/NCameraModes_CPhysicsForceModelBase.h"
-extern const C3DVector UnitSet[4] = {
-    C3DVector(0,0,0), C3DVector(1,0,0), C3DVector(0,1,0), C3DVector(0,0,1)
-};
+#include "008faf70.cpp"
+namespace { extern const C3DVector UnitSet[4] = { C3DVector(0,0,0), C3DVector(1,0,0), C3DVector(0,1,0), C3DVector(0,0,1) }; }
 static int thing_count, mask, point_count, queries, predicates, meshes_built, scans, gathers, failures;
 static C3DVector origin;
 static C3DVector point(int i)
@@ -29,14 +13,7 @@ static C3DVector point(int i)
 CBaseClass::CBaseClass() {}
 CBaseClass::~CBaseClass() {}
 CPhysicsMeshObject::~CPhysicsMeshObject() {}
-CGameCameraManager::CGameCameraManager(const CWorld& world) : World(world) {}
 namespace NCameraModes {
-CBase::~CBase() {}
-class EvasionOwner : public CBase {
-public:
-    void Update() {}
-    EMode GetModeType() const { return (EMode)0; }
-};
 void CTools::GetStandardThings(std::list<const CThing*>& out, const C3DVector& pos, float radius) const
 {
     ++queries;
@@ -52,7 +29,7 @@ const CPhysicsMeshObject CGetMeshObject::operator()(const CThing*) const
     ++meshes_built;
     return CPhysicsMeshObject();
 }
-template<> void CPhysicsForceModelBase::UpdateScan(CPhysicsCollisionPointsObject& points, std::list<CPhysicsMeshObject>& meshes,
+template<class T> void CPhysicsForceModelBase::UpdateScan(CPhysicsCollisionPointsObject& points, T& meshes,
         const C3DVector& position, long mode, float radius)
 {
     ++scans;
@@ -87,6 +64,10 @@ public:
 };
 }
 namespace std {
+template<class T, class A> template<class Predicate> void list<T, A>::remove_if(Predicate gone)
+{
+    for (iterator i = begin(); i != end(); ) { iterator at = i++; if (gone(*at)) erase(at); }
+}
 template<class Input, class Output, class Op>
 Output FABLE_FASTCALL transform(Input first, Input end, Output out, Op op)
 {
@@ -126,7 +107,7 @@ int main()
     for(int loc=0;loc<3;++loc) for(thing_count=0;thing_count<=5;++thing_count)
     for(mask=0;mask<(1<<thing_count);++mask) for(point_count=0;point_count<=7;++point_count) {
         queries=predicates=meshes_built=scans=gathers=failures=0;
-        CWorld world; EvasionOwner owner; CGameCameraManager camera(world); CPhysicsState state;
+        static unsigned char ownerImage[0x400]; NCameraModes::CBase& owner = *(NCameraModes::CBase*)ownerImage; static unsigned char cameraImage[0x400], worldImage[0x400]; CGameCameraManager& camera = *(CGameCameraManager*)cameraImage; *(void**)(cameraImage + 0x74) = worldImage; CPhysicsState state;
         state.Position=origin=origins[loc]; ScanFixture model(owner,camera,state);
         C3DVector result=model.DoThingEvasion();
         double potentials[4]={0,0,0,0};

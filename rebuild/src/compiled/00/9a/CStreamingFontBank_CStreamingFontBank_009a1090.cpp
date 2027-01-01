@@ -13,11 +13,10 @@
 //   ~CBaseClassNonCopyable 0x0099A300.
 // Globals: 0x013BDA50 = streamingFontBankList (Anniversary publics, anonymous namespace; FAM13), the 8 font-slot bank pointers indexed by fontIndex,
 //   0x013BDA70 = the 256 x 8 table of 16-byte glyph-cache entries whose first ushort carries the owning font slot in its low
-//   4 bits (cleared together with the second ushort). Ego_r's StreamingFontCacheEntry has a different layout (newer build),
-//   so the entry is modelled descriptively.
+//   4 bits (cleared together with the second ushort): CStreamingGlyphLookup of the PDBs (font:4, cachePos:12, ch), as in GlyphLookup 0x009A1140.
 // Shape: the cache walk is one entry pointer advanced inside two counted loops (256, 8): an indexed [i][j] form is folded into
 //   a single 0x8000-byte loop and keeps fontIndex in a register (probe 1); the pointer form reloads fontIndex after the
-//   ushort stores (they may alias) as retail does. `entry->Glyph = 0` precedes `entry->FontIndex = 0` (retail store order).
+//   ushort stores (they may alias) as retail does. `entry->ch = 0` precedes `entry->font = 0` (retail store order).
 //   `delete PTexture; PTexture = 0;` (the zero store sits after the null-tested delete).
 // Layout: the shared engine/CStreamingFontBank.h, CFontBank.h and CTexture.h. The empty ~CFontBank stands in the class
 //   (FABLE_RETAIL_CFONTBANK_DTOR_INLINE); this unit also emits it as 0x009A0B00, whose row includes this file.
@@ -26,29 +25,25 @@
 #define FABLE_RETAIL_CFONTBANK_BASE
 #define FABLE_RETAIL_CFONTBANK_DTOR_INLINE
 #define FABLE_RETAIL_CSTREAMINGFONTBANK
+#define FABLE_RETAIL_PASS22_STREAMING_FONT_CTOR
 #include "engine/CStreamingFontBank.h"
+#include "engine/CStreamingGlyphLookup.h"
 #include "engine/CTexture.h"
 void __cdecl operator delete(void* block);       // 0x00BFE9BC
 void __cdecl operator delete[](void* block);     // 0x00BFEB1C
-struct SStreamingGlyphCacheEntry_013bda70 {                                       // 16 bytes (descriptive)
-    unsigned short FontIndex : 4;
-    unsigned short Flags : 12;
-    unsigned short Glyph;
-    unsigned long  Data[3];
-};
 namespace { extern CStreamingFontBank* streamingFontBankList[8]; }   // 0x013BDA50 (FAM13) Anniversary publics ?streamingFontBankList@?A0x..@@3PAPAVCStreamingFontBank@@A
                                                                       // (the only CStreamingFontBank* array global, anonymous namespace of the font-bank TU)
-extern SStreamingGlyphCacheEntry_013bda70 g_StreamingGlyphCache_013bda70[256][8];          // 0x013BDA70
+namespace { extern CStreamingGlyphLookup glyphLookup[256][8]; }       // 0x013BDA70: Ego_d.pdb public ?glyphLookup@?A0x..@@3PAY07UCStreamingGlyphLookup@@A, file static in Ego_r.pdb and FableWin.pdb
 CStreamingFontBank::~CStreamingFontBank()
 {
     if (streamingFontBankList[fontIndex] == this)
         streamingFontBankList[fontIndex] = 0;
-    SStreamingGlyphCacheEntry_013bda70* entry = &g_StreamingGlyphCache_013bda70[0][0];
+    CStreamingGlyphLookup* entry = &glyphLookup[0][0];
     for (long i = 0; i < 256; ++i) {
         for (long j = 0; j < 8; ++j, ++entry) {
-            if (entry->FontIndex == fontIndex) {
-                entry->Glyph = 0;
-                entry->FontIndex = 0;
+            if (entry->font == fontIndex) {
+                entry->ch = 0;
+                entry->font = 0;
             }
         }
     }

@@ -14,7 +14,7 @@ template<class T>class CBasicString{public:T* PData;unsigned long StringLength;u
 class CCharStringData{public:CBasicString<char> Data;long NoRefs;};
 #pragma pack(pop)
 #pragma auto_inline(off)
-template<>long __fastcall CBasicString<char>::Compare(const char* a,const char* b){for(;*a||*b;++a,++b){if(*a<*b)return -1;if(*a>*b)return 1;}return 0;}
+template <class T> long __fastcall CBasicString<T>::Compare(const T* a, const T* b){for(;*a||*b;++a,++b){if(*a<*b)return -1;if(*a>*b)return 1;}return 0;}
 #pragma auto_inline(on)
 class CCharString{public:CCharStringData* PStringData;CCharString():PStringData(0){}~CCharString();FABLE_FORCEINLINE bool operator==(const CCharString& other)const{if(PStringData==other.PStringData)return true;if(!PStringData||!other.PStringData)return false;return PStringData->Data==other.PStringData->Data;}};
 #include "engine/CArray.h"

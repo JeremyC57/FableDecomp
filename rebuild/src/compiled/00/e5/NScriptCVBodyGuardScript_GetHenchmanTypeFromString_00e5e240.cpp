@@ -30,11 +30,14 @@ class CCharStringData { public:                         // 17 bytes
     long               NoRefs;                          // +0x0d
 };
 #pragma pack(pop)
-// The Compare body (landed 0x00411570) compiled in this TU under auto_inline(off), as the landed
-// CWorldMap::IsSectionToHaveNavigationMap 0x004FDCB0 and CQ_AmbushTradersScript::EntityCountDecrease 0x00F088E0 do: VC7.1
+// The Compare body (landed 0x00411570) is visible here and called, as in the landed
+// CWorldMap::IsSectionToHaveNavigationMap 0x004FDCB0 and CQ_AmbushTradersScript::EntityCountDecrease 0x00F088E0: VC7.1
 // then sees that the comparison writes no memory and keeps text.PStringData in ebx across the four tests.
-#pragma auto_inline(off)
-template <> long __fastcall CBasicString<char>::Compare(const char* a, const char* b)
+template <class T>
+#ifdef _MSC_VER
+__declspec(noinline)   // a call in Fable.exe; auto_inline(off) does not hold for a template
+#endif
+long __fastcall CBasicString<T>::Compare(const T* a, const T* b)
 {
     for (;;) {
         char ca = *a;
@@ -49,7 +52,6 @@ template <> long __fastcall CBasicString<char>::Compare(const char* a, const cha
         ++b;
     }
 }
-#pragma auto_inline(on)
 class CCharString { public:
     CCharStringData* PStringData;
     FABLE_FORCEINLINE bool operator==(const char* text) const

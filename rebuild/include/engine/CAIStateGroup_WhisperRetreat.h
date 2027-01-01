@@ -22,6 +22,12 @@ protected:
  void JumpToSafety();                                                     // 0x0096AC20
  void UseWill();                                                          // 0x0096AE50
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WHISPERRETREAT_ISRUNNABLELEAF
+ // Opt-in (row 0x0096A7A0): Ego_r.pdb and FableWin.pdb ?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ, the override of slot 15 of
+ // CAIStateGroup_EnemyCreatureBase (FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_VSLOTS). Declaration only; no layout change.
+protected:
+ virtual bool IsRunnableLeaf();                                           // 0x0096A7A0
+#endif
 protected:
  bool FindHitEvent();
  CIntelligentPointer<CThing> PArenaCentre;

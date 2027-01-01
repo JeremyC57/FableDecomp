@@ -1,33 +1,16 @@
-// 00cb9fa0 SGI::AdjustHeap_script24_00cb9fa0
+// std::__adjust_heap over (UID, persist info) pairs -- moves the hole down to a leaf, then pushes the value up from there
+// Leaf: ??$__adjust_heap@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@HU12@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@HHU10@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
 // Flags: /O2 /Oy /Gr
-// Leaf: AdjustHeap
-// Layout: no engine CCharString header exists; retail holds one data pointer, ctor 0099ec30, assignment 0099efb0, dtor 0099eae0.
-class CCharString {public: void* data; CCharString():data(0){} CCharString(const CCharString&);~CCharString();const CCharString& operator=(const CCharString&);};
-template<class K,class V> struct Pair_00cb9fa0 { K first;V second;Pair_00cb9fa0(){}Pair_00cb9fa0(const Pair_00cb9fa0& p):first(p.first),second(p.second){} };
-// Layout: measured pair stride24; UID at +0, three-word persist info at +8; final string at +16 has out-of-line assignment.
-struct Persist_00cb9fa0 {int a,b;CCharString name;};typedef Pair_00cb9fa0<unsigned __int64,Persist_00cb9fa0> Record_00cb9fa0;
-struct Compare_00cb9fa0 {int state;bool operator()(const Record_00cb9fa0&a,const Record_00cb9fa0&b)const{return a.first<b.first;} };
-
-template<class T,class C> void PushHeap(T* first,int hole,int top,T value,C comp) {
- int parent=(hole-1)/2;
- while(hole>top && comp(first[parent],value)) {
-  first[hole]=first[parent];hole=parent;parent=(hole-1)/2;
- }
- first[hole]=value;
-}
-template<class T,class C> void AdjustHeap(T* first,int hole,int length,T value,C comp) {
- int top=hole;int second=2*hole+2;
- while(second<length){
-  if(comp(first[second],first[second-1]))--second;
-  first[hole]=first[second];hole=second;second=2*(second+1);
- }
- if(second==length){first[hole]=first[second-1];hole=second-1;}
- PushHeap(first,hole,top,value,comp);
-}
-template<class T,class C> inline void PopHeap(T* first,T* last,T* dest,T value,C comp) {
- *dest=*first;AdjustHeap(first,0,int(last-first),value,comp);
-}
-template<class T,class C> void SortHeap(T* first,T* last,C comp) {
- for(;last-first>1;--last)PopHeap(first,last-1,last-1,*(last-1),comp);
-}
-template void AdjustHeap<Record_00cb9fa0,Compare_00cb9fa0>(Record_00cb9fa0*,int,int,Record_00cb9fa0,Compare_00cb9fa0);
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CB9FA0, __fastcall (first ecx, holeIndex edx), `ret 20h`. Callers: __pop_heap 0x00CBA750, __make_heap 0x00CBAAB0.
+// Element: std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo>, 24 bytes; CPersistInfo is that of Ego_r.pdb (UID +0x00, PersistScript +0x08).
+// The element type is fixed by the callers: the sort 0x00CBD370 of CRuntimeScriptedEntityPersist::PersistScripts and its __introsort_loop 0x00CBCA50. The PDBs were built with another STL and have no __adjust_heap.
+// Callees: CCharString::operator= 0x0099EFB0, its copy constructor 0x0099EC30 and destructor 0x0099EAE0, __push_heap 0x00CB93E0.
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
+#define FABLE_RETAIL_CCHARSTRING
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+#include "engine/CRuntimeScriptedEntityPersist.h"
+typedef std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> TEntry;
+typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> TCompare;
+template void FABLE_FASTCALL std::__adjust_heap<TEntry*, int, TEntry, TCompare>(TEntry*, int, int, TEntry, TCompare);

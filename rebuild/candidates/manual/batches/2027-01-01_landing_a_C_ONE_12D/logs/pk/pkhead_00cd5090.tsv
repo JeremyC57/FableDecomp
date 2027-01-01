@@ -1,0 +1,5 @@
+# leaf ?GetNumberFromDataMarker@@YIXABVCCharString@@AAKABVCDataMarkerOutput@@@Z  source_a=yes  
+NEQ	NEQ	004a93c0	b,c	pickany	55	34	n	n	??8?$CBasicString@D@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@QBEPBVCElement@CDataMarkerOutput@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCElement@CDataMarkerOutput@@V?$allocator@VCElement@CDataMarkerOutput@@@std@@@std@@QBEABVCElement@CDataMarkerOutput@@I@Z
