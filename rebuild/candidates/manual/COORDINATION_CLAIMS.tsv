@@ -6826,3 +6826,4 @@ date	account	item	kind	status	note
 2027-01-01	A	00cfa660,00cfac40,00cfac20,00d6ef20,00d782e0,00d782c0,00e81f60,00e8b750,00e8b730,00ed4aa0,00ed7640,00ed7620,0057de57,00775c60,00ba5260,00ba48f0,00ba50a0,00ba2350	naming	claimed	C_STRONG_1B (ED7): ctor and dtor of four script classes in one unit, mesh unit, two rows on shared headers; older lines of account C on these rows are closed, its session has ended
 2027-01-01	A	engine/CQ_HangingTreeGoodScript.h,engine/CTCHeroStats.h	naming	claimed	C_STRONG_1B (ED7): two guarded switches
 2027-01-01	A	00ba6240	naming	released	nothing to cure: GetBumpTexture is equal at the head
+2027-01-01	A	00ba48f0,00ba5260,00ba2350,00ba4a40,00b9e750,00b9e5b0,00b9d670,00ba9360,00ba95d0,00ba9830,00ba9a70,00ba9cb0,00ba1110	naming	claimed	C_STRONG_2 (ED7): the mesh unit in the row of 0x00BA5260; moved out of C_STRONG_1B
