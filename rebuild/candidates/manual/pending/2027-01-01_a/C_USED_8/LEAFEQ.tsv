@@ -1,0 +1,19 @@
+address	head_leaf	new_leaf	map_old	map_new
+00532d00	?AddActionOnDesctruction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnDesctruction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0053e180	?AddAction@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddAction@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0053e210	?AddActionOnSelected@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnSelected@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0053e2a0	?AddActionOnUnselected@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnUnselected@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0053e330	?AddActionOnBack@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnBack@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0053e3c0	?AddActionOnVisible@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnVisible@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0053e450	?AddPreAction@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddPreAction@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+00558f40	?AddAction@CDraggableInto@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddAction@CDraggableInto@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+00559400	?AddActionOnLeftClickedAbove@CScrollBarOutside@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnLeftClickedAbove@CScrollBarOutside@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+00559490	?AddActionOnLeftClickedUnder@CScrollBarOutside@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnLeftClickedUnder@CScrollBarOutside@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+005598f0	?AddActionOnDraggedUp@CScrollBar@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnDraggedUp@CScrollBar@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+00559980	?AddActionOnDraggedDown@CScrollBar@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnDraggedDown@CScrollBar@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0055aa80	?AddActionOnDropped@CDraggable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnDropped@CDraggable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0055ab10	?AddActionOnDroppedNowhere@CDraggable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnDroppedNowhere@CDraggable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0055b520	?AddActionOnLeftClicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnLeftClicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0055b5b0	?AddActionOnLeftUnclicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnLeftUnclicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0055b640	?AddActionOnLeftHeld@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnLeftHeld@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0055b6d0	?AddActionOnRightClicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?AddActionOnRightClicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z

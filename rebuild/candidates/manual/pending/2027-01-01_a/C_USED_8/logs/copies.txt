@@ -1,0 +1,54 @@
+== 00532d00 ?AddActionOnDesctruction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 0053e180 ?AddAction@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 0053e210 ?AddActionOnSelected@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 0053e2a0 ?AddActionOnUnselected@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 0053e330 ?AddActionOnBack@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 0053e3c0 ?AddActionOnVisible@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 0053e450 ?AddPreAction@CMenuEntry@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 00558f40 ?AddAction@CDraggableInto@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 00559400 ?AddActionOnLeftClickedAbove@CScrollBarOutside@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 00559490 ?AddActionOnLeftClickedUnder@CScrollBarOutside@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 005598f0 ?AddActionOnDraggedUp@CScrollBar@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 00559980 ?AddActionOnDraggedDown@CScrollBar@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 0055aa80 ?AddActionOnDropped@CDraggable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 0055ab10 ?AddActionOnDroppedNowhere@CDraggable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 0055b520 ?AddActionOnLeftClicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 0055b5b0 ?AddActionOnLeftUnclicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 0055b640 ?AddActionOnLeftHeld@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
+== 0055b6d0 ?AddActionOnRightClicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z | equal -> equal
+   ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?push_back@?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXABV?$CCountedPointer@ | differs first byte at 3, 33 bytes differ -> differs first byte at 3, 33 bytes differ | not reached from the row
