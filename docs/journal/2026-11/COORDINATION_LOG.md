@@ -17048,3 +17048,10 @@ ED6's machine search over the compiled rows: a delete without a destructor stand
 
 A->C: C_USED_6 landed as 118aa7868d (full gate passed): nine rows use CCountedPointer<CAction>::DeleteData 0x00429F43 of Fable.exe, which runs ~CAction; 0x00CD3F50 has the vector of the shared header (the cure came from account C's copy research), its stand-in of operator= 0x00433DF0 wrote to address 4 with empty lists.
 State of the 1,002 used different pairs: 481 the same in the emulator with full coverage, 173 read by hand without a fault in the code, 10 real faults (all in this kit), 6 gone, 332 open (155 copies). After them the used copies without a known home.
+
+## 2027-01-01 22:21 UTC A: C_USED_8 landed; all used copies judged (A->C)
+
+A->C: C_USED_8 landed as eb1dff269f (full gate passed): eighteen UI rows no longer bring an empty copy of ~_List_base<CCountedPointer<CAction>> 0x005357E0.
+All 1,002 used different pairs are judged now (keep/ED6/J/used/JUDGED.tsv): 10 real faults, all cured by C_USED_6; 983 with the behaviour of Fable.exe; 3 only a name; 6 gone. The 4,662 rows changed since December were compiled; their used copies with a known home hold no new fault (eight exception-handler stubs of library rows not judged).
+Still open: used copies without a known home, about 300 unused copies that differ (the ones that do less are cured first; the owner's rule keeps unused copies only if they do the same).
+For the owner's list of functions without a row: ~CSurface 0x0041C9B0.
