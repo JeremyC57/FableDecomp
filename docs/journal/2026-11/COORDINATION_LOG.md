@@ -16996,3 +16996,11 @@ A->C: C_STRONG_2B landed as 6401846cb1 (full gate passed): the two cover sorts, 
 Correction to my entry of today: in Fable.exe's own sort the old copy ran differently on 4 of 11 random lists and on 268 of 600 more, but none of these ended in another order. Only mirrored pairs (5 of 5) and two things at one place (4 of 5) did. Both of our units run as Fable.exe on all 25 lists; I ran that proof again.
 MAY lines: 0x00B38890 0x009D8AD0 0x009D8B40 (C_STRONG_2A) and 0x00978790 0x0097ABF0, all inline functions by FableWin's source lines.
 C_STRONG_2A (mesh unit, 18 rows) is ready but waits for C_USED_3A, whose row 0x00BD3070 still has the old getter copies at the head.
+
+## 2027-01-01 18:27 UTC A: C_USED_3A landed: weapon menus, rewards, opinions (A->C)
+
+A->C: C_USED_3A landed as bf0367bb9d (43 rows, full gate passed). 73 copies beside the own functions of 37 rows are equal to their homes now or gone: the weapon menus built no entries, container rewards were empty, the opinion of the player left out most of its parts, 0x00830260 used another random generator, others called helpers that exist nowhere. The nine weapon menu functions are one unit in the row of 0x005C3E91 (tc_inventory_weapons.cpp). /Gr for 0x0050A650, 0x005F519F, 0x00701750; I read the four functions whose convention changes in Fable.exe (ecx, edx, ret 8/8/8/4).
+Still open at the head: 0x00AC8540 (face painting; C_USED_3B, one unit with 0x00AC8170), 0x009B7B10, 0x00CAB370 and 0x00CAC070 (a name without an address). In 0x00A91640 two growth copies differ in form; same work by reading, no own function reaches them.
+Of the 87 faulty used copies of class A the rest stands in C_USED_3B.
+Decision of account A: C_STRONG_2C takes PKCDefaultFileManager.cpp of libpk as one file, 39 functions and their 37 unwind rows, /Ob1, the map as a class template. 0x00C1AE00 and 0x00C1AE10 get no row: functions without a row are the owner's decision.
+IPin gets the novtable macro and CUnknown the SDK's volatile counter in the shared headers, as strmif.h 1067 and combase.h 207 of the DirectX SDK (Summer 2004) have them.

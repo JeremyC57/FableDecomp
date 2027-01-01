@@ -1552,7 +1552,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004118c0	005c36c2	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	005c3e91	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	005c4671	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
-004118c0	005c47d5	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	005c552c	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	005c6b26	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	005c7913	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
@@ -1560,10 +1559,8 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004118c0	005c7d0d	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	005c7f07	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	005c8101	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
-004118c0	005c8459	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	005c90fc	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	005c9962	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
-004118c0	005c9a95	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	005ca68e	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	005cacb9	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
 004118c0	005cb128	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	same	True
@@ -1729,16 +1726,13 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004365b0	005c3e91	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	005c4671	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	005c4769	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
-004365b0	005c47d5	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	005c6b26	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	005c7913	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	005c7b10	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	005c7d0d	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	005c7f07	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
-004365b0	005c8459	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	005c90fc	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	005c9962	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
-004365b0	005c9a95	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	005ca68e	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	005cacb9	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
 004365b0	005cb2b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	same	True
@@ -6369,19 +6363,13 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0059400c	005a4cdd	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z	same	True
 0059400c	005b76d1	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z	same	True
 0059400c	005b8743	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z	same	True
-0059400c	005c66b2	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z	same	True
-0059400c	005c8176	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z	same	True
-0059400c	005c8459	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z	same	True
-0059400c	005c9a95	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z	same	True
+0059400c	005c3e91	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z	same	True
 0059400c	00626e40	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z	same	True
 005947b6	005a30a1	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
 005947b6	005a4cdd	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
 005947b6	005b76d1	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
 005947b6	005b8743	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
-005947b6	005c66b2	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
-005947b6	005c8176	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
-005947b6	005c8459	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
-005947b6	005c9a95	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
+005947b6	005c3e91	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
 005947b6	005f519f	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
 005947b6	00626e40	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	same	True
 00594821	00626110	?insert@?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBJPAVCComponent@NUISystem@@@2@@Z	same	False
@@ -8549,7 +8537,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0041c830	005b76d1	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	not decided	False
 0041c830	005b8743	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	not decided	False
 0041c830	005bb102	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	not decided	False
-0041c830	005c4f42	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	not decided	False
+0041c830	005c3e91	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	not decided	False
 0041c830	005c90fc	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	not decided	False
 0041c830	005cacb9	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	not decided	False
 0041c830	005cc292	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	not decided	False
@@ -8773,9 +8761,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0053fd00	005c323a	??1CAction@NUISystem@@QAE@XZ	not decided	True
 0053fd00	005c3444	??1CAction@NUISystem@@QAE@XZ	not decided	True
 0053fd00	005c3e91	??1CAction@NUISystem@@QAE@XZ	not decided	True
-0053fd00	005c47d5	??1CAction@NUISystem@@QAE@XZ	not decided	True
-0053fd00	005c574e	??1CAction@NUISystem@@QAE@XZ	not decided	True
-0053fd00	005c5f11	??1CAction@NUISystem@@QAE@XZ	not decided	True
 0053fd00	005eeff2	??1CAction@NUISystem@@QAE@XZ	not decided	True
 0053fd00	005f0dc5	??1CAction@NUISystem@@QAE@XZ	not decided	True
 0053fd00	005f1526	??1CAction@NUISystem@@QAE@XZ	not decided	True
