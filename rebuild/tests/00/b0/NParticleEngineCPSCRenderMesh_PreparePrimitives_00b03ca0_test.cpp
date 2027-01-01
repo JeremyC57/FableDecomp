@@ -5,10 +5,66 @@
 // the colour ramp (start / mid / end selection and fade alpha), size lerp over clamped life, fade-in / fade-out alpha, alpha / size fade
 // minimums, flicker, the CentredOnPos offset, set v add of the mesh and trail children with SetPrimitiveInfo, short v long trails, the local
 // transform of the trail ends, the trail width scale, the zero-alpha skip and the dead-particle clear (only past MaxLife).
+// Links the row's object: behind the model, the lists of lists that the row grows are resized and inserted into there, and no two of them may share memory.
 #include <stdio.h>
 #include <math.h>
 #include <list>
 #include <vector>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:??DCQuaternion@@QBE?AV0@ABV0@@Z=_Never")
+#pragma comment(linker, "/alternatename:?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?DELTA_NOTIONAL_ZERO@@3MB=_Never")
+#pragma comment(linker, "/alternatename:?GFGetInterpolatedColour@@YA?AVCRGBColour@@V1@0K@Z=_Never")
+#pragma comment(linker, "/alternatename:?GFastArcCosTable@@3PAMA=_Never")
+#pragma comment(linker, "/alternatename:?GFastCosTable@@3PAMA=_Never")
+#pragma comment(linker, "/alternatename:?GetEntryDataType@CBankFile@@QBEKK@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetGaussian2DNoise@CPerlinNoise@NFractal@@QBEMABVC2DVector@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetInterpolatedLifetimerInSeconds@CParticle@NParticleEngine@@QBEMM@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetMeshBank@NParticleEngine@@YIABVCMeshDataBank@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?GetOneOverTickRate@NParticleEngine@@YIMXZ=_Never")
+#pragma comment(linker, "/alternatename:?GetParticleEmitterManager@NParticleEngine@@YIAAVCParticleEmitterManager@1@XZ=_Never")
+#pragma comment(linker, "/alternatename:?GetSystemTransform@CParticleSystem@NParticleEngine@@QBEXAAVCMatrix3x4@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetTickRate@NParticleEngine@@YIJXZ=_Never")
+#pragma comment(linker, "/alternatename:?PeekEmitterTransform@CParticleSystem@NParticleEngine@@ABEABVCMatrix3x4@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?PeekMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z=_Never")
+#pragma comment(linker, "/alternatename:?PeekMeshInfo@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z=_Never")
+#pragma comment(linker, "/alternatename:?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z=_Never")
+#pragma comment(linker, "/alternatename:__ftol2=_Never")
+#pragma comment(linker, "/alternatename:??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z=@Assign@12")
+#pragma comment(linker, "/alternatename:?_M_clear@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?erase@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEPAV?$CArray@J@@PAV3@0@Z=@Erase@16")
+#pragma comment(linker, "/alternatename:@Resize@16=?resize@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXIABV?$CArray@J@@@Z")
+#pragma comment(linker, "/alternatename:@Insert@20=?_M_fill_insert@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXPAV?$CArray@J@@IABV3@@Z")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+extern "C" void __cdecl Never() { printf("a function that this row does not call\n"); exit(1); }
+struct Block { char* at; size_t size; bool live; };                   // malloc and free of this program: every block is written down, a wrong free is counted
+static Block g_blocks[4096]; static int g_count, g_wrong; static double g_room[32768], g_first[1 << 21]; static size_t g_used, g_firstUsed; static bool g_on;
+extern "C" void* __cdecl malloc(size_t size)
+{
+    if (!g_on) { char* p = (char*)g_first + g_firstUsed; g_firstUsed += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
+}
+extern "C" void __cdecl free(void* p)
+{
+    if (!p || !g_on) return;
+    for (int i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
+}
+static int Live() { int n = 0; for (int i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static void NewHeap() { if (!g_on) setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+void* operator new(size_t size) { return malloc(size); }
+void operator delete(void* p) { free(p); }
+static unsigned long g_seed = 77; static int Random(int n) { g_seed = g_seed * 0x343FD + 0x269EC3; return (int)((g_seed >> 16) % n); }
+// The model's lists have an allocator type of their own, so that no function of them has the name of one in the row's object.
+template<class T> struct ModelAllocator : std::allocator<T> {
+    template<class U> struct rebind { typedef ModelAllocator<U> other; };
+    ModelAllocator() {} template<class U> ModelAllocator(const ModelAllocator<U>&) {}
+};
+typedef std::vector<long, ModelAllocator<long> > ModelLongs;
+namespace model {
 static int g_fail = 0;
 #define CHECK(c) do { if (!(c)) { printf("check failed line %d\n", __LINE__); ++g_fail; } } while (0)
 static bool feq(float a, float b) { return fabs(a - b) < 1e-3f; }
@@ -57,7 +113,7 @@ class CIEngine { public: std::vector<Event> E; long Next; CIEngine() : Next(100)
     long AddChildPrimitive(CEnginePrimitiveHandle& h, const Prim& p, int) { Event e; e.Parent = h.ID; e.Child = Next; e.Added = true; e.P = p; E.push_back(e); return Next++; } };
 class CEnginePrimitivePrepareInfo { public: CIEngine* Engine; };
 class CParticle { public: bool Active; float Lifetimer, MaxLife; C3DVector Pos, Rec2, RecL; float LastRec; CQuaternion Orient;
-    std::vector<std::vector<long> > IDs; std::vector<int> Parents;
+    std::vector<ModelLongs> IDs; std::vector<int> Parents;
     CParticle() : Active(true), Lifetimer(0), MaxLife(10), LastRec(-1) {}
     float GetInterpolatedLifetimer(float t) const { return Lifetimer + t; }
     bool IsActive() const { return Active; }
@@ -280,7 +336,7 @@ void CPSCRenderMesh::PreparePrimitives(const float interpolate, const CEnginePri
 // ---- end of the row's body ----
 static CPSCRenderMesh MeshOnly() { CPSCRenderMesh m; m.BankIndex = 3; m.EndRenderSizeX = m.EndRenderSizeY = m.EndRenderSizeZ = 2047;
     m.UseStartColour = 1; m.StartColour = CRGBColour(200, 100, 50, 255); m.UseEndColour = 1; m.EndColour = CRGBColour(0, 0, 0, 255); return m; }
-int main()
+static int Main()
 {
     CEnginePrimitiveHandle group(1); CParticleUpdateParameters<unsigned long, unsigned long> p;
     g_mesh.Type = 4; g_mesh.S.Radius = 100.0f; g_mesh.S.Center = C3DVector(10, 20, 30);
@@ -366,6 +422,71 @@ int main()
         CHECK(s.Cleared.size() == 2 && s.Cleared[0] == &dead && s.Cleared[1] == &zero && e.E.size() == 1);
     }
     if (g_fail) { printf("00b03ca0_TEST FAIL (%d)\n", g_fail); return 1; }
-    printf("00b03ca0_TEST PASS\n");
     return 0;
+}
+}
+// ---- The lists of lists (vector<CArray<long> >) in the row's object: resize and _M_fill_insert, which the row reaches through resize.
+struct Longs { long *start, *finish, *room; }; struct Lists { Longs *start, *finish, *room; };
+static bool Make(Longs* a, int id) { int n = id % 4; a->start = n ? (long*)malloc(4 * n + 8) : 0; a->finish = a->start + n; a->room = n ? a->start + n + 2 : 0; for (int j = 0; j < n; ++j) a->start[j] = id * 16 + j; return true; }
+static bool Is(const Longs& a, int id) { int n = id % 4; if (a.finish - a.start != n || a.room < a.finish) return false; for (int j = 0; j < n; ++j) if (a.start[j] != id * 16 + j) return false; return true; }
+static int Block(const void* p) { int k = 0; while (k < g_count && !(g_blocks[k].live && g_blocks[k].at == (const char*)p)) ++k; return k; }
+// The three functions of other rows that the lists call, as their homes do it: operator= 0x00454886, erase 0x00AF7910, _M_clear 0x00AFE6B0.
+extern "C" Longs* __fastcall Assign(Longs* self, int, const Longs* from)
+{
+    if (self == from) return self; int n = from->finish - from->start;
+    if (n > self->room - self->start) { long* p = (long*)malloc(4 * n); free(self->start); self->start = p; self->room = p + n; }
+    memmove(self->start, from->start, 4 * n); self->finish = self->start + n; return self;
+}
+extern "C" Longs* __fastcall Erase(Lists* self, int, Longs* first, Longs* last)
+{
+    Longs *to = first, *at = last; for (; at != self->finish; ++at, ++to) Assign(to, 0, at); for (at = to; at != self->finish; ++at) free(at->start); self->finish = to; return first;
+}
+extern "C" void __fastcall Clear(Lists* self) { for (Longs* at = self->start; at != self->finish; ++at) free(at->start); free(self->start); }
+extern "C" void __fastcall Resize(Lists* self, int, unsigned int size, const Longs* value);
+extern "C" void __fastcall Insert(Lists* self, int, Longs* at, unsigned int count, const Longs* value);
+static int g_ids[32], g_next;
+static void Start(Lists* v, int n, int spare)
+{
+    v->start = n + spare ? (Longs*)malloc(12 * (n + spare)) : 0; v->finish = v->start + n; v->room = v->finish + spare;
+    for (int i = 0; i < n; ++i) { g_ids[i] = g_next++; Make(v->start + i, g_ids[i]); }
+}
+// n lists with the numbers in g_ids; every filled list and the outer one have a live block to themselves and nothing else is live but the value's.
+static bool Right(const Lists& v, int n, const Longs& value, int id)
+{
+    if (v.finish - v.start != n || v.room < v.finish || !Is(value, id)) return false; int blocks = (v.start != 0) + (value.start != 0), i, j;
+    if (v.start && Block(v.start) == g_count) return false; if (value.start && Block(value.start) == g_count) return false;
+    for (i = 0; i < n; ++i) {
+        const Longs& a = v.start[i]; if (!Is(a, g_ids[i])) return false; if (!a.start) continue; ++blocks; if (Block(a.start) == g_count || a.start == value.start) return false;
+        for (j = 0; j < i; ++j) if (v.start[j].start == a.start) return false;
+    }
+    return g_wrong == 0 && Live() == blocks;
+}
+// A write into one list shows in no other.
+static bool Apart(const Lists& v, int n)
+{
+    for (int i = 0; i < n; ++i) { Longs& a = v.start[i]; if (a.start == a.finish) continue; long was = *a.start; *a.start = -1; for (int j = 0; j < n; ++j) if (j != i && !Is(v.start[j], g_ids[j])) return false; *a.start = was; }
+    return true;
+}
+static int g_case[4];                                                        // wrong results: smaller, larger, insert with room, insert without
+static void Check(int kind, bool right) { if (!right) ++g_case[kind]; }
+static void ListsOfLists()
+{
+    for (int round = 0; round < 3000; ++round) {
+        NewHeap(); g_next = 1 + Random(50); Lists v; Longs value; int n = Random(8), spare = Random(6), i; Start(&v, n, spare); int id = 1000 + Random(8); Make(&value, id);
+        if (round & 1) {
+            int size = Random(12), smaller = size < n; Resize(&v, 0, size, &value); for (i = n; i < size; ++i) g_ids[i] = id; Check(!smaller, Right(v, size, value, id) && Apart(v, size));
+        } else {
+            int count = 1 + Random(5), at = Random(n + 1), room = count <= spare; Insert(&v, 0, v.start + at, count, &value);
+            for (i = n - 1; i >= at; --i) g_ids[i + count] = g_ids[i]; for (i = 0; i < count; ++i) g_ids[at + i] = id; Check(room ? 2 : 3, Right(v, n + count, value, id) && Apart(v, n + count));
+        }
+    }
+    WANT(g_case[0] == 0); WANT(g_case[1] == 0); WANT(g_case[2] == 0); WANT(g_case[3] == 0);
+    if (g_bad) printf("wrong results of 3000: smaller %d, larger %d, insert with room %d, insert without %d\n", g_case[0], g_case[1], g_case[2], g_case[3]);
+}
+int main()
+{
+    if (model::Main()) return 1;
+    ListsOfLists();
+    printf(g_bad ? "00b03ca0_TEST FAIL\n" : "00b03ca0_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

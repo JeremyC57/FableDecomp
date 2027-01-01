@@ -261,7 +261,17 @@ private:
     T* GetZeroSizeArray() { return (T*)this; }
 };
 #endif
-#ifdef FABLE_RETAIL_STATIC_MAP_VISIBILITY_PASS32
+#ifdef FABLE_RETAIL_CARRAY_LONG_GROWTH
+// Inline-budget: opt-in of the rows 0x00AFCC30, 0x00B03CA0 and 0x00B1F200, whose /d2inlT budget would expand these -- vector<CArray<long> > as the unit of 0x00AFE7C0 has it.
+// resize 0x00AFE910 calls erase 0x00AF7910, _M_insert_overflow 0x00AFE6F0 calls _M_clear 0x00AFE6B0. Declarations only.
+template<> CArray<long>* std::vector<CArray<long> >::erase(CArray<long>* first, CArray<long>* last);
+template<> void std::vector<CArray<long> >::_M_clear();
+// __uninitialized_copy 0x00AFE5C0 and __uninitialized_fill_n 0x00AFE4B0 expand the vector's copy constructor. _M_fill_insert and _M_insert_overflow
+// call it (0x00514160) through the CArray<long> copy constructor below. This specialization only gives the compiler that choice and says nothing about
+// the original text: it does what the general _Construct does, since CArray<long> is a vector<long> without members of its own.
+template<> inline void std::_Construct(CArray<long>* p, const CArray<long>& v) { new(p) std::vector<long>(v); }
+#endif
+#if defined(FABLE_RETAIL_STATIC_MAP_VISIBILITY_PASS32) || defined(FABLE_RETAIL_CARRAY_LONG_GROWTH)
 // Both debug builds record the CArray copy constructor. In the world map TU
 // the CArray<long> copy expands in the sea descriptor, then calls the vector
 // copy 00514160. Direct vector copies in the same caller expand normally.

@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00b03ca0.obj : error LNK2005: "public: void __thiscall NParticleEngine::CParticleSystem::ScaleParticleDimensions(float &)const " (?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z) already defined in 00afcc30.obj
+00b1f200.obj : error LNK2005: "public: void __thiscall NParticleEngine::CParticleSystem::ScaleParticleDimensions(class C2DVector &)const " (?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAVC2DVector@@@Z) already defined in 00afcc30.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_CARRAY_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

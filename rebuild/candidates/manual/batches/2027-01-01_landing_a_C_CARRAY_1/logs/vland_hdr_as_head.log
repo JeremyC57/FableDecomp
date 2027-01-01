@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00b03ca0   WARN SHARED_HEADER_AVAILABLE CPSCRenderMesh (engine/CPSCRenderMesh.h)
+00b03ca0   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00b03ca0   RELOCATION_MATCH PASS   PreparePrimitives
+
+WINS: 1
+  00b03ca0 RELOCATION_MATCH NParticleEngine::CPSCRenderMesh::?PreparePrimitives@CPSCRenderMesh@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z

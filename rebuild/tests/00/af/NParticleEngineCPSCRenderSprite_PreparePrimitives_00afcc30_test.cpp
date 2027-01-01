@@ -1,9 +1,58 @@
 // Full PreparePrimitives body; controlled engine and resource dependencies.
+// Links the row's object: behind the model, the lists of lists that the row grows are resized and inserted into there, and no two of them may share memory.
 #include <assert.h>
 #include <math.h>
 #include <stdio.h>
 #include <vector>
 #include <list>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?GFGetInterpolatedColour@@YA?AVCRGBColour@@V1@0K@Z=_Never")
+#pragma comment(linker, "/alternatename:?GFastCosTable@@3PAMA=_Never")
+#pragma comment(linker, "/alternatename:?GetGaussian2DNoise@CPerlinNoise@NFractal@@QBEMABVC2DVector@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetGraphicBank@NParticleEngine@@YIABVCGraphicDataBank@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?GetOneOverTickRate@NParticleEngine@@YIMXZ=_Never")
+#pragma comment(linker, "/alternatename:?GetParticleEmitterManager@NParticleEngine@@YIAAVCParticleEmitterManager@1@XZ=_Never")
+#pragma comment(linker, "/alternatename:?GetSystemTransform@CParticleSystem@NParticleEngine@@QBEXAAVCMatrix3x4@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetTickRate@NParticleEngine@@YIJXZ=_Never")
+#pragma comment(linker, "/alternatename:?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z=_Never")
+#pragma comment(linker, "/alternatename:__CIfmod=_Never")
+#pragma comment(linker, "/alternatename:__ftol2=_Never")
+#pragma comment(linker, "/alternatename:??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z=@Assign@12")
+#pragma comment(linker, "/alternatename:?_M_clear@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?erase@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEPAV?$CArray@J@@PAV3@0@Z=@Erase@16")
+#pragma comment(linker, "/alternatename:@Resize@16=?resize@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXIABV?$CArray@J@@@Z")
+#pragma comment(linker, "/alternatename:@Insert@20=?_M_fill_insert@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXPAV?$CArray@J@@IABV3@@Z")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+extern "C" void __cdecl Never() { printf("a function that this row does not call\n"); exit(1); }
+struct Block { char* at; size_t size; bool live; };                   // malloc and free of this program: every block is written down, a wrong free is counted
+static Block g_blocks[4096]; static int g_count, g_wrong; static double g_room[32768], g_first[1 << 21]; static size_t g_used, g_firstUsed; static bool g_on;
+extern "C" void* __cdecl malloc(size_t size)
+{
+    if (!g_on) { char* p = (char*)g_first + g_firstUsed; g_firstUsed += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
+}
+extern "C" void __cdecl free(void* p)
+{
+    if (!p || !g_on) return;
+    for (int i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
+}
+static int Live() { int n = 0; for (int i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static void NewHeap() { if (!g_on) setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+void* operator new(size_t size) { return malloc(size); }
+void operator delete(void* p) { free(p); }
+static unsigned long g_seed = 77; static int Random(int n) { g_seed = g_seed * 0x343FD + 0x269EC3; return (int)((g_seed >> 16) % n); }
+// The model's lists have an allocator type of their own, so that no function of them has the name of one in the row's object.
+template<class T> struct ModelAllocator : std::allocator<T> {
+    template<class U> struct rebind { typedef ModelAllocator<U> other; };
+    ModelAllocator() {} template<class U> ModelAllocator(const ModelAllocator<U>&) {}
+};
+typedef std::vector<long, ModelAllocator<long> > ModelLongs;
+namespace model {
 class C3DVector { public:float X,Y,Z;C3DVector(float x=0,float y=0,float z=0):X(x),Y(y),Z(z){}C3DVector operator+(const C3DVector&v)const{return C3DVector(X+v.X,Y+v.Y,Z+v.Z);}C3DVector operator-(const C3DVector&v)const{return C3DVector(X-v.X,Y-v.Y,Z-v.Z);}C3DVector operator*(float v)const{return C3DVector(X*v,Y*v,Z*v);}C3DVector Interpolate(const C3DVector&v,float f)const{return *this+(v-*this)*f;}};
 class C2DVector { public:float X,Y;C2DVector(float x=0,float y=0):X(x),Y(y){}};
 static void Equal(const C3DVector&a,const C3DVector&b){assert(a.X==b.X&&a.Y==b.Y&&a.Z==b.Z);}
@@ -32,7 +81,7 @@ static CGraphicDataBank Bank;static CParticleEmitterManager Manager;
 static long GetTickRate(){return 2;}static float GetOneOverTickRate(){return 0.5f;}static const CGraphicDataBank&GetGraphicBank(){return Bank;}static CParticleEmitterManager&GetParticleEmitterManager(){return Manager;}
 static float GFSmoothFadeValue(float x){assert(x>=0&&x<=1);return x;}
 template<class A,class B>class CParticleUpdateParameters { public:};
-class CParticle { public:bool Active,InterpolatedActive;float Life,Maximum,Angle,AngleChange;C3DVector Positions[4];std::vector<std::vector<long> >IDs;std::vector<int>Parents;int Stores;CParticle():Active(true),InterpolatedActive(true),Life(2),Maximum(4),Angle(0.25f),AngleChange(0.5f),Stores(0){Positions[0]=C3DVector(8,0,0);Positions[1]=C3DVector(4,0,0);Positions[2]=C3DVector(2,0,0);Positions[3]=C3DVector(0,0,0);}float GetInterpolatedLifetimer(float)const{return Life;}bool IsActive()const{return Active;}bool IsActive(float)const{return InterpolatedActive;}float GetMaxLife()const{return Maximum;}float GetFlickerTimeOffset()const{return 2;}float GetFlickerIndex()const{return 3;}float GetAngle()const{return Angle;}float GetAngleChange()const{return AngleChange;}C3DVector GetInterpolatedPos(float f)const{return Positions[1].Interpolate(Positions[0],f);}C3DVector GetRecordedPos(float delay,float f)const{float t=delay+1-f;long index=(long)ceil(t);if(index<1)index=1;else if(index>3)index=3;return Positions[index].Interpolate(Positions[index-1],(float)index-t);}bool GetPrimID(long list,long i,long&id)const{if((unsigned long)list<IDs.size()&&(unsigned long)i<IDs[list].size()){id=IDs[list][i];return id>=0;}return false;}void SetPrimitiveInfo(long list,long i,const CEnginePrimitiveHandle&h,long id){assert(list>=0&&i>=0);if(IDs.size()<=(unsigned long)list)IDs.resize(list+1);if(IDs[list].size()<=(unsigned long)i)IDs[list].resize(i+1,0);IDs[list][i]=id;if(Parents.size()<=(unsigned long)list)Parents.resize(list+1);Parents[list]=h.ID;++Stores;}};
+class CParticle { public:bool Active,InterpolatedActive;float Life,Maximum,Angle,AngleChange;C3DVector Positions[4];std::vector<ModelLongs>IDs;std::vector<int>Parents;int Stores;CParticle():Active(true),InterpolatedActive(true),Life(2),Maximum(4),Angle(0.25f),AngleChange(0.5f),Stores(0){Positions[0]=C3DVector(8,0,0);Positions[1]=C3DVector(4,0,0);Positions[2]=C3DVector(2,0,0);Positions[3]=C3DVector(0,0,0);}float GetInterpolatedLifetimer(float)const{return Life;}bool IsActive()const{return Active;}bool IsActive(float)const{return InterpolatedActive;}float GetMaxLife()const{return Maximum;}float GetFlickerTimeOffset()const{return 2;}float GetFlickerIndex()const{return 3;}float GetAngle()const{return Angle;}float GetAngleChange()const{return AngleChange;}C3DVector GetInterpolatedPos(float f)const{return Positions[1].Interpolate(Positions[0],f);}C3DVector GetRecordedPos(float delay,float f)const{float t=delay+1-f;long index=(long)ceil(t);if(index<1)index=1;else if(index>3)index=3;return Positions[index].Interpolate(Positions[index-1],(float)index-t);}bool GetPrimID(long list,long i,long&id)const{if((unsigned long)list<IDs.size()&&(unsigned long)i<IDs[list].size()){id=IDs[list][i];return id>=0;}return false;}void SetPrimitiveInfo(long list,long i,const CEnginePrimitiveHandle&h,long id){assert(list>=0&&i>=0);if(IDs.size()<=(unsigned long)list)IDs.resize(list+1);if(IDs[list].size()<=(unsigned long)i)IDs[list].resize(i+1,0);IDs[list][i]=id;if(Parents.size()<=(unsigned long)list)Parents.resize(list+1);Parents[list]=h.ID;++Stores;}};
 class CParticleSystem { public:typedef std::list<CParticle*>::iterator ParticleIterator;std::list<CParticle*>Particles;float Fade,Alpha,Scale;bool Local;int Clears;CParticleSystem():Fade(1),Alpha(1),Scale(1),Local(false),Clears(0){}float GetFadeAlpha()const{return Fade;}float GetGlobalAlpha()const{return Alpha;}std::list<CParticle*>&GetParticleList(){return Particles;}void TransformPosIfLocal(C3DVector&p)const{if(Local)p=p+C3DVector(10,0,0);}void ScaleParticleDimensions(C2DVector&s)const{s.X*=Scale;s.Y*=Scale;}void ScaleParticleDimensions(float&s)const{s*=Scale;}void ClearParticle(ParticleIterator&it){assert(it!=Particles.end());++Clears;(*it)->IDs.clear();(*it)->Parents.clear();}};
 class CPSCRenderSprite { public:long SpriteBankIndex,TrailBankIndex;CRGBColour StartColour,MidColour,EndColour;unsigned long BlendMode,TrailBlendMode,BlendOp,TrailBlendOp,Flags,FadeInEndInteger,FadeOutBeginInteger,TrailLengthInteger,FlickerMinAlphaInteger,FlickerMinSizeInteger,NoCrossedSprites,StartRenderSize,AlphaFadeMinimum,EndRenderSize,FlickerBias,AnimationTimeSecs,SizeFadeMinimum,TrailWidth,FlickerSpeed;bool UseStartColour,UseMidColour,UseEndColour,AlphaFadeEnable,SizeFadeEnable,FlickerEnable,ForceAnimationTime;CEnginePrimitiveHandle PrimHandle,TrailPrimHandle;long ChildPrimIndex,ChildTrailPrimIndex;int Clears;
 CPSCRenderSprite():SpriteBankIndex(7),TrailBankIndex(0),StartColour(64,32,16,128),MidColour(64,32,16,128),EndColour(64,32,16,128),BlendMode(1),TrailBlendMode(0),BlendOp(0),TrailBlendOp(1),Flags(0),FadeInEndInteger(0),FadeOutBeginInteger(1000),TrailLengthInteger(2000),FlickerMinAlphaInteger(0),FlickerMinSizeInteger(0),NoCrossedSprites(2),StartRenderSize(2047),AlphaFadeMinimum(0),EndRenderSize(2047),FlickerBias(0),AnimationTimeSecs(16383),SizeFadeMinimum(0),TrailWidth(1023),FlickerSpeed(0),UseStartColour(true),UseMidColour(true),UseEndColour(true),AlphaFadeEnable(false),SizeFadeEnable(false),FlickerEnable(false),ForceAnimationTime(false),PrimHandle(11),TrailPrimHandle(12),ChildPrimIndex(11),ChildTrailPrimIndex(12),Clears(0){}
@@ -256,4 +305,70 @@ static void GeometryAndIteration(){
  {Fixture f;CParticle another;f.Particle.Active=false;f.Particle.Life=8;f.System.Particles.push_back(&another);f.Run();assert(f.System.Clears==1&&f.Count(3)==1&&another.Stores==1&&f.Particle.Stores==0);++Cases;}
  {Fixture f;f.System.Particles.clear();f.Run();assert(f.Count(1)==1&&f.Count(3)==0);++Cases;}
 }
-int main(){Basic();Lifetime();Modulation();GeometryAndIteration();assert(Cases==43);puts("00afcc30_TEST PASS");return 0;}
+static int Main(){Basic();Lifetime();Modulation();GeometryAndIteration();assert(Cases==43);return 0;}
+}
+// ---- The lists of lists (vector<CArray<long> >) in the row's object: resize and _M_fill_insert, which the row reaches through resize.
+struct Longs { long *start, *finish, *room; }; struct Lists { Longs *start, *finish, *room; };
+static bool Make(Longs* a, int id) { int n = id % 4; a->start = n ? (long*)malloc(4 * n + 8) : 0; a->finish = a->start + n; a->room = n ? a->start + n + 2 : 0; for (int j = 0; j < n; ++j) a->start[j] = id * 16 + j; return true; }
+static bool Is(const Longs& a, int id) { int n = id % 4; if (a.finish - a.start != n || a.room < a.finish) return false; for (int j = 0; j < n; ++j) if (a.start[j] != id * 16 + j) return false; return true; }
+static int Block(const void* p) { int k = 0; while (k < g_count && !(g_blocks[k].live && g_blocks[k].at == (const char*)p)) ++k; return k; }
+// The three functions of other rows that the lists call, as their homes do it: operator= 0x00454886, erase 0x00AF7910, _M_clear 0x00AFE6B0.
+extern "C" Longs* __fastcall Assign(Longs* self, int, const Longs* from)
+{
+    if (self == from) return self; int n = from->finish - from->start;
+    if (n > self->room - self->start) { long* p = (long*)malloc(4 * n); free(self->start); self->start = p; self->room = p + n; }
+    memmove(self->start, from->start, 4 * n); self->finish = self->start + n; return self;
+}
+extern "C" Longs* __fastcall Erase(Lists* self, int, Longs* first, Longs* last)
+{
+    Longs *to = first, *at = last; for (; at != self->finish; ++at, ++to) Assign(to, 0, at); for (at = to; at != self->finish; ++at) free(at->start); self->finish = to; return first;
+}
+extern "C" void __fastcall Clear(Lists* self) { for (Longs* at = self->start; at != self->finish; ++at) free(at->start); free(self->start); }
+extern "C" void __fastcall Resize(Lists* self, int, unsigned int size, const Longs* value);
+extern "C" void __fastcall Insert(Lists* self, int, Longs* at, unsigned int count, const Longs* value);
+static int g_ids[32], g_next;
+static void Start(Lists* v, int n, int spare)
+{
+    v->start = n + spare ? (Longs*)malloc(12 * (n + spare)) : 0; v->finish = v->start + n; v->room = v->finish + spare;
+    for (int i = 0; i < n; ++i) { g_ids[i] = g_next++; Make(v->start + i, g_ids[i]); }
+}
+// n lists with the numbers in g_ids; every filled list and the outer one have a live block to themselves and nothing else is live but the value's.
+static bool Right(const Lists& v, int n, const Longs& value, int id)
+{
+    if (v.finish - v.start != n || v.room < v.finish || !Is(value, id)) return false; int blocks = (v.start != 0) + (value.start != 0), i, j;
+    if (v.start && Block(v.start) == g_count) return false; if (value.start && Block(value.start) == g_count) return false;
+    for (i = 0; i < n; ++i) {
+        const Longs& a = v.start[i]; if (!Is(a, g_ids[i])) return false; if (!a.start) continue; ++blocks; if (Block(a.start) == g_count || a.start == value.start) return false;
+        for (j = 0; j < i; ++j) if (v.start[j].start == a.start) return false;
+    }
+    return g_wrong == 0 && Live() == blocks;
+}
+// A write into one list shows in no other.
+static bool Apart(const Lists& v, int n)
+{
+    for (int i = 0; i < n; ++i) { Longs& a = v.start[i]; if (a.start == a.finish) continue; long was = *a.start; *a.start = -1; for (int j = 0; j < n; ++j) if (j != i && !Is(v.start[j], g_ids[j])) return false; *a.start = was; }
+    return true;
+}
+static int g_case[4];                                                        // wrong results: smaller, larger, insert with room, insert without
+static void Check(int kind, bool right) { if (!right) ++g_case[kind]; }
+static void ListsOfLists()
+{
+    for (int round = 0; round < 3000; ++round) {
+        NewHeap(); g_next = 1 + Random(50); Lists v; Longs value; int n = Random(8), spare = Random(6), i; Start(&v, n, spare); int id = 1000 + Random(8); Make(&value, id);
+        if (round & 1) {
+            int size = Random(12), smaller = size < n; Resize(&v, 0, size, &value); for (i = n; i < size; ++i) g_ids[i] = id; Check(!smaller, Right(v, size, value, id) && Apart(v, size));
+        } else {
+            int count = 1 + Random(5), at = Random(n + 1), room = count <= spare; Insert(&v, 0, v.start + at, count, &value);
+            for (i = n - 1; i >= at; --i) g_ids[i + count] = g_ids[i]; for (i = 0; i < count; ++i) g_ids[at + i] = id; Check(room ? 2 : 3, Right(v, n + count, value, id) && Apart(v, n + count));
+        }
+    }
+    WANT(g_case[0] == 0); WANT(g_case[1] == 0); WANT(g_case[2] == 0); WANT(g_case[3] == 0);
+    if (g_bad) printf("wrong results of 3000: smaller %d, larger %d, insert with room %d, insert without %d\n", g_case[0], g_case[1], g_case[2], g_case[3]);
+}
+int main()
+{
+    if (model::Main()) return 1;
+    ListsOfLists();
+    printf(g_bad ? "00afcc30_TEST FAIL\n" : "00afcc30_TEST PASS\n");
+    return g_bad ? 1 : 0;
+}

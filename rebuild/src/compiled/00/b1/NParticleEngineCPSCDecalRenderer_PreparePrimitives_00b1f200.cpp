@@ -17,6 +17,19 @@
 // Same TU: the constructor CEnginePrimitiveParticleDecal 0x00B1FE80 (landed text) follows this function; CParticleSystem::
 //   ScaleParticleDimensions(C2DVector&) is the header inline retail calls as the folded copy 0x00AF8F00. Both bodies are visible here
 //   (noinline), which is what lets c2 give `colour` the dead `system_group` home (+0x7C) as retail does.
+// Inline-budget: the eleven switches below (shared headers) -- the helper copies of vector<long> and vector<CArray<long> > that resize brings in call each other, as in
+// Fable.exe. The budget of this file's /d2inlT1156 would expand them into each other, and then existing elements are moved word by word instead of through operator= 0x00454886.
+#define FABLE_RETAIL_CARRAY_LONG_GROWTH
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // CArray<long> is assigned through 0x00454886
+#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_NOINLINE   // 0x00440F00, 0x00AFE7C0
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE   // 0x00440990, 0x00AFE6F0
+#define FABLE_RETAIL_STLP_OVERFLOW_ONE_EXPANDED   // 0x00AFE6F0 expands the construction and calls the copy constructor 0x00514160
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY   // 0x00AFE5C0
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N   // 0x00AFE4B0
+#define FABLE_RETAIL_STLP_FILL_NOINLINE   // 0x0043DF80, 0x00AFE660
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE   // 0x00AFE530
 #define FABLE_RETAIL_CRIGHTHANDEDSET
 #define FABLE_RETAIL_SCOPED_PTR_RESET
 #define FABLE_RETAIL_CRGBCOLOUR
