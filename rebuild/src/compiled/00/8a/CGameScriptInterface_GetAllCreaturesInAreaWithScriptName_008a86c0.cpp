@@ -13,21 +13,64 @@
 // <.., CThingFilter_HasScriptName> (0x008AD950; filter = a CCharString copy 0x0099EC30 / ~ 0x0099EAE0); then as the
 // sibling GetAllThingsWithScriptName: empty -> 0; reserve (0x008ACD30); push_back(creature->GetScriptThing()) per
 // creature (0x004C7E50); return things.size().
-// Layout: models of the landed sibling GetAllThingsWithScriptName 0x008A8570 and the de-bake 0x008A9C40 (CScriptThing,
-// counted PImp, vector<CThingAICreature*> over malloc, World +0x04, PThingSearchTools_ptr +0x20); C2DBoxI {TopLeft, BottomRight}.
-// Shape: write-only same-TU stand-ins for both search templates keep the found vector unescaped and pass the box and
-// filter addresses on (escape, as 0x008A9C40); both filters live in the dead `position` argument slot; the CCharString
-// compare is the landed 0x008EDA90 model. The box is built from the centre twice and expanded in place (an inline
-// Expand(r): x0 / y0 into copies, x1 / y1 added in place, retail's order); explicit corner forms reorder. Probes v/ga.
+// Port: CThingSearchTools with GetAllThingsInRoughArea, CThing, CThingAICreature, both filters, CCharString and the vectors come from their shared headers, as in the
+//   sibling GetAllThingsWithScriptName 0x008A8570. Both searches are the headers' real bodies; they were stand-ins here that only wrote to the output vector.
+// Shape: both corners start as copies of the centre and are moved out by r (x0 / y0 into copies, x1 / y1 added in place, the order of Fable.exe).
 // Opt: /O2 (16-aligned entry).
-#include <string.h>
 void __cdecl operator delete(void* p);                  // 0x00BFE9BC
-inline void* operator new(unsigned int, void* where) { return where; }
 extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_TYPEDLOCAL
+#define FABLE_RETAIL_C2DBOXI_EXTEND
+#include "fable_compiler.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 #include "engine/CCountedPointer.h"                    // CCountedPointer<T> retail model (PImp of CScriptThing)
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CWORLD
+#include <stddef.h>
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CThing.h"
+#include "engine/CDefPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/EMovementType.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingCreatureDef.h"
+#include "engine/CThingAICreature.h"
+class CTCMapwho;
+#include "engine/CTCMapwho.h"
+#include "engine/NThingMap_CThingMap.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/C2DBoxI.h"
+#include "engine/CThingFilter_None.h"
+#include "engine/CThingFilter_HasScriptName.h"
+#include "engine/CWorld.h"                             // PThingSearchTools_ptr (scoped_ptr<CThingSearchTools>) +0x20
+// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 inline CScriptThing::CScriptThing() {}
@@ -35,7 +78,6 @@ inline CScriptThing::~CScriptThing() {}
 inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
 inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
 namespace std {
-struct __false_type { __false_type() {} };
 // STLport 4.6 vector<CScriptThing> (12-byte elements): the members and the two out-of-line instantiations this row calls.
 template <> class vector<CScriptThing, allocator<CScriptThing> > {
 public:
@@ -57,103 +99,20 @@ protected:
     void _M_insert_overflow(CScriptThing* position, const CScriptThing& x, const __false_type&,
                             unsigned int fill_len, bool atend);   // 0x008AD5F0
 };
-// STLport 4.6 vector<T*> (malloc-backed storage, freed with free()).
-template <class T> class vector<T*, allocator<T*> > {
-public:
-    T** _M_start;
-    T** _M_finish;
-    T** _M_end_of_storage;
-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    ~vector() { if (_M_start) free(_M_start); }
-    bool empty() const { return _M_start == _M_finish; }
-    unsigned int size() const { return _M_finish - _M_start; }
-    T* operator[](unsigned int n) const { return _M_start[n]; }
-};
 }
-#pragma pack(push, 1)
-template <class T> class CBasicString { public:                               // CBasicString<char>, 13 bytes
-    char*         PData;
-    unsigned long StringLength;
-    unsigned long DataLength : 31;
-    bool          UseFastExtend : 1;
-    bool operator==(const char* text) const;            // 0x004115A0
-};
-class CCharStringData { public:                                // 17 bytes
-    CBasicString<char> Data;
-    long             NoRefs;
-};
-#pragma pack(pop)
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-    bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-};
-#include "engine/C3DVector.h"
-class C2DBoxI { public:
-    C2DCoordI TopLeft, BottomRight;
-    C2DBoxI(const C2DCoordI& tl, const C2DCoordI& br) : TopLeft(tl), BottomRight(br) {}
-    void Expand(long d) { TopLeft.X -= d; TopLeft.Y -= d; BottomRight.X += d; BottomRight.Y += d; }
-};
-class CThingFilter_None { public:
-    CThingFilter_None() {}
-};
-class CThingFilter_HasScriptName { public:
-    CCharString Name;                                   // +0x00 (Ego_r.pdb)
-    CThingFilter_HasScriptName(const CCharString& name) : Name(name) {}
-};
-class CThing { public:
-    CScriptThing GetScriptThing() const;                // 0x004C7E50
-};
-class CThingAICreature : public CThing { };             // (CThingAICreature's bases above CThing sit at offset 0)
-typedef std::vector<CThingAICreature*, std::allocator<CThingAICreature*> > CThingAICreaturePtrVector;   // (local typedef only)
-CThingAICreature** FindThings_None(const C2DBoxI* box, const CThingFilter_None* filter, CThingAICreature** capacity);
-CThingAICreature** FindThings_HasScriptName(const C2DBoxI* box, const CThingFilter_HasScriptName* filter, CThingAICreature** capacity);
-class CThingSearchTools { public:
-    template <class T, class TVector, class TFilter>
-    void GetAllThingsInRoughArea(const C2DBoxI& box, const TFilter& filter, TVector& out) const;   // 0x008AD710 (None) / 0x008AD950 (HasScriptName)
-};
-// Same-TU stand-ins (see the sibling): read the box and only write the output vector's words.
-#pragma auto_inline(off)
-template <>
-void CThingSearchTools::GetAllThingsInRoughArea<CThingAICreature, CThingAICreaturePtrVector, CThingFilter_None>(
-    const C2DBoxI& box, const CThingFilter_None& filter, CThingAICreaturePtrVector& out) const
-{
-    CThingAICreature** p = FindThings_None(&box, &filter, out._M_end_of_storage);
-    out._M_start = p;
-    out._M_finish = p;
-}
-template <>
-void CThingSearchTools::GetAllThingsInRoughArea<CThingAICreature, CThingAICreaturePtrVector, CThingFilter_HasScriptName>(
-    const C2DBoxI& box, const CThingFilter_HasScriptName& filter, CThingAICreaturePtrVector& out) const
-{
-    CThingAICreature** p = FindThings_HasScriptName(&box, &filter, out._M_end_of_storage);
-    out._M_start = p;
-    out._M_finish = p;
-}
-#pragma auto_inline(on)
-#include "engine/CWorld.h"                             // PThingSearchTools_ptr (scoped_ptr<CThingSearchTools>) +0x20
-#define CThingSearchTools CThingSearchToolsLayout
-#include "engine/CThingSearchTools.h"
-#undef CThingSearchTools
 #include "engine/CGameScriptInterface.h"               // FABLE_RETAIL_NSCRIPT: World +0x04 and the GetAll* slots
 
 long CGameScriptInterface::GetAllCreaturesInAreaWithScriptName(const CCharString& scriptName, const C3DVector& position, float radius, std::vector<CScriptThing, std::allocator<CScriptThing> >& things) const
 {
     C2DCoordI centre((long)position.X, (long)position.Y);
     long r = (long)radius;
-    C2DBoxI box(centre, centre);
-    box.Expand(r);
-    CThingAICreaturePtrVector found;
+    C2DCoordI tl(centre), br(centre);
+    tl.X -= r;
+    tl.Y -= r;
+    br.X += r;
+    br.Y += r;
+    C2DBoxI box(tl, br);
+    std::vector<CThingAICreature*> found;
     if (scriptName == "")
         World->PThingSearchTools_ptr->GetAllThingsInRoughArea<CThingAICreature>(box, CThingFilter_None(), found);
     else
@@ -161,7 +120,7 @@ long CGameScriptInterface::GetAllCreaturesInAreaWithScriptName(const CCharString
     if (found.empty())
         return 0;
     things.reserve(found.size());
-    for (CThingAICreature** it = found._M_start; it != found._M_finish; ++it) {
+    for (std::vector<CThingAICreature*>::iterator it = found.begin(); it != found.end(); ++it) {
         CThingAICreature* creature = *it;
         things.push_back(creature->GetScriptThing());
     }

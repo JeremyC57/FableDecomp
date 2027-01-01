@@ -11285,7 +11285,7 @@ address	name	length	bytes
 00526050	CIntelligentPointer<CThingPhysical>::`scalar deleting destructor'	30	568bf1e8b8bb4d00f644240801740956e857896d0083c4048bc65ec20400
 0052ae40	CCompressorZlib::`scalar deleting destructor'	30	568bf1e878fe5000f644240801740956e8673b6d0083c4048bc65ec20400
 00535c10	NUISystem::CComponent::`scalar_deleting_destructor'	30	568bf1e878d1fffff644240801740956e8978d6c0083c4048bc65ec20400
-0053e880	_global::ScalarDeletingDtor_0053e880	30	568bf1e8ebc2eefff644240801740956e827016c0083c4048bc65ec20400
+0053e880	std::list<long>::`scalar deleting destructor'	30	568bf1e8ebc2eefff644240801740956e827016c0083c4048bc65ec20400
 0053e8e0	NUISystem::CMenuEntry::`scalar deleting destructor'	30	568bf1e8f8fbfffff644240801740956e8c7006c0083c4048bc65ec20400
 005455f0	NUISystem::CSpellContainerList::`scalar_deleting_destructor'	30	568bf1e818f6fffff644240801740956e8b7936b0083c4048bc65ec20400
 0054a440	NUISystem::CTextSlider::`scalar_deleting_destructor'	30	568bf1e8b8f5fffff644240801740956e867456b0083c4048bc65ec20400

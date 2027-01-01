@@ -10,10 +10,16 @@ struct PKCTRRedblackMapNode {                              // 0x18 bytes
     unsigned long Key;                                     // +0x10
     void* Value;                                           // +0x14
 };
+#ifdef FABLE_RETAIL_PKCTRREDBLACKMAP_REMOVE
+struct PKCTRRedblackNode;                                  // the node type in the landed name of Release
+#endif
 class CMapNodeAllocator {                                  // class table 0x012B30EC
 public:
     virtual void Free(void* node);                         // slot 0: 0x00C1B320
     virtual void* Allocate();                              // slot 1: 0x00C1B330, one node
+#ifdef FABLE_RETAIL_PKCTRREDBLACKMAP_REMOVE
+    void Release(PKCTRRedblackNode** node);                // 0x00C1B1E0: frees the node and clears the pointer
+#endif
 };
 class PKCTRRedblackMap {                                   // 0x24 bytes
 public:
@@ -23,6 +29,12 @@ public:
     void InsertFixup(PKCTRRedblackMapNode* x);             // 0x00C1B470
     void RotateLeft(PKCTRRedblackMapNode* x);              // 0x00C1B200
     void RotateRight(PKCTRRedblackMapNode* x);             // 0x00C1B250
+#ifdef FABLE_RETAIL_PKCTRREDBLACKMAP_REMOVE
+    // Opt-in (row 0x00C1A370): looking up and removing.
+    long Find(const unsigned long* key, void** value);     // 0x00C1AE50: 0 found, 3 not there
+    long Remove(const unsigned long* key);                 // 0x00C1B7D0: 0 done, 3 not there
+    void DeleteFixup(PKCTRRedblackMapNode* x);             // 0x00C1B560
+#endif
     CMapNodeAllocator* PAllocator;                         // +0x00
     PKCTRRedblackMapNode Sentinel;                         // +0x04, stands for every missing child
     PKCTRRedblackMapNode* Root;                            // +0x1C

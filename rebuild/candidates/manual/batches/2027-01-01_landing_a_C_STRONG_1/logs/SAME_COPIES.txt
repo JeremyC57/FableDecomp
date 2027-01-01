@@ -1,0 +1,2 @@
+SAME	0x008A86C0 selection 1 -> 2 (pickany) v 0x008AD950 (pickany): ??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@ [comdat_cmp IDENTICAL]
+SAME	0x008A86C0 selection 1 -> 2 (pickany) v 0x008AD710 (pickany): ??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@ [comdat_cmp IDENTICAL]

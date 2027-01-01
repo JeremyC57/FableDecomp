@@ -79675,7 +79675,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053e880'
-        Module = '_global'
+        Module = 'std::list<long>'
         Source = '00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e880.cpp'
         TestSource = '00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053e880_test.cpp'
         PassPattern = 'PASS_0053e880'

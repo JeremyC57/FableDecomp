@@ -37089,3 +37089,4 @@ address	symbol	status	leaf_given
 00c0a8c0	?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z	RELOCATION_MATCH	?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z
 00c3d090	?SetError@CCodaContext@@QAEXH@Z	RELOCATION_MATCH	?SetError@CCodaContext@@QAEXH@Z
 00429cfb	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ	RELOCATION_MATCH	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ
+0053e880	??_G?$list@JV?$allocator@J@std@@@std@@QAEPAXI@Z	RELOCATION_MATCH	??_G?$list@JV?$allocator@J@std@@@std@@QAEPAXI@Z

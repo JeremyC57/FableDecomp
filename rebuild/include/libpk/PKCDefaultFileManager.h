@@ -67,6 +67,9 @@ public:
     bool QueueRead(unsigned long key, unsigned long size, void* a, void* b, void* c, void* d);   // 0x00C1A110
     unsigned long GetUnitSize();                     // 0x00C19F90
 #endif
+#ifdef FABLE_RETAIL_PKCDEFAULTFILEMANAGER_CLOSEFILE
+    void CloseFile(unsigned long key);               // 0x00C1A370
+#endif
     bool ReleaseFile(unsigned long key); // native00C1A870; existing landed method name.
     void ReleaseFileObject(CAudioFile* file); // native00C19FA0; descriptive member name.
 };

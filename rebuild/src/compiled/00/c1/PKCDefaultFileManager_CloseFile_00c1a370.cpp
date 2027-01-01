@@ -9,54 +9,36 @@
 //   hit, the key passed by the address of its own argument slot), whose value is the open file record (Win32 handle +0,
 //   reference count +4). Caller: the async read thread 0x00C1A9C0, after a request's completion callback. The manifest
 //   label "FileManager_CloseHandle" is descriptive.
-// Callees: PKCTRRedblackMap::Find 0x00C1AE50 (bound) and the map's remove-by-key 0x00C1B7D0 (unbound: descriptive
-//   `Remove`), the libpk trace stream (CString 0x00C0DEC0 / 0x00C0DF00 / ~0x00C0BA40, buffer _afxPchNil 0x0139C900,
-//   hook g_pfnAssertHook 0x0143BB2C, CDebugBreak 0x00C16750: the dominant landed spellings), KERNEL32 CloseHandle (import
-//   0x0143FE30), operator delete 0x00BFE9BC.
-// Shape: the map's Find and remove-by-key have same-TU bodies (`#pragma auto_inline(off)`; Find is the landed GetFileSize
-//   body, Remove a stand-in that never keeps the key's address): VC7.1 then homes the first trace string in the dead `key`
-//   argument slot as retail (declared only, it took the `file` slot). The zero test is `m_refCount <= 0` on the unsigned
-//   count (retail `test ; ja`). The first trace has no debugger break. Land the leaf only.
+// Callees: PKCTRRedblackMap::Find 0x00C1AE50 and Remove 0x00C1B7D0 (descriptive names), the libpk trace stream (CString 0x00C0DEC0 / 0x00C0DF00 /
+//   ~0x00C0BA40, buffer _afxPchNil 0x0139C900, hook g_pfnAssertHook 0x0143BB2C, CDebugBreak 0x00C16750), KERNEL32 CloseHandle (import 0x0143FE30),
+//   operator delete 0x00BFE9BC.
+// Shape: the map's Find and Remove have their bodies in this file, as in Fable.exe, where the compiler sees that neither keeps the key's address: it then homes the
+//   first trace string in the dead `key` argument slot (declared only, it took the `file` slot). Both bodies, and the allocator's Release 0x00C1B1E0 that Remove
+//   calls, are those of their own rows and stay out of line; Find and Remove are strong here as there, Release is pick-any as there. The zero test is `m_refCount <= 0` on the unsigned count (retail `test ; ja`). The
+//   first trace has no debugger break.
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#include "engine/CString.h"
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23        // PKCFileManager, the manager's base class
+#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_VIRTUALS
+#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_MEMBERS
+#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_CLOSEFILE
+#define FABLE_RETAIL_PKCTRREDBLACKMAP_REMOVE
+#include "libpk/PKCDefaultFileManager.h"
 #include "libpk/PKCProtectionInstance.h"
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);   // 0x0143FE30
 void __cdecl operator delete(void* block);                                   // 0x00BFE9BC
 
-class CString { public:
-    char* m_pBuffer;
-    CString(char* buffer) : m_pBuffer(buffer) { }
-    CString& __fastcall operator<<(const char* text); // 0x00C0DEC0
-    CString& __fastcall operator<<(long value);       // 0x00C0DF00
-    ~CString();                                       // 0x00C0BA40
-};
-struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
-extern char* _afxPchNil;                               // 0x0139C900
-extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
-
-struct SOpenFile_00c1a370 {
-    void*         m_hFile;                 // +0x00 Win32 handle
-    unsigned long m_refCount;              // +0x04
-};
-struct PKCTRRedblackNode_00c1a370 {
-    PKCTRRedblackNode_00c1a370* Left;      // +0x00
-    PKCTRRedblackNode_00c1a370* Right;     // +0x04
-    PKCTRRedblackNode_00c1a370* Parent;    // +0x08
-    long                        Colour;    // +0x0c
-    unsigned long               Key;       // +0x10
-    void*                       Value;     // +0x14
-};
-struct PKCTRRedblackMap {                  // +0x20: PKCTRRedblackMap (0x24 bytes)
-    void*                       PAllocator;    // +0x00
-    PKCTRRedblackNode_00c1a370  Sentinel;      // +0x04
-    PKCTRRedblackNode_00c1a370* Root;          // +0x1c
-    PKCTRRedblackNode_00c1a370* LastFound;     // +0x20
-    long Find(const unsigned long* key, void** value);   // 0x00C1AE50
-    long Remove(const unsigned long* key);               // 0x00C1B7D0
-    void DeleteNode(PKCTRRedblackNode_00c1a370* node);   // stand-in helper (declaration only, never graded)
-};
 #pragma auto_inline(off)
+inline void CMapNodeAllocator::Release(PKCTRRedblackNode** node)   // 0x00C1B1E0
+{
+    Free(*node);
+    *node = 0;
+}
 long PKCTRRedblackMap::Find(const unsigned long* key, void** value)   // same-TU body (the landed GetFileSize 0x00C1A070 form)
 {
-    PKCTRRedblackNode_00c1a370* node = Root;
+    PKCTRRedblackMapNode* node = Root;
     while (node != &Sentinel) {
         if (*key == node->Key) {
             *value = node->Value;
@@ -70,44 +52,74 @@ long PKCTRRedblackMap::Find(const unsigned long* key, void** value)   // same-TU
     }
     return 3;
 }
-// Same-TU stand-in for the remove-by-key 0x00C1B7D0 (context only, not landed): it reads the key and does not keep its
-// address, so VC7.1 may reuse the key's argument slot on the not-found path, as retail.
 long PKCTRRedblackMap::Remove(const unsigned long* key)
 {
-    PKCTRRedblackNode_00c1a370* node = Root;
-    while (node != &Sentinel && node->Key != *key)
-        node = *key < node->Key ? node->Left : node->Right;
-    if (node == &Sentinel)
-        return 3;
-    DeleteNode(node);
+    PKCTRRedblackMapNode* z;
+    if (LastFound != 0 && LastFound->Key == *key) {
+        z = LastFound;
+    } else {
+        z = Root;
+        while (z != &Sentinel) {
+            if (*key == z->Key)
+                break;
+            if (*key < z->Key)
+                z = z->Left;
+            else
+                z = z->Right;
+        }
+        if (z == &Sentinel)
+            return 3;
+    }
+    PKCTRRedblackMapNode* y;
+    if (z->Left == &Sentinel || z->Right == &Sentinel) {
+        y = z;
+    } else {
+        y = z->Right;
+        while (y->Left != &Sentinel)
+            y = y->Left;
+    }
+    PKCTRRedblackMapNode* x;
+    if (y->Left != &Sentinel)
+        x = y->Left;
+    else
+        x = y->Right;
+    x->Parent = y->Parent;
+    if (y->Parent) {
+        if (y == y->Parent->Left)
+            y->Parent->Left = x;
+        else
+            y->Parent->Right = x;
+    } else {
+        Root = x;
+    }
+    if (y != z) {
+        z->Key = y->Key;
+        z->Value = y->Value;
+    }
+    if (y->Colour == PKCTR_BLACK)
+        DeleteFixup(x);
+    PAllocator->Release((PKCTRRedblackNode**)&y);
+    LastFound = 0;
     return 0;
 }
 #pragma auto_inline(on)
-struct PKCDefaultFileManager {
-    void* m_vtable;                        // +0x00 (vtable 0x012B30E4)
-    unsigned char m_section[0x18];         // +0x04 CRITICAL_SECTION
-    void* m_pNodeAllocator;                // +0x1c
-    PKCTRRedblackMap m_files;              // +0x20
-    void CloseFile(unsigned long key);
-};
-
 void PKCDefaultFileManager::CloseFile(unsigned long key)
 {
-    SOpenFile_00c1a370* file;
-    PKCProtectionInstance lock((PKCCriticalSection*)m_section);
+    SOpenFile* file;
+    PKCProtectionInstance lock(&m_lock);
     if (m_files.Find(&key, (void**)&file) != 0) {
-        CString s(_afxPchNil);
-        s << ".\\PKCDefaultFileManager.cpp" << "(" << 65 << ") : " << "something has gone wrong here" << "\n";
+        CString s;
+        s << ".\\PKCDefaultFileManager.cpp" << "(" << 65L << ") : " << "something has gone wrong here" << "\n";
         if (g_pfnAssertHook)
-            g_pfnAssertHook(s.m_pBuffer);
+            g_pfnAssertHook(s.m_pchData);
         return;
     }
     if (file->m_refCount <= 0) {
         {
-            CString s(_afxPchNil);
-            s << ".\\PKCDefaultFileManager.cpp" << "(" << 68 << ") : " << "Reference count for file out of sync" << "\n";
+            CString s;
+            s << ".\\PKCDefaultFileManager.cpp" << "(" << 68L << ") : " << "Reference count for file out of sync" << "\n";
             if (g_pfnAssertHook)
-                g_pfnAssertHook(s.m_pBuffer);
+                g_pfnAssertHook(s.m_pchData);
         }
         CDebugBreak();
     }

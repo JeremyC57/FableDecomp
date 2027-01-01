@@ -1,0 +1,19 @@
+addr       parity           behav  name
+008a86c0   RELOCATION_MATCH PASS   GetAllCreaturesInAreaWithScriptName
+012122f9   RELOCATION_MATCH PASS   Unwind@012122f9
+
+WINS: 2
+  008a86c0 RELOCATION_MATCH CGameScriptInterface::?GetAllCreaturesInAreaWithScriptName@CGameScriptInterface@@UBEJABVCCharString@@ABVC3DVector@@MAAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z
+  012122f9 RELOCATION_MATCH _global::Unwind@012122f9
+addr       parity           behav  name
+00c1a370   RELOCATION_MATCH PASS   CloseFile
+01212301   RELOCATION_MATCH PASS   Unwind@01212301
+
+WINS: 2
+  00c1a370 RELOCATION_MATCH PKCDefaultFileManager::?CloseFile@PKCDefaultFileManager@@QAEXK@Z
+  01212301 RELOCATION_MATCH _global::Unwind@01212301
+addr       parity           behav  name
+012122f1   RELOCATION_MATCH PASS   Unwind@012122f1
+
+WINS: 1
+  012122f1 RELOCATION_MATCH _global::Unwind@012122f1

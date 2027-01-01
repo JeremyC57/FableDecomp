@@ -1,0 +1,11 @@
+OUTSIDE	0x0053E880 new self (pickany) v 0x0053E4E0 (pickany): ??_G?$list@JV?$allocator@J@std@@@std@@QAEPAXI@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x0053E4E0's own copy at HEAD: pre-existing, listed; unreferenced]
+SAME	0x008A86C0 selection 1 -> 2 (pickany) v 0x008AD950 (pickany): ??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@ [comdat_cmp IDENTICAL]
+SAME	0x008A86C0 selection 1 -> 2 (pickany) v 0x008AD710 (pickany): ??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@ [comdat_cmp IDENTICAL]
+HEAD	00c1a370 (strong) v 0x00C1AE50 (strong): ?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z
+HEAD	00c1a370 (strong) v 0x00C1B7D0 (strong): ?Remove@PKCTRRedblackMap@@QAEJPBK@Z
+HEAD	012122f1 (strong) v 0x00C1AE50 (strong): ?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z
+HEAD	012122f1 (strong) v 0x00C1B7D0 (strong): ?Remove@PKCTRRedblackMap@@QAEJPBK@Z
+HEAD	012122f9 (strong) v 0x00C1AE50 (strong): ?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z
+HEAD	012122f9 (strong) v 0x00C1B7D0 (strong): ?Remove@PKCTRRedblackMap@@QAEJPBK@Z
+HEAD	01212301 (strong) v 0x00C1AE50 (strong): ?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z
+HEAD	01212301 (strong) v 0x00C1B7D0 (strong): ?Remove@PKCTRRedblackMap@@QAEJPBK@Z

@@ -1,0 +1,19 @@
+addr       parity           behav  name
+0040ec50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+012122f9   RELOCATION_MATCH PASS   Unwind@012122f9
+
+WINS: 2
+  0040ec50 RELOCATION_MATCH _global::??_GCWideString@@QAEPAXI@Z
+  012122f9 RELOCATION_MATCH _global::Unwind@012122f9
+addr       parity           behav  name
+0053e880   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01212301   RELOCATION_MATCH PASS   Unwind@01212301
+
+WINS: 2
+  0053e880 RELOCATION_MATCH std::list<long>::??_G?$list@JV?$allocator@J@std@@@std@@QAEPAXI@Z
+  01212301 RELOCATION_MATCH _global::Unwind@01212301
+addr       parity           behav  name
+012122f1   RELOCATION_MATCH PASS   Unwind@012122f1
+
+WINS: 1
+  012122f1 RELOCATION_MATCH _global::Unwind@012122f1

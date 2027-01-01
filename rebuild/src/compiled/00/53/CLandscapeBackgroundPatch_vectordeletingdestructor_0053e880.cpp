@@ -1,19 +1,19 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?VecDel@T@@QAEPAXI@Z
-// Name fix (agentNF 2026-11-10): the destroyed object is an STLport list<long> base; its out-of-line destructor 0x0042AB73 is
-//   ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ (was bound as ?Dtor_0042ab73@T@@QAEXXZ). The deleting function itself
-//   is unreferenced in retail (no call, jump or pointer to 0x0053E880); its own name stays descriptive.
-namespace std {
-template <class _Tp> class allocator;
-template <class _Tp, class _Alloc> class _List_base { public:
-    void* _M_node;
-    ~_List_base();                                      // 0x0042AB73
-};
+// std::list<long>::`scalar deleting destructor'(unsigned int flags) -- the destructor 0x0042AB73, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_G?$list@JV?$allocator@J@std@@@std@@QAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0053E880, 30 bytes, thiscall, `ret 4`. Non-virtual form; compiler-generated.
+// Name: FableWin.pdb 0x02287680 has this spelling; one PDB set is enough. The row lies in ui_menu_entry.obj (0x0053E3C0..0x0053E8B0 CMenuEntry) behind
+//   the same function of list<CActionParam*> 0x0053E860, and the landed ~CMenuEntry 0x0053E4E0 writes it too: it deletes a list<long>.
+// Callees: ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ 0x0042AB73, operator delete 0x00BFE9BC. Nothing in Fable.exe refers to this copy
+//   (~CMenuEntry has the `delete` expanded).
+// Was ?VecDel@T@@QAEPAXI@Z, a member of a local struct T.
+// Fidelity: the helper below is scaffolding, not retail: it destroys an object, so that VC7.1 emits the deleting destructor as a pick-any COMDAT. Never called.
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+namespace std { template<> _List_base<long, allocator<long> >::~_List_base(); }   // 0x0042AB73
+typedef std::list<long> TSelf;
+namespace {
+void EmitDeletingDestructor(TSelf* p)
+{
+    p->~TSelf();
 }
-struct T : std::_List_base<long, std::allocator<long> > { void* VecDel(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::VecDel(unsigned flags) {
-    this->std::_List_base<long, std::allocator<long> >::~_List_base();
-    if (flags & 1) ::operator delete(this);
-    return this;
 }

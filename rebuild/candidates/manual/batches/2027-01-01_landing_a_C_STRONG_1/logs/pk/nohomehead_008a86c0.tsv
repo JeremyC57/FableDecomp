@@ -1,0 +1,15 @@
+??0?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@XZ
+??0C2DBoxI@@QAE@ABVC2DCoordI@@0@Z
+??0C2DCoordI@@QAE@JJ@Z
+??0CBaseClass@@QAE@ABV0@@Z
+??0CThingFilter_HasScriptName@@QAE@ABVCCharString@@@Z
+??0CThingFilter_None@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@XZ
+??1CThingFilter_HasScriptName@@QAE@XZ
+??8CCharString@@QBE_NPBD@Z
+?Expand@C2DBoxI@@QAEXJ@Z
+?empty@?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QBE_NXZ
+?size@?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QBEIXZ
+?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ

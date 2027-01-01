@@ -1,0 +1,12 @@
+rc=145 LNK2005/LNK1169 lines=11
+0053e880.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 0040ec50.obj
+012122f1.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a370.obj
+012122f1.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Remove(unsigned long const *)" (?Remove@PKCTRRedblackMap@@QAEJPBK@Z) already defined in 00c1a370.obj
+012122f1.obj : error LNK2005: "public: void __thiscall PKCDefaultFileManager::CloseFile(unsigned long)" (?CloseFile@PKCDefaultFileManager@@QAEXK@Z) already defined in 00c1a370.obj
+012122f9.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a370.obj
+012122f9.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Remove(unsigned long const *)" (?Remove@PKCTRRedblackMap@@QAEJPBK@Z) already defined in 00c1a370.obj
+012122f9.obj : error LNK2005: "public: void __thiscall PKCDefaultFileManager::CloseFile(unsigned long)" (?CloseFile@PKCDefaultFileManager@@QAEXK@Z) already defined in 00c1a370.obj
+01212301.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a370.obj
+01212301.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Remove(unsigned long const *)" (?Remove@PKCTRRedblackMap@@QAEJPBK@Z) already defined in 00c1a370.obj
+01212301.obj : error LNK2005: "public: void __thiscall PKCDefaultFileManager::CloseFile(unsigned long)" (?CloseFile@PKCDefaultFileManager@@QAEXK@Z) already defined in 00c1a370.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_STRONG_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

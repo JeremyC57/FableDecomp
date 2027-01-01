@@ -1,0 +1,3 @@
+# leaf ??_G?$list@JV?$allocator@J@std@@@std@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitDeletingDestructor@?A0x233b1e18@@YAXPAV?$list@JV?$allocator@J@std@@@std@@@Z

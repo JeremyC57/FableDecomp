@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L466 in HEAD, $L811 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?CloseFile@PKCDefaultFileManager@@QAEXK@Z -> ?CloseFile@PKCDefaultFileManager@@QAEXK@Z
+LEAFEQ_EH map line used: __ehhandler$?CloseFile@PKCDefaultFileManager@@QAEXK@Z -> __ehhandler$?CloseFile@PKCDefaultFileManager@@QAEXK@Z
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 5 in new
+LEAFEQ PASS (--eh: leaf 404 bytes, 2 tied and 0 named sections, 86 bytes, 48 relocations, 2 map lines used)

@@ -1,0 +1,19 @@
+selection	2	2	same
+size	570	570	same
+value	0	0	same
+bytes	a35a92e907cb89300b06ed7bfa576febe0eb7fe1	a35a92e907cb89300b06ed7bfa576febe0eb7fe1	same
+relocs	13	13	same
+  reloc	+1b	type 20	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z
+  reloc	+21	type 6	?NoLookups@CThingSearchTools@@2KA
+  reloc	+27	type 6	?SearchID@CThingSearchTools@@2KA
+  reloc	+2f	type 6	?NoLookups@CThingSearchTools@@2KA
+  reloc	+35	type 6	?NoThingsScanned@CThingSearchTools@@2KA
+  reloc	+3f	type 6	?SearchID@CThingSearchTools@@2KA
+  reloc	+6b	type 20	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z
+  reloc	+70	type 6	?MaxLayers@NThingMap@@3JA
+  reloc	+88	type 6	?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B
+  reloc	+144	type 6	?SearchID@CThingSearchTools@@2KA
+  reloc	+188	type 20	?_M_insert_overflow@?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@IAEXPAPAVCThingAICreature@@ABQAV3@ABU__true_type@2@I_N@Z
+  reloc	+1d0	type 6	?MaxLayers@NThingMap@@3JA
+  reloc	+224	type 20	_memmove
+IDENTICAL
