@@ -15,7 +15,7 @@
 //   Expanded in place: GFIsNonZero / GFFloatAbs (?GFIsNonZero@@YI_NM@Z, ?GFFloatAbs@@YIMM@Z; ?DELTA_NOTIONAL_ZERO@@3MB 0x0129BA3C),
 //   GFFastCos / GFFastSin (?GFastCosTable@@3PAMA 0x013CD550), C2DVector::Clear, C3DVector::Initialise / operator+= / operator- /
 //   operator*, CMatrix3x4::TransformPoint / GetTranslation / PreZRotate / PreYRotate / PreXRotate / SetTranslateOnly
-//   (GFSin / GFCos on the double TWO_PI 0x0124F2B8).
+//   (GFSin / GFCos; their factor is the constant 0x0124F2B8, the float 6.2831855f as a double).
 // Layout: COrbitSettings::Type is one long in both PDBs (no bitfield): the low two bits are the orbit plane, bit 2 says whether the
 //   orbit point goes through the whole parent matrix or is only translated (`and edi,3` 0x00B167EF, `test byte ptr [ecx],4` 0x00B1682A).
 // Inferred: (1) /d2inlT230: with VC7.1's default inline threshold the plain-inline shared helpers are called out of line (842 bytes);
@@ -32,7 +32,6 @@
 #define FABLE_RETAIL_CMATRIX3X4_PREROTATE
 #define FABLE_RETAIL_CMATRIX3X4_SETTRANSLATEONLY
 #define FABLE_RETAIL_CMATRIX3X4_BILLBOARD
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #include "fable_compiler.h"
 #include "engine/C2DVector.h"
 #include "engine/C3DVector.h"

@@ -26,7 +26,6 @@
 #include "engine/NCameraModes_CZTargetNew.h"
 #include "engine/CCameraModeDef.h"
 #include "engine/ThingAlive.h"
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #include "engine/GFSin.h"
 #include "engine/GFCos.h"
 #include "engine/GFAngles.h"

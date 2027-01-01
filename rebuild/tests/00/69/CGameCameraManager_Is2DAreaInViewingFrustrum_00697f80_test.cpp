@@ -62,7 +62,7 @@ public:
     bool Is2DAreaInViewingFrustrum(const C3DVector& origin, float radius) const;
 };
 
-extern const double TWO_PI = 6.2831854820251465;
+static const double TWO_PI = 6.2831854820251465;
 using std::cos;
 using std::sin;
 

@@ -1,0 +1,9 @@
+??$find@PBV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YAPBV?$CIntelligentPointer@$$CBVCThing@@@@PBV1@0ABV1@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z
+?begin@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QBEPBV?$CIntelligentPointer@$$CBVCThing@@@@XZ
+?empty@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QBE_NXZ
+?end@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QBEPBV?$CIntelligentPointer@$$CBVCThing@@@@XZ

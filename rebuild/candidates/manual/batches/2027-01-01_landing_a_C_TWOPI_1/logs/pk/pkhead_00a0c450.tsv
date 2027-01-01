@@ -1,0 +1,7 @@
+# leaf ?GetAngleXZ@CCamera@@QBEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Dot@C3DVector@@QBE?BMABV1@@Z
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	?InitialiseFromAngles@C3DVector@@QAEABV1@MMM@Z
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	?WrapAngle@@YAMM@Z
+EQ	EQ	00a0c380	b	pickany	87	87	n	n	?GetAngleXY@CCamera@@QBEMXZ
+EQ	EQ	00a0c3e0	b	pickany	110	110	n	n	?GetAngleYZ@CCamera@@QBEMXZ

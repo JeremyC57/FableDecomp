@@ -4,7 +4,7 @@
 // Match lever: GetValue returns its double expression through an explicit (float) cast; the implicit return conversion left the
 //   scaled angle consumed early (fxch/fdivp st(1)) where retail keeps it on the x87 stack and pops it after the add (fld st(1) / fdivp st(2) / faddp st(2) / fstp st(0)).
 //   The function object is the one of engine/NCameraModes_CProjectileWeaponParams.h, the template that of engine/NMaths_GetRootsNumerically.h;
-//   TWO_PI comes from engine/GFTwoPi_Flee.h (the shared pick-any definition of 0x0124F2B8, value visible).
+//   the factor 0x0124F2B8 is the constant (double)6.2831855f of engine/GFSin.h and GFCos.h.
 // Flags: /Gr
 // Template text (re-port, audit 2026-11-20, with row 0x008185B0): NMaths::GetRootsNumerically<F> is now the Ego_d-shaped text of that
 //   row (line table 32..168 and block-scoped locals; evidence and the measurements in its header), so that every instance of the
@@ -13,10 +13,7 @@
 //   54 is 21 bytes either way) -- fitted by row 0x008185B0, carried here with the rest of the text.
 #include "stlport/fable_containers.h"
 #include "rebuild_abi.h"
-#define FABLE_RETAIL_CREATURE_NAV_FLEE_COVER_PASS30
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #define FABLE_RETAIL_PROJECTILE_ROOT_METHODS_ONLY
-#include "engine/GFTwoPi_Flee.h"
 #include "engine/NCameraModes_CProjectileWeaponParams.h"
 
 template std::vector<float> __fastcall NMaths::GetRootsNumerically<CCotMethod>(float, float, const CCotMethod&, long, long);

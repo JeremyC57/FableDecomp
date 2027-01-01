@@ -1,0 +1,6 @@
+0074e140	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+0074e140,00a0c450	?InitialiseFromAngles@C3DVector@@QAEABV1@MMM@Z	listed: unbooked, unreached
+00787ae0,0087cfe0,0096e830,005e1420,0062f590,00669bb0,008158d0,0087c660,0087c6b0,0087da90,0087db50,0087dc30,0087dca0,0087ddd0,0087de50,0087dfa0,0087e0d0,0087e250,0087e370,0087e3b0,0087e400,0087e450,0087e530,0087e610,0097b4c0	?GFCos@@YINM@Z	listed: unbooked, unreached
+00787ae0,0087cfe0,005e1420,0062f590,00669bb0,008158d0,0087c660,0087c6b0,0087da90,0087db50,0087dc30,0087dca0,0087ddd0,0087de50,0087dfa0,0087e0d0,0087e250,0087e370,0087e3b0,0087e400,0087e450,0087e530,0087e610,0097b4c0	?GFSin@@YINM@Z	listed: unbooked, unreached
+008185b0	@fabsf@4	listed: unbooked, unreached
+008158d0	?GetValue@CVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x47310454@@QBEMM@Z	listed: unbooked, unreached

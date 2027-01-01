@@ -17,7 +17,6 @@
 #include "engine/CGameCameraManager.h"
 #include "engine/NCameraModes_CBase.h"
 
-extern const double TWO_PI;
 
 bool CGameCameraManager::Is2DAreaInViewingFrustrum(const C3DVector& origin, float radius) const
 {
@@ -32,8 +31,8 @@ bool CGameCameraManager::Is2DAreaInViewingFrustrum(const C3DVector& origin, floa
     perp.AccurateNormalise();
     float d_theta = 0.1f;
     for (float theta = 0.0f; theta <= 1.0f; theta += d_theta) {
-        C3DVector r = origin + line * (float)cos(theta * TWO_PI) * radius
-                            + perp * (float)sin(theta * TWO_PI) * radius;
+        C3DVector r = origin + line * (float)cos(theta * (double)6.2831855f) * radius
+                            + perp * (float)sin(theta * (double)6.2831855f) * radius;
         if (CamTools.IsPosInViewingFrustrum(r, cam_look_at, cam_pos, fov))
             return true;
     }

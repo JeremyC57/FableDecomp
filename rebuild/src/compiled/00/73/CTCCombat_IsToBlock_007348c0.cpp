@@ -46,7 +46,6 @@
 #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
 #define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
 #define FABLE_RETAIL_GFDEBUGDYNAMICCAST
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 
 #include "fable_string.h"
 #include "engine/CDefClassBase.h"

@@ -13,7 +13,6 @@
 #include "fable_compiler.h"
 #define FABLE_RETAIL_C3DVECTOR_ADD_NAMED_RESULT
 #include "rebuild_abi.h"
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #include "engine/GFSin.h"
 #include "engine/GFCos.h"
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -41,7 +40,7 @@ void NCameraModes::CScriptModuleOpenChest::Update()
 
     {
         C3DVector heightOffset(0, 0, Height);
-        double angle = Theta * TWO_PI;
+        double angle = Theta * (double)6.2831855f;
         C3DVector pos = (AxisX * (float)sin(angle) + AxisY * (float)cos(angle)) * Rad + Origin;
         pos.Z += heightOffset.Z;
         Theta = DeltaTheta + Theta;

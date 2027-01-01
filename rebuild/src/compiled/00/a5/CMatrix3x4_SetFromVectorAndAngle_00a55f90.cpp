@@ -4,7 +4,6 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A55F90, 259 bytes, thiscall, `ret 8`.
 // The normal and angle parameters and the scalar product locals follow Ego_d.
 #define FABLE_RETAIL_CMATRIX3X4_SETFROMVECTORANDANGLE
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #include "engine/CMatrix3x4.h"
 #include "engine/GFSin.h"
 #include "engine/GFCos.h"

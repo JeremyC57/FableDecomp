@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/74/CTCContainerRewardHero_GeneratePopoutVectorFromVars_0074e140_test.cpp: gains SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+NOTE	rebuild/tests/00/74/CTCContainerRewardHero_GeneratePopoutVectorFromVars_0074e140_test.cpp: 1 declarations added to the local model of CTCContainerRewardHero, which has a shared header
+NOTE	rebuild/tests/00/74/CTCContainerRewardHero_GeneratePopoutVectorFromVars_0074e140_test.cpp: 1 declarations added to the local model of CWorld, which has a shared header
+NOTE	rebuild/tests/00/74/CTCContainerRewardHero_GeneratePopoutVectorFromVars_0074e140_test.cpp: new local class Physics (no shared header)
+NOTE	rebuild/tests/00/a0/CCamera_GetAngleXZ_00a0c450_test.cpp: 4 declarations added to the local model of CCamera, which has a shared header

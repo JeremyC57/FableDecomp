@@ -1,0 +1,16 @@
+# leaf ?IsEnemyCreatureNearCombatPosition@CAIStateGroup_MeleeCombatNearby@@ABE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	82	-	n	n	?GFFastOneOverSqrt@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Dot@C3DVector@@QBE?BMABV1@@Z
+NOADDR	NOADDR	-	-	pickany	144	-	n	n	?Normalise@C3DVector@@QAEAAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRadius@CTCPhysicsBase@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCombatManager@CWorld@@QAEAAVCCombatManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GetCombatManager@CAIStateGroup_MeleeCombatNearby@@ABEAAVCCombatManager@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFCos@@YINM@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ

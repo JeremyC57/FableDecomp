@@ -24,7 +24,6 @@
 #define FABLE_RETAIL_CGAMETIMEMANAGER
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CTCPHYSICSBASE
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #include "engine/CThing.h"
 #include "engine/CThingBaseDef.h"
 #include "engine/CShipDef.h"

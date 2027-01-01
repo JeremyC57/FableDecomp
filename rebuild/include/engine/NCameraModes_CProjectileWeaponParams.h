@@ -14,12 +14,7 @@
 #include "engine/GFSin.h"
 #include "engine/GFCos.h"
 extern const float DELTA_NOTIONAL_ZERO;
-#ifdef FABLE_RETAIL_MATH_TRIG_TWO_PI
-// As in engine/GFSin.h and engine/GFCos.h: the double scale at 0x0124F2B8 by its name.
-inline double FABLE_FASTCALL GFTan(float angle){return tan(angle * TWO_PI);}
-#else
 inline double FABLE_FASTCALL GFTan(float angle){return tan(angle * static_cast<double>(6.2831855f));}
-#endif
 namespace {
 const float HEIGHT_MIN=0.5f;
 const float HEIGHT_MAX=2.5f;

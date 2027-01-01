@@ -2,14 +2,13 @@
 #define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
 #define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
 #include "engine/C3DVector.h"
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #include "engine/GFSin.h"
 #include "engine/GFCos.h"
 #include "engine/GFAngles.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <float.h>
-const double TWO_PI=6.283185482025146484375;
+static const double TWO_PI = 6.283185482025146484375;
 struct TestThing {C3DVector position;const C3DVector& GetPos()const{return position;}};
 struct Definition {float ZTargetStringLengthToObservedThing,ZTargetStringLengthPerpendicularToObservedThing;};
 struct Target {bool present,dead;};

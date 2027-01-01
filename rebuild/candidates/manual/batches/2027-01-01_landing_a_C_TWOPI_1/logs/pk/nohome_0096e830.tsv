@@ -1,0 +1,15 @@
+??0C3DVector@@QAE@MMM@Z
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?Dot@C3DVector@@QBE?BMABV1@@Z
+?GFCos@@YINM@Z
+?GFFastOneOverSqrt@@YIMM@Z
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetCombatManager@CAIStateGroup_MeleeCombatNearby@@ABEAAVCCombatManager@@XZ
+?GetCombatManager@CWorld@@QAEAAVCCombatManager@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?GetRadius@CTCPhysicsBase@@QBEMXZ
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?Normalise@C3DVector@@QAEAAV1@XZ

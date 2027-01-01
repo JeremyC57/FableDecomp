@@ -8,7 +8,6 @@
 #define FABLE_RETAIL_CGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_SCOPED_PTR
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #define FABLE_RETAIL_CRGBCOLOUR
 #include "rebuild_abi.h"
 #include "engine/GFSin.h"
@@ -156,7 +155,7 @@ CInitBaseClass::~CInitBaseClass() {}
 CIEngine::~CIEngine() {}
 CCharString::~CCharString() {}
 long CMainGameComponent::ConstantFPS = 30;
-const double TWO_PI = (double)6.2831855f;
+static const double TWO_PI = (double)6.2831855f;
 
 static long Frame;
 long __fastcall CWorld::GetFrame() { return Frame; }

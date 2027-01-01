@@ -8,7 +8,7 @@
 //                   RotateSpeed +0x20, three more floats the row does not read
 //   CMatrix3x4      E11..E43, twelve floats, rows of three
 // The four things the row object leaves undefined are defined here under their retail names: GFastCosTable (1025 floats),
-// DELTA_NOTIONAL_ZERO, TWO_PI and NParticleEngine::GetOneOverTickRate (counted, returns the case's tick interval).
+// DELTA_NOTIONAL_ZERO and NParticleEngine::GetOneOverTickRate (counted, returns the case's tick interval).
 // An independent model (RunModel, double arithmetic, its own table lookups and its own rotations) computes the expected state
 // and matrix. Fields the function copies (the position ring, the tangent shift, the matrix translation) must be bit-equal;
 // computed floats must agree within 2e-6 of the case's magnitude bound (a float store rounds to 6e-8 of the value and at most
@@ -31,7 +31,7 @@ static long __stdcall Crash(void*) { ExitProcess(3); return 0; }
 extern float GFastCosTable[1025];
 float GFastCosTable[1025];                                           // 0x013CD550: cos(2*pi*k/1024), k = 0..1024
 extern const float DELTA_NOTIONAL_ZERO = 9.999999747378752e-05f;     // 0x0129BA3C (bits 0x38D1B717)
-extern const double TWO_PI = 6.2831854820251465;                     // 0x0124F2B8 (the float two-pi as a double)
+static const double TWO_PI = 6.2831854820251465;                     // the float 6.2831855f as a double
 static float g_tick; static int g_tickCalls;
 namespace NParticleEngine { float __fastcall GetOneOverTickRate() { g_tickCalls++; return g_tick; } }   // 0x00AEAA00
 

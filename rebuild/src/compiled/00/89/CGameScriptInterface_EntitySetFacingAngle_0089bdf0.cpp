@@ -21,7 +21,6 @@
 #include <math.h>
 #pragma intrinsic(sin, cos)
 #include "engine/C3DVector.h"
-extern const double TWO_PI; // 0x0124F2B8 ((double)6.2831855f)
 struct CTCBase_Retail;
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -88,7 +87,7 @@ void CGameScriptInterface::EntitySetFacingAngle(const CScriptThing& entity, floa
         look->StopLooking(0);
     if (!immediate && look) {
         float cosPitch = (float)cos(0.0);
-        double yaw = angle * TWO_PI;
+        double yaw = angle * (double)6.2831855f;
         C3DVector direction((float)(sin(yaw) * cosPitch), (float)(cos(yaw) * cosPitch), (float)sin(0.0));
         look->LookAtPos(entity.GetPos() + direction, 0x21);
         return;

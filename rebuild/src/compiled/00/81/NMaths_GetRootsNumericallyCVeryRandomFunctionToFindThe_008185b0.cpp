@@ -44,20 +44,17 @@
 //   CTanMethod / CCotMethod GetValue. Outer brackets alone give the same bytes; Ego_d's line 94 (39 bytes) fits either.
 // Family check (tools/il/fam8.py): the landed 0x0087AA10 (1504 bytes), 0x0087AFF0 (1522) and 0x0078B7C0 (1390) still grade
 //   RELOCATION_MATCH with this template text, with and without the deallocate opt-in.
-// Callees (names from the object's relocations): malloc 0x00BFEA0E, free 0x00BFEA14, memmove 0x00BFEAE6; globals TWO_PI 0x0124F2B8, DELTA_NOTIONAL_ZERO 0x0129BA3C (0.0001f).
+// Callees (names from the object's relocations): malloc 0x00BFEA0E, free 0x00BFEA14, memmove 0x00BFEAE6; constant (double)6.2831855f 0x0124F2B8 (engine/GFSin.h, GFCos.h), global DELTA_NOTIONAL_ZERO 0x0129BA3C (0.0001f).
 #define FABLE_RETAIL_STLP_MALLOC_ALLOC_DEALLOCATE
 #include "stlport/fable_containers.h"
-#ifndef _MSC_VER
-#define __cdecl
-#define __fastcall
+#include "rebuild_abi.h"
+#include <math.h>
+#ifdef _MSC_VER
+#pragma intrinsic(fabs)
 #endif
-extern "C" { double __cdecl sin(double);double __cdecl cos(double);double __cdecl tan(double);double __cdecl fabs(double); }
-#pragma intrinsic(sin,cos,tan,fabs)
-#define FABLE_RETAIL_CREATURE_NAV_FLEE_COVER_PASS30
-#include "engine/GFTwoPi_Flee.h"   // 0x0124F2B8 ?TWO_PI@@3NB: the shared pick-any definition, value visible (a namespace-scope const here was internal: _TWO_PI)
+#include "engine/GFSin.h"
+#include "engine/GFCos.h"
 extern const float DELTA_NOTIONAL_ZERO;
-inline double __fastcall GFSin(float angle){return sin(angle*TWO_PI);}
-inline double __fastcall GFCos(float angle){return cos(angle*TWO_PI);}
 namespace {
 class CVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint
 {

@@ -4,7 +4,6 @@
 #include <cstdio>
 
 #define FABLE_RETAIL_CMATRIX3X4_SETFROMVECTORANDANGLE
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #include "engine/CMatrix3x4.h"
 #include "engine/GFSin.h"
 #include "engine/GFCos.h"
@@ -38,7 +37,7 @@ void CMatrix3x4::SetFromVectorAndAngle(const C3DVector& normal, float angle)
     E43 = 0.0f;
 }
 
-const double TWO_PI = (double)6.2831855f;
+static const double TWO_PI = (double)6.2831855f;
 
 // Compare the implementation with a separate matrix form of Rodrigues' formula.
 int main(){

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0089bdf0   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+0089bdf0   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+0089bdf0   RELOCATION_MATCH PASS   EntitySetFacingAngle
+
+WINS: 1
+  0089bdf0 RELOCATION_MATCH CGameScriptInterface::?EntitySetFacingAngle@CGameScriptInterface@@UBEXABVCScriptThing@@M_N@Z
+addr       parity           behav  name
+00a0c450   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00a0c450   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00a0c450   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+00a0c450   RELOCATION_MATCH PASS   GetAngleXZ
+
+WINS: 1
+  00a0c450 RELOCATION_MATCH CCamera::?GetAngleXZ@CCamera@@QBEMXZ

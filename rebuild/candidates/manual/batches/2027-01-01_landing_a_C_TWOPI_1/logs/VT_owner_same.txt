@@ -1,0 +1,1 @@
+00867a70 (owner) same verdict as its HEAD object

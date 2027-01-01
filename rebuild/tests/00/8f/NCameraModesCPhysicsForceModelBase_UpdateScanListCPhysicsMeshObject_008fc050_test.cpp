@@ -9,7 +9,6 @@
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CPHYSICSCOLLISIONPOINTSOBJECT_POINTS
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #ifdef FABLE_SCAN_LINK_PRODUCTION
 #define FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_SCAN_DECL_PASS30
 #else
@@ -18,7 +17,7 @@
 #include "008fc050.cpp"
 
 extern const float DELTA_NOTIONAL_ZERO = 0.0001f;
-extern const double TWO_PI = (double)6.2831855f;
+static const double TWO_PI = (double)6.2831855f;
 namespace { extern const C3DVector UnitSet[4] = { C3DVector(0,0,0), C3DVector(1,0,0), C3DVector(0,1,0), C3DVector(0,0,1) }; }
 static unsigned long current_frame;
 static int hits_at, mesh_trace[40], mesh_calls, bad_ray;

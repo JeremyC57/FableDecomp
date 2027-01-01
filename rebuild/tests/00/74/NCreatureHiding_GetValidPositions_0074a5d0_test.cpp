@@ -2877,7 +2877,6 @@ void Initialise(long tlx,long tly,long brx,long bry){TLX=tlx;TLY=tly;BRX=brx;BRY
 #endif
 
 
-extern const double TWO_PI;
 extern const float DELTA_NOTIONAL_ZERO;
 namespace NCreatureHiding {
 void __fastcall GetValidPositions(std::vector<C3DVector>& positions,const CWorldMap& wmap,
@@ -2891,7 +2890,7 @@ void __fastcall GetValidPositions(std::vector<C3DVector>& positions,const CWorld
     for(float rad=0.0f;rad<radius+DELTA_NOTIONAL_ZERO;rad+=d_rad) {
         long n_thet=(long)(rad*2.0f+1.0f);
         for(long c1=0;c1<n_thet;++c1) {
-            float thet=((float)c1/(float)n_thet)*TWO_PI;
+            float thet=((float)c1/(float)n_thet)*(double)6.2831855f;
             C3DVector r=C3DVector((float)cos(thet),(float)sin(thet),0.0f)*rad+about_position;
             if(!wmap.IsPosInMap(r)) continue;
             bool got_collision=false;
@@ -3209,7 +3208,6 @@ bool CWorldMap::DrawFindLastUnblockedGroundPositionAndReportCollision(const C3DV
 bool CWorldMap::DrawFindLastUnblockedThemePositionAndReportCollision(const C3DVector &,const C3DVector &,C3DVector &) const { assert(false); abort(); }
 void CWorldMap::LoadScriptBrushesFromFile(long,CCountedPointer<CAFile>) { assert(false); abort(); }
 long CWorldMap::AllocateNewMap() { assert(false); abort(); }
-const double TWO_PI=6.283185482025146484375;
 const float DELTA_NOTIONAL_ZERO=0.0000999999974737875163555145263671875f;
 static bool TestInMap,TestPassable,TestExclude,TestMesh,TestHit;
 static int TestMapCalls,TestGroundCalls,TestPassCalls,TestExcludeCalls,TestMeshCalls,TestHitCalls,TestSearchCalls,TestCopies;

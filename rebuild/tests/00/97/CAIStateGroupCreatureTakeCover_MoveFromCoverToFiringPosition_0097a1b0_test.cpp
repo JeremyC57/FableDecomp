@@ -2,7 +2,6 @@
 // Flags:
 #define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
 #define FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -182,7 +181,7 @@ int actionResult(){
     return g.actionCount<=g.repeat ? AI_ACTION_IN_PROGRESS : g.result;
 }
 }
-const double TWO_PI=(double)6.2831855f;
+static const double TWO_PI = (double)6.2831855f;
 CBaseObject* CBaseIntelligentPointer::GetPItem() const {
     CBaseObject* item;memcpy(&item,reinterpret_cast<const char*>(this)+4,4);return item;
 }

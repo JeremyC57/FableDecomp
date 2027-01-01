@@ -1,0 +1,14 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@XZ
+??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z
+??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+??0CRGBColour@@QAE@ABV0@@Z
+??0CRGBColour@@QAE@EEE@Z
+??YC3DVector@@QAEABV0@ABV0@@Z
+?GFCos@@YINM@Z
+?GFExp@@YINN@Z
+?GFSin@@YINM@Z
+?GFSqr@@YIMM@Z
+?GFTanh@@YINN@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?Initialise@CRGBColour@@QAEXEEEE@Z

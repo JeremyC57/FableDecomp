@@ -58,7 +58,6 @@
 #define FABLE_RETAIL_CRIGHTHANDEDSET
 #define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
 #define FABLE_RETAIL_GFANGLES_SIGNED_ROUNDING
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
 #define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT
 #define FABLE_RETAIL_CANIMATIONENTRY_GETROTATION
@@ -138,7 +137,7 @@ static Storage<CThingCreatureBase> target;
 static Storage<CTCPhysicsBase> targetPhysics;
 static unsigned targetPositionCalls, targetFrameCalls, placed;
 static float distance, targetAngle;
-extern const double TWO_PI = (double)6.2831855f;
+static const double TWO_PI = (double)6.2831855f;
 
 static unsigned fades, copies, comparisons;
 CMainGameComponent* CMainGameComponent::PMainGameComponent=reinterpret_cast<CMainGameComponent*>(game.bytes);

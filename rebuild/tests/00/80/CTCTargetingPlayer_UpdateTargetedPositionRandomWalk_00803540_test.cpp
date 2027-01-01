@@ -10,7 +10,6 @@
 #define FABLE_RETAIL_C3DVECTOR_CROSS_OPERATOR_PASS29
 #define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COMPONENT_CTOR
 #define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COPY_FORMAL
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -66,7 +65,7 @@ static int currentCase, pull, accuracy, cameras, worlds, seeds, randoms, normali
 static const float builds[]={0,1,.8f,.8f,.5f};
 static const float distances[]={0,0,7,14,7};
 static const float angles[]={0,0,0,.5f,.25f};
-extern const double TWO_PI=6.283185482025146484375;
+static const double TWO_PI = 6.283185482025146484375;
 extern const float DELTA_NOTIONAL_ZERO=0.0001f;
 static bool nearValue(float a,float b){return fabs(a-b)<0.00001;}
 static bool vectorIs(const C3DVector& v,float x,float y,float z){return nearValue(v.X,x)&&nearValue(v.Y,y)&&nearValue(v.Z,z);}

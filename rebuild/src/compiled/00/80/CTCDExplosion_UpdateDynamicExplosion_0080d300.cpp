@@ -33,7 +33,6 @@
 #include "engine/CMainGameComponent.h"
 #include "engine/CWorld.h"
 #include "engine/CWorldMap.h"
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #include "engine/GFSin.h"
 #include "engine/GFCos.h"
 #include "engine/ThingAlive.h"

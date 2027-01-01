@@ -24,7 +24,6 @@ extern "C" double __cdecl sin(double x);
 extern "C" double __cdecl cos(double x);
 #pragma intrinsic(atan2, fmod, acos, sqrt, sin, cos)
 
-extern const double TWO_PI;                           // 0x0124F2B8 (double)(2 * 3.1415927f); established spelling (the TU defined a local copy before naming wave 13)
 
 class C3DVector {
 public:
@@ -34,10 +33,10 @@ public:
     const float Dot(const C3DVector& other) const { return Z * other.Z + Y * other.Y + X * other.X; }
     FABLE_FORCEINLINE const C3DVector& InitialiseFromAngles(float angleXY, float angleYZ, float length)
     {
-        float cosYZ = (float)cos(angleYZ * TWO_PI);
-        X = (float)(sin(angleXY * TWO_PI) * (cosYZ * length));
-        Y = (float)(cos(angleXY * TWO_PI) * (cosYZ * length));
-        Z = (float)(sin(angleYZ * TWO_PI) * length);
+        float cosYZ = (float)cos(angleYZ * (double)6.2831855f);
+        X = (float)(sin(angleXY * (double)6.2831855f) * (cosYZ * length));
+        Y = (float)(cos(angleXY * (double)6.2831855f) * (cosYZ * length));
+        Z = (float)(sin(angleYZ * (double)6.2831855f) * length);
         return *this;
     }
 };

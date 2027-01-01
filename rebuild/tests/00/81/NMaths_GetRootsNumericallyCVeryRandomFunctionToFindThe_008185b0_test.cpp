@@ -1,13 +1,13 @@
 // Behaviour test for 0x008185B0 NMaths::GetRootsNumerically<CVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint>.
 // The row is a template instance over a class of an unnamed namespace: its symbol carries a hash of the row's file path (`?A0x........`), so no other file can
-// name it, and a plain link drops it, because nothing refers to it. The test therefore takes TWO_PI from the row's object (it does not link without it), checks
-// its value and computes with it, and has two modes, told apart at run time and printed:
+// name it, and a plain link drops it, because nothing refers to it. The test therefore takes GFSin from the row's object (it does not link without it), checks
+// its values, and has two modes, told apart at run time and printed:
 //   REAL OBJECT (linked with /OPT:NOREF): the function is found in the test's own image as the code that refers to DELTA_NOTIONAL_ZERO (only the row's
 //     object does; its first reference is in the first 16 bytes) and called through a pointer (/Gr: result vector in ecx, the functor in edx, the two floats and
 //     two longs on the stack). Every case is compared float for float with the reference model.
 //   MODEL ONLY (a plain link, as the landing verifier does): the reference model alone is checked against the mathematics (each root brackets a sign change
 //     within the accuracy). This mode does not run the row's function.
-// Fixtures: the functor is three floats Ca, Cb, Cc (value = Ca*cos + Cb*sin + Cc*cos*sin of 2*pi*x, TWO_PI 0x0124F2B8); the result
+// Fixtures: the functor is three floats Ca, Cb, Cc (value = Ca*cos + Cb*sin + Cc*cos*sin of 2*pi*x, the constant 0x0124F2B8); the result
 //   is an STLport vector<float> (start, finish, end of storage; malloc / free). DELTA_NOTIONAL_ZERO 0x0129BA3C = 0.0001f.
 // Reference model (independent; rounding points read from the retail code): the range is widened by DELTA at both ends
 //   (mod start a float, the width a float); steps = roots + asymptotes, then one more a round until that many sign changes
@@ -35,7 +35,8 @@ __declspec(dllimport) void* __stdcall SetUnhandledExceptionFilter(long (__stdcal
 extern const float DELTA_NOTIONAL_ZERO = 0.0001f;
 static const float* g_delta_ptr = &DELTA_NOTIONAL_ZERO;                 // read from data: the test's code never names the constant
 static const double kDelta = (double)0.0001f;
-extern const double TWO_PI;                                                // 0x0124F2B8, from the row's object
+double __fastcall GFSin(float angle);                                       // from the row's object
+static const double TWO_PI = 6.283185482025146484375;                      // the float 6.2831855f as a double: the value at 0x0124F2B8
 
 struct Functor { float Ca, Cb, Cc; };
 struct VecF { float* start; float* finish; float* eos; };
@@ -249,7 +250,7 @@ int main()
 {
     SetUnhandledExceptionFilter(Crash);
     CreateThread(0, 0, Watchdog, 0, 0, 0);
-    if (TWO_PI != 6.283185482025146484375) Fail("TWO_PI", TWO_PI, 6.283185482025146484375);
+    if (fabs(GFSin(0.25f) - sin(0.25 * TWO_PI)) > 1e-15 || fabs(GFSin(0.1f) - sin((double)0.1f * TWO_PI)) > 1e-15) Fail("GFSin", GFSin(0.1f), sin((double)0.1f * TWO_PI));
     g_row = FindRow();
     Anchors();
     RandomCases(4000);

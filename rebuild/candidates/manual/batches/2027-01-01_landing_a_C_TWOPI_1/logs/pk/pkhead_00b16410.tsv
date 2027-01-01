@@ -1,0 +1,21 @@
+# leaf ?Update@COrbitState@CPSCOrbit@NParticleEngine@@QAEXABVCOrbitSettings@23@AAVCMatrix3x4@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?Clear@C2DVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+EQ	EQ	0043ce90	c	pickany	23	23	n	n	?Initialise@C3DVector@@QAEXMMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??YC3DVector@@QAEABV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFSin@@YINM@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFCos@@YINM@Z
+NOADDR	NOADDR	-	-	pickany	119	-	n	n	?PreXRotate@CMatrix3x4@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?PreYRotate@CMatrix3x4@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	116	-	n	n	?PreZRotate@CMatrix3x4@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?SetTranslateOnly@CMatrix3x4@@QAEXABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?GetTranslation@CMatrix3x4@@QBE?AVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+EQ	EQ	00a14840	c	pickany	81	81	n	n	?GFFastCos@@YIMM@Z
+EQ	EQ	00a147e0	c	pickany	86	86	n	n	?GFFastSin@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatAbs@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?GFIsNonZero@@YI_NM@Z

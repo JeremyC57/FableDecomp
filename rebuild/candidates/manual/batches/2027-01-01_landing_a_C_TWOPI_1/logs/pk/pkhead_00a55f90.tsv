@@ -1,0 +1,3 @@
+# leaf ?SetFromVectorAndAngle@CMatrix3x4@@QAEXABVC3DVector@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFSin@@YINM@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFCos@@YINM@Z

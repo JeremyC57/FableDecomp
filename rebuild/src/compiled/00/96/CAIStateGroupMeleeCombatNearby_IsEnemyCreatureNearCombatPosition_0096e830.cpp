@@ -9,8 +9,8 @@
 //   ?GetCombatManager@CWorld@@QAEAAVCCombatManager@@XZ), CCombatManager::GetPreferredPos 0x006EA770, CThing::GetPos 0x004C73D0 (x4),
 //   CBaseIntelligentPointer::GetPItem 0x00A01B50 (x2 on PEnemy +0x14), IsEnemyCreatureInCombatPosition 0x0096E700.
 // Data: GFastOneOverSqrtTable 0x013CE558, 3.0f 0x0122DED4, 0.5f 0x0122F59C, 0.0f 0x0122DEDC, 0.8333333f 0x012925CC (the landed
-//   sibling's reach scale), 2.8f 0x01297070, and cos's argument 0x01297068 = (double)(85/360 turns as a float) * TWO_PI
-//   (1.4835298638662664: GFCos(float turns) with the ?TWO_PI@@3NB const double, folded).
+//   sibling's reach scale), 2.8f 0x01297070, and cos's argument 0x01297068 = (double)(85/360 turns as a float) * (double)6.2831855f
+//   (1.4835298638662664: GFCos(float turns) of engine/GFCos.h, folded).
 // Shape: CAIStateGroup_MeleeCombatNearby::GetCombatManager (inline) evaluates GetWorld before the GetPreferredPos pushes, with the
 //   creature loaded first into edi (0x0096E84F; a direct `GetWorld().PThingCombatManager_ptr->` pushes first). The planar
 //   directions are `a - b` with Z then zeroed (an explicit (x, y, 0.0f) constructor leaves toEnemy.Z live on the x87 stack and
@@ -60,9 +60,7 @@
 #include "engine/CAIBrain.h"
 #include "engine/CAIStateGroup_MeleeCombatNearbyBase.h"
 #include "engine/CAIStateGroup_MeleeCombatNearby.h"
-
-const double TWO_PI = 6.283185482025146484375;          // 0x0124F2B8 ?TWO_PI@@3NB (internal-linkage const: folded here)
-inline double FABLE_FASTCALL GFCos(float angle) { return cos(angle * TWO_PI); }   // angle in turns
+#include "engine/GFCos.h"
 
 bool CAIStateGroup_MeleeCombatNearby::IsEnemyCreatureNearCombatPosition() const
 {

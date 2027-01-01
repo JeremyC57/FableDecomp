@@ -24,7 +24,6 @@
 #define FABLE_RETAIL_CGAMETIMEMANAGER
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CTCPHYSICSBASE
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #include "engine/CThing.h"
 #include "engine/CThingBaseDef.h"
 #include "engine/CShipDef.h"
@@ -66,7 +65,7 @@ static const int days[] = {0,2,3,4,1,5};
 static const bool expectedVisible[] = {false,true,true,false,true,true};
 static const float phases[] = {0,0,1,0,-1,1};
 static const float cosines[] = {0,1,0,-1,0,0};
-extern const double TWO_PI = 6.283185482025146484375; // Original double at 0124F2B8, exactly promoted from its float value.
+static const double TWO_PI = 6.283185482025146484375; // the float 6.2831855f as a double
 static bool nearValue(float a,float b) { return fabs(a-b)<0.00001; }
 static bool vectorIs(const C3DVector& v,float x,float y,float z) {
     return nearValue(v.X,x) && nearValue(v.Y,y) && nearValue(v.Z,z);

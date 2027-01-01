@@ -43,7 +43,6 @@
 #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
 #define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
 #define FABLE_RETAIL_GFDEBUGDYNAMICCAST
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 
 #define FABLE_RETAIL_CDRAWABILITYBUTTONS_TEST_CTORS_PASS27
 #define FABLE_RETAIL_CHITPARAMETERS_LOCATIONCTOR
@@ -143,7 +142,7 @@ struct Virtual {
 };
 }
 
-const double TWO_PI = 6.283185482025146484375;
+static const double TWO_PI = 6.283185482025146484375;
 CBaseIntelligentPointer::CBaseIntelligentPointer() : PData(0) {}
 CBaseIntelligentPointer::~CBaseIntelligentPointer() {}
 CBaseObject* CBaseIntelligentPointer::GetPItem() const { return reinterpret_cast<CBaseObject*>(PData); }

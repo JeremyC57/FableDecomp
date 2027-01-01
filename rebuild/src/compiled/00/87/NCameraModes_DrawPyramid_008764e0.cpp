@@ -6,7 +6,6 @@
 #define FABLE_RETAIL_CGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_SCOPED_PTR
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #define FABLE_RETAIL_CRGBCOLOUR
 #include "rebuild_abi.h"
 #include "engine/GFSin.h"

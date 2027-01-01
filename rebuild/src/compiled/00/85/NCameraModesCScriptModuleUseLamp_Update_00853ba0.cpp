@@ -8,7 +8,6 @@
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_C3DVECTOR_INITIALISE_SCALE
 #define FABLE_RETAIL_C3DVECTOR_INITIALISE_ADD
-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
 #define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
 #define FABLE_RETAIL_NCAMERAMODES_CBASE_INLINE_ACCESSORS
 #define FABLE_RETAIL_NCAMERAMODES_CBASE_SETPOSITION_INLINE
@@ -40,14 +39,13 @@
 #include "engine/ThingAlive.h"
 #include "engine/NCameraModes_CScriptModuleUseLamp.h"
 #pragma intrinsic(sin,cos)
-extern const double TWO_PI;   // 0x0124F2B8
 namespace NCameraModes {
 void CScriptModuleUseLamp::Update()
 {
     if (IS_THING_ALIVE(PLamp) && IS_THING_ALIVE(PCreature)) {
         {
             C3DVector height_offset(0.0f, 0.0f, Height);
-            double scale = TWO_PI;
+            double scale = (double)6.2831855f;
             double angle = Theta * scale;
             C3DVector pos = (AxisX * (float)sin(angle) + AxisY * (float)cos(angle)) * Rad + Origin;
             pos.Z += height_offset.Z;
