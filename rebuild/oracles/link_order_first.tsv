@@ -8930,3 +8930,4 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00befbc0	00becde0	-	-	-
 009f9a50	00472896	-	-	-
 0051c110	00507070	?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z	same	True
+0053e880	0053e4e0	??_G?$list@JV?$allocator@J@std@@@std@@QAEPAXI@Z	same	True
