@@ -1,0 +1,9 @@
+00514eb0	??0?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV01@@Z
+00515320	??4?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z
+00519ef0	??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0ABU__false_type@0@@Z
+0051a810	??$__uninitialized_copy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z
+0051b4c0	??0?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAE@ABV01@@Z
+0051bba0	??$__uninitialized_fill_n@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@IABV12@ABU__false_type@0@@Z
+0051bcd0	??4?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAEAAV01@ABV01@@Z
+0051c590	??$__uninitialized_copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z
+00a13490	??$__uninitialized_copy@PAVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PAV1@00ABU__false_type@0@@Z

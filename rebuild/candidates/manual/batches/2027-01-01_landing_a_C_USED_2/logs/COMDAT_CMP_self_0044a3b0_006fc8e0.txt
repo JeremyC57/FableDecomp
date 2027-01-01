@@ -1,0 +1,13 @@
+selection	2	2	same
+size	316	316	same
+value	0	0	same
+bytes	c2425c2788d6208fc368e342268492028b626c9a	c2425c2788d6208fc368e342268492028b626c9a	same
+relocs	7	7	same
+  reloc	+3c	type 20	_malloc
+  reloc	+68	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+8b	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+a8	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+db	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+103	type 20	??1CCharString@@QAE@XZ
+  reloc	+117	type 20	_free
+IDENTICAL

@@ -1,3 +1,4 @@
+// Leaf: ?GetAllActiveQuestInfo@CQuestManager@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@0@Z
 // CQuestManager::GetAllActiveQuestInfo(vector<CCharString>& scriptNames, vector<CCharString>& defNames) -- clear both lists, then for every active quest card holding a quest-card component append its script quest name and its definition's display name, both to scriptNames (retail's own behaviour: defNames is only cleared)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004B2B70, length 288 bytes, `ret 8`.
 // Callees: vector<CCharString>::erase(first, last) 0x0043336A (the inline clear, x2), CBaseIntelligentPointer::GetPItem
@@ -14,6 +15,7 @@
 // `__false_type` tag with a user ctor; the key, the tag and the def-name temporary all reuse the dead argument
 // slots; `this` is parked in the entry frame word for the head re-read.
 // Name fix (agentNF5 2026-11-10): CDefStringTable::GetString 0x009D49B0 is ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z (Ego_r.pdb / FableWin.pdb): const, takes the long table index (the CDefString's one word).
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE   // vector<CCharString>::_M_insert_overflow 0x00433530 has it expanded
 #include "fable_compiler.h"
 // NF48 (round 7): both lists are STLport 4.6.2 std::vector<CCharString> from the shared stlport/fable_containers.h (a local
 // vector<T> stand-in with a GrowVectorStorage stand-in overflow body before): clear() is the header's inline erase(begin(), end())

@@ -6,6 +6,7 @@
 // Body: the STLport 4.6 template from the shared model rebuild/include/stlport/fable_containers.h, explicitly instantiated over CRegion.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CREGION
+#define FABLE_RETAIL_CREGION_LOADBINARY   // 0x0051A900 as in Fable.exe
 #include "stlport/fable_containers.h"
 #include "engine/CRegion.h"
 template CRegion* std::__uninitialized_copy<CRegion*,CRegion* >(CRegion*, CRegion*, CRegion*, std::__false_type const&);

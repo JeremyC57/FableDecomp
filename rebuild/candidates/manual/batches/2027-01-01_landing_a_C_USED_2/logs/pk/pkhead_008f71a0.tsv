@@ -1,0 +1,20 @@
+# leaf ?InitThemePalette@CMap@@IAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CThemePaletteEntry@@QAE@K_N@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetThemePaletteIndexUsed@CThemePaletteEntry@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CDefPointer@$$CBVCGlobalDef@@@@QBEABVCGlobalDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCThemePaletteEntry@@V?$allocator@VCThemePaletteEntry@@@std@@@std@@QAEPAVCThemePaletteEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCThemePaletteEntry@@V?$allocator@VCThemePaletteEntry@@@std@@@std@@QAEPAVCThemePaletteEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$_Construct@VCThemePaletteEntry@@V1@@std@@YAXPAVCThemePaletteEntry@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$__copy@PAVCThemePaletteEntry@@PAV1@H@std@@YAPAVCThemePaletteEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCThemePaletteEntry@@@std@@YAXPAVCThemePaletteEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekGlobalDef@CGameDefinitionManager@@QBEABVCGlobalDef@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCThemePaletteEntry@@V?$allocator@VCThemePaletteEntry@@@std@@@std@@QAEAAVCThemePaletteEntry@@I@Z
+NEQ	NEQ	008f7390	a,b,c	pickany	47	259	y	y	?_M_insert_overflow@?$vector@VCThemePaletteEntry@@V?$allocator@VCThemePaletteEntry@@@std@@@std@@IAEXPAVCThemePaletteEntry@@ABV3@ABU__false_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$__copy_ptrs@VCThemePaletteEntry@@@std@@YAPAVCThemePaletteEntry@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCThemePaletteEntry@@@std@@YAXPAVCThemePaletteEntry@@0@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?push_back@?$vector@VCThemePaletteEntry@@V?$allocator@VCThemePaletteEntry@@@std@@@std@@QAEXABVCThemePaletteEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?erase@?$vector@VCThemePaletteEntry@@V?$allocator@VCThemePaletteEntry@@@std@@@std@@QAEPAVCThemePaletteEntry@@PAV3@0@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?clear@?$vector@VCThemePaletteEntry@@V?$allocator@VCThemePaletteEntry@@@std@@@std@@QAEXXZ

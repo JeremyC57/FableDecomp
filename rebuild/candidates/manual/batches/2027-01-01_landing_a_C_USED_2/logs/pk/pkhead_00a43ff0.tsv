@@ -1,0 +1,6 @@
+# leaf ?resize@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CLipSyncDataBankEntry@@QAE@XZ
+NEQ	NEQ	00a43f20	a,b	pickany	105	88	y	y	?resize@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXIABVCLipSyncDataBankEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CLipSyncDataBankEntry@@QAE@XZ

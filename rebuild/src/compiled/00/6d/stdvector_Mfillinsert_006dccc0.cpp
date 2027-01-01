@@ -1,5 +1,5 @@
 // std::vector::_M_fill_insert(CAttackHistoryCombo* position, unsigned int n, const CAttackHistoryCombo& x) -- STLport insert of n copies of a hero attack-history combo: slide the tail inside the spare capacity, or grow through _M_insert_overflow
-// Leaf: ?_M_fill_insert@
+// Leaf: ?_M_fill_insert@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEXPAVCAttackHistoryCombo@@IABV3@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006DCCC0, 266 bytes (+ int3 padding to 272), thiscall, `ret 0Ch`.
 // Identity: the catalog's "PairVector_Resize" is a descriptive auto label. The element is CAttackHistoryCombo
 //   (Ego_r.pdb: vector<pair<EAttackHistoryType, EDamageAttribute> > AttackCombo; float Multiplier; 16 bytes with the
@@ -71,6 +71,7 @@ public:
     typedef __false_type _IsPODType;
     vector(const vector<_Tp, _Alloc>& __x);                 // 0x004F9408 for the attack-combo pairs (landed)
     ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+    vector<_Tp, _Alloc>& operator=(const vector<_Tp, _Alloc>& __x);   // 0x004F9508 for the attack-combo pairs (called by fill, __copy_backward)
     protected:
     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
                             bool __atend = false);         // 0x006DCA50 for CAttackHistoryCombo (landed)
@@ -90,7 +91,7 @@ namespace std {
 
 template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
 
-// Same-TU stand-ins for the landed helpers, kept out of line.
+// The helpers with STLport's text, kept out of line: equal to their homes.
 #pragma auto_inline(off)
 template <class _InputIter, class _ForwardIter>
 __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,

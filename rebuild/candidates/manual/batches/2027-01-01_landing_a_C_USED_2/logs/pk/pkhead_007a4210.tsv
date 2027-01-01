@@ -1,0 +1,16 @@
+# leaf ??0?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@QAE@PAVCLightningBeam@CTCWillLightning@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	007a2df0	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@2@I@Z
+EQ	EQ	007a3200	b	pickany	53	53	n	n	??1?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@QAE@XZ
+EQ	EQ	007a3170	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@QAEPAXI@Z
+EQ	EQ	007a3910	a2,b,c	pickany	89	89	n	y	?clear@?$_List_base@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@V?$allocator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@QAEXXZ
+EQ	EQ	007a3a50	b,c	pickany	25	25	n	n	??1?$_List_base@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@V?$allocator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@QAE@XZ
+EQ	EQ	007a3c80	b,c	pickany	25	25	n	n	??1?$list@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@V?$allocator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@QAE@XZ
+NEQ	NEQ	007a0770	a2,b	pickany	79	126	n	y	??1CLightningBeam@CTCWillLightning@@QAE@XZ
+EQ	EQ	007a40b0	b,c	pickany	30	30	n	n	??_GCLightningBeam@CTCWillLightning@@QAEPAXI@Z
+EQ	EQ	007a4120	a,b,c	pickany	23	23	y	y	?DeleteData@?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@SIXPAX@Z

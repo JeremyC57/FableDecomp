@@ -1,0 +1,10 @@
+# leaf ??$__uninitialized_fill_n@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@IU12@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@IABU10@ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CBaseIntelligentPointer@@QAE@ABV0@@Z
+NEQ	NEQ	00a01c50	c	pickany	28	72	n	y	??_GCBaseIntelligentPointer@@UAEPAXI@Z
+NEQ_AMBIG	NEQ	004a9730	b,c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG	NEQ	006a2ba0	c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ	NEQ	004a9710	c	pickany	28	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NEQ	NEQ	00788d88	a,b	pickany	33	27	y	y	??0?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Construct@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@U12@@std@@YIXPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@ABU10@@Z

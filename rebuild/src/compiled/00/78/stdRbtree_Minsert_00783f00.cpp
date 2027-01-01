@@ -10,6 +10,7 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_STLP_TREE_CREATE_NODE_NOINLINE
 #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY   // 0x00783DD0 as in Fable.exe
 #include "stlport/fable_map.h"
 #include "engine/CIntelligentPointer.h"
 class CThing;

@@ -1,154 +1,42 @@
-// Behaviour test for 0x009B5DB0 CArray::DeallocateUnusedMemory (source body copied, callee stand-ins included).
+// Behaviour test for 0x009B5DB0, CArray<unsigned char>::DeallocateUnusedMemory: the spare room goes, the items stay; the insertion of a range in every place and with every room. Runs the row's object.
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __stdcall
-#define __fastcall
-#define __forceinline inline
-#define __declspec(x)
-#endif
-#ifdef _MSC_VER
-inline void* operator new(unsigned int, void* p) { return p; }
-#else
-#include <new>
-#endif
-
-namespace std {
-struct forward_iterator_tag { forward_iterator_tag() { } };
-template <class _Tp> inline void swap(_Tp& __a, _Tp& __b) { _Tp __tmp = __a; __a = __b; __b = __tmp; }
-
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    allocator(const allocator<_Tp>&) { }
-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
-};
-
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
-};
-
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
-    ~_Vector_base() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
-    _Tp* _M_start;                                          // +0x00
-    _Tp* _M_finish;                                         // +0x04
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage; // +0x08
-};
-
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    typedef unsigned int size_type;
-    typedef _Tp* pointer;
-    typedef _Tp* iterator;
-    typedef const _Tp* const_iterator;
-    typedef _Alloc allocator_type;
-    explicit vector(const allocator_type& __a = allocator_type()) : _Vector_base<_Tp, _Alloc>(__a) { }
-    iterator begin() { return this->_M_start; }
-    iterator end() { return this->_M_finish; }
-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
-    size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
-    void reserve(size_type __n);
-    void _M_range_insert(iterator __pos, const_iterator __first, const_iterator __last, const forward_iterator_tag&);
-    void insert(iterator __pos, const_iterator __first, const_iterator __last)
-    {
-        _M_range_insert(__pos, __first, __last, forward_iterator_tag());
-    }
-    void swap(vector<_Tp, _Alloc>& __x)
-    {
-        std::swap(this->_M_start, __x._M_start);
-        std::swap(this->_M_finish, __x._M_finish);
-        std::swap(this->_M_end_of_storage._M_data, __x._M_end_of_storage._M_data);
-    }
-};
-
-#pragma auto_inline(off)
-// vector::reserve -- same-TU noinline body (STLport: allocate, copy, free the old block, adopt).
-template <class _Tp, class _Alloc>
-__declspec(noinline) void vector<_Tp, _Alloc>::reserve(size_type __n)
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(const void* object, int offset) { return *(T*)((char*)object + offset); }
+static unsigned int g_random = 1;
+static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
+static char g_heap[0x40000]; static unsigned int g_top; static int g_on, g_mallocs, g_frees, g_refuse;      // the heap of the function: every block filled, every block given back once; g_refuse: how many requests go through before one is refused (-1: none)
+extern "C" void* __cdecl malloc(unsigned int size) { if (g_on && g_refuse >= 0 && g_refuse-- == 0) return 0; char* p = g_heap + g_top + 8; g_top += (size + 23) & ~7u; if (g_top > sizeof g_heap) exit(3); *(unsigned int*)(p - 8) = 0x600D; *(unsigned int*)(p - 4) = size; memset(p, 0x5B, size + 8); if (g_on) ++g_mallocs; return p; }
+extern "C" void __cdecl free(void* p) { if (!g_on || !p) return; CHECK(((unsigned int*)p)[-2] == 0x600D); ((unsigned int*)p)[-2] = 0xDEAD; ++g_frees; }
+static unsigned int SizeOf(const void* p) { return p && ((unsigned int*)p)[-2] == 0x600D ? ((unsigned int*)p)[-1] : 0; }      // the size of a block that is in use
+static bool EndIsClean(const void* p) { return At<unsigned int>(p, SizeOf(p)) == 0x5B5B5B5B; }
+void* __cdecl operator new(unsigned int size) { return malloc(size); }
+void __cdecl operator delete(void* p) { free(p); }
+static unsigned int g_bottom; static void FreshHeap() { if (!g_bottom) g_bottom = g_top + 0x4000; g_top = g_bottom; g_mallocs = g_frees = 0; g_refuse = -1; g_on = 1; }
+static void HeapIsEmpty() { g_on = 0; CHECK(g_mallocs == g_frees); }
+struct Vec { char* First; char* Last; char* End; };
+// CArray<T> is a vector {first, last, end}. The stand-in of DeallocateMemory gives the block back and empties the array.
+static int g_dropped; extern "C" void __fastcall DropMemory(Vec* v) { ++g_dropped; free(v->First); v->First = v->Last = v->End = 0; }
+#pragma comment(linker, "/alternatename:?DeallocateMemory@?$CArray@E@@QAEXXZ=@DropMemory@4")
+extern "C" void __fastcall Function(Vec* self); extern "C" void __fastcall Insert(Vec* self, void*, void* place, const void* first, const void* last, const void* tag);
+template<class T> static void ArrayTest(T*)
 {
-    if (capacity() < __n) {
-        const size_type __old_size = size();
-        pointer __tmp = this->_M_end_of_storage.allocate(__n);
-        for (pointer __s = this->_M_start, __d = __tmp; __s != this->_M_finish; ++__s, ++__d)
-            new (__d) _Tp(*__s);
-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
-        this->_M_start = __tmp;
-        this->_M_finish = __tmp + __old_size;
-        this->_M_end_of_storage._M_data = __tmp + __n;
+    for (int turn = 0; turn < 4000; ++turn) {
+        int size = Random(20), room = size + Random(3) * Random(12), i, n = Random(12), at = Random(size + 1); T key[40], more[12]; FreshHeap(); g_dropped = 0; T* c = room ? (T*)malloc(room * sizeof(T)) : 0; Vec v = { (char*)c, (char*)(c + size), (char*)(c + room) }; for (i = 0; i < size; ++i) c[i] = key[i] = (T)(Random(100000) * 7919);
+        if (turn % 2) { Function(&v); int want = room > size ? size : room; CHECK(g_dropped == (room > size) && (room > size || v.First == (char*)c)); room = want; }        // the spare room goes, the items stay
+        else {        // n items from elsewhere go in front of the place; the room becomes twice the size or size + n if they do not fit
+            for (i = 0; i < n; ++i) more[i] = (T)(Random(100000) * 104729); Insert(&v, 0, c + at, more, more + n, 0); if (size + n > room) { room = size + (size > n ? size : n); CHECK(v.First != (char*)c || !c); } else CHECK(v.First == (char*)c); for (i = size - 1; i >= at; --i) key[i + n] = key[i]; for (i = 0; i < n; ++i) key[at + i] = more[i]; size += n;
+        }
+        T* d = (T*)v.First; CHECK(v.Last == (char*)(d + size) && v.End == (char*)(d + room) && SizeOf(d) == room * sizeof(T) && (!room || EndIsClean(d)) && g_mallocs == g_frees + (d != 0)); if (v.Last == (char*)(d + size)) for (i = 0; i < size; ++i) CHECK(d[i] == key[i]); free(d); HeapIsEmpty();
     }
 }
-// vector::_M_range_insert(pos, first, last, forward_iterator_tag) -- same-TU noinline stand-in (append into the reserved
-// room; never touches the tag).
-template <class _Tp, class _Alloc>
-__declspec(noinline) void vector<_Tp, _Alloc>::_M_range_insert(iterator __pos, const_iterator __first, const_iterator __last, const forward_iterator_tag&)
-{
-    for (; __first != __last; ++__first, ++this->_M_finish)
-        new (this->_M_finish) _Tp(*__first);
-}
-#pragma auto_inline(on)
-}
-
-template <class T> class CArray : public std::vector<T> {
-public:
-    void DeallocateMemory();
-    void DeallocateUnusedMemory();
-};
-
-#pragma auto_inline(off)
-// CArray::DeallocateMemory -- out of line in retail; same-TU noinline body (empty the array and free its block).
-template <class T> __declspec(noinline) void CArray<T>::DeallocateMemory()
-{
-    if (this->capacity() > 0) {
-        this->_M_finish = this->_M_start;
-        T* p = this->_M_start;
-        this->_M_start = 0;
-        this->_M_finish = 0;
-        this->_M_end_of_storage._M_data = 0;
-        if (p)
-            free(p);
-    }
-}
-#pragma auto_inline(on)
-
-template <class T> void CArray<T>::DeallocateUnusedMemory()
-{
-    if (this->capacity() > this->size()) {
-        CArray<T> temp;
-        temp.reserve(this->size());
-        temp.insert(temp.begin(), this->begin(), this->end());
-        DeallocateMemory();
-        this->swap(temp);
-    }
-}
-
-template class CArray<unsigned char >;
-static unsigned char Make(int i) { return (unsigned char)(0x30 + i); }
-static int Same(unsigned char a, int i) { return a == 0x30 + i; }
-
+#pragma comment(linker, "/alternatename:@Function@4=?DeallocateUnusedMemory@?$CArray@E@@QAEXXZ")
+#pragma comment(linker, "/alternatename:@Insert@24=??$_M_range_insert@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1ABUforward_iterator_tag@1@@Z")
 int main()
 {
-    int ok = 1;
-    CArray<unsigned char > v;
-    v.reserve(8);
-    for (int i = 0; i < 5; ++i) { unsigned char x = Make(i); v.insert(v.end(), &x, &x + 1); }
-    if (v.size() != 5 || v.capacity() != 8) ok = 0;
-    v.DeallocateUnusedMemory();
-    if (v.size() != 5 || v.capacity() != 5) ok = 0;
-    for (int i = 0; i < 5; ++i) if (!Same(v.begin()[i], i)) ok = 0;
-    v.DeallocateUnusedMemory();                 // already tight: nothing changes
-    if (v.size() != 5 || v.capacity() != 5) ok = 0;
-    CArray<unsigned char > e;
-    e.DeallocateUnusedMemory();                 // empty: nothing to do
-    if (e.begin() != 0 || e.capacity() != 0) ok = 0;
-    printf("009b5db0_TEST %s\n", ok ? "PASS" : "FAIL");
-    return ok ? 0 : 1;
+    ArrayTest((unsigned char*)0);
+    printf(g_fails ? "009b5db0_TEST FAIL\n" : "009b5db0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

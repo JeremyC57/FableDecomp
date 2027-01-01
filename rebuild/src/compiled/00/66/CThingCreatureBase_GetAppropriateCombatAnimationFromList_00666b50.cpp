@@ -14,12 +14,10 @@
 // Layout: retail CThing interface bitset +0x20 (0x30 = word +0x24 bit 16), CVectorMap +0x44; the creature's combat stance
 // +0x138 (descriptive); the animation info's stance +0x08.
 // Shape: the component lookup is the const out-parameter __forceinline GetInterface in its own scope (its key shares the frame
-// word with the loop index); the vector<long> grow template gets a same-TU auto_inline(off) body that does not leak the vector
+// word with the loop index); the body of vector<long>'s grow 0x00440990 (stlport/fable_containers.h) is in view and does not leak the vector
 // (so `last` stays in esi), push_back keeps `last` in a local; the info out-pointer lands in the dead `anims` argument slot by
 // itself; the range helper is the ternary `range ? seed % range : 0` (the if/return form puts the zero arm first).
 #include "fable_compiler.h"
-#include <new>
-extern "C" void __cdecl free(void* block);      // 0x00BFEA14
 long __fastcall GFROR13(unsigned long);   // 0x00497890
 
 inline unsigned long WorldRandomRange(unsigned long& seed, unsigned long range)
@@ -29,53 +27,8 @@ inline unsigned long WorldRandomRange(unsigned long& seed, unsigned long range)
     return range ? seed % range : 0;
 }
 
-template <class T> FABLE_FORCEINLINE void Construct(T* p, const T& value) { new (p) T(value); }
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-struct __true_type { __true_type() { } };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
-public:
-    _Tp* first;
-    _Tp* last;
-    _Tp* end;
-    vector() : first(0), last(0), end(0) { }
-    ~vector() { if (first) free(first); }
-    bool empty() const { return first == last; }
-    unsigned int size() const { return last - first; }
-protected:
-    void _M_insert_overflow(_Tp* where, const _Tp& value, const __true_type& tag, unsigned int count, bool noTail);   // 0x00440990
-public:
-    void push_back(const _Tp& value)
-    {
-        _Tp* finish = last;
-        if (finish != end) {
-            Construct(finish, value);
-            last = finish + 1;
-        }
-        else
-            _M_insert_overflow(last, value, __true_type(), 1, true);
-    }
-};
-}
-
-
-void* GrowLongVector_00440990(unsigned long count);
-#pragma auto_inline(off)
-template <class _Tp, class _Alloc>
-__declspec(noinline) void std::vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* where, const _Tp& value, const std::__true_type& tag, unsigned int count, bool noTail)
-{
-    long size = last - first;
-    long* p = (long*)GrowLongVector_00440990((size + count) * 2);
-    for (long i = 0; i < size; ++i)
-        p[i] = first[i];
-    p[size] = value;
-    if (first)
-        free(first);
-    first = p;
-    last = p + size + count;
-    end = p + (size + count) * 2;
-}
-#pragma auto_inline(on)
+#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // push_back as its home 0x00485FF3
+#include "stlport/fable_containers.h"   // vector<long>: _M_insert_overflow 0x00440990
 
 class CAnimComponentCombatHandedness { public:
     void* m_pVtable;                            // +0x00
@@ -88,7 +41,6 @@ class CAnimationEntry { public:
 
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
 template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
@@ -143,7 +95,7 @@ long CThingCreatureBase::GetAppropriateCombatAnimationFromList(const std::vector
     }
     std::vector<long> indices;
     long index = 0;
-    for (const CAnimationEntry* const* it = anims.first; it != anims.last; ++it, ++index) {
+    for (const CAnimationEntry* const* it = anims.begin(); it != anims.end(); ++it, ++index) {
         const CAnimComponentCombatHandedness* info;
         (*it)->GetComponent(&info);
         if (info->StartHandedness == PreviousActionHandedness || PreviousActionHandedness == 2)

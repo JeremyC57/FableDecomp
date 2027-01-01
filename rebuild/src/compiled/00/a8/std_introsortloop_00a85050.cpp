@@ -10,7 +10,7 @@
 //   (by-value 16-byte pivot + comparator), __partial_sort 0x00A84A60, malloc 0x00BFEA0E (the pivot list's sentinel).
 // Shape: STLport verbatim with __median inline (unsigned 64-bit key compares: high words, then low words); the pivot is
 //   copied into the partition's argument area by pair's explicit copy (key words, then the inline list copy ctor whose
-//   non-const iterator is built in its own argument slot). _M_insert_dispatch is a same-TU noinline stand-in that never
+//   non-const iterator is built in its own argument slot). _M_insert_dispatch is visible (STLport's text; VC7.1 calls it) and never
 //   reads its tag, so VC homes the tag on the live depth-limit slot as retail does.
 #include "fable_compiler.h"
 extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
@@ -52,6 +52,8 @@ struct _List_iterator_base {
     _List_node_base* _M_node;
     _List_iterator_base(_List_node_base* __x) : _M_node(__x) { }
     _List_iterator_base() { }
+    void _M_incr() { _M_node = _M_node->_M_next; }
+    bool operator!=(const _List_iterator_base& __y) const { return _M_node != __y._M_node; }
 };
 template <class _Tp> struct _Nonconst_traits { typedef _Tp value_type; typedef _Tp* pointer; typedef _Tp& reference; };
 template <class _Tp> struct _Const_traits { typedef _Tp value_type; typedef const _Tp* pointer; typedef const _Tp& reference; };
@@ -62,6 +64,8 @@ struct _List_iterator : public _List_iterator_base {
     _List_iterator(_Node* __x) : _List_iterator_base(__x) { }
     _List_iterator() { }
     _List_iterator(const iterator& __x) : _List_iterator_base(__x._M_node) { }
+    typename _Traits::reference operator*() const { return ((_Node*)this->_M_node)->_M_data; }
+    _List_iterator& operator++() { this->_M_incr(); return *this; }
 };
 template <class _Tp, class _Alloc>
 class _List_base {
@@ -98,15 +102,32 @@ public:
     {
         _M_insert_dispatch(__pos, __first, __last, __false_type());
     }
+    _Node* _M_create_node(const _Tp& __x)
+    {
+        _Node* __p = this->_M_node.allocate(1);
+        _Construct(&__p->_M_data, __x);
+        return __p;
+    }
+    iterator insert(iterator __position, const _Tp& __x)
+    {
+        _Node* __tmp = _M_create_node(__x);
+        _List_node_base* __n = __position._M_node;
+        _List_node_base* __p = __n->_M_prev;
+        __tmp->_M_next = __n;
+        __tmp->_M_prev = __p;
+        __p->_M_next = __tmp;
+        __n->_M_prev = __tmp;
+        return __tmp;
+    }
     template <class _InputIter>                            // 0x005152C0 (out of line)
     void _M_insert_dispatch(iterator __position, _InputIter __first, _InputIter __last, const __false_type&);
 };
-// Same-TU stand-in for 0x005152C0 that never reads its tag (VC then homes the tag on the live atend slot, as retail).
+// The STLport text of 0x005152C0; it never reads its tag (VC then homes the tag on the live atend slot, as retail).
 template <class _Tp, class _Alloc> template <class _InputIter>
-__declspec(noinline) void list<_Tp, _Alloc>::_M_insert_dispatch(iterator __position, _InputIter __first, _InputIter __last, const __false_type&)
+void list<_Tp, _Alloc>::_M_insert_dispatch(iterator __position, _InputIter __first, _InputIter __last, const __false_type&)
 {
-    if (__first._M_node != __last._M_node)
-        __position._M_node->_M_prev = __first._M_node;
+    for (; __first != __last; ++__first)
+        insert(__position, *__first);
 }
 
 template <class _T1, class _T2> struct pair {

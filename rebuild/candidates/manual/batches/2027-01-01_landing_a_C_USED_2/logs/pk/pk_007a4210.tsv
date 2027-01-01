@@ -1,0 +1,4 @@
+# leaf ??0?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@QAE@PAVCLightningBeam@CTCWillLightning@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+EQ	EQ	007a40b0	b,c	pickany	30	30	n	n	??_GCLightningBeam@CTCWillLightning@@QAEPAXI@Z
+EQ	EQ	007a4120	a,b,c	pickany	23	23	y	y	?DeleteData@?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@SIXPAX@Z

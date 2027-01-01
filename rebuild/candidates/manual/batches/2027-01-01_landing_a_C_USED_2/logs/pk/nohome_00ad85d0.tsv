@@ -1,0 +1,11 @@
+??$_Construct@VCOptimisedVertex@QuadricOptimiserInternals@@V12@@std@@YAXPAVCOptimisedVertex@QuadricOptimiserInternals@@ABV12@@Z
+??$__copy_backward_ptrs@PAVCOptimisedVertex@QuadricOptimiserInternals@@PAV12@@std@@YAPAVCOptimisedVertex@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCOptimisedVertex@QuadricOptimiserInternals@@IV12@@std@@YAPAVCOptimisedVertex@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??4?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEAAV01@ABV01@@Z
+??4?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAEAAV01@ABV01@@Z
+??4?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAEAAV01@ABV01@@Z
+??4CIndexList@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z

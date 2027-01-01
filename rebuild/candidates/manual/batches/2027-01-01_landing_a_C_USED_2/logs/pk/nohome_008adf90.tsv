@@ -1,0 +1,12 @@
+??$_Destroy@PAVCScriptThing@@@std@@YIXPAVCScriptThing@@0@Z
+??$_Destroy@VCScriptThing@@@std@@YIXPAVCScriptThing@@@Z
+??$__destroy@PAVCScriptThing@@V1@@std@@YIXPAVCScriptThing@@00@Z
+??$__destroy_aux@PAVCScriptThing@@@std@@YIXPAVCScriptThing@@0ABU__false_type@0@@Z
+??$max@I@std@@YIABIABI0@Z
+??0CBaseClass@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+?_M_set@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEXPAVCScriptThing@@00@Z
+?allocate@?$allocator@VCScriptThing@@@std@@QAEPAVCScriptThing@@IPBX@Z
+?deallocate@?$allocator@VCScriptThing@@@std@@QAEXPAVCScriptThing@@I@Z
+?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ

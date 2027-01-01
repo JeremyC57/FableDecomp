@@ -1,0 +1,10 @@
+# leaf ?FreeMemoryPage@CGPUScratchBufferTextureManager@@QAEXJ@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CResourcePageVector@@QAEPAUCResourcePage@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??ACResourcePageVector@@QAEAAUCResourcePage@@J@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@JV?$allocator@J@std@@@std@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ
+NEQ	NEQ	00440990	a,b,c	pickany	18	216	y	y	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@JV?$allocator@J@std@@@std@@QAEAAJK@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXJ@Z

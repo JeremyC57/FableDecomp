@@ -1,70 +1,52 @@
-// Behaviour test for 0x006DCCC0 vector<CAttackHistoryCombo>::_M_fill_insert (model copy of the STLport algorithm).
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-
-struct Elem { long key; float multiplier; };
-
-struct Vec {
-    Elem* _M_start; Elem* _M_finish; Elem* _M_end_of_storage;
-    int overflow_calls;
-    void _M_insert_overflow(Elem* pos, const Elem& x, unsigned int n)
-    {
-        ++overflow_calls;
-        unsigned int old_size = (unsigned int)(_M_finish - _M_start);
-        unsigned int len = old_size + (old_size < n ? n : old_size);
-        Elem* ns = (Elem*)std::malloc(len * sizeof(Elem)); Elem* nf = ns;
-        for (Elem* p = _M_start; p != pos; ++p) *nf++ = *p;
-        for (unsigned int i = 0; i < n; ++i) *nf++ = x;
-        for (Elem* p = pos; p != _M_finish; ++p) *nf++ = *p;
-        std::free(_M_start); _M_start = ns; _M_finish = nf; _M_end_of_storage = ns + len;
-    }
-    void _M_fill_insert(Elem* position, unsigned int n, const Elem& x)
-    {
-        if (n != 0) {
-            if ((unsigned int)(_M_end_of_storage - _M_finish) >= n) {
-                Elem x_copy = x;
-                const unsigned int elems_after = (unsigned int)(_M_finish - position);
-                Elem* old_finish = _M_finish;
-                if (elems_after > n) {
-                    for (Elem *f = _M_finish - n, *d = _M_finish; f != _M_finish; ++f, ++d) new (d) Elem(*f);
-                    _M_finish += n;
-                    Elem* r = old_finish; Elem* l = old_finish - n;
-                    for (long k = (long)(l - position); k > 0; --k) *--r = *--l;
-                    for (Elem* p = position; p != position + n; ++p) *p = x_copy;
-                } else {
-                    Elem* d = _M_finish;
-                    for (unsigned int k = n - elems_after; k > 0; --k, ++d) new (d) Elem(x_copy);
-                    _M_finish += n - elems_after;
-                    d = _M_finish;
-                    for (Elem* f = position; f != old_finish; ++f, ++d) new (d) Elem(*f);
-                    _M_finish += elems_after;
-                    for (Elem* p = position; p != old_finish; ++p) *p = x_copy;
-                }
-            } else
-                _M_insert_overflow(position, x, n);
-        }
-    }
-};
-
+// Behaviour test for 0x006DCCC0, vector<CAttackHistoryCombo>::_M_fill_insert: a combo that moves or is written keeps a list of its own; without room the growth function gets the call. Runs the row's object.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(const void* object, int offset) { return *(T*)((char*)object + offset); }
+static unsigned int g_random = 1;
+static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
+static char g_heap[0x40000]; static unsigned int g_top; static int g_on, g_mallocs, g_frees, g_refuse;      // the heap of the function: every block filled, every block given back once; g_refuse: how many requests go through before one is refused (-1: none)
+extern "C" void* __cdecl malloc(unsigned int size) { if (g_on && g_refuse >= 0 && g_refuse-- == 0) return 0; char* p = g_heap + g_top + 8; g_top += (size + 23) & ~7u; if (g_top > sizeof g_heap) exit(3); *(unsigned int*)(p - 8) = 0x600D; *(unsigned int*)(p - 4) = size; memset(p, 0x5B, size + 8); if (g_on) ++g_mallocs; return p; }
+extern "C" void __cdecl free(void* p) { if (!g_on || !p) return; CHECK(((unsigned int*)p)[-2] == 0x600D); ((unsigned int*)p)[-2] = 0xDEAD; ++g_frees; }
+static unsigned int SizeOf(const void* p) { return p && ((unsigned int*)p)[-2] == 0x600D ? ((unsigned int*)p)[-1] : 0; }      // the size of a block that is in use
+static bool EndIsClean(const void* p) { return At<unsigned int>(p, SizeOf(p)) == 0x5B5B5B5B; }
+void* __cdecl operator new(unsigned int size) { return malloc(size); }
+void __cdecl operator delete(void* p) { free(p); }
+static unsigned int g_bottom; static void FreshHeap() { if (!g_bottom) g_bottom = g_top + 0x4000; g_top = g_bottom; g_mallocs = g_frees = 0; g_refuse = -1; g_on = 1; }
+static void HeapIsEmpty() { g_on = 0; CHECK(g_mallocs == g_frees); }
+struct Vec { char* First; char* Last; char* End; };
+// a member container that owns one block: the stand-ins of its copy constructor, assignment and destructor give every container a block of its own, as Fable.exe's do
+static int g_owners; static char* const LOST = (char*)0xDEAD0005;
+static void Fill(Vec* v, int value) { int n = value % 4; v->First = n ? (char*)malloc(4 * n) : 0; v->Last = v->End = v->First + 4 * n; for (int i = 0; i < n; ++i) At<int>(v->First, 4 * i) = value + i; ++g_owners; }
+static int ValueOf(const Vec* v) { int n = (v->Last - v->First) / 4; for (int i = 1; i < n; ++i) CHECK(At<int>(v->First, 4 * i) == At<int>(v->First, 0) + i); return n ? At<int>(v->First, 0) : 0; }
+static void Empty(Vec* v) { CHECK(v->First != LOST && v->First != (char*)0x5B5B5B5B); if (v->First) { CHECK(SizeOf(v->First) == (unsigned)(v->Last - v->First)); free(v->First); } v->First = LOST; }
+extern "C" void* __fastcall OwnerCopy(Vec* v, void*, const Vec* x) { CHECK(x->First != LOST); Fill(v, ValueOf(x)); return v; }
+extern "C" void* __fastcall OwnerSet(Vec* v, void*, const Vec* x) { if (v != x) { int value = ValueOf(x); Empty(v); Fill(v, value); --g_owners; } return v; }
+extern "C" void __fastcall OwnerEnd(Vec* v) { Empty(v); --g_owners; }
+static int Some() { int v = Random(1000); return v % 4 ? v : 0; }
+struct Combo { Vec List; float Multiplier; };
+#pragma comment(linker, "/alternatename:??0?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAE@ABV01@@Z=@OwnerCopy@12")
+#pragma comment(linker, "/alternatename:??4?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAEAAV01@ABV01@@Z=@OwnerSet@12")
+static int g_grown; static Vec* g_self; static Combo* g_place; static const Combo* g_value; static unsigned int g_number;
+extern "C" void __fastcall Grow(Vec* self, void*, Combo* place, const Combo* x, const void*, unsigned int n, bool end) { ++g_grown; CHECK(self == g_self && place == g_place && x == g_value && n == g_number && !end); }
+#pragma comment(linker, "/alternatename:?_M_insert_overflow@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@IAEXPAVCAttackHistoryCombo@@ABV3@ABU__false_type@2@I_N@Z=@Grow@28")
+extern "C" void __fastcall Function(Vec* self, void*, Combo* place, unsigned int n, const Combo* x);
+#pragma comment(linker, "/alternatename:@Function@20=?_M_fill_insert@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEXPAVCAttackHistoryCombo@@IABV3@@Z")
 int main()
 {
-    Vec v; v._M_start = (Elem*)std::malloc(8 * sizeof(Elem)); v._M_finish = v._M_start; v._M_end_of_storage = v._M_start + 8;
-    v.overflow_calls = 0;
-    for (long i = 0; i < 4; ++i) { v._M_finish->key = i; ++v._M_finish; }         // 0 1 2 3
-    Elem x; x.key = 9;
-    v._M_fill_insert(v._M_start + 1, 2, x);                                       // elems_after 3 > 2: 0 9 9 1 2 3
-    int ok = v._M_finish - v._M_start == 6 && v._M_start[0].key == 0 && v._M_start[1].key == 9 && v._M_start[2].key == 9
-             && v._M_start[3].key == 1 && v._M_start[5].key == 3;
-    x.key = 7;
-    v._M_fill_insert(v._M_start + 5, 2, x);                                       // elems_after 1 <= 2: 0 9 9 1 2 7 7 3
-    ok = ok && v._M_finish - v._M_start == 8 && v._M_start[5].key == 7 && v._M_start[6].key == 7 && v._M_start[7].key == 3;
-    v._M_fill_insert(v._M_start, 0, x);
-    ok = ok && v.overflow_calls == 0 && v._M_finish - v._M_start == 8;
-    v._M_fill_insert(v._M_finish, 1, x);                                          // no room: overflow
-    ok = ok && v.overflow_calls == 1 && v._M_finish - v._M_start == 9 && v._M_start[8].key == 7;
-    std::free(v._M_start);
-    if (!ok) { std::printf("006dccc0_TEST FAIL\n"); return 1; }
-    std::printf("006dccc0_TEST PASS\n");
-    return 0;
+    for (int turn = 0; turn < 4000; ++turn) {
+        static Combo c[12]; int size = Random(8), room = size + Random(5), at = Random(size + 1), n = Random(5), key[20], i; FreshHeap(); g_owners = 0; memset(c, 0x5B, sizeof c);
+        for (i = 0; i < size; ++i) { Fill(&c[i].List, key[i] = Some()); c[i].Multiplier = (float)key[i]; }
+        Combo other; int k = Some(); Fill(&other.List, k); other.Multiplier = (float)k; const Combo* x = &other; if (size && Random(3) == 0) { int s = Random(size); x = &c[s]; k = key[s]; }      // the value may be an element
+        Vec v = { (char*)c, (char*)(c + size), (char*)(c + room) }; g_self = &v; g_place = c + at; g_value = x; g_number = n; g_grown = 0;
+        Function(&v, 0, c + at, n, x); CHECK(g_grown == (n && size + n > room)); CHECK(v.First == (char*)c && v.End == (char*)(c + room));
+        if (!g_grown) { for (i = size - 1; i >= at; --i) key[i + n] = key[i]; for (i = at; i < at + n; ++i) key[i] = k; size += n; }
+        CHECK(v.Last == (char*)(c + size) && *(int*)&c[size] == 0x5B5B5B5B);
+        for (i = 0; i < size; ++i) CHECK(ValueOf(&c[i].List) == key[i] && c[i].Multiplier == (float)key[i]);
+        for (i = 0; i < size; ++i) { Empty(&c[i].List); for (int q = i + 1; q < size; ++q) CHECK(ValueOf(&c[q].List) == key[q]); } Empty(&other.List); HeapIsEmpty();
+    }
+    printf(g_fails ? "006dccc0_TEST FAIL\n" : "006dccc0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

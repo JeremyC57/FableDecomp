@@ -298592,6 +298592,7 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/8a/STLvector_pushback_008adf90.cpp'
         TestSource = '00/8a/STLvector_pushback_008adf90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008adf90_TEST PASS'
     }
     [pscustomobject]@{
@@ -314761,6 +314762,7 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/a4/STLvector_resize_00a43ff0.cpp'
         TestSource = '00/a4/STLvector_resize_00a43ff0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a43ff0_TEST PASS'
     }
     [pscustomobject]@{
@@ -353484,6 +353486,7 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/51/stdvector_Mfillinsert_0051d630.cpp'
         TestSource = '00/51/stdvector_Mfillinsert_0051d630_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0051d630_TEST PASS'
     }
     [pscustomobject]@{

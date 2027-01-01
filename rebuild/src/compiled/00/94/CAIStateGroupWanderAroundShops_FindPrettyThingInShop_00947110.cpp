@@ -7,48 +7,19 @@
 //   GetPItem 0x00A01B50 (IS_THING_ALIVE twice, HasTC 0x54 = bit 20 of +0x28, the pushed item), vector<CThing*>::
 //   _M_insert_overflow 0x00436AC0, CAIStateGroupBase::GetPWorldSeed 0x008FCFD0, GFROR13 0x00497890 (GFRandom inline),
 //   free 0x00BFEA14 (the vector's storage).
-// Shape: the pushed item temporary and the overflow's __true_type tag share the dead `shop` argument slot (a same-TU
-//   noinline _M_insert_overflow stand-in that never reads the tag, as the landed 0x0062E840); the owner is a named
+// Shape: the pushed item temporary and the overflow's __true_type tag share the dead `shop` argument slot (the visible
+//   _M_insert_overflow 0x00436AC0 of stlport/fable_containers.h never reads the tag); the owner is a named
 //   GetTC result (an out-parameter lookup keeps it address-taken and gives the item temporary a slot of its own).
 // Layout: Ego_r.pdb CTCThingOwner (ObjectList, an STLport list<CIntelligentPointer<CThing> > header pointer, at +0x0C);
 //   CThing interface bitset +0x20, map +0x44, Dead bit 0 of +0x91. No members of `this` are touched.
 #include "fable_compiler.h"
-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
-inline void* operator new(unsigned int, void* where) { return where; }
-
-namespace std {
-struct __true_type { __true_type() {} };
-template <class T> class allocator { };
-template <class T, class A = allocator<T> > class vector { public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    ~vector() { if (_M_start) free(_M_start); }
-    unsigned long size() const { return _M_finish - _M_start; }
-    bool empty() const { return _M_start == _M_finish; }
-    T& operator[](unsigned long n) { return _M_start[n]; }
-protected:
-    void _M_insert_overflow(T* position, const T& x, const __true_type&, unsigned int fill_len, bool atend);
-public:
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
-}
+#include "stlport/fable_containers.h"
+#include <new>
 
 class CTCBase;
 // agentNF15: the stand-in CInterfaceMap struct is the explicit specialisation of CVectorMap<ETCInterfaceType, CTCBase*> (the landed
 //   0x0074EE90 idiom); 0x0040F020 is its LowerBound (NF14 / established spelling).
 enum ETCInterfaceType { };
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class C> class CVectorMap;
 template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
@@ -128,15 +99,6 @@ class CTCThingOwner { public:                           // interface 0x21
     unsigned char _pad00[0x0c];
     CThingPointerNode* ObjectList;                      // +0x0C list header node
 };
-
-// vector<CThing*>::_M_insert_overflow @ 0x00436AC0, compiled in this TU but kept out of line as in retail.
-template <class T, class A> __declspec(noinline) void std::vector<T, A>::_M_insert_overflow(T* position, const T& x, const __true_type&, unsigned int fill_len, bool atend)
-{
-    if (atend && fill_len == 1) {
-        _M_start = position;
-        _M_finish = position + (x != 0);
-    }
-}
 
 long __fastcall GFROR13(unsigned long value);            // 0x00497890 ?GFROR13@@YIJK@Z
 inline unsigned long GFRandom(unsigned long range, unsigned long* seed)

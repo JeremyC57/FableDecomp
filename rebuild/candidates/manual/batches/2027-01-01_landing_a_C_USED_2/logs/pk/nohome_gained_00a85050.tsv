@@ -1,0 +1,5 @@
+??$_Construct@VC2DLineF@@V1@@std@@YAXPAVC2DLineF@@ABV1@@Z
+??D?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@QBEABVC2DLineF@@XZ
+??E?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@QAEAAU01@XZ
+?_M_create_node@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEPAU?$_List_node@VC2DLineF@@@2@ABVC2DLineF@@@Z
+?insert@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE?AU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@2@U32@ABVC2DLineF@@@Z

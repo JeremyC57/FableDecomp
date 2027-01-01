@@ -18,28 +18,22 @@
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CAFILE
 #define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL   // 0x00519050, called by the deleter 0x0051CCD0
 #include "fable_string.h"
 #include "engine/CDiskFileWin32.h"
+#include "engine/CVectorMap.h"
+#include "engine/CCountedPointer.h"
 namespace NResourceDirectoryNames {
     CWideString __fastcall GetMiscDir();                     // 0x0041A0A0
 }
 
-struct CKeyPairCompareLess { };
-struct CVectorMap {
-    void*               _M_start;                            // +0x00
-    void*               _M_finish;                           // +0x04
-    void*               _M_end_of_storage;                   // +0x08
-    CKeyPairCompareLess Compare;                             // +0x0C
-    bool                Dirty;                               // +0x0D
-    CVectorMap() : _M_start(0), _M_finish(0), _M_end_of_storage(0), Dirty(false) { }
-};
 class CWorldMap;
+class CRegionConnectionNode;
 class CRegionConnectionGraph { public:
-    CVectorMap GraphNodes;                                   // +0x00
+    CVectorMap<long, CCountedPointer<CRegionConnectionNode> > GraphNodes;   // +0x00
     void InitialiseGraph(const CCharString& text, const CWorldMap& worldMap);   // 0x00828710
 };
-
-#include "engine/CCountedPointer.h"
 
 class CWorldMap { public:
     unsigned char                           _pad00[0x44];

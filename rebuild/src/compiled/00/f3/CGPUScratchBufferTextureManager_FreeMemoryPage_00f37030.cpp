@@ -14,49 +14,8 @@
 // Shape: STLport `operator[]` as `*(begin() + n)` (the page offset `imul 1Ch` hoisted, MemoryPages' first re-read after every call);
 // `size() > 0` is the unsigned `sar 2 ; test ; jbe/ja`; the retail push_back inlined (placement store when there is room, else the
 // grow call with the page parameter's own slot as the value and the empty tag in a dead slot), as the landed PushBackConstant family.
-#include <new>
-
-
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-struct __true_type { __true_type() { } };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector { // retail vector<long>
-public:
-    _Tp* first;
-    _Tp* last;
-    _Tp* end;
-    _Tp* begin() { return first; }
-    unsigned long size() { return last - first; }
-    _Tp& operator[](unsigned long n) { return *(begin() + n); }
-protected:
-    void _M_insert_overflow(_Tp* where, const _Tp& value, const __true_type& tag, unsigned int count, bool noTail);   // 0x00440990
-public:
-    void push_back(_Tp value)                                   // by value: keeps page in ebx like retail
-    {
-        if (last != end) {
-            new (last) _Tp(value);
-            ++last;
-        }
-        else
-            _M_insert_overflow(last, value, __true_type(), 1, true);
-    }
-};
-}
-
-void* FindRef_CLongVector_InsertGrow_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
-// VC7.1 knows the caller's address-taken local does not escape the call.
-#pragma auto_inline(off)
-template <class _Tp, class _Alloc>
-__declspec(noinline) void std::vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* where, const _Tp& value, const std::__true_type& tag, unsigned int count, bool noTail)
-{
-    void* p = FindRef_CLongVector_InsertGrow_0();
-    if (!p)
-        return;
-    *(void**)&tag = p;
-    
-}
-#pragma auto_inline(on)
+#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // push_back as its home 0x00485FF3
+#include "stlport/fable_containers.h"   // vector<long>: _M_insert_overflow 0x00440990
 
 struct CResourcePage {                     // 0x1c bytes
     long          ResourceIndex;           // +0x00

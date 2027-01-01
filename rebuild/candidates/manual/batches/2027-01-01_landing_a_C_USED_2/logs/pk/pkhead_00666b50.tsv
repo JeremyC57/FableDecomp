@@ -1,0 +1,14 @@
+# leaf ?GetAppropriateCombatAnimationFromList@CThingCreatureBase@@QBEJABV?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?WorldRandomRange@@YAKAAKK@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+EQ	EQ	00cd2d0b	b,c	pickany	14	14	n	n	??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@JV?$allocator@J@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCCombat@@@CThing@@QBE_NPAPAVCTCCombat@@J@Z
+NEQ	NEQ	00440990	a,b,c	pickany	106	216	y	y	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$Construct@J@@YAXPAJABJ@Z
+NEQ	NEQ	00485ff3	b	pickany	52	49	n	n	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z

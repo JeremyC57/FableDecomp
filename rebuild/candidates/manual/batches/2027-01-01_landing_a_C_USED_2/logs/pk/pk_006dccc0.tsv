@@ -1,0 +1,19 @@
+# leaf ?_M_fill_insert@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEXPAVCAttackHistoryCombo@@IABV3@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@std@@QAEXPAU?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4CAttackHistoryCombo@@QAEAAV0@ABV0@@Z
+EQ	EQ	006dbdc0	a,b,c	pickany	61	61	y	y	??$__copy_backward@PAVCAttackHistoryCombo@@PAV1@H@std@@YIPAVCAttackHistoryCombo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@std@@YAXPAU?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_backward_ptrs@VCAttackHistoryCombo@@@std@@YAPAVCAttackHistoryCombo@@PAV1@00ABU__false_type@0@@Z
+EQ	EQ	006dbd20	a,b	pickany	43	43	y	y	??$fill@PAVCAttackHistoryCombo@@V1@@std@@YIXPAVCAttackHistoryCombo@@0ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@std@@YAXPAU?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@std@@YAXPAU?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CAttackHistoryCombo@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CAttackHistoryCombo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??$_Construct@VCAttackHistoryCombo@@V1@@std@@YAXPAVCAttackHistoryCombo@@ABV1@@Z
+EQ	EQ	006dbce0	a,b,c	pickany	52	52	y	y	??$__uninitialized_copy@PAVCAttackHistoryCombo@@PAV1@@std@@YIPAVCAttackHistoryCombo@@PAV1@00ABU__false_type@0@@Z
+EQ	EQ	006dc670	a,b,c	pickany	48	48	y	y	??$uninitialized_fill_n@PAVCAttackHistoryCombo@@IV1@@std@@YIPAVCAttackHistoryCombo@@PAV1@IABV1@@Z

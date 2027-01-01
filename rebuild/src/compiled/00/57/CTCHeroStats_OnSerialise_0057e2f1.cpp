@@ -35,6 +35,7 @@
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CPersistContext.h"
 #include "engine/CWorld.h"
+#include "stlport/fable_vector_ccharstring_grow_speed.h"   // vector<CCharString>::_M_insert_overflow as 0x00433530
 namespace std { template<> vector<CCharString>::~vector(); }
 #pragma auto_inline(off)
 namespace std {

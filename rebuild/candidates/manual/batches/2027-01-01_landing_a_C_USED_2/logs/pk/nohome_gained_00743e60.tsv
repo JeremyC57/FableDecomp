@@ -1,0 +1,8 @@
+??$__uninitialized_copy@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@PAU12@@std@@YAPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@PAU10@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@IU12@@std@@YAPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+?_M_clear@?$vector@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@2@@std@@IAEXXZ
+?_M_set@?$vector@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@2@@std@@IAEXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@2@00@Z
+?allocate@?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@std@@QAEPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@2@I@Z
+?deallocate@?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@std@@QAEXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@2@I@Z
+?size@?$vector@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@2@@std@@QBEIXZ

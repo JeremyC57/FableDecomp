@@ -1,0 +1,14 @@
+??$__copy@PAVCThemePaletteEntry@@PAV1@H@std@@YIPAVCThemePaletteEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAVCThemePaletteEntry@@PAV1@@std@@YAPAVCThemePaletteEntry@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAVCThemePaletteEntry@@V1@@std@@YAXPAVCThemePaletteEntry@@00@Z
+??$__destroy_aux@PAVCThemePaletteEntry@@@std@@YAXPAVCThemePaletteEntry@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCThemePaletteEntry@@PAV1@@std@@YAPAVCThemePaletteEntry@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCThemePaletteEntry@@IV1@@std@@YAPAVCThemePaletteEntry@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+?_M_clear@?$vector@VCThemePaletteEntry@@V?$allocator@VCThemePaletteEntry@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCThemePaletteEntry@@V?$allocator@VCThemePaletteEntry@@@std@@@std@@IAEXPAVCThemePaletteEntry@@00@Z
+?allocate@?$allocator@VCThemePaletteEntry@@@std@@QAEPAVCThemePaletteEntry@@IPBX@Z
+?deallocate@?$allocator@VCThemePaletteEntry@@@std@@QAEXPAVCThemePaletteEntry@@I@Z
+?size@?$vector@VCThemePaletteEntry@@V?$allocator@VCThemePaletteEntry@@@std@@@std@@QBEIXZ

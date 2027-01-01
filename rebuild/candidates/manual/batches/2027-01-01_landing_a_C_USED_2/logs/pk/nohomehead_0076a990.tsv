@@ -1,0 +1,17 @@
+??$_Construct@UAttackParticleAndEndPoints@@U1@@std@@YIXPAUAttackParticleAndEndPoints@@ABU1@@Z
+??$_Construct@V?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@V12@@std@@YIXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@ABV10@@Z
+??0?$_STLP_alloc_proxy@PAUAttackParticleAndEndPoints@@U1@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@ABV?$allocator@UAttackParticleAndEndPoints@@@1@PAUAttackParticleAndEndPoints@@@Z
+??0?$_Vector_base@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@IABV?$allocator@UAttackParticleAndEndPoints@@@1@@Z
+??0?$allocator@UAttackParticleAndEndPoints@@@std@@QAE@ABV01@@Z
+??0BasicParticleAndEndPoints@@QAE@ABU0@@Z
+??0CBaseIntelligentPointer@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$_STLP_alloc_proxy@PAUAttackParticleAndEndPoints@@U1@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@XZ
+??1?$allocator@UAttackParticleAndEndPoints@@@std@@QAE@XZ
+??1BasicParticleAndEndPoints@@QAE@XZ
+?allocate@?$allocator@UAttackParticleAndEndPoints@@@std@@QAEPAUAttackParticleAndEndPoints@@IPBX@Z
+?deallocate@?$allocator@UAttackParticleAndEndPoints@@@std@@QAEXPAUAttackParticleAndEndPoints@@I@Z
+?get_allocator@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QBE?AV?$allocator@UAttackParticleAndEndPoints@@@2@XZ
+?size@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QBEIXZ

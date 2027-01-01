@@ -1,6 +1,7 @@
 // NScript::CQR_EscortTraderScript::Init() -- initialise escort state, timers, routes and speech identifiers.
 // Leaf: ?Init@CQR_EscortTraderScript@NScript@@UAEXXZ
 // Flags: /Gr
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE   // vector<CCharString>::_M_insert_overflow 0x00433530 has it expanded
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_BASE_OBJECT

@@ -1,5 +1,5 @@
 // CGameScriptInterface::GetItemDefNamesFromContainer(const CScriptThing& container, std::vector<CCharString>& names) const -- clear the list, then (when the container is alive and has a container component) append the def name of every item it holds
-// Leaf: ?GetItemDefNamesFromContainer@CGameScriptInterface
+// Leaf: ?GetItemDefNamesFromContainer@CGameScriptInterface@@UBEXABVCScriptThing@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008A8F20, length 245 bytes (+ int3 padding), `ret 8`.
 // Signature from Ego_r.pdb: ?GetItemDefNamesFromContainer@CGameScriptInterface@@UBEXABVCScriptThing@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z.
 // Callees: vector<CCharString>::erase(first, last) @ 0x0043336A (the inline clear()), CScriptThing slots 75 IsAlive and 11
@@ -11,6 +11,7 @@
 // Shape: the landed MsgOnExpressionPerformed 0x00893B00 def-name lookup (the CDefString temporary and the name share one
 //   frame word); push_back inlined (null-tested placement copy, finish += 4, else the overflow with the __false_type tag in
 //   the dead slot); the item count re-derived every pass.
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE   // vector<CCharString>::_M_insert_overflow 0x00433530 has it expanded
 #include "fable_compiler.h"
 // NF48 (round 7): names is STLport 4.6.2 std::vector<CCharString> from the shared stlport/fable_containers.h (a local
 // CCharStringVector stand-in with stand-in erase / _M_insert_overflow bodies before): clear() is the header's inline

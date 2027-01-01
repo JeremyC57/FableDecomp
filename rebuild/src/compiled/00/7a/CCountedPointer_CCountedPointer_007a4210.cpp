@@ -6,6 +6,7 @@
 //   engine/CCountedPointer.h (the in-class (T*) constructor, emitted out of line as its own COMDAT, `ret 4`): Ego_r.pdb 0x007A93C0
 //   ??0?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@QAE@PAVCLightningBeam@CTCWillLightning@@@Z; GetTargets 0x007A0D90 passes the new
 //   CLightningBeam to it and binds this symbol. Preamble from the landed 0x007A3200 (~CCountedPointer<CLightningBeam>).
+#define FABLE_RETAIL_CTCWILLLIGHTNING_BEAM_DTOR_DECL   // 0x007A0770 as in Fable.exe
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS

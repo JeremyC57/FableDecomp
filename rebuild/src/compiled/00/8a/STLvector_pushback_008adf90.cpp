@@ -10,63 +10,22 @@
 // Shape: STLport 4.x `push_back`: `new (_M_finish) CScriptThing(x)` (placement null test, vtable 0x01238C8C, the
 //   CCountedPointer copy constructor adding a reference) then `++_M_finish` (`add dword ptr [ecx+4],0Ch`); the
 //   overflow call homes the empty tag in x's live argument slot, which VC7.1 does only with _M_insert_overflow's body
-//   visible in the TU (GOTCHAS: a same-TU auto_inline(off) stand-in that reads x through its reference and never
-//   touches the tag).
-inline void* operator new(unsigned int, void* where) { return where; }
-void __cdecl operator delete(void* p);                  // 0x00BFE9BC
-
+//   visible in the TU: the STLport body of stlport/fable_containers.h, kept out of line, is that body and equals 0x008AD5F0.
+// Flags: /Gr
+// Calling convention: the range helpers 0x008AC140 / 0x008AC180 that 0x008AD5F0 calls take first / last in ecx / edx.
 #include "engine/CCountedPointer.h"
-
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-#include "engine/fable_slot_types.h"
-class CScriptThing : public CBaseClass {                // Ego_r.pdb, 12 bytes; vtable 0x01238C8C
-public:
-    CCountedPointer<CScriptThing> PImp;                 // +0x04
-    virtual ~CScriptThing();
-public:
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 78
-#include "engine/CScriptThingSlots.h"
-};
-
-namespace std {
-struct __false_type { __false_type() { } };
-
-template <class _Tp> class allocator;
-
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class vector {
-public:
-    _Tp* _M_start;                                      // +0x00
-    _Tp* _M_finish;                                     // +0x04
-    _Tp* _M_end_of_storage;                             // +0x08
-    void push_back(const _Tp& __x);
-protected:
-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend);
-};
-
-// Same-TU stand-in for the growth member 0x008AD5F0 (reads x through its reference only, never the tag).
-#pragma auto_inline(off)
-template <class _Tp, class _Alloc>
-__declspec(noinline) void vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend)
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR           // ??_G 0x004AB170 has the destructor expanded
+#include "engine/CScriptThing.h"
+#define FABLE_RETAIL_STLP_VECTOR
+#include "stlport/fable_containers.h"
+namespace {
+// Fidelity: scaffolding, not retail: the helper of the home row 0x004AB170. A qualified destructor call, never called itself. Without it
+// ~CScriptThing's first use is ??_GCScriptThing, whose member destructor then stays a call (46 bytes); with it ??_G expands the whole
+// destructor as 0x004AB170 does (87 bytes). The home row's inline_depth(0) is not needed here (measured: same bytes without it).
+void ReferenceScriptThingDestructor(CScriptThing& thing)
 {
-    if (*(void* const*)&__x != (void*)__position)
-        return;
-    _M_finish = __position + __fill_len + __atend;
+    thing.CScriptThing::~CScriptThing();
 }
-#pragma auto_inline(on)
-
-template <class _Tp, class _Alloc>
-void vector<_Tp, _Alloc>::push_back(const _Tp& __x)
-{
-    if (_M_finish != _M_end_of_storage) {
-        new (_M_finish) _Tp(__x);
-        ++_M_finish;
-    }
-    else
-        _M_insert_overflow(_M_finish, __x, __false_type(), 1UL, true);
 }
-template void vector<CScriptThing>::push_back(const CScriptThing&);
-}
+template void std::vector<CScriptThing>::push_back(const CScriptThing&);

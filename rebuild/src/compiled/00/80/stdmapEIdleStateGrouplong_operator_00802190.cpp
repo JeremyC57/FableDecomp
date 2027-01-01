@@ -5,89 +5,82 @@
 // Callees: _Rb_tree<...>::insert_unique(iterator, const value_type&) 0x00801EC0 (the iterator by value, the result through a hidden pointer).
 // Shape (family M160, representative 0x005E9760): STLport 4.6 `iterator __i = lower_bound(__k); if (__i == end() ||
 //   key_comp()(__k, (*__i).first)) __i = insert(__i, value_type(__k, _Tp())); return (*__i).second;` -- the M130 model with a
-//   plain 4-byte value (the pair temporary in the 8-byte frame, the result homed in the dead k slot) and, as the landed
-//   map<unsigned long, unsigned long>::operator[] 0x00553E60, a same-TU stand-in body for insert_unique. Speed TU.
-enum EIdleStateGroup { IDLE_STATE_GROUP_NONE = 0 };
+//   plain 4-byte value (the pair temporary in the 8-byte frame, the result homed in the dead k slot). The text is that of the shared
+//   stlport/fable_map.h with the switches of the callee's row 0x00801EC0. Speed TU.
+// Inline-budget: FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27 (__forceinline _Construct) -- retail's _M_create_node 0x004E6210 constructs the pair in place
+//   (0x004E6218..0x004E622E); without it the copy here calls _Construct.
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
+#define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_INC_OUTOFLINE
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27   // 0x004E6210 constructs the pair in place
+#include "fable_compiler.h"
+#include "stlport/fable_map.h"
+enum EIdleStateGroup;
+// The map's insert members come from a unit compiled for size: 0x004E6210 _M_create_node, 0x004E6466 _M_insert, 0x004E63E0 insert_unique (the last two with
+// a frame pointer). The hinted insert_unique calls them, and its whole chain has to be in sight here: declared only, the pair's stores stand in another order.
+// So this unit holds the STLport 4.6 bodies of these members in that mode.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-template <class _Tp> struct less { bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; } };
-template <class _T1, class _T2> struct pair {
-    typedef _T1 first_type;
-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
-    _T1 first;
-    _T2 second;
-};
-template <class _Pair> struct _Select1st { const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; } };
-struct _Rb_tree_node_base {
-    typedef _Rb_tree_node_base* _Base_ptr;
-    bool _M_color;
-    _Base_ptr _M_parent;
-    _Base_ptr _M_left;
-    _Base_ptr _M_right;
-};
-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base { _Value _M_value_field; };
-template <class _Tp> struct _Nonconst_traits { };
-template <class _Value, class _Traits> struct _Rb_tree_iterator {
-    _Rb_tree_iterator(_Rb_tree_node_base* __x) : _M_node(__x) { }
-    _Rb_tree_iterator(const _Rb_tree_iterator& __it) : _M_node(__it._M_node) { }
-    _Value& operator*() const { return ((_Rb_tree_node<_Value>*)_M_node)->_M_value_field; }
-    bool operator==(const _Rb_tree_iterator& __y) const { return _M_node == __y._M_node; }
-    _Rb_tree_node_base* _M_node;
-};
-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc { public: _Tp _M_data; };
-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc> class _Rb_tree {
-public:
-    typedef _Rb_tree_node_base* _Base_ptr;
-    typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
-    static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Rb_tree_node<_Value>*)__x)->_M_value_field); }
-    _Base_ptr _M_lower_bound(const _Key& __k) const
-    {
-        _Base_ptr __y = _M_header._M_data;
-        _Base_ptr __x = _M_header._M_data->_M_parent;
-        while (__x != 0)
-            if (!_M_key_compare(_S_key(__x), __k))
-                __y = __x, __x = __x->_M_left;
-            else
-                __x = __x->_M_right;
-        return __y;
-    }
-    iterator lower_bound(const _Key& __x) { return iterator(_M_lower_bound(__x)); }
-    iterator end() { return iterator(_M_header._M_data); }
-    __declspec(noinline) iterator insert_unique(iterator __position, const _Value& __x);   // 0x00801EC0 (same-TU stand-in body below)
-    _STLP_alloc_proxy<_Base_ptr, allocator<_Rb_tree_node<_Value> > > _M_header;
-    unsigned int _M_node_count;
-    _Compare _M_key_compare;
-};
-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > > class map {
-public:
-    typedef pair<const _Key, _Tp> value_type;
-    typedef _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
-    typedef typename _Rep_type::iterator iterator;
-    iterator lower_bound(const _Key& __x) { return _M_t.lower_bound(__x); }
-    iterator end() { return _M_t.end(); }
-    _Compare key_comp() const { return _M_t._M_key_compare; }
-    iterator insert(iterator __position, const value_type& __x) { return _M_t.insert_unique(__position, __x); }
-    _Tp& operator[](const _Key& __k)
-    {
-        iterator __i = lower_bound(__k);
-        if (__i == end() || key_comp()(__k, (*__i).first))
-            __i = insert(__i, value_type(__k, _Tp()));
-        return (*__i).second;
-    }
-    _Rep_type _M_t;
-};
-// Same-TU stand-in for _Rb_tree::insert_unique(iterator, const value_type&) (its own row, landed): kept out of line and
-// reading only the key, as the landed map<unsigned long, unsigned long>::operator[] 0x00553E60 does, so VC7.1 schedules the
-// pair temporary's second-word store after the argument pushes as retail does.
-#pragma auto_inline(off)
-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::iterator
-_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::insert_unique(iterator __position, const _Value& __x)
-{
-    if (_M_key_compare(_KeyOfValue()(__x), _S_key(__position._M_node)))
-        ++_M_node_count;
-    return __position;
+typedef pair<const EIdleStateGroup, long> CIdleGroupEntry;
+typedef _Rb_tree<EIdleStateGroup, CIdleGroupEntry, _Select1st<CIdleGroupEntry>, less<EIdleStateGroup>, allocator<CIdleGroupEntry> > CIdleGroupTree;
+template<>
+inline CIdleGroupTree::_Link_type CIdleGroupTree::_M_create_node(const CIdleGroupEntry& x) {
+    _Link_type p=this->_M_header.allocate(1);
+    _Construct(&p->_M_value_field,x);
+    return p;
 }
-#pragma auto_inline(on)
-template long& map<EIdleStateGroup, long >::operator[](EIdleStateGroup const&);
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#endif
+template<>
+inline CIdleGroupTree::iterator CIdleGroupTree::_M_insert(_Rb_tree_node_base* raw_x,_Rb_tree_node_base* raw_y,const CIdleGroupEntry& value,_Rb_tree_node_base* raw_w) {
+    _Link_type w=(_Link_type)raw_w;
+    _Link_type x=(_Link_type)raw_x;
+    _Link_type y=(_Link_type)raw_y;
+    _Link_type z;
+    if(y==this->_M_header._M_data || (w==0 && (x!=0 || _M_key_compare(_Select1st<CIdleGroupEntry>()(value),_S_key(y))))) {
+        z=_M_create_node(value);
+        _S_left(y)=z;
+        if(y==this->_M_header._M_data) {_M_root()=z;_M_rightmost()=z;}
+        else if(y==_M_leftmost()) _M_leftmost()=z;
+    } else {
+        z=_M_create_node(value);
+        _S_right(y)=z;
+        if(y==_M_rightmost()) _M_rightmost()=z;
+    }
+    _S_parent(z)=y;
+    _S_left(z)=0;
+    _S_right(z)=0;
+    _Rb_global_inst::_Rebalance(z,this->_M_header._M_data->_M_parent);
+    ++_M_node_count;
+    return iterator(z);
 }
+template<>
+inline pair<CIdleGroupTree::iterator,bool> CIdleGroupTree::insert_unique(const CIdleGroupEntry& v) {
+    _Link_type y=this->_M_header._M_data;
+    _Link_type x=_M_root();
+    bool comp=true;
+    while(x!=0) {
+        y=x;
+        comp=_M_key_compare(_Select1st<CIdleGroupEntry>()(v),_S_key(x));
+        x=comp?_S_left(x):_S_right(x);
+    }
+    iterator j=iterator(y);
+    if(comp)
+        if(j==begin()) return pair<iterator,bool>(_M_insert(y,y,v),true);
+        else j._M_node=_Rb_global_inst::_M_decrement(j._M_node);
+    if(_M_key_compare(_S_key(j._M_node),_Select1st<CIdleGroupEntry>()(v)))
+        return pair<iterator,bool>(_M_insert(x,y,v),true);
+    return pair<iterator,bool>(j,false);
+}
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+template long& std::map<EIdleStateGroup, long>::operator[](const EIdleStateGroup&);

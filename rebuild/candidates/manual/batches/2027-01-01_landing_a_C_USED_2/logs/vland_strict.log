@@ -1,0 +1,62 @@
+addr       parity           behav  name
+004c5890   RELOCATION_MATCH PASS   operator[]
+0051ab90   RELOCATION_MATCH PASS   __copy<CRegion*,CRegion*,int>
+0057e2f1   RELOCATION_MATCH PASS   OnSerialise
+0074d3e0   RELOCATION_MATCH PASS   erase
+00783f00   WARN STANDIN_LEAF ?_M_insert@?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@2@0@Z (catalog std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CIntelligentPointer<CThing> >, std::_Select1st<std::pair<unsigned __int64 const, CIntelligentPointer<CThing> > >, std::less<unsigned __int64 >, std::allocator<std::pair<unsigned __int64 const, CIntelligentPointer<CThing> > > >::_M_insert; names another function)
+00783f00   RELOCATION_MATCH PASS   _M_insert
+007a4210   RELOCATION_MATCH PASS   CCountedPointer
+00802190   RELOCATION_MATCH PASS   operator[]
+00ad85d0   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 8
+  004c5890 RELOCATION_MATCH std::map<void*,CRGBColour>::??A?$map@PAXVCRGBColour@@U?$less@PAX@std@@V?$allocator@U?$pair@QAXVCRGBColour@@@std@@@3@@std@@QAEAAVCRGBColour@@ABQAX@Z
+  0051ab90 RELOCATION_MATCH std::??$__copy@PAVCRegion@@PAV1@H@std@@YIPAVCRegion@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0057e2f1 RELOCATION_MATCH CTCHeroStats::?OnSerialise@CTCHeroStats@@MAEXAAVCPersistContext@@_N@Z
+  0074d3e0 RELOCATION_MATCH std::vector::?erase@?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV3@0@Z
+  00783f00 RELOCATION_MATCH std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CIntelligentPointer<CThing> >, std::_Select1st<std::pair<unsigned __int64 const, CIntelligentPointer<CThing> > >, std::less<unsigned __int64 >, std::allocator<std::pair<unsigned __int64 const, CIntelligentPointer<CThing> > > >::?_M_insert@?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@2@0@Z
+  007a4210 RELOCATION_MATCH CCountedPointer<CTCWillLightning::CLightningBeam>::??0?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@QAE@PAVCLightningBeam@CTCWillLightning@@@Z
+  00802190 RELOCATION_MATCH std::map<EIdleStateGroup, long>::??A?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAEAAJABW4EIdleStateGroup@@@Z
+  00ad85d0 RELOCATION_MATCH std::vector<QuadricOptimiserInternals::COptimisedVertex, std::allocator<QuadricOptimiserInternals::COptimisedVertex>>::?_M_fill_insert@?$vector@VCOptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCOptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXPAVCOptimisedVertex@QuadricOptimiserInternals@@IABV34@@Z
+addr       parity           behav  name
+00507650   RELOCATION_MATCH PASS   LoadWorldFromBinaryFile
+0051b420   RELOCATION_MATCH PASS   __uninitialized_copy<CRegion*,CRegion*>
+00606300   WARN RELOC_NAME: ??$TransferVector@VCUIMiniMapMarker@CTCInventoryMap@@@CPersistContext@@QAEXPBDAAV?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@@Z -> 00619710 labelled 'CPersistContext::Transfer<CUIMiniMapMarker>'
+00606300   WARN RELOC_NAME: ??$TransferVector@VCUIRegionInfo@CTCInventoryMap@@@CPersistContext@@QAEXPBDAAV?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@@Z -> 006197d0 labelled 'CPersistContext::Transfer<CUIRegionInfo>'
+00606300   WARN RELOC_NAME: ??1?$_List_base@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@QAE@XZ -> 00615360 labelled '_global::StdList_Clear_00615360'
+00606300   RELOCATION_MATCH PASS   OnSerialise
+0076a990   RELOCATION_MATCH PASS   allocator<AttackParticleAndEndPoints> >*>
+00788f17   RELOCATION_MATCH PASS   pair<CIntelligentPointer<CThing>,long>*>
+007cb8b0   RELOCATION_MATCH PASS   OnSerialise
+0080e4e0   WARN STANDIN_LEAF ?erase@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@PAU32@0@Z (catalog std::vector<std::pair<CIntelligentPointer<CThing>, long>, std::allocator<std::pair<CIntelligentPointer<CThing>, long>>>::erase; names another function)
+0080e4e0   RELOCATION_MATCH PASS   erase
+00e247f0   RELOCATION_MATCH PASS   Init
+
+WINS: 8
+  00507650 RELOCATION_MATCH CWorldMap::?LoadWorldFromBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z
+  0051b420 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCRegion@@PAV1@@std@@YIPAVCRegion@@PAV1@00ABU__false_type@0@@Z
+  00606300 RELOCATION_MATCH CTCInventoryMap::?OnSerialise@CTCInventoryMap@@MAEXAAVCPersistContext@@_N@Z
+  0076a990 RELOCATION_MATCH std::??$__uninitialized_copy@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@PAV12@@std@@YIPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@PAV10@00ABU__false_type@0@@Z
+  00788f17 RELOCATION_MATCH std::??$__uninitialized_copy@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@PAU12@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@00ABU__false_type@0@@Z
+  007cb8b0 RELOCATION_MATCH CTCHeroReceiveItems::?OnSerialise@CTCHeroReceiveItems@@MAEXAAVCPersistContext@@_N@Z
+  0080e4e0 RELOCATION_MATCH std::vector::?erase@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@PAU32@0@Z
+  00e247f0 RELOCATION_MATCH NScript::CQR_EscortTraderScript::?Init@CQR_EscortTraderScript@NScript@@UAEXXZ
+addr       parity           behav  name
+0051a9d0   RELOCATION_MATCH PASS   fill<CRegion*,CRegion>
+0051ba50   RELOCATION_MATCH PASS   uninitialized_fill_n<CRegion*,unsigned int,CRegion>
+0065574c   RELOCATION_MATCH PASS   uninitialized_fill_n<CIntelligentPointer<CThing> *,unsigned int,CIntelligentPointer<CThing> >
+00775c60   RELOCATION_MATCH PASS   OnSerialise
+00788f42   RELOCATION_MATCH PASS   pair<CIntelligentPointer<CThing>,long> >
+007db2e0   RELOCATION_MATCH PASS   NewRound
+00a8b990   RELOCATION_MATCH PASS   InitialiseBones
+009e3560   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  0051a9d0 RELOCATION_MATCH std::??$fill@PAVCRegion@@V1@@std@@YIXPAVCRegion@@0ABV1@@Z
+  0051ba50 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCRegion@@IV1@@std@@YIPAVCRegion@@PAV1@IABV1@@Z
+  0065574c RELOCATION_MATCH std::??$uninitialized_fill_n@PAV?$CIntelligentPointer@VCThing@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@IABV1@@Z
+  00775c60 RELOCATION_MATCH CTCShop::?OnSerialise@CTCShop@@UAEXAAVCPersistContext@@_N@Z
+  00788f42 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@IU12@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@IABU10@ABU__false_type@0@@Z
+  007db2e0 RELOCATION_MATCH CTCTavernGameCardBlackjack::?NewRound@CTCTavernGameCardBlackjack@@UAEXXZ
+  00a8b990 RELOCATION_MATCH C3DMesh2::?InitialiseBones@C3DMesh2@@AAE_NABVC3DMeshFileSubMeshChunk@@@Z
+  009e3560 RELOCATION_MATCH CFontManager::??_GCFontManager@@UAEPAXI@Z

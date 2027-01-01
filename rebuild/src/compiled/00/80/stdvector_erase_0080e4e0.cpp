@@ -21,6 +21,7 @@ namespace std {
 template <class _T1, class _T2> struct pair {
     _T1 first;
     _T2 second;
+    pair& operator=(const pair& other);                  // 0x00788DF0 for pair<CIntelligentPointer<CThing>, long> (implicit; out of line in retail)
 };
 }
 
@@ -51,6 +52,30 @@ __declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _R
     }
     return __result;
 }
+// 0x00788F76 is size code (row source std_copy_00788f76.cpp); this erase 0x0080E4E0 is speed code.
+// Inline-budget: noinline on __copy -- the call in erase 0x0080E4E0; without it VC7.1 expands the one-call loop there and the row differs at 0xd (retail calls 0x00788F76).
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template <>
+inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+pair<CIntelligentPointer<CThing>, long>* __fastcall __copy(pair<CIntelligentPointer<CThing>, long>* __first,
+    pair<CIntelligentPointer<CThing>, long>* __last, pair<CIntelligentPointer<CThing>, long>* __result,
+    const random_access_iterator_tag&, ptrdiff_t*)
+{
+    for (ptrdiff_t __n = __last - __first; __n > 0; --__n) {
+        *__result = *__first;
+        ++__first;
+        ++__result;
+    }
+    return __result;
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 template <class _Tp>
 inline _Tp* __copy_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
 {

@@ -1,0 +1,7 @@
+??0__true_type@std@@QAE@XZ
+??A?$vector@JV?$allocator@J@std@@@std@@QAEAAJK@Z
+??ACResourcePageVector@@QAEAAUCResourcePage@@J@Z
+?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ
+?begin@CResourcePageVector@@QAEPAUCResourcePage@@XZ
+?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXJ@Z
+?size@?$vector@JV?$allocator@J@std@@@std@@QAEKXZ

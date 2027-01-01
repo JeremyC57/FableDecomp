@@ -1,0 +1,2 @@
+includer	009e3560	rebuild/src/compiled/00/9e/CFontManager_scalardeletingdestructor_009e3560.cpp	../src/compiled/00/9e/CFontManager_CFontManager_009e2e30.cpp	rebuild/src/compiled/00/9e/CFontManager_CFontManager_009e2e30.cpp	carried
+include_gate: 92 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 102 file(s)

@@ -24,21 +24,20 @@ class CCharString { public:
     bool IsEmpty() const { return PStringData == 0 || PStringData->Data.StringLength == 0; }
 };
 #include "engine/CCountedPointer.h"
-class CSymbolMap { public:
-    unsigned char Data[0x24];
-    CSymbolMap();                                        // 0x009E5200
-};
+#include "engine/CSymbolMap.h"                            // CSymbolMap() 0x009E5200; virtual destructor (RTTI base CBaseClassNonCopyable)
 class CBankFile { public:
-    virtual void v0();
+    virtual ~CBankFile();                                     // slot 0
     virtual void Open(const CCharString& name, long flags);   // slot 1
     void CreateSymbolMap(CSymbolMap& map, bool b) const;      // 0x009CC530
 };
 class CFontDataBank : public CBankFile { public:
     unsigned char Data[0x12c];
+    virtual ~CFontDataBank();                            // 0x00A63680, slot 0
     CFontDataBank();                                     // 0x00A63630
 };
 class CStreamingFontDataBank : public CBankFile { public:
     unsigned char Data[0x18c];
+    virtual ~CStreamingFontDataBank();                   // 0x00A5F3A0, slot 0
     CStreamingFontDataBank();                            // 0x00A5F290
     void InitStreamingEntry(CSymbolMap& map);            // 0x00A5EF50
 };

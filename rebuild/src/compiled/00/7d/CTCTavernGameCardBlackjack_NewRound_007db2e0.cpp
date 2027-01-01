@@ -21,6 +21,7 @@
 #define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF
 #define FABLE_RETAIL_CTHINGOBJECT
 #define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_NEWROUND
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // vector::operator= declared: __copy (0x007DC650) assigns each hand through 0x007DC3F0, not word by word
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
 #include "stlport/fable_containers.h"

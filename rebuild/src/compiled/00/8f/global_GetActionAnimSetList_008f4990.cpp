@@ -1,5 +1,5 @@
 // GetActionAnimSetList(vector<CAnimSet*>& anim_set_list, CThingCreatureBase& creature, long action) -- collect the creature's anim sets playing the given action: for a combination anim every combination set (type 1) whose first anim is the action, otherwise the main anim set when it plays the action as a type-1 set
-// Leaf: ?GetActionAnimSetList@
+// Leaf: ?GetActionAnimSetList@?A0x12e81ffb@@YIXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@AAVCThingCreatureBase@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F4990, 272 bytes incl. int3 padding, /Gr `__fastcall` (list in ecx,
 //   creature in edx, action on the stack), `ret 4`.
 // Identity: FableWin/Ego_r PDB, anonymous namespace (two TUs carry a copy):
@@ -19,76 +19,11 @@
 //   GetAllCombinationAnimsFromType(1, ...) and walked with a named `CAnimSet*` (address taken by push_back, homed in the
 //   dead `action` slot, which the __true_type temporary shares); else the main anim set by address.
 #include "fable_compiler.h"
-extern "C" void* __cdecl malloc(unsigned int size);
-extern "C" void __cdecl free(void* p);                      // 0x00BFEA14
-
-inline void* operator new(unsigned int, void* where) { return where; }
-
-namespace std {
-
-struct __true_type { __true_type() { } };
-
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
-};
-
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class vector {
-public:
-    typedef _Tp* iterator;
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-
-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~vector() { _Alloc().deallocate(_M_start, _M_end_of_storage - _M_start); }
-    iterator begin() { return _M_start; }
-    iterator end() { return _M_finish; }
-protected:
-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __true_type&, unsigned int __fill_len, bool __atend);   // 0x0066C3F0
-public:
-    void push_back(const _Tp& __x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) _Tp(__x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, __x, __true_type(), 1UL, true);
-    }
-};
-
-// Same-TU stand-in body (the real one, 0x0066C3F0, is a COMDAT of another TU): VC7.1 uses what it learns from it.
-#pragma auto_inline(off)
-template <class _Tp, class _Alloc>
-__declspec(noinline) void vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* __position, const _Tp& __x, const __true_type&,
-                                                                  unsigned int __fill_len, bool __atend)
-{
-    unsigned int __old_size = (unsigned int)(_M_finish - _M_start);
-    unsigned int __len = __old_size + (__old_size < __fill_len ? __fill_len : __old_size);
-    _Tp* __new_start = (_Tp*)malloc(__len * sizeof(_Tp));
-    _Tp* __new_finish = __new_start;
-    for (_Tp* __p = _M_start; __p != __position; ++__p, ++__new_finish)
-        *__new_finish = *__p;
-    for (; __fill_len > 0; --__fill_len, ++__new_finish)
-        *__new_finish = __x;
-    if (!__atend)
-        for (_Tp* __q = __position; __q != _M_finish; ++__q, ++__new_finish)
-            *__new_finish = *__q;
-    _M_start = __new_start;
-    _M_finish = __new_finish;
-    _M_end_of_storage = __new_start + __len;
-}
-#pragma auto_inline(on)
-
-} // namespace std
+#include "stlport/fable_containers.h"
 
 class CTCBase;
 
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
 template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:                                      // CVectorMap<ETCInterfaceType, CTCBase*> {first, last}
@@ -105,7 +40,7 @@ public:
     std::vector<short>   Anims;                             // +0x04
     unsigned char        _pad10[0x50 - 0x10];
     unsigned char        Type;                              // +0x50
-    long GetAnimIndex() const { return Anims._M_start[0]; }
+    long GetAnimIndex() const { return Anims[0]; }
     long GetType() const { return Type; }
 };
 

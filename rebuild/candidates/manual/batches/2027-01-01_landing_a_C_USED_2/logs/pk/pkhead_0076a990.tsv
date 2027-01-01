@@ -1,0 +1,26 @@
+# leaf ??$__uninitialized_copy@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@PAV12@@std@@YIPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@PAV10@00ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@UAttackParticleAndEndPoints@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAUAttackParticleAndEndPoints@@U1@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@UAttackParticleAndEndPoints@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@UAttackParticleAndEndPoints@@@std@@QAEPAUAttackParticleAndEndPoints@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@UAttackParticleAndEndPoints@@@std@@QAEXPAUAttackParticleAndEndPoints@@I@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0BasicParticleAndEndPoints@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1BasicParticleAndEndPoints@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CBaseIntelligentPointer@@QAE@ABV0@@Z
+NEQ	NEQ	00a01c50	c	pickany	30	72	n	y	??_GCBaseIntelligentPointer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?get_allocator@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QBE?AV?$allocator@UAttackParticleAndEndPoints@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAUAttackParticleAndEndPoints@@U1@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@ABV?$allocator@UAttackParticleAndEndPoints@@@1@PAUAttackParticleAndEndPoints@@@Z
+NEQ_AMBIG	NEQ	004a9730	b,c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG	NEQ	006a2ba0	c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??0?$_Vector_base@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@IABV?$allocator@UAttackParticleAndEndPoints@@@1@@Z
+NEQ	NEQ	00769040	b,c	pickany	65	79	n	n	??0AttackParticleAndEndPoints@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??$_Construct@UAttackParticleAndEndPoints@@U1@@std@@YIXPAUAttackParticleAndEndPoints@@ABU1@@Z
+NEQ	NEQ	007698c0	a2,b,c	pickany	90	106	n	y	??$__uninitialized_copy@PBUAttackParticleAndEndPoints@@PAU1@@std@@YIPAUAttackParticleAndEndPoints@@PBU1@0PAU1@ABU__false_type@0@@Z
+EQ	EQ	0076a030	a,b	pickany	104	104	y	y	??0?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Construct@V?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@V12@@std@@YIXPAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@0@ABV10@@Z

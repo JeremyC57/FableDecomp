@@ -1,0 +1,11 @@
+??0?$allocator@PAVCAnimSet@@@std@@QAE@XZ
+??0?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@XZ
+??0__true_type@std@@QAE@XZ
+??1?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@XZ
+?GetAnimIndex@CAnimSet@@QBEJXZ
+?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+?GetType@CAnimSet@@QBEJXZ
+?HasTC@CThing@@QBE_NJ@Z
+?begin@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAEPAPAVCAnimSet@@XZ
+?deallocate@?$allocator@PAVCAnimSet@@@std@@QAEXPAPAVCAnimSet@@I@Z
+?end@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAEPAPAVCAnimSet@@XZ

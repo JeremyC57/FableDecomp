@@ -1,0 +1,13 @@
+??0__false_type@std@@QAE@XZ
+??A?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEABVCWideString@@K@Z
+??ACIdVector@@QBEABW4ERegionId@@K@Z
+?_M_insert_overflow@CIdVector@@QAEXPAW4ERegionId@@ABW42@K@Z
+?clear@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXXZ
+?clear@CIdVector@@QAEXXZ
+?copy@CIdVector@@SAPAW4ERegionId@@PAW42@00@Z
+?erase@CIdVector@@QAEXPAW4ERegionId@@0@Z
+?max_ref@CIdVector@@SAABKABK0@Z
+?push_back@CIdVector@@QAEXABW4ERegionId@@@Z
+?size@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEKXZ
+?size@CIdVector@@QBEKXZ
+?uninitialized_copy@CIdVector@@SAPAW4ERegionId@@PAW42@00@Z

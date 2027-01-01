@@ -1,0 +1,23 @@
+# leaf ?DeallocateUnusedMemory@?$CArray@E@@QAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?capacity@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@E@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@E@std@@QAEXPAEI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@E@std@@QAE@ABV01@@Z
+NEQ	NEQ	009b3630	a,b,c	pickany	44	458	y	y	??$_M_range_insert@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1ABUforward_iterator_tag@1@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$swap@PAE@std@@YAXAAPAE0@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@E@std@@QAEPAEI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?swap@?$vector@EV?$allocator@E@std@@@std@@QAEXAAV12@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAEEV?$allocator@E@std@@@std@@QAE@ABV?$allocator@E@1@PAE@Z
+NEQ	NEQ	009b4e20	a,b,c	pickany	106	140	y	y	?reserve@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@ABV?$allocator@E@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@E@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV?$allocator@E@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@E@@QAE@XZ

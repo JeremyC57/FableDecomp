@@ -13,12 +13,27 @@
 //   the same three template arguments. Descriptive by library: neither PDB names this instance (both are Dinkumware builds).
 // Shape: the header's out-of-line __uninitialized_fill_n (FABLE_RETAIL_STLP_UNINIT_OUTOFLINE: visible body, kept out of line) so
 //   VC7.1 knows the empty tag is never read and homes it in a dead argument slot.
-#pragma optimize("s", on)
 #define FABLE_RETAIL_STLP_UNINIT_OUTOFLINE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY   // 0x004AA030 as in Fable.exe
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN   // as the home rows 0x004AA190 / 0x004AA030
+#define FABLE_RETAIL_CTHING
+#include "engine/CThing.h"
 #include "stlport/fable_containers.h"
-class CThing;
 #include "engine/CIntelligentPointer.h"
 
+// This forwarder is size-built in Fable.exe; the callees 0x004AA190 / 0x004AA030 / 0x004A9710 are speed code (the mode at the end of this unit).
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+namespace std {
+template<> inline CIntelligentPointer<CThing>* uninitialized_fill_n(CIntelligentPointer<CThing>* first, unsigned int n, const CIntelligentPointer<CThing>& x)
+{
+    return __uninitialized_fill_n(first, n, x, __false_type());
+}
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 template CIntelligentPointer<CThing>* std::uninitialized_fill_n(CIntelligentPointer<CThing>* first, unsigned int n,
     const CIntelligentPointer<CThing>& x);

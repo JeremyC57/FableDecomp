@@ -1,5 +1,6 @@
 // CTCInventoryMap::OnSerialise(CPersistContext &,bool) -- transfer the inventory map persistence state.
 // Leaf: ?OnSerialise@CTCInventoryMap@@MAEXAAVCPersistContext@@_N@Z
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26   // 0x00412330 calls the __fastcall copy 0x0040DD60
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCLASS
@@ -33,6 +34,16 @@
 #include "engine/CPlayerManager.h"
 #include "fable_game.h"
 #include "engine/CWorld.h"
+namespace std {
+// Inline-budget: FABLE_FORCEINLINE (STLport text, as in row 0x0047FE83) -- vector<CCharString>::_M_insert_overflow 0x00433530 expands this copy, 0x00412330 (CWideString) calls its own.
+template<> FABLE_FORCEINLINE CCharString* FABLE_FASTCALL __uninitialized_copy(CCharString* first, CCharString* last, CCharString* result, const __false_type&)
+{
+    CCharString* cur = result;
+    for (; first != last; ++first, ++cur)
+        _Construct(&*cur, *first);
+    return cur;
+}
+}
 
 #pragma auto_inline(off)
 // inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).

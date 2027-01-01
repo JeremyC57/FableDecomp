@@ -1,3 +1,4 @@
+// Leaf: ?Copy@CTCInventoryMap@@UAEXABVCTCBase@@@Z
 // CTCInventoryMap::Copy(const CTCBase& other) -- copies the map state from another map component: empties the three name lists and the id list, appends every entry of the other map's lists in order, then runs the base CTCBase::Copy
 // Naming wave 26 (family vws): the vector is STLport 4.6 std::vector<CWideString, allocator<CWideString> >; its grow-insert 0x00412330
 //   is the protected ?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_type@2@I_N@Z
@@ -8,60 +9,15 @@
 //   inline STLport growth), CTCBase::Copy(const CTCBase&) 0x006868D0.
 // Shape: the id list's push_back and _M_insert_overflow are `__forceinline` (STLport loops: null-checked placement,
 //   `max(size, 1)` by reference, a separate uninitialized_copy helper whose result is the new finish); the CWideString
-//   overflow 0x00412330 needs a same-TU noinline stand-in reading x only, so the empty `__false_type()` tag lands on the
-//   live `other` argument slot as in retail (otherwise a 0x14 frame).
+//   lists are the shared STLport vector: with the real 0x00412330 visible the empty `__false_type()` tag lands on the live `other`
+//   argument slot as in retail.
 // Layout: local view -- three vector<CWideString> at +0x150 / +0x15C / +0x168 and a 4-byte-element id vector at +0x174
 //   (12-byte STLport vectors).
-#include "fable_compiler.h"
-extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
-extern "C" void __cdecl free(void* block);           // 0x00BFEA14
-inline void* operator new(unsigned int, void* where) { return where; }
-class CWideString { public:
-    void* PStringData;
-    CWideString(const CWideString& other);           // 0x0099B720
-};
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-struct __false_type { __false_type() { } };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector { // retail STLport vector<CWideString> (12 bytes)
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    unsigned long size() const { return _M_finish - _M_start; }
-    const _Tp& operator[](unsigned long n) const { return _M_start[n]; }
-    _Tp* erase(_Tp* first, _Tp* last);   // 0x00412450
-    void clear() { erase(_M_start, _M_finish); }
-protected:
-    void _M_insert_overflow(_Tp* pos, const _Tp& x, const __false_type& tag,
-                            unsigned int fillLength, bool atEnd);   // 0x00412330
-public:
-    void push_back(const _Tp& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            if (_M_finish)
-                new (_M_finish) _Tp(x);
-            ++_M_finish;
-        } else {
-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
-        }
-    }
-};
-}
-
-void* FindRef_CWideStringVector__M_insert_overflow_0();   // stand-in callee of the stand-in body below
-// Same-TU stand-in body for vector<CWideString>::_M_insert_overflow 0x00412330 (out of line in retail): it reads the value
-// only through its const reference and never touches the empty tag.
-#pragma auto_inline(off)
-template <class _Tp, class _Alloc>
-__declspec(noinline) void std::vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* pos, const _Tp& x, const std::__false_type& tag, unsigned int fillLength, bool atEnd)
-{
-    void* p = FindRef_CWideStringVector__M_insert_overflow_0();
-    if (*(void**)&x != p)
-        return;
-    _M_finish = pos;
-}
-#pragma auto_inline(on)
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26   // 0x0040DD60 takes first / last in ecx / edx
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 enum ERegionId { ERegionId_Force32 = 0x7fffffff };
 struct CIdVector {                                   // STLport vector of a 4-byte enum (non-trivial traits: loops)
     ERegionId* _M_start;

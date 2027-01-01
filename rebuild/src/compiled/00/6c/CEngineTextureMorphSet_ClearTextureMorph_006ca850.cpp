@@ -11,8 +11,8 @@
 // Shape: `for (it = Morphs.begin(); it != Morphs.end(); ) if (it->OriginalTextureIndex == index) it = Morphs.erase(it);
 //   else ++it;` with STLport 4.6 erase(iterator) inline (`if (pos + 1 != end()) __copy_ptrs(pos + 1, finish, pos,
 //   __false_type()); --finish; _Destroy(finish); return pos;`): VC7.1 strength-reduces pos + 1 into ebx beside edi,
-//   the empty random_access_iterator_tag lands on the (live) index argument slot -- which needs the same-TU noinline
-//   __copy stand-in that never touches the tag -- and ~CEngineTextureMorph is the Blends vector's free.
+//   the empty random_access_iterator_tag lands on the (live) index argument slot -- which needs the body of
+//   __copy (STLport's, equal to 0x006CB200) in view: it never touches the tag -- and ~CEngineTextureMorph is the Blends vector's free.
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 
 namespace std {
@@ -30,7 +30,7 @@ template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first,
         _Destroy(&*__first);
 }
 
-// Same-TU stand-in for the out-of-line forward copy 0x006CB200 (its own row): never touches the tag.
+// The out-of-line forward copy 0x006CB200 (its own row), STLport's text: never touches the tag.
 #pragma auto_inline(off)
 template <class _RandomAccessIter, class _OutputIter, class _Distance>
 __declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
@@ -78,6 +78,7 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vect
 public:
     typedef _Tp* iterator;
     ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+    vector<_Tp, _Alloc>& operator=(const vector<_Tp, _Alloc>& __x);   // 0x006CADE0 for CCompositeBlendDesc, called by __copy 0x006CB200
     iterator begin() { return this->_M_start; }
     iterator end() { return this->_M_finish; }
     iterator erase(iterator __position)

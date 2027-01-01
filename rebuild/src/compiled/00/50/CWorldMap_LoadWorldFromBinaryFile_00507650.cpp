@@ -38,6 +38,9 @@
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CREGION_ASSIGN   // 0x00519B80 as in Fable.exe
+#define FABLE_RETAIL_CTBASESINGLETON_INLINE_DTOR_PASS32   // 0x004360F0 as in Fable.exe
+// Inline-budget: FABLE_RETAIL_CTBASESINGLETON_INLINE_DTOR_PASS32 (shared header) -- the copy of 0x004360F0 has the bytes of its home with it
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "engine/CAFile.h"
@@ -48,6 +51,10 @@
 #include "engine/CRegion.h"
 #include "engine/CWorldMap.h"
 #include "engine/CEngineManager.h"
+
+namespace std {   // declared only: Fable.exe calls it out of line
+template<> void vector<CRegion>::_M_fill_insert(CRegion*, size_type, const CRegion&);                                 // 0x0051D0A0
+}
 
 void CWorldMap::LoadWorldFromBinaryFile(CWideString& filename)
 {

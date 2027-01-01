@@ -3,6 +3,7 @@
 // Leaf: ?InitialiseBones@C3DMesh2@@AAE_NABVC3DMeshFileSubMeshChunk@@@Z
 // Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A8B990, 1624 bytes, thiscall `ret 4`, returns bool, no EH frame.
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHUNKEDFILECHUNK
 #define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
@@ -43,6 +44,7 @@
 #include "engine/C3DMeshFileBoneChunk.h"
 #include "engine/CMovableResourceMemoryPool.h"
 #include "engine/CMemoryDataOutputStream.h"
+#include "stlport/fable_vector_ccharstring_grow_speed.h"   // vector<CCharString>::_M_insert_overflow as 0x00433530
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);
 #pragma intrinsic(memcpy)
 

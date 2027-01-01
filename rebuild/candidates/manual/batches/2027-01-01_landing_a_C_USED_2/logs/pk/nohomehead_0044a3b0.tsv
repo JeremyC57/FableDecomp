@@ -1,0 +1,9 @@
+??0?$_STLP_alloc_proxy@PAPAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAE@ABV?$allocator@PAVCPlayer@@@1@PAPAVCPlayer@@@Z
+??0?$_STLP_alloc_proxy@PAVCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z
+??0?$_Vector_base@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAE@ABV?$allocator@PAVCPlayer@@@1@@Z
+??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z
+??0?$allocator@PAVCPlayer@@@std@@QAE@XZ
+??0?$allocator@VCCharString@@@std@@QAE@XZ
+??0?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAE@XZ
+??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+??0__false_type@std@@QAE@XZ

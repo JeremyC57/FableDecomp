@@ -1,0 +1,11 @@
+??$GetTC@VCTCThingOwner@@@CThing@@QAEPAVCTCThingOwner@@J@Z
+??0?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+??0__true_type@std@@QAE@XZ
+??1?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+??A?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEAAPAVCThing@@K@Z
+?GFRandom@@YAKKPAK@Z
+?HasTC@CThing@@QBEKJ@Z
+?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+?IS_THING_ALIVE@@YA_NPBVCThing@@@Z
+?empty@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBE_NXZ
+?size@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBEKXZ

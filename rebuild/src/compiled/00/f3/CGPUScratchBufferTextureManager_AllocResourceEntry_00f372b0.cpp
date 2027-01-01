@@ -16,53 +16,16 @@
 // list's inline push_back (overflow helper with the __true_type tag in the dead `page` slot).
 
 #include "engine/CPixelFormat.h"
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // vector<CResourceEntry>: 0x00F385A0
+#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // push_back as its home 0x00485FF3
+#include "stlport/fable_containers.h"   // vector<long>: _M_insert_overflow 0x00440990
 
 class CTexture;
 class CSurface;
 class C2DExtentsI { public: long Width; long Height; };
 
-inline void* operator new(unsigned int, void* where) { return where; }
-
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-struct __true_type { __true_type() {} };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // STLport 4.6 vector, 12 bytes
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    _Tp* begin() const { return _M_start; }
-    unsigned long size() const { return _M_finish - _M_start; }
-    _Tp& operator[](unsigned long n) { return *(begin() + n); }
-    void pop_back() { --_M_finish; }
-    void resize(unsigned int newSize, const _Tp& value);    // 0x00F385A0 (vector<CResourceEntry>)
-protected:
-    void _M_insert_overflow(_Tp* position, const _Tp& x, const __true_type&, unsigned int fillLength, bool atEnd);   // 0x00440990 (vector<long>)
-public:
-    void push_back(const _Tp& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) _Tp(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
-}
 template <class T> class CArray : public std::vector<T, std::allocator<T> > { public: };   // Fable's CArray (Ego_r.pdb member type)
-void* GrowVectorStorage_s7(void* vector, unsigned long count);
-#pragma auto_inline(off)
-// Same-TU body of the vector growth template (_M_insert_overflow, instantiated in retail's TU): reads the value through its const
-// reference into the new storage and never touches the empty tag (the landed push_back idiom).
-template <class T, class _Alloc>
-__declspec(noinline) void std::vector<T, _Alloc>::_M_insert_overflow(T* position, const T& x, const __true_type& p2, unsigned int fillLength, bool atEnd)
-{
-    T* p = (T*)GrowVectorStorage_s7(this, fillLength);
-    if (p)
-        *p = x;
-    
-}
-#pragma auto_inline(on)
 
 struct CPixelFormatDefault : CPixelFormat {
     CPixelFormatDefault() { FormatIndex = -1; }

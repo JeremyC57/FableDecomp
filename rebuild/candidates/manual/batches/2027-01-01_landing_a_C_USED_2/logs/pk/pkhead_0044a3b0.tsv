@@ -1,0 +1,14 @@
+# leaf ??0CPlayerManager@@QAE@AAVCMainGameComponent@@ABVCGameDefinitionManager@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NEQ	NEQ	00433530	a,a2,b	strong	60	316	y	y	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z
+EQ	EQ	0044bff0	b	pickany	59	59	n	n	?push_back@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCCharString@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCPlayer@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAE@ABV?$allocator@PAVCPlayer@@@1@PAPAVCPlayer@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAE@ABV?$allocator@PAVCPlayer@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAE@XZ
+EQ	EQ	0044c030	b,c	pickany	30	30	n	y	??_GCPlayerManager@@UAEPAXI@Z

@@ -1,230 +1,62 @@
-// Behaviour test for 0x00666B50: the reconstructed body (pragmas stripped) driven through recording stubs.
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <new>
-#ifndef _MSC_VER
-#define __cdecl
-#define __fastcall
-#define __forceinline inline
-#endif
-// CThingCreatureBase::GetAppropriateCombatAnimationFromList(const vector<CAnimationDef*>& anims) -- with a combat-animation component (interface 0x30) let it choose; otherwise a world-random pick among the animations whose combat stance matches the creature's (stance 2 accepts all), falling back to any of the list; -1 for an empty list
-// Leaf: GetAppropriateCombatAnimationFromList
-// Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x004365B0 (const copy), the component's selector @ 0x007345D0,
-// the animation's info getter @ 0x00669CB0 (out pointer), vector<long> grow @ 0x00440990, CThing::GetWorld @ 0x004C7AB0,
-// CWorld::GetPRandomSeed @ 0x0049D810, GFROR13 @ 0x00497890 (__fastcall), free @ 0x00BFEA14.
-// Layout: retail CThing interface bitset +0x20 (0x30 = word +0x24 bit 16), CVectorMap +0x44; the creature's combat stance
-// +0x138 (descriptive); the animation info's stance +0x08.
-// Shape: the component lookup is the const out-parameter __forceinline GetInterface in its own scope (its key shares the frame
-// word with the loop index); the vector<long> grow template gets a same-TU auto_inline(off) body that does not leak the vector
-// (so `last` stays in esi), push_back keeps `last` in a local; the info out-pointer lands in the dead `anims` argument slot by
-// itself; the range helper is the ternary `range ? seed % range : 0` (the if/return form puts the zero arm first).
-#include <new>
-extern "C" void __cdecl free(void* block);      // 0x00BFEA14
-extern unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
-
-inline unsigned long WorldRandomRange(unsigned long& seed, unsigned long range)
+// Behaviour test for 0x00666B50, CThingCreatureBase::GetAppropriateCombatAnimationFromList: the combat component chooses; without one a random place among the animations that fit the hand, or among all. Runs the row's object.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(const void* object, int offset) { return *(T*)((char*)object + offset); }
+static unsigned int g_random = 1;
+static int Random(int n) { g_random = g_random * 1103515245u + 12345u; return (int)((g_random >> 12) % (unsigned int)n); }
+static char g_heap[0x40000]; static unsigned int g_top; static int g_on, g_mallocs, g_frees, g_refuse;      // the heap of the function: every block filled, every block given back once; g_refuse: how many requests go through before one is refused (-1: none)
+extern "C" void* __cdecl malloc(unsigned int size) { if (g_on && g_refuse >= 0 && g_refuse-- == 0) return 0; char* p = g_heap + g_top + 8; g_top += (size + 23) & ~7u; if (g_top > sizeof g_heap) exit(3); *(unsigned int*)(p - 8) = 0x600D; *(unsigned int*)(p - 4) = size; memset(p, 0x5B, size + 8); if (g_on) ++g_mallocs; return p; }
+extern "C" void __cdecl free(void* p) { if (!g_on || !p) return; CHECK(((unsigned int*)p)[-2] == 0x600D); ((unsigned int*)p)[-2] = 0xDEAD; ++g_frees; }
+static unsigned int SizeOf(const void* p) { return p && ((unsigned int*)p)[-2] == 0x600D ? ((unsigned int*)p)[-1] : 0; }      // the size of a block that is in use
+static bool EndIsClean(const void* p) { return At<unsigned int>(p, SizeOf(p)) == 0x5B5B5B5B; }
+void* __cdecl operator new(unsigned int size) { return malloc(size); }
+void __cdecl operator delete(void* p) { free(p); }
+static unsigned int g_bottom; static void FreshHeap() { if (!g_bottom) g_bottom = g_top + 0x4000; g_top = g_bottom; g_mallocs = g_frees = 0; g_refuse = -1; g_on = 1; }
+static void HeapIsEmpty() { g_on = 0; CHECK(g_mallocs == g_frees); }
+struct Vec { char* First; char* Last; char* End; };
+// the growth of a vector of four-byte values, called by itself: room for twice the size (or size + n), the old block freed once, the order kept; n values, the value may stand in the old block
+extern "C" void __fastcall Grow(Vec* self, void*, int* place, const int* x, const void* tag, unsigned int n, bool end);
+static void GrowthTest()
 {
-    seed = seed * 0x24A1 + 0x24DF;
-    seed = GFROR13(seed);
-    return range ? seed % range : 0;
-}
-
-struct SScalarTag { SScalarTag() { } };
-template <class T> FABLE_FORCEINLINE void Construct(T* p, const T& value) { new (p) T(value); }
-struct CLongVector {
-    long* first;
-    long* last;
-    long* end;
-    CLongVector() : first(0), last(0), end(0) { }
-    ~CLongVector() { if (first) free(first); }
-    bool empty() const { return first == last; }
-    long size() const { return last - first; }
-    void InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00440990
-    void push_back(const long& value)
-    {
-        long* finish = last;
-        if (finish != end) {
-            Construct(finish, value);
-            last = finish + 1;
-        }
-        else
-            InsertGrow(last, value, SScalarTag(), 1, true);
+    for (int turn = 0; turn < 3000; ++turn) {
+        int size = Random(9), at = Random(size + 1), n = Random(5), key[16], i, len = size + (size > n ? size : n); bool end = at == size && Random(2); FreshHeap();
+        int* c = size || Random(2) ? (int*)malloc(4 * size + 4 * Random(2)) : 0, other = Random(100000); for (i = 0; i < size; ++i) c[i] = key[i] = Random(100000);
+        const int* x = &other; if (size && Random(3) == 0) x = c + Random(size); int k = *x; Vec v = { (char*)c, (char*)(c + size), (char*)(c + size) }; int before = g_frees;
+        Grow(&v, 0, c + at, x, 0, n, end); int* d = (int*)v.First; for (i = size - 1; i >= at; --i) key[i + n] = key[i]; for (i = at; i < at + n; ++i) key[i] = k; size += n;
+        CHECK(g_frees == before + (c != 0) && (!c || d != c) && v.Last == (char*)(d + size) && v.End == (char*)(d + len) && SizeOf(d) == 4 * (unsigned)len && (!d || EndIsClean(d)));
+        if (v.Last == (char*)(d + size) && d) for (i = 0; i < size; ++i) CHECK(d[i] == key[i]); free(d); HeapIsEmpty();
     }
-};
-
-void* GrowLongVector_00440990(unsigned long count);
- void CLongVector::InsertGrow(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail)
-{
-    long size = last - first;
-    long* p = (long*)GrowLongVector_00440990((size + count) * 2);
-    for (long i = 0; i < size; ++i)
-        p[i] = first[i];
-    p[size] = value;
-    if (first)
-        free(first);
-    first = p;
-    last = p + size + count;
-    end = p + (size + count) * 2;
 }
-
-struct SCombatAnimInfo {
-    unsigned char _pad00[8];
-    long Stance;                                // +0x08
-};
-struct CAnimationDef {
-    void GetCombatInfo(const SCombatAnimInfo** out) const;   // 0x00669CB0
-};
-struct CAnimationDefVector {
-    CAnimationDef** first;
-    CAnimationDef** last;
-    CAnimationDef** end;
-    bool empty() const { return first == last; }
-    long size() const { return last - first; }
-};
-
-class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    const SEntry* LowerBound(const long* type) const;   // 0x004365B0
-};
-struct CTCCombatAnimations {
-    long SelectAnimation(const CAnimationDefVector& anims);   // 0x007345D0
-};
-class CWorld { public:
-    unsigned long* GetPRandomSeed();            // 0x0049D810
-};
-
-class CThing { public:
-    unsigned char _pad00[0x20];
-    unsigned long UsingComponents[9];           // +0x20
-    CInterfaceMap Components;                   // +0x44
-    CWorld* GetWorld();                         // 0x004C7AB0
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
-    {
-        if (UsingComponents[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            const CInterfaceMap* map = &Components;
-            const CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-};
-
-class CThingCreatureBase : public CThing {
-public:
-    unsigned char _pad4c[0x138 - 0x4c];
-    long CombatStance;                          // +0x138
-    long GetAppropriateCombatAnimationFromList(const CAnimationDefVector& anims);
-};
-
-long CThingCreatureBase::GetAppropriateCombatAnimationFromList(const CAnimationDefVector& anims)
-{
-    {
-        CTCCombatAnimations* combat;
-        if (GetInterface(&combat, 0x30))
-            return combat->SelectAnimation(anims);
-    }
-    CLongVector indices;
-    long index = 0;
-    for (CAnimationDef** it = anims.first; it != anims.last; ++it, ++index) {
-        const SCombatAnimInfo* info;
-        (*it)->GetCombatInfo(&info);
-        if (info->Stance == CombatStance || CombatStance == 2)
-            indices.push_back(index);
-    }
-    if (!indices.empty()) {
-        long count = indices.size();
-        unsigned long* seed = GetWorld()->GetPRandomSeed();
-        return WorldRandomRange(*seed, count);
-    }
-    if (!anims.empty()) {
-        long count = anims.size();
-        unsigned long* seed = GetWorld()->GetPRandomSeed();
-        return WorldRandomRange(*seed, count);
-    }
-    return -1;
-}
-
-// ---- recording stubs ----
-static unsigned long g_seed = 0;
-unsigned long __fastcall GFROR13(unsigned long value) { unsigned long v = value & 0xffffffffUL; return ((v >> 13) | (v << 19)) & 0xffffffffUL; }
-static unsigned long g_seedCell = 0;
-unsigned long* CWorld::GetPRandomSeed() { return &g_seedCell; }
-static CWorld g_world;
-CWorld* CThing::GetWorld() { return &g_world; }
-void* GrowLongVector_00440990(unsigned long count)
-{
-    return malloc(count * sizeof(long));
-}
-const CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) const
-{
-    const SEntry* it = first;
-    while (it != last && it->type < *type) ++it;
-    return it;
-}
-static long g_selected = 0;
-long CTCCombatAnimations::SelectAnimation(const CAnimationDefVector& anims) { g_selected = anims.size(); return 77; }
-static SCombatAnimInfo g_infos[8];
-static CAnimationDef g_defs[8];
-void CAnimationDef::GetCombatInfo(const SCombatAnimInfo** out) const { *out = &g_infos[this - g_defs]; }
-
-static unsigned long Expected(unsigned long seed, unsigned long range)
-{
-    seed = (seed * 0x24A1 + 0x24DF) & 0xffffffffUL;
-    seed = ((seed >> 13) | (seed << 19)) & 0xffffffffUL;
-    return range ? seed % range : 0;
-}
-
+static int Length(const Vec* v) { return (v->Last - v->First) / 4; }
+struct Entry { int Kind; void* Part; }; struct Part { void* Table; int Count, Hand; }; static Part g_parts[12]; static char g_creature[0x140], g_combat[4], g_world[4]; static unsigned long g_seed; static Entry g_map[3]; static int g_answers;
+extern "C" const Entry* __fastcall Lower(const Vec* map, void*, const int* kind) { CHECK(map == &At<Vec>(g_creature, 0x44) && *kind == 0x30); const Entry* e = (Entry*)map->First; while (e != (Entry*)map->Last && e->Kind < *kind) ++e; return e; }
+#pragma comment(linker, "/alternatename:?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z=@Lower@12")
+extern "C" int __fastcall Combat(void* combat, void*, const Vec*) { CHECK(combat == g_combat); ++g_answers; return 4711; }
+#pragma comment(linker, "/alternatename:?GetAppropriateCombatAnimationFromList@CTCCombat@@QBEJABV?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@@Z=@Combat@12")
+class CAnimComponentCombatHandedness; class CAnimationEntry { public: template<class T> void GetComponent(const T** out) const; };      // 0x00669CB0
+template<> void CAnimationEntry::GetComponent<CAnimComponentCombatHandedness>(const CAnimComponentCombatHandedness** out) const { *(const Part**)out = &g_parts[*(const int*)this]; }
+extern "C" void* __fastcall World(void* thing) { CHECK(thing == g_creature); return g_world; }
+#pragma comment(linker, "/alternatename:?PeekWorld@CThing@@IBEABVCWorld@@XZ=@World@4")
+extern "C" unsigned long* __fastcall Seed(void* world) { CHECK(world == g_world); return &g_seed; }
+#pragma comment(linker, "/alternatename:?GetWorldSeed@CWorld@@QBEPAKXZ=@Seed@4")
+extern "C" unsigned long __fastcall Turn13(unsigned long x) { return x >> 13 | x << 19; }
+#pragma comment(linker, "/alternatename:?GFROR13@@YIJK@Z=@Turn13@4")
+extern "C" int __fastcall Function(const void* self, void*, const Vec* animations);
+#pragma comment(linker, "/alternatename:@Function@12=?GetAppropriateCombatAnimationFromList@CThingCreatureBase@@QBEJABV?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@@Z")
+#pragma comment(linker, "/alternatename:@Grow@28=?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z")
 int main()
 {
-    static CThingCreatureBase creature;
-    static CTCCombatAnimations combat;
-    static CInterfaceMap::SEntry entries[1];
-    static CAnimationDef* list[8];
-    entries[0].type = 0x30; entries[0].component = (CTCBase*)&combat;
-    creature.Components.first = entries; creature.Components.last = entries + 1;
-    for (int i = 0; i < 8; ++i) list[i] = &g_defs[i];
-    CAnimationDefVector anims;
-    anims.first = list; anims.last = list + 5; anims.end = list + 8;
-    bool ok = true;
-
-    // component present: delegated
-    creature.UsingComponents[1] = 1UL << 16;
-    ok = ok && creature.GetAppropriateCombatAnimationFromList(anims) == 77 && g_selected == 5;
-
-    // stance match: 2 of 5 match -> random index within [0, 2)
-    creature.UsingComponents[1] = 0;
-    creature.CombatStance = 4;
-    g_infos[1].Stance = 4; g_infos[3].Stance = 4;
-    g_seedCell = 12345;
-    long r = creature.GetAppropriateCombatAnimationFromList(anims);
-    ok = ok && r == (long)Expected(12345, 2) && g_seedCell != 12345;
-
-    // no match -> random among all 5
-    creature.CombatStance = 9;
-    unsigned long before = g_seedCell;
-    r = creature.GetAppropriateCombatAnimationFromList(anims);
-    ok = ok && r == (long)Expected(before, 5);
-
-    // stance 2 accepts every entry (forces several push_backs)
-    creature.CombatStance = 2;
-    before = g_seedCell;
-    r = creature.GetAppropriateCombatAnimationFromList(anims);
-    ok = ok && r == (long)Expected(before, 5);
-
-    // empty list -> -1
-    anims.last = anims.first;
-    ok = ok && creature.GetAppropriateCombatAnimationFromList(anims) == -1;
-
-    if (ok) printf("00666b50_TEST PASS\n");
-    else printf("00666b50_TEST FAIL\n");
-    return ok ? 0 : 1;
+    for (int turn = 0; turn < 4000; ++turn) {
+        int number[12], *list[12], i, n = Random(13), fit = 0, hand = Random(4); memset(g_creature, 0, sizeof g_creature); g_answers = 0; bool combat = Random(8) == 0;
+        for (i = 0; i < n; ++i) { number[i] = i; list[i] = &number[i]; g_parts[i].Hand = Random(4); fit += g_parts[i].Hand == hand || hand == 2; } Vec v = { (char*)list, (char*)(list + n), (char*)(list + n) }; At<int>(g_creature, 0x138) = hand;
+        g_map[0].Kind = 3; g_map[1].Kind = 0x30; g_map[1].Part = g_combat; g_map[2].Kind = 0x54; At<char*>(g_creature, 0x44) = (char*)g_map; At<char*>(g_creature, 0x48) = (char*)(g_map + 3); if (combat) At<unsigned int>(g_creature, 0x24) = 0x10000;
+        unsigned long seed = g_seed = Random(1 << 20) * 977u, count = fit ? fit : n, next = seed * 0x24A1 + 0x24DF; next = Turn13(next); FreshHeap(); int got = Function(g_creature, 0, &v);
+        if (combat) CHECK(got == 4711 && g_answers == 1 && g_seed == seed); else if (!n) CHECK(got == -1 && g_seed == seed); else CHECK(got == (int)(next % count) && g_seed == next); HeapIsEmpty();
+    }
+    GrowthTest();
+    printf(g_fails ? "00666b50_TEST FAIL\n" : "00666b50_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }
