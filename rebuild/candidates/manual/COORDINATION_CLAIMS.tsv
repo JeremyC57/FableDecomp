@@ -6828,3 +6828,8 @@ date	account	item	kind	status	note
 2027-01-01	A	00ba6240	naming	released	nothing to cure: GetBumpTexture is equal at the head
 2027-01-01	A	00ba48f0,00ba5260,00ba2350,00ba4a40,00b9e750,00b9e5b0,00b9d670,00ba9360,00ba95d0,00ba9830,00ba9a70,00ba9cb0,00ba1110	naming	claimed	C_STRONG_2 (ED7): the mesh unit in the row of 0x00BA5260; moved out of C_STRONG_1B
 2027-01-01	A	0057df85	naming	claimed	C_STRONG_1D (ED7): its copy of 0x005800D6 and four more
+2027-01-01	A	00cfa660,00cfac20,00cfac40,00d6ef20,00d782c0,00d782e0,00e81f60,00e8b730,00e8b750,00ed4aa0,00ed7620,00ed7640,00775c60,00ba50a0	naming	landed	C_STRONG_1B (ED7), 5154bd2ca9
+2027-01-01	A	engine/CQ_HangingTreeGoodScript.h	naming	released	C_STRONG_1B landed
+2027-01-01	A	00ba6240	naming	claimed	C_STRONG_2A (ED7): joins the mesh unit
+2027-01-01	A	01216f40,01216f48,01217080,01217088	naming	released	not needed in C_USED_3A: their text does not change
+2027-01-01	A	00ac8170	naming	claimed	C_USED_3B (ED6): one unit with 0x00AC8540
