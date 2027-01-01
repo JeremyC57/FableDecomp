@@ -1,0 +1,575 @@
+# changes in the machine code of the row's function and of the copies that it uses: row, function, offset, instruction, change, result of the test (NO END: stopped after 10 seconds)
+0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	b	je 0x34	jump turned round	FAIL
+0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	d	push 0xc	number changed by 1	FAIL
+0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	f	call 0x14	call left out	FAIL
+0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	17	je 0x2d	jump turned round	FAIL
+0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	1b	mov dword ptr [eax], 1	number changed by 1	FAIL
+0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	21	mov dword ptr [eax + 4], 0	place 4 further	FAIL
+0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	28	mov dword ptr [eax + 8], ecx	place 4 further	FAIL
+0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2b	jmp 0x2f	number changed by 1	FAIL
+0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2f	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	32	jmp 0x38	number changed by 1	FAIL
+0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	34	and dword ptr [esi + 4], 0	number changed by 1	FAIL
+005791e5	?Reset@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCActio	3	call 8	call left out	FAIL
+005791e5	?Reset@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCActio	10	je 0x37	jump turned round	FAIL
+005791e5	?Reset@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCActio	12	push 0xc	number changed by 1	FAIL
+005791e5	?Reset@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCActio	14	call 0x19	call left out	FAIL
+005791e5	?Reset@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCActio	1c	je 0x32	jump turned round	FAIL
+005791e5	?Reset@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCActio	20	mov dword ptr [eax], 1	number changed by 1	FAIL
+005791e5	?Reset@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCActio	26	mov dword ptr [eax + 4], 0	place 4 further	FAIL
+005791e5	?Reset@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCActio	2d	mov dword ptr [eax + 8], ecx	place 4 further	FAIL
+005791e5	?Reset@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCActio	30	jmp 0x34	number changed by 1	FAIL
+005791e5	?Reset@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCActio	34	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	6	push 0x10	number changed by 1	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	8	call 0xd	call left out	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	10	je 0x1b	jump turned round	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	14	call 0x19	call left out	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	19	jmp 0x1d	number changed by 1	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	21	call 0x26	call left out	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	29	mov dword ptr [eax], 0xbbb	number changed by 1	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	36	call 0x3b	call left out	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	3b	push 0xc	number changed by 1	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	3d	call 0x42	call left out	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	45	je 0x54	jump turned round	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	4d	call 0x52	call left out	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	52	jmp 0x56	number changed by 1	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	5a	call 0x5f	call left out	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	68	call dword ptr [eax + 0x108]	call left out	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	71	call 0x76	call left out	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	79	call 0x7e	call left out	FAIL
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NU	81	call 0x86	call left out	FAIL
+0056f615	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	d	je 0x36	jump turned round	FAIL
+0056f615	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	f	push 0xc	number changed by 1	FAIL
+0056f615	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	11	call 0x16	call left out	FAIL
+0056f615	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	19	je 0x2f	jump turned round	FAIL
+0056f615	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	1d	mov dword ptr [eax], 1	number changed by 1	FAIL
+0056f615	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	23	mov dword ptr [eax + 4], 0	place 4 further	FAIL
+0056f615	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2a	mov dword ptr [eax + 8], ecx	place 4 further	FAIL
+0056f615	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2d	jmp 0x31	number changed by 1	FAIL
+0056f615	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	31	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+0056f615	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	34	jmp 0x3a	number changed by 1	FAIL
+0056f615	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	36	and dword ptr [esi + 4], 0	number changed by 1	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	f	call dword ptr [eax + 0x1b0]	call left out	NO END
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	19	mov eax, dword ptr [edx + 0x100]	place 4 further	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	21	je 0x8b	jump turned round	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	23	push 0x10	number changed by 1	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	25	call 0x2a	call left out	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	2f	je 0x3a	jump turned round	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	33	call 0x38	call left out	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	38	jmp 0x3c	number changed by 1	NO END
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	41	call 0x46	call left out	NO END
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	4a	mov ecx, dword ptr [eax + 0x100]	place 4 further	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	5f	call dword ptr [eax + 0x258]	call left out	NO END
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	6b	je 0x8b	jump turned round	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	73	cmp dword ptr [eax], 0	number changed by 1	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	76	jne 0x8b	jump turned round	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	78	mov ecx, dword ptr [eax + 8]	place 4 further	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	7b	call dword ptr [eax + 4]	call left out	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	83	call 0x88	call left out	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	8f	mov ecx, dword ptr [eax + 0xfc]	place 4 further	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	97	je 0x101	jump turned round	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	99	push 0x10	number changed by 1	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	9b	call 0xa0	call left out	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	a5	je 0xb0	jump turned round	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	a9	call 0xae	call left out	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	ae	jmp 0xb2	number changed by 1	NO END
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	b7	call 0xbc	call left out	NO END
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	c0	mov edx, dword ptr [ecx + 0xfc]	place 4 further	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	d5	call dword ptr [edx + 0x25c]	call left out	NO END
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	e1	je 0x101	jump turned round	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	e9	cmp dword ptr [eax], 0	number changed by 1	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	ec	jne 0x101	jump turned round	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	ee	mov ecx, dword ptr [eax + 8]	place 4 further	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	f1	call dword ptr [eax + 4]	call left out	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	f9	call 0xfe	call left out	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	107	je 0x11f	jump turned round	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	109	mov esi, dword ptr [eax + 4]	place 4 further	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	10e	add eax, 4	number changed by 1	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	118	jne 0x11f	jump turned round	FAIL
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ	11c	call dword ptr [edx + 4]	call left out	FAIL
+00559230	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	b	je 0x41	jump turned round	FAIL
+00559230	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	d	push 0xc	number changed by 1	FAIL
+00559230	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	f	call 0x14	call left out	FAIL
+00559230	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	19	je 0x36	jump turned round	FAIL
+00559230	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	1d	mov dword ptr [eax], 1	number changed by 1	FAIL
+00559230	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	23	mov dword ptr [eax + 4], 0	place 4 further	FAIL
+00559230	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2a	mov dword ptr [eax + 8], ecx	place 4 further	FAIL
+00559230	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2d	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+00559230	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	38	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+00559230	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	41	mov dword ptr [esi + 4], 0	number changed by 1	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	f	call dword ptr [eax + 0x1b0]	call left out	NO END
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	19	mov eax, dword ptr [edx + 0xf4]	place 4 further	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	21	je 0x8b	jump turned round	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	23	push 0x10	number changed by 1	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	25	call 0x2a	call left out	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	2f	je 0x3a	jump turned round	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	33	call 0x38	call left out	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	38	jmp 0x3c	number changed by 1	NO END
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	41	call 0x46	call left out	NO END
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	4a	mov ecx, dword ptr [eax + 0xf4]	place 4 further	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	5f	call dword ptr [eax + 0x130]	call left out	NO END
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	6b	je 0x8b	jump turned round	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	73	cmp dword ptr [eax], 0	number changed by 1	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	76	jne 0x8b	jump turned round	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	78	mov ecx, dword ptr [eax + 8]	place 4 further	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	7b	call dword ptr [eax + 4]	call left out	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	83	call 0x88	call left out	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	8f	mov ecx, dword ptr [eax + 0xf8]	place 4 further	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	97	je 0x101	jump turned round	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	99	push 0x10	number changed by 1	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	9b	call 0xa0	call left out	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	a5	je 0xb0	jump turned round	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	a9	call 0xae	call left out	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	ae	jmp 0xb2	number changed by 1	NO END
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	b7	call 0xbc	call left out	NO END
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	c0	mov edx, dword ptr [ecx + 0xf8]	place 4 further	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	d5	call dword ptr [edx + 0x134]	call left out	NO END
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	e1	je 0x101	jump turned round	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	e9	cmp dword ptr [eax], 0	number changed by 1	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	ec	jne 0x101	jump turned round	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	ee	mov ecx, dword ptr [eax + 8]	place 4 further	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	f1	call dword ptr [eax + 4]	call left out	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	f9	call 0xfe	call left out	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	107	je 0x11f	jump turned round	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	109	mov esi, dword ptr [eax + 4]	place 4 further	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	10e	add eax, 4	number changed by 1	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	118	jne 0x11f	jump turned round	FAIL
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	11c	call dword ptr [edx + 4]	call left out	FAIL
+00559700	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	b	je 0x41	jump turned round	FAIL
+00559700	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	d	push 0xc	number changed by 1	FAIL
+00559700	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	f	call 0x14	call left out	FAIL
+00559700	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	19	je 0x36	jump turned round	FAIL
+00559700	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	1d	mov dword ptr [eax], 1	number changed by 1	FAIL
+00559700	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	23	mov dword ptr [eax + 4], 0	place 4 further	FAIL
+00559700	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2a	mov dword ptr [eax + 8], ecx	place 4 further	FAIL
+00559700	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2d	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+00559700	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	38	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+00559700	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	41	mov dword ptr [esi + 4], 0	number changed by 1	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	f	call dword ptr [eax + 0x1b0]	call left out	NO END
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	19	mov eax, dword ptr [edx + 0xf0]	place 4 further	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	21	je 0x8b	jump turned round	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	23	push 0x10	number changed by 1	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	25	call 0x2a	call left out	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	2f	je 0x3a	jump turned round	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	33	call 0x38	call left out	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	38	jmp 0x3c	number changed by 1	NO END
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	41	call 0x46	call left out	NO END
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	4a	mov ecx, dword ptr [eax + 0xf0]	place 4 further	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	5f	call dword ptr [eax + 0x128]	call left out	NO END
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	6b	je 0x8b	jump turned round	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	73	cmp dword ptr [eax], 0	number changed by 1	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	76	jne 0x8b	jump turned round	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	78	mov ecx, dword ptr [eax + 8]	place 4 further	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	7b	call dword ptr [eax + 4]	call left out	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	83	call 0x88	call left out	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	8f	mov ecx, dword ptr [eax + 0xdc]	place 4 further	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	97	je 0x101	jump turned round	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	99	push 0x10	number changed by 1	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	9b	call 0xa0	call left out	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	a5	je 0xb0	jump turned round	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	a9	call 0xae	call left out	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	ae	jmp 0xb2	number changed by 1	NO END
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	b7	call 0xbc	call left out	NO END
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	c0	mov edx, dword ptr [ecx + 0xdc]	place 4 further	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	d5	call dword ptr [edx + 0x12c]	call left out	NO END
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	e1	je 0x101	jump turned round	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	e9	cmp dword ptr [eax], 0	number changed by 1	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	ec	jne 0x101	jump turned round	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	ee	mov ecx, dword ptr [eax + 8]	place 4 further	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	f1	call dword ptr [eax + 4]	call left out	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	f9	call 0xfe	call left out	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	107	je 0x11f	jump turned round	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	109	mov esi, dword ptr [eax + 4]	place 4 further	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	10e	add eax, 4	number changed by 1	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	118	jne 0x11f	jump turned round	FAIL
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ	11c	call dword ptr [edx + 4]	call left out	FAIL
+0055a890	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	b	je 0x41	jump turned round	FAIL
+0055a890	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	d	push 0xc	number changed by 1	FAIL
+0055a890	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	f	call 0x14	call left out	FAIL
+0055a890	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	19	je 0x36	jump turned round	FAIL
+0055a890	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	1d	mov dword ptr [eax], 1	number changed by 1	FAIL
+0055a890	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	23	mov dword ptr [eax + 4], 0	place 4 further	FAIL
+0055a890	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2a	mov dword ptr [eax + 8], ecx	place 4 further	FAIL
+0055a890	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2d	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+0055a890	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	38	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+0055a890	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	41	mov dword ptr [esi + 4], 0	number changed by 1	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	f	call dword ptr [eax + 0x1b0]	call left out	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	19	mov edx, dword ptr [eax + 0x184]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	1f	mov dword ptr [esi + 0x18c], edx	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	25	mov ecx, dword ptr [eax + 0xc4]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	2d	je 0x97	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	2f	push 0x10	number changed by 1	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	31	call 0x36	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	3b	je 0x46	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	3f	call 0x44	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	44	jmp 0x48	number changed by 1	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	4d	call 0x52	call left out	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	56	mov ecx, dword ptr [eax + 0xc4]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	6b	call dword ptr [eax + 0x108]	call left out	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	77	je 0x97	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	7f	cmp dword ptr [eax], 0	number changed by 1	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	82	jne 0x97	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	84	mov ecx, dword ptr [eax + 8]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	87	call dword ptr [eax + 4]	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	8f	call 0x94	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	9b	mov ecx, dword ptr [eax + 0xc8]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	a3	je 0x10d	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	a5	push 0x10	number changed by 1	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	a7	call 0xac	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	b1	je 0xbc	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	b5	call 0xba	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	ba	jmp 0xbe	number changed by 1	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	c3	call 0xc8	call left out	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	cc	mov edx, dword ptr [ecx + 0xc8]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	e1	call dword ptr [edx + 0x110]	call left out	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	ed	je 0x10d	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	f5	cmp dword ptr [eax], 0	number changed by 1	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	f8	jne 0x10d	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	fa	mov ecx, dword ptr [eax + 8]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	fd	call dword ptr [eax + 4]	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	105	call 0x10a	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	111	mov eax, dword ptr [edx + 0xcc]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	119	je 0x183	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	11b	push 0x10	number changed by 1	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	11d	call 0x122	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	127	je 0x132	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	12b	call 0x130	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	130	jmp 0x134	number changed by 1	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	139	call 0x13e	call left out	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	142	mov ecx, dword ptr [eax + 0xcc]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	157	call dword ptr [eax + 0x10c]	call left out	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	163	je 0x183	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	16b	cmp dword ptr [eax], 0	number changed by 1	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	16e	jne 0x183	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	170	mov ecx, dword ptr [eax + 8]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	173	call dword ptr [eax + 4]	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	17b	call 0x180	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	187	mov ecx, dword ptr [eax + 0xd0]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	18f	je 0x1f9	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	191	push 0x10	number changed by 1	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	193	call 0x198	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	19d	je 0x1a8	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	1a1	call 0x1a6	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	1a6	jmp 0x1aa	number changed by 1	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	1af	call 0x1b4	call left out	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	1b8	mov edx, dword ptr [ecx + 0xd0]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	1cd	call dword ptr [edx + 0x260]	call left out	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	1d9	je 0x1f9	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	1e1	cmp dword ptr [eax], 0	number changed by 1	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	1e4	jne 0x1f9	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	1e6	mov ecx, dword ptr [eax + 8]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	1e9	call dword ptr [eax + 4]	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	1f1	call 0x1f6	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	1fd	mov eax, dword ptr [edx + 0xd8]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	205	je 0x26f	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	207	push 0x10	number changed by 1	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	209	call 0x20e	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	213	je 0x21e	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	217	call 0x21c	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	21c	jmp 0x220	number changed by 1	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	225	call 0x22a	call left out	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	22e	mov ecx, dword ptr [eax + 0xd8]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	243	call dword ptr [eax + 0x114]	call left out	NO END
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	24f	je 0x26f	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	257	cmp dword ptr [eax], 0	number changed by 1	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	25a	jne 0x26f	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	25c	mov ecx, dword ptr [eax + 8]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	25f	call dword ptr [eax + 4]	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	267	call 0x26c	call left out	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	275	je 0x28d	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	277	mov esi, dword ptr [eax + 4]	place 4 further	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	27c	add eax, 4	number changed by 1	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	286	jne 0x28d	jump turned round	FAIL
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ	28a	call dword ptr [eax + 4]	call left out	FAIL
+0053da30	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	b	je 0x41	jump turned round	FAIL
+0053da30	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	d	push 0xc	number changed by 1	FAIL
+0053da30	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	f	call 0x14	call left out	FAIL
+0053da30	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	19	je 0x36	jump turned round	FAIL
+0053da30	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	1d	mov dword ptr [eax], 1	number changed by 1	FAIL
+0053da30	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	23	mov dword ptr [eax + 4], 0	place 4 further	FAIL
+0053da30	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2a	mov dword ptr [eax + 8], ecx	place 4 further	FAIL
+0053da30	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2d	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+0053da30	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	38	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+0053da30	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	41	mov dword ptr [esi + 4], 0	number changed by 1	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	8	call 0xd	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	16	call dword ptr [eax + 0x1b0]	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	20	mov cl, byte ptr [eax + 0x1cc]	place 4 further	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	28	je 0x165	jump turned round	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	32	call dword ptr [edx + 0xd0]	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	3a	je 0x161	jump turned round	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	40	push 0x10	number changed by 1	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	42	call 0x47	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	4c	je 0x57	jump turned round	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	50	call 0x55	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	55	jmp 0x59	number changed by 1	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	5e	call 0x63	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	67	mov dword ptr [eax], 0xbcb	number changed by 1	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	76	call dword ptr [edx + 0x250]	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	7c	push 0x10	number changed by 1	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	7e	call 0x83	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	88	je 0x93	jump turned round	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	8c	call 0x91	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	91	jmp 0x95	number changed by 1	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	9a	call 0x9f	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	a3	mov dword ptr [ecx], 0xbca	number changed by 1	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	ad	mov edi, dword ptr [edx + 4]	place 4 further	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	b0	push 0xc	number changed by 1	PASS
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	b2	lea ebp, [esi + 0x18]	place 4 further	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	b5	call 0xba	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	ba	lea ecx, [eax + 8]	place 4 further	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	c2	je 0xc6	jump turned round	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	c6	mov ecx, dword ptr [edi + 4]	place 4 further	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	c9	mov dword ptr [eax + 4], ecx	place 4 further	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	d0	mov dword ptr [edi + 4], eax	place 4 further	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	d7	call dword ptr [eax + 0xd0]	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	e6	call dword ptr [edx + 0x11c]	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	f0	call dword ptr [edx + 0xd0]	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	ff	call dword ptr [edx + 0x11c]	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	10b	je 0x12b	jump turned round	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	113	cmp dword ptr [eax], 0	number changed by 1	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	116	jne 0x12b	jump turned round	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	118	mov ecx, dword ptr [eax + 8]	place 4 further	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	11b	call dword ptr [eax + 4]	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	123	call 0x128	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	131	mov dword ptr [esp + 0x10], 0	number changed by 1	PASS
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	139	mov dword ptr [esp + 0x14], 0	number changed by 1	PASS
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	141	je 0x161	jump turned round	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	149	cmp dword ptr [eax], 0	number changed by 1	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	14c	jne 0x161	jump turned round	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	14e	mov ecx, dword ptr [eax + 8]	place 4 further	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	151	call dword ptr [eax + 4]	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	159	call 0x15e	call left out	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	167	je 0x17f	jump turned round	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	169	mov esi, dword ptr [eax + 4]	place 4 further	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	16e	add eax, 4	number changed by 1	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	178	jne 0x17f	jump turned round	FAIL
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ	17c	call dword ptr [edx + 4]	call left out	FAIL
+00540620	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	b	je 0x41	jump turned round	FAIL
+00540620	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	d	push 0xc	number changed by 1	FAIL
+00540620	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	f	call 0x14	call left out	FAIL
+00540620	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	19	je 0x36	jump turned round	FAIL
+00540620	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	1d	mov dword ptr [eax], 1	number changed by 1	FAIL
+00540620	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	23	mov dword ptr [eax + 4], 0	place 4 further	FAIL
+00540620	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2a	mov dword ptr [eax + 8], ecx	place 4 further	FAIL
+00540620	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2d	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+00540620	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	38	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+00540620	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	41	mov dword ptr [esi + 4], 0	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	9	mov eax, dword ptr [edi + 4]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	c	test dword ptr [eax + 0x20], 0x20000	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	13	je 0x177	jump turned round	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	19	lea esi, [eax + 0x44]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	23	mov dword ptr [esp + 0x14], 0x11	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	2b	call 0x30	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	30	mov esi, dword ptr [esi + 4]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	35	je 0x3c	jump turned round	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	37	cmp dword ptr [eax], 0x11	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	3a	jle 0x3e	jump turned round	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	3e	mov ecx, dword ptr [edi + 0x64]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	43	mov ebx, dword ptr [eax + 4]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	46	push 0	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	48	call dword ptr [edx + 0xc0]	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	4e	mov eax, dword ptr [edi + 0x60]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	56	push -1	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	5d	call 0x62	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	62	mov ecx, dword ptr [edi + 0x60]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	65	call dword ptr [esi + 0xc]	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	6e	push 1	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	70	push 1	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	75	call dword ptr [edx + 0x240]	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	7b	mov edx, dword ptr [edi + 0x60]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	83	push -1	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	8a	call 0x8f	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	8f	mov ecx, dword ptr [edi + 0x60]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	92	call dword ptr [esi + 0xc]	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	95	push 0x10	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	99	call 0x9e	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	a3	je 0xae	jump turned round	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	a7	call 0xac	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	ac	jmp 0xb0	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	b5	call 0xba	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	be	mov dword ptr [eax], 0x112	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	cd	call dword ptr [edx + 0x11c]	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	d3	mov eax, dword ptr [ebx + 0x214]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	db	je 0xe2	jump turned round	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	dd	lea ebp, [eax + 4]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	e0	jmp 0xe4	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	e4	call 0xe9	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	ee	call dword ptr [edx + 0x14]	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	f1	add esi, 4	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	f4	call 0xf9	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	fe	call dword ptr [edx + 0x14]	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	101	mov eax, dword ptr [ebx + 0x214]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	109	je 0x110	jump turned round	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	10b	lea ebp, [eax + 4]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	10e	jmp 0x112	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	112	call 0x117	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	11c	call dword ptr [edx + 0x24]	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	11f	call 0x124	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	129	call dword ptr [edx + 0x24]	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	12c	mov ebx, dword ptr [ebx + 0x214]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	132	mov eax, dword ptr [ebx + 4]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	135	lea ecx, [ebx + 4]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	138	push 0x19	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	13a	call dword ptr [eax + 0xc]	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	141	call dword ptr [edx + 0x18]	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	144	mov ecx, dword ptr [edi + 0x60]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	149	push 1	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	14b	call dword ptr [eax + 0xc0]	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	157	je 0x177	jump turned round	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	15f	cmp dword ptr [eax], 0	number changed by 1	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	162	jne 0x177	jump turned round	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	164	mov ecx, dword ptr [eax + 8]	place 4 further	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	167	call dword ptr [eax + 4]	call left out	FAIL
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideSt	16f	call 0x174	call left out	FAIL
+0055ef00	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	b	je 0x41	jump turned round	FAIL
+0055ef00	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	d	push 0xc	number changed by 1	FAIL
+0055ef00	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	f	call 0x14	call left out	FAIL
+0055ef00	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	19	je 0x36	jump turned round	FAIL
+0055ef00	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	1d	mov dword ptr [eax], 1	number changed by 1	FAIL
+0055ef00	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	23	mov dword ptr [eax + 4], 0	place 4 further	FAIL
+0055ef00	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2a	mov dword ptr [eax + 8], ecx	place 4 further	FAIL
+0055ef00	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	2d	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+0055ef00	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	38	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+0055ef00	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NU	41	mov dword ptr [esi + 4], 0	number changed by 1	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	2c	call 0x31	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	3a	call 0x3f	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	45	call 0x4a	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	4a	push 1	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	4c	push 1	number changed by 1	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	59	call 0x5e	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	62	call 0x67	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	6b	call 0x70	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	7e	call 0x83	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	89	call 0x8e	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	94	call 0x99	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	a1	je 0xb8	jump turned round	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	a5	je 0xaf	jump turned round	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	aa	call 0xaf	call left out	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	af	add esi, 4	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	b6	jmp 0xd0	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	b8	push 1	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	ba	push 1	number changed by 1	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	c7	call 0xcc	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	d4	call 0xd9	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	dd	call 0xe2	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	e6	call 0xeb	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	f9	call 0xfe	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	104	call 0x109	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	10d	je 0x124	jump turned round	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	111	je 0x11b	jump turned round	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	116	call 0x11b	call left out	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	11b	add esi, 4	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	122	jmp 0x13c	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	124	push 1	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	126	push 1	number changed by 1	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	133	call 0x138	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	140	call 0x145	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	149	call 0x14e	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	15c	call 0x161	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	167	call 0x16c	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	170	je 0x187	jump turned round	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	174	je 0x17e	jump turned round	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	179	call 0x17e	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	17e	add esi, 4	number changed by 1	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	185	jmp 0x19f	number changed by 1	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	187	push 1	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	189	push 1	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	196	call 0x19b	call left out	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	1a3	call 0x1a8	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	1ac	call 0x1b1	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	1bf	call 0x1c4	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	1ca	call 0x1cf	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	1d3	je 0x1ea	jump turned round	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	1d7	je 0x1e1	jump turned round	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	1dc	call 0x1e1	call left out	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	1e1	add esi, 4	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	1e8	jmp 0x202	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	1ea	push 1	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	1ec	push 1	number changed by 1	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	1f9	call 0x1fe	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	206	call 0x20b	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	20f	call 0x214	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	222	call 0x227	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	22d	call 0x232	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	232	push 1	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	234	push 1	number changed by 1	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	241	call 0x246	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	24a	call 0x24f	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	253	call 0x258	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	266	call 0x26b	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	271	call 0x276	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	27e	je 0x295	jump turned round	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	282	je 0x28c	jump turned round	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	287	call 0x28c	call left out	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	28c	add edi, 4	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	293	jmp 0x2ad	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	295	push 1	number changed by 1	PASS
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	297	push 1	number changed by 1	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	2a4	call 0x2a9	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	2b1	call 0x2b6	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	2ba	call 0x2bf	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	2c7	call 0x2cc	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	2d4	call 0x2d9	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	2db	call 0x2e0	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	2e2	call 0x2e7	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	2ee	je 0x2fc	jump turned round	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	2f0	push 1	number changed by 1	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	2f7	call 0x2fc	call left out	NO END
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	2fc	call 0x301	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	305	call 0x30a	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	312	je 0x322	jump turned round	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	316	call 0x31b	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	31b	add ebp, 4	number changed by 1	NO END
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	320	jne 0x314	jump turned round	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	324	je 0x32f	jump turned round	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	327	call 0x32c	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	337	je 0x34e	jump turned round	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	342	call 0x347	call left out	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	347	add edi, 4	number changed by 1	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	34c	jne 0x340	jump turned round	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	350	je 0x35b	jump turned round	FAIL
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	353	call 0x358	call left out	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	a	je 0x16a	jump turned round	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	18	mov esi, dword ptr [ecx + 4]	place 4 further	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	24	sar edx, 2	number changed by 1	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	27	sar eax, 2	number changed by 1	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	30	jbe 0xce	jump turned round	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	38	je 0x54	jump turned round	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	3a	lea ecx, [edx*4]	place 4 further	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	42	call 0x47	call left out	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	52	jmp 0x5c	number changed by 1	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	54	mov dword ptr [esp + 0x18], 0	number changed by 1	PASS
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	5e	je 0x7e	jump turned round	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	6b	je 0x77	jump turned round	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	6e	call 0x73	call left out	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	77	add edi, 4	number changed by 1	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	7c	jne 0x66	jump turned round	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	86	je 0x9a	jump turned round	NO END
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	8a	call 0x8f	call left out	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	8f	add esi, 4	number changed by 1	NO END
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	94	jne 0x88	jump turned round	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	9f	je 0xae	jump turned round	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	a2	call 0xa7	call left out	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	d3	sar eax, 2	number changed by 1	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	d8	jb 0x111	jump turned round	NO END
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	dc	sar esi, 2	number changed by 1	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	e1	jle 0xf8	jump turned round	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	e6	call 0xeb	call left out	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	eb	add edi, 4	number changed by 1	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	ee	add ebx, 4	number changed by 1	NO END
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	f2	jne 0xe3	jump turned round	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	ff	je 0x15e	jump turned round	NO END
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	103	call 0x108	call left out	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	108	add esi, 4	number changed by 1	NO END
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	10d	jne 0x101	jump turned round	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	10f	jmp 0x15a	number changed by 1	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	111	shl eax, 2	number changed by 1	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	11a	sar eax, 2	number changed by 1	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	11f	jle 0x138	jump turned round	NO END
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	126	call 0x12b	call left out	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	12b	add esi, 4	number changed by 1	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	12e	add ebx, 4	number changed by 1	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	132	jne 0x123	jump turned round	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	149	mov edx, dword ptr [edx + 4]	place 4 further	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	14f	sar eax, 2	number changed by 1	FAIL
+00cd3f50	??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@	155	call 0x15a	call left out	FAIL

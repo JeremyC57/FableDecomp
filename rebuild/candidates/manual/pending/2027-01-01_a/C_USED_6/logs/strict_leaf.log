@@ -1,0 +1,29 @@
+0042aa29   RELOCATION_MATCH PASS   CCountedPointer
+005791e5   RELOCATION_MATCH PASS   Reset
+0053da30   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0053da30   RELOCATION_MATCH PASS   GetDataFromDef
+00540620   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00540620   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00540620   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+00540620   RELOCATION_MATCH PASS   Initialise
+00559230   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00559230   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00559230   RELOCATION_MATCH PASS   GetDataFromDef
+00559700   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00559700   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00559700   RELOCATION_MATCH PASS   GetDataFromDef
+0055a890   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+0055a890   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0055a890   RELOCATION_MATCH PASS   GetDataFromDef
+0055ef00   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0055ef00   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0055ef00   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+0055ef00   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+0055ef00   RELOCATION_MATCH PASS   DisplayErrorMessage
+0056f615   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0056f615   RELOCATION_MATCH PASS   AddSoundAction
+00cd3f50   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+00cd3f50   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00cd3f50   WARN SHARED_HEADER_AVAILABLE CScriptDefinitionManager (engine/CScriptDefinitionManager.h)
+00cd3f50   RELOCATION_MATCH PASS   InitAndCompile
+strict leaf + headers: 10 / 10 MATCH or RELOCATION_MATCH with PASS

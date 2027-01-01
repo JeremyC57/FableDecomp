@@ -1,0 +1,57 @@
+== 0042aa29 ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z | equal -> equal
+   ?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z | differs first byte at 0, 4 bytes differ -> - | gone
+== 0053da30 ?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ | equal -> equal
+   ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z | differs first byte at c, 52 bytes differ -> differs first byte at c, 52 bytes differ | used
+   ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ | differs first byte at 0, 41 bytes differ -> differs first byte at 0, 41 bytes differ | not reached from the row
+   ?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z | differs first byte at 0, 4 bytes differ -> - | gone
+== 00540620 ?Initialise@CEditBox@NUISystem@@UAEXXZ | equal -> equal
+   ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z | differs first byte at c, 52 bytes differ -> differs first byte at c, 52 bytes differ | used
+   ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ | differs first byte at 0, 41 bytes differ -> differs first byte at 0, 41 bytes differ | not reached from the row
+   ?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z | differs first byte at 0, 4 bytes differ -> - | gone
+   ?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z | differs first byte at 0, 40 bytes differ -> differs first byte at 0, 40 bytes differ | not reached from the row
+== 00559230 ?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ | equal -> equal
+   ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z | differs first byte at c, 52 bytes differ -> differs first byte at c, 52 bytes differ | used
+   ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ | differs first byte at 0, 41 bytes differ -> differs first byte at 0, 41 bytes differ | not reached from the row
+   ?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z | differs first byte at 0, 4 bytes differ -> - | gone
+== 00559700 ?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ | equal -> equal
+   ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z | differs first byte at c, 52 bytes differ -> differs first byte at c, 52 bytes differ | used
+   ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ | differs first byte at 0, 41 bytes differ -> differs first byte at 0, 41 bytes differ | not reached from the row
+   ?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z | differs first byte at 0, 4 bytes differ -> - | gone
+== 0055a890 ?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ | equal -> equal
+   ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z | differs first byte at c, 52 bytes differ -> differs first byte at c, 52 bytes differ | used
+   ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ | differs first byte at 0, 41 bytes differ -> differs first byte at 0, 41 bytes differ | not reached from the row
+   ?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z | differs first byte at 0, 4 bytes differ -> - | gone
+== 0055ef00 ?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z | equal -> equal
+   ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z | differs first byte at c, 52 bytes differ -> differs first byte at c, 52 bytes differ | used
+   ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ | differs first byte at 0, 41 bytes differ -> differs first byte at 0, 41 bytes differ | not reached from the row
+   ?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z | differs first byte at 0, 4 bytes differ -> - | gone
+== 0056f615 ?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NUISystem@@VCCharString@@@Z | equal -> equal
+   ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z | differs first byte at 0, 54 bytes differ -> differs first byte at 0, 54 bytes differ | used
+   ?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z | differs first byte at 0, 4 bytes differ -> - | gone
+== 005791e5 ?Reset@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCAction@NUISystem@@@Z | equal -> equal
+   ?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z | differs first byte at 0, 4 bytes differ -> - | gone
+== 00cd3f50 ?InitAndCompile@CScriptDefinitionManager@@UAEXXZ | equal -> equal
+   ??$_M_allocate_and_copy@PBVCWideString@@@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@IPBV2@0@Z | - -> no home | not reached from the row
+   ??$__copy@PBVCWideString@@PAV1@H@std@@YAPAVCWideString@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z | - -> no home | not reached from the row
+   ??$__copy_ptrs@PBVCWideString@@PAV1@@std@@YAPAVCWideString@@PBV1@0PAV1@ABU__false_type@0@@Z | - -> no home | not reached from the row
+   ??$__destroy@PAVCWideString@@V1@@std@@YAXPAVCWideString@@00@Z | - -> no home | not reached from the row
+   ??$__destroy_aux@PAVCWideString@@@std@@YAXPAVCWideString@@0ABU__false_type@0@@Z | - -> no home | not reached from the row
+   ??$__uninitialized_copy@PAVCWideString@@PAV1@@std@@YIPAVCWideString@@PAV1@00ABU__false_type@0@@Z | - -> equal | used
+   ??$__uninitialized_copy@PBVCWideString@@PAV1@@std@@YIPAVCWideString@@PBV1@0PAV1@ABU__false_type@0@@Z | - -> equal | used
+   ??$__uninitialized_fill_n@PAVCWideString@@IV1@@std@@YAPAVCWideString@@PAV1@IABV1@ABU__false_type@0@@Z | - -> no home | not reached from the row
+   ??$max@I@std@@YAABIABI0@Z | - -> no home | not reached from the row
+   ??0?$allocator@VCWideString@@@std@@QAE@ABV01@@Z | - -> no home | not reached from the row
+   ??0?$allocator@VCWideString@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??0bidirectional_iterator_tag@std@@QAE@XZ | - -> no home | not reached from the row
+   ??0forward_iterator_tag@std@@QAE@XZ | - -> no home | not reached from the row
+   ??0random_access_iterator_tag@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$_STLP_alloc_proxy@PAVCWideString@@V1@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$allocator@VCWideString@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??4?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEAAV01@ABV01@@Z | differs first byte at 0, 84 bytes differ -> equal | used
+   ?_M_clear@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXXZ | - -> no home | not reached from the row
+   ?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_type@2@I_N@Z | differs first byte at 0, 191 bytes differ -> equal | used
+   ?_M_set@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@00@Z | - -> no home | not reached from the row
+   ?allocate@?$allocator@VCWideString@@@std@@QAEPAVCWideString@@IPBX@Z | - -> no home | not reached from the row
+   ?capacity@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEIXZ | - -> no home | not reached from the row
+   ?deallocate@?$allocator@VCWideString@@@std@@QAEXPAVCWideString@@I@Z | - -> no home | not reached from the row
+   ?size@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEIXZ | - -> no home | not reached from the row

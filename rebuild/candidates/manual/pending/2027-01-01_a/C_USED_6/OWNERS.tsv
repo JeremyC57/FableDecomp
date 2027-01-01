@@ -1,0 +1,11 @@
+address	leaf
+0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z
+0053da30	?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ
+00540620	?Initialise@CEditBox@NUISystem@@UAEXXZ
+00559230	?GetDataFromDef@CScrollBarOutside@NUISystem@@QAEXXZ
+00559700	?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ
+0055a890	?GetDataFromDef@CDraggable@NUISystem@@QAEXXZ
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z
+0056f615	?AddSoundAction@CTCInventoryExperience@@AAEXPAVCComponent@NUISystem@@VCCharString@@@Z
+005791e5	?Reset@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCAction@NUISystem@@@Z
+00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ

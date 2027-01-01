@@ -1,0 +1,34 @@
+# objects: of the kit, compiled by the builder
+   PASS with object
+   PASS with object
+   PASS with object
+   PASS with object
+   PASS with object
+   PASS with object
+   PASS with object
+   PASS with object
+   PASS with object
+   PASS with object
+10 {'PASS with object': 10}
+# objects: of the head f4aa91f165, compiled by the builder
+  TEST OUTPUT 0042aa29: exit code 1, wanted '0042aa29_TEST PASS', stdout 'end of an action with 1 parameters: number 0, type 3, was deleted 0 times\n0042aa29_TEST FAIL\n', stderr ''
+   FAIL with object
+  TEST OUTPUT 005791e5: exit code 1, wanted '005791e5_TEST PASS', stdout 'end of an action with 1 parameters: number 0, type 3, was deleted 0 times\n005791e5_TEST FAIL\n', stderr ''
+   FAIL with object
+  TEST OUTPUT 0056f615: exit code 1, wanted '0056f615_TEST PASS', stdout 'the sound name was deleted 0 times\n0056f615_TEST FAIL\n', stderr ''
+   FAIL with object
+  TEST OUTPUT 00559230: exit code 1, wanted '00559230_TEST PASS', stdout 'end of an action with 1 parameters: number 0, type 3, was deleted 0 times\n00559230_TEST FAIL\n', stderr ''
+   FAIL with object
+  TEST OUTPUT 00559700: exit code 1, wanted '00559700_TEST PASS', stdout 'end of an action with 1 parameters: number 0, type 3, was deleted 0 times\n00559700_TEST FAIL\n', stderr ''
+   FAIL with object
+  TEST OUTPUT 0055a890: exit code 1, wanted '0055a890_TEST PASS', stdout 'end of an action with 1 parameters: number 0, type 3, was deleted 0 times\n0055a890_TEST FAIL\n', stderr ''
+   FAIL with object
+  TEST OUTPUT 00540620: exit code 1, wanted '00540620_TEST PASS', stdout 'end of an action with 1 parameters: number 0, type 3, was deleted 0 times\n00540620_TEST FAIL\n', stderr ''
+   FAIL with object
+  TEST OUTPUT 0053da30: exit code 1, wanted '0053da30_TEST PASS', stdout 'end of an action with 1 parameters: number 0, type 3, was deleted 0 times\n0053da30_TEST FAIL\n', stderr ''
+   FAIL with object
+  TEST OUTPUT 0055ef00: exit code 1, wanted '0055ef00_TEST PASS', stdout 'end of an action with 1 parameters: number 0, type 3, was deleted 0 times\n0055ef00_TEST FAIL\n', stderr ''
+   FAIL with object
+  TEST OUTPUT 00cd3f50: exit code 1, wanted '00cd3f50_TEST PASS', stdout 'a string is made where one stands or where no room is\na string is made where one stands or where no room is\na string is made where one stands or where no room is\na string is made where one stands or where no room is\na string is made where one stands or where no room is\nthe list has 5 paths, wanted 5; start 00000000\nroo
+   FAIL with object
+10 {'FAIL with object': 10}
