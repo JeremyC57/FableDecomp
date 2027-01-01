@@ -6860,3 +6860,4 @@ date	account	item	kind	status	note
 2027-01-01	A	0042aa29,0053da30,00540620,00559230,00559700,0055a890,0055ef00,0056f615,005791e5	naming	claimed	C_USED_6 (ED6): copies of CCountedPointer<CAction>::DeleteData 0x00429F43 that leave out ~CAction
 2027-01-01	A	00c4be80	naming	landed	C_STRONG_2D (ED7), 4cff73100e
 2027-01-01	A	libpk/PKCStaticQueue.h	naming	released	C_STRONG_2D landed
+2027-01-01	A	0059d270,0059ed42,0059fee3,005eeff2,00803d60	naming	landed	C_USED_5 (ED6), f4aa91f165

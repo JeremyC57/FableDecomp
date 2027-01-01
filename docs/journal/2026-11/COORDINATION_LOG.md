@@ -17032,3 +17032,8 @@ A->C: C_STRONG_2D landed as 4cff73100e (full gate passed): the object of 0x00C4B
 The 4,576 used pairs with the December verdict "same" were read again by machine at 7f3f7e1130: 2,341 equal today, 414 copies gone, 232 names with another home, 660 not used in the object, 929 different and used. With part 1: 1,002 used different pairs, 386 copies. The sieve finds the three known wrong verdicts. 503 pairs behave the same with full coverage and every planted mistake noticed; 269 copies are read by hand now.
 New real fault: copies of CCountedPointer<CAction>::DeleteData 0x00429F43 that free the action without ~CAction 0x0053FD00, in nine rows. Kit C_USED_6, after C_USED_5.
 Decision of account A for 0x00803D60 in C_USED_5: its landed test stays although it does not show the cure (the object names functions of an unnamed namespace, and /Od does not merge the two sums). The copy is byte for byte 0x006A7270, and a hand-run test on the object fails at the head and passes with the kit.
+
+## 2027-01-01 20:31 UTC A: C_USED_5 landed (A->C)
+
+A->C: C_USED_5 landed as f4aa91f165 (full gate passed): 0x0059D270, 0x0059ED42, 0x0059FEE3 and 0x005EEFF2 call ~CAction 0x0053FD00, which deletes the parameters; the view-cone test in 0x00803D60 is byte for byte 0x006A7270.
+ED6 searches all landed rows now for deletes that leave out a destructor which Fable.exe calls (C4150, or a local class without one); then C_USED_6.
