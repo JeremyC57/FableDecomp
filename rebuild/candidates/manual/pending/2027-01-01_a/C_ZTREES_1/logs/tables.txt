@@ -1,0 +1,14 @@
+table	address in Fable.exe	bytes	values
+_extra_lbits	0x012AED48	120	equal
+_extra_dbits	0x012AEDC0	120	equal
+_extra_blbits	0x012AEE38	76	equal
+_bl_order	0x012AEE84	20	equal
+_static_ltree	0x012AEE98	1152	equal
+_static_dtree	0x012AF318	120	equal
+__dist_code	0x012AF390	512	equal
+__length_code	0x012AF590	256	equal
+_base_length	0x012AF690	120	equal
+_base_dist	0x012AF708	120	equal
+_static_l_desc	0x0139C8B0	20	equal, 2 pointers to the tables named here
+_static_d_desc	0x0139C8C4	20	equal, 2 pointers to the tables named here
+_static_bl_desc	0x0139C8D8	20	equal, 1 pointers to the tables named here

@@ -1,0 +1,19 @@
+row	function	bytes with /GS	bytes without	the two	Fable.exe reads the cookie	Fable.exe calls the check
+00c03ee0	_init_block	100	100	same	0	0
+00c03f50	_pqdownheap	196	196	same	0	0
+00c04020	_gen_bitlen	563	563	same	0	0
+00c04260	_scan_tree	216	216	same	0	0
+00c04340	_send_tree	1290	1290	same	0	0
+00c04850	_send_all_trees	621	621	same	0	0
+00c04b70	_compress_block	1055	1055	same	0	0
+00c04f90	_set_data_type	129	129	same	0	0
+00c05040	_bi_flush	127	127	same	0	0
+00c050c0	_bi_windup	109	109	same	0	0
+00c05130	_copy_block	130	130	same	0	0
+00c051c0	__tr_init	100	100	same	0	0
+00c05230	_gen_codes	138	113	DIFFERENT	1	1
+00c052c0	_build_tree	498	498	same	0	0
+00c054c0	_build_bl_tree	108	108	same	0	0
+00c05530	__tr_stored_block	160	160	same	0	0
+00c055d0	__tr_align	497	497	same	0	0
+00c057d0	__tr_flush_block	485	485	same	0	0

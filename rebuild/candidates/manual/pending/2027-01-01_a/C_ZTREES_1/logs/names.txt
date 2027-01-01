@@ -1,0 +1,19 @@
+row	name of the function, before and after	names it refers to	the names
+00c03ee0	_init_block	same	
+00c03f50	_pqdownheap	same	
+00c04020	_gen_bitlen	same	
+00c04260	_scan_tree	same	
+00c04340	_send_tree	same	
+00c04850	_send_all_trees	same	_bl_order _send_tree
+00c04b70	_compress_block	same	__dist_code __length_code _base_dist _base_length _extra_dbits _extra_lbits
+00c04f90	_set_data_type	same	
+00c05040	_bi_flush	same	
+00c050c0	_bi_windup	same	
+00c05130	_copy_block	same	_bi_windup
+00c051c0	__tr_init	same	_init_block _static_bl_desc _static_d_desc _static_l_desc
+00c05230	_gen_codes	same	@__security_check_cookie@4 ___security_cookie
+00c052c0	_build_tree	same	_gen_bitlen _gen_codes _pqdownheap
+00c054c0	_build_bl_tree	same	_bl_order _build_tree _scan_tree
+00c05530	__tr_stored_block	same	_copy_block
+00c055d0	__tr_align	same	_bi_flush
+00c057d0	__tr_flush_block	same	__tr_stored_block _bi_windup _build_bl_tree _build_tree _compress_block _init_block _send_all_trees _set_data_type _static_dtree _static_ltree

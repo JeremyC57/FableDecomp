@@ -1,0 +1,12 @@
+row outside the kit	name
+00c006a0	__tr_stored_block	refers to
+00c006a0	__tr_align	refers to
+00c00dd0	__tr_init	refers to
+00c011a0	__tr_flush_block	refers to
+00c013c0	__tr_flush_block	refers to
+00c013c0	__dist_code	refers to
+00c013c0	__length_code	refers to
+00c01750	__tr_flush_block	refers to
+00c01750	__dist_code	refers to
+00c01750	__length_code	refers to
+00c01b60	__tr_init	refers to

@@ -1,0 +1,23 @@
+variant	test of 00c057d0	test of 00c04f90
+none	PASS	PASS
+init_block 0x00C03EE0: end code not counted	FAIL	PASS
+pqdownheap 0x00C03F50: ties not broken by depth	FAIL	PASS
+gen_bitlen 0x00C04020: overflow moves one leaf less	FAIL	PASS
+gen_codes 0x00C05230: one code length too few	FAIL	PASS
+build_tree 0x00C052C0: depth of the smaller son	FAIL	PASS
+scan_tree 0x00C04260: run of 6 after an equal length	FAIL	PASS
+send_tree 0x00C04340: short zero run in 2 bits	FAIL	PASS
+build_bl_tree 0x00C054C0: last code not looked at	FAIL	PASS
+send_all_trees 0x00C04850: lengths in 4 bits	FAIL	PASS
+compress_block 0x00C04B70: distance not less one	FAIL	PASS
+set_data_type 0x00C04F90: end of the text range	PASS	FAIL
+bi_flush 0x00C05040: a full buffer is kept	FAIL	PASS
+bi_windup 0x00C050C0: eight bits take two bytes	FAIL	PASS
+copy_block 0x00C05130: second word not inverted	FAIL	PASS
+_tr_init 0x00C051C0: bit buffer not cleared	FAIL	PASS
+_tr_stored_block 0x00C05530: last block not marked	FAIL	PASS
+_tr_align 0x00C055D0: no second empty block	FAIL	PASS
+_tr_flush_block 0x00C057D0: header of a stored block forgotten	FAIL	PASS
+table static_dtree: last code	FAIL	PASS
+table bl_order: two places changed	FAIL	PASS
+table base_dist: last value	FAIL	PASS

@@ -1,0 +1,19 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c03ee0	_init_block	_init_block
+00c03f50	_pqdownheap	_pqdownheap
+00c04020	_gen_bitlen	_gen_bitlen
+00c04260	_scan_tree	_scan_tree
+00c04340	_send_tree	_send_tree
+00c04850	_send_all_trees	_send_all_trees
+00c04b70	_compress_block	_compress_block
+00c04f90	_set_data_type	_set_data_type
+00c05040	_bi_flush	_bi_flush
+00c050c0	_bi_windup	_bi_windup
+00c05130	_copy_block	_copy_block
+00c051c0	__tr_init	__tr_init
+00c05230	_gen_codes	_gen_codes
+00c052c0	_build_tree	_build_tree
+00c054c0	_build_bl_tree	_build_bl_tree
+00c05530	__tr_stored_block	__tr_stored_block
+00c055d0	__tr_align	__tr_align
+00c057d0	__tr_flush_block	__tr_flush_block

@@ -1,0 +1,18 @@
+00c03ee0	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 7 .text 100 bytes at 0x00C03EE0, 0 masked relocation bytes, 0/0 relocations proven
+00c03f50	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 9 .text 196 bytes at 0x00C03F50, 0 masked relocation bytes, 0/0 relocations proven
+00c04020	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 11 .text 563 bytes at 0x00C04020, 0 masked relocation bytes, 0/0 relocations proven
+00c04260	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 13 .text 216 bytes at 0x00C04260, 0 masked relocation bytes, 0/0 relocations proven
+00c04340	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 15 .text 1290 bytes at 0x00C04340, 0 masked relocation bytes, 0/0 relocations proven
+00c04850	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 17 .text 621 bytes at 0x00C04850, 12 masked relocation bytes, 3/3 relocations proven: +1bc:D
+00c04b70	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 21 .text 1055 bytes at 0x00C04B70, 28 masked relocation bytes, 7/7 relocations proven: +ce:D
+00c04f90	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 23 .text 129 bytes at 0x00C04F90, 0 masked relocation bytes, 0/0 relocations proven
+00c05040	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 27 .text 127 bytes at 0x00C05040, 0 masked relocation bytes, 0/0 relocations proven
+00c050c0	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 29 .text 109 bytes at 0x00C050C0, 0 masked relocation bytes, 0/0 relocations proven
+00c05130	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 31 .text 130 bytes at 0x00C05130, 4 masked relocation bytes, 1/1 relocations proven: +8:REL3
+00c051c0	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 33 .text 100 bytes at 0x00C051C0, 16 masked relocation bytes, 4/4 relocations proven: +2a:DI
+00c05230	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 35 .text 138 bytes at 0x00C05230, 8 masked relocation bytes, 2/2 relocations proven: +4:DIR3
+00c052c0	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 37 .text 498 bytes at 0x00C052C0, 20 masked relocation bytes, 5/5 relocations proven: +ea:RE
+00c054c0	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 39 .text 108 bytes at 0x00C054C0, 16 masked relocation bytes, 4/4 relocations proven: +11:RE
+00c05530	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 41 .text 160 bytes at 0x00C05530, 8 masked relocation bytes, 2/2 relocations proven: +73:REL
+00c055d0	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 43 .text 497 bytes at 0x00C055D0, 12 masked relocation bytes, 3/3 relocations proven: +df:RE
+00c057d0	LIBRARY_MATCH	vendor zlib-1.2.1(trees.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 45 .text 485 bytes at 0x00C057D0, 48 masked relocation bytes, 12/12 relocations proven: +1e:
