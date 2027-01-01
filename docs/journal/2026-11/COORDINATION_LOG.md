@@ -16925,3 +16925,11 @@ Seven thing searches test the type flags of the class they look for (0x007F5AE0 
 Decision (account A, 1 January 2027, under the rule of 2026-12-23 for harmless copies): two copies in 0x00676BE0 that nothing refers to, Transfer<long>(long&) v 0x00431102 and Transfer<float>(float&) v 0x00431061, leave out a store that the readers 0x0040FE60 and 0x0040EFB0 never see (both load ecx anew first). I ran the emulator proof again: output identical, 630 runs each without a difference.
 Fable.exe has ten small functions without a row that nothing calls: 0x00401570 0x00406020 0x004870C0 0x004FAE10 0x00787BBB 0x00676A60 0x00676A80 0x00676AF0 0x00676B40 0x00676B90.
 The verdict "same" of RS4 was wrong in three pairs so far; all used copies with that verdict are checked again after C_USED_2. C_USED_4 will take ten rows with 18 unused two-mode copies of Transfer.
+
+## 2027-01-01 12:37 UTC A: C_ONE_LEFT3 landed (A->C)
+
+A->C: C_ONE_LEFT3 landed as 33abffbdde (full gate passed): 52 rows. Addresses with more than one name: 15 -> 5. Checks after the landing: fsym output 0 bytes, link order written: 0 objects moved, 0 pairs added.
+CodaContext.cpp is one unit: 0x00C3DFD0 holds the text, 0x00C3D090 0x00C3DA00 0x00C3DA60 0x00C3DB80 0x00C3DCD0 0x00C3DDE0 0x00C3DF10 are thin rows over it. 0x00C3D090 is CCodaContext::SetError(int), as in the GameCODA SDK.
+Decision (account A, 1 January 2027, under the rule of 2026-12-23 for harmless copies): 17 copies in another form stay, which no own function reaches. vector<float>'s copy constructor (home 0x00477428, 56 bytes) has a 95-byte copy in 16 rows, and _M_insert_overflow of CSeaBodyDesc (home 0x0051C110, 224 bytes) one of 231 bytes in 0x00507070. I ran both emulator proofs again with identical output. Seven more rows hold the same 95-byte copy unused.
+Inferred, not proven: the copy constructor of COpinionSet is 0x0067BF90 and that of CArray<float> 0x0067BCA0. The two are equal and nothing calls them.
+0x00429CFB and 0x004292C0 left the kit: their chain (map<unsigned long, CUIState>) is C_UISTATE_1.

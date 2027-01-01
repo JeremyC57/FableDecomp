@@ -7923,7 +7923,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00c10a30	00c62530	??0CPKVoiceParams@@QAE@XZ	same	True
 00c3c840	00c5ff50	??_GCCodaObjectBase@@UAEPAXI@Z	same	False
 00c3c840	00c61610	??_GCCodaObjectBase@@UAEPAXI@Z	same	False
-00c3d9a0	00c3dcd0	??_ECCodaListener@@UAEPAXI@Z	differs	True
+00c3d9a0	00c3dfd0	??_ECCodaListener@@UAEPAXI@Z	differs	True
 00c48740	00c48e00	??1SDecoderMessage@@QAE@XZ	differs	True
 00c75470	00c754a0	??_GCFloatAllpassSection@@UAEPAXI@Z	same	False
 00ca7780	00cab370	??1CUnknown@@UAE@XZ	not decided	True
