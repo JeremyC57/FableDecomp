@@ -1,0 +1,16 @@
+address	leaf
+00c00600	_putShortMSB
+00c00630	_flush_pending
+00c006a0	_z_deflate
+00c00ae0	_z_deflateEnd
+00c00d50	_read_buf
+00c00dd0	_lm_init
+00c00e60	_longest_match
+00c00fd0	_longest_match_fast
+00c01090	_fill_window
+00c011a0	_deflate_stored
+00c013c0	_deflate_fast
+00c01750	_deflate_slow
+00c01b60	_z_deflateReset
+00c01f90	_z_deflateInit2_
+00c021c0	_z_deflateInit_

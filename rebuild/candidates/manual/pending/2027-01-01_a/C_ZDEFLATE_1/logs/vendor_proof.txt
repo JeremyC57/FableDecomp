@@ -1,0 +1,15 @@
+00c00600	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 10 .text 39 bytes at 0x00C00600, 0 masked relocation bytes, 0/0 relocations proven
+00c00630	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 12 .text 100 bytes at 0x00C00630, 0 masked relocation bytes, 0/0 relocations proven
+00c006a0	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 14 .text 1080 bytes at 0x00C006A0, 68 masked relocation bytes, 17/17 relocations proven: +
+00c00ae0	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 16 .text 178 bytes at 0x00C00AE0, 0 masked relocation bytes, 0/0 relocations proven
+00c00d50	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 20 .text 119 bytes at 0x00C00D50, 8 masked relocation bytes, 2/2 relocations proven: +2d:R
+00c00dd0	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 22 .text 135 bytes at 0x00C00DD0, 16 masked relocation bytes, 4/4 relocations proven: +3e:
+00c00e60	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 24 .text 359 bytes at 0x00C00E60, 0 masked relocation bytes, 0/0 relocations proven
+00c00fd0	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 26 .text 192 bytes at 0x00C00FD0, 0 masked relocation bytes, 0/0 relocations proven
+00c01090	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 28 .text 269 bytes at 0x00C01090, 4 masked relocation bytes, 1/1 relocations proven: +bc:R
+00c011a0	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 30 .text 529 bytes at 0x00C011A0, 20 masked relocation bytes, 5/5 relocations proven: +2c:
+00c013c0	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 32 .text 909 bytes at 0x00C013C0, 36 masked relocation bytes, 9/9 relocations proven: +1f:
+00c01750	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 34 .text 1033 bytes at 0x00C01750, 48 masked relocation bytes, 12/12 relocations proven: +
+00c01b60	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 36 .text 145 bytes at 0x00C01B60, 16 masked relocation bytes, 4/4 relocations proven: +5e:
+00c01f90	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 40 .text 558 bytes at 0x00C01F90, 20 masked relocation bytes, 5/5 relocations proven: +44:
+00c021c0	LIBRARY_MATCH	vendor zlib-1.2.1(deflate.c) [/O2 /Oy /W3 /MD /GS /DZ_PREFIX] section 42 .text 37 bytes at 0x00C021C0, 4 masked relocation bytes, 1/1 relocations proven: +1d:RE

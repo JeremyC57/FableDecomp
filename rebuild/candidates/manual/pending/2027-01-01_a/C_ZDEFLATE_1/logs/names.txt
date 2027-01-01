@@ -1,0 +1,16 @@
+row	name of the function, before and after	names it refers to	the names
+00c00600	_putShortMSB	same	
+00c00630	_flush_pending	same	
+00c006a0	_z_deflate	same	__tr_align __tr_stored_block _configuration_table _flush_pending _putShortMSB _z_adler32 _z_crc32 _z_errmsg
+00c00ae0	_z_deflateEnd	same	
+00c00d50	_read_buf	same	_z_adler32 _z_crc32
+00c00dd0	_lm_init	same	_configuration_table
+00c00e60	_longest_match	same	
+00c00fd0	_longest_match_fast	same	
+00c01090	_fill_window	same	_read_buf
+00c011a0	_deflate_stored	same	__tr_flush_block _fill_window _flush_pending
+00c013c0	_deflate_fast	same	__dist_code __length_code __tr_flush_block _fill_window _flush_pending _longest_match _longest_match_fast
+00c01750	_deflate_slow	same	__dist_code __length_code __tr_flush_block _fill_window _flush_pending _longest_match _longest_match_fast
+00c01b60	_z_deflateReset	same	__tr_init _lm_init _z_adler32 _z_crc32
+00c01f90	_z_deflateInit2_	same	_z_deflateEnd _z_deflateReset _z_errmsg _zcalloc _zcfree
+00c021c0	_z_deflateInit_	same	_z_deflateInit2_

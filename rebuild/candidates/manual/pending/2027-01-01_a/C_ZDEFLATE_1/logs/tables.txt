@@ -1,0 +1,6 @@
+table	address in Fable.exe	bytes	values
+_deflate_copyright	-	-	not referred to by the 18 functions
+_configuration_table	0x012AE260	126	equal, 10 pointers to the tables named here
+the 10 function pointers of configuration_table against Fable.exe: 10 right
+deflate_copyright at 0x012AE228: equal
+names of the other data symbols: ?my_version@?1??z_deflateInit2_@@9@9

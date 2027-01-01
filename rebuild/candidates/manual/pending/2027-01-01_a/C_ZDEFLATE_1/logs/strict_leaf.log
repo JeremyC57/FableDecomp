@@ -1,0 +1,16 @@
+00c00600   MATCH            PASS   putShortMSB
+00c006a0   RELOCATION_MATCH PASS   z_deflate
+00c00d50   RELOCATION_MATCH PASS   read_buf
+00c00e60   MATCH            PASS   longest_match
+00c01090   RELOCATION_MATCH PASS   fill_window
+00c013c0   RELOCATION_MATCH PASS   deflate_fast
+00c01b60   RELOCATION_MATCH PASS   z_deflateReset
+00c021c0   RELOCATION_MATCH PASS   z_deflateInit_
+00c00630   MATCH            PASS   flush_pending
+00c00ae0   MATCH            PASS   z_deflateEnd
+00c00dd0   RELOCATION_MATCH PASS   lm_init
+00c00fd0   MATCH            PASS   longest_match_fast
+00c011a0   RELOCATION_MATCH PASS   deflate_stored
+00c01750   RELOCATION_MATCH PASS   deflate_slow
+00c01f90   RELOCATION_MATCH PASS   z_deflateInit2_
+strict leaf + headers: 15 / 15 MATCH or RELOCATION_MATCH with PASS

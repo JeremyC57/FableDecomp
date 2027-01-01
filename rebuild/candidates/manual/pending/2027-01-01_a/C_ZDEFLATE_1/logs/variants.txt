@@ -1,0 +1,30 @@
+variant	test of 00c00600
+none	PASS
+putShortMSB 0x00C00600: low byte first	FAIL
+flush_pending 0x00C00630: total_out not counted	FAIL
+z_deflate 0x00C006A0: header without the check bits	FAIL
+z_deflate 0x00C006A0: trailer written again	FAIL
+z_deflate 0x00C006A0: no BUF_ERROR for a second flush	FAIL
+z_deflate 0x00C006A0: full flush keeps the hash	FAIL
+z_deflateEnd 0x00C00AE0: busy stream gives Z_OK	FAIL
+z_deflateEnd 0x00C00AE0: prev not freed	FAIL
+read_buf 0x00C00D50: one byte less than there is room	FAIL
+lm_init 0x00C00DD0: chain length of the nice length	FAIL
+longest_match 0x00C00E60: chain never shortened	FAIL
+longest_match 0x00C00E60: nice match not limited	FAIL
+longest_match_fast 0x00C00FD0: lookahead not looked at	FAIL
+fill_window 0x00C01090: prev not moved down	FAIL
+fill_window 0x00C01090: match_start not moved	FAIL
+deflate_stored 0x00C011A0: block size one less	FAIL
+deflate_fast 0x00C013C0: no insert behind a match	FAIL
+deflate_slow 0x00C01750: TOO_FAR one less	FAIL
+deflate_slow 0x00C01750: last literal forgotten	FAIL
+z_deflateReset 0x00C01B60: data type not set	FAIL
+z_deflateInit2_ 0x00C01F90: window of 256 kept	FAIL
+z_deflateInit2_ 0x00C01F90: gzip taken for zlib	FAIL
+z_deflateInit_ 0x00C021C0: memory level 9	FAIL
+configuration_table: level 2	FAIL
+configuration_table: level 3	FAIL
+configuration_table: level 5	FAIL
+configuration_table: level 8	FAIL
+configuration_table: level 9	FAIL
