@@ -6797,3 +6797,5 @@ date	account	item	kind	status	note
 2027-01-01	A	00ba5260,00ba6240	naming	claimed	C_USED_3 (ED7): strong copies of GetDiffuseTexture stand before the home
 2027-01-01	A	engine/CThingComponentSet.h	naming	claimed	C_USED_1 (ED7): guarded declaration of TransferBinaryOut
 2027-01-01	A	00429cfb	naming	released	leaves C_ONE_LEFT3: operator++ over map<unsigned long, CUIState> needs the whole chain with 005ff190 005331a0 0060c900 0060eeb0 0061b610 (own kit C_UISTATE_1)
+2027-01-01	A	004b05c0,00676be0,00684610,0075e4c0,00761c00,007f5ae0,007f67c0,007f68b0,008dcb60,00914650,00947eb0,00959800,00b0d360,00b17030,00b1a870,0121ee30,0121ee50,01229a80,01229a90	naming	landed	C_USED_1 (ED7), 2096d0f2d3
+2027-01-01	A	engine/CThingComponentSet.h	naming	released	C_USED_1 landed
