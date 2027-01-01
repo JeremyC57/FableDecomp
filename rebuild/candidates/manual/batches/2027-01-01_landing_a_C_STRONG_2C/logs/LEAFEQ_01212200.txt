@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L415 in HEAD, $L1660 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Push@?$PKCStaticQueue@USFileRequest@@@@UAEJPBUSFileRequest@@@Z -> ?Push@?$PKCStaticQueue@USFileRequest@@@@UAEJPBUSFileRequest@@@Z
+LEAFEQ_EH map line used: __ehhandler$?Push@?$PKCStaticQueue@USFileRequest@@@@UAEJPBUSFileRequest@@@Z -> __ehhandler$?Push@?$PKCStaticQueue@USFileRequest@@@@UAEJPBUSFileRequest@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 81 in new
+LEAFEQ PASS (--eh: leaf 235 bytes, 2 tied and 0 named sections, 54 bytes, 24 relocations, 2 map lines used)

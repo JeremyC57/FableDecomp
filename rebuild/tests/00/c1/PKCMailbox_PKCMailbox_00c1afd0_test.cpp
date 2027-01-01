@@ -1,16 +1,11 @@
-// Behaviour test for 00c1afd0: PKCMailbox constructor -- section, queue pointer, semaphore (0, capacity)
-#include <cstdio>
-static int g_sections = 0; static long g_init = -1, g_max = -1;
-struct PKCCriticalSection { unsigned char m_section[0x18]; PKCCriticalSection() { ++g_sections; } };
-struct PKCSemaphore { void* m_h; PKCSemaphore(long i, long m) : m_h(0) { g_init = i; g_max = m; } };
-struct PKCStaticQueue { long m_capacity; };
-struct PKCMailbox { PKCCriticalSection m_lock; PKCStaticQueue* m_pQueue; PKCSemaphore m_available;
-    PKCMailbox(PKCStaticQueue* queue, long capacity) : m_lock(), m_pQueue(queue), m_available(0, capacity) { } };
-static bool Check() { PKCStaticQueue q; PKCMailbox m(&q, 0x28); return m.m_pQueue == &q && g_sections == 1 && g_init == 0 && g_max == 0x28 && sizeof(PKCMailbox) == 0x20; }
-
-int main()
+// Behaviour test of 0x00C1AFD0, run on the object of the unit: a lock, the queue it gets and a semaphore (0, capacity).
+#define ROW "00c1afd0"
+#define PASS "00c1afd0_TEST PASS"
+#include "../tests/00/c1/PKCDefaultFileManagerFixture.h"
+extern "C" void* __fastcall MakeMailboxR(void* self, int, void* queue, long capacity);
+#pragma comment(linker, "/alternatename:@MakeMailboxR@16=??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue@USFileRequest@@@@J@Z")
+static void Test()
 {
-    if (!Check()) { std::printf("00c1afd0_TEST FAIL\n"); return 1; }
-    std::printf("00c1afd0_TEST PASS\n");
-    return 0;
+    Mailbox* m = &g_m.m_requests.m_mailbox; Clear(); m->m_pQueue = 0; CHECK(Dirty(MakeMailboxR)(m, 0, (void*)0x1230, 17) == m); ORDER("CS"); CHECK(m->m_pQueue == (void*)0x1230 && g_initial == 0 && g_maximum == 17 && g_lastSection == &m->m_lock && g_lastSemaphore == &m->m_available);
+    SWEEP(Quiet(), Dirty(MakeMailboxR)(m, 0, 0, 1), !g_sections && !g_semaphores, 2);
 }

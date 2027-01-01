@@ -1,26 +1,11 @@
-// Behaviour test for 00c1ae20: PKCTRRedblackMap constructor -- empty tree over the sentinel, allocator kept, sentinel key/value untouched
-#include <cstdio>
-#include <new>
-struct CMapNodeAllocator { virtual void Free(void*) { } virtual void* Allocate() { return 0; } virtual ~CMapNodeAllocator() { } };
-struct PKCTRRedblackNode { PKCTRRedblackNode* Left; PKCTRRedblackNode* Right; PKCTRRedblackNode* Parent; long Colour; unsigned long Key; void* Value; };
-struct PKCTRRedblackMap {
-    CMapNodeAllocator* PAllocator; PKCTRRedblackNode Sentinel; PKCTRRedblackNode* Root; PKCTRRedblackNode* LastFound;
-    PKCTRRedblackMap(CMapNodeAllocator* allocator) : PAllocator(allocator)
-    { Root = &Sentinel; LastFound = &Sentinel; Sentinel.Left = &Sentinel; Sentinel.Right = &Sentinel; Sentinel.Parent = 0; Sentinel.Colour = 0; }
-};
-static bool Check()
+// Behaviour test of 0x00C1AE20, run on the object of the unit: an empty tree on the allocator it gets: root and last hit are the sentinel, whose links go to itself and which is black and without a parent.
+#define ROW "00c1ae20"
+#define PASS "00c1ae20_TEST PASS"
+#include "../tests/00/c1/PKCDefaultFileManagerFixture.h"
+extern "C" void* __fastcall MakeMapR(void* self, int, void* allocator);
+#pragma comment(linker, "/alternatename:@MakeMapR@12=??0?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAE@PAV?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@@Z")
+static void Test()
 {
-    static unsigned char buf[sizeof(PKCTRRedblackMap)];
-    for (unsigned int i = 0; i < sizeof(buf); ++i) buf[i] = 0x5a;
-    CMapNodeAllocator a;
-    PKCTRRedblackMap* m = new (buf) PKCTRRedblackMap(&a);
-    return m->PAllocator == &a && m->Root == &m->Sentinel && m->LastFound == &m->Sentinel && m->Sentinel.Left == &m->Sentinel
-        && m->Sentinel.Right == &m->Sentinel && m->Sentinel.Parent == 0 && m->Sentinel.Colour == 0 && m->Sentinel.Key == 0x5a5a5a5a
-        && sizeof(PKCTRRedblackMap) == 0x24;
-}
-int main()
-{
-    if (!Check()) { std::printf("00c1ae20_TEST FAIL\n"); return 1; }
-    std::printf("00c1ae20_TEST PASS\n");
-    return 0;
+    memset(g_raw, 0x33, sizeof g_raw); CHECK(Dirty(MakeMapR)(&g_map, 0, (void*)0x1234) == &g_map); CHECK(g_map.PAllocator == (void*)0x1234 && g_map.Root == g_nil && g_map.LastFound == g_nil && g_nil->Left == g_nil && g_nil->Right == g_nil && g_nil->Parent == 0 && g_nil->Colour == 0);
+    CHECK(g_nil->Key == 0x33333333 && g_nil->Value == (SOpenFile*)0x33333333); CHECK(((long*)&g_map)[-1] == 0x33333333 && ((long*)(&g_map + 1))[0] == 0x33333333);
 }

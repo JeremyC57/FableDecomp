@@ -44398,45 +44398,45 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c19f10	~CNumericEventTriggerVisitor	CNumericEventTriggerVisitor	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c19f10.cpp
 00c19f20	`scalar deleting destructor'	CTextEventTriggerVisitor	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c19f20.cpp
 00c19f40	`scalar deleting destructor'	CNumericEventTriggerVisitor	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c19f40.cpp
-00c19f60	SetMemberConst_00c19f60	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c19f60.cpp
-00c19f70	ScalarDeletingDestructor	CVtable_012b2fb8	unknown	undefined	0		0			discovered	gapscan							
+00c19f60	~PKCFileManager	PKCFileManager	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c19f60.cpp
+00c19f70	`scalar deleting destructor'	PKCFileManager	unknown	undefined	0		0			discovered	gapscan							
 00c19f90	GetUnitSize	PKCDefaultFileManager	unknown	undefined	0		0	unmeasured	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c1\0x00C19F90_global_Getter_Field84.cpp	PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\Global_GetterField84_00c19f90.cpp
 00c19fa0	ReleaseFileObject	PKCDefaultFileManager	unknown	undefined	0		0	yes	accepted									
 00c1a070	GetFileSize	PKCDefaultFileManager	unknown	undefined	0		0	yes	accepted									
 00c1a110	QueueRead	PKCDefaultFileManager	unknown	undefined	0		0	yes	accepted									
 00c1a230	~PKCDefaultFileManager	PKCDefaultFileManager	unknown	undefined	0		0	yes	accepted									
 00c1a370	CloseFile	PKCDefaultFileManager	unknown	undefined	0		0	yes	accepted									
-00c1a510	FileManager_OpenFileByName	_global	unknown	undefined	0		0	yes	accepted									
-00c1a870	FileManager_CloseHandleOnException	_global	unknown	undefined	0		0	yes	accepted									
-00c1a9c0	FileManager_AsyncReadThread	_global	unknown	undefined	0		0	yes	accepted									
+00c1a510	OpenFile	PKCDefaultFileManager	unknown	undefined	0		0	yes	accepted									
+00c1a870	ReleaseFile	PKCDefaultFileManager	unknown	undefined	0		0	yes	accepted									
+00c1a9c0	AsyncReadThread	PKCDefaultFileManager	unknown	undefined	0		0	yes	accepted									
 00c1abb0	Open	PKCDefaultFileManager	unknown	undefined	0		0	yes	accepted									
 00c1ac30	ThreadProc	PKCDefaultFileManager	unknown	undefined	0		0	unmeasured	accepted									
 00c1ac40	PKCDefaultFileManager	PKCDefaultFileManager	unknown	undefined	0		0	yes	accepted									
-00c1adb0	~SPair_00c1adb0	_unattributed	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
-00c1ae20	PKCTRRedblackMap	PKCTRRedblackMap	__thiscall	undefined	1	CResourceList *	0	yes	accepted									
-00c1ae50	Find	PKCTRRedblackMap	unknown	undefined	0		0	yes	accepted									
+00c1adb0	~PKCMailbox	PKCMailbox<SFileRequest>	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
+00c1ae20	PKCTRRedblackMap	PKCTRRedblackMap<unsigned long, SOpenFile *>	__thiscall	undefined	1	CResourceList *	0	yes	accepted									
+00c1ae50	Find	PKCTRRedblackMap<unsigned long, SOpenFile *>	unknown	undefined	0		0	yes	accepted									
 00c1aea0	~PKCStaticQueue	PKCStaticQueue<SFileRequest>	__thiscall	void	1	CEngineLandscapeLODMap *	1	yes	accepted									
 00c1aec0	Push	PKCStaticQueue<SFileRequest>	unknown	undefined	0		0			discovered	gapscan							
-00c1afb0	sub_00c1afb0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c1afc0	sub_00c1afc0	_global	unknown	undefined	0		0			discovered	gapscan							
+00c1afb0	GetCount	PKCStaticQueue<SFileRequest>	unknown	undefined	0		0			discovered	gapscan							
+00c1afc0	IsFull	PKCStaticQueue<SFileRequest>	unknown	undefined	0		0			discovered	gapscan							
 00c1afd0	PKCMailbox	PKCMailbox<SFileRequest>	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
 00c1b030	Receive	PKCMailbox<SFileRequest>	unknown	undefined	0		0	yes	accepted									
 00c1b130	Send	PKCMailbox<SFileRequest>	unknown	undefined	0		0	yes	accepted									
-00c1b1e0	Release	CMapNodeAllocator	__thiscall	long	1	CTexture *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CTexture_GetNoLevels_00c1b1e0.cpp
-00c1b200	RotateLeft	PKCTRRedblackMap	unknown	undefined	0		0	yes	accepted									
-00c1b250	RotateRight	PKCTRRedblackMap	unknown	undefined	0		0	yes	accepted									
+00c1b1e0	Release	IMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>	__thiscall	long	1	CTexture *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CTexture_GetNoLevels_00c1b1e0.cpp
+00c1b200	RotateLeft	PKCTRRedblackMap<unsigned long, SOpenFile *>	unknown	undefined	0		0	yes	accepted									
+00c1b250	RotateRight	PKCTRRedblackMap<unsigned long, SOpenFile *>	unknown	undefined	0		0	yes	accepted									
 00c1b2a0	~CRequestQueue	CRequestQueue	__fastcall	void	2	allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_> *,pair<CCharString,CSymbolMap::CSymbolInfo> *	1	yes	accepted									
-00c1b320	Free	CMapNodeAllocator	unknown	undefined	0		0			discovered	gapscan							
-00c1b330	Allocate	CMapNodeAllocator	unknown	undefined	0		0			discovered	gapscan							
+00c1b320	Free	CMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>	unknown	undefined	0		0			discovered	gapscan							
+00c1b330	Allocate	CMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>	unknown	undefined	0		0			discovered	gapscan							
 00c1b340	PKCStaticQueue	PKCStaticQueue<SFileRequest>	unknown	undefined	0		0	yes	accepted									
 00c1b370	Pop	PKCStaticQueue<SFileRequest>	unknown	undefined	0		0			discovered	gapscan							
 00c1b460	OldestIndex	PKCStaticQueue<SFileRequest>	__thiscall	long	1	CAIStateGroup_HoverHornetQueen *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointa_00c1b460.cpp
-00c1b470	InsertFixup	PKCTRRedblackMap	__thiscall	_Tree_iterator<std::_Tree_val<std::_Tmap_traits<long,CBlendedParticleEffectSet,std::less<long>,std::allocator<std::pair<long_const_,CBlendedParticleEffectSet>_>,0>_>_>	4	_Tree<std::_Tmap_traits<long,CBlendedParticleEffectSet,std::less<long>,std::allocator<std::pair<long_const_,CBlendedParticleEffectSet>_>,0>_> *,bool,_Node *,_Node *	1	yes	accepted									
-00c1b560	DeleteFixup	PKCTRRedblackMap	unknown	undefined	0		0	yes	accepted									
+00c1b470	InsertFixup	PKCTRRedblackMap<unsigned long, SOpenFile *>	__thiscall	_Tree_iterator<std::_Tree_val<std::_Tmap_traits<long,CBlendedParticleEffectSet,std::less<long>,std::allocator<std::pair<long_const_,CBlendedParticleEffectSet>_>,0>_>_>	4	_Tree<std::_Tmap_traits<long,CBlendedParticleEffectSet,std::less<long>,std::allocator<std::pair<long_const_,CBlendedParticleEffectSet>_>,0>_> *,bool,_Node *,_Node *	1	yes	accepted									
+00c1b560	DeleteFixup	PKCTRRedblackMap<unsigned long, SOpenFile *>	unknown	undefined	0		0	yes	accepted									
 00c1b6b0	`scalar deleting destructor'	PKCDefaultFileManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c1b6b0.cpp
 00c1b6d0	CRequestQueue	CRequestQueue	__thiscall	void	3	CThingMapManager *,long,C2DBoxI *	1	yes	accepted									
-00c1b720	Insert	PKCTRRedblackMap	unknown	undefined	0		0	yes	accepted									
-00c1b7d0	Remove	PKCTRRedblackMap	unknown	undefined	0		0	yes	accepted									
+00c1b720	Insert	PKCTRRedblackMap<unsigned long, SOpenFile *>	unknown	undefined	0		0	yes	accepted									
+00c1b7d0	Remove	PKCTRRedblackMap<unsigned long, SOpenFile *>	unknown	undefined	0		0	yes	accepted									
 00c1b8b0	Open	CForwardingFileManager	unknown	undefined	0		0			discovered	gapscan							
 00c1b930	ReleaseFileObject	CForwardingFileManager	__thiscall	void	1	CTCDParticleEmitter *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CTCDParticleEmitter_EditFrameUpdate_00c1b930.cpp
 00c1b950	CForwardingFileManager	CForwardingFileManager	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									

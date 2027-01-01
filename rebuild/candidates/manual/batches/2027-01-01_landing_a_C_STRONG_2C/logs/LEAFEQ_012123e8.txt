@@ -1,0 +1,6 @@
+LEAFEQ_EH HOME_CHANGE 00c1b2a0 NODUPLICATES -> ANY (defined in the class, libpk/PKCDefaultFileManager.h; in Fable.exe it stands behind the ordinary functions of PKCDefaultFileManager.cpp (00c19f90 to 00c1ac40), among the templates of PKCStaticQueue.h and PKCMailbox.h)
+LEAFEQ_EH funclet: label $L474 in HEAD, $L1528 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??1CRequestQueue@@QAE@XZ -> ??1CRequestQueue@@QAE@XZ
+LEAFEQ_EH map line used: __ehhandler$??1CRequestQueue@@QAE@XZ -> __ehhandler$??1CRequestQueue@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 80 in new
+LEAFEQ PASS (--eh: leaf 104 bytes, 2 tied and 0 named sections, 70 bytes, 14 relocations, 2 map lines used)

@@ -2913,7 +2913,7 @@ va	section	kind	evidence
 0x012B2FB8	.rdata	bound	??_7PKCFileManager@@6B@ (witness 00c1a230)
 0x012B2FC8	.rdata	bound	??_7?$PKCStaticQueue@USFileRequest@@@@6B@ (witness 00c1aea0)
 0x012B30E4	.rdata	bound	??_7PKCDefaultFileManager@@6B@ (witness 00c1a230)
-0x012B30EC	.rdata	bound	??_7CMapNodeAllocator@@6B@ (witness 00c1ac40)
+0x012B30EC	.rdata	bound	??_7?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@ (witness 00c1ac40)
 0x012B3224	.rdata	bound	??_7CForwardingFileManager@@6B@ (witness 00c1b950)
 0x012B3230	.rdata	bound	__real@37800080 (witness 00c1bb00)
 0x012B3238	.rdata	bound	_DefaultReverbParameters (witness 00c1c220)

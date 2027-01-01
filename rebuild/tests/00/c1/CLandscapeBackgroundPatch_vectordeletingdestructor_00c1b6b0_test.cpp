@@ -1,55 +1,13 @@
-#include <cstdio>
-
-class CLandscapeBackgroundPatch { public:
-    void* vftable;
-    int destroyed;
-};
-
-static int g_freed = 0;
-static CLandscapeBackgroundPatch* g_last_dtor = 0;
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c1a230(CLandscapeBackgroundPatch* self)
+// Behaviour test of 0x00C1B6B0, run on the object of the unit: slot 1 of the table: destroys the manager, frees it only when bit 0 is set, returns it.
+#define ROW "00c1b6b0"
+#define PASS "CLandscapeBackgroundPatch_00c1b6b0_TEST PASS"
+#include "../tests/00/c1/PKCDefaultFileManagerFixture.h"
+extern "C" void* g_managerTable[2];      // class table 0x012B30E4
+#pragma comment(linker, "/alternatename:_g_managerTable=??_7PKCDefaultFileManager@@6B@")
+static int g_naps; static void* g_closed; static void __stdcall Nap(unsigned long ms) { CHECK(ms == 100); ++g_naps; Step('z'); if (g_naps == 2) g_m.m_requests.m_queue.m_used = 3; } static int __stdcall Shut(void* h) { g_closed = h; Step('h'); return 1; }
+static void Ready(bool full) { Clear(); g_naps = 0; g_m.m_hThread = (void*)0x77; g_m.m_requests.m_queue.m_pSlots = (SFileRequest*)g_block[40]; g_m.m_requests.m_queue.m_used = full ? 4 : 0; g_sections = 2; g_semaphores = 2; g_blocks = 1; }
+static void Test()
 {
-    g_last_dtor = self;
-    self->destroyed = 1;
-}
-
-void operator delete(void* p)
-{
-    g_freed = 1;
-    (void)p;
-}
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c1a230(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
-
-int main()
-{
-    CLandscapeBackgroundPatch a;
-    a.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
-        std::printf("FAIL no-free path\n");
-        return 1;
-    }
-
-    CLandscapeBackgroundPatch b;
-    b.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
-        std::printf("FAIL free path\n");
-        return 1;
-    }
-
-    std::printf("CLandscapeBackgroundPatch_00c1b6b0_TEST PASS\n");
-    return 0;
+    typedef void* (__fastcall* End)(void* self, int, unsigned int flags); Import("Sleep", Nap); Import("CloseHandle", Shut); g_watch = true;
+    for (unsigned int f = 0; f < 4; ++f) { Ready(false); CHECK(Dirty((End)g_managerTable[1])(&g_m, 0, f) == &g_m); ORDER(f & 1 ? "LRUWhsscdcd" : "LRUWhsscdc"); CHECK(g_deleted == (f & 1 ? (void*)&g_m : (void*)g_block[40]) && !g_sections && !g_semaphores); }
 }

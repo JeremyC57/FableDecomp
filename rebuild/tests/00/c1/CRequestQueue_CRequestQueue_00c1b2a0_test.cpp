@@ -1,16 +1,9 @@
-// Behaviour test for 00c1b2a0: CRequestQueue destructor -- mailbox semaphore, mailbox section, then the queue
-#include <cstdio>
-static int g_order[4]; static int g_n = 0;
-struct PKCCriticalSection { unsigned char m_section[0x18]; ~PKCCriticalSection() { g_order[g_n++] = 2; } };
-struct PKCSemaphore { void* m_h; ~PKCSemaphore() { g_order[g_n++] = 1; } };
-struct PKCStaticQueue { long m_capacity; ~PKCStaticQueue() { g_order[g_n++] = 3; } };
-struct PKCMailbox { PKCCriticalSection m_lock; PKCStaticQueue* m_pQueue; PKCSemaphore m_available; };
-struct CRequestQueue { PKCStaticQueue m_queue; PKCMailbox m_mailbox; ~CRequestQueue() { } };
-static bool Check() { { CRequestQueue q; } return g_n == 3 && g_order[0] == 1 && g_order[1] == 2 && g_order[2] == 3; }
-
-int main()
+// Behaviour test of 0x00C1B2A0, run on the object of the unit: destroys the mailbox (semaphore, lock), then the queue with its slots.
+#define ROW "00c1b2a0"
+#define PASS "00c1b2a0_TEST PASS"
+#include "../tests/00/c1/PKCDefaultFileManagerFixture.h"
+static void Test()
 {
-    if (!Check()) { std::printf("00c1b2a0_TEST FAIL\n"); return 1; }
-    std::printf("00c1b2a0_TEST PASS\n");
-    return 0;
+    Clear(); g_watch = true; CRequestQueue* q = &g_m.m_requests; q->m_queue.m_pSlots = (SFileRequest*)g_block[9]; Quiet(); g_sections = g_semaphores = g_blocks = 1; Dirty(EndQueues)(q); ORDER("scd"); CHECK(g_deleted == g_block[9] && g_lastSemaphore == &q->m_mailbox.m_available && g_lastSection == &q->m_mailbox.m_lock);
+    LATE((Clear(), q->m_queue.m_pSlots = (SFileRequest*)g_block[9], g_sections = g_semaphores = g_blocks = 1), Dirty(EndQueues)(q), !g_sections && !g_semaphores && !g_blocks, 2);
 }

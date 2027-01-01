@@ -1,0 +1,10 @@
+# leaf ?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+EQ	EQ	00c1a510	b,c	strong	850	850	n	n	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L809
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L810
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L811
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L812
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L813
+EQ	EQ	0121233b	a2	static	10	-	n	n	__ehhandler$?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z

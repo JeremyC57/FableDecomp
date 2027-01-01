@@ -1,0 +1,17 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13103 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 1714 landed candidate objects
+orphan check: preprocessor cache 2505 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1714 hits (791 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0PKCTRRedblackMap@@QAE@PAVCMapNodeAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1SPair_00c1adb0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CMapNodeAllocator@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@PKCTRRedblackMap@@QAEJPBK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RotateRight@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z: 0 landed objects define or reference it, 0 not cleared

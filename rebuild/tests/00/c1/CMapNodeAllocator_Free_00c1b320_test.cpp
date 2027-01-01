@@ -1,12 +1,8 @@
-// Behaviour test for 00c1b320: CMapNodeAllocator::Free -- returns a node block to the heap
-#include <cstdio>
-#include <new>
-static int g_freed = 0;
-struct CMapNodeAllocator { virtual void Free(void* node) { ++g_freed; ::operator delete(node); } virtual ~CMapNodeAllocator() { } };
-static bool Check() { CMapNodeAllocator a; void* p = ::operator new(0x18); a.Free(p); return g_freed == 1; }
-int main()
+// Behaviour test of 0x00C1B320, run on the object of the unit: slot 0 of the table: gives the node back to the heap.
+#define ROW "00c1b320"
+#define PASS "00c1b320_TEST PASS"
+#include "../tests/00/c1/PKCDefaultFileManagerFixture.h"
+static void Test()
 {
-    if (!Check()) { std::printf("00c1b320_TEST FAIL\n"); return 1; }
-    std::printf("00c1b320_TEST PASS\n");
-    return 0;
+    typedef void (__fastcall* Free_)(void* self, int, void* node); Clear(); g_watch = true; Dirty((Free_)g_heapTable[0])(&g_m.m_allocator, 0, &g_node[4]); ORDER("d"); CHECK(g_deleted == &g_node[4]); Dirty((Free_)g_heapTable[0])(&g_m.m_allocator, 0, 0); CHECK(g_deleted == 0);
 }

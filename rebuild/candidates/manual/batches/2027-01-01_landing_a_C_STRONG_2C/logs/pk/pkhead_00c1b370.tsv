@@ -1,0 +1,6 @@
+# leaf ?Pop@?$PKCStaticQueue@USFileRequest@@@@UAE?AUSFileRequest@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c1b460	a,b,c	pickany	12	12	y	y	?OldestIndex@?$PKCStaticQueue@USFileRequest@@@@QAEHXZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L747
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Pop@?$PKCStaticQueue@USFileRequest@@@@UAE?AUSFileRequest@@XZ

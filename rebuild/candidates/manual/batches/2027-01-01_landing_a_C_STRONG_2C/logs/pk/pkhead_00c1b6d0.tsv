@@ -1,0 +1,6 @@
+# leaf ??0CRequestQueue@@QAE@J@Z  source_a=yes  
+EQ	EQ	00c1adb0	b,c	pickany	76	76	n	n	??1?$PKCMailbox@USFileRequest@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L455
+EQ	EQ	012121e8	a2	static	10	-	n	n	__ehhandler$??1?$PKCMailbox@USFileRequest@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L471
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CRequestQueue@@QAE@J@Z

@@ -1,0 +1,7 @@
+NOTE	rebuild/tests/00/c1/PKCDefaultFileManager_ReleaseFileObject_00c19fa0_test.cpp: new local class File (no shared header)
+NOTE	rebuild/tests/00/c1/PKCDefaultFileManager_AsyncReadThread_00c1a9c0_test.cpp: new local class Answer (no shared header)
+NOTE	rebuild/tests/00/c1/PKCDefaultFileManager_ThreadProc_00c1ac30_test.cpp: new local class Answer (no shared header)
+NOTE	rebuild/tests/00/c1/PKCMailbox_Receive_00c1b030_test.cpp: new local class Other (no shared header)
+NOTE	rebuild/tests/00/c1/PKCMailbox_Send_00c1b130_test.cpp: new local class Other (no shared header)
+NOTE	rebuild/tests/00/c1/CMapNodeAllocator_Release_00c1b1e0_test.cpp: new local class Free_ (no shared header)
+NOTE	rebuild/tests/01/21/global_Unwind012122a4_012122a4_test.cpp: new local class PKCTRRedblackMapNode (no shared header)

@@ -1,0 +1,4 @@
+# leaf ?QueueRead@PKCDefaultFileManager@@QAE_NKKPAX000@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	strong	67	-	y	y	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L577
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?QueueRead@PKCDefaultFileManager@@QAE_NKKPAX000@Z

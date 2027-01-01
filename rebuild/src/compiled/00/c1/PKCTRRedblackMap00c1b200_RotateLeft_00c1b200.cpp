@@ -1,27 +1,7 @@
-// PKCTRRedblackMap::RotateLeft(PKCTRRedblackMapNode* x) -- rotate node x left: its right child y takes its place (y->Left becomes x->Right), x becomes y's left child; the root is re-pointed when x had no parent
-// Leaf: ?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1B200, 73 bytes (+ int3 padding), __fastcall `ret 4`.
-// Identity: the libpk audio library's red-black map (the landed InsertFixup 0x00C1B470 model (no vtable: node allocator +0, nil sentinel +4, root +0x1c, lookup cache +0x20; key +0x10 unsigned, value +0x14)). Callers: its InsertFixup @ 0x00C1B470 and delete fixup;
-//   the mirror rotation is @ 0x00C1B250. No PDB name set holds a PKCTR symbol: the names are descriptive.
-// Shape: the textbook (Niemann) rotation: the sentinel address `lea edi,[ecx+4]` is formed once after the first
-//   store; a null parent (not the sentinel) means x was the root (`mov [ecx+1Ch],eax`).
-// Label correction: the catalog's `List_RemoveNode_Variant2` is wrong (this is a tree rotation).
-#include "libpk/PKCTRRedblackMap.h"
-
-void PKCTRRedblackMap::RotateLeft(PKCTRRedblackMapNode* x)
-{
-    PKCTRRedblackMapNode* y = x->Right;
-    x->Right = y->Left;
-    if (y->Left != &Sentinel) y->Left->Parent = x;
-    if (y != &Sentinel) y->Parent = x->Parent;
-    if (x->Parent) {
-        if (x == x->Parent->Left)
-            x->Parent->Left = y;
-        else
-            x->Parent->Right = y;
-    } else {
-        Root = y;
-    }
-    y->Left = x;
-    if (x != &Sentinel) x->Parent = y;
-}
+// PKCTRRedblackMap<unsigned long, SOpenFile*>::RotateLeft(Node* x) -- turns a node down to the left, on 600 random search trees, word for word as a second statement of the rule does it
+// Leaf: ?RotateLeft@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+// Flags: /EHsc /Ob1
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1B200, 73 bytes.
+// Name: descriptive, by what it does. Called by InsertFixup and DeleteFixup.
+// Option S thin row: the function stands in the unit of PKCDefaultFileManager.cpp, in the row 0x00C1AC40 included below; no code of its own.
+#include "../src/compiled/00/c1/PKCDefaultFileManager_PKCDefaultFileManager_00c1ac40.cpp"

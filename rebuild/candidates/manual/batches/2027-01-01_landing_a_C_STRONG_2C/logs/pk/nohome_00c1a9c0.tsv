@@ -1,0 +1,6 @@
+??0?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@QAE@XZ
+??0?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@QAE@XZ
+??0?$PKCQueue@USFileRequest@@@@QAE@XZ
+??0PKCFileManager@@QAE@XZ
+?GetMailbox@CRequestQueue@@QAEPAV?$PKCMailbox@USFileRequest@@@@XZ
+?Init@CString@@QAEXXZ

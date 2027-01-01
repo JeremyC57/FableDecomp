@@ -12,12 +12,12 @@ struct PKCProtectionInstance {
 struct SFileRequest { void* m_hFile; unsigned long m_key; unsigned long m_size; void* m_a; void* m_b; void* m_c; void* m_d; };
 struct SOpenFile { void* m_hFile; long m_pendingRequests; };
 
-struct PKCTRRedblackNode { PKCTRRedblackNode* Left; PKCTRRedblackNode* Right; PKCTRRedblackNode* Parent; long Colour; unsigned long Key; void* Value; };
+struct PKCTRRedblackMapNode { PKCTRRedblackMapNode* Left; PKCTRRedblackMapNode* Right; PKCTRRedblackMapNode* Parent; long Colour; unsigned long Key; void* Value; };
 struct PKCTRRedblackMap {
-    PKCTRRedblackNode Sentinel; PKCTRRedblackNode* Root; PKCTRRedblackNode* LastFound;
+    PKCTRRedblackMapNode Sentinel; PKCTRRedblackMapNode* Root; PKCTRRedblackMapNode* LastFound;
     long Find(const unsigned long* key, void** value)
     {
-        PKCTRRedblackNode* node = Root;
+        PKCTRRedblackMapNode* node = Root;
         while (node != &Sentinel) {
             if (*key == node->Key) { *value = node->Value; LastFound = node; return 0; }
             if (*key < node->Key) node = node->Left; else node = node->Right;
@@ -59,7 +59,7 @@ int main()
     int bad = 0, x1, x2, x3, x4;
     static PKCDefaultFileManager m;
     SOpenFile f5 = { (void*)0x55, 0 }, f9 = { (void*)0x99, 2 };
-    PKCTRRedblackNode n5, n9;
+    PKCTRRedblackMapNode n5, n9;
     n5.Left = &m.m_files.Sentinel; n5.Right = &n9; n5.Key = 5; n5.Value = &f5;
     n9.Left = &m.m_files.Sentinel; n9.Right = &m.m_files.Sentinel; n9.Key = 9; n9.Value = &f9;
     m.m_files.Root = &n5; m.m_mailbox.m_result = 0;

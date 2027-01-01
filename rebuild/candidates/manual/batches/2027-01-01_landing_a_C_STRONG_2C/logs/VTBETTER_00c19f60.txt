@@ -1,0 +1,6 @@
+  NEW_OK ??_7?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@ 012b30ec
+  NEW_OK ??_7?$PKCStaticQueue@USFileRequest@@@@6B@ 012b2fc8
+  NEW_OK ??_7PKCDefaultFileManager@@6B@ 012b30e4
+  STOP NEW_WRONG ??_7?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@: ??_7?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@ retail 012b2fc0 slots 2 BAD notes 0 | BINDING_BY_KIT 012b2fc0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2fc0 from the landed bindings; stored by the instruction at 00c1ae12 | BAD the address 012b2fc
+  STOP NEW_WRONG ??_7?$PKCQueue@USFileRequest@@@@6B@: ??_7?$PKCQueue@USFileRequest@@@@6B@ retail 012b3084 slots 4 BAD notes 0 | BINDING_BY_KIT 012b3084: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b3084 from the landed bindings; stored by the instruction at 00c1b1d2 | BAD the address 012b3084 is no landed class table: only th
+VTBETTER 00c19f60 tables compared: HEAD 1 of 1, now 6 of 6; cured or new 3, gone 0, stopping 2

@@ -1,77 +1,18 @@
-// Behaviour test for 0x00C1A110 PKCDefaultFileManager::QueueRead: unknown key -> false (nothing posted); known key ->
-// pending count +1 and the seven-word request posted; a failed post -> pending count restored and false.
-#include <cstdio>
-
-static int g_lockDepth, g_locks;
-struct PKCCriticalSection { int dummy; };
-struct PKCProtectionInstance {
-    PKCCriticalSection* m_pSection;
-    PKCProtectionInstance(PKCCriticalSection* s) : m_pSection(s) { ++g_lockDepth; ++g_locks; }
-    ~PKCProtectionInstance() { --g_lockDepth; }
-};
-struct SFileRequest { void* m_hFile; unsigned long m_key; unsigned long m_size; void* m_a; void* m_b; void* m_c; void* m_d; };
-struct SOpenFile { void* m_hFile; long m_pendingRequests; };
-
-struct PKCTRRedblackNode { PKCTRRedblackNode* Left; PKCTRRedblackNode* Right; PKCTRRedblackNode* Parent; long Colour; unsigned long Key; void* Value; };
-struct PKCTRRedblackMap {
-    PKCTRRedblackNode Sentinel; PKCTRRedblackNode* Root; PKCTRRedblackNode* LastFound;
-    long Find(const unsigned long* key, void** value)
-    {
-        PKCTRRedblackNode* node = Root;
-        while (node != &Sentinel) {
-            if (*key == node->Key) { *value = node->Value; LastFound = node; return 0; }
-            if (*key < node->Key) node = node->Left; else node = node->Right;
-        }
-        return 3;
-    }
-};
-struct PKCMailbox {
-    long m_result; int m_sends; SFileRequest m_last; int m_lockDepthAtSend;
-    long Send(const SFileRequest* r) { ++m_sends; m_last = *r; m_lockDepthAtSend = g_lockDepth; return m_result; }
-};
-struct PKCDefaultFileManager {
-    PKCCriticalSection m_lock; PKCTRRedblackMap m_files; PKCMailbox m_mailbox;
-    bool QueueRead(unsigned long key, unsigned long size, void* a, void* b, void* c, void* d)
-    {
-        SFileRequest request;
-        {
-            PKCProtectionInstance lock(&m_lock);
-            SOpenFile* file;
-            if (m_files.Find(&key, (void**)&file) != 0)
-                return false;
-            request.m_hFile = file->m_hFile;
-            ++file->m_pendingRequests;
-        }
-        request.m_key = key; request.m_size = size; request.m_a = a; request.m_b = b; request.m_c = c; request.m_d = d;
-        if (m_mailbox.Send(&request) != 0) {
-            PKCProtectionInstance lock(&m_lock);
-            SOpenFile* file;
-            if (m_files.Find(&key, (void**)&file) == 0)
-                --file->m_pendingRequests;
-            return false;
-        }
-        return true;
-    }
-};
-
-int main()
+// Behaviour test of 0x00C1A110, run on the object of the unit: under the lock: unknown file false; else the request (handle, key, offset, size, buffer, context, callback) goes into the queue and the file counts one more; a full queue takes the count back.
+#define ROW "00c1a110"
+#define PASS "00c1a110_TEST PASS"
+#include "../tests/00/c1/PKCDefaultFileManagerFixture.h"
+static unsigned long Pick(int n, bool known) { Node* o[64]; Walk(g_map.Root, 0, o, 0); unsigned long k = known ? o[Random(n)]->Key : NewKey(); return k; } static Node* At(unsigned long key) { Node* n = g_map.Root; while (n != g_nil && n->Key != key) n = key < n->Key ? n->Left : n->Right; return n; }
+static void Test()
 {
-    int bad = 0, x1, x2, x3, x4;
-    static PKCDefaultFileManager m;
-    SOpenFile f5 = { (void*)0x55, 0 }, f9 = { (void*)0x99, 2 };
-    PKCTRRedblackNode n5, n9;
-    n5.Left = &m.m_files.Sentinel; n5.Right = &n9; n5.Key = 5; n5.Value = &f5;
-    n9.Left = &m.m_files.Sentinel; n9.Right = &m.m_files.Sentinel; n9.Key = 9; n9.Value = &f9;
-    m.m_files.Root = &n5; m.m_mailbox.m_result = 0;
-    if (m.QueueRead(7, 100, &x1, &x2, &x3, &x4) || m.m_mailbox.m_sends != 0 || g_lockDepth != 0) bad = 1;
-    if (!m.QueueRead(9, 0x800, &x1, &x2, &x3, &x4) || f9.m_pendingRequests != 3 || m.m_mailbox.m_sends != 1) bad = 1;
-    SFileRequest& r = m.m_mailbox.m_last;
-    if (r.m_hFile != (void*)0x99 || r.m_key != 9 || r.m_size != 0x800 || r.m_a != &x1 || r.m_b != &x2 || r.m_c != &x3
-        || r.m_d != &x4 || m.m_mailbox.m_lockDepthAtSend != 0 || m.m_files.LastFound != &n9) bad = 1;
-    m.m_mailbox.m_result = 1;                           // queue full: the pending count is given back
-    if (m.QueueRead(5, 1, 0, 0, 0, 0) || f5.m_pendingRequests != 0 || m.m_mailbox.m_sends != 2 || g_lockDepth != 0) bad = 1;
-    if (g_locks != 4) bad = 1;
-    if (bad) { std::printf("00c1a110_TEST FAIL\n"); return 1; }
-    std::printf("00c1a110_TEST PASS\n");
-    return 0;
+    for (int run = 0; run < 300; ++run) {
+        int n = run % 20; bool known = n && run % 3; bool full = run % 5 == 2; Tree(n); Queue& q = g_m.m_requests.m_queue; q.m_writeIndex = run % 4; q.m_used = full ? 4 : run % 4; unsigned long used = q.m_used; unsigned long key = Pick(n, known); Node* f = At(key); unsigned long refs = known ? f->Value->m_refCount = 1 + Random(5) : 0;
+        bool ok = Dirty(&g_m)->QueueRead(key, 0x1111, (void*)0x2222, (void*)0x3333, (void*)0x4444, (void*)0x5555); CHECK(ok == (known && !full)); CHECK(!g_locks && !g_hooks);
+        if (!known) { ORDER("LU"); CHECK(q.m_used == used); continue; }
+        if (full) { ORDER("LULULU"); CHECK(f->Value->m_refCount == refs && q.m_used == 4); continue; }
+        ORDER("LULRU"); SFileRequest& r = g_slots[run % 4]; CHECK(f->Value->m_refCount == refs + 1 && q.m_used == used + 1 && q.m_writeIndex == (unsigned long)(run + 1) % 4 && g_lastSemaphore == &g_m.m_requests.m_mailbox.m_available);
+        CHECK(r.m_hFile == f->Value->m_hFile && r.m_key == key && r.m_offset == 0x1111 && r.m_size == 0x2222 && r.m_pBuffer == (void*)0x3333 && r.m_context == (void*)0x4444 && r.m_pCallback == (IUserCallback*)0x5555);
+    }
+    unsigned long key; SWEEP((Tree(5), key = Pick(5, true)), Dirty(&g_m)->QueueRead(key, 1, 0, 0, 0, 0), !g_locks, 3); LATE((Tree(5), key = Pick(5, true)), Dirty(&g_m)->QueueRead(key, 1, 0, 0, 0, 0), !g_locks, 2);
+    SWEEP((Tree(5), key = Pick(5, true), g_m.m_requests.m_queue.m_used = 4), Dirty(&g_m)->QueueRead(key, 1, 0, 0, 0, 0), !g_locks, 3);
 }

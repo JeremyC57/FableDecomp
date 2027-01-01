@@ -668,6 +668,7 @@ $catalog = @(
         Module = 'PKCDefaultFileManager'
         Source = '00/c1/Global_GetterField84_00c19f90.cpp'
         TestSource = '00/c1/Global_GetterField84_00c19f90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = 'GETTER_FIELD84_TEST PASS'
     }
     [pscustomobject]@{
@@ -32869,6 +32870,7 @@ $catalog = @(
         Module = 'PKCStaticQueue<SFileRequest>'
         Source = '00/c1/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointa_00c1b460.cpp'
         TestSource = '00/c1/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointa_00c1b460_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = 'HHQNEXTPT_OK'
     }
     [pscustomobject]@{
@@ -42825,9 +42827,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1b1e0'
-        Module = 'CMapNodeAllocator'
+        Module = 'IMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>'
         Source = '00/c1/CMapNodeAllocator_Release_00c1b1e0.cpp'
         TestSource = '00/c1/CMapNodeAllocator_Release_00c1b1e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b1e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -55232,7 +55235,7 @@ $catalog = @(
         Module = 'PKCDefaultFileManager'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1b6b0.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1b6b0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = 'CLandscapeBackgroundPatch_00c1b6b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -106935,9 +106938,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1afb0'
-        Module = '_gapscan'
+        Module = 'PKCStaticQueue<SFileRequest>'
         Source = '00/c1/gapscan_sub00c1afb0_00c1afb0.cpp'
         TestSource = '00/c1/gapscan_sub00c1afb0_00c1afb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = 'PASS_00c1afb0'
     }
     [pscustomobject]@{
@@ -117607,9 +117611,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1afc0'
-        Module = '_gapscan'
+        Module = 'PKCStaticQueue<SFileRequest>'
         Source = '00/c1/gapscan_sub00c1afc0_00c1afc0.cpp'
         TestSource = '00/c1/gapscan_sub00c1afc0_00c1afc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = 'PASS_00c1afc0'
     }
     [pscustomobject]@{
@@ -121925,9 +121930,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19f60'
-        Module = '_global'
+        Module = 'PKCFileManager'
         Source = '00/c1/CBase_CBase_00c19f60.cpp'
         TestSource = '00/c1/CBase_CBase_00c19f60_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = 'PASS_00c19f60'
     }
     [pscustomobject]@{
@@ -128543,9 +128549,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1aea0'
-        Module = 'PKCStaticQueue'
+        Module = 'PKCStaticQueue<SFileRequest>'
         Source = '00/c1/PKCStaticQueue_PKCStaticQueue_00c1aea0.cpp'
         TestSource = '00/c1/PKCStaticQueue_PKCStaticQueue_00c1aea0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1aea0_TEST PASS'
     }
     [pscustomobject]@{
@@ -140167,9 +140174,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19f70'
-        Module = 'CVtable_012b2fb8'
+        Module = 'PKCFileManager'
         Source = '00/c1/CVtable012b2fb8_ScalarDeletingDestructor_00c19f70.cpp'
         TestSource = '00/c1/CVtable012b2fb8_ScalarDeletingDestructor_00c19f70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c19f70_TEST PASS'
     }
     [pscustomobject]@{
@@ -160265,10 +160273,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1afd0'
-        Module = 'PKCMailbox'
+        Module = 'PKCMailbox<SFileRequest>'
         Source = '00/c1/PKCMailbox_PKCMailbox_00c1afd0.cpp'
         TestSource = '00/c1/PKCMailbox_PKCMailbox_00c1afd0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1afd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -182391,7 +182399,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212220_01212220.cpp'
         TestSource = '01/21/global_Unwind01212220_01212220_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212220_TEST PASS'
     }
     [pscustomobject]@{
@@ -182827,10 +182835,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1b030'
-        Module = 'PKCMailbox'
+        Module = 'PKCMailbox<SFileRequest>'
         Source = '00/c1/PKCMailbox_Receive_00c1b030.cpp'
         TestSource = '00/c1/PKCMailbox_Receive_00c1b030_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b030_TEST PASS'
     }
     [pscustomobject]@{
@@ -183054,7 +183062,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212240_01212240.cpp'
         TestSource = '01/21/global_Unwind01212240_01212240_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212240_TEST PASS'
     }
     [pscustomobject]@{
@@ -183062,7 +183070,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212248_01212248.cpp'
         TestSource = '01/21/global_Unwind01212248_01212248_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212248_TEST PASS'
     }
     [pscustomobject]@{
@@ -184055,9 +184063,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1b320'
-        Module = 'CMapNodeAllocator'
+        Module = 'CMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>'
         Source = '00/c1/CMapNodeAllocator_Free_00c1b320.cpp'
         TestSource = '00/c1/CMapNodeAllocator_Free_00c1b320_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b320_TEST PASS'
     }
     [pscustomobject]@{
@@ -185517,9 +185526,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1b330'
-        Module = 'CMapNodeAllocator'
+        Module = 'CMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>'
         Source = '00/c1/CMapNodeAllocator_Allocate_00c1b330.cpp'
         TestSource = '00/c1/CMapNodeAllocator_Allocate_00c1b330_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b330_TEST PASS'
     }
     [pscustomobject]@{
@@ -185562,10 +185572,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1adb0'
-        Module = '_unattributed'
+        Module = 'PKCMailbox<SFileRequest>'
         Source = '00/c1/unattributed_SPair00c1adb0_00c1adb0.cpp'
         TestSource = '00/c1/unattributed_SPair00c1adb0_00c1adb0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1adb0_TEST PASS'
     }
     [pscustomobject]@{
@@ -185629,7 +185639,7 @@ $catalog = @(
         Module = 'CRequestQueue'
         Source = '00/c1/CRequestQueue_CRequestQueue_00c1b6d0.cpp'
         TestSource = '00/c1/CRequestQueue_CRequestQueue_00c1b6d0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b6d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -185661,7 +185671,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012121e0_012121e0.cpp'
         TestSource = '01/21/global_Unwind012121e0_012121e0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012121e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -185725,7 +185735,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212420_01212420.cpp'
         TestSource = '01/21/global_Unwind01212420_01212420_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212420_TEST PASS'
     }
     [pscustomobject]@{
@@ -187930,7 +187940,7 @@ $catalog = @(
         Module = 'CRequestQueue'
         Source = '00/c1/CRequestQueue_CRequestQueue_00c1b2a0.cpp'
         TestSource = '00/c1/CRequestQueue_CRequestQueue_00c1b2a0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b2a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -188018,7 +188028,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012123e0_012123e0.cpp'
         TestSource = '01/21/global_Unwind012123e0_012123e0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012123e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -188026,7 +188036,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012123e8_012123e8.cpp'
         TestSource = '01/21/global_Unwind012123e8_012123e8_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012123e8_TEST PASS'
     }
     [pscustomobject]@{
@@ -189710,7 +189720,7 @@ $catalog = @(
         Module = 'PKCDefaultFileManager'
         Source = '00/c1/unattributed_CreateFromFile00c1abb0_00c1abb0.cpp'
         TestSource = '00/c1/unattributed_CreateFromFile00c1abb0_00c1abb0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1abb0_TEST PASS'
     }
     [pscustomobject]@{
@@ -189870,7 +189880,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212379_01212379.cpp'
         TestSource = '01/21/global_Unwind01212379_01212379_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212379_TEST PASS'
     }
     [pscustomobject]@{
@@ -191609,10 +191619,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1b130'
-        Module = 'PKCMailbox'
+        Module = 'PKCMailbox<SFileRequest>'
         Source = '00/c1/PKCMailbox_Send_00c1b130.cpp'
         TestSource = '00/c1/PKCMailbox_Send_00c1b130_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b130_TEST PASS'
     }
     [pscustomobject]@{
@@ -192210,7 +192220,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212260_01212260.cpp'
         TestSource = '01/21/global_Unwind01212260_01212260_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212260_TEST PASS'
     }
     [pscustomobject]@{
@@ -194381,7 +194391,7 @@ $catalog = @(
         Module = 'PKCDefaultFileManager'
         Source = '00/c1/PKCDefaultFileManager_ReleaseFileObject_00c19fa0.cpp'
         TestSource = '00/c1/PKCDefaultFileManager_ReleaseFileObject_00c19fa0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c19fa0_TEST PASS'
     }
     [pscustomobject]@{
@@ -194453,7 +194463,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212280_01212280.cpp'
         TestSource = '01/21/global_Unwind01212280_01212280_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212280_TEST PASS'
     }
     [pscustomobject]@{
@@ -197870,7 +197880,7 @@ $catalog = @(
         Module = 'PKCDefaultFileManager'
         Source = '00/c1/PKCDefaultFileManager_PKCDefaultFileManager_00c1a230.cpp'
         TestSource = '00/c1/PKCDefaultFileManager_PKCDefaultFileManager_00c1a230_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1a230_TEST PASS'
     }
     [pscustomobject]@{
@@ -197918,7 +197928,7 @@ $catalog = @(
         Module = 'PKCDefaultFileManager'
         Source = '00/c1/PKCDefaultFileManager_PKCDefaultFileManager_00c1ac40.cpp'
         TestSource = '00/c1/PKCDefaultFileManager_PKCDefaultFileManager_00c1ac40_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1ac40_TEST PASS'
     }
     [pscustomobject]@{
@@ -198030,7 +198040,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012122b6_012122b6.cpp'
         TestSource = '01/21/global_Unwind012122b6_012122b6_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012122b6_TEST PASS'
     }
     [pscustomobject]@{
@@ -198038,7 +198048,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012122be_012122be.cpp'
         TestSource = '01/21/global_Unwind012122be_012122be_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012122be_TEST PASS'
     }
     [pscustomobject]@{
@@ -198046,7 +198056,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012122c9_012122c9.cpp'
         TestSource = '01/21/global_Unwind012122c9_012122c9_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012122c9_TEST PASS'
     }
     [pscustomobject]@{
@@ -198054,7 +198064,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012122d4_012122d4.cpp'
         TestSource = '01/21/global_Unwind012122d4_012122d4_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012122d4_TEST PASS'
     }
     [pscustomobject]@{
@@ -198062,7 +198072,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012122df_012122df.cpp'
         TestSource = '01/21/global_Unwind012122df_012122df_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012122df_TEST PASS'
     }
     [pscustomobject]@{
@@ -198198,7 +198208,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind0121238e_0121238e.cpp'
         TestSource = '01/21/global_Unwind0121238e_0121238e_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '0121238e_TEST PASS'
     }
     [pscustomobject]@{
@@ -198206,7 +198216,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212396_01212396.cpp'
         TestSource = '01/21/global_Unwind01212396_01212396_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212396_TEST PASS'
     }
     [pscustomobject]@{
@@ -198214,7 +198224,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012123a1_012123a1.cpp'
         TestSource = '01/21/global_Unwind012123a1_012123a1_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012123a1_TEST PASS'
     }
     [pscustomobject]@{
@@ -198222,7 +198232,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012123a9_012123a9.cpp'
         TestSource = '01/21/global_Unwind012123a9_012123a9_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012123a9_TEST PASS'
     }
     [pscustomobject]@{
@@ -198230,7 +198240,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012123b4_012123b4.cpp'
         TestSource = '01/21/global_Unwind012123b4_012123b4_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012123b4_TEST PASS'
     }
     [pscustomobject]@{
@@ -198238,7 +198248,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012123bf_012123bf.cpp'
         TestSource = '01/21/global_Unwind012123bf_012123bf_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012123bf_TEST PASS'
     }
     [pscustomobject]@{
@@ -210080,9 +210090,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1ae20'
-        Module = 'PKCTRRedblackMap'
+        Module = 'PKCTRRedblackMap<unsigned long, SOpenFile *>'
         Source = '00/c1/PKCTRRedblackMap_PKCTRRedblackMap_00c1ae20.cpp'
         TestSource = '00/c1/PKCTRRedblackMap_PKCTRRedblackMap_00c1ae20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1ae20_TEST PASS'
     }
     [pscustomobject]@{
@@ -288020,9 +288031,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1b470'
-        Module = 'PKCTRRedblackMap'
+        Module = 'PKCTRRedblackMap<unsigned long, SOpenFile *>'
         Source = '00/c1/PKCTRRedblackMap00c1b470_InsertFixup_00c1b470.cpp'
         TestSource = '00/c1/PKCTRRedblackMap00c1b470_InsertFixup_00c1b470_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b470_TEST PASS'
     }
     [pscustomobject]@{
@@ -306014,46 +306026,50 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1a070'
-        Module = 'CFileManager_00c1a070'
+        Module = 'PKCDefaultFileManager'
         Source = '00/c1/PKCDefaultFileManager_GetFileSize_00c1a070.cpp'
         TestSource = '00/c1/PKCDefaultFileManager_GetFileSize_00c1a070_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1a070_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1ae50'
-        Module = 'PKCTRRedblackMap_00c1ae50'
+        Module = 'PKCTRRedblackMap<unsigned long, SOpenFile *>'
         Source = '00/c1/PKCTRRedblackMap_Find_00c1ae50.cpp'
         TestSource = '00/c1/PKCTRRedblackMap_Find_00c1ae50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1ae50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1b200'
-        Module = 'PKCTRRedblackMap'
+        Module = 'PKCTRRedblackMap<unsigned long, SOpenFile *>'
         Source = '00/c1/PKCTRRedblackMap00c1b200_RotateLeft_00c1b200.cpp'
         TestSource = '00/c1/PKCTRRedblackMap00c1b200_RotateLeft_00c1b200_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b200_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1b250'
-        Module = 'PKCTRRedblackMap'
+        Module = 'PKCTRRedblackMap<unsigned long, SOpenFile *>'
         Source = '00/c1/PKCTRRedblackMap00c1b250_RotateRight_00c1b250.cpp'
         TestSource = '00/c1/PKCTRRedblackMap00c1b250_RotateRight_00c1b250_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b250_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1b340'
-        Module = 'PKCStaticQueue'
+        Module = 'PKCStaticQueue<SFileRequest>'
         Source = '00/c1/PKCStaticQueue_PKCStaticQueue_00c1b340.cpp'
         TestSource = '00/c1/PKCStaticQueue_PKCStaticQueue_00c1b340_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b340_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1b720'
-        Module = 'PKCTRRedblackMap'
+        Module = 'PKCTRRedblackMap<unsigned long, SOpenFile *>'
         Source = '00/c1/PKCTRRedblackMap00c1b720_Insert_00c1b720.cpp'
         TestSource = '00/c1/PKCTRRedblackMap00c1b720_Insert_00c1b720_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b720_TEST PASS'
     }
     [pscustomobject]@{
@@ -349995,6 +350011,7 @@ $catalog = @(
         Module = 'PKCDefaultFileManager'
         Source = '00/c1/PKCDefaultFileManager_ThreadProc_00c1ac30.cpp'
         TestSource = '00/c1/PKCDefaultFileManager_ThreadProc_00c1ac30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1ac30_TEST PASS'
     }
     [pscustomobject]@{
@@ -352662,7 +352679,7 @@ $catalog = @(
         Module = 'PKCStaticQueue<SFileRequest>'
         Source = '00/c1/PKCStaticQueueSFileRequest_Push_00c1aec0.cpp'
         TestSource = '00/c1/PKCStaticQueueSFileRequest_Push_00c1aec0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1aec0_TEST PASS'
     }
     [pscustomobject]@{
@@ -352670,7 +352687,7 @@ $catalog = @(
         Module = 'PKCStaticQueue<SFileRequest>'
         Source = '00/c1/PKCStaticQueueSFileRequest_Pop_00c1b370.cpp'
         TestSource = '00/c1/PKCStaticQueueSFileRequest_Pop_00c1b370_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b370_TEST PASS'
     }
     [pscustomobject]@{
@@ -366016,7 +366033,7 @@ $catalog = @(
         Module = 'PKCDefaultFileManager'
         Source = '00/c1/PKCDefaultFileManager_QueueRead_00c1a110.cpp'
         TestSource = '00/c1/PKCDefaultFileManager_QueueRead_00c1a110_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1a110_TEST PASS'
     }
     [pscustomobject]@{
@@ -368969,9 +368986,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1b560'
-        Module = 'PKCTRRedblackMap'
+        Module = 'PKCTRRedblackMap<unsigned long, SOpenFile *>'
         Source = '00/c1/PKCTRRedblackMap_DeleteFixup_00c1b560.cpp'
         TestSource = '00/c1/PKCTRRedblackMap_DeleteFixup_00c1b560_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b560_TEST PASS'
     }
     [pscustomobject]@{
@@ -371100,7 +371118,7 @@ $catalog = @(
         Module = 'PKCDefaultFileManager'
         Source = '00/c1/PKCDefaultFileManager_CloseFile_00c1a370.cpp'
         TestSource = '00/c1/PKCDefaultFileManager_CloseFile_00c1a370_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1a370_TEST PASS'
     }
     [pscustomobject]@{
@@ -371825,9 +371843,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1b7d0'
-        Module = 'PKCTRRedblackMap'
+        Module = 'PKCTRRedblackMap<unsigned long, SOpenFile *>'
         Source = '00/c1/PKCTRRedblackMap_Remove_00c1b7d0.cpp'
         TestSource = '00/c1/PKCTRRedblackMap_Remove_00c1b7d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1b7d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -378616,7 +378635,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212200_01212200.cpp'
         TestSource = '01/21/global_Unwind01212200_01212200_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212200_TEST PASS'
     }
     [pscustomobject]@{
@@ -378624,7 +378643,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212292_01212292.cpp'
         TestSource = '01/21/global_Unwind01212292_01212292_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212292_TEST PASS'
     }
     [pscustomobject]@{
@@ -378632,7 +378651,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012122a4_012122a4.cpp'
         TestSource = '01/21/global_Unwind012122a4_012122a4_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012122a4_TEST PASS'
     }
     [pscustomobject]@{
@@ -378640,7 +378659,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012122f1_012122f1.cpp'
         TestSource = '01/21/global_Unwind012122f1_012122f1_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012122f1_TEST PASS'
     }
     [pscustomobject]@{
@@ -378648,7 +378667,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind012122f9_012122f9.cpp'
         TestSource = '01/21/global_Unwind012122f9_012122f9_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '012122f9_TEST PASS'
     }
     [pscustomobject]@{
@@ -378656,7 +378675,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212301_01212301.cpp'
         TestSource = '01/21/global_Unwind01212301_01212301_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212301_TEST PASS'
     }
     [pscustomobject]@{
@@ -378664,7 +378683,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212400_01212400.cpp'
         TestSource = '01/21/global_Unwind01212400_01212400_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212400_TEST PASS'
     }
     [pscustomobject]@{
@@ -385247,7 +385266,7 @@ $catalog = @(
         Module = 'PKCDefaultFileManager'
         Source = '00/c1/PKCDefaultFileManager_AsyncReadThread_00c1a9c0.cpp'
         TestSource = '00/c1/PKCDefaultFileManager_AsyncReadThread_00c1a9c0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1a9c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -387739,7 +387758,7 @@ $catalog = @(
         Module = 'PKCDefaultFileManager'
         Source = '00/c1/PKCDefaultFileManager_OpenFile_00c1a510.cpp'
         TestSource = '00/c1/PKCDefaultFileManager_OpenFile_00c1a510_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1a510_TEST PASS'
     }
     [pscustomobject]@{
@@ -387747,7 +387766,7 @@ $catalog = @(
         Module = 'PKCDefaultFileManager'
         Source = '00/c1/PKCDefaultFileManager_ReleaseFile_00c1a870.cpp'
         TestSource = '00/c1/PKCDefaultFileManager_ReleaseFile_00c1a870_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '00c1a870_TEST PASS'
     }
     [pscustomobject]@{
@@ -389033,7 +389052,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212313_01212313.cpp'
         TestSource = '01/21/global_Unwind01212313_01212313_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212313_TEST PASS'
     }
     [pscustomobject]@{
@@ -389041,7 +389060,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind0121231b_0121231b.cpp'
         TestSource = '01/21/global_Unwind0121231b_0121231b_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '0121231b_TEST PASS'
     }
     [pscustomobject]@{
@@ -389049,7 +389068,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212323_01212323.cpp'
         TestSource = '01/21/global_Unwind01212323_01212323_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212323_TEST PASS'
     }
     [pscustomobject]@{
@@ -389057,7 +389076,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind0121232b_0121232b.cpp'
         TestSource = '01/21/global_Unwind0121232b_0121232b_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '0121232b_TEST PASS'
     }
     [pscustomobject]@{
@@ -389065,7 +389084,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212333_01212333.cpp'
         TestSource = '01/21/global_Unwind01212333_01212333_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212333_TEST PASS'
     }
     [pscustomobject]@{
@@ -389073,7 +389092,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212345_01212345.cpp'
         TestSource = '01/21/global_Unwind01212345_01212345_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212345_TEST PASS'
     }
     [pscustomobject]@{
@@ -389081,7 +389100,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind0121234d_0121234d.cpp'
         TestSource = '01/21/global_Unwind0121234d_0121234d_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '0121234d_TEST PASS'
     }
     [pscustomobject]@{
@@ -389089,7 +389108,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind0121235f_0121235f.cpp'
         TestSource = '01/21/global_Unwind0121235f_0121235f_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '0121235f_TEST PASS'
     }
     [pscustomobject]@{
@@ -389097,7 +389116,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01212367_01212367.cpp'
         TestSource = '01/21/global_Unwind01212367_01212367_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Ob1'
         PassPattern = '01212367_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,0 +1,4 @@
+# leaf ?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	strong	67	-	y	y	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L397
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z

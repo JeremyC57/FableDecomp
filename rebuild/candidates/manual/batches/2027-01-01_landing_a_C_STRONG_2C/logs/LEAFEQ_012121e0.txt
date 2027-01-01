@@ -1,0 +1,6 @@
+LEAFEQ_EH HOME_CHANGE 00c1adb0 NODUPLICATES -> ANY (the compiler's own destructor of the class template PKCMailbox, pick-any by itself; the line is for its unwind row 012121e0)
+LEAFEQ_EH funclet: label $L320 in HEAD, $L1457 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1SPair_00c1adb0@@QAE@XZ -> ??1?$PKCMailbox@USFileRequest@@@@QAE@XZ
+LEAFEQ_EH map line used: __ehhandler$??1SPair_00c1adb0@@QAE@XZ -> __ehhandler$??1?$PKCMailbox@USFileRequest@@@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 81 in new
+LEAFEQ PASS (--eh: leaf 76 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 2 map lines used)

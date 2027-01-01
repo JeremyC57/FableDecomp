@@ -1,19 +1,16 @@
-// Behaviour test for 00c1a230: PKCDefaultFileManager destructor (libpk PKCDefaultFileManager.cpp)
-#include <cstdio>
-#include <new>
-#include <cstring>
-static char g_nil[1] = { 0 }; static char* g_pchNil = g_nil; static char g_buf[256]; static int g_lines = 0, g_trace = 0; static const char* g_sunk = 0;
-struct Ln { char* p; Ln() : p(g_pchNil) { g_buf[0] = 0; ++g_lines; } ~Ln() {} Ln* Append(const char* t) { std::strcat(g_buf, t); p = g_buf; return this; } Ln* AppendNumber(long v) { char n[16]; std::sprintf(n, "%ld", v); std::strcat(g_buf, n); p = g_buf; return this; } }; typedef void (*Sink)(const char*); static void Sk(const char* t) { g_sunk = t; } static Sink g_sink = Sk; struct Tr { Tr() { ++g_trace; } };
-#define WARN(FILE, LINE, TEXT) { { Ln line; line.Append(FILE)->Append("(")->AppendNumber((long)(LINE))->Append(") : ")->Append(TEXT)->Append("\n"); if (g_sink) g_sink(line.p); } Tr(); }
-static int g_submit = 0, g_sleep = 0, g_wait = 0, g_close = 0, g_dh = 0, g_dt = 0, g_de = 0; static int g_busy = 2; static void* g_closed = 0; static void* g_key = 0;
-static void Sl(unsigned long ms) { ++g_sleep; } static int Ch(void* h) { ++g_close; g_closed = h; return 1; }
-struct Rq { void* h; void* key; long a, b, c, d, e; }; struct Ht { unsigned char b[0x40]; ~Ht() { ++g_dh; } }; struct Tb { unsigned char b[0x14]; ~Tb() { ++g_dt; } }; struct Qu { unsigned char b[0x20]; long Submit(const Rq* r) { ++g_submit; g_key = r->key; return g_busy-- > 0 ? 1 : 0; } }; struct Ev { void* h; void Wait() { ++g_wait; } ~Ev() { ++g_de; } };
-struct Bs { virtual ~Bs() {} }; struct Fm : Bs { Ht ht; Tb tb; Qu q; Ev ev; void* thr; ~Fm() { Rq quit; quit.key = (void*)-1; while (q.Submit(&quit) == 1) { Sl(100); { Ln line; line.Append(".\\PKCDefaultFileManager.cpp")->Append("(")->AppendNumber(247L)->Append(") : ")->Append("Wait to send quit command...")->Append("\n"); if (g_sink) g_sink(line.p); } } ev.Wait(); Ch(thr); } };
-static bool Check() { Fm* f = new Fm; f->thr = (void*)0x55; delete f; return g_submit == 3 && g_sleep == 2 && g_lines == 2 && g_trace == 0 && std::strstr(g_buf, "(247) : Wait to send quit command...") != 0 && g_key == (void*)-1 && g_wait == 1 && g_close == 1 && g_closed == (void*)0x55 && g_dh == 1 && g_dt == 1 && g_de == 1; }
-
-int main()
+// Behaviour test of 0x00C1A230, run on the object of the unit: asks the reading thread to end (key -1, as often as the queue is full: line 247, 100 ms), waits for it, closes the thread and destroys the members from the last to the first.
+#define ROW "00c1a230"
+#define PASS "00c1a230_TEST PASS"
+#include "../tests/00/c1/PKCDefaultFileManagerFixture.h"
+extern "C" void* g_baseTable[2];      // class table 0x012B2FB8
+#pragma comment(linker, "/alternatename:_g_baseTable=??_7PKCFileManager@@6B@")
+static int g_naps; static void* g_closed; static void __stdcall Nap(unsigned long ms) { CHECK(ms == 100); ++g_naps; Step('z'); if (g_naps == 2) g_m.m_requests.m_queue.m_used = 3; } static int __stdcall Shut(void* h) { g_closed = h; Step('h'); return 1; }
+static void Ready(bool full) { Clear(); g_naps = 0; g_m.m_hThread = (void*)0x77; g_m.m_requests.m_queue.m_pSlots = (SFileRequest*)g_block[40]; g_m.m_requests.m_queue.m_used = full ? 4 : 0; g_sections = 2; g_semaphores = 2; g_blocks = 1; }
+static void Test()
 {
-    if (!Check()) { std::printf("00c1a230_TEST FAIL\n"); return 1; }
-    std::printf("00c1a230_TEST PASS\n");
-    return 0;
+    Import("Sleep", Nap); Import("CloseHandle", Shut); g_watch = true;
+    Ready(false); Dirty(&g_m)->PKCDefaultFileManager::~PKCDefaultFileManager(); ORDER("LRUWhsscdc"); CHECK(!g_naps && ((SFileRequest*)g_block[40])[0].m_key == 0xffffffff && g_closed == (void*)0x77 && !g_sections && !g_semaphores && !g_blocks && g_deleted == g_block[40] && g_lastSection == &g_m.m_lock && *(void**)&g_m == g_baseTable);
+    Ready(true); Dirty(&g_m)->PKCDefaultFileManager::~PKCDefaultFileManager(); ORDER("LUzHLUzHLRUWhsscdc"); CHECK(g_naps == 2 && g_hooks == 2 && SAID(247, "Wait to send quit command...") && !g_texts && !g_locks);
+    Ready(true); g_pfnAssertHook = 0; Dirty(&g_m)->PKCDefaultFileManager::~PKCDefaultFileManager(); ORDER("LUzLUzLRUWhsscdc");
+    SWEEP(Ready(true), Dirty(&g_m)->PKCDefaultFileManager::~PKCDefaultFileManager(), !g_locks && !g_texts && !g_sections && !g_semaphores && !g_blocks, 10); LATE(Ready(false), Dirty(&g_m)->PKCDefaultFileManager::~PKCDefaultFileManager(), !g_locks && !g_sections && !g_semaphores && !g_blocks, 5);
 }

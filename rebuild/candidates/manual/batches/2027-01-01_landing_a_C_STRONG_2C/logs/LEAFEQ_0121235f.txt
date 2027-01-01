@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L464 in HEAD, $L1842 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ -> ?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ
+LEAFEQ_EH map line used: ?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z -> ?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ
+LEAFEQ_EH map line used: __ehhandler$?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ -> __ehhandler$?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 80 in new
+LEAFEQ PASS (--eh: leaf 485 bytes, 2 tied and 0 named sections, 70 bytes, 49 relocations, 3 map lines used)

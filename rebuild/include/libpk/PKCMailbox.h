@@ -17,6 +17,50 @@ public:
     PKCQueue<T>* m_pQueue;                      // +0x18
     PKCSemaphore m_available;                   // +0x1c counts the queued items
 };
+#ifdef FABLE_RETAIL_PKCMAILBOX_BODIES
+// Opt-in: the bodies. They belong in this file: the trace text of Receive names libpk\PKCMailbox.h, line 63. Receive needs the complete item type and /EHsc.
+#ifndef FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#endif
+#ifndef FABLE_RETAIL_CSTRING_ALLOCCOPY
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#endif
+#ifndef FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#endif
+#include "engine/CString.h"
+#include "libpk/PKCProtectionInstance.h"
+template<class T> PKCMailbox<T>::PKCMailbox(PKCQueue<T>* queue, long capacity)
+    : m_lock(), m_pQueue(queue), m_available(0, capacity)
+{
+}
+
+template<class T> T PKCMailbox<T>::Receive()
+{
+    m_available.Wait();
+    PKCProtectionInstance lock(&m_lock);
+    if (!(m_pQueue->GetCount() > 0)) {
+        {
+            CString line;
+            line << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCMailbox.h" << "(" << 63L << ") : " << "the queue is out of step with the mailbox handler" << "\n";
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
+        }
+        CDebugBreak();
+    }
+    return m_pQueue->Pop();
+}
+
+template<class T> long PKCMailbox<T>::Send(const T* item)
+{
+    PKCProtectionInstance lock(&m_lock);
+    if (m_pQueue->IsFull())
+        return 1;
+    m_available.Release();
+    m_pQueue->Push(item);
+    return 0;
+}
+#endif
 #endif
 #ifndef FABLE_LIBPK_PKCMAILBOX_H
 #define FABLE_LIBPK_PKCMAILBOX_H

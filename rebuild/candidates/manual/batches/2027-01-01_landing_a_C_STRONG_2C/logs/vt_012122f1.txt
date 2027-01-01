@@ -1,0 +1,23 @@
+012122f1.obj ??_7?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@ retail 012b30ec slots 2 OK notes 0
+  BINDING_BY_KIT 012b30ec: HEAD binds no such name; HEAD's names of this address: ??_7CMapNodeAllocator@@6B@
+  BOUND 012b30ec from the landed bindings; stored by the instruction at 00c1ac82, 00c1b312
+012122f1.obj ??_7?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@6B@ retail 012b2fc0 slots 2 BAD notes 0
+  BINDING_BY_KIT 012b2fc0: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b2fc0 from the landed bindings; stored by the instruction at 00c1ae12
+  BAD the address 012b2fc0 is no landed class table: only the kit binds it
+  END next table 012b2fc8 starts here, stored by the instruction at 00c1aea4
+012122f1.obj ??_7?$PKCQueue@USFileRequest@@@@6B@ retail 012b3084 slots 4 BAD notes 0
+  BINDING_BY_KIT 012b3084: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3084 from the landed bindings; stored by the instruction at 00c1b1d2
+  BAD the address 012b3084 is no landed class table: only the kit binds it
+012122f1.obj ??_7?$PKCStaticQueue@USFileRequest@@@@6B@ retail 012b2fc8 slots 4 OK notes 0
+  BOUND 012b2fc8 from the landed bindings; stored by the instruction at 00c1aea4, 00c1b34e
+012122f1.obj ??_7PKCDefaultFileManager@@6B@ retail 012b30e4 slots 2 OK notes 0
+  BOUND 012b30e4 from the landed bindings; stored by the instruction at 00c1a251, 00c1ac6b
+  1 OK 00c1b6b0 ??_EPKCDefaultFileManager@@UAEPAXI@Z ??_G by name
+  END next table 012b30ec starts here, stored by the instruction at 00c1ac82
+012122f1.obj ??_7PKCFileManager@@6B@ retail 012b2fb8 slots 2 OK notes 0
+  BOUND 012b2fb8 from the landed bindings; stored by the instruction at 00c19f60, 00c19f78, 00c1a352
+  1 OK 00c19f70 ??_EPKCFileManager@@UAEPAXI@Z ??_G by name
+  END next table 012b2fc0 starts here, stored by the instruction at 00c1ae12
+GATE2 BAD

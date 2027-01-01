@@ -1,17 +1,13 @@
-// Behaviour test for 00c1b030: PKCMailbox::Receive -- wait, lock, (warn when empty), pop into *item, return item
-#include <cstdio>
-static int g_waits = 0, g_locks = 0, g_warns = 0;
-struct Item { long a, b; };
-struct PKCProtectionInstance { PKCProtectionInstance(void*) { ++g_locks; } ~PKCProtectionInstance() { --g_locks; } };
-struct PKCSemaphore { void Wait() { ++g_waits; } };
-struct Queue { long m_count; Item m_item; unsigned long GetCount() { return m_count; } void Pop(Item* out) { *out = m_item; --m_count; } };
-struct PKCMailbox { unsigned char m_lock[0x18]; Queue* m_pQueue; PKCSemaphore m_available;
-    Item* Receive(Item* item) { m_available.Wait(); PKCProtectionInstance lock(m_lock); if (!(m_pQueue->GetCount() > 0)) ++g_warns; m_pQueue->Pop(item); return item; } };
-static bool Check() { Queue q; q.m_count = 1; q.m_item.a = 3; q.m_item.b = 4; PKCMailbox m; m.m_pQueue = &q; Item out = { 0, 0 };
-    Item* r = m.Receive(&out); return r == &out && out.a == 3 && out.b == 4 && g_waits == 1 && g_locks == 0 && g_warns == 0 && q.m_count == 0; }
-int main()
+// Behaviour test of 0x00C1B030, run on the object of the unit: waits for the semaphore, then takes an item under the lock; an empty queue at that point traces line 63 and breaks.
+#define ROW "00c1b030"
+#define PASS "00c1b030_TEST PASS"
+#include "../tests/00/c1/PKCDefaultFileManagerFixture.h"
+static SFileRequest Make(unsigned long i) { SFileRequest r = { (void*)(i + 1), i + 2, i + 3, i + 4, (void*)(i + 5), (void*)(i + 6), (IUserCallback*)(i + 7) }; return r; } static bool Is(const SFileRequest& r, unsigned long i) { SFileRequest w = Make(i); return !memcmp(&r, &w, sizeof w); }
+#define QSAID(line, text) (strcmp(g_line, "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCStaticQueue.h(" #line ") : " text "\n") == 0)
+struct Other : PKCQueue<SFileRequest> { unsigned long count; long full; const SFileRequest* pushed; virtual SFileRequest Pop() { CHECK(g_locks == 1); Step('o'); Fuse(); return Make(40); } virtual long Push(const SFileRequest* r) { CHECK(g_locks == 1); pushed = r; Step('i'); Fuse(); return 1; } virtual unsigned long GetCount() { CHECK(g_locks == 1); Step('#'); return count; } virtual long IsFull() { CHECK(g_locks == 1); Step('?'); Fuse(); return full; } }; static Other g_queue;
+static void Test()
 {
-    if (!Check()) { std::printf("00c1b030_TEST FAIL\n"); return 1; }
-    std::printf("00c1b030_TEST PASS\n");
-    return 0;
+    Clear(); Mailbox* m = &g_m.m_requests.m_mailbox; m->m_pQueue = &g_queue; g_queue.count = 1; SFileRequest r = Dirty(m)->Receive(); ORDER("WL#oU"); CHECK(Is(r, 40) && g_lastSemaphore == &m->m_available && g_lastLock == &m->m_lock && !g_hooks); g_queue.count = 0x80000000; Dirty(m)->Receive(); ORDER("WL#oU");
+    g_queue.count = 0; r = Dirty(m)->Receive(); ORDER("WL#HBoU"); CHECK(Is(r, 40) && !strcmp(g_line, "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCMailbox.h(63) : the queue is out of step with the mailbox handler\n")); g_pfnAssertHook = 0; Dirty(m)->Receive(); ORDER("WL#BoU"); g_pfnAssertHook = Sink;
+    SWEEP((g_breaks = 0, Quiet()), Dirty(m)->Receive(), !g_locks && !g_texts, 11); LATE((g_breaks = 0, Quiet()), Dirty(m)->Receive(), !g_locks && !g_texts, 2);
 }

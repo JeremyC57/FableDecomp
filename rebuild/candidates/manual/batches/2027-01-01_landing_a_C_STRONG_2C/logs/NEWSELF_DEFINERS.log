@@ -1,0 +1,19 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 1741 landed candidate objects
+orphan check: preprocessor cache 2542 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1741 hits (801 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAE@PAV?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRequestQueue@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCMailbox@USFileRequest@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRequestQueue@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Free@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPBQAUSOpenFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@QAEXPAPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RotateLeft@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RotateRight@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z: 0 landed objects define or reference it, 0 not cleared

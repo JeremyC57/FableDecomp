@@ -1,15 +1,12 @@
-#include <cstdio>
-#include <new>
-#include <cstring>
-static char g_nil[1] = { 0 }; static char* g_pchNil = g_nil; static char g_buf[256]; static int g_lines = 0, g_trace = 0; static const char* g_sunk = 0;
-struct Ln { char* p; Ln() : p(g_pchNil) { g_buf[0] = 0; ++g_lines; } ~Ln() {} Ln* Append(const char* t) { std::strcat(g_buf, t); p = g_buf; return this; } Ln* AppendNumber(long v) { char n[16]; std::sprintf(n, "%ld", v); std::strcat(g_buf, n); p = g_buf; return this; } }; typedef void (*Sink)(const char*); static void Sk(const char* t) { g_sunk = t; } static Sink g_sink = Sk; struct Tr { Tr() { ++g_trace; } };
-static int g_rel = 0; static long g_flags = 0; struct Fo { virtual void v0() {} virtual void v1() {} virtual void v2() {} virtual void v3() {} virtual void Release(long f) { ++g_rel; g_flags = f; } };
-static void F(Fo* f) { if (!f) { { Ln line; line.Append(".\\PKCDefaultFileManager.cpp")->Append("(")->AppendNumber(91)->Append(") : ")->Append("NULL File Object")->Append("\n"); if (g_sink) g_sink(line.p); } Tr(); return; } f->Release(1); }
-static bool Check() { Fo f; F(&f); if (g_rel != 1 || g_flags != 1 || g_lines) return false; F(0); return g_lines == 1 && g_trace == 1 && g_rel == 1 && std::strstr(g_buf, "(91) : NULL File Object") != 0; }
-
-int main()
+// Behaviour test of 0x00C19FA0, run on the object of the unit: a file object is destroyed through its own table; no object: line 91 is traced and the program breaks.
+#define ROW "00c19fa0"
+#define PASS "00c19fa0_TEST PASS"
+#include "../tests/00/c1/PKCDefaultFileManagerFixture.h"
+static void Test()
 {
-    if (!Check()) { std::printf("00c19fa0_TEST FAIL\n"); return 1; }
-    std::printf("00c19fa0_TEST PASS\n");
-    return 0;
+    struct File : CAudioFile { virtual bool GetSize(unsigned long*) { return false; } virtual bool Read(unsigned long, long, void*, void*, void*, void*) { return false; } virtual unsigned long GetUnitSize() { return 0; } virtual void Close() { Step('?'); } virtual ~File() { Step('f'); Fuse(); } };
+    Clear(); g_watch = true; File* f = new File; Quiet(); Dirty(&g_m)->ReleaseFileObject(f); CHECK(g_deleted == f && !g_hooks && !g_breaks); ORDER("fd");
+    Dirty(&g_m)->ReleaseFileObject(0); CHECK(SAID(91, "NULL File Object") && g_hooks == 1 && g_breaks == 1 && !g_texts); ORDER("HB");
+    g_pfnAssertHook = 0; Dirty(&g_m)->ReleaseFileObject(0); CHECK(g_hooks == 1 && g_breaks == 2); ORDER("B"); g_pfnAssertHook = Sink;
+    SWEEP(Clear(), Dirty(&g_m)->ReleaseFileObject(0), !g_texts, 8); LATE(Clear(), Dirty(&g_m)->ReleaseFileObject(0), !g_texts && !g_breaks, 1);
 }

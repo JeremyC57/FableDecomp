@@ -6,5 +6,5 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x012123A9, oracle length 11 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x1b) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
-// Flags: /O2 /Oy /W3 /EHsc
+// Flags: /O2 /Oy /W3 /EHsc /Ob1
 #include "../src/compiled/00/c1/PKCDefaultFileManager_PKCDefaultFileManager_00c1ac40.cpp"

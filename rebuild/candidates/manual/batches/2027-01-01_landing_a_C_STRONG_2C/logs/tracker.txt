@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	00c1adb0	standin	->	agree_descriptive	1	??1?$PKCMailbox@USFileRequest@@@@QAE@XZ
+MOVE	00c1ae20	agree_unverified	->	agree_descriptive	1	??0?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAE@PAV?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@@Z
+MOVE	00c1b030	agree_unverified	->	agree_descriptive	1	?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ
+MOVE	012121e0	standin	->	agree_std	1	??1?$PKCMailbox@USFileRequest@@@@QAE@XZ
+MOVE	01212240	agree_unverified	->	agree_std	1	?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ
+MOVE	01212248	agree_unverified	->	agree_std	1	?Receive@?$PKCMailbox@USFileRequest@@@@QAE?AUSFileRequest@@XZ
+MOVE	012b2fc0	-	->	agree_descriptive	1	
+MOVE	012b3084	-	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

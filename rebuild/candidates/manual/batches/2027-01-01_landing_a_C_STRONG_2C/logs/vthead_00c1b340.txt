@@ -1,0 +1,8 @@
+00c1b340.obj ??_7?$PKCQueue@USFileRequest@@@@6B@ retail 012b3084 slots 4 BAD notes 0
+  BINDING_BY_KIT 012b3084: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3084 from the landed bindings; stored by the instruction at 00c1b1d2
+  BAD the address 012b3084 is no landed class table: only the kit binds it
+00c1b340.obj ??_7?$PKCStaticQueue@USFileRequest@@@@6B@ retail 012b2fc8 slots 4 BAD notes 0
+  BOUND 012b2fc8 from the landed bindings; stored by the instruction at 00c1aea4, 00c1b34e
+  0 BAD 00c1b370 ?Pop@?$PKCStaticQueue@USFileRequest@@@@UAEXPAUSFileRequest@@@Z want ?Pop@?$PKCStaticQueue@USFileRequest@@@@UAE?AUSFileRequest@@XZ
+GATE2 BAD

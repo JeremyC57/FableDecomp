@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L811 in HEAD, $L1776 in new, at section 1 (.text$x) +0x10
+LEAFEQ_EH map line used: ?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z -> ?Insert@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPBQAUSOpenFile@@@Z
+LEAFEQ_EH map line used: ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z -> ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+LEAFEQ_EH map line used: __ehhandler$?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z -> __ehhandler$?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 77 in new
+LEAFEQ PASS (--eh: leaf 850 bytes, 2 tied and 0 named sections, 118 bytes, 95 relocations, 3 map lines used)

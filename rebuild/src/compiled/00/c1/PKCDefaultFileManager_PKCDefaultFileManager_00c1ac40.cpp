@@ -1,42 +1,268 @@
-// PKCDefaultFileManager::PKCDefaultFileManager(unsigned long unitSize) -- EH-framed constructor mirroring the landed destructor 0x00C1A230 (vtable 0x012B30E4; the manifest's "FileManager_CreateHandler"): the +4 critical section (@ 0x00C1C810; state 1), the node allocator at +0x1c (vtable 0x012B30EC) handed to the +0x20 PKCTRRedblackMap (@ 0x00C1AE20), the request queue at +0x44 (root @ 0x00C1B340 with capacity 0x28, its address homed on the frame for the root unwind @ 0x00C1AEA0 (state 2), the node @ 0x00C1AFD0 over the root; state 3), the PKCSemaphore at +0x78 (@ 0x00C29FC0 with (0, 1); state 4), +0x80 cleared and the unit size at +0x84; the body creates the worker thread (`CreateThread`, 0x3000-byte stack, procedure 0x00C1AC30 over `this`) into +0x7c, raising the "Could not create thread" warning (PKCDefaultFileManager.cpp line 234, assert hook at 0x0143BB2C, CDebugBreak on the string's slot; state 5) when it fails, and sleeps 20 ms
+// PKCDefaultFileManager::PKCDefaultFileManager(unsigned long unitSize) -- makes the lock, the map on its own allocator, a queue of 40 requests with its mailbox and the semaphore (0, 1), starts the reading thread and waits 20 ms; no thread: line 234 and break
 // Leaf: ??0PKCDefaultFileManager@@QAE@K@Z
-// The class comes from libpk/PKCDefaultFileManager.h, its map from libpk/PKCTRRedblackMap.h, its queue, mailbox, semaphore and critical section from libpk/PKCMailbox.h.
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Flags: /EHsc
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1AC40, oracle length 337 bytes. Built under /EHsc.
-// Retail bytes:  ... sub esp,8 ; push esi ; mov esi,ecx ; push edi ; mov [esp+8],esi ; lea ecx,[esi+4] ; mov dword ptr [esp+18h],0 ; mov dword ptr [esi],12B30E4h ; call PKCCriticalSection::PKCCriticalSection ; lea eax,[esi+1Ch] ; push eax ; lea ecx,[esi+20h] ; mov byte ptr [esp+1Ch],1 ; mov dword ptr [eax],12B30ECh ; call PKCTRRedblackMap::PKCTRRedblackMap ; lea edi,[esi+44h] ; push 28h ; mov ecx,edi ; mov [esp+10h],edi ; call PKCStaticQueue::PKCStaticQueue ; push 28h ; push edi ; lea ecx,[edi+14h] ; mov byte ptr [esp+20h],2 ; call PKCMailbox::PKCMailbox ; push 1 ; push 0 ; lea ecx,[esi+78h] ; mov byte ptr [esp+20h],3 ; call PKCSemaphore::PKCSemaphore ; mov eax,[esp+20h] ; push 0 ; push 0 ; push esi ; push offset ThreadProc ; push 3000h ; push 0 ; mov byte ptr [esp+30h],4 ; mov dword ptr [esi+80h],0 ; mov [esi+84h],eax ; call [__imp_CreateThread] ; test eax,eax ; mov [esi+7Ch],eax ; jne ok ; mov ecx,[_afxPchNil] ; mov [esp+20h],ecx ; mov edx,offset ".\PKCDefaultFileManager.cpp" ; lea ecx,[esp+20h] ; mov byte ptr [esp+18h],5 ; call operator<< ; ... mov edx,0EAh ; ... call operator<<Number ; ... call operator<< ("Could not create thread") ; ... call operator<< ("\n") ; mov eax,[g_pfnAssertHook] ; test eax,eax ; je skip ; mov ecx,[esp+20h] ; call eax ; skip: lea ecx,[esp+20h] ; mov byte ptr [esp+18h],4 ; call ~CString ; lea ecx,[esp+20h] ; call CDebugBreak::CDebugBreak ; ok: push 14h ; call [__imp_Sleep] ; ... mov eax,esi ; ... ret 4
-// Naming (sweep1, 2026-10-25): one model for the constructor 0x00C1AC40 and the destructor 0x00C1A230, which the
-//   landed rows wrote over different layouts (the constructor's +4 handle table / +0x1c sink / +0x20 dispatcher and
-//   the destructor's 0x40-byte "handle table" at +4 are one layout): +0x04 a critical section (0x00C1C810 / 0x00C1C820
-//   wrap the InitializeCriticalSection / DeleteCriticalSection imports), +0x1c the map's node allocator (vtable
-//   0x012B30EC: slot 0 0x00C1B320 operator delete, slot 1 0x00C1B330 operator new(0x18) = one map node), +0x20 the
-//   PKCTRRedblackMap (0x00C1AE20 builds its sentinel, root +0x1c, last-found +0x20; FINDINGS chunk 433), +0x44 the
-//   request queue (CRequestQueue: PKCStaticQueue 0x00C1B340 / 0x00C1AEA0 and the PKCMailbox at +0x58 the destructor sends to), +0x78
-//   the landed PKCSemaphore (0x00C29FC0 / Wait 0x00C2A090; 0x00C29FB0 closes its handle). The class names come from
-//   the strings ".\PKCDefaultFileManager.cpp" (the warnings) and "PKCStaticQueue.h"; the base (vtable 0x012B2FB8, pure
-//   slots) is named descriptively PKCFileManager; no PDB covers libpk.
-// Label correction: the landed row was CFileManager_00c1ac40 over address-named members; the catalog's
-//   "FileManager_CreateHandler" is descriptive.
+// Flags: /EHsc /Ob1
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1AC40, 337 bytes.
+// Name: class proven by the traces ".\PKCDefaultFileManager.cpp"; class table 0x012B30E4; the unit size by GetUnitSize 0x00C19F90.
+// Unit: all of libpk's PKCDefaultFileManager.cpp, 0x00C19F60-0x00C1B8A5; the other 38 rows of that range include this file. The twelve ordinary functions stand
+//   here in the order of Fable.exe; the templates come from libpk/PKCTRRedblackMap.h, PKCStaticQueue.h and PKCMailbox.h, CRequestQueue from libpk/PKCDefaultFileManager.h.
+// /Ob1: the library was compiled without automatic inlining; under /Ob2 the compiler writes other functions in place and six of the 39 differ.
+// The compiler also writes five functions of Fable.exe that have no row; each comes out equal and has no call there, because every use is written in place:
+//   0x00C1ADA0 constructor of PKCFileManager (stores 0x012B2FB8), 0x00C1AE00 CRequestQueue::GetMailbox, 0x00C1AE10 constructor of IMapNodeAllocator (0x012B2FC0),
+//   0x00C1B1D0 constructor of PKCQueue<SFileRequest> (0x012B3084), 0x00C1B310 constructor of CMapNodeAllocator (0x012B30EC). The names are descriptive.
+extern "C" {
+__declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
+__declspec(dllimport) int __stdcall CloseHandle(void* handle);
+__declspec(dllimport) void* __stdcall CreateThread(void* attributes, unsigned long stackSize, unsigned long (__stdcall* procedure)(void*), void* parameter, unsigned long flags, unsigned long* threadId);
+__declspec(dllimport) unsigned long __stdcall GetFileSize(void* file, unsigned long* sizeHigh);
+__declspec(dllimport) unsigned long __stdcall SetFilePointer(void* file, long distance, long* distanceHigh, unsigned long method);
+__declspec(dllimport) int __stdcall ReadFile(void* file, void* buffer, unsigned long toRead, unsigned long* read, void* overlapped);
+__declspec(dllimport) unsigned long __stdcall GetFileAttributesW(const unsigned short* fileName);
+__declspec(dllimport) unsigned long __stdcall GetLastError();
+__declspec(dllimport) void* __stdcall CreateFileW(const unsigned short* name, unsigned long access, unsigned long share, void* security, unsigned long disposition, unsigned long attributes, void* templateFile);
+}
+
 #define FABLE_RETAIL_CSTRING_BUILDERS
 #define FABLE_RETAIL_CSTRING_ALLOCCOPY
 #define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
-#include "engine/CString.h"
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
-extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* attributes, unsigned long stackSize, unsigned long (__stdcall* procedure)(void*), void* parameter, unsigned long flags, unsigned long* threadId);
-
-// Table (kit C_PKTABLES_1, 2026-12-25): the interface 0x012B2FB8 and this class 0x012B30E4 have two slots, Open and the deleting destructor; the row had only
-//   the destructor, in slot 0. The interface comes from the shared header now.
+#define FABLE_RETAIL_CSTRING_APPEND_UNSIGNED
 #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_CSTRING_APPEND_POINTER
 #define FABLE_RETAIL_PKCFILEMANAGER_INLINE_DTOR
 #define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_CTOR
 #define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_VIRTUALS
 #define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_MEMBERS
+#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_CLOSEFILE
+#define FABLE_RETAIL_PKCSTATICQUEUE_PUSH_POP
+#define FABLE_RETAIL_PKCSTATICQUEUE_CTOR_DTOR
+#define FABLE_RETAIL_PKCMAILBOX_TEMPLATE
+#define FABLE_RETAIL_PKCMAILBOX_BODIES
+#define FABLE_RETAIL_PKCTRREDBLACKMAP_BODIES
 #include "libpk/PKCDefaultFileManager.h"
+#include "libpk/CDefaultAudioFile.h"
+#include "engine/CString.h"
 
-inline CRequestQueue::CRequestQueue(long capacity)  // out-of-line copy 0x00C1B6D0; inlined here
-    : m_queue(capacity), m_mailbox(&m_queue, capacity)
+unsigned long PKCDefaultFileManager::GetUnitSize()
 {
+    return m_unitSize;
+}
+
+void PKCDefaultFileManager::ReleaseFileObject(CAudioFile* file)
+{
+    if (!file) {
+        {
+            CString line;
+            line << ".\\PKCDefaultFileManager.cpp" << "(" << 91L << ") : " << "NULL File Object" << "\n";
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
+        }
+        CDebugBreak();
+        return;
+    }
+    delete file;
+}
+
+bool PKCDefaultFileManager::GetFileSize(unsigned long key, unsigned long* size)
+{
+    PKCProtectionInstance lock(&m_lock);
+    SOpenFile* file;
+    if (m_files.Find(&key, &file) != 0)
+        return false;
+    unsigned long result = ::GetFileSize(file->m_hFile, 0);
+    *size = result;
+    if (result == 0xFFFFFFFF)
+        return false;
+    return true;
+}
+
+bool PKCDefaultFileManager::QueueRead(unsigned long key, unsigned long offset, void* size, void* buffer, void* context, void* callback)
+{
+    SFileRequest request;
+    {
+        PKCProtectionInstance lock(&m_lock);
+        SOpenFile* file;
+        if (m_files.Find(&key, &file) != 0)
+            return false;
+        request.m_hFile = file->m_hFile;
+        ++file->m_refCount;
+    }
+    request.m_key = key;
+    request.m_offset = offset;
+    request.m_size = (unsigned long)size;
+    request.m_pBuffer = buffer;
+    request.m_context = context;
+    request.m_pCallback = (IUserCallback*)callback;
+    if (m_requests.GetMailbox()->Send(&request) != 0) {
+        PKCProtectionInstance lock(&m_lock);
+        SOpenFile* file;
+        if (m_files.Find(&key, &file) == 0)
+            --file->m_refCount;
+        return false;
+    }
+    return true;
+}
+
+PKCDefaultFileManager::~PKCDefaultFileManager()
+{
+    SFileRequest quit;
+    quit.m_key = (unsigned long)-1;
+    while (m_requests.GetMailbox()->Send(&quit) == 1) {
+        Sleep(100);
+        {
+            CString line;
+            line << ".\\PKCDefaultFileManager.cpp" << "(" << 247L << ") : " << "Wait to send quit command..." << "\n";
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
+        }
+    }
+    m_done.Wait();
+    CloseHandle(m_hThread);
+}
+
+void PKCDefaultFileManager::CloseFile(unsigned long key)
+{
+    SOpenFile* file;
+    PKCProtectionInstance lock(&m_lock);
+    if (m_files.Find(&key, &file) != 0) {
+        CString s;
+        s << ".\\PKCDefaultFileManager.cpp" << "(" << 65L << ") : " << "something has gone wrong here" << "\n";
+        if (g_pfnAssertHook)
+            g_pfnAssertHook(s.m_pchData);
+        return;
+    }
+    if (file->m_refCount <= 0) {
+        {
+            CString s;
+            s << ".\\PKCDefaultFileManager.cpp" << "(" << 68L << ") : " << "Reference count for file out of sync" << "\n";
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(s.m_pchData);
+        }
+        CDebugBreak();
+    }
+    if (--file->m_refCount == 0) {
+        m_files.Remove(&key);
+        CloseHandle(file->m_hFile);
+        delete file;
+    }
+}
+
+bool PKCDefaultFileManager::OpenFile(const unsigned short* fileName, unsigned long* key)
+{
+    PKCProtectionInstance lock(&m_lock);
+    if (GetFileAttributesW(fileName) == (unsigned long)-1) {
+        CString s;
+        s << ".\\PKCDefaultFileManager.cpp" << "(" << 101L << ") : " << "GetFileAttributes for file '" << (const void*)fileName
+          << "' failed: " << (unsigned int)GetLastError() << "\n";
+        if (g_pfnAssertHook)
+            g_pfnAssertHook(s.m_pchData);
+        return false;
+    }
+    void* handle = CreateFileW(fileName, 0x80000000, 3, 0, 4, 0, 0);
+    if (handle == (void*)-1) {
+        CString s;
+        s << ".\\PKCDefaultFileManager.cpp" << "(" << 116L << ") : " << "CreateFile '" << (const void*)fileName
+          << "' failed: " << (unsigned int)GetLastError() << "\n";
+        if (g_pfnAssertHook)
+            g_pfnAssertHook(s.m_pchData);
+        return false;
+    }
+    SOpenFile* file = new SOpenFile;
+    if (!file) {
+        {
+            CString s;
+            s << ".\\PKCDefaultFileManager.cpp" << "(" << 122L << ") : " << "EMEM" << "\n";
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(s.m_pchData);
+        }
+        CDebugBreak();
+    }
+    file->m_refCount = 1;
+    file->m_hFile = handle;
+    *key = m_nextKey;
+    ++m_nextKey;
+    long result = m_files.Insert(key, &file);
+    if (result != 0) {
+        {
+            CString s;
+            s << ".\\PKCDefaultFileManager.cpp" << "(" << 132L << ") : " << "Inserting tree item failed (EMEM or duplicate)" << "\n";
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(s.m_pchData);
+        }
+        CDebugBreak();
+    }
+    return true;
+}
+
+bool PKCDefaultFileManager::ReleaseFile(unsigned long key)
+{
+    PKCProtectionInstance lock(&m_lock);
+    SOpenFile* file;
+    if (m_files.Find(&key, &file) != 0)
+        return false;
+    if (!(file->m_refCount > 0)) {
+        {
+            CString line;
+            line << ".\\PKCDefaultFileManager.cpp" << "(" << 145L << ") : " << "Reference count for file out of sync"
+                 << "\n";
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(line.m_pchData);
+        }
+        CDebugBreak();
+    }
+    if (--file->m_refCount == 0) {
+        m_files.Remove(&key);
+        CloseHandle(file->m_hFile);
+        delete file;
+    }
+    return true;
+}
+
+void PKCDefaultFileManager::AsyncReadThread()
+{
+    bool quit = false;
+    do {
+        SFileRequest request = m_requests.GetMailbox()->Receive();
+        if (request.m_key == (unsigned long)-1) {
+            quit = true;
+        } else {
+            SetFilePointer(request.m_hFile, request.m_offset, 0, 0);
+            unsigned int read;
+            bool success = true;
+            if (!ReadFile(request.m_hFile, request.m_pBuffer, request.m_size, (unsigned long*)&read, 0)) {
+                {
+                    CString s;
+                    s << ".\\PKCDefaultFileManager.cpp" << "(" << 40L << ") : " << "win32 error" << "\n";
+                    if (g_pfnAssertHook)
+                        g_pfnAssertHook(s.m_pchData);
+                }
+                success = false;
+            } else if (read != request.m_size) {
+                {
+                    CString s;
+                    s << ".\\PKCDefaultFileManager.cpp" << "(" << 45L << ") : " << "asked for " << request.m_size
+                      << "bytes, only read " << read << " bytes" << "\n";
+                    if (g_pfnAssertHook)
+                        g_pfnAssertHook(s.m_pchData);
+                }
+                success = false;
+            }
+            request.m_pCallback->ReplyToUser(success, request.m_context);
+            CloseFile(request.m_key);
+        }
+    } while (!quit);
+    m_done.Release();
+}
+
+CAudioFile* PKCDefaultFileManager::Open(const unsigned short* name)
+{
+    if (!OpenFile(name, reinterpret_cast<unsigned long*>(&name)))
+        return 0;
+    return new CDefaultAudioFile(this, reinterpret_cast<unsigned long>(name));
+}
+
+unsigned long __stdcall PKCDefaultFileManager::ThreadProc(void* manager)
+{
+    ((PKCDefaultFileManager*)manager)->AsyncReadThread();
+    return 0;
 }
 
 PKCDefaultFileManager::PKCDefaultFileManager(unsigned long unitSize)
@@ -46,7 +272,7 @@ PKCDefaultFileManager::PKCDefaultFileManager(unsigned long unitSize)
     if (!m_hThread) {
         {
             CString line;
-            line << ".\\PKCDefaultFileManager.cpp" << "(" << (long)234 << ") : " << "Could not create thread" << "\n";
+            line << ".\\PKCDefaultFileManager.cpp" << "(" << 234L << ") : " << "Could not create thread" << "\n";
             if (g_pfnAssertHook)
                 g_pfnAssertHook(line.m_pchData);
         }

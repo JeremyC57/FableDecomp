@@ -1,0 +1,20 @@
+address	name	evidence
+00c19f60	PKCFileManager::~PKCFileManager	stores the class table 0x012B2FB8 and nothing else; the destructor of the manager 0x00C1A230 stores the same table last, as a base class does
+00c19f70	PKCFileManager::`scalar deleting destructor'	slot 1 of the class table 0x012B2FB8; stores that table, then operator delete when bit 0 is set
+00c1a510	PKCDefaultFileManager::OpenFile	writes the trace .\PKCDefaultFileManager.cpp lines 101 to 132; CreateFileW, a new SOpenFile, Insert 0x00C1B720 into the map; called by Open 0x00C1ABB0
+00c1a870	PKCDefaultFileManager::ReleaseFile	writes the trace .\PKCDefaultFileManager.cpp; closes the handle and takes the file out of the map when nobody uses it; called by CDefaultAudioFile::Close 0x00C32FA0
+00c1a9c0	PKCDefaultFileManager::AsyncReadThread	the loop of the reading thread: Receive 0x00C1B030, SetFilePointer, ReadFile, callback; called by ThreadProc 0x00C1AC30, which the constructor gives to CreateThread
+00c1adb0	PKCMailbox<SFileRequest>::~PKCMailbox	semaphore at +0x1C, then lock at +0x00, the members of PKCMailbox.h in reverse order; no caller, 0x00C1B2A0 holds the same work in place
+00c1ae20	PKCTRRedblackMap<unsigned long, SOpenFile *>::PKCTRRedblackMap	sets up the sentinel and keeps the allocator; called by the constructor of the manager 0x00C1AC40
+00c1ae50	PKCTRRedblackMap<unsigned long, SOpenFile *>::Find	looks a key up and gives its value back; five calls in PKCDefaultFileManager.cpp
+00c1afb0	PKCStaticQueue<SFileRequest>::GetCount	slot 2 of the class table 0x012B2FC8; returns the count at +0x0C
+00c1afc0	PKCStaticQueue<SFileRequest>::IsFull	slot 3 of the class table 0x012B2FC8; count >= capacity
+00c1b1e0	IMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>::Release	hands the node to slot 0 and clears the pointer; called by Remove 0x00C1B7D0
+00c1b200	PKCTRRedblackMap<unsigned long, SOpenFile *>::RotateLeft	left rotation of a red-black tree
+00c1b250	PKCTRRedblackMap<unsigned long, SOpenFile *>::RotateRight	right rotation of a red-black tree
+00c1b320	CMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>::Free	slot 0 of the class table 0x012B30EC: operator delete
+00c1b330	CMapNodeAllocator<PKCTRRedblackMapNode<unsigned long, SOpenFile *>>::Allocate	slot 1 of the class table 0x012B30EC: a new node of 24 bytes
+00c1b470	PKCTRRedblackMap<unsigned long, SOpenFile *>::InsertFixup	repairs the tree after Insert 0x00C1B720
+00c1b560	PKCTRRedblackMap<unsigned long, SOpenFile *>::DeleteFixup	repairs the tree after Remove 0x00C1B7D0
+00c1b720	PKCTRRedblackMap<unsigned long, SOpenFile *>::Insert	puts a key and its value into the tree; called by OpenFile 0x00C1A510
+00c1b7d0	PKCTRRedblackMap<unsigned long, SOpenFile *>::Remove	takes a key out of the tree; called by CloseFile 0x00C1A370 and ReleaseFile 0x00C1A870

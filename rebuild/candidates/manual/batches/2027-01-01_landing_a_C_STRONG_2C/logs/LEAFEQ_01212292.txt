@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L397 in HEAD, $L1566 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z -> ?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z
+LEAFEQ_EH map line used: ?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z -> ?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z
+LEAFEQ_EH map line used: __ehhandler$?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z -> __ehhandler$?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 81 in new
+LEAFEQ PASS (--eh: leaf 158 bytes, 2 tied and 0 named sections, 54 bytes, 15 relocations, 3 map lines used)

@@ -1,0 +1,58 @@
+rc=145 LNK2005/LNK1169 lines=57
+00c1a110.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a070.obj
+00c1a370.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a070.obj
+00c1a870.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a070.obj
+00c1ae50.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a070.obj
+00c1b1e0.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Remove(unsigned long const *)" (?Remove@PKCTRRedblackMap@@QAEJPBK@Z) already defined in 00c1a370.obj
+00c1b6b0.obj : error LNK2005: "public: virtual __thiscall PKCDefaultFileManager::~PKCDefaultFileManager(void)" (??1PKCDefaultFileManager@@UAE@XZ) already defined in 00c1a230.obj
+00c1b6d0.obj : error LNK2005: "public: __thiscall CRequestQueue::CRequestQueue(long)" (??0CRequestQueue@@QAE@J@Z) already defined in 00c1ac40.obj
+00c1b720.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Insert(unsigned long const *,void * const *)" (?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z) already defined in 00c1a510.obj
+00c1b720.obj : error LNK2005: "public: bool __thiscall PKCDefaultFileManager::OpenFile(unsigned short const *,unsigned long *)" (?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z) already defined in 00c1a510.obj
+00c1b7d0.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Remove(unsigned long const *)" (?Remove@PKCTRRedblackMap@@QAEJPBK@Z) already defined in 00c1a370.obj
+012121e0.obj : error LNK2005: "public: __thiscall SPair_00c1adb0::~SPair_00c1adb0(void)" (??1SPair_00c1adb0@@QAE@XZ) already defined in 00c1adb0.obj
+01212280.obj : error LNK2005: "public: void __thiscall PKCDefaultFileManager::ReleaseFileObject(class CAudioFile *)" (?ReleaseFileObject@PKCDefaultFileManager@@QAEXPAVCAudioFile@@@Z) already defined in 00c19fa0.obj
+01212292.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a070.obj
+01212292.obj : error LNK2005: "public: bool __thiscall PKCDefaultFileManager::GetFileSize(unsigned long,unsigned long *)" (?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z) already defined in 00c1a070.obj
+012122a4.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a070.obj
+012122a4.obj : error LNK2005: "public: bool __thiscall PKCDefaultFileManager::QueueRead(unsigned long,unsigned long,void *,void *,void *,void *)" (?QueueRead@PKCDefaultFileManager@@QAE_NKKPAX000@Z) already defined in 00c1a110.obj
+012122b6.obj : error LNK2005: "public: virtual __thiscall PKCDefaultFileManager::~PKCDefaultFileManager(void)" (??1PKCDefaultFileManager@@UAE@XZ) already defined in 00c1a230.obj
+012122be.obj : error LNK2005: "public: virtual __thiscall PKCDefaultFileManager::~PKCDefaultFileManager(void)" (??1PKCDefaultFileManager@@UAE@XZ) already defined in 00c1a230.obj
+012122c9.obj : error LNK2005: "public: virtual __thiscall PKCDefaultFileManager::~PKCDefaultFileManager(void)" (??1PKCDefaultFileManager@@UAE@XZ) already defined in 00c1a230.obj
+012122d4.obj : error LNK2005: "public: virtual __thiscall PKCDefaultFileManager::~PKCDefaultFileManager(void)" (??1PKCDefaultFileManager@@UAE@XZ) already defined in 00c1a230.obj
+012122df.obj : error LNK2005: "public: virtual __thiscall PKCDefaultFileManager::~PKCDefaultFileManager(void)" (??1PKCDefaultFileManager@@UAE@XZ) already defined in 00c1a230.obj
+012122f1.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a070.obj
+012122f1.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Remove(unsigned long const *)" (?Remove@PKCTRRedblackMap@@QAEJPBK@Z) already defined in 00c1a370.obj
+012122f1.obj : error LNK2005: "public: void __thiscall PKCDefaultFileManager::CloseFile(unsigned long)" (?CloseFile@PKCDefaultFileManager@@QAEXK@Z) already defined in 00c1a370.obj
+012122f9.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a070.obj
+012122f9.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Remove(unsigned long const *)" (?Remove@PKCTRRedblackMap@@QAEJPBK@Z) already defined in 00c1a370.obj
+012122f9.obj : error LNK2005: "public: void __thiscall PKCDefaultFileManager::CloseFile(unsigned long)" (?CloseFile@PKCDefaultFileManager@@QAEXK@Z) already defined in 00c1a370.obj
+01212301.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a070.obj
+01212301.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Remove(unsigned long const *)" (?Remove@PKCTRRedblackMap@@QAEJPBK@Z) already defined in 00c1a370.obj
+01212301.obj : error LNK2005: "public: void __thiscall PKCDefaultFileManager::CloseFile(unsigned long)" (?CloseFile@PKCDefaultFileManager@@QAEXK@Z) already defined in 00c1a370.obj
+01212313.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Insert(unsigned long const *,void * const *)" (?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z) already defined in 00c1a510.obj
+01212313.obj : error LNK2005: "public: bool __thiscall PKCDefaultFileManager::OpenFile(unsigned short const *,unsigned long *)" (?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z) already defined in 00c1a510.obj
+0121231b.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Insert(unsigned long const *,void * const *)" (?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z) already defined in 00c1a510.obj
+0121231b.obj : error LNK2005: "public: bool __thiscall PKCDefaultFileManager::OpenFile(unsigned short const *,unsigned long *)" (?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z) already defined in 00c1a510.obj
+01212323.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Insert(unsigned long const *,void * const *)" (?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z) already defined in 00c1a510.obj
+01212323.obj : error LNK2005: "public: bool __thiscall PKCDefaultFileManager::OpenFile(unsigned short const *,unsigned long *)" (?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z) already defined in 00c1a510.obj
+0121232b.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Insert(unsigned long const *,void * const *)" (?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z) already defined in 00c1a510.obj
+0121232b.obj : error LNK2005: "public: bool __thiscall PKCDefaultFileManager::OpenFile(unsigned short const *,unsigned long *)" (?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z) already defined in 00c1a510.obj
+01212333.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Insert(unsigned long const *,void * const *)" (?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z) already defined in 00c1a510.obj
+01212333.obj : error LNK2005: "public: bool __thiscall PKCDefaultFileManager::OpenFile(unsigned short const *,unsigned long *)" (?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z) already defined in 00c1a510.obj
+01212345.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a070.obj
+01212345.obj : error LNK2005: "public: bool __thiscall PKCDefaultFileManager::ReleaseFile(unsigned long)" (?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z) already defined in 00c1a870.obj
+0121234d.obj : error LNK2005: "public: long __thiscall PKCTRRedblackMap::Find(unsigned long const *,void * *)" (?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z) already defined in 00c1a070.obj
+0121234d.obj : error LNK2005: "public: bool __thiscall PKCDefaultFileManager::ReleaseFile(unsigned long)" (?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z) already defined in 00c1a870.obj
+0121235f.obj : error LNK2005: "public: void __thiscall PKCDefaultFileManager::AsyncReadThread(void)" (?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ) already defined in 00c1a9c0.obj
+01212367.obj : error LNK2005: "public: void __thiscall PKCDefaultFileManager::AsyncReadThread(void)" (?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ) already defined in 00c1a9c0.obj
+01212379.obj : error LNK2005: "public: virtual class CAudioFile * __thiscall PKCDefaultFileManager::Open(unsigned short const *)" (?Open@PKCDefaultFileManager@@UAEPAVCAudioFile@@PBG@Z) already defined in 00c1abb0.obj
+0121238e.obj : error LNK2005: "public: __thiscall PKCDefaultFileManager::PKCDefaultFileManager(unsigned long)" (??0PKCDefaultFileManager@@QAE@K@Z) already defined in 00c1ac40.obj
+01212396.obj : error LNK2005: "public: __thiscall PKCDefaultFileManager::PKCDefaultFileManager(unsigned long)" (??0PKCDefaultFileManager@@QAE@K@Z) already defined in 00c1ac40.obj
+012123a1.obj : error LNK2005: "public: __thiscall PKCDefaultFileManager::PKCDefaultFileManager(unsigned long)" (??0PKCDefaultFileManager@@QAE@K@Z) already defined in 00c1ac40.obj
+012123a9.obj : error LNK2005: "public: __thiscall PKCDefaultFileManager::PKCDefaultFileManager(unsigned long)" (??0PKCDefaultFileManager@@QAE@K@Z) already defined in 00c1ac40.obj
+012123b4.obj : error LNK2005: "public: __thiscall PKCDefaultFileManager::PKCDefaultFileManager(unsigned long)" (??0PKCDefaultFileManager@@QAE@K@Z) already defined in 00c1ac40.obj
+012123bf.obj : error LNK2005: "public: __thiscall PKCDefaultFileManager::PKCDefaultFileManager(unsigned long)" (??0PKCDefaultFileManager@@QAE@K@Z) already defined in 00c1ac40.obj
+012123e0.obj : error LNK2005: "public: __thiscall CRequestQueue::~CRequestQueue(void)" (??1CRequestQueue@@QAE@XZ) already defined in 00c1b2a0.obj
+012123e8.obj : error LNK2005: "public: __thiscall CRequestQueue::~CRequestQueue(void)" (??1CRequestQueue@@QAE@XZ) already defined in 00c1b2a0.obj
+01212420.obj : error LNK2005: "public: __thiscall CRequestQueue::CRequestQueue(long)" (??0CRequestQueue@@QAE@J@Z) already defined in 00c1ac40.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_STRONG_2C\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

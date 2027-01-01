@@ -1,18 +1,12 @@
-// Behaviour test for 00c1b130: PKCMailbox::Send -- 1 when the queue is full, else release the semaphore, push and return 0
-#include <cstdio>
-static int g_locks = 0, g_releases = 0, g_pushes = 0;
-struct SFileRequest { long w[7]; };
-struct PKCProtectionInstance { PKCProtectionInstance(void*) { ++g_locks; } ~PKCProtectionInstance() { --g_locks; } };
-struct PKCSemaphore { void Release() { ++g_releases; } };
-struct PKCStaticQueue { long m_count, m_capacity; long Push(const SFileRequest*) { ++g_pushes; ++m_count; return 0; } long IsFull() { return m_count >= m_capacity; } };
-struct PKCMailbox { unsigned char m_lock[0x18]; PKCStaticQueue* m_pQueue; PKCSemaphore m_available;
-    long Send(const SFileRequest* item) { PKCProtectionInstance lock(m_lock); if (m_pQueue->IsFull()) return 1; m_available.Release(); m_pQueue->Push(item); return 0; } };
-static bool Check() { PKCStaticQueue q; q.m_count = 0; q.m_capacity = 1; PKCMailbox m; m.m_pQueue = &q; SFileRequest r = { { 0 } };
-    long a = m.Send(&r), b = m.Send(&r); return a == 0 && b == 1 && g_releases == 1 && g_pushes == 1 && g_locks == 0; }
-
-int main()
+// Behaviour test of 0x00C1B130, run on the object of the unit: under the lock: a full queue 1; else the semaphore counts on, then the item goes in, 0.
+#define ROW "00c1b130"
+#define PASS "00c1b130_TEST PASS"
+#include "../tests/00/c1/PKCDefaultFileManagerFixture.h"
+static SFileRequest Make(unsigned long i) { SFileRequest r = { (void*)(i + 1), i + 2, i + 3, i + 4, (void*)(i + 5), (void*)(i + 6), (IUserCallback*)(i + 7) }; return r; } static bool Is(const SFileRequest& r, unsigned long i) { SFileRequest w = Make(i); return !memcmp(&r, &w, sizeof w); }
+#define QSAID(line, text) (strcmp(g_line, "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCStaticQueue.h(" #line ") : " text "\n") == 0)
+struct Other : PKCQueue<SFileRequest> { unsigned long count; long full; const SFileRequest* pushed; virtual SFileRequest Pop() { CHECK(g_locks == 1); Step('o'); Fuse(); return Make(40); } virtual long Push(const SFileRequest* r) { CHECK(g_locks == 1); pushed = r; Step('i'); Fuse(); return 1; } virtual unsigned long GetCount() { CHECK(g_locks == 1); Step('#'); return count; } virtual long IsFull() { CHECK(g_locks == 1); Step('?'); Fuse(); return full; } }; static Other g_queue;
+static void Test()
 {
-    if (!Check()) { std::printf("00c1b130_TEST FAIL\n"); return 1; }
-    std::printf("00c1b130_TEST PASS\n");
-    return 0;
+    Clear(); Mailbox* m = &g_m.m_requests.m_mailbox; m->m_pQueue = &g_queue; SFileRequest r = Make(3); g_queue.full = 0; CHECK(Dirty(m)->Send(&r) == 0); ORDER("L?RiU"); CHECK(g_queue.pushed == &r && g_lastSemaphore == &m->m_available && g_lastLock == &m->m_lock);
+    g_queue.full = -1; CHECK(Dirty(m)->Send(&r) == 1); ORDER("L?U"); g_queue.full = 0; SWEEP(Quiet(), Dirty(m)->Send(&r), !g_locks, 4); LATE(Quiet(), Dirty(m)->Send(&r), !g_locks, 1);
 }

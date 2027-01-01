@@ -1,0 +1,18 @@
+SELECTION_CHANGE 00c1adb0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1?$PKCMailbox@USFileRequest@@@@QAE@XZ
+SELECTION_CHANGE 00c1ae20 NODUPLICATES -> ANY NOT STATED (template) ??0?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAE@PAV?$IMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@@Z
+SELECTION_CHANGE 00c1ae50 NODUPLICATES -> ANY NOT STATED (template) ?Find@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPAPAUSOpenFile@@@Z
+SELECTION_CHANGE 00c1b200 NODUPLICATES -> ANY NOT STATED (template) ?RotateLeft@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+SELECTION_CHANGE 00c1b250 NODUPLICATES -> ANY NOT STATED (template) ?RotateRight@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+SELECTION_CHANGE 00c1b2a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CRequestQueue@@QAE@XZ
+SELECTION_CHANGE 00c1b320 NODUPLICATES -> ANY NOT STATED (template) ?Free@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEXPAX@Z
+SELECTION_CHANGE 00c1b330 NODUPLICATES -> ANY NOT STATED (template) ?Allocate@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEPAXXZ
+SELECTION_CHANGE 00c1b470 NODUPLICATES -> ANY NOT STATED (template) ?InsertFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+SELECTION_CHANGE 00c1b560 NODUPLICATES -> ANY NOT STATED (template) ?DeleteFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
+SELECTION_CHANGE 00c1b6d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CRequestQueue@@QAE@J@Z
+SELECTION_CHANGE 00c1b720 NODUPLICATES -> ANY NOT STATED (template) ?Insert@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBKPBQAUSOpenFile@@@Z
+SELECTION_CHANGE 00c1b7d0 NODUPLICATES -> ANY NOT STATED (template) ?Remove@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBK@Z
+SELECTION_CHANGE 012121e0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCMailbox@USFileRequest@@@@QAE@XZ
+SELECTION_CHANGE 012123e0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CRequestQueue@@QAE@XZ
+SELECTION_CHANGE 012123e8 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CRequestQueue@@QAE@XZ
+SELECTION_CHANGE 01212420 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CRequestQueue@@QAE@J@Z
+SELECTION_CHANGE summary: 76 rows measured, 59 unchanged, 17 changed, 0 not measured

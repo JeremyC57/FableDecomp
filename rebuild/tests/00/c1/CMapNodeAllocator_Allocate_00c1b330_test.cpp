@@ -1,12 +1,8 @@
-// Behaviour test for 00c1b330: CMapNodeAllocator::Allocate -- one 0x18-byte node block
-#include <cstdio>
-#include <new>
-struct PKCTRRedblackNode { PKCTRRedblackNode* Left; PKCTRRedblackNode* Right; PKCTRRedblackNode* Parent; long Colour; unsigned long Key; void* Value; };
-struct CMapNodeAllocator { virtual void* Allocate() { return ::operator new(sizeof(PKCTRRedblackNode)); } virtual ~CMapNodeAllocator() { } };
-static bool Check() { CMapNodeAllocator a; void* p = a.Allocate(); bool ok = p != 0 && sizeof(PKCTRRedblackNode) == 0x18; ::operator delete(p); return ok; }
-int main()
+// Behaviour test of 0x00C1B330, run on the object of the unit: slot 1 of the table: one node of 0x18 bytes from the heap, 0 without memory.
+#define ROW "00c1b330"
+#define PASS "00c1b330_TEST PASS"
+#include "../tests/00/c1/PKCDefaultFileManagerFixture.h"
+static void Test()
 {
-    if (!Check()) { std::printf("00c1b330_TEST FAIL\n"); return 1; }
-    std::printf("00c1b330_TEST PASS\n");
-    return 0;
+    typedef void* (__fastcall* Allocate_)(void* self); Clear(); g_watch = true; CHECK(Dirty((Allocate_)g_heapTable[1])(&g_m.m_allocator) == g_block[0] && g_size == 0x18 && g_size == sizeof(Node)); ORDER("n"); g_none = true; CHECK(Dirty((Allocate_)g_heapTable[1])(&g_m.m_allocator) == 0);
 }

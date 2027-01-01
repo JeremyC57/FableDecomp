@@ -1,0 +1,4 @@
+# leaf ?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z  source_a=yes  
+EQ	EQ	00c1ae50	a	strong	67	67	y	y	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L396
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z

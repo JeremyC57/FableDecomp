@@ -1,67 +1,19 @@
-// Behaviour test for PKCDefaultFileManager::ReleaseFile (0x00C1A870): an unknown key fails; a known one drops a reference
-// and, at zero, is removed from the map, its handle closed and the record freed; a non-positive count traces line 145.
-#include <cstdio>
-#include <cstring>
-
-static int g_locked = 0, g_traces = 0, g_breaks = 0, g_closed = 0;
-static char g_last[256];
-static int CloseHandle(void* h) { g_closed = (int)(long)h; return 1; }
-struct CString {
-    char buf[256];
-    CString() { buf[0] = 0; }
-    CString& operator<<(const char* t) { std::strcat(buf, t); return *this; }
-    CString& operator<<(long v) { char n[32]; std::sprintf(n, "%ld", v); std::strcat(buf, n); return *this; }
-};
-static void Hook(const char* m) { ++g_traces; std::strcpy(g_last, m); }
-static void (*g_pfnAssertHook)(const char*) = Hook;
-struct CDebugBreak { CDebugBreak() { ++g_breaks; } };
-struct Lock { Lock() { ++g_locked; } ~Lock() { --g_locked; } };
-struct SOpenFile { long m_refCount; void* m_hFile; };
-struct Map {
-    unsigned long keys[8]; void* values[8]; int n;
-    long Find(const unsigned long* key, void** value)
-    { for (int i = 0; i < n; ++i) if (keys[i] == *key) { *value = values[i]; return 0; } return 3; }
-    void Remove(const unsigned long* key)
-    { for (int i = 0; i < n; ++i) if (keys[i] == *key) { keys[i] = keys[n - 1]; values[i] = values[--n]; return; } }
-};
-struct Manager {
-    Map m_files;
-    bool ReleaseFile(unsigned long key)
-    {
-        Lock lock;
-        void* value;
-        if (m_files.Find(&key, &value) != 0) return false;
-        SOpenFile* file = (SOpenFile*)value;
-        if (!(file->m_refCount > 0)) {
-            {
-                CString line;
-                line << ".\\PKCDefaultFileManager.cpp" << "(" << (long)145 << ") : " << "Reference count for file out of sync" << "\n";
-                if (g_pfnAssertHook) g_pfnAssertHook(line.buf);
-            }
-            CDebugBreak();
-        }
-        if (--file->m_refCount == 0) {
-            m_files.Remove(&key);
-            CloseHandle(file->m_hFile);
-            delete file;
-        }
-        return true;
-    }
-};
-
-int main()
+// Behaviour test of 0x00C1A870, run on the object of the unit: under the lock: unknown file false; one reference less, on the last one the file leaves the map, its handle is closed and its record freed; a count of zero traces line 145 and breaks.
+#define ROW "00c1a870"
+#define PASS "00c1a870_TEST PASS"
+#include "../tests/00/c1/PKCDefaultFileManagerFixture.h"
+static unsigned long Pick(int n, bool known) { Node* o[64]; Walk(g_map.Root, 0, o, 0); unsigned long k = known ? o[Random(n)]->Key : NewKey(); return k; } static Node* At(unsigned long key) { Node* n = g_map.Root; while (n != g_nil && n->Key != key) n = key < n->Key ? n->Left : n->Right; return n; }
+static void* g_closed; static int __stdcall Shut(void* h) { g_closed = h; Step('h'); return 1; }
+static void Test()
 {
-    Manager m; m.m_files.n = 0;
-    SOpenFile* f = new SOpenFile; f->m_refCount = 2; f->m_hFile = (void*)0x44;
-    SOpenFile* g = new SOpenFile; g->m_refCount = 0; g->m_hFile = (void*)0x55;
-    m.m_files.keys[0] = 3; m.m_files.values[0] = f; m.m_files.keys[1] = 4; m.m_files.values[1] = g; m.m_files.n = 2;
-    bool ok = !m.ReleaseFile(9) && g_locked == 0;
-    ok = ok && m.ReleaseFile(3) && f->m_refCount == 1 && m.m_files.n == 2 && g_closed == 0;
-    ok = ok && m.ReleaseFile(3) && m.m_files.n == 1 && g_closed == 0x44 && g_traces == 0;
-    ok = ok && m.ReleaseFile(4) && g_traces == 1 && g_breaks == 1 && g->m_refCount == -1 && m.m_files.n == 1
-            && std::strcmp(g_last, ".\\PKCDefaultFileManager.cpp(145) : Reference count for file out of sync\n") == 0;
-    delete g;
-    if (!ok) { std::printf("00c1a870_TEST FAIL\n"); return 1; }
-    std::printf("00c1a870_TEST PASS\n");
-    return 0;
+    Import("CloseHandle", Shut); int gone = 0, zero = 0; g_watch = true;
+    for (int run = 0; run < 600; ++run) {
+        int n = run % 30; bool known = n && run % 4; Tree(n); unsigned long key = Pick(n, known); Node* f = At(key); SOpenFile* file = known ? f->Value : 0; unsigned long refs = known ? file->m_refCount = Random(3) : 9; void* handle = known ? file->m_hFile : 0; bool hook = run % 7 != 0; g_pfnAssertHook = hook ? Sink : 0; g_closed = 0;
+        Quiet(); bool ok = Dirty(&g_m)->ReleaseFile(key); CHECK(ok == known);
+        CHECK(g_lastLock == &g_m.m_lock && !g_locks && !g_texts); Sound(refs == 1 ? n - 1 : n);
+        if (!known) { ORDER("LU"); CHECK(!g_hooks); continue; }
+        if (refs == 1) { ++gone; CHECK(!Has(g_map.Root, key) && g_closed == handle && g_deleted == file && file->m_refCount == 0 && g_map.LastFound == 0); ORDER("LdhdU"); continue; }
+        CHECK(file->m_refCount == refs - 1 && Has(g_map.Root, key) && !g_closed); if (refs) ORDER("LU"); else { ++zero; CHECK(SAID(145, "Reference count for file out of sync") && g_breaks == 1 && g_hooks == (hook ? 1 : 0)); ORDER(hook ? "LHBU" : "LBU"); }
+    }
+    CHECK(gone > 100 && zero > 100); unsigned long key; SWEEP((Tree(9), key = Pick(9, true), At(key)->Value->m_refCount = 0), Dirty(&g_m)->ReleaseFile(key), !g_locks && !g_texts, 9); LATE((Tree(9), key = Pick(9, true), At(key)->Value->m_refCount = 0), Dirty(&g_m)->ReleaseFile(key), !g_locks && !g_texts, 2);
 }

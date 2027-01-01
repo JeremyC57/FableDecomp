@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L419 in HEAD, $L1879 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Open@PKCDefaultFileManager@@UAEPAVCAudioFile@@PBG@Z -> ?Open@PKCDefaultFileManager@@UAEPAVCAudioFile@@PBG@Z
+LEAFEQ_EH map line used: __ehhandler$?Open@PKCDefaultFileManager@@UAEPAVCAudioFile@@PBG@Z -> __ehhandler$?Open@PKCDefaultFileManager@@UAEPAVCAudioFile@@PBG@Z
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 81 in new
+LEAFEQ PASS (--eh: leaf 123 bytes, 2 tied and 0 named sections, 57 bytes, 13 relocations, 2 map lines used)

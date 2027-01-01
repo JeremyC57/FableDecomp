@@ -1,42 +1,8 @@
-#include <stdio.h>
-
-class CAIStateGroup_HoverHornetQueen
+// Behaviour test of 0x00C1B460, run on the object of the unit: index of the oldest item: write index minus count, one capacity more when that is negative.
+#define ROW "00c1b460"
+#define PASS "HHQNEXTPT_OK"
+#include "../tests/00/c1/PKCDefaultFileManagerFixture.h"
+static void Test()
 {
-public:
-    int field_0;
-    int m_numCirclePoints;
-    int ScriptAIPriority;
-    int m_curCircleIndex;
-    int m_nextCircleIndex;
-
-    long GetNextCirclePoint_a();
-};
-
-long CAIStateGroup_HoverHornetQueen::GetNextCirclePoint_a()
-{
-    long next = m_nextCircleIndex - m_curCircleIndex;
-    if (next < 0)
-        next += m_numCirclePoints;
-    return next;
-}
-
-int main()
-{
-    CAIStateGroup_HoverHornetQueen obj;
-    obj.field_0 = 0;
-    obj.m_numCirclePoints = 8;
-    obj.ScriptAIPriority = 0;
-    obj.m_curCircleIndex = 5;
-    obj.m_nextCircleIndex = 2;
-    long r1 = obj.GetNextCirclePoint_a();
-
-    obj.m_curCircleIndex = 2;
-    obj.m_nextCircleIndex = 5;
-    long r2 = obj.GetNextCirclePoint_a();
-
-    if (r1 == 5 && r2 == 3)
-        printf("HHQNEXTPT_OK r1=%ld r2=%ld\n", r1, r2);
-    else
-        printf("HHQNEXTPT_FAIL r1=%ld r2=%ld\n", r1, r2);
-    return 0;
+    for (unsigned long cap = 1; cap < 9; ++cap) for (unsigned long at = 0; at < cap; ++at) for (unsigned long used = 0; used <= cap; ++used) { Clear(); Queue& q = g_m.m_requests.m_queue; q.m_capacity = cap; q.m_writeIndex = at; q.m_used = used; int i = Dirty(&q)->Queue::OldestIndex(); CHECK(i == (used <= at ? (int)(at - used) : (int)(at + cap - used)) && q.m_used == used && q.m_writeIndex == at); }
 }
