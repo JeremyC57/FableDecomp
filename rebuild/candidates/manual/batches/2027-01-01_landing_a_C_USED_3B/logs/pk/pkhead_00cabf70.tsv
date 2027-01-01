@@ -1,0 +1,4 @@
+# leaf ??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IUnknown@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IEnumMediaTypes@@QAE@XZ
+EQ	EQ	00cab120	b,c	pickany	43	43	n	y	??_GCEnumMediaTypes@@UAEPAXI@Z

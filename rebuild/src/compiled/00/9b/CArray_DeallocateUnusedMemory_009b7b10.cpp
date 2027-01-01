@@ -1,31 +1,45 @@
 // CArray::DeallocateUnusedMemory() -- Release spare capacity while retaining every live element.
 // Leaf: ?DeallocateUnusedMemory@?$CArray@U?$pair@KK@std@@@@QAEXXZ
-// Identity: Own CBankFile::PostInitEntries009cfb70 trims SymbolCRCIndices; reserve009b4eb0, rangeinsert009b54e0, DeallocateMemory009b5fb0. PDB original CArray method and real STLport base templates.
-// Layout: CArray inherits twelve-byte vector; each type and stride derived independently from own callers.
-#include <new>
-#include <stdlib.h>
-#ifndef _MSC_VER
-#define __declspec(x)
-#endif
-namespace std{
-struct forward_iterator_tag{forward_iterator_tag(){}};
-template<class A,class B>struct pair{A first;B second;pair(){}pair(const pair& x):first(x.first),second(x.second){}};
-template<class T>class allocator{};
-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;_STLP_alloc_proxy(V p):_M_data(p){}};
-template<class T,class A>class _Vector_base{public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;_Vector_base():_M_start(0),_M_finish(0),_M_end_of_storage(0){}~_Vector_base(){if(_M_start)free(_M_start);}};
-template<class T>inline void swap(T& a,T& b){T temp=a;a=b;b=temp;}
-template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A>{public:
-unsigned int size()const{return (unsigned int)(this->_M_finish-this->_M_start);}unsigned int capacity()const{return (unsigned int)(this->_M_end_of_storage._M_data-this->_M_start);}
-T* begin(){return this->_M_start;}T* end(){return this->_M_finish;}
-__declspec(noinline) void reserve(unsigned int n){if(capacity()<n){unsigned int used=size();T* p=(T*)malloc(n*sizeof(T));for(unsigned int i=0;i<used;++i)new(p+i)T(this->_M_start[i]);if(this->_M_start)free(this->_M_start);this->_M_start=p;this->_M_finish=p+used;this->_M_end_of_storage._M_data=p+n;}}
-// Stand-in for the range helper: this caller inserts only at end into sufficient reserved space; all input elements are read, tag untouched.
-template<class Iter>__declspec(noinline) void _M_range_insert(T* position,Iter first,Iter last,const forward_iterator_tag&){for(;first!=last;++first,++this->_M_finish)new(this->_M_finish)T(*first);}
-void insert(T* position,const T* first,const T* last){_M_range_insert(position,first,last,forward_iterator_tag());}
-void swap(vector& other){std::swap(this->_M_start,other._M_start);std::swap(this->_M_finish,other._M_finish);std::swap(this->_M_end_of_storage._M_data,other._M_end_of_storage._M_data);}
-};}
-template<class T>class CArray:public std::vector<T>{public:
-__declspec(noinline) void DeallocateMemory(){if(this->capacity()>0){for(T* p=this->begin();p!=this->end();++p)p->~T();this->_M_finish=this->_M_start;CArray<T>().swap(*this);}}
-void DeallocateUnusedMemory(){if(this->capacity()>this->size()){CArray<T> temp;temp.reserve(this->size());temp.insert(temp.begin(),this->begin(),this->end());DeallocateMemory();this->swap(temp);}}
-};
-typedef std::pair<unsigned long,unsigned long> Element;
-template void CArray<Element>::DeallocateUnusedMemory();
+// Identity: CBankFile::PostInitEntries 0x009CFB70 trims SymbolCRCIndices with it. It calls reserve 0x009B4EB0, _M_range_insert 0x009B54E0 and
+//   CArray::DeallocateMemory 0x009B5FB0; CArray is the class of the PDBs, derived from STLport's vector (12 bytes).
+// Layout: stlport/fable_containers.h and engine/CArray.h; no class of this file's own. The switches below select the STLport 4.6 text that Fable.exe's
+//   three callees have. FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_CALL: _M_range_insert calls copy() 0x009B3A10 and the two copies into new storage are the
+//   instance over pair<unsigned long, unsigned long>* 0x009B2620.
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_SWAP
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT
+#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
+#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_CALL
+#define FABLE_RETAIL_STLP_BACK_INSERTER
+#define FABLE_RETAIL_THEME_FILL_HELPERS_PASS30
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#include "stlport/fable_containers.h"
+#include "engine/CArray.h"
+
+// 0x009B5FB0
+template<class T> void CArray<T>::DeallocateMemory()
+{
+    if (this->capacity() > 0) {
+        this->clear();
+        CArray<T> empty;
+        this->swap(empty);
+    }
+}
+template<class T> void CArray<T>::DeallocateUnusedMemory()
+{
+    if (this->capacity() > this->size()) {
+        CArray<T> temp;
+        temp.reserve(this->size());
+        temp.insert(temp.begin(), static_cast<const T*>(this->begin()), static_cast<const T*>(this->end()));
+        DeallocateMemory();
+        this->swap(temp);
+    }
+}
+template void CArray<std::pair<unsigned long, unsigned long> >::DeallocateUnusedMemory();

@@ -137,6 +137,9 @@ protected:
 #endif
 public:
     CUnknown(const unsigned short*, IUnknown*);
+#ifdef FABLE_RETAIL_CUNKNOWN_CHAR_CTOR
+    CUnknown(const char*, IUnknown*);    // combase.h, the CHAR overload of a UNICODE build: 0x00CACB80 (row 0x00CAB370); declaration only
+#endif
     unsigned long __stdcall NonDelegatingAddRef();
     unsigned long __stdcall NonDelegatingRelease();
     long __stdcall NonDelegatingQueryInterface(const GUID& riid, void** ppv);   // 0x00CACCB0

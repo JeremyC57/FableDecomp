@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/9b/CArray_DeallocateUnusedMemory_009b7b10_test.cpp: new local class Vec (no shared header)
+NOTE	rebuild/tests/00/ca/CBasePin_CEntryConstructor_00cab370_test.cpp: new local class Stop (no shared header)
+NOTE	rebuild/tests/00/ca/CBasePin_CEntryConstructor_00cab370_test.cpp: new local class Vec (no shared header)
+NOTE	rebuild/tests/00/ca/CBasePin_CBasePin_00cac070_test.cpp: new local class Stop (no shared header)
+NOTE	rebuild/tests/00/ca/CBasePin_CBasePin_00cac070_test.cpp: new local class Vec (no shared header)

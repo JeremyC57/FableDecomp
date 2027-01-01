@@ -1,0 +1,18 @@
+00cafce0.obj ??_7CPosPassThru@@6B@ retail 012bf940 slots 21 OK notes 0
+  BOUND 012bf940 from the landed bindings; stored by the instruction at 00cafc15, 00cafd01
+  END next table 012bf994 starts here, stored by the instruction at 00cafd35
+00cafce0.obj ??_7CPosPassThru@@6BCUnknown@@@ retail 012bf8e4 slots 4 OK notes 0
+  BOUND 012bf8e4 from the landed bindings; stored by the instruction at 00cafc22, 00cafd0e
+  3 OK 00cafcb0 ??_ECPosPassThru@@W7AEPAXI@Z ??_G by name
+00cafce0.obj ??_7CPosPassThru@@6BIMediaPosition@@@ retail 012bf8f8 slots 18 OK notes 0
+  BOUND 012bf8f8 from the landed bindings; stored by the instruction at 00cafc1b, 00cafd07
+  END next table 012bf940 starts here, stored by the instruction at 00cafc15
+00cafce0.obj ??_7CRendererPosPassThru@@6B@ retail 012bf9f0 slots 21 OK notes 0
+  BOUND 012bf9f0 from the landed bindings; stored by the instruction at 00cafd28
+00cafce0.obj ??_7CRendererPosPassThru@@6BCUnknown@@@ retail 012bf994 slots 4 OK notes 0
+  BOUND 012bf994 from the landed bindings; stored by the instruction at 00cafd35
+  3 OK 00cafd60 ??_ECRendererPosPassThru@@W7AEPAXI@Z ??_G by name
+00cafce0.obj ??_7CRendererPosPassThru@@6BIMediaPosition@@@ retail 012bf9a8 slots 18 OK notes 0
+  BOUND 012bf9a8 from the landed bindings; stored by the instruction at 00cafd2e
+  END next table 012bf9f0 starts here, stored by the instruction at 00cafd28
+GATE2 OK

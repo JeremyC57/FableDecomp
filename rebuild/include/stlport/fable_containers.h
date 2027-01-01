@@ -1500,7 +1500,12 @@ public:
                     __uninitialized_copy(this->_M_finish-n,this->_M_finish,this->_M_finish,_IsPODType());
                     this->_M_finish+=n;
                     __copy_backward_ptrs(position,oldFinish-n,oldFinish,_IsPODType());
-#if defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE) && defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_PTRS)
+#if defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_CALL)
+                    // Nested opt-in (row 0x009B7B10 CArray<pair<unsigned long, unsigned long> >::DeallocateUnusedMemory, home 0x009B54E0): copy() is called
+                    // out of line (0x009B3A10, with FABLE_RETAIL_STLP_BACK_INSERTER: declared as __fastcall). The two copies into new storage
+                    // take the range as iterator: 0x009B2620 is the instance over pair<unsigned long, unsigned long>*. No layout change.
+                    copy(first,last,position);
+#elif defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE) && defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_PTRS)
                     // Nested opt-in (row 0x008F2280, vector<CCard*>::_M_range_insert<CCard**> 0x008F28A0): copy() of a pointer range ends in __copy_ptrs (memmove for a POD).
                     __copy_ptrs(first,last,position,_IsPODType());
 #elif defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE)
@@ -1515,11 +1520,17 @@ public:
 #else
                     advance(mid,elemsAfter);
 #endif
+#ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_CALL
+                    __uninitialized_copy(const_cast<iterator>(mid),const_cast<iterator>(last),this->_M_finish,_IsPODType());
+#else
                     __uninitialized_copy(mid,last,this->_M_finish,_IsPODType());
+#endif
                     this->_M_finish+=n-elemsAfter;
                     __uninitialized_copy(position,oldFinish,this->_M_finish,_IsPODType());
                     this->_M_finish+=elemsAfter;
-#if defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE) && defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_PTRS)
+#if defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_CALL)
+                    copy(first,mid,position);
+#elif defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE) && defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_PTRS)
                     __copy_ptrs(first,mid,position,_IsPODType());
 #elif defined(FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE)
                     __copy(first,mid,position,random_access_iterator_tag(),(ptrdiff_t*)0);
@@ -1533,7 +1544,11 @@ public:
                 iterator newStart=this->_M_end_of_storage.allocate(len);
                 iterator newFinish=newStart;
                 newFinish=__uninitialized_copy(this->_M_start,position,newStart,_IsPODType());
+#ifdef FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_COPY_CALL
+                newFinish=__uninitialized_copy(const_cast<iterator>(first),const_cast<iterator>(last),newFinish,_IsPODType());
+#else
                 newFinish=__uninitialized_copy(first,last,newFinish,_IsPODType());
+#endif
                 newFinish=__uninitialized_copy(position,this->_M_finish,newFinish,_IsPODType());
                 _M_clear();
                 _M_set(newStart,newFinish,newStart+len);

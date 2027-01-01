@@ -1,0 +1,3 @@
+009b4eb0	?reserve@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXI@Z
+009b54e0	??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@PBU21@1ABUforward_iterator_tag@1@@Z
+009b5fb0	?DeallocateMemory@?$CArray@U?$pair@KK@std@@@@QAEXXZ

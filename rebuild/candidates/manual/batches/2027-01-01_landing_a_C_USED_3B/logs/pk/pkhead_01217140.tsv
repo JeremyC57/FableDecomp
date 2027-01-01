@@ -1,0 +1,13 @@
+# leaf ?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z  source_a=yes  EH funclet slice
+EQ	EQ	00ca4870	b,c	pickany	8	8	n	n	??1CCritSec@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0CCritSec@@QAE@XZ
+EQ	EQ	00ca7780	b	pickany	19	19	n	n	??1CUnknown@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSampleList@CBaseAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IUnknown@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IMemAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IMemAllocatorCallbackTemp@@QAE@XZ
+EQ	EQ	00cac570	b,c	strong	130	130	n	n	??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z
+NOADDR	NOADDR	-	-	strong	55	-	n	n	??0CMemAllocator@@QAE@PAGPAUIUnknown@@PAJ@Z
+EQ	EQ	00cabc60	b,c	pickany	30	30	n	y	??_GCMemAllocator@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1566
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z

@@ -1,0 +1,13 @@
+00caa730.obj ??_7CDynamicOutputPin@@6B@ retail 012bf738 slots 4 OK notes 0
+  BOUND 012bf738 from the landed bindings; stored by the instruction at 00ca96b6, 00cab7de, 00cac36e
+  END next table 012bf748 starts here, stored by the instruction at 00ca96af
+00caa730.obj ??_7CDynamicOutputPin@@6BCUnknown@@@ retail 012bf7a8 slots 26 OK notes 0
+  BOUND 012bf7a8 from the landed bindings; stored by the instruction at 00ca96a2, 00cab7ca, 00cac35a
+  3 OK 00cab750 ??_ECDynamicOutputPin@@UAEPAXI@Z ??_G by name
+  END next table 012bf810 starts here, stored by the instruction at 00caa436
+00caa730.obj ??_7CDynamicOutputPin@@6BIPin@@@ retail 012bf760 slots 18 OK notes 0
+  BOUND 012bf760 from the landed bindings; stored by the instruction at 00ca96a8, 00cab7d0, 00cac360
+  END next table 012bf7a8 starts here, stored by the instruction at 00ca96a2
+00caa730.obj ??_7CDynamicOutputPin@@6BIQualityControl@@@ retail 012bf748 slots 5 OK notes 0
+  BOUND 012bf748 from the landed bindings; stored by the instruction at 00ca96af, 00cab7d7, 00cac367
+GATE2 OK

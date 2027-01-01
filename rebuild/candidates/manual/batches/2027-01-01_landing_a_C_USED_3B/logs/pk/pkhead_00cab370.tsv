@@ -1,0 +1,10 @@
+# leaf ??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z  source_a=yes  
+EQ	EQ	00ca7780	b	pickany	19	19	n	n	??1CUnknown@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CRefTime@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CRefTime@@QAE@_J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IUnknown@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IPin@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IQualityControl@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1179
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1180
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z

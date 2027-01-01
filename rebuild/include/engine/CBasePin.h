@@ -10,7 +10,7 @@ enum _PinDirection { PINDIR_INPUT,PINDIR_OUTPUT };
 typedef _PinDirection PIN_DIRECTION;
 struct _PinInfo { IBaseFilter* pFilter; PIN_DIRECTION dir; unsigned short achName[128]; };
 struct IEnumMediaTypes;
-struct IPin : IUnknown {
+struct FABLE_AM_NOVTABLE IPin : IUnknown {   // strmif.h: MIDL_INTERFACE, a class without a table of its own
     virtual long __stdcall Connect(IPin*,const _AMMediaType*) = 0;           // 3  (pReceivePin, pmt)
     virtual long __stdcall ReceiveConnection(IPin*,const _AMMediaType*) = 0;   // 4  (pConnector, pmt)
     virtual long __stdcall Disconnect() = 0;                                 // 5
