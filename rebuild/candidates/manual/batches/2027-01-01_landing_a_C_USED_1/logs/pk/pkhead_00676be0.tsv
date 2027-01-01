@@ -1,0 +1,17 @@
+# leaf ?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CThingComponentSet@@QAE@XZ
+NEQ	NEQ	00450ba0	b,c	pickany	10	26	n	n	??1CThingComponentSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@?$CPersistTraits@J@@SAXPAVCDataOutputStream@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@?$CPersistTraits@M@@SAXPAVCDataOutputStream@@ABM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefString@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCDefString@@@@SAXPAVCDataOutputStream@@ABVCDefString@@@Z
+NEQ	NEQ	00410be0	b,c	pickany	65	208	n	n	??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z
+NEQ	NEQ	00410620	b	pickany	65	208	n	n	??$Transfer@M@CPersistContext@@QAEXPBDAAMABM@Z
+NEQ	NEQ	007e39d0	b	pickany	60	200	n	n	??$Transfer@VCDefString@@@CPersistContext@@QAEXPBDAAVCDefString@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryIn@?$CPersistTraits@VCThingComponentSet@@@@QAEXAAVCMemoryDataInputStream@@AAVCThingComponentSet@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCThingComponentSet@@@@SAXPAVCDataOutputStream@@ABVCThingComponentSet@@@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??$Transfer@VCThingComponentSet@@@CPersistContext@@QAEXPBDAAVCThingComponentSet@@ABV1@@Z

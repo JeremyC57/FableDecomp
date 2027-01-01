@@ -1,0 +1,4 @@
+00676be0 no-home debt copy changed: ??0?$CPersistTraits@J@@QAE@XZ
+00676be0 no-home debt copy changed: ??0?$CPersistTraits@M@@QAE@XZ
+00676be0 no-home debt copy changed: ??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+00676be0 no-home debt copy changed: ??0?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ

@@ -27,6 +27,7 @@
 #include "engine/C3DVector.h"
 #include "engine/CDataOutputStream.h"
 #include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferC3DVectorSize.h"
 #include "engine/CPSCUpdateNormal.h"
 
 namespace NParticleEngine {

@@ -64,6 +64,10 @@ public:
     // Opt-in (row 0x008707A0): Ego_r.pdb + FableWin.pdb ?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z. Declaration only.
     void TransferBinaryIn(class CMemoryDataInputStream& is); // 0x008707A0
 #endif
+#ifdef FABLE_RETAIL_CTHINGCOMPONENTSET_TRANSFERBINARYOUT
+    // Opt-in (row 0x00676BE0): Ego_r.pdb + FableWin.pdb ?TransferBinaryOut@CThingComponentSet@@QBEXAAVCDataOutputStream@@@Z. Declaration only.
+    void TransferBinaryOut(class CDataOutputStream& os) const; // 0x008708F0
+#endif
 };
 #pragma pack(pop)
 

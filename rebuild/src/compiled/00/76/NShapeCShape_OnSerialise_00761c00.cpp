@@ -100,7 +100,7 @@ template <> inline long __fastcall CPersistContext::GetDefaultVal<long>() { retu
 template <> inline CCharString __fastcall CPersistContext::GetDefaultVal<CCharString>() { CCharString value; return value; }
 #pragma auto_inline(off)
 template <>
-__declspec(noinline) void CPersistContext::Transfer<float>(const char* name, float& value, const float& defaultValue)
+__declspec(noinline) inline void CPersistContext::Transfer<float>(const char* name, float& value, const float& defaultValue)
 {
     CheckCRC(name);
     switch (Mode) {

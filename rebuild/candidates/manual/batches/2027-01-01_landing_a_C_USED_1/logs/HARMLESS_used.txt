@@ -1,0 +1,2 @@
+00676be0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@M@CPersistContext@@QAEXAAM@Z @ 00431061
+00676be0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@J@CPersistContext@@QAEXAAJ@Z @ 00431102

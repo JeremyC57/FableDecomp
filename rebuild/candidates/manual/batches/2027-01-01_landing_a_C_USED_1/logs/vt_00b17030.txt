@@ -1,0 +1,7 @@
+00b17030.obj ??_7?$CPersistContext_TransferableComponent@J@@6B@ retail 0122df38 slots 2 OK notes 0
+00b17030.obj ??_7?$CPersistContext_TransferableComponent@K@@6B@ retail 0122e004 slots 2 OK notes 0
+00b17030.obj ??_7?$CPersistContext_TransferableComponent@M@@6B@ retail 0122dfe0 slots 2 OK notes 0
+00b17030.obj ??_7?$CPersistContext_TransferableComponent@VCCharString@@@@6B@ retail 0122defc slots 2 OK notes 0
+00b17030.obj ??_7?$CPersistContext_TransferableComponent@_N@@6B@ retail 0122d6c4 slots 2 OK notes 0
+00b17030.obj ??_7CPersistContext_TransferableComponentGenericType@@6B@ retail 0122d644 slots 2 OK notes 0
+GATE2 OK

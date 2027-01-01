@@ -1,0 +1,11 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0?$CPersistTraits@VC3DVector@@@@QAE@XZ
+??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+??1?$CPersistTraits@M@@QAE@XZ
+??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?TransferBinaryIn@?$CPersistTraits@VCCharString@@@@QAEXAAVCMemoryDataInputStream@@AAVCCharString@@@Z
+?TransferBinaryOut@?$CPersistTraits@J@@QAEXAAVCDataOutputStream@@J@Z
+?TransferBinaryOut@?$CPersistTraits@M@@QAEXAAVCDataOutputStream@@ABM@Z
+?TransferBinaryOut@?$CPersistTraits@VCCharString@@@@QAEXAAVCDataOutputStream@@ABVCCharString@@@Z

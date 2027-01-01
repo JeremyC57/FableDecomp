@@ -32,6 +32,7 @@
 #include "engine/CPSCBase.h"
 #include "engine/CDataOutputStream.h"
 #include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferC3DVectorSize.h"
 #include "engine/CPSCLight.h"
 namespace NParticleEngine {
 void CPSCLight::DatabaseSerialise(CPersistContext& context, const CEmitterDatabaseSerialiseInfo&)

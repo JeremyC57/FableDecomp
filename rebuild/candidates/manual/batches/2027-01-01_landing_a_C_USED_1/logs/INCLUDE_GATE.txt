@@ -1,0 +1,5 @@
+includer	0121ee30	rebuild/src/compiled/01/21/staticinit_CLOSEDSTRINGNAME_0121ee30.cpp	../src/compiled/00/76/NShapeCShape_OnSerialise_00761c00.cpp	rebuild/src/compiled/00/76/NShapeCShape_OnSerialise_00761c00.cpp	carried
+includer	0121ee50	rebuild/src/compiled/01/21/staticinit_LINESTRINGNAME_0121ee50.cpp	../src/compiled/00/76/NShapeCShape_OnSerialise_00761c00.cpp	rebuild/src/compiled/00/76/NShapeCShape_OnSerialise_00761c00.cpp	carried
+includer	01229a80	rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01229a80_01229a80.cpp	../src/compiled/00/76/NShapeCShape_OnSerialise_00761c00.cpp	rebuild/src/compiled/00/76/NShapeCShape_OnSerialise_00761c00.cpp	carried
+includer	01229a90	rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01229a90_01229a90.cpp	../src/compiled/00/76/NShapeCShape_OnSerialise_00761c00.cpp	rebuild/src/compiled/00/76/NShapeCShape_OnSerialise_00761c00.cpp	carried
+include_gate: 24 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 4 src/compiled include(s) checked in 39 file(s)

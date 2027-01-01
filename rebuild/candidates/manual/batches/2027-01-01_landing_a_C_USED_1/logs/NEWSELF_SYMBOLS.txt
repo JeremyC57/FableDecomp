@@ -1,0 +1,4 @@
+??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z
+??$Transfer@M@CPersistContext@@QAEXPBDAAMABM@Z
+??$Transfer@VC3DVector@@@CPersistContext@@QAEXPBDAAVC3DVector@@ABV1@@Z
+??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@ABV1@@Z

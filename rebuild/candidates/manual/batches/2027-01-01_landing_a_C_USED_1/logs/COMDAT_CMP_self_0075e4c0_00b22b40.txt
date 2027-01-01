@@ -1,0 +1,13 @@
+selection	2	2	same
+size	153	153	same
+value	0	0	same
+bytes	382f8a4b89cb0b65ad4a83319b0a87c74a0f0200	382f8a4b89cb0b65ad4a83319b0a87c74a0f0200	same
+relocs	7	7	same
+  reloc	+f	type 20	?CheckCRC@CPersistContext@@IAEXPBD@Z
+  reloc	+36	type 20	?Write3DVector@CDataOutputStream@@QAEXABVC3DVector@@@Z
+  reloc	+46	type 20	?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC3DVector@@@Z
+  reloc	+5e	type 6	??_7?$CPersistContext_TransferableComponent@VC3DVector@@@@6B@
+  reloc	+63	type 20	?TransferObjectSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z
+  reloc	+89	type 6	??_7?$CPersistContext_TransferableComponent@VC3DVector@@@@6B@
+  reloc	+8e	type 20	?TransferObjectLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z
+IDENTICAL

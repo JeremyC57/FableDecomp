@@ -10,57 +10,24 @@
 #define FABLE_RETAIL_CQUESTMANAGER
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
+#define FABLE_RETAIL_CPERSISTCONTEXT_GETDEFAULTVAL_BODY
+#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BODY
+#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION   // the copy of CPersistTraits<int>::TransferBinaryIn is its home 0x004B85D0
 #define FABLE_RETAIL_CPERSISTTRAITS
 #define FABLE_RETAIL_CPERSISTTRAITS_INT_BINARYIN   // the copy of Transfer<int> stores nothing into the traits object, as its home 0x004B8D70
 #include "fable_string.h"
 #include "engine/CQuestManager.h"
 #include "engine/CPersistContext.h"
-#define FABLE_RETAIL_CDATAINPUTSTREAM
-#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION   // the copy of CPersistTraits<int>::TransferBinaryIn is its home 0x004B85D0
-#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
-#define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #include "engine/CDataOutputStream.h"
 #include "engine/CMemoryDataInputStream.h"
 #include "engine/CPersistTraits.h"
 #include "engine/CPersistContext_TransferableComponent.h"
-template<class T> inline void CPersistContext::Transfer(const char* name,T& value) { Transfer(name,value,GetDefaultVal<T>()); }
-template<class T> inline T FABLE_FASTCALL CPersistContext::GetDefaultVal() { CPersistTraits<T> traits; return traits.DefaultVal; }
-template<> inline void CPersistTraits<bool>::TransferBinaryOut(CDataOutputStream& stream,bool value) { stream.WriteEBOOL(value); }
-template<> inline void CPersistTraits<CCharString>::TransferBinaryOut(CDataOutputStream& stream,CCharString value) { stream.WriteNullTerminatedString(value); }
-template<class T> void CPersistContext::Transfer(const char* name,T& value,const T& defaultValue)
-{
-    CheckCRC(name);
-    switch (Mode) {
-    case MODE_CLEAR:
-        value = defaultValue;
-        break;
-    case MODE_SAVE_BINARY: {
-        CPersistTraits<T> traits;
-        traits.TransferBinaryOut(*PSaveStream, value);
-        break;
-    }
-    case MODE_LOAD_BINARY: {
-        CPersistTraits<T> traits;
-        traits.TransferBinaryIn(*PLoadStream, value);
-        break;
-    }
-    case MODE_SAVE_TEXT: {
-        CPersistContext_TransferableComponent<T> item(value);
-        TransferObjectSaveText(name, item);
-        break;
-    }
-    case MODE_LOAD_TEXT: {
-        if (UseDefaults)
-            value = defaultValue;
-        CPersistContext_TransferableComponent<T> item(value);
-        TransferObjectLoadText(name, item);
-        break;
-    }
-    default:
-        __assume(0);
-    }
-}
-
 CCharString __fastcall GFIntToCharString(long value);                       // 0x0099F830 ?GFIntToCharString@@YI?AVCCharString@@J@Z
 CCharString __fastcall operator+(const char* left, const CCharString& right);  // 0x0099F690 ??H@YI?AVCCharString@@PBDABV0@@Z
 

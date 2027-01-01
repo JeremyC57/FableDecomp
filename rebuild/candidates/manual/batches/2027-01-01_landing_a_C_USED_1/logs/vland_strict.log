@@ -1,0 +1,44 @@
+addr       parity           behav  name
+004b05c0   RELOCATION_MATCH PASS   TransferBoasts
+007f5ae0   RELOCATION_MATCH PASS   UpdateNearestInterestingThing
+00914650   RELOCATION_MATCH PASS   IsRunnable
+00b0d360   RELOCATION_MATCH PASS   DatabaseSerialise
+0121ee30   WARN RELOC_NAME: _$E2 -> 01229a80 labelled '_global::AtexitDtor_CCharString_at_013bad8c_01229a80'
+0121ee30   RELOCATION_MATCH PASS   CLOSED_STRING_NAME
+01229a90   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013bad90_01229a90
+
+WINS: 6
+  004b05c0 RELOCATION_MATCH CQuestManager::?TransferBoasts@CQuestManager@@QAEXAAVCPersistContext@@@Z
+  007f5ae0 RELOCATION_MATCH CTCTargetingBase::?UpdateNearestInterestingThing@CTCTargetingBase@@MAEXXZ
+  00914650 RELOCATION_MATCH CAIStateGroup_BirdStartled::?IsRunnable@CAIStateGroup_BirdStartled@@UAE_NXZ
+  00b0d360 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?DatabaseSerialise@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+  0121ee30 RELOCATION_MATCH _static_init::_$E1
+  01229a90 RELOCATION_MATCH _global::_$E5
+addr       parity           behav  name
+00684610   RELOCATION_MATCH PASS   OnSerialise
+007f68b0   RELOCATION_MATCH PASS   GetPBestCreatureForInteractionType
+00947eb0   RELOCATION_MATCH PASS   GetObjectWithScriptName
+00b17030   RELOCATION_MATCH PASS   DatabaseSerialise
+0121ee50   WARN RELOC_NAME: _$E5 -> 01229a90 labelled '_global::AtexitDtor_CCharString_at_013bad90_01229a90'
+0121ee50   RELOCATION_MATCH PASS   LINE_STRING_NAME
+
+WINS: 5
+  00684610 RELOCATION_MATCH CTCCreatureOpinionOfHero::?OnSerialise@CTCCreatureOpinionOfHero@@UAEXAAVCPersistContext@@_N@Z
+  007f68b0 RELOCATION_MATCH CTCTargetingAI::?GetPBestCreatureForInteractionType@CTCTargetingAI@@UBEPAVCThingCreatureBase@@W4ECreatureInteractionType@@@Z
+  00947eb0 RELOCATION_MATCH CAIStateGroup_GoToPub::?GetObjectWithScriptName@CAIStateGroup_GoToPub@@IAEPAVCThingObject@@ABVCCharString@@@Z
+  00b17030 RELOCATION_MATCH NParticleEngine::CPSCOrbit::?DatabaseSerialise@CPSCOrbit@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+  0121ee50 RELOCATION_MATCH _static_init::_$E4
+addr       parity           behav  name
+0075e4c0   RELOCATION_MATCH PASS   OnSerialseLeaf
+008dcb60   RELOCATION_MATCH PASS   ExtinguishFlames
+00959800   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@$$CBVCThingObject@@V?$vector@PBVCThingObject@@V?$allocator@PBVCThingObject@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PBVCThingObject@@V?$allocator@PBVCThingObject@@@std@@@std@@@Z -> 00959380 labelled 'CThingSearchTools::GetPBestThingInRoughArea<CThingFilter_HasTrackName,CThingCompare_Nearest,CThingTrackNode>'
+00959800   RELOCATION_MATCH PASS   IsRunnable
+00b1a870   RELOCATION_MATCH PASS   DatabaseSerialise
+01229a80   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013bad8c_01229a80
+
+WINS: 5
+  0075e4c0 RELOCATION_MATCH CTCCameraPointScriptedSpline::?OnSerialseLeaf@CTCCameraPointScriptedSpline@@UAEXAAVCPersistContext@@@Z
+  008dcb60 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesFlash::?ExtinguishFlames@CModeJackOfBladesFlash@NCreatureMode@@AAEXXZ
+  00959800 RELOCATION_MATCH CAIStateGroup_HoverWanderAroundThing::?IsRunnable@CAIStateGroup_HoverWanderAroundThing@@UAE_NXZ
+  00b1a870 RELOCATION_MATCH NParticleEngine::CPSCLight::?DatabaseSerialise@CPSCLight@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+  01229a80 RELOCATION_MATCH _global::_$E2

@@ -1,0 +1,28 @@
+selection	2	2	same
+size	280	280	same
+value	0	0	same
+bytes	fe7bdc49059e2c4baf77cfc0c838d3b18e13da43	fe7bdc49059e2c4baf77cfc0c838d3b18e13da43	same
+relocs	22	22	same
+  reloc	+d	type 20	?CheckCRC@CPersistContext@@IAEXPBD@Z
+  reloc	+16	type 20	??0CCharString@@QAE@XZ
+  reloc	+20	type 6	$L@+104
+  reloc	+2e	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+37	type 20	??1CCharString@@QAE@XZ
+  reloc	+4c	type 20	?WriteNullTerminatedString@CDataOutputStream@@QAEXABVCCharString@@@Z
+  reloc	+55	type 20	??1CCharString@@QAE@XZ
+  reloc	+74	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+7d	type 20	??1CCharString@@QAE@XZ
+  reloc	+86	type 20	??1CCharString@@QAE@XZ
+  reloc	+a2	type 6	??_7?$CPersistContext_TransferableComponent@VCCharString@@@@6B@
+  reloc	+ab	type 20	?TransferObjectSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z
+  reloc	+b4	type 20	??1CCharString@@QAE@XZ
+  reloc	+d4	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+e4	type 6	??_7?$CPersistContext_TransferableComponent@VCCharString@@@@6B@
+  reloc	+ed	type 20	?TransferObjectLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z
+  reloc	+f6	type 20	??1CCharString@@QAE@XZ
+  reloc	+104	type 6	$L@+c0
+  reloc	+108	type 6	$L@+92
+  reloc	+10c	type 6	$L@+61
+  reloc	+110	type 6	$L@+43
+  reloc	+114	type 6	$L@+24
+IDENTICAL

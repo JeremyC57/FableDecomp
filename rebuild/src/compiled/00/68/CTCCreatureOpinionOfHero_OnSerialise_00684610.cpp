@@ -52,7 +52,7 @@ template <> inline long __fastcall CPersistContext::GetDefaultVal<long>() { retu
 template <> inline COpinionTransientOffset __fastcall CPersistContext::GetDefaultVal<COpinionTransientOffset>() { COpinionTransientOffset value; return value; }
 
 #pragma auto_inline(off)
-template <> void CPersistContext::Transfer<long>(const char* name, long& value, const long& defaultValue)
+template <> inline void CPersistContext::Transfer<long>(const char* name, long& value, const long& defaultValue)
 {
     CheckCRC(name);
     switch (Mode) {

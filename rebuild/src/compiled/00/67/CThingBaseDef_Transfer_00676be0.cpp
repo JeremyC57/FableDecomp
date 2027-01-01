@@ -9,145 +9,101 @@
 //   0x00993EE0, CDefString::TransferBinaryIn 0x0044FC00.
 // Layout: Ego_r.pdb CThingBaseDef (0x74) over the retail 0x39-byte CParentDefClassBase (all members 4 bytes below the PDB):
 //   Components +0x39 (unaligned, pack(1)), the flag bits in +0x41..+0x43, GroupDef +0x44 .. DefaultScriptData +0x6c (retail 0x70).
-// Shape: the landed CShoveHaPennyRegionDef::Transfer (0x007D0070) inline CPersistContext::Transfer<T> for the binary members
-//   (traits temporary in the dead context slot, the final save/load arms with their own epilogues) and the landed
-//   CEngineLocalDetailObjectDef::Transfer (0x0047769E) flag-bit form with each flag a block-scoped bool (a single
-//   function-scope flag local pushes the traits temporaries onto the default temporary's frame byte); the component set
-//   passes a default-constructed set, whose destructor survives as `delete[] 0`.
-// No engine header for CThingBaseDef; local model.
+// Shape: each plain member runs the body of the one-argument CPersistContext::Transfer<T>(T&), expanded in place: CheckCRC(""), a CPersistTraits<T> object, the two binary modes.
+//   Fable.exe has that body for the component set at 0x00676B40, right before this function; the rows 0x00431102 (long), 0x00431061 (float) and 0x0045228F (CDefString) are its
+//   size-code copies. No PDB has this form (landed descriptive name).
+//   Two wrappers of it stand there too, called by nobody: 0x00676B90 (name, value) and 0x00676AF0 (name, value, default), which read neither the name nor the default. FableWin.exe
+//   calls the named five-mode templates here with the same argument counts, so the original's calls most likely go through the wrappers. Their names are not known, so this
+//   text calls the one-argument form; the code is the same.
+//   The traits of the component set hold an empty default set, whose destructor is the one `delete[] 0`.
+//   Each flag bit goes through a block-scoped bool and Transfer<bool>(name, value, default) out of line.
+// The three size-mode specializations give the copies the form of their homes (as in 0x00675E20). The readers of CPersistTraits have their body in sight: without it VC7.1 keeps
+//   the store of the traits' zero value, which Fable.exe does not have here, nor in 0x00676AF0 (float).
 // Naming (NF491 sr491): callee ?TransferBinaryIn@CThingComponentSet@@QAEXPAVCMemoryDataInputStream@@@Z -> ?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z (ptr2ref p0; unit with the self 0x008707A0)
-class CMemoryDataInputStream;
-void __cdecl operator delete[](void* block);           // 0x00BFEB1C (MSVCR71 import thunk)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CTHINGBASEDEF_COMPONENTS
+#define FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES
+#define FABLE_RETAIL_CTHINGCOMPONENTSET_TRANSFERBINARYIN
+#define FABLE_RETAIL_CTHINGCOMPONENTSET_TRANSFERBINARYOUT
+#define FABLE_RETAIL_CTHINGBASEDEF_DEFAULTSCRIPT
+#define FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24
+#define FABLE_RETAIL_CDEFSTRING_TRANSFER
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY
+#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+#include "fable_string.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CDefString.h"
+#include "engine/CVectorMap.h"
+#define FABLE_PDCB_TYPED_MEMBERS
+#include "engine/CThingBaseDef.h"
+#include "engine/CPersistContext.h"
+#include "engine/CPersistTraits.h"
 
-class CDataOutputStream { public:
-    void WriteSLONG(long value);                         // 0x00993EB0
-    void WriteFloat(float value);                       // 0x00993EE0
-};
+inline CThingComponentSet::~CThingComponentSet() {}
 
-#pragma pack(push, 1)
-struct CThingComponentEntry {                           // 9-byte packed {def name, type, flag}
-    long          Name;
-    long          Type;
-    unsigned char Flag;
-};
-class CThingComponentSet { public:                             // CSmallVector<CThingComponentSet::CEntry, 8>
-    CThingComponentEntry* Start;                        // +0
-    signed char           Size;                         // +4
-    unsigned char         _pad5[3];
-    CThingComponentSet() : Start(0), Size(0) { }
-    ~CThingComponentSet() { delete[] Start; }
-    void TransferBinaryIn(CMemoryDataInputStream& stream);          // 0x008707A0
-    void TransferBinaryOut(CDataOutputStream& stream) const;        // 0x008708F0
-};
-#pragma pack(pop)
-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x0044FC00 ?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z (was ?TransferBinaryIn@CDefString@@QAEXPAVCMemoryDataInputStream@@@Z)
-class CDataInputStream;
-class CDefString { public:
-    long m_index;
-    void TransferBinaryIn(CDataInputStream&);          // 0x0044FC00
-};
-
-template<class T> struct CPersistTraits {              // a value with its own binary transfer
-    CPersistTraits() {}
-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value) { value.TransferBinaryIn(stream); }
-    static void TransferBinaryOut(CDataOutputStream* stream, const T& value) { value.TransferBinaryOut(*stream); }
-};
-template<> struct CPersistTraits<long> {
-    CPersistTraits() {}
-    void TransferBinaryIn(CMemoryDataInputStream& stream, long& value);    // 0x0040FE60
-    static void TransferBinaryOut(CDataOutputStream* stream, const long& value) { stream->WriteSLONG(value); }
-};
-template<> struct CPersistTraits<float> {
-    CPersistTraits() {}
-    void TransferBinaryIn(CMemoryDataInputStream& stream, float& value);   // 0x0040EFB0
-    static void TransferBinaryOut(CDataOutputStream* stream, const float& value) { stream->WriteFloat(value); }
-};
-template<> struct CPersistTraits<CDefString> {
-    CPersistTraits() {}
-    void TransferBinaryIn(CMemoryDataInputStream& stream, CDefString& value) { value.TransferBinaryIn(*reinterpret_cast<CDataInputStream*>(&stream)); }
-    static void TransferBinaryOut(CDataOutputStream* stream, const CDefString& value) { stream->WriteSLONG(value.m_index); }
-};
-
-class CPersistContext {
+template<> class CPersistTraits<CThingComponentSet> {
 public:
-    unsigned char           _pad00[0x18];
-    long                    m_mode;                     // +0x18 (2 = load, 3 = save)
-    unsigned char           _pad1c[0x08];
-    CMemoryDataInputStream* m_pLoadStream;              // +0x24
-    CDataOutputStream*      m_pSaveStream;              // +0x28
-    protected: void CheckCRC(const char* name); public:                    // 0x00404500
-    template<class T> void Transfer(const char* name, T& value, const T& defaultValue);
+    CThingComponentSet DefaultVal;
+    void TransferBinaryIn(CMemoryDataInputStream& stream, CThingComponentSet& value) { value.TransferBinaryIn(stream); }
+    void TransferBinaryOut(CDataOutputStream& stream, const CThingComponentSet& value) { value.TransferBinaryOut(stream); }
 };
 
-// agentNF19: Transfer<bool> is out of line in retail (0x004045C0, Ego_r/FableWin ??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z),
-// while this TU expands the long / float / CDefString / CThingComponentSet transfers in place. The member template stays a
-// declaration (so the bool call binds the out-of-line instance) and the expanded types get the same body as inline explicit
-// specializations. (A declared bool specialization next to an in-class inline body hits a VC7.1 internal compiler error.)
-#define NF19_TRANSFER_INLINE(T) \
-template<> inline void CPersistContext::Transfer<T>(const char* name, T& value, const T& defaultValue) \
-{ \
-    CheckCRC(name); \
-    switch (m_mode) { \
-    case 2: \
-        CPersistTraits<T>().TransferBinaryIn(*m_pLoadStream, value); \
-        break; \
-    case 3: \
-        CPersistTraits<T>::TransferBinaryOut(m_pSaveStream, value); \
-        break; \
-    } \
+template<> inline void CPersistContext::Transfer<CThingComponentSet>(CThingComponentSet& value)
+{
+    CheckCRC("");
+    CPersistTraits<CThingComponentSet> traits;
+    switch (Mode) {
+    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
+    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
+    }
 }
-NF19_TRANSFER_INLINE(CThingComponentSet)
-NF19_TRANSFER_INLINE(long)
-NF19_TRANSFER_INLINE(float)
-NF19_TRANSFER_INLINE(CDefString)
-#undef NF19_TRANSFER_INLINE
 
-#pragma pack(push, 1)
-class CThingBaseDef {
-public:
-    virtual void Transfer(CPersistContext& context);
-    unsigned char _base04[0x35];                        // CParentDefClassBase body (retail 0x39 bytes)
-    CThingComponentSet Components;                      // +0x39
-    bool AvailableInEditor : 1;                         // +0x41 bit 0
-    bool AlwaysFrameUpdate : 1;                         // +0x41 bit 1
-    bool StartKillLocked : 1;                           // +0x41 bit 2
-    bool LevelLess : 1;                                 // +0x41 bit 3
-    bool IsDrawable : 1;                                // +0x41 bit 4
-    bool IsDrawableInEditor : 1;                        // +0x41 bit 5
-    bool ForceNoSerialise : 1;                          // +0x41 bit 6
-    bool InMapSearches : 1;                             // +0x41 bit 7
-    bool IsLoadableGlobal : 1;                          // +0x42 bit 0
-    bool GameStatePersisted : 1;                        // +0x42 bit 1
-    bool CanComeBetweenCameraAndObservedThing : 1;      // +0x42 bit 2
-    bool DrawWeaponTrails : 1;                          // +0x42 bit 3
-    bool DrawProjectileWeaponTrails : 1;                // +0x42 bit 4
-    bool IsVulnerableToMelee : 1;                       // +0x42 bit 5
-    bool Damageable : 1;                                // +0x42 bit 6
-    bool AlwaysIncludeInObjectStrikeScans : 1;          // +0x42 bit 7
-    bool DisableOcclusionTesting : 1;                   // +0x43 bit 0
-    bool DrawAfterWater : 1;                            // +0x43 bit 1
-    bool ForceRenderedLastFrameOverride : 1;            // +0x43 bit 2
-    bool AddToComboMultiplierOnHit : 1;                 // +0x43 bit 3
-    bool GiveHeroStatChangesOnBeingHit : 1;             // +0x43 bit 4
-    long       GroupDef;                                // +0x44
-    float      RenderFadeDistance;                      // +0x48
-    long       PersistenceFlags;                        // +0x4c
-    float      Health;                                  // +0x50
-    float      MinHealth;                               // +0x54
-    float      MeshHeightOffset;                        // +0x58
-    float      MeshHeight;                              // +0x5c
-    float      MeshRadius;                              // +0x60
-    float      ApproxMaxMeshHeight;                     // +0x64
-    CDefString DefaultScriptName;                       // +0x68
-    CDefString DefaultScriptData;                       // +0x6c
-};
-#pragma pack(pop)
+#pragma optimize("s", on)
+template<> inline void CPersistContext::Transfer<long>(long& value)
+{
+    CheckCRC("");
+    CPersistTraits<long> traits;
+    switch (Mode) {
+    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
+    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
+    }
+}
+template<> inline void CPersistContext::Transfer<float>(float& value)
+{
+    CheckCRC("");
+    CPersistTraits<float> traits;
+    switch (Mode) {
+    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
+    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
+    }
+}
+template<> inline void CPersistContext::Transfer<CDefString>(CDefString& value)
+{
+    CheckCRC("");
+    CPersistTraits<CDefString> traits;
+    switch (Mode) {
+    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
+    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
+    }
+}
+#pragma optimize("", on)
 
 void CThingBaseDef::Transfer(CPersistContext& context)
 {
-    context.Transfer("", Components, CThingComponentSet());
+    context.Transfer(Components);
     {
         bool flag = AvailableInEditor;
         context.Transfer("AvailableInEditor", flag, true);
@@ -248,15 +204,15 @@ void CThingBaseDef::Transfer(CPersistContext& context)
         context.Transfer("GiveHeroStatChangesOnBeingHit", flag, false);
         GiveHeroStatChangesOnBeingHit = flag;
     }
-    context.Transfer("", GroupDef, 0L);
-    context.Transfer("", RenderFadeDistance, 0.0f);
-    context.Transfer("", PersistenceFlags, 0L);
-    context.Transfer("", Health, 0.0f);
-    context.Transfer("", MinHealth, 0.0f);
-    context.Transfer("", MeshHeightOffset, 0.0f);
-    context.Transfer("", MeshHeight, 0.0f);
-    context.Transfer("", MeshRadius, 0.0f);
-    context.Transfer("", ApproxMaxMeshHeight, 0.0f);
-    context.Transfer("", DefaultScriptName, CDefString());
-    context.Transfer("", DefaultScriptData, CDefString());
+    context.Transfer(GroupDef);
+    context.Transfer(RenderFadeDistance);
+    context.Transfer(PersistenceFlags);
+    context.Transfer(Health);
+    context.Transfer(MinHealth);
+    context.Transfer(MeshHeightOffset);
+    context.Transfer(MeshHeight);
+    context.Transfer(MeshRadius);
+    context.Transfer(ApproxMaxMeshHeight);
+    context.Transfer(DefaultScriptName);
+    context.Transfer(DefaultScriptData);
 }

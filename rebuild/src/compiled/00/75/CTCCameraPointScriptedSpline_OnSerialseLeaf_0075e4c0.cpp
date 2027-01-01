@@ -18,7 +18,7 @@
 //   SelectedKeyCamera +0x74, MyMessages +0x98 (4-byte list), MessageToBeSent +0x9c, Tension +0xa4, TimeToPlay +0xac, ValidAnimList +0xc0
 //   (set<long>, header node pointer); offsets confirmed by the retail reads [edi+0xac] / [edi+0xa4] / [edi+0xc0] / [edi+0x68] / [eax+0x74].
 // Shape: the two-argument Transfer is FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS (name converted first, then GetDefaultVal); the
-//   Transfer<T> switch bodies sit above the caller (chunk 824) so VC7.1 hoists the zero default
+//   Transfer<T> and GetDefaultVal<T> bodies are the shared ones of engine/CPersistContext.h, visible above the caller so VC7.1 hoists the zero default
 //   temporaries of both key loops into their preheaders; the load arm's AnimationSpeed / RollAngle are explicit three-argument
 //   Transfers (their pushes precede the name build, 0x0075EC90 / 0x0075ECC7); the anim index and its symbol are named locals (anim,
 //   anim_name in FableWin.pdb); the save index is `GFIntToCharString(index++)`.
@@ -38,8 +38,16 @@
 #define FABLE_RETAIL_STLP_SET
 #define FABLE_RETAIL_CPERSISTCONTEXT
 #define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
+#define FABLE_RETAIL_CPERSISTCONTEXT_GETDEFAULTVAL_BODY
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BODY
+#define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+#define FABLE_RETAIL_SPLINE_TRAITS_SIZE_PASS29
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
@@ -50,130 +58,12 @@
 #include "engine/CDataOutputStream.h"
 #include "engine/CPersistTraits.h"
 #include "engine/CPersistContext_TransferableComponent.h"
+#include "engine/CPersistContext_TransferC3DVectorSize.h"
 #include "engine/CTCCameraPointScriptedSpline.h"
 #include "engine/CMeshDataBank.h"
 #include "engine/CWorld.h"
 
 CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
-
-template <> inline CCharString __fastcall CPersistContext::GetDefaultVal<CCharString>() { CCharString value; return value; }
-template <> inline float __fastcall CPersistContext::GetDefaultVal<float>() { return 0.0f; }
-template <> inline C3DVector __fastcall CPersistContext::GetDefaultVal<C3DVector>() { return C3DVector(0.0f, 0.0f, 0.0f); }
-
-template <> void CPersistContext::Transfer<float>(const char* name, float& value, const float& defaultValue)
-{
-    CheckCRC(name);
-    switch (Mode) {
-    case MODE_CLEAR:
-        value = defaultValue;
-        break;
-    case MODE_SAVE_BINARY:
-        PSaveStream->WriteFloat(value);
-        break;
-    case MODE_LOAD_BINARY: {
-        CPersistTraits<float> traits;
-        traits.TransferBinaryIn(*PLoadStream, value);
-        break;
-    }
-    case MODE_SAVE_TEXT: {
-        CPersistContext_TransferableComponent<float> item(value);
-        TransferObjectSaveText(name, item);
-        break;
-    }
-    case MODE_LOAD_TEXT: {
-        if (UseDefaults)
-            value = defaultValue;
-        CPersistContext_TransferableComponent<float> item(value);
-        TransferObjectLoadText(name, item);
-        break;
-    }
-    default:
-        __assume(0);
-    }
-}
-template <> void CPersistContext::Transfer<C3DVector>(const char* name, C3DVector& value, const C3DVector& defaultValue)
-{
-    CheckCRC(name);
-    switch (Mode) {
-    case MODE_CLEAR:
-        value = defaultValue;
-        break;
-    case MODE_SAVE_BINARY:
-        PSaveStream->Write3DVector(value);
-        break;
-    case MODE_SAVE_TEXT: {
-        CPersistContext_TransferableComponent<C3DVector> item(value);
-        TransferObjectSaveText(name, item);
-        break;
-    }
-    case MODE_LOAD_TEXT: {
-        if (UseDefaults)
-            value = defaultValue;
-        CPersistContext_TransferableComponent<C3DVector> item(value);
-        TransferObjectLoadText(name, item);
-        break;
-    }
-    default:
-        __assume(0);
-    }
-}
-template <> void CPersistContext::Transfer<long>(const char* name, long& value, const long& defaultValue)
-{
-    CheckCRC(name);
-    switch (Mode) {
-    case MODE_CLEAR:
-        value = defaultValue;
-        break;
-    case MODE_SAVE_BINARY:
-        PSaveStream->WriteSLONG(value);
-        break;
-    case MODE_LOAD_BINARY: {
-        CPersistTraits<long> traits;
-        traits.TransferBinaryIn(*PLoadStream, value);
-        break;
-    }
-    case MODE_SAVE_TEXT: {
-        CPersistContext_TransferableComponent<long> item(value);
-        TransferObjectSaveText(name, item);
-        break;
-    }
-    case MODE_LOAD_TEXT: {
-        if (UseDefaults)
-            value = defaultValue;
-        CPersistContext_TransferableComponent<long> item(value);
-        TransferObjectLoadText(name, item);
-        break;
-    }
-    default:
-        __assume(0);
-    }
-}
-template <> void CPersistContext::Transfer<CCharString>(const char* name, CCharString& value, const CCharString& defaultValue)
-{
-    CheckCRC(name);
-    switch (Mode) {
-    case MODE_CLEAR:
-        value = defaultValue;
-        break;
-    case MODE_SAVE_BINARY:
-        PSaveStream->WriteNullTerminatedString(value);
-        break;
-    case MODE_SAVE_TEXT: {
-        CPersistContext_TransferableComponent<CCharString> item(value);
-        TransferObjectSaveText(name, item);
-        break;
-    }
-    case MODE_LOAD_TEXT: {
-        if (UseDefaults)
-            value = defaultValue;
-        CPersistContext_TransferableComponent<CCharString> item(value);
-        TransferObjectLoadText(name, item);
-        break;
-    }
-    default:
-        __assume(0);
-    }
-}
 
 extern template void std::vector<CCharString>::_M_insert_overflow(CCharString*, const CCharString&, const std::__false_type&, unsigned int, bool);   // 0x00433530, called, not copied here
 extern template void std::vector<CTCCameraPointScriptedSpline::CKeyCamera>::_M_insert_overflow(CTCCameraPointScriptedSpline::CKeyCamera*, const CTCCameraPointScriptedSpline::CKeyCamera&, const std::__false_type&, unsigned int, bool);   // 0x0075F860, called, not copied here
