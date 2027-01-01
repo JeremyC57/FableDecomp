@@ -1,0 +1,15 @@
+Object tests of 0x0076B950 and 0x00A36E70, linked with the objects that the builder made. First the objects of this kit, then those of the head.
+== objects of this kit
+0076b950
+   PASS with object
+00a36e70
+   PASS with object
+2 {'PASS with object': 2}
+== objects of the head
+  TEST OUTPUT 0076b950: exit code 1, wanted '0076b950_TEST PASS', stdout 'row object: filling: the old object (case 4)\n0076b950_TEST FAIL\n', stderr ''
+0076b950
+   FAIL with object
+  TEST OUTPUT 00a36e70: exit code 1, wanted '00a36e70_TEST PASS', stdout 'row object: the counted pointer was not given back (case 4)\n00a36e70_TEST FAIL\n', stderr ''
+00a36e70
+   FAIL with object
+2 {'FAIL with object': 2}

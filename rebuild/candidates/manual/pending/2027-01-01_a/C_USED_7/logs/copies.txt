@@ -1,0 +1,172 @@
+== 004bc4f0 ?GetMeshObject@CTCGraphicAppearance@NGraphicAppearance@@IBEXABVCMeshInfo@2@MAAVC3DMeshObject@@@Z | equal -> equal
+== 004bc750 ?GetRenderMeshObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NAAVC3DMeshObject@@ABVC3DVector@@ABVCRightHandedSet@@@Z | equal -> equal
+== 004bd160 ?GetMeshObjectAssumingObjectAt@CTCGraphicAppearance@NGraphicAppearance@@IBEXABVCMeshInfo@2@ABVC3DVector@@ABVCRightHandedSet@@AAVC3DMeshObject@@@Z | equal -> equal
+== 004c31e0 ??0C3DMeshObject@@QAE@XZ | equal -> equal
+   ??0?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ | - -> no home | not reached from the row
+   ??0CMatrix3x4@@QAE@XZ | - -> no home | not reached from the row
+   ??0SZeroed@@QAE@XZ | no home -> - | gone
+   ??1?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ | - -> equal | not reached from the row
+   ??1C3DMeshObject@@UAE@XZ | - -> equal | not reached from the row
+   ??_GC3DMeshObject@@UAEPAXI@Z | differs first byte at 3, 18 bytes differ -> equal | not reached from the row
+   ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ | - -> no home | not reached from the row
+   ?GetPositionMatrix@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVCMatrix3x4@@M@Z | - -> equal | not reached from the row
+== 004c3200 ??1C3DMeshObject@@UAE@XZ | equal -> equal
+   ??0?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ | - -> no home | not reached from the row
+   ??0C3DMeshObject@@QAE@XZ | - -> equal | not reached from the row
+   ??0CMatrix3x4@@QAE@XZ | - -> no home | not reached from the row
+   ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ | - -> no home | not reached from the row
+   ?GetPositionMatrix@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVCMatrix3x4@@M@Z | - -> equal | not reached from the row
+== 004c3250 ??_GC3DMeshObject@@UAEPAXI@Z | equal -> equal
+   ??0?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ | - -> no home | not reached from the row
+   ??0C3DMeshObject@@QAE@XZ | differs first byte at 8, 6 bytes differ -> equal | not reached from the row
+   ??0CMatrix3x4@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ | - -> equal | not reached from the row
+   ??1CCountedPointer@@QAE@XZ | no home -> - | gone
+   ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ | - -> no home | not reached from the row
+   ?GetPositionMatrix@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVCMatrix3x4@@M@Z | - -> equal | not reached from the row
+   ?MakeOne@?A0x@@YAPAXXZ | no home -> - | gone
+== 004c9030 ??0CThing@@IAE@K@Z | equal -> equal
+   ??1?$_List_base@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> equal | not reached from the row
+== 0053dcd0 ?AddThingActionParam@CMenuEntry@NUISystem@@UAEXJ@Z | equal -> equal
+   ??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z | differs first byte at 3, 23 bytes differ -> differs first byte at 3, 23 bytes differ | not reached from the row
+   ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z | differs first byte at 0, 48 bytes differ -> differs first byte at 0, 48 bytes differ | not reached from the row
+   ?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z | differs first byte at 0, 40 bytes differ -> differs first byte at 0, 40 bytes differ | not reached from the row
+== 0053dd50 ?AddUIActionParam@CMenuEntry@NUISystem@@UAEXPAVCActionParam@2@@Z | equal -> equal
+   ??0?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z | differs first byte at 3, 22 bytes differ -> differs first byte at 3, 22 bytes differ | not reached from the row
+   ??1?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@XZ | differs first byte at 0, 1 bytes differ -> - | gone
+   ?insert@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_No | differs first byte at 0, 48 bytes differ -> differs first byte at 0, 48 bytes differ | not reached from the row
+   ?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z | differs first byte at 0, 40 bytes differ -> differs first byte at 0, 40 bytes differ | not reached from the row
+== 005502e0 ?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z | equal -> equal
+== 00550940 ??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z | equal -> equal
+   ??0?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@ABV0@@Z | - -> no home | not reached from the row
+   ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z | - -> equal | not reached from the row
+   ??0C2DExtentsF@@QAE@MM@Z | - -> no home | not reached from the row
+   ??0C2DVector@@QAE@ABV0@@Z | - -> no home | not reached from the row
+   ??0C3DAnimationBlendState@@QAE@ABV0@@Z | - -> no home | not reached from the row
+   ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z | - -> equal | not reached from the row
+   ??0C3DAnimationState@@QAE@KM@Z | - -> no home | not reached from the row
+   ??0C3DAnimationStateBase@@QAE@XZ | - -> no home | not reached from the row
+   ??0C3DBoundingSphere@@QAE@ABV0@@Z | - -> no home | not reached from the row
+   ??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterp | - -> equal | not reached from the row
+   ??0CEnginePrimitive@@IAE@W4EEnginePrimitiveType@@W4EEngineInterpolationSet@@@Z | no home -> - | gone
+   ??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z | - -> no home | not reached from the row
+   ??0CIVCountedPointeeBase@@QAE@XZ | - -> no home | not reached from the row
+   ??0CRGBColour@@QAE@EEEE@Z | - -> no home | not reached from the row
+   ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ | - -> equal | not reached from the row
+   ??1?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@XZ | - -> no home | not reached from the row
+   ??1C3DAnimationBlendState@@UAE@XZ | - -> equal | not reached from the row
+   ??1C3DAnimationInterpolator@@UAE@XZ | - -> equal | not reached from the row
+   ??1C3DAnimationState@@UAE@XZ | - -> no home | not reached from the row
+   ??1C3DAnimationStateBase@@UAE@XZ | - -> no home | not reached from the row
+   ??1CEnginePrimitive2DStaticMesh@@QAE@XZ | - -> no home | not reached from the row
+   ??1CIVCountedPointeeBase@@UAE@XZ | - -> equal | not reached from the row
+   ??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ | - -> no home | not reached from the row
+   ??_GC3DAnimationBlendState@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GC3DAnimationInterpolator@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GC3DAnimationState@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GC3DAnimationStateBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GC3DOrientationInterpolator@@UAEPAXI@Z | differs first byte at 3, 21 bytes differ -> equal | not reached from the row
+   ??_GCIVCountedPointeeBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ?AddRef@CIVCountedPointeeBase@@QBEXXZ | - -> no home | not reached from the row
+   ?Clear@CEnginePrimitiveHandle@@QAEXXZ | - -> equal | not reached from the row
+   ?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z | - -> equal | not reached from the row
+   ?GFFloatToLongNear@@YIJM@Z | - -> no home | not reached from the row
+   ?Get@?$CCountedPointer@VCMeshDataBank@@@@QBEPAVCMeshDataBank@@XZ | - -> no home | not reached from the row
+   ?GetBackBufferWidth@CUIScreenUnitConverter@NUISystem@@SIMXZ | - -> equal | not reached from the row
+   ?GetDataType@CMeshDataBankEntry@@QBEKXZ | - -> no home | not reached from the row
+   ?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ | - -> no home | not reached from the row
+   ?GetRefCount@CIVCountedPointeeBase@@QBEJXZ | - -> no home | not reached from the row
+   ?PeekBank@CMeshDataBankEntry@@IBEPBVCMeshDataBank@@XZ | - -> no home | not reached from the row
+   ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ | - -> no home | not reached from the row
+   ?Release@?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAEXXZ | - -> no home | not reached from the row
+   ?Release@CIVCountedPointeeBase@@QBEJXZ | - -> no home | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCMeshDataBank@@@@QAEXXZ | - -> equal | not reached from the row
+   ?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z | - -> no home | not reached from the row
+== 00550a70 ??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z | equal -> equal
+   ??0?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@ABV0@@Z | - -> no home | not reached from the row
+   ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z | - -> equal | not reached from the row
+   ??0C2DExtentsF@@QAE@MM@Z | - -> no home | not reached from the row
+   ??0C2DVector@@QAE@ABV0@@Z | - -> no home | not reached from the row
+   ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z | - -> equal | not reached from the row
+   ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@@Z | no home -> - | gone
+   ??0C3DAnimationState@@QAE@KM@Z | - -> no home | not reached from the row
+   ??0C3DAnimationStateBase@@QAE@XZ | - -> no home | not reached from the row
+   ??0C3DBoundingSphere@@QAE@ABVC3DVector@@M@Z | - -> no home | not reached from the row
+   ??0C3DVector@@QAE@MMM@Z | - -> no home | not reached from the row
+   ??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z | - -> equal | not reached from the row
+   ??0CEnginePrimitive@@QAE@JJ@Z | no home -> - | gone
+   ??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z | - -> no home | not reached from the row
+   ??0CIVCountedPointeeBase@@QAE@XZ | - -> no home | not reached from the row
+   ??0CMeshTint@@QAE@ABVCRGBColour@@@Z | no home -> - | gone
+   ??0CRGBColour@@QAE@ABV0@@Z | - -> no home | not reached from the row
+   ??0CRGBColour@@QAE@EEEE@Z | - -> no home | not reached from the row
+   ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ | - -> equal | not reached from the row
+   ??1?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@XZ | - -> no home | not reached from the row
+   ??1C3DAnimationBlendState@@UAE@XZ | differs first byte at 0, 1 bytes differ -> equal | not reached from the row
+   ??1C3DAnimationInterpolator@@UAE@XZ | differs first byte at 1, 13 bytes differ -> equal | not reached from the row
+   ??1C3DAnimationState@@UAE@XZ | - -> no home | not reached from the row
+   ??1C3DAnimationStateBase@@UAE@XZ | - -> no home | not reached from the row
+   ??1CEnginePrimitive2DStaticMesh@@QAE@XZ | - -> no home | not reached from the row
+   ??1CIVCountedPointeeBase@@UAE@XZ | - -> equal | not reached from the row
+   ??2@YAPAXIPAX@Z | equal -> - | gone
+   ??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ | - -> no home | not reached from the row
+   ??_GC3DAnimationBlendState@@UAEPAXI@Z | differs first byte at 3, 19 bytes differ -> equal | not reached from the row
+   ??_GC3DAnimationInterpolator@@UAEPAXI@Z | differs first byte at 3, 28 bytes differ -> equal | not reached from the row
+   ??_GC3DAnimationState@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GC3DAnimationStateBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCIVCountedPointeeBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ?AddRef@CIVCountedPointeeBase@@QBEXXZ | - -> no home | not reached from the row
+   ?Clear@CEnginePrimitiveHandle@@QAEXXZ | - -> equal | not reached from the row
+   ?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z | - -> equal | not reached from the row
+   ?EmitAnimatingMeshConstructor@?A0x@@YAXPAXABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@VCRGBColour@@@Z | no home -> - | gone
+   ?GFFloatToLongNear@@YIJM@Z | - -> no home | not reached from the row
+   ?Get@?$CCountedPointer@VCMeshDataBank@@@@QBEPAVCMeshDataBank@@XZ | - -> no home | not reached from the row
+   ?GetBackBufferWidth@CUIScreenUnitConverter@NUISystem@@SIMXZ | - -> equal | not reached from the row
+   ?GetDataType@CMeshDataBankEntry@@QBEKXZ | - -> no home | not reached from the row
+   ?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ | - -> no home | not reached from the row
+   ?GetRefCount@CIVCountedPointeeBase@@QBEJXZ | - -> no home | not reached from the row
+   ?PeekBank@CMeshDataBankEntry@@IBEPBVCMeshDataBank@@XZ | - -> no home | not reached from the row
+   ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ | - -> no home | not reached from the row
+   ?Release@?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAEXXZ | - -> no home | not reached from the row
+   ?Release@CIVCountedPointeeBase@@QBEJXZ | - -> no home | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCMeshDataBank@@@@QAEXXZ | - -> equal | not reached from the row
+   ?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z | - -> no home | not reached from the row
+   ?Set@CMeshTint@@QAEXEEEE@Z | no home -> - | gone
+== 006f4a00 ??0CCombatantInfo@@QAE@XZ | equal -> equal
+   ??1CDefendingCombatantInfo@@QAE@XZ | differs first byte at 0, 4 bytes differ -> - | gone
+== 0076b950 ?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@IABV3@@Z | equal -> equal
+   ??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@00ABUrandom_access_iterator_tag@0@ | differs first byte at d, 46 bytes differ -> equal | used
+   ??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@00ABU__false_type@0@@Z | differs first byte at 7, 37 bytes differ -> differs first byte at 7, 37 bytes differ | used
+   ??$__uninitialized_fill_n@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@IV1@@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@IABV1@ABU__false_type@0@@Z | differs first byte at 5, 33 bytes differ -> differs first byte at 5, 33 bytes differ | not reached from the row
+   ??$fill@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YIXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@0ABV1@@Z | differs first byte at 9, 37 bytes differ -> equal | used
+== 00905330 ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z | equal -> equal
+   ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@ABV0@@Z | - -> no home | not reached from the row
+   ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ | - -> no home | not reached from the row
+   ??0CCountedPointer_ScriptedThingBase@@QAE@ABU0@@Z | no home -> - | gone
+   ??0CScriptGameResourceObjectBase@@QAE@ABV0@@Z | - -> no home | not reached from the row
+   ??0CScriptGameResourceObjectBase@@QAE@XZ | - -> equal | not reached from the row
+   ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ | - -> equal | not reached from the row
+   ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ | - -> no home | not reached from the row
+   ??1CScriptGameResourceObjectBase@@UAE@XZ | - -> no home | not reached from the row
+   ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ | - -> equal | not reached from the row
+   ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z | differs first byte at 3, 18 bytes differ -> equal | not reached from the row
+   ?CreateNullHandle@CScriptGameResourceObjectScriptedThing@@SI?AVCScriptGameResourceObjectScriptedThingBase@@AAVCGameScriptInterface@@@Z | - -> equal | not reached from the row
+== 009f9cd0 ??0CRenderTarget@@QAE@XZ | equal -> equal
+   ??0CRenderStateScopedCaptureBlock@@QAE@XZ | - -> no home | not reached from the row
+   ??1CRenderStateScopedCaptureBlock@@QAE@XZ | - -> no home | not reached from the row
+   ??1CRenderTarget@@UAE@XZ | - -> equal | not reached from the row
+   ??1CSurface@@UAE@XZ | - -> no home | not reached from the row
+   ??_GCRenderTarget@@UAEPAXI@Z | differs first byte at 3, 19 bytes differ -> equal | not reached from the row
+   ??_GCSurface@@UAEPAXI@Z | - -> equal | not reached from the row
+   ?GenerateMipmapsWithGPU@CTexture@@QAEXXZ | - -> equal | not reached from the row
+   ?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ | - -> no home | not reached from the row
+   ?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ | - -> no home | not reached from the row
+   ?GetNoLevels@CTexture@@QBEJXZ | - -> equal | not reached from the row
+   ?GetRenderTarget@CDisplayManager@@QAE?AVCRenderTarget@@XZ | - -> no home | not reached from the row
+   ?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z | - -> equal | not reached from the row
+   ?GetViewport@CDisplayManager@@QBEABVC2DBoxI@@XZ | - -> no home | not reached from the row
+   ?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z | - -> no home | not reached from the row
+== 00a36e70 ??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z | equal -> equal
+   ??_GC3DMeshObject@@UAEPAXI@Z | differs first byte at 3, 18 bytes differ -> differs first byte at 3, 18 bytes differ | not reached from the row

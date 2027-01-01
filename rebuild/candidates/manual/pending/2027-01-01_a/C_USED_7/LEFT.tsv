@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+00a36e70	004c3250	-	-	open work: the copy of the deleting destructor of C3DMeshObject in this object does the same but calls ~C3DMeshObject 0x004C3200 where Fable.exe has that code in place; allowed by its line in slot_copy.tsv (account A, 2027-01-01) until a cure is found

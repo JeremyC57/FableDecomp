@@ -1,0 +1,77 @@
+row	function	place	instruction	change	result
+00a36e70	??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRigh	3	call 8	call left out	FAIL
+00a36e70	??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRigh	14	mov dword ptr [esi + 8], eax	place 4 further	FAIL
+00a36e70	??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRigh	17	mov dword ptr [esi + 0xc], eax	place 4 further	FAIL
+00a36e70	??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRigh	1a	mov byte ptr [esi + 0x40], al	place 4 further	FAIL
+00a36e70	??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRigh	24	mov dword ptr [esi + 0x74], eax	place 4 further	FAIL
+00a36e70	??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRigh	27	call 0x2c	call left out	FAIL
+00a36e70	??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRigh	3d	call 0x42	call left out	FAIL
+00a36e70	??_GC3DMeshObject@@UAEPAXI@Z	3	call 8	call left out	FAIL
+00a36e70	??_GC3DMeshObject@@UAEPAXI@Z	8	test byte ptr [esp + 8], 1	number changed by 1	FAIL
+00a36e70	??_GC3DMeshObject@@UAEPAXI@Z	d	je 0x18	jump turned round	FAIL
+00a36e70	??_GC3DMeshObject@@UAEPAXI@Z	10	call 0x15	call left out	FAIL
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	7	sar eax, 2	number changed by 1	FAIL
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	c	jle 0x50	jump turned round	FAIL
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	16	mov ecx, dword ptr [esi - 4]	place 4 further	FAIL
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	19	mov eax, dword ptr [edi - 4]	place 4 further	FAIL
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	1c	sub edi, 4	number changed by 1	FAIL
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	1f	sub esi, 4	number changed by 1	FAIL
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	24	je 0x45	jump turned round	FAIL
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	28	je 0x3a	jump turned round	FAIL
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	2a	dec dword ptr [ecx + 4]	place 4 further	FAIL
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	2d	jne 0x34	jump turned round	FAIL
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	31	call dword ptr [eax + 4]	call left out	FAIL
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	34	mov dword ptr [esi], 0	number changed by 1	PASS
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	40	je 0x45	jump turned round	FAIL
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	42	inc dword ptr [eax + 4]	place 4 further	FAIL
+0076b950	??$__copy_backward@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PA	46	jne 0x16	jump turned round	FAIL
+0076b950	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@	6	je 0x2a	jump turned round	FAIL
+0076b950	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@	12	je 0x1f	jump turned round	FAIL
+0076b950	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@	1a	je 0x1f	jump turned round	FAIL
+0076b950	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@	1c	inc dword ptr [esi + 4]	place 4 further	FAIL
+0076b950	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@	1f	add ecx, 4	number changed by 1	FAIL
+0076b950	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@	22	add eax, 4	number changed by 1	FAIL
+0076b950	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCThingBaseDef@	27	jne 0x10	jump turned round	FAIL
+0076b950	??$fill@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YIXP	8	je 0x3d	jump turned round	FAIL
+0076b950	??$fill@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YIXP	14	je 0x35	jump turned round	FAIL
+0076b950	??$fill@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YIXP	18	je 0x2a	jump turned round	FAIL
+0076b950	??$fill@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YIXP	1a	dec dword ptr [ecx + 4]	place 4 further	FAIL
+0076b950	??$fill@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YIXP	1d	jne 0x24	jump turned round	FAIL
+0076b950	??$fill@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YIXP	21	call dword ptr [eax + 4]	call left out	FAIL
+0076b950	??$fill@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YIXP	24	mov dword ptr [esi], 0	number changed by 1	PASS
+0076b950	??$fill@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YIXP	30	je 0x35	jump turned round	FAIL
+0076b950	??$fill@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YIXP	32	inc dword ptr [eax + 4]	place 4 further	FAIL
+0076b950	??$fill@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YIXP	35	add esi, 4	number changed by 1	FAIL
+0076b950	??$fill@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@V1@@std@@YIXP	3a	jne 0x10	jump turned round	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	9	je 0x110	jump turned round	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	f	mov ecx, dword ptr [esi + 8]	place 4 further	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	13	sub ecx, dword ptr [esi + 4]	place 4 further	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	16	sar ecx, 2	number changed by 1	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	1b	jb 0xf6	jump turned round	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	2d	je 0x32	jump turned round	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	2f	inc dword ptr [ecx + 4]	place 4 further	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	37	mov ebp, dword ptr [esi + 4]	place 4 further	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	3c	sar ebp, 2	number changed by 1	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	42	mov edi, dword ptr [esi + 4]	place 4 further	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	45	jbe 0x88	jump turned round	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	47	lea ebp, [eax*4]	place 4 further	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	5e	call 0x63	call left out	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	63	mov eax, dword ptr [esi + 4]	place 4 further	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	6a	push 0	number changed by 1	PASS
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	76	mov dword ptr [esi + 4], eax	place 4 further	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	79	call 0x7e	call left out	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	86	jmp 0xd6	number changed by 1	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	97	call 0x9c	call left out	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	a0	mov ecx, dword ptr [esi + 4]	place 4 further	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	a3	lea eax, [edx*4]	place 4 further	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	ae	mov dword ptr [esi + 4], ecx	place 4 further	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	bb	call 0xc0	call left out	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	c7	mov ebp, dword ptr [esi + 4]	place 4 further	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	d0	mov dword ptr [esi + 4], ebp	place 4 further	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	d8	call 0xdd	call left out	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	e5	je 0x10f	jump turned round	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	e7	dec dword ptr [ecx + 4]	place 4 further	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	ea	jne 0x10f	jump turned round	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	ee	call dword ptr [edx + 4]	call left out	PASS
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	fe	push 0	number changed by 1	FAIL
+0076b950	?_M_fill_insert@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@	10a	call 0x10f	call left out	FAIL

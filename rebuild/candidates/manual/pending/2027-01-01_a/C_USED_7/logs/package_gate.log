@@ -1,0 +1,4 @@
+pkgate: step 5 (pk_all) of land_check.sh, run on this kit's objects in a view of the tree with the kit's tables. The view has the worktree's .git file, so that harmless_copy.py can read HEAD's slot_copy.tsv.
+pk_all EQ 128 NOADDR 294 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 1; owners' NEQ copies their HEAD objects also have, unchanged: 8; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 77 listed (unbooked, unreached; NOHOME_gained.txt)
+PKGATE C_USED_7 PASS

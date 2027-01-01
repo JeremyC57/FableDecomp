@@ -1,0 +1,6 @@
+address	from	to	rule
+004c31e0	NODUPLICATES	ANY	defined in the class: C3DMeshObject(), lib_3d_mesh_object.hpp line 26 in FableWin.pdb; Ego_r.pdb has it in tc_graphic_appearance.obj
+004c3200	NODUPLICATES	ANY	defined in the class: ~C3DMeshObject(), lib_3d_mesh_object.hpp line 27 in FableWin.pdb; Ego_r.pdb has it in tc_graphic_appearance.obj
+00550940	NODUPLICATES	ANY	defined in the class: CEnginePrimitive2DStaticMesh(...), engine_primitive.hpp line 1256 in FableWin.pdb; Ego_r.pdb has it in ui_mesh.obj
+00905330	NODUPLICATES	ANY	the implicit copy constructor, made by the compiler and pick-any by itself; Ego_r.pdb has it in script_resource_object_scripted_thing.obj beside 0x00903810
+009f9cd0	NODUPLICATES	ANY	defined in the class: CRenderTarget(), lib_render_target.hpp line 20 in FableWin.pdb

@@ -1,0 +1,49 @@
+004c9030   RELOCATION_MATCH PASS   CThing
+00550940   RELOCATION_MATCH PASS   CEnginePrimitive2DStaticMesh
+005508b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005502e0   RELOCATION_MATCH PASS   Draw
+004cd3e0   WARN STANDIN_LEAF ??_GCThing@@MAEPAXI@Z (catalog CThing::`scalar_deleting_destructor'; names another function)
+004cd3e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00550a70   RELOCATION_MATCH PASS   CEnginePrimitive2DAnimatingMesh
+004bc4f0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+004bc4f0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004bc4f0   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004bc4f0   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+004bc4f0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+004bc4f0   RELOCATION_MATCH PASS   GetMeshObject
+004bd160   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004bd160   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004bd160   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+004bd160   RELOCATION_MATCH PASS   GetMeshObjectAssumingObjectAt
+004c3200   RELOCATION_MATCH PASS   ~C3DMeshObject
+0053dcd0   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0053dcd0   RELOCATION_MATCH PASS   AddThingActionParam
+00550a70   RELOCATION_MATCH PASS   CEnginePrimitive2DAnimatingMesh
+0076b950   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+0076b950   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0076b950   RELOCATION_MATCH PASS   _M_fill_insert
+009f9cd0   RELOCATION_MATCH PASS   CRenderTarget
+004bc750   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004bc750   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004bc750   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+004bc750   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004bc750   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004bc750   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004bc750   RELOCATION_MATCH PASS   GetRenderMeshObject
+004c31e0   RELOCATION_MATCH PASS   C3DMeshObject
+004c3250   WARN STANDIN_LEAF ??_GC3DMeshObject@@UAEPAXI@Z (catalog C3DMeshObject::ScalarDeletingDestructor; names another function)
+004c3250   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+0053dd50   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0053dd50   RELOCATION_MATCH PASS   AddUIActionParam
+006f4a00   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006f4a00   WARN SHARED_HEADER_AVAILABLE CDefendingCombatantInfo (engine/CDefendingCombatantInfo.h)
+006f4a00   WARN SHARED_HEADER_AVAILABLE CAttackingCombatantInfo (engine/CAttackingCombatantInfo.h)
+006f4a00   WARN SHARED_HEADER_AVAILABLE CCombatantInfo (engine/CCombatantInfo.h)
+006f4a00   RELOCATION_MATCH PASS   CCombatantInfo
+00905330   RELOCATION_MATCH PASS   CScriptGameResourceObjectScriptedThingBase
+00a36e70   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00a36e70   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a36e70   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a36e70   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+00a36e70   RELOCATION_MATCH PASS   C3DMeshObject
+strict leaf + headers: 20 / 20 MATCH or RELOCATION_MATCH with PASS
