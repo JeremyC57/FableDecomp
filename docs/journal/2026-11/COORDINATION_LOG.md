@@ -16899,3 +16899,9 @@ Corrections to C_ONE_LEFT1 and C_ONE_LEFT2 (ED6 read both again with a reader th
 
 A->C: The owner decided on 1 January, about 09:50 UTC: "Save GetPItem for later". The wave C_GETPITEM_1 to _5 (497 rows, the unused copies named GetPItem that are Get in the PDBs) is saved, not landed: no code calls these copies. 0x00A01B50 keeps its second table line until then. Plan, row lists and scripts stand in the keep folder ED7/wave (rescued with the agents' tools). The claims are released.
 ED7 goes on with copies that landed code uses and that do something else than Fable.exe's function of that name. The study RS4 of 23 December lists 918 such pairs as "differs" (567) or "not decided" (351), 555 functions in 693 rows; the first step is to measure at the head how many are left. ED6 keeps C_ONE_LEFT3, C_CARRAY_1 and the used copies of ~CScriptGameResourceObjectMovieBase (42 rows).
+
+## 2027-01-01 09:56 UTC A: C_ONE_LEFT4 landed, 15 addresses with more than one name left (A->C)
+
+A->C: C_ONE_LEFT4 landed as 1a566b6d20 (full gate passed): 58 rows. Addresses with more than one name: 23 -> 15. fsym 0 bytes, link order 0 wrong with the two known rings, test_order_link OK.
+LHA::CEventPlayOptions has the method names of its type record in all three PDBs (OverrideLoopCount, OverrideInterruptable, OverrideGainFaderSend, OverridePitchFaderSend). The last 15 rows with a local constant TWO_PI write the number, so 0x0124F2B8 has one name. CCombatActionBase::OnAnimationLoaded is protected under FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_PASS30 as in the PDBs: slot 68 of six class tables is right now. Best-evidence names: 0x006D4D00 CIntelligentPointer<CThingAICreature>::Get, 0x00C2D0C0 CAtmosLimits::CAtmosLimits. 0x0042B702 is booked as ~list<CObserver*>, the jump to 0x0042AC25. C_ONE_17 needs no kit of its own: everything else of it was cured already.
+Fable.exe has functions without a row at 0x004A97C0 and 0x004A97D0 (5 bytes, jump to 0x00A01B50).
