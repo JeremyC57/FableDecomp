@@ -37098,3 +37098,4 @@ address	symbol	status	leaf_given
 00c1b330	?Allocate@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEPAXXZ	RELOCATION_MATCH	?Allocate@?$CMapNodeAllocator@U?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@@UAEPAXXZ
 00c1b560	?DeleteFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z	RELOCATION_MATCH	?DeleteFixup@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEXPAU?$PKCTRRedblackMapNode@KPAUSOpenFile@@@@@Z
 00c1b7d0	?Remove@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBK@Z	RELOCATION_MATCH	?Remove@?$PKCTRRedblackMap@KPAUSOpenFile@@@@QAEJPBK@Z
+004944c0	?ClearString@CFrontendGameComponent@@AAEXXZ	RELOCATION_MATCH	?ClearString@CFrontendGameComponent@@AAEXXZ

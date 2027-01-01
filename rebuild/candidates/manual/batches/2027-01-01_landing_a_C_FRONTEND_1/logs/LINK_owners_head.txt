@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+004963a0.obj : error LNK2005: "private: void __thiscall CFrontendGameComponent::ClearString(void)" (?ClearString@CFrontendGameComponent@@AAEXXZ) already defined in 004944c0.obj
+004963a0.obj : error LNK2005: "private: void __thiscall CFrontendGameComponent::SetMode(enum EGameMode)" (?SetMode@CFrontendGameComponent@@AAEXW4EGameMode@@@Z) already defined in 00495fe0.obj
+004963a0.obj : error LNK2005: "private: long __thiscall CFrontendGameComponent::GetMaxVisibleProfileNumber(void)const " (?GetMaxVisibleProfileNumber@CFrontendGameComponent@@ABEJXZ) already defined in 00494520.obj
+004963a0.obj : error LNK2005: "private: long __thiscall CFrontendGameComponent::GetMaxVisibleWorldNumber(void)const " (?GetMaxVisibleWorldNumber@CFrontendGameComponent@@ABEJXZ) already defined in 00494680.obj
+004963a0.obj : error LNK2005: "private: long __thiscall CFrontendGameComponent::GetMaxVisibleSaveNumber(void)const " (?GetMaxVisibleSaveNumber@CFrontendGameComponent@@ABEJXZ) already defined in 00494770.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_FRONTEND_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

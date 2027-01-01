@@ -1,0 +1,21 @@
+addr       parity           behav  name
+004944c0   MATCH            PASS   ClearString
+00494770   MATCH            PASS   GetMaxVisibleSaveNumber
+
+WINS: 2
+  004944c0 MATCH CFrontendGameComponent::?ClearString@CFrontendGameComponent@@AAEXXZ
+  00494770 MATCH CFrontendGameComponent::?GetMaxVisibleSaveNumber@CFrontendGameComponent@@ABEJXZ
+addr       parity           behav  name
+00494520   MATCH            PASS   GetMaxVisibleProfileNumber
+00495fe0   RELOCATION_MATCH PASS   SetMode
+
+WINS: 2
+  00494520 MATCH CFrontendGameComponent::?GetMaxVisibleProfileNumber@CFrontendGameComponent@@ABEJXZ
+  00495fe0 RELOCATION_MATCH CFrontendGameComponent::?SetMode@CFrontendGameComponent@@AAEXW4EGameMode@@@Z
+addr       parity           behav  name
+00494680   MATCH            PASS   GetMaxVisibleWorldNumber
+004963a0   RELOCATION_MATCH PASS   Input
+
+WINS: 2
+  00494680 MATCH CFrontendGameComponent::?GetMaxVisibleWorldNumber@CFrontendGameComponent@@ABEJXZ
+  004963a0 RELOCATION_MATCH CFrontendGameComponent::?Input@CFrontendGameComponent@@AAEXXZ

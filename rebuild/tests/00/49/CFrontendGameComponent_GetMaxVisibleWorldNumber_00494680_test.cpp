@@ -1,41 +1,11 @@
-#include <cstdio>
-class CWideString { public: void* PData; };
-namespace std {
-template <class T> class vector {
-public:
-    T* _M_start;                                         // +0x00
-    T* _M_finish;                                        // +0x04
-    T* _M_end_of_storage;                                // +0x08
-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
-};
-}
-class CFrontendGameComponent {
-public:
-    unsigned char            _pad0000[0x1e30];
-    std::vector<CWideString> WorldNames;         // +0x1e30
-    long                     WorldNamesOffset;   // +0x1e3c
-    long GetMaxVisibleWorldNumber() const;
-};
-long CFrontendGameComponent::GetMaxVisibleWorldNumber() const
+// Behaviour test of 0x00494680, run on the object of the unit 0x004963A0: 0 to 30 names with every scroll offset from 0 to 32; an offset behind the end gives 8
+#define ROW "00494680"
+#define PASS "00494680_TEST PASS"
+#include "../tests/00/49/CFrontendGameComponentInputFixture.h"
+static void Test()
 {
-    if (WorldNames.size() - WorldNamesOffset <= 8)
-        return WorldNames.size() - WorldNamesOffset;
-    return 8;
-}
-
-int main()
-{
-    static double mem[0x2000 / 8];
-    CFrontendGameComponent* c = (CFrontendGameComponent*)mem;
-    static CWideString names[12];
-    c->WorldNames._M_start = names; c->WorldNames._M_end_of_storage = names + 12;
-    bool ok = true;
-    c->WorldNames._M_finish = names + 3; c->WorldNamesOffset = 0; ok = ok && c->GetMaxVisibleWorldNumber() == 3;
-    c->WorldNames._M_finish = names + 12; c->WorldNamesOffset = 0; ok = ok && c->GetMaxVisibleWorldNumber() == 8;
-    c->WorldNamesOffset = 4; ok = ok && c->GetMaxVisibleWorldNumber() == 8;
-    c->WorldNamesOffset = 5; ok = ok && c->GetMaxVisibleWorldNumber() == 7;
-    c->WorldNames._M_finish = names + 8; c->WorldNamesOffset = 0; ok = ok && c->GetMaxVisibleWorldNumber() == 8;
-    c->WorldNames._M_finish = names + 2; c->WorldNamesOffset = 3; ok = ok && c->GetMaxVisibleWorldNumber() == 8;
-    std::printf(ok ? "00494680_TEST PASS\n" : "FAIL\n");
-    return 0;
+    for (long count = 0; count <= 30; ++count) for (long offset = 0; offset <= 32; ++offset) {
+        Clear(); List(g_c, WORLDS, count); At(g_c, WORLDS_OFFSET) = offset; memcpy(g_want, g_c, SIZE); g_wantLog[0] = 0; long left = count - offset;
+        CHECK(MaxWorld(g_c) == (left >= 0 && left <= 8 ? left : 8)); Compare();
+    }
 }

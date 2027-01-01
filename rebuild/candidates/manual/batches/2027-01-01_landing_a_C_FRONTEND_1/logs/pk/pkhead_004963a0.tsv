@@ -1,0 +1,9 @@
+# leaf ?Input@CFrontendGameComponent@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CInputEventScanInfo@@QAE@XZ
+EQ	EQ	004944c0	b,c	strong	26	26	n	n	?ClearString@CFrontendGameComponent@@AAEXXZ
+EQ	EQ	00495fe0	a,b	strong	134	134	y	y	?SetMode@CFrontendGameComponent@@AAEXW4EGameMode@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEIXZ
+EQ	EQ	00496eb0	a,b	pickany	35	35	y	y	??$GFWrapLimit@JHH@@YIXAAJABH1@Z
+EQ	EQ	00494520	a,b	strong	53	53	y	y	?GetMaxVisibleProfileNumber@CFrontendGameComponent@@ABEJXZ
+EQ	EQ	00494680	a,b	strong	53	53	y	y	?GetMaxVisibleWorldNumber@CFrontendGameComponent@@ABEJXZ
+EQ	EQ	00494770	a,b	strong	53	53	y	y	?GetMaxVisibleSaveNumber@CFrontendGameComponent@@ABEJXZ

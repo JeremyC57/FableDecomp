@@ -1,0 +1,4 @@
+address	name	evidence
+009789b0	std::__unguarded_linear_insert<CThing**,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>	the landed row: std::__unguarded_linear_insert over CThing** with the comparator of 0x00978790, compared equal
+00978a00	std::__push_heap<CThing**,int,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>	the landed row: std::__push_heap over CThing** with the comparator of 0x00978790, compared equal; was the label of the float heap
+0097ada0	std::__unguarded_linear_insert<CThing**,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>	the landed row: std::__unguarded_linear_insert over CThing** with the comparator of 0x0097ABF0, compared equal

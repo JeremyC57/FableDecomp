@@ -1,0 +1,2 @@
+004944c0,00494520,00494680,00494770,00495fe0	??0CInputEventScanInfo@@QAE@XZ	listed: unbooked, unreached
+004944c0,00494520,00494680,00494770,00495fe0	?size@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEIXZ	listed: unbooked, unreached

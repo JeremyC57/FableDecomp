@@ -115,6 +115,19 @@ private:
     // Opt-in (row 0x00494380): all three PDBs, private. Declaration only: no layout change.
     bool ChangeSelection(NGameComponentHelpers::ECursorMovement movement);    // 0x00494380
 #endif
+#ifdef FABLE_RETAIL_CFRONTENDGAMECOMPONENT_INPUT
+    // Opt-in (row 0x004963A0 Input and the functions it shares the file with): Ego_r.pdb + FableWin.pdb, private. Declarations only.
+    void ClearString();                                                       // 0x004944C0
+    long GetMaxVisibleProfileNumber() const;                                  // 0x00494520
+    void ShowMoreProfiles();                                                  // 0x00494560
+    long GetMaxVisibleWorldNumber() const;                                    // 0x00494680
+    void ShowMoreWorlds();                                                    // 0x004946C0
+    void ChooseWorldNumber(long number);                                      // 0x00494710
+    long GetMaxVisibleSaveNumber() const;                                     // 0x00494770
+    void ShowMoreSaves();                                                     // 0x004947B0
+    void ChooseSaveNumber(long number);                                       // 0x00494800
+    void ChooseProfileNumber(long number);                                    // 0x004962C0
+#endif
     bool CreateGame;                                                          // +0x10
     long CreateGameJoystickDeviceNumber;                                      // +0x14
     bool CreateEditor;                                                        // +0x18

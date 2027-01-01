@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/49/CFrontendGameComponent_Input_004963a0_test.cpp: new local class SScreen (no shared header)

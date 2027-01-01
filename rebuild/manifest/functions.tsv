@@ -32866,8 +32866,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009786b0	Clone	CCombatAction_Guildmaster_SpeedUpFollowersInto	__thiscall	CCreatureActionBase *	1	CCombatAction_Guildmaster_SpeedUpFollowersInto *	1	yes	accepted									
 00978790	operator()	(anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch	__thiscall	bool	3	CThingCompare_InDirectionOfAndNearestToHeuristicBitch *,CThing *,CThing *	1	yes	accepted									
 00978920	__median	std	unknown	undefined	0		0	yes	accepted									
-009789b0	std_sort_SiftUp_HeuristicBitch	_global	unknown	undefined	0		0	yes	accepted									
-00978a00	_Push_heap<float*,int,float,std::_Push_heap<float*,int,float,std::less<float>_>	_global	__fastcall	void	5	float *,int,int,float *,less<float>	1	yes	accepted									
+009789b0	__unguarded_linear_insert<CThing**,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>	std	unknown	undefined	0		0	yes	accepted									
+00978a00	__push_heap<CThing**,int,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>	std	__fastcall	void	5	float *,int,int,float *,less<float>	1	yes	accepted									
 00978a80	__unguarded_partition	std	unknown	undefined	0		0	yes	accepted									
 00978b00	__unguarded_insertion_sort_aux	std	unknown	undefined	0		0	yes	accepted									
 00978b90	_Adjust_heap<CThing**,int,CThing*,_anon_FFAB493A::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>	_Adjust_heap<CThing**,int,CThing*,_anon_FFAB493A	__fastcall	void	5	CThing * *,int,int,CThing * *,CThingCompare_InDirectionOfAndNearestToHeuristicBitch	1	yes	accepted									
@@ -32895,7 +32895,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0097aae0	ProcessCoverThingList	CAIStateGroup_CreatureTakeCover	__thiscall	void	2	CAIStateGroup_CreatureAdvanceInCover *,vector<CThing*,std::allocator<CThing*>_> *	1	yes	accepted									
 0097abf0	operator()	(anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch	__thiscall	bool	3	CThingCompare_InDirectionOfAndNearestToHeuristicBitch *,CThing *,CThing *	1	yes	accepted									
 0097ad10	__median	std	unknown	undefined	0		0	yes	accepted									
-0097ada0	std_sort_SiftUp_HeuristicBitch_Variant	_global	unknown	undefined	0		0	yes	accepted									
+0097ada0	__unguarded_linear_insert<CThing**,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>	std	unknown	undefined	0		0	yes	accepted									
 0097adf0	__push_heap<CThing**,int,CThing*,`anonymous namespace'::CThingCompare_InDirectionOfAndNearestToHeuristicBitch>	std	__fastcall	void	5	float *,int,int,float *,less<float>	1	yes	accepted									
 0097ae60	__unguarded_partition	std	unknown	undefined	0		0	yes	accepted									
 0097aee0	__unguarded_insertion_sort_aux	std	unknown	undefined	0		0	yes	accepted									
