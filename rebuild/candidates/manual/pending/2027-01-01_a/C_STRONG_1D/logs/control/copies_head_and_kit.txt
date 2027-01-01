@@ -1,0 +1,21 @@
+== 0057de57
+address	head	kit	function
+0041c780	pick-any differs 14	pick-any equal 11	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+0041c7a0	-	pick-any equal 7	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0041c7c0	-	pick-any equal 22	??9_List_iterator_base@std@@QBE_NABU01@@Z
+0041c830	pick-any differs 21	pick-any equal 22	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+004292c0	-	pick-any equal 44	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0057de57	strong equal 302	strong equal 302	?PrepareToKickHeroToMostRecentSafeRegion@CTCHeroStats@@QAEXXZ
+005800d6	strong differs 74	pick-any equal 91	??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@VCThingMarker@
+== 0057df85
+address	head	kit	function
+0040dce0	pick-any equal 21	pick-any equal 21	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+004159b0	pick-any differs 27	pick-any equal 27	??0CGameEvent@@QAE@J@Z
+004159e0	pick-any equal 15	pick-any equal 15	?AddUBYTE@CGameEvent@@QAEXE@Z
+0041c780	pick-any equal 11	pick-any equal 11	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+0041c7a0	pick-any differs 7	pick-any equal 7	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0041c7c0	pick-any differs 18	pick-any equal 22	??9_List_iterator_base@std@@QBE_NABU01@@Z
+0041c830	pick-any differs 18	pick-any equal 22	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+004292c0	pick-any equal 44	pick-any equal 44	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0057df85	strong equal 876	strong equal 876	?KickHeroToMostRecentSafeRegion@CTCHeroStats@@QAEXXZ
+005800d6	pick-any differs 72	pick-any equal 91	??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@VCThingMarker@
