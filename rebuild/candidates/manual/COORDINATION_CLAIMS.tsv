@@ -6738,3 +6738,5 @@ date	account	item	kind	status	note
 2027-01-01	A	005beb57,00c25f40,00c2d160,00c2d210,00829d20,0082be60,engine/CUserProfileManager_GetDisplayModes.h,engine/CGameCameraManager_PlayCameraSound.h,engine/CGameCameraManager.h	naming	claimed	C_ONE_LEFT1 (ED6): constants without a PDB name become plain literals; 0x0082BE60 reads the constant of its own file, 0x01272580; two new headers with one body each
 2027-01-01	A	00b314e0,00612db0	naming	claimed	C_ONE_LEFT1 (ED6): plain literals for the angle constants; two unused declarations of old names go
 2027-01-01	A	00698b50,00ab3b10	naming	claimed	C_ONE_LEFT1 (ED6): 0x00698B50 takes the shared class; the deleting destructor in the unit of 0x00AB3B10 called ~CBaseClass where Fable.exe calls ~CVertexShaderInput 0x00A5EB70
+2027-01-01	A	00af7b00,00af7c10,00af7c50	naming	claimed	C_ONE_LEFT1 (ED6): thin rows over 00af5090 and 00af5430; inline functions of particle.hpp and decal.hpp
+2027-01-01	A	006b6560,00cd27b4,00cd2c1e,0044a070	naming	released	left C_ONE_LEFT1, they come in part 2
