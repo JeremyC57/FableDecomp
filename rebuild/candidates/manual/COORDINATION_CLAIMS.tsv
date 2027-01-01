@@ -6729,3 +6729,4 @@ date	account	item	kind	status	note
 2026-12-31	A	libpk/CRACBuffer.h,libpk/CBankProcessor.h,libpk/CGridCursorOwners.h,libpk/CAmbientEventItem.h,engine/CCoda3DSource.h,engine/CCoda2DSource.h,engine/CCodaEAX.h,engine/CSalBaseVoice.h	naming	released	C_ONE_12C has landed
 2026-12-31	A	00cb8930	naming	claimed	C_ONE_12D (ED6): its class model gives the body of Update the name Sort; it takes engine/CScriptBase.h
 2027-01-01	A	008fc430	naming	claimed	C_ONE_12D (ED6): g_XAxis, g_YAxis, g_ZAxis are UnitSet[1..3] of the PDBs
+2027-01-01	A	0096a7a0,engine/CAIStateGroup_WhisperRetreat.h	naming	claimed	C_ONE_12D (ED6): a stand-in body of GetPFirstThing goes; the header gets a switch that is off by default
