@@ -1,0 +1,4 @@
+  TEST OUTPUT 00afcc30: exit code 1, wanted '00afcc30_TEST PASS', stdout 'line 365: g_case[2] == 0\nwrong results of 3000: smaller 0, larger 0, insert with room 475, insert without 0\n00afcc30_TEST FAIL\n', stderr ''
+  TEST OUTPUT 00b03ca0: exit code 1, wanted '00b03ca0_TEST PASS', stdout 'line 483: g_case[2] == 0\nwrong results of 3000: smaller 0, larger 0, insert with room 475, insert without 0\n00b03ca0_TEST FAIL\n', stderr ''
+  TEST OUTPUT 00b1f200: exit code 1, wanted '00b1f200_TEST PASS', stdout 'line 419: g_case[2] == 0\nwrong results of 3000: smaller 0, larger 0, insert with room 475, insert without 0\n00b1f200_TEST FAIL\n', stderr ''
+3 {'FAIL with object': 3}

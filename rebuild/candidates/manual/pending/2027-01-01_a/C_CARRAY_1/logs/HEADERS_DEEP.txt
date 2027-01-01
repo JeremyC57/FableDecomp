@@ -1,0 +1,13 @@
+changed ['CArray.h']
+headers 1312 -> 1943 levels 8 rows within 3 levels 32042 any depth 33366 missed 1324
+Files $S/lanes/ED2/hdCARRAY1/old/engine/CArray.h and $S/lanes/ED2/hdCARRAY1/new/engine/CArray.h differ
+rows checked 1324 -> differing lines in $S/lanes/ED2/hdCARRAY1/EQ_missed.tsv
+differ: 0
+with the marker: 99 rows, 104 lines
+{'CArray.h': 99}
+none 1225 err 0 none and err 0
+[]
+[]
+HDPROOF CARRAY1 END
+rows checked 1595 -> differing lines in $S/lanes/ED2/hdCARRAY1/EQ_gap.tsv
+gap rows that differ: 0
