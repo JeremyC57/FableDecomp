@@ -1,0 +1,34 @@
+row	variant	result
+0040ec50	none	PASS
+0053e880	none	PASS
+0053e880	list with its own destructor body	FAIL
+008a86c0	none	PASS
+008a86c0	box not grown on one side	FAIL
+008a86c0	box moved instead of grown	FAIL
+008a86c0	both searches without the name	FAIL
+008a86c0	name asked the wrong way round	FAIL
+008a86c0	all things, not only AI creatures	FAIL
+008a86c0	reserves one less	FAIL
+008a86c0	size asked before the append	FAIL
+008a86c0	nothing found gives the old size	FAIL
+008a86c0	first creature left out	FAIL
+00c1a370	none	PASS
+00c1a370	unknown key: Find gives 0	FAIL
+00c1a370	line number	FAIL
+00c1a370	zero count not traced	FAIL
+00c1a370	no break	FAIL
+00c1a370	handle left open	FAIL
+00c1a370	record left	FAIL
+00c1a370	node left in the map	FAIL
+00c1a370	Find does not remember the node	FAIL
+00c1a370	Remove: other child taken over	FAIL
+00c1a370	Remove: unlinked on the wrong side	FAIL
+00c1a370	Remove: predecessor side	FAIL
+00c1a370	Remove: parent of the child not set	FAIL
+00c1a370	Remove: root not set	FAIL
+00c1a370	Remove: value not moved	FAIL
+00c1a370	Remove: key not moved	FAIL
+00c1a370	Remove: no repair	FAIL
+00c1a370	Remove: repair for a red node	FAIL
+00c1a370	Remove: node not given back	FAIL
+00c1a370	Remove: last node kept	FAIL

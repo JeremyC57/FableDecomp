@@ -1,0 +1,8 @@
+address	leaf
+0040ec50	??_GCWideString@@QAEPAXI@Z
+0053e880	??_G?$list@JV?$allocator@J@std@@@std@@QAEPAXI@Z
+008a86c0	?GetAllCreaturesInAreaWithScriptName@CGameScriptInterface@@UBEJABVCCharString@@ABVC3DVector@@MAAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z
+00c1a370	?CloseFile@PKCDefaultFileManager@@QAEXK@Z
+012122f1	?CloseFile@PKCDefaultFileManager@@QAEXK@Z
+012122f9	?CloseFile@PKCDefaultFileManager@@QAEXK@Z
+01212301	?CloseFile@PKCDefaultFileManager@@QAEXK@Z

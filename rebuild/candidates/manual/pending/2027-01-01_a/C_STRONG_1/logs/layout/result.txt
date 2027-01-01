@@ -1,0 +1,4 @@
+layout.cpp compiled with the head's headers, the kit's headers without the new switches, and the kit's headers with both: sizes (node, allocator, map, manager), offsets of the map's four
+and the manager's eight members, and a function that calls the virtual functions. All three equal:
+18 4 24 88  0 4 1c 20  4 1c 20 44 78 7c 80 84, F 42 bytes with the same references
+uses.cpp calls CloseFile, Release and Remove: compiles with the switches, fails without them (C2039: 'Remove' : is not a member of 'PKCTRRedblackMap').
