@@ -54,3 +54,8 @@ The checks ran on be043e1233. C_ONE_LEFT2 has landed since (ea0744fef5); it chan
 
 - The tests that hold their own copy of the function (HEAD's form) do not run the new object; for these rows the proof is that the object is equal to Fable.exe.
 - Nothing outside the kit was compiled except what the builder, step 3d and step 6b compile themselves.
+
+## Landing (added by the coordinator)
+
+- Queue subject: `land: two pi is a number of the compiler's constant pool, the made-up name TWO_PI goes from 44 functions`
+- Body: `No PDB holds the name TWO_PI, and Fable.exe has the value once for 161 references, as the compiler's own constant. The trigonometry helpers and the functions that use them write the number now. No own function changes a byte.`
