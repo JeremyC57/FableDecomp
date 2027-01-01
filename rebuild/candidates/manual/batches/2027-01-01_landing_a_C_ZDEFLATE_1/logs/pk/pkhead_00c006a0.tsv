@@ -1,0 +1,3 @@
+# leaf _z_deflate  source_a=yes  
+EQ	EQ	00c00600	a	static	39	39	y	y	_putShortMSB
+EQ	EQ	00c00630	a	static	100	100	y	y	_flush_pending

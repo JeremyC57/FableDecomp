@@ -1,0 +1,4 @@
+# leaf _deflate_slow  source_a=yes  
+EQ	EQ	00c00630	a	static	100	100	y	y	_flush_pending
+EQ	EQ	00c00e60	a	static	359	359	y	y	_longest_match
+EQ	EQ	00c00fd0	a	static	192	192	y	y	_longest_match_fast

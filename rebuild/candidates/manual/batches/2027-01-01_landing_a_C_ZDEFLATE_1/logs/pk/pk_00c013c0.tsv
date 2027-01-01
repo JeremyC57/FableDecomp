@@ -1,0 +1,15 @@
+# leaf _deflate_fast  source_a=yes  
+EQ	EQ	00c00600	a2	static	39	39	n	n	_putShortMSB
+EQ	EQ	00c00630	a,a2	static	100	100	y	y	_flush_pending
+EQ	EQ	00c006a0	b	strong	1080	1080	n	n	_z_deflate
+EQ	EQ	00c00ae0	a2,b	strong	178	178	n	n	_z_deflateEnd
+EQ	EQ	00c00d50	a2	static	119	119	n	y	_read_buf
+EQ	EQ	00c00dd0	a2	static	135	135	n	n	_lm_init
+EQ	EQ	00c00e60	a	static	359	359	y	y	_longest_match
+EQ	EQ	00c00fd0	a	static	192	192	y	y	_longest_match_fast
+EQ	EQ	00c01090	a	static	269	269	y	y	_fill_window
+NOADDR	NOADDR	-	-	static	529	-	n	n	_deflate_stored
+NOADDR	NOADDR	-	-	static	1033	-	n	n	_deflate_slow
+EQ	EQ	00c01b60	a2,b	strong	145	145	n	n	_z_deflateReset
+EQ	EQ	00c01f90	a2,b	strong	558	558	n	n	_z_deflateInit2_
+EQ	EQ	00c021c0	b	strong	37	37	n	n	_z_deflateInit_

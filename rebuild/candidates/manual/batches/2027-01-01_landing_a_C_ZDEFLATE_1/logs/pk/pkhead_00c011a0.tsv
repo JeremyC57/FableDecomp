@@ -1,0 +1,2 @@
+# leaf _deflate_stored  source_a=yes  
+EQ	EQ	00c00630	a	static	100	100	y	y	_flush_pending

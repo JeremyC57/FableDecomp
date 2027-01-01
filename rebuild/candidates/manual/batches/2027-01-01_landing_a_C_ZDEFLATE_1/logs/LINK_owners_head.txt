@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00c01090.obj : error LNK2005: _fill_window already defined in 00c00d50.obj
+00c013c0.obj : error LNK2005: _deflate_fast already defined in 00c00e60.obj
+00c01b60.obj : error LNK2005: _z_deflateReset already defined in 00c00dd0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_ZDEFLATE_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

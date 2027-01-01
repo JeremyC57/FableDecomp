@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00c00600   MATCH            PASS   putShortMSB
+00c00ae0   MATCH            PASS   z_deflateEnd
+00c00e60   MATCH            PASS   longest_match
+00c011a0   RELOCATION_MATCH PASS   deflate_stored
+00c01b60   RELOCATION_MATCH PASS   z_deflateReset
+
+WINS: 5
+  00c00600 MATCH _global::_putShortMSB
+  00c00ae0 MATCH _global::_z_deflateEnd
+  00c00e60 MATCH _global::_longest_match
+  00c011a0 RELOCATION_MATCH _global::_deflate_stored
+  00c01b60 RELOCATION_MATCH _global::_z_deflateReset
+addr       parity           behav  name
+00c00630   MATCH            PASS   flush_pending
+00c00d50   RELOCATION_MATCH PASS   read_buf
+00c00fd0   MATCH            PASS   longest_match_fast
+00c013c0   RELOCATION_MATCH PASS   deflate_fast
+00c01f90   RELOCATION_MATCH PASS   z_deflateInit2_
+
+WINS: 5
+  00c00630 MATCH _global::_flush_pending
+  00c00d50 RELOCATION_MATCH _global::_read_buf
+  00c00fd0 MATCH _global::_longest_match_fast
+  00c013c0 RELOCATION_MATCH _global::_deflate_fast
+  00c01f90 RELOCATION_MATCH _global::_z_deflateInit2_
+addr       parity           behav  name
+00c006a0   RELOCATION_MATCH PASS   z_deflate
+00c00dd0   RELOCATION_MATCH PASS   lm_init
+00c01090   RELOCATION_MATCH PASS   fill_window
+00c01750   RELOCATION_MATCH PASS   deflate_slow
+00c021c0   RELOCATION_MATCH PASS   z_deflateInit_
+
+WINS: 5
+  00c006a0 RELOCATION_MATCH _global::_z_deflate
+  00c00dd0 RELOCATION_MATCH _global::_lm_init
+  00c01090 RELOCATION_MATCH _global::_fill_window
+  00c01750 RELOCATION_MATCH _global::_deflate_slow
+  00c021c0 RELOCATION_MATCH _global::_z_deflateInit_
