@@ -6796,3 +6796,4 @@ date	account	item	kind	status	note
 2027-01-01	A	00676be0	naming	claimed	C_USED_1 (ED7): unused copies of Transfer<long> and Transfer<float> that lack three modes
 2027-01-01	A	00ba5260,00ba6240	naming	claimed	C_USED_3 (ED7): strong copies of GetDiffuseTexture stand before the home
 2027-01-01	A	engine/CThingComponentSet.h	naming	claimed	C_USED_1 (ED7): guarded declaration of TransferBinaryOut
+2027-01-01	A	00429cfb	naming	released	leaves C_ONE_LEFT3: operator++ over map<unsigned long, CUIState> needs the whole chain with 005ff190 005331a0 0060c900 0060eeb0 0061b610 (own kit C_UISTATE_1)
