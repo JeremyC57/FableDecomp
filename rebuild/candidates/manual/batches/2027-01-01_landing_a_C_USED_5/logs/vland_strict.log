@@ -1,0 +1,23 @@
+addr       parity           behav  name
+0059d270   RELOCATION_MATCH PASS   AddWantedItemToListPC
+005eeff2   WARN RELOC_NAME: ??0?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@ABV?$allocator@W4EHeroAbility@@@1@@Z -> 005f88ed labelled 'std_CircularList_Construct'
+005eeff2   RELOCATION_MATCH PASS   GetMagicListUIComponent
+
+WINS: 2
+  0059d270 RELOCATION_MATCH CTCInventoryTrade::?AddWantedItemToListPC@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@JPAVCList@3@PAVCViewport@3@@Z
+  005eeff2 RELOCATION_MATCH CTCInventoryAbilities::?GetMagicListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z
+addr       parity           behav  name
+0059ed42   RELOCATION_MATCH PASS   AddSellItemToList
+00803d60   RELOCATION_MATCH PASS   UpdateProjectileTargeting
+
+WINS: 2
+  0059ed42 RELOCATION_MATCH CTCInventoryTrade::?AddSellItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISystem@@PAVCViewport@3@_N@Z
+  00803d60 RELOCATION_MATCH CTCTargetingPlayer::?UpdateProjectileTargeting@CTCTargetingPlayer@@IAEXXZ
+addr       parity           behav  name
+0059fee3   RELOCATION_MATCH PASS   AddBuyItemToList
+005f519f   WARN RELOC_NAME: ??0?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@@Z -> 005f8944 labelled 'StdList_Construct_005f8944'
+005f519f   RELOCATION_MATCH PASS   ConstructScreen
+
+WINS: 2
+  0059fee3 RELOCATION_MATCH CTCInventoryTrade::?AddBuyItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISystem@@PAVCViewport@3@_N@Z
+  005f519f RELOCATION_MATCH CTCInventoryAbilities::?ConstructScreen@CTCInventoryAbilities@@UAEPAVCComponent@NUISystem@@PAV23@@Z

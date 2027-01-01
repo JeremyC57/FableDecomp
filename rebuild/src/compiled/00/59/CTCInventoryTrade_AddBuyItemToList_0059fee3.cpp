@@ -6,6 +6,7 @@
 // inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
 #define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26   // ~CAction is out of line (0x0053FD00), as in Fable.exe
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_SON_TU   // DEF50: was ..._YOFF_TU (NF364); this TU now keeps y at the command line outside the row function
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING

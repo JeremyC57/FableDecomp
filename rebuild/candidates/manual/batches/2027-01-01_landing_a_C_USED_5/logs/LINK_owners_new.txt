@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+005f519f.obj : error LNK2005: "public: enum CTCInventoryAbilities::EUISpellCategory __thiscall CTCInventoryAbilities::GetCategory(enum EHeroAbility)" (?GetCategory@CTCInventoryAbilities@@QAE?AW4EUISpellCategory@1@W4EHeroAbility@@@Z) already defined in 005eeff2.obj
+005f519f.obj : error LNK2005: "public: class CDefPointer<class CHeroAbilityDef const> __thiscall CTCInventoryAbilities::GetAbilityPDef(enum EHeroAbility)const " (?GetAbilityPDef@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@W4EHeroAbility@@@Z) already defined in 005eeff2.obj
+005f519f.obj : error LNK2005: "private: class CDefPointer<class NUISystem::CUIMiscThingsDef const> const __thiscall CTCInventoryAbilities::GetMiscThingsDef(void)const " (?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ) already defined in 005eeff2.obj
+005f519f.obj : error LNK2005: "public: long __thiscall CTCInventoryAbilities::GetAbilityLevel(enum EHeroAbility)const " (?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z) already defined in 005eeff2.obj
+005f519f.obj : error LNK2005: "public: class NUISystem::CComponent * __thiscall CTCInventoryAbilities::GetMagicListUIComponent(long &,class NUISystem::CComponent *)" (?GetMagicListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z) already defined in 005eeff2.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_USED_5\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

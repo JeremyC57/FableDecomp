@@ -1,0 +1,11 @@
+HEAD	005eeff2 (strong) v 0x005EDE93 (strong): ?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z
+HEAD	005eeff2 (strong) v 0x005EDFD9 (strong): ?GetAbilityPDef@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@W4EHeroAbility@@@Z
+HEAD	005eeff2 (strong) v 0x005EDE37 (strong): ?GetCategory@CTCInventoryAbilities@@QAE?AW4EUISpellCategory@1@W4EHeroAbility@@@Z
+HEAD	005eeff2 (strong) v 0x005EE3B3 (strong): ?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ
+HEAD	00803d60 (pickany) v 0x006A7150 (strong): ??0CThingFilter_IsInFOV@@QAE@ABVC3DVector@@0MM_N@Z
+HEAD	00803d60 (pickany) v 0x006A7270 (strong): ??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z
+HEAD	005f519f (strong) v 0x005F3F7B (strong): ?ConstructExpressionCategoryList@CTCInventoryAbilities@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?
+HEAD	005f519f (strong) v 0x005EDE93 (strong): ?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z
+HEAD	005f519f (strong) v 0x005EDFD9 (strong): ?GetAbilityPDef@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@W4EHeroAbility@@@Z
+HEAD	005f519f (strong) v 0x005EDE37 (strong): ?GetCategory@CTCInventoryAbilities@@QAE?AW4EUISpellCategory@1@W4EHeroAbility@@@Z
+HEAD	005f519f (strong) v 0x005EE3B3 (strong): ?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ

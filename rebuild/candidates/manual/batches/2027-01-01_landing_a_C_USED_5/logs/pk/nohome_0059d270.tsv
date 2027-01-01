@@ -1,0 +1,13 @@
+??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+??0?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CActionParam@NUISystem@@QAE@W4EActionParamType@1@@Z
+??0CActionParamSLONG@NUISystem@@QAE@J@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1CActionParam@NUISystem@@UAE@XZ
+??C?$CCountedPointer@VCAction@NUISystem@@@@QBEPAVCAction@NUISystem@@XZ
+??C?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ
+?Get@?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?PeekPlayerManager@CMainGameComponent@@QBEABVCPlayerManager@@XZ
+?allocate@?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@IPBX@Z
+?end@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@XZ
