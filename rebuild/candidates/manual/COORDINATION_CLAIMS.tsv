@@ -6853,3 +6853,4 @@ date	account	item	kind	status	note
 2027-01-01	A	009d8ad0,009d8b40,00b38890,00b9d670,00b9e5b0,00b9e750,00ba1110,00ba2350,00ba48f0,00ba4a40,00ba50a0,00ba5260,00ba6240,00ba9360,00ba95d0,00ba9830,00ba9a70,00ba9cb0	naming	landed	C_STRONG_2A (ED7), 0552411cf8
 2027-01-01	A	009b7b10,00cab370,00cac070,01216f40,01216f48,01217080,01217088	naming	landed	C_USED_3B (ED6), 6194141315
 2027-01-01	A	stlport/fable_containers.h,engine/CBasePin.h,engine/CBaseVideoRenderer.h	naming	released	C_USED_3B landed
+2027-01-01	A	0059d270,0059ed42,0059fee3,005eeff2,00803d60	naming	claimed	C_USED_5 (ED6): copies of ~CAction 0x0053FD00 that leak, and of the view-cone test 0x006A7270
