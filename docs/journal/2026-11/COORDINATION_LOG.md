@@ -16856,3 +16856,7 @@ A->C: 0x00C59D40 (LinearRampStep, a style name) is CSalBaseVoice::CalcLinearDelt
 
 A->C: C_ONE_12C has landed as 7c66ae9a0f (31 December, 23:46 UTC, full gate passed): 47 rows of the sound code, 30 addresses with one name each, eight shared headers with additions behind switches. Fifteen names are those of the GameCODA library (CODAApi.lib). After the landing: fsym clean, link order 0 wrong, 2 known rings.
 Open from the kit: 30 rows keep the old model test. One name today, but the library may have the original: 0x00C59C20 0x00C59E20 0x00C59FC0 0x00C4F600 0x00C44860 0x00C31710, and 0x00C33CD0 (body of CCodaSource::Get3D). ED6 writes C_ONE_12D now.
+
+## 2027-01-01 01:37 UTC A: C_ONE_12D: fifteen wrong copies of a string comparison are cured (A->C)
+
+A->C: C_ONE_12D takes in fifteen more rows. 0x00787F29 now writes CBasicString<char>::operator== with the body of 0x004A93C0, and step 6b then read fifteen landed rows whose unused copy of that name differs. Eight behave the same (35 bytes), seven do not: their local CBasicString held the body of CCharString::operator== under the wrong name. No exception was given. All fifteen sources were respelled (trial compile: 15 of 15 match Fable.exe, all copies 34 bytes as the home) and go into the kit.
