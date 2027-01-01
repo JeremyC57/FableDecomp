@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+0057df85.obj : error LNK2005: "public: bool __thiscall CThingSearchTools::GetPFirstLeafThing<class CFilter_Bind2<class CThingFilter_HasDefName,class CThingFilter_HasScriptData>,class CThingMarker>(class CFilter_Bind2<class CThingFilter_HasDefName,class CThingFilter_HasScriptData> const &,class CThingMarker * *)const " (??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@VCThingMarker@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@PAPAVCThingMarker@@@Z) already defined in 0057de57.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_STRONG_1D\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

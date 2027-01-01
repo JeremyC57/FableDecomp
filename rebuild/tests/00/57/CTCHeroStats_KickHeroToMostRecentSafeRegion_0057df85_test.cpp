@@ -1,4 +1,4 @@
-// 0057df85 CTCHeroStats::KickHeroToMostRecentSafeRegion standalone original-object fixture
+// 0057df85 CTCHeroStats::KickHeroToMostRecentSafeRegion runs the row's object between stand-ins for what it calls
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -80,65 +80,7 @@ enum EEnginePrimitiveStatIndex{};enum EPlayerMode{};enum ESaveGameLoadStatus{};e
 #include "engine/CThingFilter_HasDefName.h"
 #include "engine/CThingFilter_HasScriptData.h"
 #include "engine/ThingAlive.h"
-void CTCHeroStats::KickHeroToMostRecentSafeRegion()
-{
-    MirroredCriminalStatus best_data;
-    long best = 0;
-    CCharString current_region(PeekWorldMap().GetRegion(PeekWorldMap().GetLoadedRegion()).GetName());
-    CThingMarker* kick_marker;
-    if (PeekThingSearchTools().GetPFirstLeafThing(
-            GFFilter_Bind2(CThingFilter_HasDefName("REGION_KICK_TO_POINT"), CThingFilter_HasScriptData(current_region)),
-            &kick_marker)) {
-        if(IS_THING_ALIVE(&GetParentThing())) {
-        GetWorld().SetToDisplayMiniMapOnRegionLoad(true);
-        CGameEvent game_event(0x2c);
-        game_event.AddFloat(kick_marker->GetPos().X);
-        game_event.AddFloat(kick_marker->GetPos().Y);
-        game_event.AddFloat(kick_marker->GetPos().Z);
-        game_event.AddFloat(kick_marker->GetPhysicsTC()->GetFacingAngleXY());
-        game_event.AddUBYTE(false);
-        game_event.AddUBYTE(false);
-        game_event.AddUBYTE(false);
-        game_event.SetPlayer(GetParentThing().GetPlayerNumber());
-        long region_number = PeekWorldMap().GetRegionNumberMapIsIn(kick_marker->GetCurrentMapNumber());
-        if (region_number > 0) {
-            CPlayerGui* gui = &CPlayerGui::Get();
-            gui->SetMiniMapRegion(PeekWorldMap().GetRegion(region_number));
-        }
-        GetWorld().HandleMoveHeroToRegionGameEvent(game_event);
-        }
-        return;
-    }
-    for (std::map<CCharString, MirroredCriminalStatus>::iterator i = OutstandingCrimes.begin(); i != OutstandingCrimes.end(); ++i) {
-        long fine;
-        long left;
-        GetOutstandingFineAndFramesLeft(i->first, fine, left);
-        long exited;
-        if (fine == 0 && i->first != current_region && (exited = i->second.LastTimeExited) > best) {
-            best_data = i->second;
-            best = exited;
-        }
-    }
-    if(best!=0 && IS_THING_ALIVE(&GetParentThing())) {
-    GetWorld().SetToDisplayMiniMapOnRegionLoad(true);
-    CGameEvent game_event(0x2c);
-    game_event.AddFloat(best_data.EntrancePosX);
-    game_event.AddFloat(best_data.EntrancePosY);
-    game_event.AddFloat(best_data.EntrancePosZ);
-    game_event.AddFloat(best_data.EntranceAngle);
-    game_event.AddUBYTE(false);
-    game_event.AddUBYTE(false);
-    game_event.AddUBYTE(false);
-    game_event.SetPlayer(GetParentThing().GetPlayerNumber());
-    C3DVector entrance_coord(best_data.EntrancePosX, best_data.EntrancePosY, best_data.EntrancePosZ);
-    long region_number = PeekWorldMap().GetRegionNumberMapIsIn(PeekWorldMap().GetMapNumberAt(entrance_coord));
-    if (region_number > 0) {
-        CPlayerGui* gui = &CPlayerGui::Get();
-        gui->SetMiniMapRegion(PeekWorldMap().GetRegion(region_number));
-    }
-    GetWorld().HandleMoveHeroToRegionGameEvent(game_event);
-    }
-}
+// CTCHeroStats::KickHeroToMostRecentSafeRegion() comes from the row's object.
 
 #include "engine/CMainGameComponent.h"
 #include "engine/CMainGameComponentInit.h"
@@ -421,6 +363,13 @@ void CPlayerGui::SetMiniMapRegion(const CRegion&r){assert(Active&&this==Expected
 void CGameEvent::AddData(long size,const void*p){assert(Active&&Type==0x2c&&Player==-1&&Valid&&!Replacement&&EndPos+size<=32);assert(size==(EndPos<16?4:1));if(size==4){float value;memcpy(&value,p,4);float expected=EndPos==0?ExpectedPosition.X:EndPos==4?ExpectedPosition.Y:EndPos==8?ExpectedPosition.Z:ExpectedAngle;assert(value==expected);}else assert(*(const unsigned char*)p==0);memcpy(Data+EndPos,p,size);EndPos=(unsigned char)(EndPos+size);}
 void CWorld::HandleMoveHeroToRegionGameEvent(const CGameEvent&e){assert(Active&&this==ExpectedWorld&&DisplayMiniMapOnRegionLoad&&e.Type==0x2c&&e.Player==ExpectedPlayer&&e.Valid&&!e.Replacement&&e.EndPos==19&&GuiCalls==(TargetRegion>0?1:0));++MoveCalls;float values[4];memcpy(values,e.Data,16);assert(values[0]==ExpectedPosition.X&&values[1]==ExpectedPosition.Y&&values[2]==ExpectedPosition.Z&&values[3]==ExpectedAngle);assert(e.Data[16]==0&&e.Data[17]==0&&e.Data[18]==0);}
 static void ConfigureStatus(CTCHeroStats::MirroredCriminalStatus&s,int n){for(int k=0;k<10;++k)s.Crimes[k]=n*100+k;s.LastTimeSeenByGuard=100+n;s.LastTimeExited=Times[n];s.ExitedUsingTeleporter=(n&1)!=0;s.EntrancePosX=n+.25f;s.EntrancePosY=n+.5f;s.EntrancePosZ=n+.75f;s.EntranceAngle=n+1.25f;}
+#ifdef _MSC_VER   // the row's object names these by their real access; this file opens private and protected
+#pragma comment(linker, "/alternatename:?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z=?PeekTypeList@CThingSearchTools@@QBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z")
+#pragma comment(linker, "/alternatename:?GetWorld@CTCBase@@IBEAAVCWorld@@XZ=?GetWorld@CTCBase@@QBEAAVCWorld@@XZ")
+#pragma comment(linker, "/alternatename:?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ=?PeekThingSearchTools@CTCBase@@QBEABVCThingSearchTools@@XZ")
+#pragma comment(linker, "/alternatename:?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ=?PeekWorldMap@CTCBase@@QBEABVCWorldMap@@XZ")
+#pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A=?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@2V?$CCountedPointer@VCPlayerGui@@@@A")
+#endif
 int main(){
  unsigned cases=0;
  {

@@ -91,6 +91,9 @@ public:
  CTCHeroStats(CThing&);
 #endif
  void KickHeroToMostRecentSafeRegion();
+#ifdef FABLE_RETAIL_CTCHEROSTATS_PREPARETOKICK
+ void PrepareToKickHeroToMostRecentSafeRegion();                         // 0x0057DE57
+#endif
 #ifndef FABLE_RETAIL_CTCHEROSTATS_CRIME_REPORT
  void GetOutstandingFineAndFramesLeft(const CCharString&,long&,long&);
 #endif

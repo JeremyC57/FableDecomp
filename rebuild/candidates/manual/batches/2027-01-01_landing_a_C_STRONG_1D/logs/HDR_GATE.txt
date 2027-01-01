@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/57/CTCHeroStats_PrepareToKickHeroToMostRecentSafeRegion_0057de57_test.cpp: new local class TLink (no shared header)
+NOTE	rebuild/tests/00/57/CTCHeroStats_PrepareToKickHeroToMostRecentSafeRegion_0057de57_test.cpp: new local class TNode (no shared header)
+NOTE	rebuild/tests/00/57/CTCHeroStats_PrepareToKickHeroToMostRecentSafeRegion_0057de57_test.cpp: new local class TRegionNode (no shared header)

@@ -1,0 +1,2 @@
+SAME	0x0057DE57 selection 1 -> 2 (pickany) v 0x0057DF85 (pickany): ??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@VCThingMarker@ [comdat_cmp IDENTICAL]
+SAME	0x0057DE57 selection 1 -> 2 (pickany) v 0x005800D6 (pickany): ??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@VCThingMarker@ [comdat_cmp IDENTICAL]

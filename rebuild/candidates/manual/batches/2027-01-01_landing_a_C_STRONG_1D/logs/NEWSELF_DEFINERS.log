@@ -1,0 +1,5 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 9764 landed candidate objects
+orphan check: preprocessor cache 10679 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 9763 hits (916 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@VCThingMarker@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@PAPAVCThingMarker@@@Z: 1 landed objects define or reference it, 1 not cleared

@@ -374583,7 +374583,7 @@ $catalog = @(
         Module = 'CTCHeroStats'
         Source = '00/57/CTCHeroStats_PrepareToKickHeroToMostRecentSafeRegion_0057de57.cpp'
         TestSource = '00/57/CTCHeroStats_PrepareToKickHeroToMostRecentSafeRegion_0057de57_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '0057de57_TEST PASS'
     }
     [pscustomobject]@{

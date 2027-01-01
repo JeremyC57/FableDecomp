@@ -1,7 +1,6 @@
 // 0057df85 CTCHeroStats::KickHeroToMostRecentSafeRegion
 // Leaf: ?KickHeroToMostRecentSafeRegion@CTCHeroStats@@QAEXXZ
 // Flags: /GS
-#pragma optimize("s",on)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_CCHARSTRING
@@ -24,6 +23,7 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CGAMEEVENT_INLINE
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_BOUND_SCAN_FILTER_INLINE
 #define FABLE_RETAIL_CTHING_SCANINCLUSION_OUTOFLINE
 #define FABLE_RETAIL_IS_THING_ALIVE
 #define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
@@ -45,6 +45,7 @@
 #include "engine/CThingFilter_HasDefName.h"
 #include "engine/CThingFilter_HasScriptData.h"
 #include "engine/ThingAlive.h"
+#pragma optimize("s",on)   // behind the headers: the shared iterators and CGameEvent(long) keep their own modes, as in Fable.exe
 void CTCHeroStats::KickHeroToMostRecentSafeRegion()
 {
     MirroredCriminalStatus best_data;
