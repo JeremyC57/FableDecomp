@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0042aa29   RELOCATION_MATCH PASS   CCountedPointer
+
+WINS: 1
+  0042aa29 RELOCATION_MATCH CCountedPointer<NUISystem::CAction>::??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z
+addr       parity           behav  name
+005791e5   RELOCATION_MATCH PASS   Reset
+
+WINS: 1
+  005791e5 RELOCATION_MATCH CCountedPointer<NUISystem::CAction>::?Reset@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCAction@NUISystem@@@Z

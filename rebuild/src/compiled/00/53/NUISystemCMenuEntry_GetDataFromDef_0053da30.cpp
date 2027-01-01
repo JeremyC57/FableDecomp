@@ -19,6 +19,7 @@
 //   reached through operator->. operator new is the global 0x00BFEA1A.
 void operator delete(void* p);                   // 0x00BFE9BC
 
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // DeleteData is 0x00429F43 in Fable.exe and calls ~CAction 0x0053FD00
 #include "engine/CCountedPointer.h"
 
 struct CRefCounted {                             // reference count base at +4 of a def

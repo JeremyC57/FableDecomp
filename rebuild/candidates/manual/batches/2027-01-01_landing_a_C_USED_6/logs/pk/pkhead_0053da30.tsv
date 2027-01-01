@@ -1,0 +1,11 @@
+# leaf ?GetDataFromDef@CMenuEntry@NUISystem@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CMenuEntryDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$CDefPointer@UCMenuEntryDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@UCMenuEntryDef@@@@QBEPAUCMenuEntryDef@@XZ
+NEQ	NEQ	00429b72	b	pickany	53	5	n	n	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCAction@NUISystem@@@@QBEPAVCAction@NUISystem@@XZ
+NEQ	NEQ	00429f43	b	pickany	8	21	n	y	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z
+NEQ	NEQ	0042aa29	a,b	pickany	78	62	y	y	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z

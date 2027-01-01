@@ -11,6 +11,7 @@
 //   CCountedPointer_00429f43 with a local count block.
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // DeleteData is 0x00429F43 in Fable.exe and calls ~CAction 0x0053FD00
 #include "engine/CCountedPointer.h"
 namespace NUISystem { class CAction; }
 template CCountedPointer<NUISystem::CAction>::CCountedPointer(NUISystem::CAction*);

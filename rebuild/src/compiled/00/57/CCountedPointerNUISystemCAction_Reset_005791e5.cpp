@@ -8,6 +8,7 @@
 //   FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY (ReleaseData out of line), replacing the local CCountedPointer model.
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // DeleteData is 0x00429F43 in Fable.exe and calls ~CAction 0x0053FD00
 #include "engine/CCountedPointer.h"
 namespace NUISystem { class CAction; }
 template void CCountedPointer<NUISystem::CAction>::Reset(NUISystem::CAction*);

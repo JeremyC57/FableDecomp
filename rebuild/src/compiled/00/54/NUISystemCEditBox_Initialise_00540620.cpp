@@ -18,6 +18,7 @@
 //   recovered).
 extern "C" void* __cdecl malloc(unsigned int size);                         // 0x00BFEA0E
 inline void* operator new(unsigned int, void* where) { return where; }
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // DeleteData is 0x00429F43 in Fable.exe and calls ~CAction 0x0053FD00
 #include "engine/CCountedPointer.h"
 class CIVCountedPointeeBase {
 public:
