@@ -6823,3 +6823,6 @@ date	account	item	kind	status	note
 2027-01-01	A	00cb2f80,00cb3420	naming	landed	C_STRONG_1C (ED7), eb9e38dee5
 2027-01-01	A	0040ec50,0053e880,008a86c0,00c1a370,012122f1,012122f9,01212301	naming	landed	C_STRONG_1 (ED7), 36e161936d
 2027-01-01	A	libpk/PKCTRRedblackMap.h,libpk/PKCDefaultFileManager.h	naming	released	C_STRONG_1 landed
+2027-01-01	A	00cfa660,00cfac40,00cfac20,00d6ef20,00d782e0,00d782c0,00e81f60,00e8b750,00e8b730,00ed4aa0,00ed7640,00ed7620,0057de57,00775c60,00ba5260,00ba48f0,00ba50a0,00ba2350	naming	claimed	C_STRONG_1B (ED7): ctor and dtor of four script classes in one unit, mesh unit, two rows on shared headers; older lines of account C on these rows are closed, its session has ended
+2027-01-01	A	engine/CQ_HangingTreeGoodScript.h,engine/CTCHeroStats.h	naming	claimed	C_STRONG_1B (ED7): two guarded switches
+2027-01-01	A	00ba6240	naming	released	nothing to cure: GetBumpTexture is equal at the head
