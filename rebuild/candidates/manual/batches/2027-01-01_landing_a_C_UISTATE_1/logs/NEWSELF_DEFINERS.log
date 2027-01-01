@@ -1,0 +1,6 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: operator ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ: 20230 class-token rows, 2100 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 2096 landed candidate objects
+orphan check: preprocessor cache 21160 hits, 2041 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2077 hits (1471 of them thin rows read from their unit), 19 compiled ($S/orphan_cache)
+  ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ: 16 landed objects define or reference it, 16 not cleared

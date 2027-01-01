@@ -8287,3 +8287,4 @@ address	symbol	basis	note
 0045efe5	??$__uninitialized_copy@PBMPAM@std@@YIPAMPBM0PAMABU__true_type@0@@Z	one-source:caller-binding	STLport 4.6 template text; the callers already use it
 0051c110	?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z	one-source:caller-binding	STLport 4.6 template text; the callers already use it
 00c3d090	?SetError@CCodaContext@@QAEXH@Z	one-source:caller-binding	GameCODA 2.10 SDK CODAApi.lib, CodaContext.obj; the callers already use it
+00429cfb	??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEAAU01@XZ	best-evidence:header-template-instance	calls 0x004292C0 on its own node and returns *this: operator++ of the iterator; T::Fixup is a stand-in

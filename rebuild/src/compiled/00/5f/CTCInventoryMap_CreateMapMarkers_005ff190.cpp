@@ -18,29 +18,29 @@
 //  - the unused `teleporterRegion` copy (retail builds and destroys it, 0x005FF3A8 / 0x005FF5E0) and the unused `worldMap` reference
 //    (retail calls PeekWorld / PeekWorldMap and drops the result, 0x005FFCF7..0x005FFD00);
 //  - no FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB: retail stores X before it computes Y at 0x005FFCAF.
-// Inferred: loop entry tests, their presence MEASURED, their spelling inferred (they halve the loops' static frequency and cut the `for` leak from 5 to 3; only then does VC7.1 call
-//   CCountedPointer<CComponent>::Reset at the seven retail sites 0x005FF208, 0x005FF454, 0x005FF4E2, 0x005FF571, 0x005FF978,
-//   0x005FF9B3, 0x005FF9E1 and expand it at 0x005FF8EC and 0x005FFD4B; no bytes of their own, c2 folds each into its loop's test):
+// Inferred: loop entry tests, their presence MEASURED (without them: DIFFER 4176v4176), their spelling inferred; c2 folds each into its loop's test:
 //   - the three cards loops: `if (!cards.empty())` -- STLport's list::empty() is the same `_M_next == _M_node` test as
-//     `begin() != end()` (the landed text was `if (it != cards.end())`; identical leaf bytes). The iterator stays declared with the
-//     list (in the for-init: DIFFER 4176v4176).
+//     `begin() != end()`. The iterator stays declared with the list (in the for-init: DIFFER 4176v4176).
 //   - the regions loop (least usual spelling) `unsigned long i = 0; if (i < regions.size()) for (; i < regions.size(); ++i)` -- the guard must be the
-//     loop's own condition: `!regions.empty()`, `regions.size() > 0`, `!= 0`, `regions.size()` each add a separate test (DIFFER 4192v4176);
-//     plain `for` / `while` loops (all 81 per-loop for / while / guard combinations, with and without the destructor below): no match.
-// STLport map destructor: STLport 4.6 declares no ~map (checked in the 4.5.3, 4.6, 4.6.1 and 4.6.2 _map.h); the implicit one runs
-//   ~_Rb_tree() { clear(); } and ~_Rb_tree_base. Retail expands it at the end (0x00600136..0x0060019D: clear with one _M_erase level
-//   in place, call 0x00613CE0, two frees). Measured VC7.1 rule: a call site expands an implicit destructor only when the TU has already
-//   defined it in an EARLIER function (an unused inline one is enough; the same function after this row: DIFFER 4084v4176, called). So
-//   retail's TU defined ~map<long, pair<long, long> > before this function (which function is unknown); the unused inline
-//   DefineRegionQuestMapDestructor below stands for that earlier use (descriptive name, emits no code). The landed FABLE_RETAIL_STLP_MAP_FORCEINLINE_DTOR
-//   (a forced user-declared ~map() {}, not STLport text) is no longer needed; a plain user-declared ~map() {} matches too.
-// The landed `#pragma auto_inline(off)` regions round the same-TU GetDef<T> body and round this function are gone: without them the
-//   leaf is byte-identical (GetDef stays a call, 0x0042B312), so they were no device at all.
-// Leaf: ?CreateMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAV?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@@Z
-// Retail: 0x005FF190, 4176 bytes (code to 0x006001CB `ret 8`, `mov edi,edi` pad, switch jump table 0x006001D0..0x006001DF)
+//     loop's own condition: `!regions.empty()`, `regions.size() > 0`, `!= 0`, `regions.size()` each add a separate test (DIFFER 4192v4176).
+// Out-of-line copies with the bodies of their homes: the switches with which the row 0x0060C900 carries this function and the map<unsigned long, CUIState>.
+// Inline-budget: inline_depth(0), seven pairs, each round one call of CCountedPointer<CComponent>::Reset 0x00429C6F that Fable.exe makes, in the order of the text: 0x005FF208,
+//   0x005FF454, 0x005FF4E2, 0x005FF571, 0x005FF978, 0x005FF9B3, 0x005FF9E1. At 0x005FF8EC and 0x005FFD4B Fable.exe expands it, there is no pair. Reset has the size body of its home
+//   here, so its cost is lower and VC7.1 expands all nine: without the pairs 4,788 bytes for 4,176, without a single one 4,288, 4,244, 4,244, 4,244, 4,288, 4,288, 4,272.
+//   No flag does it: /d2inlT20, 30, 40, 50, 56, 60, 64, 68, 72, 76, 80, 90 give 3,316 to 4,788 bytes, never the function. The same pairs stand in 0x0060C900.
+// Inline-budget: FABLE_RETAIL_STLP_CUISTATE_MAP_GETSIZE_OUTOFLINE (shared header) -- Fable.exe calls map<unsigned long, CUIState>::operator[] 0x0042D5B1 at every state lookup
+//   here; without the switch VC7.1 expands the size body (4,568 bytes for 4,176).
+// Inline-budget: FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE (shared header) -- operator[] 0x0042D5B1 calls the tree walk 0x0042AD6C.
+#define FABLE_RETAIL_COMPONENT_COUNTED_POINTER_OWNERS_PASS32
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_QUEST_UI_SIZE_OWNERS_PASS33
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
+#include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+#define FABLE_RETAIL_STLP_CUISTATE_MAP_OWNERS_PASS28
+#define FABLE_RETAIL_STLP_CUISTATE_MAP_GETSIZE_OUTOFLINE
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-
-#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
@@ -73,7 +73,9 @@
 #define FABLE_RETAIL_CTEXT
 #define FABLE_RETAIL_CSPRITE
 #define FABLE_RETAIL_CCOMPONENTCONTAINER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY_EXPANDED
 #define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_CRESOURCELIST
@@ -84,7 +86,6 @@
 #define FABLE_RETAIL_CUISCREENUNITCONVERTER_INLINE
 #define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR
 #define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR_INLINE
-#define FABLE_RETAIL_CACTION_INLINE_CTOR
 #define FABLE_RETAIL_CUISTATEDEF_IMPLICIT_DTOR
 #define FABLE_RETAIL_CTCQUESTCARD
 #define FABLE_RETAIL_CTCQUESTCARD_ACCESSORS
@@ -105,7 +106,6 @@
 #define FABLE_RETAIL_CREGION_LOADBINARY
 #define FABLE_RETAIL_CREGION_ASSIGN
 #define FABLE_RETAIL_CWORLD_GUILDSEALRECALLPOS
-#define FABLE_RETAIL_CUISTATE_IMPLICIT_COPY
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
@@ -119,7 +119,12 @@
 #define FABLE_RETAIL_CTCINVENTORYMAP
 #define FABLE_RETAIL_CTCPHYSICSBASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-#include "fable_compiler.h"
+// Pick-any (NF361): CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*) takes the engine/CDefinitionManager.h body
+//   (GETDEF_GLOBAL_BODY with the retail re-reading SetDynamicCast) in place of the former same-TU template, and the NF349 size-body
+//   opt-in gives the out-of-line GetDef<NUISystem::CUIMiscThingsDef> copy owner 0x0042B312's optimize("y", off) / ("s", on) body
+//   (Fidelity: scaffolding, not retail).
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
 #include "fable_string.h"
@@ -157,25 +162,23 @@
 #include "engine/CThingPlayerCreature.h"
 #include "engine/CTCPhysicsBase.h"
 #include "engine/CTCInventoryMap.h"
+#include "engine/CTCInventoryQuests.h"
 
 using namespace NUISystem;
-// Same-TU body of CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*) (retail calls the instance 0x0042B312; as the landed
-// CTCInventoryMap::ConstructRegionDescriptionShops 0x006001E0): VC7.1 then sees the def pointer is not captured.
-template<class T> bool CDefinitionManager::GetDef(long index,CDefPointer<const T>* result)const {
-    if(index<=0)return false;
-    CDefPointer<const CDefClassBase> definition=GetPDefFromGlobalIndex(index);
-    if(!definition.IsNull()) { result->SetDynamicCast(definition);return true; }
-    return false;
-}
-// The TU's earlier use of the implicit std::map<long, std::pair<long, long> >::~map (see the header; never called).
-inline void DefineRegionQuestMapDestructor() { std::map<long, std::pair<long, long> > counts; }
+// (NF361) CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*): engine/CDefinitionManager.h GETDEF_GLOBAL_BODY (see the defines above).
 void CTCInventoryMap::CreateMapMarkers(NUISystem::CComponent* parent, std::vector<CRegion>& regions)
 {
     NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
     CCountedPointer<NUISystem::CComponent> marker;
     CThingPlayerCreature* hero = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
     if (hero && !hero->IsDead()) {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
         marker.Reset(manager->CreateComponent("UI_HERO_MARKER_MAIN", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
         NUISystem::CSprite* heroMarker = GFDebugPDynamicCast(marker.Get(), (NUISystem::CSprite*)0);
         C2DVector heroPosition = GetWorldMap().GetRegion(GetWorldMap().GetRegionNumberMapIsIn(GetParentThing().GetCurrentMapNumber())).GetWorldMapOffset();
         marker->GetStates()[0].Position = heroPosition;
@@ -197,15 +200,33 @@ void CTCInventoryMap::CreateMapMarkers(NUISystem::CComponent* parent, std::vecto
             CCharString teleporterRegion = card->GetTeleporterRegionName();
             if (card->GetTeleporterRegionName() == regionName) {
                 if (card->IsCore()) {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                     marker.Reset(manager->CreateComponent("UI_CORE_MARKER_MAIN", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
                     marker->GetStates()[0].Position = regions[i].GetWorldMapOffset();
                     parent->AddChild(marker);
                 } else if (card->IsOptional()) {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                     marker.Reset(manager->CreateComponent("UI_OPTIONAL_MARKER_MAIN", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
                     marker->GetStates()[0].Position = regions[i].GetWorldMapOffset();
                     parent->AddChild(marker);
                 } else if (card->IsVignette()) {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                     marker.Reset(manager->CreateComponent("UI_VIGNETTE_MARKER_MAIN", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
                     marker->GetStates()[0].Position = regions[i].GetWorldMapOffset();
                     parent->AddChild(marker);
                 }
@@ -237,11 +258,29 @@ void CTCInventoryMap::CreateMapMarkers(NUISystem::CComponent* parent, std::vecto
             if (card->IsCore())
                 marker.Reset(manager->CreateComponent("UI_CORE_MARKER_MAIN", false));
             else if (card->GetPDef()->IsVignette)
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                 marker.Reset(manager->CreateComponent("UI_VIGNETTE_MARKER_MAIN", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
             else if (card->IsOptional())
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                 marker.Reset(manager->CreateComponent("UI_OPTIONAL_MARKER_MAIN", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
             else
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                 marker.Reset(manager->CreateComponent("UI_CORE_MARKER_MAIN", false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
             std::map<long, std::pair<long, long> >::iterator found = regionQuests.find(PeekWorld().PeekWorldMap().GetRegionNumberFromName(card->GetRegionName()));
             marker->GetStates()[0].Position = PeekWorld().PeekWorldMap().GetRegion(PeekWorld().PeekWorldMap().GetRegionNumberFromName(card->GetRegionName())).GetWorldMapOffset();
             if (found->second.first == 1 && found->second.second == 0) {

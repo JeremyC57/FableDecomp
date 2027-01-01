@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/42/CRegion_SetMiniMapRegionExitTextOffsetX_00429cfb_test.cpp: new local class Node (no shared header)

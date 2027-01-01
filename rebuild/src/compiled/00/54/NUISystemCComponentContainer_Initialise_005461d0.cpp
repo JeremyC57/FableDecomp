@@ -1,3 +1,4 @@
+// Leaf: ?Initialise@CComponentContainer@NUISystem@@UAEXXZ
 // NUISystem::CComponentContainer::Initialise() -- stack the children vertically: after the CChangingStateComponent reset, set every later child's state-record Y to the summed heights of the children above it, move it to its state-0 position, and record the total height
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005461D0, 331 bytes (336 with padding). Vtable 0x01247AF4 slot 43.
 // Callees: CChangingStateComponent::Initialise 0x0052C730; the STLport map<unsigned long, SComponentState>::operator[]
@@ -21,9 +22,23 @@
 // operator[] 0x0042D5B1 (the landed row's spelling). The state record is the map value (`(*it).second`, node +0x14).
 #include "engine/C2DVector.h"
 #include "engine/NUISystem_CUIState.h"
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
 #include "stlport/fable_map.h"
+// operator++ over this map is size code in Fable.exe (0x00429CFB, calls 0x004292C0). STLport's text; the walk below expands it all the same. As in the row 0x00545F00.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> inline std::_Rb_tree_iterator<std::pair<const unsigned long, NUISystem::CUIState>, std::_Nonconst_traits<std::pair<const unsigned long, NUISystem::CUIState> > >&
+std::_Rb_tree_iterator<std::pair<const unsigned long, NUISystem::CUIState>, std::_Nonconst_traits<std::pair<const unsigned long, NUISystem::CUIState> > >::operator++()
+{
+    this->_M_node = _Rb_global_inst::_M_increment(this->_M_node);
+    return *this;
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 namespace NUISystem {
 
 typedef std::map<unsigned long, CUIState> CStateMap;          // STLport, 12 bytes

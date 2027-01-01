@@ -84250,7 +84250,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00429cfb'
-        Module = '_global'
+        Module = 'std::_Rb_tree_iterator<std::pair<unsigned long const, NUISystem::CUIState>, std::_Nonconst_traits<std::pair<unsigned long const, NUISystem::CUIState>>>'
         Source = '00/42/CRegion_SetMiniMapRegionExitTextOffsetX_00429cfb.cpp'
         TestSource = '00/42/CRegion_SetMiniMapRegionExitTextOffsetX_00429cfb_test.cpp'
         PassPattern = 'PASS_00429cfb'
