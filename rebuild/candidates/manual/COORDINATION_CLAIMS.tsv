@@ -6881,3 +6881,5 @@ date	account	item	kind	status	note
 2027-01-01	A	00aecd70	naming	claimed	C_USED_9 (ED6): GetFadeAlpha, one unit with 0x00AED2F0
 2027-01-01	A	006421c0,006421f0,007100a0,009b8ca0,00b814b0,00b81640	naming	claimed	C_USED_9 (ED6): unused copies that do something else than Fable.exe
 2027-01-01	A	0076b950,00a36e70,004c31e0,004c3250,004c3200,004bc4f0,004bc750,004bd160,00550a70,005502e0,00550940,00905330,009f9cd0,004c9030,0053dd50,0053dcd0,006f4a00	naming	landed	C_USED_7 (ED6), 98baed9722
+2027-01-01	A	00436d30,006421c0,006421f0,007100a0,009b8ca0,00aecd70,00aed2f0,00b814b0,00b81640,00ea76e0	naming	landed	C_USED_9 (ED6), 5dc712c6d1
+2027-01-01	A	00c9c620,00c9c870,00c93e30,00c93080,00c92e20,008e8ff0	naming	claimed	C_USED_10 (ED6): own copies of library helpers that calculate something else than Fable.exe
