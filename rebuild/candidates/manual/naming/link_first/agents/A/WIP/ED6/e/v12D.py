@@ -1,0 +1,56 @@
+U='EntityScriptBindings.Update();'
+V=[('0056be00','one part less','i < Components.size(); ++i','i + 1 < Components.size(); ++i'),
+('0056be00','list not emptied','        NUISystem::CList::GetPreviousSelected().clear();\n',''),
+('0056be00','other mode','PLAYER_MODE_BOAST_UI','PLAYER_MODE_QUICK_ACCESS_MENU'),
+('0056be00','parameters kept','        NUISystem::CManager::GetInstance()->ClearActionParams();\n',''),
+('0056be00','opens though not allowed','} else if (AllowedToOpen) {','} else {'),
+('0056be00','camera moves again','GetModeType() != NCameraModes::CAMERA_MODE_SNAP_TO_POINT','GetModeType() != 99'),
+('0056be00','other thing','Name("BoastingCamera")','Name("Camera")'),
+('0056be00','not pushed','                    camera->PushCameraMode(mode);\n',''),
+('0056be00','wish kept','        ActivationRequested = false;\n',''),
+('00625ed0','list not emptied','        NUISystem::CList::GetPreviousSelected().clear();\n',''),
+('00625ed0','other mode','PLAYER_MODE_QUICK_ACCESS_MENU','PLAYER_MODE_BOAST_UI'),
+('00625ed0','icons kept','        ptc_inventory->GetAssignedIcons().clear();\n',''),
+('00625ed0','no sound','GetMiscThingsDef()->SoundExit, 1)','GetMiscThingsDef()->SoundExit, 2)'),
+('00625ed0','buttons swapped','Displaying(false, true)','Displaying(true, false)'),
+('00625ed0','quits at once','        if (CMainGameComponent::Get()->GetWorld().IsPerformingRegionLoad())\n',''),
+('00625ed0','quest screen not looked at','ptc_quest_completion_ui->IsActive()','!ptc_quest_completion_ui->IsActive()'),
+('00787f29','flag not cleared','    StrikeAnimation = false;\n',''),
+('00787f29','second old name missing',' || *it == SECONDARY_STRIKE_EVENT_BEGIN_LEGACY',''),
+('00787f29','whole name wanted','it->StartsWith(STRIKE_EVENT_START_IDENTIFIER)','*it == STRIKE_EVENT_START_IDENTIFIER'),
+('00787f29','end name clears','*it == SECONDARY_STRIKE_EVENT_END_LEGACY) {\n','*it == SECONDARY_STRIKE_EVENT_END_LEGACY) {\n            StrikeAnimation = false;\n'),
+('00cb7b00','pauses','SetFuncAsPaused(false)','SetFuncAsPaused(true)'),
+('00cb7b00','all threads','        if (thread->AssociatedRegionName == region)\n',''),
+('00cb7b60','goes on','SetFuncAsPaused(true)','SetFuncAsPaused(false)'),
+('00cb7b60','all threads','        if (thread->AssociatedRegionName == region)\n',''),
+('00cb8930','sorted always','.Update()','.Sort()'),
+('00cb8930','never sorted','    '+U+'\n',''),
+('00cb8960','running script paused','script->SetFuncAsPaused(false)','script->SetFuncAsPaused(true)'),
+('00cb8960','not started','            script->PEntityScript.Data->Init();\n',''),
+('00cb8960','not sorted','        EntityScripts.Update();\n',''),
+('00cb8960','not inserted','        EntityScripts.Insert(entityID, script);\n',''),
+('00cb8960','not counted','    entity.IncrementScriptCounter();\n',''),
+('00cb8960','kept flag','SetToKillOnLevelUnload(false)','SetToKillOnLevelUnload(true)'),
+('00d9fd80','up twice','MyAlpha += GetAlphaChange();','MyAlpha += GetAlphaChange() + GetAlphaChange();'),
+('00d9fd80','turns later','MyAlpha >= 0.85f','MyAlpha >= 1.5f'),
+('00d9fd80','not mirrored','                MyAlpha = -MyAlpha;\n',''),
+('00d9fd80','end at zero missed','MyAlpha <= 0.0f','MyAlpha < 0.0f'),
+('00d9fd80','not at once','EntitySetAlpha(Me, MyAlpha, true);\n            if (MyAlpha >= 0.85f)','EntitySetAlpha(Me, MyAlpha, false);\n            if (MyAlpha >= 0.85f)')]
+C='stlport/fable_containers.h'; M='engine/CVectorMap.h'
+V+=[('00cb9fa0','smaller child','if(comp(*(first+secondChild),*(first+(secondChild-1)))) secondChild--;\n        *(first+holeIndex)=*(first+secondChild);\n        holeIndex=secondChild;\n        secondChild=2*(secondChild+1);\n    }\n    if(secondChild==len) {\n        *(first+holeIndex)=*(first+(secondChild-1));\n        holeIndex=secondChild-1;\n    }\n    __push_heap(first,holeIndex,topIndex,val,comp);','if(!comp(*(first+secondChild),*(first+(secondChild-1)))) secondChild--;\n        *(first+holeIndex)=*(first+secondChild);\n        holeIndex=secondChild;\n        secondChild=2*(secondChild+1);\n    }\n    if(secondChild==len) {\n        *(first+holeIndex)=*(first+(secondChild-1));\n        holeIndex=secondChild-1;\n    }\n    __push_heap(first,holeIndex,topIndex,val,comp);',C),
+('00cb9fa0','top given as hole','    __push_heap(first,holeIndex,topIndex,val,comp);','    __push_heap(first,topIndex,topIndex,val,comp);',C),
+('00cbb9d0','one step less','    while(last-first>1)\n        pop_heap(first,last--,comp);','    while(last-first>2)\n        pop_heap(first,last--,comp);',C),
+('00cbb9d0','largest not kept','void FABLE_STLP_FASTCALL __pop_heap(_RandomAccessIterator first,_RandomAccessIterator last,_RandomAccessIterator result,\n                                    _Tp val,_Compare comp,_Distance*) {\n    *result=*first;','void FABLE_STLP_FASTCALL __pop_heap(_RandomAccessIterator first,_RandomAccessIterator last,_RandomAccessIterator result,\n                                    _Tp val,_Compare comp,_Distance*) {\n    *result=val;',C),
+('00cbdef0','half the depth','__lg(__last-__first)*2,__comp);\n        __final_insertion_sort(__first,__last,__comp);\n    }\n}\n#endif\n','__lg(__last-__first),__comp);\n        __final_insertion_sort(__first,__last,__comp);\n    }\n}\n#endif\n',C),
+('00cba190','upper bound','if(Compare(middle->first,key)) { first=middle+1; count-=half+1; }\n#else\n        if(middle->first<key) { first=middle+1; count-=half+1; }\n#endif\n        else count=half;\n    }\n    return first;\n}\n#endif','if(!Compare(key,middle->first)) { first=middle+1; count-=half+1; }\n#else\n        if(middle->first<key) { first=middle+1; count-=half+1; }\n#endif\n        else count=half;\n    }\n    return first;\n}\n#endif',M),
+('00cbd5d0','not marked','void Insert(const K& key,const V& value) { this->push_back(value_type(key,value)); Dirty=true;','void Insert(const K& key,const V& value) { this->push_back(value_type(key,value));',M)]
+for a in ('00cbdfd0','00cbdff0'): V+=[(a,'mark kept','Dirty=false; }   // 0x004EBACE','}   // 0x004EBACE',M),(a,'not sorted','void Sort() { std::sort(this->begin(),this->end(),Compare); Dirty=false; }   // 0x004EBACE','void Sort() { Dirty=false; }   // 0x004EBACE',M)]
+for a in ('00cbe010','00cbe030'): V+=[(a,'always','#ifndef FABLE_RETAIL_CVECTORMAP_INSERT   // that opt-in\'s Update is the same body with Sort written out\n    void Update() { if(Dirty) Sort(); }','#ifndef FABLE_RETAIL_CVECTORMAP_INSERT   // that opt-in\'s Update is the same body with Sort written out\n    void Update() { Sort(); }',M)]
+
+B='engine/NCameraModes_CPhysicsForceModelBase.h'
+V+=[('008faf70','five at ten',' potential[i] += 5.0f /',' potential[i] += 10.0f /'),('008faf70','nearer things only','things, position, 50.0f','things, position, 5.0f'),('008faf70','all things kept','    things.remove_if(std::not1(CGetThingsWithCollisionMesh()));\n',''),
+('008fc050','axes swapped','                    + UnitSet[2] * scale * ((GFCos(phi)))','                    + UnitSet[1] * scale * ((GFCos(phi)))',B),('008fc050','oldest kept','                    points_list.pop_front();\n                // Bracket','                    ;\n                // Bracket',B),
+('00aeaab0','next one','return *PMeshDataBank;','return *(const CMeshDataBank*)((const char*)PMeshDataBank + 4);'),
+('008faa80','own height','push_back(C3DVector(focal.X, focal.Y, position.Z))','push_back(C3DVector(focal.X, focal.Y, focal.Z))'),('008faa80','weaker','+= 50.0f /','+= 5.0f /'),
+('008fc430','axes swapped','centre + UnitSet[2] * radius','centre + UnitSet[1] * radius',B),('008fc430','oldest kept','            if (ring.size() == (unsigned long)count)\n                ring.pop_front();','            if (ring.size() == (unsigned long)count)\n                ;',B),('008fc430','first ring','            --it;\n            std::list<C3DVector>& ring','            it = points.SmartPointList.begin();\n            std::list<C3DVector>& ring',B)]
+V+=[('0096a7a0','one later','if (NumHits >= def','if (NumHits > def'),('0096a7a0','count kept','            NumHits = 0;\n',''),('0096a7a0','no stamp','        FrameOfLastHit = GetWorld().GetFrame();\n',''),('0096a7a0','centre kept','            PArenaCentre = CIntelligentPointer<CThing>(arenaCentre);\n','')]

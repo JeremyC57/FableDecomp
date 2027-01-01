@@ -1,0 +1,13 @@
+changed ['CDecal.h', 'CGameCameraManager.h', 'CParticleSystem.h']
+headers 10 -> 10 levels 3 rows within 3 levels 318 any depth 318 missed 0
+Files /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED2/hdLEFT1/old/engine/CDecal.h and /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED2/hdLEFT1/new/engine/CDecal.h differ
+Files /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED2/hdLEFT1/old/engine/CGameCameraManager.h and /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED2/hdLEFT1/new/engine/CGameCameraManager.h differ
+Files /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED2/hdLEFT1/old/engine/CParticleSystem.h and /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED2/hdLEFT1/new/engine/CParticleSystem.h differ
+rows checked 0 -> differing lines in /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED2/hdLEFT1/EQ_missed.tsv
+differ: 0
+with the marker: 0 rows, 0 lines
+{}
+none 0 err 0 none and err 0
+[]
+[]
+HDPROOF LEFT1 END

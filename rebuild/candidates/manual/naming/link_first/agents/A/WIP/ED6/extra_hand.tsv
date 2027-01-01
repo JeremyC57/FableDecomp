@@ -3,3 +3,7 @@
 12C	01214a30	__ehhandler$?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ	__ehhandler$?CheckFrameStreamer@CInstance@@QAEJXZ	01214a40
 12C	01214a38	__ehhandler$?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ	__ehhandler$?CheckFrameStreamer@CInstance@@QAEJXZ	01214a40
 12C	01216750	__ehhandler$?ClassifyAudioExtension@CString_00c73a00@@QBEJXZ	__ehhandler$?ClassifyAudioExtension@@YIJABVCString@@@Z	01216758
+LEFT1	005beb57	?g_mapEdgeZ@@3MB	__real@424c0000	01253d40
+LEFT1	00b314e0	?g_DegreesPerTurn@@3MB	__real@43b40000	01238020
+LEFT1	00b314e0	?g_TurnsPerDegree@@3MB	__real@3b360b61	01238e00
+LEFT1	00b314e0	?g_TwoPi@@3MB	__real@40c90fdb	0128f608

@@ -1,0 +1,8 @@
+thin rows ['0041cfb2\t0041db84', '00698b20\t00698b50', '00829d20\t0082be60', '0092ace0\t0092a8a0', '00ab4690\t00ab3b10', '00ad92e0\t00ad9f10', '00af56e0\t00af5090', '00af5770\t00af5430', '00af7b00\t00af5090', '00af7c10\t00af5430', '00af7c50\t00af5430', '00b7f0f0\t00b76bc0', '00b83d20\t00b81cf0', '00f39d10\t00f38990']
+trial kit: 6 own names change
+ M rebuild/include/engine/CDecal.h
+ M rebuild/include/engine/CGameCameraManager.h
+new-self definers (N4_TOOLS3): 3 landed objects outside the kit define 2 of the 10 new selves (orphan cache census)
+strong-definition pre-check: 48 row objects, 239 self hits compiled, 0 clashes, 17 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 8 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 14 new selves (0 homes define no copy, 0 anonymous-namespace), 663 candidate objects read (16 landed compiled, 0 not compilable), 22 define the self: 22 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)

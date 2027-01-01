@@ -1,0 +1,58 @@
+00af56e0 not cleared FAIL with object 
+00af5770 not deleted FAIL with object 
+00a8d8c0 deleter not called FAIL with object 
+00af5770 number kept FAIL with object 
+00af56e0 number kept FAIL with object 
+005bb4e6 room FAIL with object 
+00a8d8c0 not the last FAIL with object 
+00406880 other member FAIL with object 
+00829d20 other height FAIL with object 
+0041cfb2 empty text taken FAIL alone 
+0041cfb2 frontend not asked FAIL alone 
+0092ace0 other angle FAIL with object 
+00829d20 maps swapped FAIL with object 
+00698b20 other thing FAIL alone 
+00b7f0f0 bones swapped FAIL with object 
+00b7f0f0 other colour FAIL with object 
+0092ace0 not one step before FAIL with object 
+0092ace0 walks on FAIL with object 
+00b7f0f0 other light FAIL with object 
+00829d20 edge taken FAIL with object 
+0092ace0 result swapped FAIL with object 
+005154c0 not the last FAIL with object 
+00517500 always at the front FAIL with object 
+0051acf0 rest not looked at FAIL with object 
+00698b50 dead too FAIL alone 
+007fba20 dead too FAIL with object 
+0082be60 edge taken FAIL with object 
+0092a8a0 other angle FAIL with object 
+00ab3b10 one array kept FAIL with object 
+00af5430 all things told FAIL with object 
+00b314e0 script goes on FAIL with object 
+00b76bc0 other colour FAIL with object 
+00c25f40 silence kept FAIL with object 
+005beb57 other height FAIL with object 
+00af5090 all things told FAIL with object 
+005154c0 smaller first FAIL with object 
+00517500 first wrong FAIL with object 
+0051acf0 not sorted FAIL with object 
+00698b50 pending too FAIL alone 
+007fba20 kraken hurt FAIL with object 
+0082be60 other height FAIL with object 
+00af5430 one group FAIL with object 
+00b314e0 degrees FAIL with object 
+00c25f40 full at once FAIL with object 
+005beb57 height not asked FAIL with object 
+00af5090 one group FAIL with object 
+00517500 smaller first FAIL with object 
+0051acf0 one place less FAIL with object 
+00698b50 camera before FAIL alone 
+007fba20 at the front FAIL with object 
+0082be60 other y FAIL with object 
+00b314e0 second angle always FAIL with object 
+00c25f40 up by the other step FAIL with object 
+00698b50 other sound FAIL alone 
+0082be60 layer swapped FAIL with object 
+00b314e0 window wrong FAIL with object 
+00c25f40 other turn FAIL with object 
+00c25f40 other turn back FAIL with object 

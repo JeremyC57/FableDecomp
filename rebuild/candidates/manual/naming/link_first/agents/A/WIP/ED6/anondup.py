@@ -40,6 +40,9 @@ L=out; drop=set(); open(d+'DESCRIPTIVE.tsv','w',encoding='latin1').write('\n'.jo
 L=[l for l in L if l not in drop]; done={l.split('\t')[1] for l in L[1:] if l.count('\t')>1}
 H={l.split('\t')[0]:l.rstrip('\n').split('\t') for l in open(W+'rebuild/oracles/descriptive_names.tsv',encoding='latin1') if l.count('\t')>1}
 new={a:l.rstrip('\n').split('the compiled name of the row is ')[-1] for a,l in lab.items() if 'the compiled name of the row is ' in l}
+for l in open(S+'/lanes/ED2/n1/ADDR.tsv',encoding='latin1'):      # data addresses of the part
+    q=l.rstrip('\n').split('\t')
+    if q[-1]=='C_ONE_'+PART and q[0]>='01230000' and '?A0x' not in q[2]: new.setdefault(q[0],q[2])
 cand={a:n for a,n in new.items() if a in H and H[a][1]!=n and a not in done}
 sets={}
 for f,p in (('ego_r','egor_pdb_names.tsv'),('fablewin','fablewin_pdb_names.tsv'),('ego_d','egod_carved_names.tsv')):

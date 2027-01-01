@@ -1,0 +1,91 @@
+## 88 bytes 68 objects; used: 004112a0 00419880 004a0d90 004afe20 004caa00 004fdcb0 004fe630 00501d30 00507c30 005a4cdd 005a5b31 005a94bd 005ac10e 006238a0 00648820 0064a9c8 00677970 00678760 006a5d90 006c9490 007c0ad0 007d2cc0 008315c0 00837570 00837e40 0083c2d0 0083d990 00870e00 00870fc0 00871290 009acee0 009ae7c0 009af1e0 009badd0 009e81e0 009e84d0 009e8c10 00aad650 | sel [2] | unused: 004115a0 00463334 006251c0 00625440 00cbf7fe 00cbf9de 00d91320 00d93c30 00dcdf60 00def760 00e01900 00e2e520 00e2ec30 00e32080 00e39140 00e3ac70 00e4fa20 00e50910 00e569d0 00e5f2b0 00e6a000 00e7fd50 00e9cb20 00ec2240 00edbd80 00ee07e0 00ee2a80 00f058d0 00f08590 00f1a990
+   0 mov edx, dword ptr [esp + 4] 
+   4 push esi 
+   5 mov esi, dword ptr [ecx] 
+   7 sub esi, edx 
+   9 lea esp, [esp] 
+   10 mov al, byte ptr [esi + edx] 
+   13 test al, al 
+   15 jne 0x1c 
+   17 cmp byte ptr [edx], 0 
+   1a je 0x27 
+   1c mov cl, byte ptr [edx] 
+   1e cmp al, cl 
+   20 jl 0x36 
+   22 jg 0x46 
+   24 inc edx 
+   25 jmp 0x10 
+   27 xor eax, eax 
+   29 xor ecx, ecx 
+   2b test eax, eax 
+   2d sete cl 
+   30 mov al, cl 
+   32 pop esi 
+   33 ret 4 
+   36 or eax, 0xffffffff 
+   39 xor ecx, ecx 
+   3b test eax, eax 
+   3d sete cl 
+   40 mov al, cl 
+   42 pop esi 
+   43 ret 4 
+   46 mov eax, 1 
+   4b xor ecx, ecx 
+   4d test eax, eax 
+   4f sete cl 
+   52 mov al, cl 
+   54 pop esi 
+   55 ret 4 
+## 20 bytes 61 objects; used: 00cbfb7d | sel [2] | unused: 00cfe030 00d13580 00d151d0 00d1d7d0 00d1e3e0 00daf080 00db97a0 00dbb310 00dcd1d0 00ddb570 00ddc6c0 00dde7f0 00df2310 00df2a40 00df6010 00df9b80 00dfc320 00dfe0f0 00e04bd0 00e06440 00e07640 00e1fcf0 00e1fef0 00e3bb70 00e3eb10 00e40e80 00e44ea0 00e46d30 00e57020 00e58d40 00e5b3b0 00e5e240 00e5e5a0 00e693f0 00e6a0b0 00e6b750 00e7c8e0 00e80f10 00e83230 00e87030 00e8ef80 00ea0090 00eb9980 00ebcf70 00ec
+   0 mov edx, dword ptr [esp + 4] 
+   4 mov ecx, dword ptr [ecx] 
+   6 call 0xb ?Compare@?$CBasicString@D@@KIJPBD0@Z
+   b neg eax 
+   d sbb al, al 
+   f inc al 
+   11 ret 4 
+## 19 bytes 9 objects; used: 005a04f7 | sel [2] | unused: 005c2118 006159a0 00615e70 00d1eb80 00e0a510 00e2b090 00e36d50 00e8bef0
+   0 mov edx, dword ptr [esp + 4] 
+   4 mov ecx, dword ptr [ecx] 
+   6 call 0xb ?Compare@?$CBasicString@D@@KIJPBD0@Z
+   b neg eax 
+   d sbb eax, eax 
+   f inc eax 
+   10 ret 4 
+## 52 bytes 2 objects; used: - | sel [2] | unused: 00475026 0047550f
+   0 push ebp 
+   1 mov ebp, esp 
+   3 mov eax, dword ptr [ecx] 
+   5 test eax, eax 
+   7 jne 0x21 
+   9 push esi 
+   a mov esi, dword ptr [ebp + 8] 
+   d xor ecx, ecx 
+   f push edi 
+   10 inc ecx 
+   11 xor eax, eax 
+   13 mov edi, 0 ??_C@_00CNPNBAHC@?$AA@
+   18 repe cmpsb byte ptr [esi], byte ptr es:[edi] 
+   1a pop edi 
+   1b sete al 
+   1e pop esi 
+   1f jmp 0x30 
+   21 mov edx, dword ptr [ebp + 8] 
+   24 mov ecx, dword ptr [eax] 
+   26 call 0x2b ?Compare@?$CBasicString@D@@KIJPBD0@Z
+   2b neg eax 
+   2d sbb eax, eax 
+   2f inc eax 
+   30 pop ebp 
+   31 ret 4 
+## 22 bytes 2 objects; used: 0065a075 | sel [2] | unused: 00580194
+   0 push ebp 
+   1 mov ebp, esp 
+   3 mov edx, dword ptr [ebp + 8] 
+   6 mov ecx, dword ptr [ecx] 
+   8 call 0xd ?Compare@?$CBasicString@D@@KIJPBD0@Z
+   d neg eax 
+   f sbb eax, eax 
+   11 inc eax 
+   12 pop ebp 
+   13 ret 4 

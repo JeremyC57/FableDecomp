@@ -56,3 +56,12 @@
 00c5a700	GameCODA SDK 2.10 CODAApi.lib has this symbol; one step of the multi-function envelope (pitch and cut-off); CalcParams 0x00C5ACB0 calls it by this name
 00c73a00	descriptive: libpk/IAudioStream.h declares it and CreateDecoderStream 0x00C73AF0 calls it with the string in ecx; libpk is in no PDB (Ego_r, Ego_d, FableWin searched) and in no string or RTTI by this name
 00c59d40	GameCODA SDK 2.10 CODAApi.lib has this symbol; SalBaseVoice.obj of the SDK (CODAApi.lib and OpenAL32.lib) has the 60 bytes of the row under it, equal but for the two relocated fields (TimeToFrames, 0.0f); caller 0x00C59E20
+00cba750	the C++ library function of VC7.1's STLport for the element std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo>; the element is fixed by its 0x18 bytes, the two key words compared first and the same spelling at sort 00cbd370, __linear_insert 00cbb920 and __make_heap 00cbaab0, its neighbours in the address order; FableWin.pdb and Ego_d.pdb have sort_heap for exactly this element; __pop_heap itself stands in none of the three .pdb files (searched byte by byte)
+00cbb9d0	FableWin.pdb and Ego_d.pdb: this spelling, letter by letter (searched byte by byte; not in Ego_r.pdb); the element is the 0x18 byte pair of sort 00cbd370 and __make_heap 00cbaab0
+00cba190	two addresses had one spelling: this one is the non-const form (the caller 00cb8960 CScriptBase::OnScriptedEntityActivated is non-const), 00cba1f0 the const one (landed with QBE). Ego_r.pdb, FableWin.pdb and Ego_d.pdb have LowerBound of this CVectorMap in both forms with the iterator class of another library; with STLport the iterator is the pair pointer, as in the landed spelling of 00cb9840
+00cbd5d0	FableWin.pdb and Ego_d.pdb: this spelling, letter by letter (key _K = unsigned __int64)
+00cbdfd0	FableWin.pdb and Ego_d.pdb: this spelling, letter by letter (key _K = unsigned __int64)
+00cbe010	FableWin.pdb and Ego_d.pdb: this spelling, letter by letter (key _K = unsigned __int64)
+00cbdff0	FableWin.pdb and Ego_d.pdb: this spelling, letter by letter (key CCharString)
+00cbe030	FableWin.pdb and Ego_d.pdb: this spelling, letter by letter (key CCharString); called by CScriptBase::PostAddScriptedEntities 00cb8930 on EntityScriptBindings
+008faa80	Ego_r.pdb, FableWin.pdb and Ego_d.pdb: this spelling, public and virtual (UAE), as in the two derived classes
