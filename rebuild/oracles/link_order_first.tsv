@@ -7889,7 +7889,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00b48be0	012246e0	??0?$CDynamicObjectHeap@$0M@$0BA@@@QAE@_N@Z	same	False
 00b48cb0	01224730	??0?$CDynamicObjectHeap@$0EI@$0BA@@@QAE@_N@Z	same	False
 00b48d80	01224780	??0?$CDynamicObjectHeap@$0DI@$0BA@@@QAE@_N@Z	same	False
-00b66c10	00ba48f0	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z	differs	False
+00b66c10	00ba5260	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z	differs	False
 00b6b610	00b6c050	??$__copy@PAVCVertexShader@@PAV1@H@std@@YIPAVCVertexShader@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	same	True
 00b6c120	00b73760	?_M_insert_overflow@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@IAEXPAVCVertexShader@@ABV3@ABU__false_type@2@I_N@Z	same	True
 00b7edf0	00b7fa20	?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z	same	True

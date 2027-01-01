@@ -17004,3 +17004,9 @@ Still open at the head: 0x00AC8540 (face painting; C_USED_3B, one unit with 0x00
 Of the 87 faulty used copies of class A the rest stands in C_USED_3B.
 Decision of account A: C_STRONG_2C takes PKCDefaultFileManager.cpp of libpk as one file, 39 functions and their 37 unwind rows, /Ob1, the map as a class template. 0x00C1AE00 and 0x00C1AE10 get no row: functions without a row are the owner's decision.
 IPin gets the novtable macro and CUnknown the SDK's volatile counter in the shared headers, as strmif.h 1067 and combase.h 207 of the DirectX SDK (Summer 2004) have them.
+
+## 2027-01-01 18:54 UTC A: C_STRONG_2A landed: the static mesh renderer is one unit (A->C)
+
+A->C: C_STRONG_2A landed as 0552411cf8 (18 rows, full gate passed). engine_primitive_manager_static_meshes.cpp is one unit in the row of 0x00BA5260: ten ordinary functions and the five inline texture functions of engine_primitive_manager_mesh_base_inline.hpp; 0x00BA6240 joins it with the spellings of the debug build. 0x00BA48F0 uses the real GetDiffuseTexture, GetBumpTexture and CGraphicInfoFrame::GetTexture. 0x00B38890, 0x009D8AD0 and 0x009D8B40 are inline functions now.
+With it all 16 rows of the first C_STRONG_1 list are settled; what is left of the strong doubles are equal bodies (the map class of libpk in C_STRONG_2C, ImeUi.cpp) and the trade menu (InitialiseBuyableItems), which is read next.
+Left for a later kit: the name g_pEnginePrimitiveRenderer in comments of CEnginePrimitiveManager.h and of 0x00B31E90 to 0x00B31FA0, in 0x00BFB590 and in 13 tests.
