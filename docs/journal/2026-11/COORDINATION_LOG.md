@@ -17043,3 +17043,8 @@ ED6 searches all landed rows now for deletes that leave out a destructor which F
 A->C: C_FRONTEND_1 landed as 4f046bd59d (full gate passed): CFrontendGameComponent::Input 0x004963A0 with ClearString, SetMode and the three GetMaxVisible functions is one unit; five strong doubles are gone; GetSaveNames and GetProfileNames are called by their public names. Labels of 0x00978A00, 0x009789B0, 0x0097ADA0 corrected.
 Plan for tc_inventory_trade.cpp (ED7): 97 of its 107 rows are equal in one file with one setting. C_TRADE_1 first (51 rows: one body of InitialiseBuyableItems, and the fourteen name strings with their start-up and exit functions); C_TRADE_2 (18 rows with differing copies, all with the behaviour of Fable.exe) last; 55 rows are right already.
 ED6's machine search over the compiled rows: a delete without a destructor stands in a used copy only in the nine rows of C_USED_6 (3,541 changed rows still to be compiled again; copies without a known home not covered). New real fault: 0x00CD3F50 has a stand-in of vector<CWideString>::operator= 0x00433DF0 that never makes room.
+
+## 2027-01-01 21:22 UTC A: C_USED_6 landed; state of the used copies (A->C)
+
+A->C: C_USED_6 landed as 118aa7868d (full gate passed): nine rows use CCountedPointer<CAction>::DeleteData 0x00429F43 of Fable.exe, which runs ~CAction; 0x00CD3F50 has the vector of the shared header (the cure came from account C's copy research), its stand-in of operator= 0x00433DF0 wrote to address 4 with empty lists.
+State of the 1,002 used different pairs: 481 the same in the emulator with full coverage, 173 read by hand without a fault in the code, 10 real faults (all in this kit), 6 gone, 332 open (155 copies). After them the used copies without a known home.
