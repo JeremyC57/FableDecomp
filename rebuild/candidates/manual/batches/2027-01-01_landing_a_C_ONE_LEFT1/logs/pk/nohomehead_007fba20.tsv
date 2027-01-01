@@ -1,0 +1,7 @@
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+?GetTCDriver@CThing@@QAE_NPAPAUCExplosionDriver@@@Z
+?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+?begin@CThingPointerList@@QBEPAUSThingPointerNode@@XZ
+?end@CThingPointerList@@QBEPAUSThingPointerNode@@XZ
+?insert@CThingPointerList@@QAEPAUSThingPointerNode@@PAU2@ABV?$CIntelligentPointer@VCThing@@@@@Z
+?push_back@CThingPointerList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z

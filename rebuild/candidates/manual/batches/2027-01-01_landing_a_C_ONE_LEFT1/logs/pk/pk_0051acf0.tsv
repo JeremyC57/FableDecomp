@@ -1,0 +1,10 @@
+# leaf ??$__partial_sort@PAPAVCThingBuilding@@PAV1@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@000VCIsHouseLargerThan@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ
+EQ	EQ	0050c060	b,c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCSimBuildingDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__distance_type@PAVCThingBuilding@@@std@@YAPAHABQAPAVCThingBuilding@@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__pop_heap@PAPAVCThingBuilding@@PAV1@VCIsHouseLargerThan@@H@std@@YAXPAPAVCThingBuilding@@00PAV1@VCIsHouseLargerThan@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__value_type@PAVCThingBuilding@@@std@@YAPAPAVCThingBuilding@@ABQAPAV1@@Z
+EQ	EQ	0050f890	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCSimBuildingDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$make_heap@PAPAVCThingBuilding@@VCIsHouseLargerThan@@@std@@YAXPAPAVCThingBuilding@@0VCIsHouseLargerThan@@@Z
+EQ	EQ	00512410	a,b,c	pickany	292	292	y	y	??RCIsHouseLargerThan@@QBE_NPBVCThingBuilding@@0@Z

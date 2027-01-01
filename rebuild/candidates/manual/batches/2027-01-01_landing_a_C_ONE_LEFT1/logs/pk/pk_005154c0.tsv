@@ -1,0 +1,7 @@
+# leaf ??$__unguarded_insertion_sort_aux@PAPAVCThingBuilding@@PAV1@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@00VCIsHouseLargerThan@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ
+EQ	EQ	0050c060	b,c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCSimBuildingDef@@@@QAEXXZ
+EQ	EQ	0050f890	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCSimBuildingDef@@@@QAE@XZ
+EQ	EQ	00512410	a,b,c	pickany	292	292	y	y	??RCIsHouseLargerThan@@QBE_NPBVCThingBuilding@@0@Z
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	??$__unguarded_linear_insert@PAPAVCThingBuilding@@PAV1@VCIsHouseLargerThan@@@std@@YAXPAPAVCThingBuilding@@PAV1@VCIsHouseLargerThan@@@Z

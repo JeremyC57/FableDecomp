@@ -187,6 +187,4 @@
 #include "engine/CMap.h"
 #include "engine/CGraphicDataBank.h"
 using namespace NUISystem;
-extern const float g_mapEdgeZ;
-extern const float g_mapEdgeY;
 template CThing ** __fastcall std::__find<CThing **, CThingAICreature *>(CThing **, CThing **, CThingAICreature *const &, std::random_access_iterator_tag const &);

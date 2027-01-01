@@ -1,0 +1,11 @@
+??$__copy@PAV?$CCountedPointer@VCScopedMemoryHandle@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCScopedMemoryHandle@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??1CDecal@NParticleEngine@@QAE@XZ
+??_GCSurfaceCompositor@@UAEPAXI@Z
+??_GCVertexShaderInput@@UAEPAXI@Z
+?ClearAll@CDecal@NParticleEngine@@QAEXXZ
+?ClearAll@CParticle@NParticleEngine@@QAEXXZ
+?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ
+?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ
+?PlayCameraSoundThroughObservedThing@CGameCameraManager@@QBEXABVCCharString@@@Z
+?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+?_M_insert_overflow@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@IAEXPAW4EClothingSuitPart@@ABW43@ABU__false_type@2@I_N@Z

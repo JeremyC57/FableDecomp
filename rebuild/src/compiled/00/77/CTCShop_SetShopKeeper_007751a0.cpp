@@ -74,7 +74,8 @@ class CTCShop { public:
     CIntelligentPointer<CThingCreatureBase> PShopKeeper;   // +0x10
     bool IsPermanentlyStocked() const;              // 0x007721A0
     void StockDisplay();                            // 0x00774C60
-    void SetStockState(long state);                 // 0x00773C00
+    enum ESTOCK_STATE { STOCKED_YES, STOCKED_NO, STOCKED_DONTKNOW };
+    void SetStockState(ESTOCK_STATE state);                 // 0x00773C00
     void RemoveStockItemsFromShop();                // 0x00773E10
     void SetWorkplaceLocked(bool locked);
     void SetShopKeeper(CThingCreatureBase* keeper);
@@ -102,7 +103,7 @@ void CTCShop::SetShopKeeper(CThingCreatureBase* keeper)
         if (IsPermanentlyStocked()) {
             StockDisplay();
             if (PShopKeeper == ParentThing || ParentThing->HasTC(TCI_TAVERN))
-                SetStockState(0);
+                SetStockState(STOCKED_YES);
         }
         CThing* workplace = PShopKeeper.Get()->GetPWorkplace();
         if (workplace && !(workplace->m_flags91 & 1) && !workplace->HasTC(TCI_TAVERN)) {

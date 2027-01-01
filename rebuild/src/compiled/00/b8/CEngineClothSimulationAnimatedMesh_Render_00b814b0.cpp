@@ -142,7 +142,7 @@ class CEnginePrimitiveRenderer { public:
 namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }   // 0x01436E80 (the engine's primitive-renderer component; Codex name fix 2026-11-10)
 
 class CEngineSimulationManager : public CEngineSimulationManagerLayout { };
-extern CEngineSimulationManager* g_pEngineSimulationManager;       // 0x01436E68
+namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; }   // 0x01436E68
 extern CEngineCamera* g_pEngineCamera;                             // 0x01436EA0
 inline const C3DVector& PeekCameraPos(const CEngineCamera* camera)
 {
@@ -176,7 +176,7 @@ __declspec(noinline) float CEngineClothSimulationMeshBase::CalculateFadeOut(cons
 {
     float fade = 0.0f;
     float distance = (position - PeekCameraPos(g_pEngineCamera)).GetMagnitude();
-    const CEngineSimulationManager* manager = g_pEngineSimulationManager;
+    const CEngineSimulationManager* manager = NEngineInternal::GPSimulationManager;
     float fadeBegin = manager->SimFadeBegin * manager->Zoom;
     fadeBegin *= manager->SimRadius;
     if (distance > fadeBegin) {

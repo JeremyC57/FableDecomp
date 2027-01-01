@@ -1,0 +1,11 @@
+??0C4DVector@@QAE@ABVCRGBFloatColour@@@Z
+??0C4DVector@@QAE@MMMM@Z
+??0CPreTransposedBoneMatrix@@QAE@XZ
+??0CRGBFloatColour@@QAE@MMMM@Z
+??A?$CArray@VC4DVector@@@@QAEAAVC4DVector@@I@Z
+??D@YA?AVCRGBFloatColour@@ABV0@0@Z
+?GetAsCArray@?$CArray@VC4DVector@@@@QAEPAVC4DVector@@XZ
+?GetZeroSizeArray@?$CArray@VC4DVector@@@@AAEPAVC4DVector@@XZ
+?SetPixelShaderConstant@CShaderRenderManager@@QAEXKABVC4DVector@@@Z
+?front@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEAAVC4DVector@@XZ
+?size@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QBEIXZ

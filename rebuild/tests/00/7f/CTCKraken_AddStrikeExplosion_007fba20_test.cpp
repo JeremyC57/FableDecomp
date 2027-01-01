@@ -1,159 +1,53 @@
-// Behaviour test for 007fba20: src/007fba20.cpp copied verbatim (shared headers expanded inline), callees stubbed below so calls
-// and arguments are observable. CTCKraken::AddStrikeExplosion(CThing* explosion)
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CTCKraken::AddStrikeExplosion(CThing* explosion) -- remembers a tentacle-strike explosion in the explosion list and tells its driver to leave the kraken and every living tentacle unharmed
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007FBA20, length 224 bytes (`ret 4`, + int3 padding); speed TU (no frame pointer).
-// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, SetPItem @ 0x00A01B90, GetPItem @ 0x00A01B50 and
-// ~CBaseIntelligentPointer @ 0x00A01C10 (CIntelligentPointer<CThing> vtable 0x01238C6C), malloc @ 0x00BFEA0E (the STLport list node),
-// CExplosionDriver::AddExcludedThing(CThing*) @ 0x0080CBF0.
-// Layout: retail CTCKraken ParentThing +0x04, ExplosionList +0x30 and Tentacles +0x44 (PDB +0x30/+0x4C: 4-byte list heads; node
-// {next, prev, CIntelligentPointer}, 16 bytes). CThing: components bitset +0x20, PTCDriver +0x5C (PDB +0x6C), Dead = +0x91 bit 0.
-// Shape: the explosion is wrapped in a local intelligent pointer (base ctor, vtable, SetPItem) that push_back copies into the
-// malloc'd node (the placement-new null test, GetPItem on the source) and links before the header; the driver is the thing's
-// driver comes from the landed GetTCDriver out-pointer template (0x00750DD0 shape: interface 0x41 -> the cached driver, the bitset
-// test folds to `test [thing+28h],2`) and is not tested: the uninitialised out word shares the dead `explosion` argument slot, so
-// the absent arm reads `[esp+1Ch]` and `this` stays in ebp (a plain value-returning getter caches the argument in ebp instead);
-// the tentacle walk re-reads the header every pass and skips empty or dead pointers (two GetPItem calls per live tentacle).
-#include <stddef.h>
-extern "C" void* __cdecl malloc(size_t size);    // 0x00BFEA0E
-inline void* __cdecl operator new(size_t, void* place) { return place; }
-extern "C" int  __cdecl puts(const char* text);    // 0x00BFEAF2
-extern "C" __declspec(noreturn) void __cdecl abort();   // 0x00BFEAEC
-struct CPresenceBits {                             // std::bitset<274>
-    unsigned long words[9];
-    bool test(unsigned long position) const
-    {
-        if (position >= 274) {
-            puts("bitset");
-            abort();
-        }
-        return (words[position >> 5] & (1UL << (position & 31))) != 0;
-    }
-};
-class CThing;
-struct CExplosionDriver {                           // the explosion thing's driver component (interface 0x41)
-    void AddExcludedThing(CThing* thing);          // 0x0080CBF0
-};
-class CThing { public:
-    unsigned char _pad_0x00[0x20];
-    CPresenceBits UsingComponents;                  // +0x20
-    unsigned char _pad_0x44[0x5c - 0x44];
-    CExplosionDriver* PTCDriver;                    // +0x5c
-    unsigned char _pad_0x60[0x91 - 0x60];
-    unsigned char Dead : 1;                         // +0x91 bit 0
-    bool GetTCDriver(CExplosionDriver** out)        // the landed 0x00750DD0 template: interface 0x41 present -> its cached driver
-    {
-        if ((UsingComponents.words[2] & 2) != 0) {
-            *out = PTCDriver;
-            return true;
-        }
-        return false;
-    }
-};
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* PItem;
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-    void SetPItem(CThing* item);                    // 0x00A01B90
-    CThing* GetPItem() const;                       // 0x00A01B50
-};
-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-};
-struct SThingPointerNode {                          // STLport _List_node<CIntelligentPointer<CThing>> (16 bytes)
-    SThingPointerNode*  _M_next;
-    SThingPointerNode*  _M_prev;
-    CIntelligentPointer _M_data;
-};
-struct CThingPointerList {                          // std::list<CIntelligentPointer<CThing>>: the header node
-    SThingPointerNode* _M_node;
-    SThingPointerNode* begin() const { return _M_node->_M_next; }
-    SThingPointerNode* end() const { return _M_node; }
-    SThingPointerNode* insert(SThingPointerNode* position, const CIntelligentPointer& value)
-    {
-        SThingPointerNode* node = (SThingPointerNode*)malloc(sizeof(SThingPointerNode));
-        new (&node->_M_data) CIntelligentPointer(value);
-        SThingPointerNode* prev = position->_M_prev;
-        node->_M_next = position;
-        node->_M_prev = prev;
-        prev->_M_next = node;
-        position->_M_prev = node;
-        return node;
-    }
-    void push_back(const CIntelligentPointer& value) { insert(end(), value); }
-};
-
-class CTCKraken { public:
-    unsigned char     _pad00[0x04];
-    CThing*           ParentThing;                  // +0x04
-    unsigned char     _pad08[0x30 - 0x08];
-    CThingPointerList ExplosionList;                // +0x30
-    unsigned char     _pad34[0x44 - 0x34];
-    CThingPointerList Tentacles;                    // +0x44
-    void AddStrikeExplosion(CThing* explosion);
-};
-void CTCKraken::AddStrikeExplosion(CThing* explosion)
+// Behaviour test for 0x007FBA20 CTCKraken::AddStrikeExplosion: links the row's object. The explosion goes to the end of the list at +0x30; its driver then hears of the kraken and of every living tentacle (+0x44), in this order.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@NewPointer@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@EndPointer@4")
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Get@4")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@Set@12")
+#pragma comment(linker, "/alternatename:?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z=@Immune@12")
+#pragma comment(linker, "/alternatename:@Row@12=?AddStrikeExplosion@CTCKraken@@QAEXPAVCThing@@@Z")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Never() { printf("a function that this row does not call\n"); exit(1); }
+struct Block { char* at; size_t size; bool live; };                   // malloc and free of this program: every block is written down, a wrong free is counted
+static Block g_blocks[4096]; static int g_count, g_wrong; static double g_room[32768], g_first[65536]; static size_t g_used, g_firstUsed; static bool g_on;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    ExplosionList.push_back(CIntelligentPointer(explosion));
-    CExplosionDriver* driver;
-    explosion->GetTCDriver(&driver);
-    driver->AddExcludedThing(ParentThing);
-    for (SThingPointerNode* it = Tentacles.begin(); it != Tentacles.end(); it = it->_M_next) {
-        CIntelligentPointer& tentacle = it->_M_data;
-        if (tentacle.GetPItem() && !tentacle.GetPItem()->Dead)
-            driver->AddExcludedThing(tentacle.GetPItem());
-    }
+    if (!g_on) { char* p = (char*)g_first + g_firstUsed; g_firstUsed += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-
-// ---- stubs and driver ----
-extern "C" void* __cdecl calloc(size_t count, size_t size);
-static int g_ctors = 0, g_dtors = 0;
-CBaseIntelligentPointer::CBaseIntelligentPointer() { PItem = 0; ++g_ctors; }
-CBaseIntelligentPointer::~CBaseIntelligentPointer() { ++g_dtors; }
-void CBaseIntelligentPointer::SetPItem(CThing* item) { PItem = item; }
-CThing* CBaseIntelligentPointer::GetPItem() const { return PItem; }
-void CBaseIntelligentPointer::v00() { }
-void CIntelligentPointer::v00() { }
-static CThing* g_excluded[8]; static CExplosionDriver* g_by[8]; static int g_nExcluded = 0;
-void CExplosionDriver::AddExcludedThing(CThing* thing) { g_by[g_nExcluded] = this; g_excluded[g_nExcluded++] = thing; }
-static SThingPointerNode* NewNode() { return (SThingPointerNode*)calloc(1, sizeof(SThingPointerNode)); }
-static CThing* NewThing() { return (CThing*)calloc(1, 0xa0); }
+extern "C" void __cdecl free(void* p)
+{
+    if (!p || !g_on) return;
+    for (int i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
+}
+static int Live() { int n = 0; for (int i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static void NewHeap() { if (!g_on) setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+struct Pointer { const void* Table; void* Item; }; static int g_pointers;
+extern "C" void* __fastcall NewPointer(Pointer* self) { self->Table = 0; self->Item = 0; ++g_pointers; return self; }
+extern "C" void __fastcall EndPointer(Pointer* self) { WANT(self->Table != 0); self->Item = 0; --g_pointers; }
+struct Node { Node *Next, *Previous; Pointer Thing; };
+extern "C" void* __fastcall Get(const Pointer* self) { return self->Item; }
+extern "C" void __fastcall Set(Pointer* self, int, void* item) { WANT(self->Table != 0); self->Item = item; }
+static char g_driver[4], g_kraken[0x60], g_owner[0x100], g_explosion[0x100], g_things[5][0x100]; static const void* g_immune[8]; static int g_count2;
+extern "C" void __fastcall Immune(void* self, int, void* thing) { WANT(self == g_driver && g_count2 < 8); g_immune[g_count2++] = thing; }
+extern "C" void __fastcall Row(void* self, int, void* explosion);
 int main()
 {
-    CTCKraken* k = (CTCKraken*)calloc(1, sizeof(CTCKraken));
-    CThing* parent = NewThing(); k->ParentThing = parent;
-    SThingPointerNode& eh = *NewNode(); eh._M_next = &eh; eh._M_prev = &eh; k->ExplosionList._M_node = &eh;
-    CThing* t1 = NewThing(); CThing* t2 = NewThing(); CThing* t3 = NewThing();
-    t2->Dead = 1;
-    SThingPointerNode& th = *NewNode(); SThingPointerNode& n1 = *NewNode(); SThingPointerNode& n2 = *NewNode();
-    SThingPointerNode& n3 = *NewNode(); SThingPointerNode& n4 = *NewNode();
-    new (&n1._M_data) CIntelligentPointer(t1); new (&n2._M_data) CIntelligentPointer(t2);
-    new (&n3._M_data) CIntelligentPointer((CThing*)0); new (&n4._M_data) CIntelligentPointer(t3);
-    th._M_next = &n1; n1._M_next = &n2; n2._M_next = &n3; n3._M_next = &n4; n4._M_next = &th;
-    th._M_prev = &n4; n4._M_prev = &n3; n3._M_prev = &n2; n2._M_prev = &n1; n1._M_prev = &th;
-    k->Tentacles._M_node = &th;
-    CThing* explosion = NewThing();
-    CExplosionDriver* driver = (CExplosionDriver*)calloc(1, 16);
-    explosion->UsingComponents.words[2] = 2; explosion->PTCDriver = driver;
-    int before = g_ctors;
-    k->AddStrikeExplosion(explosion);
-    CHECK(eh._M_next != &eh && eh._M_next == eh._M_prev);
-    CHECK(eh._M_next->_M_data.PItem == explosion && eh._M_next->_M_next == &eh && eh._M_next->_M_prev == &eh);
-    CHECK(g_ctors - before == 2 && g_dtors == 1);   // the local and the node copy; the local destroyed
-    CHECK(g_nExcluded == 3);
-    CHECK(g_excluded[0] == parent && g_excluded[1] == t1 && g_excluded[2] == t3);
-    CHECK(g_by[0] == driver && g_by[1] == driver && g_by[2] == driver);
-    CThing* explosion2 = NewThing(); explosion2->UsingComponents.words[2] = 2; explosion2->PTCDriver = driver;
-    k->AddStrikeExplosion(explosion2);   // appended at the back
-    CHECK(eh._M_prev->_M_data.PItem == explosion2 && eh._M_next->_M_data.PItem == explosion && eh._M_next->_M_next == eh._M_prev);
-    CHECK(g_nExcluded == 6);
-    if (fails == 0) printf("007fba20_TEST PASS\n");
-    return fails;
+    for (int tentacles = 0; tentacles < 6; ++tentacles) for (int mask = 0; mask < 1 << 2 * tentacles; mask += tentacles > 3 ? 7 : 1) for (int before = 0; before < 2; ++before) {       // per tentacle: 0 living, 1 dead, 2 and 3 no thing
+        NewHeap(); Node list, limbs, old, limb[5]; int i, n = 1; const void* want[8] = { g_owner }; memset(g_kraken, 0x33, sizeof g_kraken); At<void*>(g_kraken, 4) = g_owner; At<Node*>(g_kraken, 0x30) = &list; At<Node*>(g_kraken, 0x44) = &limbs;
+        list.Next = list.Previous = before ? &old : &list; old.Next = old.Previous = &list; limbs.Next = limbs.Previous = &limbs; memset(g_explosion, 0, 0x100); g_explosion[0x28] = 2; At<void*>(g_explosion, 0x5C) = g_driver;
+        for (i = 0; i < tentacles; ++i) { int kind = mask >> 2 * i & 3; g_things[i][0x91] = (char)(kind == 1 ? 0xFF : 0xFE); limb[i].Thing.Table = &limb; limb[i].Thing.Item = kind < 2 ? g_things[i] : 0; limb[i].Previous = limbs.Previous; limb[i].Next = &limbs; limbs.Previous->Next = limb + i; limbs.Previous = limb + i; if (!kind) want[n++] = g_things[i]; }
+        g_pointers = g_count2 = 0; Row(g_kraken, 0, g_explosion); Node* node = list.Previous;
+        WANT(node != &old && node != &list && node->Next == &list && node->Previous == (before ? &old : &list) && node->Previous->Next == node && node->Thing.Item == g_explosion && node->Thing.Table != 0);
+        WANT(Live() == 1 && g_blocks[0].size == 16 && g_pointers == 1 && g_count2 == n && memcmp(g_immune, want, n * sizeof want[0]) == 0);
+    }
+    printf(g_bad ? "007fba20_TEST FAIL\n" : "007fba20_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

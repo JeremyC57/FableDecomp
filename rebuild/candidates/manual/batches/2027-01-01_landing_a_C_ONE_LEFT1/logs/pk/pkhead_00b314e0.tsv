@@ -1,0 +1,5 @@
+# leaf ?Process@CEngineCamera@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?CrossProduct@@YAXAAVC3DVector@@ABV1@1@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??0CEngineCameraDesc@@QAE@_N@Z

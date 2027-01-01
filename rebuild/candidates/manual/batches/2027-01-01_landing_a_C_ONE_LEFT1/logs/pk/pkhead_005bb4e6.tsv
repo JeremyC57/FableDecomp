@@ -1,0 +1,10 @@
+# leaf ?_M_insert_overflow@SValue04Vector@@QAEXPAUSValue04@@ABU2@ABU__false_type@@K_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+EQ	EQ	005ba146	a	strong	31	31	y	y	?__uninitialized_copy@@YIPAUSValue04@@PBU1@0PAU1@ABU__false_type@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@SValue04Vector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?allocate@SValue04Vector@@SAPAUSValue04@@K@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@SValue04Vector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@SValue04Vector@@QAEXPAUSValue04@@00@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$Max@K@@YAABKABK0@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??$__uninitialized_fill_n@USValue04@@@@YAPAUSValue04@@PAU0@KABU0@ABU__false_type@@@Z

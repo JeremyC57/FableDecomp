@@ -1,0 +1,42 @@
+orphan check: 35 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13106 live self addresses added)
+orphan check: 35 symbols lose their last address
+orphan check: 43480 landed candidate objects
+orphan check: 23 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 8 names no text rule can read, candidates from the symbol cache only: ?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA ?$S1@?P@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4IA ?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A ?lowEndColour@?P@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4VCRGBFloatColour@@A ?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A
+orphan check: preprocessor cache 47733 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 43480 hits (4254 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA: 0 landed objects define or reference it, 0 not cleared
+  ?$S1@?P@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4IA: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PBVCBlockInfo@CVertexGroupBlockOptimiser@@PAV12@@std@@YIPAVCBlockInfo@CVertexGroupBlockOptimiser@@PBV12@0PAV12@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CScriptThingVector@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CCountedPointer@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeBlock_GetAnimFilter@@YIPAVCAnimFilterBase@@PAUCModeBlock@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAUiterator@?$list@PAVCDecal@NParticleEngine@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAV?$_List_iterator@V?$_List_val@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CSurfaceCompositor@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CVertexShaderInput@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Move_CountedPointer_00a8d8c0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingSimDefinition@@@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?PlayCameraSound@CGameCameraManager@@QAEXABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CSurfaceCompositor@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CVertexShaderInput@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetStockState@CTCShop@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ShowErrorMessage@CManager@NUISystem@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@SValue04Vector@@QAEXPAUSValue04@@ABU2@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_copy@@YIPAUSValue04@@PBU1@0PAU1@ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$CRetailList@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_DegreesPerTurn@@3MB: 0 landed objects define or reference it, 0 not cleared
+  ?g_TurnsPerDegree@@3MB: 0 landed objects define or reference it, 0 not cleared
+  ?g_TwoPi@@3MB: 0 landed objects define or reference it, 0 not cleared
+  ?g_mapEdgeZ@@3MB: 0 landed objects define or reference it, 0 not cleared
+  ?g_miniMapEdgeY@@3MB: 0 landed objects define or reference it, 0 not cleared
+  ?g_miniMapEdgeZ@@3MB: 0 landed objects define or reference it, 0 not cleared
+  ?g_pEngineSimulationManager@@3PAVCEngineSimulationManager@@A: 0 landed objects define or reference it, 0 not cleared
+  ?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A: 0 landed objects define or reference it, 0 not cleared
+  ?lowEndColour@?P@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4VCRGBFloatColour@@A: 0 landed objects define or reference it, 0 not cleared
+  ?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A: 0 landed objects define or reference it, 0 not cleared
+  ?lowEndConstant@?P@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4VC4DVector@@A: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CThingPointerList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _kMinusPi: 0 landed objects define or reference it, 0 not cleared
+  _kPi: 0 landed objects define or reference it, 0 not cleared

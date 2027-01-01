@@ -1,17 +1,21 @@
-#include <cstdio>
-#include <cstddef>
-// Behaviour model of CVertexShaderInput::CVertexShaderInput @ 0x00AB3B10.
-class CBaseClass {
-public:  virtual void v00() {} CBaseClass() {} };
-struct SVertexShaderInputState { void* m_pDeclaration; void* m_pStreams; long m_streamCount, m_elementCount, m_stride, m_flags;
-    SVertexShaderInputState() : m_pDeclaration(0), m_pStreams(0), m_streamCount(0), m_elementCount(0), m_stride(0), m_flags(0) {} };
-class CVertexShaderInput : public CBaseClass { public: SVertexShaderInputState m_state; virtual void v00() {} CVertexShaderInput() : CBaseClass(), m_state() {} };
+// Behaviour test for 0x00AB3B10 CVertexShaderInput::CVertexShaderInput: links the row's object. Base class, class table, then both arrays empty (six words from +4).
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@NewBase@4")
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_Never")
+#pragma comment(linker, "/alternatename:??_GCVertexShaderInput@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:@Row@4=??0CVertexShaderInput@@QAE@XZ")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Never() { printf("a function that this row does not call\n"); exit(1); }
+static int g_made; static const int g_base = 0;
+extern "C" void* __fastcall NewBase(void* self) { ++g_made; At<const void*>(self, 0) = &g_base; At<long>(self, 4) = 5; return self; }
+extern "C" void* __fastcall Row(void* self);
 int main()
 {
-    CVertexShaderInput v;
-    bool ok = v.m_state.m_pDeclaration == 0 && v.m_state.m_pStreams == 0 && v.m_state.m_streamCount == 0 && v.m_state.m_elementCount == 0 && v.m_state.m_stride == 0 && v.m_state.m_flags == 0;
-    if (sizeof(void*) == 4) ok = ok && offsetof(CVertexShaderInput, m_state) == 0x4 && offsetof(SVertexShaderInputState, m_flags) == 0x14;
-    if (!ok) { std::printf("00ab3b10_TEST FAIL\n"); return 1; }
-    std::printf("00ab3b10_TEST PASS\n");
-    return 0;
+    long words[9]; memset(words, 0x77, sizeof words); WANT(Row(words) == words && g_made == 1); WANT(words[0] != (long)&g_base && words[0] != 0x77777777); for (int i = 1; i < 7; ++i) WANT(words[i] == 0); WANT(words[7] == 0x77777777 && words[8] == 0x77777777);
+    printf(g_bad ? "00ab3b10_TEST FAIL\n" : "00ab3b10_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

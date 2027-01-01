@@ -1,5 +1,5 @@
 // CInstanceManager::FadeOutAll(float time) -- drop the queued request and ramp the volume of every busy instance to 0 over `time`
-// Leaf: FadeOutAll
+// Leaf: ?FadeOutAll@CInstanceManager@@QAEXM@Z
 // Vendor naming wave V1 (one address, one name): 0x00C3A950 ?SetTarget@CInterpolatedFloat_00c3a950@@QAEXMM@Z (was ?RampTo@CRampedParam@@QAEXMM@Z);
 // NFB7 (2026-12-08, run libpk): respelt ?SetTarget@CInterpolatedFloat@@QAEXMM@Z (the 0x00C3A970 constructor's class; no address suffix).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2D210, length 80 bytes (72 + int3 padding), __fastcall, `ret 4`.
@@ -19,16 +19,13 @@ public:
     {
         float value = m_value;
         if (m_bAngle) {
-            if (value >= kPi)
-                return value - kTwoPi;
-            if (value < kMinusPi)
-                return value + kTwoPi;
+            if (value >= 3.14159265f)
+                return value - 6.28318531f;
+            if (value < -3.14159265f)
+                return value + 6.28318531f;
         }
         return value;
     }
-    static const float kPi;                 // 0x0128F604
-    static const float kTwoPi;              // 0x0128F608
-    static const float kMinusPi;            // 0x012B1EB8
     float         m_value;                  // +0x00 current value
     unsigned char _pad_0x04[0x2c];
     bool          m_bAngle;                 // +0x30 wrap the value into [-pi, pi)

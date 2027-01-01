@@ -1,0 +1,12 @@
+SELECTION_CHANGE 00406880 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ
+SELECTION_CHANGE 005bb4e6 NODUPLICATES -> ANY NOT STATED (template) ?_M_insert_overflow@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@IAEXPAW4EClothingSuitPart@@ABW43@ABU__false_type@2@I_N@Z
+SELECTION_CHANGE 00698b20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?PlayCameraSoundThroughObservedThing@CGameCameraManager@@QBEXABVCCharString@@@Z
+SELECTION_CHANGE 0070c0d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ
+SELECTION_CHANGE 00a8d8c0 NODUPLICATES -> ANY NOT STATED (template) ??$__copy@PAV?$CCountedPointer@VCScopedMemoryHandle@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCScopedMemoryHandle@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 00ab4690 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCVertexShaderInput@@UAEPAXI@Z
+SELECTION_CHANGE 00af7b00 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?ClearAll@CParticle@NParticleEngine@@QAEXXZ
+SELECTION_CHANGE 00af7c10 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CDecal@NParticleEngine@@QAE@XZ
+SELECTION_CHANGE 00af7c50 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?ClearAll@CDecal@NParticleEngine@@QAEXXZ
+SELECTION_CHANGE 00b7f0f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+SELECTION_CHANGE 00f39d10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSurfaceCompositor@@UAEPAXI@Z
+SELECTION_CHANGE summary: 47 rows measured, 36 unchanged, 11 changed, 0 not measured

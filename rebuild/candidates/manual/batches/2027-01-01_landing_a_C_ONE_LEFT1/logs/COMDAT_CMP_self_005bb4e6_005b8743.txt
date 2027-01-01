@@ -1,0 +1,10 @@
+selection	2	2	same
+size	180	180	same
+value	0	0	same
+bytes	c67549bafdab30fe2958562263bbdddb00afbd25	c67549bafdab30fe2958562263bbdddb00afbd25	same
+relocs	4	4	same
+  reloc	+2c	type 20	_malloc
+  reloc	+47	type 20	??$__uninitialized_copy@PAW4EClothingSuitPart@@PAW41@@std@@YIPAW4EClothingSuitPart@@PAW41@00ABU__false_type@0@@Z
+  reloc	+8c	type 20	??$__uninitialized_copy@PAW4EClothingSuitPart@@PAW41@@std@@YIPAW4EClothingSuitPart@@PAW41@00ABU__false_type@0@@Z
+  reloc	+9a	type 20	_free
+IDENTICAL

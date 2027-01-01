@@ -1,5 +1,5 @@
 // Behaviour test for 0x005BEB57 CTCInventoryBase::GetMiniMapGraphic, linked with the row's object: the graphic of the region's map name (+0x28) out of the map of the gui definition (+0x94c), 0 for an unknown one; for the
-// prison courtyard, with a living hero above the edge height, the graphic of the upper courtyard. Every name that is made is destroyed.
+// prison courtyard, with a living hero above the height 51, the graphic of the upper courtyard. Every name that is made is destroyed.
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -24,8 +24,6 @@ static void Give(char* thing, long type, const SComponent* map, int count)
     for (int i = 0; i < count; ++i) { if (!n || out[n - 1].Type < map[i].Type - 1) { out[n].Type = map[i].Type - 1; out[n++].Component = g_wrong; } if (n && out[n - 1].Type == map[i].Type) --n; out[n++] = map[i]; out[n].Type = map[i].Type + 1; out[n++].Component = g_wrong; }
     out[n].Type = 0x7fffffff; out[n].Component = g_wrong; Put(thing, 0x44, out); Put(thing, 0x48, out + n);
 }
-extern "C" { float g_edge = 12.5f; }
-#pragma comment(linker, "/alternatename:?g_mapEdgeZ@@3MB=_g_edge")
 static char g_owner[4], g_def[0x960], g_region[0x40]; static float g_place[3]; static int g_alive;
 static char g_players[4], g_player[4]; static char* g_hero;
 extern "C" const void* __fastcall MainPlayer(const void* players) { Word(players == g_players ? "" : "players?; "); return g_player; }
@@ -58,8 +56,8 @@ int main()
 {
     static const char* const names[3] = { "MINIMAP_PRISONCOURTYARD1", "MINIMAP_PRISONCOURTYARD2", "MINIMAP_OAKVALE" }; Put(g_def, 0x94c, (void*)(g_nodes + 3)); g_held = 3;
     for (int n = 0; n < 3; ++n) { g_nodes[n].Name = names[n]; g_nodes[n].Graphic = 501 + n; }
-    static const struct { const char* Name; int Hero; float Z; unsigned long Want; } cases[9] = { { "MINIMAP_OAKVALE", 0, 20.0f, 503 }, { "MINIMAP_NOWHERE", 0, 20.0f, 0 }, { "MINIMAP_PRISONCOURTYARD1", 0, 20.0f, 502 }, { "MINIMAP_PRISONCOURTYARD1", 0, 12.5f, 501 },
-        { "MINIMAP_PRISONCOURTYARD1", 0, 12.6f, 502 }, { "MINIMAP_PRISONCOURTYARD1", 1, 20.0f, 501 }, { "MINIMAP_PRISONCOURTYARD1", 2, 20.0f, 501 }, { "MINIMAP_PRISONCOURTYARD2", 0, 20.0f, 502 }, { "MINIMAP_PRISONCOURTYARD1", 0, 3.0f, 501 } };
+    static const struct { const char* Name; int Hero; float Z; unsigned long Want; } cases[9] = { { "MINIMAP_OAKVALE", 0, 60.0f, 503 }, { "MINIMAP_NOWHERE", 0, 60.0f, 0 }, { "MINIMAP_PRISONCOURTYARD1", 0, 60.0f, 502 }, { "MINIMAP_PRISONCOURTYARD1", 0, 51.0f, 501 },
+        { "MINIMAP_PRISONCOURTYARD1", 0, 51.1f, 502 }, { "MINIMAP_PRISONCOURTYARD1", 1, 60.0f, 501 }, { "MINIMAP_PRISONCOURTYARD1", 2, 60.0f, 501 }, { "MINIMAP_PRISONCOURTYARD2", 0, 60.0f, 502 }, { "MINIMAP_PRISONCOURTYARD1", 0, 20.0f, 501 } };
     for (int i = 0; i < 9; ++i) {
         Put(g_region, 0x28, cases[i].Name); g_hero = cases[i].Hero == 1 ? 0 : g_thing; g_thing[0x91] = cases[i].Hero == 2; g_place[0] = g_place[1] = 5.0f; g_place[2] = cases[i].Z; g_words[0] = 0; g_alive = 0;
         char want[300]; sprintf(want, "find %s; %s%s", cases[i].Name, i == 1 ? "" : "find MINIMAP_PRISONCOURTYARD1; ", i == 2 || i == 4 ? "find MINIMAP_PRISONCOURTYARD2; " : "");

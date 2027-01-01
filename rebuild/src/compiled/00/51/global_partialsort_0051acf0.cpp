@@ -1,5 +1,5 @@
 // __partial_sort(CThingBuilding** first, CThingBuilding** middle, CThingBuilding** last, CThingBuilding**, CIsHouseLargerThan comp) -- STLport partial_sort core: heap the first part, push every smaller-ordered later element through it, then sort the heap
-// Leaf: ??$__partial_sort@PAPAVCThingBuilding@@
+// Leaf: ??$__partial_sort@PAPAVCThingBuilding@@PAV1@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@000VCIsHouseLargerThan@@@Z
 //
 // Retail 0x0051ACF0, 104 bytes, `ret 0Ch` (first in ecx, middle in edx; last, the _Tp* tag and comp on the stack).
 // Callees: 0x005176D0 __make_heap (`push 0 ; push 0 ; push comp`), 0x00512410 CIsHouseLargerThan::operator() (called
@@ -14,38 +14,22 @@
 //   re-read before every push and `last` takes ebp (108 v 104 bytes).
 // Label: catalog "std_partial_sort_heap" (propagated); STLport spelling __partial_sort.
 #include "fable_compiler.h"
-struct CRefCounted {                           // reference count base at +4 of a def (landed 0x00512410 model)
-    long Count;
-    void DecRef() { --Count; }
-    long GetRefCount() const { return Count; }
-};
-struct CBuildingSimDefinition {
-    virtual void v00();
-    virtual void Destroy();                    // slot 1 (+0x04)
-    CRefCounted Ref;                           // +0x04
-    unsigned char _pad08[0x44 - 0x08];
-    long HouseSize;                            // +0x44
-    FABLE_FORCEINLINE void ReleaseTemporary() { Ref.DecRef(); if (Ref.GetRefCount() == 0) Destroy(); }
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    FABLE_FORCEINLINE ~CDefPointer() { if (Object) { Object->ReleaseTemporary(); Object = 0; } }
-    T* operator->() const { return Object; }
-};
-class CThingBuilding {
-public:
-    CDefPointer<CBuildingSimDefinition> PeekPSimDefinition() const;   // 0x0082D2D0
-};
-
-class CIsHouseLargerThan {
-public:
-    __declspec(noinline) bool operator()(const CThingBuilding* a, const CThingBuilding* b) const   // 0x00512410 (same-TU body)
-    {
-        if (a->PeekPSimDefinition().Object && b->PeekPSimDefinition().Object)
-            return a->PeekPSimDefinition()->HouseSize > b->PeekPSimDefinition()->HouseSize;
-        return false;
-    }
-};
+#define FABLE_RETAIL_CTHINGBUILDING_PEEKSIMDEF
+#define FABLE_RETAIL_CSIMBUILDINGDEF
+#include "engine/CThing.h"
+#include "engine/CSimBuildingDef.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CIsHouseLargerThan.h"
+inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+bool CIsHouseLargerThan::operator()(const CThingBuilding* a, const CThingBuilding* b) const   // 0x00512410
+{
+    if (a->PeekPSimDefinition().Get() && b->PeekPSimDefinition().Get())
+        return a->PeekPSimDefinition()->LiveSpaces > b->PeekPSimDefinition()->LiveSpaces;
+    return false;
+}
 
 namespace std {
 template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>

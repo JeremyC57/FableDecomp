@@ -1,0 +1,36 @@
+moves 33 expected 33
+
+MOVE	00406880	split_fixable	->	agree_pdb	1	?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ
+MOVE	0041db84	split_fixable	->	agree_pdb	1	?ShowErrorMessage@CManager@NUISystem@@QAEXW4ERRORMESSAGE_TYPE@@@Z
+MOVE	004ba4e0	split_fixable	->	agree_pdb	1	?push_back@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z
+MOVE	005ba146	split_unknown	->	agree_descriptive	1	??$__uninitialized_copy@PAW4EClothingSuitPart@@PAW41@@std@@YIPAW4EClothingSuitPart@@PAW41@00ABU__false_type@0@@Z
+MOVE	005bb4e6	split_unknown	->	agree_descriptive	1	?_M_insert_overflow@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@IAEXPAW4EClothingSuitPart@@ABW43@ABU__false_type@2@I_N@Z
+MOVE	00698b20	split_fixable	->	agree_pdb	1	?PlayCameraSoundThroughObservedThing@CGameCameraManager@@QBEXABVCCharString@@@Z
+MOVE	00704580	split_fixable	->	agree_pdb	1	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+MOVE	0070c0d0	split_fixable	->	agree_pdb	1	?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ
+MOVE	00773c00	split_fixable	->	agree_pdb	1	?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z
+MOVE	0082d2d0	split_fixable	->	agree_pdb	1	?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCSimBuildingDef@@@@XZ
+MOVE	008ac970	split_fixable	->	agree_pdb	1	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+MOVE	00a5eb70	split_fixable	->	agree_pdb	1	??1CVertexShaderInput@@UAE@XZ
+MOVE	00a8d8c0	standin	->	agree_descriptive	1	??$__copy@PAV?$CCountedPointer@VCScopedMemoryHandle@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCScopedMemoryHandle@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	00ab4690	rtti_identified	->	agree_pdb	1	??_GCVertexShaderInput@@UAEPAXI@Z
+MOVE	00ada7e0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAVCBlockInfo@CVertexGroupBlockOptimiser@@PAV12@@std@@YIPAVCBlockInfo@CVertexGroupBlockOptimiser@@PAV12@00ABU__false_type@0@@Z
+MOVE	00af5090	split_fixable	->	agree_descriptive	1	?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z
+MOVE	00af5430	split_fixable	->	agree_descriptive	1	?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@@Z
+MOVE	00b2e6c0	split_fixable	->	agree_pdb	1	??1CSurfaceCompositor@@UAE@XZ
+MOVE	00b836e0	split_unknown	->	agree_descriptive	1	?clear@?$_List_base@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@V?$allocator@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@std@@@std@@QAEXXZ
+MOVE	00f25f90	split_fixable	->	agree_pdb	1	??4?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	00f39d10	rtti_identified	->	agree_pdb	1	??_GCSurfaceCompositor@@UAEPAXI@Z
+MOVE	01238020	agree_descriptive	->	agree_std	1	
+MOVE	01238e00	split_unknown	->	agree_std	1	
+MOVE	01253d40	split_unknown	->	agree_std	1	
+MOVE	01272580	agree_descriptive	->	agree_unverified	1	
+MOVE	01272584	agree_descriptive	->	agree_unverified	1	
+MOVE	0128f604	split_unknown	->	agree_std	1	
+MOVE	0128f608	split_unknown	->	agree_std	1	
+MOVE	012b1eb8	split_unknown	->	agree_std	1	
+MOVE	01436e68	split_fixable	->	agree_pdb	1	
+MOVE	01437888	split_unknown	->	agree_pdb	1	
+MOVE	01437898	split_unknown	->	agree_pdb	1	
+MOVE	014378a8	split_unknown	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

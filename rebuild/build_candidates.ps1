@@ -2418,7 +2418,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00406880'
-        Module = 'CModeBlock'
+        Module = 'CUserProfileManager'
         Source = '00/40/CModeBlock_GetAnimFilter_00406880.cpp'
         TestSource = '00/40/CModeBlock_GetAnimFilter_00406880_test.cpp'
         PassPattern = 'CModeBlock_00406880_TEST PASS'
@@ -169355,7 +169355,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a8d8c0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a8/global_MoveCountedPointer00a8d8c0_00a8d8c0.cpp'
         TestSource = '00/a8/global_MoveCountedPointer00a8d8c0_00a8d8c0_test.cpp'
         PassPattern = '00a8d8c0_TEST PASS'
@@ -291858,7 +291858,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bb4e6'
-        Module = 'std::vector<SValue04>'
+        Module = 'std::vector<EClothingSuitPart, std::allocator<EClothingSuitPart>>'
         Source = '00/5b/stdvectorSValue04_Minsertoverflow_005bb4e6.cpp'
         TestSource = '00/5b/stdvectorSValue04_Minsertoverflow_005bb4e6_test.cpp'
         PassPattern = '005bb4e6_TEST PASS'
@@ -369254,6 +369254,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/41/global_GetTextBySymbol_0041cfb2.cpp'
         TestSource = '00/41/global_GetTextBySymbol_0041cfb2_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
         PassPattern = '0041cfb2_TEST PASS'
     }
     [pscustomobject]@{

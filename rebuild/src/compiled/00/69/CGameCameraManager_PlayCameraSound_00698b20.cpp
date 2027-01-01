@@ -1,31 +1,7 @@
-// CGameCameraManager::PlayCameraSoundThroughObservedThing(const CCharString&) const in both PDBs; this row still has its landed name PlayCameraSound
-// Leaf: ?PlayCameraSound@CGameCameraManager@@QAEXABVCCharString@@@Z
+// CGameCameraManager::PlayCameraSoundThroughObservedThing(const CCharString&) const -- play a camera sound on the observed thing, with the sound names of the camera manager definition
+// Leaf: ?PlayCameraSoundThroughObservedThing@CGameCameraManager@@QBEXABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00698B20, length 36 bytes (48 with padding).
-class CCharString;
-class CThing;
-class CBaseObject;
-class CCameraManagerDef;
-
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-template <class T>
-class CDefPointer { public:
-    T* m_pDef;
-    T* Get() const { return m_pDef; }
-};
-
-namespace { void __fastcall PlayCameraSoundThroughObservedThing(const CThing* thing, const CCameraManagerDef& def, const CCharString& sound); }   // 0x00698A30
-
-class CGameCameraManager { public:
-    unsigned char                         _00[0x100];
-    CBaseIntelligentPointer               PObservedThing;   // +0x100 (CIntelligentPointer<CThingGameObject const>)
-    unsigned char                         _108[0x2c];       // +0x108..+0x133
-    CDefPointer<const CCameraManagerDef>  PDef;             // +0x134
-    void PlayCameraSound(const CCharString& sound);
-};
-
-void CGameCameraManager::PlayCameraSound(const CCharString& sound)
-{
-    ::PlayCameraSoundThroughObservedThing((CThing*)PObservedThing.GetPItem(), *PDef.Get(), sound);
-}
+// Name: Ego_r.pdb and FableWin.pdb (game_camera_manager.cpp 158-160).
+// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, the function of the same name in the anonymous namespace 0x00698A30 (fastcall).
+// Option S thin row: the unit is the row of PushUpManualCameraList 0x00698B50, which holds the one body and has it in place; the pick-any copy stands in its object.
+#include "../src/compiled/00/69/CGameCameraManager_PushUpManualCameraList_00698b50.cpp"

@@ -1,0 +1,4 @@
+# leaf ??_ECEngineSimulationManager@@W3AEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$CRetailList@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@@QAE@XZ
+EQ	EQ	00b81cf0	a2,b,c	strong	112	112	n	y	??1CEngineSimulationManager@@UAE@XZ
+EQ	EQ	00b83fa0	b,c	pickany	30	30	n	y	??_GCEngineSimulationManager@@UAEPAXI@Z

@@ -84,11 +84,8 @@ CDefPointer<const CConfigOptionsDefaultsDef> CUserProfileManager::GetConfigOptio
 
 
 
-// Expanded at 0x00409548..0x0040954E. No symbol of this TU binds 0x00406880 (an ICF fold landed as CModeBlock::GetAnimFilter).
-const std::vector<CDisplayModeDesc>& CUserProfileManager::GetDisplayModes() const
-{
-    return DisplayModes;
-}
+// Expanded at 0x0040C960; the function itself is row 0x00406880.
+#include "engine/CUserProfileManager_GetDisplayModes.h"
 
 // 0x00406D90 out of line; expanded here at 0x0040957E..0x004095D2. Graded MATCH against 0x00406D90. Differs from the landed
 // ClampResolution_00406d90 row (unsigned long*, made-up IsModeWiderThan, local CRetailVector): see header / NAME_FIXES.tsv.

@@ -1,0 +1,3 @@
+# leaf ?Update@CFader@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?GetValue@CRampedParam@@QBEMXZ
+EQ	EQ	00c25f00	a,b,c	strong	56	56	y	y	?GetOutput@CFader@@QBEMXZ

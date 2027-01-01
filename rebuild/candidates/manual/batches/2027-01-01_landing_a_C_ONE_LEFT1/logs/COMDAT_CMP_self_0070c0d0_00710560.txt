@@ -1,0 +1,7 @@
+selection	2	2	same
+size	12	12	same
+value	0	0	same
+bytes	9aba12114bb1447d31b0d566ccefdd120a1b5732	9aba12114bb1447d31b0d566ccefdd120a1b5732	same
+relocs	1	1	same
+  reloc	+1	type 6	?PMainGameComponent@CMainGameComponent@@1PAV1@A
+IDENTICAL

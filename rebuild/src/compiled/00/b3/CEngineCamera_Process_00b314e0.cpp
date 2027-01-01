@@ -11,7 +11,7 @@
 // retail +0x218 -- the class is modelled locally. CEngineCameraDesc (Ego_r.pdb, 108 bytes) and CCamera (WorldPosition +0,
 // RHSet {Up +0xc, Forward +0x18}) from the PDB.
 // Shape: the desc's constructor body stores StateValid first; the FOV conversion turns -> degrees -> radians multiplies by
-// the three pooled constants (written as literals VC7.1 folds `* 360 / 360` away, so they are named constants); up and
+// the three pooled constants (see DegreesToRadians below); up and
 // forward are copied with C3DVector's user copy ctor and normalised in the frame; the right axis comes from an inline
 // out-parameter cross product (forward x up), which keeps retail's x87 operand order; the rotation is stored column-wise.
 // Layout (supersedes any local-model note above): engine/CEngineCamera.h now has the retail STLport 4.6 offsets, so the data
@@ -27,13 +27,9 @@ FABLE_FORCEINLINE void CrossProduct(C3DVector& r, const C3DVector& a, const C3DV
     r.Y = a.Z * b.X - a.X * b.Z;
     r.Z = a.X * b.Y - a.Y * b.X;
 }
-// NF41 (2026-11-16): VC7.1 emits the constant products of `fov * a * b * c` as `fmul c ; fmul b ; fmul a` here, so the operands are
-//   written in reverse of retail's fmul order (360 0x01238020, 1/360 0x01238E00, 2*pi 0x0128F608): with the old text the two outer
-//   relocations bound g_TwoPi to 0x01238020 and g_DegreesPerTurn to 0x0128F608 (same bytes); now each name binds its own constant
-//   (g_TwoPi 0x0128F608 as the landed 0x00B4AC10 binds it).
-extern const float g_DegreesPerTurn;                    // 0x01238020 (360.0f)
-extern const float g_TurnsPerDegree;                    // 0x01238E00 (1/360)
-extern const float g_TwoPi;                             // 0x0128F608
+// The angle is given in turns. Written as `fov * 360 * (1/360) * 2 pi` in one expression VC7.1 folds the constants (511 bytes, Fable.exe 535). Retail keeps three products,
+//   360 0x01238020, 1/360 0x01238E00 and 2 pi 0x0128F608, all three constants of the compiler. This function exists expanded only; its name is ours (in no PDB).
+inline float DegreesToRadians(const float& d) { return 6.28318531f * (d * (1.0f / 360.0f)); }
 class C2DBoxF { public: float TLX, TLY, BRX, BRY; };
 // NF386 (2026-11-24): ?GFVBoxToABox@@YIXABVC2DBoxF@@AAV1@@Z (Ego_r.pdb + FableWin.pdb; landed self 0x009E1E70): both by reference.
 void __fastcall GFVBoxToABox(const C2DBoxF& vbox, C2DBoxF& abox);   // 0x009E1E70
@@ -90,9 +86,9 @@ void CEngineCamera::Process(bool flag)
     } else {
         GFVBoxToABox(*GameWindow, desc.Window);
     }
-    desc.HorizontalFOV = GameCamera->GetHorizontalFOV() * g_TwoPi * g_TurnsPerDegree * g_DegreesPerTurn;
+    desc.HorizontalFOV = DegreesToRadians(360.0f * GameCamera->GetHorizontalFOV());
     if (GameCamera->GetFOVFlags() & 2) {
-        desc.VerticalFOV = GameCamera->GetVerticalFOV() * g_TwoPi * g_TurnsPerDegree * g_DegreesPerTurn;
+        desc.VerticalFOV = DegreesToRadians(360.0f * GameCamera->GetVerticalFOV());
         desc.Use2DFOV = true;
     } else {
         desc.VerticalFOV = 0.0f;

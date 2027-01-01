@@ -1,154 +1,59 @@
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-#ifdef _MSC_VER
-#define FASTCALL __fastcall
-#else
-#define FASTCALL
-#endif
-static int g_handleDtors, g_decalDtors, g_nPooled, g_nCleared;
-static void* g_pooled[8]; static void* g_cleared[8];
-namespace NParticleEngine {
-
-template <class T> inline void _Destroy(T* first, T* last)   // STLport range destroy (bounds by value)
+// Behaviour test for 0x00AF5770 CParticleSystem::DeleteAllDecals: links the row's object. Every decal of the list is cleared (its primitive handles ended, its id lists freed), deleted and taken out of the list; the number goes down with each and is 0 at the end.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@NewBase@4")
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@EndBase@4")
+#pragma comment(linker, "/alternatename:??3CDecal@NParticleEngine@@SIXPAX@Z=@Delete_@4")
+#pragma comment(linker, "/alternatename:??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z=_Never")
+#pragma comment(linker, "/alternatename:??_GCEnginePrimitiveHandle@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:?Delete@CDecal@NParticleEngine@@UAEXXZ=_Never")
+#pragma comment(linker, "/alternatename:@Row@4=?DeleteAllDecals@CParticleSystem@NParticleEngine@@QAEXXZ")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Never() { printf("a function that this row does not call\n"); exit(1); }
+struct Block { char* at; size_t size; bool live; };                   // malloc and free of this program: every block is written down, a wrong free is counted
+static Block g_blocks[4096]; static int g_count, g_wrong; static double g_room[32768], g_first[65536]; static size_t g_used, g_firstUsed; static bool g_on;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    for (; first != last; ++first)
-        first->~T();
+    if (!g_on) { char* p = (char*)g_first + g_firstUsed; g_firstUsed += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-
-template <class T> struct vector {             // STLport vector, 12 bytes
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    ~vector()
-    {
-        _Destroy(_M_start, _M_finish);
-        if (_M_start)
-            free(_M_start);
-    }
-};
-
-class CEnginePrimitiveHandle {                 // 8 bytes, polymorphic
-public:
-    virtual ~CEnginePrimitiveHandle() { ++g_handleDtors; }
-    void* Data;
-};
-
-class CDecal {                                 // 0x74 bytes in retail, vtable 0x0129F4FC
-public:
-    virtual void Delete() {}
-    unsigned char                   _body04[0x58];
-    vector<vector<long> >           PrimIDList;        // +0x5c CArray<CArray<long> >
-    vector<CEnginePrimitiveHandle>  ParentHandleList;  // +0x68 CArray<CEnginePrimitiveHandle>
-    ~CDecal() { ++g_decalDtors; }
-    static void FASTCALL operator delete(void* p) { g_pooled[g_nPooled++] = p; }
-};
-
-template <class T> struct list {               // STLport list: the 4-byte node pointer
-    struct _Node { _Node* _M_next; _Node* _M_prev; T _M_data; };
-    struct iterator {
-        _Node* _M_node;
-        T& operator*() const { return _M_node->_M_data; }
-        bool operator!=(const iterator& o) const { return _M_node != o._M_node; }
-    };
-    _Node* _M_node;
-    iterator begin() const { iterator it; it._M_node = _M_node->_M_next; return it; }
-    iterator end() const { iterator it; it._M_node = _M_node; return it; }
-    iterator erase(iterator position)
-    {
-        _Node* next = position._M_node->_M_next;
-        _Node* prev = position._M_node->_M_prev;
-        prev->_M_next = next;
-        next->_M_prev = prev;
-        free(position._M_node);
-        iterator it; it._M_node = next; return it;
-    }
-    void clear()
-    {
-        _Node* cur = _M_node->_M_next;
-        while (cur != _M_node) {
-            _Node* tmp = cur;
-            cur = cur->_M_next;
-            free(tmp);
-        }
-        _M_node->_M_next = _M_node;
-        _M_node->_M_prev = _M_node;
-    }
-};
-
-class CParticle;
-
-class CParticleSystem {
-public:
-    virtual ~CParticleSystem() {}
-    unsigned char           _pad04[0x18];
-    list<CParticle*>        Particles;             // +0x1c
-    list<CDecal*>           Decals;                // +0x20
-    unsigned char           _pad24[0x28];
-    long                    NoActiveDecals;        // +0x4c
-    void ClearDecal(list<CDecal*>::iterator& it);  // 0x00AF5430
-    list<CDecal*>::iterator DeleteDecal(list<CDecal*>::iterator& it)
-    {
-        ClearDecal(it);
-        delete *it;
-        list<CDecal*>::iterator next = Decals.erase(it);
-        --NoActiveDecals;
-        return next;
-    }
-    void DeleteAllDecals();
-};
-
-// Stand-in for the same-TU ClearDecal 0x00AF5430 (it sits just above this function in retail): VC7.1 uses the facts of a
-// callee compiled earlier in the TU, here that ClearDecal only reads the iterator, so the node stays cached in ebx across the
-// call. The real body releases the decal's primitives through *it; this stand-in keeps only that read and an opaque call.
-void ReleaseDecalPrimitives(CParticleSystem* system, CDecal* decal) { (void)system; g_cleared[g_nCleared++] = decal; }
-void CParticleSystem::ClearDecal(list<CDecal*>::iterator& it)
+extern "C" void __cdecl free(void* p)
 {
-    ReleaseDecalPrimitives(this, *it);
+    if (!p || !g_on) return;
+    for (int i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
 }
-
-void CParticleSystem::DeleteAllDecals()
-{
-    list<CDecal*>::iterator it = Decals.begin();
-    while (it != Decals.end())
-        it = DeleteDecal(it);
-    Decals.clear();
-    NoActiveDecals = 0;
-}
-
-} // namespace NParticleEngine
-
-using namespace NParticleEngine;
-typedef list<CDecal*>::_Node Node;
+static int Live() { int n = 0; for (int i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static void NewHeap() { if (!g_on) setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+static int g_bases, g_deleted; extern "C" void* __fastcall NewBase(void* self) { ++g_bases; return self; } extern "C" void __fastcall EndBase(void*) { --g_bases; }
+struct Primitive { void* const* Table; long References; }; struct Handle { const void* Table; Primitive* Item; }; struct List { long *First, *Last, *End; }; struct Node { Node *Next, *Previous; char* Item; };
+static int g_ended, g_cleared, g_gone; static void __fastcall Delete(Primitive* self) { WANT(self->References == 0); ++g_gone; } static void __fastcall Released(Primitive*, int, Handle*) { }
+static void* const g_primitiveTable[4] = { (void*)Never, (void*)Delete, (void*)Never, (void*)Released };
+static void* __fastcall EndHandle(Handle* self, int, unsigned int flags) { WANT(flags == 0); if (self->Item && --self->Item->References == 0) Delete(self->Item); self->Item = 0; ++g_ended; return self; }
+static void* const g_handleTable[1] = { (void*)EndHandle }; static char g_system[0x60]; static char* g_things[4]; static Node* g_list;
+static void __fastcall ClearChild(void*, int, const Handle* parent, long id) { WANT(parent->Item != 0 && id == 40); ++g_cleared; }
+static void* const g_thingTable[1] = { (void*)Never };
+extern "C" void __fastcall Delete_(void* p) { WANT(p == g_things[g_deleted]); ++g_deleted; free(p); }
+extern "C" void __fastcall Row(void* self);
 int main()
 {
-    Node* head = (Node*)std::malloc(sizeof(Node)); head->_M_next = head->_M_prev = head;
-    static unsigned char raw[3][sizeof(CDecal)];
-    CDecal* d[3];
-    for (int i = 0; i < 3; ++i) {
-        d[i] = new (raw[i]) CDecal;
-        d[i]->PrimIDList._M_start = d[i]->PrimIDList._M_finish = d[i]->PrimIDList._M_end_of_storage = 0;
-        d[i]->ParentHandleList._M_start = d[i]->ParentHandleList._M_finish = d[i]->ParentHandleList._M_end_of_storage = 0;
+    static void* table[40]; static void* engine = table; int i, k; for (i = 0; i < 40; ++i) table[i] = (void*)Never; table[30] = (void*)ClearChild;
+    for (int n = 0; n < 5; ++n) for (int mask = 0; mask < 1 << 2 * n; ++mask) for (int counted = 0; counted < 2; ++counted) {            // per thing: 1 an id, 2 a primitive, 3 both; 0 no list
+        NewHeap(); memset(g_system, 0x21, sizeof g_system); Node list, *last = &list; Primitive primitives[4]; int lists = 0, held = 0; list.Next = list.Previous = &list; g_list = &list; At<Node*>(g_system, 0x20) = &list; At<long>(g_system, 0x4C) = counted ? n : 9; At<void*>(g_system, 8) = &engine;
+        for (i = 0; i < n; ++i) {
+            int kind = mask >> 2 * i & 3; Node* node = (Node*)malloc(12); char* thing = g_things[i] = (char*)malloc(0xA0); memset(thing, 0, 0xA0); At<const void*>(thing, 0) = g_thingTable; node->Item = thing; node->Previous = last; node->Next = &list; last->Next = node; list.Previous = last = node;
+            primitives[i].Table = g_primitiveTable; primitives[i].References = 1;
+            if (kind) { ++lists; List* l = (List*)malloc(12); At<List*>(thing, 0x5C) = l; At<List*>(thing, 0x5C + 4) = At<List*>(thing, 0x5C + 8) = l + 1; l->First = (long*)malloc(4); l->First[0] = 40; l->End = l->First + 1; l->Last = l->First + (kind & 1); }
+            if (kind & 2) { ++held; Handle* h = (Handle*)malloc(8); At<Handle*>(thing, 0x68) = h; At<Handle*>(thing, 0x68 + 4) = At<Handle*>(thing, 0x68 + 8) = h + 1; h->Table = g_handleTable; h->Item = primitives + i; }
+        }
+        g_ended = g_cleared = g_gone = g_deleted = g_bases = 0; Row(g_system); int both = 0; for (i = 0; i < n; ++i) both += (mask >> 2 * i & 3) == 3;
+        WANT(list.Next == &list && list.Previous == &list && At<long>(g_system, 0x4C) == 0 && g_deleted == n && Live() == 0 && !g_wrong); WANT(g_gone == held && g_ended == held && g_cleared == both && g_bases == 0);
+        for (k = 0; k < 0x60; ++k) WANT(k >= 8 && k < 12 || k >= 0x20 && k < 0x20 + 4 || k >= 0x4C && k < 0x4C + 4 || g_system[k] == 0x21);
     }
-    /* decal 1 owns two handles and one inner id list */
-    CEnginePrimitiveHandle* h = (CEnginePrimitiveHandle*)std::malloc(2 * sizeof(CEnginePrimitiveHandle));
-    new (&h[0]) CEnginePrimitiveHandle; new (&h[1]) CEnginePrimitiveHandle;
-    d[1]->ParentHandleList._M_start = h; d[1]->ParentHandleList._M_finish = h + 2; d[1]->ParentHandleList._M_end_of_storage = h + 2;
-    vector<long>* ids = (vector<long>*)std::malloc(sizeof(vector<long>));
-    ids->_M_start = (long*)std::malloc(4 * sizeof(long)); ids->_M_finish = ids->_M_start + 4; ids->_M_end_of_storage = ids->_M_finish;
-    d[1]->PrimIDList._M_start = ids; d[1]->PrimIDList._M_finish = ids + 1; d[1]->PrimIDList._M_end_of_storage = ids + 1;
-    CDecal* items[4] = { d[0], 0, d[1], d[2] };
-    for (int i = 0; i < 4; ++i) {
-        Node* n = (Node*)std::malloc(sizeof(Node)); n->_M_data = items[i];
-        n->_M_prev = head->_M_prev; n->_M_next = head; head->_M_prev->_M_next = n; head->_M_prev = n;
-    }
-    static unsigned char sysraw[sizeof(CParticleSystem)];
-    CParticleSystem* s = new (sysraw) CParticleSystem;
-    s->Decals._M_node = head; s->NoActiveDecals = 4;
-    s->DeleteAllDecals();
-    if (g_nCleared != 4 || g_cleared[0] != d[0] || g_cleared[1] != 0 || g_cleared[3] != d[2]) { std::printf("00af5770_TEST FAIL\n"); return 1; }
-    if (g_decalDtors != 3 || g_nPooled != 3 || g_pooled[0] != d[0] || g_pooled[1] != d[1] || g_handleDtors != 2) { std::printf("00af5770_TEST FAIL\n"); return 1; }
-    if (head->_M_next != head || head->_M_prev != head || s->NoActiveDecals != 0) { std::printf("00af5770_TEST FAIL\n"); return 1; }
-    std::printf("00af5770_TEST PASS\n");
-    return 0;
+    printf(g_bad ? "00af5770_TEST FAIL\n" : "00af5770_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

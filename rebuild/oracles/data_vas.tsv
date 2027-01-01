@@ -334,7 +334,7 @@ va	section	kind	evidence
 0x01237F4C	.rdata	vftable	RTTI .?AVCInputProcessCreatureMovement@@
 0x01237F74	.rdata	vftable	RTTI .?AVCInputProcessCreatureMovementWatchForControlAngleChange@@
 0x01237F9C	.rdata	vftable	RTTI .?AVCInputProcessDebugControls@@
-0x01238020	.rdata	bound	?g_DegreesPerTurn@@3MB (witness 00b314e0)
+0x01238020	.rdata	bound	__real@43b40000 (witness 00b314e0)
 0x01238028	.rdata	vftable	RTTI .?AVCInputProcessZTarget@@
 0x01238050	.rdata	vftable	RTTI .?AVCInputProcessJumpingAndRolling@@
 0x012380B4	.rdata	vftable	RTTI .?AVCInputProcessCombat@@
@@ -356,7 +356,7 @@ va	section	kind	evidence
 0x01238C74	.rdata	vftable	RTTI .?AV?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@
 0x01238C80	.rdata	vftable	RTTI .?AV?$CPersistContext_TransferableComponent@N@@
 0x01238C8C	.rdata	vftable	RTTI .?AVCScriptThing@@
-0x01238E00	.rdata	bound	?g_TurnsPerDegree@@3MB (witness 00b314e0)
+0x01238E00	.rdata	bound	__real@3b360b61 (witness 00878b60)
 0x01238F84	.rdata	vftable	RTTI .?AVCSkeletalMorphResourceManager@@
 0x012390DC	.rdata	vftable	RTTI .?AVCWorld@@
 0x012390F0	.rdata	vftable	RTTI .?AVCWorld@@
@@ -823,7 +823,7 @@ va	section	kind	evidence
 0x01253AF0	.rdata	bound	__real@3f666666 (witness 005b76d1)
 0x01253C8C	.rdata	vftable	RTTI .?AVCEventReceivedItemInInventory@NEntityEvents@@
 0x01253CA4	.rdata	vftable	RTTI .?AV?$CPersistContext_TransferableVector@VCItem@NInventory@@@@
-0x01253D40	.rdata	bound	?g_mapEdgeZ@@3MB (witness 005beb57)
+0x01253D40	.rdata	bound	__real@424c0000 (witness 005faba0)
 0x01253DBC	.rdata	vftable	RTTI .?AVCTCInventoryBase@NInventory@@
 0x01253F18	.rdata	vftable	RTTI .?AV?$CPersistContext_TransferableComponent@VCDefIndex@@@@
 0x01253FE0	.rdata	vftable	RTTI .?AVCTCInventoryWeapons@@
@@ -1476,8 +1476,8 @@ va	section	kind	evidence
 0x01272518	.rdata	vftable	RTTI .?AVCScriptedMapBrush@@
 0x01272524	.rdata	vftable	RTTI .?AVCMap@@
 0x0127252C	.rdata	vftable	RTTI .?AVCMap@@
-0x01272580	.rdata	bound	?g_miniMapEdgeZ@@3MB (witness 00829d20)
-0x01272584	.rdata	bound	?g_miniMapEdgeY@@3MB (witness 00829d20)
+0x01272580	.rdata	bound	_PRISON_MINIMAP_CHANGE_Z (witness 00829d20)
+0x01272584	.rdata	bound	_HEADSMANS_HILL_MINIMAP_CHANGE_Y (witness 00829d20)
 0x0127261C	.rdata	vftable	RTTI .?AVCAnimFilterAnyGroup@@
 0x0127293C	.rdata	vftable	RTTI .?AVCThingAICreature@@
 0x01272B04	.rdata	vftable	RTTI .?AVCThingDeadCreature@@
@@ -2103,7 +2103,7 @@ va	section	kind	evidence
 0x0128EFD4	.rdata	vftable	RTTI .?AVCCreatureAction_MidAttack360@@
 0x0128F590	.rdata	vftable	RTTI .?AVCModeSitChairStudious@NCreatureMode@@
 0x0128F604	.rdata	bound	__real@40490fdb (witness 00c0b4c0)
-0x0128F608	.rdata	bound	?g_TwoPi@@3MB (witness 00b314e0)
+0x0128F608	.rdata	bound	__real@40c90fdb (witness 00b4ac10)
 0x0128F624	.rdata	vftable	RTTI .?AVCCreatureAction_DeclarePlayerACriminal@@
 0x0128F74C	.rdata	vftable	RTTI .?AVCCreatureAction_OrderSecuritySweep@@
 0x0128F86C	.rdata	vftable	RTTI .?AVCCreatureAction_Curiosity@@
@@ -4789,7 +4789,7 @@ va	section	kind	evidence
 0x0138CB9C	.data	bound	?MAX_FRAMES_TILL_START@?A0x022b7114@@3JA (witness 00929b10)
 0x0138CBA0	.data	bound	?MIN_FRAMES_TILL_REPEAT@?A0x022b7114@@3JA (witness 00929b10)
 0x0138CBA4	.data	bound	?MAX_FRAMES_TILL_REPEAT@?A0x022b7114@@3JA (witness 00929b10)
-0x0138CBA8	.data	bound	?LookFov@@3MA (witness 0092a8a0)
+0x0138CBA8	.data	bound	?LookFov@@3MA (witness 0092ae70)
 0x0138CBAC	.data	bound	?num_seconds_to_wait@?5??PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@IAE_NXZ@4JA (witness 0092a3f0)
 0x0138CC98	.data	bound	?dist_to_attack_from@?BH@??Update@CAIStateGroup_SeekEnemy@@UAEXXZ@4MA (witness 0093b9f0)
 0x0138CCF0	.data	bound	?g_storyGestures@@3PAPBDA (witness 00942920)
@@ -5899,7 +5899,7 @@ va	section	kind	evidence
 0x01436E58	.data	bound	?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A (witness 00b92300)
 0x01436E5C	.data	bound	?GPOcclusionManager@NEngineInternal@@3PAVCEngineOcclusionManager@@A (witness 00b8d420)
 0x01436E60	.data	bound	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A (witness 00bb3e80)
-0x01436E68	.data	bound	?g_pEngineSimulationManager@@3PAVCEngineSimulationManager@@A (witness 00b806e0)
+0x01436E68	.data	bound	?GPSimulationManager@NEngineInternal@@3PAVCEngineSimulationManager@@A (witness 00b80900)
 0x01436E70	.data	bound	?GPPrimitiveAttachmentManager@NEngineInternal@@3PAVCEnginePrimitiveAttachmentManager@@A (witness 00b23c80)
 0x01436E74	.data	bound	?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A (witness 00bca6b0)
 0x01436E78	.data	bound	?GPPrimitiveRendererSharedData@NEngineInternal@@3PAVCEnginePrimitiveRendererSharedData@@A (witness 00bb30a0)
@@ -5948,9 +5948,9 @@ va	section	kind	evidence
 0x01437864	.data	bound	?colour@?6??SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A (witness 00b70230)
 0x01437874	.data	bound	?light_dot@?6??SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A (witness 00b70230)
 0x01437884	.data	bound	??_B?6??SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@56 (witness 00b70230)
-0x01437888	.data	bound	?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A (witness 00b7f0f0)
-0x01437898	.data	bound	?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A (witness 00b7f0f0)
-0x014378A8	.data	bound	?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA (witness 00b7f0f0)
+0x01437888	.data	bound	?colour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A (witness 00b76bc0)
+0x01437898	.data	bound	?light_dot@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A (witness 00b76bc0)
+0x014378A8	.data	bound	??_B?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@56 (witness 00b76bc0)
 0x014378AC	.data	bound	_WATER_MESH_VERT_SPAN_SINE (witness 01224890)
 0x014378B0	.data	bound	_WATER_MESH_VERT_SPAN_COSINE (witness 012248a0)
 0x014378B4	.data	bound	?g_CUnprovenCosThreshold_014378b4@@3MA (witness 012248b0)

@@ -1,0 +1,7 @@
+00f39d10.obj ??_7CRenderTarget@@6B@ retail 0129c800 slots 1 OK notes 0
+  0 OK 009fbd00 ??_ECRenderTarget@@UAEPAXI@Z ??_G bytes EQ (60)
+00f39d10.obj ??_7CSurface@@6B@ retail 0122f84c slots 1 OK notes 0
+  0 OK 0041c9c0 ??_ECSurface@@UAEPAXI@Z ??_G bytes EQ (36)
+00f39d10.obj ??_7CSurfaceCompositor@@6B@ retail 01301cf0 slots 1 OK notes 0
+  0 OK 00f39d10 ??_ECSurfaceCompositor@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

@@ -47,6 +47,7 @@ extern "C" void* __fastcall BaseMake(void* self, int) { return self; }
 #pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@BaseMake@8")
 // what the object names beside, for other functions and copies in it; the row does not get there
 extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+#pragma comment(linker, "/alternatename:??_GCEnginePrimitiveHandle@@UAEPAXI@Z=_Never")
 int main()
 {
     int parents, lists, hole, engine, users, i, j, k;                                  // hole: the parent handle without a primitive (4: none)

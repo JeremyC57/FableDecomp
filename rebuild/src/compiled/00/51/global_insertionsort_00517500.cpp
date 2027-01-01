@@ -1,5 +1,5 @@
 // __insertion_sort(CThingBuilding** first, CThingBuilding** last, CIsHouseLargerThan comp) -- STLport insertion sort of a CThingBuilding* range by CIsHouseLargerThan: each element either moves to the front (memmove shift) or walks back unguarded
-// Leaf: ??$__insertion_sort@PAPAVCThingBuilding@@
+// Leaf: ??$__insertion_sort@PAPAVCThingBuilding@@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@0VCIsHouseLargerThan@@@Z
 //
 // Retail 0x00517500, 113 bytes, `ret 4` (first in ecx, last in edx, comp on the stack).
 // Callees: 0x00512410 CIsHouseLargerThan::operator() (on comp's own argument slot), 0x00BFEAE6 memmove (copy_backward
@@ -15,40 +15,22 @@
 //   that (`sub esp,8`, 125 v 113 bytes).
 // Label: catalog "InsertionSortWithComparator" (propagated); STLport spelling __insertion_sort.
 #include "fable_compiler.h"
-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);
-
-struct CRefCounted {                           // reference count base at +4 of a def (landed 0x00512410 model)
-    long Count;
-    void DecRef() { --Count; }
-    long GetRefCount() const { return Count; }
-};
-struct CBuildingSimDefinition {
-    virtual void v00();
-    virtual void Destroy();                    // slot 1 (+0x04)
-    CRefCounted Ref;                           // +0x04
-    unsigned char _pad08[0x44 - 0x08];
-    long HouseSize;                            // +0x44
-    FABLE_FORCEINLINE void ReleaseTemporary() { Ref.DecRef(); if (Ref.GetRefCount() == 0) Destroy(); }
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    FABLE_FORCEINLINE ~CDefPointer() { if (Object) { Object->ReleaseTemporary(); Object = 0; } }
-    T* operator->() const { return Object; }
-};
-class CThingBuilding {
-public:
-    CDefPointer<CBuildingSimDefinition> PeekPSimDefinition() const;   // 0x0082D2D0
-};
-
-class CIsHouseLargerThan {
-public:
-    __declspec(noinline) bool operator()(const CThingBuilding* a, const CThingBuilding* b) const   // 0x00512410 (same-TU body)
-    {
-        if (a->PeekPSimDefinition().Object && b->PeekPSimDefinition().Object)
-            return a->PeekPSimDefinition()->HouseSize > b->PeekPSimDefinition()->HouseSize;
-        return false;
-    }
-};
+#define FABLE_RETAIL_CTHINGBUILDING_PEEKSIMDEF
+#define FABLE_RETAIL_CSIMBUILDINGDEF
+#include "engine/CThing.h"
+#include "engine/CSimBuildingDef.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CIsHouseLargerThan.h"
+inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+bool CIsHouseLargerThan::operator()(const CThingBuilding* a, const CThingBuilding* b) const   // 0x00512410
+{
+    if (a->PeekPSimDefinition().Get() && b->PeekPSimDefinition().Get())
+        return a->PeekPSimDefinition()->LiveSpaces > b->PeekPSimDefinition()->LiveSpaces;
+    return false;
+}
 
 namespace std {
 inline void* __copy_trivial_backward(const void* first, const void* last, void* result)

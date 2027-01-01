@@ -1,0 +1,4 @@
+00af5430.obj ??_7CDecal@NParticleEngine@@6B@ retail 0129f4fc slots 1 OK notes 0
+00af5430.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+GATE2 OK

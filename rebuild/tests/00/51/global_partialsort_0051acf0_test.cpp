@@ -1,106 +1,42 @@
-// Behaviour test for 0x0051ACF0 __partial_sort<CThingBuilding**, CIsHouseLargerThan>: after the call [first, middle)
-// holds the (middle - first) largest houses in comparator order (largest first) and the whole range is a permutation of
-// the input.  __adjust_heap, __make_heap and sort_heap are the STLport bodies.
-#include <cstdio>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-class CThingBuilding { public: long HouseSize; };
-class CIsHouseLargerThan { public:
-    bool operator()(const CThingBuilding* a, const CThingBuilding* b) const { return a->HouseSize > b->HouseSize; }
-};
-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
-void __push_heap(_RandomAccessIterator first, _Distance holeIndex, _Distance topIndex, _Tp value, _Compare comp)
+// Behaviour test for 0x0051ACF0 __partial_sort of the houses, larger ones first: links the row's object. The heap functions are defined here: the smallest house stands first, and a larger one of the rest takes its place. At the end the largest houses stand in front in their order.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCSimBuildingDef@@@@XZ=@Peek@12")
+#pragma comment(linker, "/alternatename:@Sort@20=??$__partial_sort@PAPAVCThingBuilding@@PAV1@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@000VCIsHouseLargerThan@@@Z")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+struct Definition { void* const* Table; long References; char pad[0x3C]; long LiveSpaces; };                 // CSimBuildingDef: +0x44
+class CThingBuilding { public: Definition* Sim; }; class CIsHouseLargerThan { public: unsigned char none; };
+static void __fastcall Deleted(Definition*) { WANT(!"a definition is deleted"); }
+static void* const g_table[2] = { (void*)Deleted, (void*)Deleted }; static Definition g_definitions[16]; static CThingBuilding g_houses[16]; static int g_asked;
+extern "C" void* __fastcall Peek(const CThingBuilding* self, int, Definition** out) { ++g_asked; *out = self->Sim; if (self->Sim) ++self->Sim->References; return out; }
+static bool Larger(const CThingBuilding* a, const CThingBuilding* b) { return a->Sim && b->Sim && a->Sim->LiveSpaces > b->Sim->LiveSpaces; }
+static unsigned long g_seed = 77; static int Random(int n) { g_seed = g_seed * 0x343FD + 0x269EC3; return (int)((g_seed >> 16) % n); }
+static void Houses(int missing)                                    // missing: one of so many houses has no definition (0: none)
 {
-    _Distance parent = (holeIndex - 1) / 2;
-    while (holeIndex > topIndex && comp(*(first + parent), value)) {
-        *(first + holeIndex) = *(first + parent);
-        holeIndex = parent;
-        parent = (holeIndex - 1) / 2;
-    }
-    *(first + holeIndex) = value;
+    for (int i = 0; i < 16; ++i) { g_definitions[i].Table = g_table; g_definitions[i].References = 3; g_definitions[i].LiveSpaces = Random(6) - 1; g_houses[i].Sim = missing && Random(missing) == 0 ? 0 : g_definitions + i; }
 }
-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
-void __fastcall __adjust_heap(_RandomAccessIterator first, _Distance holeIndex, _Distance len, _Tp value, _Compare comp)
-{
-    _Distance topIndex = holeIndex;
-    _Distance secondChild = 2 * holeIndex + 2;
-    while (secondChild < len) {
-        if (comp(*(first + secondChild), *(first + (secondChild - 1))))
-            secondChild--;
-        *(first + holeIndex) = *(first + secondChild);
-        holeIndex = secondChild;
-        secondChild = 2 * (secondChild + 1);
-    }
-    if (secondChild == len) {
-        *(first + holeIndex) = *(first + (secondChild - 1));
-        holeIndex = secondChild - 1;
-    }
-    __push_heap(first, holeIndex, topIndex, value, comp);
+static void Same() { for (int i = 0; i < 16; ++i) WANT(g_definitions[i].References == 3); }
+static CThingBuilding **g_first, **g_middle; static int g_made, g_changed, g_sorted;
+static void Order(CThingBuilding** first, int n, bool largerFirst) { for (int i = 1; i < n; ++i) for (int k = i; k && (largerFirst ? Larger(first[k], first[k - 1]) : Larger(first[k - 1], first[k])); --k) { CThingBuilding* h = first[k]; first[k] = first[k - 1]; first[k - 1] = h; } }
+namespace std {
+template<class I, class D, class T, class C> void __fastcall __adjust_heap(I first, D hole, D end, T value, C compare); template<class I, class C, class T, class D> void __fastcall __make_heap(I first, I last, C compare, T*, D*);
+template<class I, class C> void __fastcall sort_heap(I first, I last, C compare);
+template<> void __fastcall __adjust_heap(CThingBuilding** first, int hole, int end, CThingBuilding* value, CIsHouseLargerThan) { ++g_changed; WANT(g_made == 1 && !g_sorted && first == g_first && hole == 0 && end == g_middle - g_first); first[0] = value; Order(first, end, false); }
+template<> void __fastcall __make_heap(CThingBuilding** first, CThingBuilding** last, CIsHouseLargerThan, CThingBuilding**, int*) { ++g_made; WANT(first == g_first && last == g_middle && !g_changed); Order(first, (int)(last - first), false); }
+template<> void __fastcall sort_heap(CThingBuilding** first, CThingBuilding** last, CIsHouseLargerThan) { ++g_sorted; WANT(first == g_first && last == g_middle); Order(first, (int)(last - first), true); }
 }
-template <class _RandomAccessIterator, class _Compare, class _Tp, class _Distance>
-void __fastcall __make_heap(_RandomAccessIterator first, _RandomAccessIterator last, _Compare comp, _Tp*, _Distance*)
-{
-    if (last - first < 2) return;
-    _Distance len = last - first;
-    _Distance parent = (len - 2) / 2;
-    for (;;) {
-        __adjust_heap(first, parent, len, _Tp(*(first + parent)), comp);
-        if (parent == 0) return;
-        parent--;
-    }
-}
-
-template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
-inline void __pop_heap(_RandomAccessIterator first, _RandomAccessIterator last, _RandomAccessIterator result,
-                       _Tp value, _Compare comp, _Distance*)
-{
-    *result = *first;
-    __adjust_heap(first, _Distance(0), _Distance(last - first), value, comp);
-}
-template <class _RandomAccessIterator, class _Compare>
-void __fastcall sort_heap(_RandomAccessIterator first, _RandomAccessIterator last, _Compare comp)
-{
-    while (last - first > 1) {
-        --last;
-        __pop_heap(first, last, last, *last, comp, (int*)0);
-    }
-}
-template <class _RandomAccessIterator, class _Compare>
-inline void make_heap(_RandomAccessIterator first, _RandomAccessIterator last, _Compare comp)
-{
-    __make_heap(first, last, comp, (CThingBuilding**)0, (int*)0);
-}
-template <class _RandomAccessIterator, class _Tp, class _Compare>
-void __fastcall __partial_sort(_RandomAccessIterator first, _RandomAccessIterator middle, _RandomAccessIterator last,
-                               _Tp*, _Compare comp)
-{
-    make_heap(first, middle, comp);
-    for (_RandomAccessIterator i = middle; i < last; ++i)
-        if (comp(*i, *first))
-            __pop_heap(first, middle, i, _Tp(*i), comp, (int*)0);
-    sort_heap(first, middle, comp);
-}
-
+extern "C" void __fastcall Sort(CThingBuilding** first, CThingBuilding** middle, CThingBuilding** last, CThingBuilding**, unsigned long compare);
 int main()
 {
-    static const long sizes[12] = { 7, 3, 9, 1, 4, 4, 12, 0, 6, 2, 8, 5 };
-    CThingBuilding b[12];
-    CThingBuilding* a[12];
-    for (int i = 0; i < 12; ++i) b[i].HouseSize = sizes[i];
-    CIsHouseLargerThan comp;
-    int ok = 1;
-    for (int m = 0; m <= 12; ++m) {
-        for (int i = 0; i < 12; ++i) a[i] = &b[i];
-        __partial_sort(a, a + m, a + 12, (CThingBuilding**)0, comp);
-        // expected top-m sizes in descending order: 12 9 8 7 6 5 4 4 3 2 1 0
-        static const long want[12] = { 12, 9, 8, 7, 6, 5, 4, 4, 3, 2, 1, 0 };
-        for (int i = 0; i < m; ++i) ok &= a[i]->HouseSize == want[i];
-        int seen[12] = { 0 };
-        for (int i = 0; i < 12; ++i) { int k = (int)(a[i] - b); if (k >= 0 && k < 12) seen[k]++; else ok = 0; }
-        for (int i = 0; i < 12; ++i) ok &= seen[i] == 1;
+    for (int round = 0; round < 600; ++round) {
+        Houses(0); CThingBuilding *list[16], *want[16]; int i, n = 2 + Random(14), m = 1 + Random(n); for (i = 0; i < 16; ++i) list[i] = want[i] = g_houses + i; Order(want, n, true);
+        g_first = list; g_middle = list + m; g_made = g_changed = g_sorted = 0; Sort(list, list + m, list + n, 0, 0xCCCCCCCC); WANT(g_made == 1 && g_sorted == 1); Same();
+        for (i = 0; i < m; ++i) WANT(list[i]->Sim->LiveSpaces == want[i]->Sim->LiveSpaces);
+        unsigned long seen = 0; for (i = 0; i < 16; ++i) { WANT(i < n || list[i] == g_houses + i); seen |= 1ul << (list[i] - g_houses); } WANT(seen == 0xFFFF);
     }
-    if (!ok) { std::printf("0051acf0_TEST FAIL\n"); return 1; }
-    std::printf("0051acf0_TEST PASS\n");
-    return 0;
+    printf(g_bad ? "0051acf0_TEST FAIL\n" : "0051acf0_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

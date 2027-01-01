@@ -1,84 +1,37 @@
-// agent680: src/00698b50.cpp body pasted unchanged (begin bound to a const reference).
-// Behavior-only fixture: the selected target body is pasted unchanged.
-// Unused layout tails and interfaces are reduced. Flattened byte fields are
-// represented by pointers to actual constructed objects. Native offsets remain
-// separate evidence; this fixture does not assert native parity.
-#include "fable_compiler.h"
+// Behaviour test for 0x00698B50 CGameCameraManager::PushUpManualCameraList: includes the source of the row. With a living observed thing, no pending module and no unfinished one, the list goes one camera back and prepares its mode; at the start of the list only the error sound comes.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#endif
-static int cases,getCalls,queries,prepares,sounds,ctors,dtors,adds,releases;
-#define CHECK(x) do{if(!(x)){fprintf(stderr,"case %d line %d\n",cases,__LINE__);abort();}}while(0)
-class CBaseObject{public:virtual ~CBaseObject(){}};
-class CThing:public CBaseObject{public:unsigned char CreatedBySerialisation[1];bool IsDead()const{return(CreatedBySerialisation[0]&1)!=0;}};
-class CThingGameObject:public CThing{};
-class CBaseObjectPointer{public:CBaseObject*Object;};
-class CBaseIntelligentPointer{CBaseObjectPointer*PData;public:CBaseIntelligentPointer(CBaseObjectPointer*p):PData(p){}virtual~CBaseIntelligentPointer(){}CBaseObject*GetPItem()const{++getCalls;return PData?PData->Object:0;}};
-template<class T>class CIntelligentPointer:public CBaseIntelligentPointer{public:CIntelligentPointer(CBaseObjectPointer*p):CBaseIntelligentPointer(p){}T*Get()const{return reinterpret_cast<T*>(GetPItem());}T*operator->()const{return Get();}};
-class CDefPointeeBase{public:unsigned long RefCount;CDefPointeeBase():RefCount(1){}virtual~CDefPointeeBase(){}virtual void Delete(){CHECK(false);}void AddRef(){++RefCount;++adds;}unsigned long Release(){++releases;return --RefCount;}};
-class CCameraModeDef:public CDefPointeeBase{};class CCameraManagerDef:public CDefPointeeBase{};
-enum ENullDef{NULL_DEF};
-template<class T>class CDefPointer{public:CDefPointeeBase*Object;CDefPointer(ENullDef=NULL_DEF):Object(0){}CDefPointer(const CDefPointer&o):Object(o.Object){if(Object)Object->AddRef();}~CDefPointer(){Release();}CDefPointeeBase*InternalGetObject()const{return Object;}void Release(){if(Object){CDefPointeeBase*object=Object;if(object->Release()==0)object->Delete();Object=0;}}};
-namespace std{template<class T>class allocator{};template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};template<class T,class A>class _Vector_base{public:T*_M_start,*_M_finish;_STLP_alloc_proxy<T*,T,A>_M_end_of_storage;};template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A>{public:typedef T*iterator;iterator begin(){return this->_M_start;}iterator end(){return this->_M_finish;}};}
-namespace NCameraModes{class CScriptModuleBase{public:virtual~CScriptModuleBase(){}virtual void Update()=0;virtual bool IsFinished()const;};}
-class CTestScript:public NCameraModes::CScriptModuleBase{public:bool Finished;void Update(){};};
-bool NCameraModes::CScriptModuleBase::IsFinished()const{++queries;return static_cast<const CTestScript*>(this)->Finished;}
-class CCharString{public:const char*Text;CCharString(const char*p,long n=-1):Text(p){CHECK(n==-1);++ctors;}~CCharString(){++dtors;}};
-class CGameCameraManager;static CGameCameraManager*expectedManager;static CDefPointeeBase*expectedDef;static const CThing*expectedThing;static CCameraManagerDef*expectedManagerDef;static bool expectedError;
-namespace{void __fastcall PlayCameraSoundThroughObservedThing(const CThing*thing,const CCameraManagerDef&def,const CCharString&sound){CHECK(thing==expectedThing&&&def==expectedManagerDef);CHECK(strcmp(sound.Text,expectedError?"CAMERA_LIST_PUSH_ERROR":"CAMERA_LIST_PUSH_UP")==0);++sounds;}}
-class CGameCameraManager{public:bool BlockModeChange,UsingCameraManually;void*PObservedThing;NCameraModes::CScriptModuleBase*PPendingScriptModule_Data,*PCurrentScriptModule_Data;void*CameraList;void*CameraListIndex;CDefPointeeBase*&PDef_Object;CGameCameraManager(CDefPointer<const CCameraManagerDef>&d):PDef_Object(d.Object){}
-void PreparePendingMode(CDefPointer<const CCameraModeDef>mode){CHECK(this==expectedManager&&mode.Object==expectedDef);if(mode.Object)CHECK(mode.Object->RefCount==3);++prepares;}
-void PushUpManualCameraList();
-FABLE_FORCEINLINE void PlayCameraSoundThroughObservedThing(const CCharString&sound)const{
- ::PlayCameraSoundThroughObservedThing(reinterpret_cast<const CThing*>(reinterpret_cast<const CBaseIntelligentPointer*>(PObservedThing)->GetPItem()),*reinterpret_cast<const CCameraManagerDef*>(reinterpret_cast<const CDefPointer<const CCameraManagerDef>*>(&PDef_Object)->InternalGetObject()),sound);
-}
-};
-void CGameCameraManager::PushUpManualCameraList(){
- BlockModeChange=false;UsingCameraManually=true;
- CIntelligentPointer<const CThingGameObject>&observed=*reinterpret_cast<CIntelligentPointer<const CThingGameObject>*>(PObservedThing);
- if(observed.Get()&&!reinterpret_cast<const CThing*>(observed.Get())->IsDead()){
-  if(!PPendingScriptModule_Data){
-   if(!PCurrentScriptModule_Data||reinterpret_cast<const NCameraModes::CScriptModuleBase*>(PCurrentScriptModule_Data)->IsFinished()){
-    typedef CDefPointer<const CCameraModeDef>Mode;
-    std::vector<Mode>&list=*reinterpret_cast<std::vector<Mode>*>(CameraList);
-    Mode*&index=*reinterpret_cast<Mode**>(CameraListIndex);
-    Mode*const&first=list.begin();
-    if(index==first){
-     CCharString sound("CAMERA_LIST_PUSH_ERROR",-1);
-     PlayCameraSoundThroughObservedThing(sound);
-    }else{
-     --index;PreparePendingMode(*index);
-     CCharString sound("CAMERA_LIST_PUSH_UP",-1);
-     PlayCameraSoundThroughObservedThing(sound);
+#include "00698b50.cpp"
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@Make@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@Drop@4")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@4")
+#pragma comment(linker, "/alternatename:?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z=@Prepare@12")
+#pragma comment(linker, "/alternatename:@Row@4=?PushUpManualCameraList@CGameCameraManager@@QAEXXZ")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Never() { printf("a function that this row does not call\n"); exit(1); }
+static char g_manager[0x200], g_thing[0x100], g_definition[0x40]; static char* g_observed; static int g_played; static const char* g_sound;
+extern "C" void* __fastcall Item(const void* self) { WANT(self == g_manager + 0x100); return g_observed; }
+namespace { void __fastcall PlayCameraSoundThroughObservedThing(const CThing* thing, const CCameraManagerDef& def, const CCharString& sound) { ++g_played; WANT((const void*)thing == g_observed && (const void*)&def == g_definition); g_sound = *(const char* const*)&sound; } }
+static int g_strings, g_prepared; struct Mode { void* table; long references; }; static Mode g_modes[4];
+extern "C" void* __fastcall Make(const char** self, int, const char* text, long length) { WANT(length == -1); *self = text; ++g_strings; return self; }
+extern "C" void __fastcall Drop(const char** self) { *self = "gone"; --g_strings; }
+extern "C" void __fastcall Prepare(void* self, int, Mode* mode) { WANT(self == g_manager && !g_played); g_prepared = (int)(mode - g_modes) + 1; WANT(mode->references == 2); --mode->references; }
+static bool g_finished; static bool __fastcall Finished(void*) { return g_finished; }
+extern "C" void __fastcall Row(void* self);
+int main()
+{
+    static void* table[4] = { (void*)Never, (void*)Never, (void*)Finished, (void*)Never }; static void* module = table; static Mode* list[4]; int i, at, thing, pending, current;
+    for (thing = 0; thing < 3; ++thing) for (pending = 0; pending < 2; ++pending) for (current = 0; current < 3; ++current) for (at = 0; at < 4; ++at) {
+        memset(g_manager, 0x5A, sizeof g_manager); for (i = 0; i < 4; ++i) { g_modes[i].references = 1; list[i] = g_modes + i; }
+        g_observed = thing ? g_thing : 0; g_thing[0x91] = (char)(thing == 2 ? 0xFF : 0xFE); At<void*>(g_manager, 0xDC) = pending ? &module : 0; At<void*>(g_manager, 0xD4) = current ? &module : 0; g_finished = current == 2;
+        At<Mode**>(g_manager, 0x108) = list; At<Mode**>(g_manager, 0x10C) = list + 4; At<Mode**>(g_manager, 0x114) = list + at; At<void*>(g_manager, 0x134) = g_definition;
+        g_played = g_prepared = g_strings = 0; g_sound = ""; Row(g_manager); bool runs = thing == 1 && !pending && current != 1;
+        WANT(g_manager[0x12D] == 0 && g_manager[0x12C] == 1 && g_strings == 0 && g_played == runs); WANT(!runs || strcmp(g_sound, at ? "CAMERA_LIST_PUSH_UP" : "CAMERA_LIST_PUSH_ERROR") == 0);
+        WANT(g_prepared == (runs ? at : 0) && At<Mode**>(g_manager, 0x114) == list + (runs && at ? at - 1 : at)); for (i = 0; i < 4; ++i) WANT(g_modes[i].references == 1);
     }
-   }
-  }
- }
-}
-
-int main(){
- for(int count=1;count<=6;++count)for(int at=0;at<=count;++at)for(int observed=0;observed<3;++observed)for(int pending=0;pending<2;++pending)for(int current=0;current<3;++current)for(int nullMode=0;nullMode<2;++nullMode){
-  CThingGameObject thing;thing.CreatedBySerialisation[0]=(unsigned char)(observed==2?1:0);
-  CBaseObjectPointer info;info.Object=observed?&thing:0;CIntelligentPointer<const CThingGameObject>handle(&info);
-  CTestScript script;script.Finished=current==2;CCameraModeDef defs[6];CCameraManagerDef managerDef;
-  CDefPointer<const CCameraModeDef>entries[6];for(int i=0;i<count;++i){entries[i].Object=nullMode?0:&defs[i];if(entries[i].Object)entries[i].Object->AddRef();}
-  std::vector<CDefPointer<const CCameraModeDef> >list;list._M_start=entries;list._M_finish=entries+count;list._M_end_of_storage._M_data=entries+count;
-  CDefPointer<const CCameraManagerDef>definition;definition.Object=&managerDef;managerDef.AddRef();
-  CDefPointer<const CCameraModeDef>*index=entries+at;CGameCameraManager manager(definition);
-  manager.PObservedThing=&handle;manager.PPendingScriptModule_Data=pending?&script:0;manager.PCurrentScriptModule_Data=current?&script:0;manager.CameraList=&list;manager.CameraListIndex=&index;manager.PDef_Object=&managerDef;manager.BlockModeChange=true;manager.UsingCameraManually=false;
-  expectedManager=&manager;expectedThing=&thing;expectedManagerDef=&managerDef;expectedError=at==0;expectedDef=at?entries[at-1].Object:0;
-  getCalls=queries=prepares=sounds=ctors=dtors=adds=releases=0;
-  manager.PushUpManualCameraList();
-  bool active=observed==1&&!pending&&current!=1;
-  CHECK(!manager.BlockModeChange&&manager.UsingCameraManually);
-  CHECK(index==entries+at-(active&&at?1:0));CHECK(prepares==(active&&at?1:0));CHECK(sounds==(active?1:0));CHECK(ctors==sounds&&dtors==sounds);
-  CHECK(queries==(observed==1&&!pending&&current?1:0));CHECK(getCalls==(observed?2:1)+(active?1:0));CHECK(adds==(active&&at&&!nullMode?1:0)&&releases==adds);
-  for(int j=0;j<count;++j)CHECK(defs[j].RefCount==(nullMode?1UL:2UL));
-  CHECK(managerDef.RefCount==2);++cases;
- }
- CHECK(cases==972);puts("00698b50_TEST PASS");return 0;
+    printf(g_bad ? "00698b50_TEST FAIL\n" : "00698b50_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

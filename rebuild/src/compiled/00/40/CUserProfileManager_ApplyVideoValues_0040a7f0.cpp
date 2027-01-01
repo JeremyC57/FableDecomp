@@ -117,11 +117,8 @@ CDefPointer<const CConfigOptionsDefaultsDef> CUserProfileManager::GetConfigOptio
 
 
 
-// Ego_r.pdb 0x004054D0 / FableWin.pdb ?GetDisplayModes@CUserProfileManager@@QBE..; inline here as in the sibling 0x00409B70.
-const std::vector<CDisplayModeDesc>& CUserProfileManager::GetDisplayModes() const
-{
-    return DisplayModes;
-}
+// Ego_r.pdb 0x004054D0 / FableWin.pdb ?GetDisplayModes@CUserProfileManager@@QBE..; in place here (0x0040A8B2 and later) as in the sibling 0x00409B70; the function itself is row 0x00406880.
+#include "engine/CUserProfileManager_GetDisplayModes.h"
 
 EEngineVideoOptionQuality CUserProfileManager::ConvertFloatToVideoOptionQuality(float value)   // 0x00406820 (landed; same-TU body)
 {

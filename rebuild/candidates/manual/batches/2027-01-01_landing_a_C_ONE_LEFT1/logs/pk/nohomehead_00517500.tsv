@@ -1,0 +1,8 @@
+??$__linear_insert@PAPAVCThingBuilding@@PAV1@VCIsHouseLargerThan@@@std@@YAXPAPAVCThingBuilding@@0PAV1@VCIsHouseLargerThan@@@Z
+??$copy_backward@VCThingBuilding@@@std@@YAPAPAVCThingBuilding@@PAPAV1@00@Z
+??1?$CDefPointer@UCBuildingSimDefinition@@@@QAE@XZ
+??C?$CDefPointer@UCBuildingSimDefinition@@@@QBEPAUCBuildingSimDefinition@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CBuildingSimDefinition@@QAEXXZ
+?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z

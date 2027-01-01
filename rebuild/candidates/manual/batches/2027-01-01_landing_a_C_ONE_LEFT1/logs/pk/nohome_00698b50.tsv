@@ -1,0 +1,12 @@
+??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+??C?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QBEPAVCScriptModuleBase@NCameraModes@@XZ
+??C?$CIntelligentPointer@$$CBVCThingGameObject@@@@QBEPBVCThingGameObject@@XZ
+??D?$CDefPointer@$$CBVCCameraManagerDef@@@@QBEABVCCameraManagerDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QBEPAVCScriptModuleBase@NCameraModes@@XZ
+?Get@?$CDefPointer@$$CBVCCameraManagerDef@@@@QBEPBVCCameraManagerDef@@XZ
+?Get@?$CIntelligentPointer@$$CBVCThingGameObject@@@@QBEPBVCThingGameObject@@XZ
+?IsDead@CThing@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCCameraModeDef@@@@QAEXXZ
+?begin@?$vector@V?$CDefPointer@$$CBVCCameraModeDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCameraModeDef@@@@@std@@@std@@QAEPAV?$CDefPointer@$$CBVCCameraModeDef@@@@XZ

@@ -68,7 +68,13 @@ template<> inline void vector<CArray<long>,allocator<CArray<long> > >::resize(si
 namespace NParticleEngine {
 class CDecal {
 public:
+#ifdef FABLE_RETAIL_CDECAL_INLINE_DTOR
+    // Opt-in (rows 0x00AF5430 and 0x00AF5770): the destructor in the class. DeleteAllDecals 0x00AF5770 has it in place in Fable.exe; the function
+    // itself is 0x00AF7C10.
+    ~CDecal() {}
+#else
     ~CDecal();                                                           // 0x00AF7C10
+#endif
     virtual void Delete();                                               // slot 0 0x00AF7CA0
     static void* __fastcall operator new(unsigned int);
     static void __fastcall operator delete(void*);

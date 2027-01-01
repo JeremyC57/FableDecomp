@@ -1,0 +1,9 @@
+??$__distance_type@PAVCThingBuilding@@@std@@YAPAHABQAPAVCThingBuilding@@@Z
+??$__pop_heap@PAPAVCThingBuilding@@PAV1@VCIsHouseLargerThan@@H@std@@YAXPAPAVCThingBuilding@@00PAV1@VCIsHouseLargerThan@@PAH@Z
+??$__value_type@PAVCThingBuilding@@@std@@YAPAPAVCThingBuilding@@ABQAPAV1@@Z
+??$make_heap@PAPAVCThingBuilding@@VCIsHouseLargerThan@@@std@@YAXPAPAVCThingBuilding@@0VCIsHouseLargerThan@@@Z
+??1?$CDefPointer@UCBuildingSimDefinition@@@@QAE@XZ
+??C?$CDefPointer@UCBuildingSimDefinition@@@@QBEPAUCBuildingSimDefinition@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CBuildingSimDefinition@@QAEXXZ

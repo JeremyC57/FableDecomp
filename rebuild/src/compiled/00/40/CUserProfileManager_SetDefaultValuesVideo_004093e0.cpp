@@ -25,11 +25,8 @@
 //     0x00410890 and 0x004083E0. Landed row CDefinitionManager_GetDef00410890_00410890.cpp spells it as a made-up GetDef_00410890 on
 //     local models (NAME_FIXES.tsv). 0x004093E0 itself matches with or without this body.
 //   - GetDisplayModes (Ego_r.pdb 0x004054D0 + FableWin.pdb 0x01889A50 ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@
-//     VCDisplayModeDesc@@...@std@@XZ): expanded at 0x00409548..0x0040954E (`mov eax,[esi+80h] ; cmp eax,[esi+84h]`). This row's
-//     TU never references 0x00406880 and binds no symbol to it: the 7 bytes there (`lea eax,[ecx+80h] ; ret`) are an ICF fold
-//     landed as NCreatureMode::CModeBlock::GetAnimFilter (CModeBlock_GetAnimFilter_00406880.cpp); the address belongs to whichever
-//     function the linker kept, and no caller relocation shows GetDisplayModes there. The out-of-line copy compiled from this
-//     source is byte-identical to those 7 bytes (fg MATCH), which proves the body only. No landed row of its own.
+//     VCDisplayModeDesc@@...@std@@XZ): expanded at 0x00409548..0x0040954E (`mov eax,[esi+80h] ; cmp eax,[esi+84h]`). The
+//     function itself is row 0x00406880 (`lea eax,[ecx+80h] ; ret`); both take the one body of engine/CUserProfileManager_GetDisplayModes.h.
 //   - ClampResolution 0x00406D90 (Ego_r.pdb 0x00405DA0 + FableWin.pdb 0x0188AB50 ?ClampResolution@CUserProfileManager@@AAEXAAKJ@Z):
 //     no call to 0x00406D90 here; the range test and loop are inline at 0x0040957E..0x004095D2 (+ the store at 0x00409677). This
 //     source grades MATCH against 0x00406D90. Landed row CUserProfileManager_ClampResolution_00406d90.cpp takes `unsigned long*`
@@ -140,11 +137,8 @@ CDefPointer<const CConfigOptionsDefaultsDef> CUserProfileManager::GetConfigOptio
 
 
 
-// Expanded at 0x00409548..0x0040954E. No symbol of this TU binds 0x00406880 (an ICF fold landed as CModeBlock::GetAnimFilter).
-const std::vector<CDisplayModeDesc>& CUserProfileManager::GetDisplayModes() const
-{
-    return DisplayModes;
-}
+// Expanded at 0x00409548..0x0040954E.
+#include "engine/CUserProfileManager_GetDisplayModes.h"
 
 // 0x00406D90 out of line; expanded here at 0x0040957E..0x004095D2. Graded MATCH against 0x00406D90. Differs from the landed
 // ClampResolution_00406d90 row (unsigned long*, made-up IsModeWiderThan, local CRetailVector): see header / NAME_FIXES.tsv.

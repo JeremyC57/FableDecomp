@@ -1,0 +1,14 @@
+??$_Destroy@J@NParticleEngine@@YAXPAJ0@Z
+??$_Destroy@U?$vector@J@NParticleEngine@@@NParticleEngine@@YAXPAU?$vector@J@0@0@Z
+??$_Destroy@VCEnginePrimitiveHandle@NParticleEngine@@@NParticleEngine@@YAXPAVCEnginePrimitiveHandle@0@0@Z
+??1?$vector@J@NParticleEngine@@QAE@XZ
+??1?$vector@VCEnginePrimitiveHandle@NParticleEngine@@@NParticleEngine@@QAE@XZ
+??9iterator@?$list@PAVCDecal@NParticleEngine@@@NParticleEngine@@QBE_NABU012@@Z
+??Diterator@?$list@PAVCDecal@NParticleEngine@@@NParticleEngine@@QBEAAPAVCDecal@2@XZ
+??_G?$vector@J@NParticleEngine@@QAEPAXI@Z
+??_GCDecal@NParticleEngine@@QAEPAXI@Z
+?DeleteDecal@CParticleSystem@NParticleEngine@@QAE?AUiterator@?$list@PAVCDecal@NParticleEngine@@@2@AAU342@@Z
+?begin@?$list@PAVCDecal@NParticleEngine@@@NParticleEngine@@QBE?AUiterator@12@XZ
+?clear@?$list@PAVCDecal@NParticleEngine@@@NParticleEngine@@QAEXXZ
+?end@?$list@PAVCDecal@NParticleEngine@@@NParticleEngine@@QBE?AUiterator@12@XZ
+?erase@?$list@PAVCDecal@NParticleEngine@@@NParticleEngine@@QAE?AUiterator@12@U312@@Z

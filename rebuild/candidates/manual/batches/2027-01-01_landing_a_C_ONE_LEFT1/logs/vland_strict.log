@@ -1,0 +1,47 @@
+addr       parity           behav  name
+00406880   MATCH            PASS   GetDisplayModes
+0040c790   RELOCATION_MATCH PASS   SetDefaultValues
+00612db0   MATCH            PASS   Find_00612db0
+00af5090   RELOCATION_MATCH PASS   ClearParticle
+00af7c10   RELOCATION_MATCH PASS   ~CDecal
+00ad92e0   RELOCATION_MATCH PASS   InsertBlock
+00b7f0f0   RELOCATION_MATCH PASS   SetupBackgroundShaderConstantsAndFog
+
+WINS: 7
+  00406880 MATCH CUserProfileManager::?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ
+  0040c790 RELOCATION_MATCH CUserProfileManager::?SetDefaultValues@CUserProfileManager@@QAEXXZ
+  00612db0 MATCH _global::??$__find@PAPAVCThing@@PAVCThingAICreature@@@std@@YIPAPAVCThing@@PAPAV1@0ABQAVCThingAICreature@@ABUrandom_access_iterator_tag@0@@Z
+  00af5090 RELOCATION_MATCH NParticleEngine::CParticleSystem::?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z
+  00af7c10 RELOCATION_MATCH NParticleEngine::CDecal::??1CDecal@NParticleEngine@@QAE@XZ
+  00ad92e0 RELOCATION_MATCH CVertexGroupBlockOptimiser::?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z
+  00b7f0f0 RELOCATION_MATCH CEngineWaterRenderer::?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+addr       parity           behav  name
+00409b70   RELOCATION_MATCH PASS   SetDefaultValuesForNewProfile
+005bb4e6   RELOCATION_MATCH PASS   _M_insert_overflow
+0092a8a0   RELOCATION_MATCH PASS   PracticeSkills
+00af5430   RELOCATION_MATCH PASS   ClearDecal
+00af7c50   RELOCATION_MATCH PASS   ClearAll
+00af56e0   RELOCATION_MATCH PASS   DeleteAllParticles
+
+WINS: 6
+  00409b70 RELOCATION_MATCH CUserProfileManager::?SetDefaultValuesForNewProfile@CUserProfileManager@@QAEXXZ
+  005bb4e6 RELOCATION_MATCH std::vector<EClothingSuitPart, std::allocator<EClothingSuitPart>>::?_M_insert_overflow@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@IAEXPAW4EClothingSuitPart@@ABW43@ABU__false_type@2@I_N@Z
+  0092a8a0 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
+  00af5430 RELOCATION_MATCH NParticleEngine::CParticleSystem::?ClearDecal@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@@Z
+  00af7c50 RELOCATION_MATCH NParticleEngine::CDecal::?ClearAll@CDecal@NParticleEngine@@QAEXXZ
+  00af56e0 RELOCATION_MATCH NParticleEngine::CParticleSystem::?DeleteAllParticles@CParticleSystem@NParticleEngine@@QAEXXZ
+addr       parity           behav  name
+0040a7f0   RELOCATION_MATCH PASS   ApplyVideoValues
+005beb57   RELOCATION_MATCH PASS   GetMiniMapGraphic
+0092ace0   RELOCATION_MATCH PASS   GoToLibrary
+00af7b00   RELOCATION_MATCH PASS   ClearAll
+00b76bc0   RELOCATION_MATCH PASS   RenderBackground
+00af5770   RELOCATION_MATCH PASS   DeleteAllDecals
+
+WINS: 6
+  0040a7f0 RELOCATION_MATCH CUserProfileManager::?ApplyVideoValues@CUserProfileManager@@IAEXXZ
+  005beb57 RELOCATION_MATCH NInventory::CTCInventoryBase::?GetMiniMapGraphic@CTCInventoryBase@NInventory@@QBEKAAVCRegion@@@Z
+  0092ace0 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+  00af7b00 RELOCATION_MATCH NParticleEngine::CParticle::?ClearAll@CParticle@NParticleEngine@@QAEXXZ
+  00b76bc0 RELOCATION_MATCH CEngineWaterRenderer::?RenderBackground@CEngineWaterRenderer@@AAEXM@Z
+  00af5770 RELOCATION_MATCH NParticleEngine::CParticleSystem::?DeleteAllDecals@CParticleSystem@NParticleEngine@@QAEXXZ

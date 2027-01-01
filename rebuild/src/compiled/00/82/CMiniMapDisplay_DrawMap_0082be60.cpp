@@ -10,7 +10,7 @@
 //   CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, the gui def's minimap-name map find
 //   0x0042B467 (node pointer; value at +0x14), __fastcall NPlayerGui::GFToScreen(const C2DBoxF&) 0x00643BEF, CEnginePrimitive2DSprite ctor 0x0041BEB0, CIEngine slot 23 (+0x5C)
 //   SetPersistentPrimitive, DrawMarkers 0x0082B7E0.
-// Constants: 51.0f 0x01272580 (courtyard height), 4740.0f 0x01272584 (hill split). Strings 0x01253D24 / 0x01253D5C.
+// Constants: PRISON_MINIMAP_CHANGE_Z 0x01272580 (courtyard height), HEADSMANS_HILL_MINIMAP_CHANGE_Y 0x01272584 (hill split). Strings 0x01253D24 / 0x01253D5C.
 // Layout (retail; the PDB-generated engine/CMiniMapDisplay.h has the 16-byte debug vectors and lists):
 //   MapPrimitiveHandles +0x04 (3-word vector), MarkerPrimitiveHandles +0x10, MiniMapGraphic +0x1C, Markers +0x20
 //   (list head), MarkerFlashFade +0x24 (0x1c), the four map flags +0x40..+0x43. CEnginePrimitivePrepareInfo Engine
@@ -106,8 +106,28 @@ class CMiniMapDisplay { public:
     bool                    MiniMapIsHeadsmansHillNorth;  // +0x42
     bool                    MiniMapIsHeadsmansHillSouth;  // +0x43
 protected: void DrawMarkers(const CEnginePrimitivePrepareInfo& info, const C2DBoxF& box, unsigned char alpha, bool front); public:   // 0x0082B7E0
+    bool IsThingAsPosBeingDrawn(const C3DVector& pos) const;
 protected: void DrawMap(const CEnginePrimitivePrepareInfo& info, const C2DBoxF& box, unsigned char alpha, bool front);
 };
+
+// File statics: the names are in all three PDBs; Ego_r.pdb and FableWin.pdb have the two side by side in mini_map_display.obj, as Fable.exe has them.
+// Only the two functions below read them.
+static const float PRISON_MINIMAP_CHANGE_Z = 51.0f;              // 0x01272580
+static const float HEADSMANS_HILL_MINIMAP_CHANGE_Y = 4740.0f;    // 0x01272584
+
+// 0x00829D20; its row includes this one.
+bool CMiniMapDisplay::IsThingAsPosBeingDrawn(const C3DVector& pos) const
+{
+    if (MiniMapIsPrisonCourtyard1 && pos.Z > PRISON_MINIMAP_CHANGE_Z)
+        return false;
+    if (MiniMapIsPrisonCourtyard2 && pos.Z <= PRISON_MINIMAP_CHANGE_Z)
+        return false;
+    if (MiniMapIsHeadsmansHillNorth && pos.Y <= HEADSMANS_HILL_MINIMAP_CHANGE_Y)
+        return false;
+    if (MiniMapIsHeadsmansHillSouth && pos.Y > HEADSMANS_HILL_MINIMAP_CHANGE_Y)
+        return false;
+    return true;
+}
 
 void CMiniMapDisplay::DrawMap(const CEnginePrimitivePrepareInfo& info, const C2DBoxF& box, unsigned char alpha, bool front)
 {
@@ -118,7 +138,7 @@ void CMiniMapDisplay::DrawMap(const CEnginePrimitivePrepareInfo& info, const C2D
     if (!front)
         layer = 0x47;
     CPlayerGuiDef* def = const_cast<CPlayerGuiDef*>(&CPlayerGui::PeekGuiDef());
-    if (MiniMapIsPrisonCourtyard1 && hero->GetPos().Z > 51.0f) {
+    if (MiniMapIsPrisonCourtyard1 && hero->GetPos().Z > PRISON_MINIMAP_CHANGE_Z) {
         CMinimapNode* node;
         {
             CCharString name("MINIMAP_PRISONCOURTYARD2", -1);
@@ -127,7 +147,7 @@ void CMiniMapDisplay::DrawMap(const CEnginePrimitivePrepareInfo& info, const C2D
         MiniMapGraphic = node->Graphic;
         MiniMapIsPrisonCourtyard1 = false;
         MiniMapIsPrisonCourtyard2 = true;
-    } else if (MiniMapIsPrisonCourtyard2 && hero->GetPos().Z <= 51.0f) {
+    } else if (MiniMapIsPrisonCourtyard2 && hero->GetPos().Z <= PRISON_MINIMAP_CHANGE_Z) {
         CMinimapNode* node;
         {
             CCharString name("MINIMAP_PRISONCOURTYARD1", -1);
@@ -136,10 +156,10 @@ void CMiniMapDisplay::DrawMap(const CEnginePrimitivePrepareInfo& info, const C2D
         MiniMapGraphic = node->Graphic;
         MiniMapIsPrisonCourtyard1 = true;
         MiniMapIsPrisonCourtyard2 = false;
-    } else if (MiniMapIsHeadsmansHillNorth && hero->GetPos().Y <= 4740.0f) {
+    } else if (MiniMapIsHeadsmansHillNorth && hero->GetPos().Y <= HEADSMANS_HILL_MINIMAP_CHANGE_Y) {
         MiniMapIsHeadsmansHillNorth = false;
         MiniMapIsHeadsmansHillSouth = true;
-    } else if (MiniMapIsHeadsmansHillSouth && hero->GetPos().Y > 4740.0f) {
+    } else if (MiniMapIsHeadsmansHillSouth && hero->GetPos().Y > HEADSMANS_HILL_MINIMAP_CHANGE_Y) {
         MiniMapIsHeadsmansHillNorth = true;
         MiniMapIsHeadsmansHillSouth = false;
     }
@@ -148,3 +168,8 @@ void CMiniMapDisplay::DrawMap(const CEnginePrimitivePrepareInfo& info, const C2D
     info.Engine->SetPersistentPrimitive(*MapPrimitiveHandles[0], sprite, 0xc0);
     DrawMarkers(info, box, alpha, front);
 }
+
+#ifdef _MSC_VER
+// The unit's copy of map<CCharString, long>::find is the size form, as the function itself 0x0042BEF2 (20 bytes; 21 without this line). DrawMap does not call it.
+#pragma optimize("s", on)
+#endif

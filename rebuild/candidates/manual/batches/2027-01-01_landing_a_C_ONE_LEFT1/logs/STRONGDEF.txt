@@ -1,0 +1,47 @@
+SAME	0x00406880 new self (pickany) v 0x004093E0 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x00406880 new self (pickany) v 0x00409B70 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x00406880 new self (pickany) v 0x0040A7F0 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x00406880 new self (pickany) v 0x0040C790 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x005BB4E6 new self (pickany) v 0x005B76D1 (pickany): ?_M_insert_overflow@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@IAEXPAW4ECloth [comdat_cmp IDENTICAL]
+SAME	0x005BB4E6 new self (pickany) v 0x005B8743 (pickany): ?_M_insert_overflow@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@IAEXPAW4ECloth [comdat_cmp IDENTICAL]
+SAME	0x0070C0D0 new self (pickany) v 0x0070BE40 (pickany): ?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0070C0D0 new self (pickany) v 0x0070C900 (pickany): ?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0070C0D0 new self (pickany) v 0x0070D940 (pickany): ?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0070C0D0 new self (pickany) v 0x0070E2A0 (pickany): ?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0070C0D0 new self (pickany) v 0x0070E520 (pickany): ?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0070C0D0 new self (pickany) v 0x0070FE30 (pickany): ?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0070C0D0 new self (pickany) v 0x00710560 (pickany): ?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0070C0D0 new self (pickany) v 0x01229630 (pickany): ?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ [comdat_cmp IDENTICAL]
+SAME	0x004093E0 selection 1 -> 2 (pickany) v 0x00406880 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x004093E0 selection 1 -> 2 (pickany) v 0x00409B70 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x004093E0 selection 1 -> 2 (pickany) v 0x0040A7F0 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x004093E0 selection 1 -> 2 (pickany) v 0x0040C790 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x00409B70 selection 1 -> 2 (pickany) v 0x00406880 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x00409B70 selection 1 -> 2 (pickany) v 0x004093E0 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x00409B70 selection 1 -> 2 (pickany) v 0x0040A7F0 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x00409B70 selection 1 -> 2 (pickany) v 0x0040C790 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x0040A7F0 selection 1 -> 2 (pickany) v 0x00406880 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x0040A7F0 selection 1 -> 2 (pickany) v 0x004093E0 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x0040A7F0 selection 1 -> 2 (pickany) v 0x00409B70 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x0040A7F0 selection 1 -> 2 (pickany) v 0x0040C790 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x0040C790 selection 1 -> 2 (pickany) v 0x00406880 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x0040C790 selection 1 -> 2 (pickany) v 0x004093E0 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x0040C790 selection 1 -> 2 (pickany) v 0x00409B70 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+SAME	0x0040C790 selection 1 -> 2 (pickany) v 0x0040A7F0 (pickany): ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@ [comdat_cmp IDENTICAL]
+HEAD	004093e0 (strong) v 0x00406D90 (strong): ?ClampResolution@CUserProfileManager@@AAEXAAKJ@Z
+HEAD	004093e0 (strong) v 0x004083E0 (strong): ?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ
+HEAD	00409b70 (strong) v 0x00406D90 (strong): ?ClampResolution@CUserProfileManager@@AAEXAAKJ@Z
+HEAD	00409b70 (strong) v 0x004083E0 (strong): ?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ
+HEAD	0040a7f0 (strong) v 0x00406820 (strong): ?ConvertFloatToVideoOptionQuality@CUserProfileManager@@AAE?AW4EEngineVideoOptionQuality@@M@Z
+HEAD	0040a7f0 (strong) v 0x004083E0 (strong): ?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ
+HEAD	0040a7f0 (pickany) v 0x0040F0E0 (strong): ?ResetDimensions@CUIScreenUnitConverter@NUISystem@@SIXXZ
+HEAD	0040c790 (strong) v 0x00406D90 (strong): ?ClampResolution@CUserProfileManager@@AAEXAAKJ@Z
+HEAD	0040c790 (strong) v 0x004083E0 (strong): ?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ
+HEAD	005154c0 (pickany) v 0x00512410 (strong): ??RCIsHouseLargerThan@@QBE_NPBVCThingBuilding@@0@Z
+HEAD	00517500 (pickany) v 0x00512410 (strong): ??RCIsHouseLargerThan@@QBE_NPBVCThingBuilding@@0@Z
+HEAD	0051acf0 (pickany) v 0x00512410 (strong): ??RCIsHouseLargerThan@@QBE_NPBVCThingBuilding@@0@Z
+HEAD	00b814b0 (pickany) v 0x00A56530 (strong): ??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z
+HEAD	00b81640 (pickany) v 0x00A56530 (strong): ??DCMatrix3x4@@QBE?AVC3DVector@@ABV1@@Z
+HEAD	00c25f40 (strong) v 0x00C25F00 (strong): ?GetOutput@CFader@@QBEMXZ
+HEAD	00f39d10 (pickany) v 0x009F9CD0 (strong): ??0CRenderTarget@@QAE@XZ [the landed parent unit 0x00F38990 carries it]
+HEAD	00f39d10 (pickany) v 0x00F38920 (strong): ?DeleteData@?$CCountedPointer@VCRenderTarget@@@@SIXPAX@Z [the landed parent unit 0x00F38990 carries it]

@@ -1,5 +1,5 @@
 // CFader::Update() -- advance the ramped parameter by one update period, count the time the output sits at zero, step a fade-in/fade-out by its per-update step (finishing in state 3/2), and reset the silent time once the output is non-zero
-// Leaf: Update@CFader
+// Leaf: ?Update@CFader@@QAEXXZ
 // Grade: RELOCATION_MATCH (wave-2 sec6): the fade-in add as a stepwise local (float level = m_level; level +=
 //   m_fadeInStep; m_level = level;) pins retail's m_level-first x87 load; += / a = b + a / a = a + b all canonicalise to
 //   the step first
@@ -27,18 +27,15 @@ struct CRampedParam {                           // 0x34-byte ramped audio parame
     float GetValue() const;                     // out-of-line copy 0x00C0B730
 };
 
-static const float kPi = 3.14159265f;           // 0x0128F604
-static const float kTwoPi = 6.28318531f;        // 0x0128F608
-static const float kMinusPi = -3.14159265f;     // 0x012B1EB8
 
 inline float CRampedParam::GetValue() const
 {
     float value = m_value;
     if (m_bAngle) {
-        if (value >= kPi)
-            value -= kTwoPi;
-        else if (value < kMinusPi)
-            value += kTwoPi;
+        if (value >= 3.14159265f)
+            value -= 6.28318531f;
+        else if (value < -3.14159265f)
+            value += 6.28318531f;
     }
     return value;
 }

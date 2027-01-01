@@ -1,74 +1,37 @@
-// Behaviour test for 0x00517500 __insertion_sort<CThingBuilding**, CIsHouseLargerThan>: the range ends up ordered
-// largest house first, equal houses keep their input order (insertion sort is stable), both the memmove-to-front and
-// the unguarded walk-back paths run, and empty / one-element ranges are untouched.
-#include <cstdio>
-#include <cstring>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-class CThingBuilding { public: long HouseSize; };
-class CIsHouseLargerThan {
-public:
-    bool operator()(const CThingBuilding* a, const CThingBuilding* b) const { return a->HouseSize > b->HouseSize; }
-};
-inline void* __copy_trivial_backward(const void* first, const void* last, void* result)
+// Behaviour test for 0x00517500 __insertion_sort of the houses, larger ones first: links the row's object. A house larger than the first moves the whole sorted part up; any other goes to __unguarded_linear_insert.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCSimBuildingDef@@@@XZ=@Peek@12")
+#pragma comment(linker, "/alternatename:@Sort@12=??$__insertion_sort@PAPAVCThingBuilding@@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@0VCIsHouseLargerThan@@@Z")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+struct Definition { void* const* Table; long References; char pad[0x3C]; long LiveSpaces; };                 // CSimBuildingDef: +0x44
+class CThingBuilding { public: Definition* Sim; }; class CIsHouseLargerThan { public: unsigned char none; };
+static void __fastcall Deleted(Definition*) { WANT(!"a definition is deleted"); }
+static void* const g_table[2] = { (void*)Deleted, (void*)Deleted }; static Definition g_definitions[16]; static CThingBuilding g_houses[16]; static int g_asked;
+extern "C" void* __fastcall Peek(const CThingBuilding* self, int, Definition** out) { ++g_asked; *out = self->Sim; if (self->Sim) ++self->Sim->References; return out; }
+static bool Larger(const CThingBuilding* a, const CThingBuilding* b) { return a->Sim && b->Sim && a->Sim->LiveSpaces > b->Sim->LiveSpaces; }
+static unsigned long g_seed = 77; static int Random(int n) { g_seed = g_seed * 0x343FD + 0x269EC3; return (int)((g_seed >> 16) % n); }
+static void Houses(int missing)                                    // missing: one of so many houses has no definition (0: none)
 {
-    const int num = (int)((const char*)last - (const char*)first);
-    return (num > 0) ? std::memmove((char*)result - num, first, num) : ((char*)result - num);
+    for (int i = 0; i < 16; ++i) { g_definitions[i].Table = g_table; g_definitions[i].References = 3; g_definitions[i].LiveSpaces = Random(6) - 1; g_houses[i].Sim = missing && Random(missing) == 0 ? 0 : g_definitions + i; }
 }
-template <class _Tp> inline _Tp** copy_backward(_Tp** first, _Tp** last, _Tp** result)
-{
-    return (_Tp**)__copy_trivial_backward(first, last, result);
+static void Same() { for (int i = 0; i < 16; ++i) WANT(g_definitions[i].References == 3); }
+static int g_inserted;
+namespace std {
+template<class I, class T, class C> void __fastcall __unguarded_linear_insert(I last, T value, C compare);
+template<> void __fastcall __unguarded_linear_insert(CThingBuilding** last, CThingBuilding* value, CIsHouseLargerThan) { ++g_inserted; WANT(*last == value); while (Larger(value, last[-1])) { last[0] = last[-1]; --last; } *last = value; }
 }
-static int g_unguarded;
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __fastcall __unguarded_linear_insert(_RandomAccessIter last, _Tp val, _Compare comp)
-{
-    ++g_unguarded;
-    _RandomAccessIter next = last;
-    --next;
-    while (comp(val, *next)) {
-        *last = *next;
-        last = next;
-        --next;
-    }
-    *last = val;
-}
-template <class _RandomAccessIter, class _Tp, class _Compare>
-inline void __linear_insert(_RandomAccessIter first, _RandomAccessIter last, _Tp val, _Compare comp)
-{
-    if (comp(val, *first)) {
-        copy_backward(first, last, last + 1);
-        *first = val;
-    }
-    else
-        __unguarded_linear_insert(last, val, comp);
-}
-template <class _RandomAccessIter, class _Compare>
-void __fastcall __insertion_sort(_RandomAccessIter first, _RandomAccessIter last, _Compare comp)
-{
-    if (first == last) return;
-    for (_RandomAccessIter i = first + 1; i != last; ++i)
-        __linear_insert(first, i, *i, comp);
-}
-
+extern "C" void __fastcall Sort(CThingBuilding** first, CThingBuilding** last, unsigned long compare);
 int main()
 {
-    static const long sizes[10] = { 3, 9, 1, 4, 4, 12, 0, 4, 2, 9 };
-    CThingBuilding b[10];
-    CThingBuilding* a[10];
-    for (int i = 0; i < 10; ++i) { b[i].HouseSize = sizes[i]; a[i] = &b[i]; }
-    CIsHouseLargerThan comp;
-    __insertion_sort(a, a, comp);
-    __insertion_sort(a, a + 1, comp);
-    int ok = g_unguarded == 0;
-    for (int i = 0; i < 10; ++i) ok &= a[i] == &b[i];
-    __insertion_sort(a, a + 10, comp);
-    // expected: 12(b5) 9(b1) 9(b9) 4(b3) 4(b4) 4(b7) 3(b0) 2(b8) 1(b2) 0(b6)
-    static const int want[10] = { 5, 1, 9, 3, 4, 7, 0, 8, 2, 6 };
-    for (int i = 0; i < 10; ++i) ok &= a[i] == &b[want[i]];
-    ok &= g_unguarded > 0;
-    if (!ok) { std::printf("00517500_TEST FAIL\n"); return 1; }
-    std::printf("00517500_TEST PASS\n");
-    return 0;
+    for (int round = 0; round < 600; ++round) {
+        Houses(round % 3 ? 0 : 5); CThingBuilding *list[16], *want[16]; int i, k, n = Random(14), other = 0; for (i = 0; i < 16; ++i) list[i] = want[i] = g_houses + i;
+        for (i = 1; i < n; ++i) { CThingBuilding* house = want[i]; if (Larger(house, want[0])) k = 0; else { ++other; for (k = i; Larger(house, want[k - 1]); --k) ; } memmove(want + k + 1, want + k, (i - k) * sizeof want[0]); want[k] = house; }
+        g_inserted = 0; Sort(list, list + n, 0xCCCCCCCC); WANT(memcmp(list, want, sizeof list) == 0); WANT(g_inserted == other); Same();
+    }
+    printf(g_bad ? "00517500_TEST FAIL\n" : "00517500_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

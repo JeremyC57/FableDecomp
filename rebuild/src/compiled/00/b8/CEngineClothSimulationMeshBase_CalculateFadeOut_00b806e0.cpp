@@ -41,7 +41,7 @@ class CEngineSimulationManager : public CEngineSimulationManagerDonor {
 public:
 };
 
-extern CEngineSimulationManager* g_pEngineSimulationManager;   // 0x01436E68
+namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; }   // 0x01436E68
 
 class CEngineClothSimulationMeshBase {
 protected:
@@ -52,7 +52,7 @@ float CEngineClothSimulationMeshBase::CalculateFadeOut(const C3DVector& position
 {
     float fade = 0.0f;
     float distance = (position - PeekCameraPos(NEngineInternal::GPCamera)).GetMagnitude();
-    const CEngineSimulationManager* manager = g_pEngineSimulationManager;
+    const CEngineSimulationManager* manager = NEngineInternal::GPSimulationManager;
     float fadeBegin = manager->SimFadeBegin * manager->Zoom;
     fadeBegin *= manager->SimRadius;
     if (distance > fadeBegin) {

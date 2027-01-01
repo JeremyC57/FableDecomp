@@ -1,110 +1,32 @@
-// Behaviour test for 0x005154C0 std::__unguarded_insertion_sort_aux<CThingBuilding**, CThingBuilding*, CIsHouseLargerThan>:
-// insert every building of [first, last) backwards (no lower bound test) so the range ends sorted largest house first.
-#include "fable_compiler.h"
+// Behaviour test for 0x005154C0 __unguarded_insertion_sort_aux of the houses, larger ones first: links the row's object. Each house goes before the smaller ones; the largest stands in front of the range.
 #include <stdio.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __forceinline inline
-#define __declspec(x)
-#endif
-struct CRefCounted {                               // reference count base at +4 of a def (landed 0x00512410 model)
-    long Count;
-    void DecRef() { --Count; }
-    long GetRefCount() const { return Count; }
-};
-struct CBuildingSimDefinition {
-    virtual void v00();
-    virtual void Destroy();                        // slot 1 (+0x04)
-    CRefCounted Ref;                               // +0x04
-    unsigned char _pad08[0x44 - 0x08];
-    long HouseSize;                                // +0x44
-    FABLE_FORCEINLINE void ReleaseTemporary() { Ref.DecRef(); if (Ref.GetRefCount() == 0) Destroy(); }
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    FABLE_FORCEINLINE ~CDefPointer() { if (Object) { Object->ReleaseTemporary(); Object = 0; } }
-    T* operator->() const { return Object; }
-};
-class CThingBuilding {
-public:
-    struct CBuildingSimDefinition* Def;
-public:
-    CDefPointer<CBuildingSimDefinition> PeekPSimDefinition() const;   // 0x0082D2D0
-};
-
-namespace std {
-template <class Arg1, class Arg2, class Result>
-struct binary_function {
-    typedef Arg1 first_argument_type;
-    typedef Arg2 second_argument_type;
-    typedef Result result_type;
-};
-}
-
-class CIsHouseLargerThan : public std::binary_function<const CThingBuilding*, const CThingBuilding*, bool> {
-public:
-    __declspec(noinline) bool operator()(const CThingBuilding* a, const CThingBuilding* b) const   // 0x00512410 (same-TU body)
-    {
-        if (a->PeekPSimDefinition().Object && b->PeekPSimDefinition().Object)
-            return a->PeekPSimDefinition()->HouseSize > b->PeekPSimDefinition()->HouseSize;
-        return false;
-    }
-};
-
-namespace std {
-
-template <class RandomAccessIter, class T, class Compare>
-inline void __unguarded_linear_insert(RandomAccessIter last, T val, Compare comp)
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCSimBuildingDef@@@@XZ=@Peek@12")
+#pragma comment(linker, "/alternatename:@Sort@16=??$__unguarded_insertion_sort_aux@PAPAVCThingBuilding@@PAV1@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@00VCIsHouseLargerThan@@@Z")
+#define WANT(x) do { if (!(x)) { if (++g_bad < 20) printf("line %d: %s\n", __LINE__, #x); } } while (0)
+static int g_bad;
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+struct Definition { void* const* Table; long References; char pad[0x3C]; long LiveSpaces; };                 // CSimBuildingDef: +0x44
+class CThingBuilding { public: Definition* Sim; }; class CIsHouseLargerThan { public: unsigned char none; };
+static void __fastcall Deleted(Definition*) { WANT(!"a definition is deleted"); }
+static void* const g_table[2] = { (void*)Deleted, (void*)Deleted }; static Definition g_definitions[16]; static CThingBuilding g_houses[16]; static int g_asked;
+extern "C" void* __fastcall Peek(const CThingBuilding* self, int, Definition** out) { ++g_asked; *out = self->Sim; if (self->Sim) ++self->Sim->References; return out; }
+static bool Larger(const CThingBuilding* a, const CThingBuilding* b) { return a->Sim && b->Sim && a->Sim->LiveSpaces > b->Sim->LiveSpaces; }
+static unsigned long g_seed = 77; static int Random(int n) { g_seed = g_seed * 0x343FD + 0x269EC3; return (int)((g_seed >> 16) % n); }
+static void Houses(int missing)                                    // missing: one of so many houses has no definition (0: none)
 {
-    RandomAccessIter next = last;
-    --next;
-    while (comp(val, *next)) {
-        *last = *next;
-        last = next;
-        --next;
-    }
-    *last = val;
+    for (int i = 0; i < 16; ++i) { g_definitions[i].Table = g_table; g_definitions[i].References = 3; g_definitions[i].LiveSpaces = Random(6) - 1; g_houses[i].Sim = missing && Random(missing) == 0 ? 0 : g_definitions + i; }
 }
-
-template <class RandomAccessIter, class T, class Compare>
-void __fastcall __unguarded_insertion_sort_aux(RandomAccessIter first, RandomAccessIter last, T*, Compare comp)
-{
-    for (RandomAccessIter i = first; i != last; ++i)
-        __unguarded_linear_insert(i, T(*i), comp);
-}
-
-}
-
-template void __fastcall std::__unguarded_insertion_sort_aux<CThingBuilding**, CThingBuilding*, CIsHouseLargerThan>(
-    CThingBuilding** first, CThingBuilding** last, CThingBuilding**, CIsHouseLargerThan comp);
-
-
-static int g_destroys = 0;
-void CBuildingSimDefinition::v00() { }
-void CBuildingSimDefinition::Destroy() { ++g_destroys; }
-CDefPointer<CBuildingSimDefinition> CThingBuilding::PeekPSimDefinition() const
-{
-    CDefPointer<CBuildingSimDefinition> p;
-    p.Object = Def;                                 // the test's defs hold a large count, so temporaries never destroy them
-    return p;
-}
-
+static void Same() { for (int i = 0; i < 16; ++i) WANT(g_definitions[i].References == 3); }
+extern "C" void __fastcall Sort(CThingBuilding** first, CThingBuilding** last, CThingBuilding**, unsigned long compare);
 int main()
 {
-    const int N = 7;
-    long sizes[N] = { 1000, 3, 9, 1, 9, 7, 4 };     // [0] is the unguarded sentinel (the largest house)
-    CBuildingSimDefinition defs[N];
-    CThingBuilding buildings[N];
-    CThingBuilding* a[N];
-    for (int k = 0; k < N; ++k) {
-        defs[k].Ref.Count = 100000; defs[k].HouseSize = sizes[k];
-        buildings[k].Def = &defs[k]; a[k] = &buildings[k];
+    for (int round = 0; round < 400; ++round) {
+        Houses(0); CThingBuilding *list[18], *want[18]; int i, k, start = 1 + Random(3), n = start + Random(13); g_definitions[0].LiveSpaces = 99; for (i = 0; i < 16; ++i) list[i] = want[i] = g_houses + i;
+        for (i = start; i < n; ++i) { CThingBuilding* house = want[i]; for (k = i; Larger(house, want[k - 1]); --k) want[k] = want[k - 1]; want[k] = house; }
+        g_asked = 0; Sort(list + start, list + n, 0, 0xCCCCCCCC); WANT(memcmp(list, want, 16 * sizeof list[0]) == 0); WANT(n == start || g_asked >= 4 * (n - start)); Same();
     }
-    std::__unguarded_insertion_sort_aux(a + 1, a + N, (CThingBuilding**)0, CIsHouseLargerThan());
-    int ok = 1;
-    long want[N] = { 1000, 9, 9, 7, 4, 3, 1 };
-    for (int k = 0; k < N; ++k) if (a[k]->Def->HouseSize != want[k]) ok = 0;
-    if (a[0] != &buildings[0] || g_destroys != 0) ok = 0;
-    printf(ok ? "005154c0_TEST PASS\n" : "005154c0_TEST FAIL\n");
-    return ok ? 0 : 1;
+    printf(g_bad ? "005154c0_TEST FAIL\n" : "005154c0_TEST PASS\n");
+    return g_bad ? 1 : 0;
 }

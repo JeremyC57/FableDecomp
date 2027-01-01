@@ -1,0 +1,13 @@
+??$_Construct@W4EClothingSuitPart@@W41@@std@@YAXPAW4EClothingSuitPart@@ABW41@@Z
+??$_Destroy@PAW4EClothingSuitPart@@@std@@YAXPAW4EClothingSuitPart@@0@Z
+??$_Destroy@W4EClothingSuitPart@@@std@@YAXPAW4EClothingSuitPart@@@Z
+??$__destroy@PAW4EClothingSuitPart@@W41@@std@@YAXPAW4EClothingSuitPart@@00@Z
+??$__destroy_aux@PAW4EClothingSuitPart@@@std@@YAXPAW4EClothingSuitPart@@0ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAW4EClothingSuitPart@@IW41@@std@@YIPAW4EClothingSuitPart@@PAW41@IABW41@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@IAEXPAW4EClothingSuitPart@@00@Z
+?allocate@?$allocator@W4EClothingSuitPart@@@std@@QAEPAW4EClothingSuitPart@@IPBX@Z
+?deallocate@?$allocator@W4EClothingSuitPart@@@std@@QAEXPAW4EClothingSuitPart@@I@Z
+?size@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@QBEIXZ

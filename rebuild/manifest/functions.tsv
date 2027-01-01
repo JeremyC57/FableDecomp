@@ -145,7 +145,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004067f0	OnPreDeviceReset	CUserProfileManager	__thiscall	void	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CUserProfileManager_OnPreDeviceReset_004067f0.cpp
 00406800	OnPostDeviceReset	CUserProfileManager	__thiscall	bool	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CUserProfileManager_OnPostDeviceReset_00406800.cpp
 00406820	ConvertFloatToVideoOptionQuality	CUserProfileManager	__thiscall	EEngineVideoOptionQuality	2	CUserProfileManager *,float	1	yes	accepted									
-00406880	GetAnimFilter	NCreatureMode::CModeBlock	__thiscall	CAnimFilterBase *	1	CModeBlock *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CModeBlock_GetAnimFilter_00406880.cpp
+00406880	GetDisplayModes	CUserProfileManager	__thiscall	CAnimFilterBase *	1	CModeBlock *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CModeBlock_GetAnimFilter_00406880.cpp
 00406890	GetMaxRefreshRate	CUserProfileManager	__thiscall	ulong	1	CUserProfileManager *	1	yes	accepted									
 004068d0	ClampVideoOption	CUserProfileManager	__thiscall	void	6	CUserProfileManager *,float *,float,float,float,float	1	yes	accepted									
 004069e0	GetAutoSaveDisplayName	CUserProfileManager	__thiscall	CWideString	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CUserProfileManager_GetAutoSaveDisplayName_004069e0.cpp
@@ -11646,7 +11646,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005bb3d1	map	std::map<EClothingSuitPart,bool,std::less<EClothingSuitPart>,std::allocator<std::pair<EClothingSuitPart const,bool>>>	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CDisplayManager_CopyBackBufferToTexture_005bb3d1.cpp
 005bb3ef	push_back	std::list<CDefPointer<const CAppearanceModifierDef> >	__thiscall	void	2	void *,unsigned long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\global_ListPushFrontWrapper005bb3ef_005bb3ef.cpp
 005bb409	_M_insert_overflow	std::vector<std::pair<EClothingSuitPart, NUISystem::CComponent *>, std::allocator<std::pair<EClothingSuitPart, NUISystem::CComponent *>>>	unknown	undefined	0		0	yes	accepted									
-005bb4e6	_M_insert_overflow	std::vector<SValue04>	unknown	undefined	0		0	yes	accepted									
+005bb4e6	_M_insert_overflow	std::vector<EClothingSuitPart, std::allocator<EClothingSuitPart>>	unknown	undefined	0		0	yes	accepted									
 005bb5ae	StdList_Dtor_005bb5ae	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5b\CActiveFile_OnReadFinished_005bb5ae.cpp
 005bb5c5	equal_range	std::_Rb_tree	__thiscall	bool	3	CompareDataOffset *,ulong,ulong	1	yes	accepted									
 005bb5ef	insert_unique	std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long>>, std::less<EClothingSuitPart>, std::allocator<std::pair<EClothingSuitPart const, long>>>	unknown	undefined	0		0	yes	accepted									
@@ -15869,7 +15869,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00698950	ReleaseScriptedControl	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
 006989d0	GetPBuildingThingOccupying	NCameraModes	__fastcall	CThingBuilding *	1	CThing *	1	yes	accepted									
 00698a30	PlayCameraSoundThroughObservedThing	_global	__fastcall	void	3	CThing *,CCameraManagerDef *,CCharString *	1	yes	accepted									
-00698b20	PlayCameraSound	CGameCameraManager	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
+00698b20	PlayCameraSoundThroughObservedThing	CGameCameraManager	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 00698b50	PushUpManualCameraList	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
 00698c30	PushDownManualCameraList	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
 00698d10	PushProjectileWeaponMode	_global	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
@@ -38488,7 +38488,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a8d750	vector	std::vector<unsigned short>	unknown	undefined	0		0	yes	accepted									
 00a8d7c0	DeleteData	CCountedPointer<CScopedMemoryHandle>	__fastcall	void	1	void *	1	yes	accepted									
 00a8d840	find	std::_Rb_tree<CUnprovenKey_00a8d840,CUnprovenValue_00a8d840,CUnprovenKeyOfValue_00a8d840,std::less<CUnprovenKey_00a8d840>,std::allocator<CUnprovenValue_00a8d840> >	unknown	undefined	0		0			discovered	gapscan							
-00a8d8c0	Move_CountedPointer_00a8d8c0	_global	unknown	undefined	0		0			discovered	gapscan							
+00a8d8c0	__copy	std	unknown	undefined	0		0			discovered	gapscan							
 00a8d940	CCountedPointer_Release_00a8d940	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a8d940.cpp
 00a8d980	CCountedPointer_Release_00a8d980	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a8\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a8d980.cpp
 00a8d9f0	Reset	CCountedPointer_00a8d7c0	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									

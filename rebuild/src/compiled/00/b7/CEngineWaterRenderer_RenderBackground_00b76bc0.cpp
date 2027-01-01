@@ -6,8 +6,11 @@
 //   CShaderRenderManager::ApplyVertexShader @ 0x00988020, ApplyPixelShader @ 0x00988140, SetUserVertexShaderConstant @ 0x00989B00,
 //   SetBoneTransform @ 0x0098A7F0, BoneMatrices.resize @ 0x00B7EDF0, the inline SetPixelShaderConstant and PrepareForRender(0x604);
 //   CEngineWaterRenderer::RenderBackgroundList @ 0x00B6E260.
-// Globals: the two function-local statics of SetupBackgroundShaderConstantsAndFog (0x00B7F0F0; its body stands in the text of this row, as at HEAD; guard word 0x014378A8:
-//   bit 1 the 0.8/0.8/0/0 constant @ 0x01437898, bit 2 the 0/0.4/0.8/1 colour @ 0x01437888).
+// Unit: SetupBackgroundShaderConstantsAndFog 0x00B7F0F0 stands in this file, and its row includes this one. RenderBackground has it in place and reads the same two
+//   function-local statics. The PDB line records put it in engine_water_renderer_inline.hpp 588-615. FABLE_FORCEINLINE: with plain inline, or as an ordinary
+//   function, VC7.1 calls it here (1289 bytes, Fable.exe 1965).
+// Globals: the statics light_dot 0x01437898 (0.8, 0.8, 0, 0; guard bit 1) and colour 0x01437888 (0, 0.4, 0.8, 1; guard bit 2), guard word 0x014378A8. Names and types:
+//   Ego_r.pdb, where colour stands 16 bytes before light_dot, as in Fable.exe.
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // 0x00B7EDF0 as in Fable.exe
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
 #define FABLE_RETAIL_PASS22_WATER_ORIGINAL_COMPLETE_OWNER   // engine/CEngineWaterRenderer.h: the class with its private Set.../Setup... members
@@ -83,6 +86,26 @@ static FABLE_FORCEINLINE void SetStateStateMaskFirst(CRenderStateManager::CState
     }
 }
 
+FABLE_FORCEINLINE void CEngineWaterRenderer::SetupBackgroundShaderConstantsAndFog()
+{
+    NEngineInternal::GPShaderRenderManager->SetBoneMatrixCount(4);
+    NEngineInternal::GPShaderRenderManager->SetBoneTransform(0, Settings.OtherBackgroundShaderVars);
+    NEngineInternal::GPShaderRenderManager->SetBoneTransform(1, Settings.ShoreLookupMaskMatrix);
+    NEngineInternal::GPShaderRenderManager->SetBoneTransform(2, Settings.ShoreLookupMaskMatrixForBounds);
+    NEngineInternal::GPShaderRenderManager->SetBoneTransform(3, Settings.ShoreLookupMaskMatrix2);
+    if (HighendWaterEnabled) {
+        float factor = WaterBumpFactor * Settings.BumpMatFactor;
+        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(3, factor, 0.0f, factor * -0.5f, 1.0f);
+    } else {
+        static C4DVector light_dot(0.8f, 0.8f, 0.0f, 0.0f);
+        static CRGBFloatColour colour(0.0f, 0.4f, 0.8f, 1.0f);
+        CRGBFloatColour modulated = colour * NEngineInternal::GPLightingManager->PeekGlobalDiffuseColour();
+        NEngineInternal::GPShaderRenderManager->SetPixelShaderConstant(5, light_dot);
+        NEngineInternal::GPShaderRenderManager->SetPixelShaderConstant(6, C4DVector(modulated));
+    }
+    NEngineInternal::GPShaderRenderManager->PrepareForRender(0x604);
+}
+
 void CEngineWaterRenderer::RenderBackground(const float time)
 {
     CRenderStateScopedCaptureBlock capture;
@@ -94,23 +117,7 @@ void CEngineWaterRenderer::RenderBackground(const float time)
             NEngineInternal::GPShaderRenderManager->ApplyVertexShader(WaterBackgroundLowEndVertexShader, false);
             NEngineInternal::GPShaderRenderManager->ApplyPixelShader(WaterLowEndPixelShader);
         }
-        // the body of SetupBackgroundShaderConstantsAndFog 0x00B7F0F0, expanded here (a copy of the function would clash with its strong home)
-    NEngineInternal::GPShaderRenderManager->SetBoneMatrixCount(4);
-    NEngineInternal::GPShaderRenderManager->SetBoneTransform(0, Settings.OtherBackgroundShaderVars);
-    NEngineInternal::GPShaderRenderManager->SetBoneTransform(1, Settings.ShoreLookupMaskMatrix);
-    NEngineInternal::GPShaderRenderManager->SetBoneTransform(2, Settings.ShoreLookupMaskMatrixForBounds);
-    NEngineInternal::GPShaderRenderManager->SetBoneTransform(3, Settings.ShoreLookupMaskMatrix2);
-    if (HighendWaterEnabled) {
-        float factor = WaterBumpFactor * Settings.BumpMatFactor;
-        NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(3, factor, 0.0f, factor * -0.5f, 1.0f);
-    } else {
-        static C4DVector lowEndConstant(0.8f, 0.8f, 0.0f, 0.0f);
-        static CRGBFloatColour lowEndColour(0.0f, 0.4f, 0.8f, 1.0f);
-        CRGBFloatColour colour = lowEndColour * NEngineInternal::GPLightingManager->PeekGlobalDiffuseColour();
-        NEngineInternal::GPShaderRenderManager->SetPixelShaderConstant(5, lowEndConstant);
-        NEngineInternal::GPShaderRenderManager->SetPixelShaderConstant(6, C4DVector(colour));
-    }
-    NEngineInternal::GPShaderRenderManager->PrepareForRender(0x604);
+        SetupBackgroundShaderConstantsAndFog();
         RenderBackgroundList(AlphaedBackgroundRenderList, time);
         SetStateStateMaskFirst(reinterpret_cast<CRenderManagerCoreView*>(NEngineInternal::GPRenderManager)->AlphaBlendEnable, 0,
                                reinterpret_cast<CRenderManagerCoreView*>(NEngineInternal::GPRenderManager));   // SetAlphaBlendEnable(false)

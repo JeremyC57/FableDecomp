@@ -1,5 +1,5 @@
 // CInstanceManager::StartIdleInstances() -- start every idle instance and report whether both instances have finished
-// Leaf: StartIdleInstances
+// Leaf: ?StartIdleInstances@CInstanceManager@@QAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2D160, length 64 bytes (62 + int3 padding), __fastcall, plain `ret`, bool.
 // Callers: 0x00C15B5B and the tail jump of 0x00C2D2D0 (landed "OnInitialActivate": FadeOutAll(0) then this).
 // Callees: CInstance::IsIdle @ 0x00C38840, CInstance::Start @ 0x00C38A20, CInstance::IsFinished @ 0x00C38830.
@@ -17,16 +17,13 @@ public:
     {
         float value = m_value;
         if (m_bAngle) {
-            if (value >= kPi)
-                return value - kTwoPi;
-            if (value < kMinusPi)
-                return value + kTwoPi;
+            if (value >= 3.14159265f)
+                return value - 6.28318531f;
+            if (value < -3.14159265f)
+                return value + 6.28318531f;
         }
         return value;
     }
-    static const float kPi;                 // 0x0128F604
-    static const float kTwoPi;              // 0x0128F608
-    static const float kMinusPi;            // 0x012B1EB8
     float         m_value;                  // +0x00 current value
     unsigned char _pad_0x04[0x2c];
     bool          m_bAngle;                 // +0x30 wrap the value into [-pi, pi)

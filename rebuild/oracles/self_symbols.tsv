@@ -70,7 +70,7 @@ address	symbol	status	leaf_given
 004067b0	?GetMaxSaveSlots@CUserProfileManager@@QBEJXZ	MATCH	?GetMaxSaveSlots@CUserProfileManager@@QBEJXZ
 004067f0	?OnPreDeviceReset@CUserProfileManager@@MAEXXZ	MATCH	?OnPreDeviceReset@CUserProfileManager@@MAEXXZ
 00406820	?ConvertFloatToVideoOptionQuality@CUserProfileManager@@AAE?AW4EEngineVideoOptionQuality@@M@Z	RELOCATION_MATCH	?ConvertFloatToVideoOptionQuality@CUserProfileManager@@AAE?AW4EEngineVideoOptionQuality@@M@Z
-00406880	?CModeBlock_GetAnimFilter@@YIPAVCAnimFilterBase@@PAUCModeBlock@@@Z	MATCH	GetAnimFilter
+00406880	?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ	MATCH	?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ
 00406890	?GetMaxRefreshRate@CUserProfileManager@@QBEKXZ	RELOCATION_MATCH	?GetMaxRefreshRate@CUserProfileManager@@QBEKXZ
 004069e0	?GetAutoSaveDisplayName@CUserProfileManager@@QAE?AVCWideString@@XZ	RELOCATION_MATCH	GetAutoSaveDisplayName
 00406a80	?GetEmptySlotName@CUserProfileManager@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	?GetEmptySlotName@CUserProfileManager@@QBE?AVCWideString@@XZ
@@ -5629,7 +5629,7 @@ address	symbol	status	leaf_given
 005bb090	??1?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@XZ
 005bb102	?erase@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAEXU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@2@0@Z	RELOCATION_MATCH	?erase@?$_Rb_tree@
 005bb3d1	??0?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??0?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@XZ
-005bb4e6	?_M_insert_overflow@SValue04Vector@@QAEXPAUSValue04@@ABU2@ABU__false_type@@K_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
+005bb4e6	?_M_insert_overflow@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@IAEXPAW4EClothingSuitPart@@ABW43@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@W4EClothingSuitPart@@V?$allocator@W4EClothingSuitPart@@@std@@@std@@IAEXPAW4EClothingSuitPart@@ABW43@ABU__false_type@2@I_N@Z
 005bb5ae	??1?$_List_base@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@std@@@std@@QAE@XZ
 005bb5c5	?equal_range@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@U12@@2@ABW4EClothingSuitPart@@@Z	RELOCATION_MATCH	?equal_range@?$_Rb_tree@
 005bb72e	??$GetTC@VCTCSkeletalMorph@@@CThing@@QAE_NPAPAVCTCSkeletalMorph@@@Z	RELOCATION_MATCH	??$GetTC@VCTCSkeletalMorph@@@CThing@@QAE_NPAPAVCTCSkeletalMorph@@@Z
@@ -7762,7 +7762,7 @@ address	symbol	status	leaf_given
 00698840	?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	RELOCATION_MATCH	?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
 00698950	?ReleaseScriptedControl@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	ReleaseScriptedControl
 00698a30	?PlayCameraSoundThroughObservedThing@?A0x9d6051a8@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z	RELOCATION_MATCH	?PlayCameraSoundThroughObservedThing@?A0x
-00698b20	?PlayCameraSound@CGameCameraManager@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	PlayCameraSound
+00698b20	?PlayCameraSoundThroughObservedThing@CGameCameraManager@@QBEXABVCCharString@@@Z	RELOCATION_MATCH	?PlayCameraSoundThroughObservedThing@CGameCameraManager@@QBEXABVCCharString@@@Z
 00698c30	?PushDownManualCameraList@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	PushDownManualCameraList
 00698d10	?PushProjectileWeaponMode@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	?PushProjectileWeaponMode@CGameCameraManager@@QAEXXZ
 00698e40	?PushZTargetMode@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	PushZTargetMode
@@ -19550,7 +19550,7 @@ address	symbol	status	leaf_given
 00a8d5c0	??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DBone2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@IABV1@ABU__false_type@0@@Z	MATCH	??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DBone2@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DBone2@@@@PAV1@IABV1@ABU__false_type@0@@Z
 00a8d750	??0?$vector@GV?$allocator@G@std@@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@G
 00a8d7c0	?DeleteData@?$CCountedPointer@VCScopedMemoryHandle@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@
-00a8d8c0	?Move_CountedPointer_00a8d8c0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00a8d8c0
+00a8d8c0	??$__copy@PAV?$CCountedPointer@VCScopedMemoryHandle@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCScopedMemoryHandle@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAV?$CCountedPointer@VCScopedMemoryHandle@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCScopedMemoryHandle@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 00a8d9f0	?Reset@CCountedPointer_00a8d7c0@@QAEXPAX@Z	RELOCATION_MATCH	?Reset@CCountedPointer_00a8d7c0@@QAEXPAX@Z
 00a8db30	??$__destroy_aux@PAV?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAV?$CCountedPointer@VC3DBone2@@@@@std@@YIXPAV?$CCountedPointer@VC3DBone2@@@@0ABU__false_type@0@@Z
 00a8ddc0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DBone2@@@@V?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DBone2@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DBone2@@@@V?$allocator@V?$CCountedPointer@VC3DBone2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DBone2@@@@ABV3@ABU__false_type@2@I_N@Z
@@ -19898,7 +19898,7 @@ address	symbol	status	leaf_given
 00ab4490	??$__uninitialized_fill_n@PAVCStreamInfo@CVertexShaderInput@@IV12@@std@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@IABV12@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@PAVCStreamInfo@CVertexShaderInput@@IV12@@std@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@IABV12@ABU__false_type@0@@Z
 00ab4540	?_M_insert_overflow@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@IAEXPAVCStreamInfo@CVertexShaderInput@@ABV34@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@IAEXPAVCStreamInfo@CVertexShaderInput@@ABV34@ABU__false_type@2@I_N@Z
 00ab4640	?push_back@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAEXABVCStreamInfo@CVertexShaderInput@@@Z	RELOCATION_MATCH	?push_back@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAEXABVCStreamInfo@CVertexShaderInput@@@Z
-00ab4690	?ScalarDeletingDestructor@CVertexShaderInput@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00ab4690	??_GCVertexShaderInput@@UAEPAXI@Z	RELOCATION_MATCH	??_GCVertexShaderInput@@UAEPAXI@Z
 00ab46e0	?GetPos@CMouseDX@@UBEXPAVC2DVector@@@Z	MATCH	GetPos
 00ab4700	?SetPos@CMouseDX@@UAEXPBVC2DVector@@@Z	RELOCATION_MATCH	?SetPos@CMouseDX@@UAEXPBVC2DVector@@@Z
 00ab4830	?UpdateAcquired@CMouseDX@@IAEXXZ	RELOCATION_MATCH	?UpdateAcquired@CMouseDX@@IAEXXZ
@@ -25532,7 +25532,7 @@ address	symbol	status	leaf_given
 00f38920	?DeleteData@?$CCountedPointer@VCRenderTarget@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VCRenderTarget@@@@SIXPAX@Z
 00f38930	?EndComposition@CSurfaceCompositor@@QAEXXZ	RELOCATION_MATCH	EndComposition
 00f39ca0	?Reset@?$CCountedPointer@VCRenderTarget@@@@QAEXPAVCRenderTarget@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCRenderTarget@@@@QAEXPAVCRenderTarget@@@Z
-00f39d10	?ScalarDeletingDestructor@CSurfaceCompositor@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00f39d10	??_GCSurfaceCompositor@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSurfaceCompositor@@UAEPAXI@Z
 00f39e50	?CalcShuffleOperations@CRangeCompressor@@AAEJKPAK0@Z	MATCH	?CalcShuffleOperations@CRangeCompressor@@AAEJKPAK0@Z
 00f39ed0	?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z	RELOCATION_MATCH	?Decompress@CRangeCompressor@@QAEXPBEJJPAX@Z
 00f3a270	?CalcMemoryNeededBitCompressed@CRangeCompressor@@AAEJABV?$CArray@K@@@Z	MATCH	?CalcMemoryNeededBitCompressed@CRangeCompressor@@AAEJABV?$CArray@K@@@Z
@@ -37083,3 +37083,4 @@ address	symbol	status	leaf_given
 00c59de0	?CalcPitchDelta@CSalBaseVoice@@KAMMMM@Z	RELOCATION_MATCH	?CalcPitchDelta@CSalBaseVoice@@KAMMMM@Z
 00c5a700	?CalcMultiFuncEnvelope@CSalSwBaseVoice@@AAE_NPBU_CMULTIFUNCENVELOPE@@_N@Z	RELOCATION_MATCH	?CalcMultiFuncEnvelope@CSalSwBaseVoice@@AAE_NPBU_CMULTIFUNCENVELOPE@@_N@Z
 00f359f0	?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z	RELOCATION_MATCH	?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z
+0070c0d0	?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ	RELOCATION_MATCH	?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ

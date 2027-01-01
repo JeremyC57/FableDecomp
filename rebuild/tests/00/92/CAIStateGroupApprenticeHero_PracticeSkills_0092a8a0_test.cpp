@@ -34,8 +34,7 @@ extern "C" void __fastcall Destroy(void* self, int, const char** slot) { CHECK(s
 #pragma comment(linker, "/alternatename:?DestroyItem@CAIStateGroupBase@@IAEXABVCCharString@@@Z=@Destroy@12")
 extern "C" void __fastcall Create(void* self, int, const char** item, const char** slot) { CHECK(self == g_self); Log("item:%s:%s", *item, *slot); }
 #pragma comment(linker, "/alternatename:?CreateItem@CAIStateGroupBase@@IAEXABVCCharString@@0@Z=@Create@16")
-extern "C" { float LookFov = 0.125f; }
-#pragma comment(linker, "/alternatename:?LookFov@@3MA=_LookFov")
+static const float LookFov = 0.01f;                                   // a static number of the file
 static char g_want[8192]; static int g_step, g_failAt; static bool g_dummy; static unsigned long g_first, g_later; static int g_draws; static bool g_change;     // g_change: the kind goes from 1 to 0 with the first walk; only so the row plays two animations
 static void Want(const char* text) { std::strcat(g_want, text); }
 static bool Good() { return ++g_step != g_failAt; }                  // the result of the next step
@@ -101,7 +100,13 @@ static bool Try(long kind, unsigned long first, unsigned long later, int failAt)
     Group(); At<long>(g_self, 0x1C) = start; g_dummy = true; g_step = g_draws = 0; g_seed = 1000;
     result = Row(g_self); EXPECT(g_want); CHECK(result == good); CHECK(g_strings == 0); return good;
 }
-extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }     // what the object names beside: tables and copies
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }     // what the object names beside: GoToLibrary, tables and copies
+#pragma comment(linker, "/alternatename:?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?AIAction_MoveToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@AA_NW4EMovementType@@_N4PBVCThing@@4M@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetObjectWithScriptName@CAIStateGroup_ApprenticeHero@@IAEPAVCThingGameObject@@ABVCCharString@@@Z=_Never")
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z=_Never")
 int main()
 {
     long kind; int failAt; static const unsigned long firsts[4] = { 0, 10, 7, 0x80000001 };

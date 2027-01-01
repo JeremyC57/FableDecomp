@@ -1,8 +1,5 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-class CVertexShaderInput { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CVertexShaderInput::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CVertexShaderInput::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table
+// Leaf: ??_GCVertexShaderInput@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB4690, 30 bytes, `ret 4`.
+// Option S thin row: the unit is the row of the constructor 0x00AB3B10, which writes the class table and this function.
+#include "../src/compiled/00/ab/CVertexShaderInput_CVertexShaderInput_00ab3b10.cpp"

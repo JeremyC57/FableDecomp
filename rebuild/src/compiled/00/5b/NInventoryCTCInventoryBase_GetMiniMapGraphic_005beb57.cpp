@@ -10,7 +10,7 @@
 // ~CCharString @ 0x0099EAE0 ("MINIMAP_PRISONCOURTYARD1" 0x01253D5C, "MINIMAP_EXECUTIONTREE" 0x01253D44, "MINIMAP_PRISONCOURTYARD2"
 // 0x01253D24), CTCBase::GetPlayerManager() const @ 0x00686D50, CPlayerManager::GetMainPlayer() const @ 0x00449960,
 // CPlayer::PeekPControlledCreature @ 0x00487DD0, IS_THING_ALIVE<T> @ 0x0043DBF0 (`__fastcall`, the pointer by reference), CThing::
-// GetPos @ 0x004C73D0; the float 0x01253D40 (51.0) is the landed g_mapEdgeZ. CRegion::MiniMapGraphic at retail +0x28.
+// GetPos @ 0x004C73D0; the float 0x01253D40 (51.0) is the compiler's constant. CRegion::MiniMapGraphic at retail +0x28.
 // Shape: the landed CMiniMapDisplay::InitialiseOnRegionLoad idiom -- each lookup key is a block-scoped CCharString local whose
 // find result is read after the block (`mov esi,eax ; dtor ; mov edi,[esi+14h]`); the first and third keys and the hero pointer share
 // the dead argument slot ([ebp+8]) because their scopes are disjoint (the hero lives in its own block), the "MINIMAP_EXECUTIONTREE"
@@ -50,7 +50,6 @@
 //   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
-extern const float g_mapEdgeZ;                  // 0x01253D40 (51.0f)
 #include "engine/NInventory_CTCInventoryBase.h"
 
 typedef std::map<CCharString, long> CGraphicMap;
@@ -77,7 +76,7 @@ unsigned long CTCInventoryBase::GetMiniMapGraphic(CRegion& region) const
     }
     {
         const CThingPlayerCreature* hero = PeekPlayerManager().GetMainPlayer().PeekPControlledCreature();
-        if (IS_THING_ALIVE(hero) && isPrisonCourtyard && hero->GetPos().Z > g_mapEdgeZ) {
+        if (IS_THING_ALIVE(hero) && isPrisonCourtyard && hero->GetPos().Z > 51.0f) {
             CGraphicMap::const_iterator upperCourtyard;
             {
                 CCharString name("MINIMAP_PRISONCOURTYARD2");

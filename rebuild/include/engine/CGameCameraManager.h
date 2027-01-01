@@ -235,6 +235,15 @@ private:
     void SwitchIntoScriptedControl();
     void UpdateCleanupFlags();                                                                // 0x00697C60
 #endif
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_OBSERVEDTHINGSOUND
+    // Opt-in (rows 0x00698B20 and 0x00698B50): Ego_r.pdb / FableWin.pdb ?PlayCameraSoundThroughObservedThing@CGameCameraManager@@QBEXABVCCharString@@@Z
+    // (its body stands in engine/CGameCameraManager_PlayCameraSound.h) and ?PushUpManualCameraList@CGameCameraManager@@QAEXXZ, both public.
+    // Declarations only: no layout change.
+public:
+    void PlayCameraSoundThroughObservedThing(const CCharString& name) const;                  // 0x00698B20
+    void PushUpManualCameraList();                                                            // 0x00698B50
+private:
+#endif
 #ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_PUSHZTARGETMODE
     // Opt-in (row 0x00698E40): Ego_r.pdb / FableWin.pdb ?PushZTargetMode@CGameCameraManager@@QAEXXZ and the private
     // ?PreparePendingMode@CGameCameraManager@@AAEXV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z (0x00698840). Declarations only: no layout change.

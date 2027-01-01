@@ -16,48 +16,22 @@
 //   lands on the spilled `last` word as retail.
 
 #include "fable_compiler.h"
-struct CRefCounted {                               // reference count base at +4 of a def (landed 0x00512410 model)
-    long Count;
-    void DecRef() { --Count; }
-    long GetRefCount() const { return Count; }
-};
-struct CBuildingSimDefinition {
-    virtual void v00();
-    virtual void Destroy();                        // slot 1 (+0x04)
-    CRefCounted Ref;                               // +0x04
-    unsigned char _pad08[0x44 - 0x08];
-    long HouseSize;                                // +0x44
-    FABLE_FORCEINLINE void ReleaseTemporary() { Ref.DecRef(); if (Ref.GetRefCount() == 0) Destroy(); }
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    FABLE_FORCEINLINE ~CDefPointer() { if (Object) { Object->ReleaseTemporary(); Object = 0; } }
-    T* operator->() const { return Object; }
-};
-class CThingBuilding {
-public:
-    CDefPointer<CBuildingSimDefinition> PeekPSimDefinition() const;   // 0x0082D2D0
-};
-
-namespace std {
-template <class Arg1, class Arg2, class Result>
-struct binary_function {
-    typedef Arg1 first_argument_type;
-    typedef Arg2 second_argument_type;
-    typedef Result result_type;
-};
+#define FABLE_RETAIL_CTHINGBUILDING_PEEKSIMDEF
+#define FABLE_RETAIL_CSIMBUILDINGDEF
+#include "engine/CThing.h"
+#include "engine/CSimBuildingDef.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CIsHouseLargerThan.h"
+inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+bool CIsHouseLargerThan::operator()(const CThingBuilding* a, const CThingBuilding* b) const   // 0x00512410
+{
+    if (a->PeekPSimDefinition().Get() && b->PeekPSimDefinition().Get())
+        return a->PeekPSimDefinition()->LiveSpaces > b->PeekPSimDefinition()->LiveSpaces;
+    return false;
 }
-
-// Empty functor (PDB: base binary_function<const CThingBuilding*, const CThingBuilding*, bool>), implicit copy ctor.
-class CIsHouseLargerThan : public std::binary_function<const CThingBuilding*, const CThingBuilding*, bool> {
-public:
-    __declspec(noinline) bool operator()(const CThingBuilding* a, const CThingBuilding* b) const   // 0x00512410 (same-TU body)
-    {
-        if (a->PeekPSimDefinition().Object && b->PeekPSimDefinition().Object)
-            return a->PeekPSimDefinition()->HouseSize > b->PeekPSimDefinition()->HouseSize;
-        return false;
-    }
-};
 
 namespace std {
 

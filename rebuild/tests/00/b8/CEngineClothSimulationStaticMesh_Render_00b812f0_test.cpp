@@ -19,7 +19,7 @@ extern "C" void __fastcall Draw(void* self, void*, void* simulation, void* cloth
 #pragma comment(linker, "/alternatename:?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MM@Z=@Prepare@24")
 #pragma comment(linker, "/alternatename:?RenderClothPrimitive@CEngineClothRenderer@@QAEXABVCParticleSimulation@@ABVC3DClothPrimitive@@ABVC3DPrimitive2@@ABVCEngineSubPrimitiveMeshBase@@AAVCEngineInternalPrimitiveMeshBase@@ABVCMatrix3x4@@W4ERenderPassType@@_N@Z=@Draw@40")
 #pragma comment(linker, "/alternatename:?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A=_g_info")
-#pragma comment(linker, "/alternatename:?g_pEngineSimulationManager@@3PAVCEngineSimulationManager@@A=_g_managerPointer")
+#pragma comment(linker, "/alternatename:?GPSimulationManager@NEngineInternal@@3PAVCEngineSimulationManager@@A=_g_managerPointer")
 #pragma comment(linker, "/alternatename:?g_pEngineCamera@@3PAVCEngineCamera@@A=_g_cameraPointer")
 #pragma comment(linker, "/alternatename:?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A=_g_rendererPointer")
 static void Run(float x, float fade) { At<float>(g_owner, 0x70 + 0x24) = x; g_fade = fade; g_index = 0; Function(g_self, 0, g_primitive, g_sub, 5); EXPECT("buffer prepare draw buffer prepare draw "); }

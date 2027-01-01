@@ -195,6 +195,10 @@ public:CParticleSystem();virtual ~CParticleSystem();
 #else
  void ClearParticle(ParticleIterator&);
 #endif
+#ifdef FABLE_RETAIL_CPARTICLESYSTEM_DELETEALLDECALS
+ // Opt-in (rows 0x00AF5430 and 0x00AF5770): Ego_r.pdb / FableWin.pdb ?DeleteAllDecals@CParticleSystem@NParticleEngine@@QAEXXZ. Declaration only.
+ void DeleteAllDecals();                                              // 0x00AF5770
+#endif
 #ifdef FABLE_RETAIL_CPARTICLESYSTEM_DELETEALLPARTICLES
  // Opt-in (row 0x00AF56E0): Ego_r.pdb / FableWin.pdb ?DeleteAllParticles@CParticleSystem@NParticleEngine@@QAEXXZ. Declaration only.
  void DeleteAllParticles();                                           // 0x00AF56E0

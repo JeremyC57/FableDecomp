@@ -39,9 +39,11 @@
 #define FABLE_RETAIL_CQUATERNION_PARTICLE_UPDATE
 #define FABLE_RETAIL_C3DVECTOR_PACKED
 #define FABLE_RETAIL_CPARTICLE_CLEARPARTICLE
+#define FABLE_RETAIL_CPARTICLE_CLEARPARENTHANDLE_ERASE
 #define FABLE_RETAIL_CPARTICLESYSTEM
 #define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN   // 0x00AF72D0 as in Fable.exe
+#define FABLE_RETAIL_CPARTICLESYSTEM_DELETEALLPARTICLES
 #include "engine/CParticleSystem.h"
 #include "engine/CParticle.h"
 #include "engine/CIEngine.h"
@@ -59,5 +61,19 @@ void CParticleSystem::ClearParticle(std::list<CParticle*>::iterator& it)
         }
     }
     particle->ClearAll();
+}
+
+// 0x00AF56E0; its row includes this one.
+void CParticleSystem::DeleteAllParticles()
+{
+    std::list<CParticle*>::iterator it = Particles.begin();
+    while (it != Particles.end()) {
+        ClearParticle(it);
+        delete *it;
+        it = Particles.erase(it);
+        --NoActiveParticles;
+    }
+    Particles.clear();
+    NoActiveParticles = 0;
 }
 }
