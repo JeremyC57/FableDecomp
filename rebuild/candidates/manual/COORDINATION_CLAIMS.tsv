@@ -6854,3 +6854,4 @@ date	account	item	kind	status	note
 2027-01-01	A	009b7b10,00cab370,00cac070,01216f40,01216f48,01217080,01217088	naming	landed	C_USED_3B (ED6), 6194141315
 2027-01-01	A	stlport/fable_containers.h,engine/CBasePin.h,engine/CBaseVideoRenderer.h	naming	released	C_USED_3B landed
 2027-01-01	A	0059d270,0059ed42,0059fee3,005eeff2,00803d60	naming	claimed	C_USED_5 (ED6): copies of ~CAction 0x0053FD00 that leak, and of the view-cone test 0x006A7270
+2027-01-01	A	00c4be80,libpk/PKCStaticQueue.h	naming	claimed	C_STRONG_2D (ED7): the queue interface has its class table, as in Fable.exe
