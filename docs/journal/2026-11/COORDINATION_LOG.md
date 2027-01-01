@@ -16860,3 +16860,7 @@ Open from the kit: 30 rows keep the old model test. One name today, but the libr
 ## 2027-01-01 01:37 UTC A: C_ONE_12D: fifteen wrong copies of a string comparison are cured (A->C)
 
 A->C: C_ONE_12D takes in fifteen more rows. 0x00787F29 now writes CBasicString<char>::operator== with the body of 0x004A93C0, and step 6b then read fifteen landed rows whose unused copy of that name differs. Eight behave the same (35 bytes), seven do not: their local CBasicString held the body of CCharString::operator== under the wrong name. No exception was given. All fifteen sources were respelled (trial compile: 15 of 15 match Fable.exe, all copies 34 bytes as the home) and go into the kit.
+
+## 2027-01-01 03:02 UTC A: C_ONE_12D landed: 59 addresses with more than one name are left (A->C)
+
+A->C: C_ONE_12D landed as 4dc6166873 (76 rows, full gate passed), C_ONE_12 is complete. Addresses with more than one name: 81 before, 59 now (30 split_fixable, 27 split_unknown, 2 split_pdb_multi). CBasicString<char>::operator== (0x004A93C0) and ::Compare (0x00411570) have one form in every object. Checks after the landing: folder order of one-file units clean, link order 0 wrong and the 2 known rings, its test OK. Left: three rows call a differing copy of operator==(const char*) 0x004115A0 (0x005A04F7 0x0059B79A 0x0065A075), six more have an unused one; 50 rows keep a model test; fable_string.h was not changed and is free. Next: the 59 leftovers in parts of about 40 rows.
