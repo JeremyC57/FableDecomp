@@ -1,0 +1,9 @@
+Trial outside the kit: two wrappers around the one-argument body, compiled as speed code in the unit of 0x00676BE0, against Fable.exe (bytes, and every call target):
+  (const char*, CThingComponentSet&)            78 bytes  equal to 0x00676B90
+  (const char*, float&, const float&)           65 bytes  equal to 0x00676AF0
+  one-argument body for CThingComponentSet      78 bytes  equal to 0x00676B40
+With every plain member called through such a wrapper, by the argument counts of FableWin.exe, CThingBaseDef::Transfer is equal to Fable.exe too.
+The wrappers of the trial, in class CPersistContext after `template<class T> void Transfer(T&);` (trial names only, in no file of the kit):
+  template<class T> void Trial2(const char*, T& value) { Transfer(value); }
+  template<class T> void Trial3(const char*, T& value, const T&) { Transfer(value); }
+The row's three size-code pragmas were taken out for it, so that all copies are speed code. Called with the names of FableWin.exe ("Health") and its defaults (0).

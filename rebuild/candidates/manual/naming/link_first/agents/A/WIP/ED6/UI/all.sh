@@ -1,0 +1,9 @@
+#!/bin/bash
+# all.sh : texts, test, tables, kit inputs of C_UISTATE_1 (4 rows)
+. /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/keep/ED6/e.sh; K=$S/keep/ED6; D=$S/lanes/ED2/kit_C_UISTATE_1
+bash $S/keep/ED2/restore.sh > /dev/null; [ -z "$(git -C $W status --porcelain)" ] || { echo NOT CLEAN; exit 1; }
+rm -rf w/UISTATE1; mkdir w/UISTATE1; python3 $K/UI/texts.py w/UISTATE1 && python3 $K/UI/two.py w/UISTATE1; printf '00429cfb\n005461d0\n00546d90\n005ff190\n' > w/UISTATE1/rows; bash $K/UI/pre.sh UISTATE1 2>&1 | grep -v "HEAD text" | cut -c1-200; python3 $K/UI/tUI.py; cp -r w/UISTATE1/rebuild/tests w/ui_t 2>/dev/null; rm -rf w/ui_t
+python3 $K/L3/own.py w/UISTATE1 -v > w/UISTATE1/own.txt; echo "$(grep -c 'EQUAL targets ok' w/UISTATE1/own.txt) equal, not: $(grep -v 'EQUAL targets ok' w/UISTATE1/own.txt | wc -l)"
+python3 -B testchk.py w/UISTATE1/rows w/UISTATE1/on/obj w/UISTATE1/tests.tsv w/UISTATE1 | cut -c1-200; cut -f1,2 w/UISTATE1/tests.tsv; rm -f w/UISTATE1/grades.tsv; python3 -B chk.py w/UISTATE1 @w/UISTATE1/rows 2>&1 | tail -1; awk '$2==2{print $1}' w/UISTATE1/grades.tsv | sort -u > w/UISTATE1/g2
+T='own function unchanged; only copies of other functions change, each that has a known address is now equal to its home'; (printf '# address\ttest\twhy\n'; for a in 005461d0 00546d90 005ff190; do printf '%s\tHEAD\t%s\n' $a "$T"; done) > w/UISTATE1/tab/MODEL_TESTS_2.tsv
+python3 $K/UI/mkkit.py UISTATE1 2>&1 | tail -3 | cut -c1-200; E='operator++ of the CUIState map in size code, so that its unused copy equals 0x00429CFB; no name of the row changes'; printf 'row\tedit\n005461d0\t%s\n00546d90\t%s\n005ff190\tswitches of the sibling 0x0060C900 and seven pragma pairs, so that the copies of the CUIState map equal their homes; no name of the row changes\n' "$E" "$E" > $D/MODEL.tsv; grep -c ^diff $D/edits.patch; cat $D/extra/MODEL_TESTS.tsv | cut -c1-60; cat $D/HAND.tsv | cut -f1,4

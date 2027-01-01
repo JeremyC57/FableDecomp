@@ -1,0 +1,1393 @@
+00405020	00404970	1	1	equal	-	?GetFontNameAndScale@CIMEFont@NUISystem@@ABEXAAVCCharString@@AAM@Z	
+00407fd0	004066b0	1	1	equal	-	?GetAutoSaveQuestStartFileName@CUserProfileManager@@QBE?AVCWideString@@XZ	
+00408040	004066f0	1	1	equal	-	?GetAutoSaveCheckPointFileName@CUserProfileManager@@QBE?AVCWideString@@XZ	
+004080b0	00406730	1	1	equal	-	?GetAutoSaveRegionLeavingFileName@CUserProfileManager@@QBE?AVCWideString@@XZ	
+004084b0	004083e0	1	1	equal	-	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ	
+00408500	004083e0	1	1	equal	-	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ	
+00408550	004083e0	1	1	equal	-	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ	
+004085a0	004083e0	1	1	equal	-	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ	
+004093e0	00406880	1	-	equal	-	?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ	
+004093e0	00406d90	1	1	equal	-	?ClampResolution@CUserProfileManager@@AAEXAAKJ@Z	
+004093e0	004083e0	1	1	equal	-	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ	
+00409b70	00406880	1	-	equal	-	?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ	
+00409b70	00406d90	1	1	equal	-	?ClampResolution@CUserProfileManager@@AAEXAAKJ@Z	
+00409b70	004083e0	1	1	equal	-	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ	
+0040a7f0	00406880	1	-	equal	-	?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ	
+0040a7f0	00406820	1	1	equal	-	?ConvertFloatToVideoOptionQuality@CUserProfileManager@@AAE?AW4EEngineVideoOptionQuality@@M@Z	
+0040a7f0	004083e0	1	1	equal	-	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ	
+0040bca0	004083e0	1	1	equal	-	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ	
+0040c790	00406880	1	-	equal	-	?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ	
+0040c790	00406d90	1	1	equal	-	?ClampResolution@CUserProfileManager@@AAEXAAKJ@Z	
+0040c790	004083e0	1	1	equal	-	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ	
+0040cec0	004083e0	1	1	equal	-	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ	
+00412b00	0040cec0	1	1	differs	-	??0CUserProfileManager@@QAE@XZ	first byte at 0, 5 bytes differ
+0041a4f0	0041a4c0	1	1	equal	-	?GetUserDataDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	
+0041a540	0041a4c0	1	1	equal	-	?GetUserDataDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	
+0041a540	0041a4f0	1	1	equal	-	?GetSaveDirWithoutTrailingBlackslash@NResourceDirectoryNames@@YI?AVCWideString@@XZ	
+0041a5b0	0041a4c0	1	1	equal	-	?GetUserDataDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	
+0041a600	0041a4c0	1	1	equal	-	?GetUserDataDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	
+0041a650	0041a4c0	1	1	equal	-	?GetUserDataDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	
+0042bf06	0042abaf	1	2	equal	-	??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	
+0042c4d6	0042c43f	1	1	equal	-	?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z	
+0042c56c	0042c43f	1	1	equal	-	?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z	
+0042c56c	0042c4d6	1	1	equal	-	?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z	
+0042c5b7	0042c43f	1	1	equal	-	?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z	
+0042c5b7	0042c4d6	1	1	equal	-	?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z	
+0042c5b7	0042c56c	1	1	equal	-	?CTCBase_FindInterfaceType_0x19@CTC19@@QAE_NPAH@Z	
+0042c602	0042c43f	1	1	equal	-	?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z	
+0042c602	0042c4d6	1	1	equal	-	?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z	
+0042c602	0042c56c	1	1	equal	-	?CTCBase_FindInterfaceType_0x19@CTC19@@QAE_NPAH@Z	
+0042c602	0042c5b7	1	1	equal	-	?CTCBase_FindInterfaceType_0x16@CTC16@@QAE_NPAH@Z	
+0042c64d	0042c521	1	1	equal	-	?CTC_FindInterface_4@CTCInterface4@@QAE_NPAH@Z	
+0042c699	0042c43f	1	1	equal	-	?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z	
+0042c699	0042c4d6	1	1	equal	-	?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z	
+0042c699	0042c56c	1	1	equal	-	?CTCBase_FindInterfaceType_0x19@CTC19@@QAE_NPAH@Z	
+0042c699	0042c5b7	1	1	equal	-	?CTCBase_FindInterfaceType_0x16@CTC16@@QAE_NPAH@Z	
+0042c699	0042c602	1	1	equal	-	?CTCBase_FindInterfaceType_0x29@CTC29@@QAE_NPAH@Z	
+0042c6e4	0042c43f	1	1	equal	-	?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z	
+0042c6e4	0042c4d6	1	1	equal	-	?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z	
+0042c6e4	0042c56c	1	1	equal	-	?CTCBase_FindInterfaceType_0x19@CTC19@@QAE_NPAH@Z	
+0042c6e4	0042c5b7	1	1	equal	-	?CTCBase_FindInterfaceType_0x16@CTC16@@QAE_NPAH@Z	
+0042c6e4	0042c602	1	1	equal	-	?CTCBase_FindInterfaceType_0x29@CTC29@@QAE_NPAH@Z	
+0042c6e4	0042c699	1	1	equal	-	?CTCBase_FindInterfaceType_0x1b@CTC1b@@QAE_NPAH@Z	
+0042c72f	0042c43f	1	1	equal	-	?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z	
+0042c72f	0042c4d6	1	1	equal	-	?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z	
+0042c72f	0042c56c	1	1	equal	-	?CTCBase_FindInterfaceType_0x19@CTC19@@QAE_NPAH@Z	
+0042c72f	0042c5b7	1	1	equal	-	?CTCBase_FindInterfaceType_0x16@CTC16@@QAE_NPAH@Z	
+0042c72f	0042c602	1	1	equal	-	?CTCBase_FindInterfaceType_0x29@CTC29@@QAE_NPAH@Z	
+0042c72f	0042c699	1	1	equal	-	?CTCBase_FindInterfaceType_0x1b@CTC1b@@QAE_NPAH@Z	
+0042c72f	0042c6e4	1	1	equal	-	?CTCBase_FindInterfaceType_0x6f@CTC6f@@QAE_NPAH@Z	
+0042c77a	0042c43f	1	1	equal	-	?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z	
+0042c77a	0042c4d6	1	1	equal	-	?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z	
+0042c77a	0042c56c	1	1	equal	-	?CTCBase_FindInterfaceType_0x19@CTC19@@QAE_NPAH@Z	
+0042c77a	0042c5b7	1	1	equal	-	?CTCBase_FindInterfaceType_0x16@CTC16@@QAE_NPAH@Z	
+0042c77a	0042c602	1	1	equal	-	?CTCBase_FindInterfaceType_0x29@CTC29@@QAE_NPAH@Z	
+0042c77a	0042c699	1	1	equal	-	?CTCBase_FindInterfaceType_0x1b@CTC1b@@QAE_NPAH@Z	
+0042c77a	0042c6e4	1	1	equal	-	?CTCBase_FindInterfaceType_0x6f@CTC6f@@QAE_NPAH@Z	
+0042c77a	0042c72f	1	1	equal	-	?CTCBase_FindInterfaceType_0x13@CTC13@@QAE_NPAH@Z	
+0042c7c5	0042c43f	1	1	equal	-	?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z	
+0042c7c5	0042c4d6	1	1	equal	-	?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z	
+0042c7c5	0042c56c	1	1	equal	-	?CTCBase_FindInterfaceType_0x19@CTC19@@QAE_NPAH@Z	
+0042c7c5	0042c5b7	1	1	equal	-	?CTCBase_FindInterfaceType_0x16@CTC16@@QAE_NPAH@Z	
+0042c7c5	0042c602	1	1	equal	-	?CTCBase_FindInterfaceType_0x29@CTC29@@QAE_NPAH@Z	
+0042c7c5	0042c699	1	1	equal	-	?CTCBase_FindInterfaceType_0x1b@CTC1b@@QAE_NPAH@Z	
+0042c7c5	0042c6e4	1	1	equal	-	?CTCBase_FindInterfaceType_0x6f@CTC6f@@QAE_NPAH@Z	
+0042c7c5	0042c72f	1	1	equal	-	?CTCBase_FindInterfaceType_0x13@CTC13@@QAE_NPAH@Z	
+0042c7c5	0042c77a	1	1	equal	-	?CTCBase_FindInterfaceType_0x14@CTC14@@QAE_NPAH@Z	
+0042c810	0042c43f	1	1	equal	-	?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z	
+0042c810	0042c4d6	1	1	equal	-	?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z	
+0042c810	0042c56c	1	1	equal	-	?CTCBase_FindInterfaceType_0x19@CTC19@@QAE_NPAH@Z	
+0042c810	0042c5b7	1	1	equal	-	?CTCBase_FindInterfaceType_0x16@CTC16@@QAE_NPAH@Z	
+0042c810	0042c602	1	1	equal	-	?CTCBase_FindInterfaceType_0x29@CTC29@@QAE_NPAH@Z	
+0042c810	0042c699	1	1	equal	-	?CTCBase_FindInterfaceType_0x1b@CTC1b@@QAE_NPAH@Z	
+0042c810	0042c6e4	1	1	equal	-	?CTCBase_FindInterfaceType_0x6f@CTC6f@@QAE_NPAH@Z	
+0042c810	0042c72f	1	1	equal	-	?CTCBase_FindInterfaceType_0x13@CTC13@@QAE_NPAH@Z	
+0042c810	0042c77a	1	1	equal	-	?CTCBase_FindInterfaceType_0x14@CTC14@@QAE_NPAH@Z	
+0042c810	0042c7c5	1	1	equal	-	?CTCBase_FindInterfaceType_0x12@CTC12@@QAE_NPAH@Z	
+0042c85c	0042c43f	1	1	equal	-	?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z	
+0042c85c	0042c4d6	1	1	equal	-	?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z	
+0042c85c	0042c56c	1	1	equal	-	?CTCBase_FindInterfaceType_0x19@CTC19@@QAE_NPAH@Z	
+0042c85c	0042c5b7	1	1	equal	-	?CTCBase_FindInterfaceType_0x16@CTC16@@QAE_NPAH@Z	
+0042c85c	0042c602	1	1	equal	-	?CTCBase_FindInterfaceType_0x29@CTC29@@QAE_NPAH@Z	
+0042c85c	0042c699	1	1	equal	-	?CTCBase_FindInterfaceType_0x1b@CTC1b@@QAE_NPAH@Z	
+0042c85c	0042c6e4	1	1	equal	-	?CTCBase_FindInterfaceType_0x6f@CTC6f@@QAE_NPAH@Z	
+0042c85c	0042c72f	1	1	equal	-	?CTCBase_FindInterfaceType_0x13@CTC13@@QAE_NPAH@Z	
+0042c85c	0042c77a	1	1	equal	-	?CTCBase_FindInterfaceType_0x14@CTC14@@QAE_NPAH@Z	
+0042c85c	0042c7c5	1	1	equal	-	?CTCBase_FindInterfaceType_0x12@CTC12@@QAE_NPAH@Z	
+0042c85c	0042c810	1	1	equal	-	?CTCBase_FindInterfaceType_0xf6@CTCf6@@QAE_NPAH@Z	
+0042c8a8	0042c43f	1	1	equal	-	?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z	
+0042c8a8	0042c4d6	1	1	equal	-	?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z	
+0042c8a8	0042c56c	1	1	equal	-	?CTCBase_FindInterfaceType_0x19@CTC19@@QAE_NPAH@Z	
+0042c8a8	0042c5b7	1	1	equal	-	?CTCBase_FindInterfaceType_0x16@CTC16@@QAE_NPAH@Z	
+0042c8a8	0042c602	1	1	equal	-	?CTCBase_FindInterfaceType_0x29@CTC29@@QAE_NPAH@Z	
+0042c8a8	0042c699	1	1	equal	-	?CTCBase_FindInterfaceType_0x1b@CTC1b@@QAE_NPAH@Z	
+0042c8a8	0042c6e4	1	1	equal	-	?CTCBase_FindInterfaceType_0x6f@CTC6f@@QAE_NPAH@Z	
+0042c8a8	0042c72f	1	1	equal	-	?CTCBase_FindInterfaceType_0x13@CTC13@@QAE_NPAH@Z	
+0042c8a8	0042c77a	1	1	equal	-	?CTCBase_FindInterfaceType_0x14@CTC14@@QAE_NPAH@Z	
+0042c8a8	0042c7c5	1	1	equal	-	?CTCBase_FindInterfaceType_0x12@CTC12@@QAE_NPAH@Z	
+0042c8a8	0042c810	1	1	equal	-	?CTCBase_FindInterfaceType_0xf6@CTCf6@@QAE_NPAH@Z	
+0042c8a8	0042c85c	1	1	equal	-	?CTCBase_FindInterfaceType_0x10d@CTC10d@@QAE_NPAH@Z	
+0042c8f4	0042c43f	1	1	equal	-	?CTC_FindInterface_0x10e@CTC10e@@QAE_NPAH@Z	
+0042c8f4	0042c4d6	1	1	equal	-	?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z	
+0042c8f4	0042c56c	1	1	equal	-	?CTCBase_FindInterfaceType_0x19@CTC19@@QAE_NPAH@Z	
+0042c8f4	0042c5b7	1	1	equal	-	?CTCBase_FindInterfaceType_0x16@CTC16@@QAE_NPAH@Z	
+0042c8f4	0042c602	1	1	equal	-	?CTCBase_FindInterfaceType_0x29@CTC29@@QAE_NPAH@Z	
+0042c8f4	0042c699	1	1	equal	-	?CTCBase_FindInterfaceType_0x1b@CTC1b@@QAE_NPAH@Z	
+0042c8f4	0042c6e4	1	1	equal	-	?CTCBase_FindInterfaceType_0x6f@CTC6f@@QAE_NPAH@Z	
+0042c8f4	0042c72f	1	1	equal	-	?CTCBase_FindInterfaceType_0x13@CTC13@@QAE_NPAH@Z	
+0042c8f4	0042c77a	1	1	equal	-	?CTCBase_FindInterfaceType_0x14@CTC14@@QAE_NPAH@Z	
+0042c8f4	0042c7c5	1	1	equal	-	?CTCBase_FindInterfaceType_0x12@CTC12@@QAE_NPAH@Z	
+0042c8f4	0042c810	1	1	equal	-	?CTCBase_FindInterfaceType_0xf6@CTCf6@@QAE_NPAH@Z	
+0042c8f4	0042c85c	1	1	equal	-	?CTCBase_FindInterfaceType_0x10d@CTC10d@@QAE_NPAH@Z	
+0042c8f4	0042c8a8	1	1	equal	-	?CTCBase_FindInterfaceType_0xd0@CTCd0@@QAE_NPAH@Z	
+00435530	00434c90	1	1	equal	-	?EndScreenFadeOut@CDisplayEngine@@QAEXXZ	
+00439070	00438570	1	1	equal	-	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	
+0043b570	00438570	1	1	equal	-	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	
+0044a3b0	00433530	1	2	differs	-	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	first byte at 0, 56 bytes differ
+004537a5	004537a0	1	1	equal	-	?Copy@CPhysicsDef@@UAEXPBVCDefClassBase@@@Z	
+00459af3	00451583	1	2	equal	-	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z	
+00459b57	00459af3	1	1	equal	-	??0CPlayerInventoryDef@@QAE@XZ	
+00461ed8	00461ed3	1	1	equal	-	?Copy@CLightningDef@@UAEXPBVCDefClassBase@@@Z	
+0046296e	00462969	1	1	equal	-	?Copy@CSimBuildingDef@@UAEXPBVCDefClassBase@@@Z	
+0046caf4	0045872c	1	2	equal	-	?TransferBinaryIn@?$CPersistTraits@W4EActionRegisteredType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EActionRegisteredType@@@Z	
+0046ce2d	0046ce28	1	1	equal	-	?Copy@CPlayerGuiDef@@UAEXPBVCDefClassBase@@@Z	
+00472123	0045ed25	1	2	equal	-	?TransferBinaryIn@?$CPersistTraits@W4EOpinionAttitudeType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EOpinionAttitudeType@@@Z	
+00478876	00478871	1	1	equal	-	?Copy@CAbilityTrackLevelDef@@UAEXPBVCDefClassBase@@@Z	
+0048608c	0040ded0	1	2	differs	-	??$__uninitialized_copy@PAVCDateAndTime@@PAV1@@std@@YIPAVCDateAndTime@@PAV1@00ABU__false_type@0@@Z	first byte at 0, 55 bytes differ
+0048608c	0040df00	1	2	differs	-	??$__uninitialized_fill_n@PAVCDateAndTime@@IV1@@std@@YIPAVCDateAndTime@@PAV1@IABV1@ABU__false_type@0@@Z	first byte at 0, 37 bytes differ
+0048608c	00485372	1	2	differs	-	??$__copy_backward@PAVCDateAndTime@@PAV1@H@std@@YIPAVCDateAndTime@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	first byte at 0, 48 bytes differ
+0048608c	0048521a	1	2	differs	-	??$fill@PAVCDateAndTime@@V1@@std@@YIXPAVCDateAndTime@@0ABV1@@Z	first byte at 0, 34 bytes differ
+00489d40	00487dc0	1	1	equal	-	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	
+0048e072	0048de44	1	1	unknown	-	?IsCutsceneSkippable@CSubtitleRenderer@@QBE_NXZ	1: ?g_pGameComponent@@3PAUCGameComponent_0048de44@@A (no address), Fable.exe 013b86a0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A
+0048e78e	0048de44	1	1	equal	-	?IsCutsceneSkippable@CSubtitleRenderer@@QBE_NXZ	
+0048e78e	0048e062	1	1	equal	-	?GetTextWidthFromText@CSubtitleRenderer@@ABEMABVCWideString@@ABVCFontBank@@@Z	
+0048e78e	0048e072	1	1	equal	-	?IsTextReadyForClickPast@CSubtitleRenderer@@QBE_NXZ	
+0048fab6	0048e062	1	1	equal	-	?GetTextWidthFromText@CSubtitleRenderer@@ABEMABVCWideString@@ABVCFontBank@@@Z	
+00491ad2	00403c60	1	1	equal	-	?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z	
+00491ad2	0040f0a0	1	2	equal	-	??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z	
+00493ff8	00493959	1	2	differs	-	??$__uninitialized_copy@PAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@@std@@YIPAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@00ABU__false_type@0@@Z	first byte at 0, 40 bytes differ
+00493ff8	00493984	1	2	differs	-	??$__uninitialized_fill_n@PAVCEmbeddedGraphic@CSubtitleRenderer@@IV12@@std@@YIPAVCEmbeddedGraphic@CSubtitleRenderer@@PAV12@IABV12@ABU__false_type@0@@Z	first byte at 0, 36 bytes differ
+004942a2	0049166e	1	1	differs	-	??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z	first byte at 0, 7 bytes differ
+004963a0	004944c0	1	1	equal	-	?ClearString@CFrontendGameComponent@@AAEXXZ	
+004963a0	00495fe0	1	1	unknown	-	?SetMode@CFrontendGameComponent@@AAEXW4EGameMode@@@Z	4c: ?GetSaveNames@CFrontendGameComponent@@CIXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z (no address), Fable.exe 00495830 ?GetSaveNames@CFrontendGameComponent@@SIXAAV?$vector@V
+004963a0	00494520	1	1	equal	-	?GetMaxVisibleProfileNumber@CFrontendGameComponent@@ABEJXZ	
+004963a0	00494680	1	1	equal	-	?GetMaxVisibleWorldNumber@CFrontendGameComponent@@ABEJXZ	
+004963a0	00494770	1	1	equal	-	?GetMaxVisibleSaveNumber@CFrontendGameComponent@@ABEJXZ	
+00498490	00497b30	1	1	equal	-	?GetPTextBank@CProgressDisplay@@ABEPBVCDataBank@NGameText@@XZ	
+0049d980	0049d8e0	1	1	equal	-	?GetEventDispatchTableEntry@CWorld@@IBEPBVCGameEventDispatch@@J@Z	
+0049dfb0	0049d8e0	1	1	equal	-	?GetEventDispatchTableEntry@CWorld@@IBEPBVCGameEventDispatch@@J@Z	
+0049dfb0	0049d980	1	1	equal	-	?ProcessEvent@CWorld@@IAEXPBVCGameEvent@@@Z	
+0049e1d0	0049d8e0	1	1	equal	-	?GetEventDispatchTableEntry@CWorld@@IBEPBVCGameEventDispatch@@J@Z	
+004a34f0	004a3200	1	1	equal	-	?LoadGameState@CWorld@@QAE_NABVCWideString@@_N@Z	
+004a5e90	004a3200	1	1	equal	-	?LoadGameState@CWorld@@QAE_NABVCWideString@@_N@Z	
+004b8ff0	00411570	1	2	equal	-	?Compare@?$CBasicString@D@@KIJPBD0@Z	
+004c1060	004c0560	1	1	differs	-	?GetHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@M@Z	first byte at 2, 563 bytes differ
+004c10e0	004c0560	1	1	differs	-	?GetHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@M@Z	first byte at 2, 563 bytes differ
+004c22c0	004bc340	1	1	equal	-	?RefreshPrimitivePos@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCPrimitive@2@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z	
+004c3250	004c3200	1	1	equal	-	??1C3DMeshObject@@UAE@XZ	
+004c7e90	004c7e50	1	1	equal	-	?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ	
+004c7e90	004c7e70	1	1	equal	-	?HasScriptThing@CThing@@QBE_NXZ	
+004c8310	004c73b0	1	1	equal	-	??3CThing@@KIXPAX@Z	
+004ca390	004c7a70	1	1	equal	-	?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	
+004caa00	004c7a70	1	1	equal	-	?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	
+004c9030	004c73b0	1	1	equal	-	??3CThing@@KIXPAX@Z	
+004e01de	004e01d9	1	1	equal	-	?Copy@CDoorDef@@UAEXPBVCDefClassBase@@@Z	
+004e02f2	004e02ed	1	1	equal	-	?Copy@CSpotLightDef@@UAEXPBVCDefClassBase@@@Z	
+004e070c	004e0707	1	1	equal	-	?Copy@CStockItemDef@@UAEXPBVCDefClassBase@@@Z	
+004e0a6c	004e0a67	1	1	equal	-	?Copy@CShipDef@@UAEXPBVCDefClassBase@@@Z	
+004e0ebc	004e0eb7	1	1	equal	-	?Copy@COverheadDisplayDef@@UAEXPBVCDefClassBase@@@Z	
+004e10c6	004e10c1	1	1	equal	-	?Copy@CTavernGameCoinBaseDef@@UAEXPBVCDefClassBase@@@Z	
+004e128c	004e1287	1	1	equal	-	?Copy@CWallMountEffectsDef@@UAEXPBVCDefClassBase@@@Z	
+004e131a	004e1315	1	1	equal	-	?Copy@CTeleporterDef@@UAEXPBVCDefClassBase@@@Z	
+004e1a5e	004e1a59	1	1	equal	-	?Copy@CHasNameDef@@UAEXPBVCDefClassBase@@@Z	
+004e485c	004e4857	1	1	equal	-	?Copy@CBalverineBattleDef@@UAEXPBVCDefClassBase@@@Z	
+004feb70	004fc4d0	1	2	equal	-	?ClipAndConvertWorldMapAreaToLocalArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z	
+00502e90	004ff750	1	1	equal	-	?CreateRelevantPersonAndUpdateStats@@YIPAVCThingAICreature@@MMJJAAJ0ABVC3DVector@@ABVCThingAICreatureInit@@PAVCTCVillage@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@4_N@Z	
+0051cdf0	005066e0	1	1	unknown	-	??0CWorldMap@@QAE@ABVCMainGameComponent@@AAVCWorld@@ABVC2DBoxI@@K@Z	61: ??0?$CArray@VCMapInfo@@@@QAE@I@Z (no address), Fable.exe 00515ad0 ??0?$vector@
+00521cf0	0051e2f0	1	1	equal	-	?ActivateThings@CThingManager@@QAEXABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	
+00521cf0	00520d00	1	1	equal	-	?LoadEntitiesFromScript@CThingManager@@QAEXABVCCharString@@JJABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@PAVCASuspendableProcess@@JAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@4@@Z	
+00521cf0	0051f0e0	1	1	equal	-	?CopyHeroToHero@CThingManager@@AAEXAAVCThing@@0AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	
+0052b030	005269b0	1	1	equal	-	??$__uninitialized_copy@PAVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@PAV123@@std@@YIPAVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@PAV123@00ABU__false_type@0@@Z	
+0052b030	005269f0	1	1	equal	-	??$__uninitialized_fill_n@PAVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@IV123@@std@@YIPAVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@PAV123@IABV123@ABU__false_type@0@@Z	
+005248b0	00520330	1	1	equal	-	?AddPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@QAEX_K_NK@Z	
+005248b0	005237f0	1	1	equal	-	?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z	
+0053ce87	0053b63e	1	1	equal	-	??0CList@NUISystem@@QAE@J@Z	
+0053ce8f	0053b63e	1	1	equal	-	??0CList@NUISystem@@QAE@J@Z	
+0053ce97	0053b63e	1	1	equal	-	??0CList@NUISystem@@QAE@J@Z	
+0053ceae	0053b63e	1	1	equal	-	??0CList@NUISystem@@QAE@J@Z	
+0053ced4	0053b63e	1	1	equal	-	??0CList@NUISystem@@QAE@J@Z	
+0053cfa6	0053b63e	1	1	equal	-	??0CList@NUISystem@@QAE@J@Z	
+0053fc10	0053e950	1	1	equal	-	??1CScrollingViewport@NUISystem@@UAE@XZ	
+0053fc20	0053e950	1	1	equal	-	??1CScrollingViewport@NUISystem@@UAE@XZ	
+0053fc30	0053e950	1	1	equal	-	??1CScrollingViewport@NUISystem@@UAE@XZ	
+0054ec50	0054ea00	1	1	equal	-	??0CViewport@NUISystem@@QAE@J@Z	
+0054ec60	0054ea00	1	1	equal	-	??0CViewport@NUISystem@@QAE@J@Z	
+0054ec70	0054ea00	1	1	equal	-	??0CViewport@NUISystem@@QAE@J@Z	
+0054ef00	00543910	1	1	equal	-	??0CEnginePrimitive2DText@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@W4EEngineInterpolationSet@@@Z	
+0054ef00	00543530	1	1	equal	-	??4CEnginePrimitive2DText@@QAEAAV0@ABV0@@Z	
+0055b830	0055b760	1	1	equal	-	??1CClickable@NUISystem@@UAE@XZ	
+0055b840	0055b760	1	1	equal	-	??1CClickable@NUISystem@@UAE@XZ	
+0055b850	0055b760	1	1	equal	-	??1CClickable@NUISystem@@UAE@XZ	
+0055c1f0	0055ba20	1	1	equal	-	??0CHoverable@NUISystem@@QAE@J@Z	
+0055c200	0055ba20	1	1	equal	-	??0CHoverable@NUISystem@@QAE@J@Z	
+0056f497	0056f03d	1	1	differs	-	?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ	first byte at 0, 205 bytes differ
+0056f4a1	0056f03d	1	1	differs	-	?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ	first byte at 0, 205 bytes differ
+0056f4b0	0056f03d	1	1	differs	-	?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ	first byte at 0, 205 bytes differ
+005729d8	0056ed74	1	1	equal	-	?GetExperienceStatColour@CTCInventoryExperience@@QAE?AVCRGBFloatColour@@W4EHeroTrainableStatType@@@Z	
+00573792	0056ed74	1	1	equal	-	?GetExperienceStatColour@CTCInventoryExperience@@QAE?AVCRGBFloatColour@@W4EHeroTrainableStatType@@@Z	
+00577216	0056ea9a	1	1	equal	-	?GetOriginalExperience@CTCInventoryExperience@@QAEJJ@Z	
+00577ac0	0056ea9a	1	1	equal	-	?GetOriginalExperience@CTCInventoryExperience@@QAEJJ@Z	
+00579a1c	0042ab58	1	2	equal	-	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	
+0057e2f1	0057a5dd	1	1	equal	-	??0MirroredCriminalStatus@CTCHeroStats@@QAE@XZ	
+0057e2f1	00440990	1	2	differs	-	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	first byte at 0, 149 bytes differ
+0057dc22	0057daf5	1	1	equal	-	?GetOutstandingFineAndFramesLeft@CTCHeroStats@@QAEXABVCCharString@@AAJ1@Z	
+0059c6b0	0059b6f4	1	2	equal	-	?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ	
+0059c6dd	0059b6f4	1	2	equal	-	?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ	
+0059c710	0059b6f4	1	2	equal	-	?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ	
+0059c747	0059b6f4	1	2	equal	-	?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ	
+005aceda	0059d9ad	1	1	equal	-	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	
+005aceda	005a6769	1	1	equal	-	?ConstructNormalShopListPC@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	
+005a4cdd	005a30a1	1	1	differs	-	?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	first byte at 22, 156 bytes differ
+005b01fe	0059c0c6	1	1	equal	-	?GetMenuBranchFromDefIndexPC@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z	
+005b425b	0042ab58	1	2	equal	-	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	
+005b43a2	005935c4	1	1	equal	-	??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z	
+005b43a2	0057ff92	1	1	equal	-	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	
+005b43a2	0042ab58	1	2	equal	-	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	
+005b4a95	0057ff92	1	1	differs	-	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	first byte at 2e, 105 bytes differ
+005b4eba	005935c4	1	1	differs	-	??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z	first byte at 2e, 105 bytes differ
+005b4eba	0057ff92	1	1	differs	-	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	first byte at 2e, 105 bytes differ
+005b5be6	005935c4	1	1	differs	-	??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z	first byte at 0, 39 bytes differ
+005b5be6	0057ff92	1	1	differs	-	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	first byte at 0, 39 bytes differ
+005c2831	005c0df0	1	2	differs	-	??$__uninitialized_copy@PAVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PAV12@00ABU__false_type@0@@Z	first byte at 0, 37 bytes differ
+005c2831	005c0e1b	1	2	equal	-	??$__uninitialized_fill_n@PAVCItem@NInventory@@IV12@@std@@YIPAVCItem@NInventory@@PAV12@IABV12@ABU__false_type@0@@Z	
+005c66b2	005c3e91	1	1	differs	-	?FinalConstructWeaponItemEntries@CTCInventoryWeapons@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@AAV?$CCountedPointer@VCComponent@NUISystem@@@@PAVCComponent@5@PAVCManager@5@PAVCViewport@5@AAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@M22K@Z	first byte at 0, 17 bytes differ
+005c8176	005c47d5	1	1	differs	-	?FinalConstructWeaponItemEntriesPC@CTCInventoryWeapons@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@AAV?$CCountedPointer@VCComponent@NUISystem@@@@PAVCComponent@5@PAVCManager@5@PAVCViewport@5@AAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@M22K@Z	first byte at 0, 18 bytes differ
+005c8459	005c66b2	1	1	differs	-	?ConstructWeaponItemEntries@CTCInventoryWeapons@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@AAV?$CCountedPointer@VCComponent@NUISystem@@@@PAVCComponent@5@PAVCManager@5@PAVCViewport@5@AAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@M2@Z	first byte at 0, 4 bytes differ
+005c8459	005c574e	1	1	differs	-	?ConstructAugEntry@CTCInventoryWeapons@@QAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@_NAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCViewport@NUISystem@@@Z	first byte at 0, 15 bytes differ
+005c9a95	005c8176	1	1	differs	-	?ConstructWeaponItemEntriesPC@CTCInventoryWeapons@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@AAV?$CCountedPointer@VCComponent@NUISystem@@@@PAVCComponent@5@PAVCManager@5@PAVCViewport@5@AAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@M2@Z	first byte at 0, 4 bytes differ
+005c9a95	005c5f11	1	1	differs	-	?ConstructAugEntryPC@CTCInventoryWeapons@@QAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@_NAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCViewport@NUISystem@@PAVCComponent@6@@Z	first byte at 0, 15 bytes differ
+005d8ec0	005d8e20	1	1	equal	-	?RemoveFromInventory@CTCInventoryItem@@QAEXXZ	
+005e4430	0042b040	1	2	differs	-	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	first byte at 0, 15 bytes differ
+005eca50	005e9bf0	1	1	equal	-	?IsCurrentOrUpcomingState@CTCTavernGame@@QAE_NW4ETavernGameStates@1@@Z	
+005ee99d	005edfd9	1	1	equal	-	?GetAbilityPDef@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@W4EHeroAbility@@@Z	
+005eeff2	005ede37	1	1	equal	-	?GetCategory@CTCInventoryAbilities@@QAE?AW4EUISpellCategory@1@W4EHeroAbility@@@Z	
+005eeff2	005edfd9	1	1	equal	-	?GetAbilityPDef@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@W4EHeroAbility@@@Z	
+005eeff2	005ede93	1	1	equal	-	?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	
+005eeff2	005ee3b3	1	1	equal	-	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	
+005f4c8f	005f3f7b	1	1	differs	-	?ConstructExpressionCategoryList@CTCInventoryAbilities@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4@Z	first byte at 355, 1 bytes differ
+005f6793	005eed8c	1	1	differs	-	?GetPrioritisedExpressionDefs@CTCInventoryAbilities@@QBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	first byte at 0, 65 bytes differ
+005f694d	005ee3b3	1	1	differs	-	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	first byte at 3, 13 bytes differ
+005f6a6f	005ee3b3	1	1	differs	-	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	first byte at 4, 13 bytes differ
+005f64dd	005f4b30	1	1	equal	-	?GetPrioritisedAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z	
+005f519f	005f4c8f	1	1	differs	-	?GetExpressionsListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z	first byte at 5, 793 bytes differ
+005f519f	005eeff2	1	1	differs	-	?GetMagicListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z	first byte at 7, 3197 bytes differ
+005eede2	005ee3b3	1	1	differs	-	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	first byte at 3, 34 bytes differ
+005f1b10	005ede37	1	1	equal	-	?GetCategory@CTCInventoryAbilities@@QAE?AW4EUISpellCategory@1@W4EHeroAbility@@@Z	
+005f1b10	005edfd9	1	1	equal	-	?GetAbilityPDef@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@W4EHeroAbility@@@Z	
+005f1b10	005ede93	1	1	equal	-	?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	
+005f1b10	005ede7f	1	-	equal	-	?GetAbilityGraphicIndex@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	
+005f1b10	005ee3b3	1	1	equal	-	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	
+005fa10a	005f79f7	1	2	differs	-	??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@00ABU__false_type@0@@Z	first byte at 0, 41 bytes differ
+005fa10a	005f7a1d	1	2	differs	-	??$__uninitialized_fill_n@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@IV1@@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@IABV1@ABU__false_type@0@@Z	first byte at 0, 39 bytes differ
+0060c900	005ff190	1	1	differs	-	?CreateMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAV?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@@Z	first byte at 6, 3546 bytes differ
+0060eeb0	005ff190	1	1	differs	-	?CreateMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAV?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@@Z	first byte at 6, 3546 bytes differ
+00619a10	0047b710	1	2	equal	-	??$__uninitialized_copy@PBVCHeroLogBookEntry@CHeroLogBook@@PAV12@@std@@YIPAVCHeroLogBookEntry@CHeroLogBook@@PBV12@0PAV12@ABU__false_type@0@@Z	
+00622a00	0061b610	1	1	equal	-	?ConstructQuestList@CTCInventoryQuests@@QAEXABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@NUISystem@@W4QuestScreenType@@1@Z	
+00627be0	00626750	1	1	equal	-	?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	
+00627be0	00627400	1	1	equal	-	?ConstructExpressionCategoryList@CTCQuickAccessMenu@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@@Z	
+00628000	00626750	1	1	equal	-	?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	
+00628000	00627400	1	1	equal	-	?ConstructExpressionCategoryList@CTCQuickAccessMenu@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@@Z	
+00628000	00627be0	1	1	equal	-	?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z	
+00631720	00631710	1	1	equal	-	?Copy@CUIDef@NUISystem@@UAEXPBVCDefClassBase@@@Z	
+006381a0	00638180	1	1	equal	-	?SetGameMapActive@CThingMapManager@NThingMap@@IAEXJ@Z	
+0063d960	0063d0a0	1	1	differs	-	?FindGroundCollisionPointWithinCell@CWorldMap@@IBE_NPBVC3DVector@@00PAV2@1@Z	first byte at 0, 50 bytes differ
+0063db30	0063d4a0	1	1	differs	-	?FindThemeCollisionPointWithinCell@CWorldMap@@IBE_NPBVC3DVector@@00PAV2@1@Z	first byte at 0, 50 bytes differ
+00646dbd	0042b040	1	2	equal	-	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	
+00648820	00643bfc	1	1	equal	-	?GFToScreenScaled@NPlayerGui@@YI?AVC2DBoxF@@ABV2@@Z	
+00649e8b	00644f85	1	1	equal	-	?UpdateMiniGame@CDrawQuestInfo@NPlayerGui@@QAEXABVCRGBColour@@@Z	
+0064ca15	00643ca1	1	1	equal	-	?GFAnchorToTopRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	
+0064d404	00644fc5	1	1	equal	-	?GetElementByIndex@CDrawQuestInfo@NPlayerGui@@QBEPAVCQuestInfoElement@12@J@Z	
+0064d7a6	00643d5d	1	1	equal	-	?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z	
+0064ed4f	00643d5d	1	1	equal	-	?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z	
+0064bfba	00643ca1	1	1	equal	-	?GFAnchorToTopRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	
+0066cf00	0066c560	1	1	equal	-	?ClipTo@C2DBoxF@@QAEXABV1@@Z	
+00675e20	0043314a	1	1	differs	-	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	first byte at 0, 54 bytes differ
+00675e20	00431102	1	1	differs	-	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	first byte at 0, 51 bytes differ
+00675e20	00431020	1	1	differs	-	??$Transfer@K@CPersistContext@@QAEXAAK@Z	first byte at 0, 51 bytes differ
+00675e20	0045228f	1	1	differs	-	??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z	first byte at 10, 36 bytes differ
+00684610	00410be0	1	2	equal	-	??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z	
+0068e510	0068e3c0	1	1	equal	-	?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ	
+00694890	00693140	1	1	equal	-	?GetActionAnimSetList@?A0x0c51fce2@@YIXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@AAVCThingCreatureBase@@J@Z	
+00694890	00693250	1	1	equal	-	?GetPActionAnimSet@?A0x0c51fce2@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z	
+0069a8b0	0069a850	1	1	equal	-	?SetCameraManagerDef@CGameCameraManager@@AAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	
+0069a920	0069a850	1	1	equal	-	?SetCameraManagerDef@CGameCameraManager@@AAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	
+0069a920	0069a8b0	1	1	equal	-	?PushCombatCameraMode@CGameCameraManager@@QAEXXZ	
+0069ac90	0069a850	1	1	equal	-	?SetCameraManagerDef@CGameCameraManager@@AAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	
+0069ac90	0069a8b0	1	1	equal	-	?PushCombatCameraMode@CGameCameraManager@@QAEXXZ	
+0069ac90	0069a920	1	1	equal	-	?RemoveCombatCameraMode@CGameCameraManager@@QAEXXZ	
+0069adc0	0069a850	1	1	equal	-	?SetCameraManagerDef@CGameCameraManager@@AAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	
+0069adc0	0069a8b0	1	1	equal	-	?PushCombatCameraMode@CGameCameraManager@@QAEXXZ	
+0069adc0	0069a920	1	1	equal	-	?RemoveCombatCameraMode@CGameCameraManager@@QAEXXZ	
+0069adc0	0069ac90	1	1	equal	-	?SetCameraManagerSetDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z	
+0069ae80	0069a850	1	1	equal	-	?SetCameraManagerDef@CGameCameraManager@@AAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	
+0069ae80	0069a8b0	1	1	equal	-	?PushCombatCameraMode@CGameCameraManager@@QAEXXZ	
+0069ae80	0069a920	1	1	equal	-	?RemoveCombatCameraMode@CGameCameraManager@@QAEXXZ	
+0069ae80	0069ac90	1	1	equal	-	?SetCameraManagerSetDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z	
+0069ae80	0069adc0	1	1	equal	-	?SetUpMainCameraManagerSetDef@CGameCameraManager@@AAEXXZ	
+006a1f80	006a1230	1	1	equal	-	?IsCarrySlotFree@CTCCarrying@@QBE_NJ@Z	
+006a6880	006a6840	1	1	equal	-	?Update@CHealthOverTimeHelper@CThingPhysical@@QAEXAAV2@@Z	
+006ad260	006ad220	1	1	equal	-	?ResolveMovementBandType@CThingPlayerCreature@@IAEXXZ	
+006b3b80	006b2bd0	1	1	equal	-	?GetRainStrength@CEnvironment@@QBEMXZ	
+006b3b80	006b3950	1	1	equal	-	?TransitionToDefaultThemeAllChannels@CEnvironment@@QAEXJM@Z	
+006b3ff0	006b2bd0	1	1	equal	-	?GetRainStrength@CEnvironment@@QBEMXZ	
+006c1250	006bf810	1	1	equal	-	?GetRentsDue@CTCBuyableHouse@@QBEJXZ	
+006c1250	006bf920	1	1	equal	-	?GetPriceForNextDressLevel@CTCBuyableHouse@@QBEJXZ	
+006c1ed0	0065fbe1	1	1	equal	-	??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	
+006c6990	006c54c0	1	1	equal	-	??0COpinionDeed@@QAE@W4EOpinionDeedType@@JABVC3DVector@@PBVCThing@@_N3J@Z	
+006c6990	006c5410	1	1	equal	-	??0CWitnessesSearchingDeed@@QAE@JW4EOpinionDeedType@@PAVCThingAICreature@@W4EOpinionPostDeedType@@PBVCFaction@@_N@Z	
+006d1e30	006cec80	1	1	equal	-	?IsMarriedToThePlayer@CTCWife@@QBE_NXZ	
+006d5d30	006d5af0	1	1	equal	-	?IsFacingCorrectDirectionForMovementToPos@?A0x04a76a62@@YI_NABVCThingAICreature@@ABVCBrainOutput@@ABVCTCLook@@ABVC3DVector@@@Z	
+006d5d30	006d5b50	1	1	equal	-	?UpdateAITurning@CThingAICreature@@IAEXABVC3DVector@@@Z	
+006d7640	006d75c0	1	1	equal	-	?GetSoundCriteriaStringFromMap@?A0xf8f588d1@@YI_NABV?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@JAAVCCharString@@@Z	
+006d83b0	006d6660	1	1	equal	-	?GetTotalStatLevel@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z	
+006d83b0	006d66e0	1	1	equal	-	?GetTotalStatMaxLevel@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z	
+006db7e0	006d7170	1	1	equal	-	??0CTCHeroExperience@@QAE@AAVCThing@@@Z	
+006e2ed0	006e2860	1	1	equal	-	?GetPLipSyncBank@CTCTalk@@ABEPBVCLipSyncDataBank@@XZ	
+006e89b0	006e8810	1	1	equal	-	?GetAttackerProngVector@CCombatRing@CDefendingCombatantInfo@@QBE?AVC3DVector@@ABVCThingCreatureBase@@@Z	
+006e89b0	006e8850	1	1	equal	-	?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z	
+006e94d0	006e8810	1	1	equal	-	?GetAttackerProngVector@CCombatRing@CDefendingCombatantInfo@@QBE?AVC3DVector@@ABVCThingCreatureBase@@@Z	
+006e94d0	006e8460	1	1	equal	-	?GetProngSeparationHalfAngle@CCombatRing@CDefendingCombatantInfo@@QBEMXZ	
+006e94d0	006e8850	1	1	equal	-	?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z	
+006e9d90	006e84e0	1	1	equal	-	?GetRing@CCombatWheel@@QAEPAUCCombatRing@@J@Z	
+006f2c00	006e7eb0	1	1	equal	-	?GetPreferredCombatDistanceForAttacker@?A0xa366da54@@YIMABVCThingCreatureBase@@0@Z	
+006f2c00	006e7f00	1	1	equal	-	?GetAttackerProngSelectionCompareValue@?A0xa366da54@@YIMABVC3DVector@@000@Z	
+006f2c00	006e8850	1	1	equal	-	?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z	
+006f2de0	006e7eb0	1	1	equal	-	?GetPreferredCombatDistanceForAttacker@?A0xd84e155d@@YIMABVCThingCreatureBase@@0@Z	
+006f2de0	006e7f00	1	1	equal	-	?GetAttackerProngSelectionCompareValue@?A0xd84e155d@@YIMABVC3DVector@@000@Z	
+006f2de0	006e8850	1	1	equal	-	?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z	
+006fdd60	006fd4f0	1	1	equal	-	?GetRotationAngle@CGameCameraBase@@AAEMABVC3DVector@@0@Z	
+00701750	00700ae0	1	1	differs	-	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z	first byte at 0, 132 bytes differ
+00706040	0057ff92	1	1	differs	-	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	first byte at 0, 23 bytes differ
+00706b50	0042b040	1	2	differs	-	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	first byte at 0, 27 bytes differ
+00706b50	0057ff92	1	1	differs	-	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	first byte at 0, 23 bytes differ
+00713700	00713630	1	1	equal	-	?CleanupAllActions@CTCScriptedControl@@QAEXXZ	
+00715a70	00712340	1	1	equal	-	?GetCameraSetupPositions@CActionTalkBase@NTCScriptedControl@@ABEXABVCCameraTag@CSubtitledMessage@@AAPBVCThing@@AAVC3DVector@@12@Z	
+0071c260	0071c1f0	1	1	equal	-	?KillIdleParticles@CTCHeroMorph@@QAEXXZ	
+00732690	00731d40	1	1	differs	-	??0CTCSpotLight@@QAE@AAVCThing@@@Z	first byte at 1, 6 bytes differ
+007332f0	00733090	1	1	equal	-	?IsActive@CCombatAbility@@QBE_NXZ	
+00733cf0	00733090	1	1	equal	-	?IsActive@CCombatAbility@@QBE_NXZ	
+00733cf0	007332f0	1	1	equal	-	?IsValid@CCombatAbility@@QBE_NABVCCombatAbilityData@@PAK@Z	
+00733cf0	007330a0	1	1	equal	-	?SetAsActive@CCombatAbility@@QAEXABVCCombatAbilityData@@@Z	
+00733cf0	00733620	1	1	equal	-	?GetCombatAbilityData@CTCCombat@@AAE_NAAU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@std@@W4ECombatAbilityInterfaceType@@@Z	
+0073aea0	0073ae70	1	1	equal	-	?RemoveAllModes@CTCCreatureModeManager@@QAEXXZ	
+0073b0d0	0073ae70	1	1	equal	-	?RemoveAllModes@CTCCreatureModeManager@@QAEXXZ	
+00741d60	00741d50	1	1	equal	-	?GetAnimFilter@CModeDragonBase@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	
+00745120	00744a00	1	1	equal	-	?SetThingLineOfSight@CTCPerceiveThing@@QAEX_N@Z	
+00745120	00744a70	1	1	equal	-	?SetThingExtendedLineOfSight@CTCPerceiveThing@@QAEX_N@Z	
+00747c70	00747890	1	1	equal	-	?GetNumberOfAttackersOverMaximum@CTCStealth@@ABEJPAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	
+00748c10	007483e0	1	1	equal	-	??RCCompare_FurthestFromInitPos2D@?A0x7e68c3ff@@QBE_NPBVCThing@@0@Z	
+00749170	007483e0	1	1	equal	-	??RCCompare_FurthestFromInitPos2D@?A0x1dc0163d@@QBE_NPBVCThing@@0@Z	
+00749530	007483e0	1	1	equal	-	??RCCompare_FurthestFromInitPos2D@?A0x6dc53cd4@@QBE_NPBVCThing@@0@Z	
+00749a70	00749810	1	1	differs	-	??0CTCNoise@@QAE@AAVCThing@@@Z	first byte at f, 26 bytes differ
+0074ec50	0074e860	1	1	equal	-	?GetRewardItems@CTCContainerRewardHero@@IAEXAAV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@AAJ@Z	
+0074ee90	0074e860	1	1	differs	-	?GetRewardItems@CTCContainerRewardHero@@IAEXAAV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@AAJ@Z	first byte at 0, 27 bytes differ
+00753c70	007517b0	1	1	equal	-	?SetHeadTurnState@CTCLook@@AAEXJ@Z	
+00753e90	007517b0	1	1	equal	-	?SetHeadTurnState@CTCLook@@AAEXJ@Z	
+00753e90	00751a70	1	1	equal	-	?IsOverriddenByParent@CTCLook@@QBE_NXZ	
+00753e90	00751ad0	1	1	equal	-	?UpdateLookTimer@CTCLook@@AAEXXZ	
+0075bc40	00436ac0	1	2	differs	-	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	first byte at 0, 177 bytes differ
+0075e4c0	00410620	1	2	differs	-	??$Transfer@M@CPersistContext@@QAEXPBDAAMABM@Z	first byte at 52, 87 bytes differ
+0075e4c0	004859ad	1	2	differs	-	??$Transfer@VC3DVector@@@CPersistContext@@QAEXPBDAAVC3DVector@@ABV1@@Z	first byte at 0, 161 bytes differ
+0075e4c0	00410be0	1	2	differs	-	??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z	first byte at 52, 87 bytes differ
+0075e4c0	004109a0	1	2	differs	-	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@ABV1@@Z	first byte at 11, 123 bytes differ
+00761560	00761280	1	1	differs	-	?DrawPrimitiveLineOverLandscape@NShape@@YIXABVCEnginePrimitivePrepareInfo@@ABVCWorldMap@@ABVC3DVector@@22ABVCRGBColour@@@Z	first byte at 2, 475 bytes differ
+00768010	00765d50	1	1	equal	-	?GetFreeSlot@CTCObjectAugmentations@@QBEJXZ	
+0076d4f0	0076cfe0	1	1	differs	-	?CalculateEnemyTC@CTCEnemy@@CI_NABVCThing@@PAPBV1@AAPBV2@_N@Z	first byte at 0, 40 bytes differ
+0076e290	0076deb0	1	1	equal	-	?GetProjectileTrailElementFromPoint@?A0x58e56780@@YI?AU?$pair@VC3DVector@@V1@@std@@ABVC3DVector@@@Z	
+00771a90	00771360	1	1	equal	-	??0CTCOpinionSource@@QAE@AAVCThing@@@Z	
+00771f30	00771db0	1	1	equal	-	??0CTCHeroPodium@@QAE@AAVCThing@@@Z	
+00774c60	00773ee0	1	1	equal	-	?GetSaleItemsToPlace@CTCShop@@QBE?AV?$vector@JV?$allocator@J@std@@@std@@XZ	
+00774c60	00774b40	1	1	equal	-	?GetFreeSaleItemPlaces@CTCShop@@QAE?AV?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@_N@Z	
+00774d20	00774b40	1	1	equal	-	?GetFreeSaleItemPlaces@CTCShop@@QAE?AV?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@_N@Z	
+0077a890	0077a350	1	1	equal	-	?GetExperienceOrbsToCreateForTotalExperience@CTCDExperienceOrb@@ABEXJAAV?$vector@JV?$allocator@J@std@@@std@@@Z	
+0077bec0	0077bd70	1	1	equal	-	??0CEnginePrimitiveStaticMesh@@QAE@_KKABVC3DVector@@ABVCRightHandedSet@@M_NEVCRGBColour@@MW4EEngineInterpolationSet@@ABVCEnginePrimitiveThemeChannelDesc@@3@Z	
+0077c4d0	006558ce	1	1	equal	-	??0CEnginePrimitiveSprite@@QAE@ABVC3DVector@@KKGMMMW4EEnginePrimitiveBlendMode@@EEEEMW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	
+00787f29	004a93c0	1	2	differs	-	??8?$CBasicString@D@@QBE_NABV0@@Z	first byte at 0, 32 bytes differ
+0078a690	00789a60	1	1	equal	-	?GetShotBuildupTime@CTCHeroRangedAttacks@@QBEMXZ	
+0078a690	00789ce0	1	1	equal	-	?GetDamageMultiplierFromThingAtBuildUpTime@?A0x4e83109c@@YIMABVCThing@@V?$CDefPointer@$$CBVCHeroCombatDef@@@@M@Z	
+007a6760	0077bd70	1	1	equal	-	??0CEnginePrimitiveStaticMesh@@QAE@_KKABVC3DVector@@ABVCRightHandedSet@@M_NEVCRGBColour@@MW4EEngineInterpolationSet@@ABVCEnginePrimitiveThemeChannelDesc@@3@Z	
+007a8700	007a6e20	1	1	equal	-	?SetupFacingDirection@CTCBattleCharge@@AAEXAAVC3DVector@@@Z	
+007aac50	007a9870	1	1	equal	-	?SetupFacingDirection@CTCAssassinRush@@AAEXAAVC3DVector@@@Z	
+007adaa0	007abb80	1	1	equal	-	??0CTCAIScratchpad@@QAE@AAVCThing@@@Z	
+007aff70	007aefd0	1	1	differs	-	??0CTCBoss@@QAE@AAVCThing@@@Z	first byte at 27, 9 bytes differ
+007b3120	007b29b0	1	1	equal	-	?GetTimeAgoThatCrimesCanBeApologisedFor@CTCGuard@@ABEJXZ	
+007b3120	0065bfce	1	1	equal	-	?IsHeroCriminal@CTCVillage@@QAE_NXZ	
+007b3120	00662010	1	1	equal	-	?GetProperty@CThingCreatureBase@@QBEKXZ	
+007b3120	007b2e20	1	1	equal	-	?ReportAllPendingCrimes@CTCGuard@@QAEXPAVCTCVillage@@@Z	
+007b8aa0	007b8530	1	1	equal	-	?SetSeatState@CTCTavernTable@@QAEXJ_N@Z	
+007c75a0	007c7560	1	1	equal	-	?FinalCleanup@CTCTurncoatSpell@@AAEXXZ	
+007c7c40	007c7870	1	1	equal	-	?IsTurncoatable@CTCTurncoat@@QBE_NXZ	
+007c7c40	007c7890	1	1	equal	-	?IsTurncoated@CTCTurncoat@@QBE_NXZ	
+007d24f0	0046644c	1	1	equal	-	??0CDefClassBase@@QAE@ABV0@@Z	
+007d3820	007d3560	1	1	equal	-	?GetCamera@CTCTavernGameCoinGolf@@QAEXAAVC3DVector@@0@Z	
+007da400	007da230	1	2	equal	-	?GetHandValue@CTCTavernGameCardBlackjack@@QAEJPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@_N@Z	
+007da520	007da230	1	2	equal	-	?GetHandValue@CTCTavernGameCardBlackjack@@QAEJPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@_N@Z	
+007dfaf0	007df610	1	1	differs	-	??0CTCWallMountEffects@@QAE@AAVCThing@@@Z	first byte at 4, 26 bytes differ
+007e0b20	007e08e0	1	1	differs	-	??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z	first byte at d, 15 bytes differ
+007e24d0	007e2450	1	1	differs	-	??0CTCFishingRod@@QAE@AAVCThing@@@Z	first byte at d, 11 bytes differ
+007e3370	007e3020	1	1	equal	-	??0CTCCameraCollision@@QAE@AAVCThing@@@Z	
+008028d0	00802890	1	-	equal	-	?GetTargetingRange@?A0xd61dd01a@@YIMABVCTargetingDef@@W4ETargetingType@@@Z	
+00802b60	00802890	1	-	equal	-	?GetTargetingRange@?A0xa6b1c78a@@YIMABVCTargetingDef@@W4ETargetingType@@@Z	
+00808470	008059f0	1	-	equal	-	??0CGetBestTargetInDirection@?A0x0707061b@@QAE@ABVC3DVector@@0M@Z	
+00804020	008059f0	1	-	equal	-	??0CGetBestTargetInDirection@?A0x3741d452@@QAE@ABVC3DVector@@0M@Z	
+00804020	008025d0	1	1	equal	-	?GetFOVToBeInToBeTargetable@CTCTargetingPlayer@@IBEMXZ	
+00804020	00809030	1	1	equal	-	??0CThingFilter_IsInTargetingRangeAndFOV@?A0x3741d452@@QAE@ABVC3DVector@@0ABVCThing@@ABVCTargetingDef@@PBV3@M_N@Z	
+00809a70	008059f0	1	-	equal	-	??0CGetBestTargetInDirection@?A0x0dbaeffa@@QAE@ABVC3DVector@@0M@Z	
+00809a70	00809030	1	1	equal	-	??0CThingFilter_IsInTargetingRangeAndFOV@?A0x0dbaeffa@@QAE@ABVC3DVector@@0ABVCThing@@ABVCTargetingDef@@PBV3@M_N@Z	
+0080a550	008059f0	1	-	equal	-	??0CGetBestTargetInDirection@?A0xaf036e85@@QAE@ABVC3DVector@@0M@Z	
+0080a550	00809030	1	1	equal	-	??0CThingFilter_IsInTargetingRangeAndFOV@?A0xaf036e85@@QAE@ABVC3DVector@@0ABVCThing@@ABVCTargetingDef@@PBV3@M_N@Z	
+0080d300	0080c190	1	1	equal	-	?GetExplosionEffectInterpolate@?A0x490f80d8@@YIMABVCExplosionDef@@M@Z	
+0080dc90	0080c140	1	1	equal	-	?IsTravellingAway@CThingFilter_IsEvadeExplosion@?A0x09557ca3@@QBE_NABVC3DVector@@0@Z	
+0080ecc0	008059f0	1	-	equal	-	??0CGetBestTargetInDirection@?A0x21a31945@@QAE@ABVC3DVector@@0M@Z	
+0080ecc0	00809030	1	1	equal	-	??0CThingFilter_IsInTargetingRangeAndFOV@?A0x21a31945@@QAE@ABVC3DVector@@0ABVCThing@@ABVCTargetingDef@@PBV3@M_N@Z	
+00817fb0	00817af0	1	1	unknown	-	??1CRetailTree_erase00817280@@QAE@XZ	13: ?Erase@CRetailTree_erase00817280@@QAEXPAUnode@1@@Z (no address), Fable.exe 00817280 ?_M_erase@?$_Rb_tree@W4EHitLocationCodelet@@U?$pair@$$CBW4EHitLocationCodelet@@P6IXAAVCThing@@ABVCHitParameter
+00830260	004978a0	1	1	differs	-	?GFFloatRandom@@YIMMPAK@Z	first byte at 0, 44 bytes differ
+00836260	004acb50	1	2	differs	-	??$GetTCDriver@VCTCDParticleEmitter@@@CThing@@QAE_NPAPAVCTCDParticleEmitter@@@Z	first byte at 0, 25 bytes differ
+00837c70	00836d00	1	1	equal	-	??1CThingTrackNode@@UAE@XZ	
+008385b0	00838530	1	1	equal	-	??0CThingNoise@@QAE@XZ	
+0083d2e0	0083d190	1	1	equal	-	?GetCurrentGraphic@CThingMarker@@IBE?AVCEngineGraphic@@XZ	
+00846100	0042b040	1	2	differs	-	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	first byte at 0, 27 bytes differ
+00846100	0057ff92	1	1	differs	-	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	first byte at 0, 23 bytes differ
+00846410	0042b040	1	2	differs	-	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	first byte at 0, 27 bytes differ
+00846410	0057ff92	1	1	differs	-	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	first byte at 0, 23 bytes differ
+00859ef0	00859ec0	1	1	equal	-	?SetUpCombatAnimationNotes@CCombatActionBase@@IAEXXZ	
+0085b720	00856780	1	1	differs	-	?IsValidStrikeEventName@?A0x3c5a72ba@@YI_NABVCCharString@@AA_N111@Z	first byte at 100, 249 bytes differ
+00860ad0	00860a50	1	1	equal	-	?GetNearestNode@CVillageTaskPatrol@@QBEPBVCThingTrackNode@@ABVC3DVector@@@Z	
+00861c90	008618b0	1	1	equal	-	?GetAnimationFromCreature@NCreatureMode@@YIPBVCAnimationEntry@@ABVCCharString@@ABVCThingCreatureBase@@@Z	
+008633b0	00754e70	1	1	equal	-	?GFGetAngleYZTo@@YIMABVC3DVector@@0@Z	
+00868e50	0057ff92	1	1	differs	-	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	first byte at 0, 154 bytes differ
+00869020	0057ff92	1	1	differs	-	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	first byte at 0, 154 bytes differ
+00869020	00868a80	1	-	equal	-	?GetArmourResponseAugmentationDamageMultiplier@?A0xacd5b21d@@YI_NW4EObjectAugmentationType@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z	
+00869020	00868e50	1	1	equal	-	?GetArmourWeightsFromThing@?A0xacd5b21d@@YIXABVCThing@@AAV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@AAM@Z	
+00878be0	00878a80	1	1	equal	-	?GetCamPosOffsetXY@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@M@Z	
+008884d0	008873c0	1	1	equal	-	?SetAsWeightedBlendOfThemes@CBlendedEnvironmentTheme@NEnvironmentInternal@@QAEXABV?$CArray@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@@ABV?$CArray@M@@@Z	
+008886e0	008873c0	1	1	equal	-	?SetAsWeightedBlendOfThemes@CBlendedEnvironmentTheme@NEnvironmentInternal@@QAEXABV?$CArray@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@@ABV?$CArray@M@@@Z	
+0088b980	00411570	1	2	equal	-	?Compare@?$CBasicString@D@@KIJPBD0@Z	
+0088b9e0	00411570	1	2	equal	-	?Compare@?$CBasicString@D@@KIJPBD0@Z	
+008946e0	0042b040	1	2	differs	-	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	first byte at 0, 20 bytes differ
+00894820	0042b040	1	2	differs	-	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	first byte at 0, 20 bytes differ
+00894950	0042b040	1	2	differs	-	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	first byte at 0, 20 bytes differ
+008a89d0	0052b270	1	-	differs	-	??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	first byte at 0, 22 bytes differ
+005f6e40	005ee3b3	1	1	equal	-	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	
+008ac4d0	008ac3f0	1	1	differs	-	??0CModeScreamerSuperAttack@NCreatureMode@@QAE@AAVCThing@@ABV2@@Z	first byte at e, 40 bytes differ
+008af6e0	008af1e0	1	1	equal	-	?IsSpeechGroupAllowed@CombatDialogueManager@@QBE_NK@Z	
+008b0ab0	008b0a60	1	1	equal	-	??1CCombatSequenceBase@@UAE@XZ	
+008b0b60	008b0650	1	1	equal	-	?OnCreate@CCombatSequenceBase@@UAEXXZ	
+008b0b60	008b0b10	1	1	equal	-	?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z	
+008b3430	008b0a60	1	1	equal	-	??1CCombatSequenceBase@@UAE@XZ	
+008d7b20	008d7a90	1	1	equal	-	?OnDeactivate@CModeGuildmasterPowerUpShield@NCreatureMode@@UAEXXZ	
+008da0f0	0042b040	1	2	differs	-	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	first byte at 0, 30 bytes differ
+008e8ff0	008e8e50	1	1	differs	-	?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z	first byte at 2, 229 bytes differ
+008ebb50	008ea3f0	1	1	equal	-	?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z	
+008ebc90	008ea3f0	1	1	equal	-	?IsPosInArea@CRadialArea@CModeHoverBase@NCreatureMode@@QBE_NABVC2DVector@@_N@Z	
+008eec70	008eea30	1	1	equal	-	?GetVel@Mass@@QBE?AVC2DVector@@V2@@Z	
+008eec70	008eea80	1	1	equal	-	?ApplyImpulse@Mass@@QAEXVC2DVector@@0@Z	
+008eec70	008eeb40	1	1	equal	-	?ForceToVel@Mass@@QAE?AVC2DVector@@V2@0@Z	
+008ef200	008ee9b0	1	1	equal	-	??0Mass@@QAE@XZ	
+008ef520	008eebe0	1	1	equal	-	?BackplaneFriction@Mass@@QAEXMM@Z	
+008f0b80	008f0b20	1	2	equal	-	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	
+008f0bd0	008f0660	1	1	equal	-	?Move@CCard@@QAEXABVC3DVector@@_N@Z	
+008f0bd0	008f0b20	1	2	equal	-	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	
+008f0eb0	008f0660	1	1	equal	-	?Move@CCard@@QAEXABVC3DVector@@_N@Z	
+008f0eb0	008f0b20	1	2	equal	-	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	
+008f10b0	008f0b20	1	2	equal	-	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	
+008f10b0	008f0b80	1	1	equal	-	?GetPackPosition@CTCTavernGameCardBase@@QAE?AVC3DVector@@XZ	
+008f1e30	008f0b20	1	2	equal	-	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	
+008f1e30	008f0b80	1	1	equal	-	?GetPackPosition@CTCTavernGameCardBase@@QAE?AVC3DVector@@XZ	
+008f2280	008f0660	1	1	equal	-	?Move@CCard@@QAEXABVC3DVector@@_N@Z	
+008f2280	008f0b20	1	2	equal	-	?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z	
+008f2280	008f0b80	1	1	equal	-	?GetPackPosition@CTCTavernGameCardBase@@QAE?AVC3DVector@@XZ	
+008f70f0	008f6fc0	1	1	equal	-	?ZeroAllUnusedThemePaletteEntries@CMap@@IAEXXZ	
+009130d0	009122a0	1	1	equal	-	?GetPointOnCurve@CBezierCurve@@QBE?AVC3DVector@@M@Z	
+009130d0	00912840	1	1	equal	-	?AddRandomBezierCurveToPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@@Z	
+009130d0	00912ba0	1	1	equal	-	?CalculatePrettyPath@CAIStateGroup_FlyingThingBase@@IAE_NAAV?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@ABVC3DVector@@@Z	
+00924c70	00923cd0	1	1	equal	-	?OnAnimationLoaded@CCreatureAction_KrakenLowAttackInto@?A0x746202e6@@UAEXXZ	
+00949ab0	009482a0	1	2	equal	-	?GetSeat@CAIStateGroup_GoToPub@@IAE_NPAVCThing@@PBVCCharString@@@Z	
+00955620	009542b0	1	1	equal	-	?IsStillRunnable@CAIStateGroup_MazeDefensiveMeleeCombat@@IAE_NXZ	
+00967d40	00966ad0	1	1	equal	-	?WanderWithinTavern@CAIStateGroup_TavernServer@@QAE?AW4EAIActionReturn@@XZ	
+00967d40	009670a0	1	1	equal	-	?FreeServingPoint@CAIStateGroup_TavernServer@@QAEXXZ	
+00971530	00436ac0	1	2	differs	-	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	first byte at 0, 177 bytes differ
+00974770	00971b00	1	1	equal	-	?IsStillRunnable@CAIStateGroup_JackOfBladesBase@@IAE_NXZ	
+00978a00	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x22c3ca5d@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00978a80	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x112c843a@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00978b90	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x39d4886d@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00978c50	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x32dee287@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00978d00	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x6a23c439@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00978da0	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xef81263a@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+009792f0	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xae14f6b6@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00979370	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe71c142b@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00979650	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x38630b66@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00979760	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xc5211165@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00979870	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xba76087d@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097ae60	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1ba806b0@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097ae60	0097abf0	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x1ba806b0@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097af70	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x33500ae7@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097af70	0097abf0	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x33500ae7@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b030	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x6ddbe870@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b030	0097abf0	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x6ddbe870@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b0e0	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x2dde34fd@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b0e0	0097abf0	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x2dde34fd@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b180	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa376bc14@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b180	0097abf0	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa376bc14@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b240	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xea59d183@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b240	0097abf0	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xea59d183@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b2c0	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0c2b06ba@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b2c0	0097abf0	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x0c2b06ba@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b320	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x4523e427@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b320	0097abf0	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x4523e427@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b4e0	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa9943a07@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b4e0	0097abf0	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa9943a07@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b660	00978790	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf98cce50@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0097b660	0097abf0	1	1	differs	-	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xf98cce50@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+0098f090	0098ec40	1	1	equal	-	?Close@CThreadedFile@@QAEXXZ	
+00991e10	0044ac20	1	1	equal	-	@DeleteIfSet@4	
+009947a0	00994520	1	1	equal	-	?Flush@CBufferedFileDataOutputStream@@QAEXXZ	
+00998570	009976d0	1	1	equal	-	?SplitPath@CAFile@@SIXABVCCharString@@PAV2@111@Z	
+0099d520	0099d4d0	1	1	equal	-	?LocalizedDialogBoxByLanguage@@YIHPAUHINSTANCE__@@PBDPAUHWND__@@P6GH2IIJ@ZG@Z	
+0099dcb0	0099d470	1	1	equal	-	@RetrieveString@16	
+009ac7c0	009ac4d0	1	1	differs	-	??0CRetailBank@NBankFileManager@@QAE@XZ	first byte at 0, 31 bytes differ
+009ae7c0	009ada90	1	1	equal	-	?GetPDefFromInstantiationName@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@ABVCCharString@@@Z	
+009bee40	009bedc0	1	1	equal	-	?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ	
+009c4f20	009c42f0	1	1	equal	-	?ProcessFileReadCompletion@CFileInstaller@@IAEXXZ	
+009c8630	009c7d00	1	1	equal	-	?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z	
+009c8890	009c8220	1	1	equal	-	?BeginLoadingGroup@CDataBank@NGameText@@QBEXK@Z	
+009c9070	009c7be0	1	1	equal	-	?IsLoaded@CDataBankTextEntry@NGameText@@QBE_NXZ	
+009c9070	009c7d00	1	1	equal	-	?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z	
+009c9070	009c8630	1	1	equal	-	?BeginLoadingText@CDataBank@NGameText@@QBEXK@Z	
+009c9170	009c7a40	1	1	equal	-	?GetText@CTextEntry@NGameText@@QBE?AVCWideString@@XZ	
+009c9170	009c7be0	1	1	equal	-	?IsLoaded@CDataBankTextEntry@NGameText@@QBE_NXZ	
+009c9170	009c7d00	1	1	equal	-	?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z	
+009c9170	009c8630	1	1	equal	-	?BeginLoadingText@CDataBank@NGameText@@QBEXK@Z	
+009c9170	009c9070	1	1	equal	-	?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z	
+009e16e0	009d9a30	1	1	differs	-	??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z	first byte at 1, 6 bytes differ
+009f83d0	00411570	1	2	equal	-	?Compare@?$CBasicString@D@@KIJPBD0@Z	
+009faf70	009f9e00	1	1	equal	-	?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z	
+009faf70	009f9df0	1	2	equal	-	?GetNoLevels@CTexture@@QBEJXZ	
+009fb750	009f9d80	1	2	equal	-	?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ	
+009fb750	009f9db0	1	2	equal	-	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	
+009fb750	009f9de0	1	2	equal	-	?Unlock@CTexture@@QAEXK@Z	
+009fb750	009f9df0	1	2	equal	-	?GetNoLevels@CTexture@@QBEJXZ	
+009fb750	009f9e80	1	2	equal	-	?GetLevelByteLength@CTexture@@QBEJJ@Z	
+009fb750	009fa450	1	2	equal	-	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z	
+009fd660	009fd3a0	1	1	equal	-	?UpdateAvailableMemory@CGraphicDataBank@@AAEXXZ	
+00a01c50	00a01c10	1	1	equal	-	??1CBaseIntelligentPointer@@UAE@XZ	
+004a3740	0049c9b0	1	-	equal	-	?SetGuildSealRecallPos@CWorld@@QAEXABVC3DVector@@@Z	
+00a09f20	00411570	1	2	equal	-	?Compare@?$CBasicString@D@@KIJPBD0@Z	
+00a0d5f0	00a0d530	1	1	equal	-	?RemoveAllInputProcesses@CInputProcessManager@@QAEXXZ	
+00a15890	00a15140	1	1	equal	-	?GetNextNeighbour@CNavigatorManager@@QAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@PA_N@Z	
+00a18760	00a17690	1	1	equal	-	?HasBoundingBoxIntersectedFromTo@CPhysicsMesh@@QBE_NMABVC3DVector@@0@Z	
+00a187c0	00a17690	1	1	equal	-	?HasBoundingBoxIntersectedFromTo@CPhysicsMesh@@QBE_NMABVC3DVector@@0@Z	
+00a1e5c0	00a1a1a0	1	1	equal	-	?IsCurrentNavigabilityBetter@CSteeringAgent@@QAE_NXZ	
+00a1e5c0	00a1a170	1	2	equal	-	?IsEqual@CNavigatorAStar@@ABE_NPBVCANavQuadTreeNode@@0@Z	
+00a1e5c0	00a1a260	1	1	equal	-	?IsRouteClear@CNavigatorAStar@@ABE_NABVCNavWayPoint@@0_N@Z	
+00a2f740	00a32620	1	1	equal	-	?GetRoot@C3DMeshFile@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileRootChunk@@@@XZ	
+00a2f740	00a2eef0	1	1	equal	-	?PackNames@C3DMeshStats@@AAEXAAV?$CArray@D@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@1@Z	
+00a39010	00a38550	1	1	equal	-	?Clear@CCRCSymbolMap@@QAEXXZ	
+00a3acc0	00a3a930	1	1	equal	-	?FinishCompressStream@CCompressorZlib@@QAEXXZ	
+00a3acc0	00a3abb0	1	1	equal	-	?FinishDecompressStream@CCompressorZlib@@QAEXXZ	
+00a555c0	00a4ee10	1	1	differs	-	??0C3DAnimation2@@QAE@XZ	first byte at 0, 5 bytes differ
+00a567a0	00a56670	1	1	equal	-	?GFGetHermiteSplinePosition@@YIXAAVC3DVector@@ABV1@111M@Z	
+00a57030	00a56ff0	1	1	equal	-	?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z	
+00a577b0	00a56ff0	1	1	equal	-	?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z	
+00a628d0	00a62120	1	1	differs	-	??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z	first byte at 0, 42 bytes differ
+00a6c5a0	00411570	1	2	equal	-	?Compare@?$CBasicString@D@@KIJPBD0@Z	
+00a6c5f0	00411570	1	2	equal	-	?Compare@?$CBasicString@D@@KIJPBD0@Z	
+00a76c70	00a76c30	1	1	equal	-	?IsNeighbourOf@CNavNavigableLeafNode@@UBE_NPBVCANavQuadTreeNode@@@Z	
+00a77420	00a773e0	1	1	equal	-	?IsEveryUniqueIDOpen@CNavSwitchableLeafNode@@ABE_NXZ	
+00a78800	00a75b60	1	1	equal	-	?ForceRegionTo@CNavNavigableLeafNode@@IAEXPBVCNavRegion@@@Z	
+00a78800	00a773e0	1	1	equal	-	?IsEveryUniqueIDOpen@CNavSwitchableLeafNode@@ABE_NXZ	
+00a7dad0	00450ba0	1	1	equal	-	??1CThingComponentSet@@QAE@XZ	
+00a7daf0	00450ba0	1	1	equal	-	??1CThingComponentSet@@QAE@XZ	
+00a7af60	00a762a0	1	1	equal	-	?GFProcessBreath@@YIXAAVCASuspendableProcess@@AAN@Z	
+00a8b990	00a892e0	1	1	equal	-	?InitialiseBoneNamePointers@C3DMesh2@@AAEXK@Z	
+00aa4170	00aa0f60	1	1	equal	-	??0C3DAnimationManager@@QAE@XZ	
+00ab1740	00ab15f0	1	1	equal	-	?FindChildIndex@CBoneInfo@C3DAnimationBuilder@@QBEJABVCCharString@@@Z	
+00ac8540	0042ab73	1	2	differs	-	??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ	first byte at 0, 39 bytes differ
+00ac8540	00ac8170	1	1	differs	-	?PaintSegment@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXKJAAV?$list@JV?$allocator@J@std@@@std@@@Z	first byte at 0, 27 bytes differ
+00ad9770	00ad8ca0	1	1	equal	-	?IsProperSubsetOf@CVertexGroupBlock@@QBE_NABV1@@Z	
+00ad9980	00ad8c30	1	1	equal	-	?IsSubsetOf@CVertexGroupBlock@@QBE_NABV1@@Z	
+00ae15d0	00ae1210	1	1	equal	-	?GetUsedBones@CParticleProgram@@CIXAAV?$CArray@_N@@ABV?$CArray@VC3DGroup2@@@@@Z	
+00aed2f0	00aecd70	1	1	differs	-	?GetFadeAlpha@CParticleEmitter@NParticleEngine@@QBEMM@Z	first byte at 0, 170 bytes differ
+00afcc30	00af8f80	1	1	equal	-	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z	
+00afcc30	00af8f00	1	2	equal	-	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAVC2DVector@@@Z	
+00b087c0	00af8f80	1	1	equal	-	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z	
+00b087c0	00af8f00	1	2	equal	-	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAVC2DVector@@@Z	
+00b087c0	00b05b80	1	1	equal	-	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAK@Z	
+00b1d790	00b1d550	1	1	equal	-	?DecalCollides@CPSCDecalRenderer@NParticleEngine@@IAE_NAAVCParticleSystem@2@ABU?$_List_iterator@PAVCDecal@NParticleEngine@@U?$_Nonconst_traits@PAVCDecal@NParticleEngine@@@std@@@std@@MAAU45@AAM@Z	
+00b1dc70	00af8f00	1	2	equal	-	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAVC2DVector@@@Z	
+00b1f200	00af8f00	1	2	equal	-	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAVC2DVector@@@Z	
+00b2d330	00b2aef0	1	1	equal	-	?GetDimensionsAndAdjustMipmapLevel@CEngineSurfaceCompositionManager@@AAEXAAVC2DExtentsI@@PBVCGraphicInfoFrame@@AAK@Z	
+00b2d330	00b2b180	1	1	equal	-	?RenderToTexture@CEngineSurfaceCompositionManager@@AAEXAAVCTexture@@ABVC2DExtentsI@@_N2ABVCEngineTextureMorph@@ABV?$CArray@VCGraphicFrame@@@@J@Z	
+00b2f6e0	00b2cb40	1	1	differs	-	??0CEngineSurfaceCompositionManager@@QAE@XZ	first byte at 0, 5 bytes differ
+00b31160	00b30b50	1	1	equal	-	?SetCameraState@CEngineCamera@@QAEXABUCEngineCameraDesc@@_N1@Z	
+00b36ec0	00b36ce0	1	1	differs	-	??0CEnginePrimitiveRendererSharedData@@QAE@XZ	first byte at 9, 284 bytes differ
+00b399a0	00b38e30	1	1	equal	-	?RedoMatrixConversion@CEngineInternalAttachedPrimitive@@QBEXAAVCMatrix3x4@@@Z	
+00b399a0	00b39900	1	1	equal	-	?GetChildInverseTransform@CEngineInternalAttachedPrimitive@@QAE_NXZ	
+00b39fb0	00b395e0	1	1	differs	-	?GetParentWorldSpaceBoundingSphereAnimatedMesh@CEngineInternalAttachedPrimitive@@QAE_NAAVC3DBoundingSphere@@M@Z	first byte at c, 182 bytes differ
+00b39fb0	00b38ed0	1	1	differs	-	?IsVisible@CEnginePrimitiveAttachmentManager@@ABE_NABVC3DBoundingSphere@@MABV?$CArray@PAVCEngineCamera@@@@@Z	first byte at 4, 106 bytes differ
+00b3ab10	00b3aae0	1	1	equal	-	??0CEngineInternalAttachedPrimitiveInfo@@QAE@XZ	
+00b484b0	00b451d0	1	1	equal	-	?CalculateFogTransformMatrix@CEngineLightingManager@@AAE?AVC4DVector@@MM@Z	
+00b47bc0	00b44e30	1	1	equal	-	??0CEngineLocalLightElement@@QAE@ABVC3DVector@@MMABVCRGBFloatColour@@K@Z	
+00b52900	00b52870	1	1	equal	-	?FadeRainToTarget@CEngineWeatherRenderer@@AAEXM@Z	
+00b53f60	00b51ad0	1	1	equal	-	?BuildBoxPositionMatrix@CEngineWeatherRenderer@@AAEXXZ	
+00b53f60	00b52990	1	1	equal	-	?UpdateBoxPositions@CEngineWeatherRenderer@@AAEXXZ	
+00b62440	00b61aa0	1	1	equal	-	?KeepHistoryInRange@CEngineSkyRenderer@@ABEXPAVC2DVector@@M@Z	
+00b69000	00b671e0	1	1	equal	-	?CalcForegroundFadeFactors@CEngineLandscapeRenderer@@QAEXXZ	
+00b6dc40	00b6d480	1	1	equal	-	?ReleaseSeaBuffers@CEngineWaterRenderer@@QAEXXZ	
+00b812f0	00b806e0	1	1	unknown	-	?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z	c: ?g_pEngineCamera@@3PAVCEngineCamera@@A (no address), Fable.exe 01436ea0 ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A; 20: ?g_pEngineSimulationManager@@3PAVCEngineSimulationManager@@A (no address
+00b814b0	00b806e0	1	1	unknown	-	?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z	c: ?g_pEngineCamera@@3PAVCEngineCamera@@A (no address), Fable.exe 01436ea0 ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A; 20: ?g_pEngineSimulationManager@@3PAVCEngineSimulationManager@@A (no address
+00b81640	00b806e0	1	1	unknown	-	?CalculateFadeOut@CEngineClothSimulationMeshBase@@IBEMABVC3DVector@@@Z	c: ?g_pEngineCamera@@3PAVCEngineCamera@@A (no address), Fable.exe 01436ea0 ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A; 20: ?g_pEngineSimulationManager@@3PAVCEngineSimulationManager@@A (no address
+00b81820	00b80b40	1	1	equal	-	?RunSimulation@CEnginePrimitiveSimulationInfo@@QAEXXZ	
+00ba50a0	00ba4a40	1	1	differs	-	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PA_N@Z	first byte at c, 223 bytes differ
+00ba5260	00b9d670	1	1	equal	-	?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z	
+00ba5260	00b9e5b0	1	1	equal	-	?RenderMeshPrimitiveBlocksIndexBuffer@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@ABVC3DTextureStages@@@Z	
+00ba5260	00b9e750	1	1	equal	-	?RenderMeshPrimitiveBlocksDegenerateTriangles@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@ABVC3DTextureStages@@@Z	
+00ba5260	00ba4a40	1	1	equal	-	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PA_N@Z	
+00ba5260	00ba50a0	1	1	equal	-	?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@JPA_N@Z	
+00ba6240	00b9d670	1	1	equal	-	?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z	
+00ba6240	00b9e5b0	1	1	equal	-	?RenderMeshPrimitiveBlocksIndexBuffer@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@ABVC3DTextureStages@@@Z	
+00ba6240	00ba4a40	1	1	equal	-	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PA_N@Z	
+00ba6240	00ba50a0	1	1	equal	-	?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@JPA_N@Z	
+00bb6520	00bb63a0	1	1	equal	-	??0CEngineParticleSimulationRenderData@@QAE@XZ	
+00bc7a80	00bc7a50	1	1	equal	-	??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z	
+00be6880	00be66f0	1	1	equal	-	?SetTargetVertexNormal@CLandscapeBackgroundPatch@@SIXAAVCTVertexLandscapeBackground@@K@Z	
+00be95f0	00be9530	1	1	equal	-	?KeepHistoryInRange@CEngineWaterSettings@@QBEXPAVC2DVector@@M@Z	
+00beb490	00beaaa0	1	1	equal	-	??1CWaterPatchMesh@@UAE@XZ	
+00c05230	00c051c0	1	1	equal	-	__tr_init	
+00c052c0	00c051c0	1	1	equal	-	__tr_init	
+00c054c0	00c051c0	1	1	equal	-	__tr_init	
+00c05530	00c051c0	1	1	equal	-	__tr_init	
+00c055d0	00c051c0	1	1	equal	-	__tr_init	
+00c055d0	00c05530	1	1	equal	-	__tr_stored_block	
+00c057d0	00c051c0	1	1	equal	-	__tr_init	
+00c057d0	00c05530	1	1	equal	-	__tr_stored_block	
+00c057d0	00c055d0	1	1	differs	-	__tr_align	first byte at 13, 476 bytes differ
+0084d2f0	0084ccc0	1	1	equal	-	?GetNewCameraPosFromOcclusionParams@?A0x021eb330@@YI?AVC3DVector@@ABV2@0M0@Z	
+0084dc10	0084ccc0	1	1	equal	-	?GetNewCameraPosFromOcclusionParams@?A0x7bf5b021@@YI?AVC3DVector@@ABV2@0M0@Z	
+0084dc10	0084cdf0	1	1	equal	-	?UpdateFixLookDirection@CBase@NCameraModes@@IBEXABVC3DVector@@0AAV3@M@Z	
+0084dc10	0084d910	1	1	equal	-	?UpdateCameraStretchAroundHero@CBase@NCameraModes@@IBEXAAVC3DVector@@0@Z	
+0084dc10	0084d2f0	1	1	equal	-	?IsCameraOcclusionFromTo@CBase@NCameraModes@@IBE_NABVC3DVector@@0AAV3@@Z	
+00a58b50	00a58a60	1	1	equal	-	?IsPointInsideTriangleInThePlane@NBBBMaths@@YI_NABV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@ABVC2DVector@@@Z	
+00a593f0	00a58a60	1	1	equal	-	?IsPointInsideTriangleInThePlane@NBBBMaths@@YI_NABV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@ABVC2DVector@@@Z	
+00c25f40	00c25f00	1	1	equal	-	?GetOutput@CFader@@QBEMXZ	
+00c2d420	00c2d2b0	1	1	equal	-	?GetCurrentInstance@CInstanceManager@@QAEPAVCInstance@@XZ	
+00c2d800	00c2d790	1	1	equal	-	?GetSamplesPerBlock@CAudioFormat@@QAEKXZ	
+00c2d800	00c2d7d0	1	1	equal	-	?GetBlockAlign@CAudioFormat@@QAEKXZ	
+00c2d820	00c2d790	1	1	equal	-	?GetSamplesPerBlock@CAudioFormat@@QAEKXZ	
+00c2d820	00c2d7d0	1	1	equal	-	?GetBlockAlign@CAudioFormat@@QAEKXZ	
+00c2d840	00c2d790	1	1	equal	-	?GetSamplesPerBlock@CAudioFormat@@QAEKXZ	
+00c2d840	00c2d7d0	1	1	equal	-	?GetBlockAlign@CAudioFormat@@QAEKXZ	
+00c2d890	00c2d790	1	1	equal	-	?GetSamplesPerBlock@CAudioFormat@@QAEKXZ	
+00c2d890	00c2d7d0	1	1	equal	-	?GetBlockAlign@CAudioFormat@@QAEKXZ	
+00c2d970	00c2d790	1	1	equal	-	?GetSamplesPerBlock@CAudioFormat@@QAEKXZ	
+00c2d970	00c2d7d0	1	1	equal	-	?GetBlockAlign@CAudioFormat@@QAEKXZ	
+00c362f0	00c36270	1	1	equal	-	??0CAllocateVisitor@@QAE@PAUCResourceWorld@@@Z	
+00c36fb0	00c36d80	1	1	equal	-	??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z	
+00c37000	00c36da0	1	1	equal	-	??0CMaxValueVisitor@@QAE@XZ	
+00c3ff90	00c3ff70	1	1	equal	-	?RoundHalfDownToLong@@YAJM@Z	
+00c41fb0	00c418f0	1	1	equal	-	?CalcDirectionAndDistance@CCoda3DSource@@AAEMAAVCCodaVector@@ABV2@@Z	
+00c41fb0	00c41990	1	1	equal	-	?CalcDistanceGain@CCoda3DSource@@ABEMXZ	
+00c41fb0	00c41a20	1	1	equal	-	?CalcDoppler@CCoda3DSource@@ABEMXZ	
+00c41fb0	00c41a70	1	1	equal	-	?CalcConeGain@CCoda3DSource@@ABEMXZ	
+00c41fb0	00c41bb0	1	1	equal	-	?CalcEnvFxGain@CCoda3DSource@@ABEMM@Z	
+00c42fb0	00c42c90	1	1	equal	-	?MillibelsToAmplitude_00c42c90@@YAMJ@Z	
+00c4aeb0	00c16750	1	1	equal	-	??0CDebugBreak@@QAE@XZ	
+00c4aeb0	00c4ac70	1	1	differs	-	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z	first byte at 0, 339 bytes differ
+00c57310	00c57010	1	1	equal	-	?Release@CSalOutputDs@@UAEXXZ	
+00c5dd70	00c5da70	1	1	equal	-	?IsWindows9x@@YA_NXZ	
+00c62370	00c62350	1	1	equal	-	?SetLungedThisFrame@@YAMXZ	
+00c62530	00c62350	1	1	equal	-	?SetLungedThisFrame@@YAMXZ	
+00c67a10	00c63f90	1	1	equal	-	?SetDecayTimeScale@CEAXListener@@QAEJKJ@Z	
+00c67a10	00c64020	1	1	equal	-	?SetReflectionsScale@CEAXListener@@QAEJKJ@Z	
+00c67a10	00c640b0	1	1	equal	-	?SetReflectionsDelayScale@CEAXListener@@QAEJKJ@Z	
+00c67a10	00c64140	1	1	equal	-	?SetReverbScale@CEAXListener@@QAEJKJ@Z	
+00c67a10	00c641d0	1	1	equal	-	?SetReverbDelayScale@CEAXListener@@QAEJKJ@Z	
+00c67a10	00c64260	1	1	equal	-	?SetDecayHFLimit@CEAXListener@@QAEJKJ@Z	
+00c67a10	00c642f0	1	1	equal	-	?SetEchoTimeScale@CEAXListener@@QAEJKJ@Z	
+00c67a10	00c64380	1	1	equal	-	?SetModulationTimeScale@CEAXListener@@QAEJKJ@Z	
+00c67c00	00c649c0	1	1	equal	-	?SetDirect@CEAXBuffer@@QAEJJ@Z	
+00c67c00	00c64a40	1	1	equal	-	?SetRoom@CEAXBuffer@@QAEJJ@Z	
+00c67c00	00c64a80	1	1	equal	-	?SetRoomHF@CEAXBuffer@@QAEJJ@Z	
+00c67c00	00c64b00	1	1	equal	-	?SetObstructionLFRatio@CEAXBuffer@@QAEJM@Z	
+00c67c00	00c64b70	1	1	equal	-	?SetOcclusion@CEAXBuffer@@QAEJJ@Z	
+00c67c00	00c64d70	1	1	equal	-	?SetOutsideVolumeHF@CEAXBuffer@@QAEJJ@Z	
+00c67c00	00c64e20	1	1	equal	-	?SetRolloffFactor@CEAXBuffer@@QAEJM@Z	
+00c67c00	00c64e90	1	1	equal	-	?SetRoomRolloffFactor@CEAXBuffer@@QAEJM@Z	
+00c68a50	00c63270	1	1	equal	-	?SetRoom@CEAXListener@@QAEJKJ@Z	
+00c68a50	00c63480	1	1	equal	-	?SetDecayHFRatio@CEAXListener@@QAEJKM@Z	
+00c68a50	00c63520	1	1	equal	-	?SetDecayLFRatio@CEAXListener@@QAEJKM@Z	
+00c68a50	00c635c0	1	1	equal	-	?SetReflections@CEAXListener@@QAEJKJ_N0@Z	
+00c68a50	00c63810	1	1	equal	-	?SetReverb@CEAXListener@@QAEJKJ_N0@Z	
+00c68a50	00c631e0	1	1	equal	-	?SetEnvironmentDiffusion@CEAXListener@@QAEJKM@Z	
+00c68a50	00c63b20	1	1	equal	-	?SetEchoDepth@CEAXListener@@QAEJKM@Z	
+00c68a50	00c63c80	1	1	equal	-	?SetModulationDepth@CEAXListener@@QAEJKM@Z	
+00c68a50	00c63d20	1	1	equal	-	?SetSlotAirAbsorptionHF@CEAXListener@@QAEJKM@Z	
+00c68a50	00c63ef0	1	1	equal	-	?SetRoomRolloffFactor@CEAXListener@@QAEJKM@Z	
+00c68a50	00c63db0	1	1	equal	-	?SetSlotHFReference@CEAXListener@@QAEJKM@Z	
+00c68a50	00c63e50	1	1	equal	-	?SetLFReference@CEAXListener@@QAEJKM@Z	
+00c68a50	00c63f90	1	1	equal	-	?SetDecayTimeScale@CEAXListener@@QAEJKJ@Z	
+00c68a50	00c64020	1	1	equal	-	?SetReflectionsScale@CEAXListener@@QAEJKJ@Z	
+00c68a50	00c640b0	1	1	equal	-	?SetReflectionsDelayScale@CEAXListener@@QAEJKJ@Z	
+00c68a50	00c64140	1	1	equal	-	?SetReverbScale@CEAXListener@@QAEJKJ@Z	
+00c68a50	00c641d0	1	1	equal	-	?SetReverbDelayScale@CEAXListener@@QAEJKJ@Z	
+00c68a50	00c64260	1	1	equal	-	?SetDecayHFLimit@CEAXListener@@QAEJKJ@Z	
+00c68a50	00c642f0	1	1	equal	-	?SetEchoTimeScale@CEAXListener@@QAEJKJ@Z	
+00c68a50	00c64380	1	1	equal	-	?SetModulationTimeScale@CEAXListener@@QAEJKJ@Z	
+00c68a50	00c67a10	1	1	equal	-	?SetReverbFlags@CEAXListener@@QAEJKK@Z	
+00c68a50	00c632e0	1	1	equal	-	?SetRoomHF@CEAXListener@@QAEJKJ@Z	
+00c68a50	00c63350	1	1	equal	-	?SetRoomLF@CEAXListener@@QAEJKJ@Z	
+00c68d70	00c631e0	1	1	equal	-	?SetEnvironmentDiffusion@CEAXListener@@QAEJKM@Z	
+00c68d70	00c632e0	1	1	equal	-	?SetRoomHF@CEAXListener@@QAEJKJ@Z	
+00c68d70	00c63350	1	1	equal	-	?SetRoomLF@CEAXListener@@QAEJKJ@Z	
+00c68d70	00c63480	1	1	equal	-	?SetDecayHFRatio@CEAXListener@@QAEJKM@Z	
+00c68d70	00c63520	1	1	equal	-	?SetDecayLFRatio@CEAXListener@@QAEJKM@Z	
+00c68d70	00c63b20	1	1	equal	-	?SetEchoDepth@CEAXListener@@QAEJKM@Z	
+00c68d70	00c63d20	1	1	equal	-	?SetSlotAirAbsorptionHF@CEAXListener@@QAEJKM@Z	
+00c68d70	00c63db0	1	1	equal	-	?SetSlotHFReference@CEAXListener@@QAEJKM@Z	
+00c68d70	00c63ef0	1	1	equal	-	?SetRoomRolloffFactor@CEAXListener@@QAEJKM@Z	
+00c6b490	00c6b240	1	1	equal	-	_FtoL	
+00c6bc80	00c6bbd0	1	1	equal	-	?SetFrequency@CSalSwFilter@@AAEXIM@Z	
+00c6bd00	00c6bbd0	1	1	equal	-	?SetFrequency@CSalSwFilter@@AAEXIM@Z	
+00c6cc60	00c6caf0	1	1	equal	-	?MixDelayTapRampUp@@YAXPBFPBUSDelayTap@@PAJ@Z	
+00c6cc60	00c6cb80	1	1	equal	-	?MixDelayTapRampDown@@YAXPBFPBUSDelayTap@@PAJ@Z	
+00c6cc60	00c6cc10	1	1	equal	-	?MixDelayTap@@YAXPBFKPBUSDelayTap@@PAJ@Z	
+00c73af0	00c73a00	1	-	equal	-	?ClassifyAudioExtension@@YIJABVCString@@@Z	
+00c75470	00c75400	1	1	equal	-	??1CFloatAllpassSection@@UAE@XZ	
+00c8ab70	00c8a8b0	1	1	equal	-	@ov_halfrate@8	
+00c8ae90	00c8a8b0	1	1	equal	-	@ov_halfrate@8	
+00c8ae90	00c8ab70	1	1	equal	-	@ov_raw_seek@12	
+00c8b490	00c8a8b0	1	1	equal	-	@ov_halfrate@8	
+00c8b490	00c8ab70	1	1	equal	-	@ov_raw_seek@12	
+00c8b490	00c8ae90	1	1	equal	-	@ov_pcm_seek_page@12	
+00c8b770	00c8aaf0	1	1	equal	-	@ov_time_total@8	
+00c8b880	00c8aaf0	1	1	equal	-	@ov_time_total@8	
+00c8b9d0	00c8aaf0	1	1	equal	-	@ov_time_total@8	
+00c8bb20	00c8a8b0	1	1	equal	-	@ov_halfrate@8	
+00c8bb20	00c8ab70	1	1	equal	-	@ov_raw_seek@12	
+00c8bb20	00c8ae90	1	1	equal	-	@ov_pcm_seek_page@12	
+00c8bb20	00c8b490	1	1	equal	-	@ov_pcm_seek@12	
+00c8bee0	00c8a8b0	1	1	equal	-	@ov_halfrate@8	
+00c8bee0	00c8ab70	1	1	equal	-	@ov_raw_seek@12	
+00c8bee0	00c8ae90	1	1	equal	-	@ov_pcm_seek_page@12	
+00c8bee0	00c8b490	1	1	equal	-	@ov_pcm_seek@12	
+00c8bee0	00c8bb20	1	1	equal	-	@ov_read@28	
+00c8bf90	00c8bab0	1	1	equal	-	@ov_info@8	
+00c8c1d0	00c8a8b0	1	1	equal	-	@ov_halfrate@8	
+00c8c200	00c8a8b0	1	1	equal	-	@ov_halfrate@8	
+00c8c240	00c8a8b0	1	1	equal	-	@ov_halfrate@8	
+00c8c3e0	00c8bab0	1	1	equal	-	@ov_info@8	
+00c8c580	00c8bab0	1	1	equal	-	@ov_info@8	
+00c8c730	00c8bab0	1	1	equal	-	@ov_info@8	
+00c8c8c0	00c8a8b0	1	1	equal	-	@ov_halfrate@8	
+00c8c9a0	00c8a8b0	1	1	equal	-	@ov_halfrate@8	
+00c8ca90	00c8a8b0	1	1	equal	-	@ov_halfrate@8	
+00c8cae0	00c8a8b0	1	1	equal	-	@ov_halfrate@8	
+00c8cb20	00c8a8b0	1	1	equal	-	@ov_halfrate@8	
+00c8cb20	00c8cae0	1	1	equal	-	@ov_open_callbacks@16	
+00c8d690	00c8ccf0	1	1	equal	-	@ogg_page_version@4	
+00c8d690	00c8cd00	1	1	equal	-	@ogg_page_continued@4	
+00c8d690	00c8cd10	1	1	equal	-	@ogg_page_bos@4	
+00c8d690	00c8cd20	1	1	equal	-	@ogg_page_eos@4	
+00c8d690	00c8cd30	1	1	equal	-	@ogg_page_granulepos@4	
+00c8d690	00c8cdc0	1	1	equal	-	@ogg_page_serialno@4	
+00c8d690	00c8cde0	1	1	equal	-	@ogg_page_pageno@4	
+00c8d9c0	00c8d970	1	1	equal	-	@ogg_stream_reset@4	
+00c8db20	00c8db10	1	1	equal	-	@ogg_stream_packetout@8	equal under another name: ?_packetout@@YIHPAUogg_stream_state@@PAUogg_packet@@H@Z = 00c8d9d0
+00c8de50	00c8dd90	1	1	equal	-	@vorbis_comment_query@12	
+00c8ff00	00c8f5f0	1	1	equal	-	@vorbis_analysis_init@8	
+00c94490	00c94310	1	1	equal	-	@dipole_hypot@8	
+00c94490	00c943f0	1	1	differs	-	@round_hypot@8	first byte at 43, 4 bytes differ
+00c94810	00c92640	1	1	equal	-	@unitnorm@4	
+00c95580	00c94ee0	1	1	equal	-	@_ilog@4	
+00c95c60	00c95a10	1	1	equal	-	@_best@12	
+00c95c80	00c95a10	1	1	equal	-	@_best@12	
+00c95c80	00c95c60	1	1	equal	-	@vorbis_book_codeword@8	
+00c965c0	00c96450	1	1	equal	-	@vorbis_book_decodevs_add@16	
+00c9c870	00c9c620	1	1	equal	-	@mdct_backward@12	
+00c9da80	00c9cff0	1	1	equal	-	@vorbis_bitrate_addblock@4	
+00c9fea0	00c9fe70	1	1	equal	-	@ilog@4	
+00c9fea0	00c9ec20	1	-	differs	-	@ilog@4	first byte at 5, 9 bytes differ
+00c9fea0	00c9fe80	1	1	equal	-	@icount@4	
+00c9ff80	00c9fe80	1	1	equal	-	@icount@4	
+00ca00e0	00c9fe70	1	1	equal	-	@ilog@4	
+00ca00e0	00c9ec20	1	-	differs	-	@ilog@4	first byte at 5, 9 bytes differ
+00ca8610	00ca80c0	1	1	equal	-	?CheckConnect@CBasePin@@UAEJPAUIPin@@@Z	
+00ca8b90	00ca7930	1	1	equal	-	?NotifyEvent@CBaseFilter@@QAEJJJJ@Z	
+00caafc0	00ca7b60	1	1	equal	-	?Refresh@CEnumPins@@AAGJXZ	
+00caccb0	00cacbe0	1	1	equal	-	_GetInterface@8	
+00cace70	00cacd90	1	1	equal	-	?GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z	
+00cad4c0	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00cad500	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00cad540	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00cad580	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00cad5c0	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00cad600	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00cad640	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00cad680	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00cad6d0	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00cad720	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00cad790	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00cad7d0	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00cad810	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00cad870	00cad400	1	1	equal	-	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	
+00cad8b0	00cad400	1	1	equal	-	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	
+00cad8f0	00cad400	1	1	equal	-	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	
+00cad930	00cad400	1	1	equal	-	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	
+00cad970	00cad400	1	1	equal	-	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	
+00cad9c0	00cad400	1	1	equal	-	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	
+00cada00	00cad400	1	1	equal	-	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	
+00cada40	00cad400	1	1	equal	-	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	
+00cada80	00cad400	1	1	equal	-	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	
+00cadae0	00cad400	1	1	equal	-	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	
+00cadb50	00cad400	1	1	equal	-	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	
+00caed50	00cacd90	1	1	equal	-	?GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z	
+00caef40	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00caef50	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00caef60	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00caf090	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00caf0e0	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00caf120	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00caf160	00cad460	1	1	equal	-	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	
+00caf230	00cacd90	1	1	equal	-	?GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z	
+00cb48a0	00cb38e0	1	1	equal	-	?ImeUi_RenderUI@@YIX_N0@Z	
+00cd2410	005ba222	1	1	unknown	-	?SetMiniMapRegionExitTextOffsetX@@YIPAVCRegion@@PAV1@@Z	6: _helper_4292c0 (no address), Fable.exe 004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00cbfb7d	00cbeb7e	1	1	equal	-	?IsCutsceneSkipped@@YI_NXZ	
+00cbfb7d	00cbf050	1	1	equal	-	?CutsceneMacro_ReadLightScene@@YIXAAVCCharString@@0PAE11@Z	
+00cbfb7d	00cbedba	1	1	equal	-	?IsTrue@@YI_NABVCCharString@@@Z	
+00cbfb7d	00cbee0c	1	1	equal	-	?IsFalse@@YI_NABVCCharString@@@Z	
+00cbfb7d	00cbee5e	1	1	equal	-	?IsNull@@YI_NABVCCharString@@@Z	
+00cbfb7d	00cbf9de	1	1	differs	-	?CSFindThing@@YI?AVCScriptThing@@ABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@@Z	first byte at 5, 76 bytes differ
+00cbfb7d	00cbfaca	1	1	differs	-	?CSExtractParameterList@@YIHAAVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	first byte at c, 112 bytes differ
+00cdfad0	00cdfa10	1	1	equal	-	?Alloc@CBSGateGuard@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ce15b0	00cdfd40	1	1	equal	-	?Alloc@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cf1890	00cf17f0	1	1	equal	-	?Alloc@COakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cf2b30	00cf2a90	1	1	equal	-	?Alloc@CBowerstoneFan@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cf3ce0	00cf3c40	1	1	equal	-	?Alloc@CHookCoastFan@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cf6890	00cf0b60	1	1	equal	-	?Alloc@CEntranceGuard@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cfa320	00cf9350	1	1	equal	-	??0CQ_AmbushTradersScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00cfbbc0	00cfbb20	1	1	equal	-	?Alloc@COracleTablet@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cfbca0	00cfbc00	1	1	equal	-	?Alloc@CFinalTabletSarcophagus@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cfbd80	00cfbce0	1	1	equal	-	?Alloc@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cfc7a0	00cfc700	1	1	equal	-	?Alloc@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cfc870	00cfc7d0	1	1	equal	-	?Alloc@CLostBayCutsceneTrigger@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cfc940	00cfc8a0	1	1	equal	-	?Alloc@CChunkCollectionIndicator@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cfcc70	00cfcbd0	1	1	equal	-	?Alloc@CPretendGuard@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cfce60	00cfcdc0	1	1	equal	-	?Alloc@CScytheBeforeGettingTablets@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cfce90	00cfce60	1	1	equal	-	?GetParentScript@CScytheBeforeGettingTablets@CQ_AwakeningTheOracleScript@NScript@@UBEPAVCScriptBase@@XZ	
+00cfce90	00cfcdc0	1	1	equal	-	?Alloc@CScytheBeforeGettingTablets@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cfd670	00cfd5d0	1	1	equal	-	?Alloc@CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cfdd40	00cfdca0	1	1	equal	-	?Alloc@CFinalSummoner@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cfdfd0	00cfbb20	1	1	equal	-	?Alloc@COracleTablet@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00cfe000	00cfbce0	1	1	equal	-	?Alloc@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d01570	00d014c0	1	2	equal	-	?Alloc@CGate1GuardOuter@CQ_BanditCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d01560	00d014c0	1	2	equal	-	?Alloc@CGate1GuardOuter@CQ_BanditCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d02b10	00d02a70	1	1	equal	-	?Alloc@CGate1GuardInner@CQ_BanditCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d04960	00d048c0	1	1	equal	-	?Alloc@CAssassinMarker@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d04a30	00d04990	1	1	equal	-	?Alloc@CAssassin1@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d059c0	00d05910	1	2	equal	-	?Alloc@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d06090	00d05fe0	1	2	equal	-	?Alloc@CAssassin3@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d06750	00d066b0	1	1	equal	-	?Alloc@CBCGameMaster@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d06770	00d066b0	1	1	equal	-	?Alloc@CBCGameMaster@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d072a0	00d071f0	1	2	equal	-	?Alloc@CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d07290	00d071f0	1	2	equal	-	?Alloc@CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d073f0	00d07340	1	2	equal	-	?Alloc@CGate3Guard@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d073e0	00d07340	1	2	equal	-	?Alloc@CGate3Guard@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d07e30	00d07d20	1	2	equal	-	?Alloc@CCampHostage@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d07dc0	00d07d20	1	2	equal	-	?Alloc@CCampHostage@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d08710	00d08670	1	1	equal	-	?Alloc@CCampHostage2@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d08b10	00d08a70	1	1	equal	-	?Alloc@CCampHostageDoor@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d08ff0	00d08e50	1	2	equal	-	?Alloc@CCampHostageGuard@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d08ef0	00d08e50	1	2	equal	-	?Alloc@CCampHostageGuard@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d0a7a0	00d0a700	1	1	equal	-	?Alloc@CBanditKing@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d0c370	00d0c2c0	1	2	equal	-	?Alloc@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d0c360	00d0c2c0	1	2	equal	-	?Alloc@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d0ee10	00d066b0	1	1	equal	-	?Alloc@CBCGameMaster@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d0ee40	00d0c2c0	1	2	equal	-	?Alloc@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d12c20	00d12980	1	1	equal	-	??0CQ_BanditCampHoldingScriptScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00d1ddc0	00d1dcc0	1	2	equal	-	?Alloc@CBanditSiegeLeader@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d1e2e0	00d1e230	1	1	equal	-	?Alloc@CGuardHoldingBandit@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d1f5e0	00d1f510	1	1	equal	-	?Alloc@CBanditAttacker@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d21010	00d1df20	1	1	equal	-	?Alloc@CKG_Sheriff@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d21b10	00d1fc30	1	1	equal	-	?Alloc@CDisplacedTrader@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d242b0	00d24210	1	1	equal	-	?Alloc@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d242f0	00d24210	1	1	equal	-	?Alloc@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d24300	00d24210	1	1	equal	-	?Alloc@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d243d0	00d24330	1	1	equal	-	?Alloc@CBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d259a0	00d258c0	1	1	differs	-	?SetDragonState@CQ_DragonBossFightScript@NScript@@QAEXW4EDragonState@12@@Z	first byte at 4, 118 bytes differ
+00d25870	00d257d0	1	1	equal	-	?Alloc@CDragon@CQ_DragonBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d25d00	00d25c60	1	1	equal	-	?Alloc@CDBMinion@CQ_DragonBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d25ed0	00d25e30	1	1	equal	-	?Alloc@CDBSummoner@CQ_DragonBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d2c1e0	00d2c140	1	1	equal	-	?Alloc@CEndGameFocalSite@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d2c300	00d2c260	1	1	equal	-	?Alloc@CEndGameJackOfBlades@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d2c3e0	00d2c340	1	1	equal	-	?Alloc@CBattleMinion@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d2c400	00d2c340	1	1	equal	-	?Alloc@CBattleMinion@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d2c4d0	00d2c430	1	1	equal	-	?Alloc@CBattleGuard@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d2c500	00d2c430	1	1	equal	-	?Alloc@CBattleGuard@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d2c6f0	00d2c650	1	1	equal	-	?Alloc@CEndGameScythe@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d2c7d0	00d2c730	1	1	equal	-	?Alloc@CEndGameThunder@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d2d020	00d2cf80	1	1	equal	-	?Alloc@CEndGameScarletRobe@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d2f640	00d2a820	1	1	equal	-	??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00d2fae0	00d2fa40	1	1	equal	-	?Alloc@CEndGameJackOfBladesBoss@CQ_EndGameBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d2fca0	00d2fc00	1	1	equal	-	?Alloc@CEndGameSister@CQ_EndGameBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d2fd80	00d2fce0	1	1	equal	-	?Alloc@CSwordVoid@CQ_EndGameBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d2fe60	00d2fdc0	1	1	equal	-	?Alloc@CTheRealGuildmaster@CQ_EndGameBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d36350	00d362b0	1	1	equal	-	?Alloc@CDF_Fireheart@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d36370	00d362b0	1	1	equal	-	?Alloc@CDF_Fireheart@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d36440	00d363a0	1	1	equal	-	?Alloc@CPuzzleBlockMoon@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d36510	00d36470	1	1	equal	-	?Alloc@CPuzzleBlockSun@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d365e0	00d36540	1	1	equal	-	?Alloc@CFH_Prisoner@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d365f0	00d36540	1	1	equal	-	?Alloc@CFH_Prisoner@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d36720	00d36680	1	1	equal	-	?Alloc@CProphetCage@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d36760	00d36680	1	1	equal	-	?Alloc@CProphetCage@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d36830	00d36790	1	1	equal	-	?Alloc@CFH_GuildMaster@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d371e0	00d37140	1	1	equal	-	?Alloc@CFH_Scythe@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d372e0	00d37240	1	1	equal	-	?Alloc@CFH_BriarRose@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d37470	00d373d0	1	1	equal	-	?Alloc@CFH_Villager@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d37cd0	00d37c30	1	1	equal	-	?Alloc@CFH_MemorialCutsceneMarker@CQ_FireHeartScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d3d100	00d3d060	1	1	equal	-	?Alloc@CAppleGirl@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d3d120	00d3d060	1	1	equal	-	?Alloc@CAppleGirl@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d3e290	00d3e1f0	1	1	equal	-	?Alloc@CApprenticeSpeedTest@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d3e2b0	00d3e1f0	1	1	equal	-	?Alloc@CApprenticeSpeedTest@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d40a80	00d409e0	1	1	equal	-	?Alloc@CRaceMarker@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d40bd0	00d40b30	1	1	equal	-	?Alloc@CHeroBed@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d40cb0	00d40c10	1	1	equal	-	?Alloc@CMeleeApprentice@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d41ad0	00d41a30	1	1	equal	-	?Alloc@CCombatApprentice@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d41bb0	00d41b10	1	1	equal	-	?Alloc@CSkillApprentice@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d41c90	00d41bf0	1	1	equal	-	?Alloc@CSkillTarget@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d41cd0	00d41bf0	1	1	equal	-	?Alloc@CSkillTarget@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d42fe0	00d42f40	1	1	equal	-	?Alloc@CBirdKiller@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d43010	00d42f40	1	1	equal	-	?Alloc@CBirdKiller@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d430e0	00d43040	1	1	equal	-	?Alloc@CKillBird@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d43320	00d43280	1	1	equal	-	?Alloc@CWillApprentice@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d43d70	00d43cd0	1	1	equal	-	?Alloc@CPreMeleeMaze@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d446a0	00d3e1f0	1	1	equal	-	?Alloc@CApprenticeSpeedTest@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d50a70	00d509d0	1	1	equal	-	?Alloc@CTheRealGuildmaster@CQ_GuildTrainingDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d56660	00d565c0	1	1	equal	-	?Alloc@CTheRealGuildmaster@CQ_GuildTrainingMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d56740	00d566a0	1	1	equal	-	?Alloc@CMeleeOpponent@CQ_GuildTrainingMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d58040	00d57fa0	1	1	equal	-	?Alloc@CMeleeThunder@CQ_GuildTrainingMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d5ac80	00d5abe0	1	1	equal	-	?Alloc@CTheRealGuildmaster@CQ_GuildTrainingSkillScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d5de80	00d5dde0	1	1	equal	-	?Alloc@CTheRealGuildmaster@CQ_GuildTrainingWillScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d62310	00d62270	1	1	equal	-	?Alloc@CFinalMaze@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d62330	00d62270	1	1	equal	-	?Alloc@CFinalMaze@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d62400	00d62360	1	1	equal	-	?Alloc@CArtifactThief@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d62450	00d62360	1	1	equal	-	?Alloc@CArtifactThief@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d63d60	00d63cc0	1	1	equal	-	?Alloc@CScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d63d70	00d63cc0	1	1	equal	-	?Alloc@CScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d66c40	00d66ba0	1	1	equal	-	?Alloc@CScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d66c50	00d66ba0	1	1	equal	-	?Alloc@CScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d687c0	00d68720	1	1	equal	-	?Alloc@CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d687e0	00d68720	1	1	equal	-	?Alloc@CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d69df0	00d69d50	1	1	equal	-	?Alloc@CHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d69ed0	00d69e30	1	1	equal	-	?Alloc@CHTE_Prisoner@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d6a070	00d69fd0	1	1	equal	-	?Alloc@CHTE_Executioner@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d6a1f0	00d6a150	1	1	equal	-	?Alloc@CGUARD1@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d6a330	00d6a290	1	1	equal	-	?Alloc@CGUARD2@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d6a470	00d6a3d0	1	1	equal	-	?Alloc@CHTE_FreedomFighter@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d6ae10	00d6ad70	1	1	equal	-	?Alloc@CHTE_AssaultGuard@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d6b220	00d6b180	1	1	equal	-	?Alloc@CHTE_Audience@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d6ed60	00d68f00	1	-	differs	-	??0CQ_HangingTreeEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	first byte at 0, 118 bytes differ
+00d6fe10	00d6fd70	1	1	equal	-	?Alloc@CHTG_AmbushPoint@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d6fef0	00d6fe50	1	1	equal	-	?Alloc@CHTG_AmbushPointCond@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d6ffd0	00d6ff30	1	1	equal	-	?Alloc@CHTG_AmbushPointRear@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d700b0	00d70010	1	1	equal	-	?Alloc@CHTG_AmbushPointBackup@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d70180	00d700e0	1	1	equal	-	?Alloc@CHTG_FreedomFighter@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d705c0	00d70520	1	1	equal	-	?Alloc@CHTG_Guard@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d71a20	00d71980	1	1	equal	-	?Alloc@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d72570	00d724d0	1	1	equal	-	?Alloc@CHTG_Boss@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d79c30	00d79b90	1	1	equal	-	?Alloc@CNotForODG@CQ_HeroSoulsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d79d20	00d79c80	1	1	equal	-	?Alloc@CEndScythe@CQ_HeroSoulsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d7a330	00d7a290	1	1	equal	-	?Alloc@CEndBriarRose@CQ_HeroSoulsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d7b4a0	00d7b400	1	1	equal	-	?Alloc@CHeroThunder@CQ_HeroSoulsThunderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d7b4b0	00d7b400	1	1	equal	-	?Alloc@CHeroThunder@CQ_HeroSoulsThunderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d816d0	00d81630	1	1	equal	-	?Alloc@CBriarRose@CQ_HeroSoulsBriarScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d816f0	00d81630	1	1	equal	-	?Alloc@CBriarRose@CQ_HeroSoulsBriarScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d817f0	00d81750	1	1	equal	-	?Alloc@CBRIAR_ROSE_IMPOSTER@CQ_HeroSoulsBriarScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d81c00	00d81b60	1	1	equal	-	?Alloc@CHSB_MagicBarrier@CQ_HeroSoulsBriarScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d83d90	00d83cf0	1	1	equal	-	?Alloc@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d85ad0	00d85a30	1	1	equal	-	?Alloc@CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d85ae0	00d85a30	1	1	equal	-	?Alloc@CGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d86040	00d85fa0	1	1	equal	-	?Alloc@CGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d86120	00d86080	1	1	equal	-	?Alloc@CMuteGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d86430	00d86390	1	1	equal	-	?Alloc@CGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d86600	00d86560	1	1	equal	-	?Alloc@CWaitingGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d86a20	00d86980	1	1	equal	-	?Alloc@CHSG_DistanceChecker@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d86c00	00d86b60	1	1	equal	-	?Alloc@CSoulInfoAcolyte@CQ_HeroSoulsGuildmasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d884c0	00d88420	1	1	equal	-	?Alloc@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d88680	00d885e0	1	1	equal	-	?Alloc@CGuardNearGraveyardPath@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d88f60	00d88ec0	1	1	equal	-	?Alloc@CUndeadSoldier@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d89140	00d890a0	1	1	equal	-	?Alloc@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d89340	00d892a0	1	1	equal	-	?Alloc@CNostro@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d89350	00d892a0	1	1	equal	-	?Alloc@CNostro@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d8a550	00d8a4b0	1	1	equal	-	?Alloc@CGhostFisherman@CQ_HerosOldHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d8a6f0	00d8a650	1	1	equal	-	?Alloc@CFishermansWife@CQ_HerosOldHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d8a890	00d8a7f0	1	1	equal	-	?Alloc@CExtraBooty@CQ_HerosOldHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d8ab70	00d8a4b0	1	1	equal	-	?Alloc@CGhostFisherman@CQ_HerosOldHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d8aba0	00d8a650	1	1	equal	-	?Alloc@CFishermansWife@CQ_HerosOldHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d8f3b0	00d8f310	1	1	equal	-	?Alloc@CHobbeSpawn@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d8f490	00d8f3f0	1	1	equal	-	?Alloc@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d8f9f0	00d8f950	1	1	equal	-	?Alloc@CHobbeLeader@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d8fd10	00d8fc70	1	1	equal	-	?Alloc@CGranny@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d8fed0	00d8fe30	1	1	equal	-	?Alloc@CNymph@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d90040	00d8ffa0	1	1	equal	-	?Alloc@CJames@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d90250	00d901b0	1	1	equal	-	?Alloc@CBanditCommentMarker@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d90290	00d90250	1	1	equal	-	?GetParentScript@CBanditCommentMarker@CQ_HobbeCaveScript@NScript@@UBEPAVCScriptBase@@XZ	
+00d90290	00d90260	1	1	equal	-	?Init@CBanditCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	
+00d90290	00d901b0	1	1	equal	-	?Alloc@CBanditCommentMarker@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d90770	00d906d0	1	1	equal	-	?Alloc@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d90af0	00d90a50	1	1	equal	-	?Alloc@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d91090	00d90ff0	1	1	equal	-	?Alloc@CBanditInRoomSample@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d912f0	00d91250	1	1	equal	-	?Alloc@CCheckTheSilverKeyChest@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d91510	00d91470	1	1	equal	-	?Alloc@CInvisibleCage@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d90f30	00d90e90	1	1	equal	-	?Alloc@CBanditSacrifice@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d91930	00d8f3f0	1	1	equal	-	?Alloc@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d9b860	00d9b7c0	1	1	equal	-	?Alloc@CQ_HobbeToothHobbe@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d9bed0	00d9be30	1	1	equal	-	?Alloc@CDrinkingHobbe@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d9c270	00d9c1d0	1	1	equal	-	?Alloc@CDrinkersReactMarker@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d9c460	00d9c3c0	1	1	equal	-	?Alloc@CHobbeBarrel@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d9cf20	00d9ce80	1	1	equal	-	?Alloc@CSpawnNewHobbe@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d9d000	00d9cf60	1	1	equal	-	?Alloc@CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d9f650	00d9f5b0	1	1	equal	-	?Alloc@CFadeinSummoner@CQ_MinionCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00d9eb20	00d9ea80	1	1	equal	-	?Alloc@CMC_MinionGuard@CQ_MinionCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da4530	00da4490	1	1	equal	-	?Alloc@CMinionEscort@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da4730	00da4690	1	1	equal	-	?Alloc@CMinionEscortEnd@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da49c0	00da4920	1	1	equal	-	?Alloc@CMinionWarningGuard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da4ad0	00da4a30	1	1	equal	-	?Alloc@CMinionAttackingGuard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da4c20	00da4b80	1	1	equal	-	?Alloc@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da4de0	00da4d40	1	1	equal	-	?Alloc@CMagicBarrier@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da5440	00da53a0	1	1	equal	-	?Alloc@CMagicBarrierGraveyard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da5840	00da57a0	1	1	equal	-	?Alloc@CInvisibleCage@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da5950	00da58b0	1	1	equal	-	?Alloc@CMinionSpawner@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da5d30	00da5c90	1	1	equal	-	?Alloc@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da5e40	00da5da0	1	1	equal	-	?Alloc@CMinionTrollSummoner@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da5f10	00da5e70	1	1	equal	-	?Alloc@CRockTroll@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da6140	00da60a0	1	1	equal	-	?Alloc@CMinionSpawnAdv@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da6210	00da6170	1	1	equal	-	?Alloc@CM_Minion@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da63c0	00da6320	1	1	equal	-	?Alloc@CM_Guard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da6600	00da6560	1	1	equal	-	?Alloc@CGuardToLeadTheWay@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da6710	00da6670	1	1	equal	-	?Alloc@CM_NotThisWay@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da68b0	00da6810	1	1	equal	-	?Alloc@CGuardNotThisWay@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da42f0	00da4250	1	1	equal	-	?Alloc@CMapKeeper@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00da84e0	00da4490	1	1	equal	-	?Alloc@CMinionEscort@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dac360	00dac2c0	1	1	equal	-	?Alloc@CNOVI_LiveFather@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dac4c0	00dac420	1	1	equal	-	?Alloc@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dac620	00dac580	1	1	equal	-	?Alloc@CNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dadef0	00dade50	1	1	equal	-	?Alloc@CNOVI_Villager@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00daed00	00daec60	1	1	equal	-	?Alloc@CNOVI_Bully@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00daee80	00daede0	1	1	equal	-	?Alloc@CNOVI_Victim@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00daeff0	00daef50	1	1	equal	-	?Alloc@CNOVI_TeddyGirl@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00db0920	00db0880	1	1	equal	-	?Alloc@CNOVI_AffairMan@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00db1e50	00db1db0	1	1	equal	-	?Alloc@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00db2a40	00db29a0	1	1	equal	-	?Alloc@CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00db3ed0	00db3e30	1	1	equal	-	?Alloc@CNOVI_BookTrader@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00db5250	00db51b0	1	1	equal	-	?Alloc@CNOVI_BarrelMan@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00db6be0	00db6b40	1	1	equal	-	?Alloc@CNOVI_BarrelThug@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00db8090	00db7ff0	1	1	equal	-	?Alloc@CNOVI_CreatedBeetle@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00db8250	00db81b0	1	1	equal	-	?Alloc@COVI_DeadFather@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00db8260	00db81b0	1	1	equal	-	?Alloc@COVI_DeadFather@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dbefc0	00daac00	1	1	equal	-	??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00dcdc20	00dcdb80	1	1	equal	-	?Alloc@CArtefact@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dceff0	00dcef50	1	1	equal	-	?Alloc@COrchardFarmWhisper@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dcf470	00dcf3d0	1	1	equal	-	?Alloc@CFarmRearEntrance@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dcf5e0	00dcf540	1	1	equal	-	?Alloc@CM_WhisperFarmRaidIntro@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dcf6b0	00dcf610	1	1	equal	-	?Alloc@CMK_OFI_GWLL_WHIS2@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dcdec0	00dcde20	1	1	equal	-	?Alloc@CCrateTeamMember@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd4a40	00dd49a0	1	1	equal	-	?Alloc@CPrisonerAccomplice@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd59e0	00dd5940	1	1	equal	-	?Alloc@CPrisoner@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd63d0	00dd6330	1	1	equal	-	?Alloc@CPrisonEscapeGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd8460	00dd83c0	1	1	equal	-	?Alloc@CGuardMotherEscape@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd8480	00dd83c0	1	1	equal	-	?Alloc@CGuardMotherEscape@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd8830	00dd8790	1	1	equal	-	?Alloc@CInventoryChest@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd8970	00dd88d0	1	1	equal	-	?Alloc@CTortureDoorPassage@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd8b80	00dd8ae0	1	1	equal	-	?Alloc@CTortureDoorCourtyard@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd8dc0	00dd8d20	1	1	equal	-	?Alloc@CCellDoorHero@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd8fb0	00dd8f10	1	1	equal	-	?Alloc@CCellDoor@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd9160	00dd90c0	1	1	equal	-	?Alloc@CPrisonKeyDoor@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd4470	00dd43d0	1	1	equal	-	?Alloc@CPrisonGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd44a0	00dd43d0	1	1	equal	-	?Alloc@CPrisonGuard@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd9490	00dd49a0	1	1	equal	-	?Alloc@CPrisonerAccomplice@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dd94c0	00dd5940	1	1	equal	-	?Alloc@CPrisoner@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ddb540	00ddb4a0	1	1	equal	-	?Alloc@CPrisonRaceGuard@CQ_PrisonRaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ddc030	00ddbf90	1	1	equal	-	?Alloc@CPrisonRaceWinningPostGuard@CQ_PrisonRaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ddc370	00ddc2d0	1	1	equal	-	?Alloc@CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ddc480	00ddc3e0	1	1	equal	-	?Alloc@CPrisonRacer@CQ_PrisonRaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ddc5a0	00ddc500	1	1	equal	-	?Alloc@CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ddc680	00ddc5e0	1	1	equal	-	?Alloc@CWaypointSpeedCheck@CQ_PrisonRaceScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ddad90	00ddad30	1	1	equal	-	??0CQ_PrisonRaceScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00dde6d0	00dde630	1	1	equal	-	?Alloc@CPrisonWarden@CQ_PrisonWardenGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dde7c0	00dde720	1	1	equal	-	?Alloc@CSecretBook@CQ_PrisonWardenGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ddecd0	00ddec30	1	1	equal	-	?Alloc@CExitWardensOffice@CQ_PrisonWardenGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ddee90	00ddedf0	1	1	equal	-	?Alloc@CDoNotTarget@CQ_PrisonWardenGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dddcd0	00dddc90	1	1	equal	-	??0CQ_PrisonWardenGameScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00ded240	00ded1a0	1	1	equal	-	?Alloc@CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ded260	00ded1a0	1	1	equal	-	?Alloc@CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ded330	00ded290	1	1	equal	-	?Alloc@CSP_NymphTrigger@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ded350	00ded290	1	1	equal	-	?Alloc@CSP_NymphTrigger@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ded4f0	00ded450	1	1	equal	-	?Alloc@CSP_AmbushGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ded510	00ded450	1	1	equal	-	?Alloc@CSP_AmbushGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ded7c0	00ded720	1	1	equal	-	?Alloc@CSP_SecretPassageGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ded7e0	00ded720	1	1	equal	-	?Alloc@CSP_SecretPassageGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dedb30	00deda90	1	1	equal	-	?Alloc@CSP_InvestigatingGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dedb50	00deda90	1	1	equal	-	?Alloc@CSP_InvestigatingGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dedee0	00dede40	1	1	equal	-	?Alloc@CSP_DeskGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dedf00	00dede40	1	1	equal	-	?Alloc@CSP_DeskGuard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dee240	00dee1a0	1	1	equal	-	?Alloc@CMotherTorture@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dee2b0	00dee1a0	1	1	equal	-	?Alloc@CMotherTorture@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00deefa0	00deef00	1	1	equal	-	?Alloc@CTortureDoorCourtyard@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00def190	00def0f0	1	1	equal	-	?Alloc@CDoorToMothersTortureChamber@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00df10b0	00dec7f0	1	1	equal	-	??0CQ_SecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00df45c0	00df4520	1	1	equal	-	?Alloc@CKrakenMinion@CQ_TentacleKrakenBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00df45e0	00df4520	1	1	equal	-	?Alloc@CKrakenMinion@CQ_TentacleKrakenBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00df47d0	00df4730	1	1	equal	-	?Alloc@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00df47f0	00df4730	1	1	equal	-	?Alloc@CTheKraken@CQ_TentacleKrakenBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00df48c0	00df4820	1	1	equal	-	?Alloc@CM_Experience@CQ_TentacleKrakenBossFightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00df4210	00df40f0	1	1	equal	-	??0CQ_TentacleKrakenBossFightScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00df7bc0	00df7b20	1	1	equal	-	?Alloc@CTC_GuardSpawnPoint@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00df8030	00df7f90	1	1	equal	-	?Alloc@CTC_BanditFollower@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00df8930	00df8890	1	1	equal	-	?Alloc@CTC_BanditFighter@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00df9150	00df90b0	1	1	equal	-	?Alloc@CTC_Villager@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00df96e0	00df9640	1	1	equal	-	?Alloc@CIsAGuard@CQ_TraderConflictEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dfb2f0	00dfb250	1	1	equal	-	?Alloc@CTC_BanditGuard@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dfba30	00dfb990	1	1	equal	-	?Alloc@CTC_BanditHostageKeeper@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dfbd90	00dfbcf0	1	1	equal	-	?Alloc@CBCMTrader@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dfbe80	00dfbde0	1	1	equal	-	?Alloc@CBCGameMaster@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dfbf70	00dfbed0	1	1	equal	-	?Alloc@CBanditExtra@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00dfc040	00dfbfa0	1	1	equal	-	?Alloc@CCampHostageDoor@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e0ca10	00e0c970	1	1	equal	-	?Alloc@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e0d1d0	00e0d130	1	1	equal	-	?Alloc@CUndeadRisingBoss@CQ_UndeadRisingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e0d800	00e0d760	1	1	equal	-	?Alloc@CUndeadRisingCentre@CQ_UndeadRisingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e0f4a0	00e0f400	1	1	equal	-	?Alloc@CFleeingWoman@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e0f860	00e0f7c0	1	1	equal	-	?Alloc@CWaspHelper@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e10a70	00e109d0	1	1	equal	-	?Alloc@CGratefulVillagerSpawn@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e10bc0	00e10b20	1	1	equal	-	?Alloc@CWaspChaser@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e10e10	00e10d70	1	1	equal	-	?Alloc@CWaspChaseWoman@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e11420	00e11380	1	1	equal	-	?Alloc@CWaspAttacker@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e11620	00e11580	1	1	equal	-	?Alloc@CWaspVictim@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e11b70	00e11ad0	1	1	equal	-	?Alloc@CQueenHornet@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e12300	00e0f7c0	1	1	equal	-	?Alloc@CWaspHelper@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e157f0	00e15750	1	1	equal	-	?Alloc@CWB_WhiteBalverine@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e15800	00e15750	1	1	equal	-	?Alloc@CWB_WhiteBalverine@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e16a30	00e16990	1	1	equal	-	?Alloc@CWB_ScaredVillager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e16a50	00e16990	1	1	equal	-	?Alloc@CWB_ScaredVillager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e16bf0	00e16b50	1	1	equal	-	?Alloc@CWB_Villager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e16c10	00e16b50	1	1	equal	-	?Alloc@CWB_Villager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e16db0	00e16d10	1	1	equal	-	?Alloc@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e16dd0	00e16d10	1	1	equal	-	?Alloc@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e16e00	00e16db0	1	1	equal	-	?GetParentScript@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UBEPAVCScriptBase@@XZ	
+00e16e00	00e16dc0	1	1	equal	-	?Init@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ	
+00e16e00	00e16dd0	1	1	equal	-	?OnPredicateFail@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ	
+00e16e00	00e16d10	1	1	equal	-	?Alloc@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e172d0	00e17230	1	1	equal	-	?Alloc@CWB_Guard2@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e172f0	00e17230	1	1	equal	-	?Alloc@CWB_Guard2@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e17320	00e172d0	1	1	equal	-	?GetParentScript@CWB_Guard2@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UBEPAVCScriptBase@@XZ	
+00e17320	00e172e0	1	1	equal	-	?Init@CWB_Guard2@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ	
+00e17320	00e172f0	1	1	equal	-	?OnPredicateFail@CWB_Guard2@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ	
+00e17320	00e17230	1	1	equal	-	?Alloc@CWB_Guard2@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e177f0	00e17750	1	1	equal	-	?Alloc@CKG_Chief@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e17810	00e17750	1	1	equal	-	?Alloc@CKG_Chief@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e13ee0	00e13c20	1	1	equal	-	??0CQ_WhiteBalverineKnotholeGladeScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00e19140	00e190a0	1	1	equal	-	?Alloc@CWBWW_WhiteBalverine@CQ_WhiteBalverineWWScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e19190	00e190a0	1	1	equal	-	?Alloc@CWBWW_WhiteBalverine@CQ_WhiteBalverineWWScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e19280	00e191e0	1	1	equal	-	?Alloc@CWBWW_SoldierBalverine@CQ_WhiteBalverineWWScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e19290	00e191e0	1	1	equal	-	?Alloc@CWBWW_SoldierBalverine@CQ_WhiteBalverineWWScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e19380	00e192e0	1	1	equal	-	?Alloc@CKG_Chief@CQ_WhiteBalverineWWScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e1aef0	00e1ae50	1	1	equal	-	?Alloc@CChasingScreamer@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e1b1a0	00e1b100	1	1	equal	-	?Alloc@CHKC_VillagerScreamer@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e1b1c0	00e1b100	1	1	equal	-	?Alloc@CHKC_VillagerScreamer@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e1b700	00e1b660	1	1	equal	-	?Alloc@CHKC_ScreamerPoint@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e1b720	00e1b660	1	1	equal	-	?Alloc@CHKC_ScreamerPoint@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e1b9f0	00e1b950	1	1	equal	-	?Alloc@CHKC_Maze@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e1ba10	00e1b950	1	1	equal	-	?Alloc@CHKC_Maze@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e1bb00	00e1ba60	1	1	equal	-	?Alloc@CEndGameBarrier@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e1da40	00e1a800	1	1	differs	-	??0CQ_WizardBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	first byte at 0, 38 bytes differ
+00e205d0	00e1e880	1	1	equal	-	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e245e0	00411570	1	2	equal	-	?Compare@?$CBasicString@D@@KIJPBD0@Z	
+00e25d10	00e25c70	1	1	equal	-	?Alloc@CMazeAtTavern@CQS_GuardianSisterInfoScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e25f40	00e259d0	1	1	equal	-	??0CQS_GuardianSisterInfoScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00e27c50	00e27bb0	1	1	equal	-	?Alloc@CGTDI_Maze@CQS_GuardianTrophyDealerInfoScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e27c80	00e27bb0	1	1	equal	-	?Alloc@CGTDI_Maze@CQS_GuardianTrophyDealerInfoScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e27e60	00e27840	1	1	equal	-	??0CQS_GuardianTrophyDealerInfoScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00e29010	00e28f70	1	1	equal	-	?Alloc@CMeetSisterMessenger@CQS_MeetSisterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e290e0	00e29040	1	1	equal	-	?Alloc@CMeetSisterSister@CQS_MeetSisterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e29f20	00e29e80	1	1	equal	-	?Alloc@CScytheMarker@CQS_ScytheInfoScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e2a0c0	00e2a020	1	1	equal	-	?Alloc@CScytheNearOracle@CQS_ScytheInfoScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e36d50	00411570	1	2	equal	-	?Compare@?$CBasicString@D@@KIJPBD0@Z	
+00e33580	00e334c0	1	1	equal	-	?Alloc@CAC_HighScorePost@CV_ArcheryCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e38370	00e382c0	1	1	equal	-	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e389b0	00e388f0	1	1	equal	-	?Alloc@CAssassinChest@CV_AssassinAttacksScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e39880	00e376d0	1	1	equal	-	??0CV_AssassinAttacksScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00e398a0	00e376d0	1	1	equal	-	??0CV_AssassinAttacksScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00e3ba50	00e3aab0	1	1	equal	-	?Alloc@CMadame@CV_BordelloScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e3ba80	00e3ab90	1	1	equal	-	?Alloc@CBordelloLady@CV_BordelloScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e3bad0	00e3af90	1	1	equal	-	?Alloc@CMagicman@CV_BordelloScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e475a0	00e47500	1	1	equal	-	?Alloc@CBCP_Bandit@CV_BanditCampPathScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e475d0	00e47500	1	1	equal	-	?Alloc@CBCP_Bandit@CV_BanditCampPathScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e4b400	00e48b40	1	1	equal	-	?Alloc@CTollBandit@CV_BanditTollScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e50880	00e507e0	1	1	equal	-	?Alloc@CBB_BeardyBaldyMan@CV_BeardyBaldyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e508d0	00e507e0	1	1	equal	-	?Alloc@CBB_BeardyBaldyMan@CV_BeardyBaldyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e508e0	00e507e0	1	1	equal	-	?Alloc@CBB_BeardyBaldyMan@CV_BeardyBaldyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e50910	004aa840	1	2	equal	-	??1CScriptThing@@UAE@XZ	
+00e54620	00e54580	1	1	equal	-	?Alloc@CBS_Teacher@CV_BookCollectingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e58d00	00e58c60	1	1	equal	-	?Alloc@CLookoutPointBeggar@CV_BeggarAndChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e5e090	00e5dff0	1	1	equal	-	?Alloc@CM_BodyGuardRespawn@CV_BodyGuardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e5e240	00411570	1	2	equal	-	?Compare@?$CBasicString@D@@KIJPBD0@Z	
+00e63550	00e634b0	1	1	equal	-	?Alloc@CChickenMaster@CV_ChickenKickingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e63630	00e63590	1	1	equal	-	?Alloc@CKickedChicken@CV_ChickenKickingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e6a5a0	00e6a500	1	1	equal	-	?Alloc@CCOE_AcolyteEvil@CV_ChapelOfEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e6a5b0	00e6a500	1	1	equal	-	?Alloc@CCOE_AcolyteEvil@CV_ChapelOfEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e6a5c0	00e6a500	1	1	equal	-	?Alloc@CCOE_AcolyteEvil@CV_ChapelOfEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e6a6a0	00e6a600	1	1	equal	-	?Alloc@CCOE_Victim@CV_ChapelOfEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e6a780	00e6a6e0	1	1	equal	-	?Alloc@CCOE_AltarEvil@CV_ChapelOfEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e76400	00e76360	1	1	equal	-	?Alloc@CEM_SuspiciousVillager@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e76510	00e76470	1	1	equal	-	?Alloc@CEM_Sheriff@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e76670	00e765d0	1	1	equal	-	?Alloc@CEM_Rhodri@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e767d0	00e76730	1	1	equal	-	?Alloc@CEM_FlashLightPoint@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e768a0	00e76800	1	1	equal	-	?Alloc@CHH_CellarDoor@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e77690	00e76360	1	1	equal	-	?Alloc@CEM_SuspiciousVillager@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e776c0	00e76470	1	1	equal	-	?Alloc@CEM_Sheriff@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e7b850	00e7b7b0	1	1	equal	-	?Alloc@CFisherman@CV_FishermanScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e7b930	00e7b890	1	1	equal	-	?Alloc@CM_FishermanWaspSpawn@CV_FishermanScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e7bc80	00e7bbe0	1	1	equal	-	?Alloc@CFishermanBulletinBoard@CV_FishermanScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e7e610	00e7e570	1	1	equal	-	?Alloc@CFishCompCompetitor@CV_FishingCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e7ed30	00e7ec90	1	1	equal	-	?Alloc@CBountyHuntActivationChecker@CV_FishingCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e81f10	00e7e110	1	1	equal	-	??0CV_FishingCompetitionScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00e90970	00e908d0	1	1	equal	-	?Alloc@CGuildMasterGameFlow@CV_GuildMasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e95670	00e955b0	1	1	equal	-	?Alloc@CM_QuestControl@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e95750	00e95690	1	1	equal	-	?Alloc@CM_UndeadHere@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e95cb0	00e95bf0	1	1	equal	-	?Alloc@CM_HeroInsideHouse@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e95e60	00e95cd0	1	1	equal	-	?Alloc@CHHUndead@CV_HauntedHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e93e60	00e93d50	1	1	equal	-	??0CV_HauntedHouseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00e97050	00e96fb0	1	1	equal	-	?Alloc@CBS_Teacher@CV_HeroDollsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e98610	00e96e30	1	1	equal	-	??0CV_HeroDollsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00e99750	00e996b0	1	1	equal	-	?Alloc@CThunder@CV_HeroDuelScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e997b0	00e996b0	1	1	equal	-	?Alloc@CThunder@CV_HeroDuelScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e99880	00e997e0	1	1	equal	-	?Alloc@CSpectator@CV_HeroDuelScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e998c0	00e997e0	1	1	equal	-	?Alloc@CSpectator@CV_HeroDuelScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e9cf80	00e9cee0	1	1	equal	-	?Alloc@CTrophiesIntroWatcher@CV_IntroductionToTrophiesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e9d7a0	00e9d700	1	1	equal	-	?Alloc@CTrophiesBriarTrophy@CV_IntroductionToTrophiesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e9d7d0	00e9d700	1	1	equal	-	?Alloc@CTrophiesBriarTrophy@CV_IntroductionToTrophiesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e9d980	00e9d8e0	1	1	equal	-	?Alloc@CTrophiesIntroTable@CV_IntroductionToTrophiesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e9da70	00e9d9d0	1	1	equal	-	?Alloc@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00e9da80	00e9d9d0	1	1	equal	-	?Alloc@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ea0010	00e9ff70	1	1	equal	-	?Alloc@CKGG_VillagerOutside@CV_KnotholeGladeGatesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ea0020	00e9ff70	1	1	equal	-	?Alloc@CKGG_VillagerOutside@CV_KnotholeGladeGatesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ea0060	00e9ff70	1	1	equal	-	?Alloc@CKGG_VillagerOutside@CV_KnotholeGladeGatesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ea5960	00ea34f0	1	1	equal	-	?Alloc@CLostTraderTrader@CV_LostTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ea7a30	00ea7990	1	1	equal	-	?Alloc@CEmptyGrave@CV_MazeResearchScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ea7b00	00ea7a60	1	1	equal	-	?Alloc@CHistoryBookcase@CV_MazeResearchScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00eb54f0	00eb5450	1	1	equal	-	?Alloc@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00eb69d0	00eb5450	1	1	equal	-	?Alloc@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00eb7a90	00eb79f0	1	1	equal	-	?Alloc@CWiseVillager@CV_MayorsInvitationScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00eb88b0	00eb8810	1	1	equal	-	?Alloc@CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00eb88d0	00eb8810	1	1	equal	-	?Alloc@CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00eb9950	00eb8810	1	1	equal	-	?Alloc@CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ebcf20	00ebce80	1	1	equal	-	?Alloc@CVO_OracleMarker@CV_OracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ebcf70	00411570	1	2	equal	-	?Compare@?$CBasicString@D@@KIJPBD0@Z	
+00ebe5e0	00ebe540	1	1	equal	-	?Alloc@CVO_Woman@CV_OracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ec1490	00ec13f0	1	1	equal	-	?Alloc@CPAAWB_Villager@CV_PicnicAreaAfterWaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ec1580	00ec14e0	1	1	equal	-	?Alloc@CPAAWB_Guard@CV_PicnicAreaAfterWaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ec2520	00411570	1	2	equal	-	?Compare@?$CBasicString@D@@KIJPBD0@Z	
+00ec1c10	00ec1b70	1	1	equal	-	?Alloc@CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ec1840	00ec17e0	1	1	equal	-	??0CV_RandomPopulationSimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00ec4290	00ec41f0	1	1	equal	-	?Alloc@CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ec42b0	00ec41f0	1	1	equal	-	?Alloc@CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ec42c0	00ec41f0	1	1	equal	-	?Alloc@CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ec4530	00ec4490	1	1	equal	-	?Alloc@CRTFE_RockTroll@CV_RockTrollFirstEncounterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ec4590	00ec4490	1	1	equal	-	?Alloc@CRTFE_RockTroll@CV_RockTrollFirstEncounterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ec4660	00ec45c0	1	1	equal	-	?Alloc@CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ec4680	00ec45c0	1	1	equal	-	?Alloc@CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ed14c0	00ed1420	1	1	equal	-	?Alloc@CSingingStone@CV_SingingStonesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ed14d0	00ed1420	1	1	equal	-	?Alloc@CSingingStone@CV_SingingStonesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ed39d0	00ed0e60	1	1	equal	-	??0CV_SingingStonesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00ed39f0	00ed0e60	1	1	equal	-	??0CV_SingingStonesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00ed4160	00ed40c0	1	1	equal	-	?Alloc@CStatueMasterStatue@CV_StatueMasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ed4560	00ed44c0	1	1	equal	-	?Alloc@CStatueMasterCellarDoors@CV_StatueMasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ed4810	00ed4770	1	1	equal	-	?Alloc@CStatueMasterChest@CV_StatueMasterScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ed51d0	00ed5130	1	1	equal	-	?Alloc@CSwordOfStrength@CV_SwordInTheStoneScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ed5230	00ed5130	1	1	equal	-	?Alloc@CSwordOfStrength@CV_SwordInTheStoneScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ed5300	00ed5260	1	1	equal	-	?Alloc@CSwordCrowd@CV_SwordInTheStoneScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ed7a40	00411570	1	2	equal	-	?Compare@?$CBasicString@D@@KIJPBD0@Z	
+00ed80f0	00ed8050	1	1	equal	-	?Alloc@CTB_BardSpawnPoint@CV_TalentlessBardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00edc270	00edc1d0	1	1	equal	-	?Alloc@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00edc280	00edc1d0	1	1	equal	-	?Alloc@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00edc290	00edc1d0	1	1	equal	-	?Alloc@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00edc370	00edc2d0	1	1	equal	-	?Alloc@CTOL_AltarGood@CV_TempleOfLightScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00edf370	00edf2b0	1	1	equal	-	?Alloc@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00edf9d0	00edf910	1	1	equal	-	?Alloc@CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ee0120	00ee0060	1	1	equal	-	?Alloc@CTH_Maze@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ee0210	00ee0150	1	1	equal	-	?Alloc@CTH_Whisper@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ee04a0	00ee03e0	1	1	equal	-	?Alloc@CTH_Trigger_Guild_Maze@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ee0590	00ee04d0	1	1	equal	-	?Alloc@CTH_Trigger_Guild_Rose@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ee0680	00ee05c0	1	1	equal	-	?Alloc@CTH_Trigger_Oakvale_Gossip@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ee09f0	00ee0930	1	1	equal	-	?Alloc@CTH_Trigger_Oakvale@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ee0c20	00ee0b60	1	1	equal	-	?Alloc@CTH_Trigger_Bowerstone@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ee1bb0	00ee1af0	1	1	equal	-	?Alloc@CTH_Trigger_NorthernWastes@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ee4c50	00ee4bb0	1	1	equal	-	?Alloc@CTourGuideGuide@CV_TourGuideScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ee4cc0	00ee4bb0	1	1	equal	-	?Alloc@CTourGuideGuide@CV_TourGuideScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ee4d90	00ee4cf0	1	1	equal	-	?Alloc@CTourGuideFollower@CV_TourGuideScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ee73e0	00ee7340	1	1	equal	-	?Alloc@CTrophyDealerInCave@CV_TrophyDealerScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ee74d0	00ee7430	1	1	equal	-	?Alloc@CDemonDoorFace@CV_TrophyDealerScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef10f0	00ef1050	1	1	equal	-	?Alloc@CCrate1@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef11d0	00ef1130	1	1	equal	-	?Alloc@CCrate2@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef12b0	00ef1210	1	1	equal	-	?Alloc@CCrateDeathMarker@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef1650	00ef15b0	1	1	equal	-	?Alloc@CWhispie@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef1cf0	00ef1c50	1	1	equal	-	?Alloc@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef1dd0	00ef1d30	1	1	equal	-	?Alloc@CTrappedMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef2110	00ef2070	1	1	equal	-	?Alloc@CKillMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef2250	00ef21b0	1	1	equal	-	?Alloc@CSwordChest@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef25a0	00ef2500	1	1	equal	-	?Alloc@CTriggerCrate@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef28c0	00ef2820	1	1	equal	-	?Alloc@CStealthGuard@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef29a0	00ef2900	1	1	equal	-	?Alloc@CGoalChest@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef2b60	00ef2ac0	1	1	equal	-	?Alloc@CScrumpyCrate@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef2fc0	00ef2f20	1	1	equal	-	?Alloc@CDoor@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef31c0	00ef3120	1	1	equal	-	?Alloc@CBeggar@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef3460	00ef33c0	1	1	equal	-	?Alloc@CUndeadDude@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef3700	00ef3660	1	1	equal	-	?Alloc@COpinionMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef37e0	00ef3740	1	1	equal	-	?Alloc@CTestPos@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef3a60	00ef39c0	1	1	equal	-	?Alloc@CWalker@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef3ec0	00ef3e20	1	1	equal	-	?Alloc@CLeader@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef41d0	00ef4130	1	1	equal	-	?Alloc@CFollower@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef42b0	00ef4210	1	1	equal	-	?Alloc@CMeanBandit@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef4570	00ef44d0	1	1	equal	-	?Alloc@CGhostDude@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef4860	00ef47c0	1	1	equal	-	?Alloc@CUndeadFellow@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef4b00	00ef4a60	1	1	equal	-	?Alloc@CTestPerson@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00ef4940	00ef48a0	1	1	equal	-	?Alloc@CVillager@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00efa150	00efa0b0	1	1	equal	-	?Alloc@Chenchmen@Cguy_scriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00efab00	00efaa60	1	1	equal	-	?Alloc@Cwelcome_guy@Cbandit_level_cutsceneScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00efb320	00efb280	1	1	equal	-	?Alloc@CProximityPodium@CProximityPodiumTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00efb880	00efb7e0	1	1	equal	-	?Alloc@CHitSwitch@CHitSwitchTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00efbde0	00efbd40	1	1	equal	-	?Alloc@CGuildSealTrigger@CGuildSealTriggerTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00efc8a0	00efc4c0	1	1	equal	-	??0CPersonalScript_AardvarkScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	
+00efd720	00efd680	1	1	equal	-	?Alloc@CGift@CMarkTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00efe6c0	00efe620	1	1	equal	-	?Alloc@CDummy@CBenTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00efe890	00efe7f0	1	1	equal	-	?Alloc@CFader@CBenTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00efeb20	00efea80	1	1	equal	-	?Alloc@CBalvMarker@CBenTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00eff490	00eff3f0	1	1	equal	-	?Alloc@CDummy@CTonyTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f01c00	00f01b60	1	1	equal	-	?Alloc@CDummy@CQ_CinemaTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f01c20	00f01b60	1	1	equal	-	?Alloc@CDummy@CQ_CinemaTestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f03840	00f037a0	1	1	equal	-	?Alloc@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f03940	00f038a0	1	1	equal	-	?Alloc@CAT_Phase1Guard@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f03950	00f038a0	1	1	equal	-	?Alloc@CAT_Phase1Guard@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f03fc0	00f03f20	1	1	equal	-	?Alloc@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f03fd0	00f03f20	1	1	equal	-	?Alloc@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f04320	00f04280	1	1	equal	-	?Alloc@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f04330	00f04280	1	1	equal	-	?Alloc@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f04400	00f04360	1	1	equal	-	?Alloc@CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f04470	00f04360	1	1	equal	-	?Alloc@CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f045b0	00f04510	1	1	equal	-	?Alloc@CAT_Sentry@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f04c70	00f04bd0	1	1	equal	-	?Alloc@CAT_Phase3Archer@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f04c80	00f04bd0	1	1	equal	-	?Alloc@CAT_Phase3Archer@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f04c90	00f04bd0	1	1	equal	-	?Alloc@CAT_Phase3Archer@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f05180	00f050e0	1	1	equal	-	?Alloc@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f05190	00f050e0	1	1	equal	-	?Alloc@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f051a0	00f050e0	1	1	equal	-	?Alloc@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f05740	00f056a0	1	1	equal	-	?Alloc@CAT_BanditContactEnd@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f05760	00f056a0	1	1	equal	-	?Alloc@CAT_BanditContactEnd@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f05770	00f056a0	1	1	equal	-	?Alloc@CAT_BanditContactEnd@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f05880	00f057e0	1	1	equal	-	?Alloc@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f05890	00f057e0	1	1	equal	-	?Alloc@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f058a0	00f057e0	1	1	equal	-	?Alloc@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f088e0	00411570	1	2	equal	-	?Compare@?$CBasicString@D@@KIJPBD0@Z	
+00f0a8e0	00f037a0	1	1	equal	-	?Alloc@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f0a930	00f04510	1	1	equal	-	?Alloc@CAT_Sentry@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	
+00f2a000	00f29ff0	1	1	equal	-	?Copy@CCutsceneDef@@UAEXPBVCDefClassBase@@@Z	
+00f2a250	00f29fa0	1	1	equal	-	?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ	
+00f2d2f0	00f2d200	1	1	equal	-	??4CFeatDef@@QAEAAV0@ABV0@@Z	
+00f2d680	00f2d200	1	1	equal	-	??4CFeatDef@@QAEAAV0@ABV0@@Z	
+00f3a890	00f3a270	1	1	equal	-	?CalcMemoryNeededBitCompressed@CRangeCompressor@@AAEJABV?$CArray@K@@@Z	
+00f3a890	00f3a5d0	1	1	equal	-	?TestRangeBias@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	
+00f3a890	00f3a710	1	1	equal	-	?TestRedundantBitStrip@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	
+00f3e120	00f3bdd0	1	1	differs	-	?FillInTriStrip@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$CArray@_N@@AAV2@_NAA_N@Z	first byte at f, 2646 bytes differ
+00f3e120	00f3c990	1	1	differs	-	?FillInPolygons@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$CArray@_N@@AAV?$CArray@J@@AAV2@_N@Z	first byte at 0, 1241 bytes differ
+00f3e120	00f3d320	1	1	differs	-	?GetMeshIslandSubsection@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@_N@@ABV?$CArray@V?$CArray@J@@@@AAV2@AAV?$CArray@J@@@Z	first byte at 9, 1058 bytes differ
+01229390	006b42f0	1	1	differs	-	?RenderUpdate@CEnvironment@@QAEXM@Z	first byte at 2, 71 bytes differ
+00761c00	00410620	1	2	equal	-	??$Transfer@M@CPersistContext@@QAEXPBDAAMABM@Z	

@@ -1,0 +1,21 @@
+00afcc30 moved one place too few FAIL with object 
+00b03ca0 moved one place too few FAIL with object 
+00b1f200 moved one place too few FAIL with object 
+00afcc30 the last new one is not written FAIL with object 
+00b03ca0 the last new one is not written FAIL with object 
+00b1f200 the last new one is not written FAIL with object 
+00afcc30 memmove of the old ones FAIL with object 
+00b03ca0 memmove of the old ones FAIL with object 
+00b1f200 memmove of the old ones FAIL with object 
+00afcc30 does not grow when one is missing FAIL with object 
+00b03ca0 does not grow when one is missing FAIL with object 
+00b1f200 does not grow when one is missing FAIL with object 
+00afcc30 the copy constructor makes an empty list FAIL with object 
+00b03ca0 the copy constructor makes an empty list FAIL with object 
+00b1f200 the copy constructor makes an empty list FAIL with object 
+00afcc30 _Construct copies the three words FAIL with object 
+00b03ca0 _Construct copies the three words FAIL with object 
+00b1f200 _Construct copies the three words FAIL with object 
+00afcc30 _Construct makes an empty list FAIL with object 
+00b03ca0 _Construct makes an empty list FAIL with object 
+00b1f200 _Construct makes an empty list FAIL with object 

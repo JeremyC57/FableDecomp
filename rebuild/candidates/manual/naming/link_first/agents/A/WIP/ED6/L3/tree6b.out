@@ -1,8 +1,8 @@
-thin rows ['0059b79a\t005a04f7', '00c3d090\t00c3dfd0', '00c3da00\t00c3dfd0', '00c3da60\t00c3dfd0', '00c3db80\t00c3dfd0', '00c3dcd0\t00c3dfd0', '00c3dde0\t00c3dfd0', '00c3df10\t00c3dfd0', '01215000\t00c3db80']
+thin rows ['0059b79a\t005a04f7', '00c33100\t00c3dde0', '00c3cea0\t00c3dde0', '00c3d090\t00c3dfd0', '00c3d970\t00c3db80', '00c3da00\t00c3dfd0', '00c3da60\t00c3dfd0', '00c3db80\t00c3dfd0', '00c3dcd0\t00c3dfd0', '00c3dde0\t00c3dfd0', '00c3df10\t00c3dfd0', '01215000\t00c3db80', '01215080\t00c3dfd0', '0121508b\t00c3dfd0', '01215096\t
 trial kit: 2 own names change
  M rebuild/include/engine/CCodaListener.h
  M rebuild/include/engine/CCombatManager.h
 new-self definers (N4_TOOLS3): 29 landed objects outside the kit define 2 of the 2 new selves (orphan cache census)
-strong-definition pre-check: 42 row objects, 248 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+strong-definition pre-check: 49 row objects, 290 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
 selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
-new-self check (S2_CST-2): 2 new selves (0 homes define no copy, 0 anonymous-namespace), 115 candidate objects read (33 landed compiled, 0 not compilable), 29 define the self: 5 identical pick-any copies, 0 T3 pick-any debt, 24 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+new-self check (S2_CST-2): 2 new selves (0 homes define no copy, 0 anonymous-namespace), 129 candidate objects read (33 landed compiled, 0 not compilable), 29 define the self: 5 identical pick-any copies, 0 T3 pick-any debt, 24 pre-existing outside copies listed (OUTSIDE_COPIES.txt)

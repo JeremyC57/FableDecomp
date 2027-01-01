@@ -1,0 +1,4 @@
+00453e51 lea +28 call 00453e1a table 01230ba0 jmp 009fc550
+00996d80 lea +4 call 0099eae0 table 0129a69c jmp 0099a300
+found 2
+calls or jumps to 006e7ab0: 466 to 006e7b80: 1132

@@ -1,0 +1,58 @@
+keep_block	007714b0	FAIL with object	the old block is not freed
+keep_block	0077a350	FAIL with object	the old block is not freed
+keep_block	00f37030	FAIL with object	the old block is not freed
+keep_block	00f372b0	FAIL with object	the old block is not freed
+keep_block	00666b50	FAIL with object	the old block is not freed
+keep_block	008f4990	FAIL with object	the old block is not freed
+keep_block	00947110	FAIL with object	the old block is not freed
+keep_block	0044a3b0	FAIL with object	the old block is not freed
+keep_block	008ed3b0	FAIL with object	the old block is not freed
+keep_block	004cd400	FAIL with object	the old block is not freed
+keep_block	008adf90	FAIL with object	the old block is not freed
+keep_block	008f71a0	FAIL with object	the old block is not freed
+keep_block	00a43ff0	FAIL with object	the old block is not freed
+keep_block	0051d630	FAIL with object	the old block is not freed
+no_double	007714b0	FAIL with object	the room grows by n only
+no_double	0077a350	FAIL with object	the room grows by n only
+no_double	00f37030	FAIL with object	the room grows by n only
+no_double	00f372b0	FAIL with object	the room grows by n only
+no_double	00666b50	FAIL with object	the room grows by n only
+no_double	008f4990	FAIL with object	the room grows by n only
+no_double	00947110	FAIL with object	the room grows by n only
+no_double	0044a3b0	FAIL with object	the room grows by n only
+no_double	008ed3b0	FAIL with object	the room grows by n only
+no_double	004cd400	FAIL with object	the room grows by n only
+no_double	008adf90	FAIL with object	the room grows by n only
+no_double	008f71a0	FAIL with object	the room grows by n only
+no_double	00a43ff0	FAIL with object	the room grows by n only
+no_double	0051d630	FAIL with object	the room grows by n only
+end_turned	007714b0	FAIL with object	the rest behind the place is copied only at the end
+end_turned	0077a350	FAIL with object	the rest behind the place is copied only at the end
+end_turned	00f37030	FAIL with object	the rest behind the place is copied only at the end
+end_turned	00f372b0	FAIL with object	the rest behind the place is copied only at the end
+end_turned	00666b50	FAIL with object	the rest behind the place is copied only at the end
+end_turned	008f4990	FAIL with object	the rest behind the place is copied only at the end
+end_turned	00947110	FAIL with object	the rest behind the place is copied only at the end
+end_turned	0044a3b0	FAIL with object	the rest behind the place is copied only at the end
+end_turned	008ed3b0	FAIL with object	the rest behind the place is copied only at the end
+end_turned	004cd400	FAIL with object	the rest behind the place is copied only at the end
+end_turned	008adf90	FAIL with object	the rest behind the place is copied only at the end
+end_turned	008f71a0	FAIL with object	the rest behind the place is copied only at the end
+end_turned	00a43ff0	FAIL with object	the rest behind the place is copied only at the end
+end_turned	0051d630	FAIL with object	the rest behind the place is copied only at the end
+fill_short	0051d630	FAIL with object	n instead of n - elems_after new ones behind the end
+fill_short	00a43ff0	FAIL with object	n instead of n - elems_after new ones behind the end
+dispatch_end	00545b10	FAIL with object	the copied nodes go to the end, not before the place
+no_delete	007a4210	FAIL with object	the count starts at two
+no_delete	00506d40	FAIL with object	the count starts at two
+no_delete	009e2e30	FAIL with object	the count starts at two
+fillsize	007b7140	FAIL with object	the room grows by n only
+clear_off	007b7140	FAIL with object	the old pointers are not destroyed, their block not freed
+keep_block	005fdad0	FAIL with object	the old block is not freed
+no_double	005fdad0	FAIL with object	the room grows by n only
+end_turned	005fdad0	FAIL with object	the rest behind the place is copied only at the end
+list_end	00a85050	FAIL with object	the copied nodes go to the end, not before the place
+range_len	009b5db0	FAIL with object	the room grows by n only
+range_len	009b6e00	FAIL with object	the room grows by n only
+range_after	009b5db0	FAIL with object	the items behind the place are copied to the old end
+range_after	009b6e00	FAIL with object	the items behind the place are copied to the old end

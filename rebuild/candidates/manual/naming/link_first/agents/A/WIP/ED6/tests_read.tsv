@@ -1,1 +1,4 @@
 004498c0	12, the matching lines of each read: 0066fc90 00449d90 00449f90 0083c800 0083ca90 hold a copy of their row's function and declare GetPlayer with CPlayer* there (local text, not changed by this kit); 00449910 00449960 00449970 004c7a10 004c7a30 0066ff20 0083c690 declare it with CPlayer&
+0040f020	328, the matching lines read by script, not each test opened: 322 or more define a function of this name in the test itself, as a stand-in for the link, five name it in a comment and 0074fbb0 calls its own one
+005baf28	tests with std::__uninitialized_copy in their text, the matching lines read by script; the seven that name CCompositeBlendDesc were opened: 005baf28 and 006cac20 declare the template over it, the other five copy another class
+00477428	2, both opened: 004538eb tests the default constructor, 00701010 defines its own default constructor

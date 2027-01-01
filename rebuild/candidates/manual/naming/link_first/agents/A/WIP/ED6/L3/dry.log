@@ -1,0 +1,14 @@
+== C_ONE_LEFT3 1.3M
+     76 fresh
+     76 replace 
+gates_pass: 
+      1 NOPDB 0051c110 ?_M_insert_overflow@?$vector@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@I
+      1 NOPDB 00c3d090 ?SetError@CCodaContext@@QAEXH@Z
+      1 pdb
+--- hdr rebuild/include/engine/CCodaListener.h
+---
+--- hdr rebuild/include/engine/CCombatManager.h
+--- hdr rebuild/include/engine/CScriptConversationManager.h
+--- hdr rebuild/include/engine/CodaEnvironment.h
+ONE_GATE kit: pre-check passed; the full gate runs at landing
+STOP: 6b reads 29 definers of the new self but only 5 identical; read OUTSIDE_COPIES / COMDAT_CMP before queueing (override SHIP_DIFFCOPY_OK=1 after review)

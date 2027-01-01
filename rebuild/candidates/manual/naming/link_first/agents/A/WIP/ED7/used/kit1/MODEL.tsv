@@ -1,0 +1,20 @@
+row	edit
+0075e4c0	the Transfer bodies of engine/CPersistContext.h in place of four local ones (mode 2, the binary load, was missing for C3DVector and CCharString); no name of the row changes
+007f5ae0	the search copy tests the type flags of CThingPhysical (3); no name of the row changes
+007f67c0	the search copy tests the type flags of CThingAICreature (0x1F); no name of the row changes
+007f68b0	the search copy tests the type flags of CThingAICreature (0x1F); no name of the row changes
+008dcb60	the search copy tests the type flags of CThingAICreature (0x1F); no name of the row changes
+00914650	the search copy tests the type flags of CThingCreatureBase (0xF); no name of the row changes
+00947eb0	the search copy tests the type flags of CThingObject (0x807); no name of the row changes
+00959800	the search copies test the type flags of CThingObject (0x807) and CThingDeadCreature (0x87); no name of the row changes
+00b0d360	the copy of Transfer<C3DVector> is its home 0x004859AD (engine/CPersistContext_TransferC3DVectorSize.h); no name of the row changes
+00b1a870	the copy of Transfer<C3DVector> is its home 0x004859AD (engine/CPersistContext_TransferC3DVectorSize.h); no name of the row changes
+00b17030	the copies of Transfer<long> and <unsigned long> are their homes (the readers of CPersistTraits have their body); no name of the row changes
+004b05c0	the Transfer body of engine/CPersistContext.h in place of a local one; no name of the row changes
+00684610	the local Transfer<long> is an inline definition (pick-any), as its home; no name of the row changes
+00761c00	the local Transfer<float> is an inline definition (pick-any), as its home; no name of the row changes
+0121ee30	thin row of 0x00761C00; no name of the row changes
+0121ee50	thin row of 0x00761C00; no name of the row changes
+01229a80	thin row of 0x00761C00; no name of the row changes
+01229a90	thin row of 0x00761C00; no name of the row changes
+00676be0	the one-argument Transfer<T>(T&) that Fable.exe expands there, on the shared headers, in place of a local three-argument one with two modes; no name of the row changes

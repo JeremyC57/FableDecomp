@@ -1,0 +1,30 @@
+## 0051d630 own equal
+   called YI 00519ff0 equal | before absent | ??$__copy@PBVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCSwitchableBlockage@CNavigationAreaU
+   called YI 0051c710 equal | before YI called 0051c710 | ??$__copy_backward@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCNavigationLayerUpdate@C
+   called YI 00511ff0 equal | before absent | ??$__copy_ptrs@PBVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PBV1@0PAV1@ABU__false_type@0@@Z
+   called YI 0051cd80 equal | before absent | ??$__destroy_aux@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@YIXPAVCNavigationLayerUpdate@CNavigati
+   called YI 00519ef0 equal | before YI called 00519ef0 | ??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationArea
+   called YI 0051c590 equal | before YI called 0051c590 | ??$__uninitialized_copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCNavigationLayerUpda
+   called YI 00513bb0 equal | before absent | ??$__uninitialized_copy@PBVC2DLineF@@PAV1@@std@@YIPAVC2DLineF@@PBV1@0PAV1@ABU__false_type@0@@Z
+   called YI 0051ac00 equal | before absent | ??$__uninitialized_copy@PBVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCSwitchableBlockage@CNa
+   called YI 0051bba0 equal | before YI called 0051bba0 | ??$__uninitialized_fill_n@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IV12@@std@@YIPAVCNavigationLayerUpd
+   called YI 0051caa0 equal | before YI called 0051caa0 | ??$fill@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@V12@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAre
+   not called YI -  | before YA not called - | ??$_Construct@VC2DLineF@@V1@@std@@YIXPAVC2DLineF@@ABV1@@Z
+   not called YI 0051bb80 equal | before YA not called - | ??$_Construct@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V12@@std@@YIXPAVCNavigationLayerUpdate@CNavigatio
+   not called YI -  | before YA not called - | ??$_Construct@VCSwitchableBlockage@CNavigationAreaUpdate@@V12@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaU
+   not called YI -  | before YA not called - | ??$_Destroy@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@
+   not called YI -  | before YA not called - | ??$__copy_backward_ptrs@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCNavigationLayerUpda
+   not called YI -  | before YA not called - | ??$__destroy@PAVC2DLineF@@V1@@std@@YIXPAVC2DLineF@@00@Z
+   not called YI -  | before YA not called - | ??$__destroy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@V12@@std@@YIXPAVCSwitchableBlockage@CNavigationArea
+   not called YI -  | before YA not called - | ??$uninitialized_fill_n@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@IV12@@std@@YIPAVCNavigationLayerUpdat
+## 00a43ff0 own equal
+   called YI 00a438e0 equal | before absent | ??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_t
+   called YI 00a43720 equal | before absent | ??$__copy_backward@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_i
+   called YI 00a43a00 equal | before absent | ??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z
+   called YI 00a43630 equal | before absent | ??$__uninitialized_copy@PAVCLipSyncDataBankEntry@@PAV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABU__false_typ
+   called YI 00a43500 equal | before absent | ??$__uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@ABU__fals
+   called YI 00a43890 equal | before absent | ??$fill@PAVCLipSyncDataBankEntry@@V1@@std@@YIXPAVCLipSyncDataBankEntry@@0ABV1@@Z
+   called YI 00a43670 equal | before absent | ??$uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@@Z
+## 008adf90 own equal
+   called YI 008ac140 equal | before absent | ??$__uninitialized_copy@PAVCScriptThing@@PAV1@@std@@YIPAVCScriptThing@@PAV1@00ABU__false_type@0@@Z
+   called YI 008ac180 equal | before absent | ??$__uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@ABU__false_type@0@@Z

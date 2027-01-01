@@ -1,0 +1,48 @@
+== 00d32630
+reloc +7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ -> 006e7ab0
+reloc +d ??_7CScriptGameResourceObjectBase@@6B@ -> 0126008c
+reloc +15 ??1CBaseObject@@MAE@XZ -> 0099a430
+states 64: different 0; the home faults in 0; with release 8, with delete 22
+instructions reached 8 of 8
+   +00 push esi
+   +01 mov esi, ecx
+   +03 lea ecx, [esi + 8]
+   +06 call 0x6e7ab0
+   +0b mov dword ptr [esi], 0x126008c
+   +11 mov ecx, esi
+   +13 pop esi
+   +14 jmp 0x99a430
+  mistake +00 push left out    found in 64
+  mistake +01 mov left out     found in 64
+  mistake +03 lea left out     found in 63
+  mistake +03 offset 4 less    found in 63
+  mistake +06 call left out    found in 60
+  mistake +0b mov left out     NOT FOUND
+  mistake +11 mov left out     found in 64
+  mistake +13 pop left out     found in 64
+  mistake +14 jmp left out     found in 64
+mistakes found 8 of 9
+== 00e6fc40
+reloc +7 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ -> 006e7ab0
+reloc +d ??_7CScriptGameResourceObjectBase@@6B@ -> 0126008c
+reloc +15 ??1CBaseObject@@MAE@XZ -> 0099a430
+states 64: different 0; the home faults in 0; with release 8, with delete 22
+instructions reached 8 of 8
+   +00 push esi
+   +01 mov esi, ecx
+   +03 lea ecx, [esi + 8]
+   +06 call 0x6e7ab0
+   +0b mov dword ptr [esi], 0x126008c
+   +11 mov ecx, esi
+   +13 pop esi
+   +14 jmp 0x99a430
+  mistake +00 push left out    found in 64
+  mistake +01 mov left out     found in 64
+  mistake +03 lea left out     found in 63
+  mistake +03 offset 4 less    found in 63
+  mistake +06 call left out    found in 60
+  mistake +0b mov left out     NOT FOUND
+  mistake +11 mov left out     found in 64
+  mistake +13 pop left out     found in 64
+  mistake +14 jmp left out     found in 64
+mistakes found 8 of 9

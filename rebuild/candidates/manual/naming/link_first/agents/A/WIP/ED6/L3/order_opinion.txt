@@ -1,0 +1,79 @@
+Fable.exe: 100 functions, 65 pairs caller / called inside the unit: called first 52, caller first 13
+  called first: 0067a520 CReactionFrequencyTraitsArray::~CReactionFrequencyTraitsArray <- 0067b820 CPersistContext::Transfer<CReactionFrequencyTraitsArray>
+  called first: 0067a7c0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067af20 std::_Rb_tree::clear
+  called first: 0067a7c0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067b1c0 std::map::clear
+  called first: 0067a7c0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067b630 CRetailTree_erase0067a7c0::~CRetailTree_erase0067a7c0
+  called first: 0067a7c0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067bd70 CRetailTree_erase0067a7c0::~CRetailTree_erase0067a7c0
+  called first: 0067a7c0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067c020 _global::GFSerialiseMapBinaryIn
+  called first: 0067a7c0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067d030 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con
+  called first: 0067a800 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067af90 std::_Rb_tree::clear
+  called first: 0067a800 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067b220 std::map::clear
+  called first: 0067a800 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067b6c0 CRetailTree_erase0067a800::~CRetailTree_erase0067a800
+  called first: 0067a800 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067be00 CRetailTree_erase0067a800::~CRetailTree_erase0067a800
+  called first: 0067a800 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067c110 _global::GFSerialiseMapBinaryIn
+  called first: 0067a800 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067d190 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con
+  called first: 0067a840 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067b000 std::_Rb_tree::clear
+  called first: 0067a840 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067b280 std::map::clear
+  called first: 0067a840 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067b750 CRetailTree_erase0067a840::~CRetailTree_erase0067a840
+  called first: 0067a840 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067be90 CRetailTree_erase0067a840::~CRetailTree_erase0067a840
+  called first: 0067a840 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067c200 _global::GFSerialiseMapBinaryIn
+  called first: 0067a840 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067d2f0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con
+  called first: 0067aa40 CPersistTraits<EOpinionTargetingConditionType>::TransferBinaryIn <- 0067c110 _global::GFSerialiseMapBinaryIn
+  called first: 0067acd0 std::_Rb_tree_iterator<std::pair<EOpinionReactionType const, EOpinionA <- 0067ba30 std::_Rb_tree<EOpinionReactionType,std::pair<EOpinionReactionType cons
+  called first: 0067ad40 std::_Rb_tree_iterator<std::pair<EOpinionReactionType const, EOpinionT <- 0067baf0 std::_Rb_tree<EOpinionReactionType,std::pair<EOpinionReactionType cons
+  called first: 0067adb0 std::_Rb_tree_iterator<std::pair<EOpinionReactionType const, float>, s <- 0067bbb0 std::_Rb_tree<EOpinionReactionType,std::pair<EOpinionReactionType cons
+  called first: 0067b0b0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067d0f0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con
+  called first: 0067b0e0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067d250 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con
+  called first: 0067b110 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067d3b0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con
+  called first: 0067b320 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067ba30 std::_Rb_tree<EOpinionReactionType,std::pair<EOpinionReactionType cons
+  called first: 0067b3e0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067baf0 std::_Rb_tree<EOpinionReactionType,std::pair<EOpinionReactionType cons
+  called first: 0067b4a0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067bbb0 std::_Rb_tree<EOpinionReactionType,std::pair<EOpinionReactionType cons
+  called first: 0067b5b0 std::list<CReactionMatch*>::insert <- 0067cff0 std::list<CReactionMatch*>::insert
+  called first: 0067b7b0 std::_Destroy <- 0067d450 std::vector<CBlurredAttitudesDef, std::allocator<CBlurredAttitudesDef>
+  called first: 0067b7e0 std::vector::_M_clear <- 0067d450 std::vector<CBlurredAttitudesDef, std::allocator<CBlurredAttitudesDef>
+  called first: 0067ba30 std::_Rb_tree<EOpinionReactionType,std::pair<EOpinionReactionType cons <- 0067c020 _global::GFSerialiseMapBinaryIn
+  called first: 0067baf0 std::_Rb_tree<EOpinionReactionType,std::pair<EOpinionReactionType cons <- 0067c110 _global::GFSerialiseMapBinaryIn
+  called first: 0067bbb0 std::_Rb_tree<EOpinionReactionType,std::pair<EOpinionReactionType cons <- 0067c200 _global::GFSerialiseMapBinaryIn
+  called first: 0067c490 CBlurredAttitudesDef::operator= <- 0067d450 std::vector<CBlurredAttitudesDef, std::allocator<CBlurredAttitudesDef>
+  called first: 0067c6d0 CBlurredAttitudesDef::CBlurredAttitudesDef <- 0067cb20 std::vector<CBlurredAttitudesDef>::_M_insert_overflow
+  called first: 0067c6d0 CBlurredAttitudesDef::CBlurredAttitudesDef <- 0067cc50 std::vector<CBlurredAttitudesDef>::_M_fill_insert
+  called first: 0067c6d0 CBlurredAttitudesDef::CBlurredAttitudesDef <- 0067d450 std::vector<CBlurredAttitudesDef, std::allocator<CBlurredAttitudesDef>
+  called first: 0067c6d0 CBlurredAttitudesDef::CBlurredAttitudesDef <- 0067d5c0 std::vector<CBlurredAttitudesDef>::_M_allocate_and_copy
+  called first: 0067c720 std::fill <- 0067cc50 std::vector<CBlurredAttitudesDef>::_M_fill_insert
+  called first: 0067c7e0 std::__copy <- 0067cad0 std::vector::erase
+  called first: 0067c8b0 std::__copy_backward <- 0067cc50 std::vector<CBlurredAttitudesDef>::_M_fill_insert
+  called first: 0067c9f0 std::__uninitialized_copy <- 0067cb20 std::vector<CBlurredAttitudesDef>::_M_insert_overflow
+  called first: 0067c9f0 std::__uninitialized_copy <- 0067cc50 std::vector<CBlurredAttitudesDef>::_M_fill_insert
+  called first: 0067ca70 std::__uninitialized_fill_n <- 0067cb20 std::vector<CBlurredAttitudesDef>::_M_insert_overflow
+  called first: 0067ca70 std::__uninitialized_fill_n <- 0067cc50 std::vector<CBlurredAttitudesDef>::_M_fill_insert
+  called first: 0067cad0 std::vector::erase <- 0067cdd0 std::vector<CBlurredAttitudesDef, std::allocator<CBlurredAttitudesDef>
+  called first: 0067cb20 std::vector<CBlurredAttitudesDef>::_M_insert_overflow <- 0067cc50 std::vector<CBlurredAttitudesDef>::_M_fill_insert
+  called first: 0067cc50 std::vector<CBlurredAttitudesDef>::_M_fill_insert <- 0067cdd0 std::vector<CBlurredAttitudesDef, std::allocator<CBlurredAttitudesDef>
+  called first: 0067cdd0 std::vector<CBlurredAttitudesDef, std::allocator<CBlurredAttitudesDef> <- 0067d610 std::vector<CBlurredAttitudesDef>::resize
+  called first: 0067d610 std::vector<CBlurredAttitudesDef>::resize <- 0067d6b0 CPersistContext::TransferVectorOfSubComponents<CBlurredAttitudesDef>
+  caller first: 0067c350 CReactionMatch_Sphere::~CReactionMatch_Sphere <- 0067c330 CReactionMatch_Sphere::`scalar_deleting_destructor'
+  caller first: 0067ce50 COpinionReactionManagerDef::operator= <- 0067ce40 COpinionReactionManagerDef::Copy
+  caller first: 0067cf40 std::list<CReactionMatch*>::operator= <- 0067ce50 COpinionReactionManagerDef::operator=
+  caller first: 0067cfb0 std::list<CReactionMatch *, std::allocator<CReactionMatch *>>::erase <- 0067cf40 std::list<CReactionMatch*>::operator=
+  caller first: 0067cff0 std::list<CReactionMatch*>::insert <- 0067cf40 std::list<CReactionMatch*>::operator=
+  caller first: 0067d030 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067ce50 COpinionReactionManagerDef::operator=
+  caller first: 0067d0f0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067d030 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con
+  caller first: 0067d190 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067ce50 COpinionReactionManagerDef::operator=
+  caller first: 0067d250 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067d190 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con
+  caller first: 0067d2f0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067ce50 COpinionReactionManagerDef::operator=
+  caller first: 0067d3b0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con <- 0067d2f0 std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType con
+  caller first: 0067d450 std::vector<CBlurredAttitudesDef, std::allocator<CBlurredAttitudesDef> <- 0067ce50 COpinionReactionManagerDef::operator=
+  caller first: 0067d5c0 std::vector<CBlurredAttitudesDef>::_M_allocate_and_copy <- 0067d450 std::vector<CBlurredAttitudesDef, std::allocator<CBlurredAttitudesDef>
+FableWin.pdb, debug\opinion_reaction_manager_def.obj (index, address, name):
+   10 01feeb40 ??1?$map@W4EOpinionReactionType@@MU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@
+   47 01ff79d0 ??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z
+   50 01ff7bb0 ??0COpinionSet@@QAE@ABV0@@Z
+   52 01ff7c40 ??0?$CArray@M@@QAE@ABV0@@Z
+   53 01ff7c70 ?push_back@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEX$$QAPAVCReactionMatch@@@Z
+   58 01ff7e70 ?push_back@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXABQAVCReactionMatch@@@Z
+   70 01ff8370 ??1?$_Tree@V?$_Tmap_traits@W4EOpinionReactionType@@MU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOp
+   76 01ff84b0 ?_Insert@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXV?$_List_const_iterator@V?$_List_val@
+Our objects (cl 13.10.3077, HEAD texts): section numbers of the three constructors
+   0x00678760: CArray<float>(const&) 92, COpinionSet(const&) 95, CReactionMatch_Sphere(..) 97
+   0x0067C2F0: CArray<float>(const&) 28, COpinionSet(const&) 32, CReactionMatch_Sphere(..) 36
+   0x0067C330: CArray<float>(const&) 28, COpinionSet(const&) 32, CReactionMatch_Sphere(..) 36

@@ -1,0 +1,63 @@
+0040ec50	0053e880	1	1	same	30	30	differs	equal	267	8800	?VecDel@T@@QAEPAXI@Z	targets: 4: ??1CWideString@@QAE@XZ (0099b510), Fable.exe 0042ab73 ??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ
+0056be00	0056d050	2	2	same	99	99	equal	equal	9574	9591	??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z	
+0057de57	005800d6	1	2	same	74	91	differs	equal	9937	10020	??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@VCThingMarker@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@PAPAVCThingMarker@@@Z	first byte at 0, 56 bytes differ
+00775c60	00778280	1	2	same	142	189	differs	equal	19732	19780	??A?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAEAAVCShopItem@@ABJ@Z	first byte at 4, 103 bytes differ
+00864250	008645e0	gone at the head
+008a86c0	008ad710	1	2	same	36	570	differs	equal	25861	26002	??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	first byte at 0, 32 bytes differ
+008a86c0	008ad950	1	2	same	36	590	differs	equal	25861	26003	??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	first byte at 0, 32 bytes differ
+00978a00	0097abf0	1	1	other:??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd17b0c3a@@QBE_NPBVCThing@@0@Z	51	286	differs	equal	30670	30696	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe516b6f9@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00978a80	0097abf0	1	1	other:??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd17b0c3a@@QBE_NPBVCThing@@0@Z	51	286	differs	equal	30671	30696	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x5eb6bfe8@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00978b90	0097abf0	1	1	other:??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd17b0c3a@@QBE_NPBVCThing@@0@Z	51	286	differs	equal	30673	30696	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x172a8271@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00978c50	0097abf0	1	1	other:??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd17b0c3a@@QBE_NPBVCThing@@0@Z	51	286	differs	equal	30674	30696	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xb803dae2@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00978d00	0097abf0	1	1	other:??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd17b0c3a@@QBE_NPBVCThing@@0@Z	51	286	differs	equal	30675	30696	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x37ede45d@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00978da0	0097abf0	1	1	other:??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd17b0c3a@@QBE_NPBVCThing@@0@Z	51	286	differs	equal	30676	30696	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x2bf87ad5@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+009792f0	0097abf0	1	1	other:??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd17b0c3a@@QBE_NPBVCThing@@0@Z	51	286	differs	equal	30682	30696	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x179ab58c@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00979370	0097abf0	1	1	other:??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd17b0c3a@@QBE_NPBVCThing@@0@Z	51	286	differs	equal	30683	30696	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd782f3bd@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00979650	0097abf0	1	1	other:??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd17b0c3a@@QBE_NPBVCThing@@0@Z	51	286	differs	equal	30685	30696	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x95f974d6@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00979760	0097abf0	1	1	other:??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd17b0c3a@@QBE_NPBVCThing@@0@Z	51	286	differs	equal	30686	30696	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xa3aae543@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00979870	0097abf0	1	1	other:??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xd17b0c3a@@QBE_NPBVCThing@@0@Z	51	286	differs	equal	30687	30696	??RCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x5f61fe3f@@QBE_NPBVCThing@@0@Z	first byte at 0, 42 bytes differ
+00b93f40	00b97b60	2	2	same	163	163	equal	equal	39422	39489	??A?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@std@@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@4@@std@@QAEAAVCEngineSceneRenderStats@@ABW4EEngineRenderLayer@@@Z	
+00b94060	00b97b60	2	2	same	163	163	equal	equal	39423	39489	??A?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@std@@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@4@@std@@QAEAAVCEngineSceneRenderStats@@ABW4EEngineRenderLayer@@@Z	
+00b942a0	00b97b60	2	2	same	163	163	equal	equal	39425	39489	??A?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@std@@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@4@@std@@QAEAAVCEngineSceneRenderStats@@ABW4EEngineRenderLayer@@@Z	
+00b943f0	00b97b60	2	2	same	163	163	equal	equal	39426	39489	??A?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@std@@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@4@@std@@QAEAAVCEngineSceneRenderStats@@ABW4EEngineRenderLayer@@@Z	
+00ba48f0	00ba9360	1	1	same	297	613	differs	equal	39588	39616	?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z	first byte at 1, 253 bytes differ
+00ba48f0	00ba95d0	1	1	same	288	597	differs	equal	39588	39617	?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z	first byte at 1, 233 bytes differ
+00ba50a0	00ba9360	1	1	same	544	613	differs	equal	39591	39616	?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z	first byte at 1, 480 bytes differ
+00ba50a0	00ba95d0	1	1	same	535	597	differs	equal	39591	39617	?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z	first byte at 1, 462 bytes differ
+00ba50a0	00ba9830	1	1	same	494	570	differs	equal	39591	39618	?GetReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@_N@Z	first byte at 0, 418 bytes differ
+00ba50a0	00ba9a70	1	1	same	496	563	differs	equal	39591	39619	?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDataBank@@_N@Z	first byte at 0, 427 bytes differ
+00c00e60	00c013c0	1	1	same	50	909	differs	equal	40535	40539	_deflate_fast	first byte at 0, 42 bytes differ
+00c03f50	00c055d0	1	1	same	545	497	differs	equal	40548	40563	__tr_align	first byte at 13, 476 bytes differ
+00c03f50	00c057d0	1	1	same	487	485	differs	equal	40548	40564	__tr_flush_block	first byte at 14, 412 bytes differ
+00c04020	00c055d0	1	1	same	545	497	differs	equal	40549	40563	__tr_align	first byte at 13, 476 bytes differ
+00c04020	00c057d0	1	1	same	487	485	differs	equal	40549	40564	__tr_flush_block	first byte at 14, 412 bytes differ
+00c04260	00c055d0	1	1	same	545	497	differs	equal	40550	40563	__tr_align	first byte at 13, 476 bytes differ
+00c04260	00c057d0	1	1	same	487	485	differs	equal	40550	40564	__tr_flush_block	first byte at 14, 412 bytes differ
+00c04340	00c055d0	1	1	same	545	497	differs	equal	40551	40563	__tr_align	first byte at 13, 476 bytes differ
+00c04850	00c055d0	1	1	same	545	497	differs	equal	40552	40563	__tr_align	first byte at 13, 476 bytes differ
+00c04850	00c057d0	1	1	same	487	485	differs	equal	40552	40564	__tr_flush_block	first byte at 14, 412 bytes differ
+00c04b70	00c055d0	1	1	same	545	497	differs	equal	40553	40563	__tr_align	first byte at 13, 476 bytes differ
+00c05040	00c055d0	1	1	same	545	497	differs	equal	40555	40563	__tr_align	first byte at 13, 476 bytes differ
+00c05040	00c057d0	1	1	same	487	485	differs	equal	40555	40564	__tr_flush_block	first byte at 14, 412 bytes differ
+00c050c0	00c055d0	1	1	same	545	497	differs	equal	40556	40563	__tr_align	first byte at 13, 476 bytes differ
+00c050c0	00c057d0	1	1	same	487	485	differs	equal	40556	40564	__tr_flush_block	first byte at 14, 412 bytes differ
+00c05130	00c055d0	1	1	same	545	497	differs	equal	40557	40563	__tr_align	first byte at 13, 476 bytes differ
+00c05130	00c057d0	1	1	same	487	485	differs	equal	40557	40564	__tr_flush_block	first byte at 14, 412 bytes differ
+00c05230	00c055d0	1	1	same	545	497	differs	equal	40559	40563	__tr_align	first byte at 13, 476 bytes differ
+00c05230	00c057d0	1	1	same	487	485	differs	equal	40559	40564	__tr_flush_block	first byte at 14, 412 bytes differ
+00c052c0	00c055d0	1	1	same	545	497	differs	equal	40560	40563	__tr_align	first byte at 13, 476 bytes differ
+00c052c0	00c057d0	1	1	same	487	485	differs	equal	40560	40564	__tr_flush_block	first byte at 14, 412 bytes differ
+00c054c0	00c055d0	1	1	same	545	497	differs	equal	40561	40563	__tr_align	first byte at 13, 476 bytes differ
+00c054c0	00c057d0	1	1	same	487	485	differs	equal	40561	40564	__tr_flush_block	first byte at 14, 412 bytes differ
+00c05530	00c055d0	1	1	same	545	497	differs	equal	40562	40563	__tr_align	first byte at 13, 476 bytes differ
+00c05530	00c057d0	1	1	same	487	485	differs	equal	40562	40564	__tr_flush_block	first byte at 14, 412 bytes differ
+00c071b0	00c07610	1	-	other:	106	-	differs	-	40578	40583	_find_match	first byte at 0, 90 bytes differ
+00c1a370	00c1b7d0	1	1	same	63	213	differs	equal	41229	41257	?Remove@PKCTRRedblackMap@@QAEJPBK@Z	first byte at 1, 57 bytes differ
+00cb2f80	00cb38e0	1	1	same	90	2644	differs	equal	44946	44951	?ImeUi_RenderUI@@YIX_N0@Z	first byte at 0, 61 bytes differ
+00cb3420	00cb4340	1	1	same	23	1151	differs	unknown	44947	44952	?GetReadingString@@YGXPAUHWND__@@@Z	first byte at 0, 15 bytes differ
+00cfac40	00cfa660	1	1	same	121	149	differs	equal	45673	45674	??0CQ_ArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	first byte at 34, 45 bytes differ
+00d782e0	00d6ef20	1	1	same	186	246	differs	equal	46676	46677	??0CQ_HangingTreeGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	first byte at 0, 139 bytes differ
+00e8b750	00e81f60	1	1	same	123	167	differs	equal	49404	49405	??0CV_FisticuffsClubScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	first byte at 3e, 43 bytes differ
+00ed7640	00ed4aa0	1	1	same	67	101	differs	equal	50153	50154	??0CV_SwordInTheStoneScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	first byte at 0, 47 bytes differ
+00f25ca0	00f25f60	gone at the head
+00f3e120	00f3e6b0	1	1	same	920	920	equal	equal	51524	51525	?BuildVertexAndPolyMaps@CTriangleStripifier2@@AAEXABV?$CArray@G@@AAV?$CArray@V?$CArray@J@@@@AAV?$CArray@V?$CArray@G@@@@@Z	

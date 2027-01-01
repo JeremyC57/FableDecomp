@@ -6,7 +6,7 @@ git show HEAD:rebuild/oracles/self_symbols.tsv > $O/self_symbols_head.tsv; git s
 python3 - $TB $B $KD/NOHOME_BOOK.tsv $L/kit_$K/extra/NOHOME_BOOK.tsv $NH <<'P'
 import sys,os
 g={tuple(l.split('\t')[1:3]) for l in open(sys.argv[1],encoding='utf-8') if l.startswith('delete\t')}; b=open(sys.argv[2],encoding='utf-8',newline='').read().split('\n')
-n=[l for l in b if tuple(l.split('\t')[:2]) not in g]; open(sys.argv[2],'w',encoding='utf-8',newline='').write('\n'.join(n)); print('lines out',len(b)-len(n),'of',len(g))
+n=[l for l in b if tuple(l.split('\t')[:2]) not in g]; n=n[:-1]+['\t'.join(l.rstrip('\n').split('\t')[1:4]) for l in open(sys.argv[1],encoding='utf-8') if l.startswith('add\t')]+n[-1:]; open(sys.argv[2],'w',encoding='utf-8',newline='').write('\n'.join(n)); print('lines now',len(n),'before',len(b),'deletes',len(g))
 p=next((x for x in sys.argv[3:5] if os.path.exists(x)),None)
 if p:
     a=open(p,encoding='utf-8').read().split('\n')[1:]; t=open(sys.argv[5],encoding='utf-8',newline='').read(); open(sys.argv[5],'w',encoding='utf-8',newline='').write(t.rstrip('\n')+'\n'+'\n'.join(x for x in a if x)+'\n'); print('booked',len([x for x in a if x]))

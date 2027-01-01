@@ -23,7 +23,6 @@ typedef CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc CSeaBodyDesc;
 '''
 T['00518c00']='''// std::__uninitialized_copy(CSeaBodyDesc* first, CSeaBodyDesc* last, CSeaBodyDesc* result, const __false_type&) -- copy a run of sea bodies (name and map list) into raw memory; returns the end of the copied run
 // Leaf: '''+L['00518c00']+'''
-// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00518C00, 142 bytes, `__fastcall`, `ret 8`.
 // Callers: _M_insert_overflow 0x0051C110 (twice) and CWorldMap::BuildStaticMapGenerationVisibilityInfo 0x00507070.
 // Calls: CCharString's copy constructor 0x0099EC30, malloc, memmove; the copy of Maps (vector<long>) is expanded.
@@ -34,7 +33,6 @@ T['00518c00']='''// std::__uninitialized_copy(CSeaBodyDesc* first, CSeaBodyDesc*
 '''
 T['00518c90']='''// std::__uninitialized_fill_n(CSeaBodyDesc* first, unsigned int n, const CSeaBodyDesc& x, const __false_type&) -- put n copies of a sea body (name and map list) into raw memory; returns the end of the run
 // Leaf: '''+L['00518c90']+'''
-// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00518C90, 140 bytes, `__fastcall`, `ret 8`.
 // Caller: _M_insert_overflow 0x0051C110.
 // Calls: CCharString's copy constructor 0x0099EC30, malloc, memmove; the copy of Maps (vector<long>) is expanded.

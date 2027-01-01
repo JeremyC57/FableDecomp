@@ -1,0 +1,14 @@
+kit	address	name	holders in the older set	holders among the same rows at this head
+C_ONE_LEFT1	00f25f90	??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z	-	-
+C_ONE_LEFT1	0041db84	?ShowErrorMessage@CManager@NUISystem@@QAEXJ@Z	-	-
+C_ONE_LEFT1	00704580	??4CCountedPointer@@QAEAAU0@ABU0@@Z	006f1410 007646c0 00828cd0 009ae6b0 00a46460 00aa8f40 00af6ed0 00b82330 00cbada0 00cfd6c0 00d6aea0	-
+C_ONE_LEFT1	012b1eb8	_kMinusPi	00c0b4c0 00c0b510 00c25ea0 00c25f00 00c38510 00c3a7d0 00c3a8f0 00c45940	-
+C_ONE_LEFT1	0128f604	_kPi	00c0b4c0 00c0b510 00c25ea0 00c25f00 00c38510 00c3a7d0 00c3a8f0 00c45940	-
+C_ONE_LEFT1	00ada7e0	??$__uninitialized_copy@PBVCBlockInfo@CVertexGroupBlockOptimiser@@PAV12@@std@@YIPAVCBlockInfo@CVertexGroupBlockOptimiser@@PBV12@0PAV12@ABU__false_type@0@@Z	00adb960	-
+C_ONE_LEFT1	004ba4e0	?push_back@CThingPointerList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004b1590 004b4aa0 004b4c50	-
+C_ONE_LEFT1	0082d2d0	?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingSimDefinition@@@@XZ	00512410 0065f056 0090c2d0	-
+C_ONE_LEFT1	00b836e0	?clear@?$CRetailList@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@@QAEXXZ	00b81cf0	-
+C_ONE_LEFT1	008ac970	??1CScriptThingVector@@QAE@XZ	-	-
+C_ONE_LEFT2	00453554	??0CDamageMap@@QAE@XZ	-	-
+C_ONE_LEFT2	004498c0	?GetPlayer@CPlayerManager@@QAEPAVCPlayer@@J@Z	0083c690	-
+rows compiled at this head: 28; rows that held a name in the older set: 28; at this head: 0

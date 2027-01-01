@@ -18,8 +18,9 @@ if 'write' not in sys.argv:
 A=[]; ok=True; READ=dict(l.rstrip('\n').split('\t') for l in open(S+'/keep/ED6/tests_read.tsv')) if os.path.exists(S+'/keep/ED6/tests_read.tsv') else {}   # address, what was seen when the tests were opened; a missing entry stops
 for s,(t,a,src,tst) in H.items():
     if not src and not tst: print(a,'no hit'); continue
-    miss=[ad(f) for f in src if not os.path.exists(D+'on/obj/%s.obj'%ad(f))]; hold=[ad(f) for f in src if ad(f) not in miss and s.encode() in open(D+'on/obj/%s.obj'%ad(f),'rb').read()]
-    print(a,t,'rows',len(src),'tests',len(tst),'no object',miss,'HOLD',hold); ok&=not miss and not hold
-    A.append('%s\tC_ONE_LEFT3: the text census greps `%s`, rows hit: %s; tests hit: %s (0x%s)\n'%(s,t,'%d, each compiled from the head of this kit, none defines or refers to this spelling'%len(src) if src else 'no rows',(READ[a] if tst else 'none'),a.upper()))
+    miss=[ad(f) for f in src if not os.path.exists(D+'on/obj/%s.obj'%ad(f))]; hold=[ad(f) for f in src if ad(f) not in miss and b'\0'+s.encode()+b'\0' in open(D+'on/obj/%s.obj'%ad(f),'rb').read()]; assert len(s)>8   # an entry of the symbol table
+    dr=[ad(f) for f in src if ad(f) not in miss+hold and s.encode() in open(D+'on/obj/%s.obj'%ad(f),'rb').read()]; assert all(b'/alternatename:??$' in open(D+'on/obj/%s.obj'%x,'rb').read().split(b'='+s.encode())[0][-700:] for x in dr),dr   # VC7.1 writes "template name = plain name" for a template function that the text only declares
+    print(a,t,'rows',len(src),'tests',len(tst),'no object',miss,'HOLD',hold,'directive',dr); ok&=not miss and not hold
+    A.append('%s\tC_ONE_LEFT3: the text census greps `%s`, rows hit: %s; tests hit: %s (0x%s)\n'%(s,t,'%d, each compiled from the head of this kit, none defines or refers to this spelling%s'%(len(src),'; in '+' '.join(dr)+' the compiler names it in a linker directive of its own, as the fallback for the template that the text only declares' if dr else '') if src else 'no rows',(READ[a] if tst else 'none'),a.upper()))
 if not ok: sys.exit('NOT PROVEN, nothing written')
 p=KD+'RESIDUAL_OK.tsv'; X=open(p,encoding='latin1').read(); have={l.split('\t')[0] for l in X.splitlines()}; n=[l for l in A if l.split('\t')[0] not in have]; open(p,'w',encoding='latin1').write(X.rstrip('\n')+'\n'+''.join(n)); print('lines added',len(n))

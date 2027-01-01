@@ -21,7 +21,7 @@ for a,T,ty in (('00518c00',SB,0),('00afe5c0',AL,0),('00518c90',SB,1),('00afe4b0'
     R1=[('words copied',L+'for (unsigned int q = 0; q < sizeof(*cur) / 4; ++q) ((long*)cur)[q] = ((const long*)&%s)[q]; return cur; }'%v),('returns the start',L+'std::_Construct(cur, %s); return %s; }'%(v,'first' if ty else 'result')),('one left out',L+'if (cur != %s + 1) std::_Construct(cur, %s); return cur; }'%('first' if ty else 'result',v))]
     for n,b in R1: V.append((a,n,o,h+'\n'+b))
 H('0051c110','tail always copied',OV,OV.replace('if(!atEnd)','if(true)'),C); H('0051c110','old ones stay',OV,OV.replace('_M_clear();',''),C); H('0051c110','one place less',OV,OV.replace('newStart+len)','newStart+len-1)'),C); H('0051c110','one more',OV,OV.replace('newFinish,fillLength,x','newFinish,fillLength+1,x'),C)
-H('0051c800','nothing when full',PB,PB.replace('{ std::vector<T>::push_back(x); }','{ if(this->size()<this->capacity()) std::vector<T>::push_back(x); }'),A); H('0051c800','pushed twice',PB,PB.replace('{ std::vector<T>::push_back(x); }','{ std::vector<T>::push_back(x); std::vector<T>::push_back(x); }'),A)
+H('0051c800','nothing when full',PB,PB.replace('{ std::vector<T>::push_back(x); }','{ if(this->_M_finish!=this->_M_end_of_storage._M_data) { std::_Construct(this->_M_finish,x); ++this->_M_finish; } }'),A); H('0051c800','pushed twice',PB,PB.replace('{ std::vector<T>::push_back(x); }','{ std::vector<T>::push_back(x); std::vector<T>::push_back(x); }'),A)
 H('00429cfb','not to the leftmost',IN,IN.replace('            while(node->_M_left!=0) node=node->_M_left;\n',''),M); H('00429cfb','one step up only',IN,IN.replace('while(node==parent','if(node==parent'),M)
 J1='        node = node->_M_right;\n        while (node->_M_left != 0)\n            node = node->_M_left;\n    } else {'; J2='        while (node == parent->_M_right) {\n            node = parent;\n            parent = parent->_M_parent;\n        }'
 H('0055e7f0 006e60f0 007334f0','not to the leftmost',J1,J1.replace('        while (node->_M_left != 0)\n            node = node->_M_left;\n',''),M)
@@ -44,6 +44,12 @@ CX('00c3dcd0',('empty list is an error','static_cast<CCodaListener*>(m_Listeners
 CX('00c3dde0',('no error told','        CODA.SetError(error);\n        ReleaseEnvironment','        ReleaseEnvironment'),('stays in the free list','    if (m_nMaxEnvironments > 0)\n        m_Environments.RemoveFree();\n',''))
 CX('00c3df10',('not kept','    m_EAX = pEAX;\n',''),('not deleted','        delete pEAX;\n',''),('the other answer','new CCodaEAX(m_pSal->','new CCodaEAX(!m_pSal->'))
 CX('00c3dfd0',('3D before 2D','m_nMax2DSources=pcResources->n2DSources;\n        m_nMax3DSources=pcResources->n3DSources;','m_nMax2DSources=pcResources->n3DSources;\n        m_nMax3DSources=pcResources->n2DSources;'),('no end without a block','        if(!m_ListenerMem)return false;\n',''),('one environment less','sizeof(CCodaEnvironment),m_nMaxEnvironments)','sizeof(CCodaEnvironment),m_nMaxEnvironments-1)'),('EAX stays','    m_EAX=0;\n    return true;','    return true;'),('no error told','        CODA.SetError(nError);\n',''))
+H('00c3cea0','the reverb stays','():m_pReverb(0){}','(){}','engine/CodaEnvironment.h')
+H('00c3cea0','another value','():m_pReverb(0){}','():m_pReverb((CSalReverb*)1){}','engine/CodaEnvironment.h')
+H('00c3cea0','the word before it too','():m_pReverb(0){}','():m_pReverb(0){ ((unsigned long*)this)[0x1E] = 0; }','engine/CodaEnvironment.h')
+h_=open(os.environ['S']+'/lanes/ED2/snap/rebuild/include/engine/CCoda3DSource.h',encoding='latin1').read(); i_=h_.index('#ifndef FABLE_RETAIL_CCODA3DSOURCE_IMPLICIT_CTOR'); j_=h_.index('CCoda3DSource() {}',i_)+18; o_=h_[i_:j_]   # the unit lets the compiler make this constructor: the variant declares one
+for n_,b_ in (('the class writes a member','0x100'),('the last byte','0x1DB'),('behind the object','0x1DC')): H('00c3d970',n_,o_,'#if 1\n CCoda3DSource() { ((unsigned char*)this)[%s] = 0; }'%b_,'engine/CCoda3DSource.h')
+V=[v for v in V if v[0]!='00429cfb']
 V=[v for v in V if not os.environ.get('ONLY') or v[0] in os.environ['ONLY'].split()]
 I=os.environ['S']+'/lanes/ED2/snap/rebuild/include/'
 for v in V:

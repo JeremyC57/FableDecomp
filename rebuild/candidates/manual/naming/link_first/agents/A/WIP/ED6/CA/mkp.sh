@@ -1,0 +1,3 @@
+# mkp.sh : kit_C_CARRAY_1/edits.patch = w/CARRAY1/rebuild against the clean worktree
+. /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/keep/ED6/e.sh; D=$S/lanes/ED2/kit_C_CARRAY_1; bash $S/keep/ED2/restore.sh > /dev/null; [ -z "$(git -C $W status --porcelain)" ] || { echo NOT CLEAN; git -C $W status --short | head; exit 1; }
+rm -f $D/edits.patch; (cd w/CARRAY1; find rebuild -type f) | sort | while read f; do git -C $W diff --no-index --no-color $f $N/w/CARRAY1/$f | sed -e "s#^diff --git .*#diff --git a/$f b/$f#" -e "s#^+++ .*#+++ b/$f#" -e '/^index /d' >> $D/edits.patch; done; git -C $W apply --check $D/edits.patch && echo "$(grep -c '^diff' $D/edits.patch) files, $(wc -l < $D/edits.patch) lines"

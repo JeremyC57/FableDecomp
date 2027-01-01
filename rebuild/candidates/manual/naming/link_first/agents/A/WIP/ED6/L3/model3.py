@@ -10,7 +10,7 @@ F_='01215080 0121508b 01215096 012150a1'.split(); C_='00c33100 00c3cea0 00c3d970
 # the rows that joined after the trial of step 6b and after the first build: what their edit is, and why HEAD's test stays
 E={'01215000':'only a comment moves: the #include of the parent stands alone on its line','0088a410':'FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY: unused helper copies go','0088a440':'FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY: unused helper copies go','0088a700':'FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY: unused helper copies go'}
 E.update({a:'the Leaf line has the name of the function in place of a compiler number' for a in F_}); E.update({a:U for a in C_})
-p=S+'/lanes/ED2/kit_C_ONE_LEFT3/MODEL.tsv'; L=open(p).read().splitlines(); n=0
+p=S+'/lanes/ED2/kit_C_ONE_LEFT3/MODEL.tsv'; L=open(p).read().splitlines(); L=[x.replace('\tthe shared class in place of the local one;','\tonly a comment changes;') if x.startswith('0045702e') else x for x in L]; n=0
 for i,l in enumerate(L):
     a=l.split('\t')[0]
     if a in E: L[i]='%s\t%s; no name of the row changes'%(a,E[a]); n+=1

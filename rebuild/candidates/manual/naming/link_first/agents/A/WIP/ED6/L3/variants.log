@@ -1,97 +1,96 @@
-89 variants
-0051c800 2   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\var\rebuild\include\engine\CStaticMapGenerationVisibiilityInfo.h(23) : see reference to class template instantiation 'CArray<T>' being compiled
-        with
-        [
-            T=CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc
-        ]
-
-
-00c3d090 no callback FAIL with object 
-00c3dde0 no error told FAIL with object 
-00c3dfd0 no error told FAIL with object 
-00c3d090 callback first FAIL with object 
-00c3dcd0 not released FAIL with object 
-00c3df10 not deleted FAIL with object 
-00c3dfd0 no end without a block FAIL with object 
-0055e7f0 not to the leftmost FAIL with object 
-006e60f0 not to the leftmost FAIL with object 
-007334f0 not to the leftmost FAIL with object 
-00c3da00 true after an error FAIL with object 
-00c3da00 this instead of CODA FAIL with object 
-00c3d090 last error FAIL with object 
-00c3dde0 stays in the free list FAIL with object 
-00c3df10 not kept FAIL with object 
-00c3dfd0 EAX stays FAIL with object 
-00c3dcd0 not added FAIL with object 
-00429cfb one step up only FAIL with object 
-00429cfb not to the leftmost FAIL with object 
-0051c800 nothing when full LINK_FAIL alone <<<<
-0051c800 pushed twice FAIL with object 
-0051c110 one more FAIL with object 
-0051c110 one place less FAIL with object 
-0051c110 old ones stay FAIL with object 
-0051c110 tail always copied FAIL with object 
-00c3db80 a 2D source FAIL with object 
-00c3da00 another bit FAIL with object 
-00c3da60 another error FAIL with object 
-00c3db80 both kinds needed FAIL with object 
-00c3da60 added when released FAIL with object 
-00c3da60 always from the list FAIL with object 
-00c3db80 2D list FAIL with object 
-00c3dfd0 3D before 2D FAIL with object 
-00c3df10 the other answer FAIL with object 
-00c3dfd0 one environment less FAIL with object 
-00c3dcd0 empty list is an error FAIL with object 
-00518c00 words copied FAIL with object 
-00afe5c0 words copied FAIL with object 
-00518c90 words copied FAIL with object 
-00afe4b0 words copied FAIL with object 
-0055e7f0 needs two scores FAIL with object 
-006e60f0 next one afterwards FAIL with object 
-007334f0 one timer FAIL with object 
-00477428 room for one more FAIL with object 
-004773f1 base from itself FAIL with object 
-006d6870 high and low changed FAIL with object 
-00911d90 height counts FAIL with object 
-0093e090 every 6 frames FAIL with object 
-009357f0 five seconds FAIL with object 
-00518c00 returns the start FAIL with object 
-00afe5c0 returns the start FAIL with object 
-00518c90 returns the start FAIL with object 
-00afe4b0 returns the start FAIL with object 
-0055e7f0 only the first activity FAIL with object 
-006e60f0 updated twice FAIL with object 
-007334f0 chain position -999 FAIL with object 
-00477428 end is the start FAIL with object 
-004773f1 spacing from itself FAIL with object 
-006d6870 the held definition FAIL with object 
-00911d90 8 is near FAIL with object 
-0093e090 multiple of six FAIL with object 
-009357f0 6 s is too long FAIL with object 
-00518c00 one left out FAIL with object 
-00afe5c0 one left out FAIL with object 
-00518c90 one left out FAIL with object 
-00afe4b0 one left out FAIL with object 
-0055e7f0 the other way FAIL with object 
-007334f0 not blocking left out FAIL with object 
-00477428 copies the whole room FAIL with object 
-004773f1 objects from itself FAIL with object 
-006d6870 not held FAIL with object 
-00911d90 from another place FAIL with object 
-0093e090 low word only FAIL with object 
-009357f0 height does not count FAIL with object 
-007334f0 not ready FAIL with object 
-00911d90 walks FAIL with object 
-0093e090 frame not written down FAIL with object 
-009357f0 2.3 FAIL with object 
-007334f0 another counter FAIL with object 
-00911d90 no end FAIL with object 
-0093e090 prong always FAIL with object 
-009357f0 a dead hero is near FAIL with object 
-00911d90 waits for 3 FAIL with object 
-0093e090 2 is an end FAIL with object 
-009357f0 without sight FAIL with object 
-00911d90 goes without a place FAIL with object 
-0093e090 no enemy FAIL with object 
-009357f0 one action too many FAIL with object 
-0093e090 true at the end FAIL with object 
+004773f1	base from itself	FAIL with object
+004773f1	objects from itself	FAIL with object
+004773f1	spacing from itself	FAIL with object
+00477428	copies the whole room	FAIL with object
+00477428	end is the start	FAIL with object
+00477428	room for one more	FAIL with object
+00518c00	one left out	FAIL with object
+00518c00	returns the start	FAIL with object
+00518c00	words copied	FAIL with object
+00518c90	one left out	FAIL with object
+00518c90	returns the start	FAIL with object
+00518c90	words copied	FAIL with object
+0051c110	old ones stay	FAIL with object
+0051c110	one more	FAIL with object
+0051c110	one place less	FAIL with object
+0051c110	tail always copied	FAIL with object
+0051c800	nothing when full	FAIL with object
+0051c800	pushed twice	FAIL with object
+0055e7f0	needs two scores	FAIL with object
+0055e7f0	not to the leftmost	FAIL with object
+0055e7f0	only the first activity	FAIL with object
+0055e7f0	the other way	FAIL with object
+006d6870	high and low changed	FAIL with object
+006d6870	not held	FAIL with object
+006d6870	the held definition	FAIL with object
+006e60f0	next one afterwards	FAIL with object
+006e60f0	not to the leftmost	FAIL with object
+006e60f0	updated twice	FAIL with object
+007334f0	another counter	FAIL with object
+007334f0	chain position -999	FAIL with object
+007334f0	not blocking left out	FAIL with object
+007334f0	not ready	FAIL with object
+007334f0	not to the leftmost	FAIL with object
+007334f0	one timer	FAIL with object
+00911d90	8 is near	FAIL with object
+00911d90	from another place	FAIL with object
+00911d90	goes without a place	FAIL with object
+00911d90	height counts	FAIL with object
+00911d90	no end	FAIL with object
+00911d90	waits for 3	FAIL with object
+00911d90	walks	FAIL with object
+009357f0	2.3	FAIL with object
+009357f0	6 s is too long	FAIL with object
+009357f0	a dead hero is near	FAIL with object
+009357f0	five seconds	FAIL with object
+009357f0	height does not count	FAIL with object
+009357f0	one action too many	FAIL with object
+009357f0	without sight	FAIL with object
+0093e090	2 is an end	FAIL with object
+0093e090	every 6 frames	FAIL with object
+0093e090	frame not written down	FAIL with object
+0093e090	low word only	FAIL with object
+0093e090	multiple of six	FAIL with object
+0093e090	no enemy	FAIL with object
+0093e090	prong always	FAIL with object
+0093e090	true at the end	FAIL with object
+00afe4b0	one left out	FAIL with object
+00afe4b0	returns the start	FAIL with object
+00afe4b0	words copied	FAIL with object
+00afe5c0	one left out	FAIL with object
+00afe5c0	returns the start	FAIL with object
+00afe5c0	words copied	FAIL with object
+00c3cea0	another value	FAIL with object
+00c3cea0	the reverb stays	FAIL with object
+00c3cea0	the word before it too	FAIL with object
+00c3d090	callback first	FAIL with object
+00c3d090	last error	FAIL with object
+00c3d090	no callback	FAIL with object
+00c3d970	behind the object	FAIL with object
+00c3d970	the class writes a member	FAIL with object
+00c3d970	the last byte	FAIL with object
+00c3da00	another bit	FAIL with object
+00c3da00	this instead of CODA	FAIL with object
+00c3da00	true after an error	FAIL with object
+00c3da60	added when released	FAIL with object
+00c3da60	always from the list	FAIL with object
+00c3da60	another error	FAIL with object
+00c3db80	2D list	FAIL with object
+00c3db80	a 2D source	FAIL with object
+00c3db80	both kinds needed	FAIL with object
+00c3dcd0	empty list is an error	FAIL with object
+00c3dcd0	not added	FAIL with object
+00c3dcd0	not released	FAIL with object
+00c3dde0	no error told	FAIL with object
+00c3dde0	stays in the free list	FAIL with object
+00c3df10	not deleted	FAIL with object
+00c3df10	not kept	FAIL with object
+00c3df10	the other answer	FAIL with object
+00c3dfd0	3D before 2D	FAIL with object
+00c3dfd0	EAX stays	FAIL with object
+00c3dfd0	no end without a block	FAIL with object
+00c3dfd0	no error told	FAIL with object
+00c3dfd0	one environment less	FAIL with object
+01215020	empty list is an error	FAIL with object
+01215020	not released	FAIL with object
+01215020	not added	FAIL with object

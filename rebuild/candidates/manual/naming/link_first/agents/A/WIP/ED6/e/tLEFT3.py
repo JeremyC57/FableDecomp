@@ -9,6 +9,9 @@ static Node* Range(int low, int high, Node* parent) { if (low >= high) return 0;
 static void Tree() { g_head.parent = Range(0, g_size, &g_head); g_head.left = g_size ? g_list[0] : &g_head; g_head.right = g_size ? g_list[g_size - 1] : &g_head; }
 static void Nodes(int n) { g_size = n; for (int i = 0; i < n; ++i) { memset(g_nodes + i, 0x55, sizeof(Node)); g_list[i] = g_nodes + i; } Tree(); }
 '''
+T_=T
+def T(a,*q,**k):
+    if a!='00429cfb': T_(a,*q,**k)      # left the kit; its test waits here
 T('00429cfb','_Rb_tree_iterator::operator++ over map<unsigned long, NUISystem::CUIState>','The iterator goes to the next node in order and behind the last one to the head; it returns itself.','@Row@4',{},TREE+'''extern "C" void* __fastcall Row(Node** self);
 int main()
 {
@@ -363,3 +366,24 @@ int main()
 for a in ('0088a410','0088a440'):
     t=head(a); q='using NEnvironmentInternal::CEnvironmentThemeSetDay;\n'; nl='\r\n' if '\r\n' in t else '\n'; q=q.replace('\n',nl); assert t.count(q)==1
     write(a,t.replace(q,q+nl+'// The row calls the copy constructor of its themes, 0x008899C0.'+nl+'template std::vector<CBlendedEnvironmentTheme>::vector(const std::vector<CBlendedEnvironmentTheme>&);'+nl))
+# ---- two constructors that stand in the unit of CodaContext.cpp too (thin rows with HEAD's text)
+def leaf(a): return next(l.split()[2] for l in open((glob.glob(P+'/rebuild/src/compiled/*/*/*_%s.cpp'%a) or glob.glob(os.environ['S']+'/wt_ed2/rebuild/src/compiled/*/*/*_%s.cpp'%a))[0],encoding='latin1') if l.startswith('// Leaf:'))
+def CTOR(a,name,say,table,size,letter,checks):
+    T(a,name,say,'@Row@4',CODA_,CODAH+'''#pragma comment(linker, "/alternatename:_g_class=%s")
+extern "C" void* const g_class[]; extern "C" void* __fastcall Row(void* self);
+int main()
+{
+    g_size = 0x%X; Reset(); Want('%s'); WANT(Row(g_new) == g_new); WANT(AsWanted()); WANT(At<const void*>(g_new, 0) == g_class);   // the base once, then the class's own table
+    for (int i = -8; i < (int)g_size + 64; ++i) { unsigned char wanted = i < 0 || i >= (int)g_size ? 0x5A : 0x33; if (i < 4 && i >= 0) continue; %sWANT((unsigned char)g_new[i] == wanted); }   // what the base left stays, nothing behind the object is touched
+    Reset(); g_break = 1; int caught = 0; __try { Row(g_new); } __except (1) { ++caught; } WANT(caught == 1); WANT(At<unsigned long>(g_new, 0) == 0x5A5A5A5A);   // the base fails: no table
+'''%(table,size,letter,checks))
+CTOR('00c3cea0','CCodaEnvironment::CCodaEnvironment','The object base is built first, then the class table is stored and the last member (the reverb, +0x7C) is 0; everything else stays.','??_7CCodaEnvironment@@6B@',0x80,'o','if (i >= 0x7C && i < 0x80) wanted = 0; ')
+CTOR('00c3d970','CCoda3DSource::CCoda3DSource','The source base is built first, then the class table is stored; everything else stays.','??_7CCoda3DSource@@6B@',0x1DC,'s','')
+# ---- the unwind row 0x01215020 of CreateListener: HEAD's test runs the row's own object, which is the whole unit of CodaContext.cpp now; what the other functions name ends in Never
+def unwind20():
+    a='01215020'; t=head(a); u=[s for s in undefined(P+'/on/obj/00c3dcd0.obj') if s!='__fltused' and s not in CRT]
+    bound=set(re.findall(r'/alternatename:([^=\n]+)=',t)); new=sorted(s for s in u if s not in bound); q='#pragma comment(linker, "/alternatename:??1CCodaListener@@UAE@XZ=_Never")\n'; assert t.count(q)==1
+    z='CHECK(Run(1) == 0 && std::strcmp(g_log, "G") == 0);'; assert t.count(z)==1; t=t.replace(z,z+' CHECK(g_error == 0);')   # an empty list is no error
+    write(a,t.replace(q,q+''.join('#pragma comment(linker, "/alternatename:%s=_Never")\n'%s for s in new))); print('01215020: %d names more end in Never; bound before but not open now: %s'%(len(new),sorted(bound-set(u))))
+import re
+unwind20()

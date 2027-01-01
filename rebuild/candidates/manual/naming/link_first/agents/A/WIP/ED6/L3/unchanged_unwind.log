@@ -1,0 +1,74 @@
+== 01214fe0  file unchanged by the kit: yes  flags of the catalog on top of the base: /EHsc
+grade DIFFER(282v21) flags /O2 /Oy /W3 /EHsc
+# pk_all leaf ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z source_a=False 
+  NOADDR  NOADDR  -  -  pickany  5  leaf=n reach=n ??2CCodaObjectBase@@SAPAXI@Z
+  EQ  EQ  00c33100  b,c  pickany  5  leaf=n reach=n ??3CCodaObjectBase@@SAXPAX@Z
+  EQ  EQ  00c3d090  b  pickany  35  leaf=n reach=n ?SetError@CCodaContext@@QAEXH@Z
+  NOADDR  NOADDR  -  -  pickany  18  leaf=n reach=n ?Get2D@CCodaSource@@QBEPAVCCoda2DSource@@XZ
+  NOADDR  NOADDR  -  -  static  11  leaf=n reach=n $L832
+  NOADDR  NOADDR  -  -  static  10  leaf=y reach=y __ehhandler$?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z
+# old checker (pickany_vs_retail.py)
+EQ  00c33100 5 ??3CCodaObjectBase@@SAXPAX@Z 
+EQ  00c3d090 35 ?SetError@CCodaContext@@QAEXH@Z 
+EQ  00c3da60 282 ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z
+
+== 01215020  file unchanged by the kit: yes  flags of the catalog on top of the base: /EHsc
+grade DIFFER(260v11) flags /O2 /Oy /W3 /EHsc
+# pk_all leaf ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ source_a=False 
+  NOADDR  NOADDR  -  -  pickany  5  leaf=n reach=n ??2CCodaObjectBase@@SAPAXI@Z
+  EQ  EQ  00c33100  b,c  pickany  5  leaf=n reach=n ??3CCodaObjectBase@@SAXPAX@Z
+  NOADDR  NOADDR  -  -  pickany  5  leaf=n reach=n ??_UCCodaObjectBase@@SAPAXI@Z
+  EQ  EQ  00c33110  b,c  pickany  5  leaf=n reach=n ??_VCCodaObjectBase@@SAXPAX@Z
+  EQ  EQ  00c3d090  b  pickany  35  leaf=n reach=n ?SetError@CCodaContext@@QAEXH@Z
+  NOADDR  NOADDR  -  -  pickany  3  leaf=n reach=n ??0CCodaVector@@QAE@XZ
+  EQ  EQ  00c3ce50  b,c  pickany  25  leaf=n reach=n ??0CCodaListener@@QAE@XZ
+  NOADDR  NOADDR  -  -  static  11  leaf=n reach=n $L684
+  NOADDR  NOADDR  -  -  static  10  leaf=y reach=y __ehhandler$?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+  NOADDR  NOADDR  -  -  strong  135  leaf=n reach=n ?CreateListeners@?A0x800fe2d1@@YAPAVCCodaListener@@I@Z
+  NOADDR  NOADDR  -  -  static  11  leaf=n reach=n $L742
+  NOADDR  NOADDR  -  -  static  10  leaf=n reach=n __ehhandler$?CreateListeners@?A0x800fe2d1@@YAPAVCCodaListener@@I@Z
+  EQ  EQ  00c3d9a0  c  pickany  84  leaf=n reach=n ??_ECCodaListener@@UAEPAXI@Z
+# old checker (pickany_vs_retail.py)
+EQ  00c33100 5 ??3CCodaObjectBase@@SAXPAX@Z 
+EQ  00c33110 5 ??_VCCodaObjectBase@@SAXPAX@Z 
+EQ  00c3d090 35 ?SetError@CCodaContext@@QAEXH@Z 
+EQ  00c3ce50 25 ??0CCodaListener@@QAE@XZ 
+EQ  00c3dcd0 260 ?CreateListener@CCodaContext@@QAEPAVCCodaListener@@XZ
+
+== 01215040  file unchanged by the kit: yes  flags of the catalog on top of the base: /EHsc
+grade DIFFER(291v11) flags /O2 /Oy /W3 /EHsc
+# pk_all leaf ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ source_a=False 
+  NOADDR  NOADDR  -  -  pickany  5  leaf=n reach=n ??2CCodaObjectBase@@SAPAXI@Z
+  EQ  EQ  00c33100  b,c  pickany  5  leaf=n reach=n ??3CCodaObjectBase@@SAXPAX@Z
+  NOADDR  NOADDR  -  -  pickany  5  leaf=n reach=n ??_UCCodaObjectBase@@SAPAXI@Z
+  EQ  EQ  00c33110  b,c  pickany  5  leaf=n reach=n ??_VCCodaObjectBase@@SAXPAX@Z
+  EQ  EQ  00c3cea0  b,c  pickany  25  leaf=n reach=n ??0CCodaEnvironment@@QAE@XZ
+  EQ  EQ  00c3d090  b  pickany  35  leaf=n reach=n ?SetError@CCodaContext@@QAEXH@Z
+  NOADDR  NOADDR  -  -  static  11  leaf=n reach=n $L614
+  NOADDR  NOADDR  -  -  static  10  leaf=y reach=y __ehhandler$?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ
+  NOADDR  NOADDR  -  -  strong  138  leaf=n reach=n ?MakeArray@?A0x382a45e7@@YAPAVCCodaEnvironment@@I@Z
+  NOADDR  NOADDR  -  -  static  11  leaf=n reach=n $L652
+  NOADDR  NOADDR  -  -  static  10  leaf=n reach=n __ehhandler$?MakeArray@?A0x382a45e7@@YAPAVCCodaEnvironment@@I@Z
+  EQ  EQ  00c3d0f0  b,c  pickany  87  leaf=n reach=n ??_ECCodaEnvironment@@UAEPAXI@Z
+# old checker (pickany_vs_retail.py)
+EQ  00c33100 5 ??3CCodaObjectBase@@SAXPAX@Z 
+EQ  00c33110 5 ??_VCCodaObjectBase@@SAXPAX@Z 
+EQ  00c3cea0 25 ??0CCodaEnvironment@@QAE@XZ 
+EQ  00c3d090 35 ?SetError@CCodaContext@@QAEXH@Z 
+EQ  00c3dde0 291 ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ 
+EQ  00c3d0f0 87 ??_ECCodaEnvironment@@UAEPAXI@Z
+
+== 01215060  file unchanged by the kit: yes  flags of the catalog on top of the base: /EHsc
+grade DIFFER(188v11) flags /O2 /Oy /W3 /EHsc
+# pk_all leaf ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ source_a=False 
+  NOADDR  NOADDR  -  -  pickany  5  leaf=n reach=n ??2CCodaObjectBase@@SAPAXI@Z
+  EQ  EQ  00c33100  b,c  pickany  5  leaf=n reach=n ??3CCodaObjectBase@@SAXPAX@Z
+  EQ  EQ  00c3d090  b  pickany  35  leaf=n reach=n ?SetError@CCodaContext@@QAEXH@Z
+  NOADDR  NOADDR  -  -  static  11  leaf=n reach=n $L1335
+  NOADDR  NOADDR  -  -  static  10  leaf=y reach=y __ehhandler$?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+# old checker (pickany_vs_retail.py)
+EQ  00c33100 5 ??3CCodaObjectBase@@SAXPAX@Z 
+EQ  00c3d090 35 ?SetError@CCodaContext@@QAEXH@Z 
+EQ  00c3df10 188 ?CreateEAX@CCodaContext@@QAEPAVCCodaEAX@@XZ
+
+OUTSIDE END

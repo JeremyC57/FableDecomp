@@ -38,9 +38,9 @@ class Ob:
                     if sc not in seen: seen[sc]=k; q.append(sc)
         return seen
     def name(s,k): return next((n for n,(sc,v,c) in s.fn.items() if sc==k),s.sec[k][0]+' '+next((n for n,v,sc,c in s.sy.values() if sc==k and c==2),''))
-def compare(o,f,home):
+def compare(o,f,home,seen=()):
     """(state, text): state equal / differs / unknown target"""
-    d,R,sc,v=o.code(f); h=int(home,16); m=rd(h,len(d)); mk=set(); bad=[]; unk=[]
+    d,R,sc,v=o.code(f); h=int(home,16); m=rd(h,len(d)); mk=set(); bad=[]; unk=[]; alias=[]
     for p,(n,w,s2,c),t in R:
         if p+4>len(d): continue
         mk|=set(range(p,p+4)); x=struct.unpack_from('<I',m,p)[0]; ad=struct.unpack_from('<I',d,p)[0]; to=(h+p+4+x-ad if t==20 else x-ad)&0xffffffff; z='%08x'%to; k=ah(n)
@@ -54,12 +54,15 @@ def compare(o,f,home):
             if rd(to,len(q))==q: continue
             bad.append('%x: data %s has other content at %s'%(p,n[:60],z)); continue
         if n.startswith(('__real','??_C@')): unk.append('%x %s at %s'%(p,n[:60],z)); continue
+        if n.startswith('__ehhandler$'): continue            # the handler thunk of this function; its funclets are followed for 'used'
+        if k in o.fn and not T.get(k) and o.fn[k][0]!=sc and (k,z) not in seen and len(rd(to,len(o.code(k)[0])))==len(o.code(k)[0]):   # a name without an address, defined in this object: its code against the function that Fable.exe calls here
+            if compare(o,k,z,seen+((f,home),(k,z)))[0]=='equal': alias.append('%s = %s'%(n[:80],z)); continue
         (bad if T.get(k) else unk).append('%x: %s%s, Fable.exe %s %s'%(p,n[:110],' ('+'/'.join(sorted(T[k])[:2])+')' if T.get(k) else ' (no address)',z,(sorted(BY.get(z,['-']))[0])[:110]))
     df=[i for i in range(len(d)) if i not in mk and (i>=len(m) or d[i]!=m[i])]
     if df: return 'differs','first byte at %x, %d bytes differ'%(df[0],len(df))
     if bad: return 'differs','targets: '+' ; '.join(bad)
     if unk: return 'unknown','; '.join(unk)
-    return 'equal',''
+    return 'equal',('equal under another name: '+' ; '.join(alias) if alias else '')
 if __name__=='__main__':
     R=list(csv.DictReader(open(S+'/research/RS4/COPIES_CAUSES.tsv',encoding='latin1'),delimiter='\t',quoting=csv.QUOTE_NONE)); E6=set(open(K7+'used/ed6_rows.txt').read().split())
     U=[r for r in R if r['used_in_the_object']!='no' and r['behaviour']!='same' and r['row_with_the_copy'] not in E6 and r['retail_address']!='006e7b80']; out=[('home','row','function_RS4','RS4_behaviour','RS4_used','name_now','state','used_now','chain','copy_size','detail','RS4_proof')]; O={}
@@ -69,7 +72,9 @@ if __name__=='__main__':
         if a not in O: O={a:Ob(p)}
         o=O[a]; n=f if f in o.fn else next((x for x in BY.get(h,()) if x in o.fn),None)
         if not n: out.append(b+['','gone','','','','',(r.get('proof') or '')[:200]]); continue
-        own=LEAF.get(a); st,tx=compare(o,n,h); us='no own function'; ch=''
+        own=LEAF.get(a)
+        if own not in o.fn: own=next((x for x,(k,v,c) in o.fn.items() if c==2 and len(o.code(x)[0])>=5 and compare(o,x,a)[0]!='differs'),None)
+        st,tx=compare(o,n,h); us='no own function'; ch=''
         if own in o.fn:
             s=o.reach(own); k=o.fn[n][0]; us='no'
             if k in s:

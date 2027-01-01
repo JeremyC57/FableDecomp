@@ -1,0 +1,2 @@
+# go.sh DIR u|p [-X +X ..] : make, compile, compare
+. /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/keep/ED6/e.sh; K=$S/keep/ED6; d=$1; rm -rf w/$d; mkdir -p w/$d; shift; python3 $K/UI/t.py w/$d "$@"; bash $K/L1/tc.sh w/$d; python3 $K/L3/own.py w/$d -v > w/$d/own.txt; echo "== $d $*: $(grep -c 'EQUAL targets ok' w/$d/own.txt) equal, not:"; grep -v "EQUAL targets ok" w/$d/own.txt | cut -c1-190

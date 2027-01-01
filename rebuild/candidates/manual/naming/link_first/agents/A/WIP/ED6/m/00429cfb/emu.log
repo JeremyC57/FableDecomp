@@ -1,0 +1,26 @@
+runs 296 over 24 trees: different 0; the home goes to the next node in order, or to the header behind the last one, in 296
+from the header (no valid use): different 0 of 24
+instructions of the copy reached 30 of 30
+  mistake at +4 offset 4 for c   found in 296 runs
+  mistake at +4 offset 8 for c   found in 189 runs
+  mistake at +9 je turned        found in 296 runs
+  mistake at +b offset 4 for 8   found in 135 runs
+  mistake at +b offset c for 8   found in 81 runs
+  mistake at +10 je turned        found in 135 runs
+  mistake at +14 offset 4 for 8   found in 58 runs
+  mistake at +14 offset c for 8   found in 34 runs
+  mistake at +19 jne turned       found in 58 runs
+  mistake at +1f offset 8 for 4   found in 161 runs
+  mistake at +1f offset c for 4   found in 161 runs
+  mistake at +22 offset 4 for c   found in 76 runs
+  mistake at +22 offset 8 for c   found in 155 runs
+  mistake at +25 jne turned       found in 155 runs
+  mistake at +29 offset 8 for 4   found in 80 runs
+  mistake at +29 offset c for 4   found in 76 runs
+  mistake at +2c offset 4 for c   found in 50 runs
+  mistake at +2c offset 8 for c   found in 72 runs
+  mistake at +2f je turned        found in 76 runs
+  mistake at +31 offset 4 for c   found in 155 runs
+  mistake at +31 offset 8 for c   found in 4 runs
+  mistake at +34 je turned        found in 161 runs
+mistakes found 22 of 22

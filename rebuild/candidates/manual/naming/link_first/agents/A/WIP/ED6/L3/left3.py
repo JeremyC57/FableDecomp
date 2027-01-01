@@ -27,6 +27,13 @@ v='checked, nothing to cure: '
 R+=[('00ab3b10','00a5e900',sym(N+'w/q2/on/obj','00ab3b10','??$_Destroy@VCStreamInfo'),'same',v+'32 bytes against 12 in other rows is the same text with ~CVertexStreamFormat in place. With the destructor declared only it gets 12 bytes, but then the right 55-byte __destroy_aux 0x00A5E900 and the right ~CVertexStreamFormat 0x00A5E650 go (the same holds for 0x00AB4690)'),
  ('00af5090','00440260',sym(N+'w/q2/on/obj','00af5090','??$__copy_ptrs@PAVCEnginePrimitiveHandle'),'same',v+'28 bytes that call the right 129-byte __copy 0x00440260 (the same in 0x00AF5430)'),
  ('004a3740','00440260','__copy<CEnginePrimitiveHandle*>, 47 bytes','same',v+'the form with a raw copy of the word at +4 came from an old local class of this row; its text at this head has it no more')]
+op=sym(N+'w/u0/on/obj','005ff190','??E?$_Rb_tree_iterator','CUIState')
+R+=[('00429cfb','00429cfb',op,'?Fixup@T@@QAEPAU1@XZ','was in C_ONE_LEFT3 and left it: with its right name it is the home of this function, and the own function of 0x005FF190 reaches a 62-byte copy of it through operator[] and insert_unique. That copy is only another form, no fault: in the emulator it does the same as Fable.exe in 296 of 296 runs over 24 trees, all 22 mistakes put into it are found (logs/emu_increment.py, .log). The other members of the chain were not run. Next kit: C_UISTATE_1, the whole chain of map<unsigned long, NUISystem::CUIState>. Text and test are ready (keep/ED6: L3, e/tLEFT3.py, e/vLEFT3.py)'),
+ ('00429cfb','004292c0','?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z','_Helper','second name of the address in the text of 0x00429CFB; waits for it')]
+c='??0COpinionSet@@QAE@ABV0@@Z'; ca='??0?$CArray@M@@QAE@ABV0@@Z'
+R+=[('0067bf90','0067bf90',c,'same','no row yet. 19 bytes, calls 0x00477428, nothing calls or stores it. The choice between this address and 0x0067BCA0 is inferred (README of C_ONE_LEFT3, Names). Its table line comes with C_ONE_LEFT3'),
+ ('0067bca0','0067bca0',ca,'same','no row and no table line yet. The other function of the same 19 bytes; by the same inference CArray<float>\'s copy constructor'),
+ ('0045702e','0067bf90',c,'same','comments only: engine/CTCCreatureOpinionOfHero.h (two lines at FABLE_RETAIL_COPINIONSET_COPY_DECL_ONLY) and engine/CReactionMatch_Sphere.h (one line) give 0x00477428 for this constructor; that is vector<float>\'s, which it calls')]
 KD=S+'/codex_review/kits/C_ONE_LEFT3/'; p=KD+'LEFT.tsv'
 f=lambda Q:''.join('\t'.join(q)+'\n' for q in Q)
 open(K+'LEFTOVERS3.tsv','w').write('owner\ttarget\tX\tP\treason\n'+f(R))

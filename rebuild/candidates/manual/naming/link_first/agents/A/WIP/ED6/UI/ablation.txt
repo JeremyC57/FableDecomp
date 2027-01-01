@@ -1,0 +1,26 @@
+the text: own 4176 EQUAL targets ok; copies not equal: -
+without FABLE_RETAIL_COMPONENT_COUNTED_POINTER_OWNERS_PASS32: own 4176 EQUAL targets ok; copies not equal: 004291de(53,used1) 00429c15(78,used0) 00429c53(53,used0)
+without FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY: own 4176 EQUAL targets ok; copies not equal: 004294e2(64,used3)
+without FABLE_RETAIL_QUEST_UI_SIZE_OWNERS_PASS33: own 4176 EQUAL targets ok; copies not equal: 00429c6f(103,used1)
+without FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27: own 4176 EQUAL targets ok; copies not equal: 004292c0(54,used2)
+without FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE: own NO OBJECT (compiler error or hang); copies not equal: -
+without FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22: own 4288 DIFFERS other targets; copies not equal: 00618de0(81,used0)
+without FABLE_RETAIL_STLP_CUISTATE_MAP_OWNERS_PASS28: own 4176 EQUAL targets ok; copies not equal: 0042aa96(30,used0) 0042ad6c(38,used0) 0042d5b1(137,used1)
+without FABLE_RETAIL_STLP_CUISTATE_MAP_GETSIZE_OUTOFLINE: own 4568 DIFFERS other targets; copies not equal: -
+without FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY_EXPANDED: own 4128 DIFFERS other targets; copies not equal: 0042b312(108,used1)
+without FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22: own 4176 EQUAL targets ok; copies not equal: -
+without FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26: own 4176 EQUAL targets ok; copies not equal: -
+without FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY: own 4192 DIFFERS other targets; copies not equal: -
+without FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD: own NO OBJECT (compiler error or hang); copies not equal: -
+without pair 1: marker.Reset(manager->CreateComponent("UI_HERO_MARKER_MAIN", false));: own 4288 DIFFERS other targets; copies not equal: -
+without pair 2: marker.Reset(manager->CreateComponent("UI_CORE_MARKER_MAIN", false));: own 4244 DIFFERS other targets; copies not equal: -
+without pair 3: marker.Reset(manager->CreateComponent("UI_OPTIONAL_MARKER_MAIN", false));: own 4244 DIFFERS other targets; copies not equal: -
+without pair 4: marker.Reset(manager->CreateComponent("UI_VIGNETTE_MARKER_MAIN", false));: own 4244 DIFFERS other targets; copies not equal: -
+without pair 5: marker.Reset(manager->CreateComponent("UI_VIGNETTE_MARKER_MAIN", false));: own 4288 DIFFERS other targets; copies not equal: -
+without pair 6: marker.Reset(manager->CreateComponent("UI_OPTIONAL_MARKER_MAIN", false));: own 4288 DIFFERS other targets; copies not equal: -
+without pair 7: marker.Reset(manager->CreateComponent("UI_CORE_MARKER_MAIN", false));: own 4272 DIFFERS other targets; copies not equal: -
+without all seven: own 4788 DIFFERS other targets; copies not equal: -
+without the 3 guards !cards.empty(): own 4176 DIFFERS targets ok; copies not equal: -
+without the guard of the regions loop: own 4176 DIFFERS targets ok; copies not equal: -
+without all guards: own 4176 DIFFERS targets ok; copies not equal: -
+without DefineRegionQuestMapDestructor: own 4176 EQUAL targets ok; copies not equal: -

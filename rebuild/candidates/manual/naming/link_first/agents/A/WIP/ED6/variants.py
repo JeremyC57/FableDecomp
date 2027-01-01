@@ -16,7 +16,7 @@ for k,L in sorted(rounds.items()):
         x=open(p,encoding='latin1').read(); assert x.count(o)==1,(a,n,x.count(o)); os.remove(p); open(p,'w',encoding='latin1').write(x.replace(o,w))
     open(d+'rows','w').write('\n'.join(rows)+'\n')
     r=subprocess.run(['python3','-B','sample.py',d+'rows',d,d+'o'],capture_output=True,text=True); 
-    if r.stdout.strip(): print(r.stdout[-600:])
+    if r.stdout.strip(): print(r.stdout[-1500:])
     subprocess.run(['python3','-B','testchk.py',d+'rows',d+'o/obj',d+'t.tsv',d[:-1]],capture_output=True,text=True)
     T=dict(l.split('\t')[:2] for l in open(d+'t.tsv'))
     for a,n,o,w,*h in L: out.append((a,n,T.get(a,'?')))

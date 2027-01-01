@@ -1,21 +1,23 @@
-42 {'PASS with object': 27, 'PASS alone': 15}
-new 31 31 09:40:19
-COPYHOME rows 31 hold 31 copies without a home 226 {'not found': 12, 'too short': 100, 'found': 114} with other bytes at HEAD 10
+01215020: 25 names more end in Never; bound before but not open now: ['@Row@8', '_ListenerTable']
+49 {'PASS alone': 20, 'PASS with object': 29}
+new 32 32 11:52:18
+COPYHOME rows 32 hold 32 copies without a home 232 {'too short': 104, 'found': 119, 'not found': 9} with other bytes at HEAD 9
 rc 0
-CATALOG_EDITS 4
-ORACLE_EDITS 4
-MANIFEST_RELABEL 4
-LABELS 4
+CATALOG_EDITS 3
+ORACLE_EDITS 3
+MANIFEST_RELABEL 3
+LABELS 3
  
-ORACLE_EDITS 4
-MANIFEST_RELABEL 4
-CATALOG_EDITS 4
-DESCRIPTIVE 5
-patch files 71
-MODEL ['0045702e', '00518c00', '00518c90', '0051f070', '0051fba0', '0055e7f0', '006d6870', '006d7430', '006d77c0', '006e60f0', '007334f0', '0088a410', '0088a440', '0088a700', '00911d90', '009357f0', '0093e090', '00afe4b0', '00afe5c0', '00afe910', '00c3da00', '00c3da60', '00c3db80', '00c3dcd0', '00c3dde0', '00c3df10', '00c3dfd0', '01215000', '0059b79a', '0066fc90', '00449d90', '00449f90', '0083c800
+ORACLE_EDITS 3
+MANIFEST_RELABEL 3
+CATALOG_EDITS 3
+DESCRIPTIVE 4
+patch files 76
+MODEL ['0045702e', '00518c00', '00518c90', '0051f070', '0051fba0', '0055e7f0', '006d6870', '006d7430', '006d77c0', '006e60f0', '007334f0', '0088a410', '0088a440', '0088a700', '00911d90', '009357f0', '0093e090', '00afe4b0', '00afe5c0', '00afe910', '00c3da00', '00c3da60', '00c3db80', '00c3dcd0', '00c3dde0', '00c3df10', '00c3dfd0', '01215000', '01215080', '0121508b', '01215096', '012150a1', '0059b79a
 OLD NAME LEFT 01375550 ?g_framesPerSecond@@3JA ['0057cb7e', '0075aec0', '008c6db0']
 OLD NAME LEFT 00c3d090 ?SetError@CAudioSystem@@QAEXJ@Z ['00c33dc0']
 model3 ok
+MODEL_TESTS reworded 7
 model3 rows ok
 patch applies
 REDO2 END

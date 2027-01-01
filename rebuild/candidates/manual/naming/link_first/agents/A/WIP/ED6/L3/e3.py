@@ -43,5 +43,5 @@ CEngineLocalDetailLayerDef::CEngineLocalDetailLayerDef(const CEngineLocalDetailL
 '''
 for a,t in T.items(): wr(rd(a)[0],t)
 p,t=rd('0045702e'); o='#define FABLE_RETAIL_COPINIONSET_COPY_DECL_ONLY   // the scaffold below copies the class; retail keeps this copy constructor at 0x00477428\n'; assert o in t
-t=t.replace(o,'#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY   // the scaffold below copies the class; the copy constructor of OpinionValues is 0x00477428\n'); wr(p,t); T['0045702e']=t
+t=t.replace(o,'#define FABLE_RETAIL_COPINIONSET_COPY_DECL_ONLY   // the scaffold below copies the class; COpinionSet\'s copy constructor is 0x0067BF90, which calls that of vector<float> 0x00477428\n'); wr(p,t); T['0045702e']=t
 open(D+'rows','w').write('\n'.join(T)+'\n')

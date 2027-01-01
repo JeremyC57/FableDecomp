@@ -1,0 +1,96 @@
+--- a/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_OnSerialseLeaf_0075e4c0.cpp
++++ b/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_OnSerialseLeaf_0075e4c0.cpp
+@@ -40,6 +40,9 @@
+ #define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTTRAITS
++#define FABLE_RETAIL_CPERSISTTRAITS_C3DVECTOR_BINARYIN
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
+@@ -101,6 +104,11 @@
+     case MODE_SAVE_BINARY:
+         PSaveStream->Write3DVector(value);
+         break;
++    case MODE_LOAD_BINARY: {
++        CPersistTraits<C3DVector> traits;
++        traits.TransferBinaryIn(*PLoadStream, value);
++        break;
++    }
+     case MODE_SAVE_TEXT: {
+         CPersistContext_TransferableComponent<C3DVector> item(value);
+         TransferObjectSaveText(name, item);
+--- a/rebuild/src/compiled/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionTypeWithinRangeLim_007f67c0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionTypeWithinRangeLim_007f67c0.cpp
+@@ -25,6 +25,7 @@
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_CTCTARGETINGAI_ATTACK
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS
+--- a/rebuild/src/compiled/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionType_007f68b0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCTargetingAI_GetPBestCreatureForInteractionType_007f68b0.cpp
+@@ -9,6 +9,7 @@
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_CTCTARGETINGAI_ATTACK
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS
+--- a/rebuild/src/compiled/00/7f/CTCTargetingBase_UpdateNearestInterestingThing_007f5ae0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCTargetingBase_UpdateNearestInterestingThing_007f5ae0.cpp
+@@ -7,6 +7,7 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHINGPHYSICAL_STATTYPEFLAGS
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFlash_ExtinguishFlames_008dcb60.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeJackOfBladesFlash_ExtinguishFlames_008dcb60.cpp
+@@ -27,6 +27,8 @@
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_TYPEMASK
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_CTHING_STATEACCESS
+--- a/rebuild/src/compiled/00/91/CAIStateGroupBirdStartled_IsRunnable_00914650.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupBirdStartled_IsRunnable_00914650.cpp
+@@ -28,6 +28,7 @@
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+ #define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+ #define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+--- a/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetObjectWithScriptName_00947eb0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupGoToPub_GetObjectWithScriptName_00947eb0.cpp
+@@ -11,6 +11,7 @@
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHINGOBJECT_STATTYPEFLAGS
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+--- a/rebuild/src/compiled/00/95/CAIStateGroupHoverWanderAroundThing_IsRunnable_00959800.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupHoverWanderAroundThing_IsRunnable_00959800.cpp
+@@ -20,6 +20,8 @@
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHINGOBJECT_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGDEADCREATURE_STATTYPEFLAGS
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN

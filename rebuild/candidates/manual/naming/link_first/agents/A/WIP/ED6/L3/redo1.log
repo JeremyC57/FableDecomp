@@ -1,2 +1,30 @@
 49 rows; headers {'rebuild/include/engine/CCombatManager.h': 'e1', 'rebuild/include/engine/CScriptConversationManager.h': 'e2', 'rebuild/include/engine/CodaEnvironment.h': 'c3', 'rebuild/include/engine/CCodaListener.h': 'c3'}
-49 rows 11 addresses
+49 rows 9 addresses
+HEAD text kept 00449d90
+HEAD text kept 00449f90
+HEAD text kept 0059b79a
+HEAD text kept 0066fc90
+HEAD text kept 0083c800
+HEAD text kept 0083ca90
+HEAD text kept 00c33100
+HEAD text kept 00c3cea0
+HEAD text kept 00c3d970
+HEAD text kept 01215020
+LEAF lines written 3
+head 1 1 11:42:12
+new 49 49 11:42:24
+C_ONE_LEFT3 rows 49 hand lines 17 self 3 names only 11 other 2 bad 6
+  BAD 01215000 own function DIFFERENT
+  BAD 01215020 own function DIFFERENT
+  BAD 01215080 own function DIFFERENT
+  BAD 0121508b own function DIFFERENT
+  BAD 01215096 own function DIFFERENT
+  BAD 012150a1 own function DIFFERENT
+TABLES NOT CLEAN
+49
+49
+CHK {1: 11, 2: 32, 0: 6}
+owner	old	new	target
+006d8580	?g_FramesPerSecond@@3JA	?ConstantFPS@CMainGameComponent@@1JA	01375550
+006d8580	?g_FramesPerSecond@@3JA	?ConstantFPS@CMainGameComponent@@1JA	01375550
+REDO1 END
