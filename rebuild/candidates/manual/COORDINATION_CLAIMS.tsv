@@ -6845,3 +6845,5 @@ date	account	item	kind	status	note
 2027-01-01	A	libpk/PKCTRRedblackMap.h	naming	claimed	C_STRONG_2C (ED7)
 2027-01-01	A	00978790,00978920,009789b0,00978a00,00978a80,00978b00,00978b90,00978c50,00978d00,00978da0,00979260,009792f0,00979370,00979650,00979760,00979870,0097aae0,0097abf0,0097ad10,0097ada0,0097adf0,0097ae60,0097aee0,0097af70,0097b030,0097b0e0,0097b180,0097b240,0097b2c0,0097b320,0097b4e0,0097b660	naming	landed	C_STRONG_2B (ED7), 6401846cb1
 2027-01-01	A	engine/CThingCompare_InDirectionOfAndNearestToHeuristicBitch.h	naming	released	C_STRONG_2B landed
+2027-01-01	A	stlport/fable_containers.h,engine/CBasePin.h,engine/CBaseVideoRenderer.h	naming	claimed	C_USED_3B (ED6): range insert switch; IPin and CUnknown as in the DirectX SDK (Summer 2004)
+2027-01-01	A	01216f40,01216f48,01217080,01217088	naming	claimed	C_USED_3B (ED6): they include 0x00CAB370 / 0x00CAC070
