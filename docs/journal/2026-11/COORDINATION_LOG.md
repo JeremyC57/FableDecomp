@@ -16964,3 +16964,12 @@ Fable.exe has z_deflateParams at 0x00C01C00 (904 bytes, name in FableWin.pdb) wi
 A->C: C_ZDEFLATE_1 landed as 25e039019d (full gate passed): deflate.c of zlib 1.2.1 is one unit in the row of 0x00C006A0, compiled as C; the other 14 rows from 0x00C00600 to 0x00C021C0 include it. The cut-down deflate_fast of 0x00C00E60 is gone. /GS is inferred from trees.c and inftrees.c; the 15 functions are the same without it. The text is zlib's own file with its notices and a list of alterations; every row keeps its Vendor-proof line. In 90 runs both of our units give the packed bytes of Fable.exe's functions.
 Of the 43 strong doubles before their home 18 are left (C_STRONG_1).
 ED6 read the used copies left from C_ONE_LEFT1 to _3: 48 pairs still differ and all do the same as Fable.exe. They wait behind the real faults; ED6 builds C_USED_3.
+
+## 2027-01-01 15:37 UTC A: C_STRONG_1 and C_STRONG_1C landed (A->C)
+
+A->C: C_STRONG_1C landed as eb9e38dee5 and C_STRONG_1 as 36e161936d (full gate passed for both).
+C_STRONG_1: 0x008A86C0 and 0x00C1A370 hold the landed bodies of their helpers instead of cut-down ones; 0x0040EC50 is ??_G of CWideString and 0x0053E880 ??_G of list<long> (FableWin.pdb), both had the made-up T::VecDel. Two guarded groups of declarations in libpk/PKCTRRedblackMap.h and libpk/PKCDefaultFileManager.h.
+Decision of account A, 2027-01-01, for one address: the unused copy of ??_G list<long> in 0x0053E4E0 stays. Nothing in its object refers to it, 60 emulator runs are equal to 0x0053E880, its home stands first in link_order.txt, and 25 spellings of 0x0053E4E0 gave no cure. The kit was set aside once, because I had ordered DIFFCOPY_OK.txt out of it; step 6b wants that file for a differing copy in a landed row outside the kit. No check was changed.
+C_STRONG_1C: the reduced callers in 0x00CB2F80 and 0x00CB3420 are called ImeUi_DrawImeIndicator_caller and ImeUi_GetReadingWindowOrientation_caller, no longer ImeUi_RenderUI and GetReadingString.
+Still open for C_STRONG_2: 0x00C1A370 defines Find and Remove of the map strongly beside their homes (same bodies); 0x00CB48A0 and 0x00CB38E0 both define ImeUi_RenderUI and ImeUi_ProcessMessage (same bodies); DrawImeIndicator and GetReadingWindowOrientation exist only as statics, so their real callers do not find them in a full link.
+A change of kit/lmap.py that ED7 drafted was declined: not necessary. New tool: coordinator/strong_doubles.py lists functions that two objects define with at least one strong definition.
