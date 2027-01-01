@@ -1,0 +1,11 @@
+address	from	to
+006b6180	split_fixable	agree_pdb
+006b6560	split_unknown	agree_descriptive
+00cd27b4	split_fixable	agree_pdb
+00cd2c1e	agree_unverified	agree_pdb
+00440c40	split_fixable	agree_pdb
+004498c0	split_fixable	agree_pdb
+004507a1	split_unknown	agree_std
+00453554	split_fixable	agree_descriptive
+0049c770	split_fixable	agree_pdb
+0138cba8	split_unknown	agree_unverified

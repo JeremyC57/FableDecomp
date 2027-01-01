@@ -1,0 +1,62 @@
+== ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@ 70 bytes in 00dc1770 00e27e90
+0000  push ebp  
+0001  push esi  
+0002  mov esi, dword [esp + 0xc]  
+0006  test esi, esi  
+0008  mov ebp, ecx  
+000a  je 0x41  
+000c  push ebx  
+000d  push edi  
+000e  mov edi, edi  
+0010  mov eax, dword [esi + 0xc]  
+0013  push eax  
+0014  mov ecx, ebp  
+0016  call 0x1b  ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptG
+001b  mov edi, dword [esi + 8]  
+001e  lea ebx, [esi + 0x10]  
+0021  lea ecx, [ebx + 4]  
+0024  call 0x29  ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+0029  mov ecx, ebx  
+002b  call 0x30  ??1CCharString@@QAE@XZ
+0030  push esi  
+0031  call 0x36  _free
+0036  add esp, 4  
+0039  test edi, edi  
+003b  mov esi, edi  
+003d  jne 0x10  
+003f  pop edi  
+0040  pop ebx  
+0041  pop esi  
+0042  pop ebp  
+0043  ret 4  
+== ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScrip 40 bytes in 00dc1770 00e27e90
+0000  push esi  
+0001  mov esi, ecx  
+0003  lea ecx, [esi + 4]  
+0006  call 0xb  ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+000b  mov ecx, esi  
+000d  call 0x12  ??1CCharString@@QAE@XZ
+0012  test byte [esp + 8], 1  
+0017  je 0x22  
+0019  push esi  
+001a  call 0x1f  ??3@YAXPAX@Z
+001f  add esp, 4  
+0022  mov eax, esi  
+0024  pop esi  
+0025  ret 4  
+== ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceOb 21 bytes in 00dc1770 00e27e90
+0000  push esi  
+0001  mov esi, dword [esp + 8]  
+0005  lea ecx, [esi + 4]  
+0008  call 0xd  ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+000d  mov ecx, esi  
+000f  pop esi  
+0010  jmp 0x15  ??1CCharString@@QAE@XZ
+== ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScript 19 bytes in 00dc1770 00e27e90
+0000  push esi  
+0001  mov esi, ecx  
+0003  lea ecx, [esi + 4]  
+0006  call 0xb  ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+000b  mov ecx, esi  
+000d  pop esi  
+000e  jmp 0x13  ??1CCharString@@QAE@XZ

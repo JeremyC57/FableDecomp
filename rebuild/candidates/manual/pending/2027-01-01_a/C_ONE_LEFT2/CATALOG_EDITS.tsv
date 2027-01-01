@@ -1,0 +1,3 @@
+address	field	old	new
+00cd27b4	Module	_global	std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>
+00cd2c1e	Module	_global	std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>

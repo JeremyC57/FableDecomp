@@ -1,0 +1,5 @@
+address	source	move	note
+00cd27b4	tracker	split_fixable->catalog_standin	predicted split_fixable->agree_pdb
+00cd2c1e	tracker	agree_unverified->catalog_standin	predicted agree_unverified->agree_pdb
+0138cba8	tracker	split_unknown->agree_unverified	predicted no move
+00cd2c1e	worse	agree_unverified->catalog_standin	agree -> open

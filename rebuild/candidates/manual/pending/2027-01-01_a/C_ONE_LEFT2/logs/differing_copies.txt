@@ -1,0 +1,70 @@
+NEW	007a3bc0 unused 56 home 00451a9c | landed form in 3 006dbfe0 006dc350 006dcfa0 | ??0?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U
+NEW	007a3bc0 unused 27 home 004512b6 | landed form in 3 006dbfe0 006dc350 006dcfa0 | ??0?$_Rb_tree_base@U?$pair@$$CBW4EDamageAttribute@@M@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@@std@@QAE@ABV?$al
+as at HEAD	00ce7670 unused 5 home 00414ef0 | landed form in 1 00ce7670 | ??1?$CArray@VCCharString@@@@QAE@XZ
+as at HEAD	00d11930 unused 25 home 00e241b0 | landed form in 10 00d08b40 00d11930 00d38f70 00d701c0 00d71b30 | ??1CIsThingAlive@NScript@@UAE@XZ
+as at HEAD	00d8bcd0 unused 14 home 00e241b0 | landed form in 26 00ce0600 00d04ae0 00d0b3e0 00d1f610 00d1fa00 | ??1CIsThingAlive@NScript@@UAE@XZ
+as at HEAD	00ce7670 unused 25 home 006e7b80 | landed form in 156 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+as at HEAD	00d11930 unused 25 home 006e7b80 | landed form in 156 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+as at HEAD	00d29880 unused 25 home 006e7b80 | landed form in 156 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+as at HEAD	00d2d930 unused 25 home 006e7b80 | landed form in 156 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+as at HEAD	00d4dea0 USED 25 home 006e7b80 | landed form in 156 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+as at HEAD	00d58490 USED 25 home 006e7b80 | landed form in 156 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+as at HEAD	00d5ae70 USED 25 home 006e7b80 | landed form in 156 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+as at HEAD	00d5e0c0 USED 25 home 006e7b80 | landed form in 156 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+as at HEAD	00d6d670 USED 25 home 006e7b80 | landed form in 156 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+as at HEAD	00d77690 USED 25 home 006e7b80 | landed form in 156 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+as at HEAD	00d8abf0 USED 25 home 006e7b80 | landed form in 156 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+as at HEAD	00d8bcd0 USED 25 home 006e7b80 | landed form in 156 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+as at HEAD	00d92940 USED 25 home 006e7b80 | landed form in 156 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+as at HEAD	00ddf090 USED 25 home 006e7b80 | landed form in 156 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+as at HEAD	00d6d670 unused 27 home 00704580 | landed form in 3 00d6d670 00e12580 00eeaef0 | ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+as at HEAD	00d2d930 unused 25 home 008ab980 | landed form in 20 00ce0600 00cf8970 00cf8a70 00cfd6c0 00cfe030 | ??4CScriptThing@@QAEAAV0@ABV0@@Z
+as at HEAD	00d52e90 unused 25 home 008ab980 | landed form in 20 00ce0600 00cf8970 00cf8a70 00cfd6c0 00cfe030 | ??4CScriptThing@@QAEAAV0@ABV0@@Z
+as at HEAD	00d6d670 unused 29 home 008ab980 | landed form in 3 00d6d670 00e12580 00eeaef0 | ??4CScriptThing@@QAEAAV0@ABV0@@Z
+as at HEAD	0059b79a unused 18 home 0041c830 | landed form in 46 0042b854 0042cde0 004753d4 00475c5e 00570332 | ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+as at HEAD	005a04f7 unused 18 home 0041c830 | landed form in 46 0042b854 0042cde0 004753d4 00475c5e 00570332 | ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+as at HEAD	0065a075 unused 21 home 0041c830 | landed form in 20 0047ed0a 00490be0 0056f30b 005726a0 0057de57 | ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+as at HEAD	0059b79a USED 78 home 0042d1b7 | landed form in 5 005a04f7 005a4cdd 005a5b31 005b690b 005cacb9 | ??A?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@
+as at HEAD	005a04f7 USED 78 home 0042d1b7 | landed form in 5 005a04f7 005a4cdd 005a5b31 005b690b 005cacb9 | ??A?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@
+as at HEAD	0065a075 unused 15 home 0040f110 | landed form in 1 0065a075 | ??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEABVCCharString@@I@Z
+as at HEAD	00ce7670 unused 46 home 006e7bd0 | landed form in 169 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+as at HEAD	00d11930 unused 46 home 006e7bd0 | landed form in 169 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+as at HEAD	00d29880 unused 46 home 006e7bd0 | landed form in 169 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+as at HEAD	00d2d930 unused 46 home 006e7bd0 | landed form in 169 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+as at HEAD	00d4dea0 unused 46 home 006e7bd0 | landed form in 169 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+as at HEAD	00d58490 unused 46 home 006e7bd0 | landed form in 169 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+as at HEAD	00d5ae70 unused 46 home 006e7bd0 | landed form in 169 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+as at HEAD	00d5e0c0 unused 46 home 006e7bd0 | landed form in 169 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+as at HEAD	00d6d670 unused 46 home 006e7bd0 | landed form in 169 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+as at HEAD	00d77690 unused 46 home 006e7bd0 | landed form in 169 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+as at HEAD	00d8abf0 unused 46 home 006e7bd0 | landed form in 169 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+as at HEAD	00d8bcd0 unused 46 home 006e7bd0 | landed form in 169 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+as at HEAD	00d92940 unused 46 home 006e7bd0 | landed form in 169 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+as at HEAD	00ddf090 unused 46 home 006e7bd0 | landed form in 169 00ce7670 00cf18d0 00cf2b70 00cf3d20 00cf68c0 | ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+as at HEAD	00d29880 unused 30 home 007e7520 | landed form in 50 00905330 00d05910 00d059b0 00d05a60 00d05fe0 | ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+as at HEAD	00e27e90 unused 30 home 007e7520 | landed form in 50 00905330 00d05910 00d059b0 00d05a60 00d05fe0 | ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+as at HEAD	0059b79a USED 61 home 004365b0 | landed form in 50 004804de 004830a1 0058578b 0058807d 0059fee3 | ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W
+as at HEAD	005a04f7 USED 61 home 004365b0 | landed form in 50 004804de 004830a1 0058578b 0058807d 0059fee3 | ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W
+as at HEAD	00d5ae70 unused 20 home 004ab0c0 | landed form in 5 00d5ae70 00d5e0c0 00d643a0 00d67270 00de3f90 | ?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z
+as at HEAD	00d5e0c0 unused 20 home 004ab0c0 | landed form in 5 00d5ae70 00d5e0c0 00d643a0 00d67270 00de3f90 | ?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z
+as at HEAD	00d11930 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00d2d930 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00d4dea0 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00d52e90 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00d58490 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00d5ae70 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00d5e0c0 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00d6d670 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00d77690 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00d8abf0 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00d8bcd0 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00d92940 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00d93c30 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00d95910 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00db97a0 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00dbb310 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00dc1770 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00ddf090 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00e25f70 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00e27e90 unused 51 home 00cd3699 | landed form in 108 00d11930 00d13580 00d19bd0 00d1a740 00d1b200 | ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair
+as at HEAD	00475026 unused 5 home 00674790 | landed form in 2 0043151d 00475026 | ?clear@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ

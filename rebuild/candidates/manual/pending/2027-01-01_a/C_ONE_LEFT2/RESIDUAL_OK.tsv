@@ -1,0 +1,3 @@
+symbol	reason
+?PeekAllThings@CThingSearchTools@@QBEPAUCThingList@@XZ	C_ONE_LEFT2: the text census greps `CThingSearchTools::PeekAllThings`, rows hit: 6, each compiled from the head of this kit, none defines or refers to this spelling; tests hit: none (0x0049C770)
+?GetPlayer@CPlayerManager@@QAEPAVCPlayer@@J@Z	C_ONE_LEFT2: the text census greps `CPlayerManager::GetPlayer`, rows hit: 27, each compiled from the head of this kit, none defines or refers to this spelling; tests hit: 12, the matching lines of each read: 0066fc90 00449d90 00449f90 0083c800 0083ca90 hold a copy of their row's function and declare GetPlayer with CPlayer* there (local text, not changed by this kit); 00449910 00449960 00449970 004c7a10 004c7a30 0066ff20 0083c690 declare it with CPlayer& (0x004498C0)

@@ -1,0 +1,3 @@
+address	field	old	new
+00cd27b4	name	_global::Dtor_CCharStringBase_00cd27b4	std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>::~pair
+00cd2c1e	name	_global::ScalarDeletingDtor_00cd2c1e	std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>::`scalar_deleting_destructor'

@@ -1,0 +1,6 @@
+lines out 9 of 9
+orphan_check rc 0
+  ?PeekAllThings@CThingSearchTools@@QBEPAUCThingList@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$less@K@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@CGroupToIndexMap@@QAEXPAUCRbNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+symbol	row	use	verdict

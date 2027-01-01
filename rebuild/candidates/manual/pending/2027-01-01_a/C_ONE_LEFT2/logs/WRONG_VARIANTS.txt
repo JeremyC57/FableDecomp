@@ -1,0 +1,47 @@
+004498c0	last one left out	FAIL with object
+004498c0	first player in place of the neutral one	FAIL with object
+0044a070	not ended	FAIL with object
+0044a070	main number kept	FAIL with object
+0044a070	list kept	FAIL with object
+0044a070	by place	FAIL with object
+0044a070	last not deleted	FAIL with object
+004b1590	dead too	FAIL with object
+004b1590	not pushed	FAIL with object
+004b1590	not in limbo	FAIL with object
+004b1590	no update asked	FAIL with object
+004b1590	feat first	FAIL with object
+004b4aa0	not pushed	FAIL with object
+004b4aa0	definition kept	FAIL with object
+004b4aa0	angle kept	FAIL with object
+004b4aa0	between not asked	FAIL with object
+006b5b80	two sets only	FAIL with object
+006b6560	words copied	FAIL with object
+006b6560	one left out	FAIL with object
+006b6590	one less	FAIL with object
+006b6b30	value not saved	FAIL with object
+006b6b30	one not moved	FAIL with object
+006b6b30	HEAD's text (copies words)	FAIL with object
+006d50c0	twice	FAIL with object
+006d50c0	any kind	FAIL with object
+006d50c0	creature not pushed	FAIL with object
+006d50c0	not kept	FAIL with object
+007a3bc0	not to be blocked	FAIL with object
+007a3bc0	recoil	FAIL with object
+007a3bc0	time	FAIL with object
+007a3bc0	blocked left out	FAIL with object
+0092a8a0	other angle	FAIL with object
+0092ace0	other angle	FAIL with object
+0092ae70	result turned	FAIL with object
+0092ae70	board in use not asked	FAIL with object
+0092ae70	looks at the marker	FAIL with object
+0092ae70	other angle	FAIL with object
+0092ae70	other distance	FAIL with object
+0092ae70	walks to a missing marker	FAIL with object
+0092afe0	the look is not waited for	FAIL with object
+0092afe0	other angle	FAIL with object
+0092afe0	half the radius	FAIL with object
+00cd27b4	string first	FAIL with object
+00cd27b4	thing not ended	FAIL with object
+00cd2c1e	thing not ended	FAIL with object
+00e25f70	the two keys changed over	FAIL with object
+00e25f70	one entry missing	FAIL with object

@@ -1,0 +1,507 @@
+004498c0 functions 14 3 strong equal [('?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z', True), ('?DestroyPlayers@CPlayerManager@@AAEXXZ', 'NEW')]
+    gone 9>- no home ?size@?$CVector@PAUCPlayer_Methods@@@@QBEIXZ
+    gone 12>- no home ??A?$CVector@PAUCPlayer_Methods@@@@QAEAAPAUCPlayer_Methods@@I@Z
+    new ->3 no home ??0__true_type@std@@QAE@XZ
+    new ->40 no home ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+    new ->9 no home ?size@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QBEIXZ
+    new ->3 no home ?begin@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@XZ
+    new ->4 no home ?end@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@XZ
+    new ->40 no home ??$__copy_ptrs@PAPAVCPlayer@@PAPAV1@@std@@YAPAPAVCPlayer@@PAPAV1@00ABU__true_type@0@@Z
+    new ->1 no home ??$__destroy_aux@PAPAVCPlayer@@@std@@YAXPAPAVCPlayer@@0ABU__true_type@0@@Z
+    new ->12 no home ??A?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEAAPAVCPlayer@@I@Z
+    new ->1 no home ??$__destroy@PAPAVCPlayer@@PAV1@@std@@YAXPAPAVCPlayer@@00@Z
+    new ->1 no home ??$_Destroy@PAPAVCPlayer@@@std@@YAXPAPAVCPlayer@@0@Z
+    new ->58 no home ?erase@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@PAPAV3@0@Z
+    new ->41 no home ?clear@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEXXZ
+    new ->202 0044a070 ?DestroyPlayers@CPlayerManager@@AAEXXZ
+0044a070 functions 14 9 strong equal [('?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z', 'NEW'), ('?DestroyPlayers@CPlayerManager@@AAEXXZ', True)]
+    gone 40>- no home ?__copy_trivial@@YAPAXPBX0PAX@Z
+    gone 3>- no home ?begin@CPlayerVector@@QAEPAPAVCPlayer@@XZ
+    gone 4>- no home ?end@CPlayerVector@@QAEPAPAVCPlayer@@XZ
+    gone 9>- no home ?size@CPlayerVector@@QBEIXZ
+    gone 12>- no home ??ACPlayerVector@@QAEAAPAVCPlayer@@I@Z
+    gone 58>- no home ?erase@CPlayerVector@@QAEPAPAVCPlayer@@PAPAV2@0@Z
+    gone 41>- no home ?clear@CPlayerVector@@QAEXXZ
+    gone 73>- 004498c0 ?GetPlayer@CPlayerManager@@QAEPAVCPlayer@@J@Z
+    new ->3 no home ??0__true_type@std@@QAE@XZ
+    new ->40 no home ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+    new ->9 no home ?size@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QBEIXZ
+    new ->3 no home ?begin@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@XZ
+    new ->4 no home ?end@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@XZ
+    new ->40 no home ??$__copy_ptrs@PAPAVCPlayer@@PAPAV1@@std@@YAPAPAVCPlayer@@PAPAV1@00ABU__true_type@0@@Z
+    new ->1 no home ??$__destroy_aux@PAPAVCPlayer@@@std@@YAXPAPAVCPlayer@@0ABU__true_type@0@@Z
+    new ->12 no home ??A?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEAAPAVCPlayer@@I@Z
+    new ->1 no home ??$__destroy@PAPAVCPlayer@@PAV1@@std@@YAXPAPAVCPlayer@@00@Z
+    new ->73 004498c0 ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z
+    new ->1 no home ??$_Destroy@PAPAVCPlayer@@@std@@YAXPAPAVCPlayer@@0@Z
+    new ->58 no home ?erase@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@PAPAV3@0@Z
+    new ->41 no home ?clear@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEXXZ
+00475026 functions 18 16 strong equal [('??$TransferMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$', True)]
+    new ->40 00411570 ?Compare@?$CBasicString@D@@KIJPBD0@Z
+    new ->52 no home ??8CCharString@@QBE_NPBD@Z
+    changed 52>88 004115a0 ??8?$CBasicString@D@@QBE_NPBD@Z
+0047550f functions 21 19 strong equal [('??$TransferMap@W4EGameAction@@VCCharString@@@CPersistContext', True)]
+    new ->40 00411570 ?Compare@?$CBasicString@D@@KIJPBD0@Z
+    new ->52 no home ??8CCharString@@QBE_NPBD@Z
+    changed 52>88 004115a0 ??8?$CBasicString@D@@QBE_NPBD@Z
+004b1590 functions 19 19 strong equal [('?ActivateFeatCard@CQuestManager@@QAE_NPAVCThing@@@Z', True)]
+004b4aa0 functions 7 7 strong equal [('?ActivateQuestCard@CQuestManager@@QAE_NPAVCThing@@_N@Z', True)]
+0059b79a functions 187 187 strong equal [('?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCCompone', True), ('?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent', False)]
+    changed 19>88 004115a0 ??8?$CBasicString@D@@QBE_NPBD@Z
+    changed 9469>9469 005a04f7 ?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z
+005a04f7 functions 187 187 strong equal [('?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCCompone', True), ('?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent', False)]
+    changed 19>88 004115a0 ??8?$CBasicString@D@@QBE_NPBD@Z
+    changed 9469>9469 005a04f7 ?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z
+0065a075 functions 24 24 strong equal [('?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharStr', True)]
+    changed 22>88 004115a0 ??8?$CBasicString@D@@QBE_NPBD@Z
+006b5b80 functions 35 45 strong equal []
+    gone 40>- no home ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+    gone 9>- no home ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+    gone 9>- no home ?size@?$vector@MV?$allocator@M@std@@@std@@QBEIXZ
+    gone 3>- no home ??0?$allocator@J@std@@QAE@XZ
+    gone 28>- no home ?allocate@?$allocator@J@std@@QAEPAJI@Z
+    gone 3>- no home ??0?$allocator@M@std@@QAE@XZ
+    gone 28>- no home ?allocate@?$allocator@M@std@@QAEPAMI@Z
+    gone 5>- no home ??0?$allocator@J@std@@QAE@ABV01@@Z
+    gone 5>- no home ??0?$allocator@M@std@@QAE@ABV01@@Z
+    gone 40>- no home ??$__uninitialized_copy@J@std@@YAPAJPBJ0PAJABU__true_type@0@@Z
+    gone 40>- no home ??$__uninitialized_copy@M@std@@YAPAMPBM0PAMABU__true_type@0@@Z
+    gone 7>- no home ?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ
+    gone 7>- no home ?get_allocator@?$vector@MV?$allocator@M@std@@@std@@QBE?AV?$allocator@M@2@XZ
+    gone 11>- no home ??0?$_STLP_alloc_proxy@PAJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+    gone 11>- no home ??0?$_STLP_alloc_proxy@PAMV?$allocator@M@std@@@std@@QAE@ABV?$allocator@M@1@PAM@Z
+    gone 28>- no home ??$__copy_backward_ptrs@UCThemeChannel@CIDrawEnvironmentParams@@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@00ABU__false_type@0@@Z
+    gone 56>- 0050fa40 ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+    gone 56>- 00450e3a ??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z
+    gone 95>- 00514160 ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+    gone 95>- 00477428 ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z
+    gone 19>- no home ??0?$CArray@J@@QAE@ABV0@@Z
+    gone 19>- no home ??0?$CArray@M@@QAE@ABV0@@Z
+    gone 33>- no home ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z
+    gone 291>- 006b6010 ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z
+    new ->3 no home ??0forward_iterator_tag@std@@QAE@XZ
+    new ->3 no home ??0bidirectional_iterator_tag@std@@QAE@XZ
+    new ->1 no home ??1?$allocator@J@std@@QAE@XZ
+    new ->1 no home ??1?$allocator@M@std@@QAE@XZ
+    new ->48 no home ??$__uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@ABU__false_typ
+    new ->1 no home ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+    new ->1 no home ??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ
+    new ->28 no home ??$__copy_backward_ptrs@PAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@00ABU__false_type@0@@Z
+    new ->1 no home ??$__destroy@PAJJ@std@@YAXPAJ00@Z
+    new ->1 no home ??$__destroy@PAMM@std@@YAXPAM00@Z
+    new ->1 no home ??$_Destroy@PAJ@std@@YAXPAJ0@Z
+    new ->1 no home ??$_Destroy@PAM@std@@YAXPAM0@Z
+    changed 42>40 006b6560 ??$fill@PAUCThemeChannel@CIDrawEnvironmentParams@@U12@@std@@YIXPAUCThemeChannel@CIDrawEnvironmentParams@@0ABU12@@Z
+    changed 88>88 006b6250 ??$__copy_backward@PAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@H@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@00ABUrandom_access_iterato
+006b6560 functions 1 1 strong equal []
+    gone 40>- 006b6560 ??$fill@PAUCThemeChannel@@U1@@std@@YIXPAUCThemeChannel@@0ABU1@@Z
+    new ->40 006b6560 ??$fill@PAUCThemeChannel@CIDrawEnvironmentParams@@U12@@std@@YIXPAUCThemeChannel@CIDrawEnvironmentParams@@0ABU12@@Z
+006b6590 functions 35 45 strong equal []
+    gone 40>- no home ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+    gone 9>- no home ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+    gone 9>- no home ?size@?$vector@MV?$allocator@M@std@@@std@@QBEIXZ
+    gone 3>- no home ??0?$allocator@J@std@@QAE@XZ
+    gone 28>- no home ?allocate@?$allocator@J@std@@QAEPAJI@Z
+    gone 3>- no home ??0?$allocator@M@std@@QAE@XZ
+    gone 28>- no home ?allocate@?$allocator@M@std@@QAEPAMI@Z
+    gone 5>- no home ??0?$allocator@J@std@@QAE@ABV01@@Z
+    gone 5>- no home ??0?$allocator@M@std@@QAE@ABV01@@Z
+    gone 40>- no home ??$__uninitialized_copy@J@std@@YAPAJPBJ0PAJABU__true_type@0@@Z
+    gone 40>- no home ??$__uninitialized_copy@M@std@@YAPAMPBM0PAMABU__true_type@0@@Z
+    gone 7>- no home ?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ
+    gone 7>- no home ?get_allocator@?$vector@MV?$allocator@M@std@@@std@@QBE?AV?$allocator@M@2@XZ
+    gone 11>- no home ??0?$_STLP_alloc_proxy@PAJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+    gone 11>- no home ??0?$_STLP_alloc_proxy@PAMV?$allocator@M@std@@@std@@QAE@ABV?$allocator@M@1@PAM@Z
+    gone 28>- no home ??$__copy_backward_ptrs@UCThemeChannel@CIDrawEnvironmentParams@@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@00ABU__false_type@0@@Z
+    gone 56>- 0050fa40 ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+    gone 56>- 00450e3a ??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z
+    gone 95>- 00514160 ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+    gone 95>- 00477428 ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z
+    gone 19>- no home ??0?$CArray@J@@QAE@ABV0@@Z
+    gone 19>- no home ??0?$CArray@M@@QAE@ABV0@@Z
+    gone 33>- no home ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z
+    gone 291>- 006b6010 ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z
+    new ->3 no home ??0forward_iterator_tag@std@@QAE@XZ
+    new ->3 no home ??0bidirectional_iterator_tag@std@@QAE@XZ
+    new ->1 no home ??1?$allocator@J@std@@QAE@XZ
+    new ->1 no home ??1?$allocator@M@std@@QAE@XZ
+    new ->48 no home ??$__uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@ABU__false_typ
+    new ->1 no home ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+    new ->1 no home ??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ
+    new ->28 no home ??$__copy_backward_ptrs@PAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@00ABU__false_type@0@@Z
+    new ->1 no home ??$__destroy@PAJJ@std@@YAXPAJ00@Z
+    new ->1 no home ??$__destroy@PAMM@std@@YAXPAM00@Z
+    new ->1 no home ??$_Destroy@PAJ@std@@YAXPAJ0@Z
+    new ->1 no home ??$_Destroy@PAM@std@@YAXPAM0@Z
+    changed 42>40 006b6560 ??$fill@PAUCThemeChannel@CIDrawEnvironmentParams@@U12@@std@@YIXPAUCThemeChannel@CIDrawEnvironmentParams@@0ABU12@@Z
+    changed 88>88 006b6250 ??$__copy_backward@PAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@H@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@00ABUrandom_access_iterato
+006b6b30 functions 35 45 strong equal []
+    gone 40>- no home ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+    gone 9>- no home ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+    gone 9>- no home ?size@?$vector@MV?$allocator@M@std@@@std@@QBEIXZ
+    gone 3>- no home ??0?$allocator@J@std@@QAE@XZ
+    gone 28>- no home ?allocate@?$allocator@J@std@@QAEPAJI@Z
+    gone 3>- no home ??0?$allocator@M@std@@QAE@XZ
+    gone 28>- no home ?allocate@?$allocator@M@std@@QAEPAMI@Z
+    gone 5>- no home ??0?$allocator@J@std@@QAE@ABV01@@Z
+    gone 5>- no home ??0?$allocator@M@std@@QAE@ABV01@@Z
+    gone 40>- no home ??$__uninitialized_copy@J@std@@YAPAJPBJ0PAJABU__true_type@0@@Z
+    gone 40>- no home ??$__uninitialized_copy@M@std@@YAPAMPBM0PAMABU__true_type@0@@Z
+    gone 7>- no home ?get_allocator@?$vector@JV?$allocator@J@std@@@std@@QBE?AV?$allocator@J@2@XZ
+    gone 7>- no home ?get_allocator@?$vector@MV?$allocator@M@std@@@std@@QBE?AV?$allocator@M@2@XZ
+    gone 11>- no home ??0?$_STLP_alloc_proxy@PAJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+    gone 11>- no home ??0?$_STLP_alloc_proxy@PAMV?$allocator@M@std@@@std@@QAE@ABV?$allocator@M@1@PAM@Z
+    gone 28>- no home ??$__copy_backward_ptrs@UCThemeChannel@CIDrawEnvironmentParams@@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@00ABU__false_type@0@@Z
+    gone 56>- 0050fa40 ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+    gone 56>- 00450e3a ??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z
+    gone 95>- 00514160 ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+    gone 95>- 00477428 ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z
+    gone 19>- no home ??0?$CArray@J@@QAE@ABV0@@Z
+    gone 19>- no home ??0?$CArray@M@@QAE@ABV0@@Z
+    gone 33>- no home ??0CIDrawEnvironmentTextureSet@@QAE@ABU0@@Z
+    gone 291>- 006b6010 ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z
+    new ->3 no home ??0forward_iterator_tag@std@@QAE@XZ
+    new ->3 no home ??0bidirectional_iterator_tag@std@@QAE@XZ
+    new ->1 no home ??1?$allocator@J@std@@QAE@XZ
+    new ->1 no home ??1?$allocator@M@std@@QAE@XZ
+    new ->48 no home ??$__uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@ABU__false_typ
+    new ->1 no home ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+    new ->1 no home ??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ
+    new ->28 no home ??$__copy_backward_ptrs@PAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@00ABU__false_type@0@@Z
+    new ->1 no home ??$__destroy@PAJJ@std@@YAXPAJ00@Z
+    new ->1 no home ??$__destroy@PAMM@std@@YAXPAM00@Z
+    new ->1 no home ??$_Destroy@PAJ@std@@YAXPAJ0@Z
+    new ->1 no home ??$_Destroy@PAM@std@@YAXPAM0@Z
+    changed 42>40 006b6560 ??$fill@PAUCThemeChannel@CIDrawEnvironmentParams@@U12@@std@@YIXPAUCThemeChannel@CIDrawEnvironmentParams@@0ABU12@@Z
+    changed 88>88 006b6250 ??$__copy_backward@PAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@H@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@00ABUrandom_access_iterato
+006d50c0 functions 12 12 strong equal [('?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z', True)]
+007a3bc0 functions 38 8 strong equal [('??0CHitParameters@@QAE@XZ', True)]
+    gone 54>- 00453554 ??0CDamageMap@@QAE@XZ
+    gone 13>- no home ??0CAugmentationVector@@QAE@XZ
+    gone 9>- no home ??0?$CDefPointer@VCMaterialDef@@@@QAE@XZ
+    new ->3 no home ??0__false_type@std@@QAE@XZ
+    new ->5 no home ??1?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ
+    new ->3 no home ??0?$allocator@W4EObjectAugmentationType@@@std@@QAE@XZ
+    new ->1 no home ??1?$allocator@W4EObjectAugmentationType@@@std@@QAE@XZ
+    new ->11 no home ??0?$CDefPointer@$$CBVCMaterialDef@@@@QAE@W4ENullDef@@@Z
+    new ->3 no home ??0?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@QAE@XZ
+    new ->1 no home ??1?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@QAE@XZ
+    new ->27 no home ?Release@?$CDefPointer@$$CBVCMaterialDef@@@@QAEXXZ
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAW4EObjectAugmentationType@@W41@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@XZ
+    new ->25 no home ?_M_empty_initialize@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$
+    new ->18 no home ?deallocate@?$allocator@W4EObjectAugmentationType@@@std@@QAEXPAW4EObjectAugmentationType@@I@Z
+    new ->3 no home ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@@std@@QAE@XZ
+    new ->1 no home ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@@std@@QAE@XZ
+    new ->31 no home ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@M@std@
+    new ->18 no home ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@M@s
+    new ->5 no home ??0?$allocator@W4EObjectAugmentationType@@@std@@QAE@ABV01@@Z
+    new ->5 no home ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@@std@@QAE@ABV01@@Z
+    new ->1 no home ??$_Destroy@W4EObjectAugmentationType@@@std@@YAXPAW4EObjectAugmentationType@@@Z
+    new ->27 no home ??1?$CDefPointer@$$CBVCMaterialDef@@@@QAE@XZ
+    new ->14 no home ??1?$_Vector_base@W4EObjectAugmentationType@@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@XZ
+    new ->11 no home ??0?$_STLP_alloc_proxy@PAW4EObjectAugmentationType@@W41@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@ABV?$allocator@W4EObjectAugmentationTy
+    new ->1 no home ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribut
+    new ->11 no home ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EDamageAttribut
+    new ->1 no home ??$__destroy_aux@PAW4EObjectAugmentationType@@@std@@YAXPAW4EObjectAugmentationType@@0ABU__false_type@0@@Z
+    new ->15 no home ??0?$_Vector_base@W4EObjectAugmentationType@@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@ABV?$allocator@W4EObjectAugmentationType@@@1@@Z
+    new ->27 004512b6 ??0?$_Rb_tree_base@U?$pair@$$CBW4EDamageAttribute@@M@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CB
+    new ->14 no home ??1?$_Rb_tree_base@U?$pair@$$CBW4EDamageAttribute@@M@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@@std@@QAE@XZ
+    new ->1 no home ??$__destroy@PAW4EObjectAugmentationType@@W41@@std@@YAXPAW4EObjectAugmentationType@@00@Z
+    new ->15 no home ??0?$vector@W4EObjectAugmentationType@@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@ABV?$allocator@W4EObjectAugmentationType@@@1@@Z
+    new ->56 00451a9c ??0?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttr
+    new ->1 no home ??$_Destroy@PAW4EObjectAugmentationType@@@std@@YAXPAW4EObjectAugmentationType@@0@Z
+    new ->56 no home ??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@ABU?$less@W4EDamageAt
+    new ->14 no home ??1?$vector@W4EObjectAugmentationType@@V?$allocator@W4EObjectAugmentationType@@@std@@@std@@QAE@XZ
+0092a8a0 functions 25 23 strong equal [('?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ', True), ('?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ', True), ('?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ', 'NEW')]
+    new ->354 0092ae70 ?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+    new ->304 0092afe0 ?LookAtMap@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092ace0 functions 25 23 strong equal [('?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ', True), ('?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ', True), ('?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ', 'NEW')]
+    new ->354 0092ae70 ?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+    new ->304 0092afe0 ?LookAtMap@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092ae70 functions 25 8 strong equal [('?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ', 'NEW'), ('?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ', 'NEW'), ('?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ', False)]
+    new ->7 no home _sqrtf
+    new ->7 no home ?sqrt@@YAMM@Z
+    new ->9 no home ?GFFastSqrt@@YIMM@Z
+    new ->25 no home ??0C3DVector@@QAE@MMM@Z
+    new ->35 no home ??HC3DVector@@QBE?BV0@ABV0@@Z
+    new ->35 no home ??_0C3DVector@@QAEABV0@M@Z
+    new ->22 no home ?GetMagnitude2D@C3DVector@@QBEMXZ
+    new ->4 no home ?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ
+    new ->47 004cdae0 ?GFRandom@@YIKKPAK@Z
+    new ->5 no home ??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+    new ->389 0092ace0 ?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+    new ->5 no home ?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z
+    new ->22 00929e60 ??1CCreatureAction_ReloadMissileWeapon@@UAE@XZ
+    new ->32 0056c860 ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z
+    new ->30 no home ??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+    new ->1082 0092a8a0 ?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
+    new ->304 0092afe0 ?LookAtMap@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+    changed 354>354 0092ae70 ?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092afe0 functions 25 11 strong equal [('?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ', 'NEW'), ('?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ', 'NEW'), ('?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ', 'NEW')]
+    new ->7 no home _sqrtf
+    new ->7 no home ?sqrt@@YAMM@Z
+    new ->9 no home ?GFFastSqrt@@YIMM@Z
+    new ->25 no home ??0C3DVector@@QAE@MMM@Z
+    new ->35 no home ??HC3DVector@@QBE?BV0@ABV0@@Z
+    new ->35 no home ??_0C3DVector@@QAEABV0@M@Z
+    new ->22 no home ?GetMagnitude2D@C3DVector@@QBEMXZ
+    new ->4 no home ?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ
+    new ->47 004cdae0 ?GFRandom@@YIKKPAK@Z
+    new ->5 no home ??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+    new ->389 0092ace0 ?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+    new ->22 00929e60 ??1CCreatureAction_ReloadMissileWeapon@@UAE@XZ
+    new ->1082 0092a8a0 ?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
+    new ->354 0092ae70 ?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+    changed 304>304 0092afe0 ?LookAtMap@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+00cd27b4 functions 9 2 strong equal []
+    gone 30>- 004133a0 ??_GCCharString@@QAEPAXI@Z
+    gone 19>- 00cd27b4 @FableDestVal_00cd27b4@4
+    new ->8 no home ?_S_left@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@
+    new ->8 no home ?_S_right@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    new ->11 no home ?deallocate@?$__malloc_alloc@$0A@@std@@SAXPAXI@Z
+    new ->19 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    new ->20 no home ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_no
+    new ->28 no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    new ->20 no home ?deallocate@?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@U12@V?$allocator
+    new ->9 no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    new ->123 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00cd2c1e functions 9 1 strong equal []
+    gone 28>- no home ?CAssoc_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+    new ->8 no home ?_S_left@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@
+    new ->8 no home ?_S_right@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    new ->11 no home ?deallocate@?$__malloc_alloc@$0A@@std@@SAXPAXI@Z
+    new ->19 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    new ->20 no home ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_no
+    new ->28 no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    new ->20 no home ?deallocate@?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@U12@V?$allocator
+    new ->9 no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    new ->123 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00ce7670 functions 43 50 strong equal [('?Main@CGameflowScript@NScript@@UAEXXZ', True)]
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 99>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 80>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 158>- 00cd3699 ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V
+    gone 179>- 00cdbeb0 ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScr
+    gone 179>- 00cdbfb0 ??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameRes
+00d11930 functions 36 40 strong equal [('?Main@CAssassinMarker@CQ_BanditCampBossBattleScript@NScript@', True)]
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00d29880 functions 39 45 strong equal [('?Main@CHookCoastTeleporter@CQ_EndGameScript@NScript@@EAEXXZ', True)]
+    gone 19>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 40>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 21>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 70>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 94>- 00cd3699 ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V
+    gone 115>- 00cdbeb0 ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScr
+00d2d930 functions 33 60 strong equal [('?Main@CEndGameJackOfBlades@CQ_EndGameFocalSitesScript@NScrip', True)]
+    gone 16>- 0041c820 ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+    gone 17>- 0042aab3 ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+    gone 13>- no home ??0?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCSc
+    gone 6>- no home ??D?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCSc
+    gone 25>- no home ??0CScriptGameResourceObjectBase@@QAE@ABV0@@Z
+    gone 25>- no home ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@ABV0@@Z
+    gone 7>- no home ?key_comp@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 6>- no home ?_M_root@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@
+    gone 4>- no home ?_S_left@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@
+    gone 4>- no home ?_S_right@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 11>- no home ??0?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCSc
+    gone 4>- no home ?_S_value@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 7>- no home ??R?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QBEABVCCharString@@ABU?$pair@$$CBVCCharString@@VCSc
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 31>- 00cd3cae ?insert@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGa
+    gone 7>- no home ?key_comp@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScript
+    gone 45>- 00905330 ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+    gone 11>- no home ?end@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCS
+    gone 4>- no home ?_S_key@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 11>- no home ?end@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameR
+    gone 62>- 00cd27c7 ??0?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@ABVCCharString@@ABVCScriptGameResourceObjectScriptedThingBase@@@Z
+    gone 55>- no home ?lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharStr
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 22>- no home ?lower_bound@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScr
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 257>- 00cd3d2e ??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameRes
+00d4dea0 functions 65 69 strong equal [('?Main@CBirdKiller@CQ_GuildTrainingScript@NScript@@EAEXXZ', True)]
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00d52e90 functions 50 77 strong equal [('?Main@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NSc', True)]
+    gone 16>- 0041c820 ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+    gone 17>- 0042aab3 ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+    gone 13>- no home ??0?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCSc
+    gone 6>- no home ??D?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCSc
+    gone 25>- no home ??0CScriptGameResourceObjectBase@@QAE@ABV0@@Z
+    gone 25>- no home ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@ABV0@@Z
+    gone 7>- no home ?key_comp@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 6>- no home ?_M_root@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@
+    gone 4>- no home ?_S_left@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@
+    gone 4>- no home ?_S_right@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 11>- no home ??0?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCSc
+    gone 4>- no home ?_S_value@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 7>- no home ??R?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QBEABVCCharString@@ABU?$pair@$$CBVCCharString@@VCSc
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 31>- 00cd3cae ?insert@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGa
+    gone 7>- no home ?key_comp@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScript
+    gone 45>- 00905330 ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+    gone 11>- no home ?end@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCS
+    gone 4>- no home ?_S_key@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 11>- no home ?end@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameR
+    gone 62>- 00cd27c7 ??0?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@ABVCCharString@@ABVCScriptGameResourceObjectScriptedThingBase@@@Z
+    gone 55>- no home ?lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharStr
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 22>- no home ?lower_bound@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScr
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 257>- 00cd3d2e ??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameRes
+00d58490 functions 71 79 strong equal [('?Main@CTheRealGuildmaster@CQ_GuildTrainingMeleeScript@NScrip', True)]
+    gone 19>- 009a9010 ??1?$pair@$$CBVCCharString@@V1@@std@@QAE@XZ
+    gone 40>- no home ??_G?$pair@$$CBVCCharString@@V1@@std@@QAEPAXI@Z
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 21>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@V1@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@V1@@0@@Z
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 70>- 009aa830 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00d5ae70 functions 70 78 strong equal [('?Main@CTheRealGuildmaster@CQ_GuildTrainingSkillScript@NScrip', True)]
+    gone 19>- 009a9010 ??1?$pair@$$CBVCCharString@@V1@@std@@QAE@XZ
+    gone 40>- no home ??_G?$pair@$$CBVCCharString@@V1@@std@@QAEPAXI@Z
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 21>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@V1@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@V1@@0@@Z
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 70>- 009aa830 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00d5e0c0 functions 71 79 strong equal [('?Main@CTheRealGuildmaster@CQ_GuildTrainingWillScript@NScript', True)]
+    gone 19>- 009a9010 ??1?$pair@$$CBVCCharString@@V1@@std@@QAE@XZ
+    gone 40>- no home ??_G?$pair@$$CBVCCharString@@V1@@std@@QAEPAXI@Z
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 21>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@V1@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@V1@@0@@Z
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 70>- 009aa830 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00d6d670 functions 46 73 strong equal [('?Conclusion@CQ_HangingTreeEvilScript@NScript@@QAEXXZ', True)]
+    gone 16>- 0041c820 ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+    gone 17>- 0042aab3 ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+    gone 13>- no home ??0?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCSc
+    gone 6>- no home ??D?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCSc
+    gone 25>- no home ??0CScriptGameResourceObjectBase@@QAE@ABV0@@Z
+    gone 25>- no home ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@ABV0@@Z
+    gone 7>- no home ?key_comp@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 6>- no home ?_M_root@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@
+    gone 4>- no home ?_S_left@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@
+    gone 4>- no home ?_S_right@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 11>- no home ??0?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCSc
+    gone 4>- no home ?_S_value@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 7>- no home ??R?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QBEABVCCharString@@ABU?$pair@$$CBVCCharString@@VCSc
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 31>- 00cd3cae ?insert@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGa
+    gone 7>- no home ?key_comp@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScript
+    gone 45>- 00905330 ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+    gone 11>- no home ?end@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCS
+    gone 4>- no home ?_S_key@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 11>- no home ?end@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameR
+    gone 62>- 00cd27c7 ??0?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@ABVCCharString@@ABVCScriptGameResourceObjectScriptedThingBase@@@Z
+    gone 55>- no home ?lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharStr
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 22>- no home ?lower_bound@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScr
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 257>- 00cd3d2e ??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameRes
+00d77690 functions 51 55 strong equal [('?DoCutscene@CQ_HangingTreeGoodScript@NScript@@QAEXJ@Z', True)]
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00d8abf0 functions 41 45 strong equal [('?Main@CGhostFisherman@CQ_HerosOldHouseScript@NScript@@EAEXXZ', True)]
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00d8bcd0 functions 58 62 strong equal [('?Main@CFishermansWife@CQ_HerosOldHouseScript@NScript@@EAEXXZ', True)]
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00d92940 functions 56 60 strong equal [('?Main@CGranny@CQ_HobbeCaveScript@NScript@@EAEXXZ', True)]
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00d93c30 functions 74 78 strong equal [('?Main@CNymph@CQ_HobbeCaveScript@NScript@@EAEXXZ', True)]
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00d95910 functions 56 60 strong equal [('?Main@CJames@CQ_HobbeCaveScript@NScript@@EAEXXZ', True)]
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00db97a0 functions 39 43 strong equal [('?Main@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@EAEXXZ', True)]
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00dbb310 functions 39 47 strong equal [('?Main@CNOVI_Bully@CQ_NewOakValeIntroScript@NScript@@EAEXXZ', True)]
+    gone 19>- 009a9010 ??1?$pair@$$CBVCCharString@@V1@@std@@QAE@XZ
+    gone 40>- no home ??_G?$pair@$$CBVCCharString@@V1@@std@@QAEPAXI@Z
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 21>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@V1@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@V1@@0@@Z
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 70>- 009aa830 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00dc1770 functions 22 26 strong equal [('?Main@COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NS', True)]
+    gone 19>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 40>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 21>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 70>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00ddf090 functions 49 53 strong equal [('?Main@CPrisonWarden@CQ_PrisonWardenGameScript@NScript@@EAEXX', True)]
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+00e25f70 functions 43 70 strong equal [('?Main@CMazeAtTavern@CQS_GuardianSisterInfoScript@NScript@@EA', True)]
+    gone 16>- 0041c820 ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+    gone 17>- 0042aab3 ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+    gone 13>- no home ??0?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCSc
+    gone 6>- no home ??D?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCSc
+    gone 25>- no home ??0CScriptGameResourceObjectBase@@QAE@ABV0@@Z
+    gone 25>- no home ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@ABV0@@Z
+    gone 7>- no home ?key_comp@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 6>- no home ?_M_root@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@
+    gone 4>- no home ?_S_left@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@
+    gone 4>- no home ?_S_right@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 11>- no home ??0?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCSc
+    gone 4>- no home ?_S_value@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 7>- no home ??R?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QBEABVCCharString@@ABU?$pair@$$CBVCCharString@@VCSc
+    gone 78>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 31>- 00cd3cae ?insert@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGa
+    gone 7>- no home ?key_comp@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScript
+    gone 45>- 00905330 ??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+    gone 11>- no home ?end@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCS
+    gone 4>- no home ?_S_key@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@
+    gone 30>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 11>- no home ?end@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameR
+    gone 62>- 00cd27c7 ??0?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@ABVCCharString@@ABVCScriptGameResourceObjectScriptedThingBase@@@Z
+    gone 55>- no home ?lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharStr
+    gone 9>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 22>- no home ?lower_bound@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScr
+    gone 125>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString
+    gone 257>- 00cd3d2e ??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameRes
+00e27e90 functions 38 42 strong equal [('?Main@CGTDI_Maze@CQS_GuardianTrophyDealerInfoScript@NScript@', True)]
+    gone 19>- 00cd27b4 ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+    gone 40>- no home ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z
+    gone 21>- no home ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObje
+    gone 70>- 00cd344a ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString

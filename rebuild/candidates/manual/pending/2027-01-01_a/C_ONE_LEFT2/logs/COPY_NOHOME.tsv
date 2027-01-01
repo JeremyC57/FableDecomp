@@ -1,0 +1,110 @@
+address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_in_objects_at_HEAD	note
+004498c0	??0__true_type@std@@QAE@XZ	3	too short	-	19	0	-
+004498c0	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	not found	-	12	0	-
+004498c0	?size@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QBEIXZ	9	found	0040d450 0040d460 0040da50 0042f790 and 98 more	0	0	-
+004498c0	?begin@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@XZ	3	too short	-	0	0	-
+004498c0	?end@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@XZ	4	too short	-	0	0	-
+004498c0	??$__copy_ptrs@PAPAVCPlayer@@PAPAV1@@std@@YAPAPAVCPlayer@@PAPAV1@00ABU__true_type@0@@Z	40	not found	-	0	0	-
+004498c0	??$__destroy_aux@PAPAVCPlayer@@@std@@YAXPAPAVCPlayer@@0ABU__true_type@0@@Z	1	too short	-	0	0	-
+004498c0	??A?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEAAPAVCPlayer@@I@Z	12	found	0040d710 0040e080 0040f110 0040f120 and 155 more	0	0	-
+004498c0	??$__destroy@PAPAVCPlayer@@PAV1@@std@@YAXPAPAVCPlayer@@00@Z	1	too short	-	0	0	-
+004498c0	??$_Destroy@PAPAVCPlayer@@@std@@YAXPAPAVCPlayer@@0@Z	1	too short	-	0	0	-
+004498c0	?erase@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@PAPAV3@0@Z	58	found	0040f390 00436a80 00440550 00440590 and 38 more	0	0	-
+004498c0	?clear@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEXXZ	41	found	00436c50 0044be50 0049bae0 004ba360 and 33 more	0	0	-
+0044a070	??0__true_type@std@@QAE@XZ	3	too short	-	19	0	-
+0044a070	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	not found	-	12	0	-
+0044a070	?size@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QBEIXZ	9	found	0040d450 0040d460 0040da50 0042f790 and 98 more	0	0	-
+0044a070	?begin@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@XZ	3	too short	-	0	0	-
+0044a070	?end@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@XZ	4	too short	-	0	0	-
+0044a070	??$__copy_ptrs@PAPAVCPlayer@@PAPAV1@@std@@YAPAPAVCPlayer@@PAPAV1@00ABU__true_type@0@@Z	40	not found	-	0	0	-
+0044a070	??$__destroy_aux@PAPAVCPlayer@@@std@@YAXPAPAVCPlayer@@0ABU__true_type@0@@Z	1	too short	-	0	0	-
+0044a070	??A?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEAAPAVCPlayer@@I@Z	12	found	0040d710 0040e080 0040f110 0040f120 and 155 more	0	0	-
+0044a070	??$__destroy@PAPAVCPlayer@@PAV1@@std@@YAXPAPAVCPlayer@@00@Z	1	too short	-	0	0	-
+0044a070	??$_Destroy@PAPAVCPlayer@@@std@@YAXPAPAVCPlayer@@0@Z	1	too short	-	0	0	-
+0044a070	?erase@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEPAPAVCPlayer@@PAPAV3@0@Z	58	found	0040f390 00436a80 00440550 00440590 and 38 more	0	0	-
+0044a070	?clear@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@QAEXXZ	41	found	00436c50 0044be50 0049bae0 004ba360 and 33 more	0	0	-
+00475026	??8CCharString@@QBE_NPBD@Z	52	not found	-	0	14	other bytes at HEAD: 7 object(s), e.g. 00db97a0: not found  | 3 object(s), e.g. 005a4cdd: found 00419ee0 | 2 object(s), e.g. 0059b79a: not found  | 1 object(s), e.g. 00e36d50: not found  | 1 object(s), e.g. 0065a075: not found 
+006b5b80	??0forward_iterator_tag@std@@QAE@XZ	3	too short	-	7	0	-
+006b5b80	??0bidirectional_iterator_tag@std@@QAE@XZ	3	too short	-	7	0	-
+006b5b80	??1?$allocator@J@std@@QAE@XZ	1	too short	-	8	0	-
+006b5b80	??1?$allocator@M@std@@QAE@XZ	1	too short	-	0	0	-
+006b5b80	??$__uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@ABU__false_type@0@@Z	48	not found	-	0	0	-
+006b5b80	??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z	1	too short	-	9	0	-
+006b5b80	??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z	1	too short	-	0	0	-
+006b5b80	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ	1	too short	-	8	0	-
+006b5b80	??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ	1	too short	-	0	0	-
+006b5b80	??$__copy_backward_ptrs@PAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@00ABU__false_type@0@@Z	28	not found	-	0	0	-
+006b5b80	??$__destroy@PAJJ@std@@YAXPAJ00@Z	1	too short	-	9	0	-
+006b5b80	??$__destroy@PAMM@std@@YAXPAM00@Z	1	too short	-	0	0	-
+006b5b80	??$_Destroy@PAJ@std@@YAXPAJ0@Z	1	too short	-	9	0	-
+006b5b80	??$_Destroy@PAM@std@@YAXPAM0@Z	1	too short	-	0	0	-
+006b6590	??0forward_iterator_tag@std@@QAE@XZ	3	too short	-	7	0	-
+006b6590	??0bidirectional_iterator_tag@std@@QAE@XZ	3	too short	-	7	0	-
+006b6590	??1?$allocator@J@std@@QAE@XZ	1	too short	-	8	0	-
+006b6590	??1?$allocator@M@std@@QAE@XZ	1	too short	-	0	0	-
+006b6590	??$__uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@ABU__false_type@0@@Z	48	not found	-	0	0	-
+006b6590	??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z	1	too short	-	9	0	-
+006b6590	??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z	1	too short	-	0	0	-
+006b6590	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ	1	too short	-	8	0	-
+006b6590	??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ	1	too short	-	0	0	-
+006b6590	??$__copy_backward_ptrs@PAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@00ABU__false_type@0@@Z	28	not found	-	0	0	-
+006b6590	??$__destroy@PAJJ@std@@YAXPAJ00@Z	1	too short	-	9	0	-
+006b6590	??$__destroy@PAMM@std@@YAXPAM00@Z	1	too short	-	0	0	-
+006b6590	??$_Destroy@PAJ@std@@YAXPAJ0@Z	1	too short	-	9	0	-
+006b6590	??$_Destroy@PAM@std@@YAXPAM0@Z	1	too short	-	0	0	-
+006b6b30	??0forward_iterator_tag@std@@QAE@XZ	3	too short	-	7	0	-
+006b6b30	??0bidirectional_iterator_tag@std@@QAE@XZ	3	too short	-	7	0	-
+006b6b30	??1?$allocator@J@std@@QAE@XZ	1	too short	-	8	0	-
+006b6b30	??1?$allocator@M@std@@QAE@XZ	1	too short	-	0	0	-
+006b6b30	??$__uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@ABU__false_type@0@@Z	48	not found	-	0	0	-
+006b6b30	??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z	1	too short	-	9	0	-
+006b6b30	??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z	1	too short	-	0	0	-
+006b6b30	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ	1	too short	-	8	0	-
+006b6b30	??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ	1	too short	-	0	0	-
+006b6b30	??$__copy_backward_ptrs@PAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@00ABU__false_type@0@@Z	28	not found	-	0	0	-
+006b6b30	??$__destroy@PAJJ@std@@YAXPAJ00@Z	1	too short	-	9	0	-
+006b6b30	??$__destroy@PAMM@std@@YAXPAM00@Z	1	too short	-	0	0	-
+006b6b30	??$_Destroy@PAJ@std@@YAXPAJ0@Z	1	too short	-	9	0	-
+006b6b30	??$_Destroy@PAM@std@@YAXPAM0@Z	1	too short	-	0	0	-
+0092a8a0	?sqrt@@YAMM@Z	7	too short	-	12	0	-
+0092a8a0	?GFFastSqrt@@YIMM@Z	9	found	0049c950 00546610	1	0	-
+0092a8a0	??0C3DVector@@QAE@XZ	3	too short	-	8	0	-
+0092a8a0	??0C3DVector@@QAE@MMM@Z	25	found	004014e0 004048a0 004a8b10 0050dff0 and 50 more	26	0	-
+0092a8a0	??0C3DVector@@QAE@ABV0@@Z	25	found	004346b0 00487000 004c6370 0050dd90 and 22 more	26	0	-
+0092a8a0	??HC3DVector@@QBE?BV0@ABV0@@Z	35	found	00486f10 00c40fb0	12	0	-
+0092a8a0	??_0C3DVector@@QAEABV0@M@Z	35	found	005e9930	1	0	-
+0092a8a0	?GetMagnitude2D@C3DVector@@QBEMXZ	22	found	00546620 00658340 00c46e90	1	0	-
+0092a8a0	?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ	4	too short	-	2	0	-
+0092a8a0	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	4	too short	-	4	0	-
+0092ace0	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ	5	too short	-	3	0	-
+0092ace0	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ	5	too short	-	1	0	-
+0092ace0	?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z	5	too short	-	2	0	-
+0092ae70	?sqrt@@YAMM@Z	7	too short	-	12	0	-
+0092ae70	?GFFastSqrt@@YIMM@Z	9	found	0049c950 00546610	1	0	-
+0092ae70	??0C3DVector@@QAE@MMM@Z	25	found	004014e0 004048a0 004a8b10 0050dff0 and 50 more	26	0	-
+0092ae70	??HC3DVector@@QBE?BV0@ABV0@@Z	35	found	00486f10 00c40fb0	12	0	-
+0092ae70	??_0C3DVector@@QAEABV0@M@Z	35	found	005e9930	1	0	-
+0092ae70	?GetMagnitude2D@C3DVector@@QBEMXZ	22	found	00546620 00658340 00c46e90	1	0	-
+0092ae70	?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ	4	too short	-	2	0	-
+0092ae70	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ	5	too short	-	1	0	-
+0092ae70	?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z	5	too short	-	2	0	-
+0092afe0	?sqrt@@YAMM@Z	7	too short	-	12	0	-
+0092afe0	?GFFastSqrt@@YIMM@Z	9	found	0049c950 00546610	1	0	-
+0092afe0	??0C3DVector@@QAE@MMM@Z	25	found	004014e0 004048a0 004a8b10 0050dff0 and 50 more	26	0	-
+0092afe0	??HC3DVector@@QBE?BV0@ABV0@@Z	35	found	00486f10 00c40fb0	12	0	-
+0092afe0	??_0C3DVector@@QAEABV0@M@Z	35	found	005e9930	1	0	-
+0092afe0	?GetMagnitude2D@C3DVector@@QBEMXZ	22	found	00546620 00658340 00c46e90	1	0	-
+0092afe0	?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ	4	too short	-	2	0	-
+0092afe0	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ	5	too short	-	1	0	-
+00cd27b4	?_S_left@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@PAU32@@Z	8	found	0047b1d0 004a8a30 004a8a50 004a8a70 and 105 more	0	0	-
+00cd27b4	?_S_right@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@PAU32@@Z	8	found	0047b1e0 0047b270 004a8a40 004a8a60 and 158 more	0	0	-
+00cd27b4	?deallocate@?$__malloc_alloc@$0A@@std@@SAXPAXI@Z	11	not found (few fixed bytes: 7)	-	0	0	-
+00cd27b4	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@I@Z	20	found	0044ebe4 004d6ed0 0059a9f9	0	22	other bytes at HEAD: 22 object(s), e.g. 00ce7670: found 00404260 0040d7a0 0040d9b0
+00cd27b4	?deallocate@?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@2@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@I@Z	20	found	0044ebe4 004d6ed0 0059a9f9	0	0	-
+00cd27b4	??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@0@@Z	9	not found (few fixed bytes: 5)	-	18	4	other bytes at HEAD: 3 object(s), e.g. 00d29880: not found  | 1 object(s), e.g. 00ce7670: not found 
+00cd2c1e	?_S_left@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@PAU32@@Z	8	found	0047b1d0 004a8a30 004a8a50 004a8a70 and 105 more	0	0	-
+00cd2c1e	?_S_right@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@PAU32@@Z	8	found	0047b1e0 0047b270 004a8a40 004a8a60 and 158 more	0	0	-
+00cd2c1e	?deallocate@?$__malloc_alloc@$0A@@std@@SAXPAXI@Z	11	not found (few fixed bytes: 7)	-	0	0	-
+00cd2c1e	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@I@Z	20	found	0044ebe4 004d6ed0 0059a9f9	0	22	other bytes at HEAD: 22 object(s), e.g. 00ce7670: found 00404260 0040d7a0 0040d9b0
+00cd2c1e	?deallocate@?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@2@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@I@Z	20	found	0044ebe4 004d6ed0 0059a9f9	0	0	-
+00cd2c1e	??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@0@@Z	9	not found (few fixed bytes: 5)	-	18	4	other bytes at HEAD: 3 object(s), e.g. 00d29880: not found  | 1 object(s), e.g. 00ce7670: not found 

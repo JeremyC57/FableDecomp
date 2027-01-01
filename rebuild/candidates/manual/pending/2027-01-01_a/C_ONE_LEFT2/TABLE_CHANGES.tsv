@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	??4CThemeChannel@@QAEAAU0@ABU0@@Z	006b6180	006b6560	respell_batch C_ONE_LEFT2: every binder of this spelling is respelt (006b6560)
+delete	?AutoTinyScalarDestructor_00cd27b4@@YIXPAX@Z	00cd27b4	00cd2c1e	respell_batch C_ONE_LEFT2: every binder of this spelling is respelt (00cd2c1e)
+delete	?LookFov@@3MA	0138cba8	0092ae70	respell_batch C_ONE_LEFT2: every binder of this spelling is respelt (0092a8a0,0092ae70,0092afe0)
+add	??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z	00cd2c1e	00cd2c1e	respell_batch C_ONE_LEFT2: the PDB spelling, bound by 00cd2c1e
+delete	??0CDamageMap@@QAE@XZ	00453554	007a3bc0	C_ONE_LEFT2: only the HEAD object of this row held the spelling; the address keeps its other line
+delete	?GetPlayer@CPlayerManager@@QAEPAVCPlayer@@J@Z	004498c0	0044a070	C_ONE_LEFT2: only the HEAD object of this row held the spelling; the address keeps its other line
+delete	?PeekAllThings@CThingSearchTools@@QBEPAUCThingList@@XZ	0049c770	008e8ac0	C_ONE_LEFT2: no landed object holds this spelling any more; the address keeps its other line
+delete	??1CPrimitiveHandleVector@@QAE@XZ	00440c40	007b80b0	C_ONE_LEFT2: no landed object holds this spelling any more; the address keeps its other line
+delete	?_M_erase@CGroupToIndexMap@@QAEXPAUCRbNode@@@Z	004507a1	00ada240	C_ONE_LEFT2: no landed object holds this spelling any more; the address keeps its other line
+delete	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$less@K@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z	004507a1	00adcb90	C_ONE_LEFT2: no landed object holds this spelling any more; the address keeps its other line

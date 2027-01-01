@@ -1,0 +1,46 @@
+address	head_leaf	new_leaf	map_old	map_new
+004498c0	?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z	?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z
+0044a070	?DestroyPlayers@CPlayerManager@@AAEXXZ	?DestroyPlayers@CPlayerManager@@AAEXXZ
+00475026	??$TransferMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z	??$TransferMap@JVCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABJ@Z
+0047550f	??$TransferMap@W4EGameAction@@VCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@4@@std@@ABW4EGameAction@@@Z	??$TransferMap@W4EGameAction@@VCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@4@@std@@ABW4EGameAction@@@Z
+005a04f7	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?CATEGORY_CHILD_SELL_LIST_STRING@?A0x711b406d@@3VCCharString@@A	?CATEGORY_CHILD_SELL_LIST_STRING@?A0x05e83ce6@@3VCCharString@@A
+005a04f7	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?SELL_SUBTITLE@?A0x711b406d@@3VCCharString@@A	?SELL_SUBTITLE@?A0x05e83ce6@@3VCCharString@@A
+005a04f7	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?CLOTHES_SUBTITLE@?A0x711b406d@@3VCCharString@@A	?CLOTHES_SUBTITLE@?A0x05e83ce6@@3VCCharString@@A
+005a04f7	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?WEAPONS_SUBTITLE@?A0x711b406d@@3VCCharString@@A	?WEAPONS_SUBTITLE@?A0x05e83ce6@@3VCCharString@@A
+005a04f7	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?ITEMS_SUBTITLE@?A0x711b406d@@3VCCharString@@A	?ITEMS_SUBTITLE@?A0x05e83ce6@@3VCCharString@@A
+005a04f7	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?BUY_SUBTITLE@?A0x711b406d@@3VCCharString@@A	?BUY_SUBTITLE@?A0x05e83ce6@@3VCCharString@@A
+005a04f7	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?WANTED_SUBTITLE@?A0x711b406d@@3VCCharString@@A	?WANTED_SUBTITLE@?A0x05e83ce6@@3VCCharString@@A
+0065a075	?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharString@@JAA_NAAJ@Z	?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharString@@JAA_NAAJ@Z
+006b5b80	??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ	??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ
+006b6590	??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z	??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z
+006b6b30	?_M_fill_insert@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@V?$allocator@UCThemeChannel@CIDrawEnvironmentParams@@@std@@@std@@QAEXPAUCThemeChannel@CIDrawEnvironmentParams@@IABU34@@Z	?_M_fill_insert@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@V?$allocator@UCThemeChannel@CIDrawEnvironmentParams@@@std@@@std@@QAEXPAUCThemeChannel@CIDrawEnvironmentParams@@IABU34@@Z
+007a3bc0	??0CHitParameters@@QAE@XZ	??0CHitParameters@@QAE@XZ
+0092a8a0	?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ	?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ	?LookFov@@3MA	_LookFov
+0092ace0	?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ	?GoToLibrary@CAIStateGroup_ApprenticeHero@@IAE_NXZ
+0092ae70	?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ	?LookAtLeaderBoard@CAIStateGroup_ApprenticeHero@@IAE_NXZ	?LookFov@@3MA	_LookFov
+0092afe0	?LookAtMap@CAIStateGroup_ApprenticeHero@@IAE_NXZ	?LookAtMap@CAIStateGroup_ApprenticeHero@@IAE_NXZ	?LookFov@@3MA	_LookFov
+00cd27b4	@FableDestVal_00cd27b4@4	??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+00cd2c1e	?CAssoc_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z	?AutoTinyScalarDestructor_00cd27b4@@YIXPAX@Z	??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+00ce7670	?Main@CGameflowScript@NScript@@UAEXXZ	?Main@CGameflowScript@NScript@@UAEXXZ
+00d11930	?Main@CAssassinMarker@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ	?Main@CAssassinMarker@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+00d29880	?Main@CHookCoastTeleporter@CQ_EndGameScript@NScript@@EAEXXZ	?Main@CHookCoastTeleporter@CQ_EndGameScript@NScript@@EAEXXZ
+00d2d930	?Main@CEndGameJackOfBlades@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ	?Main@CEndGameJackOfBlades@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ
+00d4dea0	?Main@CBirdKiller@CQ_GuildTrainingScript@NScript@@EAEXXZ	?Main@CBirdKiller@CQ_GuildTrainingScript@NScript@@EAEXXZ
+00d52e90	?Main@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@EAEXXZ	?Main@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@EAEXXZ
+00d58490	?Main@CTheRealGuildmaster@CQ_GuildTrainingMeleeScript@NScript@@EAEXXZ	?Main@CTheRealGuildmaster@CQ_GuildTrainingMeleeScript@NScript@@EAEXXZ
+00d5ae70	?Main@CTheRealGuildmaster@CQ_GuildTrainingSkillScript@NScript@@EAEXXZ	?Main@CTheRealGuildmaster@CQ_GuildTrainingSkillScript@NScript@@EAEXXZ
+00d5e0c0	?Main@CTheRealGuildmaster@CQ_GuildTrainingWillScript@NScript@@EAEXXZ	?Main@CTheRealGuildmaster@CQ_GuildTrainingWillScript@NScript@@EAEXXZ
+00d6d670	?Conclusion@CQ_HangingTreeEvilScript@NScript@@QAEXXZ	?Conclusion@CQ_HangingTreeEvilScript@NScript@@QAEXXZ
+00d77690	?DoCutscene@CQ_HangingTreeGoodScript@NScript@@QAEXJ@Z	?DoCutscene@CQ_HangingTreeGoodScript@NScript@@QAEXJ@Z
+00d8abf0	?Main@CGhostFisherman@CQ_HerosOldHouseScript@NScript@@EAEXXZ	?Main@CGhostFisherman@CQ_HerosOldHouseScript@NScript@@EAEXXZ
+00d8bcd0	?Main@CFishermansWife@CQ_HerosOldHouseScript@NScript@@EAEXXZ	?Main@CFishermansWife@CQ_HerosOldHouseScript@NScript@@EAEXXZ
+00d92940	?Main@CGranny@CQ_HobbeCaveScript@NScript@@EAEXXZ	?Main@CGranny@CQ_HobbeCaveScript@NScript@@EAEXXZ
+00d93c30	?Main@CNymph@CQ_HobbeCaveScript@NScript@@EAEXXZ	?Main@CNymph@CQ_HobbeCaveScript@NScript@@EAEXXZ
+00d95910	?Main@CJames@CQ_HobbeCaveScript@NScript@@EAEXXZ	?Main@CJames@CQ_HobbeCaveScript@NScript@@EAEXXZ
+00db97a0	?Main@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Main@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+00dbb310	?Main@CNOVI_Bully@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	?Main@CNOVI_Bully@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+00dc1770	?Main@COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@EAEXXZ	?Main@COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@EAEXXZ
+00ddf090	?Main@CPrisonWarden@CQ_PrisonWardenGameScript@NScript@@EAEXXZ	?Main@CPrisonWarden@CQ_PrisonWardenGameScript@NScript@@EAEXXZ
+00e25f70	?Main@CMazeAtTavern@CQS_GuardianSisterInfoScript@NScript@@EAEXXZ	?Main@CMazeAtTavern@CQS_GuardianSisterInfoScript@NScript@@EAEXXZ
+00e27e90	?Main@CGTDI_Maze@CQS_GuardianTrophyDealerInfoScript@NScript@@EAEXXZ	?Main@CGTDI_Maze@CQS_GuardianTrophyDealerInfoScript@NScript@@EAEXXZ
+0059b79a	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z

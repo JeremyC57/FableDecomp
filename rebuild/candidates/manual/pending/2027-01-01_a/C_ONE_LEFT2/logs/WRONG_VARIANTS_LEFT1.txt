@@ -1,0 +1,4 @@
+0070c0d0	the world itself	FAIL with object
+0070c0d0	other member	FAIL with object
+00f25ca0	one word less	FAIL with object
+00f25ca0	size of a pointer	FAIL with object
