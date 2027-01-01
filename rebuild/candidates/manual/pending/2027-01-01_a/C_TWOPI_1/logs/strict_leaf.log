@@ -1,0 +1,68 @@
+00666820   RELOCATION_MATCH PASS   UnsheathePrimaryWeapon
+006e93c0   RELOCATION_MATCH PASS   IsCreatureOnRotatingCombatRing
+00733340   MATCH            PASS   IsUsable
+007348c0   RELOCATION_MATCH PASS   IsToBlock
+0074e140   RELOCATION_MATCH PASS   GeneratePopoutVectorFromVars
+00787ae0   RELOCATION_MATCH PASS   GetSubDef<CShipDef>
+008185b0   WARN STANDIN_LEAF ??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x14bbbb52@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x14bbbb52@@JJ@Z (catalog ::; names another function)
+008185b0   RELOCATION_MATCH PASS   ::
+00867a70   RELOCATION_MATCH PASS   CCombatAction_GenericStrikeResponseKnockdown
+0087aa10   RELOCATION_MATCH PASS   CTanMethod>
+0087cfe0   RELOCATION_MATCH PASS   SetupTurningAnimation
+0096e830   RELOCATION_MATCH PASS   IsEnemyCreatureNearCombatPosition
+00b16410   RELOCATION_MATCH PASS   Update
+0062f590   WARN RELOC_NAME: ??0?$_Vector_base@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAE@IABV?$allocator@PBVCAnimationEntry@@@1@@Z -> 0062f5d0 labelled '_global::std_vector_Allocate_4Byte'
+0062f590   RELOCATION_MATCH PASS   vector
+00816410   RELOCATION_MATCH PASS   GetClosestPointToPos2D
+0087da90   RELOCATION_MATCH PASS   __median
+0087dca0   RELOCATION_MATCH PASS   __push_heap
+0087dfa0   RELOCATION_MATCH PASS   __unguarded_partition
+0087e370   RELOCATION_MATCH PASS   __insertion_sort
+0087e450   RELOCATION_MATCH PASS   __partial_sort
+0097b4c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00697f80   RELOCATION_MATCH PASS   Is2DAreaInViewingFrustrum
+006e94d0   RELOCATION_MATCH PASS   IsCreatureInAttackRingSector
+00734340   MATCH            PASS   GetBlockAbilityIterator
+00737880   RELOCATION_MATCH PASS   __find
+00770de0   RELOCATION_MATCH PASS   IsSolidToThing
+00803540   RELOCATION_MATCH PASS   UpdateTargetedPositionRandomWalk
+00853830   RELOCATION_MATCH PASS   Update
+00872af0   RELOCATION_MATCH PASS   GetCameraPosition
+0087aff0   RELOCATION_MATCH PASS   CCotMethod>
+0087d590   RELOCATION_MATCH PASS   Initialise
+0097a1b0   RELOCATION_MATCH PASS   MoveFromCoverToFiringPosition
+00b81820   RELOCATION_MATCH PASS   FrameStart
+00669bb0   RELOCATION_MATCH PASS   operator=
+0087c660   RELOCATION_MATCH PASS   operator()
+0087db50   RELOCATION_MATCH PASS   __find_if
+0087ddd0   RELOCATION_MATCH PASS   remove_copy_if
+0087e0d0   RELOCATION_MATCH PASS   __make_heap
+0087e3b0   RELOCATION_MATCH PASS   sort_heap
+0087e530   RELOCATION_MATCH PASS   __introsort_loop
+006e8520   MATCH            PASS   GetRing
+007331e0   MATCH            PASS   IsBlocking
+00734880   RELOCATION_MATCH PASS   GetBlockAbilityIterator
+0074a5d0   RELOCATION_MATCH PASS   GetValidPositions
+007877e0   RELOCATION_MATCH PASS   FrameUpdate
+0080d300   RELOCATION_MATCH PASS   UpdateDynamicExplosion
+00853ba0   RELOCATION_MATCH PASS   Update
+008764e0   RELOCATION_MATCH PASS   DrawPyramid
+0087bd70   RELOCATION_MATCH PASS   Update
+008fc050   RELOCATION_MATCH PASS   allocator<CPhysicsMeshObject> > >
+00a55f90   RELOCATION_MATCH PASS   SetFromVectorAndAngle
+005e1420   RELOCATION_MATCH PASS   _M_insert_overflow
+008158d0   RELOCATION_MATCH PASS   GetCylinderBaseAndTop
+0087c6b0   RELOCATION_MATCH PASS   operator()
+0087dc30   RELOCATION_MATCH PASS   __unguarded_linear_insert
+0087de50   RELOCATION_MATCH PASS   __adjust_heap
+0087e250   RELOCATION_MATCH PASS   __linear_insert
+0087e400   RELOCATION_MATCH PASS   __final_insertion_sort
+0087e610   RELOCATION_MATCH PASS   sort
+0089bdf0   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+0089bdf0   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+0089bdf0   RELOCATION_MATCH PASS   EntitySetFacingAngle
+00a0c450   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00a0c450   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00a0c450   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+00a0c450   RELOCATION_MATCH PASS   GetAngleXZ
+strict leaf + headers: 60 / 60 MATCH or RELOCATION_MATCH with PASS

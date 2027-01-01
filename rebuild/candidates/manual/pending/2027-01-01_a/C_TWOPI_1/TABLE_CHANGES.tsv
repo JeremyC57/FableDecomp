@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?TWO_PI@@3NB	0124f2b8	00853830	respell_batch C_TWOPI_1: every binder of this spelling is respelt (00697f80,006e94d0,007348c0,0074a5d0,0074e140,007877e0,00803540,0080d300,00816410,008185b0,00853830,00853ba0,00872af0,008764e0,0087aa10,0087aff0,0087bd70,0087d590,0089bdf0,008fc050,0097a1b0,00a0c450,00a55f90,00b16410,00b81820)
+add	__real@401921fb60000000	0124f2b8	00697f80	respell_batch C_TWOPI_1: the PDB spelling, bound by 00697f80

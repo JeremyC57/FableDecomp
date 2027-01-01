@@ -1,0 +1,1160 @@
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbitCOrbitState_Update_00b16410.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbitCOrbitState_Update_00b16410.cpp
+@@ -15,7 +15,7 @@
+ //   Expanded in place: GFIsNonZero / GFFloatAbs (?GFIsNonZero@@YI_NM@Z, ?GFFloatAbs@@YIMM@Z; ?DELTA_NOTIONAL_ZERO@@3MB 0x0129BA3C),
+ //   GFFastCos / GFFastSin (?GFastCosTable@@3PAMA 0x013CD550), C2DVector::Clear, C3DVector::Initialise / operator+= / operator- /
+ //   operator*, CMatrix3x4::TransformPoint / GetTranslation / PreZRotate / PreYRotate / PreXRotate / SetTranslateOnly
+-//   (GFSin / GFCos on the double TWO_PI 0x0124F2B8).
++//   (GFSin / GFCos; their factor is the constant 0x0124F2B8, the float 6.2831855f as a double).
+ // Layout: COrbitSettings::Type is one long in both PDBs (no bitfield): the low two bits are the orbit plane, bit 2 says whether the
+ //   orbit point goes through the whole parent matrix or is only translated (`and edi,3` 0x00B167EF, `test byte ptr [ecx],4` 0x00B1682A).
+ // Inferred: (1) /d2inlT230: with VC7.1's default inline threshold the plain-inline shared helpers are called out of line (842 bytes);
+@@ -32,7 +32,6 @@
+ #define FABLE_RETAIL_CMATRIX3X4_PREROTATE
+ #define FABLE_RETAIL_CMATRIX3X4_SETTRANSLATEONLY
+ #define FABLE_RETAIL_CMATRIX3X4_BILLBOARD
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #include "fable_compiler.h"
+ #include "engine/C2DVector.h"
+ #include "engine/C3DVector.h"
+--- a/rebuild/src/compiled/00/87/NCameraModes_DrawPyramid_008764e0.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModes_DrawPyramid_008764e0.cpp
+@@ -6,7 +6,6 @@
+ #define FABLE_RETAIL_CGAMECOMPONENT
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+ #define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_CRGBCOLOUR
+ #include "rebuild_abi.h"
+ #include "engine/GFSin.h"
+--- a/rebuild/src/compiled/00/87/CCreatureAction_InterruptableMidAttackAutoTurn_Initialise_0087d590.cpp
++++ b/rebuild/src/compiled/00/87/CCreatureAction_InterruptableMidAttackAutoTurn_Initialise_0087d590.cpp
+@@ -31,7 +31,6 @@
+ #define FABLE_RETAIL_CRIGHTHANDEDSET
+ #define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
+ #define FABLE_RETAIL_GFANGLES_SIGNED_ROUNDING
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+ #define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT
+ #define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT_BODY
+--- a/rebuild/src/compiled/00/87/NCameraModesCZTargetNew_GetCameraPosition_00872af0.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCZTargetNew_GetCameraPosition_00872af0.cpp
+@@ -26,7 +26,6 @@
+ #include "engine/NCameraModes_CZTargetNew.h"
+ #include "engine/CCameraModeDef.h"
+ #include "engine/ThingAlive.h"
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #include "engine/GFSin.h"
+ #include "engine/GFCos.h"
+ #include "engine/GFAngles.h"
+--- a/rebuild/src/compiled/00/87/NMaths_GetRootsNumericallyCTanMethod_0087aa10.cpp
++++ b/rebuild/src/compiled/00/87/NMaths_GetRootsNumericallyCTanMethod_0087aa10.cpp
+@@ -4,7 +4,7 @@
+ // Match lever: GetValue returns its double expression through an explicit (float) cast; the implicit return conversion left the
+ //   scaled angle consumed early (fxch/fdivp st(1)) where retail keeps it on the x87 stack and pops it after the add (fld st(1) / fdivp st(2) / faddp st(2) / fstp st(0)).
+ //   The function object is the one of engine/NCameraModes_CProjectileWeaponParams.h, the template that of engine/NMaths_GetRootsNumerically.h;
+-//   TWO_PI comes from engine/GFTwoPi_Flee.h (the shared pick-any definition of 0x0124F2B8, value visible).
++//   the factor 0x0124F2B8 is the constant (double)6.2831855f of engine/GFSin.h and GFCos.h.
+ // Flags: /Gr
+ // Template text (re-port, audit 2026-11-20, with row 0x008185B0): NMaths::GetRootsNumerically<F> is now the Ego_d-shaped text of that
+ //   row (line table 32..168 and block-scoped locals; evidence and the measurements in its header), so that every instance of the
+@@ -13,10 +13,7 @@
+ //   54 is 21 bytes either way) -- fitted by row 0x008185B0, carried here with the rest of the text.
+ #include "stlport/fable_containers.h"
+ #include "rebuild_abi.h"
+-#define FABLE_RETAIL_CREATURE_NAV_FLEE_COVER_PASS30
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_PROJECTILE_ROOT_METHODS_ONLY
+-#include "engine/GFTwoPi_Flee.h"
+ #include "engine/NCameraModes_CProjectileWeaponParams.h"
+ 
+ template std::vector<float> __fastcall NMaths::GetRootsNumerically<CTanMethod>(float, float, const CTanMethod&, long, long);
+--- a/rebuild/src/compiled/00/87/NMaths_GetRootsNumericallyCCotMethod_0087aff0.cpp
++++ b/rebuild/src/compiled/00/87/NMaths_GetRootsNumericallyCCotMethod_0087aff0.cpp
+@@ -4,7 +4,7 @@
+ // Match lever: GetValue returns its double expression through an explicit (float) cast; the implicit return conversion left the
+ //   scaled angle consumed early (fxch/fdivp st(1)) where retail keeps it on the x87 stack and pops it after the add (fld st(1) / fdivp st(2) / faddp st(2) / fstp st(0)).
+ //   The function object is the one of engine/NCameraModes_CProjectileWeaponParams.h, the template that of engine/NMaths_GetRootsNumerically.h;
+-//   TWO_PI comes from engine/GFTwoPi_Flee.h (the shared pick-any definition of 0x0124F2B8, value visible).
++//   the factor 0x0124F2B8 is the constant (double)6.2831855f of engine/GFSin.h and GFCos.h.
+ // Flags: /Gr
+ // Template text (re-port, audit 2026-11-20, with row 0x008185B0): NMaths::GetRootsNumerically<F> is now the Ego_d-shaped text of that
+ //   row (line table 32..168 and block-scoped locals; evidence and the measurements in its header), so that every instance of the
+@@ -13,10 +13,7 @@
+ //   54 is 21 bytes either way) -- fitted by row 0x008185B0, carried here with the rest of the text.
+ #include "stlport/fable_containers.h"
+ #include "rebuild_abi.h"
+-#define FABLE_RETAIL_CREATURE_NAV_FLEE_COVER_PASS30
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_PROJECTILE_ROOT_METHODS_ONLY
+-#include "engine/GFTwoPi_Flee.h"
+ #include "engine/NCameraModes_CProjectileWeaponParams.h"
+ 
+ template std::vector<float> __fastcall NMaths::GetRootsNumerically<CCotMethod>(float, float, const CCotMethod&, long, long);
+--- a/rebuild/src/compiled/00/87/NCameraModesCRotateAround_Update_0087bd70.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCRotateAround_Update_0087bd70.cpp
+@@ -9,7 +9,6 @@
+ #include <math.h>
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
+ #define FABLE_RETAIL_NCAMERAMODES_CBASE_INLINE_ACCESSORS
+ #define FABLE_RETAIL_NCAMERAMODES_CBASE_SETPOSITION_INLINE
+--- a/rebuild/src/compiled/00/69/CGameCameraManager_Is2DAreaInViewingFrustrum_00697f80.cpp
++++ b/rebuild/src/compiled/00/69/CGameCameraManager_Is2DAreaInViewingFrustrum_00697f80.cpp
+@@ -17,7 +17,6 @@
+ #include "engine/CGameCameraManager.h"
+ #include "engine/NCameraModes_CBase.h"
+ 
+-extern const double TWO_PI;
+ 
+ bool CGameCameraManager::Is2DAreaInViewingFrustrum(const C3DVector& origin, float radius) const
+ {
+@@ -32,8 +31,8 @@
+     perp.AccurateNormalise();
+     float d_theta = 0.1f;
+     for (float theta = 0.0f; theta <= 1.0f; theta += d_theta) {
+-        C3DVector r = origin + line * (float)cos(theta * TWO_PI) * radius
+-                            + perp * (float)sin(theta * TWO_PI) * radius;
++        C3DVector r = origin + line * (float)cos(theta * (double)6.2831855f) * radius
++                            + perp * (float)sin(theta * (double)6.2831855f) * radius;
+         if (CamTools.IsPosInViewingFrustrum(r, cam_look_at, cam_pos, fov))
+             return true;
+     }
+--- a/rebuild/src/compiled/00/6e/CCombatWheel_GetRing_006e8520.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatWheel_GetRing_006e8520.cpp
+@@ -3,7 +3,6 @@
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
+ #define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+--- a/rebuild/src/compiled/00/6e/CCombatManager_IsCreatureOnRotatingCombatRing_006e93c0.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatManager_IsCreatureOnRotatingCombatRing_006e93c0.cpp
+@@ -3,7 +3,6 @@
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
+ #define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+--- a/rebuild/src/compiled/00/6e/CCombatManager_IsCreatureInAttackRingSector_006e94d0.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatManager_IsCreatureInAttackRingSector_006e94d0.cpp
+@@ -15,7 +15,6 @@
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
+ #define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+--- a/rebuild/src/compiled/00/74/CTCContainerRewardHero_GeneratePopoutVectorFromVars_0074e140.cpp
++++ b/rebuild/src/compiled/00/74/CTCContainerRewardHero_GeneratePopoutVectorFromVars_0074e140.cpp
+@@ -1,10 +1,14 @@
+ // CTCContainerRewardHero::GeneratePopoutVectorFromVars(long index, long count, long row, float spread) const -- the launch direction of the index-th of count reward items popping out of a container: spread across the arc around the facing angle, jittered, then adjusted for the row's trajectory
+ // Leaf: ?GeneratePopoutVectorFromVars@CTCContainerRewardHero@@ABE?AVC3DVector@@JJJM@Z
+ // Retail: 0x0074e140, 245 bytes, const thiscall member with hidden C3DVector return buffer.
++// Shape: ?InitialiseFromAngles@C3DVector@@QAEABV1@MMM@Z of engine/C3DVector.h stands in place with a pitch of 0 and a length of 1:
++//   0x0074E1DD cos(0.0) kept as a float, 0x0074E1E9 the angle times 0x0124F2B8 ((double)6.2831855f), 0x0074E205 sin(0.0).
+ // Flags:
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCPHYSICSBASE
+ #define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ANGLE_BODIES
+ #include <math.h>
+ #ifdef _MSC_VER
+ #pragma intrinsic(sin,cos)
+@@ -14,7 +18,6 @@
+ #include "engine/CThing.h"
+ #include "engine/CTCPhysicsBase.h"
+ #include "engine/CWorld.h"
+-extern const double TWO_PI;
+ float FABLE_FASTCALL GFFloatRandom(float range,unsigned long* seed);
+ C3DVector CTCContainerRewardHero::GeneratePopoutVectorFromVars(long index, long count, long row, float spread) const
+ {
+@@ -24,9 +27,8 @@
+     if (step > 1.0f / 24.0f)
+         step = 1.0f / 24.0f;
+     float angle = GFFloatRandom(step, PeekWorld().GetWorldSeed()) - step * 0.5f + facing + offset;
+-    float cosPitch = (float)cos(0.0);
+-    double yaw = angle * TWO_PI;
+-    C3DVector direction((float)(sin(yaw) * cosPitch), (float)(cos(yaw) * cosPitch), (float)(sin(0.0)));
++    C3DVector direction;
++    direction.InitialiseFromAngles(angle, 0.0f, 1.0f);
+     AdjustTrajectoryVector(row, direction);
+     return direction;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/74/NCreatureHiding_GetValidPositions_0074a5d0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureHiding_GetValidPositions_0074a5d0.cpp
+@@ -19,7 +19,6 @@
+ #include "engine/CTCShapeManager.h"
+ #include "engine/C2DBoxI.h"
+ #include "engine/C2DCoordI.h"
+-extern const double TWO_PI;
+ extern const float DELTA_NOTIONAL_ZERO;
+ namespace NCreatureHiding {
+ void __fastcall GetValidPositions(std::vector<C3DVector>& positions,const CWorldMap& wmap,
+@@ -33,7 +32,7 @@
+     for(float rad=0.0f;rad<radius+DELTA_NOTIONAL_ZERO;rad+=d_rad) {
+         long n_thet=(long)(rad*2.0f+1.0f);
+         for(long c1=0;c1<n_thet;++c1) {
+-            float thet=((float)c1/(float)n_thet)*TWO_PI;
++            float thet=((float)c1/(float)n_thet)*(double)6.2831855f;
+             C3DVector r=C3DVector((float)cos(thet),(float)sin(thet),0.0f)*rad+about_position;
+             if(!wmap.IsPosInMap(r)) continue;
+             bool got_collision=false;
+--- a/rebuild/src/compiled/00/8f/NCameraModesCPhysicsForceModelBase_UpdateScanListCPhysicsMeshObject_008fc050.cpp
++++ b/rebuild/src/compiled/00/8f/NCameraModesCPhysicsForceModelBase_UpdateScanListCPhysicsMeshObject_008fc050.cpp
+@@ -10,7 +10,6 @@
+ #define FABLE_RETAIL_CWORLD
+ #define FABLE_RETAIL_CGAMECAMERAMANAGER_WORLD
+ #define FABLE_RETAIL_CPHYSICSCOLLISIONPOINTSOBJECT_POINTS
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_SCAN_PASS30
+ #define FABLE_RETAIL_CPHYSICSFORCEMODELBASE_UNITSET_ANONYMOUS
+ #include "engine/NCameraModes_CPhysicsForceModelBase.h"
+--- a/rebuild/src/compiled/00/77/CTCSolidToThing_IsSolidToThing_00770de0.cpp
++++ b/rebuild/src/compiled/00/77/CTCSolidToThing_IsSolidToThing_00770de0.cpp
+@@ -47,7 +47,6 @@
+ #define FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
+ #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+ #define FABLE_RETAIL_GFDEBUGDYNAMICCAST
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ 
+ #include "fable_string.h"
+ #include "engine/CDefClassBase.h"
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_EntitySetFacingAngle_0089bdf0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_EntitySetFacingAngle_0089bdf0.cpp
+@@ -21,7 +21,6 @@
+ #include <math.h>
+ #pragma intrinsic(sin, cos)
+ #include "engine/C3DVector.h"
+-extern const double TWO_PI; // 0x0124F2B8 ((double)6.2831855f)
+ struct CTCBase_Retail;
+ class CTCBase;
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+@@ -88,7 +87,7 @@
+         look->StopLooking(0);
+     if (!immediate && look) {
+         float cosPitch = (float)cos(0.0);
+-        double yaw = angle * TWO_PI;
++        double yaw = angle * (double)6.2831855f;
+         C3DVector direction((float)(sin(yaw) * cosPitch), (float)(cos(yaw) * cosPitch), (float)sin(0.0));
+         look->LookAtPos(entity.GetPos() + direction, 0x21);
+         return;
+--- a/rebuild/src/compiled/00/81/NMaths_GetRootsNumericallyCVeryRandomFunctionToFindThe_008185b0.cpp
++++ b/rebuild/src/compiled/00/81/NMaths_GetRootsNumericallyCVeryRandomFunctionToFindThe_008185b0.cpp
+@@ -44,20 +44,17 @@
+ //   CTanMethod / CCotMethod GetValue. Outer brackets alone give the same bytes; Ego_d's line 94 (39 bytes) fits either.
+ // Family check (tools/il/fam8.py): the landed 0x0087AA10 (1504 bytes), 0x0087AFF0 (1522) and 0x0078B7C0 (1390) still grade
+ //   RELOCATION_MATCH with this template text, with and without the deallocate opt-in.
+-// Callees (names from the object's relocations): malloc 0x00BFEA0E, free 0x00BFEA14, memmove 0x00BFEAE6; globals TWO_PI 0x0124F2B8, DELTA_NOTIONAL_ZERO 0x0129BA3C (0.0001f).
++// Callees (names from the object's relocations): malloc 0x00BFEA0E, free 0x00BFEA14, memmove 0x00BFEAE6; constant (double)6.2831855f 0x0124F2B8 (engine/GFSin.h, GFCos.h), global DELTA_NOTIONAL_ZERO 0x0129BA3C (0.0001f).
+ #define FABLE_RETAIL_STLP_MALLOC_ALLOC_DEALLOCATE
+ #include "stlport/fable_containers.h"
+-#ifndef _MSC_VER
+-#define __cdecl
+-#define __fastcall
++#include "rebuild_abi.h"
++#include <math.h>
++#ifdef _MSC_VER
++#pragma intrinsic(fabs)
+ #endif
+-extern "C" { double __cdecl sin(double);double __cdecl cos(double);double __cdecl tan(double);double __cdecl fabs(double); }
+-#pragma intrinsic(sin,cos,tan,fabs)
+-#define FABLE_RETAIL_CREATURE_NAV_FLEE_COVER_PASS30
+-#include "engine/GFTwoPi_Flee.h"   // 0x0124F2B8 ?TWO_PI@@3NB: the shared pick-any definition, value visible (a namespace-scope const here was internal: _TWO_PI)
++#include "engine/GFSin.h"
++#include "engine/GFCos.h"
+ extern const float DELTA_NOTIONAL_ZERO;
+-inline double __fastcall GFSin(float angle){return sin(angle*TWO_PI);}
+-inline double __fastcall GFCos(float angle){return cos(angle*TWO_PI);}
+ namespace {
+ class CVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint
+ {
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationManager_FrameStart_00b81820.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationManager_FrameStart_00b81820.cpp
+@@ -8,7 +8,7 @@
+ //   CEngine::GetNonInterpolatedWorldTime (Ego_d: first used here), CEngineCamera::PeekNonHomogenousViewToViewScaleX,
+ //   CEngineResourceManager::GetMeshBank (Ego_r), CMeshDataBank::GetClothMemoryPool; Ego_d EMeshBankNo MAIN_MESH_BANK_NO.
+ //   Callees / globals: CEngineClothSimulationMeshBase::ClearStaticParticleSims 0x00B81450 (static __fastcall; engine/CEngineClothSimulationMeshBase.h), NEngineInternal::GPResourceManager 0x01436E98 / GPEngine 0x01436EA4 / GPCamera 0x01436EA0,
+-//   TWO_PI 0x0124F2B8, N3DMeshAllocators::ClothMemoryPool 0x013D2D70 (TWO_PI a bound spelling; the pool global is the Ego_d.pdb data symbol, NF94 q11257).
++//   the constant (double)6.2831855f 0x0124F2B8, N3DMeshAllocators::ClothMemoryPool 0x013D2D70 (the pool global is the Ego_d.pdb data symbol, NF94 q11257).
+ // Same-TU body: CEnginePrimitiveSimulationInfo::RunSimulation (Ego_d locals itr / sim), defined before the row as in Ego_d's object
+ //   order and expanded three times; it grades MATCH at its retail out-of-line copy 0x00B80B40.
+ #include <math.h>
+@@ -39,7 +39,6 @@
+ 
+ class CMovableResourceMemoryPool;
+ namespace N3DMeshAllocators { extern CMovableResourceMemoryPool* ClothMemoryPool; }   // 0x013D2D70: Ego_d.pdb ?ClothMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A (NF94, q11257; was g_ParticleMemoryPool)
+-extern const double TWO_PI;                                             // 0x0124F2B8
+ namespace NEngineInternal {
+ extern CEngine* GPEngine;                                               // 0x01436EA4
+ extern CEngineCamera* GPCamera;                                         // 0x01436EA0
+@@ -61,7 +60,7 @@
+     if (NEngineInternal::GPResourceManager->GetMeshBank(MAIN_MESH_BANK_NO) == 0)
+         return;
+     WindNoiseTime = WindNoiseSpeed * NEngineInternal::GPEngine->GetNonInterpolatedWorldTime();
+-    WindNoiseOffset = sin(WindNoiseTime * TWO_PI);
++    WindNoiseOffset = sin(WindNoiseTime * (double)6.2831855f);
+     Zoom = 1.0f > NEngineInternal::GPCamera->PeekNonHomogenousViewToViewScaleX() ? 1.0f : NEngineInternal::GPCamera->PeekNonHomogenousViewToViewScaleX();
+     CMovableResourceMemoryPool* old_cloth_pool = N3DMeshAllocators::ClothMemoryPool;
+     N3DMeshAllocators::ClothMemoryPool = NEngineInternal::GPResourceManager->GetMeshBank(MAIN_MESH_BANK_NO)->GetClothMemoryPool();
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenChest_Update_00853830.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenChest_Update_00853830.cpp
+@@ -13,7 +13,6 @@
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_C3DVECTOR_ADD_NAMED_RESULT
+ #include "rebuild_abi.h"
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #include "engine/GFSin.h"
+ #include "engine/GFCos.h"
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -41,7 +40,7 @@
+ 
+     {
+         C3DVector heightOffset(0, 0, Height);
+-        double angle = Theta * TWO_PI;
++        double angle = Theta * (double)6.2831855f;
+         C3DVector pos = (AxisX * (float)sin(angle) + AxisY * (float)cos(angle)) * Rad + Origin;
+         pos.Z += heightOffset.Z;
+         Theta = DeltaTheta + Theta;
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleUseLamp_Update_00853ba0.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleUseLamp_Update_00853ba0.cpp
+@@ -8,7 +8,6 @@
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_C3DVECTOR_INITIALISE_SCALE
+ #define FABLE_RETAIL_C3DVECTOR_INITIALISE_ADD
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
+ #define FABLE_RETAIL_NCAMERAMODES_CBASE_INLINE_ACCESSORS
+ #define FABLE_RETAIL_NCAMERAMODES_CBASE_SETPOSITION_INLINE
+@@ -40,14 +39,13 @@
+ #include "engine/ThingAlive.h"
+ #include "engine/NCameraModes_CScriptModuleUseLamp.h"
+ #pragma intrinsic(sin,cos)
+-extern const double TWO_PI;   // 0x0124F2B8
+ namespace NCameraModes {
+ void CScriptModuleUseLamp::Update()
+ {
+     if (IS_THING_ALIVE(PLamp) && IS_THING_ALIVE(PCreature)) {
+         {
+             C3DVector height_offset(0.0f, 0.0f, Height);
+-            double scale = TWO_PI;
++            double scale = (double)6.2831855f;
+             double angle = Theta * scale;
+             C3DVector pos = (AxisX * (float)sin(angle) + AxisY * (float)cos(angle)) * Rad + Origin;
+             pos.Z += height_offset.Z;
+--- a/rebuild/src/compiled/00/80/CTCTargetingPlayer_UpdateTargetedPositionRandomWalk_00803540.cpp
++++ b/rebuild/src/compiled/00/80/CTCTargetingPlayer_UpdateTargetedPositionRandomWalk_00803540.cpp
+@@ -9,7 +9,6 @@
+ #define FABLE_RETAIL_C3DVECTOR_CROSS_OPERATOR_PASS29
+ #define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COMPONENT_CTOR
+ #define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COPY_FORMAL
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+--- a/rebuild/src/compiled/00/80/CTCDExplosion_UpdateDynamicExplosion_0080d300.cpp
++++ b/rebuild/src/compiled/00/80/CTCDExplosion_UpdateDynamicExplosion_0080d300.cpp
+@@ -33,7 +33,6 @@
+ #include "engine/CMainGameComponent.h"
+ #include "engine/CWorld.h"
+ #include "engine/CWorldMap.h"
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #include "engine/GFSin.h"
+ #include "engine/GFCos.h"
+ #include "engine/ThingAlive.h"
+--- a/rebuild/src/compiled/00/97/CAIStateGroupCreatureTakeCover_MoveFromCoverToFiringPosition_0097a1b0.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupCreatureTakeCover_MoveFromCoverToFiringPosition_0097a1b0.cpp
+@@ -15,7 +15,6 @@
+ //   COVER) and ~CCombatActionBase 0x0062E900, CBaseIntelligentPointer 0x00A01B10 / GetPItem 0x00A01B50 / SetPItem 0x00A01B90.
+ #define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
+ #define FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+--- a/rebuild/src/compiled/00/a0/CCamera_GetAngleXZ_00a0c450.cpp
++++ b/rebuild/src/compiled/00/a0/CCamera_GetAngleXZ_00a0c450.cpp
+@@ -24,7 +24,6 @@
+ extern "C" double __cdecl cos(double x);
+ #pragma intrinsic(atan2, fmod, acos, sqrt, sin, cos)
+ 
+-extern const double TWO_PI;                           // 0x0124F2B8 (double)(2 * 3.1415927f); established spelling (the TU defined a local copy before naming wave 13)
+ 
+ class C3DVector {
+ public:
+@@ -34,10 +33,10 @@
+     const float Dot(const C3DVector& other) const { return Z * other.Z + Y * other.Y + X * other.X; }
+     FABLE_FORCEINLINE const C3DVector& InitialiseFromAngles(float angleXY, float angleYZ, float length)
+     {
+-        float cosYZ = (float)cos(angleYZ * TWO_PI);
+-        X = (float)(sin(angleXY * TWO_PI) * (cosYZ * length));
+-        Y = (float)(cos(angleXY * TWO_PI) * (cosYZ * length));
+-        Z = (float)(sin(angleYZ * TWO_PI) * length);
++        float cosYZ = (float)cos(angleYZ * (double)6.2831855f);
++        X = (float)(sin(angleXY * (double)6.2831855f) * (cosYZ * length));
++        Y = (float)(cos(angleXY * (double)6.2831855f) * (cosYZ * length));
++        Z = (float)(sin(angleYZ * (double)6.2831855f) * length);
+         return *this;
+     }
+ };
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_UnsheatheMeleeWeapon_00666820.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_UnsheatheMeleeWeapon_00666820.cpp
+@@ -45,7 +45,6 @@
+ #define FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
+ #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+ #define FABLE_RETAIL_GFDEBUGDYNAMICCAST
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ 
+ #include "fable_string.h"
+ #include "engine/CDefClassBase.h"
+--- a/rebuild/src/compiled/00/96/CAIStateGroupMeleeCombatNearby_IsEnemyCreatureNearCombatPosition_0096e830.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupMeleeCombatNearby_IsEnemyCreatureNearCombatPosition_0096e830.cpp
+@@ -9,8 +9,8 @@
+ //   ?GetCombatManager@CWorld@@QAEAAVCCombatManager@@XZ), CCombatManager::GetPreferredPos 0x006EA770, CThing::GetPos 0x004C73D0 (x4),
+ //   CBaseIntelligentPointer::GetPItem 0x00A01B50 (x2 on PEnemy +0x14), IsEnemyCreatureInCombatPosition 0x0096E700.
+ // Data: GFastOneOverSqrtTable 0x013CE558, 3.0f 0x0122DED4, 0.5f 0x0122F59C, 0.0f 0x0122DEDC, 0.8333333f 0x012925CC (the landed
+-//   sibling's reach scale), 2.8f 0x01297070, and cos's argument 0x01297068 = (double)(85/360 turns as a float) * TWO_PI
+-//   (1.4835298638662664: GFCos(float turns) with the ?TWO_PI@@3NB const double, folded).
++//   sibling's reach scale), 2.8f 0x01297070, and cos's argument 0x01297068 = (double)(85/360 turns as a float) * (double)6.2831855f
++//   (1.4835298638662664: GFCos(float turns) of engine/GFCos.h, folded).
+ // Shape: CAIStateGroup_MeleeCombatNearby::GetCombatManager (inline) evaluates GetWorld before the GetPreferredPos pushes, with the
+ //   creature loaded first into edi (0x0096E84F; a direct `GetWorld().PThingCombatManager_ptr->` pushes first). The planar
+ //   directions are `a - b` with Z then zeroed (an explicit (x, y, 0.0f) constructor leaves toEnemy.Z live on the x87 stack and
+@@ -60,9 +60,7 @@
+ #include "engine/CAIBrain.h"
+ #include "engine/CAIStateGroup_MeleeCombatNearbyBase.h"
+ #include "engine/CAIStateGroup_MeleeCombatNearby.h"
+-
+-const double TWO_PI = 6.283185482025146484375;          // 0x0124F2B8 ?TWO_PI@@3NB (internal-linkage const: folded here)
+-inline double FABLE_FASTCALL GFCos(float angle) { return cos(angle * TWO_PI); }   // angle in turns
++#include "engine/GFCos.h"
+ 
+ bool CAIStateGroup_MeleeCombatNearby::IsEnemyCreatureNearCombatPosition() const
+ {
+--- a/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdown_CCombatActionGenericStrikeResponseKnockdown_00867a70.cpp
++++ b/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdown_CCombatActionGenericStrikeResponseKnockdown_00867a70.cpp
+@@ -31,7 +31,6 @@
+ #define FABLE_RETAIL_CRIGHTHANDEDSET
+ #define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
+ #define FABLE_RETAIL_GFANGLES_SIGNED_ROUNDING
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+ #define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT
+ #define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT_BODY
+--- a/rebuild/src/compiled/00/78/CDefClassBase_GetSubDefCShipDef_00787ae0.cpp
++++ b/rebuild/src/compiled/00/78/CDefClassBase_GetSubDefCShipDef_00787ae0.cpp
+@@ -24,7 +24,6 @@
+ #define FABLE_RETAIL_CGAMETIMEMANAGER
+ #define FABLE_RETAIL_CWORLD
+ #define FABLE_RETAIL_CTCPHYSICSBASE
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #include "engine/CThing.h"
+ #include "engine/CThingBaseDef.h"
+ #include "engine/CShipDef.h"
+--- a/rebuild/src/compiled/00/73/CTCCombat_GetBlockAbilityIterator_00734880.cpp
++++ b/rebuild/src/compiled/00/73/CTCCombat_GetBlockAbilityIterator_00734880.cpp
+@@ -48,7 +48,6 @@
+ #define FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
+ #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+ #define FABLE_RETAIL_GFDEBUGDYNAMICCAST
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ 
+ #include "fable_string.h"
+ #include "engine/CDefClassBase.h"
+--- a/rebuild/src/compiled/00/73/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007331e0.cpp
++++ b/rebuild/src/compiled/00/73/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007331e0.cpp
+@@ -53,7 +53,6 @@
+ #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+ #define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+ #define FABLE_RETAIL_GFDEBUGDYNAMICCAST
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #include "fable_string.h"
+ #include "engine/CDefClassBase.h"
+ #include "engine/C3DVector.h"
+--- a/rebuild/src/compiled/00/73/CCombatAbility_IsUsable_00733340.cpp
++++ b/rebuild/src/compiled/00/73/CCombatAbility_IsUsable_00733340.cpp
+@@ -45,7 +45,6 @@
+ #define FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
+ #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+ #define FABLE_RETAIL_GFDEBUGDYNAMICCAST
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ 
+ #include "fable_string.h"
+ #include "engine/CDefClassBase.h"
+--- a/rebuild/src/compiled/00/73/CTCCombat_IsToBlock_007348c0.cpp
++++ b/rebuild/src/compiled/00/73/CTCCombat_IsToBlock_007348c0.cpp
+@@ -46,7 +46,6 @@
+ #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+ #define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+ #define FABLE_RETAIL_GFDEBUGDYNAMICCAST
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ 
+ #include "fable_string.h"
+ #include "engine/CDefClassBase.h"
+--- a/rebuild/src/compiled/00/73/CTCCombat_GetBlockAbilityIterator_00734340.cpp
++++ b/rebuild/src/compiled/00/73/CTCCombat_GetBlockAbilityIterator_00734340.cpp
+@@ -47,7 +47,6 @@
+ #define FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
+ #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+ #define FABLE_RETAIL_GFDEBUGDYNAMICCAST
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ 
+ #include "fable_string.h"
+ #include "engine/CDefClassBase.h"
+--- a/rebuild/src/compiled/00/73/global_BinarySearchIntelligentPointer_00737880.cpp
++++ b/rebuild/src/compiled/00/73/global_BinarySearchIntelligentPointer_00737880.cpp
+@@ -45,7 +45,6 @@
+ #define FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
+ #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+ #define FABLE_RETAIL_GFDEBUGDYNAMICCAST
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ 
+ #include "fable_string.h"
+ #include "engine/CDefClassBase.h"
+--- a/rebuild/src/compiled/00/a5/CMatrix3x4_SetFromVectorAndAngle_00a55f90.cpp
++++ b/rebuild/src/compiled/00/a5/CMatrix3x4_SetFromVectorAndAngle_00a55f90.cpp
+@@ -4,7 +4,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A55F90, 259 bytes, thiscall, `ret 8`.
+ // The normal and angle parameters and the scalar product locals follow Ego_d.
+ #define FABLE_RETAIL_CMATRIX3X4_SETFROMVECTORANDANGLE
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #include "engine/CMatrix3x4.h"
+ #include "engine/GFSin.h"
+ #include "engine/GFCos.h"
+--- a/rebuild/tests/00/b1/NParticleEngineCPSCOrbitCOrbitState_Update_00b16410_test.cpp
++++ b/rebuild/tests/00/b1/NParticleEngineCPSCOrbitCOrbitState_Update_00b16410_test.cpp
+@@ -8,7 +8,7 @@
+ //                   RotateSpeed +0x20, three more floats the row does not read
+ //   CMatrix3x4      E11..E43, twelve floats, rows of three
+ // The four things the row object leaves undefined are defined here under their retail names: GFastCosTable (1025 floats),
+-// DELTA_NOTIONAL_ZERO, TWO_PI and NParticleEngine::GetOneOverTickRate (counted, returns the case's tick interval).
++// DELTA_NOTIONAL_ZERO and NParticleEngine::GetOneOverTickRate (counted, returns the case's tick interval).
+ // An independent model (RunModel, double arithmetic, its own table lookups and its own rotations) computes the expected state
+ // and matrix. Fields the function copies (the position ring, the tangent shift, the matrix translation) must be bit-equal;
+ // computed floats must agree within 2e-6 of the case's magnitude bound (a float store rounds to 6e-8 of the value and at most
+@@ -31,7 +31,7 @@
+ extern float GFastCosTable[1025];
+ float GFastCosTable[1025];                                           // 0x013CD550: cos(2*pi*k/1024), k = 0..1024
+ extern const float DELTA_NOTIONAL_ZERO = 9.999999747378752e-05f;     // 0x0129BA3C (bits 0x38D1B717)
+-extern const double TWO_PI = 6.2831854820251465;                     // 0x0124F2B8 (the float two-pi as a double)
++static const double TWO_PI = 6.2831854820251465;                     // the float 6.2831855f as a double
+ static float g_tick; static int g_tickCalls;
+ namespace NParticleEngine { float __fastcall GetOneOverTickRate() { g_tickCalls++; return g_tick; } }   // 0x00AEAA00
+ 
+--- a/rebuild/tests/00/87/NCameraModes_DrawPyramid_008764e0_test.cpp
++++ b/rebuild/tests/00/87/NCameraModes_DrawPyramid_008764e0_test.cpp
+@@ -8,7 +8,6 @@
+ #define FABLE_RETAIL_CGAMECOMPONENT
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+ #define FABLE_RETAIL_SCOPED_PTR
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_CRGBCOLOUR
+ #include "rebuild_abi.h"
+ #include "engine/GFSin.h"
+@@ -156,7 +155,7 @@
+ CIEngine::~CIEngine() {}
+ CCharString::~CCharString() {}
+ long CMainGameComponent::ConstantFPS = 30;
+-const double TWO_PI = (double)6.2831855f;
++static const double TWO_PI = (double)6.2831855f;
+ 
+ static long Frame;
+ long __fastcall CWorld::GetFrame() { return Frame; }
+--- a/rebuild/tests/00/87/NCameraModesCZTargetNew_GetCameraPosition_00872af0_test.cpp
++++ b/rebuild/tests/00/87/NCameraModesCZTargetNew_GetCameraPosition_00872af0_test.cpp
+@@ -2,14 +2,13 @@
+ #define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
+ #define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
+ #include "engine/C3DVector.h"
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #include "engine/GFSin.h"
+ #include "engine/GFCos.h"
+ #include "engine/GFAngles.h"
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <float.h>
+-const double TWO_PI=6.283185482025146484375;
++static const double TWO_PI = 6.283185482025146484375;
+ struct TestThing {C3DVector position;const C3DVector& GetPos()const{return position;}};
+ struct Definition {float ZTargetStringLengthToObservedThing,ZTargetStringLengthPerpendicularToObservedThing;};
+ struct Target {bool present,dead;};
+--- a/rebuild/tests/00/87/CCreatureAction_InterruptableMidAttackAutoTurn_SetupTurningAnimation_0087cfe0_test.cpp
++++ b/rebuild/tests/00/87/CCreatureAction_InterruptableMidAttackAutoTurn_SetupTurningAnimation_0087cfe0_test.cpp
+@@ -58,7 +58,6 @@
+ #define FABLE_RETAIL_CRIGHTHANDEDSET
+ #define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
+ #define FABLE_RETAIL_GFANGLES_SIGNED_ROUNDING
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+ #define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT
+ #define FABLE_RETAIL_CANIMATIONENTRY_GETROTATION
+@@ -138,7 +137,7 @@
+ static Storage<CTCPhysicsBase> targetPhysics;
+ static unsigned targetPositionCalls, targetFrameCalls, placed;
+ static float distance, targetAngle;
+-extern const double TWO_PI = (double)6.2831855f;
++static const double TWO_PI = (double)6.2831855f;
+ 
+ static unsigned fades, copies, comparisons;
+ CMainGameComponent* CMainGameComponent::PMainGameComponent=reinterpret_cast<CMainGameComponent*>(game.bytes);
+--- a/rebuild/tests/00/87/NMaths_GetRootsNumericallyCTanMethod_0087aa10_test.cpp
++++ b/rebuild/tests/00/87/NMaths_GetRootsNumericallyCTanMethod_0087aa10_test.cpp
+@@ -1,14 +1,14 @@
+ // Behaviour test for 0x0087AA10 NMaths::GetRootsNumerically<CTanMethod>.
+ // The row is a template instance over a class of an unnamed namespace: its symbol carries a hash of the row's file path (`?A0x........`), so no other file can
+-// name it, and a plain link drops it, because nothing refers to it. The test therefore takes TWO_PI from the row's object (it does not link without it), checks
+-// its value and computes with it, and has two modes, told apart at run time and printed:
++// name it, and a plain link drops it, because nothing refers to it. The test therefore takes GFSin from the row's object (it does not link without it), checks
++// its values, and has two modes, told apart at run time and printed:
+ //   REAL OBJECT (linked with /OPT:NOREF): the function is found in the test's own image as the code that refers to DELTA_NOTIONAL_ZERO (only the row's
+ //     object does; its first reference is in the first 16 bytes) and called through a pointer (/Gr: result vector in ecx, the functor in edx, the two floats and
+ //     two longs on the stack). Every case is compared float for float with the reference model.
+ //   MODEL ONLY (a plain link, as the landing verifier does): the reference model alone is checked against the mathematics (each root brackets a sign change
+ //     within the accuracy). This mode does not run the row's function.
+ // Fixtures: the functor is four floats Tx, Ty, Rad, Ki; its value is (Ty/Rad - cos a) / (Tx/Rad - sin a) + tan(a + Ki) with the angles
+-//   in turns (TWO_PI 0x0124F2B8), so it has poles as well as roots. The result is an STLport vector<float> (start, finish, end of storage; malloc / free).
++//   in turns (the constant 0x0124F2B8), so it has poles as well as roots. The result is an STLport vector<float> (start, finish, end of storage; malloc / free).
+ //   DELTA_NOTIONAL_ZERO 0x0129BA3C = 0.0001f.
+ // Reference model: as in the test of 0x008185B0 (another instance of the same template). A pole changes the sign too, so it counts as a bracket; there the values
+ //   grow and the flags drop it. A case is compared only when no decision of the model is within rounding distance of flipping; the others are counted as skipped.
+@@ -27,7 +27,8 @@
+ extern const float DELTA_NOTIONAL_ZERO = 0.0001f;
+ static const float* g_delta_ptr = &DELTA_NOTIONAL_ZERO;                 // read from data: the test's code never names the constant
+ static const double kDelta = (double)0.0001f;
+-extern const double TWO_PI;                                                // 0x0124F2B8, from the row's object
++double __fastcall GFSin(float angle);                                       // from the row's object
++static const double TWO_PI = 6.283185482025146484375;                      // the float 6.2831855f as a double: the value at 0x0124F2B8
+ 
+ struct Functor { float Tx, Ty, Rad, Ki; };
+ struct VecF { float* start; float* finish; float* eos; };
+@@ -216,7 +217,7 @@
+ {
+     SetUnhandledExceptionFilter(Crash);
+     CreateThread(0, 0, Watchdog, 0, 0, 0);
+-    if (TWO_PI != 6.283185482025146484375) Fail("TWO_PI", TWO_PI, 6.283185482025146484375);
++    if (fabs(GFSin(0.25f) - sin(0.25 * TWO_PI)) > 1e-15 || fabs(GFSin(0.1f) - sin((double)0.1f * TWO_PI)) > 1e-15) Fail("GFSin", GFSin(0.1f), sin((double)0.1f * TWO_PI));
+     g_row = FindRow();
+     Anchors();
+     RandomCases(4000);
+--- a/rebuild/tests/00/87/NMaths_GetRootsNumericallyCCotMethod_0087aff0_test.cpp
++++ b/rebuild/tests/00/87/NMaths_GetRootsNumericallyCCotMethod_0087aff0_test.cpp
+@@ -1,14 +1,14 @@
+ // Behaviour test for 0x0087AFF0 NMaths::GetRootsNumerically<CCotMethod>.
+ // The row is a template instance over a class of an unnamed namespace: its symbol carries a hash of the row's file path (`?A0x........`), so no other file can
+-// name it, and a plain link drops it, because nothing refers to it. The test therefore takes TWO_PI from the row's object (it does not link without it), checks
+-// its value and computes with it, and has two modes, told apart at run time and printed:
++// name it, and a plain link drops it, because nothing refers to it. The test therefore takes GFSin from the row's object (it does not link without it), checks
++// its values, and has two modes, told apart at run time and printed:
+ //   REAL OBJECT (linked with /OPT:NOREF): the function is found in the test's own image as the code that refers to DELTA_NOTIONAL_ZERO (only the row's
+ //     object does; its first reference is in the first 16 bytes) and called through a pointer (/Gr: result vector in ecx, the functor in edx, the two floats and
+ //     two longs on the stack). Every case is compared float for float with the reference model.
+ //   MODEL ONLY (a plain link, as the landing verifier does): the reference model alone is checked against the mathematics (each root brackets a sign change
+ //     within the accuracy). This mode does not run the row's function.
+ // Fixtures: the functor is four floats Tx, Ty, Rad, Ki; its value is (Tx/Rad - sin a) / (Ty/Rad - cos a) + 1/tan(a + Ki) with the angles
+-//   in turns (TWO_PI 0x0124F2B8), so it has poles as well as roots. The result is an STLport vector<float> (start, finish, end of storage; malloc / free).
++//   in turns (the constant 0x0124F2B8), so it has poles as well as roots. The result is an STLport vector<float> (start, finish, end of storage; malloc / free).
+ //   DELTA_NOTIONAL_ZERO 0x0129BA3C = 0.0001f.
+ // Reference model: as in the test of 0x008185B0 (another instance of the same template). A pole changes the sign too, so it counts as a bracket; there the values
+ //   grow and the flags drop it. A case is compared only when no decision of the model is within rounding distance of flipping; the others are counted as skipped.
+@@ -27,7 +27,8 @@
+ extern const float DELTA_NOTIONAL_ZERO = 0.0001f;
+ static const float* g_delta_ptr = &DELTA_NOTIONAL_ZERO;                 // read from data: the test's code never names the constant
+ static const double kDelta = (double)0.0001f;
+-extern const double TWO_PI;                                                // 0x0124F2B8, from the row's object
++double __fastcall GFSin(float angle);                                       // from the row's object
++static const double TWO_PI = 6.283185482025146484375;                      // the float 6.2831855f as a double: the value at 0x0124F2B8
+ 
+ struct Functor { float Tx, Ty, Rad, Ki; };
+ struct VecF { float* start; float* finish; float* eos; };
+@@ -216,7 +217,7 @@
+ {
+     SetUnhandledExceptionFilter(Crash);
+     CreateThread(0, 0, Watchdog, 0, 0, 0);
+-    if (TWO_PI != 6.283185482025146484375) Fail("TWO_PI", TWO_PI, 6.283185482025146484375);
++    if (fabs(GFSin(0.25f) - sin(0.25 * TWO_PI)) > 1e-15 || fabs(GFSin(0.1f) - sin((double)0.1f * TWO_PI)) > 1e-15) Fail("GFSin", GFSin(0.1f), sin((double)0.1f * TWO_PI));
+     g_row = FindRow();
+     Anchors();
+     RandomCases(4000);
+--- a/rebuild/tests/00/87/CCreatureAction_InterruptableMidAttackAutoTurn_Initialise_0087d590_test.cpp
++++ b/rebuild/tests/00/87/CCreatureAction_InterruptableMidAttackAutoTurn_Initialise_0087d590_test.cpp
+@@ -58,7 +58,6 @@
+ #define FABLE_RETAIL_CRIGHTHANDEDSET
+ #define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
+ #define FABLE_RETAIL_GFANGLES_SIGNED_ROUNDING
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+ #define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT
+ #define FABLE_RETAIL_CANIMATIONENTRY_GETROTATION
+@@ -138,7 +137,7 @@
+ static Storage<CTCPhysicsBase> targetPhysics;
+ static unsigned targetPositionCalls, targetFrameCalls, placed;
+ static float distance, targetAngle;
+-extern const double TWO_PI = (double)6.2831855f;
++static const double TWO_PI = (double)6.2831855f;
+ 
+ static unsigned fades, copies, comparisons;
+ CMainGameComponent* CMainGameComponent::PMainGameComponent=reinterpret_cast<CMainGameComponent*>(game.bytes);
+--- a/rebuild/tests/00/69/CGameCameraManager_Is2DAreaInViewingFrustrum_00697f80_test.cpp
++++ b/rebuild/tests/00/69/CGameCameraManager_Is2DAreaInViewingFrustrum_00697f80_test.cpp
+@@ -62,7 +62,7 @@
+     bool Is2DAreaInViewingFrustrum(const C3DVector& origin, float radius) const;
+ };
+ 
+-extern const double TWO_PI = 6.2831854820251465;
++static const double TWO_PI = 6.2831854820251465;
+ using std::cos;
+ using std::sin;
+ 
+--- a/rebuild/tests/00/74/NCreatureHiding_GetValidPositions_0074a5d0_test.cpp
++++ b/rebuild/tests/00/74/NCreatureHiding_GetValidPositions_0074a5d0_test.cpp
+@@ -2877,7 +2877,6 @@
+ #endif
+ 
+ 
+-extern const double TWO_PI;
+ extern const float DELTA_NOTIONAL_ZERO;
+ namespace NCreatureHiding {
+ void __fastcall GetValidPositions(std::vector<C3DVector>& positions,const CWorldMap& wmap,
+@@ -2891,7 +2890,7 @@
+     for(float rad=0.0f;rad<radius+DELTA_NOTIONAL_ZERO;rad+=d_rad) {
+         long n_thet=(long)(rad*2.0f+1.0f);
+         for(long c1=0;c1<n_thet;++c1) {
+-            float thet=((float)c1/(float)n_thet)*TWO_PI;
++            float thet=((float)c1/(float)n_thet)*(double)6.2831855f;
+             C3DVector r=C3DVector((float)cos(thet),(float)sin(thet),0.0f)*rad+about_position;
+             if(!wmap.IsPosInMap(r)) continue;
+             bool got_collision=false;
+@@ -3209,7 +3208,6 @@
+ bool CWorldMap::DrawFindLastUnblockedThemePositionAndReportCollision(const C3DVector &,const C3DVector &,C3DVector &) const { assert(false); abort(); }
+ void CWorldMap::LoadScriptBrushesFromFile(long,CCountedPointer<CAFile>) { assert(false); abort(); }
+ long CWorldMap::AllocateNewMap() { assert(false); abort(); }
+-const double TWO_PI=6.283185482025146484375;
+ const float DELTA_NOTIONAL_ZERO=0.0000999999974737875163555145263671875f;
+ static bool TestInMap,TestPassable,TestExclude,TestMesh,TestHit;
+ static int TestMapCalls,TestGroundCalls,TestPassCalls,TestExcludeCalls,TestMeshCalls,TestHitCalls,TestSearchCalls,TestCopies;
+--- a/rebuild/tests/00/74/CTCContainerRewardHero_GeneratePopoutVectorFromVars_0074e140_test.cpp
++++ b/rebuild/tests/00/74/CTCContainerRewardHero_GeneratePopoutVectorFromVars_0074e140_test.cpp
+@@ -1,52 +1,66 @@
+-// Standalone test of the current production function body with observed callees stubbed.
+-#include <assert.h>
++// Behaviour test of 0x0074E140 CTCContainerRewardHero::GeneratePopoutVectorFromVars, run on the row's own object.
++// The object calls four functions; the test supplies them and records what they get: GetFacingAngleXY through slot 63 of the physics component's class
++// table, CTCBase::PeekWorld, CWorld::GetWorldSeed, GFFloatRandom and AdjustTrajectoryVector. Expected values come from the formula written here in double.
+ #include <stdio.h>
++#include <string.h>
+ #include <math.h>
+-#define FABLE_FASTCALL
+-class C3DVector { public: float X,Y,Z; C3DVector(float x,float y,float z):X(x),Y(y),Z(z){} };
+-static unsigned long seed;
+-static float facing_value,random_value,random_range;
+-static long adjusted_row;
+-class CWorld { public: unsigned long* GetWorldSeed(){return &seed;} };
+-static CWorld world;
+-static CWorld& PeekWorld(){return world;}
+-class CTCPhysicsBase { public: float GetFacingAngleXY(){return facing_value;} };
+-static CTCPhysicsBase physics;
+-class CThing { public: CTCPhysicsBase* GetPhysicsTC(){return &physics;} };
+-class CTCContainerRewardHero { public:
+-    CThing* ParentThing;
+-    C3DVector GeneratePopoutVectorFromVars(long,long,long,float)const;
+-    void AdjustTrajectoryVector(long row,C3DVector& direction)const {adjusted_row=row;direction.Z+=(float)row;}
++class C3DVector { public: float X, Y, Z; C3DVector() {} C3DVector(const C3DVector& v) : X(v.X), Y(v.Y), Z(v.Z) {} };
++class CWorld { public: unsigned long* GetWorldSeed() const; };
++class CTCBase { public: void* Table; unsigned char* ParentThing; protected: const CWorld& PeekWorld() const; };
++class CTCContainerRewardHero : public CTCBase {
++protected:
++    void AdjustTrajectoryVector(long row, C3DVector& direction) const;
++private:
++    C3DVector GeneratePopoutVectorFromVars(long index, long count, long row, float spread) const;
++    friend C3DVector Call(const CTCContainerRewardHero& c, long index, long count, long row, float spread);
+ };
+-const double TWO_PI=6.28318530717958647692;
+-float GFFloatRandom(float range,unsigned long* given_seed){assert(given_seed==&seed);random_range=range;return random_value;}
+-C3DVector CTCContainerRewardHero::GeneratePopoutVectorFromVars(long index, long count, long row, float spread) const
++C3DVector Call(const CTCContainerRewardHero& c, long index, long count, long row, float spread) { return c.GeneratePopoutVectorFromVars(index, count, row, spread); }
++
++static int g_fail, g_order, g_atFacing, g_atWorld, g_atRandom, g_atAdjust;
++static float g_facing, g_random, g_range;
++static long g_row;
++static C3DVector g_seen;
++static const void* g_who[3];
++static unsigned char g_physics[16], g_thing[0x80], g_worldObject[16];
++static unsigned long g_seed = 77;
++static void Check(bool ok, const char* what) { if (!ok) { ++g_fail; printf("FAIL %s\n", what); } }
++
++struct Physics { float Facing() { g_atFacing = ++g_order; g_who[0] = this; return g_facing; } };
++const CWorld& CTCBase::PeekWorld() const { g_atWorld = ++g_order; g_who[1] = this; return *(const CWorld*)g_worldObject; }
++unsigned long* CWorld::GetWorldSeed() const { g_who[2] = this; return &g_seed; }
++float __fastcall GFFloatRandom(float range, unsigned long* seed) { g_atRandom = ++g_order; g_range = range; Check(seed == &g_seed, "the seed of the world"); return g_random; }
++void CTCContainerRewardHero::AdjustTrajectoryVector(long row, C3DVector& direction) const
+ {
+-    float offset = ((float)index / (float)count * 2.0f - 1.0f) * (spread * 0.5f);
+-    float facing = ParentThing->GetPhysicsTC()->GetFacingAngleXY();
+-    float step = 1.0f / (float)count;
+-    if (step > 1.0f / 24.0f)
+-        step = 1.0f / 24.0f;
+-    float angle = GFFloatRandom(step, PeekWorld().GetWorldSeed()) - step * 0.5f + facing + offset;
+-    float cosPitch = (float)cos(0.0);
+-    double yaw = angle * TWO_PI;
+-    C3DVector direction((float)(sin(yaw) * cosPitch), (float)(cos(yaw) * cosPitch), (float)(sin(0.0)));
+-    AdjustTrajectoryVector(row, direction);
+-    return direction;
++    g_atAdjust = ++g_order; g_row = row; g_seen = direction; direction.Z += 10.0f + row;
+ }
+ 
++static void* g_table[80];
++static void Case(const CTCContainerRewardHero& c, long index, long count, long row, float spread, float facing, float random)
++{
++    g_order = 0; g_facing = facing; g_random = random;
++    C3DVector r = Call(c, index, count, row, spread);
++    double step = 1.0 / count; if (step > 1.0 / 24.0) step = 1.0 / 24.0;
++    double angle = random - step * 0.5 + facing + ((double)index / count * 2.0 - 1.0) * (spread * 0.5), turn = 6.283185307179586 * angle;
++    Check(fabs(g_range - step) < 1e-7, "range of the random part");
++    Check(fabs(g_seen.X - sin(turn)) < 1e-5 && fabs(g_seen.Y - cos(turn)) < 1e-5 && g_seen.Z == 0.0f, "direction handed to AdjustTrajectoryVector");
++    Check(r.X == g_seen.X && r.Y == g_seen.Y && r.Z == 10.0f + row, "the adjusted direction is returned");
++    Check(g_row == row, "row");
++    Check(g_atFacing == 1 && g_atWorld == 2 && g_atRandom == 3 && g_atAdjust == 4 && g_order == 4, "order of the calls");
++    Check(g_who[0] == g_physics && g_who[1] == &c && g_who[2] == g_worldObject, "objects of the calls");
++}
+ 
+-static void near(float a,float b){assert(fabs(a-b)<0.00001f);}
+-int main(){
+-    CThing thing; CTCContainerRewardHero container;container.ParentThing=&thing;
+-    facing_value=0.0f;random_value=(1.0f/24.0f)*0.5f;
+-    C3DVector first=container.GeneratePopoutVectorFromVars(0,8,3,0.0f);
+-    near(random_range,1.0f/24.0f);near(first.X,0.0f);near(first.Y,1.0f);near(first.Z,3.0f);assert(adjusted_row==3);
+-    facing_value=0.25f;random_value=(1.0f/32.0f)*0.5f;
+-    C3DVector second=container.GeneratePopoutVectorFromVars(16,32,0,0.5f);
+-    near(random_range,1.0f/32.0f);near(second.X,1.0f);near(second.Y,0.0f);near(second.Z,0.0f);
+-    facing_value=0.0f;random_value=(1.0f/24.0f)*0.5f;
+-    C3DVector third=container.GeneratePopoutVectorFromVars(0,24,2,0.5f);
+-    near(third.X,-1.0f);near(third.Y,0.0f);near(third.Z,2.0f);
+-    puts("0074e140_TEST PASS");return 0;
+-}
+\ No newline at end of file
++int main()
++{
++    float (Physics::*f)() = &Physics::Facing; memcpy(&g_table[63], &f, 4);           // +0xFC
++    *(void**)g_physics = g_table; *(void**)(g_thing + 0x60) = g_physics;
++    CTCContainerRewardHero c; c.Table = 0; c.ParentThing = g_thing;
++    Case(c, 0, 8, 3, 0.0f, 0.0f, 0.0f);
++    Case(c, 0, 8, 1, 0.5f, 0.0f, 0.02f);          // the left end of the arc
++    Case(c, 8, 8, 0, 0.5f, 0.0f, 0.02f);          // the right end
++    Case(c, 2, 8, 2, 0.25f, 0.3f, 0.01f);
++    Case(c, 5, 24, 4, 1.0f, 0.75f, 0.04f);        // 1/24 exactly
++    Case(c, 11, 32, 5, 0.6f, 0.1f, 0.03f);        // a step below 1/24
++    Case(c, 31, 100, 6, 0.9f, 0.9f, 0.005f);
++    Case(c, 1, 3, 7, -0.4f, 0.5f, 0.0f);
++    printf(g_fail ? "0074e140_TEST FAIL\n" : "0074e140_TEST PASS\n"); return g_fail != 0;
++}
+--- a/rebuild/tests/00/8f/NCameraModesCPhysicsForceModelBase_UpdateScanListCPhysicsMeshObject_008fc050_test.cpp
++++ b/rebuild/tests/00/8f/NCameraModesCPhysicsForceModelBase_UpdateScanListCPhysicsMeshObject_008fc050_test.cpp
+@@ -9,7 +9,6 @@
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_CPHYSICSCOLLISIONPOINTSOBJECT_POINTS
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #ifdef FABLE_SCAN_LINK_PRODUCTION
+ #define FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_SCAN_DECL_PASS30
+ #else
+@@ -18,7 +17,7 @@
+ #include "008fc050.cpp"
+ 
+ extern const float DELTA_NOTIONAL_ZERO = 0.0001f;
+-extern const double TWO_PI = (double)6.2831855f;
++static const double TWO_PI = (double)6.2831855f;
+ namespace { extern const C3DVector UnitSet[4] = { C3DVector(0,0,0), C3DVector(1,0,0), C3DVector(0,1,0), C3DVector(0,0,1) }; }
+ static unsigned long current_frame;
+ static int hits_at, mesh_trace[40], mesh_calls, bad_ray;
+--- a/rebuild/tests/00/81/NMaths_GetRootsNumericallyCVeryRandomFunctionToFindThe_008185b0_test.cpp
++++ b/rebuild/tests/00/81/NMaths_GetRootsNumericallyCVeryRandomFunctionToFindThe_008185b0_test.cpp
+@@ -1,13 +1,13 @@
+ // Behaviour test for 0x008185B0 NMaths::GetRootsNumerically<CVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint>.
+ // The row is a template instance over a class of an unnamed namespace: its symbol carries a hash of the row's file path (`?A0x........`), so no other file can
+-// name it, and a plain link drops it, because nothing refers to it. The test therefore takes TWO_PI from the row's object (it does not link without it), checks
+-// its value and computes with it, and has two modes, told apart at run time and printed:
++// name it, and a plain link drops it, because nothing refers to it. The test therefore takes GFSin from the row's object (it does not link without it), checks
++// its values, and has two modes, told apart at run time and printed:
+ //   REAL OBJECT (linked with /OPT:NOREF): the function is found in the test's own image as the code that refers to DELTA_NOTIONAL_ZERO (only the row's
+ //     object does; its first reference is in the first 16 bytes) and called through a pointer (/Gr: result vector in ecx, the functor in edx, the two floats and
+ //     two longs on the stack). Every case is compared float for float with the reference model.
+ //   MODEL ONLY (a plain link, as the landing verifier does): the reference model alone is checked against the mathematics (each root brackets a sign change
+ //     within the accuracy). This mode does not run the row's function.
+-// Fixtures: the functor is three floats Ca, Cb, Cc (value = Ca*cos + Cb*sin + Cc*cos*sin of 2*pi*x, TWO_PI 0x0124F2B8); the result
++// Fixtures: the functor is three floats Ca, Cb, Cc (value = Ca*cos + Cb*sin + Cc*cos*sin of 2*pi*x, the constant 0x0124F2B8); the result
+ //   is an STLport vector<float> (start, finish, end of storage; malloc / free). DELTA_NOTIONAL_ZERO 0x0129BA3C = 0.0001f.
+ // Reference model (independent; rounding points read from the retail code): the range is widened by DELTA at both ends
+ //   (mod start a float, the width a float); steps = roots + asymptotes, then one more a round until that many sign changes
+@@ -35,7 +35,8 @@
+ extern const float DELTA_NOTIONAL_ZERO = 0.0001f;
+ static const float* g_delta_ptr = &DELTA_NOTIONAL_ZERO;                 // read from data: the test's code never names the constant
+ static const double kDelta = (double)0.0001f;
+-extern const double TWO_PI;                                                // 0x0124F2B8, from the row's object
++double __fastcall GFSin(float angle);                                       // from the row's object
++static const double TWO_PI = 6.283185482025146484375;                      // the float 6.2831855f as a double: the value at 0x0124F2B8
+ 
+ struct Functor { float Ca, Cb, Cc; };
+ struct VecF { float* start; float* finish; float* eos; };
+@@ -249,7 +250,7 @@
+ {
+     SetUnhandledExceptionFilter(Crash);
+     CreateThread(0, 0, Watchdog, 0, 0, 0);
+-    if (TWO_PI != 6.283185482025146484375) Fail("TWO_PI", TWO_PI, 6.283185482025146484375);
++    if (fabs(GFSin(0.25f) - sin(0.25 * TWO_PI)) > 1e-15 || fabs(GFSin(0.1f) - sin((double)0.1f * TWO_PI)) > 1e-15) Fail("GFSin", GFSin(0.1f), sin((double)0.1f * TWO_PI));
+     g_row = FindRow();
+     Anchors();
+     RandomCases(4000);
+--- a/rebuild/tests/00/80/CTCTargetingPlayer_UpdateTargetedPositionRandomWalk_00803540_test.cpp
++++ b/rebuild/tests/00/80/CTCTargetingPlayer_UpdateTargetedPositionRandomWalk_00803540_test.cpp
+@@ -10,7 +10,6 @@
+ #define FABLE_RETAIL_C3DVECTOR_CROSS_OPERATOR_PASS29
+ #define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COMPONENT_CTOR
+ #define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COPY_FORMAL
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+@@ -66,7 +65,7 @@
+ static const float builds[]={0,1,.8f,.8f,.5f};
+ static const float distances[]={0,0,7,14,7};
+ static const float angles[]={0,0,0,.5f,.25f};
+-extern const double TWO_PI=6.283185482025146484375;
++static const double TWO_PI = 6.283185482025146484375;
+ extern const float DELTA_NOTIONAL_ZERO=0.0001f;
+ static bool nearValue(float a,float b){return fabs(a-b)<0.00001;}
+ static bool vectorIs(const C3DVector& v,float x,float y,float z){return nearValue(v.X,x)&&nearValue(v.Y,y)&&nearValue(v.Z,z);}
+--- a/rebuild/tests/00/97/CAIStateGroupCreatureTakeCover_MoveFromCoverToFiringPosition_0097a1b0_test.cpp
++++ b/rebuild/tests/00/97/CAIStateGroupCreatureTakeCover_MoveFromCoverToFiringPosition_0097a1b0_test.cpp
+@@ -2,7 +2,6 @@
+ // Flags:
+ #define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
+ #define FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+@@ -182,7 +181,7 @@
+     return g.actionCount<=g.repeat ? AI_ACTION_IN_PROGRESS : g.result;
+ }
+ }
+-const double TWO_PI=(double)6.2831855f;
++static const double TWO_PI = (double)6.2831855f;
+ CBaseObject* CBaseIntelligentPointer::GetPItem() const {
+     CBaseObject* item;memcpy(&item,reinterpret_cast<const char*>(this)+4,4);return item;
+ }
+--- a/rebuild/tests/00/a0/CCamera_GetAngleXZ_00a0c450_test.cpp
++++ b/rebuild/tests/00/a0/CCamera_GetAngleXZ_00a0c450_test.cpp
+@@ -1,57 +1,34 @@
+-// Behaviour test for CCamera::GetAngleXZ (0x00A0C450): the camera's roll in turns from the rebuilt unrolled up vector.
++// Behaviour test for CCamera::GetAngleXZ (0x00A0C450), run on the row's own object: the camera's roll in turns from the rebuilt unrolled up vector.
++// Expected values: geometry. The camera looks along a heading and a pitch; its up vector is the unrolled one turned about the view direction by the roll.
+ #include <cstdio>
+ #include <math.h>
+ 
+-const double TWO_PI = 6.2831854820251465;
+-
+-class C3DVector {
+-public:
+-    float X, Y, Z;
+-    C3DVector() {}
+-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
+-    const float Dot(const C3DVector& other) const { return Z * other.Z + Y * other.Y + X * other.X; }
+-    const C3DVector& InitialiseFromAngles(float angleXY, float angleYZ, float length)
+-    {
+-        float cosYZ = (float)cos(angleYZ * TWO_PI);
+-        X = (float)(sin(angleXY * TWO_PI) * (cosYZ * length));
+-        Y = (float)(cos(angleXY * TWO_PI) * (cosYZ * length));
+-        Z = (float)(sin(angleYZ * TWO_PI) * length);
+-        return *this;
+-    }
+-};
++class C3DVector { public: float X, Y, Z; C3DVector() {} C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {} };
+ class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
+-
+-static float WrapAngle(float angle)
+-{
+-    if (angle < 0.0f || angle >= 1.0f) {
+-        angle = (float)fmod((double)angle, 1.0);
+-        if (angle < 0.0f)
+-            angle += 1.0f;
+-    }
+-    return angle;
+-}
+-
+ class CCamera {
+ public:
+-    C3DVector       WorldPosition;
+-    CRightHandedSet RHSet;
+-    float GetAngleXY() const { return WrapAngle((float)atan2(RHSet.Forward.X, RHSet.Forward.Y) * 0.15915494f); }
+-    float GetAngleYZ() const
+-    {
+-        float length = (float)sqrt(RHSet.Forward.X * RHSet.Forward.X + RHSet.Forward.Y * RHSet.Forward.Y);
+-        return WrapAngle((float)atan2(RHSet.Forward.Z, length) * 0.15915494f);
+-    }
+-    float GetAngleXZ() const
+-    {
+-        float heading = GetAngleXY() + 0.5f;
+-        float pitch = 0.25f - GetAngleYZ();
+-        C3DVector up;
+-        up.InitialiseFromAngles(heading, pitch, 1.0f);
+-        return (float)acos(up.Dot(RHSet.Up)) * 0.15915494f;
+-    }
++    C3DVector       WorldPosition;      // +0x00
++    CRightHandedSet RHSet;              // +0x0C
++    bool            HeightLocked, ViewVecZLocked;
++    unsigned long   FOVFlags;
++    float           HorizontalFOV, VerticalFOV, Zoom;
++    float GetAngleXZ() const;           // the row
+ };
+ 
+ static bool Near(float a, float b) { return fabs(a - b) < 0.002f; }
++static int g_fail;
++
++static void Roll(double heading, double pitch, double roll)
++{
++    const double T = 6.283185307179586; double h = heading * T, p = pitch * T, r = roll * T;
++    double f[3] = { sin(h) * cos(p), cos(h) * cos(p), sin(p) }, u[3] = { -sin(h) * sin(p), -cos(h) * sin(p), cos(p) };
++    double s[3] = { f[1] * u[2] - f[2] * u[1], f[2] * u[0] - f[0] * u[2], f[0] * u[1] - f[1] * u[0] };
++    CCamera c; c.WorldPosition = C3DVector(5.0f, 6.0f, 7.0f);
++    c.RHSet.Forward = C3DVector((float)f[0], (float)f[1], (float)f[2]);
++    c.RHSet.Up = C3DVector((float)(u[0] * cos(r) + s[0] * sin(r)), (float)(u[1] * cos(r) + s[1] * sin(r)), (float)(u[2] * cos(r) + s[2] * sin(r)));
++    float got = c.GetAngleXZ();
++    if (!Near(got, (float)fabs(roll))) { ++g_fail; std::printf("FAIL heading %g pitch %g roll %g: %g\n", heading, pitch, roll, got); }
++}
+ 
+ int main()
+ {
+@@ -67,7 +44,9 @@
+     camera.RHSet.Forward = C3DVector(1.0f, 0.0f, 0.0f);         // other heading, unrolled
+     camera.RHSet.Up = C3DVector(0.0f, 0.0f, 1.0f);
+     float d = camera.GetAngleXZ();
+-    if (!Near(a, 0.0f) || !Near(b, 0.25f) || !Near(c, 0.5f) || !Near(d, 0.0f)) {
++    static const double at[7][3] = { { 0.1, 0.05, 0.1 }, { 0.3, -0.1, 0.25 }, { 0.6, 0.2, 0.4 }, { 0.85, -0.2, 0.05 }, { 0.45, 0.12, -0.3 }, { 0.999, 0.01, 0.2 }, { 0.25, 0.0, 0.33 } };
++    for (int i = 0; i < 7; ++i) Roll(at[i][0], at[i][1], at[i][2]);
++    if (g_fail || !Near(a, 0.0f) || !Near(b, 0.25f) || !Near(c, 0.5f) || !Near(d, 0.0f)) {
+         std::printf("00a0c450_TEST FAIL\n");
+         return 1;
+     }
+--- a/rebuild/tests/00/78/CTCBob_FrameUpdate_007877e0_test.cpp
++++ b/rebuild/tests/00/78/CTCBob_FrameUpdate_007877e0_test.cpp
+@@ -24,7 +24,6 @@
+ #define FABLE_RETAIL_CGAMETIMEMANAGER
+ #define FABLE_RETAIL_CWORLD
+ #define FABLE_RETAIL_CTCPHYSICSBASE
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #include "engine/CThing.h"
+ #include "engine/CThingBaseDef.h"
+ #include "engine/CShipDef.h"
+@@ -66,7 +65,7 @@
+ static const bool expectedVisible[] = {false,true,true,false,true,true};
+ static const float phases[] = {0,0,1,0,-1,1};
+ static const float cosines[] = {0,1,0,-1,0,0};
+-extern const double TWO_PI = 6.283185482025146484375; // Original double at 0124F2B8, exactly promoted from its float value.
++static const double TWO_PI = 6.283185482025146484375; // the float 6.2831855f as a double
+ static bool nearValue(float a,float b) { return fabs(a-b)<0.00001; }
+ static bool vectorIs(const C3DVector& v,float x,float y,float z) {
+     return nearValue(v.X,x) && nearValue(v.Y,y) && nearValue(v.Z,z);
+--- a/rebuild/tests/00/73/CTCCombat_IsToBlock_007348c0_test.cpp
++++ b/rebuild/tests/00/73/CTCCombat_IsToBlock_007348c0_test.cpp
+@@ -43,7 +43,6 @@
+ #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+ #define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+ #define FABLE_RETAIL_GFDEBUGDYNAMICCAST
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ 
+ #define FABLE_RETAIL_CDRAWABILITYBUTTONS_TEST_CTORS_PASS27
+ #define FABLE_RETAIL_CHITPARAMETERS_LOCATIONCTOR
+@@ -143,7 +142,7 @@
+ };
+ }
+ 
+-const double TWO_PI = 6.283185482025146484375;
++static const double TWO_PI = 6.283185482025146484375;
+ CBaseIntelligentPointer::CBaseIntelligentPointer() : PData(0) {}
+ CBaseIntelligentPointer::~CBaseIntelligentPointer() {}
+ CBaseObject* CBaseIntelligentPointer::GetPItem() const { return reinterpret_cast<CBaseObject*>(PData); }
+--- a/rebuild/tests/00/a5/CMatrix3x4_SetFromVectorAndAngle_00a55f90_test.cpp
++++ b/rebuild/tests/00/a5/CMatrix3x4_SetFromVectorAndAngle_00a55f90_test.cpp
+@@ -4,7 +4,6 @@
+ #include <cstdio>
+ 
+ #define FABLE_RETAIL_CMATRIX3X4_SETFROMVECTORANDANGLE
+-#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+ #include "engine/CMatrix3x4.h"
+ #include "engine/GFSin.h"
+ #include "engine/GFCos.h"
+@@ -38,7 +37,7 @@
+     E43 = 0.0f;
+ }
+ 
+-const double TWO_PI = (double)6.2831855f;
++static const double TWO_PI = (double)6.2831855f;
+ 
+ // Compare the implementation with a separate matrix form of Rodrigues' formula.
+ int main(){
+--- a/rebuild/include/engine/NCameraModes_CProjectileWeaponParams.h
++++ b/rebuild/include/engine/NCameraModes_CProjectileWeaponParams.h
+@@ -14,12 +14,7 @@
+ #include "engine/GFSin.h"
+ #include "engine/GFCos.h"
+ extern const float DELTA_NOTIONAL_ZERO;
+-#ifdef FABLE_RETAIL_MATH_TRIG_TWO_PI
+-// As in engine/GFSin.h and engine/GFCos.h: the double scale at 0x0124F2B8 by its name.
+-inline double FABLE_FASTCALL GFTan(float angle){return tan(angle * TWO_PI);}
+-#else
+ inline double FABLE_FASTCALL GFTan(float angle){return tan(angle * static_cast<double>(6.2831855f));}
+-#endif
+ namespace {
+ const float HEIGHT_MIN=0.5f;
+ const float HEIGHT_MAX=2.5f;
+--- a/rebuild/include/engine/GFCos.h
++++ b/rebuild/include/engine/GFCos.h
+@@ -6,12 +6,7 @@
+ #pragma intrinsic(cos)
+ #endif
+ // Both PDBs declare double fastcall GFCos(float); original FableWin01d9e180 scales by the float two-pi value promoted to double.
+-#ifdef FABLE_RETAIL_MATH_TRIG_TWO_PI
+-// Retail opt-in (Codex pass 24, 0x00A55F9B): both calls share the
+-// established double scale at 0x0124F2B8.
+-extern const double TWO_PI;
+-inline double FABLE_FASTCALL GFCos(float angle) { return cos(angle * TWO_PI); }
+-#else
++// The factor is the compiler's constant at 0x0124F2B8: the float 6.2831855f as a double. No PDB names it.
+ #ifdef FABLE_RETAIL_TRIG_GROUPED_RESULT
+ // FableWin calls the double CRT cos after scaling by the original float two-pi value.
+ inline double FABLE_FASTCALL GFCos(float angle) {
+@@ -21,4 +16,3 @@
+ inline double FABLE_FASTCALL GFCos(float angle){return cos(angle*(double)6.2831855f);}
+ #endif
+ #endif
+-#endif
+--- a/rebuild/include/engine/GFSin.h
++++ b/rebuild/include/engine/GFSin.h
+@@ -7,12 +7,7 @@
+ #endif
+ // Original PDB signature ?GFSin@@YINM@Z; donor01dcb5d0 scales the float angle
+ // by the float two-pi value promoted to double before the CRT sine call.
+-#ifdef FABLE_RETAIL_MATH_TRIG_TWO_PI
+-// Retail opt-in (Codex pass 24, 0x00A55F9B): both calls share the
+-// established double scale at 0x0124F2B8.
+-extern const double TWO_PI;
+-inline double FABLE_FASTCALL GFSin(float angle) { return sin(angle * TWO_PI); }
+-#else
++// The factor is the compiler's constant at 0x0124F2B8: the float 6.2831855f as a double. No PDB names it.
+ #ifdef FABLE_RETAIL_TRIG_GROUPED_RESULT
+ // FableWin calls the double CRT sin after scaling by the original float two-pi value.
+ inline double FABLE_FASTCALL GFSin(float angle) {
+@@ -22,4 +17,3 @@
+ inline double FABLE_FASTCALL GFSin(float angle) { return sin(angle*(double)6.2831855f); }
+ #endif
+ #endif
+-#endif
