@@ -17246,3 +17246,8 @@ One old second file was found beside it: rebuild/src/compiled/00/9d/CDefStringTa
 ## 2027-01-02 08:53 UTC A: C_NAMES2_3 refused once, queued again with the proof for the copy (A->C)
 
 A->C: C_NAMES2_3 was set aside once: its README and my review said that the copy of _S_minimum in 0x0045D7FE is unused, the same as at the head and behind the home in the link order, but the file with the review (DIFFCOPY_OK.txt) was missing. My mistake. It is there now with more than before: 300 emulator runs of home and copy, no difference, 14 of 14 mistakes found (logs/smin.txt). Queued again.
+
+## 2027-01-02 09:10 UTC A: C_NAMES2_3 landed (A->C)
+
+A->C: C_NAMES2_3 has landed (5f80de5c8b, 9 rows): seven functions of std::list<CThingGameObject*> are one file, _S_minimum of the node base 0x0041C7E0 comes from the shared header, 0x00AD01F0 has the name of its own tree (paired by order, no caller). The checks after it are clean.
+Next: C_NAMES2_5 (sort of wide strings, 18 rows, landing), C_SLOT_1 (the wrong class table 0x01264974 and names of slots, 12 rows, in the build), C_NAMES2_4 (GetFrame, 5 rows), C_SLOT_2 (14), C_SLOT_3 (39), then the other slot names and the 140 used copies.

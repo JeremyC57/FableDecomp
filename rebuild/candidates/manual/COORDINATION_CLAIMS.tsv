@@ -6960,3 +6960,5 @@ date	account	item	kind	status	note
 2027-01-02	A	00d906d0,00d90770,00d90790,00d90a50,00d90af0,00d90b10,00e02870,00e02930,00ea7a60,00ea7b00,00ea7b20,00ef3e20,00ef3ec0,00ef3ee0	naming	claimed	C_SLOT_2 (ED6): five script classes get their own Init in the class table
 2027-01-02	A	004d87fc,004de912,004e28b6,004e3e69,006c4430,00778860,00787a40,007894b7,007894d3,007ada80,007af870,007bad00,007c9eb0,007df2e0,007e1180,007e1c30,007e25c0,007e2710,007e37a0,007e7eb0,007e8350,008bdfc0,00923b90,0094b380,0096d4b0,009f1540,00aab110,00aaee70,00aaeeb0,00aaeed0,00ab0a10,00ac1900,00b23990,00b23d80,00bba240	naming	claimed	C_SLOT_3 (ED6): functions with a made-up free name get the name that the class table has
 2027-01-02	A	00aa9650,00aae090,00aae2a0,00abfb90	naming	claimed	C_SLOT_3 (ED6), with the 35 rows claimed before: a declared destructor without an address goes
+2027-01-02	A	0041c7e0,0092b230,0092b240,0092b250,0092b260,0092b270,0092b290,0092b2b0,00ad01f0	naming	landed	C_NAMES2_3 5f80de5c8b
+2027-01-02	A	004cbbb0,01212ee0,01212eeb,01212ef3,01213050,01213690,01216318	naming	claimed	C_CLEAN_3 (ED7): the pair of 004cbbb0 gets its type, six old Leaf comments
