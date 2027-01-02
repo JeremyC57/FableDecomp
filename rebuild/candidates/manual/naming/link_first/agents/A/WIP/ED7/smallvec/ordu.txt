@@ -1,12 +1,36 @@
-== the destructor calls Clear (FableWin.exe)
-explicit Clear ~ clear     ?Clear@?$CSmallVector@PBVC | ??1?$CSmallVector@PBVCANav | ?clear@?$CSmallVector@PBVC
-explicit ~ clear Clear     ?Clear@?$CSmallVector@PBVC | ??1?$CSmallVector@PBVCANav | ?clear@?$CSmallVector@PBVC
-used: local, then clear    ??0?$CSmallVector@PBVCANav | ?Clear@?$CSmallVector@PBVC | ??1?$CSmallVector@PBVCANav | ?clear@?$CSmallVector@PBVC | ?F@@YAXXZ
-used: clear, then ~        ?Clear@?$CSmallVector@PBVC | ??1?$CSmallVector@PBVCANav | ?clear@?$CSmallVector@PBVC | ?F@@YAXPAV?$CSmallVector@P | ??_G?$CSmallVector@PBVCANa | ?G@@YAXPAV?$CSmallVector@P
-used: ~, then clear        ?Clear@?$CSmallVector@PBVC | ??1?$CSmallVector@PBVCANav | ?clear@?$CSmallVector@PBVC | ??_G?$CSmallVector@PBVCANa | ?F@@YAXPAV?$CSmallVector@P | ?G@@YAXPAV?$CSmallVector@P
-== shared header: the destructor has the body itself
-explicit Clear ~ clear     ??1?$CSmallVector@PBVCANav | ?Clear@?$CSmallVector@PBVC | ?clear@?$CSmallVector@PBVC
-explicit ~ clear Clear     ??1?$CSmallVector@PBVCANav | ?Clear@?$CSmallVector@PBVC | ?clear@?$CSmallVector@PBVC
-used: local, then clear    ??0?$CSmallVector@PBVCANav | ??1?$CSmallVector@PBVCANav | ?Clear@?$CSmallVector@PBVC | ?clear@?$CSmallVector@PBVC | ?F@@YAXXZ
-used: clear, then ~        ??1?$CSmallVector@PBVCANav | ?Clear@?$CSmallVector@PBVC | ??_G?$CSmallVector@PBVCANa | ?clear@?$CSmallVector@PBVC | ?F@@YAXPAV?$CSmallVector@P | ?G@@YAXPAV?$CSmallVector@P
-used: ~, then clear        ??1?$CSmallVector@PBVCANav | ?Clear@?$CSmallVector@PBVC | ??_G?$CSmallVector@PBVCANa | ?clear@?$CSmallVector@PBVC | ?G@@YAXPAV?$CSmallVector@P | ?F@@YAXPAV?$CSmallVector@P
+== CSmallVector<const CANavQuadTreeNode*, 8>, the destructor calls Clear
+  explicit Clear ~ clear     Clear | ~CSmallVector | clear
+  explicit ~ clear Clear     Clear | ~CSmallVector | clear
+  used: a local, then a call Clear | ~CSmallVector | clear
+  used: call, then ~         Clear | ~CSmallVector | clear
+  used: ~, then call         Clear | ~CSmallVector | clear
+== CSmallVector<const CANavQuadTreeNode*, 8>, the destructor has the body itself
+  explicit Clear ~ clear     ~CSmallVector | Clear
+  explicit ~ clear Clear     ~CSmallVector | Clear
+  used: a local, then a call ~CSmallVector | Clear
+  used: call, then ~         ~CSmallVector | Clear
+  used: ~, then call         ~CSmallVector | Clear
+== CSmallVector<CThingComponentSet::CEntry, 8>, the destructor calls Clear
+  explicit Clear ~ clear     Clear | ~CSmallVector | clear
+  explicit ~ clear Clear     Clear | ~CSmallVector | clear
+  used: a local, then a call Clear | ~CSmallVector | clear
+  used: call, then ~         Clear | ~CSmallVector | clear
+  used: ~, then call         Clear | ~CSmallVector | clear
+== CSmallVector<CThingComponentSet::CEntry, 8>, the destructor has the body itself
+  explicit Clear ~ clear     ~CSmallVector | Clear
+  explicit ~ clear Clear     ~CSmallVector | Clear
+  used: a local, then a call ~CSmallVector | Clear
+  used: call, then ~         ~CSmallVector | Clear
+  used: ~, then call         ~CSmallVector | Clear
+== CSmallVector<NAnimationEvents::CEvent, 32>, the destructor calls Clear
+  explicit Clear ~ clear     Clear | ~CSmallVector | clear
+  explicit ~ clear Clear     Clear | ~CSmallVector | clear
+  used: a local, then a call Clear | ~CSmallVector | clear
+  used: call, then ~         Clear | ~CSmallVector | clear
+  used: ~, then call         Clear | ~CSmallVector | clear
+== CSmallVector<NAnimationEvents::CEvent, 32>, the destructor has the body itself
+  explicit Clear ~ clear     ~CSmallVector | Clear
+  explicit ~ clear Clear     ~CSmallVector | Clear
+  used: a local, then a call ~CSmallVector | Clear
+  used: call, then ~         ~CSmallVector | Clear
+  used: ~, then call         ~CSmallVector | Clear

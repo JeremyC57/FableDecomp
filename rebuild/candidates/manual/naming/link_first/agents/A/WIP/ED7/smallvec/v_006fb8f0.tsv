@@ -1,0 +1,30 @@
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+2	sub esp, 0xc: number ^4
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+3	push ebx: left out
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+4	push esi: left out
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+6	mov esi, ecx: another register
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+9	push edi: left out
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+d	mov dword ptr [esp + 0xc], eax: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+12	lea edi, [esi + 4]: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+13	push edi: left out
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+17	lea ecx, [esp + 0x14]: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+19	mov ebx, edx: another register
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+1d	mov dword ptr [esp + 0x14], eax: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+21	mov dword ptr [esp + 0x18], eax: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+2d	lea esi, [ebx + 4]: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+30	je 0x3a: the condition turned round
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+30	je 0x3a: always taken
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+30	je 0x3a: never taken
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+32	push esi: left out
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+34	mov ecx, edi: another register
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+3d	mov edx, dword ptr [esp + 0xc]: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+41	lea eax, [esp + 0x10]: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+46	je 0x52: the condition turned round
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+46	je 0x52: always taken
+006fb8f0	PASS	??$swap@U?$pair@KV?$CSmallVector@V	+46	je 0x52: never taken
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+49	mov ecx, eax: another register
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+4a	push ecx: left out
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+4c	mov ecx, esi: another register
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+55	mov edx, dword ptr [esp + 0x10]: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+56	push edx: left out
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+5e	add esp, 4: number ^4
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+64	add esp, 0xc: number ^4

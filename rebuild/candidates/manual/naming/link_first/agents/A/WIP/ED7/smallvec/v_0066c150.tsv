@@ -1,0 +1,7 @@
+0066c150	FAIL	??1?$CSmallVector@VCEvent@NAnimati	+0	push esi: left out
+0066c150	FAIL	??1?$CSmallVector@VCEvent@NAnimati	+2	mov esi, ecx: another register
+0066c150	FAIL	??1?$CSmallVector@VCEvent@NAnimati	+5	push eax: left out
+0066c150	FAIL	??1?$CSmallVector@VCEvent@NAnimati	+d	add esp, 4: number ^4
+0066c150	FAIL	??1?$CSmallVector@VCEvent@NAnimati	+10	mov dword ptr [esi], 0: number ^4
+0066c150	FAIL	??1?$CSmallVector@VCEvent@NAnimati	+16	mov dword ptr [esi + 4], 0: offset 4 higher
+0066c150	FAIL	??1?$CSmallVector@VCEvent@NAnimati	+17	mov dword ptr [esi + 4], 0: number ^4

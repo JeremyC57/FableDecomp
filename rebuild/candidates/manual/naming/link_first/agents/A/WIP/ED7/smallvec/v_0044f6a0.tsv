@@ -1,0 +1,7 @@
+0044f6a0	FAIL	??1?$CSmallVector@VCEntry@CThingCo	+0	push esi: left out
+0044f6a0	FAIL	??1?$CSmallVector@VCEntry@CThingCo	+2	mov esi, ecx: another register
+0044f6a0	FAIL	??1?$CSmallVector@VCEntry@CThingCo	+5	push eax: left out
+0044f6a0	FAIL	??1?$CSmallVector@VCEntry@CThingCo	+d	add esp, 4: number ^4
+0044f6a0	FAIL	??1?$CSmallVector@VCEntry@CThingCo	+10	mov dword ptr [esi], 0: number ^4
+0044f6a0	FAIL	??1?$CSmallVector@VCEntry@CThingCo	+16	mov byte ptr [esi + 4], 0: offset 4 higher
+0044f6a0	FAIL	??1?$CSmallVector@VCEntry@CThingCo	+17	mov byte ptr [esi + 4], 0: number ^4

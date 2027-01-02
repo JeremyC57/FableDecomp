@@ -1,0 +1,29 @@
+28 names
+?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ ['00405f40', '00c46ed0'] ['agree_pdb'] differs
+?UnInitialise@CGraphicFrame@@QAEXXZ ['0041c150', '00a00b90'] ['agree_pdb'] same start
+?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z ['0041c7e0', '00ad01f0'] ['standin'] same start
+?Attach@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z ['0042fc66', '00655230', '00cd23da'] ['standin'] same start
+?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z ['0044c160', '0044f6a0', '00a7bf70'] ['standin'] differs
+??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z ['004a9730', '006a2ba0'] ['agree_pdb'] differs
+??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ ['004ad460', '00a2d050'] ['agree_pdb'] same start
+??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ ['004b86b0', '006fb460'] ['agree_pdb'] differs
+??0?$pair@V?$CIntelligentPointer@VCThing@@@@H@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z ['004cbb80', '0080def0'] ['standin'] differs
+??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z ['0050f410', '006d4d10'] ['agree_pdb'] differs
+?GFGetGraphicFrame@?A0x4f2340bf@@YIKMKKK@Z ['005bc3ed', '00643b9f'] ['agree_pdb'] same start
+__median ['00623c10', '00a45a10', '00ad0750'] ['standin'] differs
+?GetActionAnimSetList@?A0x46482c19@@YIXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@AAVCThingCreatureBase@@J@Z ['00693140', '008f4990'] ['agree_pdb'] same start
+?GetPActionAnimSet@?A0x46482c19@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z ['00693250', '008f4aa0'] ['agree_pdb'] same start
+??0CObjectAugmentationSoundSet@@QAE@XZ ['00765cc0', '00768fa0'] ['agree_pdb'] same start
+??1CDualArrayRecord@@QAE@XZ ['007f3de0', '0090ba20'] ['standin'] same start
+__distance ['0092b270', '0092b290'] ['standin'] same start
+?SetAsSubString@CCharString@@QAEXPBDJ@Z ['0099ef40', '009a0880'] ['agree_pdb'] differs
+?push_back@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAEXABVCLipSyncPhoneme@@@Z ['00a4a8c0', '00a4ab10'] ['standin'] same start
+??_GCEngineLandscapePatch@@UAEPAXI@Z ['00bdd3e0', '00bf5d30'] ['agree_pdb'] differs
+??_GCSalBuffer@@UAEPAXI@Z ['00c33330', '00c3c810'] ['agree_descriptive', 'agree_std'] differs
+??_GCCoda2DSource@@UAEPAXI@Z ['00c3d8b0', '00c449a0'] ['agree_descriptive', 'agree_std'] differs
+??_GCSalSw3DVoice@@UAEPAXI@Z ['00c3f0b0', '00c55660'] ['agree_descriptive', 'agree_std'] differs
+?sal_levelToGain@@YAMH@Z ['00c54ae0', '00c5c130'] ['agree_descriptive'] same start
+_vorbis_ftoi@8 ['00c89be0', '00ca3b10'] ['agree_descriptive', 'agree_unverified'] same start
+@ilog2@4 ['00c8db60', '00c8f060', '00ca17a0'] ['standin'] same start
+@todB@4 ['00c90d40', '00c9dd40', '00c9ef70'] ['standin'] same start
+@ilog@4 ['00c9ec20', '00c9fe70', '00ca1790'] ['standin'] differs

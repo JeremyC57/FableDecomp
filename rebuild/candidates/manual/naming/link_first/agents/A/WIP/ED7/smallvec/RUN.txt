@@ -1,0 +1,10 @@
+The scripts use the environment of the lane (S, W = worktree, L = lane folder, KEEP, FABLE_EXE) and the folder $L/kit_C_SMALLVEC_1.
+texts, objects, tests: PYTHONPATH=$KEEP:<capstone>:. python3 mk.py      writes the eight rows, the header and the tests into st/, compiles and runs them
+order:    python3 ordu.py                the order in which VC7.1 writes the functions of each vector; output logs/order.txt
+          python3 ord.py                 the object of 0x0066B370 with a destructor that calls Clear (private header of the trial); output logs/order_0066b370.txt
+headers:  python3 reach.py; bash equiv_all.sh; python3 why.py
+copies:   python3 copies.py              every copy of the seven functions in landed rows, beside the address its name has after the kit; output logs/copies.txt
+mistakes: python3 varm.py <address>...   output logs/variants.txt
+alone:    python3 selflink.py
+homes:    python3 home_report.py <kit folder>   on a clean worktree only; output logs/home_change.txt
+before the build: bash prebuild.sh       pk_all.py and strongdef_check.py by hand; output logs/prebuild.txt

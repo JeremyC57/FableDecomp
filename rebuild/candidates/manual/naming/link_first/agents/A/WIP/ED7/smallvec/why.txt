@@ -1,0 +1,5 @@
+2730 rows reach the header; 75 change with the planted class; 2655 do not; of these 0 have a chain of includes without a condition []
+of the rows that change, 65 have such a chain
+rows without files read: 0
+  engine/NAnimationEvents_CManager.h            no condition
+  engine/CThingComponentSet.h                   ifdef FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES

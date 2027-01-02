@@ -1,0 +1,31 @@
+00c4afd0	the class and its enum come from libpk/PKCBufferedReader.h
+00c8a7e0	thin row of 0x00C8BB20; its own copy of the library file is gone
+00c8a920	thin row of 0x00C8BB20; its own copy of the library file is gone
+00c8a950	thin row of 0x00C8BB20; its own copy of the library file is gone
+00c8a960	thin row of 0x00C8BB20; its own copy of the library file is gone
+00c8aa00	thin row of 0x00C8BB20; its own copy of the library file is gone
+00c8aa80	thin row of 0x00C8BB20; its own copy of the library file is gone
+00c8b880	thin row of 0x00C8BB20; its own copy of the library file is gone
+00c8b9b0	thin row of 0x00C8BB20; its own copy of the library file is gone
+00c8b9d0	thin row of 0x00C8BB20; its own copy of the library file is gone
+00c8bae0	thin row of 0x00C8BB20; its own copy of the library file is gone
+00c8bb10	thin row of 0x00C8BB20; its own copy of the library file is gone
+00c8bb20	the one unit of vorbisfile.c for 44 rows now: the twelve other functions of the file added, the reader class from libpk/PKCBufferedReader.h
+00c8cb70	thin row of 0x00C8BB20; its own copy of the library file is gone
+00c8d970	thin row of 0x00C8D9C0; its own copy of the library file is gone
+00c8dd90	thin row of 0x00C8DD30; its own copy of the library file is gone
+00c8de50	thin row of 0x00C8DD30; its own copy of the library file is gone
+00c8f5f0	thin row of 0x00C8F200; its own copy of the library file is gone
+00c8ff00	thin row of 0x00C8F200; its own copy of the library file is gone
+00c90d40	thin row of 0x00C90D60; its own copy of the library file is gone
+00c92640	thin row of 0x00C94810; its own copy of the library file is gone
+00c93c40	thin row of 0x00C931D0; its own copy of the library file is gone
+00c94310	thin row of 0x00C94490; its own copy of the library file is gone
+00c943f0	thin row of 0x00C94490; its own copy of the library file is gone
+00c94ee0	thin row of 0x00C95580; its own copy of the library file is gone
+00c96450	thin row of 0x00C965C0; its own copy of the library file is gone
+00c9dd40	thin row of 0x00C9DD60; its own copy of the library file is gone
+00c9ef70	thin row of 0x00C9EF90; its own copy of the library file is gone
+00c9fe80	thin row of 0x00C9FF80; its own copy of the library file is gone
+00c9fea0	thin row of 0x00C9FF80; its own copy of the library file is gone
+00c9ff80	the unit holds res0_pack 0x00C9FEA0 and icount 0x00C9FE80 too; ilog is static, as in res0.c

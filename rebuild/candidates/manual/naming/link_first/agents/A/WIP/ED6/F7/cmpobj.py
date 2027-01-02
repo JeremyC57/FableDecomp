@@ -6,7 +6,7 @@ def st(o,n):
     H=sorted(T.get(n,())); R=[compare(o,n,h) for h in H]
     return 'no home' if not R else 'equal' if any(x[0]=='equal' for x in R) else R[0][0]+' '+R[0][1][:100]
 for a in open('w/'+os.environ['KIT']+'/rows').read().split():
-    o,q=Ob(O+a+'.head.obj'),Ob(O+a+'.new.obj'); U={}; own=LEAF[a]; own=own if own in q.fn else next(x for x in q.fn if x.startswith((own,'?'+own+'@')))
+    o,q=Ob(O+a+'.head.obj'),Ob(O+a+'.new.obj'); U={}; own=LEAF[a]; own=own if own in q.fn else next(x for x in q.fn if x.startswith((own,'?'+own+'@','@'+own+'@')))
     for f in q.fn:
         for _,(x,w,s2,c),t in q.code(f)[1]: U.setdefault(x,set()).add(f)
     live={own}; todo=[own]

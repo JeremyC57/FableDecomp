@@ -1,0 +1,46 @@
+address	name now	class	right name	evidence	callers that change
+00405f40	ToC2DCoordI@C2DVector	ok	unchanged	FableWin.pdb user_profile_manager.obj; the neighbours belong to that object. 004347d0 (C3DVector, display_engine.obj) is the other PDB function with this body	none
+00c46ed0	ToC2DCoordI@C2DVector	b	?ToC2DVectorI@C2DVector@@QBE?AUC2DVectorI@@XZ (descriptive)	stands in the vector file of the sound library (00c46dc0 == , 00c46df0 !=, <, -, +, length, 00c46eb0, 00c46f00 /, 00c46f20 scale); opposite of 00c620b0 ToC2DVectorF@C2DVectorI; the library is in no PDB	none
+0041c150	UnInitialise@CGraphicFrame	b	?ReleaseData@CGraphicFrame@@AAEXXZ	FableWin.pdb ui_sprite.obj has ReleaseData and ~CGraphicFrame there, UnInitialise not; order measured with the members in the order of the PDB: Release, operator=, ReleaseData, GetFrame, ~ = 0041c090 0041c0e0 0041c150 0041c260 0041c700	none
+00a00b90	UnInitialise@CGraphicFrame	ok	unchanged	called by CFrameData::ResetTexture 009fe440, as in FableWin.exe	none
+0041c7e0	_S_minimum@_Rb_tree_node_base	ok	unchanged	direct callers	none
+00ad01f0	_S_minimum@_Rb_tree_node_base	b	_S_minimum of std::_Rb_tree<ulong, pair<const ulong,float>, ...> (static of the template, descriptive: STLport source)	26 bodies in Fable.exe, each followed by _S_maximum; three in lib_3d_quadric_optimiser_internals.obj (00acf450 00ad01f0 00ad0250) and three copy constructors (00ad3a10 set<ulong>, 00ad4210 map<ulong,float>, 00ad5920 map<ulong,CContractionReference>); measured: both follow the same order	none
+0042fc66	Attach@CIVCountedPointer<CTriangleList>	b	?Reset@?$CDefPointer@$$CBVCFrontEndDef@@@@QAEXPBVCFrontEndDef@@@Z	FableWin.pdb: the only Reset of a pointer class in new_frontend_game_component.obj; FableWin.exe: Release, then store, no count	none
+00655230	Attach@CIVCountedPointer<CTriangleList>	b	?Reset@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXPBVCMeleeCombatAbilityDef@@@Z	FableWin.pdb: the only Reset of a pointer class in player_gui_draw_modules.obj; FableWin.exe: Release, then store, no count	none
+00cd23da	Attach@CIVCountedPointer<CTriangleList>	b	?Reset@?$CDefPointer@$$CBVCScriptDef@@@@QAEXPBVCScriptDef@@@Z	FableWin.pdb: the only Reset of a pointer class in dene_scripting_tools.obj; FableWin.exe: Release, then store, no count	none
+0044c160 0044f6a0 00a7bf70	CThingComponentSet_dtor	-	solved by C_SMALLVEC_1		none
+004a9730	copy constructor of CIntelligentPointer<CThing>	ok	unchanged	has direct callers; CCategory copy constructor calls it in FableWin.exe too	none
+006a2ba0	copy constructor of CIntelligentPointer<CThing>	b	??$?0VCThing@@@?$CIntelligentPointer@VCThing@@@@QAE@AAV0@@Z	both PDBs have this template constructor for a source that is not const; the plain one is the called one	none
+0050f410	copy constructor of CIntelligentPointer<CThingAICreature>	ok	unchanged	has direct callers	none
+006d4d10	copy constructor of CIntelligentPointer<CThingAICreature>	b	??$?0VCThingAICreature@@@?$CIntelligentPointer@VCThingAICreature@@@@QAE@AAV0@@Z	both PDBs have this template constructor for a source that is not const; the plain one is the called one	none
+004ad460	std::set<CCharString>::set	ok	unchanged	direct callers	none
+00a2d050	std::set<CCharString>::set	b	??0CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ	FableWin.pdb engine_resource_manager.obj; the class is one set<CCharString>; its destructor 00a2d090 is the landed neighbour	none
+004b86b0	~pair<CCharString,CSymbolInfo>	b	??$_Destroy@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@@Z	quest_manager.obj (FableWin.pdb) has the pair with CPersistInfo; order measured: ~pair, _G, _Destroy = 004b6a80 004b77a0 004b86b0; 004b6a80 has the name ~pair<..CPersistInfo> in its row already; auto-re-candidates.tsv has the _Destroy name	none
+006fb460	~pair<CCharString,CSymbolInfo>	ok	unchanged	animation_event_manager.obj; ~pair, _G, _Destroy = 006fb460 006fb730 006fb8d0	none
+004cbb80	pair<CIntelligentPointer<CThing>,int>::pair	b	??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABQAVCTCBase@@@Z	FableWin.pdb thing.obj has this pair only with CTCBase*; landed neighbour 004cb450 is its _G	none
+0080def0	pair<CIntelligentPointer<CThing>,int>::pair	ok	unchanged	FableWin.pdb tcd_explosion.obj has the pair with int; 0080de90 converts from it	none
+005bc3ed 00643b9f	GFGetGraphicFrame	a	unchanged	unnamed namespace: both PDBs have it in two objects with two hashes, and the landed symbols have two	none
+00693140 008f4990	GetActionAnimSetList	a	unchanged	unnamed namespace: both PDBs have it in two objects with two hashes, and the landed symbols have two	none
+00693250 008f4aa0	GetPActionAnimSet	a	unchanged	unnamed namespace: both PDBs have it in two objects with two hashes, and the landed symbols have two	none
+00623c10	__median	(other)	??$__median@VCTestQuest@@VCTestQuestNameCompare@@@std@@YIABVCTestQuest@@ABV1@00VCTestQuestNameCompare@@@Z	not the same name as the other two; the row has a plain function outside std, 21 other rows have the template	none
+00a45a10	__median	(other)	std::__median<C3DSkeletalBoneMorph, bool(*)(const&, const&)>	placeholder type SSortKey_00a45a10; lib_3d_skeletal_morph.obj, the landed sort helpers beside it have this type	none
+00ad0750	__median	(other)	std::__median<QuadricOptimiserInternals::COptimisedVertex::CGroup, bool(*)(const&, const&)>	placeholder type SSortKey_00ad0750; same reason, lib_3d_quadric_optimiser_internals.obj	none
+00765cc0	CObjectAugmentationSoundSet::CObjectAugmentationSoundSet()	ok	unchanged	tc_object_augmentations.obj; order measured: constructor, aux, __default_constructed = 00765cc0 007688e0 00768fa0	none
+00768fa0	CObjectAugmentationSoundSet::CObjectAugmentationSoundSet()	b	??$__default_constructed@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@@Z (descriptive: STLport source)	as above; two landed pairs of the same helpers: 00a606c0/00a60860, 005bb32e/005bb9e4	none
+007f3de0	CDualArrayRecord::~CDualArrayRecord	b	??1CLinearSpline@NBBBMaths@@QAE@XZ	FableWin.pdb tc_lightning_orb.obj; two vector<C3DVector>	none
+0090ba20	CDualArrayRecord::~CDualArrayRecord	b	??1DatagrammPacket@LHNetworkLib@@QAE@XZ	FableWin.pdb LServerSocket.obj; vector<char> and LAddress, which begins with a string	none
+0092b270	__distance	b	std::__distance of list<CThingGameObject*>::const_iterator (descriptive: STLport source)	seven rows 0092b230..0092b2b0 with SListElement_<address> belong to ai_state_group_apprentice_hero.obj (FableWin.pdb: size of list<CThingGameObject*>); order measured: iterator, ++, begin, end, __distance, distance, size = Fable.exe	none
+0092b290	__distance	b	std::distance of the same iterator (two arguments)	as above	none
+0099ef40	SetAsSubString@CCharString	ok	unchanged	direct callers	none
+009a0880	SetAsSubString@CCharString	b	?SetString@CCharString@@IAEXPBDJ@Z	FableWin.pdb lib_char_string.obj; SetAsSubString is a call of it in FableWin.exe; it stands with the inline functions of that object	none
+00a4a8c0	push_back of vector<CLipSyncPhoneme>	ok	unchanged	order measured: vector, then CArray	none
+00a4ab10	push_back of vector<CLipSyncPhoneme>	b	?push_back@?$CArray@VCLipSyncPhoneme@@@@QAEXABVCLipSyncPhoneme@@@Z	both PDBs, lib_speech_analyser.obj; engine/CArray.h has it as a call of the vector one	none
+00bdd3e0 00bf5d30	deleting destructor of CEngineLandscapePatch	a	unchanged	the first is ??_E (deletes arrays, stands in the class table), the second ??_G; the landed symbols have both names already	none
+00c33330 00c3c810	deleting destructor of CSalBuffer	a	unchanged	the first is ??_E (deletes arrays, stands in the class table), the second ??_G; the landed symbols have both names already	none
+00c3d8b0 00c449a0	deleting destructor of CCoda2DSource	a	unchanged	the first is ??_E (deletes arrays, stands in the class table), the second ??_G; the landed symbols have both names already	none
+00c3f0b0 00c55660	deleting destructor of CSalSw3DVoice	a	unchanged	the first is ??_E (deletes arrays, stands in the class table), the second ??_G; the landed symbols have both names already	none
+00c54ae0 00c5c130	sal_levelToGain	a	unchanged	each has direct callers in its own file only, and its own sal_alog before it	none
+00c89be0 00ca3b10	vorbis_ftoi	a	unchanged	static in libvorbis 1.0.1; each has direct callers in its own file only	none
+00c8db60 00c8f060 00ca17a0	ilog2	a	unchanged	static in libvorbis 1.0.1; each has direct callers in its own file only	none
+00c90d40 00c9dd40 00c9ef70	todB	a	unchanged	static in libvorbis 1.0.1; each has direct callers in its own file only	none
+00c9ec20 00c9fe70 00ca1790	ilog	a	unchanged	static in libvorbis 1.0.1; each has direct callers in its own file only	none

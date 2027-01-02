@@ -1,0 +1,7 @@
+00a7bf70	FAIL	?Clear@?$CSmallVector@PBVCANavQuad	+0	push esi: left out
+00a7bf70	FAIL	?Clear@?$CSmallVector@PBVCANavQuad	+2	mov esi, ecx: another register
+00a7bf70	FAIL	?Clear@?$CSmallVector@PBVCANavQuad	+5	push eax: left out
+00a7bf70	FAIL	?Clear@?$CSmallVector@PBVCANavQuad	+d	add esp, 4: number ^4
+00a7bf70	FAIL	?Clear@?$CSmallVector@PBVCANavQuad	+10	mov dword ptr [esi], 0: number ^4
+00a7bf70	FAIL	?Clear@?$CSmallVector@PBVCANavQuad	+16	mov byte ptr [esi + 4], 0: offset 4 higher
+00a7bf70	FAIL	?Clear@?$CSmallVector@PBVCANavQuad	+17	mov byte ptr [esi + 4], 0: number ^4

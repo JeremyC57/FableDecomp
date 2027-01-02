@@ -25,12 +25,21 @@ The test is new and runs the row's own object; the one before ran a model. It do
 ## Checks
 
 ```
-CHECKS
+build: 1 rows proven, 0 renames, 1 leafeq, 0 self respells, 0 table lines, 0 predicted moves (tracker check: matches (0 moves)), 0 lines left
+3d: orphan_check rc 0
+strong-definition pre-check: 1 row objects, 6 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+OWNLINK C_USED_4B: 1 owner objects: new rc=0 LNK2005/LNK1169 lines=0; HEAD rc=0 LNK2005/LNK1169 lines=0; gained 0
+CALLTARGETS C_USED_4B: 16 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+SLOT_CHECK OK: 0 generated rows, 0 in class-table slots, 0 with a real or possible name
+strict leaf + headers: 1 / 1 MATCH or RELOCATION_MATCH with PASS
+KIT_TESTS C_USED_4B 1 rows, 0 not PASS
+PKGATE C_USED_4B PASS
+KIT_C_USED_4B_PRECHECK_PASS
 ```
 
 - home_change.py --report, both directions: 1 row measured, unchanged. logs/home_change.txt.
 - harmless_copy.py and strongdef_check.py by hand before the build: both copies accepted, 0 clashes. So the case that stopped the row in C_USED_4 does not arise any more. logs/prebuild.txt.
-- STAGE
+- Stage hash e3020d27a27b3152c1987d2f9fecdb5547a9d7e0 (3 files), the sha1 of the lines "path, tab, sha1" in FILES.tsv.
 
 ## Not checked
 

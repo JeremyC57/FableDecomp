@@ -1,7 +1,9 @@
 row	edit
-0044c160	named Clear of the vector of component entries; shared header instead of local classes; new test on the object
-0044f6a0	named ~CSmallVector of the vector of component entries; shared header instead of local classes; new test on the object
-00a7bf70	named Clear of the vector of navigation nodes; shared header instead of local classes; new test on the object
-00a7daf0	named clear (public) instead of Clear; new test on the object
-0066c000	named Clear instead of ~CSmallVector, by the order of the functions; new test on the object
-0066c150	named ~CSmallVector instead of Clear, by the order of the functions; new test on the object
+0044c160	Clear of the vector of component entries, unit of this vector; shared header instead of a local class; new test on the object
+0044f6a0	thin row of 0x0044C160, named ~CSmallVector; new test on the object
+00a7bf70	Clear of the vector of navigation nodes, unit of this vector; shared header instead of a local class; new test on the object
+00a7dad0	thin row of 0x00A7BF70, name unchanged; comment corrected; new test on the object
+00a7daf0	thin row of 0x00A7BF70, named clear (public) instead of Clear; new test on the object
+0066c000	named Clear instead of ~CSmallVector, unit of this vector; new test on the object
+0066c150	thin row of 0x0066C000, named ~CSmallVector instead of Clear; new test on the object
+006fb8f0	shared headers instead of local classes, so that its copies of ~CSmallVector and Clear are equal to their homes; new test on the object

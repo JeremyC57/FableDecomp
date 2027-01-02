@@ -1,0 +1,1 @@
+python3 -B $S/keep/ED6/F7/final.py C_VORBIS_2 $S/keep/ED6/F7/README2.in w/V4/copies.txt w/V4/changes.tsv=changes.tsv w/V4/doubles.txt=doubles.txt w/V4/need.txt=names_needed.txt w/V4/tests_run.txt=tests_run.txt w/V4/header_proof.txt=header_proof.txt "$@"

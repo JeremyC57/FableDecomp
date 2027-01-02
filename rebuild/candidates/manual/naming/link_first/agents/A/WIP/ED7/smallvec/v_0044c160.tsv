@@ -1,0 +1,7 @@
+0044c160	FAIL	?Clear@?$CSmallVector@VCEntry@CThi	+0	push esi: left out
+0044c160	FAIL	?Clear@?$CSmallVector@VCEntry@CThi	+2	mov esi, ecx: another register
+0044c160	FAIL	?Clear@?$CSmallVector@VCEntry@CThi	+5	push eax: left out
+0044c160	FAIL	?Clear@?$CSmallVector@VCEntry@CThi	+d	add esp, 4: number ^4
+0044c160	FAIL	?Clear@?$CSmallVector@VCEntry@CThi	+10	mov dword ptr [esi], 0: number ^4
+0044c160	FAIL	?Clear@?$CSmallVector@VCEntry@CThi	+16	mov byte ptr [esi + 4], 0: offset 4 higher
+0044c160	FAIL	?Clear@?$CSmallVector@VCEntry@CThi	+17	mov byte ptr [esi + 4], 0: number ^4
