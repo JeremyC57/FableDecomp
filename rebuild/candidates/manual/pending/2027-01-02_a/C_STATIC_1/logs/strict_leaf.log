@@ -1,0 +1,4 @@
+009d8690   RELOCATION_MATCH PASS   MicroThreadReturn
+009d87f0   RELOCATION_MATCH PASS   SwitchToMicroThread
+009d8890   RELOCATION_MATCH PASS   MicroThreadStackSize
+strict leaf + headers: 3 / 3 MATCH or RELOCATION_MATCH with PASS
