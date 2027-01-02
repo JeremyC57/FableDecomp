@@ -1,0 +1,16 @@
+00496ee0   RELOCATION_MATCH PASS   __median
+00497740   RELOCATION_MATCH PASS   __introsort_loop
+004b77a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004b86b0   RELOCATION_MATCH PASS   CPersistInfo> >
+004cbb80   RELOCATION_MATCH PASS   pair
+00623c10   RELOCATION_MATCH PASS   __median
+006fb730   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00765cc0   RELOCATION_MATCH PASS   CObjectAugmentationSoundSet
+007688e0   WARN STANDIN_LEAF ??$__default_constructed_aux@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@ABU__false_type@0@@Z (catalog CObjectAugmentationSoundSet::CObjectAugmentationSoundSet; names another function)
+007688e0   RELOCATION_MATCH PASS   CObjectAugmentationSoundSet
+00768fa0   WARN STANDIN_LEAF ??$__default_constructed@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@@Z (catalog CObjectAugmentationSoundSet::CObjectAugmentationSoundSet; names another function)
+00768fa0   RELOCATION_MATCH PASS   CObjectAugmentationSoundSet
+00a45a10   MATCH            PASS   __median
+00ad0750   MATCH            PASS   __median
+007685d0   RELOCATION_MATCH PASS   CObjectAugmentationSoundSet
+strict leaf + headers: 13 / 13 MATCH or RELOCATION_MATCH with PASS

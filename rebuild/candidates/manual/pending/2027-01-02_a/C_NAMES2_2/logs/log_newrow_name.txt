@@ -1,0 +1,35 @@
+FableWin.pdb, type record of the class:
+== CObjectAugmentationSoundSet size 10 (1dfc1)
+    CObjectAugmentationSoundSet void (const CObjectAugmentationSoundSet&) [COMPGEN]
+    CObjectAugmentationSoundSet void () [user]
+    +0 bool Played
+    +4 CCharString Sound
+    +c ulong Handle
+    ~CObjectAugmentationSoundSet void () [COMPGEN]
+    __vecDelDtor void* (uint) [COMPGEN]
+Ego_r.pdb:
+== CObjectAugmentationSoundSet size c (1d2b7)
+    CObjectAugmentationSoundSet void (const CObjectAugmentationSoundSet&) [COMPGEN]
+    CObjectAugmentationSoundSet void () [user]
+    +0 bool Played
+    +4 CCharString Sound
+    +8 ulong Handle
+    ~CObjectAugmentationSoundSet void () [COMPGEN]
+    operator= CObjectAugmentationSoundSet& (const CObjectAugmentationSoundSet&) [COMPGEN]
+    __vecDelDtor void* (uint) [COMPGEN]
+FableWin.pdb, source lines (srclines.py):
+tc_object_augmentations.obj 257 025f7160 CObjectAugmentationSoundSet::CObjectAugmentationSoundSet | no lines
+tc_object_augmentations.obj 69 025f1b00 CObjectAugmentationSoundSet::CObjectAugmentationSoundSet | tc_object_augmentations.hpp 16-16
+12-byte classes of struct_layouts_egor.tsv with a CCharString at +4 (the constructor copies one byte at +0 and four at +8):
+CObjectAugmentationSoundSet  0:bool 4:CCharString 8:ulong
+WaypointData  0:CCharString 4:CCharString 8:CCharString
+CElement  0:CCharString 4:CCharString 8:ulong
+CRegister  0:CCharString 4:CCharString 8:bool
+CAnimFilterOfGroupOrNoGroup  0:int 4:CCharString 8:ulong
+CHoverAnim  0:CAnimationEntry * 4:CCharString 8:bool
+CSymbolInfo  0:CCharString 4:CCharString 8:long
+CShaderParserSymbol  0:int 4:CCharString 8:EType
+CSkeletalMorph  0:long 4:CDefString 8:bool 0:long 4:CCharString 8:float
+CGuiVarTransferBase  0:int 4:CCharString 8:CCharString
+CQuestObjectiveDesc  0:ulong 4:CCharString 8:bool
+CAnimFilterOfGroup  0:int 4:CCharString 8:ulong

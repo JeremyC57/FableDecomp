@@ -1,0 +1,2 @@
+address	from	to	rule
+00765cc0	NODUPLICATES	ANY	inline: in tc_object_augmentations.hpp line 16 in FableWin.pdb; MAY list, main 2027-01-02

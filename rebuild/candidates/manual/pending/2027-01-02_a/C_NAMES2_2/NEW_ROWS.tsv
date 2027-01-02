@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+007685d0	CObjectAugmentationSoundSet	CObjectAugmentationSoundSet	37	56578b7c240c8a078bf18d4f04518d4e048806e8486623008b57085f8956088bc65ec20400	00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007685d0.cpp	00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007685d0_test.cpp	007685d0_TEST PASS			add
