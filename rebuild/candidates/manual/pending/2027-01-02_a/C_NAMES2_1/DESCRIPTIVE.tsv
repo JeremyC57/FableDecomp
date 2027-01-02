@@ -1,3 +1,0 @@
-action	address	symbol	basis	note
-add	00b2eec0	??$_Destroy@VCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@@Z	best-evidence:header-template-instance	_Destroy is a function template of STLport 4.6 and no PDB has STLport; element type from its place between the deleting destructor of CGraphicFrame 0x00B2ED60 and __destroy_aux<CGraphicFrame*> 0x00B2EFB0; was:?UnInitialise_00b2eec0@CGraphicFrame@@QAEXXZ
-add	00c46ed0	?ToC2DVectorI@C2DVector@@QBE?AUC2DVectorI@@XZ	style	libpk is in no PDB; float point to integer point of libpk, the opposite of C2DVectorI::ToC2DVectorF 0x00C620B0, named after it; was:?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ, which is 0x00405F40
