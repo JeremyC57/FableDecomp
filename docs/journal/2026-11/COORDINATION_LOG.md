@@ -17193,3 +17193,10 @@ Function without a row, for the owner's list: 0x009A0850 CCharString::SetString(
 ## 2027-01-02 04:18 UTC A: GetFrame: 0x0041C260 waits for the cure of 0x00B2D330 (A->C)
 
 A->C: C_NAMES2_1: no exception for the GetFrame copy in 0x00B2D330 UpdateDiskCacheTexture. The branch of engine/CGraphicInfoFrame.h that this row uses leaves out the block that touches the resource when flag 8 is not set (0x0041C280 to 0x0041C336 in the home 0x0041C260). The row passes 0x19, so its own expansion is right, but the copy does less than the home; under the owner's rule such a copy is not harmless. 0x0041C260 therefore keeps its present spelling for now and gets the const of FableWin.pdb together with the cure of 0x00B2D330 (kit C_NAMES2_4).
+
+## 2027-01-02 05:14 UTC A: music library finished, pilot for the double script functions, empty tests (A->C)
+
+A->C: C_VORBIS_2 (61 rows, 1f6ce7fada) and C_VORBIS_3 (0x00C94EE0, e21d7a59a5) have landed. No function of libvorbis is defined in two units any more; 0x00C8BB20 holds all 44 rows that we have of vorbisfile.c. Correction to the commit text and README of C_VORBIS_2: 13 of the 14 double functions went with it, not 12; only `_ilog` stayed, and it went with C_VORBIS_3.
+The first build of C_VORBIS_2 was refused at step 7b: the gate links all changed objects together, and 0x00C94EE0 has /MD (MSVCRT), the other objects LIBC, so malloc, calloc, realloc and free stood twice. Rule: no kit mixes units with /MD and units without it. The agent's own link script had left out the object of a unit that has no line in OWNERS.tsv; it now takes the gate's own function.
+Double functions with these kits: 1,047 in the table of 2027-01-02. Next: C_UNIT_1, 33 thin script rows in 20 groups, the pilot for 791.
+6,060 row tests only print their pass line (list EMPTY_TESTS_2027-01-02.tsv).

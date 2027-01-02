@@ -8788,7 +8788,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0067b160	0045df5e	?clear@?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXXZ	not decided	False
 0067b2e0	004ecdac	?clear@?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAEXXZ	not decided	False
 006815f0	006861c0	??0COpinionTransientOffset@@QAE@XZ	not decided	False
-00689370	00c8cb70	?floor@@YAMM@Z	not decided	False
+00689370	00c8bb20	?floor@@YAMM@Z	not decided	False
 006a7270	00803d60	??RCThingFilter_IsInFOV@@QBE_NABVC3DVector@@@Z	not decided	True
 006a8240	00744fb0	??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NABVCThing@@@Z	not decided	True
 006cec80	006cff10	?IsMarriedToThePlayer@CTCWife@@QBE_NXZ	not decided	False
