@@ -1,0 +1,5 @@
+address	module	name	manifest_name_now	manifest_module_now
+004cbbb0	std::pair<CIntelligentPointer<CThing>,CTCBase*>	pair	pair	std::pair<CIntelligentPointer<CThing>, CUnprovenDword_004cbbb0>
+0042fc66	CDefPointer<const CFrontEndDef>	Reset	CIVCountedPointer_Attach_0042fc66	_global
+00655230	CDefPointer<const CMeleeCombatAbilityDef>	Reset	CIVCountedPointer_Attach_00655230	_global
+00cd23da	CDefPointer<const CScriptDef>	Reset	CIVCountedPointer_Attach_00cd23da	_global

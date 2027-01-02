@@ -1,0 +1,5 @@
+004c9840	pick-any	004cbbb0	equal	47	used 0	??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABU01@@Z
+004cbbb0	pick-any	None	OLD NAME	47	used 0	??0?$pair@V?$CIntelligentPointer@VCThing@@@@VCUnprovenDword_004cbbb0@@@std@@QAE@ABU01@@Z
+004ccc80	pick-any	004cbbb0	equal	47	used 0	??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABU01@@Z
+004cd2d0	pick-any	004cbbb0	equal	47	used 0	??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABU01@@Z
+copies are listed; objects read without a copy: 73

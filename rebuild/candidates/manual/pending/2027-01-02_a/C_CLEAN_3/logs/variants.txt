@@ -1,0 +1,11 @@
+004cbbb0	FAIL	??0?$pair@V?$CIntelligentPointer@V	+0	push esi: left out
+004cbbb0	FAIL	??0?$pair@V?$CIntelligentPointer@V	+1	push edi: left out
+004cbbb0	FAIL	??0?$pair@V?$CIntelligentPointer@V	+3	mov esi, ecx: another register
+004cbbb0	FAIL	??0?$pair@V?$CIntelligentPointer@V	+c	mov edi, dword ptr [esp + 0xc]: offset 4 higher
+004cbbb0	FAIL	??0?$pair@V?$CIntelligentPointer@V	+e	mov ecx, edi: another register
+004cbbb0	FAIL	??0?$pair@V?$CIntelligentPointer@V	+1a	push eax: left out
+004cbbb0	FAIL	??0?$pair@V?$CIntelligentPointer@V	+1c	mov ecx, esi: another register
+004cbbb0	FAIL	??0?$pair@V?$CIntelligentPointer@V	+24	mov eax, dword ptr [edi + 8]: offset 4 higher
+004cbbb0	FAIL	??0?$pair@V?$CIntelligentPointer@V	+27	mov dword ptr [esi + 8], eax: offset 4 higher
+004cbbb0	FAIL	??0?$pair@V?$CIntelligentPointer@V	+2a	mov eax, esi: another register
+004cbbb0	FAIL	??0?$pair@V?$CIntelligentPointer@V	+2d	ret 4: number ^4
