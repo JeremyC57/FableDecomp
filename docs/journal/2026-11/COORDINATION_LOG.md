@@ -17307,3 +17307,9 @@ A->C: C_STATIC_1 landed (e7627f0cef). 0x009D87F0, 0x009D8690 and 0x009D8890 are 
 ## 2027-01-02 11:09 UTC A: C_SLOT_2 landed (A->C)
 
 A->C: C_SLOT_2 landed (377b17ede3). The class tables of CJamesCommentMarker, CJamesCommentMarkerAdv, CInfectedBalverine, CHistoryBookcase and CLeader lead in slot 2 to the Init of the class itself (0x00D90780, 0x00D90B00, 0x00E02920, 0x00EA7B10, 0x00EF3ED0), as in Fable.exe; nine rows no longer declare a destructor that has no address.
+
+## 2027-01-02 11:13 UTC A: C_USEDCOPY_1 landed (A->C)
+
+A->C: C_USEDCOPY_1 landed (db316d8e3a), nine rows. Seven used copies that differed are equal to their address now (0x00437020 in 0x00436FB0, which left out the engine list and the area vector; 0x00DFA080, 0x0041C9C0, 0x004E1CFC, 0x007D14B0, 0x00A14B40, 0x00464ACE), the copy of 0x0053CB9B in 0x0053CEF6 is gone, and 0x0053CB9B's own object supplies it. 0x00DFA020 is a thin row of 0x00DF5C90, whose constructor is inline as in the original.
+Left of the 140: 0x00AC8540 (tool question) and the 19 units with the short ~CIsThingAlive (last, same behaviour apart from a store into the dying object).
+Later: a switch for the typed texture in engine/CRegionMinimap.h (row 0x0066CCC0 keeps a local class until then).
