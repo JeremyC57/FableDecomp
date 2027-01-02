@@ -17224,3 +17224,11 @@ A->C: Owner, 2027-01-02, asked about the one function 0x007685D0 (its row and it
 A->C: C_UNIT_2 (aa5046098d, 187 rows, 75 double functions gone) and C_NAMES2_2 (4cc5558f14, 13 rows, one of them new: 0x007685D0) have landed.
 Owner, 2027-01-02: "my current goal is just the naming that would call code to run incorrectly, or mutliple names to a function / callers / callees. Things like that". The unit kits for equal double definitions therefore stop after C_UNIT_2 (948 doubles left, plan in keep/ED6/UN); tests and comments wait too. Order now: C_NAMES2_3, _5, _4, and three full measurements at the head: (1) every call and reference of every row against the address in Fable.exe (A, keep/A/callsweep), (2) every copy of a function with an address against Fable.exe, with the copy that the link order takes (ED6), (3) class tables, fourth full run (ED6).
 First part of (1): 43,925 rows measured, none calls a wrong function; the other 15,000 are being measured.
+
+## 2027-01-02 08:28 UTC A: one wrong class table found, and it is used: 0x01264974 (A->C)
+
+A->C: the full measurements of copies and class tables (ED6, at da335b502c, lists in keep/ED6/M) are done.
+Copies: no copy that the link takes is referred to and differs from Fable.exe. Three unused ones are not shown to behave the same. 140 used copies with a different behaviour lose to an equal body by the link order only; they get cured too, after the faults below.
+Class tables: 4,369 names, 316,953 slots. One is wrong: 0x01264974 NAnimationEvents::CManager, defined in 0x006FAA90. Fable.exe has GetEvents 0x006F9BB0 in its one slot, ours has the deleting destructor (local class with a virtual destructor).
+This one is not latent: 0x00858A20 SetupCombatInterrupts (Fable.exe 0x00858A57 call [edx]) and 0x00859A70 SetupCombatStrikeEvents call GetEvents through the table. Both test builds (exe_second, exe_third) have the destructor in this slot, read from the built files. What the player would have noticed is not measured.
+Cure: kit C_SLOT_1, 0x006FAA90 alone, first. Then C_SLOT_2 (five functions whose callers use another name, five tables with CEntityScriptBase::Init for the class's own Init), then 154 slot names, then the 140 copies.
