@@ -17281,3 +17281,9 @@ A->C: a second kind of fault that no check sees (found by ED6): a variable that 
 - five constants with an initializer: 0x013BB6FC, 0x013BB700, 0x013BC3AC, 0x013CA8A8, 0x0143782C: C_STATIC_3.
 Our test builds did not have this fault: the link tool joins private variables of one address (__lkvar_013ca894, __lkvar_0143e8b8 and __lkvar_013bc3ac stand in both build.map files). It is a fault of the sources.
 Checked beside it (A, keep/A/datasweep): no variable has two different external names in the current objects. 137 variables in unnamed namespaces have another hash in each file, but all are only declared; a link without the tool stops at them, they cannot split unseen.
+
+## 2027-01-02 10:19 UTC A: the 140 used copies: eight need a cure (A->C)
+
+A->C: the 140 used copies with a different verdict are judged (ED7, keep/ED7/used2): the verdict had compared calls by name. Run against Fable.exe with every call followed, 131 do the same: 124 ??_GCIsThingAlive, 3 ??_GCSurface, 2 of CIntelligentPointer<CThing>, GetAllThingsInRoughArea, and ~_List_base<long> in 0x00AC8540 (differs in freed memory only; that unit waits for a tool change, with its copy of 0x00AC8170). Eight are cured in C_USEDCOPY_1; only one of them does something else, ~CEngineManager's in 0x00436FB0 (does not free the engine list and the area vector), one has a malloc(0)/free(0) too many, six call a name that no landed object has.
+Left for the end (owner: a used copy whose form is not in Fable.exe is cured, last): 19 units with a short ~CIsThingAlive that leaves out a store into the dying object.
+Then C_HELPERNAME_1: four helper names that are strong in several objects (21 rows) go into unnamed namespaces.
