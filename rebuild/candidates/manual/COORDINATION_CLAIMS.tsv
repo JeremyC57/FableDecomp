@@ -6892,3 +6892,4 @@ date	account	item	kind	status	note
 2027-01-02	A	00991450	naming	claimed	C_USED_11 (ED6): thin row of 0x0098DFD0, ends the last ring of the link order
 2027-01-02	A	00c9c620	naming	released	not in C_USED_11: needs no edit
 2027-01-02	A	0098dfd0,00991450,00c92ca0,00c92e20,00c92f10,00c93080,00c93e30,00c9c870	naming	landed	C_USED_11 (ED6), 08202c37c7
+2027-01-02	A	007aff50,007e0b00,008ac4b0,009ac7a0,00a628b0,00b37410	naming	claimed	C_USED_12 (ED6): thin rows of its units, proven again, files unchanged
