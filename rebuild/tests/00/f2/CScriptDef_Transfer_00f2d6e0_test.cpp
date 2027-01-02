@@ -108,6 +108,17 @@
 #pragma comment(linker,"/alternatename:?resize@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXI@Z=_unused_dep")
 #pragma comment(linker,"/alternatename:?erase@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAEPAVCDefString@@PAV3@0@Z=@erase_def_for_fixture@16")
 #pragma comment(linker,"/alternatename:?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@0@Z=@erase_for_fixture@16")
+#pragma comment(linker,"/alternatename:??0CResource@@QAE@XZ=_unused_dep")
+#pragma comment(linker,"/alternatename:?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ=_unused_dep")
+#pragma comment(linker,"/alternatename:?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ=_unused_dep")
+#pragma comment(linker,"/alternatename:?InternalLoadBinary@CDefClassBase@@UAEXAAVCDataInputStream@@@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?InternalSaveBinary@CDefClassBase@@UAEXAAVCDataOutputStream@@@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?IsParentDef@CDefClassBase@@UBE_NXZ=_unused_dep")
+#pragma comment(linker,"/alternatename:?RemoveSubDef@CDefClassBase@@UAEXABVCCharString@@@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z=_unused_dep")
 #pragma comment(linker,"/alternatename:@run_transfer@12=?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z")
 #include <stdio.h>
 #include <stdlib.h>

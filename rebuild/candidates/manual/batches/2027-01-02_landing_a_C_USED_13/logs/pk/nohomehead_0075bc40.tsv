@@ -1,0 +1,13 @@
+??$?RVCThing@@@?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_CanCollideWithThing@@@@QBE_NABVCThing@@@Z
+??$IsThingOfType@VCThing@@@@YA_NPBVCThing@@@Z
+??$_Construct@PAVCThing@@PAV1@@std@@YAXPAPAVCThing@@ABQAV1@@Z
+??0C2DBoxI@@QAE@ABV0@@Z
+??0C2DBoxI@@QAE@XZ
+??0__true_type@std@@QAE@XZ
+??A?$vector@UCThingMapCell@@V?$allocator@UCThingMapCell@@@std@@@std@@QBEAAUCThingMapCell@@I@Z
+?Height@C2DBoxI@@QBEJXZ
+?Width@C2DBoxI@@QBEJXZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPAPAVCThingMap@NThingMap@@XZ
+?clear@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEXXZ
+?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPAPAVCThingMap@NThingMap@@XZ

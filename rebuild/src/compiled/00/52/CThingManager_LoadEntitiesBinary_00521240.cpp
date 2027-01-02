@@ -24,6 +24,7 @@
 //   engine/CMemoryDataInputStream.h classes, whose compiler-generated destructor calls ~CDataStream 0x00993B10 directly
 //   (??1CDataStream@@UAE@XZ, Ego_r.pdb 0x00AFBBB0 + FableWin.pdb 0x03080440; engine/CDataInputStream.h retry11a note).
 #include "fable_compiler.h"
+#include "rebuild_abi.h"
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)
 extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
@@ -110,22 +111,32 @@ protected:
     void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __true_type&, unsigned int __fill_len, bool __atend = false);   // 0x00436AC0
 };
 
-// Same-TU body of 0x00436AC0 (STLport 4.6 vector<_Tp*>::_M_insert_overflow), as in the CWorldMap::PostRegionLoad row.
+// The statements of STLport 4.6 (stl/_vector.h _M_insert_overflow for a trivial copy, _algobase.h max, fill_n and __copy_trivial), so that this copy is equal to
+// 0x00436AC0. The row needs the body in sight.
+template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+template <class _Iter, class _Size, class _Tp> inline _Iter fill_n(_Iter __first, _Size __n, const _Tp& __x)
+{
+    for (; __n > 0; --__n, ++__first)
+        *__first = __x;
+    return __first;
+}
+inline void* FABLE_FASTCALL __copy_trivial(const void* __first, const void* __last, void* __result)   // 0x00405BA0
+{
+    return __last == __first ? __result
+        : (char*)memmove(__result, __first, (const char*)__last - (const char*)__first) + ((const char*)__last - (const char*)__first);
+}
 #pragma auto_inline(off)
 template <class _Tp, class _Alloc>
 __declspec(noinline) void vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* __position, const _Tp& __x, const __true_type&,
                                                                   unsigned int __fill_len, bool __atend)
 {
     const unsigned int __old_size = size();
-    const unsigned int __len = __old_size + (__old_size > __fill_len ? __old_size : __fill_len);
-    _Tp* __new_start = (_Tp*)malloc(__len * sizeof(_Tp));
-    _Tp* __new_finish = (_Tp*)((char*)memmove(__new_start, this->_M_start, (char*)__position - (char*)this->_M_start)
-                               + ((char*)__position - (char*)this->_M_start));
-    for (unsigned int __n = __fill_len; __n > 0; --__n, ++__new_finish)
-        *__new_finish = __x;
+    const unsigned int __len = __old_size + (max)(__old_size, __fill_len);
+    _Tp* __new_start = __len != 0 ? (_Tp*)malloc(__len * sizeof(_Tp)) : 0;
+    _Tp* __new_finish = (_Tp*)__copy_trivial(this->_M_start, __position, __new_start);
+    __new_finish = fill_n(__new_finish, __fill_len, __x);
     if (!__atend)
-        __new_finish = (_Tp*)((char*)memmove(__new_finish, __position, (char*)this->_M_finish - (char*)__position)
-                              + ((char*)this->_M_finish - (char*)__position));
+        __new_finish = (_Tp*)__copy_trivial(__position, this->_M_finish, __new_finish);
     if (this->_M_start)
         free(this->_M_start);
     this->_M_start = __new_start;

@@ -97,8 +97,6 @@ public:
     virtual void ProcessInventoryInputRight();        // slot 41 (0056f4a1)
     virtual void ProcessButtonYReleased();            // slot 61 (0056f4b0)
 };
-void CTCInventoryExperience::ProcessInventoryInputRight() { }
-void CTCInventoryExperience::ProcessButtonYReleased() { }
 static ExperienceSpendInfo g_pool[4], g_stats[10], g_abil[20];
 int main()
 {

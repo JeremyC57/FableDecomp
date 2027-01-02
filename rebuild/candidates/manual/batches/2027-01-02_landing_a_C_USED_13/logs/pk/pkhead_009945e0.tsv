@@ -1,0 +1,4 @@
+# leaf ?ReadColour@CDataInputStream@@QAE?AVCRGBColour@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NEQ	NEQ	004048e0	b,c	pickany	16	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CRGBColour@@QAE@ABV0@@Z

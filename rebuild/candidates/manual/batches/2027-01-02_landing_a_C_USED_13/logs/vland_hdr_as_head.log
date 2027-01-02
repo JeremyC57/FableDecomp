@@ -1,0 +1,42 @@
+addr       parity           behav  name
+00521240   WARN SHARED_HEADER_AVAILABLE CASuspendableProcess (engine/CASuspendableProcess.h)
+00521240   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00521240   WARN SHARED_HEADER_AVAILABLE CLevelLoader (engine/CLevelLoader.h)
+00521240   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+00521240   RELOCATION_MATCH PASS   LoadEntitiesBinary
+0056f4a1   RELOCATION_MATCH PASS   ProcessInventoryInputRight
+0075bc40   RELOCATION_MATCH PASS   allocator<CThing *>>, CFilter_Bind2<CThingFilter_IsNot, CThingFilter_CanCollideWithThing>>
+00d258c0   RELOCATION_MATCH PASS   SetDragonState
+00d259a0   RELOCATION_MATCH PASS   OnPredicateFail
+
+WINS: 5
+  00521240 RELOCATION_MATCH CThingManager::?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputStream@@JJABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@PAVCASuspendableProcess@@JAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@4@@Z
+  0056f4a1 RELOCATION_MATCH CTCInventoryExperience::?ProcessInventoryInputRight@CTCInventoryExperience@@UAEXXZ
+  0075bc40 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_CanCollideWithThing@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_CanCollideWithThing@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  00d258c0 RELOCATION_MATCH NScript::CQ_DragonBossFightScript::?SetDragonState@CQ_DragonBossFightScript@NScript@@QAEXW4EDragonState@12@@Z
+  00d259a0 RELOCATION_MATCH NScript::CQ_DragonBossFightScript::CDragon::?OnPredicateFail@CDragon@CQ_DragonBossFightScript@NScript@@EAEXXZ
+addr       parity           behav  name
+0056f03d   MATCH            PASS   ResetExperienceSpendValues
+0056f4b0   RELOCATION_MATCH PASS   ProcessButtonYReleased
+00971530   RELOCATION_MATCH PASS   allocator<CThing *>>, CFilter_Bind2<CThingFilter_CanBeUsedAsCover, CThingFilter_MakesLineWithPosInDirectionOfLine>>
+00e1a800   RELOCATION_MATCH PASS   CQ_WizardBattleScript
+00e1da20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  0056f03d MATCH CTCInventoryExperience::?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ
+  0056f4b0 RELOCATION_MATCH CTCInventoryExperience::?ProcessButtonYReleased@CTCInventoryExperience@@UAEXXZ
+  00971530 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_CanBeUsedAsCover@@VCThingFilter_MakesLineWithPosInDirectionOfLine@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_CanBeUsedAsCover@@VCThingFilter_MakesLineWithPosInDirectionOfLine@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  00e1a800 RELOCATION_MATCH NScript::CQ_WizardBattleScript::??0CQ_WizardBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e1da20 RELOCATION_MATCH NScript::CQ_WizardBattleScript::??_GCQ_WizardBattleScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+0056f497   RELOCATION_MATCH PASS   ProcessInventoryInputLeft
+00749a70   RELOCATION_MATCH PASS   ~CTCNoise
+009945e0   RELOCATION_MATCH PASS   ReadColour
+00e1da40   WARN SHARED_HEADER_AVAILABLE CQ_WizardBattleScript (engine/CQ_WizardBattleScript.h)
+00e1da40   RELOCATION_MATCH PASS   ~CQ_WizardBattleScript
+
+WINS: 4
+  0056f497 RELOCATION_MATCH CTCInventoryExperience::?ProcessInventoryInputLeft@CTCInventoryExperience@@UAEXXZ
+  00749a70 RELOCATION_MATCH CTCNoise::??1CTCNoise@@UAE@XZ
+  009945e0 RELOCATION_MATCH CDataInputStream::?ReadColour@CDataInputStream@@QAE?AVCRGBColour@@XZ
+  00e1da40 RELOCATION_MATCH NScript::CQ_WizardBattleScript::??1CQ_WizardBattleScript@NScript@@UAE@XZ

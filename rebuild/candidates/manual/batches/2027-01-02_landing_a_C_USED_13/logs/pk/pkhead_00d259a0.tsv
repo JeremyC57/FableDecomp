@@ -1,0 +1,4 @@
+# leaf ?OnPredicateFail@CDragon@CQ_DragonBossFightScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+NEQ	NEQ	00d258c0	b	strong	224	212	n	n	?SetDragonState@CQ_DragonBossFightScript@NScript@@QAEXW4EDragonState@12@@Z

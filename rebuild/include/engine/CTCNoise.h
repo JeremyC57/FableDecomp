@@ -31,7 +31,9 @@ private:
  float DistanceCanBeHeardFrom;
  CIntelligentPointer<CThing const > Creator;
 public:
+#ifndef FABLE_RETAIL_CTCNOISE_IMPLICIT_DTOR
  virtual ~CTCNoise();
+#endif                       // opt-in (row 0x00749A70): the destructor is the compiler's, so the unit of the constructor 0x00749810 writes it
  CTCNoise & operator=(const CTCNoise & p0);
 #ifdef FABLE_RETAIL_CTCNOISE_VSLOTS
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).

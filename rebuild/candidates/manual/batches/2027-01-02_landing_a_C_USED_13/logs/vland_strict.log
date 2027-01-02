@@ -1,0 +1,40 @@
+addr       parity           behav  name
+005f4c8f   RELOCATION_MATCH PASS   GetExpressionsListUIComponent
+007461c0   RELOCATION_MATCH PASS   GetPBestLeafThing
+00749880   RELOCATION_MATCH PASS   SetCreator
+00d259a0   RELOCATION_MATCH PASS   OnPredicateFail
+005f519f   WARN RELOC_NAME: ??0?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@@Z -> 005f8944 labelled 'StdList_Construct_005f8944'
+005f519f   RELOCATION_MATCH PASS   ConstructScreen
+
+WINS: 5
+  005f4c8f RELOCATION_MATCH CTCInventoryAbilities::?GetExpressionsListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z
+  007461c0 RELOCATION_MATCH CThingSearchTools::??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing@@VCThingFilter_NoiseCanBeHeardFromPosition@@@@VCThingCompare_GetMostRecentlyCreatedThing@@VCThingNoise@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing@@VCThingFilter_NoiseCanBeHeardFromPosition@@@@ABVCThingCompare_GetMostRecentlyCreatedThing@@PAPAVCThingNoise@@@Z
+  00749880 RELOCATION_MATCH CTCNoise::?SetCreator@CTCNoise@@QAEXABVCThing@@@Z
+  00d259a0 RELOCATION_MATCH NScript::CQ_DragonBossFightScript::CDragon::?OnPredicateFail@CDragon@CQ_DragonBossFightScript@NScript@@EAEXXZ
+  005f519f RELOCATION_MATCH CTCInventoryAbilities::?ConstructScreen@CTCInventoryAbilities@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+addr       parity           behav  name
+006a81f0   RELOCATION_MATCH PASS   operator()
+00749810   RELOCATION_MATCH PASS   CTCNoise
+007498e0   RELOCATION_MATCH PASS   OnCreate
+00f29530   RELOCATION_MATCH PASS   ~CScriptDef
+00e1da20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  006a81f0 RELOCATION_MATCH CThingFilter_NoiseCameFromThing::??RCThingFilter_NoiseCameFromThing@@QBE_NABVCThing@@@Z
+  00749810 RELOCATION_MATCH CTCNoise::??0CTCNoise@@QAE@AAVCThing@@@Z
+  007498e0 RELOCATION_MATCH CTCNoise::?OnCreate@CTCNoise@@UAEXXZ
+  00f29530 RELOCATION_MATCH CScriptDef::??1CScriptDef@@UAE@XZ
+  00e1da20 RELOCATION_MATCH NScript::CQ_WizardBattleScript::??_GCQ_WizardBattleScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00744fb0   RELOCATION_MATCH PASS   UpdateHearing
+00749860   RELOCATION_MATCH PASS   FrameUpdate
+00749a50   RELOCATION_MATCH PASS   `scalar deleting dtor'
+00f2d6e0   RELOCATION_MATCH PASS   Transfer
+00749a70   RELOCATION_MATCH PASS   ~CTCNoise
+
+WINS: 5
+  00744fb0 RELOCATION_MATCH CTCPerceiveThing::?UpdateHearing@CTCPerceiveThing@@AAEXXZ
+  00749860 RELOCATION_MATCH CTCNoise::?FrameUpdate@CTCNoise@@UAEXXZ
+  00749a50 RELOCATION_MATCH CTCNoise::??_GCTCNoise@@UAEPAXI@Z
+  00f2d6e0 RELOCATION_MATCH CScriptDef::?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z
+  00749a70 RELOCATION_MATCH CTCNoise::??1CTCNoise@@UAE@XZ

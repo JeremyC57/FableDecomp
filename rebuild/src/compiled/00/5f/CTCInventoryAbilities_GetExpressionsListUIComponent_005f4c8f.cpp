@@ -13,6 +13,7 @@
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY   // NF349: GetDef<CThingBaseDef> pick-any copy = size-mode owner 0x0042AF3C (scaffolding, not retail)
 #define FABLE_RETAIL_CTCINVENTORYABILITIES_ITEMLISTS
 #define FABLE_RETAIL_CDELETION
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // the copy of LowerBound equals 0x0040F020
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_POINTEE
 #define FABLE_RETAIL_CTCINVENTORYABILITIES_SCREEN
@@ -81,10 +82,8 @@ namespace { extern CCharString TITLE_NAME; }                  // 0x013B8C60 ("EX
 // CDefClassBase::GetSubDef<CExpressionSubDef> 0x005DA240, CTCInventoryAbilities::GetMiscThingsDef 0x005EE3B3). With the
 // bodies visible VC7.1 knows the handles' addresses do not escape, so their scope-end releases are the fused `dec [ecx+4] ;
 // jne` with the null store dropped, as retail's are (see hdr/README.md, CDefPointer release shapes). Only the row is graded.
-#pragma auto_inline(off)
-// The console category builder 0x005F3F7B, defined just above this function in retail's TU (its landed row is
-// CTCInventoryAbilities_ConstructExpressionCategoryList_005f3f7b.cpp); VC7.1 reads its body and sees that the references it gets
-// are never stored. Only GetExpressionsListUIComponent is graded here.
+// The console category builder 0x005F3F7B stands above this function in the original too, and its copy here is equal to it. FableWin.pdb has both in tc_inventory_abilities.obj (tc_inventory_abilities.cpp
+// 2292 to 2400 and 1978 to 2078). VC7.1 reads its body and sees that the references it gets are never stored.
 CWideString FABLE_FASTCALL GFIntToWideString(long value);                       // 0x00405F00
 
 namespace { extern CCharString TITLE_NAME; }                  // 0x013B8C60 ("EXPRESSIONS TITLE")
@@ -159,7 +158,6 @@ void CTCInventoryAbilities::ConstructExpressionCategoryList(CWideString& title, 
         }
     }
 }
-#pragma auto_inline(on)
 
 NUISystem::CComponent* CTCInventoryAbilities::GetExpressionsListUIComponent(long& count, NUISystem::CComponent* owner)
 {

@@ -32,6 +32,8 @@
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS   // with the next one the constructor below equals retail's 0x00F28F90
+#define FABLE_RETAIL_CVECTORMAP_CTOR
 #define FABLE_RETAIL_CPARENTDEFCLASSBASE
 #define FABLE_PDCB_TYPED_MEMBERS
 #define FABLE_STLPORT_HTTP
@@ -1022,6 +1024,6 @@ inline void CScriptDef::Transfer(CPersistContext& context)
     context.Transfer("DemonDoor_EatPies_FatnessLevel", DemonDoor_EatPies_FatnessLevel);
 }
 
-// Emission trigger (the device of the landed destructor row 0x00F29530): the constructor needs the vtable, the vtable needs the
-// inline virtual above. Retail's own constructor 0x00F28F90 (landed) lives in the same translation unit.
+// Emission trigger: the constructor needs the vtable, the vtable needs the inline virtual above. Retail's own constructor 0x00F28F90 (landed) lives in the
+// same translation unit, and this one is equal to it.
 CScriptDef::CScriptDef() {}

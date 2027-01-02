@@ -10,8 +10,11 @@
 // NF83 (round 7, q11018 binder): ported onto engine/CTCNoise.h (FABLE_RETAIL_HEARING); the local CResourceRoot / CDefClassBase /
 //   CTCNoiseDef / CTCNoise models are gone, so the def root ctor binds ??0CResource@@QAE@XZ. NF83 overlay opt-ins:
 //   FABLE_RETAIL_CTCNOISEDEF_CTOR_INLINE (engine/CTCNoiseDef.h) and FABLE_RETAIL_CDEFCLASSBASE_CTOR_SUBDEF_FRIEND (engine/CDefClassBase.h).
+// Unit: the destructor 0x00749A70 is a thin row of this file. FableWin.pdb has both in tc_noise.obj: the constructor with its line (tc_noise.cpp 15), the
+//   destructor without any, so the compiler wrote it. The class does not declare it here (FABLE_RETAIL_CTCNOISE_IMPLICIT_DTOR).
 #define FABLE_RETAIL_CTCNOISEDEF_IMPLICIT_DTOR
 #define FABLE_RETAIL_HEARING
+#define FABLE_RETAIL_CTCNOISE_IMPLICIT_DTOR
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_DEF_CLASS_BASE_CTORS

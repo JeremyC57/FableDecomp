@@ -1,0 +1,1 @@
+00f2d6e0.obj : error LNK2005: "public: __thiscall CScriptDef::CScriptDef(void)" (??0CScriptDef@@QAE@XZ) already defined in 00f29530.obj

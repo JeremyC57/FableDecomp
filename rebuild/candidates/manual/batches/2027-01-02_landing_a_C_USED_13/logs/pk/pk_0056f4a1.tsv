@@ -1,0 +1,6 @@
+# leaf ?ProcessInventoryInputRight@CTCInventoryExperience@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEPAUExperienceSpendInfo@CTCInventoryExperience@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEAAUExperienceSpendInfo@CTCInventoryExperience@@I@Z
+EQ	EQ	0056f03d	a,a2,b,c	strong	83	83	y	y	?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ
+EQ	EQ	0056f497	c	strong	10	10	n	n	?ProcessInventoryInputLeft@CTCInventoryExperience@@UAEXXZ
+EQ	EQ	0056f4b0	c	strong	10	10	n	n	?ProcessButtonYReleased@CTCInventoryExperience@@UAEXXZ

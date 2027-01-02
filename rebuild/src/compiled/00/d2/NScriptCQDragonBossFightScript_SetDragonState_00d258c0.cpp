@@ -15,61 +15,47 @@
 // Shape: speed TU (no pragma). The state is stored first, then an if/else-if chain over the four states (`test`, then
 //   `cmp 1/2/3`); each arm is the script translator's `if (IsActiveThreadTerminating()) return;` guard followed by the
 //   two loads, the def pointer re-read for each (the member stores may alias it). The first arm reuses ecx = this.
-#define FABLE_RETAIL_CDEFSTRINGTABLE
+//   The chain tests the member, not the argument: FableWin.exe compares [this+6Ch] four times. With the argument 0x00D259A0 comes out with another register.
+// Unit: 0x00D259A0 CDragon::OnPredicateFail is a thin row of this file. FableWin.pdb has both in register_scripts.obj (q_dragonbossfight.hpp 204 to 230
+//   and 376 to 381), and retail's code there has this function expanded for DS_DEAD, where only the store is left.
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
-
-namespace NScript {
-}   // namespace NScript (CScriptBase is global in retail)
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptBase.h"
-namespace NScript {
-class CQ_DragonBossFightScript : public CScriptBase {
-public:
-    enum EDragonState {
-        DRAGON_HIGH_HEALTH,
-        DRAGON_MEDIUM_HEALTH,
-        DRAGON_LOW_HEALTH,
-        DRAGON_VERY_LOW_HEALTH
-    };
-    void*         Game;                                 // +0x40
-    void*         MasterScriptData;                     // +0x44
-    EDragonState  DragonState;                          // +0x48
-    unsigned char MinionSpawnPoints[12];                // +0x4c vector<CScriptThing>
-    unsigned char SummonerSpawnPoints[12];              // +0x58 vector<CScriptThing>
-    long          NextSummonerSpawnPoint;               // +0x64
-    long          TargetNumMinions;                     // +0x68
-    long          TargetNumSummoners;                   // +0x6c
-    void SetDragonState(EDragonState state);
-};
-void CQ_DragonBossFightScript::SetDragonState(EDragonState state)
+#define FABLE_RETAIL_DRAGON_ORIGINAL_TYPES
+#define FABLE_RETAIL_DRAGON_STATE_BODY
+#include "engine/fable_script_def_global.h"
+#include "engine/CQ_DragonBossFightScript.h"
+
+void NScript::CQ_DragonBossFightScript::SetDragonState(EDragonState state)
 {
     DragonState = state;
-    if (state == DRAGON_HIGH_HEALTH) {
+    if (DragonState == DS_HEALTH_HIGH) {
         if (IsActiveThreadTerminating())
             return;
         TargetNumMinions = pGlobalScriptDef->DBNumMinionsHighHealth;
         TargetNumSummoners = pGlobalScriptDef->DBNumSummonersHighHealth;
     }
-    else if (state == DRAGON_MEDIUM_HEALTH) {
+    else if (DragonState == DS_HEALTH_MEDIUM) {
         if (IsActiveThreadTerminating())
             return;
         TargetNumMinions = pGlobalScriptDef->DBNumMinionsMediumHealth;
         TargetNumSummoners = pGlobalScriptDef->DBNumSummonersMediumHealth;
     }
-    else if (state == DRAGON_LOW_HEALTH) {
+    else if (DragonState == DS_HEALTH_LOW) {
         if (IsActiveThreadTerminating())
             return;
         TargetNumMinions = pGlobalScriptDef->DBNumMinionsLowHealth;
         TargetNumSummoners = pGlobalScriptDef->DBNumSummonersLowHealth;
     }
-    else if (state == DRAGON_VERY_LOW_HEALTH) {
+    else if (DragonState == DS_HEALTH_VERY_LOW) {
         if (IsActiveThreadTerminating())
             return;
         TargetNumMinions = pGlobalScriptDef->DBNumMinionsVeryLowHealth;
         TargetNumSummoners = pGlobalScriptDef->DBNumSummonersVeryLowHealth;
     }
 }
+
+void NScript::CQ_DragonBossFightScript::CDragon::OnPredicateFail() {
+    if(Me.MsgIsKilledBy("")) ParentClass.SetDragonState(DS_DEAD);
 }
