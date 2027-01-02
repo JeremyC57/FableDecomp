@@ -1,0 +1,28 @@
+004942a2  30/28  same  60 runs  blocks home 3/3 copy 3/3    ??_GCSubtitleRenderer@@UAEPAXI@Z
+who   flag        runs  ended  destructor(this)  delete calls  on this  returns this
+home  0x00000000    10  True   1                 0             -        True
+home  0x00000001    10  True   1                 1             True     True
+home  0x00000002    10  True   1                 0             -        True
+home  0x00000003    10  True   1                 1             True     True
+home  0x7ffffffe    10  True   1                 0             -        True
+home  0x80000001    10  True   1                 1             True     True
+copy  0x00000000    10  True   1                 0             -        True
+copy  0x00000001    10  True   1                 1             True     True
+copy  0x00000002    10  True   1                 0             -        True
+copy  0x00000003    10  True   1                 1             True     True
+copy  0x7ffffffe    10  True   1                 0             -        True
+copy  0x80000001    10  True   1                 1             True     True
+the control of emu_valid.py
+004942a2  30/28  same  60 runs  blocks home 3/3 copy 3/3    ??_GCSubtitleRenderer@@UAEPAXI@Z
+   mistakes found 4 of 4
+further wrong variants
+  +08 f644240801 -> f644240802  tests bit 1                    differs  1 of 2: calls: retail ??3@YAXPAX@Z 0x4000504c, copy nothing
+  +08 f644240801 -> f644240803  tests bits 0 and 1             differs  1 of 3: calls: retail nothing, copy ??3@YAXPAX@Z 0x40021c7c
+  +08 f644240801 -> f6442408ff  tests the whole low byte       differs  1 of 3: calls: retail nothing, copy ??3@YAXPAX@Z 0x40021c7c
+  +08 f644240801 -> f644240c01  reads the next argument        differs  1 of 2: calls: retail ??3@YAXPAX@Z 0x4000504c, copy nothing
+  +01 8bf1 -> 8bf2  another object                 differs  1 of 1: returns 40020d34, copy 40020e24
+  +0f 56e8 -> 51e8  frees another pointer          differs  1 of 2: calls: retail ??3@YAXPAX@Z 0x4000504c, copy ??3@YAXPAX@Z 0x77
+  +18 8bc6 -> 8bc0  returns another value          differs  1 of 1: returns 40020d34, copy 400011d4
+  +1b c20400 -> c20800  removes two arguments          differs  1 of 1: copy ends: ok
+  +15 83c404 -> 83c400  leaves the argument of delete  differs  1 of 2: copy ends: limit
+  noticed 9 of 9

@@ -1,0 +1,30 @@
+head 5f73ad3608
+1. the ten rows before the kit
+  00412b00 2 functions, strong: ??0CUserProfileManager@@QAE@XZ 9 bytes
+  004942a2 2 functions, strong: ??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z 11 bytes
+  006b42f0 33 functions, strong: ?RenderUpdate@CEnvironment@@QAEXM@Z 1543 bytes
+  00732690 2 functions, strong: ??0CTCSpotLight@@QAE@AAVCThing@@@Z 11 bytes
+  007dfaf0 9 functions, strong: ??0CTCWallMountEffects@@QAE@AAVCThing@@@Z 50 bytes
+  007e24d0 6 functions, strong: ??0CTCFishingRod@@QAE@AAVCThing@@@Z 32 bytes
+  009e16e0 2 functions, strong: ??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z 11 bytes
+  00a555c0 2 functions, strong: ??0C3DAnimation2@@QAE@XZ 9 bytes
+  00b2f6e0 2 functions, strong: ??0CEngineSurfaceCompositionManager@@QAE@XZ 9 bytes
+  01229390 1 functions, strong: ?RenderUpdate@CEnvironment@@QAEXM@Z 125 bytes
+2. 0x006B42F0 before and with the kit
+  before: 33 functions, RenderUpdate equal, resize(n, x): [(108, 'different')]
+  with the kit: 17 functions, RenderUpdate equal, resize(n, x): none
+3. copies of the eight destructor functions in other landed files
+   00408990 ??_GCUserProfileManager@@UAEPAXI@Z selection 2 30 bytes equal to 0x00412B00
+   0040cec0 ??_GCUserProfileManager@@UAEPAXI@Z selection 2 30 bytes equal to 0x00412B00
+   00443e20 ??_GCSubtitleRenderer@@UAEPAXI@Z selection 2 30 bytes DIFFERENT from 0x004942A2
+   0049166e ??_GCSubtitleRenderer@@UAEPAXI@Z selection 2 28 bytes equal to 0x004942A2
+   00731d40 ??_GCTCSpotLight@@UAEPAXI@Z selection 2 30 bytes equal to 0x00732690
+   00731db0 ??_GCTCSpotLight@@UAEPAXI@Z selection 2 30 bytes equal to 0x00732690
+   007df610 ??1CTCWallMountEffects@@UAE@XZ selection 2 43 bytes equal to 0x007DFAF0
+   007e2450 ??1CTCFishingRod@@UAE@XZ selection 2 35 bytes equal to 0x007E24D0
+   009d9a30 ??_GCRenderManager2D@@UAEPAXI@Z selection 2 30 bytes equal to 0x009E16E0
+   00a4ee10 ??_GC3DAnimation2@@UAEPAXI@Z selection 2 30 bytes equal to 0x00A555C0
+   00a4eec0 ??_GC3DAnimation2@@UAEPAXI@Z selection 2 30 bytes equal to 0x00A555C0
+   00b2cb40 ??_GCEngineSurfaceCompositionManager@@UAEPAXI@Z selection 2 30 bytes equal to 0x00B2F6E0
+   00b2d1b0 ??_GCEngineSurfaceCompositionManager@@UAEPAXI@Z selection 2 30 bytes equal to 0x00B2F6E0
+56 files read, 0 did not compile

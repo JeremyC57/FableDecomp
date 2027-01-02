@@ -1,0 +1,188 @@
+00b2f6e0	FAIL	f644240801 at +8 -> f644240802: tests bit 1 of the flag
+00b2f6e0	FAIL	f644240801 at +8 -> f644240803: tests bits 0 and 1
+00b2f6e0	FAIL	f644240801 at +8 -> f6442408ff: tests the whole low byte
+00b2f6e0	FAIL	74 at +13 -> 75: frees when the bit is not set
+00b2f6e0	FAIL	74 at +13 -> eb: never frees
+00b2f6e0	FAIL	8bc65e at +24 -> 8bc05e: returns what the last call left
+00b2f6e0	FAIL	56e8 at +15 -> 51e8: frees another pointer
+00b2f6e0	FAIL	8bf1 at +1 -> 8bf2: has another object
+00412b00	FAIL	f644240801 at +8 -> f644240802: tests bit 1 of the flag
+00412b00	FAIL	f644240801 at +8 -> f644240803: tests bits 0 and 1
+00412b00	FAIL	f644240801 at +8 -> f6442408ff: tests the whole low byte
+00412b00	FAIL	74 at +13 -> 75: frees when the bit is not set
+00412b00	FAIL	74 at +13 -> eb: never frees
+00412b00	FAIL	8bc65e at +24 -> 8bc05e: returns what the last call left
+00412b00	FAIL	56e8 at +15 -> 51e8: frees another pointer
+00412b00	FAIL	8bf1 at +1 -> 8bf2: has another object
+009e16e0	FAIL	f644240801 at +8 -> f644240802: tests bit 1 of the flag
+009e16e0	FAIL	f644240801 at +8 -> f644240803: tests bits 0 and 1
+009e16e0	FAIL	f644240801 at +8 -> f6442408ff: tests the whole low byte
+009e16e0	FAIL	74 at +13 -> 75: frees when the bit is not set
+009e16e0	FAIL	74 at +13 -> eb: never frees
+009e16e0	FAIL	8bc65e at +24 -> 8bc05e: returns what the last call left
+009e16e0	FAIL	56e8 at +15 -> 51e8: frees another pointer
+009e16e0	FAIL	8bf1 at +1 -> 8bf2: has another object
+004942a2	FAIL	f644240801 at +8 -> f644240802: tests bit 1 of the flag
+004942a2	FAIL	f644240801 at +8 -> f644240803: tests bits 0 and 1
+004942a2	FAIL	f644240801 at +8 -> f6442408ff: tests the whole low byte
+004942a2	FAIL	74 at +13 -> 75: frees when the bit is not set
+004942a2	FAIL	74 at +13 -> eb: never frees
+004942a2	FAIL	8bc65e at +22 -> 8bc05e: returns what the last call left
+004942a2	FAIL	56e8 at +15 -> 51e8: frees another pointer
+004942a2	FAIL	8bf1 at +1 -> 8bf2: has another object
+00a555c0	FAIL	f644240801 at +8 -> f644240802: tests bit 1 of the flag
+00a555c0	FAIL	f644240801 at +8 -> f644240803: tests bits 0 and 1
+00a555c0	FAIL	f644240801 at +8 -> f6442408ff: tests the whole low byte
+00a555c0	FAIL	74 at +13 -> 75: frees when the bit is not set
+00a555c0	FAIL	74 at +13 -> eb: never frees
+00a555c0	FAIL	8bc65e at +24 -> 8bc05e: returns what the last call left
+00a555c0	FAIL	56e8 at +15 -> 51e8: frees another pointer
+00a555c0	FAIL	8bf1 at +1 -> 8bf2: has another object
+00732690	FAIL	f644240801 at +8 -> f644240802: tests bit 1 of the flag
+00732690	FAIL	f644240801 at +8 -> f644240803: tests bits 0 and 1
+00732690	FAIL	f644240801 at +8 -> f6442408ff: tests the whole low byte
+00732690	FAIL	74 at +13 -> 75: frees when the bit is not set
+00732690	FAIL	74 at +13 -> eb: never frees
+00732690	FAIL	8bc65e at +24 -> 8bc05e: returns what the last call left
+00732690	FAIL	56e8 at +15 -> 51e8: frees another pointer
+00732690	FAIL	8bf1 at +1 -> 8bf2: has another object
+007dfaf0	FAIL	ff4904 at +18 -> ff4104: adds a reference
+007dfaf0	FAIL	ff4904 at +18 -> ff4908: takes the reference from another word
+007dfaf0	FAIL	7505 at +21 -> 7405: deletes when references are left
+007dfaf0	FAIL	7505 at +21 -> eb05: never deletes
+007dfaf0	FAIL	ff5004 at +25 -> ff5008: calls another slot
+007dfaf0	FAIL	ff5004 at +25 -> ff1090: calls slot 0
+007dfaf0	FAIL	c7460c00000000 at +28 -> c7460c01000000: leaves 1 in the pointer
+007dfaf0	FAIL	c7460c00000000 at +28 -> c7461000000000: clears the next word
+007dfaf0	FAIL	8b4e0c at +11 -> 8b4e10: reads the next word
+007dfaf0	FAIL	7411 at +16 -> eb11: skips the definition
+007dfaf0	FAIL	8d4e14 at +3 -> 8d4e18: ends another member
+007dfaf0	FAIL	8bce5e at +35 -> 8bc85e: gives the base another object
+007e24d0	FAIL	ff4904 at +10 -> ff4104: adds a reference
+007e24d0	FAIL	ff4904 at +10 -> ff4908: takes the reference from another word
+007e24d0	FAIL	7505 at +13 -> 7405: deletes when references are left
+007e24d0	FAIL	7505 at +13 -> eb05: never deletes
+007e24d0	FAIL	ff5004 at +17 -> ff5008: calls another slot
+007e24d0	FAIL	ff5004 at +17 -> ff1090: calls slot 0
+007e24d0	FAIL	c7460c00000000 at +20 -> c7460c01000000: leaves 1 in the pointer
+007e24d0	FAIL	c7460c00000000 at +20 -> c7461000000000: clears the next word
+007e24d0	FAIL	8b4e0c at +3 -> 8b4e10: reads the next word
+007e24d0	FAIL	7411 at +8 -> eb11: skips the definition
+007e24d0	FAIL	8bce5e at +27 -> 8bc85e: gives the base another object
+01229390	FAIL	b900000000 at +0 -> b904000000: ends an object 4 bytes behind
+01229390	FAIL	b900000000 at +0 -> bf00000000: gives no object
+01229390	FAIL	e900000000 at +5 -> c300000000: ends nothing
+01229390	FAIL	e900000000 at +5 -> e803000000: calls instead of jumping, 3 bytes behind
+006b42f0	FAIL	!PassedFirstUpdate -> PassedFirstUpdate
+006b42f0	FAIL	Update(0.0f); -> Update(1.0f);
+006b42f0	FAIL	Update(0.0f); -> nothing
+006b42f0	FAIL	GFLimit(frame_fraction, 0.0f, 1); -> nothing
+006b42f0	FAIL	0.0f, 1) -> 0.0f, 2)
+006b42f0	FAIL	0.0f, 1) -> -4.0f, 1)
+006b42f0	FAIL	1.0f - frame -> 2.0f - frame
+006b42f0	FAIL	resize(6) -> resize(7)
+006b42f0	FAIL	resize(6) -> resize(5)
+006b42f0	FAIL	static NEnv -> NEnv
+006b42f0	FAIL	channel < 6 -> channel < 5
+006b42f0	FAIL	channel = 0 -> channel = 1
+006b42f0	FAIL	i < 19 -> i < 18
+006b42f0	FAIL	i < 30 -> i < 29
+006b42f0	FAIL	i < 3; -> i < 2;
+006b42f0	FAIL	i = 0; i < 19 -> i = 1; i < 19
+006b42f0	FAIL	i = 0; i < 30 -> i = 1; i < 30
+006b42f0	FAIL	i = 0; i < 3; -> i = 1; i < 3;
+006b42f0	FAIL	Colours[i]; -> Colours[0];
+006b42f0	FAIL	Scalers[i]; -> Scalers[0];
+006b42f0	FAIL	TextureSets[i]; -> TextureSets[0];
+006b42f0	FAIL	ThemeChannels[channel] -> ThemeChannels[0]
+006b42f0	FAIL	ThemeChannels[channel] -> ThemeChannels[0] (no. 2)
+006b42f0	FAIL	ThemeChannels[channel] -> ThemeChannels[0] (no. 3)
+006b42f0	FAIL	PrevGameTickState.BlendedTheme -> GameTickState.BlendedTheme
+006b42f0	FAIL	, GameTickState.BlendedTheme -> , PrevGameTickState.BlendedTheme
+006b42f0	FAIL	BlendedTheme[channel], frame_fraction -> BlendedTheme[channel], one_minus_frame_fraction
+006b42f0	FAIL	GameTickState.BlendedTheme[channel], f -> GameTickState.BlendedTheme[0], f
+006b42f0	FAIL	InterpolatedEnvironmentParams.Time = PrevGameTickState.Time * one_minus_frame_fraction + GameTickState.Time * frame_fraction; -> nothing
+006b42f0	FAIL	InterpolatedEnvironmentParams.Time = PrevGameTickState.Time * one_minus_frame_fraction + GameTickState.Time * frame_fraction; -> InterpolatedEnvironmentParams.Time = GameTickState.Time * one_minus_frame_fraction + GameTickState.Time * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.Time = PrevGameTickState.Time * one_minus_frame_fraction + GameTickState.Time * frame_fraction; -> InterpolatedEnvironmentParams.Time = PrevGameTickState.Time * one_minus_frame_fraction + PrevGameTickState.Time * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.Time = PrevGameTickState.Time * one_minus_frame_fraction + GameTickState.Time * frame_fraction; -> InterpolatedEnvironmentParams.Time = PrevGameTickState.WindSpeed * one_minus_frame_fraction + GameTickState.Time * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.Time = PrevGameTickState.Time * one_minus_frame_fraction + GameTickState.Time * frame_fraction; -> InterpolatedEnvironmentParams.Time = PrevGameTickState.Time * one_minus_frame_fraction + GameTickState.WindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.Time = PrevGameTickState.Time * one_minus_frame_fraction + GameTickState.Time * frame_fraction; -> InterpolatedEnvironmentParams.Time = PrevGameTickState.Time * frame_fraction + GameTickState.Time * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.Time = PrevGameTickState.Time * one_minus_frame_fraction + GameTickState.Time * frame_fraction; -> InterpolatedEnvironmentParams.Time = PrevGameTickState.Time * one_minus_frame_fraction - GameTickState.Time * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.Time = PrevGameTickState.Time * one_minus_frame_fraction + GameTickState.Time * frame_fraction; -> InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.Time * one_minus_frame_fraction + GameTickState.Time * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindDirection = PrevGameTickState.WindDirection * one_minus_frame_fraction + GameTickState.WindDirection * frame_fraction; -> nothing
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindDirection = PrevGameTickState.WindDirection * one_minus_frame_fraction + GameTickState.WindDirection * frame_fraction; -> InterpolatedEnvironmentParams.WindDirection = GameTickState.WindDirection * one_minus_frame_fraction + GameTickState.WindDirection * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindDirection = PrevGameTickState.WindDirection * one_minus_frame_fraction + GameTickState.WindDirection * frame_fraction; -> InterpolatedEnvironmentParams.WindDirection = PrevGameTickState.WindDirection * one_minus_frame_fraction + PrevGameTickState.WindDirection * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindDirection = PrevGameTickState.WindDirection * one_minus_frame_fraction + GameTickState.WindDirection * frame_fraction; -> InterpolatedEnvironmentParams.WindDirection = PrevGameTickState.ThemeWindDirection * one_minus_frame_fraction + GameTickState.WindDirection * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindDirection = PrevGameTickState.WindDirection * one_minus_frame_fraction + GameTickState.WindDirection * frame_fraction; -> InterpolatedEnvironmentParams.WindDirection = PrevGameTickState.WindDirection * one_minus_frame_fraction + GameTickState.ThemeWindDirection * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindDirection = PrevGameTickState.WindDirection * one_minus_frame_fraction + GameTickState.WindDirection * frame_fraction; -> InterpolatedEnvironmentParams.WindDirection = PrevGameTickState.WindDirection * frame_fraction + GameTickState.WindDirection * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindDirection = PrevGameTickState.WindDirection * one_minus_frame_fraction + GameTickState.WindDirection * frame_fraction; -> InterpolatedEnvironmentParams.WindDirection = PrevGameTickState.WindDirection * one_minus_frame_fraction - GameTickState.WindDirection * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindDirection = PrevGameTickState.WindDirection * one_minus_frame_fraction + GameTickState.WindDirection * frame_fraction; -> InterpolatedEnvironmentParams.ThemeWindDirection = PrevGameTickState.WindDirection * one_minus_frame_fraction + GameTickState.WindDirection * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.WindSpeed * one_minus_frame_fraction + GameTickState.WindSpeed * frame_fraction; -> nothing
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.WindSpeed * one_minus_frame_fraction + GameTickState.WindSpeed * frame_fraction; -> InterpolatedEnvironmentParams.WindSpeed = GameTickState.WindSpeed * one_minus_frame_fraction + GameTickState.WindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.WindSpeed * one_minus_frame_fraction + GameTickState.WindSpeed * frame_fraction; -> InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.WindSpeed * one_minus_frame_fraction + PrevGameTickState.WindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.WindSpeed * one_minus_frame_fraction + GameTickState.WindSpeed * frame_fraction; -> InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.ThemeWindSpeed * one_minus_frame_fraction + GameTickState.WindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.WindSpeed * one_minus_frame_fraction + GameTickState.WindSpeed * frame_fraction; -> InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.WindSpeed * one_minus_frame_fraction + GameTickState.ThemeWindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.WindSpeed * one_minus_frame_fraction + GameTickState.WindSpeed * frame_fraction; -> InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.WindSpeed * frame_fraction + GameTickState.WindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.WindSpeed * one_minus_frame_fraction + GameTickState.WindSpeed * frame_fraction; -> InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.WindSpeed * one_minus_frame_fraction - GameTickState.WindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.WindSpeed * one_minus_frame_fraction + GameTickState.WindSpeed * frame_fraction; -> InterpolatedEnvironmentParams.ThemeWindSpeed = PrevGameTickState.WindSpeed * one_minus_frame_fraction + GameTickState.WindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindDirection = PrevGameTickState.ThemeWindDirection * one_minus_frame_fraction + GameTickState.ThemeWindDirection * frame_fraction; -> nothing
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindDirection = PrevGameTickState.ThemeWindDirection * one_minus_frame_fraction + GameTickState.ThemeWindDirection * frame_fraction; -> InterpolatedEnvironmentParams.ThemeWindDirection = GameTickState.ThemeWindDirection * one_minus_frame_fraction + GameTickState.ThemeWindDirection * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindDirection = PrevGameTickState.ThemeWindDirection * one_minus_frame_fraction + GameTickState.ThemeWindDirection * frame_fraction; -> InterpolatedEnvironmentParams.ThemeWindDirection = PrevGameTickState.ThemeWindDirection * one_minus_frame_fraction + PrevGameTickState.ThemeWindDirection * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindDirection = PrevGameTickState.ThemeWindDirection * one_minus_frame_fraction + GameTickState.ThemeWindDirection * frame_fraction; -> InterpolatedEnvironmentParams.ThemeWindDirection = PrevGameTickState.WindDirection * one_minus_frame_fraction + GameTickState.ThemeWindDirection * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindDirection = PrevGameTickState.ThemeWindDirection * one_minus_frame_fraction + GameTickState.ThemeWindDirection * frame_fraction; -> InterpolatedEnvironmentParams.ThemeWindDirection = PrevGameTickState.ThemeWindDirection * one_minus_frame_fraction + GameTickState.WindDirection * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindDirection = PrevGameTickState.ThemeWindDirection * one_minus_frame_fraction + GameTickState.ThemeWindDirection * frame_fraction; -> InterpolatedEnvironmentParams.ThemeWindDirection = PrevGameTickState.ThemeWindDirection * frame_fraction + GameTickState.ThemeWindDirection * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindDirection = PrevGameTickState.ThemeWindDirection * one_minus_frame_fraction + GameTickState.ThemeWindDirection * frame_fraction; -> InterpolatedEnvironmentParams.ThemeWindDirection = PrevGameTickState.ThemeWindDirection * one_minus_frame_fraction - GameTickState.ThemeWindDirection * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindDirection = PrevGameTickState.ThemeWindDirection * one_minus_frame_fraction + GameTickState.ThemeWindDirection * frame_fraction; -> InterpolatedEnvironmentParams.WindDirection = PrevGameTickState.ThemeWindDirection * one_minus_frame_fraction + GameTickState.ThemeWindDirection * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindSpeed = PrevGameTickState.ThemeWindSpeed * one_minus_frame_fraction + GameTickState.ThemeWindSpeed * frame_fraction; -> nothing
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindSpeed = PrevGameTickState.ThemeWindSpeed * one_minus_frame_fraction + GameTickState.ThemeWindSpeed * frame_fraction; -> InterpolatedEnvironmentParams.ThemeWindSpeed = GameTickState.ThemeWindSpeed * one_minus_frame_fraction + GameTickState.ThemeWindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindSpeed = PrevGameTickState.ThemeWindSpeed * one_minus_frame_fraction + GameTickState.ThemeWindSpeed * frame_fraction; -> InterpolatedEnvironmentParams.ThemeWindSpeed = PrevGameTickState.ThemeWindSpeed * one_minus_frame_fraction + PrevGameTickState.ThemeWindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindSpeed = PrevGameTickState.ThemeWindSpeed * one_minus_frame_fraction + GameTickState.ThemeWindSpeed * frame_fraction; -> InterpolatedEnvironmentParams.ThemeWindSpeed = PrevGameTickState.WindSpeed * one_minus_frame_fraction + GameTickState.ThemeWindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindSpeed = PrevGameTickState.ThemeWindSpeed * one_minus_frame_fraction + GameTickState.ThemeWindSpeed * frame_fraction; -> InterpolatedEnvironmentParams.ThemeWindSpeed = PrevGameTickState.ThemeWindSpeed * one_minus_frame_fraction + GameTickState.WindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindSpeed = PrevGameTickState.ThemeWindSpeed * one_minus_frame_fraction + GameTickState.ThemeWindSpeed * frame_fraction; -> InterpolatedEnvironmentParams.ThemeWindSpeed = PrevGameTickState.ThemeWindSpeed * frame_fraction + GameTickState.ThemeWindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindSpeed = PrevGameTickState.ThemeWindSpeed * one_minus_frame_fraction + GameTickState.ThemeWindSpeed * frame_fraction; -> InterpolatedEnvironmentParams.ThemeWindSpeed = PrevGameTickState.ThemeWindSpeed * one_minus_frame_fraction - GameTickState.ThemeWindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.ThemeWindSpeed = PrevGameTickState.ThemeWindSpeed * one_minus_frame_fraction + GameTickState.ThemeWindSpeed * frame_fraction; -> InterpolatedEnvironmentParams.WindSpeed = PrevGameTickState.ThemeWindSpeed * one_minus_frame_fraction + GameTickState.ThemeWindSpeed * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.SunVector = PrevGameTickState.SunVector * one_minus_frame_fraction + GameTickState.SunVector * frame_fraction; -> nothing
+006b42f0	FAIL	InterpolatedEnvironmentParams.SunVector = PrevGameTickState.SunVector * one_minus_frame_fraction + GameTickState.SunVector * frame_fraction; -> InterpolatedEnvironmentParams.SunVector = GameTickState.SunVector * one_minus_frame_fraction + GameTickState.SunVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.SunVector = PrevGameTickState.SunVector * one_minus_frame_fraction + GameTickState.SunVector * frame_fraction; -> InterpolatedEnvironmentParams.SunVector = PrevGameTickState.SunVector * one_minus_frame_fraction + PrevGameTickState.SunVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.SunVector = PrevGameTickState.SunVector * one_minus_frame_fraction + GameTickState.SunVector * frame_fraction; -> InterpolatedEnvironmentParams.SunVector = PrevGameTickState.MoonVector * one_minus_frame_fraction + GameTickState.SunVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.SunVector = PrevGameTickState.SunVector * one_minus_frame_fraction + GameTickState.SunVector * frame_fraction; -> InterpolatedEnvironmentParams.SunVector = PrevGameTickState.SunVector * one_minus_frame_fraction + GameTickState.MoonVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.SunVector = PrevGameTickState.SunVector * one_minus_frame_fraction + GameTickState.SunVector * frame_fraction; -> InterpolatedEnvironmentParams.SunVector = PrevGameTickState.SunVector * frame_fraction + GameTickState.SunVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.SunVector = PrevGameTickState.SunVector * one_minus_frame_fraction + GameTickState.SunVector * frame_fraction; -> InterpolatedEnvironmentParams.SunVector = PrevGameTickState.SunVector * one_minus_frame_fraction - GameTickState.SunVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.SunVector = PrevGameTickState.SunVector * one_minus_frame_fraction + GameTickState.SunVector * frame_fraction; -> InterpolatedEnvironmentParams.MoonVector = PrevGameTickState.SunVector * one_minus_frame_fraction + GameTickState.SunVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.MoonVector = PrevGameTickState.MoonVector * one_minus_frame_fraction + GameTickState.MoonVector * frame_fraction; -> nothing
+006b42f0	FAIL	InterpolatedEnvironmentParams.MoonVector = PrevGameTickState.MoonVector * one_minus_frame_fraction + GameTickState.MoonVector * frame_fraction; -> InterpolatedEnvironmentParams.MoonVector = GameTickState.MoonVector * one_minus_frame_fraction + GameTickState.MoonVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.MoonVector = PrevGameTickState.MoonVector * one_minus_frame_fraction + GameTickState.MoonVector * frame_fraction; -> InterpolatedEnvironmentParams.MoonVector = PrevGameTickState.MoonVector * one_minus_frame_fraction + PrevGameTickState.MoonVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.MoonVector = PrevGameTickState.MoonVector * one_minus_frame_fraction + GameTickState.MoonVector * frame_fraction; -> InterpolatedEnvironmentParams.MoonVector = PrevGameTickState.DiffuseVector * one_minus_frame_fraction + GameTickState.MoonVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.MoonVector = PrevGameTickState.MoonVector * one_minus_frame_fraction + GameTickState.MoonVector * frame_fraction; -> InterpolatedEnvironmentParams.MoonVector = PrevGameTickState.MoonVector * one_minus_frame_fraction + GameTickState.DiffuseVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.MoonVector = PrevGameTickState.MoonVector * one_minus_frame_fraction + GameTickState.MoonVector * frame_fraction; -> InterpolatedEnvironmentParams.MoonVector = PrevGameTickState.MoonVector * frame_fraction + GameTickState.MoonVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.MoonVector = PrevGameTickState.MoonVector * one_minus_frame_fraction + GameTickState.MoonVector * frame_fraction; -> InterpolatedEnvironmentParams.MoonVector = PrevGameTickState.MoonVector * one_minus_frame_fraction - GameTickState.MoonVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.MoonVector = PrevGameTickState.MoonVector * one_minus_frame_fraction + GameTickState.MoonVector * frame_fraction; -> InterpolatedEnvironmentParams.DiffuseVector = PrevGameTickState.MoonVector * one_minus_frame_fraction + GameTickState.MoonVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.DiffuseVector = PrevGameTickState.DiffuseVector * one_minus_frame_fraction + GameTickState.DiffuseVector * frame_fraction; -> nothing
+006b42f0	FAIL	InterpolatedEnvironmentParams.DiffuseVector = PrevGameTickState.DiffuseVector * one_minus_frame_fraction + GameTickState.DiffuseVector * frame_fraction; -> InterpolatedEnvironmentParams.DiffuseVector = GameTickState.DiffuseVector * one_minus_frame_fraction + GameTickState.DiffuseVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.DiffuseVector = PrevGameTickState.DiffuseVector * one_minus_frame_fraction + GameTickState.DiffuseVector * frame_fraction; -> InterpolatedEnvironmentParams.DiffuseVector = PrevGameTickState.DiffuseVector * one_minus_frame_fraction + PrevGameTickState.DiffuseVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.DiffuseVector = PrevGameTickState.DiffuseVector * one_minus_frame_fraction + GameTickState.DiffuseVector * frame_fraction; -> InterpolatedEnvironmentParams.DiffuseVector = PrevGameTickState.ShadowVector * one_minus_frame_fraction + GameTickState.DiffuseVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.DiffuseVector = PrevGameTickState.DiffuseVector * one_minus_frame_fraction + GameTickState.DiffuseVector * frame_fraction; -> InterpolatedEnvironmentParams.DiffuseVector = PrevGameTickState.DiffuseVector * one_minus_frame_fraction + GameTickState.ShadowVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.DiffuseVector = PrevGameTickState.DiffuseVector * one_minus_frame_fraction + GameTickState.DiffuseVector * frame_fraction; -> InterpolatedEnvironmentParams.DiffuseVector = PrevGameTickState.DiffuseVector * frame_fraction + GameTickState.DiffuseVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.DiffuseVector = PrevGameTickState.DiffuseVector * one_minus_frame_fraction + GameTickState.DiffuseVector * frame_fraction; -> InterpolatedEnvironmentParams.DiffuseVector = PrevGameTickState.DiffuseVector * one_minus_frame_fraction - GameTickState.DiffuseVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.DiffuseVector = PrevGameTickState.DiffuseVector * one_minus_frame_fraction + GameTickState.DiffuseVector * frame_fraction; -> InterpolatedEnvironmentParams.ShadowVector = PrevGameTickState.DiffuseVector * one_minus_frame_fraction + GameTickState.DiffuseVector * frame_fraction;
+006b42f0	FAIL	InterpolatedEnvironmentParams.SunVector.Acc -> InterpolatedEnvironmentParams.ShadowVector.Acc
+006b42f0	FAIL	InterpolatedEnvironmentParams.SunVector.AccurateNormalise(); -> nothing
+006b42f0	FAIL	InterpolatedEnvironmentParams.MoonVector.Acc -> InterpolatedEnvironmentParams.ShadowVector.Acc
+006b42f0	FAIL	InterpolatedEnvironmentParams.MoonVector.AccurateNormalise(); -> nothing
+006b42f0	FAIL	InterpolatedEnvironmentParams.DiffuseVector.Acc -> InterpolatedEnvironmentParams.ShadowVector.Acc
+006b42f0	FAIL	InterpolatedEnvironmentParams.DiffuseVector.AccurateNormalise(); -> nothing
+006b42f0	FAIL	InterpolatedEnvironmentParams.ScreenEffectParams.RadialBlur = GetSpellEffectInterface().GetRenderFrameInterpolatedRadialBlurParameters(frame_fraction); -> nothing
+006b42f0	FAIL	InterpolatedEnvironmentParams.ScreenEffectParams.RadialBlur = GetSpellEffectInterface().GetRenderFrameInterpolatedRadialBlurParameters(frame_fraction); -> InterpolatedEnvironmentParams.ScreenEffectParams.RadialBlur = GetSpellEffectInterface().GetRenderFrameInterpolatedRadialBlurParameters(one_minus_frame_fraction);
+006b42f0	FAIL	InterpolatedEnvironmentParams.ScreenEffectParams.Displacement = GetSpellEffectInterface().GetRenderFrameInterpolatedDisplacementParameters(frame_fraction); -> nothing
+006b42f0	FAIL	InterpolatedEnvironmentParams.ScreenEffectParams.Displacement = GetSpellEffectInterface().GetRenderFrameInterpolatedDisplacementParameters(frame_fraction); -> InterpolatedEnvironmentParams.ScreenEffectParams.Displacement = GetSpellEffectInterface().GetRenderFrameInterpolatedDisplacementParameters(one_minus_frame_fraction);
+006b42f0	FAIL	FilterParameters(frame_ -> FilterParameters(one_minus_frame_
+006b42f0	FAIL	colour_filter.Alpha = screen_filter.Alpha; -> nothing
+006b42f0	FAIL	colour_filter.Saturation = screen_filter.Saturation; -> nothing
+006b42f0	FAIL	colour_filter.Contrast = screen_filter.Contrast; -> nothing
+006b42f0	FAIL	colour_filter.Brightness = screen_filter.Brightness; -> nothing
+006b42f0	FAIL	colour_filter.Tint = screen_filter.Tint; -> nothing
+006b42f0	FAIL	screen_filter.Alpha; -> screen_filter.Contrast;
+006b42f0	FAIL	screen_filter.Saturation; -> screen_filter.Alpha;
+006b42f0	FAIL	screen_filter.Contrast; -> screen_filter.Brightness;
+006b42f0	FAIL	screen_filter.Brightness; -> screen_filter.Saturation;
+006b42f0	FAIL	CMainGameComponent::Get()->GetDisplayEngine().Get3DEngine().SetScreenColourFilter(colour_filter); -> nothing

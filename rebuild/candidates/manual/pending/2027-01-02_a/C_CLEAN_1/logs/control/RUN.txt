@@ -1,0 +1,5 @@
+The scripts use the environment of the lane (S, W = worktree, L = lane folder, KEEP, FABLE_EXE) and the folder $L/kit_CLEAN.
+emu:      PYTHONPATH=<unicorn, capstone> python3 emu_flag.py "$FABLE_EXE" $W <object of 0x00443E20>
+tests:    PYTHONPATH=$KEEP python3 mkt.py        writes the nine tests and runs each on the object of its owner
+mistakes: PYTHONPATH=$KEEP python3 varo.py ; python3 varr.py
+alone:    python3 selflink.py                     each test linked without the object, must fail
