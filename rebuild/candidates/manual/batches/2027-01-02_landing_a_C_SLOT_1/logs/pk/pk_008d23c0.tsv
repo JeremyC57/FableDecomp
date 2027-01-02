@@ -1,0 +1,6 @@
+# leaf ?MsgIsPresentedWithItem@CGameScriptThing@@UBE_NAAVCCharString@@@Z  source_a=yes  
+EQ	EQ	00415dd0	b,c	pickany	25	25	n	n	??BCDefString@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?LastFrame@@YAJPAUActiveQuest@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?CurrentFrame@@YAJPAUActiveQuest@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

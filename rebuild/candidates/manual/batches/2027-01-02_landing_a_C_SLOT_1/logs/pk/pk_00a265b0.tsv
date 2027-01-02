@@ -1,0 +1,6 @@
+# leaf ?Sizeof@C3DAnimationInfo@@UBEKXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QBEAAVCAnimationData@C3DAnimationInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??$GFPIsNull@VCAnimationData@C3DAnimationInfo@@@@YI_NABV?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$GFSizeof@VCAnimationData@C3DAnimationInfo@@@@YIKAAVCAnimationData@C3DAnimationInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$GFPSizeof@V?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@@@YIKAAV?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@@Z

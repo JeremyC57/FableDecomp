@@ -1,0 +1,15 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingObjectDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCThingCreatureDef@@@@QAE@W4ENullDef@@@Z
+??0?$CDefPointer@$$CBVCThingObjectDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCThingObjectDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ
+??C?$CDefPointer@$$CBVCThingObjectDef@@@@QBEPBVCThingObjectDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?Get@?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ
+?Get@?$CDefPointer@$$CBVCThingObjectDef@@@@QBEPBVCThingObjectDef@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCThingObjectDef@@@@QAEXXZ

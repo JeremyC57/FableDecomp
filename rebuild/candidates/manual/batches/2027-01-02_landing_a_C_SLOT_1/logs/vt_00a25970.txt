@@ -1,0 +1,5 @@
+00a25970.obj ??_7C3DAnimationInfo@@6B@ retail 0129cd64 slots 4 OK notes 0
+  0 OK 00a2bd70 ??_EC3DAnimationInfo@@UAEPAXI@Z ??_G bytes EQ (30)
+00a25970.obj ??_7CMeshDataBankEntry@@6B@ retail 0129cd28 slots 4 OK notes 0
+  0 OK 00a23910 ??_ECMeshDataBankEntry@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

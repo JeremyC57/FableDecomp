@@ -1,0 +1,41 @@
+NOTE	rebuild/tests/00/6f/NAnimationEvents_InitialiseManagers_006faa90_test.cpp: gains SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+NOTE	rebuild/tests/00/6f/NAnimationEvents_InitialiseManagers_006faa90_test.cpp: new local class CCharString (no shared header)
+NOTE	rebuild/tests/00/6f/NAnimationEvents_InitialiseManagers_006faa90_test.cpp: 2 declarations added to the local model of CCountedPointer, which has a shared header
+NOTE	rebuild/tests/00/6f/NAnimationEvents_InitialiseManagers_006faa90_test.cpp: 3 declarations added to the local model of CManager, which has a shared header
+NOTE	rebuild/tests/00/6f/NAnimationEvents_InitialiseManagers_006faa90_test.cpp: new local class CWideString (no shared header)
+NOTE	rebuild/tests/00/6f/NAnimationEvents_InitialiseManagers_006faa90_test.cpp: new local class SText (no shared header)
+NOTE	rebuild/tests/00/6f/NAnimationEvents_InitialiseManagers_006faa90_test.cpp: new local class pair (no shared header)
+NOTE	rebuild/tests/00/6f/NAnimationEvents_InitialiseManagers_006faa90_test.cpp: new local class vector (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GetNearestWithScriptName_0089a510_test.cpp: 2 declarations added to the local model of CBaseClass, which has a shared header
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GetNearestWithScriptName_0089a510_test.cpp: 1 declarations added to the local model of CGameScriptInterface, which has a shared header
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GetNearestWithScriptName_0089a510_test.cpp: new local class FromPos (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GetNearestWithScriptName_0089a510_test.cpp: new local class Imp (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GetNearestWithScriptName_0089a510_test.cpp: new local class NullOf (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GetNearestWithScriptName_0089a510_test.cpp: new local class Plain (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GetNearestWithDefName_0089a880_test.cpp: 2 declarations added to the local model of CBaseClass, which has a shared header
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GetNearestWithDefName_0089a880_test.cpp: 1 declarations added to the local model of CGameScriptInterface, which has a shared header
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GetNearestWithDefName_0089a880_test.cpp: 2 declarations added to the local model of CScriptThing, which has a shared header
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GetNearestWithDefName_0089a880_test.cpp: new local class FromPos (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GetNearestWithDefName_0089a880_test.cpp: new local class Imp (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GetNearestWithDefName_0089a880_test.cpp: new local class NullOf (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_GetNearestWithDefName_0089a880_test.cpp: new local class Plain (no shared header)
+NOTE	rebuild/tests/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0_test.cpp: gains SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+NOTE	rebuild/tests/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0_test.cpp: gains SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+NOTE	rebuild/tests/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0_test.cpp: gains SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+NOTE	rebuild/tests/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0_test.cpp: gains SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+NOTE	rebuild/tests/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0_test.cpp: gains SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+NOTE	rebuild/tests/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0_test.cpp: gains SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+NOTE	rebuild/tests/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0_test.cpp: new local class CBaseIntelligentPointer (no shared header)
+NOTE	rebuild/tests/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0_test.cpp: new local class Event (no shared header)
+NOTE	rebuild/tests/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0_test.cpp: new local class Events (no shared header)
+NOTE	rebuild/tests/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0_test.cpp: new local class Node (no shared header)
+NOTE	rebuild/tests/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0_test.cpp: new local class Quest (no shared header)
+NOTE	rebuild/tests/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0_test.cpp: new local class Script (no shared header)
+NOTE	rebuild/tests/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0_test.cpp: new local class Thing (no shared header)
+NOTE	rebuild/tests/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0_test.cpp: new local class Thread (no shared header)
+NOTE	rebuild/tests/00/9f/CGraphicDataBank_NotifyEntryUpdated_009fd910_test.cpp: gains SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+NOTE	rebuild/tests/00/9f/CGraphicDataBank_NotifyEntryUpdated_009fd910_test.cpp: gains SHARED_HEADER_AVAILABLE CGraphicInfo (engine/CGraphicInfo.h)
+NOTE	rebuild/tests/00/9f/CGraphicDataBank_NotifyEntryUpdated_009fd910_test.cpp: 2 declarations added to the local model of CGraphicDataBank, which has a shared header
+NOTE	rebuild/tests/00/a2/CMeshDataBank_NotifyEntryUpdated_00a243b0_test.cpp: gains SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+NOTE	rebuild/tests/00/a2/CMeshDataBank_NotifyEntryUpdated_00a243b0_test.cpp: gains SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+NOTE	rebuild/tests/00/a2/CMeshDataBank_NotifyEntryUpdated_00a243b0_test.cpp: gains SHARED_HEADER_AVAILABLE CMeshDataBankEntry (engine/CMeshDataBankEntry.h)

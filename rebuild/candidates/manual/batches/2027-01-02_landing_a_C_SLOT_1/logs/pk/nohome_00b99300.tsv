@@ -1,0 +1,6 @@
+??0C3DVector@@QAE@MMM@Z
+?Initialise@CRGBFloatColour@@QAEXMMMM@Z
+?PeekLights@CEngineInternalPrimitiveRepeatedStaticMesh@@QBEABVCEngineLocalLightArray@@XZ
+?PeekRenderInfo@CEngineInternalPrimitiveRepeatedStaticMesh@@QBEPBVCEngineRenderInfoRepeatedStaticMesh@@XZ
+?PeekVSConstantLayoutRepeatedMesh@CEngineResourceManager@@QAEABVCEngineVSConstantLayoutRepeatedMesh@@XZ
+?SetVertexShaderConstantsDirect@CShaderRenderManager@@QAEXKPBXK@Z

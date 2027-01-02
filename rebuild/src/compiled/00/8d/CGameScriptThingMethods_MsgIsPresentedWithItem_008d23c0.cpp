@@ -14,13 +14,9 @@
 //   0x008D2540 native thing and event models (retail CThing UsingComponents +0x20, component map +0x44, dead +0x91).
 // Shape: the two event types are a switch with two identical case bodies, each returning (case 11 laid out first).
 #include "fable_compiler.h"
-#include "engine/CGameScriptThing.h"
 #include "engine/CSpawnedFuncBase.h"
-class CCharString { public:
-    void* PStringData;
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    ~CCharString();                                     // 0x0099EAE0
-};
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 class CDefString { public:
     long m_index;
     CDefString(const CDefString& other) : m_index(other.m_index) { }
@@ -77,7 +73,13 @@ struct CTCEntityEventsNative {
 };
 struct ScriptBaseNative { unsigned char Containers[0x2c]; CSpawnedFuncBase* PActiveThread; };
 struct ActiveQuest { unsigned char State[8]; ScriptBaseNative* Script; };
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CGAMESCRIPTTHING
+#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS         // the overrides of table 0x012852CC; this one is slot 35
 #include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/C3DVector.h"
+#include "engine/CGameScriptThing.h"
 template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CQuestManager
     static CCountedPointer<T> PClass;                                // 0x013B89FC ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A (private static)
 public:
@@ -87,13 +89,9 @@ class CQuestManager { public: unsigned char State[0x88]; ActiveQuest* PQuestCurr
 FABLE_FORCEINLINE long LastFrame(ActiveQuest* q) { return q && q->Script ? q->Script->PActiveThread->LastScriptFrame : 0; }
 FABLE_FORCEINLINE long CurrentFrame(ActiveQuest* q) { return q && q->Script ? q->Script->PActiveThread->CurrentScriptFrame : 0; }
 
-struct CGameScriptThingMethods : CGameScriptThing {
-    bool MsgIsPresentedWithItem(CCharString& itemDefName) const;
-};
-
-bool CGameScriptThingMethods::MsgIsPresentedWithItem(CCharString& itemDefName) const
+bool CGameScriptThing::MsgIsPresentedWithItem(CCharString& itemDefName) const
 {
-    const PointerView* p = reinterpret_cast<const PointerView*>(PThing);
+    const PointerView* p = reinterpret_cast<const PointerView*>(&PThing);
     if (((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem()) && !(((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem())->LifeFlags & 1)) {
         long last = LastFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
         long current = CurrentFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);

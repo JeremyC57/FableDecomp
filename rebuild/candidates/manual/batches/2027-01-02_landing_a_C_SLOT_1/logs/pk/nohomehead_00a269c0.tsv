@@ -1,0 +1,6 @@
+??$?0VC3DAnimation2@@@?$CCountedPointer@$$CBVC3DAnimationStats@@@@QAE@ABV?$CCountedPointer@VC3DAnimation2@@@@@Z
+??C?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QBEPAVCAnimationData@C3DAnimationInfo@@XZ
+?GetCurrentFrame@CResourceList@@QBEKXZ
+?IsNull@?$CCountedPointer@VC3DAnimation2@@@@QBE_NXZ
+?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ
+?IsNull@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QBE_NXZ

@@ -5,7 +5,6 @@
 class CMeshDataBank;
 #define FABLE_RETAIL_C3DANIMATIONMANAGER_INITIALISE_ONE
 #include "engine/C3DAnimationManager.h"
-// Leaf: ?M@C3DAnimationManager@@QAEXK@Z
 void C3DAnimationManager::Initialise(CMeshDataBank* mesh_bank)
 {
     MeshBank = mesh_bank;

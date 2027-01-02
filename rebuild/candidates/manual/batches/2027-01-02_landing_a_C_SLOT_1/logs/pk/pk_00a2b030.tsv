@@ -1,0 +1,20 @@
+# leaf ??$_M_allocate_and_copy@PAVC3DMeshInfo@@@?$vector@VC3DMeshInfo@@V?$allocator@VC3DMeshInfo@@@std@@@std@@IAEPAVC3DMeshInfo@@IPAV2@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0C3DBoundingBox@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CMeshDataBankEntry@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMeshDataBankEntry@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@VC3DMeshInfo@@@std@@QAEPAVC3DMeshInfo@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C3DBoundingSphere@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAE@ABV0@@Z
+EQ	EQ	00a28230	b,c	pickany	27	27	n	n	?Release@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAEXXZ
+EQ	EQ	00a23910	c	pickany	31	31	n	y	??_GCMeshDataBankEntry@@UAEPAXI@Z
+EQ	EQ	00a29ac0	b,c	pickany	27	27	n	n	??1?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAE@XZ
+EQ	EQ	00a2a400	a,b,c	pickany	178	178	y	y	??0C3DMeshInfo@@QAE@ABV0@@Z
+EQ	EQ	00a2b6b0	c	pickany	30	30	n	y	??_GC3DMeshInfo@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VC3DMeshInfo@@V1@@std@@YAXPAVC3DMeshInfo@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??$__uninitialized_copy@PAVC3DMeshInfo@@PAV1@@std@@YAPAVC3DMeshInfo@@PAV1@00ABU__false_type@0@@Z

@@ -1,0 +1,8 @@
+??$fill_n@PAKKH@std@@YAPAKPAKKABH@Z
+??$fill_n@PAMKM@std@@YAPAMPAMKABM@Z
+?CastToBase@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@AAEPAVCIVCountedPointeeBase@@PAVCMeshData@C3DMeshInfo@@@Z
+?GetMaxLODs@C3DMeshInfo@@QBEKXZ
+?IsNull@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBE_NXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?Reset@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAEXPAVCMeshData@C3DMeshInfo@@@Z
+?SetRadius@C3DBoundingSphere@@QAEXM@Z

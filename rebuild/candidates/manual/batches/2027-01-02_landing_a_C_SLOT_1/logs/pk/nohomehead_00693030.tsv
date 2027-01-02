@@ -1,0 +1,10 @@
+??0?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@ABV0@@Z
+??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+??C?$CCountedPointer@VCAnimationEntry@@@@QBEPAVCAnimationEntry@@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?PeekMeshBank@CWorld@@QBEPBVCMeshDataBank@@XZ
+?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

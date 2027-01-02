@@ -1,0 +1,3 @@
+# leaf ?Reset@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEXPAVC3DMeshLODInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+EQ	EQ	00a281f0	b,c	pickany	27	27	n	n	?Release@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEXXZ

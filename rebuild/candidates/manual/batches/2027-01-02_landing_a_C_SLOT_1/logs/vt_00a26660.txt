@@ -1,0 +1,9 @@
+00a26660.obj ??_7C3DAnimationInfo@@6B@ retail 0129cd64 slots 4 OK notes 0
+  0 OK 00a2bd70 ??_EC3DAnimationInfo@@UAEPAXI@Z ??_G bytes EQ (30)
+00a26660.obj ??_7C3DMeshInfo@@6B@ retail 0129cd3c slots 4 OK notes 0
+  0 OK 00a2b6b0 ??_EC3DMeshInfo@@UAEPAXI@Z ??_G bytes EQ (30)
+00a26660.obj ??_7CMeshDataBankEntry@@6B@ retail 0129cd28 slots 4 OK notes 0
+  0 OK 00a23910 ??_ECMeshDataBankEntry@@UAEPAXI@Z ??_G bytes EQ (31)
+00a26660.obj ??_7CPhysicsMeshInfo@@6B@ retail 0129cd50 slots 4 OK notes 0
+  0 OK 00a2b740 ??_ECPhysicsMeshInfo@@UAEPAXI@Z ??_G bytes EQ (61)
+GATE2 OK

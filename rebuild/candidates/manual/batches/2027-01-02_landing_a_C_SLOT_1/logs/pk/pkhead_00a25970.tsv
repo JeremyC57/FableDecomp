@@ -1,0 +1,17 @@
+# leaf ??1C3DAnimationInfo@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+EQ	EQ	0041c830	b,c	pickany	22	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMeshDataBankEntry@@UAE@XZ
+EQ	EQ	00a23910	c	pickany	31	31	n	y	??_GCMeshDataBankEntry@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QBEPAVCAnimationData@C3DAnimationInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QBE_NXZ
+EQ	EQ	00a28300	b,c	pickany	27	27	n	n	?Release@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAEXXZ
+NEQ	NEQ	004292c0	b,c	pickany	54	44	n	n	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@1@@Z
+EQ	EQ	00a29cc0	b,c	pickany	27	27	n	n	??1?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAE@XZ
+EQ	EQ	00a29da0	b	pickany	62	62	n	n	??E?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@2@XZ
+EQ	EQ	00a2bd70	c	pickany	30	30	n	y	??_GC3DAnimationInfo@@UAEPAXI@Z

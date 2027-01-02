@@ -1,0 +1,7 @@
+??0?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAE@ABV0@@Z
+??4?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEAAV0@ABV0@@Z
+??C?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBEPAVC3DMeshLODInfo@@XZ
+??C?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBEPAVCMeshData@C3DMeshInfo@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?IsNull@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBE_NXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

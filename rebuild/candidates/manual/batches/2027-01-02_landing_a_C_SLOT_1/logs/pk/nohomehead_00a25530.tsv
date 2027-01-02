@@ -1,0 +1,8 @@
+??$?0VC3DMesh2@@@?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@ABV?$CCountedPointer@VC3DMesh2@@@@@Z
+??C?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBEPAVCMeshData@C3DMeshInfo@@XZ
+?Get@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBEPAVC3DMeshLODInfo@@XZ
+?GetBestCurrentDetailLevel@C3DMeshInfo@@QBEKXZ
+?GetCurrentFrame@CResourceList@@QBEKXZ
+?HasLOD@C3DMeshInfo@@QBE_NK@Z
+?IsNull@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBE_NXZ
+?IsNull@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBE_NXZ

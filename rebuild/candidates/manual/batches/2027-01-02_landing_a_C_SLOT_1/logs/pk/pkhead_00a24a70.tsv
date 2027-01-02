@@ -1,0 +1,3 @@
+# leaf ?PeekPhysicsMesh@C3DMeshInfo@@QBEPBVCPhysicsMeshInfo@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekBank@CMeshDataBankEntry@@IBEPBVCMeshDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCMeshDataBankEntry@@@@QBEABQAVCMeshDataBankEntry@@I@Z

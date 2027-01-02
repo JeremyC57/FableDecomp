@@ -1,0 +1,16 @@
+# leaf ??1C3DMeshInfo@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetMaxLODs@C3DMeshInfo@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMeshDataBankEntry@@UAE@XZ
+EQ	EQ	00a23910	c	pickany	31	31	n	y	??_GCMeshDataBankEntry@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBEPAVCMeshData@C3DMeshInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBEPAVCMeshData@C3DMeshInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBEPAVC3DMeshLODInfo@@XZ
+EQ	EQ	00a28230	b,c	pickany	27	27	n	n	?Release@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?CastToBase@?$CIVCountedPointer@VC3DMeshLODInfo@@@@AAEPAVCIVCountedPointeeBase@@PAVC3DMeshLODInfo@@@Z
+EQ	EQ	00a281f0	b,c	pickany	27	27	n	n	?Release@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEXXZ
+EQ	EQ	00a29ac0	b,c	pickany	27	27	n	n	??1?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAE@XZ
+EQ	EQ	00a29a90	b,c	pickany	45	45	n	n	?Reset@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEXPAVC3DMeshLODInfo@@@Z
+EQ	EQ	00a2b6b0	c	pickany	30	30	n	y	??_GC3DMeshInfo@@UAEPAXI@Z

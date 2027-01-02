@@ -1,0 +1,85 @@
+addr       parity           behav  name
+006b05a0   WARN SHARED_HEADER_AVAILABLE CPhysicsMeshInfo (engine/CPhysicsMeshInfo.h)
+006b05a0   RELOCATION_MATCH PASS   CreatePPhysicsMeshInfo
+00856dd0   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00856dd0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00856dd0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00856dd0   RELOCATION_MATCH PASS   GetTotalTimeSeconds
+0089a510   RELOCATION_MATCH PASS   GetNearestWithScriptName
+009fd910   MATCH            PASS   NotifyEntryUpdated
+00b01900   WARN SHARED_HEADER_AVAILABLE CPSCRenderMesh (engine/CPSCRenderMesh.h)
+00b01900   RELOCATION_MATCH PASS   AddToBoundingSphere
+00b81f30   WARN SHARED_HEADER_AVAILABLE C3DClothPrimitive (engine/C3DClothPrimitive.h)
+00b81f30   WARN SHARED_HEADER_AVAILABLE CParticleContext (engine/CParticleContext.h)
+00b81f30   WARN SHARED_HEADER_AVAILABLE CEngineSimulationBase (engine/CEngineSimulationBase.h)
+00b81f30   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationMeshBase (engine/CEngineClothSimulationMeshBase.h)
+00b81f30   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationStaticMesh (engine/CEngineClothSimulationStaticMesh.h)
+00b81f30   RELOCATION_MATCH PASS   RunSimulation
+00ba77b0   WARN SHARED_HEADER_AVAILABLE CEngineSimulationBase (engine/CEngineSimulationBase.h)
+00ba77b0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveSimulationInfo (engine/CEnginePrimitiveSimulationInfo.h)
+00ba77b0   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationStaticMesh (engine/CEngineClothSimulationStaticMesh.h)
+00ba77b0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager2DStaticMeshes (engine/CEnginePrimitiveManager2DStaticMeshes.h)
+00ba77b0   RELOCATION_MATCH PASS   RenderSubPrimitive
+
+WINS: 7
+  006b05a0 RELOCATION_MATCH CTCPhysicsBase::?CreatePPhysicsMeshInfo@CTCPhysicsBase@@IAEXABVCEngineGraphic@@@Z
+  00856dd0 RELOCATION_MATCH CCombatActionBase::?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ
+  0089a510 RELOCATION_MATCH CGameScriptInterface::?GetNearestWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@@Z
+  009fd910 MATCH CGraphicDataBank::?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z
+  00b01900 RELOCATION_MATCH NParticleEngine::CPSCRenderMesh::?AddToBoundingSphere@CPSCRenderMesh@NParticleEngine@@UAE_NAAVC3DBoundingSphere@@MAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@@Z
+  00b81f30 RELOCATION_MATCH CEngineClothSimulationStaticMesh::?RunSimulation@CEngineClothSimulationStaticMesh@@UAEXXZ
+  00ba77b0 RELOCATION_MATCH CEnginePrimitiveManager2DStaticMeshes::?RenderSubPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+addr       parity           behav  name
+006faa90   RELOCATION_MATCH PASS   InitialiseManagers
+00867b40   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BeStunned (engine/CCreatureAction_BeStunned.h)
+00867b40   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericStrikeResponseKnockdownRecover (engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h)
+00867b40   RELOCATION_MATCH PASS   FinishAction
+0089a880   RELOCATION_MATCH PASS   GetNearestWithDefName
+00a243b0   MATCH            PASS   NotifyEntryUpdated
+00b03ca0   WARN SHARED_HEADER_AVAILABLE CPSCRenderMesh (engine/CPSCRenderMesh.h)
+00b03ca0   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00b03ca0   RELOCATION_MATCH PASS   PreparePrimitives
+00b82100   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationAnimatedMesh (engine/CEngineClothSimulationAnimatedMesh.h)
+00b82100   RELOCATION_MATCH PASS   RunSimulation
+00bcf430   WARN SHARED_HEADER_AVAILABLE CEngine (engine/CEngine.h)
+00bcf430   WARN SHARED_HEADER_AVAILABLE CEngineRenderInfoAnimatedMesh (engine/CEngineRenderInfoAnimatedMesh.h)
+00bcf430   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveAnimatedMesh (engine/CEngineInternalPrimitiveAnimatedMesh.h)
+00bcf430   RELOCATION_MATCH PASS   SetupMesh2D
+
+WINS: 7
+  006faa90 RELOCATION_MATCH NAnimationEvents::?InitialiseManagers@NAnimationEvents@@YIXABVCMeshDataBank@@@Z
+  00867b40 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdown::?FinishAction@CCombatAction_GenericStrikeResponseKnockdown@@UAEXXZ
+  0089a880 RELOCATION_MATCH CGameScriptInterface::?GetNearestWithDefName@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@@Z
+  00a243b0 MATCH CMeshDataBank::?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z
+  00b03ca0 RELOCATION_MATCH NParticleEngine::CPSCRenderMesh::?PreparePrimitives@CPSCRenderMesh@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
+  00b82100 RELOCATION_MATCH CEngineClothSimulationAnimatedMesh::?RunSimulation@CEngineClothSimulationAnimatedMesh@@UAEXXZ
+  00bcf430 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMesh::?SetupMesh2D@CEngineInternalPrimitiveAnimatedMesh@@QAE_NXZ
+addr       parity           behav  name
+008365f0   WARN SHARED_HEADER_AVAILABLE CDeadCreatureAnimPreloader (engine/CDeadCreatureAnimPreloader.h)
+008365f0   RELOCATION_MATCH PASS   pair<unsigned long, CAnimationEntry> const *, CDeadCreatureAnimPreloader>
+00867d20   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BeStunned (engine/CCreatureAction_BeStunned.h)
+00867d20   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericStrikeResponseKnockdownRecover (engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h)
+00867d20   RELOCATION_MATCH PASS   FinishAction
+008d23c0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008d23c0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+008d23c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d23c0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d23c0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d23c0   RELOCATION_MATCH PASS   MsgIsPresentedWithItem
+00a25bd0   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncEntry (engine/CBankFileAsyncEntry.h)
+00a25bd0   WARN SHARED_HEADER_AVAILABLE CPhysicsMeshInfo (engine/CPhysicsMeshInfo.h)
+00a25bd0   RELOCATION_MATCH PASS   BeginLoading
+00b812f0   WARN SHARED_HEADER_AVAILABLE CEngineSimulationManager (engine/CEngineSimulationManager.h)
+00b812f0   RELOCATION_MATCH PASS   Render
+00ba6fa0   WARN SHARED_HEADER_AVAILABLE CEngineSimulationBase (engine/CEngineSimulationBase.h)
+00ba6fa0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveSimulationInfo (engine/CEnginePrimitiveSimulationInfo.h)
+00ba6fa0   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationStaticMesh (engine/CEngineClothSimulationStaticMesh.h)
+00ba6fa0   RELOCATION_MATCH PASS   RenderSubPrimitive
+
+WINS: 6
+  008365f0 RELOCATION_MATCH std::??$for_each@PBU?$pair@KVCAnimationEntry@@@std@@VCDeadCreatureAnimPreloader@@@std@@YI?AVCDeadCreatureAnimPreloader@@PBU?$pair@KVCAnimationEntry@@@0@0V1@@Z
+  00867d20 RELOCATION_MATCH CCombatAction_GenericResponseToExplosion::?FinishAction@CCombatAction_GenericResponseToExplosion@@UAEXXZ
+  008d23c0 RELOCATION_MATCH CGameScriptThingMethods::?MsgIsPresentedWithItem@CGameScriptThing@@UBE_NAAVCCharString@@@Z
+  00a25bd0 RELOCATION_MATCH CPhysicsMeshInfo::?BeginLoading@CPhysicsMeshInfo@@QBEXXZ
+  00b812f0 RELOCATION_MATCH CEngineClothSimulationStaticMesh::?Render@CEngineClothSimulationStaticMesh@@QAEXABVC3DPrimitive2@@ABVCEngineSubPrimitiveStaticMesh@@W4ERenderPassType@@@Z
+  00ba6fa0 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::?RenderSubPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z

@@ -37122,3 +37122,6 @@ address	symbol	status	leaf_given
 007685d0	??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z
 00ad01f0	?_S_minimum@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@KAPAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@2@PAU32@@Z	RELOCATION_MATCH	?_S_minimum@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@KAPAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@2@PAU32@@Z
 004cbbb0	??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABU01@@Z	RELOCATION_MATCH	??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABU01@@Z
+008d23c0	?MsgIsPresentedWithItem@CGameScriptThing@@UBE_NAAVCCharString@@@Z	RELOCATION_MATCH	?MsgIsPresentedWithItem@CGameScriptThing@@UBE_NAAVCCharString@@@Z
+009fd910	?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z	RELOCATION_MATCH	?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z
+00a243b0	?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z	RELOCATION_MATCH	?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z

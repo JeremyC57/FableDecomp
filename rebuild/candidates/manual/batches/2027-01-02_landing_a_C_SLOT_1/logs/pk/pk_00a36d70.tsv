@@ -1,0 +1,11 @@
+# leaf ?HasEvent@C3DMeshObject@@QBE_NABVCCharString@@ABVC3DAnimationBlendState@@ABVC3DAnimationManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetAnimationIndex@C3DAnimationState@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekMeshBank@C3DAnimationManager@@QBEPBVCMeshDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsAnimated@C3DMeshStats@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CIVCountedPointer@VC3DAnimationStateBase@@@@QBEAAVC3DAnimationStateBase@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QBEPAVCSharedData@C3DAnimationBlendState@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DMeshStats@@@@QBEPBVC3DMeshStats@@XZ
+EQ	EQ	005df9e0	c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVC3DAnimationStats@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DAnimationStats@@@@QBEPBVC3DAnimationStats@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekBaseAnimation@C3DAnimationBlendState@@QBEABVC3DAnimationStateBase@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?IsAnimated@C3DMeshObject@@QBE_NXZ

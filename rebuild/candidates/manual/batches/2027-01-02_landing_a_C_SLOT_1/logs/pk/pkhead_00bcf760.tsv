@@ -1,0 +1,9 @@
+# leaf ?GetTransformFrameStart@CEngineInternalPrimitive2DAnimatedMesh@@UBE_NAAVCMatrix3x4@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Normalise@CRightHandedSet@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRadius@C3DBoundingSphere@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C3DBoundingSphere@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	??0CMatrix3x3@@QAE@MMMMMMMMM@Z
+NOADDR	NOADDR	-	-	pickany	363	-	n	n	?Rotate@@YAXAAVCMatrix3x4@@ABUCMatrix3x3@@@Z
+EQ	EQ	0049cf80	b,c	pickany	43	43	n	n	??0CRightHandedSet@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?GetBoundingSphere@C3DMeshInfo@@QBE?AVC3DBoundingSphere@@XZ

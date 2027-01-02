@@ -1,0 +1,7 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 1539 landed candidate objects
+orphan check: preprocessor cache 1842 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1539 hits (303 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?MsgIsPresentedWithItem@CGameScriptThing@@UBE_NAAVCCharString@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z: 1 landed objects define or reference it, 1 not cleared

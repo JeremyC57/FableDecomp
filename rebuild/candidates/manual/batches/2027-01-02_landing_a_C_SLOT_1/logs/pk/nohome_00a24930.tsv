@@ -1,0 +1,9 @@
+??1CMeshDataBankEntry@@UAE@XZ
+??C?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBEPAVCMeshData@C3DMeshInfo@@XZ
+?CastToBase@?$CIVCountedPointer@VC3DMeshLODInfo@@@@AAEPAVCIVCountedPointeeBase@@PAVC3DMeshLODInfo@@@Z
+?Get@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBEPAVC3DMeshLODInfo@@XZ
+?Get@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBEPAVCMeshData@C3DMeshInfo@@XZ
+?GetMaxLODs@C3DMeshInfo@@QBEKXZ
+?IsNull@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBE_NXZ
+?IsNull@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBE_NXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

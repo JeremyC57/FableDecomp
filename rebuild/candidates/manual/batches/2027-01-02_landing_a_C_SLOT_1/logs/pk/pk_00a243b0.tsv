@@ -1,0 +1,3 @@
+# leaf ?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCMeshDataBankEntry@@@@QAEAAPAVCMeshDataBankEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCMeshDataBankEntry@@V?$allocator@PAVCMeshDataBankEntry@@@std@@@std@@QBEIXZ

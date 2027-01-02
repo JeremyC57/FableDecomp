@@ -1,0 +1,7 @@
+# leaf ?Sizeof@C3DMeshInfo@@UBEKXZ  source_a=yes  
+EQ	EQ	00a244e0	c	pickany	62	62	n	n	?Sizeof@C3DMeshLODInfo@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?HasLOD@C3DMeshInfo@@QBE_NK@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBEPAVCMeshData@C3DMeshInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBEPAVC3DMeshLODInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBE_NXZ

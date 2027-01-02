@@ -1,0 +1,8 @@
+??C?$CCountedPointer@VCBankFileAsyncEntry@@@@QBEPAVCBankFileAsyncEntry@@XZ
+??C?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QBEPAVCAnimationData@C3DAnimationInfo@@XZ
+??D?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QBEAAVCAnimationData@C3DAnimationInfo@@XZ
+?GetAnimationResourceBank@CMeshDataBank@@QAEAAVCResourceBank@@XZ
+?GetBank@CMeshDataBankEntry@@IBEPAVCMeshDataBank@@XZ
+?GetIndex@CMeshDataBankEntry@@QBEKXZ
+?IsNull@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QBE_NXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

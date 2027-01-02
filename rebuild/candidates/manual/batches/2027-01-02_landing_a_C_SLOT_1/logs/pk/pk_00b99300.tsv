@@ -1,0 +1,8 @@
+# leaf ?ProcessLightingSW@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBM11PBVC4DVector@@J_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekRenderInfo@CEngineInternalPrimitiveRepeatedStaticMesh@@QBEPBVCEngineRenderInfoRepeatedStaticMesh@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekLights@CEngineInternalPrimitiveRepeatedStaticMesh@@QBEABVCEngineLocalLightArray@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBFloatColour@@QAEXMMMM@Z
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetVertexShaderConstantsDirect@CShaderRenderManager@@QAEXKPBXK@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekVSConstantLayoutRepeatedMesh@CEngineResourceManager@@QAEABVCEngineVSConstantLayoutRepeatedMesh@@XZ

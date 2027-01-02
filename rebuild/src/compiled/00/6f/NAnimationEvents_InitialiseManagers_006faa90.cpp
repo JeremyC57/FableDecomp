@@ -14,60 +14,26 @@
 // Shape: `GetXManager.Reset(new CManager(bank, GetDefDir() + L"...", flag))` twice with the constructor inlined; the two
 //   string temporaries of each new-expression are destroyed under VC's conditional-temporary flag word (bits 1/2, 4/8).
 // Lane note: wchar_t is not a built-in type in the lane's VC7.1 build, so the literal operand is `const unsigned short*`.
-void* __cdecl operator new(unsigned int size);            // 0x00BFEA1A
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY              // only declared: Reset<NAnimationEvents::CManager> is 0x006FD460
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29                 // the layout behind EventSymbolMap
+#define FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33             // the virtual GetEvents, the only slot of table 0x01264974 (0x006F9BB0)
+#define FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_CONSTRUCTOR
+#define FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE        // PGameEventManager 0x013BABB4, PSoundEventManager 0x013BABBC
+#include "fable_string.h"
+#include "engine/NAnimationEvents_CManager.h"
 
-class CWideString {                                       // 4 bytes
-public:
-    void* PStringData;                                    // +0x00
-    ~CWideString();                                       // 0x0099B510
-};
-CWideString __fastcall operator+(const CWideString& left, const unsigned short* right);   // 0x0099BF30
+void* __cdecl operator new(unsigned int size);            // 0x00BFEA1A
 
 namespace NResourceDirectoryNames {
 CWideString __fastcall GetDefDir();                       // 0x0041A080
 }
 
-class CMeshDataBank;
-
-class CSymbolMap {
-public:
-    CSymbolMap();                                         // 0x009E5200
-    bool LoadFromFile(const CWideString& fileName);       // 0x009E5C90
-    unsigned char _body[0x24];
-};
-
-#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<NAnimationEvents::CManager> is 0x006FD460
-#include "engine/CCountedPointer.h"
-
 namespace NAnimationEvents {
-struct SExtraEventEntry;
-struct CExtraEventMap {                                   // CVectorMap<unsigned long, CSmallVector<CEvent,32> > (16 bytes)
-    SExtraEventEntry* First;                              // +0x00
-    SExtraEventEntry* Last;                               // +0x04
-    SExtraEventEntry* EndStorage;                         // +0x08
-    unsigned char Compare;                                // +0x0c (empty comparator)
-    bool Dirty;                                           // +0x0d
-    CExtraEventMap() : First(0), Last(0), EndStorage(0), Dirty(false) {}
-};
-
-class CManager {
-public:
-    CManager(const CMeshDataBank& bank, const CWideString& fileName, bool useEmbeddedEvents)
-        : MeshBank(&bank), DifferentToSavedCopy(false), UseEmbeddedEvents(useEmbeddedEvents)
-    {
-        EventSymbolMap.LoadFromFile(fileName);
-    }
-    virtual ~CManager();                                  // vtable 0x01264974
-    const CMeshDataBank* MeshBank;                        // +0x04
-    CSymbolMap EventSymbolMap;                            // +0x08
-    CExtraEventMap AnimToExtraEventsMap;                  // +0x2c
-    bool DifferentToSavedCopy;                            // +0x3c
-    bool UseEmbeddedEvents;                               // +0x3d
-};
-
-extern CCountedPointer<CManager> PGameEventManager;        // 0x013BABB4 (Ego_r / FableWin dynamic initializer, Ego_d ?PGameEventManager@NAnimationEvents@@3V...)
-extern CCountedPointer<CManager> PSoundEventManager;       // 0x013BABBC (Ego_r / FableWin dynamic initializer, Ego_d ?PSoundEventManager@NAnimationEvents@@3V...)
-
 void __fastcall InitialiseManagers(const CMeshDataBank& bank)
 {
     PGameEventManager.Reset(new CManager(bank, NResourceDirectoryNames::GetDefDir() + L"game_animation_events.h", true));

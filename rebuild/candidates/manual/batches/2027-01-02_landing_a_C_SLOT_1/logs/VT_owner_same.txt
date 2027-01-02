@@ -1,0 +1,2 @@
+00670d50 (owner) same verdict as its HEAD object
+00680050 (owner) same verdict as its HEAD object

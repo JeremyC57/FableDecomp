@@ -1,0 +1,7 @@
+00a256f0.obj ??_7C3DMeshLODInfo@@6B@ retail 0129cda4 slots 10 OK notes 0
+  0 OK 00a2b690 ??_EC3DMeshLODInfo@@UAEPAXI@Z ??_G bytes EQ (30)
+00a256f0.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00a256f0.obj ??_7CMeshData@C3DMeshInfo@@6B@ retail 0129cdd0 slots 2 OK notes 0
+  0 OK 00a2b6d0 ??_ECMeshData@C3DMeshInfo@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

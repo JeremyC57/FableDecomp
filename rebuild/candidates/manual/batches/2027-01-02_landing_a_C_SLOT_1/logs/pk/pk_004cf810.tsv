@@ -1,0 +1,5 @@
+# leaf ?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_left@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@KAAAPAU?$_Rb_tree_node@K@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_right@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@KAAAPAU?$_Rb_tree_node@K@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@K@std@@@std@@QAEXPAU?$_Rb_tree_node@K@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@K@std@@YAXPAK@Z

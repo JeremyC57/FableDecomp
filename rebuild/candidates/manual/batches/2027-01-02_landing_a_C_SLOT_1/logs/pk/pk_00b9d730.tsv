@@ -1,0 +1,14 @@
+# leaf ?IsInsideFustrum@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NPBVC3DPrimitive2@@ABVCEngineInternalPrimitiveStaticMesh@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Dot@C3DVector@@QBE?BMABV1@@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b,c	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?GetCenter@C3DBoundingSphere@@QBE?BVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRadius@C3DBoundingSphere@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C3DBoundingSphere@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?GetBoundingSphere@C3DPrimitive2@@QBE?AVC3DBoundingSphere@@XZ
+NOADDR	NOADDR	-	-	pickany	304	-	n	n	?ClipSphere@CEngineCamera@@QBE_NABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetCurrentCamera@CEnginePrimitiveRenderUtil@@SIAAVCEngineCamera@@XZ

@@ -1,0 +1,5 @@
+# leaf ?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsValid@CGraphicInfo@@ABE_NXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEPAVCGraphicInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@VCGraphicInfo@@@@QAEAAVCGraphicInfo@@I@Z

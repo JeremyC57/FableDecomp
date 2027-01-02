@@ -1,0 +1,15 @@
+# leaf ?GetBoneTransformations@CEngineInternalPrimitiveAnimatedMesh@@QAEPBVCMatrix4x4@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??RCMatrix4x4@@QAEAAMHH@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??RCMatrix4x4@@QBE?BMHH@Z
+EQ	EQ	00987700	b,c	pickany	3	3	n	n	??0CMatrix4x4@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	442	-	n	n	?AlignedSetMultiply@CMatrix4x4@@QAEXABV1@0@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetFrameMemoryPool@CEngine@@QAEPAVCSimpleMemoryPool@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetBoneCount@C3DMesh2@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetAnimationManager@CMeshDataBank@@QBEAAVC3DAnimationManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekBank@CMeshDataBankEntry@@IBEPBVCMeshDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?GetAnimationManager@C3DMeshInfo@@QBEAAVC3DAnimationManager@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetCurrentInterpolate@CEngineInternalPrimitiveBase@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetRenderInfo@CEngineInternalPrimitiveAnimatedMesh@@QAEPAVCEngineRenderInfoAnimatedMesh@@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??$AllocateType@VCMatrix4x4@@@CSimpleMemoryPool@@QAEPAVCMatrix4x4@@K@Z
+NOADDR	NOADDR	-	-	pickany	442	-	n	n	?AlignedSetMultiplyTransposed@CMatrix4x4@@QAEXABV1@0@Z
+EQ	EQ	00adefc0	c	pickany	471	471	n	n	?AlignedPreMultiplyTransposed@CMatrix4x4@@QAEXABV1@@Z

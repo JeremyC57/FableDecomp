@@ -1,0 +1,17 @@
+# leaf ?GetParentTransformAnimatedMesh@CEngineInternalAttachedPrimitive@@QAE_NAAVCMatrix3x4@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMatrix3x4@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	312	-	n	n	?SetMultiply@CMatrix3x4@@QAEXABV1@0@Z
+NOADDR	NOADDR	-	-	pickany	91	-	n	n	?PreScale@CMatrix3x4@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetAnimationManager@CMeshDataBank@@QBEAAVC3DAnimationManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekBank@CMeshDataBankEntry@@IBEPBVCMeshDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?GetAnimationManager@C3DMeshInfo@@QBEAAVC3DAnimationManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DMeshStats@@@@QBEPBVC3DMeshStats@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetData@CEnginePrimitiveHandle@@QBEAAVCEnginePersistentPrimitiveBase@@XZ
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GFGetPrimitiveFromHandle@@YIAAVCEngineInternalPrimitiveBase@@ABVCEnginePrimitiveHandle@@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetParentPrimitive@CEngineInternalAttachedPrimitive@@QAEPAVCEnginePersistentPrimitiveBase@@XZ
+EQ	EQ	00404310	b,c	pickany	46	46	n	n	?GetCRC@CCharString@@QBEKXZ

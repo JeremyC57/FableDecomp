@@ -23,6 +23,15 @@ class CMeshDataBank;
 namespace NAnimationEvents {
 class CManager {
 public:
+#ifdef FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_CONSTRUCTOR
+    // Opt-in (row 0x006FAA90 InitialiseManagers, which has it inline twice): FableWin.pdb ??0CManager@NAnimationEvents@@QAE@ABVCMeshDataBank@@ABVCWideString@@_N@Z.
+    // Needs the full layout (FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29) and the virtual GetEvents (FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33).
+    CManager(const CMeshDataBank& bank, const CWideString& event_symbols_path, bool use_embedded_events)
+        : MeshDataBank(&bank), DifferentToSavedCopy(false), UseEmbeddedEvents(use_embedded_events)
+    {
+        EventSymbolMap.LoadFromFile(event_symbols_path);
+    }
+#endif
 #ifdef FABLE_RETAIL_UPDATE_ACTION_ANIMATION_PASS29
     bool AnimHasEvent(unsigned long,const CCharString&) const;
     float GetEventTimeInSeconds(unsigned long,const CCharString&) const;

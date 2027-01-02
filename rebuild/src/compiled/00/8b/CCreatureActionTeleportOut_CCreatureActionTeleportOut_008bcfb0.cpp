@@ -6,7 +6,6 @@
 // Own vtable 0x0127E344 (rtti-vtables.tsv).
 // Shape: `ret 10h`; as the three-argument overload 0x008BCF20 with the thing argument forwarded to the four-argument base constructor; TargetPos
 // goes through C3DVector's memberwise copy constructor (fixed-offset stores; an implicit copy re-bases with `lea`).
-// Leaf: ??0CCreatureAction_TeleportOut@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVC3DVector@@_N@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // CCombatActionBase is 0x114 bytes in retail.

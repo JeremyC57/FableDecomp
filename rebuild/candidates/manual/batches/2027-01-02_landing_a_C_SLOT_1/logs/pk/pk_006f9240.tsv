@@ -1,0 +1,3 @@
+# leaf ?GetEmbeddedEventNames@CManager@NAnimationEvents@@ABEXKAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z  source_a=yes  
+EQ	EQ	005df9e0	c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVC3DAnimationStats@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DAnimationStats@@@@QBEPBVC3DAnimationStats@@XZ

@@ -1,0 +1,9 @@
+??1?$CCountedPointer@VCEngineSimulationBase@@@@QAE@XZ
+??C?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QBEPAVCEnginePrimitiveSimulationInfo@@XZ
+?GetPrimitive@C3DMesh2@@QBEPAVC3DPrimitive2@@K@Z
+?GetPrimitiveCount@C3DMesh2@@QBEKXZ
+?IsNull@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QBE_NXZ
+?Release@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?Reset@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAEXPAVCEnginePrimitiveSimulationInfo@@@Z
+?empty@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QBE_NXZ

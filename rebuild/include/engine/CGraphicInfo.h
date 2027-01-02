@@ -146,6 +146,13 @@ public:
     void InitialiseFramesAsSurfaceSections(CManagedTexture& managed_texture,signed char mipmap_level,CCountedPointer<CTexture>& texture,
                                            bool alpha,bool boolean_alpha);   // 0x009FE780
 #endif
+#ifdef FABLE_RETAIL_CGRAPHICINFO_ISVALID
+    // Opt-in (row 0x009FD910): FableWin.pdb ?IsValid@CGraphicInfo@@ABE_NXZ (private). Expanded in Fable.exe, where the body is read from: the word at +0x24, Index,
+    // compared with -1 at 0x009FD946 (the Index of an empty entry). The PDBs hold no record of a friend; the access is shown by that use in a member of CGraphicDataBank.
+private:
+    friend class CGraphicDataBank;
+    bool IsValid() const {return Index!=-1;}
+#endif
 private:
 #if defined(FABLE_RETAIL_CGRAPHICINFO_CONSTRUCT) || defined(FABLE_RETAIL_CGRAPHICINFOFRAME_FREE) || defined(FABLE_RETAIL_CGRAPHICINFO_SPRITE)
     CGraphicDataBank::CGraphicHeader Header;

@@ -1,3 +1,4 @@
+// Leaf: ?IsLoadedAndValid@CMeshInfoOwner_00b9ce10@@QAEJXZ
 // CMeshInfoOwner_00b9ce10::IsLoadedAndValid() -- long-valued "both checks pass" predicate on `this`.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B9CE10, length 34 bytes.
 // Callees (both on `this`, no arguments, bool results): C3DMeshInfo::IsLoaded @ 0x00A23E40 (walks the mesh

@@ -1,0 +1,13 @@
+??$_Construct@VC3DMeshInfo@@V1@@std@@YAXPAVC3DMeshInfo@@ABV1@@Z
+??$__uninitialized_copy@PAVC3DMeshInfo@@PAV1@@std@@YAPAVC3DMeshInfo@@PAV1@00ABU__false_type@0@@Z
+??0?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAE@ABV0@@Z
+??0C3DBoundingBox@@QAE@ABV0@@Z
+??0C3DBoundingSphere@@QAE@ABV0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CMeshDataBankEntry@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??1CMeshDataBankEntry@@UAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?IsNull@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBE_NXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?allocate@?$allocator@VC3DMeshInfo@@@std@@QAEPAVC3DMeshInfo@@IPBX@Z

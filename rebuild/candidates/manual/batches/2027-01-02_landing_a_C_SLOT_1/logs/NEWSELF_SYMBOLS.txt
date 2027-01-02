@@ -1,0 +1,3 @@
+?MsgIsPresentedWithItem@CGameScriptThing@@UBE_NAAVCCharString@@@Z
+?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z
+?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z

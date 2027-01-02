@@ -1,0 +1,5 @@
+??0C3DBoundingBox@@QAE@ABV0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+?GetBoundingBox@C3DMeshInfo@@QBE?AVC3DBoundingBox@@XZ
+?PostMultiply@CMatrix3x4@@QAEXABV1@@Z
+?SetMultiply@CMatrix3x4@@QAEXABV1@0@Z

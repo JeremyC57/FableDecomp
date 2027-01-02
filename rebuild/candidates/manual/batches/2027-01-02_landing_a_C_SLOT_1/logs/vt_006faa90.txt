@@ -1,0 +1,2 @@
+006faa90.obj ??_7CManager@NAnimationEvents@@6B@ retail 01264974 slots 1 OK notes 0
+GATE2 OK

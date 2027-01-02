@@ -1,0 +1,15 @@
+??0C3DBoundingSphere@@QAE@ABV0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0CMatrix3x4@@QAE@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?GetBoundingRadiusAnimated@CEnginePrimitiveRenderer@@QBEMABVC3DMeshInfo@@M@Z
+?GetBoundingSphere@C3DMeshInfo@@QBE?AVC3DBoundingSphere@@XZ
+?GetCenter@C3DBoundingSphere@@QBE?BVC3DVector@@XZ
+?GetCurrentInterpolate@CEngineInternalPrimitiveBase@@QBEMXZ
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?SetCenterDiag@C3DBoundingBox@@QAEXABVC3DVector@@0@Z
+?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z
+?sqrt@@YAMM@Z
+_sqrtf

@@ -47903,3 +47903,6 @@ __real@401921fb60000000	0124f2b8	00697f80
 ??$__introsort_loop@PAVCWideString@@V1@HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@00HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497740	00497740
 ?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z	0041c260	0041c260
 ??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABU01@@Z	004cbbb0	004cbbb0
+?MsgIsPresentedWithItem@CGameScriptThing@@UBE_NAAVCCharString@@@Z	008d23c0	008d23c0
+?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z	009fd910	009fd910
+?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z	00a243b0	00a243b0

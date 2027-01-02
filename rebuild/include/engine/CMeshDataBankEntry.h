@@ -16,6 +16,11 @@ class CMeshDataBankEntry {
     // wf22 (row 0x00A24520): C3DMeshLODInfo::BuildMesh reads the owning entry's Bank (+4) and Index (+8) in place.
     friend class C3DMeshLODInfo;
 #endif
+#ifdef FABLE_RETAIL_CMESHDATABANKENTRY_BANK_FRIEND
+    // Opt-in (row 0x00A243B0). The PDBs hold no record of a friend; the access is shown by the call: CMeshDataBank::NotifyEntryUpdated calls slot 3 of the entry
+    // (Fable.exe 0x00A243DA, `call [edx+0Ch]`), which is Reset, and Reset is private in all three entry classes (Ego_r.pdb and FableWin.pdb, `EAEXXZ`).
+    friend class CMeshDataBank;
+#endif
 public:
 #ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD
 // Retail opt-in (Codex pass19): original Ego_r/FableWin types and donor calls; native animation rows 00a24d70/00a26ad0. See NAMING_EVIDENCE.md.

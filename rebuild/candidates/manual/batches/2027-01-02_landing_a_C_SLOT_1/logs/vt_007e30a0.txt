@@ -1,0 +1,5 @@
+007e30a0.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+007e30a0.obj ??_7CPhysicsMeshObject@@6B@ retail 0125d084 slots 1 OK notes 0
+  0 OK 006a6ba0 ??_ECPhysicsMeshObject@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

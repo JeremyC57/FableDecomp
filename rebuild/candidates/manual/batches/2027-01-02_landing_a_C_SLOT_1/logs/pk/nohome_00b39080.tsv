@@ -1,0 +1,13 @@
+??0CMatrix3x4@@QAE@XZ
+??C?$CCountedPointer@$$CBVC3DMeshStats@@@@QBEPBVC3DMeshStats@@XZ
+??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?GFGetPrimitiveFromHandle@@YIAAVCEngineInternalPrimitiveBase@@ABVCEnginePrimitiveHandle@@@Z
+?GetAnimationManager@C3DMeshInfo@@QBEAAVC3DAnimationManager@@XZ
+?GetAnimationManager@CMeshDataBank@@QBEAAVC3DAnimationManager@@XZ
+?GetData@CEnginePrimitiveHandle@@QBEAAVCEnginePersistentPrimitiveBase@@XZ
+?GetLength@?$CBasicString@D@@QBEKXZ
+?GetParentPrimitive@CEngineInternalAttachedPrimitive@@QAEPAVCEnginePersistentPrimitiveBase@@XZ
+?PeekBank@CMeshDataBankEntry@@IBEPBVCMeshDataBank@@XZ
+?PeekData@?$CBasicString@D@@QBEPBDXZ
+?PreScale@CMatrix3x4@@QAEXM@Z
+?SetMultiply@CMatrix3x4@@QAEXABV1@0@Z
