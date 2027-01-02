@@ -1,0 +1,51 @@
+addr       parity           behav  name
+00d906d0   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d906d0   RELOCATION_MATCH PASS   Alloc
+00d90a50   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d90a50   RELOCATION_MATCH PASS   Alloc
+00e02870   WARN SHARED_HEADER_AVAILABLE CQ_TraderEscortScript (engine/CQ_TraderEscortScript.h)
+00e02870   RELOCATION_MATCH PASS   Alloc
+00ea7b00   WARN SHARED_HEADER_AVAILABLE CV_MazeResearchScript (engine/CV_MazeResearchScript.h)
+00ea7b00   MATCH            PASS   GetParentScript
+00ef3ec0   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00ef3ec0   MATCH            PASS   GetParentScript
+
+WINS: 5
+  00d906d0 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CJamesCommentMarker::?Alloc@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d90a50 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CJamesCommentMarkerAdv::?Alloc@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e02870 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CInfectedBalverine::?Alloc@CInfectedBalverine@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00ea7b00 MATCH NScript::CV_MazeResearchScript::CHistoryBookcase::?GetParentScript@CHistoryBookcase@CV_MazeResearchScript@NScript@@UBEPAVCScriptBase@@XZ
+  00ef3ec0 MATCH NScript::CPersonalScript_EmptyScript::CLeader::?GetParentScript@CLeader@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ
+addr       parity           behav  name
+00d90770   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d90770   MATCH            PASS   GetParentScript
+00d90af0   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d90af0   MATCH            PASS   GetParentScript
+00e02930   WARN SHARED_HEADER_AVAILABLE CQ_TraderEscortScript (engine/CQ_TraderEscortScript.h)
+00e02930   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ea7b20   WARN SHARED_HEADER_AVAILABLE CV_MazeResearchScript (engine/CV_MazeResearchScript.h)
+00ea7b20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ef3ee0   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00ef3ee0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  00d90770 MATCH NScript::CQ_HobbeCaveScript::CJamesCommentMarker::?GetParentScript@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d90af0 MATCH NScript::CQ_HobbeCaveScript::CJamesCommentMarkerAdv::?GetParentScript@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e02930 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CInfectedBalverine::??_GCInfectedBalverine@CQ_TraderEscortScript@NScript@@UAEPAXI@Z
+  00ea7b20 RELOCATION_MATCH NScript::CV_MazeResearchScript::CHistoryBookcase::??_GCHistoryBookcase@CV_MazeResearchScript@NScript@@UAEPAXI@Z
+  00ef3ee0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CLeader::??_GCLeader@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00d90790   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d90790   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d90b10   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d90b10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ea7a60   WARN SHARED_HEADER_AVAILABLE CV_MazeResearchScript (engine/CV_MazeResearchScript.h)
+00ea7a60   RELOCATION_MATCH PASS   Alloc
+00ef3e20   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00ef3e20   RELOCATION_MATCH PASS   Alloc
+
+WINS: 4
+  00d90790 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CJamesCommentMarker::??_GCJamesCommentMarker@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00d90b10 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CJamesCommentMarkerAdv::??_GCJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00ea7a60 RELOCATION_MATCH NScript::CV_MazeResearchScript::CHistoryBookcase::?Alloc@CHistoryBookcase@CV_MazeResearchScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00ef3e20 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CLeader::?Alloc@CLeader@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
