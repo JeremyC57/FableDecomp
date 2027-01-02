@@ -1,0 +1,13 @@
+symbol	address	reason
+_$E1	0121a935	compiler name of a start-up function of one static object, one numbering per translation unit (as in E1_THIN_1); here the count in the unit 0x005A04F7
+_$E4	0121a952	compiler name of a start-up function of one static object, one numbering per translation unit (as in E1_THIN_1); here the count in the unit 0x005A04F7
+_$E7	0121a96f	compiler name of a start-up function of one static object, one numbering per translation unit (as in E1_THIN_1); here the count in the unit 0x005A04F7
+_$E10	0121a98c	compiler name of a start-up function of one static object, one numbering per translation unit (as in E1_THIN_1); here the count in the unit 0x005A04F7
+_$E13	0121a9a9	compiler name of a start-up function of one static object, one numbering per translation unit (as in E1_THIN_1); here the count in the unit 0x005A04F7
+_$E16	0121a9c6	compiler name of a start-up function of one static object, one numbering per translation unit (as in E1_THIN_1); here the count in the unit 0x005A04F7
+_$E22	0121aa00	compiler name of a start-up function of one static object, one numbering per translation unit (as in E1_THIN_1); here the count in the unit 0x005A04F7
+_$E5	01228f2f	compiler name of a exit function of one static object, one numbering per translation unit (as in E1_THIN_1); here the count in the unit 0x005A04F7
+_$E8	01228f39	compiler name of a exit function of one static object, one numbering per translation unit (as in E1_THIN_1); here the count in the unit 0x005A04F7
+_$E11	01228f43	compiler name of a exit function of one static object, one numbering per translation unit (as in E1_THIN_1); here the count in the unit 0x005A04F7
+_$E14	01228f4d	compiler name of a exit function of one static object, one numbering per translation unit (as in E1_THIN_1); here the count in the unit 0x005A04F7
+_$E17	01228f57	compiler name of a exit function of one static object, one numbering per translation unit (as in E1_THIN_1); here the count in the unit 0x005A04F7

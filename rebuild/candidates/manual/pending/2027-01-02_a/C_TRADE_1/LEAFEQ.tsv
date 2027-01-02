@@ -1,0 +1,52 @@
+address	head_leaf	new_leaf	map_old	map_new
+0059b6f4	?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ	?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ
+0059b79a	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
+0059c6b0	?AddItemOfTypeToInventory@CTCInventoryTrade@@AAE_NJJ@Z	?AddItemOfTypeToInventory@CTCInventoryTrade@@AAE_NJJ@Z
+0059c6dd	?AddItemToInventory@CTCInventoryTrade@@UAE_NAAVCThing@@_N1J1@Z	?AddItemToInventory@CTCInventoryTrade@@UAE_NAAVCThing@@_N1J1@Z
+0059c710	?AddItemToInventory@CTCInventoryTrade@@UAE_NJJ_N0J0@Z	?AddItemToInventory@CTCInventoryTrade@@UAE_NJJ_N0J0@Z
+0059c747	?RemoveItemFromInventory@CTCInventoryTrade@@UAEXJJ@Z	?RemoveItemFromInventory@CTCInventoryTrade@@UAEXJJ@Z
+0059d9ad	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ
+005a04f7	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z
+005a30a1	?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+005a3436	?SellHighlightedItem@CTCInventoryTrade@@QAEXXZ	?SellHighlightedItem@CTCInventoryTrade@@QAEXXZ
+005a3581	?BuyHighlightedItem@CTCInventoryTrade@@QAEXXZ	?BuyHighlightedItem@CTCInventoryTrade@@QAEXXZ
+005a3734	?RefreshBuyPossibilityNumbers@CTCInventoryTrade@@AAEXXZ	?RefreshBuyPossibilityNumbers@CTCInventoryTrade@@AAEXXZ
+005a4cdd	?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ	?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ
+005a5b31	?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ	?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ
+005a6769	?ConstructNormalShopListPC@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z	?ConstructNormalShopListPC@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z
+005a94bd	?OpenInventory@CTCInventoryTrade@@UAEXXZ	?OpenInventory@CTCInventoryTrade@@UAEXXZ
+005ac0ee	?OpenActualSellInventoryPC@CTCInventoryTrade@@QAEXXZ	?OpenActualSellInventoryPC@CTCInventoryTrade@@QAEXXZ
+005ac0fe	?OpenActualWantedInventoryPC@CTCInventoryTrade@@QAEXXZ	?OpenActualWantedInventoryPC@CTCInventoryTrade@@QAEXXZ
+005ac10e	?ConstructActualBuyInventoryPC@CTCInventoryTrade@@AAEXXZ	?ConstructActualBuyInventoryPC@CTCInventoryTrade@@AAEXXZ
+005aceda	?ConstructActualInventoryPC@CTCInventoryTrade@@AAEXXZ	?ConstructActualInventoryPC@CTCInventoryTrade@@AAEXXZ
+005ae972	?OpenActualBuyInventoryPC@CTCInventoryTrade@@QAEXXZ	?OpenActualBuyInventoryPC@CTCInventoryTrade@@QAEXXZ
+005aecc0	?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z	?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+005af64e	?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z	?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+0121a935	_$E1	_$E1	_$E2	_$E2
+0121a952	_$E1	_$E4	_$E2	_$E5
+0121a96f	_$E1	_$E7	_$E2	_$E8
+0121a98c	_$E1	_$E10	_$E2	_$E11
+0121a9a9	_$E1	_$E13	_$E2	_$E14
+0121a9c6	_$E1	_$E16	_$E2	_$E17
+0121a9e3	_$E1	_$E19	_$E2	_$E20
+0121aa00	_$E1	_$E22	_$E2	_$E23
+0121aa1d	_$E1	_$E25	_$E2	_$E26
+0121aa3a	_$E1	_$E28	_$E2	_$E29
+0121aa57	_$E1	_$E31	_$E2	_$E32
+0121aa74	_$E1	_$E34	_$E2	_$E35
+0121aa91	_$E1	_$E37	_$E2	_$E38
+0121aaae	_$E1	_$E40	_$E2	_$E41
+01228f25	_$E2	_$E2
+01228f2f	_$E2	_$E5
+01228f39	_$E2	_$E8
+01228f43	_$E2	_$E11
+01228f4d	_$E2	_$E14
+01228f57	_$E2	_$E17
+01228f61	_$E2	_$E20
+01228f6b	_$E2	_$E23
+01228f75	_$E2	_$E26
+01228f7f	_$E2	_$E29
+01228f89	_$E2	_$E32
+01228f93	_$E2	_$E35
+01228f9d	_$E2	_$E38
+01228fa7	_$E2	_$E41

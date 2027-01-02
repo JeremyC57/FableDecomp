@@ -1,0 +1,25 @@
+head 346677a110 51 files
+?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z own row 0x0059B79A
+   in 0x005A04F7: 897 bytes, equal
+   in 0x005AECC0: 897 bytes, equal
+   in 0x005AF64E: 897 bytes, equal
+   in 0x0059B79A: 897 bytes, equal
+   in 0x005A3734: 897 bytes, equal
+?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z own row 0x005A04F7
+   in 0x005A04F7: 9469 bytes, equal
+   in 0x0059B79A: 9469 bytes, equal
+?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ own row 0x0059B6F4
+   in 0x0059C6B0: 35 bytes, equal
+   in 0x0059C6DD: 35 bytes, equal
+   in 0x0059C710: 35 bytes, equal
+   in 0x0059C747: 35 bytes, equal
+?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z own row 0x005A30A1
+   in 0x005A30A1: 917 bytes, equal
+   in 0x005A4CDD: 917 bytes, bytes
+   in 0x005ACEDA: 917 bytes, equal
+?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ own row 0x0059D9AD
+   in 0x0059D9AD: 21 bytes, equal
+   in 0x005ACEDA: 21 bytes, equal
+?ConstructNormalShopListPC@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z own row 0x005A6769
+   in 0x005ACEDA: 1336 bytes, equal
+   in 0x005A6769: 1336 bytes, equal

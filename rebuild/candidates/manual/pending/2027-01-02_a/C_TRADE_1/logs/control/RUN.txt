@@ -1,0 +1,6 @@
+Environment of the lane: S, W = worktree, L = lane folder, KEEP, FABLE_EXE; input folder $L/kit_C_TRADE_1.
+tests:    python3 runall.py
+alone:    python3 selflink.py
+variants: PART=0 OF=2 python3 var.py new ; PART=1 OF=2 python3 var.py new   (then variants_0.tsv and variants_1.tsv joined)
+names:    python3 strtab.py u.obj strings_28.tsv
+doubles:  python3 doubles.py   (clean tree)

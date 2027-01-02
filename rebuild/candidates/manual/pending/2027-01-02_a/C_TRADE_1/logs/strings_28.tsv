@@ -1,0 +1,16 @@
+start-up	exit	names in the unit	name of the object in the unit	object in Fable.exe	literal in Fable.exe	its bytes	literal in the unit	its bytes	length argument	start-up bytes	exit bytes
+0121a935	01228f25	_$E1 _$E2	SPEC_SUBTITLE	013b8b60	Spec_Subtitle	14	Spec_Subtitle	14	-1	equal	equal
+0121a952	01228f2f	_$E4 _$E5	BUY_SUBTITLE	013b8b64	Buy_Subtitle	13	Buy_Subtitle	13	-1	equal	equal
+0121a96f	01228f39	_$E7 _$E8	SELL_SUBTITLE	013b8b68	Sell_Subtitle	14	Sell_Subtitle	14	-1	equal	equal
+0121a98c	01228f43	_$E10 _$E11	WANTED_SUBTITLE	013b8b6c	Wanted_Subtitle	16	Wanted_Subtitle	16	-1	equal	equal
+0121a9a9	01228f4d	_$E13 _$E14	WEAPONS_SUBTITLE	013b8b70	Weapons_Subtitle	17	Weapons_Subtitle	17	-1	equal	equal
+0121a9c6	01228f57	_$E16 _$E17	CLOTHES_SUBTITLE	013b8b74	Clothes_Subtitle	17	Clothes_Subtitle	17	-1	equal	equal
+0121a9e3	01228f61	_$E19 _$E20	ITEMS_SUBTITLE	013b8b78	Items_Subtitle	15	Items_Subtitle	15	-1	equal	equal
+0121aa00	01228f6b	_$E22 _$E23	SELL_ITEM_DESC_STRING	013b8b7c	Sell_Item_Desc	15	Sell_Item_Desc	15	-1	equal	equal
+0121aa1d	01228f75	_$E25 _$E26	BUY_ITEM_DESC_STRING	013b8b80	Buy_Item_Desc	14	Buy_Item_Desc	14	-1	equal	equal
+0121aa3a	01228f7f	_$E28 _$E29	WANTED_ITEM_DESC_STRING	013b8b84	Wanted_Item_Desc	17	Wanted_Item_Desc	17	-1	equal	equal
+0121aa57	01228f89	_$E31 _$E32	SELL_ITEM_ICON_STRING	013b8b88	Sell_Item_Icon	15	Sell_Item_Icon	15	-1	equal	equal
+0121aa74	01228f93	_$E34 _$E35	BUY_ITEM_ICON_STRING	013b8b8c	Buy_Item_Icon	14	Buy_Item_Icon	14	-1	equal	equal
+0121aa91	01228f9d	_$E37 _$E38	WANTED_ITEM_ICON_STRING	013b8b90	Wanted_Item_Icon	17	Wanted_Item_Icon	17	-1	equal	equal
+0121aaae	01228fa7	_$E40 _$E41	CATEGORY_CHILD_SELL_LIST_STRING	013b8b94	Category_Child_Sell_List	25	Category_Child_Sell_List	25	-1	equal	equal
+# 37 uses of the strings in the 23 functions: each holds in Fable.exe the address of the same object. Faults in all: 0
