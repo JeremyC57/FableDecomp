@@ -1,0 +1,1046 @@
+== 00c4afd0 ?Seek@PKCBufferedReader@@QAE_NJW4ESeekOrigin@@@Z | equal -> equal
+== 00c89be0 _vorbis_ftoi@8 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c89c10 __get_data | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c89c80 __seek_helper@12 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c89cb0 __get_next_page@16 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c89d70 __get_prev_page@8 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c89e80 @_bisect_forward_serialno@36 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8a0a0 __fetch_headers@20 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8a1d0 __prefetch_all_headers@12 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8a4b0 __make_decode_ready | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8a520 __decode_clear | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8a540 __fetch_and_process_packet@16 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8a7e0 @ov_clear@4 | equal -> equal
+   @_bisect_forward_serialno@36 | - -> equal | not reached from the row
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_crosslap@8 | - -> equal | not reached from the row
+   @ov_halfrate@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_info@8 | - -> equal | not reached from the row
+   @ov_open_callbacks@16 | - -> equal | not reached from the row
+   @ov_pcm_seek@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_seek_page@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_seek@12 | - -> equal | not reached from the row
+   @ov_raw_seek_lap@12 | - -> no home | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_read@28 | - -> equal | not reached from the row
+   @ov_read_float@16 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_test_callbacks@16 | - -> equal | not reached from the row
+   @ov_time_seek@12 | - -> equal | not reached from the row
+   @ov_time_seek_lap@12 | - -> no home | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+   @ov_time_total@8 | - -> equal | not reached from the row
+   __decode_clear | - -> equal | not reached from the row
+   __fetch_and_process_packet@16 | - -> equal | not reached from the row
+   __fetch_headers@20 | - -> equal | not reached from the row
+   __get_data | - -> equal | not reached from the row
+   __get_next_page@16 | - -> equal | not reached from the row
+   __get_prev_page@8 | - -> equal | not reached from the row
+   __make_decode_ready | - -> equal | not reached from the row
+   __open_seekable2 | - -> equal | not reached from the row
+   __ov_64_seek_lap@16 | - -> equal | not reached from the row
+   __ov_d_seek_lap@16 | - -> equal | not reached from the row
+   __ov_getlap@20 | - -> equal | not reached from the row
+   __ov_initprime | - -> equal | not reached from the row
+   __ov_initset | - -> equal | not reached from the row
+   __ov_open1@16 | - -> equal | not reached from the row
+   __ov_open2 | - -> equal | not reached from the row
+   __ov_splice@32 | - -> equal | not reached from the row
+   __prefetch_all_headers@12 | - -> equal | not reached from the row
+   __seek_helper@12 | - -> equal | not reached from the row
+   _vorbis_ftoi@8 | - -> equal | not reached from the row
+== 00c8a8b0 @ov_halfrate@8 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8a920 @ov_halfrate_p@4 | equal -> equal
+   @_bisect_forward_serialno@36 | - -> equal | not reached from the row
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_crosslap@8 | - -> equal | not reached from the row
+   @ov_halfrate@8 | - -> equal | not reached from the row
+   @ov_info@8 | - -> equal | not reached from the row
+   @ov_open_callbacks@16 | - -> equal | not reached from the row
+   @ov_pcm_seek@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_seek_page@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_seek@12 | - -> equal | not reached from the row
+   @ov_raw_seek_lap@12 | - -> no home | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_read@28 | - -> equal | not reached from the row
+   @ov_read_float@16 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_test_callbacks@16 | - -> equal | not reached from the row
+   @ov_time_seek@12 | - -> equal | not reached from the row
+   @ov_time_seek_lap@12 | - -> no home | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+   @ov_time_total@8 | - -> equal | not reached from the row
+   __decode_clear | - -> equal | not reached from the row
+   __fetch_and_process_packet@16 | - -> equal | not reached from the row
+   __fetch_headers@20 | - -> equal | not reached from the row
+   __get_data | - -> equal | not reached from the row
+   __get_next_page@16 | - -> equal | not reached from the row
+   __get_prev_page@8 | - -> equal | not reached from the row
+   __make_decode_ready | - -> equal | not reached from the row
+   __open_seekable2 | - -> equal | not reached from the row
+   __ov_64_seek_lap@16 | - -> equal | not reached from the row
+   __ov_d_seek_lap@16 | - -> equal | not reached from the row
+   __ov_getlap@20 | - -> equal | not reached from the row
+   __ov_initprime | - -> equal | not reached from the row
+   __ov_initset | - -> equal | not reached from the row
+   __ov_open1@16 | - -> equal | not reached from the row
+   __ov_open2 | - -> equal | not reached from the row
+   __ov_splice@32 | - -> equal | not reached from the row
+   __prefetch_all_headers@12 | - -> equal | not reached from the row
+   __seek_helper@12 | - -> equal | not reached from the row
+   _vorbis_ftoi@8 | - -> equal | not reached from the row
+== 00c8a950 @ov_seekable@4 | equal -> equal
+   @_bisect_forward_serialno@36 | - -> equal | not reached from the row
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_crosslap@8 | - -> equal | not reached from the row
+   @ov_halfrate@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_info@8 | - -> equal | not reached from the row
+   @ov_open_callbacks@16 | - -> equal | not reached from the row
+   @ov_pcm_seek@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_seek_page@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_seek@12 | - -> equal | not reached from the row
+   @ov_raw_seek_lap@12 | - -> no home | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_read@28 | - -> equal | not reached from the row
+   @ov_read_float@16 | - -> equal | not reached from the row
+   @ov_test_callbacks@16 | - -> equal | not reached from the row
+   @ov_time_seek@12 | - -> equal | not reached from the row
+   @ov_time_seek_lap@12 | - -> no home | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+   @ov_time_total@8 | - -> equal | not reached from the row
+   __decode_clear | - -> equal | not reached from the row
+   __fetch_and_process_packet@16 | - -> equal | not reached from the row
+   __fetch_headers@20 | - -> equal | not reached from the row
+   __get_data | - -> equal | not reached from the row
+   __get_next_page@16 | - -> equal | not reached from the row
+   __get_prev_page@8 | - -> equal | not reached from the row
+   __make_decode_ready | - -> equal | not reached from the row
+   __open_seekable2 | - -> equal | not reached from the row
+   __ov_64_seek_lap@16 | - -> equal | not reached from the row
+   __ov_d_seek_lap@16 | - -> equal | not reached from the row
+   __ov_getlap@20 | - -> equal | not reached from the row
+   __ov_initprime | - -> equal | not reached from the row
+   __ov_initset | - -> equal | not reached from the row
+   __ov_open1@16 | - -> equal | not reached from the row
+   __ov_open2 | - -> equal | not reached from the row
+   __ov_splice@32 | - -> equal | not reached from the row
+   __prefetch_all_headers@12 | - -> equal | not reached from the row
+   __seek_helper@12 | - -> equal | not reached from the row
+   _vorbis_ftoi@8 | - -> equal | not reached from the row
+== 00c8a960 @ov_bitrate_instant@4 | equal -> equal
+   @_bisect_forward_serialno@36 | - -> equal | not reached from the row
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_crosslap@8 | - -> equal | not reached from the row
+   @ov_halfrate@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_info@8 | - -> equal | not reached from the row
+   @ov_open_callbacks@16 | - -> equal | not reached from the row
+   @ov_pcm_seek@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_seek_page@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_seek@12 | - -> equal | not reached from the row
+   @ov_raw_seek_lap@12 | - -> no home | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_read@28 | - -> equal | not reached from the row
+   @ov_read_float@16 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_test_callbacks@16 | - -> equal | not reached from the row
+   @ov_time_seek@12 | - -> equal | not reached from the row
+   @ov_time_seek_lap@12 | - -> no home | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+   @ov_time_total@8 | - -> equal | not reached from the row
+   __decode_clear | - -> equal | not reached from the row
+   __fetch_and_process_packet@16 | - -> equal | not reached from the row
+   __fetch_headers@20 | - -> equal | not reached from the row
+   __get_data | - -> equal | not reached from the row
+   __get_next_page@16 | - -> equal | not reached from the row
+   __get_prev_page@8 | - -> equal | not reached from the row
+   __make_decode_ready | - -> equal | not reached from the row
+   __open_seekable2 | - -> equal | not reached from the row
+   __ov_64_seek_lap@16 | - -> equal | not reached from the row
+   __ov_d_seek_lap@16 | - -> equal | not reached from the row
+   __ov_getlap@20 | - -> equal | not reached from the row
+   __ov_initprime | - -> equal | not reached from the row
+   __ov_initset | - -> equal | not reached from the row
+   __ov_open1@16 | - -> equal | not reached from the row
+   __ov_open2 | - -> equal | not reached from the row
+   __ov_splice@32 | - -> equal | not reached from the row
+   __prefetch_all_headers@12 | - -> equal | not reached from the row
+   __seek_helper@12 | - -> equal | not reached from the row
+   _vorbis_ftoi@8 | - -> equal | not reached from the row
+== 00c8aa00 @ov_raw_total@8 | equal -> equal
+   @_bisect_forward_serialno@36 | - -> equal | not reached from the row
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_crosslap@8 | - -> equal | not reached from the row
+   @ov_halfrate@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_info@8 | - -> equal | not reached from the row
+   @ov_open_callbacks@16 | - -> equal | not reached from the row
+   @ov_pcm_seek@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_seek_page@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_seek@12 | - -> equal | not reached from the row
+   @ov_raw_seek_lap@12 | - -> no home | not reached from the row
+   @ov_read@28 | - -> equal | not reached from the row
+   @ov_read_float@16 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_test_callbacks@16 | - -> equal | not reached from the row
+   @ov_time_seek@12 | - -> equal | not reached from the row
+   @ov_time_seek_lap@12 | - -> no home | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+   @ov_time_total@8 | - -> equal | not reached from the row
+   __decode_clear | - -> equal | not reached from the row
+   __fetch_and_process_packet@16 | - -> equal | not reached from the row
+   __fetch_headers@20 | - -> equal | not reached from the row
+   __get_data | - -> equal | not reached from the row
+   __get_next_page@16 | - -> equal | not reached from the row
+   __get_prev_page@8 | - -> equal | not reached from the row
+   __make_decode_ready | - -> equal | not reached from the row
+   __open_seekable2 | - -> equal | not reached from the row
+   __ov_64_seek_lap@16 | - -> equal | not reached from the row
+   __ov_d_seek_lap@16 | - -> equal | not reached from the row
+   __ov_getlap@20 | - -> equal | not reached from the row
+   __ov_initprime | - -> equal | not reached from the row
+   __ov_initset | - -> equal | not reached from the row
+   __ov_open1@16 | - -> equal | not reached from the row
+   __ov_open2 | - -> equal | not reached from the row
+   __ov_splice@32 | - -> equal | not reached from the row
+   __prefetch_all_headers@12 | - -> equal | not reached from the row
+   __seek_helper@12 | - -> equal | not reached from the row
+   _vorbis_ftoi@8 | - -> equal | not reached from the row
+== 00c8aa80 @ov_pcm_total@8 | equal -> equal
+   @_bisect_forward_serialno@36 | - -> equal | not reached from the row
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_crosslap@8 | - -> equal | not reached from the row
+   @ov_halfrate@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_info@8 | - -> equal | not reached from the row
+   @ov_open_callbacks@16 | - -> equal | not reached from the row
+   @ov_pcm_seek@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_seek_page@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_raw_seek@12 | - -> equal | not reached from the row
+   @ov_raw_seek_lap@12 | - -> no home | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_read@28 | - -> equal | not reached from the row
+   @ov_read_float@16 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_test_callbacks@16 | - -> equal | not reached from the row
+   @ov_time_seek@12 | - -> equal | not reached from the row
+   @ov_time_seek_lap@12 | - -> no home | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+   @ov_time_total@8 | - -> equal | not reached from the row
+   __decode_clear | - -> equal | not reached from the row
+   __fetch_and_process_packet@16 | - -> equal | not reached from the row
+   __fetch_headers@20 | - -> equal | not reached from the row
+   __get_data | - -> equal | not reached from the row
+   __get_next_page@16 | - -> equal | not reached from the row
+   __get_prev_page@8 | - -> equal | not reached from the row
+   __make_decode_ready | - -> equal | not reached from the row
+   __open_seekable2 | - -> equal | not reached from the row
+   __ov_64_seek_lap@16 | - -> equal | not reached from the row
+   __ov_d_seek_lap@16 | - -> equal | not reached from the row
+   __ov_getlap@20 | - -> equal | not reached from the row
+   __ov_initprime | - -> equal | not reached from the row
+   __ov_initset | - -> equal | not reached from the row
+   __ov_open1@16 | - -> equal | not reached from the row
+   __ov_open2 | - -> equal | not reached from the row
+   __ov_splice@32 | - -> equal | not reached from the row
+   __prefetch_all_headers@12 | - -> equal | not reached from the row
+   __seek_helper@12 | - -> equal | not reached from the row
+   _vorbis_ftoi@8 | - -> equal | not reached from the row
+== 00c8aaf0 @ov_time_total@8 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8ab70 @ov_raw_seek@12 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | used
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8ae90 @ov_pcm_seek_page@12 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | used
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8b490 @ov_pcm_seek@12 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | used
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8b770 @ov_time_seek@12 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | used
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8b880 @ov_time_seek_page@12 | equal -> equal
+   @_bisect_forward_serialno@36 | - -> equal | not reached from the row
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_crosslap@8 | - -> equal | not reached from the row
+   @ov_halfrate@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_info@8 | - -> equal | not reached from the row
+   @ov_open_callbacks@16 | - -> equal | not reached from the row
+   @ov_pcm_seek@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_seek_page@12 | - -> equal | used
+   @ov_pcm_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | used
+   @ov_raw_seek@12 | - -> equal | used
+   @ov_raw_seek_lap@12 | - -> no home | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_read@28 | - -> equal | not reached from the row
+   @ov_read_float@16 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_test_callbacks@16 | - -> equal | not reached from the row
+   @ov_time_seek@12 | - -> equal | not reached from the row
+   @ov_time_seek_lap@12 | - -> no home | not reached from the row
+   @ov_time_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+   __decode_clear | - -> equal | used
+   __fetch_and_process_packet@16 | - -> equal | not reached from the row
+   __fetch_headers@20 | - -> equal | not reached from the row
+   __get_data | - -> equal | used
+   __get_next_page@16 | - -> equal | used
+   __get_prev_page@8 | - -> equal | used
+   __make_decode_ready | - -> equal | not reached from the row
+   __open_seekable2 | - -> equal | not reached from the row
+   __ov_64_seek_lap@16 | - -> equal | not reached from the row
+   __ov_d_seek_lap@16 | - -> equal | not reached from the row
+   __ov_getlap@20 | - -> equal | not reached from the row
+   __ov_initprime | - -> equal | not reached from the row
+   __ov_initset | - -> equal | not reached from the row
+   __ov_open1@16 | - -> equal | not reached from the row
+   __ov_open2 | - -> equal | not reached from the row
+   __ov_splice@32 | - -> equal | not reached from the row
+   __prefetch_all_headers@12 | - -> equal | not reached from the row
+   __seek_helper@12 | - -> equal | used
+   _vorbis_ftoi@8 | - -> equal | not reached from the row
+== 00c8b9b0 @ov_pcm_tell@4 | equal -> equal
+   @_bisect_forward_serialno@36 | - -> equal | not reached from the row
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_crosslap@8 | - -> equal | not reached from the row
+   @ov_halfrate@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_info@8 | - -> equal | not reached from the row
+   @ov_open_callbacks@16 | - -> equal | not reached from the row
+   @ov_pcm_seek@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_seek_page@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_seek@12 | - -> equal | not reached from the row
+   @ov_raw_seek_lap@12 | - -> no home | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_read@28 | - -> equal | not reached from the row
+   @ov_read_float@16 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_test_callbacks@16 | - -> equal | not reached from the row
+   @ov_time_seek@12 | - -> equal | not reached from the row
+   @ov_time_seek_lap@12 | - -> no home | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+   @ov_time_total@8 | - -> equal | not reached from the row
+   __decode_clear | - -> equal | not reached from the row
+   __fetch_and_process_packet@16 | - -> equal | not reached from the row
+   __fetch_headers@20 | - -> equal | not reached from the row
+   __get_data | - -> equal | not reached from the row
+   __get_next_page@16 | - -> equal | not reached from the row
+   __get_prev_page@8 | - -> equal | not reached from the row
+   __make_decode_ready | - -> equal | not reached from the row
+   __open_seekable2 | - -> equal | not reached from the row
+   __ov_64_seek_lap@16 | - -> equal | not reached from the row
+   __ov_d_seek_lap@16 | - -> equal | not reached from the row
+   __ov_getlap@20 | - -> equal | not reached from the row
+   __ov_initprime | - -> equal | not reached from the row
+   __ov_initset | - -> equal | not reached from the row
+   __ov_open1@16 | - -> equal | not reached from the row
+   __ov_open2 | - -> equal | not reached from the row
+   __ov_splice@32 | - -> equal | not reached from the row
+   __prefetch_all_headers@12 | - -> equal | not reached from the row
+   __seek_helper@12 | - -> equal | not reached from the row
+   _vorbis_ftoi@8 | - -> equal | not reached from the row
+== 00c8b9d0 @ov_time_tell@4 | equal -> equal
+   @_bisect_forward_serialno@36 | - -> equal | not reached from the row
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_crosslap@8 | - -> equal | not reached from the row
+   @ov_halfrate@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_info@8 | - -> equal | not reached from the row
+   @ov_open_callbacks@16 | - -> equal | not reached from the row
+   @ov_pcm_seek@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_seek_page@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | used
+   @ov_raw_seek@12 | - -> equal | not reached from the row
+   @ov_raw_seek_lap@12 | - -> no home | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_read@28 | - -> equal | not reached from the row
+   @ov_read_float@16 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_test_callbacks@16 | - -> equal | not reached from the row
+   @ov_time_seek@12 | - -> equal | not reached from the row
+   @ov_time_seek_lap@12 | - -> no home | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_seek_page_lap@12 | - -> no home | not reached from the row
+   __decode_clear | - -> equal | not reached from the row
+   __fetch_and_process_packet@16 | - -> equal | not reached from the row
+   __fetch_headers@20 | - -> equal | not reached from the row
+   __get_data | - -> equal | not reached from the row
+   __get_next_page@16 | - -> equal | not reached from the row
+   __get_prev_page@8 | - -> equal | not reached from the row
+   __make_decode_ready | - -> equal | not reached from the row
+   __open_seekable2 | - -> equal | not reached from the row
+   __ov_64_seek_lap@16 | - -> equal | not reached from the row
+   __ov_d_seek_lap@16 | - -> equal | not reached from the row
+   __ov_getlap@20 | - -> equal | not reached from the row
+   __ov_initprime | - -> equal | not reached from the row
+   __ov_initset | - -> equal | not reached from the row
+   __ov_open1@16 | - -> equal | not reached from the row
+   __ov_open2 | - -> equal | not reached from the row
+   __ov_splice@32 | - -> equal | not reached from the row
+   __prefetch_all_headers@12 | - -> equal | not reached from the row
+   __seek_helper@12 | - -> equal | not reached from the row
+   _vorbis_ftoi@8 | - -> equal | not reached from the row
+== 00c8bab0 @ov_info@8 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8bae0 @ov_comment@8 | equal -> equal
+   @_bisect_forward_serialno@36 | - -> equal | not reached from the row
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_crosslap@8 | - -> equal | not reached from the row
+   @ov_halfrate@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_info@8 | - -> equal | not reached from the row
+   @ov_open_callbacks@16 | - -> equal | not reached from the row
+   @ov_pcm_seek@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_seek_page@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_seek@12 | - -> equal | not reached from the row
+   @ov_raw_seek_lap@12 | - -> no home | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_read@28 | - -> equal | not reached from the row
+   @ov_read_float@16 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_test_callbacks@16 | - -> equal | not reached from the row
+   @ov_time_seek@12 | - -> equal | not reached from the row
+   @ov_time_seek_lap@12 | - -> no home | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+   @ov_time_total@8 | - -> equal | not reached from the row
+   __decode_clear | - -> equal | not reached from the row
+   __fetch_and_process_packet@16 | - -> equal | not reached from the row
+   __fetch_headers@20 | - -> equal | not reached from the row
+   __get_data | - -> equal | not reached from the row
+   __get_next_page@16 | - -> equal | not reached from the row
+   __get_prev_page@8 | - -> equal | not reached from the row
+   __make_decode_ready | - -> equal | not reached from the row
+   __open_seekable2 | - -> equal | not reached from the row
+   __ov_64_seek_lap@16 | - -> equal | not reached from the row
+   __ov_d_seek_lap@16 | - -> equal | not reached from the row
+   __ov_getlap@20 | - -> equal | not reached from the row
+   __ov_initprime | - -> equal | not reached from the row
+   __ov_initset | - -> equal | not reached from the row
+   __ov_open1@16 | - -> equal | not reached from the row
+   __ov_open2 | - -> equal | not reached from the row
+   __ov_splice@32 | - -> equal | not reached from the row
+   __prefetch_all_headers@12 | - -> equal | not reached from the row
+   __seek_helper@12 | - -> equal | not reached from the row
+   _vorbis_ftoi@8 | - -> equal | not reached from the row
+== 00c8bb10 @host_is_big_endian@0 | equal -> equal
+   @_bisect_forward_serialno@36 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_crosslap@8 | - -> equal | not reached from the row
+   @ov_halfrate@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_info@8 | - -> equal | not reached from the row
+   @ov_open_callbacks@16 | - -> equal | not reached from the row
+   @ov_pcm_seek@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_seek_page@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_seek@12 | - -> equal | not reached from the row
+   @ov_raw_seek_lap@12 | - -> no home | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_read@28 | - -> equal | not reached from the row
+   @ov_read_float@16 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_test_callbacks@16 | - -> equal | not reached from the row
+   @ov_time_seek@12 | - -> equal | not reached from the row
+   @ov_time_seek_lap@12 | - -> no home | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+   @ov_time_total@8 | - -> equal | not reached from the row
+   __decode_clear | - -> equal | not reached from the row
+   __fetch_and_process_packet@16 | - -> equal | not reached from the row
+   __fetch_headers@20 | - -> equal | not reached from the row
+   __get_data | - -> equal | not reached from the row
+   __get_next_page@16 | - -> equal | not reached from the row
+   __get_prev_page@8 | - -> equal | not reached from the row
+   __make_decode_ready | - -> equal | not reached from the row
+   __open_seekable2 | - -> equal | not reached from the row
+   __ov_64_seek_lap@16 | - -> equal | not reached from the row
+   __ov_d_seek_lap@16 | - -> equal | not reached from the row
+   __ov_getlap@20 | - -> equal | not reached from the row
+   __ov_initprime | - -> equal | not reached from the row
+   __ov_initset | - -> equal | not reached from the row
+   __ov_open1@16 | - -> equal | not reached from the row
+   __ov_open2 | - -> equal | not reached from the row
+   __ov_splice@32 | - -> equal | not reached from the row
+   __prefetch_all_headers@12 | - -> equal | not reached from the row
+   __seek_helper@12 | - -> equal | not reached from the row
+   _vorbis_ftoi@8 | - -> equal | not reached from the row
+== 00c8bb20 @ov_read@28 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | used
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8bee0 @ov_read_float@16 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8bf90 __ov_splice@32 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8c1d0 __ov_initset | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8c200 __ov_initprime | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8c240 __ov_getlap@20 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8c3e0 @ov_crosslap@8 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | used
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8c580 __ov_64_seek_lap@16 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | used
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8c730 __ov_d_seek_lap@16 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | used
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8c8c0 __open_seekable2 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | used
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8c9a0 __ov_open1@16 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | used
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8ca90 __ov_open2 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | used
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | used
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8cae0 @ov_open_callbacks@16 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | used
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | used
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8cb20 @ov_test_callbacks@16 | equal -> equal
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate@8 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | used
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+== 00c8cb70 @ov_bitrate@8 | equal -> equal
+   ?floor@@YAMM@Z | differs first byte at a, 6 bytes differ -> - | gone
+   ?floorf@@YAMM@Z | no home -> - | gone
+   @_bisect_forward_serialno@36 | - -> equal | not reached from the row
+   @host_is_big_endian@0 | - -> equal | not reached from the row
+   @ov_bitrate_instant@4 | - -> equal | not reached from the row
+   @ov_clear@4 | - -> equal | not reached from the row
+   @ov_comment@8 | - -> equal | not reached from the row
+   @ov_crosslap@8 | - -> equal | not reached from the row
+   @ov_halfrate@8 | - -> equal | not reached from the row
+   @ov_halfrate_p@4 | - -> equal | not reached from the row
+   @ov_info@8 | - -> equal | not reached from the row
+   @ov_open_callbacks@16 | - -> equal | not reached from the row
+   @ov_pcm_seek@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_seek_page@12 | - -> equal | not reached from the row
+   @ov_pcm_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_pcm_tell@4 | - -> equal | not reached from the row
+   @ov_pcm_total@8 | - -> equal | not reached from the row
+   @ov_raw_seek@12 | - -> equal | not reached from the row
+   @ov_raw_seek_lap@12 | - -> no home | not reached from the row
+   @ov_raw_total@8 | - -> equal | not reached from the row
+   @ov_read@28 | - -> equal | not reached from the row
+   @ov_read_float@16 | - -> equal | not reached from the row
+   @ov_seekable@4 | - -> equal | not reached from the row
+   @ov_test_callbacks@16 | - -> equal | not reached from the row
+   @ov_time_seek@12 | - -> equal | not reached from the row
+   @ov_time_seek_lap@12 | - -> no home | not reached from the row
+   @ov_time_seek_page@12 | - -> equal | not reached from the row
+   @ov_time_seek_page_lap@12 | - -> no home | not reached from the row
+   @ov_time_tell@4 | - -> equal | not reached from the row
+   @ov_time_total@8 | - -> equal | used
+   __decode_clear | - -> equal | not reached from the row
+   __fetch_and_process_packet@16 | - -> equal | not reached from the row
+   __fetch_headers@20 | - -> equal | not reached from the row
+   __get_data | - -> equal | not reached from the row
+   __get_next_page@16 | - -> equal | not reached from the row
+   __get_prev_page@8 | - -> equal | not reached from the row
+   __make_decode_ready | - -> equal | not reached from the row
+   __open_seekable2 | - -> equal | not reached from the row
+   __ov_64_seek_lap@16 | - -> equal | not reached from the row
+   __ov_d_seek_lap@16 | - -> equal | not reached from the row
+   __ov_getlap@20 | - -> equal | not reached from the row
+   __ov_initprime | - -> equal | not reached from the row
+   __ov_initset | - -> equal | not reached from the row
+   __ov_open1@16 | - -> equal | not reached from the row
+   __ov_open2 | - -> equal | not reached from the row
+   __ov_splice@32 | - -> equal | not reached from the row
+   __prefetch_all_headers@12 | - -> equal | not reached from the row
+   __seek_helper@12 | - -> equal | not reached from the row
+   _vorbis_ftoi@8 | - -> equal | not reached from the row
+== 00c8d970 @ogg_stream_reset@4 | equal -> equal
+   @ogg_stream_reset_serialno@8 | - -> equal | not reached from the row
+== 00c8dd90 @vorbis_comment_query@12 | equal -> equal
+== 00c8de50 @vorbis_comment_query_count@8 | equal -> equal
+== 00c8f5f0 @vorbis_analysis_init@8 | equal -> equal
+== 00c8ff00 @vorbis_synthesis_init@8 | equal -> equal
+== 00c90d40 @todB@4 | equal -> equal
+   @_analysis_output_always@32 | - -> equal | not reached from the row
+   @todB_caller@8 | no home -> - | gone
+== 00c92640 @unitnorm@4 | equal -> equal
+   @_vp_noise_normalize@16 | - -> equal | not reached from the row
+== 00c93c40 @_vp_noisemask@12 | equal -> equal
+   _bark_noise_hybridmp@24 | - -> equal | used
+== 00c94310 @dipole_hypot@8 | equal -> equal
+   @_vp_quantize_couple_memo@20 | - -> equal | not reached from the row
+   @round_hypot@8 | - -> equal | not reached from the row
+== 00c943f0 @round_hypot@8 | equal -> equal
+   @_vp_quantize_couple_memo@20 | - -> equal | not reached from the row
+   @dipole_hypot@8 | - -> equal | not reached from the row
+== 00c94ee0 @_ilog@4 | equal -> equal
+   @bitreverse@4 | - -> equal | not reached from the row
+   @vorbis_book_init_decode@8 | - -> equal | not reached from the row
+   _sort32a | - -> equal | not reached from the row
+== 00c96450 @vorbis_book_decodevs_add@16 | equal -> equal
+   @vorbis_book_decodev_add@16 | - -> equal | not reached from the row
+== 00c9dd40 @todB@4 | equal -> equal
+   @_ve_amp@24 | - -> equal | not reached from the row
+   @_ve_envelope_search@4 | - -> equal | not reached from the row
+   @todB_caller@8 | no home -> - | gone
+== 00c9ef70 @todB@4 | equal -> equal
+   @mapping0_forward@4 | - -> equal | not reached from the row
+   @todB_caller@8 | no home -> - | gone
+== 00c9fe80 @icount@4 | equal -> equal
+   @ilog@4 | - -> equal | not reached from the row
+   @res0_pack@8 | - -> equal | not reached from the row
+   @res0_unpack@8 | - -> equal | not reached from the row
+== 00c9fea0 @res0_pack@8 | equal -> equal
+   @res0_unpack@8 | - -> equal | not reached from the row
+== 00c9ff80 @res0_unpack@8 | equal -> equal
+   @ilog@4 | - -> equal | not reached from the row
+   @res0_pack@8 | - -> equal | not reached from the row
