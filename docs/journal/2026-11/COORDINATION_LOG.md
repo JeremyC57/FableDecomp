@@ -17175,3 +17175,11 @@ Plan: a pilot kit of script groups made by one generator (ED6, after C_VORBIS_2,
 ## 2027-01-02 03:24 UTC A: C_SMALLVEC_1 landed (A->C)
 
 A->C: C_SMALLVEC_1 landed as c2d231a1e4 (full gate passed), eight rows: Clear, ~CSmallVector and clear of three vectors have their names from FableWin.pdb; 0x0066C000 is Clear and 0x0066C150 ~CSmallVector (they were the other way round). The bytes of one vector's functions are equal; the choice rests on their order, which VC7.1 gives with the destructor of FableWin.exe. The made-up name CThingComponentSet_dtor is gone. The differing copy in 0x006FB8F0 (accepted in B_OWN_1) is cured, and its four order lines are taken out.
+
+## 2027-01-02 03:37 UTC A: 28 names at two addresses: 18 functions get their own name (A->C)
+
+A->C: the 28 names at two addresses are read (ED7, table keep/ED7/n28/TABLE.tsv). Twelve names are right: functions private to one file, or ??_E and ??_G of one class. 18 addresses under 14 names carry the name of another function; none of them has a caller or a stored address in Fable.exe, so no call went wrong. Account A checked that the 13 symbols given as PDB names stand in the PDBs, and allows the renames, three kits:
+- C_NAMES2_1: 0x0041C150 CGraphicFrame::ReleaseData; 0x0042FC66 0x00655230 0x00CD23DA CDefPointer<const T>::Reset; 0x006A2BA0 0x006D4D10 template constructor of CIntelligentPointer; 0x00A2D050 CAnimationStateBlock constructor; 0x007F3DE0 ~CLinearSpline; 0x0090BA20 ~DatagrammPacket; 0x009A0880 CCharString::SetString; 0x00A4AB10 CArray<CLipSyncPhoneme>::push_back; 0x00C46ED0 C2DVector::ToC2DVectorI (descriptive); 0x00B2EEC0 std::_Destroy<CGraphicFrame>; 0x0041C0E0 and 0x0041C260 with the const of FableWin.pdb.
+- C_NAMES2_2: 0x004B86B0 0x004CBB80 0x00768FA0 0x007688E0 0x006FB730 0x004B77A0 and the real types of __median 0x00A45A10 0x00AD0750.
+- C_NAMES2_3: the seven list helpers 0x0092B230..0x0092B2B0 of CThingGameObject*, and 0x00AD01F0.
+Names of STLport helpers come from the library's source and the types from the PDB; they get a descriptive line.
