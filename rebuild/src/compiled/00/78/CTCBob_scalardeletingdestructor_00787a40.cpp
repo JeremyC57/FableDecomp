@@ -1,17 +1,6 @@
-class CTCBase {
-public:
-    virtual ~CTCBase();   // 0x00686830
-};
-class CTCBob { public:
-    void* vftable;
-};
-
-void operator delete(void*);
-
-void* __fastcall CTCBob_scalar_deleting_destructor(CTCBob* bob, int edx_unused, unsigned int flags)
-{
-    ((CTCBase*)(bob))->CTCBase::~CTCBase();
-    if (flags & 1)
-        operator delete(bob);
-    return bob;
-}
+// CTCBob::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
+//   then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCBob@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00787A40, 30 bytes; slot 0 of the class table of CTCBob.
+// TU: VC7.1 writes the function beside the class table. The file of 0x00787750 stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/78/CTCBob_CTCBob_00787750.cpp"

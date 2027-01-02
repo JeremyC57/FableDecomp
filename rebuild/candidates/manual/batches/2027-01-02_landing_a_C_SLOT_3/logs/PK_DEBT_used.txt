@@ -1,0 +1,3 @@
+009f1540 pk debt (EXTRA_RULES 2026-11-24): ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@K@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@K@std@@@1@@Z @ 0057932f object-identical to landed 009f0320's copy
+009f1540 pk debt (EXTRA_RULES 2026-11-24): ??0?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ @ 00579b0a object-identical to landed 009f0320's copy
+00bba240 pk debt (EXTRA_RULES 2026-11-24): ??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z @ 0042ab58 object-identical to landed 0053dcd0's copy

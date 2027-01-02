@@ -1,0 +1,10 @@
+# leaf ??_GCTCTrapBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRetailAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CRetailAllocProxy@@QAE@ABUCRetailAllocator@@PAX@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CRetailVectorBase@@QAE@ABUCRetailAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CRetailVector@@QAE@ABUCRetailAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CDefPointerTrapDef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	004b6830	b,c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	0078918d	b	strong	94	94	n	n	??0CTCTrapBase@@QAE@AAVCThing@@@Z

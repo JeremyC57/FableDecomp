@@ -1,17 +1,6 @@
-class CTCBase {
-public:
-    virtual ~CTCBase();   // 0x00686830
-};
-struct CTCRockTrollShield {
-    void* vftable;
-};
-
-void operator delete(void*);
-
-void* __fastcall CTCRockTrollShield_scalar_deleting_destructor(CTCRockTrollShield* shield, int edx_unused, unsigned int flags)
-{
-    ((CTCBase*)(shield))->CTCBase::~CTCBase();
-    if (flags & 1)
-        operator delete(shield);
-    return shield;
-}
+// CTCRockTrollShield::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
+//   then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCRockTrollShield@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007AF870, 30 bytes; slot 0 of the class table of CTCRockTrollShield.
+// TU: VC7.1 writes the function beside the class table. The file of 0x007AEE10 stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/7a/CTCRockTrollShield_CTCRockTrollShield_007aee10.cpp"

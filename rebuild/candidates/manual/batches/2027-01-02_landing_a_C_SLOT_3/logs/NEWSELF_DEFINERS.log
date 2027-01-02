@@ -1,0 +1,39 @@
+orphan check: 35 symbols to census (--symbols)
+orphan check: 35369 landed candidate objects
+orphan check: preprocessor cache 39718 hits, 21 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35351 hits (4370 of them thin rows read from their unit), 18 compiled ($S/orphan_cache)
+  ??_GC3DAnimFileHelpersChunk@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GC3DAnimFileMovementVectorChunk@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GC3DAnimFileObjectChunk@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GC3DAnimFileTimingEventChunk@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GC3DMeshFileHelpersChunk@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GC3DMeshFileMaterialListChunk@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCodeSectionManager@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_AddFoodToTable@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCCreatureAction_CastWillRaiseDeadSpell@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_PutDownTankard@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCCreatureAction_StopEatingAtTable@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCEngineInternalPrimitiveParticleDecalGroup@@UAEPAXI@Z: 4 landed objects define or reference it, 4 not cleared
+  ??_GCMessageOnSetThingOwner@NTCMessages@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCTCAICreatureWillPowerIndicator@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCAIScratchpad@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCTCAtmosPlayer@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCBob@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCCreatureGeneratorCreator@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCDiggingSpot@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCElectrocuteOnTouch@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCFadeOutAndIn@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCFireheartMinigame@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCInfoDisplay@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCMeleeTrap@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCMoneyReceiver@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCRockTrollShield@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCTavern@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCTimeAppearanceFade@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCTrapBase@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCWallMount@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Copy@CSkeletalMorphDef@@UAEXPBVCDefClassBase@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?GetSizeofClass@CFishingDef@@UAEKXZ: 3 landed objects define or reference it, 3 not cleared
+  ?GetSizeofClass@CReplaceableMeshDef@@UAEKXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Release@CEngine@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?StartStaticMapUpdatePass@CEngine@@UAEXABVCWideString@@JABVCStaticMapGenerationVisibiilityInfo@@ABV?$CArray@VCCharString@@@@@Z: 3 landed objects define or reference it, 3 not cleared

@@ -1,11 +1,14 @@
+// Behaviour test for 0x004E3E69 CReplaceableMeshDef::GetSizeofClass(). It runs the row's own object.
 #include <cstdio>
-int __fastcall CReplaceableMeshDef_GetSizeofClass()
-{
-    return 52;
-}
+#include <cstdlib>
+#include <cstring>
+#pragma comment(linker, "/alternatename:@target@4=?GetSizeofClass@CReplaceableMeshDef@@UAEKXZ")
+// Every other function the object names must not be called.
+extern "C" void not_called() { std::printf("unexpected call\n"); std::exit(9); }
+extern "C" unsigned long __fastcall target(void* self);
 int main()
 {
-    if (CReplaceableMeshDef_GetSizeofClass() == 52) { std::printf("AUTO_TINY_004e3e69_TEST PASS\n"); return 0; }
-    std::printf("AUTO_TINY_004e3e69_TEST FAIL\n");
-    return 1;
+    int ok = target(0) == 52 && target((void*)0x1234) == 52;      // the object is not read
+    std::printf(ok ? "AUTO_TINY_004e3e69_TEST PASS\n" : "004e3e69_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

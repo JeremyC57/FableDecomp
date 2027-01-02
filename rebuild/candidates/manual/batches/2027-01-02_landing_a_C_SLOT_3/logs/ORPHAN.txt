@@ -1,0 +1,38 @@
+orphan check: 33 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13099 live self addresses added)
+orphan check: 33 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?C3DAnimFileHelpersChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileHelpersChunk@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C3DAnimFileMovementVectorChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileMovementVectorChunk@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C3DAnimFileObjectChunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C3DAnimFileTimingEventChunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C3DMeshFileHelpersChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileHelpersChunk@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?C3DMeshFileMaterialListChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileMaterialListChunk@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCodeSectionManager_ScalarDeletingDestructor@@YIPAXPAVCCodeSectionManager@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_AddFoodToTable_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_AddFoodToTable@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_CastWillRaiseDeadSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastWillRaiseDeadSpell@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PutDownTankard_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PutDownTankard@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_StopEatingAtTable_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_StopEatingAtTable@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveParticleDecalGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveParticleDecalGroup@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngine_Release@@YIXPAUCEngine_Deletable@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngine_StartStaticMapUpdatePass@@YGXHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CFishingDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CMessageOnSetThingOwner_scalar_deleting_destructor@@YIPAXPAUCMessageOnSetThingOwner@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CReplaceableMeshDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CSkeletalMorphDef_Copy@@YIXPAVCSkeletalMorphDef@@PAXPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCAICreatureWillPowerIndicator_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCAtmosPlayer_scalar_deleting_destructor@@YIPAXPAUCTCAtmosPlayer@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCBob_scalar_deleting_destructor@@YIPAXPAVCTCBob@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureGeneratorCreator_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDiggingSpot_scalar_deleting_destructor@@YIPAXPAVCTCDiggingSpot@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCElectrocuteOnTouch_scalar_deleting_destructor@@YIPAXPAVCTCElectrocuteOnTouch@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCFireheartMinigame_scalar_deleting_destructor@@YIPAXPAVCTCFireheartMinigame@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInfoDisplay_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCMeleeTrap_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCMoneyReceiver_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCRockTrollShield_scalar_deleting_destructor@@YIPAXPAUCTCRockTrollShield@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTavern_scalar_deleting_destructor@@YIPAXPAVCTCTavern@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTimeAppearanceFade_scalar_deleting_destructor@@YIPAXPAUCTCTimeAppearanceFade@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTrapBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWallMount_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared

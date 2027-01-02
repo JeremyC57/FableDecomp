@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_PutDownTankard@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PutDownThingAtTable@@UAE@XZ
+EQ	EQ	00947be0	b	strong	61	61	n	n	??0CCreatureAction_PutDownTankard@@QAE@AAVCThingCreatureBase@@@Z

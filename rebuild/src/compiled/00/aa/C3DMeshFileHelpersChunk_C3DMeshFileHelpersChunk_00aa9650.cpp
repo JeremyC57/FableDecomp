@@ -16,7 +16,7 @@ class CCharString;
 class CChunkedFileChunk;
 
 class C3DMeshFileHelpersChunk : public CChunkedFileSuperChunk { public:
-    virtual ~C3DMeshFileHelpersChunk();                                                        // slot 0  0x00AAB110
+    // slot 0: the implicit destructor, 0x00AAB110
     virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAACD0
     virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AA9670
 public:

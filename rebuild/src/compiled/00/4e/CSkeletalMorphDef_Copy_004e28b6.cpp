@@ -1,20 +1,20 @@
-// CSkeletalMorphDef::Copy 0x004e28b6
-// NF48 (round 7): the +0x28 member is Ego_r.pdb CSkeletalMorphDef::SkeletalMorphs, the shared CArray<CDefString> (engine/CArray.h, a
-// public STLport 4.6.2 std::vector<CDefString>; was the stand-in Sub::Copy); FABLE_RETAIL_STLP_VECTOR_ASSIGN declares
-// vector<CDefString>::operator= (0x0046078C) out of line, which CArray's implicit operator= calls.
-#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
-#include "engine/CArray.h"
-class CDefString;
+// CSkeletalMorphDef::Copy(const CDefClassBase* other) -- copies the base and the list SkeletalMorphs of another CSkeletalMorphDef
+// Leaf: ?Copy@CSkeletalMorphDef@@UAEXPBVCDefClassBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E28B6, 31 bytes, compiled for size.
+// Name: Ego_r.pdb and FableWin.pdb; the slot of the class table that the landed constructor 0x004E2895 stores.
+// Callees: CDefClassBase::operator= 0x00431F10 and vector<CDefString>::operator= 0x0046078C, both out of line.
+// Shape: the two assignments stand in Copy itself. Written as `*this = *other` the compiler makes an assignment of the class and only jumps to it (5 bytes), as in
+//   the rows of the classes that have such a function in Fable.exe (0x004DFFBE).
+#define FABLE_RETAIL_CSKELETALMORPHDEF_VIRTUAL_DECLS
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
-
-class CSkeletalMorphDef { public:
-    char pad[0x28];
-    CArray<CDefString> SkeletalMorphs;   // +0x28 (Ego_r.pdb CSkeletalMorphDef::SkeletalMorphs)
-};
-
-void __fastcall CSkeletalMorphDef_Copy(CSkeletalMorphDef* self, void* edx, const char* src)
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#include "fable_string.h"
+#include "engine/CSkeletalMorphDef.h"
+#pragma optimize("s",on)
+void CSkeletalMorphDef::Copy(const CDefClassBase* other)
 {
-    ((CDefClassBase*)self)->operator=(*(const CDefClassBase*)(src));
-    self->SkeletalMorphs = ((const CSkeletalMorphDef*)src)->SkeletalMorphs;
+    CDefClassBase::operator=(*other);
+    SkeletalMorphs = static_cast<const CSkeletalMorphDef*>(other)->SkeletalMorphs;
 }

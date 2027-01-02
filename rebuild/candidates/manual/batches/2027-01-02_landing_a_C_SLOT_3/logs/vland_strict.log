@@ -1,0 +1,26 @@
+addr       parity           behav  name
+004de912   MATCH            PASS   GetSizeofClass
+007e8350   WARN STANDIN_LEAF ??_GCMessageOnSetThingOwner@NTCMessages@@UAEPAXI@Z (catalog NTCMessages::CMessageOnSetThingOwner::`scalar_deleting_destructor'; names another function)
+007e8350   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bba240   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveParticleDecalGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitiveParticleDecalGroup::`scalar_deleting_destructor'; names another function)
+00bba240   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  004de912 MATCH CFishingDef::?GetSizeofClass@CFishingDef@@UAEKXZ
+  007e8350 RELOCATION_MATCH NTCMessages::CMessageOnSetThingOwner::??_GCMessageOnSetThingOwner@NTCMessages@@UAEPAXI@Z
+  00bba240 RELOCATION_MATCH CEngineInternalPrimitiveParticleDecalGroup::??_GCEngineInternalPrimitiveParticleDecalGroup@@UAEPAXI@Z
+addr       parity           behav  name
+004e3e69   MATCH            PASS   GetSizeofClass
+00b23990   MATCH            PASS   Release
+
+WINS: 2
+  004e3e69 MATCH CReplaceableMeshDef::?GetSizeofClass@CReplaceableMeshDef@@UAEKXZ
+  00b23990 MATCH CEngine::?Release@CEngine@@UAEXXZ
+addr       parity           behav  name
+006c4430   WARN STANDIN_LEAF ??_GCTCFadeOutAndIn@@UAEPAXI@Z (catalog CTCFadeOutAndIn::`scalar_deleting_destructor'; names another function)
+006c4430   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b23d80   MATCH            PASS   StartStaticMapUpdatePass
+
+WINS: 2
+  006c4430 RELOCATION_MATCH CTCFadeOutAndIn::??_GCTCFadeOutAndIn@@UAEPAXI@Z
+  00b23d80 MATCH CEngine::?StartStaticMapUpdatePass@CEngine@@UAEXABVCWideString@@JABVCStaticMapGenerationVisibiilityInfo@@ABV?$CArray@VCCharString@@@@@Z

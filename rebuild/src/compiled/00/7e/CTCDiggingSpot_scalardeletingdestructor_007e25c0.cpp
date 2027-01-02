@@ -1,17 +1,6 @@
-class CTCBase {
-public:
-    virtual ~CTCBase();   // 0x00686830
-};
-class CTCDiggingSpot { public:
-    void* vftable;
-};
-
-void operator delete(void*);
-
-void* __fastcall CTCDiggingSpot_scalar_deleting_destructor(CTCDiggingSpot* spot, int edx_unused, unsigned int flags)
-{
-    ((CTCBase*)(spot))->CTCBase::~CTCBase();
-    if (flags & 1)
-        operator delete(spot);
-    return spot;
-}
+// CTCDiggingSpot::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
+//   then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCDiggingSpot@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007E25C0, 30 bytes; slot 0 of the class table of CTCDiggingSpot.
+// TU: VC7.1 writes the function beside the class table. The file of 0x007E2500 stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/7e/CTCDiggingSpot_CTCDiggingSpot_007e2500.cpp"

@@ -1,11 +1,6 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x007891F8 now binds its PDB spelling ??1CTCTrapBase@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCTrapBase_Destruct@@YIXPAX@Z.
-class CTCTrapBase { public: virtual ~CTCTrapBase(); };
-void* __fastcall CTCTrapBase_ScalarDeletingDestructor(void* trap, int, unsigned int flags)
-{
-    reinterpret_cast<CTCTrapBase*>(trap)->CTCTrapBase::~CTCTrapBase();
-    if (flags & 1)
-        operator delete(trap);
-    return trap;
-}
+// CTCTrapBase::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the class, 0x007891F8;
+//   then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCTrapBase@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007894B7, 28 bytes; slot 0 of the class table of CTCTrapBase.
+// TU: VC7.1 writes the function beside the class table. The file of 0x0078918D stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/78/CTCTrapBase_CTCTrapBase_0078918d.cpp"

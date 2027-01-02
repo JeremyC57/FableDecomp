@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_StopEatingAtTable@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PutDownThingAtTable@@UAE@XZ
+EQ	EQ	0096c820	b	strong	61	61	n	n	??0CCreatureAction_StopEatingAtTable@@QAE@AAVCThingCreatureBase@@@Z

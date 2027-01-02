@@ -1,0 +1,38 @@
+moves 35 expected 35
+
+MOVE	004d87fc	agree_unverified	->	agree_pdb	1	??_GCTCMoneyReceiver@@UAEPAXI@Z
+MOVE	004de912	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CFishingDef@@UAEKXZ
+MOVE	004e28b6	rtti_identified	->	agree_pdb	1	?Copy@CSkeletalMorphDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	004e3e69	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CReplaceableMeshDef@@UAEKXZ
+MOVE	006c4430	agree_unverified	->	agree_pdb	1	??_GCTCFadeOutAndIn@@UAEPAXI@Z
+MOVE	00778860	agree_unverified	->	agree_pdb	1	??_GCTCTimeAppearanceFade@@UAEPAXI@Z
+MOVE	00787a40	agree_unverified	->	agree_pdb	1	??_GCTCBob@@UAEPAXI@Z
+MOVE	007894b7	agree_unverified	->	agree_pdb	1	??_GCTCTrapBase@@UAEPAXI@Z
+MOVE	007894d3	agree_unverified	->	agree_pdb	1	??_GCTCMeleeTrap@@UAEPAXI@Z
+MOVE	007ada80	agree_unverified	->	agree_pdb	1	??_GCTCAIScratchpad@@UAEPAXI@Z
+MOVE	007af870	agree_unverified	->	agree_pdb	1	??_GCTCRockTrollShield@@UAEPAXI@Z
+MOVE	007bad00	agree_unverified	->	agree_pdb	1	??_GCTCTavern@@UAEPAXI@Z
+MOVE	007c9eb0	agree_unverified	->	agree_pdb	1	??_GCTCCreatureGeneratorCreator@@UAEPAXI@Z
+MOVE	007df2e0	agree_unverified	->	agree_pdb	1	??_GCTCWallMount@@UAEPAXI@Z
+MOVE	007e1180	agree_unverified	->	agree_pdb	1	??_GCTCAICreatureWillPowerIndicator@@UAEPAXI@Z
+MOVE	007e1c30	agree_unverified	->	agree_pdb	1	??_GCTCInfoDisplay@@UAEPAXI@Z
+MOVE	007e25c0	agree_unverified	->	agree_pdb	1	??_GCTCDiggingSpot@@UAEPAXI@Z
+MOVE	007e2710	agree_unverified	->	agree_pdb	1	??_GCTCElectrocuteOnTouch@@UAEPAXI@Z
+MOVE	007e37a0	agree_unverified	->	agree_pdb	1	??_GCTCAtmosPlayer@@UAEPAXI@Z
+MOVE	007e7eb0	agree_unverified	->	agree_pdb	1	??_GCTCFireheartMinigame@@UAEPAXI@Z
+MOVE	007e8350	agree_unverified	->	agree_pdb	1	??_GCMessageOnSetThingOwner@NTCMessages@@UAEPAXI@Z
+MOVE	008bdfc0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_CastWillRaiseDeadSpell@@UAEPAXI@Z
+MOVE	00923b90	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_AddFoodToTable@@UAEPAXI@Z
+MOVE	0094b380	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PutDownTankard@@UAEPAXI@Z
+MOVE	0096d4b0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_StopEatingAtTable@@UAEPAXI@Z
+MOVE	009f1540	rtti_identified	->	agree_pdb	1	??_GCCodeSectionManager@@UAEPAXI@Z
+MOVE	00aab110	rtti_identified	->	agree_pdb	1	??_GC3DMeshFileHelpersChunk@@UAEPAXI@Z
+MOVE	00aaee70	rtti_identified	->	agree_pdb	1	??_GC3DAnimFileHelpersChunk@@UAEPAXI@Z
+MOVE	00aaeeb0	rtti_identified	->	agree_pdb	1	??_GC3DAnimFileMovementVectorChunk@@UAEPAXI@Z
+MOVE	00aaeed0	rtti_identified	->	agree_pdb	1	??_GC3DAnimFileTimingEventChunk@@UAEPAXI@Z
+MOVE	00ab0a10	rtti_identified	->	agree_pdb	1	??_GC3DAnimFileObjectChunk@@UAEPAXI@Z
+MOVE	00ac1900	rtti_identified	->	agree_pdb	1	??_GC3DMeshFileMaterialListChunk@@UAEPAXI@Z
+MOVE	00b23990	rtti_identified	->	agree_pdb	1	?Release@CEngine@@UAEXXZ
+MOVE	00b23d80	rtti_identified	->	agree_pdb	1	?StartStaticMapUpdatePass@CEngine@@UAEXABVCWideString@@JABVCStaticMapGenerationVisibiilityInfo@@ABV?$CArray@VCCharString@@@@@Z
+MOVE	00bba240	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveParticleDecalGroup@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

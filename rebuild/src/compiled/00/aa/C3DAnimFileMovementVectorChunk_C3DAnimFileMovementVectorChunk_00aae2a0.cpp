@@ -20,7 +20,7 @@ class CDataInputStream;
 class CDataOutputStream;
 
 class C3DAnimFileMovementVectorChunk : public CChunkedFileSuperChunk { public:
-    virtual ~C3DAnimFileMovementVectorChunk();                                                 // slot 0  0x00AAEEB0
+    // slot 0: the implicit destructor, 0x00AAEEB0
     virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAEE90
     virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AAE0F0
     virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AAE2C0

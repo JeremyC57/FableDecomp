@@ -1,55 +1,40 @@
+// Behaviour test for 0x007E8350 NTCMessages::CMessageOnSetThingOwner::`scalar deleting destructor'(unsigned int flags). It runs the row's own object.
 #include <cstdio>
-
-struct CMessageOnSetThingOwner {
-    void* vftable;
-    int destroyed;
-};
-
-static int g_freed = 0;
-static CMessageOnSetThingOwner* g_last_dtor = 0;
-
-void __fastcall CMessageOnSetThingOwner_dtor(CMessageOnSetThingOwner* message)
-{
-    g_last_dtor = message;
-    message->destroyed = 1;
-}
-
-void operator delete(void* p)
-{
-    g_freed = 1;
-    (void)p;
-}
-
-void* __fastcall CMessageOnSetThingOwner_scalar_deleting_destructor(CMessageOnSetThingOwner* message, int edx_unused, unsigned int flags)
-{
-    CMessageOnSetThingOwner_dtor(message);
-    if (flags & 1)
-        operator delete(message);
-    return message;
-}
-
+#include <cstdlib>
+#include <cstring>
+#pragma comment(linker, "/alternatename:@target@12=??_GCMessageOnSetThingOwner@NTCMessages@@UAEPAXI@Z")
+#pragma comment(linker, "/alternatename:_own_table=??_7CMessageOnSetThingOwner@NTCMessages@@6B@")
+#pragma comment(linker, "/alternatename:_own_delete=??_GCMessageOnSetThingOwner@NTCMessages@@UAEPAXI@Z")
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@dtor_a@4")
+// Every other function the object names must not be called.
+extern "C" void not_called() { std::printf("unexpected call\n"); std::exit(9); }
+#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=_not_called")
+#pragma comment(linker, "/alternatename:??_ECMessageBase@NTCMessages@@UAEPAXI@Z=_not_called")
+#pragma comment(linker, "/alternatename:??_ECMessageOnSetThingOwner@NTCMessages@@UAEPAXI@Z=_not_called")
+#pragma comment(linker, "/alternatename:?GetType@CMessageBase@NTCMessages@@UBEKXZ=_not_called")
+#pragma comment(linker, "/alternatename:?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ=_not_called")
+static struct Call { char who; void* self; } gCalls[8]; static int gN;
+static void note(char who, void* self) { if (gN < 8) { gCalls[gN].who = who; gCalls[gN].self = self; } ++gN; }
+extern "C" void __fastcall dtor_a(void* self) { note('a', self); }        // ??1CBaseClass@@UAE@XZ
+void operator delete(void* p) { note('f', p); }
+extern "C" void* own_table[]; extern "C" void own_delete();          // the class table in the row's object, and its deleting destructor 0x007E8350
+extern "C" void* __fastcall target(void* self, int, unsigned int flags);
 int main()
 {
-    CMessageOnSetThingOwner a;
-    a.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r = CMessageOnSetThingOwner_scalar_deleting_destructor(&a, 0, 0);
-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
-        std::printf("FAIL no-free path\n");
-        return 1;
+    // the destructors run first, each once, in the order of Fable.exe; bit 0 alone decides about the free
+    static const unsigned int kFlags[] = { 0, 1, 2, 3, 0x100, 0x101, 0xFFFFFFFEu, 0xFFFFFFFFu };
+    static const struct { char who; int offset; } kOrder[] = { { 'a', 0 } };
+    int ok = 1; const int n = sizeof kOrder / sizeof kOrder[0];
+    for (int i = 0; i < 8; ++i) {
+        unsigned char obj[256], was[256];
+        std::memset(obj, 0x5A + i, sizeof obj); std::memcpy(was, obj, sizeof obj);
+        std::memset(gCalls, 0, sizeof gCalls); gN = 0;
+        void* r = target(obj, 0x1234, kFlags[i]);
+        ok &= r == obj && std::memcmp(obj, was, sizeof obj) == 0 && gN == n + (int)(kFlags[i] & 1);
+        for (int k = 0; k < n; ++k) ok &= gCalls[k].who == kOrder[k].who && gCalls[k].self == obj + kOrder[k].offset;
+        if (kFlags[i] & 1) ok &= gCalls[n].who == 'f' && gCalls[n].self == obj;
     }
-
-    CMessageOnSetThingOwner b;
-    b.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r2 = CMessageOnSetThingOwner_scalar_deleting_destructor(&b, 0, 1);
-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
-        std::printf("FAIL free path\n");
-        return 1;
-    }
-
-    std::printf("CLandscapeBackgroundPatch_007e8350_TEST PASS\n");
-    return 0;
+    ok &= own_table[0] == (void*)own_delete;            // slot 0 of the class table leads to this function
+    std::printf(ok ? "CLandscapeBackgroundPatch_007e8350_TEST PASS\n" : "007e8350_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

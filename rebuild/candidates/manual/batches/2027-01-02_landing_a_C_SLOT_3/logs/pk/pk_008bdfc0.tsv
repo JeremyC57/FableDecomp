@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_CastWillRaiseDeadSpell@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??0CCreatureAction_CastWillRaiseDeadSpell@@QAE@ABV0@@Z
+EQ	EQ	008be790	c	strong	83	83	n	n	?Clone@CCreatureAction_CastWillRaiseDeadSpell@@UBEPAVCCreatureActionBase@@XZ
