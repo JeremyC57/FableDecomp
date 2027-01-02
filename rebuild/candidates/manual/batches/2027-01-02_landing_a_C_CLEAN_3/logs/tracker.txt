@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	0042fc66	catalog_standin	->	agree_pdb	1	?Reset@?$CDefPointer@$$CBVCFrontEndDef@@@@QAEXPBVCFrontEndDef@@@Z
+MOVE	004cbbb0	standin	->	agree_descriptive	1	??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABU01@@Z
+MOVE	00655230	catalog_standin	->	agree_pdb	1	?Reset@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXPBVCMeleeCombatAbilityDef@@@Z
+MOVE	00cd23da	catalog_standin	->	agree_pdb	1	?Reset@?$CDefPointer@$$CBVCScriptDef@@@@QAEXPBVCScriptDef@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

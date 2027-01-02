@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/4c/stdpairCIntelligentPointerCThingCUnprovenDword004cbbb0_pair_004cbbb0_test.cpp: new local class Pointer (no shared header)

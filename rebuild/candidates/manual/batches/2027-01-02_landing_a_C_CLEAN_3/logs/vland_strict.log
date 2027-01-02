@@ -1,0 +1,23 @@
+addr       parity           behav  name
+004cbbb0   RELOCATION_MATCH PASS   pair
+01212ef3   RELOCATION_MATCH PASS   Unwind@01212ef3
+01216318   RELOCATION_MATCH PASS   Unwind@01216318
+
+WINS: 3
+  004cbbb0 RELOCATION_MATCH std::pair<CIntelligentPointer<CThing>,CTCBase*>::??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABU01@@Z
+  01212ef3 RELOCATION_MATCH _global::??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z
+  01216318 RELOCATION_MATCH _global::??1CSalOutputMM@@UAE@XZ
+addr       parity           behav  name
+01212ee0   RELOCATION_MATCH PASS   Unwind@01212ee0
+01213050   RELOCATION_MATCH PASS   Unwind@01213050
+
+WINS: 2
+  01212ee0 RELOCATION_MATCH _global::??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z
+  01213050 RELOCATION_MATCH _global::?ForEach@?$PKCTRList@UCCodaPlayback@@@@UAEXPAX@Z
+addr       parity           behav  name
+01212eeb   RELOCATION_MATCH PASS   Unwind@01212eeb
+01213690   RELOCATION_MATCH PASS   Unwind@01213690
+
+WINS: 2
+  01212eeb RELOCATION_MATCH _global::??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z
+  01213690 RELOCATION_MATCH _global::?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z

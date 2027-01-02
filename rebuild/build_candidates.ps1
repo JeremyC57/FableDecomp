@@ -260765,7 +260765,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042fc66'
-        Module = '_global'
+        Module = 'CDefPointer<const CFrontEndDef>'
         Source = '00/42/CIVCountedPointerT_Attach_0042fc66.cpp'
         TestSource = '00/42/CIVCountedPointerT_Attach_0042fc66_test.cpp'
         PassPattern = '0042fc66_TEST PASS'
@@ -284462,7 +284462,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00655230'
-        Module = '_global'
+        Module = 'CDefPointer<const CMeleeCombatAbilityDef>'
         Source = '00/65/CIVCountedPointerN3DPrimitiveCTriangleList_Attach_00655230.cpp'
         TestSource = '00/65/CIVCountedPointerN3DPrimitiveCTriangleList_Attach_00655230_test.cpp'
         PassPattern = '00655230_TEST PASS'
@@ -284668,7 +284668,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd23da'
-        Module = '_global'
+        Module = 'CDefPointer<const CScriptDef>'
         Source = '00/cd/CIVCountedPointerN3DPrimitiveCTriangleList_Attach_00cd23da.cpp'
         TestSource = '00/cd/CIVCountedPointerN3DPrimitiveCTriangleList_Attach_00cd23da_test.cpp'
         PassPattern = '00cd23da_TEST PASS'
@@ -336066,7 +336066,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004cbbb0'
-        Module = 'std::pair<CIntelligentPointer<CThing>, CUnprovenDword_004cbbb0>'
+        Module = 'std::pair<CIntelligentPointer<CThing>,CTCBase*>'
         Source = '00/4c/stdpairCIntelligentPointerCThingCUnprovenDword004cbbb0_pair_004cbbb0.cpp'
         TestSource = '00/4c/stdpairCIntelligentPointerCThingCUnprovenDword004cbbb0_pair_004cbbb0_test.cpp'
         PassPattern = '004cbbb0_TEST PASS'
