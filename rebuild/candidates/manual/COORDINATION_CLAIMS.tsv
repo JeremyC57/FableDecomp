@@ -6905,3 +6905,5 @@ date	account	item	kind	status	note
 2027-01-02	A	006773f0,006bc290,0074c5f0,0077ce00,007b1f10,007b5740,007b7d20,007d0070,007d0a40,007e81b0,00676be0,00676ad0	naming	claimed	C_USED_4 (ED7): Transfer of ten definition classes on the shared headers; real name of 0x00676AD0
 2027-01-02	A	0043a570,00443e20,00444f20,004405d0,00440650,00440cb0,00440d40	naming	landed	C_CLEAN_2 (ED7), f5361ab837
 2027-01-02	A	00c8bf90,00c8c240,00ca36e0	naming	claimed	C_VORBIS_1 (ED6): _ov_splice and the rest of vorbisfile.c in one unit; floor0_inverse2 joins the unit of floor0_map_lazy_init
+2027-01-02	A	00c8bb20,00c8b770,00c8c730	naming	claimed	C_VORBIS_1 (ED6): vorbisfile.c in one unit, the other rows thin rows of it
+2027-01-02	A	0044c160,0044f6a0,00a7bf70,00a7daf0,0066c000,0066c150	naming	claimed	C_SMALLVEC_1 (ED7): real names of CSmallVector members from FableWin.pdb
