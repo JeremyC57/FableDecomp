@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+004405d0.obj : error LNK2005: "public: virtual __thiscall CPlayerGui::~CPlayerGui(void)" (??1CPlayerGui@@UAE@XZ) already defined in 0043a570.obj
+00440650.obj : error LNK2005: "public: virtual __thiscall CPlayerGui::~CPlayerGui(void)" (??1CPlayerGui@@UAE@XZ) already defined in 0043a570.obj
+00440cb0.obj : error LNK2005: "public: virtual __thiscall CPlayerGui::~CPlayerGui(void)" (??1CPlayerGui@@UAE@XZ) already defined in 0043a570.obj
+00440d40.obj : error LNK2005: "public: virtual __thiscall CPlayerGui::~CPlayerGui(void)" (??1CPlayerGui@@UAE@XZ) already defined in 0043a570.obj
+00444f20.obj : error LNK2005: "public: virtual __thiscall CPlayerGui::~CPlayerGui(void)" (??1CPlayerGui@@UAE@XZ) already defined in 0043a570.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_CLEAN_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

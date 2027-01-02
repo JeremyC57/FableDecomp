@@ -1,0 +1,24 @@
+addr       parity           behav  name
+0043a570   RELOCATION_MATCH PASS   ~CPlayerGui
+00440cb0   RELOCATION_MATCH PASS   ~list
+00444f20   WARN STANDIN_LEAF ??_GCPlayerGui@@UAEPAXI@Z (catalog CPlayerGui::`scalar_deleting_destructor'; names another function)
+00444f20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  0043a570 RELOCATION_MATCH CPlayerGui::??1CPlayerGui@@UAE@XZ
+  00440cb0 RELOCATION_MATCH std::list::??1?$list@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ
+  00444f20 RELOCATION_MATCH CPlayerGui::??_GCPlayerGui@@UAEPAXI@Z
+addr       parity           behav  name
+004405d0   RELOCATION_MATCH PASS   ~_List_base
+00440d40   RELOCATION_MATCH PASS   ~list
+
+WINS: 2
+  004405d0 RELOCATION_MATCH std::_List_base::??1?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ
+  00440d40 RELOCATION_MATCH std::list<NPlayerGui::CScreenMessage>::??1?$list@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ
+addr       parity           behav  name
+00440650   RELOCATION_MATCH PASS   ~_List_base
+00443e20   RELOCATION_MATCH PASS   ~CSubtitleRenderer
+
+WINS: 2
+  00440650 RELOCATION_MATCH std::_List_base<NPlayerGui::CScreenMessage>::??1?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ
+  00443e20 RELOCATION_MATCH CSubtitleRenderer::??1CSubtitleRenderer@@UAE@XZ

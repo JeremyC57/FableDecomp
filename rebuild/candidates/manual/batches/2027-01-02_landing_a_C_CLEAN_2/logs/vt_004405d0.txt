@@ -1,0 +1,7 @@
+004405d0.obj ??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@ retail 01231720 slots 1 OK notes 0
+  0 OK 0043cb60 ??_E?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z ??_G bytes EQ (31)
+004405d0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004405d0.obj ??_7CPlayerGui@@6B@ retail 0123177c slots 1 OK notes 0
+  0 OK 00444f20 ??_ECPlayerGui@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

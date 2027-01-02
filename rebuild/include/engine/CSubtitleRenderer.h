@@ -50,6 +50,21 @@ class CEnginePrimitivePrepareInfo; class CEnginePrimitiveHandle; class C2DVector
 #include "engine/CEnginePrimitiveHandle.h"
 class C2DBoxF;
 #endif
+#ifdef FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR
+// Opt-in (rows 0x0043A570 ~CPlayerGui and 0x00443E20 ~CSubtitleRenderer): the base class and every member that has a destructor with its own type (Ego_r.pdb; same
+// offsets), and no declared destructor: the PDBs flag ~CSubtitleRenderer as made by the compiler, and 0x00443E20 stores no class table. It is then written by VC7.1 in
+// the object that destroys a CSubtitleRenderer: Ego_r.pdb has it in player_gui.obj. Not together with the other switches that type members.
+// CSetTextInfo, the element of TextInfoQueue: members of Ego_r.pdb, and the same in Fable.exe: the constructor 0x0048DDF6 writes all eight, the destructor 0x0043E3D0
+// ends the four strings, and the queue steps by 0x1C bytes (0x00493C25).
+#if defined(FABLE_RETAIL_CSUBTITLERENDERER_DTOR) || defined(FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDED) || defined(FABLE_RETAIL_CSUBTITLERENDERER_CLICKPAST_ORIGINAL) || defined(FABLE_RETAIL_CSUBTITLERENDERER_BUTTONGRAPHICS) || defined(FABLE_RETAIL_SUBTITLE_DRAW_PREPARE_PASS30) || defined(FABLE_RETAIL_CSUBTITLERENDERER_SETTEXTINFO)
+#error "FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR types these members itself"
+#endif
+#include "fable_string.h"
+#include "stlport/fable_deque.h"
+#include "engine/CBaseClassNonCopyable.h"
+#include "engine/C2DVector.h"
+#include "engine/CEnginePrimitiveHandle.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CSUBTITLERENDERER_ISFLAGSET
 #ifdef FABLE_RETAIL_SUBTITLE_DRAW_PREPARE_PASS30
@@ -77,8 +92,26 @@ enum ESubtitleFlag { };   // FableWin.pdb type name only (no enumerator survives
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #endif
+#ifdef FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR
+class CSubtitleRenderer : public CBaseClassNonCopyable {
+public:
+#pragma pack(push, 8)
+    class CSetTextInfo {
+    public:
+        CWideString   Text;
+        CWideString   Button1Text;
+        CWideString   Button2Text;
+        CWideString   Button3Text;
+        unsigned long DisplayFlags;
+        float         DisplayTime;
+        bool          UpdateWhilePaused;
+        bool          ChangePlayerMode;
+    };
+#pragma pack(pop)
+#else
 class CSubtitleRenderer {
 public:
+#endif
 #ifdef FABLE_RETAIL_CSUBTITLERENDERER_PREPAREFORLOAD_DECL
     // Opt-in (row 0x00438460 CPlayerGui::PrepareForLoad): ?PrepareForLoad@CSubtitleRenderer@@QAEXXZ, in all three PDBs. Declaration only.
     void PrepareForLoad();                                               // 0x004933E6
@@ -93,14 +126,14 @@ public:
     // ?FormatTextWithGameActionNames@CSubtitleRenderer@@SI?AVCWideString@@ABV2@PAV?$vector@VCWideString@@...@std@@@Z (landed 0x004917B5).
     static CWideString __fastcall FormatTextWithGameActionNames(const CWideString& text, std::vector<CWideString>* highlights);   // 0x004917B5
 #endif
-#ifdef FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDED
+#if defined(FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDED) || defined(FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR)
     class CEmbeddedGraphic {
     public:
         long      Graphic;                                   // +0x00
         long      CharIndex;                                 // +0x04
         C2DVector Offset;                                    // +0x08
     };
-#ifdef FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDEDHIGHLIGHT_NATURAL_PACK
+#if defined(FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDEDHIGHLIGHT_NATURAL_PACK) || defined(FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR)
     // Nested opt-in (NF195, 2026-11-20, q6240: row 0x00442870 vector<CEmbeddedHighlight>::~vector): Ego_r.pdb sizes CEmbeddedHighlight
     // 0x14 bytes (bool Split +0x10, then 3 bytes of tail padding; retail strides 0x14 in 0x00442870 / 0x004940AC / ProcessEmbeddedHighlightTags),
     // but this header is #pragma pack(1), which makes the record 0x11. The record is laid out under the default packing here; the outer
@@ -114,7 +147,7 @@ public:
         C2DVector   Offset;                                  // +0x08
         bool        Split;                                   // +0x10
     };
-#ifdef FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDEDHIGHLIGHT_NATURAL_PACK
+#if defined(FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDEDHIGHLIGHT_NATURAL_PACK) || defined(FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR)
 #pragma pack(pop)
 #endif
 #endif
@@ -129,7 +162,7 @@ public:
     // ??_GCSubtitleRenderer@@UAEPAXI@Z, out of line at 0x00443E20 (~CPlayerGui destroys its SubtitleRenderer member there: `lea ecx,[esi+18h] ;
     // call 0x00443E20`, 0x0043B023). Declaration only; same layout (the vptr stays at +0x00, sizeof 0x120).
     virtual ~CSubtitleRenderer();                                        // 0x00443E20
-#else
+#elif !defined(FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR)
     void*             __vftable;                             // +0x00 vptr, or first dword of a flattened base subobject
 #endif
 #ifdef FABLE_RETAIL_SUBTITLE_DRAW_PREPARE_PASS30
@@ -149,14 +182,18 @@ public:
     bool              TextGroupHasEntriesRemaining;          // +0x28
     unsigned char     _pad_0x29[0x3];                        // +0x29
     long              TextGroupIndex;                        // +0x2c
-#ifdef FABLE_RETAIL_CSUBTITLERENDERER_CLICKPAST_ORIGINAL
+#if defined(FABLE_RETAIL_CSUBTITLERENDERER_CLICKPAST_ORIGINAL) || defined(FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR)
     // FableWin's ClickPast compares this CWideString at +0x30 with the empty string.
     CWideString       TextGroupTag;
 #else
     CWideStringData*  TextGroupTag_PStringData;              // +0x30 CWideString::PStringData
 #endif
+#ifdef FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR
+    std::queue<CSetTextInfo> TextInfoQueue;                  // +0x34
+#else
     unsigned char     TextInfoQueue[0x28];                   // +0x34 queue<CSubtitleRenderer::CSetTextInfo,std::deque<CSubtitleRenderer::CSetTextInfo,std::allocator<CSubtitleRenderer::CSetTextInfo>_>_>
-#ifdef FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDED
+#endif
+#if defined(FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDED) || defined(FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR)
     CWideString       Text;                                  // +0x5c
 #else
 #ifdef FABLE_RETAIL_CSUBTITLERENDERER_CLICKPAST_ORIGINAL
@@ -165,8 +202,12 @@ public:
     CWideStringData*  Text_PStringData;                      // +0x5c CWideString::PStringData
 #endif
 #endif
+#ifdef FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR
+    CWideString       NameText;                              // +0x60
+#else
     CWideStringData*  NameText_PStringData;                  // +0x60 CWideString::PStringData
-#ifdef FABLE_RETAIL_CSUBTITLERENDERER_BUTTONGRAPHICS
+#endif
+#if defined(FABLE_RETAIL_CSUBTITLERENDERER_BUTTONGRAPHICS) || defined(FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR)
     CWideString       Button1Text;                           // +0x64
     CWideString       Button2Text;                           // +0x68
     CWideString       Button3Text;                           // +0x6c
@@ -188,14 +229,14 @@ public:
     float             MaxDisplayTime;                        // +0x88
     float             TextTimer;                             // +0x8c
     unsigned char     PlayerModeAdded[0x4];                  // +0x90 EPlayerMode
-#ifdef FABLE_RETAIL_SUBTITLE_DRAW_PREPARE_PASS30
+#if defined(FABLE_RETAIL_SUBTITLE_DRAW_PREPARE_PASS30) || defined(FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR)
     std::vector<CEnginePrimitiveHandle> PrimitiveHandles;
     std::vector<CEnginePrimitiveHandle> ButtonPrimitiveHandles;
 #else
     unsigned char     PrimitiveHandles[0xc];                 // +0x94 vector<CEnginePrimitiveHandle,std::allocator<CEnginePrimitiveHandle>_>
     unsigned char     ButtonPrimitiveHandles[0xc];           // +0xa0 vector<CEnginePrimitiveHandle,std::allocator<CEnginePrimitiveHandle>_>
 #endif
-#ifdef FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDED
+#if defined(FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDED) || defined(FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR)
     std::vector<CEnginePrimitiveHandle> EmbeddedPrimitiveHandles;   // +0xac
     std::vector<CEmbeddedGraphic>       EmbeddedGraphics;           // +0xb8
     std::vector<CEmbeddedHighlight>     EmbeddedHighlights;         // +0xc4
@@ -457,7 +498,7 @@ public:
 #pragma pack(pop)
 
 FABLE_STATIC_ASSERT_AT(253, sizeof(CSubtitleRenderer) == 0x120);
-#ifndef FABLE_RETAIL_CSUBTITLERENDERER_DTOR
+#if !defined(FABLE_RETAIL_CSUBTITLERENDERER_DTOR) && !defined(FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR)
 FABLE_STATIC_ASSERT_AT(255, offsetof(CSubtitleRenderer, __vftable) == 0x0);
 #endif
 #ifdef FABLE_RETAIL_SUBTITLE_DRAW_PREPARE_PASS30
@@ -476,13 +517,13 @@ FABLE_STATIC_ASSERT_AT(264, offsetof(CSubtitleRenderer, VTelevisionWindow_BRY) =
 FABLE_STATIC_ASSERT_AT(265, offsetof(CSubtitleRenderer, TextCharactersShowing) == 0x24);
 FABLE_STATIC_ASSERT_AT(266, offsetof(CSubtitleRenderer, TextGroupHasEntriesRemaining) == 0x28);
 FABLE_STATIC_ASSERT_AT(267, offsetof(CSubtitleRenderer, TextGroupIndex) == 0x2c);
-#ifdef FABLE_RETAIL_CSUBTITLERENDERER_CLICKPAST_ORIGINAL
+#if defined(FABLE_RETAIL_CSUBTITLERENDERER_CLICKPAST_ORIGINAL) || defined(FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR)
 FABLE_STATIC_ASSERT_AT(268, offsetof(CSubtitleRenderer, TextGroupTag) == 0x30);
 #else
 FABLE_STATIC_ASSERT_AT(268, offsetof(CSubtitleRenderer, TextGroupTag_PStringData) == 0x30);
 #endif
 FABLE_STATIC_ASSERT_AT(269, offsetof(CSubtitleRenderer, TextInfoQueue) == 0x34);
-#ifdef FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDED
+#if defined(FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDED) || defined(FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR)
 FABLE_STATIC_ASSERT_AT(271, offsetof(CSubtitleRenderer, Text) == 0x5c);
 #else
 #ifdef FABLE_RETAIL_CSUBTITLERENDERER_CLICKPAST_ORIGINAL
@@ -491,8 +532,21 @@ FABLE_STATIC_ASSERT_AT(273, offsetof(CSubtitleRenderer, Text) == 0x5c);
 FABLE_STATIC_ASSERT_AT(273, offsetof(CSubtitleRenderer, Text_PStringData) == 0x5c);
 #endif
 #endif
+#ifdef FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR
+FABLE_STATIC_ASSERT_AT(275, offsetof(CSubtitleRenderer, NameText) == 0x60);
+FABLE_STATIC_ASSERT_AT(340, offsetof(CSubtitleRenderer::CSetTextInfo, Text) == 0x0);
+FABLE_STATIC_ASSERT_AT(341, offsetof(CSubtitleRenderer::CSetTextInfo, Button1Text) == 0x4);
+FABLE_STATIC_ASSERT_AT(342, offsetof(CSubtitleRenderer::CSetTextInfo, Button2Text) == 0x8);
+FABLE_STATIC_ASSERT_AT(343, offsetof(CSubtitleRenderer::CSetTextInfo, Button3Text) == 0xc);
+FABLE_STATIC_ASSERT_AT(344, offsetof(CSubtitleRenderer::CSetTextInfo, DisplayFlags) == 0x10);
+FABLE_STATIC_ASSERT_AT(345, offsetof(CSubtitleRenderer::CSetTextInfo, DisplayTime) == 0x14);
+FABLE_STATIC_ASSERT_AT(346, offsetof(CSubtitleRenderer::CSetTextInfo, UpdateWhilePaused) == 0x18);
+FABLE_STATIC_ASSERT_AT(347, offsetof(CSubtitleRenderer::CSetTextInfo, ChangePlayerMode) == 0x19);
+FABLE_STATIC_ASSERT_AT(348, sizeof(CSubtitleRenderer::CSetTextInfo) == 0x1c);
+#else
 FABLE_STATIC_ASSERT_AT(275, offsetof(CSubtitleRenderer, NameText_PStringData) == 0x60);
-#ifdef FABLE_RETAIL_CSUBTITLERENDERER_BUTTONGRAPHICS
+#endif
+#if defined(FABLE_RETAIL_CSUBTITLERENDERER_BUTTONGRAPHICS) || defined(FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR)
 FABLE_STATIC_ASSERT_AT(328, offsetof(CSubtitleRenderer, Button1Text) == 0x64);
 FABLE_STATIC_ASSERT_AT(329, offsetof(CSubtitleRenderer, Button2Text) == 0x68);
 FABLE_STATIC_ASSERT_AT(330, offsetof(CSubtitleRenderer, Button3Text) == 0x6c);

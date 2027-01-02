@@ -15,7 +15,8 @@
 //   0x0099A2E0 (end of the inline ~CEnginePrimitiveHandle), ~CSubtitleRenderer 0x00443E20; virtual: CDefPointeeBase::Delete (slot 1),
 //   CEnginePersistentPrimitiveBase::NotifyReleased (slot 3), the handle elements' scalar deleting dtor (slot 0, flag 0).
 // Header opt-ins (chunk 853, hdr/README.md): FABLE_RETAIL_CPLAYERGUI_MEMBERS (CPlayerGui.h), FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
-//   (the inline ~CManager frees three vectors), FABLE_RETAIL_CSUBTITLERENDERER_DTOR (the vptr as the virtual destructor),
+//   (the inline ~CManager frees three vectors), FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR (the members of CSubtitleRenderer with their types, its destructor left to
+//   the compiler: this object holds ~CSubtitleRenderer 0x00443E20, as player_gui.obj in Ego_r.pdb; the queue's ~deque 0x004427D0 stays a call),
 //   FABLE_RETAIL_CDEFPOINTER_RELEASE_COUNTREF (the count read through a reference, `add eax,4`, as the static's own atexit destructor
 //   0x01228B70 does; the in-place form gives `dec [ecx+4]`).
 #define FABLE_RETAIL_CPLAYERGUI
@@ -32,7 +33,9 @@
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_SCOPED_PTR_RESET
 #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
-#define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
+#define FABLE_RETAIL_CSUBTITLERENDERER_IMPLICIT_DTOR
+#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_QUEUE
 #include "stlport/fable_containers.h"
 #include "engine/CPlayerGui.h"
 

@@ -1,0 +1,5 @@
+004405d0.obj : error LNK2005: "public: virtual __thiscall CPlayerGui::~CPlayerGui(void)" (??1CPlayerGui@@UAE@XZ) already defined in 0043a570.obj
+00440650.obj : error LNK2005: "public: virtual __thiscall CPlayerGui::~CPlayerGui(void)" (??1CPlayerGui@@UAE@XZ) already defined in 0043a570.obj
+00440cb0.obj : error LNK2005: "public: virtual __thiscall CPlayerGui::~CPlayerGui(void)" (??1CPlayerGui@@UAE@XZ) already defined in 0043a570.obj
+00440d40.obj : error LNK2005: "public: virtual __thiscall CPlayerGui::~CPlayerGui(void)" (??1CPlayerGui@@UAE@XZ) already defined in 0043a570.obj
+00444f20.obj : error LNK2005: "public: virtual __thiscall CPlayerGui::~CPlayerGui(void)" (??1CPlayerGui@@UAE@XZ) already defined in 0043a570.obj
