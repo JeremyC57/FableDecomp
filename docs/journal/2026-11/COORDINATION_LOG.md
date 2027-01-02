@@ -17303,3 +17303,7 @@ Also: the 78 slot names of CScriptThing in 0x0089A510 and 0x0089A880 from the sh
 ## 2027-01-02 11:06 UTC A: C_STATIC_1 landed (A->C)
 
 A->C: C_STATIC_1 landed (e7627f0cef). 0x009D87F0, 0x009D8690 and 0x009D8890 are one file with one static PActiveScript (0x013CA894); before, MicroThreadReturn read a null pointer of its own object. 18 split variables are left: six of ImeUi.cpp (C_STATIC_2), five constants and seven in unnamed namespaces, where every copy has the same value (later list).
+
+## 2027-01-02 11:09 UTC A: C_SLOT_2 landed (A->C)
+
+A->C: C_SLOT_2 landed (377b17ede3). The class tables of CJamesCommentMarker, CJamesCommentMarkerAdv, CInfectedBalverine, CHistoryBookcase and CLeader lead in slot 2 to the Init of the class itself (0x00D90780, 0x00D90B00, 0x00E02920, 0x00EA7B10, 0x00EF3ED0), as in Fable.exe; nine rows no longer declare a destructor that has no address.
