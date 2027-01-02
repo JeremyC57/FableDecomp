@@ -1,0 +1,4 @@
+old	new	address	note
+?MsgIsPresentedWithItem@CGameScriptThingMethods@@QBE_NAAVCCharString@@@Z	?MsgIsPresentedWithItem@CGameScriptThing@@UBE_NAAVCCharString@@@Z	008d23c0	the self (respell_batch)
+?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABUCArrayChar@@@Z	?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z	009fd910	the self (respell_batch)
+?NotifyEntryUpdated@CMeshDataBank@@UAEXKKABUCArray_char@@@Z	?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z	00a243b0	the self (respell_batch)

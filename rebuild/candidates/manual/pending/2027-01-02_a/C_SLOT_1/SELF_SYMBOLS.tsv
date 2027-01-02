@@ -1,0 +1,3 @@
+008d23c0	?MsgIsPresentedWithItem@CGameScriptThing@@UBE_NAAVCCharString@@@Z	RELOCATION_MATCH	?MsgIsPresentedWithItem@CGameScriptThing@@UBE_NAAVCCharString@@@Z
+009fd910	?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z	RELOCATION_MATCH	?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z
+00a243b0	?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z	RELOCATION_MATCH	?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z

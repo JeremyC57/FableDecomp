@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+006faa90	?InitialiseManagers@NAnimationEvents@@YIXABVCMeshDataBank@@@Z	?InitialiseManagers@NAnimationEvents@@YIXABVCMeshDataBank@@@Z
+0089a510	?GetNearestWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@@Z	?GetNearestWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@@Z
+0089a880	?GetNearestWithDefName@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@@Z	?GetNearestWithDefName@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@@Z
+009fd910	?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABUCArrayChar@@@Z	?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z
+00a243b0	?NotifyEntryUpdated@CMeshDataBank@@UAEXKKABUCArray_char@@@Z	?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z

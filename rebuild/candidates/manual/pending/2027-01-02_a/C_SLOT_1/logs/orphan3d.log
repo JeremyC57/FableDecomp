@@ -1,0 +1,7 @@
+table lines 3 to apply; 0 adds already in the table
+{'add': 3} misses 0
+self_symbols lines added 3 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+orphan_check rc 0
+orphan check: 0 symbols lose their last address
+symbol	row	use	verdict

@@ -1,0 +1,270 @@
+0043e470   RELOCATION_MATCH PASS   CRGBFloatColour
+004be3e0   RELOCATION_MATCH PASS   IsResourcesLoaded
+004c0560   RELOCATION_MATCH PASS   GetHelperPoint
+004c08c0   RELOCATION_MATCH PASS   GetDummyObject
+004c0c80   RELOCATION_MATCH PASS   GetDummyObjectAssumingObjectAt
+004c1060   RELOCATION_MATCH PASS   GetFocalPos
+004c10e0   RELOCATION_MATCH PASS   GetStaticFocalPos
+004cf810   RELOCATION_MATCH PASS   _M_erase
+00527910   WARN STANDIN_LEAF ?_M_erase@?$_Rb_tree@W4EGameAction@@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@U?$less@W4EGameAction@@@3@V?$allocator@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@2@@Z (catalog std::_Rb_tree<EGameAction, std::pair<EGameAction const, std::pair<C3DVector, long>>, std::_Select1st<std::pair<EGameAction const, std::pair<C3DVector, long>>>, std::less<EGameAction>, std::allocator<std::pair<EGameAction const, std::pair<C3DVector, long>>>>::_M_erase; names another function)
+00527910   RELOCATION_MATCH PASS   _M_erase
+005502e0   RELOCATION_MATCH PASS   Draw
+005508b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00550940   RELOCATION_MATCH PASS   CEnginePrimitive2DStaticMesh
+00550a70   RELOCATION_MATCH PASS   CEnginePrimitive2DAnimatingMesh
+00662820   RELOCATION_MATCH PASS   IsAnimCombinationAnim
+00670d50   RELOCATION_MATCH PASS   Validate
+00680050   RELOCATION_MATCH PASS   Validate
+00692c80   RELOCATION_MATCH PASS   InitialiseActionMovement
+00693030   RELOCATION_MATCH PASS   SetAnimation
+006f9130   RELOCATION_MATCH PASS   GetEmbeddedEventTime
+006f91e0   RELOCATION_MATCH PASS   GetEmbeddedEvents
+006f9240   RELOCATION_MATCH PASS   GetEmbeddedEventNames
+006f9790   RELOCATION_MATCH PASS   GetEventTimeInSeconds
+0070be40   RELOCATION_MATCH PASS   GetProgressFromAlpha
+0070c0d0   RELOCATION_MATCH PASS   GetMeshBank
+0070c900   RELOCATION_MATCH PASS   GetMeshAnim
+0070ce10   RELOCATION_MATCH PASS   UpdateDistanceMoved
+0070d940   RELOCATION_MATCH PASS   CalcInterpolatedMeshAnim
+0070e2a0   RELOCATION_MATCH PASS   CalcCachedAnims
+0070e520   RELOCATION_MATCH PASS   UpdateCachedAnims
+0070fe30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00710560   MATCH            PASS   SetStartState
+0077c960   RELOCATION_MATCH PASS   DoMovement
+0077cff0   MATCH            PASS   HasFrameUpdate
+007e30a0   RELOCATION_MATCH PASS   GetCameraPhysicsMeshObject
+008575c0   RELOCATION_MATCH PASS   GetNextPos
+00882bc0   RELOCATION_MATCH PASS   _M_erase
+00894aa0   RELOCATION_MATCH PASS   BeginLoadingMesh
+008bcfb0   RELOCATION_MATCH PASS   CCreatureAction_TeleportOut
+008d58d0   RELOCATION_MATCH PASS   ResetCreatureUseProjectileWeaponState
+009a0cf0   MATCH            PASS   AttachTextureToStage
+009e1280   RELOCATION_MATCH PASS   PrepareForRender
+00a23900   MATCH            PASS   FreeDeviceSpecificResources
+00a23910   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a23c50   MATCH            PASS   BeginLoadingTextures
+00a23c60   MATCH            PASS   AreTexturesLoaded
+00a23c70   MATCH            PASS   FreeDeviceSpecificResources
+00a23ce0   MATCH            PASS   GetNonLoopingDuration
+00a23f00   RELOCATION_MATCH PASS   IsCombinationAnimation
+00a23f30   MATCH            PASS   IsLoading
+00a23f50   RELOCATION_MATCH PASS   IsLoaded
+00a23fc0   RELOCATION_MATCH PASS   IsResourceLoaded
+00a23ff0   RELOCATION_MATCH PASS   IsResourceLoaded
+00a24430   RELOCATION_MATCH PASS   C3DMeshLODInfo
+00a244e0   RELOCATION_MATCH PASS   Sizeof
+00a24520   RELOCATION_MATCH PASS   BuildMesh
+00a24870   RELOCATION_MATCH PASS   ConvertToMeshStats
+00a248f0   RELOCATION_MATCH PASS   C3DMeshInfo
+00a24930   RELOCATION_MATCH PASS   ~C3DMeshInfo
+00a249a0   RELOCATION_MATCH PASS   RemoveLOD
+00a24a70   MATCH            PASS   PeekPhysicsMesh
+00a24a80   RELOCATION_MATCH PASS   BeginLoadingStats
+00a24cd0   MATCH            PASS   Reset
+00a24d70   RELOCATION_MATCH PASS   BuildSharedAnimation
+00a24f30   RELOCATION_MATCH PASS   ~CPhysicsMeshInfo
+00a25530   RELOCATION_MATCH PASS   GetMeshStats
+00a256f0   RELOCATION_MATCH PASS   BeginLoading
+00a25970   RELOCATION_MATCH PASS   ~C3DAnimationInfo
+00a25a70   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Const_traits@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAEAAU01@XZ -> 00a29e70 labelled 'CRetailTreeIterator::Increment'
+00a25a70   RELOCATION_MATCH PASS   CanUnload
+00a25b20   RELOCATION_MATCH PASS   Sizeof
+00a25e70   WARN RELOC_NAME: ??$?4VC3DMesh2@@@?$CCountedPointer@$$CBVC3DMesh2@@@@QAEAAV0@ABV?$CCountedPointer@VC3DMesh2@@@@@Z -> 00a2acc0 labelled 'CCountedPointer<const C3DMesh2>::operator=<C3DMesh2>'
+00a25e70   RELOCATION_MATCH PASS   GetMesh
+00a26170   RELOCATION_MATCH PASS   Sizeof
+00a26290   RELOCATION_MATCH PASS   UpdateSize
+00a265b0   RELOCATION_MATCH PASS   Sizeof
+00a26660   RELOCATION_MATCH PASS   NotifyBankSize
+00a26730   RELOCATION_MATCH PASS   BeginLoading
+00a26830   RELOCATION_MATCH PASS   BuildSharedAnimation
+00a269c0   RELOCATION_MATCH PASS   GetAnimationStats
+00a26aa0   RELOCATION_MATCH PASS   Preload
+00a26ad0   RELOCATION_MATCH PASS   BuildAnimationInstance
+00a26d40   RELOCATION_MATCH PASS   NotifyEntryAdded
+00a27350   RELOCATION_MATCH PASS   ~CMeshDataBank
+00a276d0   RELOCATION_MATCH PASS   InitialiseEntry
+00a28370   MATCH            PASS   DeleteData
+00a291a0   MATCH            PASS   fill<CMeshDataBankEntry **, CMeshDataBankEntry *>
+00a29270   MATCH            PASS   __uninitialized_fill_n<CCountedPointer<CMeshDataBankEntry> *, unsigned int, CCountedPointer<CMeshDataBankEntry>>
+00a29a90   MATCH            PASS   Reset
+00a29ce0   MATCH            PASS   Reset
+00a29d20   RELOCATION_MATCH PASS   Reset
+00a2a330   RELOCATION_MATCH PASS   _Construct
+00a2a400   RELOCATION_MATCH PASS   C3DMeshInfo
+00a2a4f0   RELOCATION_MATCH PASS   C3DAnimationInfo
+00a2a610   MATCH            PASS   __uninitialized_copy<CCountedPointer<CMeshDataBankEntry> *, CCountedPointer<CMeshDataBankEntry> *>
+00a2a650   MATCH            PASS   uninitialized_fill_n<CCountedPointer<CMeshDataBankEntry> *, unsigned int, CCountedPointer<CMeshDataBankEntry>>
+00a2a8f0   RELOCATION_MATCH PASS   __copy_backward<CCountedPointer<CMeshDataBankEntry> *, CCountedPointer<CMeshDataBankEntry> *, int>
+00a2aa80   RELOCATION_MATCH PASS   CMeshData
+00a2ae20   RELOCATION_MATCH PASS   __uninitialized_copy<C3DMeshInfo *, C3DMeshInfo *>
+00a2ae80   RELOCATION_MATCH PASS   __uninitialized_copy<CPhysicsMeshInfo *, CPhysicsMeshInfo *>
+00a2aed0   RELOCATION_MATCH PASS   __uninitialized_fill_n<CPhysicsMeshInfo *, unsigned int, CPhysicsMeshInfo>
+00a2af20   RELOCATION_MATCH PASS   __uninitialized_copy<C3DAnimationInfo *, C3DAnimationInfo *>
+00a2afa0   RELOCATION_MATCH PASS   __uninitialized_fill_n<C3DAnimationInfo *, unsigned int, C3DAnimationInfo>
+00a2b030   RELOCATION_MATCH PASS   _M_allocate_and_copy<C3DMeshInfo *>
+00a2b120   RELOCATION_MATCH PASS   fill<CCountedPointer<CMeshDataBankEntry> *, CCountedPointer<CMeshDataBankEntry>>
+00a2b340   RELOCATION_MATCH PASS   __copy<CCountedPointer<CMeshDataBankEntry> *, CCountedPointer<CMeshDataBankEntry> *, int>
+00a2b610   WARN STANDIN_LEAF ??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z (catalog CPhysicsMeshInfo::CMeshData::`scalar_deleting_destructor'; names another function)
+00a2b610   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a2b630   RELOCATION_MATCH PASS   ~CMeshData
+00a2b690   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a2b6b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a2b6d0   WARN STANDIN_LEAF ??_GCMeshData@C3DMeshInfo@@UAEPAXI@Z (catalog C3DMeshInfo::CMeshData::`scalar_deleting_destructor'; names another function)
+00a2b6d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a2b6f0   RELOCATION_MATCH PASS   ~CMeshData
+00a2b740   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a2bc70   RELOCATION_MATCH PASS   __copy
+00a2bd20   RELOCATION_MATCH PASS   __destroy_aux<CCountedPointer<CMeshDataBankEntry> *>
+00a2bd70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a2be00   RELOCATION_MATCH PASS   _M_insert_overflow
+00a2bff0   RELOCATION_MATCH PASS   _M_clear
+00a2c030   RELOCATION_MATCH PASS   _M_clear
+00a2c070   RELOCATION_MATCH PASS   _M_clear
+00a2c0f0   RELOCATION_MATCH PASS   _M_fill_insert
+00a2c210   RELOCATION_MATCH PASS   reserve
+00a2c2b0   RELOCATION_MATCH PASS   reserve
+00a2c360   RELOCATION_MATCH PASS   reserve
+00a2c7f0   RELOCATION_MATCH PASS   _M_insert_overflow
+00a2c960   RELOCATION_MATCH PASS   _M_insert_overflow
+00a2ca70   RELOCATION_MATCH PASS   erase
+00a2cac0   RELOCATION_MATCH PASS   _M_insert_overflow
+00a2d0e0   RELOCATION_MATCH PASS   resize
+00a2d140   RELOCATION_MATCH PASS   push_back
+00a2d190   RELOCATION_MATCH PASS   push_back
+00a2d200   RELOCATION_MATCH PASS   push_back
+00a2d4d0   RELOCATION_MATCH PASS   _M_insert_overflow
+00a2d960   RELOCATION_MATCH PASS   _M_fill_insert
+00a2dbc0   RELOCATION_MATCH PASS   resize
+00a2de90   RELOCATION_MATCH PASS   resize
+00a2e370   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a36d70   RELOCATION_MATCH PASS   HasEvent
+00a36df0   RELOCATION_MATCH PASS   GetEventTime
+00a4c1c0   RELOCATION_MATCH PASS   Sizeof
+00a4c1d0   RELOCATION_MATCH PASS   SetAllocationCapacity
+00a4c1e0   RELOCATION_MATCH PASS   GetAllocationSize
+00a9d730   MATCH            PASS   Initialise
+00b00db0   RELOCATION_MATCH PASS   GetComponentCost
+00b33390   RELOCATION_MATCH PASS   ProcessPrimitiveStats
+00b39080   RELOCATION_MATCH PASS   GetParentTransformAnimatedMesh
+00b39fb0   RELOCATION_MATCH PASS   UpdatePrimitives
+00b90270   RELOCATION_MATCH PASS   CEnginePrimitiveManagerOcclusionBase
+00b905a0   RELOCATION_MATCH PASS   PrepareOcclusionTest
+00b91460   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b990b0   RELOCATION_MATCH PASS   UpdateBoneMatrixForWindSheer
+00b991d0   RELOCATION_MATCH PASS   UpdateRepeatedStaticMesh
+00b99300   RELOCATION_MATCH PASS   ProcessLightingSW
+00b9a4a0   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00b9a4a0   RELOCATION_MATCH PASS   RenderPrimitive
+00b9ac30   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00b9ac30   RELOCATION_MATCH PASS   RenderSubPrimitive
+00b9ce10   RELOCATION_MATCH PASS   IsLoadedAndValid
+00b9d670   RELOCATION_MATCH PASS   SetupFirstTextures
+00b9d730   RELOCATION_MATCH PASS   IsInsideFustrum
+00b9d980   RELOCATION_MATCH PASS   GetBoundingBoxTransform
+00b9dc60   RELOCATION_MATCH PASS   IsInsideFrustum
+00b9e290   RELOCATION_MATCH PASS   GetBoundingBoxTransform
+00b9e5b0   RELOCATION_MATCH PASS   RenderMeshPrimitiveBlocksIndexBuffer
+00b9e750   RELOCATION_MATCH PASS   RenderMeshPrimitiveBlocksDegenerateTriangles
+00b9e950   RELOCATION_MATCH PASS   Render2DPrimitive
+00ba1110   RELOCATION_MATCH PASS   RenderMeshPrimitiveBlocks
+00ba1140   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00ba1140   RELOCATION_MATCH PASS   RenderPrimitive
+00ba2350   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00ba2350   RELOCATION_MATCH PASS   SetupRenderModeShadersAndConstants
+00ba48f0   RELOCATION_MATCH PASS   SetupStaticBlocksNoMorph
+00ba4a40   RELOCATION_MATCH PASS   SetupStaticBlocksBlankTextures
+00ba4c10   RELOCATION_MATCH PASS   PreloadPrimitive
+00ba50a0   RELOCATION_MATCH PASS   SetupStaticBlocks
+00ba5260   RELOCATION_MATCH PASS   RenderMeshPrimitive
+00ba6240   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00ba6240   RELOCATION_MATCH PASS   RenderPrimitiveToShadowBuffer
+00ba6ff0   RELOCATION_MATCH PASS   DrawSilhouette
+00ba8010   MATCH            PASS   GetBoundingSphereRadiusWorldSpace
+00ba9360   RELOCATION_MATCH PASS   GetDiffuseTexture
+00ba95d0   RELOCATION_MATCH PASS   GetBumpTexture
+00ba9830   RELOCATION_MATCH PASS   GetReflectionTexture
+00ba9a70   RELOCATION_MATCH PASS   Get2DAlphaMaskTexture
+00ba9cb0   RELOCATION_MATCH PASS   GetAppropriateMipmap
+00baa870   RELOCATION_MATCH PASS   RenderFromSortList
+00bb30a0   RELOCATION_MATCH PASS   Render2DClothPrimitive
+00bb3e80   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00bb3e80   RELOCATION_MATCH PASS   RenderClothPrimitive
+00bc25f0   RELOCATION_MATCH PASS   RenderSubPrimitive
+00bcee20   RELOCATION_MATCH PASS   GetBoundingBoxWorldSpace
+00bcf040   RELOCATION_MATCH PASS   IsInsideFrustum
+00bcf760   RELOCATION_MATCH PASS   GetTransformFrameStart
+00bcf930   RELOCATION_MATCH PASS   GetTransformFrameEnd
+00bcfcb0   RELOCATION_MATCH PASS   InitialiseSimulation
+00bd1f70   RELOCATION_MATCH PASS   Render2DPrimitive
+00bd2360   RELOCATION_MATCH PASS   PreloadPrimitive
+00bd2d90   RELOCATION_MATCH PASS   GetBoneTransformations
+00bd3070   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00bd3070   RELOCATION_MATCH PASS   RenderMeshPrimitive
+00bd5c90   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00bd5c90   RELOCATION_MATCH PASS   RenderPrimitiveToShadowBuffer
+00bd6810   RELOCATION_MATCH PASS   RenderDebugBoneHierarchy
+00bd71b0   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00bd71b0   RELOCATION_MATCH PASS   RenderPrimitive
+00bd8800   RELOCATION_MATCH PASS   GetTextureDecal
+00bec680   RELOCATION_MATCH PASS   CollectStats
+00bf12a0   RELOCATION_MATCH PASS   AddGeneratedObjects
+00bf18b0   RELOCATION_MATCH PASS   AddGeneratedObjects
+00bfad90   RELOCATION_MATCH PASS   RenderUpdate
+01229630   RELOCATION_MATCH PASS   _$E2
+006b05a0   WARN SHARED_HEADER_AVAILABLE CPhysicsMeshInfo (engine/CPhysicsMeshInfo.h)
+006b05a0   RELOCATION_MATCH PASS   CreatePPhysicsMeshInfo
+006faa90   RELOCATION_MATCH PASS   InitialiseManagers
+008365f0   WARN SHARED_HEADER_AVAILABLE CDeadCreatureAnimPreloader (engine/CDeadCreatureAnimPreloader.h)
+008365f0   RELOCATION_MATCH PASS   pair<unsigned long, CAnimationEntry> const *, CDeadCreatureAnimPreloader>
+00856dd0   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00856dd0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00856dd0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00856dd0   RELOCATION_MATCH PASS   GetTotalTimeSeconds
+00867b40   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BeStunned (engine/CCreatureAction_BeStunned.h)
+00867b40   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericStrikeResponseKnockdownRecover (engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h)
+00867b40   RELOCATION_MATCH PASS   FinishAction
+00867d20   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BeStunned (engine/CCreatureAction_BeStunned.h)
+00867d20   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericStrikeResponseKnockdownRecover (engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h)
+00867d20   RELOCATION_MATCH PASS   FinishAction
+0089a510   RELOCATION_MATCH PASS   GetNearestWithScriptName
+0089a880   RELOCATION_MATCH PASS   GetNearestWithDefName
+008d23c0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008d23c0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+008d23c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d23c0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d23c0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d23c0   RELOCATION_MATCH PASS   MsgIsPresentedWithItem
+009fd910   MATCH            PASS   NotifyEntryUpdated
+00a243b0   MATCH            PASS   NotifyEntryUpdated
+00a25bd0   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncEntry (engine/CBankFileAsyncEntry.h)
+00a25bd0   WARN SHARED_HEADER_AVAILABLE CPhysicsMeshInfo (engine/CPhysicsMeshInfo.h)
+00a25bd0   RELOCATION_MATCH PASS   BeginLoading
+00b01900   WARN SHARED_HEADER_AVAILABLE CPSCRenderMesh (engine/CPSCRenderMesh.h)
+00b01900   RELOCATION_MATCH PASS   AddToBoundingSphere
+00b03ca0   WARN SHARED_HEADER_AVAILABLE CPSCRenderMesh (engine/CPSCRenderMesh.h)
+00b03ca0   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00b03ca0   RELOCATION_MATCH PASS   PreparePrimitives
+00b812f0   WARN SHARED_HEADER_AVAILABLE CEngineSimulationManager (engine/CEngineSimulationManager.h)
+00b812f0   RELOCATION_MATCH PASS   Render
+00b81f30   WARN SHARED_HEADER_AVAILABLE C3DClothPrimitive (engine/C3DClothPrimitive.h)
+00b81f30   WARN SHARED_HEADER_AVAILABLE CParticleContext (engine/CParticleContext.h)
+00b81f30   WARN SHARED_HEADER_AVAILABLE CEngineSimulationBase (engine/CEngineSimulationBase.h)
+00b81f30   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationMeshBase (engine/CEngineClothSimulationMeshBase.h)
+00b81f30   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationStaticMesh (engine/CEngineClothSimulationStaticMesh.h)
+00b81f30   RELOCATION_MATCH PASS   RunSimulation
+00b82100   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationAnimatedMesh (engine/CEngineClothSimulationAnimatedMesh.h)
+00b82100   RELOCATION_MATCH PASS   RunSimulation
+00ba6fa0   WARN SHARED_HEADER_AVAILABLE CEngineSimulationBase (engine/CEngineSimulationBase.h)
+00ba6fa0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveSimulationInfo (engine/CEnginePrimitiveSimulationInfo.h)
+00ba6fa0   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationStaticMesh (engine/CEngineClothSimulationStaticMesh.h)
+00ba6fa0   RELOCATION_MATCH PASS   RenderSubPrimitive
+00ba77b0   WARN SHARED_HEADER_AVAILABLE CEngineSimulationBase (engine/CEngineSimulationBase.h)
+00ba77b0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveSimulationInfo (engine/CEnginePrimitiveSimulationInfo.h)
+00ba77b0   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationStaticMesh (engine/CEngineClothSimulationStaticMesh.h)
+00ba77b0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager2DStaticMeshes (engine/CEnginePrimitiveManager2DStaticMeshes.h)
+00ba77b0   RELOCATION_MATCH PASS   RenderSubPrimitive
+00bcf430   WARN SHARED_HEADER_AVAILABLE CEngine (engine/CEngine.h)
+00bcf430   WARN SHARED_HEADER_AVAILABLE CEngineRenderInfoAnimatedMesh (engine/CEngineRenderInfoAnimatedMesh.h)
+00bcf430   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveAnimatedMesh (engine/CEngineInternalPrimitiveAnimatedMesh.h)
+00bcf430   RELOCATION_MATCH PASS   SetupMesh2D
+strict leaf + headers: 219 / 219 MATCH or RELOCATION_MATCH with PASS

@@ -1,0 +1,33 @@
+006faa90
+   LINK_FAIL with object
+   006faa90.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall NAnimationEvents::CManager::~CManager(void)" (??1CManager@NAnimationEvents@@UAE@XZ) referenced in function "public: virtual void * __thiscall NAnimationEvents::CManager::`scalar deleting destructor'(unsigned int)" (??_GCManager@NAnimationEvents@@UAEPAXI@Z)
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b1h\tw20173\006faa90.exe : fatal error LNK1120: 1 unresolved externals
+00a243b0
+   LINK_FAIL with object
+   00a243b0.t.obj : error LNK2001: unresolved external symbol "protected: virtual void __thiscall CMeshDataBank::NotifyEntryUpdated(unsigned long,unsigned long,class CArray<char> const &)" (?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z)
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b1h\tw20173\00a243b0.exe : fatal error LNK1120: 1 unresolved externals
+009fd910
+   LINK_FAIL with object
+   009fd910.t.obj : error LNK2001: unresolved external symbol "protected: virtual void __thiscall CGraphicDataBank::NotifyEntryUpdated(unsigned long,unsigned long,class CArray<char> const &)" (?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z)
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b1h\tw20173\009fd910.exe : fatal error LNK1120: 1 unresolved externals
+008d23c0
+   LINK_FAIL with object
+   008d23c0.t.obj : error LNK2019: unresolved external symbol "public: virtual bool __thiscall CGameScriptThing::MsgIsPresentedWithItem(class CCharString &)const " (?MsgIsPresentedWithItem@CGameScriptThing@@UBE_NAAVCCharString@@@Z) referenced in function "bool __cdecl Ask(void)" (?Ask@@YA_NXZ)
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b1h\tw20173\008d23c0.exe : fatal error LNK1120: 1 unresolved externals
+0089a510
+   LINK_FAIL with object
+   0089a510.obj : error LNK2001: unresolved external symbol "public: virtual bool __thiscall CScriptThing::IsSameThing(class CScriptThing const *)const " (?IsSameThing@CScriptThing@@UBE_NPBV1@@Z)
+   0089a510.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CScriptThing::v77(void)const " (?v77@CScriptThing@@UBEXXZ)
+   0089a510.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CScriptThing::v76(void)const " (?v76@CScriptThing@@UBEXXZ)
+   0089a510.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CScriptThing::v75(void)const " (?v75@CScriptThing@@UBEXXZ)
+   0089a510.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CScriptThing::v74(void)const " (?v74@CScriptThing@@UBEXXZ)
+   0089a510.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CScriptThing::v73(void)const " (?v73@CScriptThing@@UBEXXZ)
+0089a880
+   LINK_FAIL with object
+   0089a880.obj : error LNK2001: unresolved external symbol "public: virtual bool __thiscall CScriptThing::IsSameThing(class CScriptThing const *)const " (?IsSameThing@CScriptThing@@UBE_NPBV1@@Z)
+   0089a880.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CScriptThing::v77(void)const " (?v77@CScriptThing@@UBEXXZ)
+   0089a880.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CScriptThing::v76(void)const " (?v76@CScriptThing@@UBEXXZ)
+   0089a880.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CScriptThing::v75(void)const " (?v75@CScriptThing@@UBEXXZ)
+   0089a880.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CScriptThing::v74(void)const " (?v74@CScriptThing@@UBEXXZ)
+   0089a880.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CScriptThing::v73(void)const " (?v73@CScriptThing@@UBEXXZ)
+6 {'LINK_FAIL with object': 6}

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?MsgIsPresentedWithItem@CGameScriptThing@@UBE_NAAVCCharString@@@Z	008d23c0	008d23c0	respell_batch C_SLOT_1: the PDB spelling, bound by 008d23c0
+add	?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z	009fd910	009fd910	respell_batch C_SLOT_1: the PDB spelling, bound by 009fd910
+add	?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z	00a243b0	00a243b0	respell_batch C_SLOT_1: the PDB spelling, bound by 00a243b0

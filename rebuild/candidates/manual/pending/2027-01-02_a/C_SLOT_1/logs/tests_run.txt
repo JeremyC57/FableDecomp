@@ -1,0 +1,13 @@
+006faa90
+   PASS with object
+00a243b0
+   PASS with object
+009fd910
+   PASS with object
+008d23c0
+   PASS with object
+0089a510
+   PASS with object
+0089a880
+   PASS with object
+6 {'PASS with object': 6}

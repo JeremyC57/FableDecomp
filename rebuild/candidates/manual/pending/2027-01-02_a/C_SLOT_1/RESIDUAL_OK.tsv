@@ -1,0 +1,3 @@
+symbol	reason
+?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABUCArrayChar@@@Z	respell_batch: the text census greps `CGraphicDataBank::NotifyEntryUpdated`, which also matches 0 other landed rows and 16 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009FD910
+?NotifyEntryUpdated@CMeshDataBank@@UAEXKKABUCArray_char@@@Z	respell_batch: the text census greps `CMeshDataBank::NotifyEntryUpdated`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A243B0

@@ -1,0 +1,23 @@
+The built objects of the rows: every function with an address, compared with Fable.exe (bytes and call targets).
+rows: 12
+rows with their function 12 0 s
+131	functions
+91	without an address	pick-any
+20	with an address	pick-any	equal	no
+12	objects
+9	with an address	strong	equal	own
+7	with an address	pick-any	equal	used
+3	with an address	pick-any	equal	own
+1	with an address	pick-any	differs	no
+0	objects without a function
+
+Copies that are not equal (home, row, kind, state, used, by, size, hash, home, name):
+005c1688	008d58d0	pick-any	differs	no		69	8c3af9a5	005c1688	??$GetTC@VCTCWeapon@@@CThing@@QAE_NPAPAVCTCWeapon@@@Z	first byte at 0, 63 bytes differ
+
+Class tables:
+0 s ; tables by address 4 ; names without an address 0
+242	slots
+6	tables in objects
+6	table right
+
+Slots that differ:
