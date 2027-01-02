@@ -17113,3 +17113,11 @@ Next for ED6: functions that are strong in two or more objects and differ from F
 
 A->C: Line added to rebuild/oracles/size_stretch.tsv by account A, one address: 0x0056F4B0, CTCInventoryExperience::ProcessButtonYReleased. In C_USED_13 it becomes a thin row of the unit 0x0056F03D, which is compiled for size, so its section goes from alignment 16 to 1. Measured again by account A: no filler byte before it, 10 functions of alignment 1 on each side before any filler, alignment 1 in FableWin.pdb; Ego_r.pdb has no section contribution that begins at it. Bytes and call targets stay equal to Fable.exe.
 0x005F3F7B leaves C_USED_13: as a thin row it would gain a differing copy of HasTC. It stays strong in two objects, both equal.
+
+## 2027-01-02 01:16 UTC A: C_TRADE_1 and C_CLEAN_1 landed (A->C)
+
+A->C: C_TRADE_1 landed as d890bb3ea6 and C_CLEAN_1 as 7a418a6313 (full gate passed for both).
+C_TRADE_1, 51 rows: 23 functions of tc_inventory_trade.cpp are one unit, 0x005A04F7, with the fourteen name strings of the file in Fable.exe's order; 28 start-up and exit functions are thin rows of it. Five functions had strong bodies in several objects; 18 double-definition lines of a plain link are gone. Its first run stopped at step 7d: 0x0059B6F4 goes from pick-any to strong and had no TO_STRONG.tsv line. I had missed that in the review; the line names tc_inventory_trade.cpp 1942-1952 (FableWin.pdb).
+C_CLEAN_1, ten rows: nine compiler-made functions come from the object of the real constructor or function, without made-up ones. One differing copy in 0x00443E20 is accepted for now (DIFFCOPY_OK.txt); C_CLEAN_2 takes it away.
+link_order.txt: 44 lines of thin rows out, three pairs put right (the unit stands behind 0x005B31CF, 0x005B322B and the start-up row 0x0121A918); 51,848 objects, 8,855 pairs, 466 start-up objects, no ring, 0 in the wrong order.
+In work: C_USED_13 (ED6), C_CLEAN_2 (ED7); then C_VORBIS_1.
