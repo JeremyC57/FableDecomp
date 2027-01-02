@@ -1,0 +1,1 @@
+- Cures tried for 0x00A10DC0 0x009FBD00: an empty destructor in the class (the 30 bytes stay, and ~CRenderTarget then differs from 0x004979A0), inline_depth(255) with inline_recursion, optimize "t"; the copy stays at 30 bytes each time.

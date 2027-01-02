@@ -1,0 +1,124 @@
+00ce0600	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00d04ae0	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00d0b3e0	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00d11930	1	own ~ 8 instr 0523b95d	same	same
+00d1f610	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00d706e0	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00d82640	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00d8bcd0	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00d973d0	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00da5490	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00dcdc50	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00dce230	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00dd4ad0	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00dd6a60	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00de2610	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00de4cb0	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00de6c20	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00de9690	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00dea3f0	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00e17840	1	own ~ 3 instr 326e0fb6	same	dead,mem
+00e241b0	1	own ~ 27 instr c4e5c8e2	same	same
+00e24760	1	no own ~	same	same
+00e247a0	1	no own ~	same	same
+00e25f70	1	no own ~	same	same
+00e26e30	1	no own ~	same	same
+00e27e90	1	no own ~	same	same
+00e2a320	1	no own ~	same	same
+00e2c100	1	no own ~	same	same
+00e33ea0	1	no own ~	same	same
+00e37e40	1	no own ~	same	same
+00e383a0	1	no own ~	same	same
+00e3bb70	1	no own ~	same	same
+00e3eb10	1	no own ~	same	same
+00e40420	1	no own ~	same	same
+00e40e80	1	no own ~	same	same
+00e44ea0	1	no own ~	same	same
+00e49020	1	no own ~	same	same
+00e49980	1	no own ~	same	same
+00e4a060	1	no own ~	same	same
+00e4a280	1	no own ~	same	same
+00e4aa00	1	no own ~	same	same
+00e4b5b0	1	no own ~	same	same
+00e4e800	1	no own ~	same	same
+00e58d40	1	no own ~	same	same
+00e5b3b0	1	no own ~	same	same
+00e5fd40	1	no own ~	same	same
+00e6ad20	1	no own ~	same	same
+00e6af20	1	no own ~	same	same
+00e6ea30	1	no own ~	same	same
+00e6f1c0	1	no own ~	same	same
+00e6f710	1	no own ~	same	same
+00e71450	1	no own ~	same	same
+00e71980	1	no own ~	same	same
+00e71f10	1	no own ~	same	same
+00e72630	1	no own ~	same	same
+00e73410	1	no own ~	same	same
+00e73930	1	no own ~	same	same
+00e74d70	1	no own ~	same	same
+00e7c010	1	no own ~	same	same
+00e7c8e0	1	no own ~	same	same
+00e7e020	1	no own ~	same	same
+00e7e060	1	no own ~	same	same
+00e801a0	1	no own ~	same	same
+00e82950	1	no own ~	same	same
+00e84b80	1	no own ~	same	same
+00e86e60	1	no own ~	same	same
+00e87030	1	no own ~	same	same
+00e8b020	1	no own ~	same	same
+00e8dfa0	1	no own ~	same	same
+00e8ef80	1	no own ~	same	same
+00e90be0	1	no own ~	same	same
+00e93120	1	no own ~	same	same
+00e9a5c0	1	no own ~	same	same
+00e9e420	1	no own ~	same	same
+00ea36b0	1	no own ~	same	same
+00ea59e0	1	no own ~	same	same
+00ead800	1	no own ~	same	same
+00eaef30	1	no own ~	same	same
+00eb2140	1	no own ~	same	same
+00eb3f40	1	no own ~	same	same
+00eb55d0	1	no own ~	same	same
+00eb9980	1	no own ~	same	same
+00ebcf70	1	no own ~	same	same
+00ec46b0	1	no own ~	same	same
+00ec5010	1	no own ~	same	same
+00ecbdf0	1	no own ~	same	same
+00eccad0	1	no own ~	same	same
+00ecf7f0	1	no own ~	same	same
+00ed17d0	1	no own ~	same	same
+00ed54d0	1	no own ~	same	same
+00ed5f50	1	no own ~	same	same
+00ed7320	1	no own ~	same	same
+00ed8680	1	no own ~	same	same
+00ed94d0	1	no own ~	same	same
+00ed9790	1	no own ~	same	same
+00edc980	1	no own ~	same	same
+00edcb80	1	no own ~	same	same
+00edf3a0	1	no own ~	same	same
+00edfa00	1	no own ~	same	same
+00ee0c50	1	no own ~	same	same
+00ee1500	1	no own ~	same	same
+00ee1e40	1	no own ~	same	same
+00ee2490	1	no own ~	same	same
+00ee3140	1	no own ~	same	same
+00ee36a0	1	no own ~	same	same
+00ee76f0	1	no own ~	same	same
+00ee7a20	1	no own ~	same	same
+00eed6b0	1	no own ~	same	same
+00eedc20	1	no own ~	same	same
+00ef2150	1	no own ~	same	same
+00ef29e0	1	no own ~	same	same
+00ef3000	1	no own ~	same	same
+00ef7600	1	no own ~	same	same
+00ef7be0	1	no own ~	same	same
+00ef80a0	1	no own ~	same	same
+00ef8d30	1	no own ~	same	same
+00efeb60	1	no own ~	same	same
+00f000e0	1	no own ~	same	same
+00f00c90	1	no own ~	same	same
+00f04cc0	1	no own ~	same	same
+00f051d0	1	no own ~	same	same
+00f063b0	1	no own ~	same	same
+00f0a960	1	no own ~	same	same
+00f0d630	1	no own ~	same	same

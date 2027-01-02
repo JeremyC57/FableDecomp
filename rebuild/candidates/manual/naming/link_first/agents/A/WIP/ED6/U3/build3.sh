@@ -7,6 +7,7 @@ P1=rebuild/build_candidates.ps1; H0=$(git rev-parse HEAD); [ -s $D/CATALOG_EDITS
 h=; [ -s $D/HAND.tsv ] && h="--hand $D/HAND.tsv"; [ -s $D/MODEL.tsv ] && h="$h --model $D/MODEL.tsv"
 grep -q '^+++ b/rebuild/include/' $P && h="$h --headers"
 [ -s $D/PK_DEBT.tsv ] && h="$h --pk-debt $D/PK_DEBT.tsv"
+[ -d $D/harmless ] && h="$h --harmless $D/harmless"
 nice -n 10 timeout 5400 python3 $B build $D/$K.tsv $KITS/$K $h --kit-id $K 2>&1 | tail -14
 [ "$(git rev-parse HEAD)" = "$H0" ] || { git diff --name-only $H0 HEAD; git reset -q --soft $H0; git restore -q --staged $P1; }; echo "head again $(git rev-parse --short HEAD), staged: $(git diff --cached --name-only | wc -l)"
 cut -c1-300 $KITS/$K/LEFT.tsv; cut -c1-160 $KITS/$K/FINDINGS.tsv; echo "BUILD $K END"

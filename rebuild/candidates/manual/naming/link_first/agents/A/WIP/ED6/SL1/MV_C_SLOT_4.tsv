@@ -1,0 +1,44 @@
+0048a400	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+0056c860	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+00654d58	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+0091f990	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+004d67e3	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+0050f3f0	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+0050f410	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+0065e15d	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+0065e65f	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+00668c30	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+007de1b0	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+00982080	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+0066c0c0	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+0069b960	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+0069c450	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+00a51d60	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+00a53080	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0
+0066ccf0	the shared engine/CSurface.h in place of a local class with a made-up slot 0
+009fbd00	thin row of 0x009FAF70, whose object has the deleting destructor beside the class table
+00a10dc0	the shared engine/CRenderTarget.h and CSurface.h in place of local classes with a made-up slot 0
+00a98860	the shared engine/CBaseClassNonCopyable.h and the virtual destructor of CTemporaryBuffer in place of made-up slots
+00412c10	the own name of the row changes
+007cf390	the own name of the row changes
+00555eb0	virtual destructors of the two parameter classes in place of a made-up slot 0
+009ecd80	virtual destructor of CConsole in place of a made-up slot 0
+0055cfb0	the shared engine/CDiskFileWin32.h in place of a local class with two slots named after the wrong class
+00418c3b	the writer function in slot 0 returns bool and takes an unsigned size, as at 0x00418EF7
+00a3d330	virtual destructors and Delete() const in place of made-up slots
+00abefa0	slot 1 is Delete() const, as at 0x0042D930
+00ac6210	slot 1 is Delete() const, as at 0x0042D930
+00b9c660	slot 1 is Delete() const, as at 0x0042D930
+00bc5f50	slot 1 is Delete() const, as at 0x0042D930
+00d2c530	Validate in slot 1 is protected, as at 0x007E72C0
+00aa7510	virtual destructor of CChunkedFileLoader in place of a made-up slot 0
+00b493c0	slot 0 is Delete, as at 0x00B49A70
+00bca4d0	the function of slot 0 is declared once, in the base class
+0054bbb0	the own name of the row changes
+00df9710	the own name of the row changes
+00c1dd50	the queue functions Pop and Push have the result types of 0x00C1DD70 and 0x00C1DE50
+00c29d00	the own name of the row changes
+00c29d60	the own name of the row changes
+00c29d90	the own name of the row changes
+00d0c2c0	OnPersist in slot 4 is private, as at 0x00D0EE40
+005151d0	the shared engine/CIntelligentPointer.h in place of the local model with a made-up slot 0

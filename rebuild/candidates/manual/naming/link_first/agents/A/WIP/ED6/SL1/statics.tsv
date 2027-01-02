@@ -1,0 +1,12 @@
+013ac748	_g_bVerticalCand	written	static in: 00cb37a0* 00cb38e0 00cb48a0	extern in: 
+013bb6fc	_MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS	written	static in: 009397e0 01221b90*	extern in: 
+013bb700	_RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS	written	static in: 009397e0 01221ba0*	extern in: 
+013bc3ac	_POINT_CALL_FRIEND_DISTANCE	written	static in: 009866c0 01223cb0*	extern in: 
+013ca894	_PActiveScript	written	static in: 009d8690 009d87f0* 009d8890	extern in: 
+013ca8a8	_GVertexShaderConstantLayoutEmpty	written	static in: 009d8cf0 009d9c80 009da9f0 01224140*	extern in: 
+0143782c	_CLOUD_MAX_XY_DIAMETER	-	static in: 00b61dd0 01224830	extern in: 
+0143cd50	_g_uCandPageSize	written	static in: 00cb38e0 00cb4340* 00cb48a0*	extern in: 
+0143e618	_g_dwSelection	written	static in: 00cb38e0 00cb4340* 00cb48a0*	extern in: 
+0143e688	_g_dwCount	written	static in: 00cb38e0 00cb4340* 00cb48a0*	extern in: 
+0143e8af	_g_bCandList	written	static in: 00cb2b90 00cb48a0*	extern in: 
+0143e8b8	_g_hklCurrent	written	static in: 00cb28f0 00cb2b90 00cb2d90 00cb2f80 00cb3420 00cb36e0 00cb37a0* 00cb38e0 00cb47c0 00cb48a0 00cb5180	extern in: 

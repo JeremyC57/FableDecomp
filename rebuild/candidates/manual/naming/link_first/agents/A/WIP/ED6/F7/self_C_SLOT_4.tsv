@@ -1,0 +1,7 @@
+00412c10	C_SLOT_4	self	self	hand_port	?Resize@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXJ@Z	00412c10	
+007cf390	C_SLOT_4	self	self	hand_port	??_GCTCCreatureTintEffect@@UAEPAXI@Z	007cf390	
+0054bbb0	C_SLOT_4	self	self	hand_port	?GetValueFromProfile@CSlider@NUISystem@@MAEXXZ	0054bbb0	
+00df9710	C_SLOT_4	self	self	hand_port	?Main@CIsAGuard@CQ_TraderConflictEvilScript@NScript@@EAEXXZ	00df9710	
+00c29d00	C_SLOT_4	self	self	hand_port	?EventStop@CSoundEventGroup@@UAEXPAUCSoundEventManager@@@Z	00c29d00	
+00c29d60	C_SLOT_4	self	self	hand_port	?SetUserPitch@CSoundEventGroup@@UAEXPAUCSoundEventManager@@M@Z	00c29d60	
+00c29d90	C_SLOT_4	self	self	hand_port	?EventRelease@CSoundEventGroup@@UAEXPAUCSoundEventManager@@@Z	00c29d90	

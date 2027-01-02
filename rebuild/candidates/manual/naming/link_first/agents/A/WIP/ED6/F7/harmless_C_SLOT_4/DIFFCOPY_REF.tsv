@@ -1,0 +1,2 @@
+home	row	symbol	reason
+009fbd00	00a10dc0	??_GCRenderTarget@@UAEPAXI@Z	slot 0 of the class table 0x0129C800: the copy calls the destructor of the class, the home has it expanded; same behaviour in 320 runs; the home stands first in the link order; account A 2027-01-02, this address only

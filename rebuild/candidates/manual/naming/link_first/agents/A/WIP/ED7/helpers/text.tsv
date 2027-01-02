@@ -1,0 +1,797 @@
+004047a0	EmitStringParserDestructor	void EmitStringParserDestructor(CStringParser* parser)
+00415940	ConstructCGameComponent	void ConstructCGameComponent(void* p)
+00415e17	CopyMainGameComponentInit	void CopyMainGameComponentInit(void* p, const CMainGameComponentInit& init)
+0041bdf0	DeleteGraphicFrameData	void DeleteGraphicFrameData(CGraphicFrameData* frame)
+00430300	DestroyParentDefClassBase	void DestroyParentDefClassBase(CParentDefClassBase* p)
+00431e80	AssignCControlsDef	void AssignCControlsDef(CControlsDef& to, const CControlsDef& from)
+00431f10	AssignCDefClassBase	void AssignCDefClassBase(CDefClassBase& to, const CDefClassBase& from)
+00431f60	AssignCResource	void AssignCResource(CResource& to, const CResource& from)
+00434370	AssignCEngineDef	void AssignCEngineDef(CEngineDef& to, const CEngineDef& from)
+00437040	DestroyEngineManager	void DestroyEngineManager(CEngineManager* p)
+0043f720	DeleteCRecordWithWideStringAt24	void DeleteCRecordWithWideStringAt24(CRecordWithWideStringAt24* p)
+0043f750	DeleteChangeText	void DeleteChangeText(NPlayerGui::CStatBar::CChangeText* p)
+0043f920	DeleteCRecordWithFourWideStrings	void DeleteCRecordWithFourWideStrings(CRecordWithFourWideStrings* p)
+0043f980	DeleteCRecordWithCharStringAtC	void DeleteCRecordWithCharStringAtC(CRecordWithCharStringAtC* p)
+00442280	DestroyCandidate	void DestroyCandidate(NPlayerGui::CStatBase* p)
+004425c0	DeleteCRecordWithThreeVectors	void DeleteCRecordWithThreeVectors(CRecordWithThreeVectors* p)
+00442e60	DeleteOne	void DeleteOne(NPlayerGui::CDrawHighlightingTargetingCursor* p)
+00444d90	DefineStatBarDestructor	void DefineStatBarDestructor(NPlayerGui::CStatBar* p)
+00444d90	DefineOwnerDestructor	void DefineOwnerDestructor(NPlayerGui::CStatBar* p)
+00444dd0	DefineStatBarDestructor	void DefineStatBarDestructor(NPlayerGui::CStatBar* p)
+00444dd0	DefineOwnerDestructor	void DefineOwnerDestructor(NPlayerGui::CCrimeStatBar* p)
+004480d0	Destroy_CPairCounted_004480d0	void Destroy_CPairCounted_004480d0(CPairCounted_004480d0* pair)
+0044aa60	EmitIntelligentPointerDeletingDestructor	void EmitIntelligentPointerDeletingDestructor()
+00453b15	DestroyCVillagePeopleDef	void DestroyCVillagePeopleDef(CVillagePeopleDef* def)
+00453bc4	DestroyCHitLocationsDef	void DestroyCHitLocationsDef(CHitLocationsDef* def)
+0045460a	DestroyCDegradableDef	void DestroyCDegradableDef(CDegradableDef* def)
+004554c6	DestroyCInventoryDef	void DestroyCInventoryDef(CInventoryDef* def)
+00455d44	DestroyCMaterialDef	void DestroyCMaterialDef(CMaterialDef* def)
+00455dff	DestroyCCombatTypeDef	void DestroyCCombatTypeDef(CCombatTypeDef* def)
+00456010	DestroyCCreatureGenerationFamilyDef	void DestroyCCreatureGenerationFamilyDef(CCreatureGenerationFamilyDef* def)
+004560a9	DestroyCHeroAbilityDef	void DestroyCHeroAbilityDef(CHeroAbilityDef* def)
+0045619e	DestroyOne	void DestroyOne(CHeroStatsDef* def)
+004563c9	DestroyCTextureReplacementDef	void DestroyCTextureReplacementDef(CTextureReplacementDef* def)
+004567db	DestroyCCameraManagerDef	void DestroyCCameraManagerDef(CCameraManagerDef* def)
+0045704a	DestroyCOpinionSourceDef	void DestroyCOpinionSourceDef(COpinionSourceDef* def)
+004570b7	DestroyCSpecialAbilitiesAssassinRushDef	void DestroyCSpecialAbilitiesAssassinRushDef(CSpecialAbilitiesAssassinRushDef* def)
+00457132	DestroyCSpecialAbilitiesBattleChargeDef	void DestroyCSpecialAbilitiesBattleChargeDef(CSpecialAbilitiesBattleChargeDef* def)
+0045720a	DestroyCSpecialAbilitiesMultiStrikeDef	void DestroyCSpecialAbilitiesMultiStrikeDef(CSpecialAbilitiesMultiStrikeDef* def)
+004572a7	DestroyCSpecialAbilitiesMultiArrowDef	void DestroyCSpecialAbilitiesMultiArrowDef(CSpecialAbilitiesMultiArrowDef* def)
+004576db	DestroyCSpecialAbilitiesForcePushDef	void DestroyCSpecialAbilitiesForcePushDef(CSpecialAbilitiesForcePushDef* def)
+0045775a	DestroyCSpecialAbilitiesEnflameDef	void DestroyCSpecialAbilitiesEnflameDef(CSpecialAbilitiesEnflameDef* def)
+004579c2	DestroyCSpecialAbilitiesHealLifeDef	void DestroyCSpecialAbilitiesHealLifeDef(CSpecialAbilitiesHealLifeDef* def)
+00457ae4	DestroyCSpecialAbilitiesTurncoatSpellDef	void DestroyCSpecialAbilitiesTurncoatSpellDef(CSpecialAbilitiesTurncoatSpellDef* def)
+00457e03	DestroyCSpecialAbilitiesSummonSpellDef	void DestroyCSpecialAbilitiesSummonSpellDef(CSpecialAbilitiesSummonSpellDef* def)
+00457ed6	DestroyCSpecialAbilitiesElectrocutedEffectDef	void DestroyCSpecialAbilitiesElectrocutedEffectDef(CSpecialAbilitiesElectrocutedEffectDef* def)
+00458111	DestroyCSpecialAbilitiesDivineWrathDef	void DestroyCSpecialAbilitiesDivineWrathDef(CSpecialAbilitiesDivineWrathDef* def)
+004582d6	DestroyCSpecialAbilitiesUnholyPowerDef	void DestroyCSpecialAbilitiesUnholyPowerDef(CSpecialAbilitiesUnholyPowerDef* def)
+004583fa	DestroyCSpecialAbilitiesCreatureTintDef	void DestroyCSpecialAbilitiesCreatureTintDef(CSpecialAbilitiesCreatureTintDef* def)
+00458476	DestroyCSoundDef	void DestroyCSoundDef(CSoundDef* def)
+0045855a	DestroyCObjectFamilyDef	void DestroyCObjectFamilyDef(CObjectFamilyDef* def)
+004588c6	EmitCCombatSequenceDefVftable	CCombatSequenceDef* EmitCCombatSequenceDefVftable(void* place, const CCombatSequenceDef* p)
+004588e2	DestroyCCombatSequenceDef	void DestroyCCombatSequenceDef(CCombatSequenceDef* def)
+00459abe	DestroyCBrainDef	void DestroyCBrainDef(CBrainDef* def)
+0045a133	DestroyCUILocaleGraphicsDef	void DestroyCUILocaleGraphicsDef(NUISystem::CUILocaleGraphicsDef* def)
+0045fac1	CopyBulletTimeDef	void CopyBulletTimeDef(CSpecialAbilitiesBulletTimeDef& to, const CSpecialAbilitiesBulletTimeDef& from)
+00463950	AssignThingBaseDef	void AssignThingBaseDef(CThingBaseDef& to, const CThingBaseDef& from)
+0046649a	CopyResourceInto	void CopyResourceInto(void* where, const CResource& other)
+0046fedb	DestroyCAppearanceModifierGraphics	void DestroyCAppearanceModifierGraphics(CAppearanceModifierGraphics* graphics)
+0047756c	CopyCEngineLocalDetailObjectDef	void CopyCEngineLocalDetailObjectDef(CEngineLocalDetailObjectDef* where, const CEngineLocalDetailObjectDef& other)
+0047c350	DeleteLogEntryValue	void DeleteLogEntryValue(TLogEntryValue* value)
+0047cf3f	ReferenceReader	void ReferenceReader(CPersistTraits<C3DVector>& traits, CMemoryDataInputStream& stream, C3DVector& value)
+0048a4d0	EmitIntelligentPointerDeletingDestructor	void EmitIntelligentPointerDeletingDestructor()
+0048a4f0	EmitIntelligentPointerDeletingDestructor	void EmitIntelligentPointerDeletingDestructor()
+0048c950	DestroyOne	void DestroyOne(CCreatureAction_SheatheItemToInventory* object)
+004a7710	ConstructTestQuest	CTestQuest* ConstructTestQuest(void* where)
+004a7750	KillOne	void KillOne(CTestQuest* p)
+004a8380	Kill_004a8380	void Kill_004a8380(CAtmosProcess* process)
+004a83a0	Kill_004a83a0	void Kill_004a83a0(CScriptInfoManager* manager)
+004a90f0	Kill_004a90f0	void Kill_004a90f0(SStringRecord_004a90f0* object)
+004aa750	KillOne	void KillOne(CUnprovenRecord_004AA750* p)
+004aa7f0	Destroy_COwner_004aa7f0	void Destroy_COwner_004aa7f0(COwner_004aa7f0* object)
+004abde0	Destroy_CWideStringPairOwner_004abde0	void Destroy_CWideStringPairOwner_004abde0(CWideStringPairOwner_004abde0* object)
+004ac700	Destroy_SPairCMember_0099eae0CountedPointer_004ac700	void Destroy_SPairCMember_0099eae0CountedPointer_004ac700(SPairCMember_0099eae0CountedPointer_004ac700* object)
+004ac780	Destroy_CPairCounted_004ac780	void Destroy_CPairCounted_004ac780(CPairCounted_004ac780* pair)
+004ac8a0	DestroySetOfLong	void DestroySetOfLong(std::set<long>* container)
+004ad650	DeleteMessageEventManager	void DeleteMessageEventManager(CMessageEventManager* manager)
+004ad8d0	Destroy_CEntryListOwner_004ad8d0	void Destroy_CEntryListOwner_004ad8d0(CEntryListOwner_004ad8d0* object)
+004ad930	Destroy_CBufferOwner_004ad930	void Destroy_CBufferOwner_004ad930(CBufferOwner_004ad930* object)
+004addf0	DeleteOne	void DeleteOne(std::map<void*, CBulletTimeManager::CBulletTimeInfo>* object)
+004ae3b0	CreateSkeletalMorphResourceManager	CSkeletalMorphResourceManager* CreateSkeletalMorphResourceManager()
+004ae3b0	DestroySkeletalMorphResourceManager	void DestroySkeletalMorphResourceManager(CSkeletalMorphResourceManager* manager)
+004ae4d0	DeleteFactionManager_004ae4d0	void DeleteFactionManager_004ae4d0(CFactionManager* p)
+004ae7b0	Kill_004ae7b0	void Kill_004ae7b0(std::_Rb_tree<long, std::pair<long const, CScriptConversation>, std::_Select1st<std::pair<long const, CScriptConversation> > >* obj
+004b6a80	TUHarness_DestroyPersistEntry	void TUHarness_DestroyPersistEntry(TPersistEntry* entry)
+004b72f0	DestroyBoast	void DestroyBoast(CBoast* boast)
+004b85d0	ReferenceReader	void ReferenceReader(CPersistTraits<int>& traits, CMemoryDataInputStream& stream, int& value)
+004b9320	DestroyRecord_004b9320	void DestroyRecord_004b9320(CUnprovenCountedRecord_004b9320* p)
+004bbf00	CallGetRenderPositionForThing	C3DVector FABLE_FASTCALL CallGetRenderPositionForThing(const CThing& thing, float interpolation)
+004c1d40	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator< ::std::pair<void* const, CRGBColour>, ::std::_Nonconst_traits< ::std::pair<void* const, CRGBColour
+004c2df0	EmitBlendStateDestructor	void EmitBlendStateDestructor(C3DAnimationBlendState* state)
+004c2e90	DestroyOne	void DestroyOne(C3DAnimationInterpolator* interpolator)
+004c37b0	DeleteRecord_004c37b0	void DeleteRecord_004c37b0(CUnprovenIVCountedRecord_004c37b0* p)
+004d0e20	DestroySetOfUnsignedLong	void DestroySetOfUnsignedLong(std::set<unsigned long>* container)
+004d1d50	DestroyOne	void DestroyOne(CCRCSymbolMap* map)
+004d1db0	EmitSubtitledMessageDestructor	void EmitSubtitledMessageDestructor(CSubtitledMessage* message)
+004d6931	EmitIntelligentPointerDeletingDestructor	void EmitIntelligentPointerDeletingDestructor()
+004da68a	Kill_004da68a	void Kill_004da68a(std::pair<long, CCharString>* p)
+004da8b7	DestroyOne	void DestroyOne(CTCTargetingBase* object)
+004da967	DestroyOne	void DestroyOne(CTCActionUseBase* object)
+004db004	DestroyOne	void DestroyOne(CTCSmashableBase* object)
+004db47d	EmitSoundAtmosphereDestructor	void EmitSoundAtmosphereDestructor(CTCSoundAtmosphere* p)
+004dbf56	DestroyOne	void DestroyOne(CTCTargeted* object)
+004dc600	EmitInventoryItemDestructor	void EmitInventoryItemDestructor(CTCInventoryItem* p)
+004dc7c8	DestroyOne	void DestroyOne(CTCExpression* object)
+004dc916	EmitInterestingToVillagersDestructor	void EmitInterestingToVillagersDestructor(CTCInterestingToVillagers* p)
+004dcbce	DestroyOne	void DestroyOne(CTCDecapitation* object)
+004dccd2	DestroyOne	void DestroyOne(CTCResurrectionItem* object)
+004dcda4	EmitCarriedActionUseReadDestructor	void EmitCarriedActionUseReadDestructor(CTCCarriedActionUseRead* p)
+004dcdfd	DestroyOne	void DestroyOne(CTCDRumble* object)
+004dcf4e	DestroyOne	void DestroyOne(CTCHasName* object)
+004ddf6f	DestroyOne	void DestroyOne(CTCUserActionPointBase* object)
+004de60a	DestroyCTCActivationReceptorBase	void DestroyCTCActivationReceptorBase(CTCActivationReceptorBase* receptor)
+004df885	DestroyMapOfLongLong	void DestroyMapOfLongLong(std::map<long, long>* container)
+004dfaa2	DestroyMapOfIdleStateGroupToLong	void DestroyMapOfIdleStateGroupToLong(std::map<EIdleStateGroup, long>* container)
+004dfac0	DestroyMapOfIdleStateGroupToStateGroup	void DestroyMapOfIdleStateGroupToStateGroup(std::map<EIdleStateGroup, CAIStateGroupBase*>* container)
+004dfc0b	Kill_004dfc0b	void Kill_004dfc0b(std::pair<const long, CEnginePrimitiveHandle>* object)
+004dfe94	DestroyCCarryingDef	void DestroyCCarryingDef(CCarryingDef* def)
+004e0545	DestroyCCreatureGeneratorDef	void DestroyCCreatureGeneratorDef(CCreatureGeneratorDef* def)
+004e0ae8	DestroyOne	void DestroyOne(CTCGatherPointBase* object)
+004e0b7d	DestroyCCreatureModeDef	void DestroyCCreatureModeDef(CCreatureModeDef* def)
+004e0deb	DestroyCFishingDef	void DestroyCFishingDef(CFishingDef* def)
+004e0fce	DestroyCTurncoatDef	void DestroyCTurncoatDef(CTurncoatDef* def)
+004e108c	DestroyCTavernGameDef	void DestroyCTavernGameDef(CTavernGameDef* def)
+004e13df	DestroyCKrakenDef	void DestroyCKrakenDef(CKrakenDef* def)
+004e1cfc	DeleteOne	void DeleteOne(CAttackHistoryCombo* object)
+004e2b2c	DestroyCParticleAttacherDef	void DestroyCParticleAttacherDef(CParticleAttacherDef* def)
+004e30c8	DestroyCExplosionDef	void DestroyCExplosionDef(CExplosionDef* def)
+004e37bf	DestroyOne	void DestroyOne(CTCTargetingPlayer* object)
+004e3e0b	DestroyCSkeletalMorphDef	void DestroyCSkeletalMorphDef(CSkeletalMorphDef* def)
+004e3e89	DestroyCReplaceableMeshDef	void DestroyCReplaceableMeshDef(CReplaceableMeshDef* def)
+004e7578	KillOne	void KillOne(CTCBoastingPodium* p)
+004e769f	CreateLightningNode	CTCLightningNode* CreateLightningNode(CThing* owner)
+004e7e7f	KillOne	void KillOne(CTCHitLocations* p)
+004fde50	Fable_Use_004fde50	void Fable_Use_004fde50(void* p)
+0050f3a0	EmitIntelligentPointerDeletingDestructor	void EmitIntelligentPointerDeletingDestructor()
+00511ce0	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator< ::std::pair<CThingBuilding* const, ::std::list<CThingAICreature*, ::std::allocator<CThingAICreatur
+00512050	DestroyMapInfo	void DestroyMapInfo(CMapInfo* info)
+00515520	DestroyRecord_00515520	void DestroyRecord_00515520(CUnprovenCountedRecord_00515520* p)
+00517620	DeleteSeaBodyDesc	void DeleteSeaBodyDesc(CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc* p)
+00517650	Destroy_COwner_00517650	void Destroy_COwner_00517650(COwner_00517650* object)
+00519100	DeleteOne	void DeleteOne(std::set<long>* object)
+0051a0a0	TUHarness_CThingMapManager	void TUHarness_CThingMapManager()
+0051c760	KillLayer	void KillLayer(CNavigationAreaUpdate::CNavigationLayerUpdate* p)
+0051c8e0	DeleteRegionConnectionGraph_0051c8e0	void __fastcall DeleteRegionConnectionGraph_0051c8e0(CRegionConnectionGraph* p)
+0051d590	DestroyOne	void DestroyOne(CNavigationAreaInit* init)
+00526050	EmitIntelligentPointerDeletingDestructor	void EmitIntelligentPointerDeletingDestructor()
+00526ef0	DeleteOne	void DeleteOne(CNPCNameValue* object)
+00527170	Destroy_COwner_00527170	void Destroy_COwner_00527170(COwner_00527170* object)
+00527e60	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator< ::std::pair<const unsigned __int64, CThing*>, ::std::_Nonconst_traits< ::std::pair<const unsigned 
+00529db0	DestroyMapOfUnsignedInt64CThing	void DestroyMapOfUnsignedInt64CThing(std::map<unsigned __int64, CThing* >* container)
+0052aad0	DeleteEntityScriptInfo	void DeleteEntityScriptInfo(NThingManager::CEntityRuntimePersistence::CEntityScriptInfo* p)
+0052d5c0	DestroyOne	void DestroyOne(std::_List_base<NUISystem::CChangingStateComponent::EChangingStateComponentState, std::allocator<NUISystem::CChangingStateComponent::E
+005359a0	DeleteActionList	void DeleteActionList(std::list<CCountedPointer<NUISystem::CAction> >* list)
+0053cb7f	DeleteUIStateMap	void DeleteUIStateMap(std::map<unsigned long, NUISystem::CUIState>* states)
+0054dae0	NewActionParamString	void* NewActionParamString(CWideString& value)
+0054db10	MakeOne	void* MakeOne(CWideString& value)
+005533d0	Destroy_CPairCounted_005533d0	void Destroy_CPairCounted_005533d0(CPairCounted_005533d0* pair)
+00553720	Destroy_CBufferOwner_00553720	void Destroy_CBufferOwner_00553720(CBufferOwner_00553720* object)
+005667e0	Destroy_CPairCounted_005667e0	void Destroy_CPairCounted_005667e0(CPairCounted_005667e0* pair)
+00567520	Destroy_CBufferOwner_00567520	void Destroy_CBufferOwner_00567520(CBufferOwner_00567520* object)
+00569940	DestroyOne	void DestroyOne(std::vector<std::basic_string<char> >* strings)
+0056cba0	DestroyBoastMapEntry	void DestroyBoastMapEntry(SBoastMapEntry* entry)
+0056d7b0	DestroyMapOfCMenuEntryCComponent	void DestroyMapOfCMenuEntryCComponent(std::map<NUISystem::CMenuEntry*, NUISystem::CComponent* >* container)
+0056dbc0	Destroy_CBufferOwner_0056dbc0	void Destroy_CBufferOwner_0056dbc0(CBufferOwner_0056dbc0* object)
+0057f407	Dest_val	void __fastcall Dest_val(CIVCountedPointer* self)
+005930f3	EmitContextSensitiveItemPairDestructor	void EmitContextSensitiveItemPairDestructor(TContextSensitiveItemPair* p)
+00593ee9	DestroyMapOfLongToComponent	void DestroyMapOfLongToComponent(std::map<long, NUISystem::CComponent*>* container)
+005b1b5e	DeleteDefPointer_005b1b5e	void DeleteDefPointer_005b1b5e(CDefPointer<const CThingBaseDef>* pointer)
+005baa41	DeleteDefPointer_005baa41	void DeleteDefPointer_005baa41(CDefPointer<const CAppearanceModifierDef>* pointer)
+005bbbce	DeleteEngineTextureMorph	void DeleteEngineTextureMorph(CEngineTextureMorph* morph)
+005bc46c	TakeIsSlotEmpty	CItemPredicate TakeIsSlotEmpty()
+005c1537	DeleteOne	void DeleteOne(NInventory::CPerItemData* object)
+005c2086	CopyCategory_005c2086	void CopyCategory_005c2086(void* where, const TElement& other)
+005c2739	KillOne	void KillOne(NInventory::CCategory* p)
+005cc091	DestroyOne	void DestroyOne(CCreatureAction_UnsheatheItemFromInventory* object)
+005e0010	MakeOne_005e0010	void* MakeOne_005e0010()
+005e0030	MakeOne_005e0030	void* MakeOne_005e0030()
+005e0420	DeleteRecord_005e0420	void DeleteRecord_005e0420(CUnprovenIVCountedRecord_005e0420* p)
+005e0a80	EmitAnimComponentPairDestructor	void EmitAnimComponentPairDestructor(std::pair<const CCharString, CIVCountedPointer<CAnimComponentBase> >* value)
+005e0de0	DeleteCCountedDataOwner005e0de0	void DeleteCCountedDataOwner005e0de0(CCountedDataOwner005e0de0* p)
+005eda50	EmitImplicitDestructor	void EmitImplicitDestructor(CTCTavernGame* game)
+005f861e	DeleteDefPointer_005f861e	void DeleteDefPointer_005f861e(CDefPointer<const CHeroAbilityDef>* pointer)
+005f8736	EmitHeroAbilityPairDestructor	void EmitHeroAbilityPairDestructor(THeroAbilityPair* p)
+00616b40	Destroy_CBufferOwner_00616b40	void Destroy_CBufferOwner_00616b40(CBufferOwner_00616b40* object)
+006172b0	DestroyMapOfLongPairLongLong	void DestroyMapOfLongPairLongLong(std::map<long, std::pair<long, long> >* container)
+00619f50	MakeOne_00619f50	void* MakeOne_00619f50()
+00628ee0	TUHarness_GiveItemToThing	void TUHarness_GiveItemToThing(CThingCreatureBase& creature, CThing& receivingThing, CThing& itemBeingGiven)
+00628f10	TUHarness_PlayerInteractionGreet	void TUHarness_PlayerInteractionGreet(CThingCreatureBase& owner, CThing* target)
+00628f30	TUHarness_PlayerInteractionInsult	void TUHarness_PlayerInteractionInsult(CThingCreatureBase& owner, CThing* target)
+00628f50	TUHarness_PlayerInteractionThreaten	void TUHarness_PlayerInteractionThreaten(CThingCreatureBase& owner, CThing* target)
+00628f70	TUHarness_PlayerInteractionBribe	void TUHarness_PlayerInteractionBribe(CThingCreatureBase& owner, CThing* target)
+00628f90	TUHarness_PlayerInteractionFlirt	void TUHarness_PlayerInteractionFlirt(CThingCreatureBase& owner, CThing* target)
+00628fb0	TUHarness_TavernGameMasterInteraction	void TUHarness_TavernGameMasterInteraction(CThingCreatureBase& owner, CThing* target)
+006290e0	DestroyOne	void DestroyOne(CCreatureAction_UseObject* object)
+00638c30	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator<long, ::std::_Nonconst_traits<long > >& __a, const std::_Rb_tree_iterator<long, ::std::_Nonconst_tr
+0065e3a3	EmitIntelligentPointerDeletingDestructor	void EmitIntelligentPointerDeletingDestructor()
+006637d0	CreateWeaponHitTargetEffect_Use	void __fastcall CreateWeaponHitTargetEffect_Use(const CThing* weapon, const C3DVector& position, const C3DVector& direction, bool flourish, bool knock
+006691c0	ReferenceClearAttackedByCreature	void ReferenceClearAttackedByCreature(CThingCreatureBase& creature)
+0066a530	TUHarness_GenericStrikeResponseKnockdown	void TUHarness_GenericStrikeResponseKnockdown(CThingCreatureBase& creature, const CThing* thingThatHit, const C3DVector& pointOfHit, const C3DVector& 
+0066c0e0	EmitIntelligentPointerDeletingDestructor	void EmitIntelligentPointerDeletingDestructor()
+00671100	DestroyOne	void DestroyOne(CThingCreatureDef* def)
+00674aa0	Destroy_CBufferOwner_00674aa0	void Destroy_CBufferOwner_00674aa0(CBufferOwner_00674aa0* object)
+00674be0	Destroy_CBufferOwner_00674be0	void Destroy_CBufferOwner_00674be0(CBufferOwner_00674be0* object)
+00674c10	Destroy_CBufferOwner_00674c10	void Destroy_CBufferOwner_00674c10(CBufferOwner_00674c10* object)
+00674de0	Destroy_CBufferOwner_00674de0	void Destroy_CBufferOwner_00674de0(CBufferOwner_00674de0* object)
+00677810	DestroyCPersistTraitsCReactionFrequencyTraitsArray	void DestroyCPersistTraitsCReactionFrequencyTraitsArray(CPersistTraits<CReactionFrequencyTraitsArray>* traits)
+0067c370	TUHarness_DestroyCBlurredAttitudesDef	void TUHarness_DestroyCBlurredAttitudesDef(CBlurredAttitudesDef* def)
+006872b0	EmitMessageEventDeletingDestructor	CMessageEvent* EmitMessageEventDeletingDestructor()
+00693140	GetActionAnimSetList_Use	void __fastcall GetActionAnimSetList_Use(std::vector<CAnimSet*>& sets, CThingCreatureBase& creature, long action)
+00695f40	EmitActionEventNamePairDestructor	void EmitActionEventNamePairDestructor(TActionEventNamePair* p)
+00696060	DeleteCCountedPointerHolder00696060	void DeleteCCountedPointerHolder00696060(CCountedPointerHolder00696060* p)
+006963f0	DeleteCUnprovenRecord_006963f0	void DeleteCUnprovenRecord_006963f0(CUnprovenRecord_006963f0* p)
+00696450	DestroyRecord_00696450	void DestroyRecord_00696450(CUnprovenCountedRecord_00696450* p)
+00696e20	DestroyMapOfCCharStringActionEvent	void DestroyMapOfCCharStringActionEvent(std::map<CCharString, CCountedPointer<NCreatureAction::CActionEventBase> >* container)
+00697a50	CallIsCameraModeInterruptable	bool __fastcall CallIsCameraModeInterruptable(const CCountedPointer<const NCameraModes::CBase>& mode)
+00698a30	CallPlayCameraSoundThroughObservedThing	void __fastcall CallPlayCameraSoundThroughObservedThing(const CThing* thing, const CCameraManagerDef& def, const CCharString& sound)
+0069baf0	EmitIntelligentPointerDeletingDestructor	void EmitIntelligentPointerDeletingDestructor()
+0069cc00	DeleteIVCountedPointer_0069cc00	void DeleteIVCountedPointer_0069cc00(CIVCountedPointer<CUnprovenPointee_0069cc00 >* pointer)
+0069d000	Destroy_CPairCounted_0069d000	void Destroy_CPairCounted_0069d000(CPairCounted_0069d000* pair)
+006b55a0	Destroy_CEnvironmentSpellEffectInterpolator	void Destroy_CEnvironmentSpellEffectInterpolator(CEnvironmentSpellEffectInterpolator* object)
+006b5b00	DestroyTextureSets_006b5b00	void DestroyTextureSets_006b5b00(CIDrawEnvironmentTextureSet* p)
+006b5df0	AssignTheme	void AssignTheme(NEnvironmentInternal::CBlendedEnvironmentTheme& a, const NEnvironmentInternal::CBlendedEnvironmentTheme& theme)
+006b6310	Destroy_CBufferOwner_006b6310	void Destroy_CBufferOwner_006b6310(CBufferOwner_006b6310* object)
+006b6340	Kill_006b6340	void Kill_006b6340(NEnvironmentInternal::CBlendedEnvironmentTheme* object)
+006b63c0	AssignEnvironmentState	void AssignEnvironmentState(CEnvironment::CEnvironmentGameTickState& a, const CEnvironment::CEnvironmentGameTickState& b)
+006b6f10	DestroyThemeSetDay_006b6f10	void DestroyThemeSetDay_006b6f10(NEnvironmentInternal::CEnvironmentThemeSetDay* p)
+006ba6d0	TUHarness_CFaction	void TUHarness_CFaction()
+006c4a00	Destroy_COwner_006c4a00	void Destroy_COwner_006c4a00(COwner_006c4a00* object)
+006c4d70	Destroy_COwner_006c4d70	void Destroy_COwner_006c4d70(COwner_006c4d70* object)
+006c51a0	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator< ::std::pair<const long, COpinionDeed*>, ::std::_Nonconst_traits< ::std::pair<const long, COpinionD
+006c8270	Use_006c8270	void Use_006c8270(std::map<long, COpinionDeed* >* m)
+006c8270	Kill_006c8270	void Kill_006c8270(std::map<long, COpinionDeed* >* m)
+006d61b0	Destroy	void Destroy(CBrainOutput* output)
+006dd690	TUHarness_ShowTrophy	void TUHarness_ShowTrophy(CThingCreatureBase& creature, CThing& trophy, const CCharString& animName, long priority)
+006df860	Use_006df860	void Use_006df860(CCreatureAction_UnsheatheToShowToSheatheTrophy* object)
+006df860	Kill_006df860	void Kill_006df860(CCreatureAction_UnsheatheToShowToSheatheTrophy* object)
+006e2500	DestroyParticleUpdateParameters	void DestroyParticleUpdateParameters(CParticleUpdateParametersKK* parameters)
+006e26c0	DeleteOne	void DeleteOne(CTCDParticleEmitter::CParticleCreationParameters* p)
+006e7b80	DestroyOne	void DestroyOne(CScriptGameResourceObjectMovieBase* movie)
+006ef360	Destroy_COwner_006ef360	void Destroy_COwner_006ef360(COwner_006ef360* object)
+006f0300	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator< ::std::pair<const unsigned __int64, CThingCreatureBase*>, ::std::_Nonconst_traits< ::std::pair<con
+006f0350	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator< ::std::pair<const unsigned __int64, CCombatantInfo>, ::std::_Nonconst_traits< ::std::pair<const un
+006f03a0	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator<std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*> , std::_Nonconst_traits<std::pair<CT
+006f24d0	DestroyMapOfCThingCreatureBaseCAttackingCombatantInfo	void DestroyMapOfCThingCreatureBaseCAttackingCombatantInfo(std::map<CThingCreatureBase*, CAttackingCombatantInfo*>* container)
+006f2fd0	DestroyOne	void DestroyOne(CCombatDebugInfo* info)
+006f30d0	DestroyMapOfCCharStringCCombatSequenceBaseFastcallCThingCreatureBaseCThingCreatureBase	void DestroyMapOfCCharStringCCombatSequenceBaseFastcallCThingCreatureBaseCThingCreatureBase(std::map<CCharString, CCombatSequenceBase* (__fastcall*)(C
+006fb430	Kill_006fb430	void Kill_006fb430(SBuffer_006fb430* object)
+006fb460	DestroySymbolEntry	void DestroySymbolEntry(TSymbolEntry* entry)
+00701ad0	EmitIntelligentPointerDeletingDestructor	void EmitIntelligentPointerDeletingDestructor()
+00708d70	Destroy_CBufferOwner_00708d70	void Destroy_CBufferOwner_00708d70(CBufferOwner_00708d70* object)
+00708da0	DeleteIVCountedPointer_00708da0	void DeleteIVCountedPointer_00708da0(CIVCountedPointer<CUnprovenPointee_00708da0 >* pointer)
+00709390	Destroy_CBufferOwner_00709390	void Destroy_CBufferOwner_00709390(CBufferOwner_00709390* object)
+0070ac30	Destroy_CBufferOwner_0070ac30	void Destroy_CBufferOwner_0070ac30(CBufferOwner_0070ac30* object)
+0070bf50	IsAnimationStateBaseValid_Use	bool __fastcall IsAnimationStateBaseValid_Use(const CMeshDataBank& bank, const C3DAnimationStateBase& state)
+0070c770	IsAnimStateBlendValid_Use	bool __fastcall IsAnimStateBlendValid_Use(const CMeshDataBank& bank, const C3DAnimationBlendState& blend)
+00710280	DeleteIVCountedPointer_00710280	void DeleteIVCountedPointer_00710280(CIVCountedPointer<CUnprovenPointee_00710280 >* pointer)
+00710900	DestroyOne	void DestroyOne(C3DAnimationTransitionState* state)
+00718020	EmitIntelligentPointerDeletingDestructor	void EmitIntelligentPointerDeletingDestructor()
+00718d50	DestroyOne	void DestroyOne(CCreatureAction_PerformExpression* action)
+00719c70	DestroyOne	void DestroyOne(CTCScriptedControl* control)
+0071a570	EmitImplicitDestructor	void EmitImplicitDestructor(NTCScriptedControl::CActionTalkToThing* p)
+0071a810	CreateMapwho	CTCMapwho* CreateMapwho(CThing* owner)
+00722270	DeleteMeshMorphSet_00722270	void DeleteMeshMorphSet_00722270(CTCAppearanceMorphBase::CMeshMorphSet* set)
+00722930	DeleteOne	void DeleteOne(CTCSmokeGenerator::CGenerationPos* p)
+00728650	Destroy_CBufferOwner_00728650	void Destroy_CBufferOwner_00728650(CBufferOwner_00728650* object)
+0072d390	TUHarness_SheatheItemToInventory_ForEnflame	void TUHarness_SheatheItemToInventory_ForEnflame(CThingCreatureBase& creature, const CCharString& itemName, CCreatureActionBase* parentAction)
+0072d3e0	TUHarness_SheatheItemToInventory_ForDivineWrath	void TUHarness_SheatheItemToInventory_ForDivineWrath(CThingCreatureBase& creature, const CCharString& itemName, CCreatureActionBase* parentAction)
+0072d430	TUHarness_SheatheItemToInventory_ForUnholyPower	void TUHarness_SheatheItemToInventory_ForUnholyPower(CThingCreatureBase& creature, const CCharString& itemName, CCreatureActionBase* parentAction)
+0072da60	DestroyOne	void DestroyOne(CTCSpecialAbilities* abilities)
+0072f040	CreateActionUseBuyHouse	CTCActionUseBuyHouse* CreateActionUseBuyHouse(CThing* owner)
+00731330	DestroyOne	void DestroyOne(CTCDoor* object)
+00732cb0	DestroyOne	void DestroyOne(CTCClock* object)
+00736910	CallGiveHeroMeleeAbility	void __fastcall CallGiveHeroMeleeAbility(long defIndex, bool give)
+00737370	CopyMeleeAttackDataInto_00737370	void CopyMeleeAttackDataInto_00737370(void* where, const CCombatAbilityMeleeAttackData& other)
+00737db0	DeleteIVCountedPointer_00737db0	void DeleteIVCountedPointer_00737db0(CIVCountedPointer<CUnprovenPointee_00737db0 >* pointer)
+00738780	Destroy_CPairCounted_00738780	void Destroy_CPairCounted_00738780(CPairCounted_00738780* pair)
+00739dd0	DestroyCAnimFilterOf2Groups	void DestroyCAnimFilterOf2Groups(CAnimFilterOf2Groups* filter)
+0073a5d0	DestroyCModeDragonBase	void DestroyCModeDragonBase(NCreatureMode::CModeDragonBase* mode)
+00740540	DestroyOne	void DestroyOne(NCreatureMode::CModeJackOfBladesScream* mode)
+00742fd0	DestroyCModeDragonFlyingBase	void DestroyCModeDragonFlyingBase(NCreatureMode::CModeDragonFlyingBase* mode)
+00743000	DestroyCModeDragonFlying	void DestroyCModeDragonFlying(NCreatureMode::CModeDragonFlying* mode)
+00743120	EmitImplicitDestructor	void EmitImplicitDestructor(NCreatureMode::CModeBriarRoseConcentrate* p)
+00743530	DestroyCandidate	void DestroyCandidate(NCreatureMode::CModeGuildmasterPowerUpHeal* p)
+007436d0	DestroyCandidate	void DestroyCandidate(NCreatureMode::CModeGuildmasterPowerUpSpeed* p)
+007462f0	Destroy_CTCPerceiveThing	void Destroy_CTCPerceiveThing(CTCPerceiveThing* p)
+00746d00	DestroyOne	void DestroyOne(CTCBed* object)
+00755cb0	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator< ::std::pair<const CCharString, ::std::pair<long, long> >, ::std::_Nonconst_traits< ::std::pair<con
+0075ba30	AssignRigidBodyConfig	void AssignRigidBodyConfig(CRigidBody::CRigidBodyConfig& to, const CRigidBody::CRigidBodyConfig& from)
+0075f0b0	DeleteOne	void DeleteOne(CTCCameraPointScriptedSpline::CKeyCamera* p)
+0075f7c0	Destroy_CBufferOwner_0075f7c0	void Destroy_CBufferOwner_0075f7c0(CBufferOwner_0075f7c0* object)
+00764e50	Destroy_CBufferOwner_00764e50	void Destroy_CBufferOwner_00764e50(CBufferOwner_00764e50* object)
+00768910	Destroy_COwner_00768910	void Destroy_COwner_00768910(COwner_00768910* object)
+00768bf0	TUHarness_DestroyAttackParticleAndEndPoints	void TUHarness_DestroyAttackParticleAndEndPoints(AttackParticleAndEndPoints* points)
+0076b4f0	DestroyAttackParticleVector_0076b4f0	void DestroyAttackParticleVector_0076b4f0(std::vector<AttackParticleAndEndPoints>* p)
+0076deb0	CallGetProjectileTrailElementFromPoint	std::pair<C3DVector, C3DVector> __fastcall CallGetProjectileTrailElementFromPoint(const C3DVector& point)
+00770020	Destroy_CBufferOwner_00770020	void Destroy_CBufferOwner_00770020(CBufferOwner_00770020* object)
+00771b00	Destroy_CBufferOwner_00771b00	void Destroy_CBufferOwner_00771b00(CBufferOwner_00771b00* object)
+00776cf0	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator< ::std::pair<const long, CShopItem>, ::std::_Nonconst_traits< ::std::pair<const long, CShopItem> > 
+007783f0	TUHarness_CTCShop	void TUHarness_CTCShop(CThing* thing)
+007803d0	TUHarness_DestroyCFirePoint	void TUHarness_DestroyCFirePoint(NFire::CFirePoint* point)
+00782c80	Destroy_COwner_00782c80	void Destroy_COwner_00782c80(COwner_00782c80* object)
+00785d80	Destroy_CTCVolumeContainmentTracker	void Destroy_CTCVolumeContainmentTracker(CTCVolumeContainmentTracker* p)
+0078adf0	EmitFireMissileWeaponDestructor	void EmitFireMissileWeaponDestructor(CCreatureAction_FireMissileWeapon* action)
+0078afc0	DestroyOne	void DestroyOne(CTCHeroRangedAttacks* object)
+0078e1f0	DeletePairedRecord	void DeletePairedRecord(CPairedIntelligentPointerRecord* p)
+0078e370	DeleteOne	void DeleteOne(CTCDivineWrath::PerEffectInfo* p)
+007938e0	DeleteOne	void DeleteOne(CUnprovenRecord_007938e0* object)
+007939a0	DeleteOne	void DeleteOne(CTCUnholyPower::PerEffectInfo* p)
+0079a4d0	DestroyShopKeeper_0079a4d0	void DestroyShopKeeper_0079a4d0(CTCShopKeeper* keeper)
+0079bdf0	Create_CTCSummonSpell	CTCSummonSpell* Create_CTCSummonSpell(CThing& owner)
+007a50f0	Create_CTCWillEnflame	CTCWillEnflame* Create_CTCWillEnflame(CThing& owner)
+007abab0	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator< ::std::pair<const CCharString, bool>, ::std::_Nonconst_traits< ::std::pair<const CCharString, bool
+007add50	DestroyMap	void DestroyMap(std::map<CCharString, bool>* container)
+007aeb70	DestroyMapOfCCharStringVectorCCharString	void DestroyMapOfCCharStringVectorCCharString(std::map<CCharString, std::vector<CCharString> >* container)
+007b9d30	TUHarness_CTCTavernTable	void TUHarness_CTCTavernTable(CThing* thing)
+007ca030	DeleteIVCountedPointer_007ca030	void DeleteIVCountedPointer_007ca030(CIVCountedPointer<CUnprovenPointee_007ca030 >* pointer)
+007d1aa0	DestroyCoinBase_007d1aa0	void DestroyCoinBase_007d1aa0(CTCTavernGameCoinBase* game)
+007d5e80	DestroyCTCTavernGameCardBase	void DestroyCTCTavernGameCardBase(CTCTavernGameCardBase* game)
+007d7950	TUHarness_CCardDef	void TUHarness_CCardDef()
+007dc6a0	Destroy_CBufferOwner_007dc6a0	void Destroy_CBufferOwner_007dc6a0(CBufferOwner_007dc6a0* object)
+007dca90	DestroyOne	void DestroyOne(CTCTavernGameCardBlackjack* game)
+007dfca0	DestroyOne	void DestroyOne(CTCFish* object)
+007e0db0	Create_CTCEffectOnDie	CTCEffectOnDie* Create_CTCEffectOnDie(CThing& owner)
+007e48e0	DestroyOne	void DestroyOne(CTCWillResponse* object)
+007e7030	Destroy_CTCOracleMinigame	void Destroy_CTCOracleMinigame(CTCOracleMinigame* p)
+007e74d0	DestroyOne	void DestroyOne(CScriptGameResourceObjectScriptedThingBase* thing)
+007e9070	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator< ::std::pair<CThing* const, float>, ::std::_Nonconst_traits< ::std::pair<CThing* const, float> > >&
+007eb2b0	DestroyPickupGameObject	void DestroyPickupGameObject(CCreatureAction_PickupGameObject* action)
+007eb470	DestroyAddRealObjectToInventory	void DestroyAddRealObjectToInventory(CCreatureAction_AddRealObjectToInventory* action)
+007ed750	TUHarness_ShowItemToThing	void TUHarness_ShowItemToThing(CThingCreatureBase& creature, CThing& receivingThing, CThing& itemBeingShown)
+007f3d60	CallIsElectrocutable_007f3d60	bool CallIsElectrocutable_007f3d60(const CThingFilter_IsElectrocutable& f, const CThingObject& t)
+007f3f20	Kill_007f3f20	void Kill_007f3f20(SVectorPair_007f3f20* object)
+008028d0	GetTargetingRangeForTargetType_Use	float __fastcall GetTargetingRangeForTargetType_Use(unsigned long type, const CTargetingDef& def, const CThing& targeter, const CThing* carried)
+00802b60	GetTargetingRangeForTarget_Use	float __fastcall GetTargetingRangeForTarget_Use(const CThing& target, const CThing& targeter, const CThing* carried)
+0080c140	IsTravellingAway_0080c140	bool IsTravellingAway_0080c140(const C3DVector& a, const C3DVector& b)
+0080dec0	Copy_CIsFirstElementEqualTo	void* Copy_CIsFirstElementEqualTo(void* to, const void* from)
+0080e1a0	Make_CIsFirstElementEqualTo	void* Make_CIsFirstElementEqualTo(void* to, const CIntelligentPointer<CThing>& value)
+008127f0	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator< ::std::pair<const unsigned __int64, CGroupMemberData>, ::std::_Nonconst_traits< ::std::pair<const 
+008249f0	Destroy_CPairCounted_008249f0	void Destroy_CPairCounted_008249f0(CPairCounted_008249f0* pair)
+00825f20	DestroySetOfUInt64	void DestroySetOfUInt64(std::set<unsigned __int64, std::less<unsigned __int64 >, std::allocator<unsigned __int64 > >* container)
+00827470	DeleteCachedVolumes_00827470	void DeleteCachedVolumes_00827470(CCachedVolumes* p)
+00828f10	Destroy_CBufferOwner_00828f10	void Destroy_CBufferOwner_00828f10(CBufferOwner_00828f10* object)
+00835060	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator<void*, ::std::_Nonconst_traits<void* > >& __a, const std::_Rb_tree_iterator<void*, ::std::_Nonconst
+008356c0	DestroySetOfVoid	void DestroySetOfVoid(std::set<void* >* container)
+0083b170	Use_0083b170	TWeaponTrails::const_iterator Use_0083b170(const TWeaponTrails& trails, const EObjectAugmentationType& key)
+008413f0	Kill_008413f0	void Kill_008413f0(SBuffer_008413f0* object)
+0084adc0	DestroyOne	void DestroyOne(CCreatureAction_PerformExpressionExtended* action)
+0084f4d0	KeepC3DFrustrumCtor	void* KeepC3DFrustrumCtor(void* p, const C3DVector& a, const C3DVector& u)
+0085ad00	DestroyOne	void DestroyOne(CCombatActionBase::CStrikeEvent* strikeEvent)
+0085ae90	DeleteStrikeEvent	void DeleteStrikeEvent(CCombatActionBase::CStrikeEvent* strikeEvent)
+0085e510	Destroy_CBufferOwner_0085e510	void Destroy_CBufferOwner_0085e510(CBufferOwner_0085e510* object)
+00865ac0	CallIsKnockdownToStun	bool __fastcall CallIsKnockdownToStun(const CThingCreatureBase& creature)
+00865e40	CallIsHitToDaze	bool __fastcall CallIsHitToDaze(const CThingCreatureBase& creature)
+008699f0	DeleteIVCountedPointer_008699f0	void DeleteIVCountedPointer_008699f0(CIVCountedPointer<CUnprovenPointee_008699f0 >* pointer)
+00870c90	CallGetDataFromEventString	bool __fastcall CallGetDataFromEventString(const CCharString& eventString, long index, CCharString& data)
+008894a0	CopyConstructTheme	void CopyConstructTheme(void* where, const NEnvironmentInternal::CBlendedEnvironmentTheme& theme)
+008aab70	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator< ::std::pair<const CCharString, ::std::vector<CCharString, ::std::allocator<CCharString> > >, ::std
+008bd570	EmitIntelligentPointerDeletingDestructor	void EmitIntelligentPointerDeletingDestructor()
+008c36d0	DestroyOne	void DestroyOne(NCreatureMode::CModeBriarRoseTeleportInvulnerable* mode)
+008c9580	TUHarness_BanditKingStuck	void TUHarness_BanditKingStuck(CThingCreatureBase& creature, CThing& target, long timesToLoop, CThing* stuckEffect, CThing* obstruction)
+008c9a40	AttachEffectToStaff_Use	CThing* __fastcall AttachEffectToStaff_Use(CThingCreatureBase& creature, const CCharString& effect_name)
+008e8c20	DestroyBriarRoseConcentrateInto	void DestroyBriarRoseConcentrateInto(CCreatureAction_BriarRoseConcentrateInto* action)
+008e8cb0	DestroyBriarRoseInvulnerableTeleport	void DestroyBriarRoseInvulnerableTeleport(CCreatureAction_BriarRoseInvulnerableTeleport* action)
+008efd50	DestroyCoin	void DestroyCoin(Coin* coin)
+008effd0	CreateCoin	Coin* CreateCoin()
+008f4990	GetActionAnimSetList_Use	void GetActionAnimSetList_Use(std::vector<CAnimSet*>& anim_set_list, CThingCreatureBase& creature, long action)
+008f6de0	NewHeightMap	CHeightMap* NewHeightMap(CWorld* world, CMap* map)
+008fc840	CopyCurvePair_Emit	std::pair<float, std::list<C3DVector> >* CopyCurvePair_Emit(void* p, const std::pair<float, std::list<C3DVector> >& x)
+008fdcca	KillOne	void KillOne(CAIStateGroup_GoToPub* p)
+00903046	KillOne	void KillOne(CAIStateGroup_JackOfBladesBase* p)
+0090ba50	Kill_0090ba50	void Kill_0090ba50(SVectorPair_0090ba50* object)
+00910b20	DestroyDeclarePlayerACriminal	void DestroyDeclarePlayerACriminal(CCreatureAction_DeclarePlayerACriminal* action)
+009400f0	DestroyOne	void DestroyOne(CCreatureAction_PickCrop* object)
+00945de0	CallIsCookingPot	bool CallIsCookingPot(const CIntelligentPointer<CThing>& item, bool onlyFree)
+009531a0	Use_009531a0	void Use_009531a0(CCreatureAction_DragonRearUpFull* object)
+009531a0	Kill_009531a0	void Kill_009531a0(CCreatureAction_DragonRearUpFull* object)
+00953470	TUHarness_DragonTakeOffIntoFlying	void TUHarness_DragonTakeOffIntoFlying(CThingCreatureBase& creature, std::vector<C3DVector>& movementPoints)
+009536d0	EmitImplicitDestructor	void EmitImplicitDestructor(CCreatureAction_DragonFireBlastBase* action)
+00953a40	NewDragonBurninateInto	CCreatureAction_DragonBurninateInto* NewDragonBurninateInto()
+00957300	DestroyBriarRoseForcePush	void DestroyBriarRoseForcePush(CCreatureAction_BriarRoseForcePush* action)
+00961ab0	GetPredictedTargetPosForThing_Use	C3DVector __fastcall GetPredictedTargetPosForThing_Use(const CThing& creature, const CThing& target)
+00961b90	IsThingInRangeOfPound_Use	bool __fastcall IsThingInRangeOfPound_Use(const CThing& creature, const CThing& target)
+00976e70	DestroyOne	void DestroyOne(CUnprovenCombatAction_00976E70* action)
+009771a0	TUHarness_JackScream	void TUHarness_JackScream(CThingCreatureBase& creature)
+00979910	IsInMeleeWithCombatWheelAttackers_Use	bool __fastcall IsInMeleeWithCombatWheelAttackers_Use(const CThingCreatureBase& creature)
+0097c900	Use_0097c900	void Use_0097c900(CCreatureAction_ScorpionChargeInto* object)
+0097c900	Kill_0097c900	void Kill_0097c900(CCreatureAction_ScorpionChargeInto* object)
+009822e0	DestroyOne	void DestroyOne(CCreatureAction_SendMessage* action)
+00987f30	MakePool_00987f30	CSimpleMemoryPool* MakePool_00987f30()
+0098d710	EmitImplicitDestructor	void EmitImplicitDestructor(CVertexShaderConstantLayout* layout)
+0098f500	DestroyGlobalMemoryHolder	void DestroyGlobalMemoryHolder(CGlobalMemoryHolder* holder)
+0098ff50	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator< ::std::pair<const CThreadedFileManager::CPendingObjectSortKey, CThreadedFileManager::CFileObject*>
+0098ffa0	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator< ::std::pair<const unsigned long, CThreadedFileManager::CFileObject*>, ::std::_Nonconst_traits< ::s
+00990c60	DestroyMapOfUnsignedLongCThreadedFileManagerCFileObject	void DestroyMapOfUnsignedLongCThreadedFileManagerCFileObject(std::map<unsigned long, CThreadedFileManager::CFileObject* >* container)
+0099cdc0	Destroy_CBufferOwner_0099cdc0	void Destroy_CBufferOwner_0099cdc0(CBufferOwner_0099cdc0* object)
+009a0630	Kill_009a0630	void Kill_009a0630(SBuffer_009a0630* object)
+009a6e80	MakeOne_009a6e80	void* MakeOne_009a6e80()
+009a8fe0	DestroyBankInfoMapValue	void DestroyBankInfoMapValue(CBankInfoMapValue* value)
+009a9960	Kill_009a9960	void Kill_009a9960(SNamedWideQuad_009a9960* object)
+009aa440	DestroyBankInfoMapValue_009aa210	void DestroyBankInfoMapValue_009aa210(CBankInfoMapValue_009aa210* value)
+009ac130	Use_009ac130	void Use_009ac130(std::map<CCharString, NBankFileManager::CContainedBank >* m)
+009ac130	Kill_009ac130	void Kill_009ac130(std::map<CCharString, NBankFileManager::CContainedBank >* m)
+009acce0	ForceEmitHelper	CDefString ForceEmitHelper(CDefinitionManager* self, long index)
+009b28d0	DeleteRecord_009b28d0	void DeleteRecord_009b28d0(CUnprovenIVCountedRecord_009b28d0* p)
+009b3ea0	DeleteRecord_009b3ea0	void DeleteRecord_009b3ea0(CUnprovenIVCountedRecord_009b3ea0* p)
+009b5d50	DestroyOne	void DestroyOne(CDefinitionManager::CDefClassInfo* info)
+009b6c50	DeleteNamedBufferRecord	void DeleteNamedBufferRecord(CNamedBufferRecord_009b6c50* record)
+009bde90	DestroySubTitle	void DestroySubTitle(CSubTitle* subTitle)
+009bdf10	DeleteSubTitle	void DeleteSubTitle(CSubTitle* subTitle)
+009c20c0	Destroy_CBufferAndString_009c20c0	void Destroy_CBufferAndString_009c20c0(CBufferAndString_009c20c0* object)
+009c2c10	DestroySetOfESurfaceMultisampleType	void DestroySetOfESurfaceMultisampleType(std::set<ESurfaceMultisampleType >* container)
+009ca750	DeleteIVCountedPointer_009ca750	void DeleteIVCountedPointer_009ca750(CIVCountedPointer<CUnprovenPointee_009ca750 >* pointer)
+009cae60	DestroyOne	void DestroyOne(NGameText::CGroupEntry* entry)
+009d3670	DeleteBankPair	void DeleteBankPair(TBankPair* p)
+009d47e0	ThrowBankCreatorException_009d47e0	void ThrowBankCreatorException_009d47e0(const CBankCreatorException& exception)
+009d7550	_Tree_use	int __cdecl _Tree_use(const std::_Rb_tree_iterator<CBankFileAsyncData*, ::std::_Nonconst_traits<CBankFileAsyncData* > >& __a, const std::_Rb_tree_iter
+009d83e0	DeleteOne	void DeleteOne(std::pair<C3DVector, CCharString>* p)
+009d88d0	DestroyMicroThreadDetails_009D88D0	void DestroyMicroThreadDetails_009D88D0(MicroThread::MicroThreadDetails* details)
+009eea50	TUHarness_ConsoleInputPair	void TUHarness_ConsoleInputPair(const CCharString& name, const CCountedPointer<CConsoleInputBase>& input)
+009eedc0	Destroy_SPairCMember_0099eae0CountedPointer_009eedc0	void Destroy_SPairCMember_0099eae0CountedPointer_009eedc0(SPairCMember_0099eae0CountedPointer_009eedc0* object)
+009f08b0	DeleteOne	void DeleteOne(CUnprovenRecord_009f08b0* object)
+009f81c0	EmitGraphicDataBankInfoDestructor	void EmitGraphicDataBankInfoDestructor(CGraphicBankManager::CGraphicDataBankInfo* info)
+009f87c0	DestroyGraphicDataBankInfo	void DestroyGraphicDataBankInfo(CGraphicDataBankInfo* info)
+009f9a10	DeleteWideStringBufferRecord	void DeleteWideStringBufferRecord(CWideStringBufferRecord_009f9a10* record)
+009fbd00	Destroy_009fbd00	void Destroy_009fbd00(CRenderTarget* p)
+009fbd00	MakeOne_009fbd00	void* MakeOne_009fbd00()
+009fcd10	MakeOne_009fcd10	void* MakeOne_009fcd10()
+00a004d0	DestroyGraphicInfoFrameCopy_00A004D0	void DestroyGraphicInfoFrameCopy_00A004D0(const CGraphicInfoFrame& frame)
+00a00750	DestroyGraphicInfoFrameCopy_00A00750	void DestroyGraphicInfoFrameCopy_00A00750(const CGraphicInfoFrame& frame)
+00a00c80	DestroyGraphicInfoFrameCopy_00A00C80	void DestroyGraphicInfoFrameCopy_00A00C80(const CGraphicInfoFrame& frame)
+00a01c50	DestroyIntelligentPointer	void DestroyIntelligentPointer(CBaseIntelligentPointer* p)
+00a07980	MakeOne_00a07980	void* MakeOne_00a07980()
+00a0a4d0	Destroy_SPairCMember_0099eae0CountedPointer_00a0a4d0	void Destroy_SPairCMember_0099eae0CountedPointer_00a0a4d0(SPairCMember_0099eae0CountedPointer_00a0a4d0* object)
+00a0bd40	EmitCASoundBankDestructor	void EmitCASoundBankDestructor(CASoundBank* bank)
+00a16e50	Destroy	void Destroy(CCountedRecord_00a16e50* p)
+00a205c0	Kill_00a205c0	void Kill_00a205c0(std::pair<const long, CNavigatorAStar::CAStarState>* object)
+00a220e0	DestroyMultimapOfFloatCANavQuadTreeNode	void DestroyMultimapOfFloatCANavQuadTreeNode(std::multimap<float, const CANavQuadTreeNode*>* container)
+00a2a760	Destroy_CPairCounted_00a2a760	void Destroy_CPairCounted_00a2a760(CPairCounted_00a2a760* pair)
+00a2b630	ReferenceMeshDataConstructor	void* ReferenceMeshDataConstructor(const CPhysicsMeshInfo* owner)
+00a2b630	DestroyOne	void DestroyOne(CPhysicsMeshInfo::CMeshData* data)
+00a30e20	Destroy_COwner_00a30e20	void Destroy_COwner_00a30e20(COwner_00a30e20* object)
+00a32690	EmitMeshVolumeDestructor	void EmitMeshVolumeDestructor(C3DMeshVolume* volume)
+00a326d0	DestroyIndexedMeshVolume	void DestroyIndexedMeshVolume(TIndexedMeshVolume* entry)
+00a32af0	DestroyPair	void DestroyPair(Element* p)
+00a3d460	CreateOne	void* CreateOne()
+00a43780	DeleteIVCountedPointer_00a43780	void DeleteIVCountedPointer_00a43780(CIVCountedPointer<CUnprovenPointee_00a43780 >* pointer)
+00a440f0	DeleteLipSyncSampleData_00a440f0	void __fastcall DeleteLipSyncSampleData_00a440f0(CLipSyncSampleData* p)
+00a49d40	Destroy_SPairCMember_0099eae0CountedPointer_00a49d40	void Destroy_SPairCMember_0099eae0CountedPointer_00a49d40(SPairCMember_0099eae0CountedPointer_00a49d40* object)
+00a4a820	Destroy_CBufferOwner_00a4a820	void Destroy_CBufferOwner_00a4a820(CBufferOwner_00a4a820* object)
+00a51d90	EmitIntelligentPointerDeletingDestructor	void EmitIntelligentPointerDeletingDestructor()
+00a5e670	KillOne	void KillOne(CVertexStreamFormat* p)
+00a5e7b0	DeleteObjectBufferRecord	void DeleteObjectBufferRecord(CObjectBufferRecord_00a5e7b0* record)
+00a6b170	DeleteIVCountedPointer_00a6b170	void DeleteIVCountedPointer_00a6b170(CIVCountedPointer<CUnprovenPointee_00a6b170 >* pointer)
+00a6f960	DestroyPair	void DestroyPair(Element* p)
+00a6f9c0	DestroyNamedMeshVolume	void DestroyNamedMeshVolume(CNamedMeshVolume* record)
+00a72400	Destroy_CBufferOwner_00a72400	void Destroy_CBufferOwner_00a72400(CBufferOwner_00a72400* object)
+00a7f0a0	DestroyRecord_00a7f0a0	void DestroyRecord_00a7f0a0(CUnprovenCountedRecord_00a7f0a0* p)
+00a81380	DestroyMapOfCANavQuadTreeNodeLong	void DestroyMapOfCANavQuadTreeNodeLong(std::map<const CANavQuadTreeNode*, long>* container)
+00a81410	DestroyMapOfLongCANavQuadTreeNode	void DestroyMapOfLongCANavQuadTreeNode(std::map<long, CANavQuadTreeNode*>* container)
+00a81d60	DeleteOne	void DeleteOne(std::pair<unsigned __int64, std::list<C2DLineF> >* p)
+00a833b0	DeleteNavRegion	void DeleteNavRegion(CNavRegion* region)
+00a8d490	Kill_00a8d490	void Kill_00a8d490(SPoolHandle_00a8d490* object)
+00a95f20	DeleteIVCountedPointer_00a95f20	void DeleteIVCountedPointer_00a95f20(CIVCountedPointer<CUnprovenPointee_00a95f20 >* pointer)
+00a962f0	DeleteRecord_00a962f0	void DeleteRecord_00a962f0(CUnprovenIVCountedRecord_00a962f0* p)
+00a97e10	Destroy_CBufferOwner_00a97e10	void Destroy_CBufferOwner_00a97e10(CBufferOwner_00a97e10* object)
+00a9d270	DestroyOne	void DestroyOne(C3DMeshFileEngineMaterialChunk* chunk)
+00a9d3a0	DestroyOne	void DestroyOne(C3DMeshFilePrimitiveChunk* chunk)
+00a9d3c0	DestroyOne	void DestroyOne(C3DMeshFileClothChunk* chunk)
+00aa7250	KillOne	void KillOne(C3DMeshFileXVertexDataChunk* p)
+00aa72a0	KillOne	void KillOne(C3DMeshFileXTriangleStripChunk* p)
+00aa7320	DestroyOne	void DestroyOne(C3DMeshFileXUVTangentChunk* chunk)
+00aadf90	Destroy_CBufferOwner_00aadf90	void Destroy_CBufferOwner_00aadf90(CBufferOwner_00aadf90* object)
+00abefa0	DestroyFilenames	void DestroyFilenames(C3DMeshMaterial::CFilenames* filenames)
+00ac37b0	DestroyOne	void DestroyOne(C3DMeshPartitionElement* p)
+00ac3990	Destroy_CBufferOwner_00ac3990	void Destroy_CBufferOwner_00ac3990(CBufferOwner_00ac3990* object)
+00ac39c0	DeleteTreeNode_00ac39c0	void DeleteTreeNode_00ac39c0(C3DMeshPartitionBuilderElement* node)
+00ac6210	DestroyMapFilenames	void DestroyMapFilenames(C3DMeshFileEngineMaterialChunk::CMapFilenames* names)
+00ad0100	CopyFace	QuadricOptimiserInternals::COptimisedFace* CopyFace(void* p, const QuadricOptimiserInternals::COptimisedFace& f)
+00ad1b60	Destroy_CPairCounted_00ad1b60	void Destroy_CPairCounted_00ad1b60(CPairCounted_00ad1b60* pair)
+00ad2640	Destroy_CPairCounted_00ad2640	void Destroy_CPairCounted_00ad2640(CPairCounted_00ad2640* pair)
+00ad33e0	Destroy_CPairCounted_00ad33e0	void Destroy_CPairCounted_00ad33e0(CPairCounted_00ad33e0* pair)
+00ad4f80	Destroy_CBufferOwner_00ad4f80	void Destroy_CBufferOwner_00ad4f80(CBufferOwner_00ad4f80* object)
+00ad79c0	Kill_00ad79c0	void Kill_00ad79c0(QuadricOptimiserInternals::COptimisedVertex* object)
+00ad8770	DeleteOptimisedPrimitive	void DeleteOptimisedPrimitive(QuadricOptimiserInternals::COptimisedPrimitive* primitive)
+00adb8d0	DestroyMapOfUnsignedLongCVertexGroupBlockOptimiserCGroupInfo	void DestroyMapOfUnsignedLongCVertexGroupBlockOptimiserCGroupInfo(std::map<unsigned long, CVertexGroupBlockOptimiser::CGroupInfo >* container)
+00adbe50	Kill_00adbe50	void Kill_00adbe50(CVertexGroupBlock* object)
+00ae67d0	DeleteOne	void DeleteOne(std::set<unsigned long>* object)
+00ae9770	Destroy_CPairCounted_00ae9770	void Destroy_CPairCounted_00ae9770(CPairCounted_00ae9770* pair)
+00af1ba0	DeleteIVCountedPointer_00af1ba0	void DeleteIVCountedPointer_00af1ba0(CIVCountedPointer<CUnprovenPointee_00af1ba0 >* pointer)
+00af6570	EmitComponentInstanceDestructor	void EmitComponentInstanceDestructor(NParticleEngine::CComponentInstance* instance)
+00af65b0	DestroyComponentSlot	void DestroyComponentSlot(TComponentSlot* slot)
+00af69d0	DestroyThingPredicateRecord	void DestroyThingPredicateRecord(CThingPredicateRecord* record)
+00af70a0	Destroy_CBufferOwner_00af70a0	void Destroy_CBufferOwner_00af70a0(CBufferOwner_00af70a0* object)
+00af8a40	MakeOne_00af8a40	void* MakeOne_00af8a40()
+00af8ca0	MakeHeap_00af8ca0	CDynamicObjectHeap<116, 529>* MakeHeap_00af8ca0()
+00afe9b0	Kill_00afe9b0	SetPrimitiveInfoMember FABLE_CDECL Kill_00afe9b0()
+00b09e40	DestroyOne	void DestroyOne(std::_List_base<CEnginePrimitiveSpriteTrail::CSpriteTrailEntry, std::allocator<CEnginePrimitiveSpriteTrail::CSpriteTrailEntry > >* lis
+00b0a160	DestroyOne	void DestroyOne(NParticleEngine::CPSCSingleSprite* component)
+00b18780	DestroyOne	void DestroyOne(NParticleEngine::CPSCAttractor* component)
+00b22eb0	Destroy_CBufferOwner_00b22eb0	void Destroy_CBufferOwner_00b22eb0(CBufferOwner_00b22eb0* object)
+00b22ee0	DestroyCSplineRandomOffsetData	void DestroyCSplineRandomOffsetData(NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData* data)
+00b2ed00	Destroy_CBufferOwner_00b2ed00	void Destroy_CBufferOwner_00b2ed00(CBufferOwner_00b2ed00* object)
+00b2ed60	DeleteGraphicFrame	void DeleteGraphicFrame(CGraphicFrame* frame)
+00b2fb30	DestroyCandidate	void DestroyCandidate(CEnginePrimitiveOcclusionInfo* p)
+00b36c50	CopyShadowClipVolume	void CopyShadowClipVolume(void* where, const CShadowClipVolume& other)
+00b38600	CopyShadowRendererSceneData	void CopyShadowRendererSceneData(void* where, const CShadowRendererSceneData& other)
+00b3e9d0	DestroyMapOfCTextureCEngineResourceManagerCExternalTextureAllocationInfo	void DestroyMapOfCTextureCEngineResourceManagerCExternalTextureAllocationInfo(std::map<CTexture*, CEngineResourceManager::CExternalTextureAllocationIn
+00b43bb0	DestroyOne	void DestroyOne(std::_List_base<CEngineMap*, std::allocator<CEngineMap* > >* list)
+00b440a0	Destroy_CPairCounted_00b440a0	void Destroy_CPairCounted_00b440a0(CPairCounted_00b440a0* pair)
+00b44420	Kill_00b44420	void Kill_00b44420(CEngineMap* object)
+00b564c0	DestroyCVertexBufferWin32	void DestroyCVertexBufferWin32(CVertexBufferWin32* buffer)
+00b83260	DeleteIVCountedPointer_00b83260	void DeleteIVCountedPointer_00b83260(CIVCountedPointer<CUnprovenPointee_00b83260 >* pointer)
+00b8f220	Destroy_CPairCounted_00b8f220	void Destroy_CPairCounted_00b8f220(CPairCounted_00b8f220* pair)
+00b96860	Destroy_CPairCounted_00b96860	void Destroy_CPairCounted_00b96860(CPairCounted_00b96860* pair)
+00ba8c70	DestroyStaticMeshesBase_00ba8c70	void DestroyStaticMeshesBase_00ba8c70(CEnginePrimitiveManagerStaticMeshesBase* manager)
+00ba9300	DestroyPair	void DestroyPair(Element* p)
+00baa030	Destroy_CBufferOwner_00baa030	void Destroy_CBufferOwner_00baa030(CBufferOwner_00baa030* object)
+00bb99a0	DestroyDecalGroup_00bb99a0	void DestroyDecalGroup_00bb99a0(CEnginePrimitiveManagerParticleDecalGroup* group)
+00bc2280	DestroySpriteGroup_00bc2280	void DestroySpriteGroup_00bc2280(CEnginePrimitiveManagerParticleSpriteGroup* group)
+00bcc340	DestroyCandidate	void DestroyCandidate(CEngineInternalPrimitiveSpriteTrail* p)
+00bcd9a0	Destroy_CBufferOwner_00bcd9a0	void Destroy_CBufferOwner_00bcd9a0(CBufferOwner_00bcd9a0* object)
+00bce420	DestroyRecord_00bce420	void DestroyRecord_00bce420(CUnprovenCountedRecord_00bce420* p)
+00bd7ef0	DestroyAnimatedMeshesBase_00bd7ef0	void DestroyAnimatedMeshesBase_00bd7ef0(CEnginePrimitiveManagerAnimatedMeshesBase* manager)
+00bd8930	Destroy_CBufferOwner_00bd8930	void Destroy_CBufferOwner_00bd8930(CBufferOwner_00bd8930* object)
+00bdd3e0	MakeSome	CEngineLandscapePatch* MakeSome(long count)
+00bdf9b0	Construct_00bdf9b0	CLocalDetailCacheMap::CObjectTypeCollection* Construct_00bdf9b0(void* where)
+00beda30	MakeCCompositeSurfaceInfo	CCompositeSurfaceInfo* MakeCCompositeSurfaceInfo()
+00beda30	KillCCompositeSurfaceInfo	void KillCCompositeSurfaceInfo(CCompositeSurfaceInfo* p)
+00bf8c10	KillLoadTask_00bf8c10	void KillLoadTask_00bf8c10(CLandscapeBackgroundLoadTask* task)
+00bfbbf0	DestroyOne	void DestroyOne(CLocalDetailPrimitiveMeshZSpriteBatch::CObject* object)
+00c09810	Kill_00c09810	void Kill_00c09810(CSoundEventManager* manager)
+00c09830	DeleteAudioParamBlock	void DeleteAudioParamBlock(CAudioParamBlock* block)
+00c0f000	DestroyVisitor	void DestroyVisitor(CFindDriverByIndex* visitor)
+00c13590	Kill_00c13590	void Kill_00c13590(CTimerHost* host)
+00c135b0	Kill_00c135b0	void Kill_00c135b0(CAudioResources* resources)
+00c16c10	ReadBankStandIn	long ReadBankStandIn(CSegmentFile* file)
+00c17260	LoadBank_SameTUCaller	void LoadBank_SameTUCaller(void* file, PKSerialiseCWriter* request)
+00c17800	Kill_00c17800	void Kill_00c17800(CBankData* object)
+00c1bf00	BuildViewMatrixCaller	void FABLE_FASTCALL BuildViewMatrixCaller(CMatrix3x4* target, const C3DVector* position, C3DVector up, C3DVector forward)
+00c1c330	CallTransformHelperPoint	void FABLE_FASTCALL CallTransformHelperPoint(C3DVector* out, const CMatrix3x4& from, const C3DVector& point, const CMatrix3x4& to, bool mirrored)
+00c1c3f0	CallTransformHelperPoint	void FABLE_FASTCALL CallTransformHelperPoint(C3DVector* out, const CMatrix3x4& matrix, const C3DVector& point)
+00c2e080	Kill_00c2e080	void Kill_00c2e080()
+00c30e90	LoadWaveBank_caller	long LoadWaveBank_caller(CSegmentFile* file)
+00c3f0b0	NewArray_00c3f0b0	CSalSw3DVoice* NewArray_00c3f0b0(unsigned int count)
+00c3f6b0	NewArray_00c3f6b0	CSalSw2DVoice* NewArray_00c3f6b0(unsigned int count)
+00c5bef0	MixQuadsMMX_00c5bef0	void __cdecl MixQuadsMMX_00c5bef0(const short* src,unsigned long count,long* dst,short initial,short step)
+00c5e420	DestroyCSalEvent	void DestroyCSalEvent(CSalEvent* event)
+00c5e480	DestroyCSalThread	void DestroyCSalThread(CSalThread* thread)
+00c60ad0	Create_CEAXListener	CEAXListener* Create_CEAXListener()
+00c61b20	Create_CEAXBuffer	CEAXBuffer* Create_CEAXBuffer()
+00c62370	UseRandomPoint	void UseRandomPoint(Holder* h, float radius)
+00c6aae0	MixQuadsMMX_00c6aae0	void FABLE_CDECL MixQuadsMMX_00c6aae0(const short* src,unsigned long count,long* dst,short initial,short step)
+00c6d410	MixBlock16	void __stdcall MixBlock16(const short* src,long* dst,short initial,short step)
+00c6f1a0	MixQuadsMMX_00c6f1a0	void __cdecl MixQuadsMMX_00c6f1a0(const short* src,unsigned long count,long* dst,short initial,short step)
+00c6f800	MixQuadsMMX_00c6f800	void __cdecl MixQuadsMMX_00c6f800(const short* src,unsigned long count,long* dst,short initial,short step)
+00c6fc80	MixQuadsMMX_00c6fc80	void __cdecl MixQuadsMMX_00c6fc80(const short* src,unsigned long count,long* dst,short initial,short step)
+00c6fe10	MixQuadsMMX_00c6fc80	void __cdecl MixQuadsMMX_00c6fc80(const short* src,unsigned long count,long* dst,short initial,short step)
+00c754a0	NewFloatDiffuser	CFloatDiffuser* NewFloatDiffuser()
+00c8e880	_vorbis_pack_books_caller	int __cdecl _vorbis_pack_books_caller(oggpack_buffer* opb, vorbis_info* vi)
+00c95a10	vorbis_book_codeword	long __fastcall vorbis_book_codeword(codebook *book,int entry)
+00c95a10	vorbis_book_codelen	long __fastcall vorbis_book_codelen(codebook *book,int entry)
+00c9cc60	vorbis_bitrate_addblock	int __fastcall vorbis_bitrate_addblock(vorbis_block *vb)
+00c9cc60	vorbis_bitrate_flushpacket	int __fastcall vorbis_bitrate_flushpacket(vorbis_dsp_state *vd,ogg_packet *op)
+00ca7780	DestroyUnknown	void DestroyUnknown(CUnknown* unknown)
+00cb26b0	ImeUi_SendControlKeys_caller	void ImeUi_SendControlKeys_caller(HWND hwnd, bool bUseBackSpace)
+00cb2710	ImeUi_CancelCompString_caller	void ImeUi_CancelCompString_caller(HWND hwnd, bool bUseBackSpace)
+00cb27f0	ImeUi_InitCompStringData_caller	void ImeUi_InitCompStringData_caller()
+00cb2820	ImeUi_DrawCaret_caller	void ImeUi_DrawCaret_caller(unsigned long x, unsigned long y, unsigned long height)
+00cb28f0	ImeUi_SameTuWriter	void __fastcall ImeUi_SameTuWriter()
+00cb2d90	ImeUi_SetSupportLevel_caller	void ImeUi_SetSupportLevel_caller(unsigned long dwImeLevel)
+00cb2f80	ImeUi_DrawImeIndicator_caller	void ImeUi_DrawImeIndicator_caller(bool bDrawCompAttr,bool bDrawOtherUi)
+00cb3420	ImeUi_GetReadingWindowOrientation_caller	void __stdcall ImeUi_GetReadingWindowOrientation_caller(HWND hWnd)
+00cb9200	DeletePersistInfoEntry	void DeletePersistInfoEntry(CPersistInfoEntry* entry)
+00cb9700	EmitEntityScriptBindingPairDestructor	void EmitEntityScriptBindingPairDestructor(TEntityScriptBindingPair* p)
+00cb9ea0	DestroyRecord_00cb9ea0	void DestroyRecord_00cb9ea0(CUnprovenCountedRecord_00cb9ea0* p)
+00cb9ef0	Destroy_SPairCMember_0099eae0CountedPointer_00cb9ef0	void Destroy_SPairCMember_0099eae0CountedPointer_00cb9ef0(SPairCMember_0099eae0CountedPointer_00cb9ef0* object)
+00cd4530	NewScriptDataEmitter	CScriptDataBase* NewScriptDataEmitter()
+00cd4550	EmitTeleportDataDestructor	void EmitTeleportDataDestructor(NScript::CQ_BountyHuntScript::TeleportData* data)
+00cd4a90	NewCalextestData	CScriptDataBase* NewCalextestData()
+00cd4af0	NewCEmptyData	CScriptDataBase* NewCEmptyData()
+00cd4b50	NewCjoss_test_scriptsData	CScriptDataBase* NewCjoss_test_scriptsData()
+00cd4bb0	NewCDanyalTestScriptsData	CScriptDataBase* NewCDanyalTestScriptsData()
+00cdd4a0	NewSpawnedFuncBase	CSpawnedFuncBase* NewSpawnedFuncBase(const CCharString& name, unsigned long id)
+00cdd4c0	DestroyOne	void DestroyOne(CSpawnedFuncBase* func)
+00cdd530	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_SunnyvaleMasterScript* pclass, void (NScript::CQ_SunnyvaleMasterScrip
+00cdd690	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CGlobal_TeleportToHeroGuildScript* pclass, void (NScript::CGlobal_Telepo
+00cddb10	MakeOne	NScript::CIsThingConscious* MakeOne(const CScriptThing& thing)
+00cddb40	NewPredicateEmitter	NScript::CPredicateBase* NewPredicateEmitter(const bool& variable)
+00cddc90	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CPersonalScriptMainScript* pclass, void (NScript::CPersonalScriptMainScr
+00cdf160	MakeOne	NScript::CIsThingAlive* MakeOne(const CScriptThing& thing)
+00ce1200	NewActiveEntityScriptBase	CActiveEntityScriptBase* NewActiveEntityScriptBase(const CScriptThing& entity, FableNScriptUInt64 uid, unsigned long flags)
+00ce1230	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CPersonalScript_GlobalThingsScript* pclass, void (NScript::CPersonalScri
+00ce1ad0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CHeroBoastsScript* pclass, void (NScript::CHeroBoastsScript::*func)())
+00ce6be0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CHeroBoastsScript* pclass, void (NScript::CHeroBoastsScript::*func)(long
+00ce6c10	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CHeroBoastsScript* pclass, void (NScript::CHeroBoastsScript::*func)(CCha
+00ce7650	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CGameflowScript* pclass, void (NScript::CGameflowScript::*func)())
+00cf0540	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CGameflowAssistanceScript* pclass, void (NScript::CGameflowAssistanceScr
+00cf6840	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_ArenaHoldingScriptScript* pclass, void (NScript::CQ_ArenaHoldingScrip
+00cf91a0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CLadyGreyWifeManagerScript* pclass, void (NScript::CLadyGreyWifeManagerS
+00cf95f0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_AmbushTradersScript* pclass, void (NScript::CQ_AmbushTradersScript::*
+00cfaaf0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_ArenaScript* pclass, void (NScript::CQ_ArenaScript::*func)())
+00cfaf50	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_AwakeningTheOracleScript* pclass, void (NScript::CQ_AwakeningTheOracl
+00d00a70	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_BanditCampScript* pclass, void (NScript::CQ_BanditCampScript::*func)(
+00d038c0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_BanditCampBossBattleScript* pclass, void (NScript::CQ_BanditCampBossB
+00d0edb0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_BanditCampBossBattleScript* pclass, void (NScript::CQ_BanditCampBossB
+00d12c00	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_BanditCampHoldingScriptScript* pclass, void (NScript::CQ_BanditCampHo
+00d13110	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_BountyHuntScript* pclass, void (NScript::CQ_BountyHuntScript::*func)(
+00d15170	AssignTeleportData	void AssignTeleportData(TeleportData& target, const TeleportData& source)
+00d172e0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_BountyHuntScript* pclass, void (NScript::CQ_BountyHuntScript::*func)(
+00d18c50	CopyTeleportData	TeleportData* CopyTeleportData(void* where, const TeleportData& source)
+00d1cfa0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_BreakSiegeScript* pclass, void (NScript::CQ_BreakSiegeScript::*func)(
+00d24610	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_BowerstoneTownLifeIntroScript* pclass, void (NScript::CQ_BowerstoneTo
+00d255c0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_DragonBossFightScript* pclass, void (NScript::CQ_DragonBossFightScrip
+00d297e0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_EndGameScript* pclass, void (NScript::CQ_EndGameScript::*func)())
+00d2a9f0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_EndGameFocalSitesScript* pclass, void (NScript::CQ_EndGameFocalSitesS
+00d2d6d0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_EndGameFocalSitesScript* pclass, void (NScript::CQ_EndGameFocalSitesS
+00d2f7d0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_EndGameBossBattleScript* pclass, void (NScript::CQ_EndGameBossBattleS
+00d34700	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_FireHeartScript* pclass, void (NScript::CQ_FireHeartScript::*func)())
+00d34f60	NewFireHeartPatternDef	CFireHeartPatternDef* NewFireHeartPatternDef()
+00d34f80	DestroyOne	void DestroyOne(CFireHeartPatternDef* def)
+00d3bbf0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_GuildTrainingScript* pclass, void (NScript::CQ_GuildTrainingScript::*
+00d50c10	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_GuildTrainingDepartureScript* pclass, void (NScript::CQ_GuildTraining
+00d51500	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_GuildTrainingPreMeleeScript* pclass, void (NScript::CQ_GuildTrainingP
+00d55e70	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_GuildTrainingMeleeScript* pclass, void (NScript::CQ_GuildTrainingMele
+00d5ae20	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_GuildTrainingSkillScript* pclass, void (NScript::CQ_GuildTrainingSkil
+00d5e020	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_GuildTrainingWillScript* pclass, void (NScript::CQ_GuildTrainingWillS
+00d61d00	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_GuildTrainingWoodsDepartureScript* pclass, void (NScript::CQ_GuildTra
+00d66600	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_GuildTrainingWoodsMeleeScript* pclass, void (NScript::CQ_GuildTrainin
+00d67870	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_GuildTrainingWoodsWillScript* pclass, void (NScript::CQ_GuildTraining
+00d69430	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_HangingTreeEvilScript* pclass, void (NScript::CQ_HangingTreeEvilScrip
+00d6f460	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_HangingTreeGoodScript* pclass, void (NScript::CQ_HangingTreeGoodScrip
+00d785c0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_HeroSoulsScript* pclass, void (NScript::CQ_HeroSoulsScript::*func)())
+00d7ae10	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_HeroSoulsThunderScript* pclass, void (NScript::CQ_HeroSoulsThunderScr
+00d7c7e0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_HeroSoulsArenaScript* pclass, void (NScript::CQ_HeroSoulsArenaScript:
+00d80df0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_HeroSoulsBriarScript* pclass, void (NScript::CQ_HeroSoulsBriarScript:
+00d83580	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_HeroSoulsMotherScript* pclass, void (NScript::CQ_HeroSoulsMotherScrip
+00d84cc0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_HeroSoulsGuildmasterScript* pclass, void (NScript::CQ_HeroSoulsGuildm
+00d87c40	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_HeroSoulsNostroScript* pclass, void (NScript::CQ_HeroSoulsNostroScrip
+00d8aac0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_HerosOldHouseScript* pclass, void (NScript::CQ_HerosOldHouseScript::*
+00d8dca0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_HobbeCaveScript* pclass, void (NScript::CQ_HobbeCaveScript::*func)())
+00d973a0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_HobbeCaveScript* pclass, void (NScript::CQ_HobbeCaveScript::*func)(CS
+00d9a140	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_HobbeToothContestScript* pclass, void (NScript::CQ_HobbeToothContestS
+00d9da90	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_HobbeToothContestScript* pclass, void (NScript::CQ_HobbeToothContestS
+00d9e5c0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_MinionCampScript* pclass, void (NScript::CQ_MinionCampScript::*func)(
+00da29f0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_MinionCampScript* pclass, void (NScript::CQ_MinionCampScript::*func)(
+00da3440	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_MinionClifftopChaseScript* pclass, void (NScript::CQ_MinionClifftopCh
+00da8480	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_MinionClifftopChaseScript* pclass, void (NScript::CQ_MinionClifftopCh
+00daad80	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_NewOakValeIntroScript* pclass, void (NScript::CQ_NewOakValeIntroScrip
+00dbf2b0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_OakValeBanditRaidScript* pclass, void (NScript::CQ_OakValeBanditRaidS
+00dc2750	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_OpeningGraveyardSecretPassageScript* pclass, void (NScript::CQ_Openin
+00dca6a0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_OpeningGraveyardSecretPassageScript* pclass, void (NScript::CQ_Openin
+00dcc700	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_OrchardFarmRaidScript* pclass, void (NScript::CQ_OrchardFarmRaidScrip
+00dd22e0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_OrchardFarmRaidEvilScript* pclass, void (NScript::CQ_OrchardFarmRaidE
+00dd2660	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_OrchardFarmRaidGoodScript* pclass, void (NScript::CQ_OrchardFarmRaidG
+00dd2c60	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_PrisonEscapeRescueMotherScript* pclass, void (NScript::CQ_PrisonEscap
+00ddc930	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_PrisonRaceScript* pclass, void (NScript::CQ_PrisonRaceScript::*func)(
+00ddf040	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_PrisonWardenGameScript* pclass, void (NScript::CQ_PrisonWardenGameScr
+00de0830	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_RansomVictimScript* pclass, void (NScript::CQ_RansomVictimScript::*fu
+00de8340	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_RansomVictimScript* pclass, void (NScript::CQ_RansomVictimScript::*fu
+00dec710	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_RansomVictimChiefsHouseScript* pclass, void (NScript::CQ_RansomVictim
+00decab0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_SecretPassageScript* pclass, void (NScript::CQ_SecretPassageScript::*
+00df1380	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_SummoningTheShipScript* pclass, void (NScript::CQ_SummoningTheShipScr
+00df41f0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_TentacleKrakenBossFightScript* pclass, void (NScript::CQ_TentacleKrak
+00df5ff0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_TraderConflictEvilScript* pclass, void (NScript::CQ_TraderConflictEvi
+00dfa430	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_TraderConflictGoodScript* pclass, void (NScript::CQ_TraderConflictGoo
+00e00cc0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_TraderEscortScript* pclass, void (NScript::CQ_TraderEscortScript::*fu
+00e052d0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_TraderEscortScript* pclass, void (NScript::CQ_TraderEscortScript::*fu
+00e0b140	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_UndeadRisingScript* pclass, void (NScript::CQ_UndeadRisingScript::*fu
+00e0e700	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_UndeadRisingScript* pclass, void (NScript::CQ_UndeadRisingScript::*fu
+00e0e980	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_WaspBossScript* pclass, void (NScript::CQ_WaspBossScript::*func)())
+00e13ec0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_WhiteBalverineKnotholeGladeScript* pclass, void (NScript::CQ_WhiteBal
+00e18610	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_WhiteBalverineWWScript* pclass, void (NScript::CQ_WhiteBalverineWWScr
+00e1a970	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_WizardBattleScript* pclass, void (NScript::CQ_WizardBattleScript::*fu
+00e1cd20	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_WizardBattleScript* pclass, void (NScript::CQ_WizardBattleScript::*fu
+00e1dcd0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQR_EscortTraderScript* pclass, void (NScript::CQR_EscortTraderScript::*
+00e1f780	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQR_EscortTraderScript* pclass, void (NScript::CQR_EscortTraderScript::*
+00e25730	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQR_EscortTrader_ManagerScript* pclass, void (NScript::CQR_EscortTrader_
+00e25ef0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQS_GuardianSisterInfoScript* pclass, void (NScript::CQS_GuardianSisterI
+00e26db0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQS_GuardianSisterInfo2_SisterInBanditCampScript* pclass, void (NScript:
+00e27e10	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQS_GuardianTrophyDealerInfoScript* pclass, void (NScript::CQS_GuardianT
+00e29270	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQS_MeetSisterScript* pclass, void (NScript::CQS_MeetSisterScript::*func
+00e2a2d0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQS_ScytheInfoScript* pclass, void (NScript::CQS_ScytheInfoScript::*func
+00e2ad30	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_AmbushScamScript* pclass, void (NScript::CV_AmbushScamScript::*func)(
+00e2ea60	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_AmbushScamScript* pclass, void (NScript::CV_AmbushScamScript::*func)(
+00e374a0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_ArcheryCompetitionScript* pclass, void (NScript::CV_ArcheryCompetitio
+00e374c0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_ArcheryCompetitionScript* pclass, void (NScript::CV_ArcheryCompetitio
+00e38d30	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_AssassinAttacksScript* pclass, void (NScript::CV_AssassinAttacksScrip
+00e39510	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_AssassinAttacksScript* pclass, void (NScript::CV_AssassinAttacksScrip
+00e3b8a0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_BordelloScript* pclass, void (NScript::CV_BordelloScript::*func)())
+00e46ce0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_BanditCampPathScript* pclass, void (NScript::CV_BanditCampPathScript:
+00e4b330	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_BanditTollScript* pclass, void (NScript::CV_BanditTollScript::*func)(
+00e4f7d0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_BeardyBaldyScript* pclass, void (NScript::CV_BeardyBaldyScript::*func
+00e54200	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_BeardyBaldyScript* pclass, void (NScript::CV_BeardyBaldyScript::*func
+00e54830	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_BookCollectingScript* pclass, void (NScript::CV_BookCollectingScript:
+00e54d60	NewConversation	CConversation* NewConversation()
+00e54d80	TUHarness_DestroyCConversation	void TUHarness_DestroyCConversation(CConversation* conversation)
+00e57000	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_BookCollectingScript* pclass, void (NScript::CV_BookCollectingScript:
+00e57d00	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_BeggarAndChildScript* pclass, void (NScript::CV_BeggarAndChildScript:
+00e5d2e0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_BodyGuardScript* pclass, void (NScript::CV_BodyGuardScript::*func)())
+00e62980	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_ChickenKickingScript* pclass, void (NScript::CV_ChickenKickingScript:
+00e690d0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_ChapelOfEvilScript* pclass, void (NScript::CV_ChapelOfEvilScript::*fu
+00e6b3a0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_ChapelOfEvilScript* pclass, void (NScript::CV_ChapelOfEvilScript::*fu
+00e74d20	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_DemonDoorsScript* pclass, void (NScript::CV_DemonDoorsScript::*func)(
+00e75770	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_ExposeMayorScript* pclass, void (NScript::CV_ExposeMayorScript::*func
+00e77640	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_ExposeMayorScript* pclass, void (NScript::CV_ExposeMayorScript::*func
+00e7c810	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_FishermanScript* pclass, void (NScript::CV_FishermanScript::*func)())
+00e7c830	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_FishermanScript* pclass, void (NScript::CV_FishermanScript::*func)(CS
+00e7de10	NewIsVariableFalse	NScript::CIsVariableFalse* NewIsVariableFalse(const bool& variable)
+00e7e1f0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_FishingCompetitionScript* pclass, void (NScript::CV_FishingCompetitio
+00e81f30	DestroyOne	void DestroyOne(NScript::CV_FishingCompetitionScript* script)
+00e82170	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_FisticuffsClubScript* pclass, void (NScript::CV_FisticuffsClubScript:
+00e8b940	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_GhostGrannyNecklaceScript* pclass, void (NScript::CV_GhostGrannyNeckl
+00e8d240	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_GhostGrannyNecklaceScript* pclass, void (NScript::CV_GhostGrannyNeckl
+00e90b90	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_GuildMasterScript* pclass, void (NScript::CV_GuildMasterScript::*func
+00e93bc0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_HiddenBootyScript* pclass, void (NScript::CV_HiddenBootyScript::*func
+00e93e40	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_HauntedHouseScript* pclass, void (NScript::CV_HauntedHouseScript::*fu
+00e985c0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_HeroDollsScript* pclass, void (NScript::CV_HeroDollsScript::*func)())
+00e987a0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_HeroDuelScript* pclass, void (NScript::CV_HeroDuelScript::*func)())
+00e9e090	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_IntroductionToTrophiesScript* pclass, void (NScript::CV_IntroductionT
+00e9e0b0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_IntroductionToTrophiesScript* pclass, void (NScript::CV_IntroductionT
+00e9fcb0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_KnotholeGladeGatesScript* pclass, void (NScript::CV_KnotholeGladeGate
+00ea58e0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_LostTraderScript* pclass, void (NScript::CV_LostTraderScript::*func)(
+00ea7650	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_LostTraderScript* pclass, void (NScript::CV_LostTraderScript::*func)(
+00ea8050	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_MazeResearchScript* pclass, void (NScript::CV_MazeResearchScript::*fu
+00ea87e0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_MurderTwistScript* pclass, void (NScript::CV_MurderTwistScript::*func
+00eb64d0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_MurderTwistFinalScript* pclass, void (NScript::CV_MurderTwistFinalScr
+00eb6d50	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_MayorsInvitationScript* pclass, void (NScript::CV_MayorsInvitationScr
+00ebed50	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_OracleScript* pclass, void (NScript::CV_OracleScript::*func)())
+00ec1160	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_ParanoidWhispersScript* pclass, void (NScript::CV_ParanoidWhispersScr
+00ec1730	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_PicnicAreaAfterWaspBossScript* pclass, void (NScript::CV_PicnicAreaAf
+00ec18f0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_RandomPopulationSimScript* pclass, void (NScript::CV_RandomPopulation
+00ec4920	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_RockTrollFirstEncounterScript* pclass, void (NScript::CV_RockTrollFir
+00ec5330	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_RockTrollFirstEncounterScript* pclass, void (NScript::CV_RockTrollFir
+00ecd760	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_SickChildScript* pclass, void (NScript::CV_SickChildScript::*func)())
+00ed0ff0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_SingingStonesScript* pclass, void (NScript::CV_SingingStonesScript::*
+00ed49f0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_StatueMasterScript* pclass, void (NScript::CV_StatueMasterScript::*fu
+00ed4c30	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_SwordInTheStoneScript* pclass, void (NScript::CV_SwordInTheStoneScrip
+00ed75c0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_SwordInTheStoneScript* pclass, void (NScript::CV_SwordInTheStoneScrip
+00ed7dd0	DestroyOne	void DestroyOne(NScript::CV_TalentlessBardScript::CTB_Bard* bard)
+00ed8370	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_TalentlessBardScript* pclass, void (NScript::CV_TalentlessBardScript:
+00ed99a0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_TalentlessBardScript* pclass, void (NScript::CV_TalentlessBardScript:
+00edaf10	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_TempleOfLightScript* pclass, void (NScript::CV_TempleOfLightScript::*
+00edd000	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_TempleOfLightScript* pclass, void (NScript::CV_TempleOfLightScript::*
+00ee1d70	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_TravellingHeroesScript* pclass, void (NScript::CV_TravellingHeroesScr
+00ee56d0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_TourGuideScript* pclass, void (NScript::CV_TourGuideScript::*func)())
+00ee76a0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CV_TrophyDealerScript* pclass, void (NScript::CV_TrophyDealerScript::*fu
+00ee82b0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CCS_OakValeRevisitedScript* pclass, void (NScript::CCS_OakValeRevisitedS
+00ee9080	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CGlobal_WatchForHeroDeathScript* pclass, void (NScript::CGlobal_WatchFor
+00ee91c0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CGlobal_DebugCycleThroughSpeechScript* pclass, void (NScript::CGlobal_De
+00ee9570	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CExpression_FishScript* pclass, void (NScript::CExpression_FishScript::*
+00eea3c0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CExpression_FollowScript* pclass, void (NScript::CExpression_FollowScrip
+00eea720	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CExpression_WaitScript* pclass, void (NScript::CExpression_WaitScript::*
+00eeae50	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CExpression_DigScript* pclass, void (NScript::CExpression_DigScript::*fu
+00eeb710	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CExpression_PickpocketScript* pclass, void (NScript::CExpression_Pickpoc
+00eebd50	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CExpression_PicklockScript* pclass, void (NScript::CExpression_PicklockS
+00eec370	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CExpression_StealScript* pclass, void (NScript::CExpression_StealScript:
+00eec730	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CGlobal_GiveHeroItemsFromRewardChestScript* pclass, void (NScript::CGlob
+00eec870	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CGlobal_OpenChestScript* pclass, void (NScript::CGlobal_OpenChestScript:
+00eed010	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CGlobal_ToggleTimeDisplayScript* pclass, void (NScript::CGlobal_ToggleTi
+00eed200	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CalextestScript* pclass, void (NScript::CalextestScript::*func)())
+00eedba0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CPersonalScript_alextestScript* pclass, void (NScript::CPersonalScript_a
+00eee920	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CEmptyScript* pclass, void (NScript::CEmptyScript::*func)())
+00eeea70	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CTestTheInventoryScript* pclass, void (NScript::CTestTheInventoryScript:
+00eef520	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CTestQuestCard1Script* pclass, void (NScript::CTestQuestCard1Script::*fu
+00eef6b0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CTestQuestCard2Script* pclass, void (NScript::CTestQuestCard2Script::*fu
+00eef840	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CTestQuestCard3Script* pclass, void (NScript::CTestQuestCard3Script::*fu
+00eef9a0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CTestNewNav1Script* pclass, void (NScript::CTestNewNav1Script::*func)())
+00eefb00	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CTestNewNav2Script* pclass, void (NScript::CTestNewNav2Script::*func)())
+00eefc60	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CTestNewNav3Script* pclass, void (NScript::CTestNewNav3Script::*func)())
+00eefdc0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CTestNewNav4Script* pclass, void (NScript::CTestNewNav4Script::*func)())
+00eeff20	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CTestNewNav5Script* pclass, void (NScript::CTestNewNav5Script::*func)())
+00ef0070	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CPersonalScript_EmptyScript* pclass, void (NScript::CPersonalScript_Empt
+00ef8d00	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CPersonalScript_EmptyScript* pclass, void (NScript::CPersonalScript_Empt
+00ef9260	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::Cjoss_test_scriptsScript* pclass, void (NScript::Cjoss_test_scriptsScrip
+00efa370	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::Cguy_scriptScript* pclass, void (NScript::Cguy_scriptScript::*func)())
+00efaee0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::Cbandit_level_cutsceneScript* pclass, void (NScript::Cbandit_level_cutsc
+00efb090	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CDanyalTestScriptsScript* pclass, void (NScript::CDanyalTestScriptsScrip
+00efb5c0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CProximityPodiumTestScript* pclass, void (NScript::CProximityPodiumTestS
+00efbb20	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CHitSwitchTestScript* pclass, void (NScript::CHitSwitchTestScript::*func
+00efc0e0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CGuildSealTriggerTestScript* pclass, void (NScript::CGuildSealTriggerTes
+00efc440	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CHeroTurningDebuggerScript* pclass, void (NScript::CHeroTurningDebuggerS
+00efc880	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CPersonalScript_AardvarkScript* pclass, void (NScript::CPersonalScript_A
+00efdbf0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CMarkTestScriptsScript* pclass, void (NScript::CMarkTestScriptsScript::*
+00efefb0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CBenTestScriptsScript* pclass, void (NScript::CBenTestScriptsScript::*fu
+00eff720	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CTonyTestScriptsScript* pclass, void (NScript::CTonyTestScriptsScript::*
+00effcb0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CShowTargetedThingHealthScript* pclass, void (NScript::CShowTargetedThin
+00f012b0	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::COracleMinigameTestScript* pclass, void (NScript::COracleMinigameTestScr
+00f01460	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CCS_PlayCutsceneScript* pclass, void (NScript::CCS_PlayCutsceneScript::*
+00f01890	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_CinemaTestScript* pclass, void (NScript::CQ_CinemaTestScript::*func)(
+00f09c70	MakeOne	CSpawnedFuncBase* MakeOne(const CCharString& name, unsigned long id, NScript::CQ_AmbushTradersScript* pclass, void (NScript::CQ_AmbushTradersScript::*
+00f25b40	NewArenaRoundDef	CArenaRoundDef* NewArenaRoundDef()
+00f25e40	DestroyOne	void DestroyOne(CArenaCreatureDef* def)
+00f26df0	NewHeroSoulsRoundDef	CHeroSoulsRoundDef* NewHeroSoulsRoundDef()
+00f26f40	NewHeroSoulsWaveDef	CHeroSoulsWaveDef* NewHeroSoulsWaveDef()
+00f270d0	EmitHeroSoulsCreatureDefDestructor	void EmitHeroSoulsCreatureDefDestructor(CHeroSoulsCreatureDef* def)
+00f38350	Destroy_CBufferOwner_00f38350	void Destroy_CBufferOwner_00f38350(CBufferOwner_00f38350* object)
+00f3b940	Destroy_CBufferOwner_00f3b940	void Destroy_CBufferOwner_00f3b940(CBufferOwner_00f3b940* object)

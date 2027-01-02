@@ -1,0 +1,47 @@
+# C_STATIC_1: the three micro thread functions use one active thread again
+
+Three rows, one object. The builder proves them on @@HEAD@@. No name, header, flag or table changes.
+
+## The fault that crashes
+
+- In Fable.exe the variable PActiveScript 0x013CA894 is a file static of lib_microthread.obj. Three functions use it: SwitchToMicroThread 0x009D87F0 sets it, MicroThreadReturn 0x009D8690 and MicroThreadDetails::MicroThreadStackSize 0x009D8890 read it.
+- Our three rows each declared it `static` in an object of their own. In a link that gives three variables. Only the one in 0x009D87F0 is ever set.
+- **Shown in a run** (logs/separate_objects.txt): the three objects of the head, linked with the new test, crash with a read of address 0. MicroThreadReturn runs when a thread ends, so in a game linked from these objects the first script thread that ends would do the same.
+- Our own test builds did not have this fault: the link tool (agents/A/WIP/LK2/gen_data.py, gen_vars.py) joins private variables of one address into one, here `__lkvar_013ca894`. The sources have it, and so does every build without that tool.
+- GetActiveMicroThread 0x009D8620 reads the variable too. It has no row, so nothing changes for it. A row for it belongs into this unit.
+- No check saw it, because the bytes and every address are equal in all three rows, and a static name cannot clash in a link.
+
+## The cure
+
+- 0x009D87F0 holds all three functions and the one static. 0x009D8690 and 0x009D8890 become thin rows of it (Option S).
+- The variable has to stay static: 0x009D87F0 is not equal with an extern one. That is why it is a unit and not a shared declaration.
+- The source of PActiveScript as a static of lib_microthread.obj is Ego_d.pdb (one PDB; the record is quoted in the rows). Ego_r.pdb and FableWin.pdb name all three functions.
+
+## How many more there are
+
+I looked through all 51,657 objects for static variables that several objects use at the same address of Fable.exe. There are 12; this kit cures one. (Seven more stand in unnamed namespaces; each object gives them the same value, and nothing writes them.) Six belong to ImeUi.cpp and come next. Five are constants; there each object has its own initializer with the same expression, so no value is wrong. The count covers the address fields of each row's own functions.
+
+## Tests
+
+- The three old tests were models: none ran the object. The new test runs the unit: six switches between three threads, two of which end. It is the same text for each row, because the three functions have to agree on the active thread.
+- All three pass with the kit's objects (logs/tests_run.txt). @@THEAD@@
+- One instruction changed at a time (logs/changes.txt): @@MUT@@
+
+## Checks
+
+```
+@@LINES@@
+```
+
+- @@COP@@ (logs/copies.txt).
+- home_change.py --report: @@HC@@ The output is in logs/home_report.log.
+- Stage hash @@HASH@@ (@@NF@@ files), the sha1 of the lines "path, tab, sha1" in FILES.tsv.
+
+## Not checked
+
+- The game was not built or started with these files, and no plain link of all objects was made. The stack switch itself (0x009D8650, hand-written assembly) is a stand-in in the test.
+
+## Landing
+
+- Queue subject: `land: the micro thread functions share one active thread; separate objects each had their own`
+- Body: `SwitchToMicroThread, MicroThreadReturn and MicroThreadStackSize use the file static PActiveScript. In three objects each had its own copy, and a thread that ended read a null pointer. They are one object now, as in Fable.exe.`

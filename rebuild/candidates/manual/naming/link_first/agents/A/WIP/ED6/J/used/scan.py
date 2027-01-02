@@ -15,6 +15,10 @@ for f,i,j in(('self_symbols',1,0),('reloc_bindings',0,1)):
 r=subprocess.run(['grep','-rhoE','--include=*.cpp','-H','^// Leaf: [^ ]+','rebuild/src/compiled'],cwd=W,capture_output=True,text=True,errors='replace').stdout
 for l in r.splitlines():
     f,x=l.split(':// Leaf: ',1); a=f[-12:-4]; add(x.strip(),a); LEAF[a]=ah(x.strip())
+if os.environ.get('KITNAMES'):        # the names that a built kit gives its rows
+    for l in open(os.environ['KITNAMES']+'/SELF_SYMBOLS.tsv',encoding='latin1'):
+        q=l.rstrip('\n').split('\t')
+        if len(q)>1 and re.match(r'(0x)?[0-9a-fA-F]{8}$',q[0]): add(q[1],q[0]); LEAF[q[0].lower().replace('0x','')]=ah(q[1])
 class Ob:
     def __init__(s,p):
         b=open(p,'rb').read(); m,ns,t,ps,nn,oh,ch=struct.unpack_from('<HHIIIHH',b,0); st=ps+18*nn; s.sy={}; s.sec={}; i=0; s.fn={}

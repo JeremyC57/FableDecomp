@@ -1,0 +1,4 @@
+?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z	2	no address	00444d90 00444dd0
+?EmitIntelligentPointerDeletingDestructor@@YAXXZ	13	no address	0044aa60 0048a4d0 0048a4f0 004d6931 0050f3a0 00526050 0065e3a3 0066c0e0 0069baf0 00701ad0 00718020 008bd570 00a51d90
+?MixQuadsMMX_00c6fc80@@YAXPBFKPAJFF@Z	2	no address	00c6fc80 00c6fe10
+_lzo1x_999_init_match_caller	4	no address	00c06de0 00c06e50 00c06f30 00c075c0

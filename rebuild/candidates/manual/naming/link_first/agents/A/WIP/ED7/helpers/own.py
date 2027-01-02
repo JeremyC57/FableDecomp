@@ -13,6 +13,10 @@ for a,s in cat.items():
     x=open(p,errors='replace').read(); y=re.sub(r'//[^\n]*','',x); i=re.search(r'#\s*include\s*"\.\./src/compiled/([^"]+)"',y)
     unit[a]=i[1] if i and not re.search(r'[{;]',re.sub(r'#[^\n]*','',y)) else s
     l=[q for q in re.findall(r'// Leaf:\s*(\S+)',x) if re.match(r'[?@_]\S*',q)]; name[a]=S1.get(a) or (l[0] if l else None)
+for _ in range(6):   # a unit that is itself a thin row: go on to the file with the text
+    for a,s in list(unit.items()):
+        b=bys.get(s)
+        if b and unit.get(b,s)!=s: unit[a]=unit[b]
 new=set(open(O+'newer.lst').read().split()); us=set(unit.values()); rep={}   # unit file -> a row with its flags
 for a,s in unit.items():
     if cat[a]==s: rep[s]=a

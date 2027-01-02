@@ -1,6 +1,6 @@
-# C_SLOT_1: one wrong class table, 77 made-up slot names, three calls with a wrong name, six wrong Leaf lines
+# C_SLOT_1: one wrong class table, 77 made-up slot names, three functions with a wrong name, six wrong Leaf lines
 
-Twelve rows. In six of them the code changes, in the other six only a comment line. The builder proves all twelve on @@HEAD@@. No compiler flag and no table line changes. The Leaf line of 0x008D23C0 had the right name already; now its code has it too.
+Twelve rows. In six of them the code changes, in the other six only a comment line. The builder proves them on @@HEAD@@, together with 207 rows that read one of the three changed headers. No compiler flag changes. The name tables get three new lines, one for each new own name. The builder also wrote one comment line into 45 of the 207 rows: the flags that the catalog has already (43 thin rows), or the Leaf line that was missing (0x00B9CE10, 0x00BCF430). The Leaf line of 0x008D23C0 had the right name already; now its code has it too.
 
 ## The fault that calls wrong code
 
@@ -27,7 +27,9 @@ Six rows had a second `// Leaf:` line that names another function: 0x004CF810, 0
 - **engine/CMeshDataBankEntry.h**, `..._BANK_FRIEND`: `friend class CMeshDataBank;`. A PDB has no record of a friend. The proof is the call at 0x00A243DA, `call [edx+0Ch]`: slot 3 is Reset, which is private in all three entry classes in both PDBs.
 - **engine/CGraphicInfo.h**, `..._ISVALID`: the private inline IsValid (FableWin.pdb) and `friend class CGraphicDataBank;`. The proof is the comparison of Index with -1 at 0x009FD946, inside a member of that class. This block stands apart from GetBank.
 
-No other row sets these switches, so no other object changes.
+- No other row sets these switches, so no other object changes. The header proof on @@HEAD@@, which has C_NAMES2_4:
+  - 1,071 landed rows can reach one of these headers. For 861 the text after the preprocessor is the same as on the head. The other 210, three of them rows of this kit, were compiled; each is equal to Fable.exe, with its test.
+  - From C_NAMES2_4, 0x0041C260, 0x0041C090, 0x009FF8D0 and 0x00B2D330 are among those with the same text. 0x00B2EFB0 does not read any of the three headers.
 
 ## Tests
 
@@ -37,7 +39,8 @@ No other row sets these switches, so no other object changes.
 
 @@MUT@@
 
-- The changes that pass are equivalent ones: bits of a flag word that the code masks again, a shift by 31 in place of a comparison, alignment bytes, and a loop entry that an empty list cannot reach.
+- Seventeen changes pass. Sixteen are equivalent or in a loop body that only an empty list could enter wrongly: bits of a flag word that the code masks again, a shift by 31 in place of a comparison, alignment bytes, and three places each in the clean-up loop of a list that is empty there.
+- One is a gap: the test of 0x0089A510 has no first thing without an object, so the jump at +0xCD behind NullCoord does not run. That code is equal to Fable.exe by bytes and call targets.
 - The six comment rows keep their tests.
 
 ## Checks
@@ -48,6 +51,7 @@ No other row sets these switches, so no other object changes.
 
 - In the twelve new objects every used function with an address is equal to it (logs/copies.txt). One copy differs and is not used: `GetTC<CTCWeapon>` (home 0x005C1688) in 0x008D58D0. It was there before, the file changes only a comment.
 - Class tables in the six objects: @@TAB@@
+- Two tables of other rows in the build read BAD, as on the head: slot 2 of ??_7CAnimFilterBase in 0x00670D50 and 0x00680050. This kit does not change those objects.
 - home_change.py --report: @@HC@@ The output is in logs/home_report.log.
 - Stage hash @@HASH@@ (@@NF@@ files), the sha1 of the lines "path, tab, sha1" in FILES.tsv.
 

@@ -2,7 +2,7 @@
 another register; a push left out. The row's test must reject each."""
 import os,sys,re,struct,subprocess; AD=sys.argv[1:]; step=1; import mk,capstone; from mk import K,funcs,info,LEAF,PAR
 for a in AD:
-  ob=K+'o/%s.obj'%PAR.get(a,a); F=funcs(ob); d=open(ob,'rb').read(); syms=subprocess.check_output(['objdump','-t',ob],text=True); NM=[LEAF[a]]
+  ob=K+'o/%s.obj'%PAR.get(a,a); F=funcs(ob); d=open(ob,'rb').read(); syms=subprocess.check_output(['objdump','-t',ob],text=True); NM=[LEAF[a]]+getattr(mk,'MORE',{}).get(a,[])
   M=[]; md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32); md.detail=True
   for nm in NM:
       sel,b,rel=F[nm]; R=set(); [R.update(range(r[0],r[0]+4)) for r in rel]

@@ -1,0 +1,784 @@
+004047a0	??1CStringParser@@UAE@XZ	destructor	same PDB object	00402510 00404720	EmitStringParserDestructor
+00415940	??_GCGameComponent@@UAEPAXI@Z	deleting destructor	same PDB object	00418b7a	ConstructCGameComponent
+00415e17	??0CMainGameComponentInit@@QAE@ABV0@@Z	constructor	nowhere		CopyMainGameComponentInit
+0041bdf0	??_GCGraphicFrameData@@QAEPAXI@Z	deleting destructor	same PDB object	0041ac20 0041afa0 0041b550 0041c090	DeleteGraphicFrameData
+00430300	??1CParentDefClassBase@@UAE@XZ	destructor	same PDB object	0042d9e0 00430370 004304e0 004317d0 00431be0 00431dd0 00432180 00432e00	DestroyParentDefClassBase
+00431e80	??4CControlsDef@@QAEAAV0@ABV0@@Z	assignment	nowhere		AssignCControlsDef
+00431f10	??4CDefClassBase@@QAEAAV0@ABV0@@Z	assignment	same PDB object	004321f0 00432c70 00434450 004345a0	AssignCDefClassBase
+00431f60	??4CResource@@QAEAAV0@ABV0@@Z	assignment	elsewhere	0067c520 0067c720 0067c7e0 0067c8b0 0067d6b0 007d1420 007d14b0 007d17a0	AssignCResource
+00434370	??4CEngineDef@@QAEAAV0@ABV0@@Z	assignment	nowhere		AssignCEngineDef
+00437040	??1CEngineManager@@UAE@XZ	destructor	nowhere		DestroyEngineManager
+0043f720	??_GCRecordWithWideStringAt24@@QAEPAXI@Z	deleting destructor	nowhere		DeleteCRecordWithWideStringAt24
+0043f750	??_GCChangeText@CStatBar@NPlayerGui@@QAEPAXI@Z	deleting destructor	elsewhere	004407b0 00655a52	DeleteChangeText
+0043f920	??_GCRecordWithFourWideStrings@@QAEPAXI@Z	deleting destructor	nowhere		DeleteCRecordWithFourWideStrings
+0043f980	??_GCRecordWithCharStringAtC@@QAEPAXI@Z	deleting destructor	nowhere		DeleteCRecordWithCharStringAtC
+00442280	??1CStatBase@NPlayerGui@@QAE@XZ	destructor	nowhere		DestroyCandidate
+004425c0	??_GCRecordWithThreeVectors@@QAEPAXI@Z	deleting destructor	elsewhere	00443350	DeleteCRecordWithThreeVectors
+00442e60	??_GCDrawHighlightingTargetingCursor@NPlayerGui@@QAEPAXI@Z	deleting destructor	same PDB object	0043b570	DeleteOne
+00444d90	?DeleteData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@SIXPAX@Z	template function or member	same PDB object	0043b570	DefineStatBarDestructor;DefineOwnerDestructor
+00444dd0	?DeleteData@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@SIXPAX@Z	template function or member	same PDB object	0043b570	DefineStatBarDestructor;DefineOwnerDestructor
+004480d0	??_GCPairCounted_004480d0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_004480d0
+0044aa60	??_G?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z	deleting destructor	elsewhere	0044a5a0 0044bc10 00487af0 00487b80 00487c20 00487cf0 004888c0 00489d40	EmitIntelligentPointerDeletingDestructor
+00453b15	??1CVillagePeopleDef@@UAE@XZ	destructor	same PDB object	004525b3	DestroyCVillagePeopleDef
+00453bc4	??1CHitLocationsDef@@UAE@XZ	destructor	same PDB object	0045264e 00453b92	DestroyCHitLocationsDef
+0045460a	??1CDegradableDef@@UAE@XZ	destructor	elsewhere	004545ee	DestroyCDegradableDef
+004554c6	??1CInventoryDef@@UAE@XZ	destructor	nowhere		DestroyCInventoryDef
+00455d44	??1CMaterialDef@@UAE@XZ	destructor	same PDB object	00455d28 0045c2ca	DestroyCMaterialDef
+00455dff	??1CCombatTypeDef@@UAE@XZ	destructor	nowhere		DestroyCCombatTypeDef
+00456010	??1CCreatureGenerationFamilyDef@@UAE@XZ	destructor	same PDB object	00455fca	DestroyCCreatureGenerationFamilyDef
+004560a9	??1CHeroAbilityDef@@UAE@XZ	destructor	same PDB object	0045604d	DestroyCHeroAbilityDef
+0045619e	??1CHeroStatsDef@@UAE@XZ	destructor	nowhere		DestroyOne
+004563c9	??1CTextureReplacementDef@@UAE@XZ	destructor	same PDB object	00454673 00456397	DestroyCTextureReplacementDef
+004567db	??1CCameraManagerDef@@UAE@XZ	destructor	same PDB object	00456795	DestroyCCameraManagerDef
+0045704a	??1COpinionSourceDef@@UAE@XZ	destructor	same PDB object	00456ffe	DestroyCOpinionSourceDef
+004570b7	??1CSpecialAbilitiesAssassinRushDef@@UAE@XZ	destructor	same PDB object	00457073	DestroyCSpecialAbilitiesAssassinRushDef
+00457132	??1CSpecialAbilitiesBattleChargeDef@@UAE@XZ	destructor	nowhere		DestroyCSpecialAbilitiesBattleChargeDef
+0045720a	??1CSpecialAbilitiesMultiStrikeDef@@UAE@XZ	destructor	nowhere		DestroyCSpecialAbilitiesMultiStrikeDef
+004572a7	??1CSpecialAbilitiesMultiArrowDef@@UAE@XZ	destructor	same PDB object	0045725b	DestroyCSpecialAbilitiesMultiArrowDef
+004576db	??1CSpecialAbilitiesForcePushDef@@UAE@XZ	destructor	nowhere		DestroyCSpecialAbilitiesForcePushDef
+0045775a	??1CSpecialAbilitiesEnflameDef@@UAE@XZ	destructor	same PDB object	00457716	DestroyCSpecialAbilitiesEnflameDef
+004579c2	??1CSpecialAbilitiesHealLifeDef@@UAE@XZ	destructor	nowhere		DestroyCSpecialAbilitiesHealLifeDef
+00457ae4	??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ	destructor	nowhere		DestroyCSpecialAbilitiesTurncoatSpellDef
+00457e03	??1CSpecialAbilitiesSummonSpellDef@@UAE@XZ	destructor	nowhere		DestroyCSpecialAbilitiesSummonSpellDef
+00457ed6	??1CSpecialAbilitiesElectrocutedEffectDef@@UAE@XZ	destructor	same PDB object	00457e90	DestroyCSpecialAbilitiesElectrocutedEffectDef
+00458111	??1CSpecialAbilitiesDivineWrathDef@@UAE@XZ	destructor	nowhere		DestroyCSpecialAbilitiesDivineWrathDef
+004582d6	??1CSpecialAbilitiesUnholyPowerDef@@UAE@XZ	destructor	nowhere		DestroyCSpecialAbilitiesUnholyPowerDef
+004583fa	??1CSpecialAbilitiesCreatureTintDef@@UAE@XZ	destructor	same PDB object	004583bd	DestroyCSpecialAbilitiesCreatureTintDef
+00458476	??1CSoundDef@@UAE@XZ	destructor	nowhere		DestroyCSoundDef
+0045855a	??1CObjectFamilyDef@@UAE@XZ	destructor	same PDB object	0045851d 0045853e	DestroyCObjectFamilyDef
+004588c6	??_GCCombatSequenceDef@@UAEPAXI@Z	deleting destructor	elsewhere	004588a5	EmitCCombatSequenceDefVftable
+004588e2	??1CCombatSequenceDef@@UAE@XZ	destructor	same PDB object	004588a5	DestroyCCombatSequenceDef
+00459abe	??1CBrainDef@@UAE@XZ	destructor	nowhere		DestroyCBrainDef
+0045a133	??1CUILocaleGraphicsDef@NUISystem@@UAE@XZ	destructor	elsewhere	0045a117	DestroyCUILocaleGraphicsDef
+0045fac1	??4CSpecialAbilitiesBulletTimeDef@@QAEAAV0@ABV0@@Z	assignment	nowhere		CopyBulletTimeDef
+00463950	??4CThingBaseDef@@QAEAAV0@ABV0@@Z	assignment	nowhere		AssignThingBaseDef
+0046649a	??0CResource@@QAE@ABV0@@Z	constructor	same PDB object	0046644c	CopyResourceInto
+0046fedb	??1CAppearanceModifierGraphics@@QAE@XZ	destructor	same PDB object	004546af	DestroyCAppearanceModifierGraphics
+0047756c	??0CEngineLocalDetailObjectDef@@QAE@ABV0@@Z	constructor	elsewhere	00478104	CopyCEngineLocalDetailObjectDef
+0047c350	??_G?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@QAEPAXI@Z	deleting destructor	nowhere		DeleteLogEntryValue
+0047cf3f	?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC3DVector@@@Z	template function or member	same PDB object	004859ad	ReferenceReader
+0048a4d0	??_G?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@UAEPAXI@Z	deleting destructor	same PDB object	00488d10 0048a3d0	EmitIntelligentPointerDeletingDestructor
+0048a4f0	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00488d10 004d7de2 004d7ff6 004d966f 004de700 004e0cdf 004e3401 004e6d17	EmitIntelligentPointerDeletingDestructor
+0048c950	??1CCreatureAction_SheatheItemToInventory@@UAE@XZ	destructor	same PDB object	00487de0 008916a0	DestroyOne
+004a7710	??0CTestQuest@@QAE@XZ	constructor	same PDB object	004a0d90	ConstructTestQuest
+004a7750	??1CTestQuest@@QAE@XZ	destructor	same PDB object	004a0d90 004a67d0 004a6ab0 004a89d0 004adf40	KillOne
+004a8380	??_GCAtmosProcess@@QAEPAXI@Z	deleting destructor	same PDB object	004a9b50	Kill_004a8380
+004a83a0	??_GCScriptInfoManager@@QAEPAXI@Z	deleting destructor	same PDB object	004a9b70	Kill_004a83a0
+004a90f0	??_GSStringRecord_004a90f0@@QAEPAXI@Z	deleting destructor	nowhere		Kill_004a90f0
+004aa750	??1CUnprovenRecord_004AA750@@QAE@XZ	destructor	nowhere		KillOne
+004aa7f0	??_GCOwner_004aa7f0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_COwner_004aa7f0
+004abde0	??_GCWideStringPairOwner_004abde0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CWideStringPairOwner_004abde0
+004ac700	??_GSPairCMember_0099eae0CountedPointer_004ac700@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_SPairCMember_0099eae0CountedPointer_004ac700
+004ac780	??_GCPairCounted_004ac780@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_004ac780
+004ac8a0	??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	destructor	elsewhere	004a67d0 004a6ab0 004a6e30 004add30 00507070 00517850 005191e0 00519f50	DestroySetOfLong
+004ad650	??_GCMessageEventManager@@QAEPAXI@Z	deleting destructor	same PDB object	004a6e30 004adc40	DeleteMessageEventManager
+004ad8d0	??_GCEntryListOwner_004ad8d0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CEntryListOwner_004ad8d0
+004ad930	??_GCBufferOwner_004ad930@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_004ad930
+004addf0	??_G?$map@PAXVCBulletTimeInfo@CBulletTimeManager@@U?$less@PAX@std@@V?$allocator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@4@@std@@QAEPAXI@Z	deleting destructor	nowhere		DeleteOne
+004ae3b0	??_GCSkeletalMorphResourceManager@@UAEPAXI@Z	deleting destructor	same PDB object	004ae2a0	CreateSkeletalMorphResourceManager;DestroySkeletalMorphResourceManager
+004ae4d0	??_GCFactionManager@@QAEPAXI@Z	deleting destructor	same PDB object	004a67d0 004a6ab0 004a6e30	DeleteFactionManager_004ae4d0
+004ae7b0	??_G?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAEPAXI@Z	deleting destructor	nowhere		Kill_004ae7b0
+004b6a80	??1?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAE@XZ	destructor	same PDB object	004b39b0 004b41f0 004b4e30 004b4f30 004b5080 004b77a0 004b86b0 004bb570	TUHarness_DestroyPersistEntry
+004b72f0	??_GCBoast@@QAEPAXI@Z	deleting destructor	elsewhere	004afe20 004affa0 004b0030	DestroyBoast
+004b85d0	?TransferBinaryIn@?$CPersistTraits@H@@QAEXAAVCMemoryDataInputStream@@AAH@Z	template function or member	same PDB object	004b05c0	ReferenceReader
+004b9320	??_GCUnprovenCountedRecord_004b9320@@QAEPAXI@Z	deleting destructor	nowhere		DestroyRecord_004b9320
+004bbf00	?GetRenderPositionForThing@?A0xf1fed120@@YI?AVC3DVector@@ABVCThing@@M@Z	other	nowhere		CallGetRenderPositionForThing
+004c1d40	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAXVCRGBColour@@@std@@U?$_Nonconst_traits@U?$pair@QAXVCRGBColour@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXVCRGBColour@@@std@@U?$_Nonconst_traits@U?$pair@QAXVCRGBColour@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	004c4430	_Tree_use
+004c2df0	??1C3DAnimationBlendState@@UAE@XZ	destructor	same PDB object	004bd6e0 004c2dd0 004c2e20 004c3d30	EmitBlendStateDestructor
+004c2e90	??1C3DAnimationInterpolator@@UAE@XZ	destructor	same PDB object	004bd6e0 004c3d30	DestroyOne
+004c37b0	??_GCUnprovenIVCountedRecord_004c37b0@@QAEPAXI@Z	deleting destructor	nowhere		DeleteRecord_004c37b0
+004d0e20	??1?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ	destructor	elsewhere	00ac8360 00ac8840 00ac8960 00ac92c0 00aca2b0 00aca380 00aca830 00acd0e0	DestroySetOfUnsignedLong
+004d1d50	??1CCRCSymbolMap@@UAE@XZ	destructor	nowhere		DestroyOne
+004d1db0	??1CSubtitledMessage@@QAE@XZ	destructor	nowhere		EmitSubtitledMessageDestructor
+004d6931	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	deleting destructor	same PDB object	004d8b3c 004d8c27 00502e90 005122b0 00512300 00512350	EmitIntelligentPointerDeletingDestructor
+004da68a	??_G?$pair@JVCCharString@@@std@@QAEPAXI@Z	deleting destructor	same PDB object	004e48a7	Kill_004da68a
+004da8b7	??1CTCTargetingBase@@UAE@XZ	destructor	same PDB object	004dda37 004debd4 004e2250	DestroyOne
+004da967	??1CTCActionUseBase@@UAE@XZ	destructor	same PDB object	004da987 004da9af 004daa54 004daa7c 004daaa4 004daacc 004daaf4 004dab1c	DestroyOne
+004db004	??1CTCSmashableBase@@UAE@XZ	destructor	nowhere		DestroyOne
+004db47d	??1CTCSoundAtmosphere@@UAE@XZ	destructor	elsewhere	004dce88	EmitSoundAtmosphereDestructor
+004dbf56	??1CTCTargeted@@UAE@XZ	destructor	nowhere		DestroyOne
+004dc600	??1CTCInventoryItem@@UAE@XZ	destructor	same PDB object	004daea9	EmitInventoryItemDestructor
+004dc7c8	??1CTCExpression@@UAE@XZ	destructor	nowhere		DestroyOne
+004dc916	??1CTCInterestingToVillagers@@UAE@XZ	destructor	nowhere		EmitInterestingToVillagersDestructor
+004dcbce	??1CTCDecapitation@@UAE@XZ	destructor	nowhere		DestroyOne
+004dccd2	??1CTCResurrectionItem@@UAE@XZ	destructor	nowhere		DestroyOne
+004dcda4	??1CTCCarriedActionUseRead@@UAE@XZ	destructor	same PDB object	004db366	EmitCarriedActionUseReadDestructor
+004dcdfd	??1CTCDRumble@@UAE@XZ	destructor	nowhere		DestroyOne
+004dcf4e	??1CTCHasName@@UAE@XZ	destructor	nowhere		DestroyOne
+004ddf6f	??1CTCUserActionPointBase@@UAE@XZ	destructor	same PDB object	004e0350 004e0398	DestroyOne
+004de60a	??1CTCActivationReceptorBase@@UAE@XZ	destructor	nowhere		DestroyCTCActivationReceptorBase
+004df885	??1?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	destructor	same PDB object	004e0860	DestroyMapOfLongLong
+004dfaa2	??1?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@XZ	destructor	same PDB object	004e1537 004e3f21	DestroyMapOfIdleStateGroupToLong
+004dfac0	??1?$map@W4EIdleStateGroup@@PAVCAIStateGroupBase@@U?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@4@@std@@QAE@XZ	destructor	same PDB object	004e1537	DestroyMapOfIdleStateGroupToStateGroup
+004dfc0b	??_G?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAEPAXI@Z	deleting destructor	elsewhere	004e35d4 004e4108 004e6df5 005b6a2d 005b7049 005bbaf9	Kill_004dfc0b
+004dfe94	??1CCarryingDef@@UAE@XZ	destructor	same PDB object	004dd8ff 004dfe62	DestroyCCarryingDef
+004e0545	??1CCreatureGeneratorDef@@UAE@XZ	destructor	same PDB object	004de1df 004e0513	DestroyCCreatureGeneratorDef
+004e0ae8	??1CTCGatherPointBase@@UAE@XZ	destructor	same PDB object	004e0afb 004e0b23	DestroyOne
+004e0b7d	??1CCreatureModeDef@@UAE@XZ	destructor	same PDB object	004de7dc 004e0b4b	DestroyCCreatureModeDef
+004e0deb	??1CFishingDef@@UAE@XZ	destructor	same PDB object	004de8f5 004e0db9	DestroyCFishingDef
+004e0fce	??1CTurncoatDef@@UAE@XZ	destructor	same PDB object	004deba3 004e0f9c	DestroyCTurncoatDef
+004e108c	??1CTavernGameDef@@UAE@XZ	destructor	same PDB object	004e1049 004e1105 004e2d70	DestroyCTavernGameDef
+004e13df	??1CKrakenDef@@UAE@XZ	destructor	same PDB object	004def86	DestroyCKrakenDef
+004e1cfc	??_GCAttackHistoryCombo@@QAEPAXI@Z	deleting destructor	same PDB object	004e81c1 004f932c	DeleteOne
+004e2b2c	??1CParticleAttacherDef@@UAE@XZ	destructor	same PDB object	004e0b9c 004e2afa	DestroyCParticleAttacherDef
+004e30c8	??1CExplosionDef@@UAE@XZ	destructor	same PDB object	004e1341	DestroyCExplosionDef
+004e37bf	??1CTCTargetingPlayer@@UAE@XZ	destructor	same PDB object	004e2250	DestroyOne
+004e3e0b	??1CSkeletalMorphDef@@UAE@XZ	destructor	same PDB object	004e2895 004e3dd9	DestroyCSkeletalMorphDef
+004e3e89	??1CReplaceableMeshDef@@UAE@XZ	destructor	same PDB object	004e3e4c 004e60d8	DestroyCReplaceableMeshDef
+004e7578	??1CTCBoastingPodium@@UAE@XZ	destructor	nowhere		KillOne
+004e769f	??1CTCLightningNode@@UAE@XZ	destructor	same PDB object	004e6d17	CreateLightningNode
+004e7e7f	??1CTCHitLocations@@UAE@XZ	destructor	nowhere		KillOne
+004fde50	??0CMapInfo@@QAE@XZ	constructor	same PDB object	00507650 00515ad0 0051be20	Fable_Use_004fde50
+0050f3a0	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	deleting destructor	elsewhere	00502b00 00502e90 0050f380 00512210 00512260 0065d7d6 006d18a0 0072f0f0	EmitIntelligentPointerDeletingDestructor
+00511ce0	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	00502e90 0051b880	_Tree_use
+00512050	??_GCMapInfo@@QAEPAXI@Z	deleting destructor	same PDB object	005066e0	DestroyMapInfo
+00515520	??_GCUnprovenCountedRecord_00515520@@QAEPAXI@Z	deleting destructor	nowhere		DestroyRecord_00515520
+00517620	??_GCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@QAEPAXI@Z	deleting destructor	same PDB object	00507070	DeleteSeaBodyDesc
+00517650	??_GCOwner_00517650@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_COwner_00517650
+00519100	??_G?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEPAXI@Z	deleting destructor	nowhere		DeleteOne
+0051a0a0	??1CThingMapManager@NThingMap@@UAE@XZ	destructor	nowhere		TUHarness_CThingMapManager
+0051c760	??_GCNavigationLayerUpdate@CNavigationAreaUpdate@@QAEPAXI@Z	deleting destructor	same PDB object	00509a20 0051d870	KillLayer
+0051c8e0	??_GCRegionConnectionGraph@@QAEPAXI@Z	deleting destructor	same PDB object	00506d40 0051ccd0	DeleteRegionConnectionGraph_0051c8e0
+0051d590	??1CNavigationAreaInit@@QAE@XZ	destructor	same PDB object	0050af10	DestroyOne
+00526050	??_G?$CIntelligentPointer@VCThingPhysical@@@@UAEPAXI@Z	deleting destructor	same PDB object	00525f10 005296b0	EmitIntelligentPointerDeletingDestructor
+00526ef0	??_G?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@QAEPAXI@Z	deleting destructor	same PDB object	00523440 00523540	DeleteOne
+00527170	??_GCOwner_00527170@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_COwner_00527170
+00527e60	??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThing@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KPAVCThing@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThing@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KPAVCThing@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	0052afb0	_Tree_use
+00529db0	??1?$map@_KPAVCThing@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThing@@@std@@@3@@std@@QAE@XZ	destructor	same PDB object	00523440 00523540	DestroyMapOfUnsignedInt64CThing
+0052aad0	??_GCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@QAEPAXI@Z	deleting destructor	same PDB object	00523540 005236f0 00524290 005248b0 0052bff0 0052c4b0 0052c580	DeleteEntityScriptInfo
+0052d5c0	??1?$_List_base@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@XZ	destructor	nowhere		DestroyOne
+005359a0	??_G?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAXI@Z	deleting destructor	same PDB object	00532d90	DeleteActionList
+0053cb7f	??_G?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEPAXI@Z	deleting destructor	same PDB object	0053b321 0053b63e 0053b717 0053b7f0 0053cd46 0053ce97 0053ceae 0053ced4	DeleteUIStateMap
+0054dae0	??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z	constructor	elsewhere	0054df50 0055b040 0055fec0	NewActionParamString
+0054db10	??_GCActionParamString@NUISystem@@UAEPAXI@Z	deleting destructor	elsewhere	0054df50 0055b040 0055fec0	MakeOne
+005533d0	??_GCPairCounted_005533d0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_005533d0
+00553720	??_GCBufferOwner_00553720@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00553720
+005667e0	??_GCPairCounted_005667e0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_005667e0
+00567520	??_GCBufferOwner_00567520@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00567520
+00569940	??1?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ	destructor	elsewhere	00560d00 00569c50 00569d30 00840f50 008410d0	DestroyOne
+0056cba0	??_GSBoastMapEntry@@QAEPAXI@Z	deleting destructor	nowhere		DestroyBoastMapEntry
+0056d7b0	??1?$map@PAVCMenuEntry@NUISystem@@PAVCComponent@2@U?$less@PAVCMenuEntry@NUISystem@@@std@@V?$allocator@U?$pair@QAVCMenuEntry@NUISystem@@PAVCComponent@2@@std@@@5@@std@@QAE@XZ	destructor	elsewhere	0056ad40	DestroyMapOfCMenuEntryCComponent
+0056dbc0	??_GCBufferOwner_0056dbc0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_0056dbc0
+0057f407	?release@CIVCountedPointer@@QAEXXZ	other	nowhere		Dest_val
+005930f3	??1?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAE@XZ	destructor	same PDB object	00591b7f	EmitContextSensitiveItemPairDestructor
+00593ee9	??1?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ	destructor	same PDB object	00589c55 00590d32	DestroyMapOfLongToComponent
+005b1b5e	??_G?$CDefPointer@$$CBVCThingBaseDef@@@@QAEPAXI@Z	deleting destructor	same PDB object	0071d020 0071d7c0 0071d940 0071da70 0071de20 00721600 00721d30	DeleteDefPointer_005b1b5e
+005baa41	??_G?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEPAXI@Z	deleting destructor	elsewhere	005b4eba 005bb190	DeleteDefPointer_005baa41
+005bbbce	??_GCEngineTextureMorph@@QAEPAXI@Z	deleting destructor	same PDB object	00707440 00707b10	DeleteEngineTextureMorph
+005bc46c	?IsSlotEmpty@CItem@NInventory@@QBE_NXZ	other	same PDB object	005bc7a6 005bd96b 005bd9b2 005bdde4 005bde50 005bf060 005bf103 005bf5a4	TakeIsSlotEmpty
+005c1537	??_GCPerItemData@NInventory@@QAEPAXI@Z	deleting destructor	same PDB object	005bec92 005bedcb 005c18e3	DeleteOne
+005c2086	??0CCategory@NInventory@@QAE@ABV01@@Z	constructor	elsewhere	005c2929 005c2954 005c2c65 005c2d32	CopyCategory_005c2086
+005c2739	??1CCategory@NInventory@@QAE@XZ	destructor	elsewhere	005c2a8e	KillOne
+005cc091	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ	destructor	nowhere		DestroyOne
+005e0010	??_GCAnimComponentStrikeSpeedMultiplier@@UAEPAXI@Z	deleting destructor	elsewhere	005dd670 005df8e0	MakeOne_005e0010
+005e0030	??_GCAnimComponentStrikeResponseAnim@@UAEPAXI@Z	deleting destructor	elsewhere	005dd670 005df930	MakeOne_005e0030
+005e0420	??_GCUnprovenIVCountedRecord_005e0420@@QAEPAXI@Z	deleting destructor	nowhere		DeleteRecord_005e0420
+005e0a80	??1?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@QAE@XZ	destructor	same PDB object	005dd670	EmitAnimComponentPairDestructor
+005e0de0	??_GCCountedDataOwner005e0de0@@QAEPAXI@Z	deleting destructor	nowhere		DeleteCCountedDataOwner005e0de0
+005eda50	??1CTCTavernGame@@UAE@XZ	destructor	nowhere		EmitImplicitDestructor
+005f861e	??_G?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEPAXI@Z	deleting destructor	elsewhere	005f939f 0064db2b	DeleteDefPointer_005f861e
+005f8736	??1?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@XZ	destructor	same PDB object	005f3bcf 005f8d31	EmitHeroAbilityPairDestructor
+00616b40	??_GCBufferOwner_00616b40@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00616b40
+006172b0	??1?$map@JU?$pair@JJ@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@@std@@QAE@XZ	destructor	same PDB object	005ff190 0060c900 0060eeb0	DestroyMapOfLongPairLongLong
+00619f50	??_GCTCInventoryMap@@UAEPAXI@Z	deleting destructor	same PDB object	00606d20 00606f80	MakeOne_00619f50
+00628ee0	??1CCreatureAction_GiveItemToThing@@UAE@XZ	destructor	same PDB object	0062a7f0	TUHarness_GiveItemToThing
+00628f10	??1CCreatureAction_PlayerInteractionGreet@@UAE@XZ	destructor	same PDB object	0062a180	TUHarness_PlayerInteractionGreet
+00628f30	??1CCreatureAction_PlayerInteractionInsult@@UAE@XZ	destructor	same PDB object	0062a180	TUHarness_PlayerInteractionInsult
+00628f50	??1CCreatureAction_PlayerInteractionThreaten@@UAE@XZ	destructor	same PDB object	0062a180	TUHarness_PlayerInteractionThreaten
+00628f70	??1CCreatureAction_PlayerInteractionBribe@@UAE@XZ	destructor	same PDB object	0062a180	TUHarness_PlayerInteractionBribe
+00628f90	??1CCreatureAction_PlayerInteractionFlirt@@UAE@XZ	destructor	same PDB object	0062a180	TUHarness_PlayerInteractionFlirt
+00628fb0	??1CCreatureAction_TavernGameMasterInteraction@@UAE@XZ	destructor	same PDB object	0062a180	TUHarness_TavernGameMasterInteraction
+006290e0	??1CCreatureAction_UseObject@@UAE@XZ	destructor	elsewhere	0062b5b0 0091b190 00940960	DestroyOne
+00638c30	??$__distance@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	00638340 00639590 0065c146	_Tree_use
+0065e3a3	??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	deleting destructor	elsewhere	0065e37e 0093e870 0093ea00 0093edb0 0093ee40 0093fa90 0093fb30 00940240	EmitIntelligentPointerDeletingDestructor
+006637d0	?CreateWeaponHitTargetEffect@?A0x9aa601b7@@YIXPBVCThing@@ABVC3DVector@@1_N22@Z	other	nowhere		CreateWeaponHitTargetEffect_Use
+006691c0	?ClearAttackedByCreature@CThingCreatureBase@@QAEXXZ	other	elsewhere	006ac140	ReferenceClearAttackedByCreature
+0066a530	??1CCombatAction_GenericStrikeResponseKnockdown@@UAE@XZ	destructor	same PDB object	00667310	TUHarness_GenericStrikeResponseKnockdown
+0066c0e0	??_G?$CIntelligentPointer@VCThingSoundEmitter@@@@UAEPAXI@Z	deleting destructor	same PDB object	0066ac80 0066aef0	EmitIntelligentPointerDeletingDestructor
+00671100	??1CThingCreatureDef@@UAE@XZ	destructor	nowhere		DestroyOne
+00674aa0	??_GCBufferOwner_00674aa0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00674aa0
+00674be0	??_GCBufferOwner_00674be0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00674be0
+00674c10	??_GCBufferOwner_00674c10@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00674c10
+00674de0	??_GCBufferOwner_00674de0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00674de0
+00677810	??1CReactionFrequencyTraitsArray@@QAE@XZ	destructor	same PDB object	00678460	DestroyCPersistTraitsCReactionFrequencyTraitsArray
+0067c370	??1CBlurredAttitudesDef@@UAE@XZ	destructor	same PDB object	0067c520 0067c6d0	TUHarness_DestroyCBlurredAttitudesDef
+006872b0	??_GCMessageEvent@@UAEPAXI@Z	deleting destructor	same PDB object	00687270 00687540 00687730	EmitMessageEventDeletingDestructor
+00693140	?GetActionAnimSetList@?A0xc58d75af@@YIXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@AAVCThingCreatureBase@@J@Z	template function or member	nowhere		GetActionAnimSetList_Use
+00695f40	??1?$pair@VCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@QAE@XZ	destructor	same PDB object	006932b0	EmitActionEventNamePairDestructor
+00696060	??_GCCountedPointerHolder00696060@@QAEPAXI@Z	deleting destructor	nowhere		DeleteCCountedPointerHolder00696060
+006963f0	??_GCUnprovenRecord_006963f0@@QAEPAXI@Z	deleting destructor	nowhere		DeleteCUnprovenRecord_006963f0
+00696450	??_GCUnprovenCountedRecord_00696450@@QAEPAXI@Z	deleting destructor	nowhere		DestroyRecord_00696450
+00696e20	??1?$map@VCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@4@@std@@QAE@XZ	destructor	elsewhere	0121e030 01229280	DestroyMapOfCCharStringActionEvent
+00697a50	?IsCameraModeInterruptable@?A0x84e766cf@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z	template function or member	nowhere		CallIsCameraModeInterruptable
+00698a30	?PlayCameraSoundThroughObservedThing@?A0x9d6051a8@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z	other	nowhere		CallPlayCameraSoundThroughObservedThing
+0069baf0	??_G?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEPAXI@Z	deleting destructor	same PDB object	00697c10 0069ae80	EmitIntelligentPointerDeletingDestructor
+0069cc00	??_G?$CIVCountedPointer@VCUnprovenPointee_0069cc00@@@@QAEPAXI@Z	deleting destructor	nowhere		DeleteIVCountedPointer_0069cc00
+0069d000	??_GCPairCounted_0069d000@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_0069d000
+006b55a0	??_GCEnvironmentSpellEffectInterpolator@@QAEPAXI@Z	deleting destructor	same PDB object	006b4900	Destroy_CEnvironmentSpellEffectInterpolator
+006b5b00	??1CIDrawEnvironmentTextureSet@@QAE@XZ	destructor	same PDB object	006b4900 006b5d80 006b5fb0 006b6010	DestroyTextureSets_006b5b00
+006b5df0	??4CBlendedEnvironmentTheme@NEnvironmentInternal@@QAEAAV01@ABV01@@Z	assignment	nowhere		AssignTheme
+006b6310	??_GCBufferOwner_006b6310@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_006b6310
+006b6340	??_GCBlendedEnvironmentTheme@NEnvironmentInternal@@QAEPAXI@Z	deleting destructor	same PDB object	006b4900 006b5d80	Kill_006b6340
+006b63c0	??4CEnvironmentGameTickState@CEnvironment@@QAEAAV01@ABV01@@Z	assignment	nowhere		AssignEnvironmentState
+006b6f10	??_GCEnvironmentThemeSetDay@NEnvironmentInternal@@QAEPAXI@Z	deleting destructor	same PDB object	006b4900	DestroyThemeSetDay_006b6f10
+006ba6d0	??1CFaction@@QAE@XZ	destructor	nowhere		TUHarness_CFaction
+006c4a00	??_GCOwner_006c4a00@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_COwner_006c4a00
+006c4d70	??_GCOwner_006c4d70@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_COwner_006c4d70
+006c51a0	??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBJPAVCOpinionDeed@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCOpinionDeed@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	006c6990 006c9220	_Tree_use
+006c8270	??1?$map@JPAVCOpinionDeed@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@3@@std@@QAE@XZ	destructor	same PDB object	006c5a80 006c5d70	Use_006c8270;Kill_006c8270
+006d61b0	??_GCBrainOutput@@QAEPAXI@Z	deleting destructor	same PDB object	006d5d30 006d6210	Destroy
+006dd690	??1CCreatureAction_ShowTrophy@@UAE@XZ	destructor	same PDB object	006dd6c0 006dd8f0 006dfcb0	TUHarness_ShowTrophy
+006df860	??1CCreatureAction_UnsheatheToShowToSheatheTrophy@@UAE@XZ	destructor	same PDB object	006dfc50	Use_006df860;Kill_006df860
+006e2500	??1?$CParticleUpdateParameters@KK@NParticleEngine@@UAE@XZ	destructor	elsewhere	008e18d0 00af10e0 00af5900	DestroyParticleUpdateParameters
+006e26c0	??_GCParticleCreationParameters@CTCDParticleEmitter@@QAEPAXI@Z	deleting destructor	same PDB object	006e26f0	DeleteOne
+006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	destructor	same PDB object	006e7550 006e7630 006e7b60 006e7bd0	DestroyOne
+006ef360	??_GCOwner_006ef360@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_COwner_006ef360
+006f0300	??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	006f3200	_Tree_use
+006f0350	??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	006f50b0	_Tree_use
+006f03a0	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	006f3340	_Tree_use
+006f24d0	??1?$map@PAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@U?$less@PAVCThingCreatureBase@@@std@@V?$allocator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@4@@std@@QAE@XZ	destructor	same PDB object	006ec850 006ecea0	DestroyMapOfCThingCreatureBaseCAttackingCombatantInfo
+006f2fd0	??1CCombatDebugInfo@@QAE@XZ	destructor	elsewhere	006eac50	DestroyOne
+006f30d0	??1?$map@VCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@ZU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@5@@std@@QAE@XZ	destructor	same PDB object	006ed480	DestroyMapOfCCharStringCCombatSequenceBaseFastcallCThingCreatureBaseCThingCreatureBase
+006fb430	??_GSBuffer_006fb430@@QAEPAXI@Z	deleting destructor	nowhere		Kill_006fb430
+006fb460	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ	destructor	same PDB object	006fb730 006fb8d0 006fcf10	DestroySymbolEntry
+00701ad0	??_G?$CIntelligentPointer@$$CBVCThingAICreature@@@@UAEPAXI@Z	deleting destructor	elsewhere	007004b0 00701ab0 008124a0 00812550 008126b0 00812840 00812890 00813010	EmitIntelligentPointerDeletingDestructor
+00708d70	??_GCBufferOwner_00708d70@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00708d70
+00708da0	??_G?$CIVCountedPointer@VCUnprovenPointee_00708da0@@@@QAEPAXI@Z	deleting destructor	nowhere		DeleteIVCountedPointer_00708da0
+00709390	??_GCBufferOwner_00709390@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00709390
+0070ac30	??_GCBufferOwner_0070ac30@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_0070ac30
+0070bf50	?IsAnimationStateBaseValid@?A0x4c7722ce@@YI_NABVCMeshDataBank@@ABVC3DAnimationStateBase@@@Z	other	nowhere		IsAnimationStateBaseValid_Use
+0070c770	?IsAnimStateBlendValid@?A0xf05c70b4@@YI_NABVCMeshDataBank@@ABVC3DAnimationBlendState@@@Z	other	nowhere		IsAnimStateBlendValid_Use
+00710280	??_G?$CIVCountedPointer@VCUnprovenPointee_00710280@@@@QAEPAXI@Z	deleting destructor	nowhere		DeleteIVCountedPointer_00710280
+00710900	??1C3DAnimationTransitionState@@UAE@XZ	destructor	nowhere		DestroyOne
+00718020	??_G?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00712c20 00712c80 00713850 007156b0 00717eb0 00718860	EmitIntelligentPointerDeletingDestructor
+00718d50	??1CCreatureAction_PerformExpression@@UAE@XZ	destructor	elsewhere	00713510	DestroyOne
+00719c70	??1CTCScriptedControl@@UAE@XZ	destructor	nowhere		DestroyOne
+0071a570	??1CActionTalkToThing@NTCScriptedControl@@UAE@XZ	destructor	same PDB object	00717c50	EmitImplicitDestructor
+0071a810	??_GCTCMapwho@@UAEPAXI@Z	deleting destructor	same PDB object	0071a670	CreateMapwho
+00722270	??_GCMeshMorphSet@CTCAppearanceMorphBase@@QAEPAXI@Z	deleting destructor	same PDB object	007222b0	DeleteMeshMorphSet_00722270
+00722930	??_GCGenerationPos@CTCSmokeGenerator@@QAEPAXI@Z	deleting destructor	same PDB object	00722540 00722eb0	DeleteOne
+00728650	??_GCBufferOwner_00728650@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00728650
+0072d390	??1CCreatureAction_SheatheItemToInventory_ForEnflame@@UAE@XZ	destructor	nowhere		TUHarness_SheatheItemToInventory_ForEnflame
+0072d3e0	??1CCreatureAction_SheatheItemToInventory_ForDivineWrath@@UAE@XZ	destructor	nowhere		TUHarness_SheatheItemToInventory_ForDivineWrath
+0072d430	??1CCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAE@XZ	destructor	nowhere		TUHarness_SheatheItemToInventory_ForUnholyPower
+0072da60	??1CTCSpecialAbilities@@UAE@XZ	destructor	nowhere		DestroyOne
+0072f040	??_GCTCActionUseBuyHouse@@UAEPAXI@Z	deleting destructor	same PDB object	0072e690	CreateActionUseBuyHouse
+00731330	??1CTCDoor@@UAE@XZ	destructor	same PDB object	00730630	DestroyOne
+00732cb0	??1CTCClock@@UAE@XZ	destructor	same PDB object	00732780	DestroyOne
+00736910	?GiveHeroMeleeAbility@?A0x96ca0ac0@@YIXJ_N@Z	other	nowhere		CallGiveHeroMeleeAbility
+00737370	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z	constructor	elsewhere	0044c4a0 0044fc80	CopyMeleeAttackDataInto_00737370
+00737db0	??_G?$CIVCountedPointer@VCUnprovenPointee_00737db0@@@@QAEPAXI@Z	deleting destructor	nowhere		DeleteIVCountedPointer_00737db0
+00738780	??_GCPairCounted_00738780@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_00738780
+00739dd0	??1CAnimFilterOf2Groups@@UAE@XZ	destructor	same PDB object	0073fdb0 0073fea0	DestroyCAnimFilterOf2Groups
+0073a5d0	??1CModeDragonBase@NCreatureMode@@UAE@XZ	destructor	same PDB object	00741db0	DestroyCModeDragonBase
+00740540	??1CModeJackOfBladesScream@NCreatureMode@@UAE@XZ	destructor	same PDB object	00740450	DestroyOne
+00742fd0	??1CModeDragonFlyingBase@NCreatureMode@@UAE@XZ	destructor	same PDB object	007437c0 007438a0	DestroyCModeDragonFlyingBase
+00743000	??1CModeDragonFlying@NCreatureMode@@UAE@XZ	destructor	nowhere		DestroyCModeDragonFlying
+00743120	??1CModeBriarRoseConcentrate@NCreatureMode@@UAE@XZ	destructor	nowhere		EmitImplicitDestructor
+00743530	??1CModeGuildmasterPowerUpHeal@NCreatureMode@@UAE@XZ	destructor	same PDB object	00742ce0	DestroyCandidate
+007436d0	??1CModeGuildmasterPowerUpSpeed@NCreatureMode@@UAE@XZ	destructor	same PDB object	00742e60	DestroyCandidate
+007462f0	??1CTCPerceiveThing@@UAE@XZ	destructor	nowhere		Destroy_CTCPerceiveThing
+00746d00	??1CTCBed@@UAE@XZ	destructor	nowhere		DestroyOne
+00755cb0	??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	00756c60	_Tree_use
+0075ba30	??4CRigidBodyConfig@CRigidBody@@QAEAAV01@ABV01@@Z	assignment	nowhere		AssignRigidBodyConfig
+0075f0b0	??_GCKeyCamera@CTCCameraPointScriptedSpline@@QAEPAXI@Z	deleting destructor	elsewhere	0075dd10 0075f860 0075faa0 0075fae0	DeleteOne
+0075f7c0	??_GCBufferOwner_0075f7c0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_0075f7c0
+00764e50	??_GCBufferOwner_00764e50@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00764e50
+00768910	??_GCOwner_00768910@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_COwner_00768910
+00768bf0	??1AttackParticleAndEndPoints@@QAE@XZ	destructor	same PDB object	007676a0 007677e0 00768210	TUHarness_DestroyAttackParticleAndEndPoints
+0076b4f0	??_G?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEPAXI@Z	deleting destructor	same PDB object	007676a0 00768210	DestroyAttackParticleVector_0076b4f0
+0076deb0	?GetProjectileTrailElementFromPoint@?A0x73ccf453@@YI?AU?$pair@VC3DVector@@V1@@std@@ABVC3DVector@@@Z	template function or member	nowhere		CallGetProjectileTrailElementFromPoint
+00770020	??_GCBufferOwner_00770020@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00770020
+00771b00	??_GCBufferOwner_00771b00@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00771b00
+00776cf0	??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBJVCShopItem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBJVCShopItem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCShopItem@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	00775350 00777b30	_Tree_use
+007783f0	??1CTCShop@@UAE@XZ	destructor	nowhere		TUHarness_CTCShop
+007803d0	??1CFirePoint@NFire@@QAE@XZ	destructor	same PDB object	007808b0	TUHarness_DestroyCFirePoint
+00782c80	??_GCOwner_00782c80@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_COwner_00782c80
+00785d80	??1CTCVolumeContainmentTracker@@UAE@XZ	destructor	same PDB object	00785110	Destroy_CTCVolumeContainmentTracker
+0078adf0	??1CCreatureAction_FireMissileWeapon@@UAE@XZ	destructor	elsewhere	0097ef60 0097f3a0	EmitFireMissileWeaponDestructor
+0078afc0	??1CTCHeroRangedAttacks@@UAE@XZ	destructor	nowhere		DestroyOne
+0078e1f0	??_GCPairedIntelligentPointerRecord@@QAEPAXI@Z	deleting destructor	nowhere		DeletePairedRecord
+0078e370	??_GPerEffectInfo@CTCDivineWrath@@QAEPAXI@Z	deleting destructor	same PDB object	0078ecd0 0078f5a0 0078fd60	DeleteOne
+007938e0	??_GCUnprovenRecord_007938e0@@QAEPAXI@Z	deleting destructor	nowhere		DeleteOne
+007939a0	??_GPerEffectInfo@CTCUnholyPower@@QAEPAXI@Z	deleting destructor	same PDB object	007941d0 00794ac0 00795300	DeleteOne
+0079a4d0	??1CTCShopKeeper@@UAE@XZ	destructor	same PDB object	00798e70	DestroyShopKeeper_0079a4d0
+0079bdf0	??_GCTCSummonSpell@@UAEPAXI@Z	deleting destructor	elsewhere	0079a6e0	Create_CTCSummonSpell
+007a50f0	??_GCTCWillEnflame@@UAEPAXI@Z	deleting destructor	elsewhere	007a43a0	Create_CTCWillEnflame
+007abab0	??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@_N@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@_N@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	007ade60	_Tree_use
+007add50	??1?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE@XZ	destructor	elsewhere	00cbfb7d 00cfa340 00d27270 00d27290 00d3b010 00d84b50 00d87ab0 00df10d0	DestroyMap
+007aeb70	??1?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@QAE@XZ	destructor	elsewhere	0121f160 0121f1a0 0121f1e0 01229ca0	DestroyMapOfCCharStringVectorCCharString
+007b9d30	??1CTCTavernTable@@UAE@XZ	destructor	nowhere		TUHarness_CTCTavernTable
+007ca030	??_G?$CIVCountedPointer@VCUnprovenPointee_007ca030@@@@QAEPAXI@Z	deleting destructor	nowhere		DeleteIVCountedPointer_007ca030
+007d1aa0	??1CTCTavernGameCoinBase@@UAE@XZ	destructor	same PDB object	007d09c0	DestroyCoinBase_007d1aa0
+007d5e80	??1CTCTavernGameCardBase@@UAE@XZ	destructor	same PDB object	007d5ad0	DestroyCTCTavernGameCardBase
+007d7950	??1CCardDef@@UAE@XZ	destructor	elsewhere	004fa0a9 004fa277 007d75a0	TUHarness_CCardDef
+007dc6a0	??_GCBufferOwner_007dc6a0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_007dc6a0
+007dca90	??1CTCTavernGameCardBlackjack@@UAE@XZ	destructor	same PDB object	007db280	DestroyOne
+007dfca0	??1CTCFish@@UAE@XZ	destructor	same PDB object	007dfb20	DestroyOne
+007e0db0	??_GCTCEffectOnDie@@UAEPAXI@Z	deleting destructor	same PDB object	007e0b50	Create_CTCEffectOnDie
+007e48e0	??1CTCWillResponse@@UAE@XZ	destructor	nowhere		DestroyOne
+007e7030	??1CTCOracleMinigame@@UAE@XZ	destructor	nowhere		Destroy_CTCOracleMinigame
+007e74d0	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	destructor	same PDB object	007e72a0 007e7640 007e7ed0	DestroyOne
+007e9070	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCThing@@M@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@M@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCThing@@M@std@@U?$_Nonconst_traits@U?$pair@QAVCThing@@M@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	007e9360 007e93c0 007e9410 007e9d80	_Tree_use
+007eb2b0	??1CCreatureAction_PickupGameObject@@UAE@XZ	destructor	same PDB object	007eb110	DestroyPickupGameObject
+007eb470	??1CCreatureAction_AddRealObjectToInventory@@UAE@XZ	destructor	same PDB object	007eb390	DestroyAddRealObjectToInventory
+007ed750	??1CCreatureAction_ShowItemToThing@@UAE@XZ	destructor	same PDB object	007ed870	TUHarness_ShowItemToThing
+007f3d60	??RCThingFilter_IsElectrocutable@?A0x430d896e@@QBE_NABVCThingObject@@@Z	other	nowhere		CallIsElectrocutable_007f3d60
+007f3f20	??_GSVectorPair_007f3f20@@QAEPAXI@Z	deleting destructor	nowhere		Kill_007f3f20
+008028d0	?GetTargetingRangeForTargetType@?A0xcb98fbf2@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z	other	nowhere		GetTargetingRangeForTargetType_Use
+00802b60	?GetTargetingRangeForTarget@?A0x8cf622b5@@YIMABVCThing@@0PBV2@@Z	other	nowhere		GetTargetingRangeForTarget_Use
+0080c140	?IsTravellingAway@CThingFilter_IsEvadeExplosion@?A0x05c6d94a@@QBE_NABVC3DVector@@0@Z	other	nowhere		IsTravellingAway_0080c140
+0080dec0	??0CIsFirstElementEqualTo@?A0x41ace303@@QAE@ABV01@@Z	constructor	nowhere		Copy_CIsFirstElementEqualTo
+0080e1a0	??0CIsFirstElementEqualTo@?A0x41ace303@@QAE@ABV?$CIntelligentPointer@VCThing@@@@@Z	constructor	nowhere		Make_CIsFirstElementEqualTo
+008127f0	??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	00813640	_Tree_use
+008249f0	??_GCPairCounted_008249f0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_008249f0
+00825f20	??1?$set@_KU?$less@_K@std@@V?$allocator@_K@2@@std@@QAE@XZ	destructor	elsewhere	00827040 0082e600 0082e6e0 0082e780	DestroySetOfUInt64
+00827470	??_GCCachedVolumes@@QAEPAXI@Z	deleting destructor	same PDB object	00820cc0 00820e20 00821850 008224e0	DeleteCachedVolumes_00827470
+00828f10	??_GCBufferOwner_00828f10@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00828f10
+00835060	??$__distance@U?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	00835960	_Tree_use
+008356c0	??1?$set@PAXU?$less@PAX@std@@V?$allocator@PAX@2@@std@@QAE@XZ	destructor	same PDB object	00831f80 008320c0	DestroySetOfVoid
+0083b170	??$find@W4EObjectAugmentationType@@@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@UCWeaponTrailGraphicSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@UCWeaponTrailGraphicSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@UCWeaponTrailGraphicSet@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@UCWeaponTrailGraphicSet@@@std@@U?$_Const_traits@U?$pair@$$CBW4EObjectAugmentationType@@UCWeaponTrailGraphicSet@@@std@@@2@@1@ABW4EObjectAugmentationType@@@Z	template function or member	elsewhere	00839100	Use_0083b170
+008413f0	??_GSBuffer_008413f0@@QAEPAXI@Z	deleting destructor	nowhere		Kill_008413f0
+0084adc0	??1CCreatureAction_PerformExpressionExtended@@UAE@XZ	destructor	same PDB object	00843310 0084be30	DestroyOne
+0084f4d0	??0C3DFrustrum@?A0x431e9ded@@QAE@ABVC3DVector@@0@Z	constructor	nowhere		KeepC3DFrustrumCtor
+0085ad00	??1CStrikeEvent@CCombatActionBase@@QAE@XZ	destructor	same PDB object	0085b090	DestroyOne
+0085ae90	??_GCStrikeEvent@CCombatActionBase@@QAEPAXI@Z	deleting destructor	same PDB object	0085b090	DeleteStrikeEvent
+0085e510	??_GCBufferOwner_0085e510@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_0085e510
+00865ac0	?IsKnockdownToStun@?A0x443220db@@YI_NABVCThingCreatureBase@@@Z	other	nowhere		CallIsKnockdownToStun
+00865e40	?IsHitToDaze@?A0x60a2eec6@@YI_NABVCThingCreatureBase@@@Z	other	nowhere		CallIsHitToDaze
+008699f0	??_G?$CIVCountedPointer@VCUnprovenPointee_008699f0@@@@QAEPAXI@Z	deleting destructor	nowhere		DeleteIVCountedPointer_008699f0
+00870c90	?GetDataFromEventString@?A0x251b682c@@YI_NABVCCharString@@JAAV2@@Z	other	nowhere		CallGetDataFromEventString
+008894a0	??0CBlendedEnvironmentTheme@NEnvironmentInternal@@QAE@ABV01@@Z	constructor	same PDB object	008884d0 008886e0 00888a60 00889cb0 00889f00	CopyConstructTheme
+008aab70	??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	008ae420	_Tree_use
+008bd570	??_G?$CIntelligentPointer@VCThingGameObject@@@@UAEPAXI@Z	deleting destructor	elsewhere	008bc5e0 008bd550 008be820 00918170 00918190 00918350 009183a0 00918480	EmitIntelligentPointerDeletingDestructor
+008c36d0	??1CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAE@XZ	destructor	same PDB object	008c35d0	DestroyOne
+008c9580	??1CCreatureAction_BanditKingStuck@@UAE@XZ	destructor	same PDB object	008c8c30 008c8f70	TUHarness_BanditKingStuck
+008c9a40	?AttachEffectToStaff@?A0x6299766f@@YIPAVCThing@@AAVCThingCreatureBase@@ABVCCharString@@@Z	other	nowhere		AttachEffectToStaff_Use
+008e8c20	??1CCreatureAction_BriarRoseConcentrateInto@@UAE@XZ	destructor	same PDB object	008e8060 008e8940	DestroyBriarRoseConcentrateInto
+008e8cb0	??1CCreatureAction_BriarRoseInvulnerableTeleport@@UAE@XZ	destructor	same PDB object	008e8830	DestroyBriarRoseInvulnerableTeleport
+008efd50	??1Coin@@UAE@XZ	destructor	same PDB object	008efa00 008efb00	DestroyCoin
+008effd0	??_GCoin@@UAEPAXI@Z	deleting destructor	same PDB object	008ef200 008eff40	CreateCoin
+008f4990	?GetActionAnimSetList@?A0x24560b5b@@YIXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@AAVCThingCreatureBase@@J@Z	template function or member	nowhere		GetActionAnimSetList_Use
+008f6de0	??_GCHeightMap@@UAEPAXI@Z	deleting destructor	same PDB object	008f6170 008f63c0	NewHeightMap
+008fc840	??0?$pair@MV?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@std@@QAE@ABU01@@Z	constructor	same PDB object	008fb170	CopyCurvePair_Emit
+008fdcca	??1CAIStateGroup_GoToPub@@UAE@XZ	destructor	same PDB object	00902582 009025c7	KillOne
+00903046	??1CAIStateGroup_JackOfBladesBase@@UAE@XZ	destructor	same PDB object	00902fe8 00903280 009032bc 009034d9	KillOne
+0090ba50	??_GSVectorPair_0090ba50@@QAEPAXI@Z	deleting destructor	nowhere		Kill_0090ba50
+00910b20	??1CCreatureAction_DeclarePlayerACriminal@@UAE@XZ	destructor	nowhere		DestroyDeclarePlayerACriminal
+009400f0	??1CCreatureAction_PickCrop@@UAE@XZ	destructor	same PDB object	00940310	DestroyOne
+00945de0	??RCIsCookingPot@?A0x9f6de25c@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z	template function or member	nowhere		CallIsCookingPot
+009531a0	??1CCreatureAction_DragonRearUpFull@@UAE@XZ	destructor	same PDB object	00952890	Use_009531a0;Kill_009531a0
+00953470	??1CCreatureAction_DragonTakeOffIntoFlying@@UAE@XZ	destructor	same PDB object	00951b20 009533e0 00953bc0	TUHarness_DragonTakeOffIntoFlying
+009536d0	??1CCreatureAction_DragonFireBlastBase@@UAE@XZ	destructor	same PDB object	00953630 00953d60	EmitImplicitDestructor
+00953a40	??_GCCreatureAction_DragonBurninateInto@@UAEPAXI@Z	deleting destructor	same PDB object	00951430 00953df0	NewDragonBurninateInto
+00957300	??1CCreatureAction_BriarRoseForcePush@@UAE@XZ	destructor	same PDB object	00956fe0	DestroyBriarRoseForcePush
+00961ab0	?GetPredictedTargetPosForThing@?A0xf6339b43@@YI?AVC3DVector@@ABVCThing@@0@Z	other	nowhere		GetPredictedTargetPosForThing_Use
+00961b90	?IsThingInRangeOfPound@?A0x987699b0@@YI_NABVCThing@@0@Z	other	nowhere		IsThingInRangeOfPound_Use
+00976e70	??1CUnprovenCombatAction_00976E70@@UAE@XZ	destructor	nowhere		DestroyOne
+009771a0	??1CCreatureAction_JackScream@@UAE@XZ	destructor	same PDB object	009756b0 00977100 009775f0	TUHarness_JackScream
+00979910	?IsInMeleeWithCombatWheelAttackers@?A0x3ad7cdce@@YI_NABVCThingCreatureBase@@@Z	other	nowhere		IsInMeleeWithCombatWheelAttackers_Use
+0097c900	??1CCreatureAction_ScorpionChargeInto@@UAE@XZ	destructor	elsewhere	0097bda0	Use_0097c900;Kill_0097c900
+009822e0	??1CCreatureAction_SendMessage@@UAE@XZ	destructor	same PDB object	009810b0 00982210 00982750	DestroyOne
+00987f30	??_GCSimpleMemoryPool@@UAEPAXI@Z	deleting destructor	same PDB object	00987f10 00b260b0 00b261d0	MakePool_00987f30
+0098d710	??1CVertexShaderConstantLayout@@UAE@XZ	destructor	nowhere		EmitImplicitDestructor
+0098f500	??_GCGlobalMemoryHolder@@QAEPAXI@Z	deleting destructor	nowhere		DestroyGlobalMemoryHolder
+0098ff50	??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	0098e770 0098e7d0 00990cd0	_Tree_use
+0098ffa0	??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	00990d60	_Tree_use
+00990c60	??1?$map@KPAVCFileObject@CThreadedFileManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@4@@std@@QAE@XZ	destructor	same PDB object	0098e690	DestroyMapOfUnsignedLongCThreadedFileManagerCFileObject
+0099cdc0	??_GCBufferOwner_0099cdc0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_0099cdc0
+009a0630	??_GSBuffer_009a0630@@QAEPAXI@Z	deleting destructor	nowhere		Kill_009a0630
+009a6e80	??_GCDriveManager@@UAEPAXI@Z	deleting destructor	same PDB object	009a6610	MakeOne_009a6e80
+009a8fe0	??1?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@QAE@XZ	destructor	same PDB object	009a7990 009a8170 009ac5d0	DestroyBankInfoMapValue
+009a9960	??_GSNamedWideQuad_009a9960@@QAEPAXI@Z	deleting destructor	nowhere		Kill_009a9960
+009aa440	??1?$pair@$$CBVCCharString@@UCBankInfo_009aa210@@@std@@QAE@XZ	destructor	nowhere		DestroyBankInfoMapValue_009aa210
+009ac130	??1?$map@VCCharString@@VCContainedBank@NBankFileManager@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@5@@std@@QAE@XZ	destructor	same PDB object	009ac4d0	Use_009ac130;Kill_009ac130
+009acce0	?GetDefClassTypeNameFromGlobalIndex@CDefinitionManager@@QBE?AVCDefString@@J@Z	other	nowhere		ForceEmitHelper
+009b28d0	??_GCUnprovenIVCountedRecord_009b28d0@@QAEPAXI@Z	deleting destructor	nowhere		DeleteRecord_009b28d0
+009b3ea0	??_GCUnprovenIVCountedRecord_009b3ea0@@QAEPAXI@Z	deleting destructor	nowhere		DeleteRecord_009b3ea0
+009b5d50	??1CDefClassInfo@CDefinitionManager@@QAE@XZ	destructor	same PDB object	009b0ac0 009b8ca0 009b9290	DestroyOne
+009b6c50	??_GCNamedBufferRecord_009b6c50@@QAEPAXI@Z	deleting destructor	nowhere		DeleteNamedBufferRecord
+009bde90	??1CSubTitle@@QAE@XZ	destructor	same PDB object	009bd460 009be100	DestroySubTitle
+009bdf10	??_GCSubTitle@@QAEPAXI@Z	deleting destructor	elsewhere	009bd460 009bdfa0 009be060 009be100	DeleteSubTitle
+009c20c0	??_GCBufferAndString_009c20c0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferAndString_009c20c0
+009c2c10	??1?$set@W4ESurfaceMultisampleType@@U?$less@W4ESurfaceMultisampleType@@@std@@V?$allocator@W4ESurfaceMultisampleType@@@3@@std@@QAE@XZ	destructor	same PDB object	009c05c0	DestroySetOfESurfaceMultisampleType
+009ca750	??_G?$CIVCountedPointer@VCUnprovenPointee_009ca750@@@@QAEPAXI@Z	deleting destructor	nowhere		DeleteIVCountedPointer_009ca750
+009cae60	??1CGroupEntry@NGameText@@UAE@XZ	destructor	same PDB object	009c8060	DestroyOne
+009d3670	??_G?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@QAEPAXI@Z	deleting destructor	same PDB object	009cf3a0	DeleteBankPair
+009d47e0	??0CBankCreatorException@@QAE@ABV0@@Z	constructor	nowhere		ThrowBankCreatorException_009d47e0
+009d7550	??$__distance@U?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Nonconst_traits@PAVCBankFileAsyncData@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Nonconst_traits@PAVCBankFileAsyncData@@@std@@@0@0ABUinput_iterator_tag@0@@Z	template function or member	elsewhere	009d7f40	_Tree_use
+009d83e0	??_G?$pair@VC3DVector@@VCCharString@@@std@@QAEPAXI@Z	deleting destructor	same PDB object	0043b570 00443cf0 00444e90 00445350	DeleteOne
+009d88d0	??1MicroThreadDetails@MicroThread@@UAE@XZ	destructor	nowhere		DestroyMicroThreadDetails_009D88D0
+009eea50	??1?$pair@VCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@QAE@XZ	destructor	same PDB object	009ec5e0	TUHarness_ConsoleInputPair
+009eedc0	??_GSPairCMember_0099eae0CountedPointer_009eedc0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_SPairCMember_0099eae0CountedPointer_009eedc0
+009f08b0	??_GCUnprovenRecord_009f08b0@@QAEPAXI@Z	deleting destructor	nowhere		DeleteOne
+009f81c0	??1CGraphicDataBankInfo@CGraphicBankManager@@QAE@XZ	destructor	same PDB object	009f83d0	EmitGraphicDataBankInfoDestructor
+009f87c0	??_GCGraphicDataBankInfo@@QAEPAXI@Z	deleting destructor	nowhere		DestroyGraphicDataBankInfo
+009f9a10	??_GCWideStringBufferRecord_009f9a10@@QAEPAXI@Z	deleting destructor	nowhere		DeleteWideStringBufferRecord
+009fbd00	??_GCRenderTarget@@UAEPAXI@Z	deleting destructor	elsewhere	009faf70 00b50370 00b5a1d0 00b5ca70 00b5fab0 00b665e0 00b72180 00b86c00	Destroy_009fbd00;MakeOne_009fbd00
+009fcd10	??_GCVolume@@UAEPAXI@Z	deleting destructor	same PDB object	009fccf0	MakeOne_009fcd10
+00a004d0	??$__uninitialized_fill_n@PAVCGraphicInfoFrame@@IV1@@std@@YIPAVCGraphicInfoFrame@@PAV1@IABV1@ABU__false_type@0@@Z	template function or member	elsewhere	00a00f50 00a016f0	DestroyGraphicInfoFrameCopy_00A004D0
+00a00750	??$__uninitialized_copy@PAVCGraphicInfoFrame@@PAV1@@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABU__false_type@0@@Z	template function or member	elsewhere	00a00f50 00a016f0	DestroyGraphicInfoFrameCopy_00A00750
+00a00c80	?_M_insert_overflow@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@IAEXPAVCGraphicInfoFrame@@ABV3@ABU__false_type@2@I_N@Z	template function or member	elsewhere	00a016f0	DestroyGraphicInfoFrameCopy_00A00C80
+00a01c50	??_GCBaseIntelligentPointer@@UAEPAXI@Z	deleting destructor	same PDB object	00a01b10 00a01c10	DestroyIntelligentPointer
+00a07980	??_GCRenderStateManager@@UAEPAXI@Z	deleting destructor	elsewhere	00a044b0 00a05970	MakeOne_00a07980
+00a0a4d0	??_GSPairCMember_0099eae0CountedPointer_00a0a4d0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_SPairCMember_0099eae0CountedPointer_00a0a4d0
+00a0bd40	??1CASoundBank@@UAE@XZ	destructor	elsewhere	00a0b9a0 00a0bac0 00a0bd00 00a0bd80	EmitCASoundBankDestructor
+00a16e50	??_GCCountedRecord_00a16e50@@QAEPAXI@Z	deleting destructor	nowhere		Destroy
+00a205c0	??_G?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@QAEPAXI@Z	deleting destructor	same PDB object	00a1cc30	Kill_00a205c0
+00a220e0	??1?$multimap@MPBVCANavQuadTreeNode@@U?$less@M@std@@V?$allocator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@3@@std@@QAE@XZ	destructor	same PDB object	00a1d6e0	DestroyMultimapOfFloatCANavQuadTreeNode
+00a2a760	??_GCPairCounted_00a2a760@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_00a2a760
+00a2b630	??1CMeshData@CPhysicsMeshInfo@@UAE@XZ	destructor	nowhere		ReferenceMeshDataConstructor;DestroyOne
+00a30e20	??_GCOwner_00a30e20@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_COwner_00a30e20
+00a32690	??1C3DMeshVolume@@QAE@XZ	destructor	same PDB object	00a6d670 00a6da40 00a6f390 00a70130 00a72aa0 00a72b10 00a737b0 00a73840	EmitMeshVolumeDestructor
+00a326d0	??1?$pair@KVC3DMeshVolume@@@std@@QAE@XZ	destructor	same PDB object	00a2f740 00a34d80 00a35580	DestroyIndexedMeshVolume
+00a32af0	??_G?$pair@KVC3DMeshVolume@@@std@@QAEPAXI@Z	deleting destructor	same PDB object	00a2f740	DestroyPair
+00a3d460	??1CSharedData@C3DAnimationBlendState@@UAE@XZ	destructor	nowhere		CreateOne
+00a43780	??_G?$CIVCountedPointer@VCUnprovenPointee_00a43780@@@@QAEPAXI@Z	deleting destructor	nowhere		DeleteIVCountedPointer_00a43780
+00a440f0	??_GCLipSyncSampleData@@QAEPAXI@Z	deleting destructor	same PDB object	00a44130	DeleteLipSyncSampleData_00a440f0
+00a49d40	??_GSPairCMember_0099eae0CountedPointer_00a49d40@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_SPairCMember_0099eae0CountedPointer_00a49d40
+00a4a820	??_GCBufferOwner_00a4a820@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00a4a820
+00a51d90	??_G?$CIntelligentPointer@VC3DAnimation2@@@@UAEPAXI@Z	deleting destructor	same PDB object	00a50c20	EmitIntelligentPointerDeletingDestructor
+00a5e670	??_GCVertexStreamFormat@@UAEPAXI@Z	deleting destructor	elsewhere	00a5e7f0 00ab37f0 00ab3b40 00ab4450 00ab4490 00ab4540 00ab4640	KillOne
+00a5e7b0	??_GCObjectBufferRecord_00a5e7b0@@QAEPAXI@Z	deleting destructor	nowhere		DeleteObjectBufferRecord
+00a6b170	??_G?$CIVCountedPointer@VCUnprovenPointee_00a6b170@@@@QAEPAXI@Z	deleting destructor	nowhere		DeleteIVCountedPointer_00a6b170
+00a6f960	??_G?$pair@JVC3DMeshVolume@@@std@@QAEPAXI@Z	deleting destructor	same PDB object	00a6d670 00a6da40 00a737b0	DestroyPair
+00a6f9c0	??_GCNamedMeshVolume@@QAEPAXI@Z	deleting destructor	nowhere		DestroyNamedMeshVolume
+00a72400	??_GCBufferOwner_00a72400@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00a72400
+00a7f0a0	??_GCUnprovenCountedRecord_00a7f0a0@@QAEPAXI@Z	deleting destructor	nowhere		DestroyRecord_00a7f0a0
+00a81380	??1?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE@XZ	destructor	same PDB object	00a78b20	DestroyMapOfCANavQuadTreeNodeLong
+00a81410	??1?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@QAE@XZ	destructor	same PDB object	00a7af60	DestroyMapOfLongCANavQuadTreeNode
+00a81d60	??_G?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAEPAXI@Z	deleting destructor	same PDB object	00a7a7f0 00a7a8d0 00a7af60 00a84940 00a85010 00a851e0 00a852b0 00a85a60	DeleteOne
+00a833b0	??_GCNavRegion@@QAEPAXI@Z	deleting destructor	elsewhere	00a7a7f0 00a84110	DeleteNavRegion
+00a8d490	??_GSPoolHandle_00a8d490@@QAEPAXI@Z	deleting destructor	nowhere		Kill_00a8d490
+00a95f20	??_G?$CIVCountedPointer@VCUnprovenPointee_00a95f20@@@@QAEPAXI@Z	deleting destructor	nowhere		DeleteIVCountedPointer_00a95f20
+00a962f0	??_GCUnprovenIVCountedRecord_00a962f0@@QAEPAXI@Z	deleting destructor	nowhere		DeleteRecord_00a962f0
+00a97e10	??_GCBufferOwner_00a97e10@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00a97e10
+00a9d270	??1C3DMeshFileEngineMaterialChunk@@UAE@XZ	destructor	same PDB object	00a9bbe0	DestroyOne
+00a9d3a0	??1C3DMeshFilePrimitiveChunk@@UAE@XZ	destructor	same PDB object	00a9bbe0	DestroyOne
+00a9d3c0	??1C3DMeshFileClothChunk@@UAE@XZ	destructor	same PDB object	00a9bbe0	DestroyOne
+00aa7250	??_GC3DMeshFileXVertexDataChunk@@UAEPAXI@Z	deleting destructor	same PDB object	00aa59c0 00aa5c80	KillOne
+00aa72a0	??_GC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z	deleting destructor	elsewhere	00aa5a60 00aa5c80	KillOne
+00aa7320	??1C3DMeshFileXUVTangentChunk@@UAE@XZ	destructor	same PDB object	00aa5b30 00aa5c80	DestroyOne
+00aadf90	??_GCBufferOwner_00aadf90@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00aadf90
+00abefa0	??1CFilenames@C3DMeshMaterial@@UAE@XZ	destructor	same PDB object	00abf100	DestroyFilenames
+00ac37b0	??_GC3DMeshPartitionElement@@QAEPAXI@Z	deleting destructor	same PDB object	00ac2100 00ac2160 00ac21e0 00ac3810	DestroyOne
+00ac3990	??_GCBufferOwner_00ac3990@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00ac3990
+00ac39c0	??_GC3DMeshPartitionBuilderElement@@QAEPAXI@Z	deleting destructor	same PDB object	00ac2be0	DeleteTreeNode_00ac39c0
+00ac6210	??1CMapFilenames@C3DMeshFileEngineMaterialChunk@@UAE@XZ	destructor	nowhere		DestroyMapFilenames
+00ad0100	??0COptimisedFace@QuadricOptimiserInternals@@QAE@ABV01@@Z	constructor	elsewhere	00ad1a00 00ad54f0	CopyFace
+00ad1b60	??_GCPairCounted_00ad1b60@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_00ad1b60
+00ad2640	??_GCPairCounted_00ad2640@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_00ad2640
+00ad33e0	??_GCPairCounted_00ad33e0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_00ad33e0
+00ad4f80	??_GCBufferOwner_00ad4f80@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00ad4f80
+00ad79c0	??_GCOptimisedVertex@QuadricOptimiserInternals@@QAEPAXI@Z	deleting destructor	same PDB object	00acdb80 00ad84d0	Kill_00ad79c0
+00ad8770	??_GCOptimisedPrimitive@QuadricOptimiserInternals@@QAEPAXI@Z	deleting destructor	same PDB object	00ace600 00ad8810	DeleteOptimisedPrimitive
+00adb8d0	??1?$map@KVCGroupInfo@CVertexGroupBlockOptimiser@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@4@@std@@QAE@XZ	destructor	same PDB object	00ad94f0	DestroyMapOfUnsignedLongCVertexGroupBlockOptimiserCGroupInfo
+00adbe50	??_GCVertexGroupBlock@@QAEPAXI@Z	deleting destructor	same PDB object	00adcb90	Kill_00adbe50
+00ae67d0	??_G?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAEPAXI@Z	deleting destructor	same PDB object	00ae2e20	DeleteOne
+00ae9770	??_GCPairCounted_00ae9770@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_00ae9770
+00af1ba0	??_G?$CIVCountedPointer@VCUnprovenPointee_00af1ba0@@@@QAEPAXI@Z	deleting destructor	nowhere		DeleteIVCountedPointer_00af1ba0
+00af6570	??1CComponentInstance@NParticleEngine@@UAE@XZ	destructor	same PDB object	00af4530 00af6550 00af67b0 00af7a10	EmitComponentInstanceDestructor
+00af65b0	??1?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@QAE@XZ	destructor	same PDB object	00af4530 00af7a10	DestroyComponentSlot
+00af69d0	??_GCThingPredicateRecord@@QAEPAXI@Z	deleting destructor	nowhere		DestroyThingPredicateRecord
+00af70a0	??_GCBufferOwner_00af70a0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00af70a0
+00af8a40	??_G?$CDynamicObjectHeap@$0BI@$0DFF@@@UAEPAXI@Z	deleting destructor	same PDB object	00af8700 00af89a0	MakeOne_00af8a40
+00af8ca0	??_G?$CDynamicObjectHeap@$0HE@$0CBB@@@UAEPAXI@Z	deleting destructor	elsewhere	00af8b40 00af8c50 01224590	MakeHeap_00af8ca0
+00afe9b0	?SetPrimitiveInfo@CParticle@NParticleEngine@@QAEXJJABVCEnginePrimitiveHandle@@J@Z	other	same PDB object	00afcc30	Kill_00afe9b0
+00b09e40	??1?$_List_base@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@std@@@std@@QAE@XZ	destructor	elsewhere	00b09360	DestroyOne
+00b0a160	??1CPSCSingleSprite@NParticleEngine@@UAE@XZ	destructor	nowhere		DestroyOne
+00b18780	??1CPSCAttractor@NParticleEngine@@UAE@XZ	destructor	nowhere		DestroyOne
+00b22eb0	??_GCBufferOwner_00b22eb0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00b22eb0
+00b22ee0	??1CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@XZ	destructor	same PDB object	00b22670 00b23110 00b231e0	DestroyCSplineRandomOffsetData
+00b2ed00	??_GCBufferOwner_00b2ed00@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00b2ed00
+00b2ed60	??_GCGraphicFrame@@QAEPAXI@Z	deleting destructor	same PDB object	00b2d330 00b2eec0	DeleteGraphicFrame
+00b2fb30	??1CEnginePrimitiveOcclusionInfo@@UAE@XZ	destructor	nowhere		DestroyCandidate
+00b36c50	??0CShadowClipVolume@@QAE@ABV0@@Z	constructor	nowhere		CopyShadowClipVolume
+00b38600	??0CShadowRendererSceneData@@QAE@ABV0@@Z	constructor	nowhere		CopyShadowRendererSceneData
+00b3e9d0	??1?$map@PAVCTexture@@UCExternalTextureAllocationInfo@CEngineResourceManager@@U?$less@PAVCTexture@@@std@@V?$allocator@U?$pair@QAVCTexture@@UCExternalTextureAllocationInfo@CEngineResourceManager@@@std@@@5@@std@@QAE@XZ	destructor	same PDB object	00b3b8e0 00b3cb30	DestroyMapOfCTextureCEngineResourceManagerCExternalTextureAllocationInfo
+00b43bb0	??1?$_List_base@PAVCEngineMap@@V?$allocator@PAVCEngineMap@@@std@@@std@@QAE@XZ	destructor	elsewhere	00b42e70	DestroyOne
+00b440a0	??_GCPairCounted_00b440a0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_00b440a0
+00b44420	??_GCEngineMap@@QAEPAXI@Z	deleting destructor	same PDB object	00b42b10	Kill_00b44420
+00b564c0	??1CVertexBufferWin32@@UAE@XZ	destructor	elsewhere	00b513b0 00b52250 00b621a0 00b625e0 00b71880 00b73760 00b8d780 00b8da80	DestroyCVertexBufferWin32
+00b83260	??_G?$CIVCountedPointer@VCUnprovenPointee_00b83260@@@@QAEPAXI@Z	deleting destructor	nowhere		DeleteIVCountedPointer_00b83260
+00b8f220	??_GCPairCounted_00b8f220@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_00b8f220
+00b96860	??_GCPairCounted_00b96860@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CPairCounted_00b96860
+00ba8c70	??1CEnginePrimitiveManagerStaticMeshesBase@@UAE@XZ	destructor	nowhere		DestroyStaticMeshesBase_00ba8c70
+00ba9300	??_G?$pair@JVCCompositeSurfaceInfo@@@std@@QAEPAXI@Z	deleting destructor	elsewhere	00ba9fd0	DestroyPair
+00baa030	??_GCBufferOwner_00baa030@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00baa030
+00bb99a0	??1CEnginePrimitiveManagerParticleDecalGroup@@UAE@XZ	destructor	nowhere		DestroyDecalGroup_00bb99a0
+00bc2280	??1CEnginePrimitiveManagerParticleSpriteGroup@@UAE@XZ	destructor	same PDB object	00bc14e0	DestroySpriteGroup_00bc2280
+00bcc340	??1CEngineInternalPrimitiveSpriteTrail@@UAE@XZ	destructor	nowhere		DestroyCandidate
+00bcd9a0	??_GCBufferOwner_00bcd9a0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00bcd9a0
+00bce420	??_GCUnprovenCountedRecord_00bce420@@QAEPAXI@Z	deleting destructor	nowhere		DestroyRecord_00bce420
+00bd7ef0	??1CEnginePrimitiveManagerAnimatedMeshesBase@@UAE@XZ	destructor	nowhere		DestroyAnimatedMeshesBase_00bd7ef0
+00bd8930	??_GCBufferOwner_00bd8930@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00bd8930
+00bdd3e0	??_ECEngineLandscapePatch@@UAEPAXI@Z	deleting destructor	same PDB object	00bdc510	MakeSome
+00bdf9b0	??_GCObjectTypeCollection@CLocalDetailCacheMap@@UAEPAXI@Z	deleting destructor	elsewhere	00bddda0 00bde860	Construct_00bdf9b0
+00beda30	??_GCCompositeSurfaceInfo@@UAEPAXI@Z	deleting destructor	same PDB object	00becba0 00bee990 00beeb80	MakeCCompositeSurfaceInfo;KillCCompositeSurfaceInfo
+00bf8c10	??_GCLandscapeBackgroundLoadTask@@QAEPAXI@Z	deleting destructor	same PDB object	00bf63e0 00bf73a0 00bf7f70 00bf8030 00bf84c0	KillLoadTask_00bf8c10
+00bfbbf0	??1CObject@CLocalDetailPrimitiveMeshZSpriteBatch@@QAE@XZ	destructor	nowhere		DestroyOne
+00c09810	??_GCSoundEventManager@@QAEPAXI@Z	deleting destructor	elsewhere	00c09380	Kill_00c09810
+00c09830	??_GCAudioParamBlock@@QAEPAXI@Z	deleting destructor	elsewhere	00c09380	DeleteAudioParamBlock
+00c0f000	??1CFindDriverByIndex@@UAE@XZ	destructor	elsewhere	00c0ea70 00c0f4b0	DestroyVisitor
+00c13590	??_GCTimerHost@@QAEPAXI@Z	deleting destructor	elsewhere	00c13470	Kill_00c13590
+00c135b0	??_GCAudioResources@@QAEPAXI@Z	deleting destructor	elsewhere	00c13470	Kill_00c135b0
+00c16c10	?HasBankSegments@@YAJPAVCSegmentFile@@@Z	other	elsewhere	00c17640	ReadBankStandIn
+00c17260	?LoadBank@@YGXPAVCLoadLog@@PAXPAVPKSerialiseCWriter@@@Z	other	elsewhere	00c172f0	LoadBank_SameTUCaller
+00c17800	??_GCBankData@@QAEPAXI@Z	deleting destructor	elsewhere	00c17640 00c17910 00c17940	Kill_00c17800
+00c1bf00	?BuildViewMatrix@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z	other	elsewhere	00c1c460	BuildViewMatrixCaller
+00c1c330	?TransformPointThroughMirroredFrame@@YA?AVC3DVector@@ABVCMatrix3x4@@0ABV1@@Z	other	elsewhere	00c1c460	CallTransformHelperPoint
+00c1c3f0	?TransformHelperPoint@@YA?AVC3DVector@@ABVCMatrix3x4@@ABV1@@Z	other	elsewhere	00c1c460	CallTransformHelperPoint
+00c2e080	??_GCSegmentList@@UAEPAXI@Z	deleting destructor	elsewhere	00c2da20 00c2dbe0 00c2dfe0 00c2e030	Kill_00c2e080
+00c30e90	?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z	other	elsewhere	00c30f60	LoadWaveBank_caller
+00c3f0b0	??_ECSalSw3DVoice@@UAEPAXI@Z	deleting destructor	elsewhere	00c3f800	NewArray_00c3f0b0
+00c3f6b0	??_ECSalSw2DVoice@@UAEPAXI@Z	deleting destructor	elsewhere	00c3f760 00c3f800	NewArray_00c3f6b0
+00c5bef0	?mmxMixFade@SalMixerMMX@@YAXPBFKPAJFF@Z	other	elsewhere	00c5c090	MixQuadsMMX_00c5bef0
+00c5e420	??1CSalEvent@@UAE@XZ	destructor	elsewhere	00c5e440 00c5eca0 00c5ed90	DestroyCSalEvent
+00c5e480	??1CSalThread@@UAE@XZ	destructor	elsewhere	00c5e4a0 00c5eca0 00c5ed90	DestroyCSalThread
+00c60ad0	??_GCEAXListener@@UAEPAXI@Z	deleting destructor	elsewhere	00c604e0 00c60930	Create_CEAXListener
+00c61b20	??_GCEAXBuffer@@UAEPAXI@Z	deleting destructor	elsewhere	00c60b90 00c61610	Create_CEAXBuffer
+00c62370	?GetRandomPointInSphere@@YG?AVC3DVector@@M@Z	other	elsewhere	00c62530	UseRandomPoint
+00c6aae0	?mmxMixFadeUnaligned@@YAXPBFIPAHGF@Z	other	elsewhere	00c6ac90 00c6ad10	MixQuadsMMX_00c6aae0
+00c6d410	?MixSamplesRampSSE2@@YAXGPBFKPAJF@Z	other	elsewhere	00c6d630	MixBlock16
+00c6f1a0	?mmxMixFadeUnaligned@SalRenderPanDelayMMX@@YAXPBFKPAJFF@Z	other	elsewhere	00c6f3e0	MixQuadsMMX_00c6f1a0
+00c6f800	?mmxMixFade@SalRenderPanMMX@@YAXPBFKPAJFF@Z	other	elsewhere	00c6f990	MixQuadsMMX_00c6f800
+00c6fc80	?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z	other	nowhere		MixQuadsMMX_00c6fc80
+00c6fe10	?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z	other	nowhere		MixQuadsMMX_00c6fc80
+00c754a0	??_GCFloatDiffuser@@UAEPAXI@Z	deleting destructor	elsewhere	00c75410 00c75440	NewFloatDiffuser
+00c8e880	__vorbis_pack_books@8	other	nowhere		_vorbis_pack_books_caller
+00c95a10	@_best@12	other	nowhere		vorbis_book_codeword;vorbis_book_codelen
+00c9cc60	_limit_sum@8	other	nowhere		vorbis_bitrate_addblock;vorbis_bitrate_flushpacket
+00ca7780	??1CUnknown@@UAE@XZ	destructor	elsewhere	00ca7c80 00ca9d00 00caa790 00caaac0 00cab370 00cac070 00cac9d0 00caefb0	DestroyUnknown
+00cb26b0	?SendControlKeys@@YIXII@Z	other	elsewhere	00cb38e0 00cb48a0	ImeUi_SendControlKeys_caller
+00cb2710	?CancelCompString@@YIXPAUHWND__@@_NH@Z	other	elsewhere	00cb38e0 00cb48a0	ImeUi_CancelCompString_caller
+00cb27f0	?InitCompStringData@@YIXXZ	other	elsewhere	00cb38e0 00cb48a0	ImeUi_InitCompStringData_caller
+00cb2820	?DrawCaret@@YIXKKK@Z	other	elsewhere	00cb38e0 00cb48a0	ImeUi_DrawCaret_caller
+00cb28f0	?GetImeId@@YGKI@Z	other	nowhere		ImeUi_SameTuWriter
+00cb2d90	?SetSupportLevel@@YIXK@Z	other	elsewhere	00cb38e0 00cb48a0 00cb5180	ImeUi_SetSupportLevel_caller
+00cb2f80	?DrawImeIndicator@@YIXXZ	other	nowhere		ImeUi_DrawImeIndicator_caller
+00cb3420	?GetReadingWindowOrientation@@YGXK@Z	other	nowhere		ImeUi_GetReadingWindowOrientation_caller
+00cb9200	??_G?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@QAEPAXI@Z	deleting destructor	same PDB object	00cb8440 00cbc660 00cbd510	DeletePersistInfoEntry
+00cb9700	??1?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@QAE@XZ	destructor	same PDB object	00cb8230 00cba6c0 00cbc580 00cbd510 00cbd670	EmitEntityScriptBindingPairDestructor
+00cb9ea0	??_GCUnprovenCountedRecord_00cb9ea0@@QAEPAXI@Z	deleting destructor	nowhere		DestroyRecord_00cb9ea0
+00cb9ef0	??_GSPairCMember_0099eae0CountedPointer_00cb9ef0@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_SPairCMember_0099eae0CountedPointer_00cb9ef0
+00cd4530	??_GCScriptDataBase@@UAEPAXI@Z	deleting destructor	same PDB object	00cd4500 00cd4620 00cd4660 00cd46a0 00cd46e0 00cd4a60 00cd4ac0 00cd4b20	NewScriptDataEmitter
+00cd4550	??1TeleportData@CQ_BountyHuntScript@NScript@@QAE@XZ	destructor	same PDB object	00cd4fa0 00cdbc90 00d13580	EmitTeleportDataDestructor
+00cd4a90	??_GCalextestData@NScript@@UAEPAXI@Z	deleting destructor	same PDB object	00cd4620 00cd4a60	NewCalextestData
+00cd4af0	??_GCEmptyData@NScript@@UAEPAXI@Z	deleting destructor	same PDB object	00cd4660 00cd4ac0	NewCEmptyData
+00cd4b50	??_GCjoss_test_scriptsData@NScript@@UAEPAXI@Z	deleting destructor	same PDB object	00cd46a0 00cd4b20	NewCjoss_test_scriptsData
+00cd4bb0	??_GCDanyalTestScriptsData@NScript@@UAEPAXI@Z	deleting destructor	same PDB object	00cd46e0 00cd4b80	NewCDanyalTestScriptsData
+00cdd4a0	??_GCSpawnedFuncBase@@UAEPAXI@Z	deleting destructor	elsewhere	00cdd450 00ce1110 00e95f10	NewSpawnedFuncBase
+00cdd4c0	??1CSpawnedFuncBase@@UAE@XZ	destructor	same PDB object	00cdd380 00cdd5f0 00cddbf0 00cde380 00ce1a30 00ce1af0 00ce75b0 00ce7670	DestroyOne
+00cdd530	??_G?$CSpawnedFunc@VCQ_SunnyvaleMasterScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00cdd380	MakeOne
+00cdd690	??_G?$CSpawnedFunc@VCGlobal_TeleportToHeroGuildScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00cdd5f0	MakeOne
+00cddb10	??_GCIsThingConscious@NScript@@UAEPAXI@Z	deleting destructor	elsewhere	00cdd6b0 00cddae0 00d1e3e0 00d1eb80 00d22f30 00d3e2e0 00d408b0 00d43190	MakeOne
+00cddb40	??_GCPredicateBase@NScript@@UAEPAXI@Z	deleting destructor	elsewhere	00cdd6b0 00cddae0 00cdf080 00cdf260 00cdf430 00cdfb00 00ce15e0 00cf0c40	NewPredicateEmitter
+00cddc90	??_G?$CSpawnedFunc@VCPersonalScriptMainScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00cddbf0	MakeOne
+00cdf160	??_GCIsThingAlive@NScript@@UAEPAXI@Z	deleting destructor	same PDB object	00cdf080 00cdf260 00cdf430 00cdfb00 00ce0600 00ce15e0 00cf0c40 00cf0d00	MakeOne
+00ce1200	??_GCActiveEntityScriptBase@@UAEPAXI@Z	deleting destructor	elsewhere	00ce1110	NewActiveEntityScriptBase
+00ce1230	??_G?$CSpawnedFunc@VCPersonalScript_GlobalThingsScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00cde380	MakeOne
+00ce1ad0	??_G?$CSpawnedFunc@VCHeroBoastsScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ce1a30	MakeOne
+00ce6be0	??_G?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ce1af0	MakeOne
+00ce6c10	??_G?$CSpawnedFunc1@VCHeroBoastsScript@NScript@@VCCharString@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ce1c90	MakeOne
+00ce7650	??_G?$CSpawnedFunc@VCGameflowScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ce75b0 00ce7670	MakeOne
+00cf0540	??_G?$CSpawnedFunc@VCGameflowAssistanceScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00cefa20 00cefac0	MakeOne
+00cf6840	??_G?$CSpawnedFunc@VCQ_ArenaHoldingScriptScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00cf06f0	MakeOne
+00cf91a0	??_G?$CSpawnedFunc@VCLadyGreyWifeManagerScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00cf9100	MakeOne
+00cf95f0	??_G?$CSpawnedFunc@VCQ_AmbushTradersScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00cf9550 00f024c0 00f0b130 00f0f680	MakeOne
+00cfaaf0	??_G?$CSpawnedFunc@VCQ_ArenaScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00cfaa50 00f0fb70	MakeOne
+00cfaf50	??_G?$CSpawnedFunc@VCQ_AwakeningTheOracleScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00cfaeb0 00cfb080	MakeOne
+00d00a70	??_G?$CSpawnedFunc@VCQ_BanditCampScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d009d0 00d00af0	MakeOne
+00d038c0	??_G?$CSpawnedFunc@VCQ_BanditCampBossBattleScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d03820 00d038e0	MakeOne
+00d0edb0	??_G?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d0d910	MakeOne
+00d12c00	??_G?$CSpawnedFunc@VCQ_BanditCampHoldingScriptScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d12b60	MakeOne
+00d13110	??_G?$CSpawnedFunc@VCQ_BountyHuntScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d13070 00d13580 00d17a80 00d17f20 00d18df0 00d1b200	MakeOne
+00d15170	??4TeleportData@CQ_BountyHuntScript@NScript@@QAEAAU012@ABU012@@Z	assignment	nowhere		AssignTeleportData
+00d172e0	??_G?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d16460 00d167c0 00d169e0 00d16bb0 00d16dc0	MakeOne
+00d18c50	??0TeleportData@CQ_BountyHuntScript@NScript@@QAE@ABU012@@Z	constructor	nowhere		CopyTeleportData
+00d1cfa0	??_G?$CSpawnedFunc@VCQ_BreakSiegeScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d1cf00 00d1d100	MakeOne
+00d24610	??_G?$CSpawnedFunc@VCQ_BowerstoneTownLifeIntroScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d23d20	MakeOne
+00d255c0	??_G?$CSpawnedFunc@VCQ_DragonBossFightScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d25520 00d255e0 00d26190	MakeOne
+00d297e0	??_G?$CSpawnedFunc@VCQ_EndGameScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d273c0 00d27460	MakeOne
+00d2a9f0	??_G?$CSpawnedFunc@VCQ_EndGameFocalSitesScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d2a950	MakeOne
+00d2d6d0	??_G?$CSpawnedFunc1@VCQ_EndGameFocalSitesScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d2d1a0	MakeOne
+00d2f7d0	??_G?$CSpawnedFunc@VCQ_EndGameBossBattleScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d2f730 00d30030	MakeOne
+00d34700	??_G?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d34660 00d35090 00d39960 00d3a4a0 00d3ad60	MakeOne
+00d34f60	??_GCFireHeartPatternDef@@UAEPAXI@Z	deleting destructor	elsewhere	00d34ec0 00f33dc0 00f33ef0 00f34160 00f342b0	NewFireHeartPatternDef
+00d34f80	??1CFireHeartPatternDef@@UAE@XZ	destructor	elsewhere	00f33ef0	DestroyOne
+00d3bbf0	??_G?$CSpawnedFunc@VCQ_GuildTrainingScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d3bb50 00d3bc60	MakeOne
+00d50c10	??_G?$CSpawnedFunc@VCQ_GuildTrainingDepartureScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d50760	MakeOne
+00d51500	??_G?$CSpawnedFunc@VCQ_GuildTrainingPreMeleeScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d51460	MakeOne
+00d55e70	??_G?$CSpawnedFunc@VCQ_GuildTrainingMeleeScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d55dd0	MakeOne
+00d5ae20	??_G?$CSpawnedFunc@VCQ_GuildTrainingSkillScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d5aaa0	MakeOne
+00d5e020	??_G?$CSpawnedFunc@VCQ_GuildTrainingWillScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d5dca0	MakeOne
+00d61d00	??_G?$CSpawnedFunc@VCQ_GuildTrainingWoodsDepartureScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d61c60 00d61d20 00d63dc0	MakeOne
+00d66600	??_G?$CSpawnedFunc@VCQ_GuildTrainingWoodsMeleeScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d66560 00d66620 00d66ca0	MakeOne
+00d67870	??_G?$CSpawnedFunc@VCQ_GuildTrainingWoodsWillScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d677d0 00d67890 00d68ae0	MakeOne
+00d69430	??_G?$CSpawnedFunc@VCQ_HangingTreeEvilScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d69390 00d69480 00d6bb80 00d6be20 00d6bfa0 00d6c4a0	MakeOne
+00d6f460	??_G?$CSpawnedFunc@VCQ_HangingTreeGoodScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d6f3c0 00d6f4b0 00d74430 00d76030	MakeOne
+00d785c0	??_G?$CSpawnedFunc@VCQ_HeroSoulsScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d78520	MakeOne
+00d7ae10	??_G?$CSpawnedFunc@VCQ_HeroSoulsThunderScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d7ad70	MakeOne
+00d7c7e0	??_G?$CSpawnedFunc@VCQ_HeroSoulsArenaScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d7c740 00d7c890	MakeOne
+00d80df0	??_G?$CSpawnedFunc@VCQ_HeroSoulsBriarScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d80d50	MakeOne
+00d83580	??_G?$CSpawnedFunc@VCQ_HeroSoulsMotherScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d834e0 00d835d0	MakeOne
+00d84cc0	??_G?$CSpawnedFunc@VCQ_HeroSoulsGuildmasterScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d84c20	MakeOne
+00d87c40	??_G?$CSpawnedFunc@VCQ_HeroSoulsNostroScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d87ba0 00d87cb0	MakeOne
+00d8aac0	??_G?$CSpawnedFunc@VCQ_HerosOldHouseScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d89dc0 00d89e60	MakeOne
+00d8dca0	??_G?$CSpawnedFunc@VCQ_HobbeCaveScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d8dc00 00d8dd10 00d973d0	MakeOne
+00d973a0	??_G?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d95910	MakeOne
+00d9a140	??_G?$CSpawnedFunc@VCQ_HobbeToothContestScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d9a0a0 00d9a190	MakeOne
+00d9da90	??_G?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00d9d4f0	MakeOne
+00d9e5c0	??_G?$CSpawnedFunc@VCQ_MinionCampScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00d9e520 00d9e5e0 00da0230 00da05d0 00da0ef0	MakeOne
+00da29f0	??_G?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00da0ef0	MakeOne
+00da3440	??_G?$CSpawnedFunc@VCQ_MinionClifftopChaseScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00da33a0 00da34b0	MakeOne
+00da8480	??_G?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00da6d50 00da7830 00da7d30 00da9c70	MakeOne
+00daad80	??_G?$CSpawnedFunc@VCQ_NewOakValeIntroScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00daace0 00dabac0 00dbde40	MakeOne
+00dbf2b0	??_G?$CSpawnedFunc@VCQ_OakValeBanditRaidScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00dbf210 00dbf2d0	MakeOne
+00dc2750	??_G?$CSpawnedFunc@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00dc26b0 00dc27c0	MakeOne
+00dca6a0	??_G?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00dc93f0	MakeOne
+00dcc700	??_G?$CSpawnedFunc@VCQ_OrchardFarmRaidScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00dcc660 00dcc770	MakeOne
+00dd22e0	??_G?$CSpawnedFunc@VCQ_OrchardFarmRaidEvilScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00dd2240	MakeOne
+00dd2660	??_G?$CSpawnedFunc@VCQ_OrchardFarmRaidGoodScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00dd25c0	MakeOne
+00dd2c60	??_G?$CSpawnedFunc@VCQ_PrisonEscapeRescueMotherScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00dd2bc0 00dd2ce0	MakeOne
+00ddc930	??_G?$CSpawnedFunc@VCQ_PrisonRaceScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ddada0 00ddae40	MakeOne
+00ddf040	??_G?$CSpawnedFunc@VCQ_PrisonWardenGameScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00dddd80 00ddde20	MakeOne
+00de0830	??_G?$CSpawnedFunc@VCQ_RansomVictimScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00de0790 00de0850	MakeOne
+00de8340	??_G?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00de6c20	MakeOne
+00dec710	??_G?$CSpawnedFunc@VCQ_RansomVictimChiefsHouseScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00debe50	MakeOne
+00decab0	??_G?$CSpawnedFunc@VCQ_SecretPassageScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00deca10 00decad0 00def760 00deff60 00df0200	MakeOne
+00df1380	??_G?$CSpawnedFunc@VCQ_SummoningTheShipScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00df12e0 00df13a0	MakeOne
+00df41f0	??_G?$CSpawnedFunc@VCQ_TentacleKrakenBossFightScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00df4150 00df4240 00df4e00	MakeOne
+00df5ff0	??_G?$CSpawnedFunc@VCQ_TraderConflictEvilScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00df5f50 00df6010	MakeOne
+00dfa430	??_G?$CSpawnedFunc@VCQ_TraderConflictGoodScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00dfa390 00dfa450	MakeOne
+00e00cc0	??_G?$CSpawnedFunc@VCQ_TraderEscortScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e00c20 00e00db0	MakeOne
+00e052d0	??_G?$CSpawnedFunc1@VCQ_TraderEscortScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e04bd0 00e07640	MakeOne
+00e0b140	??_G?$CSpawnedFunc@VCQ_UndeadRisingScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e0b0a0 00e0b160 00e0de90	MakeOne
+00e0e700	??_G?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e0daa0 00e0e2e0	MakeOne
+00e0e980	??_G?$CSpawnedFunc@VCQ_WaspBossScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e0e8e0 00e0ea40 00e12580	MakeOne
+00e13ec0	??_G?$CSpawnedFunc@VCQ_WhiteBalverineKnotholeGladeScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e13e20 00e13f10	MakeOne
+00e18610	??_G?$CSpawnedFunc@VCQ_WhiteBalverineWWScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e18570 00e18630	MakeOne
+00e1a970	??_G?$CSpawnedFunc@VCQ_WizardBattleScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e1a8d0 00e1a990 00e1c0f0	MakeOne
+00e1cd20	??_G?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e1c580	MakeOne
+00e1dcd0	??_G?$CSpawnedFunc@VCQR_EscortTraderScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e1dc30 00e1e110 00e1f0c0	MakeOne
+00e1f780	??_G?$CSpawnedFunc1@VCQR_EscortTraderScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e1f3e0 00e1f7e0	MakeOne
+00e25730	??_G?$CSpawnedFunc@VCQR_EscortTrader_ManagerScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e25690	MakeOne
+00e25ef0	??_G?$CSpawnedFunc@VCQS_GuardianSisterInfoScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e25a10	MakeOne
+00e26db0	??_G?$CSpawnedFunc@VCQS_GuardianSisterInfo2_SisterInBanditCampScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e26820	MakeOne
+00e27e10	??_G?$CSpawnedFunc@VCQS_GuardianTrophyDealerInfoScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e27880 00e27920	MakeOne
+00e29270	??_G?$CSpawnedFunc@VCQS_MeetSisterScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e28d40	MakeOne
+00e2a2d0	??_G?$CSpawnedFunc@VCQS_ScytheInfoScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e29a80	MakeOne
+00e2ad30	??_G?$CSpawnedFunc@VCV_AmbushScamScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e2ac90 00e2b090 00e2f170	MakeOne
+00e2ea60	??_G?$CSpawnedFunc1@VCV_AmbushScamScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e2c100 00e2ff00	MakeOne
+00e374a0	??_G?$CSpawnedFunc@VCV_ArcheryCompetitionScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e324a0 00e32540	MakeOne
+00e374c0	??_G?$CSpawnedFunc1@VCV_ArcheryCompetitionScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e33ea0	MakeOne
+00e38d30	??_G?$CSpawnedFunc@VCV_AssassinAttacksScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e37730 00e39540	MakeOne
+00e39510	??_G?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e38f80	MakeOne
+00e3b8a0	??_G?$CSpawnedFunc@VCV_BordelloScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e39aa0 00e39b40 00e40e80	MakeOne
+00e46ce0	??_G?$CSpawnedFunc@VCV_BanditCampPathScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e46c40	MakeOne
+00e4b330	??_G?$CSpawnedFunc@VCV_BanditTollScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e47910 00e479b0 00e4b5b0	MakeOne
+00e4f7d0	??_G?$CSpawnedFunc@VCV_BeardyBaldyScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e4f730 00e4fa20	MakeOne
+00e54200	??_G?$CSpawnedFunc1@VCV_BeardyBaldyScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e50fd0	MakeOne
+00e54830	??_G?$CSpawnedFunc@VCV_BookCollectingScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e543b0	MakeOne
+00e54d60	??_GCConversation@@UAEPAXI@Z	deleting destructor	same PDB object	00e54ca0	NewConversation
+00e54d80	??1CConversation@@UAE@XZ	destructor	nowhere		TUHarness_DestroyCConversation
+00e57000	??_G?$CSpawnedFunc1@VCV_BookCollectingScript@NScript@@J@@UAEPAXI@Z	deleting destructor	same PDB object	00e55ce0	MakeOne
+00e57d00	??_G?$CSpawnedFunc@VCV_BeggarAndChildScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e57c60	MakeOne
+00e5d2e0	??_G?$CSpawnedFunc@VCV_BodyGuardScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e5d240 00e5d4f0	MakeOne
+00e62980	??_G?$CSpawnedFunc@VCV_ChickenKickingScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e628e0 00e62a00	MakeOne
+00e690d0	??_G?$CSpawnedFunc@VCV_ChapelOfEvilScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e69030 00e693f0 00e6a7f0	MakeOne
+00e6b3a0	??_G?$CSpawnedFunc1@VCV_ChapelOfEvilScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e6aac0	MakeOne
+00e74d20	??_G?$CSpawnedFunc@VCV_DemonDoorsScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e6e2e0	MakeOne
+00e75770	??_G?$CSpawnedFunc@VCV_ExposeMayorScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e756d0 00e75ba0 00e76920	MakeOne
+00e77640	??_G?$CSpawnedFunc1@VCV_ExposeMayorScript@NScript@@J@@UAEPAXI@Z	deleting destructor	elsewhere	00e76920	MakeOne
+00e7c810	??_G?$CSpawnedFunc@VCV_FishermanScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e7b440	MakeOne
+00e7c830	??_G?$CSpawnedFunc1@VCV_FishermanScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e7bd60	MakeOne
+00e7de10	??_GCIsVariableFalse@NScript@@UAEPAXI@Z	deleting destructor	elsewhere	00e7c8e0 00e7dde0 00e7dfe0 00e7e020 00e7e060 00e84b80 00e87030 00e8b020	NewIsVariableFalse
+00e7e1f0	??_G?$CSpawnedFunc@VCV_FishingCompetitionScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e7e150 00e7f030 00e801a0	MakeOne
+00e81f30	??1CV_FishingCompetitionScript@NScript@@UAE@XZ	destructor	nowhere		DestroyOne
+00e82170	??_G?$CSpawnedFunc@VCV_FisticuffsClubScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e820d0 00e82220 00e84b80	MakeOne
+00e8b940	??_G?$CSpawnedFunc@VCV_GhostGrannyNecklaceScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e8b8a0 00e8b9c0	MakeOne
+00e8d240	??_G?$CSpawnedFunc1@VCV_GhostGrannyNecklaceScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e8cb40	MakeOne
+00e90b90	??_G?$CSpawnedFunc@VCV_GuildMasterScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e90790	MakeOne
+00e93bc0	??_G?$CSpawnedFunc@VCV_HiddenBootyScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e929b0	MakeOne
+00e93e40	??_G?$CSpawnedFunc@VCV_HauntedHouseScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e93da0 00e95f10	MakeOne
+00e985c0	??_G?$CSpawnedFunc@VCV_HeroDollsScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e96e70	MakeOne
+00e987a0	??_G?$CSpawnedFunc@VCV_HeroDuelScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e98700 00e987c0	MakeOne
+00e9e090	??_G?$CSpawnedFunc@VCV_IntroductionToTrophiesScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e9c410 00e9c4b0	MakeOne
+00e9e0b0	??_G?$CSpawnedFunc1@VCV_IntroductionToTrophiesScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	same PDB object	00e9dac0	MakeOne
+00e9fcb0	??_G?$CSpawnedFunc@VCV_KnotholeGladeGatesScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00e9fc10 00e9fcd0 00ea1090 00ea1630	MakeOne
+00ea58e0	??_G?$CSpawnedFunc@VCV_LostTraderScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ea2de0 00ea2e80	MakeOne
+00ea7650	??_G?$CSpawnedFunc1@VCV_LostTraderScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ea59e0	MakeOne
+00ea8050	??_G?$CSpawnedFunc@VCV_MazeResearchScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ea7760 00ea8130	MakeOne
+00ea87e0	??_G?$CSpawnedFunc@VCV_MurderTwistScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ea8740 00ea8830	MakeOne
+00eb64d0	??_G?$CSpawnedFunc@VCV_MurderTwistFinalScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00eae980	MakeOne
+00eb6d50	??_G?$CSpawnedFunc@VCV_MayorsInvitationScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eb6cb0 00eb6d70 00eb94a0 00eb9980	MakeOne
+00ebed50	??_G?$CSpawnedFunc@VCV_OracleScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ebccd0	MakeOne
+00ec1160	??_G?$CSpawnedFunc@VCV_ParanoidWhispersScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ebeee0 00ebef80	MakeOne
+00ec1730	??_G?$CSpawnedFunc@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ec1240	MakeOne
+00ec18f0	??_G?$CSpawnedFunc@VCV_RandomPopulationSimScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ec1850 00ec1910	MakeOne
+00ec4920	??_G?$CSpawnedFunc@VCV_RockTrollFirstEncounterScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ec3ca0 00ec3d40	MakeOne
+00ec5330	??_G?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ec4a00	MakeOne
+00ecd760	??_G?$CSpawnedFunc@VCV_SickChildScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ec5440	MakeOne
+00ed0ff0	??_G?$CSpawnedFunc@VCV_SingingStonesScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ed0f50 00ed10a0	MakeOne
+00ed49f0	??_G?$CSpawnedFunc@VCV_StatueMasterScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ed3a90	MakeOne
+00ed4c30	??_G?$CSpawnedFunc@VCV_SwordInTheStoneScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ed4b90 00ed4d20	MakeOne
+00ed75c0	??_G?$CSpawnedFunc1@VCV_SwordInTheStoneScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ed5f50	MakeOne
+00ed7dd0	??1CTB_Bard@CV_TalentlessBardScript@NScript@@UAE@XZ	destructor	nowhere		DestroyOne
+00ed8370	??_G?$CSpawnedFunc@VCV_TalentlessBardScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ed7790 00ed7830	MakeOne
+00ed99a0	??_G?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ed8680	MakeOne
+00edaf10	??_G?$CSpawnedFunc@VCV_TempleOfLightScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00edae70 00edb190 00edc450	MakeOne
+00edd000	??_G?$CSpawnedFunc1@VCV_TempleOfLightScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00edc720	MakeOne
+00ee1d70	??_G?$CSpawnedFunc@VCV_TravellingHeroesScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00edec70 00ee2490	MakeOne
+00ee56d0	??_G?$CSpawnedFunc@VCV_TourGuideScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ee4710 00ee47b0 00ee57b0	MakeOne
+00ee76a0	??_G?$CSpawnedFunc@VCV_TrophyDealerScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ee6d30 00ee6df0 00ee6e90 00ee71a0 00ee80a0 00ee80e0 00ee91e0 00ee9450	MakeOne
+00ee82b0	??_G?$CSpawnedFunc@VCCS_OakValeRevisitedScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ee8210 00ee8390	MakeOne
+00ee9080	??_G?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ee8eb0 00ee8f50	MakeOne
+00ee91c0	??_G?$CSpawnedFunc@VCGlobal_DebugCycleThroughSpeechScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ee9120	MakeOne
+00ee9570	??_G?$CSpawnedFunc@VCExpression_FishScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ee94d0	MakeOne
+00eea3c0	??_G?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ee9f80 00eea020	MakeOne
+00eea720	??_G?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eea680	MakeOne
+00eeae50	??_G?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eeadb0	MakeOne
+00eeb710	??_G?$CSpawnedFunc@VCExpression_PickpocketScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eeb670	MakeOne
+00eebd50	??_G?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00eebcb0	MakeOne
+00eec370	??_G?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eec2d0	MakeOne
+00eec730	??_G?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00eec690	MakeOne
+00eec870	??_G?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eec7d0	MakeOne
+00eed010	??_G?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00eecf70	MakeOne
+00eed200	??_G?$CSpawnedFunc@VCalextestScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eed160	MakeOne
+00eedba0	??_G?$CSpawnedFunc@VCPersonalScript_alextestScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eed2c0	MakeOne
+00eee920	??_G?$CSpawnedFunc@VCEmptyScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eee760 00eee800	MakeOne
+00eeea70	??_G?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00eee9d0 00eeea90 00eeec00 00eeed20	MakeOne
+00eef520	??_G?$CSpawnedFunc@VCTestQuestCard1Script@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eeeed0 00eeef70	MakeOne
+00eef6b0	??_G?$CSpawnedFunc@VCTestQuestCard2Script@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eef610	MakeOne
+00eef840	??_G?$CSpawnedFunc@VCTestQuestCard3Script@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eef7a0	MakeOne
+00eef9a0	??_G?$CSpawnedFunc@VCTestNewNav1Script@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00eef900	MakeOne
+00eefb00	??_G?$CSpawnedFunc@VCTestNewNav2Script@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eefa60	MakeOne
+00eefc60	??_G?$CSpawnedFunc@VCTestNewNav3Script@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eefbc0	MakeOne
+00eefdc0	??_G?$CSpawnedFunc@VCTestNewNav4Script@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00eefd20	MakeOne
+00eeff20	??_G?$CSpawnedFunc@VCTestNewNav5Script@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00eefe80	MakeOne
+00ef0070	??_G?$CSpawnedFunc@VCPersonalScript_EmptyScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00eeffd0 00ef0090	MakeOne
+00ef8d00	??_G?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	same PDB object	00ef87d0	MakeOne
+00ef9260	??_G?$CSpawnedFunc@VCjoss_test_scriptsScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ef91c0	MakeOne
+00efa370	??_G?$CSpawnedFunc@VCguy_scriptScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00ef9f70	MakeOne
+00efaee0	??_G?$CSpawnedFunc@VCbandit_level_cutsceneScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00efa450	MakeOne
+00efb090	??_G?$CSpawnedFunc@VCDanyalTestScriptsScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00efaff0	MakeOne
+00efb5c0	??_G?$CSpawnedFunc@VCProximityPodiumTestScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00efb140	MakeOne
+00efbb20	??_G?$CSpawnedFunc@VCHitSwitchTestScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00efb6a0	MakeOne
+00efc0e0	??_G?$CSpawnedFunc@VCGuildSealTriggerTestScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00efbc00	MakeOne
+00efc440	??_G?$CSpawnedFunc@VCHeroTurningDebuggerScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00efc1c0 00efc260	MakeOne
+00efc880	??_G?$CSpawnedFunc@VCPersonalScript_AardvarkScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00efc7e0	MakeOne
+00efdbf0	??_G?$CSpawnedFunc@VCMarkTestScriptsScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00efc960	MakeOne
+00efefb0	??_G?$CSpawnedFunc@VCBenTestScriptsScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00efe410	MakeOne
+00eff720	??_G?$CSpawnedFunc@VCTonyTestScriptsScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00eff090	MakeOne
+00effcb0	??_G?$CSpawnedFunc@VCShowTargetedThingHealthScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00eff800 00eff8a0	MakeOne
+00f012b0	??_G?$CSpawnedFunc@VCOracleMinigameTestScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00effd70	MakeOne
+00f01460	??_G?$CSpawnedFunc@VCCS_PlayCutsceneScript@NScript@@@@UAEPAXI@Z	deleting destructor	elsewhere	00f013c0	MakeOne
+00f01890	??_G?$CSpawnedFunc@VCQ_CinemaTestScript@NScript@@@@UAEPAXI@Z	deleting destructor	same PDB object	00f017f0 00f018b0 00f01eb0	MakeOne
+00f09c70	??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	deleting destructor	elsewhere	00f05f30 00f063b0 00f081e0 00f083a0 00f08a30 00f08c30 00f08e90 00f09420	MakeOne
+00f25b40	??_GCArenaRoundDef@@UAEPAXI@Z	deleting destructor	elsewhere	00f25b00 00f34c30 00f34fb0 00f35170	NewArenaRoundDef
+00f25e40	??1CArenaCreatureDef@@UAE@XZ	destructor	same PDB object	00f25dd0 00f263d0	DestroyOne
+00f26df0	??_GCHeroSoulsRoundDef@@UAEPAXI@Z	deleting destructor	elsewhere	00f26db0 00f35430 00f357b0 00f35970	NewHeroSoulsRoundDef
+00f26f40	??_GCHeroSoulsWaveDef@@UAEPAXI@Z	deleting destructor	elsewhere	00f26f00 00f28850 00f28bd0 00f28d90	NewHeroSoulsWaveDef
+00f270d0	??1CHeroSoulsCreatureDef@@UAE@XZ	destructor	same PDB object	00f27060	EmitHeroSoulsCreatureDefDestructor
+00f38350	??_GCBufferOwner_00f38350@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00f38350
+00f3b940	??_GCBufferOwner_00f3b940@@QAEPAXI@Z	deleting destructor	nowhere		Destroy_CBufferOwner_00f3b940

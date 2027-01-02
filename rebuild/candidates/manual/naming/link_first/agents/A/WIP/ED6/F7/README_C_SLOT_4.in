@@ -1,0 +1,78 @@
+# C_SLOT_4: the last class tables with a made-up or wrong slot name, and seven functions with a wrong name of their own
+
+Forty-four rows. In 37 of them a class table of the object named a function that no address has, or named the right function with a wrong type or class. Seven rows have a wrong name for their own function. The builder proves all 44 on @@HEAD@@. No shared header changes. All the addresses in the tables are as in Fable.exe, before and after: this kit changes names, not behaviour.
+
+## Slots
+
+| Slot leads to | Name before | Name now | Rows |
+|---|---|---|---|
+| Deleting destructors 0x0048A4F0, 0x004D6931, 0x0065E17C, 0x00668C50, 0x0066C0E0, 0x0069BAF0, 0x00A51D90 | `v00` of a local CIntelligentPointer | ??_G of the class | 0x0048A400, 0x0056C860, 0x00654D58, 0x0091F990, 0x004D67E3, 0x0050F3F0, 0x0050F410, 0x005151D0, 0x0065E15D, 0x0065E65F, 0x00668C30, 0x007DE1B0, 0x00982080, 0x0066C0C0, 0x0069B960, 0x0069C450, 0x00A51D60, 0x00A53080 |
+| ??_GCSurface 0x0041C9C0, ??_GCRenderTarget 0x009FBD00 | `v00`, `VTableAnchor` | ??_G of the class | 0x0066CCF0, 0x009FBD00, 0x00A10DC0 |
+| ??_GCActionParam 0x0041C88F, ??_GCActionParamSLONG 0x0047CEBD | `v00` | ??_G of the class | 0x00555EB0 |
+| ??_GCConsole 0x009F0040, ??_GCTemporaryBuffer 0x00A98980, ??_GCChunkedFileLoader 0x00AA8D10 | `v00`, `VSlot0` | ??_G of the class | 0x009ECD80, 0x00A98860, 0x00AA7510 |
+| ??_GCIVCountedPointeeBase 0x004664E0, ??_GCSharedData 0x00A3D440 | `Destroy(int)` | ??_G of the class | 0x00A3D330 |
+| CIVCountedPointeeBase::Delete 0x0042D930 | `Delete`, `DeleteThis`, `OnLastReference`, not const | `Delete() const` | 0x00A3D330, 0x00ABEFA0, 0x00AC6210, 0x00B9C660, 0x00BC5F50 |
+| CManagerShadowedSpotLight::Delete 0x00B49A70 | `Render` | `Delete` | 0x00B493C0 |
+| IsIOFinished 0x00401650, GetAlignment 0x00401660 | members of CDiskFileWin32 | members of CAFile | 0x0055CFB0 |
+| CBinaryFileDataWriter::Write 0x00418EF7 | returns nothing, signed size | returns bool, unsigned size | 0x00418C3B |
+| Validate 0x007E72C0, CBanditForger::OnPersist 0x00D0EE40 | public | protected, private | 0x00D2C530, 0x00D0C2C0 |
+| GetTotalBytesAllocated 0x00BCA100 | member of CEngineVertexBufferPool | member of its base class | 0x00BCA4D0 |
+| PKCOneShotQueue Pop 0x00C1DD70, Push 0x00C1DE50 | wrong result types | as the landed rows | 0x00C1DD50 |
+
+The name on the right is in each case the landed name of the address that Fable.exe has in the slot. Most rows now use the shared header of the class instead of a local one.
+
+## Own names
+
+| Row | Before | Now | Source |
+|---|---|---|---|
+| 0x00412C10 | Resize, public, not virtual | private virtual | both PDBs; slot 1 of 0x0122E010 |
+| 0x007CF390 | `ScalarDeletingDestructor` | ??_GCTCCreatureTintEffect | slot 0 of 0x0126F13C |
+| 0x0054BBB0 | CSlider::GetValueFromProfile | NUISystem::CSlider::GetValueFromProfile, protected virtual | both PDBs |
+| 0x00DF9710 | CIsAGuard::Main | NScript::CQ_TraderConflictEvilScript::CIsAGuard::Main, private virtual | both PDBs |
+| 0x00C29D00 | CGroup::VisitOne | CSoundEventGroup::EventStop | descriptive |
+| 0x00C29D60 | CGroup::VisitThree | CSoundEventGroup::SetUserPitch | descriptive |
+| 0x00C29D90 | CGroup::VisitFour | CSoundEventGroup::EventRelease | descriptive |
+
+- The three sound rows are slots 1, 3 and 4 of the class table 0x012B40A4. Each goes through the events of the group and calls one function for each: CSoundEvent::EventStop, SetUserPitch or EventRelease. The names follow from that call, and libpk/CSoundEventGroup.h already declares them for these slots; the landed rows of slots 0, 2 and 5 use the same header.
+- Searched without a result: the name sets of Ego_r.pdb, FableWin.pdb and Ego_d.pdb (no name with SoundEventGroup in any), and all files of the GameCODA 2.10 SDK (no EventStop, EventRelease, SetUserPitch or SoundEventGroup). So they are descriptive and get a line each in descriptive_names.tsv, as their siblings have.
+- 22 more rows had a Leaf line that was cut off, for example `??0?$CIntelligentPointer@`. It has the full name now.
+
+## Two thin rows
+
+- 0x009FBD00 is a thin row of 0x009FAF70 and 0x007CF390 one of 0x007CF110. Both functions are deleting destructors, and the compiler puts them beside the class table in those objects. The rows had local classes before, with helper functions to get the same bytes.
+- For the coordinator: line 473 of link_order_first.tsv calls the copy of ??_GCRenderTarget in 0x009FAF70 "differs". It is equal now, bytes and call targets (logs/copies.txt).
+
+## One copy that differs
+
+0x00A10DC0, the constructor of CRenderTarget with two surfaces, now has ??_GCRenderTarget in slot 0 of its table, as Fable.exe. Its own copy of that function is 30 bytes and calls ~CRenderTarget; the home 0x009FBD00 has the destructor expanded (60 bytes).
+
+- **Same behaviour:** 320 runs in the emulator, no difference in any write, call or register. Every instruction of both ran. logs/rtdd.py is the program, logs/rtdd.txt its output, DIFFCOPY_OK.txt the proof line. rebuild/oracles/slot_copy.tsv has the line for this slot on the head: `0129c800 0 009fbd00 ??_GCRenderTarget@@UAEPAXI@Z 00a10dc0 7c1c3e436c691ba04e0138389c3d20cba1e117f5`. The built object gives the same hash.
+- **Not in the game:** the home stands first in the link order (line 33060, the row on line 33520), so the linker drops the copy.
+- **Why it differs:** the compiler expands this implicit destructor only in an object that also destroys a render target directly. In the order of the PDB this constructor stands with 0x00A10E10 to 0x00A10E90, and none of those does. So Fable.exe's own object probably had the 30-byte form too. That is a conclusion, not a proof.
+- Cures tried for 0x00A10DC0 0x009FBD00: an empty destructor in the class (the 30 bytes stay, and ~CRenderTarget then differs from 0x004979A0), inline_depth(255) with inline_recursion, optimize "t"; the copy stays at 30 bytes each time.
+
+## Tests
+
+- All 44 tests are new and run the row's own object. @@OLDT@@ Each also compares the class tables in the object, slot for slot, with the functions that Fable.exe has there.
+- All pass with the kit's objects (logs/tests_run.txt). @@THEAD@@
+- One instruction changed at a time (logs/changes.txt): @@MUT@@
+
+## Checks
+
+```
+@@LINES@@
+```
+
+- @@COP@@ (logs/copies.txt).
+- Class tables: @@TAB@@
+- home_change.py --report: @@HC@@ The output is in logs/home_report.log.
+- Stage hash @@HASH@@ (@@NF@@ files), the sha1 of the lines "path, tab, sha1" in FILES.tsv.
+
+## Not checked
+
+- The game was not built or started with these files, and no plain link of all objects was made.
+
+## Landing
+
+- Queue subject: `land: the last class tables with made-up slot names have the real ones, and seven functions their own name`
+- Body: `37 rows named a slot of a class table with a made-up name or a wrong type; the address was right. They use the name of the landed function now, most of them through the shared header. Seven rows have the right name for their own function. No behaviour changes.`

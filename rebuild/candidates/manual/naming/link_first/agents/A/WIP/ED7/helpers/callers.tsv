@@ -1,0 +1,195 @@
+00456851	??_ECCameraManagerSetDef@@UAEPAXI@Z	00456802	??_GCCameraManagerSetDef@@UAEPAXI@Z
+0041c9c0	??_ECSurface@@UAEPAXI@Z	00b50370	??_GCSurface@@UAEPAXI@Z
+00413480	??_ECConsoleInputBase@@UAEPAXI@Z	00413780	??_GCConsoleInputBase@@UAEPAXI@Z
+0046f483	??_ECAbilityButtonGuiDef@@UAEPAXI@Z	0046f1b4	??_GCAbilityButtonGuiDef@@UAEPAXI@Z
+004664ff	??_ECResource@@UAEPAXI@Z	0046649a	??_GCResource@@UAEPAXI@Z
+0046f760	??_ECLensFlareElementDef@@UAEPAXI@Z	0046f6dc	??_GCLensFlareElementDef@@UAEPAXI@Z
+0046ef6b	??_ECQuickAccessItemButtonGuiDef@@UAEPAXI@Z	0046ee2d	??_GCQuickAccessItemButtonGuiDef@@UAEPAXI@Z
+004e3bf2	??_ECTrollBattleDef@@UAEPAXI@Z	004e3b6c	??_GCTrollBattleDef@@UAEPAXI@Z
+0053cfa6	??_ECList@NUISystem@@UAEPAXI@Z	0053ce87	??_GCList@NUISystem@@UAEPAXI@Z
+006548a5	??_E?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z	0079d020	??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z
+0065d7ba	??_E?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z	00718650	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z
+0065d863	??_E?$CIntelligentPointer@VCThingMarker@@@@UAEPAXI@Z	006b1960	??_G?$CIntelligentPointer@VCThingMarker@@@@UAEPAXI@Z
+0065e117	??_E?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z	008ff5d6	??_G?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z
+008fea41	??_E?$CIntelligentPointer@VCThingDeadCreature@@@@UAEPAXI@Z	008ff09a	??_G?$CIntelligentPointer@VCThingDeadCreature@@@@UAEPAXI@Z
+008fea5d	??_E?$CIntelligentPointer@VCVillageTaskTorch@@@@UAEPAXI@Z	008ff9f2	??_G?$CIntelligentPointer@VCVillageTaskTorch@@@@UAEPAXI@Z
+008fea79	??_E?$CIntelligentPointer@VCVillageTaskPatrol@@@@UAEPAXI@Z	008ffa3c	??_G?$CIntelligentPointer@VCVillageTaskPatrol@@@@UAEPAXI@Z
+008fea95	??_E?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@UAEPAXI@Z	008ffa86	??_G?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@UAEPAXI@Z
+008feab1	??_E?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAEPAXI@Z	008ffad0	??_G?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAEPAXI@Z
+008feacd	??_E?$CIntelligentPointer@VCVillageTaskHorn@@@@UAEPAXI@Z	008ffb1a	??_G?$CIntelligentPointer@VCVillageTaskHorn@@@@UAEPAXI@Z
+008feae9	??_E?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@UAEPAXI@Z	008ffd3a	??_G?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@UAEPAXI@Z
+008feb21	??_E?$CIntelligentPointer@$$CBVCMessageEvent@@@@UAEPAXI@Z	009009ea	??_G?$CIntelligentPointer@$$CBVCMessageEvent@@@@UAEPAXI@Z
+00458c4a	??_ECMeleeCombatAbilityDef@@UAEPAXI@Z	00458c19	??_GCMeleeCombatAbilityDef@@UAEPAXI@Z
+00477943	??_ECEngineLocalDetailObjectDef@@UAEPAXI@Z	00477cd2	??_GCEngineLocalDetailObjectDef@@UAEPAXI@Z
+00478512	??_ECAppearanceModifierScalingDef@@UAEPAXI@Z	004784b3	??_GCAppearanceModifierScalingDef@@UAEPAXI@Z
+00478855	??_ECAbilityTrackLevelDef@@UAEPAXI@Z	004787f6	??_GCAbilityTrackLevelDef@@UAEPAXI@Z
+004d62d1	??_ECTCFlashOnHit@@UAEPAXI@Z	004d6292	
+004d6915	??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	004d8896	
+006872b0	??_ECMessageEvent@@UAEPAXI@Z	00687270	
+00485524	??_E?$CActionParamCCountedPointer@VCComponent@NUISystem@@@NUISystem@@UAEPAXI@Z	004854df	
+00bfe9bc	??3@YAXPAX@Z	00403db0	
+00bfeed8	??_M@YGXPAXIHP6EX0@Z@Z	00c0a9a0	___ehvec_dtor@16
+00b9c110	??_ECEngineSubPrimitiveBase@@UAEPAXI@Z	00b98a50	
+00b9c130	??_ECEngineSubPrimitiveBoundingBox@@UAEPAXI@Z	00bacc50	
+00bb1740	??_ECEngineSubPrimitiveSprite@@UAEPAXI@Z	00bace10	
+0048a4d0	??_E?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@UAEPAXI@Z	00488d10	
+004a9710	??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	004b4590	
+004c20f0	??_EC3DPositionInterpolator@@UAEPAXI@Z	004bc0e0	??_GC3DPositionInterpolator@@UAEPAXI@Z
+004c3d10	??_EC3DAnimationInterpolator@@UAEPAXI@Z	004c2e20	??_GC3DAnimationInterpolator@@UAEPAXI@Z
+00619f50	??_ECTCInventoryMap@@UAEPAXI@Z	00606f80	
+0062d7d0	??_ECCreatureAction_StartSneaking@@UAEPAXI@Z	0062f230	??_GCCreatureAction_StartSneaking@@UAEPAXI@Z
+0062d870	??_ECCreatureAction_StopSneaking@@UAEPAXI@Z	0062f260	??_GCCreatureAction_StopSneaking@@UAEPAXI@Z
+00668c50	??_E?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEPAXI@Z	008fee89	??_G?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEPAXI@Z
+007189e0	??_E?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@UAEPAXI@Z	00712df0	??_G?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@UAEPAXI@Z
+0084ab80	??_ECCreatureAction_YellOverHere@@UAEPAXI@Z	0084c7a0	??_GCCreatureAction_YellOverHere@@UAEPAXI@Z
+0084ac00	??_ECCreatureAction_StartFillingTankard@@UAEPAXI@Z	0084ca30	??_GCCreatureAction_StartFillingTankard@@UAEPAXI@Z
+0084ac20	??_ECCreatureAction_StopFillingTankard@@UAEPAXI@Z	0084ca60	??_GCCreatureAction_StopFillingTankard@@UAEPAXI@Z
+0084b4a0	??_ECCreatureAction_PlayAnimationFromIndex@@UAEPAXI@Z	0084c460	??_GCCreatureAction_PlayAnimationFromIndex@@UAEPAXI@Z
+0085bc60	??_ECCreatureActionHeroRunningStop@@UAEPAXI@Z	0085bd20	??_GCCreatureActionHeroRunningStop@@UAEPAXI@Z
+008b87a0	??_ECCreatureAction_SummonCreatures@@UAEPAXI@Z	008b83c0	
+008bdd40	??_ECCreatureAction_FinishWillForceSpell@@UAEPAXI@Z	008be320	??_GCCreatureAction_FinishWillForceSpell@@UAEPAXI@Z
+008be0b0	??_ECCreatureAction_ReleaseWillLightningSpell@@UAEPAXI@Z	008be990	??_GCCreatureAction_ReleaseWillLightningSpell@@UAEPAXI@Z
+008ca9a0	??_ECCreatureAction_NymphSummonOutOf@@UAEPAXI@Z	008ca600	
+008cee50	??_ECCreatureAction_CastSkillMultiArrow@@UAEPAXI@Z	008cf260	??_GCCreatureAction_CastSkillMultiArrow@@UAEPAXI@Z
+008f5700	??_ECCreatureAction_DragonRearUpInto@@UAEPAXI@Z	008f5850	??_GCCreatureAction_DragonRearUpInto@@UAEPAXI@Z
+00907530	??_ECCreatureAction_FodderPrimaryAttack@@UAEPAXI@Z	009075b0	??_GCCreatureAction_FodderPrimaryAttack@@UAEPAXI@Z
+00907550	??_ECCreatureAction_FodderUnblockablePrimaryAttack@@UAEPAXI@Z	009075e0	??_GCCreatureAction_FodderUnblockablePrimaryAttack@@UAEPAXI@Z
+00907570	??_ECCreatureAction_FodderSecondaryAttack@@UAEPAXI@Z	00907610	??_GCCreatureAction_FodderSecondaryAttack@@UAEPAXI@Z
+00933d30	??_ECCreatureAction_CallSpouseHome@@UAEPAXI@Z	00933d50	??_GCCreatureAction_CallSpouseHome@@UAEPAXI@Z
+00945d60	??_E?$CIntelligentPointer@$$CBVCThingBuilding@@@@UAEPAXI@Z	009456a0	??_G?$CIntelligentPointer@$$CBVCThingBuilding@@@@UAEPAXI@Z
+009539c0	??_ECCreatureAction_DragonFireBeamInto@@UAEPAXI@Z	009535b0	
+009568e0	??_ECCreatureAction_ThrowShotObject@@UAEPAXI@Z	009551a0	??_GCCreatureAction_ThrowShotObject@@UAEPAXI@Z
+00956940	??_ECCombatAction_WillHealInto@@UAEPAXI@Z	00956870	
+0095cc60	??_ECCreatureAction_WaspQueenLashOutAttack@@UAEPAXI@Z	0095ccd0	??_GCCreatureAction_WaspQueenLashOutAttack@@UAEPAXI@Z
+0097d110	??_ECCreatureAction_VillagerAttack@@UAEPAXI@Z	0097d190	??_GCCreatureAction_VillagerAttack@@UAEPAXI@Z
+009a6e80	??_ECDriveManager@@UAEPAXI@Z	009a6610	??_GCDriveManager@@UAEPAXI@Z
+00a73cc0	??_ECPhysicsMesh@@UAEPAXI@Z	00a6da40	??_GCPhysicsMesh@@UAEPAXI@Z
+00a978a0	??_ECDeviceIndependent@CAnimatedBlock@N3DPrimitive@@UAEPAXI@Z	00a90ae0	
+00b2fb10	??_ECEnginePrimitiveOcclusionInfo@@UAEPAXI@Z	00b2fa90	??_GCEnginePrimitiveOcclusionInfo@@UAEPAXI@Z
+00b3acd0	??_ECEngineInternalAttachedPrimitive@@UAEPAXI@Z	00b3a910	??_GCEngineInternalAttachedPrimitive@@UAEPAXI@Z
+00b3eca0	??_ECEngineResourceManager@@UAEPAXI@Z	00b3b8e0	??_GCEngineResourceManager@@UAEPAXI@Z
+00cafcc0	??_GCPosPassThru@@UAEPAXI@Z	00cafce0	
+00cafd70	??_GCRendererPosPassThru@@UAEPAXI@Z	00cafce0	
+00437020	??_ECEngineManager@@UAEPAXI@Z	00436fb0	??_GCEngineManager@@UAEPAXI@Z
+004371f0	??_ECBaseClass@@UAEPAXI@Z	004bc0e0	??_GCBaseClass@@UAEPAXI@Z
+0042d9a0	??_ECDefPointeeBase@@UAEPAXI@Z	00453b15	??_GCDefPointeeBase@@UAEPAXI@Z
+00401377	__setargv	00401067	
+00ca7200	??1CRendererInputPin@@UAE@XZ	00ca71e0	
+0044aa60	??_E?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z	0044bc10	
+0048a4f0	??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	00488d10	
+0050f3a0	??_E?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	0072f0f0	
+00526050	??_E?$CIntelligentPointer@VCThingPhysical@@@@UAEPAXI@Z	005296b0	
+0054ec70	??_ECViewport@NUISystem@@UAEPAXI@Z	0054ec50	??_GCViewport@NUISystem@@UAEPAXI@Z
+0055b850	??_ECClickable@NUISystem@@UAEPAXI@Z	0055b830	
+0066c0e0	??_E?$CIntelligentPointer@VCThingSoundEmitter@@@@UAEPAXI@Z	0066ac80	
+0069baf0	??_E?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEPAXI@Z	0069ae80	
+00718020	??_E?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@UAEPAXI@Z	007156b0	
+007eba90	??_ECCreatureAction_LookThroughWindow@@UAEPAXI@Z	007ebb30	??_GCCreatureAction_LookThroughWindow@@UAEPAXI@Z
+007ed040	??_ECCreatureAction_DropWeapon@@UAEPAXI@Z	007ed140	??_GCCreatureAction_DropWeapon@@UAEPAXI@Z
+008bd570	??_E?$CIntelligentPointer@VCThingGameObject@@@@UAEPAXI@Z	00918190	
+009c3100	??_ECRenderManager@@UAEPAXI@Z	009c1050	
+00a51d90	??_E?$CIntelligentPointer@VC3DAnimation2@@@@UAEPAXI@Z	00a53520	
+00a96000	??_EC3DClothPrimitive@@UAEPAXI@Z	00ac3e00	??_GC3DClothPrimitive@@UAEPAXI@Z
+0045896b	??_ECLightningDef@@UAEPAXI@Z	004588fb	??_GCLightningDef@@UAEPAXI@Z
+004d6931	??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	004d8b3c	
+0065e3a3	??_E?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	0093ea00	
+00bca060	??_ECEngineSubPrimitiveSpriteTrail@@UAEPAXI@Z	00bc9c30	
+00401356	__initterm	00401067	
+004013de	___dllonexit	00401296	
+00bfea0e	_malloc	00404690	
+00bfea14	_free	00408900	
+00bfeae6	_memmove	00405ba0	
+00bfeb1c	??_V@YAXPAX@Z	006b3350	
+00bfeb22	??_U@YAPAXI@Z	009a0080	
+00bfeb22	??_U@YAPAXI@Z	00a5ec40	
+00bfeb3a	_strstr	00aac460	
+00677520	??_ECReactionMatch@@UAEPAXI@Z	006782b0	??_GCReactionMatch@@UAEPAXI@Z
+009a6b70	??_E?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z	009a6610	??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+00aa8d10	??_ECChunkedFileLoader@@UAEPAXI@Z	00a9d2c0	??_GCChunkedFileLoader@@UAEPAXI@Z
+0043cb60	??_E?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	0043b570	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z
+004664e0	??_ECIVCountedPointeeBase@@UAEPAXI@Z	0046649a	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+004b6aa0	??_E?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z	004b4770	??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z
+008ee910	??_EMass@@UAEPAXI@Z	008eff40	??_GMass@@UAEPAXI@Z
+00987d10	??_ECShaderBase@@MAEPAXI@Z	009d9a30	??_GCShaderBase@@MAEPAXI@Z
+009d5110	??_ECMovableResource@@UAEPAXI@Z	009d5d30	??_GCMovableResource@@UAEPAXI@Z
+0041cce4	??_ECAnimFilterBase@@UAEPAXI@Z	0070b4d0	??_GCAnimFilterBase@@UAEPAXI@Z
+0049bc70	??_ECGameJoystickManager@@UAEPAXI@Z	0049bb60	??_GCGameJoystickManager@@UAEPAXI@Z
+006e70a0	??_ECScriptGameResourceObjectBase@@UAEPAXI@Z	006e7630	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+007650d0	??_ECTrack@NShape@@UAEPAXI@Z	00761f40	??_GCTrack@NShape@@UAEPAXI@Z
+00a14b40	??_ECAsyncLoadingMemoryPool@@UAEPAXI@Z	00a148d0	??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z
+00b23770	??_ECIEngine@@UAEPAXI@Z	00b23750	
+004ae3b0	??_ECSkeletalMorphResourceManager@@UAEPAXI@Z	00786700	
+0073e970	??_ECAnimFilterOfGroup@@UAEPAXI@Z	00740040	
+004ab170	??_ECScriptThing@@UAEPAXI@Z	006e7740	??_GCScriptThing@@UAEPAXI@Z
+006b81a0	??_ECGameMap@@UAEPAXI@Z	006b7760	??_GCGameMap@@UAEPAXI@Z
+00a01b50	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ	00511bf0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00a01b50	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	004884d0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00a01c50	??_ECBaseIntelligentPointer@@UAEPAXI@Z	007cdfe0	
+009fcd10	??_ECVolume@@UAEPAXI@Z	009fccf0	??_GCVolume@@UAEPAXI@Z
+00a07980	??_ECRenderStateManager@@UAEPAXI@Z	00a044b0	
+00ac2070	??_ECIndexBuffer@@UAEPAXI@Z	00b621a0	??_GCIndexBuffer@@UAEPAXI@Z
+00953a40	??_ECCreatureAction_DragonBurninateInto@@UAEPAXI@Z	009537b0	??_GCCreatureAction_DragonBurninateInto@@UAEPAXI@Z
+00557360	??_ECRedefinerList@NUISystem@@UAEPAXI@Z	00557340	??_GCRedefinerList@NUISystem@@UAEPAXI@Z
+006e7bd0	??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z	006e7bd0	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+0053fc30	??_ECScrollingViewport@NUISystem@@UAEPAXI@Z	0053fc10	??_GCScrollingViewport@NUISystem@@UAEPAXI@Z
+0071a810	??_ECTCMapwho@@UAEPAXI@Z	0071a670	??_GCTCMapwho@@UAEPAXI@Z
+0056e2f0	??_ECCameraPointModeBase@NCameraModes@@MAEPAXI@Z	0056e2d0	??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z
+007874c0	??_ECTCSkeletalMorph@@UAEPAXI@Z	007865e0	??_GCTCSkeletalMorph@@UAEPAXI@Z
+007e0db0	??_ECTCEffectOnDie@@UAEPAXI@Z	007e0b50	??_GCTCEffectOnDie@@UAEPAXI@Z
+00b0f990	??_ECPSCUpdateNormal@NParticleEngine@@UAEPAXI@Z	00b0ca90	??_GCPSCUpdateNormal@NParticleEngine@@UAEPAXI@Z
+0098c3d0	??_ECPixelShader@@UAEPAXI@Z	00b33b50	??_GCPixelShader@@UAEPAXI@Z
+009c1ae0	??_ECVertexShader@@UAEPAXI@Z	009d9a30	??_GCVertexShader@@UAEPAXI@Z
+009fbd00	??_ECRenderTarget@@UAEPAXI@Z	009f9cd0	??_GCRenderTarget@@UAEPAXI@Z
+00415940	??_ECGameComponent@@UAEPAXI@Z	00418b7a	
+008826f0	??_ECRadialBlurProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z	00880e50	??_GCRadialBlurProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+00882720	??_ECDisplacementProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z	00880e50	??_GCDisplacementProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+00882750	??_ECScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z	00880e50	??_GCScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+00414fc0	??_ECConsoleCommandBase@@UAEPAXI@Z	00419d90	
+008effd0	??_ECoin@@UAEPAXI@Z	008eff40	
+0048d390	??_ECInputProcessJumpingAndRolling@@UAEPAXI@Z	00488d10	??_GCInputProcessJumpingAndRolling@@UAEPAXI@Z
+009c6f40	??_ECACompressor@@UAEPAXI@Z	00a3ae70	??_GCACompressor@@UAEPAXI@Z
+00a5e670	??_ECVertexStreamFormat@@UAEPAXI@Z	00ab37f0	
+00aa7250	??_EC3DMeshFileXVertexDataChunk@@UAEPAXI@Z	00aa5c80	??_GC3DMeshFileXVertexDataChunk@@UAEPAXI@Z
+00aa72a0	??_EC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z	00aa5a60	??_GC3DMeshFileXTriangleStripChunk@@UAEPAXI@Z
+005e0030	??_ECAnimComponentStrikeResponseAnim@@UAEPAXI@Z	005dd670	??_GCAnimComponentStrikeResponseAnim@@UAEPAXI@Z
+0084b150	??_ECEventTalkedToAnyone@NEntityEvents@@UAEPAXI@Z	0084b100	??_GCEventTalkedToAnyone@NEntityEvents@@UAEPAXI@Z
+008bfe80	??_ECEventFiredShot@NEntityEvents@@UAEPAXI@Z	008bfe20	??_GCEventFiredShot@NEntityEvents@@UAEPAXI@Z
+00af8a40	??_E?$CDynamicObjectHeap@$0BI@$0DFF@@@UAEPAXI@Z	00af8700	
+00669360	??_ECEventDied@NEntityEvents@@UAEPAXI@Z	00669300	??_GCEventDied@NEntityEvents@@UAEPAXI@Z
+008ab810	??_ECEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@UAEPAXI@Z	008ab7b0	??_GCEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@UAEPAXI@Z
+008ab8a0	??_ECEventHeroHasBeenSpottedPickingLock@NEntityEvents@@UAEPAXI@Z	008ab840	??_GCEventHeroHasBeenSpottedPickingLock@NEntityEvents@@UAEPAXI@Z
+008ab930	??_ECEventHeroHasBeenSpottedStealing@NEntityEvents@@UAEPAXI@Z	008ab8d0	??_GCEventHeroHasBeenSpottedStealing@NEntityEvents@@UAEPAXI@Z
+00987f30	??_ECSimpleMemoryPool@@UAEPAXI@Z	00a5c570	
+009e2890	??_ECVertexBufferWin32@@UAEPAXI@Z	00b52250	??_GCVertexBufferWin32@@UAEPAXI@Z
+00af8ca0	??_E?$CDynamicObjectHeap@$0HE@$0CBB@@@UAEPAXI@Z	00af8b40	
+00a0bd80	??_ECASoundBank@@UAEPAXI@Z	00a0bd00	
+0054da70	??_ECFrontEndList@NUISystem@@UAEPAXI@Z	0054da50	??_GCFrontEndList@NUISystem@@UAEPAXI@Z
+00558d30	??_ECNavButton@NUISystem@@UAEPAXI@Z	00558d10	??_GCNavButton@NUISystem@@UAEPAXI@Z
+00bb6520	??_ECEngineParticleSimulationRenderData@@UAEPAXI@Z	00bb63a0	??_GCEngineParticleSimulationRenderData@@UAEPAXI@Z
+00bc7a80	??_ECEngineSubPrimitiveText@@UAEPAXI@Z	00bc7a50	
+00bfeb8a	_floor	009be980	
+00bfefb0	_Direct3DCreate9@4	009c0e50	
+00bfeff8	_DirectInput8Create@20	00a60050	
+00c003ec	___WSAFDIsSet@8	008f8210	
+00cb551c	_ImmGetCandidateListA@16	00cb2310	
+00cb5528	_ImmGetIMEFileNameA@12	00cb36e0	
+00cb552e	_ImmGetVirtualKey@4	00cb2b90	
+00cb5534	_ImmReleaseContext@8	00cb2c60	
+00cb553a	_ImmNotifyIME@16	00cb2c60	
+00cb5540	_ImmGetContext@4	00cb2c60	
+00cb5546	_ImmGetDefaultIMEWnd@4	00cb3570	
+00cb554c	_ImmGetOpenStatus@4	00cb47c0	
+00cb5552	_ImmGetConversionStatus@12	00cb47c0	
+00cb5558	_ImmIsIME@4	00cb47c0	
+00cb555e	_ImmSetConversionStatus@12	00cb48a0	
+00cb5564	_ImmAssociateContext@8	00cb5130	
+00cb5582	_VerQueryValueA@16	00cb28f0	
+00cb5588	_GetFileVersionInfoA@16	00cb28f0	
+00cb558e	_GetFileVersionInfoSizeA@8	00cb28f0	
+00f3fb96	??_L@YGXPAXIHP6EX0@Z1@Z	00c0b200	
+00cb556a	_ImmGetCandidateListW@16	00cb5180	
+00cb5570	_ImmGetCompositionStringW@16	00cb5180	
+00c069d0	_lzo1x_decompress_asm_fast	00be8920	
+00c88e60	?ApplyFilterOrder2_quad@CReverbFnsSSE@@QAEXPAMPBMPAPAMPAPAVCFloatFilterParams@@I@Z	00c75ce0	
+00c02470	_z_inflate	00a3a840	
+00bba1e0	??_ECEngineInternalPrimitiveParticleGroup@@UAEPAXI@Z	00bb8690	??_GCEngineInternalPrimitiveParticleGroup@@UAEPAXI@Z

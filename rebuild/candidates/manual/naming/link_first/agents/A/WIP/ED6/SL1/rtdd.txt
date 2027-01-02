@@ -1,0 +1,23 @@
+home 0x009FBD00 60 bytes sha1 1d09020440dbe55a9d1bb5d0e87e0f9c47a28a2b
+copy ??_GCRenderTarget@@UAEPAXI@Z 30 bytes sha1 6cfd6ed8ca1781a2ec278bd19e31575b7b8d2012 ; ??1CRenderTarget@@UAE@XZ 39 bytes sha1 22faf37704f1930ca18a59b5990bd208f9d0fbb3 (bytes as they stand in the object)
+runs 320 different 0 ; bit 0, calls of Release, events: [(0, 0, 6), (0, 1, 9), (0, 2, 12), (1, 0, 7), (1, 1, 10), (1, 2, 13)]
+instructions run: home 18 of 18, copy 11 of 11, its ~CRenderTarget 11 of 11
+blocks run: home 3/3, copy 3/3, its ~CRenderTarget 1/1
+the ~CRenderTarget of the object is Fable.exe 0x004979A0: True
+events of the run with both surfaces and bit 0:
+   write 0x200014 0x4 0x122f84c
+   0x9f2e20 0x200014
+   Release 0x200200
+   write 0x200018 0x4 0x0
+   write 0x20001c 0x4 0x0
+   write 0x200004 0x4 0x122f84c
+   0x9f2e20 0x200004
+   Release 0x200100
+   write 0x200008 0x4 0x0
+   write 0x20000c 0x4 0x0
+   0x99a2e0 0x200000
+   write 0x200000 0x4 0x1231710
+   delete 0x200000
+mistakes in the copy found 22 of 22
+mistakes in its ~CRenderTarget found 20 of 22
+not found ['20101 nop mov esi, ecx', '20121 byte pop esi']

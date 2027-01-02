@@ -1,0 +1,59 @@
+# C_STATIC_2: ImeUi.cpp is one file again, and its functions share their six static variables
+
+34 rows, one object. The builder proves them on @@HEAD@@. ImeUi.cpp is Microsoft's helper for Asian text input (DirectX SDK).
+
+## The fault
+
+- Six variables of ImeUi.cpp are file statics in Fable.exe and in the SDK. Our rows were 34 files, and each file that uses one of them had its own.
+
+| Variable | Address | Set by | Read by |
+|---|---|---|---|
+| g_hklCurrent, the keyboard layout | 0x0143E8B8 | CheckInputLocale 0x00CB37A0 | GetImeId, ImeUi_IgnoreHotKey, SetSupportLevel, DrawImeIndicator, GetReadingWindowOrientation, SetImeApi, ImeUi_RenderUI, CheckToggleState, ImeUi_ProcessMessage |
+| g_bVerticalCand, the candidate list stands upright | 0x013AC748 | CheckInputLocale | ComposeCandidateLine, ImeUi_RenderUI |
+| g_bCandList, the candidate list is open | 0x0143E8AF | ImeUi_ProcessMessage 0x00CB48A0 | ImeUi_IgnoreHotKey |
+| g_dwCount, g_dwSelection, g_uCandPageSize | 0x0143E688, 0x0143E618, 0x0143CD50 | ImeUi_ProcessMessage, GetReadingString 0x00CB4340 | ImeUi_RenderUI |
+
+- In a link of these objects only CheckInputLocale would know the keyboard. All the others would read 0: no input editor would be recognised, and the candidates of a Chinese, Japanese or Korean editor would be drawn wrongly or not at all. With a western keyboard nothing changes.
+- **Shown in a run** (logs/separate_objects.txt): @@SEP@@
+- No check saw it, because the bytes and every address are equal in all rows, and a static name cannot clash in a link. Our own test builds did not have the fault either: the link tool joins private variables of one address.
+
+## The cure
+
+- The file of 0x00CB48A0 holds all 34 functions, in the order of Fable.exe, 0x00CB21A0 to 0x00CB53EF. The other 33 rows are thin rows that include it (Option S). Both PDBs have one object ImeUi.obj.
+- The function texts are those of the landed rows. Gone are only what the separate files needed: `#pragma auto_inline`, `__declspec(noinline)`, callers that existed to keep a static alive, and the second declarations.
+- The unit also has ImeUi_SetSupportLevel 0x00CB2DD0 and ImeUi_SetWindow, which other functions of the file call. They have no rows, and this kit adds none.
+- All 34 rows have the flags /O2 /Oy /W3 /Gr /GS now (CATALOG_EDITS.tsv, 28 rows change). /Gr: the names in both PDBs are `@@YI`, which is __fastcall for a plain function. /GS: eight of the functions have a stack cookie in Fable.exe.
+- One name of its own changes: 0x00CB21A0 is `?_strtoul@@YIKPBDPAPADH@Z` instead of `@@YAK`, from the same /Gr.
+- Comments in the rows that said "declared extern here" or described the separate file are corrected.
+- The initializer rows 0x01224C30 and 0x01224C40 (_SendMessage, g_pszIndicatior) stay as they are; those variables have external names.
+
+## Two rows and the landing gate
+
+@@GATE@@
+
+## Tests
+
+- The test of 0x00CB37A0 is new and runs the unit's object. It changes the keyboard 54 times over nine layouts and then checks each function that reads the static variables: the input editor's id, the state, the indicator, the lines of the candidate list for each page size and selection, the right-arrow key, the reading window. It keeps all checks of the old test, which ran a copy.
+- The tests of 0x00CB48A0 and 0x00CB2590 include the file and replace the functions around them with fixtures. They are unchanged. For them the file leaves out the other functions when FABLE_TEST_IMEUI_PLATFORM is set, a switch that only these two tests use.
+- The other 31 tests are unchanged.
+- All 34 pass with the kit's objects (logs/tests_run.txt). @@THEAD@@
+- One instruction changed at a time (logs/changes.txt): @@MUT@@
+
+## Checks
+
+```
+@@LINES@@
+```
+
+- @@COP@@ (logs/copies.txt).
+- home_change.py --report: @@HC@@ The output is in logs/home_report.log.
+- Stage hash @@HASH@@ (@@NF@@ files), the sha1 of the lines "path, tab, sha1" in FILES.tsv.
+
+## Not checked
+
+- The game was not built or started with these files, and no plain link of all objects was made. Nobody typed with an Asian input editor: the functions of Windows are stand-ins in the test.
+
+## Landing
+
+- Queue subject: `land: ImeUi.cpp is one object, its functions share the keyboard layout and the candidate list again`
+- Body: `34 rows of ImeUi.cpp used six file statics, each in its own object with its own copy. They are one unit with 33 thin rows now, as in Fable.exe. Text input with an Asian input editor would have failed in a link of our objects.`

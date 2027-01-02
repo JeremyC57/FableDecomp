@@ -1,0 +1,29 @@
+address	field	old	new
+00cb21a0	CompilerFlags	/O2 /Oy /W3 /GS	/O2 /Oy /W3 /Gr /GS
+00cb2310	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb2670	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb26b0	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /Gr /GS
+00cb2710	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /Gr /GS
+00cb27f0	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /Gr /GS
+00cb2820	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /Gr /GS
+00cb2860	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb2880	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb28e0	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb28f0	CompilerFlags	/O2 /Oy /W3 /GS	/O2 /Oy /W3 /Gr /GS
+00cb2b90	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb2c60	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb2d20	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb2d90	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /Gr /GS
+00cb2e20	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb2ec0	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb2ee0	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb2f00	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb2f80	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /Gr /GS
+00cb3420	CompilerFlags	/O2 /Oy /W3 /GS	/O2 /Oy /W3 /Gr /GS
+00cb3570	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb36e0	CompilerFlags	/O2 /Oy /W3 /GS	/O2 /Oy /W3 /Gr /GS
+00cb37a0	CompilerFlags	/O2 /Oy /W3 /GS	/O2 /Oy /W3 /Gr /GS
+00cb4340	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /Gr /GS
+00cb47c0	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb5130	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00cb5180	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /Gr /GS
