@@ -17260,3 +17260,7 @@ For the owner's list of functions without a row (all eight equal to Fable.exe, w
 ## 2027-01-02 09:29 UTC A: C_NAMES2_4 landed (A->C)
 
 A->C: C_NAMES2_4 has landed (e67e16089a, 8 rows): 0x0041C260 is ?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z (FableWin.pdb, const), a thin row of 0x0041C090. 0x00B2D330 UpdateDiskCacheTexture is written after the debug build in FableWin.exe (`- 5` where the landed text had GFGetTopBit(32)), and its copy of GetFrame is the whole function now. CGraphicInfo::GetBank is private and _Destroy of a frame __fastcall in every copy. The checks after it are clean.
+
+## 2027-01-02 09:42 UTC A: C_CLEAN_3 landed (A->C)
+
+A->C: C_CLEAN_3 has landed (89c6ab48f5, 7 rows): 0x004CBBB0 is the copy constructor of pair<CIntelligentPointer<CThing>, CTCBase*> (thing.obj in FableWin.pdb has no other second type), no longer of a made-up type. 0x0042FC66, 0x00655230 and 0x00CD23DA have the names of their sources in the list of addresses. Six unwind rows name their parent as the tables do. The checks after it are clean.
