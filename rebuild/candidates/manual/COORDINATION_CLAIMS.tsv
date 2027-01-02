@@ -6910,3 +6910,5 @@ date	account	item	kind	status	note
 2027-01-02	A	00521240,0056f03d,0056f497,0056f4a1,0056f4b0,005f4c8f,006a81f0,00744fb0,007461c0,00749810,00749860,00749880,007498e0,00749a50,00749a70,0075bc40,00971530,009945e0,00d258c0,00d259a0,00e1a800,00e1da40,00f29530,00f2d6e0,005f519f,00e1da20	naming	landed	C_USED_13 (ED6), 3163de8e3c
 2027-01-02	A	00c9beb0,00c9c000,00c9c1e0,00c9c2f0,00c9c500,00c9cb40,00c9cb60,00c9cb80	naming	claimed	C_VORBIS_1 (ED6): mdct.c and bitrate.c rows as thin rows of 0x00C9C620 and 0x00C9CC60
 2027-01-02	A	00452045,0040fef0	naming	claimed	C_USED_4 (ED7): the homes of two ETutorialCategory templates become pick-any like those of long, float and bool
+2027-01-02	A	00450ba0	naming	claimed	C_USED_4 (ED7): ~CThingComponentSet, generated in the original, becomes pick-any
+2027-01-02	A	006773f0	naming	claimed	C_USED_4B (ED7), after C_USED_4 has landed
