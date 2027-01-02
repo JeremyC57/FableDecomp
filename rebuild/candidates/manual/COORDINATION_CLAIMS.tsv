@@ -6953,3 +6953,4 @@ date	account	item	kind	status	note
 2027-01-02	A	004977d0,00496ee0,00496fd0,00497130,00497160,004972e0,00497310,00497460,00497570	naming	claimed	C_NAMES2_5 (ED7): the sort of CWideString as one file, 16 rows with the seven claimed before
 2027-01-02	A	006faa90,00a243b0,009fd910,008d23c0,00cb2f80,00cb3420	naming	claimed	ED6: C_SLOT_1 (006faa90 alone, first) and the next names kit
 2027-01-02	A	00662820,009c7ef0	naming	claimed	C_NAMES2_5 (ED7): one comment line each, the table line gets the landed name
+2027-01-02	A	0089a510,0089a880,004cf810,00527910,00882bc0,008d58d0	naming	claimed	C_SLOT_1 (ED6), with 006faa90, 00a243b0, 009fd910, 008d23c0 claimed before
