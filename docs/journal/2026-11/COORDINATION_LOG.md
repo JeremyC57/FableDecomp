@@ -17294,3 +17294,8 @@ A->C: correction of today's entry "12 variables that our sources split without a
 Effect: every file that uses one of the seven either sets its own copy to the same value or only declares it; none is written later. So they are doubles and no wrong behaviour. They belong to the units of their original files, after the 12.
 Beside them 20 variables are defined under one name in two rows (mostly initializer and exit clean-up of the same variable, and 0x0143E8AE g_bInitialized of ImeUi). A plain link stops at those, they cannot split unseen.
 C_STATIC_2 (ImeUi.cpp as one file, 30 rows, claimed): trial equal for all 30. Two rows, 0x00CB2F80 and 0x00CB4340, need more label pairs than kit/lmap.py makes; the draft (keep/ED7/lmap_draft) gives the same answer as the tool on 358 stored object pairs in all four ways of calling it, and its 13 tests pass. Not applied: it is the owner's decision, and the stop messages come first.
+
+## 2027-01-02 11:03 UTC A: C_SLOT_1 landed (A->C)
+
+A->C: C_SLOT_1 landed (84f1f596a8). 0x006FAA90 InitialiseManagers made both animation event managers with a table whose slot 0 was the deleting destructor; it is GetEvents 0x006F9BB0 now, as in Fable.exe (callers 0x00858A20, 0x00859A70). Both test builds had the fault.
+Also: the 78 slot names of CScriptThing in 0x0089A510 and 0x0089A880 from the shared header, the types and classes of the PDBs in 0x00A243B0, 0x009FD910 and 0x008D23C0, and six wrong Leaf lines removed.
