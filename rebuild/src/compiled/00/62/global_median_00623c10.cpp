@@ -1,50 +1,12 @@
-// _global::__median(const CTestQuest& a, const CTestQuest& b, const CTestQuest& c, CTestQuestNameCompare comp) -- STLport median-of-three for the test-quest sort: returns the element whose display name sorts between the other two
-// Leaf: __median
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00623C10, 112 bytes (+ int3 padding), `ret 8`.
-// Identity: the catalog label "CTestQuestNameCompare_Median" is descriptive; the body is the STLport
-//   __median(a, b, c, comp) instantiated for CTestQuest (0x1c bytes) under CTestQuestNameCompare, the
-// pivot picker of the test-quest introsort (same skeleton as the landed __median @ 0x00748760).
-// Callees: CTestQuestNameCompare::operator()(const CTestQuest&, const CTestQuest&) @ 0x006238A0 (landed,
-// out of line, `ret 8`), five call sites.
-// Shape: the STLport algorithm TUs are /Gr: a in ecx -> edi, b in edx -> esi, c on the stack -> ebx and the
-// empty comparator passed BY VALUE in the second stack slot, so every compare runs with ecx = &comp (the
-// argument slot). The result is a reference (pointer in eax). `c` is loaded after the first compare, while
-// the branch on its result is pending, because both arms push it.
-// Layout from the landed CTestQuest sources (Ego_r.pdb member names).
-class CCharString { public:
-    void* m_pData;
-};
+// std::__median<CTestQuest, CTestQuestNameCompare>(a, b, c, comp) -- STLport stl/_algo.c: the middle one of three test quests, by display name
+// Leaf: ??$__median@VCTestQuest@@VCTestQuestNameCompare@@@std@@YIABVCTestQuest@@ABV1@00VCTestQuestNameCompare@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00623C10, 107 bytes, fastcall, `ret 8`; no caller and no stored address in Fable.exe.
+// Name: descriptive (no PDB has STLport); the template function in std, as 0x00623C80 and 0x00623E90 of the same sort. It was a plain function outside std before.
+// Callee: CTestQuestNameCompare::operator() 0x006238A0, five places; the empty comparator is passed by value, so its address is that of the second stack argument.
+#define FABLE_RETAIL_STLP_INTROSORT_LOOP
+#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
+#define FABLE_RETAIL_CTESTQUEST_NAMECOMPARE
+#include "stlport/fable_containers.h"
+#include "engine/CTestQuest.h"
 
-class CTestQuest {
-public:
-    CCharString QuestName;                         // +0x00
-    CCharString HSPName;                           // +0x04
-    long        ColourIndex;                       // +0x08
-    CCharString DisplayName;                       // +0x0c
-    CCharString IniFile;                           // +0x10
-    CCharString OutiFile;                          // +0x14
-    CCharString QuestCardDefName;                  // +0x18
-};
-
-class CTestQuestNameCompare { public:
-    bool operator()(const CTestQuest& a, const CTestQuest& b) const;   // 0x006238A0
-};
-
-const CTestQuest& __fastcall __median(const CTestQuest& a, const CTestQuest& b, const CTestQuest& c,
-                                      CTestQuestNameCompare comp)
-{
-    if (comp(a, b)) {
-        if (comp(b, c))
-            return b;
-        else if (comp(a, c))
-            return c;
-        else
-            return a;
-    }
-    else if (comp(a, c))
-        return a;
-    else if (comp(b, c))
-        return c;
-    else
-        return b;
-}
+template const CTestQuest& __fastcall std::__median(const CTestQuest&, const CTestQuest&, const CTestQuest&, CTestQuestNameCompare);

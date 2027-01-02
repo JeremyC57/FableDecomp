@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	00496ee0	agree_unverified	->	agree_descriptive	1	??$__median@VCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+MOVE	004b77a0	agree_std	->	agree_pdb	1	??_G?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAEPAXI@Z
+MOVE	004cbb80	standin	->	agree_descriptive	1	??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABQAVCTCBase@@@Z
+MOVE	00623c10	standin	->	agree_descriptive	1	??$__median@VCTestQuest@@VCTestQuestNameCompare@@@std@@YIABVCTestQuest@@ABV1@00VCTestQuestNameCompare@@@Z
+MOVE	006fb730	agree_std	->	agree_pdb	1	??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z
+MOVE	007685d0	-	->	agree_pdb	1	??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z
+MOVE	007688e0	agree_pdb	->	agree_descriptive	1	??$__default_constructed_aux@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@ABU__false_type@0@@Z
+MOVE	00768fa0	agree_pdb	->	agree_descriptive	1	??$__default_constructed@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@@Z
+MOVE	0080def0	standin	->	agree_std	1	??0?$pair@V?$CIntelligentPointer@VCThing@@@@H@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z
+MOVE	00a45a10	standin	->	agree_descriptive	1	??$__median@VC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIABVC3DSkeletalBoneMorph@@ABV1@00P6I_N00@Z@Z
+MOVE	00ad0750	standin	->	agree_descriptive	1	??$__median@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIABVCGroup@COptimisedVertex@QuadricOptimiserInternals@@ABV123@00P6I_N00@Z@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

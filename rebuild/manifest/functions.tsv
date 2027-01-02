@@ -4215,7 +4215,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004963a0	Input	CFrontendGameComponent	__thiscall	void	1	CFrontendGameComponent *	1	yes	accepted									
 00496cf0	Run	CFrontendGameComponent	__thiscall	bool	2	CFrontendGameComponent *,CGameComponent * *	1	yes	accepted									
 00496eb0	GFWrapLimit<long,int,int>	_global	__fastcall	void	3	long *,int *,int *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\49\global_GFWrapLimit_00496eb0.cpp
-00496ee0	__median	std	unknown	undefined	0		0	yes	accepted									
+00496ee0	__median<CWideString,NGameComponentHelpers::CCaseInsensitiveStringCompare>	std	unknown	undefined	0		0	yes	accepted									
 00496fd0	__unguarded_linear_insert	std	__fastcall	void	4	CWideString *,CWideString *,CWideString *,CCaseInsensitiveStringCompare	1	yes	accepted									
 00497060	_Push_heap	_global	__fastcall	void	5	CWideString *,int,int,CWideString *,CCaseInsensitiveStringCompare	1	yes	accepted									
 00497130	__unguarded_insertion_sort_aux<CWideString *, CWideString, NGameComponentHelpers::CCaseInsensitiveStringCompare>	std	__thiscall	void	3	vector<std::pair<CCharString,CCharString>,std::allocator<std::pair<CCharString,CCharString>_>_> *,pair<CCharString,CCharString> *,pair<CCharString,CCharString> *	1	yes	accepted									
@@ -5323,7 +5323,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004cb9f0	for_each<std::pair<ETCInterfaceType, CTCBase *> *, CCallOnKill>	std	__fastcall	CPixelFormat *	3	CPixelFormat *,CPixelFormat *,CPixelFormat *	1	yes	accepted									
 004cba30	for_each<std::pair<ETCInterfaceType, CTCBase *> *, CCallOnDie>	std	__fastcall	CPixelFormat *	3	CPixelFormat *,CPixelFormat *,CPixelFormat *	1	yes	accepted									
 004cbaa0	StdList_Clear_004cbaa0	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4c\CGuiControlTreePane_SortTreeRecursively_004cbaa0.cpp
-004cbb80	pair	std::pair<CIntelligentPointer<CThing>, int>	__fastcall	pair<CIntelligentPointer<CThing>,int>	2	CIntelligentPointer<CThing> *,int *	1	yes	accepted									
+004cbb80	pair	std::pair<CIntelligentPointer<CThing>,CTCBase*>	__fastcall	pair<CIntelligentPointer<CThing>,int>	2	CIntelligentPointer<CThing> *,int *	1	yes	accepted									
 004cbbb0	pair	std::pair<CIntelligentPointer<CThing>, CUnprovenDword_004cbbb0>	__thiscall	undefined	2	pair<CIntelligentPointer<CThing>,long> *,pair<CIntelligentPointer<CThing>,int> *	0	yes	accepted									
 004cbbf0	_M_allocate_and_copy	std::vector	unknown	undefined	0		0	yes	accepted									
 004cbc70	TransferBinaryIn	CPersistTraits<short>	__thiscall	void	3	CPersistTraits<short> *,CMemoryDataInputStream *,short *	1	yes	accepted									
@@ -13207,7 +13207,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00623a40	clear	std::_Rb_tree	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CTCCarryable_OnKill_00623a40.cpp
 00623a80	_Rb_tree_base	std::_Rb_tree_base<node0x18_00623a80>	unknown	undefined	0		0	yes	review-low									
 00623af0	find	std::_Rb_tree<CThing*,std::pair<CThing* const, NUISystem::CComponent* >,std::_Select1st<std::pair<CThing* const, NUISystem::CComponent* > >,std::less<CThing* >,std::allocator<std::pair<CThing* const, NUISystem::CComponent* > > >	unknown	undefined	0		0	yes	accepted									
-00623c10	__median	_global	unknown	undefined	0		0	yes	accepted									
+00623c10	__median<CTestQuest,CTestQuestNameCompare>	std	unknown	undefined	0		0	yes	accepted									
 00623c80	__unguarded_partition	std	unknown	undefined	0		0	yes	accepted									
 00623e90	__unguarded_linear_insert<CTestQuest*, CTestQuest, CTestQuestNameCompare>	std	unknown	undefined	0		0	yes	accepted									
 00623f80	__push_heap	_global	__fastcall	void	5	CTestQuest *,int,int,CTestQuest *,CTestQuestNameCompare	1	yes	accepted									
@@ -20651,7 +20651,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00768210	CopyAugmentationDataFromThing	CTCObjectAugmentations	unknown	undefined	0		0	yes	accepted									
 00768310	OnSetInLimbo	CTCObjectAugmentations	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted									
 007688b0	uninitialized_fill_n<CDefPointer<CThingBaseDef const> *, unsigned int, CDefPointer<CThingBaseDef const>>	std	__fastcall	void	6	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,uint,pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_> *,allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_> *,pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-007688e0	CObjectAugmentationSoundSet	CObjectAugmentationSoundSet	__thiscall	undefined	1	CObjectAugmentationSoundSet *	0	yes	accepted									
+007688e0	__default_constructed_aux<CObjectAugmentationSoundSet>	std	__thiscall	undefined	1	CObjectAugmentationSoundSet *	0	yes	accepted									
 00768910	ScalarDeletingDestructor_COwner_00768910	_unattributed	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
 00768a70	iter_swap<std::pair<unsigned long,C3DVector>*,std::pair<unsigned long,C3DVector>*>	std	__thiscall	undefined	2	CNearestBuildingWithProperty *,CNearestBuildingWithProperty *	0	yes	accepted									
 00768b30	__copy_backward<std::pair<unsigned long, C3DVector> *, std::pair<unsigned long, C3DVector> *, int>	std	__fastcall	pair<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *	4	pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
@@ -20660,7 +20660,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00768bc0	AttackParticleAndEndPoints	AttackParticleAndEndPoints	__fastcall	void	2	allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_> *,pair<CCharString,CSymbolMap::CSymbolInfo> *	1	yes	accepted									
 00768bf0	~AttackParticleAndEndPoints	AttackParticleAndEndPoints	__fastcall	void	2	allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_> *,pair<CCharString,CSymbolMap::CSymbolInfo> *	1	yes	accepted									
 00768c30	operator++	std::_Rb_tree_iterator<std::pair<EObjectAugmentationType const, CObjectAugmentationSoundSet>, std::_Nonconst_traits<std::pair<EObjectAugmentationType const, CObjectAugmentationSoundSet>>>	unknown	undefined	0		0	yes	accepted									
-00768fa0	CObjectAugmentationSoundSet	CObjectAugmentationSoundSet	__thiscall	undefined	1	CObjectAugmentationSoundSet *	0	yes	accepted									
+00768fa0	__default_constructed<CObjectAugmentationSoundSet>	std	__thiscall	undefined	1	CObjectAugmentationSoundSet *	0	yes	accepted									
 00768fc0	__uninitialized_copy	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00769000	__uninitialized_fill_n	std	__fastcall	void	2	CAnimatedBlock *,ulong	1	yes	accepted									
 00769040	AttackParticleAndEndPoints	AttackParticleAndEndPoints	__fastcall	void	3	allocator<AttackParticleAndEndPoints> *,AttackParticleAndEndPoints *,AttackParticleAndEndPoints *	1	yes	accepted									
@@ -37089,7 +37089,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a458b0	__uninitialized_copy<C3DSkeletalBoneMorph const*,C3DSkeletalBoneMorph*>	std	__fastcall	CTargetPoint *	4	CTargetPoint *,CTargetPoint *,CTargetPoint *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a45910	__copy_backward<C3DSkeletalBoneMorph*,C3DSkeletalBoneMorph*,int>	std	__fastcall	pair<std::pair<long,long>,CEngineTextureDecal> *	4	pair<struct_std::pair<long,long>,class_CEngineTextureDecal> *,pair<struct_std::pair<long,long>,class_CEngineTextureDecal> *,pair<struct_std::pair<long,long>,class_CEngineTextureDecal> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a45990	Copy_NamedRecord20_00a45990	_global	__fastcall	CUIMiniMapMarker *	4	CUIMiniMapMarker *,CUIMiniMapMarker *,CUIMiniMapMarker *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00a45a10	__median	std	__thiscall	bool	1	CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive> *	1	yes	accepted									
+00a45a10	__median<C3DSkeletalBoneMorph>	std	__thiscall	bool	1	CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive> *	1	yes	accepted									
 00a45a70	swap	std	__fastcall	void	2	C3DSkeletalBoneMorph *,C3DSkeletalBoneMorph *	1	yes	accepted									
 00a45b00	__unguarded_linear_insert	std	unknown	undefined	0		0	yes	accepted									
 00a45bc0	__push_heap	std	__fastcall	void	5	C3DSkeletalBoneMorph *,int,int,C3DSkeletalBoneMorph *,_func_bool_C3DSkeletalBoneMorph_ptr_C3DSkeletalBoneMorph_ptr *	1	yes	accepted									
@@ -39702,7 +39702,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ad04e0	_M_allocate_and_copy	std::vector<COptimisedVertex::CGroup>	unknown	undefined	0		0	yes	accepted									
 00ad05a0	Copy_SElement72_00ad05a0	_global	__fastcall	CActionInputControl *	3	CActionInputControl *,CActionInputControl *,CActionInputControl *	1	yes	accepted									
 00ad0700	__copy_backward<CUnprovenCopyRecord_00ad0700 *, CUnprovenCopyRecord_00ad0700 *, int>	std	__fastcall	pair<CCharString,C3DDummyObject> *	4	pair<class_CCharString,class_C3DDummyObject> *,pair<class_CCharString,class_C3DDummyObject> *,pair<class_CCharString,class_C3DDummyObject> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00ad0750	__median	std	__thiscall	bool	1	CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive> *	1	yes	accepted									
+00ad0750	__median<QuadricOptimiserInternals::COptimisedVertex::CGroup>	std	__thiscall	bool	1	CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive> *	1	yes	accepted									
 00ad07f0	Increment	CRetailTreeIterator	unknown	undefined	0		0	yes	accepted									
 00ad0870	ScalarDeletingDtor_00ad0870	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ad\CLandscapeBackgroundPatch_vectordeletingdestructor_00ad0870.cpp
 00ad08b0	__unguarded_linear_insert	std	unknown	undefined	0		0	yes	accepted									
@@ -59014,3 +59014,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00af1fd0	std::vector<NParticleEngine::CParticleEmitterInfo>::clear	std::vector<NParticleEngine::CParticleEmitterInfo>	unknown	undefined	0		0			discovered	function_partition							
 0075f6a0	CArray<C3DVector>::CArray	CArray<C3DVector>	unknown	undefined	0		0			discovered	function_partition							
 00b15bb0	CArray<C3DVector>::operator=	CArray<C3DVector>	unknown	undefined	0		0			discovered	function_partition							
+007685d0	CObjectAugmentationSoundSet::CObjectAugmentationSoundSet	CObjectAugmentationSoundSet	unknown	undefined	0		0			discovered	function_partition							

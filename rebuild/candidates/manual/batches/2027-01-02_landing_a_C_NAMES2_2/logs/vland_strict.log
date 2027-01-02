@@ -1,0 +1,35 @@
+addr       parity           behav  name
+007685d0   RELOCATION_MATCH PASS   CObjectAugmentationSoundSet
+004b77a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00623c10   RELOCATION_MATCH PASS   __median<CTestQuest,CTestQuestNameCompare>
+007688e0   RELOCATION_MATCH PASS   __default_constructed_aux<CObjectAugmentationSoundSet>
+00ad0750   MATCH            PASS   CGroup>
+
+WINS: 5
+  007685d0 RELOCATION_MATCH CObjectAugmentationSoundSet::??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z
+  004b77a0 RELOCATION_MATCH SQuestPersistEntry::??_G?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAEPAXI@Z
+  00623c10 RELOCATION_MATCH std::??$__median@VCTestQuest@@VCTestQuestNameCompare@@@std@@YIABVCTestQuest@@ABV1@00VCTestQuestNameCompare@@@Z
+  007688e0 RELOCATION_MATCH std::??$__default_constructed_aux@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@ABU__false_type@0@@Z
+  00ad0750 MATCH std::??$__median@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIABVCGroup@COptimisedVertex@QuadricOptimiserInternals@@ABV123@00P6I_N00@Z@Z
+addr       parity           behav  name
+00496ee0   RELOCATION_MATCH PASS   CCaseInsensitiveStringCompare>
+004b86b0   RELOCATION_MATCH PASS   CPersistInfo> >
+006fb730   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00768fa0   RELOCATION_MATCH PASS   __default_constructed<CObjectAugmentationSoundSet>
+
+WINS: 4
+  00496ee0 RELOCATION_MATCH std::??$__median@VCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  004b86b0 RELOCATION_MATCH _global::??$_Destroy@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@@Z
+  006fb730 RELOCATION_MATCH SSymbolMapEntry::??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z
+  00768fa0 RELOCATION_MATCH std::??$__default_constructed@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@@Z
+addr       parity           behav  name
+00497740   RELOCATION_MATCH PASS   __introsort_loop
+004cbb80   RELOCATION_MATCH PASS   pair
+00765cc0   RELOCATION_MATCH PASS   CObjectAugmentationSoundSet
+00a45a10   MATCH            PASS   __median<C3DSkeletalBoneMorph>
+
+WINS: 4
+  00497740 RELOCATION_MATCH std::?__introsort_loop@@YIXPAVCWideString@@00HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  004cbb80 RELOCATION_MATCH std::pair<CIntelligentPointer<CThing>,CTCBase*>::??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABQAVCTCBase@@@Z
+  00765cc0 RELOCATION_MATCH CObjectAugmentationSoundSet::??0CObjectAugmentationSoundSet@@QAE@XZ
+  00a45a10 MATCH std::??$__median@VC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIABVC3DSkeletalBoneMorph@@ABV1@00P6I_N00@Z@Z

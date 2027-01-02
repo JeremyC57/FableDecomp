@@ -1,0 +1,7 @@
+NOTE	rebuild/tests/00/49/STL_median_00496ee0_test.cpp: new local class String (no shared header)
+NOTE	rebuild/tests/00/49/STL_introsortloop_00497740_test.cpp: new local class CCaseInsensitiveStringCompare (no shared header)
+NOTE	rebuild/tests/00/4c/stdpairCIntelligentPointerCThingint_pair_004cbb80_test.cpp: new local class Pointer (no shared header)
+NOTE	rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00765cc0_test.cpp: new local class Set (no shared header)
+NOTE	rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007688e0_test.cpp: new local class Set (no shared header)
+NOTE	rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00768fa0_test.cpp: new local class Set (no shared header)
+NOTE	rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007685d0_test.cpp: new local class Set (no shared header)

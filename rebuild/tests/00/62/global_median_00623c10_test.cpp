@@ -1,66 +1,36 @@
+// Behaviour test of 0x00623C10, std::__median of three test quests under CTestQuestNameCompare, run on the row's own object.
+// Expected from the code of Fable.exe: with a < b it is b when b < c, else c when a < c, else a. Otherwise a when a < c, else c when b < c, else b. The comparisons come in this order and no
+// other is made. The address of the chosen element is returned. All 27 orders of three elements are run.
+// The comparator is an empty class, passed by value: every call gets the address of its stack place.
 #include <cstdio>
 #include <cstring>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-// Test model: CTestQuest with CCharString members reduced to C strings; the comparator orders by QuestName
-// (CTestQuestNameCompare 0x006238A0 compares the quest names).
-class CCharString { public: const char* Text; };
-class CTestQuest {
-public:
-    CCharString QuestName;
-    CCharString HSPName;
-    long        ColourIndex;
-    CCharString DisplayName;
-    CCharString IniFile;
-    CCharString OutiFile;
-    CCharString QuestCardDefName;
-};
-class CTestQuestNameCompare { public:
-    bool operator()(const CTestQuest& a, const CTestQuest& b) const { return std::strcmp(a.QuestName.Text, b.QuestName.Text) < 0; }
-};
-static CTestQuest Q(const char* name, long colour)
+#include <setjmp.h>
+static jmp_buf g_before, g_after;
+static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
+static int g_fails; static char g_log[4000];
+static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
+static char g_elements[3][28]; static int g_rank[3];
+// STLport's choice: the calls in their order and the result
+static int Model(const int* rank, char* log)
 {
-    CTestQuest q;
-    q.QuestName.Text = name; q.HSPName.Text = name; q.ColourIndex = colour; q.DisplayName.Text = name;
-    q.IniFile.Text = name; q.OutiFile.Text = name; q.QuestCardDefName.Text = name;
-    return q;
+    log[0] = 0;
+#define LESS(x, y) (strcat(log, #x "<" #y " "), rank[x] < rank[y])
+    if (LESS(0, 1)) return LESS(1, 2) ? 1 : LESS(0, 2) ? 2 : 0;
+    return LESS(0, 2) ? 0 : LESS(1, 2) ? 2 : 1;
+#undef LESS
 }
-static bool Sorted(const CTestQuest* q, int n)
-{
-    for (int i = 1; i < n; ++i)
-        if (std::strcmp(q[i - 1].QuestName.Text, q[i].QuestName.Text) > 0) return false;
-    for (int j = 0; j < n; ++j)
-        if (q[j].HSPName.Text != q[j].QuestName.Text || q[j].QuestCardDefName.Text != q[j].QuestName.Text) return false;
-    return true;
-}
-
-static const CTestQuest& __fastcall __median(const CTestQuest& a, const CTestQuest& b, const CTestQuest& c, CTestQuestNameCompare comp)
-{
-    if (comp(a, b)) {
-        if (comp(b, c))
-            return b;
-        else if (comp(a, c))
-            return c;
-        else
-            return a;
-    }
-    else if (comp(a, c))
-        return a;
-    else if (comp(b, c))
-        return c;
-    else
-        return b;
-}
-
+static int Index(const void* p) { for (int i = 0; i < 3; ++i) if (p == g_elements[i]) return i; return 9; }
+static bool Less(const void* a, const void* b) { char s[20]; int i = Index(a), j = Index(b); sprintf(s, "%d<%d ", i, j); Log(s); return i < 3 && j < 3 && g_rank[i] < g_rank[j]; }
+extern "C" bool __fastcall StubLess(const unsigned long* self, int, const void* a, const void* b) { if (*self != 0x77A55A77) Log("comparator-wrong "); return Less(a, b); }
+#pragma comment(linker, "/alternatename:??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z=@StubLess@16")
+extern "C" const void* __fastcall Function(const void* a, const void* b, const void* c, unsigned long compare);
+#pragma comment(linker, "/alternatename:@Function@16=??$__median@VCTestQuest@@VCTestQuestNameCompare@@@std@@YIABVCTestQuest@@ABV1@00VCTestQuestNameCompare@@@Z")
 int main()
 {
-    CTestQuest a = Q("a", 1), b = Q("b", 2), c = Q("c", 3);
-    CTestQuestNameCompare cmp;
-    const CTestQuest* perms[6][3] = { {&a,&b,&c}, {&a,&c,&b}, {&b,&a,&c}, {&b,&c,&a}, {&c,&a,&b}, {&c,&b,&a} };
-    for (int i = 0; i < 6; ++i)
-        if (&__median(*perms[i][0], *perms[i][1], *perms[i][2], cmp) != &b) { std::printf("00623c10_TEST FAIL\n"); return 1; }
-    if (&__median(a, a, c, cmp) != &a && __median(a, a, c, cmp).ColourIndex != 1) { std::printf("00623c10_TEST FAIL\n"); return 1; }
-    std::printf("00623c10_TEST PASS\n");
-    return 0;
+    for (int run = 0; run < 27; ++run) {
+        char want[40]; g_rank[0] = run % 3; g_rank[1] = run / 3 % 3; g_rank[2] = run / 9; int chosen = Model(g_rank, want); g_log[0] = 0;
+        setjmp(g_before); const void* result = Function(g_elements[0], g_elements[1], g_elements[2], 0x77A55A77); setjmp(g_after); if (!Kept()) Log("registers ");
+        if (strcmp(g_log, want) || Index(result) != chosen) { ++g_fails; printf("run %d: %s, chosen %d\n", run, g_log, Index(result)); }
+    }
+    printf(g_fails ? "00623c10_TEST FAIL\n" : "00623c10_TEST PASS\n"); return g_fails ? 1 : 0;
 }

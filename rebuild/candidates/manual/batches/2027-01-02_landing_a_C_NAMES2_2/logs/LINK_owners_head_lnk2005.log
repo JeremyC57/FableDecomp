@@ -1,0 +1,1 @@
+00768fa0.obj : error LNK2005: "public: __thiscall CObjectAugmentationSoundSet::CObjectAugmentationSoundSet(void)" (??0CObjectAugmentationSoundSet@@QAE@XZ) already defined in 00765cc0.obj

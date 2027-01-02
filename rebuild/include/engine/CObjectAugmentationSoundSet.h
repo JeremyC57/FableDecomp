@@ -11,7 +11,13 @@ public:
  // CCharString copy ctor 0x0099EC30, Handle dword) inside STLport's _M_create_node; the out-of-line declaration above would
  // make it a call. The copy constructor is the implicit one in those TUs.
 #endif
+#ifndef FABLE_RETAIL_COBJECTAUGMENTATIONSOUNDSET_CTOR_INLINE
  CObjectAugmentationSoundSet();
+#else
+ // Opt-in (rows 0x00765CC0 / 0x007688E0 / 0x00768FA0): FableWin.pdb has the constructor on line 16 of tc_object_augmentations.hpp. Retail keeps it at 0x00765CC0
+ // and expands it in std::__default_constructed 0x00768FA0 and std::__default_constructed_aux 0x007688E0.
+ CObjectAugmentationSoundSet() : Played(false), Sound("", -1), Handle(0xFFFFFFFF) { }
+#endif
  bool Played;
  CCharString Sound;
  unsigned long Handle;

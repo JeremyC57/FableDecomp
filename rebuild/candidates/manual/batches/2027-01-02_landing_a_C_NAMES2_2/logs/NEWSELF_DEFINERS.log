@@ -1,0 +1,16 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 45396 landed candidate objects
+orphan check: preprocessor cache 49822 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 45396 hits (4427 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$_Destroy@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__default_constructed@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__default_constructed_aux@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__median@VC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIABVC3DSkeletalBoneMorph@@ABV1@00P6I_N00@Z@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__median@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIABVCGroup@COptimisedVertex@QuadricOptimiserInternals@@ABV123@00P6I_N00@Z@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__median@VCTestQuest@@VCTestQuestNameCompare@@@std@@YIABVCTestQuest@@ABV1@00VCTestQuestNameCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__median@VCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABQAVCTCBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??0CObjectAugmentationSoundSet@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_G?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAEPAXI@Z: 5 landed objects define or reference it, 5 not cleared
+  ??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z: 9 landed objects define or reference it, 9 not cleared

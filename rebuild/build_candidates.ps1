@@ -207451,16 +207451,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007688e0'
-        Module = 'CObjectAugmentationSoundSet'
+        Module = 'std'
         Source = '00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007688e0.cpp'
         TestSource = '00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007688e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '007688e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00768fa0'
-        Module = 'CObjectAugmentationSoundSet'
+        Module = 'std'
         Source = '00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00768fa0.cpp'
         TestSource = '00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00768fa0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00768fa0_TEST PASS'
     }
     [pscustomobject]@{
@@ -290415,7 +290417,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004cbb80'
-        Module = 'std::pair<CIntelligentPointer<CThing>, int>'
+        Module = 'std::pair<CIntelligentPointer<CThing>,CTCBase*>'
         Source = '00/4c/stdpairCIntelligentPointerCThingint_pair_004cbb80.cpp'
         TestSource = '00/4c/stdpairCIntelligentPointerCThingint_pair_004cbb80_test.cpp'
         PassPattern = '004cbb80_TEST PASS'
@@ -292632,7 +292634,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00623c10'
-        Module = '_global'
+        Module = 'std'
         Source = '00/62/global_median_00623c10.cpp'
         TestSource = '00/62/global_median_00623c10_test.cpp'
         PassPattern = '00623c10_TEST PASS'
@@ -418269,6 +418271,13 @@ $catalog = @(
         Source = '00/b1/CArray_operator_00b15bb0.cpp'
         TestSource = '00/b1/CArray_operator_00b15bb0_test.cpp'
         PassPattern = '00b15bb0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007685d0'
+        Module = 'CObjectAugmentationSoundSet'
+        Source = '00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007685d0.cpp'
+        TestSource = '00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007685d0_test.cpp'
+        PassPattern = '007685d0_TEST PASS'
     }
 )
 

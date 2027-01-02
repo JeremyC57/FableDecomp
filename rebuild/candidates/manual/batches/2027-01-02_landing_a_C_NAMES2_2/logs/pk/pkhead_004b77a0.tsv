@@ -1,0 +1,4 @@
+# leaf ??_GSQuestPersistEntry@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CQuestPersistInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??1SQuestPersistEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	47	-	n	n	?DestroyQuestPersistEntry@@YAXPAUSQuestPersistEntry@@@Z

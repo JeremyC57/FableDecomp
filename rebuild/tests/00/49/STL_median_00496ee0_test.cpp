@@ -1,243 +1,37 @@
+// Behaviour test of 0x00496EE0, std::__median of three wide strings under CCaseInsensitiveStringCompare, run on the row's own object.
+// Expected from the code of Fable.exe: with a < b it is b when b < c, else c when a < c, else a. Otherwise a when a < c, else c when b < c, else b. The comparisons come in this order and no
+// other is made. The address of the chosen element is returned. Each comparison
+// takes the text of the second string first and compares without regard to case. All 125 choices of three out of five texts are run.
 #include <cstdio>
-#include <cstdlib>
-
-// Behaviour model of the STLport sort instantiation over CWideString with the case-insensitive comparator
-// (NGameComponentHelpers::CCaseInsensitiveStringCompare: _wcsicmp(a, b) < 0). The 4-byte string is modelled as a
-// pointer to a narrow string; Wcsicmp stands in for the CRT _wcsicmp.
-static int Wcsicmp(const char* a, const char* b)
+#include <cstring>
+#include <setjmp.h>
+#include <wchar.h>
+static jmp_buf g_before, g_after;
+static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
+static int g_fails; static char g_log[4000];
+static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
+struct String { const wchar_t* Text; };
+static String g_strings[3]; static const wchar_t* const g_texts[5] = { L"", L"Beta", L"alpha", L"ALPHA", L"beta1" }; static const int g_ranks[5] = { 0, 2, 1, 1, 3 };
+// STLport's choice: the calls in their order and the result
+static int Model(const int* rank, char* log)
 {
-    for (;; ++a, ++b) {
-        int ca = *a, cb = *b;
-        if (ca >= 'A' && ca <= 'Z') ca += 'a' - 'A';
-        if (cb >= 'A' && cb <= 'Z') cb += 'a' - 'A';
-        if (ca != cb) return ca - cb;
-        if (ca == 0) return 0;
-    }
+    log[0] = 0;
+#define LESS(x, y) (strcat(log, #x "<" #y " "), rank[x] < rank[y])
+    if (LESS(0, 1)) return LESS(1, 2) ? 1 : LESS(0, 2) ? 2 : 0;
+    return LESS(0, 2) ? 0 : LESS(1, 2) ? 2 : 1;
+#undef LESS
 }
-
-class CWideString { public:
-    const char* PStringData;
-    CWideString() : PStringData("") {}
-    CWideString(const char* s) : PStringData(s) {}
-    CWideString(const CWideString& other) : PStringData(other.PStringData) {}
-    ~CWideString() {}
-    const CWideString& operator=(const CWideString& other) { PStringData = other.PStringData; return *this; }
-    const char* GetAsCharArray() const { return PStringData; }
-};
-
-struct TCompare {
-    char m_tag;
-    TCompare() : m_tag(0) {}
-    bool operator()(const CWideString& a, const CWideString& b) const { return Wcsicmp(a.GetAsCharArray(), b.GetAsCharArray()) < 0; }
-};
-
-static const CWideString& __median(const CWideString& a, const CWideString& b, const CWideString& c, TCompare comp)
-{
-    if (comp(a, b)) {
-        if (comp(b, c)) return b;
-        else if (comp(a, c)) return c;
-        else return a;
-    }
-    else if (comp(a, c)) return a;
-    else if (comp(b, c)) return c;
-    else return b;
-}
-
-static CWideString* __unguarded_partition(CWideString* first, CWideString* last, CWideString pivot, TCompare comp)
-{
-    for (;;) {
-        while (comp(*first, pivot)) ++first;
-        --last;
-        while (comp(pivot, *last)) --last;
-        if (!(first < last)) return first;
-        CWideString tmp = *first; *first = *last; *last = tmp;
-        ++first;
-    }
-}
-
-static void __unguarded_linear_insert(CWideString* last, CWideString val, TCompare comp)
-{
-    CWideString* next = last;
-    --next;
-    while (comp(val, *next)) { *last = *next; last = next; --next; }
-    *last = val;
-}
-
-static CWideString* copy_backward(CWideString* first, CWideString* last, CWideString* result)
-{
-    while (last != first) *--result = *--last;
-    return result;
-}
-
-static void __linear_insert(CWideString* first, CWideString* last, CWideString val, TCompare comp)
-{
-    if (comp(val, *first)) {
-        copy_backward(first, last, last + 1);
-        *first = val;
-    }
-    else
-        __unguarded_linear_insert(last, val, comp);
-}
-
-static void __insertion_sort(CWideString* first, CWideString* last, TCompare comp)
-{
-    if (first == last) return;
-    for (CWideString* i = first + 1; i != last; ++i)
-        __linear_insert(first, i, CWideString(*i), comp);
-}
-
-static void __unguarded_insertion_sort(CWideString* first, CWideString* last, TCompare comp)
-{
-    for (CWideString* i = first; i != last; ++i)
-        __unguarded_linear_insert(i, CWideString(*i), comp);
-}
-
-static void __push_heap(CWideString* first, int holeIndex, int topIndex, CWideString val, TCompare comp)
-{
-    int parent = (holeIndex - 1) / 2;
-    while (holeIndex > topIndex && comp(*(first + parent), val)) {
-        *(first + holeIndex) = *(first + parent);
-        holeIndex = parent;
-        parent = (holeIndex - 1) / 2;
-    }
-    *(first + holeIndex) = val;
-}
-
-static void __adjust_heap(CWideString* first, int holeIndex, int len, CWideString val, TCompare comp)
-{
-    int topIndex = holeIndex;
-    int secondChild = 2 * holeIndex + 2;
-    while (secondChild < len) {
-        if (comp(*(first + secondChild), *(first + (secondChild - 1)))) secondChild--;
-        *(first + holeIndex) = *(first + secondChild);
-        holeIndex = secondChild;
-        secondChild = 2 * (secondChild + 1);
-    }
-    if (secondChild == len) {
-        *(first + holeIndex) = *(first + (secondChild - 1));
-        holeIndex = secondChild - 1;
-    }
-    __push_heap(first, holeIndex, topIndex, val, comp);
-}
-
-static void __make_heap(CWideString* first, CWideString* last, TCompare comp, CWideString*, int*)
-{
-    if (last - first < 2) return;
-    int len = (int)(last - first);
-    int parent = (len - 2) / 2;
-    for (;;) {
-        __adjust_heap(first, parent, len, CWideString(*(first + parent)), comp);
-        if (parent == 0) return;
-        parent--;
-    }
-}
-
-static void __pop_heap(CWideString* first, CWideString* last, CWideString* result, CWideString val, TCompare comp, int*)
-{
-    *result = *first;
-    __adjust_heap(first, 0, int(last - first), val, comp);
-}
-
-static void sort_heap(CWideString* first, CWideString* last, TCompare comp)
-{
-    while (last - first > 1) {
-        --last;
-        __pop_heap(first, last, last, CWideString(*last), comp, (int*)0);
-    }
-}
-
-static void __partial_sort(CWideString* first, CWideString* middle, CWideString* last, CWideString*, TCompare comp)
-{
-    __make_heap(first, middle, comp, (CWideString*)0, (int*)0);
-    for (CWideString* i = middle; i < last; ++i)
-        if (comp(*i, *first))
-            __pop_heap(first, middle, i, CWideString(*i), comp, (int*)0);
-    sort_heap(first, middle, comp);
-}
-
-static void __introsort_loop(CWideString* first, CWideString* last, CWideString*, int depth_limit, TCompare comp)
-{
-    while (last - first > 16) {
-        if (depth_limit == 0) {
-            __partial_sort(first, last, last, (CWideString*)0, comp);
-            return;
-        }
-        --depth_limit;
-        CWideString* cut = __unguarded_partition(first, last,
-            CWideString(__median(*first, *(first + (last - first) / 2), *(last - 1), comp)), comp);
-        __introsort_loop(cut, last, (CWideString*)0, depth_limit, comp);
-        last = cut;
-    }
-}
-
-static int __lg(int n)
-{
-    int k;
-    for (k = 0; n != 1; n >>= 1) ++k;
-    return k;
-}
-
-static void sort(CWideString* first, CWideString* last, TCompare comp)
-{
-    if (first != last) {
-        __introsort_loop(first, last, (CWideString*)0, __lg((int)(last - first)) * 2, comp);
-        if (last - first > 16) {
-            __insertion_sort(first, first + 16, comp);
-            __unguarded_insertion_sort(first + 16, last, comp);
-        }
-        else
-            __insertion_sort(first, last, comp);
-    }
-}
-
-// --- test helpers ---
-static const char* g_words[] = {
-    "pear", "Apple", "fig", "BANANA", "cherry", "date", "Elder", "grape", "kiwi", "Lemon", "mango", "Nectarine",
-    "olive", "Papaya", "quince", "Raspberry", "satsuma", "Tangerine", "ugli", "Vanilla", "watermelon", "Xigua",
-    "yam", "Zucchini", "apricot", "Blueberry", "cantaloupe", "Durian", "eggplant", "Feijoa", "guava", "Honeydew",
-    "jackfruit", "Kumquat", "lime", "Mulberry", "nutmeg", "Orange", "peach", "Plum", "apple", "fig"
-};
-static const int g_nWords = (int)(sizeof(g_words) / sizeof(g_words[0]));
-
-static unsigned long g_seed = 12345;
-static int Rand(int n) { g_seed = g_seed * 1103515245UL + 12345UL; return (int)((g_seed >> 16) % (unsigned long)n); }
-
-static void Fill(CWideString* a, int n)
-{
-    for (int i = 0; i < n; ++i) a[i] = CWideString(g_words[Rand(g_nWords)]);
-}
-
-static bool IsSorted(const CWideString* a, int n)
-{
-    for (int i = 1; i < n; ++i) if (Wcsicmp(a[i].GetAsCharArray(), (a[i - 1]).GetAsCharArray()) < 0) return false;
-    return true;
-}
-
-// multiset equality by counting pointer identities against the source table
-static bool SamePointers(const CWideString* a, const CWideString* b, int n)
-{
-    for (int w = 0; w < g_nWords; ++w) {
-        int ca = 0, cb = 0;
-        for (int i = 0; i < n; ++i) { if (a[i].PStringData == g_words[w]) ++ca; if (b[i].PStringData == g_words[w]) ++cb; }
-        if (ca != cb) return false;
-    }
-    return true;
-}
+extern "C" const wchar_t* __fastcall StubText(const String* s) { char t[10]; sprintf(t, "%d ", (int)(s - g_strings)); Log(t); return s->Text; }
+#pragma comment(linker, "/alternatename:?GetAsCharArray@CWideString@@QBEPBGXZ=@StubText@4")
+extern "C" const String* __fastcall Function(const String* a, const String* b, const String* c, unsigned long compare);
+#pragma comment(linker, "/alternatename:@Function@16=??$__median@VCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z")
 int main()
 {
-    // every permutation of three distinct (case-insensitively ordered) strings yields the middle one
-    CWideString lo("apple"), mid("Banana"), hi("CHERRY");
-    const CWideString* p[3] = { &lo, &mid, &hi };
-    int perm[6][3] = { {0,1,2}, {0,2,1}, {1,0,2}, {1,2,0}, {2,0,1}, {2,1,0} };
-    TCompare comp;
-    for (int i = 0; i < 6; ++i) {
-        const CWideString& r = __median(*p[perm[i][0]], *p[perm[i][1]], *p[perm[i][2]], comp);
-        if (&r != &mid) { std::printf("00496ee0_TEST FAIL\n"); return 1; }
+    for (int run = 0; run < 125; ++run) {
+        int which[3] = { run % 5, run / 5 % 5, run / 25 }, rank[3]; char calls[40], want[40]; for (int i = 0; i < 3; ++i) { g_strings[i].Text = g_texts[which[i]]; rank[i] = g_ranks[which[i]]; }
+        int chosen = Model(rank, calls), n = 0; for (const char* p = calls; *p; p += 4) { want[n++] = p[2]; want[n++] = ' '; want[n++] = p[0]; want[n++] = ' '; } want[n] = 0; g_log[0] = 0;
+        setjmp(g_before); const String* result = Function(&g_strings[0], &g_strings[1], &g_strings[2], 0x77A55A77); setjmp(g_after); if (!Kept()) Log("registers ");
+        if (strcmp(g_log, want) || result != &g_strings[chosen]) { ++g_fails; printf("run %d: %s, chosen %d\n", run, g_log, (int)(result - g_strings)); }
     }
-    // ties: a == b case-insensitively -> !(a<b), a<c -> a
-    CWideString a("Fig"), b("fig"), c("zzz");
-    const CWideString& r2 = __median(a, b, c, comp);
-    if (&r2 != &a) { std::printf("00496ee0_TEST FAIL\n"); return 1; }
-    std::printf("00496ee0_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "00496ee0_TEST FAIL\n" : "00496ee0_TEST PASS\n"); return g_fails ? 1 : 0;
 }

@@ -1,38 +1,18 @@
-// std::pair<CCharString,CSymbolMap::CSymbolInfo>::~pair() -- destroy a symbol-map entry: the info's entry name and group name, then the key string
-// Leaf: ??1?$pair@VCCharString
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004B86B0, length 31 bytes, `jmp` tail; no call or address references (an
-// unreferenced COMDAT; 0x004B86B0 and 0x006FB460 are the same destructor emitted in two TUs). The manifest label
-// (_Dest_val<allocator<pair<CCharString,CSymbolMap::CSymbolInfo>>>) names the right element type.
-// Layout: Ego_r.pdb CSymbolMap::CSymbolInfo (0xc) = CCharString GroupName +0, CCharString EntryName +4, long Val +8; the pair
-// is 0x10 (key +0, info +4).
-// Callees: CCharString::~CCharString @ 0x0099EAE0 (x3).
-// Shape: the implicit pair destructor emitted through a qualified explicit destructor call; the inlined ~CSymbolInfo keeps
-// `&second` in edi (EntryName at [edi+4], GroupName at [edi]), the key string is the tail `jmp`.
-class CCharString {
-public:
-    void* PStringData;
-    ~CCharString();                                          // 0x0099EAE0
-};
+// std::_Destroy<pair<CCharString, NQuestManager::CRuntimeQuestPersistence::CPersistInfo> >(pair*) -- STLport stl/_construct.h: the destructor of the pair, expanded
+// Leaf: ??$_Destroy@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004B86B0, 31 bytes, fastcall; no caller and no stored address in Fable.exe.
+// Name: FableWin.pdb, quest_manager.obj, which has the pair too. The destructor of the pair is 0x004B6A80, with the same bytes; this one stands behind it, among the STLport helpers of
+//   quest_manager.obj, where VC7.1 writes std::_Destroy. It was named as the destructor of pair<CCharString, CSymbolMap::CSymbolInfo> before, a pair that quest_manager.obj does not have.
+// Callee: CCharString::~CCharString 0x0099EAE0, the third time by `jmp`.
+#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
+#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS
+#include "engine/CScriptInfo.h"
+#include "engine/CScriptInfoManager.h"
+#include "engine/CQuestManager.h"
 
-class CSymbolMap {
-public:
-    class CSymbolInfo { public:                                     // 0xc bytes
-        CCharString GroupName;                               // +0x00
-        CCharString EntryName;                               // +0x04
-        long        Val;                                     // +0x08
-    };
-};
+typedef std::pair<CCharString, NQuestManager::CRuntimeQuestPersistence::CPersistInfo> TPersistEntry;
 
-namespace std {
-template<class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-};
-}
-
-typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> TSymbolEntry;
-
-void DestroySymbolEntry(TSymbolEntry* entry)                 // emits the implicit destructor; not part of the retail body
-{
-    entry->TSymbolEntry::~TSymbolEntry();
-}
+template void __fastcall std::_Destroy<TPersistEntry>(TPersistEntry*);

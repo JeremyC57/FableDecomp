@@ -1,6 +1,6 @@
 // std::__introsort_loop(CWideString*, CWideString*, CWideString*, int, NGameComponentHelpers::CCaseInsensitiveStringCompare) -- STLport introsort loop over wide strings ordered case-insensitively: median-of-three partition and recurse on the right part until 16 or fewer remain, falling back to partial_sort when the depth limit runs out
 // Flags: /Gr
-// Leaf: __introsort_loop
+// Leaf: ?__introsort_loop@@YIXPAVCWideString@@00HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00497740, 142 bytes, `ret 0Ch` (__fastcall: first in ecx -> ebx, last in edx
 //   -> edi, then the value-type tag pointer, the depth limit and the empty comparator on the stack; the comparator in ebp).
 // Callees: 0x00496EE0 __median, 0x0099B720 CWideString copy ctor (the by-value pivot `_Tp(__median(...))` built in the
@@ -30,7 +30,10 @@ class CCaseInsensitiveStringCompare { public:
 
 typedef NGameComponentHelpers::CCaseInsensitiveStringCompare TCompare;
 
-const CWideString& __fastcall __median(const CWideString& a, const CWideString& b, const CWideString& c, TCompare comp);  // 0x00496EE0
+namespace std {
+template <class _Tp, class _Compare>
+const _Tp& __fastcall __median(const _Tp& a, const _Tp& b, const _Tp& c, _Compare comp);  // 0x00496EE0
+}
 CWideString* __fastcall __unguarded_partition(CWideString* first, CWideString* last, CWideString pivot, TCompare comp);  // 0x00497200
 void __fastcall __partial_sort(CWideString* first, CWideString* middle, CWideString* last, CWideString*, TCompare comp);  // 0x00497620
 
@@ -49,7 +52,7 @@ void __fastcall __introsort_loop(CWideString* first, CWideString* last, CWideStr
         --depth_limit;
         CWideString* cut =
             __unguarded_partition(first, last,
-                                  CWideString(__median(*first,
+                                  CWideString(std::__median(*first,
                                                        *(first + (last - first) / 2),
                                                        *(last - 1), comp)),
                                   comp);

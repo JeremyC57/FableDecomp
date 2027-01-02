@@ -1,0 +1,6 @@
+SELECTION_CHANGE 00496ee0 NODUPLICATES -> ANY NOT STATED (template) ??$__median@VCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+SELECTION_CHANGE 00623c10 NODUPLICATES -> ANY NOT STATED (template) ??$__median@VCTestQuest@@VCTestQuestNameCompare@@@std@@YIABVCTestQuest@@ABV1@00VCTestQuestNameCompare@@@Z
+SELECTION_CHANGE 00765cc0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CObjectAugmentationSoundSet@@QAE@XZ
+SELECTION_CHANGE 007688e0 NODUPLICATES -> ANY NOT STATED (template) ??$__default_constructed_aux@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@ABU__false_type@0@@Z
+SELECTION_CHANGE 00768fa0 NODUPLICATES -> ANY NOT STATED (template) ??$__default_constructed@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@@Z
+SELECTION_CHANGE summary: 12 rows measured, 7 unchanged, 5 changed, 0 not measured
