@@ -1,0 +1,7 @@
+strong functions that stand in more than one unit, library rows 0x00C89B00 to 0x00CA4FFF; objects: kit rows from the builder (head and new), the other units compiled at the head
+before 337 rows 248 units; double 14 functions in 28 units; units without an object 0 []
+   {'@ov_time_total@8': ['00c8bb20', '00c8b880', '00c8b9d0'], '@ogg_stream_reset@4': ['00c8d970', '00c8d9c0'], '@vorbis_comment_query@12': ['00c8dd30', '00c8dd90', '00c8de50'], '@vorbis_comment_query_count@8': ['00c8dd30', '00c8dd90', '00c8de50'], '@vorbis_analysis_init@8': ['00c8f200', '00c8f5f0', '00c8ff00'], '@vorbis_synthesis_init@8': ['00c8f200', '00c8f5f0', '00c8ff00'], '@todB_caller@8': ['00c90d40', '00c9dd40', '00c9ef70'], '@unitnorm@4': ['00c92640', '00c94810'], '@_vp_noisemask@12': ['00c931d0', '00c93c40'], '@dipole_hypot@8': ['00c94310', '00c94490'], '@round_hypot@8': ['00c943f0', '00c94490'], '@_ilog@4': ['00c94ee0', '00c95580'], '@vorbis_book_decodevs_add@16': ['00c96450', '00c965c0'], '@icount@4': ['00c9fe80', '00c9fea0', '00c9ff80']}
+   needed, nobody offers: {}
+after 337 rows 221 units; double 2 functions in 2 units; units without an object 0 []
+   {'@vorbis_book_init_decode@8': ['00c94ee0', '00c95580'], '@_ilog@4': ['00c94ee0', '00c95580']}
+   needed, nobody offers: {}
