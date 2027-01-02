@@ -15,6 +15,9 @@
 //   .?AV?$CIntelligentPointer@$$CBVCThing@@@@ (RTTI type descriptor read from Fable.exe), the header's CIntelligentPointer<const CThing>, not the
 //   CThingCreatureBase the old model named. The base ctor 0x00861E00 now binds ??0CModeStandBase@@QAE@AAVCThing@@@Z (both PDBs; was
 //   ??0CModeBase_00861e00@@QAE@PAVCThing@@@Z).
+// Unit: the destructor 0x008AC4D0 is a thin row of this file. FableWin.pdb has both in game_script_interface_actions.obj: the constructor with its line (creature_modes.hpp 957), the destructor without any.
+//   The destructor is the compiler's, so the class does not declare one.
+#define FABLE_RETAIL_NCREATUREMODE_CMODESCREAMERSUPERATTACK_IMPLICIT_DTOR
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
 #define FABLE_RETAIL_CDEFSTRINGTABLE

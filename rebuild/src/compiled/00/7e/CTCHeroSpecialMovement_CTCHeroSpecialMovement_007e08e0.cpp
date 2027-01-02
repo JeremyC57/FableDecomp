@@ -6,32 +6,38 @@
 // Callees: the base constructor @ 0x00686800 (the owner; the manifest label "CEngineSubPrimitive2DClockSprite" is propagated). Vtable 0x0126FE3C = CTCHeroSpecialMovement
 // (rtti-vtables.tsv). Shape: the zero register serves the two bytes and two words, the vtable store is scheduled between the +0x14 and +0x18 stores. The chunk
 // label "CEnginePrimitiveManagerParticleGroup" is propagated.
-
+// Unit: the destructor 0x007E0B20 is a thin row of this file. FableWin.pdb has both in tc_hero_special_movement.obj: the constructor with its lines (tc_hero_special_movement.cpp 18 and 19), the destructor without any.
+//   The destructor is the compiler's, so the class does not declare one.
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-class CCharString; enum ETCInterfaceType;
-struct SZeroWord_007e08e0 { long m_value; SZeroWord_007e08e0() : m_value(0) { } };
+#include "engine/CTCBase.h"                                 // CTCBase : CBaseClassNonCopyable (vtable 0x0125BE0C)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"                             // CDefPointer<T> over CDefPointeeBase
 
-class CTCHeroSpecialMovement : public CTCBase {
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+class CHeroSpecialMovementDef;                              // RTTI : CDefClassBase (Ego_r 0x38 bytes)
+
+class CTCHeroSpecialMovement : public CTCBase {             // vtable 0x0126FE3C
 public:
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
+    CTCHeroSpecialMovement(CThing& thing);                  // ??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z
     virtual void OnCreate();
     virtual bool HasFrameUpdate() const;
     virtual void FrameUpdate();
- public: // vtable 0x0126FE3C
-    bool  m_active;                                // +0x0c
-    bool  m_pending;                               // +0x0d
-    unsigned char _pad0e[6];
-    long  m_target;                                // +0x14
-    SZeroWord_007e08e0 m_timer;                    // +0x18 (a member object: its inline constructor runs after the vtable store)
-    CTCHeroSpecialMovement(CThing& owner);
-    public: virtual ~CTCHeroSpecialMovement();   // its own function in retail
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    bool IsSprinting() const;
+    bool IsRunning() const;
+    void SetSprinting(bool sprinting);
+    void SetRunning(bool running);
+    bool IsAvailableForSprint() const;
+    float GetSprintTimerPercentage() const;
+    bool                                    Sprinting;               // +0x0C
+    bool                                    Running;                 // +0x0D
+    float                                   SprintFramesRemaining;   // +0x10
+    long                                    RunTimer;                // +0x14
+    CDefPointer<const CHeroSpecialMovementDef> PHeroSpecialMovementDef; // +0x18
 };
+FABLE_STATIC_ASSERT(sizeof(CTCHeroSpecialMovement) == 0x1c);
 
-CTCHeroSpecialMovement::CTCHeroSpecialMovement(CThing& owner)
-    : CTCBase(owner)
-    , m_active(false), m_pending(false), m_target(0), m_timer()
+CTCHeroSpecialMovement::CTCHeroSpecialMovement(CThing& thing)
+    : CTCBase(thing), Sprinting(false), Running(false), RunTimer(0)
 {
 }

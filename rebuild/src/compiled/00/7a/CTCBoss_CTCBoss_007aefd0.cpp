@@ -15,6 +15,10 @@
 // currentBossPhase +0x18, NextWeapon +0x1C, BCountStrikes +0x20, EnablePhaseChanges +0x21, PhaseStartPos +0x22 (unaligned, so
 // C3DVector is declared packed), HelperCreatures +0x30, Effects +0x3C; retail CThing: bitset +0x20, map +0x44, base def +0x70,
 // Dead +0x91.
+// Unit: the destructor 0x007AFF70 is a thin row of this file. FableWin.pdb has both in tc_boss.obj: the constructor with its lines (tc_boss.cpp 24 to 35), the destructor without any.
+//   The destructor is the compiler's, so the class does not declare one.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 #include "fable_compiler.h"
@@ -36,86 +40,18 @@ public:
     CDefClassBase* PBaseDef;                    // +0x70 CDefPointer<CThingBaseDef const> object word
     unsigned char _pad74[0x91 - 0x74];
     unsigned char Flags91;                      // +0x91 bit 0 Dead
-    bool IsDead() const { return (Flags91 & 1) != 0; }
-    void Kill(bool immediately);                // 0x004C9B80
     const C3DVector& GetPos() const;       // 0x004C73D0
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
 };
-class CThingPlayerCreature : public CThing { };
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    void* m_pItem;
-    CThing* GetPItem() const;                   // 0x00A01B50
-};
-inline bool IsThingAlive(const CBaseIntelligentPointer& p) { return p.GetPItem() && !p.GetPItem()->IsDead(); }
-template <class T> struct SRetailAllocProxy {   // STLport _STLP_alloc_proxy: the end-of-storage pointer
-    T* _M_data;
-    SRetailAllocProxy(T* data) : _M_data(data) {}
-};
-template <class T> struct CRetailVector {       // STLport vector (12 bytes): _Vector_base start / finish + the alloc proxy
-    T* _M_start;
-    T* _M_finish;
-    SRetailAllocProxy<T> _M_end_of_storage;
-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    T* begin() const { return _M_start; }
-    unsigned int size() const { return _M_finish - _M_start; }
-    T& operator[](unsigned int n) const { return *(begin() + n); }
-};
-class CBossDef;
-class CPlayer { public:
-    CThingPlayerCreature* GetPControlledCreature() const;                     // 0x00487DC0 (CPlayer::GetPControlledCreature)
-};
-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
-//   GetMainPlayerNumber 0x00449700).
-#include "engine/CPlayerManager.h"
-template <class T> class CDefPointer { public:
-    T* Data;
-    CDefPointer() : Data(0) {}
-};
-// Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x007AFA90 ??$GetSubDef@VCBossDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBossDef@@@@@Z (was ?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBossDef@@@@@Z)
-class CDefClassBase { public:
-    template <class T1> bool GetSubDef(CDefPointer<T1 const>*) const;    // 0x007AFA90 (catalog: a byte-twin instantiation)
-};
-
-class CTCEntityEvents;
-class CTCBoss : public CTCBase {   // vtable 0x0126D494
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
-    virtual bool HasFrameUpdate() const;
-    virtual void FrameUpdate();
-public:
-    CDefPointer<const CBossDef> PBossDef;       // +0x0c
-    long GenericCounter;                        // +0x10
-    long StrikesSinceHit;                       // +0x14
-    long currentBossPhase;                      // +0x18
-    long NextWeapon;                            // +0x1c
-    bool BCountStrikes;                         // +0x20
-    bool EnablePhaseChanges;                    // +0x21
-    C3DVector PhaseStartPos;                    // +0x22
-    CRetailVector<CBaseIntelligentPointer> HelperCreatures;   // +0x30 vector<CIntelligentPointer<CThingAICreature>>
-    CRetailVector<CBaseIntelligentPointer> Effects;           // +0x3c vector<CIntelligentPointer<CThing>>
-    CTCBoss(CThing& owner);
-    virtual ~CTCBoss();
-    void ClearEffects();
-};
-
+class CThingAICreature;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefClassBase.h"
+// The class is engine/CTCBoss.h's, with the real def pointer and the two vectors of CIntelligentPointer, so that the compiler writes the destructor.
+#define FABLE_RETAIL_MAZE_FIXTURE_PASS27   // declares the constructor
+#define FABLE_RETAIL_CTCBOSS_EFFECTS
+#include "engine/CTCBoss.h"
 CTCBoss::CTCBoss(CThing& owner)
     : CTCBase(owner)
 {

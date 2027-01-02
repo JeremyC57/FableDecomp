@@ -1,0 +1,7 @@
+??0?$CCountedPointer@VCDiskFileWin32@@@@QAE@XZ
+??0?$CCountedPointer@VCThreadedFile@@@@QAE@XZ
+??0?$_Rb_tree@VCCharString@@U?$pair@VCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$less@VCCharString@@@3@@std@@QAE@XZ
+??0?$_Rb_tree_base@U?$pair@VCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@QAE@XZ
+??0?$map@VCCharString@@VCContainedBank@NBankFileManager@@U?$less@VCCharString@@@std@@@std@@QAE@XZ
+?_M_empty_initialize@?$_Rb_tree@VCCharString@@U?$pair@VCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$less@VCCharString@@@3@@std@@AAEXXZ
+?allocate@?$_Rb_tree_base@U?$pair@VCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@SAPAU?$_Rb_tree_node@U?$pair@VCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@I@Z

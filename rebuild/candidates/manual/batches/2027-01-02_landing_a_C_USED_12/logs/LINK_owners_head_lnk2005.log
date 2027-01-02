@@ -1,0 +1,12 @@
+007aff70.obj : error LNK2005: "public: __thiscall CTCBoss::CTCBoss(class CThing &)" (??0CTCBoss@@QAE@AAVCThing@@@Z) already defined in 007aefd0.obj
+007e0b20.obj : error LNK2005: "public: __thiscall CTCHeroSpecialMovement::CTCHeroSpecialMovement(class CThing &)" (??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z) already defined in 007e08e0.obj
+008ac4d0.obj : error LNK2005: "public: __thiscall NCreatureMode::CModeScreamerSuperAttack::CModeScreamerSuperAttack(class CThing &,class CThing const &)" (??0CModeScreamerSuperAttack@NCreatureMode@@QAE@AAVCThing@@ABV2@@Z) already defined in 008ac3f0.obj
+009ac7c0.obj : error LNK2005: "public: __thiscall NBankFileManager::CRetailBank::CRetailBank(void)" (??0CRetailBank@NBankFileManager@@QAE@XZ) already defined in 009ac4d0.obj
+00a628d0.obj : error LNK2005: "public: __thiscall CShaderBankEntry::CShaderBankEntry(unsigned long,unsigned long,class CShaderDataBank *)" (??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z) already defined in 00a62120.obj
+00b36ec0.obj : error LNK2005: "public: __thiscall CEnginePrimitiveRendererSharedData::CEnginePrimitiveRendererSharedData(void)" (??0CEnginePrimitiveRendererSharedData@@QAE@XZ) already defined in 00b36ce0.obj
+007aff50.obj : error LNK2005: "public: __thiscall CTCBoss::CTCBoss(class CThing &)" (??0CTCBoss@@QAE@AAVCThing@@@Z) already defined in 007aefd0.obj
+007e0b00.obj : error LNK2005: "public: __thiscall CTCHeroSpecialMovement::CTCHeroSpecialMovement(class CThing &)" (??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z) already defined in 007e08e0.obj
+008ac4b0.obj : error LNK2005: "public: __thiscall NCreatureMode::CModeScreamerSuperAttack::CModeScreamerSuperAttack(class CThing &,class CThing const &)" (??0CModeScreamerSuperAttack@NCreatureMode@@QAE@AAVCThing@@ABV2@@Z) already defined in 008ac3f0.obj
+009ac7a0.obj : error LNK2005: "public: __thiscall NBankFileManager::CRetailBank::CRetailBank(void)" (??0CRetailBank@NBankFileManager@@QAE@XZ) already defined in 009ac4d0.obj
+00a628b0.obj : error LNK2005: "public: __thiscall CShaderBankEntry::CShaderBankEntry(unsigned long,unsigned long,class CShaderDataBank *)" (??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z) already defined in 00a62120.obj
+00b37410.obj : error LNK2005: "public: __thiscall CEnginePrimitiveRendererSharedData::CEnginePrimitiveRendererSharedData(void)" (??0CEnginePrimitiveRendererSharedData@@QAE@XZ) already defined in 00b36ce0.obj

@@ -1,0 +1,6 @@
+# leaf ??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCHeroSpecialMovementDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	007e0980	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCHeroSpecialMovementDef@@@@QAEXXZ
+EQ	EQ	007e09e0	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCHeroSpecialMovementDef@@@@QAE@XZ
+EQ	EQ	007e0b00	b,c	pickany	30	30	n	y	??_GCTCHeroSpecialMovement@@UAEPAXI@Z
+EQ	EQ	007e0b20	a2,b	pickany	35	35	n	y	??1CTCHeroSpecialMovement@@UAE@XZ

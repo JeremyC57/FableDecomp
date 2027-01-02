@@ -25,6 +25,8 @@
 //   bound a CMemoryDataInputStream dtor spelling at 0x00993B10) are replaced by the shared engine/CDataInputStream.h /
 //   engine/CMemoryDataInputStream.h classes, whose compiler-generated destructor calls ~CDataStream 0x00993B10 directly
 //   (??1CDataStream@@UAE@XZ, Ego_r.pdb 0x00AFBBB0 + FableWin.pdb 0x03080440; engine/CDataInputStream.h retry11a note).
+// Unit: the destructor 0x00A628D0 is a thin row of this file. FableWin.pdb has both in lib_shader_data_bank.obj: the constructor with its lines (lib_shader_data_bank.cpp 524 to 546), the destructor without any.
+//   The destructor is the compiler's, so the class does not declare one.
 #define FABLE_RETAIL_CCHARSTRING   // same body as the landed vector::_M_insert_overflow 0x00433530
 #define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE   // same body as the landed vector::_M_insert_overflow 0x00433530
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // only declared here: vector::resize 0x00464931
@@ -77,7 +79,7 @@ class CShaderBankEntry : public CBaseClassNonCopyable { public:
     CArray<CCharString>    ShaderConstants;                  // +0x14
     CCharString            VSConstantLayout;                 // +0x20
     CShaderBankEntry(unsigned long type, unsigned long index, CShaderDataBank* bank);
-    virtual ~CShaderBankEntry();
+
 };
 
 CShaderBankEntry::CShaderBankEntry(unsigned long type, unsigned long index, CShaderDataBank* bank)

@@ -1,0 +1,44 @@
+addr       parity           behav  name
+007aefd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007aefd0   RELOCATION_MATCH PASS   CTCBoss
+007e0b20   RELOCATION_MATCH PASS   ~CTCHeroSpecialMovement
+00b36ce0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRendererSharedData (engine/CEnginePrimitiveRendererSharedData.h)
+00b36ce0   RELOCATION_MATCH PASS   CEnginePrimitiveRendererSharedData
+007e0b00   RELOCATION_MATCH PASS   `scalar deleting dtor'
+00a628b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  007aefd0 RELOCATION_MATCH CTCBoss::??0CTCBoss@@QAE@AAVCThing@@@Z
+  007e0b20 RELOCATION_MATCH CTCHeroSpecialMovement::??1CTCHeroSpecialMovement@@UAE@XZ
+  00b36ce0 RELOCATION_MATCH CEnginePrimitiveRendererSharedData::??0CEnginePrimitiveRendererSharedData@@QAE@XZ
+  007e0b00 RELOCATION_MATCH CTCHeroSpecialMovement::??_GCTCHeroSpecialMovement@@UAEPAXI@Z
+  00a628b0 RELOCATION_MATCH CShaderBankEntry::??_GCShaderBankEntry@@UAEPAXI@Z
+addr       parity           behav  name
+007aff70   RELOCATION_MATCH PASS   ~CTCBoss
+009ac4d0   RELOCATION_MATCH PASS   CRetailBank
+00b36ec0   RELOCATION_MATCH PASS   ~CEnginePrimitiveRendererSharedData
+009ac7a0   RELOCATION_MATCH PASS   `scalar deleting dtor'
+00a628d0   RELOCATION_MATCH PASS   ~CShaderBankEntry
+
+WINS: 5
+  007aff70 RELOCATION_MATCH CTCBoss::??1CTCBoss@@UAE@XZ
+  009ac4d0 RELOCATION_MATCH NBankFileManager::CRetailBank::??0CRetailBank@NBankFileManager@@QAE@XZ
+  00b36ec0 RELOCATION_MATCH CEnginePrimitiveRendererSharedData::??1CEnginePrimitiveRendererSharedData@@UAE@XZ
+  009ac7a0 RELOCATION_MATCH NBankFileManager::CRetailBank::??_GCRetailBank@NBankFileManager@@UAEPAXI@Z
+  00a628d0 RELOCATION_MATCH CShaderBankEntry::??1CShaderBankEntry@@UAE@XZ
+addr       parity           behav  name
+007e08e0   WARN SHARED_HEADER_AVAILABLE CTCHeroSpecialMovement (engine/CTCHeroSpecialMovement.h)
+007e08e0   RELOCATION_MATCH PASS   CTCHeroSpecialMovement
+00a62120   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a62120   WARN SHARED_HEADER_AVAILABLE CShaderDataBank (engine/CShaderDataBank.h)
+00a62120   RELOCATION_MATCH PASS   CShaderBankEntry
+007aff50   RELOCATION_MATCH PASS   `scalar deleting dtor'
+009ac7c0   RELOCATION_MATCH PASS   ~CRetailBank
+00b37410   RELOCATION_MATCH PASS   `scalar deleting dtor'
+
+WINS: 5
+  007e08e0 RELOCATION_MATCH CTCHeroSpecialMovement::??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z
+  00a62120 RELOCATION_MATCH CShaderBankEntry::??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z
+  007aff50 RELOCATION_MATCH CTCBoss::??_GCTCBoss@@UAEPAXI@Z
+  009ac7c0 RELOCATION_MATCH NBankFileManager::CRetailBank::??1CRetailBank@NBankFileManager@@UAE@XZ
+  00b37410 RELOCATION_MATCH CEnginePrimitiveRendererSharedData::??_GCEnginePrimitiveRendererSharedData@@UAEPAXI@Z

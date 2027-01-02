@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_CTCHeroSpecialMovement_007e08e0.cpp: 5 declarations added to the local model of CTCHeroSpecialMovement, which has a shared header
+NOTE	rebuild/src/compiled/00/b3/CEnginePrimitiveRendererSharedData_CEnginePrimitiveRendererSharedData_00b36ce0.cpp: 25 declarations added to the local model of CEnginePrimitiveRendererSharedData, which has a shared header

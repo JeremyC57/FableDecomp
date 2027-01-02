@@ -1,0 +1,29 @@
+addr       parity           behav  name
+008ac3f0   RELOCATION_MATCH PASS   CModeScreamerSuperAttack
+00a628d0   RELOCATION_MATCH PASS   ~CShaderBankEntry
+008ac4b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b37410   RELOCATION_MATCH PASS   `scalar deleting dtor'
+
+WINS: 4
+  008ac3f0 RELOCATION_MATCH NCreatureMode::CModeScreamerSuperAttack::??0CModeScreamerSuperAttack@NCreatureMode@@QAE@AAVCThing@@ABV2@@Z
+  00a628d0 RELOCATION_MATCH CShaderBankEntry::??1CShaderBankEntry@@UAE@XZ
+  008ac4b0 RELOCATION_MATCH NCreatureMode::CModeScreamerSuperAttack::??_GCModeScreamerSuperAttack@NCreatureMode@@UAEPAXI@Z
+  00b37410 RELOCATION_MATCH CEnginePrimitiveRendererSharedData::??_GCEnginePrimitiveRendererSharedData@@UAEPAXI@Z
+addr       parity           behav  name
+008ac4d0   RELOCATION_MATCH PASS   ~CModeScreamerSuperAttack
+007aff50   RELOCATION_MATCH PASS   `scalar deleting dtor'
+009ac7a0   RELOCATION_MATCH PASS   `scalar deleting dtor'
+
+WINS: 3
+  008ac4d0 RELOCATION_MATCH NCreatureMode::CModeScreamerSuperAttack::??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ
+  007aff50 RELOCATION_MATCH CTCBoss::??_GCTCBoss@@UAEPAXI@Z
+  009ac7a0 RELOCATION_MATCH NBankFileManager::CRetailBank::??_GCRetailBank@NBankFileManager@@UAEPAXI@Z
+addr       parity           behav  name
+009ac7c0   RELOCATION_MATCH PASS   ~CRetailBank
+007e0b00   RELOCATION_MATCH PASS   `scalar deleting dtor'
+00a628b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  009ac7c0 RELOCATION_MATCH NBankFileManager::CRetailBank::??1CRetailBank@NBankFileManager@@UAE@XZ
+  007e0b00 RELOCATION_MATCH CTCHeroSpecialMovement::??_GCTCHeroSpecialMovement@@UAEPAXI@Z
+  00a628b0 RELOCATION_MATCH CShaderBankEntry::??_GCShaderBankEntry@@UAEPAXI@Z
