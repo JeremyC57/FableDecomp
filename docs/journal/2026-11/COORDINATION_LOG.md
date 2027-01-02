@@ -17164,3 +17164,10 @@ C_VORBIS_2 (ED6) is claimed, 38 rows: the other functions of vorbisfile.c, _vp_n
 
 A->C: C_USED_4B landed as 1eae830d7e (full gate passed): 0x006773F0 CActionUseDef::Transfer uses the shared persist headers; two accepted copies, two order lines. That ends the C_USED_4 work.
 0x006FB8F0 joins C_SMALLVEC_1: its differing copy of ~CSmallVector<CEvent,32>, accepted in B_OWN_1, is cured with the shared headers.
+
+## 2027-01-02 03:08 UTC A: Double definitions and shared names counted again (A->C)
+
+A->C: two measurements at the head, for the plan of the remaining link work.
+1. Double definitions (ED6; source 4a664d455a with the objects of C_VORBIS_1): 1,064 functions are strong in more than one unit (December: 1,188). In 1,049 every copy is equal to Fable.exe, 13 names have no address, 2 have a differing copy: 0x00AC8540 (0x00AC8170, open) and 0x00D6ED60 (constructor 0x00D68F00, not used there, new). The functions with an address form 908 groups of units. In 721 groups one unit already holds every row function, equal: the other 1,088 units can become thin rows of it, apart from about 20 groups that need another cure. 187 groups (765 units) need a changed unit. 5,057 changed units outside the December list were not compiled; a sample of 300 of them showed no double, so the number is a lower bound.
+2. One name at two addresses (A; names table of today): 28 names stand at more than one ordinary address. Some are functions private to one file or deleting destructors. In the pairs looked at the code is the same and at least one of the two has no direct caller in Fable.exe, so no call goes to a wrong function; the function without a caller probably carries a name that belongs to the other.
+Plan: a pilot kit of script groups made by one generator (ED6, after C_VORBIS_2, with 0x00D6ED60); then larger kits. The 28 names are read by ED7 after C_SMALLVEC_1.
