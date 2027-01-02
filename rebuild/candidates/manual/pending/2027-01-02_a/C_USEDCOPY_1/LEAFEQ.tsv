@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00436fb0	?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ	?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ
+004f932c	??4?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEAAV01@ABV01@@Z
+0053cef6	?_M_insert_overflow@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@IAEXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@ABV32@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@IAEXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@ABV32@ABU__false_type@2@I_N@Z
+0066ccc0	??0CRegionMinimap@@QAE@XZ	??0CRegionMinimap@@QAE@XZ
+007d2260	?erase@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEPAVCShoveHaPennyRegionDef@@PAV3@0@Z	?erase@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEPAVCShoveHaPennyRegionDef@@PAV3@0@Z
+00a148d0	??0CAsyncLoadingMemoryPool@@QAE@XZ	??0CAsyncLoadingMemoryPool@@QAE@XZ
+00b67ec0	?AddFrameForegroundTexturesUsed@CEngineLandscapeRenderer@@QAEXPBGJM@Z	?AddFrameForegroundTexturesUsed@CEngineLandscapeRenderer@@QAEXPBGJM@Z
+00df5c90	??0CQ_TraderConflictEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CQ_TraderConflictEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

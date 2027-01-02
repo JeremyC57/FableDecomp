@@ -1,0 +1,37 @@
+0066ccc0	0041c9c0	head: DIFFERS: bytes	kit: equal to Fable.exe	used 0	??_GCSurface@@UAEPAXI@Z
+00a148d0	00a14b40	head: DIFFERS: bytes	kit: equal to Fable.exe	used 0	??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z
+00df5c90	00cdd160	head: not there	kit: equal to Fable.exe	used 0	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00df5c90	008ac5a0	head: not there	kit: equal to Fable.exe	used 0	??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z
+00df5c90	00cd4450	head: not there	kit: equal to Fable.exe	used 0	??0CTimer@@QAE@XZ
+00df5c90	00cdd250	head: not there	kit: equal to Fable.exe	used 0	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z
+00df5c90	00dfa080	head: DIFFERS: bytes	kit: equal to Fable.exe	used 0	??_GCQ_TraderConflictEvilScript@NScript@@UAEPAXI@Z
+00df5c90	00dfa020	head: not there	kit: equal to Fable.exe	used 0	?Alloc@CQ_TraderConflictEvilScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00436fb0	00436d30	head: equal to Fable.exe	kit: equal to Fable.exe	used 0	??0CEngineManager@@QAE@XZ
+00436fb0	00436900	head: not there	kit: equal to Fable.exe	used 1	??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ
+00436fb0	004360f0	head: equal to Fable.exe	kit: equal to Fable.exe	used 0	??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z
+00436fb0	00437020	head: DIFFERS: bytes	kit: equal to Fable.exe	used 0	??_GCEngineManager@@UAEPAXI@Z
+00436fb0	004361e0	head: equal to Fable.exe	kit: equal to Fable.exe	used 1	?DeleteData@?$CCountedPointer@VCEngineManager@@@@SIXPAX@Z
+00436fb0	004366b0	head: equal to Fable.exe	kit: equal to Fable.exe	used 2	?Reset@?$CCountedPointer@VCEngineManager@@@@QAEXPAVCEngineManager@@@Z
+004f932c	004e41c0	head: equal to Fable.exe	kit: equal to Fable.exe	used 3	??$__destroy_aux@PAVCAttackHistoryCombo@@@std@@YIXPAVCAttackHistoryCombo@@0ABU__false_type@0@@Z
+004f932c	00405c10	head: DIFFERS: bytes	kit: equal to Fable.exe	used 0	??2@YAPAXIPAX@Z
+004f932c	004e1cfc	head: DIFFERS: bytes	kit: equal to Fable.exe	used 2	??_GCAttackHistoryCombo@@QAEPAXI@Z
+0053cef6	0053cca5	head: DIFFERS: bytes	kit: equal to Fable.exe	used 2	??$__uninitialized_copy@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@PAV12@@std@@YIPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@PAV10@00ABU__false_type@0@@Z
+0053cef6	0053ccd0	head: DIFFERS: bytes	kit: equal to Fable.exe	used 1	??$__uninitialized_fill_n@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@IV12@@std@@YIPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@PAV10@IABV10@ABU__false_type@0@@Z
+0053cef6	0053cb9b	head: DIFFERS: bytes	kit: not there	used 4	??0?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@ABV01@@Z
+007d2260	007d14b0	head: DIFFERS: bytes	kit: equal to Fable.exe	used 2	??$__copy@PAVCShoveHaPennyRegionDef@@PAV1@H@std@@YIPAVCShoveHaPennyRegionDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+007d2260	00431f60	head: not there	kit: equal to Fable.exe	used 0	??4CResource@@QAEAAV0@ABV0@@Z
+00b67ec0	00405c10	head: equal to Fable.exe	kit: equal to Fable.exe	used 0	??2@YAPAXIPAX@Z
+00b67ec0	0045bce4	head: not there	kit: equal to Fable.exe	used 0	?_M_clear@?$vector@KV?$allocator@K@std@@@std@@IAEXXZ
+00b67ec0	00464ace	head: DIFFERS: bytes	kit: equal to Fable.exe	used 2	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z
+00b67ec0	00485b18	head: DIFFERS: bytes	kit: DIFFERS: bytes	used 0	?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z
+00b67ec0	00440550	head: equal to Fable.exe	kit: equal to Fable.exe	used 0	?erase@?$vector@MV?$allocator@M@std@@@std@@QAEPAMPAM0@Z
+00b67ec0	005178a0	head: equal to Fable.exe	kit: equal to Fable.exe	used 0	?push_back@?$vector@KV?$allocator@K@std@@@std@@QAEXABK@Z
+00b67ec0	00486189	head: DIFFERS: bytes	kit: DIFFERS: bytes	used 0	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z
+00b67ec0	00442770	head: equal to Fable.exe	kit: equal to Fable.exe	used 0	?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z
+00dfa020	00cdd160	head: equal to Fable.exe	kit: equal to Fable.exe	used 0	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00dfa020	008ac5a0	head: equal to Fable.exe	kit: equal to Fable.exe	used 0	??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z
+00dfa020	00df5c90	head: equal to Fable.exe	kit: equal to Fable.exe	used 0	??0CQ_TraderConflictEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00dfa020	00cd4450	head: equal to Fable.exe	kit: equal to Fable.exe	used 0	??0CTimer@@QAE@XZ
+00dfa020	00cdd250	head: equal to Fable.exe	kit: equal to Fable.exe	used 0	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z
+00dfa020	00dfa080	head: equal to Fable.exe	kit: equal to Fable.exe	used 0	??_GCQ_TraderConflictEvilScript@NScript@@UAEPAXI@Z
+copies are listed; objects read without a copy: 0

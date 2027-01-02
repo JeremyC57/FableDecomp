@@ -1,0 +1,7 @@
+5 landed rows in 5 files, preprocessed with the header of the head and the new one: 0 differ; with a class planted in the header: 5 differ
+depth file (first 1500 lines of 5)
+1	src/compiled/00/df/CEntityScriptBinding_CreateActiveEntityScript_00df99f0.cpp
+1	src/compiled/00/df/CThingSwitch_vectordeletingdestructor_00df9b50.cpp
+1	src/compiled/00/df/CThingSwitch_vectordeletingdestructor_00dfa080.cpp
+1	src/compiled/00/df/NScriptCQTraderConflictEvilScriptCTCBanditFollower_Main_00df80b0.cpp
+1	src/compiled/00/df/NScriptCQTraderConflictEvilScript_Main_00df6010.cpp

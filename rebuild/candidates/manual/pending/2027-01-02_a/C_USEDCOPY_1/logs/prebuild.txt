@@ -1,0 +1,17 @@
+0066ccc0 copies EQ 1  0066ccc0 copies NOADDR 8  
+00a148d0 copies EQ 1  
+00df5c90 copies EQ 6  00df5c90 copies NOADDR 9  
+00436fb0 copies EQ 6  00436fb0 copies NOADDR 34  
+004f932c copies EQ 3  004f932c copies NOADDR 12  
+0053cef6 copies EQ 2  0053cef6 copies NOADDR 5  
+007d2260 copies EQ 2  007d2260 copies NOADDR 9  
+00b67ec0 NEQ	NEQ	00485b18	b,c	pickany	58	30	n	n	?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z
+00b67ec0 NEQ	NEQ	00486189	b,c	pickany	85	53	n	n	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z
+00b67ec0 copies EQ 6  00b67ec0 copies NOADDR 27  00b67ec0 copies NEQ 2  
+00dfa020 copies EQ 6  00dfa020 copies NOADDR 9  
+alignment: 9 rows, 0 differ
+new-self definers (N4_TOOLS3): 1 landed objects outside the kit define 1 of the 5 new selves (orphan cache census)
+strong-definition pre-check: 9 row objects, 33 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 5 new selves (0 homes define no copy, 0 anonymous-namespace), 42 candidate objects read (4 landed compiled, 0 not compilable), 1 define the self: 1 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+strongdef rc 0
