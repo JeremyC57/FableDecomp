@@ -1,0 +1,2 @@
+address	from	to	rule
+0041c260	NODUPLICATES	ANY	inline: lib_graphic_data_bank.hpp lines 718 to 763 in FableWin.pdb, expanded in 0x009FF8D0 and 0x00B2D330; MAY list, main (kit C_NAMES2_1)

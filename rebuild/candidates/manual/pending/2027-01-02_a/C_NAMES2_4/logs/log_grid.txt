@@ -1,0 +1,64 @@
+texture_index/morph_id none bank_index 0 near 0 render 0 map 0 | 1717 bytes, 1324 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 0 near 0 render 0 map 1 | 1723 bytes, 651 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 0 near 0 render 1 map 0 | 1717 bytes, 1324 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 0 near 0 render 1 map 1 | 1723 bytes, 651 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 0 near 1 render 0 map 0 | 1717 bytes, 1324 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 0 near 1 render 0 map 1 | 1723 bytes, 651 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 0 near 1 render 1 map 0 | 1717 bytes, 1324 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 0 near 1 render 1 map 1 | 1723 bytes, 651 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 1 near 0 render 0 map 0 | 1718 bytes, 1340 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 1 near 0 render 0 map 1 | 1723 bytes, 675 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 1 near 0 render 1 map 0 | 1718 bytes, 1340 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 1 near 0 render 1 map 1 | 1723 bytes, 675 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 1 near 1 render 0 map 0 | 1718 bytes, 1340 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 1 near 1 render 0 map 1 | 1723 bytes, 675 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 1 near 1 render 1 map 0 | 1718 bytes, 1340 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id none bank_index 1 near 1 render 1 map 1 | 1723 bytes, 675 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 0 near 0 render 0 map 0 | 1717 bytes, 1262 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 0 near 0 render 0 map 1 | 1712 bytes, 1254 differ at ['0xb2d3f0', '0xb2d3f4', '0xb2d3f | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 0 near 0 render 1 map 0 | 1717 bytes, 1262 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 0 near 0 render 1 map 1 | 1712 bytes, 1254 differ at ['0xb2d3f0', '0xb2d3f4', '0xb2d3f | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 0 near 1 render 0 map 0 | 1717 bytes, 1262 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 0 near 1 render 0 map 1 | 1712 bytes, 1254 differ at ['0xb2d3f0', '0xb2d3f4', '0xb2d3f | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 0 near 1 render 1 map 0 | 1717 bytes, 1262 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 0 near 1 render 1 map 1 | 1712 bytes, 1254 differ at ['0xb2d3f0', '0xb2d3f4', '0xb2d3f | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 1 near 0 render 0 map 0 | 1717 bytes, 754 differ at ['0xb2d332', '0xb2d33c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 1 near 0 render 0 map 1 | 1723 bytes, 0 differ at [] | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 1 near 0 render 1 map 0 | 1717 bytes, 754 differ at ['0xb2d332', '0xb2d33c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 1 near 0 render 1 map 1 | 1723 bytes, 0 differ at [] | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 1 near 1 render 0 map 0 | 1717 bytes, 754 differ at ['0xb2d332', '0xb2d33c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 1 near 1 render 0 map 1 | 1723 bytes, 0 differ at [] | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 1 near 1 render 1 map 0 | 1717 bytes, 754 differ at ['0xb2d332', '0xb2d33c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id both bank_index 1 near 1 render 1 map 1 | 1723 bytes, 0 differ at [] | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 0 near 0 render 0 map 0 | 1717 bytes, 1262 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 0 near 0 render 0 map 1 | 1712 bytes, 1254 differ at ['0xb2d3f0', '0xb2d3f4', '0xb2d3f | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 0 near 0 render 1 map 0 | 1717 bytes, 1262 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 0 near 0 render 1 map 1 | 1712 bytes, 1254 differ at ['0xb2d3f0', '0xb2d3f4', '0xb2d3f | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 0 near 1 render 0 map 0 | 1717 bytes, 1262 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 0 near 1 render 0 map 1 | 1712 bytes, 1254 differ at ['0xb2d3f0', '0xb2d3f4', '0xb2d3f | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 0 near 1 render 1 map 0 | 1717 bytes, 1262 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 0 near 1 render 1 map 1 | 1712 bytes, 1254 differ at ['0xb2d3f0', '0xb2d3f4', '0xb2d3f | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 1 near 0 render 0 map 0 | 1717 bytes, 754 differ at ['0xb2d332', '0xb2d33c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 1 near 0 render 0 map 1 | 1723 bytes, 0 differ at [] | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 1 near 0 render 1 map 0 | 1717 bytes, 754 differ at ['0xb2d332', '0xb2d33c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 1 near 0 render 1 map 1 | 1723 bytes, 0 differ at [] | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 1 near 1 render 0 map 0 | 1717 bytes, 754 differ at ['0xb2d332', '0xb2d33c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 1 near 1 render 0 map 1 | 1723 bytes, 0 differ at [] | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 1 near 1 render 1 map 0 | 1717 bytes, 754 differ at ['0xb2d332', '0xb2d33c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id texture_index bank_index 1 near 1 render 1 map 1 | 1723 bytes, 0 differ at [] | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 0 near 0 render 0 map 0 | 1717 bytes, 1324 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 0 near 0 render 0 map 1 | 1723 bytes, 651 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 0 near 0 render 1 map 0 | 1717 bytes, 1324 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 0 near 0 render 1 map 1 | 1723 bytes, 651 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 0 near 1 render 0 map 0 | 1717 bytes, 1324 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 0 near 1 render 0 map 1 | 1723 bytes, 651 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 0 near 1 render 1 map 0 | 1717 bytes, 1324 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 0 near 1 render 1 map 1 | 1723 bytes, 651 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 1 near 0 render 0 map 0 | 1718 bytes, 1340 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 1 near 0 render 0 map 1 | 1723 bytes, 675 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 1 near 0 render 1 map 0 | 1718 bytes, 1340 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 1 near 0 render 1 map 1 | 1723 bytes, 675 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 1 near 1 render 0 map 0 | 1718 bytes, 1340 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 1 near 1 render 0 map 1 | 1723 bytes, 675 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 1 near 1 render 1 map 0 | 1718 bytes, 1340 differ at ['0xb2d332', '0xb2d33c', '0xb2d39 | GetFrame 567 EQUAL
+texture_index/morph_id morph_id bank_index 1 near 1 render 1 map 1 | 1723 bytes, 675 differ at ['0xb2d398', '0xb2d39c', '0xb2d39f | GetFrame 567 EQUAL

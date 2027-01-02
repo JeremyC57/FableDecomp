@@ -1,0 +1,2 @@
+symbol	reason
+?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z	respell_batch: the text census greps `CGraphicInfoFrame::GetFrame`, which also matches 6 other landed rows and 7 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0041C260

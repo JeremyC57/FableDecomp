@@ -1,0 +1,10 @@
+0041c090   RELOCATION_MATCH PASS   Release
+009ff8d0   RELOCATION_MATCH PASS   GetFrame
+00b2efb0   RELOCATION_MATCH PASS   __destroy_aux
+0041c150   WARN STANDIN_LEAF ?ReleaseData@CGraphicFrame@@AAEXXZ (catalog CGraphicFrame::UnInitialise; names another function)
+0041c150   RELOCATION_MATCH PASS   UnInitialise
+0041c260   RELOCATION_MATCH PASS   GetFrame
+00b2d330   RELOCATION_MATCH PASS   UpdateDiskCacheTexture
+0041c0e0   RELOCATION_MATCH PASS   operator=
+0041c700   RELOCATION_MATCH PASS   ~CGraphicFrame
+strict leaf + headers: 8 / 8 MATCH or RELOCATION_MATCH with PASS

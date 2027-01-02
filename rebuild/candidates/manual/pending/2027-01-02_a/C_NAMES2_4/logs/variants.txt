@@ -1,0 +1,715 @@
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+0	push ebx: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1	push ebp: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+2	push esi: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+4	mov esi, ecx: another register
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+7	mov ecx, dword ptr [esi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+c	push edi: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+15	cmp dword ptr [ecx + 0x1c], ebp: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+19	mov ebx, dword ptr [esp + 0x18]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+23	test byte ptr [esp + 0x1c], 8: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+24	test byte ptr [esp + 0x1c], 8: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+2d	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+30	mov edx, dword ptr [eax + 0x20]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+33	mov eax, dword ptr [edx + 0x194]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+39	cmp dword ptr [ecx + 0x3c], eax: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+3a	jne 0x48: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+3a	jne 0x48: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+3a	jne 0x48: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+3f	movsx ecx, byte ptr [ecx + 0x3a]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+4a	mov edx, dword ptr [esi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+4d	mov dword ptr [edx + 0x3c], eax: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+50	mov eax, dword ptr [esi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+53	mov edi, dword ptr [eax + 0x24]: offset 4 higher
+0041c260	PASS	?GetFrame@CGraphicInfoFrame@@QBE_N	+56	add eax, 0x20: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+59	je 0x8c: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+59	je 0x8c: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+59	je 0x8c: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+5d	mov eax, dword ptr [edi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+60	je 0x8c: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+60	je 0x8c: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+60	je 0x8c: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+64	mov ecx, dword ptr [edi + 0x18]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+67	cmp ecx, dword ptr [eax + 0x2c]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+68	je 0x8c: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+68	je 0x8c: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+68	je 0x8c: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+6b	mov ecx, edi: another register
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+73	mov eax, dword ptr [edi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+76	lea edx, [eax + 4]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+79	mov eax, dword ptr [eax + 0x10]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+7a	push edx: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+7b	push eax: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+7d	mov ecx, edi: another register
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+85	mov ecx, dword ptr [edi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+88	mov edx, dword ptr [ecx + 0x2c]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+8b	mov dword ptr [edi + 0x18], edx: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+8e	mov edi, dword ptr [esi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+92	movsx eax, byte ptr [edi + 0x38]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+95	ja 0xc8: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+95	ja 0xc8: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+95	ja 0xc8: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+99	mov eax, dword ptr [edi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+9c	je 0xc8: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+9c	je 0xc8: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+9c	je 0xc8: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+a0	mov ecx, dword ptr [edi + 0x18]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+a3	cmp ecx, dword ptr [eax + 0x2c]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+a4	je 0xc8: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+a4	je 0xc8: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+a4	je 0xc8: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+a7	mov ecx, edi: another register
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+af	mov eax, dword ptr [edi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+b2	lea edx, [eax + 4]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+b5	mov eax, dword ptr [eax + 0x10]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+b6	push edx: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+b7	push eax: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+b9	mov ecx, edi: another register
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+c1	mov ecx, dword ptr [edi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+c4	mov edx, dword ptr [ecx + 0x2c]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+c7	mov dword ptr [edi + 0x18], edx: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+ca	mov eax, dword ptr [esi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+ce	movsx ecx, byte ptr [eax + 0x3a]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+d1	jbe 0xd6: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+d1	jbe 0xd6: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+d1	jbe 0xd6: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+d5	mov byte ptr [eax + 0x3a], bl: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+d8	mov edi, dword ptr [esi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+dc	movsx edx, byte ptr [edi + 0x38]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+df	jae 0x119: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+df	jae 0x119: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+df	jae 0x119: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+e4	mov eax, dword ptr [esp + 0x1c]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+e5	push eax: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+e6	push ebx: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+e8	mov ecx, edi: another register
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+f1	test byte ptr [esp + 0x1c], 0x10: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+f2	test byte ptr [esp + 0x1c], 0x10: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+fb	mov ecx, dword ptr [esi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+fe	cmp dword ptr [ecx + 0x30], ebp: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+108	mov eax, dword ptr [esp + 0x1c]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+109	push eax: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+10a	push ebx: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+113	mov ebx, dword ptr [esp + 0x1c]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+11c	mov ebx, dword ptr [esp + 0x14]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+121	je 0x165: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+121	je 0x165: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+121	je 0x165: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+123	dec dword ptr [esi]: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+125	jne 0x165: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+125	jne 0x165: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+125	jne 0x165: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+129	test byte ptr [esi + 0x1a], 0x10: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+12a	test byte ptr [esi + 0x1a], 0x10: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+12b	je 0x134: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+12b	je 0x134: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+12b	je 0x134: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+12e	mov ecx, esi: another register
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+136	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+139	je 0x156: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+139	je 0x156: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+139	je 0x156: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+13b	dec dword ptr [eax]: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+13f	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+142	jne 0x156: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+142	jne 0x156: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+142	jne 0x156: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+146	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+149	call dword ptr [eax + 4]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+14c	mov edx, dword ptr [esi + 0xc]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+14d	push edx: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+155	add esp, 4: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+156	push esi: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+159	mov dword ptr [esi + 8], ebp: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+15c	mov dword ptr [esi + 0xc], ebp: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+164	add esp, 4: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+167	mov eax, dword ptr [edi + 0x1c]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+170	mov ebx, dword ptr [esp + 0x1c]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+173	test bl, 4: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+17b	push 0x44: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+17a	push 0x44: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+183	add esp, 4: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+186	je 0x194: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+186	je 0x194: always taken
+0041c260	PASS	?GetFrame@CGraphicInfoFrame@@QBE_N	+186	je 0x194: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+188	push esi: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+18a	mov ecx, eax: another register
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+191	mov edi, eax: another register
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+198	mov ecx, dword ptr [esi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+19b	je 0x1aa: the condition turned round
+0041c260	PASS	?GetFrame@CGraphicInfoFrame@@QBE_N	+19b	je 0x1aa: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+19b	je 0x1aa: never taken
+0041c260	PASS	?GetFrame@CGraphicInfoFrame@@QBE_N	+19f	dec dword ptr [ecx + 4]: offset 4 higher
+0041c260	PASS	?GetFrame@CGraphicInfoFrame@@QBE_N	+19d	dec dword ptr [ecx + 4]: left out
+0041c260	PASS	?GetFrame@CGraphicInfoFrame@@QBE_N	+1a0	jne 0x1a7: the condition turned round
+0041c260	PASS	?GetFrame@CGraphicInfoFrame@@QBE_N	+1a0	jne 0x1a7: always taken
+0041c260	PASS	?GetFrame@CGraphicInfoFrame@@QBE_N	+1a0	jne 0x1a7: never taken
+0041c260	PASS	?GetFrame@CGraphicInfoFrame@@QBE_N	+1a6	call dword ptr [edx + 4]: offset 4 higher
+0041c260	PASS	?GetFrame@CGraphicInfoFrame@@QBE_N	+1a9	mov dword ptr [esi + 8], ebp: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1ad	mov eax, dword ptr [esp + 0x18]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1ae	push ebx: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1af	push eax: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1b1	mov ecx, edi: another register
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1b4	mov dword ptr [esi + 8], edi: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1bc	test bl, 1: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1bd	je 0x22e: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1bd	je 0x22e: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1bd	je 0x22e: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1bf	push ebx: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1c1	mov ecx, esi: another register
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1c9	je 0x22e: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1c9	je 0x22e: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1c9	je 0x22e: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1ce	mov ebx, dword ptr [esp + 0x14]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1d5	mov esi, dword ptr [esi + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1d6	je 0x21a: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1d6	je 0x21a: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1d6	je 0x21a: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1d8	dec dword ptr [edi]: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1da	jne 0x21a: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1da	jne 0x21a: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1da	jne 0x21a: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1de	test byte ptr [edi + 0x1a], 0x10: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1df	test byte ptr [edi + 0x1a], 0x10: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1e0	je 0x1e9: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1e0	je 0x1e9: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1e0	je 0x1e9: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1e3	mov ecx, edi: another register
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1eb	mov eax, dword ptr [edi + 0xc]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1ee	je 0x20b: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1ee	je 0x20b: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1ee	je 0x20b: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1f0	dec dword ptr [eax]: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1f4	mov eax, dword ptr [edi + 0xc]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1f7	jne 0x20b: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1f7	jne 0x20b: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1f7	jne 0x20b: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1fb	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+1fe	call dword ptr [eax + 4]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+201	mov ecx, dword ptr [edi + 0xc]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+202	push ecx: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+20a	add esp, 4: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+20d	mov dword ptr [edi + 8], ebp: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+20e	push edi: left out
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+211	mov dword ptr [edi + 0xc], ebp: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+219	add esp, 4: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+21c	mov eax, dword ptr [esi + 0x1c]: offset 4 higher
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+221	je 0x225: the condition turned round
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+221	je 0x225: always taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+221	je 0x225: never taken
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+229	mov al, 1: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+22c	ret 0xc: number ^4
+0041c260	FAIL	?GetFrame@CGraphicInfoFrame@@QBE_N	+235	ret 0xc: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2	sub esp, 0x48: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+8	push ebx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+c	mov ebx, dword ptr [esp + 0x50]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+d	push ebp: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+e	push esi: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+11	mov esi, dword ptr [ebx + 0x20]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+13	mov ebp, ecx: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+16	mov ecx, dword ptr [eax + 0x954]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+1c	mov edx, dword ptr [ecx + 0x1e4]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+20	push edi: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+23	mov edi, dword ptr [ecx + 0x1e0]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+2a	mov eax, 0x2e8ba2e9: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+32	sar edx, 3: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+35	add ebx, 0x20: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+37	mov eax, edx: another register
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+3a	shr eax, 0x1f: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+42	mov dword ptr [esp + 0x20], ebp: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+46	mov dword ptr [esp + 0x18], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+47	jae 0x52: the condition turned round
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+47	jae 0x52: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+47	jae 0x52: never taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4b	imul esi, esi, 0x2c: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4d	mov eax, edi: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+56	mov edi, dword ptr [esi + 0x28]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+6b	mov edx, dword ptr [ebx + 4]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+6f	lea ecx, [esp + 0x10]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+73	mov dword ptr [esp + 0x3c], esi: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+77	mov dword ptr [esp + 0x40], edx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+7d	push eax: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+84	mov edx, esi: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+88	lea ecx, [esp + 0x24]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+8f	mov edx, eax: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+93	lea ecx, [esp + 0x2c]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+9a	mov edx, eax: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+9e	lea ecx, [esp + 0x18]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+a7	lea ecx, [esp + 0x24]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+b0	lea ecx, [esp + 0x1c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+b9	lea ecx, [esp + 0x10]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+c2	lea edx, [esp + 0x14]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+c5	lea ecx, [ebp + 0x8c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+c9	push edx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+d0	mov esi, eax: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+d4	mov eax, dword ptr [esp + 0x5c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+d8	lea ecx, [esp + 0x3c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+db	lea ebx, [ebp + 0x9bc]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+df	push ecx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+e1	mov ecx, ebx: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+e4	mov dword ptr [eax + 0x58], esi: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+ec	je 0x10d: the condition turned round
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+ec	je 0x10d: always taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+ec	je 0x10d: never taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+f0	mov edx, dword ptr [ebp + 0x9c8]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+f4	push edx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+f7	add eax, 0x18: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+f8	push eax: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+fc	mov eax, dword ptr [esp + 0x20]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+fd	push eax: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+ff	mov ecx, ebp: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+116	push 0x64: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+115	push 0x64: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+11e	add esp, 4: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+121	je 0x158: the condition turned round
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+121	je 0x158: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+121	je 0x158: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+125	or ebx, 0xffffffff: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+12e	mov dword ptr [eax + 4], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+131	mov dword ptr [eax + 8], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+134	mov dword ptr [eax + 0xc], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+137	mov dword ptr [eax + 0x10], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+13a	mov dword ptr [eax + 0x14], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+13d	mov dword ptr [eax + 0x18], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+140	mov dword ptr [eax + 0x1c], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+143	mov dword ptr [eax + 0x20], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+146	mov dword ptr [eax + 0x24], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+149	mov dword ptr [eax + 0x28], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+14c	mov dword ptr [eax + 0x2c], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+14f	mov dword ptr [eax + 0x30], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+152	mov dword ptr [eax + 0x34], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+155	mov dword ptr [eax + 0x38], ebx: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+15c	or ebx, 0xffffffff: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+15d	push eax: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+161	lea ecx, [esp + 0x38]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+16a	mov esi, dword ptr [esp + 0x34]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+16d	push esi: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+16f	mov ecx, esi: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+172	call dword ptr [edx + 4]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+173	push ebx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+17c	lea ecx, [esp + 0x24]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+184	sub esp, 8: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+186	mov eax, esp: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+18c	mov esi, dword ptr [esp + 0x40]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+191	mov dword ptr [eax + 4], esi: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+192	je 0x196: the condition turned round
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+192	je 0x196: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+192	je 0x196: never taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+199	lea eax, [esp + 0x24]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+19a	push eax: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+19c	push 0: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+19b	push 0: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1a0	lea ecx, [esp + 0x24]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1a1	push ecx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1a4	lea ebx, [ebp + 0x8c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1a9	mov ecx, ebx: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1b2	lea ecx, [esp + 0x1c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1bb	lea edx, [esp + 0x14]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1bc	push edx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1be	mov ecx, ebx: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1c9	mov ecx, dword ptr [esp + 0x5c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1cc	mov dword ptr [ecx + 0x58], eax: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1cd	je 0x1e2: the condition turned round
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1cd	je 0x1e2: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+1cd	je 0x1e2: never taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1cf	dec dword ptr [esi]: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1d1	jne 0x1e2: the condition turned round
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1d1	jne 0x1e2: always taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1d1	jne 0x1e2: never taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1d5	mov ecx, dword ptr [esi + 8]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1d8	call dword ptr [esi + 4]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1d9	push esi: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1e1	add esp, 4: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1e5	lea edx, [esp + 0x60]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1e6	push edx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1e7	push edi: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1eb	lea eax, [esp + 0x3c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1ec	push eax: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1ee	mov ecx, ebp: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1f6	mov ecx, dword ptr [edi + 0xc]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1f9	mov al, byte ptr [ecx + 0x10]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1fc	je 0x20b: the condition turned round
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1fc	je 0x20b: always taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+1fc	je 0x20b: never taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+201	mov al, byte ptr [esp + 0x64]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+207	mov byte ptr [esp + 0x1c], 1: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+208	mov byte ptr [esp + 0x1c], 1: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+209	je 0x210: the condition turned round
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+209	je 0x210: always taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+209	je 0x210: never taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+20e	mov byte ptr [esp + 0x1c], 0: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+20f	mov byte ptr [esp + 0x1c], 0: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+219	mov eax, dword ptr [esp + 0x34]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+21c	add ebx, 0x3190: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+225	mov dword ptr [esp + 0x30], ebx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+226	jne 0x22d: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+226	jne 0x22d: always taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+226	jne 0x22d: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+22a	or esi, 0xffffffff: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+22e	cmp eax, 0x80000000: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+232	jb 0x23b: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+232	jb 0x23b: always taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+232	jb 0x23b: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+235	mov esi, 0x1f: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+23d	lea edx, [eax + 1]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+23f	mov eax, 0x10000: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+247	sar eax, 0x1f: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+24a	and eax, 0x10: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+24d	lea ecx, [eax + 8]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+24f	mov esi, 1: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+259	sar esi, 0x1f: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+25c	and esi, 8: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+261	lea ecx, [eax + 4]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+263	mov esi, 1: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+26d	sar esi, 0x1f: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+270	and esi, 4: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+275	lea ecx, [eax + 2]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+277	mov esi, 1: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+281	sar esi, 0x1f: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+284	and esi, 2: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+289	lea ecx, [eax + 1]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+28b	mov esi, 1: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+295	sar esi, 0x1f: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+298	and esi, 1: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+29e	mov eax, dword ptr [esp + 0x38]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2a1	jne 0x2a8: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+2a1	jne 0x2a8: always taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2a1	jne 0x2a8: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+2a5	or edx, 0xffffffff: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+2a9	cmp eax, 0x80000000: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2ad	jb 0x2b6: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+2ad	jb 0x2b6: always taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2ad	jb 0x2b6: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+2b0	mov edx, 0x1f: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2b8	lea edi, [eax + 1]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+2ba	mov eax, 0x10000: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+2c2	sar eax, 0x1f: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+2c5	and eax, 0x10: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2c8	lea ecx, [eax + 8]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2ca	mov edx, 1: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+2d4	sar edx, 0x1f: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2d7	and edx, 8: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2dc	lea ecx, [eax + 4]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2de	mov edx, 1: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+2e8	sar edx, 0x1f: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2eb	and edx, 4: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2f0	lea ecx, [eax + 2]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2f2	mov edx, 1: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+2fc	sar edx, 0x1f: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+2ff	and edx, 2: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+304	lea ecx, [eax + 1]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+306	mov edx, 1: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+310	sar edx, 0x1f: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+313	and edx, 1: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+319	mov al, byte ptr [esp + 0x1c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+31c	je 0x32b: the condition turned round
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+31c	je 0x32b: always taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+31c	je 0x32b: never taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+321	lea eax, [edx + esi*4 + 0x1ef]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+328	lea eax, [ebp + eax*8]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+32e	lea ecx, [edx + esi*4 + 0x1df]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+335	lea eax, [ebp + ecx*8]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+33a	mov eax, dword ptr [eax + 4]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+33b	push eax: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+33d	mov ecx, ebx: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+341	mov dword ptr [esp + 0x48], edx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+345	mov dword ptr [esp + 0x30], eax: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+34e	mov dword ptr [esp + 0x24], eax: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+352	mov eax, dword ptr [esp + 0x18]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+355	mov esi, dword ptr [eax + 0xc]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+358	sub esi, dword ptr [eax + 8]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+35b	sar esi, 4: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+35c	push esi: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+360	lea ecx, [esp + 0x50]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+364	mov dword ptr [esp + 0x2c], esi: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+36f	mov ebx, dword ptr [esp + 0x4c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+373	mov dword ptr [esp + 0x10], 0: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+374	mov dword ptr [esp + 0x10], 0: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+381	mov dword ptr [esp + 0x18], 0: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+382	mov dword ptr [esp + 0x18], 0: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+38b	lea esp, [esp]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+393	mov eax, dword ptr [esp + 0x5c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+397	mov ecx, dword ptr [esp + 0x18]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+39a	add eax, 0x20: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+39d	mov eax, dword ptr [eax + 8]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3a1	push edx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3a3	mov ecx, ebp: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3aa	mov ebp, eax: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3ad	mov edi, dword ptr [ebp + 8]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3b8	mov eax, dword ptr [edi + 0x1c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3be	mov esi, dword ptr [esp + 0x60]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3c8	movsx eax, byte ptr [edi + 0x38]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3d2	push 0x19: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3d1	push 0x19: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3d3	push esi: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3d5	mov ecx, edi: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3dd	mov edi, dword ptr [ebp + 8]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3e0	mov eax, dword ptr [edi + 0x30]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3ec	mov ecx, dword ptr [esp + 0x10]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3f2	je 0x439: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+3f2	je 0x439: always taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+3f2	je 0x439: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+3f4	dec dword ptr [esi]: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+3f6	jne 0x439: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+3f6	jne 0x439: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+3f6	jne 0x439: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+3fa	test byte ptr [esi + 0x1a], 0x10: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+3fb	test byte ptr [esi + 0x1a], 0x10: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+3fc	je 0x405: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+3fc	je 0x405: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+3fc	je 0x405: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+3ff	mov ecx, esi: another register
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+407	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+40a	je 0x428: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+40a	je 0x428: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+40a	je 0x428: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+40c	dec dword ptr [eax]: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+410	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+413	cmp dword ptr [eax], 0: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+414	jne 0x428: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+414	jne 0x428: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+414	jne 0x428: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+418	mov ecx, dword ptr [eax + 8]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+41b	call dword ptr [eax + 4]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+41e	mov edx, dword ptr [esi + 0xc]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+41f	push edx: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+427	add esp, 4: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+42a	push esi: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+42d	mov dword ptr [esi + 8], eax: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+430	mov dword ptr [esi + 0xc], eax: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+438	add esp, 4: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+43b	mov edi, dword ptr [edi + 0x1c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+441	mov eax, dword ptr [esp + 0x10]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+455	mov ecx, dword ptr [esp + 0x10]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+45b	je 0x4a2: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+45b	je 0x4a2: always taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+45b	je 0x4a2: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+45d	dec dword ptr [esi]: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+45f	jne 0x4a2: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+45f	jne 0x4a2: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+45f	jne 0x4a2: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+463	test byte ptr [esi + 0x1a], 0x10: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+464	test byte ptr [esi + 0x1a], 0x10: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+465	je 0x46e: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+465	je 0x46e: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+465	je 0x46e: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+468	mov ecx, esi: another register
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+470	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+473	je 0x491: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+473	je 0x491: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+473	je 0x491: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+475	dec dword ptr [eax]: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+479	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+47c	cmp dword ptr [eax], 0: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+47d	jne 0x491: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+47d	jne 0x491: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+47d	jne 0x491: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+481	mov ecx, dword ptr [eax + 8]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+484	call dword ptr [eax + 4]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+487	mov edx, dword ptr [esi + 0xc]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+488	push edx: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+490	add esp, 4: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+493	push esi: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+496	mov dword ptr [esi + 8], eax: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+499	mov dword ptr [esi + 0xc], eax: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+4a1	add esp, 4: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4a4	mov edi, dword ptr [edi + 0x1c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4aa	mov eax, dword ptr [esp + 0x10]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4bc	push 0x19: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4bb	push 0x19: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4bd	push esi: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4bf	mov ecx, edi: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4c3	push 0x44: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4c2	push 0x44: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4cb	add esp, 4: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4ce	je 0x4dc: the condition turned round
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4ce	je 0x4dc: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+4ce	je 0x4dc: never taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4d0	push ebp: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4d2	mov ecx, eax: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4d9	mov esi, eax: another register
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+4e0	mov ecx, dword ptr [ebp + 8]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4e3	je 0x4f6: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+4e3	je 0x4f6: always taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4e3	je 0x4f6: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+4e7	dec dword ptr [ecx + 4]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+4e5	dec dword ptr [ecx + 4]: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+4e8	jne 0x4ef: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+4e8	jne 0x4ef: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+4e8	jne 0x4ef: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+4ee	call dword ptr [edx + 4]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+4f1	mov dword ptr [ebp + 8], 0: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+4f2	mov dword ptr [ebp + 8], 0: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4f9	mov eax, dword ptr [esp + 0x60]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4fb	push 0x19: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4fa	push 0x19: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4fe	mov dword ptr [ebp + 8], esi: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+4ff	push eax: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+501	mov ecx, esi: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+508	push 0x19: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+507	push 0x19: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+50a	mov ecx, ebp: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+51b	mov ecx, dword ptr [esp + 0x10]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+523	mov edi, dword ptr [ebp + 8]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+524	je 0x56b: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+524	je 0x56b: always taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+524	je 0x56b: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+526	dec dword ptr [esi]: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+528	jne 0x56b: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+528	jne 0x56b: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+528	jne 0x56b: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+52c	test byte ptr [esi + 0x1a], 0x10: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+52d	test byte ptr [esi + 0x1a], 0x10: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+52e	je 0x537: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+52e	je 0x537: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+52e	je 0x537: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+531	mov ecx, esi: another register
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+539	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+53c	je 0x55a: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+53c	je 0x55a: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+53c	je 0x55a: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+53e	dec dword ptr [eax]: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+542	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+545	cmp dword ptr [eax], 0: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+546	jne 0x55a: the condition turned round
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+546	jne 0x55a: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+546	jne 0x55a: never taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+54a	mov ecx, dword ptr [eax + 8]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+54d	call dword ptr [eax + 4]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+550	mov edx, dword ptr [esi + 0xc]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+551	push edx: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+559	add esp, 4: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+55c	push esi: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+55f	mov dword ptr [esi + 8], eax: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+562	mov dword ptr [esi + 0xc], eax: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+56a	add esp, 4: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+56d	mov eax, dword ptr [edi + 0x1c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+573	mov ecx, dword ptr [esp + 0x10]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+577	je 0x57b: the condition turned round
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+577	je 0x57b: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+577	je 0x57b: never taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+57d	mov eax, dword ptr [ebp + 8]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+580	je 0x588: the condition turned round
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+580	je 0x588: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+580	je 0x588: never taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+585	movsx eax, byte ptr [eax + 0x38]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+58a	or eax, 0xffffffff: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+58e	cmp eax, dword ptr [esp + 0x60]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+598	mov eax, dword ptr [esp + 0x10]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+59c	mov edx, dword ptr [esp + 0x18]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5a0	mov ecx, dword ptr [esp + 0x28]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5a4	mov ebp, dword ptr [esp + 0x20]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5a8	add edx, 0x10: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5ae	mov dword ptr [esp + 0x10], eax: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5b2	mov dword ptr [esp + 0x18], edx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5bc	mov ecx, dword ptr [esp + 0x44]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5c0	mov edi, dword ptr [esp + 0x5c]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+5c4	mov eax, dword ptr [esp + 0x64]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5c8	mov esi, dword ptr [esp + 0x1c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5c9	push ecx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5cd	lea edx, [esp + 0x50]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5ce	push edx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5d2	mov edx, dword ptr [esp + 0x2c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5d5	add edi, 0x20: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5d6	push edi: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5d7	push eax: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5d8	push esi: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5dc	lea ecx, [esp + 0x48]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5dd	push ecx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5de	push edx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5e0	mov ecx, ebp: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5e9	lea eax, [esp + 0x3c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5ea	push eax: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5ed	lea ecx, [ebp + 0x9bc]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5fc	mov edx, dword ptr [edi + 4]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+5ff	add edi, 8: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+600	push edi: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+603	lea ecx, [eax + 8]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+606	mov dword ptr [eax + 4], edx: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+60f	mov eax, dword ptr [esp + 0x60]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+613	mov edi, dword ptr [esp + 0x5c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+616	mov dword ptr [edi + 0x48], eax: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+61e	fstp qword ptr [edi + 0x60]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+62c	mov ecx, dword ptr [edi + 0x58]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+630	mov edx, dword ptr [esp + 0x24]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+631	push esi: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+632	push ecx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+635	lea eax, [ebp + 0x8c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+639	push eax: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+63a	push edx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+63c	mov ecx, ebp: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+645	mov eax, dword ptr [esp + 0x2c]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+649	mov ecx, dword ptr [esp + 0x30]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+64a	push eax: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+653	mov edx, dword ptr [esp + 0x50]: offset 4 higher
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+657	lea ecx, [esp + 0x60]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+658	push ecx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+65a	mov ecx, ebx: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+662	je 0x66d: the condition turned round
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+662	je 0x66d: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+662	je 0x66d: never taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+664	push ebx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+66c	add esp, 4: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+670	lea ecx, [esp + 0x14]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+677	mov al, 1: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+67e	add esp, 0x48: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+680	ret 0xc: number ^4
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+685	lea edx, [esp + 0x60]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+686	push edx: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+68c	lea eax, [esp + 0x60]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+68d	push eax: left out
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+691	mov edx, dword ptr [esp + 0x54]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+693	mov ecx, ebx: another register
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+69b	je 0x6a6: the condition turned round
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+69b	je 0x6a6: always taken
+00b2d330	PASS	?UpdateDiskCacheTexture@CEngineSur	+69b	je 0x6a6: never taken
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+69d	push ebx: left out
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+6a5	add esp, 4: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+6a9	lea ecx, [esp + 0x14]: offset 4 higher
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+6b7	add esp, 0x48: number ^4
+00b2d330	FAIL	?UpdateDiskCacheTexture@CEngineSur	+6b9	ret 0xc: number ^4
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+0	push ebx: left out
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+1	push edi: left out
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+3	mov ebx, edx: another register
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+5	mov edi, ecx: another register
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+8	je 0x63: the condition turned round
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+8	je 0x63: always taken
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+8	je 0x63: never taken
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+a	push ebp: left out
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+b	push esi: left out
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+f	mov edi, edi: another register
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+14	je 0x5a: the condition turned round
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+14	je 0x5a: always taken
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+14	je 0x5a: never taken
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+16	dec dword ptr [esi]: left out
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+18	jne 0x58: the condition turned round
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+18	jne 0x58: always taken
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+18	jne 0x58: never taken
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+1c	test byte ptr [esi + 0x1a], 0x10: offset 4 higher
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+1d	test byte ptr [esi + 0x1a], 0x10: number ^4
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+1e	je 0x27: the condition turned round
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+1e	je 0x27: always taken
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+1e	je 0x27: never taken
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+21	mov ecx, esi: another register
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+29	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+2c	je 0x49: the condition turned round
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+2c	je 0x49: always taken
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+2c	je 0x49: never taken
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+2e	dec dword ptr [eax]: left out
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+32	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+35	jne 0x49: the condition turned round
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+35	jne 0x49: always taken
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+35	jne 0x49: never taken
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+39	mov ecx, dword ptr [eax + 8]: offset 4 higher
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+3c	call dword ptr [eax + 4]: offset 4 higher
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+3f	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+40	push eax: left out
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+48	add esp, 4: number ^4
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+49	push esi: left out
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+4c	mov dword ptr [esi + 8], ebp: offset 4 higher
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+4f	mov dword ptr [esi + 0xc], ebp: offset 4 higher
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+57	add esp, 4: number ^4
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+5c	add edi, 4: number ^4
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+5f	jne 0x10: the condition turned round
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+5f	jne 0x10: always taken
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+5f	jne 0x10: never taken
+00b2efb0	FAIL	??$__destroy_aux@PAVCGraphicFrame@	+66	ret 4: number ^4

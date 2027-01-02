@@ -1,0 +1,9 @@
+address	leaf
+0041c090	?Release@CGraphicFrameData@@QAEXXZ
+0041c260	?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z
+009ff8d0	?GetFrame@CGraphicInfo@@QBE_NAAVCGraphicFrame@@KKK@Z
+00b2d330	?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z
+00b2efb0	??$__destroy_aux@PAVCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@0ABU__false_type@0@@Z
+0041c0e0	??4CGraphicFrame@@QAEABV0@ABV0@@Z
+0041c150	?ReleaseData@CGraphicFrame@@AAEXXZ
+0041c700	??1CGraphicFrame@@QAE@XZ

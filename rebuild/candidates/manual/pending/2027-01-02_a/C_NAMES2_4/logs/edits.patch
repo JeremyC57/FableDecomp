@@ -1,0 +1,678 @@
+diff --git a/rebuild/src/compiled/00/41/CGraphicFrameData_Release_0041c090.cpp b/rebuild/src/compiled/00/41/CGraphicFrameData_Release_0041c090.cpp
+--- a/rebuild/src/compiled/00/41/CGraphicFrameData_Release_0041c090.cpp
++++ b/rebuild/src/compiled/00/41/CGraphicFrameData_Release_0041c090.cpp
+@@ -7,7 +7,7 @@
+ //   flag byte +0x1A, is set; the counted texture at +8: count down on its block, at zero the block's destroy function (+4) on the object (+8, in ecx) and
+ //   operator delete on the block), then operator delete 0x00BFE9BC on the frame data.
+ // Unit: the inline functions of the frame that ui_sprite.obj has (FableWin.pdb), all without a caller in Fable.exe. Thin rows of this file: CGraphicFrame::operator= 0x0041C0E0,
+-//   CGraphicFrame::ReleaseData 0x0041C150, CGraphicFrame::~CGraphicFrame 0x0041C700. CGraphicInfoFrame::GetFrame 0x0041C260 stands among them and has a file of its own.
++//   CGraphicFrame::ReleaseData 0x0041C150, CGraphicInfoFrame::GetFrame 0x0041C260, CGraphicFrame::~CGraphicFrame 0x0041C700.
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+@@ -21,6 +21,7 @@
+ #define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
+ #define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
+ #define FABLE_RETAIL_CGRAPHICFRAME_RELEASEDATA
++#define FABLE_RETAIL_CGRAPHICINFO_GETBANK_PRIVATE
+ #include "engine/CGraphicInfo.h"
+ namespace {
+ // Fidelity: scaffolding, not retail. Its use makes the compiler write the inline members; internal to this unit, never called.
+diff --git a/rebuild/src/compiled/00/41/CGraphicInfoFrame_GetFrame_0041c260.cpp b/rebuild/src/compiled/00/41/CGraphicInfoFrame_GetFrame_0041c260.cpp
+--- a/rebuild/src/compiled/00/41/CGraphicInfoFrame_GetFrame_0041c260.cpp
++++ b/rebuild/src/compiled/00/41/CGraphicInfoFrame_GetFrame_0041c260.cpp
+@@ -1,203 +1,10 @@
+-// CGraphicInfoFrame::GetFrame(CGraphicFrame& out, unsigned long mipmapLevel, unsigned long flags) -- hand out one frame of a bank graphic at a mip level: with frame data already loaded, touch its textures in the resource LRU once per bank frame, return the loaded frame when its mip level suffices, else begin loading (and with flag 0x10 and pending file data, load again); without frame data create it (unless flag 4) and begin loading; then with flag 1 force the load and return the frame
+-// Leaf: ?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0041C260, length 567 bytes (`ret 0Ch`).
+-// Callees: CResource::ListRemove 0x009FBFB0 / ListInsert 0x009FBF90, CFrameData::BeginLoading 0x009FDE80,
+-//   CGraphicInfoFrame::CFrameData::CFrameData(const CGraphicInfoFrame*) 0x009FE380, CGraphicFrameData::Uninitialise 0x009FCBA0,
++// CGraphicInfoFrame::GetFrame(CGraphicFrame&, unsigned long mipmap_level, unsigned long flags) const -- hand out one frame of a bank graphic at a level: with the data loaded, touch its textures once in each frame of the
++//   bank, give the frame when its level is fine enough, else begin to load (and still give it, unless flag 0x10 is set and a file is being read); without data make them first, unless flag 4 is set. Then only flag 1 and a
++//   forced load give a frame.
++// Leaf: ?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0041C260, 567 bytes, thiscall, `ret 0Ch`; no caller and no stored address in Fable.exe: every user expands it, as CGraphicInfo::GetFrame 0x009FF8D0 does.
++// Name: FableWin.pdb, const; an inline function of lib_graphic_data_bank.hpp, lines 718 to 763. The body is in engine/CGraphicInfo.h.
++// Callees: CResource::ListRemove 0x009FBFB0, ListInsert 0x009FBF90, CGraphicInfoFrame::CFrameData::BeginLoading 0x009FDE80, its constructor 0x009FE380, CGraphicFrameData::Uninitialise 0x009FCBA0,
+ //   CGraphicInfoFrame::InternalGetFrameForcedLoading 0x009FF6B0, operator new 0x00BFEA1A, operator delete 0x00BFE9BC.
+-// Label: the catalog's "CGraphicInfo::GetFrame" is the per-frame CGraphicInfoFrame::GetFrame (this = a 16-byte
+-//   CGraphicInfoFrame: Data +8, GraphicInfo +0xC); CGraphicInfo::GetFrame 0x009FF8D0 inlines it over Frames[index].
+-// Layout: Ego_r.pdb CGraphicInfoFrame (16), CFrameData (0x44; a CResource), CResource (0x1C), CResourceList (CurrentFrame
+-//   +0x2C), CGraphicFrameData (27 bytes; IsInitialised = bit 4 of +0x1A), CManagedTexture (8); CGraphicDataBank's
+-//   current frame at +0x194 (a padding range in the PDB view).
+-// Shape: both intrusive releases are member functions on a cached `this` (`dec [esi] ; jne`); the explicit
+-//   `~CGraphicFrameData(); operator delete(this)` keeps the scalar deleting destructor out; the low-mip test is
+-//   written `<` with the early return in the else arm; the frame-data-without-frame case falls to one shared
+-//   BeginLoading after the if.
+-#include "fable_compiler.h"
+-void __cdecl operator delete(void* block);             // 0x00BFE9BC
+-
+-class CResourceList;
+-class CResource { public:                                     // Ego_r.pdb, 0x1C bytes
+-    virtual void v00();
+-    virtual void Release();                            // slot 1: the CIVCountedPointer release on the last reference
+-    unsigned long  RefCount;                           // +0x04 (CIVCountedPointer count)
+-    CResourceList* ResourceList;                       // +0x08
+-    CResource*     PrevResource;                       // +0x0c
+-    CResource*     NextResource;                       // +0x10
+-    unsigned long  ResourceSize;                       // +0x14
+-    unsigned long  LastUsedFrame;                      // +0x18
+-private:
+-    void ListRemove();                                 // 0x009FBFB0
+-public:
+-private:
+-    void ListInsert(CResource*a0, CResource*a1); // 0x009FBF90
+-public:
+-    FABLE_FORCEINLINE void Touch();
+-};
+-class CResourceList { public:                                 // Ego_r.pdb, 0x3C bytes
+-    unsigned long _pad00;
+-    CResource     Head;                                // +0x04
+-    unsigned long ResourceCount;                       // +0x20
+-    long          AllocatedMemory;                     // +0x24
+-    long          MaximumMemory;                       // +0x28
+-    unsigned long CurrentFrame;                        // +0x2c
+-};
+-FABLE_FORCEINLINE void CResource::Touch()
+-{
+-    if (ResourceList && LastUsedFrame != ResourceList->CurrentFrame) {
+-        ListRemove();
+-        ListInsert(ResourceList->Head.PrevResource, &ResourceList->Head);
+-        LastUsedFrame = ResourceList->CurrentFrame;
+-    }
+-}
+-
+-struct CCPInfo {
+-    long RefCount;
+-    void (__fastcall* DeleteFunc)(void*);
+-    void* Data;
+-};
+-struct CTexturePointer {                               // CCountedPointer<CTexture>
+-    void* Data;
+-    CCPInfo* Info;
+-    FABLE_FORCEINLINE ~CTexturePointer()
+-    {
+-        if (Info) {
+-            --Info->RefCount;
+-            if (Info->RefCount == 0) {
+-                Info->DeleteFunc(Info->Data);
+-                delete Info;
+-            }
+-        }
+-        Data = 0;
+-        Info = 0;
+-    }
+-};
+-class CGraphicFrameData { public:                             // Ego_r.pdb, 27 bytes
+-    unsigned long   ReferenceCount;                    // +0x00
+-    void*           Data;                              // +0x04
+-    CTexturePointer PTexture;                          // +0x08
+-    unsigned short  TLX, TLY, Width, Height, Pitch;    // +0x10
+-    unsigned char   Alpha : 1;                         // +0x1a
+-    unsigned char   BooleanAlpha : 1;
+-    unsigned char   UsesSurface : 1;
+-    unsigned char   SectionOfTPage : 1;
+-    unsigned char   IsInitialised : 1;
+-    unsigned char   ScreenGraphic : 1;
+-    void Uninitialise();                               // 0x009FCBA0
+-    FABLE_FORCEINLINE ~CGraphicFrameData() { if (IsInitialised) Uninitialise(); }
+-    FABLE_FORCEINLINE void DecRef()
+-    {
+-        if (--ReferenceCount == 0) {
+-            this->~CGraphicFrameData();
+-            operator delete(this);
+-        }
+-    }
+-};
+-class CGraphicFrame { public:                                 // intrusive pointer to CGraphicFrameData
+-    CGraphicFrameData* FrameData;
+-    FABLE_FORCEINLINE const CGraphicFrame& operator=(const CGraphicFrame& other)   // FableWin.pdb ??4CGraphicFrame@@QAEABV0@ABV0@@Z, 0x0041C0E0
+-    {
+-        if (FrameData)
+-            FrameData->DecRef();
+-        FrameData = other.FrameData;
+-        if (FrameData)
+-            ++FrameData->ReferenceCount;
+-        return *this;
+-    }
+-};
+-class CManagedTexture { public:                               // Ego_r.pdb, 8 bytes
+-    unsigned long _pad00;
+-    CResource*    Data;                                // +0x04 CIVCountedPointer<CManagedTextureData>
+-    FABLE_FORCEINLINE void Touch() { if (Data) Data->Touch(); }
+-};
+-class CGraphicInfoFrame;
+-class CGraphicDataBank { public:
+-    unsigned char _pad00[0x194];
+-    unsigned long CurrentFrame;                        // +0x194
+-};
+-class CGraphicInfo { public:
+-    unsigned char      _pad00[0x20];
+-    CGraphicDataBank*  Bank;                           // +0x20
+-    long               Index;                          // +0x24
+-    CGraphicInfoFrame* Frames;                         // +0x28
+-};
+-template <class T> struct CFrameDataPointer {                             // CIVCountedPointer<CFrameData>
+-    T* P;
+-    FABLE_FORCEINLINE CFrameDataPointer& operator=(T* p)
+-    {
+-        if (P) {
+-            P->DecRef();
+-            P = 0;
+-        }
+-        P = p;
+-        return *this;
+-    }
+-    T* operator->() const { return P; }
+-    operator bool() const { return P != 0; }
+-};
+-class CGraphicInfoFrame { public: class CFrameData; public:                             // Ego_r.pdb, 16 bytes
+-    unsigned long     _pad00;
+-    unsigned short    FrameNum;                        // +0x04
+-    signed char       SmallMipmapLevel;                // +0x06
+-    CFrameDataPointer<CFrameData> Data;                            // +0x08
+-    CGraphicInfo*     GraphicInfo;                     // +0x0c
+-private:
+-    bool InternalGetFrameForcedLoading(unsigned long flags) const;   // 0x009FF6B0 (Ego_r.pdb ?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z, private)   // 0x009FF6B0
+-public:
+-    bool GetFrame(CGraphicFrame& out, unsigned long mipmapLevel, unsigned long flags);
+-};
+-class CGraphicInfoFrame::CFrameData : public CResource { public:                        // Ego_r.pdb, 0x44 bytes
+-    CGraphicFrame   Frame;                             // +0x1c
+-    CManagedTexture ManagedTexture;                    // +0x20
+-    CManagedTexture LoadingManagedTexture;             // +0x28
+-    void*           FileData[2];                       // +0x30 CCountedPointer<CBankFileAsyncData>
+-    signed char     CurrentMipmapLevel;                // +0x38
+-    signed char     LoadingMipmapLevel;                // +0x39
+-    signed char     TouchedMipmapLevel;                // +0x3a
+-    unsigned long   TouchedFrame;                      // +0x3c
+-    CGraphicInfoFrame* GraphicInfoFrame;               // +0x40
+-    CFrameData(const CGraphicInfoFrame* frame);              // 0x009FE380
+-    void BeginLoading(unsigned long mipmapLevel, unsigned long flags);   // 0x009FDE80
+-    FABLE_FORCEINLINE void DecRef() { if (--RefCount == 0) Release(); }
+-};   // Ego_r.pdb: nested in CGraphicInfoFrame (RTTI .?AVCFrameData@CGraphicInfoFrame@@), 0x44 bytes
+-typedef CGraphicInfoFrame::CFrameData CFrameData;   // the row's free code keeps the unqualified name
+-
+-
+-bool CGraphicInfoFrame::GetFrame(CGraphicFrame& out, unsigned long mipmapLevel, unsigned long flags)
+-{
+-    if (Data) {
+-        if (Data->Frame.FrameData) {
+-            if (!(flags & 8)) {
+-                unsigned long frame = GraphicInfo->Bank->CurrentFrame;
+-                if (Data->TouchedFrame != frame || mipmapLevel <= (unsigned long)Data->TouchedMipmapLevel) {
+-                    Data->TouchedFrame = frame;
+-                    Data->ManagedTexture.Touch();
+-                    if (mipmapLevel <= (unsigned long)Data->CurrentMipmapLevel)
+-                        Data->Touch();
+-                    if ((unsigned long)Data->TouchedMipmapLevel > mipmapLevel)
+-                        Data->TouchedMipmapLevel = (signed char)mipmapLevel;
+-                }
+-            }
+-            if (mipmapLevel < (unsigned long)Data->CurrentMipmapLevel) {
+-                Data->BeginLoading(mipmapLevel, flags);
+-                if (!(flags & 0x10) || !Data->FileData[0]) {
+-                    out = Data->Frame;
+-                    return true;
+-                }
+-            } else {
+-                out = Data->Frame;
+-                return true;
+-            }
+-        }
+-        Data->BeginLoading(mipmapLevel, flags);
+-    } else {
+-        if (flags & 4)
+-            return false;
+-        Data = new CFrameData(this);
+-        Data->BeginLoading(mipmapLevel, flags);
+-    }
+-    if (!(flags & 1) || !InternalGetFrameForcedLoading(flags))
+-        return false;
+-    out = Data->Frame;
+-    return true;
+-}
+\ No newline at end of file
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x0041C090; it has no code of its own.
++#include "../src/compiled/00/41/CGraphicFrameData_Release_0041c090.cpp"
+diff --git a/rebuild/src/compiled/00/9f/CGraphicInfo_GetFrame_009ff8d0.cpp b/rebuild/src/compiled/00/9f/CGraphicInfo_GetFrame_009ff8d0.cpp
+--- a/rebuild/src/compiled/00/9f/CGraphicInfo_GetFrame_009ff8d0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicInfo_GetFrame_009ff8d0.cpp
+@@ -15,6 +15,7 @@
+ #define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
+ #define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
+ #define FABLE_RETAIL_CGRAPHICINFO_GETFRAME
++#define FABLE_RETAIL_CGRAPHICINFO_GETBANK_PRIVATE
+ #include "engine/CGraphicInfo.h"
+ bool CGraphicInfo::GetFrame(CGraphicFrame& frame, unsigned long frame_index, unsigned long mipmap_level, unsigned long flags) const
+ {
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z
+ // Inline-budget: five FABLE_FORCEINLINE Lionhead header helpers (owner 2026-11-01 rule: FableWin.pdb-only names whose retail
+ //   out-of-line copies have no caller), measured with the c2 inline trace (tools/inl.sh, default threshold 74): GFGetTopBit
+-//   (FABLE_RETAIL_GFGETTOPBIT_FORCEINLINE; variable sites c1 120, score 125 at f 0.75), CGraphicInfoFrame::GetFrame (c1 188, score 142 at
++//   (FABLE_RETAIL_GFGETTOPBIT_FORCEINLINE; c1 120, score 125 at f 0.75), CGraphicInfoFrame::GetFrame (c1 188, score 142 at
+ //   f 3.75; retail expands it at 0x00B2D6DB..0x00B2D8A9), CGraphicFrameData::Release (c1 75, score 85 at f 0.5) and CGraphicFrame::operator=
+ //   (c1 101, score 115..127 at f 0.35..0.5). FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE (the destructor): vector<CGraphicFrame>(size_t) 0x00B2EC80 destroys
+ //   its null temporary without a call (plain: UnInitialise is called, 115 bytes for 93) and ??_G 0x00B2ED60 expands it; this row's bytes do not change. With the first four forced the remaining decisions match retail (??_GCGraphicFrameData score 60, r=1).
+@@ -31,13 +31,24 @@
+ //   std::__destroy_aux<CGraphicFrame*> 0x00B2EFB0 (fastcall), free 0x00BFEA14.
+ // Inline (expanded): GetCurrentMorph, GetGraphicBank, PeekGraphic, PeekInfoFrame, the map find / end / iterator compare, the
+ //   CGraphicBankStateBlock constructor chain and its GetDefault virtual call (slot 1), CCountedPointer copy / release, IsAlpha,
+-//   GetGPUScratchBufferTextureManager, GFGetTopBit x4 (the constant GFGetTopBit(32) sites fold), GetFrame / operator= / UnInitialise /
+-//   Release (with ??_GCGraphicFrameData), GetCurrentLoadedMipmapLevel, the CArray<CGraphicFrame> destructor.
+-// Shape: (1) texture_index / morph_id are named before the key pair and the name string: retail loads both once (0x00B2D397), stores
+-//   the key (0x00B2D3A0) and passes them to the two GFIntToCharString calls from registers (edx, then `mov edx,esi` at 0x00B2D3B3);
+-//   (2) the handle pair is copied out of the alpha / opaque table by one ternary on the pair address (0x00B2D646..0x00B2D672) and its
+-//   second member named for StartTextureUse / EndTextureUse; (3) the layer loop goes through `morph` (the reference held from the top,
+-//   kept at [esp+18h]) while the RenderToTexture call and the map store re-read surface_cache.GetCurrentMorph().
++//   GetGPUScratchBufferTextureManager, GFGetTopBit x2, CGraphicInfoFrame::GetFrame (the same body as 0x0041C260), CGraphicFrame::operator= and ~CGraphicFrame,
++//   CGraphicFrameData::Release, GetCurrentLoadedMipmapLevel, the CArray<CGraphicFrame> destructor.
++// Shape: written after the debug build. FableWin.pdb has the lines of the function (engine_surface_composition_manager.cpp, 512 to 612) and its locals, and the code of FableWin.exe 0x02D89BC0 shows
++//   each step: `sub eax,5` behind both calls of GFGetTopBit, the cache's own morph for IsNearlyIdentical and for the map, `morph` for the rest. The debug messages are not in Fable.exe.
++//   Two named locals are not in the debug build, and other bytes come out without them: texture_index (Fable.exe loads it once, 0x00B2D397, for the key and the name) and bank_index.
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
++#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
++#define FABLE_RETAIL_CGRAPHICINFO_SPRITE
++#define FABLE_RETAIL_CGRAPHICINFO_PASS22_SPRITE
++#define FABLE_RETAIL_CGRAPHICINFOFRAME_CURRENTLOADEDMIPMAP
++#define FABLE_RETAIL_CGRAPHICDATABANK_PEEKGRAPHIC
++#define FABLE_RETAIL_PRELOAD_COMPLETED_BANK_PASS29
++#define FABLE_RETAIL_CGRAPHICINFO_GETBANK_PRIVATE
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
+ #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS
+ #define FABLE_RETAIL_CENGINERESOURCEMANAGER
+@@ -176,52 +187,54 @@ void CEngineSurfaceCompositionManager::RenderToTexture(CTexture& texture, const
+     scratch.EndTextureUse(scratch_texture);
+ }
+ 
+-bool CEngineSurfaceCompositionManager::UpdateDiskCacheTexture(CCompositeSurfaceCache& surface_cache, unsigned long mipmap_level, bool is_bump)
++bool CEngineSurfaceCompositionManager::UpdateDiskCacheTexture(CCompositeSurfaceCache& cache, unsigned long mipmap_level, bool is_bump)
+ {
+-    const CEngineTextureMorph& morph = surface_cache.GetCurrentMorph();
+-    const CGraphicInfoFrame* info_frame = NEngineInternal::GPResourceManager->GetGraphicBank((EGraphicBankNo)0)
+-        ->PeekGraphic(morph.OriginalTextureIndex)->PeekInfoFrame(0);
+-    NEngineInternal::GPResourceManager->GetGraphicBank((EGraphicBankNo)0)->FrameEnd();
++    const CEngineTextureMorph& morph = cache.GetCurrentMorph();
++    CGraphicDataBank* graphic_bank = NEngineInternal::GPResourceManager->GetGraphicBank((EGraphicBankNo)0);
++    const CGraphicInfoFrame* base_graphic_info = graphic_bank->PeekGraphic(morph.OriginalTextureIndex)->PeekInfoFrame(0);
++    graphic_bank->FrameEnd();
+     NEngineInternal::GPRenderManager->WaitWhileGPUIsBusy();
+     long texture_index = morph.OriginalTextureIndex;
+-    long morph_id = morph.MorphID;
+-    std::pair<long, long> key(texture_index, morph_id);
+-    CCharString name = GFIntToCharString(texture_index) + "-" + GFIntToCharString(morph_id);
+-    unsigned long bank_index = IntermediateBankFile.FindIndexBySymbol(name);
+-    surface_cache.BankFileIndex = bank_index;
+-    std::map<std::pair<long, long>, CEngineTextureMorph>::iterator it = GeneratedMorphs.find(key);
+-    if (it != GeneratedMorphs.end() && IsNearlyIdentical(morph, it->second, DiskCacheTolerance))
++    std::pair<long, long> key(texture_index, morph.MorphID);
++    CCharString symbol = GFIntToCharString(texture_index) + "-" + GFIntToCharString(key.second);
++    unsigned long bank_index = IntermediateBankFile.FindIndexBySymbol(symbol);
++    cache.BankFileIndex = bank_index;
++    std::map<std::pair<long, long>, CEngineTextureMorph>::iterator found_morph = GeneratedMorphs.find(key);
++    if (found_morph != GeneratedMorphs.end() && IsNearlyIdentical(cache.GetCurrentMorph(), found_morph->second, DiskCacheTolerance))
+         return false;
+-    if (!bank_index) {
++    if (bank_index == 0) {
+         CCountedPointer<CGraphicBankStateBlock> state_block(new CGraphicBankStateBlock);
+         state_block->GetDefault(*state_block);
+-        IntermediateBankFile.AddEntry(name, 0, "", state_block);
+-        surface_cache.BankFileIndex = IntermediateBankFile.FindIndexBySymbol(name);
++        IntermediateBankFile.AddEntry(symbol, 0, "", state_block);
++        cache.BankFileIndex = IntermediateBankFile.FindIndexBySymbol(symbol);
+     }
+     C2DExtentsI dimensions;
+-    GetDimensionsAndAdjustMipmapLevel(dimensions, info_frame, mipmap_level);
+-    bool alpha = info_frame->IsAlpha() && !is_bump;
+-    CGPUScratchBufferTextureManager& scratch = NEngineInternal::GPResourceManager->GetGPUScratchBufferTextureManager();
+-    unsigned long x = GFGetTopBit(dimensions.X) - GFGetTopBit(32);
+-    unsigned long y = GFGetTopBit(dimensions.Y) - GFGetTopBit(32);
+-    std::pair<long, long> handles = alpha ? AlphaTextureHandles[x][y] : OpaqueTextureHandles[x][y];
+-    long compressed_handle = handles.second;
+-    CTexture* compressed_texture = scratch.StartTextureUse(compressed_handle);
+-    unsigned long layer_count = morph.Blends.size();
+-    CArray<CGraphicFrame> frames(layer_count);
+-    for (unsigned long i = 0; i < layer_count; ++i) {
+-        const CGraphicInfoFrame* layer_frame = GetGraphicInfo(morph.Blends[i].TextureIndex);
+-        if (!layer_frame->GetFrame(frames[i], mipmap_level, 0x19))
++    GetDimensionsAndAdjustMipmapLevel(dimensions, base_graphic_info, mipmap_level);
++    bool is_alpha = base_graphic_info->IsAlpha() && !is_bump;
++    long render_surface_texture_handle = 0;
++    CGPUScratchBufferTextureManager& manager = NEngineInternal::GPResourceManager->GetGPUScratchBufferTextureManager();
++    unsigned long index_x = GFGetTopBit(dimensions.X) - 5;
++    unsigned long index_y = GFGetTopBit(dimensions.Y) - 5;
++    std::pair<long, long> handles = is_alpha ? AlphaTextureHandles[index_x][index_y] : OpaqueTextureHandles[index_x][index_y];
++    long texture_handle = handles.second;
++    render_surface_texture_handle = handles.first;
++    CTexture* composed_texture = manager.StartTextureUse(texture_handle);
++    unsigned long no_blends = morph.Blends.size();
++    CArray<CGraphicFrame> graphic_list(no_blends);
++    for (unsigned long c_blend = 0; c_blend < no_blends; ++c_blend) {
++        const CCompositeBlendDesc& blend = morph.Blends[c_blend];
++        const CGraphicInfoFrame* graphic_info = GetGraphicInfo(blend.TextureIndex);
++        if (!graphic_info->GetFrame(graphic_list[c_blend], mipmap_level, 0x19))
+             return false;
+-        if ((unsigned long)layer_frame->GetCurrentLoadedMipmapLevel() > mipmap_level)
++        if ((unsigned long)graphic_info->GetCurrentLoadedMipmapLevel() > mipmap_level)
+             return false;
+     }
+-    RenderToTexture(*compressed_texture, dimensions, alpha, is_bump, surface_cache.GetCurrentMorph(), frames, handles.first);
+-    GeneratedMorphs[key] = surface_cache.GetCurrentMorph();
+-    surface_cache.MipmapLevel = mipmap_level;
+-    surface_cache.TimeStamp = GFGetTime();
++    RenderToTexture(*composed_texture, dimensions, is_alpha, is_bump, morph, graphic_list, render_surface_texture_handle);
++    GeneratedMorphs[key] = cache.GetCurrentMorph();
++    cache.MipmapLevel = mipmap_level;
++    cache.TimeStamp = GFGetTime();
+     NEngineInternal::GPRenderManager->WaitWhileGPUIsBusy();
+-    WriteTextureToBank(*compressed_texture, IntermediateBankFile, surface_cache.BankFileIndex, alpha);
+-    scratch.EndTextureUse(compressed_handle);
++    WriteTextureToBank(*composed_texture, IntermediateBankFile, cache.BankFileIndex, is_alpha);
++    manager.EndTextureUse(texture_handle);
+     return true;
+ }
+diff --git a/rebuild/src/compiled/00/b2/std_destroyaux_00b2efb0.cpp b/rebuild/src/compiled/00/b2/std_destroyaux_00b2efb0.cpp
+--- a/rebuild/src/compiled/00/b2/std_destroyaux_00b2efb0.cpp
++++ b/rebuild/src/compiled/00/b2/std_destroyaux_00b2efb0.cpp
+@@ -1,72 +1,14 @@
+-// std::__destroy_aux(CGraphicFrame* first, CGraphicFrame* last, const __false_type&) -- run the inlined ~CGraphicFrame over [first, last): drop each shared frame-data reference, deleting the data on the last one
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2EFB0, length 104 bytes (padded to 112).
++// std::__destroy_aux<CGraphicFrame*>(first, last, const __false_type&) -- STLport stl/_construct.h: ~CGraphicFrame for each frame of the range, expanded: a shared reference goes, the last one deletes the data
+ // Leaf: ??$__destroy_aux@PAVCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@0ABU__false_type@0@@Z
+-// Label: the catalog "_Destroy_range<std::allocator<CGraphicFrame>>" names the element correctly (4-byte stride, the
+-// landed ~CGraphicFrame chain of 0x00B2ED60 inline); as an STLport out-of-line body it is `__destroy_aux(first, last,
+-// const __false_type&)` (callers 0x00B2D98B CEngineSurfaceCompositionManager::UpdateDiskCacheTexture and five more).
+-// Convention: LTCG register form -- first in ecx, last in edx, the tag pointer on the stack (`ret 4`).
+-// Callees: CGraphicFrameData::Uninitialise @ 0x009FCBA0, the count block's destroy (+4, object at +8 in ecx), operator
+-//          delete @ 0x00BFE9BC (texture count block, frame data).
+-// Layout: engine/CGraphicFrame.h has FrameData as an opaque CGraphicFrameData*; the data's inline destructor chain uses
+-// the local model of the landed siblings (0x00B2ED60, 0x0041C150): ReferenceCount +0, PTexture {+8, +0xc}, flags +0x1a.
+-// Shape: the landed __forceinline destructors unchanged; one zero register (ebp) serves every null test and store.
+-#include "fable_compiler.h"
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-struct SCountBlock {
+-    long  m_references;                            // +0x00
+-    void (__fastcall* m_pfnDestroy)(void* object); // +0x04
+-    void* m_pObject;                               // +0x08
+-};
+-struct CCountedPointer_CTexture {                  // 8 bytes: the object and its count block
+-    void*        m_pObject;                        // +0x00
+-    SCountBlock* m_pCount;                         // +0x04
+-    FABLE_FORCEINLINE ~CCountedPointer_CTexture()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                operator delete(m_pCount);
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-};
+-class CGraphicFrameData { public:                         // the shared frame data: a reference count, flags, a counted texture
+-    unsigned long            ReferenceCount;       // +0x00
+-    void*                    Data;                 // +0x04
+-    CCountedPointer_CTexture PTexture;             // +0x08
+-    unsigned char            _pad10[0xa];
+-    unsigned char            m_flags;              // +0x1a (bit 4 = IsInitialised)
+-    void Uninitialise();                           // 0x009FCBA0
+-    FABLE_FORCEINLINE ~CGraphicFrameData()
+-    {
+-        if (m_flags & 0x10)
+-            Uninitialise();
+-    }
+-};
+-class CGraphicFrame { public:
+-    CGraphicFrameData* FrameData;                  // +0x00
+-    FABLE_FORCEINLINE ~CGraphicFrame()
+-    {
+-        CGraphicFrameData* data = FrameData;
+-        if (data) {
+-            if (--data->ReferenceCount == 0) {
+-                data->~CGraphicFrameData();
+-                operator delete(data);
+-            }
+-            FrameData = 0;
+-        }
+-    }
+-};
+-namespace std {
+-struct __false_type { };
+-template <class T> inline void _Destroy(T* p) { p->~T(); }
+-template <class It> void __fastcall __destroy_aux(It first, It last, const __false_type&)
+-{
+-    for (; first != last; ++first)
+-        _Destroy(&*first);
+-}
+-template void __fastcall __destroy_aux(CGraphicFrame*, CGraphicFrame*, const __false_type&);
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B2EFB0, 104 bytes, __fastcall: first in ecx, last in edx, the tag on the stack, `ret 4`. Callers: 0x00B2D98B in CEngineSurfaceCompositionManager::UpdateDiskCacheTexture
++//   0x00B2D330 and five more.
++// Callees: CGraphicFrameData::Uninitialise 0x009FCBA0, the destroy function of the texture's count block, operator delete 0x00BFE9BC.
++// Name: the function of the STLport source for the element CGraphicFrame (the debug build used another library, so no PDB has it). _Destroy of one frame, expanded here, is 0x00B2EEC0.
++#define FABLE_RETAIL_CGRAPHICFRAME
++#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
++#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#include "engine/CGraphicFrame.h"
++#include "stlport/fable_containers.h"
++template void __fastcall std::__destroy_aux(CGraphicFrame*, CGraphicFrame*, const std::__false_type&);
+diff --git a/rebuild/tests/00/41/CGraphicInfoFrame_GetFrame_0041c260_test.cpp b/rebuild/tests/00/41/CGraphicInfoFrame_GetFrame_0041c260_test.cpp
+--- a/rebuild/tests/00/41/CGraphicInfoFrame_GetFrame_0041c260_test.cpp
++++ b/rebuild/tests/00/41/CGraphicInfoFrame_GetFrame_0041c260_test.cpp
+@@ -57,7 +57,7 @@ void* __cdecl operator new(unsigned int size) { if (size != 0x44) Log("size-wron
+ #pragma comment(linker, "/alternatename:??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z=@StubMake@12")
+ #pragma comment(linker, "/alternatename:?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z=@StubBegin@16")
+ extern "C" bool __fastcall Function(InfoFrame* info, int, FrameData** frame, unsigned long level, unsigned long flags);
+-#pragma comment(linker, "/alternatename:@Function@20=?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z")
++#pragma comment(linker, "/alternatename:@Function@20=?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z")
+ static char g_want[400]; static void W(const char* text) { strcat(g_want, text); }
+ static void Wn(const char* text, unsigned long a, unsigned long b) { char s[60]; sprintf(s, "%s%lu/%lu ", text, a, b); W(s); }
+ struct State { int data, target, current, touched, file, forced, when, texture, resource, seen; };
+diff --git a/rebuild/tests/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330_test.cpp b/rebuild/tests/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330_test.cpp
+--- a/rebuild/tests/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330_test.cpp
++++ b/rebuild/tests/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330_test.cpp
+@@ -8,6 +8,7 @@
+ #include <cstring>
+ #include <cstdlib>
+ #include <cstdarg>
++#include <malloc.h>
+ static int g_bad = 0;
+ #define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+ struct Block { char* at; size_t size; bool live; };
+@@ -43,7 +44,7 @@ void __fastcall Given(void* what) { Say("given %d", (int)((int*)what - g_texture
+ static int Of(const Loading* d) { return (int)(d - g_load) % RANDOM_LAYERS; }
+ extern "C" void __fastcall FrameEnd(void* self, int) { CHECK(self == g_bank); Say("frame end"); } extern "C" void __fastcall Wait(void* self, int) { CHECK(self == g_render); Say("wait"); }
+ extern "C" Text* __fastcall Number(Text* to, long n) { char t[16]; std::sprintf(t, "%ld", n); return Put(to, t); } extern "C" Text* __fastcall PlusChars(Text* to, const Text* a, const char* b) { char t[64]; std::sprintf(t, "%s%s", a->Chars, b); return Put(to, t); } extern "C" Text* __fastcall Plus(Text* to, const Text* a, const Text* b) { return PlusChars(to, a, b->Chars); }
+-extern "C" Text* __fastcall TextMake(Text* self, int, const char* s, long n) { CHECK(n == -1); return Put(self, s); } extern "C" void __fastcall TextGone(Text* self, int) { --g_texts; self->Chars = "gone"; }
++extern "C" Text* __fastcall TextMake(Text* self, int, const char* s, long n) { CHECK(n == -1); return Put(self, s); } extern "C" void __fastcall TextGone(Text* self, int) { CHECK(self->Chars >= g_chars[0] && self->Chars < g_chars[64]); --g_texts; self->Chars = "gone"; }
+ extern "C" unsigned long __fastcall Find(void* self, int, const Text* name) { CHECK(self == g_manager.Bytes + 0x8C); Say("find %s", name->Chars); return g_find++ ? 4711 : g_entry; }
+ struct Node { unsigned long a[4]; long Key[2]; Morph Value; }; static Node g_head, g_one; static Morph g_made; static bool Key(const long* key) { return key[0] == g_texture && key[1] == g_id; }
+ extern "C" Node* __fastcall MapFind(Node** self, int, const long* key) { CHECK((void*)self == g_manager.Bytes + 0x9BC && Key(key)); Say("map find"); return g_node ? &g_one : &g_head; }
+@@ -117,6 +118,8 @@ extern "C" bool __fastcall Row(void* self, int, void* cache, unsigned long level
+ // what the object names beside, for other functions and copies in it; the row does not get there
+ extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+ extern "C" unsigned long g_nothing[256]; unsigned long g_nothing[256];
++#pragma comment(linker, "/alternatename:?ListRemove@CResource@@AAEXXZ=_Never")
++#pragma comment(linker, "/alternatename:?ListInsert@CResource@@AAEXPAV1@0@Z=_Never")
+ #pragma comment(linker, "/alternatename:?Set@CGraphicBankStateBlock@@MAEXPBVCBankStateBlock@@@Z=_Never")
+ #pragma comment(linker, "/alternatename:?CreateCRC@CGraphicBankStateBlock@@UAEKXZ=_Never")
+ #pragma comment(linker, "/alternatename:?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ=_Never")
+@@ -142,9 +145,9 @@ static void Other() { CHECK(!"another slot"); } static long __stdcall DataGone()
+ static int TopBit(long v) { int n = -1; while (v) { v >>= 1; ++n; } return n; }
+ static void Set(unsigned long seed)                                                            // the state before the call, the same for the row and the test
+ {
+-    int i, k; g_random = seed * 977; NewHeap(); g_texts = g_char = g_find = g_said = 0; g_kept = 0; g_state = 0; g_layer_count = Any(RANDOM_LAYERS + 1); g_wide = 32 << Any(5); g_high = 32 << Any(5); g_wide += Any(2) * (g_wide / 4); g_max = 64 << Any(3); g_level = Any(2); { long w = g_wide >> g_level, h = g_high >> g_level; while (w > g_max || h > g_max) { w /= 2; h /= 2; } if (w < 32 || h < 32) { g_level = 0; g_high = g_wide = 512; } } g_header.Width = (unsigned short)g_wide; g_header.Height = (unsigned short)g_high; g_header.Alpha = Any(2) != 0; g_texture = Any(8); g_id = 30 + Any(9); g_entry = Any(2) * 55; g_bump = Any(2); g_node = Any(2) != 0; g_same = Any(3) == 0; g_keep = Any(2) != 0;
++    int i, k; g_random = seed * 977; NewHeap(); g_texts = g_char = g_find = g_said = 0; g_kept = 0; g_state = 0; g_layer_count = Any(RANDOM_LAYERS + 1); g_wide = 32 << Any(5); g_high = 32 << Any(5); g_wide += Any(2) * (g_wide / 4); if (g_wide > 32 && Any(3) == 0) --g_wide; if (g_high > 32 && Any(3) == 0) --g_high; g_max = 64 << Any(3); g_level = Any(2); { long w = g_wide >> g_level, h = g_high >> g_level; while (w > g_max || h > g_max) { w /= 2; h /= 2; } if (w < 32 || h < 32) { g_level = 0; g_high = g_wide = 512; } } g_header.Width = (unsigned short)g_wide; g_header.Height = (unsigned short)g_high; g_header.Alpha = Any(2) != 0; g_texture = Any(8); g_id = 30 + Any(9); g_entry = Any(2) * 55; g_bump = Any(2); g_node = Any(2) != 0; g_same = Any(3) == 0; g_keep = Any(2) != 0;
+     std::memset(&g_manager, 0x5A, sizeof(g_manager)); std::memset(&g_cache, 0x5A, sizeof(g_cache)); static Frame original; original.Info = &g_header; original.Data = 0; for (i = 0; i < 8; ++i) *(void**)(g_infos + i * 0x2C + 0x28) = i == g_texture ? (void*)&original : 0; *(void**)(g_resources + 0x954) = g_bank; *(void**)(g_bank + 0x1E0) = g_infos; *(void**)(g_bank + 0x1E4) = g_infos + sizeof(g_infos); std::memset(g_render, 0, sizeof(g_render)); std::memset(Shaders, 0, sizeof(Shaders)); Shaders[0x1E8] = 1;
+-    static Blend blends[RANDOM_LAYERS]; g_cache.Now.Texture = g_texture; g_cache.Now.Id = g_id; g_cache.Now.Layers.first = blends; g_cache.Now.Layers.last = g_cache.Now.Layers.end = blends + g_layer_count; *(Node**)(g_manager.Bytes + 0x9BC) = &g_head; *(float*)(g_manager.Bytes + 0x9C8) = 0.125f; *(long*)(g_manager.Bytes + 0x10C8) = g_max;
++    static Blend blends[RANDOM_LAYERS + 2]; g_cache.Now.Texture = g_texture; g_cache.Now.Id = g_id; g_cache.Now.Layers.first = blends; g_cache.Now.Layers.last = blends + g_layer_count; g_cache.Now.Layers.end = blends + RANDOM_LAYERS + 2; *(Node**)(g_manager.Bytes + 0x9BC) = &g_head; *(float*)(g_manager.Bytes + 0x9C8) = 0.125f; *(long*)(g_manager.Bytes + 0x10C8) = g_max;
+     for (i = 0; i < 2; ++i) for (k = 0; k < 16; ++k) { ((long*)(g_manager.Bytes + 0xFC0 + 0x80 * i))[2 * k] = 1000 + 100 * i + k; ((long*)(g_manager.Bytes + 0xFC0 + 0x80 * i))[2 * k + 1] = 2000 + 100 * i + k; } std::memset(&g_made, 0, sizeof(g_made));
+     for (i = 0; i < g_layer_count; ++i) {
+         Layer& l = g_layers[i]; l.Has = Any(4) != 0; l.HasNow = Any(4) != 0; l.Busy = Any(6) == 0; l.GoesOn = Any(3) == 0; l.Forced = Any(9) != 0; l.Refs = Any(3) != 0; l.Level = Any(4); l.After = Any(12) ? 0 : 3; l.Flag = Any(2) != 0; l.Counted = Any(2) != 0; blends[i].Texture = 100 + i; blends[i].Type = 1 + Any(4); blends[i].Colour = 0xFF000000 + Any(30000); blends[i].Shine = 7; g_frames[i].Info = 0; g_frames[i].Data = l.Has ? &g_load[i] : 0;
+@@ -172,7 +175,7 @@ static bool Told()
+ int main()
+ {
+     unsigned long seed; int good = 0; static unsigned char cache[sizeof(g_cache)], made[sizeof(g_made)], manager[sizeof(g_manager)]; for (seed = 1; seed <= 4000 && g_bad == 0; ++seed) {
+-        g_log = g_logs[0]; Set(seed); std::memcpy(manager, &g_manager, sizeof(manager)); bool a = Row(&g_manager, 0, &g_cache, g_level, g_bump != 0); if (g_kept) { CHECK(g_kept->Refs == 1); free(g_kept->What); free(g_kept); } int live = Live(); CHECK(g_texts == 0 && g_wrong == 0 && std::memcmp(manager, &g_manager, sizeof(manager)) == 0); std::memcpy(cache, &g_cache, sizeof(cache)); std::memcpy(made, &g_made, sizeof(made));
++        g_log = g_logs[0]; Set(seed); std::memcpy(manager, &g_manager, sizeof(manager)); char* stack = (char*)_alloca(16); bool a = Row(&g_manager, 0, &g_cache, g_level, g_bump != 0); CHECK(stack - (char*)_alloca(16) == 16); if (g_kept) { CHECK(g_kept->Refs == 1); free(g_kept->What); free(g_kept); } int live = Live(); CHECK(g_texts == 0 && g_wrong == 0 && std::memcmp(manager, &g_manager, sizeof(manager)) == 0); std::memcpy(cache, &g_cache, sizeof(cache)); std::memcpy(made, &g_made, sizeof(made));
+         g_log = g_logs[1]; Set(seed); bool b = Told(); good += b; CHECK(a == b && live == Live() && std::memcmp(cache, &g_cache, sizeof(cache)) == 0 && std::memcmp(made, &g_made, sizeof(made)) == 0); if (std::strcmp(g_logs[0], g_logs[1]) != 0) { std::printf("seed %lu\n%s---\n%s", seed, g_logs[0], g_logs[1]); ++g_bad; }
+     }
+     CHECK(good > 500); if (g_bad) { std::printf("FAIL\n"); return 1; }
+diff --git a/rebuild/tests/00/b2/std_destroyaux_00b2efb0_test.cpp b/rebuild/tests/00/b2/std_destroyaux_00b2efb0_test.cpp
+--- a/rebuild/tests/00/b2/std_destroyaux_00b2efb0_test.cpp
++++ b/rebuild/tests/00/b2/std_destroyaux_00b2efb0_test.cpp
+@@ -1,95 +1,51 @@
+-// Behaviour test for 00b2efb0 (std::__destroy_aux over CGraphicFrame): each frame drops its frame-data reference; the last reference uninitialises the data, releases its counted texture and deletes it; every frame pointer is nulled.
++// Behaviour test of 0x00B2EFB0, std::__destroy_aux(CGraphicFrame* first, CGraphicFrame* last, const __false_type&), run on the row's own object.
++// Expected from the code of Fable.exe: for each frame from first up to last, in that order, one reference goes. The last one runs Uninitialise when the bit IsInitialised is set, lets the texture go (count down; at
++// zero its destroy function, then the block is freed) and frees the data. The pointer of each frame becomes 0, also when others hold the data; a frame without data stays. The frames around the range stay as they are.
+ #include <cstdio>
+-#include <new>
+-static int g_uninitialised = 0;
+-static int g_texturesDestroyed = 0;
+-static int g_deletes = 0;
+-static void test_delete(void* p) { ++g_deletes; ::operator delete(p); }
+-struct SCountBlock {
+-    long  m_references;
+-    void (*m_pfnDestroy)(void* object);
+-    void* m_pObject;
+-};
+-static void DestroyTexture(void*) { ++g_texturesDestroyed; }
+-struct CCountedPointer_CTexture {
+-    void*        m_pObject;
+-    SCountBlock* m_pCount;
+-    ~CCountedPointer_CTexture()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                test_delete(m_pCount);
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-};
+-class CGraphicFrameData { public:
+-    unsigned long            ReferenceCount;
+-    void*                    Data;
+-    CCountedPointer_CTexture PTexture;
+-    unsigned char            _pad10[0xa];
+-    unsigned char            m_flags;
+-    void Uninitialise() { ++g_uninitialised; }    // stands in for 0x009FCBA0
+-    ~CGraphicFrameData()
+-    {
+-        if (m_flags & 0x10)
+-            Uninitialise();
+-    }
+-};
+-class CGraphicFrame { public:
+-    CGraphicFrameData* FrameData;
+-    ~CGraphicFrame()
+-    {
+-        CGraphicFrameData* data = FrameData;
+-        if (data) {
+-            if (--data->ReferenceCount == 0) {
+-                data->~CGraphicFrameData();
+-                test_delete(data);
+-            }
+-            FrameData = 0;
+-        }
+-    }
+-};
+-struct __false_type { };
+-template <class T> inline void _Destroy(T* p) { p->~T(); }
+-void __destroy_aux(CGraphicFrame* first, CGraphicFrame* last, const __false_type&)
++#include <cstring>
++#include <malloc.h>
++struct Block { unsigned long Count; void (__fastcall* Destroy)(void*); void* Texture; };
++#pragma pack(push, 1)
++struct FrameData { unsigned long References; void* Memory; void* Texture; Block* Info; unsigned short Sizes[5]; unsigned char Flags; };   // 0x1B bytes
++#pragma pack(pop)
++static int g_fails; static char g_log[400]; static int g_textures[2]; static Block g_blocks[2]; static FrameData g_data[2];
++static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
++static void __fastcall Destroy(void* texture) { Log(texture == &g_textures[0] ? "d0 " : texture == &g_textures[1] ? "d1 " : "d? "); }
++// the last reference goes: u = Uninitialise, d = the texture, B = its count block, F = the frame data; the number says which of the two. The data go back with both texture pointers 0.
++void __cdecl operator delete(void* p)
+ {
+-    for (; first != last; ++first)
+-        _Destroy(&*first);
++    for (int i = 0; i < 2; ++i) { if (p == &g_data[i]) { Log(g_data[i].Texture || g_data[i].Info || g_data[i].Sizes[0] != 0x5A5A ? "F-wrong " : i ? "F1 " : "F0 "); return; } if (p == &g_blocks[i]) { Log(i ? "B1 " : "B0 "); return; } }
++    Log("F? ");
+ }
+-static CGraphicFrameData* NewData(unsigned long refs, unsigned char flags)
++extern "C" void __fastcall StubUninitialise(FrameData* data) { Log(data == &g_data[0] ? "u0 " : data == &g_data[1] ? "u1 " : "u? "); }
++#pragma comment(linker, "/alternatename:?Uninitialise@CGraphicFrameData@@QAEXXZ=@StubUninitialise@4")
++static void Make(int i, unsigned long references, unsigned char flags, bool block, unsigned long count)
+ {
+-    CGraphicFrameData* d = static_cast<CGraphicFrameData*>(::operator new(sizeof(CGraphicFrameData)));
+-    d->ReferenceCount = refs;
+-    d->Data = 0;
+-    d->PTexture.m_pObject = 0;
+-    d->PTexture.m_pCount = 0;
+-    d->m_flags = flags;
+-    return d;
++    memset(&g_data[i], 0x5A, sizeof(FrameData)); g_data[i].References = references; g_data[i].Flags = flags; g_data[i].Texture = block ? &g_textures[i] : 0; g_data[i].Info = block ? &g_blocks[i] : 0;
++    g_blocks[i].Count = count; g_blocks[i].Destroy = Destroy; g_blocks[i].Texture = &g_textures[i]; g_log[0] = 0;
+ }
++static void Fail(const char* what) { ++g_fails; printf("%s: log %s, references %lu %lu, blocks %lu %lu\n", what, g_log, g_data[0].References, g_data[1].References, g_blocks[0].Count, g_blocks[1].Count); }
++static void Want(const char* what, const char* log, unsigned long references, unsigned long count) { if (strcmp(g_log, log) || g_data[0].References != references || g_blocks[0].Count != count) Fail(what); }
++extern "C" void __fastcall Function(FrameData** first, FrameData** last, const void* tag);
++#pragma comment(linker, "/alternatename:@Function@12=??$__destroy_aux@PAVCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@0ABU__false_type@0@@Z")
++static void Run(const char* what, int a, int b, int c, int from, int to, const char* log, unsigned long references, unsigned long count, unsigned long other)   // 0 and 1: the two data, 2: no data
++{
++    FrameData* data[3] = { &g_data[0], &g_data[1], 0 }; FrameData* was[5] = { &g_data[1], data[a], data[b], data[c], &g_data[1] }; FrameData* frames[5]; int i; memcpy(frames, was, sizeof was); g_log[0] = 0; char tag = 0x77;
++    char* level = (char*)_alloca(16); Function(frames + 1 + from, frames + 1 + to, &tag); if (level - (char*)_alloca(16) != 16) Fail("the stack moved");
++    Want(what, log, references, count); if (g_data[1].References != other || tag != 0x77) Fail(what); for (i = 0; i < 5; ++i) if (frames[i] != (i > from && i <= to ? 0 : was[i])) { printf("frame %d, ", i); Fail(what); }
++}
++static void Two(unsigned long first, unsigned char flags, bool block, unsigned long count, unsigned long second) { Make(0, first, flags, block, count); Make(1, second, 0x10, true, 1); }
+ int main()
+ {
+-    CGraphicFrameData* sole = NewData(1, 0x10);
+-    SCountBlock* block = static_cast<SCountBlock*>(::operator new(sizeof(SCountBlock)));
+-    block->m_references = 1; block->m_pfnDestroy = DestroyTexture; block->m_pObject = 0;
+-    sole->PTexture.m_pCount = block;
+-    CGraphicFrameData* shared = NewData(2, 0x10);
+-    union { void* p; char bytes[sizeof(CGraphicFrame) * 3]; } storage;
+-    CGraphicFrame* frames = reinterpret_cast<CGraphicFrame*>(storage.bytes);
+-    frames[0].FrameData = sole;
+-    frames[1].FrameData = shared;
+-    frames[2].FrameData = 0;
+-    __false_type tag;
+-    __destroy_aux(frames, frames, tag);
+-    if (g_deletes != 0 || frames[0].FrameData != sole) { std::printf("00b2efb0_TEST FAIL\n"); return 1; }
+-    __destroy_aux(frames, frames + 3, tag);
+-    if (g_uninitialised != 1 || g_texturesDestroyed != 1 || g_deletes != 2) { std::printf("00b2efb0_TEST FAIL\n"); return 1; }
+-    if (shared->ReferenceCount != 1 || frames[0].FrameData != 0 || frames[1].FrameData != 0) { std::printf("00b2efb0_TEST FAIL\n"); return 1; }
+-    ::operator delete(shared);
+-    std::printf("00b2efb0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    Two(1, 0x10, true, 1, 1); Run("no frame", 0, 1, 2, 1, 1, "", 1, 1, 1);
++    Two(1, 0x10, true, 1, 1); Run("two and an empty one", 0, 1, 2, 0, 3, "u0 d0 B0 F0 u1 d1 B1 F1 ", 0, 0, 0);
++    Two(1, 0x10, true, 1, 1); Run("the other order", 1, 2, 0, 0, 3, "u1 d1 B1 F1 u0 d0 B0 F0 ", 0, 0, 0);
++    Two(3, 0x10, true, 1, 9); Run("one thing three times", 0, 0, 0, 0, 3, "u0 d0 B0 F0 ", 0, 0, 9);
++    Two(4, 0x10, true, 1, 9); Run("one reference left", 0, 0, 0, 0, 3, "", 1, 1, 9);
++    Two(5, 0x10, true, 1, 9); Run("only the middle one", 1, 0, 1, 1, 2, "", 4, 1, 9);
++    Two(1, 0x10, true, 2, 9); Run("texture held by another", 2, 0, 1, 0, 2, "u0 F0 ", 0, 1, 9);
++    Two(1, 0x10, false, 5, 9); Run("no texture", 0, 1, 1, 0, 1, "u0 F0 ", 0, 5, 9);
++    Two(1, 0xEF, true, 1, 9); Run("every other flag, not initialised", 1, 1, 0, 2, 3, "d0 B0 F0 ", 0, 0, 9);
++    Two(1, 0, false, 5, 9); Run("nothing to undo", 0, 2, 2, 0, 3, "F0 ", 0, 5, 9);
++    printf(g_fails ? "00b2efb0_TEST FAIL\n" : "00b2efb0_TEST PASS\n"); return g_fails ? 1 : 0;
++}

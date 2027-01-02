@@ -1,0 +1,6 @@
+0041c0e0 ??4CGraphicFrame@@QAEABV0@ABV0@@Z 106 bytes equal to Fable.exe | PASS 0 0041c0e0_TEST PASS
+0041c150 ?ReleaseData@CGraphicFrame@@AAEXXZ 94 bytes equal to Fable.exe | PASS 0 0041c150_TEST PASS
+0041c700 ??1CGraphicFrame@@QAE@XZ 94 bytes equal to Fable.exe | PASS 0 0041c700_TEST PASS
+0041c0e0 head unit object against new unit object: selection 2 2 | bytes and relocations equal
+0041c150 head unit object against new unit object: selection 2 2 | bytes and relocations equal
+0041c700 head unit object against new unit object: selection 2 2 | bytes and relocations equal

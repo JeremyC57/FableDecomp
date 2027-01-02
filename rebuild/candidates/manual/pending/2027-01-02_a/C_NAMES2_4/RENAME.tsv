@@ -1,0 +1,2 @@
+old	new	address	note
+?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z	?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z	0041c260	the self (respell_batch)

@@ -1,0 +1,23 @@
+kit built at 1e77f47337 | compared with 6b2ae1e5e8 | changed files between them 445
+files of the kit 8 | changed 0
+rebuild/build_candidates.ps1 | lines of the rows 8 | changed 0
+rebuild/manifest/functions.tsv | lines of the rows 8 | changed 0
+rebuild/oracles/auto-re-candidates.tsv | lines of the rows 8 | changed 0
+rebuild/oracles/descriptive_names.tsv | lines of the rows 1 | changed 0
+rebuild/oracles/link_order.txt | lines of the rows 5 | changed 0
+rebuild/oracles/reloc_bindings.tsv | lines of the rows 18 | changed 0
+rebuild/oracles/self_symbols.tsv | lines of the rows 8 | changed 0
+headers changed 3 rebuild/include/engine/NGameComponentHelpers_CCaseInsensitiveStringCompare.h rebuild/include/stlport/fable_map.h rebuild/include/stlport/fable_containers.h
+RESULT: 0 files and 0 table lines of the kit differ
+
+the five rows that change a file, compiled and tested at 6b2ae1e5e8:
+0041c090 EQ pick-any | PASS 0 0041c090_TEST PASS
+0041c260 EQ pick-any | PASS 0 0041c260_TEST PASS
+009ff8d0 EQ strong | PASS 0 009ff8d0_TEST PASS
+00b2d330 EQ strong | PASS 0 00b2d330_TEST PASS
+00b2efb0 EQ pick-any | PASS 0 00b2efb0_TEST PASS
+their objects at 1e77f47337 and at 6b2ae1e5e8:
+0041c090 25 functions, 0 differ
+009ff8d0 22 functions, 0 differ
+00b2d330 130 functions, 0 differ
+00b2efb0 8 functions, 0 differ

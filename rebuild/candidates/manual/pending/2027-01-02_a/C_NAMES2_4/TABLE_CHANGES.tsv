@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z	0041c260	0041c260	respell_batch C_NAMES2_4: the PDB spelling, bound by 0041c260
