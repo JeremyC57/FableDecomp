@@ -1,0 +1,11 @@
+wrong variants of the unit 0x00991450, one change at a time; result of the row's test on the object
+0x00991450	noticed	: OpenedForWrite(false), OpenFlag(false)	->	: OpenedForWrite(false)
+0x00991450	noticed	: OpenedForWrite(false), OpenFlag(false)	->	: OpenFlag(false)
+0x00991450	noticed	FileHandle = (void*)-1; // INV	->	FileHandle = (void*)0; // INV
+0x00991450	noticed	if (FileHandle != (void*)-1)	->	if (FileHandle == (void*)-1)
+0x00991450	noticed	Manager.CloseAllStreamsForFile(this);	->	(nothing)
+0x00991450	noticed	CloseHandle(FileHandle);	->	(nothing)
+0x00991450	noticed	OpenFlag = false;	->	(nothing)
+0x00991450	noticed	{ Close(); }	->	{ }
+0x00991450	noticed	Manager.CloseAllStreamsForFile(this); CloseHandle(FileHandle);	->	CloseHandle(FileHandle); Manager.CloseAllStreamsForFile(this);
+9 changes, 9 noticed

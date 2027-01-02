@@ -1,0 +1,31 @@
+== 0098dfd0 ??0CThreadedFile@@QAE@XZ | equal -> equal
+   ??_GCThreadedFile@@UAEPAXI@Z | differs first byte at 3, 16 bytes differ -> equal | not reached from the row
+== 00991450 ??_GCThreadedFile@@UAEPAXI@Z | equal -> equal
+   ??0CThreadedFile@@QAE@XZ | differs first byte at 11, 12 bytes differ -> equal | not reached from the row
+   ?Create_CThreadedFile@@YAPAVCThreadedFile@@XZ | no home -> - | gone
+== 00c92ca0 _seed_curve@28 | equal -> equal
+   _max_seeds@12 | differs first byte at 27, 86 bytes differ -> equal | not reached from the row
+   _seed_chase | no home -> - | gone
+   _seed_chase@12 | - -> equal | not reached from the row
+== 00c92e20 _seed_loop@24 | equal -> equal
+   @_vp_tonemask@20 | - -> equal | not reached from the row
+   _max_seeds@12 | - -> equal | not reached from the row
+   _seed_chase@12 | - -> equal | not reached from the row
+   _vorbis_seed_loop_caller | no home -> - | gone
+== 00c92f10 _seed_chase@12 | equal -> equal
+   @_vp_tonemask@20 | - -> equal | not reached from the row
+   _max_seeds@12 | - -> equal | not reached from the row
+   _seed_curve@28 | - -> equal | not reached from the row
+   _seed_loop@24 | - -> equal | not reached from the row
+== 00c93080 _max_seeds@12 | equal -> equal
+   _seed_curve | no home -> - | gone
+   _seed_curve@28 | - -> equal | not reached from the row
+   _seed_loop@24 | differs first byte at 21, 40 bytes differ -> equal | not reached from the row
+== 00c93e30 @_vp_tonemask@20 | equal -> equal
+   _max_seeds@12 | differs first byte at 27, 86 bytes differ -> equal | used
+   _seed_chase | no home -> - | gone
+   _seed_chase@12 | - -> equal | used
+   _seed_curve | no home -> - | gone
+   _seed_curve@28 | - -> equal | used
+   _seed_loop@24 | differs first byte at 21, 40 bytes differ -> equal | used
+== 00c9c870 @mdct_forward@12 | equal -> equal

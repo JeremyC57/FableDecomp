@@ -1,0 +1,9 @@
+address	leaf
+0098dfd0	??0CThreadedFile@@QAE@XZ
+00991450	??_GCThreadedFile@@UAEPAXI@Z
+00c92ca0	_seed_curve@28
+00c92e20	_seed_loop@24
+00c92f10	_seed_chase@12
+00c93080	_max_seeds@12
+00c93e30	@_vp_tonemask@20
+00c9c870	@mdct_forward@12

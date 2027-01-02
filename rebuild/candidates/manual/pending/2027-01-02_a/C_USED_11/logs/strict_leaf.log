@@ -1,0 +1,15 @@
+00c92ca0   RELOCATION_MATCH PASS   seed_curve
+00c92f10   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c92f10   RELOCATION_MATCH PASS   seed_chase
+00c93e30   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c93e30   RELOCATION_MATCH PASS   _vp_tonemask
+00c92e20   RELOCATION_MATCH PASS   seed_loop
+00c93080   RELOCATION_MATCH PASS   max_seeds
+00c9c870   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c9c870   RELOCATION_MATCH PASS   mdct_forward
+0098dfd0   RELOCATION_MATCH PASS   CThreadedFile
+00991450   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+00991450   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00991450   WARN STANDIN_LEAF ??_GCThreadedFile@@UAEPAXI@Z (catalog CThreadedFile::`scalar_deleting_destructor'; names another function)
+00991450   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+strict leaf + headers: 8 / 8 MATCH or RELOCATION_MATCH with PASS

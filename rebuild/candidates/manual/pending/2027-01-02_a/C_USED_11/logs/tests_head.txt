@@ -1,0 +1,8 @@
+the two tests of CThreadedFile on the head's objects (each has to fail; 0x0098DFD0 does not even link)
+0098dfd0
+   LINK_FAIL with object
+   0098dfd0.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall CThreadedFile::~CThreadedFile(void)" (??1CThreadedFile@@UAE@XZ) referenced in function "public: virtual void * __thiscall CThreadedFile::`scalar deleting destructor'(unsigned int)" (??_GCThreadedFile@@UAEPAXI@Z)
+  TEST OUTPUT 00991450: exit code 1, wanted '00991450_TEST PASS', stdout "00991450_TEST FAIL, the row's object\n", stderr ''
+00991450
+   FAIL with object
+2 {'LINK_FAIL with object': 1, 'FAIL with object': 1}
