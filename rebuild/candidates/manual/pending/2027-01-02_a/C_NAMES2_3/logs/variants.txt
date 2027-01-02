@@ -1,0 +1,53 @@
+0041c7e0	FAIL	?_S_minimum@_Rb_tree_node_base@std	+3	mov eax, dword ptr [esp + 4]: offset 4 higher
+0041c7e0	FAIL	?_S_minimum@_Rb_tree_node_base@std	+6	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0041c7e0	FAIL	?_S_minimum@_Rb_tree_node_base@std	+9	je 0x19: the condition turned round
+0041c7e0	FAIL	?_S_minimum@_Rb_tree_node_base@std	+9	je 0x19: always taken
+0041c7e0	FAIL	?_S_minimum@_Rb_tree_node_base@std	+9	je 0x19: never taken
+0041c7e0	PASS	?_S_minimum@_Rb_tree_node_base@std	+f	lea ecx, [ecx]: offset 4 higher
+0041c7e0	FAIL	?_S_minimum@_Rb_tree_node_base@std	+11	mov eax, ecx: another register
+0041c7e0	FAIL	?_S_minimum@_Rb_tree_node_base@std	+14	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0041c7e0	FAIL	?_S_minimum@_Rb_tree_node_base@std	+17	jne 0x10: the condition turned round
+0041c7e0	FAIL	?_S_minimum@_Rb_tree_node_base@std	+17	jne 0x10: always taken
+0041c7e0	FAIL	?_S_minimum@_Rb_tree_node_base@std	+17	jne 0x10: never taken
+0092b230	FAIL	??0?$_List_iterator@PAVCThingGameO	+1	mov eax, ecx: another register
+0092b230	FAIL	??0?$_List_iterator@PAVCThingGameO	+5	mov ecx, dword ptr [esp + 4]: offset 4 higher
+0092b230	FAIL	??0?$_List_iterator@PAVCThingGameO	+9	ret 4: number ^4
+0092b240	FAIL	??E?$_List_iterator@PAVCThingGameO	+1	mov eax, ecx: another register
+0092b250	FAIL	?begin@?$list@PAVCThingGameObject@	+7	mov eax, dword ptr [esp + 4]: offset 4 higher
+0092b250	FAIL	?begin@?$list@PAVCThingGameObject@	+b	ret 4: number ^4
+0092b260	FAIL	?end@?$list@PAVCThingGameObject@@V	+5	mov eax, dword ptr [esp + 4]: offset 4 higher
+0092b260	FAIL	?end@?$list@PAVCThingGameObject@@V	+9	ret 4: number ^4
+0092b270	FAIL	??$__distance@U?$_List_iterator@PA	+3	mov ecx, dword ptr [esp + 4]: offset 4 higher
+0092b270	FAIL	??$__distance@U?$_List_iterator@PA	+7	mov edx, dword ptr [esp + 8]: offset 4 higher
+0092b270	FAIL	??$__distance@U?$_List_iterator@PA	+10	je 0x19: the condition turned round
+0092b270	FAIL	??$__distance@U?$_List_iterator@PA	+10	je 0x19: always taken
+0092b270	FAIL	??$__distance@U?$_List_iterator@PA	+10	je 0x19: never taken
+0092b270	FAIL	??$__distance@U?$_List_iterator@PA	+17	jne 0x12: the condition turned round
+0092b270	FAIL	??$__distance@U?$_List_iterator@PA	+17	jne 0x12: always taken
+0092b270	FAIL	??$__distance@U?$_List_iterator@PA	+17	jne 0x12: never taken
+0092b290	FAIL	??$distance@U?$_List_iterator@PAVC	+3	mov ecx, dword ptr [esp + 4]: offset 4 higher
+0092b290	FAIL	??$distance@U?$_List_iterator@PAVC	+7	mov edx, dword ptr [esp + 8]: offset 4 higher
+0092b290	FAIL	??$distance@U?$_List_iterator@PAVC	+10	je 0x19: the condition turned round
+0092b290	FAIL	??$distance@U?$_List_iterator@PAVC	+10	je 0x19: always taken
+0092b290	FAIL	??$distance@U?$_List_iterator@PAVC	+10	je 0x19: never taken
+0092b290	FAIL	??$distance@U?$_List_iterator@PAVC	+17	jne 0x12: the condition turned round
+0092b290	FAIL	??$distance@U?$_List_iterator@PAVC	+17	jne 0x12: always taken
+0092b290	FAIL	??$distance@U?$_List_iterator@PAVC	+17	jne 0x12: never taken
+0092b2b0	FAIL	?size@?$list@PAVCThingGameObject@@	+8	je 0x17: the condition turned round
+0092b2b0	FAIL	?size@?$list@PAVCThingGameObject@@	+8	je 0x17: always taken
+0092b2b0	FAIL	?size@?$list@PAVCThingGameObject@@	+8	je 0x17: never taken
+0092b2b0	FAIL	?size@?$list@PAVCThingGameObject@@	+c	lea ebx, [ebx]: offset 4 higher
+0092b2b0	FAIL	?size@?$list@PAVCThingGameObject@@	+15	jne 0x10: the condition turned round
+0092b2b0	FAIL	?size@?$list@PAVCThingGameObject@@	+15	jne 0x10: always taken
+0092b2b0	FAIL	?size@?$list@PAVCThingGameObject@@	+15	jne 0x10: never taken
+00ad01f0	FAIL	?_S_minimum@?$_Rb_tree@KU?$pair@$$	+3	mov eax, dword ptr [esp + 4]: offset 4 higher
+00ad01f0	FAIL	?_S_minimum@?$_Rb_tree@KU?$pair@$$	+6	mov ecx, dword ptr [eax + 8]: offset 4 higher
+00ad01f0	FAIL	?_S_minimum@?$_Rb_tree@KU?$pair@$$	+9	je 0x19: the condition turned round
+00ad01f0	FAIL	?_S_minimum@?$_Rb_tree@KU?$pair@$$	+9	je 0x19: always taken
+00ad01f0	FAIL	?_S_minimum@?$_Rb_tree@KU?$pair@$$	+9	je 0x19: never taken
+00ad01f0	PASS	?_S_minimum@?$_Rb_tree@KU?$pair@$$	+f	lea ecx, [ecx]: offset 4 higher
+00ad01f0	FAIL	?_S_minimum@?$_Rb_tree@KU?$pair@$$	+11	mov eax, ecx: another register
+00ad01f0	FAIL	?_S_minimum@?$_Rb_tree@KU?$pair@$$	+14	mov ecx, dword ptr [eax + 8]: offset 4 higher
+00ad01f0	FAIL	?_S_minimum@?$_Rb_tree@KU?$pair@$$	+17	jne 0x10: the condition turned round
+00ad01f0	FAIL	?_S_minimum@?$_Rb_tree@KU?$pair@$$	+17	jne 0x10: always taken
+00ad01f0	FAIL	?_S_minimum@?$_Rb_tree@KU?$pair@$$	+17	jne 0x10: never taken

@@ -1,0 +1,13 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13081 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: operator ??E?$_List_iterator@USListElement_0092b240@@@@QAEAAU0@XZ: 39208 class-token rows, 2976 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 45751 landed candidate objects
+orphan check: preprocessor cache 89429 hits, 271 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 45739 hits (5114 of them thin rows read from their unit), 12 compiled ($S/orphan_cache)
+  ??$__distance@U?$_List_iterator@USListElement_0092b270@@@@@@YAJABU?$_List_iterator@USListElement_0092b270@@@@0ABUinput_iterator_tag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__distance@U?$_List_iterator@USListElement_0092b290@@@@@@YAJABU?$_List_iterator@USListElement_0092b290@@@@0ABUinput_iterator_tag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_List_iterator@USListElement_0092b230@@@@QAE@PAU_List_node_base@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??E?$_List_iterator@USListElement_0092b240@@@@QAEAAU0@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?begin@?$list@USListElement_0092b250@@@@QAE?AU?$_List_iterator@USListElement_0092b250@@@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?end@?$list@USListElement_0092b260@@@@QAE?AU?$_List_iterator@USListElement_0092b260@@@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?size@?$list@USListElement_0092b2b0@@@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared

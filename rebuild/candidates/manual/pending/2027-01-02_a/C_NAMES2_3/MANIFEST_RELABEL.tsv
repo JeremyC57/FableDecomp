@@ -1,0 +1,9 @@
+address	module	name	manifest_name_now	manifest_module_now
+0092b2b0	std::list<CThingGameObject*>	size	FUN_0092b2b0	_global
+0092b230	std::_List_iterator<CThingGameObject*,std::_Const_traits<CThingGameObject*> >	_List_iterator	FUN_0092b230	_global
+0092b240	std::_List_iterator<CThingGameObject*,std::_Const_traits<CThingGameObject*> >	operator++	FUN_0092b240	_global
+0092b250	std::list<CThingGameObject*>	begin	FUN_0092b250	_global
+0092b260	std::list<CThingGameObject*>	end	FUN_0092b260	_global
+0092b270	std	__distance<std::_List_iterator<CThingGameObject*,std::_Const_traits<CThingGameObject*> > >	FUN_0092b270	_global
+0092b290	std	distance<std::_List_iterator<CThingGameObject*,std::_Const_traits<CThingGameObject*> > >	FUN_0092b290	_global
+00ad01f0	std::_Rb_tree<unsigned long,std::pair<const unsigned long,float> >	_S_minimum	_S_minimum	std::_Rb_tree_node_base
