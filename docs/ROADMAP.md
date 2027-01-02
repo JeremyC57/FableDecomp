@@ -15,6 +15,8 @@ The first builds run; new ones wait until the names are consistent. Lists, sizes
 - [ ] Proof: `check_link.py` on the uncut objects without an alias list finds nothing wrong and nothing open; the lists get a test with deliberate mistakes
 - Parked: exact replay of a recorded quest (`gametest/fablerec.c`). Even with the game's own forced tick and the recorded random number set, the numbers part again after a few steps. The two recorded runs of the owner show no difference in cutscenes, places or pace.
 
+- [ ] Later, after the naming work (owner decides when): 6,060 rows have an empty test that only prints its pass line (`rebuild/candidates/manual/EMPTY_TESTS_2027-01-02.tsv`). Their bytes are compared with Fable.exe all the same. Kits cure the ones they change.
+
 ## Linking and building the game (owner priority, 2026-12-22)
 
 Measured on the trial link of 2026-12-22 (snapshot 60702875d4, 55,599 objects, all compile; data and method in
