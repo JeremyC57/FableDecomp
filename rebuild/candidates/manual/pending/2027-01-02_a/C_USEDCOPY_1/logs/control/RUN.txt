@@ -1,0 +1,9 @@
+Scripts in this folder; environment: K = kit folder with src.py (texts), tests.py, notes.py; W = clean worktree; the eight texts lie as files in the kit's stage
+texts, objects, tests: python3 mk.py                 kit inputs: python3 mkinput.py; bash mkpatch.sh
+planted mistakes: python3 varm.py <row>...           output logs/variants.txt; each row's own function and the copy that the kit cures (MORE in src.py)
+copies:   python3 eight.py                           output logs/copies.txt: every copy with an address in the eight objects, at the head and in the kit
+alone:    python3 selflink.py                        output logs/selflink.txt
+before the build: bash prebuild.sh                   pk_all.py, strongdef_check.py and aligncheck.py by hand; output logs/prebuild.txt
+homes:    python3 home_report.py <kit folder>        on a clean worktree only; output logs/home_change.txt
+moves:    logs/moves_expected.txt was written before the build; logs/moves_tracker.txt is what the tracker of the pre-check printed
+build and checks: bash chain.sh <kit>

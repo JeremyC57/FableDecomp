@@ -1,0 +1,418 @@
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+5	push edi: left out
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+a	jne 0x67: the condition turned round
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+a	jne 0x67: always taken
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+a	jne 0x67: never taken
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+c	push esi: left out
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+e	push 0x14: number ^4
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+d	push 0x14: left out
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+15	mov esi, eax: another register
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+18	add esp, 4: number ^4
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+1b	je 0x54: the condition turned round
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+1b	je 0x54: always taken
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+1b	je 0x54: never taken
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+24	push 0xc: number ^4
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+23	push 0xc: left out
+00436fb0	PASS	?Get@?$CTBaseSingleton@VCEngineMan	+27	mov dword ptr [esi + 4], edi: offset 4 higher
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+31	mov dword ptr [eax + 4], eax: offset 4 higher
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+34	mov dword ptr [esi + 4], eax: offset 4 higher
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+37	add esp, 4: number ^4
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+3a	mov dword ptr [esi + 8], edi: offset 4 higher
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+3d	mov dword ptr [esi + 0xc], edi: offset 4 higher
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+3e	push esi: left out
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+46	mov dword ptr [esi + 0x10], edi: offset 4 higher
+00436fb0	FAIL	?Get@?$CTBaseSingleton@VCEngineMan	+56	push esi: left out
+00436fb0	FAIL	??_GCEngineManager@@UAEPAXI@Z	+0	push esi: left out
+00436fb0	FAIL	??_GCEngineManager@@UAEPAXI@Z	+2	mov esi, ecx: another register
+00436fb0	FAIL	??_GCEngineManager@@UAEPAXI@Z	+b	test byte ptr [esp + 8], 1: offset 4 higher
+00436fb0	FAIL	??_GCEngineManager@@UAEPAXI@Z	+c	test byte ptr [esp + 8], 1: number ^4
+00436fb0	FAIL	??_GCEngineManager@@UAEPAXI@Z	+d	je 0x18: the condition turned round
+00436fb0	FAIL	??_GCEngineManager@@UAEPAXI@Z	+d	je 0x18: always taken
+00436fb0	FAIL	??_GCEngineManager@@UAEPAXI@Z	+d	je 0x18: never taken
+00436fb0	FAIL	??_GCEngineManager@@UAEPAXI@Z	+f	push esi: left out
+00436fb0	FAIL	??_GCEngineManager@@UAEPAXI@Z	+17	add esp, 4: number ^4
+00436fb0	FAIL	??_GCEngineManager@@UAEPAXI@Z	+19	mov eax, esi: another register
+00436fb0	FAIL	??_GCEngineManager@@UAEPAXI@Z	+1c	ret 4: number ^4
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+0	push ebp: left out
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+2	mov ebp, esp: another register
+004f932c	PASS	??4?$vector@VCAttackHistoryCombo@@	+3	push ecx: left out
+004f932c	PASS	??4?$vector@VCAttackHistoryCombo@@	+4	push ecx: left out
+004f932c	PASS	??4?$vector@VCAttackHistoryCombo@@	+5	push ebx: left out
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+8	mov ebx, dword ptr [ebp + 8]: offset 4 higher
+004f932c	PASS	??4?$vector@VCAttackHistoryCombo@@	+9	push esi: left out
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+b	mov esi, ecx: another register
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+1a	mov edx, dword ptr [esi + 8]: offset 4 higher
+004f932c	PASS	??4?$vector@VCAttackHistoryCombo@@	+1b	push edi: left out
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+1e	mov edi, dword ptr [ebx + 4]: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+21	mov dword ptr [ebp - 8], edi: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+28	sar edi, 4: number ^4
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+2b	sar edx, 4: number ^4
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+30	mov dword ptr [ebp - 4], edi: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+31	jbe 0x56: the condition turned round
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+31	jbe 0x56: always taken
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+31	jbe 0x56: never taken
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+35	push dword ptr [ebp - 8]: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+33	push dword ptr [ebp - 8]: left out
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+36	push ecx: left out
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+37	push edi: left out
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+39	mov ecx, esi: another register
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+40	mov ecx, esi: another register
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+42	mov ebx, eax: another register
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+49	mov eax, edi: another register
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+4c	shl eax, 4: number ^4
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+53	mov dword ptr [esi + 8], eax: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+58	mov edx, dword ptr [esi + 4]: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+5f	sar edx, 4: number ^4
+004f932c	PASS	??4?$vector@VCAttackHistoryCombo@@	+64	lea edi, [ebp + 0xb]: offset 4 higher
+004f932c	PASS	??4?$vector@VCAttackHistoryCombo@@	+68	lea eax, [ebp + 0xb]: offset 4 higher
+004f932c	PASS	??4?$vector@VCAttackHistoryCombo@@	+69	push eax: left out
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+6a	push dword ptr [esi]: left out
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+6c	jb 0x86: the condition turned round
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+6c	jb 0x86: always taken
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+6c	jb 0x86: never taken
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+70	mov edx, dword ptr [ebp - 8]: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+78	mov edx, dword ptr [esi + 4]: offset 4 higher
+004f932c	PASS	??4?$vector@VCAttackHistoryCombo@@	+7b	lea ecx, [ebp + 0xb]: offset 4 higher
+004f932c	PASS	??4?$vector@VCAttackHistoryCombo@@	+7c	push ecx: left out
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+7e	mov ecx, eax: another register
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+88	shl edx, 4: number ^4
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+92	mov eax, dword ptr [esi + 4]: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+95	mov ecx, dword ptr [ebx + 4]: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+97	mov edi, eax: another register
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+9c	mov dword ptr [ebp + 8], ecx: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+9f	sar edi, 4: number ^4
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+a2	shl edi, 4: number ^4
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+a6	mov ebx, eax: another register
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+a9	je 0xc8: the condition turned round
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+a9	je 0xc8: always taken
+004f932c	PASS	??4?$vector@VCAttackHistoryCombo@@	+a9	je 0xc8: never taken
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+ad	je 0xbd: the condition turned round
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+ad	je 0xbd: always taken
+004f932c	PASS	??4?$vector@VCAttackHistoryCombo@@	+ad	je 0xbd: never taken
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+af	push edi: left out
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+b1	mov ecx, ebx: another register
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+b9	mov eax, dword ptr [edi + 0xc]: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+bc	mov dword ptr [ebx + 0xc], eax: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+bf	add edi, 0x10: number ^4
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+c2	add ebx, 0x10: number ^4
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+c5	cmp edi, dword ptr [ebp + 8]: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+c6	jne 0xab: the condition turned round
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+c6	jne 0xab: always taken
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+c6	jne 0xab: never taken
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+ca	mov edi, dword ptr [ebp - 4]: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+cd	shl edi, 4: number ^4
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+d2	mov dword ptr [esi + 4], edi: offset 4 higher
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+d5	mov eax, esi: another register
+004f932c	FAIL	??4?$vector@VCAttackHistoryCombo@@	+da	ret 4: number ^4
+004f932c	FAIL	??_GCAttackHistoryCombo@@QAEPAXI@Z	+0	push esi: left out
+004f932c	FAIL	??_GCAttackHistoryCombo@@QAEPAXI@Z	+2	mov esi, ecx: another register
+004f932c	FAIL	??_GCAttackHistoryCombo@@QAEPAXI@Z	+7	je 0x10: the condition turned round
+004f932c	FAIL	??_GCAttackHistoryCombo@@QAEPAXI@Z	+7	je 0x10: always taken
+004f932c	FAIL	??_GCAttackHistoryCombo@@QAEPAXI@Z	+7	je 0x10: never taken
+004f932c	FAIL	??_GCAttackHistoryCombo@@QAEPAXI@Z	+9	push eax: left out
+004f932c	FAIL	??_GCAttackHistoryCombo@@QAEPAXI@Z	+13	test byte ptr [esp + 8], 1: offset 4 higher
+004f932c	FAIL	??_GCAttackHistoryCombo@@QAEPAXI@Z	+14	test byte ptr [esp + 8], 1: number ^4
+004f932c	FAIL	??_GCAttackHistoryCombo@@QAEPAXI@Z	+15	je 0x1e: the condition turned round
+004f932c	FAIL	??_GCAttackHistoryCombo@@QAEPAXI@Z	+15	je 0x1e: always taken
+004f932c	FAIL	??_GCAttackHistoryCombo@@QAEPAXI@Z	+15	je 0x1e: never taken
+004f932c	FAIL	??_GCAttackHistoryCombo@@QAEPAXI@Z	+17	push esi: left out
+004f932c	FAIL	??_GCAttackHistoryCombo@@QAEPAXI@Z	+1f	mov eax, esi: another register
+004f932c	FAIL	??_GCAttackHistoryCombo@@QAEPAXI@Z	+22	ret 4: number ^4
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+0	push ebp: left out
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+2	mov ebp, esp: another register
+0053cef6	PASS	?_M_insert_overflow@?$vector@V?$ma	+3	push ecx: left out
+0053cef6	PASS	?_M_insert_overflow@?$vector@V?$ma	+4	push ecx: left out
+0053cef6	PASS	?_M_insert_overflow@?$vector@V?$ma	+5	push ebx: left out
+0053cef6	PASS	?_M_insert_overflow@?$vector@V?$ma	+6	push esi: left out
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+8	mov esi, ecx: another register
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+b	mov eax, dword ptr [esi + 4]: offset 4 higher
+0053cef6	PASS	?_M_insert_overflow@?$vector@V?$ma	+e	push edi: left out
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+10	push 0xc: number ^4
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+f	push 0xc: left out
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+17	lea ecx, [ebp + 0x14]: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+1a	cmp eax, dword ptr [ebp + 0x14]: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+1d	mov dword ptr [ebp - 4], eax: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+1e	jb 0x23: the condition turned round
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+1e	jb 0x23: always taken
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+1e	jb 0x23: never taken
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+22	lea ecx, [ebp - 4]: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+28	push 0: number ^4
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+27	push 0: left out
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+2b	lea ebx, [esi + 8]: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+2c	push edi: left out
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+2e	mov ecx, ebx: another register
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+36	mov edx, dword ptr [ebp + 8]: offset 4 higher
+0053cef6	PASS	?_M_insert_overflow@?$vector@V?$ma	+39	lea ecx, [ebp + 0x1b]: offset 4 higher
+0053cef6	PASS	?_M_insert_overflow@?$vector@V?$ma	+3a	push ecx: left out
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+3d	push eax: left out
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+40	mov dword ptr [ebp - 8], eax: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+48	mov edx, dword ptr [ebp + 0x14]: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+4b	cmp edx, 1: number ^4
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+4d	mov ecx, eax: another register
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+50	mov dword ptr [ebp - 4], ecx: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+51	jne 0x65: the condition turned round
+0053cef6	PASS	?_M_insert_overflow@?$vector@V?$ma	+51	jne 0x65: always taken
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+51	jne 0x65: never taken
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+55	je 0x5f: the condition turned round
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+55	je 0x5f: always taken
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+55	je 0x5f: never taken
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+59	push dword ptr [ebp + 0xc]: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+57	push dword ptr [ebp + 0xc]: left out
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+61	add dword ptr [ebp - 4], 0xc: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+62	add dword ptr [ebp - 4], 0xc: number ^4
+0053cef6	PASS	?_M_insert_overflow@?$vector@V?$ma	+67	lea eax, [ebp + 0x1b]: offset 4 higher
+0053cef6	PASS	?_M_insert_overflow@?$vector@V?$ma	+68	push eax: left out
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+6b	push dword ptr [ebp + 0xc]: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+69	push dword ptr [ebp + 0xc]: left out
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+73	mov dword ptr [ebp - 4], eax: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+76	cmp byte ptr [ebp + 0x18], 0: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+77	cmp byte ptr [ebp + 0x18], 0: number ^4
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+78	jne 0x8f: the condition turned round
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+78	jne 0x8f: always taken
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+78	jne 0x8f: never taken
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+7c	mov edx, dword ptr [esi + 4]: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+7f	mov ecx, dword ptr [ebp + 8]: offset 4 higher
+0053cef6	PASS	?_M_insert_overflow@?$vector@V?$ma	+82	lea eax, [ebp + 0x1b]: offset 4 higher
+0053cef6	PASS	?_M_insert_overflow@?$vector@V?$ma	+83	push eax: left out
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+86	push dword ptr [ebp - 4]: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+84	push dword ptr [ebp - 4]: left out
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+8e	mov dword ptr [ebp - 4], eax: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+90	mov ecx, esi: another register
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+98	mov ecx, dword ptr [ebp - 4]: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+9b	mov eax, dword ptr [ebp - 8]: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+9e	mov dword ptr [esi + 4], ecx: offset 4 higher
+0053cef6	FAIL	?_M_insert_overflow@?$vector@V?$ma	+ae	ret 0x14: number ^4
+0066ccc0	FAIL	??0CRegionMinimap@@QAE@XZ	+1	mov eax, ecx: another register
+0066ccc0	FAIL	??0CRegionMinimap@@QAE@XZ	+6	mov dword ptr [eax + 0x24], 0: offset 4 higher
+0066ccc0	FAIL	??0CRegionMinimap@@QAE@XZ	+d	mov dword ptr [eax + 0x28], ecx: offset 4 higher
+0066ccc0	FAIL	??0CRegionMinimap@@QAE@XZ	+10	mov dword ptr [eax + 0x2c], ecx: offset 4 higher
+0066ccc0	FAIL	??0CRegionMinimap@@QAE@XZ	+13	mov dword ptr [eax + 0x34], ecx: offset 4 higher
+0066ccc0	FAIL	??0CRegionMinimap@@QAE@XZ	+16	mov dword ptr [eax + 0x38], ecx: offset 4 higher
+0066ccc0	FAIL	??0CRegionMinimap@@QAE@XZ	+19	mov dword ptr [eax + 0x48], ecx: offset 4 higher
+0066ccc0	FAIL	??0CRegionMinimap@@QAE@XZ	+1c	mov dword ptr [eax + 0x4c], ecx: offset 4 higher
+0066ccc0	FAIL	??0CRegionMinimap@@QAE@XZ	+1f	mov dword ptr [eax + 0x50], ecx: offset 4 higher
+0066ccc0	FAIL	??0CRegionMinimap@@QAE@XZ	+22	mov dword ptr [eax + 0x58], ecx: offset 4 higher
+0066ccc0	FAIL	??0CRegionMinimap@@QAE@XZ	+25	mov dword ptr [eax + 0x5c], ecx: offset 4 higher
+0066ccc0	FAIL	??0CRegionMinimap@@QAE@XZ	+28	mov dword ptr [eax + 0x60], ecx: offset 4 higher
+0066ccc0	FAIL	??_GCSurface@@UAEPAXI@Z	+0	push esi: left out
+0066ccc0	FAIL	??_GCSurface@@UAEPAXI@Z	+2	mov esi, ecx: another register
+0066ccc0	FAIL	??_GCSurface@@UAEPAXI@Z	+11	test byte ptr [esp + 8], 1: offset 4 higher
+0066ccc0	FAIL	??_GCSurface@@UAEPAXI@Z	+12	test byte ptr [esp + 8], 1: number ^4
+0066ccc0	FAIL	??_GCSurface@@UAEPAXI@Z	+13	je 0x1e: the condition turned round
+0066ccc0	FAIL	??_GCSurface@@UAEPAXI@Z	+13	je 0x1e: always taken
+0066ccc0	FAIL	??_GCSurface@@UAEPAXI@Z	+13	je 0x1e: never taken
+0066ccc0	FAIL	??_GCSurface@@UAEPAXI@Z	+15	push esi: left out
+0066ccc0	FAIL	??_GCSurface@@UAEPAXI@Z	+1d	add esp, 4: number ^4
+0066ccc0	FAIL	??_GCSurface@@UAEPAXI@Z	+1f	mov eax, esi: another register
+0066ccc0	FAIL	??_GCSurface@@UAEPAXI@Z	+22	ret 4: number ^4
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+0	push ebx: left out
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+1	push ebp: left out
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+2	push esi: left out
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+3	push edi: left out
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+5	mov edi, ecx: another register
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+9	mov ecx, dword ptr [esp + 0x14]: offset 4 higher
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+c	mov edx, dword ptr [edi + 4]: offset 4 higher
+007d2260	PASS	?erase@?$vector@VCShoveHaPennyRegi	+e	push 0: number ^4
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+d	push 0: left out
+007d2260	PASS	?erase@?$vector@VCShoveHaPennyRegi	+12	lea eax, [esp + 0x18]: offset 4 higher
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+13	push eax: left out
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+14	push ecx: left out
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+18	mov ecx, dword ptr [esp + 0x24]: offset 4 higher
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+20	mov ebp, dword ptr [edi + 4]: offset 4 higher
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+22	mov ebx, eax: another register
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+26	mov esi, ebx: another register
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+27	je 0x3f: the condition turned round
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+27	je 0x3f: always taken
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+27	je 0x3f: never taken
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+2c	lea esp, [esp]: offset 4 higher
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+33	push 0: number ^4
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+32	push 0: left out
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+35	mov ecx, esi: another register
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+3a	add esi, 0x30: number ^4
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+3d	jne 0x30: the condition turned round
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+3d	jne 0x30: always taken
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+3d	jne 0x30: never taken
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+42	mov eax, dword ptr [esp + 0x14]: offset 4 higher
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+45	mov dword ptr [edi + 4], ebx: offset 4 higher
+007d2260	FAIL	?erase@?$vector@VCShoveHaPennyRegi	+4b	ret 8: number ^4
+00a148d0	FAIL	??0CAsyncLoadingMemoryPool@@QAE@XZ	+0	push esi: left out
+00a148d0	FAIL	??0CAsyncLoadingMemoryPool@@QAE@XZ	+2	mov esi, ecx: another register
+00a148d0	FAIL	??0CAsyncLoadingMemoryPool@@QAE@XZ	+f	mov eax, esi: another register
+00a148d0	FAIL	??_GCAsyncLoadingMemoryPool@@UAEPA	+0	push esi: left out
+00a148d0	FAIL	??_GCAsyncLoadingMemoryPool@@UAEPA	+2	mov esi, ecx: another register
+00a148d0	FAIL	??_GCAsyncLoadingMemoryPool@@UAEPA	+11	test byte ptr [esp + 8], 1: offset 4 higher
+00a148d0	FAIL	??_GCAsyncLoadingMemoryPool@@UAEPA	+12	test byte ptr [esp + 8], 1: number ^4
+00a148d0	FAIL	??_GCAsyncLoadingMemoryPool@@UAEPA	+13	je 0x1e: the condition turned round
+00a148d0	FAIL	??_GCAsyncLoadingMemoryPool@@UAEPA	+13	je 0x1e: always taken
+00a148d0	FAIL	??_GCAsyncLoadingMemoryPool@@UAEPA	+13	je 0x1e: never taken
+00a148d0	FAIL	??_GCAsyncLoadingMemoryPool@@UAEPA	+15	push esi: left out
+00a148d0	FAIL	??_GCAsyncLoadingMemoryPool@@UAEPA	+1d	add esp, 4: number ^4
+00a148d0	FAIL	??_GCAsyncLoadingMemoryPool@@UAEPA	+1f	mov eax, esi: another register
+00a148d0	FAIL	??_GCAsyncLoadingMemoryPool@@UAEPA	+22	ret 4: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+2	sub esp, 0x14: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+6	fld dword ptr [esp + 0x20]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+a	mov dword ptr [esp + 4], ecx: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+15	test ah, 5: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+16	jp 0x20: the condition turned round
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+16	jp 0x20: always taken
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+16	jp 0x20: never taken
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+1b	mov dword ptr [esp + 0x20], 0: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+1c	mov dword ptr [esp + 0x20], 0: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+23	mov edx, dword ptr [esp + 0x1c]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+2b	mov dword ptr [esp + 8], eax: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+32	push ebx: left out
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+33	push ebp: left out
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+34	push esi: left out
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+35	push edi: left out
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+38	lea ebp, [ecx + 0x698]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+3f	lea esp, [esp]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+43	mov ecx, dword ptr [esp + 0x28]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+46	mov edx, dword ptr [ebp + 4]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+49	mov esi, dword ptr [ebp]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+52	sar edx, 2: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+5d	mov eax, dword ptr [ebp + 4]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+60	mov edx, dword ptr [ebp]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+62	mov ecx, eax: another register
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+67	lea esi, [ebx + 1]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+6a	sar ecx, 2: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+70	mov dword ptr [esp + 0x1c], 0xbf800000: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+71	mov dword ptr [esp + 0x1c], 0xbf800000: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+75	jae 0x9b: the condition turned round
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+75	jae 0x9b: always taken
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+75	jae 0x9b: never taken
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+7c	jne 0x85: the condition turned round
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+7c	jne 0x85: always taken
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+7c	jne 0x85: never taken
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+7f	mov eax, ecx: another register
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+82	mov dword ptr [ebp + 4], eax: offset 4 higher
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+86	mov edi, eax: another register
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+89	push edi: left out
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+8a	push eax: left out
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+8b	push ecx: left out
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+93	add esp, 0xc: number ^4
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+98	mov dword ptr [ebp + 4], eax: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+9e	lea edx, [esp + 0x1c]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+9f	push edx: left out
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+a1	mov edx, esi: another register
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+a4	push edx: left out
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+a5	push eax: left out
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+a7	mov ecx, ebp: another register
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+b0	mov edi, dword ptr [esp + 0x14]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+b3	mov eax, dword ptr [edi + 0x6a8]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+b9	mov ecx, dword ptr [edi + 0x6a4]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+bf	add edi, 0x6a4: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+c4	mov edx, eax: another register
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+cc	mov byte ptr [esp + 0x13], 0: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+cd	mov byte ptr [esp + 0x13], 0: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+ce	jae 0xf3: the condition turned round
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+ce	jae 0xf3: always taken
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+ce	jae 0xf3: never taken
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+d4	jne 0xdd: the condition turned round
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+d4	jne 0xdd: always taken
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+d4	jne 0xdd: never taken
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+d7	mov eax, ecx: another register
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+da	mov dword ptr [edi + 4], eax: offset 4 higher
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+de	mov esi, eax: another register
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+e1	push esi: left out
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+e2	push eax: left out
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+e3	push ecx: left out
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+eb	add esp, 0xc: number ^4
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+f0	mov dword ptr [edi + 4], eax: offset 4 higher
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+f8	lea edx, [esp + 0x13]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+f9	push edx: left out
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+fc	push ecx: left out
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+fd	push eax: left out
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+ff	mov ecx, edi: another register
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+107	mov eax, dword ptr [ebp]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+118	test ah, 5: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+119	jp 0x174: the condition turned round
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+119	jp 0x174: always taken
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+119	jp 0x174: never taken
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+11e	mov ecx, dword ptr [esp + 0x14]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+121	mov eax, dword ptr [ecx + 0x690]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+127	mov edx, dword ptr [ecx + 0x694]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+12d	add ecx, 0x68c: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+136	mov dword ptr [esp + 0x20], ebx: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+137	je 0x154: the condition turned round
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+137	je 0x154: always taken
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+137	je 0x154: never taken
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+13b	je 0x13f: the condition turned round
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+13b	je 0x13f: always taken
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+13b	je 0x13f: never taken
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+141	mov eax, dword ptr [ecx + 4]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+145	fld dword ptr [esp + 0x30]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+148	add eax, 4: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+14b	mov dword ptr [ecx + 4], eax: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+14e	mov eax, dword ptr [ebp]: offset 4 higher
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+155	push 1: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+154	push 1: left out
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+157	push 1: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+156	push 1: left out
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+15b	lea edx, [esp + 0x38]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+15c	push edx: left out
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+160	lea edx, [esp + 0x2c]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+161	push edx: left out
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+162	push eax: left out
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+16b	fld dword ptr [esp + 0x30]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+16e	mov eax, dword ptr [ebp]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+179	fcomp dword ptr [esp + 0x30]: offset 4 higher
+00b67ec0	PASS	?AddFrameForegroundTexturesUsed@CE	+17e	test ah, 0x41: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+17f	jne 0x187: the condition turned round
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+17f	jne 0x187: always taken
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+17f	jne 0x187: never taken
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+184	mov edx, dword ptr [esp + 0x30]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+18a	mov eax, dword ptr [esp + 0x18]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+18e	mov ecx, dword ptr [esp + 0x2c]: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+195	mov dword ptr [esp + 0x18], eax: offset 4 higher
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+1a2	add esp, 0x14: number ^4
+00b67ec0	FAIL	?AddFrameForegroundTexturesUsed@CE	+1a4	ret 0xc: number ^4
+00df5c90	FAIL	??0CQ_TraderConflictEvilScript@NSc	+0	push esi: left out
+00df5c90	FAIL	??0CQ_TraderConflictEvilScript@NSc	+2	mov esi, ecx: another register
+00df5c90	FAIL	??0CQ_TraderConflictEvilScript@NSc	+b	mov eax, dword ptr [esp + 0xc]: offset 4 higher
+00df5c90	FAIL	??0CQ_TraderConflictEvilScript@NSc	+f	mov ecx, dword ptr [esp + 8]: offset 4 higher
+00df5c90	FAIL	??0CQ_TraderConflictEvilScript@NSc	+12	mov dword ptr [esi + 0x40], eax: offset 4 higher
+00df5c90	FAIL	??0CQ_TraderConflictEvilScript@NSc	+15	mov dword ptr [esi + 0x44], ecx: offset 4 higher
+00df5c90	FAIL	??0CQ_TraderConflictEvilScript@NSc	+20	mov dword ptr [esi + 0x48], eax: offset 4 higher
+00df5c90	FAIL	??0CQ_TraderConflictEvilScript@NSc	+23	mov dword ptr [esi + 0x4c], eax: offset 4 higher
+00df5c90	FAIL	??0CQ_TraderConflictEvilScript@NSc	+26	mov dword ptr [esi + 0x50], eax: offset 4 higher
+00df5c90	FAIL	??0CQ_TraderConflictEvilScript@NSc	+31	call dword ptr [edx + 0x15c]: offset 4 higher
+00df5c90	FAIL	??0CQ_TraderConflictEvilScript@NSc	+37	mov dword ptr [esi + 0x6c], eax: offset 4 higher
+00df5c90	FAIL	??0CQ_TraderConflictEvilScript@NSc	+39	mov eax, esi: another register
+00df5c90	FAIL	??0CQ_TraderConflictEvilScript@NSc	+3c	ret 8: number ^4
+00df5c90	FAIL	??_GCQ_TraderConflictEvilScript@NS	+0	push esi: left out
+00df5c90	FAIL	??_GCQ_TraderConflictEvilScript@NS	+2	mov esi, ecx: another register
+00df5c90	FAIL	??_GCQ_TraderConflictEvilScript@NS	+5	lea ecx, [esi + 0x6c]: offset 4 higher
+00df5c90	FAIL	??_GCQ_TraderConflictEvilScript@NS	+d	lea ecx, [esi + 0x48]: offset 4 higher
+00df5c90	FAIL	??_GCQ_TraderConflictEvilScript@NS	+14	mov ecx, esi: another register
+00df5c90	FAIL	??_GCQ_TraderConflictEvilScript@NS	+1d	test byte ptr [esp + 8], 1: offset 4 higher
+00df5c90	FAIL	??_GCQ_TraderConflictEvilScript@NS	+1e	test byte ptr [esp + 8], 1: number ^4
+00df5c90	FAIL	??_GCQ_TraderConflictEvilScript@NS	+1f	je 0x2a: the condition turned round
+00df5c90	FAIL	??_GCQ_TraderConflictEvilScript@NS	+1f	je 0x2a: always taken
+00df5c90	FAIL	??_GCQ_TraderConflictEvilScript@NS	+1f	je 0x2a: never taken
+00df5c90	FAIL	??_GCQ_TraderConflictEvilScript@NS	+21	push esi: left out
+00df5c90	FAIL	??_GCQ_TraderConflictEvilScript@NS	+29	add esp, 4: number ^4
+00df5c90	FAIL	??_GCQ_TraderConflictEvilScript@NS	+2b	mov eax, esi: another register
+00df5c90	FAIL	??_GCQ_TraderConflictEvilScript@NS	+2e	ret 4: number ^4
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+0	push ebx: left out
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+1	push esi: left out
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+2	push edi: left out
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+4	push 0x70: number ^4
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+3	push 0x70: left out
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+6	mov edi, edx: another register
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+8	mov ebx, ecx: another register
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+f	mov esi, eax: another register
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+12	add esp, 4: number ^4
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+15	je 0x56: the condition turned round
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+15	je 0x56: always taken
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+15	je 0x56: never taken
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+18	mov ecx, esi: another register
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+20	mov dword ptr [esi + 0x40], edi: offset 4 higher
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+23	mov dword ptr [esi + 0x44], ebx: offset 4 higher
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+2c	mov dword ptr [esi + 0x48], 0: offset 4 higher
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+2d	mov dword ptr [esi + 0x48], 0: number ^4
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+33	mov dword ptr [esi + 0x4c], 0: offset 4 higher
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+34	mov dword ptr [esi + 0x4c], 0: number ^4
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+3a	mov dword ptr [esi + 0x50], 0: offset 4 higher
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+3b	mov dword ptr [esi + 0x50], 0: number ^4
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+49	call dword ptr [eax + 0x15c]: offset 4 higher
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+4f	mov dword ptr [esi + 0x6c], eax: offset 4 higher
+00dfa020	FAIL	?Alloc@CQ_TraderConflictEvilScript	+52	mov eax, esi: another register

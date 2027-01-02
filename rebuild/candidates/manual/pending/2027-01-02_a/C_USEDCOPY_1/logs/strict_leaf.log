@@ -1,0 +1,15 @@
+00436fb0   RELOCATION_MATCH PASS   Get
+0053cef6   WARN RELOC_NAME: ??$__uninitialized_copy@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@PAV12@@std@@YIPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@PAV10@00ABU__false_type@0@@Z -> 0053cca5 labelled 'std::__uninitialized_copy<std::map<unsigned long,NUISystem::CUIState> *,std::map<unsigned long,NUISystem::CUIState> *>'
+0053cef6   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@IV12@@std@@YIPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@PAV10@IABV10@ABU__false_type@0@@Z -> 0053ccd0 labelled 'std::__uninitialized_fill_n<std::map<unsigned long,NUISystem::CUIState> *,unsigned int,std::map<unsigned long,NUISystem::CUIState> >'
+0053cef6   WARN STANDIN_LEAF ?_M_insert_overflow@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@IAEXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@ABV32@ABU__false_type@2@I_N@Z (catalog std::vector<std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>, std::allocator<std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>>>::_M_insert_overflow; names another function)
+0053cef6   RELOCATION_MATCH PASS   _M_insert_overflow
+007d2260   RELOCATION_MATCH PASS   erase
+00a148d0   RELOCATION_MATCH PASS   CAsyncLoadingMemoryPool
+00b67ec0   RELOCATION_MATCH PASS   AddFrameForegroundTexturesUsed
+00df5c90   RELOCATION_MATCH PASS   CQ_TraderConflictEvilScript
+00dfa020   RELOCATION_MATCH PASS   Alloc
+004f932c   WARN SHARED_HEADER_AVAILABLE CAttackHistoryCombo (engine/CAttackHistoryCombo.h)
+004f932c   RELOCATION_MATCH PASS   operator=
+0066ccc0   WARN SHARED_HEADER_AVAILABLE CRegionMinimap (engine/CRegionMinimap.h)
+0066ccc0   RELOCATION_MATCH PASS   CRegionMinimap
+strict leaf + headers: 9 / 9 MATCH or RELOCATION_MATCH with PASS
