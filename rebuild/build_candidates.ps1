@@ -184670,6 +184670,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/c9/libvorbis_ilog_00c94ee0.cpp'
         TestSource = '00/c9/libvorbis_ilog_00c94ee0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /TC /MD /Gr /Ob1'
         PassPattern = '00c94ee0_TEST PASS'
     }
     [pscustomobject]@{

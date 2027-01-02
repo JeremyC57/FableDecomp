@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c94ee0   MATCH            PASS   _ilog
+
+WINS: 1
+  00c94ee0 MATCH libvorbis::@_ilog@4

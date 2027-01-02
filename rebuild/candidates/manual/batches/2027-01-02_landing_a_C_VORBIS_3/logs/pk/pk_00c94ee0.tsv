@@ -1,0 +1,4 @@
+# leaf @_ilog@4  source_a=yes  
+EQ	EQ	00c954f0	a2	static	99	99	n	n	@bitreverse@4
+EQ	EQ	00c95560	a2	static	31	31	n	n	_sort32a
+EQ	EQ	00c95580	b	strong	910	910	n	n	@vorbis_book_init_decode@8

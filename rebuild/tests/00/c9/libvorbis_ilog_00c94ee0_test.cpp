@@ -1,5 +1,10 @@
 // Behaviour test for 00c94ee0: libvorbis::_ilog -- the source copied verbatim
 #include <cstdio>
+#include <cstdlib>
+#pragma comment(linker,"/alternatename:@_book_unquantize@12=_not_called")
+#pragma comment(linker,"/alternatename:@_make_words@12=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_book_clear@4=_not_called")
+extern "C" void not_called() { std::printf("unexpected call\n"); std::exit(9); }
 // libvorbis::_ilog(unsigned int v) -- libvorbis sharedbook.c: bit length of v (the number of shifts until it is zero)
 // Leaf: @_ilog@4
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C94EE0, 14 bytes, v in ecx, plain `ret`. libvorbis 1.0.1 lib/sharedbook.c
@@ -9,15 +14,7 @@
 //   agent447 rows (vorbis_staticbook_clear 0x00C95370, vorbis_book_decodev_set 0x00C96700, vorbis_book_errorv 0x00C96170)
 //   use the same libvorbis 1.0.1 structs.
 // Label: catalog "Bitcount_00c94ee0" is descriptive. Twin of res0.c's static ilog 0x00C9FE70 (same body, own symbol).
-extern "C" int __fastcall _ilog(unsigned int v)
-{
-    int ret = 0;
-    while (v) {
-        ret++;
-        v >>= 1;
-    }
-    return (ret);
-}
+extern "C" int __fastcall _ilog(unsigned int v);          // the row's own object
 int main()
 {
     int ok = 1;
