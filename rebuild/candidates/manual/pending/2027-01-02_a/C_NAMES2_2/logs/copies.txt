@@ -1,0 +1,61 @@
+00496ee0	strong	None	OLD NAME	175	used 0	?__median@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+00497740	strong	00497740	own	142	used 1	?__introsort_loop@@YIXPAVCWideString@@00HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+004b39b0	pick-any	004b77a0	equal	52	used 0	??_G?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAEPAXI@Z
+004b41f0	pick-any	004b77a0	equal	52	used 0	??_G?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAEPAXI@Z
+004b5080	pick-any	004b77a0	equal	52	used 0	??_G?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAEPAXI@Z
+004b77a0	pick-any	None	OLD NAME	52	used 0	??_GSQuestPersistEntry@@QAEPAXI@Z
+004b86b0	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+004b93e0	pick-any	004b77a0	equal	52	used 0	??_G?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAEPAXI@Z
+004bb400	pick-any	004b77a0	equal	52	used 0	??_G?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAEPAXI@Z
+004c9840	pick-any	004cbb80	equal	46	used 0	??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABQAVCTCBase@@@Z
+00623c10	strong	None	OLD NAME	107	used 0	?__median@@YIABVCTestQuest@@ABV1@00VCTestQuestNameCompare@@@Z
+006fb460	pick-any	006fb460	own	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+006fb730	pick-any	None	OLD NAME	52	used 0	??_GSSymbolMapEntry@@QAEPAXI@Z
+006fb8d0	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+006fb8d0	pick-any	006fb730	equal	52	used 0	??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z
+006fbcc0	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+006fbcc0	pick-any	006fb730	equal	52	used 0	??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z
+006fcf10	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+006fcf10	pick-any	006fb730	equal	52	used 0	??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z
+00765cc0	strong	00765cc0	own	32	used 0	??0CObjectAugmentationSoundSet@@QAE@XZ
+007688e0	strong	007685d0	DIFFERS bytes	34	used 0	??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z
+00768fa0	strong	00765cc0	equal	32	used 0	??0CObjectAugmentationSoundSet@@QAE@XZ
+00769980	pick-any	007685d0	equal	37	used 0	??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z
+0076a110	pick-any	007685d0	equal	37	used 0	??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z
+0076aff0	pick-any	00765cc0	equal	32	used 0	??0CObjectAugmentationSoundSet@@QAE@XZ
+0076aff0	pick-any	007685d0	equal	37	used 0	??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z
+009e5360	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e5360	pick-any	006fb730	equal	52	used 0	??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z
+009e5420	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e54e0	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e6270	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e6270	pick-any	006fb730	equal	52	used 0	??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z
+009e6480	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e66f0	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e67c0	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e6c80	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e6d10	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e6db0	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e6fa0	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e7060	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e7100	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e72c0	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e72c0	pick-any	006fb730	equal	52	used 0	??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z
+009e73f0	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e73f0	pick-any	006fb730	equal	52	used 0	??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z
+009e7590	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e77e0	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e77e0	pick-any	006fb730	equal	52	used 0	??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z
+009e7950	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e7b40	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e7c00	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e7c70	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+009e7c70	pick-any	006fb730	equal	52	used 0	??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z
+009e7d30	pick-any	006fb460	equal	31	used 0	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
+00ad6f10	pick-any	00ad0750	equal	89	used 0	??$__median@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIABVCGroup@COptimisedVertex@QuadricOptimiserInternals@@ABV123@00P6I_N00@Z@Z
+004cbb80	pick-any	0080def0	equal	46	used 0	??0?$pair@V?$CIntelligentPointer@VCThing@@@@H@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z
+0080d300	pick-any	0080def0	equal	46	used 0	??0?$pair@V?$CIntelligentPointer@VCThing@@@@H@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z
+0080def0	pick-any	0080def0	own	46	used 0	??0?$pair@V?$CIntelligentPointer@VCThing@@@@H@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z
+0080e200	pick-any	0080def0	equal	46	used 0	??0?$pair@V?$CIntelligentPointer@VCThing@@@@H@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z
+008101f0	pick-any	0080def0	equal	46	used 0	??0?$pair@V?$CIntelligentPointer@VCThing@@@@H@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z
+copies are listed; objects read without a copy: 407

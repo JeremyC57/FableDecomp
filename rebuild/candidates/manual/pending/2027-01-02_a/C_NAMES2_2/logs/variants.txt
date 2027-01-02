@@ -1,0 +1,307 @@
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+0	push ebx: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+1	push esi: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+2	push edi: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+4	mov esi, edx: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+6	mov edi, ecx: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+8	mov ecx, esi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+e	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+10	mov ecx, edi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+16	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+1f	mov ebx, dword ptr [esp + 0x18]: offset 4 higher
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+22	add esp, 8: number ^4
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+26	mov ecx, ebx: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+27	jge 0x6f: the condition turned round
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+27	jge 0x6f: always taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+27	jge 0x6f: never taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+2e	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+30	mov ecx, esi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+36	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+3e	add esp, 8: number ^4
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+41	jl 0xa7: the condition turned round
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+41	jl 0xa7: always taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+41	jl 0xa7: never taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+44	mov ecx, ebx: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+4a	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+4c	mov ecx, edi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+52	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+5a	add esp, 8: number ^4
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+5d	jge 0x67: the condition turned round
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+5d	jge 0x67: always taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+5d	jge 0x67: never taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+62	mov eax, ebx: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+65	ret 8: number ^4
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+68	mov eax, edi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+6d	ret 8: number ^4
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+74	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+76	mov ecx, edi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+7c	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+84	add esp, 8: number ^4
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+87	jl 0x67: the condition turned round
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+87	jl 0x67: always taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+87	jl 0x67: never taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+8a	mov ecx, ebx: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+90	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+92	mov ecx, esi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+98	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+a0	add esp, 8: number ^4
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+a4	mov eax, ebx: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+a5	jl 0xa9: the condition turned round
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+a5	jl 0xa9: always taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+a5	jl 0xa9: never taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+a8	mov eax, esi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+ad	ret 8: number ^4
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+0	push ebx: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+1	push ebp: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+2	push esi: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+3	push edi: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+5	mov edi, edx: another register
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+7	mov ebx, ecx: another register
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+9	mov eax, edi: another register
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+e	and eax, 0xfffffffc: number ^4
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+11	cmp eax, 0x40: number ^4
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+12	jle 0x87: the condition turned round
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+12	jle 0x87: always taken
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+12	jle 0x87: never taken
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+17	mov ebp, dword ptr [esp + 0x1c]: offset 4 higher
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+1b	mov eax, dword ptr [esp + 0x18]: offset 4 higher
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+1e	push ebp: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+1f	je 0x7b: the condition turned round
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+1f	je 0x7b: always taken
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+1f	je 0x7b: never taken
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+22	mov edx, eax: another register
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+23	dec edx: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+25	mov eax, edi: another register
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+2a	sar eax, 2: number ^4
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+2e	mov dword ptr [esp + 0x1c], edx: offset 4 higher
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+32	push ebp: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+35	lea ecx, [edi - 4]: offset 4 higher
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+38	push ecx: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+3d	mov ecx, ebx: another register
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+43	push ecx: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+45	mov ecx, esp: another register
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+46	push eax: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+4d	mov edx, edi: another register
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+4f	mov ecx, ebx: another register
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+58	mov edx, dword ptr [esp + 0x18]: offset 4 higher
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+59	push ebp: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+5a	push edx: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+5c	mov esi, eax: another register
+00497740	PASS	?__introsort_loop@@YIXPAVCWideStri	+5e	push 0: number ^4
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+5d	push 0: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+60	mov edx, edi: another register
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+62	mov ecx, esi: another register
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+69	mov edi, esi: another register
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+6e	and esi, 0xfffffffc: number ^4
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+71	cmp esi, 0x40: number ^4
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+72	jg 0x18: the condition turned round
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+72	jg 0x18: always taken
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+72	jg 0x18: never taken
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+79	ret 0xc: number ^4
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+7c	push 0: number ^4
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+7b	push 0: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+7d	push edi: left out
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+7f	mov edx, edi: another register
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+81	mov ecx, ebx: another register
+00497740	FAIL	?__introsort_loop@@YIXPAVCWideStri	+8c	ret 0xc: number ^4
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+0	push esi: left out
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+2	mov esi, ecx: another register
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+3	push edi: left out
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+6	lea edi, [esi + 4]: offset 4 higher
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+9	lea ecx, [edi + 4]: offset 4 higher
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+10	mov ecx, edi: another register
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+17	mov ecx, esi: another register
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+20	test byte ptr [esp + 0xc], 1: offset 4 higher
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+21	test byte ptr [esp + 0xc], 1: number ^4
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+22	je 0x2d: the condition turned round
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+22	je 0x2d: always taken
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+22	je 0x2d: never taken
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+24	push esi: left out
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+2c	add esp, 4: number ^4
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+2f	mov eax, esi: another register
+004b77a0	FAIL	??_G?$pair@VCCharString@@VCPersist	+32	ret 4: number ^4
+004b86b0	FAIL	??$_Destroy@U?$pair@VCCharString@@	+0	push esi: left out
+004b86b0	FAIL	??$_Destroy@U?$pair@VCCharString@@	+2	mov esi, ecx: another register
+004b86b0	FAIL	??$_Destroy@U?$pair@VCCharString@@	+3	push edi: left out
+004b86b0	FAIL	??$_Destroy@U?$pair@VCCharString@@	+6	lea edi, [esi + 4]: offset 4 higher
+004b86b0	FAIL	??$_Destroy@U?$pair@VCCharString@@	+9	lea ecx, [edi + 4]: offset 4 higher
+004b86b0	FAIL	??$_Destroy@U?$pair@VCCharString@@	+10	mov ecx, edi: another register
+004b86b0	FAIL	??$_Destroy@U?$pair@VCCharString@@	+18	mov ecx, esi: another register
+004cbb80	FAIL	??0?$pair@V?$CIntelligentPointer@V	+0	push esi: left out
+004cbb80	FAIL	??0?$pair@V?$CIntelligentPointer@V	+2	mov esi, ecx: another register
+004cbb80	FAIL	??0?$pair@V?$CIntelligentPointer@V	+b	mov ecx, dword ptr [esp + 8]: offset 4 higher
+004cbb80	FAIL	??0?$pair@V?$CIntelligentPointer@V	+17	push eax: left out
+004cbb80	FAIL	??0?$pair@V?$CIntelligentPointer@V	+19	mov ecx, esi: another register
+004cbb80	FAIL	??0?$pair@V?$CIntelligentPointer@V	+22	mov eax, dword ptr [esp + 0xc]: offset 4 higher
+004cbb80	FAIL	??0?$pair@V?$CIntelligentPointer@V	+27	mov dword ptr [esi + 8], ecx: offset 4 higher
+004cbb80	FAIL	??0?$pair@V?$CIntelligentPointer@V	+29	mov eax, esi: another register
+004cbb80	FAIL	??0?$pair@V?$CIntelligentPointer@V	+2c	ret 8: number ^4
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+0	push ebx: left out
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+1	push esi: left out
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+2	push edi: left out
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+4	mov esi, edx: another register
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+6	mov edi, ecx: another register
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+7	push esi: left out
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+8	push edi: left out
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+c	lea ecx, [esp + 0x1c]: offset 4 higher
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+17	mov ebx, dword ptr [esp + 0x10]: offset 4 higher
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+1b	lea ecx, [esp + 0x14]: offset 4 higher
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+1c	push ebx: left out
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+1d	je 0x48: the condition turned round
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+1d	je 0x48: always taken
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+1d	je 0x48: never taken
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+1f	push esi: left out
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+27	jne 0x63: the condition turned round
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+27	jne 0x63: always taken
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+27	jne 0x63: never taken
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+29	push ebx: left out
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+2a	push edi: left out
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+2e	lea ecx, [esp + 0x1c]: offset 4 higher
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+36	je 0x40: the condition turned round
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+36	je 0x40: always taken
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+36	je 0x40: never taken
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+3b	mov eax, ebx: another register
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+3e	ret 8: number ^4
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+41	mov eax, edi: another register
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+46	ret 8: number ^4
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+48	push edi: left out
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+50	jne 0x40: the condition turned round
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+50	jne 0x40: always taken
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+50	jne 0x40: never taken
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+52	push ebx: left out
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+53	push esi: left out
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+57	lea ecx, [esp + 0x1c]: offset 4 higher
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+60	mov eax, ebx: another register
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+61	jne 0x65: the condition turned round
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+61	jne 0x65: always taken
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+61	jne 0x65: never taken
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+64	mov eax, esi: another register
+00623c10	FAIL	??$__median@VCTestQuest@@VCTestQue	+69	ret 8: number ^4
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+0	push esi: left out
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+2	mov esi, ecx: another register
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+3	push edi: left out
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+6	lea edi, [esi + 4]: offset 4 higher
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+9	lea ecx, [edi + 4]: offset 4 higher
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+10	mov ecx, edi: another register
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+17	mov ecx, esi: another register
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+20	test byte ptr [esp + 0xc], 1: offset 4 higher
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+21	test byte ptr [esp + 0xc], 1: number ^4
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+22	je 0x2d: the condition turned round
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+22	je 0x2d: always taken
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+22	je 0x2d: never taken
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+24	push esi: left out
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+2c	add esp, 4: number ^4
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+2f	mov eax, esi: another register
+006fb730	FAIL	??_G?$pair@VCCharString@@VCSymbolI	+32	ret 4: number ^4
+00765cc0	FAIL	??0CObjectAugmentationSoundSet@@QA	+0	push esi: left out
+00765cc0	FAIL	??0CObjectAugmentationSoundSet@@QA	+2	mov esi, ecx: another register
+00765cc0	FAIL	??0CObjectAugmentationSoundSet@@QA	+4	push -1: number ^4
+00765cc0	FAIL	??0CObjectAugmentationSoundSet@@QA	+3	push -1: left out
+00765cc0	FAIL	??0CObjectAugmentationSoundSet@@QA	+c	lea ecx, [esi + 4]: offset 4 higher
+00765cc0	FAIL	??0CObjectAugmentationSoundSet@@QA	+f	mov byte ptr [esi], 0: number ^4
+00765cc0	FAIL	??0CObjectAugmentationSoundSet@@QA	+17	mov dword ptr [esi + 8], 0xffffffff: offset 4 higher
+00765cc0	FAIL	??0CObjectAugmentationSoundSet@@QA	+18	mov dword ptr [esi + 8], 0xffffffff: number ^4
+00765cc0	FAIL	??0CObjectAugmentationSoundSet@@QA	+1d	mov eax, esi: another register
+007688e0	FAIL	??$__default_constructed_aux@VCObj	+0	push esi: left out
+007688e0	FAIL	??$__default_constructed_aux@VCObj	+2	mov esi, ecx: another register
+007688e0	FAIL	??$__default_constructed_aux@VCObj	+4	push -1: number ^4
+007688e0	FAIL	??$__default_constructed_aux@VCObj	+3	push -1: left out
+007688e0	FAIL	??$__default_constructed_aux@VCObj	+c	lea ecx, [esi + 4]: offset 4 higher
+007688e0	FAIL	??$__default_constructed_aux@VCObj	+f	mov byte ptr [esi], 0: number ^4
+007688e0	FAIL	??$__default_constructed_aux@VCObj	+17	mov dword ptr [esi + 8], 0xffffffff: offset 4 higher
+007688e0	FAIL	??$__default_constructed_aux@VCObj	+18	mov dword ptr [esi + 8], 0xffffffff: number ^4
+007688e0	FAIL	??$__default_constructed_aux@VCObj	+1d	mov eax, esi: another register
+007688e0	FAIL	??$__default_constructed_aux@VCObj	+20	ret 4: number ^4
+00768fa0	FAIL	??$__default_constructed@VCObjectA	+0	push esi: left out
+00768fa0	FAIL	??$__default_constructed@VCObjectA	+2	mov esi, ecx: another register
+00768fa0	FAIL	??$__default_constructed@VCObjectA	+4	push -1: number ^4
+00768fa0	FAIL	??$__default_constructed@VCObjectA	+3	push -1: left out
+00768fa0	FAIL	??$__default_constructed@VCObjectA	+c	lea ecx, [esi + 4]: offset 4 higher
+00768fa0	FAIL	??$__default_constructed@VCObjectA	+f	mov byte ptr [esi], 0: number ^4
+00768fa0	FAIL	??$__default_constructed@VCObjectA	+17	mov dword ptr [esi + 8], 0xffffffff: offset 4 higher
+00768fa0	FAIL	??$__default_constructed@VCObjectA	+18	mov dword ptr [esi + 8], 0xffffffff: number ^4
+00768fa0	FAIL	??$__default_constructed@VCObjectA	+1d	mov eax, esi: another register
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+0	push ebx: left out
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+1	push ebp: left out
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+2	push esi: left out
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+6	mov esi, dword ptr [esp + 0x14]: offset 4 higher
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+7	push edi: left out
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+9	mov edi, edx: another register
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+b	mov ebx, ecx: another register
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+13	mov ebp, dword ptr [esp + 0x14]: offset 4 higher
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+15	mov edx, ebp: another register
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+16	je 0x3c: the condition turned round
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+16	je 0x3c: always taken
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+16	je 0x3c: never taken
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+19	mov ecx, edi: another register
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+1e	jne 0x50: the condition turned round
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+1e	jne 0x50: always taken
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+1e	jne 0x50: never taken
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+21	mov edx, ebp: another register
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+23	mov ecx, ebx: another register
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+28	je 0x33: the condition turned round
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+28	je 0x33: always taken
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+28	je 0x33: never taken
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+2d	mov eax, ebp: another register
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+31	ret 8: number ^4
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+37	mov eax, ebx: another register
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+3a	ret 8: number ^4
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+3d	mov ecx, ebx: another register
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+42	jne 0x33: the condition turned round
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+42	jne 0x33: always taken
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+42	jne 0x33: never taken
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+45	mov edx, ebp: another register
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+47	mov ecx, edi: another register
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+4d	mov eax, ebp: another register
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+4e	jne 0x52: the condition turned round
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+4e	jne 0x52: always taken
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+4e	jne 0x52: never taken
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+51	mov eax, edi: another register
+00a45a10	FAIL	??$__median@VC3DSkeletalBoneMorph@	+57	ret 8: number ^4
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+0	push ebx: left out
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+1	push ebp: left out
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+2	push esi: left out
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+6	mov esi, dword ptr [esp + 0x14]: offset 4 higher
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+7	push edi: left out
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+9	mov edi, edx: another register
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+b	mov ebx, ecx: another register
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+13	mov ebp, dword ptr [esp + 0x14]: offset 4 higher
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+15	mov edx, ebp: another register
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+16	je 0x3c: the condition turned round
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+16	je 0x3c: always taken
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+16	je 0x3c: never taken
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+19	mov ecx, edi: another register
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+1e	jne 0x50: the condition turned round
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+1e	jne 0x50: always taken
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+1e	jne 0x50: never taken
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+21	mov edx, ebp: another register
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+23	mov ecx, ebx: another register
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+28	je 0x33: the condition turned round
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+28	je 0x33: always taken
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+28	je 0x33: never taken
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+2d	mov eax, ebp: another register
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+31	ret 8: number ^4
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+37	mov eax, ebx: another register
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+3a	ret 8: number ^4
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+3d	mov ecx, ebx: another register
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+42	jne 0x33: the condition turned round
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+42	jne 0x33: always taken
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+42	jne 0x33: never taken
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+45	mov edx, ebp: another register
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+47	mov ecx, edi: another register
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+4d	mov eax, ebp: another register
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+4e	jne 0x52: the condition turned round
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+4e	jne 0x52: always taken
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+4e	jne 0x52: never taken
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+51	mov eax, edi: another register
+00ad0750	FAIL	??$__median@VCGroup@COptimisedVert	+57	ret 8: number ^4
+007685d0	FAIL	??0CObjectAugmentationSoundSet@@QA	+0	push esi: left out
+007685d0	FAIL	??0CObjectAugmentationSoundSet@@QA	+1	push edi: left out
+007685d0	FAIL	??0CObjectAugmentationSoundSet@@QA	+5	mov edi, dword ptr [esp + 0xc]: offset 4 higher
+007685d0	FAIL	??0CObjectAugmentationSoundSet@@QA	+9	mov esi, ecx: another register
+007685d0	FAIL	??0CObjectAugmentationSoundSet@@QA	+c	lea ecx, [edi + 4]: offset 4 higher
+007685d0	FAIL	??0CObjectAugmentationSoundSet@@QA	+d	push ecx: left out
+007685d0	FAIL	??0CObjectAugmentationSoundSet@@QA	+10	lea ecx, [esi + 4]: offset 4 higher
+007685d0	FAIL	??0CObjectAugmentationSoundSet@@QA	+1a	mov edx, dword ptr [edi + 8]: offset 4 higher
+007685d0	FAIL	??0CObjectAugmentationSoundSet@@QA	+1e	mov dword ptr [esi + 8], edx: offset 4 higher
+007685d0	FAIL	??0CObjectAugmentationSoundSet@@QA	+20	mov eax, esi: another register
+007685d0	FAIL	??0CObjectAugmentationSoundSet@@QA	+23	ret 4: number ^4

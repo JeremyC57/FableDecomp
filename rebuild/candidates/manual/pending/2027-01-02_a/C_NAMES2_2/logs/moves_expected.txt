@@ -1,0 +1,11 @@
+004b77a0	agree_std	agree_pdb
+006fb730	agree_std	agree_pdb
+004cbb80	standin	agree_descriptive
+0080def0	standin	agree_std
+007688e0	agree_pdb	agree_descriptive
+00768fa0	agree_pdb	agree_descriptive
+00623c10	standin	agree_descriptive
+00a45a10	standin	agree_descriptive
+00ad0750	standin	agree_descriptive
+00496ee0	agree_unverified	agree_descriptive
+007685d0	-	agree_pdb

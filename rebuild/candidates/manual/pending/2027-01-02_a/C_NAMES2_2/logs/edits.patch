@@ -1,0 +1,1822 @@
+diff --git a/rebuild/include/engine/CObjectAugmentationSoundSet.h b/rebuild/include/engine/CObjectAugmentationSoundSet.h
+--- a/rebuild/include/engine/CObjectAugmentationSoundSet.h
++++ b/rebuild/include/engine/CObjectAugmentationSoundSet.h
+@@ -11,7 +11,13 @@ public:
+  // CCharString copy ctor 0x0099EC30, Handle dword) inside STLport's _M_create_node; the out-of-line declaration above would
+  // make it a call. The copy constructor is the implicit one in those TUs.
+ #endif
++#ifndef FABLE_RETAIL_COBJECTAUGMENTATIONSOUNDSET_CTOR_INLINE
+  CObjectAugmentationSoundSet();
++#else
++ // Opt-in (rows 0x00765CC0 / 0x007688E0 / 0x00768FA0): FableWin.pdb has the constructor on line 16 of tc_object_augmentations.hpp. Retail keeps it at 0x00765CC0
++ // and expands it in std::__default_constructed 0x00768FA0 and std::__default_constructed_aux 0x007688E0.
++ CObjectAugmentationSoundSet() : Played(false), Sound("", -1), Handle(0xFFFFFFFF) { }
++#endif
+  bool Played;
+  CCharString Sound;
+  unsigned long Handle;
+diff --git a/rebuild/src/compiled/00/49/STL_introsortloop_00497740.cpp b/rebuild/src/compiled/00/49/STL_introsortloop_00497740.cpp
+--- a/rebuild/src/compiled/00/49/STL_introsortloop_00497740.cpp
++++ b/rebuild/src/compiled/00/49/STL_introsortloop_00497740.cpp
+@@ -30,7 +30,10 @@ class CCaseInsensitiveStringCompare { public:
+ 
+ typedef NGameComponentHelpers::CCaseInsensitiveStringCompare TCompare;
+ 
+-const CWideString& __fastcall __median(const CWideString& a, const CWideString& b, const CWideString& c, TCompare comp);  // 0x00496EE0
++namespace std {
++template <class _Tp, class _Compare>
++const _Tp& __fastcall __median(const _Tp& a, const _Tp& b, const _Tp& c, _Compare comp);  // 0x00496EE0
++}
+ CWideString* __fastcall __unguarded_partition(CWideString* first, CWideString* last, CWideString pivot, TCompare comp);  // 0x00497200
+ void __fastcall __partial_sort(CWideString* first, CWideString* middle, CWideString* last, CWideString*, TCompare comp);  // 0x00497620
+ 
+@@ -49,7 +52,7 @@ void __fastcall __introsort_loop(CWideString* first, CWideString* last, CWideStr
+         --depth_limit;
+         CWideString* cut =
+             __unguarded_partition(first, last,
+-                                  CWideString(__median(*first,
++                                  CWideString(std::__median(*first,
+                                                        *(first + (last - first) / 2),
+                                                        *(last - 1), comp)),
+                                   comp);
+diff --git a/rebuild/src/compiled/00/49/STL_median_00496ee0.cpp b/rebuild/src/compiled/00/49/STL_median_00496ee0.cpp
+--- a/rebuild/src/compiled/00/49/STL_median_00496ee0.cpp
++++ b/rebuild/src/compiled/00/49/STL_median_00496ee0.cpp
+@@ -1,48 +1,15 @@
+-// std::__median(const CWideString&, const CWideString&, const CWideString&, NGameComponentHelpers::CCaseInsensitiveStringCompare) -- STLport median of three wide strings ordered case-insensitively (_wcsicmp): b when a<b<c, else c when a<c, else a; symmetrically when !(a<b)
+-// Flags: /Gr
+-// Leaf: __median
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00496EE0, 175 bytes, `ret 8` (__fastcall: a in ecx -> edi, b in edx -> esi,
+-//   c on the stack -> ebx, then the empty comparator's 4-byte slot; the STLport algorithm TUs are /Gr).
+-// Callees: 0x0099AF10 CWideString::GetAsCharArray() (byte twin of the CCharString accessor, label propagated),
+-//   0x00F3FB84 _wcsicmp (CRT, __cdecl). Same models as the landed _Adjust_heap 0x00497160 / __unguarded_linear_insert
+-//   0x00496FD0 of this sort instantiation.
+-// Shape: the five compares of STLport's `__median` in source order, each `_wcsicmp(x, y) < 0` converting the SECOND string
+-//   first (right-to-left argument evaluation); the result is the element's address (const T&).
+-// Label correction: catalogued as `CCharString_MedianOfThree`; the strings are CWideStrings (the _wcsicmp comparator and
+-//   the CWideString copy constructor in the callers 0x00497740), the body is STLport `__median`.
+-#include <string.h>                                 // _wcsicmp @ 0x00F3FB84 (CRT)
+-
+-class CWideString { public:
+-    void* PStringData;
+-    CWideString(const CWideString& other);              // 0x0099B720
+-    ~CWideString();                                     // 0x0099B510
+-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
+-    const wchar_t* GetAsCharArray() const;                    // 0x0099AF10
+-};
+-
+-namespace NGameComponentHelpers {
+-class CCaseInsensitiveStringCompare { public:
+-    char m_tag;
+-    bool operator()(const CWideString& a, const CWideString& b) const { return _wcsicmp(a.GetAsCharArray(), b.GetAsCharArray()) < 0; }
+-};
+-}
++// std::__median<CWideString, NGameComponentHelpers::CCaseInsensitiveStringCompare>(a, b, c, comp) -- STLport stl/_algo.c: the middle one of three wide strings, without regard to case
++// Leaf: ??$__median@VCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00496EE0, 175 bytes, fastcall, `ret 8`.
++// Name: descriptive (no PDB has STLport); the template function in std, as 0x00496FD0 of the same sort. It was a plain function outside std before. Caller: __introsort_loop 0x00497740.
++// Callees: CWideString::GetAsCharArray 0x0099AF10, _wcsicmp 0x00F3FB84; the comparator is expanded five times.
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
++#include "engine/NGameComponentHelpers_CCaseInsensitiveStringCompare.h"
+ 
+ typedef NGameComponentHelpers::CCaseInsensitiveStringCompare TCompare;
+-
+-const CWideString& __fastcall __median(const CWideString& a, const CWideString& b, const CWideString& c, TCompare comp)
+-{
+-    if (comp(a, b)) {
+-        if (comp(b, c))
+-            return b;
+-        else if (comp(a, c))
+-            return c;
+-        else
+-            return a;
+-    }
+-    else if (comp(a, c))
+-        return a;
+-    else if (comp(b, c))
+-        return c;
+-    else
+-        return b;
+-}
+\ No newline at end of file
++inline bool TCompare::operator()(const CWideString& a, const CWideString& b) const { return _wcsicmp(a.GetAsCharArray(), b.GetAsCharArray()) < 0; }
++template const CWideString& __fastcall std::__median(const CWideString&, const CWideString&, const CWideString&, TCompare);
+diff --git a/rebuild/src/compiled/00/4b/SQuestPersistEntry_scalardeletingdestructor_004b77a0.cpp b/rebuild/src/compiled/00/4b/SQuestPersistEntry_scalardeletingdestructor_004b77a0.cpp
+--- a/rebuild/src/compiled/00/4b/SQuestPersistEntry_scalardeletingdestructor_004b77a0.cpp
++++ b/rebuild/src/compiled/00/4b/SQuestPersistEntry_scalardeletingdestructor_004b77a0.cpp
+@@ -1,29 +1,20 @@
+-// SQuestPersistEntry::`scalar deleting destructor'(unsigned int) -- destroys a pair<CCharString, NQuestManager::CRuntimeQuestPersistence::CPersistInfo> (the info's two strings, then the key) and frees it for flag bit 0
+-// Leaf: ??_GSQuestPersistEntry
+-// Retail: Fable.exe 0x004B77A0, 52 bytes. No vtable store: a non-polymorphic record. The manifest label
+-// "CThingSwitch::`vector_deleting_destructor'" is propagated over the byte-identical deleting destructors;
+-// the body sits among the pair<CCharString, CRuntimeQuestPersistence::CPersistInfo> helpers (0x004B7490,
+-// 0x004B7650, 0x004B7800) and Ego_r.pdb gives that pair 12 bytes (first +0, second +4), so the quest
+-// CPersistInfo is two CCharStrings (member names descriptive).
+-// Callees: CCharString::~CCharString 0x0099EAE0 (three times), operator delete 0x00BFE9BC.
+-// Shape: identical to 0x006FB730 -- a non-virtual `??_G` from a `delete` helper; the inner record's
+-// implicit destructor inlined with its address in edi.
+-class CCharString { public:
+-    void* m_pData;
+-    ~CCharString();                                      // 0x0099EAE0
+-};
++// std::pair<CCharString, NQuestManager::CRuntimeQuestPersistence::CPersistInfo>::`scalar deleting destructor'(unsigned int) -- the implicit destructor (persist script, quest name, then the key), then operator delete for bit 0
++// Leaf: ??_G?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004B77A0, 52 bytes, thiscall, `ret 4`; written by the compiler; no caller and no stored address in Fable.exe.
++// Name: the class from the object. quest_manager.obj (FableWin.pdb) has this pair, and the function stands among its members: destructor 0x004B6A80, this one, std::_Destroy 0x004B86B0;
++//   VC7.1 writes the three in this order. SQuestPersistEntry, the name before, was made up.
++// Callees: CCharString::~CCharString 0x0099EAE0 three times, operator delete 0x00BFE9BC.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS
++#include "engine/CScriptInfo.h"
++#include "engine/CScriptInfoManager.h"
++#include "engine/CQuestManager.h"
+ 
+-struct CQuestPersistInfo {                               // NQuestManager::CRuntimeQuestPersistence::CPersistInfo
+-    CCharString m_questName;                             // +0x00
+-    CCharString m_persistScript;                         // +0x04
+-};
+-
+-struct SQuestPersistEntry {                              // std::pair<CCharString, CPersistInfo>
+-    CCharString       first;                             // +0x00
+-    CQuestPersistInfo second;                            // +0x04
+-};
+-
+-void DestroyQuestPersistEntry(SQuestPersistEntry* entry)
+-{
+-    delete entry;
+-}
+\ No newline at end of file
++typedef std::pair<CCharString, NQuestManager::CRuntimeQuestPersistence::CPersistInfo> TPersistEntry;
++namespace {
++// Fidelity: scaffolding, not retail. Its use makes the compiler write the deleting destructor; internal to this unit, never called.
++void DeleteEntry(TPersistEntry* entry) { delete entry; }
++void (*const DeleteEntryUse)(TPersistEntry*) = &DeleteEntry;
++}
+diff --git a/rebuild/src/compiled/00/4b/stdpairCCharStringCSymbolMapCSymbolInfo_pair_004b86b0.cpp b/rebuild/src/compiled/00/4b/stdpairCCharStringCSymbolMapCSymbolInfo_pair_004b86b0.cpp
+--- a/rebuild/src/compiled/00/4b/stdpairCCharStringCSymbolMapCSymbolInfo_pair_004b86b0.cpp
++++ b/rebuild/src/compiled/00/4b/stdpairCCharStringCSymbolMapCSymbolInfo_pair_004b86b0.cpp
+@@ -1,38 +1,18 @@
+-// std::pair<CCharString,CSymbolMap::CSymbolInfo>::~pair() -- destroy a symbol-map entry: the info's entry name and group name, then the key string
+-// Leaf: ??1?$pair@VCCharString
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004B86B0, length 31 bytes, `jmp` tail; no call or address references (an
+-// unreferenced COMDAT; 0x004B86B0 and 0x006FB460 are the same destructor emitted in two TUs). The manifest label
+-// (_Dest_val<allocator<pair<CCharString,CSymbolMap::CSymbolInfo>>>) names the right element type.
+-// Layout: Ego_r.pdb CSymbolMap::CSymbolInfo (0xc) = CCharString GroupName +0, CCharString EntryName +4, long Val +8; the pair
+-// is 0x10 (key +0, info +4).
+-// Callees: CCharString::~CCharString @ 0x0099EAE0 (x3).
+-// Shape: the implicit pair destructor emitted through a qualified explicit destructor call; the inlined ~CSymbolInfo keeps
+-// `&second` in edi (EntryName at [edi+4], GroupName at [edi]), the key string is the tail `jmp`.
+-class CCharString {
+-public:
+-    void* PStringData;
+-    ~CCharString();                                          // 0x0099EAE0
+-};
++// std::_Destroy<pair<CCharString, NQuestManager::CRuntimeQuestPersistence::CPersistInfo> >(pair*) -- STLport stl/_construct.h: the destructor of the pair, expanded
++// Leaf: ??$_Destroy@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004B86B0, 31 bytes, fastcall; no caller and no stored address in Fable.exe.
++// Name: FableWin.pdb, quest_manager.obj, which has the pair too. The destructor of the pair is 0x004B6A80, with the same bytes; this one stands behind it, among the STLport helpers of
++//   quest_manager.obj, where VC7.1 writes std::_Destroy. It was named as the destructor of pair<CCharString, CSymbolMap::CSymbolInfo> before, a pair that quest_manager.obj does not have.
++// Callee: CCharString::~CCharString 0x0099EAE0, the third time by `jmp`.
++#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
++#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS
++#include "engine/CScriptInfo.h"
++#include "engine/CScriptInfoManager.h"
++#include "engine/CQuestManager.h"
+ 
+-class CSymbolMap {
+-public:
+-    class CSymbolInfo { public:                                     // 0xc bytes
+-        CCharString GroupName;                               // +0x00
+-        CCharString EntryName;                               // +0x04
+-        long        Val;                                     // +0x08
+-    };
+-};
++typedef std::pair<CCharString, NQuestManager::CRuntimeQuestPersistence::CPersistInfo> TPersistEntry;
+ 
+-namespace std {
+-template<class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-}
+-
+-typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> TSymbolEntry;
+-
+-void DestroySymbolEntry(TSymbolEntry* entry)                 // emits the implicit destructor; not part of the retail body
+-{
+-    entry->TSymbolEntry::~TSymbolEntry();
+-}
+\ No newline at end of file
++template void __fastcall std::_Destroy<TPersistEntry>(TPersistEntry*);
+diff --git a/rebuild/src/compiled/00/4c/stdpairCIntelligentPointerCThingint_pair_004cbb80.cpp b/rebuild/src/compiled/00/4c/stdpairCIntelligentPointerCThingint_pair_004cbb80.cpp
+--- a/rebuild/src/compiled/00/4c/stdpairCIntelligentPointerCThingint_pair_004cbb80.cpp
++++ b/rebuild/src/compiled/00/4c/stdpairCIntelligentPointerCThingint_pair_004cbb80.cpp
+@@ -1,41 +1,15 @@
+-// std::pair<CIntelligentPointer<CThing>, int>::pair(const CIntelligentPointer<CThing>& a, const int& b) -- STLport: copy-construct the intelligent pointer (register with the pointed-to thing) and the int
+-// Leaf: ??0?$pair@V?$CIntelligentPointer@VCThing@@@@H@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004CBB80, length 48 bytes (46 + int3 padding), `ret 8` (thiscall: a, b), returns this.
+-// Identity: a thiscall constructor taking two references (no hidden result pointer, `this` returned), so not make_pair
+-// itself but the STLport `pair(const _T1&, const _T2&)` that make_pair<CIntelligentPointer<CThing>, int> builds; no direct
+-// callers (an emitted COMDAT). The catalog "make_pair<CIntelligentPointer<CThing>,int>" names its user.
+-// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer() @ 0x00A01B10, GetPItem() const @ 0x00A01B50,
+-// SetPItem(CBaseObject*) @ 0x00A01B90 (landed names); CIntelligentPointer<CThing> vtable 0x01238C6C.
+-// Shape: `first(a), second(b)`; the intelligent pointer's copy ctor is the landed `CBaseIntelligentPointer() {
+-// SetPItem(other.GetPItem()); }` (the argument is loaded before the vtable store, as retail).
++// std::pair<CIntelligentPointer<CThing>, CTCBase*>::pair(const CIntelligentPointer<CThing>&, CTCBase* const&) -- the pointer is copied (base constructor, own vtable, item of the source), then the component
++// Leaf: ??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABQAVCTCBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004CBB80, 46 bytes, thiscall, returns this, `ret 8`; no caller and no stored address in Fable.exe.
++// Name: the types are those of FableWin.pdb: thing.obj has this pair only with CTCBase* (the element of CThing::TCsToBeRemoved); its deleting destructor is 0x004CB450. The
++//   constructor itself is spelled as in STLport, which no PDB has. The second type was `int` before, which has the same bytes; the pair with `int` is 0x0080DEF0.
++// Callees: CBaseIntelligentPointer: constructor 0x00A01B10, GetPItem 0x00A01B50, SetPItem 0x00A01B90.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
+ class CThing;
++class CTCBase;
+ 
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C (T = CThing)
+-public:
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-
+-namespace std {
+-template <class T1, class T2> struct pair {
+-    T1 first;                                             // +0x00
+-    T2 second;                                            // +0x08
+-    pair(const T1& a, const T2& b) : first(a), second(b) {}
+-};
+-
+-template struct pair<CIntelligentPointer<CThing>, int>;
+-}
+\ No newline at end of file
++typedef std::pair<CIntelligentPointer<CThing>, CTCBase*> TComponentToRemove;
++template TComponentToRemove::pair(const CIntelligentPointer<CThing>&, CTCBase* const&);
+diff --git a/rebuild/src/compiled/00/62/global_median_00623c10.cpp b/rebuild/src/compiled/00/62/global_median_00623c10.cpp
+--- a/rebuild/src/compiled/00/62/global_median_00623c10.cpp
++++ b/rebuild/src/compiled/00/62/global_median_00623c10.cpp
+@@ -1,50 +1,12 @@
+-// _global::__median(const CTestQuest& a, const CTestQuest& b, const CTestQuest& c, CTestQuestNameCompare comp) -- STLport median-of-three for the test-quest sort: returns the element whose display name sorts between the other two
+-// Leaf: __median
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00623C10, 112 bytes (+ int3 padding), `ret 8`.
+-// Identity: the catalog label "CTestQuestNameCompare_Median" is descriptive; the body is the STLport
+-//   __median(a, b, c, comp) instantiated for CTestQuest (0x1c bytes) under CTestQuestNameCompare, the
+-// pivot picker of the test-quest introsort (same skeleton as the landed __median @ 0x00748760).
+-// Callees: CTestQuestNameCompare::operator()(const CTestQuest&, const CTestQuest&) @ 0x006238A0 (landed,
+-// out of line, `ret 8`), five call sites.
+-// Shape: the STLport algorithm TUs are /Gr: a in ecx -> edi, b in edx -> esi, c on the stack -> ebx and the
+-// empty comparator passed BY VALUE in the second stack slot, so every compare runs with ecx = &comp (the
+-// argument slot). The result is a reference (pointer in eax). `c` is loaded after the first compare, while
+-// the branch on its result is pending, because both arms push it.
+-// Layout from the landed CTestQuest sources (Ego_r.pdb member names).
+-class CCharString { public:
+-    void* m_pData;
+-};
++// std::__median<CTestQuest, CTestQuestNameCompare>(a, b, c, comp) -- STLport stl/_algo.c: the middle one of three test quests, by display name
++// Leaf: ??$__median@VCTestQuest@@VCTestQuestNameCompare@@@std@@YIABVCTestQuest@@ABV1@00VCTestQuestNameCompare@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00623C10, 107 bytes, fastcall, `ret 8`; no caller and no stored address in Fable.exe.
++// Name: descriptive (no PDB has STLport); the template function in std, as 0x00623C80 and 0x00623E90 of the same sort. It was a plain function outside std before.
++// Callee: CTestQuestNameCompare::operator() 0x006238A0, five places; the empty comparator is passed by value, so its address is that of the second stack argument.
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
++#define FABLE_RETAIL_CTESTQUEST_NAMECOMPARE
++#include "stlport/fable_containers.h"
++#include "engine/CTestQuest.h"
+ 
+-class CTestQuest {
+-public:
+-    CCharString QuestName;                         // +0x00
+-    CCharString HSPName;                           // +0x04
+-    long        ColourIndex;                       // +0x08
+-    CCharString DisplayName;                       // +0x0c
+-    CCharString IniFile;                           // +0x10
+-    CCharString OutiFile;                          // +0x14
+-    CCharString QuestCardDefName;                  // +0x18
+-};
+-
+-class CTestQuestNameCompare { public:
+-    bool operator()(const CTestQuest& a, const CTestQuest& b) const;   // 0x006238A0
+-};
+-
+-const CTestQuest& __fastcall __median(const CTestQuest& a, const CTestQuest& b, const CTestQuest& c,
+-                                      CTestQuestNameCompare comp)
+-{
+-    if (comp(a, b)) {
+-        if (comp(b, c))
+-            return b;
+-        else if (comp(a, c))
+-            return c;
+-        else
+-            return a;
+-    }
+-    else if (comp(a, c))
+-        return a;
+-    else if (comp(b, c))
+-        return c;
+-    else
+-        return b;
+-}
+\ No newline at end of file
++template const CTestQuest& __fastcall std::__median(const CTestQuest&, const CTestQuest&, const CTestQuest&, CTestQuestNameCompare);
+diff --git a/rebuild/src/compiled/00/6f/SSymbolMapEntry_scalardeletingdestructor_006fb730.cpp b/rebuild/src/compiled/00/6f/SSymbolMapEntry_scalardeletingdestructor_006fb730.cpp
+--- a/rebuild/src/compiled/00/6f/SSymbolMapEntry_scalardeletingdestructor_006fb730.cpp
++++ b/rebuild/src/compiled/00/6f/SSymbolMapEntry_scalardeletingdestructor_006fb730.cpp
+@@ -1,30 +1,17 @@
+-// SSymbolMapEntry::`scalar deleting destructor'(unsigned int) -- destroys a pair<CCharString, CSymbolMap::CSymbolInfo> (second.EntryName, second.GroupName, first) and frees it for flag bit 0
+-// Leaf: ??_GSSymbolMapEntry
+-// Retail: Fable.exe 0x006FB730, 52 bytes. No vtable store: a non-polymorphic record. The manifest label
+-// "CThingSwitch::`vector_deleting_destructor'" is propagated over the byte-identical deleting destructors;
+-// the body sits among the std::pair<CCharString, CSymbolMap::CSymbolInfo> helpers (0x006FB460, 0x006FB8D0)
+-// and matches that pair's Ego_r.pdb layout (first +0; CSymbolInfo GroupName +4, EntryName +8, Val +0xc).
+-// Callees: CCharString::~CCharString 0x0099EAE0 (three times), operator delete 0x00BFE9BC.
+-// Shape: VC7.1 emits a non-virtual `??_G` for a non-polymorphic class that is `delete`d (the `Destroy`
+-// helper below); the inner CSymbolInfo's implicit destructor is inlined with its address in edi
+-// (`lea edi,[esi+4]`, `lea ecx,[edi+4]`).
+-class CCharString { public:
+-    void* m_pData;
+-    ~CCharString();                                      // 0x0099EAE0
+-};
++// std::pair<CCharString, CSymbolMap::CSymbolInfo>::`scalar deleting destructor'(unsigned int) -- the implicit destructor (entry name, group name, then the key), then operator delete for bit 0
++// Leaf: ??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006FB730, 52 bytes, thiscall, `ret 4`; written by the compiler; no caller and no stored address in Fable.exe.
++// Name: the class from the object. In animation_event_manager.obj the function stands between the destructor of this pair 0x006FB460 and its std::_Destroy 0x006FB8D0; VC7.1 writes the three
++//   in this order. SSymbolMapEntry, the name before, was made up.
++// Callees: CCharString::~CCharString 0x0099EAE0 three times, operator delete 0x00BFE9BC.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#include "engine/CSymbolMap.h"
+ 
+-struct CSymbolInfo {                                     // CSymbolMap::CSymbolInfo
+-    CCharString GroupName;                               // +0x00
+-    CCharString EntryName;                               // +0x04
+-    long        Val;                                     // +0x08
+-};
+-
+-struct SSymbolMapEntry {                                 // std::pair<CCharString, CSymbolMap::CSymbolInfo>
+-    CCharString first;                                   // +0x00
+-    CSymbolInfo second;                                  // +0x04
+-};
+-
+-void DestroySymbolMapEntry(SSymbolMapEntry* entry)
+-{
+-    delete entry;
+-}
+\ No newline at end of file
++typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> TSymbolEntry;
++namespace {
++// Fidelity: scaffolding, not retail. Its use makes the compiler write the deleting destructor; internal to this unit, never called.
++void DeleteEntry(TSymbolEntry* entry) { delete entry; }
++void (*const DeleteEntryUse)(TSymbolEntry*) = &DeleteEntry;
++}
+diff --git a/rebuild/src/compiled/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00765cc0.cpp b/rebuild/src/compiled/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00765cc0.cpp
+--- a/rebuild/src/compiled/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00765cc0.cpp
++++ b/rebuild/src/compiled/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00765cc0.cpp
+@@ -1,26 +1,16 @@
+-// CObjectAugmentationSoundSet::CObjectAugmentationSoundSet() -- default constructor: not yet played, empty sound name, no sound handle (-1)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00765CC0, length 32 bytes. Callee: CCharString::CCharString(const char*, long) @ 0x0099EBF0
+-// with the shared empty literal @ 0x0122D70E.
+-// Layout from the PDB (CObjectAugmentationSoundSet, 12 bytes): Played +0x00 (bool), Sound +0x04 (CCharString),
+-// Handle +0x08. Shape: the initialiser list in declaration order -- the CCharString arguments are pushed first, the
+-// Played byte is stored between the pushes and the member constructor call, Handle = -1 follows the call.
+-// Several byte-identical copies exist (0x00765CC0, 0x00768FA0, and the one-argument twin 0x007688E0): the inline constructor emitted out of line per module.
+-// Leaf: ??0CObjectAugmentationSoundSet
+-class CCharString {
+-public:
+-    CCharString(const char* text, long length);   // 0x0099EBF0
+-    void* m_pStringData;
+-};
+-
+-class CObjectAugmentationSoundSet { public:
+-    bool          Played;    // +0x00
+-    CCharString   Sound;     // +0x04
+-    unsigned long Handle;    // +0x08
+-
+-    CObjectAugmentationSoundSet();
+-};
+-
+-CObjectAugmentationSoundSet::CObjectAugmentationSoundSet()
+-    : Played(false), Sound("", -1), Handle(0xFFFFFFFF)
+-{
+-}
+\ No newline at end of file
++// CObjectAugmentationSoundSet::CObjectAugmentationSoundSet() -- not yet played, empty sound name, no sound handle
++// Leaf: ??0CObjectAugmentationSoundSet@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00765CC0, 32 bytes, thiscall, returns this; no caller and no stored address in Fable.exe.
++// Name: both PDBs. FableWin.pdb has it on line 16 of tc_object_augmentations.hpp, in the class; the body is in engine/CObjectAugmentationSoundSet.h. VC7.1 writes it before
++//   std::__default_constructed_aux 0x007688E0 and std::__default_constructed 0x00768FA0, which expand it.
++// Callee: CCharString::CCharString(const char*, long) 0x0099EBF0 with the empty text 0x0122D70E.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_COBJECTAUGMENTATIONSOUNDSET_CTOR_INLINE
++#define FABLE_RETAIL_COBJECTAUGMENTATIONSOUNDSET_IMPLICIT_DTOR
++#include <new>
++#include "engine/CObjectAugmentationSoundSet.h"
++namespace {
++// Fidelity: scaffolding, not retail. Its use makes the compiler write the constructor; internal to this unit, never called.
++void MakeSoundSet(void* place) { new (place) CObjectAugmentationSoundSet; }
++void (*const MakeSoundSetUse)(void*) = &MakeSoundSet;
++}
+diff --git a/rebuild/src/compiled/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007688e0.cpp b/rebuild/src/compiled/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007688e0.cpp
+--- a/rebuild/src/compiled/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007688e0.cpp
++++ b/rebuild/src/compiled/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007688e0.cpp
+@@ -1,26 +1,17 @@
+-// CObjectAugmentationSoundSet::CObjectAugmentationSoundSet(const CObjectAugmentationSoundSet& other) -- one-argument constructor that ignores its argument: not yet played, empty sound name, no sound handle (-1)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007688E0, length 34 bytes (`ret 4`). Callee: CCharString::CCharString(const
+-// char*, long) @ 0x0099EBF0 with the shared empty literal @ 0x0122D70E.
+-// The body is byte-identical to the default constructor @ 0x00765CC0 except for `ret 4`: one stack argument that is
+-// never read. Modelled as a copy constructor that deliberately does not copy (a playing sound handle must not be
+-// shared between two sets); no direct caller exists to confirm the argument's type, so this is the best reading.
+-// Layout from the PDB: Played +0x00 (bool), Sound +0x04 (CCharString), Handle +0x08.
+-// Leaf: ??0CObjectAugmentationSoundSet
+-class CCharString {
+-public:
+-    CCharString(const char* text, long length);   // 0x0099EBF0
+-    void* m_pStringData;
+-};
++// std::__default_constructed_aux<CObjectAugmentationSoundSet>(CObjectAugmentationSoundSet*, const __false_type&) -- STLport: `return _Tp();`, the constructor expanded in the result
++// Leaf: ??$__default_constructed_aux@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007688E0, 34 bytes, fastcall, `ret 4`; no caller and no stored address in Fable.exe.
++// Name: descriptive (no PDB has STLport). fastcall with a class as result: the place of the result in ecx, the null pointer in edx, the tag on the stack. Neither is read. The landed pairs
++//   0x00A606C0 / 0x00A60860 and 0x005BB32E / 0x005BB9E4 are the same two helpers, made for operator[] of a map; here it is map<EObjectAugmentationType, CObjectAugmentationSoundSet>
++//   0x0076AFF0. It was named as the copy constructor of the class before, but nothing is copied.
++// Callee: CCharString::CCharString(const char*, long) 0x0099EBF0 with the empty text 0x0122D70E.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ   // STLport's __default_constructed in fable_map.h
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_COBJECTAUGMENTATIONSOUNDSET_CTOR_INLINE
++#define FABLE_RETAIL_COBJECTAUGMENTATIONSOUNDSET_IMPLICIT_COPY
++#define FABLE_RETAIL_COBJECTAUGMENTATIONSOUNDSET_IMPLICIT_DTOR
++#include "engine/CObjectAugmentationSoundSet.h"
++#include "stlport/fable_map.h"
+ 
+-class CObjectAugmentationSoundSet { public:
+-    bool          Played;    // +0x00
+-    CCharString   Sound;     // +0x04
+-    unsigned long Handle;    // +0x08
+-
+-    CObjectAugmentationSoundSet(const CObjectAugmentationSoundSet& other);
+-};
+-
+-CObjectAugmentationSoundSet::CObjectAugmentationSoundSet(const CObjectAugmentationSoundSet& /*other*/)
+-    : Played(false), Sound("", -1), Handle(0xFFFFFFFF)
+-{
+-}
+\ No newline at end of file
++template CObjectAugmentationSoundSet std::__default_constructed_aux<CObjectAugmentationSoundSet>(CObjectAugmentationSoundSet*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00768fa0.cpp b/rebuild/src/compiled/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00768fa0.cpp
+--- a/rebuild/src/compiled/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00768fa0.cpp
++++ b/rebuild/src/compiled/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00768fa0.cpp
+@@ -1,26 +1,16 @@
+-// CObjectAugmentationSoundSet::CObjectAugmentationSoundSet() -- default constructor: not yet played, empty sound name, no sound handle (-1)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00768FA0, length 32 bytes. Callee: CCharString::CCharString(const char*, long) @ 0x0099EBF0
+-// with the shared empty literal @ 0x0122D70E.
+-// Layout from the PDB (CObjectAugmentationSoundSet, 12 bytes): Played +0x00 (bool), Sound +0x04 (CCharString),
+-// Handle +0x08. Shape: the initialiser list in declaration order -- the CCharString arguments are pushed first, the
+-// Played byte is stored between the pushes and the member constructor call, Handle = -1 follows the call.
+-// Several byte-identical copies exist (0x00765CC0, 0x00768FA0, and the one-argument twin 0x007688E0): the inline constructor emitted out of line per module.
+-// Leaf: ??0CObjectAugmentationSoundSet
+-class CCharString {
+-public:
+-    CCharString(const char* text, long length);   // 0x0099EBF0
+-    void* m_pStringData;
+-};
++// std::__default_constructed<CObjectAugmentationSoundSet>(CObjectAugmentationSoundSet*) -- STLport: the call of __default_constructed_aux, expanded
++// Leaf: ??$__default_constructed@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00768FA0, 32 bytes, fastcall; no caller and no stored address in Fable.exe.
++// Name: descriptive (no PDB has STLport). fastcall with a class as result: the place of the result in ecx, the null pointer in edx, which is not read. The constructor of the class, whose name
++//   this address had before, is 0x00765CC0; the bytes are the same. See 0x007688E0.
++// Callee: CCharString::CCharString(const char*, long) 0x0099EBF0 with the empty text 0x0122D70E.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ   // STLport's __default_constructed in fable_map.h
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_COBJECTAUGMENTATIONSOUNDSET_CTOR_INLINE
++#define FABLE_RETAIL_COBJECTAUGMENTATIONSOUNDSET_IMPLICIT_COPY
++#define FABLE_RETAIL_COBJECTAUGMENTATIONSOUNDSET_IMPLICIT_DTOR
++#include "engine/CObjectAugmentationSoundSet.h"
++#include "stlport/fable_map.h"
+ 
+-class CObjectAugmentationSoundSet { public:
+-    bool          Played;    // +0x00
+-    CCharString   Sound;     // +0x04
+-    unsigned long Handle;    // +0x08
+-
+-    CObjectAugmentationSoundSet();
+-};
+-
+-CObjectAugmentationSoundSet::CObjectAugmentationSoundSet()
+-    : Played(false), Sound("", -1), Handle(0xFFFFFFFF)
+-{
+-}
+\ No newline at end of file
++template CObjectAugmentationSoundSet std::__default_constructed<CObjectAugmentationSoundSet>(CObjectAugmentationSoundSet*);
+diff --git a/rebuild/src/compiled/00/a4/std_median_00a45a10.cpp b/rebuild/src/compiled/00/a4/std_median_00a45a10.cpp
+--- a/rebuild/src/compiled/00/a4/std_median_00a45a10.cpp
++++ b/rebuild/src/compiled/00/a4/std_median_00a45a10.cpp
+@@ -1,31 +1,15 @@
+-// std::__median(const T&, const T&, const T&, bool (__fastcall*)(const T&, const T&)) -- the SGI median of three with a function-pointer comparator: b when a<b<c, else c when a<c, else a; symmetrically when !(a<b)
+-// Leaf: __median
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A45A10, 89 bytes (+7 int3 padding); `__fastcall` (a in ecx -> ebx, b in edx -> edi, c and the comparator on
+-//   the stack -> ebp / esi), `ret 8`. No direct callees: the comparator is called through esi (`call esi`).
+-// Identity: the propagated label `CPredicate_And<...CIsThingAlive...>::operator()` is wrong. The five compares in the SGI
+-//   order and the returned element address are std::__median (cf. the landed functor twin 0x009B2930); here the comparator
+-//   is a plain `__fastcall` function pointer, and the comparator takes the elements BY REFERENCE, so the element addresses go straight into ecx/edx.
+-//   The element type is not recoverable (no call/jmp callers: it is reached from an introsort instantiation).
+-struct SSortKey_00a45a10 { void* m_pItem; };   // element type not recoverable from the body (only its address is used)
+-typedef bool (__fastcall* TCompare_00a45a10)(const SSortKey_00a45a10& a, const SSortKey_00a45a10& b);
++// std::__median<C3DSkeletalBoneMorph, bool (__fastcall*)(const C3DSkeletalBoneMorph&, const C3DSkeletalBoneMorph&)>(a, b, c, comp) -- STLport stl/_algo.c: the middle one of three by the function comp
++// Leaf: ??$__median@VC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIABVC3DSkeletalBoneMorph@@ABV1@00P6I_N00@Z@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A45A10, 89 bytes, fastcall, `ret 8`; no caller and no stored address in Fable.exe.
++// Name: descriptive (no PDB has STLport). The element from its place: lib_3d_skeletal_morph.obj, where the landed sort helpers 0x00A45B00 to 0x00A46E00 around it work on C3DSkeletalBoneMorph
++//   with a comparator of this type. It had a made-up element type before.
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DSkeletalMorph.h"
+ 
+-template <class T, class Compare>
+-const T* __fastcall __median(const T& a, const T& b, const T& c, Compare comp)
+-{
+-    if (comp(a, b)) {
+-        if (comp(b, c))
+-            return &b;
+-        else if (comp(a, c))
+-            return &c;
+-        else
+-            return &a;
+-    }
+-    else if (comp(a, c))
+-        return &a;
+-    else if (comp(b, c))
+-        return &c;
+-    else
+-        return &b;
+-}
+-
+-template const SSortKey_00a45a10* __fastcall __median<SSortKey_00a45a10, TCompare_00a45a10>(const SSortKey_00a45a10& a, const SSortKey_00a45a10& b, const SSortKey_00a45a10& c, TCompare_00a45a10 comp);
+\ No newline at end of file
++typedef bool (__fastcall* TBoneMorphCompare)(const C3DSkeletalBoneMorph&, const C3DSkeletalBoneMorph&);
++template const C3DSkeletalBoneMorph& __fastcall std::__median(const C3DSkeletalBoneMorph&, const C3DSkeletalBoneMorph&, const C3DSkeletalBoneMorph&, TBoneMorphCompare);
+diff --git a/rebuild/src/compiled/00/ad/std_median_00ad0750.cpp b/rebuild/src/compiled/00/ad/std_median_00ad0750.cpp
+--- a/rebuild/src/compiled/00/ad/std_median_00ad0750.cpp
++++ b/rebuild/src/compiled/00/ad/std_median_00ad0750.cpp
+@@ -1,31 +1,14 @@
+-// std::__median(const T&, const T&, const T&, bool (__fastcall*)(const T&, const T&)) -- the SGI median of three with a function-pointer comparator: b when a<b<c, else c when a<c, else a; symmetrically when !(a<b)
+-// Leaf: __median
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00AD0750, 89 bytes; `__fastcall` (a in ecx -> ebx, b in edx -> edi, c and the comparator on
+-//   the stack -> ebp / esi), `ret 8`. No direct callees: the comparator is called through esi (`call esi`).
+-// Identity: the propagated label `CPredicate_And<...CIsThingAlive...>::operator()` is wrong. The five compares in the SGI
+-//   order and the returned element address are std::__median (cf. the landed functor twin 0x009B2930); here the comparator
+-//   is a plain `__fastcall` function pointer, and the comparator takes the elements BY REFERENCE, so the element addresses go straight into ecx/edx (byte twin of 0x00A45A10).
+-//   The element type is not recoverable (no call/jmp callers: it is reached from an introsort instantiation).
+-struct SSortKey_00ad0750 { void* m_pItem; };   // element type not recoverable from the body (only its address is used)
+-typedef bool (__fastcall* TCompare_00ad0750)(const SSortKey_00ad0750& a, const SSortKey_00ad0750& b);
++// std::__median<QuadricOptimiserInternals::COptimisedVertex::CGroup, bool (__fastcall*)(const CGroup&, const CGroup&)>(a, b, c, comp) -- STLport stl/_algo.c: the middle one of three by the function comp
++// Leaf: ??$__median@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIABVCGroup@COptimisedVertex@QuadricOptimiserInternals@@ABV123@00P6I_N00@Z@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AD0750, 89 bytes, fastcall, `ret 8`; no caller and no stored address in Fable.exe.
++// Name: descriptive (no PDB has STLport). The element from its place: lib_3d_quadric_optimiser_internals.obj, where the landed sort helpers 0x00AD08B0 to 0x00AD1DD0 behind it work on CGroup
++//   with a comparator of this type (CGroup::CompareWeight 0x00AC6B40). It had a made-up element type before.
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_CGROUP
++#include "stlport/fable_containers.h"
++#include "engine/QuadricOptimiserTypes.h"
+ 
+-template <class T, class Compare>
+-const T* __fastcall __median(const T& a, const T& b, const T& c, Compare comp)
+-{
+-    if (comp(a, b)) {
+-        if (comp(b, c))
+-            return &b;
+-        else if (comp(a, c))
+-            return &c;
+-        else
+-            return &a;
+-    }
+-    else if (comp(a, c))
+-        return &a;
+-    else if (comp(b, c))
+-        return &c;
+-    else
+-        return &b;
+-}
+-
+-template const SSortKey_00ad0750* __fastcall __median<SSortKey_00ad0750, TCompare_00ad0750>(const SSortKey_00ad0750& a, const SSortKey_00ad0750& b, const SSortKey_00ad0750& c, TCompare_00ad0750 comp);
+\ No newline at end of file
++typedef QuadricOptimiserInternals::COptimisedVertex::CGroup TGroup;
++typedef bool (__fastcall* TGroupCompare)(const TGroup&, const TGroup&);
++template const TGroup& __fastcall std::__median(const TGroup&, const TGroup&, const TGroup&, TGroupCompare);
+diff --git a/rebuild/tests/00/49/STL_introsortloop_00497740_test.cpp b/rebuild/tests/00/49/STL_introsortloop_00497740_test.cpp
+--- a/rebuild/tests/00/49/STL_introsortloop_00497740_test.cpp
++++ b/rebuild/tests/00/49/STL_introsortloop_00497740_test.cpp
+@@ -1,242 +1,48 @@
++// Behaviour test of 0x00497740, std::__introsort_loop of wide strings under CCaseInsensitiveStringCompare, run on the row's own object.
++// Expected from the code of Fable.exe: while more than 16 strings are left: at depth 0 the whole rest goes to __partial_sort(first, last, last) and the loop ends. Otherwise the depth goes down, a copy of
++// the median of the first, the middle and the last string is given to __unguarded_partition, the part behind the cut is done by a call of the function itself with the lower depth, and the loop goes on
++// with the part before the cut. The four callees are stand-ins that write down their arguments; a model of the loop gives the expected list. Run for 0 to 70 strings, depths 0 to 4 and three ways to cut.
+ #include <cstdio>
+-#include <cstdlib>
+-
+-// Behaviour model of the STLport sort instantiation over CWideString with the case-insensitive comparator
+-// (NGameComponentHelpers::CCaseInsensitiveStringCompare: _wcsicmp(a, b) < 0). The 4-byte string is modelled as a
+-// pointer to a narrow string; Wcsicmp stands in for the CRT _wcsicmp.
+-static int Wcsicmp(const char* a, const char* b)
+-{
+-    for (;; ++a, ++b) {
+-        int ca = *a, cb = *b;
+-        if (ca >= 'A' && ca <= 'Z') ca += 'a' - 'A';
+-        if (cb >= 'A' && cb <= 'Z') cb += 'a' - 'A';
+-        if (ca != cb) return ca - cb;
+-        if (ca == 0) return 0;
+-    }
+-}
+-
+-class CWideString { public:
+-    const char* PStringData;
+-    CWideString() : PStringData("") {}
+-    CWideString(const char* s) : PStringData(s) {}
+-    CWideString(const CWideString& other) : PStringData(other.PStringData) {}
+-    ~CWideString() {}
+-    const CWideString& operator=(const CWideString& other) { PStringData = other.PStringData; return *this; }
+-    operator const char*() const { return PStringData; }
+-};
+-
+-struct TCompare {
+-    char m_tag;
+-    TCompare() : m_tag(0) {}
+-    bool operator()(const CWideString& a, const CWideString& b) const { return Wcsicmp(a, b) < 0; }
+-};
+-
+-static const CWideString& __median(const CWideString& a, const CWideString& b, const CWideString& c, TCompare comp)
+-{
+-    if (comp(a, b)) {
+-        if (comp(b, c)) return b;
+-        else if (comp(a, c)) return c;
+-        else return a;
+-    }
+-    else if (comp(a, c)) return a;
+-    else if (comp(b, c)) return c;
+-    else return b;
+-}
+-
+-static CWideString* __unguarded_partition(CWideString* first, CWideString* last, CWideString pivot, TCompare comp)
+-{
+-    for (;;) {
+-        while (comp(*first, pivot)) ++first;
+-        --last;
+-        while (comp(pivot, *last)) --last;
+-        if (!(first < last)) return first;
+-        CWideString tmp = *first; *first = *last; *last = tmp;
+-        ++first;
+-    }
+-}
+-
+-static void __unguarded_linear_insert(CWideString* last, CWideString val, TCompare comp)
+-{
+-    CWideString* next = last;
+-    --next;
+-    while (comp(val, *next)) { *last = *next; last = next; --next; }
+-    *last = val;
+-}
+-
+-static CWideString* copy_backward(CWideString* first, CWideString* last, CWideString* result)
+-{
+-    while (last != first) *--result = *--last;
+-    return result;
+-}
+-
+-static void __linear_insert(CWideString* first, CWideString* last, CWideString val, TCompare comp)
+-{
+-    if (comp(val, *first)) {
+-        copy_backward(first, last, last + 1);
+-        *first = val;
++#include <cstring>
++#include <setjmp.h>
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static int g_fails; static char g_log[20000];
++static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
++class CWideString { public: unsigned long Value; };
++typedef CWideString String;
++namespace NGameComponentHelpers { class CCaseInsensitiveStringCompare { public: unsigned char Tag; }; }
++namespace std { template <class _Tp, class _Compare> const _Tp& __fastcall __median(const _Tp&, const _Tp&, const _Tp&, _Compare); }
++static String g_strings[80]; static int g_way, g_cuts;
++static void Logn(const char* text, const String* a, const String* b, const String* c) { char s[80]; sprintf(s, "%s %d %d %d|", text, (int)(a - g_strings), (int)(b - g_strings), c ? (int)(c - g_strings) : -1); Log(s); }
++static void Compare(unsigned long compare) { if ((compare & 0xFF) != 0x77) Log("comparator-wrong|"); }
++static int Cut(int first, int last) { int n = last - first; ++g_cuts; return first + (g_way == 0 ? n / 2 : g_way == 1 ? n - 1 - g_cuts % 3 : 1 + g_cuts % 20 % n); }
++template <> const CWideString& __fastcall std::__median(const CWideString& a, const CWideString& b, const CWideString& c, NGameComponentHelpers::CCaseInsensitiveStringCompare compare) { Logn("median", &a, &b, &c); Compare(compare.Tag); return b; }
++extern "C" String* __fastcall StubCopy(String* self, int, const String* other) { Logn("copy", other, other, 0); self->Value = other->Value; return self; }
++extern "C" String* __fastcall StubPartition(String* first, String* last, String pivot, unsigned long compare) { Logn("partition", first, last, &g_strings[pivot.Value]); Compare(compare); return &g_strings[Cut((int)(first - g_strings), (int)(last - g_strings))]; }
++extern "C" void __fastcall StubPartial(String* first, String* middle, String* last, String* type, unsigned long compare) { Logn("partial", first, middle, last); Compare(compare); if (type) Log("type-wrong|"); }
++extern "C" void __fastcall StubEnd(String*) { Log("destructor|"); }
++#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=@StubCopy@12")
++#pragma comment(linker, "/alternatename:?__unguarded_partition@@YIPAVCWideString@@PAV1@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z=@StubPartition@16")
++#pragma comment(linker, "/alternatename:?__partial_sort@@YIXPAVCWideString@@000VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z=@StubPartial@20")
++#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@StubEnd@4")
++extern "C" void __fastcall Function(String* first, String* last, String* type, int depth, unsigned long compare);
++#pragma comment(linker, "/alternatename:@Function@20=?__introsort_loop@@YIXPAVCWideString@@00HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z")
++static void Model(int first, int last, int depth)
++{
++    for (; last - first > 16; ) {
++        if (!depth--) { Logn("partial", &g_strings[first], &g_strings[last], &g_strings[last]); return; }
++        int middle = first + (last - first) / 2; Logn("median", &g_strings[first], &g_strings[middle], &g_strings[last - 1]); Logn("copy", &g_strings[middle], &g_strings[middle], 0); Logn("partition", &g_strings[first], &g_strings[last], &g_strings[middle]);
++        int cut = Cut(first, last); Model(cut, last, depth); last = cut;
+     }
+-    else
+-        __unguarded_linear_insert(last, val, comp);
+-}
+-
+-static void __insertion_sort(CWideString* first, CWideString* last, TCompare comp)
+-{
+-    if (first == last) return;
+-    for (CWideString* i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, CWideString(*i), comp);
+-}
+-
+-static void __unguarded_insertion_sort(CWideString* first, CWideString* last, TCompare comp)
+-{
+-    for (CWideString* i = first; i != last; ++i)
+-        __unguarded_linear_insert(i, CWideString(*i), comp);
+-}
+-
+-static void __push_heap(CWideString* first, int holeIndex, int topIndex, CWideString val, TCompare comp)
+-{
+-    int parent = (holeIndex - 1) / 2;
+-    while (holeIndex > topIndex && comp(*(first + parent), val)) {
+-        *(first + holeIndex) = *(first + parent);
+-        holeIndex = parent;
+-        parent = (holeIndex - 1) / 2;
+-    }
+-    *(first + holeIndex) = val;
+-}
+-
+-static void __adjust_heap(CWideString* first, int holeIndex, int len, CWideString val, TCompare comp)
+-{
+-    int topIndex = holeIndex;
+-    int secondChild = 2 * holeIndex + 2;
+-    while (secondChild < len) {
+-        if (comp(*(first + secondChild), *(first + (secondChild - 1)))) secondChild--;
+-        *(first + holeIndex) = *(first + secondChild);
+-        holeIndex = secondChild;
+-        secondChild = 2 * (secondChild + 1);
+-    }
+-    if (secondChild == len) {
+-        *(first + holeIndex) = *(first + (secondChild - 1));
+-        holeIndex = secondChild - 1;
+-    }
+-    __push_heap(first, holeIndex, topIndex, val, comp);
+-}
+-
+-static void __make_heap(CWideString* first, CWideString* last, TCompare comp, CWideString*, int*)
+-{
+-    if (last - first < 2) return;
+-    int len = (int)(last - first);
+-    int parent = (len - 2) / 2;
+-    for (;;) {
+-        __adjust_heap(first, parent, len, CWideString(*(first + parent)), comp);
+-        if (parent == 0) return;
+-        parent--;
+-    }
+-}
+-
+-static void __pop_heap(CWideString* first, CWideString* last, CWideString* result, CWideString val, TCompare comp, int*)
+-{
+-    *result = *first;
+-    __adjust_heap(first, 0, int(last - first), val, comp);
+-}
+-
+-static void sort_heap(CWideString* first, CWideString* last, TCompare comp)
+-{
+-    while (last - first > 1) {
+-        --last;
+-        __pop_heap(first, last, last, CWideString(*last), comp, (int*)0);
+-    }
+-}
+-
+-static void __partial_sort(CWideString* first, CWideString* middle, CWideString* last, CWideString*, TCompare comp)
+-{
+-    __make_heap(first, middle, comp, (CWideString*)0, (int*)0);
+-    for (CWideString* i = middle; i < last; ++i)
+-        if (comp(*i, *first))
+-            __pop_heap(first, middle, i, CWideString(*i), comp, (int*)0);
+-    sort_heap(first, middle, comp);
+-}
+-
+-static void __introsort_loop(CWideString* first, CWideString* last, CWideString*, int depth_limit, TCompare comp)
+-{
+-    while (last - first > 16) {
+-        if (depth_limit == 0) {
+-            __partial_sort(first, last, last, (CWideString*)0, comp);
+-            return;
+-        }
+-        --depth_limit;
+-        CWideString* cut = __unguarded_partition(first, last,
+-            CWideString(__median(*first, *(first + (last - first) / 2), *(last - 1), comp)), comp);
+-        __introsort_loop(cut, last, (CWideString*)0, depth_limit, comp);
+-        last = cut;
+-    }
+-}
+-
+-static int __lg(int n)
+-{
+-    int k;
+-    for (k = 0; n != 1; n >>= 1) ++k;
+-    return k;
+-}
+-
+-static void sort(CWideString* first, CWideString* last, TCompare comp)
+-{
+-    if (first != last) {
+-        __introsort_loop(first, last, (CWideString*)0, __lg((int)(last - first)) * 2, comp);
+-        if (last - first > 16) {
+-            __insertion_sort(first, first + 16, comp);
+-            __unguarded_insertion_sort(first + 16, last, comp);
+-        }
+-        else
+-            __insertion_sort(first, last, comp);
+-    }
+-}
+-
+-// --- test helpers ---
+-static const char* g_words[] = {
+-    "pear", "Apple", "fig", "BANANA", "cherry", "date", "Elder", "grape", "kiwi", "Lemon", "mango", "Nectarine",
+-    "olive", "Papaya", "quince", "Raspberry", "satsuma", "Tangerine", "ugli", "Vanilla", "watermelon", "Xigua",
+-    "yam", "Zucchini", "apricot", "Blueberry", "cantaloupe", "Durian", "eggplant", "Feijoa", "guava", "Honeydew",
+-    "jackfruit", "Kumquat", "lime", "Mulberry", "nutmeg", "Orange", "peach", "Plum", "apple", "fig"
+-};
+-static const int g_nWords = (int)(sizeof(g_words) / sizeof(g_words[0]));
+-
+-static unsigned long g_seed = 12345;
+-static int Rand(int n) { g_seed = g_seed * 1103515245UL + 12345UL; return (int)((g_seed >> 16) % (unsigned long)n); }
+-
+-static void Fill(CWideString* a, int n)
+-{
+-    for (int i = 0; i < n; ++i) a[i] = CWideString(g_words[Rand(g_nWords)]);
+-}
+-
+-static bool IsSorted(const CWideString* a, int n)
+-{
+-    for (int i = 1; i < n; ++i) if (Wcsicmp(a[i], a[i - 1]) < 0) return false;
+-    return true;
+-}
+-
+-// multiset equality by counting pointer identities against the source table
+-static bool SamePointers(const CWideString* a, const CWideString* b, int n)
+-{
+-    for (int w = 0; w < g_nWords; ++w) {
+-        int ca = 0, cb = 0;
+-        for (int i = 0; i < n; ++i) { if (a[i].PStringData == g_words[w]) ++ca; if (b[i].PStringData == g_words[w]) ++cb; }
+-        if (ca != cb) return false;
+-    }
+-    return true;
+ }
+ int main()
+ {
+-    TCompare comp;
+-    for (int round = 0; round < 40; ++round) {
+-        CWideString a[200], orig[200];
+-        int n = 1 + Rand(200);
+-        int depth = (round & 1) ? 0 : 2 * __lg(n);   // depth 0 = the partial_sort fallback
+-        Fill(a, n);
+-        for (int i = 0; i < n; ++i) orig[i] = a[i];
+-        __introsort_loop(a, a + n, (CWideString*)0, depth, comp);
+-        if (depth == 0 && n > 16 && !IsSorted(a, n)) { std::printf("00497740_TEST FAIL\n"); return 1; }
+-        __insertion_sort(a, a + n, comp);            // the loop leaves blocks the final insertion sort finishes
+-        if (!IsSorted(a, n) || !SamePointers(a, orig, n)) { std::printf("00497740_TEST FAIL\n"); return 1; }
++    static char want[sizeof g_log]; for (int i = 0; i < 80; ++i) g_strings[i].Value = i;
++    for (int run = 0; run < 71 * 5 * 3; ++run) {
++        int count = run % 71, depth = run / 71 % 5; g_way = run / 355; g_cuts = 0; g_log[0] = 0; Model(3, 3 + count, depth); strcpy(want, g_log); g_cuts = 0; g_log[0] = 0;
++        setjmp(g_before); Function(&g_strings[3], &g_strings[3 + count], 0, depth, 0x77A55A77); setjmp(g_after); if (!Kept()) Log("registers ");
++        if (strcmp(g_log, want)) { if (++g_fails < 4) printf("count %d, depth %d, way %d: %.300s, not %.300s\n", count, depth, g_way, g_log, want); }
+     }
+-    std::printf("00497740_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    printf(g_fails ? "00497740_TEST FAIL\n" : "00497740_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/49/STL_median_00496ee0_test.cpp b/rebuild/tests/00/49/STL_median_00496ee0_test.cpp
+--- a/rebuild/tests/00/49/STL_median_00496ee0_test.cpp
++++ b/rebuild/tests/00/49/STL_median_00496ee0_test.cpp
+@@ -1,243 +1,37 @@
++// Behaviour test of 0x00496EE0, std::__median of three wide strings under CCaseInsensitiveStringCompare, run on the row's own object.
++// Expected from the code of Fable.exe: with a < b it is b when b < c, else c when a < c, else a. Otherwise a when a < c, else c when b < c, else b. The comparisons come in this order and no
++// other is made. The address of the chosen element is returned. Each comparison
++// takes the text of the second string first and compares without regard to case. All 125 choices of three out of five texts are run.
+ #include <cstdio>
+-#include <cstdlib>
+-
+-// Behaviour model of the STLport sort instantiation over CWideString with the case-insensitive comparator
+-// (NGameComponentHelpers::CCaseInsensitiveStringCompare: _wcsicmp(a, b) < 0). The 4-byte string is modelled as a
+-// pointer to a narrow string; Wcsicmp stands in for the CRT _wcsicmp.
+-static int Wcsicmp(const char* a, const char* b)
+-{
+-    for (;; ++a, ++b) {
+-        int ca = *a, cb = *b;
+-        if (ca >= 'A' && ca <= 'Z') ca += 'a' - 'A';
+-        if (cb >= 'A' && cb <= 'Z') cb += 'a' - 'A';
+-        if (ca != cb) return ca - cb;
+-        if (ca == 0) return 0;
+-    }
+-}
+-
+-class CWideString { public:
+-    const char* PStringData;
+-    CWideString() : PStringData("") {}
+-    CWideString(const char* s) : PStringData(s) {}
+-    CWideString(const CWideString& other) : PStringData(other.PStringData) {}
+-    ~CWideString() {}
+-    const CWideString& operator=(const CWideString& other) { PStringData = other.PStringData; return *this; }
+-    const char* GetAsCharArray() const { return PStringData; }
+-};
+-
+-struct TCompare {
+-    char m_tag;
+-    TCompare() : m_tag(0) {}
+-    bool operator()(const CWideString& a, const CWideString& b) const { return Wcsicmp(a.GetAsCharArray(), b.GetAsCharArray()) < 0; }
+-};
+-
+-static const CWideString& __median(const CWideString& a, const CWideString& b, const CWideString& c, TCompare comp)
+-{
+-    if (comp(a, b)) {
+-        if (comp(b, c)) return b;
+-        else if (comp(a, c)) return c;
+-        else return a;
+-    }
+-    else if (comp(a, c)) return a;
+-    else if (comp(b, c)) return c;
+-    else return b;
+-}
+-
+-static CWideString* __unguarded_partition(CWideString* first, CWideString* last, CWideString pivot, TCompare comp)
+-{
+-    for (;;) {
+-        while (comp(*first, pivot)) ++first;
+-        --last;
+-        while (comp(pivot, *last)) --last;
+-        if (!(first < last)) return first;
+-        CWideString tmp = *first; *first = *last; *last = tmp;
+-        ++first;
+-    }
+-}
+-
+-static void __unguarded_linear_insert(CWideString* last, CWideString val, TCompare comp)
+-{
+-    CWideString* next = last;
+-    --next;
+-    while (comp(val, *next)) { *last = *next; last = next; --next; }
+-    *last = val;
+-}
+-
+-static CWideString* copy_backward(CWideString* first, CWideString* last, CWideString* result)
+-{
+-    while (last != first) *--result = *--last;
+-    return result;
+-}
+-
+-static void __linear_insert(CWideString* first, CWideString* last, CWideString val, TCompare comp)
+-{
+-    if (comp(val, *first)) {
+-        copy_backward(first, last, last + 1);
+-        *first = val;
+-    }
+-    else
+-        __unguarded_linear_insert(last, val, comp);
+-}
+-
+-static void __insertion_sort(CWideString* first, CWideString* last, TCompare comp)
+-{
+-    if (first == last) return;
+-    for (CWideString* i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, CWideString(*i), comp);
+-}
+-
+-static void __unguarded_insertion_sort(CWideString* first, CWideString* last, TCompare comp)
+-{
+-    for (CWideString* i = first; i != last; ++i)
+-        __unguarded_linear_insert(i, CWideString(*i), comp);
+-}
+-
+-static void __push_heap(CWideString* first, int holeIndex, int topIndex, CWideString val, TCompare comp)
+-{
+-    int parent = (holeIndex - 1) / 2;
+-    while (holeIndex > topIndex && comp(*(first + parent), val)) {
+-        *(first + holeIndex) = *(first + parent);
+-        holeIndex = parent;
+-        parent = (holeIndex - 1) / 2;
+-    }
+-    *(first + holeIndex) = val;
+-}
+-
+-static void __adjust_heap(CWideString* first, int holeIndex, int len, CWideString val, TCompare comp)
+-{
+-    int topIndex = holeIndex;
+-    int secondChild = 2 * holeIndex + 2;
+-    while (secondChild < len) {
+-        if (comp(*(first + secondChild), *(first + (secondChild - 1)))) secondChild--;
+-        *(first + holeIndex) = *(first + secondChild);
+-        holeIndex = secondChild;
+-        secondChild = 2 * (secondChild + 1);
+-    }
+-    if (secondChild == len) {
+-        *(first + holeIndex) = *(first + (secondChild - 1));
+-        holeIndex = secondChild - 1;
+-    }
+-    __push_heap(first, holeIndex, topIndex, val, comp);
+-}
+-
+-static void __make_heap(CWideString* first, CWideString* last, TCompare comp, CWideString*, int*)
+-{
+-    if (last - first < 2) return;
+-    int len = (int)(last - first);
+-    int parent = (len - 2) / 2;
+-    for (;;) {
+-        __adjust_heap(first, parent, len, CWideString(*(first + parent)), comp);
+-        if (parent == 0) return;
+-        parent--;
+-    }
+-}
+-
+-static void __pop_heap(CWideString* first, CWideString* last, CWideString* result, CWideString val, TCompare comp, int*)
+-{
+-    *result = *first;
+-    __adjust_heap(first, 0, int(last - first), val, comp);
+-}
+-
+-static void sort_heap(CWideString* first, CWideString* last, TCompare comp)
+-{
+-    while (last - first > 1) {
+-        --last;
+-        __pop_heap(first, last, last, CWideString(*last), comp, (int*)0);
+-    }
+-}
+-
+-static void __partial_sort(CWideString* first, CWideString* middle, CWideString* last, CWideString*, TCompare comp)
+-{
+-    __make_heap(first, middle, comp, (CWideString*)0, (int*)0);
+-    for (CWideString* i = middle; i < last; ++i)
+-        if (comp(*i, *first))
+-            __pop_heap(first, middle, i, CWideString(*i), comp, (int*)0);
+-    sort_heap(first, middle, comp);
+-}
+-
+-static void __introsort_loop(CWideString* first, CWideString* last, CWideString*, int depth_limit, TCompare comp)
+-{
+-    while (last - first > 16) {
+-        if (depth_limit == 0) {
+-            __partial_sort(first, last, last, (CWideString*)0, comp);
+-            return;
+-        }
+-        --depth_limit;
+-        CWideString* cut = __unguarded_partition(first, last,
+-            CWideString(__median(*first, *(first + (last - first) / 2), *(last - 1), comp)), comp);
+-        __introsort_loop(cut, last, (CWideString*)0, depth_limit, comp);
+-        last = cut;
+-    }
+-}
+-
+-static int __lg(int n)
+-{
+-    int k;
+-    for (k = 0; n != 1; n >>= 1) ++k;
+-    return k;
+-}
+-
+-static void sort(CWideString* first, CWideString* last, TCompare comp)
+-{
+-    if (first != last) {
+-        __introsort_loop(first, last, (CWideString*)0, __lg((int)(last - first)) * 2, comp);
+-        if (last - first > 16) {
+-            __insertion_sort(first, first + 16, comp);
+-            __unguarded_insertion_sort(first + 16, last, comp);
+-        }
+-        else
+-            __insertion_sort(first, last, comp);
+-    }
+-}
+-
+-// --- test helpers ---
+-static const char* g_words[] = {
+-    "pear", "Apple", "fig", "BANANA", "cherry", "date", "Elder", "grape", "kiwi", "Lemon", "mango", "Nectarine",
+-    "olive", "Papaya", "quince", "Raspberry", "satsuma", "Tangerine", "ugli", "Vanilla", "watermelon", "Xigua",
+-    "yam", "Zucchini", "apricot", "Blueberry", "cantaloupe", "Durian", "eggplant", "Feijoa", "guava", "Honeydew",
+-    "jackfruit", "Kumquat", "lime", "Mulberry", "nutmeg", "Orange", "peach", "Plum", "apple", "fig"
+-};
+-static const int g_nWords = (int)(sizeof(g_words) / sizeof(g_words[0]));
+-
+-static unsigned long g_seed = 12345;
+-static int Rand(int n) { g_seed = g_seed * 1103515245UL + 12345UL; return (int)((g_seed >> 16) % (unsigned long)n); }
+-
+-static void Fill(CWideString* a, int n)
+-{
+-    for (int i = 0; i < n; ++i) a[i] = CWideString(g_words[Rand(g_nWords)]);
+-}
+-
+-static bool IsSorted(const CWideString* a, int n)
+-{
+-    for (int i = 1; i < n; ++i) if (Wcsicmp(a[i].GetAsCharArray(), (a[i - 1]).GetAsCharArray()) < 0) return false;
+-    return true;
+-}
+-
+-// multiset equality by counting pointer identities against the source table
+-static bool SamePointers(const CWideString* a, const CWideString* b, int n)
+-{
+-    for (int w = 0; w < g_nWords; ++w) {
+-        int ca = 0, cb = 0;
+-        for (int i = 0; i < n; ++i) { if (a[i].PStringData == g_words[w]) ++ca; if (b[i].PStringData == g_words[w]) ++cb; }
+-        if (ca != cb) return false;
+-    }
+-    return true;
+-}
++#include <cstring>
++#include <setjmp.h>
++#include <wchar.h>
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static int g_fails; static char g_log[4000];
++static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
++struct String { const wchar_t* Text; };
++static String g_strings[3]; static const wchar_t* const g_texts[5] = { L"", L"Beta", L"alpha", L"ALPHA", L"beta1" }; static const int g_ranks[5] = { 0, 2, 1, 1, 3 };
++// STLport's choice: the calls in their order and the result
++static int Model(const int* rank, char* log)
++{
++    log[0] = 0;
++#define LESS(x, y) (strcat(log, #x "<" #y " "), rank[x] < rank[y])
++    if (LESS(0, 1)) return LESS(1, 2) ? 1 : LESS(0, 2) ? 2 : 0;
++    return LESS(0, 2) ? 0 : LESS(1, 2) ? 2 : 1;
++#undef LESS
++}
++extern "C" const wchar_t* __fastcall StubText(const String* s) { char t[10]; sprintf(t, "%d ", (int)(s - g_strings)); Log(t); return s->Text; }
++#pragma comment(linker, "/alternatename:?GetAsCharArray@CWideString@@QBEPBGXZ=@StubText@4")
++extern "C" const String* __fastcall Function(const String* a, const String* b, const String* c, unsigned long compare);
++#pragma comment(linker, "/alternatename:@Function@16=??$__median@VCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z")
+ int main()
+ {
+-    // every permutation of three distinct (case-insensitively ordered) strings yields the middle one
+-    CWideString lo("apple"), mid("Banana"), hi("CHERRY");
+-    const CWideString* p[3] = { &lo, &mid, &hi };
+-    int perm[6][3] = { {0,1,2}, {0,2,1}, {1,0,2}, {1,2,0}, {2,0,1}, {2,1,0} };
+-    TCompare comp;
+-    for (int i = 0; i < 6; ++i) {
+-        const CWideString& r = __median(*p[perm[i][0]], *p[perm[i][1]], *p[perm[i][2]], comp);
+-        if (&r != &mid) { std::printf("00496ee0_TEST FAIL\n"); return 1; }
++    for (int run = 0; run < 125; ++run) {
++        int which[3] = { run % 5, run / 5 % 5, run / 25 }, rank[3]; char calls[40], want[40]; for (int i = 0; i < 3; ++i) { g_strings[i].Text = g_texts[which[i]]; rank[i] = g_ranks[which[i]]; }
++        int chosen = Model(rank, calls), n = 0; for (const char* p = calls; *p; p += 4) { want[n++] = p[2]; want[n++] = ' '; want[n++] = p[0]; want[n++] = ' '; } want[n] = 0; g_log[0] = 0;
++        setjmp(g_before); const String* result = Function(&g_strings[0], &g_strings[1], &g_strings[2], 0x77A55A77); setjmp(g_after); if (!Kept()) Log("registers ");
++        if (strcmp(g_log, want) || result != &g_strings[chosen]) { ++g_fails; printf("run %d: %s, chosen %d\n", run, g_log, (int)(result - g_strings)); }
+     }
+-    // ties: a == b case-insensitively -> !(a<b), a<c -> a
+-    CWideString a("Fig"), b("fig"), c("zzz");
+-    const CWideString& r2 = __median(a, b, c, comp);
+-    if (&r2 != &a) { std::printf("00496ee0_TEST FAIL\n"); return 1; }
+-    std::printf("00496ee0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    printf(g_fails ? "00496ee0_TEST FAIL\n" : "00496ee0_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/4b/SQuestPersistEntry_scalardeletingdestructor_004b77a0_test.cpp b/rebuild/tests/00/4b/SQuestPersistEntry_scalardeletingdestructor_004b77a0_test.cpp
+--- a/rebuild/tests/00/4b/SQuestPersistEntry_scalardeletingdestructor_004b77a0_test.cpp
++++ b/rebuild/tests/00/4b/SQuestPersistEntry_scalardeletingdestructor_004b77a0_test.cpp
+@@ -1,24 +1,25 @@
++// Behaviour test of 0x004B77A0, the deleting destructor of pair<CCharString, CRuntimeQuestPersistence::CPersistInfo>, run on the row's own object.
++// Expected from the code of Fable.exe: the strings at +0x08, +0x04 and +0x00 are destroyed, in this order; nothing else of the record is touched.
++// Then the record is freed when bit 0 of the flags is set, and only then. The record is returned.
+ #include <cstdio>
+-static int g_order[8]; static int g_n = 0;
+-class CCharString { public:
+-    int m_tag;
+-    ~CCharString() { if (g_n < 8) g_order[g_n++] = m_tag; }
+-};
+-class CWideString { public:
+-    int m_tag;
+-    ~CWideString() { if (g_n < 8) g_order[g_n++] = m_tag; }
+-};
+-struct CQuestPersistInfo { CCharString m_questName; CCharString m_persistScript; };
+-struct SQuestPersistEntry { CCharString first; CQuestPersistInfo second; };
+-void DestroyQuestPersistEntry(SQuestPersistEntry* entry) { delete entry; }
++#include <cstring>
++#include <setjmp.h>
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static int g_fails; static char g_log[4000];
++static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
++static unsigned long g_words[5];
++extern "C" void __fastcall StubString(void* p) { char s[20]; sprintf(s, "%d ", (int)((char*)p - (char*)&g_words[1])); Log(s); }
++void __cdecl operator delete(void* p) { Log(p == &g_words[1] ? "free " : "free-wrong "); }
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StubString@4")
++extern "C" void* __fastcall Function(void* self, int, unsigned int flags);
++#pragma comment(linker, "/alternatename:@Function@12=??_G?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAEPAXI@Z")
+ int main()
+ {
+-    int bad = 0;
+-    SQuestPersistEntry* e = new SQuestPersistEntry;
+-    e->first.m_tag = 1; e->second.m_questName.m_tag = 2; e->second.m_persistScript.m_tag = 3;
+-    DestroyQuestPersistEntry(e);
+-    if (g_n != 3 || g_order[0] != 3 || g_order[1] != 2 || g_order[2] != 1) bad = 1;
+-    if (bad) { std::printf("004b77a0_TEST FAIL\n"); return 1; }
+-    std::printf("004b77a0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (unsigned int i = 0; i < 6; ++i) {
++        unsigned long before[5]; memset(g_words, 0x5A + i, sizeof g_words); memcpy(before, g_words, sizeof before); g_log[0] = 0;
++        setjmp(g_before); static const unsigned int flags[6] = { 0, 1, 2, 3, 0xFFFFFFFE, 0x101 }; void* result = Function(&g_words[1], 0, flags[i]); setjmp(g_after); if (!Kept()) Log("registers ");
++        if (strcmp(g_log, i & 1 ? "8 4 0 free " : "8 4 0 ") || memcmp(before, g_words, sizeof before) || result != &g_words[1]) { ++g_fails; printf("run %u: %s\n", i, g_log); }
++    }
++    printf(g_fails ? "004b77a0_TEST FAIL\n" : "004b77a0_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/4b/stdpairCCharStringCSymbolMapCSymbolInfo_pair_004b86b0_test.cpp b/rebuild/tests/00/4b/stdpairCCharStringCSymbolMapCSymbolInfo_pair_004b86b0_test.cpp
+--- a/rebuild/tests/00/4b/stdpairCCharStringCSymbolMapCSymbolInfo_pair_004b86b0_test.cpp
++++ b/rebuild/tests/00/4b/stdpairCCharStringCSymbolMapCSymbolInfo_pair_004b86b0_test.cpp
+@@ -1,13 +1,24 @@
+-// Behaviour test for std::pair<CCharString,CSymbolMap::CSymbolInfo>::~pair (0x004B86B0): EntryName, GroupName, then the key string.
++// Behaviour test of 0x004B86B0, std::_Destroy of pair<CCharString, CRuntimeQuestPersistence::CPersistInfo>, run on the row's own object.
++// Expected from the code of Fable.exe: the strings at +0x08, +0x04 and +0x00 are destroyed, in this order; nothing else of the record is touched.
+ #include <cstdio>
+-static int g_log[16]; static int g_n = 0; static int g_base = 0;
+-class CCharString { public: int id; ~CCharString() { g_log[g_n++] = id; } };
+-struct CSymbolInfo { CCharString GroupName; CCharString EntryName; long Val; };
+-template<class T1, class T2> struct TPair { T1 first; T2 second; };
++#include <cstring>
++#include <setjmp.h>
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static int g_fails; static char g_log[4000];
++static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
++static unsigned long g_words[5];
++extern "C" void __fastcall StubString(void* p) { char s[20]; sprintf(s, "%d ", (int)((char*)p - (char*)&g_words[1])); Log(s); }
++void __cdecl operator delete(void* p) { Log(p == &g_words[1] ? "free " : "free-wrong "); }
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StubString@4")
++extern "C" void __fastcall Function(void* self);
++#pragma comment(linker, "/alternatename:@Function@4=??$_Destroy@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@@Z")
+ int main()
+ {
+-    { TPair<CCharString, CSymbolInfo> e; e.first.id = 1; e.second.GroupName.id = 2; e.second.EntryName.id = 3; e.second.Val = 9; }
+-    if (!(g_n == 3 && g_log[0] == 3 && g_log[1] == 2 && g_log[2] == 1 && g_base == 0)) { std::printf("004b86b0_TEST FAIL\n"); return 1; }
+-    std::printf("004b86b0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (unsigned int i = 0; i < 2; ++i) {
++        unsigned long before[5]; memset(g_words, 0x5A + i, sizeof g_words); memcpy(before, g_words, sizeof before); g_log[0] = 0;
++        setjmp(g_before); Function(&g_words[1]); setjmp(g_after); if (!Kept()) Log("registers ");
++        if (strcmp(g_log, "8 4 0 ") || memcmp(before, g_words, sizeof before)) { ++g_fails; printf("run %u: %s\n", i, g_log); }
++    }
++    printf(g_fails ? "004b86b0_TEST FAIL\n" : "004b86b0_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/4c/stdpairCIntelligentPointerCThingint_pair_004cbb80_test.cpp b/rebuild/tests/00/4c/stdpairCIntelligentPointerCThingint_pair_004cbb80_test.cpp
+--- a/rebuild/tests/00/4c/stdpairCIntelligentPointerCThingint_pair_004cbb80_test.cpp
++++ b/rebuild/tests/00/4c/stdpairCIntelligentPointerCThingint_pair_004cbb80_test.cpp
+@@ -1,26 +1,34 @@
+-// Behaviour test for 0x004CBB80 pair<CIntelligentPointer<CThing>, int>(a, b): the first member is a fresh intelligent
+-// pointer set to a's thing through SetPItem (so the thing gains a watcher) and the second is b.
++// Behaviour test of 0x004CBB80, the constructor of pair<CIntelligentPointer<CThing>, CTCBase*>, run on the row's own object.
++// Expected from the code of Fable.exe: the base constructor of the first member, then the vtable of CIntelligentPointer<CThing>, then the item of the source goes into it; also a null item.
++// Then the second member. The sources stay. The pair is returned.
+ #include <cstdio>
+-
+-class CThing { public: int watchers; };
+-struct CBaseIP {
+-    CThing* item;
+-    CBaseIP() : item(0) {}
+-    CThing* GetPItem() const { return item; }
+-    void SetPItem(CThing* t) { if (item) --item->watchers; item = t; if (t) ++t->watchers; }
+-};
+-struct CIP : CBaseIP { CIP() {} CIP(const CIP& o) : CBaseIP() { SetPItem(o.GetPItem()); } };
+-struct Pair { CIP first; int second; Pair(const CIP& a, const int& b) : first(a), second(b) {} };
+-
++#include <cstring>
++#include <setjmp.h>
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static int g_fails; static char g_log[4000];
++static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
++struct Pointer { const void* Table; void* Data; };
++struct Pair { Pointer First; void* Second; };
++static Pair g_new[3]; static Pointer g_source; static void* g_second; static int g_item; static void* g_give; extern "C" const void* const Vtable[1];
++extern "C" void* __fastcall StubBase(Pointer* p) { Log(p == &g_new[1].First ? "base " : "base-wrong "); p->Table = &g_fails; p->Data = 0; return p; }
++extern "C" void* __fastcall StubGet(const Pointer* p) { Log(p == &g_source ? "get " : "get-wrong "); if (g_new[1].First.Table != Vtable) Log("vtable-late "); return g_give; }
++extern "C" void __fastcall StubSet(Pointer* p, int, void* item) { Log(p == &g_new[1].First ? "set " : "set-wrong "); p->Data = item; g_second = &g_item; }   // the second member is read after this
++extern "C" void __fastcall StubEnd(Pointer*) { Log("destructor "); }
++#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@StubBase@4")
++#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@StubGet@4")
++#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@StubSet@12")
++#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@StubEnd@4")
++#pragma comment(linker, "/alternatename:_Vtable=??_7?$CIntelligentPointer@VCThing@@@@6B@")
++extern "C" void* __fastcall Function(Pair* self, int, Pointer* source, void** second);
++#pragma comment(linker, "/alternatename:@Function@16=??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABQAVCTCBase@@@Z")
+ int main()
+ {
+-    CThing t = { 0 };
+-    CIP a; a.SetPItem(&t);
+-    Pair p(a, 42);
+-    if (p.first.GetPItem() != &t || p.second != 42 || t.watchers != 2) { std::printf("004cbb80_TEST FAIL\n"); return 1; }
+-    CIP none;
+-    Pair q(none, -1);
+-    if (q.first.GetPItem() != 0 || q.second != -1 || t.watchers != 2) { std::printf("004cbb80_TEST FAIL\n"); return 1; }
+-    std::printf("004cbb80_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (int run = 0; run < 2; ++run) {
++        memset(g_new, 0x5A, sizeof g_new); g_source.Table = &g_item; g_source.Data = &g_log; g_second = 0; g_give = run ? 0 : &g_source; g_log[0] = 0;
++        setjmp(g_before); void* result = Function(&g_new[1], 0, &g_source, &g_second); setjmp(g_after); if (!Kept()) Log("registers ");
++        if (strcmp(g_log, "base get set ") || result != &g_new[1] || g_new[1].First.Table != Vtable || g_new[1].First.Data != g_give || g_new[1].Second != &g_item || g_second != &g_item || g_source.Table != &g_item || g_source.Data != &g_log
++            || g_new[0].Second != (void*)0x5A5A5A5A || g_new[2].First.Table != (void*)0x5A5A5A5A) { ++g_fails; printf("run %d: %s\n", run, g_log); }
++    }
++    printf(g_fails ? "004cbb80_TEST FAIL\n" : "004cbb80_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/62/global_median_00623c10_test.cpp b/rebuild/tests/00/62/global_median_00623c10_test.cpp
+--- a/rebuild/tests/00/62/global_median_00623c10_test.cpp
++++ b/rebuild/tests/00/62/global_median_00623c10_test.cpp
+@@ -1,66 +1,36 @@
++// Behaviour test of 0x00623C10, std::__median of three test quests under CTestQuestNameCompare, run on the row's own object.
++// Expected from the code of Fable.exe: with a < b it is b when b < c, else c when a < c, else a. Otherwise a when a < c, else c when b < c, else b. The comparisons come in this order and no
++// other is made. The address of the chosen element is returned. All 27 orders of three elements are run.
++// The comparator is an empty class, passed by value: every call gets the address of its stack place.
+ #include <cstdio>
+ #include <cstring>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#endif
+-// Test model: CTestQuest with CCharString members reduced to C strings; the comparator orders by QuestName
+-// (CTestQuestNameCompare 0x006238A0 compares the quest names).
+-class CCharString { public: const char* Text; };
+-class CTestQuest {
+-public:
+-    CCharString QuestName;
+-    CCharString HSPName;
+-    long        ColourIndex;
+-    CCharString DisplayName;
+-    CCharString IniFile;
+-    CCharString OutiFile;
+-    CCharString QuestCardDefName;
+-};
+-class CTestQuestNameCompare { public:
+-    bool operator()(const CTestQuest& a, const CTestQuest& b) const { return std::strcmp(a.QuestName.Text, b.QuestName.Text) < 0; }
+-};
+-static CTestQuest Q(const char* name, long colour)
++#include <setjmp.h>
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static int g_fails; static char g_log[4000];
++static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
++static char g_elements[3][28]; static int g_rank[3];
++// STLport's choice: the calls in their order and the result
++static int Model(const int* rank, char* log)
+ {
+-    CTestQuest q;
+-    q.QuestName.Text = name; q.HSPName.Text = name; q.ColourIndex = colour; q.DisplayName.Text = name;
+-    q.IniFile.Text = name; q.OutiFile.Text = name; q.QuestCardDefName.Text = name;
+-    return q;
++    log[0] = 0;
++#define LESS(x, y) (strcat(log, #x "<" #y " "), rank[x] < rank[y])
++    if (LESS(0, 1)) return LESS(1, 2) ? 1 : LESS(0, 2) ? 2 : 0;
++    return LESS(0, 2) ? 0 : LESS(1, 2) ? 2 : 1;
++#undef LESS
+ }
+-static bool Sorted(const CTestQuest* q, int n)
+-{
+-    for (int i = 1; i < n; ++i)
+-        if (std::strcmp(q[i - 1].QuestName.Text, q[i].QuestName.Text) > 0) return false;
+-    for (int j = 0; j < n; ++j)
+-        if (q[j].HSPName.Text != q[j].QuestName.Text || q[j].QuestCardDefName.Text != q[j].QuestName.Text) return false;
+-    return true;
+-}
+-
+-static const CTestQuest& __fastcall __median(const CTestQuest& a, const CTestQuest& b, const CTestQuest& c, CTestQuestNameCompare comp)
++static int Index(const void* p) { for (int i = 0; i < 3; ++i) if (p == g_elements[i]) return i; return 9; }
++static bool Less(const void* a, const void* b) { char s[20]; int i = Index(a), j = Index(b); sprintf(s, "%d<%d ", i, j); Log(s); return i < 3 && j < 3 && g_rank[i] < g_rank[j]; }
++extern "C" bool __fastcall StubLess(const unsigned long* self, int, const void* a, const void* b) { if (*self != 0x77A55A77) Log("comparator-wrong "); return Less(a, b); }
++#pragma comment(linker, "/alternatename:??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z=@StubLess@16")
++extern "C" const void* __fastcall Function(const void* a, const void* b, const void* c, unsigned long compare);
++#pragma comment(linker, "/alternatename:@Function@16=??$__median@VCTestQuest@@VCTestQuestNameCompare@@@std@@YIABVCTestQuest@@ABV1@00VCTestQuestNameCompare@@@Z")
++int main()
+ {
+-    if (comp(a, b)) {
+-        if (comp(b, c))
+-            return b;
+-        else if (comp(a, c))
+-            return c;
+-        else
+-            return a;
++    for (int run = 0; run < 27; ++run) {
++        char want[40]; g_rank[0] = run % 3; g_rank[1] = run / 3 % 3; g_rank[2] = run / 9; int chosen = Model(g_rank, want); g_log[0] = 0;
++        setjmp(g_before); const void* result = Function(g_elements[0], g_elements[1], g_elements[2], 0x77A55A77); setjmp(g_after); if (!Kept()) Log("registers ");
++        if (strcmp(g_log, want) || Index(result) != chosen) { ++g_fails; printf("run %d: %s, chosen %d\n", run, g_log, Index(result)); }
+     }
+-    else if (comp(a, c))
+-        return a;
+-    else if (comp(b, c))
+-        return c;
+-    else
+-        return b;
++    printf(g_fails ? "00623c10_TEST FAIL\n" : "00623c10_TEST PASS\n"); return g_fails ? 1 : 0;
+ }
+-
+-int main()
+-{
+-    CTestQuest a = Q("a", 1), b = Q("b", 2), c = Q("c", 3);
+-    CTestQuestNameCompare cmp;
+-    const CTestQuest* perms[6][3] = { {&a,&b,&c}, {&a,&c,&b}, {&b,&a,&c}, {&b,&c,&a}, {&c,&a,&b}, {&c,&b,&a} };
+-    for (int i = 0; i < 6; ++i)
+-        if (&__median(*perms[i][0], *perms[i][1], *perms[i][2], cmp) != &b) { std::printf("00623c10_TEST FAIL\n"); return 1; }
+-    if (&__median(a, a, c, cmp) != &a && __median(a, a, c, cmp).ColourIndex != 1) { std::printf("00623c10_TEST FAIL\n"); return 1; }
+-    std::printf("00623c10_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/6f/SSymbolMapEntry_scalardeletingdestructor_006fb730_test.cpp b/rebuild/tests/00/6f/SSymbolMapEntry_scalardeletingdestructor_006fb730_test.cpp
+--- a/rebuild/tests/00/6f/SSymbolMapEntry_scalardeletingdestructor_006fb730_test.cpp
++++ b/rebuild/tests/00/6f/SSymbolMapEntry_scalardeletingdestructor_006fb730_test.cpp
+@@ -1,24 +1,25 @@
++// Behaviour test of 0x006FB730, the deleting destructor of pair<CCharString, CSymbolMap::CSymbolInfo>, run on the row's own object.
++// Expected from the code of Fable.exe: the strings at +0x08, +0x04 and +0x00 are destroyed, in this order; nothing else of the record is touched.
++// Then the record is freed when bit 0 of the flags is set, and only then. The record is returned.
+ #include <cstdio>
+-static int g_order[8]; static int g_n = 0;
+-class CCharString { public:
+-    int m_tag;
+-    ~CCharString() { if (g_n < 8) g_order[g_n++] = m_tag; }
+-};
+-class CWideString { public:
+-    int m_tag;
+-    ~CWideString() { if (g_n < 8) g_order[g_n++] = m_tag; }
+-};
+-struct CSymbolInfo { CCharString GroupName; CCharString EntryName; long Val; };
+-struct SSymbolMapEntry { CCharString first; CSymbolInfo second; };
+-void DestroySymbolMapEntry(SSymbolMapEntry* entry) { delete entry; }
++#include <cstring>
++#include <setjmp.h>
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static int g_fails; static char g_log[4000];
++static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
++static unsigned long g_words[6];
++extern "C" void __fastcall StubString(void* p) { char s[20]; sprintf(s, "%d ", (int)((char*)p - (char*)&g_words[1])); Log(s); }
++void __cdecl operator delete(void* p) { Log(p == &g_words[1] ? "free " : "free-wrong "); }
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StubString@4")
++extern "C" void* __fastcall Function(void* self, int, unsigned int flags);
++#pragma comment(linker, "/alternatename:@Function@12=??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z")
+ int main()
+ {
+-    int bad = 0;
+-    SSymbolMapEntry* e = new SSymbolMapEntry;
+-    e->first.m_tag = 1; e->second.GroupName.m_tag = 2; e->second.EntryName.m_tag = 3;
+-    DestroySymbolMapEntry(e);
+-    if (g_n != 3 || g_order[0] != 3 || g_order[1] != 2 || g_order[2] != 1) bad = 1;
+-    if (bad) { std::printf("006fb730_TEST FAIL\n"); return 1; }
+-    std::printf("006fb730_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (unsigned int i = 0; i < 6; ++i) {
++        unsigned long before[6]; memset(g_words, 0x5A + i, sizeof g_words); memcpy(before, g_words, sizeof before); g_log[0] = 0;
++        setjmp(g_before); static const unsigned int flags[6] = { 0, 1, 2, 3, 0xFFFFFFFE, 0x101 }; void* result = Function(&g_words[1], 0, flags[i]); setjmp(g_after); if (!Kept()) Log("registers ");
++        if (strcmp(g_log, i & 1 ? "8 4 0 free " : "8 4 0 ") || memcmp(before, g_words, sizeof before) || result != &g_words[1]) { ++g_fails; printf("run %u: %s\n", i, g_log); }
++    }
++    printf(g_fails ? "006fb730_TEST FAIL\n" : "006fb730_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00765cc0_test.cpp b/rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00765cc0_test.cpp
+--- a/rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00765cc0_test.cpp
++++ b/rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00765cc0_test.cpp
+@@ -1,22 +1,31 @@
++// Behaviour test of 0x00765CC0, the constructor of CObjectAugmentationSoundSet, run on the row's own object.
++// Expected from the code of Fable.exe: Played is false (one byte, the three behind it stay), Sound is made from the empty text with the length -1, after that Handle is 0xFFFFFFFF.
++// The place is returned.
+ #include <cstdio>
+ #include <cstring>
+-// Behaviour test for CObjectAugmentationSoundSet constructor @ 0x00765CC0: not played, empty sound name, handle -1
+-class CCharString {
+-public:
+-    CCharString(const char* text, long length) : m_pText(text), m_length(length) {}
+-    const char* m_pText;
+-    long m_length;
+-};
+-class CObjectAugmentationSoundSet { public:
+-    bool Played;
+-    CCharString Sound;
+-    unsigned long Handle;
+-    CObjectAugmentationSoundSet() : Played(false), Sound("", -1), Handle(0xFFFFFFFF) {}
+-};
++#include <setjmp.h>
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static int g_fails; static char g_log[4000];
++static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
++struct Set { unsigned char Played, Behind[3]; void* Sound; unsigned long Handle; };
++static Set g_set[3];
++extern "C" void* __fastcall StubText(void* p, int, const char* text, long length)
++{
++    Log(p == &g_set[1].Sound && text && !*text && length == -1 && g_set[1].Played == 0 && g_set[1].Handle == 0x5A5A5A5A ? "text " : "text-wrong "); *(void**)p = &g_log; return p;
++}
++extern "C" void __fastcall StubEnd(void*) { Log("destructor "); }
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StubText@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StubEnd@4")
++extern "C" void* __fastcall Function(void* self);
++#pragma comment(linker, "/alternatename:@Function@4=??0CObjectAugmentationSoundSet@@QAE@XZ")
+ int main()
+ {
+-    CObjectAugmentationSoundSet s;
+-    if (s.Played || std::strcmp(s.Sound.m_pText, "") != 0 || s.Sound.m_length != -1 || s.Handle != 0xFFFFFFFF) { std::printf("00765cc0_TEST FAIL\n"); return 1; }
+-    std::printf("00765cc0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (unsigned long junk = 0; junk < 3; ++junk) {
++        memset(g_set, 0x5A, sizeof g_set); g_log[0] = 0;
++        setjmp(g_before); void* result = Function(&g_set[1]); setjmp(g_after); if (!Kept()) Log("registers ");
++        if (strcmp(g_log, "text ") || result != &g_set[1] || g_set[1].Played != 0 || g_set[1].Behind[0] != 0x5A || g_set[1].Behind[1] != 0x5A || g_set[1].Behind[2] != 0x5A || g_set[1].Sound != &g_log || g_set[1].Handle != 0xFFFFFFFF
++            || g_set[0].Handle != 0x5A5A5A5A || g_set[2].Played != 0x5A) { ++g_fails; printf("run %lu: %s\n", junk, g_log); }
++    }
++    printf(g_fails ? "00765cc0_TEST FAIL\n" : "00765cc0_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007688e0_test.cpp b/rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007688e0_test.cpp
+--- a/rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007688e0_test.cpp
++++ b/rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_007688e0_test.cpp
+@@ -1,23 +1,31 @@
++// Behaviour test of 0x007688E0, std::__default_constructed_aux<CObjectAugmentationSoundSet>, run on the row's own object.
++// Expected from the code of Fable.exe: Played is false (one byte, the three behind it stay), Sound is made from the empty text with the length -1, after that Handle is 0xFFFFFFFF.
++// The place is returned. The pointer and the tag are not read.
+ #include <cstdio>
+ #include <cstring>
+-// Behaviour test for CObjectAugmentationSoundSet constructor @ 0x007688E0: not played, empty sound name, handle -1
+-class CCharString {
+-public:
+-    CCharString(const char* text, long length) : m_pText(text), m_length(length) {}
+-    const char* m_pText;
+-    long m_length;
+-};
+-class CObjectAugmentationSoundSet { public:
+-    bool Played;
+-    CCharString Sound;
+-    unsigned long Handle;
+-    CObjectAugmentationSoundSet(const CObjectAugmentationSoundSet&) : Played(false), Sound("", -1), Handle(0xFFFFFFFF) {}
+-    CObjectAugmentationSoundSet() : Played(true), Sound("x", -1), Handle(7) {}
+-};
++#include <setjmp.h>
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static int g_fails; static char g_log[4000];
++static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
++struct Set { unsigned char Played, Behind[3]; void* Sound; unsigned long Handle; };
++static Set g_set[3];
++extern "C" void* __fastcall StubText(void* p, int, const char* text, long length)
++{
++    Log(p == &g_set[1].Sound && text && !*text && length == -1 && g_set[1].Played == 0 && g_set[1].Handle == 0x5A5A5A5A ? "text " : "text-wrong "); *(void**)p = &g_log; return p;
++}
++extern "C" void __fastcall StubEnd(void*) { Log("destructor "); }
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StubText@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StubEnd@4")
++extern "C" void* __fastcall Function(void* result, void*, void* tag);
++#pragma comment(linker, "/alternatename:@Function@12=??$__default_constructed_aux@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@ABU__false_type@0@@Z")
+ int main()
+ {
+-    CObjectAugmentationSoundSet src; src.Played = true; src.Handle = 99; CObjectAugmentationSoundSet s(src);
+-    if (s.Played || std::strcmp(s.Sound.m_pText, "") != 0 || s.Sound.m_length != -1 || s.Handle != 0xFFFFFFFF) { std::printf("007688e0_TEST FAIL\n"); return 1; }
+-    std::printf("007688e0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (unsigned long junk = 0; junk < 3; ++junk) {
++        memset(g_set, 0x5A, sizeof g_set); g_log[0] = 0;
++        setjmp(g_before); void* result = Function(&g_set[1], (void*)junk, (void*)~junk); setjmp(g_after); if (!Kept()) Log("registers ");
++        if (strcmp(g_log, "text ") || result != &g_set[1] || g_set[1].Played != 0 || g_set[1].Behind[0] != 0x5A || g_set[1].Behind[1] != 0x5A || g_set[1].Behind[2] != 0x5A || g_set[1].Sound != &g_log || g_set[1].Handle != 0xFFFFFFFF
++            || g_set[0].Handle != 0x5A5A5A5A || g_set[2].Played != 0x5A) { ++g_fails; printf("run %lu: %s\n", junk, g_log); }
++    }
++    printf(g_fails ? "007688e0_TEST FAIL\n" : "007688e0_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00768fa0_test.cpp b/rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00768fa0_test.cpp
+--- a/rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00768fa0_test.cpp
++++ b/rebuild/tests/00/76/CObjectAugmentationSoundSet_CObjectAugmentationSoundSet_00768fa0_test.cpp
+@@ -1,22 +1,31 @@
++// Behaviour test of 0x00768FA0, std::__default_constructed<CObjectAugmentationSoundSet>, run on the row's own object.
++// Expected from the code of Fable.exe: Played is false (one byte, the three behind it stay), Sound is made from the empty text with the length -1, after that Handle is 0xFFFFFFFF.
++// The place is returned. The pointer is not read.
+ #include <cstdio>
+ #include <cstring>
+-// Behaviour test for CObjectAugmentationSoundSet constructor @ 0x00768FA0: not played, empty sound name, handle -1
+-class CCharString {
+-public:
+-    CCharString(const char* text, long length) : m_pText(text), m_length(length) {}
+-    const char* m_pText;
+-    long m_length;
+-};
+-class CObjectAugmentationSoundSet { public:
+-    bool Played;
+-    CCharString Sound;
+-    unsigned long Handle;
+-    CObjectAugmentationSoundSet() : Played(false), Sound("", -1), Handle(0xFFFFFFFF) {}
+-};
++#include <setjmp.h>
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static int g_fails; static char g_log[4000];
++static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
++struct Set { unsigned char Played, Behind[3]; void* Sound; unsigned long Handle; };
++static Set g_set[3];
++extern "C" void* __fastcall StubText(void* p, int, const char* text, long length)
++{
++    Log(p == &g_set[1].Sound && text && !*text && length == -1 && g_set[1].Played == 0 && g_set[1].Handle == 0x5A5A5A5A ? "text " : "text-wrong "); *(void**)p = &g_log; return p;
++}
++extern "C" void __fastcall StubEnd(void*) { Log("destructor "); }
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StubText@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StubEnd@4")
++extern "C" void* __fastcall Function(void* result, void*);
++#pragma comment(linker, "/alternatename:@Function@8=??$__default_constructed@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@@Z")
+ int main()
+ {
+-    CObjectAugmentationSoundSet s;
+-    if (s.Played || std::strcmp(s.Sound.m_pText, "") != 0 || s.Sound.m_length != -1 || s.Handle != 0xFFFFFFFF) { std::printf("00768fa0_TEST FAIL\n"); return 1; }
+-    std::printf("00768fa0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (unsigned long junk = 0; junk < 3; ++junk) {
++        memset(g_set, 0x5A, sizeof g_set); g_log[0] = 0;
++        setjmp(g_before); void* result = Function(&g_set[1], (void*)junk); setjmp(g_after); if (!Kept()) Log("registers ");
++        if (strcmp(g_log, "text ") || result != &g_set[1] || g_set[1].Played != 0 || g_set[1].Behind[0] != 0x5A || g_set[1].Behind[1] != 0x5A || g_set[1].Behind[2] != 0x5A || g_set[1].Sound != &g_log || g_set[1].Handle != 0xFFFFFFFF
++            || g_set[0].Handle != 0x5A5A5A5A || g_set[2].Played != 0x5A) { ++g_fails; printf("run %lu: %s\n", junk, g_log); }
++    }
++    printf(g_fails ? "00768fa0_TEST FAIL\n" : "00768fa0_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/a4/std_median_00a45a10_test.cpp b/rebuild/tests/00/a4/std_median_00a45a10_test.cpp
+--- a/rebuild/tests/00/a4/std_median_00a45a10_test.cpp
++++ b/rebuild/tests/00/a4/std_median_00a45a10_test.cpp
+@@ -1,44 +1,34 @@
++// Behaviour test of 0x00A45A10, std::__median of three C3DSkeletalBoneMorph with a comparison function, run on the row's own object.
++// Expected from the code of Fable.exe: with a < b it is b when b < c, else c when a < c, else a. Otherwise a when a < c, else c when b < c, else b. The comparisons come in this order and no
++// other is made. The address of the chosen element is returned. All 27 orders of three elements are run.
+ #include <cstdio>
+ #include <cstring>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __stdcall
+-#define __fastcall
+-#define __forceinline inline
+-#define __declspec(x)
+-#define __int64 long long
+-#endif
+-typedef int LONG32;   // the retail 4-byte long (the g++ host is LP64)
+-#define TEST_ADDR "00a45a10"
+-#define CHECK(c) do { if (!(c)) { std::printf("%s_TEST FAIL (line %d)\n", TEST_ADDR, __LINE__); return 1; } } while (0)
+-
+-static int g_compares = 0;
+-struct SSortKey { int key; };
+-typedef SSortKey T;
+-bool __fastcall Less(const T& a, const T& b) { ++g_compares; return a.key < b.key; }   // by-reference elements
+-#define VALUE(p) ((p).key)
+-template <class T, class Compare>
+-const T* __median(const T& a, const T& b, const T& c, Compare comp)
++#include <setjmp.h>
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static int g_fails; static char g_log[4000];
++static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
++static char g_elements[3][20]; static int g_rank[3];
++// STLport's choice: the calls in their order and the result
++static int Model(const int* rank, char* log)
+ {
+-    if (comp(a, b)) {
+-        if (comp(b, c)) return &b;
+-        else if (comp(a, c)) return &c;
+-        else return &a;
+-    }
+-    else if (comp(a, c)) return &a;
+-    else if (comp(b, c)) return &c;
+-    else return &b;
++    log[0] = 0;
++#define LESS(x, y) (strcat(log, #x "<" #y " "), rank[x] < rank[y])
++    if (LESS(0, 1)) return LESS(1, 2) ? 1 : LESS(0, 2) ? 2 : 0;
++    return LESS(0, 2) ? 0 : LESS(1, 2) ? 2 : 1;
++#undef LESS
+ }
++static int Index(const void* p) { for (int i = 0; i < 3; ++i) if (p == g_elements[i]) return i; return 9; }
++static bool Less(const void* a, const void* b) { char s[20]; int i = Index(a), j = Index(b); sprintf(s, "%d<%d ", i, j); Log(s); return i < 3 && j < 3 && g_rank[i] < g_rank[j]; }
++static bool __fastcall Compare(const void* a, const void* b) { return Less(a, b); }
++extern "C" const void* __fastcall Function(const void* a, const void* b, const void* c, bool (__fastcall* compare)(const void*, const void*));
++#pragma comment(linker, "/alternatename:@Function@16=??$__median@VC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIABVC3DSkeletalBoneMorph@@ABV1@00P6I_N00@Z@Z")
+ int main()
+ {
+-    T x[3];
+-    int perms[6][3] = { {1,2,3}, {1,3,2}, {2,1,3}, {2,3,1}, {3,1,2}, {3,2,1} };
+-    for (int i = 0; i < 6; ++i) {
+-        for (int j = 0; j < 3; ++j) x[j].key = perms[i][j];
+-        const T* m = __median(x[0], x[1], x[2], Less);
+-        CHECK(VALUE(*m) == 2);
++    for (int run = 0; run < 27; ++run) {
++        char want[40]; g_rank[0] = run % 3; g_rank[1] = run / 3 % 3; g_rank[2] = run / 9; int chosen = Model(g_rank, want); g_log[0] = 0;
++        setjmp(g_before); const void* result = Function(g_elements[0], g_elements[1], g_elements[2], Compare); setjmp(g_after); if (!Kept()) Log("registers ");
++        if (strcmp(g_log, want) || Index(result) != chosen) { ++g_fails; printf("run %d: %s, chosen %d\n", run, g_log, Index(result)); }
+     }
+-    CHECK(g_compares >= 12);
+-    std::printf("00a45a10_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    printf(g_fails ? "00a45a10_TEST FAIL\n" : "00a45a10_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/ad/std_median_00ad0750_test.cpp b/rebuild/tests/00/ad/std_median_00ad0750_test.cpp
+--- a/rebuild/tests/00/ad/std_median_00ad0750_test.cpp
++++ b/rebuild/tests/00/ad/std_median_00ad0750_test.cpp
+@@ -1,44 +1,34 @@
++// Behaviour test of 0x00AD0750, std::__median of three COptimisedVertex::CGroup with a comparison function, run on the row's own object.
++// Expected from the code of Fable.exe: with a < b it is b when b < c, else c when a < c, else a. Otherwise a when a < c, else c when b < c, else b. The comparisons come in this order and no
++// other is made. The address of the chosen element is returned. All 27 orders of three elements are run.
+ #include <cstdio>
+ #include <cstring>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __stdcall
+-#define __fastcall
+-#define __forceinline inline
+-#define __declspec(x)
+-#define __int64 long long
+-#endif
+-typedef int LONG32;   // the retail 4-byte long (the g++ host is LP64)
+-#define TEST_ADDR "00ad0750"
+-#define CHECK(c) do { if (!(c)) { std::printf("%s_TEST FAIL (line %d)\n", TEST_ADDR, __LINE__); return 1; } } while (0)
+-
+-static int g_compares = 0;
+-struct SSortKey { int key; };
+-typedef SSortKey T;
+-bool __fastcall Less(const T& a, const T& b) { ++g_compares; return a.key < b.key; }   // by-reference elements
+-#define VALUE(p) ((p).key)
+-template <class T, class Compare>
+-const T* __median(const T& a, const T& b, const T& c, Compare comp)
++#include <setjmp.h>
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static int g_fails; static char g_log[4000];
++static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
++static char g_elements[3][8]; static int g_rank[3];
++// STLport's choice: the calls in their order and the result
++static int Model(const int* rank, char* log)
+ {
+-    if (comp(a, b)) {
+-        if (comp(b, c)) return &b;
+-        else if (comp(a, c)) return &c;
+-        else return &a;
+-    }
+-    else if (comp(a, c)) return &a;
+-    else if (comp(b, c)) return &c;
+-    else return &b;
++    log[0] = 0;
++#define LESS(x, y) (strcat(log, #x "<" #y " "), rank[x] < rank[y])
++    if (LESS(0, 1)) return LESS(1, 2) ? 1 : LESS(0, 2) ? 2 : 0;
++    return LESS(0, 2) ? 0 : LESS(1, 2) ? 2 : 1;
++#undef LESS
+ }
++static int Index(const void* p) { for (int i = 0; i < 3; ++i) if (p == g_elements[i]) return i; return 9; }
++static bool Less(const void* a, const void* b) { char s[20]; int i = Index(a), j = Index(b); sprintf(s, "%d<%d ", i, j); Log(s); return i < 3 && j < 3 && g_rank[i] < g_rank[j]; }
++static bool __fastcall Compare(const void* a, const void* b) { return Less(a, b); }
++extern "C" const void* __fastcall Function(const void* a, const void* b, const void* c, bool (__fastcall* compare)(const void*, const void*));
++#pragma comment(linker, "/alternatename:@Function@16=??$__median@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIABVCGroup@COptimisedVertex@QuadricOptimiserInternals@@ABV123@00P6I_N00@Z@Z")
+ int main()
+ {
+-    T x[3];
+-    int perms[6][3] = { {1,2,3}, {1,3,2}, {2,1,3}, {2,3,1}, {3,1,2}, {3,2,1} };
+-    for (int i = 0; i < 6; ++i) {
+-        for (int j = 0; j < 3; ++j) x[j].key = perms[i][j];
+-        const T* m = __median(x[0], x[1], x[2], Less);
+-        CHECK(VALUE(*m) == 2);
++    for (int run = 0; run < 27; ++run) {
++        char want[40]; g_rank[0] = run % 3; g_rank[1] = run / 3 % 3; g_rank[2] = run / 9; int chosen = Model(g_rank, want); g_log[0] = 0;
++        setjmp(g_before); const void* result = Function(g_elements[0], g_elements[1], g_elements[2], Compare); setjmp(g_after); if (!Kept()) Log("registers ");
++        if (strcmp(g_log, want) || Index(result) != chosen) { ++g_fails; printf("run %d: %s, chosen %d\n", run, g_log, Index(result)); }
+     }
+-    CHECK(g_compares >= 12);
+-    std::printf("00ad0750_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    printf(g_fails ? "00ad0750_TEST FAIL\n" : "00ad0750_TEST PASS\n"); return g_fails ? 1 : 0;
++}

@@ -1,0 +1,11 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13084 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 38967 landed candidate objects
+orphan check: preprocessor cache 43101 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 38967 hits (4135 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$__median@USSortKey_00a45a10@@P6I_NABU1@0@Z@@YIPBUSSortKey_00a45a10@@ABU0@00P6I_N00@Z@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__median@USSortKey_00ad0750@@P6I_NABU1@0@Z@@YIPBUSSortKey_00ad0750@@ABU0@00P6I_N00@Z@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GSQuestPersistEntry@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GSSymbolMapEntry@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__median@@YIABVCTestQuest@@ABV1@00VCTestQuestNameCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__median@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared

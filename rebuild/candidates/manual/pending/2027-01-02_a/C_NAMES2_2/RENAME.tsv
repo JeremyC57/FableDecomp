@@ -1,0 +1,12 @@
+old	new	address	note
+?__median@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	??$__median@VCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00496ee0	the self (respell_batch)
+?__median@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	??$__median@VCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497740	the call / reference to 0x00496EE0 (respell_batch)
+??_GSQuestPersistEntry@@QAEPAXI@Z	??_G?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAEPAXI@Z	004b77a0	the self (respell_batch)
+??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ	??$_Destroy@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@@Z	004b86b0	the self (respell_batch)
+??0?$pair@V?$CIntelligentPointer@VCThing@@@@H@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z	??0?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABQAVCTCBase@@@Z	004cbb80	the self (respell_batch)
+?__median@@YIABVCTestQuest@@ABV1@00VCTestQuestNameCompare@@@Z	??$__median@VCTestQuest@@VCTestQuestNameCompare@@@std@@YIABVCTestQuest@@ABV1@00VCTestQuestNameCompare@@@Z	00623c10	the self (respell_batch)
+??_GSSymbolMapEntry@@QAEPAXI@Z	??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z	006fb730	the self (respell_batch)
+??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z	??$__default_constructed_aux@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@ABU__false_type@0@@Z	007688e0	the self (respell_batch)
+??0CObjectAugmentationSoundSet@@QAE@XZ	??$__default_constructed@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@@Z	00768fa0	the self (respell_batch)
+??$__median@USSortKey_00a45a10@@P6I_NABU1@0@Z@@YIPBUSSortKey_00a45a10@@ABU0@00P6I_N00@Z@Z	??$__median@VC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIABVC3DSkeletalBoneMorph@@ABV1@00P6I_N00@Z@Z	00a45a10	the self (respell_batch)
+??$__median@USSortKey_00ad0750@@P6I_NABU1@0@Z@@YIPBUSSortKey_00ad0750@@ABU0@00P6I_N00@Z@Z	??$__median@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIABVCGroup@COptimisedVertex@QuadricOptimiserInternals@@ABV123@00P6I_N00@Z@Z	00ad0750	the self (respell_batch)

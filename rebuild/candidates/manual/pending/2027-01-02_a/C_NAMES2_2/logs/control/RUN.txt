@@ -1,0 +1,11 @@
+Scripts in this folder; environment: K = kit folder with src.py (texts, names, flags, header edits), tests.py, notes.py; W = clean worktree
+texts, objects, tests: python3 mk.py                 kit inputs: python3 mkinput.py; bash mkpatch.sh
+planted mistakes: python3 varm.py <row>              output logs/variants.txt
+copies:   python3 copies.py                          output logs/copies.txt (names and homes: notes.py)
+headers:  python3 reach.py; bash equiv_all.sh        output logs/header_reach.txt (all landed rows and tests that read a changed header, at any depth; second run with a class planted in the header)
+alone:    python3 selflink.py                        output logs/selflink.txt
+before the build: bash prebuild.sh                   pk_all.py, strongdef_check.py and aligncheck.py by hand; output logs/prebuild.txt
+homes:    python3 home_report.py <kit folder>        on a clean worktree only; output logs/home_change.txt
+moves:    logs/moves_expected.txt was written from the names before the build; logs/moves_tracker.txt is what the tracker of the pre-check printed
+build and checks: bash chain.sh <kit>
+new row:  python3 nrchk.py (K = folder nr)           object, test, planted mistakes and link test of the new row; then newrow.py (called by chain.sh after the builder) adds it to the kit, output logs/log_newrow.txt

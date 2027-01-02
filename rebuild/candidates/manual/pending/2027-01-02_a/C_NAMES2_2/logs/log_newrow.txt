@@ -1,0 +1,2 @@
+007685d0 +0x14 call ??0CCharString@@QAE@ABV0@@Z 0x0099ec30
+007685d0 37 bytes of our object, equal to Fable.exe in every byte, call and data fields included

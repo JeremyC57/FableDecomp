@@ -1,0 +1,8 @@
+address	module	name	manifest_name_now	manifest_module_now
+004cbb80	std::pair<CIntelligentPointer<CThing>,CTCBase*>	pair	pair	std::pair<CIntelligentPointer<CThing>, int>
+007688e0	std	__default_constructed_aux<CObjectAugmentationSoundSet>	CObjectAugmentationSoundSet	CObjectAugmentationSoundSet
+00768fa0	std	__default_constructed<CObjectAugmentationSoundSet>	CObjectAugmentationSoundSet	CObjectAugmentationSoundSet
+00623c10	std	__median<CTestQuest,CTestQuestNameCompare>	__median	_global
+00a45a10	std	__median<C3DSkeletalBoneMorph>	__median	std
+00ad0750	std	__median<QuadricOptimiserInternals::COptimisedVertex::CGroup>	__median	std
+00496ee0	std	__median<CWideString,NGameComponentHelpers::CCaseInsensitiveStringCompare>	__median	std
