@@ -6926,3 +6926,5 @@ date	account	item	kind	status	note
 2027-01-02	A	0092b230,0092b240,0092b250,0092b260,0092b270,0092b290,0092b2b0,00ad01f0	naming	claimed	C_NAMES2_3 (ED7): list helpers of CThingGameObject*, a tree helper
 2027-01-02	A	00c8aaf0,00c8bab0,00c8bf90,00c8c3e0,00c8c580,00c8c730	naming	claimed	C_VORBIS_2 (ED6): test files only, they link the bigger object of vorbisfile.c
 2027-01-02	A	0041c090,0041c700,009ff8d0	naming	claimed	C_NAMES2_1 (ED7): one file for the members of CGraphicFrame; GetFrame on the shared header
+2027-01-02	A	0042ebb6,00cbeeb0,0041ac20	naming	claimed	C_NAMES2_1 (ED7): their unused copies of Reset, operator= and GetFrame become equal to the homes (C's old claim of 0x0041AC20 is A's since 31 December)
+2027-01-02	A	00b2d330	naming	claimed	C_NAMES2_4 (ED7), later: its GetFrame copy leaves out the touch of the resource; together with 0x0041C260
