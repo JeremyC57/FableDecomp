@@ -17232,3 +17232,13 @@ Copies: no copy that the link takes is referred to and differs from Fable.exe. T
 Class tables: 4,369 names, 316,953 slots. One is wrong: 0x01264974 NAnimationEvents::CManager, defined in 0x006FAA90. Fable.exe has GetEvents 0x006F9BB0 in its one slot, ours has the deleting destructor (local class with a virtual destructor).
 This one is not latent: 0x00858A20 SetupCombatInterrupts (Fable.exe 0x00858A57 call [edx]) and 0x00859A70 SetupCombatStrikeEvents call GetEvents through the table. Both test builds (exe_second, exe_third) have the destructor in this slot, read from the built files. What the player would have noticed is not measured.
 Cure: kit C_SLOT_1, 0x006FAA90 alone, first. Then C_SLOT_2 (five functions whose callers use another name, five tables with CEntityScriptBase::Init for the class's own Init), then 154 slot names, then the 140 copies.
+
+## 2027-01-02 08:36 UTC A: every call of every landed row checked against Fable.exe: none goes to a wrong function (A->C)
+
+A->C: the full check of the calls is done (keep/A/callsweep/out2; program keep/A/callsweep/sweep.py). It reads each code reference of each landed row: the address that Fable.exe has at the place, against the address at which the name that our object uses is defined.
+58,983 source files of rows, 158,091 references to 29,172 addresses. 28 rows were suspects and were measured again from the head: 20 had old cache entries and are right now. Left are only
+- 0x00662820 and 0x009C7EF0: the code has one name everywhere; their lines in self_symbols.tsv are old (C_NAMES2_5 measures them again),
+- $notRedefined in 0x00689DF0: a compiler number in the name of a local static, no second function,
+- library names that the toolchain itself has twice (__chkstk/__alloca_probe, 0x00BFEED8), and the vector/scalar forms ??_E/??_G of a deleting destructor.
+Not seen by this check: calls through class tables (ED6's table check covers the tables) and a row whose header changed after its entry was written.
+One old second file was found beside it: rebuild/src/compiled/00/9d/CDefStringTable_SetTablePath_009d4a40.cpp defines CDefStringTableRecovered::SetTablePath, a made-up second name for 0x009D4A40, CDefStringTable::SetTableFilename. Only rebuild/build_bootstrap.ps1 and its own test use it. It goes with the next clean-up of names.
