@@ -1,0 +1,79 @@
+0044c160	FAIL	?Clear@?$CSmallVector@VCEntry@CThi	+0	push esi: left out
+0044c160	FAIL	?Clear@?$CSmallVector@VCEntry@CThi	+2	mov esi, ecx: another register
+0044c160	FAIL	?Clear@?$CSmallVector@VCEntry@CThi	+5	push eax: left out
+0044c160	FAIL	?Clear@?$CSmallVector@VCEntry@CThi	+d	add esp, 4: number ^4
+0044c160	FAIL	?Clear@?$CSmallVector@VCEntry@CThi	+10	mov dword ptr [esi], 0: number ^4
+0044c160	FAIL	?Clear@?$CSmallVector@VCEntry@CThi	+16	mov byte ptr [esi + 4], 0: offset 4 higher
+0044c160	FAIL	?Clear@?$CSmallVector@VCEntry@CThi	+17	mov byte ptr [esi + 4], 0: number ^4
+0044f6a0	FAIL	??1?$CSmallVector@VCEntry@CThingCo	+0	push esi: left out
+0044f6a0	FAIL	??1?$CSmallVector@VCEntry@CThingCo	+2	mov esi, ecx: another register
+0044f6a0	FAIL	??1?$CSmallVector@VCEntry@CThingCo	+5	push eax: left out
+0044f6a0	FAIL	??1?$CSmallVector@VCEntry@CThingCo	+d	add esp, 4: number ^4
+0044f6a0	FAIL	??1?$CSmallVector@VCEntry@CThingCo	+10	mov dword ptr [esi], 0: number ^4
+0044f6a0	FAIL	??1?$CSmallVector@VCEntry@CThingCo	+16	mov byte ptr [esi + 4], 0: offset 4 higher
+0044f6a0	FAIL	??1?$CSmallVector@VCEntry@CThingCo	+17	mov byte ptr [esi + 4], 0: number ^4
+00a7bf70	FAIL	?Clear@?$CSmallVector@PBVCANavQuad	+0	push esi: left out
+00a7bf70	FAIL	?Clear@?$CSmallVector@PBVCANavQuad	+2	mov esi, ecx: another register
+00a7bf70	FAIL	?Clear@?$CSmallVector@PBVCANavQuad	+5	push eax: left out
+00a7bf70	FAIL	?Clear@?$CSmallVector@PBVCANavQuad	+d	add esp, 4: number ^4
+00a7bf70	FAIL	?Clear@?$CSmallVector@PBVCANavQuad	+10	mov dword ptr [esi], 0: number ^4
+00a7bf70	FAIL	?Clear@?$CSmallVector@PBVCANavQuad	+16	mov byte ptr [esi + 4], 0: offset 4 higher
+00a7bf70	FAIL	?Clear@?$CSmallVector@PBVCANavQuad	+17	mov byte ptr [esi + 4], 0: number ^4
+00a7dad0	FAIL	??1?$CSmallVector@PBVCANavQuadTree	+0	push esi: left out
+00a7dad0	FAIL	??1?$CSmallVector@PBVCANavQuadTree	+2	mov esi, ecx: another register
+00a7dad0	FAIL	??1?$CSmallVector@PBVCANavQuadTree	+5	push eax: left out
+00a7dad0	FAIL	??1?$CSmallVector@PBVCANavQuadTree	+d	add esp, 4: number ^4
+00a7dad0	FAIL	??1?$CSmallVector@PBVCANavQuadTree	+10	mov dword ptr [esi], 0: number ^4
+00a7dad0	FAIL	??1?$CSmallVector@PBVCANavQuadTree	+16	mov byte ptr [esi + 4], 0: offset 4 higher
+00a7dad0	FAIL	??1?$CSmallVector@PBVCANavQuadTree	+17	mov byte ptr [esi + 4], 0: number ^4
+00a7daf0	FAIL	?clear@?$CSmallVector@PBVCANavQuad	+0	push esi: left out
+00a7daf0	FAIL	?clear@?$CSmallVector@PBVCANavQuad	+2	mov esi, ecx: another register
+00a7daf0	FAIL	?clear@?$CSmallVector@PBVCANavQuad	+5	push eax: left out
+00a7daf0	FAIL	?clear@?$CSmallVector@PBVCANavQuad	+d	add esp, 4: number ^4
+00a7daf0	FAIL	?clear@?$CSmallVector@PBVCANavQuad	+10	mov dword ptr [esi], 0: number ^4
+00a7daf0	FAIL	?clear@?$CSmallVector@PBVCANavQuad	+16	mov byte ptr [esi + 4], 0: offset 4 higher
+00a7daf0	FAIL	?clear@?$CSmallVector@PBVCANavQuad	+17	mov byte ptr [esi + 4], 0: number ^4
+0066c000	FAIL	?Clear@?$CSmallVector@VCEvent@NAni	+0	push esi: left out
+0066c000	FAIL	?Clear@?$CSmallVector@VCEvent@NAni	+2	mov esi, ecx: another register
+0066c000	FAIL	?Clear@?$CSmallVector@VCEvent@NAni	+5	push eax: left out
+0066c000	FAIL	?Clear@?$CSmallVector@VCEvent@NAni	+d	add esp, 4: number ^4
+0066c000	FAIL	?Clear@?$CSmallVector@VCEvent@NAni	+10	mov dword ptr [esi], 0: number ^4
+0066c000	FAIL	?Clear@?$CSmallVector@VCEvent@NAni	+16	mov dword ptr [esi + 4], 0: offset 4 higher
+0066c000	FAIL	?Clear@?$CSmallVector@VCEvent@NAni	+17	mov dword ptr [esi + 4], 0: number ^4
+0066c150	FAIL	??1?$CSmallVector@VCEvent@NAnimati	+0	push esi: left out
+0066c150	FAIL	??1?$CSmallVector@VCEvent@NAnimati	+2	mov esi, ecx: another register
+0066c150	FAIL	??1?$CSmallVector@VCEvent@NAnimati	+5	push eax: left out
+0066c150	FAIL	??1?$CSmallVector@VCEvent@NAnimati	+d	add esp, 4: number ^4
+0066c150	FAIL	??1?$CSmallVector@VCEvent@NAnimati	+10	mov dword ptr [esi], 0: number ^4
+0066c150	FAIL	??1?$CSmallVector@VCEvent@NAnimati	+16	mov dword ptr [esi + 4], 0: offset 4 higher
+0066c150	FAIL	??1?$CSmallVector@VCEvent@NAnimati	+17	mov dword ptr [esi + 4], 0: number ^4
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+2	sub esp, 0xc: number ^4
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+3	push ebx: left out
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+4	push esi: left out
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+6	mov esi, ecx: another register
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+9	push edi: left out
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+d	mov dword ptr [esp + 0xc], eax: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+12	lea edi, [esi + 4]: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+13	push edi: left out
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+17	lea ecx, [esp + 0x14]: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+19	mov ebx, edx: another register
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+1d	mov dword ptr [esp + 0x14], eax: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+21	mov dword ptr [esp + 0x18], eax: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+2d	lea esi, [ebx + 4]: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+30	je 0x3a: the condition turned round
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+30	je 0x3a: always taken
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+30	je 0x3a: never taken
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+32	push esi: left out
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+34	mov ecx, edi: another register
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+3d	mov edx, dword ptr [esp + 0xc]: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+41	lea eax, [esp + 0x10]: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+46	je 0x52: the condition turned round
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+46	je 0x52: always taken
+006fb8f0	PASS	??$swap@U?$pair@KV?$CSmallVector@V	+46	je 0x52: never taken
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+49	mov ecx, eax: another register
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+4a	push ecx: left out
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+4c	mov ecx, esi: another register
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+55	mov edx, dword ptr [esp + 0x10]: offset 4 higher
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+56	push edx: left out
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+5e	add esp, 4: number ^4
+006fb8f0	FAIL	??$swap@U?$pair@KV?$CSmallVector@V	+64	add esp, 0xc: number ^4

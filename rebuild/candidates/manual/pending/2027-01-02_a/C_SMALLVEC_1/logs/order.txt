@@ -1,0 +1,36 @@
+== CSmallVector<const CANavQuadTreeNode*, 8>, the destructor calls Clear
+  explicit Clear ~ clear     Clear | ~CSmallVector | clear
+  explicit ~ clear Clear     Clear | ~CSmallVector | clear
+  used: a local, then a call Clear | ~CSmallVector | clear
+  used: call, then ~         Clear | ~CSmallVector | clear
+  used: ~, then call         Clear | ~CSmallVector | clear
+== CSmallVector<const CANavQuadTreeNode*, 8>, the destructor has the body itself
+  explicit Clear ~ clear     ~CSmallVector | Clear
+  explicit ~ clear Clear     ~CSmallVector | Clear
+  used: a local, then a call ~CSmallVector | Clear
+  used: call, then ~         ~CSmallVector | Clear
+  used: ~, then call         ~CSmallVector | Clear
+== CSmallVector<CThingComponentSet::CEntry, 8>, the destructor calls Clear
+  explicit Clear ~ clear     Clear | ~CSmallVector | clear
+  explicit ~ clear Clear     Clear | ~CSmallVector | clear
+  used: a local, then a call Clear | ~CSmallVector | clear
+  used: call, then ~         Clear | ~CSmallVector | clear
+  used: ~, then call         Clear | ~CSmallVector | clear
+== CSmallVector<CThingComponentSet::CEntry, 8>, the destructor has the body itself
+  explicit Clear ~ clear     ~CSmallVector | Clear
+  explicit ~ clear Clear     ~CSmallVector | Clear
+  used: a local, then a call ~CSmallVector | Clear
+  used: call, then ~         ~CSmallVector | Clear
+  used: ~, then call         ~CSmallVector | Clear
+== CSmallVector<NAnimationEvents::CEvent, 32>, the destructor calls Clear
+  explicit Clear ~ clear     Clear | ~CSmallVector | clear
+  explicit ~ clear Clear     Clear | ~CSmallVector | clear
+  used: a local, then a call Clear | ~CSmallVector | clear
+  used: call, then ~         Clear | ~CSmallVector | clear
+  used: ~, then call         Clear | ~CSmallVector | clear
+== CSmallVector<NAnimationEvents::CEvent, 32>, the destructor has the body itself
+  explicit Clear ~ clear     ~CSmallVector | Clear
+  explicit ~ clear Clear     ~CSmallVector | Clear
+  used: a local, then a call ~CSmallVector | Clear
+  used: call, then ~         ~CSmallVector | Clear
+  used: ~, then call         ~CSmallVector | Clear

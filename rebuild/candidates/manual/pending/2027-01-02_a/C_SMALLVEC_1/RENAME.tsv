@@ -1,0 +1,7 @@
+old	new	address	note
+?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	?Clear@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXXZ	0044c160	the self (respell_batch)
+?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	??1?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ	0044f6a0	the self (respell_batch)
+??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ	0066c000	the self (respell_batch)
+?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ	??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	0066c150	the self (respell_batch)
+?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ	00a7bf70	the self (respell_batch)
+?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ	?clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXXZ	00a7daf0	the self (respell_batch)

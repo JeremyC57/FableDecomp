@@ -1,0 +1,7 @@
+old_symbol	target
+?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	0044c160
+?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	0044f6a0
+??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	0066c000
+?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ	0066c150
+?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	00a7bf70
+?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ	00a7daf0

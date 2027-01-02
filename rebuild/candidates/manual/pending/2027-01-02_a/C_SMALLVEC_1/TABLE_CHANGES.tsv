@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+delete	??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	0066c000	0066c000	respell_batch C_SMALLVEC_1: every binder of this spelling is respelt (0066c000)
+delete	?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ	00a7daf0	00a7daf0	respell_batch C_SMALLVEC_1: every binder of this spelling is respelt (00a7daf0)
+delete	?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ	0066c150	0066c150	respell_batch C_SMALLVEC_1: every binder of this spelling is respelt (0066c150)
+add	?Clear@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXXZ	0044c160	0044c160	respell_batch C_SMALLVEC_1: the PDB spelling, bound by 0044c160
+add	??1?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ	0044f6a0	0044f6a0	respell_batch C_SMALLVEC_1: the PDB spelling, bound by 0044f6a0
+add	?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ	0066c000	0066c000	respell_batch C_SMALLVEC_1: the PDB spelling, bound by 0066c000
+add	??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	0066c150	0066c150	respell_batch C_SMALLVEC_1: the PDB spelling, bound by 0066c150
+add	?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ	00a7bf70	00a7bf70	respell_batch C_SMALLVEC_1: the PDB spelling, bound by 00a7bf70
+add	?clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXXZ	00a7daf0	00a7daf0	respell_batch C_SMALLVEC_1: the PDB spelling, bound by 00a7daf0
