@@ -1,0 +1,17 @@
+00521240	its copy of the growth function 0x00436AC0 has the statements of STLport and is equal; it differed, with the same work, and the row uses it
+0056f03d	the class of engine/CTCInventoryExperience.h in place of a local one; the unit holds its three callers 0x0056F497, 0x0056F4A1 and 0x0056F4B0 too
+0056f497	thin row of 0x0056F03D, its own copy of that function is gone
+0056f4a1	thin row of 0x0056F03D, its own copy of that function is gone
+0056f4b0	thin row of 0x0056F03D, its own copy of that function is gone
+005f4c8f	the pragma that kept the member's destructor out of line is gone; its copies of ConstructExpressionCategoryList and LowerBound are equal to 0x005F3F7B and 0x0040F020
+00749810	the destructor is the compiler's (new switch of engine/CTCNoise.h); the unit holds 0x00749A70 too
+00749a70	thin row of 0x00749810, the local classes and the second constructor are gone
+0075bc40	the template of engine/CThingSearchTools.h in place of a model of its own; the growth function 0x00436AC0 is pick-any and equal
+00971530	the template of engine/CThingSearchTools.h in place of a model of its own; the growth function 0x00436AC0 is pick-any and equal
+009945e0	the class of engine/CRGBColour.h in place of a local one whose default constructor set the colour to 0; written as FableWin.exe shows it
+00d258c0	the class of engine/CQ_DragonBossFightScript.h in place of a local one, the state tests read the member as in FableWin.exe; the unit holds 0x00D259A0 too
+00d259a0	thin row of 0x00D258C0, its own copy of SetDragonState is gone
+00e1a800	thin row of 0x00E1DA40, the stand-in base and the unused local containers are gone
+00e1da40	the base of engine/CLevelScriptBase.h in place of a local one; the constructor expands those of its three CScriptThing members, equal to 0x00E1A800
+00f29530	thin row of 0x00F2A250, whose file does not change; its own constructor is gone
+00f2d6e0	two switches more, and its constructor is equal to 0x00F28F90

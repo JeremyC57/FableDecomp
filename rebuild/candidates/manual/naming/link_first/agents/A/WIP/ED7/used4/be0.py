@@ -1,0 +1,6 @@
+import os,re; import tr; a='00676be0'; h=tr.head(a)
+i=h.index('#pragma optimize("s", on)'); j=h.index('#pragma optimize("", on)')+len('#pragma optimize("", on)\n'); n=h[:i]+h[j:].lstrip('\n')
+n=n.replace('#define FABLE_RETAIL_CPERSISTCONTEXT\n','#define FABLE_RETAIL_CPERSISTCONTEXT\n#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY\n#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_SIZE\n')
+k=n.index('template<> inline void CPersistContext::Transfer<CThingComponentSet>'); e=n.index('\n}\n',k)+3; n2=n[:k]+n[e:].lstrip('\n')
+tr.R[a]=('CThingBaseDef','Transfer','','')
+tr.go(a,'head',h); tr.go(a,'new',n); tr.go(a,'new2',n2)

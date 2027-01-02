@@ -1,0 +1,10 @@
+00443e20 95 mistakes, 95 rejected
+00444f20 9 mistakes, 9 rejected
+004405d0 5 mistakes, 5 rejected
+00440650 5 mistakes, 5 rejected
+00440cb0 5 mistakes, 5 rejected
+00440d40 5 mistakes, 5 rejected
+0043a570	PASS	+ec	dec dword ptr [ecx + 4]: left out
+0043a570	PASS	+ef	jne 0xf6: always taken
+0043a570	PASS	+f5	call dword ptr [edx + 4]: offset 4 higher
+0043a570 382 mistakes, 379 rejected

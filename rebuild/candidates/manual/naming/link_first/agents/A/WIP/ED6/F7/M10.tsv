@@ -1,3 +1,4 @@
+008e8e50	thin row of 0x008E8FF0 (the overload for a CThing), which defines it strongly, equal; both stand in creature_mode_strafe.obj in Ego_r.pdb
 008e8ff0	GetStrafingAnimationName(const C3DVector&, const C3DVector&, EMovementType) 0x008E8E50 comes from engine/NCreatureMode_CModeStrafe.h, no longer from a local body that adds the squares in another order
 00c92e20	P_LEVEL_0 is 30. as in the vendor's psy.c, so seed_curve 0x00C92CA0 in the object has the 8-byte constants of Fable.exe; the values are the same
 00c93080	seed_curve multiplies by .1f as in the vendor's psy.c and in Fable.exe (0x01238B48), no longer by .1

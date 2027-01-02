@@ -1,6 +1,6 @@
 """mkkit.py KIT MODEL.tsv SRCDIR [TESTSTAGE] : stage w/<KIT> and the inputs (kit_<KIT>/); MODEL.tsv: row, edit"""
 import os,sys,glob,subprocess,shutil
-S=os.environ['S']; W=S+'/wt_ed2/'; X,MF,SD=sys.argv[1:4]; TS=sys.argv[4] if len(sys.argv)>4 else None; assert X in('C_USED_7','C_USED_8','C_USED_9','C_USED_10'); st='w/%s/'%X; D=S+'/lanes/ED2/kit_%s/'%X
+S=os.environ['S']; W=S+'/wt_ed2/'; X,MF,SD=sys.argv[1:4]; TS=sys.argv[4] if len(sys.argv)>4 else None; assert X in('C_USED_7','C_USED_8','C_USED_9','C_USED_10','C_USED_11','C_USED_12','C_USED_13','C_VORBIS_1'); st='w/%s/'%X; D=S+'/lanes/ED2/kit_%s/'%X
 shutil.rmtree(D,ignore_errors=True); shutil.rmtree(st,ignore_errors=True); os.makedirs(D+'extra')
 M=dict(l.rstrip('\n').split('\t') for l in open(MF)); R=sorted(M)
 for a in R:
@@ -8,10 +8,14 @@ for a in R:
     t=q.replace('src/compiled','tests').replace('.cpp','_test.cpp')
     if TS and os.path.exists(TS+'/'+t): assert os.path.exists(W+t),t; os.makedirs(st+os.path.dirname(t),exist_ok=True); shutil.copy(TS+'/'+t,st+t)
 XTRA=S+'/keep/ED6/F7/extra_%s'%X
+HD=S+'/keep/ED6/F7/hdr_%s'%X   # changed shared headers, as rebuild/include/...
+if os.path.isdir(HD): shutil.copytree(HD,st,dirs_exist_ok=True)
 if os.path.isdir(XTRA): shutil.copytree(XTRA,D+'extra',dirs_exist_ok=True)
 if os.path.exists(D+'extra/CATALOG_EDITS.tsv'): shutil.copy(D+'extra/CATALOG_EDITS.tsv',D)
 open(st+'rows','w').write('\n'.join(R)+'\n')
 open(D+X+'.tsv','w').write('address\tfamily\tkind\tside\troute\ttarget_spelling\towner_rows\tflags\n'); open(D+'HAND.tsv','w').close(); open(D+'MODEL.tsv','w').write('row\tedit\n'+''.join('%s\t%s; no name of the row changes\n'%x for x in sorted(M.items())))
+MO=S+'/keep/ED6/F7/modelonly_%s.tsv'%X   # rows whose file stays, but whose unit changes and which read a changed header: row, reason
+if os.path.exists(MO): open(D+'MODEL.tsv','a').write(open(MO).read())
 assert not os.popen('git -C %s status --porcelain -- rebuild'%W).read().strip(); P=[]
 for p in sorted(glob.glob(st+'rebuild/**/*.*',recursive=True)):
     if not os.path.isfile(p): continue

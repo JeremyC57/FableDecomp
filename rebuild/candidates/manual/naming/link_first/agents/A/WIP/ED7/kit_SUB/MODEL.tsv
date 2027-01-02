@@ -1,0 +1,8 @@
+row	edit
+0043a570	the members of CSubtitleRenderer with their types, so its destructor is made in this object; new test on the object
+00443e20	becomes a thin row of 0x0043A570; new comment head; new test on the object
+00444f20	thin row of 0x0043A570, text unchanged; new test on the object
+004405d0	thin row of 0x0043A570, text unchanged; new test on the object
+00440650	thin row of 0x0043A570, text unchanged; new test on the object
+00440cb0	thin row of 0x0043A570, text unchanged; new test on the object
+00440d40	thin row of 0x0043A570, text unchanged; new test on the object

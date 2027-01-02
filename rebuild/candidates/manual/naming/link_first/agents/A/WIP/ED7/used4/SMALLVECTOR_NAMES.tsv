@@ -1,0 +1,5 @@
+address	name	now	evidence
+0044c160	?Clear@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXXZ	?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	FableWin.pdb definition_manager.obj has exactly three functions with this body: Clear, ~CSmallVector, ~CThingComponentSet; Fable.exe has exactly three there: 0044C160 0044F6A0 00450BA0. VC7.1 writes them in this order (trial ord/a.cpp, /O2 and /O1), and the third is proven by its caller ~CThingBaseDef 00454B4C
+0044f6a0	??1?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ	?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	same
+00a7bf70	?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ	?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	FableWin.pdb lib_nav_quad_tree.obj: ??1, clear (public), Clear (protected); Fable.exe: 00A7BF70 00A7DAD0 00A7DAF0. VC7.1 writes Clear first, later ??1 and clear side by side (trial ord/b.cpp); FableWin order ??1, clear, resize = 00A7DAD0 00A7DAF0 00A7DB10
+00a7daf0	?clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXXZ	?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ (descriptive)	same; the row's note that no PDB lists this class is wrong

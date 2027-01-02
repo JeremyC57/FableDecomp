@@ -27,7 +27,6 @@
 #define FABLE_RETAIL_C3DVECTOR_ACCURATE_MAGNITUDE
 #define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_SQRTF
 #define FABLE_RETAIL_NCREATUREMODE_STRAFING_NAME_PASS32
-#define FABLE_RETAIL_NCREATUREMODE_STRAFING_NAME_VISIBLE_COPY_PASS32
 #include "engine/NCreatureMode_CModeStrafe.h"                  // GetStrafingAnimationName(const C3DVector&, const C3DVector&, EMovementType) 0x008E8E50
 #include "engine/EPlayerMode.h"
 

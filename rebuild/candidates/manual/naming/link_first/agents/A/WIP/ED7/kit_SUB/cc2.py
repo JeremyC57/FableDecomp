@@ -1,0 +1,3 @@
+"""cc2.py NAME FILE : compile one file with the kit's headers into o/NAME.obj"""
+import os,sys,subprocess; W=os.environ['W'].rstrip('/')+'/'; K=os.environ['L']+'/kit_C_CLEAN_2/'; n,f=sys.argv[1:3]; o=K+'o/%s.obj'%n; os.path.exists(o) and os.remove(o)
+r=subprocess.run(['nice','-n','10','python3','-I','-B',W+'tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py',f,o]+sys.argv[3:],cwd=W,env=dict(os.environ,FABLE_ROOT=W[:-1],FABLE_REPO=W[:-1],FABLE_HDR_OVERLAY=K+'st/rebuild/include'),capture_output=True,text=True); print(n,os.path.exists(o),'' if os.path.exists(o) else (r.stdout+r.stderr)[-1500:])

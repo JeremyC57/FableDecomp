@@ -1,0 +1,6 @@
+The scripts use the environment of the lane (S, W = worktree, L = lane folder, KEEP, FABLE_EXE) and the folder $L/kit_C_CLEAN_2.
+object:   python3 cc2.py new <0x0043A570>; python3 cc2.py head <the same at the head>; PYTHONPATH=$KEEP python3 cmp2o.py
+headers:  python3 reach.py; bash equiv_all.sh
+tests:    PYTHONPATH=$KEEP python3 mkt.py         writes the seven tests and runs each on the object
+mistakes: PYTHONPATH=$KEEP:<capstone>:. python3 varm.py <address> <step>
+alone:    python3 selflink.py                      each test linked without the object, must fail

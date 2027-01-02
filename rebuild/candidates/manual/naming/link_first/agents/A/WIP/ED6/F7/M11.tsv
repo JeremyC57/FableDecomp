@@ -1,0 +1,8 @@
+0098dfd0	thin row of 0x00991450, which holds the constructor and the deleting destructor, both equal
+00991450	the constructor 0x0098DFD0 as retail has it, in place of one of its own that left the two flags unset; the unit of both
+00c92ca0	seed_chase is __stdcall; the file is the unit of five rows of psy.c
+00c92e20	thin row of 0x00C92CA0, which holds the five functions of psy.c, all equal
+00c92f10	thin row of 0x00C92CA0, which holds the five functions of psy.c, all equal
+00c93080	thin row of 0x00C92CA0, which holds the five functions of psy.c, all equal
+00c93e30	thin row of 0x00C92CA0, which holds the five functions of psy.c, all equal
+00c9c870	thin row of 0x00C9C620, which holds both transforms, equal

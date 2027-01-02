@@ -1,0 +1,190 @@
+a copy differs	00410620	0075e4c0,00761c00	??$Transfer@M@CPersistContext@@QAEXPBDAAMABM@Z	00762620,00b0d360,00b1a870
+a copy differs	00410be0	00684610,0075e4c0	??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z	00410be0,004b05c0,00762620,00b0d360,00b1
+a copy differs	0042b040	005e4430,00646dbd,00706b50,00846100,00846410,008946e0,008948	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectD	0041e6d3,00590f0b,005b76d1,005b8743,005f
+a copy differs	00431020	00431020,00675e20	??$Transfer@K@CPersistContext@@QAEXAAK@Z	-
+a copy differs	00431102	00431102,00675e20	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	-
+a copy differs	0043314a	0043314a,00675e20	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	-
+a copy differs	0045228f	0045228f,00675e20	??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z	-
+a copy differs	0057ff92	0057ff92,005850fd,005b43a2,005b4a95,005b4eba,005b5be6,007060	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearan	005b4eba,005b5be6,005b76d1,005b8743
+a copy differs	005935c4	005935c4,005b43a2,005b4eba,005b5be6	??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z	005b4eba,005b5be6,005b76d1,005b8743
+a copy differs	005ee3b3	005ee3b3,005eede2,005eeff2,005f1b10,005f694d,005f6a6f,005f6e	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISyst	005eede2,005f1b10
+a copy differs	005eed8c	005eed8c,005f6793	?GetPrioritisedExpressionDefs@CTCInventoryAbilities@@QBEXAAV?$vector@JV?$allocator@J@std@@	-
+a copy differs	005ff190	005ff190,0060c900,0060eeb0	?CreateMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAV?$vector@VCRegion@@V?$a	-
+a copy differs	0063d0a0	0063d0a0,0063d960	?FindGroundCollisionPointWithinCell@CWorldMap@@IBE_NPBVC3DVector@@00PAV2@1@Z	-
+a copy differs	0063d4a0	0063d4a0,0063db30	?FindThemeCollisionPointWithinCell@CWorldMap@@IBE_NPBVC3DVector@@00PAV2@1@Z	-
+a copy differs	00700ae0	00700ae0,00701750	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBV	-
+a copy differs	0076cfe0	0076cfe0,0076d4f0	?CalculateEnemyTC@CTCEnemy@@CI_NABVCThing@@PAPBV1@AAPBV2@_N@Z	-
+a copy differs	00b38ed0	00b38ed0,00b39fb0	?IsVisible@CEnginePrimitiveAttachmentManager@@ABE_NABVC3DBoundingSphere@@MABV?$CArray@PAVC	-
+a copy differs	00b395e0	00b395e0,00b39fb0	?GetParentWorldSpaceBoundingSphereAnimatedMesh@CEngineInternalAttachedPrimitive@@QAE_NAAVC	-
+a copy differs	00b97b60	00b93f40,00b94060,00b942a0,00b943f0	??A?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@st	-
+a copy differs	00c4ac70,01215d58,01215d60,01215d68	00c4ac70,00c4aeb0	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z	-
+a copy differs	00c943f0	00c943f0,00c94490	@round_hypot@8	-
+a copy differs	00cb38e0	00cb2f80,00cb38e0,00cb48a0	?ImeUi_RenderUI@@YIX_N0@Z	-
+a copy differs	00cb4340	00cb3420,00cb4340	?GetReadingString@@YGXPAUHWND__@@@Z	-
+a copy differs	00cbf9de	00cbf9de,00cbfb7d	?CSFindThing@@YI?AVCScriptThing@@ABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResour	00cbfb7d
+a copy differs	00cbfaca	00cbfaca,00cbfb7d	?CSExtractParameterList@@YIHAAVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharS	00cbfb7d
+a copy differs	00f3bdd0	00f3bdd0,00f3e120	?FillInTriStrip@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$	-
+a copy differs	00f3c990	00f3c990,00f3e120	?FillInPolygons@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$	-
+a copy differs	00f3d320	00f3d320,00f3e120	?GetMeshIslandSubsection@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@_N@@ABV?$CAr	-
+a copy differs	00f3e6b0	00f3e120,00f3e6b0	?BuildVertexAndPolyMaps@CTriangleStripifier2@@AAEXABV?$CArray@G@@AAV?$CArray@V?$CArray@J@@	-
+all equal	00411570	004b8ff0,0088b980,0088b9e0,009f83d0,00a09f20,00a6c5a0,00a6c5	?Compare@?$CBasicString@D@@KIJPBD0@Z	004a0d90,004b01b0,004b2fe0,004b3060,004b
+all equal	0041c150,0041c700,00a00b90	0041c150,0041c700,00a00b90	?UnInitialise@CGraphicFrame@@QAEXXZ	00b2d1b0
+all equal	0041c7e0,00ad01f0	0041c7e0,00ad01f0	?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	0062ee80,00738dc0
+all equal	0042ab58	00579a1c,005b425b,005b43a2	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	00579cde,00579e1b,00579e4e,00579fd8,0057
+all equal	00450ba0,00a7dad0,00a7daf0	00450ba0,00a7dad0,00a7daf0	??1CThingComponentSet@@QAE@XZ	-
+all equal	0046644c	0046644c,007d24f0	??0CDefClassBase@@QAE@ABV0@@Z	0046644c,007d24f0
+all equal	004c7e70	004c7e70,004c7e90	?HasScriptThing@CThing@@QBE_NXZ	004c7e90
+all equal	0055b760	0055b760,0055b830,0055b840,0055b850	??1CClickable@NUISystem@@UAE@XZ	00558bc0,0055aa20,0055b760
+all equal	006cec80	006cec80,006d1e30	?IsMarriedToThePlayer@CTCWife@@QBE_NXZ	-
+all equal	006faf80	006f95a0,006f96c0	?LowerBound@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairComp	006f9640,006f9ac0
+all equal	0074e860	0074e860,0074ec50,0074ee90	?GetRewardItems@CTCContainerRewardHero@@IAEXAAV?$vector@U?$pair@JVCCharString@@@std@@V?$al	0074e860
+all equal	00771360	00771360,00771a90	??0CTCOpinionSource@@QAE@AAVCThing@@@Z	00771360,00771a90
+all equal	008af1e0	008af1e0,008af6e0	?IsSpeechGroupAllowed@CombatDialogueManager@@QBE_NK@Z	008af6e0
+all equal	008ee9b0	008ee9b0,008ef200	??0Mass@@QAE@XZ	-
+all equal	0094fdf0	0094fbb0,00951070,00951430,00952890	?IsStillRunnable@CAIStateGroup_JackDragon@@AAE_NXZ	00951430,00952890
+all equal	0099ebf0	005aceda,0099ebf0,00abec70,00b05a90	??0CCharString@@QAE@PBDJ@Z	00abec70,00b05a90
+all equal	00a01c10	00a01c10,00a01c50	??1CBaseIntelligentPointer@@UAE@XZ	00918230,009182d0,00927c00
+all equal	00a1a260	00a1a260,00a1e5c0	?IsRouteClear@CNavigatorAStar@@ABE_NABVCNavWayPoint@@0_N@Z	-
+all equal	00af8f80	00af8f80,00afcc30,00b087c0	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z	00b19c60
+all equal	00b21530	00b0a060,00b21530	??0CPSCSplineBase@NParticleEngine@@QAE@XZ	00b0a060,00b21530
+all equal	00cf9350	00cf9350,00cfa320,00cfa340	??0CQ_AmbushTradersScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00cf9350,00cfa320,00cfa340
+all equal	00daac00	00daac00,00dbefc0	??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@	00daac00,00dbefc0
+all equal	00dec7f0	00dec7f0,00df10b0,00df10d0	??0CQ_SecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00dec7f0,00df10b0,00df10d0
+no home	-	0044aa60,0048a4d0,0048a4f0,004d6931,0050f3a0,00526050,0065e3	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	-
+no home	-	00c9c1e0,00c9c2f0	_mdct_butterflies	-
+no home	00428d39,0053e880,00c5edf0,00cd2ccc,00ecca10	0040ec50,00428d39,0043f960,004852d1,0053e880,005d8135,00a606	?VecDel@T@@QAEPAXI@Z	0043f960,004852d1,005d8135,00a606f0,00c0
+not double strong on 29 Dec	-	00403510,004404b0	?Dest_val@@YIXPAUHost@@@Z	00403510,004404b0
+not double strong on 29 Dec	-	00419764,00455e59	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	00419764,00455e59
+not double strong on 29 Dec	-	00476123,00478be4,004ed07d,004f9d32	?resize@CArrayElem@@QAEXIABUElem@@@Z	00476123,00478be4,004ed07d,004f9d32
+not double strong on 29 Dec	-	004af610,004b9250,0076df90,009e6a70,00d91320,00dcdf60,00e3ac	?Compare@@YIJPBD0@Z	004b9250,0076df90,00d91320
+not double strong on 29 Dec	-	004b3810,00aebaf0	?FindString_004b8e40@@YIPAVCCharString@@PAV1@0ABV1@ABUSRandomAccessIteratorTag@@@Z	004b3810,00aebaf0
+not double strong on 29 Dec	-	00513a00,009e62e0,00b28f60	?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z	00513a00,009e62e0,00b28f60
+not double strong on 29 Dec	-	005b5be6,005bf654,005fb7e0,00665510	?FindDef_s7r_0@@YAPAXXZ	005b5be6,005bf654,00665510
+not double strong on 29 Dec	-	005e0f40,00a48650	?Cons_val@@YIXPAUPair@@0@Z	005e0f40,00a48650
+not double strong on 29 Dec	-	0069a920,0069ac90	?SetCameraManagerDef@CGameCameraManager@@QAEXABV?$CDefPointer@VCCameraManagerDef@@@@@Z	0069a920,0069ac90
+not double strong on 29 Dec	-	006d5ac0,008fcf30,00b31fe0,00d9f1a0,00e82940	?Run@T@@QAEXXZ	006d5ac0,008fcf30,00b31fe0,00d9f1a0,00e8
+not double strong on 29 Dec	-	006d6870,006d7120	?IsComboSuccess@CAttackHistoryCombo@@QBE_NABUCRetailList@@@Z	006d6870,006d7120
+not double strong on 29 Dec	-	007366c0,00738720	?remove_copy@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABV1@@Z	007366c0,00738720
+not double strong on 29 Dec	-	0076d6f0,0076d850	?FindThingInList@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z	0076d6f0,0076d850
+not double strong on 29 Dec	-	007bed10,00923cb0	?IsToDie@@YIHPAUCTCShotDefinitionBase@@@Z	007bed10,00923cb0
+not double strong on 29 Dec	-	007fa450,007faa20,007fac80,0080ac10	?GetCompareValue@CVectorCompare_BestForTargeting@@QBEMMM@Z	007fa450,007faa20,007fac80,0080ac10
+not double strong on 29 Dec	-	0091cdc0,009226b0,0092c5a0	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMes	-
+not double strong on 29 Dec	-	00b9e570,00bd2b70,00bd2d50	?U@C@@QAEXAAUP@@K@Z	00b9e570,00bd2b70,00bd2d50
+not double strong on 29 Dec	-	00c03f50,00c04020,00c04260,00c04340,00c04850,00c04b70,00c050	__tr_tally	-
+not double strong on 29 Dec	-	00c26670,00c37980	?Get@T@@QAEDH@Z	00c26670,00c37980
+not double strong on 29 Dec	-	00d732c0,00e5fcb0,00e5fce0,00e5fd10	?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00d732c0,00e5fcb0,00e5fce0,00e5fd10
+not double strong on 29 Dec	0040efb0	0045dadb,0045f360,004e6801,004e6a9c,004ecdac,00830fe0	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z	0045dadb,0045f360,004616d6,0046190a,0046
+not double strong on 29 Dec	0041be50	0041be50,005bb9e4	??0CEnginePrimitiveHandle@@QAE@XZ	0041b800,0041b870,0041be50,0043b570,0048
+not double strong on 29 Dec	0042af3c	005b43a2,005b4eba,005b5be6,00659164,0071da70,007744a0,008114	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@	0041e6d3,005ac10e,005ad571,005af64e,005b
+not double strong on 29 Dec	0042af9e	0041e6d3,005c770c	??$GetSubDef@VCObjectAugmentationsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCObjectA	0041e6d3
+not double strong on 29 Dec	0042b1a6	0041e6d3,0042b1a6,005c770c,006ea5f0,008c0900,008c89d0,008f30	??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z	0041e6d3,005ad571,008c0900,008f3100
+not double strong on 29 Dec	0042b312	0041d8e7,005c770c,005ee3b3,005fb630,005fb7e0	??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCU	0047a9f0,005ad571,005f1b10
+not double strong on 29 Dec	00485815	005b36e9,005cd33f,005f4a86,0061a6a0,00665e90,00666850,00667d	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	00665e90,00811470,008115a0,008b7350
+not double strong on 29 Dec	004978a0	004978a0,00830260	?GFFloatRandom@@YIMMPAK@Z	-
+not double strong on 29 Dec	004b7630,005b157d,007ca500,00c2dca0,00c30a90,00c4ceb0,00c55660,00c6e1d0,00c6ecb0,00cdbd00,00ea5130	004133a0,0043dd40,004509f8,004b75e0,004b7630,004b77e0,005b15	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@	0043dd40,004509f8,004b75e0,004b7630,004b
+not double strong on 29 Dec	004c0560	004c0560,004c1060,004c10e0	?GetHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVect	004c0560
+not double strong on 29 Dec	00512fe0	00658fa2,00659164,00783380	??$GetSubDef@VCVillagePeopleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCVillagePeople	00502e90
+not double strong on 29 Dec	005130a0	005130a0,00772250,00773950,00774100,007744a0,008a1360,0094bb	??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z	00502e90,005130a0,00772250,00772490,0077
+not double strong on 29 Dec	0054b360	0054b360,0054c140,0054c150,0054c1b0	??1CSlider@NUISystem@@UAE@XZ	-
+not double strong on 29 Dec	0059350c	0059350c,005b4eba,006bffd0,00772250,00773e10,007f4e80,007f4f	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@	0059350c,005ad571,005b4eba,006bffd0,0077
+not double strong on 29 Dec	005b1e5a	005af64e,005b0aac,005b1e5a,005bf654,006d7960	??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@	005ac10e,005af64e,005b0aac,005b1e5a,005b
+not double strong on 29 Dec	005bade1	005b4eba,005bade1,00646dbd,0071ce80,00772250	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItem	005b4eba,005bade1,005bd82e,005d94b0,0064
+not double strong on 29 Dec	005c3e91	005c3e91,005c66b2	?FinalConstructWeaponItemEntries@CTCInventoryWeapons@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$a	-
+not double strong on 29 Dec	005c47d5	005c47d5,005c8176	?FinalConstructWeaponItemEntriesPC@CTCInventoryWeapons@@AAEXAAV?$vector@U?$pair@JJ@std@@V?	-
+not double strong on 29 Dec	005c574e	005c574e,005c8459	?ConstructAugEntry@CTCInventoryWeapons@@QAE?AV?$CCountedPointer@VCComponent@NUISystem@@@@_	-
+not double strong on 29 Dec	005c5f11	005c5f11,005c9a95	?ConstructAugEntryPC@CTCInventoryWeapons@@QAE?AV?$CCountedPointer@VCComponent@NUISystem@@@	-
+not double strong on 29 Dec	005c66b2	005c66b2,005c8459	?ConstructWeaponItemEntries@CTCInventoryWeapons@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$alloca	-
+not double strong on 29 Dec	005c8176	005c8176,005c9a95	?ConstructWeaponItemEntriesPC@CTCInventoryWeapons@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allo	-
+not double strong on 29 Dec	005da240	005da240,005f4c8f,007eefe0	??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSub	005da240,005f4c8f,007eefe0
+not double strong on 29 Dec	005eeff2	005eeff2,005f519f	?GetMagicListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z	005f519f
+not double strong on 29 Dec	005f4c8f	005f4c8f,005f519f	?GetExpressionsListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23	005f4c8f,005f519f
+not double strong on 29 Dec	005f89f2	008111f0,00811830	??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$	005eede2,008111f0,00811830
+not double strong on 29 Dec	00626e40	00626e40,006276f0	?ConstructItemCategoryList@CTCQuickAccessMenu@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV	-
+not double strong on 29 Dec	0066e941	0066e941,0066e985	?GetAllRegisteredScreens@CManager@NHeroInformationScreens@@QBEXAAV?$CVector@PBVCBase@NHero	-
+not double strong on 29 Dec	0069ac90	0069adc0,0069ae80	?SetCameraManagerSetDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerSetDef	0069adc0,0069ae80
+not double strong on 29 Dec	006a7f70	006a7f70,00982db0	??RCThingFilter_HasBuildingAsHome@@QBE_NABVCThingAICreature@@@Z	00982db0
+not double strong on 29 Dec	006ed510	006ed510,006ed8c0	?DeregisterAttackingCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z	-
+not double strong on 29 Dec	007380d0	007355f0,007380d0	??$GetSubDef@VCCombatAbilityBlockUnarmedAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$	00734320,007355f0,007380d0
+not double strong on 29 Dec	007381f0	007355f0,007381f0	??$GetSubDef@VCCombatAbilityBlockLightWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPoint	00734320,007355f0,007381f0
+not double strong on 29 Dec	007382b0	007355f0,007382b0	??$GetSubDef@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPoint	00734320,007355f0,007382b0
+not double strong on 29 Dec	00738370	007355f0,00738370	??$GetSubDef@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDef	00734320,007355f0,00738370
+not double strong on 29 Dec	00753e90	00753e90,00787e12	?LookAtPos@CTCLook@@QAEXABVC3DVector@@J@Z	00787e12
+not double strong on 29 Dec	00761280	00761280,00761560	?DrawPrimitiveLineOverLandscape@NShape@@YIXABVCEnginePrimitivePrepareInfo@@ABVCWorldMap@@A	-
+not double strong on 29 Dec	007aefd0	007aefd0,007aff70	??0CTCBoss@@QAE@AAVCThing@@@Z	007aefd0,007aff70
+not double strong on 29 Dec	007e08e0	007e08e0,007e0b20	??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z	007e08e0
+not double strong on 29 Dec	007f9660	007f9660,007fa450,007faa20,007fac80,0080ac10	?GetCompareValueForPoint@CVectorCompare_BestForTargeting@@QBEMABVC3DVector@@@Z	007f9660,007fa160,007fa450,007faa20,007f
+not double strong on 29 Dec	007fdb10	007fdb10,008e60d0	?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVect	007fdb10,008e60d0
+not double strong on 29 Dec	008203a0	008203a0,00820b80	?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z	-
+not double strong on 29 Dec	00851bd0	006d6870,00851bd0	?GetParameter@CHeroAbilityStatWeight@@QBEMABVCTCHeroExperience@@@Z	006d6870,00851bd0
+not double strong on 29 Dec	008e8e50	008e8e50,008e8ff0	?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@	-
+not double strong on 29 Dec	00953890	0047955b,00953890	?OnDie@@YIXPAVCTCInventoryItem@@@Z	0047955b
+not double strong on 29 Dec	0099b4d0	0099be70,0099bf30,0099bff0	?UnassignString@CWideString@@IAEXXZ	0047a9f0
+not double strong on 29 Dec	0099b510	0047a9f0,0122a550	??1CWideString@@QAE@XZ	0047a9f0
+not double strong on 29 Dec	0099b560	0099be70,0099bf30,0099bff0,0099c120	?MakeOwnCopyOfData@CWideString@@IAEXXZ	-
+not double strong on 29 Dec	0099b6b0	0099b6b0,0099be70,0099bf30,0099bff0	??0CWideString@@QAE@PBG@Z	-
+not double strong on 29 Dec	0099b9a0	0099b9a0,0099c120	??YCWideString@@QAEABV0@G@Z	0099b9a0
+not double strong on 29 Dec	009b9d70	009b9d70,009ba390	?SkipPastNewline@CStringParser@@QAEJXZ	-
+not double strong on 29 Dec	009bb0d0	009bb0d0,009bbcc0,009bc120	?CleanOutLine@CPersistContext@@IAEXJJ@Z	-
+not double strong on 29 Dec	009ccef0	009ccef0,009cd140	?FindIndicesByFilename@CBankFile@@QBE?AV?$CArray@K@@ABVCCharString@@J_N@Z	-
+not double strong on 29 Dec	009e23a0	009e23a0,009e23f0	?GFXToY@@YIMM@Z	009e23f0
+not double strong on 29 Dec	009e9f40	009e9f40,00b2a010	?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z	-
+not double strong on 29 Dec	00a13c60	007e2f00,00a13c60	?Rotate@C3DVector@@QAEXABV1@M@Z	007e2f00
+not double strong on 29 Dec	00a14480	00a14480,00c258d0	?GetMagnitudeAndNormalise@C3DVector@@QAEMXZ	00c258d0
+not double strong on 29 Dec	00a3f470	00419352,0042bec0,004a8fb0,004abc00,004af240,004b65c0,004b83	?Destroy@Pair@@QAEXXZ	00419352,0042bec0,004a8fb0,004abc00,004a
+not double strong on 29 Dec	00a99110	00a99110,00a99610	?FindFirstObject@C3DAnimFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileObjectChunk	-
+not double strong on 29 Dec	00ab0700	00a9a7c0,00ab0700	??0C3DAnimFileBoneMaskChunk@@QAE@XZ	00a9a7c0,00ab0700
+not double strong on 29 Dec	00ab3740	00ab3740,00ab37b0	?GetDataTypeSize@CVertexStreamFormat@@SIKW4EVertexStreamDataType@@@Z	-
+not double strong on 29 Dec	00aba980	00aba980,00abc080,00abc1b0	?FindFirstPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimi	00abc080
+not double strong on 29 Dec	00abaa10	00abaa10,00abc080,00abc1b0	?FindNextPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimit	00abc080
+not double strong on 29 Dec	00abafe0	00abafe0,00abc080	?PeekVertices@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileVerticesC	00abc080
+not double strong on 29 Dec	00abb300	00abb300,00abc1b0	?FindFirstTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTri	-
+not double strong on 29 Dec	00abb390	00abb390,00abc1b0	?FindNextTriangles@C3DMeshFilePrimitiveChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileTria	-
+not double strong on 29 Dec	00ac0ce0	00ac0ce0,00ac1020	?FindFirstMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@XZ	-
+not double strong on 29 Dec	00ac0d70	00ac0d70,00ac1020	?FindNextMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@ABV	-
+not double strong on 29 Dec	00ac70f0	00ac70f0,00ac7750	?GetInverseMatrixPart@CQuadric@QuadricOptimiserInternals@@QBE?AVCMatrix3x4@@XZ	-
+not double strong on 29 Dec	00ac7200	00ac7200,00ac8c80	?MakeOrthogonal@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVC3DVector@@ABV3@0@Z	-
+not double strong on 29 Dec	00ac7cb0	00ac7cb0,00ac8c80,00aca830	?GetFaceNormal@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVC3DVector@@ABVCOptimis	00aca830
+not double strong on 29 Dec	00ac82a0	00ac82a0,00ac92c0	?ComputeSubContractionCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEMABVCSubContr	-
+not double strong on 29 Dec	00ac8a60	00ac8a60,00ac96e0,00acd960	?UpdateCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABV?$CCountedPointer@VCVert	-
+not double strong on 29 Dec	00ac92c0	00ac92c0,00ac96e0	?ComputeContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXAAVCVertexPairContr	-
+not double strong on 29 Dec	00add690	00add690,00add920	?FastBuildFromPoints@C3DBoundingSphere@@QAEXPBVC3DVector@@J@Z	-
+not double strong on 29 Dec	00aecd70	00aecd70,00aed2f0	?GetFadeAlpha@CParticleEmitter@NParticleEngine@@QBEMM@Z	-
+not double strong on 29 Dec	00b3be10	00b3be10,00b3c5d0	?BuildAlphaStippleTexture@CEngineResourceManager@@AAEXJAAV?$CArray@E@@@Z	00b3c5d0
+not double strong on 29 Dec	00b439c0	00b41770,00b439c0	?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z	-
+not double strong on 29 Dec	00b4ac10	00b4ac10,0122ad60	??0CEnginePrimitiveRenderer2D@@QAE@XZ	00b4ac10
+not double strong on 29 Dec	00b52dd0	00b52dd0,00b54890,00b54e30	?ClipBoxToLandscape@CEngineWeatherRenderer@@ABE?AW4EWeatherBoxVisible@1@ABVC3DVector@@@Z	-
+not double strong on 29 Dec	00ba4a40	00ba4a40,00ba50a0,00ba5260,00ba6240	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimit	-
+not double strong on 29 Dec	00ba9360	00ba48f0,00ba50a0,00ba5260,00ba6240,00ba9360	?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV	-
+not double strong on 29 Dec	00ba95d0	00ba48f0,00ba50a0,00ba5260,00ba6240,00ba95d0	?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$C	-
+not double strong on 29 Dec	00ba9830	00ba50a0,00ba5260,00ba9830	?GetReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@	-
+not double strong on 29 Dec	00ba9a70	00ba50a0,00ba5260,00ba9a70	?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDa	-
+not double strong on 29 Dec	00bdf100	00bdf100,0122adb0	?CalcBoundingSphereAndFadeDistanceFromChildren@CQuadTreeElement@CLocalDetailCacheMap@@QAEX	-
+not double strong on 29 Dec	00be2cd0	00be2cd0,00be3110	?BuildSharedIndexBufferGenerationTables@CEngineLandscapeMeshBuilder@@QAEXPAVC2DCoordI@@PAG	-
+not double strong on 29 Dec	00c013c0	00c00e60,00c013c0	_deflate_fast	-
+not double strong on 29 Dec	00c055d0	00c03f50,00c04020,00c04260,00c04340,00c04850,00c04b70,00c050	__tr_align	-
+not double strong on 29 Dec	00c057d0	00c03f50,00c04020,00c04260,00c04340,00c04850,00c04b70,00c050	__tr_flush_block	-
+not double strong on 29 Dec	00c1b7d0	00c1a370,00c1b7d0	?Remove@PKCTRRedblackMap@@QAEJPBK@Z	-
+not double strong on 29 Dec	00c286f0	00c286f0,00c28870	?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z	-
+not double strong on 29 Dec	00c52a80	009e2540,00c52a80	_CPUAheadCounterCallback	009e2540
+not double strong on 29 Dec	00cdeb40	00cdeb40,00cdec30	?Alloc@CArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCou	00cdeb40,00cdec30
+not double strong on 29 Dec	00cf88c0	00cf88c0,00cf9210	??0CLadyGreyWifeManagerScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase	00cf88c0,00cf9210
+not double strong on 29 Dec	00cfa660	00cfa660,00cfac40	??0CQ_ArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00cfa660,00cfac40
+not double strong on 29 Dec	00d25410	00d25410,00d27290	??0CQ_DragonBossFightScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@	00d25410,00d27290
+not double strong on 29 Dec	00d34470	00d34470,00d3b010	??0CQ_FireHeartScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00d34470,00d3b010
+not double strong on 29 Dec	00d6ef20	00d6ef20,00d782e0	??0CQ_HangingTreeGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@	00d6ef20,00d782e0
+not double strong on 29 Dec	00d9e210	00d9e210,00da2f90	??0CQ_MinionCampScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00d9e210,00da2f90
+not double strong on 29 Dec	00dcc040	00dcc040,00dd1f40	??0CQ_OrchardFarmRaidScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@	00dcc040,00dd1f40
+not double strong on 29 Dec	00de0320	00de0320,00debcb0	??0CQ_RansomVictimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00de0320,00debcb0
+not double strong on 29 Dec	00e398f0	00e398f0,00e46a50	??0CV_BordelloScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00e398f0,00e46a50
+not double strong on 29 Dec	00e46bd0	00e46bd0,00e477f0	??0CV_BanditCampPathScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@	00e46bd0,00e477f0
+not double strong on 29 Dec	00e5d140	00e5d140,00e62780	??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00e5d140,00e62780
+not double strong on 29 Dec	00e62830	00e62830,00e68eb0	??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@	00e62830,00e68eb0
+not double strong on 29 Dec	00e755f0	00e755f0,00e7b2e0	??0CV_ExposeMayorScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00e755f0,00e7b2e0
+not double strong on 29 Dec	00e81f60	00e81f60,00e8b750	??0CV_FisticuffsClubScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@	00e81f60,00e8b750
+not double strong on 29 Dec	00eae910	00eae910,00eb6ab0	??0CV_MurderTwistFinalScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@	00eae910,00eb6ab0
+not double strong on 29 Dec	00ed4aa0	00ed4aa0,00ed7640	??0CV_SwordInTheStoneScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@	00ed4aa0,00ed7640
+not double strong on 29 Dec	00ed76e0	00ed76e0,00edad10	??0CV_TalentlessBardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@	00ed76e0,00edad10
+not double strong on 29 Dec	00edeba0	00edeba0,00ee40f0	??0CV_TravellingHeroesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@	00edeba0,00ee40f0
+not double strong on 29 Dec	00ee8100	00ee8100,00ee8c30	??0CCS_OakValeRevisitedScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase	00ee8100,00ee8c30
+not double strong on 29 Dec	00f35c60	00f35c60,00f36a30	?PerlinNoise@CNoise@NFractal@@QBEMABVC2DVector@@@Z	-
+unknown target	00f25f60	00f25ca0,00f25f60	??4CArenaWaveDef@@QAEAAV0@ABV0@@Z	00f25f50
