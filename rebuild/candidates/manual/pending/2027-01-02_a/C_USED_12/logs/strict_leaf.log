@@ -1,0 +1,31 @@
+008ac3f0   RELOCATION_MATCH PASS   CModeScreamerSuperAttack
+009ac7c0   RELOCATION_MATCH PASS   ~CRetailBank
+007aff50   RELOCATION_MATCH PASS   `scalar deleting dtor'
+008ac4b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a628b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ac4d0   RELOCATION_MATCH PASS   ~CModeScreamerSuperAttack
+00a628d0   RELOCATION_MATCH PASS   ~CShaderBankEntry
+007e0b00   RELOCATION_MATCH PASS   `scalar deleting dtor'
+009ac7a0   RELOCATION_MATCH PASS   `scalar deleting dtor'
+00b37410   RELOCATION_MATCH PASS   `scalar deleting dtor'
+007aefd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007aefd0   RELOCATION_MATCH PASS   CTCBoss
+007e08e0   WARN SHARED_HEADER_AVAILABLE CTCHeroSpecialMovement (engine/CTCHeroSpecialMovement.h)
+007e08e0   RELOCATION_MATCH PASS   CTCHeroSpecialMovement
+009ac4d0   RELOCATION_MATCH PASS   CRetailBank
+00b36ce0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRendererSharedData (engine/CEnginePrimitiveRendererSharedData.h)
+00b36ce0   RELOCATION_MATCH PASS   CEnginePrimitiveRendererSharedData
+007aff50   RELOCATION_MATCH PASS   `scalar deleting dtor'
+009ac7a0   RELOCATION_MATCH PASS   `scalar deleting dtor'
+00a628b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b37410   RELOCATION_MATCH PASS   `scalar deleting dtor'
+007aff70   RELOCATION_MATCH PASS   ~CTCBoss
+007e0b20   RELOCATION_MATCH PASS   ~CTCHeroSpecialMovement
+00a62120   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a62120   WARN SHARED_HEADER_AVAILABLE CShaderDataBank (engine/CShaderDataBank.h)
+00a62120   RELOCATION_MATCH PASS   CShaderBankEntry
+00b36ec0   RELOCATION_MATCH PASS   ~CEnginePrimitiveRendererSharedData
+007e0b00   RELOCATION_MATCH PASS   `scalar deleting dtor'
+009ac7c0   RELOCATION_MATCH PASS   ~CRetailBank
+00a628d0   RELOCATION_MATCH PASS   ~CShaderBankEntry
+strict leaf + headers: 25 / 25 MATCH or RELOCATION_MATCH with PASS

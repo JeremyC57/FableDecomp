@@ -1,0 +1,188 @@
+== 007aefd0 ??0CTCBoss@@QAE@AAVCThing@@@Z | equal -> equal
+   ??$_Destroy@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0@Z | - -> no home | not reached from the row
+   ??$_Destroy@PAV?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@0@Z | - -> no home | not reached from the row
+   ??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z | - -> no home | not reached from the row
+   ??$_Destroy@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@@Z | - -> no home | not reached from the row
+   ??$__destroy@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@00@Z | - -> no home | not reached from the row
+   ??$__destroy@PAV?$CIntelligentPointer@VCThingAICreature@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@00@Z | - -> no home | not reached from the row
+   ??$__destroy_aux@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0ABU__false_type@0@@Z | - -> no home | not reached from the row
+   ??$__destroy_aux@PAV?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@0ABU__false_type@0@@Z | - -> no home | not reached from the row
+   ??0?$CDefPointer@$$CBVCBossDef@@@@QAE@W4ENullDef@@@Z | - -> no home | not reached from the row
+   ??0?$CDefPointer@$$CBVCBossDef@@@@QAE@XZ | no home -> - | gone
+   ??0?$CRetailVector@UCBaseIntelligentPointer@@@@QAE@XZ | no home -> - | gone
+   ??0?$SRetailAllocProxy@UCBaseIntelligentPointer@@@@QAE@PAUCBaseIntelligentPointer@@@Z | no home -> - | gone
+   ??0?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntell | - -> no home | not reached from the row
+   ??0?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThingAICreature@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$ | - -> no home | not reached from the row
+   ??0?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPoint | - -> no home | not reached from the row
+   ??0?$_Vector_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$allocator@ | - -> no home | not reached from the row
+   ??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@ABV01@@Z | - -> no home | not reached from the row
+   ??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??0?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAE@ABV01@@Z | - -> no home | not reached from the row
+   ??0?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCT | - -> no home | not reached from the row
+   ??0?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIn | - -> no home | not reached from the row
+   ??0__false_type@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$CDefPointer@$$CBVCBossDef@@@@QAE@XZ | - -> equal | not reached from the row
+   ??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThingAICreature@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$_Vector_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ | - -> equal | not reached from the row
+   ??1?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ | - -> equal | not reached from the row
+   ??1CTCBoss@@UAE@XZ | - -> equal | not reached from the row
+   ?Release@?$CDefPointer@$$CBVCBossDef@@@@QAEXXZ | - -> equal | not reached from the row
+   ?deallocate@?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThing@@@@I@Z | - -> no home | not reached from the row
+   ?deallocate@?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@I@Z | - -> no home | not reached from the row
+== 007aff70 ??1CTCBoss@@UAE@XZ | equal -> equal
+   ??$__destroy@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@00@Z | - -> no home | not reached from the row
+   ??$__destroy@PAV?$CIntelligentPointer@VCThingAICreature@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@00@Z | - -> no home | not reached from the row
+   ??$__destroy_aux@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0ABU__false_type@0@@Z | - -> no home | not reached from the row
+   ??$__destroy_aux@PAV?$CIntelligentPointer@VCThingAICreature@@@@@std@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@0ABU__false_type@0@@Z | - -> no home | not reached from the row
+   ??0?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntell | - -> no home | not reached from the row
+   ??0?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ | no home -> - | gone
+   ??0?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThingAICreature@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$ | - -> no home | not reached from the row
+   ??0?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThingAICreature@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ | no home -> - | gone
+   ??0?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPoint | - -> no home | not reached from the row
+   ??0?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ | no home -> - | gone
+   ??0?$_Vector_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$allocator@ | - -> no home | not reached from the row
+   ??0?$_Vector_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ | no home -> - | gone
+   ??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@ABV01@@Z | - -> no home | not reached from the row
+   ??0?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAE@ABV01@@Z | - -> no home | not reached from the row
+   ??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCT | - -> no home | not reached from the row
+   ??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ | no home -> - | gone
+   ??0?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIn | - -> no home | not reached from the row
+   ??0?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ | no home -> - | gone
+   ??0CTCBoss@@QAE@AAVCThing@@@Z | differs first byte at 27, 9 bytes differ -> equal | not reached from the row
+   ??0__false_type@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThingAICreature@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAE@XZ | - -> no home | not reached from the row
+== 007e08e0 ??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z | equal -> equal
+   ??0?$CDefPointer@$$CBVCHeroSpecialMovementDef@@@@QAE@W4ENullDef@@@Z | - -> no home | not reached from the row
+   ??0SZeroWord_007e08e0@@QAE@XZ | no home -> - | gone
+   ??1?$CDefPointer@$$CBVCHeroSpecialMovementDef@@@@QAE@XZ | - -> equal | not reached from the row
+   ??1CTCHeroSpecialMovement@@UAE@XZ | - -> equal | not reached from the row
+   ?Release@?$CDefPointer@$$CBVCHeroSpecialMovementDef@@@@QAEXXZ | - -> equal | not reached from the row
+== 007e0b20 ??1CTCHeroSpecialMovement@@UAE@XZ | equal -> equal
+   ??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z | differs first byte at d, 15 bytes differ -> equal | not reached from the row
+== 008ac3f0 ??0CModeScreamerSuperAttack@NCreatureMode@@QAE@AAVCThing@@ABV2@@Z | equal -> equal
+   ??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ | - -> equal | not reached from the row
+   ??_GCAnimFilterBase@@UAEPAXI@Z | differs first byte at f, 10 bytes differ -> differs first byte at f, 10 bytes differ | not reached from the row
+== 008ac4d0 ??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ | equal -> equal
+   ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z | - -> equal | not reached from the row
+   ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ | equal -> - | gone
+   ??0CModeScreamerSuperAttack@NCreatureMode@@QAE@AAVCThing@@ABV2@@Z | differs first byte at e, 40 bytes differ -> equal | not reached from the row
+   ??_GCAnimFilterBase@@UAEPAXI@Z | differs first byte at f, 10 bytes differ -> differs first byte at f, 10 bytes differ | not reached from the row
+   ?GetCRC@CCharString@@QBEKXZ | - -> equal | not reached from the row
+   ?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z | - -> no home | not reached from the row
+== 009ac4d0 ??0CRetailBank@NBankFileManager@@QAE@XZ | equal -> equal
+   ??$_Destroy@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@ | - -> no home | not reached from the row
+   ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@ | - -> no home | not reached from the row
+   ??0?$_Rb_tree@VCCharString@@U?$pair@VCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$less@VCCharString@@@3@@std@@QAE@XZ | no home -> - | gone
+   ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileM | - -> no home | not reached from the row
+   ??0?$_Rb_tree_base@U?$pair@VCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@QAE@XZ | no home -> - | gone
+   ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U? | - -> no home | not reached from the row
+   ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@@std@@QAE@ABV01@@Z | - -> no home | not reached from the row
+   ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??0?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??0?$map@VCCharString@@VCContainedBank@NBankFileManager@@U?$less@VCCharString@@@std@@@std@@QAE@XZ | no home -> - | gone
+   ??0?$map@VCCharString@@VCContainedBank@NBankFileManager@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileM | - -> no home | not reached from the row
+   ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@ | - -> equal | not reached from the row
+   ??1?$_Rb_tree_base@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileM | - -> no home | not reached from the row
+   ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U? | - -> no home | not reached from the row
+   ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$map@VCCharString@@VCContainedBank@NBankFileManager@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileM | - -> equal | not reached from the row
+   ??1?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1CRetailBank@NBankFileManager@@UAE@XZ | - -> equal | not reached from the row
+   ??_G?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@QAEPAXI@Z | - -> no home | not reached from the row
+   ?_M_empty_initialize@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString | - -> no home | not reached from the row
+   ?_M_empty_initialize@?$_Rb_tree@VCCharString@@U?$pair@VCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$less@VCCharString@@@3@@std@@AAEXXZ | no home -> - | gone
+   ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContain | - -> equal | not reached from the row
+   ?allocate@?$_Rb_tree_base@U?$pair@VCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@SAPAU?$_Rb_tree_node@U?$pair@VCCharString@@VCContainedBa | no home -> - | gone
+   ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$C | - -> no home | not reached from the row
+   ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedB | - -> equal | not reached from the row
+   ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@ | - -> no home | not reached from the row
+== 009ac7c0 ??1CRetailBank@NBankFileManager@@UAE@XZ | equal -> equal
+   ??$_Destroy@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@ | - -> no home | not reached from the row
+   ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@ | - -> no home | not reached from the row
+   ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@ | no home -> - | gone
+   ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileM | - -> no home | not reached from the row
+   ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileM | no home -> - | gone
+   ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U? | - -> no home | not reached from the row
+   ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U? | no home -> - | gone
+   ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@@std@@QAE@ABV01@@Z | - -> no home | not reached from the row
+   ??0?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??0?$map@VCCharString@@VCContainedBank@NBankFileManager@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileM | - -> no home | not reached from the row
+   ??0?$map@VCCharString@@VCContainedBank@NBankFileManager@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileM | differs first byte at 0, 3 bytes differ -> - | gone
+   ??0CRetailBank@NBankFileManager@@QAE@XZ | differs first byte at 0, 31 bytes differ -> equal | not reached from the row
+   ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U? | - -> no home | not reached from the row
+   ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??_G?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@QAEPAXI@Z | - -> no home | not reached from the row
+   ?_M_empty_initialize@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString | - -> no home | not reached from the row
+   ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContain | - -> equal | used
+   ?_M_leftmost@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCCont | no home -> - | gone
+   ?_M_rightmost@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCCon | no home -> - | gone
+   ?_M_root@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContaine | no home -> - | gone
+   ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$C | - -> no home | not reached from the row
+== 00a62120 ??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z | equal -> equal
+   ??1CShaderBankEntry@@UAE@XZ | - -> equal | not reached from the row
+== 00a628d0 ??1CShaderBankEntry@@UAE@XZ | equal -> equal
+   ??$ReadType@K@CDataInputStream@@QAEKXZ | - -> no home | not reached from the row
+   ??$_Construct@VCCharString@@V1@@std@@YAXPAVCCharString@@ABV1@@Z | - -> no home | not reached from the row
+   ??$__uninitialized_copy@PAVCCharString@@PAV1@@std@@YAPAVCCharString@@PAV1@00ABU__false_type@0@@Z | - -> no home | not reached from the row
+   ??$__uninitialized_fill_n@PADID@std@@YAPADPADIABDABU__true_type@0@@Z | - -> no home | not reached from the row
+   ??$__uninitialized_fill_n@PAVCCharString@@IV1@@std@@YAPAVCCharString@@PAV1@IABV1@ABU__false_type@0@@Z | - -> no home | not reached from the row
+   ??$fill_n@I@std@@YAPADPADIABD@Z | - -> no home | not reached from the row
+   ??$max@I@std@@YAABIABI0@Z | - -> no home | not reached from the row
+   ??$uninitialized_fill_n@PADID@std@@YAPADPADIABD@Z | - -> no home | not reached from the row
+   ??0?$CArray@D@@QAE@I@Z | - -> equal | not reached from the row
+   ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@PAD@Z | - -> no home | not reached from the row
+   ??0?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@IABV?$allocator@D@1@@Z | - -> no home | not reached from the row
+   ??0?$allocator@D@std@@QAE@ABV01@@Z | - -> no home | not reached from the row
+   ??0?$allocator@D@std@@QAE@XZ | - -> no home | not reached from the row
+   ??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z | - -> equal | not reached from the row
+   ??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z | differs first byte at 0, 42 bytes differ -> equal | not reached from the row
+   ??1?$CArray@D@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$allocator@D@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??1CDataInputStream@@UAE@XZ | - -> no home | not reached from the row
+   ??1CMemoryDataInputStream@@UAE@XZ | - -> no home | not reached from the row
+   ??2@YAPAXIPAX@Z | - -> equal | not reached from the row
+   ?GetAsCArray@?$CArray@D@@QAEPADXZ | - -> no home | not reached from the row
+   ?GetAsCArray@?$CArray@K@@QAEPAKXZ | - -> no home | not reached from the row
+   ?GetZeroSizeArray@?$CArray@D@@AAEPADXZ | - -> no home | not reached from the row
+   ?GetZeroSizeArray@?$CArray@K@@AAEPAKXZ | - -> no home | not reached from the row
+   ?Read@CDataInputStream@@QAEXPAXJ@Z | - -> no home | not reached from the row
+   ?ReadULONG@CDataInputStream@@QAEKXZ | - -> no home | not reached from the row
+   ?_Destroy@std@@YAXPAD0@Z | - -> no home | not reached from the row
+   ?_M_clear@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXXZ | - -> equal | not reached from the row
+   ?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z | - -> equal | not reached from the row
+   ?_M_set@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@00@Z | - -> no home | not reached from the row
+   ?allocate@?$allocator@D@std@@QAEPADIPBX@Z | - -> no home | not reached from the row
+   ?allocate@?$allocator@VCCharString@@@std@@QAEPAVCCharString@@IPBX@Z | - -> no home | not reached from the row
+   ?deallocate@?$allocator@D@std@@QAEXPADI@Z | - -> no home | not reached from the row
+   ?fill@std@@YAXPAD0ABD@Z | - -> no home | not reached from the row
+   ?front@?$vector@DV?$allocator@D@std@@@std@@QAEAADXZ | - -> no home | not reached from the row
+   ?front@?$vector@KV?$allocator@K@std@@@std@@QAEAAKXZ | - -> no home | not reached from the row
+   ?push_back@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z | - -> equal | not reached from the row
+   ?size@?$vector@DV?$allocator@D@std@@@std@@QBEIXZ | - -> no home | not reached from the row
+   ?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ | - -> no home | not reached from the row
+   ?size@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEIXZ | - -> no home | not reached from the row
+== 00b36ce0 ??0CEnginePrimitiveRendererSharedData@@QAE@XZ | equal -> equal
+   ??1CEnginePrimitiveRendererSharedData@@UAE@XZ | - -> equal | not reached from the row
+   ??1CPixelShader@@UAE@XZ | - -> equal | not reached from the row
+   ??1CShaderBase@@MAE@XZ | - -> no home | not reached from the row
+   ??_GCPixelShader@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCShaderBase@@MAEPAXI@Z | - -> equal | not reached from the row
+   ?CountReferences@CPixelShaderData@@ABEKXZ | - -> no home | not reached from the row
+   ?Release@CPixelShaderData@@AAEXXZ | - -> no home | not reached from the row
+== 00b36ec0 ??1CEnginePrimitiveRendererSharedData@@UAE@XZ | equal -> equal
+   ??0CEnginePrimitiveRendererSharedData@@QAE@XZ | differs first byte at 9, 284 bytes differ -> equal | not reached from the row
