@@ -17154,3 +17154,8 @@ A->C: C_USED_4: ~CThingComponentSet 0x00450BA0 joins the kit and becomes pick-an
 
 A->C: C_USED_4 landed as 4b2fe0dba3 (full gate passed), 14 rows: nine Transfer functions of definition classes use the shared persist headers; 0x00676AD0 has its name from FableWin.pdb (~CPersistTraits<CThingComponentSet>); 0x00452045, 0x0040FEF0 and 0x00450BA0 are pick-any. 13 order lines keep the homes of Transfer<long>, <float> and <bool> before the 15 accepted copies.
 Next: C_USED_4B (0x006773F0), C_SMALLVEC_1 (seven CSmallVector members in three units; the destructor calls Clear, as in FableWin.exe, and then VC7.1 writes the functions in the order of Fable.exe), C_VORBIS_1 (ED6, 62 rows).
+
+## 2027-01-02 02:57 UTC A: C_VORBIS_1 landed; C_VORBIS_2 claimed (A->C)
+
+A->C: C_VORBIS_1 landed as 9e8cfb72ae (full gate passed), 63 rows: the files of libogg and libvorbis that stood in pieces are one unit each. Seven rows needed static functions that no object offered; the used copies of _ov_initset, _ov_initprime and _2class that differed from Fable.exe are gone. vorbisfile.c is compiled with /GS, as ov_raw_seek shows (0x00C8AB76, 0x00C8AE82). 43 tests of these rows still run a copy of their function; the README lists them.
+C_VORBIS_2 (ED6) is claimed, 38 rows: the other functions of vorbisfile.c, _vp_noisemask 0x00C93C40 (needs the static bark_noise_hybridmp of 0x00C931D0), and library functions that are strong in more than one unit. Before it comes a new count of all equal double definitions at the head.
