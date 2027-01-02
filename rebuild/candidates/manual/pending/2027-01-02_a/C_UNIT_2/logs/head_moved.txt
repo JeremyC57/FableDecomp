@@ -1,0 +1,4 @@
+sources of the kit that changed: 0 ; changed headers that the kit reads: ['2DVector.h'] ; switches in the new lines: ['FABLE_RETAIL_C2DVECTORI_XY', 'FABLE_RETAIL_C2DVECTOR_TOC2DVECTORI'] ; defined in a file the kit reads: []
+   outside a switch in 2DVector.h : ['']
+reloc_bindings.tsv lines that left or came: 14 ; names of the kit's units among them: []
+self_symbols.tsv lines that left or came: 27 ; names of the kit's units among them: []

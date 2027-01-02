@@ -1,0 +1,21 @@
+667 build: 187 rows proven, 0 renames, 90 leafeq, 0 self respells, 0 table lines, 0 predicted 
+667 head again bca071c162, staged: 0
+667 owner	target	X	P	reason
+667 address	source	move	note
+667 BUILD C_UNIT_2 END
+667 0 moves; 0 to agree_descriptive; left agree_std []
+670 3d ok
+679 stage files in the tree: 304
+889 strong-definition pre-check: 187 row objects, 714 self hits compiled, 0 clashes, 0 HEAD de
+889 selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPL
+889 new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0
+890 SCAN6B C_UNIT_2 END
+892 OWNLINK C_UNIT_2: 187 owner objects: new rc=0 LNK2005/LNK1169 lines=0; HEAD rc=145 LNK2005
+1034 strict leaf + headers: 187 / 187 MATCH or RELOCATION_MATCH with PASS
+1847 [step end] 07:00:27 +73s
+1847 KIT_C_UNIT_2_PRECHECK_PASS
+1847 PKGATE C_UNIT_2 PASS
+2044 selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPL
+2044 new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0
+2044 SCAN6B C_UNIT_2 END
+2044 RUN END

@@ -1,0 +1,18 @@
+row	old test	form tried	length, form	callees	reason
+00ce15b0	copy	empty	33, [1, 3]	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	another length other callees
+00cf6890	copy	empty	33, [1, 3]	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	another length other callees
+00cf9350	copy	ctor	505, [34]	??0CScriptBase@@QAE@XZ ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A ??0CCharString@@QAE@XZ ??0CCharString@@QAE@XZ ??0CCharString@@QAE@XZ ??0CCharString@@QAE@XZ ??0CCharString@@QAE@XZ ??0CCharString@@QAE@XZ ??0CCharStrin	another length other callees
+00cfa320	copy	sdtor	30, [30]	??1CQ_AmbushTradersScript@NScript@@UAE@XZ ??3@YAXPAX@Z	other callees
+00d12c20	copy	empty	33, [1, 3]	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	another length other callees
+00d21010	copy	empty	33, [1, 3]	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	another length other callees
+00d21b10	copy	empty	35, [1, 3]	??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z	another length other callees
+00d2f6b0	copy	ctor	84, [34]	??0CScriptBase@@QAE@XZ ??0CBaseObject@@IAE@XZ ??0CBaseClass@@QAE@XZ	another length other callees
+00d34440	copy	sdtor	48, [30]	??1CScriptThing@@UAE@XZ ??1CScriptGameResourceObjectScriptedThingBase@@UAE ??1CScriptBase@@UAE@XZ ??3@YAXPAX@Z	another length other callees
+00d3b390	copy	ctor	51, [34]	??0CScriptBase@@QAE@XZ ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	another length other callees
+00d50650	copy	sdtor	40, [30]	??1CTimer@@QAE@XZ ??1CScriptBase@@UAE@XZ ??3@YAXPAX@Z	another length other callees
+# old copy tests that are replaced, by the text of their checks: 5 texts
+#	sdtor	63	rows, first	00cddba0
+#	Alloc	61	rows, first	00cdf190
+#	ctor	10	rows, first	00cdd5b0
+#	Alloc1	1	rows, first	00d1fc30
+#	sdtor1	1	rows, first	00d1fd00

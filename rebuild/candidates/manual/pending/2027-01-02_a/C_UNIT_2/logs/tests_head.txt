@@ -1,0 +1,459 @@
+00cdd5b0
+   PASS with object
+00cddba0
+   PASS with object
+00cde350
+   PASS with object
+00cdf190
+   PASS with object
+00cdf240
+   PASS with object
+00cdf360
+   PASS with object
+00cdf410
+   PASS with object
+00cdf490
+   PASS with object
+00cdf550
+   PASS with object
+00cdf570
+   PASS with object
+00cdf730
+   PASS with object
+00cdf750
+   PASS with object
+00cdf910
+   PASS with object
+00cdf930
+   PASS with object
+00cdf9f0
+   PASS with object
+00cdfa10
+   LINK_FAIL with object
+   00cdfa10.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CPersonalScript_GlobalThingsScript::CBSGateGuard::OnPredicateFail(void)" (?OnPredicateFail@CBSGateGuard@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ)
+00cdfad0
+   PASS with object
+00cdfae0
+   LINK_FAIL with object
+   00cdfae0.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CPersonalScript_GlobalThingsScript::CBSGateGuard::OnPredicateFail(void)" (?OnPredicateFail@CBSGateGuard@CPersonalScript_GlobalThingsScript@NScript@@EAEXXZ)
+00cdfd40
+   LINK_FAIL with object
+   00cdfd40.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CPersonalScript_GlobalThingsScript::CTargetForKey::OnPersist(class CPersistContext &)" (?OnPersist@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@
+00cdfe10
+   LINK_FAIL with object
+   00cdfe10.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CPersonalScript_GlobalThingsScript::CTargetForKey::OnPersist(class CPersistContext &)" (?OnPersist@CTargetForKey@CPersonalScript_GlobalThingsScript@NScript@@
+00ce0090
+   PASS with object
+00ce0260
+   PASS with object
+00ce0280
+   PASS with object
+00ce0370
+   PASS with object
+00ce0390
+   PASS with object
+00ce0440
+   PASS with object
+00ce0460
+   PASS with object
+00ce0510
+   PASS with object
+00ce0530
+   PASS with object
+00ce05e0
+   PASS with object
+00ce19e0
+   PASS with object
+00cef9d0
+   PASS with object
+00cf0680
+   PASS with object
+00cf06a0
+   PASS with object
+00cf0b60
+   LINK_FAIL with object
+   00cf0b60.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard::OnPersist(class CPersistContext &)" (?OnPersist@CEntranceGuard@CQ_ArenaHoldingScriptScript@NScript@@EAEXAAVCPers
+00cf0c20
+   LINK_FAIL with object
+   00cf0c20.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard::OnPersist(class CPersistContext &)" (?OnPersist@CEntranceGuard@CQ_ArenaHoldingScriptScript@NScript@@EAEXAAVCPers
+00cf2a90
+   LINK_FAIL with object
+   00cf2a90.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_ArenaHoldingScriptScript::CBowerstoneFan::GetParentScript(void)const " (?GetParentScript@CBowerstoneFan@CQ_ArenaHoldingScriptScript@NScript@
+00cf2b30
+   PASS with object
+00cf2b50
+   LINK_FAIL with object
+   00cf2b50.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_ArenaHoldingScriptScript::CBowerstoneFan::GetParentScript(void)const " (?GetParentScript@CBowerstoneFan@CQ_ArenaHoldingScriptScript@NScript@
+00cf3c40
+   LINK_FAIL with object
+   00cf3c40.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_ArenaHoldingScriptScript::CHookCoastFan::GetParentScript(void)const " (?GetParentScript@CHookCoastFan@CQ_ArenaHoldingScriptScript@NScript@@U
+00cf3ce0
+   PASS with object
+00cf3d00
+   LINK_FAIL with object
+   00cf3d00.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_ArenaHoldingScriptScript::CHookCoastFan::GetParentScript(void)const " (?GetParentScript@CHookCoastFan@CQ_ArenaHoldingScriptScript@NScript@@U
+00cf88a0
+   PASS with object
+00cfc700
+   LINK_FAIL with object
+   00cfc700.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_AwakeningTheOracleScript::CNecropolisGate::GetParentScript(void)const " (?GetParentScript@CNecropolisGate@CQ_AwakeningTheOracleScript@NScrip
+00cfc7a0
+   PASS with object
+00cfc7b0
+   LINK_FAIL with object
+   00cfc7b0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_AwakeningTheOracleScript::CNecropolisGate::GetParentScript(void)const " (?GetParentScript@CNecropolisGate@CQ_AwakeningTheOracleScript@NScrip
+00cfc7d0
+   LINK_FAIL with object
+   00cfc7d0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_AwakeningTheOracleScript::CLostBayCutsceneTrigger::GetParentScript(void)const " (?GetParentScript@CLostBayCutsceneTrigger@CQ_AwakeningTheOra
+00cfc870
+   PASS with object
+00cfc880
+   LINK_FAIL with object
+   00cfc880.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_AwakeningTheOracleScript::CLostBayCutsceneTrigger::GetParentScript(void)const " (?GetParentScript@CLostBayCutsceneTrigger@CQ_AwakeningTheOra
+00cfc8a0
+   LINK_FAIL with object
+   00cfc8a0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_AwakeningTheOracleScript::CChunkCollectionIndicator::GetParentScript(void)const " (?GetParentScript@CChunkCollectionIndicator@CQ_AwakeningTh
+00cfc940
+   PASS with object
+00cfc970
+   LINK_FAIL with object
+   00cfc970.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_AwakeningTheOracleScript::CChunkCollectionIndicator::GetParentScript(void)const " (?GetParentScript@CChunkCollectionIndicator@CQ_AwakeningTh
+00cfcbd0
+   LINK_FAIL with object
+   00cfcbd0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_AwakeningTheOracleScript::CPretendGuard::GetParentScript(void)const " (?GetParentScript@CPretendGuard@CQ_AwakeningTheOracleScript@NScript@@U
+00cfcc70
+   PASS with object
+00cfcc80
+   LINK_FAIL with object
+   00cfcc80.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_AwakeningTheOracleScript::CPretendGuard::GetParentScript(void)const " (?GetParentScript@CPretendGuard@CQ_AwakeningTheOracleScript@NScript@@U
+00cfd5d0
+   LINK_FAIL with object
+   00cfd5d0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_AwakeningTheOracleScript::CATO_MagicBarrier::GetParentScript(void)const " (?GetParentScript@CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NS
+00cfd670
+   PASS with object
+00cfd6a0
+   LINK_FAIL with object
+   00cfd6a0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_AwakeningTheOracleScript::CATO_MagicBarrier::GetParentScript(void)const " (?GetParentScript@CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NS
+00cfdca0
+   LINK_FAIL with object
+   00cfdca0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_AwakeningTheOracleScript::CFinalSummoner::GetParentScript(void)const " (?GetParentScript@CFinalSummoner@CQ_AwakeningTheOracleScript@NScript@
+00cfdd40
+   PASS with object
+00cfdda0
+   LINK_FAIL with object
+   00cfdda0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_AwakeningTheOracleScript::CFinalSummoner::GetParentScript(void)const " (?GetParentScript@CFinalSummoner@CQ_AwakeningTheOracleScript@NScript@
+00d006a0
+   PASS with object
+00d035c0
+   PASS with object
+00d035e0
+   PASS with object
+00d04990
+   LINK_FAIL with object
+   00d04990.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_BanditCampBossBattleScript::CAssassin1::GetParentScript(void)const " (?GetParentScript@CAssassin1@CQ_BanditCampBossBattleScript@NScript@@UBE
+00d04a30
+   PASS with object
+00d04a40
+   LINK_FAIL with object
+   00d04a40.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_BanditCampBossBattleScript::CAssassin1::GetParentScript(void)const " (?GetParentScript@CAssassin1@CQ_BanditCampBossBattleScript@NScript@@UBE
+00d08670
+   LINK_FAIL with object
+   00d08670.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_BanditCampBossBattleScript::CCampHostage2::GetParentScript(void)const " (?GetParentScript@CCampHostage2@CQ_BanditCampBossBattleScript@NScrip
+00d08710
+   PASS with object
+00d08770
+   LINK_FAIL with object
+   00d08770.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_BanditCampBossBattleScript::CCampHostage2::GetParentScript(void)const " (?GetParentScript@CCampHostage2@CQ_BanditCampBossBattleScript@NScrip
+00d08a70
+   LINK_FAIL with object
+   00d08a70.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_BanditCampBossBattleScript::CCampHostageDoor::GetParentScript(void)const " (?GetParentScript@CCampHostageDoor@CQ_BanditCampBossBattleScript@
+00d08b10
+   PASS with object
+00d08b20
+   LINK_FAIL with object
+   00d08b20.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_BanditCampBossBattleScript::CCampHostageDoor::GetParentScript(void)const " (?GetParentScript@CCampHostageDoor@CQ_BanditCampBossBattleScript@
+00d0a700
+   LINK_FAIL with object
+   00d0a700.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_BanditCampBossBattleScript::CBanditKing::GetParentScript(void)const " (?GetParentScript@CBanditKing@CQ_BanditCampBossBattleScript@NScript@@U
+00d0a7a0
+   PASS with object
+00d0a810
+   LINK_FAIL with object
+   00d0a810.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_BanditCampBossBattleScript::CBanditKing::GetParentScript(void)const " (?GetParentScript@CBanditKing@CQ_BanditCampBossBattleScript@NScript@@U
+00d12960
+   PASS with object
+00d12980
+   LINK_FAIL with object
+   00d12980.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall NScript::CQ_BanditCampHoldingScriptScript::OnPersist(class CPersistContext &)" (?OnPersist@CQ_BanditCampHoldingScriptScript@NScript@@UAEXAAVCPersistContext@@@Z)
+00d12c90
+   LINK_FAIL with object
+   00d12c90.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall NScript::CQ_BanditCampHoldingScriptScript::OnPersist(class CPersistContext &)" (?OnPersist@CQ_BanditCampHoldingScriptScript@NScript@@UAEXAAVCPersistContext@@@Z)
+00d1cc10
+   PASS with object
+00d1df20
+   LINK_FAIL with object
+   00d1df20.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_BreakSiegeScript::CKG_Sheriff::OnPersist(class CPersistContext &)" (?OnPersist@CKG_Sheriff@CQ_BreakSiegeScript@NScript@@EAEXAAVCPersistContext@@@Z)
+00d1dfd0
+   LINK_FAIL with object
+   00d1dfd0.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_BreakSiegeScript::CKG_Sheriff::OnPersist(class CPersistContext &)" (?OnPersist@CKG_Sheriff@CQ_BreakSiegeScript@NScript@@EAEXAAVCPersistContext@@@Z)
+00d1e090
+   PASS with object
+00d1e190
+   PASS with object
+00d1e230
+   LINK_FAIL with object
+   00d1e230.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_BreakSiegeScript::CGuardHoldingBandit::OnPredicateFail(void)" (?OnPredicateFail@CGuardHoldingBandit@CQ_BreakSiegeScript@NScript@@EAEXXZ)
+00d1e2e0
+   PASS with object
+00d1e2f0
+   LINK_FAIL with object
+   00d1e2f0.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_BreakSiegeScript::CGuardHoldingBandit::OnPredicateFail(void)" (?OnPredicateFail@CGuardHoldingBandit@CQ_BreakSiegeScript@NScript@@EAEXXZ)
+00d1ea10
+   PASS with object
+00d1eac0
+   PASS with object
+00d1f510
+   LINK_FAIL with object
+   00d1f510.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_BreakSiegeScript::CBanditAttacker::OnPredicateFail(void)" (?OnPredicateFail@CBanditAttacker@CQ_BreakSiegeScript@NScript@@EAEXXZ)
+00d1f5e0
+   PASS with object
+00d1f5f0
+   LINK_FAIL with object
+   00d1f5f0.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_BreakSiegeScript::CBanditAttacker::OnPredicateFail(void)" (?OnPredicateFail@CBanditAttacker@CQ_BreakSiegeScript@NScript@@EAEXXZ)
+00d1f910
+   PASS with object
+00d1f9e0
+   PASS with object
+00d1fc30
+   LINK_FAIL with object
+   00d1fc30.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_BreakSiegeScript::CDisplacedTrader::OnPersist(class CPersistContext &)" (?OnPersist@CDisplacedTrader@CQ_BreakSiegeScript@NScript@@EAEXAAVCPersistContext@@
+00d1fd00
+   LINK_FAIL with object
+   00d1fd00.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_BreakSiegeScript::CDisplacedTrader::OnPersist(class CPersistContext &)" (?OnPersist@CDisplacedTrader@CQ_BreakSiegeScript@NScript@@EAEXAAVCPersistContext@@
+00d23cc0
+   PASS with object
+00d23ce0
+   PASS with object
+00d253f0
+   PASS with object
+00d257d0
+   LINK_FAIL with object
+   00d257d0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_DragonBossFightScript::CDragon::GetParentScript(void)const " (?GetParentScript@CDragon@CQ_DragonBossFightScript@NScript@@UBEPAVCScriptBase@@
+00d25870
+   PASS with object
+00d259e0
+   LINK_FAIL with object
+   00d259e0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_DragonBossFightScript::CDragon::GetParentScript(void)const " (?GetParentScript@CDragon@CQ_DragonBossFightScript@NScript@@UBEPAVCScriptBase@@
+00d25c60
+   LINK_FAIL with object
+   00d25c60.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_DragonBossFightScript::CDBMinion::GetParentScript(void)const " (?GetParentScript@CDBMinion@CQ_DragonBossFightScript@NScript@@UBEPAVCScriptBa
+00d25d00
+   PASS with object
+00d25d60
+   LINK_FAIL with object
+   00d25d60.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_DragonBossFightScript::CDBMinion::GetParentScript(void)const " (?GetParentScript@CDBMinion@CQ_DragonBossFightScript@NScript@@UBEPAVCScriptBa
+00d25e30
+   LINK_FAIL with object
+   00d25e30.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_DragonBossFightScript::CDBSummoner::GetParentScript(void)const " (?GetParentScript@CDBSummoner@CQ_DragonBossFightScript@NScript@@UBEPAVCScri
+00d25ed0
+   PASS with object
+00d25f30
+   LINK_FAIL with object
+   00d25f30.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_DragonBossFightScript::CDBSummoner::GetParentScript(void)const " (?GetParentScript@CDBSummoner@CQ_DragonBossFightScript@NScript@@UBEPAVCScri
+00d27370
+   PASS with object
+00d290a0
+   PASS with object
+00d29210
+   PASS with object
+00d29230
+   PASS with object
+00d293d0
+   PASS with object
+00d29460
+   PASS with object
+00d29550
+   PASS with object
+00d29570
+   PASS with object
+00d29660
+   PASS with object
+00d2a800
+   PASS with object
+00d2c140
+   LINK_FAIL with object
+   00d2c140.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameFocalSitesScript::CEndGameFocalSite::GetParentScript(void)const " (?GetParentScript@CEndGameFocalSite@CQ_EndGameFocalSitesScript@NScr
+00d2c1e0
+   PASS with object
+00d2c240
+   LINK_FAIL with object
+   00d2c240.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameFocalSitesScript::CEndGameFocalSite::GetParentScript(void)const " (?GetParentScript@CEndGameFocalSite@CQ_EndGameFocalSitesScript@NScr
+00d2c260
+   LINK_FAIL with object
+   00d2c260.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameFocalSitesScript::CEndGameJackOfBlades::GetParentScript(void)const " (?GetParentScript@CEndGameJackOfBlades@CQ_EndGameFocalSitesScrip
+00d2c300
+   PASS with object
+00d2c320
+   LINK_FAIL with object
+   00d2c320.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameFocalSitesScript::CEndGameJackOfBlades::GetParentScript(void)const " (?GetParentScript@CEndGameJackOfBlades@CQ_EndGameFocalSitesScrip
+00d2c650
+   LINK_FAIL with object
+   00d2c650.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameFocalSitesScript::CEndGameScythe::GetParentScript(void)const " (?GetParentScript@CEndGameScythe@CQ_EndGameFocalSitesScript@NScript@@U
+00d2c6f0
+   PASS with object
+00d2c710
+   LINK_FAIL with object
+   00d2c710.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameFocalSitesScript::CEndGameScythe::GetParentScript(void)const " (?GetParentScript@CEndGameScythe@CQ_EndGameFocalSitesScript@NScript@@U
+00d2c730
+   LINK_FAIL with object
+   00d2c730.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameFocalSitesScript::CEndGameThunder::GetParentScript(void)const " (?GetParentScript@CEndGameThunder@CQ_EndGameFocalSitesScript@NScript@
+00d2c7d0
+   PASS with object
+00d2c7f0
+   LINK_FAIL with object
+   00d2c7f0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameFocalSitesScript::CEndGameThunder::GetParentScript(void)const " (?GetParentScript@CEndGameThunder@CQ_EndGameFocalSitesScript@NScript@
+00d2cf80
+   LINK_FAIL with object
+   00d2cf80.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameFocalSitesScript::CEndGameScarletRobe::GetParentScript(void)const " (?GetParentScript@CEndGameScarletRobe@CQ_EndGameFocalSitesScript@
+00d2d020
+   PASS with object
+00d2d040
+   LINK_FAIL with object
+   00d2d040.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameFocalSitesScript::CEndGameScarletRobe::GetParentScript(void)const " (?GetParentScript@CEndGameScarletRobe@CQ_EndGameFocalSitesScript@
+00d2fa40
+   LINK_FAIL with object
+   00d2fa40.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameBossBattleScript::CEndGameJackOfBladesBoss::GetParentScript(void)const " (?GetParentScript@CEndGameJackOfBladesBoss@CQ_EndGameBossBat
+00d2fae0
+   PASS with object
+00d2fb00
+   LINK_FAIL with object
+   00d2fb00.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameBossBattleScript::CEndGameJackOfBladesBoss::GetParentScript(void)const " (?GetParentScript@CEndGameJackOfBladesBoss@CQ_EndGameBossBat
+00d2fc00
+   LINK_FAIL with object
+   00d2fc00.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameBossBattleScript::CEndGameSister::GetParentScript(void)const " (?GetParentScript@CEndGameSister@CQ_EndGameBossBattleScript@NScript@@U
+00d2fca0
+   PASS with object
+00d2fcc0
+   LINK_FAIL with object
+   00d2fcc0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameBossBattleScript::CEndGameSister::GetParentScript(void)const " (?GetParentScript@CEndGameSister@CQ_EndGameBossBattleScript@NScript@@U
+00d2fce0
+   LINK_FAIL with object
+   00d2fce0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameBossBattleScript::CSwordVoid::GetParentScript(void)const " (?GetParentScript@CSwordVoid@CQ_EndGameBossBattleScript@NScript@@UBEPAVCSc
+00d2fd80
+   PASS with object
+00d2fda0
+   LINK_FAIL with object
+   00d2fda0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameBossBattleScript::CSwordVoid::GetParentScript(void)const " (?GetParentScript@CSwordVoid@CQ_EndGameBossBattleScript@NScript@@UBEPAVCSc
+00d2fdc0
+   LINK_FAIL with object
+   00d2fdc0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameBossBattleScript::CTheRealGuildmaster::GetParentScript(void)const " (?GetParentScript@CTheRealGuildmaster@CQ_EndGameBossBattleScript@
+00d2fe60
+   PASS with object
+00d2fe80
+   LINK_FAIL with object
+   00d2fe80.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_EndGameBossBattleScript::CTheRealGuildmaster::GetParentScript(void)const " (?GetParentScript@CTheRealGuildmaster@CQ_EndGameBossBattleScript@
+00d363a0
+   LINK_FAIL with object
+   00d363a0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_FireHeartScript::CPuzzleBlockMoon::GetParentScript(void)const " (?GetParentScript@CPuzzleBlockMoon@CQ_FireHeartScript@NScript@@UBEPAVCScript
+00d36440
+   PASS with object
+00d36450
+   LINK_FAIL with object
+   00d36450.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_FireHeartScript::CPuzzleBlockMoon::GetParentScript(void)const " (?GetParentScript@CPuzzleBlockMoon@CQ_FireHeartScript@NScript@@UBEPAVCScript
+00d36470
+   LINK_FAIL with object
+   00d36470.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_FireHeartScript::CPuzzleBlockSun::GetParentScript(void)const " (?GetParentScript@CPuzzleBlockSun@CQ_FireHeartScript@NScript@@UBEPAVCScriptBa
+00d36510
+   PASS with object
+00d36520
+   LINK_FAIL with object
+   00d36520.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_FireHeartScript::CPuzzleBlockSun::GetParentScript(void)const " (?GetParentScript@CPuzzleBlockSun@CQ_FireHeartScript@NScript@@UBEPAVCScriptBa
+00d36790
+   LINK_FAIL with object
+   00d36790.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_FireHeartScript::CFH_GuildMaster::GetParentScript(void)const " (?GetParentScript@CFH_GuildMaster@CQ_FireHeartScript@NScript@@UBEPAVCScriptBa
+00d36830
+   PASS with object
+00d36840
+   LINK_FAIL with object
+   00d36840.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_FireHeartScript::CFH_GuildMaster::GetParentScript(void)const " (?GetParentScript@CFH_GuildMaster@CQ_FireHeartScript@NScript@@UBEPAVCScriptBa
+00d37140
+   LINK_FAIL with object
+   00d37140.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_FireHeartScript::CFH_Scythe::GetParentScript(void)const " (?GetParentScript@CFH_Scythe@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@XZ)
+00d371e0
+   PASS with object
+00d37220
+   LINK_FAIL with object
+   00d37220.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_FireHeartScript::CFH_Scythe::GetParentScript(void)const " (?GetParentScript@CFH_Scythe@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@XZ)
+00d37240
+   LINK_FAIL with object
+   00d37240.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_FireHeartScript::CFH_BriarRose::GetParentScript(void)const " (?GetParentScript@CFH_BriarRose@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@
+00d372e0
+   PASS with object
+00d37310
+   LINK_FAIL with object
+   00d37310.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_FireHeartScript::CFH_BriarRose::GetParentScript(void)const " (?GetParentScript@CFH_BriarRose@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@
+00d373d0
+   LINK_FAIL with object
+   00d373d0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_FireHeartScript::CFH_Villager::GetParentScript(void)const " (?GetParentScript@CFH_Villager@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@XZ
+00d37470
+   PASS with object
+00d37480
+   LINK_FAIL with object
+   00d37480.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_FireHeartScript::CFH_Villager::GetParentScript(void)const " (?GetParentScript@CFH_Villager@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@XZ
+00d37c30
+   LINK_FAIL with object
+   00d37c30.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_FireHeartScript::CFH_MemorialCutsceneMarker::GetParentScript(void)const " (?GetParentScript@CFH_MemorialCutsceneMarker@CQ_FireHeartScript@NS
+00d37cd0
+   PASS with object
+00d37ce0
+   LINK_FAIL with object
+   00d37ce0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_FireHeartScript::CFH_MemorialCutsceneMarker::GetParentScript(void)const " (?GetParentScript@CFH_MemorialCutsceneMarker@CQ_FireHeartScript@NS
+00d409e0
+   LINK_FAIL with object
+   00d409e0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_GuildTrainingScript::CRaceMarker::GetParentScript(void)const " (?GetParentScript@CRaceMarker@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBa
+00d40a80
+   PASS with object
+00d40b10
+   LINK_FAIL with object
+   00d40b10.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_GuildTrainingScript::CRaceMarker::GetParentScript(void)const " (?GetParentScript@CRaceMarker@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBa
+00d40b30
+   LINK_FAIL with object
+   00d40b30.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_GuildTrainingScript::CHeroBed::GetParentScript(void)const " (?GetParentScript@CHeroBed@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+00d40bd0
+   PASS with object
+00d40bf0
+   LINK_FAIL with object
+   00d40bf0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_GuildTrainingScript::CHeroBed::GetParentScript(void)const " (?GetParentScript@CHeroBed@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+00d40c10
+   LINK_FAIL with object
+   00d40c10.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_GuildTrainingScript::CMeleeApprentice::GetParentScript(void)const " (?GetParentScript@CMeleeApprentice@CQ_GuildTrainingScript@NScript@@UBEPA
+00d40cb0
+   PASS with object
+00d40cd0
+   LINK_FAIL with object
+   00d40cd0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_GuildTrainingScript::CMeleeApprentice::GetParentScript(void)const " (?GetParentScript@CMeleeApprentice@CQ_GuildTrainingScript@NScript@@UBEPA
+00d41a30
+   LINK_FAIL with object
+   00d41a30.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_GuildTrainingScript::CCombatApprentice::GetParentScript(void)const " (?GetParentScript@CCombatApprentice@CQ_GuildTrainingScript@NScript@@UBE
+00d41ad0
+   PASS with object
+00d41af0
+   LINK_FAIL with object
+   00d41af0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_GuildTrainingScript::CCombatApprentice::GetParentScript(void)const " (?GetParentScript@CCombatApprentice@CQ_GuildTrainingScript@NScript@@UBE
+00d41b10
+   LINK_FAIL with object
+   00d41b10.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_GuildTrainingScript::CSkillApprentice::GetParentScript(void)const " (?GetParentScript@CSkillApprentice@CQ_GuildTrainingScript@NScript@@UBEPA
+00d41bb0
+   PASS with object
+00d41bd0
+   LINK_FAIL with object
+   00d41bd0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_GuildTrainingScript::CSkillApprentice::GetParentScript(void)const " (?GetParentScript@CSkillApprentice@CQ_GuildTrainingScript@NScript@@UBEPA
+00d43040
+   LINK_FAIL with object
+   00d43040.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_GuildTrainingScript::CKillBird::GetParentScript(void)const " (?GetParentScript@CKillBird@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@
+00d430e0
+   PASS with object
+00d43170
+   LINK_FAIL with object
+   00d43170.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_GuildTrainingScript::CKillBird::GetParentScript(void)const " (?GetParentScript@CKillBird@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@
+184 {'PASS with object': 94, 'LINK_FAIL with object': 90}
