@@ -1,0 +1,7 @@
+// std::sort_heap(first, last, comp) of the CWideString sort 0x004977D0 -- the greatest string of the heap goes to its end, until one is left
+// Leaf: ??$sort_heap@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+// Flags: /O2 /Oy /W3 /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00497570, 112 bytes, fastcall, `ret 4`.
+// Name: FableWin.pdb, frontend_game_component.obj.
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x004977D0; it has no code of its own.
+#include "../src/compiled/00/49/STL_sort_004977d0.cpp"

@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+00497060	std	__push_heap<CWideString *,int,CWideString,NGameComponentHelpers::CCaseInsensitiveStringCompare>	_Push_heap	_global
+00497160	std	__adjust_heap<CWideString *,int,CWideString,NGameComponentHelpers::CCaseInsensitiveStringCompare>	_Adjust_heap	_global

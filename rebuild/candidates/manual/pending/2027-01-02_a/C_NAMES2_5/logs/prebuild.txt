@@ -1,0 +1,24 @@
+004977d0 copies EQ 16  004977d0 copies NOADDR 14  
+00496ee0 copies EQ 16  00496ee0 copies NOADDR 14  
+00496fd0 copies EQ 16  00496fd0 copies NOADDR 14  
+00497060 copies EQ 16  00497060 copies NOADDR 14  
+00497130 copies EQ 16  00497130 copies NOADDR 14  
+00497160 copies EQ 16  00497160 copies NOADDR 14  
+00497200 copies EQ 16  00497200 copies NOADDR 14  
+004972e0 copies EQ 16  004972e0 copies NOADDR 14  
+00497310 copies EQ 16  00497310 copies NOADDR 14  
+00497350 copies EQ 16  00497350 copies NOADDR 14  
+00497460 copies EQ 16  00497460 copies NOADDR 14  
+00497500 copies EQ 16  00497500 copies NOADDR 14  
+00497570 copies EQ 16  00497570 copies NOADDR 14  
+004975e0 copies EQ 16  004975e0 copies NOADDR 14  
+00497620 copies EQ 16  00497620 copies NOADDR 14  
+00497740 copies EQ 16  00497740 copies NOADDR 14  
+00662820 copies NOADDR 1  
+009c7ef0 copies EQ 2  009c7ef0 copies NOADDR 3  
+alignment: 18 rows, 0 differ
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 14 new selves (orphan cache census)
+strong-definition pre-check: 18 row objects, 18 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 14 new selves (0 homes define no copy, 0 anonymous-namespace), 66 candidate objects read (8 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+strongdef rc 0

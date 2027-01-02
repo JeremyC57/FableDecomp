@@ -1,0 +1,21 @@
+00496ee0   RELOCATION_MATCH PASS   CCaseInsensitiveStringCompare>
+00496fd0   RELOCATION_MATCH PASS   CCaseInsensitiveStringCompare>
+00497060   WARN STANDIN_LEAF ??$__push_heap@PAVCWideString@@HV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@HHV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z (catalog _global::_Push_heap; names another function)
+00497060   RELOCATION_MATCH PASS   _Push_heap
+00497130   RELOCATION_MATCH PASS   CCaseInsensitiveStringCompare>
+00497160   WARN STANDIN_LEAF ??$__adjust_heap@PAVCWideString@@HV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@HHV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z (catalog _global::_Adjust_heap; names another function)
+00497160   RELOCATION_MATCH PASS   _Adjust_heap
+00497200   RELOCATION_MATCH PASS   __unguarded_partition
+004972e0   RELOCATION_MATCH PASS   CCaseInsensitiveStringCompare>
+00497310   RELOCATION_MATCH PASS   __pop_heap
+00497350   RELOCATION_MATCH PASS   __make_heap
+00497460   RELOCATION_MATCH PASS   copy_backward<CWideString *, CWideString *>
+00497500   RELOCATION_MATCH PASS   __linear_insert
+00497570   RELOCATION_MATCH PASS   CCaseInsensitiveStringCompare>
+004975e0   RELOCATION_MATCH PASS   __insertion_sort
+00497620   RELOCATION_MATCH PASS   __partial_sort
+00497740   RELOCATION_MATCH PASS   __introsort_loop
+004977d0   RELOCATION_MATCH PASS   sort
+00662820   RELOCATION_MATCH PASS   IsAnimCombinationAnim
+009c7ef0   RELOCATION_MATCH PASS   ConvertNarratorNameToIndex
+strict leaf + headers: 18 / 18 MATCH or RELOCATION_MATCH with PASS

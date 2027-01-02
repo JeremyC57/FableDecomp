@@ -1,0 +1,8 @@
+old_symbol	target
+?_Push_heap@@YIXPAVCWideString@@JJV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497060
+?__unguarded_partition@@YIPAVCWideString@@PAV1@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497200
+?__make_heap@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@0PAH@Z	00497350
+?__linear_insert@@YIXPAVCWideString@@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497500
+?__insertion_sort@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	004975e0
+?__partial_sort@@YIXPAVCWideString@@000VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497620
+?__introsort_loop@@YIXPAVCWideString@@00HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497740

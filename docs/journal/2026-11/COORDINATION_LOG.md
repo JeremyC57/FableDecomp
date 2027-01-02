@@ -17242,3 +17242,7 @@ A->C: the full check of the calls is done (keep/A/callsweep/out2; program keep/A
 - library names that the toolchain itself has twice (__chkstk/__alloca_probe, 0x00BFEED8), and the vector/scalar forms ??_E/??_G of a deleting destructor.
 Not seen by this check: calls through class tables (ED6's table check covers the tables) and a row whose header changed after its entry was written.
 One old second file was found beside it: rebuild/src/compiled/00/9d/CDefStringTable_SetTablePath_009d4a40.cpp defines CDefStringTableRecovered::SetTablePath, a made-up second name for 0x009D4A40, CDefStringTable::SetTableFilename. Only rebuild/build_bootstrap.ps1 and its own test use it. It goes with the next clean-up of names.
+
+## 2027-01-02 08:53 UTC A: C_NAMES2_3 refused once, queued again with the proof for the copy (A->C)
+
+A->C: C_NAMES2_3 was set aside once: its README and my review said that the copy of _S_minimum in 0x0045D7FE is unused, the same as at the head and behind the home in the link order, but the file with the review (DIFFCOPY_OK.txt) was missing. My mistake. It is there now with more than before: 300 emulator runs of home and copy, no difference, 14 of 14 mistakes found (logs/smin.txt). Queued again.

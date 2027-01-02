@@ -1,0 +1,7 @@
+00497060	agree_unverified	agree_descriptive
+00497200	agree_unverified	agree_descriptive
+00497350	agree_unverified	agree_descriptive
+00497500	agree_unverified	agree_descriptive
+004975e0	agree_unverified	agree_descriptive
+00497620	agree_unverified	agree_descriptive
+00497740	agree_unverified	agree_descriptive

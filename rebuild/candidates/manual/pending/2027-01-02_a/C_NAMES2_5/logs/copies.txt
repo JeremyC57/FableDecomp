@@ -1,0 +1,18 @@
+00496ee0	pick-any	00496ee0	own	175	used 0	??$__median@VCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+00496fd0	pick-any	00496fd0	own	106	used 0	??$__unguarded_linear_insert@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+00497060	strong	None	OLD NAME	124	used 0	?_Push_heap@@YIXPAVCWideString@@JJV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+00497130	pick-any	00497130	own	46	used 0	??$__unguarded_insertion_sort_aux@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+00497160	strong	00497160	own	160	used 0	??$__adjust_heap@PAVCWideString@@HV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@HHV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+00497200	strong	None	OLD NAME	215	used 0	?__unguarded_partition@@YIPAVCWideString@@PAV1@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+004972e0	pick-any	00497130	equal	46	used 0	??$__unguarded_insertion_sort_aux@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+004972e0	pick-any	004972e0	own	46	used 0	??$__unguarded_insertion_sort@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+00497310	pick-any	00497310	own	63	used 0	??$__pop_heap@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@H@std@@YIXPAVCWideString@@00V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@PAH@Z
+00497350	strong	None	OLD NAME	73	used 0	?__make_heap@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@0PAH@Z
+00497460	pick-any	00497460	own	49	used 0	??$copy_backward@PAVCWideString@@PAV1@@std@@YIPAVCWideString@@PAV1@00@Z
+00497500	strong	None	OLD NAME	112	used 0	?__linear_insert@@YIXPAVCWideString@@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+00497570	pick-any	00497570	own	112	used 0	??$sort_heap@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+004975e0	strong	None	OLD NAME	56	used 0	?__insertion_sort@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+00497620	strong	None	OLD NAME	146	used 0	?__partial_sort@@YIXPAVCWideString@@000VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+00497740	strong	None	OLD NAME	142	used 1	?__introsort_loop@@YIXPAVCWideString@@00HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+004977d0	pick-any	004977d0	own	110	used 0	??$sort@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+copies are listed; objects read without a copy: 668

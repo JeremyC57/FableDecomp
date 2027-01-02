@@ -1,0 +1,14 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13084 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 39365 landed candidate objects
+orphan check: preprocessor cache 43602 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39365 hits (4238 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?ConvertNarratorNameToIndex@CDataBank@@QBEJABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsAnimCombinationAnim@CThingCreatureBase_Methods@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@@YIXPAVCWideString@@JJV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__insertion_sort@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__introsort_loop@@YIXPAVCWideString@@00HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__linear_insert@@YIXPAVCWideString@@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__make_heap@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@0PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__partial_sort@@YIXPAVCWideString@@000VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_partition@@YIPAVCWideString@@PAV1@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared

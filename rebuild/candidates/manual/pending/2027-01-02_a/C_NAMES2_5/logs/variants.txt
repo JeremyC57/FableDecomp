@@ -1,0 +1,612 @@
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+0	push ebx: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+1	push esi: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+2	push edi: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+4	mov esi, edx: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+6	mov edi, ecx: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+8	mov ecx, esi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+e	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+10	mov ecx, edi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+16	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+1f	mov ebx, dword ptr [esp + 0x18]: offset 4 higher
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+22	add esp, 8: number ^4
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+26	mov ecx, ebx: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+27	jge 0x6f: the condition turned round
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+27	jge 0x6f: always taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+27	jge 0x6f: never taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+2e	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+30	mov ecx, esi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+36	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+3e	add esp, 8: number ^4
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+41	jl 0xa7: the condition turned round
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+41	jl 0xa7: always taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+41	jl 0xa7: never taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+44	mov ecx, ebx: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+4a	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+4c	mov ecx, edi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+52	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+5a	add esp, 8: number ^4
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+5d	jge 0x67: the condition turned round
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+5d	jge 0x67: always taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+5d	jge 0x67: never taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+62	mov eax, ebx: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+65	ret 8: number ^4
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+68	mov eax, edi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+6d	ret 8: number ^4
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+74	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+76	mov ecx, edi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+7c	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+84	add esp, 8: number ^4
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+87	jl 0x67: the condition turned round
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+87	jl 0x67: always taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+87	jl 0x67: never taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+8a	mov ecx, ebx: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+90	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+92	mov ecx, esi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+98	push eax: left out
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+a0	add esp, 8: number ^4
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+a4	mov eax, ebx: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+a5	jl 0xa9: the condition turned round
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+a5	jl 0xa9: always taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+a5	jl 0xa9: never taken
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+a8	mov eax, esi: another register
+00496ee0	FAIL	??$__median@VCWideString@@VCCaseIn	+ad	ret 8: number ^4
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+0	push esi: left out
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+1	push edi: left out
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+3	mov edi, ecx: another register
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+6	lea esi, [edi - 4]: offset 4 higher
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+8	mov ecx, esi: another register
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+e	push eax: left out
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+12	lea ecx, [esp + 0x10]: offset 4 higher
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+18	push eax: left out
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+20	add esp, 8: number ^4
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+23	jge 0x50: the condition turned round
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+23	jge 0x50: always taken
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+23	jge 0x50: never taken
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+25	push esi: left out
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+27	mov ecx, edi: another register
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+2e	mov edi, esi: another register
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+31	sub esi, 4: number ^4
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+33	mov ecx, esi: another register
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+39	push eax: left out
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+3d	lea ecx, [esp + 0x10]: offset 4 higher
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+43	push eax: left out
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+4b	add esp, 8: number ^4
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+4e	jl 0x25: the condition turned round
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+4e	jl 0x25: always taken
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+4e	jl 0x25: never taken
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+53	lea eax, [esp + 0xc]: offset 4 higher
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+54	push eax: left out
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+56	mov ecx, edi: another register
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+5f	lea ecx, [esp + 0xc]: offset 4 higher
+00496fd0	FAIL	??$__unguarded_linear_insert@PAVCW	+68	ret 8: number ^4
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+0	push ebp: left out
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+1	push esi: left out
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+2	push edi: left out
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+4	mov edi, edx: another register
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+7	lea eax, [edi - 1]: offset 4 higher
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+c	mov esi, eax: another register
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+10	mov eax, dword ptr [esp + 0x10]: offset 4 higher
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+16	mov ebp, ecx: another register
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+17	jle 0x5f: the condition turned round
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+17	jle 0x5f: always taken
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+17	jle 0x5f: never taken
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+19	push ebx: left out
+00497060	PASS	??$__push_heap@PAVCWideString@@HV1	+1c	lea ebx, [ebx]: offset 4 higher
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+23	lea ecx, [esp + 0x18]: offset 4 higher
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+27	lea ebx, [ebp + esi*4]: offset 4 higher
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+2d	push eax: left out
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+2f	mov ecx, ebx: another register
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+35	push eax: left out
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+3d	add esp, 8: number ^4
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+40	jge 0x5e: the condition turned round
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+40	jge 0x5e: always taken
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+40	jge 0x5e: never taken
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+42	push ebx: left out
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+46	lea ecx, [ebp + edi*4]: offset 4 higher
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+4e	lea eax, [esi - 1]: offset 4 higher
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+55	mov edi, esi: another register
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+57	mov esi, eax: another register
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+5b	cmp edi, dword ptr [esp + 0x14]: offset 4 higher
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+5c	jg 0x20: the condition turned round
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+5c	jg 0x20: always taken
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+5c	jg 0x20: never taken
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+62	lea eax, [esp + 0x14]: offset 4 higher
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+63	push eax: left out
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+67	lea ecx, [ebp + edi*4]: offset 4 higher
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+70	lea ecx, [esp + 0x14]: offset 4 higher
+00497060	FAIL	??$__push_heap@PAVCWideString@@HV1	+7a	ret 0xc: number ^4
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+0	push ebx: left out
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+1	push esi: left out
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+2	push edi: left out
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+4	mov edi, edx: another register
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+6	mov esi, ecx: another register
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+9	je 0x28: the condition turned round
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+9	je 0x28: always taken
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+9	je 0x28: never taken
+00497130	PASS	??$__unguarded_insertion_sort_aux@	+e	mov ebx, dword ptr [esp + 0x14]: offset 4 higher
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+10	push ebx: left out
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+11	push ecx: left out
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+13	mov ecx, esp: another register
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+14	push esi: left out
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+1b	mov ecx, esi: another register
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+23	add esi, 4: number ^4
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+26	jne 0x10: the condition turned round
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+26	jne 0x10: always taken
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+26	jne 0x10: never taken
+00497130	FAIL	??$__unguarded_insertion_sort_aux@	+2c	ret 8: number ^4
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+0	push ecx: left out
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+4	mov eax, dword ptr [esp + 8]: offset 4 higher
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+5	push ebx: left out
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+6	push ebp: left out
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+7	push esi: left out
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+8	push edi: left out
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+a	mov edi, edx: another register
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+e	lea esi, [edi + edi + 2]: offset 4 higher
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+12	mov ebx, ecx: another register
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+16	mov dword ptr [esp + 0x10], edi: offset 4 higher
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+17	jge 0x5d: the condition turned round
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+17	jge 0x5d: always taken
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+17	jge 0x5d: never taken
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+1c	lea esp, [esp]: offset 4 higher
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+25	lea ecx, [ebp - 4]: offset 4 higher
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+2b	push eax: left out
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+2d	mov ecx, ebp: another register
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+33	push eax: left out
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+3b	add esp, 8: number ^4
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+3e	jge 0x41: the condition turned round
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+3e	jge 0x41: always taken
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+3e	jge 0x41: never taken
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+40	dec esi: left out
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+44	push eax: left out
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+50	mov eax, dword ptr [esp + 0x18]: offset 4 higher
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+52	mov edi, esi: another register
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+56	lea esi, [esi + esi + 2]: offset 4 higher
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+59	jl 0x20: the condition turned round
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+59	jl 0x20: always taken
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+59	jl 0x20: never taken
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+5d	jne 0x6f: the condition turned round
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+5d	jne 0x6f: always taken
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+5d	jne 0x6f: never taken
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+62	lea ecx, [ebx + esi*4 - 4]: offset 4 higher
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+63	push ecx: left out
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+6e	lea edi, [esi - 1]: offset 4 higher
+00497160	PASS	??$__adjust_heap@PAVCWideString@@H	+72	mov edx, dword ptr [esp + 0x20]: offset 4 higher
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+73	push edx: left out
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+74	push ecx: left out
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+78	lea eax, [esp + 0x24]: offset 4 higher
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+7a	mov ecx, esp: another register
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+7b	push eax: left out
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+84	mov ecx, dword ptr [esp + 0x18]: offset 4 higher
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+85	push ecx: left out
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+87	mov edx, edi: another register
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+89	mov ecx, ebx: another register
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+92	lea ecx, [esp + 0x1c]: offset 4 higher
+00497160	FAIL	??$__adjust_heap@PAVCWideString@@H	+9e	ret 0xc: number ^4
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+0	push ecx: left out
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+1	push esi: left out
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+2	push edi: left out
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+4	mov edi, edx: another register
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+6	mov esi, ecx: another register
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+a	lea ecx, [esp + 0x10]: offset 4 higher
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+10	push eax: left out
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+12	mov ecx, esi: another register
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+18	push eax: left out
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+20	add esp, 8: number ^4
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+23	jge 0x51: the condition turned round
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+23	jge 0x51: always taken
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+23	jge 0x51: never taken
+00497200	PASS	??$__unguarded_partition@PAVCWideS	+2a	lea esp, [esp]: offset 4 higher
+00497200	PASS	??$__unguarded_partition@PAVCWideS	+2f	mov edi, edi: another register
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+33	lea ecx, [esp + 0x10]: offset 4 higher
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+36	add esi, 4: number ^4
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+3c	push eax: left out
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+3e	mov ecx, esi: another register
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+44	push eax: left out
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+4c	add esp, 8: number ^4
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+4f	jl 0x30: the condition turned round
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+4f	jl 0x30: always taken
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+4f	jl 0x30: never taken
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+53	sub edi, 4: number ^4
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+55	mov ecx, edi: another register
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+5b	push eax: left out
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+5f	lea ecx, [esp + 0x14]: offset 4 higher
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+65	push eax: left out
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+6d	add esp, 8: number ^4
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+70	jge 0x93: the condition turned round
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+70	jge 0x93: always taken
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+70	jge 0x93: never taken
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+74	sub edi, 4: number ^4
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+76	mov ecx, edi: another register
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+7c	push eax: left out
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+80	lea ecx, [esp + 0x14]: offset 4 higher
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+86	push eax: left out
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+8e	add esp, 8: number ^4
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+91	jl 0x72: the condition turned round
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+91	jl 0x72: always taken
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+91	jl 0x72: never taken
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+95	jae 0xc6: the condition turned round
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+95	jae 0xc6: always taken
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+95	jae 0xc6: never taken
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+97	push esi: left out
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+9b	lea ecx, [esp + 0xc]: offset 4 higher
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+a1	push edi: left out
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+a3	mov ecx, esi: another register
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+ac	lea eax, [esp + 8]: offset 4 higher
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+ad	push eax: left out
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+af	mov ecx, edi: another register
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+b8	lea ecx, [esp + 8]: offset 4 higher
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+c0	add esi, 4: number ^4
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+c9	lea ecx, [esp + 0x10]: offset 4 higher
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+d1	mov eax, esi: another register
+00497200	FAIL	??$__unguarded_partition@PAVCWideS	+d5	ret 8: number ^4
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+0	push ebx: left out
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+1	push esi: left out
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+2	push edi: left out
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+4	mov edi, edx: another register
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+6	mov esi, ecx: another register
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+9	je 0x28: the condition turned round
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+9	je 0x28: always taken
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+9	je 0x28: never taken
+004972e0	PASS	??$__unguarded_insertion_sort@PAVC	+e	mov ebx, dword ptr [esp + 0x10]: offset 4 higher
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+10	push ebx: left out
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+11	push ecx: left out
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+13	mov ecx, esp: another register
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+14	push esi: left out
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+1b	mov ecx, esi: another register
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+23	add esi, 4: number ^4
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+26	jne 0x10: the condition turned round
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+26	jne 0x10: always taken
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+26	jne 0x10: never taken
+004972e0	FAIL	??$__unguarded_insertion_sort@PAVC	+2c	ret 4: number ^4
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+0	push esi: left out
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+1	push edi: left out
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+3	mov edi, ecx: another register
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+7	mov ecx, dword ptr [esp + 0xc]: offset 4 higher
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+8	push edi: left out
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+a	mov esi, edx: another register
+00497310	PASS	??$__pop_heap@PAVCWideString@@V1@V	+13	mov eax, dword ptr [esp + 0x14]: offset 4 higher
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+14	push eax: left out
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+15	push ecx: left out
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+19	lea edx, [esp + 0x18]: offset 4 higher
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+1b	mov ecx, esp: another register
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+1c	push edx: left out
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+26	sar esi, 2: number ^4
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+27	push esi: left out
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+2b	mov ecx, edi: another register
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+34	lea ecx, [esp + 0x10]: offset 4 higher
+00497310	FAIL	??$__pop_heap@PAVCWideString@@V1@V	+3d	ret 0x10: number ^4
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+0	push ebx: left out
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+1	push ebp: left out
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+3	mov ebp, ecx: another register
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+7	mov ebx, edx: another register
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+a	sar ebx, 2: number ^4
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+d	cmp ebx, 2: number ^4
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+e	push esi: left out
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+f	push edi: left out
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+10	jl 0x42: the condition turned round
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+10	jl 0x42: always taken
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+10	jl 0x42: never taken
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+14	lea eax, [ebx - 2]: offset 4 higher
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+19	mov esi, eax: another register
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+1f	lea edi, [ebp + esi*4]: offset 4 higher
+00497350	PASS	??$__make_heap@PAVCWideString@@VCC	+23	mov eax, dword ptr [esp + 0x14]: offset 4 higher
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+24	push eax: left out
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+25	push ecx: left out
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+27	mov ecx, esp: another register
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+28	push edi: left out
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+2e	push ebx: left out
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+30	mov edx, esi: another register
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+32	mov ecx, ebp: another register
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+3a	je 0x42: the condition turned round
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+3a	je 0x42: always taken
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+3a	je 0x42: never taken
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+3c	dec esi: left out
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+3f	sub edi, 4: number ^4
+00497350	FAIL	??$__make_heap@PAVCWideString@@VCC	+47	ret 0xc: number ^4
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+1	mov eax, edx: another register
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+6	sar eax, 2: number ^4
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+9	push esi: left out
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+d	mov esi, dword ptr [esp + 8]: offset 4 higher
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+e	jle 0x2b: the condition turned round
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+e	jle 0x2b: always taken
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+e	jle 0x2b: never taken
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+10	push ebx: left out
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+11	push edi: left out
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+13	mov edi, edx: another register
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+17	mov ebx, eax: another register
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+1a	sub esi, 4: number ^4
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+1e	push eax: left out
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+20	mov ecx, esi: another register
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+26	dec ebx: left out
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+27	jne 0x18: the condition turned round
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+27	jne 0x18: always taken
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+27	jne 0x18: never taken
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+2c	mov eax, esi: another register
+00497460	FAIL	??$copy_backward@PAVCWideString@@P	+2f	ret 4: number ^4
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+0	push esi: left out
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+1	push edi: left out
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+3	mov edi, edx: another register
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+5	mov esi, ecx: another register
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+b	push eax: left out
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+f	lea ecx, [esp + 0x10]: offset 4 higher
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+15	push eax: left out
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+1d	add esp, 8: number ^4
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+20	jge 0x49: the condition turned round
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+20	jge 0x49: always taken
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+20	jge 0x49: never taken
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+24	lea eax, [edi + 4]: offset 4 higher
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+25	push eax: left out
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+27	mov edx, edi: another register
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+29	mov ecx, esi: another register
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+32	lea ecx, [esp + 0xc]: offset 4 higher
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+33	push ecx: left out
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+35	mov ecx, esi: another register
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+3e	lea ecx, [esp + 0xc]: offset 4 higher
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+47	ret 8: number ^4
+00497500	PASS	??$__linear_insert@PAVCWideString@	+4c	mov edx, dword ptr [esp + 0x10]: offset 4 higher
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+4d	push edx: left out
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+4e	push ecx: left out
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+52	lea eax, [esp + 0x14]: offset 4 higher
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+54	mov ecx, esp: another register
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+55	push eax: left out
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+5c	mov ecx, edi: another register
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+65	lea ecx, [esp + 0xc]: offset 4 higher
+00497500	FAIL	??$__linear_insert@PAVCWideString@	+6e	ret 8: number ^4
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+0	push ebx: left out
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+1	push ebp: left out
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+2	push esi: left out
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+3	push edi: left out
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+5	mov edi, ecx: another register
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+7	mov esi, edx: another register
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+b	mov eax, esi: another register
+00497570	PASS	??$sort_heap@PAVCWideString@@VCCas	+e	and eax, 0xfffffffc: number ^4
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+11	cmp eax, 4: number ^4
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+12	jle 0x69: the condition turned round
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+12	jle 0x69: always taken
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+12	jle 0x69: never taken
+00497570	PASS	??$sort_heap@PAVCWideString@@VCCas	+17	mov ebp, dword ptr [esp + 0x14]: offset 4 higher
+00497570	PASS	??$sort_heap@PAVCWideString@@VCCas	+1c	lea ebx, [ebx]: offset 4 higher
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+23	lea ebx, [edi + esi - 4]: offset 4 higher
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+24	push ebx: left out
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+28	lea ecx, [esp + 0x18]: offset 4 higher
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+2e	push edi: left out
+00497570	PASS	??$sort_heap@PAVCWideString@@VCCas	+30	mov ecx, ebx: another register
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+36	push ebp: left out
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+37	push ecx: left out
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+3b	lea edx, [esp + 0x1c]: offset 4 higher
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+3d	mov ecx, esp: another register
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+3e	push edx: left out
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+41	add esi, -4: number ^4
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+48	mov eax, esi: another register
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+4b	sar eax, 2: number ^4
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+4c	push eax: left out
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+50	mov ecx, edi: another register
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+59	lea ecx, [esp + 0x14]: offset 4 higher
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+60	mov ecx, esi: another register
+00497570	PASS	??$sort_heap@PAVCWideString@@VCCas	+63	and ecx, 0xfffffffc: number ^4
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+66	cmp ecx, 4: number ^4
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+67	jg 0x20: the condition turned round
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+67	jg 0x20: always taken
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+67	jg 0x20: never taken
+00497570	FAIL	??$sort_heap@PAVCWideString@@VCCas	+6e	ret 4: number ^4
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+0	push ebx: left out
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+1	push ebp: left out
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+2	push esi: left out
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+3	push edi: left out
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+5	mov edi, edx: another register
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+7	mov ebx, ecx: another register
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+a	je 0x31: the condition turned round
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+a	je 0x31: always taken
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+a	je 0x31: never taken
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+e	lea esi, [ebx + 4]: offset 4 higher
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+11	je 0x31: the condition turned round
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+11	je 0x31: always taken
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+11	je 0x31: never taken
+004975e0	PASS	??$__insertion_sort@PAVCWideString	+16	mov ebp, dword ptr [esp + 0x14]: offset 4 higher
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+17	push ebp: left out
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+18	push ecx: left out
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+1a	mov ecx, esp: another register
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+1b	push esi: left out
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+22	mov edx, esi: another register
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+24	mov ecx, ebx: another register
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+2c	add esi, 4: number ^4
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+2f	jne 0x17: the condition turned round
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+2f	jne 0x17: always taken
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+2f	jne 0x17: never taken
+004975e0	FAIL	??$__insertion_sort@PAVCWideString	+36	ret 4: number ^4
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+0	push ebx: left out
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+1	push ebp: left out
+00497620	PASS	??$__partial_sort@PAVCWideString@@	+5	mov ebp, dword ptr [esp + 0x14]: offset 4 higher
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+6	push esi: left out
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+7	push edi: left out
+00497620	PASS	??$__partial_sort@PAVCWideString@@	+9	push 0: number ^4
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+8	push 0: left out
+00497620	PASS	??$__partial_sort@PAVCWideString@@	+b	push 0: number ^4
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+a	push 0: left out
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+c	push ebp: left out
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+e	mov ebx, edx: another register
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+10	mov esi, ecx: another register
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+19	cmp ebx, dword ptr [esp + 0x14]: offset 4 higher
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+1b	mov edi, ebx: another register
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+1c	jae 0x81: the condition turned round
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+1c	jae 0x81: always taken
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+1c	jae 0x81: never taken
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+1f	mov edi, edi: another register
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+21	mov ecx, esi: another register
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+27	push eax: left out
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+29	mov ecx, edi: another register
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+2f	push eax: left out
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+37	add esp, 8: number ^4
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+3a	jge 0x76: the condition turned round
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+3a	jge 0x76: always taken
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+3a	jge 0x76: never taken
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+3c	push edi: left out
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+40	lea ecx, [esp + 0x20]: offset 4 higher
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+46	push esi: left out
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+48	mov ecx, edi: another register
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+4e	push ebp: left out
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+4f	push ecx: left out
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+53	lea eax, [esp + 0x24]: offset 4 higher
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+55	mov ecx, esp: another register
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+56	push eax: left out
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+5d	mov ecx, ebx: another register
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+62	sar ecx, 2: number ^4
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+63	push ecx: left out
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+67	mov ecx, esi: another register
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+70	lea ecx, [esp + 0x1c]: offset 4 higher
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+79	mov eax, dword ptr [esp + 0x14]: offset 4 higher
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+7c	add edi, 4: number ^4
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+7f	jb 0x20: the condition turned round
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+7f	jb 0x20: always taken
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+7f	jb 0x20: never taken
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+81	push ebp: left out
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+83	mov edx, ebx: another register
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+85	mov ecx, esi: another register
+00497620	FAIL	??$__partial_sort@PAVCWideString@@	+90	ret 0xc: number ^4
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+0	push ebx: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+1	push ebp: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+2	push esi: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+3	push edi: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+5	mov edi, edx: another register
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+7	mov ebx, ecx: another register
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+9	mov eax, edi: another register
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+e	and eax, 0xfffffffc: number ^4
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+11	cmp eax, 0x40: number ^4
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+12	jle 0x87: the condition turned round
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+12	jle 0x87: always taken
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+12	jle 0x87: never taken
+00497740	PASS	??$__introsort_loop@PAVCWideString	+17	mov ebp, dword ptr [esp + 0x1c]: offset 4 higher
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+1b	mov eax, dword ptr [esp + 0x18]: offset 4 higher
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+1e	push ebp: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+1f	je 0x7b: the condition turned round
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+1f	je 0x7b: always taken
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+1f	je 0x7b: never taken
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+22	mov edx, eax: another register
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+23	dec edx: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+25	mov eax, edi: another register
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+2a	sar eax, 2: number ^4
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+2e	mov dword ptr [esp + 0x1c], edx: offset 4 higher
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+32	push ebp: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+35	lea ecx, [edi - 4]: offset 4 higher
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+38	push ecx: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+3d	mov ecx, ebx: another register
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+43	push ecx: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+45	mov ecx, esp: another register
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+46	push eax: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+4d	mov edx, edi: another register
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+4f	mov ecx, ebx: another register
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+58	mov edx, dword ptr [esp + 0x18]: offset 4 higher
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+59	push ebp: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+5a	push edx: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+5c	mov esi, eax: another register
+00497740	PASS	??$__introsort_loop@PAVCWideString	+5e	push 0: number ^4
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+5d	push 0: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+60	mov edx, edi: another register
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+62	mov ecx, esi: another register
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+69	mov edi, esi: another register
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+6e	and esi, 0xfffffffc: number ^4
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+71	cmp esi, 0x40: number ^4
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+72	jg 0x18: the condition turned round
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+72	jg 0x18: always taken
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+72	jg 0x18: never taken
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+79	ret 0xc: number ^4
+00497740	PASS	??$__introsort_loop@PAVCWideString	+7c	push 0: number ^4
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+7b	push 0: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+7d	push edi: left out
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+7f	mov edx, edi: another register
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+81	mov ecx, ebx: another register
+00497740	FAIL	??$__introsort_loop@PAVCWideString	+8c	ret 0xc: number ^4
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+0	push ebx: left out
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+1	push edi: left out
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+3	mov ebx, edx: another register
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+5	mov edi, ecx: another register
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+8	je 0x69: the condition turned round
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+8	je 0x69: always taken
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+8	je 0x69: never taken
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+a	push esi: left out
+004977d0	PASS	??$sort@PAVCWideString@@VCCaseInse	+c	mov esi, ebx: another register
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+11	sar esi, 2: number ^4
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+13	mov eax, esi: another register
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+18	cmp eax, 1: number ^4
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+19	je 0x28: the condition turned round
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+19	je 0x28: always taken
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+19	je 0x28: never taken
+004977d0	PASS	??$sort@PAVCWideString@@VCCaseInse	+1f	lea ecx, [ecx]: offset 4 higher
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+25	cmp eax, 1: number ^4
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+26	jne 0x20: the condition turned round
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+26	jne 0x20: always taken
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+26	jne 0x20: never taken
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+28	push ebp: left out
+004977d0	PASS	??$sort@PAVCWideString@@VCCaseInse	+2c	mov ebp, dword ptr [esp + 0x14]: offset 4 higher
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+2d	push ebp: left out
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+31	push eax: left out
+004977d0	PASS	??$sort@PAVCWideString@@VCCaseInse	+33	push 0: number ^4
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+32	push 0: left out
+004977d0	PASS	??$sort@PAVCWideString@@VCCaseInse	+35	mov edx, ebx: another register
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+37	mov ecx, edi: another register
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+3f	cmp esi, 0x10: number ^4
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+41	mov ecx, edi: another register
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+42	push ebp: left out
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+43	jle 0x60: the condition turned round
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+43	jle 0x60: always taken
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+43	jle 0x60: never taken
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+47	lea esi, [edi + 0x40]: offset 4 higher
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+49	mov edx, esi: another register
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+4f	push ebp: left out
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+51	mov edx, ebx: another register
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+53	mov ecx, esi: another register
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+5e	ret 4: number ^4
+004977d0	PASS	??$sort@PAVCWideString@@VCCaseInse	+61	mov edx, ebx: another register
+004977d0	FAIL	??$sort@PAVCWideString@@VCCaseInse	+6c	ret 4: number ^4
+00662820	FAIL	?IsAnimCombinationAnim@CThingCreat	+0	push esi: left out
+00662820	FAIL	?IsAnimCombinationAnim@CThingCreat	+4	mov esi, dword ptr [esp + 8]: offset 4 higher
+00662820	FAIL	?IsAnimCombinationAnim@CThingCreat	+7	jle 0x24: the condition turned round
+00662820	FAIL	?IsAnimCombinationAnim@CThingCreat	+7	jle 0x24: always taken
+00662820	FAIL	?IsAnimCombinationAnim@CThingCreat	+7	jle 0x24: never taken
+00662820	FAIL	?IsAnimCombinationAnim@CThingCreat	+10	mov eax, dword ptr [eax + 0x3c]: offset 4 higher
+00662820	FAIL	?IsAnimCombinationAnim@CThingCreat	+11	push esi: left out
+00662820	FAIL	?IsAnimCombinationAnim@CThingCreat	+13	mov ecx, eax: another register
+00662820	FAIL	?IsAnimCombinationAnim@CThingCreat	+1a	mov ecx, eax: another register
+00662820	FAIL	?IsAnimCombinationAnim@CThingCreat	+22	ret 4: number ^4
+00662820	FAIL	?IsAnimCombinationAnim@CThingCreat	+28	ret 4: number ^4
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+0	push ebx: left out
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+1	push ebp: left out
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+2	push esi: left out
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+3	push edi: left out
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+5	mov edi, ecx: another register
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+8	mov eax, dword ptr [edi + 0x208]: offset 4 higher
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+e	sub eax, dword ptr [edi + 0x204]: offset 4 higher
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+14	sar eax, 2: number ^4
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+19	jbe 0x65: the condition turned round
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+19	jbe 0x65: always taken
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+19	jbe 0x65: never taken
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+1e	mov ecx, dword ptr [esp + 0x14]: offset 4 higher
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+23	mov ebx, dword ptr [edi + 0x204]: offset 4 higher
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+2b	je 0x6f: the condition turned round
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+2b	je 0x6f: always taken
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+2b	je 0x6f: never taken
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+2f	je 0x4e: the condition turned round
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+2f	je 0x4e: always taken
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+2f	je 0x4e: never taken
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+33	je 0x4e: the condition turned round
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+33	je 0x4e: always taken
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+33	je 0x4e: never taken
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+37	mov edx, dword ptr [eax + 4]: offset 4 higher
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+3a	cmp edx, dword ptr [esi + 4]: offset 4 higher
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+3b	jne 0x4e: the condition turned round
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+3b	jne 0x4e: always taken
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+3b	jne 0x4e: never taken
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+4c	jne 0x6f: the condition turned round
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+4c	jne 0x6f: always taken
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+4c	jne 0x6f: never taken
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+50	mov eax, dword ptr [edi + 0x208]: offset 4 higher
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+56	sub eax, dword ptr [edi + 0x204]: offset 4 higher
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+5d	sar eax, 2: number ^4
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+60	add ebx, 4: number ^4
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+63	jb 0x27: the condition turned round
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+63	jb 0x27: always taken
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+63	jb 0x27: never taken
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+6a	or eax, 0xffffffff: number ^4
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+6d	ret 4: number ^4
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+72	mov eax, ebp: another register
+009c7ef0	FAIL	?ConvertNarratorNameToIndex@CDataB	+76	ret 4: number ^4
