@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/67/CActionUseDef_Transfer_006773f0.cpp	27249b668210f5b766f2d125ecda48d67841942b	42	stage/rebuild/src/compiled/00/67/CActionUseDef_Transfer_006773f0.cpp	replace	e666d7408821a8e6c61dc1ace70930ebc8f61f9f
+rebuild/tests/00/67/CActionUseDef_Transfer_006773f0_test.cpp	fc84059aec6f5b93b13bf504b612fb109246a787	72	stage/rebuild/tests/00/67/CActionUseDef_Transfer_006773f0_test.cpp	replace	f94f4057372d82efcf0712d859e9e0ec44a4c290
+rebuild/include/engine/CPersistContext.h	fdda978a52b71e82c856996f55926b790415a150	660	stage/rebuild/include/engine/CPersistContext.h	replace	2c1213786b4b5220c9239ebe6f8612789773a7de

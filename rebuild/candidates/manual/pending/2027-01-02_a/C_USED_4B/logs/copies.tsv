@@ -1,0 +1,3 @@
+home	row	type	copy bytes	runs	different	blocks home	blocks copy	reads of the zero value	mistakes found	not found	places that refer to the copy	sha1
+0043314a	006773f0	bool	62	735	0	5/5	5/5	0	24 / 25	+2e lea ecx, [ebp + 8]	0	e4f91e336448625d4e88164f132b9b28d5670311
+00452045	006773f0	category	60	735	0	5/5	5/5	0	23 / 24	+2c lea ecx, [ebp + 8]	0	da12ee12e3a706f967dec14420e722466aaf9a15

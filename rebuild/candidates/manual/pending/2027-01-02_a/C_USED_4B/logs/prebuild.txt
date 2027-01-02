@@ -1,0 +1,9 @@
+NEQ	NEQ	0043314a	pickany	62	67	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+NEQ	NEQ	00452045	pickany	60	65	??$Transfer@W4ETutorialCategory@@@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z
+0043314a 006773f0 006773f0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z @ 0043314a rc 0
+00452045 006773f0 006773f0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@W4ETutorialCategory@@@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z @ 00452045 rc 0
+strong-definition pre-check: 1 row objects, 6 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+strongdef rc 0
+ALL END
