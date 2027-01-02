@@ -1,0 +1,3 @@
+0041c0e0.obj : error LNK2005: "public: class CGraphicFrame & __thiscall CGraphicFrame::operator=(class CGraphicFrame const &)" (??4CGraphicFrame@@QAEAAV0@ABV0@@Z) already defined in 0041ac20.obj
+0041c260.obj : error LNK2005: "public: bool __thiscall CGraphicInfoFrame::GetFrame(class CGraphicFrame &,unsigned long,unsigned long)" (?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z) already defined in 0041ac20.obj
+0090ba20.obj : error LNK2005: "public: __thiscall CDualArrayRecord::~CDualArrayRecord(void)" (??1CDualArrayRecord@@QAE@XZ) already defined in 007f3de0.obj

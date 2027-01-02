@@ -1,0 +1,4 @@
+# leaf ??$?0VCThingAICreature@@@?$CIntelligentPointer@VCThingAICreature@@@@QAE@AAV0@@Z  source_a=yes  
+EQ	EQ	006d4d00	b,c	pickany	5	5	n	n	?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingAICreature@@@@AAEXPBVCThingAICreature@@@Z
+EQ	EQ	004d6931	c	pickany	28	28	n	y	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z

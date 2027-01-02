@@ -1,0 +1,14 @@
+??$?0VCThing@@@?$CIntelligentPointer@VCThing@@@@QAE@AAV0@@Z
+??$?0VCThingAICreature@@@?$CIntelligentPointer@VCThingAICreature@@@@QAE@AAV0@@Z
+??$_Destroy@VCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@@Z
+??0CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ
+??1CLinearSpline@NBBBMaths@@QAE@XZ
+??1DatagrammPacket@LHNetworkLib@@QAE@XZ
+??4CGraphicFrame@@QAEABV0@ABV0@@Z
+?ReleaseData@CGraphicFrame@@AAEXXZ
+?Reset@?$CDefPointer@$$CBVCFrontEndDef@@@@QAEXPBVCFrontEndDef@@@Z
+?Reset@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXPBVCMeleeCombatAbilityDef@@@Z
+?Reset@?$CDefPointer@$$CBVCScriptDef@@@@QAEXPBVCScriptDef@@@Z
+?SetString@CCharString@@IAEXPBDJ@Z
+?ToC2DVectorI@C2DVector@@QBE?AUC2DVectorI@@XZ
+?push_back@?$CArray@VCLipSyncPhoneme@@@@QAEXABVCLipSyncPhoneme@@@Z

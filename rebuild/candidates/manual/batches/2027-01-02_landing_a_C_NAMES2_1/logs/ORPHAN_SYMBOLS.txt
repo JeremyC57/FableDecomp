@@ -1,0 +1,4 @@
+??1CDualArrayRecord@@QAE@XZ	007f3de0,0090ba20
+??4CGraphicFrame@@QAEAAV0@ABV0@@Z	0041c0e0
+?Attach@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z	0042fc66,00655230,00cd23da
+?UnInitialise_00b2eec0@CGraphicFrame@@QAEXXZ	00b2eec0

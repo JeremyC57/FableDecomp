@@ -6,10 +6,29 @@
 // Body: `dec dword ptr [esi] ; jne` on the count at +0, then the expanded destructor (Uninitialise 0x009FCBA0 when IsInitialised, bit 4 of the
 //   flag byte +0x1A, is set; the counted texture at +8: count down on its block, at zero the block's destroy function (+4) on the object (+8, in ecx) and
 //   operator delete on the block), then operator delete 0x00BFE9BC on the frame data.
+// Unit: the inline functions of the frame that ui_sprite.obj has (FableWin.pdb), all without a caller in Fable.exe. Thin rows of this file: CGraphicFrame::operator= 0x0041C0E0,
+//   CGraphicFrame::ReleaseData 0x0041C150, CGraphicFrame::~CGraphicFrame 0x0041C700. CGraphicInfoFrame::GetFrame 0x0041C260 stands among them and has a file of its own.
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
 #define FABLE_RETAIL_CGRAPHICFRAME
 #define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
+#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
 #define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
-#include "engine/CGraphicFrame.h"
-#include "stlport/fable_containers.h"
-// Not retail: this instantiation only makes the compiler write the inline member.
-template void std::_Destroy<CGraphicFrame>(CGraphicFrame*);
+#define FABLE_RETAIL_CGRAPHICFRAME_RELEASEDATA
+#include "engine/CGraphicInfo.h"
+namespace {
+// Fidelity: scaffolding, not retail. Its use makes the compiler write the inline members; internal to this unit, never called.
+bool UseFrame(const CGraphicInfoFrame& source, CGraphicFrame& frame)
+{
+    bool found = source.GetFrame(frame, 0, 0);
+    frame.~CGraphicFrame();
+    return found;
+}
+bool (*const UseFramePointer)(const CGraphicInfoFrame&, CGraphicFrame&) = &UseFrame;
+}

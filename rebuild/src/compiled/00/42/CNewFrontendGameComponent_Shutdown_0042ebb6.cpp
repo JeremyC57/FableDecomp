@@ -1,8 +1,8 @@
 // CNewFrontendGameComponent::Shutdown() -- tear the front end down: drop the front-end def, unregister the component, release the scene, hand the game state back unless a game is being created, unload the XMV code, empty the save-file lists and clear the screen to opaque black
 // Leaf: ?Shutdown@CNewFrontendGameComponent@@AAEXXZ
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0042EBB6, 198 bytes (`ret`). Size-optimised TU with a frame pointer: `#pragma optimize("y",
-//   off)` + `#pragma optimize("s", on)` (as the landed CNewFrontendGameComponent rows of this module).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0042EBB6, 198 bytes (`ret`). Size-optimised TU (`#pragma optimize("s", on)`); with
+//   RESET_ADOPT its copy of Reset is the one of 0x0042FC66.
 // Sound manager (agentSND2, 2026-11-10): engine/CASoundManager.h PSoundManager with the slot names and the FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP
 //   non-virtuals (Fable Anniversary 360 PDB names, TU order).
 // Callees: CStartupDefinitionManager::Set 0x004336B0 (Ego_r + FableWin ?Set@CStartupDefinitionManager@@SIXPAV1@@Z, static __fastcall,
@@ -19,10 +19,9 @@
 //   CDateAndTime, CRGBColour, CDisplayManager and CFrontEndDef, a CFrontendGlobal_013b838c stand-in and SetActiveFrontend_004336b0.
 // Shape: clear() is erase(begin(), end()) pushing last then first; the colour is a CRGBColour temporary built R, G, B, A.
 #include "fable_compiler.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CDEFPOINTER_RESET
+#define FABLE_RETAIL_CDEFPOINTER_RESET_ADOPT
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #define FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_RUN

@@ -1,0 +1,4 @@
+# leaf ??4CGraphicFrame@@QAEAAV0@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointer_CTexture@@QAE@XZ
+EQ	EQ	0041bdb0	b,c	pickany	60	60	n	n	??1CGraphicFrameData@@QAE@XZ
+EQ	EQ	0041bdf0	b	pickany	85	85	n	n	??_GCGraphicFrameData@@QAEPAXI@Z

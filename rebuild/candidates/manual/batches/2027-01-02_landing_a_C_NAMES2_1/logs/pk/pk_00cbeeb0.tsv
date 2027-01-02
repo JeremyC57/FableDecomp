@@ -1,0 +1,4 @@
+# leaf ?ResetGlobalScriptDef@@YIXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+EQ	EQ	00cd202e	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCScriptDef@@@@QAEXXZ
+EQ	EQ	00cd23da	b,c	pickany	32	32	n	n	?Reset@?$CDefPointer@$$CBVCScriptDef@@@@QAEXPBVCScriptDef@@@Z

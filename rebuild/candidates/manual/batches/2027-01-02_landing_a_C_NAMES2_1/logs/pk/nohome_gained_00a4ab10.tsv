@@ -1,0 +1,11 @@
+??$_Destroy@PAVCLipSyncPhoneme@@@std@@YAXPAVCLipSyncPhoneme@@0@Z
+??$_Destroy@VCLipSyncPhoneme@@@std@@YAXPAVCLipSyncPhoneme@@@Z
+??$__destroy@PAVCLipSyncPhoneme@@V1@@std@@YAXPAVCLipSyncPhoneme@@00@Z
+??$__destroy_aux@PAVCLipSyncPhoneme@@@std@@YAXPAVCLipSyncPhoneme@@0ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??1CLipSyncPhoneme@@QAE@XZ
+??_GCLipSyncPhoneme@@QAEPAXI@Z
+?_M_set@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@IAEXPAVCLipSyncPhoneme@@00@Z
+?allocate@?$allocator@VCLipSyncPhoneme@@@std@@QAEPAVCLipSyncPhoneme@@IPBX@Z
+?deallocate@?$allocator@VCLipSyncPhoneme@@@std@@QAEXPAVCLipSyncPhoneme@@I@Z
+?size@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QBEIXZ

@@ -1,5 +1,5 @@
 // CGraphicInfoFrame::GetFrame(CGraphicFrame& out, unsigned long mipmapLevel, unsigned long flags) -- hand out one frame of a bank graphic at a mip level: with frame data already loaded, touch its textures in the resource LRU once per bank frame, return the loaded frame when its mip level suffices, else begin loading (and with flag 0x10 and pending file data, load again); without frame data create it (unless flag 4) and begin loading; then with flag 1 force the load and return the frame
-// Leaf: ?GetFrame@CGraphicInfoFrame@@
+// Leaf: ?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0041C260, length 567 bytes (`ret 0Ch`).
 // Callees: CResource::ListRemove 0x009FBFB0 / ListInsert 0x009FBF90, CFrameData::BeginLoading 0x009FDE80,
 //   CGraphicInfoFrame::CFrameData::CFrameData(const CGraphicInfoFrame*) 0x009FE380, CGraphicFrameData::Uninitialise 0x009FCBA0,
@@ -95,7 +95,7 @@ class CGraphicFrameData { public:                             // Ego_r.pdb, 27 b
 };
 class CGraphicFrame { public:                                 // intrusive pointer to CGraphicFrameData
     CGraphicFrameData* FrameData;
-    FABLE_FORCEINLINE CGraphicFrame& operator=(const CGraphicFrame& other)
+    FABLE_FORCEINLINE const CGraphicFrame& operator=(const CGraphicFrame& other)   // FableWin.pdb ??4CGraphicFrame@@QAEABV0@ABV0@@Z, 0x0041C0E0
     {
         if (FrameData)
             FrameData->DecRef();

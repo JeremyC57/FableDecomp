@@ -1,0 +1,7 @@
+# leaf ??1CGraphicFrame@@QAE@XZ  source_a=yes  
+EQ	EQ	0041bc90	b	pickany	53	53	n	n	??1?$CCountedPointer@VCTexture@@@@QAE@XZ
+EQ	EQ	0041bdb0	b,c	pickany	60	60	n	n	??1CGraphicFrameData@@QAE@XZ
+EQ	EQ	0041bdf0	b	pickany	85	85	n	n	??_GCGraphicFrameData@@QAEPAXI@Z
+EQ	EQ	0041c090	b,c	pickany	78	78	n	n	?Release@CGraphicFrameData@@QAEXXZ
+EQ	EQ	00b2ed60	c	pickany	114	114	n	n	??_GCGraphicFrame@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	96	-	n	n	??$_Destroy@VCGraphicFrame@@@std@@YAXPAVCGraphicFrame@@@Z

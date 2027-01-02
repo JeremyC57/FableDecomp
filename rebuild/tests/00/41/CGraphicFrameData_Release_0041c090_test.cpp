@@ -1,44 +1,52 @@
-// Behaviour test for 0x0041C090, CGraphicFrameData::Release. It links the row's object.
-// Each call drops one reference. The last one runs Uninitialise when the bit IsInitialised is set, then lets the texture go (count down on its block; at zero the
-// block's destroy function gets the texture and the block is freed), then frees the frame data. The order is asked for, and that every block is freed exactly once.
+// Behaviour test of 0x0041C090, CGraphicFrameData::Release, run on the row's own object.
+// Expected from the code of Fable.exe: one reference goes. The last one runs Uninitialise when the bit IsInitialised is set, lets the texture go (count down; at zero its destroy function gets
+// the texture and the block is freed) and frees the frame data.
 #include <cstdio>
-#include <cstdlib>
 #include <cstring>
-
-#pragma comment(linker, "/alternatename:@Release@4=?Release@CGraphicFrameData@@QAEXXZ")
-#pragma comment(linker, "/alternatename:?Uninitialise@CGraphicFrameData@@QAEXXZ=@Uninitialise@4")
-
-extern "C" void __fastcall Release(void* frame);
-
+#include <malloc.h>
 struct Block { unsigned long Count; void (__fastcall* Destroy)(void*); void* Texture; };
-static unsigned char g_frame[0x20]; static Block g_block; static int g_texture; static char g_log[32]; static int g_n; static bool g_bad;
-static void Log(char c) { if (g_n < 31) g_log[g_n++] = c; }
-static void Check(bool good) { if (!good) g_bad = true; }
-void __cdecl operator delete(void* block) { Log(block == g_frame ? 'F' : block == &g_block ? 'B' : '?'); }
-extern "C" void __fastcall Uninitialise(void* frame) { Check(frame == g_frame); Log('u'); }
-static void __fastcall Destroy(void* texture) { Check(texture == &g_texture); Log('d'); }
-
-// One frame: its references, its flag byte, whether it has a texture block and the block's count
-static void Make(unsigned long references, unsigned char flags, bool block, unsigned long count)
+#pragma pack(push, 1)
+struct FrameData { unsigned long References; void* Memory; void* Texture; Block* Info; unsigned short Sizes[5]; unsigned char Flags; };   // 0x1B bytes
+#pragma pack(pop)
+static int g_fails; static char g_log[400]; static int g_textures[2]; static Block g_blocks[2]; static FrameData g_data[2];
+static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
+static void __fastcall Destroy(void* texture) { Log(texture == &g_textures[0] ? "d0 " : texture == &g_textures[1] ? "d1 " : "d? "); }
+// the last reference goes: u = Uninitialise, d = the texture, B = its count block, F = the frame data; the number says which of the two. The data go back with both texture pointers 0.
+void __cdecl operator delete(void* p)
 {
-    std::memset(g_frame, 0x5a, sizeof(g_frame)); *(unsigned long*)g_frame = references; g_frame[0x1a] = flags; g_block.Count = count; g_block.Destroy = Destroy; g_block.Texture = &g_texture;
-    *(void**)(g_frame + 8) = block ? &g_texture : 0; *(Block**)(g_frame + 12) = block ? &g_block : 0; g_n = 0; std::memset(g_log, 0, sizeof(g_log));
+    for (int i = 0; i < 2; ++i) { if (p == &g_data[i]) { Log(g_data[i].Texture || g_data[i].Info || g_data[i].Sizes[0] != 0x5A5A ? "F-wrong " : i ? "F1 " : "F0 "); return; } if (p == &g_blocks[i]) { Log(i ? "B1 " : "B0 "); return; } }
+    Log("F? ");
 }
-static void Want(const char* what, const char* log, unsigned long references, unsigned long count)
+extern "C" void __fastcall StubUninitialise(FrameData* data) { Log(data == &g_data[0] ? "u0 " : data == &g_data[1] ? "u1 " : "u? "); }
+#pragma comment(linker, "/alternatename:?Uninitialise@CGraphicFrameData@@QAEXXZ=@StubUninitialise@4")
+static void Make(int i, unsigned long references, unsigned char flags, bool block, unsigned long count)
 {
-    if (std::strcmp(g_log, log) || *(unsigned long*)g_frame != references || g_block.Count != count || g_bad) {
-        std::printf("%s: %s, references %lu, block %lu\n", what, g_log, *(unsigned long*)g_frame, g_block.Count); g_bad = true;
-    }
+    memset(&g_data[i], 0x5A, sizeof(FrameData)); g_data[i].References = references; g_data[i].Flags = flags; g_data[i].Texture = block ? &g_textures[i] : 0; g_data[i].Info = block ? &g_blocks[i] : 0;
+    g_blocks[i].Count = count; g_blocks[i].Destroy = Destroy; g_blocks[i].Texture = &g_textures[i]; g_log[0] = 0;
 }
-
+static void Fail(const char* what) { ++g_fails; printf("%s: log %s, references %lu %lu, blocks %lu %lu\n", what, g_log, g_data[0].References, g_data[1].References, g_blocks[0].Count, g_blocks[1].Count); }
+static void Want(const char* what, const char* log, unsigned long references, unsigned long count) { if (strcmp(g_log, log) || g_data[0].References != references || g_blocks[0].Count != count) Fail(what); }
+// The object also holds CGraphicInfoFrame::GetFrame; what it calls is not reached here.
+extern "C" void __cdecl NotReached() { Log("not reached "); }
+#pragma comment(linker, "/alternatename:?ListRemove@CResource@@AAEXXZ=_NotReached")
+#pragma comment(linker, "/alternatename:?ListInsert@CResource@@AAEXPAV1@0@Z=_NotReached")
+#pragma comment(linker, "/alternatename:?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z=_NotReached")
+#pragma comment(linker, "/alternatename:??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z=_NotReached")
+#pragma comment(linker, "/alternatename:?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z=_NotReached")
+extern "C" void __fastcall Function(FrameData* data);
+#pragma comment(linker, "/alternatename:@Function@4=?Release@CGraphicFrameData@@QAEXXZ")
+static void Run(const char* what, const char* log, unsigned long references, unsigned long count)
+{
+    g_log[0] = 0;
+    char* level = (char*)_alloca(16); Function(&g_data[0]); if (level - (char*)_alloca(16) != 16) Fail("the stack moved");
+    Want(what, log, references, count); if (g_data[0].Memory != (void*)0x5A5A5A5A || g_data[0].Sizes[0] != 0x5A5A || g_data[0].Sizes[4] != 0x5A5A) Fail("other members");
+}
 int main()
 {
-    Make(3, 0x10, true, 1); Release(g_frame); Want("three references, first call", "", 2, 1); Release(g_frame); Want("second call", "", 1, 1);
-    Release(g_frame); Want("last call", "udBF", 0, 0);
-    Make(1, 0x10, true, 2); Release(g_frame); Want("texture held by another", "uF", 0, 1);
-    Make(1, 0x10, false, 5); Release(g_frame); Want("no texture", "uF", 0, 5);
-    Make(1, 0xef, true, 1); Release(g_frame); Want("every other flag, not initialised", "dBF", 0, 0);
-    Make(1, 0x00, false, 5); Release(g_frame); Want("nothing to undo", "F", 0, 5);
-    if (g_bad) { std::printf("0041c090_TEST FAIL\n"); return 1; }
-    std::printf("0041c090_TEST PASS\n"); return 0;
+    Make(0, 3, 0x10, true, 1); Run("three references, first", "", 2, 1); Run("second", "", 1, 1); Run("last", "u0 d0 B0 F0 ", 0, 0);
+    Make(0, 1, 0x10, true, 2); Run("texture held by another", "u0 F0 ", 0, 1);
+    Make(0, 1, 0x10, false, 5); Run("no texture", "u0 F0 ", 0, 5);
+    Make(0, 1, 0xEF, true, 1); Run("every other flag, not initialised", "d0 B0 F0 ", 0, 0);
+    Make(0, 1, 0, false, 5); Run("nothing to undo", "F0 ", 0, 5);
+    printf(g_fails ? "0041c090_TEST FAIL\n" : "0041c090_TEST PASS\n"); return g_fails ? 1 : 0;
 }

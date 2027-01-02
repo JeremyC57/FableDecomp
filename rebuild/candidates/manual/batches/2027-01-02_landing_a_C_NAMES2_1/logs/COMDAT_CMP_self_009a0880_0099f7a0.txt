@@ -1,0 +1,8 @@
+selection	2	2	same
+size	45	45	same
+value	0	0	same
+bytes	2602ce56111b70698489b81f5feefb174d123efa	2602ce56111b70698489b81f5feefb174d123efa	same
+relocs	2	2	same
+  reloc	+9	type 20	?UnassignString@CCharString@@IAEXXZ
+  reloc	+23	type 20	?AllocStringData@CCharString@@IAEPAVCCharStringData@@PBDJ@Z
+IDENTICAL

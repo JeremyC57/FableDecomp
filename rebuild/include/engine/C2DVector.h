@@ -156,6 +156,10 @@ public:
     // the class (needs the complete C2DCoordI).
     class C2DCoordI ToC2DCoordI() const;
 #endif
+#ifdef FABLE_RETAIL_C2DVECTOR_TOC2DVECTORI
+    // Opt-in (row 0x00C46ED0): the conversion to the integer point of libpk (libpk/CRegionVisitors.h). Descriptive name. Declaration only.
+    struct C2DVectorI ToC2DVectorI() const;
+#endif
 #ifdef FABLE_RETAIL_C2DVECTOR_TOC2DVECTOR
     // Opt-in (agentC41, row 0x00652FA4 CDrawQuickAccessIcons::Draw): Ego_r.pdb / FableWin.pdb ?ToC2DVector@C2DVector@@QBE?AV1@XZ, the
     // by-value copy of the vector (sibling of ToC2DCoordI). Retail's flash / d-pad sprite positions are a sum computed X then Y,

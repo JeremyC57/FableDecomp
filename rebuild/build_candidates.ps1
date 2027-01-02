@@ -203933,6 +203933,7 @@ $catalog = @(
         Module = 'CGraphicFrame'
         Source = '00/b2/CGraphicFrame_UnInitialise00b2eec0_00b2eec0.cpp'
         TestSource = '00/b2/CGraphicFrame_UnInitialise00b2eec0_00b2eec0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00b2eec0_TEST PASS'
     }
     [pscustomobject]@{

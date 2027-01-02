@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	0041c0e0	agree_unverified	->	agree_pdb	1	??4CGraphicFrame@@QAEABV0@ABV0@@Z
+MOVE	0042fc66	standin	->	catalog_standin	1	?Reset@?$CDefPointer@$$CBVCFrontEndDef@@@@QAEXPBVCFrontEndDef@@@Z
+MOVE	00655230	standin	->	catalog_standin	1	?Reset@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXPBVCMeleeCombatAbilityDef@@@Z
+MOVE	007f3de0	standin	->	agree_pdb	1	??1CLinearSpline@NBBBMaths@@QAE@XZ
+MOVE	0090ba20	standin	->	agree_pdb	1	??1DatagrammPacket@LHNetworkLib@@QAE@XZ
+MOVE	00a4a8c0	standin	->	agree_std	1	?push_back@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAEXABVCLipSyncPhoneme@@@Z
+MOVE	00a4ab10	standin	->	agree_pdb	1	?push_back@?$CArray@VCLipSyncPhoneme@@@@QAEXABVCLipSyncPhoneme@@@Z
+MOVE	00b2eec0	standin	->	agree_descriptive	1	??$_Destroy@VCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@@Z
+MOVE	00c46ed0	agree_pdb	->	agree_descriptive	1	?ToC2DVectorI@C2DVector@@QBE?AUC2DVectorI@@XZ
+MOVE	00cd23da	standin	->	catalog_standin	1	?Reset@?$CDefPointer@$$CBVCScriptDef@@@@QAEXPBVCScriptDef@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

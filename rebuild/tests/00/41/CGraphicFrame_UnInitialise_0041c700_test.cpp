@@ -1,83 +1,53 @@
+// Behaviour test of 0x0041C700, CGraphicFrame::~CGraphicFrame, run on the row's own object.
+// Expected from the code of Fable.exe: one reference goes. The last one runs Uninitialise when the bit IsInitialised is set, lets the texture go (count down; at zero its destroy function,
+// then the block is freed) and frees the data. The pointer of the frame becomes 0 after that, also when others hold the data; its neighbours stay. A frame without data stays as it is.
 #include <cstdio>
-class CCPPointerInfo { public:
-    long  RefCount;
-    void  (__fastcall* DeleteFunc)(void* data);
-    void* Data;
-};
-template <class T> class CCountedPointer {
-public:
-    T*              Data;
-    CCPPointerInfo* Info;
-    ~CCountedPointer()
-    {
-        if (Info)
-        {
-            --Info->RefCount;
-            if (Info->RefCount == 0)
-            {
-                Info->DeleteFunc(Info->Data);
-                delete Info;
-            }
-        }
-        Data = 0;
-        Info = 0;
-    }
-};
-class CTexture;
-class CGraphicFrameData {
-public:
-    unsigned long             ReferenceCount;            // +0x00
-    void*                     Data;                      // +0x04
-    CCountedPointer<CTexture> PTexture;                  // +0x08
-    unsigned short            TLX;                       // +0x10
-    unsigned short            TLY;                       // +0x12
-    unsigned short            Width;                     // +0x14
-    unsigned short            Height;                    // +0x16
-    unsigned short            Pitch;                     // +0x18
-    unsigned char             Alpha : 1;                 // +0x1a bit 0
-    unsigned char             BooleanAlpha : 1;          // bit 1
-    unsigned char             UsesSurface : 1;           // bit 2
-    unsigned char             SectionOfTPage : 1;        // bit 3
-    unsigned char             IsInitialised : 1;         // bit 4
-    unsigned char             ScreenGraphic : 1;         // bit 5
-    void Uninitialise();                                 // 0x009FCBA0
-    ~CGraphicFrameData()
-    {
-        if (IsInitialised)
-            Uninitialise();
-    }
-};
-class CGraphicFrame {
-public:
-    CGraphicFrameData* FrameData;                        // +0x00
-    void UnInitialise();
-};
-void CGraphicFrame::UnInitialise()
+#include <cstring>
+#include <malloc.h>
+struct Block { unsigned long Count; void (__fastcall* Destroy)(void*); void* Texture; };
+#pragma pack(push, 1)
+struct FrameData { unsigned long References; void* Memory; void* Texture; Block* Info; unsigned short Sizes[5]; unsigned char Flags; };   // 0x1B bytes
+#pragma pack(pop)
+static int g_fails; static char g_log[400]; static int g_textures[2]; static Block g_blocks[2]; static FrameData g_data[2];
+static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
+static void __fastcall Destroy(void* texture) { Log(texture == &g_textures[0] ? "d0 " : texture == &g_textures[1] ? "d1 " : "d? "); }
+// the last reference goes: u = Uninitialise, d = the texture, B = its count block, F = the frame data; the number says which of the two. The data go back with both texture pointers 0.
+void __cdecl operator delete(void* p)
 {
-    CGraphicFrameData* data = FrameData;
-    if (data)
-    {
-        if (--data->ReferenceCount == 0)
-            { data->~CGraphicFrameData(); ::operator delete(data); }
-        FrameData = 0;
-    }
+    for (int i = 0; i < 2; ++i) { if (p == &g_data[i]) { Log(g_data[i].Texture || g_data[i].Info || g_data[i].Sizes[0] != 0x5A5A ? "F-wrong " : i ? "F1 " : "F0 "); return; } if (p == &g_blocks[i]) { Log(i ? "B1 " : "B0 "); return; } }
+    Log("F? ");
 }
-
-static int g_uninit, g_texDel, g_frees;
-void CGraphicFrameData::Uninitialise() { ++g_uninit; }
-static void __fastcall TexDelete(void*) { ++g_texDel; }
+extern "C" void __fastcall StubUninitialise(FrameData* data) { Log(data == &g_data[0] ? "u0 " : data == &g_data[1] ? "u1 " : "u? "); }
+#pragma comment(linker, "/alternatename:?Uninitialise@CGraphicFrameData@@QAEXXZ=@StubUninitialise@4")
+static void Make(int i, unsigned long references, unsigned char flags, bool block, unsigned long count)
+{
+    memset(&g_data[i], 0x5A, sizeof(FrameData)); g_data[i].References = references; g_data[i].Flags = flags; g_data[i].Texture = block ? &g_textures[i] : 0; g_data[i].Info = block ? &g_blocks[i] : 0;
+    g_blocks[i].Count = count; g_blocks[i].Destroy = Destroy; g_blocks[i].Texture = &g_textures[i]; g_log[0] = 0;
+}
+static void Fail(const char* what) { ++g_fails; printf("%s: log %s, references %lu %lu, blocks %lu %lu\n", what, g_log, g_data[0].References, g_data[1].References, g_blocks[0].Count, g_blocks[1].Count); }
+static void Want(const char* what, const char* log, unsigned long references, unsigned long count) { if (strcmp(g_log, log) || g_data[0].References != references || g_blocks[0].Count != count) Fail(what); }
+// The object also holds CGraphicInfoFrame::GetFrame; what it calls is not reached here.
+extern "C" void __cdecl NotReached() { Log("not reached "); }
+#pragma comment(linker, "/alternatename:?ListRemove@CResource@@AAEXXZ=_NotReached")
+#pragma comment(linker, "/alternatename:?ListInsert@CResource@@AAEXPAV1@0@Z=_NotReached")
+#pragma comment(linker, "/alternatename:?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z=_NotReached")
+#pragma comment(linker, "/alternatename:??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z=_NotReached")
+#pragma comment(linker, "/alternatename:?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z=_NotReached")
+extern "C" void __fastcall Function(FrameData** frame);
+#pragma comment(linker, "/alternatename:@Function@4=??1CGraphicFrame@@QAE@XZ")
+static void Run(const char* what, const char* log, unsigned long references, unsigned long count)
+{
+    FrameData* frames[3] = { &g_data[1], &g_data[0], &g_data[1] }; g_log[0] = 0; g_data[1].References = 9;
+    char* level = (char*)_alloca(16); Function(&frames[1]); if (level - (char*)_alloca(16) != 16) Fail("the stack moved");
+    Want(what, log, references, count); if (frames[0] != &g_data[1] || frames[1] != 0 || frames[2] != &g_data[1] || g_data[1].References != 9) Fail(what);
+}
 int main()
 {
-    CCPPointerInfo* info = new CCPPointerInfo; info->RefCount = 1; info->DeleteFunc = TexDelete; info->Data = 0;
-    CGraphicFrameData* d = (CGraphicFrameData*)::operator new(sizeof(CGraphicFrameData));
-    d->ReferenceCount = 2; d->PTexture.Data = 0; d->PTexture.Info = info; *((unsigned char*)d + 0x1a) = 0; d->IsInitialised = 1;
-    CGraphicFrame a, b; a.FrameData = d; b.FrameData = d;
-    a.UnInitialise();
-    bool ok = a.FrameData == 0 && d->ReferenceCount == 1 && g_uninit == 0 && g_texDel == 0;
-    b.UnInitialise();
-    ok = ok && b.FrameData == 0 && g_uninit == 1 && g_texDel == 1;
-    CGraphicFrame c; c.FrameData = 0; c.UnInitialise();
-    ok = ok && c.FrameData == 0 && g_uninit == 1;
-    std::printf(ok ? "0041c700_TEST PASS\n" : "0041c700_TEST FAIL\n");
-    return ok ? 0 : 1;
+    Make(0, 3, 0x10, true, 1); Run("three references, first", "", 2, 1); Run("second", "", 1, 1); Run("last", "u0 d0 B0 F0 ", 0, 0);
+    Make(0, 1, 0x10, true, 2); Run("texture held by another", "u0 F0 ", 0, 1);
+    Make(0, 1, 0x10, false, 5); Run("no texture", "u0 F0 ", 0, 5);
+    Make(0, 1, 0xEF, true, 1); Run("every other flag, not initialised", "d0 B0 F0 ", 0, 0);
+    Make(0, 1, 0, false, 5); Run("nothing to undo", "F0 ", 0, 5);
+    FrameData* none = 0; Make(0, 4, 0x10, true, 1); Function(&none); Want("no data", "", 4, 1); if (none) Fail("no data, pointer");
+    printf(g_fails ? "0041c700_TEST FAIL\n" : "0041c700_TEST PASS\n"); return g_fails ? 1 : 0;
 }

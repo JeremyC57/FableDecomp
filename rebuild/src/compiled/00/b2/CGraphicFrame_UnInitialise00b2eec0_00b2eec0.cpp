@@ -1,58 +1,12 @@
-// CGraphicFrame::UnInitialise_00b2eec0() -- drop this frame's reference to its shared frame data (+0): when the count reaches zero, delete the data (its inline destructor: Uninitialise when the initialised bit is set, the counted texture released) and clear the pointer
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2EEC0, length 96 bytes.
-// Callees: CGraphicFrameData::Uninitialise @ 0x009FCBA0, the count block's destroy (slot +4 with the object at +8 in ecx), operator delete @ 0x00BFE9BC twice (the block,
-// then the data). Shape: `dec dword ptr [esi] ; jne` on the shared count, the inlined destructor chain, the pointer cleared on both arms. One of three byte-identical copies (0x0041C150, 0x00A00B90, 0x00B2EEC0).
-#include "fable_compiler.h"
-void __cdecl operator delete(void* block);         // 0x00BFE9BC
-struct SCountBlock_00b2eec0 {
-    long  m_references;                            // +0x00
-    void (__fastcall* m_pfnDestroy)(void* object); // +0x04
-    void* m_pObject;                               // +0x08
-};
-struct CCountedPointer_00b2eec0 {                     // 8 bytes: the object and its count block
-    void*                 m_pObject;               // +0x00
-    SCountBlock_00b2eec0*    m_pCount;                // +0x04
-    FABLE_FORCEINLINE ~CCountedPointer_00b2eec0()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                operator delete(m_pCount);
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-class CGraphicFrameData { public:                   // the shared frame data: a reference count, flags, a counted texture
-    long                    m_references;          // +0x00
-    long                    m_4;
-    CCountedPointer_00b2eec0   m_texture;             // +0x08
-    unsigned char           _pad10[0xa];
-    unsigned char           m_flags;               // +0x1a (bit 4 = initialised)
-    FABLE_FORCEINLINE ~CGraphicFrameData()
-    {
-        if (m_flags & 0x10)
-            Uninitialise();
-    }
-public:
-    void Uninitialise();   // 0x009FCBA0
-};
-
-class CGraphicFrame { public:
-    CGraphicFrameData* m_pData;                // +0x00
-    void UnInitialise_00b2eec0();
-};
-
-void CGraphicFrame::UnInitialise_00b2eec0()
-{
-    CGraphicFrameData* data = m_pData;
-    if (data) {
-        if (--data->m_references == 0) {
-            data->~CGraphicFrameData();          // the inline destructor chain (a `delete` would go through the out-of-line deleting destructor)
-            operator delete(data);
-        }
-        m_pData = 0;
-    }
-}
+// std::_Destroy(CGraphicFrame*) -- STLport destroy of one element: ~CGraphicFrame, expanded
+// Leaf: ??$_Destroy@VCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00B2EEC0, 96 bytes, __fastcall; no caller and no stored address in Fable.exe.
+// Flags: /Gr
+// Name: the function of the STLport source for the element CGraphicFrame (the debug build used another library, so no PDB has it). It stands between the deleting destructor of CGraphicFrame
+//   0x00B2ED60 and std::__destroy_aux<CGraphicFrame*> 0x00B2EFB0; VC7.1 writes the three in this order for a vector of frames. It was named UnInitialise_00b2eec0 before.
+#define FABLE_RETAIL_CGRAPHICFRAME
+#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
+#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
+#include "engine/CGraphicFrame.h"
+#include "stlport/fable_containers.h"
+template void std::_Destroy<CGraphicFrame>(CGraphicFrame*);

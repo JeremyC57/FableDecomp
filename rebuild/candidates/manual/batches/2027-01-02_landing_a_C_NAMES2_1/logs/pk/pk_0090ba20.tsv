@@ -1,0 +1,13 @@
+# leaf ??1DatagrammPacket@LHNetworkLib@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?_Destroy@std@@YAXPAD0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@D@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@D@std@@QAEXPADI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_deallocate_block@?$_String_base@DV?$allocator@D@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_String_base@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1LAddress@LHNetworkLib@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??_GDatagrammPacket@LHNetworkLib@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	38	-	n	n	?DestroyPacket@?A0x7582015d@@YAXPAUDatagrammPacket@LHNetworkLib@@@Z

@@ -1,24 +1,16 @@
-// C2DVector::ToC2DCoordI() const -- float point to integer point by value
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C46ED0, length 37 bytes (one of three byte-identical copies: 0x004347D0, 0x00C46ED0, 0x00405F40).
-// Callee: __ftol2 @ 0x00BFEA70 (the CRT float->long conversion, called once per component).
-// The manifest label "C2DCoordI::operator+=" is rejected: `this` (ecx) holds two floats and the
-// stores go through the hidden result pointer at [esp+4], which is returned -- a by-value
-// C2DCoordI return (the user constructor forces the hidden-pointer return). Constructor
-// arguments are evaluated right to left (Y converted first, kept in edi, then X), and the
-// Y store precedes the X store.
-class C2DCoordI { public:
-    long X;     // +0x00
-    long Y;     // +0x04
-    C2DCoordI(long x, long y) : X(x), Y(y) {}
-};
+// C2DVector::ToC2DVectorI() const -- float point to integer point by value
+// Leaf: ?ToC2DVectorI@C2DVector@@QBE?AUC2DVectorI@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46ED0, 37 bytes, thiscall, hidden result pointer, `ret 4`; no caller and no stored address in Fable.exe.
+// Descriptive name: libpk is in no PDB. The function stands among the vector functions of libpk (0x00C46DC0 to 0x00C46F20) and is the opposite of C2DVectorI::ToC2DVectorF 0x00C620B0.
+//   It was named C2DVector::ToC2DCoordI before; that is 0x00405F40, in the object of the user profiles (FableWin.pdb).
+// Callee: __ftol2 0x00BFEA70, for Y first.
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DVECTOR_TOC2DVECTORI
+#define FABLE_RETAIL_C2DVECTORI_XY
+#include "engine/C2DVector.h"
+#include "libpk/CRegionVisitors.h"
 
-class C2DVector { public:
-    float X;    // +0x00
-    float Y;    // +0x04
-    C2DCoordI ToC2DCoordI() const;
-};
-
-C2DCoordI C2DVector::ToC2DCoordI() const
+C2DVectorI C2DVector::ToC2DVectorI() const
 {
-    return C2DCoordI((long)X, (long)Y);
+    return C2DVectorI((long)X, (long)Y);
 }

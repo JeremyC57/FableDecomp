@@ -1,0 +1,2 @@
+0042ebb6 no-home debt copy changed: ??0CRGBColour@@QAE@EEEE@Z
+0042ebb6 no-home debt copy changed: ?SetLoadFontGlyphsAsynchronously@CFontManager@@QAEX_N@Z

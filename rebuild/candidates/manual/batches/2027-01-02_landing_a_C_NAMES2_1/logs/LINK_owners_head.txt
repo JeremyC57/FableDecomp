@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+0041c0e0.obj : error LNK2005: "public: class CGraphicFrame & __thiscall CGraphicFrame::operator=(class CGraphicFrame const &)" (??4CGraphicFrame@@QAEAAV0@ABV0@@Z) already defined in 0041ac20.obj
+0041c260.obj : error LNK2005: "public: bool __thiscall CGraphicInfoFrame::GetFrame(class CGraphicFrame &,unsigned long,unsigned long)" (?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z) already defined in 0041ac20.obj
+0090ba20.obj : error LNK2005: "public: __thiscall CDualArrayRecord::~CDualArrayRecord(void)" (??1CDualArrayRecord@@QAE@XZ) already defined in 007f3de0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_NAMES2_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

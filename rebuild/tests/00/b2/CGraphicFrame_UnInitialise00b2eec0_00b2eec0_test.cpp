@@ -1,22 +1,46 @@
+// Behaviour test of 0x00B2EEC0, std::_Destroy(CGraphicFrame*), run on the row's own object.
+// Expected from the code of Fable.exe: one reference goes. The last one runs Uninitialise when the bit IsInitialised is set, lets the texture go (count down; at zero its destroy function,
+// then the block is freed) and frees the data. The pointer of the frame becomes 0 after that, also when others hold the data; its neighbours stay. A frame without data stays as it is.
 #include <cstdio>
-#include <cstdlib>
 #include <cstring>
-static char g_seq[64] = "";
-static void* g_freed[4]; static long g_nFreed = 0; static void FreeBlock(void* p) { g_freed[g_nFreed++] = p; std::strcat(g_seq, "f"); }
-static void* g_destroyed = 0; static void DestroyTexture(void* o) { g_destroyed = o; std::strcat(g_seq, "D"); }
-struct SCountBlock { long m_references; void (*m_pfnDestroy)(void*); void* m_pObject; };
-struct CCountedPointer { void* m_pObject; SCountBlock* m_pCount;
-    ~CCountedPointer() { if (m_pCount) { --m_pCount->m_references; if (m_pCount->m_references == 0) { m_pCount->m_pfnDestroy(m_pCount->m_pObject); FreeBlock(m_pCount); } } m_pObject = 0; m_pCount = 0; } };
-class CGraphicFrameData { public: long m_references; long m_4; CCountedPointer m_texture; unsigned char _pad10[0xa]; unsigned char m_flags;
-    void Uninitialise() { std::strcat(g_seq, "U"); } ~CGraphicFrameData() { if (m_flags & 0x10) Uninitialise(); } };
-class CGraphicFrame { public: CGraphicFrameData* m_pData;
-    void UnInitialise_00b2eec0() { CGraphicFrameData* data = m_pData; if (data) { if (--data->m_references == 0) { data->~CGraphicFrameData(); FreeBlock(data); } m_pData = 0; } } };
-
-int main() {
-    CGraphicFrameData d; SCountBlock c; int tex; std::memset(&d, 0, sizeof d); c.m_references = 1; c.m_pfnDestroy = DestroyTexture; c.m_pObject = &tex;
-    CGraphicFrame f; f.m_pData = &d; d.m_references = 2; d.m_flags = 0x10; d.m_texture.m_pObject = &tex; d.m_texture.m_pCount = &c;
-    f.UnInitialise_00b2eec0(); if (f.m_pData != 0 || d.m_references != 1 || g_seq[0] || g_nFreed != 0) { std::printf("00b2eec0_TEST FAIL\n"); return 1; }
-    f.m_pData = &d; f.UnInitialise_00b2eec0(); if (f.m_pData != 0 || d.m_references != 0 || std::strcmp(g_seq, "UDff") || g_destroyed != &tex || g_freed[0] != &c || g_freed[1] != &d || d.m_texture.m_pCount != 0) { std::printf("00b2eec0_TEST FAIL\n"); return 1; }
-    f.m_pData = 0; f.UnInitialise_00b2eec0(); if (g_nFreed != 2) { std::printf("00b2eec0_TEST FAIL\n"); return 1; }
-    std::printf("00b2eec0_TEST PASS\n"); return 0;
+#include <malloc.h>
+struct Block { unsigned long Count; void (__fastcall* Destroy)(void*); void* Texture; };
+#pragma pack(push, 1)
+struct FrameData { unsigned long References; void* Memory; void* Texture; Block* Info; unsigned short Sizes[5]; unsigned char Flags; };   // 0x1B bytes
+#pragma pack(pop)
+static int g_fails; static char g_log[400]; static int g_textures[2]; static Block g_blocks[2]; static FrameData g_data[2];
+static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
+static void __fastcall Destroy(void* texture) { Log(texture == &g_textures[0] ? "d0 " : texture == &g_textures[1] ? "d1 " : "d? "); }
+// the last reference goes: u = Uninitialise, d = the texture, B = its count block, F = the frame data; the number says which of the two. The data go back with both texture pointers 0.
+void __cdecl operator delete(void* p)
+{
+    for (int i = 0; i < 2; ++i) { if (p == &g_data[i]) { Log(g_data[i].Texture || g_data[i].Info || g_data[i].Sizes[0] != 0x5A5A ? "F-wrong " : i ? "F1 " : "F0 "); return; } if (p == &g_blocks[i]) { Log(i ? "B1 " : "B0 "); return; } }
+    Log("F? ");
+}
+extern "C" void __fastcall StubUninitialise(FrameData* data) { Log(data == &g_data[0] ? "u0 " : data == &g_data[1] ? "u1 " : "u? "); }
+#pragma comment(linker, "/alternatename:?Uninitialise@CGraphicFrameData@@QAEXXZ=@StubUninitialise@4")
+static void Make(int i, unsigned long references, unsigned char flags, bool block, unsigned long count)
+{
+    memset(&g_data[i], 0x5A, sizeof(FrameData)); g_data[i].References = references; g_data[i].Flags = flags; g_data[i].Texture = block ? &g_textures[i] : 0; g_data[i].Info = block ? &g_blocks[i] : 0;
+    g_blocks[i].Count = count; g_blocks[i].Destroy = Destroy; g_blocks[i].Texture = &g_textures[i]; g_log[0] = 0;
+}
+static void Fail(const char* what) { ++g_fails; printf("%s: log %s, references %lu %lu, blocks %lu %lu\n", what, g_log, g_data[0].References, g_data[1].References, g_blocks[0].Count, g_blocks[1].Count); }
+static void Want(const char* what, const char* log, unsigned long references, unsigned long count) { if (strcmp(g_log, log) || g_data[0].References != references || g_blocks[0].Count != count) Fail(what); }
+extern "C" void __fastcall Function(FrameData** frame);
+#pragma comment(linker, "/alternatename:@Function@4=??$_Destroy@VCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@@Z")
+static void Run(const char* what, const char* log, unsigned long references, unsigned long count)
+{
+    FrameData* frames[3] = { &g_data[1], &g_data[0], &g_data[1] }; g_log[0] = 0; g_data[1].References = 9;
+    char* level = (char*)_alloca(16); Function(&frames[1]); if (level - (char*)_alloca(16) != 16) Fail("the stack moved");
+    Want(what, log, references, count); if (frames[0] != &g_data[1] || frames[1] != 0 || frames[2] != &g_data[1] || g_data[1].References != 9) Fail(what);
+}
+int main()
+{
+    Make(0, 3, 0x10, true, 1); Run("three references, first", "", 2, 1); Run("second", "", 1, 1); Run("last", "u0 d0 B0 F0 ", 0, 0);
+    Make(0, 1, 0x10, true, 2); Run("texture held by another", "u0 F0 ", 0, 1);
+    Make(0, 1, 0x10, false, 5); Run("no texture", "u0 F0 ", 0, 5);
+    Make(0, 1, 0xEF, true, 1); Run("every other flag, not initialised", "d0 B0 F0 ", 0, 0);
+    Make(0, 1, 0, false, 5); Run("nothing to undo", "F0 ", 0, 5);
+    FrameData* none = 0; Make(0, 4, 0x10, true, 1); Function(&none); Want("no data", "", 4, 1); if (none) Fail("no data, pointer");
+    printf(g_fails ? "00b2eec0_TEST FAIL\n" : "00b2eec0_TEST PASS\n"); return g_fails ? 1 : 0;
 }

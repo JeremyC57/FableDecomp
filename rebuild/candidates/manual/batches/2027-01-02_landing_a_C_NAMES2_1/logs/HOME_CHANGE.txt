@@ -1,0 +1,5 @@
+HOME_CHANGE 0041c0e0 NODUPLICATES -> ANY, as measured (inline: in lib_graphic_frame.hpp by the lines of FableWin.pdb; MAY list, main 2027-01-02)
+HOME_CHANGE 0041c150 NODUPLICATES -> ANY, as measured (inline: lib_graphic_frame.hpp line 130 in FableWin.pdb; MAY list, main)
+HOME_CHANGE 007f3de0 NODUPLICATES -> ANY, as measured (written by the compiler in FableWin.pdb and here; MAY list, main 2027-01-02)
+HOME_CHANGE 0090ba20 NODUPLICATES -> ANY, as measured (inline: lserversocket.h lines 20 to 22 in FableWin.pdb; MAY list, main 2027-01-02)
+HOME_CHANGE 009a0880 NODUPLICATES -> ANY, as measured (inline by its place in Fable.exe, in the block of the inline functions of lib_char_string.obj; MAY list, main 2027-01-02)

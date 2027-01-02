@@ -138,8 +138,8 @@ public:
     float GetFloatTLX() const { return FrameData->GetFloatTLX(); }
     float GetFloatTLY() const { return FrameData->GetFloatTLY(); }
 #endif
-    // FableWin.pdb ?IsInitialised@CGraphicFrame@@QBE_NXZ, ?UnInitialise@CGraphicFrame@@QAEXXZ (retail COMDATs 0x0041C700 / 0x00A00B90 /
-    // 0x00B2EEC0) and ??4CGraphicFrame@@QAEABV0@ABV0@@Z (retail COMDAT 0x0041C0E0, no self test; expanded at 0x00B2D719..0x00B2D77B).
+    // FableWin.pdb ?IsInitialised@CGraphicFrame@@QBE_NXZ, ?UnInitialise@CGraphicFrame@@QAEXXZ (retail COMDAT 0x00A00B90; the same bytes at 0x0041C150
+    // ReleaseData, 0x0041C700 ~) and ??4CGraphicFrame@@QAEABV0@ABV0@@Z (retail COMDAT 0x0041C0E0, no self test; expanded at 0x00B2D719..0x00B2D77B).
     // FableWin.pdb ??0CGraphicFrame@@QAE@ABV0@@Z / ??1CGraphicFrame@@QAE@XZ: share with a reference; release (the vector element destructor
     // in the retail __destroy_aux 0x00B2EFB0: `if (data) { if (--count == 0) delete data; FrameData = 0; }`).
 #ifdef FABLE_RETAIL_PASS22_WATER_ORIGINAL_COPY_COLOUR_FORMALS
@@ -158,7 +158,7 @@ public:
     // one call) followed by the private ?ReleaseData@CGraphicFrame@@AAEXXZ (0x01D2D310, 15 / 38: the release below); plain VC7.1 /Od
     // of this text gives both sizes exactly (/opt/fable_lane/tools/fwsize.py). Same release semantics as the one-level body.
     // ReleaseData FABLE_FORCEINLINE as the destructor (owner 2026-11-01 helper rule): plain `inline` leaves it called out of line in
-    // RenderSunFlare / RenderOuterSky (graded 2026-11-12, session 3), while retail has no out-of-line ?ReleaseData@CGraphicFrame.
+    // RenderSunFlare / RenderOuterSky (graded 2026-11-12, session 3); retail's out-of-line copy 0x0041C150 has no caller.
     FABLE_FORCEINLINE ~CGraphicFrame() { ReleaseData(); }
 private:
     FABLE_FORCEINLINE void ReleaseData()
@@ -182,11 +182,11 @@ public:
     ~CGraphicFrame() { UnInitialise(); }
 #endif
     bool IsInitialised() const { return FrameData != 0; }
-    // UnInitialise / operator= as retail's uncalled COMDATs 0x00B2EEC0 / 0x0041C0E0: release through the data's Release (the zero store
+    // UnInitialise / operator= as retail's COMDATs 0x00A00B90 / 0x0041C0E0: release through the data's Release (the zero store
     // stays inside the null test; operator= has none, the pointer is overwritten), then share the other frame's data.
 #ifdef FABLE_RETAIL_CGRAPHICFRAME_UNINITIALISE_DECLARED
-    // Opt-in (row 0x009FE380 CFrameData::CFrameData, off by default): only declared, so that the object holds no copy of the body beside its homes
-    // 0x0041C150 / 0x0041C700 / 0x00A00B90. ?UnInitialise@CGraphicFrame@@QAEXXZ in Ego_r.pdb and FableWin.pdb.
+    // Opt-in (row 0x009FE380 CFrameData::CFrameData, off by default): only declared, so that the object holds no copy of the body beside its home
+    // 0x00A00B90. ?UnInitialise@CGraphicFrame@@QAEXXZ in Ego_r.pdb and FableWin.pdb.
     void UnInitialise();
 #else
     void UnInitialise()
@@ -296,7 +296,7 @@ public:
     // 0x009FF338 operator= release `dec [edi] ; jne`, 0x009FF3AE dtor release `dec [edi] ; cmp [edi],0`). VC7.1 will not auto-inline
     // a function that expands ~CGraphicFrameData (nor ??_G below the top level: `delete data` there stays `push 1 ; call ??_G`), so the
     // two release paths are FABLE_FORCEINLINE with the destructor and ::operator delete spelled out, as the landed
-    // ?UnInitialise@CGraphicFrame@@QAEXXZ (0x0041C700) does. Same-TU ResetTexture (0x009FE440) calls UnInitialise out of line.
+    // ??1CGraphicFrame@@QAE@XZ (0x0041C700) does. Same-TU ResetTexture (0x009FE440) calls UnInitialise out of line.
     CGraphicFrame() : FrameData(0) {}
     FABLE_FORCEINLINE ~CGraphicFrame() {
         CGraphicFrameData* data=FrameData;

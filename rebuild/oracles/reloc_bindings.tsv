@@ -47870,3 +47870,17 @@ __real@401921fb60000000	0124f2b8	00697f80
 ??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	0066c150	0066c150
 ?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ	00a7bf70	00a7bf70
 ?clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXXZ	00a7daf0	00a7daf0
+??4CGraphicFrame@@QAEABV0@ABV0@@Z	0041c0e0	0041c0e0
+?ReleaseData@CGraphicFrame@@AAEXXZ	0041c150	0041c150
+?Reset@?$CDefPointer@$$CBVCFrontEndDef@@@@QAEXPBVCFrontEndDef@@@Z	0042fc66	0042fc66
+?Reset@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXPBVCMeleeCombatAbilityDef@@@Z	00655230	00655230
+??$?0VCThing@@@?$CIntelligentPointer@VCThing@@@@QAE@AAV0@@Z	006a2ba0	006a2ba0
+??$?0VCThingAICreature@@@?$CIntelligentPointer@VCThingAICreature@@@@QAE@AAV0@@Z	006d4d10	006d4d10
+??1CLinearSpline@NBBBMaths@@QAE@XZ	007f3de0	007f3de0
+??1DatagrammPacket@LHNetworkLib@@QAE@XZ	0090ba20	0090ba20
+?SetString@CCharString@@IAEXPBDJ@Z	009a0880	009a0880
+??0CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ	00a2d050	00a2d050
+?push_back@?$CArray@VCLipSyncPhoneme@@@@QAEXABVCLipSyncPhoneme@@@Z	00a4ab10	00a4ab10
+??$_Destroy@VCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@@Z	00b2eec0	00b2eec0
+?ToC2DVectorI@C2DVector@@QBE?AUC2DVectorI@@XZ	00c46ed0	00c46ed0
+?Reset@?$CDefPointer@$$CBVCScriptDef@@@@QAEXPBVCScriptDef@@@Z	00cd23da	00cd23da

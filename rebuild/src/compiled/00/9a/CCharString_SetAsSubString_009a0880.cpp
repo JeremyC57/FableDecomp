@@ -1,41 +1,9 @@
-// CCharString::SetAsSubString(const char* text, long length) -- release the current block and, for a
-// non-empty text, allocate a block holding the first `length` characters.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009A0880, length 45 bytes (0x0099EF40 and 0x009A0880 are
-// byte-identical bodies: the same member compiled into two translation units).
-// Callees: CCharString::UnassignString @ 0x0099E9B0, CCharString::AllocStringData @ 0x0099EA60.
-// Same tail as the landed (const char*, long) constructor @ 0x0099EBF0.
-// CCharString model (Ego_r.pdb layout, byte-exact with retail): a 4-byte handle on a 17-byte shared
-// block. CBasicString<char> is {PData +0, StringLength +4, DataLength:31 +8, UseFastExtend:1 +0xc}
-// (13 bytes, packed) and CCharStringData appends the reference count NoRefs at +0xd.
-#pragma pack(push, 1)
-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
-    char*         PData;                        // +0x00
-    unsigned long StringLength;                 // +0x04
-    unsigned long DataLength : 31;              // +0x08 (the top bit is never touched)
-    bool          UseFastExtend : 1;            // +0x0c
-    CBasicStringChar(const char* text);         // 0x009A0590 (manifest: CCharString_InitFromCStr)
-    void Truncate(unsigned long length);        // 0x009A0080
-    void Insert(long position, const char* text); // 0x009A06B0
-    bool operator==(const char* text) const;    // 0x004115A0
-};
-class CCharStringData { public:                        // 17 bytes
-    CBasicStringChar Data;                      // +0x00
-    long             NoRefs;                    // +0x0d
-    CCharStringData(const char* text) : Data(text), NoRefs(1) { }
-};
-#pragma pack(pop)
-class CCharString {
-public:
-    CCharStringData* PStringData;               // +0x00
-    protected: void UnassignString(); public:                      // 0x0099E9B0
-    protected: CCharStringData* AllocStringData(const char* text, long length); public: // 0x0099EA60
-    void SetAsSubString(const char* text, long length);
-};
-
-void CCharString::SetAsSubString(const char* text, long length)
-{
-    if (PStringData != 0)
-        UnassignString();
-    if (text != 0 && *text != '\0')
-        PStringData = AllocStringData(text, length);
-}
+// CCharString::SetString(const char*, long) -- drop the old text and, for a text that is not empty, take a block with its first characters
+// Leaf: ?SetString@CCharString@@IAEXPBDJ@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009A0880, 45 bytes, thiscall, `ret 8`; no caller and no stored address in Fable.exe.
+// Name: FableWin.pdb, protected. SetAsSubString 0x0099EF40, whose name this address had before, is a call of it in FableWin.exe; VC7.1 expands the call, so the two have the same bytes.
+// Inline: the ordinary functions of lib_char_string.obj stand in one block, 0x0099E480 to 0x0099FB60, also those written behind SetString in the .cpp (UnassignString, AllocStringData).
+//   SetString stands behind that block, after the members of CBasicString<char> and the constructors of CCharStringData and before GFFloatToCharString 0x009A08B0, which is inline too.
+//   VC7.1 writes a model of the file in this order when SetString is inline. Callees: UnassignString 0x0099E9B0, AllocStringData 0x0099EA60.
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x0099EC70; it has no code of its own.
+#include "../src/compiled/00/99/CCharString_GetSubString_0099ec70.cpp"

@@ -1,0 +1,58 @@
+addr       parity           behav  name
+0041ac20   RELOCATION_MATCH PASS   GetDataFromDef
+0041c150   WARN STANDIN_LEAF ?ReleaseData@CGraphicFrame@@AAEXXZ (catalog CGraphicFrame::UnInitialise; names another function)
+0041c150   RELOCATION_MATCH PASS   UnInitialise
+0042fc66   MATCH            PASS   CIVCountedPointer_Attach_0042fc66
+006d4d10   WARN STANDIN_LEAF ??$?0VCThingAICreature@@@?$CIntelligentPointer@VCThingAICreature@@@@QAE@AAV0@@Z (catalog CIntelligentPointer<CThingAICreature>::CIntelligentPointer; names another function)
+006d4d10   RELOCATION_MATCH PASS   CIntelligentPointer
+009a0880   WARN STANDIN_LEAF ?SetString@CCharString@@IAEXPBDJ@Z (catalog CCharString::SetAsSubString; names another function)
+009a0880   RELOCATION_MATCH PASS   SetAsSubString
+00a4ab10   WARN STANDIN_LEAF ?push_back@?$CArray@VCLipSyncPhoneme@@@@QAEXABVCLipSyncPhoneme@@@Z (catalog std::vector<CLipSyncPhoneme>::push_back; names another function)
+00a4ab10   RELOCATION_MATCH PASS   push_back
+00cbeeb0   RELOCATION_MATCH PASS   ResetGlobalScriptDef
+
+WINS: 7
+  0041ac20 RELOCATION_MATCH NUISystem::CSprite::?GetDataFromDef@CSprite@NUISystem@@QAEXXZ
+  0041c150 RELOCATION_MATCH _global::?ReleaseData@CGraphicFrame@@AAEXXZ
+  0042fc66 MATCH _global::?Reset@?$CDefPointer@$$CBVCFrontEndDef@@@@QAEXPBVCFrontEndDef@@@Z
+  006d4d10 RELOCATION_MATCH CIntelligentPointer<CThingAICreature>::??$?0VCThingAICreature@@@?$CIntelligentPointer@VCThingAICreature@@@@QAE@AAV0@@Z
+  009a0880 RELOCATION_MATCH CCharString::?SetString@CCharString@@IAEXPBDJ@Z
+  00a4ab10 RELOCATION_MATCH std::vector<CLipSyncPhoneme>::?push_back@?$CArray@VCLipSyncPhoneme@@@@QAEXABVCLipSyncPhoneme@@@Z
+  00cbeeb0 RELOCATION_MATCH _global::?ResetGlobalScriptDef@@YIXXZ
+addr       parity           behav  name
+0041c090   RELOCATION_MATCH PASS   Release
+0041c700   RELOCATION_MATCH PASS   ~CGraphicFrame
+00655230   MATCH            PASS   CIVCountedPointer_Attach_00655230
+007f3de0   WARN STANDIN_LEAF ??1CLinearSpline@NBBBMaths@@QAE@XZ (catalog CDualArrayRecord::~CDualArrayRecord; names another function)
+007f3de0   RELOCATION_MATCH PASS   ~CDualArrayRecord
+009ff8d0   RELOCATION_MATCH PASS   GetFrame
+00b2eec0   RELOCATION_MATCH PASS   UnInitialise_00b2eec0
+00cd23da   MATCH            PASS   CIVCountedPointer_Attach_00cd23da
+
+WINS: 7
+  0041c090 RELOCATION_MATCH CGraphicFrameData::?Release@CGraphicFrameData@@QAEXXZ
+  0041c700 RELOCATION_MATCH CGraphicFrame::??1CGraphicFrame@@QAE@XZ
+  00655230 MATCH _global::?Reset@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXPBVCMeleeCombatAbilityDef@@@Z
+  007f3de0 RELOCATION_MATCH CDualArrayRecord::??1CLinearSpline@NBBBMaths@@QAE@XZ
+  009ff8d0 RELOCATION_MATCH CGraphicInfo::?GetFrame@CGraphicInfo@@QBE_NAAVCGraphicFrame@@KKK@Z
+  00b2eec0 RELOCATION_MATCH CGraphicFrame::??$_Destroy@VCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@@Z
+  00cd23da MATCH _global::?Reset@?$CDefPointer@$$CBVCScriptDef@@@@QAEXPBVCScriptDef@@@Z
+addr       parity           behav  name
+0041c0e0   RELOCATION_MATCH PASS   operator=
+0042ebb6   RELOCATION_MATCH PASS   Shutdown
+006a2ba0   WARN STANDIN_LEAF ??$?0VCThing@@@?$CIntelligentPointer@VCThing@@@@QAE@AAV0@@Z (catalog CIntelligentPointer<CThing>::CIntelligentPointer; names another function)
+006a2ba0   RELOCATION_MATCH PASS   CIntelligentPointer
+0090ba20   WARN STANDIN_LEAF ??1DatagrammPacket@LHNetworkLib@@QAE@XZ (catalog CDualArrayRecord::~CDualArrayRecord; names another function)
+0090ba20   RELOCATION_MATCH PASS   ~CDualArrayRecord
+00a2d050   WARN STANDIN_LEAF ??0CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ (catalog std::set<CCharString,std::less<CCharString>,std::allocator<CCharString> >::set; names another function)
+00a2d050   RELOCATION_MATCH PASS   set
+00c46ed0   WARN STANDIN_LEAF ?ToC2DVectorI@C2DVector@@QBE?AUC2DVectorI@@XZ (catalog C2DVector::ToC2DCoordI; names another function)
+00c46ed0   RELOCATION_MATCH PASS   ToC2DCoordI
+
+WINS: 6
+  0041c0e0 RELOCATION_MATCH CGraphicFrame::??4CGraphicFrame@@QAEABV0@ABV0@@Z
+  0042ebb6 RELOCATION_MATCH CNewFrontendGameComponent::?Shutdown@CNewFrontendGameComponent@@AAEXXZ
+  006a2ba0 RELOCATION_MATCH CIntelligentPointer<CThing>::??$?0VCThing@@@?$CIntelligentPointer@VCThing@@@@QAE@AAV0@@Z
+  0090ba20 RELOCATION_MATCH CDualArrayRecord::??1DatagrammPacket@LHNetworkLib@@QAE@XZ
+  00a2d050 RELOCATION_MATCH std::set<CCharString,std::less<CCharString>,std::allocator<CCharString> >::??0CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ
+  00c46ed0 RELOCATION_MATCH C2DVector::?ToC2DVectorI@C2DVector@@QBE?AUC2DVectorI@@XZ

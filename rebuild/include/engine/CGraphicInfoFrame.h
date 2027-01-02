@@ -96,7 +96,7 @@ FABLE_STATIC_ASSERT_AT(67, sizeof(CGraphicInfoFrame)==0x10);
 FABLE_STATIC_ASSERT_AT(68, sizeof(CGraphicInfoFrame::CFrameData)==0x44);
 inline bool CGraphicInfoFrame::IsLoaded() const { return !Data.IsNull() && Data->Frame.IsInitialised(); }
 inline long CGraphicInfoFrame::GetCurrentLoadedMipmapLevel() const { return !Data.IsNull() ? Data->CurrentMipmapLevel : -1; }
-// FableWin.pdb ?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z: no Ego_r.pdb copy and no retail out-of-line copy, expanded in its
+// FableWin.pdb ?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z: no Ego_r.pdb copy; the retail copy 0x0041C260 has no caller, expanded in its
 // callers (UpdateDiskCacheTexture 0x00B2D6DB..0x00B2D8A9 with flags 0x19) -- FABLE_FORCEINLINE per the owner's 2026-11-01 rule for
 // Lionhead header helpers (plain `inline` leaves it called: c1 188, score 142 at f 3.75). The body is the landed out-of-line sibling
 // CGraphicInfoFrame::GetTexture 0x00B66C10 with the frame copied instead of its texture: a reload (BeginLoading) of a finer level, the
@@ -169,7 +169,7 @@ public:
 #endif
 #ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
     // Retail opt-in (chunk 2031, rows 0x00B54E30 RenderSnow / 0x00B65A20 RenderOuterSky): FableWin.pdb
-    // ?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z (no Ego_r.pdb copy, no retail out-of-line copy; expanded in both rows).
+    // ?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z (no Ego_r.pdb copy; the retail copy 0x0041C260 has no caller; expanded in both rows).
     // The body is in engine/CGraphicInfo.h (it needs the complete CGraphicInfo / CGraphicDataBank).
     bool GetFrame(CGraphicFrame& frame, unsigned long mipmap_level, unsigned long flags) const;
 #endif

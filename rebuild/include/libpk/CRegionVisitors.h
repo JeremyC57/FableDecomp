@@ -11,6 +11,9 @@ struct C2DVectorI {
     long X;                                 // +0x00
     long Y;                                 // +0x04
     C2DVectorI() : X(0), Y(0) { }
+#ifdef FABLE_RETAIL_C2DVECTORI_XY        // opt-in (row 0x00C46ED0)
+    C2DVectorI(long x, long y) : X(x), Y(y) { }
+#endif
 #ifdef FABLE_RETAIL_C2DVECTORI_TOFLOAT   // opt-in (kit C_PKLISTS_3)
     C2DVectorF ToC2DVectorF();                                         // 0x00C620B0
 #endif

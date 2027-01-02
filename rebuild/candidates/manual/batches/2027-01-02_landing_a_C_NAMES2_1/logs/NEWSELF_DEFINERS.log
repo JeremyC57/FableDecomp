@@ -1,0 +1,18 @@
+orphan check: 14 symbols to census (--symbols)
+orphan check: 41176 landed candidate objects
+orphan check: preprocessor cache 45350 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 41176 hits (4175 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$?0VCThing@@@?$CIntelligentPointer@VCThing@@@@QAE@AAV0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$?0VCThingAICreature@@@?$CIntelligentPointer@VCThingAICreature@@@@QAE@AAV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Destroy@VCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??1CLinearSpline@NBBBMaths@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1DatagrammPacket@LHNetworkLib@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??4CGraphicFrame@@QAEABV0@ABV0@@Z: 36 landed objects define or reference it, 36 not cleared
+  ?ReleaseData@CGraphicFrame@@AAEXXZ: 22 landed objects define or reference it, 22 not cleared
+  ?Reset@?$CDefPointer@$$CBVCFrontEndDef@@@@QAEXPBVCFrontEndDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXPBVCMeleeCombatAbilityDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@?$CDefPointer@$$CBVCScriptDef@@@@QAEXPBVCScriptDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetString@CCharString@@IAEXPBDJ@Z: 4 landed objects define or reference it, 4 not cleared
+  ?ToC2DVectorI@C2DVector@@QBE?AUC2DVectorI@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$CArray@VCLipSyncPhoneme@@@@QAEXABVCLipSyncPhoneme@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,9 @@
+??0CRGBColour@@QAE@EEEE@Z
+?Release@?$CDefPointer@$$CBVCFrontEndDef@@@@QAEXXZ
+?SetLoadFontGlyphsAsynchronously@CFontManager@@QAEX_N@Z
+?begin@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAEPAVCDateAndTime@@XZ
+?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@XZ
+?clear@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAEXXZ
+?clear@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXXZ
+?end@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAEPAVCDateAndTime@@XZ
+?end@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@XZ

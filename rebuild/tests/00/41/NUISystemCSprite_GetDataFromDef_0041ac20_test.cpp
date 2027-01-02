@@ -1,429 +1,96 @@
-#include "fable_compiler.h"
+// Behaviour test of 0x0041AC20, NUISystem::CSprite::GetDataFromDef, run on the row's own object.
+// Expected from the code of Fable.exe: angle, width, height (cut off towards zero) and the sprite flag come from the definition; the graphic index comes from the first state of a definition
+// that is asked for again, or is 0 without states. With a graphic the size is taken from the bank (frame 0), its first frame is asked to load level 0 with flag 16, and the frame is
+// fetched with flag 1 and let go. Every counted pointer goes back: definition, bank, frame.
 #include <cstdio>
 #include <cstring>
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#define __cdecl
-#define __stdcall
-#define __declspec(x)
-typedef long long __int64;
-#endif
-// behaviour test: NUISystem::CSprite::GetDataFromDef: def fields copied (angle, truncated width/height, 2D flag), first graphic index read through a second counted def, frame size from the bank, frame streaming started (BeginLoading 0/0x10) and the frame fetched at mip 0 with forced loading (new frame data path, cached frame path with touch), no-graphic path, every count restored
-
-
-#include <stddef.h>
-#include <new>
-static int g_listRemove, g_listInsert, g_release, g_uninit, g_fdBegin, g_gifBegin, g_forced, g_destroy, g_ctor;
-static unsigned long g_beginMip, g_beginFlags, g_forcedFlags;
-static bool g_forcedResult;
-
-class CResourceList;
-class CResource { public:                                     // Ego_r.pdb, 0x1C bytes
-    virtual void v00() {}
-    virtual void Release();                            // slot 1: the CIVCountedPointer release on the last reference
-    unsigned long  RefCount;                           // +0x04 (CIVCountedPointer count)
-    CResourceList* ResourceList;                       // +0x08
-    CResource*     PrevResource;                       // +0x0c
-    CResource*     NextResource;                       // +0x10
-    unsigned long  ResourceSize;                       // +0x14
-    unsigned long  LastUsedFrame;                      // +0x18
-    void ListRemove();                                 // 0x009FBFB0
-    void ListInsert(CResource* prev, CResource* next); // 0x009FBF90
-    FABLE_FORCEINLINE void Touch();
-};
-class CResourceList { public:                                 // Ego_r.pdb, 0x3C bytes
-    unsigned long _pad00;
-    CResource     Head;                                // +0x04
-    unsigned long ResourceCount;                       // +0x20
-    long          AllocatedMemory;                     // +0x24
-    long          MaximumMemory;                       // +0x28
-    unsigned long CurrentFrame;                        // +0x2c
-};
-FABLE_FORCEINLINE void CResource::Touch()
+#include <malloc.h>
+static char g_log[600]; static int g_fails;
+static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
+static void Logn(const char* text, unsigned long a, unsigned long b) { char s[60]; sprintf(s, "%s%lu/%lu ", text, a, b); Log(s); }
+struct Def { void** Table; unsigned long Count; unsigned char Pad08[0x38]; unsigned char* First; unsigned char* Last; unsigned char* End; unsigned char Pad4c[0x0c]; float Height, Width; unsigned char Pad60[0x58]; float Angle; unsigned char PadBc[0x168]; long Flag; };
+struct FrameData { unsigned long References; void* Memory; void* Texture; void* Info; unsigned short Sizes[5]; unsigned char Flags; };
+struct Resource { void** Table; unsigned long Count; struct List* Owner; Resource* Previous; Resource* Next; unsigned long Size; unsigned long LastUsed; };
+struct List { unsigned long First; Resource Head; unsigned long Number; long Used, Limit; unsigned long CurrentFrame; };
+struct Loaded { Resource Base; FrameData* Frame; unsigned long Table1; Resource* Texture; unsigned long Table2; Resource* LoadingTexture; void* File[2]; signed char Current, Loading, Touched, Pad; unsigned long TouchedFrame; const void* Info; };
+struct InfoFrame { void* Table; unsigned long Number; Loaded* Data; struct Graphic* Owner; };
+struct Graphic { unsigned char Header[0x20]; void* Bank; long Index; InfoFrame* Frames; };
+struct Block { unsigned long Count; void (__fastcall* Destroy)(void*); void* Data; };
+struct Manager { unsigned char Pad[0x10]; void* Bank; Block* Info; };
+static Def g_defs[2]; static int g_asked; static unsigned char g_states[3 * 0x7c], g_other[0x7c]; static FrameData g_data; static Loaded g_old, g_new; static InfoFrame g_frames[2]; static Graphic g_graphics[3];
+static unsigned char g_bank[0x30c]; static Block g_block, g_textureBlock; static List g_list; static Resource g_texture, g_last; static Manager g_manager; static int g_forced; static unsigned char g_sprite[0x190]; static unsigned long g_width, g_height;
+static void __fastcall Bad(void*) { Log("wrong-slot "); }
+static void** __fastcall StubDef(void* self, int, void** result) { Def* d = &g_defs[g_asked != 0]; Log(self == g_sprite + 4 ? "def " : "def-wrong "); ++g_asked; ++d->Count; *result = d; return result; }
+static void __fastcall StubDelete(Def* d) { Logn("delete-def ", d == &g_defs[1], d->Count); }
+static unsigned long __fastcall StubWidth(void* self, int, unsigned long graphic, unsigned long frame) { Logn(self == g_bank ? "width " : "width-wrong ", graphic, frame); return g_width; }
+static unsigned long __fastcall StubHeight(void* self, int, unsigned long graphic, unsigned long frame) { Logn(self == g_bank ? "height " : "height-wrong ", graphic, frame); return g_height; }
+static void __fastcall StubDestroy(void* data) { Log(data == g_bank ? "destroy-bank " : data == &g_texture ? "destroy-texture " : "destroy-wrong "); }
+void* __cdecl operator new(unsigned int size) { Log(size == 0x44 ? "new " : "new-wrong "); return &g_new; }
+void __cdecl operator delete(void* p) { Log(p == &g_data ? g_data.Texture || g_data.Info ? "free-data-wrong " : "free-data " : p == &g_block ? "free-block " : p == &g_textureBlock ? "free-texture-block " : "free-wrong "); }
+extern "C" Manager* __fastcall StubInstance() { return &g_manager; }
+extern "C" void __fastcall StubLoadInfo(InfoFrame* f, int, unsigned long level, unsigned long flags) { Logn(f == &g_frames[0] ? "ask " : "ask-wrong ", level, flags); }
+extern "C" void __fastcall StubLoad(Loaded* d, int, unsigned long level, unsigned long flags) { Logn(d == &g_old ? "load-old " : d == &g_new ? "load-new " : "load-wrong ", level, flags); }
+extern "C" void* __fastcall StubMake(Loaded* d, int, const void* info) { Log(info == &g_frames[0] ? "make " : "make-wrong "); return d; }
+extern "C" bool __fastcall StubForced(InfoFrame* f, int, unsigned long flags) { Logn(f == &g_frames[0] ? "forced " : "forced-wrong ", 0, flags); if (g_forced & 1) f->Data->Frame = &g_data; return g_forced == 1 || g_forced == 2; }   // 3: a frame, but the load says no
+extern "C" void __fastcall StubUninitialise(FrameData* d) { Log(d == &g_data ? "uninitialise " : "uninitialise-wrong "); }
+static const char* Who(Resource* r) { return r == &g_texture ? "texture " : r == &g_old.Base ? "old " : "wrong "; }
+extern "C" void __fastcall StubRemove(Resource* r) { Log("remove-"); Log(Who(r)); }
+extern "C" void __fastcall StubInsert(Resource* r, int, Resource* previous, Resource* next) { Log(previous == &g_last && next == &g_list.Head ? "insert-" : "insert-wrong-"); Log(Who(r)); }
+#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=@StubInstance@0")
+#pragma comment(linker, "/alternatename:?BeginLoading@CGraphicInfoFrame@@QBEXKK@Z=@StubLoadInfo@16")
+#pragma comment(linker, "/alternatename:?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z=@StubLoad@16")
+#pragma comment(linker, "/alternatename:??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z=@StubMake@12")
+#pragma comment(linker, "/alternatename:?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z=@StubForced@12")
+#pragma comment(linker, "/alternatename:?Uninitialise@CGraphicFrameData@@QAEXXZ=@StubUninitialise@4")
+#pragma comment(linker, "/alternatename:?ListRemove@CResource@@AAEXXZ=@StubRemove@4")
+#pragma comment(linker, "/alternatename:?ListInsert@CResource@@AAEXPAV1@0@Z=@StubInsert@16")
+extern "C" void __fastcall Function(void* sprite);
+#pragma comment(linker, "/alternatename:@Function@4=?GetDataFromDef@CSprite@NUISystem@@QAEXXZ")
+static void* g_spriteTable[149]; static void* g_defTable[6]; static void* g_bankTable[25];
+static char g_want[600]; static void W(const char* text) { strcat(g_want, text); }
+static void Wn(const char* text, unsigned long a, unsigned long b) { char s[60]; sprintf(s, "%s%lu/%lu ", text, a, b); W(s); }
+// loaded: 0 no frame data, 1 a loaded frame, 2 frame data without a frame. texture: 0 none, 1 in no list, 2 touched already, 3 to be
+// touched. resource: 0 in no list, 1 to be touched, 2 touched already. block: references of the block of the texture; the data are not initialised when it has 2
+struct State { int states; unsigned long index; int loaded, forced; unsigned long held; int counted, texture, resource, current, touched, block; };
+static void Run(const State& s)
 {
-    if (ResourceList && LastUsedFrame != ResourceList->CurrentFrame) {
-        ListRemove();
-        ListInsert(ResourceList->Head.PrevResource, &ResourceList->Head);
-        LastUsedFrame = ResourceList->CurrentFrame;
+    int i; memset(g_sprite, 0x5A, sizeof g_sprite); *(void***)(g_sprite + 4) = g_spriteTable; memset(g_defs, 0, sizeof g_defs); g_asked = 0; g_log[0] = 0; g_forced = s.forced;
+    for (i = 0; i < 149; ++i) g_spriteTable[i] = (void*)Bad; g_spriteTable[108] = (void*)StubDef; for (i = 0; i < 6; ++i) g_defTable[i] = (void*)Bad; g_defTable[1] = (void*)StubDelete;
+    for (i = 0; i < 25; ++i) g_bankTable[i] = (void*)Bad; g_bankTable[21] = (void*)StubWidth; g_bankTable[22] = (void*)StubHeight;
+    for (i = 0; i < 2; ++i) { g_defs[i].Table = g_defTable; g_defs[i].Count = s.held; g_defs[i].Flag = 7 + i; g_defs[i].Angle = 1.5f + i; g_defs[i].Width = 32.9f + i; g_defs[i].Height = 16.7f + i; }
+    memset(g_states, 0x11, sizeof g_states); memset(g_other, 0x22, sizeof g_other); g_defs[0].First = g_defs[0].End = g_other; g_defs[0].Last = g_other + s.states * 0x7c; g_defs[1].First = g_states; g_defs[1].Last = g_states + 3 * 0x7c; *(unsigned long*)(g_states + 0x3c) = s.index;
+    memset(g_bank, 0, sizeof g_bank); *(void***)g_bank = g_bankTable; *(Graphic**)(g_bank + 0x1e0) = g_graphics; *(Graphic**)(g_bank + 0x1e4) = g_graphics + 3; *(Graphic**)(g_bank + 0x1e8) = g_graphics; *(unsigned long*)(g_bank + 0x194) = 33;
+    memset(g_graphics, 0, sizeof g_graphics); memset(g_frames, 0, sizeof g_frames); for (i = 0; i < 3; ++i) { g_graphics[i].Bank = g_bank; g_graphics[i].Frames = i == 2 ? g_frames : g_frames + 1; } g_frames[0].Owner = g_frames[1].Owner = &g_graphics[2];
+    memset(&g_list, 0, sizeof g_list); g_list.CurrentFrame = 70; g_list.Head.Previous = &g_last; memset(&g_texture, 0, sizeof g_texture); g_texture.Owner = s.texture > 1 ? &g_list : 0; g_texture.LastUsed = s.texture == 2 ? 70 : 69;
+    memset(&g_old, 0, sizeof g_old); memset(&g_new, 0, sizeof g_new); g_old.Base.Count = 1; g_old.Base.Owner = s.resource ? &g_list : 0; g_old.Base.LastUsed = s.resource == 2 ? 70 : 69; g_old.Texture = s.texture ? &g_texture : 0;
+    g_old.Frame = s.loaded == 1 ? &g_data : 0; g_old.Current = (signed char)s.current; g_old.Loading = 7; g_old.Touched = (signed char)s.touched; g_frames[0].Data = s.loaded ? &g_old : 0;
+    unsigned long data = s.held ? 4 : 0; memset(&g_data, 0, sizeof g_data); g_data.References = data; g_data.Flags = s.block == 2 ? 0xEF : 0x10; g_data.Texture = s.block ? &g_texture : 0; g_data.Info = s.block ? &g_textureBlock : 0;
+    g_textureBlock.Count = s.block; g_textureBlock.Destroy = StubDestroy; g_textureBlock.Data = &g_texture;
+    g_block.Count = s.held ? 1 : 0; g_block.Destroy = StubDestroy; g_block.Data = g_bank; g_manager.Bank = g_bank; g_manager.Info = s.counted ? &g_block : 0; memset(g_manager.Pad, 0x5A, 0x10);
+    bool given = false, graphic = s.states && s.index; const char* bank = s.held || !s.counted ? "" : "destroy-bank free-block "; g_want[0] = 0; W("def ");
+    if (s.states) { W("def "); if (!s.held) W("delete-def 1/0 "); }
+    if (graphic) {
+        Wn("width ", s.index, 0); W(bank); Wn("height ", s.index, 0); W(bank); W(bank); W("ask 0/16 ");
+        if (s.loaded == 1) { if (s.texture == 3) W("remove-texture insert-texture "); if (s.resource == 1) W("remove-old insert-old "); if (s.current) W("load-old 0/1 "); given = true; }
+        else { W(s.loaded ? "load-old 0/1 forced 0/1 " : "new make load-new 0/1 forced 0/1 "); given = s.forced == 1; }
+        if (given && !s.held) { if (s.block != 2) W("uninitialise "); if (s.block == 1) W("destroy-texture free-texture-block "); W("free-data "); }
     }
+    if (!s.held) W("delete-def 0/0 ");
+    char* level = (char*)_alloca(16); Function(g_sprite + 4); if (level - (char*)_alloca(16) != 16) Log("stack ");
+    unsigned char want[0x190]; memset(want, 0x5A, sizeof want); *(void***)(want + 4) = g_spriteTable; *(float*)(want + 4 + 0x164) = 1.5f; *(unsigned long*)(want + 4 + 0x168) = 32; *(unsigned long*)(want + 4 + 0x16c) = 16; *(long*)(want + 4 + 0x174) = 7; *(unsigned long*)(want + 4 + 0x178) = s.states ? s.index : 0;
+    if (graphic) { *(float*)(want + 4 + 0xcc) = (float)(double)g_width; *(float*)(want + 4 + 0xd0) = (float)(double)g_height; }
+    bool touch = graphic && s.loaded == 1, same = !memcmp(want, g_sprite, sizeof want);
+    bool good = !strcmp(g_log, g_want) && same && g_defs[0].Count == s.held && g_defs[1].Count == s.held && g_data.References == data && g_block.Count == (unsigned long)(s.held ? 1 : 0) && g_textureBlock.Count == (unsigned long)(s.block - (given && !s.held && s.block ? 1 : 0));
+    good = good && g_old.TouchedFrame == (unsigned long)(touch ? 33 : 0) && g_old.Touched == (touch ? 0 : s.touched) && g_old.Current == s.current && g_old.Loading == 7 && g_old.Base.Count == 1 && g_texture.LastUsed == (unsigned long)((touch && s.texture == 3) || s.texture == 2 ? 70 : 69) && g_old.Base.LastUsed == (unsigned long)((touch && s.resource == 1) || s.resource == 2 ? 70 : 69);
+    good = good && g_frames[0].Data == (s.loaded ? &g_old : graphic ? &g_new : 0) && g_frames[1].Data == 0;
+    if (!good && ++g_fails < 20) printf("states %d index %lu loaded %d forced %d held %lu counted %d texture %d resource %d current %d touched %d block %d:\n  %s\n  want %s, sprite %d\n", s.states, s.index, s.loaded, s.forced, s.held, s.counted, s.texture, s.resource, s.current, s.touched, s.block, g_log, g_want, same);
 }
-struct CCPInfo {
-    long RefCount;
-    void (__fastcall* DeleteFunc)(void*);
-    void* Data;
-};
-struct CTexturePointer {                               // CCountedPointer<CTexture>
-    void* Data;
-    CCPInfo* Info;
-    FABLE_FORCEINLINE ~CTexturePointer()
-    {
-        if (Info) {
-            --Info->RefCount;
-            if (Info->RefCount == 0) {
-                Info->DeleteFunc(Info->Data);
-                delete Info;
-            }
-        }
-        Data = 0;
-        Info = 0;
-    }
-};
-class CGraphicFrameData { public:                             // Ego_r.pdb, 27 bytes
-    unsigned long   ReferenceCount;                    // +0x00
-    void*           Data;                              // +0x04
-    CTexturePointer PTexture;                          // +0x08
-    unsigned short  TLX, TLY, Width, Height, Pitch;    // +0x10
-    unsigned char   Alpha : 1;                         // +0x1a
-    unsigned char   BooleanAlpha : 1;
-    unsigned char   UsesSurface : 1;
-    unsigned char   SectionOfTPage : 1;
-    unsigned char   IsInitialised : 1;
-    unsigned char   ScreenGraphic : 1;
-    void Uninitialise();                               // 0x009FCBA0
-    FABLE_FORCEINLINE ~CGraphicFrameData() { if (IsInitialised) Uninitialise(); }
-    FABLE_FORCEINLINE void DecRef()
-    {
-        if (--ReferenceCount == 0) {
-            this->~CGraphicFrameData();
-            operator delete(this);
-        }
-    }
-};
-class CGraphicFrame { public:                                 // intrusive pointer to CGraphicFrameData
-    CGraphicFrameData* FrameData;
-    CGraphicFrame() : FrameData(0) { }
-    FABLE_FORCEINLINE ~CGraphicFrame()
-    {
-        if (FrameData)
-            FrameData->DecRef();
-    }
-    FABLE_FORCEINLINE CGraphicFrame& operator=(const CGraphicFrame& other)
-    {
-        if (FrameData)
-            FrameData->DecRef();
-        FrameData = other.FrameData;
-        if (FrameData)
-            ++FrameData->ReferenceCount;
-        return *this;
-    }
-};
-class CManagedTexture { public:                               // Ego_r.pdb, 8 bytes
-    unsigned long _pad00;
-    CResource*    Data;                                // +0x04 CIVCountedPointer<CManagedTextureData>
-    FABLE_FORCEINLINE void Touch() { if (Data) Data->Touch(); }
-};
-class CGraphicInfoFrame;
-struct CFrameData : CResource {                        // Ego_r.pdb, 0x44 bytes
-    CGraphicFrame   Frame;                             // +0x1c
-    CManagedTexture ManagedTexture;                    // +0x20
-    CManagedTexture LoadingManagedTexture;             // +0x28
-    void*           FileData[2];                       // +0x30 CCountedPointer<CBankFileAsyncData>
-    signed char     CurrentMipmapLevel;                // +0x38
-    signed char     LoadingMipmapLevel;                // +0x39
-    signed char     TouchedMipmapLevel;                // +0x3a
-    unsigned long   TouchedFrame;                      // +0x3c
-    CGraphicInfoFrame* GraphicInfoFrame;               // +0x40
-    CFrameData(CGraphicInfoFrame* frame)
-    {
-        ++g_ctor;
-        RefCount = 1; ResourceList = 0; PrevResource = 0; NextResource = 0; ResourceSize = 0; LastUsedFrame = 0;
-        ManagedTexture.Data = 0; LoadingManagedTexture.Data = 0; FileData[0] = 0; FileData[1] = 0;
-        CurrentMipmapLevel = 3; LoadingMipmapLevel = 3; TouchedMipmapLevel = 3; TouchedFrame = 0;
-        GraphicInfoFrame = frame;
-    }
-    void BeginLoading(unsigned long mipmapLevel, unsigned long flags);   // 0x009FDE80
-    FABLE_FORCEINLINE void DecRef() { if (--RefCount == 0) Release(); }
-};
-class CGraphicDataBank;
-class CGraphicInfo { public:
-    unsigned char      _pad00[0x20];
-    CGraphicDataBank*  Bank;                           // +0x20
-    long               Index;                          // +0x24
-    CGraphicInfoFrame* Frames;                         // +0x28
-};
-struct CFrameDataPointer {                             // CIVCountedPointer<CFrameData>
-    CFrameData* P;
-    FABLE_FORCEINLINE CFrameDataPointer& operator=(CFrameData* p)
-    {
-        if (P) {
-            P->DecRef();
-            P = 0;
-        }
-        P = p;
-        return *this;
-    }
-    CFrameData* operator->() const { return P; }
-    operator bool() const { return P != 0; }
-};
-class CGraphicInfoFrame { public:                             // Ego_r.pdb, 16 bytes
-    unsigned long     _pad00;
-    unsigned short    FrameNum;                        // +0x04
-    signed char       SmallMipmapLevel;                // +0x06
-    CFrameDataPointer Data;                            // +0x08
-    CGraphicInfo*     GraphicInfo;                     // +0x0c
-    void BeginLoading(unsigned long mipmapLevel, unsigned long flags);   // 0x009FE620
-    bool InternalGetFrameForcedLoading(unsigned long flags);   // 0x009FF6B0
-    FABLE_FORCEINLINE bool GetFrame(CGraphicFrame& out, unsigned long mipmapLevel, unsigned long flags);
-};
-struct CGraphicInfoArray {
-    CGraphicInfo* _M_start; CGraphicInfo* _M_finish; CGraphicInfo* _M_end_of_storage;
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    CGraphicInfo& operator[](unsigned int n) { return *(_M_start + n); }
-};
-class CGraphicDataBank { public:
-    virtual void v00() {}
-    virtual void v01() {} virtual void v02() {} virtual void v03() {} virtual void v04() {} virtual void v05() {} virtual void v06() {} virtual void v07() {} virtual void v08() {}
-    virtual void v09() {} virtual void v10() {} virtual void v11() {} virtual void v12() {} virtual void v13() {} virtual void v14() {} virtual void v15() {} virtual void v16() {}
-    virtual void v17() {} virtual void v18() {} virtual void v19() {} virtual void v20() {}
-    virtual unsigned long GetGraphicFrameWidth(unsigned long index, unsigned long frame) const;    // slot 21 (+0x54)
-    virtual unsigned long GetGraphicFrameHeight(unsigned long index, unsigned long frame) const;   // slot 22 (+0x58)
-    unsigned char _pad004[0x194 - 0x04];
-    unsigned long CurrentFrame;                        // +0x194
-    unsigned char _pad198[0x1e0 - 0x198];
-    CGraphicInfoArray GraphicList;                     // +0x1e0 (CArray<CGraphicInfo>: STLport vector)
-    FABLE_FORCEINLINE CGraphicInfo* GetGraphicInfo(unsigned long index) { return index < GraphicList.size() ? &GraphicList[index] : 0; }
-    FABLE_FORCEINLINE CGraphicInfoFrame* GetGraphicFrames(unsigned long index) { return GetGraphicInfo(index) ? GetGraphicInfo(index)->Frames : 0; }
-};
-FABLE_FORCEINLINE bool CGraphicInfoFrame::GetFrame(CGraphicFrame& out, unsigned long mipmapLevel, unsigned long flags)
-{
-    if (Data) {
-        if (Data->Frame.FrameData) {
-            if (!(flags & 8)) {
-                if (Data->TouchedFrame != GraphicInfo->Bank->CurrentFrame || mipmapLevel <= (unsigned long)Data->TouchedMipmapLevel) {
-                    Data->TouchedFrame = GraphicInfo->Bank->CurrentFrame;
-                    Data->ManagedTexture.Touch();
-                    if (mipmapLevel <= (unsigned long)Data->CurrentMipmapLevel)
-                        Data->Touch();
-                    if ((unsigned long)Data->TouchedMipmapLevel > mipmapLevel)
-                        Data->TouchedMipmapLevel = (signed char)mipmapLevel;
-                }
-            }
-            if (mipmapLevel < (unsigned long)Data->CurrentMipmapLevel) {
-                Data->BeginLoading(mipmapLevel, flags);
-                if (!(flags & 0x10) || !Data->FileData[0]) {
-                    out = Data->Frame;
-                    return true;
-                }
-            } else {
-                out = Data->Frame;
-                return true;
-            }
-        }
-        Data->BeginLoading(mipmapLevel, flags);
-    } else {
-        if (flags & 4)
-            return false;
-        Data = new CFrameData(this);
-        Data->BeginLoading(mipmapLevel, flags);
-    }
-    if (!(flags & 1) || !InternalGetFrameForcedLoading(flags))
-        return false;
-    out = Data->Frame;
-    return true;
-}
-
-struct CSpriteGraphicsInfo {
-    unsigned long RefCount;
-    void (__fastcall* DeleteFunc)(void*);
-    void* Data;
-};
-struct CSpriteGraphicsPointer {
-    CGraphicDataBank* Data; CSpriteGraphicsInfo* Info;
-    CSpriteGraphicsPointer(const CSpriteGraphicsPointer& p) : Data(p.Data), Info(p.Info) { if (Info) ++Info->RefCount; }
-    ~CSpriteGraphicsPointer() { if (Info && --Info->RefCount == 0) { Info->DeleteFunc(Info->Data); ::operator delete(Info); } }
-    CGraphicDataBank* operator->() const { return Data; }
-};
-namespace NUISystem { class CManager { public:
-    unsigned char Base[0x10];
-    CSpriteGraphicsPointer PGraphicsBank;
-    static CManager* __fastcall GetInstance();   // 0x0041E5F2
-    CSpriteGraphicsPointer GetGraphicsBank() const { return PGraphicsBank; }
-}; }
-
-namespace NUISystem {
-struct CSpriteGraphicDef {                             // 124 bytes (descriptive)
-    unsigned char _pad00[0x3c];
-    unsigned long GraphicIndex;                        // +0x3c
-    unsigned char _pad40[0x7c - 0x40];
-};
-struct CDefVirtual {
-    virtual void v00() {}                                // slot 0 (the deleting dtor)
-    virtual void Destroy();                            // slot 1 (+4)
-};
-struct CRefCounted {
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-struct CSpriteDef : CDefVirtual, CRefCounted {
-    unsigned char      _def008[0x40 - 0x08];
-    CSpriteGraphicDef* GraphicsStart;                  // +0x40 (STLport vector)
-    CSpriteGraphicDef* GraphicsFinish;                 // +0x44
-    CSpriteGraphicDef* GraphicsEnd;                    // +0x48
-    unsigned char      _def04c[0x58 - 0x4c];
-    float              HeightValue;                    // +0x58
-    float              WidthValue;                     // +0x5c
-    unsigned char      _def060[0xb8 - 0x60];
-    float              Angle;                          // +0xb8
-    unsigned char      _def0bc[0x224 - 0xbc];
-    long               Sprite2DFlag;                   // +0x224
-    long GraphicCount() const { return GraphicsFinish - GraphicsStart; }
-    void ReleaseTemporary()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-struct CDefPointer {
-    CSpriteDef* m_p;
-    CDefPointer() : m_p(0) { }
-    CDefPointer(const CDefPointer& o) : m_p(o.m_p) { if (m_p) ++m_p->m_count; }
-    ~CDefPointer()
-    {
-        if (m_p)
-            m_p->ReleaseTemporary();
-    }
-    CSpriteDef* operator->() const { return m_p; }
-};
-class CComponent { public:
-    virtual void v000() {} virtual void v001() {} virtual void v002() {} virtual void v003() {} virtual void v004() {} virtual void v005() {} virtual void v006() {} virtual void v007() {}
-    virtual void v008() {} virtual void v009() {} virtual void v010() {} virtual void v011() {} virtual void v012() {} virtual void v013() {} virtual void v014() {} virtual void v015() {}
-    virtual void v016() {} virtual void v017() {} virtual void v018() {} virtual void v019() {} virtual void v020() {} virtual void v021() {} virtual void v022() {} virtual void v023() {}
-    virtual void v024() {} virtual void v025() {} virtual void v026() {} virtual void v027() {} virtual void v028() {} virtual void v029() {} virtual void v030() {} virtual void v031() {}
-    virtual void v032() {} virtual void v033() {} virtual void v034() {} virtual void v035() {} virtual void v036() {} virtual void v037() {} virtual void v038() {} virtual void v039() {}
-    virtual void v040() {} virtual void v041() {} virtual void v042() {} virtual void v043() {} virtual void v044() {} virtual void v045() {} virtual void v046() {} virtual void v047() {}
-    virtual void v048() {} virtual void v049() {} virtual void v050() {} virtual void v051() {} virtual void v052() {} virtual void v053() {} virtual void v054() {} virtual void v055() {}
-    virtual void v056() {} virtual void v057() {} virtual void v058() {} virtual void v059() {} virtual void v060() {} virtual void v061() {} virtual void v062() {} virtual void v063() {}
-    virtual void v064() {} virtual void v065() {} virtual void v066() {} virtual void v067() {} virtual void v068() {} virtual void v069() {} virtual void v070() {} virtual void v071() {}
-    virtual void v072() {} virtual void v073() {} virtual void v074() {} virtual void v075() {} virtual void v076() {} virtual void v077() {} virtual void v078() {} virtual void v079() {}
-    virtual void v080() {} virtual void v081() {} virtual void v082() {} virtual void v083() {} virtual void v084() {} virtual void v085() {} virtual void v086() {} virtual void v087() {}
-    virtual void v088() {} virtual void v089() {} virtual void v090() {} virtual void v091() {} virtual void v092() {} virtual void v093() {} virtual void v094() {} virtual void v095() {}
-    virtual void v096() {} virtual void v097() {} virtual void v098() {} virtual void v099() {} virtual void v100() {} virtual void v101() {} virtual void v102() {} virtual void v103() {}
-    virtual void v104() {} virtual void v105() {} virtual void v106() {} virtual void v107() {}
-    virtual CDefPointer GetDef();                       // slot 108 (+0x1B0)
-    unsigned char _pad004[0xcc - 0x04];
-    float SizeX, SizeY;                                 // +0xcc
-};
-class CSprite : public CComponent { public:
-    unsigned char _pad0d4[0x164 - 0xd4];
-    float         Angle;                                // +0x164
-    unsigned long Width;                                // +0x168
-    unsigned long Height;                               // +0x16c
-    unsigned char NoRenderNextFrame;                    // +0x170
-    long          Sprite2DFlag;                         // +0x174
-    unsigned long GraphicIndex;                         // +0x178
-    unsigned long GetFirstGraphicIndex() { return GetDef()->GraphicsStart[0].GraphicIndex; }
-    void GetDataFromDef();
-};
-
-void CSprite::GetDataFromDef()
-{
-    CDefPointer def = GetDef();
-    Angle = def->Angle;
-    Width = (unsigned long)def->WidthValue;
-    Height = (unsigned long)def->HeightValue;
-    Sprite2DFlag = def->Sprite2DFlag;
-    if (def->GraphicCount())
-        GraphicIndex = GetFirstGraphicIndex();
-    else
-        GraphicIndex = 0;
-    if (GraphicIndex > 0) {
-        SizeX = (float)CManager::GetInstance()->GetGraphicsBank()->GetGraphicFrameWidth(GraphicIndex, 0);
-        SizeY = (float)CManager::GetInstance()->GetGraphicsBank()->GetGraphicFrameHeight(GraphicIndex, 0);
-        CGraphicInfoFrame* frames = CManager::GetInstance()->GetGraphicsBank()->GetGraphicFrames(GraphicIndex);
-        frames->BeginLoading(0, 0x10);
-        CGraphicFrame frame;
-        frames->GetFrame(frame, 0, 1);
-    }
-}
-}
-
-void CResource::Release() { ++g_release; }
-void CResource::ListRemove() { ++g_listRemove; }
-void CResource::ListInsert(CResource*, CResource*) { ++g_listInsert; }
-void CGraphicFrameData::Uninitialise() { ++g_uninit; }
-void CFrameData::BeginLoading(unsigned long, unsigned long) { ++g_fdBegin; }
-void CGraphicInfoFrame::BeginLoading(unsigned long m, unsigned long f) { ++g_gifBegin; g_beginMip = m; g_beginFlags = f; }
-bool CGraphicInfoFrame::InternalGetFrameForcedLoading(unsigned long f) { ++g_forced; g_forcedFlags = f; return g_forcedResult; }
-unsigned long CGraphicDataBank::GetGraphicFrameWidth(unsigned long i, unsigned long f) const { return 10 * i + 3 + f; }
-unsigned long CGraphicDataBank::GetGraphicFrameHeight(unsigned long i, unsigned long f) const { return 20 * i + 5 + f; }
-static void* g_viewStore[16];
-NUISystem::CManager* __fastcall NUISystem::CManager::GetInstance() { return (NUISystem::CManager*)g_viewStore; }
-static NUISystem::CSpriteDef* g_def;
-void NUISystem::CDefVirtual::Destroy() { ++g_destroy; }
-NUISystem::CDefPointer NUISystem::CComponent::GetDef() { CDefPointer p; p.m_p = g_def; if (g_def) ++g_def->m_count; return p; }
-
-static int fails;
-#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); ++fails; } } while (0)
-static void reset() { g_listRemove = g_listInsert = g_release = g_uninit = g_fdBegin = g_gifBegin = g_forced = g_destroy = g_ctor = 0; g_beginMip = g_beginFlags = g_forcedFlags = 99; }
-
 int main()
 {
-    static CGraphicDataBank bank;
-    static CGraphicInfo infos[3];
-    static CGraphicInfoFrame gif;
-    memset(infos, 0, sizeof(infos));
-    memset(&gif, 0, sizeof(gif));
-    bank.CurrentFrame = 77;
-    bank.GraphicList._M_start = infos; bank.GraphicList._M_finish = infos + 3; bank.GraphicList._M_end_of_storage = infos + 3;
-    infos[2].Bank = &bank; infos[2].Index = 2; infos[2].Frames = &gif;
-    gif.GraphicInfo = &infos[2];
-    static CSpriteGraphicsInfo info;
-    info.RefCount = 1; info.DeleteFunc = 0; info.Data = 0;
-    NUISystem::CManager* view = NUISystem::CManager::GetInstance();
-    view->PGraphicsBank.Data = &bank; view->PGraphicsBank.Info = &info;
-
-    static NUISystem::CSpriteGraphicDef gdefs[2];
-    memset(gdefs, 0, sizeof(gdefs));
-    gdefs[0].GraphicIndex = 2; gdefs[1].GraphicIndex = 1;
-    NUISystem::CSpriteDef def;
-    def.m_count = 1;
-    def.GraphicsStart = gdefs; def.GraphicsFinish = gdefs + 2; def.GraphicsEnd = gdefs + 2;
-    def.HeightValue = 16.7f; def.WidthValue = 32.9f; def.Angle = 1.5f; def.Sprite2DFlag = 7;
-    g_def = &def;
-
-    // 1: no frame data yet -> new CFrameData, BeginLoading, forced load fails, nothing fetched
-    NUISystem::CSprite s;
-    s.SizeX = -1.0f; s.SizeY = -1.0f; s.GraphicIndex = 99;
-    reset(); g_forcedResult = false;
-    s.GetDataFromDef();
-    CHECK(s.Angle == 1.5f); CHECK(s.Width == 32); CHECK(s.Height == 16); CHECK(s.Sprite2DFlag == 7);
-    CHECK(s.GraphicIndex == 2);
-    CHECK(s.SizeX == 23.0f); CHECK(s.SizeY == 45.0f);
-    CHECK(g_gifBegin == 1 && g_beginMip == 0 && g_beginFlags == 0x10);
-    CHECK(g_ctor == 1); CHECK(g_fdBegin == 1); CHECK(g_forced == 1 && g_forcedFlags == 1);
-    CHECK(gif.Data.P != 0 && gif.Data.P->GraphicInfoFrame == &gif);
-    CHECK(def.m_count == 1); CHECK(g_destroy == 0); CHECK(info.RefCount == 1);
-
-    // 2: cached frame at mip 0 -> touch (bank frame, resource list), frame copied and dropped
-    static CResourceList list;
-    list.CurrentFrame = 5;
-    static CGraphicFrameData gfd;
-    memset(&gfd, 0, sizeof(gfd));
-    gfd.ReferenceCount = 1;
-    CFrameData* fd = gif.Data.P;
-    fd->Frame.FrameData = &gfd;
-    fd->CurrentMipmapLevel = 0; fd->TouchedMipmapLevel = 2; fd->TouchedFrame = 1;
-    fd->ResourceList = &list; fd->LastUsedFrame = 3;
-    reset();
-    s.GetDataFromDef();
-    CHECK(g_gifBegin == 1); CHECK(g_ctor == 0); CHECK(g_fdBegin == 0); CHECK(g_forced == 0);
-    CHECK(fd->TouchedFrame == 77); CHECK(fd->TouchedMipmapLevel == 0);
-    CHECK(g_listRemove == 1 && g_listInsert == 1); CHECK(fd->LastUsedFrame == 5);
-    CHECK(gfd.ReferenceCount == 1); CHECK(g_uninit == 0);
-    CHECK(gif.Data.P == fd);
-    CHECK(def.m_count == 1); CHECK(info.RefCount == 1);
-
-    // 3: no graphics -> index 0, size untouched, no streaming
-    def.GraphicsFinish = gdefs;
-    s.SizeX = -2.0f; s.SizeY = -3.0f;
-    reset();
-    s.GetDataFromDef();
-    CHECK(s.GraphicIndex == 0); CHECK(s.SizeX == -2.0f && s.SizeY == -3.0f);
-    CHECK(g_gifBegin == 0); CHECK(def.m_count == 1); CHECK(g_destroy == 0);
-
-    if (fails == 0) printf("0041ac20_TEST PASS\n");
-    return fails;
+    int n = 0; static const int levels[3] = { -1, 0, 2 }; State s;
+    for (s.held = 0; s.held < 3; s.held += 2) for (s.states = 0; s.states < 3; ++s.states) for (s.index = 0; s.index < 3; s.index += 2) for (s.loaded = 0; s.loaded < 3; ++s.loaded) for (s.forced = 0; s.forced < 4; ++s.forced) for (s.block = 0; s.block < 3; ++s.block) for (int k = 0; k < 36; ++k, ++n) {
+        s.texture = k % 4; s.resource = k / 4 % 3; s.current = levels[k / 12]; s.touched = levels[(k + n / 36) % 3]; s.counted = (k + n / 108) % 2; g_width = n % 5 ? 23 : 3000000000ul; g_height = n % 7 ? 45 : 4000000000ul; Run(s);
+    }
+    if (n != 2 * 3 * 2 * 3 * 4 * 3 * 36) { ++g_fails; printf("number of cases %d\n", n); }
+    printf(g_fails ? "0041ac20_TEST FAIL\n" : "0041ac20_TEST PASS\n"); return g_fails ? 1 : 0;
 }

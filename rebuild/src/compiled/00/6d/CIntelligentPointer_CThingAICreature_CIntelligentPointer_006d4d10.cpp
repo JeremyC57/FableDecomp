@@ -1,19 +1,13 @@
-// CIntelligentPointer<CThingAICreature>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
-// Leaf: ??0?$CIntelligentPointer@
-// Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/6d/CIntelligentPointer_CIntelligentPointer_006d4d10.cpp: the constructor stores vtable 0x0123E7E0, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@VCThingAICreature@@@@` = CIntelligentPointer<CThingAICreature>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
-// Retail: Fable.exe (TLC, VC7.1) @ 0x006D4D10, 37 bytes.
-#include <stddef.h>
-class CBaseObject;
+// CIntelligentPointer<CThingAICreature>::CIntelligentPointer(CIntelligentPointer<CThingAICreature>&) -- the constructor from a pointer that is not const: base constructor, own vtable, then the item of the source
+// Leaf: ??$?0VCThingAICreature@@@?$CIntelligentPointer@VCThingAICreature@@@@QAE@AAV0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006D4D10, 37 bytes, thiscall, returns this, `ret 4`; no caller and no stored address in Fable.exe.
+// Name: Ego_r.pdb and FableWin.pdb have this template constructor beside the copy constructor. Both give the same bytes; the copy constructor is 0x0050F410, which has callers.
+//   It was named as the copy constructor before.
+//   The pointer-owner switch gives the copy of the deleting destructor the size code of 0x004D6931; the constructor itself is speed code, aligned to 16.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_POINTEE_OPAQUE
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
+#include "engine/CIntelligentPointer.h"
 class CThingAICreature;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();                                  // this instantiation's own vtable
-    CIntelligentPointer(const CIntelligentPointer<T>& other);
-};
-template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-template class CIntelligentPointer<CThingAICreature>;
+template CIntelligentPointer<CThingAICreature>::CIntelligentPointer(CIntelligentPointer<CThingAICreature>&);
