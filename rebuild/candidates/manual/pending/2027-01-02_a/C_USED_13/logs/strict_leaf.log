@@ -1,0 +1,36 @@
+005f4c8f   RELOCATION_MATCH PASS   GetExpressionsListUIComponent
+00744fb0   RELOCATION_MATCH PASS   UpdateHearing
+00749810   RELOCATION_MATCH PASS   CTCNoise
+00749880   RELOCATION_MATCH PASS   SetCreator
+00749a50   RELOCATION_MATCH PASS   `scalar deleting dtor'
+00f29530   RELOCATION_MATCH PASS   ~CScriptDef
+005f519f   WARN RELOC_NAME: ??0?$_List_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@@Z -> 005f8944 labelled 'StdList_Construct_005f8944'
+005f519f   RELOCATION_MATCH PASS   ConstructScreen
+00749a70   RELOCATION_MATCH PASS   ~CTCNoise
+006a81f0   RELOCATION_MATCH PASS   operator()
+007461c0   RELOCATION_MATCH PASS   GetPBestLeafThing
+00749860   RELOCATION_MATCH PASS   FrameUpdate
+007498e0   RELOCATION_MATCH PASS   OnCreate
+00d259a0   RELOCATION_MATCH PASS   OnPredicateFail
+00f2d6e0   RELOCATION_MATCH PASS   Transfer
+00e1da20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00521240   WARN SHARED_HEADER_AVAILABLE CASuspendableProcess (engine/CASuspendableProcess.h)
+00521240   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00521240   WARN SHARED_HEADER_AVAILABLE CLevelLoader (engine/CLevelLoader.h)
+00521240   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+00521240   RELOCATION_MATCH PASS   LoadEntitiesBinary
+0056f497   RELOCATION_MATCH PASS   ProcessInventoryInputLeft
+0056f4b0   RELOCATION_MATCH PASS   ProcessButtonYReleased
+0075bc40   RELOCATION_MATCH PASS   allocator<CThing *>>, CFilter_Bind2<CThingFilter_IsNot, CThingFilter_CanCollideWithThing>>
+009945e0   RELOCATION_MATCH PASS   ReadColour
+00e1a800   RELOCATION_MATCH PASS   CQ_WizardBattleScript
+00d259a0   RELOCATION_MATCH PASS   OnPredicateFail
+0056f03d   MATCH            PASS   ResetExperienceSpendValues
+0056f4a1   RELOCATION_MATCH PASS   ProcessInventoryInputRight
+00749a70   RELOCATION_MATCH PASS   ~CTCNoise
+00971530   RELOCATION_MATCH PASS   allocator<CThing *>>, CFilter_Bind2<CThingFilter_CanBeUsedAsCover, CThingFilter_MakesLineWithPosInDirectionOfLine>>
+00d258c0   RELOCATION_MATCH PASS   SetDragonState
+00e1da40   WARN SHARED_HEADER_AVAILABLE CQ_WizardBattleScript (engine/CQ_WizardBattleScript.h)
+00e1da40   RELOCATION_MATCH PASS   ~CQ_WizardBattleScript
+00e1da20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+strict leaf + headers: 29 / 29 MATCH or RELOCATION_MATCH with PASS

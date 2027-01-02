@@ -1,0 +1,4 @@
+lines now 47869 before 47869 deletes 0
+orphan_check rc 0
+orphan check: 0 symbols lose their last address
+symbol	row	use	verdict

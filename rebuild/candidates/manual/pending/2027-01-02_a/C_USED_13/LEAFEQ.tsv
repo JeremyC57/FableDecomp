@@ -1,0 +1,20 @@
+address	head_leaf	new_leaf	map_old	map_new
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputStream@@JJABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@PAVCASuspendableProcess@@JAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@4@@Z	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputStream@@JJABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@PAVCASuspendableProcess@@JAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@4@@Z
+0056f03d	?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ	?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ
+0056f497	?ProcessInventoryInputLeft@CTCInventoryExperience@@UAEXXZ	?ProcessInventoryInputLeft@CTCInventoryExperience@@UAEXXZ
+0056f4a1	?ProcessInventoryInputRight@CTCInventoryExperience@@UAEXXZ	?ProcessInventoryInputRight@CTCInventoryExperience@@UAEXXZ
+0056f4b0	?ProcessButtonYReleased@CTCInventoryExperience@@UAEXXZ	?ProcessButtonYReleased@CTCInventoryExperience@@UAEXXZ
+005f4c8f	?GetExpressionsListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z	?GetExpressionsListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z
+00749810	??0CTCNoise@@QAE@AAVCThing@@@Z	??0CTCNoise@@QAE@AAVCThing@@@Z
+00749a50	??_GCTCNoise@@UAEPAXI@Z	??_GCTCNoise@@UAEPAXI@Z
+00749a70	??1CTCNoise@@UAE@XZ	??1CTCNoise@@UAE@XZ
+0075bc40	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_CanCollideWithThing@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_CanCollideWithThing@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_CanCollideWithThing@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_CanCollideWithThing@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+00971530	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_CanBeUsedAsCover@@VCThingFilter_MakesLineWithPosInDirectionOfLine@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_CanBeUsedAsCover@@VCThingFilter_MakesLineWithPosInDirectionOfLine@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_CanBeUsedAsCover@@VCThingFilter_MakesLineWithPosInDirectionOfLine@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_CanBeUsedAsCover@@VCThingFilter_MakesLineWithPosInDirectionOfLine@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+009945e0	?ReadColour@CDataInputStream@@QAE?AVCRGBColour@@XZ	?ReadColour@CDataInputStream@@QAE?AVCRGBColour@@XZ
+00d258c0	?SetDragonState@CQ_DragonBossFightScript@NScript@@QAEXW4EDragonState@12@@Z	?SetDragonState@CQ_DragonBossFightScript@NScript@@QAEXW4EDragonState@12@@Z
+00d259a0	?OnPredicateFail@CDragon@CQ_DragonBossFightScript@NScript@@EAEXXZ	?OnPredicateFail@CDragon@CQ_DragonBossFightScript@NScript@@EAEXXZ
+00e1a800	??0CQ_WizardBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CQ_WizardBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e1da40	??1CQ_WizardBattleScript@NScript@@UAE@XZ	??1CQ_WizardBattleScript@NScript@@UAE@XZ
+00f29530	??1CScriptDef@@UAE@XZ	??1CScriptDef@@UAE@XZ
+00f2d6e0	?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z	?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z
+00e1da20	??_GCQ_WizardBattleScript@NScript@@UAEPAXI@Z	??_GCQ_WizardBattleScript@NScript@@UAEPAXI@Z

@@ -1,0 +1,171 @@
+row	function	at	instruction	change	result of the test
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	28	mov dword ptr [ebx + 0xd8], ecx	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	30	lea ecx, [ebx + 0xe0]	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	47	mov dword ptr [ebx + 0xdc], edx	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	56	call 0x5b	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	62	mov eax, dword ptr [edi + 4]	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	65	lea ecx, [eax + 4]	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	6c	jl 0xae	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	6e	jg 0x74	jump turned round	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	72	jb 0xae	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	76	jg 0xae	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	78	jl 0x82	jump turned round	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	7a	cmp ecx, 0x7fffffff	number changed by 1	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	80	ja 0xae	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	82	mov edx, dword ptr [edi + 0x14]	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	85	cmp edx, 4	number changed by 1	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	88	jl 0xa0	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	8a	mov eax, dword ptr [edi + 0xc]	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	8f	add eax, 4	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	92	add edx, -4	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	95	mov dword ptr [edi + 0xc], eax	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	98	mov dword ptr [edi + 0x14], edx	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	9b	mov dword ptr [edi + 4], ecx	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	9e	jmp 0xb2	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	a0	push 4	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	a9	call 0xae	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	b4	jbe 0x381	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	cb	call dword ptr [edx + 0x18]	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	ce	mov eax, dword ptr [edi + 4]	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	d1	lea ecx, [eax + 4]	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	d6	jl 0x11c	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	d8	jg 0xde	jump turned round	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	dc	jb 0x11c	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	e0	jg 0x11c	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	e2	jl 0xec	jump turned round	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	e4	cmp ecx, 0x7fffffff	number changed by 1	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	ea	ja 0x11c	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	ec	mov edx, dword ptr [edi + 0x14]	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	ef	cmp edx, 4	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	f2	jl 0x10e	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	f4	mov eax, dword ptr [edi + 0xc]	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	f9	add eax, 4	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	fc	add edx, -4	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	103	mov dword ptr [edi + 0xc], eax	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	106	mov dword ptr [edi + 0x14], edx	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	109	mov dword ptr [edi + 4], ecx	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	10c	jmp 0x120	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	10e	push 4	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	117	call 0x11c	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	122	jle 0x155	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	128	call dword ptr [edx + 8]	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	130	jl 0x155	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	132	jg 0x138	jump turned round	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	136	jb 0x155	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	13a	jg 0x155	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	13c	jl 0x146	jump turned round	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	13e	cmp ecx, 0x7fffffff	number changed by 1	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	144	ja 0x155	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	146	mov esi, dword ptr [edi + 0x18]	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	14e	call 0x153	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	153	jmp 0x157	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	15d	call 0x162	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	172	call 0x177	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	179	jne 0x1a2	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	17b	or dword ptr [esp + 0x18], 1	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	189	call 0x18e	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	195	call 0x19a	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	19c	jne 0x1a2	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1a0	jmp 0x1a4	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1a2	mov bl, 1	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1a4	test byte ptr [esp + 0x18], 1	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1a9	je 0x1bf	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1af	and eax, 0xfffffffe	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1ba	call 0x1bf	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1c1	je 0x35a	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1d0	add ecx, 0xe0	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1d6	call 0x1db	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1db	jmp 0x1e0	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1dd	lea ecx, [ecx]	place 4 further	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1e4	add eax, 4	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1e9	jl 0x23e	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1eb	jg 0x1f1	jump turned round	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1ef	jb 0x23e	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1f3	jg 0x23e	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1f5	jl 0x1fe	jump turned round	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1f7	cmp eax, 0x7fffffff	number changed by 1	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	1fc	ja 0x23e	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	202	mov edx, 4	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	209	jl 0x22b	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	229	jmp 0x23e	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	235	call 0x23a	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	240	je 0x35a	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	246	push -1	number changed by 1	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	251	call 0x256	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	256	push 0	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	258	push 0xbf800000	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	263	call 0x268	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	26c	call 0x271	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	273	jle 0x2b0	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	27d	call dword ptr [edx + 8]	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	285	jl 0x2b0	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	287	jg 0x28d	jump turned round	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	28b	jb 0x2b0	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	28f	jg 0x2b0	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	291	jl 0x29b	jump turned round	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	293	cmp ecx, 0x7fffffff	number changed by 1	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	299	ja 0x2b0	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	2a7	call 0x2ac	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	2ae	jmp 0x2b2	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	2b8	call 0x2bd	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	2bd	push 1	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	2cb	call 0x2d0	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	2e1	call 0x2e6	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	2ec	je 0x31f	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	2f5	mov ecx, dword ptr [edx + 4]	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	2f8	cmp ecx, dword ptr [edx + 8]	place 4 further	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	2fb	je 0x309	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	2ff	je 0x303	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	303	add dword ptr [edx + 4], 4	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	307	jmp 0x31f	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	309	push 1	number changed by 1	pass
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	30b	push 1	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	31a	call 0x31f	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	32e	jb 0x34c	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	336	mov dword ptr [esp + 0x24], 0	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	33e	je 0x34c	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	349	call dword ptr [edx + 8]	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	350	call 0x355	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	355	jmp 0x1e0	number changed by 1	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	35e	call 0x363	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	367	call 0x36c	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	370	jne 0xc2	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	383	je 0x38d	jump turned round	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	38a	call dword ptr [eax + 8]	call left out	rejected
+00521240	?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputSt	397	call 0x39c	call left out	rejected
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	10	sar eax, 2	number changed by 1	rejected
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	1d	jb 0x23	jump turned round	rejected
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	2b	je 0x45	jump turned round	rejected
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	2d	lea eax, [ecx*4]	place 4 further	pass
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	35	call 0x3a	call left out	rejected
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	43	jmp 0x51	number changed by 1	rejected
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	45	mov dword ptr [esp + 0x20], 0	number changed by 1	pass
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	5b	jne 0x61	jump turned round	rejected
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	5f	jmp 0x72	number changed by 1	rejected
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	68	call 0x6d	call left out	rejected
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	74	jbe 0x8a	jump turned round	rejected
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	84	add eax, 4	number changed by 1	rejected
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	88	jne 0x80	jump turned round	rejected
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	92	jne 0xac	jump turned round	pass
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	99	je 0xac	jump turned round	pass
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	a0	call 0xa5	call left out	pass
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	b2	je 0xbd	jump turned round	pass
+00521240	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThi	b5	call 0xba	call left out	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	c	je 0x3d	jump turned round	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	15	mov ecx, dword ptr [esi + 0x10]	place 4 further	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	1a	je 0x2e	jump turned round	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	1e	je 0x35	jump turned round	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	22	je 0x2e	jump turned round	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	25	call 0x2a	call left out	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	2c	jne 0x35	jump turned round	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	30	mov esi, dword ptr [esi + 8]	place 4 further	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	33	jmp 0x38	number changed by 1	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	35	mov esi, dword ptr [esi + 0xc]	place 4 further	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	3a	jne 0x15	jump turned round	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	3f	je 0x60	jump turned round	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	45	mov eax, dword ptr [ebx + 0x10]	place 4 further	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	4c	je 0x68	jump turned round	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	50	je 0x60	jump turned round	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	54	je 0x68	jump turned round	rejected
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	57	call 0x5c	call left out	rejected (no end)
+00521240	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Id	5e	je 0x68	jump turned round	rejected

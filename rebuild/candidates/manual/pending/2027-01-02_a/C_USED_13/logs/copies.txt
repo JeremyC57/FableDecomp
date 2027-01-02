@@ -1,0 +1,175 @@
+== 00521240 ?LoadEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataInputStream@@JJABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@PAVCASuspendableProcess@@JAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@4@@Z | equal -> equal
+   ??$fill_n@PAPAVCThing@@IPAV1@@std@@YAPAPAVCThing@@PAPAV1@IABQAV1@@Z | - -> no home | not reached from the row
+   ??$max@I@std@@YAABIABI0@Z | - -> no home | not reached from the row
+   ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z | differs first byte at f, 19 bytes differ -> differs first byte at f, 19 bytes differ | not reached from the row
+   ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z | differs first byte at 1, 145 bytes differ -> equal | used
+   ?__copy_trivial@std@@YIPAXPBX0PAX@Z | - -> equal | not reached from the row
+== 0056f03d ?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ | equal -> equal
+   ??A?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEAAUExperienceSpendIn | - -> no home | not reached from the row
+   ?ProcessButtonYReleased@CTCInventoryExperience@@UAEXXZ | - -> equal | not reached from the row
+   ?ProcessInventoryInputLeft@CTCInventoryExperience@@UAEXXZ | - -> equal | not reached from the row
+   ?ProcessInventoryInputRight@CTCInventoryExperience@@UAEXXZ | - -> equal | not reached from the row
+   ?begin@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEPAUExperienceSpe | - -> no home | not reached from the row
+== 0056f497 ?ProcessInventoryInputLeft@CTCInventoryExperience@@UAEXXZ | equal -> equal
+   ??A?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEAAUExperienceSpendIn | - -> no home | not reached from the row
+   ?ProcessButtonYReleased@CTCInventoryExperience@@UAEXXZ | - -> equal | not reached from the row
+   ?ProcessInventoryInputRight@CTCInventoryExperience@@UAEXXZ | - -> equal | not reached from the row
+   ?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ | differs first byte at 0, 205 bytes differ -> equal | used
+   ?begin@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEPAUExperienceSpe | - -> no home | not reached from the row
+== 0056f4a1 ?ProcessInventoryInputRight@CTCInventoryExperience@@UAEXXZ | equal -> equal
+   ??A?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEAAUExperienceSpendIn | - -> no home | not reached from the row
+   ?ProcessButtonYReleased@CTCInventoryExperience@@UAEXXZ | - -> equal | not reached from the row
+   ?ProcessInventoryInputLeft@CTCInventoryExperience@@UAEXXZ | - -> equal | not reached from the row
+   ?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ | differs first byte at 0, 205 bytes differ -> equal | used
+   ?begin@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEPAUExperienceSpe | - -> no home | not reached from the row
+== 0056f4b0 ?ProcessButtonYReleased@CTCInventoryExperience@@UAEXXZ | equal -> equal
+   ??A?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEAAUExperienceSpendIn | - -> no home | not reached from the row
+   ?ProcessInventoryInputLeft@CTCInventoryExperience@@UAEXXZ | - -> equal | not reached from the row
+   ?ProcessInventoryInputRight@CTCInventoryExperience@@UAEXXZ | - -> equal | not reached from the row
+   ?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ | differs first byte at 0, 205 bytes differ -> equal | used
+   ?begin@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEPAUExperienceSpe | - -> no home | not reached from the row
+== 005f4c8f ?GetExpressionsListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z | equal -> equal
+   ?ConstructExpressionCategoryList@CTCInventoryAbilities@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@st | differs first byte at 355, 1 bytes differ -> equal | used
+   ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z | differs first byte at 0, 4 bytes differ -> differs first byte at 0, 4 bytes differ | not reached from the row
+   ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@P | differs first byte at e, 32 bytes differ -> equal | used
+== 00749810 ??0CTCNoise@@QAE@AAVCThing@@@Z | equal -> equal
+   ??1CTCNoise@@UAE@XZ | - -> equal | not reached from the row
+== 00749a70 ??1CTCNoise@@UAE@XZ | equal -> equal
+   ??0CDefClassBase@@AAE@XZ | - -> equal | not reached from the row
+   ??0CDefPointeeBase@@QAE@XZ | - -> equal | not reached from the row
+   ??0CSubDefClassBase@@QAE@XZ | - -> equal | not reached from the row
+   ??0CTCNoise@@QAE@AAVCThing@@@Z | differs first byte at f, 26 bytes differ -> equal | not reached from the row
+   ??0CTCNoiseDef@@QAE@XZ | - -> equal | not reached from the row
+   ??_GCDefClassBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCSubDefClassBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCTCNoiseDef@@UAEPAXI@Z | - -> equal | not reached from the row
+== 0075bc40 ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_CanCollideWithThing@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_CanCollideWithThing@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z | equal -> equal
+   ??$IsThingOfType@VCThing@@@@YA_NPBVCThing@@@Z | no home -> - | gone
+   ??$_Destroy@PAPAVCThing@@@std@@YAXPAPAVCThing@@0@Z | - -> no home | not reached from the row
+   ??$_Destroy@PAPAVCThingMap@NThingMap@@@std@@YAXPAPAVCThingMap@NThingMap@@0@Z | - -> no home | not reached from the row
+   ??$__copy_ptrs@PAPAVCThingMap@NThingMap@@PAPAV12@@std@@YAPAPAVCThingMap@NThingMap@@PAPAV12@00ABU__true_type@0@@Z | - -> no home | not reached from the row
+   ??$__destroy@PAPAVCThing@@PAV1@@std@@YAXPAPAVCThing@@00@Z | - -> no home | not reached from the row
+   ??$__destroy@PAPAVCThingMap@NThingMap@@PAV12@@std@@YAXPAPAVCThingMap@NThingMap@@00@Z | - -> no home | not reached from the row
+   ??$__destroy_aux@PAPAVCThing@@@std@@YAXPAPAVCThing@@0ABU__true_type@0@@Z | - -> no home | not reached from the row
+   ??$__destroy_aux@PAPAVCThingMap@NThingMap@@@std@@YAXPAPAVCThingMap@NThingMap@@0ABU__true_type@0@@Z | - -> no home | not reached from the row
+   ??$fill_n@PAPAVCThing@@IPAV1@@std@@YAPAPAVCThing@@PAPAV1@IABQAV1@@Z | - -> no home | not reached from the row
+   ??$max@I@std@@YAABIABI0@Z | - -> no home | not reached from the row
+   ??0C2DBoxI@@QAE@ABV0@@Z | no home -> - | gone
+   ??A?$vector@UCThingMapCell@@V?$allocator@UCThingMapCell@@@std@@@std@@QBEAAUCThingMapCell@@I@Z | no home -> - | gone
+   ?GetMapwhoArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@JABV2@@Z | differs first byte at 4, 54 bytes differ -> - | gone
+   ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ | - -> no home | not reached from the row
+   ?GetSearchID@CTCMapwho@@QBEKXZ | - -> no home | not reached from the row
+   ?GetTypeFlags@CThing@@QBEKXZ | - -> no home | not reached from the row
+   ?Height@C2DBoxI@@QBEJXZ | no home -> - | gone
+   ?SetSearchID@CTCMapwho@@QAEXK@Z | - -> no home | not reached from the row
+   ?StatGetTypeFlags@CThing@@SIKXZ | - -> no home | not reached from the row
+   ?Width@C2DBoxI@@QBEJXZ | no home -> - | gone
+   ?_M_clear@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXXZ | - -> no home | not reached from the row
+   ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z | differs first byte at 0, 177 bytes differ -> equal | used
+   ?_M_set@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@00@Z | - -> no home | not reached from the row
+   ?allocate@?$allocator@PAVCThing@@@std@@QAEPAPAVCThing@@IPBX@Z | - -> no home | not reached from the row
+   ?begin@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@XZ | - -> no home | not reached from the row
+   ?begin@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPAPAVCThingMap@NThingMap@@XZ | no home -> - | gone
+   ?begin@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap | - -> no home | not reached from the row
+   ?begin@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QBEPBVCMapwhoLevelInfo@NThingMap@@XZ | - -> no home | not reached from the row
+   ?begin@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QBEPBVCThingMapCell@NThingMap@@XZ | - -> no home | not reached from the row
+   ?deallocate@?$allocator@PAVCThing@@@std@@QAEXPAPAVCThing@@I@Z | - -> no home | not reached from the row
+   ?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@XZ | - -> no home | not reached from the row
+   ?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPAPAVCThingMap@NThingMap@@XZ | no home -> - | gone
+   ?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPBQAVCThingMap@NThingMap@@XZ | - -> no home | not reached from the row
+   ?erase@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@PAPAV34@0@Z | - -> equal | not reached from the row
+   ?size@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBEIXZ | - -> no home | not reached from the row
+== 00971530 ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_CanBeUsedAsCover@@VCThingFilter_MakesLineWithPosInDirectionOfLine@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_CanBeUsedAsCover@@VCThingFilter_MakesLineWithPosInDirectionOfLine@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z | equal -> equal
+   ??$IsThingOfType@VCThing@@@@YA_NPBVCThing@@@Z | no home -> - | gone
+   ??$_Destroy@PAPAVCThing@@@std@@YAXPAPAVCThing@@0@Z | - -> no home | not reached from the row
+   ??$_Destroy@PAPAVCThingMap@NThingMap@@@std@@YAXPAPAVCThingMap@NThingMap@@0@Z | - -> no home | not reached from the row
+   ??$__copy_ptrs@PAPAVCThingMap@NThingMap@@PAPAV12@@std@@YAPAPAVCThingMap@NThingMap@@PAPAV12@00ABU__true_type@0@@Z | - -> no home | not reached from the row
+   ??$__destroy@PAPAVCThing@@PAV1@@std@@YAXPAPAVCThing@@00@Z | - -> no home | not reached from the row
+   ??$__destroy@PAPAVCThingMap@NThingMap@@PAV12@@std@@YAXPAPAVCThingMap@NThingMap@@00@Z | - -> no home | not reached from the row
+   ??$__destroy_aux@PAPAVCThing@@@std@@YAXPAPAVCThing@@0ABU__true_type@0@@Z | - -> no home | not reached from the row
+   ??$__destroy_aux@PAPAVCThingMap@NThingMap@@@std@@YAXPAPAVCThingMap@NThingMap@@0ABU__true_type@0@@Z | - -> no home | not reached from the row
+   ??$fill_n@PAPAVCThing@@IPAV1@@std@@YAPAPAVCThing@@PAPAV1@IABQAV1@@Z | - -> no home | not reached from the row
+   ??$max@I@std@@YAABIABI0@Z | - -> no home | not reached from the row
+   ??0C2DBoxI@@QAE@ABV0@@Z | no home -> - | gone
+   ??A?$vector@UCThingMapCell@@V?$allocator@UCThingMapCell@@@std@@@std@@QBEAAUCThingMapCell@@I@Z | no home -> - | gone
+   ?GetMapwhoArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@JABV2@@Z | differs first byte at 4, 54 bytes differ -> - | gone
+   ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ | - -> no home | not reached from the row
+   ?GetSearchID@CTCMapwho@@QBEKXZ | - -> no home | not reached from the row
+   ?GetTypeFlags@CThing@@QBEKXZ | - -> no home | not reached from the row
+   ?Height@C2DBoxI@@QBEJXZ | no home -> - | gone
+   ?SetSearchID@CTCMapwho@@QAEXK@Z | - -> no home | not reached from the row
+   ?StatGetTypeFlags@CThing@@SIKXZ | - -> no home | not reached from the row
+   ?Width@C2DBoxI@@QBEJXZ | no home -> - | gone
+   ?_M_clear@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXXZ | - -> no home | not reached from the row
+   ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z | differs first byte at 0, 177 bytes differ -> equal | used
+   ?_M_set@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@00@Z | - -> no home | not reached from the row
+   ?allocate@?$allocator@PAVCThing@@@std@@QAEPAPAVCThing@@IPBX@Z | - -> no home | not reached from the row
+   ?begin@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@XZ | - -> no home | not reached from the row
+   ?begin@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPAPAVCThingMap@NThingMap@@XZ | no home -> - | gone
+   ?begin@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap | - -> no home | not reached from the row
+   ?begin@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QBEPBVCMapwhoLevelInfo@NThingMap@@XZ | - -> no home | not reached from the row
+   ?begin@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QBEPBVCThingMapCell@NThingMap@@XZ | - -> no home | not reached from the row
+   ?deallocate@?$allocator@PAVCThing@@@std@@QAEXPAPAVCThing@@I@Z | - -> no home | not reached from the row
+   ?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@XZ | - -> no home | not reached from the row
+   ?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPAPAVCThingMap@NThingMap@@XZ | no home -> - | gone
+   ?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPBQAVCThingMap@NThingMap@@XZ | - -> no home | not reached from the row
+   ?erase@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@PAPAV34@0@Z | - -> equal | not reached from the row
+   ?size@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBEIXZ | - -> no home | not reached from the row
+== 009945e0 ?ReadColour@CDataInputStream@@QAE?AVCRGBColour@@XZ | equal -> equal
+   ??0CRGBColour@@QAE@ABV0@@Z | no home -> - | gone
+   ??0CRGBColour@@QAE@EEEE@Z | - -> no home | not reached from the row
+   ??0CRGBColour@@QAE@XZ | differs first byte at 2, 14 bytes differ -> - | gone
+== 00d258c0 ?SetDragonState@CQ_DragonBossFightScript@NScript@@QAEXW4EDragonState@12@@Z | equal -> equal
+   ?OnPredicateFail@CDragon@CQ_DragonBossFightScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+== 00d259a0 ?OnPredicateFail@CDragon@CQ_DragonBossFightScript@NScript@@EAEXXZ | equal -> equal
+   ?SetDragonState@CQ_DragonBossFightScript@NScript@@QAEXW4EDragonState@12@@Z | differs first byte at 4, 118 bytes differ -> equal | not reached from the row
+== 00e1a800 ??0CQ_WizardBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z | equal -> equal
+   ??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z | - -> equal | not reached from the row
+   ??0CQuestScriptObject@@QAE@PAXPAVCGameScriptInterface@@@Z | no home -> - | gone
+   ??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ | - -> no home | not reached from the row
+   ??1CQ_WizardBattleScript@NScript@@UAE@XZ | - -> equal | not reached from the row
+   ??1CQuestScriptObject@@UAE@XZ | no home -> - | gone
+   ??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z | - -> equal | not reached from the row
+== 00e1da40 ??1CQ_WizardBattleScript@NScript@@UAE@XZ | equal -> equal
+   ??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ | - -> no home | not reached from the row
+   ??0CQ_WizardBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z | differs first byte at 0, 38 bytes differ -> equal | not reached from the row
+   ??0CScriptThing@@QAE@XZ | - -> equal | not reached from the row
+== 00f29530 ??1CScriptDef@@UAE@XZ | equal -> equal
+   ??0?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAE@XZ | - -> no home | not reached from the row
+   ??0?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAE@XZ | - -> no home | not reached from the row
+   ??0?$_STLP_alloc_proxy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allo | - -> no home | not reached from the row
+   ??0?$_Vector_base@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pa | - -> no home | not reached from the row
+   ??0?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@ABV01@@Z | - -> no home | not reached from the row
+   ??0?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??0?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVC | - -> no home | not reached from the row
+   ??0CDefClassBase@@AAE@XZ | - -> equal | not reached from the row
+   ??0CDefPointeeBase@@QAE@XZ | - -> equal | not reached from the row
+   ??0CParentDefClassBase@@QAE@XZ | - -> equal | not reached from the row
+   ??0CRegionScriptDef@@QAE@XZ | - -> equal | not reached from the row
+   ??0CScriptDef@@QAE@XZ | differs first byte at a, 1287 bytes differ -> equal | not reached from the row
+   ??4CDefClassBase@@QAEAAV0@ABV0@@Z | - -> equal | not reached from the row
+   ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z | - -> equal | not reached from the row
+   ??4CRegionScriptDef@@QAEAAV0@ABV0@@Z | - -> equal | not reached from the row
+   ??4CScriptDef@@QAEAAV0@ABV0@@Z | - -> equal | not reached from the row
+   ??_GCDefClassBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCParentDefClassBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCRegionScriptDef@@UAEPAXI@Z | - -> equal | not reached from the row
+   ?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ | - -> equal | not reached from the row
+   ?Copy@CRegionScriptDef@@UAEXPBVCDefClassBase@@@Z | - -> equal | not reached from the row
+   ?Copy@CScriptDef@@UAEXPBVCDefClassBase@@@Z | - -> equal | not reached from the row
+== 00f2d6e0 ?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z | equal -> equal
+   ??$TransferVector@M@CPersistContext@@QAEXPBDAAV?$vector@MV?$allocator@M@std@@@std@@@Z | differs first byte at 1f, 106 bytes differ -> differs first byte at 1f, 106 bytes differ | used
+   ??0?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAE@XZ | - -> no home | not reached from the row
+   ??0?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAE@XZ | - -> no home | not reached from the row
+   ??0?$_STLP_alloc_proxy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allo | - -> no home | not reached from the row
+   ??0?$_Vector_base@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pa | - -> no home | not reached from the row
+   ??0?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@ABV01@@Z | - -> no home | not reached from the row
+   ??0?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@XZ | - -> no home | not reached from the row
+   ??0?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVC | - -> no home | not reached from the row
+   ??0CDefClassBase@@AAE@XZ | - -> equal | not reached from the row
+   ??0CDefPointeeBase@@QAE@XZ | - -> equal | not reached from the row
+   ??0CParentDefClassBase@@QAE@XZ | - -> equal | not reached from the row
+   ??0CScriptDef@@QAE@XZ | differs first byte at a, 1287 bytes differ -> equal | not reached from the row
+   ??_GCDefClassBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCParentDefClassBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ?clear@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ | differs first byte at 0, 8 bytes differ -> differs first byte at 0, 8 bytes differ | not reached from the row

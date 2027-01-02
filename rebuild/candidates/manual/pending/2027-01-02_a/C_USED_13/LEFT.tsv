@@ -1,0 +1,3 @@
+owner	target	X	P	reason
+005f4c8f	004118c0	-	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	copy differs in 4 bytes, as before; the row's own function does not reach it. CThing.h writes it in every form: FABLE_RETAIL_CTHING_HASTC_FORCEINLINE keeps the same copy, FABLE_RETAIL_CTHING_HASTC_SPEED_OWNER_PASS27 (declaration only) changes the own function. Needed: a form of HasTC, or of the bit test below it, that gives the bytes of 0x004118C0 and leaves 0x005F4C8F as it is; then 0x005F3F7B can be a thin row of 0x005F4C8F
+00521240	0042aab3	-	??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z	copy differs in 19 bytes, as before, the row's own function does not reach it, same results in the emulator. Needed: the CCharString of the shared headers in place of the local one
