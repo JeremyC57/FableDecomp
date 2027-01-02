@@ -6879,10 +6879,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00669040	0066a1e0	??$?RVCThingPhysical@@@?$CFilter_Bind3@VCThingFilter_SolidToThing@@VCThingFilter_PhysicsFlagsSolidToThing@@VCThingFilter_OverlappingCircle@@@@QBE_NABVCThingPhysical@@@Z	same	False
 006699c0	008ddad0	?find@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@ABK@Z	same	True
 00669cb0	00859ef0	??$GetComponent@VCAnimComponentCombatHandedness@@@CAnimationEntry@@QBEXPAPBVCAnimComponentCombatHandedness@@@Z	same	True
-0066c000	006fb8f0	??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	same	False
-0066c000	006fbfd0	??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	same	False
-0066c000	006fc070	??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	same	False
-0066c000	006fcea0	??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	same	False
 0066c3f0	008f4990	?_M_insert_overflow@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@IAEXPAPAVCAnimSet@@ABQAV3@ABU__true_type@2@I_N@Z	differs	True
 0066e370	0074a5d0	?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I_N@Z	same	True
 0066e370	007dda30	?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I_N@Z	same	True
