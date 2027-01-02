@@ -419,6 +419,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00aecd70',   # FableWin.pdb: in the class, particle_emitter.hpp 122-139 (GetFadeAlpha)
        '00905330',   # compiler-made copy constructor: no lines in FableWin.pdb, in script_resource_object_scripted_thing.obj in both PDBs
        '00450ba0',   # ~CThingComponentSet: generated in both PDBs (COMPGEN, no source lines), equal copy in 0x00676BE0 (kit C_USED_4)
+       '0041c0e0', '0041c260', '0090ba20', '007f3de0',   # CGraphicFrame::operator=, CGraphicInfoFrame::GetFrame, ~DatagrammPacket: in a header by the lines of FableWin.pdb; ~CLinearSpline: no lines, written by the compiler (kit C_NAMES2_1)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
