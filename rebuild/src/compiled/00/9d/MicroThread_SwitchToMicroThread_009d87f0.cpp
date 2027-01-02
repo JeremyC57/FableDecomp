@@ -23,6 +23,8 @@
 //   ("sub edx,[esi]", store before the pushes) -- the old 124v124 residue. The saved-stack store does kill them (retail
 //   re-reads [esi] after it), so that global stays extern. resize(n) is STLport's one-argument overload forwarding
 //   unsigned char() (zero byte in the high byte of the "push ecx" slot); "return !info->IsDead()" gives "sete al".
+// Unit: this object also holds MicroThreadReturn 0x009D8690 and MicroThreadDetails::MicroThreadStackSize 0x009D8890, whose rows include this file (Option S
+//   thin rows). In retail all three stand in lib_microthread.obj and use the one file static PActiveScript; in separate objects each would have its own.
 #include "engine/MicroThreadSleep.h"
 extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
 
@@ -73,6 +75,13 @@ namespace MicroThread
 
     void __fastcall MicroThreadSleep();                   // 0x009D8650
 
+    void __fastcall MicroThreadReturn()                   // 0x009D8690
+    {
+        PActiveScript->MarkAsDead();
+        for (;;)
+            MicroThreadSleep();
+    }
+
 #ifdef FABLE_PORTABLE
     static inline void RestoreStack(std::vector<unsigned char>& stack)
     {
@@ -106,5 +115,12 @@ namespace MicroThread
         MicroThreadSleep();
         PreserveStack(details->Stack);
         return !info->IsDead();
+    }
+
+    unsigned int MicroThreadDetails::MicroThreadStackSize() const   // 0x009D8890: the active thread's stack is the live one, so it holds no saved copy
+    {
+        if (PActiveScript == this)
+            return 0;
+        return (unsigned int)Stack.size();
     }
 }

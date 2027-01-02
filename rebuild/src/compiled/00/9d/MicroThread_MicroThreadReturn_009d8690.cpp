@@ -14,49 +14,6 @@
 //   Ego_r + FableWin), slot 1 MicroThreadStackSize, slot 2 the protected virtual dtor (??1MicroThreadInfo@MicroThread@@MAE@XZ);
 //   MicroThreadDetails : MicroThreadInfo adds the STLport vector<unsigned char> Stack (+8; 12 bytes in retail), modelled as 0x009D87F0 does.
 // Callees: MarkAsDead through slot 0 (`call [eax]`), MicroThreadSleep() 0x009D8650 (the stack switch, engine/MicroThreadSleep.h).
-namespace std
-{
-    template <class _Tp> class allocator { };
-
-    template <class _Tp, class _Alloc = allocator<_Tp> >
-    class vector
-    {
-    public:
-        _Tp* _M_start;
-        _Tp* _M_finish;
-        _Tp* _M_end_of_storage;
-    };
-}
-
-namespace MicroThread
-{
-    class MicroThreadInfo
-    {
-    public:
-        virtual void MarkAsDead();                          // slot 0, 0x009D8630
-        virtual unsigned int MicroThreadStackSize() const = 0;
-    protected:
-        virtual ~MicroThreadInfo();
-    public:
-        bool Dead;                                          // +0x04
-    };
-
-    class MicroThreadDetails : public MicroThreadInfo
-    {
-    public:
-        virtual unsigned int MicroThreadStackSize() const;   // 0x009D8890
-        virtual ~MicroThreadDetails();
-        std::vector<unsigned char> Stack;                   // +0x08
-    };
-
-    static MicroThreadDetails* PActiveScript;               // 0x013CA894 (TU-static, Ego_d S_LDATA32)
-
-    void __fastcall MicroThreadSleep();                     // 0x009D8650
-
-    void __fastcall MicroThreadReturn()
-    {
-        PActiveScript->MarkAsDead();
-        for (;;)
-            MicroThreadSleep();
-    }
-}
+// Pick-any: ?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x009D87F0's copy (EXTRA_RULES 2026-12-18 pick-any debt)
+// Option S thin row: lib_microthread.obj holds this function and 0x009D87F0, which sets the file static PActiveScript; the unit 0x009D87F0 defines all three.
+#include "../src/compiled/00/9d/MicroThread_SwitchToMicroThread_009d87f0.cpp"

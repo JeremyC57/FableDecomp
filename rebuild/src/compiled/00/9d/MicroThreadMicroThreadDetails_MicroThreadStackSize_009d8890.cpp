@@ -12,29 +12,6 @@
 //   (one PDB, used as proven; the Anniversary PDB has the same record). LDATA32 = a TU-static of retail's lib_microthread TU, which
 //   also holds this function, so the row declares it `static` as retail did; VC7.1 names a static datum `_PActiveScript` (C form),
 //   the one spelling every binder of 0x013CA894 uses (0x009D87F0 needs the static for its store to sink; this row's load is unchanged).
-namespace MicroThread {
-class MicroThreadInfo { public:
-    virtual void MarkAsDead();
-    virtual unsigned int MicroThreadStackSize() const;
-    virtual ~MicroThreadInfo();
-    bool Dead;                                          // +0x04
-};
-class MicroThreadDetails;
-static MicroThreadDetails* PActiveScript;               // 0x013CA894 (TU-static, Ego_d S_LDATA32)
-struct ByteVector {                                     // STLport vector<unsigned char>
-    unsigned char* _M_start;                            // +0x00
-    unsigned char* _M_finish;                           // +0x04
-    unsigned char* _M_end_of_storage;                   // +0x08
-    unsigned int size() const { return _M_finish - _M_start; }
-};
-class MicroThreadDetails : public MicroThreadInfo { public:
-    ByteVector Stack;                                   // +0x08
-    virtual unsigned int MicroThreadStackSize() const;
-};
-unsigned int MicroThreadDetails::MicroThreadStackSize() const
-{
-    if (PActiveScript == this)
-        return 0;
-    return Stack.size();
-}
-}
+// Pick-any: ?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x009D87F0's copy (EXTRA_RULES 2026-12-18 pick-any debt)
+// Option S thin row: lib_microthread.obj holds this function and 0x009D87F0, which sets the file static PActiveScript; the unit 0x009D87F0 defines all three.
+#include "../src/compiled/00/9d/MicroThread_SwitchToMicroThread_009d87f0.cpp"

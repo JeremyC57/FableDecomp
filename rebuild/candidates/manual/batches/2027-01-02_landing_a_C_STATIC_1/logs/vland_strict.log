@@ -1,0 +1,15 @@
+addr       parity           behav  name
+009d8690   RELOCATION_MATCH PASS   MicroThreadReturn
+
+WINS: 1
+  009d8690 RELOCATION_MATCH MicroThread::?MicroThreadReturn@MicroThread@@YIXXZ
+addr       parity           behav  name
+009d87f0   RELOCATION_MATCH PASS   SwitchToMicroThread
+
+WINS: 1
+  009d87f0 RELOCATION_MATCH MicroThread::?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z
+addr       parity           behav  name
+009d8890   RELOCATION_MATCH PASS   MicroThreadStackSize
+
+WINS: 1
+  009d8890 RELOCATION_MATCH MicroThread::MicroThreadDetails::?MicroThreadStackSize@MicroThreadDetails@MicroThread@@UBEIXZ
