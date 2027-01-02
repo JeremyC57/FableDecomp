@@ -1,0 +1,866 @@
+00676ad0	FAIL	??1?$CPersistTraits@VCThingCompone	+0	push esi: left out
+00676ad0	FAIL	??1?$CPersistTraits@VCThingCompone	+2	mov esi, ecx: another register
+00676ad0	FAIL	??1?$CPersistTraits@VCThingCompone	+5	push eax: left out
+00676ad0	FAIL	??1?$CPersistTraits@VCThingCompone	+d	add esp, 4: number ^4
+00676ad0	FAIL	??1?$CPersistTraits@VCThingCompone	+10	mov dword ptr [esi], 0: number ^4
+00676ad0	FAIL	??1?$CPersistTraits@VCThingCompone	+16	mov byte ptr [esi + 4], 0: offset 4 higher
+00676ad0	FAIL	??1?$CPersistTraits@VCThingCompone	+17	mov byte ptr [esi + 4], 0: number ^4
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+0	push ebx: left out
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+1	push esi: left out
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+5	mov esi, dword ptr [esp + 0xc]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+6	push edi: left out
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+8	mov edi, ecx: another register
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+f	mov ecx, esi: another register
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+12	lea ebx, [edi + 0x54]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+1a	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+1d	sub eax, 2: number ^4
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+1e	je 0x32: the condition turned round
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+1e	je 0x32: always taken
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+1e	je 0x32: never taken
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+20	dec eax: left out
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+21	jne 0x40: the condition turned round
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+21	jne 0x40: always taken
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+21	jne 0x40: never taken
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+25	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+2a	push eax: left out
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+34	mov ecx, dword ptr [esi + 0x24]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+35	push ebx: left out
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+36	push ecx: left out
+006bc290	PASS	?TransferGameState@CRegion@@QAEXAA	+3a	lea ecx, [esp + 0x18]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+46	mov ecx, esi: another register
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+49	lea ebx, [edi + 0x55]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+51	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+54	sub eax, 2: number ^4
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+55	je 0x69: the condition turned round
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+55	je 0x69: always taken
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+55	je 0x69: never taken
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+57	dec eax: left out
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+58	jne 0x77: the condition turned round
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+58	jne 0x77: always taken
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+58	jne 0x77: never taken
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+5c	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+61	push edx: left out
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+6b	mov eax, dword ptr [esi + 0x24]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+6c	push ebx: left out
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+6d	push eax: left out
+006bc290	PASS	?TransferGameState@CRegion@@QAEXAA	+71	lea ecx, [esp + 0x18]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+7d	mov ecx, esi: another register
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+80	add edi, 0x56: number ^4
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+88	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+8b	sub eax, 2: number ^4
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+8c	je 0xa4: the condition turned round
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+8c	je 0xa4: always taken
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+8c	je 0xa4: never taken
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+8e	dec eax: left out
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+8f	jne 0xb2: the condition turned round
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+8f	jne 0xb2: always taken
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+8f	jne 0xb2: never taken
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+95	push ecx: left out
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+98	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+a2	ret 4: number ^4
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+a6	mov edx, dword ptr [esi + 0x24]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+a7	push edi: left out
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+a8	push edx: left out
+006bc290	PASS	?TransferGameState@CRegion@@QAEXAA	+ac	lea ecx, [esp + 0x18]: offset 4 higher
+006bc290	FAIL	?TransferGameState@CRegion@@QAEXAA	+b6	ret 4: number ^4
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+0	push ebp: left out
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+2	mov ebp, esp: another register
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+3	push esi: left out
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+a	mov esi, ecx: another register
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+12	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+13	dec eax: left out
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+14	dec eax: left out
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+15	je 0x2b: the condition turned round
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+15	je 0x2b: always taken
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+15	je 0x2b: never taken
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+17	dec eax: left out
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+18	jne 0x39: the condition turned round
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+18	jne 0x39: always taken
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+18	jne 0x39: never taken
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+1c	mov eax, dword ptr [ebp + 8]: offset 4 higher
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+22	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+23	push eax: left out
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+2d	push dword ptr [ebp + 8]: offset 4 higher
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+2b	push dword ptr [ebp + 8]: left out
+006bc290	PASS	??$Transfer@_N@CPersistContext@@QA	+30	lea ecx, [ebp + 8]: offset 4 higher
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+33	push dword ptr [esi + 0x24]: offset 4 higher
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+31	push dword ptr [esi + 0x24]: left out
+006bc290	FAIL	??$Transfer@_N@CPersistContext@@QA	+3c	ret 4: number ^4
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+0	push ebx: left out
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+1	push esi: left out
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+5	mov esi, dword ptr [esp + 0xc]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+6	push edi: left out
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+8	mov edi, ecx: another register
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+f	mov ecx, esi: another register
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+12	lea ebx, [edi + 0x28]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+1a	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+1d	sub eax, 2: number ^4
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+1f	mov edx, ebx: another register
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+20	je 0x2c: the condition turned round
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+20	je 0x2c: always taken
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+20	je 0x2c: never taken
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+24	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+2e	mov ecx, dword ptr [esi + 0x24]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+3a	mov ecx, esi: another register
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+3d	lea ebx, [edi + 0x34]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+45	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+48	sub eax, 2: number ^4
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+49	je 0x5b: the condition turned round
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+49	je 0x5b: always taken
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+49	je 0x5b: never taken
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+4b	dec eax: left out
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+4c	jne 0x66: the condition turned round
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+4c	jne 0x66: always taken
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+4c	jne 0x66: never taken
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+52	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+53	push eax: left out
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+5d	mov ecx, dword ptr [esi + 0x24]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+5e	push ecx: left out
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+60	mov ecx, ebx: another register
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+6c	mov ecx, esi: another register
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+6f	lea ebx, [edi + 0x38]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+77	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+7a	sub eax, 2: number ^4
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+7b	je 0x8d: the condition turned round
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+7b	je 0x8d: always taken
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+7b	je 0x8d: never taken
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+7d	dec eax: left out
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+7e	jne 0x9b: the condition turned round
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+7e	jne 0x9b: always taken
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+7e	jne 0x9b: never taken
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+84	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+85	push edx: left out
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+8f	mov eax, dword ptr [esi + 0x24]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+90	push ebx: left out
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+91	push eax: left out
+0074c5f0	PASS	?Transfer@CCreatureGeneratorDef@@U	+95	lea ecx, [esp + 0x18]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+a1	mov ecx, esi: another register
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+a4	add edi, 0x3c: number ^4
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+ac	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+af	sub eax, 2: number ^4
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+b0	je 0xc6: the condition turned round
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+b0	je 0xc6: always taken
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+b0	je 0xc6: never taken
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+b2	dec eax: left out
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+b3	jne 0xd4: the condition turned round
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+b3	jne 0xd4: always taken
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+b3	jne 0xd4: never taken
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+b7	push ecx: left out
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+ba	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+c4	ret 4: number ^4
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+c8	mov edx, dword ptr [esi + 0x24]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+c9	push edi: left out
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+ca	push edx: left out
+0074c5f0	PASS	?Transfer@CCreatureGeneratorDef@@U	+ce	lea ecx, [esp + 0x18]: offset 4 higher
+0074c5f0	FAIL	?Transfer@CCreatureGeneratorDef@@U	+d8	ret 4: number ^4
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+0	push esi: left out
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+7	mov esi, ecx: another register
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+f	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+10	dec eax: left out
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+11	dec eax: left out
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+12	je 0x27: the condition turned round
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+12	je 0x27: always taken
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+12	je 0x27: never taken
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+14	dec eax: left out
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+15	jne 0x33: the condition turned round
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+15	jne 0x33: always taken
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+15	jne 0x33: never taken
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+1a	mov eax, dword ptr [esp + 8]: offset 4 higher
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+1b	push dword ptr [eax]: left out
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+1f	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+29	push dword ptr [esi + 0x24]: offset 4 higher
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+27	push dword ptr [esi + 0x24]: left out
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+2d	mov ecx, dword ptr [esp + 0xc]: offset 4 higher
+0074c5f0	FAIL	??$Transfer@VCDefString@@@CPersist	+35	ret 4: number ^4
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+0	push ebp: left out
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+2	mov ebp, esp: another register
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+3	push esi: left out
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+a	mov esi, ecx: another register
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+12	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+13	dec eax: left out
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+14	dec eax: left out
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+15	je 0x29: the condition turned round
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+15	je 0x29: always taken
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+15	je 0x29: never taken
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+17	dec eax: left out
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+18	jne 0x37: the condition turned round
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+18	jne 0x37: always taken
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+18	jne 0x37: never taken
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+1c	mov eax, dword ptr [ebp + 8]: offset 4 higher
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+1d	push dword ptr [eax]: left out
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+21	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+2b	push dword ptr [ebp + 8]: offset 4 higher
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+29	push dword ptr [ebp + 8]: left out
+0074c5f0	PASS	??$Transfer@J@CPersistContext@@QAE	+2e	lea ecx, [ebp + 8]: offset 4 higher
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+31	push dword ptr [esi + 0x24]: offset 4 higher
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+2f	push dword ptr [esi + 0x24]: left out
+0074c5f0	FAIL	??$Transfer@J@CPersistContext@@QAE	+3a	ret 4: number ^4
+0074c5f0	FAIL	??$TransferVector@J@CPersistContex	+0	push esi: left out
+0074c5f0	FAIL	??$TransferVector@J@CPersistContex	+7	mov esi, ecx: another register
+0074c5f0	FAIL	??$TransferVector@J@CPersistContex	+f	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+0074c5f0	FAIL	??$TransferVector@J@CPersistContex	+13	mov edx, dword ptr [esp + 8]: offset 4 higher
+0074c5f0	FAIL	??$TransferVector@J@CPersistContex	+14	dec eax: left out
+0074c5f0	FAIL	??$TransferVector@J@CPersistContex	+15	dec eax: left out
+0074c5f0	FAIL	??$TransferVector@J@CPersistContex	+16	je 0x22: the condition turned round
+0074c5f0	FAIL	??$TransferVector@J@CPersistContex	+16	je 0x22: always taken
+0074c5f0	FAIL	??$TransferVector@J@CPersistContex	+16	je 0x22: never taken
+0074c5f0	FAIL	??$TransferVector@J@CPersistContex	+1a	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+0074c5f0	FAIL	??$TransferVector@J@CPersistContex	+24	mov ecx, dword ptr [esi + 0x24]: offset 4 higher
+0074c5f0	FAIL	??$TransferVector@J@CPersistContex	+2c	ret 4: number ^4
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+0	push ebx: left out
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+5	mov esi, dword ptr [esp + 0xc]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+8	mov edi, ecx: another register
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+12	lea ebx, [edi + 0x40]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+1d	sub eax, 2: number ^4
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+1e	je 0x32: always taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+20	dec eax: left out
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+21	jne 0x40: always taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+25	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+34	mov ecx, dword ptr [esi + 0x24]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+36	push ecx: left out
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+46	mov ecx, esi: another register
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+51	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+55	je 0x67: the condition turned round
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+55	je 0x67: never taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+58	jne 0x75: the condition turned round
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+58	jne 0x75: never taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+5f	push edx: left out
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+6a	push ebx: left out
+0077ce00	PASS	?Transfer@CHighlightItemDef@@UAEXA	+6f	lea ecx, [esp + 0x18]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+7e	lea ebx, [edi + 0x2c]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+89	sub eax, 2: number ^4
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+8a	je 0x9c: always taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+8c	dec eax: left out
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+8d	jne 0xaa: always taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+91	push ecx: left out
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+9e	mov edx, dword ptr [esi + 0x24]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+a0	push edx: left out
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+b0	mov ecx, esi: another register
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+bb	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+bf	je 0xd1: the condition turned round
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+bf	je 0xd1: never taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+c2	jne 0xdf: the condition turned round
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+c2	jne 0xdf: never taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+c9	push eax: left out
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+d4	push ebx: left out
+0077ce00	PASS	?Transfer@CHighlightItemDef@@UAEXA	+d9	lea ecx, [esp + 0x18]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+e8	lea ebx, [edi + 0x34]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+f3	sub eax, 2: number ^4
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+f4	je 0x106: always taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+f6	dec eax: left out
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+f7	jne 0x114: always taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+fd	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+108	mov eax, dword ptr [esi + 0x24]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+10a	push eax: left out
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+11a	mov ecx, esi: another register
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+125	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+129	je 0x13b: the condition turned round
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+129	je 0x13b: never taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+12c	jne 0x149: the condition turned round
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+12c	jne 0x149: never taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+133	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+13e	push ebx: left out
+0077ce00	PASS	?Transfer@CHighlightItemDef@@UAEXA	+143	lea ecx, [esp + 0x18]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+152	lea ebx, [edi + 0x38]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+15d	sub eax, 2: number ^4
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+15e	je 0x170: always taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+160	dec eax: left out
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+161	jne 0x17e: always taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+167	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+172	mov ecx, dword ptr [esi + 0x24]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+174	push ecx: left out
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+184	mov ecx, esi: another register
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+18f	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+193	je 0x1a9: the condition turned round
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+193	je 0x1a9: never taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+196	jne 0x1b7: the condition turned round
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+196	jne 0x1b7: never taken
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+19d	push edx: left out
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+1ab	mov eax, dword ptr [esi + 0x24]: offset 4 higher
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+1ad	push eax: left out
+0077ce00	FAIL	?Transfer@CHighlightItemDef@@UAEXA	+1bb	ret 4: number ^4
+0077ce00	FAIL	??$Transfer@_N@CPersistContext@@QA	+2	mov ebp, esp: another register
+0077ce00	FAIL	??$Transfer@_N@CPersistContext@@QA	+a	mov esi, ecx: another register
+0077ce00	FAIL	??$Transfer@_N@CPersistContext@@QA	+13	dec eax: left out
+0077ce00	FAIL	??$Transfer@_N@CPersistContext@@QA	+15	je 0x2b: the condition turned round
+0077ce00	FAIL	??$Transfer@_N@CPersistContext@@QA	+15	je 0x2b: never taken
+0077ce00	FAIL	??$Transfer@_N@CPersistContext@@QA	+18	jne 0x39: the condition turned round
+0077ce00	FAIL	??$Transfer@_N@CPersistContext@@QA	+18	jne 0x39: never taken
+0077ce00	FAIL	??$Transfer@_N@CPersistContext@@QA	+22	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+0077ce00	FAIL	??$Transfer@_N@CPersistContext@@QA	+2d	push dword ptr [ebp + 8]: offset 4 higher
+0077ce00	PASS	??$Transfer@_N@CPersistContext@@QA	+30	lea ecx, [ebp + 8]: offset 4 higher
+0077ce00	FAIL	??$Transfer@_N@CPersistContext@@QA	+31	push dword ptr [esi + 0x24]: left out
+0077ce00	FAIL	??$Transfer@M@CPersistContext@@QAE	+0	push ebp: left out
+0077ce00	FAIL	??$Transfer@M@CPersistContext@@QAE	+3	push esi: left out
+0077ce00	FAIL	??$Transfer@M@CPersistContext@@QAE	+12	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+0077ce00	FAIL	??$Transfer@M@CPersistContext@@QAE	+14	dec eax: left out
+0077ce00	FAIL	??$Transfer@M@CPersistContext@@QAE	+15	je 0x2d: always taken
+0077ce00	FAIL	??$Transfer@M@CPersistContext@@QAE	+17	dec eax: left out
+0077ce00	FAIL	??$Transfer@M@CPersistContext@@QAE	+18	jne 0x3b: always taken
+0077ce00	FAIL	??$Transfer@M@CPersistContext@@QAE	+1c	mov eax, dword ptr [ebp + 8]: offset 4 higher
+0077ce00	FAIL	??$Transfer@M@CPersistContext@@QAE	+22	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+0077ce00	FAIL	??$Transfer@M@CPersistContext@@QAE	+2d	push dword ptr [ebp + 8]: left out
+0077ce00	FAIL	??$Transfer@M@CPersistContext@@QAE	+35	push dword ptr [esi + 0x24]: offset 4 higher
+0077ce00	FAIL	??$Transfer@M@CPersistContext@@QAE	+3e	ret 4: number ^4
+0077ce00	FAIL	??$Transfer@J@CPersistContext@@QAE	+2	mov ebp, esp: another register
+0077ce00	FAIL	??$Transfer@J@CPersistContext@@QAE	+a	mov esi, ecx: another register
+0077ce00	FAIL	??$Transfer@J@CPersistContext@@QAE	+13	dec eax: left out
+0077ce00	FAIL	??$Transfer@J@CPersistContext@@QAE	+15	je 0x29: the condition turned round
+0077ce00	FAIL	??$Transfer@J@CPersistContext@@QAE	+15	je 0x29: never taken
+0077ce00	FAIL	??$Transfer@J@CPersistContext@@QAE	+18	jne 0x37: the condition turned round
+0077ce00	FAIL	??$Transfer@J@CPersistContext@@QAE	+18	jne 0x37: never taken
+0077ce00	FAIL	??$Transfer@J@CPersistContext@@QAE	+1d	push dword ptr [eax]: left out
+0077ce00	FAIL	??$Transfer@J@CPersistContext@@QAE	+2b	push dword ptr [ebp + 8]: offset 4 higher
+0077ce00	PASS	??$Transfer@J@CPersistContext@@QAE	+2e	lea ecx, [ebp + 8]: offset 4 higher
+0077ce00	FAIL	??$Transfer@J@CPersistContext@@QAE	+2f	push dword ptr [esi + 0x24]: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+0	push ebx: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+8	mov edi, ecx: another register
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+1d	sub eax, 2: number ^4
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+20	je 0x2c: never taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+3d	lea ebx, [edi + 0x34]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+49	je 0x5b: always taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+4c	jne 0x69: always taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+5d	mov ecx, dword ptr [esi + 0x24]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+6f	mov ecx, esi: another register
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+7e	je 0x90: the condition turned round
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+81	jne 0x9e: the condition turned round
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+88	push edx: left out
+007b1f10	PASS	?Transfer@CFishingDef@@UAEXAAVCPer	+98	lea ecx, [esp + 0x18]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+b2	sub eax, 2: number ^4
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+b5	dec eax: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+ba	push ecx: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+c9	push edx: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+e4	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+e8	je 0xfa: never taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+eb	jne 0x108: never taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+fd	push ebx: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+111	lea ebx, [edi + 0x44]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+11d	je 0x12f: always taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+120	jne 0x13d: always taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+131	mov eax, dword ptr [esi + 0x24]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+143	mov ecx, esi: another register
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+152	je 0x164: the condition turned round
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+155	jne 0x172: the condition turned round
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+15c	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007b1f10	PASS	?Transfer@CFishingDef@@UAEXAAVCPer	+16c	lea ecx, [esp + 0x18]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+186	sub eax, 2: number ^4
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+189	dec eax: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+190	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+19d	push ecx: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+1b8	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+1bc	je 0x1ce: never taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+1bf	jne 0x1dc: never taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+1d1	push ebx: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+1e5	lea ebx, [edi + 0x54]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+1f1	je 0x203: always taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+1f4	jne 0x211: always taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+205	mov edx, dword ptr [esi + 0x24]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+217	mov ecx, esi: another register
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+226	je 0x238: the condition turned round
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+229	jne 0x246: the condition turned round
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+230	push eax: left out
+007b1f10	PASS	?Transfer@CFishingDef@@UAEXAAVCPer	+240	lea ecx, [esp + 0x18]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+25a	sub eax, 2: number ^4
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+25d	dec eax: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+264	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+271	push eax: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+28c	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+290	je 0x2a2: never taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+293	jne 0x2b0: never taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+2a5	push ebx: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+2b9	lea ebx, [edi + 0x64]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+2c5	je 0x2d7: always taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+2c8	jne 0x2e5: always taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+2d9	mov ecx, dword ptr [esi + 0x24]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+2eb	mov ecx, esi: another register
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+2fa	je 0x30c: the condition turned round
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+2fd	jne 0x31a: the condition turned round
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+304	push edx: left out
+007b1f10	PASS	?Transfer@CFishingDef@@UAEXAAVCPer	+314	lea ecx, [esp + 0x18]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+32e	sub eax, 2: number ^4
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+331	dec eax: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+336	push ecx: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+345	push edx: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+360	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+364	je 0x376: never taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+367	jne 0x384: never taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+379	push ebx: left out
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+38d	lea ebx, [edi + 0x74]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+399	je 0x3ab: always taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+39c	jne 0x3b9: always taken
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+3ad	mov eax, dword ptr [esi + 0x24]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+3bf	mov ecx, esi: another register
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+3ce	je 0x3e4: the condition turned round
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+3d1	jne 0x3f2: the condition turned round
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+3d8	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007b1f10	FAIL	?Transfer@CFishingDef@@UAEXAAVCPer	+3e8	push edx: left out
+007b1f10	FAIL	??$Transfer@M@CPersistContext@@QAE	+2	mov ebp, esp: another register
+007b1f10	FAIL	??$Transfer@M@CPersistContext@@QAE	+13	dec eax: left out
+007b1f10	FAIL	??$Transfer@M@CPersistContext@@QAE	+15	je 0x2d: never taken
+007b1f10	FAIL	??$Transfer@M@CPersistContext@@QAE	+18	jne 0x3b: never taken
+007b1f10	FAIL	??$Transfer@M@CPersistContext@@QAE	+2f	push dword ptr [ebp + 8]: offset 4 higher
+007b1f10	FAIL	??$Transfer@M@CPersistContext@@QAE	+33	push dword ptr [esi + 0x24]: left out
+007b1f10	FAIL	??$Transfer@J@CPersistContext@@QAE	+3	push esi: left out
+007b1f10	FAIL	??$Transfer@J@CPersistContext@@QAE	+14	dec eax: left out
+007b1f10	FAIL	??$Transfer@J@CPersistContext@@QAE	+17	dec eax: left out
+007b1f10	FAIL	??$Transfer@J@CPersistContext@@QAE	+1c	mov eax, dword ptr [ebp + 8]: offset 4 higher
+007b1f10	FAIL	??$Transfer@J@CPersistContext@@QAE	+29	push dword ptr [ebp + 8]: left out
+007b1f10	FAIL	??$Transfer@J@CPersistContext@@QAE	+3a	ret 4: number ^4
+007b1f10	FAIL	??$TransferVector@J@CPersistContex	+13	mov edx, dword ptr [esp + 8]: offset 4 higher
+007b1f10	FAIL	??$TransferVector@J@CPersistContex	+16	je 0x22: always taken
+007b1f10	FAIL	??$TransferVector@J@CPersistContex	+2c	ret 4: number ^4
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+0	push ebx: left out
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+1	push esi: left out
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+5	mov esi, dword ptr [esp + 0xc]: offset 4 higher
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+6	push edi: left out
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+8	mov edi, ecx: another register
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+f	mov ecx, esi: another register
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+12	lea ebx, [edi + 0x28]: offset 4 higher
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+1a	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+1d	sub eax, 2: number ^4
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+1e	je 0x30: the condition turned round
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+1e	je 0x30: always taken
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+1e	je 0x30: never taken
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+20	dec eax: left out
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+21	jne 0x3b: the condition turned round
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+21	jne 0x3b: always taken
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+21	jne 0x3b: never taken
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+27	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+28	push eax: left out
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+32	mov ecx, dword ptr [esi + 0x24]: offset 4 higher
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+33	push ecx: left out
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+35	mov ecx, ebx: another register
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+41	mov ecx, esi: another register
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+44	add edi, 0x2c: number ^4
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+4c	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+4f	sub eax, 2: number ^4
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+50	je 0x68: the condition turned round
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+50	je 0x68: always taken
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+50	je 0x68: never taken
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+52	dec eax: left out
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+53	jne 0x76: the condition turned round
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+53	jne 0x76: always taken
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+53	jne 0x76: never taken
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+57	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+5c	push edx: left out
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+66	ret 4: number ^4
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+6a	mov eax, dword ptr [esi + 0x24]: offset 4 higher
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+6b	push edi: left out
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+6c	push eax: left out
+007b5740	PASS	?Transfer@CActivateQuestDef@@UAEXA	+70	lea ecx, [esp + 0x18]: offset 4 higher
+007b5740	FAIL	?Transfer@CActivateQuestDef@@UAEXA	+7a	ret 4: number ^4
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+0	push ebp: left out
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+2	mov ebp, esp: another register
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+3	push esi: left out
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+a	mov esi, ecx: another register
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+12	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+13	dec eax: left out
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+14	dec eax: left out
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+15	je 0x2b: the condition turned round
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+15	je 0x2b: always taken
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+15	je 0x2b: never taken
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+17	dec eax: left out
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+18	jne 0x39: the condition turned round
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+18	jne 0x39: always taken
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+18	jne 0x39: never taken
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+1c	mov eax, dword ptr [ebp + 8]: offset 4 higher
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+22	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+23	push eax: left out
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+2d	push dword ptr [ebp + 8]: offset 4 higher
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+2b	push dword ptr [ebp + 8]: left out
+007b5740	PASS	??$Transfer@_N@CPersistContext@@QA	+30	lea ecx, [ebp + 8]: offset 4 higher
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+33	push dword ptr [esi + 0x24]: offset 4 higher
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+31	push dword ptr [esi + 0x24]: left out
+007b5740	FAIL	??$Transfer@_N@CPersistContext@@QA	+3c	ret 4: number ^4
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+0	push esi: left out
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+7	mov esi, ecx: another register
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+f	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+10	dec eax: left out
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+11	dec eax: left out
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+12	je 0x27: the condition turned round
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+12	je 0x27: always taken
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+12	je 0x27: never taken
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+14	dec eax: left out
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+15	jne 0x33: the condition turned round
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+15	jne 0x33: always taken
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+15	jne 0x33: never taken
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+1a	mov eax, dword ptr [esp + 8]: offset 4 higher
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+1b	push dword ptr [eax]: left out
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+1f	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+29	push dword ptr [esi + 0x24]: offset 4 higher
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+27	push dword ptr [esi + 0x24]: left out
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+2d	mov ecx, dword ptr [esp + 0xc]: offset 4 higher
+007b5740	FAIL	??$Transfer@VCDefString@@@CPersist	+35	ret 4: number ^4
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+0	push ebx: left out
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+1	push esi: left out
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+5	mov esi, dword ptr [esp + 0xc]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+6	push edi: left out
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+8	mov edi, ecx: another register
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+f	mov ecx, esi: another register
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+12	lea ebx, [edi + 0x25]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+1a	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+1d	sub eax, 2: number ^4
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+1e	je 0x32: the condition turned round
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+1e	je 0x32: always taken
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+1e	je 0x32: never taken
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+20	dec eax: left out
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+21	jne 0x40: the condition turned round
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+21	jne 0x40: always taken
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+21	jne 0x40: never taken
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+25	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+2a	push eax: left out
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+34	mov ecx, dword ptr [esi + 0x24]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+35	push ebx: left out
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+36	push ecx: left out
+007b7d20	PASS	?Transfer@COverheadDisplayDef@@UAE	+3a	lea ecx, [esp + 0x18]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+46	mov ecx, esi: another register
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+49	lea ebx, [edi + 0x26]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+51	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+54	sub eax, 2: number ^4
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+55	je 0x69: the condition turned round
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+55	je 0x69: always taken
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+55	je 0x69: never taken
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+57	dec eax: left out
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+58	jne 0x77: the condition turned round
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+58	jne 0x77: always taken
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+58	jne 0x77: never taken
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+5c	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+61	push edx: left out
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+6b	mov eax, dword ptr [esi + 0x24]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+6c	push ebx: left out
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+6d	push eax: left out
+007b7d20	PASS	?Transfer@COverheadDisplayDef@@UAE	+71	lea ecx, [esp + 0x18]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+7d	mov ecx, esi: another register
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+80	add edi, 0x27: number ^4
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+88	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+8b	sub eax, 2: number ^4
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+8c	je 0xa4: the condition turned round
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+8c	je 0xa4: always taken
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+8c	je 0xa4: never taken
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+8e	dec eax: left out
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+8f	jne 0xb2: the condition turned round
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+8f	jne 0xb2: always taken
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+8f	jne 0xb2: never taken
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+95	push ecx: left out
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+98	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+a2	ret 4: number ^4
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+a6	mov edx, dword ptr [esi + 0x24]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+a7	push edi: left out
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+a8	push edx: left out
+007b7d20	PASS	?Transfer@COverheadDisplayDef@@UAE	+ac	lea ecx, [esp + 0x18]: offset 4 higher
+007b7d20	FAIL	?Transfer@COverheadDisplayDef@@UAE	+b6	ret 4: number ^4
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+0	push ebp: left out
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+2	mov ebp, esp: another register
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+3	push esi: left out
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+a	mov esi, ecx: another register
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+12	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+13	dec eax: left out
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+14	dec eax: left out
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+15	je 0x2b: the condition turned round
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+15	je 0x2b: always taken
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+15	je 0x2b: never taken
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+17	dec eax: left out
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+18	jne 0x39: the condition turned round
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+18	jne 0x39: always taken
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+18	jne 0x39: never taken
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+1c	mov eax, dword ptr [ebp + 8]: offset 4 higher
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+22	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+23	push eax: left out
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+2d	push dword ptr [ebp + 8]: offset 4 higher
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+2b	push dword ptr [ebp + 8]: left out
+007b7d20	PASS	??$Transfer@_N@CPersistContext@@QA	+30	lea ecx, [ebp + 8]: offset 4 higher
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+33	push dword ptr [esi + 0x24]: offset 4 higher
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+31	push dword ptr [esi + 0x24]: left out
+007b7d20	FAIL	??$Transfer@_N@CPersistContext@@QA	+3c	ret 4: number ^4
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+0	push ebx: left out
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+1	push esi: left out
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+5	mov esi, dword ptr [esp + 0xc]: offset 4 higher
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+6	push edi: left out
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+8	mov edi, ecx: another register
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+f	mov ecx, esi: another register
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+12	lea ebx, [edi + 0x28]: offset 4 higher
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+1a	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+1d	sub eax, 2: number ^4
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+1e	je 0x30: the condition turned round
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+1e	je 0x30: always taken
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+1e	je 0x30: never taken
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+20	dec eax: left out
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+21	jne 0x3e: the condition turned round
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+21	jne 0x3e: always taken
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+21	jne 0x3e: never taken
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+27	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+28	push eax: left out
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+32	mov ecx, dword ptr [esi + 0x24]: offset 4 higher
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+33	push ebx: left out
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+34	push ecx: left out
+007d0070	PASS	?Transfer@CShoveHaPennyRegionDef@@	+38	lea ecx, [esp + 0x18]: offset 4 higher
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+44	mov ecx, esi: another register
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+47	add edi, 0x2c: number ^4
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+4f	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+52	sub eax, 2: number ^4
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+53	je 0x69: the condition turned round
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+53	je 0x69: always taken
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+53	je 0x69: never taken
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+55	dec eax: left out
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+56	jne 0x77: the condition turned round
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+56	jne 0x77: always taken
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+56	jne 0x77: never taken
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+5c	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+5d	push edx: left out
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+67	ret 4: number ^4
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+6b	mov eax, dword ptr [esi + 0x24]: offset 4 higher
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+6c	push edi: left out
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+6d	push eax: left out
+007d0070	PASS	?Transfer@CShoveHaPennyRegionDef@@	+71	lea ecx, [esp + 0x18]: offset 4 higher
+007d0070	FAIL	?Transfer@CShoveHaPennyRegionDef@@	+7b	ret 4: number ^4
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+0	push ebp: left out
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+2	mov ebp, esp: another register
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+3	push esi: left out
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+a	mov esi, ecx: another register
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+12	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+13	dec eax: left out
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+14	dec eax: left out
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+15	je 0x2d: the condition turned round
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+15	je 0x2d: always taken
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+15	je 0x2d: never taken
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+17	dec eax: left out
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+18	jne 0x3b: the condition turned round
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+18	jne 0x3b: always taken
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+18	jne 0x3b: never taken
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+1c	mov eax, dword ptr [ebp + 8]: offset 4 higher
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+1f	push ecx: left out
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+22	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+2f	push dword ptr [ebp + 8]: offset 4 higher
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+2d	push dword ptr [ebp + 8]: left out
+007d0070	PASS	??$Transfer@M@CPersistContext@@QAE	+32	lea ecx, [ebp + 8]: offset 4 higher
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+35	push dword ptr [esi + 0x24]: offset 4 higher
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+33	push dword ptr [esi + 0x24]: left out
+007d0070	FAIL	??$Transfer@M@CPersistContext@@QAE	+3e	ret 4: number ^4
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+0	push ebx: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+7	push esi: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+17	mov ecx, esi: another register
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+34	sub eax, 2: number ^4
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+37	dec eax: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+3c	push ecx: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+4b	push edx: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+69	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+6d	je 0x7f: never taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+70	jne 0x8d: never taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+82	push ebx: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+96	lea ebx, [edi + 0x1cc]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+a5	je 0xb7: always taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+a8	jne 0xc5: always taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+b9	mov eax, dword ptr [esi + 0x24]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+cb	mov ecx, esi: another register
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+dd	je 0xef: the condition turned round
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+e0	jne 0xfd: the condition turned round
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+e7	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007d0a40	PASS	?Transfer@CTavernGameShoveHaPennyD	+f7	lea ecx, [esp + 0x18]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+114	sub eax, 2: number ^4
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+117	dec eax: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+11e	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+12b	push ecx: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+149	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+14d	je 0x15f: never taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+150	jne 0x16d: never taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+162	push ebx: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+176	lea ebx, [edi + 0x1dc]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+185	je 0x197: always taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+188	jne 0x1a5: always taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+199	mov edx, dword ptr [esi + 0x24]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+1ab	mov ecx, esi: another register
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+1bd	je 0x1cf: the condition turned round
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+1c0	jne 0x1dd: the condition turned round
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+1c7	push eax: left out
+007d0a40	PASS	?Transfer@CTavernGameShoveHaPennyD	+1d7	lea ecx, [esp + 0x18]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+1f4	sub eax, 2: number ^4
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+1f7	dec eax: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+1fe	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+20b	push eax: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+229	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+22d	je 0x23f: never taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+230	jne 0x24d: never taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+242	push ebx: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+256	lea ebx, [edi + 0x1ec]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+265	je 0x277: always taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+268	jne 0x285: always taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+279	mov ecx, dword ptr [esi + 0x24]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+28b	mov ecx, esi: another register
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+29d	je 0x2af: the condition turned round
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+2a0	jne 0x2bd: the condition turned round
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+2a7	push edx: left out
+007d0a40	PASS	?Transfer@CTavernGameShoveHaPennyD	+2b7	lea ecx, [esp + 0x18]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+2d4	sub eax, 2: number ^4
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+2d7	dec eax: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+2dc	push ecx: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+2eb	push edx: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+309	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+30d	je 0x31f: never taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+310	jne 0x32d: never taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+322	push ebx: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+336	lea ebx, [edi + 0x1bc]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+345	je 0x357: always taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+348	jne 0x365: always taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+359	mov eax, dword ptr [esi + 0x24]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+36b	mov ecx, esi: another register
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+37d	je 0x38f: the condition turned round
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+380	jne 0x39d: the condition turned round
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+387	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007d0a40	PASS	?Transfer@CTavernGameShoveHaPennyD	+397	lea ecx, [esp + 0x18]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+3b4	sub eax, 2: number ^4
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+3b7	dec eax: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+3be	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+3cb	push ecx: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+3e9	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+3ed	je 0x3ff: never taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+3f0	jne 0x40d: never taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+402	push ebx: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+416	lea ebx, [edi + 0x1f8]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+425	je 0x437: always taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+428	jne 0x445: always taken
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+439	mov edx, dword ptr [esi + 0x24]: offset 4 higher
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+44b	mov ecx, esi: another register
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+45d	je 0x473: the condition turned round
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+460	jne 0x481: the condition turned round
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+467	push eax: left out
+007d0a40	FAIL	?Transfer@CTavernGameShoveHaPennyD	+477	push ecx: left out
+007d0a40	FAIL	??$Transfer@M@CPersistContext@@QAE	+2	mov ebp, esp: another register
+007d0a40	FAIL	??$Transfer@M@CPersistContext@@QAE	+13	dec eax: left out
+007d0a40	FAIL	??$Transfer@M@CPersistContext@@QAE	+15	je 0x2d: never taken
+007d0a40	FAIL	??$Transfer@M@CPersistContext@@QAE	+18	jne 0x3b: never taken
+007d0a40	FAIL	??$Transfer@M@CPersistContext@@QAE	+2f	push dword ptr [ebp + 8]: offset 4 higher
+007d0a40	FAIL	??$Transfer@M@CPersistContext@@QAE	+33	push dword ptr [esi + 0x24]: left out
+007d0a40	FAIL	??$Transfer@J@CPersistContext@@QAE	+3	push esi: left out
+007d0a40	FAIL	??$Transfer@J@CPersistContext@@QAE	+14	dec eax: left out
+007d0a40	FAIL	??$Transfer@J@CPersistContext@@QAE	+17	dec eax: left out
+007d0a40	FAIL	??$Transfer@J@CPersistContext@@QAE	+1c	mov eax, dword ptr [ebp + 8]: offset 4 higher
+007d0a40	FAIL	??$Transfer@J@CPersistContext@@QAE	+29	push dword ptr [ebp + 8]: left out
+007d0a40	FAIL	??$Transfer@J@CPersistContext@@QAE	+3a	ret 4: number ^4
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+0	push esi: left out
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+4	mov esi, dword ptr [esp + 8]: offset 4 higher
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+5	push edi: left out
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+8	lea edi, [ecx + 0x25]: offset 4 higher
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+f	mov ecx, esi: another register
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+17	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+1a	sub eax, 2: number ^4
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+1b	je 0x32: the condition turned round
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+1b	je 0x32: always taken
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+1b	je 0x32: never taken
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+1d	dec eax: left out
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+1e	jne 0x40: the condition turned round
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+1e	jne 0x40: always taken
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+1e	jne 0x40: never taken
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+22	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+27	push eax: left out
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+30	ret 4: number ^4
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+34	mov ecx, dword ptr [esi + 0x24]: offset 4 higher
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+35	push edi: left out
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+36	push ecx: left out
+007e81b0	PASS	?Transfer@CReadableDef@@UAEXAAVCPe	+3a	lea ecx, [esp + 0x14]: offset 4 higher
+007e81b0	FAIL	?Transfer@CReadableDef@@UAEXAAVCPe	+43	ret 4: number ^4
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+0	push ebp: left out
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+2	mov ebp, esp: another register
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+3	push esi: left out
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+a	mov esi, ecx: another register
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+12	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+13	dec eax: left out
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+14	dec eax: left out
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+15	je 0x2b: the condition turned round
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+15	je 0x2b: always taken
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+15	je 0x2b: never taken
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+17	dec eax: left out
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+18	jne 0x39: the condition turned round
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+18	jne 0x39: always taken
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+18	jne 0x39: never taken
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+1c	mov eax, dword ptr [ebp + 8]: offset 4 higher
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+22	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+23	push eax: left out
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+2d	push dword ptr [ebp + 8]: offset 4 higher
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+2b	push dword ptr [ebp + 8]: left out
+007e81b0	PASS	??$Transfer@_N@CPersistContext@@QA	+30	lea ecx, [ebp + 8]: offset 4 higher
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+33	push dword ptr [esi + 0x24]: offset 4 higher
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+31	push dword ptr [esi + 0x24]: left out
+007e81b0	FAIL	??$Transfer@_N@CPersistContext@@QA	+3c	ret 4: number ^4
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+0	push ebp: left out
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+2	mov ebp, esp: another register
+00452045	PASS	??$Transfer@W4ETutorialCategory@@@	+3	push ecx: left out
+00452045	PASS	??$Transfer@W4ETutorialCategory@@@	+4	push esi: left out
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+b	mov esi, ecx: another register
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+13	and dword ptr [ebp - 4], 0: offset 4 higher
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+14	and dword ptr [ebp - 4], 0: number ^4
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+17	mov eax, dword ptr [esi + 0x18]: offset 4 higher
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+18	dec eax: left out
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+19	dec eax: left out
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+1a	je 0x2e: the condition turned round
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+1a	je 0x2e: always taken
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+1a	je 0x2e: never taken
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+1c	dec eax: left out
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+1d	jne 0x3c: the condition turned round
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+1d	jne 0x3c: always taken
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+1d	jne 0x3c: never taken
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+21	mov eax, dword ptr [ebp + 8]: offset 4 higher
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+22	push dword ptr [eax]: left out
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+26	mov ecx, dword ptr [esi + 0x28]: offset 4 higher
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+30	push dword ptr [ebp + 8]: offset 4 higher
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+2e	push dword ptr [ebp + 8]: left out
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+33	lea ecx, [ebp - 4]: offset 4 higher
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+36	push dword ptr [esi + 0x24]: offset 4 higher
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+34	push dword ptr [esi + 0x24]: left out
+00452045	FAIL	??$Transfer@W4ETutorialCategory@@@	+3f	ret 4: number ^4
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+3	mov ecx, dword ptr [esp + 4]: offset 4 higher
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+6	mov eax, dword ptr [ecx + 4]: offset 4 higher
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+7	push esi: left out
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+a	lea esi, [eax + 4]: offset 4 higher
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+d	jl 0x57: the condition turned round
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+d	jl 0x57: always taken
+0040fef0	PASS	?TransferBinaryIn@?$CPersistTraits	+d	jl 0x57: never taken
+0040fef0	PASS	?TransferBinaryIn@?$CPersistTraits	+f	jg 0x15: the condition turned round
+0040fef0	PASS	?TransferBinaryIn@?$CPersistTraits	+f	jg 0x15: always taken
+0040fef0	PASS	?TransferBinaryIn@?$CPersistTraits	+f	jg 0x15: never taken
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+13	jb 0x73: the condition turned round
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+13	jb 0x73: always taken
+0040fef0	PASS	?TransferBinaryIn@?$CPersistTraits	+13	jb 0x73: never taken
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+17	jg 0x73: the condition turned round
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+17	jg 0x73: always taken
+0040fef0	PASS	?TransferBinaryIn@?$CPersistTraits	+17	jg 0x73: never taken
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+19	jl 0x23: the condition turned round
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+19	jl 0x23: always taken
+0040fef0	PASS	?TransferBinaryIn@?$CPersistTraits	+19	jl 0x23: never taken
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+1d	cmp esi, 0x7fffffff: number ^4
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+21	ja 0x65: the condition turned round
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+21	ja 0x65: always taken
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+21	ja 0x65: never taken
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+25	mov edx, dword ptr [ecx + 0x14]: offset 4 higher
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+28	cmp edx, 4: number ^4
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+29	jl 0x4b: the condition turned round
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+29	jl 0x4b: always taken
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+29	jl 0x4b: never taken
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+2d	mov eax, dword ptr [ecx + 0xc]: offset 4 higher
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+2e	push edi: left out
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+33	add eax, 4: number ^4
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+36	mov dword ptr [ecx + 0xc], eax: offset 4 higher
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+3a	mov eax, dword ptr [esp + 0x10]: offset 4 higher
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+3d	add edx, -4: number ^4
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+40	mov dword ptr [ecx + 4], esi: offset 4 higher
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+43	mov dword ptr [ecx + 0x14], edx: offset 4 higher
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+49	ret 8: number ^4
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+4c	push 4: number ^4
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+4b	push 4: left out
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+50	lea edx, [esp + 0xc]: offset 4 higher
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+51	push edx: left out
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+5a	mov ecx, dword ptr [esp + 8]: offset 4 higher
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+5e	mov eax, dword ptr [esp + 0xc]: offset 4 higher
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+63	ret 8: number ^4
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+68	mov ecx, dword ptr [esp + 0xc]: offset 4 higher
+0040fef0	PASS	?TransferBinaryIn@?$CPersistTraits	+6c	mov edx, dword ptr [esp + 8]: offset 4 higher
+0040fef0	FAIL	?TransferBinaryIn@?$CPersistTraits	+71	ret 8: number ^4
+0040fef0	PASS	?TransferBinaryIn@?$CPersistTraits	+76	mov eax, dword ptr [esp + 8]: offset 4 higher
+0040fef0	PASS	?TransferBinaryIn@?$CPersistTraits	+7a	mov edx, dword ptr [esp + 0xc]: offset 4 higher
+0040fef0	PASS	?TransferBinaryIn@?$CPersistTraits	+7f	ret 8: number ^4
+00450ba0	FAIL	??1CThingComponentSet@@QAE@XZ	+0	push esi: left out
+00450ba0	FAIL	??1CThingComponentSet@@QAE@XZ	+2	mov esi, ecx: another register
+00450ba0	FAIL	??1CThingComponentSet@@QAE@XZ	+5	push eax: left out
+00450ba0	FAIL	??1CThingComponentSet@@QAE@XZ	+d	add esp, 4: number ^4
+00450ba0	FAIL	??1CThingComponentSet@@QAE@XZ	+10	mov dword ptr [esi], 0: number ^4
+00450ba0	FAIL	??1CThingComponentSet@@QAE@XZ	+16	mov byte ptr [esi + 4], 0: offset 4 higher
+00450ba0	FAIL	??1CThingComponentSet@@QAE@XZ	+17	mov byte ptr [esi + 4], 0: number ^4

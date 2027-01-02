@@ -1,0 +1,15 @@
+address	leaf
+0040fef0	?TransferBinaryIn@?$CPersistTraits@W4ETutorialCategory@@@@QAEXAAVCMemoryDataInputStream@@AAW4ETutorialCategory@@@Z
+00450ba0	??1CThingComponentSet@@QAE@XZ
+00452045	??$Transfer@W4ETutorialCategory@@@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z
+00676ad0	??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ
+00676be0	?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z
+006bc290	?TransferGameState@CRegion@@QAEXAAVCPersistContext@@@Z
+0074c5f0	?Transfer@CCreatureGeneratorDef@@UAEXAAVCPersistContext@@@Z
+0077ce00	?Transfer@CHighlightItemDef@@UAEXAAVCPersistContext@@@Z
+007b1f10	?Transfer@CFishingDef@@UAEXAAVCPersistContext@@@Z
+007b5740	?Transfer@CActivateQuestDef@@UAEXAAVCPersistContext@@@Z
+007b7d20	?Transfer@COverheadDisplayDef@@UAEXAAVCPersistContext@@@Z
+007d0070	?Transfer@CShoveHaPennyRegionDef@@UAEXAAVCPersistContext@@@Z
+007d0a40	?Transfer@CTavernGameShoveHaPennyDef@@UAEXAAVCPersistContext@@@Z
+007e81b0	?Transfer@CReadableDef@@UAEXAAVCPersistContext@@@Z

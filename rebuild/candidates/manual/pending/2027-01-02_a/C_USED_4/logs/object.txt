@@ -1,0 +1,178 @@
+== 0040fef0 head 3 functions, kit 3; gone ?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z ?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+  new  sel 2   41 None no home                                  ?IsValidPosition@CDataInputStream@@SA_N_J@Z
+  new  sel 2  112 None no home                                  ?Read@CDataInputStream@@QAEXPAXJ@Z
+  old  sel 2  129 0040fef0 EQ                                       ?TransferBinaryIn@?$CPersistTraits@W4ETutorialCategory@@@@QAEXAAVCMemoryDataInputStream@@AAW4ETutorialCategory@@@Z
+  self EQ
+== 00452045 head 3 functions, kit 4; gone -
+  old  sel 2    6 None no home                                  ??0?$CPersistTraits@W4ETutorialCategory@@@@QAE@XZ
+  old  sel 2   18 None no home                                  ?TransferBinaryOut@?$CPersistTraits@W4ETutorialCategory@@@@QAEXAAVCDataOutputStream@@W4ETutorialCategory@@@Z
+  old  sel 2   65 00452045 EQ                                       ??$Transfer@W4ETutorialCategory@@@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z
+  new  sel 1    6 None no home                                  ?AddressOfFunction@?A0xf939e2d5@@YAP8CPersistContext@@AEXAAW4ETutorialCategory@@@ZXZ
+  self EQ
+== 00450ba0 head 2 functions, kit 6; gone -
+  new  sel 2   13 None no home                                  ??0?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ
+  old  sel 2   26 None no home                                  ??1?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ
+  new  sel 2   13 None no home                                  ??0CThingComponentSet@@QAE@XZ
+  old  sel 2   26 00450ba0 EQ                                       ??1CThingComponentSet@@QAE@XZ
+  new  sel 1    9 None no home                                  ?UseSet@?A0x9b5ff380@@YAXXZ
+  new  sel 1    6 None no home                                  ?AddressOfUseSet@?A0x9b5ff380@@YAP6AXXZXZ
+  self EQ
+== 00676be0 head 28 functions, kit 28; gone -
+  old  sel 2  112 None no home                                  ?Read@CDataInputStream@@QAEXPAXJ@Z
+  old  sel 2   15 None no home                                  ?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z
+  old  sel 2    9 0042d9d0 EQ                                       ??0CDefString@@QAE@XZ
+  old  sel 2   17 None no home                                  ?TransferBinaryIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefString@@@Z
+  old  sel 2   19 None no home                                  ?TransferBinaryOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCDataOutputStream@@ABVCDefString@@@Z
+  old  sel 2    9 None no home                                  ??0?$CPersistTraits@M@@QAE@XZ
+  old  sel 2    1 None no home                                  ??1?$CPersistTraits@M@@QAE@XZ
+  old  sel 2  109 0040efb0 EQ                                       ?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z
+  old  sel 2   19 None no home                                  ?TransferBinaryOut@?$CPersistTraits@M@@QAEXAAVCDataOutputStream@@ABM@Z
+  old  sel 2   64 00431061 bytes                                    ??$Transfer@M@CPersistContext@@QAEXAAM@Z
+  old  sel 2    9 None no home                                  ??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+  old  sel 2   17 None no home                                  ?TransferBinaryIn@?$CPersistTraits@VCThingComponentSet@@@@QAEXAAVCMemoryDataInputStream@@AAVCThingComponentSet@@@Z
+  old  sel 2   17 None no home                                  ?TransferBinaryOut@?$CPersistTraits@VCThingComponentSet@@@@QAEXAAVCDataOutputStream@@ABVCThingComponentSet@@@Z
+  old  sel 2   26 None no home                                  ??1?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ
+  old  sel 2    9 None no home                                  ??0?$CPersistTraits@J@@QAE@XZ
+  old  sel 2   17 None no home                                  ?TransferBinaryOut@?$CPersistTraits@J@@QAEXAAVCDataOutputStream@@J@Z
+  old  sel 2   92 None no home                                  ??$ReadType@J@CDataInputStream@@QAEJXZ
+  old  sel 2   13 None no home                                  ??0?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ
+  old  sel 2   92 None no home                                  ?ReadSLONG@CDataInputStream@@QAEJXZ
+  old  sel 2   55 0045228f EQ                                       ??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z
+  old  sel 2   26 00450ba0 EQ                                       ??1CThingComponentSet@@QAE@XZ
+  old  sel 2  129 0040fe60 EQ                                       ?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+  old  sel 2   26 None no home                                  ??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ
+  old  sel 2   13 None no home                                  ??0CThingComponentSet@@QAE@XZ
+  old  sel 2   60 00431102 bytes                                    ??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+  old  sel 2   13 None no home                                  ??0?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ
+  old  sel 2   78 None no home                                  ??$Transfer@VCThingComponentSet@@@CPersistContext@@QAEXAAVCThingComponentSet@@@Z
+  old  sel 1 1772 00676be0 EQ                                       ?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z
+  self EQ
+== 006bc290 head 4 functions, kit 9; gone ?TransferBinaryOut@?$CPersistTraits@_N@@SAXPAVCDataOutputStream@@AB_N@ ??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z
+  new  sel 2  112 None no home                                  ?Read@CDataInputStream@@QAEXPAXJ@Z
+  chg  sel 2    6 None no home                                  ??0?$CPersistTraits@_N@@QAE@XZ
+  new  sel 2    1 None no home                                  ??1?$CPersistTraits@_N@@QAE@XZ
+  new  sel 2   21 None no home                                  ?TransferBinaryOut@?$CPersistTraits@_N@@QAEXAAVCDataOutputStream@@AB_N@Z
+  new  sel 2   88 None no home                                  ??$ReadType@E@CDataInputStream@@QAEEXZ
+  new  sel 2  101 None no home                                  ?ReadEBOOL@CDataInputStream@@QAE_NXZ
+  new  sel 2  114 00403eb0 EQ                                       ?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z
+  new  sel 2   62 0043314a bytes                                    ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+  old  sel 1  184 006bc290 EQ                                       ?TransferGameState@CRegion@@QAEXAAVCPersistContext@@@Z
+  self EQ
+== 0074c5f0 head 9 functions, kit 15; gone ?TransferBinaryOut@?$CPersistTraits@J@@SAXPAVCDataOutputStream@@ABJ@Z ?TransferBinaryOut@?$CPersistTraits@VCDefString@@@@SAXPAVCDataOutputSt ?Transfer@CPersistContext@@QAEXPBDAAV?$vector@JV?$allocator@J@std@@@st ??$Transfer@VCDefString@@@CPersistContext@@QAEXPBDAAVCDefString@@@Z ??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z
+  new  sel 2  112 None no home                                  ?Read@CDataInputStream@@QAEXPAXJ@Z
+  new  sel 2   15 None no home                                  ?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z
+  new  sel 2    9 0042d9d0 EQ                                       ??0CDefString@@QAE@XZ
+  old  sel 2   17 None no home                                  ?TransferBinaryIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefString@@@Z
+  new  sel 2   19 None no home                                  ?TransferBinaryOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCDataOutputStream@@ABVCDefString@@@Z
+  new  sel 2   46 00466a47 EQ                                       ??$TransferVector@J@CPersistContext@@QAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+  chg  sel 2    9 None no home                                  ??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+  chg  sel 2    9 None no home                                  ??0?$CPersistTraits@J@@QAE@XZ
+  new  sel 2   17 None no home                                  ?TransferBinaryOut@?$CPersistTraits@J@@QAEXAAVCDataOutputStream@@J@Z
+  new  sel 2   92 None no home                                  ??$ReadType@J@CDataInputStream@@QAEJXZ
+  new  sel 2   92 None no home                                  ?ReadSLONG@CDataInputStream@@QAEJXZ
+  new  sel 2   55 0045228f EQ                                       ??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z
+  new  sel 2  129 0040fe60 EQ                                       ?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+  new  sel 2   60 00431102 bytes                                    ??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+  old  sel 1  218 0074c5f0 EQ                                       ?Transfer@CCreatureGeneratorDef@@UAEXAAVCPersistContext@@@Z
+  self EQ
+== 0077ce00 head 10 functions, kit 20; gone ?TransferBinaryOut@?$CPersistTraits@_N@@SAXPAVCDataOutputStream@@AB_N@ ?TransferBinaryOut@?$CPersistTraits@J@@SAXPAVCDataOutputStream@@ABJ@Z ?TransferBinaryOut@?$CPersistTraits@M@@SAXPAVCDataOutputStream@@ABM@Z ??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z ??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z ??$Transfer@M@CPersistContext@@QAEXPBDAAM@Z
+  new  sel 2  112 None no home                                  ?Read@CDataInputStream@@QAEXPAXJ@Z
+  chg  sel 2    6 None no home                                  ??0?$CPersistTraits@_N@@QAE@XZ
+  new  sel 2    1 None no home                                  ??1?$CPersistTraits@_N@@QAE@XZ
+  chg  sel 2    9 None no home                                  ??0?$CPersistTraits@M@@QAE@XZ
+  new  sel 2    1 None no home                                  ??1?$CPersistTraits@M@@QAE@XZ
+  new  sel 2  109 0040efb0 EQ                                       ?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z
+  new  sel 2   21 None no home                                  ?TransferBinaryOut@?$CPersistTraits@_N@@QAEXAAVCDataOutputStream@@AB_N@Z
+  new  sel 2   19 None no home                                  ?TransferBinaryOut@?$CPersistTraits@M@@QAEXAAVCDataOutputStream@@ABM@Z
+  new  sel 2   64 00431061 bytes                                    ??$Transfer@M@CPersistContext@@QAEXAAM@Z
+  chg  sel 2    9 None no home                                  ??0?$CPersistTraits@J@@QAE@XZ
+  new  sel 2   17 None no home                                  ?TransferBinaryOut@?$CPersistTraits@J@@QAEXAAVCDataOutputStream@@J@Z
+  new  sel 2   92 None no home                                  ??$ReadType@J@CDataInputStream@@QAEJXZ
+  new  sel 2   88 None no home                                  ??$ReadType@E@CDataInputStream@@QAEEXZ
+  new  sel 2   92 None no home                                  ?ReadSLONG@CDataInputStream@@QAEJXZ
+  new  sel 2  101 None no home                                  ?ReadEBOOL@CDataInputStream@@QAE_NXZ
+  new  sel 2  114 00403eb0 EQ                                       ?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z
+  new  sel 2   62 0043314a bytes                                    ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+  new  sel 2  129 0040fe60 EQ                                       ?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+  new  sel 2   60 00431102 bytes                                    ??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+  old  sel 1  445 0077ce00 EQ                                       ?Transfer@CHighlightItemDef@@UAEXAAVCPersistContext@@@Z
+  self EQ
+== 007b5740 head 9 functions, kit 15; gone ?TransferBinaryOut@?$CPersistTraits@_N@@SAXPAVCDataOutputStream@@AB_N@ ?TransferBinaryOut@?$CPersistTraits@VCDefString@@@@SAXPAVCDataOutputSt ??$Transfer@VCDefString@@@CPersistContext@@QAEXPBDAAVCDefString@@@Z ??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z
+  new  sel 2  112 None no home                                  ?Read@CDataInputStream@@QAEXPAXJ@Z
+  old  sel 2   15 None no home                                  ?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z
+  new  sel 2    9 0042d9d0 EQ                                       ??0CDefString@@QAE@XZ
+  old  sel 2   17 None no home                                  ?TransferBinaryIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefString@@@Z
+  new  sel 2   19 None no home                                  ?TransferBinaryOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCDataOutputStream@@ABVCDefString@@@Z
+  chg  sel 2    6 None no home                                  ??0?$CPersistTraits@_N@@QAE@XZ
+  new  sel 2    1 None no home                                  ??1?$CPersistTraits@_N@@QAE@XZ
+  new  sel 2   21 None no home                                  ?TransferBinaryOut@?$CPersistTraits@_N@@QAEXAAVCDataOutputStream@@AB_N@Z
+  chg  sel 2    9 None no home                                  ??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+  new  sel 2   88 None no home                                  ??$ReadType@E@CDataInputStream@@QAEEXZ
+  new  sel 2  101 None no home                                  ?ReadEBOOL@CDataInputStream@@QAE_NXZ
+  new  sel 2  114 00403eb0 EQ                                       ?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z
+  new  sel 2   62 0043314a bytes                                    ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+  new  sel 2   55 0045228f EQ                                       ??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z
+  old  sel 1  124 007b5740 EQ                                       ?Transfer@CActivateQuestDef@@UAEXAAVCPersistContext@@@Z
+  self EQ
+== 007b1f10 head 8 functions, kit 14; gone ?TransferBinaryOut@?$CPersistTraits@J@@SAXPAVCDataOutputStream@@ABJ@Z ?TransferBinaryOut@?$CPersistTraits@M@@SAXPAVCDataOutputStream@@ABM@Z ?Transfer@CPersistContext@@QAEXPBDAAV?$vector@JV?$allocator@J@std@@@st ??$Transfer@M@CPersistContext@@QAEXPBDAAM@Z ??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z
+  new  sel 2  112 None no home                                  ?Read@CDataInputStream@@QAEXPAXJ@Z
+  chg  sel 2    9 None no home                                  ??0?$CPersistTraits@M@@QAE@XZ
+  new  sel 2    1 None no home                                  ??1?$CPersistTraits@M@@QAE@XZ
+  new  sel 2  109 0040efb0 EQ                                       ?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z
+  new  sel 2   19 None no home                                  ?TransferBinaryOut@?$CPersistTraits@M@@QAEXAAVCDataOutputStream@@ABM@Z
+  new  sel 2   64 00431061 bytes                                    ??$Transfer@M@CPersistContext@@QAEXAAM@Z
+  new  sel 2   46 00466a47 EQ                                       ??$TransferVector@J@CPersistContext@@QAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+  chg  sel 2    9 None no home                                  ??0?$CPersistTraits@J@@QAE@XZ
+  new  sel 2   17 None no home                                  ?TransferBinaryOut@?$CPersistTraits@J@@QAEXAAVCDataOutputStream@@J@Z
+  new  sel 2   92 None no home                                  ??$ReadType@J@CDataInputStream@@QAEJXZ
+  new  sel 2   92 None no home                                  ?ReadSLONG@CDataInputStream@@QAEJXZ
+  new  sel 2  129 0040fe60 EQ                                       ?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+  new  sel 2   60 00431102 bytes                                    ??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+  old  sel 1 1016 007b1f10 EQ                                       ?Transfer@CFishingDef@@UAEXAAVCPersistContext@@@Z
+  self EQ
+== 007b7d20 head 4 functions, kit 9; gone ?TransferBinaryOut@?$CPersistTraits@_N@@SAXPAVCDataOutputStream@@AB_N@ ??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z
+  new  sel 2  112 None no home                                  ?Read@CDataInputStream@@QAEXPAXJ@Z
+  chg  sel 2    6 None no home                                  ??0?$CPersistTraits@_N@@QAE@XZ
+  new  sel 2    1 None no home                                  ??1?$CPersistTraits@_N@@QAE@XZ
+  new  sel 2   21 None no home                                  ?TransferBinaryOut@?$CPersistTraits@_N@@QAEXAAVCDataOutputStream@@AB_N@Z
+  new  sel 2   88 None no home                                  ??$ReadType@E@CDataInputStream@@QAEEXZ
+  new  sel 2  101 None no home                                  ?ReadEBOOL@CDataInputStream@@QAE_NXZ
+  new  sel 2  114 00403eb0 EQ                                       ?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z
+  new  sel 2   62 0043314a bytes                                    ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+  old  sel 1  184 007b7d20 EQ                                       ?Transfer@COverheadDisplayDef@@UAEXAAVCPersistContext@@@Z
+  self EQ
+== 007d0070 head 4 functions, kit 7; gone ?TransferBinaryOut@?$CPersistTraits@M@@SAXPAVCDataOutputStream@@ABM@Z ??$Transfer@M@CPersistContext@@QAEXPBDAAM@Z
+  new  sel 2  112 None no home                                  ?Read@CDataInputStream@@QAEXPAXJ@Z
+  chg  sel 2    9 None no home                                  ??0?$CPersistTraits@M@@QAE@XZ
+  new  sel 2    1 None no home                                  ??1?$CPersistTraits@M@@QAE@XZ
+  new  sel 2  109 0040efb0 EQ                                       ?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z
+  new  sel 2   19 None no home                                  ?TransferBinaryOut@?$CPersistTraits@M@@QAEXAAVCDataOutputStream@@ABM@Z
+  new  sel 2   64 00431061 bytes                                    ??$Transfer@M@CPersistContext@@QAEXAAM@Z
+  old  sel 1  125 007d0070 EQ                                       ?Transfer@CShoveHaPennyRegionDef@@UAEXAAVCPersistContext@@@Z
+  self EQ
+== 007d0a40 head 7 functions, kit 13; gone ?TransferBinaryOut@?$CPersistTraits@J@@SAXPAVCDataOutputStream@@ABJ@Z ?TransferBinaryOut@?$CPersistTraits@M@@SAXPAVCDataOutputStream@@ABM@Z ??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z ??$Transfer@M@CPersistContext@@QAEXPBDAAM@Z
+  new  sel 2  112 None no home                                  ?Read@CDataInputStream@@QAEXPAXJ@Z
+  chg  sel 2    9 None no home                                  ??0?$CPersistTraits@M@@QAE@XZ
+  new  sel 2    1 None no home                                  ??1?$CPersistTraits@M@@QAE@XZ
+  new  sel 2  109 0040efb0 EQ                                       ?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z
+  new  sel 2   19 None no home                                  ?TransferBinaryOut@?$CPersistTraits@M@@QAEXAAVCDataOutputStream@@ABM@Z
+  new  sel 2   64 00431061 bytes                                    ??$Transfer@M@CPersistContext@@QAEXAAM@Z
+  chg  sel 2    9 None no home                                  ??0?$CPersistTraits@J@@QAE@XZ
+  new  sel 2   17 None no home                                  ?TransferBinaryOut@?$CPersistTraits@J@@QAEXAAVCDataOutputStream@@J@Z
+  new  sel 2   92 None no home                                  ??$ReadType@J@CDataInputStream@@QAEJXZ
+  new  sel 2   92 None no home                                  ?ReadSLONG@CDataInputStream@@QAEJXZ
+  new  sel 2  129 0040fe60 EQ                                       ?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+  new  sel 2   60 00431102 bytes                                    ??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+  old  sel 1 1159 007d0a40 EQ                                       ?Transfer@CTavernGameShoveHaPennyDef@@UAEXAAVCPersistContext@@@Z
+  self EQ
+== 007e81b0 head 4 functions, kit 9; gone ?TransferBinaryOut@?$CPersistTraits@_N@@SAXPAVCDataOutputStream@@AB_N@ ??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z
+  new  sel 2  112 None no home                                  ?Read@CDataInputStream@@QAEXPAXJ@Z
+  chg  sel 2    6 None no home                                  ??0?$CPersistTraits@_N@@QAE@XZ
+  new  sel 2    1 None no home                                  ??1?$CPersistTraits@_N@@QAE@XZ
+  new  sel 2   21 None no home                                  ?TransferBinaryOut@?$CPersistTraits@_N@@QAEXAAVCDataOutputStream@@AB_N@Z
+  new  sel 2   88 None no home                                  ??$ReadType@E@CDataInputStream@@QAEEXZ
+  new  sel 2  101 None no home                                  ?ReadEBOOL@CDataInputStream@@QAE_NXZ
+  new  sel 2  114 00403eb0 EQ                                       ?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z
+  new  sel 2   62 0043314a bytes                                    ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+  old  sel 1   69 007e81b0 EQ                                       ?Transfer@CReadableDef@@UAEXAAVCPersistContext@@@Z
+  self EQ

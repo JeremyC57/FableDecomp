@@ -1,0 +1,2 @@
+address	from	to	rule
+00450ba0	NODUPLICATES	ANY	~CThingComponentSet is compiler-generated (COMPGEN) in the type records of Ego_r.pdb and FableWin.pdb; equal copy in 0x00676BE0

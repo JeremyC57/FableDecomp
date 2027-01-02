@@ -1,0 +1,16 @@
+home	row	type	copy bytes	runs	different	blocks home	blocks copy	reads of the zero value	mistakes found	not found	places that refer to the copy	sha1
+00431102	0074c5f0	long	60	735	0	5/5	5/5	0	23 / 24	+2c lea ecx, [ebp + 8]	0	535c5abfc792b692487aebe819b9dca9ceecd7e5
+00431102	0077ce00	long	60	735	0	5/5	5/5	0	23 / 24	+2c lea ecx, [ebp + 8]	0	535c5abfc792b692487aebe819b9dca9ceecd7e5
+00431102	007b1f10	long	60	735	0	5/5	5/5	0	23 / 24	+2c lea ecx, [ebp + 8]	0	535c5abfc792b692487aebe819b9dca9ceecd7e5
+00431102	007d0a40	long	60	735	0	5/5	5/5	0	23 / 24	+2c lea ecx, [ebp + 8]	0	535c5abfc792b692487aebe819b9dca9ceecd7e5
+00431102	00676ad0	long	60	735	0	5/5	5/5	0	23 / 24	+2c lea ecx, [ebp + 8]	0	535c5abfc792b692487aebe819b9dca9ceecd7e5
+00431061	0077ce00	float	64	735	0	5/5	5/5	0	25 / 26	+30 lea ecx, [ebp + 8]	0	9e07b02a9f36664849d8dfbd906fad58b539fd4d
+00431061	007b1f10	float	64	735	0	5/5	5/5	0	25 / 26	+30 lea ecx, [ebp + 8]	0	9e07b02a9f36664849d8dfbd906fad58b539fd4d
+00431061	007d0070	float	64	735	0	5/5	5/5	0	25 / 26	+30 lea ecx, [ebp + 8]	0	9e07b02a9f36664849d8dfbd906fad58b539fd4d
+00431061	007d0a40	float	64	735	0	5/5	5/5	0	25 / 26	+30 lea ecx, [ebp + 8]	0	9e07b02a9f36664849d8dfbd906fad58b539fd4d
+00431061	00676ad0	float	64	735	0	5/5	5/5	0	25 / 26	+30 lea ecx, [ebp + 8]	0	9e07b02a9f36664849d8dfbd906fad58b539fd4d
+0043314a	006bc290	bool	62	735	0	5/5	5/5	0	24 / 25	+2e lea ecx, [ebp + 8]	0	e4f91e336448625d4e88164f132b9b28d5670311
+0043314a	0077ce00	bool	62	735	0	5/5	5/5	0	24 / 25	+2e lea ecx, [ebp + 8]	0	e4f91e336448625d4e88164f132b9b28d5670311
+0043314a	007b5740	bool	62	735	0	5/5	5/5	0	24 / 25	+2e lea ecx, [ebp + 8]	0	e4f91e336448625d4e88164f132b9b28d5670311
+0043314a	007b7d20	bool	62	735	0	5/5	5/5	0	24 / 25	+2e lea ecx, [ebp + 8]	0	e4f91e336448625d4e88164f132b9b28d5670311
+0043314a	007e81b0	bool	62	735	0	5/5	5/5	0	24 / 25	+2e lea ecx, [ebp + 8]	0	e4f91e336448625d4e88164f132b9b28d5670311

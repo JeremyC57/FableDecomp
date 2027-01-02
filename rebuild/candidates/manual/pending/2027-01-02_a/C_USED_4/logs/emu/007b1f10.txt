@@ -1,0 +1,120 @@
+735 runs for each function: modes 0 to 4, 5 and -1; 15 values; 0, 1, 3, 4, 5, 8 or 64 bytes left in the chunk of the stream
+
+== Transfer<long> : home 0x00431102, 65 bytes; copy in 0x007B1F10, 60 bytes
+   0   push  ebp                        | 0   push  ebp                       
+   1   mov   ebp, esp                   | 1   mov   ebp, esp                  
+   3   push  ecx                        | 3   push  esi                       
+   4   push  esi                        | 4   push  0x122d70e                 
+   5   push  0x122d70e                  | 9   mov   esi, ecx                  
+   a   mov   esi, ecx                   | b   call  0x404500                  
+   c   call  0x404500                   | 10  mov   eax, dword ptr [esi + 0x18]
+   11  and   dword ptr [ebp - 4], 0     | 13  dec   eax                       
+   15  mov   eax, dword ptr [esi + 0x18] | 14  dec   eax                       
+   18  dec   eax                        | 15  je    0x3000029                 
+   19  dec   eax                        | 17  dec   eax                       
+   1a  je    0x431130                   | 18  jne   0x3000037                 
+   1c  dec   eax                        | 1a  mov   eax, dword ptr [ebp + 8]  
+   1d  jne   0x43113e                   | 1d  push  dword ptr [eax]           
+   1f  mov   eax, dword ptr [ebp + 8]   | 1f  mov   ecx, dword ptr [esi + 0x28]
+   22  push  dword ptr [eax]            | 22  call  0x993eb0                  
+   24  mov   ecx, dword ptr [esi + 0x28] | 27  jmp   0x3000037                 
+   27  call  0x993eb0                   | 29  push  dword ptr [ebp + 8]       
+   2c  jmp   0x43113e                   | 2c  lea   ecx, [ebp + 8]            
+   2e  push  dword ptr [ebp + 8]        | 2f  push  dword ptr [esi + 0x24]    
+   31  lea   ecx, [ebp - 4]             | 32  call  0x40fe60                  
+   34  push  dword ptr [esi + 0x24]     | 37  pop   esi                       
+   37  call  0x40fe60                   | 38  pop   ebp                       
+   3c  pop   esi                        | 39  ret   4                         
+   3d  leave                            |                                     
+   3e  ret   4                          |                                     
+   calls by mode: -1: CheckCRC (105); 0: CheckCRC (105); 1: CheckCRC (105); 2: CheckCRC (60); 2: CheckCRC Overflow (45); 3: CheckCRC WriteSLONG (105); 4: CheckCRC (105); 5: CheckCRC (105)
+   different results: 0 of 735; blocks run: home 5/5, copy 5/5
+   reads of the home's traits value in all runs: 0; with a planted reader that loads it: 1
+   mistake at +00 push  ebp                        left out                     found in 735 runs
+   mistake at +01 mov   ebp, esp                   left out                     found in 210 runs
+   mistake at +03 push  esi                        left out                     found in 735 runs
+   mistake at +04 push  0x122d70e                  the address one byte further found in 735 runs
+   mistake at +09 mov   esi, ecx                   left out                     found in 735 runs
+   mistake at +0b call  0x404500                   another function is called   found in 735 runs
+   mistake at +10 mov   eax, dword ptr [esi + 0x18] the word 4 bytes further     found in 210 runs
+   mistake at +13 dec   eax                        left out                     found in 315 runs
+   mistake at +14 dec   eax                        left out                     found in 315 runs
+   mistake at +15 je    0x3000029                  the opposite test            found in 735 runs
+   mistake at +17 dec   eax                        left out                     found in 105 runs
+   mistake at +18 jne   0x3000037                  the opposite test            found in 630 runs
+   mistake at +1a mov   eax, dword ptr [ebp + 8]   the word 4 bytes further     found in 105 runs
+   mistake at +1d push  dword ptr [eax]            left out                     found in 105 runs
+   mistake at +1f mov   ecx, dword ptr [esi + 0x28] the word 4 bytes further     found in 105 runs
+   mistake at +22 call  0x993eb0                   another function is called   found in 105 runs
+   mistake at +27 jmp   0x3000037                  left out                     found in 105 runs
+   mistake at +29 push  dword ptr [ebp + 8]        the word 4 bytes further     found in 105 runs
+   mistake at +2c lea   ecx, [ebp + 8]             the word 4 bytes further     NOT FOUND
+   mistake at +2f push  dword ptr [esi + 0x24]     the word 4 bytes further     found in 105 runs
+   mistake at +32 call  0x40fe60                   another function is called   found in 105 runs
+   mistake at +37 pop   esi                        left out                     found in 735 runs
+   mistake at +38 pop   ebp                        left out                     found in 735 runs
+   mistake at +39 ret   4                          one argument too many        found in 735 runs
+   mistakes found 23 / 24
+
+== Transfer<float> : home 0x00431061, 70 bytes; copy in 0x007B1F10, 64 bytes
+   0   push  ebp                        | 0   push  ebp                       
+   1   mov   ebp, esp                   | 1   mov   ebp, esp                  
+   3   push  ecx                        | 3   push  esi                       
+   4   push  esi                        | 4   push  0x122d70e                 
+   5   push  0x122d70e                  | 9   mov   esi, ecx                  
+   a   mov   esi, ecx                   | b   call  0x404500                  
+   c   call  0x404500                   | 10  mov   eax, dword ptr [esi + 0x18]
+   11  fldz                             | 13  dec   eax                       
+   13  mov   eax, dword ptr [esi + 0x18] | 14  dec   eax                       
+   16  fstp  dword ptr [ebp - 4]        | 15  je    0x300002d                 
+   19  dec   eax                        | 17  dec   eax                       
+   1a  dec   eax                        | 18  jne   0x300003b                 
+   1b  je    0x431094                   | 1a  mov   eax, dword ptr [ebp + 8]  
+   1d  dec   eax                        | 1d  fld   dword ptr [eax]           
+   1e  jne   0x4310a2                   | 1f  push  ecx                       
+   20  mov   eax, dword ptr [ebp + 8]   | 20  mov   ecx, dword ptr [esi + 0x28]
+   23  fld   dword ptr [eax]            | 23  fstp  dword ptr [esp]           
+   25  push  ecx                        | 26  call  0x993ee0                  
+   26  mov   ecx, dword ptr [esi + 0x28] | 2b  jmp   0x300003b                 
+   29  fstp  dword ptr [esp]            | 2d  push  dword ptr [ebp + 8]       
+   2c  call  0x993ee0                   | 30  lea   ecx, [ebp + 8]            
+   31  jmp   0x4310a2                   | 33  push  dword ptr [esi + 0x24]    
+   33  push  dword ptr [ebp + 8]        | 36  call  0x40efb0                  
+   36  lea   ecx, [ebp - 4]             | 3b  pop   esi                       
+   39  push  dword ptr [esi + 0x24]     | 3c  pop   ebp                       
+   3c  call  0x40efb0                   | 3d  ret   4                         
+   41  pop   esi                        |                                     
+   42  leave                            |                                     
+   43  ret   4                          |                                     
+   calls by mode: -1: CheckCRC (105); 0: CheckCRC (105); 1: CheckCRC (105); 2: CheckCRC (60); 2: CheckCRC Overflow (45); 3: CheckCRC WriteFloat (105); 4: CheckCRC (105); 5: CheckCRC (105)
+   different results: 0 of 735; blocks run: home 5/5, copy 5/5
+   reads of the home's traits value in all runs: 0; with a planted reader that loads it: 1
+   mistake at +00 push  ebp                        left out                     found in 735 runs
+   mistake at +01 mov   ebp, esp                   left out                     found in 210 runs
+   mistake at +03 push  esi                        left out                     found in 735 runs
+   mistake at +04 push  0x122d70e                  the address one byte further found in 735 runs
+   mistake at +09 mov   esi, ecx                   left out                     found in 735 runs
+   mistake at +0b call  0x404500                   another function is called   found in 735 runs
+   mistake at +10 mov   eax, dword ptr [esi + 0x18] the word 4 bytes further     found in 210 runs
+   mistake at +13 dec   eax                        left out                     found in 315 runs
+   mistake at +14 dec   eax                        left out                     found in 315 runs
+   mistake at +15 je    0x300002d                  the opposite test            found in 735 runs
+   mistake at +17 dec   eax                        left out                     found in 105 runs
+   mistake at +18 jne   0x300003b                  the opposite test            found in 630 runs
+   mistake at +1a mov   eax, dword ptr [ebp + 8]   the word 4 bytes further     found in 105 runs
+   mistake at +1d fld   dword ptr [eax]            left out                     found in 105 runs
+   mistake at +1f push  ecx                        left out                     found in 105 runs
+   mistake at +20 mov   ecx, dword ptr [esi + 0x28] the word 4 bytes further     found in 105 runs
+   mistake at +23 fstp  dword ptr [esp]            left out                     found in 105 runs
+   mistake at +26 call  0x993ee0                   another function is called   found in 105 runs
+   mistake at +2b jmp   0x300003b                  left out                     found in 105 runs
+   mistake at +2d push  dword ptr [ebp + 8]        the word 4 bytes further     found in 105 runs
+   mistake at +30 lea   ecx, [ebp + 8]             the word 4 bytes further     NOT FOUND
+   mistake at +33 push  dword ptr [esi + 0x24]     the word 4 bytes further     found in 105 runs
+   mistake at +36 call  0x40efb0                   another function is called   found in 105 runs
+   mistake at +3b pop   esi                        left out                     found in 735 runs
+   mistake at +3c pop   ebp                        left out                     found in 735 runs
+   mistake at +3d ret   4                          one argument too many        found in 735 runs
+   mistakes found 25 / 26
+
+compared in 0x007B1F10: long float

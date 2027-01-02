@@ -1,0 +1,16 @@
+0040fef0   RELOCATION_MATCH PASS   TransferBinaryIn
+00452045   RELOCATION_MATCH PASS   Transfer<ETutorialCategory>
+00676be0   RELOCATION_MATCH PASS   Transfer
+0074c5f0   RELOCATION_MATCH PASS   Transfer
+007b1f10   RELOCATION_MATCH PASS   Transfer
+007b7d20   RELOCATION_MATCH PASS   Transfer
+007d0a40   RELOCATION_MATCH PASS   Transfer
+00450ba0   RELOCATION_MATCH PASS   ~CThingComponentSet
+00676ad0   WARN STANDIN_LEAF ??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ (catalog CThingComponentSet::~CThingComponentSet; names another function)
+00676ad0   RELOCATION_MATCH PASS   ~CThingComponentSet
+006bc290   RELOCATION_MATCH PASS   TransferGameState
+0077ce00   RELOCATION_MATCH PASS   Transfer
+007b5740   RELOCATION_MATCH PASS   Transfer
+007d0070   RELOCATION_MATCH PASS   Transfer
+007e81b0   RELOCATION_MATCH PASS   Transfer
+strict leaf + headers: 14 / 14 MATCH or RELOCATION_MATCH with PASS
