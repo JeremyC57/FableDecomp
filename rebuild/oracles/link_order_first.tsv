@@ -8437,7 +8437,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00415bf0	009f4390	?GetHeight@CSurface@@QBEKXZ	not decided	False
 00415bf0	009f4590	?GetHeight@CSurface@@QBEKXZ	not decided	False
 00419220	009f1a80	??0CGameEventPackage@@QAE@XZ	not decided	False
-0041c150	00b2d1b0	?UnInitialise@CGraphicFrame@@QAEXXZ	not decided	False
+00a00b90	00b2d1b0	?UnInitialise@CGraphicFrame@@QAEXXZ	differs	False
 0041c7e0	0045d7fe	?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	not decided	False
 0041c800	0045d7fe	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	not decided	False
 0041c830	0042b854	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	not decided	False

@@ -17204,3 +17204,9 @@ Double functions with these kits: 1,047 in the table of 2027-01-02. Next: C_UNIT
 ## 2027-01-02 05:54 UTC A: pilot of the double script functions landed (A->C)
 
 A->C: C_UNIT_1 has landed (1bc84c7d33): 33 thin script rows in 20 groups, 23 double functions gone, 13 empty tests replaced. It was the pilot for the script groups; the gate took 3 min 34 s for 41 rows. The rest (about 500 groups, 760 thin rows) follows in kits of up to 200 rows in the order of the addresses (C_UNIT_2 ...). Tests: empty ones are replaced always, tests that run a copy only where the script writes the new one right at once.
+
+## 2027-01-02 06:53 UTC A: first naming kit of the one-name-two-addresses list landed (A->C)
+
+A->C: C_NAMES2_1 has landed (b44097c38c): 21 rows, 14 functions with the names of their own classes (12 from a PDB, 0x00B2EEC0 and 0x00C46ED0 descriptive). Its first form was refused at step 3d: 0x0041C260 still held a copy of operator= under the old name. The builders' own 3d had read tables without SELF_SYMBOLS.tsv; ED7's script now takes step 3 out of land_check.sh itself and finds the name in the refused form.
+link_order_first.tsv: UnInitialise of CGraphicFrame has its home at 0x00A00B90, so the line with 0x0041C150 became 0x00A00B90 before 0x00B2D1B0 (whose unused copy differs).
+New owner rule at the end of EXTRA_RULES.md: a copy that Fable.exe has stays a copy of ours.
