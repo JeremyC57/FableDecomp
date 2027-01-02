@@ -1,0 +1,4 @@
+== 00c94ee0 @_ilog@4 | equal -> equal
+   @bitreverse@4 | - -> equal | not reached from the row
+   @vorbis_book_init_decode@8 | - -> equal | not reached from the row
+   _sort32a | - -> equal | not reached from the row

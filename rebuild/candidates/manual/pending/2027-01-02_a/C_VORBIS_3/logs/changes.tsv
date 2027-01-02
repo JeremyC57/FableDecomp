@@ -1,0 +1,3 @@
+row	function	offset	instruction	change	result
+00c94ee0	@_ilog@4	4	je 0xd	jump turned round	rejected
+00c94ee0	@_ilog@4	b	jne 6	jump turned round	rejected (no end)

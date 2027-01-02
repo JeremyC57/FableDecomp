@@ -6928,3 +6928,5 @@ date	account	item	kind	status	note
 2027-01-02	A	0041c090,0041c700,009ff8d0	naming	claimed	C_NAMES2_1 (ED7): one file for the members of CGraphicFrame; GetFrame on the shared header
 2027-01-02	A	0042ebb6,00cbeeb0,0041ac20	naming	claimed	C_NAMES2_1 (ED7): their unused copies of Reset, operator= and GetFrame become equal to the homes (C's old claim of 0x0041AC20 is A's since 31 December)
 2027-01-02	A	00b2d330	naming	claimed	C_NAMES2_4 (ED7), later: its GetFrame copy leaves out the touch of the resource; together with 0x0041C260
+2027-01-02	A	00cdd590,00cddbc0,00cdefb0,00ce6c80,00d1df00,00d29080,00d43430,00d51e20,00d7dc90,00dc0090,00cf17f0,00cf18b0,00cfbc00,00cfbcc0,00d02a70,00d02b60,00d048c0,00d04970,00d24330,00d24490,00e1e880,00e1e940,00e334c0,00e37310,00e382c0,00e38380,00edf2b0,00edf380,00e16d10,00e16db0,00e16dc0,00e16dd0,00e16de0	naming	claimed	C_UNIT_1 (ED6): thin rows of the unit that holds all functions of their script class; the 20 units do not change
+2027-01-02	A	00c94ee0	naming	claimed	C_VORBIS_3 (ED6): thin row of 0x00C95580
