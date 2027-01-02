@@ -17183,3 +17183,9 @@ A->C: the 28 names at two addresses are read (ED7, table keep/ED7/n28/TABLE.tsv)
 - C_NAMES2_2: 0x004B86B0 0x004CBB80 0x00768FA0 0x007688E0 0x006FB730 0x004B77A0 and the real types of __median 0x00A45A10 0x00AD0750.
 - C_NAMES2_3: the seven list helpers 0x0092B230..0x0092B2B0 of CThingGameObject*, and 0x00AD01F0.
 Names of STLport helpers come from the library's source and the types from the PDB; they get a descriptive line.
+
+## 2027-01-02 04:01 UTC A: SetString(text, length) is inline; header of DatagrammPacket (A->C)
+
+A->C: decision for C_NAMES2_1: CCharString::SetString(const char*, long) 0x009A0880 may be pick-any, though FableWin.pdb gives it lines of lib_char_string.cpp. The place in Fable.exe decides: the ordinary functions of that object stand first (0x0099E480 to 0x0099FB60, among them the protected UnassignString, AllocStringData and MakeOwnCopyOfData); behind them stands a block with the template members of CBasicString<char>, the constructors of CCharStringData, the two SetString and GFFloatToCharString. A model of the file gives this order only when those functions are inline. So .cpp lines alone do not show that a function is ordinary; they say where its text stands.
+New shared header engine/LHNetworkLib_DatagrammPacket.h (layout of Ego_r.pdb), first used by 0x0090BA20.
+Function without a row, for the owner's list: 0x009A0850 CCharString::SetString(const CCharString&), 38 bytes.
