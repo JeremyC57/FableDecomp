@@ -1,0 +1,735 @@
+row	function	offset	instruction	change	result
+00c8aaf0	@ov_time_total@8	c	cmp dword ptr [esi + 0x58], 2	number changed by 1	rejected
+00c8aaf0	@ov_time_total@8	11	jl 0x74	jump turned round	rejected
+00c8aaf0	@ov_time_total@8	13	mov eax, dword ptr [esi + 4]	place 4 further	rejected
+00c8aaf0	@ov_time_total@8	18	je 0x74	jump turned round	rejected
+00c8aaf0	@ov_time_total@8	1a	mov eax, dword ptr [esi + 0x34]	place 4 further	rejected
+00c8aaf0	@ov_time_total@8	1f	jge 0x74	jump turned round	rejected
+00c8aaf0	@ov_time_total@8	23	jge 0x58	jump turned round	rejected
+00c8aaf0	@ov_time_total@8	33	jle 0x4e	jump turned round	rejected
+00c8aaf0	@ov_time_total@8	39	call 0x3e	call left out	rejected
+00c8aaf0	@ov_time_total@8	42	mov eax, dword ptr [esi + 0x34]	place 4 further	rejected
+00c8aaf0	@ov_time_total@8	4c	jl 0x35	jump turned round	rejected
+00c8aaf0	@ov_time_total@8	58	mov ecx, dword ptr [esi + 0x44]	place 4 further	rejected
+00c8aaf0	@ov_time_total@8	5d	shl eax, 4	number changed by 1	rejected
+00c8aaf0	@ov_time_total@8	60	fild qword ptr [ecx + eax + 8]	place 4 further	rejected
+00c8aaf0	@ov_time_total@8	64	mov eax, dword ptr [esi + 0x48]	place 4 further	rejected
+00c8aaf0	@ov_time_total@8	67	shl edx, 5	number changed by 1	rejected
+00c8aaf0	@ov_time_total@8	6a	fidiv dword ptr [eax + edx + 8]	place 4 further	rejected
+00c8bab0	@ov_info@8	2	mov edx, dword ptr [ecx + 4]	place 4 further	rejected
+00c8bab0	@ov_info@8	7	je 0x27	jump turned round	rejected
+00c8bab0	@ov_info@8	b	jge 0x1f	jump turned round	rejected
+00c8bab0	@ov_info@8	d	cmp dword ptr [ecx + 0x58], 3	number changed by 1	rejected
+00c8bab0	@ov_info@8	11	jl 0x27	jump turned round	rejected
+00c8bab0	@ov_info@8	13	mov eax, dword ptr [ecx + 0x60]	place 4 further	rejected
+00c8bab0	@ov_info@8	16	mov edx, dword ptr [ecx + 0x48]	place 4 further	rejected
+00c8bab0	@ov_info@8	19	shl eax, 5	number changed by 1	rejected
+00c8bab0	@ov_info@8	1f	cmp eax, dword ptr [ecx + 0x34]	place 4 further	rejected
+00c8bab0	@ov_info@8	22	jl 0x16	jump turned round	rejected
+00c8bab0	@ov_info@8	27	mov eax, dword ptr [ecx + 0x48]	place 4 further	rejected
+00c8bf90	__ov_splice@32	f	jle 0x1b	jump turned round	rejected
+00c8bf90	__ov_splice@32	27	jle 0x178	jump turned round	rejected
+00c8bf90	__ov_splice@32	3f	jmp 0x45	number changed by 1	rejected
+00c8bf90	__ov_splice@32	49	jge 0x231	jump turned round	rejected
+00c8bf90	__ov_splice@32	56	cmp ecx, 4	number changed by 1	pass
+00c8bf90	__ov_splice@32	5d	jl 0x117	jump turned round	rejected
+00c8bf90	__ov_splice@32	67	lea eax, [edi + 4]	place 4 further	rejected
+00c8bf90	__ov_splice@32	75	jmp 0x80	number changed by 1	rejected
+00c8bf90	__ov_splice@32	7b	jmp 0x80	number changed by 1	rejected
+00c8bf90	__ov_splice@32	7d	lea ecx, [ecx]	place 4 further	pass
+00c8bf90	__ov_splice@32	87	add edx, 4	number changed by 1	rejected
+00c8bf90	__ov_splice@32	8c	add eax, 0x10	number changed by 1	rejected
+00c8bf90	__ov_splice@32	95	add ecx, 0x10	number changed by 1	rejected
+00c8bf90	__ov_splice@32	9a	fmul dword ptr [ecx - 0x18]	place 4 further	rejected
+00c8bf90	__ov_splice@32	9f	fmul dword ptr [eax - 0x14]	place 4 further	rejected
+00c8bf90	__ov_splice@32	a4	fstp dword ptr [eax - 0x14]	place 4 further	rejected
+00c8bf90	__ov_splice@32	be	fmul dword ptr [eax - 0x10]	place 4 further	rejected
+00c8bf90	__ov_splice@32	c1	add esi, -3	number changed by 1	pass
+00c8bf90	__ov_splice@32	c8	fstp dword ptr [eax - 0x10]	place 4 further	rejected
+00c8bf90	__ov_splice@32	cb	fld dword ptr [edi + ecx - 0x10]	place 4 further	rejected
+00c8bf90	__ov_splice@32	db	fmul dword ptr [ecx - 0x10]	place 4 further	rejected
+00c8bf90	__ov_splice@32	e0	fmul dword ptr [eax - 0xc]	place 4 further	rejected
+00c8bf90	__ov_splice@32	e5	fstp dword ptr [eax - 0xc]	place 4 further	rejected
+00c8bf90	__ov_splice@32	e8	fld dword ptr [ebx + edx*4 - 4]	place 4 further	rejected
+00c8bf90	__ov_splice@32	f8	fmul dword ptr [ecx - 0xc]	place 4 further	rejected
+00c8bf90	__ov_splice@32	fd	fmul dword ptr [eax - 8]	place 4 further	rejected
+00c8bf90	__ov_splice@32	102	fstp dword ptr [eax - 8]	place 4 further	rejected
+00c8bf90	__ov_splice@32	105	jl 0x77	jump turned round	rejected
+00c8bf90	__ov_splice@32	119	jge 0x15c	jump turned round	rejected
+00c8bf90	__ov_splice@32	12a	lea ebx, [ebx]	place 4 further	rejected
+00c8bf90	__ov_splice@32	136	add eax, 4	number changed by 1	rejected
+00c8bf90	__ov_splice@32	14a	fmul dword ptr [eax - 4]	place 4 further	rejected
+00c8bf90	__ov_splice@32	14f	fstp dword ptr [eax - 4]	place 4 further	rejected
+00c8bf90	__ov_splice@32	152	jne 0x130	jump turned round	rejected
+00c8bf90	__ov_splice@32	165	add edx, 4	number changed by 1	rejected
+00c8bf90	__ov_splice@32	172	jl 0x41	jump turned round	rejected
+00c8bf90	__ov_splice@32	17c	jge 0x231	jump turned round	rejected
+00c8bf90	__ov_splice@32	18b	cmp ecx, 4	number changed by 1	pass
+00c8bf90	__ov_splice@32	18e	jl 0x1f6	jump turned round	rejected
+00c8bf90	__ov_splice@32	190	add ecx, -4	number changed by 1	rejected
+00c8bf90	__ov_splice@32	195	shr ecx, 2	number changed by 1	pass
+00c8bf90	__ov_splice@32	19b	lea edx, [ebx + 0xc]	place 4 further	rejected
+00c8bf90	__ov_splice@32	19e	lea eax, [edi + 4]	place 4 further	rejected
+00c8bf90	__ov_splice@32	1a1	lea esi, [ecx*4]	place 4 further	rejected
+00c8bf90	__ov_splice@32	1a8	fld dword ptr [edx - 0xc]	place 4 further	rejected
+00c8bf90	__ov_splice@32	1ab	add eax, 0x10	number changed by 1	rejected
+00c8bf90	__ov_splice@32	1b0	add edx, 0x10	number changed by 1	rejected
+00c8bf90	__ov_splice@32	1b6	fmul dword ptr [eax - 0x14]	place 4 further	rejected
+00c8bf90	__ov_splice@32	1b9	fstp dword ptr [eax - 0x14]	place 4 further	rejected
+00c8bf90	__ov_splice@32	1be	fld dword ptr [eax + ebp - 0x10]	place 4 further	rejected
+00c8bf90	__ov_splice@32	1c6	fmul dword ptr [eax - 0x10]	place 4 further	rejected
+00c8bf90	__ov_splice@32	1c9	fstp dword ptr [eax - 0x10]	place 4 further	rejected
+00c8bf90	__ov_splice@32	1ce	fld dword ptr [edx - 0x14]	place 4 further	rejected
+00c8bf90	__ov_splice@32	1d5	fmul dword ptr [eax - 0xc]	place 4 further	rejected
+00c8bf90	__ov_splice@32	1d8	fstp dword ptr [eax - 0xc]	place 4 further	rejected
+00c8bf90	__ov_splice@32	1dd	fld dword ptr [edx - 0x10]	place 4 further	rejected
+00c8bf90	__ov_splice@32	1e4	fmul dword ptr [eax - 8]	place 4 further	rejected
+00c8bf90	__ov_splice@32	1e7	fstp dword ptr [eax - 8]	place 4 further	rejected
+00c8bf90	__ov_splice@32	1ec	jne 0x1a8	jump turned round	rejected
+00c8bf90	__ov_splice@32	1f8	jge 0x220	jump turned round	rejected
+00c8bf90	__ov_splice@32	206	add eax, 4	number changed by 1	rejected
+00c8bf90	__ov_splice@32	20e	fmul dword ptr [eax - 4]	place 4 further	rejected
+00c8bf90	__ov_splice@32	211	fstp dword ptr [eax - 4]	place 4 further	rejected
+00c8bf90	__ov_splice@32	216	jne 0x203	jump turned round	rejected
+00c8bf90	__ov_splice@32	22b	jl 0x182	jump turned round	rejected
+00c8c3e0	@ov_crosslap@8	12	je 0x194	jump turned round	rejected
+00c8c3e0	@ov_crosslap@8	18	mov ecx, dword ptr [ebx + 0x58]	place 4 further	rejected
+00c8c3e0	@ov_crosslap@8	1b	mov eax, 2	number changed by 1	rejected
+00c8c3e0	@ov_crosslap@8	22	jl 0x29	jump turned round	rejected
+00c8c3e0	@ov_crosslap@8	24	cmp dword ptr [edi + 0x58], eax	place 4 further	rejected
+00c8c3e0	@ov_crosslap@8	27	jge 0x38	jump turned round	rejected
+00c8c3e0	@ov_crosslap@8	29	mov eax, 0xffffff7d	number changed by 1	rejected
+00c8c3e0	@ov_crosslap@8	3a	call 0x3f	call left out	rejected
+00c8c3e0	@ov_crosslap@8	41	jne 0x196	jump turned round	rejected
+00c8c3e0	@ov_crosslap@8	49	call 0x4e	call left out	rejected
+00c8c3e0	@ov_crosslap@8	50	jne 0x196	jump turned round	rejected
+00c8c3e0	@ov_crosslap@8	56	or edx, 0xffffffff	number changed by 1	pass
+00c8c3e0	@ov_crosslap@8	5b	call 0x60	call left out	rejected
+00c8c3e0	@ov_crosslap@8	60	or edx, 0xffffffff	number changed by 1	pass
+00c8c3e0	@ov_crosslap@8	67	call 0x6c	call left out	rejected
+00c8c3e0	@ov_crosslap@8	71	call 0x76	call left out	rejected
+00c8c3e0	@ov_crosslap@8	7b	call 0x80	call left out	rejected
+00c8c3e0	@ov_crosslap@8	83	mov eax, dword ptr [esi + 4]	place 4 further	pass
+00c8c3e0	@ov_crosslap@8	86	shl eax, 2	number changed by 1	pass
+00c8c3e0	@ov_crosslap@8	89	add eax, 3	number changed by 1	pass
+00c8c3e0	@ov_crosslap@8	8c	and eax, 0xfffffffc	number changed by 1	pass
+00c8c3e0	@ov_crosslap@8	8f	call 0x94	call left out	pass
+00c8c3e0	@ov_crosslap@8	9b	call 0xa0	call left out	rejected
+00c8c3e0	@ov_crosslap@8	ad	call 0xb2	call left out	rejected
+00c8c3e0	@ov_crosslap@8	b8	lea ecx, [ebx + 0x1e0]	place 4 further	rejected
+00c8c3e0	@ov_crosslap@8	c3	call 0xc8	call left out	rejected
+00c8c3e0	@ov_crosslap@8	cb	add ecx, 0x1e0	number changed by 1	rejected
+00c8c3e0	@ov_crosslap@8	d9	call 0xde	call left out	rejected
+00c8c3e0	@ov_crosslap@8	e1	mov eax, dword ptr [esi + 4]	place 4 further	rejected
+00c8c3e0	@ov_crosslap@8	e6	mov dword ptr [ebp - 0xc], 0	number changed by 1	rejected
+00c8c3e0	@ov_crosslap@8	ed	jle 0x118	jump turned round	rejected
+00c8c3e0	@ov_crosslap@8	f0	lea eax, [edi*4]	place 4 further	pass
+00c8c3e0	@ov_crosslap@8	f7	add eax, 3	number changed by 1	pass
+00c8c3e0	@ov_crosslap@8	fa	and eax, 0xfffffffc	number changed by 1	pass
+00c8c3e0	@ov_crosslap@8	fd	call 0x102	call left out	rejected
+00c8c3e0	@ov_crosslap@8	10d	mov ecx, dword ptr [esi + 4]	place 4 further	rejected
+00c8c3e0	@ov_crosslap@8	116	jl 0xf0	jump turned round	rejected
+00c8c3e0	@ov_crosslap@8	11d	lea eax, [ebx + 0x1e0]	place 4 further	rejected
+00c8c3e0	@ov_crosslap@8	126	call 0x12b	call left out	rejected
+00c8c3e0	@ov_crosslap@8	131	call 0x136	call left out	rejected
+00c8c3e0	@ov_crosslap@8	13b	push 0	number changed by 1	rejected
+00c8c3e0	@ov_crosslap@8	13d	push 0	number changed by 1	rejected
+00c8c3e0	@ov_crosslap@8	13f	push 0	number changed by 1	rejected
+00c8c3e0	@ov_crosslap@8	141	push 0	number changed by 1	rejected
+00c8c3e0	@ov_crosslap@8	14f	call 0x154	call left out	rejected
+00c8c3e0	@ov_crosslap@8	157	mov ecx, dword ptr [eax + 4]	place 4 further	rejected
+00c8c3e0	@ov_crosslap@8	15a	push 0	number changed by 1	rejected
+00c8c3e0	@ov_crosslap@8	15c	push 0	number changed by 1	rejected
+00c8c3e0	@ov_crosslap@8	15e	push 0	number changed by 1	rejected
+00c8c3e0	@ov_crosslap@8	160	push 0	number changed by 1	rejected
+00c8c3e0	@ov_crosslap@8	16b	call 0x170	call left out	rejected
+00c8c3e0	@ov_crosslap@8	176	mov ecx, dword ptr [eax + 4]	place 4 further	rejected
+00c8c3e0	@ov_crosslap@8	17d	mov edx, dword ptr [esi + 4]	place 4 further	rejected
+00c8c3e0	@ov_crosslap@8	18f	call 0x194	call left out	rejected
+00c8c3e0	__ov_initset	0	cmp dword ptr [esi + 0x58], 4	number changed by 1	pass
+00c8c3e0	__ov_initset	4	je 0x22	jump turned round	rejected
+00c8c3e0	__ov_initset	6	push 0	number changed by 1	pass
+00c8c3e0	__ov_initset	8	push 1	number changed by 1	rejected (no end)
+00c8c3e0	__ov_initset	a	push 0	number changed by 1	rejected
+00c8c3e0	__ov_initset	e	call 0x13	call left out	rejected
+00c8c3e0	__ov_initset	15	jge 0x1c	jump turned round	rejected (no end)
+00c8c3e0	__ov_initset	17	cmp eax, -3	number changed by 1	rejected
+00c8c3e0	__ov_initset	1a	jne 0x24	jump turned round	rejected
+00c8c3e0	__ov_initset	1c	cmp dword ptr [esi + 0x58], 4	number changed by 1	rejected
+00c8c3e0	__ov_initset	20	jne 6	jump turned round	rejected
+00c8c3e0	__ov_initprime	1	lea ebx, [esi + 0x1e0]	place 4 further	rejected
+00c8c3e0	__ov_initprime	7	cmp dword ptr [esi + 0x58], 4	number changed by 1	rejected
+00c8c3e0	__ov_initprime	b	jne 0x1a	jump turned round	rejected
+00c8c3e0	__ov_initprime	11	call 0x16	call left out	rejected
+00c8c3e0	__ov_initprime	18	jne 0x32	jump turned round	rejected
+00c8c3e0	__ov_initprime	1a	push 0	number changed by 1	pass
+00c8c3e0	__ov_initprime	1c	push 1	number changed by 1	rejected (no end)
+00c8c3e0	__ov_initprime	1e	push 0	number changed by 1	rejected
+00c8c3e0	__ov_initprime	22	call 0x27	call left out	rejected
+00c8c3e0	__ov_initprime	29	jge 7	jump turned round	rejected
+00c8c3e0	__ov_initprime	2b	cmp eax, -3	number changed by 1	rejected
+00c8c3e0	__ov_initprime	2e	je 7	jump turned round	rejected
+00c8c3e0	__ov_getlap@20	16	jle 0x18d	jump turned round	rejected
+00c8c3e0	__ov_getlap@20	1d	lea ecx, [ecx]	place 4 further	pass
+00c8c3e0	__ov_getlap@20	28	call 0x2d	call left out	rejected
+00c8c3e0	__ov_getlap@20	33	je 0xab	jump turned round	rejected (no end)
+00c8c3e0	__ov_getlap@20	3b	jle 0x43	jump turned round	rejected
+00c8c3e0	__ov_getlap@20	4a	jle 0x98	jump turned round	rejected
+00c8c3e0	__ov_getlap@20	4c	shl eax, 2	number changed by 1	rejected
+00c8c3e0	__ov_getlap@20	4f	lea edx, [esi*4]	place 4 further	rejected
+00c8c3e0	__ov_getlap@20	56	jmp 0x60	number changed by 1	rejected
+00c8c3e0	__ov_getlap@20	72	shr ecx, 2	number changed by 1	rejected
+00c8c3e0	__ov_getlap@20	7f	and ecx, 3	number changed by 1	pass
+00c8c3e0	__ov_getlap@20	8a	jl 0x60	jump turned round	rejected
+00c8c3e0	__ov_getlap@20	a4	call 0xa9	call left out	rejected
+00c8c3e0	__ov_getlap@20	a9	jmp 0xc1	number changed by 1	rejected
+00c8c3e0	__ov_getlap@20	af	push 0	number changed by 1	pass
+00c8c3e0	__ov_getlap@20	b1	push 1	number changed by 1	rejected
+00c8c3e0	__ov_getlap@20	b3	push 0	number changed by 1	rejected
+00c8c3e0	__ov_getlap@20	b7	call 0xbc	call left out	rejected
+00c8c3e0	__ov_getlap@20	bc	cmp eax, -2	number changed by 1	rejected (no end)
+00c8c3e0	__ov_getlap@20	bf	je 0xd3	jump turned round	rejected
+00c8c3e0	__ov_getlap@20	c3	jl 0x20	jump turned round	rejected
+00c8c3e0	__ov_getlap@20	d5	jge 0x18c	jump turned round	rejected
+00c8c3e0	__ov_getlap@20	db	lea ecx, [ebx + 0x1e0]	place 4 further	pass
+00c8c3e0	__ov_getlap@20	e5	call 0xea	call left out	rejected
+00c8c3e0	__ov_getlap@20	ec	jne 0x13f	jump turned round	rejected
+00c8c3e0	__ov_getlap@20	f5	jle 0x18c	jump turned round	pass
+00c8c3e0	__ov_getlap@20	fb	lea ebx, [edi*4]	place 4 further	pass
+00c8c3e0	__ov_getlap@20	102	lea eax, [esi*4]	place 4 further	pass
+00c8c3e0	__ov_getlap@20	11f	shr ecx, 2	number changed by 1	pass
+00c8c3e0	__ov_getlap@20	128	and ecx, 3	number changed by 1	pass
+00c8c3e0	__ov_getlap@20	133	jl 0x110	jump turned round	pass
+00c8c3e0	__ov_getlap@20	145	jle 0x149	jump turned round	rejected
+00c8c3e0	__ov_getlap@20	150	jle 0x18c	jump turned round	rejected
+00c8c3e0	__ov_getlap@20	152	lea ecx, [esi*4]	place 4 further	rejected
+00c8c3e0	__ov_getlap@20	159	shl eax, 2	number changed by 1	rejected
+00c8c3e0	__ov_getlap@20	178	shr ecx, 2	number changed by 1	pass
+00c8c3e0	__ov_getlap@20	17f	and ecx, 3	number changed by 1	pass
+00c8c3e0	__ov_getlap@20	18a	jl 0x160	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	10	cmp dword ptr [esi + 0x58], 4	number changed by 1	rejected
+00c8c3e0	__fetch_and_process_packet@16	14	jne 0x7c	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	1c	jne 0x22	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	24	lea ecx, [esi + 0x78]	place 4 further	rejected
+00c8c3e0	__fetch_and_process_packet@16	27	call 0x2c	call left out	rejected
+00c8c3e0	__fetch_and_process_packet@16	2c	cmp eax, -1	number changed by 1	rejected
+00c8c3e0	__fetch_and_process_packet@16	2f	mov dword ptr [esp + 0x48], 0	number changed by 1	rejected
+00c8c3e0	__fetch_and_process_packet@16	37	je 0x19b	jump turned round	rejected (no end)
+00c8c3e0	__fetch_and_process_packet@16	3f	jle 0x7c	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	41	mov ebx, dword ptr [edi + 0x10]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	44	mov ebp, dword ptr [edi + 0x14]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	47	lea ecx, [esi + 0x250]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	4f	call 0x54	call left out	rejected
+00c8c3e0	__fetch_and_process_packet@16	56	jne 0x16	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	58	lea ecx, [esi + 0x1e0]	place 4 further	rejected
+00c8c3e0	__fetch_and_process_packet@16	60	call 0x65	call left out	rejected
+00c8c3e0	__fetch_and_process_packet@16	67	je 0x1aa	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	70	mov eax, 0xffffff7f	number changed by 1	pass
+00c8c3e0	__fetch_and_process_packet@16	7c	cmp dword ptr [esi + 0x58], 2	number changed by 1	rejected
+00c8c3e0	__fetch_and_process_packet@16	80	jl 0xfd	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	88	je 0x274	jump turned round	rejected (no end)
+00c8c3e0	__fetch_and_process_packet@16	8e	push -1	number changed by 1	pass
+00c8c3e0	__fetch_and_process_packet@16	90	push -1	number changed by 1	pass
+00c8c3e0	__fetch_and_process_packet@16	99	call 0x9e	call left out	rejected
+00c8c3e0	__fetch_and_process_packet@16	a0	jl 0x280	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	aa	mov eax, dword ptr [esi + 0x58]	place 4 further	rejected
+00c8c3e0	__fetch_and_process_packet@16	ad	cmp eax, 4	number changed by 1	pass
+00c8c3e0	__fetch_and_process_packet@16	b0	lea edx, [ecx*8]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	bf	fadd qword ptr [esi + 0x68]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	c2	fstp qword ptr [esi + 0x68]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	c5	jne 0x109	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	cb	call 0xd0	call left out	rejected
+00c8c3e0	__fetch_and_process_packet@16	d0	cmp dword ptr [esi + 0x5c], eax	place 4 further	rejected
+00c8c3e0	__fetch_and_process_packet@16	d3	je 0xfd	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	db	je 0x280	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	e1	call 0xe6	call left out	pass
+00c8c3e0	__fetch_and_process_packet@16	e6	mov eax, dword ptr [esi + 4]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	eb	jne 0xfd	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	ed	mov ecx, dword ptr [esi + 0x48]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	f0	call 0xf5	call left out	pass
+00c8c3e0	__fetch_and_process_packet@16	f5	mov ecx, dword ptr [esi + 0x4c]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	f8	call 0xfd	call left out	pass
+00c8c3e0	__fetch_and_process_packet@16	fd	mov eax, dword ptr [esi + 0x58]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	100	cmp eax, 4	number changed by 1	pass
+00c8c3e0	__fetch_and_process_packet@16	103	je 0x18a	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	109	cmp eax, 3	number changed by 1	rejected
+00c8c3e0	__fetch_and_process_packet@16	10c	jge 0x17d	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	10e	mov eax, dword ptr [esi + 4]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	113	je 0x15d	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	119	call 0x11e	call left out	rejected
+00c8c3e0	__fetch_and_process_packet@16	11e	mov edx, dword ptr [esi + 0x34]	place 4 further	rejected
+00c8c3e0	__fetch_and_process_packet@16	125	mov dword ptr [esi + 0x5c], eax	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	128	jle 0x13f	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	12a	mov edi, dword ptr [esi + 0x40]	place 4 further	rejected
+00c8c3e0	__fetch_and_process_packet@16	12d	lea ecx, [ecx]	place 4 further	rejected (no end)
+00c8c3e0	__fetch_and_process_packet@16	132	je 0x13f	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	134	mov ebx, dword ptr [esi + 0x34]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	138	add edi, 4	number changed by 1	pass
+00c8c3e0	__fetch_and_process_packet@16	13d	jl 0x130	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	141	je 0x28f	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	147	mov dword ptr [esi + 0x60], ecx	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	14a	lea ecx, [esi + 0x78]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	14f	call 0x154	call left out	rejected
+00c8c3e0	__fetch_and_process_packet@16	154	mov dword ptr [esi + 0x58], 3	number changed by 1	rejected
+00c8c3e0	__fetch_and_process_packet@16	15b	jmp 0x17d	number changed by 1	rejected
+00c8c3e0	__fetch_and_process_packet@16	15d	mov eax, dword ptr [esi + 0x4c]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	160	mov edx, dword ptr [esi + 0x48]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	165	lea ecx, [esi + 0x5c]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	16d	call 0x172	call left out	pass
+00c8c3e0	__fetch_and_process_packet@16	174	jne 0x294	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	17a	inc dword ptr [esi + 0x60]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	17d	call 0x182	call left out	rejected (no end)
+00c8c3e0	__fetch_and_process_packet@16	184	jl 0x294	jump turned round	rejected
+00c8c3e0	__fetch_and_process_packet@16	18a	lea ecx, [esi + 0x78]	place 4 further	rejected
+00c8c3e0	__fetch_and_process_packet@16	191	call 0x196	call left out	rejected
+00c8c3e0	__fetch_and_process_packet@16	196	jmp 0x10	number changed by 1	rejected
+00c8c3e0	__fetch_and_process_packet@16	19e	mov eax, 0xfffffffd	number changed by 1	rejected
+00c8c3e0	__fetch_and_process_packet@16	1aa	lea edx, [esi + 0x250]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	1b0	lea ecx, [esi + 0x1e0]	place 4 further	rejected
+00c8c3e0	__fetch_and_process_packet@16	1b6	call 0x1bb	call left out	rejected
+00c8c3e0	__fetch_and_process_packet@16	1bd	lea ecx, [esi + 0x1e0]	place 4 further	rejected
+00c8c3e0	__fetch_and_process_packet@16	1c3	call 0x1c8	call left out	pass
+00c8c3e0	__fetch_and_process_packet@16	1d4	fadd qword ptr [esi + 0x70]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	1d7	fstp qword ptr [esi + 0x70]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	1da	mov eax, dword ptr [edi + 4]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	1dd	shl eax, 3	number changed by 1	pass
+00c8c3e0	__fetch_and_process_packet@16	1e0	cmp ecx, -1	number changed by 1	pass
+00c8c3e0	__fetch_and_process_packet@16	1eb	fadd qword ptr [esi + 0x68]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	1ee	fstp qword ptr [esi + 0x68]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	1f1	je 0x265	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	1f3	mov eax, dword ptr [edi + 0xc]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	1f8	jne 0x265	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	1fa	mov eax, dword ptr [esi + 4]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	1ff	je 0x206	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	201	mov edi, dword ptr [esi + 0x60]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	204	jmp 0x208	number changed by 1	pass
+00c8c3e0	__fetch_and_process_packet@16	20a	je 0x223	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	20e	jle 0x223	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	210	mov eax, dword ptr [esi + 0x44]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	215	shl edx, 4	number changed by 1	pass
+00c8c3e0	__fetch_and_process_packet@16	21b	mov edx, dword ptr [edx + eax + 4]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	225	jg 0x231	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	227	jl 0x22d	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	22b	jae 0x231	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	233	lea ecx, [esi + 0x1e0]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	239	call 0x23e	call left out	pass
+00c8c3e0	__fetch_and_process_packet@16	245	jle 0x25f	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	247	mov eax, dword ptr [esi + 0x44]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	24a	add eax, 8	number changed by 1	pass
+00c8c3e0	__fetch_and_process_packet@16	24d	lea ecx, [ecx]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	252	mov edx, dword ptr [eax + 4]	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	259	add eax, 0x10	number changed by 1	pass
+00c8c3e0	__fetch_and_process_packet@16	25d	jne 0x250	jump turned round	pass
+00c8c3e0	__fetch_and_process_packet@16	25f	mov dword ptr [esi + 0x50], ebx	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	262	mov dword ptr [esi + 0x54], ebp	place 4 further	pass
+00c8c3e0	__fetch_and_process_packet@16	268	mov eax, 1	number changed by 1	pass
+00c8c3e0	__fetch_and_process_packet@16	283	mov eax, 0xfffffffe	number changed by 1	rejected (no end)
+00c8c3e0	__fetch_and_process_packet@16	28f	mov eax, 0xffffff77	number changed by 1	rejected
+00c8c580	__ov_64_seek_lap@16	a	cmp dword ptr [esi + 0x58], 2	number changed by 1	rejected
+00c8c580	__ov_64_seek_lap@16	f	jge 0x22	jump turned round	rejected
+00c8c580	__ov_64_seek_lap@16	11	mov eax, 0xffffff7d	number changed by 1	rejected
+00c8c580	__ov_64_seek_lap@16	22	call 0x27	call left out	rejected
+00c8c580	__ov_64_seek_lap@16	29	jne 0x139	jump turned round	rejected
+00c8c580	__ov_64_seek_lap@16	2f	or edx, 0xffffffff	number changed by 1	pass
+00c8c580	__ov_64_seek_lap@16	34	call 0x39	call left out	rejected
+00c8c580	__ov_64_seek_lap@16	3e	call 0x43	call left out	rejected
+00c8c580	__ov_64_seek_lap@16	43	mov edi, dword ptr [ebx + 4]	place 4 further	rejected
+00c8c580	__ov_64_seek_lap@16	4e	call 0x53	call left out	rejected
+00c8c580	__ov_64_seek_lap@16	5a	lea ecx, [esi + 0x1e0]	place 4 further	rejected
+00c8c580	__ov_64_seek_lap@16	65	call 0x6a	call left out	rejected
+00c8c580	__ov_64_seek_lap@16	6d	lea eax, [edi*4]	place 4 further	pass
+00c8c580	__ov_64_seek_lap@16	74	add eax, 3	number changed by 1	pass
+00c8c580	__ov_64_seek_lap@16	77	and eax, 0xfffffffc	number changed by 1	pass
+00c8c580	__ov_64_seek_lap@16	7a	call 0x7f	call left out	rejected
+00c8c580	__ov_64_seek_lap@16	84	mov dword ptr [ebp - 0xc], 0	number changed by 1	rejected
+00c8c580	__ov_64_seek_lap@16	8b	jle 0xb5	jump turned round	rejected
+00c8c580	__ov_64_seek_lap@16	8d	lea ecx, [ecx]	place 4 further	pass
+00c8c580	__ov_64_seek_lap@16	90	lea eax, [ebx*4]	place 4 further	pass
+00c8c580	__ov_64_seek_lap@16	97	add eax, 3	number changed by 1	pass
+00c8c580	__ov_64_seek_lap@16	9a	and eax, 0xfffffffc	number changed by 1	pass
+00c8c580	__ov_64_seek_lap@16	9d	call 0xa2	call left out	rejected
+00c8c580	__ov_64_seek_lap@16	b3	jl 0x90	jump turned round	rejected
+00c8c580	__ov_64_seek_lap@16	c3	call 0xc8	call left out	rejected
+00c8c580	__ov_64_seek_lap@16	d2	call dword ptr [ebp + 0x10]	call left out	rejected
+00c8c580	__ov_64_seek_lap@16	d7	jne 0x139	jump turned round	rejected
+00c8c580	__ov_64_seek_lap@16	d9	call 0xde	call left out	rejected
+00c8c580	__ov_64_seek_lap@16	e0	jne 0x139	jump turned round	rejected
+00c8c580	__ov_64_seek_lap@16	e2	or edx, 0xffffffff	number changed by 1	pass
+00c8c580	__ov_64_seek_lap@16	e7	call 0xec	call left out	rejected
+00c8c580	__ov_64_seek_lap@16	ec	mov edx, dword ptr [eax + 4]	place 4 further	rejected
+00c8c580	__ov_64_seek_lap@16	f6	call 0xfb	call left out	rejected
+00c8c580	__ov_64_seek_lap@16	107	call 0x10c	call left out	rejected
+00c8c580	__ov_64_seek_lap@16	115	call 0x11a	call left out	rejected
+00c8c580	__ov_64_seek_lap@16	132	call 0x137	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	a	cmp dword ptr [esi + 0x58], 2	number changed by 1	rejected
+00c8c730	__ov_d_seek_lap@16	f	jge 0x22	jump turned round	rejected
+00c8c730	__ov_d_seek_lap@16	11	mov eax, 0xffffff7d	number changed by 1	rejected
+00c8c730	__ov_d_seek_lap@16	22	call 0x27	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	29	jne 0x13a	jump turned round	rejected
+00c8c730	__ov_d_seek_lap@16	2f	or edx, 0xffffffff	number changed by 1	pass
+00c8c730	__ov_d_seek_lap@16	34	call 0x39	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	3e	call 0x43	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	43	mov edi, dword ptr [ebx + 4]	place 4 further	rejected
+00c8c730	__ov_d_seek_lap@16	4e	call 0x53	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	5a	lea ecx, [esi + 0x1e0]	place 4 further	rejected
+00c8c730	__ov_d_seek_lap@16	65	call 0x6a	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	6d	lea eax, [edi*4]	place 4 further	pass
+00c8c730	__ov_d_seek_lap@16	74	add eax, 3	number changed by 1	pass
+00c8c730	__ov_d_seek_lap@16	77	and eax, 0xfffffffc	number changed by 1	pass
+00c8c730	__ov_d_seek_lap@16	7a	call 0x7f	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	84	mov dword ptr [ebp - 0xc], 0	number changed by 1	rejected
+00c8c730	__ov_d_seek_lap@16	8b	jle 0xb5	jump turned round	rejected
+00c8c730	__ov_d_seek_lap@16	8d	lea ecx, [ecx]	place 4 further	pass
+00c8c730	__ov_d_seek_lap@16	90	lea eax, [ebx*4]	place 4 further	pass
+00c8c730	__ov_d_seek_lap@16	97	add eax, 3	number changed by 1	pass
+00c8c730	__ov_d_seek_lap@16	9a	and eax, 0xfffffffc	number changed by 1	pass
+00c8c730	__ov_d_seek_lap@16	9d	call 0xa2	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	b3	jl 0x90	jump turned round	rejected
+00c8c730	__ov_d_seek_lap@16	c3	call 0xc8	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	d3	call dword ptr [ebp + 0x10]	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	d8	jne 0x13a	jump turned round	rejected
+00c8c730	__ov_d_seek_lap@16	da	call 0xdf	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	e1	jne 0x13a	jump turned round	rejected
+00c8c730	__ov_d_seek_lap@16	e3	or edx, 0xffffffff	number changed by 1	pass
+00c8c730	__ov_d_seek_lap@16	e8	call 0xed	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	ed	mov ecx, dword ptr [eax + 4]	place 4 further	rejected
+00c8c730	__ov_d_seek_lap@16	f7	call 0xfc	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	108	call 0x10d	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	116	call 0x11b	call left out	rejected
+00c8c730	__ov_d_seek_lap@16	133	call 0x138	call left out	rejected
+00c8ccf0	@ogg_page_version@4	2	movzx eax, byte ptr [eax + 4]	place 4 further	rejected
+00c8cd00	@ogg_page_continued@4	2	movzx eax, byte ptr [eax + 5]	place 4 further	rejected
+00c8cd00	@ogg_page_continued@4	6	and eax, 1	number changed by 1	rejected
+00c8cd10	@ogg_page_bos@4	2	movzx eax, byte ptr [eax + 5]	place 4 further	rejected
+00c8cd10	@ogg_page_bos@4	6	and eax, 2	number changed by 1	rejected
+00c8cd20	@ogg_page_eos@4	2	movzx eax, byte ptr [eax + 5]	place 4 further	rejected
+00c8cd20	@ogg_page_eos@4	6	and eax, 4	number changed by 1	rejected
+00c8cd30	@ogg_page_granulepos@4	2	movzx eax, byte ptr [ecx + 0xd]	place 4 further	rejected
+00c8cd30	@ogg_page_granulepos@4	7	shld edx, eax, 8	number changed by 1	pass
+00c8cd30	@ogg_page_granulepos@4	c	shl eax, 8	number changed by 1	rejected
+00c8cd30	@ogg_page_granulepos@4	11	movzx eax, byte ptr [ecx + 0xc]	place 4 further	rejected
+00c8cd30	@ogg_page_granulepos@4	1b	movzx eax, byte ptr [ecx + 0xb]	place 4 further	rejected
+00c8cd30	@ogg_page_granulepos@4	21	shld edi, esi, 8	number changed by 1	pass
+00c8cd30	@ogg_page_granulepos@4	25	shl esi, 8	number changed by 1	rejected
+00c8cd30	@ogg_page_granulepos@4	2b	movzx eax, byte ptr [ecx + 0xa]	place 4 further	rejected
+00c8cd30	@ogg_page_granulepos@4	31	shld edi, esi, 8	number changed by 1	pass
+00c8cd30	@ogg_page_granulepos@4	35	shl esi, 8	number changed by 1	rejected
+00c8cd30	@ogg_page_granulepos@4	3b	movzx eax, byte ptr [ecx + 9]	place 4 further	rejected
+00c8cd30	@ogg_page_granulepos@4	41	shld edi, esi, 8	number changed by 1	rejected
+00c8cd30	@ogg_page_granulepos@4	45	shl esi, 8	number changed by 1	rejected
+00c8cd30	@ogg_page_granulepos@4	4b	movzx eax, byte ptr [ecx + 8]	place 4 further	rejected
+00c8cd30	@ogg_page_granulepos@4	51	shld edi, esi, 8	number changed by 1	rejected
+00c8cd30	@ogg_page_granulepos@4	55	shl esi, 8	number changed by 1	rejected
+00c8cd30	@ogg_page_granulepos@4	5b	movzx eax, byte ptr [ecx + 7]	place 4 further	rejected
+00c8cd30	@ogg_page_granulepos@4	61	shld edi, esi, 8	number changed by 1	rejected
+00c8cd30	@ogg_page_granulepos@4	66	shl esi, 8	number changed by 1	rejected
+00c8cd30	@ogg_page_granulepos@4	6b	movzx eax, byte ptr [ecx + 6]	place 4 further	rejected
+00c8cd30	@ogg_page_granulepos@4	71	shld edi, esi, 8	number changed by 1	rejected
+00c8cd30	@ogg_page_granulepos@4	76	shl esi, 8	number changed by 1	rejected
+00c8cdc0	@ogg_page_serialno@4	2	movzx edx, byte ptr [eax + 0xf]	place 4 further	rejected
+00c8cdc0	@ogg_page_serialno@4	8	mov ch, byte ptr [eax + 0x11]	place 4 further	rejected
+00c8cdc0	@ogg_page_serialno@4	b	mov cl, byte ptr [eax + 0x10]	place 4 further	rejected
+00c8cdc0	@ogg_page_serialno@4	e	movzx eax, byte ptr [eax + 0xe]	place 4 further	rejected
+00c8cdc0	@ogg_page_serialno@4	12	shl ecx, 8	number changed by 1	rejected
+00c8cdc0	@ogg_page_serialno@4	17	shl ecx, 8	number changed by 1	rejected
+00c8cde0	@ogg_page_pageno@4	2	movzx edx, byte ptr [eax + 0x13]	place 4 further	rejected
+00c8cde0	@ogg_page_pageno@4	8	mov ch, byte ptr [eax + 0x15]	place 4 further	rejected
+00c8cde0	@ogg_page_pageno@4	b	mov cl, byte ptr [eax + 0x14]	place 4 further	rejected
+00c8cde0	@ogg_page_pageno@4	e	movzx eax, byte ptr [eax + 0x12]	place 4 further	rejected
+00c8cde0	@ogg_page_pageno@4	12	shl ecx, 8	number changed by 1	rejected
+00c8cde0	@ogg_page_pageno@4	17	shl ecx, 8	number changed by 1	rejected
+00c95c60	@vorbis_book_codeword@8	0	mov eax, dword ptr [ecx + 0xc]	place 4 further	rejected
+00c95c60	@vorbis_book_codeword@8	5	je 0xe	jump turned round	rejected
+00c95c60	@vorbis_book_codeword@8	7	mov eax, dword ptr [ecx + 0x14]	place 4 further	rejected
+00c95c60	@vorbis_book_codeword@8	e	or eax, 0xffffffff	number changed by 1	rejected
+00c95c80	@vorbis_book_codelen@8	0	mov eax, dword ptr [ecx + 0xc]	place 4 further	rejected
+00c95c80	@vorbis_book_codelen@8	5	je 0xe	jump turned round	rejected
+00c95c80	@vorbis_book_codelen@8	7	mov eax, dword ptr [eax + 8]	place 4 further	rejected
+00c95c80	@vorbis_book_codelen@8	e	or eax, 0xffffffff	number changed by 1	rejected
+00c9c1e0	_mdct_butterfly_first	5	lea eax, [edi + esi*4 - 0x20]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	b	lea ecx, [eax + ecx*4 + 0x1c]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	10	fld dword ptr [ecx - 4]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	13	fsub dword ptr [eax + 0x18]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	18	fsub dword ptr [eax + 0x1c]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	1b	fld dword ptr [ecx - 4]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	1e	fadd dword ptr [eax + 0x18]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	21	fstp dword ptr [ecx - 4]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	24	fld dword ptr [eax + 0x1c]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	2d	fmul dword ptr [edx + 4]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	36	fstp dword ptr [eax + 0x18]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	3d	fmul dword ptr [edx + 4]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	42	fstp dword ptr [eax + 0x1c]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	45	fld dword ptr [ecx - 0xc]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	48	fsub dword ptr [eax + 0x10]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	4b	fld dword ptr [ecx - 8]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	4e	fsub dword ptr [eax + 0x14]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	51	fld dword ptr [ecx - 0xc]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	54	fadd dword ptr [eax + 0x10]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	57	fstp dword ptr [ecx - 0xc]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	5a	fld dword ptr [ecx - 8]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	5d	fadd dword ptr [eax + 0x14]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	60	fstp dword ptr [ecx - 8]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	65	fmul dword ptr [edx + 0x14]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	6a	fmul dword ptr [edx + 0x10]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	6f	fstp dword ptr [eax + 0x10]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	72	fmul dword ptr [edx + 0x10]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	77	fmul dword ptr [edx + 0x14]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	7c	fstp dword ptr [eax + 0x14]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	7f	fld dword ptr [ecx - 0x14]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	82	fsub dword ptr [eax + 8]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	85	fld dword ptr [ecx - 0x10]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	88	fsub dword ptr [eax + 0xc]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	8b	fld dword ptr [eax + 8]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	8e	fadd dword ptr [ecx - 0x14]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	91	fstp dword ptr [ecx - 0x14]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	94	fld dword ptr [eax + 0xc]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	97	fadd dword ptr [ecx - 0x10]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	9a	fstp dword ptr [ecx - 0x10]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	9f	fmul dword ptr [edx + 0x24]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	a4	fmul dword ptr [edx + 0x20]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	a9	fstp dword ptr [eax + 8]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	ac	fmul dword ptr [edx + 0x20]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	b1	fmul dword ptr [edx + 0x24]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	b6	fstp dword ptr [eax + 0xc]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	b9	fld dword ptr [ecx - 0x1c]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	be	fld dword ptr [ecx - 0x18]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	c1	fsub dword ptr [eax + 4]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	c4	fld dword ptr [ecx - 0x1c]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	c9	fstp dword ptr [ecx - 0x1c]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	cc	fld dword ptr [eax + 4]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	cf	fadd dword ptr [ecx - 0x18]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	d2	fstp dword ptr [ecx - 0x18]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	d7	fmul dword ptr [edx + 0x34]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	dc	sub eax, 0x20	number changed by 1	rejected
+00c9c1e0	_mdct_butterfly_first	df	fmul dword ptr [edx + 0x30]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	e2	sub ecx, 0x20	number changed by 1	rejected
+00c9c1e0	_mdct_butterfly_first	e5	add edx, 0x40	number changed by 1	rejected
+00c9c1e0	_mdct_butterfly_first	ec	fstp dword ptr [eax + 0x20]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	ef	fmul dword ptr [edx - 0x10]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	f4	fmul dword ptr [edx - 0xc]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	f9	fstp dword ptr [eax + 0x24]	place 4 further	rejected
+00c9c1e0	_mdct_butterfly_first	fc	jae 0x10	jump turned round	rejected
+00c9c2f0	_mdct_butterfly_generic@16	a	shl esi, 2	number changed by 1	rejected
+00c9c2f0	_mdct_butterfly_generic@16	d	lea eax, [ebx + edi*4 - 0x20]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	13	lea ecx, [eax + ecx*4 + 0x1c]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	17	fld dword ptr [ecx - 4]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	1a	fsub dword ptr [eax + 0x18]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	1f	fsub dword ptr [eax + 0x1c]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	22	fld dword ptr [ecx - 4]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	25	fadd dword ptr [eax + 0x18]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	28	fstp dword ptr [ecx - 4]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	2b	fld dword ptr [eax + 0x1c]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	34	fmul dword ptr [edx + 4]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	3d	fstp dword ptr [eax + 0x18]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	44	fmul dword ptr [edx + 4]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	4b	fstp dword ptr [eax + 0x1c]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	4e	fld dword ptr [ecx - 0xc]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	51	fsub dword ptr [eax + 0x10]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	54	fld dword ptr [ecx - 8]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	57	fsub dword ptr [eax + 0x14]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	5a	fld dword ptr [eax + 0x10]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	5d	fadd dword ptr [ecx - 0xc]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	60	fstp dword ptr [ecx - 0xc]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	63	fld dword ptr [eax + 0x14]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	66	fadd dword ptr [ecx - 8]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	69	fstp dword ptr [ecx - 8]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	6e	fmul dword ptr [edx + 4]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	77	fstp dword ptr [eax + 0x10]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	7e	fmul dword ptr [edx + 4]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	85	fstp dword ptr [eax + 0x14]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	88	fld dword ptr [ecx - 0x14]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	8b	fsub dword ptr [eax + 8]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	8e	fld dword ptr [ecx - 0x10]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	91	fsub dword ptr [eax + 0xc]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	94	fld dword ptr [eax + 8]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	97	fadd dword ptr [ecx - 0x14]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	9a	fstp dword ptr [ecx - 0x14]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	9d	fld dword ptr [eax + 0xc]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	a0	fadd dword ptr [ecx - 0x10]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	a3	fstp dword ptr [ecx - 0x10]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	a8	fmul dword ptr [edx + 4]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	b1	fstp dword ptr [eax + 8]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	b8	fmul dword ptr [edx + 4]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	bf	fstp dword ptr [eax + 0xc]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	c2	fld dword ptr [ecx - 0x1c]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	c7	fld dword ptr [ecx - 0x18]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	ca	fsub dword ptr [eax + 4]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	cf	fadd dword ptr [ecx - 0x1c]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	d2	fstp dword ptr [ecx - 0x1c]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	d5	fld dword ptr [ecx - 0x18]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	d8	fadd dword ptr [eax + 4]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	db	fstp dword ptr [ecx - 0x18]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	de	sub eax, 0x20	number changed by 1	rejected
+00c9c2f0	_mdct_butterfly_generic@16	e1	sub ecx, 0x20	number changed by 1	rejected
+00c9c2f0	_mdct_butterfly_generic@16	e6	fmul dword ptr [edx + 4]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	ef	fstp dword ptr [eax + 0x20]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	f6	fmul dword ptr [edx + 4]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	ff	fstp dword ptr [eax + 0x24]	place 4 further	rejected
+00c9c2f0	_mdct_butterfly_generic@16	102	jae 0x17	jump turned round	rejected
+00c9c2f0	_mdct_butterflies@12	3	mov edx, dword ptr [eax + 8]	place 4 further	rejected
+00c9c2f0	_mdct_butterflies@12	7	mov ebx, dword ptr [eax + 4]	place 4 further	rejected
+00c9c2f0	_mdct_butterflies@12	f	sub ebx, 6	number changed by 1	rejected
+00c9c2f0	_mdct_butterflies@12	19	jle 0x26	jump turned round	rejected
+00c9c2f0	_mdct_butterflies@12	21	call 0x26	call left out	rejected
+00c9c2f0	_mdct_butterflies@12	29	mov ecx, 1	number changed by 1	rejected
+00c9c2f0	_mdct_butterflies@12	32	jle 0x91	jump turned round	rejected
+00c9c2f0	_mdct_butterflies@12	40	mov eax, 1	number changed by 1	rejected
+00c9c2f0	_mdct_butterflies@12	49	jle 0x80	jump turned round	rejected
+00c9c2f0	_mdct_butterflies@12	4f	mov edi, 4	number changed by 1	rejected
+00c9c2f0	_mdct_butterflies@12	5a	lea ebx, [ebx]	place 4 further	rejected
+00c9c2f0	_mdct_butterflies@12	67	call 0x6c	call left out	rejected
+00c9c2f0	_mdct_butterflies@12	6c	lea eax, [esi*4]	place 4 further	rejected
+00c9c2f0	_mdct_butterflies@12	76	jne 0x60	jump turned round	rejected
+00c9c2f0	_mdct_butterflies@12	8e	jne 0x40	jump turned round	rejected
+00c9c2f0	_mdct_butterflies@12	93	jle 0xb0	jump turned round	rejected
+00c9c2f0	_mdct_butterflies@12	9a	shr esi, 5	number changed by 1	rejected (no end)
+00c9c2f0	_mdct_butterflies@12	a2	call 0xa7	call left out	rejected
+00c9c2f0	_mdct_butterflies@12	a7	add edi, 0x80	number changed by 1	rejected
+00c9c2f0	_mdct_butterflies@12	ae	jne 0xa0	jump turned round	rejected
+00c9cb40	@BINBYTES@12	0	mov ecx, dword ptr [eax + 0x10]	place 4 further	rejected
+00c9cb40	@LACING_ADJUST@4	0	mov eax, 0x80808081	number changed by 1	pass
+00c9cb40	@LACING_ADJUST@4	9	sar edx, 7	number changed by 1	rejected
+00c9cb40	@LACING_ADJUST@4	e	shr eax, 0x1f	number changed by 1	pass
+00c9cb40	@LACING_ADJUST@4	13	lea eax, [eax + ecx + 1]	place 4 further	rejected
+00ca0620	@_encodepart@20	1b	jle 0x48	jump turned round	rejected
+00ca0620	@_encodepart@20	1d	shl ecx, 2	number changed by 1	rejected
+00ca0620	@_encodepart@20	29	call 0x2e	call left out	rejected
+00ca0620	@_encodepart@20	37	call 0x3c	call left out	rejected
+00ca0620	@_encodepart@20	45	jne 0x27	jump turned round	rejected
+00ca0620	_local_book_besterror@8	7	mov eax, dword ptr [edx + 0xc]	place 4 further	rejected
+00ca0620	_local_book_besterror@8	a	mov eax, dword ptr [eax + 0x28]	place 4 further	rejected
+00ca0620	_local_book_besterror@8	1d	mov dword ptr [esp + 0x14], 0	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	25	jle 0x1cc	jump turned round	pass
+00ca0620	_local_book_besterror@8	2b	mov esi, dword ptr [eax + 0xc]	place 4 further	rejected
+00ca0620	_local_book_besterror@8	2e	mov edx, dword ptr [eax + 4]	place 4 further	rejected
+00ca0620	_local_book_besterror@8	33	mov eax, dword ptr [eax + 8]	place 4 further	pass
+00ca0620	_local_book_besterror@8	51	jmp 0x60	number changed by 1	pass
+00ca0620	_local_book_besterror@8	60	mov edx, dword ptr [eax - 4]	place 4 further	rejected
+00ca0620	_local_book_besterror@8	63	sub eax, 4	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	78	test ah, 5	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	7b	jp 0x126	jump turned round	rejected
+00ca0620	_local_book_besterror@8	8b	test ah, 5	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	8e	jp 0x1a3	jump turned round	rejected
+00ca0620	_local_book_besterror@8	95	cmp ecx, 4	number changed by 1	pass
+00ca0620	_local_book_besterror@8	98	jl 0xe6	jump turned round	rejected
+00ca0620	_local_book_besterror@8	a4	fcomp dword ptr [edx + 4]	place 4 further	pass
+00ca0620	_local_book_besterror@8	a9	test ah, 1	number changed by 1	pass
+00ca0620	_local_book_besterror@8	ac	je 0x1a3	jump turned round	pass
+00ca0620	_local_book_besterror@8	ba	test ah, 1	number changed by 1	pass
+00ca0620	_local_book_besterror@8	bd	je 0x110	jump turned round	pass
+00ca0620	_local_book_besterror@8	c3	fcomp dword ptr [edx - 4]	place 4 further	pass
+00ca0620	_local_book_besterror@8	c8	test ah, 1	number changed by 1	pass
+00ca0620	_local_book_besterror@8	cb	je 0x116	jump turned round	pass
+00ca0620	_local_book_besterror@8	d1	fcomp dword ptr [edx - 8]	place 4 further	pass
+00ca0620	_local_book_besterror@8	d6	test ah, 1	number changed by 1	pass
+00ca0620	_local_book_besterror@8	d9	je 0x11e	jump turned round	pass
+00ca0620	_local_book_besterror@8	db	sub ecx, 4	number changed by 1	pass
+00ca0620	_local_book_besterror@8	de	sub edx, 0x10	number changed by 1	pass
+00ca0620	_local_book_besterror@8	e1	cmp ecx, 3	number changed by 1	pass
+00ca0620	_local_book_besterror@8	e4	jg 0xa0	jump turned round	pass
+00ca0620	_local_book_besterror@8	e8	jle 0x1a3	jump turned round	rejected
+00ca0620	_local_book_besterror@8	fa	test ah, 1	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	fd	je 0x1a3	jump turned round	rejected
+00ca0620	_local_book_besterror@8	104	sub edx, 4	number changed by 1	pass
+00ca0620	_local_book_besterror@8	109	jg 0xf2	jump turned round	rejected
+00ca0620	_local_book_besterror@8	10b	jmp 0x1a3	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	111	jmp 0x1a3	number changed by 1	pass
+00ca0620	_local_book_besterror@8	116	sub ecx, 2	number changed by 1	pass
+00ca0620	_local_book_besterror@8	119	jmp 0x1a3	number changed by 1	pass
+00ca0620	_local_book_besterror@8	11e	sub ecx, 3	number changed by 1	pass
+00ca0620	_local_book_besterror@8	121	jmp 0x1a3	number changed by 1	pass
+00ca0620	_local_book_besterror@8	12c	cmp eax, 4	number changed by 1	pass
+00ca0620	_local_book_besterror@8	12f	jl 0x179	jump turned round	rejected
+00ca0620	_local_book_besterror@8	139	fcomp dword ptr [edx - 8]	place 4 further	pass
+00ca0620	_local_book_besterror@8	13e	test ah, 5	number changed by 1	pass
+00ca0620	_local_book_besterror@8	141	jnp 0x1a3	jump turned round	pass
+00ca0620	_local_book_besterror@8	147	fcomp dword ptr [edx - 4]	place 4 further	pass
+00ca0620	_local_book_besterror@8	14c	test ah, 5	number changed by 1	pass
+00ca0620	_local_book_besterror@8	14f	jnp 0x198	jump turned round	pass
+00ca0620	_local_book_besterror@8	159	test ah, 5	number changed by 1	pass
+00ca0620	_local_book_besterror@8	15c	jnp 0x19b	jump turned round	pass
+00ca0620	_local_book_besterror@8	162	fcomp dword ptr [edx + 4]	place 4 further	pass
+00ca0620	_local_book_besterror@8	167	test ah, 5	number changed by 1	pass
+00ca0620	_local_book_besterror@8	16a	jnp 0x1a0	jump turned round	pass
+00ca0620	_local_book_besterror@8	16c	add ecx, 4	number changed by 1	pass
+00ca0620	_local_book_besterror@8	16f	lea eax, [esi - 3]	place 4 further	pass
+00ca0620	_local_book_besterror@8	172	add edx, 0x10	number changed by 1	pass
+00ca0620	_local_book_besterror@8	177	jl 0x135	jump turned round	pass
+00ca0620	_local_book_besterror@8	17b	jge 0x1a3	jump turned round	rejected
+00ca0620	_local_book_besterror@8	189	test ah, 5	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	18c	jnp 0x1a3	jump turned round	rejected
+00ca0620	_local_book_besterror@8	18f	add edx, 4	number changed by 1	pass
+00ca0620	_local_book_besterror@8	194	jl 0x181	jump turned round	rejected
+00ca0620	_local_book_besterror@8	196	jmp 0x1a3	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	199	jmp 0x1a3	number changed by 1	pass
+00ca0620	_local_book_besterror@8	19b	add ecx, 2	number changed by 1	pass
+00ca0620	_local_book_besterror@8	19e	jmp 0x1a3	number changed by 1	pass
+00ca0620	_local_book_besterror@8	1a0	add ecx, 3	number changed by 1	pass
+00ca0620	_local_book_besterror@8	1c2	jne 0x53	jump turned round	rejected
+00ca0620	_local_book_besterror@8	1cc	mov ecx, dword ptr [edx + 0xc]	place 4 further	rejected
+00ca0620	_local_book_besterror@8	1cf	mov eax, dword ptr [ecx + 8]	place 4 further	rejected
+00ca0620	_local_book_besterror@8	1d6	cmp dword ptr [eax + esi*4], 0	number changed by 1	pass
+00ca0620	_local_book_besterror@8	1da	jg 0x2f5	jump turned round	rejected
+00ca0620	_local_book_besterror@8	1e0	mov eax, dword ptr [edx + 0x10]	place 4 further	rejected
+00ca0620	_local_book_besterror@8	1e3	mov edx, dword ptr [edx + 4]	place 4 further	rejected
+00ca0620	_local_book_besterror@8	1ea	mov dword ptr [esp + 0x1c], 0	number changed by 1	pass
+00ca0620	_local_book_besterror@8	1f2	mov dword ptr [esp + 0x14], 0xffffffff	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	1fe	jle 0x2f5	jump turned round	rejected
+00ca0620	_local_book_besterror@8	204	mov ecx, dword ptr [ecx + 8]	place 4 further	rejected
+00ca0620	_local_book_besterror@8	20b	lea ebx, [eax + 0xc]	place 4 further	pass
+00ca0620	_local_book_besterror@8	212	cmp dword ptr [ecx], 0	number changed by 1	pass
+00ca0620	_local_book_besterror@8	215	jle 0x2ce	jump turned round	rejected
+00ca0620	_local_book_besterror@8	227	cmp edx, 4	number changed by 1	pass
+00ca0620	_local_book_besterror@8	22a	jl 0x289	jump turned round	rejected
+00ca0620	_local_book_besterror@8	230	add edx, -4	number changed by 1	pass
+00ca0620	_local_book_besterror@8	233	shr edx, 2	number changed by 1	pass
+00ca0620	_local_book_besterror@8	236	add eax, 4	number changed by 1	pass
+00ca0620	_local_book_besterror@8	23c	lea edi, [edx*4]	place 4 further	pass
+00ca0620	_local_book_besterror@8	243	fld dword ptr [ecx - 0xc]	place 4 further	pass
+00ca0620	_local_book_besterror@8	246	add eax, 0x10	number changed by 1	pass
+00ca0620	_local_book_besterror@8	249	fsub dword ptr [eax - 0x14]	place 4 further	pass
+00ca0620	_local_book_besterror@8	24c	add ecx, 0x10	number changed by 1	pass
+00ca0620	_local_book_besterror@8	258	fld dword ptr [esi + eax - 0x10]	place 4 further	pass
+00ca0620	_local_book_besterror@8	25c	fsub dword ptr [eax - 0x10]	place 4 further	pass
+00ca0620	_local_book_besterror@8	267	fld dword ptr [ecx - 0x14]	place 4 further	pass
+00ca0620	_local_book_besterror@8	26a	fsub dword ptr [eax - 0xc]	place 4 further	pass
+00ca0620	_local_book_besterror@8	275	fld dword ptr [ecx - 0x10]	place 4 further	pass
+00ca0620	_local_book_besterror@8	278	fsub dword ptr [eax - 8]	place 4 further	pass
+00ca0620	_local_book_besterror@8	283	jne 0x243	jump turned round	pass
+00ca0620	_local_book_besterror@8	28b	jge 0x2ac	jump turned round	rejected
+00ca0620	_local_book_besterror@8	29b	add eax, 4	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	29f	fsub dword ptr [eax - 4]	place 4 further	rejected
+00ca0620	_local_book_besterror@8	2aa	jne 0x298	jump turned round	rejected
+00ca0620	_local_book_besterror@8	2ac	cmp dword ptr [esp + 0x14], -1	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	2b1	je 0x2be	jump turned round	rejected
+00ca0620	_local_book_besterror@8	2b9	test ah, 5	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	2bc	jp 0x2c8	jump turned round	rejected
+00ca0620	_local_book_besterror@8	2c6	jmp 0x2ca	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	2d6	shl eax, 2	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	2e2	add ecx, 4	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	2eb	jl 0x212	jump turned round	rejected
+00ca0620	_local_book_besterror@8	2fd	mov ecx, dword ptr [eax + 0x10]	place 4 further	rejected
+00ca0620	_local_book_besterror@8	30a	cmp ebx, 4	number changed by 1	pass
+00ca0620	_local_book_besterror@8	30d	jl 0x34b	jump turned round	rejected
+00ca0620	_local_book_besterror@8	30f	lea ecx, [ebx - 4]	place 4 further	pass
+00ca0620	_local_book_besterror@8	312	shr ecx, 2	number changed by 1	pass
+00ca0620	_local_book_besterror@8	316	lea edx, [ecx*4]	place 4 further	pass
+00ca0620	_local_book_besterror@8	31d	lea ecx, [ecx]	place 4 further	pass
+00ca0620	_local_book_besterror@8	322	add edi, 0x10	number changed by 1	pass
+00ca0620	_local_book_besterror@8	327	add eax, 0x10	number changed by 1	pass
+00ca0620	_local_book_besterror@8	32b	fstp dword ptr [edi - 0x10]	place 4 further	pass
+00ca0620	_local_book_besterror@8	32e	fld dword ptr [edi - 0xc]	place 4 further	pass
+00ca0620	_local_book_besterror@8	331	fsub dword ptr [eax - 0xc]	place 4 further	pass
+00ca0620	_local_book_besterror@8	334	fstp dword ptr [edi - 0xc]	place 4 further	pass
+00ca0620	_local_book_besterror@8	337	fld dword ptr [edi - 8]	place 4 further	pass
+00ca0620	_local_book_besterror@8	33a	fsub dword ptr [eax - 8]	place 4 further	pass
+00ca0620	_local_book_besterror@8	33d	fstp dword ptr [edi - 8]	place 4 further	pass
+00ca0620	_local_book_besterror@8	340	fld dword ptr [edi - 4]	place 4 further	pass
+00ca0620	_local_book_besterror@8	343	fsub dword ptr [eax - 4]	place 4 further	pass
+00ca0620	_local_book_besterror@8	346	fstp dword ptr [edi - 4]	place 4 further	pass
+00ca0620	_local_book_besterror@8	349	jne 0x320	jump turned round	pass
+00ca0620	_local_book_besterror@8	34d	jge 0x363	jump turned round	rejected
+00ca0620	_local_book_besterror@8	355	add edi, 4	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	35a	add eax, 4	number changed by 1	rejected
+00ca0620	_local_book_besterror@8	35e	fstp dword ptr [edi - 4]	place 4 further	rejected
+00ca0620	_local_book_besterror@8	361	jne 0x353	jump turned round	rejected

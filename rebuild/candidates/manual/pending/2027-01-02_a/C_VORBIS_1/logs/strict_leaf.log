@@ -1,0 +1,80 @@
+00c8aaf0   RELOCATION_MATCH PASS   ov_time_total
+00c8bab0   MATCH            PASS   ov_info
+00c8c3e0   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c8c3e0   RELOCATION_MATCH PASS   ov_crosslap
+00c8c730   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c8c730   RELOCATION_MATCH PASS   _ov_d_seek_lap
+00c8cd00   MATCH            PASS   ogg_page_continued
+00c8cd20   MATCH            PASS   ogg_page_eos
+00c8cdc0   MATCH            PASS   ogg_page_serialno
+00c8db10   RELOCATION_MATCH PASS   ogg_stream_packetout
+00c8fa60   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c8fa60   RELOCATION_MATCH PASS   vorbis_analysis_wrote
+00c95c60   MATCH            PASS   vorbis_book_codeword
+00c9beb0   MATCH            PASS   mdct_butterfly_8
+00c9c000   RELOCATION_MATCH PASS   mdct_butterfly_32
+00c9c2f0   MATCH            PASS   mdct_butterfly_generic
+00c9c500   RELOCATION_MATCH PASS   mdct_bitreverse
+00c9cb60   MATCH            PASS   LACING_ADJUST
+00c9cff0   RELOCATION_MATCH PASS   vorbis_bitrate_addblock
+00c9e280   RELOCATION_MATCH PASS   _ve_envelope_search
+00ca1310   RELOCATION_MATCH PASS   res2_class
+00ca36e0   RELOCATION_MATCH PASS   floor0_map_lazy_init
+00c89be0   MATCH            PASS   vorbis_ftoi
+00c8b770   RELOCATION_MATCH PASS   ov_time_seek
+00c8bf90   RELOCATION_MATCH PASS   _ov_splice
+00c8c580   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c8c580   RELOCATION_MATCH PASS   _ov_64_seek_lap
+00c8ccf0   MATCH            PASS   ogg_page_version
+00c8cd10   MATCH            PASS   ogg_page_bos
+00c8cd30   MATCH            PASS   ogg_page_granulepos
+00c8cde0   MATCH            PASS   ogg_page_pageno
+00c8db20   RELOCATION_MATCH PASS   ogg_stream_packetpeek
+00c92660   RELOCATION_MATCH PASS   _vp_psy_init
+00c95c80   MATCH            PASS   vorbis_book_codelen
+00c9bf30   RELOCATION_MATCH PASS   mdct_butterfly_16
+00c9c1e0   MATCH            PASS   mdct_butterfly_first
+00c9c400   RELOCATION_MATCH PASS   mdct_butterflies
+00c9cb40   MATCH            PASS   BINBYTES
+00c9cb80   RELOCATION_MATCH PASS   floater_interpolate
+00c9da80   MATCH            PASS   vorbis_bitrate_flushpacket
+00ca0620   RELOCATION_MATCH PASS   _encodepart
+00ca3420   RELOCATION_MATCH PASS   floor1_inverse2
+00ca39c0   RELOCATION_MATCH PASS   floor0_inverse2
+00c89c10   RELOCATION_MATCH PASS   _get_data
+00c89cb0   RELOCATION_MATCH PASS   _get_next_page
+00c89e80   RELOCATION_MATCH PASS   _bisect_forward_serialno
+00c8a1d0   RELOCATION_MATCH PASS   _prefetch_all_headers
+00c8a520   RELOCATION_MATCH PASS   _decode_clear
+00c8a8b0   RELOCATION_MATCH PASS   ov_halfrate
+00c8ae90   RELOCATION_MATCH PASS   ov_pcm_seek_page
+00c8bb20   WARN SHARED_HEADER_AVAILABLE PKCBufferedReader (libpk/PKCBufferedReader.h)
+00c8bb20   RELOCATION_MATCH PASS   ov_read
+00c8c1d0   RELOCATION_MATCH PASS   _ov_initset
+00c8c240   RELOCATION_MATCH PASS   _ov_getlap
+00c8c9a0   RELOCATION_MATCH PASS   _ov_open1
+00c8cae0   RELOCATION_MATCH PASS   ov_open_callbacks
+00c89be0   MATCH            PASS   vorbis_ftoi
+00c8b770   RELOCATION_MATCH PASS   ov_time_seek
+00c8bf90   RELOCATION_MATCH PASS   _ov_splice
+00c8c580   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c8c580   RELOCATION_MATCH PASS   _ov_64_seek_lap
+00c89c80   RELOCATION_MATCH PASS   _seek_helper
+00c89d70   RELOCATION_MATCH PASS   _get_prev_page
+00c8a0a0   RELOCATION_MATCH PASS   _fetch_headers
+00c8a4b0   RELOCATION_MATCH PASS   _make_decode_ready
+00c8a540   RELOCATION_MATCH PASS   _fetch_and_process_packet
+00c8ab70   RELOCATION_MATCH PASS   ov_raw_seek
+00c8b490   RELOCATION_MATCH PASS   ov_pcm_seek
+00c8bee0   RELOCATION_MATCH PASS   ov_read_float
+00c8c200   RELOCATION_MATCH PASS   _ov_initprime
+00c8c8c0   RELOCATION_MATCH PASS   _open_seekable2
+00c8ca90   RELOCATION_MATCH PASS   _ov_open2
+00c8cb20   RELOCATION_MATCH PASS   ov_test_callbacks
+00c8aaf0   RELOCATION_MATCH PASS   ov_time_total
+00c8bab0   MATCH            PASS   ov_info
+00c8c3e0   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c8c3e0   RELOCATION_MATCH PASS   ov_crosslap
+00c8c730   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c8c730   RELOCATION_MATCH PASS   _ov_d_seek_lap
+strict leaf + headers: 71 / 71 MATCH or RELOCATION_MATCH with PASS
