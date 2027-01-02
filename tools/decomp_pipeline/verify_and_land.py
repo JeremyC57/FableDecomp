@@ -100,7 +100,9 @@ def obj_text(path, leaf):
     # A leaf that names no symbol (e.g. `class` V vs `struct` U in a mangled leaf) falls back to
     # the largest function: the bytes still gate the grade, but say so, as the symbol is a guess.
     if leaf and not named: print(f"  WARN leaf {leaf!r} matches no symbol in {Path(path).name}; graded the largest function", file=sys.stderr)
-    sel=max(named or fns,key=lambda f:len(f["bytes"]))
+    # A function with exactly the leaf's name comes before one that only contains it: `_$E2` is no `_$E22` (0x01228F25).
+    exact=[f for f in named if anon_norm(str(f["symbol"]))==anon_norm(leaf)]
+    sel=max(exact or named or fns,key=lambda f:len(f["bytes"]))
     return bytes(sel["bytes"]),int(sel["section"]),str(sel["symbol"])
 
 def funclet_pairs(obj, addr, retail, offset, built, parent=None):
