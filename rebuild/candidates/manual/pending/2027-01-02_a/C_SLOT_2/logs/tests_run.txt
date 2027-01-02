@@ -1,0 +1,29 @@
+00d906d0
+   PASS with object
+00d90770
+   PASS with object
+00d90790
+   PASS with object
+00d90a50
+   PASS with object
+00d90af0
+   PASS with object
+00d90b10
+   PASS with object
+00e02870
+   PASS with object
+00e02930
+   PASS with object
+00ea7a60
+   PASS with object
+00ea7b00
+   PASS with object
+00ea7b20
+   PASS with object
+00ef3e20
+   PASS with object
+00ef3ec0
+   PASS with object
+00ef3ee0
+   PASS with object
+14 {'PASS with object': 14}
