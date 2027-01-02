@@ -2131,3 +2131,13 @@ lines (`land_*/SELECTION.txt`); it reports, it does not stop. Such a change is h
   outside it there are 91 calls and no expansion. Ego_r.pdb's build: 12 expansions and 0 calls inside, 141 calls and no expansion outside. (Two more stores of its table 0x0129A69C are the constructor 0x00993AF0 and the destructor itself.) The sisters 0x00996EA0 and 0x00996ED0 are the 36-byte form. The linker kept the 30-byte copy of an earlier object, as ours does. That the dropped copy existed is concluded from this; no PDB lists dropped copies.
 - **What the gate does.** `harmless_copy.py`, condition b): the object may read GATE2 BAD when the one wrong line in all its tables is a slot that holds this very copy, and HEAD's `rebuild/oracles/slot_copy.tsv` lists table, slot, home, symbol, source file and the hash of the copy. Conditions a), c), d) and e) stay (proof, order, hash, cures tried). Step 6 wants the VT_ACCEPT record of the row as before.
 - The coordinator writes that file by hand; a kit cannot (it is read from HEAD, and the gate stops a kit that changes it). Its one line, for this copy, was written on 2026-12-27 after the coordinator had compiled the kit's own file; if that file's text changes the copy, the hash no longer fits and the line has to be checked again. Another line needs the same kind of count in Fable.exe and the owner's word for that address. The copy stays OPEN work, and the kit says so.
+
+## Retail's copies stay (owner, 2027-01-02)
+
+Owner: "make sure that if retail has a copy then we should have a copy. dont change a copy to to point at another function unless retail does so".
+
+- Every function address of Fable.exe keeps a function of its own in our code, with its own row, also when another address has the same bytes. Two addresses are never made one, and the link runs with /OPT:NOICF.
+- A double definition may go only where Fable.exe has the function once: its name stands at one address. A unit that takes the place of several files must hold the function of every address of its rows, each equal to Fable.exe with every call target.
+- Where the name of a double stands at two or more addresses, it is a wrong name first: each address gets its own name, then the definitions are looked at again.
+- A call goes to the address to which it goes in Fable.exe; where Fable.exe has the body written out at the place, ours has it written out too.
+- Check before every kit that takes definitions away: names of NAMES.tsv with more than one address among the functions that go; the list must be empty. README gives the count.
