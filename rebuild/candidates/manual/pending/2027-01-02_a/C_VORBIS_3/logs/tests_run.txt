@@ -1,0 +1,3 @@
+00c94ee0
+   PASS with object
+1 {'PASS with object': 1}
