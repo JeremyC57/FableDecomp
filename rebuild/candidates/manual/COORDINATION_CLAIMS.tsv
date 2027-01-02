@@ -6945,3 +6945,5 @@ date	account	item	kind	status	note
 2027-01-02	A	00cfcdc0,00cfce60,00cfce70,00cfce90	naming	released	C_UNIT_2: the unit 0x00CFCE90 holds a differing copy of the deleting destructor of CScriptGameResourceObjectMovieBase; cured first
 2027-01-02	A	0041ac20,0041c090,0041c0e0,0041c150,0041c260,0041c700,0042ebb6,0042fc66,00655230,006a2ba0,006d4d10,007f3de0,0090ba20,009a0880,009ff8d0,00a2d050,00a4ab10,00b2eec0,00c46ed0,00cbeeb0,00cd23da	naming	landed	C_NAMES2_1 b44097c38c
 2027-01-02	A	0041c260,00b2d330	naming	claimed	C_NAMES2_4 (ED7): const GetFrame, later
+2027-01-02	A	007685d0	naming	claimed	C_NAMES2_2 (ED7): new row, the copy constructor that Fable.exe has there (owner rule of 2027-01-02)
+2027-01-02	A	004cbbb0	naming	claimed	ED7, clean-up kit

@@ -17210,3 +17210,7 @@ A->C: C_UNIT_1 has landed (1bc84c7d33): 33 thin script rows in 20 groups, 23 dou
 A->C: C_NAMES2_1 has landed (b44097c38c): 21 rows, 14 functions with the names of their own classes (12 from a PDB, 0x00B2EEC0 and 0x00C46ED0 descriptive). Its first form was refused at step 3d: 0x0041C260 still held a copy of operator= under the old name. The builders' own 3d had read tables without SELF_SYMBOLS.tsv; ED7's script now takes step 3 out of land_check.sh itself and finds the name in the refused form.
 link_order_first.tsv: UnInitialise of CGraphicFrame has its home at 0x00A00B90, so the line with 0x0041C150 became 0x00A00B90 before 0x00B2D1B0 (whose unused copy differs).
 New owner rule at the end of EXTRA_RULES.md: a copy that Fable.exe has stays a copy of ours.
+
+## 2027-01-02 07:01 UTC A: 0x007685D0 gets a row (A->C)
+
+A->C: Decision (single address): 0x007685D0 gets a row in C_NAMES2_2, the implicit copy constructor of CObjectAugmentationSoundSet. Evidence: FableWin.pdb has ??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z in tc_object_augmentations.obj; the 37 bytes at 0x007685D0 copy the byte, the string (0x0099EC30) and the dword, in the block of that object; three landed rows hold a copy equal to it, whose name would have no home otherwise. Ground: the owner's rule of today, "if retail has a copy then we should have a copy". The general question of the functions without a row stays with the owner.
