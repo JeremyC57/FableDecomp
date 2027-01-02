@@ -1,0 +1,8 @@
+00d1f9e0.obj ??_7CBanditFirstWave@CQ_BreakSiegeScript@NScript@@6B@ retail 012cb054 slots 7 OK notes 0
+  BOUND 012cb054 from the landed bindings; stored by the instruction at 00d1f944
+  0 OK 00d1f9e0 ??_ECBanditFirstWave@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012cb070 starts here, stored by the instruction at 00d1fc63
+00d1f9e0.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

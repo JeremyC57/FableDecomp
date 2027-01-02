@@ -5,33 +5,6 @@
 //   "PersonalScript_GlobalThings" (site 0x00CD5515) -> NScript::CPersonalScript_GlobalThingsScript; the PDB name sets hold this constructor's mangled name (above).
 //   Family F003 (76 byte-identical bodies): the manifest label (CEngineSubPrimitiveAnimatedMesh ctor) is propagated. The
 //   out-of-line constructor has no caller in retail (the Alloc inlines its own copy).
-// Callees: CScriptBase::CScriptBase() @ 0x00CB8110.
-// Layout: CScriptBase is retail 0x40 bytes (vptr + 0x3c); CLevelScriptBase<TData> (PDB) adds Game +0x40 and MasterScriptData
-//   +0x44. TData (the master script data class) enters no symbol of this function, so the base is modelled with the data
-//   pointer typed as its CScriptDataBase base.
-// Shape: the intermediate CLevelScriptBase vtable store is dead and dropped by VC7.1; the inline base constructor's
-//   initialisers load the second argument first (Game, `mov eax,[esp+0xc]`) and store +0x40 before +0x44.
-class CScriptDataBase {
-public:
-    virtual ~CScriptDataBase();
-};
-namespace NScript { class CQ_SunnyvaleMasterData; }
-class CGameScriptInterfaceBase;
-class CPersistContext;
-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
-#define FABLE_RETAIL_NSCRIPT
-#define FABLE_RETAIL_CLEVELSCRIPTBASE
-#include "engine/CLevelScriptBase.h"
-namespace NScript {
-class CPersonalScript_GlobalThingsScript : public CLevelScriptBase<NScript::CQ_SunnyvaleMasterData> {
-public:
-    CPersonalScript_GlobalThingsScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual void RegisterMain();
-    virtual void Main();
-};
-CPersonalScript_GlobalThingsScript::CPersonalScript_GlobalThingsScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
-    : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)
-{
-}
-}
+// Option S thin row (owner ruling 2026-11-24) of 0x00CE19E0: the PDB puts the functions of NScript::CPersonalScript_GlobalThingsScript (personalscript_globalthings.hpp) into one original object, register_scripts.obj. That unit holds this function, equal to retail with all call targets.
+//   The unit is included below with no code of its own.
+#include "../src/compiled/00/ce/NScriptCPersonalScriptGlobalThingsScript_scalardeletingdestructor_00ce19e0.cpp"

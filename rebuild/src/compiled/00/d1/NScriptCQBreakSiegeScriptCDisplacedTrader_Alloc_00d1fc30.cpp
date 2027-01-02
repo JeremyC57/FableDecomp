@@ -7,66 +7,6 @@
 //   (site 0x00D1D4FD, then CScriptBase::AddEntityScriptBinding 0x00CB8230); that Main 0x00D1D100 is slot 2 of the script vtable 0x012CAB18, which the "Q_BreakSiege" script's Alloc stores (CScriptInfoManager registration).
 //   Family F014 (15 bodies, one per entity class): the manifest label "CTriangleList::CTriangleList" is propagated and
 //   wrong; the landed twins of this shape (0x00D62360 etc.) are named by vtable address (Create_CVtable_...).
-// Callees: scalar operator new 0x00BFEA1A (0x24 = sizeof(CDisplacedTrader), then 0x0C for the count block),
-//   CScriptThing::CScriptThing(const CScriptThing&) 0x004ABE90 (Me), CTimer::CTimer() 0x00CD4450 (RandomMutteringsDelay +0x20), and the
-//   count block's deleter 0x00CDEE00 (stored, not called: `if (p) p->~CEntityScriptBase()` deleting, `__fastcall`).
-// Data: vtables CEntityScriptBase 0x012C3224 (stored before the Me copy) and CDisplacedTrader 0x012CB070.
-// Layout: Ego_r.pdb CQ_BreakSiegeScript::CDisplacedTrader (36 bytes = the retail new size): ParentClass +0x14, PMasterData +0x18, TimesSpokenTo +0x1C, RandomMutteringsDelay +0x20.
-//   CEntityScriptBase: vptr, Game +0x04, Me +0x08 (Ego_r 20 bytes). The parent's Game is CLevelScriptBase's +0x40.
-// Shape: the PDB ctor (parent, data, me) inlined: base and ParentClass in the init list, PMasterData assigned in the body
-//   (its store follows the member constructor call); STLport-free counted pointer ctor: Data first, the null test on the
-//   argument, the 12-byte {1, deleter, Data} block read back from Data, three exits (block, failed new, null object).
-class CGameScriptInterfaceBase;
-class CScriptDataBase;
-
-// 0x00CDEE00 is CCountedPointer<T>::DeleteData (engine/CCountedPointer.h; reloc_bindings binds both spellings)
-
-#include "engine/CCountedPointer.h"
-
-
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-// CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
-//   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
-#include "engine/CTimer.h"
-
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
-#include "engine/CEntityScriptBase.h"
-
-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CLevelScriptBase.h"
-
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_BreakSiegeScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class CDisplacedTrader : public CEntityScriptBase {
-    public:
-        CQ_BreakSiegeScript* ParentClass;               // +0x14
-        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
-        long TimesSpokenTo;                             // +0x1C
-        CTimer RandomMutteringsDelay;                   // +0x20
-        CDisplacedTrader(CQ_BreakSiegeScript& parent, CScriptDataBase* data, const CScriptThing& me)
-            : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
-        {
-            PMasterData = (CQ_SunnyvaleMasterData*)data;
-        }
-        static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_BreakSiegeScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    private:
-    virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
-public:
-    virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
-private:
-    virtual void Init();
-    virtual void OnPersist(CPersistContext&);
-};
-};
-
-CCountedPointer<CEntityScriptBase> __fastcall CQ_BreakSiegeScript::CDisplacedTrader::Alloc(CQ_BreakSiegeScript& parent, CScriptDataBase* data, const CScriptThing& me)
-{
-    return CCountedPointer<CEntityScriptBase>(new CDisplacedTrader(parent, data, me));
-}
-}
+// Option S thin row (owner ruling 2026-11-24) of 0x00D21B10: the PDB puts the functions of NScript::CQ_BreakSiegeScript::CDisplacedTrader (q_breaksiege.hpp) into one original object, register_scripts.obj. That unit holds this function, equal to retail with all call targets.
+//   The unit is included below with no code of its own.
+#include "../src/compiled/00/d2/NScriptCQBreakSiegeScriptCDisplacedTrader_OnPersist_00d21b10.cpp"

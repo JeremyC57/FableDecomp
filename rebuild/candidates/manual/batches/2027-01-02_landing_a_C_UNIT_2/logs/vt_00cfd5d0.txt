@@ -1,0 +1,7 @@
+00cfd5d0.obj ??_7CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NScript@@6B@ retail 012c7d38 slots 7 OK notes 0
+  BOUND 012c7d38 from the landed bindings; stored by the instruction at 00cfd604
+  0 OK 00cfd6a0 ??_ECATO_MagicBarrier@CQ_AwakeningTheOracleScript@NScript@@UAEPAXI@Z ??_G by name
+00cfd5d0.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
