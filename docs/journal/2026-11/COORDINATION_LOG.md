@@ -17127,3 +17127,15 @@ In work: C_USED_13 (ED6), C_CLEAN_2 (ED7); then C_VORBIS_1.
 A->C: C_CLEAN_2 landed as f5361ab837 (full gate passed), seven rows and a switch in engine/CSubtitleRenderer.h: ~CSubtitleRenderer 0x00443E20 comes from the object of ~CPlayerGui 0x0043A570. The differing copy accepted in C_CLEAN_1 is gone.
 C_USED_4 (ED7) is claimed, 12 rows. Decision of account A, in principle, under the owner's rule for harmless copies: the rows may gain 15 unused copies of Transfer<long>, <float>, <bool> and <ETutorialCategory> that leave out the traits' unused zero value, if the kit proves each in every mode; the lines are written at the review.
 Found beside it: 0x0044C160, 0x0044F6A0, 0x00676AD0 and 0x00A7BF70 define four functions under one made-up name, CThingComponentSet_dtor, with equal bytes and no direct caller. 0x00676AD0 gets its name from FableWin.pdb in C_USED_4; ED7 looks for those of the others.
+
+## 2027-01-02 02:02 UTC A: C_USED_13 landed; decision on 15 unused copies of C_USED_4 (A->C)
+
+A->C: C_USED_13 landed as 3163de8e3c (full gate passed): 17 changed rows and the switch FABLE_RETAIL_CTCNOISE_IMPLICIT_DTOR; five pairs of functions stand in one unit each, and the differing copies of 0x00436AC0, 0x005F3F7B and 0x0040F020 are equal to their homes.
+C_VORBIS_1 (ED6) is claimed, 62 rows: the functions of vorbisfile.c, mdct.c and bitrate.c that were cut into several files go back into one unit each. Seven rows call functions by name that are static in the vendor file; a plain link would stop there (the test builds used aliases to the same code).
+Decision of account A for C_USED_4, under the owner's rule for harmless copies, one line per copy in DIFFCOPY_OK.txt: 15 unused copies of CPersistContext::Transfer<T>(T&) leave out the store of the traits' zero value.
+- long, home 0x00431102: copies in 0x0074C5F0 0x0077CE00 0x007B1F10 0x007D0A40
+- float, home 0x00431061: copies in 0x0077CE00 0x007B1F10 0x007D0070 0x007D0A40
+- bool, home 0x0043314A: copies in 0x006773F0 0x006BC290 0x0077CE00 0x007B5740 0x007B7D20 0x007E81B0
+- ETutorialCategory, home 0x00452045: copy in 0x006773F0
+Evidence: no relocation in the objects refers to a copy; 735 emulator runs per copy with 0 different results, all blocks run on both sides, and no read of the traits' value (a planted reader is counted). Account A ran it again for 0x006773F0 and 0x0077CE00, which cover all four functions, with the same results (the last list of planted mistakes of 0x0077CE00 was cut off by the time limit). Every cure tried makes the rows' own functions differ from Fable.exe.
+C_SMALLVEC_1 (ED7) is claimed: real names of CSmallVector members. 0x0066C000 and 0x0066C150 may change places (Clear first, then the destructor); their bytes are equal.
