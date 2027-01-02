@@ -1,0 +1,14 @@
+??$__copy_backward@PAVCWideString@@PAV1@H@std@@YIPAVCWideString@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__final_insertion_sort@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+??$__lg@H@std@@YIHH@Z
+??$__pop_heap_aux@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+??$iter_swap@PAVCWideString@@PAV1@@std@@YIXPAVCWideString@@0@Z
+??$make_heap@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+??$partial_sort@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+??$pop_heap@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+??$swap@VCWideString@@@std@@YIXAAVCWideString@@0@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??RCCaseInsensitiveStringCompare@NGameComponentHelpers@@QBE_NABVCWideString@@0@Z

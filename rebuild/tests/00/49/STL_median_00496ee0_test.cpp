@@ -1,37 +1,63 @@
-// Behaviour test of 0x00496EE0, std::__median of three wide strings under CCaseInsensitiveStringCompare, run on the row's own object.
-// Expected from the code of Fable.exe: with a < b it is b when b < c, else c when a < c, else a. Otherwise a when a < c, else c when b < c, else b. The comparisons come in this order and no
-// other is made. The address of the chosen element is returned. Each comparison
-// takes the text of the second string first and compares without regard to case. All 125 choices of three out of five texts are run.
+// Behaviour test of 0x00496EE0, std::__median of the CWideString sort, run on the row's own object.
+// Expected from the code of Fable.exe: the address of the one of the three strings that stands between the two others; the order of the comparisons as in Fable.exe.
 #include <cstdio>
 #include <cstring>
 #include <setjmp.h>
-#include <wchar.h>
-static jmp_buf g_before, g_after;
-static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
-static int g_fails; static char g_log[4000];
-static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
-struct String { const wchar_t* Text; };
-static String g_strings[3]; static const wchar_t* const g_texts[5] = { L"", L"Beta", L"alpha", L"ALPHA", L"beta1" }; static const int g_ranks[5] = { 0, 2, 1, 1, 3 };
-// STLport's choice: the calls in their order and the result
-static int Model(const int* rank, char* log)
+typedef const unsigned short* Text;
+struct Word { Text Value; };                      // CWideString: one pointer
+struct Event { char What; int To; Text Value; int From; Text Other; };
+struct Log { int Count; Event At[20000]; };
+static Log g_done, g_wanted;                      // the calls that the row made, and the calls that have to come
+static Word g_real[56]; static Text g_want[56];   // the strings before and after the range have to stay
+static int g_fails; static jmp_buf g_before, g_after;
+static void Add(Log& log, char what, int to, Text value, int from, Text other) { Event e = { what, to, value, from, other }; if (log.Count < 20000) log.At[log.Count] = e; ++log.Count; }
+static int Place(const Word* w) { return w >= g_real && w < g_real + 56 ? (int)(w - g_real) : -1; }   // -1: a string on the stack
+static int Compare(Text a, Text b) { for (;; ++a, ++b) { int x = *a >= 'A' && *a <= 'Z' ? *a + 32 : *a, y = *b >= 'A' && *b <= 'Z' ? *b + 32 : *b; if (x != y || !x) return x - y; } }
+extern "C" Word* __fastcall Copy(Word* self, int, const Word* from) { Add(g_done, 'c', Place(self), from->Value, Place(from), 0); self->Value = from->Value; return self; }
+extern "C" void __fastcall Destroy(Word* self) { Add(g_done, 'd', Place(self), self->Value, 0, 0); self->Value = 0; }
+extern "C" Word* __fastcall Assign(Word* self, int, const Word* from) { Add(g_done, 'a', Place(self), from->Value, Place(from), 0); self->Value = from->Value; return self; }
+extern "C" Text __fastcall Characters(const Word* self) { Add(g_done, 't', Place(self), self->Value, 0, 0); return self->Value; }
+extern "C" int __cdecl _wcsicmp(Text a, Text b) { Add(g_done, 'w', 0, a, 0, b); return Compare(a, b); }
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=@Copy@12")
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@Destroy@4")
+#pragma comment(linker, "/alternatename:??4CWideString@@QAEABV0@ABV0@@Z=@Assign@12")
+#pragma comment(linker, "/alternatename:?GetAsCharArray@CWideString@@QBEPBGXZ=@Characters@4")
+
+// The model. An Item is a string and its place.
+struct Item { int At; Text Value; };
+static Item At(int place) { Item i = { place, g_want[place] }; return i; }
+static bool Less(Item a, Item b) { Add(g_wanted, 't', b.At, b.Value, 0, 0); Add(g_wanted, 't', a.At, a.Value, 0, 0); Add(g_wanted, 'w', 0, a.Value, 0, b.Value); return Compare(a.Value, b.Value) < 0; }
+static Item Take(Item from) { Item i = { -1, from.Value }; Add(g_wanted, 'c', -1, from.Value, from.At, 0); return i; }
+static void Store(int to, Item from) { Add(g_wanted, 'a', to, from.Value, from.At, 0); g_want[to] = from.Value; }
+static void Drop(Item i) { Add(g_wanted, 'd', i.At, i.Value, 0, 0); }
+static Item Median(Item a, Item b, Item c)
 {
-    log[0] = 0;
-#define LESS(x, y) (strcat(log, #x "<" #y " "), rank[x] < rank[y])
-    if (LESS(0, 1)) return LESS(1, 2) ? 1 : LESS(0, 2) ? 2 : 0;
-    return LESS(0, 2) ? 0 : LESS(1, 2) ? 2 : 1;
-#undef LESS
+    if (Less(a, b)) return Less(b, c) ? b : Less(a, c) ? c : a;
+    return Less(a, c) ? a : Less(b, c) ? c : b;
 }
-extern "C" const wchar_t* __fastcall StubText(const String* s) { char t[10]; sprintf(t, "%d ", (int)(s - g_strings)); Log(t); return s->Text; }
-#pragma comment(linker, "/alternatename:?GetAsCharArray@CWideString@@QBEPBGXZ=@StubText@4")
-extern "C" const String* __fastcall Function(const String* a, const String* b, const String* c, unsigned long compare);
+
+static unsigned long g_seed = 1;
+static int Number(int below) { g_seed = g_seed * 1103515245 + 12345; return (int)((g_seed >> 16) % below); }
+static const unsigned short g_texts[14][4] = { L"", L"a", L"A", L"aB", L"Ab", L"b", L"B", L"ba", L"C", L"c", L"Z", L"_", L"z1", L"Z0" };
+static void Fill(int kind) { for (int i = 0; i < 56; ++i) g_real[i].Value = g_want[i] = g_texts[kind == 0 ? Number(14) : kind == 1 ? i / 4 : kind == 2 ? 13 - i / 4 : Number(3)]; g_done.Count = g_wanted.Count = 0; }
+static void Check(int run, bool result)   // the calls in their order, every string, the result and the registers
+{
+    bool same = result && g_done.Count == g_wanted.Count && g_done.Count <= 20000; int i;
+    for (i = 0; same && i < g_done.Count; ++i) { const Event& a = g_done.At[i]; const Event& b = g_wanted.At[i]; same = a.What == b.What && a.To == b.To && a.Value == b.Value && a.From == b.From && a.Other == b.Other; }
+    for (int k = 0; k < 56; ++k) same = same && g_real[k].Value == g_want[k];
+    if (!same || memcmp(g_before, g_after, 20)) { ++g_fails; printf("run %d: differs (%d calls, %d expected, first difference at %d)\n", run, g_done.Count, g_wanted.Count, i); }
+}
+
+extern "C" Word* __fastcall Function(Word* a, Word* b, Word* c, int compare);
 #pragma comment(linker, "/alternatename:@Function@16=??$__median@VCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z")
 int main()
 {
-    for (int run = 0; run < 125; ++run) {
-        int which[3] = { run % 5, run / 5 % 5, run / 25 }, rank[3]; char calls[40], want[40]; for (int i = 0; i < 3; ++i) { g_strings[i].Text = g_texts[which[i]]; rank[i] = g_ranks[which[i]]; }
-        int chosen = Model(rank, calls), n = 0; for (const char* p = calls; *p; p += 4) { want[n++] = p[2]; want[n++] = ' '; want[n++] = p[0]; want[n++] = ' '; } want[n] = 0; g_log[0] = 0;
-        setjmp(g_before); const String* result = Function(&g_strings[0], &g_strings[1], &g_strings[2], 0x77A55A77); setjmp(g_after); if (!Kept()) Log("registers ");
-        if (strcmp(g_log, want) || result != &g_strings[chosen]) { ++g_fails; printf("run %d: %s, chosen %d\n", run, g_log, (int)(result - g_strings)); }
+    for (int run = 0; run < 343; ++run) {   // every triple of seven texts
+        static const int text[7] = { 1, 2, 5, 6, 8, 9, 0 }; Fill(0);
+        g_real[4].Value = g_want[4] = g_texts[text[run % 7]]; g_real[9].Value = g_want[9] = g_texts[text[run / 7 % 7]]; g_real[2].Value = g_want[2] = g_texts[text[run / 49]];
+        Item want = Median(At(4), At(9), At(2)); Word* result;
+        setjmp(g_before); result = Function(g_real + 4, g_real + 9, g_real + 2, run); setjmp(g_after);
+        Check(run, result == g_real + want.At);
     }
     printf(g_fails ? "00496ee0_TEST FAIL\n" : "00496ee0_TEST PASS\n"); return g_fails ? 1 : 0;
 }

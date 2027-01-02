@@ -44,4 +44,4 @@ long NGameText::CDataBank::ConvertNarratorNameToIndex(const CCharString& name) c
     }
     return -1;
 }
-// Naming (NF502 scope route, R499-5): CDataBank moved into NGameText from the PDB spelling (was ?ConvertNarratorNameToIndex@CDataBank@@QBEJABVCCharString@@@Z); body unchanged
+// Naming (NF502 scope route, R499-5): CDataBank moved into NGameText from the PDB spelling (was ?ConvertNarratorNameToIndex@CDataBank@@QBEJABVCCharString@@@Z), in self_symbols.tsv until C_NAMES2_5; body unchanged

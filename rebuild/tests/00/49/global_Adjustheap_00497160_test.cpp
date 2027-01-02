@@ -1,73 +1,69 @@
-// behaviour test for 00497160: _Adjust_heap over wide strings ordered case-insensitively (_wcsicmp < 0)
+// Behaviour test of 0x00497160, std::__adjust_heap of the CWideString sort, run on the row's own object.
+// Expected from the code of Fable.exe: the greater child goes into the hole until there are no two children (the right one of equal ones), a single last child too; then the value goes up from there, at most to the first hole.
 #include <cstdio>
 #include <cstring>
+#include <setjmp.h>
+typedef const unsigned short* Text;
+struct Word { Text Value; };                      // CWideString: one pointer
+struct Event { char What; int To; Text Value; int From; Text Other; };
+struct Log { int Count; Event At[20000]; };
+static Log g_done, g_wanted;                      // the calls that the row made, and the calls that have to come
+static Word g_real[56]; static Text g_want[56];   // the strings before and after the range have to stay
+static int g_fails; static jmp_buf g_before, g_after;
+static void Add(Log& log, char what, int to, Text value, int from, Text other) { Event e = { what, to, value, from, other }; if (log.Count < 20000) log.At[log.Count] = e; ++log.Count; }
+static int Place(const Word* w) { return w >= g_real && w < g_real + 56 ? (int)(w - g_real) : -1; }   // -1: a string on the stack
+static int Compare(Text a, Text b) { for (;; ++a, ++b) { int x = *a >= 'A' && *a <= 'Z' ? *a + 32 : *a, y = *b >= 'A' && *b <= 'Z' ? *b + 32 : *b; if (x != y || !x) return x - y; } }
+extern "C" Word* __fastcall Copy(Word* self, int, const Word* from) { Add(g_done, 'c', Place(self), from->Value, Place(from), 0); self->Value = from->Value; return self; }
+extern "C" void __fastcall Destroy(Word* self) { Add(g_done, 'd', Place(self), self->Value, 0, 0); self->Value = 0; }
+extern "C" Word* __fastcall Assign(Word* self, int, const Word* from) { Add(g_done, 'a', Place(self), from->Value, Place(from), 0); self->Value = from->Value; return self; }
+extern "C" Text __fastcall Characters(const Word* self) { Add(g_done, 't', Place(self), self->Value, 0, 0); return self->Value; }
+extern "C" int __cdecl _wcsicmp(Text a, Text b) { Add(g_done, 'w', 0, a, 0, b); return Compare(a, b); }
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=@Copy@12")
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@Destroy@4")
+#pragma comment(linker, "/alternatename:??4CWideString@@QAEABV0@ABV0@@Z=@Assign@12")
+#pragma comment(linker, "/alternatename:?GetAsCharArray@CWideString@@QBEPBGXZ=@Characters@4")
 
-static int IcmpText(const char* a, const char* b)
+// The model. An Item is a string and its place.
+struct Item { int At; Text Value; };
+static Item At(int place) { Item i = { place, g_want[place] }; return i; }
+static bool Less(Item a, Item b) { Add(g_wanted, 't', b.At, b.Value, 0, 0); Add(g_wanted, 't', a.At, a.Value, 0, 0); Add(g_wanted, 'w', 0, a.Value, 0, b.Value); return Compare(a.Value, b.Value) < 0; }
+static Item Take(Item from) { Item i = { -1, from.Value }; Add(g_wanted, 'c', -1, from.Value, from.At, 0); return i; }
+static void Store(int to, Item from) { Add(g_wanted, 'a', to, from.Value, from.At, 0); g_want[to] = from.Value; }
+static void Drop(Item i) { Add(g_wanted, 'd', i.At, i.Value, 0, 0); }
+static void HeapUp(int first, int hole, int top, Item value)
 {
-    for (;; ++a, ++b) {
-        int ca = (*a >= 'A' && *a <= 'Z') ? *a + 32 : *a;
-        int cb = (*b >= 'A' && *b <= 'Z') ? *b + 32 : *b;
-        if (ca != cb) return ca - cb;
-        if (ca == 0) return 0;
-    }
+    while (hole > top && Less(At(first + (hole - 1) / 2), value)) { Store(first + hole, At(first + (hole - 1) / 2)); hole = (hole - 1) / 2; }
+    Store(first + hole, value); Drop(value);
 }
-static char g_text[16][8];
-class CWideString { public: const char* Text; };
-struct CCaseInsensitiveStringCompare { char m_tag; bool operator()(const CWideString& a, const CWideString& b) const { return IcmpText(a.Text, b.Text) < 0; } };
-typedef CWideString T;
-typedef CCaseInsensitiveStringCompare C;
-static C MakePred() { C c; c.m_tag = 0; return c; }
-static void Fill(T& t, int key, long i) { std::sprintf(g_text[i], (i & 1) ? "K%03d" : "k%03d", key + 100); t.Text = g_text[i]; }
-static int Key(const T& t) { int v = 0; std::sscanf(t.Text + 1, "%d", &v); return v - 100; }
-static bool Intact(const T& t, const int*) { return t.Text[0] == 'k' || t.Text[0] == 'K'; }
+static void HeapDown(int first, int hole, int length, Item value)
+{
+    int top = hole, child = 2 * hole + 2;
+    for (; child < length; child = 2 * hole + 2) { if (Less(At(first + child), At(first + child - 1))) --child; Store(first + hole, At(first + child)); hole = child; }
+    if (child == length) { Store(first + hole, At(first + length - 1)); hole = length - 1; }
+    HeapUp(first, hole, top, Take(value)); Drop(value);
+}
 
-static void PushHeap(T* first, long hole, long top, T value, C pred)
+static unsigned long g_seed = 1;
+static int Number(int below) { g_seed = g_seed * 1103515245 + 12345; return (int)((g_seed >> 16) % below); }
+static const unsigned short g_texts[14][4] = { L"", L"a", L"A", L"aB", L"Ab", L"b", L"B", L"ba", L"C", L"c", L"Z", L"_", L"z1", L"Z0" };
+static void Fill(int kind) { for (int i = 0; i < 56; ++i) g_real[i].Value = g_want[i] = g_texts[kind == 0 ? Number(14) : kind == 1 ? i / 4 : kind == 2 ? 13 - i / 4 : Number(3)]; g_done.Count = g_wanted.Count = 0; }
+static void Check(int run, bool result)   // the calls in their order, every string, the result and the registers
 {
-    long parent = (hole - 1) / 2;
-    while (top < hole && pred(first[parent], value)) {
-        first[hole] = first[parent];
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    first[hole] = value;
+    bool same = result && g_done.Count == g_wanted.Count && g_done.Count <= 20000; int i;
+    for (i = 0; same && i < g_done.Count; ++i) { const Event& a = g_done.At[i]; const Event& b = g_wanted.At[i]; same = a.What == b.What && a.To == b.To && a.Value == b.Value && a.From == b.From && a.Other == b.Other; }
+    for (int k = 0; k < 56; ++k) same = same && g_real[k].Value == g_want[k];
+    if (!same || memcmp(g_before, g_after, 20)) { ++g_fails; printf("run %d: differs (%d calls, %d expected, first difference at %d)\n", run, g_done.Count, g_wanted.Count, i); }
 }
-static void AdjustHeap(T* first, long hole, long bottom, T value, C pred)
-{
-    long top = hole;
-    long idx = 2 * hole + 2;
-    for (; idx < bottom; idx = 2 * idx + 2) {
-        if (pred(first[idx], first[idx - 1]))
-            --idx;
-        first[hole] = first[idx], hole = idx;
-    }
-    if (idx == bottom) {
-        first[hole] = first[idx - 1];
-        hole = idx - 1;
-    }
-    PushHeap(first, hole, top, value, pred);
-}
+
+extern "C" void __fastcall Function(Word* first, int hole, int length, Text value, int compare);
+#pragma comment(linker, "/alternatename:@Function@20=??$__adjust_heap@PAVCWideString@@HV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@HHV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z")
 int main()
 {
-    static const int keys[11] = { 7, -2, 15, 3, 3, 0, 42, -9, 11, 5, 8 };
-    T a[11];
-    C pred = MakePred();
-    long i = 0;
-    long n = 11;
-    long last = 0;
-    for (i = 0; i < n; ++i) Fill(a[i], keys[i], i);
-    for (i = n / 2; 0 < i; ) { --i; T v = a[i]; AdjustHeap(a, i, n, v, pred); }
-    int ok = 1;
-    for (i = 1; i < n; ++i) if (pred(a[0], a[i])) ok = 0;
-    for (last = n; 1 < last; --last) {
-        T value = a[last - 1];
-        a[last - 1] = a[0];
-        AdjustHeap(a, 0, last - 1, value, pred);
+    for (int run = 0; run < 300; ++run) {
+        int length = 1 + run % 30, hole = Number(length); Fill(run % 4); Text value = g_texts[Number(14)];
+        Item item = { -1, value }; HeapDown(5, hole, length, item);
+        setjmp(g_before); Function(g_real + 5, hole, length, value, run); setjmp(g_after);
+        Check(run, true);
     }
-    for (i = 1; i < n; ++i) if (pred(a[i], a[i - 1])) ok = 0;
-    for (i = 0; i < n; ++i) if (!Intact(a[i], keys)) ok = 0;
-    if (Key(a[0]) != -9 || Key(a[n - 1]) != 42) ok = 0;
-
-    if (!ok) { std::printf("00497160_TEST FAIL\n"); return 1; }
-    std::printf("00497160_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "00497160_TEST FAIL\n" : "00497160_TEST PASS\n"); return g_fails ? 1 : 0;
 }

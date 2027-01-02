@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 39436 landed candidate objects
+orphan check: preprocessor cache 43680 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39436 hits (4245 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$__adjust_heap@PAVCWideString@@HV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@HHV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__insertion_sort@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__introsort_loop@PAVCWideString@@V1@HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@00HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__linear_insert@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__make_heap@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@V1@H@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@0PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__partial_sort@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@000VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__push_heap@PAVCWideString@@HV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@HHV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_partition@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIPAVCWideString@@PAV1@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsAnimCombinationAnim@CThingCreatureBase@@QBE_NJ@Z: 6 landed objects define or reference it, 6 not cleared

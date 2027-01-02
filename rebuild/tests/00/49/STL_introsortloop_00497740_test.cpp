@@ -1,48 +1,102 @@
-// Behaviour test of 0x00497740, std::__introsort_loop of wide strings under CCaseInsensitiveStringCompare, run on the row's own object.
-// Expected from the code of Fable.exe: while more than 16 strings are left: at depth 0 the whole rest goes to __partial_sort(first, last, last) and the loop ends. Otherwise the depth goes down, a copy of
-// the median of the first, the middle and the last string is given to __unguarded_partition, the part behind the cut is done by a call of the function itself with the lower depth, and the loop goes on
-// with the part before the cut. The four callees are stand-ins that write down their arguments; a model of the loop gives the expected list. Run for 0 to 70 strings, depths 0 to 4 and three ways to cut.
+// Behaviour test of 0x00497740, std::__introsort_loop of the CWideString sort, run on the row's own object.
+// Expected from the code of Fable.exe: parts of 16 strings or less stay as they are. A longer one is divided by the median of its first, middle and last string; the second part is done by a call of the function itself with a depth one
+// lower, the first part in the loop. At depth 0 the part is sorted by 0x00497620. The third argument (0) is not used.
 #include <cstdio>
 #include <cstring>
 #include <setjmp.h>
-static jmp_buf g_before, g_after;
-static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
-static int g_fails; static char g_log[20000];
-static void Log(const char* text) { if (strlen(g_log) + strlen(text) < sizeof g_log) strcat(g_log, text); }
-class CWideString { public: unsigned long Value; };
-typedef CWideString String;
-namespace NGameComponentHelpers { class CCaseInsensitiveStringCompare { public: unsigned char Tag; }; }
-namespace std { template <class _Tp, class _Compare> const _Tp& __fastcall __median(const _Tp&, const _Tp&, const _Tp&, _Compare); }
-static String g_strings[80]; static int g_way, g_cuts;
-static void Logn(const char* text, const String* a, const String* b, const String* c) { char s[80]; sprintf(s, "%s %d %d %d|", text, (int)(a - g_strings), (int)(b - g_strings), c ? (int)(c - g_strings) : -1); Log(s); }
-static void Compare(unsigned long compare) { if ((compare & 0xFF) != 0x77) Log("comparator-wrong|"); }
-static int Cut(int first, int last) { int n = last - first; ++g_cuts; return first + (g_way == 0 ? n / 2 : g_way == 1 ? n - 1 - g_cuts % 3 : 1 + g_cuts % 20 % n); }
-template <> const CWideString& __fastcall std::__median(const CWideString& a, const CWideString& b, const CWideString& c, NGameComponentHelpers::CCaseInsensitiveStringCompare compare) { Logn("median", &a, &b, &c); Compare(compare.Tag); return b; }
-extern "C" String* __fastcall StubCopy(String* self, int, const String* other) { Logn("copy", other, other, 0); self->Value = other->Value; return self; }
-extern "C" String* __fastcall StubPartition(String* first, String* last, String pivot, unsigned long compare) { Logn("partition", first, last, &g_strings[pivot.Value]); Compare(compare); return &g_strings[Cut((int)(first - g_strings), (int)(last - g_strings))]; }
-extern "C" void __fastcall StubPartial(String* first, String* middle, String* last, String* type, unsigned long compare) { Logn("partial", first, middle, last); Compare(compare); if (type) Log("type-wrong|"); }
-extern "C" void __fastcall StubEnd(String*) { Log("destructor|"); }
-#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=@StubCopy@12")
-#pragma comment(linker, "/alternatename:?__unguarded_partition@@YIPAVCWideString@@PAV1@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z=@StubPartition@16")
-#pragma comment(linker, "/alternatename:?__partial_sort@@YIXPAVCWideString@@000VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z=@StubPartial@20")
-#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@StubEnd@4")
-extern "C" void __fastcall Function(String* first, String* last, String* type, int depth, unsigned long compare);
-#pragma comment(linker, "/alternatename:@Function@20=?__introsort_loop@@YIXPAVCWideString@@00HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z")
-static void Model(int first, int last, int depth)
+typedef const unsigned short* Text;
+struct Word { Text Value; };                      // CWideString: one pointer
+struct Event { char What; int To; Text Value; int From; Text Other; };
+struct Log { int Count; Event At[20000]; };
+static Log g_done, g_wanted;                      // the calls that the row made, and the calls that have to come
+static Word g_real[56]; static Text g_want[56];   // the strings before and after the range have to stay
+static int g_fails; static jmp_buf g_before, g_after;
+static void Add(Log& log, char what, int to, Text value, int from, Text other) { Event e = { what, to, value, from, other }; if (log.Count < 20000) log.At[log.Count] = e; ++log.Count; }
+static int Place(const Word* w) { return w >= g_real && w < g_real + 56 ? (int)(w - g_real) : -1; }   // -1: a string on the stack
+static int Compare(Text a, Text b) { for (;; ++a, ++b) { int x = *a >= 'A' && *a <= 'Z' ? *a + 32 : *a, y = *b >= 'A' && *b <= 'Z' ? *b + 32 : *b; if (x != y || !x) return x - y; } }
+extern "C" Word* __fastcall Copy(Word* self, int, const Word* from) { Add(g_done, 'c', Place(self), from->Value, Place(from), 0); self->Value = from->Value; return self; }
+extern "C" void __fastcall Destroy(Word* self) { Add(g_done, 'd', Place(self), self->Value, 0, 0); self->Value = 0; }
+extern "C" Word* __fastcall Assign(Word* self, int, const Word* from) { Add(g_done, 'a', Place(self), from->Value, Place(from), 0); self->Value = from->Value; return self; }
+extern "C" Text __fastcall Characters(const Word* self) { Add(g_done, 't', Place(self), self->Value, 0, 0); return self->Value; }
+extern "C" int __cdecl _wcsicmp(Text a, Text b) { Add(g_done, 'w', 0, a, 0, b); return Compare(a, b); }
+#pragma comment(linker, "/alternatename:??0CWideString@@QAE@ABV0@@Z=@Copy@12")
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@Destroy@4")
+#pragma comment(linker, "/alternatename:??4CWideString@@QAEABV0@ABV0@@Z=@Assign@12")
+#pragma comment(linker, "/alternatename:?GetAsCharArray@CWideString@@QBEPBGXZ=@Characters@4")
+
+// The model. An Item is a string and its place.
+struct Item { int At; Text Value; };
+static Item At(int place) { Item i = { place, g_want[place] }; return i; }
+static bool Less(Item a, Item b) { Add(g_wanted, 't', b.At, b.Value, 0, 0); Add(g_wanted, 't', a.At, a.Value, 0, 0); Add(g_wanted, 'w', 0, a.Value, 0, b.Value); return Compare(a.Value, b.Value) < 0; }
+static Item Take(Item from) { Item i = { -1, from.Value }; Add(g_wanted, 'c', -1, from.Value, from.At, 0); return i; }
+static void Store(int to, Item from) { Add(g_wanted, 'a', to, from.Value, from.At, 0); g_want[to] = from.Value; }
+static void Drop(Item i) { Add(g_wanted, 'd', i.At, i.Value, 0, 0); }
+static Item Median(Item a, Item b, Item c)
 {
-    for (; last - first > 16; ) {
-        if (!depth--) { Logn("partial", &g_strings[first], &g_strings[last], &g_strings[last]); return; }
-        int middle = first + (last - first) / 2; Logn("median", &g_strings[first], &g_strings[middle], &g_strings[last - 1]); Logn("copy", &g_strings[middle], &g_strings[middle], 0); Logn("partition", &g_strings[first], &g_strings[last], &g_strings[middle]);
-        int cut = Cut(first, last); Model(cut, last, depth); last = cut;
+    if (Less(a, b)) return Less(b, c) ? b : Less(a, c) ? c : a;
+    return Less(a, c) ? a : Less(b, c) ? c : b;
+}
+static int Partition(int first, int last, Item pivot)
+{
+    for (;;) {
+        while (Less(At(first), pivot)) ++first;
+        do --last; while (Less(pivot, At(last)));
+        if (first >= last) { Drop(pivot); return first; }
+        Item held = Take(At(first)); Store(first, At(last)); Store(last, held); Drop(held); ++first;
     }
 }
+static void HeapUp(int first, int hole, int top, Item value)
+{
+    while (hole > top && Less(At(first + (hole - 1) / 2), value)) { Store(first + hole, At(first + (hole - 1) / 2)); hole = (hole - 1) / 2; }
+    Store(first + hole, value); Drop(value);
+}
+static void HeapDown(int first, int hole, int length, Item value)
+{
+    int top = hole, child = 2 * hole + 2;
+    for (; child < length; child = 2 * hole + 2) { if (Less(At(first + child), At(first + child - 1))) --child; Store(first + hole, At(first + child)); hole = child; }
+    if (child == length) { Store(first + hole, At(first + length - 1)); hole = length - 1; }
+    HeapUp(first, hole, top, Take(value)); Drop(value);
+}
+static void MakeHeap(int first, int last) { for (int parent = (last - first) / 2 - 1; parent >= 0; --parent) HeapDown(first, parent, last - first, Take(At(first + parent))); }
+static void PopHeap(int first, int last, int result, Item value) { Store(result, At(first)); HeapDown(first, 0, last - first, Take(value)); Drop(value); }
+static void SortHeap(int first, int last) { for (; last - first > 1; --last) PopHeap(first, last - 1, last - 1, Take(At(last - 1))); }
+static void PartialSort(int first, int middle, int last)
+{
+    MakeHeap(first, middle);
+    for (int i = middle; i < last; ++i) if (Less(At(i), At(first))) PopHeap(first, middle, i, Take(At(i)));
+    SortHeap(first, middle);
+}
+static void SortLoop(int first, int last, int depth)
+{
+    for (; last - first > 16; --depth) {
+        if (!depth) { PartialSort(first, last, last); return; }
+        int cut = Partition(first, last, Take(Median(At(first), At(first + (last - first) / 2), At(last - 1))));
+        SortLoop(cut, last, depth - 1); last = cut;
+    }
+}
+
+static unsigned long g_seed = 1;
+static int Number(int below) { g_seed = g_seed * 1103515245 + 12345; return (int)((g_seed >> 16) % below); }
+static const unsigned short g_texts[14][4] = { L"", L"a", L"A", L"aB", L"Ab", L"b", L"B", L"ba", L"C", L"c", L"Z", L"_", L"z1", L"Z0" };
+static void Fill(int kind) { for (int i = 0; i < 56; ++i) g_real[i].Value = g_want[i] = g_texts[kind == 0 ? Number(14) : kind == 1 ? i / 4 : kind == 2 ? 13 - i / 4 : Number(3)]; g_done.Count = g_wanted.Count = 0; }
+static void Check(int run, bool result)   // the calls in their order, every string, the result and the registers
+{
+    bool same = result && g_done.Count == g_wanted.Count && g_done.Count <= 20000; int i;
+    for (i = 0; same && i < g_done.Count; ++i) { const Event& a = g_done.At[i]; const Event& b = g_wanted.At[i]; same = a.What == b.What && a.To == b.To && a.Value == b.Value && a.From == b.From && a.Other == b.Other; }
+    for (int k = 0; k < 56; ++k) same = same && g_real[k].Value == g_want[k];
+    if (!same || memcmp(g_before, g_after, 20)) { ++g_fails; printf("run %d: differs (%d calls, %d expected, first difference at %d)\n", run, g_done.Count, g_wanted.Count, i); }
+}
+static bool Sorted(int first, int last) { for (int i = first + 1; i < last; ++i) if (Compare(g_real[i].Value, g_real[i - 1].Value) < 0) return false; return true; }
+
+extern "C" void __fastcall Function(Word* first, Word* last, Word* type, int depth, int compare);
+#pragma comment(linker, "/alternatename:@Function@20=??$__introsort_loop@PAVCWideString@@V1@HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@00HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z")
 int main()
 {
-    static char want[sizeof g_log]; for (int i = 0; i < 80; ++i) g_strings[i].Value = i;
-    for (int run = 0; run < 71 * 5 * 3; ++run) {
-        int count = run % 71, depth = run / 71 % 5; g_way = run / 355; g_cuts = 0; g_log[0] = 0; Model(3, 3 + count, depth); strcpy(want, g_log); g_cuts = 0; g_log[0] = 0;
-        setjmp(g_before); Function(&g_strings[3], &g_strings[3 + count], 0, depth, 0x77A55A77); setjmp(g_after); if (!Kept()) Log("registers ");
-        if (strcmp(g_log, want)) { if (++g_fails < 4) printf("count %d, depth %d, way %d: %.300s, not %.300s\n", count, depth, g_way, g_log, want); }
+    for (int run = 0; run < 240; ++run) {
+        int first = 3, last = first + 11 + run % 35, depth = run % 6; Fill(run % 4);
+        SortLoop(first, last, depth);
+        setjmp(g_before); Function(g_real + first, g_real + last, 0, depth, run); setjmp(g_after);
+        Check(run, last - first <= 16 || depth || Sorted(first, last));
     }
     printf(g_fails ? "00497740_TEST FAIL\n" : "00497740_TEST PASS\n"); return g_fails ? 1 : 0;
 }

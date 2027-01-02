@@ -283506,7 +283506,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00497160'
-        Module = '_global'
+        Module = 'std'
         Source = '00/49/global_Adjustheap_00497160.cpp'
         TestSource = '00/49/global_Adjustheap_00497160_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -286069,9 +286069,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00497060'
-        Module = '_global'
+        Module = 'std'
         Source = '00/49/global_Pushheap_00497060.cpp'
         TestSource = '00/49/global_Pushheap_00497060_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00497060_TEST PASS'
     }
     [pscustomobject]@{
@@ -286362,6 +286363,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/49/STL_unguardedlinearinsert_00496fd0.cpp'
         TestSource = '00/49/STL_unguardedlinearinsert_00496fd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00496fd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -313401,6 +313403,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/49/STL_popheap_00497310.cpp'
         TestSource = '00/49/STL_popheap_00497310_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00497310_TEST PASS'
     }
     [pscustomobject]@{
@@ -327286,6 +327289,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/49/std_copybackward_00497460.cpp'
         TestSource = '00/49/std_copybackward_00497460_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00497460_TEST PASS'
     }
     [pscustomobject]@{
@@ -344617,6 +344621,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/49/std_unguardedinsertionsortaux_00497130.cpp'
         TestSource = '00/49/std_unguardedinsertionsortaux_00497130_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00497130_TEST PASS'
     }
     [pscustomobject]@{
@@ -344624,6 +344629,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/49/std_unguardedinsertionsort_004972e0.cpp'
         TestSource = '00/49/std_unguardedinsertionsort_004972e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '004972e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -344631,6 +344637,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/49/std_sortheap_00497570.cpp'
         TestSource = '00/49/std_sortheap_00497570_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00497570_TEST PASS'
     }
     [pscustomobject]@{

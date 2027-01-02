@@ -1,42 +1,7 @@
-// std::__make_heap(CWideString*, CWideString*, NGameComponentHelpers::CCaseInsensitiveStringCompare, CWideString*, int*) -- STLport make_heap over wide strings ordered case-insensitively: sift every parent down from (len-2)/2 to 0 through __adjust_heap @ 0x00497160
-// Flags: /Gr
-// Leaf: ?__make_heap@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@0PAH@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00497350, 73 bytes, `ret 0Ch` (__fastcall: first in ecx -> ebp, last in edx,
-//   then the empty comparator, the value-type and distance-type tag pointers on the stack).
-// Callees: 0x0099B720 CWideString copy ctor (the by-value `_Tp(*(first + parent))` built in the callee's argument slot:
-//   `push ecx ; mov ecx,esp`), 0x00497160 __adjust_heap (same instantiation).
-// Shape: STLport `if (last - first < 2) return; len = last - first; parent = (len - 2) / 2; for (;;) {
-//   __adjust_heap(first, parent, len, _Tp(*(first + parent)), comp); if (parent == 0) return; parent--; }`; VC7.1
-//   strength-reduces `first + parent` into edi.
-// Label correction: catalogued as `Heapify_CWideString`; the body is STLport `__make_heap`.
-#include <string.h>                                 // _wcsicmp @ 0x00F3FB84 (CRT)
-
-#define FABLE_RETAIL_CWIDESTRING
-#include "fable_string.h"
-
-namespace NGameComponentHelpers {
-class CCaseInsensitiveStringCompare { public:
-    char m_tag;
-    bool operator()(const CWideString& a, const CWideString& b) const { return _wcsicmp(a.GetAsCharArray(), b.GetAsCharArray()) < 0; }
-};
-}
-
-typedef NGameComponentHelpers::CCaseInsensitiveStringCompare TCompare;
-
-namespace std {
-template <class _RandomAccessIter, class _Distance, class _Tp, class _Compare>
-void __fastcall __adjust_heap(_RandomAccessIter __first, _Distance __holeIndex, _Distance __len, _Tp __value, _Compare __comp);   // 0x00497160
-}
-
-void __fastcall __make_heap(CWideString* first, CWideString* last, TCompare comp, CWideString*, int*)
-{
-    if (last - first < 2) return;
-    int len = last - first;
-    int parent = (len - 2) / 2;
-
-    for (;;) {
-        std::__adjust_heap(first, parent, len, CWideString(*(first + parent)), comp);
-        if (parent == 0) return;
-        parent--;
-    }
-}
+// std::__make_heap(first, last, comp, 0, 0) of the CWideString sort 0x004977D0 -- each parent goes down by 0x00497160, the last one first
+// Leaf: ??$__make_heap@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@V1@H@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@0PAH@Z
+// Flags: /O2 /Oy /W3 /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00497350, 73 bytes, fastcall, `ret 0xC`.
+// Name: descriptive (no PDB has STLport); template types as in the unit.
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x004977D0; it has no code of its own.
+#include "../src/compiled/00/49/STL_sort_004977d0.cpp"

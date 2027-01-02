@@ -12,7 +12,7 @@
 // Leaf: ?IsAnimCombinationAnim@CThingCreatureBase@@QBE_NJ@Z
 // Header port (HP7, 2026-11-29; item 2, gen_port.py): the row's local model `CThingCreatureBase_Methods` replaced by the shared header
 //   engine/CThingCreatureBase.h (declaration line 676, opt-in FABLE_RETAIL_CTHINGCREATUREBASE + FABLE_RETAIL_CTHINGCREATUREBASE_UPDATEANIMATION); defined on the real class in
-//   the Ego_r.pdb / FableWin.pdb spelling. Was ?IsAnimCombinationAnim@CThingCreatureBase_Methods@@QAE_NJ@Z. Fields by offset: none.
+//   the Ego_r.pdb / FableWin.pdb spelling. Was ?IsAnimCombinationAnim@CThingCreatureBase_Methods@@QAE_NJ@Z, in self_symbols.tsv until C_NAMES2_5. Fields by offset: none.
 //   Prerequisite includes (unknown types of the header alone): engine/CThing.h.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTCBASE

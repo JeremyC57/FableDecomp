@@ -6891,13 +6891,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Write3DVector@CDataOutputStream@@QAEXABVC3DVector@@@Z	00993fd0	004859ad
 ??$?R$$CBVCThingVillage@@@CThingCompare_Nearest@@QBEPBVCThingVillage@@PBV1@0@Z	0048b220	0048cbd0
 ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	00438010	0048f1f4
-?_Push_heap@@YIXPAVCWideString@@JJV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497060	00497160
-?__linear_insert@@YIXPAVCWideString@@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497500	004975e0
-?__make_heap@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@0PAH@Z	00497350	00497620
-?__introsort_loop@@YIXPAVCWideString@@00HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497740	00497740
-?__partial_sort@@YIXPAVCWideString@@000VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497620	00497740
-?__unguarded_partition@@YIPAVCWideString@@PAV1@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497200	00497740
-?__insertion_sort@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	004975e0	004977d0
 ?WordWrapText@CProgressDisplay@@ABE?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV2@@Z	00497a60	00497f80
 ?Reset@?$CCountedPointer@VCGameJoystickManager@@@@QAEXPAVCGameJoystickManager@@@Z	0049bce0	0049bb90
 ?GetStaticMapDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a410	0049d550
@@ -47901,3 +47894,10 @@ __real@401921fb60000000	0124f2b8	00697f80
 ??$distance@U?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@@std@@YAHABU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@0@0@Z	0092b290	0092b290
 ?size@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBEIXZ	0092b2b0	0092b2b0
 ?_S_minimum@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@KAPAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@2@PAU32@@Z	00ad01f0	00ad01f0
+??$__push_heap@PAVCWideString@@HV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@HHV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497060	00497060
+??$__unguarded_partition@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIPAVCWideString@@PAV1@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497200	00497200
+??$__make_heap@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@V1@H@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@0PAH@Z	00497350	00497350
+??$__linear_insert@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497500	00497500
+??$__insertion_sort@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	004975e0	004975e0
+??$__partial_sort@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@000VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497620	00497620
+??$__introsort_loop@PAVCWideString@@V1@HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@00HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497740	00497740

@@ -4217,9 +4217,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00496eb0	GFWrapLimit<long,int,int>	_global	__fastcall	void	3	long *,int *,int *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\49\global_GFWrapLimit_00496eb0.cpp
 00496ee0	__median<CWideString,NGameComponentHelpers::CCaseInsensitiveStringCompare>	std	unknown	undefined	0		0	yes	accepted									
 00496fd0	__unguarded_linear_insert	std	__fastcall	void	4	CWideString *,CWideString *,CWideString *,CCaseInsensitiveStringCompare	1	yes	accepted									
-00497060	_Push_heap	_global	__fastcall	void	5	CWideString *,int,int,CWideString *,CCaseInsensitiveStringCompare	1	yes	accepted									
+00497060	__push_heap<CWideString *,int,CWideString,NGameComponentHelpers::CCaseInsensitiveStringCompare>	std	__fastcall	void	5	CWideString *,int,int,CWideString *,CCaseInsensitiveStringCompare	1	yes	accepted									
 00497130	__unguarded_insertion_sort_aux<CWideString *, CWideString, NGameComponentHelpers::CCaseInsensitiveStringCompare>	std	__thiscall	void	3	vector<std::pair<CCharString,CCharString>,std::allocator<std::pair<CCharString,CCharString>_>_> *,pair<CCharString,CCharString> *,pair<CCharString,CCharString> *	1	yes	accepted									
-00497160	_Adjust_heap	_global	__fastcall	void	5	CWideString *,int,int,CWideString *,CCaseInsensitiveStringCompare	1	yes	accepted									
+00497160	__adjust_heap<CWideString *,int,CWideString,NGameComponentHelpers::CCaseInsensitiveStringCompare>	std	__fastcall	void	5	CWideString *,int,int,CWideString *,CCaseInsensitiveStringCompare	1	yes	accepted									
 00497200	__unguarded_partition	std	unknown	undefined	0		0	yes	accepted									
 004972e0	__unguarded_insertion_sort<CWideString *, NGameComponentHelpers::CCaseInsensitiveStringCompare>	std	__thiscall	void	3	vector<std::pair<CCharString,CCharString>,std::allocator<std::pair<CCharString,CCharString>_>_> *,pair<CCharString,CCharString> *,pair<CCharString,CCharString> *	1	yes	accepted									
 00497310	__pop_heap	std	__fastcall	void	2	CRegisteredTCInfo *,CRegisteredTCInfo *	1	yes	accepted									

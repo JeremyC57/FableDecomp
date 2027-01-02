@@ -1,0 +1,45 @@
+addr       parity           behav  name
+00496ee0   RELOCATION_MATCH PASS   CCaseInsensitiveStringCompare>
+00497130   RELOCATION_MATCH PASS   CCaseInsensitiveStringCompare>
+004972e0   RELOCATION_MATCH PASS   CCaseInsensitiveStringCompare>
+00497460   RELOCATION_MATCH PASS   copy_backward<CWideString *, CWideString *>
+004975e0   RELOCATION_MATCH PASS   __insertion_sort
+004977d0   RELOCATION_MATCH PASS   sort
+
+WINS: 6
+  00496ee0 RELOCATION_MATCH std::??$__median@VCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIABVCWideString@@ABV1@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  00497130 RELOCATION_MATCH std::??$__unguarded_insertion_sort_aux@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  004972e0 RELOCATION_MATCH std::??$__unguarded_insertion_sort@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  00497460 RELOCATION_MATCH std::??$copy_backward@PAVCWideString@@PAV1@@std@@YIPAVCWideString@@PAV1@00@Z
+  004975e0 RELOCATION_MATCH std::??$__insertion_sort@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  004977d0 RELOCATION_MATCH std::??$sort@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+addr       parity           behav  name
+00496fd0   RELOCATION_MATCH PASS   CCaseInsensitiveStringCompare>
+00497160   RELOCATION_MATCH PASS   CCaseInsensitiveStringCompare>
+00497310   RELOCATION_MATCH PASS   __pop_heap
+00497500   RELOCATION_MATCH PASS   __linear_insert
+00497620   RELOCATION_MATCH PASS   __partial_sort
+00662820   RELOCATION_MATCH PASS   IsAnimCombinationAnim
+
+WINS: 6
+  00496fd0 RELOCATION_MATCH std::??$__unguarded_linear_insert@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  00497160 RELOCATION_MATCH std::??$__adjust_heap@PAVCWideString@@HV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@HHV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  00497310 RELOCATION_MATCH std::??$__pop_heap@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@H@std@@YIXPAVCWideString@@00V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@PAH@Z
+  00497500 RELOCATION_MATCH std::??$__linear_insert@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  00497620 RELOCATION_MATCH std::??$__partial_sort@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@000VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  00662820 RELOCATION_MATCH CThingCreatureBase::?IsAnimCombinationAnim@CThingCreatureBase@@QBE_NJ@Z
+addr       parity           behav  name
+00497060   RELOCATION_MATCH PASS   CCaseInsensitiveStringCompare>
+00497200   RELOCATION_MATCH PASS   __unguarded_partition
+00497350   RELOCATION_MATCH PASS   __make_heap
+00497570   RELOCATION_MATCH PASS   CCaseInsensitiveStringCompare>
+00497740   RELOCATION_MATCH PASS   __introsort_loop
+009c7ef0   RELOCATION_MATCH PASS   ConvertNarratorNameToIndex
+
+WINS: 6
+  00497060 RELOCATION_MATCH std::??$__push_heap@PAVCWideString@@HV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@HHV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  00497200 RELOCATION_MATCH std::??$__unguarded_partition@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIPAVCWideString@@PAV1@0V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  00497350 RELOCATION_MATCH std::??$__make_heap@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@V1@H@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@0PAH@Z
+  00497570 RELOCATION_MATCH std::??$sort_heap@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  00497740 RELOCATION_MATCH std::??$__introsort_loop@PAVCWideString@@V1@HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@00HVCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+  009c7ef0 RELOCATION_MATCH NGameText::CDataBank::?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z

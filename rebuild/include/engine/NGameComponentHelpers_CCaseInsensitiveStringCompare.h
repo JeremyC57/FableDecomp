@@ -7,7 +7,12 @@ class CWideString;
 namespace NGameComponentHelpers {
 class CCaseInsensitiveStringCompare : public std::binary_function<CWideString, CWideString, bool> {
 public:
+#ifndef FABLE_RETAIL_CCASEINSENSITIVESTRINGCOMPARE_BODY
     bool operator()(const CWideString& a, const CWideString& b) const;
+#else
+    // Opt-in (unit 0x004977D0): the body, inline as in FableWin.pdb (game_component_helpers.hpp, lines 20-22). The file reads fable_string.h (CWideString) and <string.h> before.
+    bool operator()(const CWideString& a, const CWideString& b) const { return _wcsicmp(a.GetAsCharArray(), b.GetAsCharArray()) < 0; }
+#endif
 };
 }
 #endif

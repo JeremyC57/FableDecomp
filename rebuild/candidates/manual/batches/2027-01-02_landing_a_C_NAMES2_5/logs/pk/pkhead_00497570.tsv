@@ -1,0 +1,4 @@
+# leaf ??$sort_heap@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??$__pop_heap@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@H@std@@YAXPAVCWideString@@00V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	??$__pop_heap_aux@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YAXPAVCWideString@@00VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	??$pop_heap@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YAXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
