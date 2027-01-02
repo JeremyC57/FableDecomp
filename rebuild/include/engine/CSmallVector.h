@@ -43,12 +43,21 @@ protected:
     void Allocate(unsigned long n, const T& value);
 public:
 #endif
+#if defined(FABLE_RETAIL_CSMALLVECTOR_CLEAR_CALLS) && defined(FABLE_RETAIL_CSMALLVECTOR_CLEAR_OUTOFLINE_ONE)
+#error FABLE_RETAIL_CSMALLVECTOR_CLEAR_CALLS and FABLE_RETAIL_CSMALLVECTOR_CLEAR_OUTOFLINE_ONE are two forms of one destructor
+#endif
 #ifdef FABLE_RETAIL_CSMALLVECTOR_CLEAR_OUTOFLINE_ONE
     // Opt-in (row 0x009D3100): the destructor calls Clear out of line. FableWin.pdb ?Clear@?$CSmallVector@..IAEXXZ (protected). Declaration only.
     ~CSmallVector() { Clear(); }
 protected:
     void Clear();
 public:
+#elif defined(FABLE_RETAIL_CSMALLVECTOR_CLEAR_CALLS)
+    // Opt-in (the units 0x0044C160, 0x0066C000 and 0x00A7BF70), two parts, both as in FableWin.exe: the destructor and the public clear call the protected Clear; the release
+    // expands Clear in them. Needs FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE, which has the body of Clear. clear: FableWin.pdb ?clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXXZ.
+    // With this destructor VC7.1 writes Clear, ~CSmallVector, clear, the order of Fable.exe; with the one below, which has the body itself, ~CSmallVector comes first.
+    ~CSmallVector() { Clear(); }
+    void clear() { Clear(); }
 #else
     ~CSmallVector() { delete [] Start; Start = 0; Size = 0; }
 #endif

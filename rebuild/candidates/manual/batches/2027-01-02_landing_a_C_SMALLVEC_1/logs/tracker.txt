@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	0044c160	standin	->	agree_pdb	1	?Clear@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXXZ
+MOVE	0044f6a0	standin	->	agree_pdb	1	??1?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ
+MOVE	00a7bf70	standin	->	agree_pdb	1	?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

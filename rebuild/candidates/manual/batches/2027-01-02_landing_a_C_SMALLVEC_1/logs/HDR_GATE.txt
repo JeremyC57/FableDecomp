@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/6f/std_swap_006fb8f0_test.cpp: new local class Entry (no shared header)
+NOTE	rebuild/tests/00/6f/std_swap_006fb8f0_test.cpp: new local class Event (no shared header)

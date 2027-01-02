@@ -1,0 +1,10 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 2991 landed candidate objects
+orphan check: preprocessor cache 3470 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2991 hits (479 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ: 6 landed objects define or reference it, 6 not cleared
+  ??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ: 30 landed objects define or reference it, 30 not cleared
+  ?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Clear@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ: 23 landed objects define or reference it, 23 not cleared
+  ?clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared

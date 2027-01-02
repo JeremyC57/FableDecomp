@@ -1,0 +1,7 @@
+orphan check: 1 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13088 live self addresses added)
+orphan check: 1 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: 1 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 2 hits, 0 preprocessed, 2 hits repeated in full, 0 differ
+orphan check: symbol cache 1 hits (1 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -38335,8 +38335,6 @@ __imp___onexit	01440170	00401296
 ??$__unguarded_insertion_sort_aux@PAU?$pair@JJ@std@@U12@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@00V?$CKeyPairCompareLess@JJ@@@Z	005f85f1	005f85f1
 ??$__insertion_sort@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z	005f9cde	005fa03b
 ??$__insertion_sort@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@@Z	005f9d16	005fa07f
-??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	0066c000	0066c000
-?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ	0066c150	0066c150
 ??_G?$CTBaseSingleton@VCConsole@@@@UAEPAXI@Z	009edb70	009edb70
 ??_G?$CTBaseSingleton@VCCodeSectionManager@@@@UAEPAXI@Z	009f0710	009f0710
 ??_7?$CTBaseSingleton@VCCodeSectionManager@@@@6B@	0129c75c	009f0710
@@ -46307,7 +46305,6 @@ __real@40490fdb	0128f604	00c0b4c0
 ?StopAllScansAndRemoveAllInputProcesses@CInputProcessManager@@QAEXXZ	00a0d5f0	00a0d5f0
 ??$_Destroy@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@@Z	00a70130	00a70130
 ??1?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAE@XZ	00a7dad0	00a7dad0
-?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ	00a7daf0	00a7daf0
 ??$iter_swap@PAU?$pair@_K_N@std@@PAU12@@std@@YIXPAU?$pair@_K_N@0@0@Z	00a7ef90	00a7ef90
 ??1CScopedMemoryHandle@@QAE@XZ	00a8d190	00a8d190
 ?SetAsVisible@CEnginePrimitiveOcclusionManager@@QBEXAAVCEnginePrimitiveOcclusionInfo@@@Z	00b2fa40	00b2fa40
@@ -47867,3 +47864,9 @@ __real@401921fb60000000	0124f2b8	00697f80
 ??_7?$PKCQueue@K@@6B@	012b8374	00c4be80
 ?ClearString@CFrontendGameComponent@@AAEXXZ	004944c0	004944c0
 ??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ	00676ad0	00676ad0
+?Clear@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXXZ	0044c160	0044c160
+??1?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ	0044f6a0	0044f6a0
+?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ	0066c000	0066c000
+??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	0066c150	0066c150
+?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ	00a7bf70	00a7bf70
+?clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXXZ	00a7daf0	00a7daf0

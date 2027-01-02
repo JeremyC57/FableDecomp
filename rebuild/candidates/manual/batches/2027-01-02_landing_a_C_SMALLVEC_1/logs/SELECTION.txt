@@ -1,0 +1,4 @@
+SELECTION_CHANGE 0044c160 NODUPLICATES -> ANY NOT STATED (template) ?Clear@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXXZ
+SELECTION_CHANGE 0044f6a0 NODUPLICATES -> ANY NOT STATED (template) ??1?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ
+SELECTION_CHANGE 00a7bf70 NODUPLICATES -> ANY NOT STATED (template) ?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ
+SELECTION_CHANGE summary: 8 rows measured, 5 unchanged, 3 changed, 0 not measured

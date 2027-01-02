@@ -1,0 +1,6 @@
+??1?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ
+??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ
+?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ
+?Clear@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXXZ
+?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ
+?clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXXZ

@@ -1,0 +1,31 @@
+addr       parity           behav  name
+0044c160   WARN STANDIN_LEAF ?Clear@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXXZ (catalog CThingComponentSet::~CThingComponentSet; names another function)
+0044c160   RELOCATION_MATCH PASS   ~CThingComponentSet
+0066c150   WARN STANDIN_LEAF ??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ (catalog CSmallVector<NAnimationEvents::CEvent, 32>::Clear; names another function)
+0066c150   RELOCATION_MATCH PASS   Clear
+00a7dad0   RELOCATION_MATCH PASS   ~CSmallVector
+
+WINS: 3
+  0044c160 RELOCATION_MATCH CThingComponentSet::?Clear@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXXZ
+  0066c150 RELOCATION_MATCH CSmallVector<NAnimationEvents::CEvent, 32>::??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ
+  00a7dad0 RELOCATION_MATCH CSmallVector<CANavQuadTreeNode const *, 8>::??1?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAE@XZ
+addr       parity           behav  name
+0044f6a0   WARN STANDIN_LEAF ??1?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ (catalog CThingComponentSet::~CThingComponentSet; names another function)
+0044f6a0   RELOCATION_MATCH PASS   ~CThingComponentSet
+006fb8f0   RELOCATION_MATCH PASS   CEvent, 32>>>
+00a7daf0   WARN STANDIN_LEAF ?clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXXZ (catalog CSmallVector<CANavQuadTreeNode const *, 8>::Clear; names another function)
+00a7daf0   RELOCATION_MATCH PASS   Clear
+
+WINS: 3
+  0044f6a0 RELOCATION_MATCH CThingComponentSet::??1?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ
+  006fb8f0 RELOCATION_MATCH std::??$swap@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@std@@YIXAAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0@Z
+  00a7daf0 RELOCATION_MATCH CSmallVector<CANavQuadTreeNode const *, 8>::?clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXXZ
+addr       parity           behav  name
+0066c000   WARN STANDIN_LEAF ?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ (catalog CSmallVector<NAnimationEvents::CEvent, 32>::~CSmallVector; names another function)
+0066c000   RELOCATION_MATCH PASS   ~CSmallVector
+00a7bf70   WARN STANDIN_LEAF ?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ (catalog CThingComponentSet::~CThingComponentSet; names another function)
+00a7bf70   RELOCATION_MATCH PASS   ~CThingComponentSet
+
+WINS: 2
+  0066c000 RELOCATION_MATCH CSmallVector<NAnimationEvents::CEvent, 32>::?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ
+  00a7bf70 RELOCATION_MATCH CThingComponentSet::?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ

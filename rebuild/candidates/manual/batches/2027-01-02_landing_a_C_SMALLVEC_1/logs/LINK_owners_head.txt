@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+0044f6a0.obj : error LNK2005: "void __fastcall CThingComponentSet_dtor(class CThingComponentSet *)" (?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z) already defined in 0044c160.obj
+00a7bf70.obj : error LNK2005: "void __fastcall CThingComponentSet_dtor(class CThingComponentSet *)" (?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z) already defined in 0044c160.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_SMALLVEC_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

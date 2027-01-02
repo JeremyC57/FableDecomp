@@ -1,0 +1,2 @@
+0044f6a0.obj : error LNK2005: "void __fastcall CThingComponentSet_dtor(class CThingComponentSet *)" (?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z) already defined in 0044c160.obj
+00a7bf70.obj : error LNK2005: "void __fastcall CThingComponentSet_dtor(class CThingComponentSet *)" (?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z) already defined in 0044c160.obj
