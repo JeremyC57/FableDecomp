@@ -1,0 +1,91 @@
+addr       parity           behav  name
+00c8aaf0   RELOCATION_MATCH PASS   ov_time_total
+00c8bf90   RELOCATION_MATCH PASS   _ov_splice
+00c8c730   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c8c730   RELOCATION_MATCH PASS   _ov_d_seek_lap
+00c8cd10   MATCH            PASS   ogg_page_bos
+00c8cdc0   MATCH            PASS   ogg_page_serialno
+00c8db20   RELOCATION_MATCH PASS   ogg_stream_packetpeek
+00c95c60   MATCH            PASS   vorbis_book_codeword
+00c9bf30   RELOCATION_MATCH PASS   mdct_butterfly_16
+00c9c2f0   MATCH            PASS   mdct_butterfly_generic
+00c9cb40   MATCH            PASS   BINBYTES
+00c9cff0   RELOCATION_MATCH PASS   vorbis_bitrate_addblock
+00ca0620   RELOCATION_MATCH PASS   _encodepart
+00ca36e0   RELOCATION_MATCH PASS   floor0_map_lazy_init
+
+WINS: 13
+  00c8aaf0 RELOCATION_MATCH libvorbis::@ov_time_total@8
+  00c8bf90 RELOCATION_MATCH libvorbis::__ov_splice@32
+  00c8c730 RELOCATION_MATCH _global::__ov_d_seek_lap@16
+  00c8cd10 MATCH libogg::@ogg_page_bos@4
+  00c8cdc0 MATCH libogg::@ogg_page_serialno@4
+  00c8db20 RELOCATION_MATCH libogg::@ogg_stream_packetpeek@8
+  00c95c60 MATCH libvorbis::@vorbis_book_codeword@8
+  00c9bf30 RELOCATION_MATCH libvorbis::_mdct_butterfly_16
+  00c9c2f0 MATCH libvorbis::_mdct_butterfly_generic@16
+  00c9cb40 MATCH libvorbis::@BINBYTES@12
+  00c9cff0 RELOCATION_MATCH libvorbis::@vorbis_bitrate_addblock@4
+  00ca0620 RELOCATION_MATCH libvorbis::@_encodepart@20
+  00ca36e0 RELOCATION_MATCH libvorbis::@floor0_map_lazy_init@12
+addr       parity           behav  name
+00c8b770   RELOCATION_MATCH PASS   ov_time_seek
+00c8c3e0   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c8c3e0   RELOCATION_MATCH PASS   ov_crosslap
+00c8ccf0   MATCH            PASS   ogg_page_version
+00c8cd20   MATCH            PASS   ogg_page_eos
+00c8cde0   MATCH            PASS   ogg_page_pageno
+00c8fa60   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c8fa60   RELOCATION_MATCH PASS   vorbis_analysis_wrote
+00c95c80   MATCH            PASS   vorbis_book_codelen
+00c9c000   RELOCATION_MATCH PASS   mdct_butterfly_32
+00c9c400   RELOCATION_MATCH PASS   mdct_butterflies
+00c9cb60   MATCH            PASS   LACING_ADJUST
+00c9da80   MATCH            PASS   vorbis_bitrate_flushpacket
+00ca1310   RELOCATION_MATCH PASS   res2_class
+00ca39c0   RELOCATION_MATCH PASS   floor0_inverse2
+
+WINS: 13
+  00c8b770 RELOCATION_MATCH libvorbis::@ov_time_seek@12
+  00c8c3e0 RELOCATION_MATCH libvorbis::@ov_crosslap@8
+  00c8ccf0 MATCH libogg::@ogg_page_version@4
+  00c8cd20 MATCH libogg::@ogg_page_eos@4
+  00c8cde0 MATCH libogg::@ogg_page_pageno@4
+  00c8fa60 RELOCATION_MATCH libvorbis::@vorbis_analysis_wrote@8
+  00c95c80 MATCH libvorbis::@vorbis_book_codelen@8
+  00c9c000 RELOCATION_MATCH libvorbis::_mdct_butterfly_32
+  00c9c400 RELOCATION_MATCH libvorbis::_mdct_butterflies@12
+  00c9cb60 MATCH _global::@LACING_ADJUST@4
+  00c9da80 MATCH libvorbis::@vorbis_bitrate_flushpacket@8
+  00ca1310 RELOCATION_MATCH libvorbis::@res2_class@20
+  00ca39c0 RELOCATION_MATCH libvorbis::@floor0_inverse2@16
+addr       parity           behav  name
+00c8bab0   MATCH            PASS   ov_info
+00c8c580   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c8c580   RELOCATION_MATCH PASS   _ov_64_seek_lap
+00c8cd00   MATCH            PASS   ogg_page_continued
+00c8cd30   MATCH            PASS   ogg_page_granulepos
+00c8db10   RELOCATION_MATCH PASS   ogg_stream_packetout
+00c92660   RELOCATION_MATCH PASS   _vp_psy_init
+00c9beb0   MATCH            PASS   mdct_butterfly_8
+00c9c1e0   MATCH            PASS   mdct_butterfly_first
+00c9c500   RELOCATION_MATCH PASS   mdct_bitreverse
+00c9cb80   RELOCATION_MATCH PASS   floater_interpolate
+00c9e280   RELOCATION_MATCH PASS   _ve_envelope_search
+00ca3420   RELOCATION_MATCH PASS   floor1_inverse2
+00c89be0   MATCH            PASS   vorbis_ftoi
+
+WINS: 13
+  00c8bab0 MATCH libvorbis::@ov_info@8
+  00c8c580 RELOCATION_MATCH libvorbis::__ov_64_seek_lap@16
+  00c8cd00 MATCH libogg::@ogg_page_continued@4
+  00c8cd30 MATCH libogg::@ogg_page_granulepos@4
+  00c8db10 RELOCATION_MATCH libogg::@ogg_stream_packetout@8
+  00c92660 RELOCATION_MATCH libvorbis::@_vp_psy_init@20
+  00c9beb0 MATCH libvorbis::_mdct_butterfly_8
+  00c9c1e0 MATCH libvorbis::_mdct_butterfly_first
+  00c9c500 RELOCATION_MATCH libvorbis::_mdct_bitreverse
+  00c9cb80 RELOCATION_MATCH libvorbis::_floater_interpolate@16
+  00c9e280 RELOCATION_MATCH libvorbis::@_ve_envelope_search@4
+  00ca3420 RELOCATION_MATCH libvorbis::@floor1_inverse2@16
+  00c89be0 MATCH libvorbis::_vorbis_ftoi@8

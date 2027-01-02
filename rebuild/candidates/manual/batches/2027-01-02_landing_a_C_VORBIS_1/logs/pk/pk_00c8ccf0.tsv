@@ -1,0 +1,10 @@
+# leaf @ogg_page_version@4  source_a=yes  
+EQ	EQ	00c8cd00	a2,b	strong	10	10	n	n	@ogg_page_continued@4
+EQ	EQ	00c8cd10	a2,b	strong	10	10	n	n	@ogg_page_bos@4
+EQ	EQ	00c8cd20	a2,b	strong	10	10	n	n	@ogg_page_eos@4
+EQ	EQ	00c8cd30	a2,b	strong	132	132	n	n	@ogg_page_granulepos@4
+EQ	EQ	00c8cdc0	a2,b	strong	29	29	n	n	@ogg_page_serialno@4
+EQ	EQ	00c8cde0	a2,b	strong	29	29	n	n	@ogg_page_pageno@4
+EQ	EQ	00c8cef0	a2	static	38	38	n	n	__os_body_expand
+EQ	EQ	00c8cf20	a2	static	60	60	n	n	__os_lacing_expand
+EQ	EQ	00c8d690	b	strong	702	702	n	n	@ogg_stream_pagein@8

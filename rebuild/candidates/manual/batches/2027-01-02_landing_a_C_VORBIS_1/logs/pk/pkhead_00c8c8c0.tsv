@@ -1,0 +1,20 @@
+# leaf __open_seekable2  source_a=yes  
+EQ	EQ	00c89c10	a2	static	112	112	n	y	__get_data
+EQ	EQ	00c89c80	a2	static	41	41	n	y	__seek_helper@12
+EQ	EQ	00c89cb0	a2	static	187	187	n	y	__get_next_page@16
+EQ	EQ	00c89d70	a,a2	static	269	269	y	y	__get_prev_page@8
+EQ	EQ	00c89e80	a,a2	static	535	535	y	y	@_bisect_forward_serialno@36
+EQ	EQ	00c8a0a0	a2	static	295	295	n	y	__fetch_headers@20
+EQ	EQ	00c8a1d0	a	static	728	728	y	y	__prefetch_all_headers@12
+NOADDR	NOADDR	-	-	static	109	-	n	n	__make_decode_ready
+EQ	EQ	00c8a520	a2	static	30	30	n	n	__decode_clear
+NOADDR	NOADDR	-	-	static	670	-	n	n	__fetch_and_process_packet@16
+EQ	EQ	00c8a8b0	a2,b	strong	105	105	n	n	@ov_halfrate@8
+NOADDR	NOADDR	-	-	static	37	-	n	n	__ov_initset
+NOADDR	NOADDR	-	-	static	54	-	n	n	__ov_initprime
+EQ	EQ	00c8c9a0	a2	static	233	233	n	n	__ov_open1@16
+EQ	EQ	00c8ca90	a2	static	71	71	n	n	__ov_open2
+EQ	EQ	00c8cae0	b,c	strong	33	33	n	n	@ov_open_callbacks@16
+EQ	EQ	00c8cb20	c	strong	22	22	n	n	@ov_test_callbacks@16
+NOADDR	NOADDR	-	-	strong	12	-	n	n	__ov_initset_scaffold
+NOADDR	NOADDR	-	-	strong	12	-	n	n	__ov_initprime_scaffold

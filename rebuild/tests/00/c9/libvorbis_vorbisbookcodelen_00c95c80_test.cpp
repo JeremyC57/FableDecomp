@@ -86,12 +86,7 @@ static long vorbis_book_codeword(codebook *book,int entry){
   return -1;
 }
 
-static long vorbis_book_codelen(codebook *book,int entry){
-  if(book->c) /* only use with encode; decode optimizations are
-                 allowed to break this */
-    return book->c->lengthlist[entry];
-  return -1;
-}
+extern "C" long __fastcall vorbis_book_codelen(codebook* book, int entry);          // the row's own object
 
 /* a 2-dimensional book over the values {-1, 0, 1}: 9 entries, entry = v0 + 3*v1 with v in {0,1,2} for {-1,0,1}
    (the first dimension is the least significant lattice digit, as _book_unquantize's maptype 1 and _best's hint agree) */

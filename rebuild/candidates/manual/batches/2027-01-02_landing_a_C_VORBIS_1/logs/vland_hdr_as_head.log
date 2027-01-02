@@ -1,0 +1,77 @@
+addr       parity           behav  name
+00c89c10   RELOCATION_MATCH PASS   _get_data
+00c89d70   RELOCATION_MATCH PASS   _get_prev_page
+00c8a1d0   RELOCATION_MATCH PASS   _prefetch_all_headers
+00c8a540   RELOCATION_MATCH PASS   _fetch_and_process_packet
+00c8ae90   RELOCATION_MATCH PASS   ov_pcm_seek_page
+00c8bee0   RELOCATION_MATCH PASS   ov_read_float
+00c8c240   RELOCATION_MATCH PASS   _ov_getlap
+00c8ca90   RELOCATION_MATCH PASS   _ov_open2
+00c89be0   MATCH            PASS   vorbis_ftoi
+00c8bab0   MATCH            PASS   ov_info
+00c8c580   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c8c580   RELOCATION_MATCH PASS   _ov_64_seek_lap
+
+WINS: 11
+  00c89c10 RELOCATION_MATCH libvorbis::__get_data
+  00c89d70 RELOCATION_MATCH libvorbis::__get_prev_page@8
+  00c8a1d0 RELOCATION_MATCH libvorbis::__prefetch_all_headers@12
+  00c8a540 RELOCATION_MATCH libvorbis::__fetch_and_process_packet@16
+  00c8ae90 RELOCATION_MATCH libvorbis::@ov_pcm_seek_page@12
+  00c8bee0 RELOCATION_MATCH libvorbis::@ov_read_float@16
+  00c8c240 RELOCATION_MATCH libvorbis::__ov_getlap@20
+  00c8ca90 RELOCATION_MATCH libvorbis::__ov_open2
+  00c89be0 MATCH libvorbis::_vorbis_ftoi@8
+  00c8bab0 MATCH libvorbis::@ov_info@8
+  00c8c580 RELOCATION_MATCH libvorbis::__ov_64_seek_lap@16
+addr       parity           behav  name
+00c89c80   RELOCATION_MATCH PASS   _seek_helper
+00c89e80   RELOCATION_MATCH PASS   _bisect_forward_serialno
+00c8a4b0   RELOCATION_MATCH PASS   _make_decode_ready
+00c8a8b0   RELOCATION_MATCH PASS   ov_halfrate
+00c8b490   RELOCATION_MATCH PASS   ov_pcm_seek
+00c8c1d0   RELOCATION_MATCH PASS   _ov_initset
+00c8c8c0   RELOCATION_MATCH PASS   _open_seekable2
+00c8cae0   RELOCATION_MATCH PASS   ov_open_callbacks
+00c8aaf0   RELOCATION_MATCH PASS   ov_time_total
+00c8bf90   RELOCATION_MATCH PASS   _ov_splice
+00c8c730   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c8c730   RELOCATION_MATCH PASS   _ov_d_seek_lap
+
+WINS: 11
+  00c89c80 RELOCATION_MATCH libvorbis::__seek_helper@12
+  00c89e80 RELOCATION_MATCH libvorbis::@_bisect_forward_serialno@36
+  00c8a4b0 RELOCATION_MATCH libvorbis::__make_decode_ready
+  00c8a8b0 RELOCATION_MATCH libvorbis::@ov_halfrate@8
+  00c8b490 RELOCATION_MATCH libvorbis::@ov_pcm_seek@12
+  00c8c1d0 RELOCATION_MATCH libvorbis::__ov_initset
+  00c8c8c0 RELOCATION_MATCH libvorbis::__open_seekable2
+  00c8cae0 RELOCATION_MATCH libvorbis::@ov_open_callbacks@16
+  00c8aaf0 RELOCATION_MATCH libvorbis::@ov_time_total@8
+  00c8bf90 RELOCATION_MATCH libvorbis::__ov_splice@32
+  00c8c730 RELOCATION_MATCH _global::__ov_d_seek_lap@16
+addr       parity           behav  name
+00c89cb0   RELOCATION_MATCH PASS   _get_next_page
+00c8a0a0   RELOCATION_MATCH PASS   _fetch_headers
+00c8a520   RELOCATION_MATCH PASS   _decode_clear
+00c8ab70   RELOCATION_MATCH PASS   ov_raw_seek
+00c8bb20   WARN SHARED_HEADER_AVAILABLE PKCBufferedReader (libpk/PKCBufferedReader.h)
+00c8bb20   RELOCATION_MATCH PASS   ov_read
+00c8c200   RELOCATION_MATCH PASS   _ov_initprime
+00c8c9a0   RELOCATION_MATCH PASS   _ov_open1
+00c8cb20   RELOCATION_MATCH PASS   ov_test_callbacks
+00c8b770   RELOCATION_MATCH PASS   ov_time_seek
+00c8c3e0   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c8c3e0   RELOCATION_MATCH PASS   ov_crosslap
+
+WINS: 10
+  00c89cb0 RELOCATION_MATCH libvorbis::__get_next_page@16
+  00c8a0a0 RELOCATION_MATCH libvorbis::__fetch_headers@20
+  00c8a520 RELOCATION_MATCH libvorbis::__decode_clear
+  00c8ab70 RELOCATION_MATCH libvorbis::@ov_raw_seek@12
+  00c8bb20 RELOCATION_MATCH libvorbis::@ov_read@28
+  00c8c200 RELOCATION_MATCH libvorbis::__ov_initprime
+  00c8c9a0 RELOCATION_MATCH libvorbis::__ov_open1@16
+  00c8cb20 RELOCATION_MATCH libvorbis::@ov_test_callbacks@16
+  00c8b770 RELOCATION_MATCH libvorbis::@ov_time_seek@12
+  00c8c3e0 RELOCATION_MATCH libvorbis::@ov_crosslap@8

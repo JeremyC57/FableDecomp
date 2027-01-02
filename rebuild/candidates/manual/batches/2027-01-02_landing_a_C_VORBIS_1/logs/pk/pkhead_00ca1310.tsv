@@ -1,0 +1,4 @@
+# leaf @res2_class@20  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+EQ	EQ	00415a10	c	pickany	7	7	n	n	?fabs@@YAMM@Z
+NEQ	NEQ	00ca0890	a	static	724	776	y	y	__2class@16

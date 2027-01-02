@@ -8,10 +8,7 @@ struct ogg_page {
     long           body_len;            // +0x0c
 };
 
-static int ogg_page_eos(ogg_page* og)
-{
-    return ((int)(og->header[5] & 0x04));
-}
+extern "C" int __fastcall ogg_page_eos(ogg_page* og);          // the row's own object
 
 int main()
 {

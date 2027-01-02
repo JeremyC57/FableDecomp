@@ -1,0 +1,9 @@
+# leaf _mdct_butterfly_first  source_a=yes  
+EQ	EQ	00c9beb0	a2	static	125	125	n	n	_mdct_butterfly_8
+EQ	EQ	00c9bf30	a2	static	199	199	n	n	_mdct_butterfly_16
+EQ	EQ	00c9c000	a2	static	475	475	n	n	_mdct_butterfly_32
+EQ	EQ	00c9c2f0	a2	static	269	269	n	n	_mdct_butterfly_generic@16
+EQ	EQ	00c9c400	a2	static	185	185	n	n	_mdct_butterflies@12
+EQ	EQ	00c9c500	a2	static	282	282	n	n	_mdct_bitreverse
+EQ	EQ	00c9c620	b	strong	588	588	n	n	@mdct_backward@12
+EQ	EQ	00c9c870	b	strong	712	712	n	n	@mdct_forward@12

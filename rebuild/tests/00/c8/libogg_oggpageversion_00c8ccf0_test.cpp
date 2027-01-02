@@ -1,7 +1,7 @@
 #include <cstdio>
 // ogg_page_version: header byte 4.
 struct ogg_page { unsigned char* header; int header_len; unsigned char* body; int body_len; };
-static int ogg_page_version(ogg_page* og) { return (int)(og->header[4]); }
+extern "C" int __fastcall ogg_page_version(ogg_page* og);          // the row's own object
 int main()
 {
     unsigned char h[27] = { 'O', 'g', 'g', 'S', 0, 2 };

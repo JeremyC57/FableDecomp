@@ -8,13 +8,7 @@ struct ogg_page {
     long           body_len;            // +0x0c
 };
 
-static int ogg_page_serialno(ogg_page* og)
-{
-    return (og->header[14] |
-            (og->header[15] << 8) |
-            (og->header[16] << 16) |
-            (og->header[17] << 24));
-}
+extern "C" int __fastcall ogg_page_serialno(ogg_page* og);          // the row's own object
 
 int main()
 {

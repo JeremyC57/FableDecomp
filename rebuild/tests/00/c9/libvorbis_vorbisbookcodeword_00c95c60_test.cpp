@@ -79,12 +79,7 @@ static int _best(codebook *book, float *a, int step){
   }
 }
 
-static long vorbis_book_codeword(codebook *book,int entry){
-  if(book->c) /* only use with encode; decode optimizations are
-                 allowed to break this */
-    return book->codelist[entry];
-  return -1;
-}
+extern "C" long __fastcall vorbis_book_codeword(codebook* book, int entry);          // the row's own object
 
 static long vorbis_book_codelen(codebook *book,int entry){
   if(book->c) /* only use with encode; decode optimizations are

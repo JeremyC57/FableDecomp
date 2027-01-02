@@ -1,0 +1,5 @@
+# leaf @_vp_psy_init@20  source_a=yes  
+EQ	EQ	00c918c0	a2	static	183	183	n	y	@min_curve@8
+EQ	EQ	00c91980	a2	static	183	183	n	y	@max_curve@8
+EQ	EQ	00c91a40	a2	static	97	97	n	y	_attenuate_curve@8
+EQ	EQ	00c91ab0	a	static	2950	2950	y	y	_setup_tone_curves@20

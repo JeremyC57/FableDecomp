@@ -6,19 +6,7 @@ typedef __int64 ogg_int64_t;
 typedef long long ogg_int64_t;
 #endif
 struct ogg_page { unsigned char* header; long header_len; unsigned char* body; long body_len; };
-ogg_int64_t ogg_page_granulepos(ogg_page* og)
-{
-    unsigned char* page = og->header;
-    ogg_int64_t granulepos = page[13] & (0xff);
-    granulepos = (granulepos << 8) | (page[12] & 0xff);
-    granulepos = (granulepos << 8) | (page[11] & 0xff);
-    granulepos = (granulepos << 8) | (page[10] & 0xff);
-    granulepos = (granulepos << 8) | (page[9] & 0xff);
-    granulepos = (granulepos << 8) | (page[8] & 0xff);
-    granulepos = (granulepos << 8) | (page[7] & 0xff);
-    granulepos = (granulepos << 8) | (page[6] & 0xff);
-    return (granulepos);
-}
+extern "C" ogg_int64_t __fastcall ogg_page_granulepos(ogg_page* og);          // the row's own object
 int main()
 {
     unsigned char h[27]; int i;

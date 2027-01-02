@@ -1,0 +1,3 @@
+# leaf _mdct_butterfly_16  source_a=yes  
+EQ	EQ	00c9beb0	a	static	125	125	y	y	_mdct_butterfly_8
+NOADDR	NOADDR	-	-	strong	9	-	n	n	_vorbis_mdct_butterfly_16_caller

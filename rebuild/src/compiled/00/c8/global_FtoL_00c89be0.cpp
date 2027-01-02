@@ -1,5 +1,6 @@
 // vorbis_ftoi(double f) -- libvorbis os.h float-to-int rounding helper (current FPU rounding mode), the vorbisfile.c TU's file-static copy (__stdcall, ret 8)
 // Leaf: _vorbis_ftoi@8
+// Flags: /O2 /Oy /W3 /GS
 // Retail-asm: 0x00C89BE1 `fld qword ptr [esp+8]` + 0x00C89BE5 `fistp dword ptr [esp]` (4-byte slot, no _ftol2 call): os.h vorbis_ftoi,
 //   run here by the owner TU's VORBIS_FTOI (the shared libvorbis/vorbis_ftoi.h helper: byte-matching path + FABLE_PORTABLE twin). No asm in this row.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C89BE0, the vorbisfile.c TU's copy of os.h's static vorbis_ftoi, just before _get_data 0x00C89C10 (libvorbis 1.0.1 source; ov_read 0x00C8BB20 calls it).

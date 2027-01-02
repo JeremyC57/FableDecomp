@@ -1,0 +1,6 @@
+# leaf @vorbis_bitrate_addblock@4  source_a=yes  
+EQ	EQ	00c9cb40	a	static	18	18	y	y	@BINBYTES@12
+EQ	EQ	00c9cb60	a	static	24	24	y	y	@LACING_ADJUST@4
+EQ	EQ	00c9cb80	a	static	211	211	y	y	_floater_interpolate@16
+EQ	EQ	00c9cc60	a	static	178	178	y	y	_limit_sum@8
+EQ	EQ	00c9da80	c	strong	184	184	n	n	@vorbis_bitrate_flushpacket@8

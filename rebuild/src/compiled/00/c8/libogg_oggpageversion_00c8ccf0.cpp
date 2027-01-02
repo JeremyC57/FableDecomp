@@ -6,14 +6,6 @@
 // Identity: framing.c's ogg_page_version verbatim (`(int)(og->header[4])`); it precedes the landed ogg_page_continued
 //   0x00C8CD00 / bos / eos (header[5] flag readers) exactly as framing.c orders them; caller 0x00C8D6B3 (ogg_stream_pagein's
 //   version check). Label correction: the catalog's "ConsoleDisplayCSTimecode" is propagated.
-struct ogg_page {
-    unsigned char* header;              // +0x00
-    long           header_len;          // +0x04
-    unsigned char* body;                // +0x08
-    long           body_len;            // +0x0c
-};
-
-extern "C" int __fastcall ogg_page_version(ogg_page* og)
-{
-    return ((int)(og->header[4]));
-}
+// Option S thin row (owner ruling 2026-11-24) of 0x00C8D690: both functions belong to libogg, src/framing.c. That unit holds this function, equal to retail with all call targets.
+//   The unit is included below with no code of its own, and compiled with that unit's catalog flags (none).
+#include "../src/compiled/00/c8/libogg_oggstreampagein_00c8d690.cpp"

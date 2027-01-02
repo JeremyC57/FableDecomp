@@ -1,0 +1,8 @@
+stand-in 00c8c3e0 -> 00bfea30 __alloca_probe | home self __chkstk
+stand-in 00c8c3e0 -> 00bfea30 __alloca_probe | home self __chkstk
+stand-in 00c8c580 -> 00bfea30 __alloca_probe | home self __chkstk
+stand-in 00c8c580 -> 00bfea30 __alloca_probe | home self __chkstk
+stand-in 00c8c730 -> 00bfea30 __alloca_probe | home self __chkstk
+stand-in 00c8c730 -> 00bfea30 __alloca_probe | home self __chkstk
+stand-in 00c8fa60 -> 00bfea30 __alloca_probe | home self __chkstk
+CALLTARGETS C_VORBIS_1: 442 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

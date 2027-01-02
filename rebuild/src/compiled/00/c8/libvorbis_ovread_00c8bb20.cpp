@@ -8,6 +8,9 @@
 //   vorbis_synthesis_read 0x00C90930, vorbis_ftoi 0x00C89BE0 (os.h's MSVC `fld f ; fistp i` helper, the double pushed, callee-pop
 //   `ret 8`; libpk's os.h leaves vorbis_fpu_setround / restore empty: no fnstcw/fldcw in the body). Caller: COggVorbisStream::Read
 //   0x00C886B0 (landed, `ov_read(&m_vf, out, remaining, 0, 2, 1, &bitstream)`).
+// Unit (kit C_VORBIS_1): this file is the one unit of lib/vorbisfile.c for 31 rows. It holds the statics, opening, seeking, decoding, seeking by time and
+//   crosslapping; all 32 functions that have a row are equal to Fable.exe. /GS is the flag of the whole file: ov_raw_seek reads the cookie at 0x00C8AB76.
+//   Twelve short functions of vorbisfile.c (ov_clear 0x00C8A7E0, ov_pcm_total 0x00C8AA80 and others) still have files of their own.
 // Extent note: the catalogued 1132-byte extent 0x00C8BB20 holds TWO functions: ov_read (950 bytes) and, after the int3 pad,
 //   vorbisfile.c's ov_read_float 0x00C8BEE0 (172 bytes, `ret 8`), the next function in file order (then _ov_splice 0x00C8BF90, landed).
 //   Both are in this TU; graded against the split extents (trim_oracle.tsv); the chunk oracle's row needs splitting at landing.
@@ -17,7 +20,7 @@
 //   current_link; (2) the landed COggVorbisStream::Read binds `@ov_read@28` here, and vorbisfile.c order puts it right after
 //   host_is_big_endian 0x00C8BB10 (its first call). The catalog name "Primitive_ProcessVertexBuffer" is a propagated guess.
 // Shape: the landed vorbisfile.c slice TU (libvorbis_ovpcmseek_00c8b490.cpp: every static as a same-TU `static __declspec(noinline)`
-//   body with its real convention, /GS for ov_raw_seek's array) with ov_read and ov_read_float appended in file order; only
+//   body with its real convention, /GS for ov_raw_seek's array) with ov_read and ov_read_float appended; only
 //   `@ov_read@28` is this row. Devices (both needed, 1004 -> 936 -> 950 -> match): (a) vorbis_ftoi 0x00C89BE0 is given its body in
 //   this TU through the shared ASM_RULES header libvorbis/vorbis_ftoi.h (VORBIS_FTOI: the os.h `fld f ; fistp i` block on the
 //   retail path, fable_portable::vorbis_ftoi under FABLE_PORTABLE; the landed 0x00CA4570 lsp.c TU does the same), because
@@ -1314,8 +1317,68 @@ int __fastcall ov_pcm_seek(OggVorbis_File* vf, ogg_int64_t pos)                 
 }
 
 
+/* ---- seeking by time (ov_time_total 0x00C8AAF0, ov_time_seek 0x00C8B770) ---- */
+#pragma auto_inline(off)
+__declspec(noinline) double __fastcall ov_time_total(OggVorbis_File* vf, int i)   // 0x00C8AAF0 (same-TU body)
+{
+    if (vf->ready_state < OPENED) return (OV_EINVAL);
+    if (!vf->seekable || i >= vf->links) return (OV_EINVAL);
+    if (i < 0) {
+        double acc = 0;
+        int i;
+        for (i = 0; i < vf->links; i++)
+            acc += ov_time_total(vf, i);
+        return (acc);
+    } else {
+        return ((double)(vf->pcmlengths[i * 2 + 1]) / vf->vi[i].rate);
+    }
+}
+#pragma auto_inline(on)
+
+int __fastcall ov_time_seek(OggVorbis_File* vf, double seconds)
+{
+    /* translate time to PCM position and call ov_pcm_seek */
+
+    int link = -1;
+    ogg_int64_t pcm_total = ov_pcm_total(vf, -1);
+    double time_total = ov_time_total(vf, -1);
+
+    if (vf->ready_state < OPENED) return (OV_EINVAL);
+    if (!vf->seekable) return (OV_ENOSEEK);
+    if (seconds < 0 || seconds > time_total) return (OV_EINVAL);
+
+    /* which bitstream section does this time offset occur in? */
+    for (link = vf->links - 1; link >= 0; link--) {
+        pcm_total -= vf->pcmlengths[link * 2 + 1];
+        time_total -= ov_time_total(vf, link);
+        if (seconds >= time_total) break;
+    }
+
+    /* enough information to convert time offset to pcm offset */
+    {
+        ogg_int64_t target = pcm_total + (seconds - time_total) * vf->vi[link].rate;
+        return (ov_pcm_seek(vf, target));
+    }
+}
+
+
 /* ---- vorbisfile.c decode entry points (ov_read 0x00C8BB20, ov_read_float 0x00C8BEE0) ---- */
-vorbis_info* __fastcall ov_info(OggVorbis_File* vf, int link);                          // 0x00C8BAB0
+__declspec(noinline) vorbis_info * __fastcall ov_info(OggVorbis_File *vf,int link){         /* 0x00C8BAB0 (same TU: leaves ecx alone) */
+  if(vf->seekable){
+    if(link<0)
+      if(vf->ready_state>=STREAMSET)
+        return vf->vi+vf->current_link;
+      else
+        return vf->vi;
+    else
+      if(link>=vf->links)
+        return NULL;
+      else
+        return vf->vi+link;
+  }else{
+    return vf->vi;
+  }
+}
 int __fastcall host_is_big_endian(void);                                                 // 0x00C8BB10 (landed)
 static __declspec(noinline) int __stdcall vorbis_ftoi(double f){  /* 0x00C89BE0: os.h's static vorbis_ftoi, same TU, through the shared ASM_RULES header (NF510, R509-1: file-static like os.h's `static __inline`, C name _vorbis_ftoi@8 inside this extern "C" block) */
 	int i;
@@ -1486,4 +1549,261 @@ long __fastcall ov_read_float(OggVorbis_File *vf,float ***pcm_channels,int lengt
 
   }
 }
+
+/* ---- crosslapping (_ov_splice 0x00C8BF90, _ov_getlap 0x00C8C240, ov_crosslap 0x00C8C3E0, _ov_64_seek_lap 0x00C8C580, _ov_d_seek_lap 0x00C8C730) ---- */
+void* __cdecl _alloca(unsigned int size);
+#pragma intrinsic(_alloca)
+#define alloca _alloca
+float* __fastcall vorbis_window(vorbis_dsp_state* v, int W);                            // 0x00C90C80
+int __fastcall ov_halfrate_p(OggVorbis_File* vf);                                       // 0x00C8A920
+
+static __declspec(noinline) void __stdcall _ov_splice(float **pcm,float **lappcm,
+                       int n1, int n2,
+                       int ch1, int ch2,
+                       float *w1, float *w2){
+  int i,j;
+  float *w=w1;
+  int n=n1;
+
+  if(n1>n2){
+    n=n2;
+    w=w2;
+  }
+
+  /* splice */
+  for(j=0;j<ch1 && j<ch2;j++){
+    float *s=lappcm[j];
+    float *d=pcm[j];
+
+    for(i=0;i<n;i++){
+      float wd=w[i]*w[i];
+      float ws=1.-wd;
+      d[i]=d[i]*wd + s[i]*ws;
+    }
+  }
+  /* window from zero */
+  for(;j<ch2;j++){
+    float *d=pcm[j];
+    for(i=0;i<n;i++){
+      float wd=w[i]*w[i];
+      d[i]=d[i]*wd;
+    }
+  }
+
+}
+
+int __fastcall vorbis_synthesis_lapout(vorbis_dsp_state* v, float*** pcm);        // 0x00C90950
+#pragma auto_inline(off)
+static __declspec(noinline) void __stdcall _ov_getlap(OggVorbis_File* vf, vorbis_info* vi, vorbis_dsp_state* vd,
+                                                     float** lappcm, int lapsize)   // 0x00C8C240 (static)
+{
+    int lapcount = 0, i;
+    float** pcm;
+
+    /* try first to decode the lapping data */
+    while (lapcount < lapsize) {
+        int samples = vorbis_synthesis_pcmout(vd, &pcm);
+        if (samples) {
+            if (samples > lapsize - lapcount) samples = lapsize - lapcount;
+            for (i = 0; i < vi->channels; i++)
+                memcpy(lappcm[i] + lapcount, pcm[i], sizeof(**pcm) * samples);
+            lapcount += samples;
+            vorbis_synthesis_read(vd, samples);
+        } else {
+            /* suck in another packet */
+            int ret = _fetch_and_process_packet(vf, NULL, 1, 0); /* do *not* span */
+            if (ret == OV_EOF) break;
+        }
+    }
+    if (lapcount < lapsize) {
+        /* failed to get lapping data from normal decode; pry it from the
+           postextrapolation buffering, or the second half of the MDCT
+           from the last packet */
+        int samples = vorbis_synthesis_lapout(&vf->vd, &pcm);
+        if (samples == 0) {
+            for (i = 0; i < vi->channels; i++)
+                memset(lappcm[i] + lapcount, 0, sizeof(**pcm) * lapsize - lapcount);
+            lapcount = lapsize;
+        } else {
+            if (samples > lapsize - lapcount) samples = lapsize - lapcount;
+            for (i = 0; i < vi->channels; i++)
+                memcpy(lappcm[i] + lapcount, pcm[i], sizeof(**pcm) * samples);
+            lapcount += samples;
+        }
+    }
+}
+#pragma auto_inline(on)
+
+void __fastcall _analysis_output_always(char *base,int i,float *v,int n,int bark,int dB,ogg_int64_t off);   /* 0x00C90D60 */
+
+int __fastcall ov_crosslap(OggVorbis_File *vf1,OggVorbis_File *vf2){
+  vorbis_info *vi1,*vi2;
+  float **lappcm;
+  float **pcm;
+  float *w1,*w2;
+  int n1,n2,i,ret,hs1,hs2;
+
+  if(vf1==vf2)return(0); /* degenerate case */
+  if(vf1->ready_state<OPENED)return(OV_EINVAL);
+  if(vf2->ready_state<OPENED)return(OV_EINVAL);
+
+  /* the relevant overlap buffers must be pre-checked and pre-primed
+     before looking at settings in the event that priming would cross
+     a bitstream boundry.  So, do it now */
+
+  ret=_ov_initset(vf1);
+  if(ret)return(ret);
+  ret=_ov_initprime(vf2);
+  if(ret)return(ret);
+
+  vi1=ov_info(vf1,-1);
+  vi2=ov_info(vf2,-1);
+  hs1=ov_halfrate_p(vf1);
+  hs2=ov_halfrate_p(vf2);
+
+  lappcm=(float **)alloca(sizeof(*lappcm)*vi1->channels);
+  n1=vorbis_info_blocksize(vi1,0)>>(1+hs1);
+  n2=vorbis_info_blocksize(vi2,0)>>(1+hs2);
+  w1=vorbis_window(&vf1->vd,0);
+  w2=vorbis_window(&vf2->vd,0);
+
+  for(i=0;i<vi1->channels;i++)
+    lappcm[i]=(float *)alloca(sizeof(**lappcm)*n1);
+
+  _ov_getlap(vf1,vi1,&vf1->vd,lappcm,n1);
+
+  /* have a lapping buffer from vf1; now to splice it into the lapping
+     buffer of vf2 */
+  /* consolidate and expose the buffer. */
+  vorbis_synthesis_lapout(&vf2->vd,&pcm);
+  _analysis_output_always("pcmL",0,pcm[0],n1*2,0,0,0);
+  _analysis_output_always("pcmR",0,pcm[1],n1*2,0,0,0);
+
+  /* splice */
+  _ov_splice(pcm,lappcm,n1,n2,vi1->channels,vi2->channels,w1,w2);
+
+  /* done */
+  return(0);
+}
+
+static int __stdcall _ov_64_seek_lap(OggVorbis_File *vf,ogg_int64_t pos,
+                           int (__fastcall *localseek)(OggVorbis_File *,ogg_int64_t)){
+  vorbis_info *vi;
+  float **lappcm;
+  float **pcm;
+  float *w1,*w2;
+  int n1,n2,ch1,ch2,hs;
+  int i,ret;
+
+  if(vf->ready_state<OPENED)return(OV_EINVAL);
+  ret=_ov_initset(vf);
+  if(ret)return(ret);
+  vi=ov_info(vf,-1);
+  hs=ov_halfrate_p(vf);
+
+  ch1=vi->channels;
+  n1=vorbis_info_blocksize(vi,0)>>(1+hs);
+  w1=vorbis_window(&vf->vd,0);  /* window arrays from libvorbis are
+                                   persistent; even if the decode state
+                                   from this link gets dumped, this
+                                   window array continues to exist */
+
+  lappcm=(float **)alloca(sizeof(*lappcm)*ch1);
+  for(i=0;i<ch1;i++)
+    lappcm[i]=(float *)alloca(sizeof(**lappcm)*n1);
+  _ov_getlap(vf,vi,&vf->vd,lappcm,n1);
+
+  /* have lapping data; seek and prime the buffer */
+  ret=localseek(vf,pos);
+  if(ret)return ret;
+  ret=_ov_initprime(vf);
+  if(ret)return(ret);
+
+ /* Guard against cross-link changes; they're perfectly legal */
+  vi=ov_info(vf,-1);
+  ch2=vi->channels;
+  n2=vorbis_info_blocksize(vi,0)>>(1+hs);
+  w2=vorbis_window(&vf->vd,0);
+
+  /* consume and process the lapping data */
+  vorbis_synthesis_lapout(&vf->vd,&pcm);
+
+  /* splice */
+  _ov_splice(pcm,lappcm,n1,n2,ch1,ch2,w1,w2);
+
+  /* done */
+  return(0);
+}
+
+int __fastcall ov_raw_seek_lap(OggVorbis_File *vf,ogg_int64_t pos){
+  return _ov_64_seek_lap(vf,pos,ov_raw_seek);
+}
+
+int __fastcall ov_pcm_seek_lap(OggVorbis_File *vf,ogg_int64_t pos){
+  return _ov_64_seek_lap(vf,pos,ov_pcm_seek);
+}
+
+int __fastcall ov_pcm_seek_page_lap(OggVorbis_File *vf,ogg_int64_t pos){
+  return _ov_64_seek_lap(vf,pos,ov_pcm_seek_page);
+}
+
+static int __stdcall _ov_d_seek_lap(OggVorbis_File *vf,double pos,
+                           int (__fastcall *localseek)(OggVorbis_File *,double)){
+  vorbis_info *vi;
+  float **lappcm;
+  float **pcm;
+  float *w1,*w2;
+  int n1,n2,ch1,ch2,hs;
+  int i,ret;
+
+  if(vf->ready_state<OPENED)return(OV_EINVAL);
+  ret=_ov_initset(vf);
+  if(ret)return(ret);
+  vi=ov_info(vf,-1);
+  hs=ov_halfrate_p(vf);
+
+  ch1=vi->channels;
+  n1=vorbis_info_blocksize(vi,0)>>(1+hs);
+  w1=vorbis_window(&vf->vd,0);  /* window arrays from libvorbis are
+                                   persistent; even if the decode state
+                                   from this link gets dumped, this
+                                   window array continues to exist */
+
+  lappcm=(float **)alloca(sizeof(*lappcm)*ch1);
+  for(i=0;i<ch1;i++)
+    lappcm[i]=(float *)alloca(sizeof(**lappcm)*n1);
+  _ov_getlap(vf,vi,&vf->vd,lappcm,n1);
+
+  /* have lapping data; seek and prime the buffer */
+  ret=localseek(vf,pos);
+  if(ret)return ret;
+  ret=_ov_initprime(vf);
+  if(ret)return(ret);
+
+ /* Guard against cross-link changes; they're perfectly legal */
+  vi=ov_info(vf,-1);
+  ch2=vi->channels;
+  n2=vorbis_info_blocksize(vi,0)>>(1+hs);
+  w2=vorbis_window(&vf->vd,0);
+
+  /* consume and process the lapping data */
+  vorbis_synthesis_lapout(&vf->vd,&pcm);
+
+  /* splice */
+  _ov_splice(pcm,lappcm,n1,n2,ch1,ch2,w1,w2);
+
+  /* done */
+  return(0);
+}
+
+int __fastcall ov_time_seek_page(OggVorbis_File *vf,double pos);       /* 0x00C8B880 */
+
+int __fastcall ov_time_seek_lap(OggVorbis_File *vf,double pos){
+  return _ov_d_seek_lap(vf,pos,ov_time_seek);
+}
+
+int __fastcall ov_time_seek_page_lap(OggVorbis_File *vf,double pos){
+  return _ov_d_seek_lap(vf,pos,ov_time_seek_page);
+}
+
 }   // extern "C"

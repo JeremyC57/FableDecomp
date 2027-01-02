@@ -1,0 +1,9 @@
+# leaf __ov_splice@32  source_a=yes  
+EQ	EQ	00c8bab0	a2,b	strong	43	43	n	n	@ov_info@8
+NEQ	NEQ	00c8c1d0	a2	static	36	37	n	n	__ov_initset
+NEQ	NEQ	00c8c200	a2	static	53	54	n	n	__ov_initprime
+EQ	EQ	00c8c3e0	c	strong	416	416	n	n	@ov_crosslap@8
+NOADDR	NOADDR	-	-	static	325	-	n	n	__ov_64_seek_lap@16
+NOADDR	NOADDR	-	-	strong	25	-	n	n	@ov_raw_seek_lap@12
+NOADDR	NOADDR	-	-	strong	25	-	n	n	@ov_pcm_seek_lap@12
+NOADDR	NOADDR	-	-	strong	25	-	n	n	@ov_pcm_seek_page_lap@12

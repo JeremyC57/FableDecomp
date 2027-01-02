@@ -1,13 +1,7 @@
 // Behaviour test for 0x00C8CDE0 ogg_page_pageno (libogg): copy of the logic.
 #include <cstdio>
 struct ogg_page { unsigned char* header; long header_len; unsigned char* body; long body_len; };
-long ogg_page_pageno(ogg_page* og)
-{
-    return (og->header[18] |
-            (og->header[19] << 8) |
-            (og->header[20] << 16) |
-            (og->header[21] << 24));
-}
+extern "C" long __fastcall ogg_page_pageno(ogg_page* og);          // the row's own object
 int main()
 {
     unsigned char h[27]; int i;

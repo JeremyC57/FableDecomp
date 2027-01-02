@@ -1,0 +1,4 @@
+# leaf @vorbis_book_codelen@8  source_a=yes  
+EQ	EQ	00c95910	a2	static	253	253	n	n	__dist@16
+EQ	EQ	00c95a10	b	strong	588	588	n	n	@_best@12
+EQ	EQ	00c95c60	c	strong	18	18	n	n	@vorbis_book_codeword@8

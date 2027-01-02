@@ -5,8 +5,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CA36E0, 361 bytes. libpk's statically linked Xiph libvorbis ("Xiph.Org libVorbis I
 //   20030909"), lib/floor0.c static floor0_map_lazy_init. Private register convention (no /GL): vb in eax, look in edi,
 //   infoX on the stack, `ret 4`; the only caller is floor0_inverse2 0x00CA39C0 (`push ebx ; mov eax,esi ; call`).
-//   The static body is defined here with a same-TU caller (the 2003 body of floor0_inverse2, whose row is 0x00CA39C0) so VC7.1 gives it that
-//   convention itself. Land the leaf only.
+//   This file holds both functions, as floor0.c does, so VC7.1 gives the static function that convention itself. 0x00CA39C0 is a thin row of it.
 // Identity (proven): the CVS-2003 floor0.c body verbatim against the binary: look->linearmap (+8)[vb->W (+0x1C)] null test,
 //   vb->vd (+0x40)->vi (+4)->codec_setup (+0x1C)->blocksizes[W] / 2, the toBARK macro constants 1.85e-8f (0x012BF310),
 //   2.24f (0x012BF298, double), .00074f (0x012BF30C), 13.1f (0x012BF288, double), 1e-4f (0x0129F0BC), rate/2.f as *0.5f
@@ -93,8 +92,8 @@ static __declspec(noinline) void floor0_map_lazy_init(vorbis_block      *vb,
   }
 }
 
-/* Same-TU caller with the text of floor0_inverse2. Not graded. */
-int vorbis_floor0_map_lazy_init_caller(vorbis_block *vb,vorbis_look_floor *i,
+/* floor0_inverse2, 0x00CA39C0 */
+int __fastcall floor0_inverse2(vorbis_block *vb,vorbis_look_floor *i,
                     void *memo,float *out){
   vorbis_look_floor0 *look=(vorbis_look_floor0 *)i;
   vorbis_info_floor0 *info=look->vi;
