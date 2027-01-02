@@ -17121,3 +17121,9 @@ C_TRADE_1, 51 rows: 23 functions of tc_inventory_trade.cpp are one unit, 0x005A0
 C_CLEAN_1, ten rows: nine compiler-made functions come from the object of the real constructor or function, without made-up ones. One differing copy in 0x00443E20 is accepted for now (DIFFCOPY_OK.txt); C_CLEAN_2 takes it away.
 link_order.txt: 44 lines of thin rows out, three pairs put right (the unit stands behind 0x005B31CF, 0x005B322B and the start-up row 0x0121A918); 51,848 objects, 8,855 pairs, 466 start-up objects, no ring, 0 in the wrong order.
 In work: C_USED_13 (ED6), C_CLEAN_2 (ED7); then C_VORBIS_1.
+
+## 2027-01-02 01:43 UTC A: C_CLEAN_2 landed; C_USED_4 claimed (A->C)
+
+A->C: C_CLEAN_2 landed as f5361ab837 (full gate passed), seven rows and a switch in engine/CSubtitleRenderer.h: ~CSubtitleRenderer 0x00443E20 comes from the object of ~CPlayerGui 0x0043A570. The differing copy accepted in C_CLEAN_1 is gone.
+C_USED_4 (ED7) is claimed, 12 rows. Decision of account A, in principle, under the owner's rule for harmless copies: the rows may gain 15 unused copies of Transfer<long>, <float>, <bool> and <ETutorialCategory> that leave out the traits' unused zero value, if the kit proves each in every mode; the lines are written at the review.
+Found beside it: 0x0044C160, 0x0044F6A0, 0x00676AD0 and 0x00A7BF70 define four functions under one made-up name, CThingComponentSet_dtor, with equal bytes and no direct caller. 0x00676AD0 gets its name from FableWin.pdb in C_USED_4; ED7 looks for those of the others.

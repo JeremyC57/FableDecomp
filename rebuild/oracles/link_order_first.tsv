@@ -41,7 +41,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00436d60	00435530	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_OverlappingCircle@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_OverlappingCircle@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	not decided	True
 009d83e0	0064e83f	??_G?$pair@VC3DVector@@VCCharString@@@std@@QAEPAXI@Z	same	False
 009d83e0	00656837	??_G?$pair@VC3DVector@@VCCharString@@@std@@QAEPAXI@Z	same	False
-0049166e	00443e20	??_GCSubtitleRenderer@@UAEPAXI@Z	same	False
+0049166e	0043a570	??_GCSubtitleRenderer@@UAEPAXI@Z	same	False
 00449320	00446d10	?push_back@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEXABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z	same	True
 00456010	00455fca	??1CCreatureGenerationFamilyDef@@UAE@XZ	same	False
 0045c2a2	0045c212	?_M_create_node@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@ABU?$pair@$$CBJVCBlendedParticleEffectSet@@@2@@Z	same	True
