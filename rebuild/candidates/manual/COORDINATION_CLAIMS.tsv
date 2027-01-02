@@ -6912,3 +6912,4 @@ date	account	item	kind	status	note
 2027-01-02	A	00452045,0040fef0	naming	claimed	C_USED_4 (ED7): the homes of two ETutorialCategory templates become pick-any like those of long, float and bool
 2027-01-02	A	00450ba0	naming	claimed	C_USED_4 (ED7): ~CThingComponentSet, generated in the original, becomes pick-any
 2027-01-02	A	006773f0	naming	claimed	C_USED_4B (ED7), after C_USED_4 has landed
+2027-01-02	A	00a7dad0	naming	claimed	C_SMALLVEC_1 (ED7): comment only
