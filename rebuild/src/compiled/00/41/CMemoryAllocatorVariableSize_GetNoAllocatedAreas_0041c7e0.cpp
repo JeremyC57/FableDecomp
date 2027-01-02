@@ -1,24 +1,13 @@
-// Grade: DIFFER(26v23) -- catalog oracle truncated (23 of 26 bytes); this source is a MATCH against the full 26-byte retail body read from Fable.exe (qx.py). Re-bound the catalog row to 26 bytes, then land.
-// std::_Rb_tree_node_base::_S_minimum(_Rb_tree_node_base*) -- leftmost node of an STLport red-black subtree
-// Leaf: _S_minimum
-// Retail: Fable.exe @ 0x0041C7E0, 26 bytes, static (__cdecl, node at [esp+4]). STLport 4.6 node base is
-// {_M_color +0, _M_parent +4, _M_left +8, _M_right +0xc}; the loop follows _M_left (+8) until it is null.
-// Callers 0x00429366 (tail jmp), 0x0042A424, 0x0042CEBE, 0x0053CBE9 are tree begin/erase helpers. The catalog label
-// CMemoryAllocatorVariableSize::GetNoAllocatedAreas is a propagated name for this byte-identical body.
-// Catalog row: only the first 23 bytes (stops before `jne` / `ret`); this source equals the full 26-byte retail body.
-namespace std {
-struct _Rb_tree_node_base {
-    typedef _Rb_tree_node_base* _Base_ptr;
-    bool      _M_color;     // +0x00
-    _Base_ptr _M_parent;    // +0x04
-    _Base_ptr _M_left;      // +0x08
-    _Base_ptr _M_right;     // +0x0c
-    static _Base_ptr _S_minimum(_Base_ptr x);
-};
-_Rb_tree_node_base::_Base_ptr _Rb_tree_node_base::_S_minimum(_Base_ptr x)
-{
-    while (x->_M_left != 0)
-        x = x->_M_left;
-    return x;
-}
+// std::_Rb_tree_node_base::_S_minimum(_Rb_tree_node_base*) -- STLport stl/_tree.h: the leftmost node of a subtree
+// Leaf: ?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0041C7E0, 26 bytes, cdecl.
+// Callers: 0x00429366 (by `jmp`), 0x0042A424, 0x0042CEBE, 0x0053CBE9, all in tree functions.
+// Name: descriptive (no PDB has STLport); the landed callers bind it. The body is in the class, in stlport/fable_map.h, so the function is pick-any.
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_SMINIMUM
+#include "stlport/fable_map.h"
+namespace {
+// Fidelity: scaffolding, not retail. Its use makes the compiler write the function; internal to this unit, never called.
+std::_Rb_tree_node_base* FindMinimum(std::_Rb_tree_node_base* node) { return std::_Rb_tree_node_base::_S_minimum(node); }
+std::_Rb_tree_node_base* (*const FindMinimumUse)(std::_Rb_tree_node_base*) = &FindMinimum;
 }

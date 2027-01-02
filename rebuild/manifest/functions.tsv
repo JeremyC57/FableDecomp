@@ -31619,13 +31619,13 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0092ae70	LookAtLeaderBoard	CAIStateGroup_ApprenticeHero	__thiscall	bool	1	CAIStateGroup_ApprenticeHero *	1	yes	accepted									
 0092afe0	LookAtMap	CAIStateGroup_ApprenticeHero	__thiscall	bool	1	CAIStateGroup_ApprenticeHero *	1	yes	accepted									
 0092b110	Update	CAIStateGroup_ApprenticeHero	__thiscall	void	1	CAIStateGroup_ApprenticeHero *	1	yes	accepted									
-0092b230	FUN_0092b230	_global	unknown	undefined	0		0			discovered	boundary							
-0092b240	FUN_0092b240	_global	unknown	undefined	0		0			discovered	boundary							
-0092b250	FUN_0092b250	_global	unknown	undefined	0		0			discovered	boundary							
-0092b260	FUN_0092b260	_global	unknown	undefined	0		0			discovered	boundary							
-0092b270	FUN_0092b270	_global	unknown	undefined	0		0			discovered	boundary							
-0092b290	FUN_0092b290	_global	unknown	undefined	0		0			discovered	boundary							
-0092b2b0	FUN_0092b2b0	_global	unknown	undefined	0		0			discovered	boundary							
+0092b230	_List_iterator	std::_List_iterator<CThingGameObject*,std::_Const_traits<CThingGameObject*> >	unknown	undefined	0		0			discovered	boundary							
+0092b240	operator++	std::_List_iterator<CThingGameObject*,std::_Const_traits<CThingGameObject*> >	unknown	undefined	0		0			discovered	boundary							
+0092b250	begin	std::list<CThingGameObject*>	unknown	undefined	0		0			discovered	boundary							
+0092b260	end	std::list<CThingGameObject*>	unknown	undefined	0		0			discovered	boundary							
+0092b270	__distance<std::_List_iterator<CThingGameObject*,std::_Const_traits<CThingGameObject*> > >	std	unknown	undefined	0		0			discovered	boundary							
+0092b290	distance<std::_List_iterator<CThingGameObject*,std::_Const_traits<CThingGameObject*> > >	std	unknown	undefined	0		0			discovered	boundary							
+0092b2b0	size	std::list<CThingGameObject*>	unknown	undefined	0		0			discovered	boundary							
 0092b2d0	GetAllThings<CThingGameObject, std::list<CThingGameObject *, std::allocator<CThingGameObject *>>, CThingFilter_HasScriptName>	CThingSearchTools	__thiscall	void	3	CThingSearchTools *,CFilter_Bind2<CThingFilter_None,CThingFilter_HasTC> *,vector<CThingAICreature*,std::allocator<CThingAICreature*>_> *	1	yes	accepted									
 0092b360	IsRunnable	CAIStateGroup_SkillPractice	__thiscall	bool	1	CAIStateGroup_SkillPractice *	1	yes	accepted									
 0092b3a0	Update	CAIStateGroup_SkillPractice	__thiscall	void	1	CAIStateGroup_SkillPractice *	1	yes	accepted									
@@ -39696,7 +39696,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00acffa0	__uninitialized_copy<QuadricOptimiserInternals::COptimisedEdge *, QuadricOptimiserInternals::COptimisedEdge *>	std	__fastcall	C2DLineF *	3	C2DLineF *,C2DLineF *,C2DLineF *	1	yes	accepted									
 00acffe0	__uninitialized_fill_n	std	__fastcall	void	3	C3DClothQuad *,C3DClothQuad *,C3DClothQuad *	1	yes	accepted									
 00ad0100	COptimisedFace	COptimisedFace	__thiscall	undefined	2	CThingCompare_BestForTargeting2 *,CThingCompare_BestForTargeting2 *	0	yes	accepted									
-00ad01f0	_S_minimum	std::_Rb_tree_node_base	unknown	undefined	0		0			discovered	gapscan							
+00ad01f0	_S_minimum	std::_Rb_tree<unsigned long,std::pair<const unsigned long,float> >	unknown	undefined	0		0			discovered	gapscan							
 00ad0440	ShareData	CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>	__thiscall	void	3	CCountedPointer<CScriptThing> *,CScriptThing *,CCPPointerInfo *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ad\CCountedPointerCScriptThing_ShareData_00ad0440.cpp
 00ad04a0	fill	std	__fastcall	void	3	CHeroMarriageInfo *,CHeroMarriageInfo *,CHeroMarriageInfo *	1	yes	accepted									
 00ad04e0	_M_allocate_and_copy	std::vector<COptimisedVertex::CGroup>	unknown	undefined	0		0	yes	accepted									

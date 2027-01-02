@@ -1,0 +1,1 @@
+00ad01f0.obj : error LNK2005: "public: static struct std::_Rb_tree_node_base * __cdecl std::_Rb_tree_node_base::_S_minimum(struct std::_Rb_tree_node_base *)" (?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z) already defined in 0041c7e0.obj

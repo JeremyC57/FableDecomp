@@ -47893,3 +47893,11 @@ __real@401921fb60000000	0124f2b8	00697f80
 ??$__default_constructed@VCObjectAugmentationSoundSet@@@std@@YI?AVCObjectAugmentationSoundSet@@PAV1@@Z	00768fa0	00768fa0
 ??$__median@VC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIABVC3DSkeletalBoneMorph@@ABV1@00P6I_N00@Z@Z	00a45a10	00a45a10
 ??$__median@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIABVCGroup@COptimisedVertex@QuadricOptimiserInternals@@ABV123@00P6I_N00@Z@Z	00ad0750	00ad0750
+??0?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@QAE@PAU?$_List_node@PAVCThingGameObject@@@1@@Z	0092b230	0092b230
+??E?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@QAEAAU01@XZ	0092b240	0092b240
+?begin@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBE?AU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@2@XZ	0092b250	0092b250
+?end@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBE?AU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@2@XZ	0092b260	0092b260
+??$__distance@U?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@@std@@YAHABU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@0@0ABUinput_iterator_tag@0@@Z	0092b270	0092b270
+??$distance@U?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@@std@@YAHABU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@0@0@Z	0092b290	0092b290
+?size@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBEIXZ	0092b2b0	0092b2b0
+?_S_minimum@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@KAPAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@2@PAU32@@Z	00ad01f0	00ad01f0

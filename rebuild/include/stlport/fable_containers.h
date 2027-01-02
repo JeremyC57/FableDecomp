@@ -2042,7 +2042,7 @@ template<class _Tp,class _Traits> struct _List_iterator : public _List_iterator_
     typedef typename _Traits::reference reference;
     typedef typename _Traits::pointer pointer;
     typedef _List_iterator<_Tp,_Nonconst_traits<_Tp> > iterator;
-#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
+#if defined(FABLE_RETAIL_STLP_VSYNC_LIST) || defined(FABLE_RETAIL_STLP_LIST_NODE_CTOR)   // NODE_CTOR: opt-in (row 0x0092B2B0, unit of 0x0092B230): the constructor takes _List_node<_Tp>*, the base keeps its bodies
     _List_iterator(_List_node<_Tp>* x) : _List_iterator_base(x) { }
 #else
     _List_iterator(_List_node_base* x) : _List_iterator_base(x) { }
@@ -2324,12 +2324,12 @@ public:
     ~list() { }
 #endif
     _Alloc get_allocator() const { return _Alloc(); }
-#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
+#if defined(FABLE_RETAIL_STLP_VSYNC_LIST) || defined(FABLE_RETAIL_STLP_LIST_NODE_CTOR)
     iterator begin() { return iterator((_List_node<_Tp>*)this->_M_node._M_data->_M_next); }
 #else
     iterator begin() { return iterator(this->_M_node._M_data->_M_next); }
 #endif
-#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
+#if defined(FABLE_RETAIL_STLP_VSYNC_LIST) || defined(FABLE_RETAIL_STLP_LIST_NODE_CTOR)
     const_iterator begin() const { return const_iterator((_List_node<_Tp>*)this->_M_node._M_data->_M_next); }
 #else
     const_iterator begin() const { return const_iterator(this->_M_node._M_data->_M_next); }

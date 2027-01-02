@@ -49,8 +49,15 @@ struct _Rb_tree_node_base {
     // NF84 per-TU opt-in (round 7, row 0x0053CB9B map<unsigned long, NUISystem::CUIState>::map(const map&)): STLport 4.6 _tree.h's static
     // node-base walks, declared only: that TU calls them out of line (`call 0x0041C7E0` / `call 0x0041C800`, __cdecl, landed
     // _Rb_tree_node_base::_S_minimum / _S_maximum; the landed 0x0042CE7A binds the same spellings). No layout change.
+#ifndef FABLE_RETAIL_STLP_TREE_SMINIMUM
     static _Rb_tree_node_base* _S_minimum(_Rb_tree_node_base* x);       // 0x0041C7E0
+#endif
     static _Rb_tree_node_base* _S_maximum(_Rb_tree_node_base* x);       // 0x0041C800
+#endif
+#ifdef FABLE_RETAIL_STLP_TREE_SMINIMUM
+    // Opt-in (rows 0x0041C7E0 / 0x00AD01F0): the body in the class, as the landed tree rows have it (0x00835140 and others). Retail keeps it at
+    // 0x0041C7E0 and expands it in the _S_minimum of a tree below.
+    static _Rb_tree_node_base* _S_minimum(_Rb_tree_node_base* x) { while(x->_M_left!=0) x=x->_M_left; return x; }
 #endif
 };
 template<class V> struct _Rb_tree_node:public _Rb_tree_node_base { V _M_value_field; };
@@ -522,6 +529,9 @@ private:
 protected:
     _Link_type& _M_root()const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
     static _Link_type& __fastcall _S_left(_Link_type x){return (_Link_type&)x->_M_left;}
+#ifdef FABLE_RETAIL_STLP_TREE_SMINIMUM
+    static _Link_type _S_minimum(_Link_type x) { return (_Link_type)_Rb_tree_node_base::_S_minimum(x); }   // cdecl, as the same rows have it; map<unsigned long,float>: 0x00AD01F0
+#endif
     static _Link_type& __fastcall _S_right(_Link_type x){return (_Link_type&)x->_M_right;}
 #ifdef FABLE_RETAIL_STLP_TREE_S_VALUE_CDECL
     // chunk 897 (row 0x0083AE10, an unreferenced COMDAT): STLport 4.6 _tree.h's plain `static reference _S_value(_Link_type)`

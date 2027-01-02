@@ -267823,49 +267823,49 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0092b230'
-        Module = '_global'
+        Module = 'std::_List_iterator<CThingGameObject*,std::_Const_traits<CThingGameObject*> >'
         Source = '00/92/global_FUN0092b230_0092b230.cpp'
         TestSource = '00/92/global_FUN0092b230_0092b230_test.cpp'
         PassPattern = '0092b230_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0092b240'
-        Module = '_global'
+        Module = 'std::_List_iterator<CThingGameObject*,std::_Const_traits<CThingGameObject*> >'
         Source = '00/92/global_FUN0092b240_0092b240.cpp'
         TestSource = '00/92/global_FUN0092b240_0092b240_test.cpp'
         PassPattern = '0092b240_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0092b250'
-        Module = '_global'
+        Module = 'std::list<CThingGameObject*>'
         Source = '00/92/global_FUN0092b250_0092b250.cpp'
         TestSource = '00/92/global_FUN0092b250_0092b250_test.cpp'
         PassPattern = '0092b250_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0092b260'
-        Module = '_global'
+        Module = 'std::list<CThingGameObject*>'
         Source = '00/92/global_FUN0092b260_0092b260.cpp'
         TestSource = '00/92/global_FUN0092b260_0092b260_test.cpp'
         PassPattern = '0092b260_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0092b270'
-        Module = '_global'
+        Module = 'std'
         Source = '00/92/global_FUN0092b270_0092b270.cpp'
         TestSource = '00/92/global_FUN0092b270_0092b270_test.cpp'
         PassPattern = '0092b270_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0092b290'
-        Module = '_global'
+        Module = 'std'
         Source = '00/92/global_FUN0092b290_0092b290.cpp'
         TestSource = '00/92/global_FUN0092b290_0092b290_test.cpp'
         PassPattern = '0092b290_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0092b2b0'
-        Module = '_global'
+        Module = 'std::list<CThingGameObject*>'
         Source = '00/92/global_FUN0092b2b0_0092b2b0.cpp'
         TestSource = '00/92/global_FUN0092b2b0_0092b2b0_test.cpp'
         PassPattern = '0092b2b0_TEST PASS'
@@ -349934,7 +349934,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad01f0'
-        Module = 'std::_Rb_tree_node_base'
+        Module = 'std::_Rb_tree<unsigned long,std::pair<const unsigned long,float> >'
         Source = '00/ad/stdRbtreenodebase_Sminimum_00ad01f0.cpp'
         TestSource = '00/ad/stdRbtreenodebase_Sminimum_00ad01f0_test.cpp'
         PassPattern = '00ad01f0_TEST PASS'

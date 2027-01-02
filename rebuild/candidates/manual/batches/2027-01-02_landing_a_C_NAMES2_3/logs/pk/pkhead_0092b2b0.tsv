@@ -1,0 +1,8 @@
+# leaf ?size@?$list@USListElement_0092b2b0@@@@QBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@USListElement_0092b2b0@@@@QAE@PAU_List_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@USListElement_0092b2b0@@@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_List_iterator@USListElement_0092b2b0@@@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@USListElement_0092b2b0@@@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@USListElement_0092b2b0@@@@QBE?AU?$_List_iterator@USListElement_0092b2b0@@@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@USListElement_0092b2b0@@@@QBE?AU?$_List_iterator@USListElement_0092b2b0@@@@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$__distance@U?$_List_iterator@USListElement_0092b2b0@@@@@@YAJABU?$_List_iterator@USListElement_0092b2b0@@@@0ABUinput_iterator_tag@@@Z

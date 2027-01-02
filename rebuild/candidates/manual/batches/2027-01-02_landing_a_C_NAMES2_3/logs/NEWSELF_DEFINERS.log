@@ -1,0 +1,14 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: operator ??E?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@QAEAAU01@XZ: 39208 class-token rows, 2947 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 46145 landed candidate objects
+orphan check: preprocessor cache 90135 hits, 2 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 46145 hits (5157 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$__distance@U?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@@std@@YAHABU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@0@0ABUinput_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$distance@U?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@@std@@YAHABU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@0@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@QAE@PAU?$_List_node@PAVCThingGameObject@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??E?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@QAEAAU01@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?_S_minimum@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@KAPAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@2@PAU32@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z: 24 landed objects define or reference it, 24 not cleared
+  ?begin@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBE?AU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@2@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?end@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBE?AU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@2@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?size@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBEIXZ: 1 landed objects define or reference it, 1 not cleared

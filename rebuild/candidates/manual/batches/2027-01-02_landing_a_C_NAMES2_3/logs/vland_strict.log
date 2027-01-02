@@ -1,0 +1,27 @@
+addr       parity           behav  name
+0041c7e0   MATCH            PASS   _S_minimum
+0092b250   MATCH            PASS   begin
+0092b290   MATCH            PASS   _Const_traits<CThingGameObject*> > >
+
+WINS: 3
+  0041c7e0 MATCH std::_Rb_tree_node_base::?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z
+  0092b250 MATCH std::list<CThingGameObject*>::?begin@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBE?AU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@2@XZ
+  0092b290 MATCH std::??$distance@U?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@@std@@YAHABU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@0@0@Z
+addr       parity           behav  name
+0092b230   MATCH            PASS   _List_iterator
+0092b260   MATCH            PASS   end
+0092b2b0   MATCH            PASS   size
+
+WINS: 3
+  0092b230 MATCH std::_List_iterator<CThingGameObject*,std::_Const_traits<CThingGameObject*> >::??0?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@QAE@PAU?$_List_node@PAVCThingGameObject@@@1@@Z
+  0092b260 MATCH std::list<CThingGameObject*>::?end@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBE?AU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@2@XZ
+  0092b2b0 MATCH std::list<CThingGameObject*>::?size@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBEIXZ
+addr       parity           behav  name
+0092b240   MATCH            PASS   operator++
+0092b270   MATCH            PASS   _Const_traits<CThingGameObject*> > >
+00ad01f0   MATCH            PASS   _S_minimum
+
+WINS: 3
+  0092b240 MATCH std::_List_iterator<CThingGameObject*,std::_Const_traits<CThingGameObject*> >::??E?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@QAEAAU01@XZ
+  0092b270 MATCH std::??$__distance@U?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@@std@@YAHABU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@0@0ABUinput_iterator_tag@0@@Z
+  00ad01f0 MATCH std::_Rb_tree<unsigned long,std::pair<const unsigned long,float> >::?_S_minimum@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@KAPAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@2@PAU32@@Z
