@@ -26,3 +26,17 @@ int __fastcall ov_halfrate_p(OggVorbis_File* vf);                               
 
 '''+lap+'\n\n'+get+'\n'+rest+'static '+dl+z+'\n'
 open('w/V2/src/00c8bb20.cpp','w',encoding='latin1',newline='').write(r)
+# head comments
+s=r; a='with ov_read and ov_read_float appended in file order; only\n//   `@ov_read@28` is this row. Devices'; assert s.count(a)==1
+s=s.replace(a,'with ov_read and ov_read_float appended; only\n//   `@ov_read@28` is this row. Devices')
+a='// Extent note: the catalogued'; assert s.count(a)==1
+s=s.replace(a,'''// Unit (kit C_VORBIS_1): this file is the one unit of lib/vorbisfile.c for 31 rows. It holds the statics, opening, seeking, decoding, seeking by time and
+//   crosslapping; all 32 functions that have a row are equal to Fable.exe. /GS is the flag of the whole file: ov_raw_seek reads the cookie at 0x00C8AB76.
+//   Twelve short functions of vorbisfile.c (ov_clear 0x00C8A7E0, ov_pcm_total 0x00C8AA80 and others) still have files of their own.
+'''+a); open('w/V2/src/00c8bb20.cpp','w',encoding='latin1',newline='').write(s)
+t=rd('00ca36e0')
+def q(a,b):
+    global t; assert t.count(a)==1,a; t=t.replace(a,b)
+q('/* Same-TU caller with the text of floor0_inverse2. Not graded. */','/* floor0_inverse2, 0x00CA39C0 */'); q('int vorbis_floor0_map_lazy_init_caller(','int __fastcall floor0_inverse2(')
+q('The static body is defined here with a same-TU caller (the 2003 body of floor0_inverse2, whose row is 0x00CA39C0) so VC7.1 gives it that\n//   convention itself. Land the leaf only.','This file holds both functions, as floor0.c does, so VC7.1 gives the static function that convention itself. 0x00CA39C0 is a thin row of it.')
+open('w/V2/src/00ca36e0.cpp','w',encoding='latin1',newline='').write(t)

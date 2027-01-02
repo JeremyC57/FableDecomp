@@ -116,7 +116,36 @@ template<> void CPersistContext::Transfer<bool>(const char*, bool&, const bool&)
 def adtest(obj):
     U=sorted({l.split()[-1] for l in subprocess.check_output(['objdump','-t',obj],text=True).split('\n') if '(sec  0)' in l and '(scl   2)' in l}); U=[u for u in U if u[0]=='?' and u!='??_V@YAXPAX@Z' and not u.startswith('??$')]
     return AD%(''.join(ALT(u,'_Outside') for u in U),ALT('@Function@4','??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ'))
+def settest():
+    t=AD%('',ALT('@Function@4','??1CThingComponentSet@@QAE@XZ')); i=t.index('#include <stdio.h>'); j=t.index('static int g_frees;'); k=t.index('extern "C" void __cdecl Outside()'); l=t.index('extern "C" void __fastcall Function')
+    return '''// Behaviour test of 0x00450BA0, CThingComponentSet::~CThingComponentSet, run on the row's own object.
+// Expected from the code of Fable.exe: the entries are given back with delete[], the pointer and the size byte become 0. No other byte changes.
+#include <stdio.h>
+#include <string.h>
+'''+t[j:k]+t[l:]
+def hometest():
+    t=test('006773f0'); i=t.index('// Behaviour'); j=t.index('#include <malloc.h>'); t='''// Behaviour test of 0x00452045, CPersistContext::Transfer<ETutorialCategory>(ETutorialCategory&), run on the row's own object.
+// Expected from the code of Fable.exe: the check with an empty key, then mode 3 writes the value, mode 2 has it read out of the stream by the traits' reader, the modes 0, 1, 4 and 5 leave it alone.
+// No other byte changes. The reader 0x0040FEF0 is outside this object; the stand-in also looks at the traits object it gets: its default value is 0.
+'''+t[j:]
+    def r(a,b):
+        nonlocal t; assert t.count(a)==1,(t.count(a),a[:80]); t=t.replace(a,b)
+    r('g_context[0x30], ','g_contextBlock[0x34], '); r('static D Bits(const void* p)','static char* const g_context = g_contextBlock + 4;   // the register that VC7.1 pushes for the local is the context: its bits are not all 0\nstatic D Bits(const void* p)'); r('memset(g_context, 0x5B, sizeof g_context)','memset(g_contextBlock, 0x5B, sizeof g_contextBlock)')
+    i=t.index('struct Member {'); j=t.index('static char g_def['); t=t[:i]+'struct Member { int Offset; };\nstatic const Member g_members[1] = { { 0x30 } };\n'+t[j:]
+    i=t.index('extern "C" void __fastcall Overflow('); j=t.index('extern "C" void __fastcall Check('); t=t[:i]+'extern "C" void __fastcall Reader(long* traits, D, char* s, char* value) { CHECK(*traits == 0 && s == g_stream); ++g_refills; Say("R", Place(value)); Take(value, 4); }\n'+t[j:]
+    i=t.index('extern "C" void __fastcall WriteBool('); j=t.index('extern "C" void __fastcall WriteLong('); t=t[:i]+t[j:]
+    i=t.index('extern "C" void __fastcall ReadString('); j=t.index('#pragma comment',i); t=t[:i]+t[j:]
+    for nm in ('@Overflow@16','@WriteBool@12','@ReadString@12'): i=t.index(nm); a=t.rindex('#pragma',0,i); b=t.index('\n',i)+1; t=t[:a]+t[b:]
+    i=t.index('extern "C" void __fastcall Function('); j=t.index('static void Run('); t=t[:i]+ALT('?TransferBinaryIn@?$CPersistTraits@W4ETutorialCategory@@@@QAEXAAVCMemoryDataInputStream@@AAW4ETutorialCategory@@@Z','@Reader@16')+'extern "C" void __fastcall Function(char* context, D, void* value);\n'+ALT('@Function@12',ONE['E'][1])+t[j:]
+    i=t.index("    for (i = 0; i < 4; ++i) { char kind"); j=t.index('    memcpy(g_result',i); t=t[:i]+t[j:]
+    i=t.index('    if (mode == 3) {'); j=t.index('static void Compare'); t=t[:i]+'''    if (mode == 3) Want("L", Bits(now));
+    if (mode == 2) { Want("R", m.Offset); memcpy(now, g_bytes, 4); g_taken = 4; }
+}
+'''+t[j:]
+    i=t.index('        int i; Start(mode, chunk);'); j=t.index('    CHECK(refills > 0)'); t=t[:i]+'        Start(mode, chunk); Expect(g_members[0], mode); Run(Function, g_context, g_def + g_members[0].Offset); Compare(); refills += g_refills;\n    }\n'+t[j:]
+    return t
 if __name__=='__main__':
-    for a in A or list(NAME)+['00676ad0']:
-        obj=K+'o/%s.obj'%('00676be0' if a=='00676ad0' else a); f,P=info(a); o=K+'st/rebuild/tests/'+f; os.makedirs(os.path.dirname(o),exist_ok=True); open(o,'w').write((adtest(obj) if a=='00676ad0' else test(a)).replace('@PASS@',P))
+    for a in A or [a for a in NAME if a!='006773f0']+['00676ad0','00452045','0040fef0','00450ba0']:
+        if a=='0040fef0': print(a,subprocess.run(['python3',os.environ['KEEP']+'/runtest.py',K+'o/0040fef0.obj',K+'st/rebuild/tests/'+info(a)[0],info(a)[1],K+'w_'+a],capture_output=True,text=True).stdout.strip()); continue   # written by hand
+        obj=K+'o/%s.obj'%('00676be0' if a=='00676ad0' else a); f,P=info(a); o=K+'st/rebuild/tests/'+f; os.makedirs(os.path.dirname(o),exist_ok=True); open(o,'w').write((adtest(obj) if a=='00676ad0' else hometest() if a=='00452045' else settest() if a=='00450ba0' else test(a)).replace('@PASS@',P))
         r=subprocess.run(['python3',os.environ['KEEP']+'/runtest.py',obj,o,P,K+'w_'+a],capture_output=True,text=True); print(a,(r.stdout+r.stderr)[:900].strip())

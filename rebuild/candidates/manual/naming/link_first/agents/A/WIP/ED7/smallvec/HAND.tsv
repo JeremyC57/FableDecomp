@@ -1,0 +1,7 @@
+owner	old	new	target
+0044c160	?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	?Clear@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEXXZ	0044c160
+0044f6a0	?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	??1?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAE@XZ	0044f6a0
+00a7bf70	?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ	00a7bf70
+00a7daf0	?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ	?clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXXZ	00a7daf0
+0066c000	??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ	0066c000
+0066c150	?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXXZ	??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ	0066c150

@@ -1,10 +1,11 @@
-"""mkrows.py : the texts of the 12 rows and the header of C_USED_4 into st/"""
+"""mkrows.py : the texts of the nine changed rows, of 0x00676BE0 and 0x00676AD0, and the header, into st/. The texts of 0x00452045, 0x0040FEF0 and 0x00450BA0 are written by hand"""
 import os,re,sys,glob; sys.path.insert(0,os.environ['L']+'/kit_USED4'); sys.argv=['x','x','x']; import tr
 W=os.environ['W'].rstrip('/')+'/'; K=os.environ['L']+'/kit_C_USED_4/st/'
 def put(f,x): f=K+f; os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w',newline='').write(x)
 def path(a): return glob.glob(W+'rebuild/src/compiled/%s/%s/*_%s.cpp'%(a[:2],a[2:4],a))[0][len(W):]
 h=open(W+'rebuild/include/engine/CPersistContext.h',newline='').read(); n=open(os.environ['L']+'/kit_USED4/hdr/engine/CPersistContext.h').read()
 q=n.replace('The functions that expand it stay speed code.\n','The functions that expand it stay speed code.\n// Transfer<T>(T&) and TransferVector<T> stand twice in this block, above and here: a change to one body has to be made in the other too.\n'); assert q!=n
+for x in ('#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_SIZE_ETUTORIALCATEGORY\nFABLE_CPERSISTCONTEXT_TRANSFER_SIZE(ETutorialCategory)\n#endif\n',', ETutorialCategory 0x00452045'): assert q.count(x)==1; q=q.replace(x,'')   # comes with 0x006773F0 in C_USED_4B
 put('rebuild/include/engine/CPersistContext.h',q if '\r\n' not in h else q.replace('\n','\r\n'))
 CALL={'B':'CPersistTraits<bool>::TransferBinaryIn 0x00403EB0, CDataOutputStream::WriteEBOOL 0x00993E30','L':'CPersistTraits<long>::TransferBinaryIn 0x0040FE60, CDataOutputStream::WriteSLONG 0x00993EB0',
 'F':'CPersistTraits<float>::TransferBinaryIn 0x0040EFB0, CDataOutputStream::WriteFloat 0x00993EE0','D':'CDefString::TransferBinaryIn 0x0044FC00, CDataOutputStream::WriteSLONG 0x00993EB0',
@@ -13,6 +14,7 @@ KEEPL={'006773f0':['Name:'],'006bc290':['Callers:','Identity:'],'0077ce00':['Nam
 import members
 MORE={'0077ce00':'// Name: the class table of CHighlightItemDef (RTTI) has this member at this address; Ego_r.pdb has the same name.\n','007b7d20':'// Name: the class table of COverheadDisplayDef (RTTI) has this member at this address.\n'}
 for a in tr.R:
+    if a=='006773f0': continue   # kit C_USED_4B
     old=tr.head(a).replace('\r',''); H=[l for l in old.split('\n') if l.startswith('//')]; M=members.table(a); kinds=[]; [kinds.append(k) for _,k in M if k not in kinds]
     t=re.sub(r' \(run flag.*?\)$','',H[0])+'\n'; t+=[l for l in H if l.startswith('// Leaf:')][0]+'\n'+[l for l in H if l.startswith('// Retail:')][0]+'\n'
     if t.startswith('// CActionUseDef'): t=t.replace('(a def-string table position),\n','(a def-string table position), SnapToActionPoint, IgnoreActionPoints and TutorialCategory\n',1)

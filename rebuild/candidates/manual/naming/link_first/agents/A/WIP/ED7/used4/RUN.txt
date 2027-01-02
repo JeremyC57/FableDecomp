@@ -1,0 +1,11 @@
+The scripts use the environment of the lane (S, W = worktree, L = lane folder, KEEP, FABLE_EXE) and the folders $L/kit_C_USED_4 and $L/kit_USED4.
+texts:    PYTHONPATH=$KEEP:<capstone>:. python3 mkrows.py       rows and header; members.py reads the members from Fable.exe. By hand: the texts of 0x00452045, 0x0040FEF0 and 0x00450BA0, the test of 0x0040FEF0
+objects:  python3 final.py                                       head and kit object of every row, each function beside its home
+headers:  python3 reach.py; bash equiv_all.sh
+tests:    PYTHONPATH=$KEEP:<capstone>:. python3 mkt.py           writes the thirteen tests and runs each on the object
+mistakes: python3 varm.py <address> <step>                       step 1; 2 for 0x0077CE00; 4 for 0x007B1F10 and 0x007D0A40
+alone:    python3 selflink.py                                    each test linked without the object, must fail
+copies:   python3 emu_transfer.py <Fable.exe> <object> <row>     needs unicorn and capstone; output in logs/emu
+          python3 mkdiff.py; python3 mkcures.py                  DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt, the "Cures tried" lines (trf.py compiles the variants)
+homes:    python3 home_report.py <kit folder>                     selection of every row, head object against kit object
+before the build: bash prebuild.sh                             harmless_copy.py check and strongdef_check.py by hand; output logs/prebuild.txt

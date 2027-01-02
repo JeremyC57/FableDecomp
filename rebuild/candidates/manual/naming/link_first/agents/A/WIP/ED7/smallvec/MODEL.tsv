@@ -1,0 +1,7 @@
+row	edit
+0044c160	named Clear of the vector of component entries; shared header instead of local classes; new test on the object
+0044f6a0	named ~CSmallVector of the vector of component entries; shared header instead of local classes; new test on the object
+00a7bf70	named Clear of the vector of navigation nodes; shared header instead of local classes; new test on the object
+00a7daf0	named clear (public) instead of Clear; new test on the object
+0066c000	named Clear instead of ~CSmallVector, by the order of the functions; new test on the object
+0066c150	named ~CSmallVector instead of Clear, by the order of the functions; new test on the object

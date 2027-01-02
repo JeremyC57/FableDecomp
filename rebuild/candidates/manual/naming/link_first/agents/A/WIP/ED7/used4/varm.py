@@ -2,7 +2,7 @@
 a condition turned round, always taken, never taken; an offset or a number 4 higher; another register; a push or a dec left out. The row's test must reject each."""
 import os,sys,re,struct,subprocess; a,step=sys.argv[1],int(sys.argv[2]); sys.argv=['x','x','x']; import capstone,mkt,members; from lib7 import funcs; K=mkt.K
 ob=K+'o/%s.obj'%('00676be0' if a=='00676ad0' else a); F=funcs(ob); d=open(ob,'rb').read(); syms=subprocess.check_output(['objdump','-t',ob],text=True)
-NM=['??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ'] if a=='00676ad0' else [mkt.NAME[a][1]]+[mkt.ONE[k][1] for k in sorted({k for _,k in members.table(a)})]
+NM=['??1CThingComponentSet@@QAE@XZ'] if a=='00450ba0' else ['??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ'] if a=='00676ad0' else [mkt.ONE['E'][1]] if a=='00452045' else ['?TransferBinaryIn@?$CPersistTraits@W4ETutorialCategory@@@@QAEXAAVCMemoryDataInputStream@@AAW4ETutorialCategory@@@Z'] if a=='0040fef0' else [mkt.NAME[a][1]]+[mkt.ONE[k][1] for k in sorted({k for _,k in members.table(a)})]
 M=[]; md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32); md.detail=True
 for nm in NM:
     sel,b,rel=F[nm]; R=set(); [R.update(range(r[0],r[0]+4)) for r in rel]

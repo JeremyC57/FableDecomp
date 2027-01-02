@@ -1,0 +1,1 @@
+006773f0	calls Transfer(value) of the shared persist headers instead of a local model; new comment head; new test on the object

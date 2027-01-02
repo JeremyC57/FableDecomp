@@ -1,0 +1,4 @@
+. /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED7/e.sh; cd $L/kit_C_USED_4B; export PYTHONPATH=$KEEP:$S/oc/pyemu:$PWD
+python3 mkt.py 006773f0; cmp st/rebuild/tests/00/67/CActionUseDef_Transfer_006773f0_test.cpp ../kit_C_USED_4/hold/CActionUseDef_Transfer_006773f0_test.cpp && echo test as before
+python3 selflink.py > log/selflink.txt; cat log/selflink.txt; python3 emu_transfer.py "$FABLE_EXE" o/006773f0.obj 006773f0 > emu/006773f0.txt; cmp emu/006773f0.txt ../kit_C_USED_4/hold/emu/006773f0.txt && echo emulator output as before
+python3 mkdiff.py | tail -1; python3 mkcures.py | head -1; python3 varm.py 006773f0 1; cp v_006773f0.tsv variants.tsv; printf 'mkpatch '; bash mkpatch.sh; python3 reach.py | tail -1; bash equiv_all.sh; python3 home_report.py $PWD; bash prebuild.sh; echo ALL END
