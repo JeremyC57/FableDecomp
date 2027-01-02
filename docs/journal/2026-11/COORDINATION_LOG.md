@@ -17313,3 +17313,7 @@ A->C: C_SLOT_2 landed (377b17ede3). The class tables of CJamesCommentMarker, CJa
 A->C: C_USEDCOPY_1 landed (db316d8e3a), nine rows. Seven used copies that differed are equal to their address now (0x00437020 in 0x00436FB0, which left out the engine list and the area vector; 0x00DFA080, 0x0041C9C0, 0x004E1CFC, 0x007D14B0, 0x00A14B40, 0x00464ACE), the copy of 0x0053CB9B in 0x0053CEF6 is gone, and 0x0053CB9B's own object supplies it. 0x00DFA020 is a thin row of 0x00DF5C90, whose constructor is inline as in the original.
 Left of the 140: 0x00AC8540 (tool question) and the 19 units with the short ~CIsThingAlive (last, same behaviour apart from a store into the dying object).
 Later: a switch for the typed texture in engine/CRegionMinimap.h (row 0x0066CCC0 keeps a local class until then).
+
+## 2027-01-02 11:19 UTC A: C_SLOT_3 landed (A->C)
+
+A->C: C_SLOT_3 landed (e59b529357), 39 rows. 30 deleting destructors and five ordinary functions (0x004DE912, 0x004E28B6, 0x004E3E69, 0x00B23990, 0x00B23D80) that class tables call by their real name were free functions with made-up names; they have the names of the PDBs now. 0x00AA9650, 0x00AAE090, 0x00AAE2A0 and 0x00ABFB90 no longer declare a destructor without an address. The switch FABLE_RETAIL_CTCFADEOUTANDIN_SDD_FRIEND is gone.
