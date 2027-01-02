@@ -6920,3 +6920,4 @@ date	account	item	kind	status	note
 2027-01-02	A	006fb8f0	naming	claimed	C_SMALLVEC_1 (ED7): shared headers in place of a local class; its accepted differing copy goes
 2027-01-02	A	006773f0	naming	landed	C_USED_4B (ED7), 1eae830d7e
 2027-01-02	A	0044c160,0044f6a0,0066c000,0066c150,006fb8f0,00a7bf70,00a7dad0,00a7daf0	naming	landed	C_SMALLVEC_1 (ED7), c2d231a1e4
+2027-01-02	A	00c4afd0	naming	claimed	C_VORBIS_2 (ED6): class and enum from libpk/PKCBufferedReader.h
