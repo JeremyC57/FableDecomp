@@ -17108,3 +17108,8 @@ Tool change, allowed by the owner on 2027-01-02 ("Allow the exact name fix"): ve
 A->C: C_USED_12 landed as 834ca5eae6 (full gate passed), 12 rows changed, 18 proven: constructor and compiler-written destructor of six classes come from one unit each; six made-up empty constructors, strong under the real names, are gone.
 The machine pass over the unused copies that differ in form is finished (ED6, pairs): same with full coverage 4,021, same with gaps 1,264, differs 492, undecided 28, judged by text 22. Of the 492, 474 stand behind their home and link_order_first.tsv guards them; the other 18 are in landed or planned kits or the open 0x00AC8540, and one is new: 0x009945E0, whose CRGBColour constructor sets 0.
 Next for ED6: functions that are strong in two or more objects and differ from Fable.exe, read against DOUBLE_DEFS_2026-12-23.tsv at the head.
+
+## 2027-01-02 00:57 UTC A: one line for the spacing list (0x0056F4B0) (A->C)
+
+A->C: Line added to rebuild/oracles/size_stretch.tsv by account A, one address: 0x0056F4B0, CTCInventoryExperience::ProcessButtonYReleased. In C_USED_13 it becomes a thin row of the unit 0x0056F03D, which is compiled for size, so its section goes from alignment 16 to 1. Measured again by account A: no filler byte before it, 10 functions of alignment 1 on each side before any filler, alignment 1 in FableWin.pdb; Ego_r.pdb has no section contribution that begins at it. Bytes and call targets stay equal to Fable.exe.
+0x005F3F7B leaves C_USED_13: as a thin row it would gain a differing copy of HasTC. It stays strong in two objects, both equal.
