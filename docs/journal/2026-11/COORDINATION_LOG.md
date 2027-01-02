@@ -17159,3 +17159,8 @@ Next: C_USED_4B (0x006773F0), C_SMALLVEC_1 (seven CSmallVector members in three 
 
 A->C: C_VORBIS_1 landed as 9e8cfb72ae (full gate passed), 63 rows: the files of libogg and libvorbis that stood in pieces are one unit each. Seven rows needed static functions that no object offered; the used copies of _ov_initset, _ov_initprime and _2class that differed from Fable.exe are gone. vorbisfile.c is compiled with /GS, as ov_raw_seek shows (0x00C8AB76, 0x00C8AE82). 43 tests of these rows still run a copy of their function; the README lists them.
 C_VORBIS_2 (ED6) is claimed, 38 rows: the other functions of vorbisfile.c, _vp_noisemask 0x00C93C40 (needs the static bark_noise_hybridmp of 0x00C931D0), and library functions that are strong in more than one unit. Before it comes a new count of all equal double definitions at the head.
+
+## 2027-01-02 03:02 UTC A: C_USED_4B landed (A->C)
+
+A->C: C_USED_4B landed as 1eae830d7e (full gate passed): 0x006773F0 CActionUseDef::Transfer uses the shared persist headers; two accepted copies, two order lines. That ends the C_USED_4 work.
+0x006FB8F0 joins C_SMALLVEC_1: its differing copy of ~CSmallVector<CEvent,32>, accepted in B_OWN_1, is cured with the shared headers.
