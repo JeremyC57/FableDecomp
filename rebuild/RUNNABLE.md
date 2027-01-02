@@ -467,7 +467,7 @@ These are integration units, not invented retail functions.
 | 6 | `0x00402D0A` | `0x0099EAE0` | ~CCharString | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/99/CCharString_Destructor_0099eae0.cpp) |
 | 6 | `0x00402D19` | `0x0099B7D0` | CWideString::operator= | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/99/CWideString_CopyAssignment_0099b7d0.cpp) |
 | 6 | `0x00402D2B` | `0x0099BF30` | operator+(CWideString const &,wchar_t const *) | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/99/CWideString_AddWideStringAndLiteral_0099bf30.cpp) |
-| 6 | `0x00402D36` | `0x009D4A40` | CDefStringTableRecovered::SetTablePath | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/9d/CDefStringTable_SetTablePath_009d4a40.cpp) |
+| 6 | `0x00402D36` | `0x009D4A40` | CDefStringTable::SetTableFilename | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/9d/CDefStringTable_SetTableFilename_009d4a40.cpp) |
 | 6 | `0x00402D3F` | `0x0099B510` | ~CWideString | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/99/CWideString_Destructor_0099b510.cpp) |
 | 6 | `0x00402D63` | `0x009D4C30` | CDefStringTable::LoadTable | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/9d/CDefStringTable_LoadTable_009d4c30.cpp) |
 | 6 | `0x00402D6A` | `0x009D8250` | NProfileTimer::EndProfile | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/9d/NProfileTimer_EndProfile_009d8250.cpp) |

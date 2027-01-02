@@ -213,8 +213,8 @@ $languageDirectoryBSource = Join-Path $rebuildRoot 'integration\bootstrap_asm\sr
 $languageDirectoryBBehaviorSource = Join-Path $rebuildRoot 'integration\bootstrap_asm\tests\Global_GetLanguageDirectoryB_0041a330_test.cpp'
 $checkpointDirectorySource = Join-Path $rebuildRoot 'src\compiled\00\41\Global_GetAutoSaveCheckpointDirectory_0041a4c0.cpp'
 $checkpointDirectoryBehaviorSource = Join-Path $rebuildRoot 'tests\00\41\Global_GetAutoSaveCheckpointDirectory_0041a4c0_test.cpp'
-$defTablePathSource = Join-Path $rebuildRoot 'src\compiled\00\9d\CDefStringTable_SetTablePath_009d4a40.cpp'
-$defTablePathBehaviorSource = Join-Path $rebuildRoot 'tests\00\9d\CDefStringTable_SetTablePath_009d4a40_test.cpp'
+$defTablePathSource = Join-Path $rebuildRoot 'src\compiled\00\9d\CDefStringTable_SetTableFilename_009d4a40.cpp'
+$defTablePathBehaviorSource = Join-Path $rebuildRoot 'tests\00\9d\CDefStringTable_SetTableFilename_009d4a40_test.cpp'
 $bankHandleSource = Join-Path $rebuildRoot 'src\compiled\00\9c\CBankFile_GetBankHandle_009c7a40.cpp'
 $bankHandleBehaviorSource = Join-Path $rebuildRoot 'tests\00\9c\CBankFile_GetBankHandle_009c7a40_test.cpp'
 $vectorMapLookupSource = Join-Path $rebuildRoot 'src\compiled\00\9c\FableVectorMap_LookupValue_009cc410.cpp'
@@ -282,6 +282,8 @@ $gfInitialiseProgressPhaseSource = Join-Path $rebuildRoot 'integration\gfinitial
 $gfInitialiseEngineBoundarySource = Join-Path $rebuildRoot 'integration\gfinitialise_engine_boundary.cpp'
 $phase6RuntimeBoundarySource =
     Join-Path $rebuildRoot 'integration\phase6_runtime_boundary.cpp'
+$phase6DefinitionTableBoundarySource =
+    Join-Path $rebuildRoot 'integration\phase6_definition_table_boundary.cpp'
 $systemManagerRuntimeBoundarySource =
     Join-Path $rebuildRoot 'integration\system_manager_runtime_boundary.cpp'
 $saveMetadataRuntimeBoundarySource =
@@ -447,6 +449,8 @@ $gfInitialiseProgressPhaseObject = Join-Path $outDir 'gfinitialise_progress_phas
 $gfInitialiseEngineBoundaryObject = Join-Path $outDir 'gfinitialise_engine_boundary.obj'
 $phase6RuntimeBoundaryObject =
     Join-Path $outDir 'phase6_runtime_boundary.obj'
+$phase6DefinitionTableBoundaryObject =
+    Join-Path $outDir 'phase6_definition_table_boundary.obj'
 $systemManagerRuntimeBoundaryObject =
     Join-Path $outDir 'system_manager_runtime_boundary.obj'
 $saveMetadataRuntimeBoundaryObject =
@@ -768,7 +772,7 @@ $shadersDirectoryPassPattern = 'FABLETLC_SHADERS_DIRECTORY_BEHAVIOR PASS'
 $cacheDirectoryPassPattern = 'FABLETLC_CACHE_DIRECTORY_BEHAVIOR PASS'
 $languageDirectoryBPassPattern = 'FABLETLC_LANGUAGE_DIRECTORY_B_BEHAVIOR PASS'
 $checkpointDirectoryPassPattern = 'FABLETLC_CHECKPOINT_DIRECTORY_BEHAVIOR PASS'
-$defTablePathPassPattern = 'FABLETLC_DEF_TABLE_PATH_BEHAVIOR PASS'
+$defTablePathPassPattern = '009d4a40_TEST PASS'
 $bankHandlePassPattern = 'FABLETLC_BANK_HANDLE_BEHAVIOR PASS'
 $vectorMapLookupPassPattern = 'FABLETLC_VECTOR_MAP_LOOKUP_BEHAVIOR PASS'
 $cbaseRestoreAPassPattern = 'FABLETLC_CBASE_RESTORE_A_BEHAVIOR PASS'
@@ -975,6 +979,7 @@ $required = @(
     $gfInitialiseProgressPhaseSource,
     $gfInitialiseEngineBoundarySource,
     $phase6RuntimeBoundarySource,
+    $phase6DefinitionTableBoundarySource,
     $systemManagerRuntimeBoundarySource,
     $saveMetadataRuntimeBoundarySource,
     $frontendSaveRowsSource,
@@ -2269,7 +2274,7 @@ try {
 
     Invoke-VerifiedLeaf `
         -Address '009d4a40' `
-        -Description 'definition string-table pathname setter' `
+        -Description 'CDefStringTable::SetTableFilename' `
         -Source $defTablePathSource `
         -BehaviorSource $defTablePathBehaviorSource `
         -OutputStem 'def-table-path' `
@@ -3062,6 +3067,16 @@ try {
         -not (Test-Path -LiteralPath $phase6RuntimeBoundaryObject)
     ) {
         throw 'Failed to compile the exact Phase 6 definition-table boundary.'
+    }
+
+    & (Join-Path $vcRoot 'bin\cl.exe') @compileOptions `
+        "/Fo$phase6DefinitionTableBoundaryObject" `
+        $phase6DefinitionTableBoundarySource
+    if (
+        $LASTEXITCODE -ne 0 -or
+        -not (Test-Path -LiteralPath $phase6DefinitionTableBoundaryObject)
+    ) {
+        throw 'Failed to compile the Phase 6 definition-table file-name boundary.'
     }
 
     & (Join-Path $vcRoot 'bin\cl.exe') @compileOptions `
@@ -4415,6 +4430,7 @@ try {
         $defStringTableLoadObject,
         $myDocumentsWritePermissionsObject,
         $phase6RuntimeBoundaryObject,
+        $phase6DefinitionTableBoundaryObject,
         $gfInitialiseObject,
         $gfUninitialiseObject,
         $imeInitialiseObject,
@@ -4453,6 +4469,7 @@ try {
         $defStringTableLoadObject,
         $myDocumentsWritePermissionsObject,
         $phase6RuntimeBoundaryObject,
+        $phase6DefinitionTableBoundaryObject,
         $gfInitialiseObject,
         $gfUninitialiseObject,
         $imeInitialiseObject,

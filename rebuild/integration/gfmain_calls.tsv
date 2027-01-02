@@ -149,7 +149,7 @@ phase	call_site	target	analysis_name	validated_grade	validated_source
 6	00402d0a	0099eae0	~CCharString	RELOCATION_MATCH	rebuild/src/compiled/00/99/CCharString_Destructor_0099eae0.cpp
 6	00402d19	0099b7d0	CWideString::operator=	RELOCATION_MATCH	rebuild/src/compiled/00/99/CWideString_CopyAssignment_0099b7d0.cpp
 6	00402d2b	0099bf30	operator+(CWideString const &,wchar_t const *)	RELOCATION_MATCH	rebuild/src/compiled/00/99/CWideString_AddWideStringAndLiteral_0099bf30.cpp
-6	00402d36	009d4a40	CDefStringTableRecovered::SetTablePath	RELOCATION_MATCH	rebuild/src/compiled/00/9d/CDefStringTable_SetTablePath_009d4a40.cpp
+6	00402d36	009d4a40	CDefStringTable::SetTableFilename	RELOCATION_MATCH	rebuild/src/compiled/00/9d/CDefStringTable_SetTableFilename_009d4a40.cpp
 6	00402d3f	0099b510	~CWideString	RELOCATION_MATCH	rebuild/src/compiled/00/99/CWideString_Destructor_0099b510.cpp
 6	00402d63	009d4c30	CDefStringTable::LoadTable	RELOCATION_MATCH	rebuild/src/compiled/00/9d/CDefStringTable_LoadTable_009d4c30.cpp
 6	00402d6a	009d8250	NProfileTimer::EndProfile	RELOCATION_MATCH	rebuild/src/compiled/00/9d/NProfileTimer_EndProfile_009d8250.cpp

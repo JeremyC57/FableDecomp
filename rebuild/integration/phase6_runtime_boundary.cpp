@@ -16,6 +16,9 @@ extern "C" fable_u8 g_FableWriteRedirectedKey_0122D7E4 = 0;
 extern "C" wchar_t g_FableWriteRedirectedPrefix_0122D818[] = L"\\\\";
 extern "C" fable_u8 g_FableWriteEmptyCharData_0129AAF4 = 0;
 
+// integration/phase6_definition_table_boundary.cpp; engine/CDefStringTable.h has another class of the same name, so it cannot be read here.
+void FableSetDefinitionTableFilename(void* table, const CWideString& filename);
+
 namespace
 {
     CDefStringTable g_DefinitionTable;
@@ -380,8 +383,7 @@ void FABLE_FASTCALL FableRunExactDefinitionTableSetPathBoundary(
 {
     ++state.exactDefinitionTableSetPathCalls;
     CWideString recoveredPath(pathname != 0 ? pathname : L"");
-    reinterpret_cast<CDefStringTableRecovered*>(
-        &g_DefinitionTable)->SetTablePath(recoveredPath);
+    FableSetDefinitionTableFilename(&g_DefinitionTable, recoveredPath);
     state.exactDefinitionTablePathAssigned =
         wcscmp(
             static_cast<const wchar_t*>(g_DefinitionTable.tablePath_),
