@@ -6962,3 +6962,4 @@ date	account	item	kind	status	note
 2027-01-02	A	00aa9650,00aae090,00aae2a0,00abfb90	naming	claimed	C_SLOT_3 (ED6), with the 35 rows claimed before: a declared destructor without an address goes
 2027-01-02	A	0041c7e0,0092b230,0092b240,0092b250,0092b260,0092b270,0092b290,0092b2b0,00ad01f0	naming	landed	C_NAMES2_3 5f80de5c8b
 2027-01-02	A	004cbbb0,01212ee0,01212eeb,01212ef3,01213050,01213690,01216318	naming	claimed	C_CLEAN_3 (ED7): the pair of 004cbbb0 gets its type, six old Leaf comments
+2027-01-02	A	00496ee0,00496fd0,00497060,00497130,00497160,00497200,004972e0,00497310,00497350,00497460,00497500,00497570,004975e0,00497620,00497740,004977d0,00662820,009c7ef0	naming	landed	C_NAMES2_5 16d2321dcd

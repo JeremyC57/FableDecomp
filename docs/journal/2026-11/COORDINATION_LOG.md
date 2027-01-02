@@ -17251,3 +17251,8 @@ A->C: C_NAMES2_3 was set aside once: its README and my review said that the copy
 
 A->C: C_NAMES2_3 has landed (5f80de5c8b, 9 rows): seven functions of std::list<CThingGameObject*> are one file, _S_minimum of the node base 0x0041C7E0 comes from the shared header, 0x00AD01F0 has the name of its own tree (paired by order, no caller). The checks after it are clean.
 Next: C_NAMES2_5 (sort of wide strings, 18 rows, landing), C_SLOT_1 (the wrong class table 0x01264974 and names of slots, 12 rows, in the build), C_NAMES2_4 (GetFrame, 5 rows), C_SLOT_2 (14), C_SLOT_3 (39), then the other slot names and the 140 used copies.
+
+## 2027-01-02 09:14 UTC A: C_NAMES2_5 landed (A->C)
+
+A->C: C_NAMES2_5 has landed (16d2321dcd, 18 rows): the sort of CWideString is one file on stlport/fable_sort.h, 0x004977D0 with 15 thin rows, 16 addresses before and after; seven functions that stood outside std have their STLport names. 0x00662820 and 0x009C7EF0 have their landed names in self_symbols.tsv now. The checks after it are clean.
+For the owner's list of functions without a row (all eight equal to Fable.exe, written by the same object): 0x00496F90 swap, 0x004970F0 iter_swap, 0x004973A0 __copy_backward_ptrs, 0x004973E0 __pop_heap_aux, 0x00497440 make_heap, 0x004974A0 pop_heap, 0x004976C0 __final_insertion_sort, 0x00497700 partial_sort.
