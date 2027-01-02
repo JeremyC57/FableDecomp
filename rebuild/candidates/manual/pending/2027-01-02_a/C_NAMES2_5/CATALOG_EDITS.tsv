@@ -1,0 +1,8 @@
+address	field	old	new
+00496fd0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00497060	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00497130	CompilerFlags	-	/O2 /Oy /W3 /Gr
+004972e0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00497310	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00497460	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00497570	CompilerFlags	-	/O2 /Oy /W3 /Gr
