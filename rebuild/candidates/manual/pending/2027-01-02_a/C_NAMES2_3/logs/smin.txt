@@ -1,0 +1,12 @@
+home 8b4424048b480885c9740eeb038d49008bc18b480885c975f7c3
+copy 8b442404eb028bc18b480885c975f7c3 relocations 0 sha1 1255c785b96fd3f30195d7be1f43126122f2bcd8
+runs 300 different 0
+instructions run: home 10 of 11, copy 7 of 7
+  +00 mov eax, dword ptr [esp + 4]
+  +04 jmp 8
+  +06 mov eax, ecx
+  +08 mov ecx, dword ptr [eax + 8]
+  +0b test ecx, ecx
+  +0d jne 6
+  +0f ret 
+mistakes found 14 of 14 left []

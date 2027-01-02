@@ -1,0 +1,2 @@
+symbol	reason
+?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	respell_batch: the text census greps `_Rb_tree_node_base::_S_minimum`, which also matches 335 other landed rows and 385 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00AD01F0

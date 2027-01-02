@@ -1,0 +1,810 @@
+diff --git a/rebuild/include/stlport/fable_containers.h b/rebuild/include/stlport/fable_containers.h
+--- a/rebuild/include/stlport/fable_containers.h
++++ b/rebuild/include/stlport/fable_containers.h
+@@ -2042,7 +2042,7 @@ template<class _Tp,class _Traits> struct _List_iterator : public _List_iterator_
+     typedef typename _Traits::reference reference;
+     typedef typename _Traits::pointer pointer;
+     typedef _List_iterator<_Tp,_Nonconst_traits<_Tp> > iterator;
+-#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
++#if defined(FABLE_RETAIL_STLP_VSYNC_LIST) || defined(FABLE_RETAIL_STLP_LIST_NODE_CTOR)   // NODE_CTOR: opt-in (row 0x0092B2B0, unit of 0x0092B230): the constructor takes _List_node<_Tp>*, the base keeps its bodies
+     _List_iterator(_List_node<_Tp>* x) : _List_iterator_base(x) { }
+ #else
+     _List_iterator(_List_node_base* x) : _List_iterator_base(x) { }
+@@ -2324,12 +2324,12 @@ public:
+     ~list() { }
+ #endif
+     _Alloc get_allocator() const { return _Alloc(); }
+-#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
++#if defined(FABLE_RETAIL_STLP_VSYNC_LIST) || defined(FABLE_RETAIL_STLP_LIST_NODE_CTOR)
+     iterator begin() { return iterator((_List_node<_Tp>*)this->_M_node._M_data->_M_next); }
+ #else
+     iterator begin() { return iterator(this->_M_node._M_data->_M_next); }
+ #endif
+-#ifdef FABLE_RETAIL_STLP_VSYNC_LIST
++#if defined(FABLE_RETAIL_STLP_VSYNC_LIST) || defined(FABLE_RETAIL_STLP_LIST_NODE_CTOR)
+     const_iterator begin() const { return const_iterator((_List_node<_Tp>*)this->_M_node._M_data->_M_next); }
+ #else
+     const_iterator begin() const { return const_iterator(this->_M_node._M_data->_M_next); }
+diff --git a/rebuild/include/stlport/fable_map.h b/rebuild/include/stlport/fable_map.h
+--- a/rebuild/include/stlport/fable_map.h
++++ b/rebuild/include/stlport/fable_map.h
+@@ -49,9 +49,16 @@ struct _Rb_tree_node_base {
+     // NF84 per-TU opt-in (round 7, row 0x0053CB9B map<unsigned long, NUISystem::CUIState>::map(const map&)): STLport 4.6 _tree.h's static
+     // node-base walks, declared only: that TU calls them out of line (`call 0x0041C7E0` / `call 0x0041C800`, __cdecl, landed
+     // _Rb_tree_node_base::_S_minimum / _S_maximum; the landed 0x0042CE7A binds the same spellings). No layout change.
++#ifndef FABLE_RETAIL_STLP_TREE_SMINIMUM
+     static _Rb_tree_node_base* _S_minimum(_Rb_tree_node_base* x);       // 0x0041C7E0
++#endif
+     static _Rb_tree_node_base* _S_maximum(_Rb_tree_node_base* x);       // 0x0041C800
+ #endif
++#ifdef FABLE_RETAIL_STLP_TREE_SMINIMUM
++    // Opt-in (rows 0x0041C7E0 / 0x00AD01F0): the body in the class, as the landed tree rows have it (0x00835140 and others). Retail keeps it at
++    // 0x0041C7E0 and expands it in the _S_minimum of a tree below.
++    static _Rb_tree_node_base* _S_minimum(_Rb_tree_node_base* x) { while(x->_M_left!=0) x=x->_M_left; return x; }
++#endif
+ };
+ template<class V> struct _Rb_tree_node:public _Rb_tree_node_base { V _M_value_field; };
+ template<class Dummy> class _Rb_global {
+@@ -522,6 +529,9 @@ private:
+ protected:
+     _Link_type& _M_root()const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+     static _Link_type& __fastcall _S_left(_Link_type x){return (_Link_type&)x->_M_left;}
++#ifdef FABLE_RETAIL_STLP_TREE_SMINIMUM
++    static _Link_type _S_minimum(_Link_type x) { return (_Link_type)_Rb_tree_node_base::_S_minimum(x); }   // cdecl, as the same rows have it; map<unsigned long,float>: 0x00AD01F0
++#endif
+     static _Link_type& __fastcall _S_right(_Link_type x){return (_Link_type&)x->_M_right;}
+ #ifdef FABLE_RETAIL_STLP_TREE_S_VALUE_CDECL
+     // chunk 897 (row 0x0083AE10, an unreferenced COMDAT): STLport 4.6 _tree.h's plain `static reference _S_value(_Link_type)`
+diff --git a/rebuild/src/compiled/00/41/CMemoryAllocatorVariableSize_GetNoAllocatedAreas_0041c7e0.cpp b/rebuild/src/compiled/00/41/CMemoryAllocatorVariableSize_GetNoAllocatedAreas_0041c7e0.cpp
+--- a/rebuild/src/compiled/00/41/CMemoryAllocatorVariableSize_GetNoAllocatedAreas_0041c7e0.cpp
++++ b/rebuild/src/compiled/00/41/CMemoryAllocatorVariableSize_GetNoAllocatedAreas_0041c7e0.cpp
+@@ -1,24 +1,13 @@
+-// Grade: DIFFER(26v23) -- catalog oracle truncated (23 of 26 bytes); this source is a MATCH against the full 26-byte retail body read from Fable.exe (qx.py). Re-bound the catalog row to 26 bytes, then land.
+-// std::_Rb_tree_node_base::_S_minimum(_Rb_tree_node_base*) -- leftmost node of an STLport red-black subtree
+-// Leaf: _S_minimum
+-// Retail: Fable.exe @ 0x0041C7E0, 26 bytes, static (__cdecl, node at [esp+4]). STLport 4.6 node base is
+-// {_M_color +0, _M_parent +4, _M_left +8, _M_right +0xc}; the loop follows _M_left (+8) until it is null.
+-// Callers 0x00429366 (tail jmp), 0x0042A424, 0x0042CEBE, 0x0053CBE9 are tree begin/erase helpers. The catalog label
+-// CMemoryAllocatorVariableSize::GetNoAllocatedAreas is a propagated name for this byte-identical body.
+-// Catalog row: only the first 23 bytes (stops before `jne` / `ret`); this source equals the full 26-byte retail body.
+-namespace std {
+-struct _Rb_tree_node_base {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    bool      _M_color;     // +0x00
+-    _Base_ptr _M_parent;    // +0x04
+-    _Base_ptr _M_left;      // +0x08
+-    _Base_ptr _M_right;     // +0x0c
+-    static _Base_ptr _S_minimum(_Base_ptr x);
+-};
+-_Rb_tree_node_base::_Base_ptr _Rb_tree_node_base::_S_minimum(_Base_ptr x)
+-{
+-    while (x->_M_left != 0)
+-        x = x->_M_left;
+-    return x;
+-}
++// std::_Rb_tree_node_base::_S_minimum(_Rb_tree_node_base*) -- STLport stl/_tree.h: the leftmost node of a subtree
++// Leaf: ?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0041C7E0, 26 bytes, cdecl.
++// Callers: 0x00429366 (by `jmp`), 0x0042A424, 0x0042CEBE, 0x0053CBE9, all in tree functions.
++// Name: descriptive (no PDB has STLport); the landed callers bind it. The body is in the class, in stlport/fable_map.h, so the function is pick-any.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_SMINIMUM
++#include "stlport/fable_map.h"
++namespace {
++// Fidelity: scaffolding, not retail. Its use makes the compiler write the function; internal to this unit, never called.
++std::_Rb_tree_node_base* FindMinimum(std::_Rb_tree_node_base* node) { return std::_Rb_tree_node_base::_S_minimum(node); }
++std::_Rb_tree_node_base* (*const FindMinimumUse)(std::_Rb_tree_node_base*) = &FindMinimum;
+ }
+diff --git a/rebuild/src/compiled/00/92/global_FUN0092b230_0092b230.cpp b/rebuild/src/compiled/00/92/global_FUN0092b230_0092b230.cpp
+--- a/rebuild/src/compiled/00/92/global_FUN0092b230_0092b230.cpp
++++ b/rebuild/src/compiled/00/92/global_FUN0092b230_0092b230.cpp
+@@ -1,25 +1,6 @@
+-// _global::FUN_0092b230(_List_node_base*) -- STLport list iterator constructor from a node pointer; returns this
+-// Leaf: ??0?$_List_iterator
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0092B230, 11 bytes, `mov eax,ecx ; mov ecx,[esp+4] ; mov [eax],ecx ; ret 4`.
+-//   Unreferenced out-of-line copy of the inline `_List_iterator(_Node* x) : _M_node(x) {}` (a run of list
+-//   iterator/size helpers 0x0092B230..0x0092B2B0 follows CAIStateGroup_ApprenticeHero::Update); element type unknown.
+-struct _List_node_base {
+-    _List_node_base* _M_next;                    // +0x00
+-    _List_node_base* _M_prev;                    // +0x04
+-};
+-
+-struct SListElement_0092b230;                       // the (unidentified) element type
+-
+-template <class _Tp>
+-struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* node);
+-};
+-
+-template <class _Tp>
+-_List_iterator<_Tp>::_List_iterator(_List_node_base* node)
+-    : _M_node(node)
+-{
+-}
+-
+-template struct _List_iterator<SListElement_0092b230>;
+\ No newline at end of file
++// std::list<CThingGameObject*>::const_iterator::const_iterator(_List_node<CThingGameObject*>*) -- the iterator at this node
++// Leaf: ??0?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@QAE@PAU?$_List_node@PAVCThingGameObject@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0092B230, 11 bytes, thiscall, returns this, `ret 4`; no caller and no stored address in Fable.exe.
++// Name: descriptive (no PDB has STLport); list and place as in the unit.
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x0092B2B0; it has no code of its own.
++#include "../src/compiled/00/92/global_FUN0092b2b0_0092b2b0.cpp"
+diff --git a/rebuild/src/compiled/00/92/global_FUN0092b240_0092b240.cpp b/rebuild/src/compiled/00/92/global_FUN0092b240_0092b240.cpp
+--- a/rebuild/src/compiled/00/92/global_FUN0092b240_0092b240.cpp
++++ b/rebuild/src/compiled/00/92/global_FUN0092b240_0092b240.cpp
+@@ -1,25 +1,6 @@
+-// _global::FUN_0092b240() -- STLport list iterator pre-increment: step to the next node; returns *this
+-// Leaf: ??E?$_List_iterator
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0092B240, 9 bytes, `mov eax,ecx ; mov ecx,[eax] ; mov edx,[ecx] ; mov [eax],edx`.
+-//   Unreferenced out-of-line copy of the inline `operator++()`; element type unknown.
+-struct _List_node_base {
+-    _List_node_base* _M_next;                    // +0x00
+-    _List_node_base* _M_prev;                    // +0x04
+-};
+-
+-struct SListElement_0092b240;                       // the (unidentified) element type
+-
+-template <class _Tp>
+-struct _List_iterator {
+-    _List_node_base* _M_node;
+-    _List_iterator& operator++();
+-};
+-
+-template <class _Tp>
+-_List_iterator<_Tp>& _List_iterator<_Tp>::operator++()
+-{
+-    _M_node = _M_node->_M_next;
+-    return *this;
+-}
+-
+-template struct _List_iterator<SListElement_0092b240>;
+\ No newline at end of file
++// std::list<CThingGameObject*>::const_iterator::operator++() -- to the next node
++// Leaf: ??E?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@QAEAAU01@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0092B240, 9 bytes, thiscall, returns this; no caller and no stored address in Fable.exe.
++// Name: descriptive (no PDB has STLport); list and place as in the unit.
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x0092B2B0; it has no code of its own.
++#include "../src/compiled/00/92/global_FUN0092b2b0_0092b2b0.cpp"
+diff --git a/rebuild/src/compiled/00/92/global_FUN0092b250_0092b250.cpp b/rebuild/src/compiled/00/92/global_FUN0092b250_0092b250.cpp
+--- a/rebuild/src/compiled/00/92/global_FUN0092b250_0092b250.cpp
++++ b/rebuild/src/compiled/00/92/global_FUN0092b250_0092b250.cpp
+@@ -1,36 +1,6 @@
+-// _global::FUN_0092b250() -- STLport list begin(): an iterator on the sentinel's next node, returned through the hidden result pointer
+-// Leaf: begin
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0092B250, 13 bytes, `ret 4` (the hidden result): `mov eax,[ecx] ; mov ecx,[eax] ;
+-//   mov eax,[esp+4] ; mov [eax],ecx`. Unreferenced out-of-line copy (exact twin of the landed
+-//   list<NUISystem::CList*>::begin 0x00429A85); the iterator has a user constructor, so it is returned in memory.
+-struct _List_node_base {
+-    _List_node_base* _M_next;                    // +0x00
+-    _List_node_base* _M_prev;                    // +0x04
+-};
+-
+-struct SListElement_0092b250;                       // the (unidentified) element type
+-
+-template <class _Tp>
+-struct _List_iterator {                          // STLport list iterator: one node pointer
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* node) : _M_node(node) { }
+-    _List_iterator(const _List_iterator& other) : _M_node(other._M_node) { }
+-    bool operator!=(const _List_iterator& other) const { return _M_node != other._M_node; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-};
+-
+-struct input_iterator_tag { };
+-
+-template <class _Tp>
+-struct list {
+-    _List_node_base* _M_node;                    // +0x00 the sentinel
+-    _List_iterator<_Tp> begin();
+-};
+-
+-template <class _Tp>
+-_List_iterator<_Tp> list<_Tp>::begin()
+-{
+-    return _List_iterator<_Tp>(_M_node->_M_next);
+-}
+-
+-template struct list<SListElement_0092b250>;
+\ No newline at end of file
++// std::list<CThingGameObject*>::begin() const -- the iterator at the first node, in the place that the caller gives
++// Leaf: ?begin@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBE?AU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@2@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0092B250, 13 bytes, thiscall, `ret 4`; no caller and no stored address in Fable.exe.
++// Name: descriptive (no PDB has STLport); list and place as in the unit.
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x0092B2B0; it has no code of its own.
++#include "../src/compiled/00/92/global_FUN0092b2b0_0092b2b0.cpp"
+diff --git a/rebuild/src/compiled/00/92/global_FUN0092b260_0092b260.cpp b/rebuild/src/compiled/00/92/global_FUN0092b260_0092b260.cpp
+--- a/rebuild/src/compiled/00/92/global_FUN0092b260_0092b260.cpp
++++ b/rebuild/src/compiled/00/92/global_FUN0092b260_0092b260.cpp
+@@ -1,35 +1,6 @@
+-// _global::FUN_0092b260() -- STLport list end(): an iterator on the sentinel node, returned through the hidden result pointer
+-// Leaf: end
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0092B260, 11 bytes, `ret 4`: `mov ecx,[ecx] ; mov eax,[esp+4] ; mov [eax],ecx`.
+-//   Unreferenced out-of-line copy of the inline end(); the iterator has a user constructor, so it is returned in memory.
+-struct _List_node_base {
+-    _List_node_base* _M_next;                    // +0x00
+-    _List_node_base* _M_prev;                    // +0x04
+-};
+-
+-struct SListElement_0092b260;                       // the (unidentified) element type
+-
+-template <class _Tp>
+-struct _List_iterator {                          // STLport list iterator: one node pointer
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* node) : _M_node(node) { }
+-    _List_iterator(const _List_iterator& other) : _M_node(other._M_node) { }
+-    bool operator!=(const _List_iterator& other) const { return _M_node != other._M_node; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-};
+-
+-struct input_iterator_tag { };
+-
+-template <class _Tp>
+-struct list {
+-    _List_node_base* _M_node;                    // +0x00 the sentinel
+-    _List_iterator<_Tp> end();
+-};
+-
+-template <class _Tp>
+-_List_iterator<_Tp> list<_Tp>::end()
+-{
+-    return _List_iterator<_Tp>(_M_node);
+-}
+-
+-template struct list<SListElement_0092b260>;
+\ No newline at end of file
++// std::list<CThingGameObject*>::end() const -- the iterator at the head node, in the place that the caller gives
++// Leaf: ?end@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBE?AU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@2@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0092B260, 11 bytes, thiscall, `ret 4`; no caller and no stored address in Fable.exe.
++// Name: descriptive (no PDB has STLport); list and place as in the unit.
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x0092B2B0; it has no code of its own.
++#include "../src/compiled/00/92/global_FUN0092b2b0_0092b2b0.cpp"
+diff --git a/rebuild/src/compiled/00/92/global_FUN0092b270_0092b270.cpp b/rebuild/src/compiled/00/92/global_FUN0092b270_0092b270.cpp
+--- a/rebuild/src/compiled/00/92/global_FUN0092b270_0092b270.cpp
++++ b/rebuild/src/compiled/00/92/global_FUN0092b270_0092b270.cpp
+@@ -1,36 +1,6 @@
+-// _global::FUN_0092b270(const _List_iterator&, const _List_iterator&, const input_iterator_tag&) -- STLport __distance for list iterators: count the steps from first to last
+-// Leaf: __distance
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0092B270, 26 bytes, cdecl `ret`: both iterators by reference
+-//   (`mov ecx,[esp+4] ; mov edx,[esp+8] ; mov ecx,[ecx] ; mov edx,[edx]`), then the counting walk. Unreferenced
+-//   out-of-line instantiation; its exact twin 0x0092B290 is another element type's instantiation.
+-struct _List_node_base {
+-    _List_node_base* _M_next;                    // +0x00
+-    _List_node_base* _M_prev;                    // +0x04
+-};
+-
+-struct SListElement_0092b270;                       // the (unidentified) element type
+-
+-template <class _Tp>
+-struct _List_iterator {                          // STLport list iterator: one node pointer
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* node) : _M_node(node) { }
+-    _List_iterator(const _List_iterator& other) : _M_node(other._M_node) { }
+-    bool operator!=(const _List_iterator& other) const { return _M_node != other._M_node; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-};
+-
+-struct input_iterator_tag { };
+-
+-template <class _InputIterator>
+-long __distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
+-{
+-    long __n = 0;
+-    _InputIterator __it(__first);
+-    while (__it != __last) {
+-        ++__it;
+-        ++__n;
+-    }
+-    return __n;
+-}
+-
+-template long __distance<_List_iterator<SListElement_0092b270> >(const _List_iterator<SListElement_0092b270>&, const _List_iterator<SListElement_0092b270>&, const input_iterator_tag&);
+\ No newline at end of file
++// std::__distance<std::list<CThingGameObject*>::const_iterator>(first, last, const input_iterator_tag&) -- counts the steps from first to last
++// Leaf: ??$__distance@U?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@@std@@YAHABU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@0@0ABUinput_iterator_tag@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0092B270, 26 bytes, cdecl; no caller and no stored address in Fable.exe.
++// Name: descriptive (no PDB has STLport); list and place as in the unit.
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x0092B2B0; it has no code of its own.
++#include "../src/compiled/00/92/global_FUN0092b2b0_0092b2b0.cpp"
+diff --git a/rebuild/src/compiled/00/92/global_FUN0092b290_0092b290.cpp b/rebuild/src/compiled/00/92/global_FUN0092b290_0092b290.cpp
+--- a/rebuild/src/compiled/00/92/global_FUN0092b290_0092b290.cpp
++++ b/rebuild/src/compiled/00/92/global_FUN0092b290_0092b290.cpp
+@@ -1,36 +1,7 @@
+-// _global::FUN_0092b290(const _List_iterator&, const _List_iterator&, const input_iterator_tag&) -- STLport __distance for list iterators: count the steps from first to last
+-// Leaf: __distance
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0092B290, 26 bytes, cdecl `ret`: both iterators by reference
+-//   (`mov ecx,[esp+4] ; mov edx,[esp+8] ; mov ecx,[ecx] ; mov edx,[edx]`), then the counting walk. Unreferenced
+-//   out-of-line instantiation; its exact twin 0x0092B270 is another element type's instantiation.
+-struct _List_node_base {
+-    _List_node_base* _M_next;                    // +0x00
+-    _List_node_base* _M_prev;                    // +0x04
+-};
+-
+-struct SListElement_0092b290;                       // the (unidentified) element type
+-
+-template <class _Tp>
+-struct _List_iterator {                          // STLport list iterator: one node pointer
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* node) : _M_node(node) { }
+-    _List_iterator(const _List_iterator& other) : _M_node(other._M_node) { }
+-    bool operator!=(const _List_iterator& other) const { return _M_node != other._M_node; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-};
+-
+-struct input_iterator_tag { };
+-
+-template <class _InputIterator>
+-long __distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
+-{
+-    long __n = 0;
+-    _InputIterator __it(__first);
+-    while (__it != __last) {
+-        ++__it;
+-        ++__n;
+-    }
+-    return __n;
+-}
+-
+-template long __distance<_List_iterator<SListElement_0092b290> >(const _List_iterator<SListElement_0092b290>&, const _List_iterator<SListElement_0092b290>&, const input_iterator_tag&);
+\ No newline at end of file
++// std::distance<std::list<CThingGameObject*>::const_iterator>(first, last) -- the call of std::__distance, expanded
++// Leaf: ??$distance@U?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@@std@@YAHABU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@0@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0092B290, 26 bytes, cdecl; no caller and no stored address in Fable.exe.
++// Name: descriptive (no PDB has STLport); list and place as in the unit.
++//   __distance 0x0092B270 has the same bytes; VC7.1 writes __distance first, then distance.
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x0092B2B0; it has no code of its own.
++#include "../src/compiled/00/92/global_FUN0092b2b0_0092b2b0.cpp"
+diff --git a/rebuild/src/compiled/00/92/global_FUN0092b2b0_0092b2b0.cpp b/rebuild/src/compiled/00/92/global_FUN0092b2b0_0092b2b0.cpp
+--- a/rebuild/src/compiled/00/92/global_FUN0092b2b0_0092b2b0.cpp
++++ b/rebuild/src/compiled/00/92/global_FUN0092b2b0_0092b2b0.cpp
+@@ -1,50 +1,15 @@
+-// _global::FUN_0092b2b0() -- STLport list size(): count the nodes from begin() to end()
+-// Leaf: size
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0092B2B0, 24 bytes, `ret`: the sentinel into edx, its next node into ecx, then
+-//   the counting walk (`mov ecx,[ecx] ; inc eax ; cmp ecx,edx ; jne`, loop head aligned with `lea ebx,[ebx]`).
+-//   Unreferenced out-of-line copy of `size() const { return distance(begin(), end()); }`.
+-struct _List_node_base {
+-    _List_node_base* _M_next;                    // +0x00
+-    _List_node_base* _M_prev;                    // +0x04
+-};
+-
+-struct SListElement_0092b2b0;                       // the (unidentified) element type
+-
+-template <class _Tp>
+-struct _List_iterator {                          // STLport list iterator: one node pointer
+-    _List_node_base* _M_node;
+-    _List_iterator(_List_node_base* node) : _M_node(node) { }
+-    _List_iterator(const _List_iterator& other) : _M_node(other._M_node) { }
+-    bool operator!=(const _List_iterator& other) const { return _M_node != other._M_node; }
+-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
+-};
+-
+-struct input_iterator_tag { };
+-
+-template <class _InputIterator>
+-inline long __distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
+-{
+-    long __n = 0;
+-    _InputIterator __it(__first);
+-    while (__it != __last) {
+-        ++__it;
+-        ++__n;
+-    }
+-    return __n;
+-}
+-
+-template <class _Tp>
+-struct list {
+-    _List_node_base* _M_node;                    // +0x00 the sentinel
+-    _List_iterator<_Tp> begin() const { return _List_iterator<_Tp>(_M_node->_M_next); }
+-    _List_iterator<_Tp> end() const { return _List_iterator<_Tp>(_M_node); }
+-    long size() const;
+-};
+-
+-template <class _Tp>
+-long list<_Tp>::size() const
+-{
+-    return __distance(begin(), end(), input_iterator_tag());
+-}
+-
+-template struct list<SListElement_0092b2b0>;
+\ No newline at end of file
++// std::list<CThingGameObject*>::size() const -- STLport stl/_list.h: the distance from begin() to end(), counted node by node
++// Leaf: ?size@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBEIXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0092B2B0, 24 bytes, thiscall; no caller and no stored address in Fable.exe.
++// Name: FableWin.pdb has size() of this list in ai_state_group_apprentice_hero.obj; the function stands behind CAIStateGroup_ApprenticeHero::Update 0x0092B110 of the same object.
++// Unit: the inline functions that this one uses, in the order in which VC7.1 writes them, which is the order of their addresses. Thin rows of this file: the constructor of the const_iterator
++//   0x0092B230, its ++ 0x0092B240, begin() const 0x0092B250, end() const 0x0092B260, std::__distance 0x0092B270, std::distance 0x0092B290. Here all of them are expanded.
++// The element had a made-up type with the address in its name before, another one in each of the seven rows.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
++#define FABLE_RETAIL_STLP_LIST_NODE_CTOR
++#include "stlport/fable_containers.h"
++class CThingGameObject;
++
++typedef std::list<CThingGameObject*> TGameObjectList;
++template size_t TGameObjectList::size() const;
+diff --git a/rebuild/src/compiled/00/ad/stdRbtreenodebase_Sminimum_00ad01f0.cpp b/rebuild/src/compiled/00/ad/stdRbtreenodebase_Sminimum_00ad01f0.cpp
+--- a/rebuild/src/compiled/00/ad/stdRbtreenodebase_Sminimum_00ad01f0.cpp
++++ b/rebuild/src/compiled/00/ad/stdRbtreenodebase_Sminimum_00ad01f0.cpp
+@@ -1,28 +1,13 @@
+-// std::_Rb_tree_node_base::_S_minimum(_Rb_tree_node_base* __x) -- STLport 4.6: walk _M_left links down to the leftmost node of a red-black subtree
+-// Leaf: ?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00AD01F0, 26 bytes, static __cdecl (_STLP_CALL), no callers (an out-of-line COMDAT
+-//   copy the linker kept; every other use is inlined).
+-// Identity: the body is STLport 4.6 stl/_tree.h `_S_minimum` verbatim -- one stack argument, follows +0x08 (_M_left of
+-//   _Rb_tree_node_base: _M_color +0, _M_parent +4, _M_left +8, _M_right +0xC) until null, returns the node. Name is
+-//   probable: the Ego_r/FableWin PDBs were built against Dinkumware, so no PDB symbol names STLport internals, and the
+-//   same bytes would come from any leftmost-walk over that layout. Model copied from the landed 0x0083B170 _Rb_tree text.
+-namespace std {
++// std::_Rb_tree<unsigned long, pair<const unsigned long, float>, ...>::_S_minimum(_Rb_tree_node*) -- STLport stl/_tree.h: the leftmost node, by the function of the node base, expanded
++// Leaf: ?_S_minimum@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@KAPAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@2@PAU32@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AD01F0, 26 bytes, cdecl; no caller and no stored address in Fable.exe.
++// Name: descriptive (no PDB has STLport). Fable.exe has 26 functions with these bytes, each with the _S_maximum of the same tree behind it; the one of the node base itself is 0x0041C7E0.
++//   Three stand in lib_3d_quadric_optimiser_internals.obj: 0x00ACF450, 0x00AD01F0, 0x00AD0250. That object has three copy constructors of trees that use them: set<unsigned long> 0x00AD3A10,
++//   map<unsigned long, float> 0x00AD4210 and map<unsigned long, CContractionReference> 0x00AD5920. VC7.1 writes both groups in the same order, so the three are paired by order only.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_SMINIMUM
++#include "stlport/fable_map.h"
+ 
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;
+-    _Base_ptr   _M_parent;
+-    _Base_ptr   _M_left;
+-    _Base_ptr   _M_right;
+-    static _Base_ptr __cdecl _S_minimum(_Base_ptr __x);
+-    static _Base_ptr __cdecl _S_maximum(_Base_ptr __x) { while (__x->_M_right != 0) __x = __x->_M_right; return __x; }
+-};
+-
+-_Rb_tree_node_base* __cdecl _Rb_tree_node_base::_S_minimum(_Base_ptr __x)
+-{
+-    while (__x->_M_left != 0) __x = __x->_M_left;
+-    return __x;
+-}
+-
+-}   // namespace std
+\ No newline at end of file
++typedef std::pair<const unsigned long, float> TGroupWeight;   // an element of COptimisedVertex::Groups
++typedef std::_Rb_tree<unsigned long, TGroupWeight, std::_Select1st<TGroupWeight>, std::less<unsigned long>, std::allocator<TGroupWeight> > TGroupTree;
++template std::_Rb_tree_node<TGroupWeight>* TGroupTree::_S_minimum(std::_Rb_tree_node<TGroupWeight>*);
+diff --git a/rebuild/tests/00/41/CMemoryAllocatorVariableSize_GetNoAllocatedAreas_0041c7e0_test.cpp b/rebuild/tests/00/41/CMemoryAllocatorVariableSize_GetNoAllocatedAreas_0041c7e0_test.cpp
+--- a/rebuild/tests/00/41/CMemoryAllocatorVariableSize_GetNoAllocatedAreas_0041c7e0_test.cpp
++++ b/rebuild/tests/00/41/CMemoryAllocatorVariableSize_GetNoAllocatedAreas_0041c7e0_test.cpp
+@@ -1,12 +1,23 @@
+-// Behaviour test for 0x0041C7E0 std::_Rb_tree_node_base::_S_minimum.
++// Behaviour test of 0x0041C7E0, std::_Rb_tree_node_base::_S_minimum, run on the row's own object.
++// Expected from the code of Fable.exe: the links at +0x08 are followed until one is null; that node is returned, the given one when it has no left node. The tree stays. The links at +0x04
++// and +0x0C are not used.
+ #include <cstdio>
+-struct Node { bool color; Node* parent; Node* left; Node* right;
+-    static Node* Minimum(Node* x) { while (x->left != 0) x = x->left; return x; } };
++#include <cstring>
++#include <setjmp.h>
++struct Node { bool Black; Node* Parent; Node* Left; Node* Right; };
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static Node g_nodes[6]; static int g_fails;
++static void Check(bool good, const char* what, int run) { if (!good) { ++g_fails; printf("%s, run %d\n", what, run); } }
++extern "C" Node* __cdecl Function(Node* node);
++#pragma comment(linker, "/alternatename:_Function=?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z")
+ int main()
+ {
+-    Node a = { false, 0, 0, 0 }, b = { false, 0, 0, 0 }, c = { false, 0, 0, 0 };
+-    c.left = &b; b.left = &a; c.right = &a;
+-    if (Node::Minimum(&c) != &a || Node::Minimum(&a) != &a || Node::Minimum(&b) != &a) { std::printf("0041c7e0_TEST FAIL\n"); return 1; }
+-    std::printf("0041c7e0_TEST PASS\n");
+-    return 0;
++    for (int run = 0; run < 6; ++run) {   // 0 <- 1 <- .. <- run by left links; parent and right lead elsewhere
++        for (int i = 0; i < 6; ++i) { g_nodes[i].Black = i & 1; g_nodes[i].Parent = &g_nodes[5 - i]; g_nodes[i].Left = i ? &g_nodes[i - 1] : 0; g_nodes[i].Right = &g_nodes[(i + 3) % 6]; }
++        g_nodes[2].Left = run & 1 ? &g_nodes[1] : 0; Node saved[6]; memcpy(saved, g_nodes, sizeof saved);
++        setjmp(g_before); Node* result = Function(&g_nodes[run]); setjmp(g_after); Check(Kept(), "registers", run);
++        Check(result == &g_nodes[run >= 2 && !(run & 1) ? 2 : 0] && !memcmp(saved, g_nodes, sizeof saved), "node", run);
++    }
++    printf(g_fails ? "0041c7e0_TEST FAIL\n" : "0041c7e0_TEST PASS\n"); return g_fails ? 1 : 0;
+ }
+diff --git a/rebuild/tests/00/92/global_FUN0092b230_0092b230_test.cpp b/rebuild/tests/00/92/global_FUN0092b230_0092b230_test.cpp
+--- a/rebuild/tests/00/92/global_FUN0092b230_0092b230_test.cpp
++++ b/rebuild/tests/00/92/global_FUN0092b230_0092b230_test.cpp
+@@ -1,11 +1,22 @@
++// Behaviour test of 0x0092B230, the constructor of list<CThingGameObject*>::const_iterator, run on the row's own object.
++// Expected from the code of Fable.exe: The node goes into the iterator, also a null pointer; the iterator is returned. The node is not touched.
+ #include <cstdio>
+-// Behaviour test for 0092b230: the list iterator constructor stores the node pointer.
+-struct Node { Node* next; Node* prev; };
+-struct It { Node* node; It(Node* n) : node(n) { } };
++#include <cstring>
++#include <setjmp.h>
++struct Node { Node* Next; Node* Previous; void* Value; };
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static Node g_nodes[5]; static int g_fails;   // 0 is the head of the list; the nodes are not in the order of their addresses
++static void Make(int count) { static const int order[5] = { 0, 3, 1, 4, 2 }; for (int i = 0; i <= count; ++i) { Node* n = &g_nodes[order[i]]; n->Next = &g_nodes[order[(i + 1) % (count + 1)]]; n->Previous = &g_nodes[order[(i + count) % (count + 1)]]; n->Value = n; } }
++static void Check(bool good, const char* what, int run) { if (!good) { ++g_fails; printf("%s, run %d\n", what, run); } }
++extern "C" void* __fastcall Function(Node** self, int, Node* node);
++#pragma comment(linker, "/alternatename:@Function@12=??0?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@QAE@PAU?$_List_node@PAVCThingGameObject@@@1@@Z")
+ int main()
+ {
+-    Node n; It it(&n);
+-    if (it.node != &n) { std::printf("0092b230_TEST FAIL\n"); return 1; }
+-    std::printf("0092b230_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (int run = 0; run < 2; ++run) {
++        Make(4); Node saved[5]; memcpy(saved, g_nodes, sizeof saved); Node* words[3] = { &g_nodes[1], &g_nodes[2], &g_nodes[3] }; Node* node = run ? 0 : &g_nodes[4];
++        setjmp(g_before); void* result = Function(&words[1], 0, node); setjmp(g_after); Check(Kept(), "registers", run);
++        Check(result == &words[1] && words[1] == node && words[0] == &g_nodes[1] && words[2] == &g_nodes[3] && !memcmp(saved, g_nodes, sizeof saved), "iterator", run);
++    }
++    printf(g_fails ? "0092b230_TEST FAIL\n" : "0092b230_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/92/global_FUN0092b240_0092b240_test.cpp b/rebuild/tests/00/92/global_FUN0092b240_0092b240_test.cpp
+--- a/rebuild/tests/00/92/global_FUN0092b240_0092b240_test.cpp
++++ b/rebuild/tests/00/92/global_FUN0092b240_0092b240_test.cpp
+@@ -1,15 +1,22 @@
++// Behaviour test of 0x0092B240, ++ of list<CThingGameObject*>::const_iterator, run on the row's own object.
++// Expected from the code of Fable.exe: The iterator goes to the next node and is returned. The nodes stay.
+ #include <cstdio>
+-// Behaviour test for 0092b240: the list iterator pre-increment steps to the next node and returns *this.
+-struct Node { Node* next; Node* prev; };
+-struct It { Node* node; It& operator++() { node = node->next; return *this; } };
++#include <cstring>
++#include <setjmp.h>
++struct Node { Node* Next; Node* Previous; void* Value; };
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static Node g_nodes[5]; static int g_fails;   // 0 is the head of the list; the nodes are not in the order of their addresses
++static void Make(int count) { static const int order[5] = { 0, 3, 1, 4, 2 }; for (int i = 0; i <= count; ++i) { Node* n = &g_nodes[order[i]]; n->Next = &g_nodes[order[(i + 1) % (count + 1)]]; n->Previous = &g_nodes[order[(i + count) % (count + 1)]]; n->Value = n; } }
++static void Check(bool good, const char* what, int run) { if (!good) { ++g_fails; printf("%s, run %d\n", what, run); } }
++extern "C" void* __fastcall Function(Node** self);
++#pragma comment(linker, "/alternatename:@Function@4=??E?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@QAEAAU01@XZ")
+ int main()
+ {
+-    Node a, b; a.next = &b; b.next = &a;
+-    It it; it.node = &a;
+-    It& r = ++it;
+-    int ok = (&r == &it && it.node == &b);
+-    ++it; ok = ok && it.node == &a;
+-    if (!ok) { std::printf("0092b240_TEST FAIL\n"); return 1; }
+-    std::printf("0092b240_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (int run = 0; run < 5; ++run) {
++        Make(4); Node saved[5]; memcpy(saved, g_nodes, sizeof saved); Node* words[3] = { &g_nodes[1], &g_nodes[run], &g_nodes[3] };
++        setjmp(g_before); void* result = Function(&words[1]); setjmp(g_after); Check(Kept(), "registers", run);
++        Check(result == &words[1] && words[1] == g_nodes[run].Next && words[0] == &g_nodes[1] && words[2] == &g_nodes[3] && !memcmp(saved, g_nodes, sizeof saved), "iterator", run);
++    }
++    printf(g_fails ? "0092b240_TEST FAIL\n" : "0092b240_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/92/global_FUN0092b250_0092b250_test.cpp b/rebuild/tests/00/92/global_FUN0092b250_0092b250_test.cpp
+--- a/rebuild/tests/00/92/global_FUN0092b250_0092b250_test.cpp
++++ b/rebuild/tests/00/92/global_FUN0092b250_0092b250_test.cpp
+@@ -1,15 +1,22 @@
++// Behaviour test of 0x0092B250, list<CThingGameObject*>::begin() const, run on the row's own object.
++// Expected from the code of Fable.exe: An iterator at the first node, the one behind the head, is written to the place given on the stack, and the place is returned. For an empty list that is the head. List and nodes stay.
+ #include <cstdio>
+-// Behaviour test for 0092b250: list begin() is an iterator on the sentinel's next node.
+-struct Node { Node* next; Node* prev; };
+-struct It { Node* node; It(Node* n) : node(n) { } };
+-struct List { Node* node; It begin() { return It(node->next); } };
++#include <cstring>
++#include <setjmp.h>
++struct Node { Node* Next; Node* Previous; void* Value; };
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static Node g_nodes[5]; static int g_fails;   // 0 is the head of the list; the nodes are not in the order of their addresses
++static void Make(int count) { static const int order[5] = { 0, 3, 1, 4, 2 }; for (int i = 0; i <= count; ++i) { Node* n = &g_nodes[order[i]]; n->Next = &g_nodes[order[(i + 1) % (count + 1)]]; n->Previous = &g_nodes[order[(i + count) % (count + 1)]]; n->Value = n; } }
++static void Check(bool good, const char* what, int run) { if (!good) { ++g_fails; printf("%s, run %d\n", what, run); } }
++extern "C" void* __fastcall Function(Node** list, int, Node** place);
++#pragma comment(linker, "/alternatename:@Function@12=?begin@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBE?AU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@2@XZ")
+ int main()
+ {
+-    Node s, a; s.next = &a; a.next = &s;
+-    List l; l.node = &s;
+-    int ok = (l.begin().node == &a);
+-    s.next = &s; ok = ok && l.begin().node == &s;
+-    if (!ok) { std::printf("0092b250_TEST FAIL\n"); return 1; }
+-    std::printf("0092b250_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (int run = 0; run < 5; ++run) {
++        Make(run); Node saved[5]; memcpy(saved, g_nodes, sizeof saved); Node* list = &g_nodes[0]; Node* words[3] = { &g_nodes[1], &g_nodes[2], &g_nodes[3] };
++        setjmp(g_before); void* result = Function(&list, 0, &words[1]); setjmp(g_after); Check(Kept(), "registers", run);
++        Check(result == &words[1] && words[1] == g_nodes[0].Next && list == &g_nodes[0] && words[0] == &g_nodes[1] && words[2] == &g_nodes[3] && !memcmp(saved, g_nodes, sizeof saved), "iterator", run);
++    }
++    printf(g_fails ? "0092b250_TEST FAIL\n" : "0092b250_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/92/global_FUN0092b260_0092b260_test.cpp b/rebuild/tests/00/92/global_FUN0092b260_0092b260_test.cpp
+--- a/rebuild/tests/00/92/global_FUN0092b260_0092b260_test.cpp
++++ b/rebuild/tests/00/92/global_FUN0092b260_0092b260_test.cpp
+@@ -1,13 +1,22 @@
++// Behaviour test of 0x0092B260, list<CThingGameObject*>::end() const, run on the row's own object.
++// Expected from the code of Fable.exe: An iterator at the head node is written to the place given on the stack, and the place is returned. For an empty list that is the head. List and nodes stay.
+ #include <cstdio>
+-// Behaviour test for 0092b260: list end() is an iterator on the sentinel itself.
+-struct Node { Node* next; Node* prev; };
+-struct It { Node* node; It(Node* n) : node(n) { } };
+-struct List { Node* node; It end() { return It(node); } };
++#include <cstring>
++#include <setjmp.h>
++struct Node { Node* Next; Node* Previous; void* Value; };
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static Node g_nodes[5]; static int g_fails;   // 0 is the head of the list; the nodes are not in the order of their addresses
++static void Make(int count) { static const int order[5] = { 0, 3, 1, 4, 2 }; for (int i = 0; i <= count; ++i) { Node* n = &g_nodes[order[i]]; n->Next = &g_nodes[order[(i + 1) % (count + 1)]]; n->Previous = &g_nodes[order[(i + count) % (count + 1)]]; n->Value = n; } }
++static void Check(bool good, const char* what, int run) { if (!good) { ++g_fails; printf("%s, run %d\n", what, run); } }
++extern "C" void* __fastcall Function(Node** list, int, Node** place);
++#pragma comment(linker, "/alternatename:@Function@12=?end@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBE?AU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@2@XZ")
+ int main()
+ {
+-    Node s, a; s.next = &a; a.next = &s;
+-    List l; l.node = &s;
+-    if (l.end().node != &s) { std::printf("0092b260_TEST FAIL\n"); return 1; }
+-    std::printf("0092b260_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (int run = 0; run < 5; ++run) {
++        Make(run); Node saved[5]; memcpy(saved, g_nodes, sizeof saved); Node* list = &g_nodes[0]; Node* words[3] = { &g_nodes[1], &g_nodes[2], &g_nodes[3] };
++        setjmp(g_before); void* result = Function(&list, 0, &words[1]); setjmp(g_after); Check(Kept(), "registers", run);
++        Check(result == &words[1] && words[1] == &g_nodes[0] && list == &g_nodes[0] && words[0] == &g_nodes[1] && words[2] == &g_nodes[3] && !memcmp(saved, g_nodes, sizeof saved), "iterator", run);
++    }
++    printf(g_fails ? "0092b260_TEST FAIL\n" : "0092b260_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/92/global_FUN0092b270_0092b270_test.cpp b/rebuild/tests/00/92/global_FUN0092b270_0092b270_test.cpp
+--- a/rebuild/tests/00/92/global_FUN0092b270_0092b270_test.cpp
++++ b/rebuild/tests/00/92/global_FUN0092b270_0092b270_test.cpp
+@@ -1,14 +1,22 @@
++// Behaviour test of 0x0092B270, std::__distance of two list<CThingGameObject*>::const_iterator, run on the row's own object.
++// Expected from the code of Fable.exe: The number of steps from the first iterator to the last; 0 when they are the same node. Iterators and nodes stay. The tag is not read.
+ #include <cstdio>
+-// Behaviour test for 0092b270: __distance counts the steps between two list iterators.
+-struct Node { Node* next; Node* prev; };
+-struct It { Node* node; It(Node* n) : node(n) { }
+-    bool operator!=(const It& o) const { return node != o.node; } It& operator++() { node = node->next; return *this; } };
+-long Distance(const It& first, const It& last) { long n = 0; It it(first); while (it != last) { ++it; ++n; } return n; }
++#include <cstring>
++#include <setjmp.h>
++struct Node { Node* Next; Node* Previous; void* Value; };
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static Node g_nodes[5]; static int g_fails;   // 0 is the head of the list; the nodes are not in the order of their addresses
++static void Make(int count) { static const int order[5] = { 0, 3, 1, 4, 2 }; for (int i = 0; i <= count; ++i) { Node* n = &g_nodes[order[i]]; n->Next = &g_nodes[order[(i + 1) % (count + 1)]]; n->Previous = &g_nodes[order[(i + count) % (count + 1)]]; n->Value = n; } }
++static void Check(bool good, const char* what, int run) { if (!good) { ++g_fails; printf("%s, run %d\n", what, run); } }
++extern "C" int __cdecl Function(Node* const* first, Node* const* last, const void* tag);
++#pragma comment(linker, "/alternatename:_Function=??$__distance@U?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@@std@@YAHABU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@0@0ABUinput_iterator_tag@0@@Z")
+ int main()
+ {
+-    Node s, a, b, c; s.next = &a; a.next = &b; b.next = &c; c.next = &s;
+-    int ok = (Distance(It(&a), It(&s)) == 3 && Distance(It(&s), It(&s)) == 0 && Distance(It(&b), It(&c)) == 1);
+-    if (!ok) { std::printf("0092b270_TEST FAIL\n"); return 1; }
+-    std::printf("0092b270_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (int run = 0; run < 25; ++run) {
++        Make(4); Node saved[5]; memcpy(saved, g_nodes, sizeof saved); Node* first = &g_nodes[run % 5]; Node* last = &g_nodes[run / 5]; Node* was[2] = { first, last }; int steps = 0; for (Node* n = first; n != last; n = n->Next) ++steps;
++        setjmp(g_before); int result = Function(&first, &last, (void*)1); setjmp(g_after); Check(Kept(), "registers", run);
++        Check(result == steps && first == was[0] && last == was[1] && !memcmp(saved, g_nodes, sizeof saved), "steps", run);
++    }
++    printf(g_fails ? "0092b270_TEST FAIL\n" : "0092b270_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/92/global_FUN0092b290_0092b290_test.cpp b/rebuild/tests/00/92/global_FUN0092b290_0092b290_test.cpp
+--- a/rebuild/tests/00/92/global_FUN0092b290_0092b290_test.cpp
++++ b/rebuild/tests/00/92/global_FUN0092b290_0092b290_test.cpp
+@@ -1,14 +1,22 @@
++// Behaviour test of 0x0092B290, std::distance of two list<CThingGameObject*>::const_iterator, run on the row's own object.
++// Expected from the code of Fable.exe: The number of steps from the first iterator to the last; 0 when they are the same node. Iterators and nodes stay.
+ #include <cstdio>
+-// Behaviour test for 0092b290: __distance counts the steps between two list iterators.
+-struct Node { Node* next; Node* prev; };
+-struct It { Node* node; It(Node* n) : node(n) { }
+-    bool operator!=(const It& o) const { return node != o.node; } It& operator++() { node = node->next; return *this; } };
+-long Distance(const It& first, const It& last) { long n = 0; It it(first); while (it != last) { ++it; ++n; } return n; }
++#include <cstring>
++#include <setjmp.h>
++struct Node { Node* Next; Node* Previous; void* Value; };
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static Node g_nodes[5]; static int g_fails;   // 0 is the head of the list; the nodes are not in the order of their addresses
++static void Make(int count) { static const int order[5] = { 0, 3, 1, 4, 2 }; for (int i = 0; i <= count; ++i) { Node* n = &g_nodes[order[i]]; n->Next = &g_nodes[order[(i + 1) % (count + 1)]]; n->Previous = &g_nodes[order[(i + count) % (count + 1)]]; n->Value = n; } }
++static void Check(bool good, const char* what, int run) { if (!good) { ++g_fails; printf("%s, run %d\n", what, run); } }
++extern "C" int __cdecl Function(Node* const* first, Node* const* last);
++#pragma comment(linker, "/alternatename:_Function=??$distance@U?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@std@@@std@@YAHABU?$_List_iterator@PAVCThingGameObject@@U?$_Const_traits@PAVCThingGameObject@@@std@@@0@0@Z")
+ int main()
+ {
+-    Node s, a, b, c; s.next = &a; a.next = &b; b.next = &c; c.next = &s;
+-    int ok = (Distance(It(&a), It(&s)) == 3 && Distance(It(&s), It(&s)) == 0 && Distance(It(&b), It(&c)) == 1);
+-    if (!ok) { std::printf("0092b290_TEST FAIL\n"); return 1; }
+-    std::printf("0092b290_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (int run = 0; run < 25; ++run) {
++        Make(4); Node saved[5]; memcpy(saved, g_nodes, sizeof saved); Node* first = &g_nodes[run % 5]; Node* last = &g_nodes[run / 5]; Node* was[2] = { first, last }; int steps = 0; for (Node* n = first; n != last; n = n->Next) ++steps;
++        setjmp(g_before); int result = Function(&first, &last); setjmp(g_after); Check(Kept(), "registers", run);
++        Check(result == steps && first == was[0] && last == was[1] && !memcmp(saved, g_nodes, sizeof saved), "steps", run);
++    }
++    printf(g_fails ? "0092b290_TEST FAIL\n" : "0092b290_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/92/global_FUN0092b2b0_0092b2b0_test.cpp b/rebuild/tests/00/92/global_FUN0092b2b0_0092b2b0_test.cpp
+--- a/rebuild/tests/00/92/global_FUN0092b2b0_0092b2b0_test.cpp
++++ b/rebuild/tests/00/92/global_FUN0092b2b0_0092b2b0_test.cpp
+@@ -1,15 +1,22 @@
++// Behaviour test of 0x0092B2B0, list<CThingGameObject*>::size() const, run on the row's own object.
++// Expected from the code of Fable.exe: The number of nodes without the head; 0 for an empty list. List and nodes stay.
+ #include <cstdio>
+-// Behaviour test for 0092b2b0: list size() counts the nodes from begin() (sentinel->next) to end() (the sentinel).
+-struct Node { Node* next; Node* prev; };
+-struct List { Node* node; long size() const { long n = 0; for (Node* p = node->next; p != node; p = p->next) ++n; return n; } };
++#include <cstring>
++#include <setjmp.h>
++struct Node { Node* Next; Node* Previous; void* Value; };
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static Node g_nodes[5]; static int g_fails;   // 0 is the head of the list; the nodes are not in the order of their addresses
++static void Make(int count) { static const int order[5] = { 0, 3, 1, 4, 2 }; for (int i = 0; i <= count; ++i) { Node* n = &g_nodes[order[i]]; n->Next = &g_nodes[order[(i + 1) % (count + 1)]]; n->Previous = &g_nodes[order[(i + count) % (count + 1)]]; n->Value = n; } }
++static void Check(bool good, const char* what, int run) { if (!good) { ++g_fails; printf("%s, run %d\n", what, run); } }
++extern "C" unsigned int __fastcall Function(Node** list);
++#pragma comment(linker, "/alternatename:@Function@4=?size@?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QBEIXZ")
+ int main()
+ {
+-    Node s; s.next = &s;
+-    List l; l.node = &s;
+-    int ok = (l.size() == 0);
+-    Node a, b; s.next = &a; a.next = &b; b.next = &s;
+-    ok = ok && l.size() == 2;
+-    if (!ok) { std::printf("0092b2b0_TEST FAIL\n"); return 1; }
+-    std::printf("0092b2b0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (int run = 0; run < 5; ++run) {
++        Make(run); Node saved[5]; memcpy(saved, g_nodes, sizeof saved); Node* list = &g_nodes[0];
++        setjmp(g_before); unsigned int result = Function(&list); setjmp(g_after); Check(Kept(), "registers", run);
++        Check(result == (unsigned int)run && list == &g_nodes[0] && !memcmp(saved, g_nodes, sizeof saved), "size", run);
++    }
++    printf(g_fails ? "0092b2b0_TEST FAIL\n" : "0092b2b0_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/ad/stdRbtreenodebase_Sminimum_00ad01f0_test.cpp b/rebuild/tests/00/ad/stdRbtreenodebase_Sminimum_00ad01f0_test.cpp
+--- a/rebuild/tests/00/ad/stdRbtreenodebase_Sminimum_00ad01f0_test.cpp
++++ b/rebuild/tests/00/ad/stdRbtreenodebase_Sminimum_00ad01f0_test.cpp
+@@ -1,13 +1,23 @@
+-// Behaviour test for 0x00AD01F0 std::_Rb_tree_node_base::_S_minimum -- the leftmost node of a subtree
++// Behaviour test of 0x00AD01F0, _S_minimum of the tree of map<unsigned long, float>, run on the row's own object.
++// Expected from the code of Fable.exe: the links at +0x08 are followed until one is null; that node is returned, the given one when it has no left node. The tree stays. The links at +0x04
++// and +0x0C are not used.
+ #include <cstdio>
+-struct Node { bool color; Node* parent; Node* left; Node* right; };
+-static Node* S_minimum(Node* x) { while (x->left != 0) x = x->left; return x; }
++#include <cstring>
++#include <setjmp.h>
++struct Node { bool Black; Node* Parent; Node* Left; Node* Right; };
++static jmp_buf g_before, g_after;
++static bool Kept() { return !memcmp(g_before, g_after, 20); }   // ebp, ebx, edi, esi and esp of the caller
++static Node g_nodes[6]; static int g_fails;
++static void Check(bool good, const char* what, int run) { if (!good) { ++g_fails; printf("%s, run %d\n", what, run); } }
++extern "C" Node* __cdecl Function(Node* node);
++#pragma comment(linker, "/alternatename:_Function=?_S_minimum@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@KAPAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@2@PAU32@@Z")
+ int main()
+ {
+-    Node n[4];
+-    for (int i = 0; i < 4; ++i) { n[i].color = false; n[i].parent = n[i].left = n[i].right = 0; }
+-    n[0].left = &n[1]; n[1].left = &n[2]; n[2].right = &n[3];
+-    if (S_minimum(&n[0]) != &n[2] || S_minimum(&n[3]) != &n[3]) { std::printf("00ad01f0_TEST FAIL\n"); return 1; }
+-    std::printf("00ad01f0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (int run = 0; run < 6; ++run) {   // 0 <- 1 <- .. <- run by left links; parent and right lead elsewhere
++        for (int i = 0; i < 6; ++i) { g_nodes[i].Black = i & 1; g_nodes[i].Parent = &g_nodes[5 - i]; g_nodes[i].Left = i ? &g_nodes[i - 1] : 0; g_nodes[i].Right = &g_nodes[(i + 3) % 6]; }
++        g_nodes[2].Left = run & 1 ? &g_nodes[1] : 0; Node saved[6]; memcpy(saved, g_nodes, sizeof saved);
++        setjmp(g_before); Node* result = Function(&g_nodes[run]); setjmp(g_after); Check(Kept(), "registers", run);
++        Check(result == &g_nodes[run >= 2 && !(run & 1) ? 2 : 0] && !memcmp(saved, g_nodes, sizeof saved), "node", run);
++    }
++    printf(g_fails ? "00ad01f0_TEST FAIL\n" : "00ad01f0_TEST PASS\n"); return g_fails ? 1 : 0;
++}

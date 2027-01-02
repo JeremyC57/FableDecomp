@@ -1,0 +1,10 @@
+0041c7e0   MATCH            PASS   _S_minimum
+0092b240   MATCH            PASS   FUN_0092b240
+0092b260   MATCH            PASS   FUN_0092b260
+0092b290   MATCH            PASS   FUN_0092b290
+00ad01f0   MATCH            PASS   _S_minimum
+0092b230   MATCH            PASS   FUN_0092b230
+0092b250   MATCH            PASS   FUN_0092b250
+0092b270   MATCH            PASS   FUN_0092b270
+0092b2b0   MATCH            PASS   FUN_0092b2b0
+strict leaf + headers: 9 / 9 MATCH or RELOCATION_MATCH with PASS
