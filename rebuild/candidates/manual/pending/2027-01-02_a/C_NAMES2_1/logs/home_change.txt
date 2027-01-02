@@ -1,0 +1,8 @@
+SELECTION_CHANGE 0041c0e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??4CGraphicFrame@@QAEABV0@ABV0@@Z
+SELECTION_CHANGE 0041c150 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?ReleaseData@CGraphicFrame@@AAEXXZ
+SELECTION_CHANGE 00b2eec0 NODUPLICATES -> ANY NOT STATED (template) ??$_Destroy@VCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@@Z
+SELECTION_CHANGE 007f3de0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CLinearSpline@NBBBMaths@@QAE@XZ
+SELECTION_CHANGE 0090ba20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1DatagrammPacket@LHNetworkLib@@QAE@XZ
+SELECTION_CHANGE 009a0880 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetString@CCharString@@IAEXPBDJ@Z
+SELECTION_CHANGE summary: 21 rows measured, 15 unchanged, 6 changed, 0 not measured
+rc 0 rows 21

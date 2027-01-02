@@ -1,0 +1,38 @@
+0041ac20   RELOCATION_MATCH PASS   GetDataFromDef
+0041c0e0   RELOCATION_MATCH PASS   operator=
+0041c700   RELOCATION_MATCH PASS   ~CGraphicFrame
+0042fc66   MATCH            PASS   CIVCountedPointer_Attach_0042fc66
+006a2ba0   WARN STANDIN_LEAF ??$?0VCThing@@@?$CIntelligentPointer@VCThing@@@@QAE@AAV0@@Z (catalog CIntelligentPointer<CThing>::CIntelligentPointer; names another function)
+006a2ba0   RELOCATION_MATCH PASS   CIntelligentPointer
+007f3de0   WARN STANDIN_LEAF ??1CLinearSpline@NBBBMaths@@QAE@XZ (catalog CDualArrayRecord::~CDualArrayRecord; names another function)
+007f3de0   RELOCATION_MATCH PASS   ~CDualArrayRecord
+009a0880   WARN STANDIN_LEAF ?SetString@CCharString@@IAEXPBDJ@Z (catalog CCharString::SetAsSubString; names another function)
+009a0880   RELOCATION_MATCH PASS   SetAsSubString
+00a2d050   WARN STANDIN_LEAF ??0CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ (catalog std::set<CCharString,std::less<CCharString>,std::allocator<CCharString> >::set; names another function)
+00a2d050   RELOCATION_MATCH PASS   set
+00b2eec0   RELOCATION_MATCH PASS   UnInitialise_00b2eec0
+00cbeeb0   RELOCATION_MATCH PASS   ResetGlobalScriptDef
+0041c090   RELOCATION_MATCH PASS   Release
+0041c150   WARN STANDIN_LEAF ?ReleaseData@CGraphicFrame@@AAEXXZ (catalog CGraphicFrame::UnInitialise; names another function)
+0041c150   RELOCATION_MATCH PASS   UnInitialise
+0042ebb6   RELOCATION_MATCH PASS   Shutdown
+00655230   MATCH            PASS   CIVCountedPointer_Attach_00655230
+006d4d10   WARN STANDIN_LEAF ??$?0VCThingAICreature@@@?$CIntelligentPointer@VCThingAICreature@@@@QAE@AAV0@@Z (catalog CIntelligentPointer<CThingAICreature>::CIntelligentPointer; names another function)
+006d4d10   RELOCATION_MATCH PASS   CIntelligentPointer
+0090ba20   WARN STANDIN_LEAF ??1DatagrammPacket@LHNetworkLib@@QAE@XZ (catalog CDualArrayRecord::~CDualArrayRecord; names another function)
+0090ba20   RELOCATION_MATCH PASS   ~CDualArrayRecord
+009ff8d0   RELOCATION_MATCH PASS   GetFrame
+00a4ab10   WARN STANDIN_LEAF ?push_back@?$CArray@VCLipSyncPhoneme@@@@QAEXABVCLipSyncPhoneme@@@Z (catalog std::vector<CLipSyncPhoneme>::push_back; names another function)
+00a4ab10   RELOCATION_MATCH PASS   push_back
+00c46ed0   WARN STANDIN_LEAF ?ToC2DVectorI@C2DVector@@QBE?AUC2DVectorI@@XZ (catalog C2DVector::ToC2DCoordI; names another function)
+00c46ed0   RELOCATION_MATCH PASS   ToC2DCoordI
+00cd23da   MATCH            PASS   CIVCountedPointer_Attach_00cd23da
+0041c260   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+0041c260   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+0041c260   WARN SHARED_HEADER_AVAILABLE CGraphicFrame (engine/CGraphicFrame.h)
+0041c260   WARN SHARED_HEADER_AVAILABLE CManagedTexture (engine/CManagedTexture.h)
+0041c260   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+0041c260   WARN SHARED_HEADER_AVAILABLE CGraphicInfo (engine/CGraphicInfo.h)
+0041c260   WARN SHARED_HEADER_AVAILABLE CGraphicInfoFrame (engine/CGraphicInfoFrame.h)
+0041c260   RELOCATION_MATCH PASS   GetFrame
+strict leaf + headers: 21 / 21 MATCH or RELOCATION_MATCH with PASS

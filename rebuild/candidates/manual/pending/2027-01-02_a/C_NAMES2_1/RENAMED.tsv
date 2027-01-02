@@ -1,0 +1,15 @@
+old_symbol	target
+??4CGraphicFrame@@QAEAAV0@ABV0@@Z	0041c0e0
+?UnInitialise@CGraphicFrame@@QAEXXZ	0041c150
+?Attach@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z	0042fc66
+?Attach@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z	00655230
+??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	006a2ba0
+??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z	006d4d10
+??1CDualArrayRecord@@QAE@XZ	007f3de0
+??1CDualArrayRecord@@QAE@XZ	0090ba20
+?SetAsSubString@CCharString@@QAEXPBDJ@Z	009a0880
+??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	00a2d050
+?push_back@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAEXABVCLipSyncPhoneme@@@Z	00a4ab10
+?UnInitialise_00b2eec0@CGraphicFrame@@QAEXXZ	00b2eec0
+?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ	00c46ed0
+?Attach@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z	00cd23da

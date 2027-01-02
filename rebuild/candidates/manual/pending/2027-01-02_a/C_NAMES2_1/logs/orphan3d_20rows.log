@@ -1,0 +1,19 @@
+table lines 14 to apply; 0 adds already in the table
+{'add': 14} misses 0
+self_symbols lines added 1 replaced (in-place rows) 13
+descriptive lines added/replaced 2 (already present 0 )
+orphan_check rc 1
+  ??4CGraphicFrame@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Attach@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnInitialise_00b2eec0@CGraphicFrame@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+symbol	row	use	verdict
+??4CGraphicFrame@@QAEAAV0@ABV0@@Z	0041c260	defines	ORPHAN
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13086 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 1106 landed candidate objects
+orphan check: preprocessor cache 1280 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1106 hits (174 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1CDualArrayRecord@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CGraphicFrame@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Attach@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnInitialise_00b2eec0@CGraphicFrame@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

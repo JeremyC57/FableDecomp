@@ -1,0 +1,117 @@
+0x00B2D330: what was tried to make its copy of GetFrame equal to 0x0041C260 without a change of its own function (the base is the row on the shared headers; each block names the changed lines)
+== g5a
+>         const CCompositeBlendDesc& blend = morph.Blends[i];
+>         const CGraphicInfoFrame* layer_frame = GetGraphicInfo(blend.TextureIndex);
+== g5b
+>         long index = morph.Blends[i].TextureIndex;
+>         const CGraphicInfoFrame* layer_frame = GetGraphicInfo(index);
+== g5c
+>         const CGraphicInfoFrame* layer_frame = GetGraphicInfo(surface_cache.GetCurrentMorph().Blends[i].TextureIndex);
+== g5d
+>         const CGraphicInfoFrame* layer_frame = GetGraphicInfo((&morph.Blends[i])->TextureIndex);
+== g5e
+>         const CGraphicInfoFrame* layer_frame = GetGraphicInfo((*(morph.Blends.begin() + i)).TextureIndex);
+== g5f
+> #define FABLE_RETAIL_CGRAPHICINFOFRAME_ISALPHA
+== g6b
+== g6d
+>     for (long i = 0; i < (long)layer_count; ++i) {
+== g6e
+>     unsigned long i;
+>     for (i = 0; i < layer_count; ++i) {
+== g6f
+>         CGraphicFrame& frame = frames[i];
+>         if (!layer_frame->GetFrame(frame, mipmap_level, 0x19))
+== g6g
+>     const unsigned long layer_count = morph.Blends.size();
+== g6h
+> #define FABLE_RETAIL_CGRAPHICINFOFRAME_TOUCHFRAME
+== g7a
+> #define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME_EARLYRETURN
+== g7b
+> #define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME_EARLYRETURN
+> #define FABLE_RETAIL_CFRAMEDATA_ISLOADING
+== g7c
+>         const CCompositeBlendDesc* blends = &morph.Blends[0];
+>         const CGraphicInfoFrame* layer_frame = GetGraphicInfo(blends[i].TextureIndex);
+== g7d
+>         const CCompositeBlendDesc* blend = &morph.Blends[i];
+>         const CGraphicInfoFrame* layer_frame = GetGraphicInfo(blend->TextureIndex);
+== g7e
+>         const CGraphicInfoFrame* layer_frame = GetGraphicInfo((i + morph.Blends.begin())->TextureIndex);
+== g7f
+>         const CGraphicInfoFrame* layer_frame = GetGraphicInfo((morph.Blends.begin()[i]).TextureIndex);
+== g7g
+>     CGraphicInfoFrame const* const info_frame = NEngineInternal::GPResourceManager->GetGraphicBank((EGraphicBankNo)0)
+== g7h
+> #define FABLE_RETAIL_CGRAPHICDATABANK_GETPIXELFORMAT
+== g7i
+> #define FABLE_RETAIL_CGRAPHICINFOFRAME_TOUCHFRAME
+== g8a
+>     const std::vector<CCompositeBlendDesc>& blends = morph.Blends;
+>         const CGraphicInfoFrame* layer_frame = GetGraphicInfo(blends[i].TextureIndex);
+== g8d
+>         const CGraphicInfoFrame* layer_frame = GetGraphicInfo(i[morph.Blends.begin()].TextureIndex);
+== g8e
+>         const CGraphicInfoFrame* const layer_frame = GetGraphicInfo(morph.Blends[i].TextureIndex);
+== g8f
+>         unsigned long texture = morph.Blends[i].TextureIndex;
+>         const CGraphicInfoFrame* layer_frame = GetGraphicInfo(texture);
+== g8g
+> #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
+== g8h
+> #define FABLE_RETAIL_CGRAPHICFRAME_RELEASEDATA
+== g8i
+> #define FABLE_RETAIL_CGRAPHICINFOFRAME_BEGINLOADING
+== g8j
+>         CArray<CGraphicFrame> frames(morph.Blends.size());
+>     for (unsigned long i = 0; i < morph.Blends.size(); ++i) {
+
+47 orders of its includes:
+rot_0end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_1end  [('567', ' 0041c260 EQUAL'), ('1675', ' 00b2d330 bytes')]
+rot_2top  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_2end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_3top  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_3end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_4top egal use of type 'void'
+$S/wt_gen\rebuild\include\stlport\fable_containers.h(578) : error C2059: syntax error : ')'
+ []
+rot_4end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_5top  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_5end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_6top egal use of type 'void'
+$S/wt_gen\rebuild\include\stlport\fable_containers.h(578) : error C2059: syntax error : ')'
+ []
+rot_6end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_7top  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_7end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_8top  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_8end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_9top $S/wt_gen\rebuild\include\stlport\fable_containers.h(546) : error C2501: '__destroy_aux' : missing storage-class or type specifiers
+ []
+rot_9end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_10top  [('567', ' 0041c260 EQUAL'), ('1675', ' 00b2d330 bytes')]
+rot_10end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_11top  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_11end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_12top $S/wt_gen\rebuild\include\engine\C2DBoxI.h(85) : error C2334: unexpected token(s) preceding '{'; skipping apparent function body
+ []
+rot_12end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_13top  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_13end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_14top  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_14end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_15top  [('567', ' 0041c260 EQUAL'), ('1675', ' 00b2d330 bytes')]
+rot_15end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_16top  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_16end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_17top  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_17end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_18top  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_18end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_19top  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_19end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_20top  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_20end  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]
+rot_21top  [('567', ' 0041c260 EQUAL'), ('1723', ' 00b2d330 bytes')]

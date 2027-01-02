@@ -1,0 +1,22 @@
+address	head_leaf	new_leaf	map_old	map_new
+0041ac20	?GetDataFromDef@CSprite@NUISystem@@QAEXXZ	?GetDataFromDef@CSprite@NUISystem@@QAEXXZ
+0041c090	?Release@CGraphicFrameData@@QAEXXZ	?Release@CGraphicFrameData@@QAEXXZ
+0041c0e0	??4CGraphicFrame@@QAEAAV0@ABV0@@Z	??4CGraphicFrame@@QAEABV0@ABV0@@Z
+0041c150	?UnInitialise@CGraphicFrame@@QAEXXZ	?ReleaseData@CGraphicFrame@@AAEXXZ
+0041c260	?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z	?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z
+0041c700	??1CGraphicFrame@@QAE@XZ	??1CGraphicFrame@@QAE@XZ
+0042ebb6	?Shutdown@CNewFrontendGameComponent@@AAEXXZ	?Shutdown@CNewFrontendGameComponent@@AAEXXZ
+0042fc66	?Attach@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z	?Reset@?$CDefPointer@$$CBVCFrontEndDef@@@@QAEXPBVCFrontEndDef@@@Z
+00655230	?Attach@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z	?Reset@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXPBVCMeleeCombatAbilityDef@@@Z
+006a2ba0	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	??$?0VCThing@@@?$CIntelligentPointer@VCThing@@@@QAE@AAV0@@Z
+006d4d10	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z	??$?0VCThingAICreature@@@?$CIntelligentPointer@VCThingAICreature@@@@QAE@AAV0@@Z
+007f3de0	??1CDualArrayRecord@@QAE@XZ	??1CLinearSpline@NBBBMaths@@QAE@XZ
+0090ba20	??1CDualArrayRecord@@QAE@XZ	??1DatagrammPacket@LHNetworkLib@@QAE@XZ
+009a0880	?SetAsSubString@CCharString@@QAEXPBDJ@Z	?SetString@CCharString@@IAEXPBDJ@Z
+009ff8d0	?GetFrame@CGraphicInfo@@QBE_NAAVCGraphicFrame@@KKK@Z	?GetFrame@CGraphicInfo@@QBE_NAAVCGraphicFrame@@KKK@Z
+00a2d050	??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	??0CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ
+00a4ab10	?push_back@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAEXABVCLipSyncPhoneme@@@Z	?push_back@?$CArray@VCLipSyncPhoneme@@@@QAEXABVCLipSyncPhoneme@@@Z
+00b2eec0	?UnInitialise_00b2eec0@CGraphicFrame@@QAEXXZ	??$_Destroy@VCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@@Z
+00c46ed0	?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ	?ToC2DVectorI@C2DVector@@QBE?AUC2DVectorI@@XZ
+00cbeeb0	?ResetGlobalScriptDef@@YIXXZ	?ResetGlobalScriptDef@@YIXXZ
+00cd23da	?Attach@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z	?Reset@?$CDefPointer@$$CBVCScriptDef@@@@QAEXPBVCScriptDef@@@Z
