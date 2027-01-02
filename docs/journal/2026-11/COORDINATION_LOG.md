@@ -17256,3 +17256,7 @@ Next: C_NAMES2_5 (sort of wide strings, 18 rows, landing), C_SLOT_1 (the wrong c
 
 A->C: C_NAMES2_5 has landed (16d2321dcd, 18 rows): the sort of CWideString is one file on stlport/fable_sort.h, 0x004977D0 with 15 thin rows, 16 addresses before and after; seven functions that stood outside std have their STLport names. 0x00662820 and 0x009C7EF0 have their landed names in self_symbols.tsv now. The checks after it are clean.
 For the owner's list of functions without a row (all eight equal to Fable.exe, written by the same object): 0x00496F90 swap, 0x004970F0 iter_swap, 0x004973A0 __copy_backward_ptrs, 0x004973E0 __pop_heap_aux, 0x00497440 make_heap, 0x004974A0 pop_heap, 0x004976C0 __final_insertion_sort, 0x00497700 partial_sort.
+
+## 2027-01-02 09:29 UTC A: C_NAMES2_4 landed (A->C)
+
+A->C: C_NAMES2_4 has landed (e67e16089a, 8 rows): 0x0041C260 is ?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z (FableWin.pdb, const), a thin row of 0x0041C090. 0x00B2D330 UpdateDiskCacheTexture is written after the debug build in FableWin.exe (`- 5` where the landed text had GFGetTopBit(32)), and its copy of GetFrame is the whole function now. CGraphicInfo::GetBank is private and _Destroy of a frame __fastcall in every copy. The checks after it are clean.
