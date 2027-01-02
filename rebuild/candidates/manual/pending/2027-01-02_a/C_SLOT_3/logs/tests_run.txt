@@ -1,0 +1,79 @@
+004d87fc
+   PASS with object
+004de912
+   PASS with object
+004e28b6
+   PASS with object
+004e3e69
+   PASS with object
+006c4430
+   PASS with object
+00778860
+   PASS with object
+00787a40
+   PASS with object
+007894b7
+   PASS with object
+007894d3
+   PASS with object
+007ada80
+   PASS with object
+007af870
+   PASS with object
+007bad00
+   PASS with object
+007c9eb0
+   PASS with object
+007df2e0
+   PASS with object
+007e1180
+   PASS with object
+007e1c30
+   PASS with object
+007e25c0
+   PASS with object
+007e2710
+   PASS with object
+007e37a0
+   PASS with object
+007e7eb0
+   PASS with object
+007e8350
+   PASS with object
+008bdfc0
+   PASS with object
+00923b90
+   PASS with object
+0094b380
+   PASS with object
+0096d4b0
+   PASS with object
+009f1540
+   PASS with object
+00aa9650
+   PASS with object
+00aab110
+   PASS with object
+00aae090
+   PASS with object
+00aae2a0
+   PASS with object
+00aaee70
+   PASS with object
+00aaeeb0
+   PASS with object
+00aaeed0
+   PASS with object
+00ab0a10
+   PASS with object
+00abfb90
+   PASS with object
+00ac1900
+   PASS with object
+00b23990
+   PASS with object
+00b23d80
+   PASS with object
+00bba240
+   PASS with object
+39 {'PASS with object': 39}

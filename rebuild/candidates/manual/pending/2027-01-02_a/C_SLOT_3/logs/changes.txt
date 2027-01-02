@@ -1,0 +1,189 @@
+One instruction of the row's own function changed at a time; the row's test against the changed object (row, offset, instruction, change, result).
+
+004d87fc	3	call 8	call left out	rejected
+004d87fc	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+004d87fc	d	je 0x16	jump turned round	rejected
+004d87fc	10	call 0x15	call left out	rejected
+
+004de912	0	push 0x7c	number changed by 1	rejected
+
+004e28b6	9	call 0xe	call left out	rejected
+004e28b6	e	add edi, 0x28	number changed by 1	rejected
+004e28b6	12	lea ecx, [esi + 0x28]	place 4 further	rejected
+004e28b6	15	call 0x1a	call left out	rejected
+
+004e3e69	0	push 0x34	number changed by 1	rejected
+
+006c4430	3	lea ecx, [esi + 0x18]	place 4 further	rejected
+006c4430	6	call 0xb	call left out	rejected
+006c4430	d	call 0x12	call left out	rejected
+006c4430	12	test byte ptr [esp + 8], 1	number changed by 1	rejected
+006c4430	17	je 0x22	jump turned round	rejected
+006c4430	1a	call 0x1f	call left out	rejected
+
+00778860	3	call 8	call left out	rejected
+00778860	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00778860	d	je 0x18	jump turned round	rejected
+00778860	10	call 0x15	call left out	rejected
+
+00787a40	3	call 8	call left out	rejected
+00787a40	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00787a40	d	je 0x18	jump turned round	rejected
+00787a40	10	call 0x15	call left out	rejected
+
+007894b7	3	call 8	call left out	rejected
+007894b7	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+007894b7	d	je 0x16	jump turned round	rejected
+007894b7	10	call 0x15	call left out	rejected
+
+007894d3	3	call 8	call left out	rejected
+007894d3	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+007894d3	d	je 0x16	jump turned round	rejected
+007894d3	10	call 0x15	call left out	rejected
+
+007ada80	3	call 8	call left out	rejected
+007ada80	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+007ada80	d	je 0x18	jump turned round	rejected
+007ada80	10	call 0x15	call left out	rejected
+
+007af870	3	call 8	call left out	rejected
+007af870	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+007af870	d	je 0x18	jump turned round	rejected
+007af870	10	call 0x15	call left out	rejected
+
+007bad00	3	call 8	call left out	rejected
+007bad00	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+007bad00	d	je 0x18	jump turned round	rejected
+007bad00	10	call 0x15	call left out	rejected
+
+007c9eb0	3	lea ecx, [esi + 0x11]	place 4 further	rejected
+007c9eb0	6	call 0xb	call left out	rejected
+007c9eb0	d	call 0x12	call left out	rejected
+007c9eb0	12	test byte ptr [esp + 8], 1	number changed by 1	rejected
+007c9eb0	17	je 0x22	jump turned round	rejected
+007c9eb0	1a	call 0x1f	call left out	rejected
+
+007df2e0	3	lea ecx, [esi + 0x10]	place 4 further	rejected
+007df2e0	6	call 0xb	call left out	rejected
+007df2e0	d	call 0x12	call left out	rejected
+007df2e0	12	test byte ptr [esp + 8], 1	number changed by 1	rejected
+007df2e0	17	je 0x22	jump turned round	rejected
+007df2e0	1a	call 0x1f	call left out	rejected
+
+007e1180	3	lea ecx, [esi + 0x19]	place 4 further	rejected
+007e1180	6	call 0xb	call left out	rejected
+007e1180	d	call 0x12	call left out	rejected
+007e1180	12	test byte ptr [esp + 8], 1	number changed by 1	rejected
+007e1180	17	je 0x22	jump turned round	rejected
+007e1180	1a	call 0x1f	call left out	rejected
+
+007e1c30	3	lea ecx, [esi + 0x14]	place 4 further	rejected
+007e1c30	6	call 0xb	call left out	rejected
+007e1c30	b	lea ecx, [esi + 0x10]	place 4 further	rejected
+007e1c30	e	call 0x13	call left out	rejected
+007e1c30	15	call 0x1a	call left out	rejected
+007e1c30	1a	test byte ptr [esp + 8], 1	number changed by 1	rejected
+007e1c30	1f	je 0x2a	jump turned round	rejected
+007e1c30	22	call 0x27	call left out	rejected
+
+007e25c0	3	call 8	call left out	rejected
+007e25c0	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+007e25c0	d	je 0x18	jump turned round	rejected
+007e25c0	10	call 0x15	call left out	rejected
+
+007e2710	3	call 8	call left out	rejected
+007e2710	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+007e2710	d	je 0x18	jump turned round	rejected
+007e2710	10	call 0x15	call left out	rejected
+
+007e37a0	3	call 8	call left out	rejected
+007e37a0	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+007e37a0	d	je 0x18	jump turned round	rejected
+007e37a0	10	call 0x15	call left out	rejected
+
+007e7eb0	3	call 8	call left out	rejected
+007e7eb0	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+007e7eb0	d	je 0x18	jump turned round	rejected
+007e7eb0	10	call 0x15	call left out	rejected
+
+007e8350	3	call 8	call left out	rejected
+007e8350	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+007e8350	d	je 0x18	jump turned round	rejected
+007e8350	10	call 0x15	call left out	rejected
+
+008bdfc0	3	call 8	call left out	rejected
+008bdfc0	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+008bdfc0	d	je 0x18	jump turned round	rejected
+008bdfc0	10	call 0x15	call left out	rejected
+
+00923b90	3	call 8	call left out	rejected
+00923b90	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00923b90	d	je 0x18	jump turned round	rejected
+00923b90	10	call 0x15	call left out	rejected
+
+0094b380	3	call 8	call left out	rejected
+0094b380	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+0094b380	d	je 0x18	jump turned round	rejected
+0094b380	10	call 0x15	call left out	rejected
+
+0096d4b0	3	call 8	call left out	rejected
+0096d4b0	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+0096d4b0	d	je 0x18	jump turned round	rejected
+0096d4b0	10	call 0x15	call left out	rejected
+
+009f1540	3	call 8	call left out	rejected
+009f1540	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+009f1540	d	je 0x18	jump turned round	rejected
+009f1540	10	call 0x15	call left out	rejected
+
+00aa9650	8	call 0xd	call left out	rejected
+
+00aab110	3	call 8	call left out	rejected
+00aab110	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00aab110	d	je 0x18	jump turned round	rejected
+00aab110	10	call 0x15	call left out	rejected
+
+00aae090	8	call 0xd	call left out	rejected
+
+00aae2a0	8	call 0xd	call left out	rejected
+
+00aaee70	3	call 8	call left out	rejected
+00aaee70	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00aaee70	d	je 0x18	jump turned round	rejected
+00aaee70	10	call 0x15	call left out	rejected
+
+00aaeeb0	3	call 8	call left out	rejected
+00aaeeb0	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00aaeeb0	d	je 0x18	jump turned round	rejected
+00aaeeb0	10	call 0x15	call left out	rejected
+
+00aaeed0	3	lea ecx, [esi + 0x10]	place 4 further	rejected
+00aaeed0	6	call 0xb	call left out	rejected
+00aaeed0	d	call 0x12	call left out	rejected
+00aaeed0	12	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00aaeed0	17	je 0x22	jump turned round	rejected
+00aaeed0	1a	call 0x1f	call left out	rejected
+
+00ab0a10	3	lea ecx, [esi + 0x2c]	place 4 further	rejected
+00ab0a10	6	call 0xb	call left out	rejected
+00ab0a10	d	call 0x12	call left out	rejected
+00ab0a10	12	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00ab0a10	17	je 0x22	jump turned round	rejected
+00ab0a10	1a	call 0x1f	call left out	rejected
+
+00abfb90	8	call 0xd	call left out	rejected
+
+00ac1900	3	call 8	call left out	rejected
+00ac1900	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00ac1900	d	je 0x18	jump turned round	rejected
+00ac1900	10	call 0x15	call left out	rejected
+
+00b23990	2	je 0xa	jump turned round	rejected
+00b23990	6	push 1	number changed by 1	rejected
+00b23990	8	call dword ptr [eax]	call left out	rejected
+
+
+00bba240	3	call 8	call left out	rejected
+00bba240	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00bba240	d	je 0x18	jump turned round	rejected
+00bba240	10	call 0x15	call left out	rejected
