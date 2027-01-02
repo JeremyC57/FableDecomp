@@ -475,7 +475,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00982060	00981410	??1?$CDefPointer@$$CBVCVillagerInteractionsDef@@@@QAE@XZ	same	False
 0098da90	0098b5e0	?resize@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEXIABVC4DVector@@@Z	same	True
 0098cf70	0098b5e0	?erase@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@PAV3@0@Z	same	True
-00991450	0098dfd0	??_GCThreadedFile@@UAEPAXI@Z	not decided	False
 009b60d0	009b00d0	?_M_insert_overflow@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@IAEXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@ABU32@ABU__false_type@2@I_N@Z	same	True
 009c6af0	009c4120	?push_back@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEXABVCPendingWrite@CFileInstaller@@@Z	same	True
 009c6640	009c47a0	?DeleteData@?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@SIXPAX@Z	same	True
@@ -8418,7 +8417,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 007e0b50	007e0db0	??0CTCEffectOnDie@@QAE@AAVCThing@@@Z	not decided	False
 007ea290	006aabe0	?IsZTargetable@CTCTargeted@@QBE_NXZ	not decided	False
 008ee9b0	008ee910	??0Mass@@QAE@XZ	not decided	False
-0098dfd0	00991450	??0CThreadedFile@@QAE@XZ	not decided	False
 009c6de0	009c53a0	??1CActiveFile@CFileInstaller@@QAE@XZ	not decided	False
 009de6f0	009d9c80	??4CQuickDrawTriInfo@@QAEAAV0@ABV0@@Z	not decided	True
 009de6f0	009da9f0	??4CQuickDrawTriInfo@@QAEAAV0@ABV0@@Z	not decided	True
