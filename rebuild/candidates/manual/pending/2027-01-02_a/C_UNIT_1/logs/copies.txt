@@ -1,0 +1,177 @@
+== 00cdd590 ??_GCQ_SunnyvaleMasterScript@NScript@@UAEPAXI@Z | equal -> equal
+== 00cddbc0 ??0CPersonalScriptMainScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z | equal -> equal
+== 00cdefb0 ?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z | equal -> equal
+== 00ce6c80 ??_GCHeroBoastsScript@NScript@@UAEPAXI@Z | equal -> equal
+== 00cf17f0 ?Alloc@COakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z | equal -> equal
+   ?GetParentScript@COakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@UBEPAVCScriptBase@@XZ | - -> equal | not reached from the row
+== 00cf18b0 ??_GCOakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI@Z | equal -> equal
+   ?GetParentScript@COakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@UBEPAVCScriptBase@@XZ | - -> equal | not reached from the row
+== 00cfbc00 ?Alloc@CFinalTabletSarcophagus@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z | equal -> equal
+   ?GetParentScript@CFinalTabletSarcophagus@CQ_AwakeningTheOracleScript@NScript@@UBEPAVCScriptBase@@XZ | - -> equal | not reached from the row
+== 00cfbcc0 ??_GCFinalTabletSarcophagus@CQ_AwakeningTheOracleScript@NScript@@UAEPAXI@Z | equal -> equal
+   ?GetParentScript@CFinalTabletSarcophagus@CQ_AwakeningTheOracleScript@NScript@@UBEPAVCScriptBase@@XZ | - -> equal | not reached from the row
+== 00d02a70 ?Alloc@CGate1GuardInner@CQ_BanditCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z | equal -> equal
+   ?GetParentScript@CGate1GuardInner@CQ_BanditCampScript@NScript@@UBEPAVCScriptBase@@XZ | - -> equal | not reached from the row
+== 00d02b60 ??_GCGate1GuardInner@CQ_BanditCampScript@NScript@@UAEPAXI@Z | equal -> equal
+   ?GetParentScript@CGate1GuardInner@CQ_BanditCampScript@NScript@@UBEPAVCScriptBase@@XZ | - -> equal | not reached from the row
+== 00d048c0 ?Alloc@CAssassinMarker@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z | equal -> equal
+   ?GetParentScript@CAssassinMarker@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ | - -> equal | not reached from the row
+== 00d04970 ??_GCAssassinMarker@CQ_BanditCampBossBattleScript@NScript@@UAEPAXI@Z | equal -> equal
+   ?GetParentScript@CAssassinMarker@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ | - -> equal | not reached from the row
+== 00d1df00 ??_GCKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z | equal -> equal
+== 00d24330 ?Alloc@CBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z | equal -> equal
+   ?GetParentScript@CBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@UBEPAVCScriptBase@@XZ | - -> equal | not reached from the row
+== 00d24490 ??_GCBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@UAEPAXI@Z | equal -> equal
+   ?GetParentScript@CBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@UBEPAVCScriptBase@@XZ | - -> equal | not reached from the row
+== 00d29080 ??_GCHookCoastTeleporter@CQ_EndGameScript@NScript@@UAEPAXI@Z | equal -> equal
+== 00d43430 ??_GCWillDummy@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z | equal -> equal
+== 00d51e20 ?Alloc@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z | equal -> equal
+== 00d7dc90 ?Alloc@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z | equal -> equal
+== 00dc0090 ?Alloc@CM_RestartMarker@CQ_OakValeBanditRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z | equal -> equal
+== 00e16d10 ?Alloc@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z | equal -> equal
+   ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ | - -> no home | not reached from the row
+   ??0CScriptGameResourceObjectBase@@QAE@XZ | - -> equal | not reached from the row
+   ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ | - -> equal | not reached from the row
+   ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ | - -> no home | not reached from the row
+   ??1CScriptGameResourceObjectBase@@UAE@XZ | - -> no home | not reached from the row
+   ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ | - -> equal | not reached from the row
+   ??1CScriptThing@@UAE@XZ | - -> equal | not reached from the row
+   ??RCIsThingConscious@NScript@@UBE_NXZ | - -> equal | not reached from the row
+   ??_GCIsThingConscious@NScript@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCPredicateBase@NScript@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptThing@@UAEPAXI@Z | - -> equal | not reached from the row
+   ?Clone@CIsThingConscious@NScript@@UBEPAVCPredicateBase@2@XZ | - -> equal | not reached from the row
+   ?GetParentScript@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UBEPAVCScriptBase@@XZ | - -> equal | not reached from the row
+   ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ | - -> equal | not reached from the row
+   ?Init@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+   ?Main@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+   ?OnPredicateFail@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCEntityScriptBase@@@@QAEXXZ | - -> no home | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ | - -> equal | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ | - -> no home | not reached from the row
+   ?resize@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXI@Z | - -> equal | not reached from the row
+== 00e16db0 ?GetParentScript@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UBEPAVCScriptBase@@XZ | equal -> equal
+   ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ | - -> no home | not reached from the row
+   ??0CScriptGameResourceObjectBase@@QAE@XZ | - -> equal | not reached from the row
+   ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ | - -> equal | not reached from the row
+   ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ | - -> no home | not reached from the row
+   ??1CScriptGameResourceObjectBase@@UAE@XZ | - -> no home | not reached from the row
+   ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ | - -> equal | not reached from the row
+   ??1CScriptThing@@UAE@XZ | - -> equal | not reached from the row
+   ??RCIsThingConscious@NScript@@UBE_NXZ | - -> equal | not reached from the row
+   ??_GCIsThingConscious@NScript@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCPredicateBase@NScript@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptThing@@UAEPAXI@Z | - -> equal | not reached from the row
+   ?Clone@CIsThingConscious@NScript@@UBEPAVCPredicateBase@2@XZ | - -> equal | not reached from the row
+   ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ | - -> equal | not reached from the row
+   ?Init@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+   ?Main@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+   ?OnPredicateFail@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCEntityScriptBase@@@@QAEXXZ | - -> no home | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ | - -> equal | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ | - -> no home | not reached from the row
+   ?resize@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXI@Z | - -> equal | not reached from the row
+== 00e16dc0 ?Init@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | equal -> equal
+   ??0?$CCountedPointer@VCEntityScriptBase@@@@QAE@PAVCEntityScriptBase@@@Z | - -> equal | not reached from the row
+   ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ | - -> no home | not reached from the row
+   ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z | - -> no home | not reached from the row
+   ??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z | - -> no home | not reached from the row
+   ??0CScriptGameResourceObjectBase@@QAE@XZ | - -> equal | not reached from the row
+   ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ | - -> equal | not reached from the row
+   ??0CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z | - -> no home | not reached from the row
+   ??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ | - -> equal | not reached from the row
+   ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ | - -> no home | not reached from the row
+   ??1CScriptGameResourceObjectBase@@UAE@XZ | - -> no home | not reached from the row
+   ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ | - -> equal | not reached from the row
+   ??1CScriptThing@@UAE@XZ | - -> equal | not reached from the row
+   ??RCIsThingConscious@NScript@@UBE_NXZ | - -> equal | not reached from the row
+   ??_GCEntityScriptBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCIsThingConscious@NScript@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCPredicateBase@NScript@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptThing@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UAEPAXI@Z | - -> equal | not reached from the row
+   ?Alloc@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing | - -> equal | not reached from the row
+   ?Clone@CIsThingConscious@NScript@@UBEPAVCPredicateBase@2@XZ | - -> equal | not reached from the row
+   ?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z | - -> equal | not reached from the row
+   ?GetParentScript@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UBEPAVCScriptBase@@XZ | - -> equal | not reached from the row
+   ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ | - -> equal | not reached from the row
+   ?Main@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+   ?OnPredicateFail@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCEntityScriptBase@@@@QAEXXZ | - -> no home | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ | - -> equal | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ | - -> no home | not reached from the row
+   ?resize@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXI@Z | - -> equal | not reached from the row
+== 00e16dd0 ?OnPredicateFail@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | equal -> equal
+   ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ | - -> no home | not reached from the row
+   ??0CScriptGameResourceObjectBase@@QAE@XZ | - -> equal | not reached from the row
+   ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ | - -> equal | not reached from the row
+   ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ | - -> no home | not reached from the row
+   ??1CScriptGameResourceObjectBase@@UAE@XZ | - -> no home | not reached from the row
+   ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ | - -> equal | not reached from the row
+   ??1CScriptThing@@UAE@XZ | - -> equal | not reached from the row
+   ??RCIsThingConscious@NScript@@UBE_NXZ | - -> equal | not reached from the row
+   ??_GCIsThingConscious@NScript@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCPredicateBase@NScript@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptThing@@UAEPAXI@Z | - -> equal | not reached from the row
+   ?Clone@CIsThingConscious@NScript@@UBEPAVCPredicateBase@2@XZ | - -> equal | not reached from the row
+   ?GetParentScript@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UBEPAVCScriptBase@@XZ | - -> equal | not reached from the row
+   ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ | - -> equal | not reached from the row
+   ?Init@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+   ?Main@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCEntityScriptBase@@@@QAEXXZ | - -> no home | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ | - -> equal | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ | - -> no home | not reached from the row
+   ?resize@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXI@Z | - -> equal | not reached from the row
+== 00e16de0 ??_GCWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UAEPAXI@Z | equal -> equal
+   ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ | - -> no home | not reached from the row
+   ??0CScriptGameResourceObjectBase@@QAE@XZ | - -> equal | not reached from the row
+   ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ | - -> equal | not reached from the row
+   ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ | - -> no home | not reached from the row
+   ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ | - -> no home | not reached from the row
+   ??1CScriptGameResourceObjectBase@@UAE@XZ | - -> no home | not reached from the row
+   ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ | - -> equal | not reached from the row
+   ??1CScriptThing@@UAE@XZ | - -> equal | not reached from the row
+   ??RCIsThingConscious@NScript@@UBE_NXZ | - -> equal | not reached from the row
+   ??_GCIsThingConscious@NScript@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCPredicateBase@NScript@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z | - -> equal | not reached from the row
+   ??_GCScriptThing@@UAEPAXI@Z | - -> equal | not reached from the row
+   ?Clone@CIsThingConscious@NScript@@UBEPAVCPredicateBase@2@XZ | - -> equal | not reached from the row
+   ?GetParentScript@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UBEPAVCScriptBase@@XZ | - -> equal | not reached from the row
+   ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ | - -> equal | not reached from the row
+   ?Init@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+   ?Main@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+   ?OnPredicateFail@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCEntityScriptBase@@@@QAEXXZ | - -> no home | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ | - -> equal | not reached from the row
+   ?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ | - -> no home | not reached from the row
+   ?resize@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXI@Z | - -> equal | not reached from the row
+== 00e1e880 ?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z | equal -> equal
+   ?OnPersist@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@EAEXAAVCPersistContext@@@Z | - -> equal | not reached from the row
+== 00e1e940 ??_GCM_BanditTrigger@CQR_EscortTraderScript@NScript@@UAEPAXI@Z | equal -> equal
+   ?OnPersist@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@EAEXAAVCPersistContext@@@Z | - -> equal | not reached from the row
+== 00e334c0 ?Alloc@CAC_HighScorePost@CV_ArcheryCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z | equal -> equal
+   ?OnPersist@CAC_HighScorePost@CV_ArcheryCompetitionScript@NScript@@EAEXAAVCPersistContext@@@Z | - -> equal | not reached from the row
+== 00e37310 ??_GCAC_HighScorePost@CV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z | equal -> equal
+   ?OnPersist@CAC_HighScorePost@CV_ArcheryCompetitionScript@NScript@@EAEXAAVCPersistContext@@@Z | - -> equal | not reached from the row
+== 00e382c0 ?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z | equal -> equal
+   ?OnPredicateFail@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+== 00e38380 ??_GCAttackingAssassin@CV_AssassinAttacksScript@NScript@@UAEPAXI@Z | equal -> equal
+   ?OnPredicateFail@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+== 00edf2b0 ?Alloc@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z | equal -> equal
+   ?OnPredicateFail@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@EAEXXZ | - -> equal | not reached from the row
+== 00edf380 ??_GCTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z | equal -> equal
+   ?OnPredicateFail@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@EAEXXZ | - -> equal | not reached from the row

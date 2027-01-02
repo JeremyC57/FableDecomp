@@ -1,0 +1,9 @@
+// NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_Guard1::Alloc(CQ_WhiteBalverineKnotholeGladeScript& parent, CScriptDataBase* data, const CScriptThing& me) -- entity-script factory of the "WB_Guard1" binding: new CWB_Guard1(parent, data, me) (CEntityScriptBase(*parent.Game, me), ParentClass = &parent, PMasterData = data) handed to a fresh CCountedPointer<CEntityScriptBase>
+// Leaf: ?Alloc@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00E16D10, 145 bytes (+ int3 padding), static `__fastcall` (hidden result
+//   pointer ecx, parent edx, data and me on the stack), `ret 8`, returns the result pointer.
+// Identity: Ego_r.pdb ?Alloc@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z is exactly the symbol this source emits.
+//   CQ_WhiteBalverineKnotholeGladeScript::Main 0x00E13F10 (slot 2 of the script vtable 0x012E0768, which the "Q_WhiteBalverineKnotholeGlade" script's Alloc stores at its CScriptInfoManager::RegisterScripts registration) stores this address as the factory of the CEntityScriptBinding<CQ_WhiteBalverineKnotholeGladeScript> record named "WB_Guard1" (site 0x00E141F7).
+// Option S thin row (owner ruling 2026-11-24) of 0x00E16E00: the PDB puts the functions of NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_Guard1 (q_whitebalverineknotholeglade.hpp) into one original object, register_scripts.obj. That unit holds this function, equal to retail with all call targets.
+//   The unit is included below with no code of its own.
+#include "../src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScriptCWBGuard1_Main_00e16e00.cpp"

@@ -1,0 +1,24 @@
+strong in more than one unit, among the 53 rows of the 20 groups: head 23 , with the kit 0
+   ??0CHeroBoastsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z 00ce1a00 00ce6c80
+   ??0CPersonalScriptMainScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z 00cddbc0 00cde330
+   ??0CQ_SunnyvaleMasterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z 00cdd330 00cdd590
+   ?Alloc@CAC_HighScorePost@CV_ArcheryCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00e334c0 00e33580 00e37310
+   ?Alloc@CAssassinMarker@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00d048c0 00d04960 00d04970
+   ?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00e382c0 00e38370 00e38380
+   ?Alloc@CBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00d24330 00d243d0 00d24490
+   ?Alloc@CFinalTabletSarcophagus@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00cfbc00 00cfbca0 00cfbcc0
+   ?Alloc@CGate1GuardInner@CQ_BanditCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00d02a70 00d02b10 00d02b60
+   ?Alloc@CHookCoastTeleporter@CQ_EndGameScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00d28f70 00d29080
+   ?Alloc@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00d1dde0 00d1df00
+   ?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00e1e880 00e1e940 00e205d0
+   ?Alloc@CM_RestartMarker@CQ_OakValeBanditRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00dc0090 00dc0150
+   ?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00cdefb0 00cdf060
+   ?Alloc@COakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00cf17f0 00cf1890 00cf18b0
+   ?Alloc@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00d7dc90 00d7dd60
+   ?Alloc@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00edf2b0 00edf370 00edf380
+   ?Alloc@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00d51e20 00d51ee0
+   ?Alloc@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00e16d10 00e16db0 00e16dd0 00e16de0 00e16e00
+   ?Alloc@CWillDummy@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00d43360 00d43430
+   ?GetParentScript@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UBEPAVCScriptBase@@XZ 00e16db0 00e16e00
+   ?Init@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ 00e16dc0 00e16e00
+   ?OnPredicateFail@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ 00e16dd0 00e16e00

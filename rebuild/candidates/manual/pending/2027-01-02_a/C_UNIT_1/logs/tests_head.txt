@@ -1,0 +1,46 @@
+00cdd590
+   PASS with object
+00cddbc0
+   PASS with object
+00cdefb0
+   PASS with object
+00d43430
+   PASS with object
+00cf18b0
+   LINK_FAIL with object
+   00cf18b0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_ArenaHoldingScriptScript::COakvaleFan::GetParentScript(void)const " (?GetParentScript@COakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@UBEPA
+00e1e880
+   LINK_FAIL with object
+   00e1e880.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQR_EscortTraderScript::CM_BanditTrigger::OnPersist(class CPersistContext &)" (?OnPersist@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@EAEXAAVCPersistCon
+00e382c0
+   LINK_FAIL with object
+   00e382c0.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CV_AssassinAttacksScript::CAttackingAssassin::OnPredicateFail(void)" (?OnPredicateFail@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ)
+00e16db0
+   LINK_FAIL with object
+   00e16db0.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_Guard1::OnPredicateFail(void)" (?OnPredicateFail@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ)
+   00e16db0.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_Guard1::Init(void)" (?Init@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ)
+   00e16db0.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_Guard1::Main(void)" (?Main@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ)
+00e16dc0
+   PASS with object
+00e16dd0
+   LINK_FAIL with object
+   00e16dd0.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_Guard1::GetParentScript(void)const " (?GetParentScript@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScrip
+   00e16dd0.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_Guard1::Init(void)" (?Init@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ)
+   00e16dd0.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_Guard1::Main(void)" (?Main@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ)
+00cf1890
+   PASS with object
+00cfbca0
+   PASS with object
+00d02b10
+   PASS with object
+00d04960
+   PASS with object
+00d243d0
+   PASS with object
+00e33580
+   PASS with object
+00e38370
+   PASS with object
+00edf370
+   PASS with object
+18 {'PASS with object': 13, 'LINK_FAIL with object': 5}

@@ -1,0 +1,9 @@
+// NScript::CQ_GuildTrainingPreMeleeScript::CTheRealGuildmaster::Alloc(CQ_GuildTrainingPreMeleeScript& parent, CScriptDataBase* data, const CScriptThing& me) -- entity-script factory of the "TheRealGuildmaster" binding: new CTheRealGuildmaster(parent, data, me) (CEntityScriptBase(*parent.Game, me), ParentClass = &parent, PMasterData = data) handed to a fresh CCountedPointer<CEntityScriptBase>
+// Leaf: ?Alloc@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00D51E20, 145 bytes (+ int3 padding), static `__fastcall` (hidden result
+//   pointer ecx, parent edx, data and me on the stack), `ret 8`, returns the result pointer.
+// Identity: Ego_r.pdb ?Alloc@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z is exactly the symbol this source emits.
+//   CQ_GuildTrainingPreMeleeScript::Main 0x00D51520 (slot 2 of the script vtable 0x012CF788, which the "Q_GuildTrainingPreMelee" script's Alloc stores at its CScriptInfoManager::RegisterScripts registration) stores this address as the factory of the CEntityScriptBinding<CQ_GuildTrainingPreMeleeScript> record named "TheRealGuildmaster" (site 0x00D51572).
+// Option S thin row (owner ruling 2026-11-24) of 0x00D51EE0: the PDB puts the functions of NScript::CQ_GuildTrainingPreMeleeScript::CTheRealGuildmaster (q_guildtrainingpremelee.hpp) into one original object, register_scripts.obj. That unit holds this function, equal to retail with all call targets.
+//   The unit is included below with no code of its own.
+#include "../src/compiled/00/d5/NScriptCQGuildTrainingPreMeleeScriptCTheRealGuildmaster_scalardeletingdestructor_00d51ee0.cpp"

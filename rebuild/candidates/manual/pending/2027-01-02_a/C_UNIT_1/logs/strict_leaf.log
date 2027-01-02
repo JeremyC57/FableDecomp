@@ -1,0 +1,50 @@
+00ce6c80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e1e880   RELOCATION_MATCH PASS   Alloc
+00e1e940   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cdd590   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cddbc0   RELOCATION_MATCH PASS   CPersonalScriptMainScript
+00cdefb0   RELOCATION_MATCH PASS   Alloc
+00cf17f0   RELOCATION_MATCH PASS   Alloc
+00cf1890   WARN SHARED_HEADER_AVAILABLE CQ_ArenaHoldingScriptScript (engine/CQ_ArenaHoldingScriptScript.h)
+00cf1890   MATCH            PASS   GetParentScript
+00cf18b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cfbc00   RELOCATION_MATCH PASS   Alloc
+00cfbca0   WARN SHARED_HEADER_AVAILABLE CQ_AwakeningTheOracleScript (engine/CQ_AwakeningTheOracleScript.h)
+00cfbca0   MATCH            PASS   GetParentScript
+00cfbcc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d02a70   RELOCATION_MATCH PASS   Alloc
+00d02b10   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampScript (engine/CQ_BanditCampScript.h)
+00d02b10   MATCH            PASS   GetParentScript
+00d02b60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d048c0   RELOCATION_MATCH PASS   Alloc
+00d04960   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d04960   MATCH            PASS   GetParentScript
+00d04970   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d1df00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d24330   RELOCATION_MATCH PASS   Alloc
+00d243d0   WARN SHARED_HEADER_AVAILABLE CQ_BowerstoneTownLifeIntroScript (engine/CQ_BowerstoneTownLifeIntroScript.h)
+00d243d0   MATCH            PASS   GetParentScript
+00d24490   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d29080   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d43430   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d51e20   RELOCATION_MATCH PASS   Alloc
+00d7dc90   RELOCATION_MATCH PASS   Alloc
+00dc0090   RELOCATION_MATCH PASS   Alloc
+00e16d10   RELOCATION_MATCH PASS   Alloc
+00e16db0   MATCH            PASS   GetParentScript
+00e16dc0   MATCH            PASS   Init
+00e16dd0   MATCH            PASS   OnPredicateFail
+00e16de0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e334c0   RELOCATION_MATCH PASS   Alloc
+00e33580   WARN SHARED_HEADER_AVAILABLE CV_ArcheryCompetitionScript (engine/CV_ArcheryCompetitionScript.h)
+00e33580   MATCH            PASS   OnPersist
+00e37310   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e382c0   RELOCATION_MATCH PASS   Alloc
+00e38370   WARN SHARED_HEADER_AVAILABLE CV_AssassinAttacksScript (engine/CV_AssassinAttacksScript.h)
+00e38370   MATCH            PASS   OnPredicateFail
+00e38380   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00edf2b0   RELOCATION_MATCH PASS   Alloc
+00edf370   WARN SHARED_HEADER_AVAILABLE CV_TravellingHeroesScript (engine/CV_TravellingHeroesScript.h)
+00edf370   MATCH            PASS   OnPredicateFail
+00edf380   RELOCATION_MATCH PASS   `scalar deleting destructor'
+strict leaf + headers: 41 / 41 MATCH or RELOCATION_MATCH with PASS

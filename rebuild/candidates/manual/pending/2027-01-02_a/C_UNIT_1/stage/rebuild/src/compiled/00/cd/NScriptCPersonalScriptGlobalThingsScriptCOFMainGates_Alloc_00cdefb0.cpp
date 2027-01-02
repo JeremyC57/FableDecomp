@@ -1,0 +1,9 @@
+// NScript::CPersonalScript_GlobalThingsScript::COF_MainGates::Alloc(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me) -- entity-script factory of the "OF_MainGates" binding: new COF_MainGates(parent, data, me) (CEntityScriptBase(*parent.Game, me), ParentClass = &parent, PMasterData = data) handed to a fresh CCountedPointer<CEntityScriptBase>
+// Leaf: ?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CDEFB0, 145 bytes (+ int3 padding), static `__fastcall` (hidden result
+//   pointer ecx, parent edx, data and me on the stack), `ret 8`, returns the result pointer.
+// Identity: Ego_r.pdb ?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z is exactly the symbol this source emits.
+//   CPersonalScript_GlobalThingsScript::Main 0x00CDE420 (slot 2 of the script vtable 0x012C30CC, which the "PersonalScript_GlobalThings" script's Alloc stores at its CScriptInfoManager::RegisterScripts registration) stores this address as the factory of the CEntityScriptBinding<CPersonalScript_GlobalThingsScript> record named "OF_MainGates" (site 0x00CDE5FC).
+// Option S thin row (owner ruling 2026-11-24) of 0x00CDF060: the PDB puts the functions of NScript::CPersonalScript_GlobalThingsScript::COF_MainGates (personalscript_globalthings.hpp) into one original object, register_scripts.obj. That unit holds this function, equal to retail with all call targets.
+//   The unit is included below with no code of its own.
+#include "../src/compiled/00/cd/NScriptCPersonalScriptGlobalThingsScriptCOFMainGates_scalardeletingdestructor_00cdf060.cpp"

@@ -1,0 +1,89 @@
+row	function	offset	instruction	change	result
+00cdd590	??_GCQ_SunnyvaleMasterScript@NScript@@UAEPAXI@Z	3	call 8	call left out	rejected
+00cdd590	??_GCQ_SunnyvaleMasterScript@NScript@@UAEPAXI@Z	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00cdd590	??_GCQ_SunnyvaleMasterScript@NScript@@UAEPAXI@Z	d	je 0x18	jump turned round	rejected
+00cdd590	??_GCQ_SunnyvaleMasterScript@NScript@@UAEPAXI@Z	10	call 0x15	call left out	rejected
+00cddbc0	??0CPersonalScriptMainScript@NScript@@QAE@PAVCScriptDataBase	3	call 8	call left out	rejected
+00cddbc0	??0CPersonalScriptMainScript@NScript@@QAE@PAVCScriptDataBase	10	mov dword ptr [esi + 0x40], eax	place 4 further	rejected
+00cddbc0	??0CPersonalScriptMainScript@NScript@@QAE@PAVCScriptDataBase	13	mov dword ptr [esi + 0x44], ecx	place 4 further	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	3	push 0x1c	number changed by 1	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	9	call 0xe	call left out	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	15	je 0x42	jump turned round	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	17	mov eax, dword ptr [ebx + 0x40]	place 4 further	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	1a	mov dword ptr [esi + 4], eax	place 4 further	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	22	lea ecx, [esi + 8]	place 4 further	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	2b	call 0x30	call left out	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	3a	mov dword ptr [esi + 0x14], ebx	place 4 further	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	3d	mov dword ptr [esi + 0x18], ecx	place 4 further	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	40	jmp 0x44	number changed by 1	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	48	je 0x82	jump turned round	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	4a	push 0xc	number changed by 1	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	4c	call 0x51	call left out	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	56	je 0x75	jump turned round	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	5a	mov dword ptr [eax], 1	number changed by 1	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	60	mov dword ptr [eax + 4], 0	place 4 further	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	67	mov dword ptr [eax + 8], ecx	place 4 further	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	6a	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	77	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00cdefb0	?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScr	82	mov dword ptr [edi + 4], 0	number changed by 1	rejected
+00d43430	??_GCWillDummy@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z	3	call 8	call left out	rejected
+00d43430	??_GCWillDummy@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00d43430	??_GCWillDummy@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z	d	je 0x18	jump turned round	rejected
+00d43430	??_GCWillDummy@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z	10	call 0x15	call left out	rejected
+00cf18b0	??_GCOakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI	3	call 8	call left out	rejected
+00cf18b0	??_GCOakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00cf18b0	??_GCOakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI	d	je 0x18	jump turned round	rejected
+00cf18b0	??_GCOakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI	10	call 0x15	call left out	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	3	push 0x20	number changed by 1	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	9	call 0xe	call left out	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	15	je 0x42	jump turned round	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	17	mov eax, dword ptr [ebx + 0x40]	place 4 further	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	1a	mov dword ptr [esi + 4], eax	place 4 further	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	22	lea ecx, [esi + 8]	place 4 further	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	2b	call 0x30	call left out	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	3a	mov dword ptr [esi + 0x14], ebx	place 4 further	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	3d	mov dword ptr [esi + 0x18], ecx	place 4 further	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	40	jmp 0x44	number changed by 1	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	48	je 0x82	jump turned round	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	4a	push 0xc	number changed by 1	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	4c	call 0x51	call left out	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	56	je 0x75	jump turned round	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	5a	mov dword ptr [eax], 1	number changed by 1	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	60	mov dword ptr [eax + 4], 0	place 4 further	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	67	mov dword ptr [eax + 8], ecx	place 4 further	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	6a	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	77	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00e1e880	?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?A	82	mov dword ptr [edi + 4], 0	number changed by 1	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	3	push 0x20	number changed by 1	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	9	call 0xe	call left out	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	15	je 0x42	jump turned round	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	17	mov eax, dword ptr [ebx + 0x40]	place 4 further	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	1a	mov dword ptr [esi + 4], eax	place 4 further	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	22	lea ecx, [esi + 8]	place 4 further	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	2b	call 0x30	call left out	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	3a	mov dword ptr [esi + 0x14], ebx	place 4 further	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	3d	mov dword ptr [esi + 0x18], ecx	place 4 further	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	40	jmp 0x44	number changed by 1	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	48	je 0x82	jump turned round	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	4a	push 0xc	number changed by 1	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	4c	call 0x51	call left out	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	56	je 0x75	jump turned round	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	5a	mov dword ptr [eax], 1	number changed by 1	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	60	mov dword ptr [eax + 4], 0	place 4 further	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	67	mov dword ptr [eax + 8], ecx	place 4 further	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	6a	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	77	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00e382c0	?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@	82	mov dword ptr [edi + 4], 0	number changed by 1	rejected
+00e16db0	?GetParentScript@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeSc	0	mov eax, dword ptr [ecx + 0x14]	place 4 further	rejected
+00e16dc0	?Init@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScrip	0	ret	a store to the object put in front	rejected
+00e16dd0	?OnPredicateFail@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeSc	0	ret	a store to the object put in front	rejected
+00cf1890	?GetParentScript@COakvaleFan@CQ_ArenaHoldingScriptScript@NSc	0	mov eax, dword ptr [ecx + 0x14]	place 4 further	rejected
+00cfbca0	?GetParentScript@CFinalTabletSarcophagus@CQ_AwakeningTheOrac	0	mov eax, dword ptr [ecx + 0x14]	place 4 further	rejected
+00d02b10	?GetParentScript@CGate1GuardInner@CQ_BanditCampScript@NScrip	0	mov eax, dword ptr [ecx + 0x14]	place 4 further	rejected
+00d04960	?GetParentScript@CAssassinMarker@CQ_BanditCampBossBattleScri	0	mov eax, dword ptr [ecx + 0x14]	place 4 further	rejected
+00d243d0	?GetParentScript@CBowerstoneIntroGuardToPosh@CQ_BowerstoneTo	0	mov eax, dword ptr [ecx + 0x14]	place 4 further	rejected
+00e33580	?OnPersist@CAC_HighScorePost@CV_ArcheryCompetitionScript@NSc	0	ret 4	a store to the object put in front	rejected
+00e33580	?OnPersist@CAC_HighScorePost@CV_ArcheryCompetitionScript@NSc	0	ret 4	a store through the argument put in front	rejected
+00e33580	?OnPersist@CAC_HighScorePost@CV_ArcheryCompetitionScript@NSc	0	ret 4	ret 4 -> ret	pass
+00e38370	?OnPredicateFail@CAttackingAssassin@CV_AssassinAttacksScript	0	ret	a store to the object put in front	rejected
+00edf370	?OnPredicateFail@CTH_ThunderBoy@CV_TravellingHeroesScript@NS	0	ret	a store to the object put in front	rejected
