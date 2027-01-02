@@ -6889,3 +6889,5 @@ date	account	item	kind	status	note
 2027-01-01	A	00c9c620,00c9c870,00c93e30,00c93080,00c92e20,008e8ff0,008e8e50	naming	landed	C_USED_10 (ED6), aafd80e13d
 2027-01-01	A	00c92ca0,00c92e20,00c92f10,00c93080,00c93e30,00c9c620,00c9c870,0098dfd0	naming	claimed	C_USED_11 (ED6): psy.c and mdct.c helpers from one object each; copy of 0x00991450
 2027-01-01	A	007aefd0,007aff70,007e08e0,007e0b20,008ac3f0,008ac4d0,009ac4d0,009ac7c0,00a62120,00a628d0,00b36ce0,00b36ec0	naming	claimed	C_USED_12 (ED6): constructor and destructor from one object, no invented constructor
+2027-01-02	A	00991450	naming	claimed	C_USED_11 (ED6): thin row of 0x0098DFD0, ends the last ring of the link order
+2027-01-02	A	00c9c620	naming	released	not in C_USED_11: needs no edit
