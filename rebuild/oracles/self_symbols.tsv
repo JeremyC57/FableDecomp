@@ -7311,7 +7311,7 @@ address	symbol	status	leaf_given
 006768c0	?GetSizeofClass@CCreatureDef@@UAEKXZ	MATCH	?GetSizeofClass@CCreatureDef@@UAEKXZ
 006768d0	??_GCCreatureDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureDef@@UAEPAXI@Z
 00676a50	?Copy@CCreatureDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@CCreatureDef@@UAEXPBVCDefClassBase@@@Z
-00676ad0	?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	RELOCATION_MATCH	??1CThingComponentSet@
+00676ad0	??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ	RELOCATION_MATCH	??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ
 00676be0	?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z
 00677350	?GetSizeofClass@CThingBaseDef@@UAEKXZ	MATCH	?GetSizeofClass@CThingBaseDef@@UAEKXZ
 00677360	??_GCThingBaseDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCThingBaseDef@@UAEPAXI@Z

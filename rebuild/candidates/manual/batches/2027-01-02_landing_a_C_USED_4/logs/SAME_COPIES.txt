@@ -1,0 +1,3 @@
+SAME	0x00450BA0 selection 1 -> 2 (pickany) v 0x00671100 (pickany): ??1CThingComponentSet@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00450BA0 selection 1 -> 2 (pickany) v 0x00676AD0 (pickany): ??1CThingComponentSet@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00450BA0 selection 1 -> 2 (pickany) v 0x00676BE0 (pickany): ??1CThingComponentSet@@QAE@XZ [comdat_cmp IDENTICAL]

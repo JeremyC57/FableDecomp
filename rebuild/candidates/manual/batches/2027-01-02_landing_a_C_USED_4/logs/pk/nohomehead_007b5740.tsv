@@ -1,0 +1,6 @@
+??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+??0?$CPersistTraits@_N@@QAE@XZ
+?TransferBinaryIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefString@@@Z
+?TransferBinaryOut@?$CPersistTraits@VCDefString@@@@SAXPAVCDataOutputStream@@ABVCDefString@@@Z
+?TransferBinaryOut@?$CPersistTraits@_N@@SAXPAVCDataOutputStream@@AB_N@Z
+?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z

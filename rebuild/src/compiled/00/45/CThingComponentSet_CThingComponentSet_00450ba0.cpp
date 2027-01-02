@@ -1,31 +1,18 @@
-// CThingComponentSet::~CThingComponentSet() -- the Entries small vector's storage is freed (operator delete[] 0x00BFEB1C) and the
-// vector left empty (Start 0, Size 0).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00450BA0, 26 bytes, `this` in ecx.
-// Name: Ego_r.pdb ??1CThingComponentSet@@QAE@XZ (the manifest names the same); called from ~CThingBaseDef 0x00454B4C on its
-// Components member and from 0x00677360.
-// Layout (Ego_r.pdb, no engine header yet): CThingComponentSet { CSmallVector<CThingComponentSet::CEntry, 8> Entries; } (8 bytes),
-// CSmallVector<T, N> { T* Start +0; schar Size +4 }. The element release is the small vector's inline destructor; the CEntry type
-// is opaque here.
-// Leaf: ??1CThingComponentSet
-void operator delete[](void*);                          // 0x00BFEB1C
+// CThingComponentSet::~CThingComponentSet() -- compiler-generated: the destructor of the member Entries gives the block back with delete[] and clears the pointer and the size
+// Leaf: ??1CThingComponentSet@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00450BA0, 26 bytes, thiscall. Callee: operator delete[] 0x00BFEB1C.
+// Callers: ~CThingBaseDef 0x00454B4C on its member Components, and 0x00677360.
+// Name: Ego_r.pdb and FableWin.pdb, definition_manager.obj.
+// A compiler-generated destructor is pick-any; the function below makes VC7.1 write it here. Other objects hold equal copies (0x00676BE0).
+#include <new>
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES
+#include "fable_string.h"
+#include "engine/CThingComponentSet.h"
 
-template <class T, int N> class CSmallVector { public:
-    T*          Start;                                  // +0x00
-    signed char Size;                                   // +0x04
-    ~CSmallVector()
-    {
-        operator delete[](Start);
-        Start = 0;
-        Size = 0;
-    }
-};
-
-class CThingComponentSet { public:
-    class CEntry;
-    CSmallVector<CEntry, 8> Entries;                    // +0x00
-    ~CThingComponentSet();
-};
-
-CThingComponentSet::~CThingComponentSet()
-{
+namespace {
+void UseSet() { CThingComponentSet set; }
+typedef void (*FunctionPtr)();
+FunctionPtr AddressOfUseSet() { return &UseSet; }
 }

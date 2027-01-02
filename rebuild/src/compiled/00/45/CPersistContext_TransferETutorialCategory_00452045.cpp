@@ -11,6 +11,7 @@
 //   Mode 2: traits.TransferBinaryIn(*PLoadStream, value) (0x0040FEF0); Mode 3: the traits' inline TransferBinaryOut =
 //   PSaveStream->WriteSLONG(value) (0x00993EB0).
 // Shape: size TU with frame pointers (`optimize("s", on)` + `("y", off)`).
+// A template instance, so inline like 0x00431102, 0x00431061 and 0x0043314A, and pick-any as they are. The pointer below makes VC7.1 write it here.
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 #pragma optimize("y", off)
@@ -23,7 +24,7 @@
 
 enum ETutorialCategory { };
 
-template <> void CPersistContext::Transfer<ETutorialCategory>(ETutorialCategory& value)
+template <> inline void CPersistContext::Transfer<ETutorialCategory>(ETutorialCategory& value)
 {
     CheckCRC("");
     CPersistTraits<ETutorialCategory> traits;
@@ -35,4 +36,9 @@ template <> void CPersistContext::Transfer<ETutorialCategory>(ETutorialCategory&
         traits.TransferBinaryOut(*PSaveStream, value);
         break;
     }
+}
+
+namespace {
+typedef void (CPersistContext::*FunctionPtr)(ETutorialCategory&);
+FunctionPtr AddressOfFunction() { return &CPersistContext::Transfer<ETutorialCategory>; }
 }

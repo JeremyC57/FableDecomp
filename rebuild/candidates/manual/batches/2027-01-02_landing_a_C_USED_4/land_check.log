@@ -1,0 +1,141 @@
+[step 0] 02:42:25 +1s
+[step 0b] 02:42:36 +12s
+[step 0e] 02:42:46 +22s
+header snapshot: 27 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 02:42:47 +23s
+include_gate: 27 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 29 file(s)
+placeholder_gate: 28 staged files, 0 new placeholder identifiers
+[step 1e] 02:42:51 +27s
+header policy: 27 staged sources / tests, 0 gained warnings, 10 notes (HDR_GATE.txt)
+[step 1b] 02:42:52 +28s
+oracle edits 0
+rows: 0; owners: 14
+[step 2] 02:42:52 +28s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 02:42:53 +29s
+strict headers: 14 rows, 0 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 14 owners, 0 the regrade refuses
+[step 3] 02:42:55 +31s
+table lines 1 to apply; 0 adds already in the table
+{'add': 1} misses 0
+multi-target before 9 after 9 new []
+self_symbols lines added 0 replaced (in-place rows) 1
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 753, now 753; widened or new 0
+respelt selves 1; descriptive lines left on an old spelling 0
+names with several addresses: 9 (HEAD 9)
+[step 3d] 02:42:56 +32s
+orphan check: 0 symbols lose their last address
+[step 3b] 02:42:56 +32s
+# residual binders: 0
+[step 4] 02:42:57 +33s
+regrade 14 / 14 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 02:43:11 +47s
+CALLTARGETS C_USED_4: 346 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 02:43:12 +48s
+ROWDATA C_USED_4: 14 rows read, 95 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 02:43:12 +48s
+header includers to check 974 via 8 headers
+header equivalence: 974 includers, 11 differ (kit rows only: yes)
+[step 4w] 02:43:41 +77s
+datum witnesses: none
+[step 4p] 02:43:42 +78s
+einit proc anchors: none; einit thunks: none
+[step 5] 02:43:42 +78s
+0040fef0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00450ba0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 2)
+00452045 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+00676ad0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@M@CPersistContext@@QAEXAAM@Z @ 00431061
+00676ad0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@J@CPersistContext@@QAEXAAJ@Z @ 00431102
+00676ad0 no-home pick-any copies gained 19: booked and graded EQ 0, listed (unbooked, unreached) 19, stopping 0 (static / strong copies with no address, not graded: 0)
+00676be0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+006bc290 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z @ 0043314a
+006bc290 no-home debt copy changed: ??0?$CPersistTraits@_N@@QAE@XZ
+006bc290 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+0074c5f0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@J@CPersistContext@@QAEXAAJ@Z @ 00431102
+0074c5f0 no-home debt copy changed: ??0?$CPersistTraits@J@@QAE@XZ
+0074c5f0 no-home debt copy changed: ??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+0074c5f0 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+0077ce00 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@M@CPersistContext@@QAEXAAM@Z @ 00431061
+0077ce00 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@J@CPersistContext@@QAEXAAJ@Z @ 00431102
+0077ce00 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z @ 0043314a
+0077ce00 no-home debt copy changed: ??0?$CPersistTraits@J@@QAE@XZ
+0077ce00 no-home debt copy changed: ??0?$CPersistTraits@M@@QAE@XZ
+0077ce00 no-home debt copy changed: ??0?$CPersistTraits@_N@@QAE@XZ
+0077ce00 no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+007b1f10 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@M@CPersistContext@@QAEXAAM@Z @ 00431061
+007b1f10 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@J@CPersistContext@@QAEXAAJ@Z @ 00431102
+007b1f10 no-home debt copy changed: ??0?$CPersistTraits@J@@QAE@XZ
+007b1f10 no-home debt copy changed: ??0?$CPersistTraits@M@@QAE@XZ
+007b1f10 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+007b5740 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z @ 0043314a
+007b5740 no-home debt copy changed: ??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+007b5740 no-home debt copy changed: ??0?$CPersistTraits@_N@@QAE@XZ
+007b5740 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+007b7d20 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z @ 0043314a
+007b7d20 no-home debt copy changed: ??0?$CPersistTraits@_N@@QAE@XZ
+007b7d20 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+007d0070 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@M@CPersistContext@@QAEXAAM@Z @ 00431061
+007d0070 no-home debt copy changed: ??0?$CPersistTraits@M@@QAE@XZ
+007d0070 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+007d0a40 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@M@CPersistContext@@QAEXAAM@Z @ 00431061
+007d0a40 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@J@CPersistContext@@QAEXAAJ@Z @ 00431102
+007d0a40 no-home debt copy changed: ??0?$CPersistTraits@J@@QAE@XZ
+007d0a40 no-home debt copy changed: ??0?$CPersistTraits@M@@QAE@XZ
+007d0a40 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+007e81b0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z @ 0043314a
+007e81b0 no-home debt copy changed: ??0?$CPersistTraits@_N@@QAE@XZ
+007e81b0 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 31 NOADDR 118 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 2; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 15 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 90 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 90 lines in 25 (copies of one unit grouped)
+[step 6] 02:44:50 +146s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 02:44:50 +146s
+new-self definers (N4_TOOLS3): 1 landed objects outside the kit define 1 of the 4 new selves (orphan cache census)
+strong-definition pre-check: 14 row objects, 44 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 3 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 4 new selves (0 homes define no copy, 0 anonymous-namespace), 61 candidate objects read (10 landed compiled, 0 not compilable), 3 define the self: 3 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 02:45:18 +174s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 02:45:18 +174s
+[step 7d] 02:45:19 +175s
+SELECTION_CHANGE 0040fef0 NODUPLICATES -> ANY NOT STATED (template) ?TransferBinaryIn@?$CPersistTraits@W4ETutorialCategory@@@@QAEXAAVCMemoryDataInputStream@@AAW4ETutorialCategory@@@Z
+SELECTION_CHANGE 00450ba0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CThingComponentSet@@QAE@XZ
+SELECTION_CHANGE 00452045 NODUPLICATES -> ANY NOT STATED (template) ??$Transfer@W4ETutorialCategory@@@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z
+SELECTION_CHANGE 00676ad0 NODUPLICATES -> ANY NOT STATED (template) ??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ
+SELECTION_CHANGE summary: 14 rows measured, 10 unchanged, 4 changed, 0 not measured
+HOME_CHANGE 00450ba0 NODUPLICATES -> ANY, as measured (~CThingComponentSet is compiler-generated (COMPGEN) in the type records of Ego_r.pdb and FableWin.pdb; equal copy in 0x00676BE0)
+leaf equality 0040fef0: LEAFEQ PASS (129 bytes, 1 relocations, map 1 lines)
+leaf equality 00450ba0: LEAFEQ PASS (26 bytes, 1 relocations, map 1 lines)
+leaf equality 00452045: LEAFEQ PASS (65 bytes, 4 relocations, map 1 lines)
+leaf equality 00676ad0: LEAFEQ PASS (26 bytes, 1 relocations, map 1 lines)
+leaf equality 00676be0: LEAFEQ PASS (1772 bytes, 89 relocations, map 1 lines)
+leaf equality 006bc290: LEAFEQ PASS (184 bytes, 12 relocations, map 1 lines)
+leaf equality 0074c5f0: LEAFEQ PASS (218 bytes, 16 relocations, map 1 lines)
+leaf equality 0077ce00: LEAFEQ PASS (445 bytes, 32 relocations, map 1 lines)
+leaf equality 007b1f10: LEAFEQ PASS (1016 bytes, 76 relocations, map 1 lines)
+leaf equality 007b5740: LEAFEQ PASS (124 bytes, 8 relocations, map 1 lines)
+leaf equality 007b7d20: LEAFEQ PASS (184 bytes, 12 relocations, map 1 lines)
+leaf equality 007d0070: LEAFEQ PASS (125 bytes, 8 relocations, map 1 lines)
+leaf equality 007d0a40: LEAFEQ PASS (1159 bytes, 82 relocations, map 1 lines)
+leaf equality 007e81b0: LEAFEQ PASS (69 bytes, 4 relocations, map 1 lines)
+[step 7b] 02:45:24 +180s
+owner link: 14 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=2; LNK2005 symbols or definers gained 0
+[step 8] 02:45:25 +181s
+moves 1 expected 1
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 02:45:34 +190s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 02:45:34 +190s
+[step end] 02:45:34 +190s
+steps (s): 0=11 0b=10 0e=1 1=4 1e=1 1b=0 2=1 2b=2 3=1 3d=0 3b=1 4=14 4c=1 4d=0 4b=29 4w=1 4p=0 5=68 6=0 6b=28 7=0 7c=1 7d=5 7b=1 8=9 9=0 10=0 total=190
+KIT_C_USED_4_GATES_PASS

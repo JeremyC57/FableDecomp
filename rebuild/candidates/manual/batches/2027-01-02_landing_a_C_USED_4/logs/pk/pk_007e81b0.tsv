@@ -1,0 +1,9 @@
+# leaf ?Transfer@CReadableDef@@UAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CPersistTraits@_N@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$CPersistTraits@_N@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?TransferBinaryOut@?$CPersistTraits@_N@@QAEXAAVCDataOutputStream@@AB_N@Z
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	??$ReadType@E@CDataInputStream@@QAEEXZ
+NOADDR	NOADDR	-	-	pickany	101	-	n	n	?ReadEBOOL@CDataInputStream@@QAE_NXZ
+EQ	EQ	00403eb0	a,b	pickany	114	114	y	y	?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z
+NEQ	NEQ	0043314a	b	pickany	62	67	n	n	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z

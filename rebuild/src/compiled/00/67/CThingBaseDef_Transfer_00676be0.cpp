@@ -17,8 +17,8 @@
 //   text calls the one-argument form; the code is the same.
 //   The traits of the component set hold an empty default set, whose destructor is the one `delete[] 0`.
 //   Each flag bit goes through a block-scoped bool and Transfer<bool>(name, value, default) out of line.
-// The three size-mode specializations give the copies the form of their homes (as in 0x00675E20). The readers of CPersistTraits have their body in sight: without it VC7.1 keeps
-//   the store of the traits' zero value, which Fable.exe does not have here, nor in 0x00676AF0 (float).
+// The header switch FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_SIZE gives the copies for long, float and CDefString the form of their homes. The readers of CPersistTraits have their body in
+//   sight: without it VC7.1 keeps the store of the traits' zero value, which Fable.exe does not have here, nor in 0x00676AF0 (float).
 // Naming (NF491 sr491): callee ?TransferBinaryIn@CThingComponentSet@@QAEXPAVCMemoryDataInputStream@@@Z -> ?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z (ptr2ref p0; unit with the self 0x008707A0)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -39,6 +39,8 @@
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY
+#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_SIZE
 #define FABLE_RETAIL_CPERSISTTRAITS
 #define FABLE_RETAIL_CPERSISTTRAITS_BINARYIN_BODY
 #define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
@@ -60,46 +62,6 @@ public:
     void TransferBinaryIn(CMemoryDataInputStream& stream, CThingComponentSet& value) { value.TransferBinaryIn(stream); }
     void TransferBinaryOut(CDataOutputStream& stream, const CThingComponentSet& value) { value.TransferBinaryOut(stream); }
 };
-
-template<> inline void CPersistContext::Transfer<CThingComponentSet>(CThingComponentSet& value)
-{
-    CheckCRC("");
-    CPersistTraits<CThingComponentSet> traits;
-    switch (Mode) {
-    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
-    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
-    }
-}
-
-#pragma optimize("s", on)
-template<> inline void CPersistContext::Transfer<long>(long& value)
-{
-    CheckCRC("");
-    CPersistTraits<long> traits;
-    switch (Mode) {
-    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
-    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
-    }
-}
-template<> inline void CPersistContext::Transfer<float>(float& value)
-{
-    CheckCRC("");
-    CPersistTraits<float> traits;
-    switch (Mode) {
-    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
-    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
-    }
-}
-template<> inline void CPersistContext::Transfer<CDefString>(CDefString& value)
-{
-    CheckCRC("");
-    CPersistTraits<CDefString> traits;
-    switch (Mode) {
-    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
-    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
-    }
-}
-#pragma optimize("", on)
 
 void CThingBaseDef::Transfer(CPersistContext& context)
 {

@@ -1,0 +1,20 @@
+# leaf ?Transfer@CHighlightItemDef@@UAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CPersistTraits@_N@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$CPersistTraits@_N@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CPersistTraits@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$CPersistTraits@M@@QAE@XZ
+EQ	EQ	0040efb0	a,b,c	pickany	109	109	y	y	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?TransferBinaryOut@?$CPersistTraits@_N@@QAEXAAVCDataOutputStream@@AB_N@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?TransferBinaryOut@?$CPersistTraits@M@@QAEXAAVCDataOutputStream@@ABM@Z
+NEQ	NEQ	00431061	b	pickany	64	70	n	n	??$Transfer@M@CPersistContext@@QAEXAAM@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CPersistTraits@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@?$CPersistTraits@J@@QAEXAAVCDataOutputStream@@J@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	88	-	n	n	??$ReadType@E@CDataInputStream@@QAEEXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	101	-	n	n	?ReadEBOOL@CDataInputStream@@QAE_NXZ
+EQ	EQ	00403eb0	a,b	pickany	114	114	y	y	?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z
+NEQ	NEQ	0043314a	b	pickany	62	67	n	n	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+EQ	EQ	0040fe60	a,b,c	pickany	129	129	y	y	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+NEQ	NEQ	00431102	b	pickany	60	65	n	n	??$Transfer@J@CPersistContext@@QAEXAAJ@Z

@@ -1,0 +1,15 @@
+00676ad0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@M@CPersistContext@@QAEXAAM@Z @ 00431061
+00676ad0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@J@CPersistContext@@QAEXAAJ@Z @ 00431102
+006bc290 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z @ 0043314a
+0074c5f0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@J@CPersistContext@@QAEXAAJ@Z @ 00431102
+0077ce00 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@M@CPersistContext@@QAEXAAM@Z @ 00431061
+0077ce00 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@J@CPersistContext@@QAEXAAJ@Z @ 00431102
+0077ce00 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z @ 0043314a
+007b1f10 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@M@CPersistContext@@QAEXAAM@Z @ 00431061
+007b1f10 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@J@CPersistContext@@QAEXAAJ@Z @ 00431102
+007b5740 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z @ 0043314a
+007b7d20 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z @ 0043314a
+007d0070 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@M@CPersistContext@@QAEXAAM@Z @ 00431061
+007d0a40 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@M@CPersistContext@@QAEXAAM@Z @ 00431061
+007d0a40 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@J@CPersistContext@@QAEXAAJ@Z @ 00431102
+007e81b0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z @ 0043314a

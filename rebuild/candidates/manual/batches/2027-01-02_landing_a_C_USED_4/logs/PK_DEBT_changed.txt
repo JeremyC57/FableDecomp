@@ -1,0 +1,15 @@
+006bc290 no-home debt copy changed: ??0?$CPersistTraits@_N@@QAE@XZ
+0074c5f0 no-home debt copy changed: ??0?$CPersistTraits@J@@QAE@XZ
+0074c5f0 no-home debt copy changed: ??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+0077ce00 no-home debt copy changed: ??0?$CPersistTraits@J@@QAE@XZ
+0077ce00 no-home debt copy changed: ??0?$CPersistTraits@M@@QAE@XZ
+0077ce00 no-home debt copy changed: ??0?$CPersistTraits@_N@@QAE@XZ
+007b1f10 no-home debt copy changed: ??0?$CPersistTraits@J@@QAE@XZ
+007b1f10 no-home debt copy changed: ??0?$CPersistTraits@M@@QAE@XZ
+007b5740 no-home debt copy changed: ??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+007b5740 no-home debt copy changed: ??0?$CPersistTraits@_N@@QAE@XZ
+007b7d20 no-home debt copy changed: ??0?$CPersistTraits@_N@@QAE@XZ
+007d0070 no-home debt copy changed: ??0?$CPersistTraits@M@@QAE@XZ
+007d0a40 no-home debt copy changed: ??0?$CPersistTraits@J@@QAE@XZ
+007d0a40 no-home debt copy changed: ??0?$CPersistTraits@M@@QAE@XZ
+007e81b0 no-home debt copy changed: ??0?$CPersistTraits@_N@@QAE@XZ

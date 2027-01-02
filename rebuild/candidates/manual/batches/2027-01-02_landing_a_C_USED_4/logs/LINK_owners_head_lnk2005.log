@@ -1,0 +1,1 @@
+00676be0.obj : error LNK2005: "public: __thiscall CThingComponentSet::~CThingComponentSet(void)" (??1CThingComponentSet@@QAE@XZ) already defined in 00450ba0.obj

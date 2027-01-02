@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 39970 landed candidate objects
+orphan check: preprocessor cache 44208 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39970 hits (4239 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$Transfer@W4ETutorialCategory@@@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CThingComponentSet@@QAE@XZ: 15 landed objects define or reference it, 15 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@W4ETutorialCategory@@@@QAEXAAVCMemoryDataInputStream@@AAW4ETutorialCategory@@@Z: 2 landed objects define or reference it, 2 not cleared

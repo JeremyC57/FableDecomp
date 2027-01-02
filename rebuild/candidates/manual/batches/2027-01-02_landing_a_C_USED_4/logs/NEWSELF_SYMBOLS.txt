@@ -1,0 +1,4 @@
+??$Transfer@W4ETutorialCategory@@@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z
+??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ
+??1CThingComponentSet@@QAE@XZ
+?TransferBinaryIn@?$CPersistTraits@W4ETutorialCategory@@@@QAEXAAVCMemoryDataInputStream@@AAW4ETutorialCategory@@@Z

@@ -1,0 +1,5 @@
+SELECTION_CHANGE 0040fef0 NODUPLICATES -> ANY NOT STATED (template) ?TransferBinaryIn@?$CPersistTraits@W4ETutorialCategory@@@@QAEXAAVCMemoryDataInputStream@@AAW4ETutorialCategory@@@Z
+SELECTION_CHANGE 00450ba0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CThingComponentSet@@QAE@XZ
+SELECTION_CHANGE 00452045 NODUPLICATES -> ANY NOT STATED (template) ??$Transfer@W4ETutorialCategory@@@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z
+SELECTION_CHANGE 00676ad0 NODUPLICATES -> ANY NOT STATED (template) ??1?$CPersistTraits@VCThingComponentSet@@@@QAE@XZ
+SELECTION_CHANGE summary: 14 rows measured, 10 unchanged, 4 changed, 0 not measured

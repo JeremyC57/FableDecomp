@@ -428,7 +428,7 @@ template<class T> inline T FABLE_FASTCALL CPersistContext::GetDefaultVal() { CPe
 #include "engine/CPersistTraits.h"
 template<class T> void FABLE_FASTCALL GFSerialiseVectorBinaryIn(CMemoryDataInputStream&,std::vector<T,std::allocator<T> >&);
 template<class T> void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream&,std::vector<T,std::allocator<T> >&);
-#ifndef FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#if !defined(FABLE_RETAIL_CCREATUREDEF_TRANSFER) || defined(FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_SIZE)
 template<class T> void CPersistContext::Transfer(T& value)
 {
     CheckCRC("");
@@ -442,6 +442,43 @@ template<class T> void CPersistContext::Transfer(T& value)
         break;
     }
 }
+#endif
+#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_SIZE
+// Opt-in (the Transfer functions of definition classes, e.g. 0x0077CE00): the copies of Transfer<T>(T&) in Fable.exe are size code (long 0x00431102, float 0x00431061,
+// bool 0x0043314A, CDefString 0x0045228F). VC7.1 gives a template instance the mode of the end of the file and a specialization the mode
+// at its definition, so the body above stands here once more for these types. The functions that expand it stay speed code.
+// Transfer<T>(T&) and TransferVector<T> stand twice in this block, above and here: a change to one body has to be made in the other too.
+#define FABLE_CPERSISTCONTEXT_TRANSFER_SIZE(T) \
+template<> inline void CPersistContext::Transfer<T>(T& value) \
+{ \
+    CheckCRC(""); \
+    CPersistTraits<T> traits; \
+    switch (Mode) { \
+    case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break; \
+    case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break; \
+    } \
+}
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+FABLE_CPERSISTCONTEXT_TRANSFER_SIZE(long)
+FABLE_CPERSISTCONTEXT_TRANSFER_SIZE(float)
+FABLE_CPERSISTCONTEXT_TRANSFER_SIZE(bool)
+#ifdef FABLE_RETAIL_CCREATUREDEF_TRANSFER
+FABLE_CPERSISTCONTEXT_TRANSFER_SIZE(CDefString)
+#endif
+template<> inline void CPersistContext::TransferVector<long>(std::vector<long,std::allocator<long> >& value)   // 0x00466A47
+{
+    CheckCRC("");
+    switch (Mode) {
+    case MODE_LOAD_BINARY: GFSerialiseVectorBinaryIn(*PLoadStream, value); break;
+    default: GFSerialiseVectorBinaryOut(*PSaveStream, value); break;
+    }
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#undef FABLE_CPERSISTCONTEXT_TRANSFER_SIZE
 #endif
 template<class T> void CPersistContext::TransferVector(std::vector<T,std::allocator<T> >& value)
 {

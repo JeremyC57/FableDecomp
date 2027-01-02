@@ -1,0 +1,4 @@
+# leaf ?Transfer@CShoveHaPennyRegionDef@@UAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@?$CPersistTraits@M@@SAXPAVCDataOutputStream@@ABM@Z
+NEQ	NEQ	004107e0	b	pickany	65	32	n	n	??$Transfer@M@CPersistContext@@QAEXPBDAAM@Z

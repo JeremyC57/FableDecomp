@@ -1,0 +1,10 @@
+??$ReadType@E@CDataInputStream@@QAEEXZ
+??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+??0?$CPersistTraits@_N@@QAE@XZ
+??1?$CPersistTraits@_N@@QAE@XZ
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadEBOOL@CDataInputStream@@QAE_NXZ
+?TransferBinaryIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefString@@@Z
+?TransferBinaryOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCDataOutputStream@@ABVCDefString@@@Z
+?TransferBinaryOut@?$CPersistTraits@_N@@QAEXAAVCDataOutputStream@@AB_N@Z
+?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z
