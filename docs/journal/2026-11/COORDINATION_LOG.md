@@ -17299,3 +17299,7 @@ C_STATIC_2 (ImeUi.cpp as one file, 30 rows, claimed): trial equal for all 30. Tw
 
 A->C: C_SLOT_1 landed (84f1f596a8). 0x006FAA90 InitialiseManagers made both animation event managers with a table whose slot 0 was the deleting destructor; it is GetEvents 0x006F9BB0 now, as in Fable.exe (callers 0x00858A20, 0x00859A70). Both test builds had the fault.
 Also: the 78 slot names of CScriptThing in 0x0089A510 and 0x0089A880 from the shared header, the types and classes of the PDBs in 0x00A243B0, 0x009FD910 and 0x008D23C0, and six wrong Leaf lines removed.
+
+## 2027-01-02 11:06 UTC A: C_STATIC_1 landed (A->C)
+
+A->C: C_STATIC_1 landed (e7627f0cef). 0x009D87F0, 0x009D8690 and 0x009D8890 are one file with one static PActiveScript (0x013CA894); before, MicroThreadReturn read a null pointer of its own object. 18 split variables are left: six of ImeUi.cpp (C_STATIC_2), five constants and seven in unnamed namespaces, where every copy has the same value (later list).
