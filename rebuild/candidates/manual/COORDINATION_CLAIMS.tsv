@@ -6915,3 +6915,4 @@ date	account	item	kind	status	note
 2027-01-02	A	00a7dad0	naming	claimed	C_SMALLVEC_1 (ED7): comment only
 2027-01-02	A	0040fef0,00450ba0,00452045,00676ad0,00676be0,006bc290,0074c5f0,0077ce00,007b1f10,007b5740,007b7d20,007d0070,007d0a40,007e81b0	naming	landed	C_USED_4 (ED7), 4b2fe0dba3
 2027-01-02	A	00c89be0	naming	claimed	C_VORBIS_1 (ED6): comment line with the flags of its unit
+2027-01-02	A	00c8bb20,00c8a7e0,00c8a920,00c8a950,00c8a960,00c8aa00,00c8aa80,00c8b880,00c8b9b0,00c8b9d0,00c8bae0,00c8bb10,00c8cb70,00c931d0,00c93c40,00c8d970,00c8d9c0,00c8dd30,00c8dd90,00c8de50,00c8f200,00c8f5f0,00c8ff00,00c90d40,00c9dd40,00c9ef70,00c92640,00c94810,00c94310,00c943f0,00c94490,00c94ee0,00c95580,00c96450,00c965c0,00c9fe80,00c9fea0,00c9ff80	naming	claimed	C_VORBIS_2 (ED6): the rest of vorbisfile.c, _vp_noisemask, and library functions strong in more than one unit
