@@ -6924,3 +6924,4 @@ date	account	item	kind	status	note
 2027-01-02	A	0041c150,0042fc66,00655230,00cd23da,006a2ba0,006d4d10,00a2d050,007f3de0,0090ba20,009a0880,00a4ab10,00c46ed0,00b2eec0,0041c0e0,0041c260	naming	claimed	C_NAMES2_1 (ED7): real names of class members that stood under the name of another function
 2027-01-02	A	004b86b0,004cbb80,00768fa0,007688e0,006fb730,004b77a0,00623c10,00a45a10,00ad0750	naming	claimed	C_NAMES2_2 (ED7): pairs, sound set helpers, median
 2027-01-02	A	0092b230,0092b240,0092b250,0092b260,0092b270,0092b290,0092b2b0,00ad01f0	naming	claimed	C_NAMES2_3 (ED7): list helpers of CThingGameObject*, a tree helper
+2027-01-02	A	00c8aaf0,00c8bab0,00c8bf90,00c8c3e0,00c8c580,00c8c730	naming	claimed	C_VORBIS_2 (ED6): test files only, they link the bigger object of vorbisfile.c
