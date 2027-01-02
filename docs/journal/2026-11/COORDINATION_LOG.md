@@ -17272,3 +17272,12 @@ A->C: a decision by the owner's three tests (2026-12-28), one address: 0x00A10DC
 2. Behaviour: 320 emulator runs of the short form with ~CRenderTarget 0x004979A0 against 0x009FBD00, no difference; 42 of 44 planted mistakes found, the other two change nothing.
 3. Clean C++: the class as in the shared header. A helper that destroys a CRenderTarget only to get the bytes was ruled out.
 The line is in rebuild/oracles/slot_copy.tsv (coordinator's list). No check is changed for other rows.
+
+## 2027-01-02 10:16 UTC A: 12 variables that our sources split without a word (A->C)
+
+A->C: a second kind of fault that no check sees (found by ED6): a variable that is `static` in its original file is declared `static` in several of our rows, so that a build from the sources gives each object its own variable. Bytes and addresses of every row are equal. Measured over all 51,657 objects: 12 variables.
+- 0x013CA894 PActiveScript (MicroThread): 0x009D87F0 sets it, 0x009D8690 and 0x009D8890 read their own. Run with our three objects: MicroThreadReturn reads address 0 and crashes. Cure C_STATIC_1, one file for the three, right after C_SLOT_1.
+- six of ImeUi.cpp: 0x0143E8B8, 0x0143E688, 0x0143E618, 0x0143CD50, 0x0143E8AF, 0x013AC748: C_STATIC_2, the unit of ImeUi.
+- five constants with an initializer: 0x013BB6FC, 0x013BB700, 0x013BC3AC, 0x013CA8A8, 0x0143782C: C_STATIC_3.
+Our test builds did not have this fault: the link tool joins private variables of one address (__lkvar_013ca894, __lkvar_0143e8b8 and __lkvar_013bc3ac stand in both build.map files). It is a fault of the sources.
+Checked beside it (A, keep/A/datasweep): no variable has two different external names in the current objects. 137 variables in unnamed namespaces have another hash in each file, but all are only declared; a link without the tool stops at them, they cannot split unseen.
