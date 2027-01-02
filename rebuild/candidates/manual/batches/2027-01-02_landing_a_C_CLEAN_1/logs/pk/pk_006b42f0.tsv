@@ -1,0 +1,18 @@
+# leaf ?RenderUpdate@CEnvironment@@QAEXM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBFloatColour@@QAE@MMMM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetSpellEffectInterface@CEnvironment@@QAEAAVCEnvironmentSpellEffectInterface@@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CEngineColourFilterSettings@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDisplayEngine@CMainGameComponent@@QAEAAVCDisplayEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Get3DEngine@CDisplayEngine@@QAEAAVCIEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$CArray@J@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$CArray@M@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?resize@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@V?$allocator@UCThemeChannel@CIDrawEnvironmentParams@@@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@V?$allocator@UCThemeChannel@CIDrawEnvironmentParams@@@std@@@std@@QAEPAUCThemeChannel@CIDrawEnvironmentParams@@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$GFLimit@MMH@@YIXAAMABMABH@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??4CIDrawEnvironmentTextureSet@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??A?$CArray@UCThemeChannel@CIDrawEnvironmentParams@@@@QAEAAUCThemeChannel@CIDrawEnvironmentParams@@I@Z
+EQ	EQ	01229390	a	static	10	10	y	y	_$E2

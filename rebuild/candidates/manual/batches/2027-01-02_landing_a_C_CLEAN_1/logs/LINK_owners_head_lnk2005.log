@@ -1,0 +1,1 @@
+01229390.obj : error LNK2005: "public: void __thiscall CEnvironment::RenderUpdate(float)" (?RenderUpdate@CEnvironment@@QAEXM@Z) already defined in 006b42f0.obj

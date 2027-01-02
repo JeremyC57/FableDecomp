@@ -1,0 +1,2 @@
+HEAD	00412b00 (strong) v 0x004083E0 (strong): ?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ [the landed parent unit 0x0040CEC0 carries it]
+HEAD	00412b00 (pickany) v 0x004065D0 (strong): ?GetDefaultProfileName@CUserProfileManager@@QBE?AVCWideString@@XZ [the landed parent unit 0x0040CEC0 carries it]

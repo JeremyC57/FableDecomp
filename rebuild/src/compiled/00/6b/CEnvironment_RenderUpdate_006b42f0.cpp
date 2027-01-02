@@ -12,7 +12,8 @@
 //   (accurately renormalised); then fetches this frame's radial-blur and displacement parameters from the spell-effect interface
 //   into the params' ScreenEffectParams and hands its screen-filter parameters to the 3D engine as a colour filter.
 // Callees: CEnvironment::Update 0x006B3FF0; CThemeChannel ctor 0x006B5FB0 / dtor 0x006B5B80 and vector<CThemeChannel>::resize(n, x)
-//   0x006B6D90 (STLport resize(n) expands to resize(n, T()) with the value temporary at [esp+0D4h]); CBlendedEnvironmentTheme ctor
+//   0x006B6D90 (STLport resize(n) expands to resize(n, T()) with the value temporary at [esp+0D4h]; resize(n, x) is declared only,
+//   its copy in this object was another one than 0x006B6D90); CBlendedEnvironmentTheme ctor
 //   0x008864A0 + atexit 0x004012BC; CBlendedEnvironmentTheme::Blend 0x00887B70; vector<long> / vector<float>::operator= 0x00454886 /
 //   0x0045EF2D (the implicit CIDrawEnvironmentTextureSet::operator=); C3DVector::AccurateNormalise 0x00A14440;
 //   CEnvironmentSpellEffectInterface::GetRenderFrameInterpolatedRadialBlurParameters / DisplacementParameters /
@@ -49,6 +50,7 @@
 #define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_RENDERFRAME
 #define FABLE_RETAIL_C3DVECTOR_ACCURATENORMALISE
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
 #define FABLE_RETAIL_CGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT

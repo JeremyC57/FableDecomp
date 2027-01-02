@@ -1,0 +1,5 @@
+007dfaf0.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+007dfaf0.obj ??_7CTCWallMountEffects@@6B@ retail 0126fc84 slots 28 OK notes 0
+  0 OK 007dfad0 ??_ECTCWallMountEffects@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

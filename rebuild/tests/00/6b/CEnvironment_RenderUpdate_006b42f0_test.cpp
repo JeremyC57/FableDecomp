@@ -1,142 +1,137 @@
-// Behaviour test for 0x006B42F0 CEnvironment::RenderUpdate(float frame_fraction): a standalone copy of the row's logic over a
-// small model (6 blended themes per tick state, 19 colours, 30 scalers, 3 texture sets of two arrays each), with stand-ins for the
-// out-of-line callees (Update, Blend, AccurateNormalise, the three spell-effect getters, the engine's SetScreenColourFilter).
-#include <cstdio>
-#include <cmath>
+// Behaviour test of 0x006B42F0 CEnvironment::RenderUpdate, run on the row's own object. The functions that it calls are written here: each
+// notes its call with its arguments, so the order of the calls is compared too. All numbers are exact in a float, and so are the results.
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CENVIRONMENT
+#define FABLE_RETAIL_CENVIRONMENT_RENDERUPDATE
+#define FABLE_RETAIL_CENVIRONMENT_TICKSTATES
+#define FABLE_RETAIL_CENVIRONMENT_SPELLEFFECTINTERFACE
+#define FABLE_RETAIL_CENVIRONMENT_VIRTUALS
+#define FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_SCREENEFFECTS
+#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_RENDERFRAME
+#define FABLE_RETAIL_C3DVECTOR_ACCURATENORMALISE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_CGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#include "engine/CEnvironment.h"
+#include "engine/CEnvironmentSpellEffectInterface.h"
+#include "engine/CEngineColourFilterSettings.h"
+#include "engine/CMainGameComponent.h"
+#include <stdio.h>
+#include <string.h>
+#include <stdarg.h>
 
-struct Colour { float R, G, B, A; };
-struct Vec3 {
-    float X, Y, Z;
-    Vec3 operator*(float s) const { Vec3 r; r.X = X * s; r.Y = Y * s; r.Z = Z * s; return r; }
-    Vec3 operator+(const Vec3& o) const { Vec3 r; r.X = X + o.X; r.Y = Y + o.Y; r.Z = Z + o.Z; return r; }
-    void AccurateNormalise() { float m = (float)std::sqrt(X * X + Y * Y + Z * Z); if (m > 0.0f) { X /= m; Y /= m; Z /= m; } }
-};
-struct TextureSet { long Textures[2]; float Blends[2]; };
-struct Theme { float TimeOfDay; Colour Colours[19]; float Scalers[30]; TextureSet TextureSets[3];
-    // stand-in for 0x00887B70 Blend: out = this * (1 - t) + other * t, componentwise
-    void Blend(Theme& out, const Theme& other, float t) const {
-        int i;
-        out.TimeOfDay = TimeOfDay * (1.0f - t) + other.TimeOfDay * t;
-        for (i = 0; i < 19; ++i) {
-            out.Colours[i].R = Colours[i].R * (1.0f - t) + other.Colours[i].R * t;
-            out.Colours[i].G = Colours[i].G; out.Colours[i].B = other.Colours[i].B; out.Colours[i].A = 1.0f;
-        }
-        for (i = 0; i < 30; ++i) out.Scalers[i] = Scalers[i] * (1.0f - t) + other.Scalers[i] * t;
-        for (i = 0; i < 3; ++i) { out.TextureSets[i] = t < 0.5f ? TextureSets[i] : other.TextureSets[i]; }
+typedef CIDrawEnvironmentParams::CThemeChannel Channel;
+typedef NEnvironmentInternal::CBlendedEnvironmentTheme Theme;
+static char g_log[8192]; static int g_fails;
+static void Note(const char* f, ...) { va_list a; va_start(a, f); size_t n = strlen(g_log); if (n < sizeof g_log - 200) vsprintf(g_log + n, f, a); va_end(a); }
+static void Check(bool ok, const char* what, long i) { if (!ok && ++g_fails < 20) printf("not so: %s %ld\n", what, i); }
+#define CHECK(c, i) Check(c, #c, i)
+
+static double g_environmentWords[sizeof(CEnvironment) / 8 + 1];
+#define ENV (*(CEnvironment*)g_environmentWords)
+#define OUT (ENV.InterpolatedEnvironmentParams)
+static double g_channelWords[6][sizeof(Channel) / 8];
+#define CHANNEL(i) (*(Channel*)g_channelWords[i])
+static Theme* g_static; static const Channel* g_empty; static float g_fraction; static int g_blends;
+
+// ---- the functions outside ----
+void CEnvironment::Update(float time) { Note("Update(%g);", time); PassedFirstUpdate = true; GameTickState.Time = 24.0f; }
+Channel::CThemeChannel() { Note("Channel;"); g_empty = this; }
+Channel::~CThemeChannel() { Note(g_empty == this ? "~Channel;" : "~OTHER;"); }
+template<> void std::vector<Channel>::resize(size_type n, const Channel& x)
+{
+    Note("resize(%u)%s;", n, (void*)this == (void*)&OUT.ThemeChannels && &x == g_empty ? "" : " OTHER");
+    *(Channel**)this = &CHANNEL(0); ((Channel**)this)[1] = &CHANNEL(0) + n;
+}
+Theme::CBlendedEnvironmentTheme() { Note("Theme;"); g_static = this; }
+Theme::~CBlendedEnvironmentTheme() { }
+extern "C" int __cdecl atexit(void (__cdecl* f)()) { if (g_static) Note("atexit;"); return 0; }   // the C library registers its own functions before main
+static long TextureWord(long channel, long set, long which) { return 1000 * (g_blends + 1) + channel * 10 + set * 2 + which; }
+void Theme::Blend(Theme& result, const Theme& other, float t) const
+{
+    long channel = this - ENV.PrevGameTickState.BlendedTheme;
+    Note("Blend(%ld,%g)%s;", channel, t, &other == ENV.GameTickState.BlendedTheme + channel && &result == g_static ? "" : " OTHER");
+    for (long i = 0; i < 19; ++i) { float* c = (float*)&result.Colours[i]; for (long k = 0; k < 4; ++k) c[k] = channel * 256 + i * 4 + k + t; }
+    for (long j = 0; j < 30; ++j) result.Scalers[j] = channel * 256 + j + 128 + t;
+    for (long s = 0; s < 3; ++s) { *(long*)&result.TextureSets[s].Textures = TextureWord(channel, s, 0); *(long*)&result.TextureSets[s].Blends = TextureWord(channel, s, 1); }
+    ++g_blends;
+}
+template<> std::vector<long>& std::vector<long>::operator=(const std::vector<long>& x) { *(long*)this = *(const long*)&x; Note("t"); return *this; }
+template<> std::vector<float>& std::vector<float>::operator=(const std::vector<float>& x) { *(long*)this = *(const long*)&x; Note("b"); return *this; }
+C3DVector& C3DVector::AccurateNormalise()
+{
+    Note("Normalise %s;", this == &OUT.SunVector ? "sun" : this == &OUT.MoonVector ? "moon" : this == &OUT.DiffuseVector ? "diffuse" : "OTHER");
+    X *= 2.0f; Y *= 4.0f; Z *= 8.0f; return *this;
+}
+static CEnvironmentSpellEffectInterface* const g_spells = (CEnvironmentSpellEffectInterface*)0x1230;
+template <class T> static T Numbers(float first) { T r; float* f = (float*)&r; for (long i = 0; i < sizeof r / 4; ++i) f[i] = first + i; return r; }
+CIDrawEnvironmentRadialBlurParameters CEnvironmentSpellEffectInterface::GetRenderFrameInterpolatedRadialBlurParameters(float t)
+{ Note("Blur(%g)%s;", t, this == g_spells ? "" : " OTHER"); return Numbers<CIDrawEnvironmentRadialBlurParameters>(300 + t); }
+CIDrawEnvironmentDisplacementParameters CEnvironmentSpellEffectInterface::GetRenderFrameInterpolatedDisplacementParameters(float t)
+{ Note("Displacement(%g)%s;", t, this == g_spells ? "" : " OTHER"); return Numbers<CIDrawEnvironmentDisplacementParameters>(400 + t); }
+CIDrawEnvironmentScreenFilterParameters CEnvironmentSpellEffectInterface::GetRenderFrameInterpolatedScreenFilterParameters(float t)
+{ Note("Filter(%g)%s;", t, this == g_spells ? "" : " OTHER"); return Numbers<CIDrawEnvironmentScreenFilterParameters>(500 + t); }
+
+// the engine: the main game component holds the display engine at +0x28, that one the 3D engine at +0x2C, whose slot 61 takes the colour filter
+static void* g_slots[80]; static void* g_engine[1] = { g_slots }; static void* g_display[12]; static void* g_main[11];
+CMainGameComponent* CMainGameComponent::PMainGameComponent = (CMainGameComponent*)g_main;
+static void __fastcall SetFilter(void* self, int, const CEngineColourFilterSettings& filter)
+{
+    Note("SetFilter%s;", self == (void*)g_engine ? "" : " OTHER");
+    for (long i = 0; i < 8; ++i) CHECK(((const float*)&filter)[i] == 500 + g_fraction + i, i);
+}
+static void __fastcall OtherSlot(void*, int, const void*) { Note("OTHER SLOT;"); }
+
+// ---- the input and the expected result ----
+static void SetVector(C3DVector& v, float first) { v.X = first; v.Y = first + 1; v.Z = first + 2; }
+static void SetState(CEnvironment::CEnvironmentGameTickState& s, float first)
+{
+    s.Time = first; s.WindSpeed = first + 16; s.ThemeWindSpeed = first + 32;
+    SetVector(s.WindDirection, first + 64); SetVector(s.ThemeWindDirection, first + 96); SetVector(s.SunVector, first + 128);
+    SetVector(s.MoonVector, first + 160); SetVector(s.DiffuseVector, first + 192); SetVector(s.ShadowVector, first + 224);
+}
+static bool Is(const C3DVector& v, float first, float now, float mx, float my, float mz)   // the interpolated vector, times what AccurateNormalise above does
+{ return v.X == (first + now) * mx && v.Y == (first + now + 1) * my && v.Z == (first + now + 2) * mz; }
+static void Run(float fraction, float used, bool first, bool update)
+{
+    static char expect[8192]; long c, i, k; static double before[sizeof g_environmentWords / 8];
+    g_log[0] = 0; g_fraction = used; g_blends = 0; g_empty = 0;
+    ENV.PassedFirstUpdate = !update; ENV.SpellEffectInterface_ptr = g_spells;
+    SetState(ENV.PrevGameTickState, 8.0f); SetState(ENV.GameTickState, 24.0f); SetVector(OUT.ShadowVector, 77.0f);
+    if (update) ENV.GameTickState.Time = 8.0f;                 // Update gives the new time, which the result must use
+    for (c = 0; c < 6; ++c) memset(&CHANNEL(c), 0, sizeof(Channel));
+    memcpy(before, g_environmentWords, sizeof before);
+    ENV.RenderUpdate(fraction);
+
+    expect[0] = 0; char* e = expect;
+    if (update) e += sprintf(e, "Update(0);");
+    e += sprintf(e, "Channel;resize(6);~Channel;"); if (first) e += sprintf(e, "Theme;atexit;");
+    for (c = 0; c < 6; ++c) e += sprintf(e, "Blend(%ld,%g);tbtbtb", c, used);
+    sprintf(e, "Normalise sun;Normalise moon;Normalise diffuse;Blur(%g);Displacement(%g);Filter(%g);SetFilter;", used, used, used);
+    if (strcmp(g_log, expect)) { ++g_fails; printf("calls\n %s\nexpected\n %s\n", g_log, expect); }
+
+    float now = 16 * used;
+    CHECK(OUT.Time == 8 + now, 0); CHECK(OUT.WindSpeed == 24 + now, 0); CHECK(OUT.ThemeWindSpeed == 40 + now, 0);
+    CHECK(Is(OUT.WindDirection, 72, now, 1, 1, 1), 0); CHECK(Is(OUT.ThemeWindDirection, 104, now, 1, 1, 1), 0);
+    CHECK(Is(OUT.SunVector, 136, now, 2, 4, 8), 0); CHECK(Is(OUT.MoonVector, 168, now, 2, 4, 8), 0); CHECK(Is(OUT.DiffuseVector, 200, now, 2, 4, 8), 0);
+    CHECK(Is(OUT.ShadowVector, 77, 0, 1, 1, 1), 0);            // is not interpolated
+    for (c = 0; c < 6; ++c) {
+        for (i = 0; i < 19; ++i) for (k = 0; k < 4; ++k) CHECK(((float*)&CHANNEL(c).Colours[i])[k] == c * 256 + i * 4 + k + used, c * 100 + i);
+        for (i = 0; i < 30; ++i) CHECK(CHANNEL(c).Scalers[i] == c * 256 + i + 128 + used, c * 100 + i);
+        for (i = 0; i < 3; ++i) { g_blends = c; CHECK(*(long*)&CHANNEL(c).TextureSets[i].Textures == TextureWord(c, i, 0), c * 100 + i); CHECK(*(long*)&CHANNEL(c).TextureSets[i].Blends == TextureWord(c, i, 1), c * 100 + i); }
     }
-};
-struct Channel { Colour Colours[19]; float Scalers[30]; TextureSet TextureSets[3]; };
-struct TickState { Theme BlendedTheme[6]; float Time, WindSpeed; Vec3 WindDirection; float ThemeWindSpeed;
-    Vec3 ThemeWindDirection, SunVector, MoonVector, DiffuseVector, ShadowVector; };
-struct RadialBlur { float V[20]; };
-struct Displacement { Colour MonochromeEffectColour; };
-struct ScreenFilter { float Alpha, Saturation, Contrast, Brightness; Colour Tint; };
-struct FilterSettings { float Alpha, Saturation, Contrast, Brightness; Colour Tint; };
-struct Params { float Time; Vec3 WindDirection; float WindSpeed; Vec3 ThemeWindDirection; float ThemeWindSpeed;
-    Vec3 SunVector, MoonVector, DiffuseVector, ShadowVector; Channel ThemeChannels[6]; long ChannelCount;
-    RadialBlur Blur; Displacement Disp; };
-
-static int g_update_calls = 0;
-static float g_last_fraction[3];
-static FilterSettings g_filter;
-static int g_filter_calls = 0;
-
-struct SpellInterface {
-    RadialBlur GetRadialBlur(float t) { g_last_fraction[0] = t; RadialBlur r; for (int i = 0; i < 20; ++i) r.V[i] = t + (float)i; return r; }
-    Displacement GetDisplacement(float t) { g_last_fraction[1] = t; Displacement d; d.MonochromeEffectColour.R = t; d.MonochromeEffectColour.G = 2.0f;
-        d.MonochromeEffectColour.B = 3.0f; d.MonochromeEffectColour.A = 4.0f; return d; }
-    ScreenFilter GetScreenFilter(float t) { g_last_fraction[2] = t; ScreenFilter f; f.Alpha = t; f.Saturation = 0.5f; f.Contrast = 0.25f;
-        f.Brightness = 0.125f; f.Tint.R = 1.0f; f.Tint.G = 0.75f; f.Tint.B = 0.5f; f.Tint.A = 0.25f; return f; }
-};
-static void SetScreenColourFilter(const FilterSettings& s) { g_filter = s; ++g_filter_calls; }
-
-struct Env {
-    bool PassedFirstUpdate;
-    TickState GameTickState, PrevGameTickState;
-    Params InterpolatedEnvironmentParams;
-    SpellInterface* SpellEffectInterface;
-    void Update(float) { ++g_update_calls; PassedFirstUpdate = true; }
-    void RenderUpdate(float frame_fraction) {
-        if (!PassedFirstUpdate) { Update(0.0f); }
-        if (frame_fraction < 0.0f) frame_fraction = 0.0f;           // GFLimit(frame_fraction, 0.0f, 1.0f)
-        else if (frame_fraction > 1.0f) frame_fraction = 1.0f;
-        float one_minus = 1.0f - frame_fraction;
-        Params& p = InterpolatedEnvironmentParams;
-        p.Time = PrevGameTickState.Time * one_minus + GameTickState.Time * frame_fraction;
-        p.ChannelCount = 6;                                          // ThemeChannels.resize(6)
-        static Theme interpolated_theme;
-        for (long channel = 0; channel < 6; ++channel) {
-            PrevGameTickState.BlendedTheme[channel].Blend(interpolated_theme, GameTickState.BlendedTheme[channel], frame_fraction);
-            long i;
-            for (i = 0; i < 19; ++i) p.ThemeChannels[channel].Colours[i] = interpolated_theme.Colours[i];
-            for (i = 0; i < 30; ++i) p.ThemeChannels[channel].Scalers[i] = interpolated_theme.Scalers[i];
-            for (i = 0; i < 3; ++i) p.ThemeChannels[channel].TextureSets[i] = interpolated_theme.TextureSets[i];
-        }
-        p.WindDirection = PrevGameTickState.WindDirection * one_minus + GameTickState.WindDirection * frame_fraction;
-        p.WindSpeed = PrevGameTickState.WindSpeed * one_minus + GameTickState.WindSpeed * frame_fraction;
-        p.ThemeWindDirection = PrevGameTickState.ThemeWindDirection * one_minus + GameTickState.ThemeWindDirection * frame_fraction;
-        p.ThemeWindSpeed = PrevGameTickState.ThemeWindSpeed * one_minus + GameTickState.ThemeWindSpeed * frame_fraction;
-        p.SunVector = PrevGameTickState.SunVector * one_minus + GameTickState.SunVector * frame_fraction;
-        p.MoonVector = PrevGameTickState.MoonVector * one_minus + GameTickState.MoonVector * frame_fraction;
-        p.DiffuseVector = PrevGameTickState.DiffuseVector * one_minus + GameTickState.DiffuseVector * frame_fraction;
-        p.SunVector.AccurateNormalise();
-        p.MoonVector.AccurateNormalise();
-        p.DiffuseVector.AccurateNormalise();
-        p.Blur = SpellEffectInterface->GetRadialBlur(frame_fraction);
-        p.Disp = SpellEffectInterface->GetDisplacement(frame_fraction);
-        ScreenFilter sf = SpellEffectInterface->GetScreenFilter(frame_fraction);
-        FilterSettings fs;
-        fs.Alpha = sf.Alpha; fs.Saturation = sf.Saturation; fs.Contrast = sf.Contrast; fs.Brightness = sf.Brightness; fs.Tint = sf.Tint;
-        SetScreenColourFilter(fs);
-    }
-};
-
-static bool near_(float a, float b) { return std::fabs(a - b) < 1e-4f; }
-static Vec3 V(float x, float y, float z) { Vec3 v; v.X = x; v.Y = y; v.Z = z; return v; }
-
+    for (i = 0; i < 20; ++i) CHECK(((float*)&OUT.ScreenEffectParams.RadialBlur)[i] == 300 + used + i, i);
+    for (i = 0; i < 4; ++i) CHECK(((float*)&OUT.ScreenEffectParams.Displacement)[i] == 400 + used + i, i);
+    if (!update) CHECK(!memcmp(before, g_environmentWords, (char*)&OUT - (char*)g_environmentWords), 0);   // the two states stay as they are
+    CHECK(!memcmp((char*)before + sizeof(CEnvironment) - 28, (char*)g_environmentWords + sizeof(CEnvironment) - 28, 28), 0);   // and what stands behind the result
+}
 int main()
 {
-    static Env env;
-    static SpellInterface spell;
-    int fail = 0;
-    env.PassedFirstUpdate = false;
-    env.SpellEffectInterface = &spell;
-    for (int k = 0; k < 6; ++k) {
-        for (int i = 0; i < 30; ++i) { env.PrevGameTickState.BlendedTheme[k].Scalers[i] = (float)(k * 100 + i); env.GameTickState.BlendedTheme[k].Scalers[i] = (float)(k * 100 + i + 10); }
-        for (int i = 0; i < 19; ++i) { env.PrevGameTickState.BlendedTheme[k].Colours[i].R = 0.0f; env.GameTickState.BlendedTheme[k].Colours[i].R = 1.0f;
-            env.PrevGameTickState.BlendedTheme[k].Colours[i].G = (float)k; env.GameTickState.BlendedTheme[k].Colours[i].B = (float)i; }
-        for (int i = 0; i < 3; ++i) { env.PrevGameTickState.BlendedTheme[k].TextureSets[i].Textures[0] = 1; env.GameTickState.BlendedTheme[k].TextureSets[i].Textures[0] = 2; }
-    }
-    env.PrevGameTickState.Time = 10.0f; env.GameTickState.Time = 20.0f;
-    env.PrevGameTickState.WindSpeed = 1.0f; env.GameTickState.WindSpeed = 3.0f;
-    env.PrevGameTickState.ThemeWindSpeed = 2.0f; env.GameTickState.ThemeWindSpeed = 6.0f;
-    env.PrevGameTickState.WindDirection = V(1, 0, 0); env.GameTickState.WindDirection = V(0, 1, 0);
-    env.PrevGameTickState.ThemeWindDirection = V(2, 0, 0); env.GameTickState.ThemeWindDirection = V(0, 0, 2);
-    env.PrevGameTickState.SunVector = V(3, 0, 0); env.GameTickState.SunVector = V(0, 3, 0);
-    env.PrevGameTickState.MoonVector = V(0, 0, 4); env.GameTickState.MoonVector = V(0, 4, 0);
-    env.PrevGameTickState.DiffuseVector = V(0, 5, 0); env.GameTickState.DiffuseVector = V(0, 5, 0);
-
-    env.RenderUpdate(0.25f);
-    Params& p = env.InterpolatedEnvironmentParams;
-    if (g_update_calls != 1) fail = 1;
-    if (!near_(p.Time, 12.5f) || !near_(p.WindSpeed, 1.5f) || !near_(p.ThemeWindSpeed, 3.0f)) fail = 2;
-    if (!near_(p.WindDirection.X, 0.75f) || !near_(p.WindDirection.Y, 0.25f) || !near_(p.ThemeWindDirection.Z, 0.5f)) fail = 3;
-    if (!near_(p.SunVector.X * p.SunVector.X + p.SunVector.Y * p.SunVector.Y + p.SunVector.Z * p.SunVector.Z, 1.0f)) fail = 4;
-    if (!near_(p.SunVector.X, 0.948683f) || !near_(p.DiffuseVector.Y, 1.0f)) fail = 5;
-    if (p.ChannelCount != 6 || !near_(p.ThemeChannels[3].Scalers[29], 331.5f) || !near_(p.ThemeChannels[5].Colours[18].R, 0.25f)
-        || !near_(p.ThemeChannels[2].Colours[7].G, 2.0f) || !near_(p.ThemeChannels[0].Colours[7].B, 7.0f) || p.ThemeChannels[4].TextureSets[2].Textures[0] != 1) fail = 6;
-    if (!near_(p.Blur.V[19], 19.25f) || !near_(p.Disp.MonochromeEffectColour.R, 0.25f) || !near_(p.Disp.MonochromeEffectColour.A, 4.0f)) fail = 7;
-    if (g_filter_calls != 1 || !near_(g_filter.Alpha, 0.25f) || !near_(g_filter.Saturation, 0.5f) || !near_(g_filter.Brightness, 0.125f)
-        || !near_(g_filter.Tint.G, 0.75f) || !near_(g_filter.Tint.A, 0.25f)) fail = 8;
-
-    env.RenderUpdate(1.75f);                                         // clamped to 1: no second Update, the current state wins
-    if (g_update_calls != 1 || !near_(p.Time, 20.0f) || !near_(g_last_fraction[0], 1.0f) || !near_(g_last_fraction[2], 1.0f)) fail = 9;
-    if (!near_(p.ThemeChannels[1].Scalers[0], 110.0f) || p.ThemeChannels[1].TextureSets[0].Textures[0] != 2) fail = 10;
-    env.RenderUpdate(-3.0f);                                         // clamped to 0: the previous state
-    if (!near_(p.Time, 10.0f) || !near_(p.WindSpeed, 1.0f) || !near_(g_last_fraction[1], 0.0f) || !near_(p.ThemeChannels[5].Scalers[3], 503.0f)) fail = 11;
-    if (!near_(p.MoonVector.Z, 1.0f) || g_filter_calls != 3) fail = 12;
-
-    if (fail) { std::printf("006b42f0_TEST FAIL (%d)\n", fail); return 1; }
-    std::printf("006b42f0_TEST PASS\n");
-    return 0;
+    for (int i = 0; i < 80; ++i) g_slots[i] = (void*)OtherSlot;
+    g_slots[61] = (void*)SetFilter; g_display[11] = g_engine; g_main[10] = g_display;
+    Run(0.25f, 0.25f, true, true); Run(0.5f, 0.5f, false, false); Run(0.0f, 0.0f, false, false); Run(1.0f, 1.0f, false, true);
+    Run(1.75f, 1.0f, false, false); Run(-3.0f, 0.0f, false, false); Run(0.0625f, 0.0625f, false, false); Run(0.9375f, 0.9375f, false, false);
+    printf(g_fails ? "FAIL %d\n" : "006b42f0_TEST PASS\n", g_fails); return g_fails != 0;
 }

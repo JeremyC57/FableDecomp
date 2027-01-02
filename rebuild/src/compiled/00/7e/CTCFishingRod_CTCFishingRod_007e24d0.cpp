@@ -11,33 +11,5 @@
 //   The manifest label "C3DAnimationBlendState::~C3DAnimationBlendState" is propagated from the byte-identical twin family.
 // Callees: the def's virtual slot 1 (CIVCountedPointeeBase::Delete, `call [eax+4]`) when the count drops to zero,
 //   CTCBase::~CTCBase 0x00686830 (tail jump).
-// Layout: Ego_r.pdb CTCFishingRod (16 bytes) : CTCBase (0xC) with PDef (CDefPointer<const CFishingRodDef>) +0xC; retail
-//   identical. CDefPointer is the retail engine model (engine/CDefPointer.h: Release() holds the pointee in a local, so
-//   `dec [ecx+4] ; jne`). engine/CTCBase.h flattens the vptr into a data member, so the polymorphic base chain is the landed
-//   CTCHeroPodium model (0x00771F30): CBaseClass -> CBaseClassNonCopyable -> CTCBase.
-// Shape: the class declares no destructor; the constructor is defined here (as the CTCFishingRod TU does) so the vftable,
-//   the scalar deleting destructor and with them the implicit destructor are emitted.
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CDefPointer.h"
-#include "engine/CBaseClassNonCopyable.h"
-#include "engine/CTCBase.h"
-class CCharString; enum ETCInterfaceType;
-class CThing;
-class CFishingRodDef;
-
-
-class CTCFishingRod : public CTCBase {   // vtable 0x01270104
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
-public:
-    CTCFishingRod(CThing& parent);
-    CDefPointer<const CFishingRodDef> PDef;                 // +0x0C
-};
-
-CTCFishingRod::CTCFishingRod(CThing& parent)
-    : CTCBase(parent)
-{
-}
+// Option S thin row: VC7.1 writes the function in the object of the constructor 0x007E2450, included below; no code of its own.
+#include "../src/compiled/00/7e/CTCFishingRod_CTCFishingRod_007e2450.cpp"
