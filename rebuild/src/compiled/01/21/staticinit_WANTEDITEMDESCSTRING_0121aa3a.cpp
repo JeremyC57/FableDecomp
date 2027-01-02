@@ -1,22 +1,6 @@
-// dynamic initializer for CCharString `anonymous namespace'::WANTED_ITEM_DESC_STRING @ 0x013B8B84 -- constructs it from the literal, then registers its destructor with atexit
-// Leaf: _$E1
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121AA3A, oracle length 29 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push -1 ; push 0x125395c ; mov ecx, 0x13b8b84 ; call 0x99ebf0 ; push 0x1228f7f ; call 0x4012bc ; pop ecx ; ret 
-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CCharString
-// living at 0x013B8B84: it constructs it from the literal and registers the
-// destructor thunk @ 0x01228F7F (`mov ecx,offset object ; jmp CCharString::~CCharString`, already landed)
-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-// exact function (and the thunk) from the .CRT$XCU table; the object's name is its PDB name
-// (see Names below). One of 46 bodies of this shape.
-#include "fable_string.h"      // CCharString: ctor @ 0x0099EBF0 / default @ 0x0099AED0, ~CCharString @ 0x0099EAE0
-
-// Names (agentFAM09): Ego_r.pdb `dynamic initializer for '`anonymous namespace'::WANTED_ITEM_DESC_STRING'' (0x0100E292) +
-//   FableWin.pdb (0x03FF268A); trade TU: both PDBs run SPEC_SUBTITLE .. CATEGORY_CHILD_SELL_LIST_STRING (14 packed
-//   initializers) = retail 0x0121A935 .. 0x0121AAAE, literal for literal (Spec_Subtitle .. Category_Child_Sell_List). Anniv360
-//   Test PDB (third source): S_LDATA32 CCharString WANTED_ITEM_DESC_STRING (internal linkage). Was g_CCharString_013b8b84.
-namespace {
-CCharString WANTED_ITEM_DESC_STRING("Wanted_Item_Desc", -1);    // 0x013B8B84
-}
+// start-up function of WANTED_ITEM_DESC_STRING: makes the string "Wanted_Item_Desc" at 0x013B8B84 and registers the exit function 0x01228F7F
+// Leaf: _$E28
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0121AA3A, 29 bytes.
+// Name: `dynamic initializer for '`anonymous namespace'::WANTED_ITEM_DESC_STRING'' in Ego_r.pdb and FableWin.pdb. The _$E number is the compiler's count in this file.
+// Option S thin row: the function stands in the unit 0x005A04F7 of the same source file, included below; no code of its own.
+#include "../src/compiled/00/5a/CTCInventoryTrade_ConstructNormalShopList_005a04f7.cpp"

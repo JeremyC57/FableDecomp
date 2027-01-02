@@ -1,0 +1,127 @@
+addr       parity           behav  name
+0059b6f4   RELOCATION_MATCH PASS   GetCategoryIndexForTradeType
+0059c6dd   RELOCATION_MATCH PASS   AddItemToInventory
+0059d9ad   RELOCATION_MATCH PASS   ResetInventoryTradeItems
+005a3436   WARN RELOC_NAME: ?BuyItem@CTCShop@@QAEXJ@Z -> 00774d20 labelled '_global::CTCShop_SellHighlightedItem'
+005a3436   RELOCATION_MATCH PASS   SellHighlightedItem
+005a4cdd   RELOCATION_MATCH PASS   ConstructActualSellInventoryPC
+005a94bd   RELOCATION_MATCH PASS   OpenInventory
+005ac10e   RELOCATION_MATCH PASS   ConstructActualBuyInventoryPC
+005aecc0   WARN RELOC_NAME: ?BuyItem@CTCShop@@QAEXJ@Z -> 00774d20 labelled '_global::CTCShop_SellHighlightedItem'
+005aecc0   RELOCATION_MATCH PASS   SellItem
+0121a952   WARN RELOC_NAME: _$E5 -> 01228f2f labelled '_global::AtexitDtor_CCharString_at_013b8b64_01228f2f'
+0121a952   RELOCATION_MATCH PASS   BUY_SUBTITLE
+0121a9a9   WARN RELOC_NAME: _$E14 -> 01228f4d labelled '_global::`dynamic atexit destructor for 'WEAPONS_SUBTITLE'''
+0121a9a9   RELOCATION_MATCH PASS   WEAPONS_SUBTITLE
+0121aa00   WARN RELOC_NAME: _$E23 -> 01228f6b labelled '_global::AtexitDtor_CCharString_at_013b8b7c_01228f6b'
+0121aa00   RELOCATION_MATCH PASS   SELL_ITEM_DESC_STRING
+0121aa57   WARN RELOC_NAME: _$E32 -> 01228f89 labelled '`anonymous namespace'::`dynamic atexit destructor for 'SELL_ITEM_ICON_STRING'''
+0121aa57   RELOCATION_MATCH PASS   SELL_ITEM_ICON_STRING
+0121aaae   WARN RELOC_NAME: _$E41 -> 01228fa7 labelled '_global::AtexitDtor_CCharString_at_013b8b94_01228fa7'
+0121aaae   RELOCATION_MATCH PASS   CATEGORY_CHILD_SELL_LIST_STRING
+01228f39   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8b68_01228f39
+01228f57   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'CLOTHES_SUBTITLE''
+01228f75   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8b80_01228f75
+01228f93   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'BUY_ITEM_ICON_STRING''
+
+WINS: 17
+  0059b6f4 RELOCATION_MATCH CTCInventoryTrade::?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ
+  0059c6dd RELOCATION_MATCH CTCInventoryTrade::?AddItemToInventory@CTCInventoryTrade@@UAE_NAAVCThing@@_N1J1@Z
+  0059d9ad RELOCATION_MATCH CTCInventoryTrade::?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ
+  005a3436 RELOCATION_MATCH CTCInventoryTrade::?SellHighlightedItem@CTCInventoryTrade@@QAEXXZ
+  005a4cdd RELOCATION_MATCH CTCInventoryTrade::?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ
+  005a94bd RELOCATION_MATCH CTCInventoryTrade::?OpenInventory@CTCInventoryTrade@@UAEXXZ
+  005ac10e RELOCATION_MATCH CTCInventoryTrade::?ConstructActualBuyInventoryPC@CTCInventoryTrade@@AAEXXZ
+  005aecc0 RELOCATION_MATCH CTCInventoryTrade::?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+  0121a952 RELOCATION_MATCH _static_init::_$E4
+  0121a9a9 RELOCATION_MATCH _static_init::_$E13
+  0121aa00 RELOCATION_MATCH _static_init::_$E22
+  0121aa57 RELOCATION_MATCH _static_init::_$E31
+  0121aaae RELOCATION_MATCH _static_init::_$E40
+  01228f39 RELOCATION_MATCH _global::_$E8
+  01228f57 RELOCATION_MATCH _global::_$E17
+  01228f75 RELOCATION_MATCH _global::_$E26
+  01228f93 RELOCATION_MATCH _global::_$E35
+addr       parity           behav  name
+0059b79a   RELOCATION_MATCH PASS   GetMenuBranchFromDefIndex
+0059c710   RELOCATION_MATCH PASS   AddItemToInventory
+005a04f7   RELOCATION_MATCH PASS   ConstructNormalShopList
+005a3581   RELOCATION_MATCH PASS   BuyHighlightedItem
+005a5b31   RELOCATION_MATCH PASS   ConstructActualWantedInventoryPC
+005ac0ee   RELOCATION_MATCH PASS   OpenActualSellInventoryPC
+005aceda   RELOCATION_MATCH PASS   ConstructActualInventoryPC
+005af64e   RELOCATION_MATCH PASS   BuyItem
+0121a96f   WARN RELOC_NAME: _$E8 -> 01228f39 labelled '_global::AtexitDtor_CCharString_at_013b8b68_01228f39'
+0121a96f   RELOCATION_MATCH PASS   SELL_SUBTITLE
+0121a9c6   WARN RELOC_NAME: _$E17 -> 01228f57 labelled '_global::`dynamic atexit destructor for 'CLOTHES_SUBTITLE'''
+0121a9c6   RELOCATION_MATCH PASS   CLOTHES_SUBTITLE
+0121aa1d   WARN RELOC_NAME: _$E26 -> 01228f75 labelled '_global::AtexitDtor_CCharString_at_013b8b80_01228f75'
+0121aa1d   RELOCATION_MATCH PASS   BUY_ITEM_DESC_STRING
+0121aa74   WARN RELOC_NAME: _$E35 -> 01228f93 labelled '`anonymous namespace'::`dynamic atexit destructor for 'BUY_ITEM_ICON_STRING'''
+0121aa74   RELOCATION_MATCH PASS   BUY_ITEM_ICON_STRING
+01228f25   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8b60_01228f25
+01228f43   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8b6c_01228f43
+01228f61   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'ITEMS_SUBTITLE''
+01228f7f   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'WANTED_ITEM_DESC_STRING''
+01228f9d   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'WANTED_ITEM_ICON_STRING''
+
+WINS: 17
+  0059b79a RELOCATION_MATCH CTCInventoryTrade::?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
+  0059c710 RELOCATION_MATCH CTCInventoryTrade::?AddItemToInventory@CTCInventoryTrade@@UAE_NJJ_N0J0@Z
+  005a04f7 RELOCATION_MATCH CTCInventoryTrade::?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z
+  005a3581 RELOCATION_MATCH CTCInventoryTrade::?BuyHighlightedItem@CTCInventoryTrade@@QAEXXZ
+  005a5b31 RELOCATION_MATCH CTCInventoryTrade::?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ
+  005ac0ee RELOCATION_MATCH CTCInventoryTrade::?OpenActualSellInventoryPC@CTCInventoryTrade@@QAEXXZ
+  005aceda RELOCATION_MATCH CTCInventoryTrade::?ConstructActualInventoryPC@CTCInventoryTrade@@AAEXXZ
+  005af64e RELOCATION_MATCH CTCInventoryTrade::?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+  0121a96f RELOCATION_MATCH _static_init::_$E7
+  0121a9c6 RELOCATION_MATCH _static_init::_$E16
+  0121aa1d RELOCATION_MATCH _static_init::_$E25
+  0121aa74 RELOCATION_MATCH _static_init::_$E34
+  01228f25 RELOCATION_MATCH _global::_$E2
+  01228f43 RELOCATION_MATCH _global::_$E11
+  01228f61 RELOCATION_MATCH _global::_$E20
+  01228f7f RELOCATION_MATCH _global::_$E29
+  01228f9d RELOCATION_MATCH _global::_$E38
+addr       parity           behav  name
+0059c6b0   RELOCATION_MATCH PASS   AddItemOfTypeToInventory
+0059c747   RELOCATION_MATCH PASS   RemoveItemFromInventory
+005a30a1   RELOCATION_MATCH PASS   InitialiseBuyableItems
+005a3734   RELOCATION_MATCH PASS   RefreshBuyPossibilityNumbers
+005a6769   RELOCATION_MATCH PASS   ConstructNormalShopListPC
+005ac0fe   RELOCATION_MATCH PASS   OpenActualWantedInventoryPC
+005ae972   RELOCATION_MATCH PASS   OpenActualBuyInventoryPC
+0121a935   WARN RELOC_NAME: _$E2 -> 01228f25 labelled '_global::AtexitDtor_CCharString_at_013b8b60_01228f25'
+0121a935   RELOCATION_MATCH PASS   SPEC_SUBTITLE
+0121a98c   WARN RELOC_NAME: _$E11 -> 01228f43 labelled '_global::AtexitDtor_CCharString_at_013b8b6c_01228f43'
+0121a98c   RELOCATION_MATCH PASS   WANTED_SUBTITLE
+0121a9e3   WARN RELOC_NAME: _$E20 -> 01228f61 labelled '_global::`dynamic atexit destructor for 'ITEMS_SUBTITLE'''
+0121a9e3   RELOCATION_MATCH PASS   ITEMS_SUBTITLE
+0121aa3a   WARN RELOC_NAME: _$E29 -> 01228f7f labelled '`anonymous namespace'::`dynamic atexit destructor for 'WANTED_ITEM_DESC_STRING'''
+0121aa3a   RELOCATION_MATCH PASS   WANTED_ITEM_DESC_STRING
+0121aa91   WARN RELOC_NAME: _$E38 -> 01228f9d labelled '`anonymous namespace'::`dynamic atexit destructor for 'WANTED_ITEM_ICON_STRING'''
+0121aa91   RELOCATION_MATCH PASS   WANTED_ITEM_ICON_STRING
+01228f2f   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8b64_01228f2f
+01228f4d   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'WEAPONS_SUBTITLE''
+01228f6b   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8b7c_01228f6b
+01228f89   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'SELL_ITEM_ICON_STRING''
+01228fa7   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8b94_01228fa7
+
+WINS: 17
+  0059c6b0 RELOCATION_MATCH CTCInventoryTrade::?AddItemOfTypeToInventory@CTCInventoryTrade@@AAE_NJJ@Z
+  0059c747 RELOCATION_MATCH CTCInventoryTrade::?RemoveItemFromInventory@CTCInventoryTrade@@UAEXJJ@Z
+  005a30a1 RELOCATION_MATCH CTCInventoryTrade::?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+  005a3734 RELOCATION_MATCH CTCInventoryTrade::?RefreshBuyPossibilityNumbers@CTCInventoryTrade@@AAEXXZ
+  005a6769 RELOCATION_MATCH CTCInventoryTrade::?ConstructNormalShopListPC@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z
+  005ac0fe RELOCATION_MATCH CTCInventoryTrade::?OpenActualWantedInventoryPC@CTCInventoryTrade@@QAEXXZ
+  005ae972 RELOCATION_MATCH CTCInventoryTrade::?OpenActualBuyInventoryPC@CTCInventoryTrade@@QAEXXZ
+  0121a935 RELOCATION_MATCH _static_init::_$E1
+  0121a98c RELOCATION_MATCH _static_init::_$E10
+  0121a9e3 RELOCATION_MATCH _static_init::_$E19
+  0121aa3a RELOCATION_MATCH _static_init::_$E28
+  0121aa91 RELOCATION_MATCH _static_init::_$E37
+  01228f2f RELOCATION_MATCH _global::_$E5
+  01228f4d RELOCATION_MATCH _global::_$E14
+  01228f6b RELOCATION_MATCH _global::_$E23
+  01228f89 RELOCATION_MATCH _global::_$E32
+  01228fa7 RELOCATION_MATCH _global::_$E41

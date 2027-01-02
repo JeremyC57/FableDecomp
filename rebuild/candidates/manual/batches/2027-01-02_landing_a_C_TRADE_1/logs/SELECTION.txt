@@ -1,0 +1,2 @@
+SELECTION_CHANGE 0059b6f4 ANY -> NODUPLICATES stated in TO_STRONG.tsv (CTCInventoryTrade::GetCategoryIndexForTradeType is written in tc_inventory_trade.cpp, lines 1942-1952 in FableWin.pdb (srclines.py), and both PDBs have it in tc_inventory_trade.obj; the kit has it once, outside the class, in the unit 0x005A04F7. Before, the row was pick-any because it took the inline body of engine/CTCInventoryTrade.h; no row does that any more) ?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ
+SELECTION_CHANGE summary: 51 rows measured, 50 unchanged, 1 changed, 0 not measured

@@ -1,9 +1,8 @@
-// Behaviour test of 0x005AF64E, which includes the source of the row (it works with an unnamed namespace, whose symbols change with the path): an item is bought: the entry loses it, the price is paid, what was bought is applied or goes into the inventory, and the list of what can be sold grows
+// Behaviour test of 0x005AF64E, run on the object of the unit 0x005A04F7: an item is bought: the entry loses it, the price is paid, what was bought is applied or goes into the inventory, and the list of what can be sold grows
 // Every call that leaves the function goes to a stand-in, which writes its name and arguments into a log; writes into watched objects stand in the log too. Every text and every
 // piece of memory has to be given back once, and the reference counts of the definitions have to be the old ones at the end.
 // Every case runs twice: with other holders of the definitions, and without, so that the last release ends them ("ends def5" in the log).
 #define ROW "005af64e"
-#include "005af64e.cpp"
 #define OWN_NAMES
 #include <stdio.h>
 #include <stdlib.h>
@@ -402,7 +401,6 @@ extern "C" D __fastcall InsertText(D self, D, A3 a) { D* p = (D*)a.v[2]; Put3(se
 extern "C" D __fastcall InsertList(D self, D, A3 a) { D* p = (D*)a.v[2]; Put3(self, p[0], p[1], 0, false); *(D*)a.v[0] = Found(self, p[0]); return a.v[0]; }
 extern "C" D __fastcall MakeDeletion(D* self, D) { D* h = (D*)Take(12); h[0] = h[1] = (D)h; self[0] = 0; self[1] = (D)h; return (D)self; }
 extern "C" D __fastcall CopyDeletion(D* self, D, A1 a) { MakeDeletion(self, 0); self[0] = *(D*)a.v[0]; return (D)self; }
-namespace { CCharString SELL_SUBTITLE("Sell_Subtitle"), WEAPONS_SUBTITLE("Weapons_Subtitle"), CLOTHES_SUBTITLE("Clothes_Subtitle"), ITEMS_SUBTITLE("Items_Subtitle"), CATEGORY_CHILD_SELL_LIST_STRING("Category_Child_Sell_List"); }
 static void Told(D self, int at, int kind) { D* v[40]; int n = Nodes(*(D**)(self + at), v); Put("+%x:", at); for (int i = 0; i < n; ++i) { Put(" "); Value(v[i][4], 0); if (kind == 0) Put("=%ld*%ld", v[i][5], v[i][6]); else if (kind == 1) { Put("='%s'*%ld", Text((D)&v[i][5]), v[i][6]); EndText((D)&v[i][5]); } else { Put("="); Value(v[i][5], 0); } Give(v[i]); } Put("; "); Give(*(void**)(self + at)); FIELD(self, at, D) = FIELD(self, at + 4, D) = 0; }
 
 static void Special(const Sig& s, D self, D hidden, D* a) { (void)self; (void)hidden; (void)a; if (!strcmp(s.name, "RefreshEntriesAmountsAndAvailabilities")) { ((D*)hidden)[0] = ((D*)hidden)[1] = 0; return; } printf("no answer for %s\n", s.name); exit(4); }
@@ -418,7 +416,8 @@ static bool Quiet(const char* name) { return strstr("GetInstance,PeekWorld,PeekW
 static void Side(const char* name, D self, D* a) { (void)name; (void)self; (void)a; if (!strcmp(name, "GetRegionsToDisplay")) Numbers(a[0], "show"); 
     if (!strcmp(name, "CreateMapMarkers")) { D* v = (D*)a[1]; Put("for"); for (D r = v[0]; r < v[1]; r += 0x58) { Put(" "); Whom(r); } Put("; "); } }
 extern "C" D g_PMainGameComponent[16]; D g_PMainGameComponent[16];
-extern "C" D __fastcall Subject(D self, D edx, A2 a) { ((CTCInventoryTrade*)self)->BuyItem((NUISystem::CComponent*)a.v[0], (long)a.v[1]); return 0; }
+extern "C" void __fastcall Subject(D self, D edx, A2 a);
+#pragma comment(linker, "/alternatename:@Subject@16=?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z")
 #pragma comment(linker, "/alternatename:?GetUIInventoryCategory@CTCInventoryItem@@SI?AW4EUIInventoryCategory@@J@Z=@GetUIInventoryCategory@8")
 #pragma comment(linker, "/alternatename:?GetInventoryCategory@CTCInventoryItem@@SIJJ@Z=@GetInventoryCategory@8")
 #pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropText@8")
@@ -479,133 +478,190 @@ extern "C" D __fastcall Subject(D self, D edx, A2 a) { ((CTCInventoryTrade*)self
 #pragma comment(linker, "/alternatename:?test@?$bitset@$0BBC@@std@@QBE_NI@Z=@BitTest@12")
 #pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z=@GetPDefFromGlobalIndex_2@16")
 #pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_g_PMainGameComponent")
-#pragma comment(linker, "/alternatename:?CATEGORY_CHILD_SELL_LIST_STRING@?A0xa7047c2a@@3VCCharString@@A=_Unused")
-#pragma comment(linker, "/alternatename:?SELL_SUBTITLE@?A0xa7047c2a@@3VCCharString@@A=_Unused")
-#pragma comment(linker, "/alternatename:?CLOTHES_SUBTITLE@?A0xa7047c2a@@3VCCharString@@A=_Unused")
-#pragma comment(linker, "/alternatename:?WEAPONS_SUBTITLE@?A0xa7047c2a@@3VCCharString@@A=_Unused")
-#pragma comment(linker, "/alternatename:?ITEMS_SUBTITLE@?A0xa7047c2a@@3VCCharString@@A=_Unused")
 struct Case { const char* answers; int set; const char* log; const char* ends; };   // the log with other holders of the definitions; and what is ended without them: the place in that log and the name
 static const Case g_cases[] = {
-    { "GetTattooCardDef=0;GetHairCardDef=0;part:CHeroTitleDef=0;IsSpecialCase=0;GetInventoryType=17;category=2;GetDefGlobalIndexFromName=1,2,3,4,5,6,7,8,9,10,11,12;GetInventoryCategory=2;usable=0", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,3) players.GetMainPlayer.GetPControlledCreature() "
-     "GetInventoryType(31) inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) "
-     "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') def31.Part('CHeroTitleDef') shop.SellItem(31) shop.SellItem(31) "
-     "stats.AddMoney(-7,1) IsWeapon(31) {this+178=1} inventory.AddItemToInventory(31,2,0,1,3,0) RefreshBuyPossibility() IsSellable(31) the "
-     "screen.FindChild('UI_TRADING_MENU_SELL_ENTRY') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(31) "
-     "UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_MENU_MELEE_ENTRY') UI_TRADING_MENU_MELEE_ENTRY.FindFirstChildOfType(6) "
-     "UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_WEAPONS_TEXT') {this+1d8=22} texts.GetTextBySymbol('TEXT_GUI_MENU_WEAPONS') GFIntToWideString(22) "
-     "UI_TRADING_WEAPONS_TEXT.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(22)',1,1) UI_TRADING_MENU_SELL_ENTRY.FindChild('Weapons_Subtitle') "
-     "Weapons_Subtitle.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(22)',1,1) texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(62) "
-     "UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_SELL_TEXT') UI_TRADING_SELL_TEXT.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) "
-     "UI_TRADING_MENU_SELL_ENTRY.FindChild('Sell_Subtitle') Sell_Subtitle.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) FindFirstChildOfType(6).GetValue() "
-     "{this+1c0=1} GetXString() GFIntToWideString(2) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(2)',1,1) "
-     "UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_GOODS_LIST') RefreshSubtitles(UI_TRADING_GOODS_LIST,this+1bc) "
-     "UI_TRADING_MENU_MELEE_ENTRY.FindChild('Category_Child_Sell_List') AddSellItemToList(31,2,Category_Child_Sell_List,UI_SCROLLING_VIEWPORT_TEXT_AREA,1) {this+184=1} "
-     "UI_TRADING_MENU_MELEE_ENTRY.MakeAvailableDynamically() IsSpecialCase(31) RefreshDescriptions() UpdateBuyActionsList() UpdateSellActionsList() the "
-     "screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() "
-     "GetInstance.SetEvent(5) +144: the entry=31*3 another entry=77*1; +150:; +180: UI_TRADING_MENU_MELEE_ENTRY=Category_Child_Sell_List; +18c:; +1bc: "
-     "UI_TRADING_MENU_MELEE_ENTRY='Old title'*2; ", "3081 def31|" }, // a sword, the first of its branch, for a hero who may not use it
-    { "GetTattooCardDef=0;GetHairCardDef=0;part:CHeroTitleDef=0;IsSpecialCase=0;GetInventoryType=17;GetDefGlobalIndexFromName=1,2,3,4,5,6,7,8,9,10,11,12;GetInventoryCategory=2;counted=1;listed=1;usable=1;left=2", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,0) players.GetMainPlayer.GetPControlledCreature() "
-     "GetInventoryType(31) the entry.MakeUnavailableDynamically() the entry.FindChild('UI_SELECTION_ARROW_RIGHT') UI_SELECTION_ARROW_RIGHT.SetDeletion(1) GetTattooCardDef(31) "
-     "GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') "
-     "def31.Part('CHeroTitleDef') shop.SellItem(31) shop.SellItem(31) stats.AddMoney(-7,1) IsWeapon(31) inventory.AddItemToInventory(31,2,0,1,3,0) RefreshBuyPossibility() "
-     "IsSellable(31) the screen.FindChild('UI_TRADING_MENU_SELL_ENTRY') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(31) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_MENU_MELEE_ENTRY') "
-     "UI_TRADING_MENU_MELEE_ENTRY.FindFirstChildOfType(6) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_WEAPONS_TEXT') {this+1d8=22} "
-     "texts.GetTextBySymbol('TEXT_GUI_MENU_WEAPONS') GFIntToWideString(22) UI_TRADING_WEAPONS_TEXT.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(22)',1,1) "
-     "UI_TRADING_MENU_SELL_ENTRY.FindChild('Weapons_Subtitle') Weapons_Subtitle.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(22)',1,1) "
-     "texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(62) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_SELL_TEXT') "
-     "UI_TRADING_SELL_TEXT.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) UI_TRADING_MENU_SELL_ENTRY.FindChild('Sell_Subtitle') "
-     "Sell_Subtitle.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) GetXString() GFIntToWideString(5) "
-     "FindFirstChildOfType(6).SetValue('MeleeGetXStringGFIntToWideString(5)',1,1) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_GOODS_LIST') "
-     "RefreshSubtitles(UI_TRADING_GOODS_LIST,this+1bc) AddSellItemToList(31,2,old list,UI_SCROLLING_VIEWPORT_TEXT_AREA,1) "
-     "UI_TRADING_MENU_MELEE_ENTRY.MakeAvailableDynamically() IsSpecialCase(31) RefreshDescriptions() UpdateBuyActionsList() UpdateSellActionsList() the "
-     "screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() "
-     "GetInstance.SetEvent(5) +144: the entry=31*0 another entry=77*1; +150:; +180: UI_TRADING_MENU_MELEE_ENTRY=old list; +18c:; +1bc: UI_TRADING_MENU_MELEE_ENTRY='Melee'*5; ", "3008 def31|" }, // a sword into a list that is there; it was the last one
-    { "GetTattooCardDef=0;GetHairCardDef=0;part:CHeroTitleDef=0;IsSpecialCase=0;GetInventoryType=17;GetDefGlobalIndexFromName=1,2,3,4,5,6,7,8,9,10,11,12;GetInventoryCategory=9;IsWeapon=0;UI_SELECTION_ARROW_RIGHT=0;IsSpaceInInventoryForItem=0;Category_Child_Sell_List=0", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,3) players.GetMainPlayer.GetPControlledCreature() "
-     "GetInventoryType(31) inventory.IsSpaceInInventoryForItem(31) IsSpecialCase(31) the entry.MakeUnavailableDynamically() the entry.FindChild('UI_SELECTION_ARROW_RIGHT') "
-     "GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(31) "
-     "def31.Part('CHeroTitleDef') def31.Part('CHeroTitleDef') shop.SellItem(31) shop.SellItem(31) stats.AddMoney(-7,1) IsWeapon(31) inventory.AddItemToInventory(31,2,0,1,3,0) "
-     "RefreshBuyPossibility() IsSellable(31) the screen.FindChild('UI_TRADING_MENU_SELL_ENTRY') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(31) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_MENU_SUITS_ENTRY') "
-     "UI_TRADING_MENU_SUITS_ENTRY.FindFirstChildOfType(6) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_CLOTHING_TEXT') {this+1d4=32} "
-     "texts.GetTextBySymbol('TEXT_GUI_MENU_CLOTHING') GFIntToWideString(32) UI_TRADING_CLOTHING_TEXT.SetValue('TEXT_GUI_MENU_CLOTHINGGetXStringGFIntToWideString(32)',1,1) "
-     "UI_TRADING_MENU_SELL_ENTRY.FindChild('Clothes_Subtitle') Clothes_Subtitle.SetValue('TEXT_GUI_MENU_CLOTHINGGetXStringGFIntToWideString(32)',1,1) "
-     "texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(62) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_SELL_TEXT') "
-     "UI_TRADING_SELL_TEXT.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) UI_TRADING_MENU_SELL_ENTRY.FindChild('Sell_Subtitle') "
-     "Sell_Subtitle.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) FindFirstChildOfType(6).GetValue() {this+1c0=1} GetXString() GFIntToWideString(2) "
-     "FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(2)',1,1) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_GOODS_LIST') "
-     "RefreshSubtitles(UI_TRADING_GOODS_LIST,this+1bc) UI_TRADING_MENU_SUITS_ENTRY.FindChild('Category_Child_Sell_List') GetInstance.CreateComponent('UI_SUB_LIST',0) "
-     "UI_SUB_LIST.SetName('Category_Child_Sell_List') UI_SUB_LIST.InitialiseOffsets(1) AddSellItemToList(31,2,UI_SUB_LIST,UI_SCROLLING_VIEWPORT_TEXT_AREA,0) "
-     "UI_TRADING_MENU_SUITS_ENTRY.AddChildDynamically(UI_SUB_LIST*1) UI_SUB_LIST let go {this+184=1} UI_TRADING_MENU_SUITS_ENTRY.MakeAvailableDynamically() IsSpecialCase(31) "
-     "RefreshDescriptions() UpdateBuyActionsList() UpdateSellActionsList() the screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) "
-     "UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() GetInstance.SetEvent(5) +144: the entry=31*3 another entry=77*1; +150:; +180: "
-     "UI_TRADING_MENU_SUITS_ENTRY=UI_SUB_LIST; +18c:; +1bc: UI_TRADING_MENU_SUITS_ENTRY='Old title'*2; ", "3373 def31|" }, // a suit, no room for another one, and a new list
-    { "GetTattooCardDef=0;GetHairCardDef=0;part:CHeroTitleDef=0;IsSpecialCase=0;GetInventoryType=17;GetDefGlobalIndexFromName=1,2,3,4,5,6,7,8,9,10,11,12;GetInventoryCategory=0;GetUIInventoryCategory=2;IsWeapon=0;sellable=1;counted=1;IsTitleShop=0;IsTattooShop=0;IsBarberShop=0", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,3) players.GetMainPlayer.GetPControlledCreature() "
-     "GetInventoryType(31) inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) "
-     "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') def31.Part('CHeroTitleDef') shop.SellItem(31) shop.SellItem(31) "
-     "stats.AddMoney(-7,1) IsWeapon(31) inventory.AddItemToInventory(31,2,0,1,3,0) RefreshBuyPossibility() IsSellable(31) the screen.FindChild('UI_TRADING_MENU_SELL_ENTRY') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
-     "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(31) "
-     "GetUIInventoryCategory(31) GetUIInventoryCategory(31) GetUIInventoryCategory(31) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_MENU_GIFTS_ENTRY') "
-     "UI_TRADING_MENU_GIFTS_ENTRY.FindFirstChildOfType(6) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_ITEMS_TEXT') {this+1dc=12} "
-     "texts.GetTextBySymbol('TEXT_GUI_MENU_ITEMS') GFIntToWideString(12) UI_TRADING_ITEMS_TEXT.SetValue('TEXT_GUI_MENU_ITEMSGetXStringGFIntToWideString(12)',1,1) "
-     "UI_TRADING_MENU_SELL_ENTRY.FindChild('Items_Subtitle') Items_Subtitle.SetValue('TEXT_GUI_MENU_ITEMSGetXStringGFIntToWideString(12)',1,1) "
-     "texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(62) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_SELL_TEXT') "
-     "UI_TRADING_SELL_TEXT.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) UI_TRADING_MENU_SELL_ENTRY.FindChild('Sell_Subtitle') "
-     "Sell_Subtitle.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) RefreshNameAndTitle(sold entry,31,5) {this+1c0=2} GetXString() GFIntToWideString(2) "
-     "FindFirstChildOfType(6).SetValue('GetXStringGFIntToWideString(2)',1,1) IsSpecialCase(31) RefreshDescriptions() UpdateBuyActionsList() UpdateSellActionsList() the "
-     "screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() "
-     "shop.IsTattooShop() shop.IsBarberShop() the screen.FindChild('UI_TRADING_MENU_BUY_ENTRY') RefreshEntriesAmountsAndAvailabilities(UI_TRADING_MENU_BUY_ENTRY,this+18c) the "
-     "screen.FindChild('UI_TRADING_MENU_SELL_ENTRY') RefreshEntriesAmountsAndAvailabilities(UI_TRADING_MENU_SELL_ENTRY,this+180) GetInstance.SetEvent(5) +144: the entry=31*3 "
-     "another entry=77*1; +150: sold entry=31*5; +180:; +18c:; +1bc: UI_TRADING_MENU_MELEE_ENTRY='Melee'*3 UI_TRADING_MENU_GIFTS_ENTRY=''*2; ", "3092 def31|" }, // a present of which some can be sold already
-    { "GetTattooCardDef=0;GetHairCardDef=0;part:CHeroTitleDef=0;IsSpecialCase=0;GetInventoryType=17;IsSellable=0;IsWeapon=0;UI_GOLD_AMOUNT_TRADE_SCREEN=0", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,3) players.GetMainPlayer.GetPControlledCreature() "
-     "GetInventoryType(31) inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) "
-     "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') def31.Part('CHeroTitleDef') shop.SellItem(31) shop.SellItem(31) "
-     "stats.AddMoney(-7,1) IsWeapon(31) inventory.AddItemToInventory(31,2,0,1,3,0) RefreshBuyPossibility() IsSellable(31) IsSpecialCase(31) RefreshDescriptions() "
-     "UpdateBuyActionsList() UpdateSellActionsList() the screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') shop.IsTitleShop() GetInstance.SetEvent(5) +144: the entry=31*3 "
-     "another entry=77*1; +150:; +180:; +18c:; +1bc:; ", "782 def31|" }, // something that cannot be sold
-    { "GetHairCardDef=0;IsSpecialCase=1;UI_LIST_BUY_ACTIONS=0;UI_SELECTION_ARROW_RIGHT=0;AlreadyHaveSpecial=0;GetInventoryType=17", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,5) players.GetMainPlayer.GetPControlledCreature() "
-     "GetInventoryType(31) inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) "
-     "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(31) stats.AddMoney(-7,1) ApplyTattooCard(31) RefreshBuyPossibility() IsSpecialCase(31) the "
-     "entry.FindChild('UI_LIST_BUY_ACTIONS') shop.GetCurrentSellPrice(31,1) AlreadyHaveSpecial(31) the entry.FindChild('UI_SELECTION_ARROW_RIGHT') the "
-     "entry.MakeAvailableDynamically() GetInstance.CreateComponent('UI_SELECTION_ARROW_RIGHT',0) the entry.AddChildDynamically(0) another "
-     "entry.FindChild('UI_LIST_BUY_ACTIONS') shop.GetCurrentSellPrice(77,1) AlreadyHaveSpecial(77) another entry.FindChild('UI_SELECTION_ARROW_RIGHT') another "
-     "entry.MakeAvailableDynamically() GetInstance.CreateComponent('UI_SELECTION_ARROW_RIGHT',0) another entry.AddChildDynamically(0) RefreshDescriptions() "
-     "UpdateBuyActionsList() UpdateSellActionsList() the screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) "
-     "UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() GetInstance.SetEvent(5) +144: the entry=31*5 another entry=77*1; +150:; +180:; "
-     "+18c:; +1bc:; ", "1291 def31|" }, // a tattoo; another one can still be paid
-    { "GetTattooCardDef=0;IsSpecialCase=1;GetCurrentSellPrice=9999;GetInventoryType=17", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,5) players.GetMainPlayer.GetPControlledCreature() "
-     "GetInventoryType(31) inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) "
-     "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(31) stats.AddMoney(-9999,1) GetDescription(31) ApplyHairCard(def31) RefreshBuyPossibility() "
-     "IsSpecialCase(31) the entry.FindChild('UI_LIST_BUY_ACTIONS') another entry.FindChild('UI_LIST_BUY_ACTIONS') RefreshDescriptions() UpdateBuyActionsList() "
-     "UpdateSellActionsList() the screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) "
-     "shop.IsTitleShop() GetInstance.SetEvent(5) +144: the entry=31*5 another entry=77*1; +150:; +180:; +18c:; +1bc:; ", "842 def31|" }, // a hair card; nothing else can be paid
-    { "GetTattooCardDef=0;GetHairCardDef=0;IsSpecialCase=1;part:CHeroTitleDef=131;UI_LIST_BUY_ACTIONS=0;UI_SELECTION_ARROW_RIGHT=0;others=0;GetInventoryType=17", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,5) players.GetMainPlayer.GetPControlledCreature() "
-     "GetInventoryType(31) inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) "
-     "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') GetPDefFromGlobalIndex(131) stats.AddMoney(-7,1) "
-     "def31.Part('CHeroTitleDef') GetPDefFromGlobalIndex(131) hero part.SetTitle(31) RefreshBuyPossibility() IsSpecialCase(31) the entry.FindChild('UI_LIST_BUY_ACTIONS') "
-     "shop.GetCurrentSellPrice(31,1) AlreadyHaveSpecial(31) RefreshDescriptions() UpdateBuyActionsList() UpdateSellActionsList() the "
-     "screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() "
-     "GetInstance.SetEvent(5) +144: the entry=31*5 another entry=77*0; +150:; +180:; +18c:; +1bc:; ", "941 def131|941 def31|" }, // a title
+    { "GetTattooCardDef=0;GetHairCardDef=0;part:CHeroTitleDef=0;IsSpecialCase=0;GetInventoryType=17;category=2;GetDefGlobalIndexFromName=1,2,3,4,5,6,7,8,9,10,11,12;GetInventoryCategory=2;usable=0", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,3) players.GetMainPlayer.GetPControlledCreature() GetInventoryType(31) "
+        "inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') def31.Part('CHeroTitleDef') shop.SellItem(31) shop.SellItem(31) stats.AddMoney(-7,1) IsWeapon(31) {this+178=1} "
+        "inventory.AddItemToInventory(31,2,0,1,3,0) RefreshBuyPossibility() IsSellable(31) the screen.FindChild('UI_TRADING_MENU_SELL_ENTRY') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(31) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_MENU_MELEE_ENTRY') UI_TRADING_MENU_MELEE_ENTRY.FindFirstChildOfType(6) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_WEAPONS_TEXT') {this+1d8=22} "
+        "texts.GetTextBySymbol('TEXT_GUI_MENU_WEAPONS') GFIntToWideString(22) UI_TRADING_WEAPONS_TEXT.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(22)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Weapons_Subtitle') Weapons_Subtitle.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(22)',1,1) texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') "
+        "GFIntToWideString(62) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_SELL_TEXT') UI_TRADING_SELL_TEXT.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Sell_Subtitle') Sell_Subtitle.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) FindFirstChildOfType(6).GetValue() {this+1c0=1} GetXString() "
+        "GFIntToWideString(2) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(2)',1,1) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_GOODS_LIST') "
+        "RefreshSubtitles(UI_TRADING_GOODS_LIST,this+1bc) UI_TRADING_MENU_MELEE_ENTRY.FindChild('Category_Child_Sell_List') AddSellItemToList(31,2,Category_Child_Sell_List,UI_SCROLLING_VIEWPORT_TEXT_AREA,1) "
+        "{this+184=1} UI_TRADING_MENU_MELEE_ENTRY.MakeAvailableDynamically() IsSpecialCase(31) RefreshDescriptions() UpdateBuyActionsList() UpdateSellActionsList() the "
+        "screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() GetInstance.SetEvent(5) +144: the "
+        "entry=31*3 another entry=77*1; +150:; +180: UI_TRADING_MENU_MELEE_ENTRY=Category_Child_Sell_List; +18c:; +1bc: UI_TRADING_MENU_MELEE_ENTRY='Old title'*2; ", "3081 def31|" },
+    { "GetTattooCardDef=0;GetHairCardDef=0;part:CHeroTitleDef=0;IsSpecialCase=0;GetInventoryType=17;GetDefGlobalIndexFromName=1,2,3,4,5,6,7,8,9,10,11,12;GetInventoryCategory=2;counted=1;listed=1;usable=1;left=2", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,0) players.GetMainPlayer.GetPControlledCreature() GetInventoryType(31) the "
+        "entry.MakeUnavailableDynamically() the entry.FindChild('UI_SELECTION_ARROW_RIGHT') UI_SELECTION_ARROW_RIGHT.SetDeletion(1) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() "
+        "shop.GetCurrentSellPrice(31,2) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') def31.Part('CHeroTitleDef') shop.SellItem(31) shop.SellItem(31) "
+        "stats.AddMoney(-7,1) IsWeapon(31) inventory.AddItemToInventory(31,2,0,1,3,0) RefreshBuyPossibility() IsSellable(31) the screen.FindChild('UI_TRADING_MENU_SELL_ENTRY') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(31) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_MENU_MELEE_ENTRY') UI_TRADING_MENU_MELEE_ENTRY.FindFirstChildOfType(6) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_WEAPONS_TEXT') {this+1d8=22} "
+        "texts.GetTextBySymbol('TEXT_GUI_MENU_WEAPONS') GFIntToWideString(22) UI_TRADING_WEAPONS_TEXT.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(22)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Weapons_Subtitle') Weapons_Subtitle.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(22)',1,1) texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') "
+        "GFIntToWideString(62) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_SELL_TEXT') UI_TRADING_SELL_TEXT.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Sell_Subtitle') Sell_Subtitle.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) GetXString() GFIntToWideString(5) "
+        "FindFirstChildOfType(6).SetValue('MeleeGetXStringGFIntToWideString(5)',1,1) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_GOODS_LIST') RefreshSubtitles(UI_TRADING_GOODS_LIST,this+1bc) "
+        "AddSellItemToList(31,2,old list,UI_SCROLLING_VIEWPORT_TEXT_AREA,1) UI_TRADING_MENU_MELEE_ENTRY.MakeAvailableDynamically() IsSpecialCase(31) RefreshDescriptions() UpdateBuyActionsList() "
+        "UpdateSellActionsList() the screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() "
+        "GetInstance.SetEvent(5) +144: the entry=31*0 another entry=77*1; +150:; +180: UI_TRADING_MENU_MELEE_ENTRY=old list; +18c:; +1bc: UI_TRADING_MENU_MELEE_ENTRY='Melee'*5; ", "3008 def31|" },
+    { "GetTattooCardDef=0;GetHairCardDef=0;part:CHeroTitleDef=0;IsSpecialCase=0;GetInventoryType=17;GetDefGlobalIndexFromName=1,2,3,4,5,6,7,8,9,10,11,12;GetInventoryCategory=9;IsWeapon=0;UI_SELECTION_ARROW_RIGHT=0;IsSpaceInInventoryForItem=0;Category_Child_Sell_List=0", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,3) players.GetMainPlayer.GetPControlledCreature() GetInventoryType(31) "
+        "inventory.IsSpaceInInventoryForItem(31) IsSpecialCase(31) the entry.MakeUnavailableDynamically() the entry.FindChild('UI_SELECTION_ARROW_RIGHT') GetTattooCardDef(31) GetHairCardDef(31) "
+        "GetBuildingThing() shop.GetCurrentSellPrice(31,2) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') def31.Part('CHeroTitleDef') shop.SellItem(31) "
+        "shop.SellItem(31) stats.AddMoney(-7,1) IsWeapon(31) inventory.AddItemToInventory(31,2,0,1,3,0) RefreshBuyPossibility() IsSellable(31) the screen.FindChild('UI_TRADING_MENU_SELL_ENTRY') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(31) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_MENU_SUITS_ENTRY') UI_TRADING_MENU_SUITS_ENTRY.FindFirstChildOfType(6) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_CLOTHING_TEXT') {this+1d4=32} "
+        "texts.GetTextBySymbol('TEXT_GUI_MENU_CLOTHING') GFIntToWideString(32) UI_TRADING_CLOTHING_TEXT.SetValue('TEXT_GUI_MENU_CLOTHINGGetXStringGFIntToWideString(32)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Clothes_Subtitle') Clothes_Subtitle.SetValue('TEXT_GUI_MENU_CLOTHINGGetXStringGFIntToWideString(32)',1,1) texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') "
+        "GFIntToWideString(62) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_SELL_TEXT') UI_TRADING_SELL_TEXT.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Sell_Subtitle') Sell_Subtitle.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) FindFirstChildOfType(6).GetValue() {this+1c0=1} GetXString() "
+        "GFIntToWideString(2) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(2)',1,1) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_GOODS_LIST') "
+        "RefreshSubtitles(UI_TRADING_GOODS_LIST,this+1bc) UI_TRADING_MENU_SUITS_ENTRY.FindChild('Category_Child_Sell_List') GetInstance.CreateComponent('UI_SUB_LIST',0) "
+        "UI_SUB_LIST.SetName('Category_Child_Sell_List') UI_SUB_LIST.InitialiseOffsets(1) AddSellItemToList(31,2,UI_SUB_LIST,UI_SCROLLING_VIEWPORT_TEXT_AREA,0) "
+        "UI_TRADING_MENU_SUITS_ENTRY.AddChildDynamically(UI_SUB_LIST*1) UI_SUB_LIST.end(1) {this+184=1} UI_TRADING_MENU_SUITS_ENTRY.MakeAvailableDynamically() IsSpecialCase(31) RefreshDescriptions() "
+        "UpdateBuyActionsList() UpdateSellActionsList() the screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) "
+        "shop.IsTitleShop() GetInstance.SetEvent(5) +144: the entry=31*3 another entry=77*1; +150:; +180: UI_TRADING_MENU_SUITS_ENTRY=UI_SUB_LIST; +18c:; +1bc: UI_TRADING_MENU_SUITS_ENTRY='Old title'*2; ", "3373 def31|" },
+    { "GetTattooCardDef=0;GetHairCardDef=0;part:CHeroTitleDef=0;IsSpecialCase=0;GetInventoryType=17;GetDefGlobalIndexFromName=1,2,3,4,5,6,7,8,9,10,11,12;GetInventoryCategory=0;GetUIInventoryCategory=2;IsWeapon=0;sellable=1;counted=1;IsTitleShop=0;IsTattooShop=0;IsBarberShop=0", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,3) players.GetMainPlayer.GetPControlledCreature() GetInventoryType(31) "
+        "inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') def31.Part('CHeroTitleDef') shop.SellItem(31) shop.SellItem(31) stats.AddMoney(-7,1) IsWeapon(31) "
+        "inventory.AddItemToInventory(31,2,0,1,3,0) RefreshBuyPossibility() IsSellable(31) the screen.FindChild('UI_TRADING_MENU_SELL_ENTRY') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(31) GetUIInventoryCategory(31) GetUIInventoryCategory(31) "
+        "GetUIInventoryCategory(31) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_MENU_GIFTS_ENTRY') UI_TRADING_MENU_GIFTS_ENTRY.FindFirstChildOfType(6) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_ITEMS_TEXT') {this+1dc=12} texts.GetTextBySymbol('TEXT_GUI_MENU_ITEMS') GFIntToWideString(12) "
+        "UI_TRADING_ITEMS_TEXT.SetValue('TEXT_GUI_MENU_ITEMSGetXStringGFIntToWideString(12)',1,1) UI_TRADING_MENU_SELL_ENTRY.FindChild('Items_Subtitle') "
+        "Items_Subtitle.SetValue('TEXT_GUI_MENU_ITEMSGetXStringGFIntToWideString(12)',1,1) texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(62) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_SELL_TEXT') UI_TRADING_SELL_TEXT.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Sell_Subtitle') Sell_Subtitle.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) RefreshNameAndTitle(sold entry,31,5) {this+1c0=2} GetXString() "
+        "GFIntToWideString(2) FindFirstChildOfType(6).SetValue('GetXStringGFIntToWideString(2)',1,1) IsSpecialCase(31) RefreshDescriptions() UpdateBuyActionsList() UpdateSellActionsList() the "
+        "screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() shop.IsTattooShop() shop.IsBarberShop() "
+        "the screen.FindChild('UI_TRADING_MENU_BUY_ENTRY') RefreshEntriesAmountsAndAvailabilities(UI_TRADING_MENU_BUY_ENTRY,this+18c) the screen.FindChild('UI_TRADING_MENU_SELL_ENTRY') "
+        "RefreshEntriesAmountsAndAvailabilities(UI_TRADING_MENU_SELL_ENTRY,this+180) GetInstance.SetEvent(5) +144: the entry=31*3 another entry=77*1; +150: sold entry=31*5; +180:; +18c:; +1bc: "
+        "UI_TRADING_MENU_MELEE_ENTRY='Melee'*3 UI_TRADING_MENU_GIFTS_ENTRY=''*2; ", "3092 def31|" },
+    { "GetTattooCardDef=0;GetHairCardDef=0;part:CHeroTitleDef=0;IsSpecialCase=0;GetInventoryType=17;GetInventoryCategory=7;sellable=1;sellable count=0;GetCurrentSellPrice=700;UI_LIST_BUY_ACTIONS=0;UI_SELECTION_ARROW_RIGHT=0;left=9;IsWeapon=0", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,7) players.GetMainPlayer.GetPControlledCreature() GetInventoryType(31) "
+        "inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') def31.Part('CHeroTitleDef') shop.SellItem(31) shop.SellItem(31) stats.AddMoney(-700,1) IsWeapon(31) "
+        "inventory.AddItemToInventory(31,2,0,1,350,0) RefreshBuyPossibility() IsSellable(31) the screen.FindChild('UI_TRADING_MENU_SELL_ENTRY') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(31) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_MENU_MELEE_ENTRY') UI_TRADING_MENU_MELEE_ENTRY.FindFirstChildOfType(6) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_WEAPONS_TEXT') {this+1d8=22} "
+        "texts.GetTextBySymbol('TEXT_GUI_MENU_WEAPONS') GFIntToWideString(22) UI_TRADING_WEAPONS_TEXT.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(22)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Weapons_Subtitle') Weapons_Subtitle.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(22)',1,1) texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') "
+        "GFIntToWideString(62) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_SELL_TEXT') UI_TRADING_SELL_TEXT.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Sell_Subtitle') Sell_Subtitle.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(62)',1,1) FindFirstChildOfType(6).GetValue() {this+1c0=1} GetXString() "
+        "GFIntToWideString(2) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(2)',1,1) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_GOODS_LIST') "
+        "RefreshSubtitles(UI_TRADING_GOODS_LIST,this+1bc) UI_TRADING_MENU_MELEE_ENTRY.FindChild('Category_Child_Sell_List') AddSellItemToList(31,2,Category_Child_Sell_List,UI_SCROLLING_VIEWPORT_TEXT_AREA,1) "
+        "{this+184=1} UI_TRADING_MENU_MELEE_ENTRY.MakeAvailableDynamically() IsSpecialCase(31) RefreshDescriptions() UpdateBuyActionsList() UpdateSellActionsList() the "
+        "screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() GetInstance.SetEvent(5) +144: the "
+        "entry=31*7 another entry=77*1; +150: sold entry=31*0; +180: UI_TRADING_MENU_MELEE_ENTRY=Category_Child_Sell_List; +18c:; +1bc: UI_TRADING_MENU_MELEE_ENTRY='Old title'*2; ", "3072 def31|" },
+    { "GetTattooCardDef=0;GetHairCardDef=0;part:CHeroTitleDef=0;IsSpecialCase=0;GetInventoryType=17;GetInventoryCategory=7;sellable=1;sellable item=55;listed=1;counted=1;count=1;IsWeapon=0", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,4) players.GetMainPlayer.GetPControlledCreature() GetInventoryType(31) "
+        "inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,1) GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') def31.Part('CHeroTitleDef') shop.SellItem(31) stats.AddMoney(-7,1) IsWeapon(31) inventory.AddItemToInventory(31,1,0,1,7,0) "
+        "RefreshBuyPossibility() IsSellable(31) the screen.FindChild('UI_TRADING_MENU_SELL_ENTRY') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(31) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_MENU_MELEE_ENTRY') UI_TRADING_MENU_MELEE_ENTRY.FindFirstChildOfType(6) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_WEAPONS_TEXT') {this+1d8=21} "
+        "texts.GetTextBySymbol('TEXT_GUI_MENU_WEAPONS') GFIntToWideString(21) UI_TRADING_WEAPONS_TEXT.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(21)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Weapons_Subtitle') Weapons_Subtitle.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(21)',1,1) texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') "
+        "GFIntToWideString(61) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_SELL_TEXT') UI_TRADING_SELL_TEXT.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(61)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Sell_Subtitle') Sell_Subtitle.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(61)',1,1) GetXString() GFIntToWideString(4) "
+        "FindFirstChildOfType(6).SetValue('MeleeGetXStringGFIntToWideString(4)',1,1) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_GOODS_LIST') RefreshSubtitles(UI_TRADING_GOODS_LIST,this+1bc) "
+        "AddSellItemToList(31,1,old list,UI_SCROLLING_VIEWPORT_TEXT_AREA,1) UI_TRADING_MENU_MELEE_ENTRY.MakeAvailableDynamically() IsSpecialCase(31) RefreshDescriptions() UpdateBuyActionsList() "
+        "UpdateSellActionsList() the screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() "
+        "GetInstance.SetEvent(5) +144: the entry=31*4 another entry=77*1; +150: sold entry=55*3; +180: UI_TRADING_MENU_MELEE_ENTRY=old list; +18c:; +1bc: UI_TRADING_MENU_MELEE_ENTRY='Melee'*4; ", "2903 def31|" },
+    { "GetTattooCardDef=0;GetHairCardDef=0;part:CHeroTitleDef=0;IsSpecialCase=0;GetInventoryType=17;GetInventoryCategory=7;sellable=1;sellable count=1;count=1;IsWeapon=0;left=1", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,0) players.GetMainPlayer.GetPControlledCreature() GetInventoryType(31) the "
+        "entry.MakeUnavailableDynamically() the entry.FindChild('UI_SELECTION_ARROW_RIGHT') UI_SELECTION_ARROW_RIGHT.SetDeletion(1) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() "
+        "shop.GetCurrentSellPrice(31,1) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') def31.Part('CHeroTitleDef') shop.SellItem(31) stats.AddMoney(-7,1) "
+        "IsWeapon(31) inventory.AddItemToInventory(31,1,0,1,7,0) RefreshBuyPossibility() IsSellable(31) the screen.FindChild('UI_TRADING_MENU_SELL_ENTRY') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(31) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_MENU_MELEE_ENTRY') UI_TRADING_MENU_MELEE_ENTRY.FindFirstChildOfType(6) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_WEAPONS_TEXT') {this+1d8=21} "
+        "texts.GetTextBySymbol('TEXT_GUI_MENU_WEAPONS') GFIntToWideString(21) UI_TRADING_WEAPONS_TEXT.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(21)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Weapons_Subtitle') Weapons_Subtitle.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(21)',1,1) texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') "
+        "GFIntToWideString(61) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_SELL_TEXT') UI_TRADING_SELL_TEXT.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(61)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Sell_Subtitle') Sell_Subtitle.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(61)',1,1) RefreshNameAndTitle(sold entry,31,2) {this+1c0=1} GetXString() "
+        "GFIntToWideString(1) FindFirstChildOfType(6).SetValue('GetXStringGFIntToWideString(1)',1,1) IsSpecialCase(31) RefreshDescriptions() UpdateBuyActionsList() UpdateSellActionsList() the "
+        "screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() GetInstance.SetEvent(5) +144: the "
+        "entry=31*0 another entry=77*1; +150: sold entry=31*2; +180:; +18c:; +1bc: UI_TRADING_MENU_MELEE_ENTRY=''*1; ", "2802 def31|" },
+    { "GetTattooCardDef=0;GetHairCardDef=0;part:CHeroTitleDef=0;IsSpecialCase=0;GetInventoryType=17;GetInventoryCategory=7;count=1;IsWeapon=0", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,4) players.GetMainPlayer.GetPControlledCreature() GetInventoryType(31) "
+        "inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,1) GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') def31.Part('CHeroTitleDef') shop.SellItem(31) stats.AddMoney(-7,1) IsWeapon(31) inventory.AddItemToInventory(31,1,0,1,7,0) "
+        "RefreshBuyPossibility() IsSellable(31) the screen.FindChild('UI_TRADING_MENU_SELL_ENTRY') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(31) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_MENU_MELEE_ENTRY') UI_TRADING_MENU_MELEE_ENTRY.FindFirstChildOfType(6) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_WEAPONS_TEXT') {this+1d8=21} "
+        "texts.GetTextBySymbol('TEXT_GUI_MENU_WEAPONS') GFIntToWideString(21) UI_TRADING_WEAPONS_TEXT.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(21)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Weapons_Subtitle') Weapons_Subtitle.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(21)',1,1) texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') "
+        "GFIntToWideString(61) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_SELL_TEXT') UI_TRADING_SELL_TEXT.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(61)',1,1) "
+        "UI_TRADING_MENU_SELL_ENTRY.FindChild('Sell_Subtitle') Sell_Subtitle.SetValue('TEXT_GUI_MENU_SELLGetXStringGFIntToWideString(61)',1,1) FindFirstChildOfType(6).GetValue() {this+1c0=1} GetXString() "
+        "GFIntToWideString(1) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(1)',1,1) UI_TRADING_MENU_SELL_ENTRY.FindChild('UI_TRADING_GOODS_LIST') "
+        "RefreshSubtitles(UI_TRADING_GOODS_LIST,this+1bc) UI_TRADING_MENU_MELEE_ENTRY.FindChild('Category_Child_Sell_List') AddSellItemToList(31,1,Category_Child_Sell_List,UI_SCROLLING_VIEWPORT_TEXT_AREA,1) "
+        "{this+184=1} UI_TRADING_MENU_MELEE_ENTRY.MakeAvailableDynamically() IsSpecialCase(31) RefreshDescriptions() UpdateBuyActionsList() UpdateSellActionsList() the "
+        "screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() GetInstance.SetEvent(5) +144: the "
+        "entry=31*4 another entry=77*1; +150:; +180: UI_TRADING_MENU_MELEE_ENTRY=Category_Child_Sell_List; +18c:; +1bc: UI_TRADING_MENU_MELEE_ENTRY='Old title'*1; ", "3050 def31|" },
+    { "GetHairCardDef=0;IsSpecialCase=1;UI_LIST_BUY_ACTIONS=0;UI_SELECTION_ARROW_RIGHT=0;AlreadyHaveSpecial=0;GetInventoryType=17;GetCurrentSellPrice=700;GetMoney=700", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,5) players.GetMainPlayer.GetPControlledCreature() GetInventoryType(31) "
+        "inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(31) stats.AddMoney(-700,1) ApplyTattooCard(31) RefreshBuyPossibility() IsSpecialCase(31) the entry.FindChild('UI_LIST_BUY_ACTIONS') "
+        "shop.GetCurrentSellPrice(31,1) AlreadyHaveSpecial(31) the entry.FindChild('UI_SELECTION_ARROW_RIGHT') the entry.MakeAvailableDynamically() GetInstance.CreateComponent('UI_SELECTION_ARROW_RIGHT',0) "
+        "the entry.AddChildDynamically(0) another entry.FindChild('UI_LIST_BUY_ACTIONS') shop.GetCurrentSellPrice(77,1) AlreadyHaveSpecial(77) another entry.FindChild('UI_SELECTION_ARROW_RIGHT') another "
+        "entry.MakeAvailableDynamically() GetInstance.CreateComponent('UI_SELECTION_ARROW_RIGHT',0) another entry.AddChildDynamically(0) RefreshDescriptions() UpdateBuyActionsList() UpdateSellActionsList() "
+        "the screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() GetInstance.SetEvent(5) +144: the "
+        "entry=31*5 another entry=77*1; +150:; +180:; +18c:; +1bc:; ", "1293 def31|" },
+    { "GetTattooCardDef=0;GetHairCardDef=0;part:CHeroTitleDef=0;IsSpecialCase=0;GetInventoryType=17;IsSellable=0;IsWeapon=0;UI_GOLD_AMOUNT_TRADE_SCREEN=0", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,3) players.GetMainPlayer.GetPControlledCreature() GetInventoryType(31) "
+        "inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') def31.Part('CHeroTitleDef') shop.SellItem(31) shop.SellItem(31) stats.AddMoney(-7,1) IsWeapon(31) "
+        "inventory.AddItemToInventory(31,2,0,1,3,0) RefreshBuyPossibility() IsSellable(31) IsSpecialCase(31) RefreshDescriptions() UpdateBuyActionsList() UpdateSellActionsList() the "
+        "screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') shop.IsTitleShop() GetInstance.SetEvent(5) +144: the entry=31*3 another entry=77*1; +150:; +180:; +18c:; +1bc:; ", "782 def31|" },
+    { "GetHairCardDef=0;IsSpecialCase=1;UI_LIST_BUY_ACTIONS=0;UI_SELECTION_ARROW_RIGHT=0;AlreadyHaveSpecial=0;GetInventoryType=17", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,5) players.GetMainPlayer.GetPControlledCreature() GetInventoryType(31) "
+        "inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(31) stats.AddMoney(-7,1) ApplyTattooCard(31) RefreshBuyPossibility() IsSpecialCase(31) the entry.FindChild('UI_LIST_BUY_ACTIONS') "
+        "shop.GetCurrentSellPrice(31,1) AlreadyHaveSpecial(31) the entry.FindChild('UI_SELECTION_ARROW_RIGHT') the entry.MakeAvailableDynamically() GetInstance.CreateComponent('UI_SELECTION_ARROW_RIGHT',0) "
+        "the entry.AddChildDynamically(0) another entry.FindChild('UI_LIST_BUY_ACTIONS') shop.GetCurrentSellPrice(77,1) AlreadyHaveSpecial(77) another entry.FindChild('UI_SELECTION_ARROW_RIGHT') another "
+        "entry.MakeAvailableDynamically() GetInstance.CreateComponent('UI_SELECTION_ARROW_RIGHT',0) another entry.AddChildDynamically(0) RefreshDescriptions() UpdateBuyActionsList() UpdateSellActionsList() "
+        "the screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() GetInstance.SetEvent(5) +144: the "
+        "entry=31*5 another entry=77*1; +150:; +180:; +18c:; +1bc:; ", "1291 def31|" },
+    { "GetTattooCardDef=0;IsSpecialCase=1;GetCurrentSellPrice=9999;GetInventoryType=17", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,5) players.GetMainPlayer.GetPControlledCreature() GetInventoryType(31) "
+        "inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(31) stats.AddMoney(-9999,1) GetDescription(31) ApplyHairCard(def31) RefreshBuyPossibility() IsSpecialCase(31) the entry.FindChild('UI_LIST_BUY_ACTIONS') "
+        "another entry.FindChild('UI_LIST_BUY_ACTIONS') RefreshDescriptions() UpdateBuyActionsList() UpdateSellActionsList() the screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) "
+        "UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) shop.IsTitleShop() GetInstance.SetEvent(5) +144: the entry=31*5 another entry=77*1; +150:; +180:; +18c:; +1bc:; ", "842 def31|" },
+    { "GetTattooCardDef=0;GetHairCardDef=0;IsSpecialCase=1;part:CHeroTitleDef=131;UI_LIST_BUY_ACTIONS=0;UI_SELECTION_ARROW_RIGHT=0;others=0;GetInventoryType=17", 0, "GetXString() IsSpecialCase(31) the screen.FindChild('UI_SCROLLING_VIEWPORT_TEXT_AREA') RefreshNameAndTitle(the entry,31,5) players.GetMainPlayer.GetPControlledCreature() GetInventoryType(31) "
+        "inventory.IsSpaceInInventoryForItem(31) GetTattooCardDef(31) GetHairCardDef(31) GetBuildingThing() shop.GetCurrentSellPrice(31,2) GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(31) def31.Part('CHeroTitleDef') GetPDefFromGlobalIndex(131) stats.AddMoney(-7,1) def31.Part('CHeroTitleDef') GetPDefFromGlobalIndex(131) hero "
+        "part.SetTitle(31) RefreshBuyPossibility() IsSpecialCase(31) the entry.FindChild('UI_LIST_BUY_ACTIONS') shop.GetCurrentSellPrice(31,1) AlreadyHaveSpecial(31) RefreshDescriptions() "
+        "UpdateBuyActionsList() UpdateSellActionsList() the screen.FindChild('UI_GOLD_AMOUNT_TRADE_SCREEN') GFIntToWideString(700) UI_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) "
+        "shop.IsTitleShop() GetInstance.SetEvent(5) +144: the entry=31*5 another entry=77*0; +150:; +180:; +18c:; +1bc:; ", "941 def131|941 def31|" },
 };
 static void Run(const Case& c)
 {
@@ -614,7 +670,7 @@ static void Run(const Case& c)
     Object* game = Make("game", 0x60); g_PMainGameComponent[0] = (D)game->at; FIELD(game->at, 0x14, D) = (D)Make("texts", 0x10)->at; Object* world = Make("world", 0x200, t_CWorld); FIELD(game->at, 0x24, D) = (D)world->at; FIELD(game->at, 0x1c, D) = (D)Make("players", 0x10)->at;
     FIELD(self, 0x130, D) = (D)t_HeroScreen; Object* hero = Make("hero", 0x100); FIELD(self, 4, D) = (D)hero->at; static D menu[1]; Object* screen = Make("the screen", 0x400, t_CComponent); menu[0] = (D)screen->at; FIELD(self, 0xc, D) = (D)menu; FIELD(self, 0x10, D) = FIELD(self, 0x14, D) = (D)(menu + 1); static const int maps[] = { 0x144, 0x150, 0x180, 0x18c, 0x1bc }; for (int i = 0; i < 5; ++i) FIELD(self, maps[i], D) = NewHead(28);
     Object* entry = Make("the entry", 0x400, t_CComponent); Object* other = Make("another entry", 0x400, t_CComponent); long item = (long)Answer("item", 31); Put3(self + 0x144, (D)entry->at, item, (D)(long)Answer("left", 5), false); Put3(self + 0x144, (D)other->at, 77, (D)(long)Answer("others", 1), false);
-    Object* sold = Make("sold entry", 0x400, t_CComponent); if (Answer("sellable", 0)) { Put3(self + 0x150, (D)sold->at, item, 3, false); }
+    Object* sold = Make("sold entry", 0x400, t_CComponent); if (Answer("sellable", 0)) { Put3(self + 0x150, (D)sold->at, (long)Answer("sellable item", item), (D)(long)Answer("sellable count", 3), false); }
     Object* melee = Make("UI_TRADING_MENU_MELEE_ENTRY", 0x400, t_CComponent); NoStates((D*)(melee->at + 0x24)); if (Answer("counted", 0)) { D t = Word("Melee"); Put3(self + 0x1bc, (D)melee->at, t, 3, true); } if (Answer("listed", 0)) Put3(self + 0x180, (D)melee->at, (D)Make("old list", 0x400, t_CList)->at, 0, false);
     Component(hero, 41, (D)Make("hero part", 0x20)->at); FIELD(self, 0x1dc, long) = 10; FIELD(self, 0x1d8, long) = 20; FIELD(self, 0x1d4, long) = 30;
     for (int k = 0; k < g_count; ++k) Known(&g_objects[k]);
@@ -622,6 +678,8 @@ static void Run(const Case& c)
     CHECK(g_lives == 0); CHECK(TextsAreWhole()); CHECK(!memcmp(g_pairs, g_pairsWere, sizeof g_pairs)); for (int i = 0; i < g_piece; ++i) if (g_pieces[i].live) { ++g_fails; printf("%s: %u bytes are left over after %s\n", ROW, g_pieces[i].size, g_log); break; }
     for (int i = 0; i < g_count; ++i) if (g_objects[i].counted && !g_objects[i].gone && *(long*)(g_objects[i].at + 4) != g_objects[i].held) { ++g_fails; printf("%s: count of %s is %ld after %s\n", ROW, g_objects[i].name, *(long*)(g_objects[i].at + 4), g_log); }
 }
+// What only other functions of the unit call.
+#include "../tests/00/5a/CTCInventoryTradeOutside.h"
 int main()
 {
     int i; for (i = 0; i < 24; ++i) t_Def[i] = (void*)Trap; t_Def[0] = t_Def[1] = (void*)EndDef; t_Def[14] = (void*)SubDef;
@@ -754,7 +812,7 @@ int main()
     for (i = 0; i < 2 * (int)(sizeof g_cases / sizeof *g_cases); ++i) {
         const Case& c = g_cases[i / 2]; g_last = i % 2 != 0; Run(c);
         const char* log = g_last ? Ended(c.log, c.ends) : c.log;
-        if (strcmp(g_log, log)) { ++g_fails; printf("case %d%s ran\n%s\nexpected\n%s\n", i / 2, g_last ? ", last holder," : "", g_log, log); }
+        if (strcmp(g_log, log)) { ++g_fails; printf(g_last ? "case %d without other holders ran\n%s\n" : "case %d ran\n%s\n", i / 2, g_log); }
     }
 
     if (g_fails) { printf("005af64e FAIL\n"); return 1; }

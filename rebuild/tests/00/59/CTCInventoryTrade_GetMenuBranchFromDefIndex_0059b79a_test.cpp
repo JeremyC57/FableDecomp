@@ -1,60 +1,130 @@
-// Behaviour test for CTCInventoryTrade::GetMenuBranchFromDefIndex @ 0x0059b79a
-#include <cstdio>
-#include <cstring>
-static const char* g_names[] = { "INVENTORY_CATEGORY_FOOD", "INVENTORY_CATEGORY_MELEE_WEAPONS", "INVENTORY_CATEGORY_RANGED_WEAPONS",
-    "INVENTORY_CATEGORY_CLOTHES_HEADWEAR", "INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR", "INVENTORY_CATEGORY_CLOTHES_GLOVES",
-    "INVENTORY_CATEGORY_CLOTHES_LEGWEAR", "INVENTORY_CATEGORY_CLOTHES_FOOTWEAR", "INVENTORY_CATEGORY_CLOTHES_SUITS",
-    "INVENTORY_CATEGORY_GIFTS", "INVENTORY_CATEGORY_TROPHIES", "INVENTORY_CATEGORY_POTIONS" };
-static long LookupDef(const char* name)
-{
-    for (int i = 0; i < 12; ++i)
-        if (std::strcmp(g_names[i], name) == 0) return 100 + i;
-    return -1;
-}
-static long GetInventoryCategory(long defIndex) { return defIndex / 10; }
-static long GetInventoryTabState(long defIndex) { return defIndex % 10; }
-struct CMenuTree {
-    char last[64];
-    virtual const char* GetBranch(const char* name) { std::strcpy(last, name); return last; }
+// Behaviour test of 0x0059B79A, run on the object of the unit 0x005A04F7: the entry of the trading menu for an item, and its kind: clothing, weapons or items
+#define ROW "0059b79a"
+#define PASS "0059b79a_TEST PASS"
+#include "../tests/00/5a/CTCInventoryTradeFixture.h"
+extern "C" D __fastcall Subject(D self, D edx, D item, D menu, D kind);
+#pragma comment(linker, "/alternatename:@Subject@20=?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z")
+static void Prepare(D) { *(void***)Named("hero")->at = t_CComponent; strcpy(Named("hero")->name, "the menu"); }
+static D Act(D self) { D r = 0; for (D item = A_("from", 11); item <= (D)A_("to", 25); ++item) { D out[2] = { 77, 78 }; r = Subject(self, 0, item, (D)Named("the menu")->at, (D)out); Put("item %ld: %s, kind %ld; ", item, Find(r)->name, (long)out[0]); CHECK(out[1] == 78); } return r; }
+static void After(D r) { Put("=%s ", Find(r)->name); }
+static const Case g_cases[] = {
+    { "", "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(11) GetUIInventoryCategory(11) GetUIInventoryCategory(11) "
+        "GetUIInventoryCategory(11) GetUIInventoryCategory(11) GetUIInventoryCategory(11) the menu.FindChild('UI_TRADING_MENU_OTHERS_ENTRY') item 11: UI_TRADING_MENU_OTHERS_ENTRY, kind 2; "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(12) the menu.FindChild('UI_TRADING_MENU_MELEE_ENTRY') "
+        "item 12: UI_TRADING_MENU_MELEE_ENTRY, kind 1; Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(13) the menu.FindChild('UI_TRADING_MENU_RANGED_ENTRY') item 13: UI_TRADING_MENU_RANGED_ENTRY, kind 1; "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(14) the menu.FindChild('UI_TRADING_MENU_HEAD_ENTRY') item "
+        "14: UI_TRADING_MENU_HEAD_ENTRY, kind 0; Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(15) the menu.FindChild('UI_TRADING_MENU_TORSO_ENTRY') item 15: UI_TRADING_MENU_TORSO_ENTRY, kind 0; "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(16) the menu.FindChild('UI_TRADING_MENU_HANDS_ENTRY') "
+        "item 16: UI_TRADING_MENU_HANDS_ENTRY, kind 0; Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(17) the menu.FindChild('UI_TRADING_MENU_LEGS_ENTRY') item 17: UI_TRADING_MENU_LEGS_ENTRY, kind 0; "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(18) the menu.FindChild('UI_TRADING_MENU_FEET_ENTRY') item "
+        "18: UI_TRADING_MENU_FEET_ENTRY, kind 0; Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(19) the menu.FindChild('UI_TRADING_MENU_SUITS_ENTRY') item 19: UI_TRADING_MENU_SUITS_ENTRY, kind 0; "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(20) GetUIInventoryCategory(20) GetUIInventoryCategory(20) "
+        "GetUIInventoryCategory(20) the menu.FindChild('UI_TRADING_MENU_GIFTS_ENTRY') item 20: UI_TRADING_MENU_GIFTS_ENTRY, kind 2; Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(21) GetUIInventoryCategory(21) GetUIInventoryCategory(21) "
+        "GetUIInventoryCategory(21) GetUIInventoryCategory(21) the menu.FindChild('UI_TRADING_MENU_PRODUCE_ENTRY') item 21: UI_TRADING_MENU_PRODUCE_ENTRY, kind 2; "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(22) GetUIInventoryCategory(22) GetUIInventoryCategory(22) "
+        "GetUIInventoryCategory(22) GetUIInventoryCategory(22) GetUIInventoryCategory(22) the menu.FindChild('UI_TRADING_MENU_OTHERS_ENTRY') item 22: UI_TRADING_MENU_OTHERS_ENTRY, kind 2; "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(23) GetUIInventoryCategory(23) GetUIInventoryCategory(23) "
+        "GetUIInventoryCategory(23) GetUIInventoryCategory(23) GetUIInventoryCategory(23) the menu.FindChild('UI_TRADING_MENU_OTHERS_ENTRY') item 23: UI_TRADING_MENU_OTHERS_ENTRY, kind 2; "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(24) GetUIInventoryCategory(24) the "
+        "menu.FindChild('UI_TRADING_MENU_TROPHIES_ENTRY') item 24: UI_TRADING_MENU_TROPHIES_ENTRY, kind 2; Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(25) GetUIInventoryCategory(25) GetUIInventoryCategory(25) "
+        "the menu.FindChild('UI_TRADING_MENU_POTIONS_ENTRY') item 25: UI_TRADING_MENU_POTIONS_ENTRY, kind 2; =UI_TRADING_MENU_POTIONS_ENTRY to buy: old entry=55*6; to sell: old entry=55*6; sell lists: old "
+        "entry=old entry; buy lists: old entry=old entry; wanted lists: old entry=old entry; special: old entry=old entry; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; "
+        "buy entries: old entry=old entry; sell entries: old entry=old entry; ", "" },
+    { "from=11;to=11;GetUIInventoryCategory=5,1,5,5,2,3", "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(11) GetUIInventoryCategory(11) GetUIInventoryCategory(11) "
+        "the menu.FindChild('UI_TRADING_MENU_POTIONS_ENTRY') item 11: UI_TRADING_MENU_POTIONS_ENTRY, kind 2; =UI_TRADING_MENU_POTIONS_ENTRY to buy: old entry=55*6; to sell: old entry=55*6; sell lists: old "
+        "entry=old entry; buy lists: old entry=old entry; wanted lists: old entry=old entry; special: old entry=old entry; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; "
+        "buy entries: old entry=old entry; sell entries: old entry=old entry; ", "" },
+    { "from=14;to=14;GetDefGlobalIndexFromName=3,4,5,6,7,4,9,10,11,4,4,4", "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(14) the menu.FindChild('UI_TRADING_MENU_MELEE_ENTRY') "
+        "item 14: UI_TRADING_MENU_MELEE_ENTRY, kind 1; =UI_TRADING_MENU_MELEE_ENTRY to buy: old entry=55*6; to sell: old entry=55*6; sell lists: old entry=old entry; buy lists: old entry=old entry; wanted "
+        "lists: old entry=old entry; special: old entry=old entry; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old entry; sell entries: old "
+        "entry=old entry; ", "" },
+    { "from=21;to=22;GetUIInventoryCategory=-1,-1,-1,3", "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(21) GetUIInventoryCategory(21) GetUIInventoryCategory(21) "
+        "GetUIInventoryCategory(21) GetUIInventoryCategory(21) the menu.FindChild('UI_TRADING_MENU_PRODUCE_ENTRY') item 21: UI_TRADING_MENU_PRODUCE_ENTRY, kind 2; "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_FOOD') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_MELEE_WEAPONS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_RANGED_WEAPONS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_HEADWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_GLOVES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_LEGWEAR') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_FOOTWEAR') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_CLOTHES_SUITS') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_GIFTS') "
+        "Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_TROPHIES') Get.GetDefGlobalIndexFromName('INVENTORY_CATEGORY_POTIONS') GetInventoryCategory(22) GetUIInventoryCategory(22) GetUIInventoryCategory(22) "
+        "GetUIInventoryCategory(22) GetUIInventoryCategory(22) the menu.FindChild('UI_TRADING_MENU_PRODUCE_ENTRY') item 22: UI_TRADING_MENU_PRODUCE_ENTRY, kind 2; =UI_TRADING_MENU_PRODUCE_ENTRY to buy: old "
+        "entry=55*6; to sell: old entry=55*6; sell lists: old entry=old entry; buy lists: old entry=old entry; wanted lists: old entry=old entry; special: old entry=old entry; buyable: old entry='Old'*6; "
+        "sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old entry; sell entries: old entry=old entry; ", "" },
 };
-static const char* Pick(long defIndex, CMenuTree* menu, long* type)
-{
-    LookupDef("INVENTORY_CATEGORY_FOOD");
-    long melee = LookupDef("INVENTORY_CATEGORY_MELEE_WEAPONS");
-    long ranged = LookupDef("INVENTORY_CATEGORY_RANGED_WEAPONS");
-    long headwear = LookupDef("INVENTORY_CATEGORY_CLOTHES_HEADWEAR");
-    long torso = LookupDef("INVENTORY_CATEGORY_CLOTHES_TORSO_WEAR");
-    long gloves = LookupDef("INVENTORY_CATEGORY_CLOTHES_GLOVES");
-    long legwear = LookupDef("INVENTORY_CATEGORY_CLOTHES_LEGWEAR");
-    long footwear = LookupDef("INVENTORY_CATEGORY_CLOTHES_FOOTWEAR");
-    long suits = LookupDef("INVENTORY_CATEGORY_CLOTHES_SUITS");
-    const char* branch;
-    long category = GetInventoryCategory(defIndex);
-    if (category == melee) { branch = menu->GetBranch("UI_TRADING_MENU_MELEE_ENTRY"); *type = 1; }
-    else if (category == ranged) { branch = menu->GetBranch("UI_TRADING_MENU_RANGED_ENTRY"); *type = 1; }
-    else if (category == headwear) { branch = menu->GetBranch("UI_TRADING_MENU_HEAD_ENTRY"); *type = 0; }
-    else if (category == torso) { branch = menu->GetBranch("UI_TRADING_MENU_TORSO_ENTRY"); *type = 0; }
-    else if (category == gloves) { branch = menu->GetBranch("UI_TRADING_MENU_HANDS_ENTRY"); *type = 0; }
-    else if (category == legwear) { branch = menu->GetBranch("UI_TRADING_MENU_LEGS_ENTRY"); *type = 0; }
-    else if (category == footwear) { branch = menu->GetBranch("UI_TRADING_MENU_FEET_ENTRY"); *type = 0; }
-    else if (category == suits) { branch = menu->GetBranch("UI_TRADING_MENU_SUITS_ENTRY"); *type = 0; }
-    else if (GetInventoryTabState(defIndex) == 0) { branch = menu->GetBranch("UI_TRADING_MENU_TROPHIES_ENTRY"); *type = 2; }
-    else if (GetInventoryTabState(defIndex) == 1) { branch = menu->GetBranch("UI_TRADING_MENU_POTIONS_ENTRY"); *type = 2; }
-    else if (GetInventoryTabState(defIndex) == 2) { branch = menu->GetBranch("UI_TRADING_MENU_GIFTS_ENTRY"); *type = 2; }
-    else if (GetInventoryTabState(defIndex) == 3) { branch = menu->GetBranch("UI_TRADING_MENU_PRODUCE_ENTRY"); *type = 2; }
-    else { branch = menu->GetBranch("UI_TRADING_MENU_OTHERS_ENTRY"); *type = 2; }
-    return branch;
-}
-int main()
-{
-    CMenuTree menu;
-    long type = -5;
-    int ok = 1;
-    if (std::strcmp(Pick(1010, &menu, &type), "UI_TRADING_MENU_MELEE_ENTRY") != 0 || type != 1) ok = 0;
-    if (std::strcmp(Pick(1050, &menu, &type), "UI_TRADING_MENU_HANDS_ENTRY") != 0 || type != 0) ok = 0;
-    if (std::strcmp(Pick(1001, &menu, &type), "UI_TRADING_MENU_POTIONS_ENTRY") != 0 || type != 2) ok = 0;
-    if (std::strcmp(Pick(1009, &menu, &type), "UI_TRADING_MENU_OTHERS_ENTRY") != 0 || type != 2) ok = 0;
-    if (!ok) { std::printf("0059b79a_TEST FAIL\n"); return 1; }
-    std::printf("0059b79a_TEST PASS\n");
-    return 0;
-}
+CASES

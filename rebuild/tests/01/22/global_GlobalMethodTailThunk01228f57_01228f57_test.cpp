@@ -1,22 +1,6 @@
-#include <cstdio>
-static int g_AutoTinyThunkCalls = 0;
-struct AutoTinyThunkTarget
-{
-    void Invoke();
-};
-AutoTinyThunkTarget g_AutoTinyThunkObject_013b8b74;
-void AutoTinyThunkTarget::Invoke()
-{
-    ++g_AutoTinyThunkCalls;
-}
-void __fastcall GlobalMethodTailThunk_01228f57()
-{
-    g_AutoTinyThunkObject_013b8b74.Invoke();
-}
-int main()
-{
-    GlobalMethodTailThunk_01228f57();
-    if (g_AutoTinyThunkCalls == 1) { std::printf("AUTO_TINY_01228f57_TEST PASS\n"); return 0; }
-    std::printf("AUTO_TINY_01228f57_TEST FAIL\n");
-    return 1;
-}
+// Behaviour test of 0x01228F57, run on the object of the unit 0x005A04F7: CLOTHES_SUBTITLE is ended at exit by the function that its start-up function registers
+#define ROW "01228f57"
+#define PASS "AUTO_TINY_01228f57_TEST PASS"
+#include "../tests/00/5a/CTCInventoryTradeNames.h"
+#pragma comment(linker, "/include:?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ")   // a function of the unit: without the unit this test does not link
+static void Row() { Ends(5, "Clothes_Subtitle"); }

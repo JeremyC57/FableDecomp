@@ -1,143 +1,389 @@
-// Behaviour test for CTCInventoryTrade::ConstructActualSellInventoryPC @ 0x005A4CDD: the PC "sell" trade screen. Models what the
-// function decides: the hero's sellable items are collected only for an ordinary shop (none for a barber, tattooist or title vendor);
-// tattoo and hair cards are dropped from both the sellable list and the shop's buyable list; ItemsToBuy maps a running index
-// (0, 1, 2 ...) to each remaining buyable pair; one sub list per menu branch sized by the number of sellable entries in it; for every
-// entry AddSellItemToListPC accepted, its count is added to the branch's sell total and to the clothing / weapons / items total of its
-// menu type; the branch label gets " x<n>" only when its total is positive, the three category labels always get " x<total>"; the
-// "sell" total is items + clothes + weapons; the subtitle text and static name follow the entry's name; the closing refresh runs only
-// for an ordinary shop.
-#include <cstdio>
-#include <map>
-#include <string>
-#include <vector>
-
-enum EItem_Menu_Type { MENU_TYPE_CLOTHING, MENU_TYPE_WEAPONS, MENU_TYPE_ITEMS, ITEM_MENU_TYPE_NONE };
-struct ItemInfo { int branch; EItem_Menu_Type type; bool tattooCard; bool hairCard; bool addable; };
-typedef std::pair<long, long> Item;                                         // (itemDefIndex, count)
-typedef std::map<long, ItemInfo> Defs;
-
-static std::string IntToString(long value)                                  // GFIntToWideString
-{
-    char buf[32];
-    std::sprintf(buf, "%ld", value);
-    return buf;
-}
-
-static bool OrdinaryShop(bool barber, bool tattoo, bool title) { return !barber && !tattoo && !title; }
-
-static void DropCards(std::vector<Item>& items, const Defs& defs)           // the two card-filter loops
-{
-    for (std::vector<Item>::iterator it = items.begin(); it != items.end(); ) {
-        const ItemInfo& info = defs.find(it->first)->second;
-        if (info.tattooCard || info.hairCard)
-            it = items.erase(it);
-        else
-            ++it;
-    }
-}
-
-struct SellScreen {
-    std::map<long, Item> itemsToBuy;                                        // ItemsToBuy, keyed by the running index
-    std::map<int, long> subListSize;                                        // InitialiseOffsets(count) per branch
-    std::map<int, long> branchTotal;                                        // NumSellableThings[branch].second
-    long clothes, weapons, items;                                           // TotNumClothesToSell / Weapons / Items
+// Behaviour test of 0x005A4CDD, run on the object of the unit 0x005A04F7: the screen of the items that the hero can sell: cards of the barber and the tattooist are left out, one list per branch, the counts behind the captions, descriptions, subtitles and the gold
+#define ROW "005a4cdd"
+#define PASS "005a4cdd_TEST PASS"
+#include "../tests/00/5a/CTCInventoryTradeFixture.h"
+extern "C" void __fastcall Subject(D self, D edx);
+#pragma comment(linker, "/alternatename:@Subject@8=?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ")
+static void Prepare(D self) { FIELD(self, 0x220, D) = (D)Make("top list", 0x400, t_CList)->at; }
+static D Act(D self) { Subject(self, 0); return 0; }
+static void After(D r) { (void)r; }
+static const Case g_cases[] = {
+    { "IsBarberShop=0;IsTattooShop=0;IsTitleShop=0;GetTattooCardDef=0;GetHairCardDef=0;items=2;stock=1", "{this+210=0} RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) GetBuildingThing() shop.IsBarberShop() shop.IsTattooShop() shop.IsTitleShop() InitialiseSellableItems() GetAllItems([]) "
+        "GetTattooCardDef(11) GetHairCardDef(11) GetTattooCardDef(14) GetHairCardDef(14) GetTattooCardDef(12) GetHairCardDef(12) GetTattooCardDef(14) GetHairCardDef(14) GetTattooCardDef(11) GetHairCardDef(11) "
+        "GetTattooCardDef(14) GetHairCardDef(14) {this+148=0} {this+170=11} {this+1a8=0} GetBuildingThing() shop.GetStockList() players.GetMainPlayer.PeekPControlledCreature() inventory.GetAllItems([]) "
+        "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) GetHairCardDef(11) def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() "
+        "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() "
+        "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(12) GetTattooCardDef(12) GetHairCardDef(12) def12.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(112) shop.IsTitleShop() "
+        "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() "
+        "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) GetHairCardDef(11) def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() "
+        "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() "
+        "IsBuyable(11) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(11,0,-1,2) GetTattooCardDef(13) GetHairCardDef(13) shop.GetMaxStock(13) GetTattooCardDef(15) GetHairCardDef(15) "
+        "shop.GetMaxStock(15) IsBuyable(16) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(16,0,-1,2) {this+168=4} GetTattooCardDef(11) GetHairCardDef(11) GetTattooCardDef(16) GetHairCardDef(16) "
+        "{this+148=2} {this+154=0} {this+184=0} top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') GetInstance.CreateComponent('PC_TRADING_GOODS_LIST',0) {this+224=PC_TRADING_GOODS_LIST} "
+        "PC_TRADING_GOODS_LIST.Initialise() top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') AttachToFrame(PC_MENU_ENTRY_TRADE_SELL) PC_TRADING_GOODS_LIST.FindChild('PC_UI_INACTIVE_FRAME') "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_DESCRIPTION_VIEWPORT') PC_UI_INACTIVE_FRAME.AddPositionChild(PC_DESCRIPTION_VIEWPORT) GetInstance.CreateComponent('PC_TRADE_SELL_TITLE',0) "
+        "PC_TRADING_GOODS_LIST.AddNonScrollingChildDynamically(PC_TRADE_SELL_TITLE*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_TITLE) {this+1d4=0} {this+1d8=0} {this+1dc=0} "
+        "branch(11,PC_TRADING_GOODS_LIST,out) branch(14,PC_TRADING_GOODS_LIST,out) branch(12,PC_TRADING_GOODS_LIST,out) branch(14,PC_TRADING_GOODS_LIST,out) branch(11,PC_TRADING_GOODS_LIST,out) "
+        "branch(14,PC_TRADING_GOODS_LIST,out) GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST.SetName('Category_Child_Sell_List') branch 2a.AddChildDynamically(PC_SUB_LIST*1) "
+        "PC_SUB_LIST.InitialiseOffsets(2) {this+184=1} PC_SUB_LIST.end(1) GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST#2.SetName('Category_Child_Sell_List') branch "
+        "2b.AddChildDynamically(PC_SUB_LIST#2*1) PC_SUB_LIST#2.InitialiseOffsets(3) {this+184=2} PC_SUB_LIST#2.end(1) GetInstance.CreateComponent('PC_SUB_LIST',0) "
+        "PC_SUB_LIST#3.SetName('Category_Child_Sell_List') branch 0b.AddChildDynamically(PC_SUB_LIST#3*1) PC_SUB_LIST#3.InitialiseOffsets(1) {this+184=3} PC_SUB_LIST#3.end(1) {this+1c0=0} "
+        "branch(11,PC_TRADING_GOODS_LIST,out) AddSellItemToListPC(PC_UI_INACTIVE_FRAME,11,100,PC_SUB_LIST,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=1} {this+1dc=100} branch(14,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,14,101,PC_SUB_LIST#2,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=2} {this+1dc=201} branch(12,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,12,102,PC_SUB_LIST#3,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=3} {this+1d4=102} branch(14,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,14,103,PC_SUB_LIST#2,PC_DESCRIPTION_VIEWPORT,1) {this+1dc=304} branch(11,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,11,104,PC_SUB_LIST,PC_DESCRIPTION_VIEWPORT,1) {this+1dc=408} branch(14,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,14,105,PC_SUB_LIST#2,PC_DESCRIPTION_VIEWPORT,1) {this+1dc=513} branch 2a.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() "
+        "GFIntToWideString(204) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(204)',1,1) branch 2b.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() "
+        "GFIntToWideString(309) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(309)',1,1) branch 0b.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() "
+        "GFIntToWideString(102) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(102)',1,1) PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_CLOTHING') PC_TEXT_CLOTHING.GetValue() GetXString() "
+        "GFIntToWideString(102) PC_TEXT_CLOTHING.SetValue('Old titleGetXStringGFIntToWideString(102)',1,1) PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_WEAPONS') PC_TEXT_WEAPONS.GetValue() GetXString() "
+        "GFIntToWideString(0) PC_TEXT_WEAPONS.SetValue('Old titleGetXStringGFIntToWideString(0)',1,1) PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_ITEMS') PC_TEXT_ITEMS.GetValue() GetXString() "
+        "GFIntToWideString(513) PC_TEXT_ITEMS.SetValue('Old titleGetXStringGFIntToWideString(513)',1,1) GetXString() texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(615) "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADING_MENU_CLOTHING_ENTRY.AddChildDynamically(PC_TRADE_SELL_DESC*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC) "
+        "PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC) GetInstance.CreateComponent('PC_SUBTITLE',0) PC_TRADING_MENU_CLOTHING_ENTRY.GetName() texts.GetTextBySymbol('TEXT_GUI_MENU_CLOTHING') "
+        "GFIntToWideString(102) PC_SUBTITLE.SetName('Clothes_Subtitle') PC_SUBTITLE.SetValue('TEXT_GUI_MENU_CLOTHINGGetXStringGFIntToWideString(102)',1,1) "
+        "PC_TRADING_MENU_CLOTHING_ENTRY.AddChildDynamically(PC_SUBTITLE*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_SUBTITLE) GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC.end(1) "
+        "PC_TRADING_MENU_WEAPONS_ENTRY.AddChildDynamically(PC_TRADE_SELL_DESC#2*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#2) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#2) "
+        "GetInstance.CreateComponent('PC_SUBTITLE',0) PC_SUBTITLE.end(1) PC_TRADING_MENU_WEAPONS_ENTRY.GetName() texts.GetTextBySymbol('TEXT_GUI_MENU_WEAPONS') GFIntToWideString(0) "
+        "PC_SUBTITLE#2.SetName('Weapons_Subtitle') PC_SUBTITLE#2.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(0)',1,1) PC_TRADING_MENU_WEAPONS_ENTRY.AddChildDynamically(PC_SUBTITLE#2*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_SUBTITLE#2) GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#2.end(1) another entry.AddChildDynamically(PC_TRADE_SELL_DESC#3*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#3) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#3) GetInstance.CreateComponent('PC_SUBTITLE',0) PC_SUBTITLE#2.end(1) another "
+        "entry.GetName() PC_SUBTITLE#3.SetValue('',1,1) another entry.AddChildDynamically(PC_SUBTITLE#3*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_SUBTITLE#3) "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#3.end(1) PC_TRADING_MENU_ITEMS_ENTRY.AddChildDynamically(PC_TRADE_SELL_DESC#4*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#4) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#4) GetInstance.CreateComponent('PC_SUBTITLE',0) PC_SUBTITLE#3.end(1) "
+        "PC_TRADING_MENU_ITEMS_ENTRY.GetName() texts.GetTextBySymbol('TEXT_GUI_MENU_ITEMS') GFIntToWideString(513) PC_SUBTITLE#4.SetName('Items_Subtitle') "
+        "PC_SUBTITLE#4.SetValue('TEXT_GUI_MENU_ITEMSGetXStringGFIntToWideString(513)',1,1) PC_TRADING_MENU_ITEMS_ENTRY.AddChildDynamically(PC_SUBTITLE#4*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_SUBTITLE#4) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_CLOTHING_LIST') GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#4.end(1) "
+        "PC_TRADING_CLOTHING_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#5*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#5) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#5) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_WEAPONS_LIST') GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#5.end(1) "
+        "PC_TRADING_WEAPONS_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#6*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#6) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#6) "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#6.end(1) PC_TRADING_WEAPONS_LIST.b.AddChildDynamically(PC_TRADE_SELL_DESC#7*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#7) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#7) PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_ITEMS_LIST') "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#7.end(1) PC_TRADING_ITEMS_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#8*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#8) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#8) ConstructSubtitlesPC(PC_TRADING_GOODS_LIST,this+1bc,PC_UI_INACTIVE_FRAME) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_GOLD_AMOUNT_TRADE_SCREEN') players.GetMainPlayer.PeekPControlledCreature() GFIntToWideString(700) "
+        "PC_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) PC_TRADING_GOODS_LIST.ChangeState(5) {this+c=mem} {this+10=static} {this+14=static} shop.IsTitleShop() shop.IsTattooShop() "
+        "shop.IsBarberShop() RefreshEntriesAmountsAndAvailabilitiesPC(PC_TRADING_GOODS_LIST,this+180) PC_SUBTITLE#4.end(1) PC_TRADE_SELL_TITLE.end(1) PC_TRADE_SELL_DESC#8.end(1) to buy: 0=11*2 1=16*2; sell "
+        "lists: branch 2a=PC_SUB_LIST branch 2b=PC_SUB_LIST#2 branch 0b=PC_SUB_LIST#3; buy lists: old entry=old entry; wanted lists: old entry=old entry; buyable: old entry='Old'*6; sellable: branch 2a='Old "
+        "title'*204 branch 2b='Old title'*309 branch 0b='Old title'*102; wanted: old entry='Old'*6; buy entries: old entry=old entry; open: PC_TRADING_GOODS_LIST not in stock: 13 15", "786 def111|786 def11|984 def114|984 def14|1182 def112|1182 def12|1380 def114|1380 def14|1578 def111|1578 def11|1776 def114|1776 def14|" },
+    { "IsBarberShop=0;IsTattooShop=0;IsTitleShop=0;GetTattooCardDef=0,1,0;GetHairCardDef=0,0,1,0;items=5;stock=3;AddSellItemToListPC=1,0,1,1,0,1;children=2;kids=0;PC_GOLD_AMOUNT_TRADE_SCREEN=0", "{this+210=0} RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) GetBuildingThing() shop.IsBarberShop() shop.IsTattooShop() shop.IsTitleShop() InitialiseSellableItems() GetAllItems([]) "
+        "GetTattooCardDef(19) GetHairCardDef(19) GetTattooCardDef(18) GetTattooCardDef(17) GetHairCardDef(17) GetTattooCardDef(16) GetHairCardDef(16) GetTattooCardDef(15) GetHairCardDef(15) "
+        "GetTattooCardDef(14) GetHairCardDef(14) GetTattooCardDef(13) GetHairCardDef(13) GetTattooCardDef(12) GetHairCardDef(12) GetTattooCardDef(11) GetHairCardDef(11) {this+148=0} {this+170=11} {this+1a8=0} "
+        "GetBuildingThing() shop.GetStockList() players.GetMainPlayer.PeekPControlledCreature() inventory.GetAllItems([]) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(19) "
+        "GetTattooCardDef(19) GetHairCardDef(19) def19.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(119) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(18) "
+        "GetTattooCardDef(18) GetHairCardDef(18) def18.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(118) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(17) "
+        "GetTattooCardDef(17) GetHairCardDef(17) def17.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(117) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(16) "
+        "GetTattooCardDef(16) GetHairCardDef(16) def16.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(116) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(15) "
+        "GetTattooCardDef(15) GetHairCardDef(15) def15.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(115) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) "
+        "GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(13) "
+        "GetTattooCardDef(13) GetHairCardDef(13) def13.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(113) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(12) "
+        "GetTattooCardDef(12) GetHairCardDef(12) def12.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(112) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) "
+        "GetTattooCardDef(11) GetHairCardDef(11) def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() IsBuyable(11) GetCategoryWithIndex(0) "
+        "GetCategoryWithIndex(0).AddItem(11,0,-1,1) IsBuyable(12) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(12,0,-1,2) IsBuyable(13) GetCategoryWithIndex(0) "
+        "GetCategoryWithIndex(0).AddItem(13,0,-1,3) GetTattooCardDef(14) GetHairCardDef(14) shop.GetMaxStock(14) IsBuyable(15) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(15,0,-1,4) "
+        "GetTattooCardDef(16) GetHairCardDef(16) shop.GetMaxStock(16) IsBuyable(17) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(17,0,-1,1) IsBuyable(18) GetCategoryWithIndex(0) "
+        "GetCategoryWithIndex(0).AddItem(18,0,-1,3) {this+168=14} GetTattooCardDef(11) GetHairCardDef(11) GetTattooCardDef(12) GetHairCardDef(12) GetTattooCardDef(13) GetHairCardDef(13) GetTattooCardDef(15) "
+        "GetHairCardDef(15) GetTattooCardDef(17) GetHairCardDef(17) GetTattooCardDef(18) GetHairCardDef(18) {this+148=6} {this+154=0} {this+184=0} top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') "
+        "GetInstance.CreateComponent('PC_TRADING_GOODS_LIST',0) {this+224=PC_TRADING_GOODS_LIST} PC_TRADING_GOODS_LIST.Initialise() top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') "
+        "AttachToFrame(PC_MENU_ENTRY_TRADE_SELL) PC_TRADING_GOODS_LIST.FindChild('PC_UI_INACTIVE_FRAME') PC_TRADING_GOODS_LIST.FindChild('PC_DESCRIPTION_VIEWPORT') "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_DESCRIPTION_VIEWPORT) GetInstance.CreateComponent('PC_TRADE_SELL_TITLE',0) PC_TRADING_GOODS_LIST.AddNonScrollingChildDynamically(PC_TRADE_SELL_TITLE*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_TITLE) {this+1d4=0} {this+1d8=0} {this+1dc=0} branch(19,PC_TRADING_GOODS_LIST,out) branch(17,PC_TRADING_GOODS_LIST,out) "
+        "branch(15,PC_TRADING_GOODS_LIST,out) branch(14,PC_TRADING_GOODS_LIST,out) branch(13,PC_TRADING_GOODS_LIST,out) branch(12,PC_TRADING_GOODS_LIST,out) branch(11,PC_TRADING_GOODS_LIST,out) "
+        "GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST.SetName('Category_Child_Sell_List') branch 1a.AddChildDynamically(PC_SUB_LIST*1) PC_SUB_LIST.InitialiseOffsets(2) {this+184=1} "
+        "PC_SUB_LIST.end(1) GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST#2.SetName('Category_Child_Sell_List') branch 2a.AddChildDynamically(PC_SUB_LIST#2*1) PC_SUB_LIST#2.InitialiseOffsets(2) "
+        "{this+184=2} PC_SUB_LIST#2.end(1) GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST#3.SetName('Category_Child_Sell_List') branch 0a.AddChildDynamically(PC_SUB_LIST#3*1) "
+        "PC_SUB_LIST#3.InitialiseOffsets(1) {this+184=3} PC_SUB_LIST#3.end(1) GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST#4.SetName('Category_Child_Sell_List') branch "
+        "2b.AddChildDynamically(PC_SUB_LIST#4*1) PC_SUB_LIST#4.InitialiseOffsets(1) {this+184=4} PC_SUB_LIST#4.end(1) GetInstance.CreateComponent('PC_SUB_LIST',0) "
+        "PC_SUB_LIST#5.SetName('Category_Child_Sell_List') branch 0b.AddChildDynamically(PC_SUB_LIST#5*1) PC_SUB_LIST#5.InitialiseOffsets(1) {this+184=5} PC_SUB_LIST#5.end(1) {this+1c0=0} "
+        "branch(19,PC_TRADING_GOODS_LIST,out) AddSellItemToListPC(PC_UI_INACTIVE_FRAME,19,1,PC_SUB_LIST,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=1} {this+1d8=1} branch(17,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,17,102,PC_SUB_LIST#2,PC_DESCRIPTION_VIEWPORT,1) branch(15,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,15,104,PC_SUB_LIST#3,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=2} {this+1d4=104} branch(14,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,14,105,PC_SUB_LIST#4,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=3} {this+1dc=105} branch(13,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,13,106,PC_SUB_LIST,PC_DESCRIPTION_VIEWPORT,1) branch(12,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,12,107,PC_SUB_LIST#5,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=4} {this+1d4=211} branch(11,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,11,108,PC_SUB_LIST#2,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=5} {this+1dc=213} branch 1a.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() "
+        "GFIntToWideString(1) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(1)',1,1) branch 2a.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() "
+        "GFIntToWideString(108) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(108)',1,1) branch 0a.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() "
+        "GFIntToWideString(104) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(104)',1,1) branch 2b.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() "
+        "GFIntToWideString(105) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(105)',1,1) branch 0b.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() "
+        "GFIntToWideString(107) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(107)',1,1) PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_CLOTHING') PC_TEXT_CLOTHING.GetValue() GetXString() "
+        "GFIntToWideString(211) PC_TEXT_CLOTHING.SetValue('Old titleGetXStringGFIntToWideString(211)',1,1) PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_WEAPONS') PC_TEXT_WEAPONS.GetValue() GetXString() "
+        "GFIntToWideString(1) PC_TEXT_WEAPONS.SetValue('Old titleGetXStringGFIntToWideString(1)',1,1) PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_ITEMS') PC_TEXT_ITEMS.GetValue() GetXString() "
+        "GFIntToWideString(213) PC_TEXT_ITEMS.SetValue('Old titleGetXStringGFIntToWideString(213)',1,1) GetXString() texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(425) "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADING_MENU_CLOTHING_ENTRY.AddChildDynamically(PC_TRADE_SELL_DESC*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC) "
+        "PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC) GetInstance.CreateComponent('PC_SUBTITLE',0) PC_TRADING_MENU_CLOTHING_ENTRY.GetName() texts.GetTextBySymbol('TEXT_GUI_MENU_CLOTHING') "
+        "GFIntToWideString(211) PC_SUBTITLE.SetName('Clothes_Subtitle') PC_SUBTITLE.SetValue('TEXT_GUI_MENU_CLOTHINGGetXStringGFIntToWideString(211)',1,1) "
+        "PC_TRADING_MENU_CLOTHING_ENTRY.AddChildDynamically(PC_SUBTITLE*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_SUBTITLE) GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC.end(1) "
+        "PC_TRADING_MENU_WEAPONS_ENTRY.AddChildDynamically(PC_TRADE_SELL_DESC#2*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#2) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#2) "
+        "GetInstance.CreateComponent('PC_SUBTITLE',0) PC_SUBTITLE.end(1) PC_TRADING_MENU_WEAPONS_ENTRY.GetName() texts.GetTextBySymbol('TEXT_GUI_MENU_WEAPONS') GFIntToWideString(1) "
+        "PC_SUBTITLE#2.SetName('Weapons_Subtitle') PC_SUBTITLE#2.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(1)',1,1) PC_TRADING_MENU_WEAPONS_ENTRY.AddChildDynamically(PC_SUBTITLE#2*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_SUBTITLE#2) PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_CLOTHING_LIST') PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_WEAPONS_LIST') "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_ITEMS_LIST') ConstructSubtitlesPC(PC_TRADING_GOODS_LIST,this+1bc,PC_UI_INACTIVE_FRAME) PC_TRADING_GOODS_LIST.FindChild('PC_GOLD_AMOUNT_TRADE_SCREEN') "
+        "PC_TRADING_GOODS_LIST.ChangeState(5) {this+c=mem} {this+10=static} {this+14=static} shop.IsTitleShop() shop.IsTattooShop() shop.IsBarberShop() "
+        "RefreshEntriesAmountsAndAvailabilitiesPC(PC_TRADING_GOODS_LIST,this+180) PC_SUBTITLE#2.end(1) PC_TRADE_SELL_TITLE.end(1) PC_TRADE_SELL_DESC#2.end(1) to buy: 0=11*1 1=12*2 2=13*3 3=15*4 4=17*1 5=18*3; "
+        "sell lists: branch 1a=PC_SUB_LIST branch 2a=PC_SUB_LIST#2 branch 0a=PC_SUB_LIST#3 branch 2b=PC_SUB_LIST#4 branch 0b=PC_SUB_LIST#5; buy lists: old entry=old entry; wanted lists: old entry=old entry; "
+        "buyable: old entry='Old'*6; sellable: branch 1a='Old title'*1 branch 2a='Old title'*108 branch 0a='Old title'*104 branch 2b='Old title'*105 branch 0b='Old title'*107; wanted: old entry='Old'*6; buy "
+        "entries: old entry=old entry; open: PC_TRADING_GOODS_LIST not in stock: 14 16", "256 def18|336 def16|887 def119|887 def19|1085 def118|1085 def18|1283 def117|1283 def17|1481 def116|1481 def16|1679 def115|1679 def15|1877 def114|1877 def14|2075 def113|2075 def13|2273 def112|2273 def12|2471 def111|2471 def11|" },
+    { "IsBarberShop=0;IsTattooShop=0;IsTitleShop=0;GetTattooCardDef=0;GetHairCardDef=0;items=0;stock=0;children=1", "{this+210=0} RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) GetBuildingThing() shop.IsBarberShop() shop.IsTattooShop() shop.IsTitleShop() InitialiseSellableItems() GetAllItems([]) "
+        "{this+148=0} {this+170=11} {this+1a8=0} GetBuildingThing() shop.GetStockList() players.GetMainPlayer.PeekPControlledCreature() inventory.GetAllItems([]) {this+154=0} {this+168=0} {this+184=0} top "
+        "list.FindChild('PC_MENU_ENTRY_TRADE_SELL') GetInstance.CreateComponent('PC_TRADING_GOODS_LIST',0) {this+224=PC_TRADING_GOODS_LIST} PC_TRADING_GOODS_LIST.Initialise() top "
+        "list.FindChild('PC_MENU_ENTRY_TRADE_SELL') AttachToFrame(PC_MENU_ENTRY_TRADE_SELL) PC_TRADING_GOODS_LIST.FindChild('PC_UI_INACTIVE_FRAME') PC_TRADING_GOODS_LIST.FindChild('PC_DESCRIPTION_VIEWPORT') "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_DESCRIPTION_VIEWPORT) GetInstance.CreateComponent('PC_TRADE_SELL_TITLE',0) PC_TRADING_GOODS_LIST.AddNonScrollingChildDynamically(PC_TRADE_SELL_TITLE*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_TITLE) {this+1d4=0} {this+1d8=0} {this+1dc=0} GetXString() texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(0) "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADING_MENU_CLOTHING_ENTRY.AddChildDynamically(PC_TRADE_SELL_DESC*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC) "
+        "PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC) GetInstance.CreateComponent('PC_SUBTITLE',0) PC_TRADING_MENU_CLOTHING_ENTRY.GetName() texts.GetTextBySymbol('TEXT_GUI_MENU_CLOTHING') "
+        "GFIntToWideString(0) PC_SUBTITLE.SetName('Clothes_Subtitle') PC_SUBTITLE.SetValue('TEXT_GUI_MENU_CLOTHINGGetXStringGFIntToWideString(0)',1,1) "
+        "PC_TRADING_MENU_CLOTHING_ENTRY.AddChildDynamically(PC_SUBTITLE*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_SUBTITLE) PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_CLOTHING_LIST') "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC.end(1) PC_TRADING_CLOTHING_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#2*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#2) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#2) PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_WEAPONS_LIST') "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#2.end(1) PC_TRADING_WEAPONS_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#3*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#3) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#3) GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#3.end(1) "
+        "PC_TRADING_WEAPONS_LIST.b.AddChildDynamically(PC_TRADE_SELL_DESC#4*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#4) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#4) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_ITEMS_LIST') GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#4.end(1) "
+        "PC_TRADING_ITEMS_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#5*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#5) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#5) "
+        "ConstructSubtitlesPC(PC_TRADING_GOODS_LIST,this+1bc,PC_UI_INACTIVE_FRAME) PC_TRADING_GOODS_LIST.FindChild('PC_GOLD_AMOUNT_TRADE_SCREEN') players.GetMainPlayer.PeekPControlledCreature() "
+        "GFIntToWideString(700) PC_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) PC_TRADING_GOODS_LIST.ChangeState(5) {this+c=mem} {this+10=static} {this+14=static} shop.IsTitleShop() "
+        "shop.IsTattooShop() shop.IsBarberShop() RefreshEntriesAmountsAndAvailabilitiesPC(PC_TRADING_GOODS_LIST,this+180) PC_SUBTITLE.end(1) PC_TRADE_SELL_TITLE.end(1) PC_TRADE_SELL_DESC#5.end(1) buy lists: "
+        "old entry=old entry; wanted lists: old entry=old entry; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old entry; open: "
+        "PC_TRADING_GOODS_LIST", "" },
+    { "IsBarberShop=1;GetTattooCardDef=0;GetHairCardDef=0;stock=2;money=0;children=3", "{this+210=0} RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) GetBuildingThing() shop.IsBarberShop() {this+148=0} {this+170=11} {this+1a8=0} GetBuildingThing() shop.GetStockList() "
+        "players.GetMainPlayer.PeekPControlledCreature() inventory.GetAllItems([]) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) GetHairCardDef(11) "
+        "def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() {this+1a8=1} GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) "
+        "GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() {this+1a8=2} GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(12) "
+        "GetTattooCardDef(12) GetHairCardDef(12) def12.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(112) shop.IsTitleShop() {this+1a8=3} GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) GetHairCardDef(11) def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() IsBuyable(11) "
+        "GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(11,0,-1,1) IsBuyable(12) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(12,0,-1,1) IsBuyable(14) GetCategoryWithIndex(0) "
+        "GetCategoryWithIndex(0).AddItem(14,0,-1,1) {this+168=3} GetTattooCardDef(11) GetHairCardDef(11) GetTattooCardDef(12) GetHairCardDef(12) GetTattooCardDef(14) GetHairCardDef(14) {this+148=3} "
+        "{this+154=0} {this+184=0} top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') GetInstance.CreateComponent('PC_TRADING_GOODS_LIST',0) {this+224=PC_TRADING_GOODS_LIST} PC_TRADING_GOODS_LIST.Initialise() top "
+        "list.FindChild('PC_MENU_ENTRY_TRADE_SELL') AttachToFrame(PC_MENU_ENTRY_TRADE_SELL) PC_TRADING_GOODS_LIST.FindChild('PC_UI_INACTIVE_FRAME') PC_TRADING_GOODS_LIST.FindChild('PC_DESCRIPTION_VIEWPORT') "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_DESCRIPTION_VIEWPORT) GetInstance.CreateComponent('PC_TRADE_SELL_TITLE',0) PC_TRADING_GOODS_LIST.AddNonScrollingChildDynamically(PC_TRADE_SELL_TITLE*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_TITLE) {this+1d4=0} {this+1d8=0} {this+1dc=0} GetXString() texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(0) "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADING_MENU_CLOTHING_ENTRY.AddChildDynamically(PC_TRADE_SELL_DESC*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC) "
+        "PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC) GetInstance.CreateComponent('PC_SUBTITLE',0) PC_TRADING_MENU_CLOTHING_ENTRY.GetName() texts.GetTextBySymbol('TEXT_GUI_MENU_CLOTHING') "
+        "GFIntToWideString(0) PC_SUBTITLE.SetName('Clothes_Subtitle') PC_SUBTITLE.SetValue('TEXT_GUI_MENU_CLOTHINGGetXStringGFIntToWideString(0)',1,1) "
+        "PC_TRADING_MENU_CLOTHING_ENTRY.AddChildDynamically(PC_SUBTITLE*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_SUBTITLE) GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC.end(1) "
+        "PC_TRADING_MENU_WEAPONS_ENTRY.AddChildDynamically(PC_TRADE_SELL_DESC#2*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#2) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#2) "
+        "GetInstance.CreateComponent('PC_SUBTITLE',0) PC_SUBTITLE.end(1) PC_TRADING_MENU_WEAPONS_ENTRY.GetName() texts.GetTextBySymbol('TEXT_GUI_MENU_WEAPONS') GFIntToWideString(0) "
+        "PC_SUBTITLE#2.SetName('Weapons_Subtitle') PC_SUBTITLE#2.SetValue('TEXT_GUI_MENU_WEAPONSGetXStringGFIntToWideString(0)',1,1) PC_TRADING_MENU_WEAPONS_ENTRY.AddChildDynamically(PC_SUBTITLE#2*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_SUBTITLE#2) GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#2.end(1) another entry.AddChildDynamically(PC_TRADE_SELL_DESC#3*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#3) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#3) GetInstance.CreateComponent('PC_SUBTITLE',0) PC_SUBTITLE#2.end(1) another "
+        "entry.GetName() PC_SUBTITLE#3.SetValue('',1,1) another entry.AddChildDynamically(PC_SUBTITLE#3*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_SUBTITLE#3) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_CLOTHING_LIST') GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#3.end(1) "
+        "PC_TRADING_CLOTHING_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#4*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#4) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#4) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_WEAPONS_LIST') GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#4.end(1) "
+        "PC_TRADING_WEAPONS_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#5*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#5) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#5) "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#5.end(1) PC_TRADING_WEAPONS_LIST.b.AddChildDynamically(PC_TRADE_SELL_DESC#6*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#6) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#6) PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_ITEMS_LIST') "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#6.end(1) PC_TRADING_ITEMS_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#7*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#7) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#7) ConstructSubtitlesPC(PC_TRADING_GOODS_LIST,this+1bc,PC_UI_INACTIVE_FRAME) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_GOLD_AMOUNT_TRADE_SCREEN') players.GetMainPlayer.PeekPControlledCreature() GFIntToWideString(0) PC_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(0)',1,1) "
+        "PC_TRADING_GOODS_LIST.ChangeState(5) {this+c=mem} {this+10=static} {this+14=static} shop.IsTitleShop() PC_SUBTITLE#3.end(1) PC_TRADE_SELL_TITLE.end(1) PC_TRADE_SELL_DESC#7.end(1) to buy: 0=11*1 "
+        "1=12*1 2=14*1; buy lists: old entry=old entry; wanted lists: old entry=old entry; special: 11=204 12=102 14=309; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; "
+        "buy entries: old entry=old entry; open: PC_TRADING_GOODS_LIST", "478 def111|478 def11|689 def114|689 def14|900 def112|900 def12|1098 def114|1098 def14|1296 def111|1296 def11|1494 def114|1494 def14|" },
+    { "IsBarberShop=0;IsTattooShop=1;GetTattooCardDef=0;GetHairCardDef=0;stock=1;children=0", "{this+210=0} RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) GetBuildingThing() shop.IsBarberShop() shop.IsTattooShop() {this+148=0} {this+170=11} {this+1a8=0} GetBuildingThing() "
+        "shop.GetStockList() players.GetMainPlayer.PeekPControlledCreature() inventory.GetAllItems([]) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) "
+        "GetHairCardDef(11) def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() {this+1a8=1} GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) "
+        "GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() {this+1a8=2} GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(12) GetTattooCardDef(12) GetHairCardDef(12) def12.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(112) shop.IsTitleShop() {this+1a8=3} "
+        "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() "
+        "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) GetHairCardDef(11) def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() "
+        "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() "
+        "IsBuyable(11) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(11,0,-1,1) IsBuyable(12) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(12,0,-1,1) GetTattooCardDef(13) "
+        "GetHairCardDef(13) shop.GetMaxStock(13) IsBuyable(14) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(14,0,-1,1) GetTattooCardDef(15) GetHairCardDef(15) shop.GetMaxStock(15) IsBuyable(16) "
+        "GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(16,0,-1,2) {this+168=5} GetTattooCardDef(11) GetHairCardDef(11) GetTattooCardDef(12) GetHairCardDef(12) GetTattooCardDef(14) GetHairCardDef(14) "
+        "GetTattooCardDef(16) GetHairCardDef(16) {this+148=4} {this+154=0} {this+184=0} top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') GetInstance.CreateComponent('PC_TRADING_GOODS_LIST',0) "
+        "{this+224=PC_TRADING_GOODS_LIST} PC_TRADING_GOODS_LIST.Initialise() top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') AttachToFrame(PC_MENU_ENTRY_TRADE_SELL) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_UI_INACTIVE_FRAME') PC_TRADING_GOODS_LIST.FindChild('PC_DESCRIPTION_VIEWPORT') PC_UI_INACTIVE_FRAME.AddPositionChild(PC_DESCRIPTION_VIEWPORT) "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_TITLE',0) PC_TRADING_GOODS_LIST.AddNonScrollingChildDynamically(PC_TRADE_SELL_TITLE*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_TITLE) "
+        "{this+1d4=0} {this+1d8=0} {this+1dc=0} GetXString() texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(0) PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_CLOTHING_LIST') "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADING_CLOTHING_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC) "
+        "PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC) PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_WEAPONS_LIST') GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC.end(1) "
+        "PC_TRADING_WEAPONS_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#2*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#2) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#2) "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#2.end(1) PC_TRADING_WEAPONS_LIST.b.AddChildDynamically(PC_TRADE_SELL_DESC#3*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#3) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#3) PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_ITEMS_LIST') "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#3.end(1) PC_TRADING_ITEMS_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#4*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#4) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#4) ConstructSubtitlesPC(PC_TRADING_GOODS_LIST,this+1bc,PC_UI_INACTIVE_FRAME) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_GOLD_AMOUNT_TRADE_SCREEN') players.GetMainPlayer.PeekPControlledCreature() GFIntToWideString(700) "
+        "PC_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) PC_TRADING_GOODS_LIST.ChangeState(5) {this+c=mem} {this+10=static} {this+14=static} shop.IsTitleShop() PC_TRADE_SELL_TITLE.end(1) "
+        "PC_TRADE_SELL_DESC#4.end(1) to buy: 0=11*1 1=12*1 2=14*1 3=16*2; buy lists: old entry=old entry; wanted lists: old entry=old entry; special: 11=204 12=102 14=309; buyable: old entry='Old'*6; "
+        "sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old entry; open: PC_TRADING_GOODS_LIST not in stock: 13 15", "498 def111|498 def11|709 def114|709 def14|920 def112|920 def12|1118 def114|1118 def14|1316 def111|1316 def11|1514 def114|1514 def14|" },
+    { "IsBarberShop=0;IsTattooShop=0;IsTitleShop=0;GetTattooCardDef=0;GetHairCardDef=0;items=6;stock=3;children=0;kids=2", "{this+210=0} RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) GetBuildingThing() shop.IsBarberShop() shop.IsTattooShop() shop.IsTitleShop() InitialiseSellableItems() GetAllItems([]) "
+        "GetTattooCardDef(10) GetHairCardDef(10) GetTattooCardDef(11) GetHairCardDef(11) GetTattooCardDef(13) GetHairCardDef(13) GetTattooCardDef(15) GetHairCardDef(15) GetTattooCardDef(18) GetHairCardDef(18) "
+        "{this+148=0} {this+170=11} {this+1a8=0} GetBuildingThing() shop.GetStockList() players.GetMainPlayer.PeekPControlledCreature() inventory.GetAllItems([]) GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(10) GetTattooCardDef(10) GetHairCardDef(10) def10.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(110) shop.IsTitleShop() GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) GetHairCardDef(11) def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(13) GetTattooCardDef(13) GetHairCardDef(13) def13.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(113) shop.IsTitleShop() GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(15) GetTattooCardDef(15) GetHairCardDef(15) def15.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(115) shop.IsTitleShop() GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(18) GetTattooCardDef(18) GetHairCardDef(18) def18.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(118) shop.IsTitleShop() IsBuyable(11) "
+        "GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(11,0,-1,1) IsBuyable(12) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(12,0,-1,2) IsBuyable(13) GetCategoryWithIndex(0) "
+        "GetCategoryWithIndex(0).AddItem(13,0,-1,3) GetTattooCardDef(14) GetHairCardDef(14) shop.GetMaxStock(14) IsBuyable(15) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(15,0,-1,4) "
+        "GetTattooCardDef(16) GetHairCardDef(16) shop.GetMaxStock(16) IsBuyable(17) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(17,0,-1,1) IsBuyable(18) GetCategoryWithIndex(0) "
+        "GetCategoryWithIndex(0).AddItem(18,0,-1,3) {this+168=14} GetTattooCardDef(11) GetHairCardDef(11) GetTattooCardDef(12) GetHairCardDef(12) GetTattooCardDef(13) GetHairCardDef(13) GetTattooCardDef(15) "
+        "GetHairCardDef(15) GetTattooCardDef(17) GetHairCardDef(17) GetTattooCardDef(18) GetHairCardDef(18) {this+148=6} {this+154=0} {this+184=0} top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') "
+        "GetInstance.CreateComponent('PC_TRADING_GOODS_LIST',0) {this+224=PC_TRADING_GOODS_LIST} PC_TRADING_GOODS_LIST.Initialise() top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') "
+        "AttachToFrame(PC_MENU_ENTRY_TRADE_SELL) PC_TRADING_GOODS_LIST.FindChild('PC_UI_INACTIVE_FRAME') PC_TRADING_GOODS_LIST.FindChild('PC_DESCRIPTION_VIEWPORT') "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_DESCRIPTION_VIEWPORT) GetInstance.CreateComponent('PC_TRADE_SELL_TITLE',0) PC_TRADING_GOODS_LIST.AddNonScrollingChildDynamically(PC_TRADE_SELL_TITLE*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_TITLE) {this+1d4=0} {this+1d8=0} {this+1dc=0} branch(10,PC_TRADING_GOODS_LIST,out) branch(11,PC_TRADING_GOODS_LIST,out) "
+        "branch(13,PC_TRADING_GOODS_LIST,out) branch(15,PC_TRADING_GOODS_LIST,out) branch(18,PC_TRADING_GOODS_LIST,out) GetInstance.CreateComponent('PC_SUB_LIST',0) "
+        "PC_SUB_LIST.SetName('Category_Child_Sell_List') branch 1b.AddChildDynamically(PC_SUB_LIST*1) PC_SUB_LIST.InitialiseOffsets(1) {this+184=1} PC_SUB_LIST.end(1) "
+        "GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST#2.SetName('Category_Child_Sell_List') branch 2a.AddChildDynamically(PC_SUB_LIST#2*1) PC_SUB_LIST#2.InitialiseOffsets(1) {this+184=2} "
+        "PC_SUB_LIST#2.end(1) GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST#3.SetName('Category_Child_Sell_List') branch 1a.AddChildDynamically(PC_SUB_LIST#3*1) PC_SUB_LIST#3.InitialiseOffsets(1) "
+        "{this+184=3} PC_SUB_LIST#3.end(1) GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST#4.SetName('Category_Child_Sell_List') branch 0a.AddChildDynamically(PC_SUB_LIST#4*1) "
+        "PC_SUB_LIST#4.InitialiseOffsets(1) {this+184=4} PC_SUB_LIST#4.end(1) GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST#5.SetName('Category_Child_Sell_List') branch "
+        "0b.AddChildDynamically(PC_SUB_LIST#5*1) PC_SUB_LIST#5.InitialiseOffsets(1) {this+184=5} PC_SUB_LIST#5.end(1) {this+1c0=0} branch(10,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,10,0,PC_SUB_LIST,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=1} branch(11,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,11,101,PC_SUB_LIST#2,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=2} {this+1dc=101} branch(13,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,13,102,PC_SUB_LIST#3,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=3} {this+1d8=102} branch(15,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,15,103,PC_SUB_LIST#4,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=4} {this+1d4=103} branch(18,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,18,104,PC_SUB_LIST#5,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=5} {this+1d4=207} branch 1b.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() "
+        "FindFirstChildOfType(6).SetValue('Old title',1,1) branch 2a.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() GFIntToWideString(101) FindFirstChildOfType(6).SetValue('Old "
+        "titleGetXStringGFIntToWideString(101)',1,1) branch 1a.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() GFIntToWideString(102) FindFirstChildOfType(6).SetValue('Old "
+        "titleGetXStringGFIntToWideString(102)',1,1) branch 0a.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() GFIntToWideString(103) FindFirstChildOfType(6).SetValue('Old "
+        "titleGetXStringGFIntToWideString(103)',1,1) branch 0b.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() GFIntToWideString(104) FindFirstChildOfType(6).SetValue('Old "
+        "titleGetXStringGFIntToWideString(104)',1,1) PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_CLOTHING') PC_TEXT_CLOTHING.GetValue() GetXString() GFIntToWideString(207) PC_TEXT_CLOTHING.SetValue('Old "
+        "titleGetXStringGFIntToWideString(207)',1,1) PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_WEAPONS') PC_TEXT_WEAPONS.GetValue() GetXString() GFIntToWideString(102) PC_TEXT_WEAPONS.SetValue('Old "
+        "titleGetXStringGFIntToWideString(102)',1,1) PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_ITEMS') PC_TEXT_ITEMS.GetValue() GetXString() GFIntToWideString(101) PC_TEXT_ITEMS.SetValue('Old "
+        "titleGetXStringGFIntToWideString(101)',1,1) GetXString() texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(410) PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_CLOTHING_LIST') "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADING_CLOTHING_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC) "
+        "PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC) GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC.end(1) "
+        "PC_TRADING_CLOTHING_LIST.b.AddChildDynamically(PC_TRADE_SELL_DESC#2*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#2) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#2) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_WEAPONS_LIST') GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#2.end(1) "
+        "PC_TRADING_WEAPONS_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#3*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#3) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#3) "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#3.end(1) PC_TRADING_WEAPONS_LIST.b.AddChildDynamically(PC_TRADE_SELL_DESC#4*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#4) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#4) PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_ITEMS_LIST') "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#4.end(1) PC_TRADING_ITEMS_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#5*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#5) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#5) GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#5.end(1) "
+        "PC_TRADING_ITEMS_LIST.b.AddChildDynamically(PC_TRADE_SELL_DESC#6*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#6) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#6) "
+        "ConstructSubtitlesPC(PC_TRADING_GOODS_LIST,this+1bc,PC_UI_INACTIVE_FRAME) PC_TRADING_GOODS_LIST.FindChild('PC_GOLD_AMOUNT_TRADE_SCREEN') players.GetMainPlayer.PeekPControlledCreature() "
+        "GFIntToWideString(700) PC_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) PC_TRADING_GOODS_LIST.ChangeState(5) {this+c=mem} {this+10=static} {this+14=static} shop.IsTitleShop() "
+        "shop.IsTattooShop() shop.IsBarberShop() RefreshEntriesAmountsAndAvailabilitiesPC(PC_TRADING_GOODS_LIST,this+180) PC_TRADE_SELL_TITLE.end(1) PC_TRADE_SELL_DESC#6.end(1) to buy: 0=11*1 1=12*2 2=13*3 "
+        "3=15*4 4=17*1 5=18*3; sell lists: branch 1b=PC_SUB_LIST branch 2a=PC_SUB_LIST#2 branch 1a=PC_SUB_LIST#3 branch 0a=PC_SUB_LIST#4 branch 0b=PC_SUB_LIST#5; buy lists: old entry=old entry; wanted lists: "
+        "old entry=old entry; buyable: old entry='Old'*6; sellable: branch 1b='Old title'*0 branch 2a='Old title'*101 branch 1a='Old title'*102 branch 0a='Old title'*103 branch 0b='Old title'*104; wanted: old "
+        "entry='Old'*6; buy entries: old entry=old entry; open: PC_TRADING_GOODS_LIST not in stock: 14 16", "746 def110|746 def10|944 def111|944 def11|1142 def113|1142 def13|1340 def115|1340 def15|1538 def118|1538 def18|" },
+    { "IsBarberShop=0;IsTattooShop=0;IsTitleShop=0;GetTattooCardDef=0;GetHairCardDef=0;items=7;stock=0;children=0;kids=0", "{this+210=0} RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) GetBuildingThing() shop.IsBarberShop() shop.IsTattooShop() shop.IsTitleShop() InitialiseSellableItems() GetAllItems([]) "
+        "GetTattooCardDef(12) GetHairCardDef(12) GetTattooCardDef(12) GetHairCardDef(12) GetTattooCardDef(13) GetHairCardDef(13) GetTattooCardDef(10) GetHairCardDef(10) GetTattooCardDef(14) GetHairCardDef(14) "
+        "GetTattooCardDef(14) GetHairCardDef(14) GetTattooCardDef(11) GetHairCardDef(11) {this+148=0} {this+170=11} {this+1a8=0} GetBuildingThing() shop.GetStockList() "
+        "players.GetMainPlayer.PeekPControlledCreature() inventory.GetAllItems([]) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(12) GetTattooCardDef(12) GetHairCardDef(12) "
+        "def12.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(112) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(12) GetTattooCardDef(12) GetHairCardDef(12) "
+        "def12.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(112) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(13) GetTattooCardDef(13) GetHairCardDef(13) "
+        "def13.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(113) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(10) GetTattooCardDef(10) GetHairCardDef(10) "
+        "def10.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(110) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) "
+        "def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) "
+        "def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) GetHairCardDef(11) "
+        "def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() {this+154=0} {this+168=0} {this+184=0} top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') "
+        "GetInstance.CreateComponent('PC_TRADING_GOODS_LIST',0) {this+224=PC_TRADING_GOODS_LIST} PC_TRADING_GOODS_LIST.Initialise() top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') "
+        "AttachToFrame(PC_MENU_ENTRY_TRADE_SELL) PC_TRADING_GOODS_LIST.FindChild('PC_UI_INACTIVE_FRAME') PC_TRADING_GOODS_LIST.FindChild('PC_DESCRIPTION_VIEWPORT') "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_DESCRIPTION_VIEWPORT) GetInstance.CreateComponent('PC_TRADE_SELL_TITLE',0) PC_TRADING_GOODS_LIST.AddNonScrollingChildDynamically(PC_TRADE_SELL_TITLE*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_TITLE) {this+1d4=0} {this+1d8=0} {this+1dc=0} branch(12,PC_TRADING_GOODS_LIST,out) branch(12,PC_TRADING_GOODS_LIST,out) "
+        "branch(13,PC_TRADING_GOODS_LIST,out) branch(10,PC_TRADING_GOODS_LIST,out) branch(14,PC_TRADING_GOODS_LIST,out) branch(14,PC_TRADING_GOODS_LIST,out) branch(11,PC_TRADING_GOODS_LIST,out) "
+        "GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST.SetName('Category_Child_Sell_List') branch 0b.AddChildDynamically(PC_SUB_LIST*1) PC_SUB_LIST.InitialiseOffsets(2) {this+184=1} "
+        "PC_SUB_LIST.end(1) GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST#2.SetName('Category_Child_Sell_List') branch 1a.AddChildDynamically(PC_SUB_LIST#2*1) PC_SUB_LIST#2.InitialiseOffsets(1) "
+        "{this+184=2} PC_SUB_LIST#2.end(1) GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST#3.SetName('Category_Child_Sell_List') branch 1b.AddChildDynamically(PC_SUB_LIST#3*1) "
+        "PC_SUB_LIST#3.InitialiseOffsets(1) {this+184=3} PC_SUB_LIST#3.end(1) GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST#4.SetName('Category_Child_Sell_List') branch "
+        "2b.AddChildDynamically(PC_SUB_LIST#4*1) PC_SUB_LIST#4.InitialiseOffsets(2) {this+184=4} PC_SUB_LIST#4.end(1) GetInstance.CreateComponent('PC_SUB_LIST',0) "
+        "PC_SUB_LIST#5.SetName('Category_Child_Sell_List') branch 2a.AddChildDynamically(PC_SUB_LIST#5*1) PC_SUB_LIST#5.InitialiseOffsets(1) {this+184=5} PC_SUB_LIST#5.end(1) {this+1c0=0} "
+        "branch(12,PC_TRADING_GOODS_LIST,out) AddSellItemToListPC(PC_UI_INACTIVE_FRAME,12,100,PC_SUB_LIST,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=1} {this+1d4=100} branch(12,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,12,101,PC_SUB_LIST,PC_DESCRIPTION_VIEWPORT,1) {this+1d4=201} branch(13,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,13,102,PC_SUB_LIST#2,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=2} {this+1d8=102} branch(10,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,10,0,PC_SUB_LIST#3,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=3} branch(14,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,14,104,PC_SUB_LIST#4,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=4} {this+1dc=104} branch(14,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,14,105,PC_SUB_LIST#4,PC_DESCRIPTION_VIEWPORT,1) {this+1dc=209} branch(11,PC_TRADING_GOODS_LIST,out) "
+        "AddSellItemToListPC(PC_UI_INACTIVE_FRAME,11,106,PC_SUB_LIST#5,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=5} {this+1dc=315} branch 0b.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() "
+        "GFIntToWideString(201) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(201)',1,1) branch 1a.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() "
+        "GFIntToWideString(102) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(102)',1,1) branch 1b.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() "
+        "FindFirstChildOfType(6).SetValue('Old title',1,1) branch 2b.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() GFIntToWideString(209) FindFirstChildOfType(6).SetValue('Old "
+        "titleGetXStringGFIntToWideString(209)',1,1) branch 2a.FindFirstChildOfType(6) FindFirstChildOfType(6).GetValue() GetXString() GFIntToWideString(106) FindFirstChildOfType(6).SetValue('Old "
+        "titleGetXStringGFIntToWideString(106)',1,1) PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_CLOTHING') PC_TEXT_CLOTHING.GetValue() GetXString() GFIntToWideString(201) PC_TEXT_CLOTHING.SetValue('Old "
+        "titleGetXStringGFIntToWideString(201)',1,1) PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_WEAPONS') PC_TEXT_WEAPONS.GetValue() GetXString() GFIntToWideString(102) PC_TEXT_WEAPONS.SetValue('Old "
+        "titleGetXStringGFIntToWideString(102)',1,1) PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_ITEMS') PC_TEXT_ITEMS.GetValue() GetXString() GFIntToWideString(315) PC_TEXT_ITEMS.SetValue('Old "
+        "titleGetXStringGFIntToWideString(315)',1,1) GetXString() texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(618) PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_CLOTHING_LIST') "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_WEAPONS_LIST') PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_ITEMS_LIST') ConstructSubtitlesPC(PC_TRADING_GOODS_LIST,this+1bc,PC_UI_INACTIVE_FRAME) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_GOLD_AMOUNT_TRADE_SCREEN') players.GetMainPlayer.PeekPControlledCreature() GFIntToWideString(700) "
+        "PC_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) PC_TRADING_GOODS_LIST.ChangeState(5) {this+c=mem} {this+10=static} {this+14=static} shop.IsTitleShop() shop.IsTattooShop() "
+        "shop.IsBarberShop() RefreshEntriesAmountsAndAvailabilitiesPC(PC_TRADING_GOODS_LIST,this+180) PC_TRADE_SELL_TITLE.end(1) sell lists: branch 0b=PC_SUB_LIST branch 1a=PC_SUB_LIST#2 branch "
+        "1b=PC_SUB_LIST#3 branch 2b=PC_SUB_LIST#4 branch 2a=PC_SUB_LIST#5; buy lists: old entry=old entry; wanted lists: old entry=old entry; buyable: old entry='Old'*6; sellable: branch 0b='Old title'*201 "
+        "branch 1a='Old title'*102 branch 1b='Old title'*0 branch 2b='Old title'*209 branch 2a='Old title'*106; wanted: old entry='Old'*6; buy entries: old entry=old entry; open: PC_TRADING_GOODS_LIST", "826 def112|826 def12|1024 def112|1024 def12|1222 def113|1222 def13|1420 def110|1420 def10|1618 def114|1618 def14|1816 def114|1816 def14|2014 def111|2014 def11|" },
+    { "IsBarberShop=0;IsTattooShop=0;IsTitleShop=0;GetTattooCardDef=0;GetHairCardDef=0;items=8;stock=0;children=0;kids=0", "{this+210=0} RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) GetBuildingThing() shop.IsBarberShop() shop.IsTattooShop() shop.IsTitleShop() InitialiseSellableItems() GetAllItems([]) "
+        "GetTattooCardDef(19) GetHairCardDef(19) GetTattooCardDef(15) GetHairCardDef(15) {this+148=0} {this+170=11} {this+1a8=0} GetBuildingThing() shop.GetStockList() "
+        "players.GetMainPlayer.PeekPControlledCreature() inventory.GetAllItems([]) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(19) GetTattooCardDef(19) GetHairCardDef(19) "
+        "def19.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(119) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(15) GetTattooCardDef(15) GetHairCardDef(15) "
+        "def15.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(115) shop.IsTitleShop() {this+154=0} {this+168=0} {this+184=0} top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') "
+        "GetInstance.CreateComponent('PC_TRADING_GOODS_LIST',0) {this+224=PC_TRADING_GOODS_LIST} PC_TRADING_GOODS_LIST.Initialise() top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') "
+        "AttachToFrame(PC_MENU_ENTRY_TRADE_SELL) PC_TRADING_GOODS_LIST.FindChild('PC_UI_INACTIVE_FRAME') PC_TRADING_GOODS_LIST.FindChild('PC_DESCRIPTION_VIEWPORT') "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_DESCRIPTION_VIEWPORT) GetInstance.CreateComponent('PC_TRADE_SELL_TITLE',0) PC_TRADING_GOODS_LIST.AddNonScrollingChildDynamically(PC_TRADE_SELL_TITLE*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_TITLE) {this+1d4=0} {this+1d8=0} {this+1dc=0} branch(19,PC_TRADING_GOODS_LIST,out) branch(15,PC_TRADING_GOODS_LIST,out) "
+        "GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST.SetName('Category_Child_Sell_List') branch 1a.AddChildDynamically(PC_SUB_LIST*1) PC_SUB_LIST.InitialiseOffsets(1) {this+184=1} "
+        "PC_SUB_LIST.end(1) GetInstance.CreateComponent('PC_SUB_LIST',0) PC_SUB_LIST#2.SetName('Category_Child_Sell_List') branch 0a.AddChildDynamically(PC_SUB_LIST#2*1) PC_SUB_LIST#2.InitialiseOffsets(1) "
+        "{this+184=2} PC_SUB_LIST#2.end(1) {this+1c0=0} branch(19,PC_TRADING_GOODS_LIST,out) AddSellItemToListPC(PC_UI_INACTIVE_FRAME,19,1,PC_SUB_LIST,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=1} {this+1d8=1} "
+        "branch(15,PC_TRADING_GOODS_LIST,out) AddSellItemToListPC(PC_UI_INACTIVE_FRAME,15,101,PC_SUB_LIST#2,PC_DESCRIPTION_VIEWPORT,1) {this+1c0=2} {this+1d4=101} branch 1a.FindFirstChildOfType(6) "
+        "FindFirstChildOfType(6).GetValue() GetXString() GFIntToWideString(1) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(1)',1,1) branch 0a.FindFirstChildOfType(6) "
+        "FindFirstChildOfType(6).GetValue() GetXString() GFIntToWideString(101) FindFirstChildOfType(6).SetValue('Old titleGetXStringGFIntToWideString(101)',1,1) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_CLOTHING') PC_TEXT_CLOTHING.GetValue() GetXString() GFIntToWideString(101) PC_TEXT_CLOTHING.SetValue('Old titleGetXStringGFIntToWideString(101)',1,1) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_WEAPONS') PC_TEXT_WEAPONS.GetValue() GetXString() GFIntToWideString(1) PC_TEXT_WEAPONS.SetValue('Old titleGetXStringGFIntToWideString(1)',1,1) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TEXT_ITEMS') PC_TEXT_ITEMS.GetValue() GetXString() GFIntToWideString(0) PC_TEXT_ITEMS.SetValue('Old titleGetXStringGFIntToWideString(0)',1,1) GetXString() "
+        "texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(102) PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_CLOTHING_LIST') PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_WEAPONS_LIST') "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_ITEMS_LIST') ConstructSubtitlesPC(PC_TRADING_GOODS_LIST,this+1bc,PC_UI_INACTIVE_FRAME) PC_TRADING_GOODS_LIST.FindChild('PC_GOLD_AMOUNT_TRADE_SCREEN') "
+        "players.GetMainPlayer.PeekPControlledCreature() GFIntToWideString(700) PC_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) PC_TRADING_GOODS_LIST.ChangeState(5) {this+c=mem} "
+        "{this+10=static} {this+14=static} shop.IsTitleShop() shop.IsTattooShop() shop.IsBarberShop() RefreshEntriesAmountsAndAvailabilitiesPC(PC_TRADING_GOODS_LIST,this+180) PC_TRADE_SELL_TITLE.end(1) sell "
+        "lists: branch 1a=PC_SUB_LIST branch 0a=PC_SUB_LIST#2; buy lists: old entry=old entry; wanted lists: old entry=old entry; buyable: old entry='Old'*6; sellable: branch 1a='Old title'*1 branch 0a='Old "
+        "title'*101; wanted: old entry='Old'*6; buy entries: old entry=old entry; open: PC_TRADING_GOODS_LIST", "626 def119|626 def19|824 def115|824 def15|" },
+    { "IsBarberShop=0;IsTattooShop=0;IsTitleShop=0;GetTattooCardDef=1;items=3;stock=3;children=0;kids=2", "{this+210=0} RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) GetBuildingThing() shop.IsBarberShop() shop.IsTattooShop() shop.IsTitleShop() InitialiseSellableItems() GetAllItems([]) "
+        "GetTattooCardDef(11) GetTattooCardDef(12) GetTattooCardDef(13) {this+148=0} {this+170=11} {this+1a8=0} GetBuildingThing() shop.GetStockList() players.GetMainPlayer.PeekPControlledCreature() "
+        "inventory.GetAllItems([]) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) shop.IsTattooShop() GetHairCardDef(11) shop.IsBarberShop() "
+        "def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(12) GetTattooCardDef(12) shop.IsTattooShop() "
+        "GetHairCardDef(12) shop.IsBarberShop() def12.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(112) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(13) "
+        "GetTattooCardDef(13) shop.IsTattooShop() GetHairCardDef(13) shop.IsBarberShop() def13.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(113) shop.IsTitleShop() IsBuyable(11) "
+        "GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(11,0,-1,1) IsBuyable(12) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(12,0,-1,2) IsBuyable(13) GetCategoryWithIndex(0) "
+        "GetCategoryWithIndex(0).AddItem(13,0,-1,3) GetTattooCardDef(14) IsBuyable(15) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(15,0,-1,4) GetTattooCardDef(16) IsBuyable(17) "
+        "GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(17,0,-1,1) IsBuyable(18) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(18,0,-1,3) {this+168=14} GetTattooCardDef(11) "
+        "GetTattooCardDef(12) GetTattooCardDef(13) GetTattooCardDef(15) GetTattooCardDef(17) GetTattooCardDef(18) {this+154=0} {this+184=0} top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') "
+        "GetInstance.CreateComponent('PC_TRADING_GOODS_LIST',0) {this+224=PC_TRADING_GOODS_LIST} PC_TRADING_GOODS_LIST.Initialise() top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') "
+        "AttachToFrame(PC_MENU_ENTRY_TRADE_SELL) PC_TRADING_GOODS_LIST.FindChild('PC_UI_INACTIVE_FRAME') PC_TRADING_GOODS_LIST.FindChild('PC_DESCRIPTION_VIEWPORT') "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_DESCRIPTION_VIEWPORT) GetInstance.CreateComponent('PC_TRADE_SELL_TITLE',0) PC_TRADING_GOODS_LIST.AddNonScrollingChildDynamically(PC_TRADE_SELL_TITLE*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_TITLE) {this+1d4=0} {this+1d8=0} {this+1dc=0} GetXString() texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(0) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_CLOTHING_LIST') GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADING_CLOTHING_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC) GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC.end(1) "
+        "PC_TRADING_CLOTHING_LIST.b.AddChildDynamically(PC_TRADE_SELL_DESC#2*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#2) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#2) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_WEAPONS_LIST') GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#2.end(1) "
+        "PC_TRADING_WEAPONS_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#3*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#3) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#3) "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#3.end(1) PC_TRADING_WEAPONS_LIST.b.AddChildDynamically(PC_TRADE_SELL_DESC#4*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#4) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#4) PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_ITEMS_LIST') "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#4.end(1) PC_TRADING_ITEMS_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#5*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#5) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#5) GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#5.end(1) "
+        "PC_TRADING_ITEMS_LIST.b.AddChildDynamically(PC_TRADE_SELL_DESC#6*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#6) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#6) "
+        "ConstructSubtitlesPC(PC_TRADING_GOODS_LIST,this+1bc,PC_UI_INACTIVE_FRAME) PC_TRADING_GOODS_LIST.FindChild('PC_GOLD_AMOUNT_TRADE_SCREEN') players.GetMainPlayer.PeekPControlledCreature() "
+        "GFIntToWideString(700) PC_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) PC_TRADING_GOODS_LIST.ChangeState(5) {this+c=mem} {this+10=static} {this+14=static} shop.IsTitleShop() "
+        "shop.IsTattooShop() shop.IsBarberShop() RefreshEntriesAmountsAndAvailabilitiesPC(PC_TRADING_GOODS_LIST,this+180) PC_TRADE_SELL_TITLE.end(1) PC_TRADE_SELL_DESC#6.end(1) buy lists: old entry=old entry; "
+        "wanted lists: old entry=old entry; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old entry; open: PC_TRADING_GOODS_LIST", "216 def11|237 def12|258 def13|649 def111|649 def11|887 def112|887 def12|1125 def113|1125 def13|1389 def14|1491 def16|1688 def11|1709 def12|1730 def13|1751 def15|1772 def17|1793 def18|" },
+    { "IsBarberShop=0;IsTattooShop=0;IsTitleShop=1;GetTattooCardDef=0;GetHairCardDef=0;stock=1;children=0", "{this+210=0} RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) GetBuildingThing() shop.IsBarberShop() shop.IsTattooShop() shop.IsTitleShop() {this+148=0} {this+170=11} {this+1a8=0} "
+        "GetBuildingThing() shop.GetStockList() players.GetMainPlayer.PeekPControlledCreature() inventory.GetAllItems([]) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) "
+        "GetTattooCardDef(11) GetHairCardDef(11) def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() {this+1a8=1} GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() {this+1a8=2} "
+        "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(12) GetTattooCardDef(12) GetHairCardDef(12) def12.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(112) shop.IsTitleShop() "
+        "{this+1a8=3} GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) "
+        "shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) GetHairCardDef(11) def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) "
+        "shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) "
+        "shop.IsTitleShop() IsBuyable(11) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(11,0,-1,1) IsBuyable(12) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(12,0,-1,1) "
+        "GetTattooCardDef(13) GetHairCardDef(13) shop.GetMaxStock(13) IsBuyable(14) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(14,0,-1,1) GetTattooCardDef(15) GetHairCardDef(15) "
+        "shop.GetMaxStock(15) IsBuyable(16) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(16,0,-1,2) {this+168=5} GetTattooCardDef(11) GetHairCardDef(11) GetTattooCardDef(12) GetHairCardDef(12) "
+        "GetTattooCardDef(14) GetHairCardDef(14) GetTattooCardDef(16) GetHairCardDef(16) {this+148=4} {this+154=0} {this+184=0} top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') "
+        "GetInstance.CreateComponent('PC_TRADING_GOODS_LIST',0) {this+224=PC_TRADING_GOODS_LIST} PC_TRADING_GOODS_LIST.Initialise() top list.FindChild('PC_MENU_ENTRY_TRADE_SELL') "
+        "AttachToFrame(PC_MENU_ENTRY_TRADE_SELL) PC_TRADING_GOODS_LIST.FindChild('PC_UI_INACTIVE_FRAME') PC_TRADING_GOODS_LIST.FindChild('PC_DESCRIPTION_VIEWPORT') "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_DESCRIPTION_VIEWPORT) GetInstance.CreateComponent('PC_TRADE_SELL_TITLE',0) PC_TRADING_GOODS_LIST.AddNonScrollingChildDynamically(PC_TRADE_SELL_TITLE*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_TITLE) {this+1d4=0} {this+1d8=0} {this+1dc=0} GetXString() texts.GetTextBySymbol('TEXT_GUI_MENU_SELL') GFIntToWideString(0) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_CLOTHING_LIST') GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADING_CLOTHING_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC) PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_WEAPONS_LIST') "
+        "GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC.end(1) PC_TRADING_WEAPONS_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#2*1) "
+        "PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#2) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#2) GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#2.end(1) "
+        "PC_TRADING_WEAPONS_LIST.b.AddChildDynamically(PC_TRADE_SELL_DESC#3*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#3) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#3) "
+        "PC_TRADING_GOODS_LIST.FindChild('PC_TRADING_ITEMS_LIST') GetInstance.CreateComponent('PC_TRADE_SELL_DESC',0) PC_TRADE_SELL_DESC#3.end(1) "
+        "PC_TRADING_ITEMS_LIST.a.AddChildDynamically(PC_TRADE_SELL_DESC#4*1) PC_UI_INACTIVE_FRAME.AddPositionChild(PC_TRADE_SELL_DESC#4) PC_DESCRIPTION_VIEWPORT.AddFakeChild(PC_TRADE_SELL_DESC#4) "
+        "ConstructSubtitlesPC(PC_TRADING_GOODS_LIST,this+1bc,PC_UI_INACTIVE_FRAME) PC_TRADING_GOODS_LIST.FindChild('PC_GOLD_AMOUNT_TRADE_SCREEN') players.GetMainPlayer.PeekPControlledCreature() "
+        "GFIntToWideString(700) PC_GOLD_AMOUNT_TRADE_SCREEN.SetValue('GFIntToWideString(700)',1,1) PC_TRADING_GOODS_LIST.ChangeState(5) {this+c=mem} {this+10=static} {this+14=static} shop.IsTitleShop() "
+        "PC_TRADE_SELL_TITLE.end(1) PC_TRADE_SELL_DESC#4.end(1) to buy: 0=11*1 1=12*1 2=14*1 3=16*2; buy lists: old entry=old entry; wanted lists: old entry=old entry; special: 11=204 12=102 14=309; buyable: "
+        "old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old entry; open: PC_TRADING_GOODS_LIST not in stock: 13 15", "517 def111|517 def11|728 def114|728 def14|939 def112|939 def12|1137 def114|1137 def14|1335 def111|1335 def11|1533 def114|1533 def14|" },
 };
-
-static SellScreen Build(bool barber, bool tattoo, bool title, const std::vector<Item>& heroItems, std::vector<Item> buyable,
-                        const Defs& defs)
-{
-    SellScreen s;
-    s.clothes = s.weapons = s.items = 0;
-    std::vector<Item> all;
-    if (OrdinaryShop(barber, tattoo, title))
-        all = heroItems;
-    DropCards(all, defs);
-    DropCards(buyable, defs);
-    long index = 0;
-    for (std::vector<Item>::const_iterator it = buyable.begin(); it != buyable.end(); ++it)
-        s.itemsToBuy[index++] = *it;
-    if (all.begin() != all.end()) {
-        for (std::vector<Item>::const_iterator it = all.begin(); it != all.end(); ++it) {
-            int branch = defs.find(it->first)->second.branch;
-            std::map<int, long>::iterator found = s.subListSize.find(branch);
-            if (found == s.subListSize.end()) s.subListSize[branch] = 1; else ++found->second;
-        }
-        for (std::vector<Item>::const_iterator it = all.begin(); it != all.end(); ++it) {
-            const ItemInfo& info = defs.find(it->first)->second;
-            if (!info.addable)                                              // AddSellItemToListPC returned false
-                continue;
-            if (s.branchTotal.find(info.branch) == s.branchTotal.end()) s.branchTotal[info.branch] = it->second;
-            else s.branchTotal[info.branch] += it->second;
-            switch (info.type) {
-            case MENU_TYPE_CLOTHING: s.clothes += it->second; break;
-            case MENU_TYPE_WEAPONS: s.weapons += it->second; break;
-            case MENU_TYPE_ITEMS:   s.items += it->second;   break;
-            default: break;
-            }
-        }
-    }
-    return s;
-}
-
-static std::string BranchLabel(const std::string& label, long total, const std::string& x)
-{
-    std::string text = label;
-    if (total > 0) text += x + IntToString(total);
-    return text;
-}
-
-static std::string CategoryLabel(const std::string& label, long total, const std::string& x) { return label + x + IntToString(total); }
-
-static std::string Subtitle(const std::string& entryName, const SellScreen& s, const std::string& x, std::string* staticName)
-{
-    *staticName = "";
-    if (entryName == "PC_TRADING_MENU_CLOTHING_ENTRY") { *staticName = "Clothes_Subtitle"; return "TEXT_GUI_MENU_CLOTHING" + x + IntToString(s.clothes); }
-    if (entryName == "PC_TRADING_MENU_WEAPONS_ENTRY") { *staticName = "Weapons_Subtitle"; return "TEXT_GUI_MENU_WEAPONS" + x + IntToString(s.weapons); }
-    if (entryName == "PC_TRADING_MENU_ITEMS_ENTRY") { *staticName = "Items_Subtitle"; return "TEXT_GUI_MENU_ITEMS" + x + IntToString(s.items); }
-    return "";
-}
-
-int main()
-{
-    int ok = 1;
-    Defs defs;
-    ItemInfo shirt = { 10, MENU_TYPE_CLOTHING, false, false, true }, sword = { 20, MENU_TYPE_WEAPONS, false, false, true };
-    ItemInfo potion = { 30, MENU_TYPE_ITEMS, false, false, true }, tattoo = { 30, MENU_TYPE_ITEMS, true, false, true };
-    ItemInfo hair = { 30, MENU_TYPE_ITEMS, false, true, true }, quest = { 30, MENU_TYPE_ITEMS, false, false, false };
-    defs[1] = shirt; defs[2] = sword; defs[3] = potion; defs[4] = tattoo; defs[5] = hair; defs[6] = quest;
-    std::vector<Item> hero;
-    hero.push_back(Item(1, 2)); hero.push_back(Item(4, 1)); hero.push_back(Item(2, 1)); hero.push_back(Item(5, 3));
-    hero.push_back(Item(3, 5)); hero.push_back(Item(6, 7)); hero.push_back(Item(1, 1));
-    std::vector<Item> buyable;
-    buyable.push_back(Item(5, 1)); buyable.push_back(Item(2, 4)); buyable.push_back(Item(4, 2)); buyable.push_back(Item(3, 9));
-
-    SellScreen s = Build(false, false, false, hero, buyable, defs);
-    if (s.itemsToBuy.size() != 2 || s.itemsToBuy[0] != Item(2, 4) || s.itemsToBuy[1] != Item(3, 9)) ok = 0;   // cards dropped, index 0..
-    if (s.subListSize.size() != 3 || s.subListSize[10] != 2 || s.subListSize[20] != 1 || s.subListSize[30] != 2) ok = 0;
-    if (s.branchTotal[10] != 3 || s.branchTotal[20] != 1 || s.branchTotal[30] != 5) ok = 0;                    // quest item not added
-    if (s.clothes != 3 || s.weapons != 1 || s.items != 5) ok = 0;
-    if (s.items + s.clothes + s.weapons != 9) ok = 0;                                                         // "TEXT_GUI_MENU_SELL x9"
-
-    if (BranchLabel("Shirts", 3, " x") != "Shirts x3") ok = 0;
-    if (BranchLabel("Shirts", 0, " x") != "Shirts") ok = 0;
-    if (CategoryLabel("Weapons", 0, " x") != "Weapons x0") ok = 0;
-
-    std::string name;
-    if (Subtitle("PC_TRADING_MENU_CLOTHING_ENTRY", s, " x", &name) != "TEXT_GUI_MENU_CLOTHING x3" || name != "Clothes_Subtitle") ok = 0;
-    if (Subtitle("PC_TRADING_MENU_WEAPONS_ENTRY", s, " x", &name) != "TEXT_GUI_MENU_WEAPONS x1" || name != "Weapons_Subtitle") ok = 0;
-    if (Subtitle("PC_TRADING_MENU_ITEMS_ENTRY", s, " x", &name) != "TEXT_GUI_MENU_ITEMS x5" || name != "Items_Subtitle") ok = 0;
-    if (Subtitle("PC_TRADING_MENU_OTHER_ENTRY", s, " x", &name) != "" || name != "") ok = 0;
-
-    SellScreen b = Build(true, false, false, hero, buyable, defs);           // barber: nothing to sell, buy list still indexed
-    if (!b.subListSize.empty() || b.clothes != 0 || b.weapons != 0 || b.items != 0 || b.itemsToBuy.size() != 2) ok = 0;
-    SellScreen t = Build(false, true, false, hero, buyable, defs);
-    SellScreen h = Build(false, false, true, hero, buyable, defs);
-    if (!t.subListSize.empty() || !h.subListSize.empty()) ok = 0;
-
-    if (!OrdinaryShop(false, false, false)) ok = 0;                          // closing refresh only for an ordinary shop
-    if (OrdinaryShop(true, false, false) || OrdinaryShop(false, true, false) || OrdinaryShop(false, false, true)) ok = 0;
-
-    if (!ok) { std::printf("005a4cdd_TEST FAIL\n"); return 1; }
-    std::printf("005a4cdd_TEST PASS\n");
-    return 0;
-}
+CASES

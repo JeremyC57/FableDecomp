@@ -1,15 +1,6 @@
-// Behaviour model of the dynamic atexit destructor of BUY_SUBTITLE (row 0x01228F2F, _$E2): the static that the
-// initializer 0x0121A952 constructs is destroyed once by its atexit destructor. Self-contained model of the shape (the row object is the
-// initializer's TU, an Option S thin row; its leaf bytes and relocations are graded against retail).
-#include <cstdio>
-static int g_destroyed = 0;
-struct StaticStringModel { const char* text; StaticStringModel(const char* s) : text(s) { } ~StaticStringModel() { ++g_destroyed; text = 0; } };
-static StaticStringModel g_static("x");
-int main()
-{
-    int ok = (g_destroyed == 0 && g_static.text != 0);
-    g_static.~StaticStringModel();                     // what `_$E2` does at exit: the destructor on the static, once
-    ok = ok && g_destroyed == 1 && g_static.text == 0;
-    std::printf(ok ? "AUTO_TINY_01228f2f_TEST PASS\n" : "AUTO_TINY_01228f2f_TEST FAIL\n");
-    return ok ? 0 : 1;
-}
+// Behaviour test of 0x01228F2F, run on the object of the unit 0x005A04F7: BUY_SUBTITLE is ended at exit by the function that its start-up function registers
+#define ROW "01228f2f"
+#define PASS "AUTO_TINY_01228f2f_TEST PASS"
+#include "../tests/00/5a/CTCInventoryTradeNames.h"
+#pragma comment(linker, "/include:?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ")   // a function of the unit: without the unit this test does not link
+static void Row() { Ends(1, "Buy_Subtitle"); }

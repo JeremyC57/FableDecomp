@@ -1,0 +1,33 @@
+orphan check: 27 symbols to census (--symbols)
+orphan check: 781 landed candidate objects
+orphan check: 817 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 27 names no text rule can read, candidates from the symbol cache only: _$E1 _$E10 _$E11 _$E13 _$E14
+orphan check: preprocessor cache 838 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 781 hits (57 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  _$E1: 776 landed objects define or reference it, 776 not cleared
+  _$E10: 13 landed objects define or reference it, 13 not cleared
+  _$E11: 14 landed objects define or reference it, 14 not cleared
+  _$E13: 14 landed objects define or reference it, 14 not cleared
+  _$E14: 13 landed objects define or reference it, 13 not cleared
+  _$E16: 13 landed objects define or reference it, 13 not cleared
+  _$E17: 13 landed objects define or reference it, 13 not cleared
+  _$E19: 0 landed objects define or reference it, 0 not cleared
+  _$E20: 0 landed objects define or reference it, 0 not cleared
+  _$E22: 1 landed objects define or reference it, 1 not cleared
+  _$E23: 0 landed objects define or reference it, 0 not cleared
+  _$E25: 0 landed objects define or reference it, 0 not cleared
+  _$E26: 0 landed objects define or reference it, 0 not cleared
+  _$E28: 0 landed objects define or reference it, 0 not cleared
+  _$E29: 0 landed objects define or reference it, 0 not cleared
+  _$E31: 0 landed objects define or reference it, 0 not cleared
+  _$E32: 0 landed objects define or reference it, 0 not cleared
+  _$E34: 0 landed objects define or reference it, 0 not cleared
+  _$E35: 0 landed objects define or reference it, 0 not cleared
+  _$E37: 0 landed objects define or reference it, 0 not cleared
+  _$E38: 0 landed objects define or reference it, 0 not cleared
+  _$E4: 26 landed objects define or reference it, 26 not cleared
+  _$E40: 0 landed objects define or reference it, 0 not cleared
+  _$E41: 0 landed objects define or reference it, 0 not cleared
+  _$E5: 28 landed objects define or reference it, 28 not cleared
+  _$E7: 20 landed objects define or reference it, 20 not cleared
+  _$E8: 13 landed objects define or reference it, 13 not cleared

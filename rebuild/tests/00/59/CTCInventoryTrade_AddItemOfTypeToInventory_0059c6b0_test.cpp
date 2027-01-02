@@ -1,42 +1,23 @@
-#include <cstdio>
-class CThing { public: long m_id; };
-struct SCategoryIdentIndex { long CategoryIdent; long CategoryIndex; };
-SCategoryIdentIndex g_categoryIdentIndices[2] = { { 11, 3 }, { 12, 4 } };
-struct CCategory {
-    long m_index; long m_calls; long m_a; bool m_silent; long m_price; long m_count; CThing* m_thing; bool m_result;
-    bool AddItem(long itemType, bool silent, long price, long count) { ++m_calls; m_a = itemType; m_silent = silent; m_price = price; m_count = count; return m_result; }
-    bool AddItem(CThing* thing, bool silent, long price) { ++m_calls; m_thing = thing; m_silent = silent; m_price = price; return m_result; }
-    void RemoveItem(long itemType, long count) { ++m_calls; m_a = itemType; m_count = count; }
+// Behaviour test of 0x0059C6B0, run on the object of the unit 0x005A04F7: an item goes into the category of the kind of trade
+#define ROW "0059c6b0"
+#define PASS "0059c6b0_TEST PASS"
+#include "../tests/00/5a/CTCInventoryTradeFixture.h"
+extern "C" D __fastcall Subject(D self, D edx, D item, D count);
+#pragma comment(linker, "/alternatename:@Subject@16=?AddItemOfTypeToInventory@CTCInventoryTrade@@AAE_NJJ@Z")
+static void Prepare(D self) { FIELD(self, 0x170, long) = A_("kind", 12); }
+static D Act(D self) { return Subject(self, 0, A_("item", 31), A_("count", 3)) & 255; }
+static void After(D r) { Put("=%ld ", (long)r); }
+static const Case g_cases[] = {
+    { "", "GetCategoryWithIndex(1) GetCategoryWithIndex(1).AddItem(31,0,-1,3) =1 to buy: old entry=55*6; to sell: old entry=55*6; sell lists: old entry=old entry; buy lists: old entry=old entry; wanted lists: "
+        "old entry=old entry; special: old entry=old entry; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old entry; sell entries: old entry=old "
+        "entry; ", "" },
+    { "kind=11;AddItem=0;item=-1;count=0", "GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(-1,0,-1,0) =0 to buy: old entry=55*6; to sell: old entry=55*6; sell lists: old entry=old entry; buy lists: old entry=old entry; wanted lists: "
+        "old entry=old entry; special: old entry=old entry; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old entry; sell entries: old entry=old "
+        "entry; ", "" },
+    { "kind=5", "GetCategoryWithIndex(-1) GetCategoryWithIndex(-1).AddItem(31,0,-1,3) =1 to buy: old entry=55*6; to sell: old entry=55*6; sell lists: old entry=old entry; buy lists: old entry=old entry; wanted lists: "
+        "old entry=old entry; special: old entry=old entry; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old entry; sell entries: old entry=old "
+        "entry; ", "" },
+    { "kind=11;GetCategoryWithIndex=0", "GetCategoryWithIndex(0) =0 to buy: old entry=55*6; to sell: old entry=55*6; sell lists: old entry=old entry; buy lists: old entry=old entry; wanted lists: old entry=old entry; special: old entry=old "
+        "entry; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old entry; sell entries: old entry=old entry; ", "" },
 };
-static CCategory g_categories[5];
-struct CTCInventoryBase_Retail { CCategory* GetCategoryWithIndex(long index) { return index < 0 ? 0 : &g_categories[index]; } };
-class CTCInventoryTrade : public CTCInventoryBase_Retail { public:
-    long CategoryIdent;
-    long GetCategoryIndexForTradeType()
-    {
-        for (long i = 0; i < 2; ++i)
-            if (g_categoryIdentIndices[i].CategoryIdent == CategoryIdent)
-                return g_categoryIdentIndices[i].CategoryIndex;
-        return -1;
-    }
-    bool AddItemOfTypeToInventory(long itemType, long count)
-    {
-        CCategory* category = GetCategoryWithIndex(GetCategoryIndexForTradeType());
-        if (category)
-            return category->AddItem(itemType, false, -1, count);
-        return false;
-    }
-};
-// Behaviour of CTCInventoryTrade::AddItemOfTypeToInventory (0x0059C6B0).
-int main()
-{
-    CTCInventoryTrade t; t.CategoryIdent = 12; g_categories[4].m_result = true; g_categories[4].m_calls = 0;
-    bool r = t.AddItemOfTypeToInventory(77, 2);
-    CCategory& c = g_categories[4];
-    int bad = (!r || c.m_calls != 1 || c.m_a != 77 || c.m_silent || c.m_price != -1 || c.m_count != 2);
-    t.CategoryIdent = 5; bad |= t.AddItemOfTypeToInventory(1, 1);
-    c.m_result = false; t.CategoryIdent = 12; bad |= t.AddItemOfTypeToInventory(1, 1);
-    if (bad) { std::printf("0059c6b0_TEST FAIL\n"); return 1; }
-    std::printf("0059c6b0_TEST PASS\n");
-    return 0;
-}
+CASES

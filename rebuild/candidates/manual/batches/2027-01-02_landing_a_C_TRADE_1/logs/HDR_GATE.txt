@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructNormalShopList_005a04f7.cpp: new local class CTradeTypeCategory (no shared header)

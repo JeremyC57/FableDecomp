@@ -1,147 +1,72 @@
-#include <cstdio>
-#include <cstdlib>
-// Behaviour test for CTCInventoryTrade::SellHighlightedItem (0x005A3436): same body as src/, with the category, owner
-// and hero lookups, the shop, the hero stats and the list rebuilds stubbed and recorded.
-static int g_order = 0, g_resetAt = 0, g_buyAt = 0, g_sellInitAt = 0, g_animAt = 0, g_ownedAt = 0;
-static long g_soldItem = 0, g_paid = 0, g_removedItem = 0, g_removedCount = 0, g_animItem = 0, g_ownedItem = 0;
-static bool g_paidShow = false;
-static int g_sales = 0, g_payments = 0, g_removes = 0;
-
-class CTCBase { };
-class CTCShop : public CTCBase { public:
-    long priceEach;
-    long GetCurrentBuyPrice(long defIndex, long count) const { return priceEach * count + defIndex; }
-    void SellHighlightedItem(long defIndex) { ++g_sales; g_soldItem = defIndex; }
+// Behaviour test of 0x005A3436, run on the object of the unit 0x005A04F7: the chosen item is sold: the shop buys it, the hero gets its price, and the lists are made anew
+#define ROW "005a3436"
+#define PASS "005a3436_TEST PASS"
+#include "../tests/00/5a/CTCInventoryTradeFixture.h"
+extern "C" void __fastcall Subject(D self, D edx);
+#pragma comment(linker, "/alternatename:@Subject@8=?SellHighlightedItem@CTCInventoryTrade@@QAEXXZ")
+static void Prepare(D self) { (void)self; }
+static D Act(D self) { Subject(self, 0); return 0; }
+static void After(D r) { (void)r; }
+static const Case g_cases[] = {
+    { "IsTitleShop=0;GetTattooCardDef=0;GetHairCardDef=0;stock=1;GetItemInSlotWithIndex=31;GetCurrentBuyPrice=250", "{this+170=12} GetSelectedCategory() GetSelectedCategory.GetItemInSlotWithIndex(5) GetBuildingThing() shop.GetCurrentBuyPrice(31,1) shop.BuyItem(31) players.GetMainPlayer.GetPControlledCreature() "
+        "stats.AddMoney(250,1) RemoveItemFromInventory(31,1) RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) {this+170=11} {this+1a8=0} GetBuildingThing() shop.GetStockList() "
+        "players.GetMainPlayer.PeekPControlledCreature() inventory.GetAllItems([]) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) GetHairCardDef(11) "
+        "def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) "
+        "def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(12) GetTattooCardDef(12) GetHairCardDef(12) "
+        "def12.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(112) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) "
+        "def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) GetHairCardDef(11) "
+        "def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) "
+        "def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() IsBuyable(11) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(11,0,-1,2) GetTattooCardDef(13) "
+        "GetHairCardDef(13) shop.GetMaxStock(13) GetTattooCardDef(15) GetHairCardDef(15) shop.GetMaxStock(15) IsBuyable(16) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(16,0,-1,2) {this+168=4} "
+        "InitialiseSellableItems() GetHighlightedItem() ResetInventoryAnim(7) GetHighlightedItem() SetNumberOfSelectedItemOwned(7) to buy: old entry=55*6; to sell: old entry=55*6; sell lists: old entry=old "
+        "entry; buy lists: old entry=old entry; wanted lists: old entry=old entry; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old entry; sell "
+        "entries: old entry=old entry;  not in stock: 13 15", "647 def111|647 def11|845 def114|845 def14|1043 def112|1043 def12|1241 def114|1241 def14|1439 def111|1439 def11|1637 def114|1637 def14|" },
+    { "GetSelectedCategory=0;stock=0", "{this+170=12} GetSelectedCategory() RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) {this+170=11} {this+1a8=0} GetBuildingThing() shop.GetStockList() "
+        "players.GetMainPlayer.PeekPControlledCreature() inventory.GetAllItems([]) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) shop.IsTattooShop() {this+1a8=1} "
+        "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) shop.IsTattooShop() {this+1a8=2} GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(12) "
+        "GetTattooCardDef(12) shop.IsTattooShop() {this+1a8=3} GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) shop.IsTattooShop() GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) shop.IsTattooShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) "
+        "shop.IsTattooShop() IsBuyable(11) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(11,0,-1,1) IsBuyable(12) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(12,0,-1,1) IsBuyable(14) "
+        "GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(14,0,-1,1) {this+168=3} InitialiseSellableItems() GetHighlightedItem() ResetInventoryAnim(7) GetHighlightedItem() "
+        "SetNumberOfSelectedItemOwned(7) to buy: old entry=55*6; to sell: old entry=55*6; sell lists: old entry=old entry; buy lists: old entry=old entry; wanted lists: old entry=old entry; special: 11=204 "
+        "12=102 14=309; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old entry; sell entries: old entry=old entry; ", "363 def11|488 def14|613 def12|725 def14|837 def11|949 def14|" },
+    { "GetItemInSlotWithIndex=0;stock=1;GetTattooCardDef=0;GetHairCardDef=0;", "{this+170=12} GetSelectedCategory() GetSelectedCategory.GetItemInSlotWithIndex(5) RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) {this+170=11} {this+1a8=0} GetBuildingThing() "
+        "shop.GetStockList() players.GetMainPlayer.PeekPControlledCreature() inventory.GetAllItems([]) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) "
+        "GetHairCardDef(11) def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() {this+1a8=1} GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) "
+        "GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() {this+1a8=2} GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(12) GetTattooCardDef(12) GetHairCardDef(12) def12.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(112) shop.IsTitleShop() {this+1a8=3} "
+        "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() "
+        "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) GetHairCardDef(11) def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() "
+        "GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() "
+        "IsBuyable(11) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(11,0,-1,1) IsBuyable(12) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(12,0,-1,1) GetTattooCardDef(13) "
+        "GetHairCardDef(13) shop.GetMaxStock(13) IsBuyable(14) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(14,0,-1,1) GetTattooCardDef(15) GetHairCardDef(15) shop.GetMaxStock(15) IsBuyable(16) "
+        "GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(16,0,-1,2) {this+168=5} InitialiseSellableItems() GetHighlightedItem() ResetInventoryAnim(7) GetHighlightedItem() "
+        "SetNumberOfSelectedItemOwned(7) to buy: old entry=55*6; to sell: old entry=55*6; sell lists: old entry=old entry; buy lists: old entry=old entry; wanted lists: old entry=old entry; special: 11=204 "
+        "12=102 14=309; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old entry; sell entries: old entry=old entry;  not in stock: 13 15", "495 def111|495 def11|706 def114|706 def14|917 def112|917 def12|1115 def114|1115 def14|1313 def111|1313 def11|1511 def114|1511 def14|" },
+    { "GetItemInSlotWithIndex=-2;stock=0;GetHighlightedItem=9,11,12", "{this+170=12} GetSelectedCategory() GetSelectedCategory.GetItemInSlotWithIndex(5) RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) {this+170=11} {this+1a8=0} GetBuildingThing() "
+        "shop.GetStockList() players.GetMainPlayer.PeekPControlledCreature() inventory.GetAllItems([]) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) "
+        "shop.IsTattooShop() {this+1a8=1} GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) shop.IsTattooShop() {this+1a8=2} GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(12) GetTattooCardDef(12) shop.IsTattooShop() {this+1a8=3} GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) "
+        "shop.IsTattooShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) shop.IsTattooShop() GetDefinitionManager() "
+        "GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) shop.IsTattooShop() IsBuyable(11) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(11,0,-1,1) IsBuyable(12) "
+        "GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(12,0,-1,1) IsBuyable(14) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(14,0,-1,1) {this+168=3} InitialiseSellableItems() "
+        "GetHighlightedItem() ResetInventoryAnim(9) GetHighlightedItem() SetNumberOfSelectedItemOwned(11) to buy: old entry=55*6; to sell: old entry=55*6; sell lists: old entry=old entry; buy lists: old "
+        "entry=old entry; wanted lists: old entry=old entry; special: 11=204 12=102 14=309; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old "
+        "entry; sell entries: old entry=old entry; ", "409 def11|534 def14|659 def12|771 def14|883 def11|995 def14|" },
+    { "IsTitleShop=0;GetTattooCardDef=0;GetHairCardDef=0;stock=3;GetItemInSlotWithIndex=1;GetCurrentBuyPrice=-5;GetHighlightedItem=3,4", "{this+170=12} GetSelectedCategory() GetSelectedCategory.GetItemInSlotWithIndex(5) GetBuildingThing() shop.GetCurrentBuyPrice(1,1) shop.BuyItem(1) players.GetMainPlayer.GetPControlledCreature() "
+        "stats.AddMoney(-5,1) RemoveItemFromInventory(1,1) RemoveAllItemsFromCategory(12) RemoveAllItemsFromCategory(11) {this+170=11} {this+1a8=0} GetBuildingThing() shop.GetStockList() "
+        "players.GetMainPlayer.PeekPControlledCreature() inventory.GetAllItems([]) GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) GetHairCardDef(11) "
+        "def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) "
+        "def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(12) GetTattooCardDef(12) GetHairCardDef(12) "
+        "def12.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(112) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) "
+        "def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(11) GetTattooCardDef(11) GetHairCardDef(11) "
+        "def11.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(111) shop.IsTitleShop() GetDefinitionManager() GetDefinitionManager.GetPDefFromGlobalIndex(14) GetTattooCardDef(14) GetHairCardDef(14) "
+        "def14.Part('CHeroTitleDef') definitions.GetPDefFromGlobalIndex(114) shop.IsTitleShop() IsBuyable(11) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(11,0,-1,1) IsBuyable(12) "
+        "GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(12,0,-1,2) IsBuyable(13) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(13,0,-1,3) GetTattooCardDef(14) GetHairCardDef(14) "
+        "shop.GetMaxStock(14) IsBuyable(15) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(15,0,-1,4) GetTattooCardDef(16) GetHairCardDef(16) shop.GetMaxStock(16) IsBuyable(17) "
+        "GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(17,0,-1,1) IsBuyable(18) GetCategoryWithIndex(0) GetCategoryWithIndex(0).AddItem(18,0,-1,3) {this+168=14} InitialiseSellableItems() "
+        "GetHighlightedItem() ResetInventoryAnim(3) GetHighlightedItem() SetNumberOfSelectedItemOwned(4) to buy: old entry=55*6; to sell: old entry=55*6; sell lists: old entry=old entry; buy lists: old "
+        "entry=old entry; wanted lists: old entry=old entry; buyable: old entry='Old'*6; sellable: old entry='Old'*6; wanted: old entry='Old'*6; buy entries: old entry=old entry; sell entries: old entry=old "
+        "entry;  not in stock: 14 16", "643 def111|643 def11|841 def114|841 def14|1039 def112|1039 def12|1237 def114|1237 def14|1435 def111|1435 def11|1633 def114|1633 def14|" },
 };
-class CTCHeroStats : public CTCBase { public:
-    void AddMoney(long amount, bool showMessage) { ++g_payments; g_paid = amount; g_paidShow = showMessage; }
-};
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type)
-    {
-        SEntry* it = first;
-        while (it != last && it->type < *type) ++it;
-        return it;
-    }
-};
-class CThing {
-public:
-    unsigned long presentMask;
-    CInterfaceMap m_interfaces;
-    template<class T> bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (presentMask & (1ul << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            *ppOut = (T*)((it == map->last || interfaceType < it->type) ? map->last : it)->component;
-            return true;
-        }
-        return false;
-    }
-};
-static CThing* g_hero = 0;
-class CPlayer { public: CThing* GetHeroCreature() { return g_hero; } };
-class CPlayerManager { public: CPlayer player; CPlayer* GetMainPlayer() { return &player; } };
-class CEngine { public: CPlayerManager* PlayerManager; };
-static CEngine* g_pEngine = 0;
-
-namespace NInventory {
-class CCategory { public:
-    long HighlightedIndex;
-    long slots[4];
-    long GetItemInSlotWithIndex(long index) const { return slots[index]; }
-};
-}
-static int g_vecFrees = 0;
-struct CPairVector {
-    long* _M_start;
-    long* _M_finish;
-    long* _M_end_of_storage;
-    CPairVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CPairVector() { if (_M_start) { ++g_vecFrees; std::free(_M_start); } }
-};
-struct CTCInventoryBase {
-    CThing* owner;
-    NInventory::CCategory* selected;
-    long highlighted;
-    CThing* GetOwner() const { return owner; }
-    NInventory::CCategory* GetSelectedCategory() { return selected; }
-    long GetHighlightedItem() const { return highlighted; }
-    void ResetInventoryAnim(long item) { g_animItem = item; g_animAt = ++g_order; }
-    void SetNumberOfSelectedItemOwned(long item) { g_ownedItem = item; g_ownedAt = ++g_order; }
-    virtual void RemoveItem(long item, long count) { ++g_removes; g_removedItem = item; g_removedCount = count; }
-    virtual ~CTCInventoryBase() { }
-};
-class CTCInventoryTrade : public CTCInventoryBase { public:
-    long CategoryIdent;
-    void ResetInventoryTradeItems() { g_resetAt = ++g_order; }
-    void InitialiseBuyableItems(CPairVector& items)
-    {
-        g_buyAt = ++g_order;
-        items._M_start = (long*)std::malloc(8); items._M_finish = items._M_start + 2; items._M_end_of_storage = items._M_finish;
-    }
-    void InitialiseSellableItems() { g_sellInitAt = ++g_order; }
-    void SellHighlightedItem();
-};
-
-void CTCInventoryTrade::SellHighlightedItem()
-{
-    CategoryIdent = 0xc;
-    NInventory::CCategory* category = GetSelectedCategory();
-    if (category) {
-        long item = category->GetItemInSlotWithIndex(category->HighlightedIndex);
-        if (item > 0) {
-            CTCShop* shop = 0;
-            GetOwner()->GetInterface(&shop, 0x53);
-            long price = shop->GetCurrentBuyPrice(item, 1);
-            shop->SellHighlightedItem(item);
-            CThing* hero = g_pEngine->PlayerManager->GetMainPlayer()->GetHeroCreature();
-            CTCHeroStats* stats = 0;
-            hero->GetInterface(&stats, 4);
-            stats->AddMoney(price, true);
-            RemoveItem(item, 1);
-        }
-    }
-    ResetInventoryTradeItems();
-    CPairVector buyable;
-    InitialiseBuyableItems(buyable);
-    InitialiseSellableItems();
-    ResetInventoryAnim(GetHighlightedItem());
-    SetNumberOfSelectedItemOwned(GetHighlightedItem());
-}
-
-int main()
-{
-    int fails = 0;
-    CTCShop shop; shop.priceEach = 100;
-    CTCHeroStats stats;
-    CInterfaceMap::SEntry ownerEntries[3] = { { 0x10, 0 }, { 0x53, &shop }, { 0x60, 0 } };
-    CThing owner; owner.presentMask = 1ul << (0x53 & 31); owner.m_interfaces.first = ownerEntries; owner.m_interfaces.last = ownerEntries + 3;
-    CInterfaceMap::SEntry heroEntries[2] = { { 4, &stats }, { 9, 0 } };
-    CThing hero; hero.presentMask = 1ul << 4; hero.m_interfaces.first = heroEntries; hero.m_interfaces.last = heroEntries + 2;
-    g_hero = &hero;
-    CPlayerManager pm; CEngine engine; engine.PlayerManager = &pm; g_pEngine = &engine;
-    NInventory::CCategory cat; cat.HighlightedIndex = 2; cat.slots[0] = 5; cat.slots[1] = 0; cat.slots[2] = 42; cat.slots[3] = -1;
-    CTCInventoryTrade tc; tc.owner = &owner; tc.selected = &cat; tc.highlighted = 77; tc.CategoryIdent = 0;
-    tc.SellHighlightedItem();
-    if (tc.CategoryIdent != 0xc || g_sales != 1 || g_soldItem != 42) ++fails;
-    if (g_payments != 1 || g_paid != 142 || !g_paidShow) ++fails;
-    if (g_removes != 1 || g_removedItem != 42 || g_removedCount != 1) ++fails;
-    if (!(g_resetAt < g_buyAt && g_buyAt < g_sellInitAt && g_sellInitAt < g_animAt && g_animAt < g_ownedAt)) ++fails;
-    if (g_animItem != 77 || g_ownedItem != 77 || g_vecFrees != 1) ++fails;
-    // Empty slot: nothing sold, lists still rebuilt.
-    cat.HighlightedIndex = 1;
-    tc.SellHighlightedItem();
-    if (g_sales != 1 || g_payments != 1 || g_removes != 1 || g_vecFrees != 2 || g_ownedAt != 10) ++fails;
-    // No category selected: lists still rebuilt.
-    tc.selected = 0; tc.CategoryIdent = 3;
-    tc.SellHighlightedItem();
-    if (tc.CategoryIdent != 0xc || g_sales != 1 || g_vecFrees != 3 || g_ownedAt != 15) ++fails;
-    if (fails) { std::printf("005a3436_TEST FAIL %d\n", fails); return 1; }
-    std::printf("005a3436_TEST PASS\n");
-    return 0;
-}
+CASES
