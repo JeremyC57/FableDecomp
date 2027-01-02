@@ -445,7 +445,7 @@ template<class T> void CPersistContext::Transfer(T& value)
 #endif
 #ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_SIZE
 // Opt-in (the Transfer functions of definition classes, e.g. 0x0077CE00): the copies of Transfer<T>(T&) in Fable.exe are size code (long 0x00431102, float 0x00431061,
-// bool 0x0043314A, CDefString 0x0045228F). VC7.1 gives a template instance the mode of the end of the file and a specialization the mode
+// bool 0x0043314A, CDefString 0x0045228F, ETutorialCategory 0x00452045). VC7.1 gives a template instance the mode of the end of the file and a specialization the mode
 // at its definition, so the body above stands here once more for these types. The functions that expand it stay speed code.
 // Transfer<T>(T&) and TransferVector<T> stand twice in this block, above and here: a change to one body has to be made in the other too.
 #define FABLE_CPERSISTCONTEXT_TRANSFER_SIZE(T) \
@@ -466,6 +466,9 @@ FABLE_CPERSISTCONTEXT_TRANSFER_SIZE(float)
 FABLE_CPERSISTCONTEXT_TRANSFER_SIZE(bool)
 #ifdef FABLE_RETAIL_CCREATUREDEF_TRANSFER
 FABLE_CPERSISTCONTEXT_TRANSFER_SIZE(CDefString)
+#endif
+#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_SIZE_ETUTORIALCATEGORY
+FABLE_CPERSISTCONTEXT_TRANSFER_SIZE(ETutorialCategory)
 #endif
 template<> inline void CPersistContext::TransferVector<long>(std::vector<long,std::allocator<long> >& value)   // 0x00466A47
 {

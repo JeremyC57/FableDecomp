@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/67/CActionUseDef_Transfer_006773f0_test.cpp: new local class Member (no shared header)

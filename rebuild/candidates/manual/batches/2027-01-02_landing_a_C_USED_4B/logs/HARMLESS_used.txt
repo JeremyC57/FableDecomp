@@ -1,0 +1,2 @@
+006773f0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z @ 0043314a
+006773f0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@W4ETutorialCategory@@@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z @ 00452045

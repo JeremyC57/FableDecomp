@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006773f0   RELOCATION_MATCH PASS   Transfer
+
+WINS: 1
+  006773f0 RELOCATION_MATCH CActionUseDef::?Transfer@CActionUseDef@@UAEXAAVCPersistContext@@@Z

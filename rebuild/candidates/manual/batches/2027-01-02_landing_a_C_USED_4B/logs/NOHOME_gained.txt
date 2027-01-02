@@ -1,0 +1,12 @@
+006773f0	??$ReadType@E@CDataInputStream@@QAEEXZ	listed: unbooked, unreached
+006773f0	??$ReadType@J@CDataInputStream@@QAEJXZ	listed: unbooked, unreached
+006773f0	??1?$CPersistTraits@_N@@QAE@XZ	listed: unbooked, unreached
+006773f0	?Read@CDataInputStream@@QAEXPAXJ@Z	listed: unbooked, unreached
+006773f0	?ReadEBOOL@CDataInputStream@@QAE_NXZ	listed: unbooked, unreached
+006773f0	?ReadSLONG@CDataInputStream@@QAEJXZ	listed: unbooked, unreached
+006773f0	?TransferBinaryOut@?$CPersistTraits@VCDefString@@@@QAEXAAVCDataOutputStream@@ABVCDefString@@@Z	listed: unbooked, unreached
+006773f0	?TransferBinaryOut@?$CPersistTraits@W4ETutorialCategory@@@@QAEXAAVCDataOutputStream@@W4ETutorialCategory@@@Z	listed: unbooked, unreached
+006773f0	?TransferBinaryOut@?$CPersistTraits@_N@@QAEXAAVCDataOutputStream@@AB_N@Z	listed: unbooked, unreached
+006773f0	??0?$CPersistTraits@VCDefString@@@@QAE@XZ	listed: unbooked, unreached
+006773f0	??0?$CPersistTraits@W4ETutorialCategory@@@@QAE@XZ	listed: unbooked, unreached
+006773f0	??0?$CPersistTraits@_N@@QAE@XZ	listed: unbooked, unreached
