@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00ce6c80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00ce6c80 RELOCATION_MATCH NScript::CHeroBoastsScript::??_GCHeroBoastsScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00e1e880   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00e1e880 RELOCATION_MATCH NScript::CQR_EscortTraderScript::CM_BanditTrigger::?Alloc@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+addr       parity           behav  name
+00e1e940   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00e1e940 RELOCATION_MATCH NScript::CQR_EscortTraderScript::CM_BanditTrigger::??_GCM_BanditTrigger@CQR_EscortTraderScript@NScript@@UAEPAXI@Z

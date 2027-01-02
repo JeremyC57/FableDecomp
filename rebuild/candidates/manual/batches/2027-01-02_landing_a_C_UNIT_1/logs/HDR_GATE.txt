@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/e1/NScriptCQREscortTraderScriptCMBanditTrigger_Alloc_00e1e880_test.cpp: gains SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)

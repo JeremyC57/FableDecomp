@@ -1,0 +1,93 @@
+addr       parity           behav  name
+00cdd590   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cf17f0   RELOCATION_MATCH PASS   Alloc
+00cfbc00   RELOCATION_MATCH PASS   Alloc
+00d02a70   RELOCATION_MATCH PASS   Alloc
+00d048c0   RELOCATION_MATCH PASS   Alloc
+00d1df00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d24490   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d51e20   RELOCATION_MATCH PASS   Alloc
+00e16d10   RELOCATION_MATCH PASS   Alloc
+00e16dd0   MATCH            PASS   OnPredicateFail
+00e33580   WARN SHARED_HEADER_AVAILABLE CV_ArcheryCompetitionScript (engine/CV_ArcheryCompetitionScript.h)
+00e33580   MATCH            PASS   OnPersist
+00e38370   WARN SHARED_HEADER_AVAILABLE CV_AssassinAttacksScript (engine/CV_AssassinAttacksScript.h)
+00e38370   MATCH            PASS   OnPredicateFail
+00edf370   WARN SHARED_HEADER_AVAILABLE CV_TravellingHeroesScript (engine/CV_TravellingHeroesScript.h)
+00edf370   MATCH            PASS   OnPredicateFail
+
+WINS: 13
+  00cdd590 RELOCATION_MATCH NScript::CQ_SunnyvaleMasterScript::??_GCQ_SunnyvaleMasterScript@NScript@@UAEPAXI@Z
+  00cf17f0 RELOCATION_MATCH NScript::CQ_ArenaHoldingScriptScript::COakvaleFan::?Alloc@COakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00cfbc00 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::CFinalTabletSarcophagus::?Alloc@CFinalTabletSarcophagus@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d02a70 RELOCATION_MATCH NScript::CQ_BanditCampScript::CGate1GuardInner::?Alloc@CGate1GuardInner@CQ_BanditCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d048c0 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CAssassinMarker::?Alloc@CAssassinMarker@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d1df00 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CKG_ChiefBreakSiege::??_GCKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z
+  00d24490 RELOCATION_MATCH NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuardToPosh::??_GCBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@UAEPAXI@Z
+  00d51e20 RELOCATION_MATCH NScript::CQ_GuildTrainingPreMeleeScript::CTheRealGuildmaster::?Alloc@CTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e16d10 RELOCATION_MATCH NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_Guard1::?Alloc@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e16dd0 MATCH NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_Guard1::?OnPredicateFail@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ
+  00e33580 MATCH NScript::CV_ArcheryCompetitionScript::CAC_HighScorePost::?OnPersist@CAC_HighScorePost@CV_ArcheryCompetitionScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00e38370 MATCH NScript::CV_AssassinAttacksScript::CAttackingAssassin::?OnPredicateFail@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ
+  00edf370 MATCH NScript::CV_TravellingHeroesScript::CTH_ThunderBoy::?OnPredicateFail@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00cddbc0   RELOCATION_MATCH PASS   CPersonalScriptMainScript
+00cf1890   WARN SHARED_HEADER_AVAILABLE CQ_ArenaHoldingScriptScript (engine/CQ_ArenaHoldingScriptScript.h)
+00cf1890   MATCH            PASS   GetParentScript
+00cfbca0   WARN SHARED_HEADER_AVAILABLE CQ_AwakeningTheOracleScript (engine/CQ_AwakeningTheOracleScript.h)
+00cfbca0   MATCH            PASS   GetParentScript
+00d02b10   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampScript (engine/CQ_BanditCampScript.h)
+00d02b10   MATCH            PASS   GetParentScript
+00d04960   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d04960   MATCH            PASS   GetParentScript
+00d24330   RELOCATION_MATCH PASS   Alloc
+00d29080   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d7dc90   RELOCATION_MATCH PASS   Alloc
+00e16db0   MATCH            PASS   GetParentScript
+00e16de0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e37310   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e38380   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00edf380   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 13
+  00cddbc0 RELOCATION_MATCH NScript::CPersonalScriptMainScript::??0CPersonalScriptMainScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00cf1890 MATCH NScript::CQ_ArenaHoldingScriptScript::COakvaleFan::?GetParentScript@COakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@UBEPAVCScriptBase@@XZ
+  00cfbca0 MATCH NScript::CQ_AwakeningTheOracleScript::CFinalTabletSarcophagus::?GetParentScript@CFinalTabletSarcophagus@CQ_AwakeningTheOracleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d02b10 MATCH NScript::CQ_BanditCampScript::CGate1GuardInner::?GetParentScript@CGate1GuardInner@CQ_BanditCampScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d04960 MATCH NScript::CQ_BanditCampBossBattleScript::CAssassinMarker::?GetParentScript@CAssassinMarker@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d24330 RELOCATION_MATCH NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuardToPosh::?Alloc@CBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d29080 RELOCATION_MATCH NScript::CQ_EndGameScript::CHookCoastTeleporter::??_GCHookCoastTeleporter@CQ_EndGameScript@NScript@@UAEPAXI@Z
+  00d7dc90 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::CSummonerToKill::?Alloc@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e16db0 MATCH NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_Guard1::?GetParentScript@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e16de0 RELOCATION_MATCH NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_Guard1::??_GCWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@UAEPAXI@Z
+  00e37310 RELOCATION_MATCH NScript::CV_ArcheryCompetitionScript::CAC_HighScorePost::??_GCAC_HighScorePost@CV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z
+  00e38380 RELOCATION_MATCH NScript::CV_AssassinAttacksScript::CAttackingAssassin::??_GCAttackingAssassin@CV_AssassinAttacksScript@NScript@@UAEPAXI@Z
+  00edf380 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::CTH_ThunderBoy::??_GCTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00cdefb0   RELOCATION_MATCH PASS   Alloc
+00cf18b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cfbcc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d02b60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d04970   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d243d0   WARN SHARED_HEADER_AVAILABLE CQ_BowerstoneTownLifeIntroScript (engine/CQ_BowerstoneTownLifeIntroScript.h)
+00d243d0   MATCH            PASS   GetParentScript
+00d43430   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dc0090   RELOCATION_MATCH PASS   Alloc
+00e16dc0   MATCH            PASS   Init
+00e334c0   RELOCATION_MATCH PASS   Alloc
+00e382c0   RELOCATION_MATCH PASS   Alloc
+00edf2b0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 12
+  00cdefb0 RELOCATION_MATCH NScript::CPersonalScript_GlobalThingsScript::COF_MainGates::?Alloc@COF_MainGates@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00cf18b0 RELOCATION_MATCH NScript::CQ_ArenaHoldingScriptScript::COakvaleFan::??_GCOakvaleFan@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI@Z
+  00cfbcc0 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::CFinalTabletSarcophagus::??_GCFinalTabletSarcophagus@CQ_AwakeningTheOracleScript@NScript@@UAEPAXI@Z
+  00d02b60 RELOCATION_MATCH NScript::CQ_BanditCampScript::CGate1GuardInner::??_GCGate1GuardInner@CQ_BanditCampScript@NScript@@UAEPAXI@Z
+  00d04970 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CAssassinMarker::??_GCAssassinMarker@CQ_BanditCampBossBattleScript@NScript@@UAEPAXI@Z
+  00d243d0 MATCH NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuardToPosh::?GetParentScript@CBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d43430 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CWillDummy::??_GCWillDummy@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00dc0090 RELOCATION_MATCH NScript::CQ_OakValeBanditRaidScript::CM_RestartMarker::?Alloc@CM_RestartMarker@CQ_OakValeBanditRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e16dc0 MATCH NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_Guard1::?Init@CWB_Guard1@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ
+  00e334c0 RELOCATION_MATCH NScript::CV_ArcheryCompetitionScript::CAC_HighScorePost::?Alloc@CAC_HighScorePost@CV_ArcheryCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e382c0 RELOCATION_MATCH NScript::CV_AssassinAttacksScript::CAttackingAssassin::?Alloc@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00edf2b0 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::CTH_ThunderBoy::?Alloc@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
