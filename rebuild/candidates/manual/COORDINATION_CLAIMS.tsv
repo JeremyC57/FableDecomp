@@ -6899,3 +6899,5 @@ date	account	item	kind	status	note
 2027-01-02	A	00749a50,005f519f,00e1da20	naming	claimed	C_USED_13 (ED6): thin rows of its units, proven again, files unchanged
 2027-01-02	A	005f3f7b	naming	released	not in C_USED_13: as a thin row it would gain a differing copy
 2027-01-02	A	0043a570,00443e20,00444f20,004405d0,00440650,00440cb0,00440d40	naming	claimed	C_CLEAN_2 (ED7): ~CSubtitleRenderer from the object of ~CPlayerGui; engine/CSubtitleRenderer.h switch
+2027-01-02	A	00521240	naming	claimed	C_USED_13 (ED6): its copy of 0x00436AC0 becomes equal
+2027-01-02	A	00412b00,004942a2,006b42f0,00732690,007dfaf0,007e24d0,009e16e0,00a555c0,00b2f6e0,01229390	naming	landed	C_CLEAN_1 (ED7), 7a418a6313
