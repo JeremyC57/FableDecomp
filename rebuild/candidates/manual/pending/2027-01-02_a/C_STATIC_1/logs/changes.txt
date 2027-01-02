@@ -1,0 +1,21 @@
+One instruction of the row's own function changed at a time; the row's test against the changed object (row, offset, instruction, change, result).
+
+009d87f0	4	mov edx, dword ptr [ebx + 0xc]	place 4 further	rejected
+009d87f0	7	mov eax, dword ptr [ebx + 8]	place 4 further	rejected
+009d87f0	11	lea esi, [ebx + 8]	place 4 further	rejected
+009d87f0	1f	mov edx, dword ptr [esi + 4]	place 4 further	rejected
+009d87f0	2e	call 0x33	call left out	rejected (no end)
+009d87f0	36	call 0x3b	call left out	rejected
+009d87f0	50	mov byte ptr [esp + 0x17], 0	number changed by 1	rejected
+009d87f0	55	call 0x5a	call left out	rejected
+009d87f0	65	call 0x6a	call left out	rejected
+009d87f0	6a	mov cl, byte ptr [ebx + 4]	place 4 further	rejected
+
+009d8690	8	call dword ptr [eax]	call left out	rejected
+009d8690	a	lea ebx, [ebx]	place 4 further	pass
+009d8690	10	call 0x15	call left out	rejected
+009d8690	15	jmp 0x10	number changed by 1	rejected
+
+009d8890	6	jne 0xb	jump turned round	rejected
+009d8890	b	mov eax, dword ptr [ecx + 0xc]	place 4 further	rejected
+009d8890	e	sub eax, dword ptr [ecx + 8]	place 4 further	rejected

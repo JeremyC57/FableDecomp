@@ -1,0 +1,15 @@
+address	leaf
+00d906d0	?Alloc@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d90770	?GetParentScript@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@UBEPAVCScriptBase@@XZ
+00d90790	??_GCJamesCommentMarker@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+00d90a50	?Alloc@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d90af0	?GetParentScript@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@UBEPAVCScriptBase@@XZ
+00d90b10	??_GCJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+00e02870	?Alloc@CInfectedBalverine@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e02930	??_GCInfectedBalverine@CQ_TraderEscortScript@NScript@@UAEPAXI@Z
+00ea7a60	?Alloc@CHistoryBookcase@CV_MazeResearchScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00ea7b00	?GetParentScript@CHistoryBookcase@CV_MazeResearchScript@NScript@@UBEPAVCScriptBase@@XZ
+00ea7b20	??_GCHistoryBookcase@CV_MazeResearchScript@NScript@@UAEPAXI@Z
+00ef3e20	?Alloc@CLeader@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00ef3ec0	?GetParentScript@CLeader@CPersonalScript_EmptyScript@NScript@@UBEPAVCScriptBase@@XZ
+00ef3ee0	??_GCLeader@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z

@@ -1,0 +1,52 @@
+00d906d0
+   LINK_FAIL with object
+   00d906d0.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall NScript::CQ_HobbeCaveScript::CJamesCommentMarker::~CJamesCommentMarker(void)" (??1CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@UAE@XZ) referenced in function "public: virtual void * __thiscall NScript::CQ_HobbeCaveScript::CJamesCommentMarker::`scalar deleting destructor'(unsigned int)" (??_GCJamesCommentMark
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b2h\tw18245\00d906d0.exe : fatal error LNK1120: 1 unresolved externals
+00d90770
+   LINK_FAIL with object
+   00d90770.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall NScript::CQ_HobbeCaveScript::CJamesCommentMarker::~CJamesCommentMarker(void)" (??1CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@UAE@XZ) referenced in function "public: virtual void * __thiscall NScript::CQ_HobbeCaveScript::CJamesCommentMarker::`scalar deleting destructor'(unsigned int)" (??_GCJamesCommentMark
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b2h\tw18245\00d90770.exe : fatal error LNK1120: 1 unresolved externals
+  TEST OUTPUT 00d90790: exit code 1, wanted 'CLandscapeBackgroundPatch_00d90790_TEST PASS', stdout '00d90790_TEST FAIL\n', stderr ''
+00d90790
+   FAIL with object
+00d90a50
+   LINK_FAIL with object
+   00d90a50.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall NScript::CQ_HobbeCaveScript::CJamesCommentMarkerAdv::~CJamesCommentMarkerAdv(void)" (??1CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@UAE@XZ) referenced in function "public: virtual void * __thiscall NScript::CQ_HobbeCaveScript::CJamesCommentMarkerAdv::`scalar deleting destructor'(unsigned int)" (??_GCJame
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b2h\tw18245\00d90a50.exe : fatal error LNK1120: 1 unresolved externals
+00d90af0
+   LINK_FAIL with object
+   00d90af0.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall NScript::CQ_HobbeCaveScript::CJamesCommentMarkerAdv::~CJamesCommentMarkerAdv(void)" (??1CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@UAE@XZ) referenced in function "public: virtual void * __thiscall NScript::CQ_HobbeCaveScript::CJamesCommentMarkerAdv::`scalar deleting destructor'(unsigned int)" (??_GCJame
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b2h\tw18245\00d90af0.exe : fatal error LNK1120: 1 unresolved externals
+  TEST OUTPUT 00d90b10: exit code 1, wanted 'CLandscapeBackgroundPatch_00d90b10_TEST PASS', stdout '00d90b10_TEST FAIL\n', stderr ''
+00d90b10
+   FAIL with object
+00e02870
+   LINK_FAIL with object
+   00e02870.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall NScript::CQ_TraderEscortScript::CInfectedBalverine::~CInfectedBalverine(void)" (??1CInfectedBalverine@CQ_TraderEscortScript@NScript@@UAE@XZ) referenced in function "public: virtual void * __thiscall NScript::CQ_TraderEscortScript::CInfectedBalverine::`scalar deleting destructor'(unsigned int)" (??_GCInfectedBal
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b2h\tw18245\00e02870.exe : fatal error LNK1120: 1 unresolved externals
+  TEST OUTPUT 00e02930: exit code 1, wanted 'CLandscapeBackgroundPatch_00e02930_TEST PASS', stdout '00e02930_TEST FAIL\n', stderr ''
+00e02930
+   FAIL with object
+00ea7a60
+   LINK_FAIL with object
+   00ea7a60.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall NScript::CV_MazeResearchScript::CHistoryBookcase::~CHistoryBookcase(void)" (??1CHistoryBookcase@CV_MazeResearchScript@NScript@@UAE@XZ) referenced in function "public: virtual void * __thiscall NScript::CV_MazeResearchScript::CHistoryBookcase::`scalar deleting destructor'(unsigned int)" (??_GCHistoryBookcase@CV_
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b2h\tw18245\00ea7a60.exe : fatal error LNK1120: 1 unresolved externals
+00ea7b00
+   LINK_FAIL with object
+   00ea7b00.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall NScript::CV_MazeResearchScript::CHistoryBookcase::~CHistoryBookcase(void)" (??1CHistoryBookcase@CV_MazeResearchScript@NScript@@UAE@XZ) referenced in function "public: virtual void * __thiscall NScript::CV_MazeResearchScript::CHistoryBookcase::`scalar deleting destructor'(unsigned int)" (??_GCHistoryBookcase@CV_
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b2h\tw18245\00ea7b00.exe : fatal error LNK1120: 1 unresolved externals
+  TEST OUTPUT 00ea7b20: exit code 1, wanted 'CLandscapeBackgroundPatch_00ea7b20_TEST PASS', stdout '00ea7b20_TEST FAIL\n', stderr ''
+00ea7b20
+   FAIL with object
+00ef3e20
+   LINK_FAIL with object
+   00ef3e20.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall NScript::CPersonalScript_EmptyScript::CLeader::~CLeader(void)" (??1CLeader@CPersonalScript_EmptyScript@NScript@@UAE@XZ) referenced in function "public: virtual void * __thiscall NScript::CPersonalScript_EmptyScript::CLeader::`scalar deleting destructor'(unsigned int)" (??_GCLeader@CPersonalScript_EmptyScript@NS
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b2h\tw18245\00ef3e20.exe : fatal error LNK1120: 1 unresolved externals
+00ef3ec0
+   LINK_FAIL with object
+   00ef3ec0.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall NScript::CPersonalScript_EmptyScript::CLeader::~CLeader(void)" (??1CLeader@CPersonalScript_EmptyScript@NScript@@UAE@XZ) referenced in function "public: virtual void * __thiscall NScript::CPersonalScript_EmptyScript::CLeader::`scalar deleting destructor'(unsigned int)" (??_GCLeader@CPersonalScript_EmptyScript@NS
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b2h\tw18245\00ef3ec0.exe : fatal error LNK1120: 1 unresolved externals
+  TEST OUTPUT 00ef3ee0: exit code 1, wanted 'CLandscapeBackgroundPatch_00ef3ee0_TEST PASS', stdout '00ef3ee0_TEST FAIL\n', stderr ''
+00ef3ee0
+   FAIL with object
+14 {'LINK_FAIL with object': 9, 'FAIL with object': 5}

@@ -1,0 +1,139 @@
+One instruction of the row's own function changed at a time; the row's test against the changed object (row, offset, instruction, change, result).
+
+00d906d0	3	push 0x1c	number changed by 1	rejected
+00d906d0	9	call 0xe	call left out	rejected
+00d906d0	15	je 0x42	jump turned round	rejected
+00d906d0	17	mov eax, dword ptr [ebx + 0x40]	place 4 further	rejected
+00d906d0	1a	mov dword ptr [esi + 4], eax	place 4 further	rejected
+00d906d0	22	lea ecx, [esi + 8]	place 4 further	rejected
+00d906d0	2b	call 0x30	call left out	rejected
+00d906d0	3a	mov dword ptr [esi + 0x14], ebx	place 4 further	rejected
+00d906d0	3d	mov dword ptr [esi + 0x18], ecx	place 4 further	rejected
+00d906d0	40	jmp 0x44	number changed by 1	rejected
+00d906d0	48	je 0x82	jump turned round	rejected
+00d906d0	4a	push 0xc	number changed by 1	rejected
+00d906d0	4c	call 0x51	call left out	rejected
+00d906d0	56	je 0x75	jump turned round	rejected
+00d906d0	5a	mov dword ptr [eax], 1	number changed by 1	rejected
+00d906d0	60	mov dword ptr [eax + 4], 0	place 4 further	rejected
+00d906d0	67	mov dword ptr [eax + 8], ecx	place 4 further	rejected
+00d906d0	6a	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00d906d0	77	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00d906d0	82	mov dword ptr [edi + 4], 0	number changed by 1	rejected
+
+00d90770	0	mov eax, dword ptr [ecx + 0x14]	place 4 further	rejected
+
+00d90790	3	call 8	call left out	rejected
+00d90790	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00d90790	d	je 0x18	jump turned round	rejected
+00d90790	10	call 0x15	call left out	rejected
+
+00d90a50	3	push 0x1c	number changed by 1	rejected
+00d90a50	9	call 0xe	call left out	rejected
+00d90a50	15	je 0x42	jump turned round	rejected
+00d90a50	17	mov eax, dword ptr [ebx + 0x40]	place 4 further	rejected
+00d90a50	1a	mov dword ptr [esi + 4], eax	place 4 further	rejected
+00d90a50	22	lea ecx, [esi + 8]	place 4 further	rejected
+00d90a50	2b	call 0x30	call left out	rejected
+00d90a50	3a	mov dword ptr [esi + 0x14], ebx	place 4 further	rejected
+00d90a50	3d	mov dword ptr [esi + 0x18], ecx	place 4 further	rejected
+00d90a50	40	jmp 0x44	number changed by 1	rejected
+00d90a50	48	je 0x82	jump turned round	rejected
+00d90a50	4a	push 0xc	number changed by 1	rejected
+00d90a50	4c	call 0x51	call left out	rejected
+00d90a50	56	je 0x75	jump turned round	rejected
+00d90a50	5a	mov dword ptr [eax], 1	number changed by 1	rejected
+00d90a50	60	mov dword ptr [eax + 4], 0	place 4 further	rejected
+00d90a50	67	mov dword ptr [eax + 8], ecx	place 4 further	rejected
+00d90a50	6a	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00d90a50	77	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00d90a50	82	mov dword ptr [edi + 4], 0	number changed by 1	rejected
+
+00d90af0	0	mov eax, dword ptr [ecx + 0x14]	place 4 further	rejected
+
+00d90b10	3	call 8	call left out	rejected
+00d90b10	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00d90b10	d	je 0x18	jump turned round	rejected
+00d90b10	10	call 0x15	call left out	rejected
+
+00e02870	3	push 0x1c	number changed by 1	rejected
+00e02870	9	call 0xe	call left out	rejected
+00e02870	15	je 0x42	jump turned round	rejected
+00e02870	17	mov eax, dword ptr [ebx + 0x40]	place 4 further	rejected
+00e02870	1a	mov dword ptr [esi + 4], eax	place 4 further	rejected
+00e02870	22	lea ecx, [esi + 8]	place 4 further	rejected
+00e02870	2b	call 0x30	call left out	rejected
+00e02870	3a	mov dword ptr [esi + 0x14], ebx	place 4 further	rejected
+00e02870	3d	mov dword ptr [esi + 0x18], ecx	place 4 further	rejected
+00e02870	40	jmp 0x44	number changed by 1	rejected
+00e02870	48	je 0x82	jump turned round	rejected
+00e02870	4a	push 0xc	number changed by 1	rejected
+00e02870	4c	call 0x51	call left out	rejected
+00e02870	56	je 0x75	jump turned round	rejected
+00e02870	5a	mov dword ptr [eax], 1	number changed by 1	rejected
+00e02870	60	mov dword ptr [eax + 4], 0	place 4 further	rejected
+00e02870	67	mov dword ptr [eax + 8], ecx	place 4 further	rejected
+00e02870	6a	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00e02870	77	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00e02870	82	mov dword ptr [edi + 4], 0	number changed by 1	rejected
+
+00e02930	3	call 8	call left out	rejected
+00e02930	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00e02930	d	je 0x18	jump turned round	rejected
+00e02930	10	call 0x15	call left out	rejected
+
+00ea7a60	3	push 0x1c	number changed by 1	rejected
+00ea7a60	9	call 0xe	call left out	rejected
+00ea7a60	15	je 0x42	jump turned round	rejected
+00ea7a60	17	mov eax, dword ptr [ebx + 0x40]	place 4 further	rejected
+00ea7a60	1a	mov dword ptr [esi + 4], eax	place 4 further	rejected
+00ea7a60	22	lea ecx, [esi + 8]	place 4 further	rejected
+00ea7a60	2b	call 0x30	call left out	rejected
+00ea7a60	3a	mov dword ptr [esi + 0x14], ebx	place 4 further	rejected
+00ea7a60	3d	mov dword ptr [esi + 0x18], ecx	place 4 further	rejected
+00ea7a60	40	jmp 0x44	number changed by 1	rejected
+00ea7a60	48	je 0x82	jump turned round	rejected
+00ea7a60	4a	push 0xc	number changed by 1	rejected
+00ea7a60	4c	call 0x51	call left out	rejected
+00ea7a60	56	je 0x75	jump turned round	rejected
+00ea7a60	5a	mov dword ptr [eax], 1	number changed by 1	rejected
+00ea7a60	60	mov dword ptr [eax + 4], 0	place 4 further	rejected
+00ea7a60	67	mov dword ptr [eax + 8], ecx	place 4 further	rejected
+00ea7a60	6a	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00ea7a60	77	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00ea7a60	82	mov dword ptr [edi + 4], 0	number changed by 1	rejected
+
+00ea7b00	0	mov eax, dword ptr [ecx + 0x14]	place 4 further	rejected
+
+00ea7b20	3	call 8	call left out	rejected
+00ea7b20	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00ea7b20	d	je 0x18	jump turned round	rejected
+00ea7b20	10	call 0x15	call left out	rejected
+
+00ef3e20	3	push 0x1c	number changed by 1	rejected
+00ef3e20	9	call 0xe	call left out	rejected
+00ef3e20	15	je 0x42	jump turned round	rejected
+00ef3e20	17	mov eax, dword ptr [ebx + 0x40]	place 4 further	rejected
+00ef3e20	1a	mov dword ptr [esi + 4], eax	place 4 further	rejected
+00ef3e20	22	lea ecx, [esi + 8]	place 4 further	rejected
+00ef3e20	2b	call 0x30	call left out	rejected
+00ef3e20	3a	mov dword ptr [esi + 0x14], ebx	place 4 further	rejected
+00ef3e20	3d	mov dword ptr [esi + 0x18], ecx	place 4 further	rejected
+00ef3e20	40	jmp 0x44	number changed by 1	rejected
+00ef3e20	48	je 0x82	jump turned round	rejected
+00ef3e20	4a	push 0xc	number changed by 1	rejected
+00ef3e20	4c	call 0x51	call left out	rejected
+00ef3e20	56	je 0x75	jump turned round	rejected
+00ef3e20	5a	mov dword ptr [eax], 1	number changed by 1	rejected
+00ef3e20	60	mov dword ptr [eax + 4], 0	place 4 further	rejected
+00ef3e20	67	mov dword ptr [eax + 8], ecx	place 4 further	rejected
+00ef3e20	6a	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00ef3e20	77	mov dword ptr [edi + 4], eax	place 4 further	rejected
+00ef3e20	82	mov dword ptr [edi + 4], 0	number changed by 1	rejected
+
+00ef3ec0	0	mov eax, dword ptr [ecx + 0x14]	place 4 further	rejected
+
+00ef3ee0	3	call 8	call left out	rejected
+00ef3ee0	8	test byte ptr [esp + 8], 1	number changed by 1	rejected
+00ef3ee0	d	je 0x18	jump turned round	rejected
+00ef3ee0	10	call 0x15	call left out	rejected

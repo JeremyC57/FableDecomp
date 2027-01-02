@@ -1,0 +1,4 @@
+address	leaf
+009d8690	?MicroThreadReturn@MicroThread@@YIXXZ
+009d87f0	?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z
+009d8890	?MicroThreadStackSize@MicroThreadDetails@MicroThread@@UBEIXZ

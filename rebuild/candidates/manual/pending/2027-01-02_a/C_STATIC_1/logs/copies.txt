@@ -1,0 +1,21 @@
+The built objects of the rows: every function with an address, compared with Fable.exe (bytes and call targets).
+rows: 3
+rows with their function 3 0 s
+27	functions
+9	without an address	pick-any
+6	with an address	strong	equal	by another strong function
+6	without an address	static
+3	objects
+3	with an address	pick-any	differs	no
+3	with an address	strong	equal	own
+0	objects without a function
+
+Copies that are not equal (home, row, kind, state, used, by, size, hash, home, name):
+004861df	009d87f0	pick-any	differs	no		25	cb2ad6e5	004861df	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z	first byte at 0, 19 bytes differ
+004861df	009d8690	pick-any	differs	no		25	cb2ad6e5	004861df	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z	first byte at 0, 19 bytes differ
+004861df	009d8890	pick-any	differs	no		25	cb2ad6e5	004861df	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z	first byte at 0, 19 bytes differ
+
+Class tables:
+0 s ; tables by address 0 ; names without an address 0
+
+Slots that differ:

@@ -1,0 +1,29 @@
+00d906d0   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d906d0   RELOCATION_MATCH PASS   Alloc
+00d90770   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d90770   MATCH            PASS   GetParentScript
+00d90790   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d90790   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d90a50   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d90a50   RELOCATION_MATCH PASS   Alloc
+00d90af0   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d90af0   MATCH            PASS   GetParentScript
+00d90b10   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d90b10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e02870   WARN SHARED_HEADER_AVAILABLE CQ_TraderEscortScript (engine/CQ_TraderEscortScript.h)
+00e02870   RELOCATION_MATCH PASS   Alloc
+00e02930   WARN SHARED_HEADER_AVAILABLE CQ_TraderEscortScript (engine/CQ_TraderEscortScript.h)
+00e02930   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ea7a60   WARN SHARED_HEADER_AVAILABLE CV_MazeResearchScript (engine/CV_MazeResearchScript.h)
+00ea7a60   RELOCATION_MATCH PASS   Alloc
+00ea7b00   WARN SHARED_HEADER_AVAILABLE CV_MazeResearchScript (engine/CV_MazeResearchScript.h)
+00ea7b00   MATCH            PASS   GetParentScript
+00ea7b20   WARN SHARED_HEADER_AVAILABLE CV_MazeResearchScript (engine/CV_MazeResearchScript.h)
+00ea7b20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ef3e20   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00ef3e20   RELOCATION_MATCH PASS   Alloc
+00ef3ec0   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00ef3ec0   MATCH            PASS   GetParentScript
+00ef3ee0   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00ef3ee0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+strict leaf + headers: 14 / 14 MATCH or RELOCATION_MATCH with PASS

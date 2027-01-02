@@ -1,0 +1,7 @@
+009d87f0
+   PASS with object
+009d8690
+   PASS with object
+009d8890
+   PASS with object
+3 {'PASS with object': 3}

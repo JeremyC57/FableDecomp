@@ -1,0 +1,16 @@
+009d87f0
+   LINK_FAIL with object
+   009d87f0.t.obj : error LNK2019: unresolved external symbol @thread_return@0 referenced in function @sleep@0
+   009d87f0.t.obj : error LNK2019: unresolved external symbol @stack_size@4 referenced in function @sleep@0
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\bt1h\tw21165\009d87f0.exe : fatal error LNK1120: 2 unresolved externals
+009d8690
+   LINK_FAIL with object
+   009d8690.t.obj : error LNK2019: unresolved external symbol @stack_size@4 referenced in function @sleep@0
+   009d8690.t.obj : error LNK2019: unresolved external symbol @switch_to@4 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\bt1h\tw21165\009d8690.exe : fatal error LNK1120: 2 unresolved externals
+009d8890
+   LINK_FAIL with object
+   009d8890.t.obj : error LNK2019: unresolved external symbol @thread_return@0 referenced in function @sleep@0
+   009d8890.t.obj : error LNK2019: unresolved external symbol @switch_to@4 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\bt1h\tw21165\009d8890.exe : fatal error LNK1120: 2 unresolved externals
+3 {'LINK_FAIL with object': 3}
