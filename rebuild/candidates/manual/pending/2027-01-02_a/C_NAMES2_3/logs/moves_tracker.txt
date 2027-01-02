@@ -1,9 +1,0 @@
-0041c7e0	standin	agree_std
-0092b230	standin	agree_descriptive
-0092b240	standin	agree_descriptive
-0092b250	standin	agree_descriptive
-0092b260	standin	agree_descriptive
-0092b270	standin	agree_descriptive
-0092b290	standin	agree_descriptive
-0092b2b0	standin	agree_pdb
-00ad01f0	standin	agree_descriptive
