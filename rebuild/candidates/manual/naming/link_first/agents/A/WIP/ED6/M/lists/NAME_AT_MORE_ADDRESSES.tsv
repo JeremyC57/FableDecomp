@@ -1,0 +1,4 @@
+objects_that_refer_to_it	kinds_of_code	addresses	who_defines_it	name
+5	2	004cf810 00527910 00882bc0 | 009aa780	009aa780:009aa780 009ac4d0:009aa780	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@Z
+4	2	008d58d0 | 008d5aa0	008d5aa0:008d5aa0	?PerformAction@CCreatureAction_FireMissileWeapon@@UAEXXZ
+2	2	0040126c | 00401284		_exit

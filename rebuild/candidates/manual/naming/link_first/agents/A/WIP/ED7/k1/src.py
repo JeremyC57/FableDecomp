@@ -21,7 +21,7 @@ def ip(a,t,plain,size=''):
     return head('CIntelligentPointer<%s>::CIntelligentPointer(CIntelligentPointer<%s>&) -- the constructor from a pointer that is not const: base constructor, own vtable, then the item of the source'%(t,t),a,37,'thiscall, returns this, `ret 4`',
     '''// Name: Ego_r.pdb and FableWin.pdb have this template constructor beside the copy constructor. Both give the same bytes; the copy constructor is 0x%s, which has callers.
 //   It was named as the copy constructor before.
-'''%plain+('//   Its object is optimised for size, as the deleting destructor of the class 0x004D6931 that it also holds; the constructor has the same bytes either way.\n' if size else ''))+size+d('CINTELLIGENTPOINTER CINTELLIGENTPOINTER_CONVERT_MUTABLE CINTELLIGENTPOINTER_POINTEE_OPAQUE')+'#include "engine/CIntelligentPointer.h"\nclass %s;\ntemplate CIntelligentPointer<%s>::CIntelligentPointer(CIntelligentPointer<%s>&);\n'%(t,t,t)
+'''%plain+('//   The pointer-owner switch gives the copy of the deleting destructor the size code of 0x004D6931; the constructor itself is speed code, aligned to 16.\n' if size else ''))+d('CINTELLIGENTPOINTER CINTELLIGENTPOINTER_CONVERT_MUTABLE CINTELLIGENTPOINTER_POINTEE_OPAQUE'+size)+'#include "engine/CIntelligentPointer.h"\nclass %s;\ntemplate CIntelligentPointer<%s>::CIntelligentPointer(CIntelligentPointer<%s>&);\n'%(t,t,t)
 def texts(src):
     T={}
     T['0041c090']='''// CGraphicFrameData::Release() -- drop one reference; on the last one destroy the frame data (Uninitialise when initialised, release the counted texture) and free it
@@ -72,7 +72,7 @@ bool CGraphicInfo::GetFrame(CGraphicFrame& frame, unsigned long frame_index, uns
     T['0042fc66']=reset('0042fc66','CFrontEndDef','new_frontend_game_component.obj',I+'#include "engine/CDefPointer.h"\n#include "engine/CFrontEndDef.h"\n')
     T['00655230']=reset('00655230','CMeleeCombatAbilityDef','player_gui_draw_modules.obj',d('CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27')+I+'#include "engine/CDefPointer.h"\n#include "engine/CMeleeCombatAbilityDef.h"\n')
     T['00cd23da']=reset('00cd23da','CScriptDef','dene_scripting_tools.obj',d('CPARENTDEFCLASSBASE')+'#define FABLE_PDCB_TYPED_MEMBERS\n#define FABLE_STLPORT_HTTP\n'+I+'#include "engine/CVectorMap.h"\n#include "engine/CDefPointer.h"\n#include "engine/CScriptDef.h"\n')
-    T['006a2ba0']=ip('006a2ba0','CThing','004A9730'); T['006d4d10']=ip('006d4d10','CThingAICreature','0050F410','#pragma optimize("s", on)\n')
+    T['006a2ba0']=ip('006a2ba0','CThing','004A9730'); T['006d4d10']=ip('006d4d10','CThingAICreature','0050F410',' TRESPASSER_CREATURE_POINTER_OWNER_PASS32')
     T['00a2d050']=head('CMeshBankStateBlock::CAnimationStateBlock::CAnimationStateBlock() -- the empty set of excluded bones','00a2d050',54,'thiscall, returns this',
       '''// Name: FableWin.pdb, written by the compiler there and here. The one member is std::set<CCharString> ExcludedBones, so the bytes are those of the constructor of that set 0x004AD460,
 //   whose name this address had before. The destructor of the block is 0x00A2D090. Callee: malloc 0x00BFEA0E.

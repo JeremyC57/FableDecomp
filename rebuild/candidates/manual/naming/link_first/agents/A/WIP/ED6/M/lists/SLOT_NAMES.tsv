@@ -1,0 +1,153 @@
+address	kind	name_at_the_address	name_in_our_slots	rows
+00401650	two different member names	?IsIOFinished@CAFile@@UBE_NXZ	?IsIOFinished@CDiskFileWin32@@UBE_NXZ	0055cfb0
+00401660	two different member names	?GetAlignment@CAFile@@UBEJXZ	?GetAlignment@CDiskFileWin32@@UBEJXZ	0055cfb0
+00412c10	two different member names	?Resize@?$CPersistContext_TransferableVector@VCActionInputControl@@@@QAEXJ@Z	?Resize@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXJ@Z	00412db0
+00418ef7	two different member names	?Write@CBinaryFileDataWriter@@UAE_NPBXK@Z	?Write@CBinaryFileDataWriter@@UAEXPBXJ@Z	00418c3b
+0041c88f	ours is a slot number (vNN)	??_GCActionParam@NUISystem@@UAEPAXI@Z	?v00@CActionParam@NUISystem@@UAEXXZ	00555eb0
+0041c9c0	two different member names	??_GCSurface@@UAEPAXI@Z	?VTableAnchor@CSurface@@UAEXXZ ; ?v00@CSurface@@UAEXXZ	0066ccf0 009fbd00 00a10dc0
+0042d930	two different member names	?Delete@CIVCountedPointeeBase@@UBEXXZ	?Delete@CIVCountedPointeeBase@@UAEXXZ ; ?DeleteThis@CIVCountedPointeeBase@@UAEXXZ ; ?OnLastReference@CIVCountedPointeeBase@@UAEXXZ	00a3d330 00abefa0 00ac6210 00b9c660 00bc5f50
+004664e0	two different member names	??_GCIVCountedPointeeBase@@UAEPAXI@Z	?Destroy@CIVCountedPointeeBase@@UAEXH@Z	00a3d330
+0047cebd	ours is a slot number (vNN)	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	?v00@CActionParamSLONG@NUISystem@@UAEXXZ	00555eb0
+0048a4f0	ours is a slot number (vNN)	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@$$CBVCThing@@@@UAEXXZ	0048a400 0056c860 00654d58 0091f990
+004aa890	ours is a slot number (vNN)	?IsDead@CScriptThing@@UBE_NXZ	?v76@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aa8a0	two different member names	?IsEqualTo@CScriptThing@@MBE_NABV1@@Z	?IsSameThing@CScriptThing@@UBE_NPBV1@@Z	0089a510 0089a880
+004aa8b0	ours is a slot number (vNN)	?GetName@CScriptThing@@UBEABVCCharString@@XZ	?v01@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aa8d0	ours is a slot number (vNN)	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	?v02@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aa900	ours is a slot number (vNN)	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	?v03@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aa930	ours is a slot number (vNN)	?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z	?v04@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aa940	ours is a slot number (vNN)	?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ	?v05@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aa9a0	ours is a slot number (vNN)	?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ	?v07@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aa9e0	ours is a slot number (vNN)	?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ	?v08@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaa10	ours is a slot number (vNN)	?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ	?v09@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaa40	ours is a slot number (vNN)	?GetAngleXY@CScriptThing@@UBEMXZ	?v10@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaa60	ours is a slot number (vNN)	?GetPThing@CScriptThing@@UBEPAVCThing@@XZ	?v11@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaa70	ours is a slot number (vNN)	?GetPThingUniqueID@CScriptThing@@UBE_KXZ	?v12@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaa90	ours is a slot number (vNN)	?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ	?v13@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaaa0	ours is a slot number (vNN)	?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ	?v14@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaab0	ours is a slot number (vNN)	?IsSneaking@CScriptThing@@UBE_NXZ	?v15@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaac0	ours is a slot number (vNN)	?IsAwareOfHero@CScriptThing@@UBE_NXZ	?v16@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaad0	ours is a slot number (vNN)	?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v17@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaaf0	ours is a slot number (vNN)	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v18@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aab10	ours is a slot number (vNN)	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v20@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aab30	ours is a slot number (vNN)	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v21@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aab50	ours is a slot number (vNN)	?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z	?v22@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aab70	ours is a slot number (vNN)	?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z	?v23@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aab90	ours is a slot number (vNN)	?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z	?v24@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aabb0	ours is a slot number (vNN)	?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z	?v25@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aabd0	ours is a slot number (vNN)	?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v27@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aabf0	ours is a slot number (vNN)	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z	?v29@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aac10	ours is a slot number (vNN)	?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ	?v31@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aac20	ours is a slot number (vNN)	?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v32@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aac40	ours is a slot number (vNN)	?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z	?v34@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aac60	ours is a slot number (vNN)	?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z	?v35@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aac80	ours is a slot number (vNN)	?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ	?v36@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaca0	ours is a slot number (vNN)	?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z	?v37@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aacc0	ours is a slot number (vNN)	?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ	?v38@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aace0	ours is a slot number (vNN)	?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ	?v39@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aad00	ours is a slot number (vNN)	?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ	?v40@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aad20	ours is a slot number (vNN)	?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z	?v41@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aad40	ours is a slot number (vNN)	?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?v42@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aad60	ours is a slot number (vNN)	?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?v43@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aad80	ours is a slot number (vNN)	?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?v44@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aada0	ours is a slot number (vNN)	?MsgOpenedChest@CScriptThing@@UBE_NXZ	?v45@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aadc0	ours is a slot number (vNN)	?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ	?v46@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aade0	ours is a slot number (vNN)	?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ	?v47@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aae00	ours is a slot number (vNN)	?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ	?v48@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aae20	ours is a slot number (vNN)	?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ	?v49@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aae40	ours is a slot number (vNN)	?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ	?v50@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aae60	ours is a slot number (vNN)	?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ	?v51@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aae80	ours is a slot number (vNN)	?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ	?v52@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaea0	ours is a slot number (vNN)	?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ	?v53@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaec0	ours is a slot number (vNN)	?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ	?v54@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaee0	ours is a slot number (vNN)	?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z	?v55@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaf00	ours is a slot number (vNN)	?MsgPerformedFlourish@CScriptThing@@UBE_NXZ	?v56@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaf20	ours is a slot number (vNN)	?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ	?v57@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaf40	ours is a slot number (vNN)	?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z	?v58@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaf60	ours is a slot number (vNN)	?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z	?v59@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aaf80	ours is a slot number (vNN)	?MsgIsKicked@CScriptThing@@UBE_NXZ	?v60@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aafa0	ours is a slot number (vNN)	?IsUnconscious@CScriptThing@@UBE_NXZ	?v61@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aafc0	ours is a slot number (vNN)	?IsUsable@CScriptThing@@UBE_NXZ	?v62@CScriptThing@@UBEXXZ	0089a510 0089a880
+004aafe0	ours is a slot number (vNN)	?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v63@CScriptThing@@UBEXXZ	0089a510 0089a880
+004ab000	ours is a slot number (vNN)	?IsOpenDoor@CScriptThing@@UBE_NXZ	?v64@CScriptThing@@UBEXXZ	0089a510 0089a880
+004ab020	ours is a slot number (vNN)	?IsSummonedCreature@CScriptThing@@UBE_NXZ	?v65@CScriptThing@@UBEXXZ	0089a510 0089a880
+004ab040	ours is a slot number (vNN)	?SetAsUsable@CScriptThing@@UAEX_N@Z	?v66@CScriptThing@@UBEXXZ	0089a510 0089a880
+004ab060	ours is a slot number (vNN)	?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z	?v67@CScriptThing@@UBEXXZ	0089a510 0089a880
+004ab080	ours is a slot number (vNN)	?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ	?v68@CScriptThing@@UBEXXZ	0089a510 0089a880
+004ab0a0	ours is a slot number (vNN)	?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z	?v69@CScriptThing@@UBEXXZ	0089a510 0089a880
+004ab0c0	ours is a slot number (vNN)	?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z	?v70@CScriptThing@@UBEXXZ	0089a510 0089a880
+004ab0e0	ours is a slot number (vNN)	?UpdateThingAttachment@CScriptThing@@UAEXXZ	?v71@CScriptThing@@UBEXXZ	0089a510 0089a880
+004ab0f0	ours is a slot number (vNN)	?IncrementScriptCounter@CScriptThing@@UAEXXZ	?v72@CScriptThing@@UBEXXZ	0089a510 0089a880
+004ab100	ours is a slot number (vNN)	?DecrementScriptCounter@CScriptThing@@UAEXXZ	?v73@CScriptThing@@UBEXXZ	0089a510 0089a880
+004ab110	ours is a slot number (vNN)	?GetScriptCounter@CScriptThing@@UAEJXZ	?v74@CScriptThing@@UBEXXZ	0089a510 0089a880
+004ab130	ours is a slot number (vNN)	?IsAlive@CScriptThing@@UBE_NXZ	?v75@CScriptThing@@UBEXXZ	0089a510 0089a880
+004ab150	ours is a slot number (vNN)	?IsNull@CScriptThing@@UBE_NXZ	?v77@CScriptThing@@UBEXXZ	0089a510 0089a880
+004abe60	ours is a slot number (vNN)	?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ	?v19@CScriptThing@@UBEXXZ	0089a510 0089a880
+004abec0	ours is a slot number (vNN)	?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ	?v26@CScriptThing@@UBEXXZ	0089a510 0089a880
+004abf00	ours is a slot number (vNN)	?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ	?v28@CScriptThing@@UBEXXZ	0089a510 0089a880
+004abf40	ours is a slot number (vNN)	?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ	?v30@CScriptThing@@UBEXXZ	0089a510 0089a880
+004abf80	ours is a slot number (vNN)	?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ	?v33@CScriptThing@@UBEXXZ	0089a510 0089a880
+004d6931	ours is a slot number (vNN)	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@VCThingAICreature@@@@UAEXXZ	004d67e3 0050f3f0 0050f410 005151d0
+004d87fc	landed name is a made-up free function	?CTCMoneyReceiver_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCMoneyReceiver@@UAEPAXI@Z	004d49dd
+004de912	landed name is a made-up free function	?CFishingDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CFishingDef@@UAEKXZ	004de8f5 004e0db9
+004e28b6	landed name is a made-up free function	?CSkeletalMorphDef_Copy@@YIXPAVCSkeletalMorphDef@@PAXPBD@Z	?Copy@CSkeletalMorphDef@@UAEXPBVCDefClassBase@@@Z	004e2895 004e3dd9
+004e3e69	landed name is a made-up free function	?CReplaceableMeshDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CReplaceableMeshDef@@UAEKXZ	004e3e4c 004e60d8
+0054bbb0	landed Leaf shortened	GetValueFromProfile	?GetValueFromProfile@CSlider@NUISystem@@MAEXXZ	0054b360 0054c050
+0065e17c	ours is a slot number (vNN)	??_G?$CIntelligentPointer@VCThingTrackNode@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@VCThingTrackNode@@@@UAEXXZ	0065e15d 0065e65f
+00668c50	ours is a slot number (vNN)	??_G?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEXXZ	00668c30 007de1b0 00982080
+0066c0e0	ours is a slot number (vNN)	??_G?$CIntelligentPointer@VCThingSoundEmitter@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@VCThingSoundEmitter@@@@UAEXXZ	0066c0c0
+0069baf0	ours is a slot number (vNN)	??_G?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEXXZ	0069b960 0069c450
+006c4430	landed name is a made-up free function	?CTCFadeOutAndIn_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCFadeOutAndIn@@UAEPAXI@Z	006c3c30
+00778860	landed name is a made-up free function	?CTCTimeAppearanceFade_scalar_deleting_destructor@@YIPAXPAUCTCTimeAppearanceFade@@HI@Z	??_ECTCTimeAppearanceFade@@UAEPAXI@Z	007785e0
+00787a40	landed name is a made-up free function	?CTCBob_scalar_deleting_destructor@@YIPAXPAVCTCBob@@HI@Z	??_ECTCBob@@UAEPAXI@Z	00787750
+007894b7	landed name is a made-up free function	?CTCTrapBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCTrapBase@@UAEPAXI@Z	0078918d
+007894d3	landed name is a made-up free function	?CTCMeleeTrap_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCMeleeTrap@@UAEPAXI@Z	00787dbc
+007ada80	landed name is a made-up free function	?CTCAIScratchpad_scalar_deleting_destructor@@YIPAXPAVCTCAIScratchpad@@HI@Z	??_ECTCAIScratchpad@@UAEPAXI@Z	007abb80 007adaa0
+007af870	landed name is a made-up free function	?CTCRockTrollShield_scalar_deleting_destructor@@YIPAXPAUCTCRockTrollShield@@HI@Z	??_ECTCRockTrollShield@@UAEPAXI@Z	007aee10
+007bad00	landed name is a made-up free function	?CTCTavern_scalar_deleting_destructor@@YIPAXPAVCTCTavern@@HI@Z	??_ECTCTavern@@UAEPAXI@Z	007babc0
+007c9eb0	landed name is a made-up free function	?CTCCreatureGeneratorCreator_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCCreatureGeneratorCreator@@UAEPAXI@Z	007c9720
+007cf390	two different member names	?ScalarDeletingDestructor@CTCCreatureTintEffect@@QAEPAXI@Z	??_ECTCCreatureTintEffect@@UAEPAXI@Z	007cf0b0 007cf110
+007df2e0	landed name is a made-up free function	?CTCWallMount_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCWallMount@@UAEPAXI@Z	007de4a0
+007e1180	landed name is a made-up free function	?CTCAICreatureWillPowerIndicator_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCAICreatureWillPowerIndicator@@UAEPAXI@Z	007e0e30
+007e1c30	landed name is a made-up free function	?CTCInfoDisplay_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCInfoDisplay@@UAEPAXI@Z	007e1ac0
+007e25c0	landed name is a made-up free function	?CTCDiggingSpot_scalar_deleting_destructor@@YIPAXPAVCTCDiggingSpot@@HI@Z	??_ECTCDiggingSpot@@UAEPAXI@Z	007e2500
+007e2710	landed name is a made-up free function	?CTCElectrocuteOnTouch_scalar_deleting_destructor@@YIPAXPAVCTCElectrocuteOnTouch@@HI@Z	??_ECTCElectrocuteOnTouch@@UAEPAXI@Z	007e25e0
+007e37a0	landed name is a made-up free function	?CTCAtmosPlayer_scalar_deleting_destructor@@YIPAXPAUCTCAtmosPlayer@@HI@Z	??_ECTCAtmosPlayer@@UAEPAXI@Z	007e35a0
+007e72c0	two different member names	?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ	?Validate@CScriptGameResourceObjectScriptedThingBase@@UBEXXZ	00d2c530
+007e7eb0	landed name is a made-up free function	?CTCFireheartMinigame_scalar_deleting_destructor@@YIPAXPAVCTCFireheartMinigame@@HI@Z	??_ECTCFireheartMinigame@@UAEPAXI@Z	007e7640
+007e8350	landed name is a made-up free function	?CMessageOnSetThingOwner_scalar_deleting_destructor@@YIPAXPAUCMessageOnSetThingOwner@@HI@Z	??_ECMessageOnSetThingOwner@NTCMessages@@UAEPAXI@Z	007e8310 007e8590
+008bdfc0	landed name is a made-up free function	?CCreatureAction_CastWillRaiseDeadSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastWillRaiseDeadSpell@@HI@Z	??_ECCreatureAction_CastWillRaiseDeadSpell@@UAEPAXI@Z	008be790
+00923b90	landed name is a made-up free function	?CCreatureAction_AddFoodToTable_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_AddFoodToTable@@HI@Z	??_ECCreatureAction_AddFoodToTable@@UAEPAXI@Z	00922f50 00923be0
+0094b380	landed name is a made-up free function	?CCreatureAction_PutDownTankard_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PutDownTankard@@HI@Z	??_ECCreatureAction_PutDownTankard@@UAEPAXI@Z	00947be0 0094b6d0
+0096d4b0	landed name is a made-up free function	?CCreatureAction_StopEatingAtTable_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_StopEatingAtTable@@HI@Z	??_ECCreatureAction_StopEatingAtTable@@UAEPAXI@Z	0096c820 0096d500
+009f0040	ours is a slot number (vNN)	??_GCConsole@@UAEPAXI@Z	?v00@CConsole@@UAEXXZ	009ecd80
+009f1540	landed name is a made-up free function	?CCodeSectionManager_ScalarDeletingDestructor@@YIPAXPAVCCodeSectionManager@@HI@Z	??_ECCodeSectionManager@@UAEPAXI@Z	009f0320
+009fbd00	two different member names	??_GCRenderTarget	?VTableAnchor@CRenderTarget@@UAEXXZ	00a10dc0
+00a3d440	two different member names	??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z	?Destroy@CSharedData@C3DAnimationBlendState@@UAEXH@Z	00a3d330
+00a51d90	ours is a slot number (vNN)	??_G?$CIntelligentPointer@VC3DAnimation2@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@VC3DAnimation2@@@@UAEXXZ	00a51d60 00a53080
+00a98980	ours is a slot number (vNN)	??_GCTemporaryBuffer@@UAEPAXI@Z	?v00@CTemporaryBuffer@@UAEXXZ	00a98860
+00aa8d10	two different member names	??_GCChunkedFileLoader@@UAEPAXI@Z	?VSlot0@CChunkedFileLoader@@UAEXXZ	00aa7510
+00aab110	landed name is a made-up free function	?C3DMeshFileHelpersChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileHelpersChunk@@HI@Z	??_EC3DMeshFileHelpersChunk@@UAEPAXI@Z	00aa9650 00aa9670
+00aaee70	landed name is a made-up free function	?C3DAnimFileHelpersChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileHelpersChunk@@HI@Z	??_EC3DAnimFileHelpersChunk@@UAEPAXI@Z	00aae090 00aae0b0
+00aaeeb0	landed name is a made-up free function	?C3DAnimFileMovementVectorChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileMovementVectorChunk@@HI@Z	??_EC3DAnimFileMovementVectorChunk@@UAEPAXI@Z	00aae2a0 00aae400
+00aaeed0	landed name is a made-up free function	?C3DAnimFileTimingEventChunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_EC3DAnimFileTimingEventChunk@@UAEPAXI@Z	00aae170 00aae250
+00ab0a10	landed name is a made-up free function	?C3DAnimFileObjectChunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_EC3DAnimFileObjectChunk@@UAEPAXI@Z	00ab0020 00ab00c0
+00ac1900	landed name is a made-up free function	?C3DMeshFileMaterialListChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileMaterialListChunk@@HI@Z	??_EC3DMeshFileMaterialListChunk@@UAEPAXI@Z	00abfb90 00abfbb0
+00b23990	landed name is a made-up free function	?CEngine_Release@@YIXPAUCEngine_Deletable@@@Z	?Release@CEngine@@UAEXXZ	00b260b0 00b261d0
+00b23d80	landed name is a made-up free function	?CEngine_StartStaticMapUpdatePass@@YGXHHHH@Z	?StartStaticMapUpdatePass@CEngine@@UAEXABVCWideString@@JABVCStaticMapGenerationVisibiilityInfo@@ABV?$CArray@VCCharString@@@@@Z	00b260b0 00b261d0
+00b49a70	two different member names	?Delete@CManagerShadowedSpotLight@CEngineLightingManager@@UAEXXZ	?Render@CManagerShadowedSpotLight@CEngineLightingManager@@UAEXXZ	00b493c0
+00bba240	landed name is a made-up free function	?CEngineInternalPrimitiveParticleDecalGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveParticleDecalGroup@@HI@Z	??_ECEngineInternalPrimitiveParticleDecalGroup@@UAEPAXI@Z	00bb8690 00bba1e0
+00bca100	two different member names	?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ	?GetTotalBytesAllocated@CEngineVertexBufferPool@@UBEJXZ	00bca4d0
+00c1dd70	two different member names	?Pop@?$PKCOneShotQueue@USFileReply@@@@UAEPAUSFileReply@@PAU2@@Z	?Pop@?$PKCOneShotQueue@USFileReply@@@@UAEXPAUSFileReply@@@Z	00c1dd50
+00c1de50	two different member names	?Push@?$PKCOneShotQueue@USFileReply@@@@UAEXPBUSFileReply@@@Z	?Push@?$PKCOneShotQueue@USFileReply@@@@UAEJPBUSFileReply@@@Z	00c1dd50
+00c29d00	two different member names	?VisitOne@CGroup@NUnprovenLibraryCallbacks@@UAEXPAX@Z	?EventStop@CSoundEventGroup@@UAEXPAUCSoundEventManager@@@Z	00c29eb0 00c29f50
+00c29d60	two different member names	?VisitThree@CGroup@NUnprovenLibraryCallbacks@@UAEXPAX0@Z	?SetUserPitch@CSoundEventGroup@@UAEXPAUCSoundEventManager@@M@Z	00c29eb0 00c29f50
+00c29d90	two different member names	?VisitFour@CGroup@NUnprovenLibraryCallbacks@@UAEXPAX@Z	?EventRelease@CSoundEventGroup@@UAEXPAUCSoundEventManager@@@Z	00c29eb0 00c29f50
+00ca61a0	landed Leaf shortened		?QueryInterface@CBaseInputPin@@WIM@AGJABU_GUID@@PAPAX@Z	00ca4f40
+00ca61b0	landed Leaf shortened		?AddRef@CBaseInputPin@@WIM@AGKXZ	00ca4f40
+00ca61c0	landed Leaf shortened		?Release@CBaseInputPin@@WIM@AGKXZ	00ca4f40
+00ca7d60	landed Leaf shortened		?NonDelegatingAddRef@CBasePin@@UAGKXZ	00ca4f40 00ca9690 00cab770 00cac300
+00caa750	landed Leaf shortened		?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z	00ca9690 00cab770 00cac300
+00caa760	landed Leaf shortened		?AddRef@CDynamicOutputPin@@WJE@AGKXZ	00ca9690 00cab770 00cac300
+00cafd60	landed Leaf shortened		??_ECRendererPosPassThru@@W7AEPAXI@Z	00cafce0
+00d0ee40	two different member names	?OnPersist@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@EAEXAAVCPersistContext@@@Z	?OnPersist@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@UAEXAAVCPersistContext@@@Z	00d0c2c0
+00df9710	landed Leaf shortened	Main	?Main@CIsAGuard@CQ_TraderConflictEvilScript@NScript@@EAEXXZ	00df9640 00df96e0 00df96f0

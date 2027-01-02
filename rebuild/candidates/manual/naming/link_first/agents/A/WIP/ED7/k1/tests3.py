@@ -27,12 +27,12 @@ static unsigned long __fastcall StubWidth(void* self, int, unsigned long graphic
 static unsigned long __fastcall StubHeight(void* self, int, unsigned long graphic, unsigned long frame) { Logn(self == g_bank ? "height " : "height-wrong ", graphic, frame); return g_height; }
 static void __fastcall StubDestroy(void* data) { Log(data == g_bank ? "destroy-bank " : data == &g_texture ? "destroy-texture " : "destroy-wrong "); }
 void* __cdecl operator new(unsigned int size) { Log(size == 0x44 ? "new " : "new-wrong "); return &g_new; }
-void __cdecl operator delete(void* p) { Log(p == &g_data ? "free-data " : p == &g_block ? "free-block " : p == &g_textureBlock ? "free-texture-block " : "free-wrong "); }
+void __cdecl operator delete(void* p) { Log(p == &g_data ? g_data.Texture || g_data.Info ? "free-data-wrong " : "free-data " : p == &g_block ? "free-block " : p == &g_textureBlock ? "free-texture-block " : "free-wrong "); }
 extern "C" Manager* __fastcall StubInstance() { return &g_manager; }
 extern "C" void __fastcall StubLoadInfo(InfoFrame* f, int, unsigned long level, unsigned long flags) { Logn(f == &g_frames[0] ? "ask " : "ask-wrong ", level, flags); }
 extern "C" void __fastcall StubLoad(Loaded* d, int, unsigned long level, unsigned long flags) { Logn(d == &g_old ? "load-old " : d == &g_new ? "load-new " : "load-wrong ", level, flags); }
 extern "C" void* __fastcall StubMake(Loaded* d, int, const void* info) { Log(info == &g_frames[0] ? "make " : "make-wrong "); return d; }
-extern "C" bool __fastcall StubForced(InfoFrame* f, int, unsigned long flags) { Logn(f == &g_frames[0] ? "forced " : "forced-wrong ", 0, flags); if (g_forced == 1) f->Data->Frame = &g_data; return g_forced != 0; }
+extern "C" bool __fastcall StubForced(InfoFrame* f, int, unsigned long flags) { Logn(f == &g_frames[0] ? "forced " : "forced-wrong ", 0, flags); if (g_forced & 1) f->Data->Frame = &g_data; return g_forced == 1 || g_forced == 2; }   // 3: a frame, but the load says no
 extern "C" void __fastcall StubUninitialise(FrameData* d) { Log(d == &g_data ? "uninitialise " : "uninitialise-wrong "); }
 static const char* Who(Resource* r) { return r == &g_texture ? "texture " : r == &g_old.Base ? "old " : "wrong "; }
 extern "C" void __fastcall StubRemove(Resource* r) { Log("remove-"); Log(Who(r)); }
@@ -80,10 +80,10 @@ static void Run(const State& s)
 int main()
 {
     int n = 0; static const int levels[3] = { -1, 0, 2 }; State s;
-    for (s.held = 0; s.held < 3; s.held += 2) for (s.states = 0; s.states < 3; ++s.states) for (s.index = 0; s.index < 3; s.index += 2) for (s.loaded = 0; s.loaded < 3; ++s.loaded) for (s.forced = 0; s.forced < 3; ++s.forced) for (s.block = 0; s.block < 3; ++s.block) for (int k = 0; k < 36; ++k, ++n) {
+    for (s.held = 0; s.held < 3; s.held += 2) for (s.states = 0; s.states < 3; ++s.states) for (s.index = 0; s.index < 3; s.index += 2) for (s.loaded = 0; s.loaded < 3; ++s.loaded) for (s.forced = 0; s.forced < 4; ++s.forced) for (s.block = 0; s.block < 3; ++s.block) for (int k = 0; k < 36; ++k, ++n) {
         s.texture = k % 4; s.resource = k / 4 % 3; s.current = levels[k / 12]; s.touched = levels[(k + n / 36) % 3]; s.counted = (k + n / 108) % 2; g_width = n % 5 ? 23 : 3000000000ul; g_height = n % 7 ? 45 : 4000000000ul; Run(s);
     }
-    if (n != 2 * 3 * 2 * 3 * 3 * 3 * 36) { ++g_fails; printf("number of cases %d\\n", n); }
+    if (n != 2 * 3 * 2 * 3 * 4 * 3 * 36) { ++g_fails; printf("number of cases %d\\n", n); }
 '''+end('0041ac20')
 CB=top('00cbeeb0','ResetGlobalScriptDef','''Expected from the code of Fable.exe: the definition held by the global pointer loses one reference; at zero its slot 1 runs (Delete), while the pointer still stands. Then the pointer is 0.
 Without a definition nothing happens.''')+'''#include <cstdio>
@@ -93,11 +93,11 @@ static Def g_def; extern "C" Def* g_pointers[3]; Def* g_pointers[3]; static int 
 '''+alt('?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A','_g_pointers')+'''static void __fastcall Wrong(Def*) { g_bad = true; }
 static void __fastcall Delete(Def* d) { ++g_deleted; if (d != &g_def || d->Count != 0 || g_pointers[0] != &g_def) g_bad = true; }
 static void* g_table[4] = { (void*)Wrong, (void*)Delete, (void*)Wrong, (void*)Wrong };
-extern "C" void __fastcall Function();
-'''+alt('@Function@0','?ResetGlobalScriptDef@@YIXXZ')+'''static void Run(const char* what, Def* held, unsigned long count, unsigned long left, int deleted)
+extern "C" void __fastcall Function(int, int);   // the two registers hold something else than the definition
+'''+alt('@Function@8','?ResetGlobalScriptDef@@YIXXZ')+'''static void Run(const char* what, Def* held, unsigned long count, unsigned long left, int deleted)
 {
     g_def.Table = g_table; g_def.Count = count; g_def.Tail = 0x5A; g_pointers[0] = held; g_pointers[1] = g_pointers[2] = &g_def; g_deleted = 0; g_bad = false;
-    char* level = (char*)_alloca(16); Function(); if (level - (char*)_alloca(16) != 16) g_bad = true;
+    char* level = (char*)_alloca(16); Function(77, 77); if (level - (char*)_alloca(16) != 16) g_bad = true;
     if (g_bad || g_deleted != deleted || g_pointers[0] != 0 || g_pointers[1] != &g_def || g_def.Count != left || g_def.Tail != 0x5A || g_def.Table != g_table) { ++g_fails; printf("%s: count %lu, deleted %d\\n", what, g_def.Count, g_deleted); }
 }
 int main()
@@ -114,6 +114,7 @@ def shutdown(W):
     c='@CNewFrontendGameComponent@@'
     r('static char g_log[512];','// `#define private public` changes the letter for the access in the symbols; these lines join them to the ones of the row.\n'+alt('?Shutdown'+c+'QAEXXZ','?Shutdown'+c+'AAEXXZ')+''.join(alt('?%s'%n+c+'AAEXXZ','?%s'%n+c+'QAEXXZ') for n in('CleanUpInterfaces','ReleaseXMVCode'))+alt('?m_pNewFrontendGameComponent'+c+'0PAV1@A','?m_pNewFrontendGameComponent'+c+'2PAV1@A')+'static char g_log[512];')
     r('Log(CNewFrontendGameComponent::Get() ? "SceneBAD" : "Scene")','Log(this != g_comp || CNewFrontendGameComponent::Get() ? "SceneBAD" : "Scene")'); r('{ Log("XMV"); }','{ Log(this == g_comp ? "XMV" : "XMVBAD"); }')
+    r('static int g_fails = 0;\n','static int g_fails = 0, g_returned = 0;\n#include <setjmp.h>\nstatic void Check(bool ok, const char* what);\nstatic void CallShutdown()   // the registers that a function has to leave as they were: the first five words of the buffer are ebp, ebx, edi, esi, esp\n{\n    jmp_buf before, after; setjmp(before); g_comp->Shutdown(); setjmp(after); Check(memcmp(before, after, 5 * sizeof before[0]) == 0, "registers of the caller"); ++g_returned;\n}\n'); assert t.count('        g_comp->Shutdown();')==3; t=t.replace('        g_comp->Shutdown();','        CallShutdown();'); r('    printf(g_fails ?','    Check(g_returned == 3, "every call came back");\n    printf(g_fails ?')
     r('struct TestDef : CDefPointeeBase {\n    void Delete() const { Log("DefDelete"); }\n};','struct TestDef : CDefPointeeBase {\n    void Delete() const { Log(g_comp->m_pFrontEndDef.Object == this && IVRefCount == 0 ? "DefDelete" : "DefDeleteBAD"); }   // before the pointer is cleared\n};')
     return t
 def tests3(W): return {'0041ac20':SPRITE,'0042ebb6':shutdown(W),'00cbeeb0':CB}

@@ -1,0 +1,75 @@
+state_of_the_table_the_link_takes	table	first_object	objects	right	faulty_objects	name
+faulty	01264974	006faa90	1	0	006faa90	??_7CManager@NAnimationEvents@@6B@
+name only	0122e010	00412db0	1	0	-	??_7?$CPersistContext_TransferableVector@VCActionInputControl@@@@6B@
+name only	0122ed7c	00418c3b	1	0	-	??_7CBinaryFileDataWriter@@6B@
+name only	01237f1c	0048a400	322	318	-	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+name only	0123c1c4	004d49dd	1	0	-	??_7CTCMoneyReceiver@@6B@
+name only	0123e7e0	004d67e3	89	85	-	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@
+name only	012418c4	004de8f5	2	0	-	??_7CFishingDef@@6B@
+name only	012429ec	004e2895	2	0	-	??_7CSkeletalMorphDef@@6B@
+name only	012430bc	004e3e4c	2	0	-	??_7CReplaceableMeshDef@@6B@
+name only	01248d04	0054b360	2	0	-	??_7CSlider@NUISystem@@6BCUIInterface@1@@
+name only	0125a89c	0065e15d	3	1	-	??_7?$CIntelligentPointer@VCThingTrackNode@@@@6B@
+name only	0125aaec	00668c30	17	14	-	??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@
+name only	0125da0c	006c3c30	1	0	-	??_7CTCFadeOutAndIn@@6B@
+name only	0126aa64	007785e0	1	0	-	??_7CTCTimeAppearanceFade@@6B@
+name only	0126b76c	00787750	1	0	-	??_7CTCBob@@6B@
+name only	0126b7fc	0078918d	1	0	-	??_7CTCTrapBase@@6B@
+name only	0126b884	00787dbc	1	0	-	??_7CTCMeleeTrap@@6B@
+name only	0126d07c	007abb80	2	0	-	??_7CTCAIScratchpad@@6B@
+name only	0126d41c	007aee10	1	0	-	??_7CTCRockTrollShield@@6B@
+name only	0126dd24	007babc0	1	0	-	??_7CTCTavern@@6B@
+name only	0126eb3c	007c9720	1	0	-	??_7CTCCreatureGeneratorCreator@@6B@
+name only	0126f13c	007cf0b0	2	0	-	??_7CTCCreatureTintEffect@@6B@
+name only	0126fb7c	007de4a0	1	0	-	??_7CTCWallMount@@6B@
+name only	0126ff2c	007e0e30	1	0	-	??_7CTCAICreatureWillPowerIndicator@@6B@
+name only	01270044	007e1ac0	1	0	-	??_7CTCInfoDisplay@@6B@
+name only	0127017c	007e2500	1	0	-	??_7CTCDiggingSpot@@6B@
+name only	012701fc	007e25e0	1	0	-	??_7CTCElectrocuteOnTouch@@6B@
+name only	01270484	007e35a0	1	0	-	??_7CTCAtmosPlayer@@6B@
+name only	012709cc	007e7640	1	0	-	??_7CTCFireheartMinigame@@6B@
+name only	01270bf0	007e8310	2	0	-	??_7CMessageOnSetThingOwner@NTCMessages@@6B@
+name only	0127d41c	008be790	1	0	-	??_7CCreatureAction_CastWillRaiseDeadSpell@@6B@
+name only	012901b4	00922f50	2	0	-	??_7CCreatureAction_AddFoodToTable@@6B@
+name only	01292e9c	00947be0	2	0	-	??_7CCreatureAction_PutDownTankard@@6B@
+name only	01296dcc	0096c820	2	0	-	??_7CCreatureAction_StopEatingAtTable@@6B@
+name only	0129c600	009ecd80	2	1	-	??_7CConsole@@6B@
+name only	0129c764	009f0320	1	0	-	??_7CCodeSectionManager@@6B@
+name only	0129dfd8	00a98860	2	1	-	??_7CTemporaryBuffer@@6B@
+name only	0129e464	00aa7510	3	2	-	??_7CChunkedFileLoader@@6B@
+name only	0129e538	00aa9650	2	0	-	??_7C3DMeshFileHelpersChunk@@6B@
+name only	0129e7c0	00aae090	2	0	-	??_7C3DAnimFileHelpersChunk@@6B@
+name only	0129e7f0	00aae170	2	0	-	??_7C3DAnimFileTimingEventChunk@@6B@
+name only	0129e83c	00aae2a0	2	0	-	??_7C3DAnimFileMovementVectorChunk@@6B@
+name only	0129e904	00ab0020	2	0	-	??_7C3DAnimFileObjectChunk@@6B@
+name only	0129ede0	00abfb90	2	0	-	??_7C3DMeshFileMaterialListChunk@@6B@
+name only	012a0f3c	00b260b0	2	0	-	??_7CEngine@@6BCIEngine@@@
+name only	012a2120	00b493c0	1	0	-	??_7CManagerShadowedSpotLight@CEngineLightingManager@@6B@
+name only	012a5a54	00bba1e0	2	0	-	??_7CEngineInternalPrimitiveParticleDecalGroup@@6B@
+name only	012a69ec	00bca4d0	3	2	-	??_7CEngineVertexBufferPool@@6B@
+name only	012b332c	00c1dd50	1	0	-	??_7?$PKCOneShotQueue@USFileReply@@@@6B@
+name only	012b40a4	00c29eb0	2	0	-	??_7CSoundEventGroup@@6B@
+name only	012bf388	00ca4f40	1	0	-	??_7CRendererInputPin@@6B@
+name only	012bf408	00ca4f40	1	0	-	??_7CRendererInputPin@@6BCUnknown@@@
+name only	012bf738	00ca9690	3	0	-	??_7CDynamicOutputPin@@6B@
+name only	012bf7a8	00ca9690	3	0	-	??_7CDynamicOutputPin@@6BCUnknown@@@
+name only	012bf994	00cafce0	1	0	-	??_7CRendererPosPassThru@@6BCUnknown@@@
+name only	012c9700	00d0c2c0	5	4	-	??_7CBanditForger@CQ_BanditCampBossBattleScript@NScript@@6B@
+name only	012d5a5c	00d90790	4	1	-	??_7CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@6B@
+name only	012d5a78	00d90b10	4	1	-	??_7CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@6B@
+name only	012dea90	00df96f0	3	0	-	??_7CIsAGuard@CQ_TraderConflictEvilScript@NScript@@6B@
+name only	012df55c	00e02930	2	0	-	??_7CInfectedBalverine@CQ_TraderEscortScript@NScript@@6B@
+name only	012ee4dc	00ea7b20	3	0	-	??_7CHistoryBookcase@CV_MazeResearchScript@NScript@@6B@
+name only	012f6450	00ef3ee0	4	1	-	??_7CLeader@CPersonalScript_EmptyScript@NScript@@6B@
+right	0122d06c	004016b0	76	75	-	??_7CDiskFileWin32@@6B@
+right	0122f83c	0041c88f	78	77	-	??_7CActionParam@NUISystem@@6B@
+right	0122f84c	0041c9c0	62	59	-	??_7CSurface@@6B@
+right	012354d0	0046644c	112	107	-	??_7CIVCountedPointeeBase@@6B@
+right	012366f4	0047cebd	51	50	-	??_7CActionParamSLONG@NUISystem@@6B@
+right	01238c8c	004a0940	1046	1044	-	??_7CScriptThing@@6B@
+right	0125b1b8	0066ac80	4	3	-	??_7?$CIntelligentPointer@VCThingSoundEmitter@@@@6B@
+right	0125c29c	00697c10	8	6	-	??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@
+right	0127094c	007e72a0	491	490	-	??_7CScriptGameResourceObjectScriptedThingBase@@6B@
+right	0129c800	009fbd00	16	15	-	??_7CRenderTarget@@6B@
+right	0129d1f8	00a3c1a0	3	2	-	??_7CSharedData@C3DAnimationBlendState@@6B@
+right	0129d50c	00a50c20	5	3	-	??_7?$CIntelligentPointer@VC3DAnimation2@@@@6B@

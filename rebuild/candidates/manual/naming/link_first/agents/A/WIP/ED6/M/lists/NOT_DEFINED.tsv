@@ -1,0 +1,211 @@
+kind	address	name_of_the_row	objects	first_five	name
+function with an address	00bfeed8	__ehvec_dtor	25	00c0a9a0 00c0b200 00c239b0 00c23ba0 00c23e00	??_M@YGXPAXIHP6EX0@Z@Z
+function with an address	00cb5540		6	00cb2c60 00cb36e0 00cb38e0 00cb4340 00cb47c0	_ImmGetContext@4
+function with an address	00cb5534		6	00cb2c60 00cb36e0 00cb38e0 00cb4340 00cb47c0	_ImmReleaseContext@8
+function with an address	00c003ec		4	008f8210 008f82e0 008f8540 008f99a0	___WSAFDIsSet@8
+function with an address	00a243b0	?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z	2	00a27030 00a27350	?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z
+function with an address	00cb551c		2	00cb2310 00cb5180	_ImmGetCandidateListA@16
+function with an address	00cb5552		2	00cb38e0 00cb47c0 00cb48a0	_ImmGetConversionStatus@12
+function with an address	00cb5546		2	00cb3570 00cb38e0 00cb48a0	_ImmGetDefaultIMEWnd@4
+function with an address	00cb5528		2	00cb28f0 00cb36e0	_ImmGetIMEFileNameA@12
+function with an address	00c02470		2	00a3a840 00a3ab00	_z_inflate
+function with an address	00c88e60		1	00c75ce0	?ApplyFilterOrder2_quad@CReverbFnsSSE@@QAEXPAMPBMPAPAMPAPAVCFloatFilterParams@@I@Z
+function with an address	00cb2f80	?DrawImeIndicator@@YIXXZ	1	00cb38e0 00cb48a0	?DrawImeIndicator@@YIXXZ
+function with an address	00cb3420	?GetReadingWindowOrientation@@YGXK@Z	1	00cb4340	?GetReadingWindowOrientation@@YGXK@Z
+function with an address	008d23c0	?MsgIsPresentedWithItem@CGameScriptThing@@UBE_NAAVCCharString@@@Z	1	008cff60	?MsgIsPresentedWithItem@CGameScriptThing@@UBE_NAAVCCharString@@@Z
+function with an address	009fd910	?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z	1	009fea20	?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z
+function with an address	00bfefb0		1	009c0e50	_Direct3DCreate9@4
+function with an address	00bfeff8		1	00a60050	_DirectInput8Create@20
+function with an address	00cb5588		1	00cb28f0	_GetFileVersionInfoA@16
+function with an address	00cb558e		1	00cb28f0	_GetFileVersionInfoSizeA@8
+function with an address	00cb5564		1	00cb5130	_ImmAssociateContext@8
+function with an address	00cb556a		1	00cb5180	_ImmGetCandidateListW@16
+function with an address	00cb5570		1	00cb5180	_ImmGetCompositionStringW@16
+function with an address	00cb554c		1	00cb47c0	_ImmGetOpenStatus@4
+function with an address	00cb552e		1	00cb2b90	_ImmGetVirtualKey@4
+function with an address	00cb5558		1	00cb47c0	_ImmIsIME@4
+function with an address	00cb553a		1	00cb2c60	_ImmNotifyIME@16
+function with an address	00cb555e		1	00cb38e0 00cb48a0	_ImmSetConversionStatus@12
+function with an address	00cb5582		1	00cb28f0	_VerQueryValueA@16
+no address	-	-	748	004a1840 008f8f50 009cec60 009f5d70 00a446a0	___CxxFrameHandler
+no address	-	-	45	004a1840 00501d30 00507c30 008f8f50 00994b10	??_7type_info@@6B@
+no address	-	-	4	00ca4f40 00ca9690 00cab770 00cac300	?NonDelegatingAddRef@CBasePin@@UAGKXZ
+no address	-	-	4	0048a400 0056c860 00654d58 0091f990	?v00@?$CIntelligentPointer@$$CBVCThing@@@@UAEXXZ
+no address	-	-	4	004d67e3 0050f3f0 0050f410 005151d0	?v00@?$CIntelligentPointer@VCThingAICreature@@@@UAEXXZ
+no address	-	-	3	00668c30 007de1b0 00982080	?v00@?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEXXZ
+no address	-	-	2	004e2895 004e3dd9	?Copy@CSkeletalMorphDef@@UAEXPBVCDefClassBase@@@Z
+no address	-	-	2	00a3d330 00b9c660	?Delete@CIVCountedPointeeBase@@UAEXXZ
+no address	-	-	2	00abefa0 00ac6210	?DeleteThis@CIVCountedPointeeBase@@UAEXXZ
+no address	-	-	2	00c29eb0 00c29f50	?EventRelease@CSoundEventGroup@@UAEXPAUCSoundEventManager@@@Z
+no address	-	-	2	00c29eb0 00c29f50	?EventStop@CSoundEventGroup@@UAEXPAUCSoundEventManager@@@Z
+no address	-	-	2	004de8f5 004e0db9	?GetSizeofClass@CFishingDef@@UAEKXZ
+no address	-	-	2	004e3e4c 004e60d8	?GetSizeofClass@CReplaceableMeshDef@@UAEKXZ
+no address	-	-	2	0054b360 0054c050	?GetValueFromProfile@CSlider@NUISystem@@MAEXXZ
+no address	-	-	2	0089a510 0089a880	?IsSameThing@CScriptThing@@UBE_NPBV1@@Z
+no address	-	-	2	00b260b0 00b261d0	?Release@CEngine@@UAEXXZ
+no address	-	-	2	00c29eb0 00c29f50	?SetUserPitch@CSoundEventGroup@@UAEXPAUCSoundEventManager@@M@Z
+no address	-	-	2	00b260b0 00b261d0	?StartStaticMapUpdatePass@CEngine@@UAEXABVCWideString@@JABVCStaticMapGenerationVisibiilityInfo@@ABV?$CArray@VCCharString@@@@@Z
+no address	-	-	2	0069b960 0069c450	?v00@?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEXXZ
+no address	-	-	2	00a51d60 00a53080	?v00@?$CIntelligentPointer@VC3DAnimation2@@@@UAEXXZ
+no address	-	-	2	0065e15d 0065e65f	?v00@?$CIntelligentPointer@VCThingTrackNode@@@@UAEXXZ
+no address	-	-	2	0066ccf0 009fbd00	?v00@CSurface@@UAEXXZ
+no address	-	-	2	0089a510 0089a880	?v01@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v02@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v03@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v04@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v05@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v07@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v08@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v09@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v10@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v11@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v12@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v13@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v14@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v15@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v16@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v17@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v18@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v19@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v20@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v21@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v22@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v23@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v24@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v25@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v26@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v27@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v28@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v29@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v30@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v31@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v32@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v33@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v34@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v35@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v36@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v37@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v38@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v39@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v40@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v41@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v42@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v43@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v44@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v45@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v46@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v47@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v48@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v49@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v50@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v51@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v52@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v53@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v54@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v55@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v56@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v57@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v58@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v59@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v60@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v61@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v62@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v63@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v64@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v65@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v66@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v67@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v68@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v69@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v70@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v71@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v72@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v73@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v74@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v75@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v76@CScriptThing@@UBEXXZ
+no address	-	-	2	0089a510 0089a880	?v77@CScriptThing@@UBEXXZ
+no address	-	-	1	00dfbde0 00dfbe80	??1CBCGameMaster@CQ_TraderConflictGoodScript@NScript@@UAE@XZ
+no address	-	-	1	00dfbcf0 00dfbd90	??1CBCMTrader@CQ_TraderConflictGoodScript@NScript@@UAE@XZ
+no address	-	-	1	00dfbed0 00dfbf70	??1CBanditExtra@CQ_TraderConflictGoodScript@NScript@@UAE@XZ
+no address	-	-	1	00e3b3d0	??1CBordelloEntrance@CV_BordelloScript@NScript@@UAE@XZ
+no address	-	-	1	00e7ec90 00e7ed30	??1CBountyHuntActivationChecker@CV_FishingCompetitionScript@NScript@@UAE@XZ
+no address	-	-	1	00dfbfa0 00dfc040	??1CCampHostageDoor@CQ_TraderConflictGoodScript@NScript@@UAE@XZ
+no address	-	-	1	00e70390	??1CDF_BeEvil@CV_DemonDoorsScript@NScript@@UAE@XZ
+no address	-	-	1	00e6f640	??1CDF_CombatMult@CV_DemonDoorsScript@NScript@@UAE@XZ
+no address	-	-	1	00e70af0	??1CDF_DoDamage@CV_DemonDoorsScript@NScript@@UAE@XZ
+no address	-	-	1	00e6fb70	??1CDF_Dragon@CV_DemonDoorsScript@NScript@@UAE@XZ
+no address	-	-	1	00e71e40	??1CDF_DressAsBandit@CV_DemonDoorsScript@NScript@@UAE@XZ
+no address	-	-	1	00e71380	??1CDF_EatPies@CV_DemonDoorsScript@NScript@@UAE@XZ
+no address	-	-	1	00e718b0	??1CDF_GiveGift@CV_DemonDoorsScript@NScript@@UAE@XZ
+no address	-	-	1	00e73ff0	??1CDF_KeyHoarder@CV_DemonDoorsScript@NScript@@UAE@XZ
+no address	-	-	1	00e73340	??1CDF_MarryLadyGrey@CV_DemonDoorsScript@NScript@@UAE@XZ
+no address	-	-	1	00e73860	??1CDF_SexMad@CV_DemonDoorsScript@NScript@@UAE@XZ
+no address	-	-	1	00e6e960	??1CDF_ShineLight@CV_DemonDoorsScript@NScript@@UAE@XZ
+no address	-	-	1	00e702c0	??1CDF_SummonsCreatures@CV_DemonDoorsScript@NScript@@UAE@XZ
+no address	-	-	1	00e72560	??1CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@UAE@XZ
+no address	-	-	1	00e6f0f0	??1CDF_ThunderHelmet@CV_DemonDoorsScript@NScript@@UAE@XZ
+no address	-	-	1	00ddedf0 00ddee90	??1CDoNotTarget@CQ_PrisonWardenGameScript@NScript@@UAE@XZ
+no address	-	-	1	00e76730 00e767d0	??1CEM_FlashLightPoint@CV_ExposeMayorScript@NScript@@UAE@XZ
+no address	-	-	1	00ddec30 00ddecd0	??1CExitWardensOffice@CQ_PrisonWardenGameScript@NScript@@UAE@XZ
+no address	-	-	1	00e7e570 00e7e610	??1CFishCompCompetitor@CV_FishingCompetitionScript@NScript@@UAE@XZ
+no address	-	-	1	00f00a10	??1CGamesmasterOracleMarker@COracleMinigameTestScript@NScript@@UAE@XZ
+no address	-	-	1	00da6810 00da68b0	??1CGuardNotThisWay@CQ_MinionClifftopChaseScript@NScript@@UAE@XZ
+no address	-	-	1	00e76800 00e768a0	??1CHH_CellarDoor@CV_ExposeMayorScript@NScript@@UAE@XZ
+no address	-	-	1	00ea7a60 00ea7b00	??1CHistoryBookcase@CV_MazeResearchScript@NScript@@UAE@XZ
+no address	-	-	1	00e02870	??1CInfectedBalverine@CQ_TraderEscortScript@NScript@@UAE@XZ
+no address	-	-	1	00df9640 00df96e0	??1CIsAGuard@CQ_TraderConflictEvilScript@NScript@@UAE@XZ
+no address	-	-	1	00d906d0 00d90770	??1CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@UAE@XZ
+no address	-	-	1	00d90a50 00d90af0	??1CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@UAE@XZ
+no address	-	-	1	00e63590 00e63630	??1CKickedChicken@CV_ChickenKickingScript@NScript@@UAE@XZ
+no address	-	-	1	00ef3e20 00ef3ec0	??1CLeader@CPersonalScript_EmptyScript@NScript@@UAE@XZ
+no address	-	-	1	00dcf610 00dcf6b0	??1CMK_OFI_GWLL_WHIS2@CQ_OrchardFarmRaidScript@NScript@@UAE@XZ
+no address	-	-	1	00e5dff0 00e5e090	??1CM_BodyGuardRespawn@CV_BodyGuardScript@NScript@@UAE@XZ
+no address	-	-	1	00df4820 00df48c0	??1CM_Experience@CQ_TentacleKrakenBossFightScript@NScript@@UAE@XZ
+no address	-	-	1	00da6320 00da63c0	??1CM_Guard@CQ_MinionClifftopChaseScript@NScript@@UAE@XZ
+no address	-	-	1	00e3b270	??1CM_HeroDownstairs@CV_BordelloScript@NScript@@UAE@XZ
+no address	-	-	1	00da6670 00da6710	??1CM_NotThisWay@CQ_MinionClifftopChaseScript@NScript@@UAE@XZ
+no address	-	-	1	00dcf540 00dcf5e0	??1CM_WhisperFarmRaidIntro@CQ_OrchardFarmRaidScript@NScript@@UAE@XZ
+no address	-	-	1	006faa90	??1CManager@NAnimationEvents@@UAE@XZ
+no address	-	-	1	00e28f70 00e29010	??1CMeetSisterMessenger@CQS_MeetSisterScript@NScript@@UAE@XZ
+no address	-	-	1	00e29040 00e290e0	??1CMeetSisterSister@CQS_MeetSisterScript@NScript@@UAE@XZ
+no address	-	-	1	00db7ff0 00db8090	??1CNOVI_CreatedBeetle@CQ_NewOakValeIntroScript@NScript@@UAE@XZ
+no address	-	-	1	00df5c90	??1CQ_TraderConflictEvilScript@NScript@@UAE@XZ
+no address	-	-	1	00de2100	??1CRandomAttacker@CQ_RansomVictimScript@NScript@@UAE@XZ
+no address	-	-	1	00de3760	??1CRansomRevenge@CQ_RansomVictimScript@NScript@@UAE@XZ
+no address	-	-	1	00e29e80 00e29f20	??1CScytheMarker@CQS_ScytheInfoScript@NScript@@UAE@XZ
+no address	-	-	1	00efd9c0	??1CShopKeeper@CMarkTestScriptsScript@NScript@@UAE@XZ
+no address	-	-	1	01224070	??1CStatic_0122a6c0@@QAE@XZ
+no address	-	-	1	01224240	??1CStatic_0122a9a0@@QAE@XZ
+no address	-	-	1	00ed8050 00ed80f0	??1CTB_BardSpawnPoint@CV_TalentlessBardScript@NScript@@UAE@XZ
+no address	-	-	1	00dfb250 00dfb2f0	??1CTC_BanditGuard@CQ_TraderConflictGoodScript@NScript@@UAE@XZ
+no address	-	-	1	00dfb990 00dfba30	??1CTC_BanditHostageKeeper@CQ_TraderConflictGoodScript@NScript@@UAE@XZ
+no address	-	-	1	00df7b20 00df7bc0	??1CTC_GuardSpawnPoint@CQ_TraderConflictEvilScript@NScript@@UAE@XZ
+no address	-	-	1	00df90b0 00df9150	??1CTC_Villager@CQ_TraderConflictEvilScript@NScript@@UAE@XZ
+no address	-	-	1	00dec4c0	??1CTest@CQ_RansomVictimChiefsHouseScript@NScript@@UAE@XZ
+no address	-	-	1	00e9d8e0 00e9d980	??1CTrophiesIntroTable@CV_IntroductionToTrophiesScript@NScript@@UAE@XZ
+no address	-	-	1	00e11380 00e11420	??1CWaspAttacker@CQ_WaspBossScript@NScript@@UAE@XZ
+no address	-	-	1	00e10b20 00e10bc0	??1CWaspChaser@CQ_WaspBossScript@NScript@@UAE@XZ
+no address	-	-	1	00a3d330	?Destroy@CIVCountedPointeeBase@@UAEXH@Z
+no address	-	-	1	00a3d330	?Destroy@CSharedData@C3DAnimationBlendState@@UAEXH@Z
+no address	-	-	1	009a5b60	?GSavedGamma@@3MA
+no address	-	-	1	0055cfb0	?GetAlignment@CDiskFileWin32@@UBEJXZ
+no address	-	-	1	00bca4d0	?GetTotalBytesAllocated@CEngineVertexBufferPool@@UBEJXZ
+no address	-	-	1	0055cfb0	?IsIOFinished@CDiskFileWin32@@UBE_NXZ
+no address	-	-	1	00df9640 00df96e0 00df96f0	?Main@CIsAGuard@CQ_TraderConflictEvilScript@NScript@@EAEXXZ
+no address	-	-	1	00bc5f50	?OnLastReference@CIVCountedPointeeBase@@UAEXXZ
+no address	-	-	1	00d0c2c0	?OnPersist@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@UAEXAAVCPersistContext@@@Z
+no address	-	-	1	00c1dd50	?Pop@?$PKCOneShotQueue@USFileReply@@@@UAEXPAUSFileReply@@@Z
+no address	-	-	1	00c1dd50	?Push@?$PKCOneShotQueue@USFileReply@@@@UAEJPBUSFileReply@@@Z
+no address	-	-	1	00b493c0	?Render@CManagerShadowedSpotLight@CEngineLightingManager@@UAEXXZ
+no address	-	-	1	00412db0	?Resize@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXJ@Z
+no address	-	-	1	00aa7510	?VSlot0@CChunkedFileLoader@@UAEXXZ
+no address	-	-	1	00a10dc0	?VTableAnchor@CRenderTarget@@UAEXXZ
+no address	-	-	1	00a10dc0	?VTableAnchor@CSurface@@UAEXXZ
+no address	-	-	1	00d2c530	?Validate@CScriptGameResourceObjectScriptedThingBase@@UBEXXZ
+no address	-	-	1	00418c3b	?Write@CBinaryFileDataWriter@@UAEXPBXJ@Z
+no address	-	-	1	0066c0c0	?v00@?$CIntelligentPointer@VCThingSoundEmitter@@@@UAEXXZ
+no address	-	-	1	00555eb0	?v00@CActionParamSLONG@NUISystem@@UAEXXZ
+no address	-	-	1	009ecd80	?v00@CConsole@@UAEXXZ
+no address	-	-	1	00a98860	?v00@CTemporaryBuffer@@UAEXXZ
+no address	-	-	1	00cb2440	_ImmGetCompositionStringA@16

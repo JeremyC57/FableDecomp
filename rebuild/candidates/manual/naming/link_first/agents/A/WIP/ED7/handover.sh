@@ -3,7 +3,7 @@
 S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/lanes/ED7.env; 
 T=$W/tools/decomp_pipeline/linux_lane/lane_tools; k=$1; K=$KITS/$k; O=$K/_work/obj; D=$L/ho_$k; rm -rf "$D"; mkdir -p $D/own_head
 rows=$(cat $K/rows.txt | tr -d '\r'); n=0
-for a in $rows; do mkdir -p $D/lv/${a:0:2}/${a:2:2}/$a; cp $O/$a.new.obj $D/lv/${a:0:2}/${a:2:2}/$a/$a.obj && cp $O/$a.head.obj $D/own_head/$a.obj && n=$((n+1)); done; echo "objects: $n of $(wc -w <<<"$rows")"
+for a in $rows; do mkdir -p $D/lv/${a:0:2}/${a:2:2}/$a; cp $O/$a.new.obj $D/lv/${a:0:2}/${a:2:2}/$a/$a.obj && cp $O/$a.head.obj $D/own_head/$a.obj && n=$((n+1)); done; echo "objects: $n of $(wc -w <<<"$rows") (new rows, without an object at the head: $(tail -n +2 $K/NEW_ROWS.tsv 2>/dev/null | grep -c .))"
 echo "== new-self scan"; (cd $W && CENSUS_CACHE=$S/census/cache timeout 5400 nice -n 10 python3 $T/coordinator/kit/strongdef_check.py $K $D $rows) > $K/logs/newself_scan.log 2>&1; echo "rc $?"; tail -6 $K/logs/newself_scan.log | cut -c1-300
 echo "== call targets (gate step 4c)"; (cd $W && python3 -I $T/coordinator/kit/calltargets.py $K $D --exe "$FABLE_EXE") > $D/ct.txt 2>&1; grep "^BAD" $D/ct.txt | cut -c1-300 | head; tail -1 $D/ct.txt | cut -c1-300
 echo "== slot names"; python3 $T/link_first/coordinator/slot_name_check.py $K 2>&1 | tail -3 | cut -c1-300

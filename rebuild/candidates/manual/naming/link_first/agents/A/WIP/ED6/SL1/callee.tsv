@@ -1,0 +1,30 @@
+004d87fc	??_ECTCMoneyReceiver@@UAEPAXI@Z	28	00686830 ??1CTCBase@@UAE@XZ;00bfe9bc 	004d49dd
+006c4430	??_ECTCFadeOutAndIn@@UAEPAXI@Z	40	004406d0 ??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelli;00686830 ??1CTCBase@@UAE@XZ;00bfe9bc 	006c3c30
+00778860	??_ECTCTimeAppearanceFade@@UAEPAXI@Z	30	00686830 ??1CTCBase@@UAE@XZ;00bfe9bc 	007785e0
+00787a40	??_ECTCBob@@UAEPAXI@Z	30	00686830 ??1CTCBase@@UAE@XZ;00bfe9bc 	00787750
+007894b7	??_ECTCTrapBase@@UAEPAXI@Z	28	007891f8 ??1CTCTrapBase@@UAE@XZ;00bfe9bc 	0078918d
+007894d3	??_ECTCMeleeTrap@@UAEPAXI@Z	28	007891f8 ??1CTCTrapBase@@UAE@XZ;00bfe9bc 	00787dbc
+007ada80	??_ECTCAIScratchpad@@UAEPAXI@Z	30	007adaa0 ??1CTCAIScratchpad@@UAE@XZ;00bfe9bc 	007abb80 007adaa0
+007af870	??_ECTCRockTrollShield@@UAEPAXI@Z	30	00686830 ??1CTCBase@@UAE@XZ;00bfe9bc 	007aee10
+007bad00	??_ECTCTavern@@UAEPAXI@Z	30	00686830 ??1CTCBase@@UAE@XZ;00bfe9bc 	007babc0
+007c9eb0	??_ECTCCreatureGeneratorCreator@@UAEPAXI@Z	40	00a01c10 ??1CBaseIntelligentPointer@@UAE@XZ;00686830 ??1CTCBase@@UAE@XZ;00bfe9bc 	007c9720
+007df2e0	??_ECTCWallMount@@UAEPAXI@Z	40	00a01c10 ??1CBaseIntelligentPointer@@UAE@XZ;00686830 ??1CTCBase@@UAE@XZ;00bfe9bc 	007de4a0
+007e1180	??_ECTCAICreatureWillPowerIndicator@@UAEPAXI@Z	40	00a01c10 ??1CBaseIntelligentPointer@@UAE@XZ;00686830 ??1CTCBase@@UAE@XZ;00bfe9bc 	007e0e30
+007e1c30	??_ECTCInfoDisplay@@UAEPAXI@Z	48	0099eae0 ??1CCharString@@QAE@XZ;0099eae0 ??1CCharString@@QAE@XZ;00686830 ??1CTCBase@@UAE@XZ;00bfe9bc 	007e1ac0
+007e25c0	??_ECTCDiggingSpot@@UAEPAXI@Z	30	00686830 ??1CTCBase@@UAE@XZ;00bfe9bc 	007e2500
+007e2710	??_ECTCElectrocuteOnTouch@@UAEPAXI@Z	30	00686830 ??1CTCBase@@UAE@XZ;00bfe9bc 	007e25e0
+007e37a0	??_ECTCAtmosPlayer@@UAEPAXI@Z	30	00686830 ??1CTCBase@@UAE@XZ;00bfe9bc 	007e35a0
+007e7eb0	??_ECTCFireheartMinigame@@UAEPAXI@Z	30	007e7ed0 ??1CTCFireheartMinigame@@UAE@XZ;00bfe9bc 	007e7640
+007e8350	??_ECMessageOnSetThingOwner@NTCMessages@@UAEPAXI@Z	30	0099a2e0 ??1CBaseClass@@UAE@XZ;00bfe9bc 	007e8310 007e8590
+008bdfc0	??_ECCreatureAction_CastWillRaiseDeadSpell@@UAEPAXI@Z	30	0062e900 ??1CCombatActionBase@@UAE@XZ;00bfe9bc 	008be790
+00923b90	??_ECCreatureAction_AddFoodToTable@@UAEPAXI@Z	30	00693ef0 ??1CCreatureActionBase@@UAE@XZ;00bfe9bc 	00922f50 00923be0
+0094b380	??_ECCreatureAction_PutDownTankard@@UAEPAXI@Z	30	00693ef0 ??1CCreatureActionBase@@UAE@XZ;00bfe9bc 	00947be0 0094b6d0
+0096d4b0	??_ECCreatureAction_StopEatingAtTable@@UAEPAXI@Z	30	00693ef0 ??1CCreatureActionBase@@UAE@XZ;00bfe9bc 	0096c820 0096d500
+009f1540	??_ECCodeSectionManager@@UAEPAXI@Z	30	009f1560 ??1CCodeSectionManager@@UAE@XZ;00bfe9bc 	009f0320
+00aab110	??_EC3DMeshFileHelpersChunk@@UAEPAXI@Z	30	00aa8490 ??1CChunkedFileSuperChunk@@UAE@XZ;00bfe9bc 	00aa9650 00aa9670
+00aaee70	??_EC3DAnimFileHelpersChunk@@UAEPAXI@Z	30	00aa8490 ??1CChunkedFileSuperChunk@@UAE@XZ;00bfe9bc 	00aae090 00aae0b0
+00aaeeb0	??_EC3DAnimFileMovementVectorChunk@@UAEPAXI@Z	30	00aa8490 ??1CChunkedFileSuperChunk@@UAE@XZ;00bfe9bc 	00aae2a0 00aae400
+00aaeed0	??_EC3DAnimFileTimingEventChunk@@UAEPAXI@Z	40	0099eae0 ??1CCharString@@QAE@XZ;00aa75c0 ??1CChunkedFileChunk@@UAE@XZ;00bfe9bc 	00aae170 00aae250
+00ab0a10	??_EC3DAnimFileObjectChunk@@UAEPAXI@Z	40	0099eae0 ??1CCharString@@QAE@XZ;00aa8490 ??1CChunkedFileSuperChunk@@UAE@XZ;00bfe9bc 	00ab0020 00ab00c0
+00ac1900	??_EC3DMeshFileMaterialListChunk@@UAEPAXI@Z	30	00aa8490 ??1CChunkedFileSuperChunk@@UAE@XZ;00bfe9bc 	00abfb90 00abfbb0
+00bba240	??_ECEngineInternalPrimitiveParticleDecalGroup@@UAEPAXI@Z	30	00bba140 ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ;00bfe9bc 	00bb8690 00bba1e0

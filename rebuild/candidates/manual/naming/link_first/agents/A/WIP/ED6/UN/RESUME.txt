@@ -1,0 +1,9 @@
+RESUME NOTE for the unit kits (paused 2 January 2027 by main: equal double definitions are not in the owner's current goal)
+State: C_UNIT_1 landed (1bc84c7d33). C_UNIT_2 handed over (187 rows, stage 69f0828a). C_UNIT_3 NOT built: list, tests and judgement ready (C_UNIT_3.list.tsv, .pick.tsv, .TESTS.tsv; claims written by main, 126 thin rows + 70 units). Then about 312 script groups and the engine groups of VERDICT.tsv ("ok"), then PLAN182.tsv (117 script groups: move GetParentScript / one more short method into the unit; 11 engine groups; 54 one by one).
+Steps for one kit, all in lanes/ED2/n1 (w/UN, w/J; copies here):
+ 1 w/UN/pick.py KIT 200 (units already done: w/UN/done_units; it must hold the units of every kit given out)
+ 2 w/UN/prep.sh KIT w/UN/oN : compiles fresh at the head, judges again (unitmake.py with the rules R1-R8 of unitgen.py), writes and runs the tests (unitall.py, unit_test_gen.py), counts doubles
+ 3 w/UN/mk.sh KIT N : mkkit + build (log w/T7/runN.log, times runN.time); about 35 minutes for 187 rows with one compile
+ 4 w/UN/after.sh KIT ; w/UN/copies7.py KIT OBJDIR with NAMES=<build>/trk1/NAMES.tsv ; w/UN/forms.py (must end with 0) ; w/UN/headmove.py KIT OLD NEW when the head moved ; KIT.split (seconds of tests, calls, names, pre)
+ 5 w/UN/fin.sh KIT N : README by ureadme.py, logs, home report, dry run
+Open: destructor without a PDB record (dtor.py shows main's four conditions; passes for 00d2f640 00e542b0 00e398a0 00ed39d0 00dbefc0 00b3ab10) is not yet in R1 of unitgen.py; 00bb63a0 (two classes, one object) neither. Group 00cfce90 waits for an equal copy of 006e7bd0. Kits need controls (unitctl.py, 14 planted faults refused) run again when the sample group 00d43320 has landed.

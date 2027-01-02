@@ -16,7 +16,6 @@ address	field	old	new
 00c92640	CompilerFlags	-	/O2 /Oy /W3 /Gr
 00c94310	CompilerFlags	-	/O2 /Oy /W3 /Gr
 00c943f0	CompilerFlags	-	/O2 /Oy /W3 /Gr
-00c94ee0	CompilerFlags	-	/O2 /Oy /W3 /TC /MD /Gr /Ob1
 00c96450	CompilerFlags	/O2 /Oy /W3 /Gr /Oy-	/O2 /Oy /W3 /Gr
 00c9dd40	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /TC /Gr
 00c9ef70	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /TC /Gr

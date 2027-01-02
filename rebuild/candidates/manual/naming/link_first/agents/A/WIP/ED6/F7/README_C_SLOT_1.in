@@ -1,0 +1,61 @@
+# C_SLOT_1: one wrong class table, 77 made-up slot names, three calls with a wrong name, six wrong Leaf lines
+
+Twelve rows. In six of them the code changes, in the other six only a comment line. The builder proves all twelve on @@HEAD@@. No compiler flag and no table line changes. The Leaf line of 0x008D23C0 had the right name already; now its code has it too.
+
+## The fault that calls wrong code
+
+- **0x006FAA90 NAnimationEvents::InitialiseManagers** had a local class CManager with `virtual ~CManager()` as its only virtual function. The table 0x01264974 in its object therefore led to the deleting destructor in slot 0.
+- Fable.exe has GetEvents 0x006F9BB0 there. CManager has no virtual destructor.
+- This row makes both managers of the game, so every call through slot 0 would have destroyed the manager: 0x00858A20 and 0x00859A70 call it (GetEvents through the manager).
+- Now the row uses the shared class engine/NAnimationEvents_CManager.h. The test runs the object, reads slot 0 and makes one call through the table.
+
+## Names
+
+| Row | Before | Now |
+|---|---|---|
+| 0x0089A510, 0x0089A880 | local CScriptThing with v01..v77 and IsSameThing | shared engine/CScriptThing.h. The table 0x01238C8C has the same addresses as before. Each of the 78 names is the landed name of the address that Fable.exe has in that slot; slot 78 is IsEqualTo |
+| 0x00A243B0, 0x009FD910 | third argument of a made-up type | shared bank classes, `const CArray<char>&`, as in the PDBs |
+| 0x008D23C0 | member of a helper class CGameScriptThingMethods | member of CGameScriptThing, public, virtual and const, as in the PDBs (slot 35 of table 0x012852CC) |
+
+## Wrong Leaf lines
+
+Six rows had a second `// Leaf:` line that names another function: 0x004CF810, 0x00527910, 0x00882BC0 (the name of 0x009AA780), 0x008D58D0 (the name of 0x008D5AA0), 0x008BCFB0 (a pointer form of its constructor that no PDB has), 0x00A9D730 (a name without an address). Only that line goes; their code stays. No other file of the tree has such a second line with a wrong name.
+
+## Shared headers: three switches, all off by default
+
+- **engine/NAnimationEvents_CManager.h**, `..._CONSTRUCTOR`: the inline constructor (FableWin.pdb). Fable.exe has it expanded twice in 0x006FAA90.
+- **engine/CMeshDataBankEntry.h**, `..._BANK_FRIEND`: `friend class CMeshDataBank;`. A PDB has no record of a friend. The proof is the call at 0x00A243DA, `call [edx+0Ch]`: slot 3 is Reset, which is private in all three entry classes in both PDBs.
+- **engine/CGraphicInfo.h**, `..._ISVALID`: the private inline IsValid (FableWin.pdb) and `friend class CGraphicDataBank;`. The proof is the comparison of Index with -1 at 0x009FD946, inside a member of that class. This block stands apart from GetBank.
+
+No other row sets these switches, so no other object changes.
+
+## Tests
+
+- The six rows with changed code have new tests that run the row's own object. All pass with the kit's objects (logs/tests_run.txt).
+- With the head's objects all six fail to link, because those objects lack the right names (logs/tests_head.txt).
+- One instruction changed at a time (logs/changes.txt):
+
+@@MUT@@
+
+- The changes that pass are equivalent ones: bits of a flag word that the code masks again, a shift by 31 in place of a comparison, alignment bytes, and a loop entry that an empty list cannot reach.
+- The six comment rows keep their tests.
+
+## Checks
+
+```
+@@LINES@@
+```
+
+- In the twelve new objects every used function with an address is equal to it (logs/copies.txt). One copy differs and is not used: `GetTC<CTCWeapon>` (home 0x005C1688) in 0x008D58D0. It was there before, the file changes only a comment.
+- Class tables in the six objects: @@TAB@@
+- home_change.py --report: @@HC@@ The output is in logs/home_report.log.
+- Stage hash @@HASH@@ (@@NF@@ files), the sha1 of the lines "path, tab, sha1" in FILES.tsv.
+
+## Not checked
+
+- The game was not built or started with these files, and no plain link of all objects was made.
+
+## Landing
+
+- Queue subject: `land: the animation event managers have GetEvents in slot 0 of their table, and two script rows have the real slot names`
+- Body: `InitialiseManagers made both managers with a table whose slot 0 destroyed them; Fable.exe has GetEvents there. Two rows get the 78 slot names of CScriptThing from the shared header, three rows the types and the class of the PDBs, six rows lose a wrong Leaf line.`

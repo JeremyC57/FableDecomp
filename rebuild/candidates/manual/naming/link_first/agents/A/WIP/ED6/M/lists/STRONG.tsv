@@ -1,0 +1,6 @@
+home	unit	state	used	form	against_the_home	text	function
+00440990	0057e2f1	differs	used	851f6421	stands behind its home : 00440990	first byte at 0, 149 bytes differ	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+00856780	0085b720	differs	used	153eae97	its own copy, unnamed namespace; : 00856780	first byte at 100, 249 bytes differ	?IsValidStrikeEventName@?A0x@@YI_NABVCCharString@@AA_N111@Z
+0042ab73	00ac8540	differs	used	0eff28c0	stands behind its home : 0042ab73	first byte at 0, 39 bytes differ	??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ
+00ac8170	00ac8540	differs	used	2e947977	stands behind its home : 00ac8170	first byte at 0, 27 bytes differ	?PaintSegment@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXKJAAV?$list@JV?$allocator@J@std@@@std@@@Z
+00c07610	00c071b0	differs	by another strong function	ea1e4ffa	home object does not define this name	first byte at 0, 90 bytes differ	_find_match

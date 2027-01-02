@@ -1,0 +1,182 @@
+declaration in place of the copy	engine	008ed040	1 of 2	008ecef0:__find_if:missing	008ecef0 008ed040
+declaration in place of the copy	engine	008ebc90	2 of 3	008ebb50:??$__find_if@PBVCHoverState@CModeHoverBase@NCreatureMode@@VCIsValidHoverStateForMovementType@23@@std@@YIPBVCHoverState@CModeHoverBase@NCreatureMode@@PBV123@0VCIsValidHoverStateForMovementType@23@ABUrandom_access_iterator_tag@0@@Z:missing	008ea3f0 008ebb50 008ebc90
+declaration in place of the copy	engine	007b3120	6 of 7	00938ef0:?GetPOwnerObject:missing	0065bfce 00662010 007b29b0 007b2e20 007b3120 00938ef0 00a01b50
+header function: one unit with the class	script	00d90790	2 of 3	00d90770:?GetParentScript:missing	00d906d0 00d90770 00d90790
+header function: one unit with the class	script	00d90b10	2 of 3	00d90af0:?GetParentScript:missing	00d90a50 00d90af0 00d90b10
+header function: one unit with the class	script	00da63d0	2 of 3	00da63c0:?GetParentScript:missing	00da6320 00da63c0 00da63d0
+header function: one unit with the class	script	00da6720	2 of 3	00da6710:?GetParentScript:missing	00da6670 00da6710 00da6720
+header function: one unit with the class	script	00da68c0	2 of 3	00da68b0:?GetParentScript:missing	00da6810 00da68b0 00da68c0
+header function: one unit with the class	script	00db80a0	2 of 3	00db8090:?GetParentScript:missing	00db7ff0 00db8090 00db80a0
+header function: one unit with the class	script	00dcf5f0	2 of 3	00dcf5e0:?GetParentScript:missing	00dcf540 00dcf5e0 00dcf5f0
+header function: one unit with the class	script	00dcf6c0	2 of 3	00dcf6b0:?GetParentScript:missing	00dcf610 00dcf6b0 00dcf6c0
+header function: one unit with the class	script	00ddedd0	2 of 3	00ddecd0:?GetParentScript:missing	00ddec30 00ddecd0 00ddedd0
+header function: one unit with the class	script	00ddeec0	2 of 3	00ddee90:?GetParentScript:missing	00ddedf0 00ddee90 00ddeec0
+header function: one unit with the class	script	00df48d0	2 of 3	00df48c0:?GetParentScript:missing	00df4820 00df48c0 00df48d0
+header function: one unit with the class	script	00df7bd0	2 of 3	00df7bc0:?GetParentScript:missing	00df7b20 00df7bc0 00df7bd0
+header function: one unit with the class	script	00df9160	2 of 3	00df9150:?GetParentScript:missing	00df90b0 00df9150 00df9160
+header function: one unit with the class	script	00df96f0	2 of 3	00df96e0:?GetParentScript:missing	00df9640 00df96e0 00df96f0
+header function: one unit with the class	script	00dfb300	2 of 3	00dfb2f0:?GetParentScript:missing	00dfb250 00dfb2f0 00dfb300
+header function: one unit with the class	script	00dfba40	2 of 3	00dfba30:?GetParentScript:missing	00dfb990 00dfba30 00dfba40
+header function: one unit with the class	script	00dfbdc0	2 of 3	00dfbd90:?GetParentScript:missing	00dfbcf0 00dfbd90 00dfbdc0
+header function: one unit with the class	script	00dfbeb0	2 of 3	00dfbe80:?GetParentScript:missing	00dfbde0 00dfbe80 00dfbeb0
+header function: one unit with the class	script	00dfbf80	2 of 3	00dfbf70:?GetParentScript:missing	00dfbed0 00dfbf70 00dfbf80
+header function: one unit with the class	script	00dfc0e0	2 of 3	00dfc040:?GetParentScript:missing	00dfbfa0 00dfc040 00dfc0e0
+header function: one unit with the class	script	00e10bd0	2 of 3	00e10bc0:?GetParentScript:missing	00e10b20 00e10bc0 00e10bd0
+header function: one unit with the class	script	00e11430	2 of 3	00e11420:?GetParentScript:missing	00e11380 00e11420 00e11430
+header function: one unit with the class	script	00e29020	2 of 3	00e29010:?GetParentScript:missing	00e28f70 00e29010 00e29020
+header function: one unit with the class	script	00e290f0	2 of 3	00e290e0:?GetParentScript:missing	00e29040 00e290e0 00e290f0
+header function: one unit with the class	script	00e29f30	2 of 3	00e29f20:?GetParentScript:missing	00e29e80 00e29f20 00e29f30
+header function: one unit with the class	script	00e5e0a0	2 of 3	00e5e090:?GetParentScript:missing	00e5dff0 00e5e090 00e5e0a0
+header function: one unit with the class	script	00e63640	2 of 3	00e63630:?GetParentScript:missing	00e63590 00e63630 00e63640
+header function: one unit with the class	script	00e767e0	2 of 3	00e767d0:?GetParentScript:missing	00e76730 00e767d0 00e767e0
+header function: one unit with the class	script	00e76900	2 of 3	00e768a0:?GetParentScript:missing	00e76800 00e768a0 00e76900
+header function: one unit with the class	script	00e7e620	2 of 3	00e7e610:?GetParentScript:missing	00e7e570 00e7e610 00e7e620
+header function: one unit with the class	script	00e7ed40	2 of 3	00e7ed30:?GetParentScript:missing	00e7ec90 00e7ed30 00e7ed40
+header function: one unit with the class	script	00e9d9b0	2 of 3	00e9d980:?GetParentScript:missing	00e9d8e0 00e9d980 00e9d9b0
+header function: one unit with the class	script	00ea7b20	2 of 3	00ea7b00:?GetParentScript:missing	00ea7a60 00ea7b00 00ea7b20
+header function: one unit with the class	script	00ed8100	2 of 3	00ed80f0:?GetParentScript:missing	00ed8050 00ed80f0 00ed8100
+header function: one unit with the class	script	00ef3ee0	2 of 3	00ef3ec0:?GetParentScript:missing	00ef3e20 00ef3ec0 00ef3ee0
+header function: one unit with the class	script	00efc910	2 of 3	00efc8a0:?OnPersist:missing	00efc4c0 00efc8a0 00efc910
+header function: one unit with the class	engine	00f2d680	2 of 3	00f2d2f0:?GetSizeofClass:missing	00f2d200 00f2d2f0 00f2d680
+header function: one unit with the class	engine	00f2a250	7 of 8	00f2d6e0:?Transfer:missing	00f29fa0 00f2a250 00f2d6e0
+header function: one unit with the class	script	00cfdfd0	3 of 4	00cfbbc0:?GetParentScript:missing	00cfbb20 00cfbbc0 00cfbbe0 00cfdfd0
+header function: one unit with the class	script	00cfe000	3 of 4	00cfbd80:?GetParentScript:missing	00cfbce0 00cfbd80 00cfbdd0 00cfe000
+header function: one unit with the class	script	00d2c400	3 of 4	00d2c3e0:?GetParentScript:missing	00d2c340 00d2c3e0 00d2c400 00d2c410
+header function: one unit with the class	script	00d2c500	3 of 4	00d2c4d0:?GetParentScript:missing	00d2c430 00d2c4d0 00d2c500 00d2c510
+header function: one unit with the class	script	00d36370	3 of 4	00d36350:?GetParentScript:missing	00d362b0 00d36350 00d36370 00d36380
+header function: one unit with the class	script	00d365f0	3 of 4	00d365e0:?GetParentScript:missing	00d36540 00d365e0 00d365f0 00d36600
+header function: one unit with the class	script	00d36760	3 of 4	00d36720:?GetParentScript:missing	00d36680 00d36720 00d36760 00d36770
+header function: one unit with the class	script	00d3d120	3 of 4	00d3d100:?GetParentScript:missing	00d3d060 00d3d100 00d3d120 00d3d130
+header function: one unit with the class	script	00d41cd0	3 of 4	00d41c90:?GetParentScript:missing	00d41bf0 00d41c90 00d41cd0 00d41ce0
+header function: one unit with the class	script	00d43010	3 of 4	00d42fe0:?GetParentScript:missing	00d42f40 00d42fe0 00d43010 00d43020
+header function: one unit with the class	script	00d62330	3 of 4	00d62310:?GetParentScript:missing	00d62270 00d62310 00d62330 00d62340
+header function: one unit with the class	script	00d62450	3 of 4	00d62400:?GetParentScript:missing	00d62360 00d62400 00d62450 00d62460
+header function: one unit with the class	script	00d63d70	3 of 4	00d63d60:?GetParentScript:missing	00d63cc0 00d63d60 00d63d70 00d63da0
+header function: one unit with the class	script	00d66c50	3 of 4	00d66c40:?GetParentScript:missing	00d66ba0 00d66c40 00d66c50 00d66c80
+header function: one unit with the class	script	00d687e0	3 of 4	00d687c0:?GetParentScript:missing	00d68720 00d687c0 00d687e0 00d687f0
+header function: one unit with the class	script	00d7b4b0	3 of 4	00d7b4a0:?GetParentScript:missing	00d7b400 00d7b4a0 00d7b4b0 00d7b4f0
+header function: one unit with the class	script	00d816f0	3 of 4	00d816d0:?GetParentScript:missing	00d81630 00d816d0 00d816f0 00d81730
+header function: one unit with the class	script	00d85ae0	3 of 4	00d85ad0:?GetParentScript:missing	00d85a30 00d85ad0 00d85ae0 00d85b20
+header function: one unit with the class	script	00d89350	3 of 4	00d89340:?GetParentScript:missing	00d892a0 00d89340 00d89350 00d89360
+header function: one unit with the class	script	00d8ab70	3 of 4	00d8a550:?GetParentScript:missing	00d8a4b0 00d8a550 00d8a630 00d8ab70
+header function: one unit with the class	script	00d8aba0	3 of 4	00d8a6f0:?GetParentScript:missing	00d8a650 00d8a6f0 00d8a7d0 00d8aba0
+header function: one unit with the class	script	00d91930	3 of 4	00d8f490:?GetParentScript:missing	00d8f3f0 00d8f490 00d8f4d0 00d91930
+header function: one unit with the class	script	00da84e0	3 of 4	00da4530:?GetParentScript:missing	00da4490 00da4530 00da45a0 00da84e0
+header function: one unit with the class	script	00db8260	3 of 4	00db8250:?GetParentScript:missing	00db81b0 00db8250 00db8260 00db8270
+header function: one unit with the class	script	00dd44a0	3 of 4	00dd4470:?GetParentScript:missing	00dd43d0 00dd4470 00dd44a0 00dd92d0
+header function: one unit with the class	script	00dd8480	3 of 4	00dd8460:?GetParentScript:missing	00dd83c0 00dd8460 00dd8480 00dd8490
+header function: one unit with the class	script	00dd9490	3 of 4	00dd4a40:?GetParentScript:missing	00dd49a0 00dd4a40 00dd4ab0 00dd9490
+header function: one unit with the class	script	00dd94c0	3 of 4	00dd59e0:?GetParentScript:missing	00dd5940 00dd59e0 00dd5a40 00dd94c0
+header function: one unit with the class	script	00ded260	3 of 4	00ded240:?GetParentScript:missing	00ded1a0 00ded240 00ded260 00ded270
+header function: one unit with the class	script	00ded350	3 of 4	00ded330:?GetParentScript:missing	00ded290 00ded330 00ded350 00ded360
+header function: one unit with the class	script	00ded510	3 of 4	00ded4f0:?GetParentScript:missing	00ded450 00ded4f0 00ded510 00ded520
+header function: one unit with the class	script	00ded7e0	3 of 4	00ded7c0:?GetParentScript:missing	00ded720 00ded7c0 00ded7e0 00ded7f0
+header function: one unit with the class	script	00dedb50	3 of 4	00dedb30:?GetParentScript:missing	00deda90 00dedb30 00dedb50 00dedb60
+header function: one unit with the class	script	00dedf00	3 of 4	00dedee0:?GetParentScript:missing	00dede40 00dedee0 00dedf00 00dedf10
+header function: one unit with the class	script	00dee2b0	3 of 4	00dee240:?GetParentScript:missing	00dee1a0 00dee240 00dee2b0 00dee2c0
+header function: one unit with the class	script	00df45e0	3 of 4	00df45c0:?GetParentScript:missing	00df4520 00df45c0 00df45e0 00df45f0
+header function: one unit with the class	script	00df47f0	3 of 4	00df47d0:?GetParentScript:missing	00df4730 00df47d0 00df47f0 00df4800
+header function: one unit with the class	script	00e12300	3 of 4	00e0f860:?GetParentScript:missing	00e0f7c0 00e0f860 00e0f880 00e12300
+header function: one unit with the class	script	00e15800	3 of 4	00e157f0:?GetParentScript:missing	00e15750 00e157f0 00e15800 00e15810
+header function: one unit with the class	script	00e16a50	3 of 4	00e16a30:?GetParentScript:missing	00e16990 00e16a30 00e16a50 00e16a60
+header function: one unit with the class	script	00e16c10	3 of 4	00e16bf0:?GetParentScript:missing	00e16b50 00e16bf0 00e16c10 00e16c20
+header function: one unit with the class	script	00e17810	3 of 4	00e177f0:?GetParentScript:missing	00e17750 00e177f0 00e17810 00e17820
+header function: one unit with the class	script	00e19190	3 of 4	00e19140:?GetParentScript:missing	00e190a0 00e19140 00e19190 00e191c0
+header function: one unit with the class	script	00e19280	3 of 4	00e19290:?OnPredicateFail:missing	00e191e0 00e19280 00e19290 00e192c0
+header function: one unit with the class	script	00e1b1c0	3 of 4	00e1b1a0:?GetParentScript:missing	00e1b100 00e1b1a0 00e1b1c0 00e1b1d0
+header function: one unit with the class	script	00e1b720	3 of 4	00e1b700:?GetParentScript:missing	00e1b660 00e1b700 00e1b720 00e1b730
+header function: one unit with the class	script	00e1ba10	3 of 4	00e1b9f0:?GetParentScript:missing	00e1b950 00e1b9f0 00e1ba10 00e1ba40
+header function: one unit with the class	script	00e27c80	3 of 4	00e27c50:?GetParentScript:missing	00e27bb0 00e27c50 00e27c80 00e27c90
+header function: one unit with the class	script	00e475d0	3 of 4	00e475a0:?GetParentScript:missing	00e47500 00e475a0 00e475d0 00e475f0
+header function: one unit with the class	script	00e77690	3 of 4	00e76400:?GetParentScript:missing	00e76360 00e76400 00e76450 00e77690
+header function: one unit with the class	script	00e776c0	3 of 4	00e76510:?GetParentScript:missing	00e76470 00e76510 00e76520 00e776c0
+header function: one unit with the class	script	00e997b0	3 of 4	00e99750:?GetParentScript:missing	00e996b0 00e99750 00e997b0 00e997c0
+header function: one unit with the class	script	00e998c0	3 of 4	00e99880:?GetParentScript:missing	00e997e0 00e99880 00e998c0 00e998d0
+header function: one unit with the class	script	00e9d7d0	3 of 4	00e9d7a0:?GetParentScript:missing	00e9d700 00e9d7a0 00e9d7d0 00e9d7e0
+header function: one unit with the class	script	00e9da80	3 of 4	00e9da70:?GetParentScript:missing	00e9d9d0 00e9da70 00e9da80 00e9da90
+header function: one unit with the class	script	00eb69d0	3 of 4	00eb54f0:?GetParentScript:missing	00eb5450 00eb54f0 00eb6340 00eb69d0
+header function: one unit with the class	script	00ec4590	3 of 4	00ec4530:?GetParentScript:missing	00ec4490 00ec4530 00ec4590 00ec45a0
+header function: one unit with the class	script	00ec4680	3 of 4	00ec4660:?GetParentScript:missing	00ec45c0 00ec4660 00ec4680 00ec4690
+header function: one unit with the class	script	00ed14d0	3 of 4	00ed14c0:?GetParentScript:missing	00ed1420 00ed14c0 00ed14d0 00ed2890
+header function: one unit with the class	script	00ed5230	3 of 4	00ed51d0:?GetParentScript:missing	00ed5130 00ed51d0 00ed5230 00ed5240
+header function: one unit with the class	script	00ee4cc0	3 of 4	00ee4c50:?GetParentScript:missing	00ee4bb0 00ee4c50 00ee4cc0 00ee4cd0
+header function: one unit with the class	script	00f01c20	3 of 4	00f01c00:?GetParentScript:missing	00f01b60 00f01c00 00f01c20 00f01c30
+header function: one unit with the class	script	00f03950	3 of 4	00f03940:?GetParentScript:missing	00f038a0 00f03940 00f03950 00f03960
+header function: one unit with the class	script	00f03fd0	3 of 4	00f03fc0:?GetParentScript:missing	00f03f20 00f03fc0 00f03fd0 00f03fe0
+header function: one unit with the class	script	00f04330	3 of 4	00f04320:?GetParentScript:missing	00f04280 00f04320 00f04330 00f04340
+header function: one unit with the class	script	00f04470	3 of 4	00f04400:?GetParentScript:missing	00f04360 00f04400 00f04470 00f044f0
+header function: one unit with the class	script	00f0a8e0	3 of 4	00f03840:?GetParentScript:missing	00f037a0 00f03840 00f03870 00f0a8e0
+header function: one unit with the class	script	00f0a930	3 of 4	00f045b0:?GetParentScript:missing	00f04510 00f045b0 00f045c0 00f0a930
+header function: one unit with the class	script	00d0ee10	3 of 5	00d06750:?GetParentScript:missing 00d06770:?OnPredicateFail:missing	00d066b0 00d06750 00d06770 00d06780 00d0ee10
+header function: one unit with the class	script	00d24300	3 of 5	00d242b0:?GetParentScript:missing 00d242f0:?OnPersist:missing	00d24210 00d242b0 00d242f0 00d24300 00d24310
+header function: one unit with the class	script	00d446a0	3 of 5	00d3e290:?GetParentScript:missing 00d3e2b0:?OnPredicateFail:missing	00d3e1f0 00d3e290 00d3e2b0 00d3e2c0 00d446a0
+header function: one unit with the class	script	00e508e0	3 of 5	00e50880:?GetParentScript:missing 00e508d0:?OnPersist:missing	00e507e0 00e50880 00e508d0 00e508e0 00e508f0
+header function: one unit with the class	script	00e6a5c0	3 of 5	00e6a5a0:?GetParentScript:missing 00e6a5b0:?OnPersist:missing	00e6a500 00e6a5a0 00e6a5b0 00e6a5c0 00e6a5d0
+header function: one unit with the class	script	00ea0060	3 of 5	00ea0010:?GetParentScript:missing 00ea0020:?OnPersist:missing	00e9ff70 00ea0010 00ea0020 00ea0060 00ea0070
+header function: one unit with the class	script	00eb9950	3 of 5	00eb88b0:?GetParentScript:missing 00eb88d0:?OnPredicateFail:missing	00eb8810 00eb88b0 00eb88d0 00eb88e0 00eb9950
+header function: one unit with the class	script	00ec42c0	3 of 5	00ec4290:?GetParentScript:missing 00ec42b0:?OnPersist:missing	00ec41f0 00ec4290 00ec42b0 00ec42c0 00ec42d0
+header function: one unit with the class	script	00edc290	3 of 5	00edc270:?GetParentScript:missing 00edc280:?OnPersist:missing	00edc1d0 00edc270 00edc280 00edc290 00edc2a0
+header function: one unit with the class	script	00f04c90	3 of 5	00f04c70:?GetParentScript:missing 00f04c80:?OnPersist:missing	00f04bd0 00f04c70 00f04c80 00f04c90 00f04ca0
+header function: one unit with the class	script	00f051a0	3 of 5	00f05180:?GetParentScript:missing 00f05190:?OnPersist:missing	00f050e0 00f05180 00f05190 00f051a0 00f051b0
+header function: one unit with the class	script	00f05770	3 of 5	00f05740:?GetParentScript:missing 00f05760:?OnPersist:missing	00f056a0 00f05740 00f05760 00f05770 00f057c0
+header function: one unit with the class	script	00f058a0	3 of 5	00f05880:?GetParentScript:missing 00f05890:?OnPersist:missing	00f057e0 00f05880 00f05890 00f058a0 00f058b0
+header function: shared inline form	engine	00869020	4 of 20	005850fd:?GetStyleCardsListUIComponent:missing 005935c4:??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z:missing 005b43a2:?AddClothingToThing:missing 005b4a95:?GetCurrentTotalArmorValue:missing 005b4eba:?CalculateArmorValues:missing 005b5be6:?OnItemHighlighted:missing 005e4430:?Activate:missing 00646dbd:?DrawStatBarOnLeft:missing 00706040:?UpdateHiddenModifiers:missing 00706b50:?GetAppearanceModifierListWithCoversBodyAreaFlags:missing 00846100:?PerformAction:missing 00846410:?PerformAction:missing 008946e0:?CreateObjectOnEntity:missing 00894820:?CreateObject:missing 00894950:?CreateObject:missing 008da0f0:?Spike:missing	0042b040 0057ff92 005850fd 005935c4 005b43a2 005b4a95 005b4eba 005b5be6 005e4430 00646dbd 00706040 00706b50 00846100 00846410 00868e50 00869020 008946e0 00894820 00894950 008da0f0
+header function: shared inline form	engine	007a6760	2 of 3	0077bec0:?OnAppearanceDraw:missing	0077bd70 0077bec0 007a6760
+header function: shared inline form	engine	007d8e20	2 of 3	007d8570:?ProcessInput:missing	007d8570 007d8e20 007d9a80
+header function: shared inline form	engine	0054ef00	3 of 4	00542a30:?Draw:missing	00542a30 00543530 00543910 0054ef00
+header function: shared inline form	script	00d0ee40	3 of 4	00d0c360:?GetParentScript:missing	00d0c2c0 00d0c360 00d0c370 00d0ee40
+header function: shared inline form	engine	00b087c0	4 of 8	00afcc30:?PreparePrimitives:missing 00b1dc70:?AddToBoundingSphere:missing 00b1f200:?PreparePrimitives:missing 00b1fe80:??0:missing	00af8f00 00af8f80 00afcc30 00b05b80 00b087c0 00b1dc70 00b1f200 00b1fe80
+library: one unit for each original file	engine	00cadb50	2 of 12	00cad870:?get_Duration:missing 00cad8b0:?get_CurrentPosition:missing 00cad8f0:?put_CurrentPosition:missing 00cad930:?get_StopTime:missing 00cad970:?put_StopTime:missing 00cad9c0:?get_PrerollTime:missing 00cada00:?put_PrerollTime:missing 00cada40:?get_Rate:missing 00cada80:?put_Rate:missing 00cadae0:?CanSeekForward:missing	00cad400 00cad870 00cad8b0 00cad8f0 00cad930 00cad970 00cad9c0 00cada00 00cada40 00cada80 00cadae0 00cadb50
+library: one unit for each original file	engine	00c3ff90	1 of 2	00c3ff70:?RoundHalfDownToLong:missing	00c3ff70 00c3ff90
+library: one unit for each original file	engine	00ca8610	1 of 2	00ca80c0:?CheckConnect:missing	00ca80c0 00ca8610
+library: one unit for each original file	engine	00c362f0	2 of 3	01214425:?AllocateForAll:differs	00c36270 00c362f0
+library: one unit for each original file	engine	00c6b490	2 of 3	00c6b240:FtoL:missing	00c6b240 00c6b490
+library: one unit for each original file	engine	00c36fb0	4 of 5	01214558:?PostFraction:differs	00c36d80 00c36fb0
+library: one unit for each original file	engine	00c37000	4 of 5	0121456a:?GetMaxRadius:differs	00c36da0 00c37000
+library: one unit for each original file	engine	00c5dd70	1 of 5	00c5da70:?IsWindows9x:missing 01216330:?GetAccelerationLevel:differs 01216338:?GetAccelerationLevel:differs 01216340:?GetAccelerationLevel:differs	00c5da70 00c5dd70
+library: one unit for each original file	engine	00c4aeb0	2 of 6	01215d58:?ReturnBuffer:differs 01215d60:?ReturnBuffer:differs 01215d68:?ReturnBuffer:differs 01215d7a:?WaitForSlot:differs	00c4ac70 00c4aeb0
+library: one unit for each original file	engine	00caef60	7 of 21	00cad4c0:?GetCapabilities:missing 00cad500:?CheckCapabilities:missing 00cad540:?IsFormatSupported:missing 00cad580:?QueryPreferredFormat:missing 00cad5c0:?SetTimeFormat:missing 00cad600:?GetTimeFormat:missing 00cad640:?IsUsingTimeFormat:missing 00cad680:?ConvertTimeFormat:missing 00cad6d0:?SetPositions:missing 00cad720:?GetPositions:missing 00cad790:?GetAvailable:missing 00cad7d0:?GetRate:missing 00cad810:?SetRate:missing 00caf090:?GetCurrentPosition:missing	00cad460 00cad4c0 00cad500 00cad540 00cad580 00cad5c0 00cad600 00cad640 00cad680 00cad6d0 00cad720 00cad790 00cad7d0 00cad810 00caef40 00caef50 00caef60 00caf090 00caf0e0 00caf120 00caf160
+library: one unit for each original file	engine	00c68a50	24 of 25	00c68d70:?SetReverbAllParameters:missing	00c631e0 00c63270 00c632e0 00c63350 00c63480 00c63520 00c635c0 00c63810 00c63b20 00c63c80 00c63d20 00c63db0 00c63e50 00c63ef0 00c63f90 00c64020 00c640b0 00c64140 00c641d0 00c64260 00c642f0 00c64380 00c67a10 00c68a50 00c68d70
+library: one unit for each original file	engine	00c6bd00	2 of 3	00c6bc80:?SetLP:missing	00c6bbd0 00c6bc80 00c6bd00
+library: one unit for each original file	engine	00c6cc60	1 of 4	00c6caf0:?MixDelayTapRampUp:missing 00c6cb80:?MixDelayTapRampDown:missing 00c6cc10:?MixDelayTap:missing	00c6caf0 00c6cb80 00c6cc10 00c6cc60
+library: one unit for each original file	engine	00caf230	2 of 7	00cace70:?GetIDsOfNames:missing 00caed50:?Invoke:missing 012171e0:??0:differs 012171e8:??0:differs 012171f3:??0:differs	00cacd90 00cace70 00caed50 00caf230
+library: one unit for each original file	engine	00c2d890	4 of 7	00c2d820:SamplesToBytes:missing 00c2d840:?GetBytesPerSecond:missing 00c2d970:GetBytesPerSample:missing	00c2d790 00c2d7d0 00c2d800 00c2d820 00c2d840 00c2d890 00c2d970
+one unit (same original file)	engine	005f1b10	5 of 12	005ee99d:?IsAbilityQuickAccessEventInQueue:missing 005eede2:?InitialiseAbilities:missing 005eeff2:?GetMagicListUIComponent:missing 005f519f:?ConstructScreen:missing 005f694d:?ResetAssignedAbilities:missing 005f6a6f:?ResetAssignedAbilitiesPC:missing 005f6e40:?OnSerialise:missing	005ede37 005ede93 005edfd9 005ee3b3 005ee99d 005eede2 005eeff2 005f1b10 005f694d 005f6a6f 005f6e40
+one unit (same original file)	engine	0040cec0	3 of 14	00406820:?ConvertFloatToVideoOptionQuality:missing 00406d90:?ClampResolution:missing 004084b0:?GetMaxEffectsDetail:missing 00408500:?GetMaxTextureDetail:missing 00408550:?GetMaxShadowDetail:missing 004085a0:?GetMaxMeshDetail:missing 004093e0:?SetDefaultValuesVideo:missing 00409b70:?SetDefaultValuesForNewProfile:missing 0040a7f0:?ApplyVideoValues:missing 0040bca0:?LoadGameState:missing 0040c790:?SetDefaultValues:missing	00406820 00406d90 004083e0 004084b0 00408500 00408550 004085a0 004093e0 00409b70 0040a7f0 0040bca0 0040c790 0040cec0
+one unit (same original file)	engine	0099dcb0	1 of 2	0099dcb0:_DisplayErrorDialog@8:unknown	0099d470 0099dcb0
+one unit (same original file)	engine	00ac8540	1 of 2	00ac8170:?PaintSegment:differs	00ac8170 00ac8540
+one unit (same original file)	engine	005d1f0c	2 of 3	005ce0e6:?ConstructPersonalityList:missing	005ce0e6 005d1f0c
+one unit (same original file)	engine	0074ec50	2 of 3	0074ee90:?RewardHeroWithItems:missing	0074e860 0074ec50
+one unit (same original file)	engine	00652fa4	4 of 5	00646762:?DrawStatBarOnLeft:missing	00646762 00652fa4
+one unit (same original file)	engine	00a9bbe0	5 of 6	00a9b930:?RegisterClothSubChunkType:missing	00a9b930 00a9bbe0
+one unit (same original file)	engine	00438570	11 of 13	00439070:?DrawPreparePrimitivesForEngine:missing 0043b570:??0:missing	00438570 00439070 0043b570
+one unit (same original file)	engine	004a5e90	2 of 3	004a34f0:?AutoLoadRegionLeaving:missing	004a3200 004a34f0 004a5e90
+one unit (same original file)	engine	004caa00	2 of 3	004ca390:?ConstructFromBinarySave:missing	004c7a70 004ca390 004caa00
+one unit (same original file)	engine	00573792	2 of 3	005729d8:?AddStatToList:missing	0056ed74 005729d8 00573792
+one unit (same original file)	engine	00577ac0	2 of 3	00577216:?OpenInventoryInternal:missing	0056ea9a 00577216 00577ac0
+one unit (same original file)	engine	0060eeb0	2 of 3	0060c900:?ConstructMapList:missing	005ff190 0060c900 0060eeb0
+one unit (same original file)	engine	0064ca15	2 of 3	0064bfba:?Draw:missing	00643ca1 0064bfba 0064ca15
+one unit (same original file)	engine	0064ed4f	2 of 3	0064d7a6:?DrawChargeGraphic:missing	00643d5d 0064d7a6 0064ed4f
+one unit (same original file)	engine	0073b0d0	2 of 3	0073aea0:??1:missing	0073ae70 0073aea0 0073b0d0
+one unit (same original file)	engine	007da520	2 of 3	007da400:?GetCurrentScore:missing	007da230 007da400 007da520
+one unit (same original file)	engine	008886e0	2 of 3	008884d0:?GetLevelTheme:missing	008873c0 008884d0 008886e0
+one unit (same original file)	engine	00a187c0	2 of 3	00a18760:?GetPointIntersectionFromTo:missing	00a17690 00a18760 00a187c0
+one unit (same original file)	engine	00a577b0	2 of 3	00a57030:?Intersects2D:missing	00a56ff0 00a57030 00a577b0
+one unit (same original file)	engine	00a593f0	2 of 3	00a58b50:?GetFirstIntersectionWithTriangle:missing	00a58a60 00a58b50 00a593f0
+one unit (same original file)	engine	0094fbb0	3 of 5	00951070:?IntoGround:missing 00952890:?UpdateGround:missing	0094fbb0 00951070 00952890
+one unit (same original file)	engine	006c6e80	4 of 6	006c5a80:??0:missing 006c6040:?InformRelevantThingsOfDeed:missing	006c5a80 006c6040 006c6e80
+one unit (same original file)	engine	009c53a0	4 of 6	009c37a0:?OnFileReadCompletion:missing 009c3820:?OnFileWriteCompletion:missing	009c37a0 009c3820 009c53a0
+one unit (same original file)	engine	006b3b80	3 of 4	006b3ff0:?Update:missing	006b2bd0 006b3950 006b3b80 006b3ff0
+one unit (same original file)	engine	00774c60	3 of 4	00774d20:?BuyItem:missing	00773ee0 00774b40 00774c60 00774d20
+one unit (same original file)	engine	00989cb0	2 of 4	00989230:?UpdateObjectSpaceTextureTransform:missing 00989760:?UpdateAmbient:missing	00989230 00989760 00989cb0 0098b930
+one unit (same original file)	engine	00a78800	3 of 4	00a77420:?Unlock:missing	00a75b60 00a773e0 00a77420 00a78800
+one unit (same original file)	engine	00b81640	2 of 4	00b812f0:?Render:missing 00b814b0:?Render:missing	00b806e0 00b812f0 00b814b0 00b81640
+one unit (same original file)	engine	0048e78e	4 of 5	0048fab6:?DrawButtonText:missing	0048de44 0048e062 0048e78e 0048fab6
+one unit (same original file)	engine	009faf70	4 of 5	009fb750:?LoadFromDataStreamToPreallocatedSurface:missing	009f9df0 009f9e00 009faf70 009fb750
+one unit (same original file)	engine	0049dfb0	3 of 5	0049d8c0:?EventIsWorldEvent:missing 0049e1d0:?ReceiveLocalEvent:missing	0049d8c0 0049d8e0 0049d980 0049dfb0 0049e1d0
+one unit (same original file)	engine	0041a540	3 of 6	0041a5b0:?GetScoreboardImageCacheDir:missing 0041a600:?GetPhotojournalDir:missing 0041a650:?GetTattooUserDir:missing	0041a4c0 0041a4f0 0041a540 0041a5b0 0041a600 0041a650
+one unit (same original file)	engine	006e94d0	4 of 7	006e89b0:?GetAttackerPlacementVector:missing 006f2c00:??R:missing 006f2de0:??R:missing	006e8460 006e8810 006e8850 006e89b0 006e94d0 006f2c00 006f2de0
+one unit (same original file)	engine	00753e90	5 of 7	00753c70:?FrameUpdate:missing 008633b0:?ReorientBodyYZForSlopes:missing	007517b0 00751a70 00751ad0 00753c70 00753e90 00754e70 008633b0
+one unit (same original file)	engine	008f2280	4 of 8	008f0bd0:?DealCards:missing 008f0eb0:?CardsTurning:missing 008f10b0:?ShuffleCards:missing 008f1e30:?EnterGame:missing	008f0660 008f0b20 008f0b80 008f0bd0 008f0eb0 008f10b0 008f1e30 008f2280
+origin not known	engine	006f96c0	2 of 3	006f95a0:?GetExtraEventsBetweenTimes:missing	006f95a0 006f96c0 006faf80
+origin not known	engine	00521620	3 of 4	0052b030:?_M_insert_overflow:missing	00521620 005269b0 005269f0 0052b030

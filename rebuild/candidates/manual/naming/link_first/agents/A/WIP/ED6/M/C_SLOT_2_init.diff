@@ -1,0 +1,204 @@
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_Alloc_00d90a50.cpp b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_Alloc_00d90a50.cpp
+index 578e14a7f0..19180752cf 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_Alloc_00d90a50.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_Alloc_00d90a50.cpp
+@@ -48,10 +48,10 @@ public:
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CJamesCommentMarkerAdv();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
++    virtual void Init();                                 // slot 2, the class's own (0x00D90B00)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ };
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_GetParentScript_00d90af0.cpp b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_GetParentScript_00d90af0.cpp
+index 4c46c474fd..daf911bdb3 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_GetParentScript_00d90af0.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_GetParentScript_00d90af0.cpp
+@@ -39,10 +39,10 @@ public:
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CJamesCommentMarkerAdv();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
++    virtual void Init();                                 // slot 2, the class's own (0x00D90B00)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ };
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_scalardeletingdestructor_00d90b10.cpp b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_scalardeletingdestructor_00d90b10.cpp
+index 917e63272f..152c415d84 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_scalardeletingdestructor_00d90b10.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_scalardeletingdestructor_00d90b10.cpp
+@@ -45,6 +45,7 @@ public:
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
++    virtual void Init();                                 // slot 2, the class's own (0x00D90B00)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ };
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_Alloc_00d906d0.cpp b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_Alloc_00d906d0.cpp
+index 03caeb303d..a92dcb5096 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_Alloc_00d906d0.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_Alloc_00d906d0.cpp
+@@ -48,10 +48,10 @@ public:
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CJamesCommentMarker();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
++    virtual void Init();                                 // slot 2, the class's own (0x00D90780)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ };
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_GetParentScript_00d90770.cpp b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_GetParentScript_00d90770.cpp
+index 3501975e50..621b75f2a8 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_GetParentScript_00d90770.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_GetParentScript_00d90770.cpp
+@@ -39,10 +39,10 @@ public:
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CJamesCommentMarker();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
++    virtual void Init();                                 // slot 2, the class's own (0x00D90780)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ };
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_scalardeletingdestructor_00d90790.cpp b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_scalardeletingdestructor_00d90790.cpp
+index e683e37826..239d0e5a80 100644
+--- a/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_scalardeletingdestructor_00d90790.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_scalardeletingdestructor_00d90790.cpp
+@@ -45,6 +45,7 @@ public:
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
++    virtual void Init();                                 // slot 2, the class's own (0x00D90780)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ };
+diff --git a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCInfectedBalverine_Alloc_00e02870.cpp b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCInfectedBalverine_Alloc_00e02870.cpp
+index d094c2b547..3f871d77a6 100644
+--- a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCInfectedBalverine_Alloc_00e02870.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCInfectedBalverine_Alloc_00e02870.cpp
+@@ -48,10 +48,10 @@ public:
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CInfectedBalverine();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
++    virtual void Init();                                 // slot 2, the class's own (0x00E02920)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ };
+diff --git a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCInfectedBalverine_scalardeletingdestructor_00e02930.cpp b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCInfectedBalverine_scalardeletingdestructor_00e02930.cpp
+index a9891ca487..b51756d4a2 100644
+--- a/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCInfectedBalverine_scalardeletingdestructor_00e02930.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCInfectedBalverine_scalardeletingdestructor_00e02930.cpp
+@@ -45,6 +45,7 @@ public:
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
++    virtual void Init();                                 // slot 2, the class's own (0x00E02920)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ };
+diff --git a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_Alloc_00ea7a60.cpp b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_Alloc_00ea7a60.cpp
+index 5c57358416..b7644b8f60 100644
+--- a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_Alloc_00ea7a60.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_Alloc_00ea7a60.cpp
+@@ -48,10 +48,10 @@ public:
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CHistoryBookcase();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_MazeResearchScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
++    virtual void Init();                                 // slot 2, the class's own (0x00EA7B10)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ };
+diff --git a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_GetParentScript_00ea7b00.cpp b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_GetParentScript_00ea7b00.cpp
+index 2e4a61ae03..523e7927f6 100644
+--- a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_GetParentScript_00ea7b00.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_GetParentScript_00ea7b00.cpp
+@@ -39,10 +39,10 @@ public:
+         {
+             PMasterData = (CQ_SunnyvaleMasterData*)data;
+         }
+-        virtual ~CHistoryBookcase();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_MazeResearchScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
++    virtual void Init();                                 // slot 2, the class's own (0x00EA7B10)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ };
+diff --git a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_scalardeletingdestructor_00ea7b20.cpp b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_scalardeletingdestructor_00ea7b20.cpp
+index 0915cfb42f..6689ec8a46 100644
+--- a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_scalardeletingdestructor_00ea7b20.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_scalardeletingdestructor_00ea7b20.cpp
+@@ -45,6 +45,7 @@ public:
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_MazeResearchScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
++    virtual void Init();                                 // slot 2, the class's own (0x00EA7B10)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ };
+diff --git a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_Alloc_00ef3e20.cpp b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_Alloc_00ef3e20.cpp
+index 0b1cd2e6f3..f4373d1be3 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_Alloc_00ef3e20.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_Alloc_00ef3e20.cpp
+@@ -48,10 +48,10 @@ public:
+         {
+             PMasterData = (CEmptyData*)data;
+         }
+-        virtual ~CLeader();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
++    virtual void Init();                                 // slot 2, the class's own (0x00EF3ED0)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ };
+diff --git a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_GetParentScript_00ef3ec0.cpp b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_GetParentScript_00ef3ec0.cpp
+index 65ea938486..c37f679c3d 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_GetParentScript_00ef3ec0.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_GetParentScript_00ef3ec0.cpp
+@@ -39,10 +39,10 @@ public:
+         {
+             PMasterData = (CEmptyData*)data;
+         }
+-        virtual ~CLeader();
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
++    virtual void Init();                                 // slot 2, the class's own (0x00EF3ED0)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ };
+diff --git a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_scalardeletingdestructor_00ef3ee0.cpp b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_scalardeletingdestructor_00ef3ee0.cpp
+index 17b54de737..4e5e9d41be 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_scalardeletingdestructor_00ef3ee0.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCLeader_scalardeletingdestructor_00ef3ee0.cpp
+@@ -45,6 +45,7 @@ public:
+         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& me);
+     private:
+     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
++    virtual void Init();                                 // slot 2, the class's own (0x00EF3ED0)
+ public:
+     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+ };

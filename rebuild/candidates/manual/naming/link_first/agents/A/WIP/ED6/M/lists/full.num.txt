@@ -1,0 +1,42 @@
+rows with their function 58483 31 s
+455891	functions
+295392	without an address	pick-any
+51657	objects
+50362	with an address	pick-any	equal	no
+35128	with an address	pick-any	equal	used
+34505	with an address	strong	equal	own
+21534	with an address	pick-any	equal	own
+4926	with an address	pick-any	differs	no
+3844	with an address	pick-any	equal	by another strong function
+3583	without an address	strong
+2049	name with two or more addresses	equal
+1654	with an address	pick-any	differs	used
+1453	with an address	strong	equal	by another strong function
+1452	without an address	static
+1064	with an address	static	equal	own
+483	with an address	strong	equal	used
+444	NO OBJECT
+142	with an address	static	equal	used
+109	name without an address, code refers to it	address not known	one form
+93	with an address	pick-any	unknown	used
+79	name without an address, code refers to it	address not known	several forms
+58	with an address	static	unknown	used
+55	objects without a function
+55	row without its function in the object
+52	with an address	static	equal	no
+38	name with two or more addresses	differs
+37	with an address	pick-any	unknown	by another strong function
+36	with an address	static	differs	no
+36	with an address	pick-any	unknown	no
+23	with an address	static	equal	by another strong function
+13	with an address	strong	unknown	own
+7	with an address	pick-any	differs	by another strong function
+6	name with two or more addresses	unknown
+4	with an address	strong	differs	used
+3	with an address	static	unknown	no
+3	with an address	static	differs	used
+2	with an address	static	differs	by another strong function
+2	name without an address, code refers to it	address known from the call places	one form
+1	with an address	pick-any	unknown	own
+1	with an address	strong	differs	by another strong function
+1	name without an address, code refers to it	address known from the call places	several forms

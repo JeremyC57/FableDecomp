@@ -1,0 +1,1084 @@
+diff --git a/rebuild/src/compiled/00/4d/CFishingDef_GetSizeofClass_004de912.cpp b/rebuild/src/compiled/00/4d/CFishingDef_GetSizeofClass_004de912.cpp
+index ebbdac3d2d..04b7402d22 100644
+--- a/rebuild/src/compiled/00/4d/CFishingDef_GetSizeofClass_004de912.cpp
++++ b/rebuild/src/compiled/00/4d/CFishingDef_GetSizeofClass_004de912.cpp
+@@ -1,5 +1,15 @@
++// CFishingDef::GetSizeofClass() -- the size of the class
++// Leaf: ?GetSizeofClass@CFishingDef@@UAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DE912, 4 bytes, compiled for size.
++// Name: Ego_r.pdb and FableWin.pdb; the slot of the class table that the landed constructor stores.
++#define FABLE_RETAIL_CFISHINGDEF_VIRTUAL_DECLS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CFISHINGDEF_PASS22
++#include "fable_string.h"
++#include "engine/CFishingDef.h"
+ #pragma optimize("s",on)
+-int __fastcall CFishingDef_GetSizeofClass()
++unsigned long CFishingDef::GetSizeofClass()
+ {
+     return 124;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCMoneyReceiver_scalardeletingdestructor_004d87fc.cpp b/rebuild/src/compiled/00/4d/CTCMoneyReceiver_scalardeletingdestructor_004d87fc.cpp
+index dd20e0126a..95d976cd14 100644
+--- a/rebuild/src/compiled/00/4d/CTCMoneyReceiver_scalardeletingdestructor_004d87fc.cpp
++++ b/rebuild/src/compiled/00/4d/CTCMoneyReceiver_scalardeletingdestructor_004d87fc.cpp
+@@ -1,12 +1,6 @@
+-#pragma optimize("s", on)
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-void* __fastcall CTCMoneyReceiver_ScalarDeletingDestructor(void* receiver, int, unsigned int flags)
+-{
+-    ((CTCBase*)(receiver))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(receiver);
+-    return receiver;
+-}
+\ No newline at end of file
++// CTCMoneyReceiver::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCMoneyReceiver@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004D87FC, 28 bytes; slot 0 of the class table of CTCMoneyReceiver.
++// TU: VC7.1 writes the function beside the class table. The file of 0x004D49DD stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/4d/CTCMoneyReceiver_CTCMoneyReceiver_004d49dd.cpp"
+diff --git a/rebuild/src/compiled/00/4e/CReplaceableMeshDef_GetSizeofClass_004e3e69.cpp b/rebuild/src/compiled/00/4e/CReplaceableMeshDef_GetSizeofClass_004e3e69.cpp
+index cd5b50cc2e..23eac5847d 100644
+--- a/rebuild/src/compiled/00/4e/CReplaceableMeshDef_GetSizeofClass_004e3e69.cpp
++++ b/rebuild/src/compiled/00/4e/CReplaceableMeshDef_GetSizeofClass_004e3e69.cpp
+@@ -1,5 +1,15 @@
++// CReplaceableMeshDef::GetSizeofClass() -- the size of the class
++// Leaf: ?GetSizeofClass@CReplaceableMeshDef@@UAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E3E69, 4 bytes, compiled for size.
++// Name: Ego_r.pdb and FableWin.pdb; the slot of the class table that the landed constructor stores.
++#define FABLE_RETAIL_CREPLACEABLEMESHDEF_VIRTUAL_DECLS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CREPLACEABLEMESHDEF_PASS22
++#include "fable_string.h"
++#include "engine/CReplaceableMeshDef.h"
+ #pragma optimize("s",on)
+-int __fastcall CReplaceableMeshDef_GetSizeofClass()
++unsigned long CReplaceableMeshDef::GetSizeofClass()
+ {
+     return 52;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4e/CSkeletalMorphDef_Copy_004e28b6.cpp b/rebuild/src/compiled/00/4e/CSkeletalMorphDef_Copy_004e28b6.cpp
+index cd963f1fd2..90cc34dab7 100644
+--- a/rebuild/src/compiled/00/4e/CSkeletalMorphDef_Copy_004e28b6.cpp
++++ b/rebuild/src/compiled/00/4e/CSkeletalMorphDef_Copy_004e28b6.cpp
+@@ -1,20 +1,20 @@
+-// CSkeletalMorphDef::Copy 0x004e28b6
+-// NF48 (round 7): the +0x28 member is Ego_r.pdb CSkeletalMorphDef::SkeletalMorphs, the shared CArray<CDefString> (engine/CArray.h, a
+-// public STLport 4.6.2 std::vector<CDefString>; was the stand-in Sub::Copy); FABLE_RETAIL_STLP_VECTOR_ASSIGN declares
+-// vector<CDefString>::operator= (0x0046078C) out of line, which CArray's implicit operator= calls.
+-#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+-#include "engine/CArray.h"
+-class CDefString;
++// CSkeletalMorphDef::Copy(const CDefClassBase* other) -- copies the base and the list SkeletalMorphs of another CSkeletalMorphDef
++// Leaf: ?Copy@CSkeletalMorphDef@@UAEXPBVCDefClassBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E28B6, 31 bytes, compiled for size.
++// Name: Ego_r.pdb and FableWin.pdb; the slot of the class table that the landed constructor 0x004E2895 stores.
++// Callees: CDefClassBase::operator= 0x00431F10 and vector<CDefString>::operator= 0x0046078C, both out of line.
++// Shape: the two assignments stand in Copy itself. Written as `*this = *other` the compiler makes an assignment of the class and only jumps to it (5 bytes), as in
++//   the rows of the classes that have such a function in Fable.exe (0x004DFFBE).
++#define FABLE_RETAIL_CSKELETALMORPHDEF_VIRTUAL_DECLS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
+-
+-class CSkeletalMorphDef { public:
+-    char pad[0x28];
+-    CArray<CDefString> SkeletalMorphs;   // +0x28 (Ego_r.pdb CSkeletalMorphDef::SkeletalMorphs)
+-};
+-
+-void __fastcall CSkeletalMorphDef_Copy(CSkeletalMorphDef* self, void* edx, const char* src)
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#include "fable_string.h"
++#include "engine/CSkeletalMorphDef.h"
++#pragma optimize("s",on)
++void CSkeletalMorphDef::Copy(const CDefClassBase* other)
+ {
+-    ((CDefClassBase*)self)->operator=(*(const CDefClassBase*)(src));
+-    self->SkeletalMorphs = ((const CSkeletalMorphDef*)src)->SkeletalMorphs;
+-}
+\ No newline at end of file
++    CDefClassBase::operator=(*other);
++    SkeletalMorphs = static_cast<const CSkeletalMorphDef*>(other)->SkeletalMorphs;
++}
+diff --git a/rebuild/src/compiled/00/6c/CTCFadeOutAndIn_scalardeletingdestructor_006c4430.cpp b/rebuild/src/compiled/00/6c/CTCFadeOutAndIn_scalardeletingdestructor_006c4430.cpp
+index 81256b0380..02227e9996 100644
+--- a/rebuild/src/compiled/00/6c/CTCFadeOutAndIn_scalardeletingdestructor_006c4430.cpp
++++ b/rebuild/src/compiled/00/6c/CTCFadeOutAndIn_scalardeletingdestructor_006c4430.cpp
+@@ -1,29 +1,6 @@
+-// CTCFadeOutAndIn::`scalar deleting destructor'(unsigned int) -- the implicit ~CTCFadeOutAndIn (FadingThings through ~vector<CIntelligentPointer<CThing> > 0x004406D0, then ~CTCBase 0x00686830), then free the object on flag bit 0
+-// Leaf: ?CTCFadeOutAndIn_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006C4430; speed-optimised TU.
+-// NF72 (round 7, q10901): the member destructor call @ 0x004406D0 binds the STLport
+-//   ??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ instead of the
+-//   DestructMember_004406d0 stand-in, and the local CTCBase model is replaced by the shared engine/CTCFadeOutAndIn.h (retail branch: CTCBase base,
+-//   FadingThings std::vector<CIntelligentPointer<CThing> > at +0x18).
+-// NF75 (round 7, land1117fu q10936): FadingThings is protected; this stand-in reaches it by name as a friend of the class (overlay opt-in
+-//   FABLE_RETAIL_CTCFADEOUTANDIN_SDD_FRIEND in engine/CTCFadeOutAndIn.h), not through NF72's held offset cast. The function's own spelling
+-//   stays the landed free-function form: emitting the compiler's ??_G needs a TU that emits the class's vtable.
+-#pragma optimize("t", on)
+-#define FABLE_RETAIL_CTCFADEOUTANDIN
+-#define FABLE_RETAIL_CTCFADEOUTANDIN_SDD_FRIEND
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+-#include "engine/ETCInterfaceType.h"
+-#include "engine/CTCFadeOutAndIn.h"
+-
+-void* __fastcall CTCFadeOutAndIn_CompositeScalarDeletingDestructor(void* andIn, int, unsigned int flags)
+-{
+-    // ~CTCFadeOutAndIn, expanded as the compiler-generated ??_G expands the implicit destructor: the member, then the base.
+-    typedef std::vector<CIntelligentPointer<CThing> > TThingPointerVector;
+-    CTCFadeOutAndIn* fadeOutAndIn = static_cast<CTCFadeOutAndIn*>(andIn);
+-    fadeOutAndIn->FadingThings.~TThingPointerVector();
+-    fadeOutAndIn->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(andIn);
+-    return andIn;
+-}
++// CTCFadeOutAndIn::`scalar deleting destructor'(unsigned int flags) -- destroys the members (0x004406D0), then calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCFadeOutAndIn@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006C4430, 40 bytes; slot 0 of the class table of CTCFadeOutAndIn.
++// TU: VC7.1 writes the function beside the class table. The file of 0x006C3C30 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/6c/CTCFadeOutAndIn_CTCFadeOutAndIn_006c3c30.cpp"
+diff --git a/rebuild/src/compiled/00/77/CTCTimeAppearanceFade_scalardeletingdestructor_00778860.cpp b/rebuild/src/compiled/00/77/CTCTimeAppearanceFade_scalardeletingdestructor_00778860.cpp
+index cd59dfb02d..3a75f30640 100644
+--- a/rebuild/src/compiled/00/77/CTCTimeAppearanceFade_scalardeletingdestructor_00778860.cpp
++++ b/rebuild/src/compiled/00/77/CTCTimeAppearanceFade_scalardeletingdestructor_00778860.cpp
+@@ -1,17 +1,6 @@
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-struct CTCTimeAppearanceFade {
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CTCTimeAppearanceFade_scalar_deleting_destructor(CTCTimeAppearanceFade* fade, int edx_unused, unsigned int flags)
+-{
+-    ((CTCBase*)(fade))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(fade);
+-    return fade;
+-}
+\ No newline at end of file
++// CTCTimeAppearanceFade::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCTimeAppearanceFade@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00778860, 30 bytes; slot 0 of the class table of CTCTimeAppearanceFade.
++// TU: VC7.1 writes the function beside the class table. The file of 0x007785E0 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/77/CTCTimeAppearanceFade_CTCTimeAppearanceFade_007785e0.cpp"
+diff --git a/rebuild/src/compiled/00/78/CTCBob_scalardeletingdestructor_00787a40.cpp b/rebuild/src/compiled/00/78/CTCBob_scalardeletingdestructor_00787a40.cpp
+index fa0fc4de02..ae18ab69c3 100644
+--- a/rebuild/src/compiled/00/78/CTCBob_scalardeletingdestructor_00787a40.cpp
++++ b/rebuild/src/compiled/00/78/CTCBob_scalardeletingdestructor_00787a40.cpp
+@@ -1,17 +1,6 @@
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-class CTCBob { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CTCBob_scalar_deleting_destructor(CTCBob* bob, int edx_unused, unsigned int flags)
+-{
+-    ((CTCBase*)(bob))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(bob);
+-    return bob;
+-}
+\ No newline at end of file
++// CTCBob::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCBob@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00787A40, 30 bytes; slot 0 of the class table of CTCBob.
++// TU: VC7.1 writes the function beside the class table. The file of 0x00787750 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/78/CTCBob_CTCBob_00787750.cpp"
+diff --git a/rebuild/src/compiled/00/78/CTCMeleeTrap_scalardeletingdestructor_007894d3.cpp b/rebuild/src/compiled/00/78/CTCMeleeTrap_scalardeletingdestructor_007894d3.cpp
+index 5f5223b5ed..6a5b095ca0 100644
+--- a/rebuild/src/compiled/00/78/CTCMeleeTrap_scalardeletingdestructor_007894d3.cpp
++++ b/rebuild/src/compiled/00/78/CTCMeleeTrap_scalardeletingdestructor_007894d3.cpp
+@@ -1,11 +1,6 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x007891F8 now binds its PDB spelling ??1CTCTrapBase@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCMeleeTrap_Destruct@@YIXPAX@Z.
+-class CTCTrapBase { public: virtual ~CTCTrapBase(); };
+-void* __fastcall CTCMeleeTrap_ScalarDeletingDestructor(void* trap, int, unsigned int flags)
+-{
+-    reinterpret_cast<CTCTrapBase*>(trap)->CTCTrapBase::~CTCTrapBase();
+-    if (flags & 1)
+-        operator delete(trap);
+-    return trap;
+-}
+\ No newline at end of file
++// CTCMeleeTrap::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x007891F8); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCMeleeTrap@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007894D3, 28 bytes; slot 0 of the class table of CTCMeleeTrap.
++// TU: VC7.1 writes the function beside the class table. The file of 0x00787DBC stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/78/CTCMeleeTrap_CTCMeleeTrap_00787dbc.cpp"
+diff --git a/rebuild/src/compiled/00/78/CTCTrapBase_scalardeletingdestructor_007894b7.cpp b/rebuild/src/compiled/00/78/CTCTrapBase_scalardeletingdestructor_007894b7.cpp
+index ff36f901c5..f991ea1de8 100644
+--- a/rebuild/src/compiled/00/78/CTCTrapBase_scalardeletingdestructor_007894b7.cpp
++++ b/rebuild/src/compiled/00/78/CTCTrapBase_scalardeletingdestructor_007894b7.cpp
+@@ -1,11 +1,6 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x007891F8 now binds its PDB spelling ??1CTCTrapBase@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCTrapBase_Destruct@@YIXPAX@Z.
+-class CTCTrapBase { public: virtual ~CTCTrapBase(); };
+-void* __fastcall CTCTrapBase_ScalarDeletingDestructor(void* trap, int, unsigned int flags)
+-{
+-    reinterpret_cast<CTCTrapBase*>(trap)->CTCTrapBase::~CTCTrapBase();
+-    if (flags & 1)
+-        operator delete(trap);
+-    return trap;
+-}
+\ No newline at end of file
++// CTCTrapBase::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the class, 0x007891F8;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCTrapBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007894B7, 28 bytes; slot 0 of the class table of CTCTrapBase.
++// TU: VC7.1 writes the function beside the class table. The file of 0x0078918D stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/78/CTCTrapBase_CTCTrapBase_0078918d.cpp"
+diff --git a/rebuild/src/compiled/00/7a/CTCAIScratchpad_scalardeletingdestructor_007ada80.cpp b/rebuild/src/compiled/00/7a/CTCAIScratchpad_scalardeletingdestructor_007ada80.cpp
+index c1a0e75ba3..95fe94acb1 100644
+--- a/rebuild/src/compiled/00/7a/CTCAIScratchpad_scalardeletingdestructor_007ada80.cpp
++++ b/rebuild/src/compiled/00/7a/CTCAIScratchpad_scalardeletingdestructor_007ada80.cpp
+@@ -1,18 +1,6 @@
+-// Leaf: ?CTCAIScratchpad_scalar_deleting_destructor@@YIPAXPAVCTCAIScratchpad@@HI@Z
+-// agentNF182 (2026-11-20), in-place respelling of this row's existing local model: the destructor it calls is ??1CTCAIScratchpad@@UAE@XZ 0x007ADAA0
+-//   (Ego_r.pdb + FableWin.pdb; its landed row defines that leaf), declared virtual as in retail and called by qualified name so the
+-//   call stays direct. The real ??_G is emitted only by a TU that compiles a CTCAIScratchpad constructor or destructor (retail TU-mate: the
+-//   out-of-line constructor, a separate landed row), so the self leaf stays a stand-in (NF182 NOTES).
+-class CTCAIScratchpad { public:
+-    virtual ~CTCAIScratchpad();      // 0x007ADAA0
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CTCAIScratchpad_scalar_deleting_destructor(CTCAIScratchpad* scratchpad, int edx_unused, unsigned int flags)
+-{
+-    scratchpad->CTCAIScratchpad::~CTCAIScratchpad();
+-    if (flags & 1)
+-        operator delete(scratchpad);
+-    return scratchpad;
+-}
+\ No newline at end of file
++// CTCAIScratchpad::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the class, 0x007ADAA0;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCAIScratchpad@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007ADA80, 30 bytes; slot 0 of the class table of CTCAIScratchpad.
++// TU: VC7.1 writes the function beside the class table. The file of 0x007ABB80 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/7a/CTCAIScratchpad_CTCAIScratchpad_007abb80.cpp"
+diff --git a/rebuild/src/compiled/00/7a/CTCRockTrollShield_scalardeletingdestructor_007af870.cpp b/rebuild/src/compiled/00/7a/CTCRockTrollShield_scalardeletingdestructor_007af870.cpp
+index f1188656e9..1a08393620 100644
+--- a/rebuild/src/compiled/00/7a/CTCRockTrollShield_scalardeletingdestructor_007af870.cpp
++++ b/rebuild/src/compiled/00/7a/CTCRockTrollShield_scalardeletingdestructor_007af870.cpp
+@@ -1,17 +1,6 @@
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-struct CTCRockTrollShield {
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CTCRockTrollShield_scalar_deleting_destructor(CTCRockTrollShield* shield, int edx_unused, unsigned int flags)
+-{
+-    ((CTCBase*)(shield))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(shield);
+-    return shield;
+-}
+\ No newline at end of file
++// CTCRockTrollShield::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCRockTrollShield@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007AF870, 30 bytes; slot 0 of the class table of CTCRockTrollShield.
++// TU: VC7.1 writes the function beside the class table. The file of 0x007AEE10 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/7a/CTCRockTrollShield_CTCRockTrollShield_007aee10.cpp"
+diff --git a/rebuild/src/compiled/00/7b/CTCTavern_scalardeletingdestructor_007bad00.cpp b/rebuild/src/compiled/00/7b/CTCTavern_scalardeletingdestructor_007bad00.cpp
+index b25ebcbddd..4186cacdbb 100644
+--- a/rebuild/src/compiled/00/7b/CTCTavern_scalardeletingdestructor_007bad00.cpp
++++ b/rebuild/src/compiled/00/7b/CTCTavern_scalardeletingdestructor_007bad00.cpp
+@@ -1,17 +1,6 @@
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-class CTCTavern { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CTCTavern_scalar_deleting_destructor(CTCTavern* tavern, int edx_unused, unsigned int flags)
+-{
+-    ((CTCBase*)(tavern))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(tavern);
+-    return tavern;
+-}
+\ No newline at end of file
++// CTCTavern::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCTavern@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007BAD00, 30 bytes; slot 0 of the class table of CTCTavern.
++// TU: VC7.1 writes the function beside the class table. The file of 0x007BABC0 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/7b/CTCTavern_CTCTavern_007babc0.cpp"
+diff --git a/rebuild/src/compiled/00/7c/CTCCreatureGeneratorCreator_scalardeletingdestructor_007c9eb0.cpp b/rebuild/src/compiled/00/7c/CTCCreatureGeneratorCreator_scalardeletingdestructor_007c9eb0.cpp
+index 4d5013b18a..700bdece00 100644
+--- a/rebuild/src/compiled/00/7c/CTCCreatureGeneratorCreator_scalardeletingdestructor_007c9eb0.cpp
++++ b/rebuild/src/compiled/00/7c/CTCCreatureGeneratorCreator_scalardeletingdestructor_007c9eb0.cpp
+@@ -1,18 +1,6 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-void* __fastcall CTCCreatureGeneratorCreator_CompositeScalarDeletingDestructor(void* creator, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(creator) + 17))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CTCBase*)(creator))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(creator);
+-    return creator;
+-}
+\ No newline at end of file
++// CTCCreatureGeneratorCreator::`scalar deleting destructor'(unsigned int flags) -- destroys the members (0x00A01C10), then calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCCreatureGeneratorCreator@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007C9EB0, 40 bytes; slot 0 of the class table of CTCCreatureGeneratorCreator.
++// TU: VC7.1 writes the function beside the class table. The file of 0x007C9720 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/7c/CTCCreatureGeneratorCreator_CTCCreatureGeneratorCreator_007c9720.cpp"
+diff --git a/rebuild/src/compiled/00/7d/CTCWallMount_scalardeletingdestructor_007df2e0.cpp b/rebuild/src/compiled/00/7d/CTCWallMount_scalardeletingdestructor_007df2e0.cpp
+index d511dc870f..0cacb19791 100644
+--- a/rebuild/src/compiled/00/7d/CTCWallMount_scalardeletingdestructor_007df2e0.cpp
++++ b/rebuild/src/compiled/00/7d/CTCWallMount_scalardeletingdestructor_007df2e0.cpp
+@@ -1,18 +1,6 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-void* __fastcall CTCWallMount_CompositeScalarDeletingDestructor(void* mount, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(mount) + 16))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CTCBase*)(mount))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(mount);
+-    return mount;
+-}
+\ No newline at end of file
++// CTCWallMount::`scalar deleting destructor'(unsigned int flags) -- destroys the members (0x00A01C10), then calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCWallMount@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007DF2E0, 40 bytes; slot 0 of the class table of CTCWallMount.
++// TU: VC7.1 writes the function beside the class table. The file of 0x007DE4A0 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/7d/CTCWallMount_CTCWallMount_007de4a0.cpp"
+diff --git a/rebuild/src/compiled/00/7e/CTCAICreatureWillPowerIndicator_scalardeletingdestructor_007e1180.cpp b/rebuild/src/compiled/00/7e/CTCAICreatureWillPowerIndicator_scalardeletingdestructor_007e1180.cpp
+index 0a54764df0..d15ef53051 100644
+--- a/rebuild/src/compiled/00/7e/CTCAICreatureWillPowerIndicator_scalardeletingdestructor_007e1180.cpp
++++ b/rebuild/src/compiled/00/7e/CTCAICreatureWillPowerIndicator_scalardeletingdestructor_007e1180.cpp
+@@ -1,18 +1,6 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-void* __fastcall CTCAICreatureWillPowerIndicator_CompositeScalarDeletingDestructor(void* indicator, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(indicator) + 25))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CTCBase*)(indicator))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(indicator);
+-    return indicator;
+-}
+\ No newline at end of file
++// CTCAICreatureWillPowerIndicator::`scalar deleting destructor'(unsigned int flags) -- destroys the members (0x00A01C10), then calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCAICreatureWillPowerIndicator@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007E1180, 40 bytes; slot 0 of the class table of CTCAICreatureWillPowerIndicator.
++// TU: VC7.1 writes the function beside the class table. The file of 0x007E0E30 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/7e/CTCAICreatureWillPowerIndicator_CTCAICreatureWillPowerIndicator_007e0e30.cpp"
+diff --git a/rebuild/src/compiled/00/7e/CTCAtmosPlayer_scalardeletingdestructor_007e37a0.cpp b/rebuild/src/compiled/00/7e/CTCAtmosPlayer_scalardeletingdestructor_007e37a0.cpp
+index 719de8a57e..e88a20dbdf 100644
+--- a/rebuild/src/compiled/00/7e/CTCAtmosPlayer_scalardeletingdestructor_007e37a0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCAtmosPlayer_scalardeletingdestructor_007e37a0.cpp
+@@ -1,17 +1,6 @@
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-struct CTCAtmosPlayer {
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CTCAtmosPlayer_scalar_deleting_destructor(CTCAtmosPlayer* player, int edx_unused, unsigned int flags)
+-{
+-    ((CTCBase*)(player))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(player);
+-    return player;
+-}
+\ No newline at end of file
++// CTCAtmosPlayer::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCAtmosPlayer@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007E37A0, 30 bytes; slot 0 of the class table of CTCAtmosPlayer.
++// TU: VC7.1 writes the function beside the class table. The file of 0x007E35A0 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/7e/CTCAtmosPlayer_CTCAtmosPlayer_007e35a0.cpp"
+diff --git a/rebuild/src/compiled/00/7e/CTCDiggingSpot_scalardeletingdestructor_007e25c0.cpp b/rebuild/src/compiled/00/7e/CTCDiggingSpot_scalardeletingdestructor_007e25c0.cpp
+index ae0b8e7425..ac7e762ac4 100644
+--- a/rebuild/src/compiled/00/7e/CTCDiggingSpot_scalardeletingdestructor_007e25c0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCDiggingSpot_scalardeletingdestructor_007e25c0.cpp
+@@ -1,17 +1,6 @@
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-class CTCDiggingSpot { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CTCDiggingSpot_scalar_deleting_destructor(CTCDiggingSpot* spot, int edx_unused, unsigned int flags)
+-{
+-    ((CTCBase*)(spot))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(spot);
+-    return spot;
+-}
+\ No newline at end of file
++// CTCDiggingSpot::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCDiggingSpot@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007E25C0, 30 bytes; slot 0 of the class table of CTCDiggingSpot.
++// TU: VC7.1 writes the function beside the class table. The file of 0x007E2500 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/7e/CTCDiggingSpot_CTCDiggingSpot_007e2500.cpp"
+diff --git a/rebuild/src/compiled/00/7e/CTCElectrocuteOnTouch_scalardeletingdestructor_007e2710.cpp b/rebuild/src/compiled/00/7e/CTCElectrocuteOnTouch_scalardeletingdestructor_007e2710.cpp
+index 62058d7a31..5b832613f2 100644
+--- a/rebuild/src/compiled/00/7e/CTCElectrocuteOnTouch_scalardeletingdestructor_007e2710.cpp
++++ b/rebuild/src/compiled/00/7e/CTCElectrocuteOnTouch_scalardeletingdestructor_007e2710.cpp
+@@ -1,17 +1,6 @@
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-class CTCElectrocuteOnTouch { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CTCElectrocuteOnTouch_scalar_deleting_destructor(CTCElectrocuteOnTouch* touch, int edx_unused, unsigned int flags)
+-{
+-    ((CTCBase*)(touch))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(touch);
+-    return touch;
+-}
+\ No newline at end of file
++// CTCElectrocuteOnTouch::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCElectrocuteOnTouch@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007E2710, 30 bytes; slot 0 of the class table of CTCElectrocuteOnTouch.
++// TU: VC7.1 writes the function beside the class table. The file of 0x007E25E0 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/7e/CTCElectrocuteOnTouch_CTCElectrocuteOnTouch_007e25e0.cpp"
+diff --git a/rebuild/src/compiled/00/7e/CTCFireheartMinigame_scalardeletingdestructor_007e7eb0.cpp b/rebuild/src/compiled/00/7e/CTCFireheartMinigame_scalardeletingdestructor_007e7eb0.cpp
+index f15bd967ea..c11e2fba55 100644
+--- a/rebuild/src/compiled/00/7e/CTCFireheartMinigame_scalardeletingdestructor_007e7eb0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCFireheartMinigame_scalardeletingdestructor_007e7eb0.cpp
+@@ -1,20 +1,6 @@
+-// CTCFireheartMinigame::`scalar deleting destructor'(unsigned int flags) -- ~CTCFireheartMinigame, then operator delete when bit 0 of flags is set; returns this
+-// Leaf: ?CTCFireheartMinigame_scalar_deleting_destructor@@YIPAXPAVCTCFireheartMinigame@@HI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x007E7EB0, `ret 4`; vftable 0x012709CC slot 0; calls 0x007E7ED0 (the class destructor) and operator delete 0x00BFE9BC.
+-// Naming (NF456, r454b unit with 0x007E7ED0): the destructor call is the real one, ??1CTCFireheartMinigame@@UAE@XZ (Ego_r + FableWin name sets; virtual),
+-//   written as the qualified call `minigame->CTCFireheartMinigame::~CTCFireheartMinigame()` (direct, not through the vftable); was the free stand-in
+-//   CTCFireheartMinigame_dtor. The self stays the free stand-in: retail's ??_GCTCFireheartMinigame@@UAEPAXI@Z (Ego_r name set) is compiler-generated
+-//   and only emitted beside the vftable (the ctor-owned thin-row route), which is not this row's object.
+-class CTCFireheartMinigame { public:
+-    virtual ~CTCFireheartMinigame();                 // 0x007E7ED0
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CTCFireheartMinigame_scalar_deleting_destructor(CTCFireheartMinigame* minigame, int edx_unused, unsigned int flags)
+-{
+-    minigame->CTCFireheartMinigame::~CTCFireheartMinigame();
+-    if (flags & 1)
+-        operator delete(minigame);
+-    return minigame;
+-}
++// CTCFireheartMinigame::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the class, 0x007E7ED0;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCFireheartMinigame@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007E7EB0, 30 bytes; slot 0 of the class table of CTCFireheartMinigame.
++// TU: VC7.1 writes the function beside the class table. The file of 0x007E7640 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/7e/CTCFireheartMinigame_CTCFireheartMinigame_007e7640.cpp"
+diff --git a/rebuild/src/compiled/00/7e/CTCInfoDisplay_scalardeletingdestructor_007e1c30.cpp b/rebuild/src/compiled/00/7e/CTCInfoDisplay_scalardeletingdestructor_007e1c30.cpp
+index 711cfb45db..9f7381bc31 100644
+--- a/rebuild/src/compiled/00/7e/CTCInfoDisplay_scalardeletingdestructor_007e1c30.cpp
++++ b/rebuild/src/compiled/00/7e/CTCInfoDisplay_scalardeletingdestructor_007e1c30.cpp
+@@ -1,38 +1,6 @@
+-// CTCInfoDisplay::`scalar deleting destructor' @ 0x007E1C30 (retail, 48 bytes) -- a scalar deleting destructor body (`??_G`, flags in the
+-// stack slot, __thiscall shape modelled as __fastcall with a dead edx): destroys the members last-to-first,
+-// +0x14 CCharString (~ @ 0x0099EAE0), +0x10 CCharString (~ @ 0x0099EAE0), then the base CTCBase (~ @ 0x00686830), and frees the block with operator delete
+-// (MSVCR71 thunk 0x00BFE9BC) when flags & 1. Each callee is declared under its own identity (vtable RTTI /
+-// retail labels); the class itself is not attributed, so it is named by address.
+-// Engine headers for the callee classes (PDB data layouts, renamed out of the way): the local declarations
+-// below carry the retail identities the relocations bind.
+-#define CTCBase CTCBasePdb
+-#include "engine/CTCBase.h"
+-#undef CTCBase
+-#pragma optimize("t", on)
+-class CTCBase { public:                            // vtable 0x0125BE0C (.?AVCTCBase@@)
+-    virtual ~CTCBase();                             // 0x00686830 (stores the vtable, tail-jumps ~CBaseClassNonCopyable)
+-};
+-class CCharString { public:                        // one word: CCharStringData*
+-    void* PStringData;
+-    ~CCharString();                         // 0x0099EAE0 (release @ 0x0099E9B0, instance count 0x013BD800)
+-};
+-void __cdecl operator delete(void* block);  // MSVCR71 import thunk 0x00BFE9BC
+-
+-#pragma pack(push, 1)
+-struct CObject_007e1c30 : CTCBase {
+-    unsigned char _pad10[0xc];
+-    CCharString Member10;                       // +0x10
+-    CCharString Member14;                       // +0x14
+-};
+-#pragma pack(pop)
+-
+-void* __fastcall CTCInfoDisplay_CompositeScalarDeletingDestructor(void* display, int, unsigned int flags)
+-{
+-    CObject_007e1c30* object = static_cast<CObject_007e1c30*>(display);
+-    object->Member14.~CCharString();
+-    object->Member10.~CCharString();
+-    object->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(object);
+-    return display;
+-}
++// CTCInfoDisplay::`scalar deleting destructor'(unsigned int flags) -- destroys the members (0x0099EAE0), then calls the destructor of the base directly (0x00686830); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCTCInfoDisplay@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007E1C30, 48 bytes; slot 0 of the class table of CTCInfoDisplay.
++// TU: VC7.1 writes the function beside the class table. The file of 0x007E1AC0 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/7e/CTCInfoDisplay_CTCInfoDisplay_007e1ac0.cpp"
+diff --git a/rebuild/src/compiled/00/7e/NTCMessagesCMessageOnSetThingOwner_scalardeletingdestructor_007e8350.cpp b/rebuild/src/compiled/00/7e/NTCMessagesCMessageOnSetThingOwner_scalardeletingdestructor_007e8350.cpp
+index 281f48a595..297245e3ab 100644
+--- a/rebuild/src/compiled/00/7e/NTCMessagesCMessageOnSetThingOwner_scalardeletingdestructor_007e8350.cpp
++++ b/rebuild/src/compiled/00/7e/NTCMessagesCMessageOnSetThingOwner_scalardeletingdestructor_007e8350.cpp
+@@ -1,14 +1,6 @@
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-struct CMessageOnSetThingOwner {
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CMessageOnSetThingOwner_scalar_deleting_destructor(CMessageOnSetThingOwner* message, int edx_unused, unsigned int flags)
+-{
+-    ((CBaseClass*)(message))->CBaseClass::~CBaseClass();
+-    if (flags & 1)
+-        operator delete(message);
+-    return message;
+-}
+\ No newline at end of file
++// NTCMessages::CMessageOnSetThingOwner::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x0099A2E0); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCMessageOnSetThingOwner@NTCMessages@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007E8350, 30 bytes; slot 0 of the class table of NTCMessages::CMessageOnSetThingOwner.
++// TU: VC7.1 writes the function beside the class table. The file of 0x007E8310 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/7e/NTCMessagesCMessageOnSetThingOwner_CMessageOnSetThingOwner_007e8310.cpp"
+diff --git a/rebuild/src/compiled/00/8b/CCreatureActionCastWillRaiseDeadSpell_scalardeletingdestructor_008bdfc0.cpp b/rebuild/src/compiled/00/8b/CCreatureActionCastWillRaiseDeadSpell_scalardeletingdestructor_008bdfc0.cpp
+index 5d398471f6..91b6744b92 100644
+--- a/rebuild/src/compiled/00/8b/CCreatureActionCastWillRaiseDeadSpell_scalardeletingdestructor_008bdfc0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionCastWillRaiseDeadSpell_scalardeletingdestructor_008bdfc0.cpp
+@@ -1,17 +1,6 @@
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-class CCreatureAction_CastWillRaiseDeadSpell { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CCreatureAction_CastWillRaiseDeadSpell_scalar_deleting_destructor(CCreatureAction_CastWillRaiseDeadSpell* action, int edx_unused, unsigned int flags)
+-{
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CCreatureAction_CastWillRaiseDeadSpell::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x0062E900); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCCreatureAction_CastWillRaiseDeadSpell@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008BDFC0, 30 bytes; slot 0 of the class table of CCreatureAction_CastWillRaiseDeadSpell.
++// TU: VC7.1 writes the function beside the class table. The file of 0x008BE790 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/8b/CCreatureActionCastWillRaiseDeadSpell_Clone_008be790.cpp"
+diff --git a/rebuild/src/compiled/00/92/CCreatureActionAddFoodToTable_scalardeletingdestructor_00923b90.cpp b/rebuild/src/compiled/00/92/CCreatureActionAddFoodToTable_scalardeletingdestructor_00923b90.cpp
+index 8929628867..b2016237c0 100644
+--- a/rebuild/src/compiled/00/92/CCreatureActionAddFoodToTable_scalardeletingdestructor_00923b90.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionAddFoodToTable_scalardeletingdestructor_00923b90.cpp
+@@ -1,17 +1,6 @@
+-class CCreatureActionBase {
+-public:
+-    virtual ~CCreatureActionBase();   // 0x00693EF0
+-};
+-class CCreatureAction_AddFoodToTable { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CCreatureAction_AddFoodToTable_scalar_deleting_destructor(CCreatureAction_AddFoodToTable* action, int edx_unused, unsigned int flags)
+-{
+-    ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CCreatureAction_AddFoodToTable::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00693EF0); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCCreatureAction_AddFoodToTable@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00923B90, 30 bytes; slot 0 of the class table of CCreatureAction_AddFoodToTable.
++// TU: VC7.1 writes the function beside the class table. The file of 0x00922F50 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/92/CCreatureActionAddFoodToTable_CCreatureActionAddFoodToTable_00922f50.cpp"
+diff --git a/rebuild/src/compiled/00/94/CCreatureActionPutDownTankard_scalardeletingdestructor_0094b380.cpp b/rebuild/src/compiled/00/94/CCreatureActionPutDownTankard_scalardeletingdestructor_0094b380.cpp
+index f05a10a588..119c3108b2 100644
+--- a/rebuild/src/compiled/00/94/CCreatureActionPutDownTankard_scalardeletingdestructor_0094b380.cpp
++++ b/rebuild/src/compiled/00/94/CCreatureActionPutDownTankard_scalardeletingdestructor_0094b380.cpp
+@@ -1,17 +1,6 @@
+-class CCreatureActionBase {
+-public:
+-    virtual ~CCreatureActionBase();   // 0x00693EF0
+-};
+-class CCreatureAction_PutDownTankard { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CCreatureAction_PutDownTankard_scalar_deleting_destructor(CCreatureAction_PutDownTankard* action, int edx_unused, unsigned int flags)
+-{
+-    ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CCreatureAction_PutDownTankard::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00693EF0); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCCreatureAction_PutDownTankard@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0094B380, 30 bytes; slot 0 of the class table of CCreatureAction_PutDownTankard.
++// TU: VC7.1 writes the function beside the class table. The file of 0x00947BE0 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/94/CCreatureActionPutDownTankard_CCreatureActionPutDownTankard_00947be0.cpp"
+diff --git a/rebuild/src/compiled/00/96/CCreatureActionStopEatingAtTable_scalardeletingdestructor_0096d4b0.cpp b/rebuild/src/compiled/00/96/CCreatureActionStopEatingAtTable_scalardeletingdestructor_0096d4b0.cpp
+index 47741c7452..81e69ae1e3 100644
+--- a/rebuild/src/compiled/00/96/CCreatureActionStopEatingAtTable_scalardeletingdestructor_0096d4b0.cpp
++++ b/rebuild/src/compiled/00/96/CCreatureActionStopEatingAtTable_scalardeletingdestructor_0096d4b0.cpp
+@@ -1,17 +1,6 @@
+-class CCreatureActionBase {
+-public:
+-    virtual ~CCreatureActionBase();   // 0x00693EF0
+-};
+-class CCreatureAction_StopEatingAtTable { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CCreatureAction_StopEatingAtTable_scalar_deleting_destructor(CCreatureAction_StopEatingAtTable* action, int edx_unused, unsigned int flags)
+-{
+-    ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CCreatureAction_StopEatingAtTable::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00693EF0); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCCreatureAction_StopEatingAtTable@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0096D4B0, 30 bytes; slot 0 of the class table of CCreatureAction_StopEatingAtTable.
++// TU: VC7.1 writes the function beside the class table. The file of 0x0096C820 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/96/CCreatureActionStopEatingAtTable_CCreatureActionStopEatingAtTable_0096c820.cpp"
+diff --git a/rebuild/src/compiled/00/9f/CCodeSectionManager_ScalarDeletingDestructor_009f1540.cpp b/rebuild/src/compiled/00/9f/CCodeSectionManager_ScalarDeletingDestructor_009f1540.cpp
+index 66e937cc95..6d6f7da3ea 100644
+--- a/rebuild/src/compiled/00/9f/CCodeSectionManager_ScalarDeletingDestructor_009f1540.cpp
++++ b/rebuild/src/compiled/00/9f/CCodeSectionManager_ScalarDeletingDestructor_009f1540.cpp
+@@ -1,11 +1,6 @@
+-// CCodeSectionManager::ScalarDeletingDestructor(unsigned flags) -- destroy the manager, optionally release its storage.
+-// Retail009F1540,28 bytes after padding trim. RTTI0129C764 identifies the owner;
+-// this wrapper calls the complete destructor009F1560 and operator delete00BFE9BC.
+-class CCodeSectionManager;
+-// Naming (NF481 gen): 0x009F1560 ??1CCodeSectionManager@@UAE@XZ (was ?DestroyCodeSectionManager@@YIXPAVCCodeSectionManager@@@Z, MEMBER)
+-class CCodeSectionManager { public: virtual ~CCodeSectionManager(); };  /* NF481: PDB declaration (bodiless, r3) */ // 009F1560, member ABI
+-void* __fastcall CCodeSectionManager_ScalarDeletingDestructor(CCodeSectionManager* self,int,unsigned int flags) {
+- reinterpret_cast<CCodeSectionManager*>(self)->CCodeSectionManager::~CCodeSectionManager();
+- if(flags&1) operator delete(self);
+- return self;
+-}
+\ No newline at end of file
++// CCodeSectionManager::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the class, 0x009F1560;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCCodeSectionManager@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009F1540, 30 bytes; slot 0 of the class table of CCodeSectionManager.
++// TU: VC7.1 writes the function beside the class table. The file of 0x009F0320 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/9f/CCodeSectionManager_CCodeSectionManager_009f0320.cpp"
+diff --git a/rebuild/src/compiled/00/aa/C3DAnimFileHelpersChunk_C3DAnimFileHelpersChunk_00aae090.cpp b/rebuild/src/compiled/00/aa/C3DAnimFileHelpersChunk_C3DAnimFileHelpersChunk_00aae090.cpp
+index 8f2b134383..3d270ff70b 100644
+--- a/rebuild/src/compiled/00/aa/C3DAnimFileHelpersChunk_C3DAnimFileHelpersChunk_00aae090.cpp
++++ b/rebuild/src/compiled/00/aa/C3DAnimFileHelpersChunk_C3DAnimFileHelpersChunk_00aae090.cpp
+@@ -16,7 +16,7 @@ class CCharString;
+ class CChunkedFileChunk;
+ 
+ class C3DAnimFileHelpersChunk : public CChunkedFileSuperChunk { public:
+-    virtual ~C3DAnimFileHelpersChunk();                                                        // slot 0  0x00AAEE70
++    // slot 0: the implicit destructor, 0x00AAEE70
+     virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAEA90
+     virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AAE0B0
+ public:
+diff --git a/rebuild/src/compiled/00/aa/C3DAnimFileHelpersChunk_scalardeletingdestructor_00aaee70.cpp b/rebuild/src/compiled/00/aa/C3DAnimFileHelpersChunk_scalardeletingdestructor_00aaee70.cpp
+index cc5989d6c2..f51e0ec74e 100644
+--- a/rebuild/src/compiled/00/aa/C3DAnimFileHelpersChunk_scalardeletingdestructor_00aaee70.cpp
++++ b/rebuild/src/compiled/00/aa/C3DAnimFileHelpersChunk_scalardeletingdestructor_00aaee70.cpp
+@@ -1,17 +1,6 @@
+-class CChunkedFileSuperChunk {
+-public:
+-    virtual ~CChunkedFileSuperChunk();   // 0x00AA8490
+-};
+-class C3DAnimFileHelpersChunk { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall C3DAnimFileHelpersChunk_scalar_deleting_destructor(C3DAnimFileHelpersChunk* chunk, int edx_unused, unsigned int flags)
+-{
+-    ((CChunkedFileSuperChunk*)(chunk))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
+-    if (flags & 1)
+-        operator delete(chunk);
+-    return chunk;
+-}
+\ No newline at end of file
++// C3DAnimFileHelpersChunk::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00AA8490); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GC3DAnimFileHelpersChunk@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AAEE70, 30 bytes; slot 0 of the class table of C3DAnimFileHelpersChunk.
++// TU: VC7.1 writes the function beside the class table. The file of 0x00AAE090 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/aa/C3DAnimFileHelpersChunk_C3DAnimFileHelpersChunk_00aae090.cpp"
+diff --git a/rebuild/src/compiled/00/aa/C3DAnimFileMovementVectorChunk_C3DAnimFileMovementVectorChunk_00aae2a0.cpp b/rebuild/src/compiled/00/aa/C3DAnimFileMovementVectorChunk_C3DAnimFileMovementVectorChunk_00aae2a0.cpp
+index 50902b0132..6d5b372c7a 100644
+--- a/rebuild/src/compiled/00/aa/C3DAnimFileMovementVectorChunk_C3DAnimFileMovementVectorChunk_00aae2a0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DAnimFileMovementVectorChunk_C3DAnimFileMovementVectorChunk_00aae2a0.cpp
+@@ -20,7 +20,7 @@ class CDataInputStream;
+ class CDataOutputStream;
+ 
+ class C3DAnimFileMovementVectorChunk : public CChunkedFileSuperChunk { public:
+-    virtual ~C3DAnimFileMovementVectorChunk();                                                 // slot 0  0x00AAEEB0
++    // slot 0: the implicit destructor, 0x00AAEEB0
+     virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAEE90
+     virtual const CCharString GetChunkInfo() const;                                            // slot 2  0x00AAE0F0
+     virtual void ReadFromFile(CDataInputStream &, unsigned long, CChunkedFileLoader &);        // slot 7  0x00AAE2C0
+diff --git a/rebuild/src/compiled/00/aa/C3DAnimFileMovementVectorChunk_scalardeletingdestructor_00aaeeb0.cpp b/rebuild/src/compiled/00/aa/C3DAnimFileMovementVectorChunk_scalardeletingdestructor_00aaeeb0.cpp
+index 5e98ed3e3d..3d1c86525b 100644
+--- a/rebuild/src/compiled/00/aa/C3DAnimFileMovementVectorChunk_scalardeletingdestructor_00aaeeb0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DAnimFileMovementVectorChunk_scalardeletingdestructor_00aaeeb0.cpp
+@@ -1,17 +1,6 @@
+-class CChunkedFileSuperChunk {
+-public:
+-    virtual ~CChunkedFileSuperChunk();   // 0x00AA8490
+-};
+-class C3DAnimFileMovementVectorChunk { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall C3DAnimFileMovementVectorChunk_scalar_deleting_destructor(C3DAnimFileMovementVectorChunk* chunk, int edx_unused, unsigned int flags)
+-{
+-    ((CChunkedFileSuperChunk*)(chunk))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
+-    if (flags & 1)
+-        operator delete(chunk);
+-    return chunk;
+-}
+\ No newline at end of file
++// C3DAnimFileMovementVectorChunk::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00AA8490); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GC3DAnimFileMovementVectorChunk@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AAEEB0, 30 bytes; slot 0 of the class table of C3DAnimFileMovementVectorChunk.
++// TU: VC7.1 writes the function beside the class table. The file of 0x00AAE2A0 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/aa/C3DAnimFileMovementVectorChunk_C3DAnimFileMovementVectorChunk_00aae2a0.cpp"
+diff --git a/rebuild/src/compiled/00/aa/C3DAnimFileTimingEventChunk_scalardeletingdestructor_00aaeed0.cpp b/rebuild/src/compiled/00/aa/C3DAnimFileTimingEventChunk_scalardeletingdestructor_00aaeed0.cpp
+index 590abea487..486d26ab6a 100644
+--- a/rebuild/src/compiled/00/aa/C3DAnimFileTimingEventChunk_scalardeletingdestructor_00aaeed0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DAnimFileTimingEventChunk_scalardeletingdestructor_00aaeed0.cpp
+@@ -1,16 +1,6 @@
+-#pragma optimize("t", on)
+-class CChunkedFileChunk {
+-public:
+-    virtual ~CChunkedFileChunk();   // 0x00AA75C0
+-};
+-class CCharString { public:
+-    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+-};
+-void* __fastcall C3DAnimFileTimingEventChunk_CompositeScalarDeletingDestructor(void* chunk, int, unsigned int flags)
+-{
+-    ((CCharString*)(static_cast<unsigned char*>(chunk) + 16))->~CCharString();
+-    ((CChunkedFileChunk*)(chunk))->CChunkedFileChunk::~CChunkedFileChunk();
+-    if (flags & 1)
+-        operator delete(chunk);
+-    return chunk;
+-}
+\ No newline at end of file
++// C3DAnimFileTimingEventChunk::`scalar deleting destructor'(unsigned int flags) -- destroys the members (0x0099EAE0), then calls the destructor of the base directly (0x00AA75C0); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GC3DAnimFileTimingEventChunk@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AAEED0, 40 bytes; slot 0 of the class table of C3DAnimFileTimingEventChunk.
++// TU: VC7.1 writes the function beside the class table. The file of 0x00AAE170 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/aa/C3DAnimFileTimingEventChunk_C3DAnimFileTimingEventChunk_00aae170.cpp"
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileHelpersChunk_C3DMeshFileHelpersChunk_00aa9650.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileHelpersChunk_C3DMeshFileHelpersChunk_00aa9650.cpp
+index 5827cb8a22..69ec1ba011 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileHelpersChunk_C3DMeshFileHelpersChunk_00aa9650.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileHelpersChunk_C3DMeshFileHelpersChunk_00aa9650.cpp
+@@ -16,7 +16,7 @@ class CCharString;
+ class CChunkedFileChunk;
+ 
+ class C3DMeshFileHelpersChunk : public CChunkedFileSuperChunk { public:
+-    virtual ~C3DMeshFileHelpersChunk();                                                        // slot 0  0x00AAB110
++    // slot 0: the implicit destructor, 0x00AAB110
+     virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AAACD0
+     virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00AA9670
+ public:
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileHelpersChunk_scalardeletingdestructor_00aab110.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileHelpersChunk_scalardeletingdestructor_00aab110.cpp
+index 9baab1d7a7..efe93d4894 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileHelpersChunk_scalardeletingdestructor_00aab110.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileHelpersChunk_scalardeletingdestructor_00aab110.cpp
+@@ -1,17 +1,6 @@
+-class CChunkedFileSuperChunk {
+-public:
+-    virtual ~CChunkedFileSuperChunk();   // 0x00AA8490
+-};
+-class C3DMeshFileHelpersChunk { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall C3DMeshFileHelpersChunk_scalar_deleting_destructor(C3DMeshFileHelpersChunk* chunk, int edx_unused, unsigned int flags)
+-{
+-    ((CChunkedFileSuperChunk*)(chunk))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
+-    if (flags & 1)
+-        operator delete(chunk);
+-    return chunk;
+-}
+\ No newline at end of file
++// C3DMeshFileHelpersChunk::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00AA8490); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GC3DMeshFileHelpersChunk@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AAB110, 30 bytes; slot 0 of the class table of C3DMeshFileHelpersChunk.
++// TU: VC7.1 writes the function beside the class table. The file of 0x00AA9650 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/aa/C3DMeshFileHelpersChunk_C3DMeshFileHelpersChunk_00aa9650.cpp"
+diff --git a/rebuild/src/compiled/00/ab/C3DAnimFileObjectChunk_scalardeletingdestructor_00ab0a10.cpp b/rebuild/src/compiled/00/ab/C3DAnimFileObjectChunk_scalardeletingdestructor_00ab0a10.cpp
+index 8a2fcbfbaf..f973264679 100644
+--- a/rebuild/src/compiled/00/ab/C3DAnimFileObjectChunk_scalardeletingdestructor_00ab0a10.cpp
++++ b/rebuild/src/compiled/00/ab/C3DAnimFileObjectChunk_scalardeletingdestructor_00ab0a10.cpp
+@@ -1,16 +1,6 @@
+-#pragma optimize("t", on)
+-class CChunkedFileSuperChunk {
+-public:
+-    virtual ~CChunkedFileSuperChunk();   // 0x00AA8490
+-};
+-class CCharString { public:
+-    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+-};
+-void* __fastcall C3DAnimFileObjectChunk_CompositeScalarDeletingDestructor(void* chunk, int, unsigned int flags)
+-{
+-    ((CCharString*)(static_cast<unsigned char*>(chunk) + 44))->~CCharString();
+-    ((CChunkedFileSuperChunk*)(chunk))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
+-    if (flags & 1)
+-        operator delete(chunk);
+-    return chunk;
+-}
+\ No newline at end of file
++// C3DAnimFileObjectChunk::`scalar deleting destructor'(unsigned int flags) -- destroys the members (0x0099EAE0), then calls the destructor of the base directly (0x00AA8490); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GC3DAnimFileObjectChunk@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AB0A10, 40 bytes; slot 0 of the class table of C3DAnimFileObjectChunk.
++// TU: VC7.1 writes the function beside the class table. The file of 0x00AB0020 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/ab/C3DAnimFileObjectChunk_C3DAnimFileObjectChunk_00ab0020.cpp"
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileMaterialListChunk_C3DMeshFileMaterialListChunk_00abfb90.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileMaterialListChunk_C3DMeshFileMaterialListChunk_00abfb90.cpp
+index cc6607ec09..cea71bf973 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileMaterialListChunk_C3DMeshFileMaterialListChunk_00abfb90.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileMaterialListChunk_C3DMeshFileMaterialListChunk_00abfb90.cpp
+@@ -16,7 +16,7 @@ class CCharString;
+ class CChunkedFileChunk;
+ 
+ class C3DMeshFileMaterialListChunk : public CChunkedFileSuperChunk { public:
+-    virtual ~C3DMeshFileMaterialListChunk();                                                   // slot 0  0x00AC1900
++    // slot 0: the implicit destructor, 0x00AC1900
+     virtual const CCharString GetChunkDescription() const;                                     // slot 1  0x00AC1270
+     virtual CChunkedFileChunk *CreateNewInstance() const;                                      // slot 9  0x00ABFBB0
+ public:
+diff --git a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialListChunk_scalardeletingdestructor_00ac1900.cpp b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialListChunk_scalardeletingdestructor_00ac1900.cpp
+index 8e209ac394..3c332041da 100644
+--- a/rebuild/src/compiled/00/ac/C3DMeshFileMaterialListChunk_scalardeletingdestructor_00ac1900.cpp
++++ b/rebuild/src/compiled/00/ac/C3DMeshFileMaterialListChunk_scalardeletingdestructor_00ac1900.cpp
+@@ -1,17 +1,6 @@
+-class CChunkedFileSuperChunk {
+-public:
+-    virtual ~CChunkedFileSuperChunk();   // 0x00AA8490
+-};
+-class C3DMeshFileMaterialListChunk { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall C3DMeshFileMaterialListChunk_scalar_deleting_destructor(C3DMeshFileMaterialListChunk* chunk, int edx_unused, unsigned int flags)
+-{
+-    ((CChunkedFileSuperChunk*)(chunk))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
+-    if (flags & 1)
+-        operator delete(chunk);
+-    return chunk;
+-}
+\ No newline at end of file
++// C3DMeshFileMaterialListChunk::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00AA8490); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GC3DMeshFileMaterialListChunk@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AC1900, 30 bytes; slot 0 of the class table of C3DMeshFileMaterialListChunk.
++// TU: VC7.1 writes the function beside the class table. The file of 0x00ABFB90 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/ab/C3DMeshFileMaterialListChunk_C3DMeshFileMaterialListChunk_00abfb90.cpp"
+diff --git a/rebuild/src/compiled/00/b2/CEngine_Release_00b23990.cpp b/rebuild/src/compiled/00/b2/CEngine_Release_00b23990.cpp
+index 40d1e9e722..610a163a8e 100644
+--- a/rebuild/src/compiled/00/b2/CEngine_Release_00b23990.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_Release_00b23990.cpp
+@@ -1,4 +1,20 @@
++// CEngine::Release() -- deletes the engine through its virtual destructor (slot 0)
++// Leaf: ?Release@CEngine@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B23990; slot 3 of the class table 0x012A0F3C.
++// Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
++#define FABLE_RETAIL_CIENGINE_INHERITED_VALIDATE
++#define FABLE_RETAIL_CIENGINE_CTOR
++#define FABLE_RETAIL_CIENGINE_INLINE_DTOR
++#define FABLE_RETAIL_CIENGINE_RENDER
++#define FABLE_RETAIL_CENGINE
++#define FABLE_RETAIL_CENGINE_OVERRIDES
++#define FABLE_RETAIL_CENGINE_TYPED_MEMBERS
++#include "fable_string.h"
++#include "engine/CInitBaseClass.h"
+ #include "engine/CEngine.h"
+ 
+-struct CEngine_Deletable : CEngine { virtual ~CEngine_Deletable(); };
+-void __fastcall CEngine_Release(CEngine_Deletable* engine) { delete engine; }
++void CEngine::Release()
++{
++    delete this;
++}
+diff --git a/rebuild/src/compiled/00/b2/CEngine_StartStaticMapUpdatePass_00b23d80.cpp b/rebuild/src/compiled/00/b2/CEngine_StartStaticMapUpdatePass_00b23d80.cpp
+index c1509f0323..b50c49196a 100644
+--- a/rebuild/src/compiled/00/b2/CEngine_StartStaticMapUpdatePass_00b23d80.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_StartStaticMapUpdatePass_00b23d80.cpp
+@@ -1 +1,19 @@
+-void __stdcall CEngine_StartStaticMapUpdatePass(int text, int arg1, int info, int array) {}
+\ No newline at end of file
++// CEngine::StartStaticMapUpdatePass(const CWideString&, long, const CStaticMapGenerationVisibiilityInfo&, const CArray<CCharString>&) -- empty in the retail game
++// Leaf: ?StartStaticMapUpdatePass@CEngine@@UAEXABVCWideString@@JABVCStaticMapGenerationVisibiilityInfo@@ABV?$CArray@VCCharString@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B23D80, `ret 10h`; slot 38 of the class table 0x012A0F3C.
++// Name: Ego_r.pdb and FableWin.pdb ("Visibiility" is the spelling of the PDBs).
++#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
++#define FABLE_RETAIL_CIENGINE_INHERITED_VALIDATE
++#define FABLE_RETAIL_CIENGINE_CTOR
++#define FABLE_RETAIL_CIENGINE_INLINE_DTOR
++#define FABLE_RETAIL_CIENGINE_RENDER
++#define FABLE_RETAIL_CENGINE
++#define FABLE_RETAIL_CENGINE_OVERRIDES
++#define FABLE_RETAIL_CENGINE_TYPED_MEMBERS
++#include "fable_string.h"
++#include "engine/CInitBaseClass.h"
++#include "engine/CEngine.h"
++
++void CEngine::StartStaticMapUpdatePass(const CWideString&, long, const CStaticMapGenerationVisibiilityInfo&, const CArray<CCharString>&)
++{
++}
+diff --git a/rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleDecalGroup_scalardeletingdestructor_00bba240.cpp b/rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleDecalGroup_scalardeletingdestructor_00bba240.cpp
+index e788630d22..ce65502216 100644
+--- a/rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleDecalGroup_scalardeletingdestructor_00bba240.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineInternalPrimitiveParticleDecalGroup_scalardeletingdestructor_00bba240.cpp
+@@ -1,28 +1,6 @@
+-// CEngineInternalPrimitiveParticleDecalGroup::`scalar deleting destructor'(unsigned int flags) -- the inlined ~CEngineInternalPrimitiveParticleDecalGroup (no members of its own to destroy) reduces to the base
+-//   ~CEngineInternalPrimitiveParticleGroup; then operator delete when bit 0 of flags is set; returns this
+-// Leaf: ?CEngineInternalPrimitiveParticleDecalGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveParticleDecalGroup@@HI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00BBA240, `ret 4`; vftable 0x012A5A54 slot 0; calls 0x00BBA140 (the base class destructor) and operator delete 0x00BFE9BC.
+-// Naming (NF456/NF457, r454b unit with 0x00BBA140; ruling r456b): retail calls the base destructor ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ (Ego_r + FableWin name sets; virtual)
+-//   directly, written as the qualified call `group->CEngineInternalPrimitiveParticleGroup::~CEngineInternalPrimitiveParticleGroup()` (direct, not through the vftable);
+-//   was the free stand-in CEngineInternalPrimitiveParticleDecalGroup_dtor, which bound no retail address. The self stays the free stand-in: retail's ??_GCEngineInternalPrimitiveParticleDecalGroup@@UAEPAXI@Z
+-//   is compiler-generated and only emitted beside the vftable (the ctor-owned thin-row route), which is not this row's object.
+-// Model (NF457 / NF459, rulings r456b, r457b): the classes come from the shared headers -- the base from engine/CEngineInternalPrimitiveParticleGroup.h with the
+-//   add-only containers-free view FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_NO_CONTAINERS (NF459, r457b on r451a: no STLport, so no /DEFAULTLIB:"libcp";
+-//   same members and offsets, sizeof 0xAC; declares the out-of-line virtual destructor 0x00BBA140),
+-//   the derived class from engine/CEngineInternalPrimitiveParticleDecalGroup.h (retail key `class`, as both PDBs; the stand-in self's parameter re-keys PAU -> PAV).
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_NO_CONTAINERS
+-#include "engine/CEngineInternalPrimitiveParticleDecalGroup.h"
+-
+-void operator delete(void*);
+-
+-void* __fastcall CEngineInternalPrimitiveParticleDecalGroup_scalar_deleting_destructor(CEngineInternalPrimitiveParticleDecalGroup* group, int edx_unused, unsigned int flags)
+-{
+-    group->CEngineInternalPrimitiveParticleGroup::~CEngineInternalPrimitiveParticleGroup();
+-    if (flags & 1)
+-        operator delete(group);
+-    return group;
+-}
++// CEngineInternalPrimitiveParticleDecalGroup::`scalar deleting destructor'(unsigned int flags) -- calls the destructor of the base directly (0x00BBA140); the class has no destructor of its own in its source;
++//   then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCEngineInternalPrimitiveParticleDecalGroup@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BBA240, 30 bytes; slot 0 of the class table of CEngineInternalPrimitiveParticleDecalGroup.
++// TU: VC7.1 writes the function beside the class table. The file of 0x00BB8690 stores the table; that file is included with no code of its own.
++#include "../src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_CreateInternalPrimitive_00bb8690.cpp"

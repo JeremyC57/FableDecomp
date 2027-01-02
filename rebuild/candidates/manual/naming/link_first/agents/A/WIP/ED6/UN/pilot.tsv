@@ -1,0 +1,20 @@
+00cdd330	00cdd590	register_scripts.obj qsunnyvalemaster.hpp	-
+00cde330	00cddbc0	register_scripts.obj personalscriptframework.hpp	-
+00cdf060	00cdefb0	register_scripts.obj personalscript_globalthings.hpp	-
+00ce1a00	00ce6c80	register_scripts.obj heroboasts.hpp	-
+00d1dde0	00d1df00	register_scripts.obj q_breaksiege.hpp	-
+00d28f70	00d29080	register_scripts.obj q_endgame.hpp	-
+00d43360	00d43430	register_scripts.obj q_guildtraining.hpp	-
+00d51ee0	00d51e20	register_scripts.obj q_guildtrainingpremelee.hpp	-
+00d7dd60	00d7dc90	register_scripts.obj q_herosoulsarena.hpp	-
+00dc0150	00dc0090	register_scripts.obj q_oakvalebanditraid.hpp	-
+00cf1890	00cf17f0 00cf18b0	register_scripts.obj q_arenaholdingscript.hpp	-
+00cfbca0	00cfbc00 00cfbcc0	register_scripts.obj q_awakeningtheoracle.hpp	-
+00d02b10	00d02a70 00d02b60	register_scripts.obj q_banditcamp.hpp	-
+00d04960	00d048c0 00d04970	register_scripts.obj q_banditcampbossbattle.hpp	-
+00d243d0	00d24330 00d24490	register_scripts.obj q_bowerstonetownlifeintro.hpp	-
+00e205d0	00e1e880 00e1e940	register_scripts.obj qr_escorttrader.hpp	-
+00e33580	00e334c0 00e37310	register_scripts.obj v_archerycompetition.hpp	-
+00e38370	00e382c0 00e38380	register_scripts.obj v_assassinattacks.hpp	-
+00edf370	00edf2b0 00edf380	register_scripts.obj v_travellingheroes.hpp	-
+00e16e00	00e16d10 00e16db0 00e16dc0 00e16dd0 00e16de0	register_scripts.obj q_whitebalverineknotholeglade.hpp	-

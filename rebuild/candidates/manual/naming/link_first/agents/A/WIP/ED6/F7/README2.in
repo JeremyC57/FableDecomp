@@ -1,6 +1,6 @@
-# C_VORBIS_2: no function of libvorbis stands strong in two units any more
+# C_VORBIS_2: vorbisfile.c is one whole unit, and 12 of the 14 double functions of libvorbis are gone
 
-31 rows change their source: 28 become thin rows of an existing unit, two units get more functions, and 0x00C4AFD0 takes its class from the shared header. The builder proves @@NR@@ rows on @@HEAD@@: these 31 and the 31 rows that were thin rows of 0x00C8BB20 already; their sources stay. 22 rows get the compiler flags of their unit. 31 test files change. One shared header gets a switch that is off by default.
+30 rows change their source: 27 become thin rows of an existing unit, two units get more functions, and 0x00C4AFD0 takes its class from the shared header. The builder proves @@NR@@ rows on @@HEAD@@: these 30 and the 31 rows that were thin rows of 0x00C8BB20 already; their sources stay. 21 rows get the compiler flags of their unit. 30 test files change. One shared header gets a switch that is off by default.
 
 ## The fault
 
@@ -8,7 +8,7 @@
 - **0x00C93C40 needs a function that no object offers:** `bark_noise_hybridmp` 0x00C931D0 is static in psy.c and in the object of its own row.
 - **0x00C8CB70 had a local `floor(float)`** that differed from Fable.exe. The function's text now does the two conversions itself and the copy is gone.
 
-With the kit no function is double, and the name that 0x00C93C40 needed is no longer missing (logs/names_needed.txt).
+With the kit two are left, `_ilog` and `vorbis_book_init_decode`, both between 0x00C94EE0 and its unit 0x00C95580. That row follows by itself as C_VORBIS_3: its unit has /MD, and the gate's link of all changed objects cannot hold objects of both runtime libraries. The name that 0x00C93C40 needed is no longer missing (logs/names_needed.txt).
 
 ## The units
 
@@ -23,7 +23,6 @@ With the kit no function is double, and the name that 0x00C93C40 needed is no lo
 | 0x00C931D0 | lib/psy.c | 0x00C93C40 |
 | 0x00C94490 | lib/psy.c | 0x00C94310, 0x00C943F0 |
 | 0x00C94810 | lib/psy.c | 0x00C92640 |
-| 0x00C95580 | lib/sharedbook.c | 0x00C94EE0 |
 | 0x00C965C0 | lib/codebook.c | 0x00C96450 |
 | 0x00C9DD60 | lib/envelope.c | 0x00C9DD40 |
 | 0x00C9EF90 | lib/mapping0.c | 0x00C9EF70 |
@@ -31,7 +30,7 @@ With the kit no function is double, and the name that 0x00C93C40 needed is no lo
 - **0x00C8BB20** now holds every function of vorbisfile.c that has a row, 44 of them, and all are equal to Fable.exe with every call target. Five functions of it still have no known address: `ov_raw_seek_lap`, `ov_pcm_seek_lap`, `ov_pcm_seek_page_lap`, `ov_time_seek_lap` and `ov_time_seek_page_lap`.
 - **0x00C9FF80** gets `res0_pack` and its static `ilog`.
 - In the objects of the kit every function that has an address is equal to it, all @@NR@@ row functions included (logs/copies.txt).
-- No row dropped out.
+- 0x00C94EE0 is the only row that dropped out, for the reason above.
 
 ## The class PKCBufferedReader
 
@@ -42,11 +41,11 @@ With the kit no function is double, and the name that 0x00C93C40 needed is no lo
 
 ## Flags
 
-- 18 rows get a line for the first time. Twelve of them get /GS, the flag of vorbisfile.c that C_VORBIS_1 proved. The other ten lines also bring a thin row to the line of its unit. CATALOG_EDITS.tsv has all @@FL@@. No flag changes outside the kit.
+- 17 rows get a line for the first time. Twelve of them get /GS, the flag of vorbisfile.c that C_VORBIS_1 proved. The other nine lines also bring a thin row to the line of its unit. CATALOG_EDITS.tsv has all @@FL@@. No flag changes outside the kit.
 
 ## Tests
 
-- **24 more tests now run the row's own object:** 23 thin rows and 0x00C4AFD0. Four of them reject the object of the head: 0x00C8B880, 0x00C8B9D0 and 0x00C8CB70 do not link with it, 0x00C93C40 fails. The other 20 pass with the head's object too; the function in it was already equal, so they cannot tell the two apart. 0x00C9FEA0 ran its object before; its test now also checks which of the two forms a class is written in, and has names for the rest of the larger object.
+- **23 more tests now run the row's own object:** 22 thin rows and 0x00C4AFD0. Four of them reject the object of the head: 0x00C8B880, 0x00C8B9D0 and 0x00C8CB70 do not link with it, 0x00C93C40 fails. The other 19 pass with the head's object too; the function in it was already equal, so they cannot tell the two apart. 0x00C9FEA0 ran its object before; its test now also checks which of the two forms a class is written in, and has names for the rest of the larger object.
   - 0x00C93C40 compares the noise curve with the best straight line through each window, worked out directly.
   - 0x00C8B880 seeks in a stream whose every byte is a page one sample long, so the place it stops at shows the exact sample.
   - 0x00C8F5F0 and 0x00C8FF00 check every block asked for, every function called and the finished state. They also run 0x00C8F200.
@@ -63,7 +62,7 @@ With the kit no function is double, and the name that 0x00C93C40 needed is no lo
 
   Compared variant by variant: every variant that was rejected before is rejected now. In 0x00C8C3E0 two were at first rejected only by chance, through what lay on the stack; the test now makes sure of it, and counts one more call. These six tests need the larger object and do not link with the head's.
 
-- **One instruction changed at a time,** @@MT@@ changes in all, @@MR@@ rejected (logs/changes.tsv). In the own functions of the 25 rows (the 24 and 0x00C9FEA0) 421 of 460 are rejected; 0x00C8BB10 has no instruction that the tool changes. The 39 that pass:
+- **One instruction changed at a time,** @@MT@@ changes in all, @@MR@@ rejected (logs/changes.tsv). In the own functions of the 24 rows (the 23 and 0x00C9FEA0) 419 of 458 are rejected; 0x00C8BB10 has no instruction that the tool changes. The 39 that pass:
   - 10 are instructions that only fill space.
   - 9 change the size of a block on the stack; one of them, in 0x00C8DE50, leaves the block out. The test does not notice that, so it is a gap.
   - 7 in 0x00C93C40 move lines from the loop over groups of four to the loop over single ones.
@@ -89,5 +88,5 @@ With the kit no function is double, and the name that 0x00C93C40 needed is no lo
 
 ## Landing
 
-- Queue subject: `land: no function of libvorbis stands strong in two units any more`
-- Body: `28 rows of the sound library become thin rows of the unit that holds their original file, so 14 functions are no longer defined twice and 0x00C93C40 finds the static function it needs. vorbisfile.c is complete for all 44 rows that we have of it. The stream reader comes from libpk/PKCBufferedReader.h behind a switch that is off by default. 24 more tests run the row's own object.`
+- Queue subject: `land: vorbisfile.c is one whole unit, and 12 double functions of libvorbis are gone`
+- Body: `27 rows of the sound library become thin rows of the unit that holds their original file, so 12 functions are no longer defined twice and 0x00C93C40 finds the static function it needs. vorbisfile.c is complete for all 44 rows that we have of it. The stream reader comes from libpk/PKCBufferedReader.h behind a switch that is off by default. 23 more tests run the row's own object.`

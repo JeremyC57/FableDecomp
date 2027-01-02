@@ -1,0 +1,6 @@
+# fin.sh KIT N : README and logs; the second run has the home report
+. /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/keep/ED6/e.sh; . $S/keep/ED6/J/env.sh; cd $N; export N W KEEP; k=$1; n=$2; D=w/UN/$k; K=$S/codex_review/kits/$k
+F() { $PY -B $S/keep/ED6/F7/final.py $k $S/keep/ED6/F7/README_$k.in $D/copies.txt $D/changes.tsv=changes.tsv $D/tests_run.txt=tests_run.txt $D/tests_head.txt=tests_head.txt w/UN/$k.doubles.txt=doubles.txt w/UN/$k.copies7.txt=retail_copies.txt w/UN/$k.groups.tsv=groups.tsv w/UN/controls.txt=generator_controls.txt w/UN/$k.forms.txt=test_forms.txt $([ -f w/UN/$k.headmove.txt ] && echo w/UN/$k.headmove.txt=head_moved.txt) w/T7/run$n.time=times.txt "$@" | tail -1; }
+[ -f $K/logs/retail_copies.txt ] || F; $PY -B w/UN/ureadme.py $k $n || exit 1
+$PY -B $S/keep/ED6/F7/meas.py $k $D/measure.tsv; (cd $W; nice python3 -B $W/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/home_change.py --report $K $N/$D/measure.tsv) > $D/home_report.log 2>&1; tail -1 $D/home_report.log; F $D/home_report.log=home_report.log
+cd /home/user/FableDecomp && nice -n 10 bash $S/lfc/ship.sh $k rebuild/candidates/manual/pending/2027-01-02_a a "$(grep -o 'Queue subject: `[^`]*' $K/README.md | cut -d'`' -f2)" dry > $N/$D/dry.log 2>&1; echo "dry rc $?"; cut -c1-170 $N/$D/dry.log

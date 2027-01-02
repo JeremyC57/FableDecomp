@@ -1,0 +1,294 @@
+table	unit	slot	kind	fable_exe	its_name	our_name	our_address	name_of_table
+0122e010	00412db0	1	NONAME not in the object	00412c10	?Resize@?$CPersistContext_TransferableVector@VCActionInputControl@@@@QAEXJ@Z	?Resize@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXJ@Z		??_7?$CPersistContext_TransferableVector@VCActionInputControl@@@@6B@
+0122ed7c	00418c3b	0	NONAME not in the object	00418ef7	?Write@CBinaryFileDataWriter@@UAE_NPBXK@Z	?Write@CBinaryFileDataWriter@@UAEXPBXJ@Z		??_7CBinaryFileDataWriter@@6B@
+01237f1c	0048a400	0	NONAME not in the object	0048a4f0	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@$$CBVCThing@@@@UAEXXZ		??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+0123c1c4	004d49dd	0	NONAME body equal	004d87fc	?CTCMoneyReceiver_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCMoneyReceiver@@UAEPAXI@Z		??_7CTCMoneyReceiver@@6B@
+0123e7e0	004d67e3	0	NONAME not in the object	004d6931	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@VCThingAICreature@@@@UAEXXZ		??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@
+012418c4	004de8f5	20	NONAME not in the object	004de912	?CFishingDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CFishingDef@@UAEKXZ		??_7CFishingDef@@6B@
+012418c4	004e0db9	20	NONAME not in the object	004de912	?CFishingDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CFishingDef@@UAEKXZ		??_7CFishingDef@@6B@
+012429ec	004e2895	19	NONAME not in the object	004e28b6	?CSkeletalMorphDef_Copy@@YIXPAVCSkeletalMorphDef@@PAXPBD@Z	?Copy@CSkeletalMorphDef@@UAEXPBVCDefClassBase@@@Z		??_7CSkeletalMorphDef@@6B@
+012429ec	004e3dd9	19	NONAME not in the object	004e28b6	?CSkeletalMorphDef_Copy@@YIXPAVCSkeletalMorphDef@@PAXPBD@Z	?Copy@CSkeletalMorphDef@@UAEXPBVCDefClassBase@@@Z		??_7CSkeletalMorphDef@@6B@
+012430bc	004e3e4c	20	NONAME not in the object	004e3e69	?CReplaceableMeshDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CReplaceableMeshDef@@UAEKXZ		??_7CReplaceableMeshDef@@6B@
+012430bc	004e60d8	20	NONAME not in the object	004e3e69	?CReplaceableMeshDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CReplaceableMeshDef@@UAEKXZ		??_7CReplaceableMeshDef@@6B@
+0123e7e0	0050f3f0	0	NONAME not in the object	004d6931	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@VCThingAICreature@@@@UAEXXZ		??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@
+0123e7e0	0050f410	0	NONAME not in the object	004d6931	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@VCThingAICreature@@@@UAEXXZ		??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@
+0123e7e0	005151d0	0	NONAME not in the object	004d6931	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@VCThingAICreature@@@@UAEXXZ		??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@
+01248d04	0054b360	150	NONAME not in the object	0054bbb0	GetValueFromProfile	?GetValueFromProfile@CSlider@NUISystem@@MAEXXZ		??_7CSlider@NUISystem@@6BCUIInterface@1@@
+01248d04	0054c050	150	NONAME not in the object	0054bbb0	GetValueFromProfile	?GetValueFromProfile@CSlider@NUISystem@@MAEXXZ		??_7CSlider@NUISystem@@6BCUIInterface@1@@
+0122f83c	00555eb0	0	NONAME not in the object	0041c88f	??_GCActionParam@NUISystem@@UAEPAXI@Z	?v00@CActionParam@NUISystem@@UAEXXZ		??_7CActionParam@NUISystem@@6B@
+012366f4	00555eb0	0	NONAME not in the object	0047cebd	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	?v00@CActionParamSLONG@NUISystem@@UAEXXZ		??_7CActionParamSLONG@NUISystem@@6B@
+0122d06c	0055cfb0	12	NONAME not in the object	00401650	?IsIOFinished@CAFile@@UBE_NXZ	?IsIOFinished@CDiskFileWin32@@UBE_NXZ		??_7CDiskFileWin32@@6B@
+0122d06c	0055cfb0	13	NONAME not in the object	00401660	?GetAlignment@CAFile@@UBEJXZ	?GetAlignment@CDiskFileWin32@@UBEJXZ		??_7CDiskFileWin32@@6B@
+01237f1c	0056c860	0	NONAME not in the object	0048a4f0	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@$$CBVCThing@@@@UAEXXZ		??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+01237f1c	00654d58	0	NONAME not in the object	0048a4f0	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@$$CBVCThing@@@@UAEXXZ		??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+0125a89c	0065e15d	0	NONAME not in the object	0065e17c	??_G?$CIntelligentPointer@VCThingTrackNode@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@VCThingTrackNode@@@@UAEXXZ		??_7?$CIntelligentPointer@VCThingTrackNode@@@@6B@
+0125a89c	0065e65f	0	NONAME not in the object	0065e17c	??_G?$CIntelligentPointer@VCThingTrackNode@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@VCThingTrackNode@@@@UAEXXZ		??_7?$CIntelligentPointer@VCThingTrackNode@@@@6B@
+0125aaec	00668c30	0	NONAME not in the object	00668c50	??_G?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEXXZ		??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@
+0125b1b8	0066c0c0	0	NONAME not in the object	0066c0e0	??_G?$CIntelligentPointer@VCThingSoundEmitter@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@VCThingSoundEmitter@@@@UAEXXZ		??_7?$CIntelligentPointer@VCThingSoundEmitter@@@@6B@
+0122f84c	0066ccf0	0	NONAME not in the object	0041c9c0	??_GCSurface@@UAEPAXI@Z	?v00@CSurface@@UAEXXZ		??_7CSurface@@6B@
+0125c29c	0069b960	0	NONAME not in the object	0069baf0	??_G?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEXXZ		??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@
+0125c29c	0069c450	0	NONAME not in the object	0069baf0	??_G?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEXXZ		??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@
+0125da0c	006c3c30	0	NONAME body equal	006c4430	?CTCFadeOutAndIn_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCFadeOutAndIn@@UAEPAXI@Z		??_7CTCFadeOutAndIn@@6B@
+01264974	006faa90	0	NONAME body differs	006f9bb0	?GetEvents@CManager@NAnimationEvents@@UBEXKAAV?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@@Z	??_ECManager@NAnimationEvents@@UAEPAXI@Z		??_7CManager@NAnimationEvents@@6B@
+0126aa64	007785e0	0	NONAME body equal	00778860	?CTCTimeAppearanceFade_scalar_deleting_destructor@@YIPAXPAUCTCTimeAppearanceFade@@HI@Z	??_ECTCTimeAppearanceFade@@UAEPAXI@Z		??_7CTCTimeAppearanceFade@@6B@
+0126b76c	00787750	0	NONAME body equal	00787a40	?CTCBob_scalar_deleting_destructor@@YIPAXPAVCTCBob@@HI@Z	??_ECTCBob@@UAEPAXI@Z		??_7CTCBob@@6B@
+0126b884	00787dbc	0	NONAME body equal	007894d3	?CTCMeleeTrap_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCMeleeTrap@@UAEPAXI@Z		??_7CTCMeleeTrap@@6B@
+0126b7fc	0078918d	0	NONAME body equal	007894b7	?CTCTrapBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCTrapBase@@UAEPAXI@Z		??_7CTCTrapBase@@6B@
+0126d07c	007abb80	0	NONAME body equal	007ada80	?CTCAIScratchpad_scalar_deleting_destructor@@YIPAXPAVCTCAIScratchpad@@HI@Z	??_ECTCAIScratchpad@@UAEPAXI@Z		??_7CTCAIScratchpad@@6B@
+0126d07c	007adaa0	0	NONAME body equal	007ada80	?CTCAIScratchpad_scalar_deleting_destructor@@YIPAXPAVCTCAIScratchpad@@HI@Z	??_ECTCAIScratchpad@@UAEPAXI@Z		??_7CTCAIScratchpad@@6B@
+0126d41c	007aee10	0	NONAME body equal	007af870	?CTCRockTrollShield_scalar_deleting_destructor@@YIPAXPAUCTCRockTrollShield@@HI@Z	??_ECTCRockTrollShield@@UAEPAXI@Z		??_7CTCRockTrollShield@@6B@
+0126dd24	007babc0	0	NONAME body equal	007bad00	?CTCTavern_scalar_deleting_destructor@@YIPAXPAVCTCTavern@@HI@Z	??_ECTCTavern@@UAEPAXI@Z		??_7CTCTavern@@6B@
+0126eb3c	007c9720	0	NONAME body equal	007c9eb0	?CTCCreatureGeneratorCreator_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCCreatureGeneratorCreator@@UAEPAXI@Z		??_7CTCCreatureGeneratorCreator@@6B@
+0126f13c	007cf0b0	0	NONAME body equal	007cf390	?ScalarDeletingDestructor@CTCCreatureTintEffect@@QAEPAXI@Z	??_ECTCCreatureTintEffect@@UAEPAXI@Z		??_7CTCCreatureTintEffect@@6B@
+0126f13c	007cf110	0	NONAME body equal	007cf390	?ScalarDeletingDestructor@CTCCreatureTintEffect@@QAEPAXI@Z	??_ECTCCreatureTintEffect@@UAEPAXI@Z		??_7CTCCreatureTintEffect@@6B@
+0125aaec	007de1b0	0	NONAME not in the object	00668c50	??_G?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEXXZ		??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@
+0126fb7c	007de4a0	0	NONAME body equal	007df2e0	?CTCWallMount_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCWallMount@@UAEPAXI@Z		??_7CTCWallMount@@6B@
+0126ff2c	007e0e30	0	NONAME body equal	007e1180	?CTCAICreatureWillPowerIndicator_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCAICreatureWillPowerIndicator@@UAEPAXI@Z		??_7CTCAICreatureWillPowerIndicator@@6B@
+01270044	007e1ac0	0	NONAME body equal	007e1c30	?CTCInfoDisplay_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_ECTCInfoDisplay@@UAEPAXI@Z		??_7CTCInfoDisplay@@6B@
+0127017c	007e2500	0	NONAME body equal	007e25c0	?CTCDiggingSpot_scalar_deleting_destructor@@YIPAXPAVCTCDiggingSpot@@HI@Z	??_ECTCDiggingSpot@@UAEPAXI@Z		??_7CTCDiggingSpot@@6B@
+012701fc	007e25e0	0	NONAME body equal	007e2710	?CTCElectrocuteOnTouch_scalar_deleting_destructor@@YIPAXPAVCTCElectrocuteOnTouch@@HI@Z	??_ECTCElectrocuteOnTouch@@UAEPAXI@Z		??_7CTCElectrocuteOnTouch@@6B@
+01270484	007e35a0	0	NONAME body equal	007e37a0	?CTCAtmosPlayer_scalar_deleting_destructor@@YIPAXPAUCTCAtmosPlayer@@HI@Z	??_ECTCAtmosPlayer@@UAEPAXI@Z		??_7CTCAtmosPlayer@@6B@
+012709cc	007e7640	0	NONAME body equal	007e7eb0	?CTCFireheartMinigame_scalar_deleting_destructor@@YIPAXPAVCTCFireheartMinigame@@HI@Z	??_ECTCFireheartMinigame@@UAEPAXI@Z		??_7CTCFireheartMinigame@@6B@
+01270bf0	007e8310	0	NONAME body equal	007e8350	?CMessageOnSetThingOwner_scalar_deleting_destructor@@YIPAXPAUCMessageOnSetThingOwner@@HI@Z	??_ECMessageOnSetThingOwner@NTCMessages@@UAEPAXI@Z		??_7CMessageOnSetThingOwner@NTCMessages@@6B@
+01270bf0	007e8590	0	NONAME body equal	007e8350	?CMessageOnSetThingOwner_scalar_deleting_destructor@@YIPAXPAUCMessageOnSetThingOwner@@HI@Z	??_ECMessageOnSetThingOwner@NTCMessages@@UAEPAXI@Z		??_7CMessageOnSetThingOwner@NTCMessages@@6B@
+01238c8c	0089a510	1	NONAME not in the object	004aa8b0	?GetName@CScriptThing@@UBEABVCCharString@@XZ	?v01@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	2	NONAME not in the object	004aa8d0	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	?v02@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	3	NONAME not in the object	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	?v03@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	4	NONAME not in the object	004aa930	?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z	?v04@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	5	NONAME not in the object	004aa940	?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ	?v05@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	7	NONAME not in the object	004aa9a0	?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ	?v07@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	8	NONAME not in the object	004aa9e0	?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ	?v08@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	9	NONAME not in the object	004aaa10	?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ	?v09@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	10	NONAME not in the object	004aaa40	?GetAngleXY@CScriptThing@@UBEMXZ	?v10@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	11	NONAME not in the object	004aaa60	?GetPThing@CScriptThing@@UBEPAVCThing@@XZ	?v11@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	12	NONAME not in the object	004aaa70	?GetPThingUniqueID@CScriptThing@@UBE_KXZ	?v12@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	13	NONAME not in the object	004aaa90	?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ	?v13@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	14	NONAME not in the object	004aaaa0	?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ	?v14@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	15	NONAME not in the object	004aaab0	?IsSneaking@CScriptThing@@UBE_NXZ	?v15@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	16	NONAME not in the object	004aaac0	?IsAwareOfHero@CScriptThing@@UBE_NXZ	?v16@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	17	NONAME not in the object	004aaad0	?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v17@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	18	NONAME not in the object	004aaaf0	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v18@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	19	NONAME not in the object	004abe60	?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ	?v19@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	20	NONAME not in the object	004aab10	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v20@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	21	NONAME not in the object	004aab30	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v21@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	22	NONAME not in the object	004aab50	?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z	?v22@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	23	NONAME not in the object	004aab70	?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z	?v23@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	24	NONAME not in the object	004aab90	?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z	?v24@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	25	NONAME not in the object	004aabb0	?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z	?v25@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	26	NONAME not in the object	004abec0	?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ	?v26@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	27	NONAME not in the object	004aabd0	?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v27@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	28	NONAME not in the object	004abf00	?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ	?v28@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	29	NONAME not in the object	004aabf0	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z	?v29@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	30	NONAME not in the object	004abf40	?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ	?v30@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	31	NONAME not in the object	004aac10	?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ	?v31@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	32	NONAME not in the object	004aac20	?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v32@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	33	NONAME not in the object	004abf80	?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ	?v33@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	34	NONAME not in the object	004aac40	?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z	?v34@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	35	NONAME not in the object	004aac60	?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z	?v35@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	36	NONAME not in the object	004aac80	?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ	?v36@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	37	NONAME not in the object	004aaca0	?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z	?v37@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	38	NONAME not in the object	004aacc0	?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ	?v38@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	39	NONAME not in the object	004aace0	?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ	?v39@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	40	NONAME not in the object	004aad00	?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ	?v40@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	41	NONAME not in the object	004aad20	?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z	?v41@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	42	NONAME not in the object	004aad40	?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?v42@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	43	NONAME not in the object	004aad60	?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?v43@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	44	NONAME not in the object	004aad80	?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?v44@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	45	NONAME not in the object	004aada0	?MsgOpenedChest@CScriptThing@@UBE_NXZ	?v45@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	46	NONAME not in the object	004aadc0	?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ	?v46@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	47	NONAME not in the object	004aade0	?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ	?v47@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	48	NONAME not in the object	004aae00	?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ	?v48@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	49	NONAME not in the object	004aae20	?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ	?v49@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	50	NONAME not in the object	004aae40	?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ	?v50@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	51	NONAME not in the object	004aae60	?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ	?v51@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	52	NONAME not in the object	004aae80	?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ	?v52@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	53	NONAME not in the object	004aaea0	?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ	?v53@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	54	NONAME not in the object	004aaec0	?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ	?v54@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	55	NONAME not in the object	004aaee0	?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z	?v55@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	56	NONAME not in the object	004aaf00	?MsgPerformedFlourish@CScriptThing@@UBE_NXZ	?v56@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	57	NONAME not in the object	004aaf20	?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ	?v57@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	58	NONAME not in the object	004aaf40	?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z	?v58@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	59	NONAME not in the object	004aaf60	?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z	?v59@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	60	NONAME not in the object	004aaf80	?MsgIsKicked@CScriptThing@@UBE_NXZ	?v60@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	61	NONAME not in the object	004aafa0	?IsUnconscious@CScriptThing@@UBE_NXZ	?v61@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	62	NONAME not in the object	004aafc0	?IsUsable@CScriptThing@@UBE_NXZ	?v62@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	63	NONAME not in the object	004aafe0	?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v63@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	64	NONAME not in the object	004ab000	?IsOpenDoor@CScriptThing@@UBE_NXZ	?v64@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	65	NONAME not in the object	004ab020	?IsSummonedCreature@CScriptThing@@UBE_NXZ	?v65@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	66	NONAME not in the object	004ab040	?SetAsUsable@CScriptThing@@UAEX_N@Z	?v66@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	67	NONAME not in the object	004ab060	?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z	?v67@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	68	NONAME not in the object	004ab080	?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ	?v68@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	69	NONAME not in the object	004ab0a0	?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z	?v69@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	70	NONAME not in the object	004ab0c0	?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z	?v70@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	71	NONAME not in the object	004ab0e0	?UpdateThingAttachment@CScriptThing@@UAEXXZ	?v71@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	72	NONAME not in the object	004ab0f0	?IncrementScriptCounter@CScriptThing@@UAEXXZ	?v72@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	73	NONAME not in the object	004ab100	?DecrementScriptCounter@CScriptThing@@UAEXXZ	?v73@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	74	NONAME not in the object	004ab110	?GetScriptCounter@CScriptThing@@UAEJXZ	?v74@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	75	NONAME not in the object	004ab130	?IsAlive@CScriptThing@@UBE_NXZ	?v75@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	76	NONAME not in the object	004aa890	?IsDead@CScriptThing@@UBE_NXZ	?v76@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	77	NONAME not in the object	004ab150	?IsNull@CScriptThing@@UBE_NXZ	?v77@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a510	78	NONAME not in the object	004aa8a0	?IsEqualTo@CScriptThing@@MBE_NABV1@@Z	?IsSameThing@CScriptThing@@UBE_NPBV1@@Z		??_7CScriptThing@@6B@
+01238c8c	0089a880	1	NONAME not in the object	004aa8b0	?GetName@CScriptThing@@UBEABVCCharString@@XZ	?v01@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	2	NONAME not in the object	004aa8d0	?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ	?v02@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	3	NONAME not in the object	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	?v03@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	4	NONAME not in the object	004aa930	?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z	?v04@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	5	NONAME not in the object	004aa940	?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ	?v05@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	7	NONAME not in the object	004aa9a0	?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ	?v07@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	8	NONAME not in the object	004aa9e0	?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ	?v08@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	9	NONAME not in the object	004aaa10	?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ	?v09@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	10	NONAME not in the object	004aaa40	?GetAngleXY@CScriptThing@@UBEMXZ	?v10@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	11	NONAME not in the object	004aaa60	?GetPThing@CScriptThing@@UBEPAVCThing@@XZ	?v11@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	12	NONAME not in the object	004aaa70	?GetPThingUniqueID@CScriptThing@@UBE_KXZ	?v12@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	13	NONAME not in the object	004aaa90	?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ	?v13@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	14	NONAME not in the object	004aaaa0	?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ	?v14@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	15	NONAME not in the object	004aaab0	?IsSneaking@CScriptThing@@UBE_NXZ	?v15@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	16	NONAME not in the object	004aaac0	?IsAwareOfHero@CScriptThing@@UBE_NXZ	?v16@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	17	NONAME not in the object	004aaad0	?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v17@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	18	NONAME not in the object	004aaaf0	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v18@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	19	NONAME not in the object	004abe60	?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ	?v19@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	20	NONAME not in the object	004aab10	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v20@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	21	NONAME not in the object	004aab30	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v21@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	22	NONAME not in the object	004aab50	?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z	?v22@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	23	NONAME not in the object	004aab70	?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z	?v23@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	24	NONAME not in the object	004aab90	?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z	?v24@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	25	NONAME not in the object	004aabb0	?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z	?v25@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	26	NONAME not in the object	004abec0	?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ	?v26@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	27	NONAME not in the object	004aabd0	?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v27@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	28	NONAME not in the object	004abf00	?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ	?v28@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	29	NONAME not in the object	004aabf0	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z	?v29@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	30	NONAME not in the object	004abf40	?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ	?v30@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	31	NONAME not in the object	004aac10	?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ	?v31@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	32	NONAME not in the object	004aac20	?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v32@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	33	NONAME not in the object	004abf80	?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ	?v33@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	34	NONAME not in the object	004aac40	?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z	?v34@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	35	NONAME not in the object	004aac60	?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z	?v35@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	36	NONAME not in the object	004aac80	?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ	?v36@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	37	NONAME not in the object	004aaca0	?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z	?v37@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	38	NONAME not in the object	004aacc0	?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ	?v38@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	39	NONAME not in the object	004aace0	?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ	?v39@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	40	NONAME not in the object	004aad00	?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ	?v40@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	41	NONAME not in the object	004aad20	?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z	?v41@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	42	NONAME not in the object	004aad40	?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?v42@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	43	NONAME not in the object	004aad60	?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?v43@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	44	NONAME not in the object	004aad80	?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z	?v44@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	45	NONAME not in the object	004aada0	?MsgOpenedChest@CScriptThing@@UBE_NXZ	?v45@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	46	NONAME not in the object	004aadc0	?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ	?v46@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	47	NONAME not in the object	004aade0	?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ	?v47@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	48	NONAME not in the object	004aae00	?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ	?v48@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	49	NONAME not in the object	004aae20	?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ	?v49@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	50	NONAME not in the object	004aae40	?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ	?v50@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	51	NONAME not in the object	004aae60	?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ	?v51@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	52	NONAME not in the object	004aae80	?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ	?v52@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	53	NONAME not in the object	004aaea0	?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ	?v53@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	54	NONAME not in the object	004aaec0	?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ	?v54@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	55	NONAME not in the object	004aaee0	?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z	?v55@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	56	NONAME not in the object	004aaf00	?MsgPerformedFlourish@CScriptThing@@UBE_NXZ	?v56@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	57	NONAME not in the object	004aaf20	?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ	?v57@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	58	NONAME not in the object	004aaf40	?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z	?v58@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	59	NONAME not in the object	004aaf60	?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z	?v59@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	60	NONAME not in the object	004aaf80	?MsgIsKicked@CScriptThing@@UBE_NXZ	?v60@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	61	NONAME not in the object	004aafa0	?IsUnconscious@CScriptThing@@UBE_NXZ	?v61@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	62	NONAME not in the object	004aafc0	?IsUsable@CScriptThing@@UBE_NXZ	?v62@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	63	NONAME not in the object	004aafe0	?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z	?v63@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	64	NONAME not in the object	004ab000	?IsOpenDoor@CScriptThing@@UBE_NXZ	?v64@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	65	NONAME not in the object	004ab020	?IsSummonedCreature@CScriptThing@@UBE_NXZ	?v65@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	66	NONAME not in the object	004ab040	?SetAsUsable@CScriptThing@@UAEX_N@Z	?v66@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	67	NONAME not in the object	004ab060	?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z	?v67@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	68	NONAME not in the object	004ab080	?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ	?v68@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	69	NONAME not in the object	004ab0a0	?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z	?v69@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	70	NONAME not in the object	004ab0c0	?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z	?v70@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	71	NONAME not in the object	004ab0e0	?UpdateThingAttachment@CScriptThing@@UAEXXZ	?v71@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	72	NONAME not in the object	004ab0f0	?IncrementScriptCounter@CScriptThing@@UAEXXZ	?v72@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	73	NONAME not in the object	004ab100	?DecrementScriptCounter@CScriptThing@@UAEXXZ	?v73@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	74	NONAME not in the object	004ab110	?GetScriptCounter@CScriptThing@@UAEJXZ	?v74@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	75	NONAME not in the object	004ab130	?IsAlive@CScriptThing@@UBE_NXZ	?v75@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	76	NONAME not in the object	004aa890	?IsDead@CScriptThing@@UBE_NXZ	?v76@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	77	NONAME not in the object	004ab150	?IsNull@CScriptThing@@UBE_NXZ	?v77@CScriptThing@@UBEXXZ		??_7CScriptThing@@6B@
+01238c8c	0089a880	78	NONAME not in the object	004aa8a0	?IsEqualTo@CScriptThing@@MBE_NABV1@@Z	?IsSameThing@CScriptThing@@UBE_NPBV1@@Z		??_7CScriptThing@@6B@
+0127d41c	008be790	0	NONAME body equal	008bdfc0	?CCreatureAction_CastWillRaiseDeadSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastWillRaiseDeadSpell@@HI@Z	??_ECCreatureAction_CastWillRaiseDeadSpell@@UAEPAXI@Z		??_7CCreatureAction_CastWillRaiseDeadSpell@@6B@
+01237f1c	0091f990	0	NONAME not in the object	0048a4f0	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@$$CBVCThing@@@@UAEXXZ		??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+012901b4	00922f50	0	NONAME body equal	00923b90	?CCreatureAction_AddFoodToTable_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_AddFoodToTable@@HI@Z	??_ECCreatureAction_AddFoodToTable@@UAEPAXI@Z		??_7CCreatureAction_AddFoodToTable@@6B@
+012901b4	00923be0	0	NONAME body equal	00923b90	?CCreatureAction_AddFoodToTable_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_AddFoodToTable@@HI@Z	??_ECCreatureAction_AddFoodToTable@@UAEPAXI@Z		??_7CCreatureAction_AddFoodToTable@@6B@
+01292e9c	00947be0	0	NONAME body equal	0094b380	?CCreatureAction_PutDownTankard_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PutDownTankard@@HI@Z	??_ECCreatureAction_PutDownTankard@@UAEPAXI@Z		??_7CCreatureAction_PutDownTankard@@6B@
+01292e9c	0094b6d0	0	NONAME body equal	0094b380	?CCreatureAction_PutDownTankard_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PutDownTankard@@HI@Z	??_ECCreatureAction_PutDownTankard@@UAEPAXI@Z		??_7CCreatureAction_PutDownTankard@@6B@
+01296dcc	0096c820	0	NONAME body equal	0096d4b0	?CCreatureAction_StopEatingAtTable_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_StopEatingAtTable@@HI@Z	??_ECCreatureAction_StopEatingAtTable@@UAEPAXI@Z		??_7CCreatureAction_StopEatingAtTable@@6B@
+01296dcc	0096d500	0	NONAME body equal	0096d4b0	?CCreatureAction_StopEatingAtTable_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_StopEatingAtTable@@HI@Z	??_ECCreatureAction_StopEatingAtTable@@UAEPAXI@Z		??_7CCreatureAction_StopEatingAtTable@@6B@
+0125aaec	00982080	0	NONAME not in the object	00668c50	??_G?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEXXZ		??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@
+0129c600	009ecd80	0	NONAME not in the object	009f0040	??_GCConsole@@UAEPAXI@Z	?v00@CConsole@@UAEXXZ		??_7CConsole@@6B@
+0129c764	009f0320	0	NONAME body equal	009f1540	?CCodeSectionManager_ScalarDeletingDestructor@@YIPAXPAVCCodeSectionManager@@HI@Z	??_ECCodeSectionManager@@UAEPAXI@Z		??_7CCodeSectionManager@@6B@
+0122f84c	009fbd00	0	NONAME not in the object	0041c9c0	??_GCSurface@@UAEPAXI@Z	?v00@CSurface@@UAEXXZ		??_7CSurface@@6B@
+0122f84c	00a10dc0	0	NONAME not in the object	0041c9c0	??_GCSurface@@UAEPAXI@Z	?VTableAnchor@CSurface@@UAEXXZ		??_7CSurface@@6B@
+0129c800	00a10dc0	0	NONAME not in the object	009fbd00	??_GCRenderTarget	?VTableAnchor@CRenderTarget@@UAEXXZ		??_7CRenderTarget@@6B@
+012354d0	00a3d330	0	NONAME not in the object	004664e0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	?Destroy@CIVCountedPointeeBase@@UAEXH@Z		??_7CIVCountedPointeeBase@@6B@
+012354d0	00a3d330	1	NONAME not in the object	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	?Delete@CIVCountedPointeeBase@@UAEXXZ		??_7CIVCountedPointeeBase@@6B@
+0129d1f8	00a3d330	0	NONAME not in the object	00a3d440	??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z	?Destroy@CSharedData@C3DAnimationBlendState@@UAEXH@Z		??_7CSharedData@C3DAnimationBlendState@@6B@
+0129d1f8	00a3d330	1	NONAME not in the object	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	?Delete@CIVCountedPointeeBase@@UAEXXZ		??_7CSharedData@C3DAnimationBlendState@@6B@
+0129d50c	00a51d60	0	NONAME not in the object	00a51d90	??_G?$CIntelligentPointer@VC3DAnimation2@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@VC3DAnimation2@@@@UAEXXZ		??_7?$CIntelligentPointer@VC3DAnimation2@@@@6B@
+0129d50c	00a53080	0	NONAME not in the object	00a51d90	??_G?$CIntelligentPointer@VC3DAnimation2@@@@UAEPAXI@Z	?v00@?$CIntelligentPointer@VC3DAnimation2@@@@UAEXXZ		??_7?$CIntelligentPointer@VC3DAnimation2@@@@6B@
+0129dfd8	00a98860	0	NONAME not in the object	00a98980	??_GCTemporaryBuffer@@UAEPAXI@Z	?v00@CTemporaryBuffer@@UAEXXZ		??_7CTemporaryBuffer@@6B@
+0129e464	00aa7510	0	NONAME not in the object	00aa8d10	??_GCChunkedFileLoader@@UAEPAXI@Z	?VSlot0@CChunkedFileLoader@@UAEXXZ		??_7CChunkedFileLoader@@6B@
+0129e538	00aa9650	0	NONAME body unknown	00aab110	?C3DMeshFileHelpersChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileHelpersChunk@@HI@Z	??_EC3DMeshFileHelpersChunk@@UAEPAXI@Z		??_7C3DMeshFileHelpersChunk@@6B@
+0129e538	00aa9670	0	NONAME body equal	00aab110	?C3DMeshFileHelpersChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileHelpersChunk@@HI@Z	??_EC3DMeshFileHelpersChunk@@UAEPAXI@Z		??_7C3DMeshFileHelpersChunk@@6B@
+0129e7c0	00aae090	0	NONAME body unknown	00aaee70	?C3DAnimFileHelpersChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileHelpersChunk@@HI@Z	??_EC3DAnimFileHelpersChunk@@UAEPAXI@Z		??_7C3DAnimFileHelpersChunk@@6B@
+0129e7c0	00aae0b0	0	NONAME body equal	00aaee70	?C3DAnimFileHelpersChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileHelpersChunk@@HI@Z	??_EC3DAnimFileHelpersChunk@@UAEPAXI@Z		??_7C3DAnimFileHelpersChunk@@6B@
+0129e7f0	00aae170	0	NONAME body equal	00aaeed0	?C3DAnimFileTimingEventChunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_EC3DAnimFileTimingEventChunk@@UAEPAXI@Z		??_7C3DAnimFileTimingEventChunk@@6B@
+0129e7f0	00aae250	0	NONAME body equal	00aaeed0	?C3DAnimFileTimingEventChunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_EC3DAnimFileTimingEventChunk@@UAEPAXI@Z		??_7C3DAnimFileTimingEventChunk@@6B@
+0129e83c	00aae2a0	0	NONAME body unknown	00aaeeb0	?C3DAnimFileMovementVectorChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileMovementVectorChunk@@HI@Z	??_EC3DAnimFileMovementVectorChunk@@UAEPAXI@Z		??_7C3DAnimFileMovementVectorChunk@@6B@
+0129e83c	00aae400	0	NONAME body equal	00aaeeb0	?C3DAnimFileMovementVectorChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileMovementVectorChunk@@HI@Z	??_EC3DAnimFileMovementVectorChunk@@UAEPAXI@Z		??_7C3DAnimFileMovementVectorChunk@@6B@
+0129e904	00ab0020	0	NONAME body equal	00ab0a10	?C3DAnimFileObjectChunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_EC3DAnimFileObjectChunk@@UAEPAXI@Z		??_7C3DAnimFileObjectChunk@@6B@
+0129e904	00ab00c0	0	NONAME body equal	00ab0a10	?C3DAnimFileObjectChunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_EC3DAnimFileObjectChunk@@UAEPAXI@Z		??_7C3DAnimFileObjectChunk@@6B@
+012354d0	00abefa0	1	NONAME not in the object	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	?DeleteThis@CIVCountedPointeeBase@@UAEXXZ		??_7CIVCountedPointeeBase@@6B@
+0129ede0	00abfb90	0	NONAME body unknown	00ac1900	?C3DMeshFileMaterialListChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileMaterialListChunk@@HI@Z	??_EC3DMeshFileMaterialListChunk@@UAEPAXI@Z		??_7C3DMeshFileMaterialListChunk@@6B@
+0129ede0	00abfbb0	0	NONAME body equal	00ac1900	?C3DMeshFileMaterialListChunk_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileMaterialListChunk@@HI@Z	??_EC3DMeshFileMaterialListChunk@@UAEPAXI@Z		??_7C3DMeshFileMaterialListChunk@@6B@
+012354d0	00ac6210	1	NONAME not in the object	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	?DeleteThis@CIVCountedPointeeBase@@UAEXXZ		??_7CIVCountedPointeeBase@@6B@
+012a0f3c	00b260b0	3	NONAME not in the object	00b23990	?CEngine_Release@@YIXPAUCEngine_Deletable@@@Z	?Release@CEngine@@UAEXXZ		??_7CEngine@@6BCIEngine@@@
+012a0f3c	00b260b0	38	NONAME not in the object	00b23d80	?CEngine_StartStaticMapUpdatePass@@YGXHHHH@Z	?StartStaticMapUpdatePass@CEngine@@UAEXABVCWideString@@JABVCStaticMapGenerationVisibiilityInfo@@ABV?$CArray@VCCharString@@@@@Z		??_7CEngine@@6BCIEngine@@@
+012a0f3c	00b261d0	3	NONAME not in the object	00b23990	?CEngine_Release@@YIXPAUCEngine_Deletable@@@Z	?Release@CEngine@@UAEXXZ		??_7CEngine@@6BCIEngine@@@
+012a0f3c	00b261d0	38	NONAME not in the object	00b23d80	?CEngine_StartStaticMapUpdatePass@@YGXHHHH@Z	?StartStaticMapUpdatePass@CEngine@@UAEXABVCWideString@@JABVCStaticMapGenerationVisibiilityInfo@@ABV?$CArray@VCCharString@@@@@Z		??_7CEngine@@6BCIEngine@@@
+012a2120	00b493c0	0	NONAME not in the object	00b49a70	?Delete@CManagerShadowedSpotLight@CEngineLightingManager@@UAEXXZ	?Render@CManagerShadowedSpotLight@CEngineLightingManager@@UAEXXZ		??_7CManagerShadowedSpotLight@CEngineLightingManager@@6B@
+012354d0	00b9c660	1	NONAME not in the object	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	?Delete@CIVCountedPointeeBase@@UAEXXZ		??_7CIVCountedPointeeBase@@6B@
+012a5a54	00bb8690	0	NONAME body equal	00bba240	?CEngineInternalPrimitiveParticleDecalGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveParticleDecalGroup@@HI@Z	??_ECEngineInternalPrimitiveParticleDecalGroup@@UAEPAXI@Z		??_7CEngineInternalPrimitiveParticleDecalGroup@@6B@
+012a5a54	00bba1e0	0	NONAME body equal	00bba240	?CEngineInternalPrimitiveParticleDecalGroup_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveParticleDecalGroup@@HI@Z	??_ECEngineInternalPrimitiveParticleDecalGroup@@UAEPAXI@Z		??_7CEngineInternalPrimitiveParticleDecalGroup@@6B@
+012354d0	00bc5f50	1	NONAME not in the object	0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	?OnLastReference@CIVCountedPointeeBase@@UAEXXZ		??_7CIVCountedPointeeBase@@6B@
+012a69ec	00bca4d0	0	NONAME not in the object	00bca100	?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ	?GetTotalBytesAllocated@CEngineVertexBufferPool@@UBEJXZ		??_7CEngineVertexBufferPool@@6B@
+012b332c	00c1dd50	0	NONAME not in the object	00c1dd70	?Pop@?$PKCOneShotQueue@USFileReply@@@@UAEPAUSFileReply@@PAU2@@Z	?Pop@?$PKCOneShotQueue@USFileReply@@@@UAEXPAUSFileReply@@@Z		??_7?$PKCOneShotQueue@USFileReply@@@@6B@
+012b332c	00c1dd50	1	NONAME not in the object	00c1de50	?Push@?$PKCOneShotQueue@USFileReply@@@@UAEXPBUSFileReply@@@Z	?Push@?$PKCOneShotQueue@USFileReply@@@@UAEJPBUSFileReply@@@Z		??_7?$PKCOneShotQueue@USFileReply@@@@6B@
+012b40a4	00c29eb0	1	NONAME not in the object	00c29d00	?VisitOne@CGroup@NUnprovenLibraryCallbacks@@UAEXPAX@Z	?EventStop@CSoundEventGroup@@UAEXPAUCSoundEventManager@@@Z		??_7CSoundEventGroup@@6B@
+012b40a4	00c29eb0	3	NONAME not in the object	00c29d60	?VisitThree@CGroup@NUnprovenLibraryCallbacks@@UAEXPAX0@Z	?SetUserPitch@CSoundEventGroup@@UAEXPAUCSoundEventManager@@M@Z		??_7CSoundEventGroup@@6B@
+012b40a4	00c29eb0	4	NONAME not in the object	00c29d90	?VisitFour@CGroup@NUnprovenLibraryCallbacks@@UAEXPAX@Z	?EventRelease@CSoundEventGroup@@UAEXPAUCSoundEventManager@@@Z		??_7CSoundEventGroup@@6B@
+012b40a4	00c29f50	1	NONAME not in the object	00c29d00	?VisitOne@CGroup@NUnprovenLibraryCallbacks@@UAEXPAX@Z	?EventStop@CSoundEventGroup@@UAEXPAUCSoundEventManager@@@Z		??_7CSoundEventGroup@@6B@
+012b40a4	00c29f50	3	NONAME not in the object	00c29d60	?VisitThree@CGroup@NUnprovenLibraryCallbacks@@UAEXPAX0@Z	?SetUserPitch@CSoundEventGroup@@UAEXPAUCSoundEventManager@@M@Z		??_7CSoundEventGroup@@6B@
+012b40a4	00c29f50	4	NONAME not in the object	00c29d90	?VisitFour@CGroup@NUnprovenLibraryCallbacks@@UAEXPAX@Z	?EventRelease@CSoundEventGroup@@UAEXPAUCSoundEventManager@@@Z		??_7CSoundEventGroup@@6B@
+012bf388	00ca4f40	0	NONAME body equal	00ca61a0		?QueryInterface@CBaseInputPin@@WIM@AGJABU_GUID@@PAPAX@Z		??_7CRendererInputPin@@6B@
+012bf388	00ca4f40	1	NONAME body equal	00ca61b0		?AddRef@CBaseInputPin@@WIM@AGKXZ		??_7CRendererInputPin@@6B@
+012bf388	00ca4f40	2	NONAME body equal	00ca61c0		?Release@CBaseInputPin@@WIM@AGKXZ		??_7CRendererInputPin@@6B@
+012bf408	00ca4f40	1	NONAME not in the object	00ca7d60		?NonDelegatingAddRef@CBasePin@@UAGKXZ		??_7CRendererInputPin@@6BCUnknown@@@
+012bf738	00ca9690	0	NONAME body equal	00caa750		?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z		??_7CDynamicOutputPin@@6B@
+012bf738	00ca9690	1	NONAME body equal	00caa760		?AddRef@CDynamicOutputPin@@WJE@AGKXZ		??_7CDynamicOutputPin@@6B@
+012bf7a8	00ca9690	1	NONAME not in the object	00ca7d60		?NonDelegatingAddRef@CBasePin@@UAGKXZ		??_7CDynamicOutputPin@@6BCUnknown@@@
+012bf738	00cab770	0	NONAME body equal	00caa750		?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z		??_7CDynamicOutputPin@@6B@
+012bf738	00cab770	1	NONAME body equal	00caa760		?AddRef@CDynamicOutputPin@@WJE@AGKXZ		??_7CDynamicOutputPin@@6B@
+012bf7a8	00cab770	1	NONAME not in the object	00ca7d60		?NonDelegatingAddRef@CBasePin@@UAGKXZ		??_7CDynamicOutputPin@@6BCUnknown@@@
+012bf738	00cac300	0	NONAME body equal	00caa750		?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z		??_7CDynamicOutputPin@@6B@
+012bf738	00cac300	1	NONAME body equal	00caa760		?AddRef@CDynamicOutputPin@@WJE@AGKXZ		??_7CDynamicOutputPin@@6B@
+012bf7a8	00cac300	1	NONAME not in the object	00ca7d60		?NonDelegatingAddRef@CBasePin@@UAGKXZ		??_7CDynamicOutputPin@@6BCUnknown@@@
+012bf994	00cafce0	3	NONAME body unknown	00cafd60		??_ECRendererPosPassThru@@W7AEPAXI@Z		??_7CRendererPosPassThru@@6BCUnknown@@@
+012c9700	00d0c2c0	4	NONAME not in the object	00d0ee40	?OnPersist@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@EAEXAAVCPersistContext@@@Z	?OnPersist@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@UAEXAAVCPersistContext@@@Z		??_7CBanditForger@CQ_BanditCampBossBattleScript@NScript@@6B@
+0127094c	00d2c530	1	NONAME not in the object	007e72c0	?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ	?Validate@CScriptGameResourceObjectScriptedThingBase@@UBEXXZ		??_7CScriptGameResourceObjectScriptedThingBase@@6B@
+012d5a5c	00d906d0	2	OTHER twin	00d90780	?Init@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	00cdebb0	??_7CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@6B@
+012d5a5c	00d90770	2	OTHER twin	00d90780	?Init@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	00cdebb0	??_7CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@6B@
+012d5a5c	00d90790	2	OTHER twin	00d90780	?Init@CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	00cdebb0	??_7CJamesCommentMarker@CQ_HobbeCaveScript@NScript@@6B@
+012d5a78	00d90a50	2	OTHER twin	00d90b00	?Init@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	00cdebb0	??_7CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@6B@
+012d5a78	00d90af0	2	OTHER twin	00d90b00	?Init@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	00cdebb0	??_7CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@6B@
+012d5a78	00d90b10	2	OTHER twin	00d90b00	?Init@CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@EAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	00cdebb0	??_7CJamesCommentMarkerAdv@CQ_HobbeCaveScript@NScript@@6B@
+012dea90	00df9640	1	NONAME not in the object	00df9710	Main	?Main@CIsAGuard@CQ_TraderConflictEvilScript@NScript@@EAEXXZ		??_7CIsAGuard@CQ_TraderConflictEvilScript@NScript@@6B@
+012dea90	00df96e0	1	NONAME not in the object	00df9710	Main	?Main@CIsAGuard@CQ_TraderConflictEvilScript@NScript@@EAEXXZ		??_7CIsAGuard@CQ_TraderConflictEvilScript@NScript@@6B@
+012dea90	00df96f0	1	NONAME not in the object	00df9710	Main	?Main@CIsAGuard@CQ_TraderConflictEvilScript@NScript@@EAEXXZ		??_7CIsAGuard@CQ_TraderConflictEvilScript@NScript@@6B@
+012df55c	00e02870	2	OTHER twin	00e02920	?Init@CInfectedBalverine@CQ_TraderEscortScript@NScript@@EAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	00cdebb0	??_7CInfectedBalverine@CQ_TraderEscortScript@NScript@@6B@
+012df55c	00e02930	2	OTHER twin	00e02920	?Init@CInfectedBalverine@CQ_TraderEscortScript@NScript@@EAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	00cdebb0	??_7CInfectedBalverine@CQ_TraderEscortScript@NScript@@6B@
+012ee4dc	00ea7a60	2	OTHER twin	00ea7b10	?Init@CHistoryBookcase@CV_MazeResearchScript@NScript@@EAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	00cdebb0	??_7CHistoryBookcase@CV_MazeResearchScript@NScript@@6B@
+012ee4dc	00ea7b00	2	OTHER twin	00ea7b10	?Init@CHistoryBookcase@CV_MazeResearchScript@NScript@@EAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	00cdebb0	??_7CHistoryBookcase@CV_MazeResearchScript@NScript@@6B@
+012ee4dc	00ea7b20	2	OTHER twin	00ea7b10	?Init@CHistoryBookcase@CV_MazeResearchScript@NScript@@EAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	00cdebb0	??_7CHistoryBookcase@CV_MazeResearchScript@NScript@@6B@
+012f6450	00ef3e20	2	OTHER twin	00ef3ed0	?Init@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	00cdebb0	??_7CLeader@CPersonalScript_EmptyScript@NScript@@6B@
+012f6450	00ef3ec0	2	OTHER twin	00ef3ed0	?Init@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	00cdebb0	??_7CLeader@CPersonalScript_EmptyScript@NScript@@6B@
+012f6450	00ef3ee0	2	OTHER twin	00ef3ed0	?Init@CLeader@CPersonalScript_EmptyScript@NScript@@EAEXXZ	?Init@CEntityScriptBase@@UAEXXZ	00cdebb0	??_7CLeader@CPersonalScript_EmptyScript@NScript@@6B@

@@ -1,0 +1,26 @@
+address	symbol	rows	selfs
+0083fb20	?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	1 008411d0	?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z
+0083fb20	?SetConnectionDetails@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	1 0055f710	?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z
+0099a300	??1CAFile@@UAE@XZ	2 00561980 005621b0	??1CBaseClassNonCopyable@@MAE@XZ
+0099a300	??1CActionBase@CTCScriptedControl@@UAE@XZ	3 00719120 0071a430 00905440	??1CBaseClassNonCopyable@@MAE@XZ
+0099a300	??1CActionTurnToFacePosition@NTCScriptedControl@@UAE@XZ	1 00719120	??1CBaseClassNonCopyable@@MAE@XZ
+0099a300	??1CBaseClassNonCopyable@@MAE@XZ	364 00401620 00401630 004016b0 00401f30 00402510	??1CBaseClassNonCopyable@@MAE@XZ
+009a4fb0	?HasInputFocus@CSystemManager@@QAE_NXZ	1 00ab6e40	?IsApplicationInputFocus@CSystemManager@@QAE_NXZ
+009a4fb0	?IsApplicationInputFocus@CSystemManager@@QAE_NXZ	7 00ab4830 00ab4910 00ab6100 00ab6240 00ab6450	?IsApplicationInputFocus@CSystemManager@@QAE_NXZ
+00a5d4d0	?Initialise@CShaderResource@@AAEXAAVCShaderRenderManager@@@Z	1 0098b860	?Initialise@CShaderResource@@AAEXAAVCShaderRenderManager@@@Z
+00a5d4d0	?Initialise@CShaderResource@@QAEXAAVCShaderRenderManager@@@Z	1 0098acf0	?Initialise@CShaderResource@@AAEXAAVCShaderRenderManager@@@Z
+00a97f70	?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z	1 00a90d60	?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z
+00a97f70	?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z	1 00a985a0	?_M_fill_insert@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VC3DGroup2@@@@IABV3@@Z
+00bfea30	__alloca_probe	31 00a10800 00a10b80 00c0d1b0 00c8c3e0 00c8c580	
+00bfea30	__chkstk	13 00403480 004ee23f 00821010 0099ba70 009a25d0	
+00c17740	?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ	1 00c17940	?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ
+00c17740	?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ	1 00c17400	?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ
+00c17910	??1?$PKCAutoDelete@UCBankData@@@@QAE@XZ	1 01211ef3	??1?$PKCAutoDelete@UCBankData@@@@QAE@XZ
+00c17910	??1CBankDataOwner@@QAE@XZ	1 01211e45	??1?$PKCAutoDelete@UCBankData@@@@QAE@XZ
+00c17ad0	??1CActionParam_00c32ba0@@QAE@XZ	1 01214276	??1PKCContainer_00c17b70@@UAE@XZ
+00c17ad0	??1CResourceBase_00c32bf0@@QAE@XZ	1 01214288	??1PKCContainer_00c17b70@@UAE@XZ
+00c17ad0	??1PKCContainer_00c17b70@@UAE@XZ	4 01211f10 01211ffb 012120ac 012120d8	??1PKCContainer_00c17b70@@UAE@XZ
+00c20840	?IsActive@CSoundEvent@@QAEJXZ	1 00c120a0	?IsActive@CSoundEvent@@QBEJXZ
+00c20840	?IsActive@CSoundEvent@@QBEJXZ	11 00c11cb0 00c12140 00c12300 00c123b0 00c12460	?IsActive@CSoundEvent@@QBEJXZ
+00c36760	??1CEmitterAddCellVisitor@@UAE@XZ	1 00c36770	??1CEmitterAddCellVisitor@@UAE@XZ
+00c36760	??1CVtable_012b50e4@@QAE@XZ	1 0121445b	??1CEmitterAddCellVisitor@@UAE@XZ

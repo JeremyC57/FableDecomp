@@ -1,0 +1,271 @@
+diff --git a/rebuild/ARTIFACT_INDEX.tsv b/rebuild/ARTIFACT_INDEX.tsv
+index ed6cba7..6beb8bb 100644
+--- a/rebuild/ARTIFACT_INDEX.tsv
++++ b/rebuild/ARTIFACT_INDEX.tsv
+@@ -12592,7 +12592,7 @@ address	module	agent_sources	compiled_source	test_source	snapshot	build_director
+ 009d47c0	_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager		rebuild/src/compiled/00/9d/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009d47c0.cpp	rebuild/tests/00/9d/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009d47c0_test.cpp		rebuild/build/candidates-Release/00/9d/009d47c0
+ 009d49f0	CDefStringTable		rebuild/src/compiled/00/9d/CDefStringTable_GetStringAsCharArray_009d49f0.cpp	rebuild/tests/00/9d/CDefStringTable_GetStringAsCharArray_009d49f0_test.cpp		rebuild/build/candidates-Release/00/9d/009d49f0
+ 009d4a20	CDefStringTable		rebuild/src/compiled/00/9d/CDefStringTable_GetStringCRC_009d4a20.cpp	rebuild/tests/00/9d/CDefStringTable_GetStringCRC_009d4a20_test.cpp		rebuild/build/candidates-Release/00/9d/009d4a20
+-009d4a40			rebuild/src/compiled/00/9d/CDefStringTable_SetTablePath_009d4a40.cpp	rebuild/tests/00/9d/CDefStringTable_SetTablePath_009d4a40_test.cpp		
++009d4a40			rebuild/src/compiled/00/9d/CDefStringTable_SetTableFilename_009d4a40.cpp	rebuild/tests/00/9d/CDefStringTable_SetTableFilename_009d4a40_test.cpp		
+ 009d4c30			rebuild/src/compiled/00/9d/CDefStringTable_LoadTable_009d4c30.cpp	rebuild/tests/00/9d/CDefStringTable_LoadTable_009d4c30_test.cpp		
+ 009d5060	CRegion		rebuild/src/compiled/00/9d/CRegion_SetMiniMapRegionExitTextOffsetX_009d5060.cpp	rebuild/tests/00/9d/CRegion_SetMiniMapRegionExitTextOffsetX_009d5060_test.cpp		rebuild/build/candidates-Release/00/9d/009d5060
+ 009d50f0	CMovableResource		rebuild/src/compiled/00/9d/CMovableResource_CanRelocateData_009d50f0.cpp	rebuild/tests/00/9d/CMovableResource_CanRelocateData_009d50f0_test.cpp		rebuild/build/candidates-Release/00/9d/009d50f0
+diff --git a/rebuild/RUNNABLE.md b/rebuild/RUNNABLE.md
+index 77b90cc..8d0d44f 100644
+--- a/rebuild/RUNNABLE.md
++++ b/rebuild/RUNNABLE.md
+@@ -467,7 +467,7 @@ These are integration units, not invented retail functions.
+ | 6 | `0x00402D0A` | `0x0099EAE0` | ~CCharString | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/99/CCharString_Destructor_0099eae0.cpp) |
+ | 6 | `0x00402D19` | `0x0099B7D0` | CWideString::operator= | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/99/CWideString_CopyAssignment_0099b7d0.cpp) |
+ | 6 | `0x00402D2B` | `0x0099BF30` | operator+(CWideString const &,wchar_t const *) | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/99/CWideString_AddWideStringAndLiteral_0099bf30.cpp) |
+-| 6 | `0x00402D36` | `0x009D4A40` | CDefStringTableRecovered::SetTablePath | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/9d/CDefStringTable_SetTablePath_009d4a40.cpp) |
++| 6 | `0x00402D36` | `0x009D4A40` | CDefStringTable::SetTableFilename | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/9d/CDefStringTable_SetTableFilename_009d4a40.cpp) |
+ | 6 | `0x00402D3F` | `0x0099B510` | ~CWideString | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/99/CWideString_Destructor_0099b510.cpp) |
+ | 6 | `0x00402D63` | `0x009D4C30` | CDefStringTable::LoadTable | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/9d/CDefStringTable_LoadTable_009d4c30.cpp) |
+ | 6 | `0x00402D6A` | `0x009D8250` | NProfileTimer::EndProfile | `RELOCATION_MATCH` | [source](../rebuild/src/compiled/00/9d/NProfileTimer_EndProfile_009d8250.cpp) |
+diff --git a/rebuild/build_bootstrap.ps1 b/rebuild/build_bootstrap.ps1
+index 205de63..451a763 100644
+--- a/rebuild/build_bootstrap.ps1
++++ b/rebuild/build_bootstrap.ps1
+@@ -213,8 +213,8 @@ $languageDirectoryBSource = Join-Path $rebuildRoot 'integration\bootstrap_asm\sr
+ $languageDirectoryBBehaviorSource = Join-Path $rebuildRoot 'integration\bootstrap_asm\tests\Global_GetLanguageDirectoryB_0041a330_test.cpp'
+ $checkpointDirectorySource = Join-Path $rebuildRoot 'src\compiled\00\41\Global_GetAutoSaveCheckpointDirectory_0041a4c0.cpp'
+ $checkpointDirectoryBehaviorSource = Join-Path $rebuildRoot 'tests\00\41\Global_GetAutoSaveCheckpointDirectory_0041a4c0_test.cpp'
+-$defTablePathSource = Join-Path $rebuildRoot 'src\compiled\00\9d\CDefStringTable_SetTablePath_009d4a40.cpp'
+-$defTablePathBehaviorSource = Join-Path $rebuildRoot 'tests\00\9d\CDefStringTable_SetTablePath_009d4a40_test.cpp'
++$defTablePathSource = Join-Path $rebuildRoot 'src\compiled\00\9d\CDefStringTable_SetTableFilename_009d4a40.cpp'
++$defTablePathBehaviorSource = Join-Path $rebuildRoot 'tests\00\9d\CDefStringTable_SetTableFilename_009d4a40_test.cpp'
+ $bankHandleSource = Join-Path $rebuildRoot 'src\compiled\00\9c\CBankFile_GetBankHandle_009c7a40.cpp'
+ $bankHandleBehaviorSource = Join-Path $rebuildRoot 'tests\00\9c\CBankFile_GetBankHandle_009c7a40_test.cpp'
+ $vectorMapLookupSource = Join-Path $rebuildRoot 'src\compiled\00\9c\FableVectorMap_LookupValue_009cc410.cpp'
+@@ -282,6 +282,8 @@ $gfInitialiseProgressPhaseSource = Join-Path $rebuildRoot 'integration\gfinitial
+ $gfInitialiseEngineBoundarySource = Join-Path $rebuildRoot 'integration\gfinitialise_engine_boundary.cpp'
+ $phase6RuntimeBoundarySource =
+     Join-Path $rebuildRoot 'integration\phase6_runtime_boundary.cpp'
++$phase6DefinitionTableBoundarySource =
++    Join-Path $rebuildRoot 'integration\phase6_definition_table_boundary.cpp'
+ $systemManagerRuntimeBoundarySource =
+     Join-Path $rebuildRoot 'integration\system_manager_runtime_boundary.cpp'
+ $saveMetadataRuntimeBoundarySource =
+@@ -447,6 +449,8 @@ $gfInitialiseProgressPhaseObject = Join-Path $outDir 'gfinitialise_progress_phas
+ $gfInitialiseEngineBoundaryObject = Join-Path $outDir 'gfinitialise_engine_boundary.obj'
+ $phase6RuntimeBoundaryObject =
+     Join-Path $outDir 'phase6_runtime_boundary.obj'
++$phase6DefinitionTableBoundaryObject =
++    Join-Path $outDir 'phase6_definition_table_boundary.obj'
+ $systemManagerRuntimeBoundaryObject =
+     Join-Path $outDir 'system_manager_runtime_boundary.obj'
+ $saveMetadataRuntimeBoundaryObject =
+@@ -768,7 +772,7 @@ $shadersDirectoryPassPattern = 'FABLETLC_SHADERS_DIRECTORY_BEHAVIOR PASS'
+ $cacheDirectoryPassPattern = 'FABLETLC_CACHE_DIRECTORY_BEHAVIOR PASS'
+ $languageDirectoryBPassPattern = 'FABLETLC_LANGUAGE_DIRECTORY_B_BEHAVIOR PASS'
+ $checkpointDirectoryPassPattern = 'FABLETLC_CHECKPOINT_DIRECTORY_BEHAVIOR PASS'
+-$defTablePathPassPattern = 'FABLETLC_DEF_TABLE_PATH_BEHAVIOR PASS'
++$defTablePathPassPattern = '009d4a40_TEST PASS'
+ $bankHandlePassPattern = 'FABLETLC_BANK_HANDLE_BEHAVIOR PASS'
+ $vectorMapLookupPassPattern = 'FABLETLC_VECTOR_MAP_LOOKUP_BEHAVIOR PASS'
+ $cbaseRestoreAPassPattern = 'FABLETLC_CBASE_RESTORE_A_BEHAVIOR PASS'
+@@ -975,6 +979,7 @@ $required = @(
+     $gfInitialiseProgressPhaseSource,
+     $gfInitialiseEngineBoundarySource,
+     $phase6RuntimeBoundarySource,
++    $phase6DefinitionTableBoundarySource,
+     $systemManagerRuntimeBoundarySource,
+     $saveMetadataRuntimeBoundarySource,
+     $frontendSaveRowsSource,
+@@ -2269,7 +2274,7 @@ try {
+ 
+     Invoke-VerifiedLeaf `
+         -Address '009d4a40' `
+-        -Description 'definition string-table pathname setter' `
++        -Description 'CDefStringTable::SetTableFilename' `
+         -Source $defTablePathSource `
+         -BehaviorSource $defTablePathBehaviorSource `
+         -OutputStem 'def-table-path' `
+@@ -3064,6 +3069,16 @@ try {
+         throw 'Failed to compile the exact Phase 6 definition-table boundary.'
+     }
+ 
++    & (Join-Path $vcRoot 'bin\cl.exe') @compileOptions `
++        "/Fo$phase6DefinitionTableBoundaryObject" `
++        $phase6DefinitionTableBoundarySource
++    if (
++        $LASTEXITCODE -ne 0 -or
++        -not (Test-Path -LiteralPath $phase6DefinitionTableBoundaryObject)
++    ) {
++        throw 'Failed to compile the Phase 6 definition-table file-name boundary.'
++    }
++
+     & (Join-Path $vcRoot 'bin\cl.exe') @compileOptions `
+         "/Fo$systemManagerRuntimeBoundaryObject" `
+         $systemManagerRuntimeBoundarySource
+@@ -4415,6 +4430,7 @@ try {
+         $defStringTableLoadObject,
+         $myDocumentsWritePermissionsObject,
+         $phase6RuntimeBoundaryObject,
++        $phase6DefinitionTableBoundaryObject,
+         $gfInitialiseObject,
+         $gfUninitialiseObject,
+         $imeInitialiseObject,
+@@ -4453,6 +4469,7 @@ try {
+         $defStringTableLoadObject,
+         $myDocumentsWritePermissionsObject,
+         $phase6RuntimeBoundaryObject,
++        $phase6DefinitionTableBoundaryObject,
+         $gfInitialiseObject,
+         $gfUninitialiseObject,
+         $imeInitialiseObject,
+diff --git a/rebuild/integration/gfmain_calls.tsv b/rebuild/integration/gfmain_calls.tsv
+index a6ca1e7..45d13ca 100644
+--- a/rebuild/integration/gfmain_calls.tsv
++++ b/rebuild/integration/gfmain_calls.tsv
+@@ -149,7 +149,7 @@ phase	call_site	target	analysis_name	validated_grade	validated_source
+ 6	00402d0a	0099eae0	~CCharString	RELOCATION_MATCH	rebuild/src/compiled/00/99/CCharString_Destructor_0099eae0.cpp
+ 6	00402d19	0099b7d0	CWideString::operator=	RELOCATION_MATCH	rebuild/src/compiled/00/99/CWideString_CopyAssignment_0099b7d0.cpp
+ 6	00402d2b	0099bf30	operator+(CWideString const &,wchar_t const *)	RELOCATION_MATCH	rebuild/src/compiled/00/99/CWideString_AddWideStringAndLiteral_0099bf30.cpp
+-6	00402d36	009d4a40	CDefStringTableRecovered::SetTablePath	RELOCATION_MATCH	rebuild/src/compiled/00/9d/CDefStringTable_SetTablePath_009d4a40.cpp
++6	00402d36	009d4a40	CDefStringTable::SetTableFilename	RELOCATION_MATCH	rebuild/src/compiled/00/9d/CDefStringTable_SetTableFilename_009d4a40.cpp
+ 6	00402d3f	0099b510	~CWideString	RELOCATION_MATCH	rebuild/src/compiled/00/99/CWideString_Destructor_0099b510.cpp
+ 6	00402d63	009d4c30	CDefStringTable::LoadTable	RELOCATION_MATCH	rebuild/src/compiled/00/9d/CDefStringTable_LoadTable_009d4c30.cpp
+ 6	00402d6a	009d8250	NProfileTimer::EndProfile	RELOCATION_MATCH	rebuild/src/compiled/00/9d/NProfileTimer_EndProfile_009d8250.cpp
+diff --git b/rebuild/integration/phase6_definition_table_boundary.cpp b/rebuild/integration/phase6_definition_table_boundary.cpp
+new file mode 100644
+index 0000000..465e977
+--- /dev/null
++++ b/rebuild/integration/phase6_definition_table_boundary.cpp
+@@ -0,0 +1,8 @@
++// Part of the bootstrap program only, not of the game: Fable.exe has no such function. It lets phase6_runtime_boundary.cpp call the landed CDefStringTable::SetTableFilename 0x009D4A40.
++// Both models of the class have the file name at +0x30.
++#include "engine/CDefStringTable.h"
++
++void FableSetDefinitionTableFilename(void* table, const CWideString& filename)
++{
++    static_cast<CDefStringTable*>(table)->SetTableFilename(filename);
++}
+diff --git a/rebuild/integration/phase6_runtime_boundary.cpp b/rebuild/integration/phase6_runtime_boundary.cpp
+index f4f5ad3..d85dd23 100644
+--- a/rebuild/integration/phase6_runtime_boundary.cpp
++++ b/rebuild/integration/phase6_runtime_boundary.cpp
+@@ -16,6 +16,9 @@ extern "C" fable_u8 g_FableWriteRedirectedKey_0122D7E4 = 0;
+ extern "C" wchar_t g_FableWriteRedirectedPrefix_0122D818[] = L"\\\\";
+ extern "C" fable_u8 g_FableWriteEmptyCharData_0129AAF4 = 0;
+ 
++// integration/phase6_definition_table_boundary.cpp; engine/CDefStringTable.h has another class of the same name, so it cannot be read here.
++void FableSetDefinitionTableFilename(void* table, const CWideString& filename);
++
+ namespace
+ {
+     CDefStringTable g_DefinitionTable;
+@@ -380,8 +383,7 @@ void FABLE_FASTCALL FableRunExactDefinitionTableSetPathBoundary(
+ {
+     ++state.exactDefinitionTableSetPathCalls;
+     CWideString recoveredPath(pathname != 0 ? pathname : L"");
+-    reinterpret_cast<CDefStringTableRecovered*>(
+-        &g_DefinitionTable)->SetTablePath(recoveredPath);
++    FableSetDefinitionTableFilename(&g_DefinitionTable, recoveredPath);
+     state.exactDefinitionTablePathAssigned =
+         wcscmp(
+             static_cast<const wchar_t*>(g_DefinitionTable.tablePath_),
+diff --git a/rebuild/src/compiled/00/9d/CDefStringTable_SetTablePath_009d4a40.cpp a/rebuild/src/compiled/00/9d/CDefStringTable_SetTablePath_009d4a40.cpp
+deleted file mode 100644
+index 2b2028f..0000000
+--- a/rebuild/src/compiled/00/9d/CDefStringTable_SetTablePath_009d4a40.cpp
++++ /dev/null
+@@ -1,7 +0,0 @@
+-#include "fable_definition_table.h"
+-
+-void CDefStringTableRecovered::SetTablePath(
+-    const CWideString& pathname)
+-{
+-    tablePath_ = pathname;
+-}
+diff --git a/rebuild/tests/00/9d/CDefStringTable_SetTableFilename_009d4a40_test.cpp b/rebuild/tests/00/9d/CDefStringTable_SetTableFilename_009d4a40_test.cpp
+index 04f046a..43a77e7 100644
+--- a/rebuild/tests/00/9d/CDefStringTable_SetTableFilename_009d4a40_test.cpp
++++ b/rebuild/tests/00/9d/CDefStringTable_SetTableFilename_009d4a40_test.cpp
+@@ -1,20 +1,19 @@
+-// Behaviour test for CDefStringTable::SetTableFilename 0x009D4A40: the table keeps a copy of the given file name (later changes to the
+-// caller's string do not leak in), and a second call replaces it.
++// Behaviour test of 0x009D4A40, CDefStringTable::SetTableFilename(const CWideString&), run on the row's own object.
++// Expected from the code of Fable.exe: CWideString::operator= 0x0099B7D0 is called once, for the string at +0x30 of the table, with the given string. Nothing else is written.
+ #include <cstdio>
+-#include <string>
+-struct CDefStringTable {
+-    unsigned char StringData[0x30]; std::wstring TableFilename;
+-    void SetTableFilename(const std::wstring& filename) { TableFilename = filename; }
+-};
++#include <cstring>
++#include <setjmp.h>
++static char g_table[0x38], g_name[4]; static int g_calls, g_fails; static jmp_buf g_before, g_after;
++extern "C" const void* __fastcall Assign(void* self, int, const void* from) { ++g_calls; if (self != g_table + 0x30 || from != g_name) { ++g_fails; printf("operator=: +%ld\n", (long)((char*)self - g_table)); } return self; }
++extern "C" void __fastcall Function(void* self, int, const void* name);
++#pragma comment(linker, "/alternatename:??4CWideString@@QAEABV0@ABV0@@Z=@Assign@12")
++#pragma comment(linker, "/alternatename:@Function@12=?SetTableFilename@CDefStringTable@@QAEXABVCWideString@@@Z")
+ int main()
+ {
+-    CDefStringTable t;
+-    std::wstring name = L"Data\\Defs\\names.bin";
+-    t.SetTableFilename(name);
+-    name = L"changed";
+-    if (t.TableFilename != L"Data\\Defs\\names.bin") { std::printf("009d4a40_TEST FAIL\n"); return 1; }
+-    t.SetTableFilename(L"other.bin");
+-    if (t.TableFilename != L"other.bin") { std::printf("009d4a40_TEST FAIL\n"); return 1; }
+-    std::printf("009d4a40_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    for (int run = 0; run < 3; ++run) {
++        char was[sizeof g_table]; memset(g_table, 0x11 * run, sizeof g_table); memcpy(was, g_table, sizeof was); g_calls = 0;
++        setjmp(g_before); Function(g_table, 0, g_name); setjmp(g_after);
++        if (g_calls != 1 || memcmp(was, g_table, sizeof was) || memcmp(g_before, g_after, 20)) { ++g_fails; printf("run %d: %d calls\n", run, g_calls); }
++    }
++    printf(g_fails ? "009d4a40_TEST FAIL\n" : "009d4a40_TEST PASS\n"); return g_fails ? 1 : 0;
++}
+diff --git a/rebuild/tests/00/9d/CDefStringTable_SetTablePath_009d4a40_test.cpp a/rebuild/tests/00/9d/CDefStringTable_SetTablePath_009d4a40_test.cpp
+deleted file mode 100644
+index 662fdb9..0000000
+--- a/rebuild/tests/00/9d/CDefStringTable_SetTablePath_009d4a40_test.cpp
++++ /dev/null
+@@ -1,41 +0,0 @@
+-#include <stdio.h>
+-
+-#include "fable_definition_table.h"
+-
+-namespace
+-{
+-    const CWideString* g_assignedSource = 0;
+-}
+-
+-fable_i32 g_CWideStringInstanceCount_013BCA20 = 0;
+-
+-CWideString::CWideString()
+-{
+-}
+-
+-CWideString::~CWideString()
+-{
+-}
+-
+-CWideString& CWideString::operator=(const CWideString& other)
+-{
+-    g_assignedSource = &other;
+-    return *this;
+-}
+-
+-int main()
+-{
+-    CDefStringTableRecovered table;
+-    CWideString pathname;
+-    g_assignedSource = 0;
+-
+-    table.SetTablePath(pathname);
+-    if (g_assignedSource != &pathname)
+-    {
+-        printf("FABLETLC_DEF_TABLE_PATH_BEHAVIOR FAIL\n");
+-        return 1;
+-    }
+-
+-    printf("FABLETLC_DEF_TABLE_PATH_BEHAVIOR PASS\n");
+-    return 0;
+-}

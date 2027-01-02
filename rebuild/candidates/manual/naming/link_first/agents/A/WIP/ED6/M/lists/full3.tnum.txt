@@ -1,0 +1,13 @@
+5 s ; tables by address 4369 ; names without an address 23
+316953	slots
+19427	tables in objects
+19261	table right
+444	NO OBJECT
+224	slot NONAME not in the object
+125	table name only
+49	slot NONAME body equal
+40	table name without an address
+14	slot OTHER twin
+5	slot NONAME body unknown
+1	table faulty
+1	slot NONAME body differs

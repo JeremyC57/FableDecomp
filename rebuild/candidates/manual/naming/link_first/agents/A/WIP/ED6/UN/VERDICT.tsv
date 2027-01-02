@@ -1,0 +1,896 @@
+verdict	cure	unit	thin rows	file in the PDB	flag lines	reasons
+left out	declaration in place of the copy	008ed040	008ecef0 008ed040	-	-	no unit holds all (1 of 2)
+left out	declaration in place of the copy	008ebc90	008ea3f0 008ebb50 008ebc90	-	-	no unit holds all (2 of 3)
+left out	declaration in place of the copy	007b3120	0065bfce 00662010 007b29b0 007b2e20 007b3120 00938ef0 00a01b50	-	-	no unit holds all (6 of 7)
+left out	declaration in place of the copy	00405020	00404970 00405020	-	-	needs another cure
+left out	declaration in place of the copy	0064d404	00644fc5 0064d404	-	-	needs another cure
+left out	declaration in place of the copy	009658b0	007120d0 009658b0	-	-	needs another cure
+left out	declaration in place of the copy	009c33a0	009c33a0 009c38c0	-	-	needs another cure
+left out	declaration in place of the copy	00a3df30	00a3d5b0 00a3df30	-	-	needs another cure
+left out	declaration in place of the copy	00aa4170	00aa0f60 00aa4170	-	-	needs another cure
+left out	declaration in place of the copy	00b0a060	00b0a060 00b21530	-	-	needs another cure
+left out	declaration in place of the copy	00c05cb0	00c059d0 00c05cb0 00c05fd0	-	-	needs another cure
+left out	header function: one unit for some copies	00cdebf0	00cdebf0 00cdee10 00cdef90	-	-	needs another cure
+left out	header function: one unit with the class	00d90790	00d906d0 00d90770 00d90790	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00d90b10	00d90a50 00d90af0 00d90b10	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00da63d0	00da6320 00da63c0 00da63d0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00da6720	00da6670 00da6710 00da6720	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00da68c0	00da6810 00da68b0 00da68c0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00db80a0	00db7ff0 00db8090 00db80a0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00dcf5f0	00dcf540 00dcf5e0 00dcf5f0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00dcf6c0	00dcf610 00dcf6b0 00dcf6c0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00ddedd0	00ddec30 00ddecd0 00ddedd0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00ddeec0	00ddedf0 00ddee90 00ddeec0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00df48d0	00df4820 00df48c0 00df48d0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00df7bd0	00df7b20 00df7bc0 00df7bd0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00df9160	00df90b0 00df9150 00df9160	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00df96f0	00df9640 00df96e0 00df96f0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00dfb300	00dfb250 00dfb2f0 00dfb300	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00dfba40	00dfb990 00dfba30 00dfba40	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00dfbdc0	00dfbcf0 00dfbd90 00dfbdc0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00dfbeb0	00dfbde0 00dfbe80 00dfbeb0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00dfbf80	00dfbed0 00dfbf70 00dfbf80	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00dfc0e0	00dfbfa0 00dfc040 00dfc0e0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00e10bd0	00e10b20 00e10bc0 00e10bd0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00e11430	00e11380 00e11420 00e11430	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00e29020	00e28f70 00e29010 00e29020	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00e290f0	00e29040 00e290e0 00e290f0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00e29f30	00e29e80 00e29f20 00e29f30	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00e5e0a0	00e5dff0 00e5e090 00e5e0a0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00e63640	00e63590 00e63630 00e63640	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00e767e0	00e76730 00e767d0 00e767e0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00e76900	00e76800 00e768a0 00e76900	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00e7e620	00e7e570 00e7e610 00e7e620	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00e7ed40	00e7ec90 00e7ed30 00e7ed40	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00e9d9b0	00e9d8e0 00e9d980 00e9d9b0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00ea7b20	00ea7a60 00ea7b00 00ea7b20	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00ed8100	00ed8050 00ed80f0 00ed8100	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00ef3ee0	00ef3e20 00ef3ec0 00ef3ee0	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00efc910	00efc4c0 00efc8a0 00efc910	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00f2d680	00f2d200 00f2d2f0 00f2d680	-	-	no unit holds all (2 of 3)
+left out	header function: one unit with the class	00f2a250	00f29fa0 00f2a250 00f2d6e0	-	-	no unit holds all (7 of 8)
+left out	header function: one unit with the class	00cfdfd0	00cfbb20 00cfbbc0 00cfbbe0 00cfdfd0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00cfe000	00cfbce0 00cfbd80 00cfbdd0 00cfe000	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d2c400	00d2c340 00d2c3e0 00d2c400 00d2c410	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d2c500	00d2c430 00d2c4d0 00d2c500 00d2c510	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d36370	00d362b0 00d36350 00d36370 00d36380	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d365f0	00d36540 00d365e0 00d365f0 00d36600	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d36760	00d36680 00d36720 00d36760 00d36770	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d3d120	00d3d060 00d3d100 00d3d120 00d3d130	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d41cd0	00d41bf0 00d41c90 00d41cd0 00d41ce0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d43010	00d42f40 00d42fe0 00d43010 00d43020	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d62330	00d62270 00d62310 00d62330 00d62340	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d62450	00d62360 00d62400 00d62450 00d62460	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d63d70	00d63cc0 00d63d60 00d63d70 00d63da0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d66c50	00d66ba0 00d66c40 00d66c50 00d66c80	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d687e0	00d68720 00d687c0 00d687e0 00d687f0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d7b4b0	00d7b400 00d7b4a0 00d7b4b0 00d7b4f0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d816f0	00d81630 00d816d0 00d816f0 00d81730	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d85ae0	00d85a30 00d85ad0 00d85ae0 00d85b20	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d89350	00d892a0 00d89340 00d89350 00d89360	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d8ab70	00d8a4b0 00d8a550 00d8a630 00d8ab70	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d8aba0	00d8a650 00d8a6f0 00d8a7d0 00d8aba0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d91930	00d8f3f0 00d8f490 00d8f4d0 00d91930	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00da84e0	00da4490 00da4530 00da45a0 00da84e0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00db8260	00db81b0 00db8250 00db8260 00db8270	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00dd44a0	00dd43d0 00dd4470 00dd44a0 00dd92d0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00dd8480	00dd83c0 00dd8460 00dd8480 00dd8490	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00dd9490	00dd49a0 00dd4a40 00dd4ab0 00dd9490	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00dd94c0	00dd5940 00dd59e0 00dd5a40 00dd94c0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00ded260	00ded1a0 00ded240 00ded260 00ded270	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00ded350	00ded290 00ded330 00ded350 00ded360	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00ded510	00ded450 00ded4f0 00ded510 00ded520	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00ded7e0	00ded720 00ded7c0 00ded7e0 00ded7f0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00dedb50	00deda90 00dedb30 00dedb50 00dedb60	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00dedf00	00dede40 00dedee0 00dedf00 00dedf10	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00dee2b0	00dee1a0 00dee240 00dee2b0 00dee2c0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00df45e0	00df4520 00df45c0 00df45e0 00df45f0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00df47f0	00df4730 00df47d0 00df47f0 00df4800	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e12300	00e0f7c0 00e0f860 00e0f880 00e12300	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e15800	00e15750 00e157f0 00e15800 00e15810	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e16a50	00e16990 00e16a30 00e16a50 00e16a60	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e16c10	00e16b50 00e16bf0 00e16c10 00e16c20	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e17810	00e17750 00e177f0 00e17810 00e17820	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e19190	00e190a0 00e19140 00e19190 00e191c0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e19280	00e191e0 00e19280 00e19290 00e192c0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e1b1c0	00e1b100 00e1b1a0 00e1b1c0 00e1b1d0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e1b720	00e1b660 00e1b700 00e1b720 00e1b730	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e1ba10	00e1b950 00e1b9f0 00e1ba10 00e1ba40	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e27c80	00e27bb0 00e27c50 00e27c80 00e27c90	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e475d0	00e47500 00e475a0 00e475d0 00e475f0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e77690	00e76360 00e76400 00e76450 00e77690	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e776c0	00e76470 00e76510 00e76520 00e776c0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e997b0	00e996b0 00e99750 00e997b0 00e997c0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e998c0	00e997e0 00e99880 00e998c0 00e998d0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e9d7d0	00e9d700 00e9d7a0 00e9d7d0 00e9d7e0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00e9da80	00e9d9d0 00e9da70 00e9da80 00e9da90	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00eb69d0	00eb5450 00eb54f0 00eb6340 00eb69d0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00ec4590	00ec4490 00ec4530 00ec4590 00ec45a0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00ec4680	00ec45c0 00ec4660 00ec4680 00ec4690	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00ed14d0	00ed1420 00ed14c0 00ed14d0 00ed2890	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00ed5230	00ed5130 00ed51d0 00ed5230 00ed5240	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00ee4cc0	00ee4bb0 00ee4c50 00ee4cc0 00ee4cd0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00f01c20	00f01b60 00f01c00 00f01c20 00f01c30	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00f03950	00f038a0 00f03940 00f03950 00f03960	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00f03fd0	00f03f20 00f03fc0 00f03fd0 00f03fe0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00f04330	00f04280 00f04320 00f04330 00f04340	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00f04470	00f04360 00f04400 00f04470 00f044f0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00f0a8e0	00f037a0 00f03840 00f03870 00f0a8e0	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00f0a930	00f04510 00f045b0 00f045c0 00f0a930	-	-	no unit holds all (3 of 4)
+left out	header function: one unit with the class	00d0ee10	00d066b0 00d06750 00d06770 00d06780 00d0ee10	-	-	no unit holds all (3 of 5)
+left out	header function: one unit with the class	00d24300	00d24210 00d242b0 00d242f0 00d24300 00d24310	-	-	no unit holds all (3 of 5)
+left out	header function: one unit with the class	00d446a0	00d3e1f0 00d3e290 00d3e2b0 00d3e2c0 00d446a0	-	-	no unit holds all (3 of 5)
+left out	header function: one unit with the class	00e508e0	00e507e0 00e50880 00e508d0 00e508e0 00e508f0	-	-	no unit holds all (3 of 5)
+left out	header function: one unit with the class	00e6a5c0	00e6a500 00e6a5a0 00e6a5b0 00e6a5c0 00e6a5d0	-	-	no unit holds all (3 of 5)
+left out	header function: one unit with the class	00ea0060	00e9ff70 00ea0010 00ea0020 00ea0060 00ea0070	-	-	no unit holds all (3 of 5)
+left out	header function: one unit with the class	00eb9950	00eb8810 00eb88b0 00eb88d0 00eb88e0 00eb9950	-	-	no unit holds all (3 of 5)
+left out	header function: one unit with the class	00ec42c0	00ec41f0 00ec4290 00ec42b0 00ec42c0 00ec42d0	-	-	no unit holds all (3 of 5)
+left out	header function: one unit with the class	00edc290	00edc1d0 00edc270 00edc280 00edc290 00edc2a0	-	-	no unit holds all (3 of 5)
+left out	header function: one unit with the class	00f04c90	00f04bd0 00f04c70 00f04c80 00f04c90 00f04ca0	-	-	no unit holds all (3 of 5)
+left out	header function: one unit with the class	00f051a0	00f050e0 00f05180 00f05190 00f051a0 00f051b0	-	-	no unit holds all (3 of 5)
+left out	header function: one unit with the class	00f05770	00f056a0 00f05740 00f05760 00f05770 00f057c0	-	-	no unit holds all (3 of 5)
+left out	header function: one unit with the class	00f058a0	00f057e0 00f05880 00f05890 00f058a0 00f058b0	-	-	no unit holds all (3 of 5)
+refused	header function: one unit with the class	00405f40	00c46ed0	user_profile_manager.obj lib_coord.hpp	-	R7 one function of the unit for 2 addresses: ?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ 00405f40 00c46ed0 | R7 00c46ed0: the name of a function that goes stands at 00405f40 004347d0 00c46ed0: ?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ
+refused	header function: one unit with the class	004321f0	004321e0	definition_manager.obj ui_def.hpp	-	R8 the unit has a copy that differs: ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z at 00431ed0
+ok	header function: one unit with the class	004537a5	004537a0	definition_manager.obj tc_physics_def.hpp	-	-
+ok	header function: one unit with the class	00461ed8	00461ed3	definition_manager.obj lightning_def.hpp	-	-
+ok	header function: one unit with the class	0046296e	00462969	definition_manager.obj sim_building_def.hpp	-	-
+ok	header function: one unit with the class	0046ce28	0046ce2d	definition_manager.obj player_gui_def.hpp	-	-
+ok	header function: one unit with the class	0047848c	0047852e	definition_manager.obj hero_ability_def.hpp	-	-
+ok	header function: one unit with the class	00478876	00478871	definition_manager.obj hero_ability_def.hpp	-	-
+ok	header function: one unit with the class	004e01de	004e01d9	tc_register.obj tc_door.hpp	-	-
+ok	header function: one unit with the class	004e02f2	004e02ed	tc_register.obj spot_light_def.hpp	-	-
+ok	header function: one unit with the class	004e070c	004e0707	tc_register.obj tc_stock_item_def.hpp	-	-
+ok	header function: one unit with the class	004e0a6c	004e0a67	tc_register.obj tc_bob.hpp	-	-
+ok	header function: one unit with the class	004e0ebc	004e0eb7	tc_register.obj tc_overhead_display.hpp	-	-
+ok	header function: one unit with the class	004e10c6	004e10c1	tc_register.obj tc_tavern_game_coin_base.hpp	-	-
+ok	header function: one unit with the class	004e128c	004e1287	tc_register.obj tc_wall_mount_effects.hpp	-	-
+ok	header function: one unit with the class	004e131a	004e1315	tc_register.obj tc_teleporter.hpp	-	-
+ok	header function: one unit with the class	004e1a5e	004e1a59	tc_register.obj tc_has_name.hpp	-	-
+ok	header function: one unit with the class	004e485c	004e4857	definition_manager.obj hero_ability_def.hpp	-	-
+ok	header function: one unit with the class	00631710	00631720	ui_def1.obj ui_def.hpp	-	-
+refused	header function: one unit with the class	00765cc0	00768fa0	- -	-	R1 00765cc0 has no PDB name (??0CObjectAugmentationSoundSet) | R1 00768fa0 has no PDB name (??0CObjectAugmentationSoundSet) | R1 no row function has a source file in a PDB | R1 not a member function: 00765cc0 00768fa0 | R7 one function of the unit for 2 addresses: ??0CObjectAugmentationSoundSet@@QAE@XZ 00765cc0 00768fa0 | R7 00768fa0: the name of a function that goes stands at 00765cc0 00768fa0: ??0CObjectAugmentationSoundSet@@QAE@XZ
+refused	header function: one unit with the class	00a00b90	0041c150	- lib_graphic_frame.hpp	-	R1 0041c150 has no PDB name (UnInitialise) | R1 not a member function: 0041c150 | R7 one function of the unit for 2 addresses: ?UnInitialise@CGraphicFrame@@QAEXXZ 0041c150 00a00b90 | R7 0041c150: the name of a function that goes stands at 0041c150 0041c700 00a00b90: ?UnInitialise@CGraphicFrame@@QAEXXZ | R5 0041c150 is the only object with ??1CCountedPointer_0041c150@@QAE@XZ
+ok	header function: one unit with the class	00bc7a80	00bc7a50	engine_primitive_manager_text.obj engine_primitive_manager_text.hpp	-	-
+ok	header function: one unit with the class	00cdd330		register_scripts.obj qsunnyvalemaster.hpp	-	-
+ok	header function: one unit with the class	00cdd5b0	00cddba0	register_scripts.obj qsunnyvalemaster.hpp	-	-
+ok	header function: one unit with the class	00cde330		register_scripts.obj personalscriptframework.hpp	-	-
+ok	header function: one unit with the class	00cdf060		register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00cdf240	00cdf190	register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00cdf360	00cdf410	register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00cdf550	00cdf490	register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00cdf570	00cdf730	register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00cdf750	00cdf910	register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00cdf9f0	00cdf930	register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00ce0090	00ce0260	register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00ce0370	00ce0280	register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00ce0440	00ce0390	register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00ce0510	00ce0460	register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00ce0530	00ce05e0	register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00ce19e0	00cde350	register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00ce1a00		register_scripts.obj heroboasts.hpp	-	-
+ok	header function: one unit with the class	00cef9d0	00cf0680	register_scripts.obj gameflowassistance.hpp	-	-
+ok	header function: one unit with the class	00cf06a0	00cf88a0	register_scripts.obj q_arenaholdingscript.hpp	-	-
+ok	header function: one unit with the class	00cf9350	00cfa320	register_scripts.obj q_ambushtraders.hpp	-	-
+ok	header function: one unit with the class	00d006a0	00d035c0	register_scripts.obj q_banditcamp.hpp	-	-
+ok	header function: one unit with the class	00d12960	00d035e0	register_scripts.obj q_banditcampbossbattle.hpp	-	-
+ok	header function: one unit with the class	00d1cc10	00d23cc0	register_scripts.obj q_breaksiege.hpp	-	-
+ok	header function: one unit with the class	00d1dde0		register_scripts.obj q_breaksiege.hpp	-	-
+ok	header function: one unit with the class	00d1e190	00d1e090	register_scripts.obj q_breaksiege.hpp	-	-
+ok	header function: one unit with the class	00d1ea10	00d1eac0	register_scripts.obj q_breaksiege.hpp	-	-
+ok	header function: one unit with the class	00d1f910	00d1f9e0	register_scripts.obj q_breaksiege.hpp	-	-
+ok	header function: one unit with the class	00d23ce0	00d253f0	register_scripts.obj q_bowerstonetownlifeintro.hpp	-	-
+ok	header function: one unit with the class	00d27370	00d2a800	register_scripts.obj q_endgame.hpp	-	-
+ok	header function: one unit with the class	00d28f70		register_scripts.obj q_endgame.hpp	-	-
+ok	header function: one unit with the class	00d29210	00d290a0	register_scripts.obj q_endgame.hpp	-	-
+ok	header function: one unit with the class	00d29230	00d293d0	register_scripts.obj q_endgame.hpp	-	-
+ok	header function: one unit with the class	00d29550	00d29460	register_scripts.obj q_endgame.hpp	-	-
+ok	header function: one unit with the class	00d29570	00d29660	register_scripts.obj q_endgame.hpp	-	-
+refused	header function: one unit with the class	00d2f640	00d2a820	- q_endgamefocalsites.hpp	-	R1 00d2f640 has no PDB name (??1CQ_EndGameFocalSitesScript@NScript@@UAE@XZ)
+ok	header function: one unit with the class	00d34440	00d2f6b0	register_scripts.obj q_endgamebossbattle.hpp	-	-
+ok	header function: one unit with the class	00d3b390	00d50650	register_scripts.obj q_guildtraining.hpp	-	-
+ok	header function: one unit with the class	00d43360		register_scripts.obj q_guildtraining.hpp	-	-
+ok	header function: one unit with the class	00d51400	00d50680	register_scripts.obj q_guildtrainingdeparture.hpp	-	-
+ok	header function: one unit with the class	00d51420	00d55d50	register_scripts.obj q_guildtrainingpremelee.hpp	-	-
+ok	header function: one unit with the class	00d51ee0		register_scripts.obj q_guildtrainingpremelee.hpp	-	-
+ok	header function: one unit with the class	00d52210	00d51f00	register_scripts.obj q_guildtrainingpremelee.hpp	-	-
+ok	header function: one unit with the class	00d522f0	00d52230	register_scripts.obj q_guildtrainingpremelee.hpp	-	-
+ok	header function: one unit with the class	00d5aa30	00d55d70	register_scripts.obj q_guildtrainingmelee.hpp	-	-
+ok	header function: one unit with the class	00d5dc30	00d5aa50	register_scripts.obj q_guildtrainingskill.hpp	-	-
+ok	header function: one unit with the class	00d66510	00d61c30	register_scripts.obj q_guildtrainingwoodsdeparture.hpp	-	-
+ok	header function: one unit with the class	00d67780	00d66530	register_scripts.obj q_guildtrainingwoodsmelee.hpp	-	-
+ok	header function: one unit with the class	00d68ee0	00d677a0	register_scripts.obj q_guildtrainingwoodswill.hpp	-	-
+ok	header function: one unit with the class	00d7ac90	00d784d0	register_scripts.obj q_herosouls.hpp	-	-
+ok	header function: one unit with the class	00d7dba0	00d7dc70	register_scripts.obj q_herosoulsarena.hpp	-	-
+ok	header function: one unit with the class	00d7dd60		register_scripts.obj q_herosoulsarena.hpp	-	-
+ok	header function: one unit with the class	00d7de80	00d7dfd0	register_scripts.obj q_herosoulsarena.hpp	-	-
+ok	header function: one unit with the class	00d7e0a0	00d7dff0	register_scripts.obj q_herosoulsarena.hpp	-	-
+ok	header function: one unit with the class	00d7ec90	00d7ebe0	register_scripts.obj q_herosoulsarena.hpp	-	-
+ok	header function: one unit with the class	00d7ee00	00d7eeb0	register_scripts.obj q_herosoulsarena.hpp	-	-
+ok	header function: one unit with the class	00d7f020	00d7f0f0	register_scripts.obj q_herosoulsarena.hpp	-	-
+ok	header function: one unit with the class	00d7f360	00d7f1a0	register_scripts.obj q_herosoulsarena.hpp	-	-
+ok	header function: one unit with the class	00d7f380	00d7f440	register_scripts.obj q_herosoulsarena.hpp	-	-
+ok	header function: one unit with the class	00d7f7b0	00d7f860	register_scripts.obj q_herosoulsarena.hpp	-	-
+ok	header function: one unit with the class	00d87ae0	00d89d40	register_scripts.obj q_herosoulsnostro.hpp	-	-
+ok	header function: one unit with the class	00d89d70	00d8d5e0	register_scripts.obj q_herosoldhouse.hpp	-	-
+ok	header function: one unit with the class	00d8d600	00d99e10	register_scripts.obj q_hobbecave.hpp	-	-
+ok	header function: one unit with the class	00dc0150		register_scripts.obj q_oakvalebanditraid.hpp	-	-
+ok	header function: one unit with the class	00dc3fa0	00dc3ee0	register_scripts.obj q_openinggraveyardsecretpassage.hpp	-	-
+ok	header function: one unit with the class	00dc4420	00dc4500	register_scripts.obj q_openinggraveyardsecretpassage.hpp	-	-
+ok	header function: one unit with the class	00dc45e0	00dc4520	register_scripts.obj q_openinggraveyardsecretpassage.hpp	-	-
+ok	header function: one unit with the class	00dc4aa0	00dc4c20	register_scripts.obj q_openinggraveyardsecretpassage.hpp	-	-
+ok	header function: one unit with the class	00dc4d50	00dc4c40	register_scripts.obj q_openinggraveyardsecretpassage.hpp	-	-
+ok	header function: one unit with the class	00dc5e50	00dc5f60	register_scripts.obj q_openinggraveyardsecretpassage.hpp	-	-
+ok	header function: one unit with the class	00dc7020	00dc70e0	register_scripts.obj q_openinggraveyardsecretpassage.hpp	-	-
+ok	header function: one unit with the class	00dc71c0	00dc7280	register_scripts.obj q_openinggraveyardsecretpassage.hpp	-	-
+ok	header function: one unit with the class	00dc7470	00dc7360	register_scripts.obj q_openinggraveyardsecretpassage.hpp	-	-
+ok	header function: one unit with the class	00dc7f50	00dc8010	register_scripts.obj q_openinggraveyardsecretpassage.hpp	-	-
+ok	header function: one unit with the class	00dc84c0	00dc83e0	register_scripts.obj q_openinggraveyardsecretpassage.hpp	-	-
+ok	header function: one unit with the class	00dc84e0	00dc85a0	register_scripts.obj q_openinggraveyardsecretpassage.hpp	-	-
+ok	header function: one unit with the class	00dc85c0	00dc86e0	register_scripts.obj q_openinggraveyardsecretpassage.hpp	-	-
+ok	header function: one unit with the class	00dd2340	00dd1fe0	register_scripts.obj q_orchardfarmraidevil.hpp	-	-
+ok	header function: one unit with the class	00dd26c0	00dd2360	register_scripts.obj q_orchardfarmraidgood.hpp	-	-
+ok	header function: one unit with the class	00dd26e0	00ddad00	register_scripts.obj q_prisonescaperescuemother.hpp	-	-
+ok	header function: one unit with the class	00de19d0	00de18e0	register_scripts.obj q_ransomvictim.hpp	-	-
+ok	header function: one unit with the class	00de1a50	00de1b40	register_scripts.obj q_ransomvictim.hpp	-	-
+ok	header function: one unit with the class	00de1ba0	00de1ca0	register_scripts.obj q_ransomvictim.hpp	-	-
+ok	header function: one unit with the class	00de1d00	00de1e00	register_scripts.obj q_ransomvictim.hpp	-	-
+ok	header function: one unit with the class	00de1f50	00de1e60	register_scripts.obj q_ransomvictim.hpp	-	-
+ok	header function: one unit with the class	00de1fb0	00de20a0	register_scripts.obj q_ransomvictim.hpp	-	-
+ok	header function: one unit with the class	00de21b0	00de2100	register_scripts.obj q_ransomvictim.hpp	-	-
+ok	header function: one unit with the class	00de25b0	00de2500	register_scripts.obj q_ransomvictim.hpp	-	-
+ok	header function: one unit with the class	00de3810	00de3760	register_scripts.obj q_ransomvictim.hpp	-	-
+ok	header function: one unit with the class	00de3c00	00de3cc0	register_scripts.obj q_ransomvictim.hpp	-	-
+ok	header function: one unit with the class	00debe10	00dec7d0	register_scripts.obj q_ransomvictimchiefshouse.hpp	-	-
+ok	header function: one unit with the class	00dec590	00dec4c0	register_scripts.obj q_ransomvictimchiefshouse.hpp	-	-
+ok	header function: one unit with the class	00df10b0	00dec7f0	register_scripts.obj q_secretpassage.hpp	-	-
+ok	header function: one unit with the class	00df11f0	00df40c0	register_scripts.obj q_summoningtheship.hpp	-	-
+ok	header function: one unit with the class	00df16b0	00df1810	register_scripts.obj q_summoningtheship.hpp	-	-
+ok	header function: one unit with the class	00df21f0	00df22f0	register_scripts.obj q_summoningtheship.hpp	-	-
+ok	header function: one unit with the class	00df2960	00df2a20	register_scripts.obj q_summoningtheship.hpp	-	-
+ok	header function: one unit with the class	00df2c20	00df2d10	register_scripts.obj q_summoningtheship.hpp	-	-
+ok	header function: one unit with the class	00df2f70	00df2e90	register_scripts.obj q_summoningtheship.hpp	-	-
+ok	header function: one unit with the class	00df3530	00df3460	register_scripts.obj q_summoningtheship.hpp	-	-
+ok	header function: one unit with the class	00e02450	00e02390	register_scripts.obj q_traderescort.hpp	-	-
+ok	header function: one unit with the class	00e02930	00e02870	register_scripts.obj q_traderescort.hpp	-	-
+ok	header function: one unit with the class	00e02c90	00e02d50	register_scripts.obj q_traderescort.hpp	-	-
+ok	header function: one unit with the class	00e02e30	00e02d70	register_scripts.obj q_traderescort.hpp	-	-
+ok	header function: one unit with the class	00e033a0	00e03460	register_scripts.obj q_traderescort.hpp	-	-
+ok	header function: one unit with the class	00e035c0	00e03500	register_scripts.obj q_traderescort.hpp	-	-
+ok	header function: one unit with the class	00e037f0	00e03730	register_scripts.obj q_traderescort.hpp	-	-
+ok	header function: one unit with the class	00e03a30	00e03970	register_scripts.obj q_traderescort.hpp	-	-
+ok	header function: one unit with the class	00e03f50	00e03e80	register_scripts.obj q_traderescort.hpp	-	-
+ok	header function: one unit with the class	00e047b0	00e046f0	register_scripts.obj q_traderescort.hpp	-	-
+ok	header function: one unit with the class	00e04950	00e04890	register_scripts.obj q_traderescort.hpp	-	-
+ok	header function: one unit with the class	00e04a30	00e04b30	register_scripts.obj q_traderescort.hpp	-	-
+ok	header function: one unit with the class	00e0afb0	00e00690	register_scripts.obj q_traderescort.hpp	-	-
+ok	header function: one unit with the class	00e0e7e0	00e13bf0	register_scripts.obj q_waspboss.hpp	-	-
+ok	header function: one unit with the class	00e1a7d0	00e18440	register_scripts.obj q_whitebalverineww.hpp	-	-
+ok	header function: one unit with the class	00e24dd0	00e259b0	register_scripts.obj qr_escorttrader_manager.hpp	-	-
+ok	header function: one unit with the class	00e26bb0	00e26af0	register_scripts.obj qs_guardiansisterinfo2_sisterinbanditcamp.hpp	-	-
+ok	header function: one unit with the class	00e27820	00e267e0	register_scripts.obj qs_guardiansisterinfo2_sisterinbanditcamp.hpp	-	-
+ok	header function: one unit with the class	00e28d00	00e299d0	register_scripts.obj qs_meetsister.hpp	-	-
+ok	header function: one unit with the class	00e2bc70	00e2bb60	register_scripts.obj v_ambushscam.hpp	-	-
+ok	header function: one unit with the class	00e2bc90	00e2bd60	register_scripts.obj v_ambushscam.hpp	-	-
+ok	header function: one unit with the class	00e2bec0	00e2bf80	register_scripts.obj v_ambushscam.hpp	-	-
+ok	header function: one unit with the class	00e33800	00e338c0	register_scripts.obj v_archerycompetition.hpp	-	-
+ok	header function: one unit with the class	00e33a20	00e33ae0	register_scripts.obj v_archerycompetition.hpp	-	-
+ok	header function: one unit with the class	00e33bc0	00e33c70	register_scripts.obj v_archerycompetition.hpp	-	-
+ok	header function: one unit with the class	00e33d30	00e33de0	register_scripts.obj v_archerycompetition.hpp	-	-
+ok	header function: one unit with the class	00e37d50	00e37e10	register_scripts.obj v_assassinattacks.hpp	-	-
+ok	header function: one unit with the class	00e385d0	00e386c0	register_scripts.obj v_assassinattacks.hpp	-	-
+ok	header function: one unit with the class	00e3af10	00e3ae60	register_scripts.obj v_bordello.hpp	-	-
+ok	header function: one unit with the class	00e3b250	00e3b0f0	register_scripts.obj v_bordello.hpp	-	-
+ok	header function: one unit with the class	00e3b3b0	00e3b270	register_scripts.obj v_bordello.hpp	-	-
+ok	header function: one unit with the class	00e3b480	00e3b3d0	register_scripts.obj v_bordello.hpp	-	-
+ok	header function: one unit with the class	00e478a0	00e4f590	register_scripts.obj v_bandittoll.hpp	-	-
+ok	header function: one unit with the class	00e48a10	00e48950	register_scripts.obj v_bandittoll.hpp	-	-
+ok	header function: one unit with the class	00e48d00	00e48dc0	register_scripts.obj v_bandittoll.hpp	-	-
+ok	header function: one unit with the class	00e48de0	00e48e90	register_scripts.obj v_bandittoll.hpp	-	-
+ok	header function: one unit with the class	00e49850	00e49960	register_scripts.obj v_bandittoll.hpp	-	-
+ok	header function: one unit with the class	00e4a660	00e4a720	register_scripts.obj v_bandittoll.hpp	-	-
+ok	header function: one unit with the class	00e4b180	00e4af50	register_scripts.obj v_bandittoll.hpp	-	-
+refused	header function: one unit with the class	00e542b0	00e4f5b0	- v_beardybaldy.hpp	-	R1 00e542b0 has no PDB name (??1CV_BeardyBaldyScript@NScript@@UAE@XZ)
+ok	header function: one unit with the class	00e63710	00e63660	register_scripts.obj v_chickenkicking.hpp	-	-
+ok	header function: one unit with the class	00e68f70	00e6e280	register_scripts.obj v_chapelofevil.hpp	-	-
+ok	header function: one unit with the class	00e6e2b0	00e755d0	register_scripts.obj v_demondoors.hpp	-	-
+ok	header function: one unit with the class	00e6ea10	00e6e960	register_scripts.obj v_demondoors.hpp	-	-
+ok	header function: one unit with the class	00e6f1a0	00e6f0f0	register_scripts.obj v_demondoors.hpp	-	-
+ok	header function: one unit with the class	00e6f6f0	00e6f640	register_scripts.obj v_demondoors.hpp	-	-
+ok	header function: one unit with the class	00e6fc20	00e6fb70	register_scripts.obj v_demondoors.hpp	-	-
+ok	header function: one unit with the class	00e70440	00e70390	register_scripts.obj v_demondoors.hpp	-	-
+ok	header function: one unit with the class	00e70ba0	00e70af0	register_scripts.obj v_demondoors.hpp	-	-
+ok	header function: one unit with the class	00e71430	00e71380	register_scripts.obj v_demondoors.hpp	-	-
+ok	header function: one unit with the class	00e71960	00e718b0	register_scripts.obj v_demondoors.hpp	-	-
+ok	header function: one unit with the class	00e71ef0	00e71e40	register_scripts.obj v_demondoors.hpp	-	-
+ok	header function: one unit with the class	00e72610	00e72560	register_scripts.obj v_demondoors.hpp	-	-
+ok	header function: one unit with the class	00e733f0	00e73340	register_scripts.obj v_demondoors.hpp	-	-
+ok	header function: one unit with the class	00e73910	00e73860	register_scripts.obj v_demondoors.hpp	-	-
+ok	header function: one unit with the class	00e740a0	00e73ff0	register_scripts.obj v_demondoors.hpp	-	-
+ok	header function: one unit with the class	00e7b3f0	00e7e0f0	register_scripts.obj v_fisherman.hpp	-	-
+ok	header function: one unit with the class	00e81f10	00e7e110	register_scripts.obj v_fishingcompetition.hpp	-	-
+ok	header function: one unit with the class	00e836c0	00e83570	register_scripts.obj v_fisticuffsclub.hpp	-	-
+ok	header function: one unit with the class	00e8b850	00e90730	register_scripts.obj v_ghostgrannynecklace.hpp	-	-
+ok	header function: one unit with the class	00e8bd30	00e8bdf0	register_scripts.obj v_ghostgrannynecklace.hpp	-	-
+ok	header function: one unit with the class	00e8bed0	00e8be10	register_scripts.obj v_ghostgrannynecklace.hpp	-	-
+ok	header function: one unit with the class	00e8cb20	00e8ca60	register_scripts.obj v_ghostgrannynecklace.hpp	-	-
+ok	header function: one unit with the class	00e90750	00e92940	register_scripts.obj v_guildmaster.hpp	-	-
+ok	header function: one unit with the class	00e93d30	00e92970	register_scripts.obj v_hiddenbooty.hpp	-	-
+ok	header function: one unit with the class	00e95670	00e955b0	register_scripts.obj v_hauntedhouse.hpp	-	-
+ok	header function: one unit with the class	00e95750	00e95690	register_scripts.obj v_hauntedhouse.hpp	-	-
+ok	header function: one unit with the class	00e95cb0	00e95bf0	register_scripts.obj v_hauntedhouse.hpp	-	-
+ok	header function: one unit with the class	00e95cd0	00e95e60	register_scripts.obj v_hauntedhouse.hpp	-	-
+ok	header function: one unit with the class	00e9c340	00e986a0	register_scripts.obj v_heroduel.hpp	-	-
+ok	header function: one unit with the class	00e9fbd0	00ea2cc0	register_scripts.obj v_knotholegladegates.hpp	-	-
+ok	header function: one unit with the class	00ea2cf0	00ea76c0	register_scripts.obj v_losttrader.hpp	-	-
+ok	header function: one unit with the class	00ea5210	00ea5150	register_scripts.obj v_losttrader.hpp	-	-
+ok	header function: one unit with the class	00ea8e50	00ea8f20	register_scripts.obj v_murdertwist.hpp	-	-
+ok	header function: one unit with the class	00eaae40	00eaaef0	register_scripts.obj v_murdertwist.hpp	-	-
+ok	header function: one unit with the class	00eaafc0	00eaaf10	register_scripts.obj v_murdertwist.hpp	-	-
+ok	header function: one unit with the class	00eabb10	00eaba10	register_scripts.obj v_murdertwist.hpp	-	-
+ok	header function: one unit with the class	00eac590	00eac4e0	register_scripts.obj v_murdertwist.hpp	-	-
+ok	header function: one unit with the class	00eacde0	00eacee0	register_scripts.obj v_murdertwist.hpp	-	-
+ok	header function: one unit with the class	00ead7e0	00ead730	register_scripts.obj v_murdertwist.hpp	-	-
+ok	header function: one unit with the class	00ebcc70	00eb6b90	register_scripts.obj v_mayorsinvitation.hpp	-	-
+ok	header function: one unit with the class	00ebee70	00ebcca0	register_scripts.obj v_oracle.hpp	-	-
+ok	header function: one unit with the class	00ebee90	00ec11f0	register_scripts.obj v_paranoidwhispers.hpp	-	-
+ok	header function: one unit with the class	00ec0900	00ec0a30	register_scripts.obj v_paranoidwhispers.hpp	-	-
+ok	header function: one unit with the class	00ec0b80	00ec0a50	register_scripts.obj v_paranoidwhispers.hpp	-	-
+ok	header function: one unit with the class	00ec17c0	00ec1210	register_scripts.obj v_picnicareaafterwaspboss.hpp	-	-
+ok	header function: one unit with the class	00ec3c20	00ec53a0	register_scripts.obj v_rocktrollfirstencounter.hpp	-	-
+ok	header function: one unit with the class	00ec5c70	00ec5bc0	register_scripts.obj v_sickchild.hpp	-	-
+ok	header function: one unit with the class	00ec5cd0	00ec5d80	register_scripts.obj v_sickchild.hpp	-	-
+ok	header function: one unit with the class	00ec67b0	00ec6880	register_scripts.obj v_sickchild.hpp	-	-
+ok	header function: one unit with the class	00ec8160	00ec82e0	register_scripts.obj v_sickchild.hpp	-	-
+ok	header function: one unit with the class	00ec9c00	00ec9d10	register_scripts.obj v_sickchild.hpp	-	-
+ok	header function: one unit with the class	00ecafa0	00ecb0c0	register_scripts.obj v_sickchild.hpp	-	-
+ok	header function: one unit with the class	00ecbc80	00ecbd30	register_scripts.obj v_sickchild.hpp	-	-
+ok	header function: one unit with the class	00ecd510	00ecd450	register_scripts.obj v_sickchild.hpp	-	-
+ok	header function: one unit with the class	00ecd5d0	00ecd2d0	register_scripts.obj v_sickchild.hpp	-	-
+ok	header function: one unit with the class	00ed0e30	00ec53c0	register_scripts.obj v_sickchild.hpp	-	-
+ok	header function: one unit with the class	00ed4a80	00ed3a50	register_scripts.obj v_statuemaster.hpp	-	-
+ok	header function: one unit with the class	00edadf0	00edeb80	register_scripts.obj v_templeoflight.hpp	-	-
+ok	header function: one unit with the class	00edff70	00ee0040	register_scripts.obj v_travellingheroes.hpp	-	-
+ok	header function: one unit with the class	00ee1400	00ee14e0	register_scripts.obj v_travellingheroes.hpp	-	-
+ok	header function: one unit with the class	00eed260	00eed0b0	register_scripts.obj alex_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00eed5b0	00eed4d0	register_scripts.obj alex_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00eed5d0	00eed690	register_scripts.obj alex_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00eed890	00eed7d0	register_scripts.obj alex_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00eee710	00eed280	register_scripts.obj alex_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00eee980	00eee730	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00eeee80	00eee9a0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00eef580	00eeeea0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00eef710	00eef5a0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00eef8a0	00eef730	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00eefa00	00eef8c0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00eefb60	00eefa20	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00eefcc0	00eefb80	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00eefe20	00eefce0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00eeff80	00eefe40	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef2420	00ef24e0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef3c60	00ef3d20	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef3e00	00ef3d40	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef9170	00eeffa0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef9f20	00ef9190	register_scripts.obj joss_script_test.hpp	-	-
+ok	header function: one unit with the class	00efa400	00ef9f40	register_scripts.obj joss_script_test.hpp	-	-
+ok	header function: one unit with the class	00efaf70	00efa420	register_scripts.obj joss_script_test.hpp	-	-
+ok	header function: one unit with the class	00efb0f0	00efaf90	register_scripts.obj danyal_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00efb650	00efb110	register_scripts.obj danyal_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00efbbb0	00efb670	register_scripts.obj danyal_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00efc170	00efbbd0	register_scripts.obj danyal_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00efc4a0	00efc190	register_scripts.obj danyal_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00efc930	00efe3c0	register_scripts.obj marktestscripts.hpp	-	-
+ok	header function: one unit with the class	00efcc30	00efcb70	register_scripts.obj marktestscripts.hpp	-	-
+ok	header function: one unit with the class	00efda70	00efd9c0	register_scripts.obj marktestscripts.hpp	-	-
+ok	header function: one unit with the class	00efe3e0	00eff040	register_scripts.obj bentestscripts.hpp	-	-
+ok	header function: one unit with the class	00eff060	00eff7b0	register_scripts.obj tonytestscripts.hpp	-	-
+ok	header function: one unit with the class	00eff7d0	00effd10	register_scripts.obj showtargetedthinghealth.hpp	-	-
+ok	header function: one unit with the class	00effd30	00f01370	register_scripts.obj oracleminigametest.hpp	-	-
+ok	header function: one unit with the class	00f000c0	00f00000	register_scripts.obj oracleminigametest.hpp	-	-
+ok	header function: one unit with the class	00f00ac0	00f00a10	register_scripts.obj oracleminigametest.hpp	-	-
+ok	header function: one unit with the class	00f00bb0	00f00c70	register_scripts.obj oracleminigametest.hpp	-	-
+ok	header function: one unit with the class	00f017a0	00f01390	register_scripts.obj cs_playcutscene.hpp	-	-
+ok	header function: one unit with the class	00f024a0	00f017c0	register_scripts.obj q_cinematest.hpp	-	-
+ok	header function: one unit with the class	00f14650	00f14560	register_scripts.obj q_arena.hpp	-	-
+ok	header function: one unit with the class	00f14750	00f14670	register_scripts.obj q_arena.hpp	-	-
+ok	header function: one unit with the class	00f14a70	00f14980	register_scripts.obj q_arena.hpp	-	-
+ok	header function: one unit with the class	00f15550	00f15640	register_scripts.obj q_arena.hpp	-	-
+ok	header function: one unit with the class	00f161a0	00f16290	register_scripts.obj q_arena.hpp	-	-
+ok	header function: one unit with the class	00f170a0	00f16fe0	register_scripts.obj q_arena.hpp	-	-
+ok	header function: one unit with the class	00f17b70	00f17c50	register_scripts.obj q_arena.hpp	-	-
+ok	header function: one unit with the class	00f19b90	00f19ab0	register_scripts.obj q_arena.hpp	-	-
+ok	header function: one unit with the class	00f1a8d0	00f1a810	register_scripts.obj q_arena.hpp	-	-
+ok	header function: one unit with the class	00f1b0f0	00f1b200	register_scripts.obj q_arena.hpp	-	-
+ok	header function: one unit with the class	00f1b670	00f1b5b0	register_scripts.obj q_arena.hpp	-	-
+ok	header function: one unit with the class	00f1b8c0	00f1b800	register_scripts.obj q_arena.hpp	-	-
+ok	header function: one unit with the class	00f1b9a0	00f1b8e0	register_scripts.obj q_arena.hpp	-	-
+ok	header function: one unit with the class	00f1ca30	00f1cb30	register_scripts.obj q_arena.hpp	-	-
+ok	header function: one unit with the class	00f270a0	00f27190	register_scripts.obj script_def.hpp	-	-
+refused	header function: one unit with the class	00f29ff0	00f2a000	register_defs.obj cutscene_def.hpp	-	R8 the unit has a copy that differs: ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z at 00431ed0
+refused	header function: one unit with the class	00b3ab10	00b3aae0	- -	-	R1 00b3ab10 has no PDB name (??1CEngineInternalAttachedPrimitiveInfo@@UAE@XZ) | R1 no row function has a source file in a PDB | R7 00b3aae0: the name of a function that goes stands at 0041be50 005bb9e4: ??0CEnginePrimitiveHandle@@QAE@XZ
+refused	header function: one unit with the class	00dbefc0	00daac00 00dbefa0	- q_newoakvaleintro.hpp	-	R1 00dbefc0 has no PDB name (??1CQ_NewOakValeIntroScript@NScript@@UAE@XZ) | R6 00daac00 is included by QNewOakValeIntroScript_scalardeletingdestructor_00dbefa0.cpp | R6 00dbefa0 is a thin row of 00daac00 already
+refused	header function: one unit with the class	00bb63a0	00bb6520	engine_primitive_manager_cloth.obj engine_primitive_manager_cloth.hpp	-	R1 more than one class: CEngineParticleSimulationRenderData CParticleSimulationRenderData
+refused	header function: one unit with the class	00741d60	00741d50 008e7290	- -	00741d50 008e7290	R1 not one original object: 00741d50 combat_action_generic_response.obj/tc_creature_mode_manager.obj ; 00741d60 combat_action_generic_response.obj/tc_creature_mode_manager.obj ; 008e7290 creature_mode_dragon.obj | R1 not one original file: 00741d50 creature_mode_dragon.hpp/creature_modes.hpp ; 00741d60  ; 008e7290 creature_mode_dragon.cpp
+ok	header function: one unit with the class	00cdfad0	00cdfa10 00cdfae0	register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00ce15b0	00cdfd40 00cdfe10	register_scripts.obj personalscript_globalthings.hpp	-	-
+ok	header function: one unit with the class	00cf1890		register_scripts.obj q_arenaholdingscript.hpp	-	-
+ok	header function: one unit with the class	00cf2b30	00cf2a90 00cf2b50	register_scripts.obj q_arenaholdingscript.hpp	-	-
+ok	header function: one unit with the class	00cf3ce0	00cf3c40 00cf3d00	register_scripts.obj q_arenaholdingscript.hpp	-	-
+ok	header function: one unit with the class	00cf6890	00cf0b60 00cf0c20	register_scripts.obj q_arenaholdingscript.hpp	-	-
+ok	header function: one unit with the class	00cfbca0		register_scripts.obj q_awakeningtheoracle.hpp	-	-
+ok	header function: one unit with the class	00cfc7a0	00cfc700 00cfc7b0	register_scripts.obj q_awakeningtheoracle.hpp	-	-
+ok	header function: one unit with the class	00cfc870	00cfc7d0 00cfc880	register_scripts.obj q_awakeningtheoracle.hpp	-	-
+ok	header function: one unit with the class	00cfc940	00cfc8a0 00cfc970	register_scripts.obj q_awakeningtheoracle.hpp	-	-
+ok	header function: one unit with the class	00cfcc70	00cfcbd0 00cfcc80	register_scripts.obj q_awakeningtheoracle.hpp	-	-
+ok	header function: one unit with the class	00cfd670	00cfd5d0 00cfd6a0	register_scripts.obj q_awakeningtheoracle.hpp	-	-
+ok	header function: one unit with the class	00cfdd40	00cfdca0 00cfdda0	register_scripts.obj q_awakeningtheoracle.hpp	-	-
+ok	header function: one unit with the class	00d02b10		register_scripts.obj q_banditcamp.hpp	-	-
+ok	header function: one unit with the class	00d04960		register_scripts.obj q_banditcampbossbattle.hpp	-	-
+ok	header function: one unit with the class	00d04a30	00d04990 00d04a40	register_scripts.obj q_banditcampbossbattle.hpp	-	-
+ok	header function: one unit with the class	00d08710	00d08670 00d08770	register_scripts.obj q_banditcampbossbattle.hpp	-	-
+ok	header function: one unit with the class	00d08b10	00d08a70 00d08b20	register_scripts.obj q_banditcampbossbattle.hpp	-	-
+ok	header function: one unit with the class	00d0a7a0	00d0a700 00d0a810	register_scripts.obj q_banditcampbossbattle.hpp	-	-
+ok	header function: one unit with the class	00d12c20	00d12980 00d12c90	register_scripts.obj q_banditcampholdingscript.hpp	-	-
+ok	header function: one unit with the class	00d1e2e0	00d1e230 00d1e2f0	register_scripts.obj q_breaksiege.hpp	-	-
+ok	header function: one unit with the class	00d1f5e0	00d1f510 00d1f5f0	register_scripts.obj q_breaksiege.hpp	-	-
+ok	header function: one unit with the class	00d21010	00d1df20 00d1dfd0	register_scripts.obj q_breaksiege.hpp	-	-
+ok	header function: one unit with the class	00d21b10	00d1fc30 00d1fd00	register_scripts.obj q_breaksiege.hpp	-	-
+ok	header function: one unit with the class	00d243d0		register_scripts.obj q_bowerstonetownlifeintro.hpp	-	-
+ok	header function: one unit with the class	00d25870	00d257d0 00d259e0	register_scripts.obj q_dragonbossfight.hpp	-	-
+ok	header function: one unit with the class	00d25d00	00d25c60 00d25d60	register_scripts.obj q_dragonbossfight.hpp	-	-
+ok	header function: one unit with the class	00d25ed0	00d25e30 00d25f30	register_scripts.obj q_dragonbossfight.hpp	-	-
+ok	header function: one unit with the class	00d2c1e0	00d2c140 00d2c240	register_scripts.obj q_endgamefocalsites.hpp	-	-
+ok	header function: one unit with the class	00d2c300	00d2c260 00d2c320	register_scripts.obj q_endgamefocalsites.hpp	-	-
+ok	header function: one unit with the class	00d2c6f0	00d2c650 00d2c710	register_scripts.obj q_endgamefocalsites.hpp	-	-
+ok	header function: one unit with the class	00d2c7d0	00d2c730 00d2c7f0	register_scripts.obj q_endgamefocalsites.hpp	-	-
+ok	header function: one unit with the class	00d2d020	00d2cf80 00d2d040	register_scripts.obj q_endgamefocalsites.hpp	-	-
+ok	header function: one unit with the class	00d2fae0	00d2fa40 00d2fb00	register_scripts.obj q_endgamebossbattle.hpp	-	-
+ok	header function: one unit with the class	00d2fca0	00d2fc00 00d2fcc0	register_scripts.obj q_endgamebossbattle.hpp	-	-
+ok	header function: one unit with the class	00d2fd80	00d2fce0 00d2fda0	register_scripts.obj q_endgamebossbattle.hpp	-	-
+ok	header function: one unit with the class	00d2fe60	00d2fdc0 00d2fe80	register_scripts.obj q_endgamebossbattle.hpp	-	-
+ok	header function: one unit with the class	00d36440	00d363a0 00d36450	register_scripts.obj q_fireheart.hpp	-	-
+ok	header function: one unit with the class	00d36510	00d36470 00d36520	register_scripts.obj q_fireheart.hpp	-	-
+ok	header function: one unit with the class	00d36830	00d36790 00d36840	register_scripts.obj q_fireheart.hpp	-	-
+ok	header function: one unit with the class	00d371e0	00d37140 00d37220	register_scripts.obj q_fireheart.hpp	-	-
+ok	header function: one unit with the class	00d372e0	00d37240 00d37310	register_scripts.obj q_fireheart.hpp	-	-
+ok	header function: one unit with the class	00d37470	00d373d0 00d37480	register_scripts.obj q_fireheart.hpp	-	-
+ok	header function: one unit with the class	00d37cd0	00d37c30 00d37ce0	register_scripts.obj q_fireheart.hpp	-	-
+ok	header function: one unit with the class	00d40a80	00d409e0 00d40b10	register_scripts.obj q_guildtraining.hpp	-	-
+ok	header function: one unit with the class	00d40bd0	00d40b30 00d40bf0	register_scripts.obj q_guildtraining.hpp	-	-
+ok	header function: one unit with the class	00d40cb0	00d40c10 00d40cd0	register_scripts.obj q_guildtraining.hpp	-	-
+ok	header function: one unit with the class	00d41ad0	00d41a30 00d41af0	register_scripts.obj q_guildtraining.hpp	-	-
+ok	header function: one unit with the class	00d41bb0	00d41b10 00d41bd0	register_scripts.obj q_guildtraining.hpp	-	-
+ok	header function: one unit with the class	00d430e0	00d43040 00d43170	register_scripts.obj q_guildtraining.hpp	-	-
+ok	header function: one unit with the class	00d43320	00d43280 00d43340	register_scripts.obj q_guildtraining.hpp	-	-
+ok	header function: one unit with the class	00d43d70	00d43cd0 00d43d90	register_scripts.obj q_guildtraining.hpp	-	-
+ok	header function: one unit with the class	00d50a70	00d509d0 00d50a90	register_scripts.obj q_guildtrainingdeparture.hpp	-	-
+ok	header function: one unit with the class	00d56660	00d565c0 00d56680	register_scripts.obj q_guildtrainingmelee.hpp	-	-
+ok	header function: one unit with the class	00d56740	00d566a0 00d56770	register_scripts.obj q_guildtrainingmelee.hpp	-	-
+ok	header function: one unit with the class	00d58040	00d57fa0 00d58060	register_scripts.obj q_guildtrainingmelee.hpp	-	-
+ok	header function: one unit with the class	00d5ac80	00d5abe0 00d5aca0	register_scripts.obj q_guildtrainingskill.hpp	-	-
+ok	header function: one unit with the class	00d5de80	00d5dde0 00d5dea0	register_scripts.obj q_guildtrainingwill.hpp	-	-
+ok	header function: one unit with the class	00d69df0	00d69d50 00d69e10	register_scripts.obj q_hangingtreeevil.hpp	-	-
+ok	header function: one unit with the class	00d69ed0	00d69e30 00d69f30	register_scripts.obj q_hangingtreeevil.hpp	-	-
+ok	header function: one unit with the class	00d6a070	00d69fd0 00d6a0b0	register_scripts.obj q_hangingtreeevil.hpp	-	-
+ok	header function: one unit with the class	00d6a1f0	00d6a150 00d6a200	register_scripts.obj q_hangingtreeevil.hpp	-	-
+ok	header function: one unit with the class	00d6a330	00d6a290 00d6a340	register_scripts.obj q_hangingtreeevil.hpp	-	-
+ok	header function: one unit with the class	00d6a470	00d6a3d0 00d6a540	register_scripts.obj q_hangingtreeevil.hpp	-	-
+ok	header function: one unit with the class	00d6ae10	00d6ad70 00d6ae80	register_scripts.obj q_hangingtreeevil.hpp	-	-
+ok	header function: one unit with the class	00d6b220	00d6b180 00d6b560	register_scripts.obj q_hangingtreeevil.hpp	-	-
+ok	header function: one unit with the class	00d6fe10	00d6fd70 00d6fe30	register_scripts.obj q_hangingtreegood.hpp	-	-
+ok	header function: one unit with the class	00d6fef0	00d6fe50 00d6ff10	register_scripts.obj q_hangingtreegood.hpp	-	-
+ok	header function: one unit with the class	00d6ffd0	00d6ff30 00d6fff0	register_scripts.obj q_hangingtreegood.hpp	-	-
+ok	header function: one unit with the class	00d700b0	00d70010 00d700c0	register_scripts.obj q_hangingtreegood.hpp	-	-
+ok	header function: one unit with the class	00d70180	00d700e0 00d701a0	register_scripts.obj q_hangingtreegood.hpp	-	-
+ok	header function: one unit with the class	00d705c0	00d70520 00d706c0	register_scripts.obj q_hangingtreegood.hpp	-	-
+ok	header function: one unit with the class	00d71a20	00d71980 00d728a0	register_scripts.obj q_hangingtreegood.hpp	-	-
+ok	header function: one unit with the class	00d72570	00d724d0 00d729b0	register_scripts.obj q_hangingtreegood.hpp	-	-
+ok	header function: one unit with the class	00d79c30	00d79b90 00d79c60	register_scripts.obj q_herosouls.hpp	-	-
+ok	header function: one unit with the class	00d79d20	00d79c80 00d79d30	register_scripts.obj q_herosouls.hpp	-	-
+ok	header function: one unit with the class	00d7a330	00d7a290 00d7a340	register_scripts.obj q_herosouls.hpp	-	-
+ok	header function: one unit with the class	00d817f0	00d81750 00d81800	register_scripts.obj q_herosoulsbriar.hpp	-	-
+ok	header function: one unit with the class	00d81c00	00d81b60 00d81c30	register_scripts.obj q_herosoulsbriar.hpp	-	-
+ok	header function: one unit with the class	00d83d90	00d83cf0 00d83da0	register_scripts.obj q_herosoulsmother.hpp	-	-
+ok	header function: one unit with the class	00d86040	00d85fa0 00d86060	register_scripts.obj q_herosoulsguildmaster.hpp	-	-
+ok	header function: one unit with the class	00d86120	00d86080 00d86130	register_scripts.obj q_herosoulsguildmaster.hpp	-	-
+ok	header function: one unit with the class	00d86430	00d86390 00d86490	register_scripts.obj q_herosoulsguildmaster.hpp	-	-
+ok	header function: one unit with the class	00d86600	00d86560 00d86660	register_scripts.obj q_herosoulsguildmaster.hpp	-	-
+ok	header function: one unit with the class	00d86a20	00d86980 00d86b40	register_scripts.obj q_herosoulsguildmaster.hpp	-	-
+ok	header function: one unit with the class	00d86c00	00d86b60 00d86c10	register_scripts.obj q_herosoulsguildmaster.hpp	-	-
+ok	header function: one unit with the class	00d884c0	00d88420 00d88520	register_scripts.obj q_herosoulsnostro.hpp	-	-
+ok	header function: one unit with the class	00d88680	00d885e0 00d88690	register_scripts.obj q_herosoulsnostro.hpp	-	-
+ok	header function: one unit with the class	00d88f60	00d88ec0 00d88f70	register_scripts.obj q_herosoulsnostro.hpp	-	-
+ok	header function: one unit with the class	00d89140	00d890a0 00d891d0	register_scripts.obj q_herosoulsnostro.hpp	-	-
+ok	header function: one unit with the class	00d8a890	00d8a7f0 00d8a940	register_scripts.obj q_herosoldhouse.hpp	-	-
+ok	header function: one unit with the class	00d8f3b0	00d8f310 00d8f3d0	register_scripts.obj q_hobbecave.hpp	-	-
+ok	header function: one unit with the class	00d8f9f0	00d8f950 00d8fa10	register_scripts.obj q_hobbecave.hpp	-	-
+ok	header function: one unit with the class	00d8fd10	00d8fc70 00d8fd70	register_scripts.obj q_hobbecave.hpp	-	-
+ok	header function: one unit with the class	00d8fed0	00d8fe30 00d8ff80	register_scripts.obj q_hobbecave.hpp	-	-
+ok	header function: one unit with the class	00d90040	00d8ffa0 00d900b0	register_scripts.obj q_hobbecave.hpp	-	-
+ok	header function: one unit with the class	00d90f30	00d90e90 00d91580	register_scripts.obj q_hobbecave.hpp	-	-
+ok	header function: one unit with the class	00d91090	00d90ff0 00d91230	register_scripts.obj q_hobbecave.hpp	-	-
+ok	header function: one unit with the class	00d912f0	00d91250 00d91300	register_scripts.obj q_hobbecave.hpp	-	-
+ok	header function: one unit with the class	00d91510	00d91470 00d91560	register_scripts.obj q_hobbecave.hpp	-	-
+ok	header function: one unit with the class	00d9b860	00d9b7c0 00d9b880	register_scripts.obj q_hobbetoothcontest.hpp	-	-
+ok	header function: one unit with the class	00d9bed0	00d9be30 00d9bef0	register_scripts.obj q_hobbetoothcontest.hpp	-	-
+ok	header function: one unit with the class	00d9c270	00d9c1d0 00d9c290	register_scripts.obj q_hobbetoothcontest.hpp	-	-
+ok	header function: one unit with the class	00d9c460	00d9c3c0 00d9c480	register_scripts.obj q_hobbetoothcontest.hpp	-	-
+ok	header function: one unit with the class	00d9cf20	00d9ce80 00d9cf40	register_scripts.obj q_hobbetoothcontest.hpp	-	-
+ok	header function: one unit with the class	00d9d000	00d9cf60 00d9d010	register_scripts.obj q_hobbetoothcontest.hpp	-	-
+ok	header function: one unit with the class	00d9eb20	00d9ea80 00d9ffa0	register_scripts.obj q_minioncamp.hpp	-	-
+ok	header function: one unit with the class	00d9f650	00d9f5b0 00d9f6a0	register_scripts.obj q_minioncamp.hpp	-	-
+ok	header function: one unit with the class	00da42f0	00da4250 00da82f0	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00da4730	00da4690 00da4780	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00da49c0	00da4920 00da4a10	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00da4ad0	00da4a30 00da4af0	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00da4c20	00da4b80 00da4c70	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00da4de0	00da4d40 00da4e10	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00da5440	00da53a0 00da5470	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00da5840	00da57a0 00da5890	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00da5950	00da58b0 00da5960	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00da5d30	00da5c90 00da5d80	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00da5e40	00da5da0 00da5e50	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00da5f10	00da5e70 00da5f20	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00da6140	00da60a0 00da6150	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00da6210	00da6170 00da6220	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00da6600	00da6560 00da6650	register_scripts.obj q_minionclifftopchase.hpp	-	-
+ok	header function: one unit with the class	00dac360	00dac2c0 00dac370	register_scripts.obj q_newoakvaleintro.hpp	-	-
+ok	header function: one unit with the class	00dac4c0	00dac420 00dac4d0	register_scripts.obj q_newoakvaleintro.hpp	-	-
+ok	header function: one unit with the class	00dac620	00dac580 00dac630	register_scripts.obj q_newoakvaleintro.hpp	-	-
+ok	header function: one unit with the class	00dadef0	00dade50 00dadf60	register_scripts.obj q_newoakvaleintro.hpp	-	-
+ok	header function: one unit with the class	00daed00	00daec60 00daed10	register_scripts.obj q_newoakvaleintro.hpp	-	-
+ok	header function: one unit with the class	00daee80	00daede0 00daee90	register_scripts.obj q_newoakvaleintro.hpp	-	-
+ok	header function: one unit with the class	00daeff0	00daef50 00daf060	register_scripts.obj q_newoakvaleintro.hpp	-	-
+ok	header function: one unit with the class	00db0920	00db0880 00db0930	register_scripts.obj q_newoakvaleintro.hpp	-	-
+ok	header function: one unit with the class	00db1e50	00db1db0 00db1e60	register_scripts.obj q_newoakvaleintro.hpp	-	-
+ok	header function: one unit with the class	00db2a40	00db29a0 00db2a50	register_scripts.obj q_newoakvaleintro.hpp	-	-
+ok	header function: one unit with the class	00db3ed0	00db3e30 00db3ee0	register_scripts.obj q_newoakvaleintro.hpp	-	-
+ok	header function: one unit with the class	00db5250	00db51b0 00db5310	register_scripts.obj q_newoakvaleintro.hpp	-	-
+ok	header function: one unit with the class	00db6be0	00db6b40 00db6c40	register_scripts.obj q_newoakvaleintro.hpp	-	-
+ok	header function: one unit with the class	00dcdc20	00dcdb80 00dcdc30	register_scripts.obj q_orchardfarmraid.hpp	-	-
+ok	header function: one unit with the class	00dcdec0	00dcde20 00dcf760	register_scripts.obj q_orchardfarmraid.hpp	-	-
+ok	header function: one unit with the class	00dceff0	00dcef50 00dcf090	register_scripts.obj q_orchardfarmraid.hpp	-	-
+ok	header function: one unit with the class	00dcf470	00dcf3d0 00dcf4a0	register_scripts.obj q_orchardfarmraid.hpp	-	-
+ok	header function: one unit with the class	00dd63d0	00dd6330 00dd6420	register_scripts.obj q_prisonescaperescuemother.hpp	-	-
+ok	header function: one unit with the class	00dd8830	00dd8790 00dd88b0	register_scripts.obj q_prisonescaperescuemother.hpp	-	-
+ok	header function: one unit with the class	00dd8970	00dd88d0 00dd8ac0	register_scripts.obj q_prisonescaperescuemother.hpp	-	-
+ok	header function: one unit with the class	00dd8b80	00dd8ae0 00dd8d00	register_scripts.obj q_prisonescaperescuemother.hpp	-	-
+ok	header function: one unit with the class	00dd8dc0	00dd8d20 00dd8ef0	register_scripts.obj q_prisonescaperescuemother.hpp	-	-
+ok	header function: one unit with the class	00dd8fb0	00dd8f10 00dd90a0	register_scripts.obj q_prisonescaperescuemother.hpp	-	-
+ok	header function: one unit with the class	00dd9160	00dd90c0 00dd92b0	register_scripts.obj q_prisonescaperescuemother.hpp	-	-
+ok	header function: one unit with the class	00ddad90	00ddad30 00dddc70	register_scripts.obj q_prisonrace.hpp	-	-
+ok	header function: one unit with the class	00ddb540	00ddb4a0 00ddb550	register_scripts.obj q_prisonrace.hpp	-	-
+ok	header function: one unit with the class	00ddc030	00ddbf90 00ddc050	register_scripts.obj q_prisonrace.hpp	-	-
+ok	header function: one unit with the class	00ddc370	00ddc2d0 00ddc3c0	register_scripts.obj q_prisonrace.hpp	-	-
+ok	header function: one unit with the class	00ddc480	00ddc3e0 00ddc4e0	register_scripts.obj q_prisonrace.hpp	-	-
+ok	header function: one unit with the class	00ddc5a0	00ddc500 00ddc5c0	register_scripts.obj q_prisonrace.hpp	-	-
+ok	header function: one unit with the class	00ddc680	00ddc5e0 00ddc6a0	register_scripts.obj q_prisonrace.hpp	-	-
+ok	header function: one unit with the class	00dddcd0	00dddc90 00de02f0	register_scripts.obj q_prisonwardengame.hpp	-	-
+ok	header function: one unit with the class	00dde6d0	00dde630 00dde700	register_scripts.obj q_prisonwardengame.hpp	-	-
+ok	header function: one unit with the class	00dde7c0	00dde720 00dde7d0	register_scripts.obj q_prisonwardengame.hpp	-	-
+ok	header function: one unit with the class	00deefa0	00deef00 00def0d0	register_scripts.obj q_secretpassage.hpp	-	-
+ok	header function: one unit with the class	00def190	00def0f0 00def200	register_scripts.obj q_secretpassage.hpp	-	-
+ok	header function: one unit with the class	00df4210	00df40f0 00df5c60	register_scripts.obj q_tentaclekrakenbossfight.hpp	-	-
+ok	header function: one unit with the class	00df8030	00df7f90 00df8090	register_scripts.obj q_traderconflictevil.hpp	-	-
+ok	header function: one unit with the class	00df8930	00df8890 00df8950	register_scripts.obj q_traderconflictevil.hpp	-	-
+ok	header function: one unit with the class	00e0ca10	00e0c970 00e0ca30	register_scripts.obj q_undeadrising.hpp	-	-
+ok	header function: one unit with the class	00e0d1d0	00e0d130 00e0d1f0	register_scripts.obj q_undeadrising.hpp	-	-
+ok	header function: one unit with the class	00e0d800	00e0d760 00e0da80	register_scripts.obj q_undeadrising.hpp	-	-
+ok	header function: one unit with the class	00e0f4a0	00e0f400 00e0f4c0	register_scripts.obj q_waspboss.hpp	-	-
+ok	header function: one unit with the class	00e10a70	00e109d0 00e10b00	register_scripts.obj q_waspboss.hpp	-	-
+ok	header function: one unit with the class	00e10e10	00e10d70 00e10e40	register_scripts.obj q_waspboss.hpp	-	-
+ok	header function: one unit with the class	00e11620	00e11580 00e11650	register_scripts.obj q_waspboss.hpp	-	-
+ok	header function: one unit with the class	00e11b70	00e11ad0 00e11b90	register_scripts.obj q_waspboss.hpp	-	-
+ok	header function: one unit with the class	00e13ee0	00e13c20 00e18410	register_scripts.obj q_whitebalverineknotholeglade.hpp	-	-
+ok	header function: one unit with the class	00e19380	00e192e0 00e193b0	register_scripts.obj q_whitebalverineww.hpp	-	-
+ok	header function: one unit with the class	00e1aef0	00e1ae50 00e1af10	register_scripts.obj q_wizardbattle.hpp	-	-
+ok	header function: one unit with the class	00e1bb00	00e1ba60 00e1bb60	register_scripts.obj q_wizardbattle.hpp	-	-
+ok	header function: one unit with the class	00e205d0		register_scripts.obj qr_escorttrader.hpp	-	-
+ok	header function: one unit with the class	00e25d10	00e25c70 00e25d70	register_scripts.obj qs_guardiansisterinfo.hpp	-	-
+ok	header function: one unit with the class	00e25f40	00e259d0 00e267c0	register_scripts.obj qs_guardiansisterinfo.hpp	-	-
+ok	header function: one unit with the class	00e27e60	00e27840 00e28ce0	register_scripts.obj qs_guardiantrophydealerinfo.hpp	-	-
+ok	header function: one unit with the class	00e2a0c0	00e2a020 00e2a0d0	register_scripts.obj qs_scytheinfo.hpp	-	-
+ok	header function: one unit with the class	00e33580		register_scripts.obj v_archerycompetition.hpp	-	-
+ok	header function: one unit with the class	00e38370		register_scripts.obj v_assassinattacks.hpp	-	-
+ok	header function: one unit with the class	00e389b0	00e388f0 00e389c0	register_scripts.obj v_assassinattacks.hpp	-	-
+refused	header function: one unit with the class	00e398a0	00e376d0 00e39880	- v_assassinattacks.hpp	-	R1 00e398a0 has no PDB name (??1CV_AssassinAttacksScript@NScript@@UAE@XZ)
+ok	header function: one unit with the class	00e3ba50	00e3aab0 00e3ab70	register_scripts.obj v_bordello.hpp	-	-
+ok	header function: one unit with the class	00e3ba80	00e3ab90 00e3ac40	register_scripts.obj v_bordello.hpp	-	-
+ok	header function: one unit with the class	00e3bad0	00e3af90 00e3b040	register_scripts.obj v_bordello.hpp	-	-
+ok	header function: one unit with the class	00e4b400	00e48b40 00e4b1a0	register_scripts.obj v_bandittoll.hpp	-	-
+ok	header function: one unit with the class	00e54620	00e54580 00e546a0	register_scripts.obj v_bookcollecting.hpp	-	-
+ok	header function: one unit with the class	00e58d00	00e58c60 00e58d20	register_scripts.obj v_beggarandchild.hpp	-	-
+ok	header function: one unit with the class	00e63550	00e634b0 00e63570	register_scripts.obj v_chickenkicking.hpp	-	-
+ok	header function: one unit with the class	00e6a6a0	00e6a600 00e6a6c0	register_scripts.obj v_chapelofevil.hpp	-	-
+ok	header function: one unit with the class	00e6a780	00e6a6e0 00e6a7d0	register_scripts.obj v_chapelofevil.hpp	-	-
+ok	header function: one unit with the class	00e76670	00e765d0 00e76680	register_scripts.obj v_exposemayor.hpp	-	-
+ok	header function: one unit with the class	00e7b850	00e7b7b0 00e7b860	register_scripts.obj v_fisherman.hpp	-	-
+ok	header function: one unit with the class	00e7b930	00e7b890 00e7b950	register_scripts.obj v_fisherman.hpp	-	-
+ok	header function: one unit with the class	00e7bc80	00e7bbe0 00e7bd40	register_scripts.obj v_fisherman.hpp	-	-
+ok	header function: one unit with the class	00e90970	00e908d0 00e90980	register_scripts.obj v_guildmaster.hpp	-	-
+ok	header function: one unit with the class	00e93e60	00e93d50 00e96e10	register_scripts.obj v_hauntedhouse.hpp	-	-
+ok	header function: one unit with the class	00e97050	00e96fb0 00e98430	register_scripts.obj v_herodolls.hpp	-	-
+ok	header function: one unit with the class	00e98610	00e96e30 00e98680	register_scripts.obj v_herodolls.hpp	-	-
+ok	header function: one unit with the class	00e9cf80	00e9cee0 00e9cfa0	register_scripts.obj v_introductiontotrophies.hpp	-	-
+ok	header function: one unit with the class	00ea5960	00ea34f0 00ea3690	register_scripts.obj v_losttrader.hpp	-	-
+ok	header function: one unit with the class	00ea7a30	00ea7990 00ea7a40	register_scripts.obj v_mazeresearch.hpp	-	-
+ok	header function: one unit with the class	00eb7a90	00eb79f0 00eb7ae0	register_scripts.obj v_mayorsinvitation.hpp	-	-
+ok	header function: one unit with the class	00ebcf20	00ebce80 00ebcf50	register_scripts.obj v_oracle.hpp	-	-
+ok	header function: one unit with the class	00ebe5e0	00ebe540 00ebe600	register_scripts.obj v_oracle.hpp	-	-
+ok	header function: one unit with the class	00ec1490	00ec13f0 00ec14c0	register_scripts.obj v_picnicareaafterwaspboss.hpp	-	-
+ok	header function: one unit with the class	00ec1580	00ec14e0 00ec15b0	register_scripts.obj v_picnicareaafterwaspboss.hpp	-	-
+ok	header function: one unit with the class	00ec1840	00ec17e0 00ec3c00	register_scripts.obj v_randompopulationsim.hpp	-	-
+ok	header function: one unit with the class	00ec1c10	00ec1b70 00ec2830	register_scripts.obj v_randompopulationsim.hpp	-	-
+refused	header function: one unit with the class	00ed39d0	00ed0e60 00ed39f0	- v_singingstones.hpp	-	R1 00ed39f0 has no PDB name (??1CV_SingingStonesScript@NScript@@UAE@XZ)
+ok	header function: one unit with the class	00ed4160	00ed40c0 00ed41b0	register_scripts.obj v_statuemaster.hpp	-	-
+ok	header function: one unit with the class	00ed4560	00ed44c0 00ed4580	register_scripts.obj v_statuemaster.hpp	-	-
+ok	header function: one unit with the class	00ed4810	00ed4770 00ed4870	register_scripts.obj v_statuemaster.hpp	-	-
+ok	header function: one unit with the class	00ed5300	00ed5260 00ed5320	register_scripts.obj v_swordinthestone.hpp	-	-
+ok	header function: one unit with the class	00edc370	00edc2d0 00edc430	register_scripts.obj v_templeoflight.hpp	-	-
+ok	header function: one unit with the class	00edf370		register_scripts.obj v_travellingheroes.hpp	-	-
+ok	header function: one unit with the class	00edf9d0	00edf910 00edf9e0	register_scripts.obj v_travellingheroes.hpp	-	-
+ok	header function: one unit with the class	00ee0120	00ee0060 00ee0130	register_scripts.obj v_travellingheroes.hpp	-	-
+ok	header function: one unit with the class	00ee0210	00ee0150 00ee0220	register_scripts.obj v_travellingheroes.hpp	-	-
+ok	header function: one unit with the class	00ee04a0	00ee03e0 00ee04b0	register_scripts.obj v_travellingheroes.hpp	-	-
+ok	header function: one unit with the class	00ee0590	00ee04d0 00ee05a0	register_scripts.obj v_travellingheroes.hpp	-	-
+ok	header function: one unit with the class	00ee0680	00ee05c0 00ee0690	register_scripts.obj v_travellingheroes.hpp	-	-
+ok	header function: one unit with the class	00ee09f0	00ee0930 00ee0a00	register_scripts.obj v_travellingheroes.hpp	-	-
+ok	header function: one unit with the class	00ee0c20	00ee0b60 00ee0c30	register_scripts.obj v_travellingheroes.hpp	-	-
+ok	header function: one unit with the class	00ee1bb0	00ee1af0 00ee1bc0	register_scripts.obj v_travellingheroes.hpp	-	-
+ok	header function: one unit with the class	00ee4d90	00ee4cf0 00ee4db0	register_scripts.obj v_tourguide.hpp	-	-
+ok	header function: one unit with the class	00ee73e0	00ee7340 00ee7410	register_scripts.obj v_trophydealer.hpp	-	-
+ok	header function: one unit with the class	00ee74d0	00ee7430 00ee7520	register_scripts.obj v_trophydealer.hpp	-	-
+ok	header function: one unit with the class	00ef10f0	00ef1050 00ef1110	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef11d0	00ef1130 00ef11f0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef12b0	00ef1210 00ef12d0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef1650	00ef15b0 00ef1670	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef1cf0	00ef1c50 00ef1d10	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef1dd0	00ef1d30 00ef1df0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef2110	00ef2070 00ef2130	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef2250	00ef21b0 00ef2270	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef25a0	00ef2500 00ef25c0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef28c0	00ef2820 00ef28e0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef29a0	00ef2900 00ef29c0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef2b60	00ef2ac0 00ef2b80	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef2fc0	00ef2f20 00ef2fe0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef31c0	00ef3120 00ef31e0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef3460	00ef33c0 00ef3480	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef3700	00ef3660 00ef3720	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef37e0	00ef3740 00ef3820	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef3a60	00ef39c0 00ef3a80	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef41d0	00ef4130 00ef41f0	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef42b0	00ef4210 00ef4300	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef4570	00ef44d0 00ef4590	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef4860	00ef47c0 00ef4880	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef4940	00ef48a0 00ef5040	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00ef4b00	00ef4a60 00ef4b20	register_scripts.obj jonathan_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00efa150	00efa0b0 00efa1f0	register_scripts.obj joss_script_test.hpp	-	-
+ok	header function: one unit with the class	00efab00	00efaa60 00efab20	register_scripts.obj joss_script_test.hpp	-	-
+ok	header function: one unit with the class	00efb320	00efb280 00efb340	register_scripts.obj danyal_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00efb880	00efb7e0 00efb8a0	register_scripts.obj danyal_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00efbde0	00efbd40 00efbe00	register_scripts.obj danyal_test_scripts.hpp	-	-
+ok	header function: one unit with the class	00efd720	00efd680 00efd9a0	register_scripts.obj marktestscripts.hpp	-	-
+ok	header function: one unit with the class	00efe6c0	00efe620 00efe6e0	register_scripts.obj bentestscripts.hpp	-	-
+ok	header function: one unit with the class	00efe890	00efe7f0 00efe8b0	register_scripts.obj bentestscripts.hpp	-	-
+ok	header function: one unit with the class	00efeb20	00efea80 00efeb40	register_scripts.obj bentestscripts.hpp	-	-
+ok	header function: one unit with the class	00eff490	00eff3f0 00eff4b0	register_scripts.obj tonytestscripts.hpp	-	-
+refused	header function: one unit with the class	00cfce90	00cfcdc0 00cfce60 00cfce70	register_scripts.obj q_awakeningtheoracle.hpp	-	R8 the unit has a copy that differs: ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z at 006e7bd0
+ok	header function: one unit with the class	00d90290	00d901b0 00d90250 00d90260 00d90270	register_scripts.obj q_hobbecave.hpp	-	-
+ok	header function: one unit with the class	00e16e00		register_scripts.obj q_whitebalverineknotholeglade.hpp	-	-
+ok	header function: one unit with the class	00e17320	00e17230 00e172d0 00e172e0 00e172f0 00e17300	register_scripts.obj q_whitebalverineknotholeglade.hpp	-	-
+left out	header function: shared inline form	00869020	0042b040 0057ff92 005850fd 005935c4 005b43a2 005b4a95 005b4eba 005b5be6 005e4430 00646dbd 00706040 00706b50 00846100 00846410 00868e50 00869020 008946e0 00894820 00894950 008da0f0	-	-	no unit holds all (4 of 20)
+left out	header function: shared inline form	007a6760	0077bd70 0077bec0 007a6760	-	-	no unit holds all (2 of 3)
+left out	header function: shared inline form	007d8e20	007d8570 007d8e20 007d9a80	-	-	no unit holds all (2 of 3)
+left out	header function: shared inline form	0054ef00	00542a30 00543530 00543910 0054ef00	-	-	no unit holds all (3 of 4)
+left out	header function: shared inline form	00d0ee40	00d0c2c0 00d0c360 00d0c370 00d0ee40	-	-	no unit holds all (3 of 4)
+left out	header function: shared inline form	00b087c0	00af8f00 00af8f80 00afcc30 00b05b80 00b087c0 00b1dc70 00b1f200 00b1fe80	-	-	no unit holds all (4 of 8)
+left out	header function: shared inline form	0066cf00	0066c560 0066cf00	-	-	needs another cure
+left out	header function: shared inline form	00772bb0	00772bb0 007767a0	-	-	needs another cure
+left out	header function: shared inline form	0077c4d0	006558ce 0077c4d0	-	-	needs another cure
+left out	header function: shared inline form	007d24f0	0046644c 007d24f0	-	-	needs another cure
+left out	header function: shared inline form	00a2f740	00a2eef0 00a2f740 00a32620	-	-	needs another cure
+left out	header function: shared inline form	00d01560	00d014c0 00d01560 00d01570	-	-	needs another cure
+left out	header function: shared inline form	00d07290	00d071f0 00d07290 00d072a0	-	-	needs another cure
+left out	header function: shared inline form	00d073e0	00d07340 00d073e0 00d073f0	-	-	needs another cure
+left out	header function: shared inline form	00d07dc0	00d07d20 00d07dc0 00d07e30	-	-	needs another cure
+left out	header function: shared inline form	00d08ef0	00d08e50 00d08ef0 00d08ff0	-	-	needs another cure
+left out	library: one unit for each original file	00cadb50	00cad400 00cad870 00cad8b0 00cad8f0 00cad930 00cad970 00cad9c0 00cada00 00cada40 00cada80 00cadae0 00cadb50	-	-	no unit holds all (2 of 12)
+left out	library: one unit for each original file	00c3ff90	00c3ff70 00c3ff90	-	-	no unit holds all (1 of 2)
+left out	library: one unit for each original file	00ca8610	00ca80c0 00ca8610	-	-	no unit holds all (1 of 2)
+left out	library: one unit for each original file	00c362f0	00c36270 00c362f0	-	-	no unit holds all (2 of 3)
+left out	library: one unit for each original file	00c6b490	00c6b240 00c6b490	-	-	no unit holds all (2 of 3)
+left out	library: one unit for each original file	00c36fb0	00c36d80 00c36fb0	-	-	no unit holds all (4 of 5)
+left out	library: one unit for each original file	00c37000	00c36da0 00c37000	-	-	no unit holds all (4 of 5)
+left out	library: one unit for each original file	00c5dd70	00c5da70 00c5dd70	-	-	no unit holds all (1 of 5)
+left out	library: one unit for each original file	00c4aeb0	00c4ac70 00c4aeb0	-	-	no unit holds all (2 of 6)
+left out	library: one unit for each original file	00caef60	00cad460 00cad4c0 00cad500 00cad540 00cad580 00cad5c0 00cad600 00cad640 00cad680 00cad6d0 00cad720 00cad790 00cad7d0 00cad810 00caef40 00caef50 00caef60 00caf090 00caf0e0 00caf120 00caf160	-	-	no unit holds all (7 of 21)
+left out	library: one unit for each original file	00c68a50	00c631e0 00c63270 00c632e0 00c63350 00c63480 00c63520 00c635c0 00c63810 00c63b20 00c63c80 00c63d20 00c63db0 00c63e50 00c63ef0 00c63f90 00c64020 00c640b0 00c64140 00c641d0 00c64260 00c642f0 00c64380 00c67a10 00c68a50 00c68d70	-	-	no unit holds all (24 of 25)
+left out	library: one unit for each original file	00c6bd00	00c6bbd0 00c6bc80 00c6bd00	-	-	no unit holds all (2 of 3)
+left out	library: one unit for each original file	00c6cc60	00c6caf0 00c6cb80 00c6cc10 00c6cc60	-	-	no unit holds all (1 of 4)
+left out	library: one unit for each original file	00caf230	00cacd90 00cace70 00caed50 00caf230	-	-	no unit holds all (2 of 7)
+left out	library: one unit for each original file	00c2d890	00c2d790 00c2d7d0 00c2d800 00c2d820 00c2d840 00c2d890 00c2d970	-	-	no unit holds all (4 of 7)
+left out	library: one unit for each original file	00c0c0c0	00c0c0c0 00c16750	-	-	needs another cure
+left out	library: one unit for each original file	00c25f40	00c25f00 00c25f40	-	-	needs another cure
+left out	library: one unit for each original file	00c2d420	00c2d2b0 00c2d420	-	-	needs another cure
+left out	library: one unit for each original file	00c42fb0	00c42c90 00c42fb0	-	-	needs another cure
+left out	library: one unit for each original file	00c75050	00c74ee0 00c75050	-	-	needs another cure
+left out	library: one unit for each original file	00c75470	00c75400 00c75470	-	-	needs another cure
+left out	library: one unit for each original file	00ca8b90	00ca7930 00ca8b90	-	-	needs another cure
+left out	library: one unit for each original file	00caafc0	00ca7b60 00caafc0	-	-	needs another cure
+left out	library: one unit for each original file	00caccb0	00cacbe0 00caccb0	-	-	needs another cure
+left out	library: one unit for each original file	00cb37a0	00cb21a0 00cb37a0	-	-	needs another cure
+left out	library: one unit for each original file	00c62530	00c62350 00c62370 00c62530	-	-	needs another cure
+left out	library: one unit for each original file	00c41fb0	00c418f0 00c41990 00c41a20 00c41a70 00c41bb0 00c41fb0	-	-	needs another cure
+left out	library: one unit for each original file	00c67c00	00c649c0 00c64a40 00c64a80 00c64b00 00c64b70 00c64d70 00c64e20 00c64e90 00c67c00	-	-	needs another cure
+left out	one unit (same original file)	005f1b10	005ede37 005ede93 005edfd9 005ee3b3 005ee99d 005eede2 005eeff2 005f1b10 005f694d 005f6a6f 005f6e40	-	-	no unit holds all (5 of 12)
+left out	one unit (same original file)	0040cec0	00406820 00406d90 004083e0 004084b0 00408500 00408550 004085a0 004093e0 00409b70 0040a7f0 0040bca0 0040c790 0040cec0	-	-	no unit holds all (3 of 14)
+left out	one unit (same original file)	0099dcb0	0099d470 0099dcb0	-	-	no unit holds all (1 of 2)
+left out	one unit (same original file)	00ac8540	00ac8170 00ac8540	-	-	no unit holds all (1 of 2)
+left out	one unit (same original file)	005d1f0c	005ce0e6 005d1f0c	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	0074ec50	0074e860 0074ec50	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	00652fa4	00646762 00652fa4	-	-	no unit holds all (4 of 5)
+left out	one unit (same original file)	00a9bbe0	00a9b930 00a9bbe0	-	-	no unit holds all (5 of 6)
+left out	one unit (same original file)	00438570	00438570 00439070 0043b570	-	-	no unit holds all (11 of 13)
+left out	one unit (same original file)	004a5e90	004a3200 004a34f0 004a5e90	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	004caa00	004c7a70 004ca390 004caa00	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	00573792	0056ed74 005729d8 00573792	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	00577ac0	0056ea9a 00577216 00577ac0	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	0060eeb0	005ff190 0060c900 0060eeb0	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	0064ca15	00643ca1 0064bfba 0064ca15	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	0064ed4f	00643d5d 0064d7a6 0064ed4f	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	0073b0d0	0073ae70 0073aea0 0073b0d0	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	007da520	007da230 007da400 007da520	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	008886e0	008873c0 008884d0 008886e0	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	00a187c0	00a17690 00a18760 00a187c0	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	00a577b0	00a56ff0 00a57030 00a577b0	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	00a593f0	00a58a60 00a58b50 00a593f0	-	-	no unit holds all (2 of 3)
+left out	one unit (same original file)	0094fbb0	0094fbb0 00951070 00952890	-	-	no unit holds all (3 of 5)
+left out	one unit (same original file)	006c6e80	006c5a80 006c6040 006c6e80	-	-	no unit holds all (4 of 6)
+left out	one unit (same original file)	009c53a0	009c37a0 009c3820 009c53a0	-	-	no unit holds all (4 of 6)
+left out	one unit (same original file)	006b3b80	006b2bd0 006b3950 006b3b80 006b3ff0	-	-	no unit holds all (3 of 4)
+left out	one unit (same original file)	00774c60	00773ee0 00774b40 00774c60 00774d20	-	-	no unit holds all (3 of 4)
+left out	one unit (same original file)	00989cb0	00989230 00989760 00989cb0 0098b930	-	-	no unit holds all (2 of 4)
+left out	one unit (same original file)	00a78800	00a75b60 00a773e0 00a77420 00a78800	-	-	no unit holds all (3 of 4)
+left out	one unit (same original file)	00b81640	00b806e0 00b812f0 00b814b0 00b81640	-	-	no unit holds all (2 of 4)
+left out	one unit (same original file)	0048e78e	0048de44 0048e062 0048e78e 0048fab6	-	-	no unit holds all (4 of 5)
+left out	one unit (same original file)	009faf70	009f9df0 009f9e00 009faf70 009fb750	-	-	no unit holds all (4 of 5)
+left out	one unit (same original file)	0049dfb0	0049d8c0 0049d8e0 0049d980 0049dfb0 0049e1d0	-	-	no unit holds all (3 of 5)
+left out	one unit (same original file)	0041a540	0041a4c0 0041a4f0 0041a540 0041a5b0 0041a600 0041a650	-	-	no unit holds all (3 of 6)
+left out	one unit (same original file)	006e94d0	006e8460 006e8810 006e8850 006e89b0 006e94d0 006f2c00 006f2de0	-	-	no unit holds all (4 of 7)
+left out	one unit (same original file)	00753e90	007517b0 00751a70 00751ad0 00753c70 00753e90 00754e70 008633b0	-	-	no unit holds all (5 of 7)
+left out	one unit (same original file)	008f2280	008f0660 008f0b20 008f0b80 008f0bd0 008f0eb0 008f10b0 008f1e30 008f2280	-	-	no unit holds all (4 of 8)
+left out	one unit (same original file)	00407fd0	004066b0 00407fd0	-	-	needs another cure
+left out	one unit (same original file)	00408040	004066f0 00408040	-	-	needs another cure
+left out	one unit (same original file)	004080b0	00406730 004080b0	-	-	needs another cure
+left out	one unit (same original file)	00435530	00434c90 00435530	-	-	needs another cure
+left out	one unit (same original file)	00489d40	00487dc0 00489d40	-	-	needs another cure
+left out	one unit (same original file)	00498490	00497b30 00498490	-	-	needs another cure
+left out	one unit (same original file)	0057dc22	0057daf5 0057dc22	-	-	needs another cure
+left out	one unit (same original file)	0057e2f1	0057a5dd 0057e2f1	-	-	needs another cure
+left out	one unit (same original file)	005b01fe	0059c0c6 005b01fe	-	-	needs another cure
+left out	one unit (same original file)	005d8ec0	005d8e20 005d8ec0	-	-	needs another cure
+left out	one unit (same original file)	005eca50	005e9bf0 005eca50	-	-	needs another cure
+left out	one unit (same original file)	005f4c8f	005f3f7b 005f4c8f	-	-	needs another cure
+left out	one unit (same original file)	005f64dd	005f4b30 005f64dd	-	-	needs another cure
+left out	one unit (same original file)	005f6793	005eed8c 005f6793	-	-	needs another cure
+left out	one unit (same original file)	00622a00	0061b610 00622a00	-	-	needs another cure
+left out	one unit (same original file)	006381a0	00638180 006381a0	-	-	needs another cure
+left out	one unit (same original file)	0063d960	0063d0a0 0063d960	-	-	needs another cure
+left out	one unit (same original file)	0063db30	0063d4a0 0063db30	-	-	needs another cure
+left out	one unit (same original file)	00648820	00643bfc 00648820	-	-	needs another cure
+left out	one unit (same original file)	00649e8b	00644f85 00649e8b	-	-	needs another cure
+left out	one unit (same original file)	0068e510	0068e3c0 0068e510	-	-	needs another cure
+left out	one unit (same original file)	006a1f80	006a1230 006a1f80	-	-	needs another cure
+left out	one unit (same original file)	006a6880	006a6840 006a6880	-	-	needs another cure
+left out	one unit (same original file)	006ad260	006ad220 006ad260	-	-	needs another cure
+left out	one unit (same original file)	006d1e30	006cec80 006d1e30	-	-	needs another cure
+left out	one unit (same original file)	006d5d30	006d5b50 006d5d30	-	-	needs another cure
+left out	one unit (same original file)	006e2ed0	006e2860 006e2ed0	-	-	needs another cure
+left out	one unit (same original file)	006fdd60	006fd4f0 006fdd60	-	-	needs another cure
+left out	one unit (same original file)	00701750	00700ae0 00701750	-	-	needs another cure
+left out	one unit (same original file)	00713700	00713630 00713700	-	-	needs another cure
+left out	one unit (same original file)	00715a70	00712340 00715a70	-	-	needs another cure
+left out	one unit (same original file)	0071c260	0071c1f0 0071c260	-	-	needs another cure
+left out	one unit (same original file)	00747c70	00747890 00747c70	-	-	needs another cure
+left out	one unit (same original file)	00768010	00765d50 00768010	-	-	needs another cure
+left out	one unit (same original file)	0077a890	0077a350 0077a890	-	-	needs another cure
+left out	one unit (same original file)	0078a690	00789a60 0078a690	-	-	needs another cure
+left out	one unit (same original file)	007a8700	007a6e20 007a8700	-	-	needs another cure
+left out	one unit (same original file)	007aac50	007a9870 007aac50	-	-	needs another cure
+left out	one unit (same original file)	007adaa0	007abb80 007adaa0	-	-	needs another cure
+left out	one unit (same original file)	007b8aa0	007b8530 007b8aa0	-	-	needs another cure
+left out	one unit (same original file)	007c75a0	007c7560 007c75a0	-	-	needs another cure
+left out	one unit (same original file)	007d3820	007d3560 007d3820	-	-	needs another cure
+left out	one unit (same original file)	00804020	008025d0 00804020	-	-	needs another cure
+left out	one unit (same original file)	0083d2e0	0083d190 0083d2e0	-	-	needs another cure
+left out	one unit (same original file)	00859ef0	00859ec0 00859ef0	-	-	needs another cure
+left out	one unit (same original file)	00860ad0	00860a50 00860ad0	-	-	needs another cure
+left out	one unit (same original file)	00861c90	008618b0 00861c90	-	-	needs another cure
+left out	one unit (same original file)	00878be0	00878a80 00878be0	-	-	needs another cure
+left out	one unit (same original file)	008af6e0	008af1e0 008af6e0	-	-	needs another cure
+left out	one unit (same original file)	008d7b20	008d7a90 008d7b20	-	-	needs another cure
+left out	one unit (same original file)	008ef200	008ee9b0 008ef200	-	-	needs another cure
+left out	one unit (same original file)	008ef520	008eebe0 008ef520	-	-	needs another cure
+left out	one unit (same original file)	008f70f0	008f6fc0 008f70f0	-	-	needs another cure
+left out	one unit (same original file)	00955620	009542b0 00955620	-	-	needs another cure
+left out	one unit (same original file)	00974770	00971b00 00974770	-	-	needs another cure
+left out	one unit (same original file)	0098f090	0098ec40 0098f090	-	-	needs another cure
+left out	one unit (same original file)	009947a0	00994520 009947a0	-	-	needs another cure
+left out	one unit (same original file)	00998570	009976d0 00998570	-	-	needs another cure
+left out	one unit (same original file)	0099d520	0099d4d0 0099d520	-	-	needs another cure
+left out	one unit (same original file)	009a0880	0099ef40 009a0880	-	-	needs another cure
+left out	one unit (same original file)	009ae7c0	009ada90 009ae7c0	-	-	needs another cure
+left out	one unit (same original file)	009bee40	009bedc0 009bee40	-	-	needs another cure
+left out	one unit (same original file)	009c4f20	009c42f0 009c4f20	-	-	needs another cure
+left out	one unit (same original file)	009c8890	009c8220 009c8890	-	-	needs another cure
+left out	one unit (same original file)	009fd660	009fd3a0 009fd660	-	-	needs another cure
+left out	one unit (same original file)	00a01c10	00a01c10 00a01c50	-	-	needs another cure
+left out	one unit (same original file)	00a15890	00a15140 00a15890	-	-	needs another cure
+left out	one unit (same original file)	00a39010	00a38550 00a39010	-	-	needs another cure
+left out	one unit (same original file)	00a567a0	00a56670 00a567a0	-	-	needs another cure
+left out	one unit (same original file)	00a5f150	00a5f150 00a5f250	-	-	needs another cure
+left out	one unit (same original file)	00a63480	00a63480 00a63580	-	-	needs another cure
+left out	one unit (same original file)	00a76c70	00a76c30 00a76c70	-	-	needs another cure
+left out	one unit (same original file)	00a7af60	00a762a0 00a7af60	-	-	needs another cure
+left out	one unit (same original file)	00ab1740	00ab15f0 00ab1740	-	-	needs another cure
+left out	one unit (same original file)	00ad9770	00ad8ca0 00ad9770	-	-	needs another cure
+left out	one unit (same original file)	00ad9980	00ad8c30 00ad9980	-	-	needs another cure
+left out	one unit (same original file)	00ae15d0	00ae1210 00ae15d0	-	-	needs another cure
+left out	one unit (same original file)	00b31160	00b30b50 00b31160	-	-	needs another cure
+left out	one unit (same original file)	00b47bc0	00b44e30 00b47bc0	-	-	needs another cure
+left out	one unit (same original file)	00b484b0	00b451d0 00b484b0	-	-	needs another cure
+left out	one unit (same original file)	00b52900	00b52870 00b52900	-	-	needs another cure
+left out	one unit (same original file)	00b62440	00b61aa0 00b62440	-	-	needs another cure
+left out	one unit (same original file)	00b69000	00b671e0 00b69000	-	-	needs another cure
+left out	one unit (same original file)	00b6dc40	00b6d480 00b6dc40	-	-	needs another cure
+left out	one unit (same original file)	00b81820	00b80b40 00b81820	-	-	needs another cure
+left out	one unit (same original file)	00be6880	00be66f0 00be6880	-	-	needs another cure
+left out	one unit (same original file)	00be95f0	00be9530 00be95f0	-	-	needs another cure
+left out	one unit (same original file)	005066e0	005066e0 0051cdf0	-	-	needs another cure
+left out	one unit (same original file)	006d7170	006d7170 006db7e0	-	-	needs another cure
+left out	one unit (same original file)	00771a90	00771360 00771a90	-	-	needs another cure
+left out	one unit (same original file)	00771f30	00771db0 00771f30	-	-	needs another cure
+left out	one unit (same original file)	007e3370	007e3020 007e3370	-	-	needs another cure
+left out	one unit (same original file)	00cb48a0	00cb38e0 00cb48a0	-	-	needs another cure
+left out	one unit (same original file)	004c7e90	004c7e50 004c7e70 004c7e90	-	-	needs another cure
+left out	one unit (same original file)	005248b0	00520330 005237f0 005248b0	-	-	needs another cure
+left out	one unit (same original file)	006c6990	006c5410 006c54c0 006c6990	-	-	needs another cure
+left out	one unit (same original file)	006d83b0	006d6660 006d66e0 006d83b0	-	-	needs another cure
+left out	one unit (same original file)	00745120	00744a00 00744a70 00745120	-	-	needs another cure
+left out	one unit (same original file)	007c7c40	007c7870 007c7890 007c7c40	-	-	needs another cure
+left out	one unit (same original file)	008b0ab0	008b0a60 008b0ab0 008b3430	-	-	needs another cure
+left out	one unit (same original file)	008b0b60	008b0650 008b0b10 008b0b60	-	-	needs another cure
+left out	one unit (same original file)	00967d40	00966ad0 009670a0 00967d40	-	-	needs another cure
+left out	one unit (same original file)	00a1e5c0	00a1a1a0 00a1a260 00a1e5c0	-	-	needs another cure
+left out	one unit (same original file)	00a3acc0	00a3a930 00a3abb0 00a3acc0	-	-	needs another cure
+left out	one unit (same original file)	00a8b990	00a892e0 00a8b6c0 00a8b990	-	-	needs another cure
+left out	one unit (same original file)	00b2d330	00b2aef0 00b2b180 00b2d330	-	-	needs another cure
+left out	one unit (same original file)	00b399a0	00b38e30 00b39900 00b399a0	-	-	needs another cure
+left out	one unit (same original file)	00b39fb0	00b38ed0 00b395e0 00b39fb0	-	-	needs another cure
+left out	one unit (same original file)	00b53f60	00b51ad0 00b52990 00b53f60	-	-	needs another cure
+left out	one unit (same original file)	00cbfb7d	00cbeb7e 00cbfaca 00cbfb7d	-	-	needs another cure
+left out	one unit (same original file)	00502e90	004ff750 00502b00 00502e90	-	-	needs another cure
+left out	one unit (same original file)	006c1250	006bf810 006bf920 006c1250	-	-	needs another cure
+left out	one unit (same original file)	00521cf0	0051e2f0 0051f0e0 00520d00 00521cf0	-	-	needs another cure
+left out	one unit (same original file)	00627be0	00626750 00627400 00627be0 00628000	-	-	needs another cure
+left out	one unit (same original file)	0084dc10	0084cdf0 0084d2f0 0084d910 0084dc10	-	-	needs another cure
+left out	one unit (same original file)	008eec70	008eea30 008eea80 008eeb40 008eec70	-	-	needs another cure
+left out	one unit (same original file)	009130d0	009122a0 00912840 00912ba0 009130d0	-	-	needs another cure
+left out	one unit (same original file)	00f3a890	00f3a270 00f3a5d0 00f3a710 00f3a890	-	-	needs another cure
+left out	one unit (same original file)	00f3e120	00f3bdd0 00f3c990 00f3d320 00f3e120 00f3e6b0	-	-	needs another cure
+left out	one unit (same original file)	00733cf0	00733090 007330a0 007332f0 00733620 00733cf0	-	-	needs another cure
+left out	one unit (same original file)	009c9170	009c7a40 009c7be0 009c7d00 009c8630 009c9070 009c9170	-	-	needs another cure
+left out	one unit for some, declaration for the others	0055c1f0	0055ba20 0055c1f0 0055c200	-	-	needs another cure
+left out	one unit for some, declaration for the others	0054ec70	0054ea00 0054ec50 0054ec60 0054ec70	-	-	needs another cure
+left out	one unit for some, declaration for the others	0055b830	0055b760 0055b830 0055b840 0055b850	-	-	needs another cure
+left out	one unit for some, declaration for the others	0053e950	0053e950 0053fc10 0053fc20 0053fc30	-	-	needs another cure
+left out	one unit for some, declaration for the others	0053ce97	0053b63e 0053ce87 0053ce8f 0053ce97 0053ceae 0053ced4 0053cfa6	-	-	needs another cure
+left out	origin not known	006f96c0	006f95a0 006f96c0 006faf80	-	-	no unit holds all (2 of 3)
+left out	origin not known	00521620	00521620 005269b0 005269f0 0052b030	-	-	no unit holds all (3 of 4)
+left out	origin not known	0042c77a	0042c43f 0042c4d6 0042c56c 0042c5b7 0042c602 0042c699 0042c6e4 0042c72f 0042c77a 0042c7c5 0042c810 0042c85c 0042c8a8 0042c8f4	-	-	needs another cure
+left out	origin not known	0041c7e0	0041c7e0 00ad01f0	-	-	needs another cure
+left out	origin not known	0042c64d	0042c521 0042c64d	-	-	needs another cure
+left out	origin not known	006e9d90	006e84e0 006e9d90	-	-	needs another cure
+left out	origin not known	007f3de0	007f3de0 0090ba20	-	-	needs another cure
+left out	origin not known	00b1d790	00b1d550 00b1d790	-	-	needs another cure
+left out	origin not known	00a10240	00a0fe80 00a10170 00a10240 00a102b0	-	-	needs another cure

@@ -1,6 +1,6 @@
 #!/bin/bash
 # run3.sh KIT : build, then 3d, 6b, 7b per unit, strict and the rest (after UI/run.sh)
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/keep/ED6/e.sh; K=$1; KD=$S/codex_review/kits/$K; L=$S/lanes/ED2; Q=$S/keep/ED6; T=$S/wt_ed2; export GATE_JOBS=$(tail -1 $S/landq.log | grep -q start && echo 1 || echo 2)
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; . $S/keep/ED6/e.sh; K=$1; KD=$S/codex_review/kits/$K; L=$S/lanes/ED2; Q=$S/keep/ED6; T=$S/wt_ed2; export GATE_JOBS=${ED6_JOBS:-$(tail -1 $S/landq.log | grep -q start && echo 1 || echo 2)}
 (unset ED6W W; nice -n 10 bash $Q/U3/build3.sh $K) > $L/build_$K.log 2>&1; tail -5 $L/build_$K.log | cut -c1-300
 grep -q '^build: .* 0 lines left' $L/build_$K.log || { echo "BUILD NOT CLEAN"; exit 1; }
 [ -n "$(ls $L/kit_$K/extra)" ] && cp $L/kit_$K/extra/* $KD/; mkdir -p $KD/logs; cd $T

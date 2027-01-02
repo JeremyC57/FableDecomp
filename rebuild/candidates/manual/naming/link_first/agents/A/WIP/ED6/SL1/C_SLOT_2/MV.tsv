@@ -1,0 +1,14 @@
+00d906d0	the class declares its own Init (0x00D90780, slot 2); its declared destructor, which has no address, is gone
+00d90770	the class declares its own Init (0x00D90780, slot 2); its declared destructor, which has no address, is gone
+00d90790	the class declares its own Init (0x00D90780, slot 2)
+00d90a50	the class declares its own Init (0x00D90B00, slot 2); its declared destructor, which has no address, is gone
+00d90af0	the class declares its own Init (0x00D90B00, slot 2); its declared destructor, which has no address, is gone
+00d90b10	the class declares its own Init (0x00D90B00, slot 2)
+00e02870	the class declares its own Init (0x00E02920, slot 2); its declared destructor, which has no address, is gone
+00e02930	the class declares its own Init (0x00E02920, slot 2)
+00ea7a60	the class declares its own Init (0x00EA7B10, slot 2); its declared destructor, which has no address, is gone
+00ea7b00	the class declares its own Init (0x00EA7B10, slot 2); its declared destructor, which has no address, is gone
+00ea7b20	the class declares its own Init (0x00EA7B10, slot 2)
+00ef3e20	the class declares its own Init (0x00EF3ED0, slot 2); its declared destructor, which has no address, is gone
+00ef3ec0	the class declares its own Init (0x00EF3ED0, slot 2); its declared destructor, which has no address, is gone
+00ef3ee0	the class declares its own Init (0x00EF3ED0, slot 2)

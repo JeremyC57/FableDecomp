@@ -1,0 +1,533 @@
+diff --git a/rebuild/include/engine/CGraphicInfo.h b/rebuild/include/engine/CGraphicInfo.h
+index 1c446dbf09..3bf7c2c2c0 100644
+--- a/rebuild/include/engine/CGraphicInfo.h
++++ b/rebuild/include/engine/CGraphicInfo.h
+@@ -146,6 +146,13 @@ public:
+     void InitialiseFramesAsSurfaceSections(CManagedTexture& managed_texture,signed char mipmap_level,CCountedPointer<CTexture>& texture,
+                                            bool alpha,bool boolean_alpha);   // 0x009FE780
+ #endif
++#ifdef FABLE_RETAIL_CGRAPHICINFO_ISVALID
++    // Opt-in (row 0x009FD910): FableWin.pdb ?IsValid@CGraphicInfo@@ABE_NXZ (private). Expanded in Fable.exe, where the body is read from: the word at +0x24, Index,
++    // compared with -1 at 0x009FD946 (the Index of an empty entry). The PDBs hold no record of a friend; the access is shown by that use in a member of CGraphicDataBank.
++private:
++    friend class CGraphicDataBank;
++    bool IsValid() const {return Index!=-1;}
++#endif
+ private:
+ #if defined(FABLE_RETAIL_CGRAPHICINFO_CONSTRUCT) || defined(FABLE_RETAIL_CGRAPHICINFOFRAME_FREE) || defined(FABLE_RETAIL_CGRAPHICINFO_SPRITE)
+     CGraphicDataBank::CGraphicHeader Header;
+diff --git a/rebuild/include/engine/CMeshDataBankEntry.h b/rebuild/include/engine/CMeshDataBankEntry.h
+index b9626f53c3..d99fcf70ff 100644
+--- a/rebuild/include/engine/CMeshDataBankEntry.h
++++ b/rebuild/include/engine/CMeshDataBankEntry.h
+@@ -16,6 +16,11 @@ class CMeshDataBankEntry {
+     // wf22 (row 0x00A24520): C3DMeshLODInfo::BuildMesh reads the owning entry's Bank (+4) and Index (+8) in place.
+     friend class C3DMeshLODInfo;
+ #endif
++#ifdef FABLE_RETAIL_CMESHDATABANKENTRY_BANK_FRIEND
++    // Opt-in (row 0x00A243B0). The PDBs hold no record of a friend; the access is shown by the call: CMeshDataBank::NotifyEntryUpdated calls slot 3 of the entry
++    // (Fable.exe 0x00A243DA, `call [edx+0Ch]`), which is Reset, and Reset is private in all three entry classes (Ego_r.pdb and FableWin.pdb, `EAEXXZ`).
++    friend class CMeshDataBank;
++#endif
+ public:
+ #ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+ // Retail opt-in (Codex pass19): original Ego_r/FableWin types and donor calls; native animation rows 00a24d70/00a26ad0. See NAMING_EVIDENCE.md.
+diff --git a/rebuild/include/engine/NAnimationEvents_CManager.h b/rebuild/include/engine/NAnimationEvents_CManager.h
+index a9c5555c19..68bffc9efc 100644
+--- a/rebuild/include/engine/NAnimationEvents_CManager.h
++++ b/rebuild/include/engine/NAnimationEvents_CManager.h
+@@ -23,6 +23,15 @@ class CMeshDataBank;
+ namespace NAnimationEvents {
+ class CManager {
+ public:
++#ifdef FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_CONSTRUCTOR
++    // Opt-in (row 0x006FAA90 InitialiseManagers, which has it inline twice): FableWin.pdb ??0CManager@NAnimationEvents@@QAE@ABVCMeshDataBank@@ABVCWideString@@_N@Z.
++    // Needs the full layout (FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29) and the virtual GetEvents (FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33).
++    CManager(const CMeshDataBank& bank, const CWideString& event_symbols_path, bool use_embedded_events)
++        : MeshDataBank(&bank), DifferentToSavedCopy(false), UseEmbeddedEvents(use_embedded_events)
++    {
++        EventSymbolMap.LoadFromFile(event_symbols_path);
++    }
++#endif
+ #ifdef FABLE_RETAIL_UPDATE_ACTION_ANIMATION_PASS29
+     bool AnimHasEvent(unsigned long,const CCharString&) const;
+     float GetEventTimeInSeconds(unsigned long,const CCharString&) const;
+diff --git a/rebuild/src/compiled/00/4c/stdRbtreeunsignedlongunsignedlongstdIdentityunsignedlongstdlessunsignedlongstdal_Merase_004cf810.cpp b/rebuild/src/compiled/00/4c/stdRbtreeunsignedlongunsignedlongstdIdentityunsignedlongstdlessunsignedlongstdal_Merase_004cf810.cpp
+index b75ffb7e95..a8ba81705e 100644
+--- a/rebuild/src/compiled/00/4c/stdRbtreeunsignedlongunsignedlongstdIdentityunsignedlongstdlessunsignedlongstdal_Merase_004cf810.cpp
++++ b/rebuild/src/compiled/00/4c/stdRbtreeunsignedlongunsignedlongstdIdentityunsignedlongstdlessunsignedlongstdal_Merase_004cf810.cpp
+@@ -8,7 +8,6 @@
+ // Model: STLport 4.6 stl/_tree.h + stl/_tree.c text in namespace std (speed TU); explicit instantiation emits the member as
+ //   its own COMDAT, as retail kept every used inline member (no /OPT:REF). Replaces the invented stand-in (was _unattributed::FreeTree_CTreeOwner_004cf810).
+ // Leaf: ?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z
+-// Leaf: ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@Z
+ extern "C" void* __cdecl malloc(unsigned int __size);   // 0x00BFEA0E
+ extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+ inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }
+diff --git a/rebuild/src/compiled/00/52/stdRbtreeEGameActionstdpairconstEGameActionstdpairC3DVectorlongstdSelect1ststdpa_Merase_00527910.cpp b/rebuild/src/compiled/00/52/stdRbtreeEGameActionstdpairconstEGameActionstdpairC3DVectorlongstdSelect1ststdpa_Merase_00527910.cpp
+index e62924ba19..92c125326e 100644
+--- a/rebuild/src/compiled/00/52/stdRbtreeEGameActionstdpairconstEGameActionstdpairC3DVectorlongstdSelect1ststdpa_Merase_00527910.cpp
++++ b/rebuild/src/compiled/00/52/stdRbtreeEGameActionstdpairconstEGameActionstdpairC3DVectorlongstdSelect1ststdpa_Merase_00527910.cpp
+@@ -11,7 +11,6 @@
+ //   its own COMDAT, as retail kept every used inline member (no /OPT:REF). Replaces the invented stand-in (was _unattributed::FreeTree_CTreeOwner_00527910).
+ // Leaf: ?_M_erase@?$_Rb_tree@W4EGameAction@@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@U?$less@W4EGameAction@@@3@V?$allocator@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@2@@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Leaf: ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@Z
+ extern "C" void* __cdecl malloc(unsigned int __size);   // 0x00BFEA0E
+ extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+ inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }
+diff --git a/rebuild/src/compiled/00/6f/NAnimationEvents_InitialiseManagers_006faa90.cpp b/rebuild/src/compiled/00/6f/NAnimationEvents_InitialiseManagers_006faa90.cpp
+index b59f6c7581..d96701d148 100644
+--- a/rebuild/src/compiled/00/6f/NAnimationEvents_InitialiseManagers_006faa90.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEvents_InitialiseManagers_006faa90.cpp
+@@ -14,60 +14,26 @@
+ // Shape: `GetXManager.Reset(new CManager(bank, GetDefDir() + L"...", flag))` twice with the constructor inlined; the two
+ //   string temporaries of each new-expression are destroyed under VC's conditional-temporary flag word (bits 1/2, 4/8).
+ // Lane note: wchar_t is not a built-in type in the lane's VC7.1 build, so the literal operand is `const unsigned short*`.
+-void* __cdecl operator new(unsigned int size);            // 0x00BFEA1A
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY              // only declared: Reset<NAnimationEvents::CManager> is 0x006FD460
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29                 // the layout behind EventSymbolMap
++#define FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33             // the virtual GetEvents, the only slot of table 0x01264974 (0x006F9BB0)
++#define FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_CONSTRUCTOR
++#define FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE        // PGameEventManager 0x013BABB4, PSoundEventManager 0x013BABBC
++#include "fable_string.h"
++#include "engine/NAnimationEvents_CManager.h"
+ 
+-class CWideString {                                       // 4 bytes
+-public:
+-    void* PStringData;                                    // +0x00
+-    ~CWideString();                                       // 0x0099B510
+-};
+-CWideString __fastcall operator+(const CWideString& left, const unsigned short* right);   // 0x0099BF30
++void* __cdecl operator new(unsigned int size);            // 0x00BFEA1A
+ 
+ namespace NResourceDirectoryNames {
+ CWideString __fastcall GetDefDir();                       // 0x0041A080
+ }
+ 
+-class CMeshDataBank;
+-
+-class CSymbolMap {
+-public:
+-    CSymbolMap();                                         // 0x009E5200
+-    bool LoadFromFile(const CWideString& fileName);       // 0x009E5C90
+-    unsigned char _body[0x24];
+-};
+-
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY   // only declared: Reset<NAnimationEvents::CManager> is 0x006FD460
+-#include "engine/CCountedPointer.h"
+-
+ namespace NAnimationEvents {
+-struct SExtraEventEntry;
+-struct CExtraEventMap {                                   // CVectorMap<unsigned long, CSmallVector<CEvent,32> > (16 bytes)
+-    SExtraEventEntry* First;                              // +0x00
+-    SExtraEventEntry* Last;                               // +0x04
+-    SExtraEventEntry* EndStorage;                         // +0x08
+-    unsigned char Compare;                                // +0x0c (empty comparator)
+-    bool Dirty;                                           // +0x0d
+-    CExtraEventMap() : First(0), Last(0), EndStorage(0), Dirty(false) {}
+-};
+-
+-class CManager {
+-public:
+-    CManager(const CMeshDataBank& bank, const CWideString& fileName, bool useEmbeddedEvents)
+-        : MeshBank(&bank), DifferentToSavedCopy(false), UseEmbeddedEvents(useEmbeddedEvents)
+-    {
+-        EventSymbolMap.LoadFromFile(fileName);
+-    }
+-    virtual ~CManager();                                  // vtable 0x01264974
+-    const CMeshDataBank* MeshBank;                        // +0x04
+-    CSymbolMap EventSymbolMap;                            // +0x08
+-    CExtraEventMap AnimToExtraEventsMap;                  // +0x2c
+-    bool DifferentToSavedCopy;                            // +0x3c
+-    bool UseEmbeddedEvents;                               // +0x3d
+-};
+-
+-extern CCountedPointer<CManager> PGameEventManager;        // 0x013BABB4 (Ego_r / FableWin dynamic initializer, Ego_d ?PGameEventManager@NAnimationEvents@@3V...)
+-extern CCountedPointer<CManager> PSoundEventManager;       // 0x013BABBC (Ego_r / FableWin dynamic initializer, Ego_d ?PSoundEventManager@NAnimationEvents@@3V...)
+-
+ void __fastcall InitialiseManagers(const CMeshDataBank& bank)
+ {
+     PGameEventManager.Reset(new CManager(bank, NResourceDirectoryNames::GetDefDir() + L"game_animation_events.h", true));
+diff --git a/rebuild/src/compiled/00/88/stdRbtreeNScreenEffectCScreenEffectPriorityStackCStackEntryNScreenEffectCScreenE_Merase_00882bc0.cpp b/rebuild/src/compiled/00/88/stdRbtreeNScreenEffectCScreenEffectPriorityStackCStackEntryNScreenEffectCScreenE_Merase_00882bc0.cpp
+index fd10f0cdd2..ed124aeaf8 100644
+--- a/rebuild/src/compiled/00/88/stdRbtreeNScreenEffectCScreenEffectPriorityStackCStackEntryNScreenEffectCScreenE_Merase_00882bc0.cpp
++++ b/rebuild/src/compiled/00/88/stdRbtreeNScreenEffectCScreenEffectPriorityStackCStackEntryNScreenEffectCScreenE_Merase_00882bc0.cpp
+@@ -8,7 +8,6 @@
+ // Model: STLport 4.6 stl/_tree.h + stl/_tree.c text in namespace std (speed TU); explicit instantiation emits the member as
+ //   its own COMDAT, as retail kept every used inline member (no /OPT:REF). Replaces the invented stand-in (was _unattributed::FreeTree_CTreeOwner_00882bc0).
+ // Leaf: ?_M_erase@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@AAEXPAU?$_Rb_tree_node@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@2@@Z
+-// Leaf: ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@Z
+ extern "C" void* __cdecl malloc(unsigned int __size);   // 0x00BFEA0E
+ extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+ inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_GetNearestWithDefName_0089a880.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_GetNearestWithDefName_0089a880.cpp
+index 025c924c66..324c1aa4d5 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_GetNearestWithDefName_0089a880.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_GetNearestWithDefName_0089a880.cpp
+@@ -1,6 +1,6 @@
+ // CGameScriptInterface::GetNearestWithDefName(const CScriptThing& from, const CCharString& defName) const -- of all things with the given def name, return the one nearest (2D) to `from` other than `from` itself (only when there are at least two), the first one when none qualifies, or an empty handle when there is none
+ // Shape: the "not the same thing" test is a named `CScriptThing* fromItem = from.PImp.Data;` INSIDE the distance-test block
+-// (`if (distance < nearestDistance) { ...; if (!thing.PImp.Data->IsSameThing(fromItem) && things.size() > 1) ... }`): VC then
++// (`if (distance < nearestDistance) { ...; if (!(thing == fromItem) && things.size() > 1) ... }`): VC then
+ // evaluates the whole `from` chain first (`mov ecx,[esp+38h] ; mov eax,[ecx+4]`) before loading the call's `this`
+ // (`mov ecx,[esp+28h]`), as retail. The one-expression `!(thing == from)` interleaves the two loads and rotates the scratch
+ // registers of the size() check after it; a named local before the `if` hoists the chain above the distance test.
+@@ -25,33 +25,14 @@ class CCharString { public: void* PStringData; };
+ #include "engine/C3DVector.h"
+ 
+ #include "engine/CCountedPointer.h"
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CScriptThing : public CBaseClass { public:                       // 12 bytes, vtable 0x01238C8C
+-protected:
+-    static C3DVector NullCoord;                        // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r.pdb; engine/CScriptThing.h)
+-public:
+-    CCountedPointer<CScriptThing> PImp;                  // +0x04 Data, +0x08 Info
+-    CScriptThing() { }
+-    CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+-    ~CScriptThing() { }
+-    virtual void v01() const; virtual void v02() const; virtual void v03() const; virtual void v04() const; virtual void v05() const;
+-    // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+-    virtual const C3DVector& GetPos() const { CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }   // slot 6 (+0x18)
+-    virtual void v07() const; virtual void v08() const; virtual void v09() const; virtual void v10() const; virtual void v11() const; virtual void v12() const;
+-    virtual void v13() const; virtual void v14() const; virtual void v15() const; virtual void v16() const; virtual void v17() const; virtual void v18() const;
+-    virtual void v19() const; virtual void v20() const; virtual void v21() const; virtual void v22() const; virtual void v23() const; virtual void v24() const;
+-    virtual void v25() const; virtual void v26() const; virtual void v27() const; virtual void v28() const; virtual void v29() const; virtual void v30() const;
+-    virtual void v31() const; virtual void v32() const; virtual void v33() const; virtual void v34() const; virtual void v35() const; virtual void v36() const;
+-    virtual void v37() const; virtual void v38() const; virtual void v39() const; virtual void v40() const; virtual void v41() const; virtual void v42() const;
+-    virtual void v43() const; virtual void v44() const; virtual void v45() const; virtual void v46() const; virtual void v47() const; virtual void v48() const;
+-    virtual void v49() const; virtual void v50() const; virtual void v51() const; virtual void v52() const; virtual void v53() const; virtual void v54() const;
+-    virtual void v55() const; virtual void v56() const; virtual void v57() const; virtual void v58() const; virtual void v59() const; virtual void v60() const;
+-    virtual void v61() const; virtual void v62() const; virtual void v63() const; virtual void v64() const; virtual void v65() const; virtual void v66() const;
+-    virtual void v67() const; virtual void v68() const; virtual void v69() const; virtual void v70() const; virtual void v71() const; virtual void v72() const;
+-    virtual void v73() const; virtual void v74() const; virtual void v75() const; virtual void v76() const; virtual void v77() const;
+-    virtual bool IsSameThing(const CScriptThing* other) const;   // slot 78 (+0x138), on the implementation objects
+-    bool operator==(const CScriptThing& other) const { return PImp.Data->IsSameThing(other.PImp.Data); }
+-};
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_EQUAL         // operator== (0x008AAE20) in place: the call of slot 78 IsEqualTo
++#include "engine/CScriptThing.h"
++inline CScriptThing::CScriptThing() { }
++inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
++inline CScriptThing::~CScriptThing() { }
++// NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
++inline const C3DVector& CScriptThing::GetPos() const { CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }
+ template <class T> FABLE_FORCEINLINE void _Destroy(T* first, T* last)
+ {
+     for (; first != last; ++first)
+@@ -81,7 +62,6 @@ using std::vector;
+ 
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+-#define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ 
+ CScriptThing CGameScriptInterface::GetNearestWithDefName(const CScriptThing& from, const CCharString& defName) const
+@@ -100,8 +80,8 @@ CScriptThing CGameScriptInterface::GetNearestWithDefName(const CScriptThing& fro
+         float dy = pos.Y - fromPos.Y;
+         float distance = dx * dx + dy * dy;
+         if (distance < nearestDistance) {
+-            CScriptThing* fromItem = from.PImp.Data;
+-            if (!thing.PImp.Data->IsSameThing(fromItem) && things.size() > 1) {
++            const CScriptThing& fromItem = from;
++            if (!(thing == fromItem) && things.size() > 1) {
+                 nearestDistance = (long)distance;
+                 nearest = it;
+             }
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_GetNearestWithScriptName_0089a510.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_GetNearestWithScriptName_0089a510.cpp
+index 697a4765dc..418856205e 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_GetNearestWithScriptName_0089a510.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_GetNearestWithScriptName_0089a510.cpp
+@@ -20,33 +20,14 @@ class CCharString { public: void* PStringData; };
+ #include "engine/C3DVector.h"
+ 
+ #include "engine/CCountedPointer.h"
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CScriptThing : public CBaseClass { public:                       // 12 bytes, vtable 0x01238C8C
+-protected:
+-    static C3DVector NullCoord;                        // 0x0143E8E0 ?NullCoord@CScriptThing@@1VC3DVector@@A (Ego_r.pdb; engine/CScriptThing.h)
+-public:
+-    CCountedPointer<CScriptThing> PImp;                  // +0x04 Data, +0x08 Info
+-    CScriptThing() { }
+-    CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+-    ~CScriptThing() { }
+-    virtual void v01() const; virtual void v02() const; virtual void v03() const; virtual void v04() const; virtual void v05() const;
+-    // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+-    virtual const C3DVector& GetPos() const { CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }   // slot 6 (+0x18)
+-    virtual void v07() const; virtual void v08() const; virtual void v09() const; virtual void v10() const; virtual void v11() const; virtual void v12() const;
+-    virtual void v13() const; virtual void v14() const; virtual void v15() const; virtual void v16() const; virtual void v17() const; virtual void v18() const;
+-    virtual void v19() const; virtual void v20() const; virtual void v21() const; virtual void v22() const; virtual void v23() const; virtual void v24() const;
+-    virtual void v25() const; virtual void v26() const; virtual void v27() const; virtual void v28() const; virtual void v29() const; virtual void v30() const;
+-    virtual void v31() const; virtual void v32() const; virtual void v33() const; virtual void v34() const; virtual void v35() const; virtual void v36() const;
+-    virtual void v37() const; virtual void v38() const; virtual void v39() const; virtual void v40() const; virtual void v41() const; virtual void v42() const;
+-    virtual void v43() const; virtual void v44() const; virtual void v45() const; virtual void v46() const; virtual void v47() const; virtual void v48() const;
+-    virtual void v49() const; virtual void v50() const; virtual void v51() const; virtual void v52() const; virtual void v53() const; virtual void v54() const;
+-    virtual void v55() const; virtual void v56() const; virtual void v57() const; virtual void v58() const; virtual void v59() const; virtual void v60() const;
+-    virtual void v61() const; virtual void v62() const; virtual void v63() const; virtual void v64() const; virtual void v65() const; virtual void v66() const;
+-    virtual void v67() const; virtual void v68() const; virtual void v69() const; virtual void v70() const; virtual void v71() const; virtual void v72() const;
+-    virtual void v73() const; virtual void v74() const; virtual void v75() const; virtual void v76() const; virtual void v77() const;
+-    virtual bool IsSameThing(const CScriptThing* other) const;   // slot 78 (+0x138), on the implementation objects
+-    bool operator==(const CScriptThing& other) const { return PImp.Data->IsSameThing(other.PImp.Data); }
+-};
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_EQUAL         // operator== (0x008AAE20) in place: the call of slot 78 IsEqualTo
++#include "engine/CScriptThing.h"
++inline CScriptThing::CScriptThing() { }
++inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
++inline CScriptThing::~CScriptThing() { }
++// NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
++inline const C3DVector& CScriptThing::GetPos() const { CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }
+ template <class T> FABLE_FORCEINLINE void _Destroy(T* first, T* last)
+ {
+     for (; first != last; ++first)
+@@ -76,7 +57,6 @@ using std::vector;
+ 
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+-#define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ 
+ CScriptThing CGameScriptInterface::GetNearestWithScriptName(const CScriptThing& from, const CCharString& scriptName) const
+@@ -89,8 +69,8 @@ CScriptThing CGameScriptInterface::GetNearestWithScriptName(const CScriptThing&
+     CScriptThing* nearest = things.begin();
+     for (CScriptThing* it = things.begin(); it != things.end(); ++it) {
+         CScriptThing thing = *it;
+-        CScriptThing* fromItem = from.PImp.Data;
+-        if (!thing.PImp.Data->IsSameThing(fromItem)) {
++        const CScriptThing& fromItem = from;
++        if (!(thing == fromItem)) {
+             const C3DVector& pos = thing.GetPos();
+             const C3DVector& fromPos = from.GetPos();
+             float dx = pos.X - fromPos.X;
+diff --git a/rebuild/src/compiled/00/8b/CCreatureActionTeleportOut_CCreatureActionTeleportOut_008bcfb0.cpp b/rebuild/src/compiled/00/8b/CCreatureActionTeleportOut_CCreatureActionTeleportOut_008bcfb0.cpp
+index 856d3b88f4..01638c60d8 100644
+--- a/rebuild/src/compiled/00/8b/CCreatureActionTeleportOut_CCreatureActionTeleportOut_008bcfb0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionTeleportOut_CCreatureActionTeleportOut_008bcfb0.cpp
+@@ -6,7 +6,6 @@
+ // Own vtable 0x0127E344 (rtti-vtables.tsv).
+ // Shape: `ret 10h`; as the three-argument overload 0x008BCF20 with the thing argument forwarded to the four-argument base constructor; TargetPos
+ // goes through C3DVector's memberwise copy constructor (fixed-offset stores; an implicit copy re-bases with `lea`).
+-// Leaf: ??0CCreatureAction_TeleportOut@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVC3DVector@@_N@Z
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // CCombatActionBase is 0x114 bytes in retail.
+diff --git a/rebuild/src/compiled/00/8d/CCreatureActionFireMissileWeapon_ResetCreatureUseProjectileWeaponState_008d58d0.cpp b/rebuild/src/compiled/00/8d/CCreatureActionFireMissileWeapon_ResetCreatureUseProjectileWeaponState_008d58d0.cpp
+index d65799b351..61e8c5e3b1 100644
+--- a/rebuild/src/compiled/00/8d/CCreatureActionFireMissileWeapon_ResetCreatureUseProjectileWeaponState_008d58d0.cpp
++++ b/rebuild/src/compiled/00/8d/CCreatureActionFireMissileWeapon_ResetCreatureUseProjectileWeaponState_008d58d0.cpp
+@@ -7,9 +7,6 @@
+ #define FABLE_RETAIL_CTCCARRYING_CARRYSLOT
+ #define FABLE_RETAIL_CTCANIMATINGOBJECT_PLAYANIMATION
+ #define FABLE_RETAIL_CTCANIMATINGOBJECT_PLAYANIMATION_NAME
+-// 008d5aa0 CCreatureAction_FireMissileWeapon::PerformAction
+-// Flags: /Gr
+-// Leaf: ?PerformAction@CCreatureAction_FireMissileWeapon@@UAEXXZ
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CCLASS
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0.cpp b/rebuild/src/compiled/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0.cpp
+index 8df4bc1238..a984a83c30 100644
+--- a/rebuild/src/compiled/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThingMethods_MsgIsPresentedWithItem_008d23c0.cpp
+@@ -14,13 +14,9 @@
+ //   0x008D2540 native thing and event models (retail CThing UsingComponents +0x20, component map +0x44, dead +0x91).
+ // Shape: the two event types are a switch with two identical case bodies, each returning (case 11 laid out first).
+ #include "fable_compiler.h"
+-#include "engine/CGameScriptThing.h"
+ #include "engine/CSpawnedFuncBase.h"
+-class CCharString { public:
+-    void* PStringData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ class CDefString { public:
+     long m_index;
+     CDefString(const CDefString& other) : m_index(other.m_index) { }
+@@ -77,7 +73,13 @@ struct CTCEntityEventsNative {
+ };
+ struct ScriptBaseNative { unsigned char Containers[0x2c]; CSpawnedFuncBase* PActiveThread; };
+ struct ActiveQuest { unsigned char State[8]; ScriptBaseNative* Script; };
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CGAMESCRIPTTHING
++#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS         // the overrides of table 0x012852CC; this one is slot 35
+ #include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "engine/C3DVector.h"
++#include "engine/CGameScriptThing.h"
+ template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CQuestManager
+     static CCountedPointer<T> PClass;                                // 0x013B89FC ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A (private static)
+ public:
+@@ -87,13 +89,9 @@ class CQuestManager { public: unsigned char State[0x88]; ActiveQuest* PQuestCurr
+ FABLE_FORCEINLINE long LastFrame(ActiveQuest* q) { return q && q->Script ? q->Script->PActiveThread->LastScriptFrame : 0; }
+ FABLE_FORCEINLINE long CurrentFrame(ActiveQuest* q) { return q && q->Script ? q->Script->PActiveThread->CurrentScriptFrame : 0; }
+ 
+-struct CGameScriptThingMethods : CGameScriptThing {
+-    bool MsgIsPresentedWithItem(CCharString& itemDefName) const;
+-};
+-
+-bool CGameScriptThingMethods::MsgIsPresentedWithItem(CCharString& itemDefName) const
++bool CGameScriptThing::MsgIsPresentedWithItem(CCharString& itemDefName) const
+ {
+-    const PointerView* p = reinterpret_cast<const PointerView*>(PThing);
++    const PointerView* p = reinterpret_cast<const PointerView*>(&PThing);
+     if (((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem()) && !(((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem())->LifeFlags & 1)) {
+         long last = LastFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
+         long current = CurrentFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
+diff --git a/rebuild/src/compiled/00/9f/CGraphicDataBank_NotifyEntryUpdated_009fd910.cpp b/rebuild/src/compiled/00/9f/CGraphicDataBank_NotifyEntryUpdated_009fd910.cpp
+index 0b8d27894b..3e5ec7c672 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicDataBank_NotifyEntryUpdated_009fd910.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicDataBank_NotifyEntryUpdated_009fd910.cpp
+@@ -3,35 +3,19 @@
+ // Callees: this bank's virtual slots 14 (+0x38: the entry) and 12 (+0x30: a, entry, data). Shape: the element count through the reciprocal multiply, the unsigned bounds
+ // test (`jae`), the entry address by `imul 2Ch`, `ret 0Ch`. Protected virtual (the mangled name).
+ // Leaf: ?NotifyEntryUpdated@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z
+-struct CArrayChar;
+-struct SEntry44_009fd910 {
+-    unsigned char _pad[0x24];
+-    long          m_slot;                          // +0x24 (-1 = none)
+-    unsigned char _pad28[4];
+-};
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CGRAPHICINFO_ISVALID
++#include "engine/CGraphicInfo.h"
+ 
+-struct CEntryVector_009fd910 {                     // the 44-byte entry vector (first, last)
+-    SEntry44_009fd910* m_pFirst;
+-    SEntry44_009fd910* m_pLast;
+-    unsigned long size() const { return m_pLast - m_pFirst; }
+-    SEntry44_009fd910& operator[](unsigned long i) { return m_pFirst[i]; }
+-};
+-
+-class CGraphicDataBank { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
+-    virtual void OnEntryUpdated(unsigned long a, unsigned long entry, const CArrayChar& data);   // slot 12 (+0x30)
+-    virtual void v013();
+-    virtual void OnEntrySlotUpdated(unsigned long entry);                                        // slot 14 (+0x38)
+-    unsigned char      _pad04[0x1dc];
+-    CEntryVector_009fd910 m_entries;               // +0x1e0
+-protected:
+-    virtual void NotifyEntryUpdated(unsigned long a, unsigned long entry, const CArrayChar& data);
+-};
+-
+-void CGraphicDataBank::NotifyEntryUpdated(unsigned long a, unsigned long entry, const CArrayChar& data)
++void CGraphicDataBank::NotifyEntryUpdated(unsigned long type, unsigned long index, const CArray<char>& data)
+ {
+-    if (entry < m_entries.size() && m_entries[entry].m_slot != -1)
+-        OnEntrySlotUpdated(entry);
+-    OnEntryUpdated(a, entry, data);
++    if (index < GraphicList.size() && GraphicList[index].IsValid())
++        NotifyEntryRemoved(index);
++    NotifyEntryAdded(type, index, data);
+ }
+diff --git a/rebuild/src/compiled/00/a2/CMeshDataBank_NotifyEntryUpdated_00a243b0.cpp b/rebuild/src/compiled/00/a2/CMeshDataBank_NotifyEntryUpdated_00a243b0.cpp
+index 70008fead1..3b005030aa 100644
+--- a/rebuild/src/compiled/00/a2/CMeshDataBank_NotifyEntryUpdated_00a243b0.cpp
++++ b/rebuild/src/compiled/00/a2/CMeshDataBank_NotifyEntryUpdated_00a243b0.cpp
+@@ -2,55 +2,33 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A243B0, length 96 bytes.
+ // Leaf: ?NotifyEntryUpdated@CMeshDataBank@@MAEXKKABV?$CArray@D@@@Z
+ // Shape: `this` in esi, the index in edi, the two arms each reload the other arguments and push them right to left, `ret 0Ch`.
+-struct CBankEntry_00a243b0 {
+-    virtual void v000();
+-    virtual void Release();                        // slot 1 (+0x04)
+-    virtual unsigned long Sizeof();                // slot 2 (+0x08)
+-    virtual void Reload();                         // slot 3 (+0x0c)
+-};
+-struct CRetailVector_00a243b0 {
+-    CBankEntry_00a243b0** m_first;
+-    CBankEntry_00a243b0** m_last;
+-    CBankEntry_00a243b0** m_end;
+-    unsigned long size() const { return m_last - m_first; }
+-};
+-struct CArray_char;
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_VT_CMESHDATABANK                  // every override with its access of both PDBs and its slot of table 0x0129CE94
++#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANKENTRY_BANK_FRIEND
++#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD            // CMeshDataBankEntry with Sizeof (slot 2) and Reset (slot 3)
++#include "fable_string.h"
++#include "engine/CMeshDataBank.h"
++#include "engine/CMeshDataBankEntry.h"
+ 
+-class CMeshDataBank { public:
+-    virtual void v000();
+-    virtual void v001();
+-    virtual void v002();
+-    virtual void v003();
+-    virtual void v004();
+-    virtual void v005();
+-    virtual void v006();
+-    virtual void v007();
+-    virtual void v008();
+-    virtual void v009();
+-    virtual void v010();
+-    virtual void v011();
+-    virtual void OnEntryMissing(unsigned long a, unsigned long index, const CArray_char& data);    // slot 12 (+0x30)
+-    virtual void v013();
+-    virtual void v014();
+-    virtual void v015();
+-    virtual void v016();
+-    virtual void v017();
+-    virtual void v018();
+-    virtual void v019();
+-    virtual void v020();
+-    virtual void OnEntryReloaded(unsigned long a, unsigned long index, const CArray_char& data);   // slot 21 (+0x54)
+-    unsigned char           _pad04[0x37c];
+-    CRetailVector_00a243b0  m_entries;             // +0x380
+-    virtual void NotifyEntryUpdated(unsigned long a, unsigned long index, const CArray_char& data);
+-};
+-
+-void CMeshDataBank::NotifyEntryUpdated(unsigned long a, unsigned long index, const CArray_char& data)
++void CMeshDataBank::NotifyEntryUpdated(unsigned long type, unsigned long index, const CArray<char>& data)
+ {
+-    CBankEntry_00a243b0* entry = index < m_entries.size() ? m_entries.m_first[index] : 0;
++    CMeshDataBankEntry* entry = index < MeshesAndAnimations.size() ? MeshesAndAnimations[index] : 0;
+     if (entry) {
+-        entry->Reload();
+-        OnEntryReloaded(a, index, data);
++        entry->Reset();
++        InitialiseEntry(type, index, data);
+     } else {
+-        OnEntryMissing(a, index, data);
++        NotifyEntryAdded(type, index, data);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a9/AddExclusiveObserver_AddExclusiveObserver_00a9d730.cpp b/rebuild/src/compiled/00/a9/AddExclusiveObserver_AddExclusiveObserver_00a9d730.cpp
+index d2445da67b..cc286224cf 100644
+--- a/rebuild/src/compiled/00/a9/AddExclusiveObserver_AddExclusiveObserver_00a9d730.cpp
++++ b/rebuild/src/compiled/00/a9/AddExclusiveObserver_AddExclusiveObserver_00a9d730.cpp
+@@ -5,7 +5,6 @@
+ class CMeshDataBank;
+ #define FABLE_RETAIL_C3DANIMATIONMANAGER_INITIALISE_ONE
+ #include "engine/C3DAnimationManager.h"
+-// Leaf: ?M@C3DAnimationManager@@QAEXK@Z
+ void C3DAnimationManager::Initialise(CMeshDataBank* mesh_bank)
+ {
+     MeshBank = mesh_bank;

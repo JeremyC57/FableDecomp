@@ -1,0 +1,7 @@
+fix: 0x009D4A40 has one source file, the landed CDefStringTable::SetTableFilename
+
+CDefStringTable_SetTablePath_009d4a40.cpp and its test gave the address a second, made-up name (CDefStringTableRecovered::SetTablePath). Only the bootstrap program used them. Both are gone;
+build_bootstrap.ps1, RUNNABLE.md, gfmain_calls.tsv and ARTIFACT_INDEX.tsv name the landed source and test. phase6_runtime_boundary.cpp reaches the landed function through the new
+phase6_definition_table_boundary.cpp, which is part of the bootstrap program only. The test of the row runs its object now.
+Checked: the changed files compile, and the phase 6 object linked with its callee leaves the same eight names open as before. The bootstrap program itself was not run.
+The unused class CDefStringTableRecovered stays in fable_definition_table.h until a kit changes that header.
