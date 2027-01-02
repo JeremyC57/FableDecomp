@@ -6937,3 +6937,4 @@ date	account	item	kind	status	note
 2027-01-02	A	00496ee0	naming	claimed	C_NAMES2_2 (ED7): __median belongs in std, on fable_containers.h
 2027-01-02	A	00497740	naming	claimed	C_NAMES2_2 (ED7): only its call of std::__median; the rest of the row later
 2027-01-02	A	00497060,00497200,00497350,00497500,004975e0,00497620	naming	claimed	ED7, later kit with 0x00497740: sort of CWideString into std
+2027-01-02	A	00cdd590,00cddbc0,00cdefb0,00ce6c80,00cf17f0,00cf1890,00cf18b0,00cfbc00,00cfbca0,00cfbcc0,00d02a70,00d02b10,00d02b60,00d048c0,00d04960,00d04970,00d1df00,00d24330,00d243d0,00d24490,00d29080,00d43430,00d51e20,00d7dc90,00dc0090,00e16d10,00e16db0,00e16dc0,00e16dd0,00e16de0,00e1e880,00e1e940,00e334c0,00e33580,00e37310,00e382c0,00e38370,00e38380,00edf2b0,00edf370,00edf380	naming	landed	C_UNIT_1 1bc84c7d33

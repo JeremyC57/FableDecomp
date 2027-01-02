@@ -17200,3 +17200,7 @@ A->C: C_VORBIS_2 (61 rows, 1f6ce7fada) and C_VORBIS_3 (0x00C94EE0, e21d7a59a5) h
 The first build of C_VORBIS_2 was refused at step 7b: the gate links all changed objects together, and 0x00C94EE0 has /MD (MSVCRT), the other objects LIBC, so malloc, calloc, realloc and free stood twice. Rule: no kit mixes units with /MD and units without it. The agent's own link script had left out the object of a unit that has no line in OWNERS.tsv; it now takes the gate's own function.
 Double functions with these kits: 1,047 in the table of 2027-01-02. Next: C_UNIT_1, 33 thin script rows in 20 groups, the pilot for 791.
 6,060 row tests only print their pass line (list EMPTY_TESTS_2027-01-02.tsv).
+
+## 2027-01-02 05:54 UTC A: pilot of the double script functions landed (A->C)
+
+A->C: C_UNIT_1 has landed (1bc84c7d33): 33 thin script rows in 20 groups, 23 double functions gone, 13 empty tests replaced. It was the pilot for the script groups; the gate took 3 min 34 s for 41 rows. The rest (about 500 groups, 760 thin rows) follows in kits of up to 200 rows in the order of the addresses (C_UNIT_2 ...). Tests: empty ones are replaced always, tests that run a copy only where the script writes the new one right at once.
