@@ -8881,3 +8881,5 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0043314a	007b5740	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	same	False
 0043314a	007b7d20	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	same	False
 0043314a	007e81b0	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	same	False
+0043314a	006773f0	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	same	False
+00452045	006773f0	??$Transfer@W4ETutorialCategory@@@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z	same	False
