@@ -2400,7 +2400,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0041cce4	00863110	??_GCAnimFilterBase@@UAEPAXI@Z	same	False
 0041cce4	008a8c60	??_GCAnimFilterBase@@UAEPAXI@Z	same	False
 0041cce4	008ac3f0	??_GCAnimFilterBase@@UAEPAXI@Z	same	False
-0041cce4	008ac4d0	??_GCAnimFilterBase@@UAEPAXI@Z	same	False
 0041cce4	008cc0b0	??_GCAnimFilterBase@@UAEPAXI@Z	same	False
 0041cce4	008cc180	??_GCAnimFilterBase@@UAEPAXI@Z	same	False
 0041cce4	008cc310	??_GCAnimFilterBase@@UAEPAXI@Z	same	False
@@ -7709,7 +7708,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 009a9860	009abdb0	??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V1@@std@@@2@@std@@QAEAAU01@XZ	same	True
 009aa2d0	009ab870	??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@std@@QAEAAU01@XZ	same	True
 009aa370	009abdb0	??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V1@@std@@@2@@std@@QAEAAU01@XZ	same	True
-009ac0f0	009ac7c0	??0?$map@VCCharString@@VCContainedBank@NBankFileManager@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@5@@std@@QAE@XZ	differs	False
+009ac0f0	009ac4d0	??0?$map@VCCharString@@VCContainedBank@NBankFileManager@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@5@@std@@QAE@XZ	differs	False
 009b6300	009b7ab0	?_M_insert_overflow@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@IAEXPAU?$pair@KK@2@ABU32@ABU__false_type@2@I_N@Z	differs	True
 009b6300	009ce050	?_M_insert_overflow@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@IAEXPAU?$pair@KK@2@ABU32@ABU__false_type@2@I_N@Z	same	True
 009b60d0	009b7930	?_M_insert_overflow@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@IAEXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@ABU32@ABU__false_type@2@I_N@Z	same	True
