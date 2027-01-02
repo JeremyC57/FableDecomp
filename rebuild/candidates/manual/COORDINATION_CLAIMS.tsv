@@ -6967,3 +6967,4 @@ date	account	item	kind	status	note
 2027-01-02	A	0041c090,0041c0e0,0041c150,0041c260,0041c700,009ff8d0,00b2d330,00b2efb0	naming	landed	C_NAMES2_4 e67e16089a
 2027-01-02	A	004cbbb0,01212ee0,01212eeb,01212ef3,01213050,01213690,01216318	naming	landed	C_CLEAN_3 89c6ab48f5
 2027-01-02	A	00bfeed8,00bfee7a	naming	claimed	ED7: two functions of msvcrt.lib ehvecdtr.obj, callers use the library names
+2027-01-02	A	00bfeed8,00bfee7a	naming	released	stay as they are: genuine source rows with a // Library: line (LIBRARY_SIGNATURES.md, decided 2027-01-01)
