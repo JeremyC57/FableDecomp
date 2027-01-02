@@ -8801,9 +8801,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0073e8f0	0096dd10	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z	not decided	False
 00751e80	00752e00	?GetTurningAngles@CTCLook@@AAE_NAAM0@Z	not decided	True
 007525c0	00752e00	?GetTurningAnglesAndCheckForTurningBody@CTCLook@@AAE_NAAM0@Z	not decided	True
-007688e0	00769980	??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z	not decided	False
-007688e0	0076a110	??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z	not decided	False
-007688e0	0076aff0	??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z	not decided	False
 00769040	0076a990	??0AttackParticleAndEndPoints@@QAE@ABU0@@Z	not decided	False
 0079a6e0	0079bdf0	??0CTCSummonSpell@@QAE@AAVCThing@@@Z	not decided	False
 007a0770	007a16f0	??1CLightningBeam@CTCWillLightning@@QAE@XZ	not decided	True
