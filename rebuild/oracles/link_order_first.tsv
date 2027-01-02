@@ -8868,3 +8868,16 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0041c090	009fe380	??1CGraphicFrame@@QAE@XZ	not decided	False
 0041c090	009fe780	??1CGraphicFrame@@QAE@XZ	not decided	False
 0041c090	00a69f70	??1CGraphicFrame@@QAE@XZ	not decided	False
+00431102	0074c5f0	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	same	False
+00431102	0077ce00	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	same	False
+00431102	007b1f10	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	same	False
+00431102	007d0a40	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	same	False
+00431061	0077ce00	??$Transfer@M@CPersistContext@@QAEXAAM@Z	same	False
+00431061	007b1f10	??$Transfer@M@CPersistContext@@QAEXAAM@Z	same	False
+00431061	007d0070	??$Transfer@M@CPersistContext@@QAEXAAM@Z	same	False
+00431061	007d0a40	??$Transfer@M@CPersistContext@@QAEXAAM@Z	same	False
+0043314a	006bc290	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	same	False
+0043314a	0077ce00	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	same	False
+0043314a	007b5740	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	same	False
+0043314a	007b7d20	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	same	False
+0043314a	007e81b0	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	same	False
