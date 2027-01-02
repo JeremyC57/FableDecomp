@@ -6914,3 +6914,4 @@ date	account	item	kind	status	note
 2027-01-02	A	006773f0	naming	claimed	C_USED_4B (ED7), after C_USED_4 has landed
 2027-01-02	A	00a7dad0	naming	claimed	C_SMALLVEC_1 (ED7): comment only
 2027-01-02	A	0040fef0,00450ba0,00452045,00676ad0,00676be0,006bc290,0074c5f0,0077ce00,007b1f10,007b5740,007b7d20,007d0070,007d0a40,007e81b0	naming	landed	C_USED_4 (ED7), 4b2fe0dba3
+2027-01-02	A	00c89be0	naming	claimed	C_VORBIS_1 (ED6): comment line with the flags of its unit
