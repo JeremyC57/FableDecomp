@@ -1,0 +1,14 @@
+0041c090,0041c260,009ff8d0,00b2d330,0041c0e0,0041c150,0041c700	?GetBank@CGraphicInfo@@ABEPAVCGraphicDataBank@@XZ	listed: unbooked, unreached
+0041c260	??C?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBEPAVCFrameData@CGraphicInfoFrame@@XZ	listed: unbooked, unreached
+0041c260,00b2d330	??C?$CIVCountedPointer@VCManagedTextureData@@@@QBEPAVCManagedTextureData@@XZ	listed: unbooked, unreached
+0041c260	?AddReference@CGraphicFrameData@@QAEXXZ	listed: unbooked, unreached
+0041c260	?Get@?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ	listed: unbooked, unreached
+0041c260,00b2d330	?GetCurrentFrame@CResourceBank@@QBEKXZ	listed: unbooked, unreached
+0041c260,00b2d330	?GetCurrentFrame@CResourceList@@QBEKXZ	listed: unbooked, unreached
+0041c260	?IsInitialised@CGraphicFrame@@QBE_NXZ	listed: unbooked, unreached
+0041c260	?IsNull@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBE_NXZ	listed: unbooked, unreached
+0041c260,00b2d330	?IsNull@?$CIVCountedPointer@VCManagedTextureData@@@@QBE_NXZ	listed: unbooked, unreached
+0041c260	?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ	listed: unbooked, unreached
+0041c260	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+0041c260	?Reset@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXPAVCFrameData@CGraphicInfoFrame@@@Z	listed: unbooked, unreached
+0041c260,00b2d330	?TouchTexture@CManagedTexture@@QAEXXZ	listed: unbooked, unreached

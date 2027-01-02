@@ -1,0 +1,8 @@
+??1CTexturePointer@@QAE@XZ
+??4?$CFrameDataPointer@VCFrameData@CGraphicInfoFrame@@@@QAEAAU0@PAVCFrameData@CGraphicInfoFrame@@@Z
+??B?$CFrameDataPointer@VCFrameData@CGraphicInfoFrame@@@@QBE_NXZ
+??C?$CFrameDataPointer@VCFrameData@CGraphicInfoFrame@@@@QBEPAVCFrameData@CGraphicInfoFrame@@XZ
+?DecRef@CFrameData@CGraphicInfoFrame@@QAEXXZ
+?DecRef@CGraphicFrameData@@QAEXXZ
+?Touch@CManagedTexture@@QAEXXZ
+?Touch@CResource@@QAEXXZ

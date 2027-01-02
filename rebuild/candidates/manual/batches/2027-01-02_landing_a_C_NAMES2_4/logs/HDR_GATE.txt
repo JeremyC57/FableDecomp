@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/b2/std_destroyaux_00b2efb0_test.cpp: new local class Block (no shared header)
+NOTE	rebuild/tests/00/b2/std_destroyaux_00b2efb0_test.cpp: new local class FrameData (no shared header)

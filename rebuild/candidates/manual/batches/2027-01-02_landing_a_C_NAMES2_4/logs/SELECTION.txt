@@ -1,0 +1,2 @@
+SELECTION_CHANGE 0041c260 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z
+SELECTION_CHANGE summary: 8 rows measured, 7 unchanged, 1 changed, 0 not measured

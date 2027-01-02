@@ -1,0 +1,6 @@
+??C?$CIVCountedPointer@VCManagedTextureData@@@@QBEPAVCManagedTextureData@@XZ
+?GetBank@CGraphicInfo@@ABEPAVCGraphicDataBank@@XZ
+?GetCurrentFrame@CResourceBank@@QBEKXZ
+?GetCurrentFrame@CResourceList@@QBEKXZ
+?IsNull@?$CIVCountedPointer@VCManagedTextureData@@@@QBE_NXZ
+?TouchTexture@CManagedTexture@@QAEXXZ

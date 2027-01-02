@@ -57,7 +57,7 @@ void* __cdecl operator new(unsigned int size) { if (size != 0x44) Log("size-wron
 #pragma comment(linker, "/alternatename:??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z=@StubMake@12")
 #pragma comment(linker, "/alternatename:?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z=@StubBegin@16")
 extern "C" bool __fastcall Function(InfoFrame* info, int, FrameData** frame, unsigned long level, unsigned long flags);
-#pragma comment(linker, "/alternatename:@Function@20=?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z")
+#pragma comment(linker, "/alternatename:@Function@20=?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z")
 static char g_want[400]; static void W(const char* text) { strcat(g_want, text); }
 static void Wn(const char* text, unsigned long a, unsigned long b) { char s[60]; sprintf(s, "%s%lu/%lu ", text, a, b); W(s); }
 struct State { int data, target, current, touched, file, forced, when, texture, resource, seen; };

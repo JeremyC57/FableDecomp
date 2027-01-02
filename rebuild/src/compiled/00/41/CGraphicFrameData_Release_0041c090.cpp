@@ -7,7 +7,7 @@
 //   flag byte +0x1A, is set; the counted texture at +8: count down on its block, at zero the block's destroy function (+4) on the object (+8, in ecx) and
 //   operator delete on the block), then operator delete 0x00BFE9BC on the frame data.
 // Unit: the inline functions of the frame that ui_sprite.obj has (FableWin.pdb), all without a caller in Fable.exe. Thin rows of this file: CGraphicFrame::operator= 0x0041C0E0,
-//   CGraphicFrame::ReleaseData 0x0041C150, CGraphicFrame::~CGraphicFrame 0x0041C700. CGraphicInfoFrame::GetFrame 0x0041C260 stands among them and has a file of its own.
+//   CGraphicFrame::ReleaseData 0x0041C150, CGraphicInfoFrame::GetFrame 0x0041C260, CGraphicFrame::~CGraphicFrame 0x0041C700.
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
@@ -21,6 +21,7 @@
 #define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
 #define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
 #define FABLE_RETAIL_CGRAPHICFRAME_RELEASEDATA
+#define FABLE_RETAIL_CGRAPHICINFO_GETBANK_PRIVATE
 #include "engine/CGraphicInfo.h"
 namespace {
 // Fidelity: scaffolding, not retail. Its use makes the compiler write the inline members; internal to this unit, never called.

@@ -8,6 +8,7 @@
 #include <cstring>
 #include <cstdlib>
 #include <cstdarg>
+#include <malloc.h>
 static int g_bad = 0;
 #define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
 struct Block { char* at; size_t size; bool live; };
@@ -43,7 +44,7 @@ void __fastcall Given(void* what) { Say("given %d", (int)((int*)what - g_texture
 static int Of(const Loading* d) { return (int)(d - g_load) % RANDOM_LAYERS; }
 extern "C" void __fastcall FrameEnd(void* self, int) { CHECK(self == g_bank); Say("frame end"); } extern "C" void __fastcall Wait(void* self, int) { CHECK(self == g_render); Say("wait"); }
 extern "C" Text* __fastcall Number(Text* to, long n) { char t[16]; std::sprintf(t, "%ld", n); return Put(to, t); } extern "C" Text* __fastcall PlusChars(Text* to, const Text* a, const char* b) { char t[64]; std::sprintf(t, "%s%s", a->Chars, b); return Put(to, t); } extern "C" Text* __fastcall Plus(Text* to, const Text* a, const Text* b) { return PlusChars(to, a, b->Chars); }
-extern "C" Text* __fastcall TextMake(Text* self, int, const char* s, long n) { CHECK(n == -1); return Put(self, s); } extern "C" void __fastcall TextGone(Text* self, int) { --g_texts; self->Chars = "gone"; }
+extern "C" Text* __fastcall TextMake(Text* self, int, const char* s, long n) { CHECK(n == -1); return Put(self, s); } extern "C" void __fastcall TextGone(Text* self, int) { CHECK(self->Chars >= g_chars[0] && self->Chars < g_chars[64]); --g_texts; self->Chars = "gone"; }
 extern "C" unsigned long __fastcall Find(void* self, int, const Text* name) { CHECK(self == g_manager.Bytes + 0x8C); Say("find %s", name->Chars); return g_find++ ? 4711 : g_entry; }
 struct Node { unsigned long a[4]; long Key[2]; Morph Value; }; static Node g_head, g_one; static Morph g_made; static bool Key(const long* key) { return key[0] == g_texture && key[1] == g_id; }
 extern "C" Node* __fastcall MapFind(Node** self, int, const long* key) { CHECK((void*)self == g_manager.Bytes + 0x9BC && Key(key)); Say("map find"); return g_node ? &g_one : &g_head; }
@@ -117,6 +118,8 @@ extern "C" bool __fastcall Row(void* self, int, void* cache, unsigned long level
 // what the object names beside, for other functions and copies in it; the row does not get there
 extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
 extern "C" unsigned long g_nothing[256]; unsigned long g_nothing[256];
+#pragma comment(linker, "/alternatename:?ListRemove@CResource@@AAEXXZ=_Never")
+#pragma comment(linker, "/alternatename:?ListInsert@CResource@@AAEXPAV1@0@Z=_Never")
 #pragma comment(linker, "/alternatename:?Set@CGraphicBankStateBlock@@MAEXPBVCBankStateBlock@@@Z=_Never")
 #pragma comment(linker, "/alternatename:?CreateCRC@CGraphicBankStateBlock@@UAEKXZ=_Never")
 #pragma comment(linker, "/alternatename:?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ=_Never")
@@ -142,9 +145,9 @@ static void Other() { CHECK(!"another slot"); } static long __stdcall DataGone()
 static int TopBit(long v) { int n = -1; while (v) { v >>= 1; ++n; } return n; }
 static void Set(unsigned long seed)                                                            // the state before the call, the same for the row and the test
 {
-    int i, k; g_random = seed * 977; NewHeap(); g_texts = g_char = g_find = g_said = 0; g_kept = 0; g_state = 0; g_layer_count = Any(RANDOM_LAYERS + 1); g_wide = 32 << Any(5); g_high = 32 << Any(5); g_wide += Any(2) * (g_wide / 4); g_max = 64 << Any(3); g_level = Any(2); { long w = g_wide >> g_level, h = g_high >> g_level; while (w > g_max || h > g_max) { w /= 2; h /= 2; } if (w < 32 || h < 32) { g_level = 0; g_high = g_wide = 512; } } g_header.Width = (unsigned short)g_wide; g_header.Height = (unsigned short)g_high; g_header.Alpha = Any(2) != 0; g_texture = Any(8); g_id = 30 + Any(9); g_entry = Any(2) * 55; g_bump = Any(2); g_node = Any(2) != 0; g_same = Any(3) == 0; g_keep = Any(2) != 0;
+    int i, k; g_random = seed * 977; NewHeap(); g_texts = g_char = g_find = g_said = 0; g_kept = 0; g_state = 0; g_layer_count = Any(RANDOM_LAYERS + 1); g_wide = 32 << Any(5); g_high = 32 << Any(5); g_wide += Any(2) * (g_wide / 4); if (g_wide > 32 && Any(3) == 0) --g_wide; if (g_high > 32 && Any(3) == 0) --g_high; g_max = 64 << Any(3); g_level = Any(2); { long w = g_wide >> g_level, h = g_high >> g_level; while (w > g_max || h > g_max) { w /= 2; h /= 2; } if (w < 32 || h < 32) { g_level = 0; g_high = g_wide = 512; } } g_header.Width = (unsigned short)g_wide; g_header.Height = (unsigned short)g_high; g_header.Alpha = Any(2) != 0; g_texture = Any(8); g_id = 30 + Any(9); g_entry = Any(2) * 55; g_bump = Any(2); g_node = Any(2) != 0; g_same = Any(3) == 0; g_keep = Any(2) != 0;
     std::memset(&g_manager, 0x5A, sizeof(g_manager)); std::memset(&g_cache, 0x5A, sizeof(g_cache)); static Frame original; original.Info = &g_header; original.Data = 0; for (i = 0; i < 8; ++i) *(void**)(g_infos + i * 0x2C + 0x28) = i == g_texture ? (void*)&original : 0; *(void**)(g_resources + 0x954) = g_bank; *(void**)(g_bank + 0x1E0) = g_infos; *(void**)(g_bank + 0x1E4) = g_infos + sizeof(g_infos); std::memset(g_render, 0, sizeof(g_render)); std::memset(Shaders, 0, sizeof(Shaders)); Shaders[0x1E8] = 1;
-    static Blend blends[RANDOM_LAYERS]; g_cache.Now.Texture = g_texture; g_cache.Now.Id = g_id; g_cache.Now.Layers.first = blends; g_cache.Now.Layers.last = g_cache.Now.Layers.end = blends + g_layer_count; *(Node**)(g_manager.Bytes + 0x9BC) = &g_head; *(float*)(g_manager.Bytes + 0x9C8) = 0.125f; *(long*)(g_manager.Bytes + 0x10C8) = g_max;
+    static Blend blends[RANDOM_LAYERS + 2]; g_cache.Now.Texture = g_texture; g_cache.Now.Id = g_id; g_cache.Now.Layers.first = blends; g_cache.Now.Layers.last = blends + g_layer_count; g_cache.Now.Layers.end = blends + RANDOM_LAYERS + 2; *(Node**)(g_manager.Bytes + 0x9BC) = &g_head; *(float*)(g_manager.Bytes + 0x9C8) = 0.125f; *(long*)(g_manager.Bytes + 0x10C8) = g_max;
     for (i = 0; i < 2; ++i) for (k = 0; k < 16; ++k) { ((long*)(g_manager.Bytes + 0xFC0 + 0x80 * i))[2 * k] = 1000 + 100 * i + k; ((long*)(g_manager.Bytes + 0xFC0 + 0x80 * i))[2 * k + 1] = 2000 + 100 * i + k; } std::memset(&g_made, 0, sizeof(g_made));
     for (i = 0; i < g_layer_count; ++i) {
         Layer& l = g_layers[i]; l.Has = Any(4) != 0; l.HasNow = Any(4) != 0; l.Busy = Any(6) == 0; l.GoesOn = Any(3) == 0; l.Forced = Any(9) != 0; l.Refs = Any(3) != 0; l.Level = Any(4); l.After = Any(12) ? 0 : 3; l.Flag = Any(2) != 0; l.Counted = Any(2) != 0; blends[i].Texture = 100 + i; blends[i].Type = 1 + Any(4); blends[i].Colour = 0xFF000000 + Any(30000); blends[i].Shine = 7; g_frames[i].Info = 0; g_frames[i].Data = l.Has ? &g_load[i] : 0;
@@ -172,7 +175,7 @@ static bool Told()
 int main()
 {
     unsigned long seed; int good = 0; static unsigned char cache[sizeof(g_cache)], made[sizeof(g_made)], manager[sizeof(g_manager)]; for (seed = 1; seed <= 4000 && g_bad == 0; ++seed) {
-        g_log = g_logs[0]; Set(seed); std::memcpy(manager, &g_manager, sizeof(manager)); bool a = Row(&g_manager, 0, &g_cache, g_level, g_bump != 0); if (g_kept) { CHECK(g_kept->Refs == 1); free(g_kept->What); free(g_kept); } int live = Live(); CHECK(g_texts == 0 && g_wrong == 0 && std::memcmp(manager, &g_manager, sizeof(manager)) == 0); std::memcpy(cache, &g_cache, sizeof(cache)); std::memcpy(made, &g_made, sizeof(made));
+        g_log = g_logs[0]; Set(seed); std::memcpy(manager, &g_manager, sizeof(manager)); char* stack = (char*)_alloca(16); bool a = Row(&g_manager, 0, &g_cache, g_level, g_bump != 0); CHECK(stack - (char*)_alloca(16) == 16); if (g_kept) { CHECK(g_kept->Refs == 1); free(g_kept->What); free(g_kept); } int live = Live(); CHECK(g_texts == 0 && g_wrong == 0 && std::memcmp(manager, &g_manager, sizeof(manager)) == 0); std::memcpy(cache, &g_cache, sizeof(cache)); std::memcpy(made, &g_made, sizeof(made));
         g_log = g_logs[1]; Set(seed); bool b = Told(); good += b; CHECK(a == b && live == Live() && std::memcmp(cache, &g_cache, sizeof(cache)) == 0 && std::memcmp(made, &g_made, sizeof(made)) == 0); if (std::strcmp(g_logs[0], g_logs[1]) != 0) { std::printf("seed %lu\n%s---\n%s", seed, g_logs[0], g_logs[1]); ++g_bad; }
     }
     CHECK(good > 500); if (g_bad) { std::printf("FAIL\n"); return 1; }

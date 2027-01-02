@@ -243,7 +243,7 @@ address	symbol	status	leaf_given
 0041bf60	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@6@Z	MATCH	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@6@Z
 0041c0e0	??4CGraphicFrame@@QAEABV0@ABV0@@Z	RELOCATION_MATCH	??4CGraphicFrame@@QAEABV0@ABV0@@Z
 0041c150	?ReleaseData@CGraphicFrame@@AAEXXZ	RELOCATION_MATCH	?ReleaseData@CGraphicFrame@@AAEXXZ
-0041c260	?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z	RELOCATION_MATCH	?GetFrame@CGraphicInfoFrame@@
+0041c260	?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z	RELOCATION_MATCH	?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z
 0041c500	??_GCEnginePrimitiveHandle@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
 0041c5c0	?HasState@CChangingStateComponent@NUISystem@@UAE_NK@Z	MATCH	HasState
 0041c5e0	?ChangedStateLastUpdate@CChangingStateComponent@NUISystem@@UAE_NXZ	MATCH	?ChangedStateLastUpdate@CChangingStateComponent@NUISystem@@UAE_NXZ

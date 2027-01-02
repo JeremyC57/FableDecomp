@@ -15,6 +15,7 @@
 #define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
 #define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
 #define FABLE_RETAIL_CGRAPHICINFO_GETFRAME
+#define FABLE_RETAIL_CGRAPHICINFO_GETBANK_PRIVATE
 #include "engine/CGraphicInfo.h"
 bool CGraphicInfo::GetFrame(CGraphicFrame& frame, unsigned long frame_index, unsigned long mipmap_level, unsigned long flags) const
 {

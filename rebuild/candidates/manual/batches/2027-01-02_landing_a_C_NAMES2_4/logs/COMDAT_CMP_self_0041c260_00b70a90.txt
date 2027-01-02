@@ -1,0 +1,22 @@
+selection	2	2	same
+size	567	567	same
+value	0	0	same
+bytes	b2a7e2c4b3026110e4735eeaee0ac0fabcd9d2ef	b2a7e2c4b3026110e4735eeaee0ac0fabcd9d2ef	same
+relocs	16	16	same
+  reloc	+6d	type 20	?ListRemove@CResource@@AAEXXZ
+  reloc	+7f	type 20	?ListInsert@CResource@@AAEXPAV1@0@Z
+  reloc	+a9	type 20	?ListRemove@CResource@@AAEXXZ
+  reloc	+bb	type 20	?ListInsert@CResource@@AAEXPAV1@0@Z
+  reloc	+ea	type 20	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z
+  reloc	+10c	type 20	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z
+  reloc	+130	type 20	?Uninitialise@CGraphicFrameData@@QAEXXZ
+  reloc	+14f	type 20	??3@YAXPAX@Z
+  reloc	+15e	type 20	??3@YAXPAX@Z
+  reloc	+17d	type 20	??2@YAPAXI@Z
+  reloc	+18c	type 20	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
+  reloc	+1b6	type 20	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z
+  reloc	+1c3	type 20	?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z
+  reloc	+1e5	type 20	?Uninitialise@CGraphicFrameData@@QAEXXZ
+  reloc	+204	type 20	??3@YAXPAX@Z
+  reloc	+213	type 20	??3@YAXPAX@Z
+IDENTICAL

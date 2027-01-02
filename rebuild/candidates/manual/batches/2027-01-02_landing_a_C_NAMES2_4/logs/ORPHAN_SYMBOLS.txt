@@ -1,0 +1,1 @@
+?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z	0041c260

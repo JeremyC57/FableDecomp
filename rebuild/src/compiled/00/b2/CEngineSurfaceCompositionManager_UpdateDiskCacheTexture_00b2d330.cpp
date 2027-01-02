@@ -2,7 +2,7 @@
 // Leaf: ?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z
 // Inline-budget: five FABLE_FORCEINLINE Lionhead header helpers (owner 2026-11-01 rule: FableWin.pdb-only names whose retail
 //   out-of-line copies have no caller), measured with the c2 inline trace (tools/inl.sh, default threshold 74): GFGetTopBit
-//   (FABLE_RETAIL_GFGETTOPBIT_FORCEINLINE; variable sites c1 120, score 125 at f 0.75), CGraphicInfoFrame::GetFrame (c1 188, score 142 at
+//   (FABLE_RETAIL_GFGETTOPBIT_FORCEINLINE; c1 120, score 125 at f 0.75), CGraphicInfoFrame::GetFrame (c1 188, score 142 at
 //   f 3.75; retail expands it at 0x00B2D6DB..0x00B2D8A9), CGraphicFrameData::Release (c1 75, score 85 at f 0.5) and CGraphicFrame::operator=
 //   (c1 101, score 115..127 at f 0.35..0.5). FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE (the destructor): vector<CGraphicFrame>(size_t) 0x00B2EC80 destroys
 //   its null temporary without a call (plain: UnInitialise is called, 115 bytes for 93) and ??_G 0x00B2ED60 expands it; this row's bytes do not change. With the first four forced the remaining decisions match retail (??_GCGraphicFrameData score 60, r=1).
@@ -31,13 +31,24 @@
 //   std::__destroy_aux<CGraphicFrame*> 0x00B2EFB0 (fastcall), free 0x00BFEA14.
 // Inline (expanded): GetCurrentMorph, GetGraphicBank, PeekGraphic, PeekInfoFrame, the map find / end / iterator compare, the
 //   CGraphicBankStateBlock constructor chain and its GetDefault virtual call (slot 1), CCountedPointer copy / release, IsAlpha,
-//   GetGPUScratchBufferTextureManager, GFGetTopBit x4 (the constant GFGetTopBit(32) sites fold), GetFrame / operator= / UnInitialise /
-//   Release (with ??_GCGraphicFrameData), GetCurrentLoadedMipmapLevel, the CArray<CGraphicFrame> destructor.
-// Shape: (1) texture_index / morph_id are named before the key pair and the name string: retail loads both once (0x00B2D397), stores
-//   the key (0x00B2D3A0) and passes them to the two GFIntToCharString calls from registers (edx, then `mov edx,esi` at 0x00B2D3B3);
-//   (2) the handle pair is copied out of the alpha / opaque table by one ternary on the pair address (0x00B2D646..0x00B2D672) and its
-//   second member named for StartTextureUse / EndTextureUse; (3) the layer loop goes through `morph` (the reference held from the top,
-//   kept at [esp+18h]) while the RenderToTexture call and the map store re-read surface_cache.GetCurrentMorph().
+//   GetGPUScratchBufferTextureManager, GFGetTopBit x2, CGraphicInfoFrame::GetFrame (the same body as 0x0041C260), CGraphicFrame::operator= and ~CGraphicFrame,
+//   CGraphicFrameData::Release, GetCurrentLoadedMipmapLevel, the CArray<CGraphicFrame> destructor.
+// Shape: written after the debug build. FableWin.pdb has the lines of the function (engine_surface_composition_manager.cpp, 512 to 612) and its locals, and the code of FableWin.exe 0x02D89BC0 shows
+//   each step: `sub eax,5` behind both calls of GFGetTopBit, the cache's own morph for IsNearlyIdentical and for the map, `morph` for the rest. The debug messages are not in Fable.exe.
+//   Two named locals are not in the debug build, and other bytes come out without them: texture_index (Fable.exe loads it once, 0x00B2D397, for the key and the name) and bank_index.
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
+#define FABLE_RETAIL_CGRAPHICINFO_SPRITE
+#define FABLE_RETAIL_CGRAPHICINFO_PASS22_SPRITE
+#define FABLE_RETAIL_CGRAPHICINFOFRAME_CURRENTLOADEDMIPMAP
+#define FABLE_RETAIL_CGRAPHICDATABANK_PEEKGRAPHIC
+#define FABLE_RETAIL_PRELOAD_COMPLETED_BANK_PASS29
+#define FABLE_RETAIL_CGRAPHICINFO_GETBANK_PRIVATE
+#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
 #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
 #define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_MEMBERS
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
@@ -176,52 +187,54 @@ void CEngineSurfaceCompositionManager::RenderToTexture(CTexture& texture, const 
     scratch.EndTextureUse(scratch_texture);
 }
 
-bool CEngineSurfaceCompositionManager::UpdateDiskCacheTexture(CCompositeSurfaceCache& surface_cache, unsigned long mipmap_level, bool is_bump)
+bool CEngineSurfaceCompositionManager::UpdateDiskCacheTexture(CCompositeSurfaceCache& cache, unsigned long mipmap_level, bool is_bump)
 {
-    const CEngineTextureMorph& morph = surface_cache.GetCurrentMorph();
-    const CGraphicInfoFrame* info_frame = NEngineInternal::GPResourceManager->GetGraphicBank((EGraphicBankNo)0)
-        ->PeekGraphic(morph.OriginalTextureIndex)->PeekInfoFrame(0);
-    NEngineInternal::GPResourceManager->GetGraphicBank((EGraphicBankNo)0)->FrameEnd();
+    const CEngineTextureMorph& morph = cache.GetCurrentMorph();
+    CGraphicDataBank* graphic_bank = NEngineInternal::GPResourceManager->GetGraphicBank((EGraphicBankNo)0);
+    const CGraphicInfoFrame* base_graphic_info = graphic_bank->PeekGraphic(morph.OriginalTextureIndex)->PeekInfoFrame(0);
+    graphic_bank->FrameEnd();
     NEngineInternal::GPRenderManager->WaitWhileGPUIsBusy();
     long texture_index = morph.OriginalTextureIndex;
-    long morph_id = morph.MorphID;
-    std::pair<long, long> key(texture_index, morph_id);
-    CCharString name = GFIntToCharString(texture_index) + "-" + GFIntToCharString(morph_id);
-    unsigned long bank_index = IntermediateBankFile.FindIndexBySymbol(name);
-    surface_cache.BankFileIndex = bank_index;
-    std::map<std::pair<long, long>, CEngineTextureMorph>::iterator it = GeneratedMorphs.find(key);
-    if (it != GeneratedMorphs.end() && IsNearlyIdentical(morph, it->second, DiskCacheTolerance))
+    std::pair<long, long> key(texture_index, morph.MorphID);
+    CCharString symbol = GFIntToCharString(texture_index) + "-" + GFIntToCharString(key.second);
+    unsigned long bank_index = IntermediateBankFile.FindIndexBySymbol(symbol);
+    cache.BankFileIndex = bank_index;
+    std::map<std::pair<long, long>, CEngineTextureMorph>::iterator found_morph = GeneratedMorphs.find(key);
+    if (found_morph != GeneratedMorphs.end() && IsNearlyIdentical(cache.GetCurrentMorph(), found_morph->second, DiskCacheTolerance))
         return false;
-    if (!bank_index) {
+    if (bank_index == 0) {
         CCountedPointer<CGraphicBankStateBlock> state_block(new CGraphicBankStateBlock);
         state_block->GetDefault(*state_block);
-        IntermediateBankFile.AddEntry(name, 0, "", state_block);
-        surface_cache.BankFileIndex = IntermediateBankFile.FindIndexBySymbol(name);
+        IntermediateBankFile.AddEntry(symbol, 0, "", state_block);
+        cache.BankFileIndex = IntermediateBankFile.FindIndexBySymbol(symbol);
     }
     C2DExtentsI dimensions;
-    GetDimensionsAndAdjustMipmapLevel(dimensions, info_frame, mipmap_level);
-    bool alpha = info_frame->IsAlpha() && !is_bump;
-    CGPUScratchBufferTextureManager& scratch = NEngineInternal::GPResourceManager->GetGPUScratchBufferTextureManager();
-    unsigned long x = GFGetTopBit(dimensions.X) - GFGetTopBit(32);
-    unsigned long y = GFGetTopBit(dimensions.Y) - GFGetTopBit(32);
-    std::pair<long, long> handles = alpha ? AlphaTextureHandles[x][y] : OpaqueTextureHandles[x][y];
-    long compressed_handle = handles.second;
-    CTexture* compressed_texture = scratch.StartTextureUse(compressed_handle);
-    unsigned long layer_count = morph.Blends.size();
-    CArray<CGraphicFrame> frames(layer_count);
-    for (unsigned long i = 0; i < layer_count; ++i) {
-        const CGraphicInfoFrame* layer_frame = GetGraphicInfo(morph.Blends[i].TextureIndex);
-        if (!layer_frame->GetFrame(frames[i], mipmap_level, 0x19))
+    GetDimensionsAndAdjustMipmapLevel(dimensions, base_graphic_info, mipmap_level);
+    bool is_alpha = base_graphic_info->IsAlpha() && !is_bump;
+    long render_surface_texture_handle = 0;
+    CGPUScratchBufferTextureManager& manager = NEngineInternal::GPResourceManager->GetGPUScratchBufferTextureManager();
+    unsigned long index_x = GFGetTopBit(dimensions.X) - 5;
+    unsigned long index_y = GFGetTopBit(dimensions.Y) - 5;
+    std::pair<long, long> handles = is_alpha ? AlphaTextureHandles[index_x][index_y] : OpaqueTextureHandles[index_x][index_y];
+    long texture_handle = handles.second;
+    render_surface_texture_handle = handles.first;
+    CTexture* composed_texture = manager.StartTextureUse(texture_handle);
+    unsigned long no_blends = morph.Blends.size();
+    CArray<CGraphicFrame> graphic_list(no_blends);
+    for (unsigned long c_blend = 0; c_blend < no_blends; ++c_blend) {
+        const CCompositeBlendDesc& blend = morph.Blends[c_blend];
+        const CGraphicInfoFrame* graphic_info = GetGraphicInfo(blend.TextureIndex);
+        if (!graphic_info->GetFrame(graphic_list[c_blend], mipmap_level, 0x19))
             return false;
-        if ((unsigned long)layer_frame->GetCurrentLoadedMipmapLevel() > mipmap_level)
+        if ((unsigned long)graphic_info->GetCurrentLoadedMipmapLevel() > mipmap_level)
             return false;
     }
-    RenderToTexture(*compressed_texture, dimensions, alpha, is_bump, surface_cache.GetCurrentMorph(), frames, handles.first);
-    GeneratedMorphs[key] = surface_cache.GetCurrentMorph();
-    surface_cache.MipmapLevel = mipmap_level;
-    surface_cache.TimeStamp = GFGetTime();
+    RenderToTexture(*composed_texture, dimensions, is_alpha, is_bump, morph, graphic_list, render_surface_texture_handle);
+    GeneratedMorphs[key] = cache.GetCurrentMorph();
+    cache.MipmapLevel = mipmap_level;
+    cache.TimeStamp = GFGetTime();
     NEngineInternal::GPRenderManager->WaitWhileGPUIsBusy();
-    WriteTextureToBank(*compressed_texture, IntermediateBankFile, surface_cache.BankFileIndex, alpha);
-    scratch.EndTextureUse(compressed_handle);
+    WriteTextureToBank(*composed_texture, IntermediateBankFile, cache.BankFileIndex, is_alpha);
+    manager.EndTextureUse(texture_handle);
     return true;
 }

@@ -1,0 +1,26 @@
+addr       parity           behav  name
+0041c090   RELOCATION_MATCH PASS   Release
+00b2d330   RELOCATION_MATCH PASS   UpdateDiskCacheTexture
+0041c150   WARN STANDIN_LEAF ?ReleaseData@CGraphicFrame@@AAEXXZ (catalog CGraphicFrame::UnInitialise; names another function)
+0041c150   RELOCATION_MATCH PASS   UnInitialise
+
+WINS: 3
+  0041c090 RELOCATION_MATCH CGraphicFrameData::?Release@CGraphicFrameData@@QAEXXZ
+  00b2d330 RELOCATION_MATCH CEngineSurfaceCompositionManager::?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z
+  0041c150 RELOCATION_MATCH _global::?ReleaseData@CGraphicFrame@@AAEXXZ
+addr       parity           behav  name
+0041c260   RELOCATION_MATCH PASS   GetFrame
+00b2efb0   RELOCATION_MATCH PASS   __destroy_aux
+0041c700   RELOCATION_MATCH PASS   ~CGraphicFrame
+
+WINS: 3
+  0041c260 RELOCATION_MATCH CGraphicInfoFrame::?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z
+  00b2efb0 RELOCATION_MATCH std::??$__destroy_aux@PAVCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@0ABU__false_type@0@@Z
+  0041c700 RELOCATION_MATCH CGraphicFrame::??1CGraphicFrame@@QAE@XZ
+addr       parity           behav  name
+009ff8d0   RELOCATION_MATCH PASS   GetFrame
+0041c0e0   RELOCATION_MATCH PASS   operator=
+
+WINS: 2
+  009ff8d0 RELOCATION_MATCH CGraphicInfo::?GetFrame@CGraphicInfo@@QBE_NAAVCGraphicFrame@@KKK@Z
+  0041c0e0 RELOCATION_MATCH CGraphicFrame::??4CGraphicFrame@@QAEABV0@ABV0@@Z
