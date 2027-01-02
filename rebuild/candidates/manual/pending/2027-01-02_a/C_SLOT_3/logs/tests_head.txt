@@ -1,0 +1,220 @@
+004d87fc
+   LINK_FAIL with object
+   004d87fc.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   004d87fc.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   004d87fc.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\004d87fc.exe : fatal error LNK1120: 3 unresolved externals
+004de912
+   LINK_FAIL with object
+   004de912.t.obj : error LNK2019: unresolved external symbol @target@4 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\004de912.exe : fatal error LNK1120: 1 unresolved externals
+004e28b6
+   LINK_FAIL with object
+   004e28b6.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\004e28b6.exe : fatal error LNK1120: 1 unresolved externals
+004e3e69
+   LINK_FAIL with object
+   004e3e69.t.obj : error LNK2019: unresolved external symbol @target@4 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\004e3e69.exe : fatal error LNK1120: 1 unresolved externals
+006c4430
+   LINK_FAIL with object
+   006c4430.obj : error LNK2019: unresolved external symbol "public: __thiscall std::vector<class CIntelligentPointer<class CThing>,class std::allocator<class CIntelligentPointer<class CThing> > >::~vector<class CIntelligentPointer<class CThing>,class std::allocator<class CIntelligentPointer<class CThing> > >(void)" (??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer
+   006c4430.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   006c4430.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   006c4430.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\006c4430.exe : fatal error LNK1120: 4 unresolved externals
+00778860
+   LINK_FAIL with object
+   00778860.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   00778860.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   00778860.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00778860.exe : fatal error LNK1120: 3 unresolved externals
+00787a40
+   LINK_FAIL with object
+   00787a40.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   00787a40.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   00787a40.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00787a40.exe : fatal error LNK1120: 3 unresolved externals
+007894b7
+   LINK_FAIL with object
+   007894b7.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   007894b7.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   007894b7.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\007894b7.exe : fatal error LNK1120: 3 unresolved externals
+007894d3
+   LINK_FAIL with object
+   007894d3.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   007894d3.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   007894d3.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\007894d3.exe : fatal error LNK1120: 3 unresolved externals
+007ada80
+   LINK_FAIL with object
+   007ada80.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   007ada80.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   007ada80.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\007ada80.exe : fatal error LNK1120: 3 unresolved externals
+007af870
+   LINK_FAIL with object
+   007af870.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   007af870.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   007af870.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\007af870.exe : fatal error LNK1120: 3 unresolved externals
+007bad00
+   LINK_FAIL with object
+   007bad00.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   007bad00.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   007bad00.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\007bad00.exe : fatal error LNK1120: 3 unresolved externals
+007c9eb0
+   LINK_FAIL with object
+   007c9eb0.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   007c9eb0.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   007c9eb0.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\007c9eb0.exe : fatal error LNK1120: 3 unresolved externals
+007df2e0
+   LINK_FAIL with object
+   007df2e0.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   007df2e0.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   007df2e0.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\007df2e0.exe : fatal error LNK1120: 3 unresolved externals
+007e1180
+   LINK_FAIL with object
+   007e1180.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   007e1180.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   007e1180.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\007e1180.exe : fatal error LNK1120: 3 unresolved externals
+007e1c30
+   LINK_FAIL with object
+   007e1c30.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   007e1c30.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   007e1c30.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\007e1c30.exe : fatal error LNK1120: 3 unresolved externals
+007e25c0
+   LINK_FAIL with object
+   007e25c0.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   007e25c0.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   007e25c0.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\007e25c0.exe : fatal error LNK1120: 3 unresolved externals
+007e2710
+   LINK_FAIL with object
+   007e2710.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   007e2710.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   007e2710.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\007e2710.exe : fatal error LNK1120: 3 unresolved externals
+007e37a0
+   LINK_FAIL with object
+   007e37a0.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   007e37a0.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   007e37a0.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\007e37a0.exe : fatal error LNK1120: 3 unresolved externals
+007e7eb0
+   LINK_FAIL with object
+   007e7eb0.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   007e7eb0.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   007e7eb0.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\007e7eb0.exe : fatal error LNK1120: 3 unresolved externals
+007e8350
+   LINK_FAIL with object
+   007e8350.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   007e8350.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   007e8350.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\007e8350.exe : fatal error LNK1120: 3 unresolved externals
+008bdfc0
+   LINK_FAIL with object
+   008bdfc0.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   008bdfc0.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   008bdfc0.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\008bdfc0.exe : fatal error LNK1120: 3 unresolved externals
+00923b90
+   LINK_FAIL with object
+   00923b90.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   00923b90.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   00923b90.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00923b90.exe : fatal error LNK1120: 3 unresolved externals
+0094b380
+   LINK_FAIL with object
+   0094b380.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   0094b380.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   0094b380.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\0094b380.exe : fatal error LNK1120: 3 unresolved externals
+0096d4b0
+   LINK_FAIL with object
+   0096d4b0.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   0096d4b0.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   0096d4b0.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\0096d4b0.exe : fatal error LNK1120: 3 unresolved externals
+009f1540
+   LINK_FAIL with object
+   009f1540.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   009f1540.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   009f1540.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\009f1540.exe : fatal error LNK1120: 3 unresolved externals
+00aa9650
+   LINK_FAIL with object
+   00aa9650.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall C3DMeshFileHelpersChunk::~C3DMeshFileHelpersChunk(void)" (??1C3DMeshFileHelpersChunk@@UAE@XZ) referenced in function "public: virtual void * __thiscall C3DMeshFileHelpersChunk::`scalar deleting destructor'(unsigned int)" (??_GC3DMeshFileHelpersChunk@@UAEPAXI@Z)
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00aa9650.exe : fatal error LNK1120: 1 unresolved externals
+00aab110
+   LINK_FAIL with object
+   00aab110.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   00aab110.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   00aab110.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00aab110.exe : fatal error LNK1120: 3 unresolved externals
+00aae090
+   LINK_FAIL with object
+   00aae090.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall C3DAnimFileHelpersChunk::~C3DAnimFileHelpersChunk(void)" (??1C3DAnimFileHelpersChunk@@UAE@XZ) referenced in function "public: virtual void * __thiscall C3DAnimFileHelpersChunk::`scalar deleting destructor'(unsigned int)" (??_GC3DAnimFileHelpersChunk@@UAEPAXI@Z)
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00aae090.exe : fatal error LNK1120: 1 unresolved externals
+00aae2a0
+   LINK_FAIL with object
+   00aae2a0.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall C3DAnimFileMovementVectorChunk::~C3DAnimFileMovementVectorChunk(void)" (??1C3DAnimFileMovementVectorChunk@@UAE@XZ) referenced in function "public: virtual void * __thiscall C3DAnimFileMovementVectorChunk::`scalar deleting destructor'(unsigned int)" (??_GC3DAnimFileMovementVectorChunk@@UAEPAXI@Z)
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00aae2a0.exe : fatal error LNK1120: 1 unresolved externals
+00aaee70
+   LINK_FAIL with object
+   00aaee70.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   00aaee70.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   00aaee70.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00aaee70.exe : fatal error LNK1120: 3 unresolved externals
+00aaeeb0
+   LINK_FAIL with object
+   00aaeeb0.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   00aaeeb0.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   00aaeeb0.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00aaeeb0.exe : fatal error LNK1120: 3 unresolved externals
+00aaeed0
+   LINK_FAIL with object
+   00aaeed0.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   00aaeed0.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   00aaeed0.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00aaeed0.exe : fatal error LNK1120: 3 unresolved externals
+00ab0a10
+   LINK_FAIL with object
+   00ab0a10.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   00ab0a10.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   00ab0a10.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00ab0a10.exe : fatal error LNK1120: 3 unresolved externals
+00abfb90
+   LINK_FAIL with object
+   00abfb90.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall C3DMeshFileMaterialListChunk::~C3DMeshFileMaterialListChunk(void)" (??1C3DMeshFileMaterialListChunk@@UAE@XZ) referenced in function "public: virtual void * __thiscall C3DMeshFileMaterialListChunk::`scalar deleting destructor'(unsigned int)" (??_GC3DMeshFileMaterialListChunk@@UAEPAXI@Z)
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00abfb90.exe : fatal error LNK1120: 1 unresolved externals
+00ac1900
+   LINK_FAIL with object
+   00ac1900.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   00ac1900.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   00ac1900.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00ac1900.exe : fatal error LNK1120: 3 unresolved externals
+00b23990
+   LINK_FAIL with object
+   00b23990.t.obj : error LNK2019: unresolved external symbol @target@4 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00b23990.exe : fatal error LNK1120: 1 unresolved externals
+00b23d80
+   LINK_FAIL with object
+   00b23d80.t.obj : error LNK2019: unresolved external symbol @target@24 referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00b23d80.exe : fatal error LNK1120: 1 unresolved externals
+00bba240
+   LINK_FAIL with object
+   00bba240.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall CEngineInternalPrimitiveParticleGroup::~CEngineInternalPrimitiveParticleGroup(void)" (??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ) referenced in function "void * __fastcall CEngineInternalPrimitiveParticleDecalGroup_scalar_deleting_destructor(class CEngineInternalPrimitiveParticleDecalGroup *,int,unsigned 
+   00bba240.t.obj : error LNK2019: unresolved external symbol @target@12 referenced in function _main
+   00bba240.t.obj : error LNK2019: unresolved external symbol _root_table referenced in function _main
+   00bba240.t.obj : error LNK2019: unresolved external symbol _own_delete referenced in function _main
+   00bba240.t.obj : error LNK2019: unresolved external symbol _own_table referenced in function _main
+   Z:\tmp\claude-0\s\849410746575\scratchpad\lanes\ED2\n1\w\SL1\b3h\tw23212\00bba240.exe : fatal error LNK1120: 5 unresolved externals
+39 {'LINK_FAIL with object': 39}

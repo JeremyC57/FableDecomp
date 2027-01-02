@@ -1,0 +1,28 @@
+The built objects of the rows: every function with an address, compared with Fable.exe (bytes and call targets).
+rows: 39
+rows with their function 39 0 s
+220	functions
+114	without an address	pick-any
+39	objects
+30	with an address	strong	equal	by another strong function
+30	with an address	pick-any	equal	own
+16	with an address	pick-any	equal	no
+9	with an address	strong	equal	own
+9	with an address	pick-any	equal	by another strong function
+7	with an address	pick-any	equal	used
+3	with an address	pick-any	differs	no
+2	without an address	strong
+0	objects without a function
+
+Copies that are not equal (home, row, kind, state, used, by, size, hash, home, name):
+0057932f	009f1540	pick-any	differs	no		27	cf6570b7	0057932f	??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@K@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@K@std@@@1@@Z	first byte at 3, 19 bytes differ
+00579b0a	009f1540	pick-any	differs	no		54	52b2046c	00579b0a	??0?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ	first byte at 0, 48 bytes differ
+0042ab58	00bba240	pick-any	differs	no		32	c847dd23	0042ab58	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	first byte at 3, 23 bytes differ
+
+Class tables:
+0 s ; tables by address 38 ; names without an address 0
+1018	slots
+46	tables in objects
+46	table right
+
+Slots that differ:

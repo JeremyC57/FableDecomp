@@ -1,0 +1,9 @@
+table lines 35 to apply; 0 adds already in the table
+{'add': 35} misses 0
+self_symbols lines added 2 replaced (in-place rows) 33
+descriptive lines added/replaced 0 (already present 0 )
+orphan_check rc 0
+  ?CTCTimeAppearanceFade_scalar_deleting_destructor@@YIPAXPAUCTCTimeAppearanceFade@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTrapBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWallMount_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+symbol	row	use	verdict

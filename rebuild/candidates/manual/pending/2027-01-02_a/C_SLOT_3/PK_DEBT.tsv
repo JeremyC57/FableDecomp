@@ -1,0 +1,4 @@
+address	symbol	emitter
+009f1540	??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@K@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@K@std@@@1@@Z	009f0320
+009f1540	??0?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ	009f0320
+00bba240	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	0053dcd0

@@ -1,0 +1,73 @@
+004de912   MATCH            PASS   GetSizeofClass
+004e3e69   MATCH            PASS   GetSizeofClass
+006c4430   WARN STANDIN_LEAF ??_GCTCFadeOutAndIn@@UAEPAXI@Z (catalog CTCFadeOutAndIn::`scalar_deleting_destructor'; names another function)
+006c4430   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007e8350   WARN STANDIN_LEAF ??_GCMessageOnSetThingOwner@NTCMessages@@UAEPAXI@Z (catalog NTCMessages::CMessageOnSetThingOwner::`scalar_deleting_destructor'; names another function)
+007e8350   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b23990   MATCH            PASS   Release
+00b23d80   MATCH            PASS   StartStaticMapUpdatePass
+00bba240   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveParticleDecalGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitiveParticleDecalGroup::`scalar_deleting_destructor'; names another function)
+00bba240   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d87fc   WARN STANDIN_LEAF ??_GCTCMoneyReceiver@@UAEPAXI@Z (catalog CTCMoneyReceiver::`scalar_deleting_destructor'; names another function)
+004d87fc   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e28b6   RELOCATION_MATCH PASS   Copy
+00778860   WARN STANDIN_LEAF ??_GCTCTimeAppearanceFade@@UAEPAXI@Z (catalog CTCTimeAppearanceFade::`scalar_deleting_destructor'; names another function)
+00778860   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00787a40   WARN STANDIN_LEAF ??_GCTCBob@@UAEPAXI@Z (catalog CTCBob::`scalar_deleting_destructor'; names another function)
+00787a40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007894b7   WARN STANDIN_LEAF ??_GCTCTrapBase@@UAEPAXI@Z (catalog CTCTrapBase::`scalar_deleting_destructor'; names another function)
+007894b7   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007894d3   WARN STANDIN_LEAF ??_GCTCMeleeTrap@@UAEPAXI@Z (catalog CTCMeleeTrap::`scalar_deleting_destructor'; names another function)
+007894d3   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007ada80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007af870   WARN STANDIN_LEAF ??_GCTCRockTrollShield@@UAEPAXI@Z (catalog CTCRockTrollShield::`scalar_deleting_destructor'; names another function)
+007af870   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007bad00   WARN STANDIN_LEAF ??_GCTCTavern@@UAEPAXI@Z (catalog CTCTavern::`scalar_deleting_destructor'; names another function)
+007bad00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007c9eb0   WARN STANDIN_LEAF ??_GCTCCreatureGeneratorCreator@@UAEPAXI@Z (catalog CTCCreatureGeneratorCreator::`scalar_deleting_destructor'; names another function)
+007c9eb0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007df2e0   WARN STANDIN_LEAF ??_GCTCWallMount@@UAEPAXI@Z (catalog CTCWallMount::`scalar_deleting_destructor'; names another function)
+007df2e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007e1180   WARN STANDIN_LEAF ??_GCTCAICreatureWillPowerIndicator@@UAEPAXI@Z (catalog CTCAICreatureWillPowerIndicator::`scalar_deleting_destructor'; names another function)
+007e1180   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007e1c30   WARN STANDIN_LEAF ??_GCTCInfoDisplay@@UAEPAXI@Z (catalog CTCInfoDisplay::`scalar_deleting_destructor'; names another function)
+007e1c30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007e25c0   WARN STANDIN_LEAF ??_GCTCDiggingSpot@@UAEPAXI@Z (catalog CTCDiggingSpot::`scalar_deleting_destructor'; names another function)
+007e25c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007e2710   WARN STANDIN_LEAF ??_GCTCElectrocuteOnTouch@@UAEPAXI@Z (catalog CTCElectrocuteOnTouch::`scalar_deleting_destructor'; names another function)
+007e2710   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007e37a0   WARN STANDIN_LEAF ??_GCTCAtmosPlayer@@UAEPAXI@Z (catalog CTCAtmosPlayer::`scalar_deleting_destructor'; names another function)
+007e37a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007e7eb0   WARN STANDIN_LEAF ??_GCTCFireheartMinigame@@UAEPAXI@Z (catalog CTCFireheartMinigame::`scalar_deleting_destructor'; names another function)
+007e7eb0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008bdfc0   WARN STANDIN_LEAF ??_GCCreatureAction_CastWillRaiseDeadSpell@@UAEPAXI@Z (catalog CCreatureAction_CastWillRaiseDeadSpell::`scalar_deleting_destructor'; names another function)
+008bdfc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00923b90   WARN STANDIN_LEAF ??_GCCreatureAction_AddFoodToTable@@UAEPAXI@Z (catalog CCreatureAction_AddFoodToTable::`scalar_deleting_destructor'; names another function)
+00923b90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0094b380   WARN STANDIN_LEAF ??_GCCreatureAction_PutDownTankard@@UAEPAXI@Z (catalog CCreatureAction_PutDownTankard::`scalar_deleting_destructor'; names another function)
+0094b380   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0096d4b0   WARN STANDIN_LEAF ??_GCCreatureAction_StopEatingAtTable@@UAEPAXI@Z (catalog CCreatureAction_StopEatingAtTable::`scalar_deleting_destructor'; names another function)
+0096d4b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009f1540   WARN STANDIN_LEAF ??_GCCodeSectionManager@@UAEPAXI@Z (catalog CCodeSectionManager::ScalarDeletingDestructor; names another function)
+009f1540   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00aa9650   WARN SHARED_HEADER_AVAILABLE C3DMeshFileHelpersChunk (engine/C3DMeshFileHelpersChunk.h)
+00aa9650   RELOCATION_MATCH PASS   C3DMeshFileHelpersChunk
+00aab110   WARN STANDIN_LEAF ??_GC3DMeshFileHelpersChunk@@UAEPAXI@Z (catalog C3DMeshFileHelpersChunk::`scalar_deleting_destructor'; names another function)
+00aab110   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00aae090   WARN SHARED_HEADER_AVAILABLE C3DAnimFileHelpersChunk (engine/C3DAnimFileHelpersChunk.h)
+00aae090   RELOCATION_MATCH PASS   C3DAnimFileHelpersChunk
+00aae2a0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileMovementVectorChunk (engine/C3DAnimFileMovementVectorChunk.h)
+00aae2a0   RELOCATION_MATCH PASS   C3DAnimFileMovementVectorChunk
+00aaee70   WARN STANDIN_LEAF ??_GC3DAnimFileHelpersChunk@@UAEPAXI@Z (catalog C3DAnimFileHelpersChunk::`scalar_deleting_destructor'; names another function)
+00aaee70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00aaeeb0   WARN STANDIN_LEAF ??_GC3DAnimFileMovementVectorChunk@@UAEPAXI@Z (catalog C3DAnimFileMovementVectorChunk::`scalar_deleting_destructor'; names another function)
+00aaeeb0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00aaeed0   WARN STANDIN_LEAF ??_GC3DAnimFileTimingEventChunk@@UAEPAXI@Z (catalog C3DAnimFileTimingEventChunk::`scalar_deleting_destructor'; names another function)
+00aaeed0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00ab0a10   WARN STANDIN_LEAF ??_GC3DAnimFileObjectChunk@@UAEPAXI@Z (catalog C3DAnimFileObjectChunk::`scalar_deleting_destructor'; names another function)
+00ab0a10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00abfb90   WARN SHARED_HEADER_AVAILABLE C3DMeshFileMaterialListChunk (engine/C3DMeshFileMaterialListChunk.h)
+00abfb90   RELOCATION_MATCH PASS   C3DMeshFileMaterialListChunk
+00ac1900   WARN STANDIN_LEAF ??_GC3DMeshFileMaterialListChunk@@UAEPAXI@Z (catalog C3DMeshFileMaterialListChunk::`scalar_deleting_destructor'; names another function)
+00ac1900   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+strict leaf + headers: 39 / 39 MATCH or RELOCATION_MATCH with PASS
