@@ -6968,3 +6968,4 @@ date	account	item	kind	status	note
 2027-01-02	A	004cbbb0,01212ee0,01212eeb,01212ef3,01213050,01213690,01216318	naming	landed	C_CLEAN_3 89c6ab48f5
 2027-01-02	A	00bfeed8,00bfee7a	naming	claimed	ED7: two functions of msvcrt.lib ehvecdtr.obj, callers use the library names
 2027-01-02	A	00bfeed8,00bfee7a	naming	released	stay as they are: genuine source rows with a // Library: line (LIBRARY_SIGNATURES.md, decided 2027-01-01)
+2027-01-02	A	009d87f0,009d8690,009d8890	naming	claimed	C_STATIC_1 (ED6): the three functions of lib_microthread.obj that use PActiveScript are one file
