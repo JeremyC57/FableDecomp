@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+0043a570	??1CPlayerGui@@UAE@XZ	??1CPlayerGui@@UAE@XZ
+004405d0	??1?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ	??1?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ
+00440650	??1?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ	??1?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ
+00440cb0	??1?$list@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ	??1?$list@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ
+00440d40	??1?$list@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ	??1?$list@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ
+00443e20	??1CSubtitleRenderer@@UAE@XZ	??1CSubtitleRenderer@@UAE@XZ
+00444f20	??_GCPlayerGui@@UAEPAXI@Z	??_GCPlayerGui@@UAEPAXI@Z

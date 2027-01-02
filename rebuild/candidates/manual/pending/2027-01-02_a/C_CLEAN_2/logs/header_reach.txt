@@ -1,0 +1,1074 @@
+depth file
+1	src/compiled/00/43/CBankFileAsyncData_FreeBuffer_0043fdc0.cpp
+1	src/compiled/00/43/global_FreePointerArray_0043f510.cpp
+1	src/compiled/00/44/Destvalstd_allocatorCMacroCMacro_004404b0.cpp
+1	src/compiled/00/44/std_destroyauxCRecordWithWideStringAt0_00440ba0.cpp
+1	src/compiled/00/44/std_destroyaux_00440b40.cpp
+1	src/compiled/00/44/stdvector_vector_00442870.cpp
+1	src/compiled/00/48/CSubtitleRenderer_DrawBox_0048e0a2.cpp
+1	src/compiled/00/48/CSubtitleRenderer_DrawButtonGraphics_0048e78e.cpp
+1	src/compiled/00/48/CSubtitleRenderer_DrawButtonText_0048fab6.cpp
+1	src/compiled/00/48/CSubtitleRenderer_DrawTextBox_0048faa0.cpp
+1	src/compiled/00/48/CSubtitleRenderer_DrawTextEmbeddedHighlights_0048f40a.cpp
+1	src/compiled/00/48/CSubtitleRenderer_GetVisibleText_0048de8a.cpp
+1	src/compiled/00/48/CSubtitleRenderer_InitPlayerMode_0048f939.cpp
+1	src/compiled/00/48/CSubtitleRenderer_IsCutsceneSkippable_0048de44.cpp
+1	src/compiled/00/48/CSubtitleRenderer_Pause_0048dd94.cpp
+1	src/compiled/00/48/global_operatornew_0048e062.cpp
+1	src/compiled/00/48/unattributed_HasNonEmptyName_0048db98.cpp
+1	src/compiled/00/49/CActiveFile_OnReadFinished_004940e3.cpp
+1	src/compiled/00/49/CGameEvent_AddUBYTE_00494168.cpp
+1	src/compiled/00/49/CRetailAllocator20_allocate_00493503.cpp
+1	src/compiled/00/49/CSubtitleRenderer_Clear_00492bab.cpp
+1	src/compiled/00/49/CSubtitleRenderer_ClickPast_00493281.cpp
+1	src/compiled/00/49/CSubtitleRenderer_DrawPreparePrimitivesForEngine_00490494.cpp
+1	src/compiled/00/49/CSubtitleRenderer_DrawTextPrimitives_004900f5.cpp
+1	src/compiled/00/49/CSubtitleRenderer_FormatTextWithGameActionNames_004917b5.cpp
+1	src/compiled/00/49/CSubtitleRenderer_GetActionNameFromEmbeddedTag_0049124e.cpp
+1	src/compiled/00/49/CSubtitleRenderer_GetGraphicFromEmbeddedTag_00490be0.cpp
+1	src/compiled/00/49/CSubtitleRenderer_IsAllowedToSetText_00490927.cpp
+1	src/compiled/00/49/CSubtitleRenderer_ProcessEmbeddedGraphicTags_00492381.cpp
+1	src/compiled/00/49/CSubtitleRenderer_ProcessEmbeddedHighlightTags_00491ad2.cpp
+1	src/compiled/00/49/CSubtitleRenderer_SetText_00492973.cpp
+1	src/compiled/00/49/CSubtitleRenderer_SetText_00492ed1.cpp
+1	src/compiled/00/49/CSubtitleRenderer_SetText_00492fb4.cpp
+1	src/compiled/00/49/CSubtitleRenderer_Update_004930d7.cpp
+1	src/compiled/00/49/STLvectorCSubtitleRendererCEmbeddedGraphic_Minsertoverflow_00493ff8.cpp
+1	src/compiled/00/49/global_Fill_0049369b.cpp
+1	src/compiled/00/49/global_PushBackCElement2000493617004942c3_004942c3.cpp
+1	src/compiled/00/49/std_copy_004936ba.cpp
+1	src/compiled/00/49/stdvector_Minsertoverflow_004941f2.cpp
+1	src/compiled/00/49/stdvector_erase_004940ac.cpp
+1	src/compiled/00/49/stdvector_pushback_0049417d.cpp
+1	src/compiled/00/49/unattributed_ForwardCForwarder004939aa_004939aa.cpp
+1	src/compiled/00/49/unattributed_ForwardCForwarder00493c58_00493c58.cpp
+1	src/compiled/00/49/unattributed_operator_00493617.cpp
+1	src/compiled/00/4a/CWorld_UpdateRegionLoad_004a3740.cpp
+1	src/compiled/00/54/NUISystemCText_SetValue_0054fbc0.cpp
+1	src/compiled/00/58/CTCInventory_OpenQuickAccessMenu_00583bd5.cpp
+1	src/compiled/00/5e/CTCTavernGame_DrawBox_005ec990.cpp
+1	src/compiled/00/62/CWorld_EAAnswerQuestion_00629de0.cpp
+1	src/compiled/00/62/CWorld_EASkipCutScene_00629f50.cpp
+1	src/compiled/00/64/NPlayerGuiCDrawQuestInfo_DrawBox_00643eb2.cpp
+1	src/compiled/00/64/NPlayerGuiCDrawScreenFade_Draw_006495a8.cpp
+1	src/compiled/00/65/NPlayerGuiCDrawGuildSeal_Update_0065196c.cpp
+1	src/compiled/00/68/CInputProcessYesNoQuestion_ProcessInput_0068c880.cpp
+1	src/compiled/00/69/NDisplayViewCView3DBase_vfunc3_0069e980.cpp
+1	src/compiled/00/6c/CTCBuyableHouse_FrameUpdate_006c1250.cpp
+1	src/compiled/00/6d/CTCWife_FrameUpdate_006d1e30.cpp
+1	src/compiled/00/6d/CTCWife_GlobalUpdate_006d0830.cpp
+1	src/compiled/00/71/NTCScriptedControlCActionTalkToThing_Update_007173d0.cpp
+1	src/compiled/00/7c/CTCHeroReceiveItems_GlobalUpdate_007cacb0.cpp
+1	src/compiled/00/7d/CTCWallMountEffects_FrameUpdate_007df770.cpp
+1	src/compiled/00/7e/CTCBetting_FrameUpdate_007e4e30.cpp
+1	src/compiled/00/7e/CTCFineDialogue_GlobalUpdate_007e2a60.cpp
+1	src/compiled/00/7e/CTCFireheartMinigame_FrameUpdate_007e76b0.cpp
+1	src/compiled/00/84/CCreatureActionBuyThingFromShop_PerformAction_00849380.cpp
+1	src/compiled/00/84/CCreatureActionStealThingFromShop_PerformAction_00849700.cpp
+1	src/compiled/00/93/CAIStateGroupMinionReactToPlayerInteraction_Update_00930480.cpp
+1	tests/00/44/stdvector_vector_00442870_test.cpp
+1	tests/00/48/CSubtitleRenderer_DrawButtonGraphics_0048e78e_test.cpp
+1	tests/00/48/CSubtitleRenderer_DrawTextBox_0048faa0_test.cpp
+1	tests/00/48/global_operatornew_0048e062_test.cpp
+1	tests/00/49/CSubtitleRenderer_ClickPast_00493281_test.cpp
+1	tests/00/49/CSubtitleRenderer_DrawPreparePrimitivesForEngine_00490494_test.cpp
+1	tests/00/49/CSubtitleRenderer_DrawTextPrimitives_004900f5_test.cpp
+1	tests/00/49/CSubtitleRenderer_FormatTextWithGameActionNames_004917b5_test.cpp
+1	tests/00/69/NDisplayViewCView3DBase_vfunc3_0069e980_test.cpp
+2	src/compiled/00/40/CUserProfileManager_GiveTutorialForCategory_0040b790.cpp
+2	src/compiled/00/41/CCountedPointer_DeleteData_00419091.cpp
+2	src/compiled/00/41/CMainGameComponent_Update_00418289.cpp
+2	src/compiled/00/43/C3DMeshInfo_HasPhysicsMesh_004374f0.cpp
+2	src/compiled/00/43/CDisplayEngine_DoRender_00435530.cpp
+2	src/compiled/00/43/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_0043fa20.cpp
+2	src/compiled/00/43/CFontBank_GetVStringWidth_0043e4d0.cpp
+2	src/compiled/00/43/CPlayerGui_AddAutoPickup_00437980.cpp
+2	src/compiled/00/43/CPlayerGui_AddHitByMelee_00437990.cpp
+2	src/compiled/00/43/CPlayerGui_AddMoralityChange_00437920.cpp
+2	src/compiled/00/43/CPlayerGui_AddMoralityChange_00437930.cpp
+2	src/compiled/00/43/CPlayerGui_AddPerceivingThing_004378f0.cpp
+2	src/compiled/00/43/CPlayerGui_CPlayerGui_0043a570.cpp
+2	src/compiled/00/43/CPlayerGui_CPlayerGui_0043b570.cpp
+2	src/compiled/00/43/CPlayerGui_ChangeGraphicsBankScene_00437570.cpp
+2	src/compiled/00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070.cpp
+2	src/compiled/00/43/CPlayerGui_DrawSaveScreen_00438ff0.cpp
+2	src/compiled/00/43/CPlayerGui_FormatStringForArea_00437d10.cpp
+2	src/compiled/00/43/CPlayerGui_GetAbilityButtonScale_004375e0.cpp
+2	src/compiled/00/43/CPlayerGui_GetPHeroInfoScreensManager_00437cd0.cpp
+2	src/compiled/00/43/CPlayerGui_HideScreenshotMessage_004379f0.cpp
+2	src/compiled/00/43/CPlayerGui_IsDrawingTargetingCentre_00437640.cpp
+2	src/compiled/00/43/CPlayerGui_IsMiniMapDrawing_00437870.cpp
+2	src/compiled/00/43/CPlayerGui_OnEventAttack_004379b0.cpp
+2	src/compiled/00/43/CPlayerGui_PeekGlobalDef_004384f0.cpp
+2	src/compiled/00/43/CPlayerGui_RemovePerceivingThing_00437900.cpp
+2	src/compiled/00/43/CPlayerGui_SetFlourishEffect_00437650.cpp
+2	src/compiled/00/43/CPlayerGui_SetMoneyAsDisplaying_004376b0.cpp
+2	src/compiled/00/43/CPlayerGui_SetNPCNameDisplay_004379d0.cpp
+2	src/compiled/00/43/CPlayerGui_ShowScreenshotMessage_004379e0.cpp
+2	src/compiled/00/43/CPlayerGui_ToggleQuickAccessCharge_00437a10.cpp
+2	src/compiled/00/43/CPlayerGui_UpdateMiniMapMarkers_004378c0.cpp
+2	src/compiled/00/43/CPlayerGui_UpdateMoney_00439bb0.cpp
+2	src/compiled/00/43/CRecordWithWideStringAt10_scalardeletingdestructor_0043f750.cpp
+2	src/compiled/00/43/CVertexBufferWin32_DoSizeof_00437ce0.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437660.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437800.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437830.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437840.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437860.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437880.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378b0.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378d0.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378e0.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437910.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004379a0.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004379c0.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437a00.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437a30.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437d00.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437ff0.cpp
+2	src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00438000.cpp
+2	src/compiled/00/44/CPlayerManager_GetMainPlayerJoystickDeviceNumber_00449980.cpp
+2	src/compiled/00/47/global_InGameMenuToggleLiveGui0047d478_0047d478.cpp
+2	src/compiled/00/48/CSubtitleRenderer_IsTextReadyForClickPast_0048e072.cpp
+2	src/compiled/00/48/CTCInGameMenu_OpenInGameMenuPC_004804de.cpp
+2	src/compiled/00/48/CTCInGameMenu_OpenInGameMenu_004830a1.cpp
+2	src/compiled/00/49/CProgressDisplay_CalculateNextTextTag_00497b60.cpp
+2	src/compiled/00/49/CProgressDisplay_DrawRetailDisplay_00498490.cpp
+2	src/compiled/00/49/CProgressDisplay_GetPTextBank_00497b30.cpp
+2	src/compiled/00/49/CProgressDisplay_StopProgress_00499d90.cpp
+2	src/compiled/00/49/STLvectorCTexture_erase_0049b3b0.cpp
+2	src/compiled/00/49/unattributed_operator_004936ec.cpp
+2	src/compiled/00/4a/CWorld_UpdateFrame_004a5a40.cpp
+2	src/compiled/00/4b/CQuestManager_ActivateFeatCard_004b1590.cpp
+2	src/compiled/00/4b/CQuestManager_DeactivateQuest_004b3a20.cpp
+2	src/compiled/00/4b/CQuestManager_RemoveActiveQuestCardAndMakeAvailableAgain_004b0b90.cpp
+2	src/compiled/00/4d/CTCFlashOnHit_HasFrameUpdate_004d62ce.cpp
+2	src/compiled/00/50/CWorldMap_LoadFromFile_00507c30.cpp
+2	src/compiled/00/55/CTCPhotojournalCapture_GlobalUpdate_0055d4d0.cpp
+2	src/compiled/00/55/CTCPhotojournalCapture_TakeQuickScreenshot_0055d180.cpp
+2	src/compiled/00/55/CTCPhotojournalCapture_TakeTheBloodyScreenshot_0055d4c0.cpp
+2	src/compiled/00/56/CTCBoastUI_Activate_0056ad40.cpp
+2	src/compiled/00/57/CTCHeroStats_KickHeroToMostRecentSafeRegion_0057df85.cpp
+2	src/compiled/00/57/CTCInventoryExperience_CloseInventoryInternalPC_005778ca.cpp
+2	src/compiled/00/57/CTCInventoryExperience_CloseInventoryInternal_0057770a.cpp
+2	src/compiled/00/57/CTCInventoryExperience_OnCreate_0057713f.cpp
+2	src/compiled/00/57/CTCInventoryExperience_OpenInventoryInternalPC_00577ac0.cpp
+2	src/compiled/00/57/CTCInventoryExperience_OpenInventoryInternal_00577216.cpp
+2	src/compiled/00/57/CTCInventoryExperience_OpenInventoryOld_00574576.cpp
+2	src/compiled/00/58/CTCInventory_AddCloseInventoryEvent_00584a73.cpp
+2	src/compiled/00/58/CTCInventory_OnCreate_00582944.cpp
+2	src/compiled/00/58/CTCInventory_OpenInventory_0058578b.cpp
+2	src/compiled/00/59/CTCInventoryTrade_CloseInventory_0059f304.cpp
+2	src/compiled/00/59/CTCInventoryTrade_OnCreate_0059c8f2.cpp
+2	src/compiled/00/59/CTCInventoryTrade_ShowWarningIfNeeded_0059dabb.cpp
+2	src/compiled/00/5a/CTCInventoryTrade_ConstructNormalShopList_005a04f7.cpp
+2	src/compiled/00/5b/NInventoryCTCInventoryBase_CloseInventory_005bd597.cpp
+2	src/compiled/00/5b/NInventoryCTCInventoryBase_GetMiniMapGraphic_005beb57.cpp
+2	src/compiled/00/5c/CTCInventoryStats_OnCreate_005cd33f.cpp
+2	src/compiled/00/5c/CTCInventoryWeapons_ConstructWeaponDescriptionContainer_005c90fc.cpp
+2	src/compiled/00/5c/CTCInventoryWeapons_OnCreate_005c3057.cpp
+2	src/compiled/00/5c/CTCInventoryWeapons_RefreshWeaponDescriptions_005cacb9.cpp
+2	src/compiled/00/5e/CTCInventoryAbilities_GetMenuEntryFromCategory_005ee288.cpp
+2	src/compiled/00/5e/CTCQuestCompletionUI_CTCQuestCompletionUI_005e41e0.cpp
+2	src/compiled/00/5e/CTCQuestCompletionUI_GlobalUpdate_005e78f0.cpp
+2	src/compiled/00/5e/CTCTavernGame_DrawBetAndMoney_005ea400.cpp
+2	src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp
+2	src/compiled/00/5e/CTCTavernGame_ProcessInput_005ec270.cpp
+2	src/compiled/00/5e/CTCTavernGame_SetStateAfterYesNoAlt_005eadc0.cpp
+2	src/compiled/00/5e/CTCTavernGame_SetStateAfterYesNo_005eaf30.cpp
+2	src/compiled/00/5f/CTCInventoryAbilities_OnCreate_005f4a86.cpp
+2	src/compiled/00/5f/CTCInventoryMap_CloseInventory_005fce60.cpp
+2	src/compiled/00/5f/CTCInventoryMap_IsThingAsPosBeingDrawn_005faba0.cpp
+2	src/compiled/00/60/CTCInventoryMap_OnCreate_00602e30.cpp
+2	src/compiled/00/61/CTCInventoryMap_OpenInventory_006116e0.cpp
+2	src/compiled/00/61/CTCInventoryQuests_GetPlayerMode_0061a000.cpp
+2	src/compiled/00/61/CTCInventoryQuests_GetScreenType_0061a010.cpp
+2	src/compiled/00/61/CTCInventoryQuests_IsInventoryScreen_00619fd0.cpp
+2	src/compiled/00/61/CTCInventoryQuests_OnCreate_0061a6a0.cpp
+2	src/compiled/00/61/global_Find00612db0_00612db0.cpp
+2	src/compiled/00/62/CTCInventoryQuests_CloseInventoryPC_00621720.cpp
+2	src/compiled/00/62/CTCInventoryQuests_CloseInventory_00621c80.cpp
+2	src/compiled/00/62/CTCInventoryQuests_IsComponentSerialisable_00624db0.cpp
+2	src/compiled/00/62/CTCInventoryQuests_OnChangeCategory_00624da0.cpp
+2	src/compiled/00/62/CTCInventoryQuests_OpenInventoryPC_006224c0.cpp
+2	src/compiled/00/62/CTCInventoryQuests_OpenInventory_00622a00.cpp
+2	src/compiled/00/62/CTCQuickAccessMenu_Activate_00628000.cpp
+2	src/compiled/00/62/CTCQuickAccessMenu_GetExpressionsListUI_00627be0.cpp
+2	src/compiled/00/62/CTCQuickAccessMenu_GlobalUpdate_00625ed0.cpp
+2	src/compiled/00/62/CWorld_EAChargeUpWillSpell_0062a050.cpp
+2	src/compiled/00/62/CWorld_EACloseHeroInformationScreen_0062b3f0.cpp
+2	src/compiled/00/62/CWorld_EACloseInGameMenu_00629d60.cpp
+2	src/compiled/00/62/CWorld_EAClosePhotoCapture_0062b4d0.cpp
+2	src/compiled/00/62/CWorld_EAControlledCreatureLightning_0062c570.cpp
+2	src/compiled/00/62/CWorld_EAControlledCreaturePlayerInteraction_0062a180.cpp
+2	src/compiled/00/62/CWorld_EAControlledCreatureUnsheatheMeleeWeapon_0062b8e0.cpp
+2	src/compiled/00/62/CWorld_EAControlledCreatureZTarget_0062ae50.cpp
+2	src/compiled/00/62/CWorld_EAOpenHeroInformationScreen_0062b070.cpp
+2	src/compiled/00/62/CWorld_EAToggleViewHeroMode_0062ca20.cpp
+2	src/compiled/00/63/CPlayer_InitModeTakePhotojournalScreenshot_00636a80.cpp
+2	src/compiled/00/63/CPlayer_InitModeViewHero_00636e90.cpp
+2	src/compiled/00/63/CPlayer_UninitModeViewHero_00634560.cpp
+2	src/compiled/00/63/CTCRegionDisplay_GlobalDraw_00639e40.cpp
+2	src/compiled/00/64/CDrawQuickAccessIcons_ToggleFlash_00643fe4.cpp
+2	src/compiled/00/64/CMultiStatBar_GetCurrentChange_00646d90.cpp
+2	src/compiled/00/64/CMultiStatBar_GetCurrentChange_00646da7.cpp
+2	src/compiled/00/64/CStatBar_DrawStatBox_00645ce9.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityList_0064db2b.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_UpdateWeaponAbilities_0064b1ac.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawBase_CDrawBase_0064cc65.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawBase_ScaleAlpha_00643d5d.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawBettingHUD_Draw_00649952.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawCombatMultiplier_AddHitByMelee_00643d8c.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawCombatMultiplier_Draw_0064822a.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawDamage_Draw_0064ed4f.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawExperience_Draw_00646f67.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawFishingGame_Draw_00649e8b.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawGuildSeal_DisplayNextMessage_0064a9c8.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawGuildSeal_Draw_0064a639.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawHealth_Draw_00647ab4.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawHighlightingTargetingCursor_Draw_0064bfba.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawMiniMap_CDrawMiniMap_0064e83f.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawMiniMap_Draw_00648820.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawMoney_ClearPrimitivesIfNecessary_00644263.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawMorality_ClearPrimitivesIfNecessary_00644295.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawMorality_Draw_006448a4.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawProjectileTargetingCentre_Draw_00647575.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawQuestInfoCQuestInfoElementBar_DrawAt_0064fdb4.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawQuestInfoCQuestInfoElementMiniGameBar_CQuestInfoElementMiniGameBar_0064a515.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawQuestInfo_AddMiniGameBar_0064fc23.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawQuestInfo_CDrawQuestInfo_0064f659.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawQuestInfo_DrawMiniGameInfo_0064d404.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawQuestInfo_DrawOracleSymbols_0064f6dc.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawQuickAccessIcons_DrawChargeGraphic_0064d7a6.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawReceivedItems_Draw_0064e978.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawRenown_ClearPrimitivesIfNecessary_0064427c.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawSpiritScores_Draw_00644424.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawSpiritTargetingCursor_Draw_0064c869.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawSpiritsHealth_Draw_0064e2cc.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawStamina_Draw_0064ccb3.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawStatUpdates_Update_0064a060.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawTargetInfo_Draw_0064b8b3.cpp
+2	src/compiled/00/64/NPlayerGuiCDrawWorldTime_Draw_0064ca15.cpp
+2	src/compiled/00/64/NPlayerGuiCStatBar_AddChangeText_0064dae0.cpp
+2	src/compiled/00/64/NPlayerGuiCStatBar_DrawStatBarOnLeft_00646762.cpp
+2	src/compiled/00/64/NPlayerGuiCStatBar_DrawStatBoxWithText_00646a46.cpp
+2	src/compiled/00/64/NPlayerGuiCStatBar_DrawStatBox_00645853.cpp
+2	src/compiled/00/65/CRetailListnode0x2c_Buynode_0065602f.cpp
+2	src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_DrawExpressionButton_00658020.cpp
+2	src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_GetExpressionPositionMapping_00657ba0.cpp
+2	src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_CDrawAbilityButtons_00651a7e.cpp
+2	src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp
+2	src/compiled/00/65/NPlayerGuiCDrawGuildSeal_CDrawGuildSeal_00651904.cpp
+2	src/compiled/00/65/NPlayerGuiCDrawQuestInfoCQuestInfoElementCounterList_DrawAt_00650c1d.cpp
+2	src/compiled/00/65/NPlayerGuiCDrawQuestInfoCQuestInfoElementCounter_DrawAt_006509f8.cpp
+2	src/compiled/00/65/NPlayerGuiCDrawQuestInfoCQuestInfoElementMiniGameBar_DrawAt_00651273.cpp
+2	src/compiled/00/65/NPlayerGuiCDrawQuestInfoCQuestInfoElementTick_DrawAt_00650e98.cpp
+2	src/compiled/00/65/NPlayerGuiCDrawQuestInfoCQuestInfoElementTimer_DrawAt_006507d5.cpp
+2	src/compiled/00/65/NPlayerGuiCDrawQuestInfo_Draw_00654438.cpp
+2	src/compiled/00/65/NPlayerGuiCDrawQuickAccessIconsPC_Draw_00657580.cpp
+2	src/compiled/00/65/NPlayerGuiCDrawQuickAccessIcons_Draw_00652fa4.cpp
+2	src/compiled/00/65/global_ListNodeInsertBefore00656239_00656239.cpp
+2	src/compiled/00/65/global_ListPushFrontWrapper006567ec_006567ec.cpp
+2	src/compiled/00/65/global_stdlistallocatesentinel0x143_00655be9.cpp
+2	src/compiled/00/65/global_stdlistinsertnodebefore2_00655b84.cpp
+2	src/compiled/00/65/listNUISystemCList_popfront_00655a86.cpp
+2	src/compiled/00/65/listNUISystemCList_popfront_00655aa4.cpp
+2	src/compiled/00/66/CText_GetAlignment_00661e80.cpp
+2	src/compiled/00/66/CThingCreatureBase_OnHit_00667d30.cpp
+2	src/compiled/00/68/CInputProcessControlCreature_ProcessInput_00688360.cpp
+2	src/compiled/00/68/CInputProcessInventory_ProcessInput_00689df0.cpp
+2	src/compiled/00/68/CInputProcessQuickAccessItems_CancelQuickAccessCharge_0068e3c0.cpp
+2	src/compiled/00/68/CInputProcessQuickAccessItems_ProcessInput_0068e510.cpp
+2	src/compiled/00/6a/CThingPlayerCreature_OnCollisionWithObject_006aca30.cpp
+2	src/compiled/00/6a/CThingPlayerCreature_OnHit_006ab0e0.cpp
+2	src/compiled/00/6b/CTCBuyableHouse_HasFrameUpdate_006bf7a0.cpp
+2	src/compiled/00/6b/CTCBuyableHouse_IsComponentSerialisable_006bf7c0.cpp
+2	src/compiled/00/6b/CTCBuyableHouse_IsHouseBeingUsed_006bfb10.cpp
+2	src/compiled/00/6c/CTCBuyableHouse_SetRented_006c1150.cpp
+2	src/compiled/00/6c/CTCHeroOpinionDeedLog_PostDeed_006c6990.cpp
+2	src/compiled/00/6d/CTCFollowed_CullNullFollowers_006d5260.cpp
+2	src/compiled/00/6d/CTCFollowed_FrameUpdate_006d53c0.cpp
+2	src/compiled/00/6d/CTCFollowed_RemoveAllFollowers_006d4d40.cpp
+2	src/compiled/00/6d/CTCTrophy_OnTrophyUseAction_006ddd30.cpp
+2	src/compiled/00/6d/CTCTrophy_StartMinigame_006de080.cpp
+2	src/compiled/00/6d/CTCTrophy_TerminateMinigame_006de280.cpp
+2	src/compiled/00/6d/CTCWife_Marry_006d18a0.cpp
+2	src/compiled/00/6e/CGameScriptInterface_GetScriptSpriteBySymbol_006e77f0.cpp
+2	src/compiled/00/6e/CScriptConversation_FrameUpdate_006e5a00.cpp
+2	src/compiled/00/71/CCategory_GetHighlightedItemCountInCategory_00713290.cpp
+2	src/compiled/00/71/CTCEmoteIcon_DrawPreparePrimitivesForRendering_0071ae90.cpp
+2	src/compiled/00/71/NTCScriptedControlCActionTalkBase_Update_00716de0.cpp
+2	src/compiled/00/71/NTCScriptedControlCActionTalkToThing_CActionTalkToThing_00717c50.cpp
+2	src/compiled/00/72/CTCInventoryMagic_OnCreate_0072dc70.cpp
+2	src/compiled/00/72/CTCInventoryMagic_OpenInventory_0072db70.cpp
+2	src/compiled/00/73/CTCCombat_IsInMelee_00733190.cpp
+2	src/compiled/00/73/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00733180.cpp
+2	src/compiled/00/74/CTCContainerRewardHero_RewardHeroWithItems_0074ee90.cpp
+2	src/compiled/00/74/CTCPerceiveThing_ResetPerceptionVariables_00744db0.cpp
+2	src/compiled/00/74/CTCPerceiveThing_SetLastAwareInfo_00744730.cpp
+2	src/compiled/00/74/CTCPerceiveThing_SetPerceivedThing_007446b0.cpp
+2	src/compiled/00/74/CTCPerceiveThing_UpdateLineOfSight_00745120.cpp
+2	src/compiled/00/74/CTCPerceiveThing_UpdatePerception_00745730.cpp
+2	src/compiled/00/75/CTCChest_BulletTimeFrameUpdate_00750960.cpp
+2	src/compiled/00/75/CTCChest_HasFrameUpdate_00750950.cpp
+2	src/compiled/00/75/CTCChest_IsComponentSerialisable_00750970.cpp
+2	src/compiled/00/75/CTCChest_OnInitialActivate_00750530.cpp
+2	src/compiled/00/77/CTCHeroCentre_FrameUpdate_0077d5b0.cpp
+2	src/compiled/00/77/CTCShop_FrameUpdate_00775b40.cpp
+2	src/compiled/00/77/CTCShop_SetStockState_00773c00.cpp
+2	src/compiled/00/7b/CTCCarriedActionUseActivateQuest_OnActionUse_007b57c0.cpp
+2	src/compiled/00/7b/CTCFishing_FinishFishing_007b0950.cpp
+2	src/compiled/00/7b/CTCFishing_FrameUpdate_007b0cd0.cpp
+2	src/compiled/00/7b/CTCGuard_FrameUpdate_007b3120.cpp
+2	src/compiled/00/7d/CCreatureActionUseWallMount_CCreatureActionUseWallMount_007df380.cpp
+2	src/compiled/00/7d/CTCTavernGameCardPairs_ProcessInput_007d6870.cpp
+2	src/compiled/00/7d/CTCTavernGameSpotTheAddition_FindTarget_007d7c40.cpp
+2	src/compiled/00/7d/CTCTavernGameSpotTheAddition_FrameUpdate_007d8e20.cpp
+2	src/compiled/00/7d/CTCTavernGameSpotTheAddition_GetWinPhrase_007d7c10.cpp
+2	src/compiled/00/7d/CTCTavernGameSpotTheAddition_ProcessInput_007d8570.cpp
+2	src/compiled/00/7d/CTCTavernGameSpotTheAddition_QuitMidGame_007d8140.cpp
+2	src/compiled/00/7e/CTCActionUseBed_OnActionUse_007ebea0.cpp
+2	src/compiled/00/7e/CTCActionUseSearch_OnActionUse_007eb6a0.cpp
+2	src/compiled/00/7e/CTCBetting_DrawPreparePrimitivesForRendering_007e5680.cpp
+2	src/compiled/00/7e/CTCBetting_ProcessInput_007e5230.cpp
+2	src/compiled/00/7e/CTCFineDialogue_IsAllowed_007e2790.cpp
+2	src/compiled/00/7e/CTCFireheartMinigame_PlayGame_007e78e0.cpp
+2	src/compiled/00/7e/CTCOracleMinigame_FrameUpdate_007e6750.cpp
+2	src/compiled/00/7e/CTCOracleMinigame_Quit_007e62d0.cpp
+2	src/compiled/00/7f/CTCTargetingAI_UpdatePBestEnemyCreatureForAttack_007f6200.cpp
+2	src/compiled/00/7f/CThingCompareBestCreatureToAttack_GetCompareValueForThingCThingAICreature_007f6bf0.cpp
+2	src/compiled/00/7f/CThingCompareBestCreatureToAttack_GetCompareValueForThingCThingCreatureBase_007f6cb0.cpp
+2	src/compiled/00/7f/CThingCompareBestCreatureToAttack_operator_007f6f20.cpp
+2	src/compiled/00/7f/CThingCompareBestCreatureToAttack_operator_007f6fd0.cpp
+2	src/compiled/00/7f/CThingFilterIsValidAttackTargetForCreature_CThingFilterIsValidAttackTargetForCreature_007f6d70.cpp
+2	src/compiled/00/7f/CThingFilterIsValidAttackTargetForCreature_operator_007f6df0.cpp
+2	src/compiled/00/7f/CThingSearchTools_GetPBestLeafThing_007f7040.cpp
+2	src/compiled/00/80/CTCTargetingPlayer_FrameUpdate_00805600.cpp
+2	src/compiled/00/80/CTCTargetingPlayer_SetPTargetedThing_00802e00.cpp
+2	src/compiled/00/82/CMarkerInfo_IsRotatedOnMap_0082a230.cpp
+2	src/compiled/00/82/CMiniMapDisplay_DrawMap_0082be60.cpp
+2	src/compiled/00/82/CMiniMapDisplay_DrawMarkers_0082b7e0.cpp
+2	src/compiled/00/82/CMiniMapDisplay_GetDrawPosition_0082a020.cpp
+2	src/compiled/00/82/CMiniMapDisplay_InitialiseOnRegionLoad_0082ba00.cpp
+2	src/compiled/00/82/CMiniMapDisplay_InitialiseRegionExitMarkers_0082afa0.cpp
+2	src/compiled/00/83/CThingGameObject_OnHit_00839940.cpp
+2	src/compiled/00/84/CCreatureActionPlayConversationAnimation_CCreatureActionPlayConversationAnimation_00842400.cpp
+2	src/compiled/00/84/CCreatureActionRead_PerformAction_00844600.cpp
+2	src/compiled/00/84/CCreatureActionUseWallMount_PerformAction_00848020.cpp
+2	src/compiled/00/89/CGameScriptInterface_AddQuestInfoBarHealth_00891ad0.cpp
+2	src/compiled/00/89/CGameScriptInterface_ChangeHeroHealthBy_00891720.cpp
+2	src/compiled/00/89/CGameScriptInterface_DisplayGameInfoText_00892a80.cpp
+2	src/compiled/00/89/CGameScriptInterface_DisplayGameInfo_008929d0.cpp
+2	src/compiled/00/89/CGameScriptInterface_DisplayMiniGameInfo_00891c60.cpp
+2	src/compiled/00/89/CGameScriptInterface_DisplayMoneyBag_00891c40.cpp
+2	src/compiled/00/89/CGameScriptInterface_HeroReceiveMessageFromGuildMaster_008918c0.cpp
+2	src/compiled/00/89/CGameScriptInterface_MiniMapAddMarker_00891f50.cpp
+2	src/compiled/00/89/CGameScriptInterface_MiniMapRemoveAllMarkers_00892030.cpp
+2	src/compiled/00/89/CGameScriptInterface_MiniMapRemoveMarker_00891ff0.cpp
+2	src/compiled/00/89/CGameScriptInterface_MiniMapSetMarkerGraphic_00891fa0.cpp
+2	src/compiled/00/89/CGameScriptInterface_OpenChest_00896390.cpp
+2	src/compiled/00/89/CGameScriptInterface_RemoveAllQuestInfoElements_00891c30.cpp
+2	src/compiled/00/89/CGameScriptInterface_SetCutsceneActionMode_008922c0.cpp
+2	src/compiled/00/89/CGameScriptInterface_SetCutsceneMode_0089d600.cpp
+2	src/compiled/00/89/CGameScriptInterface_SetHUDEnabled_00892050.cpp
+2	src/compiled/00/89/CGameScriptInterface_ShowOnScreenMessage_00892810.cpp
+2	src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
+2	src/compiled/00/89/CGameScriptInterface_TurnCreatureInto_0089f4a0.cpp
+2	src/compiled/00/89/CGameScriptInterface_UpdateMiniGameInfoBar_00891c80.cpp
+2	src/compiled/00/8a/CGameScriptInterface_GetPerceivingHeroEntityList_008a8440.cpp
+2	src/compiled/00/8b/CCreatureActionRiseUp_RemoveUndergroundMode_008b7640.cpp
+2	src/compiled/00/8f/CTCTavernGameCardBase_GetCardDef_008f0b20.cpp
+2	src/compiled/00/8f/CTCTavernGameCardBase_ProcessInput_008f12d0.cpp
+2	src/compiled/00/92/CAIStateGroupMinionReactToPlayerInteraction_TestOrDoInteraction_0092fab0.cpp
+2	src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
+2	src/compiled/00/cd/stdvectorlongstdallocatorlong_vector_00cd2d0b.cpp
+2	src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp
+2	tests/00/43/CDisplayEngine_DoRender_00435530_test.cpp
+2	tests/00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070_test.cpp
+2	tests/00/43/CPlayerGui_IsMiniMapDrawing_00437870_test.cpp
+2	tests/00/49/CProgressDisplay_GetPTextBank_00497b30_test.cpp
+2	tests/00/57/CTCHeroStats_KickHeroToMostRecentSafeRegion_0057df85_test.cpp
+2	tests/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80_test.cpp
+2	tests/00/64/NPlayerGuiCDrawAbilityButtons_UpdateWeaponAbilities_0064b1ac_test.cpp
+2	tests/00/64/NPlayerGuiCDrawBase_GetPlayer_00643d7c_test.cpp
+2	tests/00/64/NPlayerGuiCDrawCombatMultiplier_Draw_0064822a_test.cpp
+2	tests/00/64/NPlayerGuiCDrawExperience_Draw_00646f67_test.cpp
+2	tests/00/64/NPlayerGuiCDrawGuildSeal_ClearMessages_0064ae66_test.cpp
+2	tests/00/64/NPlayerGuiCDrawGuildSeal_DisplayNextMessage_0064a9c8_test.cpp
+2	tests/00/64/NPlayerGuiCDrawQuestInfoCQuestInfoElementBar_DrawAt_0064fdb4_test.cpp
+2	tests/00/64/NPlayerGuiCDrawReceivedItems_Draw_0064e978_test.cpp
+2	tests/00/64/NPlayerGuiCDrawStamina_Draw_0064ccb3_test.cpp
+2	tests/00/64/NPlayerGuiCDrawTargetInfo_Draw_0064b8b3_test.cpp
+2	tests/00/65/NPlayerGuiCDrawQuestInfoCQuestInfoElementCounterList_DrawAt_00650c1d_test.cpp
+2	tests/00/65/NPlayerGuiCDrawQuestInfoCQuestInfoElementTick_DrawAt_00650e98_test.cpp
+2	tests/00/66/CText_GetAlignment_00661e80_test.cpp
+2	tests/00/6a/CThingPlayerCreature_OnHit_006ab0e0_test.cpp
+2	tests/00/6e/CScriptConversation_FrameUpdate_006e5a00_test.cpp
+2	tests/00/71/CSubtitledMessage_operator_00719e80_test.cpp
+2	tests/00/71/NTCScriptedControlCActionTalkBase_CActionTalkBase_0071a430_test.cpp
+2	tests/00/71/NTCScriptedControlCActionTalkToThing_CActionTalkToThing_00717aa0_test.cpp
+2	tests/00/71/NTCScriptedControlCActionTalkToThing_CActionTalkToThing_00717c50_test.cpp
+2	tests/00/71/NTCScriptedControlCActionTalkToThing_CActionTalkToThing_00717d40_test.cpp
+2	tests/00/71/NTCScriptedControlCActionTalkToThing_DisplayText_007132c0_test.cpp
+2	tests/00/71/NTCScriptedControlCActionTalkToThing_scalardeletingdestructor_0071a550_test.cpp
+2	tests/00/71/stdvectorCSubtitledMessagestdallocatorCSubtitledMessage_operator_0071a160_test.cpp
+2	tests/00/71/stdvector_operator_00719470_test.cpp
+2	tests/00/71/stdvector_operator_00719540_test.cpp
+2	tests/00/71/stdvector_operator_00719b30_test.cpp
+2	tests/00/7d/CTCTavernGameSpotTheAddition_GetWinPhrase_007d7c10_test.cpp
+2	tests/00/7e/CDefClassBase_GetSubDefCBettingDef_007e5820_test.cpp
+2	tests/00/7e/CTCBetting_ProcessInput_007e5230_test.cpp
+2	tests/00/7f/CTCTargetingAI_UpdatePBestEnemyCreatureForAttack_007f6200_test.cpp
+2	tests/00/80/CTCTargetingPlayer_SetPTargetedThing_00802e00_test.cpp
+2	tests/00/82/CMiniMapDisplay_InitialiseRegionExitMarkers_0082afa0_test.cpp
+2	tests/00/84/CCreatureActionRead_PerformAction_00844600_test.cpp
+2	tests/00/84/CCreatureActionUseWallMount_PerformAction_00848020_test.cpp
+2	tests/00/89/CGameScriptInterface_ChangeHeroHealthBy_00891720_test.cpp
+2	tests/00/89/CGameScriptInterface_DisplayGameInfoText_00892a80_test.cpp
+2	tests/00/89/CGameScriptInterface_DisplayGameInfo_008929d0_test.cpp
+2	tests/00/89/CGameScriptInterface_DisplayMiniGameInfo_00891c60_test.cpp
+2	tests/00/89/CGameScriptInterface_DisplayMoneyBag_00891c40_test.cpp
+2	tests/00/8f/CTCTavernGameCardBase_ProcessInput_008f12d0_test.cpp
+3	src/compiled/00/44/CActiveFile_OnReadFinished_004405d0.cpp
+3	src/compiled/00/44/CActiveFile_OnReadFinished_00440cb0.cpp
+3	src/compiled/00/44/CActiveFile_OnReadFinished_00440d40.cpp
+3	src/compiled/00/44/CPlayerGui_scalardeletingdestructor_00444f20.cpp
+3	src/compiled/00/44/std_list_T_00440650_dtor_00440650.cpp
+3	src/compiled/00/59/CTCInventoryTrade_AddItemOfTypeToInventory_0059c6b0.cpp
+3	src/compiled/00/59/CTCInventoryTrade_AddItemToInventory_0059c6dd.cpp
+3	src/compiled/00/59/CTCInventoryTrade_AddItemToInventory_0059c710.cpp
+3	src/compiled/00/59/CTCInventoryTrade_GetCategoryIndexForTradeType_0059b6f4.cpp
+3	src/compiled/00/59/CTCInventoryTrade_GetMenuBranchFromDefIndex_0059b79a.cpp
+3	src/compiled/00/59/CTCInventoryTrade_RemoveItemFromInventory_0059c747.cpp
+3	src/compiled/00/59/CTCInventoryTrade_ResetTradeLists_0059d9ad.cpp
+3	src/compiled/00/5a/CTCInventoryTrade_BuyHighlightedItem_005a3581.cpp
+3	src/compiled/00/5a/CTCInventoryTrade_BuyItem_005af64e.cpp
+3	src/compiled/00/5a/CTCInventoryTrade_ConstructActualBuyInventoryPC_005ac10e.cpp
+3	src/compiled/00/5a/CTCInventoryTrade_ConstructActualInventoryPC_005aceda.cpp
+3	src/compiled/00/5a/CTCInventoryTrade_ConstructActualSellInventoryPC_005a4cdd.cpp
+3	src/compiled/00/5a/CTCInventoryTrade_ConstructActualWantedInventoryPC_005a5b31.cpp
+3	src/compiled/00/5a/CTCInventoryTrade_ConstructNormalShopListPC_005a6769.cpp
+3	src/compiled/00/5a/CTCInventoryTrade_InitialiseBuyableItems_005a30a1.cpp
+3	src/compiled/00/5a/CTCInventoryTrade_OpenActualBuyInventoryPC_005ae972.cpp
+3	src/compiled/00/5a/CTCInventoryTrade_OpenInventory_005a94bd.cpp
+3	src/compiled/00/5a/CTCInventoryTrade_RefreshBuyPossibilityNumbers_005a3734.cpp
+3	src/compiled/00/5a/CTCInventoryTrade_SellHighlightedItem_005a3436.cpp
+3	src/compiled/00/5a/CTCInventoryTrade_SellItem_005aecc0.cpp
+3	src/compiled/00/5a/global_Destval_005ac0ee.cpp
+3	src/compiled/00/5a/global_Destval_005ac0fe.cpp
+3	src/compiled/00/5e/CTCTavernGame_EnterGame_005ec0f0.cpp
+3	src/compiled/00/5e/CTCTavernGame_SetStateAfterInstructions_005eb180.cpp
+3	src/compiled/00/5e/CTCTavernGame_SetStateAfterOK_005eb080.cpp
+3	src/compiled/00/5e/CTCTavernGame_SetState_005e9b20.cpp
+3	src/compiled/00/5f/CTCInventoryMap_ConstructRegionExitMarkers_005fe840.cpp
+3	src/compiled/00/5f/CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0.cpp
+3	src/compiled/00/60/CTCInventoryMap_CreateMiniMapMarkers_00603000.cpp
+3	src/compiled/00/62/CCreatureActionActivateQuest_CCreatureActionActivateQuest_00629060.cpp
+3	src/compiled/00/63/NCameraModesCMoveOnCylinder_scalardeletingdestructor_00637830.cpp
+3	src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80.cpp
+3	src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_DrawButton_00645099.cpp
+3	src/compiled/00/64/NPlayerGuiCDrawMeleeActionButtonEffects_Draw_00646580.cpp
+3	src/compiled/00/64/NPlayerGuiCDrawQuickAccessIcons_DrawEffectAtPos_0064546f.cpp
+3	src/compiled/00/64/NPlayerGuiCDrawQuickAccessIcons_DrawIcon_00645292.cpp
+3	src/compiled/00/64/NPlayerGui_GFAnchorToBottomLeft_00643cda.cpp
+3	src/compiled/00/64/NPlayerGui_GFAnchorToBottomRight_00643d0c.cpp
+3	src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_DrawExpressionList_00657d90.cpp
+3	src/compiled/00/6d/CTCTrophy_OnShowTrophyPerformAction_006de8c0.cpp
+3	src/compiled/00/6d/CTCTrophy_PlaySoundW_006ddcd0.cpp
+3	src/compiled/00/71/CSubtitledMessage_operator_00719e80.cpp
+3	src/compiled/00/71/NTCScriptedControlCActionOverheadTalkToThing_DisplayText_00714f60.cpp
+3	src/compiled/00/71/NTCScriptedControlCActionOverheadTalkToThing_Update_00717450.cpp
+3	src/compiled/00/71/NTCScriptedControlCActionTalkBase_CActionTalkBase_0071a430.cpp
+3	src/compiled/00/71/NTCScriptedControlCActionTalkToThing_CActionTalkToThing_00717aa0.cpp
+3	src/compiled/00/71/NTCScriptedControlCActionTalkToThing_CActionTalkToThing_00717d40.cpp
+3	src/compiled/00/71/NTCScriptedControlCActionTalkToThing_DisplayText_007132c0.cpp
+3	src/compiled/00/71/NTCScriptedControlCActionTalkToThing_scalardeletingdestructor_0071a550.cpp
+3	src/compiled/00/71/stdvectorCSubtitledMessagestdallocatorCSubtitledMessage_operator_0071a160.cpp
+3	src/compiled/00/71/stdvector_operator_00719470.cpp
+3	src/compiled/00/71/stdvector_operator_00719540.cpp
+3	src/compiled/00/71/stdvector_operator_00719b30.cpp
+3	src/compiled/00/7e/CDefClassBase_GetSubDefCBettingDef_007e5820.cpp
+3	src/compiled/00/82/CMiniMapDisplay_IsPositionInsideClipEdges_00829d20.cpp
+3	src/compiled/00/84/CCreatureActionPlayConversationAnimation_scalardeletingdestructor_0084ab20.cpp
+3	src/compiled/01/21/staticinit_BUYITEMDESCSTRING_0121aa1d.cpp
+3	src/compiled/01/21/staticinit_BUYITEMICONSTRING_0121aa74.cpp
+3	src/compiled/01/21/staticinit_BUYSUBTITLE_0121a952.cpp
+3	src/compiled/01/21/staticinit_CATEGORYCHILDSELLLISTSTRING_0121aaae.cpp
+3	src/compiled/01/21/staticinit_CLOTHESSUBTITLE_0121a9c6.cpp
+3	src/compiled/01/21/staticinit_ITEMSSUBTITLE_0121a9e3.cpp
+3	src/compiled/01/21/staticinit_SELLITEMDESCSTRING_0121aa00.cpp
+3	src/compiled/01/21/staticinit_SELLITEMICONSTRING_0121aa57.cpp
+3	src/compiled/01/21/staticinit_SELLSUBTITLE_0121a96f.cpp
+3	src/compiled/01/21/staticinit_SPECSUBTITLE_0121a935.cpp
+3	src/compiled/01/21/staticinit_WANTEDITEMDESCSTRING_0121aa3a.cpp
+3	src/compiled/01/21/staticinit_WANTEDITEMICONSTRING_0121aa91.cpp
+3	src/compiled/01/21/staticinit_WANTEDSUBTITLE_0121a98c.cpp
+3	src/compiled/01/21/staticinit_WEAPONSSUBTITLE_0121a9a9.cpp
+3	src/compiled/01/21/staticinit_gCStatic01228b7001228b70_0121a360.cpp
+3	src/compiled/01/22/CTCTavernGame_dynamicatexitdestructorfornotextentry_01229150.cpp
+3	src/compiled/01/22/global_GlobalMethodTailThunk01228f25_01228f25.cpp
+3	src/compiled/01/22/global_GlobalMethodTailThunk01228f2f_01228f2f.cpp
+3	src/compiled/01/22/global_GlobalMethodTailThunk01228f39_01228f39.cpp
+3	src/compiled/01/22/global_GlobalMethodTailThunk01228f43_01228f43.cpp
+3	src/compiled/01/22/global_GlobalMethodTailThunk01228f4d_01228f4d.cpp
+3	src/compiled/01/22/global_GlobalMethodTailThunk01228f57_01228f57.cpp
+3	src/compiled/01/22/global_GlobalMethodTailThunk01228f61_01228f61.cpp
+3	src/compiled/01/22/global_GlobalMethodTailThunk01228f6b_01228f6b.cpp
+3	src/compiled/01/22/global_GlobalMethodTailThunk01228f75_01228f75.cpp
+3	src/compiled/01/22/global_GlobalMethodTailThunk01228f7f_01228f7f.cpp
+3	src/compiled/01/22/global_GlobalMethodTailThunk01228f89_01228f89.cpp
+3	src/compiled/01/22/global_GlobalMethodTailThunk01228f93_01228f93.cpp
+3	src/compiled/01/22/global_GlobalMethodTailThunk01228f9d_01228f9d.cpp
+3	src/compiled/01/22/global_GlobalMethodTailThunk01228fa7_01228fa7.cpp
+4	src/compiled/00/44/CGuiControlTreePane_SortTreeRecursively_004407b0.cpp
+4	src/compiled/00/44/CRecordWithEntryList_CRecordWithEntryList_00443190.cpp
+4	src/compiled/00/44/global_CGuiControlTreePaneDestructor2_00443bd0.cpp
+4	src/compiled/00/44/std_list_T_00440ee0_dtor_00440ee0.cpp
+4	src/compiled/00/44/std_list_T_00442310_dtor_00442310.cpp
+4	src/compiled/00/64/NPlayerGuiCStatBase_CStatBase_0064cc11.cpp
+5	src/compiled/00/43/CGuiControlTreePane_SortTreeRecursively_0043fd40.cpp
+5	src/compiled/00/43/CGuiControlTreePane_SortTreeRecursively_0043fd80.cpp
+5	src/compiled/00/43/CPlayerGui_ClearGui_00438230.cpp
+5	src/compiled/00/43/CPlayerGui_GetButtonAlpha_00439ab0.cpp
+5	src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
+5	src/compiled/00/43/CPlayerGui_PrepareForLoad_00438460.cpp
+5	src/compiled/00/44/CDerived00443220_CDerived00443220_00443220.cpp
+5	src/compiled/00/44/CRecordWithEntryList_CRecordWithEntryList_004431c0.cpp
+5	src/compiled/00/44/CRecordWithTwoListsB_scalardeletingdestructor_00443ca0.cpp
+5	src/compiled/00/44/CRecordWithTwoLists_CRecordWithTwoLists_004431f0.cpp
+5	src/compiled/00/44/CRecordWithTwoLists_scalardeletingdestructor_00443c50.cpp
+5	src/compiled/00/44/global_CGuiControlTreePaneDestructor3_00443c10.cpp
+5	src/compiled/00/44/global_CGuiControlTreePaneDestructor4_00444e10.cpp
+5	src/compiled/00/44/global_CGuiControlTreePaneDestructor5_00444e50.cpp
+5	src/compiled/00/64/NPlayerGuiCCrimeStatBar_DrawStatBox_0064619f.cpp
+5	src/compiled/00/65/NPlayerGuiCAutoPickupBar_CAutoPickupBar_006543ff.cpp
+5	src/compiled/00/65/NPlayerGuiCCrimeStatBar_CCrimeStatBar_00654392.cpp
+5	src/compiled/00/65/NPlayerGuiCMultiStatBar_CMultiStatBar_006543af.cpp
+5	src/compiled/00/65/NPlayerGuiCStatBar_CStatBar_0065431d.cpp
+5	src/compiled/00/65/global_ListPushFrontWrapper00655f36_00655f36.cpp
+5	src/compiled/00/65/global_ListPushFrontWrapper00655f62_00655f62.cpp
+5	src/compiled/00/65/global_stdlistallocatesentinel0x142_00655ba9.cpp
+5	src/compiled/00/65/global_stdlistinsertnodebefore3_00655bc4.cpp
+5	src/compiled/00/65/global_stdlistnodeunlinkandfree_006553d0.cpp
+6	src/compiled/00/43/CPlayerGui_AddScreenMessage_00438aa0.cpp
+6	src/compiled/00/43/CPlayerGui_GetAbilityButton_00438990.cpp
+6	src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp
+6	src/compiled/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0.cpp
+6	src/compiled/00/43/CPlayerGui_SetAbilityButton_00438a20.cpp
+6	src/compiled/00/43/CPlayerGui_UpdateTimer_00437500.cpp
+6	src/compiled/00/43/CPlayerGui_Update_0043a080.cpp
+6	src/compiled/00/43/CScreenMessage_CScreenMessage_00438020.cpp
+6	src/compiled/00/43/CScreenMessage_IsHardCoded_004381b0.cpp
+6	src/compiled/00/43/CScreenMessage_Update_00438770.cpp
+6	src/compiled/00/43/NPlayerGuiCDrawBase_vcall0_0043e420.cpp
+
+509 landed rows in 562 files, preprocessed with the header of the head and the new one: 0 differ; with a class planted in the header: 481 differ
+0040b790
+00418289
+00419091
+00435530
+004374f0
+00437500
+00437570
+004375e0
+00437640
+00437650
+00437660
+004376b0
+00437800
+00437830
+00437840
+00437860
+00437870
+00437880
+004378b0
+004378c0
+004378d0
+004378e0
+004378f0
+00437900
+00437910
+00437920
+00437930
+00437980
+00437990
+004379a0
+004379b0
+004379c0
+004379d0
+004379e0
+004379f0
+00437a00
+00437a10
+00437a30
+00437cd0
+00437ce0
+00437d00
+00437d10
+00437ff0
+00438000
+00438020
+004381b0
+00438230
+00438460
+004384f0
+00438570
+00438770
+004387f0
+00438990
+00438a20
+00438aa0
+00438ff0
+00439070
+00439ab0
+00439bb0
+0043a080
+0043a380
+0043a570
+0043b570
+0043e420
+0043e4d0
+0043f510
+0043f750
+0043fa20
+0043fd40
+0043fd80
+0043fdc0
+004404b0
+004405d0
+00440650
+004407b0
+00440b40
+00440ba0
+00440cb0
+00440d40
+00440ee0
+00442310
+00442870
+00443190
+004431c0
+004431f0
+00443220
+00443bd0
+00443c10
+00443c50
+00443ca0
+00444e10
+00444e50
+00444f20
+00449980
+0047d478
+004804de
+004830a1
+0048db98
+0048dd94
+0048de44
+0048de8a
+0048e062
+0048e072
+0048e0a2
+0048e78e
+0048f40a
+0048f939
+0048faa0
+0048fab6
+004900f5
+00490494
+00490927
+00490be0
+0049124e
+004917b5
+00491ad2
+00492381
+00492973
+00492bab
+00492ed1
+00492fb4
+004930d7
+00493281
+00493503
+00493617
+0049369b
+004936ba
+004936ec
+004939aa
+00493c58
+00493ff8
+004940ac
+004940e3
+00494168
+0049417d
+004941f2
+004942c3
+00497b30
+00497b60
+00498490
+00499d90
+0049b3b0
+004a3740
+004a5a40
+004b0b90
+004b1590
+004b3a20
+004d62ce
+00507c30
+0054fbc0
+0055d180
+0055d4c0
+0055d4d0
+0056ad40
+00574576
+0057713f
+00577216
+0057770a
+005778ca
+00577ac0
+0057df85
+00582944
+00583bd5
+00584a73
+0058578b
+0059b6f4
+0059b79a
+0059c6b0
+0059c6dd
+0059c710
+0059c747
+0059c8f2
+0059d9ad
+0059dabb
+0059f304
+005a04f7
+005a30a1
+005a3436
+005a3581
+005a3734
+005a4cdd
+005a5b31
+005a6769
+005a94bd
+005ac0ee
+005ac0fe
+005ac10e
+005aceda
+005ae972
+005aecc0
+005af64e
+005bd597
+005beb57
+005c3057
+005c90fc
+005cacb9
+005cd33f
+005e41e0
+005e78f0
+005e9b20
+005ea400
+005eadc0
+005eaf30
+005eb080
+005eb180
+005eb9e0
+005ec0f0
+005ec270
+005ec990
+005ee288
+005f4a86
+005faba0
+005fbaa0
+005fce60
+005fe840
+00602e30
+00603000
+006116e0
+00612db0
+00619fd0
+0061a000
+0061a010
+0061a6a0
+00621720
+00621c80
+006224c0
+00622a00
+00624da0
+00624db0
+00625ed0
+00627be0
+00628000
+00629060
+00629d60
+00629de0
+00629f50
+0062a050
+0062a180
+0062ae50
+0062b070
+0062b3f0
+0062b4d0
+0062b8e0
+0062c570
+0062ca20
+00634560
+00636a80
+00636e90
+00637830
+00639e40
+00643cda
+00643d0c
+00643d5d
+00643d7c
+00643d8c
+00643eb2
+00643fe4
+00644263
+0064427c
+00644295
+00644424
+006448a4
+00645099
+00645292
+0064546f
+00645853
+00645ce9
+0064619f
+00646580
+00646762
+00646a46
+00646d90
+00646da7
+00646f67
+00647575
+00647ab4
+0064822a
+00648820
+006495a8
+00649952
+00649e8b
+0064a060
+0064a515
+0064a639
+0064a9c8
+0064ae66
+0064ae80
+0064b1ac
+0064b8b3
+0064bfba
+0064c869
+0064ca15
+0064cc11
+0064cc65
+0064ccb3
+0064d404
+0064d7a6
+0064dae0
+0064db2b
+0064e2cc
+0064e83f
+0064e978
+0064ed4f
+0064f659
+0064f6dc
+0064fc23
+0064fdb4
+006507d5
+006509f8
+00650c1d
+00650e98
+00651273
+00651904
+0065196c
+00651a7e
+00651b04
+00652fa4
+0065431d
+00654392
+006543af
+006543ff
+00654438
+006553d0
+00655a86
+00655aa4
+00655b84
+00655ba9
+00655bc4
+00655be9
+00655f36
+00655f62
+0065602f
+00656239
+006567ec
+00657580
+00657ba0
+00657d90
+00658020
+00661e80
+00667d30
+00688360
+00689df0
+0068c880
+0068e3c0
+0068e510
+0069e980
+006ab0e0
+006aca30
+006bf7a0
+006bf7c0
+006bfb10
+006c1150
+006c1250
+006c6990
+006d0830
+006d18a0
+006d1e30
+006d4d40
+006d5260
+006d53c0
+006ddcd0
+006ddd30
+006de080
+006de280
+006de8c0
+006e5a00
+006e77f0
+00713290
+007132c0
+00714f60
+00716de0
+007173d0
+00717450
+00717aa0
+00717c50
+00717d40
+00719470
+00719540
+00719b30
+00719e80
+0071a160
+0071a430
+0071a550
+0071ae90
+0072db70
+0072dc70
+00733180
+00733190
+007446b0
+00744730
+00744db0
+00745120
+00745730
+0074ee90
+00750530
+00750950
+00750960
+00750970
+00773c00
+00775b40
+0077d5b0
+007b0950
+007b0cd0
+007b3120
+007b57c0
+007cacb0
+007d6870
+007d7c10
+007d7c40
+007d8140
+007d8570
+007d8e20
+007df380
+007df770
+007e2790
+007e2a60
+007e4e30
+007e5230
+007e5680
+007e5820
+007e62d0
+007e6750
+007e76b0
+007e78e0
+007eb6a0
+007ebea0
+007f6200
+007f6bf0
+007f6cb0
+007f6d70
+007f6df0
+007f6f20
+007f6fd0
+007f7040
+00802e00
+00805600
+00829d20
+0082a020
+0082a230
+0082afa0
+0082b7e0
+0082ba00
+0082be60
+00839940
+00842400
+00844600
+00848020
+00849380
+00849700
+0084ab20
+00891720
+008918c0
+00891ad0
+00891c30
+00891c40
+00891c60
+00891c80
+00891f50
+00891fa0
+00891ff0
+00892030
+00892050
+008922c0
+00892810
+008929d0
+00892a80
+00896390
+0089b110
+0089d600
+0089f4a0
+008a8440
+008b7640
+008f0b20
+008f12d0
+0092fab0
+00930480
+00cbfb7d
+00cd2d0b
+0121a360
+0121a935
+0121a952
+0121a96f
+0121a98c
+0121a9a9
+0121a9c6
+0121a9e3
+0121aa00
+0121aa1d
+0121aa3a
+0121aa57
+0121aa74
+0121aa91
+0121aaae
+01228b70
+01228f25
+01228f2f
+01228f39
+01228f43
+01228f4d
+01228f57
+01228f61
+01228f6b
+01228f75
+01228f7f
+01228f89
+01228f93
+01228f9d
+01228fa7
+01229150

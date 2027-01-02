@@ -1,0 +1,148 @@
+113 145
+changed []
+gone []
+new 2 1 None no home ??$_Destroy@PAVCEmbeddedGraphic@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedGraphic@CSubtitleRenderer@@0@Z
+new 2 1 None no home ??$_Destroy@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedGraphic@CSubtitleRenderer@@@Z
+new 2 1 None no home ??$__destroy@PAVCEmbeddedGraphic@CSubtitleRenderer@@V12@@std@@YAXPAVCEmbeddedGraphic@CSubtitleRenderer@@00@Z
+new 2 1 None no home ??$__destroy_aux@PAVCEmbeddedGraphic@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedGraphic@CSubtitleRenderer@@0ABU__false_type@0@@Z
+new 2 1 None no home ??1?$_STLP_alloc_proxy@PAVCEmbeddedGraphic@CSubtitleRenderer@@V12@V?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@@std@@QA
+new 2 1 None no home ??1?$_STLP_alloc_proxy@PAVCEmbeddedHighlight@CSubtitleRenderer@@V12@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std
+new 2 1 None no home ??1?$_STLP_alloc_proxy@PAVCWideString@@V1@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
+new 2 1 None no home ??1?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@QAE@XZ
+new 2 1 None no home ??1?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@QAE@XZ
+new 2 1 None no home ??1?$allocator@VCWideString@@@std@@QAE@XZ
+new 2 14 0040f2c0 EQ ??1?$_Vector_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
+new 2 14 None no home ??1?$_Vector_base@VCEmbeddedGraphic@CSubtitleRenderer@@V?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@@std@@QAE@XZ
+new 2 14 None no home ??1?$_Vector_base@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@QAE@XZ
+new 2 14 None no home ??1?$vector@VCEmbeddedGraphic@CSubtitleRenderer@@V?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@@std@@QAE@XZ
+new 2 18 None no home ?deallocate@?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@QAEXPAVCEmbeddedGraphic@CSubtitleRenderer@@I@Z
+new 2 18 None no home ?deallocate@?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@QAEXPAVCEmbeddedHighlight@CSubtitleRenderer@@I@Z
+new 2 18 None no home ?deallocate@?$allocator@VCWideString@@@std@@QAEXPAVCWideString@@I@Z
+new 2 30 0040ec50 EQ ??_GCWideString@@QAEPAXI@Z
+new 2 30 None no home ??_GCEmbeddedHighlight@CSubtitleRenderer@@QAEPAXI@Z
+new 2 33 None no home ??$_Destroy@PAVCEmbeddedHighlight@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedHighlight@CSubtitleRenderer@@0@Z
+new 2 33 None no home ??$_Destroy@PAVCWideString@@@std@@YAXPAVCWideString@@0@Z
+new 2 33 None no home ??$__destroy@PAVCEmbeddedHighlight@CSubtitleRenderer@@V12@@std@@YAXPAVCEmbeddedHighlight@CSubtitleRenderer@@00@Z
+new 2 33 None no home ??$__destroy@PAVCWideString@@V1@@std@@YAXPAVCWideString@@00@Z
+new 2 33 None no home ??$__destroy_aux@PAVCEmbeddedHighlight@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedHighlight@CSubtitleRenderer@@0ABU__false_type@0@@Z
+new 2 33 None no home ??$__destroy_aux@PAVCWideString@@@std@@YAXPAVCWideString@@0ABU__false_type@0@@Z
+new 2 360 00443e20 EQ ??1CSubtitleRenderer@@UAE@XZ
+new 2 49 00412130 EQ ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
+new 2 49 00442870 EQ ??1?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@QAE@XZ
+new 2 5 None no home ??1?$queue@VCSetTextInfo@CSubtitleRenderer@@V?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer
+new 2 5 None no home ??1CEmbeddedHighlight@CSubtitleRenderer@@QAE@XZ
+new 2 9 None no home ??$_Destroy@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedHighlight@CSubtitleRenderer@@@Z
+new 2 9 None no home ??$_Destroy@VCWideString@@@std@@YAXPAVCWideString@@@Z
+old 1 2770 0043a570 EQ ??1CPlayerGui@@UAE@XZ
+old 2 1 None no home ??$_Destroy@PAJ@std@@YAXPAJ0@Z
+old 2 1 None no home ??$_Destroy@PAM@std@@YAXPAM0@Z
+old 2 1 None no home ??$_Destroy@PAPAVCDrawBase@NPlayerGui@@@std@@YAXPAPAVCDrawBase@NPlayerGui@@0@Z
+old 2 1 None no home ??$_Destroy@PAPBVCBase@NHeroInformationScreens@@@std@@YAXPAPBVCBase@NHeroInformationScreens@@0@Z
+old 2 1 None no home ??$__destroy@PAJJ@std@@YAXPAJ00@Z
+old 2 1 None no home ??$__destroy@PAMM@std@@YAXPAM00@Z
+old 2 1 None no home ??$__destroy@PAPAVCDrawBase@NPlayerGui@@PAV12@@std@@YAXPAPAVCDrawBase@NPlayerGui@@00@Z
+old 2 1 None no home ??$__destroy@PAPBVCBase@NHeroInformationScreens@@PBV12@@std@@YAXPAPBVCBase@NHeroInformationScreens@@00@Z
+old 2 1 None no home ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+old 2 1 None no home ??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z
+old 2 1 None no home ??$__destroy_aux@PAPAVCDrawBase@NPlayerGui@@@std@@YAXPAPAVCDrawBase@NPlayerGui@@0ABU__true_type@0@@Z
+old 2 1 None no home ??$__destroy_aux@PAPBVCBase@NHeroInformationScreens@@@std@@YAXPAPBVCBase@NHeroInformationScreens@@0ABU__true_type@0@@Z
+old 2 1 None no home ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+old 2 1 None no home ??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ
+old 2 1 None no home ??1?$_STLP_alloc_proxy@PAPAVCDrawBase@NPlayerGui@@PAV12@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@QAE@XZ
+old 2 1 None no home ??1?$_STLP_alloc_proxy@PAPBVCBase@NHeroInformationScreens@@PBV12@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@XZ
+old 2 1 None no home ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCScreenMessage@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCScreenMessage@NPlayerGui
+old 2 1 None no home ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCScriptScreenText@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCScriptScreenText@NPla
+old 2 1 None no home ??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+old 2 1 None no home ??1?$allocator@J@std@@QAE@XZ
+old 2 1 None no home ??1?$allocator@M@std@@QAE@XZ
+old 2 1 None no home ??1?$allocator@PAVCDrawBase@NPlayerGui@@@std@@QAE@XZ
+old 2 1 None no home ??1?$allocator@PBVCBase@NHeroInformationScreens@@@std@@QAE@XZ
+old 2 1 None no home ??1?$allocator@U?$_List_node@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ
+old 2 1 None no home ??1?$allocator@U?$_List_node@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ
+old 2 1 None no home ??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ
+old 2 11 None no home ??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z
+old 2 114 0041c500 EQ ??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+old 2 13 None no home ?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+old 2 14 0041971e EQ ??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+old 2 14 00cd2d0b EQ ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+old 2 14 None no home ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+old 2 14 None no home ??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ
+old 2 14 None no home ??1?$_Vector_base@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@QAE@XZ
+old 2 14 None no home ??1?$_Vector_base@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@XZ
+old 2 14 None no home ??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+old 2 14 None no home ??1?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@QAE@XZ
+old 2 14 None no home ??1?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAE@XZ
+old 2 18 None no home ?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+old 2 18 None no home ?deallocate@?$allocator@M@std@@QAEXPAMI@Z
+old 2 18 None no home ?deallocate@?$allocator@PAVCDrawBase@NPlayerGui@@@std@@QAEXPAPAVCDrawBase@NPlayerGui@@I@Z
+old 2 18 None no home ?deallocate@?$allocator@PBVCBase@NHeroInformationScreens@@@std@@QAEXPAPBVCBase@NHeroInformationScreens@@I@Z
+old 2 18 None no home ?deallocate@?$allocator@U?$_List_node@VCScreenMessage@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCScreenMessage@NPlayerGui@@@2@I
+old 2 18 None no home ?deallocate@?$allocator@U?$_List_node@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCScriptScreenText@NPlayerGui
+old 2 18 None no home ?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z
+old 2 25 004405d0 EQ ??1?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ
+old 2 25 00440650 EQ ??1?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ
+old 2 25 00440cb0 EQ ??1?$list@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ
+old 2 25 00440d40 EQ ??1?$list@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ
+old 2 27 None no home ??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+old 2 27 None no home ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+old 2 3 None no home ??0__false_type@std@@QAE@XZ
+old 2 3 None no home ??0__true_type@std@@QAE@XZ
+old 2 3 None no home ??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+old 2 30 00444f20 EQ ??_GCPlayerGui@@UAEPAXI@Z
+old 2 31 0043cb60 EQ ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z
+old 2 34 None no home ??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z
+old 2 34 None no home ??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z
+old 2 34 None no home ??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z
+old 2 35 None no home ?Release@?$CDefPointer@$$CBVCPlayerGuiDef@@@@QAEXXZ
+old 2 4 None no home ?AddRef@CIVCountedPointeeBase@@QBEXXZ
+old 2 4 None no home ?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+old 2 42 None no home ?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+old 2 5 None no home ??1CTexture@@QAE@XZ
+old 2 50 00440c40 EQ ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+old 2 53 00441380 EQ ??1CManager@NHeroInformationScreens@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawBettingHUD@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawCrime@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawDamage@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawExperience@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawFishingGame@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawHighlightingTargetingCursor@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawMoney@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawMorality@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawNPCName@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawProjectileTargetingCentre@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawReceivedItems@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawRenown@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawScreenFade@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawTargetInfo@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCFontBank@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAE@XZ
+old 2 53 None no home ??1?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAE@XZ
+old 2 57 0041be70 EQ ?Clear@CEnginePrimitiveHandle@@QAEXXZ
+old 2 66 None no home ??1?$scoped_ptr@VCManager@NHeroInformationScreens@@@boost@@QAE@XZ
+old 2 68 None no home ??$checked_delete@VCManager@NHeroInformationScreens@@@boost@@YAXPAVCManager@NHeroInformationScreens@@@Z
+old 2 7 None no home ??1?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAE@XZ
+old 2 73 None no home ??_GCManager@NHeroInformationScreens@@QAEPAXI@Z
+old 2 8 None no home ?Release@CIVCountedPointeeBase@@QBEJXZ
+old 2 93 0041c4a0 EQ ??1CEnginePrimitiveHandle@@UAE@XZ

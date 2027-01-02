@@ -1,0 +1,9 @@
+0043a570   RELOCATION_MATCH PASS   ~CPlayerGui
+00440650   RELOCATION_MATCH PASS   ~_List_base
+00440d40   RELOCATION_MATCH PASS   ~list
+00444f20   WARN STANDIN_LEAF ??_GCPlayerGui@@UAEPAXI@Z (catalog CPlayerGui::`scalar_deleting_destructor'; names another function)
+00444f20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004405d0   RELOCATION_MATCH PASS   ~_List_base
+00440cb0   RELOCATION_MATCH PASS   ~list
+00443e20   RELOCATION_MATCH PASS   ~CSubtitleRenderer
+strict leaf + headers: 7 / 7 MATCH or RELOCATION_MATCH with PASS

@@ -1,0 +1,506 @@
+0043a570	FAIL	+4	mov esi, ecx: another register
+0043a570	FAIL	+15	je 0x2d: always taken
+0043a570	FAIL	+19	mov ebx, dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+1e	add eax, 4: number ^4
+0043a570	FAIL	+21	mov edx, ebx: another register
+0043a570	FAIL	+26	jne 0x2d: always taken
+0043a570	FAIL	+2c	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+3b	je 0x76: the condition turned round
+0043a570	FAIL	+3b	je 0x76: never taken
+0043a570	FAIL	+42	je 0x4d: the condition turned round
+0043a570	FAIL	+42	je 0x4d: never taken
+0043a570	FAIL	+4f	mov eax, dword ptr [ebx + 0x10]: offset 4 higher
+0043a570	FAIL	+52	je 0x5d: always taken
+0043a570	FAIL	+5c	add esp, 4: number ^4
+0043a570	FAIL	+62	je 0x6d: the condition turned round
+0043a570	FAIL	+62	je 0x6d: never taken
+0043a570	FAIL	+75	add esp, 4: number ^4
+0043a570	FAIL	+7d	mov ecx, ebx: another register
+0043a570	FAIL	+87	je 0x92: always taken
+0043a570	FAIL	+91	add esp, 4: number ^4
+0043a570	FAIL	+99	mov ecx, ebx: another register
+0043a570	FAIL	+a3	je 0xae: always taken
+0043a570	FAIL	+ad	add esp, 4: number ^4
+0043a570	FAIL	+bc	mov eax, dword ptr [ebx + 4]: offset 4 higher
+0043a570	FAIL	+bf	je 0xcf: always taken
+0043a570	FAIL	+c3	cmp dword ptr [eax + 4], 1: offset 4 higher
+0043a570	FAIL	+c5	jne 0xcf: the condition turned round
+0043a570	FAIL	+c5	jne 0xcf: never taken
+0043a570	FAIL	+ce	call dword ptr [edx + 0xc]: offset 4 higher
+0043a570	FAIL	+d4	je 0xe3: the condition turned round
+0043a570	FAIL	+d4	je 0xe3: never taken
+0043a570	FAIL	+d6	dec dword ptr [ecx + 4]: left out
+0043a570	FAIL	+d9	jne 0xe0: always taken
+0043a570	FAIL	+df	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+e4	mov ecx, edi: another register
+0043a570	FAIL	+ea	je 0xf9: the condition turned round
+0043a570	FAIL	+ea	je 0xf9: never taken
+0043a570	PASS	+ec	dec dword ptr [ecx + 4]: left out
+0043a570	PASS	+ef	jne 0xf6: always taken
+0043a570	PASS	+f5	call dword ptr [edx + 4]: offset 4 higher
+0043a570	FAIL	+fa	mov ecx, ebx: another register
+0043a570	FAIL	+108	mov ebx, dword ptr [esi + 0x310]: offset 4 higher
+0043a570	FAIL	+10e	je 0x11e: always taken
+0043a570	FAIL	+114	mov ecx, ebx: another register
+0043a570	FAIL	+11c	jne 0x110: the condition turned round
+0043a570	FAIL	+11c	jne 0x110: never taken
+0043a570	FAIL	+126	je 0x131: the condition turned round
+0043a570	FAIL	+126	je 0x131: never taken
+0043a570	FAIL	+133	mov ebp, dword ptr [esi + 0x308]: offset 4 higher
+0043a570	FAIL	+13f	je 0x14f: the condition turned round
+0043a570	FAIL	+13f	je 0x14f: never taken
+0043a570	FAIL	+14a	add ebx, 8: number ^4
+0043a570	FAIL	+14d	jne 0x141: always taken
+0043a570	FAIL	+151	mov eax, dword ptr [esi + 0x304]: offset 4 higher
+0043a570	FAIL	+157	je 0x162: always taken
+0043a570	FAIL	+161	add esp, 4: number ^4
+0043a570	FAIL	+16a	je 0x18d: the condition turned round
+0043a570	FAIL	+16a	je 0x18d: never taken
+0043a570	FAIL	+170	mov eax, dword ptr [esi + 0x300]: offset 4 higher
+0043a570	FAIL	+176	jne 0x18d: always taken
+0043a570	FAIL	+17a	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+180	mov eax, dword ptr [esi + 0x300]: offset 4 higher
+0043a570	FAIL	+18f	mov dword ptr [esi + 0x2fc], edi: offset 4 higher
+0043a570	FAIL	+19b	mov eax, dword ptr [esi + 0x2f8]: offset 4 higher
+0043a570	FAIL	+1a1	je 0x1c4: always taken
+0043a570	FAIL	+1a3	dec dword ptr [eax]: left out
+0043a570	FAIL	+1ad	jne 0x1c4: the condition turned round
+0043a570	FAIL	+1ad	jne 0x1c4: never taken
+0043a570	FAIL	+1b4	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+1c3	add esp, 4: number ^4
+0043a570	FAIL	+1cc	mov dword ptr [esi + 0x2f8], edi: offset 4 higher
+0043a570	FAIL	+1d8	je 0x1fb: the condition turned round
+0043a570	FAIL	+1d8	je 0x1fb: never taken
+0043a570	FAIL	+1de	mov eax, dword ptr [esi + 0x2f0]: offset 4 higher
+0043a570	FAIL	+1e4	jne 0x1fb: always taken
+0043a570	FAIL	+1e8	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+1ee	mov edx, dword ptr [esi + 0x2f0]: offset 4 higher
+0043a570	FAIL	+1fd	mov dword ptr [esi + 0x2ec], edi: offset 4 higher
+0043a570	FAIL	+209	mov eax, dword ptr [esi + 0x2e8]: offset 4 higher
+0043a570	FAIL	+20f	je 0x232: always taken
+0043a570	FAIL	+211	dec dword ptr [eax]: left out
+0043a570	FAIL	+21b	jne 0x232: the condition turned round
+0043a570	FAIL	+21b	jne 0x232: never taken
+0043a570	FAIL	+222	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+231	add esp, 4: number ^4
+0043a570	FAIL	+23a	mov dword ptr [esi + 0x2e8], edi: offset 4 higher
+0043a570	FAIL	+246	je 0x269: the condition turned round
+0043a570	FAIL	+246	je 0x269: never taken
+0043a570	FAIL	+24c	mov eax, dword ptr [esi + 0x2e0]: offset 4 higher
+0043a570	FAIL	+252	jne 0x269: always taken
+0043a570	FAIL	+256	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+25c	mov ecx, dword ptr [esi + 0x2e0]: offset 4 higher
+0043a570	FAIL	+26b	mov dword ptr [esi + 0x2dc], edi: offset 4 higher
+0043a570	FAIL	+277	mov eax, dword ptr [esi + 0x2d8]: offset 4 higher
+0043a570	FAIL	+27d	je 0x2a0: always taken
+0043a570	FAIL	+27f	dec dword ptr [eax]: left out
+0043a570	FAIL	+289	jne 0x2a0: the condition turned round
+0043a570	FAIL	+289	jne 0x2a0: never taken
+0043a570	FAIL	+290	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+29f	add esp, 4: number ^4
+0043a570	FAIL	+2a8	mov dword ptr [esi + 0x2d8], edi: offset 4 higher
+0043a570	FAIL	+2b4	je 0x2d7: the condition turned round
+0043a570	FAIL	+2b4	je 0x2d7: never taken
+0043a570	FAIL	+2ba	mov eax, dword ptr [esi + 0x2d0]: offset 4 higher
+0043a570	FAIL	+2c0	jne 0x2d7: always taken
+0043a570	FAIL	+2c4	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+2ca	mov eax, dword ptr [esi + 0x2d0]: offset 4 higher
+0043a570	FAIL	+2d9	mov dword ptr [esi + 0x2cc], edi: offset 4 higher
+0043a570	FAIL	+2e5	mov eax, dword ptr [esi + 0x2c0]: offset 4 higher
+0043a570	FAIL	+2eb	je 0x2f6: always taken
+0043a570	FAIL	+2f5	add esp, 4: number ^4
+0043a570	FAIL	+303	mov eax, dword ptr [esi + 0x26c]: offset 4 higher
+0043a570	FAIL	+309	je 0x314: always taken
+0043a570	FAIL	+313	add esp, 4: number ^4
+0043a570	FAIL	+31c	je 0x327: the condition turned round
+0043a570	FAIL	+31c	je 0x327: never taken
+0043a570	FAIL	+329	mov eax, dword ptr [esi + 0x254]: offset 4 higher
+0043a570	FAIL	+32f	je 0x33a: always taken
+0043a570	FAIL	+339	add esp, 4: number ^4
+0043a570	FAIL	+342	je 0x365: the condition turned round
+0043a570	FAIL	+342	je 0x365: never taken
+0043a570	FAIL	+348	mov eax, dword ptr [esi + 0x24c]: offset 4 higher
+0043a570	FAIL	+34e	jne 0x365: always taken
+0043a570	FAIL	+352	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+358	mov ecx, dword ptr [esi + 0x24c]: offset 4 higher
+0043a570	FAIL	+367	mov dword ptr [esi + 0x248], edi: offset 4 higher
+0043a570	FAIL	+373	mov eax, dword ptr [esi + 0x244]: offset 4 higher
+0043a570	FAIL	+379	je 0x39c: always taken
+0043a570	FAIL	+37b	dec dword ptr [eax]: left out
+0043a570	FAIL	+385	jne 0x39c: the condition turned round
+0043a570	FAIL	+385	jne 0x39c: never taken
+0043a570	FAIL	+38c	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+39b	add esp, 4: number ^4
+0043a570	FAIL	+3a4	mov dword ptr [esi + 0x244], edi: offset 4 higher
+0043a570	FAIL	+3b0	je 0x3d3: the condition turned round
+0043a570	FAIL	+3b0	je 0x3d3: never taken
+0043a570	FAIL	+3b6	mov eax, dword ptr [esi + 0x23c]: offset 4 higher
+0043a570	FAIL	+3bc	jne 0x3d3: always taken
+0043a570	FAIL	+3c0	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+3c6	mov eax, dword ptr [esi + 0x23c]: offset 4 higher
+0043a570	FAIL	+3d5	mov dword ptr [esi + 0x238], edi: offset 4 higher
+0043a570	FAIL	+3e1	mov eax, dword ptr [esi + 0x234]: offset 4 higher
+0043a570	FAIL	+3e7	je 0x40a: always taken
+0043a570	FAIL	+3e9	dec dword ptr [eax]: left out
+0043a570	FAIL	+3f3	jne 0x40a: the condition turned round
+0043a570	FAIL	+3f3	jne 0x40a: never taken
+0043a570	FAIL	+3fa	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+409	add esp, 4: number ^4
+0043a570	FAIL	+412	mov dword ptr [esi + 0x234], edi: offset 4 higher
+0043a570	FAIL	+41e	je 0x441: the condition turned round
+0043a570	FAIL	+41e	je 0x441: never taken
+0043a570	FAIL	+424	mov eax, dword ptr [esi + 0x22c]: offset 4 higher
+0043a570	FAIL	+42a	jne 0x441: always taken
+0043a570	FAIL	+42e	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+434	mov edx, dword ptr [esi + 0x22c]: offset 4 higher
+0043a570	FAIL	+443	mov dword ptr [esi + 0x228], edi: offset 4 higher
+0043a570	FAIL	+44f	mov eax, dword ptr [esi + 0x224]: offset 4 higher
+0043a570	FAIL	+455	je 0x478: always taken
+0043a570	FAIL	+457	dec dword ptr [eax]: left out
+0043a570	FAIL	+461	jne 0x478: the condition turned round
+0043a570	FAIL	+461	jne 0x478: never taken
+0043a570	FAIL	+468	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+477	add esp, 4: number ^4
+0043a570	FAIL	+480	mov dword ptr [esi + 0x224], edi: offset 4 higher
+0043a570	FAIL	+48c	je 0x4af: the condition turned round
+0043a570	FAIL	+48c	je 0x4af: never taken
+0043a570	FAIL	+492	mov eax, dword ptr [esi + 0x21c]: offset 4 higher
+0043a570	FAIL	+498	jne 0x4af: always taken
+0043a570	FAIL	+49c	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+4a2	mov ecx, dword ptr [esi + 0x21c]: offset 4 higher
+0043a570	FAIL	+4b1	mov dword ptr [esi + 0x218], edi: offset 4 higher
+0043a570	FAIL	+4bd	mov eax, dword ptr [esi + 0x214]: offset 4 higher
+0043a570	FAIL	+4c3	je 0x4e6: always taken
+0043a570	FAIL	+4c5	dec dword ptr [eax]: left out
+0043a570	FAIL	+4cf	jne 0x4e6: the condition turned round
+0043a570	FAIL	+4cf	jne 0x4e6: never taken
+0043a570	FAIL	+4d6	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+4e5	add esp, 4: number ^4
+0043a570	FAIL	+4ee	mov dword ptr [esi + 0x214], edi: offset 4 higher
+0043a570	FAIL	+4fa	je 0x51d: the condition turned round
+0043a570	FAIL	+4fa	je 0x51d: never taken
+0043a570	FAIL	+500	mov eax, dword ptr [esi + 0x20c]: offset 4 higher
+0043a570	FAIL	+506	jne 0x51d: always taken
+0043a570	FAIL	+50a	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+510	mov eax, dword ptr [esi + 0x20c]: offset 4 higher
+0043a570	FAIL	+51f	mov dword ptr [esi + 0x208], edi: offset 4 higher
+0043a570	FAIL	+52b	mov eax, dword ptr [esi + 0x204]: offset 4 higher
+0043a570	FAIL	+531	je 0x554: always taken
+0043a570	FAIL	+533	dec dword ptr [eax]: left out
+0043a570	FAIL	+53d	jne 0x554: the condition turned round
+0043a570	FAIL	+53d	jne 0x554: never taken
+0043a570	FAIL	+544	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+553	add esp, 4: number ^4
+0043a570	FAIL	+55c	mov dword ptr [esi + 0x204], edi: offset 4 higher
+0043a570	FAIL	+568	je 0x58b: the condition turned round
+0043a570	FAIL	+568	je 0x58b: never taken
+0043a570	FAIL	+56e	mov eax, dword ptr [esi + 0x1fc]: offset 4 higher
+0043a570	FAIL	+574	jne 0x58b: always taken
+0043a570	FAIL	+578	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+57e	mov edx, dword ptr [esi + 0x1fc]: offset 4 higher
+0043a570	FAIL	+58d	mov dword ptr [esi + 0x1f8], edi: offset 4 higher
+0043a570	FAIL	+599	mov eax, dword ptr [esi + 0x1f4]: offset 4 higher
+0043a570	FAIL	+59f	je 0x5c2: always taken
+0043a570	FAIL	+5a1	dec dword ptr [eax]: left out
+0043a570	FAIL	+5ab	jne 0x5c2: the condition turned round
+0043a570	FAIL	+5ab	jne 0x5c2: never taken
+0043a570	FAIL	+5b2	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+5c1	add esp, 4: number ^4
+0043a570	FAIL	+5ca	mov dword ptr [esi + 0x1f4], edi: offset 4 higher
+0043a570	FAIL	+5d6	je 0x5f9: the condition turned round
+0043a570	FAIL	+5d6	je 0x5f9: never taken
+0043a570	FAIL	+5dc	mov eax, dword ptr [esi + 0x1ec]: offset 4 higher
+0043a570	FAIL	+5e2	jne 0x5f9: always taken
+0043a570	FAIL	+5e6	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+5ec	mov ecx, dword ptr [esi + 0x1ec]: offset 4 higher
+0043a570	FAIL	+5fb	mov dword ptr [esi + 0x1e8], edi: offset 4 higher
+0043a570	FAIL	+607	mov eax, dword ptr [esi + 0x1e4]: offset 4 higher
+0043a570	FAIL	+60d	je 0x630: always taken
+0043a570	FAIL	+60f	dec dword ptr [eax]: left out
+0043a570	FAIL	+619	jne 0x630: the condition turned round
+0043a570	FAIL	+619	jne 0x630: never taken
+0043a570	FAIL	+620	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+62f	add esp, 4: number ^4
+0043a570	FAIL	+638	mov dword ptr [esi + 0x1e4], edi: offset 4 higher
+0043a570	FAIL	+644	je 0x667: the condition turned round
+0043a570	FAIL	+644	je 0x667: never taken
+0043a570	FAIL	+64a	mov eax, dword ptr [esi + 0x1dc]: offset 4 higher
+0043a570	FAIL	+650	jne 0x667: always taken
+0043a570	FAIL	+654	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+65a	mov eax, dword ptr [esi + 0x1dc]: offset 4 higher
+0043a570	FAIL	+669	mov dword ptr [esi + 0x1d8], edi: offset 4 higher
+0043a570	FAIL	+675	mov eax, dword ptr [esi + 0x1d4]: offset 4 higher
+0043a570	FAIL	+67b	je 0x69e: always taken
+0043a570	FAIL	+67d	dec dword ptr [eax]: left out
+0043a570	FAIL	+687	jne 0x69e: the condition turned round
+0043a570	FAIL	+687	jne 0x69e: never taken
+0043a570	FAIL	+68e	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+69d	add esp, 4: number ^4
+0043a570	FAIL	+6a6	mov dword ptr [esi + 0x1d4], edi: offset 4 higher
+0043a570	FAIL	+6b2	je 0x6d5: the condition turned round
+0043a570	FAIL	+6b2	je 0x6d5: never taken
+0043a570	FAIL	+6b8	mov eax, dword ptr [esi + 0x1cc]: offset 4 higher
+0043a570	FAIL	+6be	jne 0x6d5: always taken
+0043a570	FAIL	+6c2	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+6c8	mov edx, dword ptr [esi + 0x1cc]: offset 4 higher
+0043a570	FAIL	+6d7	mov dword ptr [esi + 0x1c8], edi: offset 4 higher
+0043a570	FAIL	+6e3	mov eax, dword ptr [esi + 0x1c4]: offset 4 higher
+0043a570	FAIL	+6e9	je 0x70c: always taken
+0043a570	FAIL	+6eb	dec dword ptr [eax]: left out
+0043a570	FAIL	+6f5	jne 0x70c: the condition turned round
+0043a570	FAIL	+6f5	jne 0x70c: never taken
+0043a570	FAIL	+6fc	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+70b	add esp, 4: number ^4
+0043a570	FAIL	+714	mov dword ptr [esi + 0x1c4], edi: offset 4 higher
+0043a570	FAIL	+720	je 0x743: the condition turned round
+0043a570	FAIL	+720	je 0x743: never taken
+0043a570	FAIL	+726	mov eax, dword ptr [esi + 0x1bc]: offset 4 higher
+0043a570	FAIL	+72c	jne 0x743: always taken
+0043a570	FAIL	+730	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+736	mov ecx, dword ptr [esi + 0x1bc]: offset 4 higher
+0043a570	FAIL	+745	mov dword ptr [esi + 0x1b8], edi: offset 4 higher
+0043a570	FAIL	+751	mov eax, dword ptr [esi + 0x1b4]: offset 4 higher
+0043a570	FAIL	+757	je 0x77a: always taken
+0043a570	FAIL	+759	dec dword ptr [eax]: left out
+0043a570	FAIL	+763	jne 0x77a: the condition turned round
+0043a570	FAIL	+763	jne 0x77a: never taken
+0043a570	FAIL	+76a	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+779	add esp, 4: number ^4
+0043a570	FAIL	+782	mov dword ptr [esi + 0x1b4], edi: offset 4 higher
+0043a570	FAIL	+78e	je 0x7b1: the condition turned round
+0043a570	FAIL	+78e	je 0x7b1: never taken
+0043a570	FAIL	+794	mov eax, dword ptr [esi + 0x1ac]: offset 4 higher
+0043a570	FAIL	+79a	jne 0x7b1: always taken
+0043a570	FAIL	+79e	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+7a4	mov eax, dword ptr [esi + 0x1ac]: offset 4 higher
+0043a570	FAIL	+7b3	mov dword ptr [esi + 0x1a8], edi: offset 4 higher
+0043a570	FAIL	+7bf	mov eax, dword ptr [esi + 0x1a4]: offset 4 higher
+0043a570	FAIL	+7c5	je 0x7e8: always taken
+0043a570	FAIL	+7c7	dec dword ptr [eax]: left out
+0043a570	FAIL	+7d1	jne 0x7e8: the condition turned round
+0043a570	FAIL	+7d1	jne 0x7e8: never taken
+0043a570	FAIL	+7d8	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+7e7	add esp, 4: number ^4
+0043a570	FAIL	+7f0	mov dword ptr [esi + 0x1a4], edi: offset 4 higher
+0043a570	FAIL	+7fc	je 0x81f: the condition turned round
+0043a570	FAIL	+7fc	je 0x81f: never taken
+0043a570	FAIL	+802	mov eax, dword ptr [esi + 0x19c]: offset 4 higher
+0043a570	FAIL	+808	jne 0x81f: always taken
+0043a570	FAIL	+80c	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+812	mov edx, dword ptr [esi + 0x19c]: offset 4 higher
+0043a570	FAIL	+821	mov dword ptr [esi + 0x198], edi: offset 4 higher
+0043a570	FAIL	+82d	mov eax, dword ptr [esi + 0x194]: offset 4 higher
+0043a570	FAIL	+833	je 0x856: always taken
+0043a570	FAIL	+835	dec dword ptr [eax]: left out
+0043a570	FAIL	+83f	jne 0x856: the condition turned round
+0043a570	FAIL	+83f	jne 0x856: never taken
+0043a570	FAIL	+846	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+855	add esp, 4: number ^4
+0043a570	FAIL	+85e	mov dword ptr [esi + 0x194], edi: offset 4 higher
+0043a570	FAIL	+86a	je 0x88d: the condition turned round
+0043a570	FAIL	+86a	je 0x88d: never taken
+0043a570	FAIL	+870	mov eax, dword ptr [esi + 0x18c]: offset 4 higher
+0043a570	FAIL	+876	jne 0x88d: always taken
+0043a570	FAIL	+87a	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+880	mov ecx, dword ptr [esi + 0x18c]: offset 4 higher
+0043a570	FAIL	+88f	mov dword ptr [esi + 0x188], edi: offset 4 higher
+0043a570	FAIL	+89b	mov eax, dword ptr [esi + 0x184]: offset 4 higher
+0043a570	FAIL	+8a1	je 0x8c4: always taken
+0043a570	FAIL	+8a3	dec dword ptr [eax]: left out
+0043a570	FAIL	+8ad	jne 0x8c4: the condition turned round
+0043a570	FAIL	+8ad	jne 0x8c4: never taken
+0043a570	FAIL	+8b4	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+8c3	add esp, 4: number ^4
+0043a570	FAIL	+8cc	mov dword ptr [esi + 0x184], edi: offset 4 higher
+0043a570	FAIL	+8d8	je 0x8fb: the condition turned round
+0043a570	FAIL	+8d8	je 0x8fb: never taken
+0043a570	FAIL	+8de	mov eax, dword ptr [esi + 0x17c]: offset 4 higher
+0043a570	FAIL	+8e4	jne 0x8fb: always taken
+0043a570	FAIL	+8e8	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+8ee	mov eax, dword ptr [esi + 0x17c]: offset 4 higher
+0043a570	FAIL	+8fd	mov dword ptr [esi + 0x178], edi: offset 4 higher
+0043a570	FAIL	+909	mov eax, dword ptr [esi + 0x174]: offset 4 higher
+0043a570	FAIL	+90f	je 0x932: always taken
+0043a570	FAIL	+911	dec dword ptr [eax]: left out
+0043a570	FAIL	+91b	jne 0x932: the condition turned round
+0043a570	FAIL	+91b	jne 0x932: never taken
+0043a570	FAIL	+922	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+931	add esp, 4: number ^4
+0043a570	FAIL	+93a	mov dword ptr [esi + 0x174], edi: offset 4 higher
+0043a570	FAIL	+946	je 0x969: the condition turned round
+0043a570	FAIL	+946	je 0x969: never taken
+0043a570	FAIL	+94c	mov eax, dword ptr [esi + 0x16c]: offset 4 higher
+0043a570	FAIL	+952	jne 0x969: always taken
+0043a570	FAIL	+956	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+95c	mov edx, dword ptr [esi + 0x16c]: offset 4 higher
+0043a570	FAIL	+96b	mov dword ptr [esi + 0x168], edi: offset 4 higher
+0043a570	FAIL	+977	mov eax, dword ptr [esi + 0x164]: offset 4 higher
+0043a570	FAIL	+97d	je 0x9a0: always taken
+0043a570	FAIL	+97f	dec dword ptr [eax]: left out
+0043a570	FAIL	+989	jne 0x9a0: the condition turned round
+0043a570	FAIL	+989	jne 0x9a0: never taken
+0043a570	FAIL	+990	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+99f	add esp, 4: number ^4
+0043a570	FAIL	+9a8	mov dword ptr [esi + 0x164], edi: offset 4 higher
+0043a570	FAIL	+9b4	je 0x9d7: the condition turned round
+0043a570	FAIL	+9b4	je 0x9d7: never taken
+0043a570	FAIL	+9ba	mov eax, dword ptr [esi + 0x15c]: offset 4 higher
+0043a570	FAIL	+9c0	jne 0x9d7: always taken
+0043a570	FAIL	+9c4	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+9ca	mov ecx, dword ptr [esi + 0x15c]: offset 4 higher
+0043a570	FAIL	+9d9	mov dword ptr [esi + 0x158], edi: offset 4 higher
+0043a570	FAIL	+9e5	mov eax, dword ptr [esi + 0x154]: offset 4 higher
+0043a570	FAIL	+9eb	je 0xa0e: always taken
+0043a570	FAIL	+9ed	dec dword ptr [eax]: left out
+0043a570	FAIL	+9f7	jne 0xa0e: the condition turned round
+0043a570	FAIL	+9f7	jne 0xa0e: never taken
+0043a570	FAIL	+9fe	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+a0d	add esp, 4: number ^4
+0043a570	FAIL	+a16	mov dword ptr [esi + 0x154], edi: offset 4 higher
+0043a570	FAIL	+a22	je 0xa45: the condition turned round
+0043a570	FAIL	+a22	je 0xa45: never taken
+0043a570	FAIL	+a28	mov eax, dword ptr [esi + 0x14c]: offset 4 higher
+0043a570	FAIL	+a2e	jne 0xa45: always taken
+0043a570	FAIL	+a32	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+a38	mov eax, dword ptr [esi + 0x14c]: offset 4 higher
+0043a570	FAIL	+a47	mov dword ptr [esi + 0x148], edi: offset 4 higher
+0043a570	FAIL	+a53	mov eax, dword ptr [esi + 0x144]: offset 4 higher
+0043a570	FAIL	+a59	je 0xa7c: always taken
+0043a570	FAIL	+a5b	dec dword ptr [eax]: left out
+0043a570	FAIL	+a65	jne 0xa7c: the condition turned round
+0043a570	FAIL	+a65	jne 0xa7c: never taken
+0043a570	FAIL	+a6c	call dword ptr [eax + 4]: offset 4 higher
+0043a570	FAIL	+a7b	add esp, 4: number ^4
+0043a570	FAIL	+a84	mov dword ptr [esi + 0x144], edi: offset 4 higher
+0043a570	FAIL	+a90	je 0xab3: the condition turned round
+0043a570	FAIL	+a90	je 0xab3: never taken
+0043a570	FAIL	+a96	mov eax, dword ptr [esi + 0x13c]: offset 4 higher
+0043a570	FAIL	+a9c	jne 0xab3: always taken
+0043a570	FAIL	+aa0	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0043a570	FAIL	+aa6	mov edx, dword ptr [esi + 0x13c]: offset 4 higher
+0043a570	FAIL	+ab5	lea ecx, [esi + 0x18]: offset 4 higher
+0043a570	FAIL	+abe	mov dword ptr [esi + 0x13c], edi: offset 4 higher
+004405d0	FAIL	+2	mov esi, ecx: another register
+004405d0	FAIL	+c	je 0x17: the condition turned round
+004405d0	FAIL	+c	je 0x17: always taken
+004405d0	FAIL	+c	je 0x17: never taken
+004405d0	FAIL	+16	add esp, 4: number ^4
+00440650	FAIL	+2	mov esi, ecx: another register
+00440650	FAIL	+c	je 0x17: the condition turned round
+00440650	FAIL	+c	je 0x17: always taken
+00440650	FAIL	+c	je 0x17: never taken
+00440650	FAIL	+16	add esp, 4: number ^4
+00440cb0	FAIL	+2	mov esi, ecx: another register
+00440cb0	FAIL	+c	je 0x17: the condition turned round
+00440cb0	FAIL	+c	je 0x17: always taken
+00440cb0	FAIL	+c	je 0x17: never taken
+00440cb0	FAIL	+16	add esp, 4: number ^4
+00440d40	FAIL	+2	mov esi, ecx: another register
+00440d40	FAIL	+c	je 0x17: the condition turned round
+00440d40	FAIL	+c	je 0x17: always taken
+00440d40	FAIL	+c	je 0x17: never taken
+00440d40	FAIL	+16	add esp, 4: number ^4
+00443e20	FAIL	+3	mov esi, ecx: another register
+00443e20	FAIL	+6	mov ebx, dword ptr [esi + 0xd4]: offset 4 higher
+00443e20	FAIL	+d	mov edi, dword ptr [esi + 0xd0]: offset 4 higher
+00443e20	FAIL	+13	je 0x23: the condition turned round
+00443e20	FAIL	+13	je 0x23: always taken
+00443e20	FAIL	+13	je 0x23: never taken
+00443e20	FAIL	+16	mov ecx, edi: another register
+00443e20	FAIL	+1e	add edi, 4: number ^4
+00443e20	FAIL	+21	jne 0x15: the condition turned round
+00443e20	FAIL	+21	jne 0x15: always taken
+00443e20	FAIL	+21	jne 0x15: never taken
+00443e20	FAIL	+25	mov eax, dword ptr [esi + 0xd0]: offset 4 higher
+00443e20	FAIL	+2b	je 0x36: the condition turned round
+00443e20	FAIL	+2b	je 0x36: always taken
+00443e20	FAIL	+2b	je 0x36: never taken
+00443e20	FAIL	+35	add esp, 4: number ^4
+00443e20	FAIL	+38	mov ebx, dword ptr [esi + 0xc8]: offset 4 higher
+00443e20	FAIL	+3e	mov edi, dword ptr [esi + 0xc4]: offset 4 higher
+00443e20	FAIL	+44	je 0x54: the condition turned round
+00443e20	FAIL	+44	je 0x54: always taken
+00443e20	FAIL	+44	je 0x54: never taken
+00443e20	FAIL	+47	mov ecx, edi: another register
+00443e20	FAIL	+4f	add edi, 0x14: number ^4
+00443e20	FAIL	+52	jne 0x46: the condition turned round
+00443e20	FAIL	+52	jne 0x46: always taken
+00443e20	FAIL	+52	jne 0x46: never taken
+00443e20	FAIL	+56	mov eax, dword ptr [esi + 0xc4]: offset 4 higher
+00443e20	FAIL	+5c	je 0x67: the condition turned round
+00443e20	FAIL	+5c	je 0x67: always taken
+00443e20	FAIL	+5c	je 0x67: never taken
+00443e20	FAIL	+66	add esp, 4: number ^4
+00443e20	FAIL	+69	mov eax, dword ptr [esi + 0xb8]: offset 4 higher
+00443e20	FAIL	+6f	je 0x7a: the condition turned round
+00443e20	FAIL	+6f	je 0x7a: always taken
+00443e20	FAIL	+6f	je 0x7a: never taken
+00443e20	FAIL	+79	add esp, 4: number ^4
+00443e20	FAIL	+7c	mov ebx, dword ptr [esi + 0xb0]: offset 4 higher
+00443e20	FAIL	+82	mov edi, dword ptr [esi + 0xac]: offset 4 higher
+00443e20	FAIL	+88	je 0x9f: the condition turned round
+00443e20	FAIL	+88	je 0x9f: always taken
+00443e20	FAIL	+88	je 0x9f: never taken
+00443e20	FAIL	+8c	lea ebx, [ebx]: offset 4 higher
+00443e20	FAIL	+93	push 0: number ^4
+00443e20	FAIL	+95	mov ecx, edi: another register
+00443e20	FAIL	+9a	add edi, 8: number ^4
+00443e20	FAIL	+9d	jne 0x90: the condition turned round
+00443e20	FAIL	+9d	jne 0x90: always taken
+00443e20	FAIL	+9d	jne 0x90: never taken
+00443e20	FAIL	+a1	mov eax, dword ptr [esi + 0xac]: offset 4 higher
+00443e20	FAIL	+a7	je 0xb2: the condition turned round
+00443e20	FAIL	+a7	je 0xb2: always taken
+00443e20	FAIL	+a7	je 0xb2: never taken
+00443e20	FAIL	+b1	add esp, 4: number ^4
+00443e20	FAIL	+b4	mov ebx, dword ptr [esi + 0xa4]: offset 4 higher
+00443e20	FAIL	+ba	mov edi, dword ptr [esi + 0xa0]: offset 4 higher
+00443e20	FAIL	+c0	je 0xd1: the condition turned round
+00443e20	FAIL	+c0	je 0xd1: always taken
+00443e20	FAIL	+c0	je 0xd1: never taken
+00443e20	FAIL	+c5	push 0: number ^4
+00443e20	FAIL	+c7	mov ecx, edi: another register
+00443e20	FAIL	+cc	add edi, 8: number ^4
+00443e20	FAIL	+cf	jne 0xc2: the condition turned round
+00443e20	FAIL	+cf	jne 0xc2: always taken
+00443e20	FAIL	+cf	jne 0xc2: never taken
+00443e20	FAIL	+d3	mov eax, dword ptr [esi + 0xa0]: offset 4 higher
+00443e20	FAIL	+d9	je 0xe4: the condition turned round
+00443e20	FAIL	+d9	je 0xe4: always taken
+00443e20	FAIL	+d9	je 0xe4: never taken
+00443e20	FAIL	+e3	add esp, 4: number ^4
+00443e20	FAIL	+e6	mov ebx, dword ptr [esi + 0x98]: offset 4 higher
+00443e20	FAIL	+ec	mov edi, dword ptr [esi + 0x94]: offset 4 higher
+00443e20	FAIL	+f2	je 0x103: the condition turned round
+00443e20	FAIL	+f2	je 0x103: always taken
+00443e20	FAIL	+f2	je 0x103: never taken
+00443e20	FAIL	+f7	push 0: number ^4
+00443e20	FAIL	+f9	mov ecx, edi: another register
+00443e20	FAIL	+fe	add edi, 8: number ^4
+00443e20	FAIL	+101	jne 0xf4: the condition turned round
+00443e20	FAIL	+101	jne 0xf4: always taken
+00443e20	FAIL	+101	jne 0xf4: never taken
+00443e20	FAIL	+105	mov eax, dword ptr [esi + 0x94]: offset 4 higher
+00443e20	FAIL	+10b	je 0x116: the condition turned round
+00443e20	FAIL	+10b	je 0x116: always taken
+00443e20	FAIL	+10b	je 0x116: never taken
+00443e20	FAIL	+115	add esp, 4: number ^4
+00443e20	FAIL	+118	lea ecx, [esi + 0x74]: offset 4 higher
+00443e20	FAIL	+120	lea ecx, [esi + 0x70]: offset 4 higher
+00443e20	FAIL	+128	lea ecx, [esi + 0x6c]: offset 4 higher
+00443e20	FAIL	+130	lea ecx, [esi + 0x68]: offset 4 higher
+00443e20	FAIL	+138	lea ecx, [esi + 0x64]: offset 4 higher
+00443e20	FAIL	+140	lea ecx, [esi + 0x60]: offset 4 higher
+00443e20	FAIL	+148	lea ecx, [esi + 0x5c]: offset 4 higher
+00443e20	FAIL	+150	lea ecx, [esi + 0x34]: offset 4 higher
+00443e20	FAIL	+158	lea ecx, [esi + 0x30]: offset 4 higher
+00443e20	FAIL	+160	mov ecx, esi: another register
+00444f20	FAIL	+2	mov esi, ecx: another register
+00444f20	FAIL	+b	test byte ptr [esp + 8], 1: offset 4 higher
+00444f20	FAIL	+c	test byte ptr [esp + 8], 1: number ^4
+00444f20	FAIL	+d	je 0x18: the condition turned round
+00444f20	FAIL	+d	je 0x18: always taken
+00444f20	FAIL	+d	je 0x18: never taken
+00444f20	FAIL	+17	add esp, 4: number ^4
+00444f20	FAIL	+19	mov eax, esi: another register
+00444f20	FAIL	+1c	ret 4: number ^4
