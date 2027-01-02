@@ -1,17 +1,8 @@
 // Behaviour test for 0x00C94310 libvorbis dipole_hypot (copy of the logic).
 #include <cstdio>
 #include <cmath>
-static float dipole_hypot(float a, float b)
-{
-    if (a > 0.) {
-        if (b > 0.) return (float)std::sqrt((double)(a * a + b * b));
-        if (a > -b) return (float)std::sqrt((double)(a * a - b * b));
-        return (float)-std::sqrt((double)(b * b - a * a));
-    }
-    if (b < 0.) return (float)-std::sqrt((double)(a * a + b * b));
-    if (-a > b) return (float)-std::sqrt((double)(a * a - b * b));
-    return (float)std::sqrt((double)(b * b - a * a));
-}
+extern "C" void* __fastcall _vorbis_block_alloc(void*, long) { std::printf("unexpected call\n"); return 0; }
+extern "C" float __fastcall dipole_hypot(float a, float b);          // the row's own object
 static int near(float a, float b) { float d = a - b; return d < 1e-4f && d > -1e-4f; }
 int main()
 {

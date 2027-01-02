@@ -1,0 +1,3 @@
+# leaf @res0_pack@8  source_a=yes  
+EQ	EQ	00c9fe70	a	static	14	14	y	y	@ilog@4
+EQ	EQ	00c9fe80	a,b	strong	20	20	y	y	@icount@4

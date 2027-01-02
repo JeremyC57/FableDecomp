@@ -1,12 +1,14 @@
 // Behaviour test for 0x00C8AAF0 ov_time_total (vorbisfile): copy of the model and the logic.
 #include <cstdio>
 #include <cstdlib>
+#include <cmath>
+#pragma comment(linker,"/alternatename:@vorbis_synthesis_halfrate_p@4=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_sync_clear@4=_not_called")
 #pragma comment(linker,"/alternatename:?GetSize@PKCBufferedReader@@QAEKXZ=_not_called")
 #pragma comment(linker,"/alternatename:?ReadBlock@PKCBufferedReader@@QAE_NPAXK@Z=_not_called")
 #pragma comment(linker,"/alternatename:?Seek@PKCBufferedReader@@QAE_NJW4ESeekOrigin@@@Z=_not_called")
 #pragma comment(linker,"/alternatename:?Tell@PKCBufferedReader@@QAEKXZ=_not_called")
 #pragma comment(linker,"/alternatename:@_analysis_output_always@32=_not_called")
-#pragma comment(linker,"/alternatename:@host_is_big_endian@0=_not_called")
 #pragma comment(linker,"/alternatename:@ogg_page_continued@4=_not_called")
 #pragma comment(linker,"/alternatename:@ogg_page_eos@4=_not_called")
 #pragma comment(linker,"/alternatename:@ogg_page_granulepos@4=_not_called")
@@ -23,10 +25,6 @@
 #pragma comment(linker,"/alternatename:@ogg_sync_pageseek@8=_not_called")
 #pragma comment(linker,"/alternatename:@ogg_sync_reset@4=_not_called")
 #pragma comment(linker,"/alternatename:@ogg_sync_wrote@8=_not_called")
-#pragma comment(linker,"/alternatename:@ov_clear@4=_not_called")
-#pragma comment(linker,"/alternatename:@ov_halfrate_p@4=_not_called")
-#pragma comment(linker,"/alternatename:@ov_pcm_total@8=_not_called")
-#pragma comment(linker,"/alternatename:@ov_time_seek_page@12=_not_called")
 #pragma comment(linker,"/alternatename:@vorbis_block_clear@4=_not_called")
 #pragma comment(linker,"/alternatename:@vorbis_block_init@8=_not_called")
 #pragma comment(linker,"/alternatename:@vorbis_comment_clear@4=_not_called")
@@ -48,7 +46,7 @@
 #pragma comment(linker,"/alternatename:@vorbis_synthesis_trackonly@8=_not_called")
 #pragma comment(linker,"/alternatename:@vorbis_window@8=_not_called")
 extern "C" void not_called() { std::printf("unexpected call\n"); std::exit(9); }
-extern "C" { static int* __cdecl ErrnoPlace() { return 0; } int* (__cdecl* _imp___errno)(void) = ErrnoPlace; }
+extern "C" { static int* __cdecl ErrnoPlace() { return 0; } int* (__cdecl* _imp___errno)(void) = ErrnoPlace; double (__cdecl* _imp__floor)(double) = std::floor; }
 #ifdef _MSC_VER
 typedef __int64 ogg_int64_t;
 #else

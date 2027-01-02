@@ -1,14 +1,11 @@
 // Behaviour test for 0x00C9FE80 icount (libvorbis res0.c): copy of the logic -- number of set bits.
 #include <cstdio>
-int icount(unsigned int v)
-{
-    int ret = 0;
-    while (v) {
-        ret += v & 1;
-        v >>= 1;
-    }
-    return (ret);
-}
+#include <cstdlib>
+#pragma comment(linker,"/alternatename:@oggpack_write@12=_not_called")
+#pragma comment(linker,"/alternatename:@oggpack_read@8=_not_called")
+#pragma comment(linker,"/alternatename:@res0_free_info@4=_not_called")
+extern "C" void not_called() { std::printf("unexpected call\n"); std::exit(9); }
+extern "C" int __fastcall icount(unsigned int v);          // the row's own object
 int main()
 {
     int ok = 1;

@@ -23,31 +23,15 @@ struct ogg_stream_state {               // 0x168 bytes
     ogg_int64_t    granulepos;          // +0x160
 };
 
-static int ogg_stream_reset(ogg_stream_state* os)
-{
-    os->body_fill = 0;
-    os->body_returned = 0;
-
-    os->lacing_fill = 0;
-    os->lacing_packet = 0;
-    os->lacing_returned = 0;
-
-    os->header_fill = 0;
-
-    os->e_o_s = 0;
-    os->b_o_s = 0;
-    os->pageno = -1;
-    os->packetno = 0;
-    os->granulepos = 0;
-
-    return (0);
-}
-
+extern "C" int __fastcall ogg_stream_reset(ogg_stream_state* os);          // the row's own object
 int main()
 {
     int ok;
     static ogg_stream_state os; os.body_fill = 5; os.lacing_fill = 3; os.serialno = 77; os.pageno = 9; os.packetno = 4; os.granulepos = 8;
     ok = ogg_stream_reset(&os) == 0 && os.body_fill == 0 && os.lacing_fill == 0 && os.serialno == 77 && os.pageno == -1 && os.packetno == 0 && os.granulepos == 0 && sizeof(ogg_stream_state) == 0x168;
+    static ogg_stream_state now, want; std::memset(&now, 0x55, sizeof now); std::memset(&want, 0x55, sizeof want);      // every other member stays as it is
+    want.body_fill = want.body_returned = want.lacing_fill = want.lacing_packet = want.lacing_returned = 0; want.header_fill = want.e_o_s = want.b_o_s = 0; want.pageno = -1; want.packetno = want.granulepos = 0;
+    ok = ok && ogg_stream_reset(&now) == 0 && std::memcmp(&now, &want, sizeof now) == 0;
     std::printf(ok ? "00c8d970_TEST PASS\n" : "00c8d970_TEST FAIL\n");
     return ok ? 0 : 1;
 }

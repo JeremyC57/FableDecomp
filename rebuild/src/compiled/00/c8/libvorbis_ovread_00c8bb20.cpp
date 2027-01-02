@@ -8,9 +8,8 @@
 //   vorbis_synthesis_read 0x00C90930, vorbis_ftoi 0x00C89BE0 (os.h's MSVC `fld f ; fistp i` helper, the double pushed, callee-pop
 //   `ret 8`; libpk's os.h leaves vorbis_fpu_setround / restore empty: no fnstcw/fldcw in the body). Caller: COggVorbisStream::Read
 //   0x00C886B0 (landed, `ov_read(&m_vf, out, remaining, 0, 2, 1, &bitstream)`).
-// Unit (kit C_VORBIS_1): this file is the one unit of lib/vorbisfile.c for 31 rows. It holds the statics, opening, seeking, decoding, seeking by time and
-//   crosslapping; all 32 functions that have a row are equal to Fable.exe. /GS is the flag of the whole file: ov_raw_seek reads the cookie at 0x00C8AB76.
-//   Twelve short functions of vorbisfile.c (ov_clear 0x00C8A7E0, ov_pcm_total 0x00C8AA80 and others) still have files of their own.
+// Unit (kit C_VORBIS_1): this file is the one unit of lib/vorbisfile.c for 44 rows (kits C_VORBIS_1 and C_VORBIS_2): every function of the file that
+//   has a row stands here, and all of them are equal to Fable.exe. /GS is the flag of the whole file: ov_raw_seek reads the cookie at 0x00C8AB76.
 // Extent note: the catalogued 1132-byte extent 0x00C8BB20 holds TWO functions: ov_read (950 bytes) and, after the int3 pad,
 //   vorbisfile.c's ov_read_float 0x00C8BEE0 (172 bytes, `ret 8`), the next function in file order (then _ov_splice 0x00C8BF90, landed).
 //   Both are in this TU; graded against the split extents (trim_oracle.tsv); the chunk oracle's row needs splitting at landing.
@@ -171,15 +170,12 @@ typedef struct ogg_page {
     unsigned char* body;
     long body_len;
 } ogg_page;
-// libpk's stream reader (the OggVorbis_File datasource; COggVorbisStream's +4 member, vtable 0x012B8458).
-enum ESeekOrigin { SEEK_ORIGIN_CURRENT = 0, SEEK_ORIGIN_END = 1, SEEK_ORIGIN_START = 2 };
-class PKCBufferedReader {
-public:
-    unsigned long Tell();                              // 0x00C4AA20 (landed)
-    unsigned long GetSize();                           // 0x00C4AA30 (landed)
-    bool Seek(long offset, ESeekOrigin origin);        // 0x00C4AFD0 (landed): the reader's fseek
-    bool ReadBlock(void* buffer, unsigned long size);  // 0x00C4B890
-};
+// libpk's stream reader, the OggVorbis_File datasource: Tell 0x00C4AA20, GetSize 0x00C4AA30, Seek 0x00C4AFD0, ReadBlock 0x00C4B890.
+#define FABLE_RETAIL_PKCBUFFEREDREADER_POLL_PASS23
+#define FABLE_RETAIL_PKCBUFFEREDREADER_GETSIZE_SEEK
+#define FABLE_RETAIL_PKCBUFFEREDREADER_READBLOCK
+#define FABLE_RETAIL_PKCBUFFEREDREADER_STREAM
+#include "libpk/PKCBufferedReader.h"
 extern "C" {
 char* __fastcall ogg_sync_buffer(ogg_sync_state* oy, long size);       // 0x00C8D470
 int __fastcall ogg_sync_wrote(ogg_sync_state* oy, long bytes);         // 0x00C8D4F0
@@ -726,6 +722,36 @@ static __declspec(noinline) int __stdcall _fetch_and_process_packet(OggVorbis_Fi
         ogg_stream_pagein(&vf->os, &og);
     }
 }
+
+__declspec(dllimport) void __cdecl free(void* block);
+int __fastcall ogg_stream_clear(ogg_stream_state* os);                                  // 0x00C8CE80
+int __fastcall ogg_sync_clear(ogg_sync_state* oy);                                      // 0x00C8D420
+
+int __fastcall ov_clear(OggVorbis_File* vf)                                             // 0x00C8A7E0
+{
+    if (vf) {
+        vorbis_block_clear(&vf->vb);
+        vorbis_dsp_clear(&vf->vd);
+        ogg_stream_clear(&vf->os);
+
+        if (vf->vi && vf->links) {
+            int i;
+            for (i = 0; i < vf->links; i++) {
+                vorbis_info_clear(vf->vi + i);
+                vorbis_comment_clear(vf->vc + i);
+            }
+            free(vf->vi);
+            free(vf->vc);
+        }
+        if (vf->dataoffsets) free(vf->dataoffsets);
+        if (vf->pcmlengths) free(vf->pcmlengths);
+        if (vf->serialnos) free(vf->serialnos);
+        if (vf->offsets) free(vf->offsets);
+        ogg_sync_clear(&vf->oy);
+        memset(vf, 0, sizeof(*vf));
+    }
+    return 0;
+}
 #pragma auto_inline(on)
 
 int __fastcall ov_halfrate(OggVorbis_File* vf, int flag)                                // 0x00C8A8B0
@@ -745,10 +771,65 @@ int __fastcall ov_halfrate(OggVorbis_File* vf, int flag)                        
     return 0;
 }
 
+int __fastcall vorbis_synthesis_halfrate_p(vorbis_info* vi);                           // 0x00C8F050
+#pragma auto_inline(off)
+int __fastcall ov_halfrate_p(OggVorbis_File* vf)                                        // 0x00C8A920
+{
+    if (vf->vi == 0) return OV_EINVAL;
+    return vorbis_synthesis_halfrate_p(vf->vi);
+}
+
+long __fastcall ov_seekable(OggVorbis_File* vf)                                         // 0x00C8A950
+{
+    return vf->seekable;
+}
+
+long __fastcall ov_bitrate_instant(OggVorbis_File* vf)                                  // 0x00C8A960
+{
+    int link = (vf->seekable ? vf->current_link : 0);
+    long ret;
+    if (vf->ready_state < OPENED) return (OV_EINVAL);
+    if (vf->samptrack == 0) return (OV_FALSE);
+    ret = vf->bittrack / vf->samptrack * vf->vi[link].rate + .5;
+    vf->bittrack = 0.f;
+    vf->samptrack = 0.f;
+    return (ret);
+}
+
+ogg_int64_t __fastcall ov_raw_total(OggVorbis_File* vf, int i)                          // 0x00C8AA00
+{
+    if (vf->ready_state < OPENED) return (OV_EINVAL);
+    if (!vf->seekable || i >= vf->links) return (OV_EINVAL);
+    if (i < 0) {
+        ogg_int64_t acc = 0;
+        int i;
+        for (i = 0; i < vf->links; i++)
+            acc += ov_raw_total(vf, i);
+        return (acc);
+    } else {
+        return (vf->offsets[i + 1] - vf->offsets[i]);
+    }
+}
+
+ogg_int64_t __fastcall ov_pcm_total(OggVorbis_File* vf, int i)                          // 0x00C8AA80
+{
+    if (vf->ready_state < OPENED) return (OV_EINVAL);
+    if (!vf->seekable || i >= vf->links) return (OV_EINVAL);
+    if (i < 0) {
+        ogg_int64_t acc = 0;
+        int i;
+        for (i = 0; i < vf->links; i++)
+            acc += ov_pcm_total(vf, i);
+        return (acc);
+    } else {
+        return (vf->pcmlengths[i * 2 + 1]);
+    }
+}
+#pragma auto_inline(on)
+
 #define PARTOPEN 1
 int __fastcall ogg_sync_init(ogg_sync_state* oy);                                     // 0x00C8D400
 int __fastcall ogg_stream_init(ogg_stream_state* os, int serialno);                   // 0x00C8CE20
-int __fastcall ov_clear(OggVorbis_File* vf);                                          // 0x00C8A7E0
 
 int __fastcall ov_raw_seek(OggVorbis_File* vf, ogg_int64_t pos);                       // 0x00C8AB70
 
@@ -888,7 +969,6 @@ int __fastcall ov_test_callbacks(void* f, OggVorbis_File* vf, char* initial, lon
 #define OV_ENOSEEK -138
 #define OV_EBADPACKET -136
 int __fastcall ogg_stream_reset(ogg_stream_state* os);                                 // 0x00C8D970
-int __fastcall ogg_stream_clear(ogg_stream_state* os);                                 // 0x00C8CE80
 int __fastcall ogg_page_eos(ogg_page* og);                                             // 0x00C8CD20
 int __fastcall ogg_page_continued(ogg_page* og);                                       // 0x00C8CD00
 int __fastcall ogg_stream_packetpeek(ogg_stream_state* os, ogg_packet* op);            // 0x00C8DB20
@@ -896,7 +976,6 @@ int __fastcall vorbis_synthesis_restart(vorbis_dsp_state* v);                   
 int __fastcall vorbis_synthesis_trackonly(vorbis_block* vb, ogg_packet* op);           // 0x00C8EEF0
 int __fastcall vorbis_synthesis_read(vorbis_dsp_state* v, int samples);                // 0x00C90930
 int __fastcall vorbis_info_blocksize(vorbis_info* vi, int zo);                         // 0x00C8DF60
-ogg_int64_t __fastcall ov_pcm_total(OggVorbis_File* vf, int i);                        // 0x00C8AA80
 
 /* seek to an offset relative to the *compressed* data. This also
    scans packets to update the PCM cursor. It will cross a logical
@@ -1361,6 +1440,62 @@ int __fastcall ov_time_seek(OggVorbis_File* vf, double seconds)
     }
 }
 
+#pragma auto_inline(off)
+int __fastcall ov_time_seek_page(OggVorbis_File* vf, double seconds)                    // 0x00C8B880
+{
+    /* translate time to PCM position and call ov_pcm_seek_page */
+
+    int link = -1;
+    ogg_int64_t pcm_total = ov_pcm_total(vf, -1);
+    double time_total = ov_time_total(vf, -1);
+
+    if (vf->ready_state < OPENED) return (OV_EINVAL);
+    if (!vf->seekable) return (OV_ENOSEEK);
+    if (seconds < 0 || seconds > time_total) return (OV_EINVAL);
+
+    /* which bitstream section does this time offset occur in? */
+    for (link = vf->links - 1; link >= 0; link--) {
+        pcm_total -= vf->pcmlengths[link * 2 + 1];
+        time_total -= ov_time_total(vf, link);
+        if (seconds >= time_total) break;
+    }
+
+    /* enough information to convert time offset to pcm offset */
+    {
+        ogg_int64_t target = pcm_total + (seconds - time_total) * vf->vi[link].rate;
+        return (ov_pcm_seek_page(vf, target));
+    }
+}
+
+ogg_int64_t __fastcall ov_pcm_tell(OggVorbis_File* vf)                                  // 0x00C8B9B0
+{
+    if (vf->ready_state < OPENED) return (OV_EINVAL);
+    return (vf->pcm_offset);
+}
+
+double __fastcall ov_time_tell(OggVorbis_File* vf)                                      // 0x00C8B9D0
+{
+    int link = 0;
+    ogg_int64_t pcm_total = 0;
+    double time_total = 0.f;
+
+    if (vf->ready_state < OPENED) return (OV_EINVAL);
+    if (vf->seekable) {
+        pcm_total = ov_pcm_total(vf, -1);
+        time_total = ov_time_total(vf, -1);
+
+        /* which bitstream section does this time offset occur in? */
+        for (link = vf->links - 1; link >= 0; link--) {
+            pcm_total -= vf->pcmlengths[link * 2 + 1];
+            time_total -= ov_time_total(vf, link);
+            if (vf->pcm_offset >= pcm_total) break;
+        }
+    }
+
+    return ((double)time_total + (double)(vf->pcm_offset - pcm_total) / vf->vi[link].rate);
+}
+#pragma auto_inline(on)
+
 
 /* ---- vorbisfile.c decode entry points (ov_read 0x00C8BB20, ov_read_float 0x00C8BEE0) ---- */
 __declspec(noinline) vorbis_info * __fastcall ov_info(OggVorbis_File *vf,int link){         /* 0x00C8BAB0 (same TU: leaves ecx alone) */
@@ -1379,7 +1514,33 @@ __declspec(noinline) vorbis_info * __fastcall ov_info(OggVorbis_File *vf,int lin
     return vf->vi;
   }
 }
-int __fastcall host_is_big_endian(void);                                                 // 0x00C8BB10 (landed)
+#pragma auto_inline(off)
+vorbis_comment* __fastcall ov_comment(OggVorbis_File* vf, int link)                     // 0x00C8BAE0
+{
+    if (vf->seekable) {
+        if (link < 0)
+            if (vf->ready_state >= STREAMSET)
+                return vf->vc + vf->current_link;
+            else
+                return vf->vc;
+        else
+            if (link >= vf->links)
+                return 0;
+            else
+                return vf->vc + link;
+    } else {
+        return vf->vc;
+    }
+}
+
+int __fastcall host_is_big_endian(void)                                                 // 0x00C8BB10
+{
+    long pattern = 0xfeedface;          // ogg_int32_t
+    unsigned char* bytewise = (unsigned char*)&pattern;
+    if (bytewise[0] == 0xfe) return 1;
+    return 0;
+}
+#pragma auto_inline(on)
 static __declspec(noinline) int __stdcall vorbis_ftoi(double f){  /* 0x00C89BE0: os.h's static vorbis_ftoi, same TU, through the shared ASM_RULES header (NF510, R509-1: file-static like os.h's `static __inline`, C name _vorbis_ftoi@8 inside this extern "C" block) */
 	int i;
 	VORBIS_FTOI(i, f);
@@ -1555,7 +1716,6 @@ void* __cdecl _alloca(unsigned int size);
 #pragma intrinsic(_alloca)
 #define alloca _alloca
 float* __fastcall vorbis_window(vorbis_dsp_state* v, int W);                            // 0x00C90C80
-int __fastcall ov_halfrate_p(OggVorbis_File* vf);                                       // 0x00C8A920
 
 static __declspec(noinline) void __stdcall _ov_splice(float **pcm,float **lappcm,
                        int n1, int n2,
@@ -1796,7 +1956,6 @@ static int __stdcall _ov_d_seek_lap(OggVorbis_File *vf,double pos,
   return(0);
 }
 
-int __fastcall ov_time_seek_page(OggVorbis_File *vf,double pos);       /* 0x00C8B880 */
 
 int __fastcall ov_time_seek_lap(OggVorbis_File *vf,double pos){
   return _ov_d_seek_lap(vf,pos,ov_time_seek);
@@ -1807,3 +1966,46 @@ int __fastcall ov_time_seek_page_lap(OggVorbis_File *vf,double pos){
 }
 
 }   // extern "C"
+
+/* ---- ov_bitrate 0x00C8CB70 ---- */
+extern "C" __declspec(dllimport) double __cdecl floor(double);               // IAT [0x01440100]
+#define rint(x)   (floor((x)+0.5f))                                           // os.h (MSVC branch)
+
+extern "C" long __fastcall ov_bitrate(OggVorbis_File *vf,int i){
+  if(vf->ready_state<OPENED)return(OV_EINVAL);
+  if(i>=vf->links)return(OV_EINVAL);
+  if(!vf->seekable && i!=0)return(ov_bitrate(vf,0));
+  if(i<0){
+    ogg_int64_t bits=0;
+    int i;
+    float br;
+    for(i=0;i<vf->links;i++)
+      bits+=(vf->offsets[i+1]-vf->dataoffsets[i])*8;
+    /* This once read: return(rint(bits/ov_time_total(vf,-1)));
+     * gcc 3.x on x86 miscompiled this at optimisation level 2 and above,
+     * so this is slightly transformed to make it work.
+     */
+    double seconds=ov_time_total(vf,-1);
+    br = bits/seconds;
+    return((float)floor((double)(br+0.5f)));   /* rint(br) of a float: math.h has `float floor(float)` in C++, and it is these two conversions */
+  }else{
+    if(vf->seekable){
+      /* return the actual bitrate */
+      return(rint((vf->offsets[i+1]-vf->dataoffsets[i])*8/ov_time_total(vf,i)));
+    }else{
+      /* return nominal if set */
+      if(vf->vi[i].bitrate_nominal>0){
+	return vf->vi[i].bitrate_nominal;
+      }else{
+	if(vf->vi[i].bitrate_upper>0){
+	  if(vf->vi[i].bitrate_lower>0){
+	    return (vf->vi[i].bitrate_upper+vf->vi[i].bitrate_lower)/2;
+	  }else{
+	    return vf->vi[i].bitrate_upper;
+	  }
+	}
+	return(OV_FALSE);
+      }
+    }
+  }
+}

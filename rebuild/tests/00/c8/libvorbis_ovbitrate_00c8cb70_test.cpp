@@ -4,74 +4,68 @@
 #include <cstdio>
 #include <cstring>
 #include <cmath>
+#include <cstdlib>
+// the object is the whole of vorbisfile.c: what the row never calls ends the test
+#pragma comment(linker,"/alternatename:?GetSize@PKCBufferedReader@@QAEKXZ=_not_called")
+#pragma comment(linker,"/alternatename:?ReadBlock@PKCBufferedReader@@QAE_NPAXK@Z=_not_called")
+#pragma comment(linker,"/alternatename:?Seek@PKCBufferedReader@@QAE_NJW4ESeekOrigin@@@Z=_not_called")
+#pragma comment(linker,"/alternatename:?Tell@PKCBufferedReader@@QAEKXZ=_not_called")
+#pragma comment(linker,"/alternatename:@__security_check_cookie@4=_not_called")
+#pragma comment(linker,"/alternatename:@_analysis_output_always@32=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_page_continued@4=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_page_eos@4=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_page_granulepos@4=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_page_serialno@4=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_stream_clear@4=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_stream_init@8=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_stream_packetout@8=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_stream_packetpeek@8=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_stream_pagein@8=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_stream_reset@4=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_stream_reset_serialno@8=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_sync_buffer@8=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_sync_clear@4=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_sync_init@4=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_sync_pageseek@8=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_sync_reset@4=_not_called")
+#pragma comment(linker,"/alternatename:@ogg_sync_wrote@8=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_block_clear@4=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_block_init@8=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_comment_clear@4=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_comment_init@4=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_dsp_clear@4=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_info_blocksize@8=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_info_clear@4=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_info_init@4=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_packet_blocksize@8=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_synthesis@8=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_synthesis_blockin@8=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_synthesis_halfrate@8=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_synthesis_halfrate_p@4=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_synthesis_headerin@12=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_synthesis_init@8=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_synthesis_lapout@8=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_synthesis_pcmout@8=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_synthesis_read@8=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_synthesis_restart@4=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_synthesis_trackonly@8=_not_called")
+#pragma comment(linker,"/alternatename:@vorbis_window@8=_not_called")
+extern "C" void not_called() { std::printf("unexpected call\n"); std::exit(9); }
+extern "C" { static int* __cdecl ErrnoPlace() { return 0; } int* (__cdecl* _imp___errno)(void) = ErrnoPlace; double (__cdecl* _imp__floor)(double) = std::floor; }   // the imports
 #ifdef _MSC_VER
 typedef __int64 ogg_int64_t;
 #else
 typedef long long ogg_int64_t;
 #endif
 typedef struct vorbis_info { int version; int channels; long rate; long bitrate_upper; long bitrate_nominal; long bitrate_lower; long bitrate_window; void *codec_setup; } vorbis_info;
-typedef struct OggVorbis_File {
-    void *datasource; int seekable; ogg_int64_t offset; ogg_int64_t end; unsigned char oy[28];
-    int links; ogg_int64_t *offsets; ogg_int64_t *dataoffsets; long *serialnos; ogg_int64_t *pcmlengths;
-    vorbis_info *vi; void *vc; ogg_int64_t pcm_offset; int ready_state;
-} OggVorbis_File;
+struct OggVorbis_File {      // the real places (libpk's fork of libvorbis 1.0.1)
+    void* datasource; int seekable; __int64 offset, end; unsigned char oy[0x1c]; int links; __int64* offsets; __int64* dataoffsets; long* serialnos; __int64* pcmlengths;
+    vorbis_info* vi; struct vorbis_comment* vc; __int64 pcm_offset; int ready_state; long current_serialno; int current_link; double bittrack, samptrack; unsigned char rest[0x400];
+};
 #define OV_FALSE  -1
 #define OV_EINVAL -131
 #define OPENED 2
-#define rint(x) (floor((x)+0.5f))
-#ifndef _MSC_VER
-#include <cstdlib>
-static inline float floorf_(float x) { return (float)std::floor((double)x); }
-#define floorf floorf_
-#endif
-/* VC7.1 <math.h> gives C++ a float overload; g++ has it in <cmath> through std::floor(float) -- both round the float result */
-static long rint_long(double x) { return (long)std::floor(x + 0.5f); }
-static long rint_long_f(float x) { return (long)(float)std::floor((double)(x + 0.5f)); }
-
-static double ov_time_total(OggVorbis_File *vf,int i){
-  if(vf->ready_state<OPENED)return(OV_EINVAL);
-  if(!vf->seekable || i>=vf->links)return(OV_EINVAL);
-  if(i<0){
-    double acc=0; int i;
-    for(i=0;i<vf->links;i++) acc+=ov_time_total(vf,i);
-    return(acc);
-  }else{
-    return((double)(vf->pcmlengths[i*2+1])/vf->vi[i].rate);
-  }
-}
-
-static long ov_bitrate(OggVorbis_File *vf,int i){
-  if(vf->ready_state<OPENED)return(OV_EINVAL);
-  if(i>=vf->links)return(OV_EINVAL);
-  if(!vf->seekable && i!=0)return(ov_bitrate(vf,0));
-  if(i<0){
-    ogg_int64_t bits=0;
-    int i;
-    float br;
-    for(i=0;i<vf->links;i++)
-      bits+=(vf->offsets[i+1]-vf->dataoffsets[i])*8;
-    double seconds=ov_time_total(vf,-1);
-    br = bits/seconds;
-    return(rint_long_f(br));
-  }else{
-    if(vf->seekable){
-      return(rint_long((vf->offsets[i+1]-vf->dataoffsets[i])*8/ov_time_total(vf,i)));
-    }else{
-      if(vf->vi[i].bitrate_nominal>0){
-	return vf->vi[i].bitrate_nominal;
-      }else{
-	if(vf->vi[i].bitrate_upper>0){
-	  if(vf->vi[i].bitrate_lower>0){
-	    return (vf->vi[i].bitrate_upper+vf->vi[i].bitrate_lower)/2;
-	  }else{
-	    return vf->vi[i].bitrate_upper;
-	  }
-	}
-	return(OV_FALSE);
-      }
-    }
-  }
-}
+extern "C" long __fastcall ov_bitrate(OggVorbis_File* vf, int i);          // the row's own object
 static int fail(const char* w){ std::printf("%s\n00c8cb70_TEST FAIL\n", w); return 1; }
 
 int main()
@@ -89,6 +83,11 @@ int main()
     if (ov_bitrate(&vf, 0) != 76800) return fail("link 0");
     if (ov_bitrate(&vf, 1) != 464000) return fail("link 1");
     if (ov_bitrate(&vf, -1) != 205867) return fail("whole file");
+    /* a link that starts behind 8 GB: 30000 bytes in 7 s = 34285.71 bps -> 34286 */
+    ogg_int64_t far_[2] = { ((ogg_int64_t)1 << 33) + 5, ((ogg_int64_t)1 << 33) + 30005 }, farData[1] = { ((ogg_int64_t)1 << 33) + 5 }, farLengths[2] = { 0, 44100 * 7 };
+    vf.links = 1; vf.offsets = far_; vf.dataoffsets = farData; vf.pcmlengths = farLengths;
+    if (ov_bitrate(&vf, 0) != 34286 || ov_bitrate(&vf, -1) != 34286) return fail("behind 8 GB");
+    vf.links = 2; vf.offsets = offsets; vf.dataoffsets = dataoffsets; vf.pcmlengths = pcmlengths;
     /* unseekable: link 0 answers for every i, from the header hints */
     vf.seekable = 0;
     vi[0].bitrate_nominal = 128000;

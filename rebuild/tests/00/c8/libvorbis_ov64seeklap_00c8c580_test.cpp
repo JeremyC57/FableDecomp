@@ -6,11 +6,11 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
+#pragma comment(linker,"/alternatename:@ogg_sync_clear@4=_not_called")
 #pragma comment(linker,"/alternatename:?GetSize@PKCBufferedReader@@QAEKXZ=_not_called")
 #pragma comment(linker,"/alternatename:?ReadBlock@PKCBufferedReader@@QAE_NPAXK@Z=_not_called")
 #pragma comment(linker,"/alternatename:?Seek@PKCBufferedReader@@QAE_NJW4ESeekOrigin@@@Z=_not_called")
 #pragma comment(linker,"/alternatename:?Tell@PKCBufferedReader@@QAEKXZ=_not_called")
-#pragma comment(linker,"/alternatename:@host_is_big_endian@0=_not_called")
 #pragma comment(linker,"/alternatename:@ogg_page_continued@4=_not_called")
 #pragma comment(linker,"/alternatename:@ogg_page_granulepos@4=_not_called")
 #pragma comment(linker,"/alternatename:@ogg_stream_packetpeek@8=_not_called")
@@ -18,7 +18,6 @@
 #pragma comment(linker,"/alternatename:@ogg_sync_init@4=_not_called")
 #pragma comment(linker,"/alternatename:@ogg_sync_reset@4=_not_called")
 #pragma comment(linker,"/alternatename:@ogg_sync_wrote@8=_not_called")
-#pragma comment(linker,"/alternatename:@ov_clear@4=_not_called")
 #pragma comment(linker,"/alternatename:@vorbis_comment_clear@4=_not_called")
 #pragma comment(linker,"/alternatename:@vorbis_comment_init@4=_not_called")
 #pragma comment(linker,"/alternatename:@vorbis_info_clear@4=_not_called")
@@ -39,7 +38,7 @@ struct Packet { unsigned char* Bytes; long Length, First, Last; int64 Granule, N
 enum { OV_EOF = -2, OV_EINVAL = -131, OV_EBADLINK = -137 };
 enum { OPEN = 2, STREAM = 3, READY = 4, SYNC_AT = 0x18, STREAM_AT = 0x78, DSP_AT = 0x1e0 };
 struct Play { File F; Info I; const char* Script; int Pages, Inits, Ins, Restarts; long PageSerial, Serials[1]; int64 Lengths[2]; int Waiting, At; float Base; int LapCount; float Lap[2][16]; float* LapPcm[2]; float* Pcm[2]; float Data[2][64]; float Window[16]; int Block, Half, NextBlock; };
-static Play* g_play[2]; static const char* g_work; static int g_wrong, g_shown, g_order; static File* g_seekFile; static double g_seekTo; static int g_seekResult;
+static Play* g_play[2]; static const char* g_work; static int g_wrong, g_shown, g_order;
 static Play* Of(void* part, int at) { for (int i = 0; i < 2; ++i) if (g_play[i] && (unsigned char*)&g_play[i]->F + at == (unsigned char*)part) return g_play[i]; return 0; }
 static Play& Dec(void* vd) { Play* p = Of(vd, DSP_AT); if (!p) { ++g_wrong; p = g_play[0]; } return *p; }
 static void Set(Play& p, int state, const char* script, int pages, float base, int block, float window)
@@ -84,13 +83,11 @@ int __fastcall vorbis_synthesis_lapout(Dsp* v, float*** pcm) { Play& p = Dec(v);
 long __fastcall vorbis_packet_blocksize(Info*, Packet*) { return 8; }
 int __fastcall vorbis_info_blocksize(Info* vi, int zo) { if (zo) ++g_wrong; Play* p = (Play*)vi->Setup; int n = p->Block; if (p->NextBlock) p->Block = p->NextBlock; return n; }
 float* __fastcall vorbis_window(Dsp* v, int w) { if (w) ++g_wrong; return Dec(v).Window; }
-int __fastcall ov_halfrate_p(File* f) { return ((Play*)f->Vi->Setup)->Half; }
-int64 __fastcall ov_pcm_total(File*, int) { return 480; }
+int __fastcall vorbis_synthesis_halfrate_p(Info* vi) { return ((Play*)vi->Setup)->Half; }
 void __fastcall _analysis_output_always(char* name, int i, float* v, int n, int bark, int dB, int64 off)
 { ++g_shown; if (i || bark || dB || off || std::strncmp(name, "pcm", 3) || v[0] != (name[3] == 'L' ? 1000.0f : 2000.0f)) ++g_wrong; g_order = g_order * 100 + n; }
-int __fastcall ov_time_seek_page(File* f, double seconds) { g_seekFile = f; g_seekTo = seconds; Play* p = (Play*)f->Vi->Setup; p->Waiting = 0; return g_seekResult; }
 static int g_errno; static int* __cdecl ErrnoPlace() { return &g_errno; }
-int* (__cdecl* _imp___errno)(void) = ErrnoPlace;                                                // the import of errno
+int* (__cdecl* _imp___errno)(void) = ErrnoPlace; double (__cdecl* _imp__floor)(double) = std::floor;          // the imports
 void not_called() { std::printf("unexpected call\n"); std::exit(9); }
 int __fastcall ov_crosslap(File* a, File* b);
 int __fastcall ov_raw_seek_lap(File* f, int64 pos);

@@ -12,24 +12,10 @@
 //   The manifest's ConvertOffsetToAbsolute is a guess (forge-autoname2); the function ends in the seek itself.
 // Shape: `sub eax,0 ; je ; dec eax ; je ; dec eax ; jne default` is the 3-case switch; the current-position and end cases
 //   share the `add eax,offset` tail, the start case takes the offset as is; `test eax,eax ; jge` is `absolute < 0`.
-enum ESeekOrigin { SEEK_ORIGIN_CURRENT = 0, SEEK_ORIGIN_END = 1, SEEK_ORIGIN_START = 2 };
-
-class PKCBufferedReader {                  // vtable 0x012B8458, 0x70 bytes
-public:
-    virtual void v00();                    // slot 0: 0x00C4AB90
-    unsigned char* m_pBufferMemory;        // +4
-    unsigned long m_blockSize;             // +8
-    long m_c;
-    unsigned long m_lookBehind;            // +0x10
-    unsigned char _pad14[0xc];
-    unsigned long m_size;                  // +0x20
-    unsigned long m_firstBlock;            // +0x24
-    unsigned long m_28;
-    unsigned long m_blockCount;            // +0x2c
-    unsigned long m_position;              // +0x30
-    bool Seek(unsigned long offset);       // 0x00C4AA40
-    bool Seek(long offset, ESeekOrigin origin);
-};
+#define FABLE_RETAIL_PKCBUFFEREDREADER_POLL_PASS23
+#define FABLE_RETAIL_PKCBUFFEREDREADER_MEMBERS
+#define FABLE_RETAIL_PKCBUFFEREDREADER_STREAM
+#include "libpk/PKCBufferedReader.h"
 
 bool PKCBufferedReader::Seek(long offset, ESeekOrigin origin)
 {

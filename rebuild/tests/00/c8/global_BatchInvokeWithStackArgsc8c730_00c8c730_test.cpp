@@ -6,19 +6,15 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
+#pragma comment(linker,"/alternatename:@ogg_sync_clear@4=_not_called")
 #pragma comment(linker,"/alternatename:?GetSize@PKCBufferedReader@@QAEKXZ=_not_called")
 #pragma comment(linker,"/alternatename:?ReadBlock@PKCBufferedReader@@QAE_NPAXK@Z=_not_called")
 #pragma comment(linker,"/alternatename:?Seek@PKCBufferedReader@@QAE_NJW4ESeekOrigin@@@Z=_not_called")
 #pragma comment(linker,"/alternatename:?Tell@PKCBufferedReader@@QAEKXZ=_not_called")
-#pragma comment(linker,"/alternatename:@host_is_big_endian@0=_not_called")
 #pragma comment(linker,"/alternatename:@ogg_page_continued@4=_not_called")
-#pragma comment(linker,"/alternatename:@ogg_page_granulepos@4=_not_called")
-#pragma comment(linker,"/alternatename:@ogg_stream_packetpeek@8=_not_called")
 #pragma comment(linker,"/alternatename:@ogg_sync_buffer@8=_not_called")
 #pragma comment(linker,"/alternatename:@ogg_sync_init@4=_not_called")
-#pragma comment(linker,"/alternatename:@ogg_sync_reset@4=_not_called")
 #pragma comment(linker,"/alternatename:@ogg_sync_wrote@8=_not_called")
-#pragma comment(linker,"/alternatename:@ov_clear@4=_not_called")
 #pragma comment(linker,"/alternatename:@vorbis_comment_clear@4=_not_called")
 #pragma comment(linker,"/alternatename:@vorbis_comment_init@4=_not_called")
 #pragma comment(linker,"/alternatename:@vorbis_info_clear@4=_not_called")
@@ -39,7 +35,7 @@ struct Packet { unsigned char* Bytes; long Length, First, Last; int64 Granule, N
 enum { OV_EOF = -2, OV_EINVAL = -131, OV_EBADLINK = -137 };
 enum { OPEN = 2, STREAM = 3, READY = 4, SYNC_AT = 0x18, STREAM_AT = 0x78, DSP_AT = 0x1e0 };
 struct Play { File F; Info I; const char* Script; int Pages, Inits, Ins, Restarts; long PageSerial, Serials[1]; int64 Lengths[2]; int Waiting, At; float Base; int LapCount; float Lap[2][16]; float* LapPcm[2]; float* Pcm[2]; float Data[2][64]; float Window[16]; int Block, Half, NextBlock; };
-static Play* g_play[2]; static const char* g_work; static int g_wrong, g_shown, g_order; static File* g_seekFile; static double g_seekTo; static int g_seekResult;
+static Play* g_play[2]; static const char* g_work; static int g_wrong, g_shown, g_order; static int64 g_pages[4], g_in, g_offsets[2] = { 0, 1000 }; static int g_page;
 static Play* Of(void* part, int at) { for (int i = 0; i < 2; ++i) if (g_play[i] && (unsigned char*)&g_play[i]->F + at == (unsigned char*)part) return g_play[i]; return 0; }
 static Play& Dec(void* vd) { Play* p = Of(vd, DSP_AT); if (!p) { ++g_wrong; p = g_play[0]; } return *p; }
 static void Set(Play& p, int state, const char* script, int pages, float base, int block, float window)
@@ -66,6 +62,9 @@ long __fastcall ogg_sync_pageseek(void* oy, Page* og)
 }
 int __fastcall ogg_page_serialno(Page* og) { return *(long*)og->Header; }
 int __fastcall ogg_page_eos(Page*) { return 0; }
+int64 __fastcall ogg_page_granulepos(Page*) { if (g_page > 2) { ++g_wrong; return -1; } return g_pages[g_page++]; }          // the pages of a seek end at these places
+int __fastcall ogg_stream_packetpeek(void* os, Packet* op) { if (!Of(os, STREAM_AT)) ++g_wrong; op->Granule = g_pages[0]; return 1; }
+int __fastcall ogg_sync_reset(void*) { return 0; }
 int __fastcall ogg_stream_reset_serialno(void*, int serial) { if (serial != 7) ++g_wrong; return 0; }
 int __fastcall ogg_stream_pagein(void* os, Page*) { Play* p = Of(os, STREAM_AT); if (p) ++p->Ins; return 0; }
 int __fastcall ogg_stream_init(void*, int) { return 0; }
@@ -84,13 +83,11 @@ int __fastcall vorbis_synthesis_lapout(Dsp* v, float*** pcm) { Play& p = Dec(v);
 long __fastcall vorbis_packet_blocksize(Info*, Packet*) { return 8; }
 int __fastcall vorbis_info_blocksize(Info* vi, int zo) { if (zo) ++g_wrong; Play* p = (Play*)vi->Setup; int n = p->Block; if (p->NextBlock) p->Block = p->NextBlock; return n; }
 float* __fastcall vorbis_window(Dsp* v, int w) { if (w) ++g_wrong; return Dec(v).Window; }
-int __fastcall ov_halfrate_p(File* f) { return ((Play*)f->Vi->Setup)->Half; }
-int64 __fastcall ov_pcm_total(File*, int) { return 480; }
+int __fastcall vorbis_synthesis_halfrate_p(Info* vi) { return ((Play*)vi->Setup)->Half; }
 void __fastcall _analysis_output_always(char* name, int i, float* v, int n, int bark, int dB, int64 off)
 { ++g_shown; if (i || bark || dB || off || std::strncmp(name, "pcm", 3) || v[0] != (name[3] == 'L' ? 1000.0f : 2000.0f)) ++g_wrong; g_order = g_order * 100 + n; }
-int __fastcall ov_time_seek_page(File* f, double seconds) { g_seekFile = f; g_seekTo = seconds; Play* p = (Play*)f->Vi->Setup; p->Waiting = 0; return g_seekResult; }
 static int g_errno; static int* __cdecl ErrnoPlace() { return &g_errno; }
-int* (__cdecl* _imp___errno)(void) = ErrnoPlace;                                                // the import of errno
+int* (__cdecl* _imp___errno)(void) = ErrnoPlace; double (__cdecl* _imp__floor)(double) = std::floor;          // the imports
 void not_called() { std::printf("unexpected call\n"); std::exit(9); }
 int __fastcall ov_crosslap(File* a, File* b);
 int __fastcall ov_raw_seek_lap(File* f, int64 pos);
@@ -107,19 +104,27 @@ static bool Spliced(Play& out, Play& in, int from, int mixed, float ww)
     return !g_wrong;
 }
 static Play a;
+// ov_time_seek_page 0x00C8B880 is the real one of the object. At RATE samples a second and with the link's own start at 20, the time of `sample` has to lead to
+// the place 20 + sample: the first page ends one sample before it, the second at it, and the third page read is the first one again. A seek to any other
+// place reads fewer or more pages.
+enum { RATE = 1 << 20 };
+static int Lap(const char* script, int before, int sample, int half, int next)
+{
+    Set(a, before ? OPEN : READY, script, before + 3, 10.0f, 16, 0.5f); a.F.Offsets = g_offsets; a.I.Rate = RATE; a.Half = half; a.NextBlock = next;
+    int64 to = 20 + sample; g_pages[0] = to - 1; g_pages[1] = to; g_pages[2] = to + 1; g_page = 0; g_wrong = 0; return ov_time_seek_page_lap(&a.F, (double)sample / RATE);
+}
 static bool RowObject()
 {
-    g_play[0] = &a; g_play[1] = 0; g_seekResult = 0;
+    g_play[0] = &a; g_play[1] = 0;
     Set(a, OPEN - 1, "", 0, 0, 16, 0); if (ov_time_seek_page_lap(&a.F, 2.5) != OV_EINVAL) return false;
-    Set(a, OPEN, "", 0, 0, 16, 0); g_seekFile = 0; if (ov_time_seek_page_lap(&a.F, 2.5) != OV_EOF || g_seekFile) return false;
-    Set(a, READY, "aaaha", 0, 10.0f, 16, 0.5f); g_wrong = 0;                                     // eight samples are kept, then the seek, then one packet
-    if (ov_time_seek_page_lap(&a.F, 2.5) != 0 || g_seekFile != &a.F || g_seekTo != 2.5 || a.Waiting != 3 || a.At != 8 || *a.Script || !Spliced(a, a, 0, 8, 0.25f)) return false;
-    Set(a, READY, "aaaha", 0, 10.0f, 16, 0.5f); a.NextBlock = 6;                                  // the block after the seek is the smaller one
-    if (ov_time_seek_page_lap(&a.F, 2.5) != 0 || a.At != 8 || !Spliced(a, a, 0, 3, 0.25f)) return false;
-    Set(a, OPEN, "haaa.a", 2, 10.0f, 16, 0.5f); a.Half = 1;                                       // half rate: four samples
-    if (ov_time_seek_page_lap(&a.F, -1.0) != 0 || g_seekTo != -1.0 || a.Inits != 1 || a.At != 4 || !Spliced(a, a, 0, 4, 0.25f)) return false;
-    Set(a, READY, "aaaa", 0, 10.0f, 16, 0.5f); g_seekResult = -138; if (ov_time_seek_page_lap(&a.F, 2.5) != -138 || a.Lap[0][0] != 1000.0f || a.Script[0] != 'a') return false;    // the seek fails
-    g_seekResult = 0; Set(a, READY, "aaa", 0, 10.0f, 16, 0.5f); if (ov_time_seek_page_lap(&a.F, 2.5) != OV_EOF || a.Lap[0][0] != 1000.0f) return false;                        // nothing after the seek
+    Set(a, OPEN, "", 0, 0, 16, 0); g_page = 0; if (ov_time_seek_page_lap(&a.F, 2.5) != OV_EOF || a.Restarts) return false;
+    // eight samples are kept, then the seek, then one packet
+    if (Lap("aaaha", 0, 250, 0, 0) != 0 || g_page != 2 || a.Pages || a.Ins != 1 || a.Restarts != 1 || a.F.PcmOffset != 249 || a.Waiting != 3 || a.At != 8 || *a.Script || !Spliced(a, a, 0, 8, 0.25f)) return false;
+    if (Lap("aaaha", 0, 475, 0, 6) != 0 || a.F.PcmOffset != 474 || a.At != 8 || !Spliced(a, a, 0, 3, 0.25f)) return false;                          // the block after the seek is the smaller one
+    if (Lap("haaa.a", 1, 50, 1, 0) != 0 || a.F.PcmOffset != 49 || a.Inits != 1 || a.At != 4 || a.Pages || !Spliced(a, a, 0, 4, 0.25f)) return false;    // half rate: four samples
+    if (Lap("aaaa", 0, -1, 0, 0) != OV_EINVAL || a.Lap[0][0] != 1000.0f || a.Script[0] != 'a' || a.Restarts || g_page) return false;             // the seek fails: before the start
+    if (Lap("aaaa", 0, 501, 0, 0) != OV_EINVAL || a.Lap[0][0] != 1000.0f || a.Script[0] != 'a' || a.Restarts || g_page) return false;             // and behind the end
+    if (Lap("aaa", 0, 250, 0, 0) != OV_EOF || a.Restarts != 1 || a.Lap[0][0] != 1000.0f) return false;                                                // nothing after the seek
     return !g_wrong;
 }
 }   // namespace row

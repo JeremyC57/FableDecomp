@@ -1,0 +1,3 @@
+# leaf @round_hypot@8  source_a=yes  
+EQ	EQ	00c94310	a2,b,c	strong	213	213	n	n	@dipole_hypot@8
+EQ	EQ	00c94490	b,c	strong	276	276	n	n	@_vp_quantize_couple_memo@20

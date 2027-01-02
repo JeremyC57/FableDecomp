@@ -12,6 +12,10 @@
 #if defined(FABLE_RETAIL_CSEGMENTFILE_PASS23) || defined(FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23)
 #include "libpk/PKCBufferedReaderParams.h"
 #endif
+#ifdef FABLE_RETAIL_PKCBUFFEREDREADER_STREAM
+// The switch in 0x00C4AFD0 shows the values: 0 adds the current position, 1 the size (+0x20), 2 takes the offset as it is. Descriptive names.
+enum ESeekOrigin { SEEK_ORIGIN_CURRENT = 0, SEEK_ORIGIN_END = 1, SEEK_ORIGIN_START = 2 };
+#endif
 #ifdef FABLE_RETAIL_PKCBUFFEREDREADER_MEMBERS
 // Opt-in (the constructor 0x00C4B300 and the destructor 0x00C4B270): the whole class, 0x70 bytes, class table 0x012B8458. The constructor proves which
 // block is which: +0x04 gets one byte per buffer, all 0xFF, +0x1C the memory, block size times number of buffers. Descriptive names.
@@ -27,6 +31,12 @@ public:
  ~PKCBufferedReader();                                   // 0x00C4B270
  virtual void OnReadComplete(bool success,unsigned char* pRequestId);     // slot 0: 0x00C4AB90
  void ReturnAllBuffers();                                // 0x00C4B010
+ #ifdef FABLE_RETAIL_PKCBUFFEREDREADER_STREAM
+ // Opt-in (rows 0x00C8BB20 and 0x00C4AFD0): the reader as vorbisfile.c uses it. Descriptive names (libpk has no PDB), the spellings of the landed rows. Declarations only.
+ unsigned long Tell();                                   // 0x00C4AA20
+ bool Seek(long offset, ESeekOrigin origin);             // 0x00C4AFD0: works out the absolute offset, then calls Seek(unsigned long) 0x00C4AA40
+ bool Seek(unsigned long offset);                        // 0x00C4AA40
+ #endif
  unsigned char* m_pBufferStates;                         // +0x04 one byte per buffer: 0xFF free or read, 0xFE claimed, else the first buffer of its read
  unsigned long m_blockSize;                              // +0x08
  unsigned long m_lookAhead;                              // +0x0C blocks
@@ -86,6 +96,11 @@ public:
  // (?GetSize@PKCBufferedReader@@QAEKXZ from 0x00C89C10, ?Seek@PKCBufferedReader@@QAE_NK@Z from 0x00C4AFD0). Declarations only.
  unsigned long GetSize();
  bool Seek(unsigned long offset);
+ #endif
+ #ifdef FABLE_RETAIL_PKCBUFFEREDREADER_STREAM
+ // Opt-in (rows 0x00C8BB20 and 0x00C4AFD0): the reader as vorbisfile.c uses it. Descriptive names (libpk has no PDB), the spellings of the landed rows. Declarations only.
+ unsigned long Tell();                                   // 0x00C4AA20
+ bool Seek(long offset, ESeekOrigin origin);             // 0x00C4AFD0: works out the absolute offset, then calls Seek(unsigned long) 0x00C4AA40
  #endif
  #ifdef FABLE_RETAIL_PKCBUFFEREDREADER_RETURNALLBUFFERS
  // Opt-in (NF42 round 5, row 0x00C4B010): ReturnBuffer(0) until m_outstanding (+0x68) is zero. No libpk PDB or SDK symbol exists:

@@ -476,6 +476,14 @@ extern "C" void __fastcall res0_free_info(vorbis_info_residue*);
 #ifdef _MSC_VER
 #pragma auto_inline(off)
 #endif
+extern "C" static int ilog(unsigned int v){
+  int ret=0;
+  while(v){
+    ret++;
+    v>>=1;
+  }
+  return(ret);
+}
 extern "C" int __fastcall icount(unsigned int v){
   int ret=0;
   while(v){
@@ -487,6 +495,35 @@ extern "C" int __fastcall icount(unsigned int v){
 #ifdef _MSC_VER
 #pragma auto_inline(on)
 #endif
+extern "C" void __fastcall oggpack_write(oggpack_buffer*,unsigned long,int);
+extern "C" void __fastcall res0_pack(vorbis_info_residue *vr,oggpack_buffer *opb){
+  vorbis_info_residue0 *info=(vorbis_info_residue0 *)vr;
+  int j,acc=0;
+  oggpack_write(opb,info->begin,24);
+  oggpack_write(opb,info->end,24);
+
+  oggpack_write(opb,info->grouping-1,24);  /* residue vectors to group and 
+					     code with a partitioned book */
+  oggpack_write(opb,info->partitions-1,6); /* possible partition choices */
+  oggpack_write(opb,info->groupbook,8);  /* group huffman book */
+
+  /* secondstages is a bitmask; as encoding progresses pass by pass, a
+     bitmask of one indicates this partition class has bits to write
+     this pass */
+  for(j=0;j<info->partitions;j++){
+    if(ilog(info->secondstages[j])>3){
+      /* yes, this is a minor hack due to not thinking ahead */
+      oggpack_write(opb,info->secondstages[j],3); 
+      oggpack_write(opb,1,1);
+      oggpack_write(opb,info->secondstages[j]>>3,5); 
+    }else
+      oggpack_write(opb,info->secondstages[j],4); /* trailing zero */
+    acc+=icount(info->secondstages[j]);
+  }
+  for(j=0;j<acc;j++)
+    oggpack_write(opb,info->booklist[j],8);
+
+}
 extern "C" vorbis_info_residue* __fastcall res0_unpack(vorbis_info *vi,oggpack_buffer *opb){
   int j,acc=0;
   vorbis_info_residue0 *info=(vorbis_info_residue0*)_ogg_calloc(1,sizeof(*info));
