@@ -1,0 +1,8 @@
+??1?$_Vector_base@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAE@XZ
+??1?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAE@XZ
+?deallocate@?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@std@@QAEXPAU?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@2@I@Z
+??$_Construct@VCAttackHistoryCombo@@V1@@std@@YAXPAVCAttackHistoryCombo@@ABV1@@Z
+??$_Destroy@VCAttackHistoryCombo@@@std@@YAXPAVCAttackHistoryCombo@@@Z
+??$__uninitialized_copy@PBVCAttackHistoryCombo@@PAV1@@std@@YAPAVCAttackHistoryCombo@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0CAttackHistoryCombo@@QAE@ABV0@@Z
+??1CAttackHistoryCombo@@QAE@XZ

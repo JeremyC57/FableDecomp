@@ -1,0 +1,5 @@
+# leaf ??0CQ_TraderConflictEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CScriptObject@@QAE@PAX0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptObject@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0SSwordState@@QAE@XZ
+NEQ	NEQ	00dfa080	b,c	pickany	30	48	n	y	??_GCQ_TraderConflictEvilScript@NScript@@UAEPAXI@Z

@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00436fb0   RELOCATION_MATCH PASS   Get
+00a148d0   RELOCATION_MATCH PASS   CAsyncLoadingMemoryPool
+00dfa020   RELOCATION_MATCH PASS   Alloc
+
+WINS: 3
+  00436fb0 RELOCATION_MATCH CTBaseSingleton<CEngineManager>::?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ
+  00a148d0 RELOCATION_MATCH CAsyncLoadingMemoryPool::??0CAsyncLoadingMemoryPool@@QAE@XZ
+  00dfa020 RELOCATION_MATCH NScript::CQ_TraderConflictEvilScript::?Alloc@CQ_TraderConflictEvilScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+addr       parity           behav  name
+0053cef6   WARN RELOC_NAME: ??$__uninitialized_copy@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@PAV12@@std@@YIPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@PAV10@00ABU__false_type@0@@Z -> 0053cca5 labelled 'std::__uninitialized_copy<std::map<unsigned long,NUISystem::CUIState> *,std::map<unsigned long,NUISystem::CUIState> *>'
+0053cef6   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@IV12@@std@@YIPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@PAV10@IABV10@ABU__false_type@0@@Z -> 0053ccd0 labelled 'std::__uninitialized_fill_n<std::map<unsigned long,NUISystem::CUIState> *,unsigned int,std::map<unsigned long,NUISystem::CUIState> >'
+0053cef6   WARN STANDIN_LEAF ?_M_insert_overflow@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@IAEXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@ABV32@ABU__false_type@2@I_N@Z (catalog std::vector<std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>, std::allocator<std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>>>::_M_insert_overflow; names another function)
+0053cef6   RELOCATION_MATCH PASS   _M_insert_overflow
+00b67ec0   RELOCATION_MATCH PASS   AddFrameForegroundTexturesUsed
+
+WINS: 2
+  0053cef6 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@IAEXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@ABV32@ABU__false_type@2@I_N@Z
+  00b67ec0 RELOCATION_MATCH CEngineLandscapeRenderer::?AddFrameForegroundTexturesUsed@CEngineLandscapeRenderer@@QAEXPBGJM@Z
+addr       parity           behav  name
+007d2260   RELOCATION_MATCH PASS   erase
+00df5c90   RELOCATION_MATCH PASS   CQ_TraderConflictEvilScript
+
+WINS: 2
+  007d2260 RELOCATION_MATCH std::vector::?erase@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEPAVCShoveHaPennyRegionDef@@PAV3@0@Z
+  00df5c90 RELOCATION_MATCH NScript::CQ_TraderConflictEvilScript::??0CQ_TraderConflictEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

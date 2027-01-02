@@ -1,5 +1,5 @@
 // std::vector::erase(iterator first, iterator last) -- (vector<CShoveHaPennyRegionDef >) STLport range erase: assign the tail [last, finish) down onto first through the out-of-line __copy, run each vacated element's virtual destructor, set finish to the copy's end, return first
-// Leaf: ?erase@?$vector@
+// Leaf: ?erase@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEPAVCShoveHaPennyRegionDef@@PAV3@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007D2260, 77 bytes, thiscall, `ret 8`, returns first.
 // Identity: vector<CShoveHaPennyRegionDef > -- proven; evidence: its only caller is the landed vector<CShoveHaPennyRegionDef>::resize 0x007D2670 (CTavernGameShoveHaPennyDef::Transfer's sub-component vector); 48-byte elements (`add esi,30h`, the /48 divide of its __copy 0x007D14B0, which copies from +4 past the vptr) = Ego_r.pdb sizeof(CShoveHaPennyRegionDef); RTTI vtable 0x0124383C .?AVCShoveHaPennyRegionDef@@.
 // Label: the manifest's "vector_Erase_And_Destruct" is propagated across byte-identical bodies; this is STLport 4.6
@@ -11,12 +11,9 @@
 //   _M_finish = __i; return __first;` with __copy_ptrs(__false_type) = `__copy(first, last, result,
 //   random_access_iterator_tag(), (ptrdiff_t*)0)` and _Destroy = the __destroy_aux(__false_type) loop of `p->~T()`.
 #include <stddef.h>
-class CShoveHaPennyRegionDef {                                  // 48 bytes, vtable 0x0124383C (RTTI .?AVCShoveHaPennyRegionDef@@)
-public:
-    virtual ~CShoveHaPennyRegionDef();                       // slot 0
-    CShoveHaPennyRegionDef& operator=(const CShoveHaPennyRegionDef& other);
-    char _data[44];
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CSHOVEHAPENNYREGIONDEF_ASSIGN_MEMBERS
+#include "engine/CShoveHaPennyRegionDef.h"
 namespace std {
 struct __false_type { __false_type() { } };
 struct random_access_iterator_tag { random_access_iterator_tag() { } };

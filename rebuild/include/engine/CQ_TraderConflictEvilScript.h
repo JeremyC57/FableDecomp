@@ -34,6 +34,10 @@ public:
     // Opt-in (row 0x00DF5C90): Ego_r.pdb / FableWin.pdb ??0CQ_TraderConflictEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z. Declaration only.
     CQ_TraderConflictEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);   // 0x00DF5C90
 #endif
+#ifdef FABLE_RETAIL_CQ_TRADERCONFLICTEVILSCRIPT_ALLOC
+    // Opt-in (rows 0x00DF5C90 and 0x00DFA020, one file): the class's own factory. Name: Ego_r.pdb and FableWin.pdb. Declaration only.
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);   // 0x00DFA020
+#endif
     virtual void RegisterMain();                                         // 0x00DF5F50
     virtual void Main();                                                 // 0x00DF6010
     virtual void Init();

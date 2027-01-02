@@ -15,9 +15,10 @@
 //   (the `__destroy` tag reuses that byte without a second store: this TU's own `__destroy_aux` body, folded into
 //   0x004E41C0, is visible and never reads it, while `__copy_ptrs` 0x004F94D2 is emitted after this function);
 //   the tail's __uninitialized_copy is inlined (placement null test, pair-vector copy, the float as a dword move).
-//   Size TU with a frame pointer (`optimize("y", off)` + `("s", on)`).
+//   Size TU (`optimize("s", on)`): VC7.1 gives this function its frame pointer by itself, so there is no optimize("y", off); with it the copy of
+//   ??_GCAttackHistoryCombo (home 0x004E1CFC, frameless) got a frame too.
 #include "fable_compiler.h"
-#pragma optimize("y", off)
+#include <stdlib.h>
 #pragma optimize("s", on)
 
 inline void* operator new(unsigned int, void* p) { return p; }
@@ -90,6 +91,7 @@ FABLE_FORCEINLINE void _Destroy(ForwardIter first, ForwardIter last)
 template <class T> class allocator {
 public:
     allocator() { }
+    void deallocate(T* p, unsigned int) { free(p); }
 };
 
 template <class V, class A> struct _STLP_alloc_proxy : public A {
@@ -98,6 +100,7 @@ template <class V, class A> struct _STLP_alloc_proxy : public A {
 
 template <class T, class A> class _Vector_base {
 public:
+    ~_Vector_base() { if (_M_start != 0) _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
     T* _M_start;                                         // +0x00
     T* _M_finish;                                        // +0x04
     _STLP_alloc_proxy<T*, A> _M_end_of_storage;          // +0x08
@@ -110,7 +113,7 @@ public:
     unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
     unsigned int capacity() const { return (unsigned int)(this->_M_end_of_storage._M_data - this->_M_start); }
     vector(const vector& x);                             // pair vector: 0x004F9408
-    ~vector();                                           // pair vector (frees the block)
+    ~vector() { }                                        // pair vector: ~_Vector_base frees the block, expanded in ??_GCAttackHistoryCombo 0x004E1CFC
     protected:
     template <class ForwardIter>
     T* _M_allocate_and_copy(unsigned int n, ForwardIter first, ForwardIter last);   // 0x004F9484

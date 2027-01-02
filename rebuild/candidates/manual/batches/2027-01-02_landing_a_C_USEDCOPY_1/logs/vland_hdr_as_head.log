@@ -1,0 +1,12 @@
+addr       parity           behav  name
+004f932c   WARN SHARED_HEADER_AVAILABLE CAttackHistoryCombo (engine/CAttackHistoryCombo.h)
+004f932c   RELOCATION_MATCH PASS   operator=
+
+WINS: 1
+  004f932c RELOCATION_MATCH std::vector<CAttackHistoryCombo,std::allocator<CAttackHistoryCombo> >::??4?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEAAV01@ABV01@@Z
+addr       parity           behav  name
+0066ccc0   WARN SHARED_HEADER_AVAILABLE CRegionMinimap (engine/CRegionMinimap.h)
+0066ccc0   RELOCATION_MATCH PASS   CRegionMinimap
+
+WINS: 1
+  0066ccc0 RELOCATION_MATCH CRegionMinimap::??0CRegionMinimap@@QAE@XZ

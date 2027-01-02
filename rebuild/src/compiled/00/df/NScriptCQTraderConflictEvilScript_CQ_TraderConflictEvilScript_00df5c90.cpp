@@ -3,62 +3,37 @@
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00DF5C90, length 62 bytes.
+// Unit: this file holds the constructor and, behind it, Alloc 0x00DFA020 (thin row), which has the constructor expanded in it.
 // Callees: CScriptBase::CScriptBase @ 0x00CB8110 (the manifest's "CHeroMorphDef" label is propagated),
-// CGameScriptInterface::RegisterTimer (slot 87, +0x15c) through the interface global @ 0x0143E8F8 (the landed
-// naming). Vtable 0x012DE6A4 (no RTTI, quest-script module); the manifest label CV_SwordInTheStoneScript is
-// kept (Init @ 0x00EB6A00 and the two watchers in this chunk work on the same layout: +0x48..+0x51, +0x60, +0x7c).
-// Shape (landed 0x00CE1A00 model): the two arguments stored before the derived vtable store belong to the
-// inlined `__declspec(novtable)` intermediate base; the three zero stores after it come from an embedded state member's inline constructor (plain
-// init-list zeros hoist the `xor eax,eax` above the vtable store);
-// the body registers the timer into +0x6c; `ret 8`, `this` in eax.
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+// CGameScriptInterface::RegisterTimer (slot 87, +0x15c) through the interface global @ 0x0143E8F8.
+// Vtable 0x012DE6A4 (no RTTI, quest-script module).
+// Shape: the shared engine/CQ_TraderConflictEvilScript.h. CLevelScriptBase<T>'s constructor stores the two arguments before this class's
+//   vtable; the three zero stores after it are the empty vector AllCreatures (+0x48), RegisterTimer is the constructor of ScreamOutTimer
+//   (+0x6c); `ret 8`, `this` in eax. The implicit destructor is written into the deleting destructor 0x00DFA080 as there.
 // Naming wave 35: identity out-of-line copy of the ctor the Alloc 00dfa020 inlines: base CScriptBase ctor 0x00CB8110 on ecx, stores script vtable 012de6a4, ret 8 (two args); PDB ??0CQ_TraderConflictEvilScript@NScript@@QAE@PAVCScriptDataBase@@...; outer CQ_TraderConflictEvilScript proven by its Main 00df6010 entity registrations; was CVtable_012de6a4::CVtable_012de6a4 (wave3/labels_alloc.tsv); PDB ??0CQ_TraderConflictEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z in FableWin.pdb.
-//   Was `??0CV_SwordInTheStoneScript@@QAE@PAX0@Z`; the class is renamed into NScript and takes the PDB parameter types, handed to the row's
-//   argument-carrying base model unchanged (data = the first argument, stored at +0x44; the interface at +0x40); same bytes.
-class CScriptDataBase;
-class CGameScriptInterfaceBase;
+//   Before that `??0CV_SwordInTheStoneScript@@QAE@PAX0@Z` (manifest label).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptBase.h"
-
-struct __declspec(novtable) CScriptObject : CScriptBase {   // the argument-carrying intermediate base: both words stored before the derived vtable
-    void* m_pInterface;                            // +0x40 (second argument, CGameScriptInterfaceBase*)
-    void* m_pData;                                 // +0x44 (first argument, CScriptDataBase*)
-    CScriptObject(void* data, void* iface) : CScriptBase(), m_pInterface(iface), m_pData(data) { }
-};
-
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE            // ~vector<CScriptThing> 0x008AC970 is called by 0x00DFA080
+#define FABLE_RETAIL_CQ_TRADERCONFLICTEVILSCRIPT_CTOR
+#define FABLE_RETAIL_CQ_TRADERCONFLICTEVILSCRIPT_ALLOC
+#include "fable_string.h"
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+#include "engine/CTimer.h"
+inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+#include "engine/CQ_TraderConflictEvilScript.h"
 
-struct SSwordState {                               // +0x48..+0x53: a member object so the zero register is set after the vtable store
-    long m_swordState;                             // +0x48
-    long m_crowdState;                             // +0x4c
-    long m_pullCount;                              // +0x50
-    SSwordState() : m_swordState(0), m_crowdState(0), m_pullCount(0) { }
-};
-
-namespace NScript {
-class CQ_TraderConflictEvilScript : public CScriptObject {
-public:  // vtable 0x012DE6A4
-    SSwordState   m_state;                         // +0x48
-    unsigned char _pad54[0x18];                    // +0x54..+0x6b
-    long          m_crowdTimer;                    // +0x6c
-    
-    CQ_TraderConflictEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual ~CQ_TraderConflictEvilScript();    // ??1CQ_TraderConflictEvilScript@NScript@@UAE@XZ
-public:
-    virtual void RegisterMain();
-    virtual void Main();
-    virtual void Init();
-};
-}
-using NScript::CQ_TraderConflictEvilScript;
-
-NScript::CQ_TraderConflictEvilScript::CQ_TraderConflictEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
-    : CScriptObject((void*)data, (void*)&game), m_state()
+// Inline: in FableWin.pdb the constructor and Alloc stand in the class (register_scripts.obj, q_traderconflictevil.hpp line 2).
+inline NScript::CQ_TraderConflictEvilScript::CQ_TraderConflictEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+    : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
-    m_crowdTimer = pDSTGame->RegisterTimer();
+}
+
+// 0x00DFA020, 92 bytes, static __fastcall: new(0x70), then the constructor above, expanded; no memory gives 0. Registered at 0x00CD76B3.
+CScriptBase* FABLE_FASTCALL NScript::CQ_TraderConflictEvilScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+{
+    return new CQ_TraderConflictEvilScript(data, game);
 }

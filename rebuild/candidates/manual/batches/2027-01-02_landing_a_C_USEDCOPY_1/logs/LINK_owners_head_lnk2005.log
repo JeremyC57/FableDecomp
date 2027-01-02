@@ -1,0 +1,1 @@
+00dfa020.obj : error LNK2005: "public: __thiscall NScript::CQ_TraderConflictEvilScript::CQ_TraderConflictEvilScript(class CScriptDataBase *,class CGameScriptInterfaceBase &)" (??0CQ_TraderConflictEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) already defined in 00df5c90.obj

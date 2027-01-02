@@ -1,58 +1,32 @@
-// behaviour test for 0x007D2260 vector<CShoveHaPennyRegionDef >::erase(first, last): the tail is assigned down onto first in order, every vacated slot past the new finish is destroyed once through the virtual destructor, finish moves back by last - first, first is returned; an empty range only self-assigns the tail and erase(begin, end) empties the vector
+// Behaviour test of 0x007D2260, std::vector<CShoveHaPennyRegionDef>::erase(first, last), run on the row's own object.
+// Expected from the code of Fable.exe: the elements from last on are assigned down to first on, one after the other; then the elements behind them are destroyed, each through slot 0 of its class table with flag 0,
+// then the finish is set and first is returned. An assignment takes +0x04 to +0x23, the three lowest bits of +0x24, +0x28 and +0x2C; the class table, the other bits of +0x24 and the bytes +0x25 to +0x27 stay.
 #include <cstdio>
-#include <cstdlib>
-#include <new>
-static int gDestroyed = 0;
-static int gAssigned = 0;
-class Elem {                                   // polymorphic like CShoveHaPennyRegionDef (virtual destructor in slot 0)
-public:
-    explicit Elem(int v) : Id(v) { }
-    virtual ~Elem() { ++gDestroyed; Id = -1; }
-    Elem& operator=(const Elem& other) { Id = other.Id; ++gAssigned; return *this; }
-    int Id;
-};
-struct Vec { Elem* s; Elem* f; Elem* e; };
-static Elem* Copy(Elem* first, Elem* last, Elem* result)
+#include <cstring>
+#include <malloc.h>
+static int g_fails;
+static void Fail(int line) { if (++g_fails < 20) printf("line %d\n", line); }
+#define CHECK(x) do { if (!(x)) Fail(__LINE__); } while (0)
+struct Region { void** Table; long Words[8]; unsigned char Bits; unsigned char Pad[3]; long Start; long Score; };   // 0x30 bytes
+struct Regions { Region* First; Region* Last; Region* End; };
+extern "C" Region* __fastcall Erase(Regions* self, int, Region* first, Region* last);
+#pragma comment(linker, "/alternatename:@Erase@16=?erase@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEPAVCShoveHaPennyRegionDef@@PAV3@0@Z")
+static Region g_regions[18]; static Region g_want[18]; static Regions g_vectors[3]; static Regions* const g_self = &g_vectors[1]; static Region* g_next; static Region* g_last;
+static void* __fastcall Destroy(Region* self, int, unsigned int flag) { CHECK(flag == 0 && self == g_next && g_self->Last == g_last); CHECK(!memcmp(g_regions, g_want, sizeof g_want)); ++g_next; return 0; }
+static void* g_tables[18][1]; static unsigned int g_seed = 5;
+static unsigned char Any() { g_seed = g_seed * 1103515245 + 12345; return (unsigned char)(g_seed >> 16); }
+static void Run(int size, int first, int last)
 {
-    for (int n = (int)(last - first); n > 0; --n) { *result = *first; ++first; ++result; }
-    return result;
-}
-static Elem* Erase(Vec& v, Elem* first, Elem* last)
-{
-    Elem* i = Copy(last, v.f, first);
-    for (Elem* p = i; p != v.f; ++p) p->~Elem();
-    v.f = i;
-    return first;
-}
-static Elem* Make(Vec& v, int n)
-{
-    Elem* p = (Elem*)std::malloc(sizeof(Elem) * 8);
-    for (int k = 0; k < n; ++k) new (p + k) Elem(k * 10);
-    v.s = p; v.f = p + n; v.e = p + 8;
-    return p;
+    int i; for (i = 0; i < (int)sizeof g_regions; ++i) ((unsigned char*)g_regions)[i] = Any(); for (i = 0; i < 18; ++i) { g_tables[i][0] = (void*)Destroy; g_regions[i].Table = g_tables[i]; }
+    memcpy(g_want, g_regions, sizeof g_want); Region* block = g_regions + 1; int left = size - (last - first);
+    for (i = 0; i < size - last; ++i) { Region* to = g_want + 1 + first + i; Region* from = g_want + 1 + last + i; memcpy(to->Words, from->Words, 32); to->Bits = (to->Bits & 0xF8) | (from->Bits & 7); to->Start = from->Start; to->Score = from->Score; }
+    memset(g_vectors, 0x5A, sizeof g_vectors); g_self->First = block; g_self->Last = g_last = block + size; g_self->End = block + 16; g_next = block + left;
+    char* level = (char*)_alloca(16); Region* got = Erase(g_self, 0, block + first, block + last); CHECK(level - (char*)_alloca(16) == 16);
+    CHECK(got == block + first && g_next == block + size && g_self->First == block && g_self->Last == block + left && g_self->End == block + 16); CHECK(!memcmp(g_regions, g_want, sizeof g_want));
+    for (i = 0; i < 3; ++i) CHECK(((long*)&g_vectors[0])[i] == 0x5A5A5A5A && ((long*)&g_vectors[2])[i] == 0x5A5A5A5A);
 }
 int main()
 {
-    int fails = 0;
-    Vec v;
-    Elem* p = Make(v, 6);
-    Elem* r = Erase(v, p + 1, p + 3);                  // drop ids 10, 20
-    if (r != p + 1) fails |= 1;
-    if (v.f != p + 4 || v.s != p || v.e != p + 8) fails |= 2;
-    if (p[0].Id != 0 || p[1].Id != 30 || p[2].Id != 40 || p[3].Id != 50) fails |= 4;
-    if (gAssigned != 3 || gDestroyed != 2) fails |= 8;
-    if (p[4].Id != -1 || p[5].Id != -1) fails |= 16;   // the two vacated slots were destroyed
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 2, p + 2);                        // empty range: no early-out, the tail self-assigns
-    if (r != p + 2 || v.f != p + 4 || gAssigned != 2 || gDestroyed != 0 || p[2].Id != 40 || p[3].Id != 50) fails |= 32;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 3, v.f);                          // erase the last element: no copy, one destroy
-    if (r != p + 3 || v.f != p + 3 || gAssigned != 0 || gDestroyed != 1) fails |= 64;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, v.s, v.f);                            // clear()
-    if (r != p || v.f != p || gAssigned != 0 || gDestroyed != 3) fails |= 128;
-    std::free(p);
-    if (fails) { std::printf("007d2260_TEST FAIL %d\n", fails); return 1; }
-    std::printf("007d2260_TEST PASS\n");
-    return 0;
+    for (int size = 0; size <= 14; ++size) for (int first = 0; first <= size; ++first) for (int last = first; last <= size; ++last) Run(size, first, last);
+    printf(g_fails ? "007d2260_TEST FAIL\n" : "007d2260_TEST PASS\n"); return g_fails ? 1 : 0;
 }

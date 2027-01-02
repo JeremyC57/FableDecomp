@@ -1,251 +1,72 @@
-// Behaviour test for 0x004F932C vector<CAttackHistoryCombo>::operator=: the three STLport branches (reallocate,
-// shrink with destroy, grow within capacity) copy every combo (its pair vector and multiplier) and keep no leaks.
-#include "fable_compiler.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <new>
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#endif
-
-enum EAttackHistoryType { EAttackHistoryType_Force32 = 0x7fffffff };
-enum EDamageAttribute { EDamageAttribute_Force32 = 0x7fffffff };
-
-namespace std {
-
-struct __true_type { };
-struct __false_type { };
-
-template <class T> struct __type_traits {
-    typedef __true_type this_dummy_member_must_be_first;
-    typedef __false_type has_trivial_default_constructor;
-    typedef __false_type has_trivial_copy_constructor;
-    typedef __false_type has_trivial_assignment_operator;
-    typedef __false_type has_trivial_destructor;
-    typedef __false_type is_POD_type;
-};
-
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-};
-
-template <class T1, class T2>
-FABLE_FORCEINLINE void _Construct(T1* p, const T2& value)
-{
-    new (p) T1(value);
+// Behaviour test of 0x004F932C, std::vector<CAttackHistoryCombo>::operator=(const vector&), run on the row's own object.
+// Expected from the code of Fable.exe: the same vector changes nothing. More elements than the block holds: a new block with the copies first, then the old elements and block go. Not more than there are:
+// the copies are assigned and the rest is destroyed, each through 0x004E1CFC, which frees the element's own block if it has one. In between: assign up to the old size, copy-construct the others.
+// The finish is set each time, the block stays as large as it was. An element is a vector of pairs (12 bytes) and a float; 0x004E1CFC also frees the element itself when bit 0 of its flag is set.
+#include <cstdio>
+#include <cstring>
+#include <malloc.h>
+static int g_fails;
+static void Fail(int line) { if (++g_fails < 20) printf("line %d\n", line); }
+#define CHECK(x) do { if (!(x)) Fail(__LINE__); } while (0)
+class CAttackHistoryCombo { public: long* First; long* Last; long* End; long Multiplier; }; typedef CAttackHistoryCombo Combo;   // pairs of 8 bytes
+namespace std {   // the two callees that are templates are written under their own names here
+struct __false_type { }; template <class T> class allocator { };
+template <class From, class To> To __fastcall __copy_ptrs(From first, From last, To result, const __false_type&);
+template <class T, class A> class vector { protected: template <class From> T* _M_allocate_and_copy(unsigned int count, From first, From last); };
 }
-
-template <class InputIter, class ForwardIter>
-FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
+struct Combos { Combo* First; Combo* Last; Combo* End; };
+extern "C" Combos* __fastcall Assign(Combos* self, int, const Combos* other);
+#pragma comment(linker, "/alternatename:@Assign@12=??4?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEAAV01@ABV01@@Z")
+extern "C" Combo* __fastcall DeleteCombo(Combo* self, int, unsigned int flag);
+#pragma comment(linker, "/alternatename:@DeleteCombo@12=??_GCAttackHistoryCombo@@QAEPAXI@Z")
+static char g_heap[60000]; static unsigned int g_top; static int g_live; static char g_log[60]; static bool g_on;
+static void Log(char c) { int n = strlen(g_log); if (n < 58) { g_log[n] = c; g_log[n + 1] = 0; } }
+static void* Take(unsigned int size) { char* p = g_heap + g_top + 8; g_top += size + 16; CHECK(g_top < sizeof g_heap); *(long*)(p - 8) = 0x600D; memset(p, 0x5B, size + 8); ++g_live; return p; }
+static void Give(void* p) { CHECK(p && ((long*)p)[-2] == 0x600D); if (p) ((long*)p)[-2] = 0; --g_live; }
+extern "C" void __cdecl free(void* p) { if (g_on) { Log('F'); Give(p); } }
+void __cdecl operator delete(void* p) { Log('D'); Give(p); }
+static void Clone(Combo* to, const Combo* from) { int n = from->Last - from->First; to->First = n ? (long*)Take(n * 4) : 0; memcpy(to->First, from->First, n * 4); to->Last = to->End = to->First + n; }
+static void Drop(Combo* combo) { if (combo->First) Give(combo->First); }
+extern "C" void __fastcall CopyPairs(Combo* self, int, const Combo* other) { CHECK(self->First == (long*)0x5B5B5B5B); Log('c'); Clone(self, other); }
+#pragma comment(linker, "/alternatename:??0?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAE@ABV01@@Z=@CopyPairs@12")
+template <> Combo* __fastcall std::__copy_ptrs<Combo*, Combo*>(Combo* first, Combo* last, Combo* result, const __false_type&) { Log('P'); for (; first != last; ++first, ++result) { Drop(result); Clone(result, first); result->Multiplier = first->Multiplier; } return result; }
+static Combos* g_self; static int g_had;
+extern "C" void __fastcall Clear(Combos* self) { CHECK(self == g_self && self->Last - self->First == g_had); Log('C'); for (Combo* p = self->First; p != self->Last; ++p) Drop(p); if (self->First) Give(self->First); self->First = self->Last = self->End = (Combo*)0x1230; }
+#pragma comment(linker, "/alternatename:?_M_clear@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@IAEXXZ=@Clear@4")
+template <class T, class A> template <class From> T* std::vector<T, A>::_M_allocate_and_copy(unsigned int count, From first, From last)
 {
-    ForwardIter cur = result;
-    for (; first != last; ++first, ++cur)
-        _Construct(&*cur, *first);
-    return cur;
+    CHECK((void*)this == (void*)g_self && count == (unsigned int)(last - first)); Log('A'); Combo* made = (Combo*)Take(count * sizeof(Combo)); for (Combo* p = made; first != last; ++first, ++p) { Clone(p, first); p->Multiplier = first->Multiplier; } return made;
 }
-
-template <class InputIter, class OutputIter>
-OutputIter __fastcall __copy_ptrs(InputIter first, InputIter last, OutputIter result, const __false_type&);   // 0x004F94D2
-
-template <class T>
-FABLE_FORCEINLINE void _Destroy(T* p)
+template Combo* std::vector<Combo, std::allocator<Combo> >::_M_allocate_and_copy<const Combo*>(unsigned int, const Combo*, const Combo*);
+static unsigned int g_seed = 7;
+static int Any(int n) { g_seed = g_seed * 1103515245 + 12345; return (int)((g_seed >> 16) & 0x7FFF) % n; }
+static int Blocks(const Combos* v) { int n = v->First ? 1 : 0; for (Combo* p = v->First; p != v->Last; ++p) n += p->First != 0; return n; }
+static void Make(Combos* v, int size, int room)
 {
-    p->~T();
+    v->First = room ? (Combo*)Take(room * sizeof(Combo)) : 0; v->Last = v->First + size; v->End = v->First + room;
+    for (int i = 0; i < size; ++i) { long steps[8]; Combo from; int n = Any(4) * 2, k; for (k = 0; k < n; ++k) steps[k] = Any(1000); from.First = steps; from.Last = steps + n; Clone(&v->First[i], &from); v->First[i].Multiplier = Any(1000); }
 }
-
-template <class ForwardIter>
-void __fastcall __destroy_aux(ForwardIter first, ForwardIter last, const __false_type&)   // folded: 0x004E41C0
+static void Run(int size, int room, int others, bool same)
 {
-    for (; first != last; ++first)
-        _Destroy(&*first);
-}
-
-template <class ForwardIter, class T>
-FABLE_FORCEINLINE void __destroy(ForwardIter first, ForwardIter last, T*)
-{
-    typedef typename __type_traits<T>::has_trivial_destructor _Trivial_destructor;
-    __destroy_aux(first, last, _Trivial_destructor());
-}
-
-template <class ForwardIter>
-FABLE_FORCEINLINE void _Destroy(ForwardIter first, ForwardIter last)
-{
-    __destroy(first, last, first);
-}
-
-template <class T> class allocator {
-public:
-    allocator() { }
-};
-
-template <class V, class A> struct _STLP_alloc_proxy : public A {
-    V _M_data;
-};
-
-template <class T, class A> class _Vector_base {
-public:
-    T* _M_start;                                         // +0x00
-    T* _M_finish;                                        // +0x04
-    _STLP_alloc_proxy<T*, A> _M_end_of_storage;          // +0x08
-};
-
-template <class T, class A = allocator<T> > class vector : protected _Vector_base<T, A> {
-public:
-    typedef typename __type_traits<T>::has_trivial_assignment_operator _TrivialAss;
-    typedef typename __type_traits<T>::is_POD_type _IsPODType;
-    vector() { this->_M_start = this->_M_finish = 0; this->_M_end_of_storage._M_data = 0; }   // test only
-    void test_fill(unsigned int n, unsigned int cap, const T& v);                                // test only
-    T& at(unsigned int i) { return this->_M_start[i]; }                                       // test only
-    unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
-    unsigned int capacity() const { return (unsigned int)(this->_M_end_of_storage._M_data - this->_M_start); }
-    vector(const vector& x);                             // pair vector: 0x004F9408
-    ~vector();                                           // pair vector (frees the block)
-    template <class ForwardIter>
-    T* _M_allocate_and_copy(unsigned int n, ForwardIter first, ForwardIter last);   // 0x004F9484
-    void _M_clear();                                     // 0x004F963D
-    vector<T, A>& operator=(const vector<T, A>& x);
-};
-
-template <class T, class A>
-vector<T, A>& vector<T, A>::operator=(const vector<T, A>& x)
-{
-    if (&x != this) {
-        const unsigned int xlen = x.size();
-        if (xlen > capacity()) {
-            T* tmp = _M_allocate_and_copy(xlen, (const T*)x._M_start + 0, (const T*)x._M_finish + 0);
-            _M_clear();
-            this->_M_start = tmp;
-            this->_M_end_of_storage._M_data = this->_M_start + xlen;
-        }
-        else if (size() >= xlen) {
-            T* i = __copy_ptrs((const T*)x._M_start + 0, (const T*)x._M_finish + 0, (T*)this->_M_start, _TrivialAss());
-            _Destroy(i, this->_M_finish);
-        }
-        else {
-            __copy_ptrs((const T*)x._M_start, (const T*)x._M_start + size(), (T*)this->_M_start, _TrivialAss());
-            __uninitialized_copy((const T*)x._M_start + size(), (const T*)x._M_finish + 0, this->_M_finish, _IsPODType());
-        }
-        this->_M_finish = this->_M_start + xlen;
+    Combos pair[3]; memset(pair, 0x5A, sizeof pair); Combos* self = &pair[1]; Combos other; int i; char want[60]; int n = 0;
+    g_top = 0; g_live = 0; Make(self, size, room); Make(&other, others, others + Any(2)); Combos before = other, was = *self; Combo* block = self->First;
+    if (!same) {
+        if (others > room) { want[n++] = 'A'; want[n++] = 'C'; } else { want[n++] = 'P'; for (i = others; i < size; ++i) if (self->First[i].First) want[n++] = 'F'; for (i = size; i < others; ++i) want[n++] = 'c'; }
     }
-    return *this;
+    want[n] = 0; g_self = self; g_had = size; g_log[0] = 0; g_on = true;
+    char* level = (char*)_alloca(16); Combos* got = Assign(self, 0, same ? self : &other); int moved = level - (char*)_alloca(16); g_on = false;
+    CHECK(moved == 16 && got == self); CHECK(!strcmp(g_log, want)); CHECK(!memcmp(&other, &before, sizeof other)); for (i = 0; i < 3; ++i) CHECK(((long*)&pair[0])[i] == 0x5A5A5A5A && ((long*)&pair[2])[i] == 0x5A5A5A5A);
+    if (same) { CHECK(!memcmp(&was, self, sizeof was) && g_live == Blocks(self) + Blocks(&other)); return; }
+    CHECK(self->Last - self->First == others && self->End - self->First == (others > room ? others : room) && (others > room || self->First == block)); CHECK(g_live == Blocks(self) + Blocks(&other));
+    for (i = 0; i < others; ++i) { Combo* a = &self->First[i]; Combo* b = &other.First[i]; int k = b->Last - b->First; CHECK(a->Last - a->First == k && (!k || a->First != b->First) && !memcmp(a->First, b->First, k * 4) && a->Multiplier == b->Multiplier); }
 }
-
-}
-
-class CAttackHistoryCombo {                         // Ego_r.pdb (retail 0x10 bytes)
-public:
-    std::vector<std::pair<EAttackHistoryType, EDamageAttribute> > AttackCombo;   // +0x00
-    float Multiplier;                                                           // +0x0C
-    CAttackHistoryCombo() : Multiplier(0.0f) { }                                // test only
-    FABLE_FORCEINLINE CAttackHistoryCombo(const CAttackHistoryCombo& x) : AttackCombo(x.AttackCombo), Multiplier(x.Multiplier) { }
-};
-
-
-static int g_live = 0;                 // live element blocks (malloc'd by the stand-ins below)
-namespace std {
-template <class T, class A> void vector<T, A>::test_fill(unsigned int n, unsigned int cap, const T& v)
-{
-    this->_M_start = (T*)malloc(cap * sizeof(T) + 1); ++g_live;
-    this->_M_finish = this->_M_start;
-    for (unsigned int k = 0; k < n; ++k) { new (this->_M_finish) T(v); ++this->_M_finish; }
-    this->_M_end_of_storage._M_data = this->_M_start + cap;
-}
-template <class T, class A> vector<T, A>::vector(const vector<T, A>& x)
-{
-    unsigned int n = x.size();
-    this->_M_start = (T*)malloc(n * sizeof(T) + 1); ++g_live;
-    this->_M_finish = __uninitialized_copy((const T*)x._M_start, (const T*)x._M_finish, this->_M_start, __false_type());
-    this->_M_end_of_storage._M_data = this->_M_start + n;
-}
-template <class T, class A> vector<T, A>::~vector()
-{
-    _Destroy(this->_M_start, this->_M_finish);
-    if (this->_M_start) { free(this->_M_start); --g_live; }
-}
-template <class T, class A> template <class ForwardIter>
-T* vector<T, A>::_M_allocate_and_copy(unsigned int n, ForwardIter first, ForwardIter last)
-{
-    T* r = (T*)malloc(n * sizeof(T) + 1); ++g_live;
-    __uninitialized_copy(first, last, r, __false_type());
-    return r;
-}
-template <class T, class A> void vector<T, A>::_M_clear()
-{
-    _Destroy(this->_M_start, this->_M_finish);
-    if (this->_M_start) { free(this->_M_start); --g_live; }
-}
-template <class InputIter, class OutputIter>
-OutputIter __fastcall __copy_ptrs(InputIter first, InputIter last, OutputIter result, const __false_type&)
-{
-    for (; first != last; ++first, ++result)
-        *result = *first;
-    return result;
-}
-}
-
-template std::vector<CAttackHistoryCombo>& std::vector<CAttackHistoryCombo>::operator=(const std::vector<CAttackHistoryCombo>& x);
-
-
-typedef std::pair<EAttackHistoryType, EDamageAttribute> TStep;
-typedef std::vector<TStep> TSteps;
-typedef std::vector<CAttackHistoryCombo> TCombos;
-
-static CAttackHistoryCombo MakeCombo(unsigned int steps, int tag, float mult)
-{
-    CAttackHistoryCombo c;
-    TStep s; s.first = (EAttackHistoryType)tag; s.second = (EDamageAttribute)(tag + 1);
-    c.AttackCombo.test_fill(steps, steps + 1, s);
-    c.Multiplier = mult;
-    return c;
-}
-
-static int Same(TCombos& a, TCombos& b)
-{
-    if (a.size() != b.size()) return 0;
-    for (unsigned int i = 0; i < a.size(); ++i) {
-        if (a.at(i).Multiplier != b.at(i).Multiplier) return 0;
-        if (a.at(i).AttackCombo.size() != b.at(i).AttackCombo.size()) return 0;
-        for (unsigned int k = 0; k < a.at(i).AttackCombo.size(); ++k)
-            if (a.at(i).AttackCombo.at(k).first != b.at(i).AttackCombo.at(k).first ||
-                a.at(i).AttackCombo.at(k).second != b.at(i).AttackCombo.at(k).second) return 0;
-    }
-    return 1;
-}
-
 int main()
 {
-    int ok = 1;
-    {
-        CAttackHistoryCombo c1 = MakeCombo(2, 10, 1.5f);
-        CAttackHistoryCombo c2 = MakeCombo(3, 20, 2.0f);
-        TCombos big;  big.test_fill(3, 3, c1);  big.at(2).Multiplier = 4.0f;
-        TCombos small; small.test_fill(1, 4, c2);
-        TCombos empty;
-
-        // grow within capacity: size 1 < 3 <= capacity? (cap 4): copy overlap + uninitialised tail
-        TCombos& r1 = (small = big);
-        if (&r1 != &small || !Same(small, big) || small.capacity() != 4) ok = 0;
-
-        // shrink: size 3 >= 1 -> assign overlap, destroy the surplus
-        TCombos one; one.test_fill(1, 1, c2);
-        small = one;
-        if (!Same(small, one) || small.capacity() != 4) ok = 0;
-
-        // reallocate: 3 > capacity 1
-        TCombos& r3 = (one = big);
-        if (&r3 != &one || !Same(one, big) || one.capacity() != 3) ok = 0;
-
-        // self-assignment is a no-op
-        big = big;
-        if (big.size() != 3 || big.at(2).Multiplier != 4.0f) ok = 0;
-
-        // assign empty
-        small = empty;
-        if (small.size() != 0) ok = 0;
+    for (int size = 0; size < 5; ++size) for (int room = size; room < 7; ++room) for (int others = 0; others < 8; ++others) { Run(size, room, others, false); Run(size, room, others, true); }
+    for (unsigned int flag = 0; flag < 8; ++flag) for (int full = 0; full < 2; ++full) {
+        g_top = 0; g_live = 0; g_log[0] = 0; Combo* combo = (Combo*)Take(sizeof(Combo)); long steps[2] = { 1, 2 }; Combo from; from.First = steps; from.Last = steps + 2 * full; Clone(combo, &from);
+        g_on = true; char* level = (char*)_alloca(16); Combo* got = DeleteCombo(combo, 0, flag); int moved = level - (char*)_alloca(16); g_on = false;
+        CHECK(moved == 16 && got == combo); CHECK(!strcmp(g_log, full ? (flag & 1 ? "FD" : "F") : (flag & 1 ? "D" : ""))); CHECK(g_live == (flag & 1 ? 0 : 1));
     }
-    if (g_live != 0) ok = 0;
-    printf("004f932c_TEST %s\n", ok ? "PASS" : "FAIL");
-    return ok ? 0 : 1;
+    printf(g_fails ? "004f932c_TEST FAIL\n" : "004f932c_TEST PASS\n"); return g_fails ? 1 : 0;
 }

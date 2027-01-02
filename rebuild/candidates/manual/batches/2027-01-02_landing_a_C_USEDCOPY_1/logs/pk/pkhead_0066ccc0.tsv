@@ -1,0 +1,7 @@
+# leaf ??0CRegionMinimap@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CSurface@@QAE@XZ
+NEQ	NEQ	0041c9c0	c	pickany	30	36	n	y	??_GCSurface@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@URegionMinimapCellData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCRGBColour@@@@QAE@XZ

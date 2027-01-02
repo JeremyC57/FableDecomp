@@ -1,0 +1,6 @@
+004f932c no-home debt copy changed: ??$_Construct@VCAttackHistoryCombo@@V1@@std@@YAXPAVCAttackHistoryCombo@@ABV1@@Z
+004f932c no-home debt copy changed: ??$_Destroy@VCAttackHistoryCombo@@@std@@YAXPAVCAttackHistoryCombo@@@Z
+004f932c no-home debt copy changed: ??$__uninitialized_copy@PBVCAttackHistoryCombo@@PAV1@@std@@YAPAVCAttackHistoryCombo@@PBV1@0PAV1@ABU__false_type@0@@Z
+004f932c no-home debt copy changed: ??0CAttackHistoryCombo@@QAE@ABV0@@Z
+004f932c no-home debt copy changed: ??1CAttackHistoryCombo@@QAE@XZ
+0053cef6 no-home debt copy changed: ?_M_set@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@IAEXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@00@Z

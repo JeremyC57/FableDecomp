@@ -1,0 +1,8 @@
+# leaf ?erase@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEPAVCShoveHaPennyRegionDef@@PAV3@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NEQ	NEQ	007d14b0	a,b,c	pickany	67	740	y	y	??$__copy@PAVCShoveHaPennyRegionDef@@PAV1@H@std@@YIPAVCShoveHaPennyRegionDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCShoveHaPennyRegionDef@@@std@@YAXPAVCShoveHaPennyRegionDef@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@VCShoveHaPennyRegionDef@@@std@@YAPAVCShoveHaPennyRegionDef@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCShoveHaPennyRegionDef@@@std@@YAXPAVCShoveHaPennyRegionDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@VCShoveHaPennyRegionDef@@@std@@YAXPAVCShoveHaPennyRegionDef@@0@Z

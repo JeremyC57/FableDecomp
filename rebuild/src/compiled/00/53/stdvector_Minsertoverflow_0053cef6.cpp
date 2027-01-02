@@ -10,8 +10,7 @@
 // Shape: STLport 4.6 _vector.c `_M_insert_overflow` (non-POD, no EH) verbatim: `(max)` through its references, old size and then
 //   new_finish in the frame. The constructor-less __false_type tags get no store and share the padding of the `atend` slot
 //   ([ebp+1Bh]) because this TU compiles both callee bodies (STLport's loops, instantiated above) ahead of the growth insert.
-// Element: std::map<unsigned long, NUISystem::CUIState> (STLport, 12 bytes); its implicit copy constructor is the _Rb_tree copy constructor
-#pragma optimize("y", off)
+// Element: std::map<unsigned long, NUISystem::CUIState> (STLport, 12 bytes); its copy constructor 0x0053CB9B is declared only (map, not tree: retail has the tree copy expanded in it)
 #pragma optimize("s", on)
 inline void* operator new(unsigned int, void* __p) { return __p; }
 namespace std {
@@ -86,11 +85,7 @@ void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x,
     _M_set(__new_start, __new_finish, __new_start + __len);
 }
 }   // namespace std
-class C2DVector {                                        // Ego_r.pdb 8 bytes
-public:
-    float X;
-    float Y;
-};
+#include "engine/C2DVector.h"
 namespace NUISystem {
 class CUIState {                                         // Ego_r.pdb 0x24 bytes
 public:
@@ -112,13 +107,13 @@ public:
     void*        _M_header;                              // +0x0
     unsigned int _M_node_count;                          // +0x4
     _Compare     _M_key_compare;                         // +0x8
-    _Rb_tree(const _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>& __x);   // 0x0053CB9B
 };
 template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
-class map {                                              // STLport, 12 bytes; its implicit copy constructor copies _M_t
+class map {                                              // STLport, 12 bytes; the copy constructor holds the expanded tree copy
 public:
     typedef pair<const _Key, _Tp> value_type;
     _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _M_t;
+    map(const map& __x);                                 // 0x0053CB9B, out of line
 };
 }
 namespace std {

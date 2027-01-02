@@ -1,0 +1,13 @@
+NOTE	rebuild/tests/00/43/CTBaseSingletonCEngineManager_Get_00436fb0_test.cpp: new local class Counted (no shared header)
+NOTE	rebuild/tests/00/4f/stdvectorCAttackHistoryCombostdallocatorCAttackHistoryCombo_operator_004f932c_test.cpp: 2 declarations added to the local model of CAttackHistoryCombo, which has a shared header
+NOTE	rebuild/tests/00/4f/stdvectorCAttackHistoryCombostdallocatorCAttackHistoryCombo_operator_004f932c_test.cpp: new local class Combos (no shared header)
+NOTE	rebuild/tests/00/53/stdvector_Minsertoverflow_0053cef6_test.cpp: new local class Map (no shared header)
+NOTE	rebuild/tests/00/53/stdvector_Minsertoverflow_0053cef6_test.cpp: new local class Maps (no shared header)
+NOTE	rebuild/tests/00/7d/stdvector_erase_007d2260_test.cpp: new local class Region (no shared header)
+NOTE	rebuild/tests/00/7d/stdvector_erase_007d2260_test.cpp: new local class Regions (no shared header)
+NOTE	rebuild/tests/00/b6/CEngineLandscapeRenderer_AddFrameForegroundTexturesUsed_00b67ec0_test.cpp: new local class Bytes (no shared header)
+NOTE	rebuild/tests/00/b6/CEngineLandscapeRenderer_AddFrameForegroundTexturesUsed_00b67ec0_test.cpp: new local class Floats (no shared header)
+NOTE	rebuild/tests/00/b6/CEngineLandscapeRenderer_AddFrameForegroundTexturesUsed_00b67ec0_test.cpp: new local class Renderer (no shared header)
+NOTE	rebuild/tests/00/b6/CEngineLandscapeRenderer_AddFrameForegroundTexturesUsed_00b67ec0_test.cpp: new local class Words (no shared header)
+NOTE	rebuild/tests/00/df/NScriptCQTraderConflictEvilScript_CQ_TraderConflictEvilScript_00df5c90_test.cpp: new local class Game (no shared header)
+NOTE	rebuild/tests/00/df/NScriptCQTraderConflictEvilScript_Alloc_00dfa020_test.cpp: new local class Game (no shared header)

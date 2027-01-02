@@ -10,6 +10,11 @@
 #define FABLE_RETAIL_CASYNCLOADINGMEMORYPOOL_CTOR
 #include "engine/CAsyncLoadingMemoryPool.h"
 
+// Empty in Fable.exe: ??_G 0x00A14B40 stores this table and calls ~CHandleBasedMemoryPool. In sight here so that the copy under the class table is that one.
+inline CAsyncLoadingMemoryPool::~CAsyncLoadingMemoryPool()
+{
+}
+
 CAsyncLoadingMemoryPool::CAsyncLoadingMemoryPool()
     : CHandleBasedMemoryPool()
 {

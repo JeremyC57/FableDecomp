@@ -1,0 +1,20 @@
+# leaf ?AddFrameForegroundTexturesUsed@CEngineLandscapeRenderer@@QAEXPBGJM@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?CopyTrivial@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@MV?$allocator@M@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@MV?$allocator@M@std@@@std@@QAEAAMI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@MV?$allocator@M@std@@@std@@QAEPAMXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@MV?$allocator@M@std@@@std@@QAEPAMXZ
+EQ	EQ	00440550	b,c	pickany	58	58	n	n	?erase@?$vector@MV?$allocator@M@std@@@std@@QAEPAMPAM0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@?$vector@MV?$allocator@M@std@@@std@@QAEXPAMIABM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ
+NEQ	NEQ	00485b18	b,c	pickany	58	30	n	n	?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ
+EQ	EQ	00442770	b,c	pickany	87	87	n	n	?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z
+NEQ	NEQ	00486189	b,c	pickany	85	53	n	n	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z
+NEQ	NEQ	00464ace	a,a2,b	pickany	177	188	y	y	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z
+EQ	EQ	005178a0	b	pickany	50	50	n	n	?push_back@?$vector@KV?$allocator@K@std@@@std@@QAEXABK@Z
