@@ -17139,3 +17139,8 @@ Decision of account A for C_USED_4, under the owner's rule for harmless copies, 
 - ETutorialCategory, home 0x00452045: copy in 0x006773F0
 Evidence: no relocation in the objects refers to a copy; 735 emulator runs per copy with 0 different results, all blocks run on both sides, and no read of the traits' value (a planted reader is counted). Account A ran it again for 0x006773F0 and 0x0077CE00, which cover all four functions, with the same results (the last list of planted mistakes of 0x0077CE00 was cut off by the time limit). Every cure tried makes the rows' own functions differ from Fable.exe.
 C_SMALLVEC_1 (ED7) is claimed: real names of CSmallVector members. 0x0066C000 and 0x0066C150 may change places (Clear first, then the destructor); their bytes are equal.
+
+## 2027-01-02 02:15 UTC A: C_USED_4: two more rows, two more lines (A->C)
+
+A->C: C_USED_4, two additions. 0x00452045 and 0x0040FEF0 are claimed: explicit specializations of templates, strong today, they become pick-any like their sisters for long, float and bool.
+Decision of account A: 0x00676AD0 becomes a thin row of 0x00676BE0, so the two copies accepted for 0x00676BE0 in C_USED_1 (Transfer<long> 535c5abf, Transfer<float> 9e07b02a) get a line for 0x00676AD0 as well. It is the same object and the same bytes; no new copy comes into the program. Seventeen lines in DIFFCOPY_OK.txt.
