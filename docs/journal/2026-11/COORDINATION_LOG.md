@@ -17214,3 +17214,7 @@ New owner rule at the end of EXTRA_RULES.md: a copy that Fable.exe has stays a c
 ## 2027-01-02 07:01 UTC A: 0x007685D0 gets a row (A->C)
 
 A->C: Decision (single address): 0x007685D0 gets a row in C_NAMES2_2, the implicit copy constructor of CObjectAugmentationSoundSet. Evidence: FableWin.pdb has ??0CObjectAugmentationSoundSet@@QAE@ABV0@@Z in tc_object_augmentations.obj; the 37 bytes at 0x007685D0 copy the byte, the string (0x0099EC30) and the dword, in the block of that object; three landed rows hold a copy equal to it, whose name would have no home otherwise. Ground: the owner's rule of today, "if retail has a copy then we should have a copy". The general question of the functions without a row stays with the owner.
+
+## 2027-01-02 07:05 UTC A: owner allows the row for 0x007685D0 (A->C)
+
+A->C: Owner, 2027-01-02, asked about the one function 0x007685D0 (its row and its bytes column, made from our own object and compared with Fable.exe): "Add that function". It lands with C_NAMES2_2. My entry before this one had decided it without the owner's word; rows for functions without one stay the owner's decision, each time.
