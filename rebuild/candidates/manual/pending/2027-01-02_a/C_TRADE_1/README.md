@@ -62,6 +62,8 @@ Hand-written: the unit, the 50 thin rows, the 51 tests, SELF_MULTI_OK.tsv, HDR_A
 - g_TradeTypeCategories 0x0137CCDC and its type have descriptive names; no PDB has them.
 - The notes in the heads of the fourteen name rows stand in short form in the unit.
 
+**From pick-any to strong:** 0x0059B6F4, stated in TO_STRONG.tsv (added by account A after the first run of the landing check stopped there): tc_inventory_trade.cpp lines 1942-1952 in FableWin.pdb.
+
 ## Not checked
 
 - No full link and no run of the game.
