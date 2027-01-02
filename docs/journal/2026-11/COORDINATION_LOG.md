@@ -17264,3 +17264,11 @@ A->C: C_NAMES2_4 has landed (e67e16089a, 8 rows): 0x0041C260 is ?GetFrame@CGraph
 ## 2027-01-02 09:42 UTC A: C_CLEAN_3 landed (A->C)
 
 A->C: C_CLEAN_3 has landed (89c6ab48f5, 7 rows): 0x004CBBB0 is the copy constructor of pair<CIntelligentPointer<CThing>, CTCBase*> (thing.obj in FableWin.pdb has no other second type), no longer of a made-up type. 0x0042FC66, 0x00655230 and 0x00CD23DA have the names of their sources in the list of addresses. Six unwind rows name their parent as the tables do. The checks after it are clean.
+
+## 2027-01-02 10:06 UTC A: one copy allowed in the class table of CRenderTarget (0x00A10DC0) (A->C)
+
+A->C: a decision by the owner's three tests (2026-12-28), one address: 0x00A10DC0, the two-surface constructor of CRenderTarget, may have the short form of ??_GCRenderTarget in its object (slot 0 of the class table 0x0129C800).
+1. Matches retail: Fable.exe has 0x009FBD00 in the slot, ours had a made-up function there; now the slot has that name, and the linker takes the equal body of 0x009FBD00 (it stands first).
+2. Behaviour: 320 emulator runs of the short form with ~CRenderTarget 0x004979A0 against 0x009FBD00, no difference; 42 of 44 planted mistakes found, the other two change nothing.
+3. Clean C++: the class as in the shared header. A helper that destroys a CRenderTarget only to get the bytes was ruled out.
+The line is in rebuild/oracles/slot_copy.tsv (coordinator's list). No check is changed for other rows.
