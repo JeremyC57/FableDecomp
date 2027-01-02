@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/98/CThreadedFile_Constructor_0098dfd0_test.cpp: gains SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+NOTE	rebuild/tests/00/98/CThreadedFile_Constructor_0098dfd0_test.cpp: 2 declarations added to the local model of CBaseClassNonCopyable, which has a shared header
+NOTE	rebuild/tests/00/99/CThreadedFile_scalardeletingdestructor_00991450_test.cpp: 2 declarations added to the local model of CBaseClassNonCopyable, which has a shared header
+NOTE	rebuild/tests/00/99/CThreadedFile_scalardeletingdestructor_00991450_test.cpp: 2 declarations added to the local model of CThreadedFileManager, which has a shared header

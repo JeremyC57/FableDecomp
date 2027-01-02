@@ -1,0 +1,5 @@
+# leaf @_vp_tonemask@20  source_a=yes  
+NOADDR	NOADDR	-	-	static	374	-	n	y	_seed_curve
+NEQ	NEQ	00c92e20	a	static	238	237	y	y	_seed_loop@24
+NOADDR	NOADDR	-	-	static	360	-	n	y	_seed_chase
+NEQ	NEQ	00c93080	a	static	328	328	y	y	_max_seeds@12

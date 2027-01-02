@@ -11,6 +11,8 @@
 // request still queued for this file, the handle is closed and reset, the two flags cleared through
 // one `xor al,al` zero register (OpenFlag first). Close must be `__forceinline` here: a plain inline
 // member with a call and an import call stays out of line in the deleting destructor.
+// Unit: the constructor 0x0098DFD0 is a thin row of this file. FableWin.pdb and Ego_r.pdb have the constructor and ~CThreadedFile in lib_threaded_file.cpp (lines 55 to 59
+// and 63 to 65). The constructor: the two flags are mem-initialisers (one `xor al,al`), the handle is assigned last, in the body; DeviceID, Length and PhysicalSortKey stay unset.
 #include "fable_compiler.h"
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);   // IAT 0x0143FE30
 
@@ -53,11 +55,12 @@ public: // vtable 0x0129A158
             OpenedForWrite = false;
         }
     }
-    CThreadedFile() : FileHandle((void*)-1) { }
+    CThreadedFile();
     FABLE_FORCEINLINE virtual ~CThreadedFile() { Close(); }
 };
 
-CThreadedFile* Create_CThreadedFile()
+CThreadedFile::CThreadedFile()
+    : OpenedForWrite(false), OpenFlag(false)
 {
-    return new CThreadedFile;
+    FileHandle = (void*)-1;                    // INVALID_HANDLE_VALUE
 }

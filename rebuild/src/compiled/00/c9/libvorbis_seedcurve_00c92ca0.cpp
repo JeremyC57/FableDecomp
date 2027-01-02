@@ -14,7 +14,9 @@
 //   VC7.1's <stdlib.h> defines min/max first (`(((a) > (b)) ? (a) : (b))`) and os.h's `#ifndef max` versions never apply:
 //   the stdlib max(choice,0) gives retail's `setle ; dec ; and` and min(choice,7) its `cmp 7 ; jl` (the os.h forms give
 //   setl / jle). The 4x unrolled loop is the compiler's.
-// Land the leaf only: seed_loop / seed_chase / max_seeds / _vp_tonemask are context (0x00C93E30 landed separately).
+// Unit: this file is the owner of the whole slice. seed_loop 0x00C92E20, seed_chase 0x00C92F10, max_seeds 0x00C93080 and _vp_tonemask 0x00C93E30 are thin rows of it;
+//   all five are equal to retail. seed_chase takes its three arguments off the stack itself (`ret 0Ch` at 0x00C93077; max_seeds has no `add esp` after the call at 0x00C93094), so it is FABLE_STDCALL here; with it max_seeds gets retail's convention.
+#include "rebuild_abi.h"
 #define P_BANDS 17
 #define P_LEVELS 8
 #define P_LEVEL_0 30.
@@ -43,7 +45,7 @@ typedef struct vorbis_look_psy {
     long firstoc; long shiftoc; int eighth_octave_lines; int total_octave_lines; long rate;
 } vorbis_look_psy;
 
-static __declspec(noinline) void __stdcall seed_curve(float *seed,
+static __declspec(noinline) void FABLE_STDCALL seed_curve(float *seed,
                        const float **curves,
                        float amp,
                        int oc, int n,
@@ -70,7 +72,7 @@ static __declspec(noinline) void __stdcall seed_curve(float *seed,
   }
 }
 
-static void __stdcall seed_loop(vorbis_look_psy *p,
+static void FABLE_STDCALL seed_loop(vorbis_look_psy *p,
                       const float ***curves,
                       const float *f,
                       const float *flr,
@@ -107,7 +109,7 @@ static void __stdcall seed_loop(vorbis_look_psy *p,
   }
 }
 
-static void seed_chase(float *seeds, int linesper, long n){
+static void FABLE_STDCALL seed_chase(float *seeds, int linesper, long n){
   long  *posstack=(long*)alloca(n*sizeof(*posstack));
   float *ampstack=(float*)alloca(n*sizeof(*ampstack));
   long   stack=0;
@@ -159,7 +161,7 @@ static void seed_chase(float *seeds, int linesper, long n){
   }
 }
 
-static void __stdcall max_seeds(vorbis_look_psy *p,
+static void FABLE_STDCALL max_seeds(vorbis_look_psy *p,
                       float *seed,
                       float *flr){
   long   n=p->total_octave_lines;
@@ -194,9 +196,8 @@ static void __stdcall max_seeds(vorbis_look_psy *p,
 
 }
 
-/* Same-TU caller chain (_vp_tonemask 0x00C93E30 landed; seed_loop 0x00C92E20 grades RELOCATION_MATCH from this TU too):
-   here only so seed_curve gets retail's private convention. */
-void __fastcall _vp_tonemask(vorbis_look_psy *p,
+/* _vp_tonemask 0x00C93E30, the caller of the chain: with it the statics above get retail's conventions. */
+void FABLE_FASTCALL _vp_tonemask(vorbis_look_psy *p,
                   float *logfft,
                   float *logmask,
                   float global_specmax,

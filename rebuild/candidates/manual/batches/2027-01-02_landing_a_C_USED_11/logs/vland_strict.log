@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00c92ca0   RELOCATION_MATCH PASS   seed_curve
+00c93080   RELOCATION_MATCH PASS   max_seeds
+
+WINS: 2
+  00c92ca0 RELOCATION_MATCH libvorbis::_seed_curve@28
+  00c93080 RELOCATION_MATCH libvorbis::_max_seeds@12
+addr       parity           behav  name
+00c92e20   RELOCATION_MATCH PASS   seed_loop
+00c93e30   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c93e30   RELOCATION_MATCH PASS   _vp_tonemask
+
+WINS: 2
+  00c92e20 RELOCATION_MATCH libvorbis::_seed_loop@24
+  00c93e30 RELOCATION_MATCH libvorbis::@_vp_tonemask@20
+addr       parity           behav  name
+00c92f10   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c92f10   RELOCATION_MATCH PASS   seed_chase
+00c9c870   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00c9c870   RELOCATION_MATCH PASS   mdct_forward
+
+WINS: 2
+  00c92f10 RELOCATION_MATCH _global::_seed_chase@12
+  00c9c870 RELOCATION_MATCH libvorbis::@mdct_forward@12

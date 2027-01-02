@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0098dfd0   RELOCATION_MATCH PASS   CThreadedFile
+
+WINS: 1
+  0098dfd0 RELOCATION_MATCH CThreadedFile::??0CThreadedFile@@QAE@XZ
+addr       parity           behav  name
+00991450   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+00991450   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00991450   WARN STANDIN_LEAF ??_GCThreadedFile@@UAEPAXI@Z (catalog CThreadedFile::`scalar_deleting_destructor'; names another function)
+00991450   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00991450 RELOCATION_MATCH CThreadedFile::??_GCThreadedFile@@UAEPAXI@Z

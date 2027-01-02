@@ -1,0 +1,6 @@
+includer	0098dfd0	rebuild/src/compiled/00/98/CThreadedFile_Constructor_0098dfd0.cpp	../src/compiled/00/99/CThreadedFile_scalardeletingdestructor_00991450.cpp	rebuild/src/compiled/00/99/CThreadedFile_scalardeletingdestructor_00991450.cpp	carried
+includer	00c92f10	rebuild/src/compiled/00/c9/global_seedchase_00c92f10.cpp	../src/compiled/00/c9/libvorbis_seedcurve_00c92ca0.cpp	rebuild/src/compiled/00/c9/libvorbis_seedcurve_00c92ca0.cpp	carried
+includer	00c93080	rebuild/src/compiled/00/c9/libvorbis_maxseeds_00c93080.cpp	../src/compiled/00/c9/libvorbis_seedcurve_00c92ca0.cpp	rebuild/src/compiled/00/c9/libvorbis_seedcurve_00c92ca0.cpp	carried
+includer	00c92e20	rebuild/src/compiled/00/c9/libvorbis_seedloop_00c92e20.cpp	../src/compiled/00/c9/libvorbis_seedcurve_00c92ca0.cpp	rebuild/src/compiled/00/c9/libvorbis_seedcurve_00c92ca0.cpp	carried
+includer	00c93e30	rebuild/src/compiled/00/c9/libvorbis_vptonemask_00c93e30.cpp	../src/compiled/00/c9/libvorbis_seedcurve_00c92ca0.cpp	rebuild/src/compiled/00/c9/libvorbis_seedcurve_00c92ca0.cpp	carried
+include_gate: 10 changed path(s), 5 includer line(s) (0 not carried, 0 flags_differ); 6 src/compiled include(s) checked in 16 file(s)

@@ -1,0 +1,5 @@
+# leaf _max_seeds@12  source_a=yes  
+EQ	EQ	00c92ca0	a2	static	376	376	n	n	_seed_curve@28
+EQ	EQ	00c92e20	a2	static	237	237	n	n	_seed_loop@24
+EQ	EQ	00c92f10	a	static	362	362	y	y	_seed_chase@12
+EQ	EQ	00c93e30	b	strong	302	302	n	n	@_vp_tonemask@20

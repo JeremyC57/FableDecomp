@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00991450.obj : error LNK2005: "public: __thiscall CThreadedFile::CThreadedFile(void)" (??0CThreadedFile@@QAE@XZ) already defined in 0098dfd0.obj
+00c93080.obj : error LNK2005: @_vp_tonemask@20 already defined in 00c92ca0.obj
+00c93e30.obj : error LNK2005: @_vp_tonemask@20 already defined in 00c92ca0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_a_C_USED_11\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

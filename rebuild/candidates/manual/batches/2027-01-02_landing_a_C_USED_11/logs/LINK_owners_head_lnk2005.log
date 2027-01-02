@@ -1,0 +1,3 @@
+00991450.obj : error LNK2005: "public: __thiscall CThreadedFile::CThreadedFile(void)" (??0CThreadedFile@@QAE@XZ) already defined in 0098dfd0.obj
+00c93080.obj : error LNK2005: @_vp_tonemask@20 already defined in 00c92ca0.obj
+00c93e30.obj : error LNK2005: @_vp_tonemask@20 already defined in 00c92ca0.obj
