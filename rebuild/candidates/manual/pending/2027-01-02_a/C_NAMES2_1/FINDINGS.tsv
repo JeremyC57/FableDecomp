@@ -1,0 +1,7 @@
+address	source	move	note
+0042fc66	tracker	standin->catalog_standin	predicted standin->agree_pdb
+00655230	tracker	standin->catalog_standin	predicted standin->agree_pdb
+00a4a8c0	tracker	standin->agree_std	predicted no move
+00b2eec0	tracker	standin->catalog_standin	predicted standin->agree_pdb
+00c46ed0	tracker	agree_pdb->agree_unverified	predicted no move
+00cd23da	tracker	standin->catalog_standin	predicted standin->agree_pdb

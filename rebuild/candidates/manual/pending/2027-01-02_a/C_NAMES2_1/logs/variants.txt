@@ -1,0 +1,907 @@
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2	sub esp, 8: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+3	push ebx: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+4	push ebp: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+5	push esi: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+7	mov esi, ecx: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+a	push edi: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+e	lea ecx, [esp + 0x10]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+f	push ecx: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+11	mov ecx, esi: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+14	call dword ptr [eax + 0x1b0]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1b	mov edi, dword ptr [esp + 0x10]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1e	mov edx, dword ptr [edi + 0xb8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+24	mov dword ptr [esi + 0x164], edx: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2a	fld dword ptr [edi + 0x5c]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+32	mov dword ptr [esi + 0x168], eax: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+38	fld dword ptr [edi + 0x58]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+40	mov dword ptr [esi + 0x16c], eax: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+46	mov eax, dword ptr [edi + 0x224]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+4c	mov dword ptr [esi + 0x174], eax: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+52	mov edx, dword ptr [edi + 0x40]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+55	mov ecx, dword ptr [edi + 0x44]: offset 4 higher
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+59	mov eax, 0x84210843: number ^4
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+63	sar edx, 6: number ^4
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+65	mov ecx, edx: another register
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+68	shr ecx, 0x1f: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+6b	je 0xb0: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+6b	je 0xb0: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+6b	je 0xb0: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+72	lea eax, [esp + 0x14]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+73	push eax: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+75	mov ecx, esi: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+78	call dword ptr [edx + 0x1b0]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+81	mov eax, dword ptr [esp + 0x14]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+84	mov edx, dword ptr [ecx + 0x40]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+87	mov edi, dword ptr [edx + 0x3c]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+8c	je 0xa4: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+8c	je 0xa4: always taken
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+8c	je 0xa4: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+90	mov ebp, dword ptr [eax + 4]: offset 4 higher
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+92	mov ecx, eax: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+95	add eax, 4: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+96	dec ebp: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+98	mov edx, ebp: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+9d	jne 0xa4: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+9d	jne 0xa4: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+9d	jne 0xa4: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+a3	call dword ptr [eax + 4]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+a6	mov dword ptr [esi + 0x178], edi: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+ad	mov edi, dword ptr [esp + 0x10]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+b4	mov dword ptr [esi + 0x178], ebx: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+ba	cmp dword ptr [esi + 0x178], ebx: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+cb	mov edi, dword ptr [eax + 0x14]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+ce	mov ecx, dword ptr [eax + 0x10]: offset 4 higher
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+d1	add eax, 0x10: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+d4	je 0xd8: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+d4	je 0xd8: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+d4	je 0xd8: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+da	mov eax, dword ptr [esi + 0x178]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+e0	push ebx: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+e1	push eax: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+e4	call dword ptr [edx + 0x54]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+ea	mov dword ptr [esp + 0x14], eax: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+ee	fild dword ptr [esp + 0x14]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+ef	jge 0xf7: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+ef	jge 0xf7: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+ef	jge 0xf7: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+fb	fstp dword ptr [esi + 0xcc]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+ff	je 0x114: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+ff	je 0x114: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+ff	je 0x114: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+101	dec dword ptr [edi]: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+103	jne 0x114: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+103	jne 0x114: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+103	jne 0x114: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+107	mov ecx, dword ptr [edi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+10a	call dword ptr [edi + 4]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+10b	push edi: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+113	add esp, 4: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+11b	mov edi, dword ptr [eax + 0x14]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+11e	mov ecx, dword ptr [eax + 0x10]: offset 4 higher
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+121	add eax, 0x10: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+124	je 0x128: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+124	je 0x128: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+124	je 0x128: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+12a	mov eax, dword ptr [esi + 0x178]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+130	push ebx: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+131	push eax: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+134	call dword ptr [edx + 0x58]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+13a	mov dword ptr [esp + 0x14], eax: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+13e	fild dword ptr [esp + 0x14]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+13f	jge 0x147: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+13f	jge 0x147: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+13f	jge 0x147: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+14b	fstp dword ptr [esi + 0xd0]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+14f	je 0x164: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+14f	je 0x164: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+14f	je 0x164: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+151	dec dword ptr [edi]: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+153	jne 0x164: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+153	jne 0x164: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+153	jne 0x164: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+157	mov ecx, dword ptr [edi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+15a	call dword ptr [edi + 4]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+15b	push edi: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+163	add esp, 4: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+16b	mov ebp, dword ptr [eax + 0x14]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+16e	mov ecx, dword ptr [eax + 0x10]: offset 4 higher
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+171	add eax, 0x10: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+174	je 0x179: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+174	je 0x179: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+174	je 0x179: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+178	inc dword ptr [ebp]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+17b	mov edx, dword ptr [ecx + 0x1e4]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+181	mov edi, dword ptr [ecx + 0x1e0]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+187	mov esi, dword ptr [esi + 0x178]: offset 4 higher
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+18e	mov eax, 0x2e8ba2e9: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+196	sar edx, 3: number ^4
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+198	mov eax, edx: another register
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+19b	shr eax, 0x1f: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1a0	jae 0x1d4: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1a0	jae 0x1d4: always taken
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+1a0	jae 0x1d4: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1a3	mov edx, esi: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1a6	imul edx, edx, 0x2c: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1a8	mov eax, edi: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1ae	je 0x1d4: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1ae	je 0x1d4: always taken
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+1ae	je 0x1d4: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1b2	mov edx, dword ptr [ecx + 0x1e4]: offset 4 higher
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+1b9	mov eax, 0x2e8ba2e9: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1c1	sar edx, 3: number ^4
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+1c3	mov ecx, edx: another register
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+1c6	shr ecx, 0x1f: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1d1	mov esi, dword ptr [eax + 0x28]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1d8	je 0x1ee: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1d8	je 0x1ee: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1d8	je 0x1ee: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1dc	dec dword ptr [ebp]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1da	dec dword ptr [ebp]: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1dd	jne 0x1ee: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1dd	jne 0x1ee: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1dd	jne 0x1ee: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1e1	mov ecx, dword ptr [ebp + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1e4	call dword ptr [ebp + 4]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1e5	push ebp: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1ed	add esp, 4: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1ef	push 0x10: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1ee	push 0x10: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1f0	push ebx: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1f2	mov ecx, esi: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+1fa	mov ecx, dword ptr [esi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+205	cmp dword ptr [ecx + 0x1c], ebx: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+20e	mov edx, dword ptr [esi + 0xc]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+211	mov eax, dword ptr [edx + 0x20]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+214	mov edx, dword ptr [eax + 0x194]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+21a	mov dword ptr [ecx + 0x3c], edx: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+21d	mov eax, dword ptr [esi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+220	mov edi, dword ptr [eax + 0x24]: offset 4 higher
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+223	add eax, 0x20: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+226	je 0x259: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+226	je 0x259: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+226	je 0x259: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+22a	mov eax, dword ptr [edi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+22d	je 0x259: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+22d	je 0x259: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+22d	je 0x259: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+231	mov ecx, dword ptr [edi + 0x18]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+234	cmp ecx, dword ptr [eax + 0x2c]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+235	je 0x259: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+235	je 0x259: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+235	je 0x259: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+238	mov ecx, edi: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+240	mov eax, dword ptr [edi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+243	lea edx, [eax + 4]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+246	mov eax, dword ptr [eax + 0x10]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+247	push edx: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+248	push eax: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+24a	mov ecx, edi: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+252	mov ecx, dword ptr [edi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+255	mov edx, dword ptr [ecx + 0x2c]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+258	mov dword ptr [edi + 0x18], edx: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+25b	mov edi, dword ptr [esi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+25e	mov eax, dword ptr [edi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+261	je 0x28d: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+261	je 0x28d: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+261	je 0x28d: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+265	mov ecx, dword ptr [edi + 0x18]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+268	cmp ecx, dword ptr [eax + 0x2c]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+269	je 0x28d: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+269	je 0x28d: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+269	je 0x28d: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+26c	mov ecx, edi: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+274	mov eax, dword ptr [edi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+277	lea edx, [eax + 4]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+27a	mov eax, dword ptr [eax + 0x10]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+27b	push edx: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+27c	push eax: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+27e	mov ecx, edi: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+286	mov ecx, dword ptr [edi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+289	mov edx, dword ptr [ecx + 0x2c]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+28c	mov dword ptr [edi + 0x18], edx: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+28f	mov eax, dword ptr [esi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+292	cmp byte ptr [eax + 0x3a], bl: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+293	jbe 0x298: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+293	jbe 0x298: always taken
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+293	jbe 0x298: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+297	mov byte ptr [eax + 0x3a], bl: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+29a	mov ecx, dword ptr [esi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+29d	cmp byte ptr [ecx + 0x38], bl: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+29e	jbe 0x2aa: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+29e	jbe 0x2aa: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+29e	jbe 0x2aa: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2a1	push 1: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2a0	push 1: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2a2	push ebx: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2ac	mov esi, dword ptr [ecx + 0x1c]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2b0	push 0x44: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2af	push 0x44: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2b8	add esp, 4: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2bb	je 0x2c9: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2bb	je 0x2c9: always taken
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+2bb	je 0x2c9: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2bd	push esi: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2bf	mov ecx, eax: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2c6	mov edi, eax: another register
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+2cd	mov ecx, dword ptr [esi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2d0	je 0x2df: the condition turned round
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+2d0	je 0x2df: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2d0	je 0x2df: never taken
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+2d4	dec dword ptr [ecx + 4]: offset 4 higher
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+2d2	dec dword ptr [ecx + 4]: left out
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+2d5	jne 0x2dc: the condition turned round
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+2d5	jne 0x2dc: always taken
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+2d5	jne 0x2dc: never taken
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+2db	call dword ptr [eax + 4]: offset 4 higher
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+2de	mov dword ptr [esi + 8], ebx: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2e1	mov dword ptr [esi + 8], edi: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2e3	mov ecx, edi: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2e5	push 1: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2e4	push 1: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2e6	push ebx: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2ed	push 1: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2ec	push 1: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2ef	mov ecx, esi: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2f7	je 0x34b: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2f7	je 0x34b: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2f7	je 0x34b: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2fb	mov esi, dword ptr [esi + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+2fe	mov esi, dword ptr [esi + 0x1c]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+301	je 0x34b: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+301	je 0x34b: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+301	je 0x34b: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+308	dec eax: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+30b	jne 0x34b: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+30b	jne 0x34b: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+30b	jne 0x34b: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+30f	test byte ptr [esi + 0x1a], 0x10: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+310	test byte ptr [esi + 0x1a], 0x10: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+311	je 0x31a: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+311	je 0x31a: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+311	je 0x31a: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+314	mov ecx, esi: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+31c	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+31f	je 0x33c: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+31f	je 0x33c: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+31f	je 0x33c: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+321	dec dword ptr [eax]: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+325	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+328	jne 0x33c: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+328	jne 0x33c: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+328	jne 0x33c: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+32c	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+32f	call dword ptr [eax + 4]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+332	mov ecx, dword ptr [esi + 0xc]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+333	push ecx: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+33b	add esp, 4: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+33c	push esi: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+33f	mov dword ptr [esi + 8], ebx: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+342	mov dword ptr [esi + 0xc], ebx: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+34a	add esp, 4: number ^4
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+34e	mov edi, dword ptr [esp + 0x10]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+351	je 0x369: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+351	je 0x369: always taken
+0041ac20	PASS	?GetDataFromDef@CSprite@NUISystem@	+351	je 0x369: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+355	mov esi, dword ptr [edi + 4]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+358	lea eax, [edi + 4]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+359	dec esi: left out
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+35b	mov edx, esi: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+35f	mov ecx, edi: another register
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+362	jne 0x369: the condition turned round
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+362	jne 0x369: always taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+362	jne 0x369: never taken
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+368	call dword ptr [edx + 4]: offset 4 higher
+0041ac20	FAIL	?GetDataFromDef@CSprite@NUISystem@	+36f	add esp, 8: number ^4
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+0	push esi: left out
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+2	mov esi, ecx: another register
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+3	dec dword ptr [esi]: left out
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+5	jne 0x4c: the condition turned round
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+5	jne 0x4c: always taken
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+5	jne 0x4c: never taken
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+9	test byte ptr [esi + 0x1a], 0x10: offset 4 higher
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+a	test byte ptr [esi + 0x1a], 0x10: number ^4
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+b	je 0x12: the condition turned round
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+b	je 0x12: always taken
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+b	je 0x12: never taken
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+14	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+17	je 0x35: the condition turned round
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+17	je 0x35: always taken
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+17	je 0x35: never taken
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+19	dec dword ptr [eax]: left out
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+1d	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+20	cmp dword ptr [eax], 0: number ^4
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+21	jne 0x35: the condition turned round
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+21	jne 0x35: always taken
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+21	jne 0x35: never taken
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+25	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+28	call dword ptr [eax + 4]: offset 4 higher
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+2b	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+2c	push eax: left out
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+34	add esp, 4: number ^4
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+35	push esi: left out
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+38	mov dword ptr [esi + 8], 0: offset 4 higher
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+39	mov dword ptr [esi + 8], 0: number ^4
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+3f	mov dword ptr [esi + 0xc], 0: offset 4 higher
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+40	mov dword ptr [esi + 0xc], 0: number ^4
+0041c090	FAIL	?Release@CGraphicFrameData@@QAEXXZ	+4b	add esp, 4: number ^4
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+0	push esi: left out
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+1	push edi: left out
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+3	mov edi, ecx: another register
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+8	je 0x55: the condition turned round
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+8	je 0x55: always taken
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+8	je 0x55: never taken
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+a	dec dword ptr [esi]: left out
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+c	jne 0x55: the condition turned round
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+c	jne 0x55: always taken
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+c	jne 0x55: never taken
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+10	test byte ptr [esi + 0x1a], 0x10: offset 4 higher
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+11	test byte ptr [esi + 0x1a], 0x10: number ^4
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+12	je 0x1b: the condition turned round
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+12	je 0x1b: always taken
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+12	je 0x1b: never taken
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+15	mov ecx, esi: another register
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+1d	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+20	je 0x3e: the condition turned round
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+20	je 0x3e: always taken
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+20	je 0x3e: never taken
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+22	dec dword ptr [eax]: left out
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+26	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+29	cmp dword ptr [eax], 0: number ^4
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+2a	jne 0x3e: the condition turned round
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+2a	jne 0x3e: always taken
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+2a	jne 0x3e: never taken
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+2e	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+31	call dword ptr [eax + 4]: offset 4 higher
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+34	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+35	push eax: left out
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+3d	add esp, 4: number ^4
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+3e	push esi: left out
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+41	mov dword ptr [esi + 8], 0: offset 4 higher
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+42	mov dword ptr [esi + 8], 0: number ^4
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+48	mov dword ptr [esi + 0xc], 0: offset 4 higher
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+49	mov dword ptr [esi + 0xc], 0: number ^4
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+54	add esp, 4: number ^4
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+58	mov ecx, dword ptr [esp + 0xc]: offset 4 higher
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+5f	je 0x63: the condition turned round
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+5f	je 0x63: always taken
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+5f	je 0x63: never taken
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+64	mov eax, edi: another register
+0041c0e0	FAIL	??4CGraphicFrame@@QAEABV0@ABV0@@Z	+68	ret 4: number ^4
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+0	push esi: left out
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+1	push edi: left out
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+3	mov edi, ecx: another register
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+8	je 0x5b: the condition turned round
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+8	je 0x5b: always taken
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+8	je 0x5b: never taken
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+a	dec dword ptr [esi]: left out
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+c	jne 0x55: the condition turned round
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+c	jne 0x55: always taken
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+c	jne 0x55: never taken
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+10	test byte ptr [esi + 0x1a], 0x10: offset 4 higher
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+11	test byte ptr [esi + 0x1a], 0x10: number ^4
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+12	je 0x1b: the condition turned round
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+12	je 0x1b: always taken
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+12	je 0x1b: never taken
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+15	mov ecx, esi: another register
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+1d	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+20	je 0x3e: the condition turned round
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+20	je 0x3e: always taken
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+20	je 0x3e: never taken
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+22	dec dword ptr [eax]: left out
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+26	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+29	cmp dword ptr [eax], 0: number ^4
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+2a	jne 0x3e: the condition turned round
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+2a	jne 0x3e: always taken
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+2a	jne 0x3e: never taken
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+2e	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+31	call dword ptr [eax + 4]: offset 4 higher
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+34	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+35	push eax: left out
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+3d	add esp, 4: number ^4
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+3e	push esi: left out
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+41	mov dword ptr [esi + 8], 0: offset 4 higher
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+42	mov dword ptr [esi + 8], 0: number ^4
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+48	mov dword ptr [esi + 0xc], 0: offset 4 higher
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+49	mov dword ptr [esi + 0xc], 0: number ^4
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+54	add esp, 4: number ^4
+0041c150	FAIL	?ReleaseData@CGraphicFrame@@AAEXXZ	+57	mov dword ptr [edi], 0: number ^4
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+0	push esi: left out
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+1	push edi: left out
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+3	mov edi, ecx: another register
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+8	je 0x5b: the condition turned round
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+8	je 0x5b: always taken
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+8	je 0x5b: never taken
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+a	dec dword ptr [esi]: left out
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+c	jne 0x55: the condition turned round
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+c	jne 0x55: always taken
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+c	jne 0x55: never taken
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+10	test byte ptr [esi + 0x1a], 0x10: offset 4 higher
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+11	test byte ptr [esi + 0x1a], 0x10: number ^4
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+12	je 0x1b: the condition turned round
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+12	je 0x1b: always taken
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+12	je 0x1b: never taken
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+15	mov ecx, esi: another register
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+1d	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+20	je 0x3e: the condition turned round
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+20	je 0x3e: always taken
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+20	je 0x3e: never taken
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+22	dec dword ptr [eax]: left out
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+26	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+29	cmp dword ptr [eax], 0: number ^4
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+2a	jne 0x3e: the condition turned round
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+2a	jne 0x3e: always taken
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+2a	jne 0x3e: never taken
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+2e	mov ecx, dword ptr [eax + 8]: offset 4 higher
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+31	call dword ptr [eax + 4]: offset 4 higher
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+34	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+35	push eax: left out
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+3d	add esp, 4: number ^4
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+3e	push esi: left out
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+41	mov dword ptr [esi + 8], 0: offset 4 higher
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+42	mov dword ptr [esi + 8], 0: number ^4
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+48	mov dword ptr [esi + 0xc], 0: offset 4 higher
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+49	mov dword ptr [esi + 0xc], 0: number ^4
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+54	add esp, 4: number ^4
+0041c700	FAIL	??1CGraphicFrame@@QAE@XZ	+57	mov dword ptr [edi], 0: number ^4
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+0	push ebp: left out
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+2	mov ebp, esp: another register
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+3	push ecx: left out
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+4	push ebx: left out
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+5	push esi: left out
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+7	mov esi, ecx: another register
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+a	mov ecx, dword ptr [esi + 0x3c]: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+f	je 0x1e: the condition turned round
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+f	je 0x1e: always taken
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+f	je 0x1e: never taken
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+13	dec dword ptr [ecx + 4]: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+11	dec dword ptr [ecx + 4]: left out
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+14	jne 0x1b: the condition turned round
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+14	jne 0x1b: always taken
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+14	jne 0x1b: never taken
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+1a	call dword ptr [eax + 4]: offset 4 higher
+0042ebb6	PASS	?Shutdown@CNewFrontendGameComponen	+1d	mov dword ptr [esi + 0x3c], ebx: offset 4 higher
+0042ebb6	PASS	?Shutdown@CNewFrontendGameComponen	+22	mov dword ptr [esi + 0x3c], ebx: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+29	mov ecx, esi: another register
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+3c	mov byte ptr [eax + 0x38], 1: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+3d	mov byte ptr [eax + 0x38], 1: number ^4
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+40	cmp byte ptr [esi + 0x29], bl: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+41	jne 0x74: the condition turned round
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+41	jne 0x74: always taken
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+41	jne 0x74: never taken
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+4b	je 0x74: the condition turned round
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+4b	je 0x74: always taken
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+4b	je 0x74: never taken
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+51	call dword ptr [eax + 0x40]: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+5a	push ebx: left out
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+5d	call dword ptr [eax + 0x48]: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+75	mov ecx, esi: another register
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+7d	lea ecx, [esi + 0x6c]: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+80	push dword ptr [ecx + 4]: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+7e	push dword ptr [ecx + 4]: left out
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+81	push dword ptr [ecx]: left out
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+8a	lea ecx, [esi + 0x78]: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+8d	push dword ptr [ecx + 4]: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+8b	push dword ptr [ecx + 4]: left out
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+8e	push dword ptr [ecx]: left out
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+9d	je 0xc2: the condition turned round
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+9d	je 0xc2: always taken
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+9d	je 0xc2: never taken
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+a0	push 7: number ^4
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+9f	push 7: left out
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+a3	lea eax, [ebp - 4]: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+a4	push eax: left out
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+a7	mov byte ptr [ebp - 2], bl: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+aa	mov byte ptr [ebp - 3], bl: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+ad	mov byte ptr [ebp - 4], bl: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+b0	mov byte ptr [ebp - 1], 0xff: offset 4 higher
+0042ebb6	FAIL	?Shutdown@CNewFrontendGameComponen	+b1	mov byte ptr [ebp - 1], 0xff: number ^4
+0042fc66	FAIL	?Reset@?$CDefPointer@$$CBVCFrontEn	+0	push esi: left out
+0042fc66	FAIL	?Reset@?$CDefPointer@$$CBVCFrontEn	+2	mov esi, ecx: another register
+0042fc66	FAIL	?Reset@?$CDefPointer@$$CBVCFrontEn	+7	je 0x16: the condition turned round
+0042fc66	FAIL	?Reset@?$CDefPointer@$$CBVCFrontEn	+7	je 0x16: always taken
+0042fc66	FAIL	?Reset@?$CDefPointer@$$CBVCFrontEn	+7	je 0x16: never taken
+0042fc66	FAIL	?Reset@?$CDefPointer@$$CBVCFrontEn	+b	dec dword ptr [ecx + 4]: offset 4 higher
+0042fc66	FAIL	?Reset@?$CDefPointer@$$CBVCFrontEn	+9	dec dword ptr [ecx + 4]: left out
+0042fc66	FAIL	?Reset@?$CDefPointer@$$CBVCFrontEn	+c	jne 0x13: the condition turned round
+0042fc66	FAIL	?Reset@?$CDefPointer@$$CBVCFrontEn	+c	jne 0x13: always taken
+0042fc66	FAIL	?Reset@?$CDefPointer@$$CBVCFrontEn	+c	jne 0x13: never taken
+0042fc66	FAIL	?Reset@?$CDefPointer@$$CBVCFrontEn	+12	call dword ptr [eax + 4]: offset 4 higher
+0042fc66	PASS	?Reset@?$CDefPointer@$$CBVCFrontEn	+15	and dword ptr [esi], 0: number ^4
+0042fc66	FAIL	?Reset@?$CDefPointer@$$CBVCFrontEn	+19	mov eax, dword ptr [esp + 8]: offset 4 higher
+0042fc66	FAIL	?Reset@?$CDefPointer@$$CBVCFrontEn	+1e	ret 4: number ^4
+00655230	FAIL	?Reset@?$CDefPointer@$$CBVCMeleeCo	+0	push esi: left out
+00655230	FAIL	?Reset@?$CDefPointer@$$CBVCMeleeCo	+2	mov esi, ecx: another register
+00655230	FAIL	?Reset@?$CDefPointer@$$CBVCMeleeCo	+7	je 0x16: the condition turned round
+00655230	FAIL	?Reset@?$CDefPointer@$$CBVCMeleeCo	+7	je 0x16: always taken
+00655230	FAIL	?Reset@?$CDefPointer@$$CBVCMeleeCo	+7	je 0x16: never taken
+00655230	FAIL	?Reset@?$CDefPointer@$$CBVCMeleeCo	+b	dec dword ptr [ecx + 4]: offset 4 higher
+00655230	FAIL	?Reset@?$CDefPointer@$$CBVCMeleeCo	+9	dec dword ptr [ecx + 4]: left out
+00655230	FAIL	?Reset@?$CDefPointer@$$CBVCMeleeCo	+c	jne 0x13: the condition turned round
+00655230	FAIL	?Reset@?$CDefPointer@$$CBVCMeleeCo	+c	jne 0x13: always taken
+00655230	FAIL	?Reset@?$CDefPointer@$$CBVCMeleeCo	+c	jne 0x13: never taken
+00655230	FAIL	?Reset@?$CDefPointer@$$CBVCMeleeCo	+12	call dword ptr [eax + 4]: offset 4 higher
+00655230	PASS	?Reset@?$CDefPointer@$$CBVCMeleeCo	+15	and dword ptr [esi], 0: number ^4
+00655230	FAIL	?Reset@?$CDefPointer@$$CBVCMeleeCo	+19	mov eax, dword ptr [esp + 8]: offset 4 higher
+00655230	FAIL	?Reset@?$CDefPointer@$$CBVCMeleeCo	+1e	ret 4: number ^4
+006a2ba0	FAIL	??$?0VCThing@@@?$CIntelligentPoint	+0	push esi: left out
+006a2ba0	FAIL	??$?0VCThing@@@?$CIntelligentPoint	+2	mov esi, ecx: another register
+006a2ba0	FAIL	??$?0VCThing@@@?$CIntelligentPoint	+b	mov ecx, dword ptr [esp + 8]: offset 4 higher
+006a2ba0	FAIL	??$?0VCThing@@@?$CIntelligentPoint	+17	push eax: left out
+006a2ba0	FAIL	??$?0VCThing@@@?$CIntelligentPoint	+19	mov ecx, esi: another register
+006a2ba0	FAIL	??$?0VCThing@@@?$CIntelligentPoint	+20	mov eax, esi: another register
+006a2ba0	FAIL	??$?0VCThing@@@?$CIntelligentPoint	+23	ret 4: number ^4
+006d4d10	FAIL	??$?0VCThingAICreature@@@?$CIntell	+0	push esi: left out
+006d4d10	FAIL	??$?0VCThingAICreature@@@?$CIntell	+2	mov esi, ecx: another register
+006d4d10	FAIL	??$?0VCThingAICreature@@@?$CIntell	+b	mov ecx, dword ptr [esp + 8]: offset 4 higher
+006d4d10	FAIL	??$?0VCThingAICreature@@@?$CIntell	+17	push eax: left out
+006d4d10	FAIL	??$?0VCThingAICreature@@@?$CIntell	+19	mov ecx, esi: another register
+006d4d10	FAIL	??$?0VCThingAICreature@@@?$CIntell	+20	mov eax, esi: another register
+006d4d10	FAIL	??$?0VCThingAICreature@@@?$CIntell	+23	ret 4: number ^4
+007f3de0	FAIL	??1CLinearSpline@NBBBMaths@@QAE@XZ	+0	push esi: left out
+007f3de0	FAIL	??1CLinearSpline@NBBBMaths@@QAE@XZ	+2	mov esi, ecx: another register
+007f3de0	FAIL	??1CLinearSpline@NBBBMaths@@QAE@XZ	+5	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+007f3de0	FAIL	??1CLinearSpline@NBBBMaths@@QAE@XZ	+8	je 0x13: the condition turned round
+007f3de0	FAIL	??1CLinearSpline@NBBBMaths@@QAE@XZ	+8	je 0x13: always taken
+007f3de0	FAIL	??1CLinearSpline@NBBBMaths@@QAE@XZ	+8	je 0x13: never taken
+007f3de0	FAIL	??1CLinearSpline@NBBBMaths@@QAE@XZ	+a	push eax: left out
+007f3de0	FAIL	??1CLinearSpline@NBBBMaths@@QAE@XZ	+12	add esp, 4: number ^4
+007f3de0	FAIL	??1CLinearSpline@NBBBMaths@@QAE@XZ	+17	je 0x22: the condition turned round
+007f3de0	FAIL	??1CLinearSpline@NBBBMaths@@QAE@XZ	+17	je 0x22: always taken
+007f3de0	FAIL	??1CLinearSpline@NBBBMaths@@QAE@XZ	+17	je 0x22: never taken
+007f3de0	FAIL	??1CLinearSpline@NBBBMaths@@QAE@XZ	+19	push esi: left out
+007f3de0	FAIL	??1CLinearSpline@NBBBMaths@@QAE@XZ	+21	add esp, 4: number ^4
+0090ba20	FAIL	??1DatagrammPacket@LHNetworkLib@@Q	+0	push esi: left out
+0090ba20	FAIL	??1DatagrammPacket@LHNetworkLib@@Q	+2	mov esi, ecx: another register
+0090ba20	FAIL	??1DatagrammPacket@LHNetworkLib@@Q	+5	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+0090ba20	FAIL	??1DatagrammPacket@LHNetworkLib@@Q	+8	je 0x13: the condition turned round
+0090ba20	FAIL	??1DatagrammPacket@LHNetworkLib@@Q	+8	je 0x13: always taken
+0090ba20	FAIL	??1DatagrammPacket@LHNetworkLib@@Q	+8	je 0x13: never taken
+0090ba20	FAIL	??1DatagrammPacket@LHNetworkLib@@Q	+a	push eax: left out
+0090ba20	FAIL	??1DatagrammPacket@LHNetworkLib@@Q	+12	add esp, 4: number ^4
+0090ba20	FAIL	??1DatagrammPacket@LHNetworkLib@@Q	+17	je 0x22: the condition turned round
+0090ba20	FAIL	??1DatagrammPacket@LHNetworkLib@@Q	+17	je 0x22: always taken
+0090ba20	FAIL	??1DatagrammPacket@LHNetworkLib@@Q	+17	je 0x22: never taken
+0090ba20	FAIL	??1DatagrammPacket@LHNetworkLib@@Q	+19	push esi: left out
+0090ba20	FAIL	??1DatagrammPacket@LHNetworkLib@@Q	+21	add esp, 4: number ^4
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+0	push esi: left out
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+2	mov esi, ecx: another register
+009a0880	PASS	?SetString@CCharString@@IAEXPBDJ@Z	+5	cmp dword ptr [esi], 0: number ^4
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+6	je 0xd: the condition turned round
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+6	je 0xd: always taken
+009a0880	PASS	?SetString@CCharString@@IAEXPBDJ@Z	+6	je 0xd: never taken
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+10	mov eax, dword ptr [esp + 8]: offset 4 higher
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+13	je 0x29: the condition turned round
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+13	je 0x29: always taken
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+13	je 0x29: never taken
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+17	cmp byte ptr [eax], 0: number ^4
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+18	je 0x29: the condition turned round
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+18	je 0x29: always taken
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+18	je 0x29: never taken
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+1d	mov ecx, dword ptr [esp + 0xc]: offset 4 higher
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+1e	push ecx: left out
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+1f	push eax: left out
+009a0880	PASS	?SetString@CCharString@@IAEXPBDJ@Z	+21	mov ecx, esi: another register
+009a0880	FAIL	?SetString@CCharString@@IAEXPBDJ@Z	+2b	ret 8: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+2	mov edx, dword ptr [ecx + 0x28]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+3	push ebx: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+4	push ebp: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+5	push esi: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+9	mov esi, dword ptr [esp + 0x14]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+c	shl esi, 4: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+10	mov ecx, dword ptr [esi + edx + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+17	push edi: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+20	cmp dword ptr [ecx + 0x1c], ebp: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+24	mov ebx, dword ptr [esp + 0x1c]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+2e	test byte ptr [esp + 0x20], 8: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+2f	test byte ptr [esp + 0x20], 8: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+38	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+3b	mov edx, dword ptr [eax + 0x20]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+3e	mov eax, dword ptr [edx + 0x194]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+44	cmp dword ptr [ecx + 0x3c], eax: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+45	jne 0x53: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+45	jne 0x53: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+45	jne 0x53: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+4a	movsx ecx, byte ptr [ecx + 0x3a]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+55	mov edx, dword ptr [esi + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+58	mov dword ptr [edx + 0x3c], eax: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+5b	mov eax, dword ptr [esi + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+5e	mov edi, dword ptr [eax + 0x24]: offset 4 higher
+009ff8d0	PASS	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+61	add eax, 0x20: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+64	je 0x97: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+64	je 0x97: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+64	je 0x97: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+68	mov eax, dword ptr [edi + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+6b	je 0x97: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+6b	je 0x97: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+6b	je 0x97: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+6f	mov ecx, dword ptr [edi + 0x18]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+72	cmp ecx, dword ptr [eax + 0x2c]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+73	je 0x97: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+73	je 0x97: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+73	je 0x97: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+76	mov ecx, edi: another register
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+7e	mov eax, dword ptr [edi + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+81	lea edx, [eax + 4]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+84	mov eax, dword ptr [eax + 0x10]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+85	push edx: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+86	push eax: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+88	mov ecx, edi: another register
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+90	mov ecx, dword ptr [edi + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+93	mov edx, dword ptr [ecx + 0x2c]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+96	mov dword ptr [edi + 0x18], edx: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+99	mov edi, dword ptr [esi + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+9d	movsx eax, byte ptr [edi + 0x38]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+a0	ja 0xd3: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+a0	ja 0xd3: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+a0	ja 0xd3: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+a4	mov eax, dword ptr [edi + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+a7	je 0xd3: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+a7	je 0xd3: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+a7	je 0xd3: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+ab	mov ecx, dword ptr [edi + 0x18]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+ae	cmp ecx, dword ptr [eax + 0x2c]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+af	je 0xd3: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+af	je 0xd3: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+af	je 0xd3: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+b2	mov ecx, edi: another register
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+ba	mov eax, dword ptr [edi + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+bd	lea edx, [eax + 4]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+c0	mov eax, dword ptr [eax + 0x10]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+c1	push edx: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+c2	push eax: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+c4	mov ecx, edi: another register
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+cc	mov ecx, dword ptr [edi + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+cf	mov edx, dword ptr [ecx + 0x2c]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+d2	mov dword ptr [edi + 0x18], edx: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+d5	mov eax, dword ptr [esi + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+d9	movsx ecx, byte ptr [eax + 0x3a]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+dc	jbe 0xe1: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+dc	jbe 0xe1: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+dc	jbe 0xe1: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+e0	mov byte ptr [eax + 0x3a], bl: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+e3	mov edi, dword ptr [esi + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+e7	movsx edx, byte ptr [edi + 0x38]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+ea	jae 0x124: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+ea	jae 0x124: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+ea	jae 0x124: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+ef	mov eax, dword ptr [esp + 0x20]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+f0	push eax: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+f1	push ebx: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+f3	mov ecx, edi: another register
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+fc	test byte ptr [esp + 0x20], 0x10: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+fd	test byte ptr [esp + 0x20], 0x10: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+106	mov ecx, dword ptr [esi + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+109	cmp dword ptr [ecx + 0x30], ebp: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+113	mov eax, dword ptr [esp + 0x20]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+114	push eax: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+115	push ebx: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+11e	mov ebx, dword ptr [esp + 0x20]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+127	mov ebx, dword ptr [esp + 0x14]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+12c	je 0x170: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+12c	je 0x170: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+12c	je 0x170: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+12e	dec dword ptr [esi]: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+130	jne 0x170: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+130	jne 0x170: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+130	jne 0x170: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+134	test byte ptr [esi + 0x1a], 0x10: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+135	test byte ptr [esi + 0x1a], 0x10: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+136	je 0x13f: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+136	je 0x13f: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+136	je 0x13f: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+139	mov ecx, esi: another register
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+141	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+144	je 0x161: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+144	je 0x161: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+144	je 0x161: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+146	dec dword ptr [eax]: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+14a	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+14d	jne 0x161: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+14d	jne 0x161: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+14d	jne 0x161: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+151	mov ecx, dword ptr [eax + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+154	call dword ptr [eax + 4]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+157	mov edx, dword ptr [esi + 0xc]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+158	push edx: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+160	add esp, 4: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+161	push esi: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+164	mov dword ptr [esi + 8], ebp: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+167	mov dword ptr [esi + 0xc], ebp: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+16f	add esp, 4: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+172	mov eax, dword ptr [edi + 0x1c]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+17b	mov ebx, dword ptr [esp + 0x20]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+17e	test bl, 4: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+186	push 0x44: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+185	push 0x44: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+18e	add esp, 4: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+191	je 0x19f: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+191	je 0x19f: always taken
+009ff8d0	PASS	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+191	je 0x19f: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+193	push esi: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+195	mov ecx, eax: another register
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+19c	mov edi, eax: another register
+009ff8d0	PASS	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1a3	mov ecx, dword ptr [esi + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1a6	je 0x1b5: the condition turned round
+009ff8d0	PASS	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1a6	je 0x1b5: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1a6	je 0x1b5: never taken
+009ff8d0	PASS	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1aa	dec dword ptr [ecx + 4]: offset 4 higher
+009ff8d0	PASS	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1a8	dec dword ptr [ecx + 4]: left out
+009ff8d0	PASS	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1ab	jne 0x1b2: the condition turned round
+009ff8d0	PASS	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1ab	jne 0x1b2: always taken
+009ff8d0	PASS	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1ab	jne 0x1b2: never taken
+009ff8d0	PASS	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1b1	call dword ptr [edx + 4]: offset 4 higher
+009ff8d0	PASS	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1b4	mov dword ptr [esi + 8], ebp: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1b8	mov eax, dword ptr [esp + 0x1c]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1b9	push ebx: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1ba	push eax: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1bc	mov ecx, edi: another register
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1bf	mov dword ptr [esi + 8], edi: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1c7	test bl, 1: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1c8	je 0x239: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1c8	je 0x239: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1c8	je 0x239: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1ca	push ebx: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1cc	mov ecx, esi: another register
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1d4	je 0x239: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1d4	je 0x239: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1d4	je 0x239: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1d9	mov ebx, dword ptr [esp + 0x14]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1e0	mov esi, dword ptr [esi + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1e1	je 0x225: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1e1	je 0x225: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1e1	je 0x225: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1e3	dec dword ptr [edi]: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1e5	jne 0x225: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1e5	jne 0x225: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1e5	jne 0x225: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1e9	test byte ptr [edi + 0x1a], 0x10: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1ea	test byte ptr [edi + 0x1a], 0x10: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1eb	je 0x1f4: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1eb	je 0x1f4: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1eb	je 0x1f4: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1ee	mov ecx, edi: another register
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1f6	mov eax, dword ptr [edi + 0xc]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1f9	je 0x216: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1f9	je 0x216: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1f9	je 0x216: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1fb	dec dword ptr [eax]: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+1ff	mov eax, dword ptr [edi + 0xc]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+202	jne 0x216: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+202	jne 0x216: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+202	jne 0x216: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+206	mov ecx, dword ptr [eax + 8]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+209	call dword ptr [eax + 4]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+20c	mov ecx, dword ptr [edi + 0xc]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+20d	push ecx: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+215	add esp, 4: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+218	mov dword ptr [edi + 8], ebp: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+219	push edi: left out
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+21c	mov dword ptr [edi + 0xc], ebp: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+224	add esp, 4: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+227	mov eax, dword ptr [esi + 0x1c]: offset 4 higher
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+22c	je 0x230: the condition turned round
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+22c	je 0x230: always taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+22c	je 0x230: never taken
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+234	mov al, 1: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+237	ret 0x10: number ^4
+009ff8d0	FAIL	?GetFrame@CGraphicInfo@@QBE_NAAVCG	+240	ret 0x10: number ^4
+00a2d050	FAIL	??0CAnimationStateBlock@CMeshBankS	+0	push esi: left out
+00a2d050	FAIL	??0CAnimationStateBlock@CMeshBankS	+2	mov esi, ecx: another register
+00a2d050	FAIL	??0CAnimationStateBlock@CMeshBankS	+4	push 0x14: number ^4
+00a2d050	FAIL	??0CAnimationStateBlock@CMeshBankS	+3	push 0x14: left out
+00a2d050	PASS	??0CAnimationStateBlock@CMeshBankS	+7	mov dword ptr [esi], 0: number ^4
+00a2d050	FAIL	??0CAnimationStateBlock@CMeshBankS	+14	mov dword ptr [esi + 4], 0: offset 4 higher
+00a2d050	FAIL	??0CAnimationStateBlock@CMeshBankS	+15	mov dword ptr [esi + 4], 0: number ^4
+00a2d050	FAIL	??0CAnimationStateBlock@CMeshBankS	+1b	mov byte ptr [eax], 0: number ^4
+00a2d050	FAIL	??0CAnimationStateBlock@CMeshBankS	+20	mov dword ptr [eax + 4], 0: offset 4 higher
+00a2d050	FAIL	??0CAnimationStateBlock@CMeshBankS	+21	mov dword ptr [eax + 4], 0: number ^4
+00a2d050	FAIL	??0CAnimationStateBlock@CMeshBankS	+29	mov dword ptr [eax + 8], eax: offset 4 higher
+00a2d050	FAIL	??0CAnimationStateBlock@CMeshBankS	+2e	add esp, 4: number ^4
+00a2d050	FAIL	??0CAnimationStateBlock@CMeshBankS	+31	mov dword ptr [eax + 0xc], eax: offset 4 higher
+00a2d050	FAIL	??0CAnimationStateBlock@CMeshBankS	+33	mov eax, esi: another register
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+0	push esi: left out
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+1	push edi: left out
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+3	mov edi, ecx: another register
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+6	mov esi, dword ptr [edi + 4]: offset 4 higher
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+9	cmp esi, dword ptr [edi + 8]: offset 4 higher
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+a	je 0x33: the condition turned round
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+a	je 0x33: always taken
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+a	je 0x33: never taken
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+e	je 0x2a: the condition turned round
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+e	je 0x2a: always taken
+00a4ab10	PASS	?push_back@?$CArray@VCLipSyncPhone	+e	je 0x2a: never taken
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+10	push ebx: left out
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+14	mov ebx, dword ptr [esp + 0x10]: offset 4 higher
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+15	push ebx: left out
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+17	mov ecx, esi: another register
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+1f	mov eax, dword ptr [ebx + 4]: offset 4 higher
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+22	mov dword ptr [esi + 4], eax: offset 4 higher
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+25	mov ecx, dword ptr [ebx + 8]: offset 4 higher
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+28	mov dword ptr [esi + 8], ecx: offset 4 higher
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+2c	add dword ptr [edi + 4], 0xc: offset 4 higher
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+2d	add dword ptr [edi + 4], 0xc: number ^4
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+31	ret 4: number ^4
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+36	mov eax, dword ptr [esp + 0xc]: offset 4 higher
+00a4ab10	PASS	?push_back@?$CArray@VCLipSyncPhone	+38	push 1: number ^4
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+37	push 1: left out
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+3a	push 1: number ^4
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+39	push 1: left out
+00a4ab10	PASS	?push_back@?$CArray@VCLipSyncPhone	+3e	lea edx, [esp + 0x14]: offset 4 higher
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+3f	push edx: left out
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+40	push eax: left out
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+41	push esi: left out
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+43	mov ecx, edi: another register
+00a4ab10	FAIL	?push_back@?$CArray@VCLipSyncPhone	+4c	ret 4: number ^4
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+0	push esi: left out
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+1	push edi: left out
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+3	mov edi, ecx: another register
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+8	je 0x5b: the condition turned round
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+8	je 0x5b: always taken
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+8	je 0x5b: never taken
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+a	dec dword ptr [esi]: left out
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+c	jne 0x55: the condition turned round
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+c	jne 0x55: always taken
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+c	jne 0x55: never taken
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+10	test byte ptr [esi + 0x1a], 0x10: offset 4 higher
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+11	test byte ptr [esi + 0x1a], 0x10: number ^4
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+12	je 0x1b: the condition turned round
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+12	je 0x1b: always taken
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+12	je 0x1b: never taken
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+15	mov ecx, esi: another register
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+1d	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+20	je 0x3e: the condition turned round
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+20	je 0x3e: always taken
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+20	je 0x3e: never taken
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+22	dec dword ptr [eax]: left out
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+26	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+29	cmp dword ptr [eax], 0: number ^4
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+2a	jne 0x3e: the condition turned round
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+2a	jne 0x3e: always taken
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+2a	jne 0x3e: never taken
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+2e	mov ecx, dword ptr [eax + 8]: offset 4 higher
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+31	call dword ptr [eax + 4]: offset 4 higher
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+34	mov eax, dword ptr [esi + 0xc]: offset 4 higher
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+35	push eax: left out
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+3d	add esp, 4: number ^4
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+3e	push esi: left out
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+41	mov dword ptr [esi + 8], 0: offset 4 higher
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+42	mov dword ptr [esi + 8], 0: number ^4
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+48	mov dword ptr [esi + 0xc], 0: offset 4 higher
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+49	mov dword ptr [esi + 0xc], 0: number ^4
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+54	add esp, 4: number ^4
+00b2eec0	FAIL	??$_Destroy@VCGraphicFrame@@@std@@	+57	mov dword ptr [edi], 0: number ^4
+00c46ed0	FAIL	?ToC2DVectorI@C2DVector@@QBE?AUC2D	+0	push esi: left out
+00c46ed0	FAIL	?ToC2DVectorI@C2DVector@@QBE?AUC2D	+2	mov esi, ecx: another register
+00c46ed0	FAIL	?ToC2DVectorI@C2DVector@@QBE?AUC2D	+5	fld dword ptr [esi + 4]: offset 4 higher
+00c46ed0	FAIL	?ToC2DVectorI@C2DVector@@QBE?AUC2D	+6	push edi: left out
+00c46ed0	FAIL	?ToC2DVectorI@C2DVector@@QBE?AUC2D	+f	mov edi, eax: another register
+00c46ed0	FAIL	?ToC2DVectorI@C2DVector@@QBE?AUC2D	+18	mov ecx, dword ptr [esp + 0xc]: offset 4 higher
+00c46ed0	FAIL	?ToC2DVectorI@C2DVector@@QBE?AUC2D	+1b	mov dword ptr [ecx + 4], edi: offset 4 higher
+00c46ed0	FAIL	?ToC2DVectorI@C2DVector@@QBE?AUC2D	+20	mov eax, ecx: another register
+00c46ed0	FAIL	?ToC2DVectorI@C2DVector@@QBE?AUC2D	+23	ret 4: number ^4
+00cbeeb0	FAIL	?ResetGlobalScriptDef@@YIXXZ	+7	je 0x1a: the condition turned round
+00cbeeb0	FAIL	?ResetGlobalScriptDef@@YIXXZ	+7	je 0x1a: always taken
+00cbeeb0	FAIL	?ResetGlobalScriptDef@@YIXXZ	+7	je 0x1a: never taken
+00cbeeb0	FAIL	?ResetGlobalScriptDef@@YIXXZ	+a	mov ecx, eax: another register
+00cbeeb0	FAIL	?ResetGlobalScriptDef@@YIXXZ	+d	add eax, 4: number ^4
+00cbeeb0	FAIL	?ResetGlobalScriptDef@@YIXXZ	+e	dec dword ptr [eax]: left out
+00cbeeb0	FAIL	?ResetGlobalScriptDef@@YIXXZ	+12	cmp dword ptr [eax], 0: number ^4
+00cbeeb0	FAIL	?ResetGlobalScriptDef@@YIXXZ	+13	jne 0x1a: the condition turned round
+00cbeeb0	FAIL	?ResetGlobalScriptDef@@YIXXZ	+13	jne 0x1a: always taken
+00cbeeb0	FAIL	?ResetGlobalScriptDef@@YIXXZ	+13	jne 0x1a: never taken
+00cbeeb0	FAIL	?ResetGlobalScriptDef@@YIXXZ	+19	call dword ptr [eax + 4]: offset 4 higher
+00cbeeb0	PASS	?ResetGlobalScriptDef@@YIXXZ	+20	and dword ptr [0], 0: number ^4
+00cd23da	FAIL	?Reset@?$CDefPointer@$$CBVCScriptD	+0	push esi: left out
+00cd23da	FAIL	?Reset@?$CDefPointer@$$CBVCScriptD	+2	mov esi, ecx: another register
+00cd23da	FAIL	?Reset@?$CDefPointer@$$CBVCScriptD	+7	je 0x16: the condition turned round
+00cd23da	FAIL	?Reset@?$CDefPointer@$$CBVCScriptD	+7	je 0x16: always taken
+00cd23da	FAIL	?Reset@?$CDefPointer@$$CBVCScriptD	+7	je 0x16: never taken
+00cd23da	FAIL	?Reset@?$CDefPointer@$$CBVCScriptD	+b	dec dword ptr [ecx + 4]: offset 4 higher
+00cd23da	FAIL	?Reset@?$CDefPointer@$$CBVCScriptD	+9	dec dword ptr [ecx + 4]: left out
+00cd23da	FAIL	?Reset@?$CDefPointer@$$CBVCScriptD	+c	jne 0x13: the condition turned round
+00cd23da	FAIL	?Reset@?$CDefPointer@$$CBVCScriptD	+c	jne 0x13: always taken
+00cd23da	FAIL	?Reset@?$CDefPointer@$$CBVCScriptD	+c	jne 0x13: never taken
+00cd23da	FAIL	?Reset@?$CDefPointer@$$CBVCScriptD	+12	call dword ptr [eax + 4]: offset 4 higher
+00cd23da	PASS	?Reset@?$CDefPointer@$$CBVCScriptD	+15	and dword ptr [esi], 0: number ^4
+00cd23da	FAIL	?Reset@?$CDefPointer@$$CBVCScriptD	+19	mov eax, dword ptr [esp + 8]: offset 4 higher
+00cd23da	FAIL	?Reset@?$CDefPointer@$$CBVCScriptD	+1e	ret 4: number ^4
